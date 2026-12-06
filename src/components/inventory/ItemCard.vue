@@ -171,7 +171,9 @@ watch(showInfo, (val) => {
           class="h-16 w-16"
           :class="[props.item.iconClass, props.item.icon]"
         />
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           v-else-if="props.item.image"
           :src="props.item.image"
           :alt="t(props.item.name)"

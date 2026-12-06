@@ -38,7 +38,7 @@ describe('capture button animation', () => {
       },
     })
 
-    const image = wrapper.get('[alt="capture"]')
+    const image = wrapper.get('button div')
     expect(image.classes()).not.toContain('animate-pulse-special')
     inventory.add(shlageball.id)
     await nextTick()

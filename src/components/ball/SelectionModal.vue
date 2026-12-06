@@ -32,7 +32,9 @@ function choose(id: BallId) {
         :disabled="ball.qty <= 0"
         @click="choose(ball.id)"
       >
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           :src="ball.image"
           :alt="t(ball.name)"
           class="h-8 w-8"

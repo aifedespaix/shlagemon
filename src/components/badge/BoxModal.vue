@@ -19,7 +19,9 @@ const { t } = useI18n()
           <template #left>
             <div class="flex items-center gap-1">
               <div class="h-6 w-6">
-                <img loading="lazy" decoding="async"
+                <img
+                  loading="lazy"
+                  decoding="async"
                   :src="`/icons/badges/${badge.id}.webp`"
                   :alt="t(badge.name)"
                   class="h-full w-full object-contain"

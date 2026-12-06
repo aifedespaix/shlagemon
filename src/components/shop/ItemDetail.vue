@@ -86,7 +86,9 @@ const details = computed(() =>
         class="h-10 w-10"
         :class="[props.item.iconClass, props.item.icon]"
       />
-      <img loading="lazy" decoding="async"
+      <img
+        loading="lazy"
+        decoding="async"
         v-else-if="props.item.image"
         :src="props.item.image"
         :alt="t(props.item.name)"
