@@ -45,7 +45,8 @@ const captureAnimationClass = computed(() => {
 })
 
 const captureButtonDisabled = computed(() =>
-  captureCooldown.value
+  showCapture.value
+  || captureCooldown.value
   || currentBallCount.value <= 0
   || props.enemyHp <= 0
   || props.playerHp <= 0,
@@ -86,6 +87,9 @@ function attempt(step: number) {
 }
 
 function open() {
+  // Ignore les clics répétés tant qu'une capture est en cours (évite de consommer plusieurs balls).
+  if (showCapture.value)
+    return
   const id = ballStore.current
   if (!id || !props.enemy || currentBallCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0)
     return
@@ -136,7 +140,7 @@ defineExpose({ open })
       >
         <UiImageByBackground
           src="/items/shlageball/shlageball.webp"
-          alt="capture"
+          alt=""
           class="h-8 w-8 md:h-10 md:w-10"
           :class="captureAnimationClass"
           :style="{ filter: captureButtonFilter }"
@@ -150,7 +154,7 @@ defineExpose({ open })
       <div class="relative">
         <img
           :src="captureBall.image"
-          alt="ball"
+          alt=""
           class="h-16 w-16"
           :style="{ filter: `hue-rotate(${captureBall.id ? ballHues[captureBall.id] : '0deg'})` }"
           :class="`shake-${shake}`"

@@ -10,11 +10,21 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
    */
   const autoHideTooltips = ref(true)
 
+  /**
+   * Manual override for reduced motion.
+   * `null` follows the operating system preference (`prefers-reduced-motion`).
+   */
+  const reduceMotionOverride = ref<boolean | null>(null)
+
   function setAutoHideTooltips(value: boolean) {
     autoHideTooltips.value = value
   }
 
-  return { autoHideTooltips, setAutoHideTooltips }
+  function setReduceMotionOverride(value: boolean | null) {
+    reduceMotionOverride.value = value
+  }
+
+  return { autoHideTooltips, reduceMotionOverride, setAutoHideTooltips, setReduceMotionOverride }
 }, {
   persist: true,
 })

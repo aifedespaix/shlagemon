@@ -31,7 +31,7 @@ const itemClass = computed(() => {
 
 <template>
   <UiListItem
-    class="relative gap-1"
+    class="dex-list-item relative gap-1"
     :class="itemClass"
     :active="isActive"
     :highlight="shouldHighlight"
@@ -60,7 +60,7 @@ const itemClass = computed(() => {
         <span
           v-if="mon.isShiny"
           class="pointer-events-none absolute left-0 top-0 animate-pulse select-none text-xs text-yellow-400"
-          aria-label="Shiny"
+          :aria-label="t('components.shlagemon.ListItem.shiny')"
         >
           <div class="i-carbon-star" />
         </span>
@@ -73,7 +73,7 @@ const itemClass = computed(() => {
         <span
           v-if="mon.rarity === 100"
           class="ml-0.5 text-amber-400"
-          aria-label="Légendaire"
+          :aria-label="t('components.shlagemon.ListItem.legendary')"
         >
           <div class="i-carbon-crown inline-block align-middle text-base" />
         </span>
@@ -113,3 +113,15 @@ const itemClass = computed(() => {
     </template>
   </UiListItem>
 </template>
+
+<style scoped>
+/*
+ * Le navigateur saute le rendu (layout/paint) des lignes hors écran : sur un grand
+ * Shlagédex, cela évite de recalculer des centaines de lignes invisibles.
+ * `auto` mémorise la hauteur réelle une fois la ligne rendue.
+ */
+.dex-list-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.5rem;
+}
+</style>

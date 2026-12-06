@@ -226,10 +226,14 @@ function onMouseLeave() {
   showAttackCursor.value = false
 }
 
+const { start: resetCursorClicked } = useTimeoutFn(() => (cursorClicked.value = false), 120, { immediate: false })
+
 function onClick(_e: MouseEvent) {
   if (!canClickAttack.value)
     return
+  // Feedback visuel bref : l'épée « s'enfonce » puis revient à son état normal.
   cursorClicked.value = true
+  resetCursorClicked()
   throttledAttack()
 }
 </script>

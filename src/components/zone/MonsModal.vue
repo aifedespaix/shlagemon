@@ -13,7 +13,7 @@ function owned(id: string) {
 <template>
   <UiModal v-model="modal.isVisible" footer-close>
     <div class="flex items-center gap-1">
-      <img src="/items/shlageball/shlageball.webp" alt="ball" class="h-4 w-4">
+      <img loading="lazy" decoding="async" src="/items/shlageball/shlageball.webp" alt="" class="h-4 w-4">
       {{ t('components.zone.MonsModal.title', { zone: t(zone.current.name) }) }}
     </div>
     <div class="flex flex-wrap justify-center gap-2 p-2">

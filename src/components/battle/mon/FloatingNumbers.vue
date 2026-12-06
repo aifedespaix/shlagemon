@@ -15,12 +15,16 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{ (e: 'end', id: number): void }>()
 
+/** Préférence globale (système ou réglage d’accessibilité), combinée à la prop. */
+const globalReduced = useReducedMotion()
+const reduced = computed(() => props.reduceMotion || globalReduced.value)
+
 /** Fallbacks par id pour éviter les fuites si animationend ne se déclenche pas */
 const fallbacks = new Map<number, number>()
 
 function scheduleFallback(id: number) {
   // si reduceMotion, on réduit la durée mais on garde >0 pour garantir un 'end'
-  const dur = props.reduceMotion ? Math.min(props.durationMs, 400) : props.durationMs
+  const dur = reduced.value ? Math.min(props.durationMs, 400) : props.durationMs
   clearFallback(id)
   const t = window.setTimeout(() => {
     emit('end', id)
@@ -65,7 +69,7 @@ onBeforeUnmount(() => {
         '--dy': `${f.dy}px`,
         '--rot': `${f.rotation}deg`,
         '--scale': String(f.scale),
-        '--dur': `${props.reduceMotion ? Math.min(durationMs, 400) : durationMs}ms`,
+        '--dur': `${reduced ? Math.min(durationMs, 400) : durationMs}ms`,
       }"
       @animationstart="scheduleFallback(f.id)"
       @animationend="onAnimEnd(f.id)"

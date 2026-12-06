@@ -32,7 +32,7 @@ function choose(id: string) {
           class="h-14 w-14 flex-center rounded bg-gray-100 dark:bg-gray-700"
           @click="choose(m.id)"
         >
-          <img :src="`/shlagemons/${m.id}/${m.id}.png`" :alt="m.name" class="h-full w-full">
+          <img loading="lazy" decoding="async" :src="`/shlagemons/${m.id}/${m.id}.png`" :alt="m.name" class="h-full w-full">
         </button>
       </div>
     </div>

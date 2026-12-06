@@ -23,7 +23,7 @@ const size = computed(() => props.size ?? 80)
         <div class="i-mdi-cards-playing-outline text-3xl" />
       </div>
       <div class="backface-hidden h-full w-full flex flex-col rotate-y-180 items-center justify-between border rounded bg-white p-1 text-xs dark:bg-gray-900">
-        <img :src="props.card.image" :alt="props.card.name" class="h-12 w-full object-contain">
+        <img loading="lazy" decoding="async" :src="props.card.image" :alt="props.card.name" class="h-12 w-full object-contain">
         <span class="text-center font-bold">{{ props.card.name }}</span>
         <span><ShlagemonType :value="shlagemonTypes[props.card.type]" size="xs" /></span>
         <span>P {{ props.card.power }}</span>

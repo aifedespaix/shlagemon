@@ -34,7 +34,7 @@ function assign(key: string) {
           class="h-10 w-10"
           :class="[modal.current.iconClass, modal.current.icon]"
         />
-        <img
+        <img loading="lazy" decoding="async"
           v-else-if="modal.current?.image"
           :src="modal.current.image"
           :alt="itemName"

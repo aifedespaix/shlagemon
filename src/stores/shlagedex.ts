@@ -812,7 +812,6 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   }
 }, {
   persist: {
-    debug: true,
     serializer: shlagedexSerializer,
     afterHydrate(ctx) {
       const store = ctx.store as ReturnType<typeof useShlagedexStore>

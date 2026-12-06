@@ -18,7 +18,8 @@ describe('ui Slider', () => {
     await minus.trigger('click')
     await plus.trigger('click')
 
+    // Le composant est contrôlé : chaque clic part de la valeur de la prop (5).
     const updates = wrapper.emitted('update:modelValue')
-    expect(updates?.map(args => args[0])).toEqual([4, 5])
+    expect(updates?.map(args => args[0])).toEqual([4, 6])
   })
 })

@@ -222,7 +222,7 @@ function getFeedbackBg(fb: 'green' | 'yellow' | 'gray' | undefined) {
           :aria-label="guess[i] ? palette.find((p) => p.id === guess[i])?.name : t('components.minigame.MasterMind.selectSlot')"
           @click="openPicker(i)"
         >
-          <img
+          <img loading="lazy" decoding="async"
             v-if="guess[i]"
             :src="`/shlagemons/${guess[i]}/${guess[i]}.png`"
             class="h-11 w-11 object-contain transition-transform md:h-14 md:w-14"

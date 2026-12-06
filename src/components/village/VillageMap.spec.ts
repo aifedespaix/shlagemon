@@ -1,6 +1,6 @@
 import type { VillagePOI, VillageZone, VillageZoneId } from '~/type'
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import VillageMap from './Map.vue'
 
 const baseVillage: VillageZone = {
@@ -27,6 +27,15 @@ const baseVillage: VillageZone = {
 }
 
 describe('village map', () => {
+  beforeAll(() => {
+    // jsdom does not implement ResizeObserver.
+    vi.stubGlobal('ResizeObserver', class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    })
+  })
+
   it('mounts and displays markers', () => {
     const wrapper = mount(VillageMap, { props: { village: baseVillage } })
     const markers = wrapper.element.querySelectorAll('.leaflet-marker-icon')

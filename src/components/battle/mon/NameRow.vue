@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
       <img
         v-tooltip="props.tooltipOwned"
         src="/items/shlageball/shlageball.webp"
-        alt="ball"
+        :alt="props.tooltipOwned"
         class="h-4 w-4"
         :style="props.ownsRarity100 ? GOLD_FILTER : ''"
         draggable="false"

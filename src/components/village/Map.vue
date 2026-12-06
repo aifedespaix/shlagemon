@@ -115,11 +115,13 @@ function getTarget() {
   }
   return props.village.map.center
 }
+
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="relative h-full w-full animate-fade-in animate-duration-300">
     <LeafletCenterMapButton :map="map" :get-target="getTarget" />
-    <div ref="mapRef" class="h-full w-full" aria-label="Village map" />
+    <div ref="mapRef" class="h-full w-full" :aria-label="t('components.village.Map.ariaLabel')" />
   </div>
 </template>

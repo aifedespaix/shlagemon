@@ -1,12 +1,12 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
 import ListGeneric from './ListGeneric.vue'
 
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
 
-const filterStore = { search: ref(''), sortBy: ref('level'), sortAsc: ref(true) }
+const filterStore = reactive({ search: '', sortBy: 'level', sortAsc: true })
 vi.mock('~/stores/dexFilter', () => ({ useDexFilterStore: () => filterStore }))
 
 const featureLockStore = { isShlagedexLocked: false }
@@ -16,7 +16,7 @@ const laboratoryStore = { isLegendaryBattleActive: false }
 vi.mock('~/stores/laboratory', () => ({ useLaboratoryStore: () => laboratoryStore }))
 
 const shlagemons = ref<any[]>([])
-const dexStore = { shlagemons, newCount: 0, markAllSeen: vi.fn() }
+const dexStore = reactive({ shlagemons, newCount: 0, markAllSeen: vi.fn() })
 vi.mock('~/stores/shlagedex', () => ({ useShlagedexStore: () => dexStore }))
 
 const stubs = {

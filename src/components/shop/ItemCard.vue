@@ -20,7 +20,7 @@ const ballFilter = computed(() =>
           v-if="props.item.icon"
           class="h-full w-full" :class="[props.item.iconClass, props.item.icon]"
         />
-        <img
+        <img loading="lazy" decoding="async"
           v-else-if="props.item.image"
           :src="props.item.image"
           :alt="t(props.item.name)"

@@ -49,4 +49,39 @@ describe('battleCapture', () => {
     expect(dex.shlagemons.some(m => m.base.id === enemy.base.id)).toBe(true)
     vi.useRealTimers()
   })
+
+  it('ignores repeated clicks while a capture is already running', async () => {
+    vi.useFakeTimers()
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const ball = useBallStore()
+    const inventory = useInventoryStore()
+    const player = usePlayerStore()
+
+    ball.current = shlageball.id
+    inventory.add(shlageball.id, 3)
+    player.captureLevelCap = 100
+
+    const enemy = createDexShlagemon(carapouffe)
+    vi.spyOn(captureUtils, 'tryCapture').mockReturnValue(false)
+    const stopBattle = vi.fn()
+
+    const wrapper = mount(BattleCapture, {
+      props: { enemy, enemyHp: enemy.hp, playerHp: 100, stopBattle },
+      global: {
+        plugins: [pinia],
+        stubs: ['ImageByBackground', 'ShlagemonImage'],
+        directives: { tooltip: () => {} },
+      },
+    })
+
+    await wrapper.get('button').trigger('click')
+    await wrapper.get('button').trigger('click')
+    ;(wrapper.vm as unknown as { open: () => void }).open()
+
+    expect(inventory.items[shlageball.id]).toBe(2)
+    expect(stopBattle).toHaveBeenCalledTimes(1)
+    await vi.advanceTimersByTimeAsync(5000)
+    vi.useRealTimers()
+  })
 })

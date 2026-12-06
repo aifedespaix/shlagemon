@@ -58,7 +58,7 @@ const pwaEnv = usePwaEnvironmentStore()
     :class="headerClass"
     role="banner"
     :tabindex="-1"
-    aria-label="Header"
+    :aria-label="t('components.layout.Header.ariaLabel')"
   >
     <div class="h-full min-w-0 flex items-center">
       <img
@@ -69,7 +69,7 @@ const pwaEnv = usePwaEnvironmentStore()
         style="max-height:44px; min-height:44px;"
       >
     </div>
-    <nav class="h-full flex items-center gap-1" aria-label="Header actions">
+    <nav class="h-full flex items-center gap-1" :aria-label="t('components.layout.Header.actionsLabel')">
       <ThemeToggle />
 
       <UiButton

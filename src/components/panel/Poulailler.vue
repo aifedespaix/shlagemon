@@ -155,7 +155,7 @@ function eggReadyLabel(type: EggType) {
               v-if="typeEggs.length || breedingEggs.length"
               class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto pr-1"
               role="list"
-              aria-label="Egg inventory list"
+              :aria-label="t('components.panel.Poulailler.eggInventoryList')"
             >
               <!-- Œufs de reproduction -->
               <article

@@ -49,6 +49,8 @@ function center() {
   const pos = props.getTarget()
   map.panTo([pos.lat, pos.lng])
 }
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -57,7 +59,7 @@ function center() {
       v-if="visible"
       type="icon"
       class="absolute left-1/2 z-500 rounded-b-0 pb-1 opacity-75 -bottom-1 -translate-x-1/2"
-      aria-label="Center map"
+      :aria-label="t('components.leaflet.CenterMapButton.center')"
       @click="center"
     >
       <div class="i-carbon-location text-xl" />

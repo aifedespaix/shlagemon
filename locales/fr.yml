@@ -745,6 +745,8 @@ components:
       settings: Paramètres
       developer: Développeur
       logoAlt: Logo Shlagémon
+      ariaLabel: En-tête
+      actionsLabel: Actions de l'en-tête
     HomeFooter:
       rights: Sûrement quelques droits réservés.
       imageDisclaimer: La plupart des images sont générés par des IA qui volent le travail des artistes, désolé c'est parce-que je ne sais pas dessiner et que j'ai pas les moyen d'acheter des dessins.
@@ -754,6 +756,13 @@ components:
       title: Shlagémon
       home: Accueil
       dex: Shlagédex
+    MobileMenu:
+      nav: Barre de navigation principale
+      achievements: Succès
+      dex: Shlagédex
+      inventory: Inventaire
+      zones: Carte / Zones
+      home: Accueil / Jeu
   map:
     ArrowButton:
       prev: Précédent
@@ -845,6 +854,7 @@ components:
       outro:
         running: Je m'occupe de tes œufs, t'inquiètes j'en volerai pas un seul, reviens vite pour les voir éclore !
         idle: Reviens me voir quand tu voudras faire éclore des œufs de Shlagémons
+      eggInventoryList: Liste des œufs de l'inventaire
     Shop:
       title: Boutique
       details: Détails
@@ -1042,6 +1052,10 @@ components:
       autoHide:
         label: Masquer automatiquement les infobulles
         description: Les infobulles se ferment automatiquement après un court délai. Désactivez cette option pour les garder visibles jusqu'à ce que vous cliquiez ailleurs.
+      reduceMotion:
+        label: Réduire les animations
+        description: Arrête les animations décoratives et raccourcit les transitions. Par défaut, suit le réglage de votre système.
+        reset: Suivre le réglage du système
     InterfaceTab:
       villagesOnMap: Afficher les villages sur la carte
     LanguageTab:
@@ -1162,6 +1176,13 @@ components:
     MissingModal:
       title: Shlagémons manquants
       none: Tu as déjà capturé tous les Shlagémons accessibles.
+    ListItem:
+      shiny: Shiny
+      legendary: Légendaire
+    Stats:
+      view: Voir la statistique
+    XpBar:
+      experience: Expérience
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -1183,6 +1204,8 @@ components:
       descending: Tri descendant
     Infos:
       ok: Ok
+    Tabs:
+      navigation: Navigation par onglets
   village:
     ZoneActions:
       shop: Magasin
@@ -1194,6 +1217,8 @@ components:
       kingDefeated: "{label} vaincu{suffix} !"
       dojo: Dojo
       laboratory: Laboratoire
+    Map:
+      ariaLabel: Carte du village
   zone:
     MonsModal:
       title: Shlagémons de {zone}
@@ -1206,6 +1231,11 @@ components:
       later: Plus tard
       install: Installer
       how: Comment ?
+  leaflet:
+    CenterMapButton:
+      center: Centrer la carte
+    MarkerIcon:
+      allShiny: Tous en version shiny
 composables:
   useFormatDuration:
     year: "{count} an | {count} ans"

@@ -6,6 +6,8 @@ fr:
   settings: Paramètres
   developer: Développeur
   logoAlt: Logo Shlagémon
+  ariaLabel: En-tête
+  actionsLabel: Actions de l'en-tête
 en:
   title: Shlagemon - It smells very strong
   language: Language
@@ -14,3 +16,5 @@ en:
   settings: Settings
   developer: Developer
   logoAlt: Shlagemon logo
+  ariaLabel: Header
+  actionsLabel: Header actions

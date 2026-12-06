@@ -114,7 +114,7 @@ function skipDialog() {
     <div class="grid grid-cols-3 max-h-80 flex-1 justify-center gap-2 rounded" md=" ">
       <div class="flex flex-1 flex-col justify-center gap-1">
         <div class="flex-1 basis-0 overflow-hidden">
-          <CharacterImage :id="character.id" alt="avatar" class="object-contain" />
+          <CharacterImage :id="character.id" :alt="character.name" class="object-contain" />
         </div>
         <div class="p-1 text-center font-bold">
           {{ character.name }}
@@ -132,7 +132,6 @@ function skipDialog() {
           <UiImageByBackground
             v-if="currentNode?.imageUrl"
             :src="currentNode.imageUrl"
-            alt="illustration"
             class="min-h-40 flex-1"
           />
         </div>
@@ -153,7 +152,7 @@ function skipDialog() {
         md="text-sm"
         @click="choose(r)"
       >
-        <img v-if="r.imageUrl" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
+        <img loading="lazy" decoding="async" v-if="r.imageUrl" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
         {{ r.label }}
       </UiButton>
     </div>

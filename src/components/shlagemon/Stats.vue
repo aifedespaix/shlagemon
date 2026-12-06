@@ -16,6 +16,8 @@ const statColors = [
   'bg-violet-100 dark:bg-violet-900',
   'bg-pink-100 dark:bg-pink-900',
 ]
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -31,7 +33,7 @@ const statColors = [
       hover="opacity-80"
       tabindex="0"
       role="button"
-      aria-label="Voir la statistique"
+      :aria-label="t('components.shlagemon.Stats.view')"
     >
       <span class="flex-1 truncate text-left">{{ stat.label }}</span>
       <span class="ml-2 font-bold tabular-nums">{{ stat.value.toLocaleString() }}</span>

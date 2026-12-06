@@ -1,13 +1,13 @@
 import { mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
 import { multiExp } from '~/data/items'
 import List from './List.vue'
 
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
 
-const filterStore = { search: ref(''), sortBy: ref('level'), sortAsc: ref(false) }
+const filterStore = reactive({ search: '', sortBy: 'level', sortAsc: false })
 vi.mock('~/stores/dexFilter', () => ({ useDexFilterStore: () => filterStore }))
 
 const featureLockStore = { isShlagedexLocked: false }
@@ -17,14 +17,14 @@ const laboratoryStore = { isLegendaryBattleActive: false }
 vi.mock('~/stores/laboratory', () => ({ useLaboratoryStore: () => laboratoryStore }))
 
 const shlagemons = ref<any[]>([])
-const dexStore = { shlagemons, activeShlagemon: ref(null), newCount: 0, setActiveShlagemon: vi.fn(), markAllSeen: vi.fn() }
+const dexStore = reactive({ shlagemons, activeShlagemon: null, newCount: 0, setActiveShlagemon: vi.fn(), markAllSeen: vi.fn() })
 vi.mock('~/stores/shlagedex', () => ({ useShlagedexStore: () => dexStore }))
 
 const holders = ref<Record<string, string | null>>({})
-const equipmentStore = { holders, getHolder: (id: string) => holders.value[id] || null }
+const equipmentStore = reactive({ holders, getHolder: (id: string) => holders.value[id] || null })
 vi.mock('~/stores/equipment', () => ({ useEquipmentStore: () => equipmentStore }))
 
-const inventoryStore = { items: {} as Record<string, number> }
+const inventoryStore = reactive({ items: {} as Record<string, number> })
 vi.mock('~/stores/inventory', () => ({ useInventoryStore: () => inventoryStore }))
 
 const wearableOpenSpy = vi.fn()

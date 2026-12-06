@@ -146,7 +146,7 @@ function onCapture() {
         :aria-label="t('components.battle.Main.zoneMons')"
         @click="zoneMonsModal.open()"
       >
-        <img src="/items/shlageball/shlageball.webp" alt="liste" class="h-6 w-6" :class="{ 'opacity-50': !hasAllZoneMons }">
+        <img src="/items/shlageball/shlageball.webp" alt="" class="h-6 w-6" :class="{ 'opacity-50': !hasAllZoneMons }">
       </UiButton>
       <span
         v-tooltip="winTooltip"

@@ -117,6 +117,8 @@ function tabBtnActive(i: number) {
 }
 
 const transitionName = computed(() => direction.value === 'left' ? 'slide-left' : 'slide-right')
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -124,7 +126,7 @@ const transitionName = computed(() => direction.value === 'left' ? 'slide-left' 
     <!-- Nav Tabs -->
     <nav
       class="no-scrollbar flex whitespace-nowrap border-b border-gray-200 dark:border-gray-800"
-      aria-label="Navigation par onglets"
+      :aria-label="t('components.ui.Tabs.navigation')"
       :tabindex="0"
       style="scrollbar-width: none;"
       @keydown.left.prevent="prev"

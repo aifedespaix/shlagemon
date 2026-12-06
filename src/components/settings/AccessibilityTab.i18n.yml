@@ -2,7 +2,15 @@ fr:
   autoHide:
     label: Masquer automatiquement les infobulles
     description: Les infobulles se ferment automatiquement après un court délai. Désactivez cette option pour les garder visibles jusqu'à ce que vous cliquiez ailleurs.
+  reduceMotion:
+    label: Réduire les animations
+    description: Arrête les animations décoratives et raccourcit les transitions. Par défaut, suit le réglage de votre système.
+    reset: Suivre le réglage du système
 en:
   autoHide:
     label: Automatically hide tooltips
     description: Tooltips close automatically after a short delay. Disable this option to keep them visible until you click elsewhere.
+  reduceMotion:
+    label: Reduce animations
+    description: Stops decorative animations and shortens transitions. By default, follows your system setting.
+    reset: Follow system setting

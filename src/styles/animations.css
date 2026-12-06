@@ -34,3 +34,27 @@
     transform: scale(1);
   }
 }
+
+/*
+ * Réduction des animations : active quand le système le demande
+ * (prefers-reduced-motion) ou via le réglage d'accessibilité (`html.reduce-motion`).
+ * Les animations décoratives infinies sont stoppées et les transitions raccourcies ;
+ * 1ms (et non 0) garantit que `animationend` / `transitionend` sont toujours émis.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.reduce-motion-off) *,
+  html:not(.reduce-motion-off) *::before,
+  html:not(.reduce-motion-off) *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}

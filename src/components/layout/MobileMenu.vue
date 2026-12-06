@@ -64,19 +64,21 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
   if (hasBadge && handler)
     handler()
 }
+
+const { t } = useI18n()
 </script>
 
 <template>
   <nav
     class="h-14 w-full flex items-center justify-between border-t border-gray-200 bg-white/90 px-1 shadow-lg md:hidden sm:h-16 dark:border-gray-700 dark:bg-gray-900/95"
     role="navigation"
-    aria-label="Barre de navigation principale"
+    :aria-label="t('components.layout.MobileMenu.nav')"
   >
     <!-- Succession claire : chaque bouton = 1 action, tabIndex, aria, highlight, badge -->
     <!-- Achievements -->
     <button
       type="button"
-      aria-label="Succès"
+      :aria-label="t('components.layout.MobileMenu.achievements')"
       :tabindex="achievementsDisabled ? -1 : 0"
       :disabled="achievementsDisabled"
       class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
@@ -103,7 +105,7 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
     <!-- Dex -->
     <button
       type="button"
-      aria-label="Shlagedex"
+      :aria-label="t('components.layout.MobileMenu.dex')"
       :tabindex="dexDisabled ? -1 : 0"
       :disabled="dexDisabled"
       class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
@@ -130,7 +132,7 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
     <!-- Inventory, avec badge animé si highlight -->
     <button
       type="button"
-      aria-label="Inventaire"
+      :aria-label="t('components.layout.MobileMenu.inventory')"
       :tabindex="inventoryDisabled ? -1 : 0"
       :disabled="inventoryDisabled"
       class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
@@ -157,7 +159,7 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
     <!-- Zones, avec badge animé si highlight -->
     <button
       type="button"
-      aria-label="Carte / Zones"
+      :aria-label="t('components.layout.MobileMenu.zones')"
       :tabindex="zoneDisabled ? -1 : 0"
       :disabled="zoneDisabled"
       class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
@@ -184,7 +186,7 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
     <!-- Game/Home (centré, arrondi) -->
     <button
       type="button"
-      aria-label="Accueil / Jeu"
+      :aria-label="t('components.layout.MobileMenu.home')"
       :tabindex="menuDisabled ? -1 : 0"
       :disabled="menuDisabled"
       class="z-10 h-12 w-12 flex flex-col scale-100 items-center justify-center border-4 border-white rounded-full bg-teal-600/90 shadow-lg transition-all duration-150 -mt-6 sm:h-14 sm:w-14 dark:border-gray-900 dark:bg-teal-400/90 sm:-mt-7" :class="[

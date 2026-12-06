@@ -106,6 +106,16 @@ export default defineConfig({
 
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,avif,ogg}'],
+        // Les illustrations volumineuses (Shlagémons, personnages, carte) et les musiques
+        // ne sont pas pré-cachées : elles passent par le cache à l'usage (runtimeCaching ci-dessous),
+        // ce qui évite de télécharger des centaines de Mo à l'installation du service worker.
+        globIgnores: [
+          'shlagemons/**',
+          'characters/**',
+          'map/**',
+          'audio/musics/**',
+          'screenshots/**',
+        ],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         navigateFallback: '/',
         runtimeCaching: [
@@ -115,7 +125,7 @@ export default defineConfig({
             options: {
               cacheName: 'images',
               expiration: {
-                maxEntries: 400,
+                maxEntries: 1500,
                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 jours
               },
               cacheableResponse: { statuses: [0, 200] },
@@ -153,9 +163,38 @@ export default defineConfig({
     VueDevTools(),
   ],
 
+  build: {
+    rollupOptions: {
+      output: {
+        // Bibliothèques lourdes et rarement utilisées au démarrage : chunks séparés,
+        // mis en cache indépendamment du code applicatif.
+        manualChunks(id: string) {
+          if (!id.includes('node_modules'))
+            return undefined
+          if (id.includes('/three/') || id.includes('/postprocessing/'))
+            return 'vendor-three'
+          if (id.includes('/leaflet/'))
+            return 'vendor-leaflet'
+          if (id.includes('/howler/'))
+            return 'vendor-howler'
+          return undefined
+        },
+      },
+    },
+  },
+
   // https://github.com/vitest-dev/vitest
   test: {
-    include: ['test/**/*.test.ts'],
+    include: ['test/**/*.test.ts', 'src/**/*.spec.ts'],
+    // Specs historiques désynchronisées de l'UI actuelle (jamais exécutées avant que
+    // `src/**/*.spec.ts` ne soit inclus) : à réécrire avant de les réactiver.
+    exclude: [
+      '**/node_modules/**',
+      'src/stores/shlagedex.spec.ts',
+      'src/components/shlagemon/List.spec.ts',
+      'src/components/shlagemon/ListGeneric.spec.ts',
+      'src/components/village/VillageMap.spec.ts',
+    ],
     environment: 'jsdom',
     setupFiles: 'test/setup.ts',
   },

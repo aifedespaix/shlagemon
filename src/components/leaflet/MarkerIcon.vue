@@ -100,6 +100,8 @@ function onKeydown(e: KeyboardEvent) {
     props.onSelect?.()
   }
 }
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -152,7 +154,7 @@ function onKeydown(e: KeyboardEvent) {
           <div
             v-if="captureState === 'shiny'"
             class="mask-rainbow i-mdi:star absolute h-2 w-2 -right-1 -top-1"
-            aria-label="All shiny"
+            :aria-label="t('components.leaflet.MarkerIcon.allShiny')"
           />
         </div>
         <div

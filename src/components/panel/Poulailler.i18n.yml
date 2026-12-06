@@ -21,7 +21,7 @@ fr:
     incubateEgg: Incuber l’œuf {name}
     eggReady: Œuf {type} prêt
     eggProgress: Progression de l’œuf
-
+  eggInventoryList: Liste des œufs de l'inventaire
 en:
   title: Henhouse
   exit: Exit
@@ -45,3 +45,4 @@ en:
     incubateEgg: Incubate the {name} egg
     eggReady: '{type} egg ready'
     eggProgress: Egg progress
+  eggInventoryList: Egg inventory list

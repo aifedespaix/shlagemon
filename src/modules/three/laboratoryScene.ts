@@ -119,7 +119,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.shadowMap.enabled = true
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.setPixelRatio(window.devicePixelRatio)
+  // Plafonné à 2 : au-delà, le coût GPU explose sur mobile pour un gain visuel imperceptible.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   container.appendChild(renderer.domElement)
 
   const composer = new EffectComposer(renderer)

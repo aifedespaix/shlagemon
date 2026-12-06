@@ -32,6 +32,10 @@ const props = withDefaults(defineProps<Props>(), {
   pulseMs: 400,
 })
 
+/** Préférence globale (système ou réglage d’accessibilité), combinée à la prop. */
+const globalReduced = useReducedMotion()
+const reduced = computed<boolean>(() => props.reduceMotion || globalReduced.value)
+
 /** === Helpers =========================================================== */
 const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x)
 
@@ -58,7 +62,7 @@ function step(ts: number) {
 
   const desired = targetScale.value
 
-  if (props.reduceMotion) {
+  if (reduced.value) {
     // Pas d’anim : on colle instantanément à la cible
     displayScale.value = desired
   }
@@ -77,14 +81,15 @@ function step(ts: number) {
     }
   }
 
-  // Continue tant qu’on n’est pas “suffisamment proche” pour éviter jitter
+  // Continue tant qu’on n’est pas “suffisamment proche” ; sinon la boucle
+  // s’arrête (aucun travail au repos) et sera relancée au prochain changement.
   const epsilon = 0.001
   if (Math.abs(displayScale.value - desired) > epsilon) {
     rafId = requestAnimationFrame(step)
   }
   else {
     displayScale.value = desired // snap final
-    rafId = requestAnimationFrame(step) // on laisse la boucle tourner « idle »
+    rafId = null
   }
 }
 
@@ -102,8 +107,11 @@ onBeforeUnmount(() => {
   rafId = null
 })
 
+/** Relance la boucle dès que la cible change (elle s’arrête au repos). */
+watch(targetScale, ensureLoop)
+
 /** Redémarrer la boucle si quelque chose change structurellement */
-watch([() => props.reduceMotion, () => props.responseMs], () => {
+watch([reduced, () => props.responseMs], () => {
   if (rafId != null)
     cancelAnimationFrame(rafId)
   rafId = null
@@ -174,7 +182,7 @@ const ariaNow = computed<number>(() => Math.round(props.value))
     <div
       class="pointer-events-none absolute inset-0"
       :class="[(props.xp || props.rainbow) ? (pulseOn ? 'pulse-a' : 'pulse-b') : 'no-pulse']"
-      :style="{ '--pulse-dur': `${props.reduceMotion ? Math.min(props.pulseMs, 200) : props.pulseMs}ms` }"
+      :style="{ '--pulse-dur': `${reduced ? Math.min(props.pulseMs, 200) : props.pulseMs}ms` }"
       aria-hidden="true"
     />
   </div>

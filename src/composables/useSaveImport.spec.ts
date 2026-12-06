@@ -12,6 +12,13 @@ vi.mock('~/utils/save-code', () => ({
   PERSISTED_STORE_KEYS: ['player'],
 }))
 
+/** jsdom's `File` lacks `text()`, so it is provided explicitly. */
+function makeFile(content: string): File {
+  const file = new File([content], 'save.shlag')
+  Object.defineProperty(file, 'text', { value: async () => content })
+  return file
+}
+
 describe('useSaveImport', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
@@ -20,7 +27,7 @@ describe('useSaveImport', () => {
 
   it('loads and parses a file', async () => {
     const composable = useSaveImport()
-    const file = new File(['valid'], 'save.shlag')
+    const file = makeFile('valid')
     await composable.loadFromFile(file)
     expect(composable.payload.value).toEqual({ player: { name: 'Ash' } })
     expect(composable.status.value).toBe('loaded')
@@ -28,7 +35,7 @@ describe('useSaveImport', () => {
 
   it('loads from share target', async () => {
     const composable = useSaveImport()
-    const file = new File(['valid'], 'save.shlag')
+    const file = makeFile('valid')
     const form = new FormData()
     form.append('file', file)
     await composable.loadFromShareTarget(form)
