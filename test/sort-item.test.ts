@@ -5,9 +5,9 @@ import Shlagedex from '../src/components/panel/Shlagedex.vue'
 import { potion } from '../src/data/items'
 import { sacdepates } from '../src/data/shlagemons/01-05/sacdepates'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
+import { i18n } from '../src/modules/i18n'
 import { useDexFilterStore } from '../src/stores/dexFilter'
 import { useShlagedexStore } from '../src/stores/shlagedex'
-import { i18n } from '../src/modules/i18n'
 
 describe('shlagedex sort item', () => {
   it('displays shlagemons with items first', () => {

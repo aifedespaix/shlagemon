@@ -28,7 +28,13 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
     sortAsc.value = false
   }
 
-  return { search, sortBy, sortAsc, reset, setHydrating }
+  return {
+    search,
+    sortBy,
+    sortAsc,
+    reset,
+    setHydrating,
+  }
 }, {
   persist: sortDirectionPersistHooks,
 })
