@@ -1,11 +1,15 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useDiseaseStore } from '../src/stores/disease'
 import { useEventStore } from '../src/stores/event'
 
 describe('disease event listener cleanup', () => {
+  // `start()` draws a random duration (0 included): pin it so the test is deterministic.
+  afterEach(() => vi.restoreAllMocks())
+
   it('removes listener on dispose and registers only one on recreate', () => {
     setActivePinia(createPinia())
+    vi.spyOn(Math, 'random').mockReturnValue(0.5)
     const events = useEventStore()
     const firstStore = useDiseaseStore()
 

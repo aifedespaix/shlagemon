@@ -170,6 +170,8 @@ export default defineConfig({
   ],
 
   build: {
+    // Three.js est volontairement isolé dans son propre chunk (~540 kB).
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         // Bibliothèques lourdes et rarement utilisées au démarrage : chunks séparés,
