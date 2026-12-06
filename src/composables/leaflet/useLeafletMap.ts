@@ -1,5 +1,5 @@
 import type { LatLngExpression, Map as LeafletMap } from 'leaflet'
-import { CRS, Map, TileLayer } from 'leaflet'
+import { Map, SimpleCRS, TileLayer } from 'leaflet'
 import { storeToRefs } from 'pinia'
 import { onMounted, onUnmounted, ref } from 'vue'
 
@@ -42,7 +42,7 @@ export function useLeafletMap(options: UseLeafletMapOptions = {}) {
       zoom: lockedZoom,
       minZoom: lockedZoom,
       maxZoom: lockedZoom,
-      crs: CRS.Simple,
+      crs: SimpleCRS,
       zoomControl: false,
       attributionControl: false,
       maxBounds: [

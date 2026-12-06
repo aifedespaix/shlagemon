@@ -180,8 +180,9 @@ export default defineConfig({
     }),
 
     // https://github.com/webfansplz/vite-plugin-vue-devtools
-    // Inutile (et incompatible avec le serveur de test) sous Vitest.
-    ...(process.env.VITEST
+    // Opt-in (`VUE_DEVTOOLS=1 pnpm dev`) : le plugin plante actuellement le
+    // serveur Vite 8 (vite-plugin-inspect) et est inutile sous Vitest.
+    ...(process.env.VITEST || !process.env.VUE_DEVTOOLS
       ? []
       : [
           VueDevTools(),

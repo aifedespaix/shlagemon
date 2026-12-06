@@ -14,7 +14,18 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const now = ref(Date.now())
-const { pause } = useIntervalFn(() => (now.value = Date.now()), 1000)
+// Le compte à rebours n'a de sens que s'il y a un badge à afficher : sinon on évite un timer inutile.
+const hasBadges = computed(() => props.effects.length > 0 || props.disease)
+const { pause, resume } = useIntervalFn(() => (now.value = Date.now()), 1000, { immediate: false })
+watch(hasBadges, (active) => {
+  if (active) {
+    now.value = Date.now()
+    resume()
+  }
+  else {
+    pause()
+  }
+}, { immediate: true })
 onUnmounted(pause)
 </script>
 

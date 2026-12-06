@@ -574,7 +574,6 @@ declare module 'vue' {
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
-    readonly describeEvolutionMerge: UnwrapRef<typeof import('./stores/shlagedex.spec')['describeEvolutionMerge']>
     readonly dojoTrainingCost: UnwrapRef<typeof import('./stores/dojo')['dojoTrainingCost']>
     readonly drop: UnwrapRef<typeof import('./composables/useConnectFour')['drop']>
     readonly durationParts: UnwrapRef<typeof import('./composables/useFormatDuration')['durationParts']>
