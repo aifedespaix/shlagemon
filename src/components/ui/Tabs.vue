@@ -116,7 +116,7 @@ function tabBtnActive(i: number) {
       ? 'font-bold border-sky-600 dark:border-sky-400 bg-sky-50 dark:bg-sky-900/60 text-sky-700 dark:text-sky-100 shadow-inner'
       : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200',
     props.tabs[i].highlight && active.value !== i
-      ? 'animate-pulse-alt animate-count-infinite'
+      ? 'animate-pulse-alt animate-count-2'
       : '',
     props.tabs[i].disabled ? 'opacity-40 pointer-events-none' : '',
   ].join(' ')

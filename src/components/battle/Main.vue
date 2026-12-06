@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
+import type { SavageZoneId } from '~/type/zone'
 import { storeToRefs } from 'pinia'
 import { multiExp } from '~/data/items'
 import { allShlagemons } from '~/data/shlagemons'
@@ -23,6 +24,7 @@ const audio = useAudioStore()
 const battleStats = useBattleStatsStore()
 const zoneMonsModal = useZoneMonsModalStore()
 const wildLevel = useWildLevelStore()
+const feedback = useBattleFeedbackStore()
 
 const enemy = ref(null as DexShlagemon | null)
 const { t } = useI18n()
@@ -98,6 +100,24 @@ const captureTooltip = computed(() =>
     : t('components.battle.Main.captureTooltip.missing'),
 )
 
+const hasKing = computed(() => zone.current.type === 'sauvage' && !!zone.getKing(zone.current.id as SavageZoneId))
+
+/** Progress toward the king fight while it is still locked, else null. */
+const kingProgress = computed(() => {
+  if (!hasKing.value || progress.canFightKing(zone.current.id))
+    return null
+  return {
+    value: Math.min(wins.value, progress.fightsBeforeKing),
+  }
+})
+
+const kingProgressLabel = computed(() =>
+  t('components.battle.Main.kingProgress', {
+    n: kingProgress.value?.value ?? 0,
+    max: progress.fightsBeforeKing,
+  }),
+)
+
 const winTooltip = computed(() =>
   t('components.battle.Main.winTooltip', {
     n: wins.value.toLocaleString(),
@@ -117,8 +137,15 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
   if (result === 'win') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
     progress.addWin(zone.current.id)
+    const coinsBefore = game.shlagidolar
     game.addShlagidolar(zone.rewardMultiplier)
     notifyAchievement({ type: 'battle-win', stronger })
+    feedback.pushReward(
+      game.shlagidolar - coinsBefore,
+      dex.activeShlagemon
+        ? dex.effectiveXpGain(dex.activeShlagemon, dex.xpGainForLevel(defeated.lvl), zoneMaxLevel.value)
+        : 0,
+    )
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(defeated.lvl)
       await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
@@ -154,9 +181,30 @@ function onCapture() {
       >
         <img src="/items/shlageball/shlageball.webp" alt="" class="h-6 w-6" :class="{ 'opacity-50': !hasAllZoneMons }">
       </UiButton>
+      <div
+        v-if="kingProgress"
+        v-tooltip="kingProgressLabel"
+        class="flex flex-col gap-0.5 text-xs"
+        role="progressbar"
+        :aria-label="kingProgressLabel"
+        :aria-valuemin="0"
+        :aria-valuemax="progress.fightsBeforeKing"
+        :aria-valuenow="kingProgress.value"
+      >
+        <span class="flex items-center gap-1 font-bold">
+          <span class="i-mdi:crown text-amber-500" aria-hidden="true" />
+          {{ kingProgress.value }} / {{ progress.fightsBeforeKing }}
+        </span>
+        <span class="h-1 w-14 overflow-hidden rounded bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+          <span
+            class="block h-full origin-left bg-amber-500 transition-transform duration-300"
+            :style="{ transform: `scaleX(${kingProgress.value / progress.fightsBeforeKing})` }"
+          />
+        </span>
+      </div>
       <span
+        v-else
         v-tooltip="winTooltip"
-        :class="{ 'font-bold': wins >= progress.fightsBeforeKing }"
       >
         {{ wins.toLocaleString() }}
       </span>

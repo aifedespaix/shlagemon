@@ -65,6 +65,30 @@ function handleContextMenu(hasBadge: boolean, handler?: () => void) {
     handler()
 }
 
+/**
+ * Long press (touch) clears a badge, like a right click on desktop: iOS never
+ * fires `contextmenu` on touch, so the gesture is detected by hand.
+ */
+const LONG_PRESS_MS = 500
+let longPressTimer: ReturnType<typeof setTimeout> | null = null
+
+function startLongPress(action: () => void) {
+  cancelLongPress()
+  longPressTimer = setTimeout(() => {
+    longPressTimer = null
+    action()
+  }, LONG_PRESS_MS)
+}
+
+function cancelLongPress() {
+  if (longPressTimer) {
+    clearTimeout(longPressTimer)
+    longPressTimer = null
+  }
+}
+
+onBeforeUnmount(cancelLongPress)
+
 const { t } = useI18n()
 </script>
 
@@ -90,6 +114,10 @@ const { t } = useI18n()
       ]"
       @click="mobile.toggle('achievements')"
       @contextmenu.prevent="handleContextMenu(hasNewAchievements, achievements.markAllSeen)"
+      @touchstart.passive="startLongPress(() => handleContextMenu(hasNewAchievements, achievements.markAllSeen))"
+      @touchend="cancelLongPress"
+      @touchmove.passive="cancelLongPress"
+      @touchcancel="cancelLongPress"
     >
       <span class="relative flex items-center justify-center">
         <div class="i-carbon-trophy text-xl" aria-hidden="true" />
@@ -100,6 +128,7 @@ const { t } = useI18n()
           class="-right-1.5 -top-1.5"
         />
       </span>
+      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.achievements') }}</span>
     </button>
 
     <!-- Dex -->
@@ -117,6 +146,10 @@ const { t } = useI18n()
       ]"
       @click="mobile.toggle('dex')"
       @contextmenu.prevent="handleContextMenu(newDexCount > 0, shlagedex.markAllSeen)"
+      @touchstart.passive="startLongPress(() => handleContextMenu(newDexCount > 0, shlagedex.markAllSeen))"
+      @touchend="cancelLongPress"
+      @touchmove.passive="cancelLongPress"
+      @touchcancel="cancelLongPress"
     >
       <span class="relative flex items-center justify-center">
         <IconShlagedex class="h-5 w-5" aria-hidden="true" />
@@ -127,6 +160,7 @@ const { t } = useI18n()
           class="-right-1.5 -top-1.5"
         >{{ newDexCount }}</UiBadge>
       </span>
+      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.dex') }}</span>
     </button>
 
     <!-- Inventory, avec badge animé si highlight -->
@@ -144,6 +178,10 @@ const { t } = useI18n()
       ]"
       @click="toggleInventory"
       @contextmenu.prevent="handleContextMenu(newItemCount > 0, usage.markAllUsed)"
+      @touchstart.passive="startLongPress(() => handleContextMenu(newItemCount > 0, usage.markAllUsed))"
+      @touchend="cancelLongPress"
+      @touchmove.passive="cancelLongPress"
+      @touchcancel="cancelLongPress"
     >
       <span class="relative flex items-center justify-center">
         <div class="i-carbon-inventory-management text-xl" aria-hidden="true" />
@@ -154,6 +192,7 @@ const { t } = useI18n()
           class="-right-1.5 -top-1.5"
         >{{ newItemCount }}</UiBadge>
       </span>
+      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.inventory') }}</span>
     </button>
 
     <!-- Zones, avec badge animé si highlight -->
@@ -171,6 +210,10 @@ const { t } = useI18n()
       ]"
       @click="onZones"
       @contextmenu.prevent="handleContextMenu(newZoneCount > 0, visit.markAllAccessibleVisited)"
+      @touchstart.passive="startLongPress(() => handleContextMenu(newZoneCount > 0, visit.markAllAccessibleVisited))"
+      @touchend="cancelLongPress"
+      @touchmove.passive="cancelLongPress"
+      @touchcancel="cancelLongPress"
     >
       <span class="relative flex items-center justify-center">
         <div class="i-carbon-map text-xl" aria-hidden="true" />
@@ -181,6 +224,7 @@ const { t } = useI18n()
           class="-right-1.5 -top-1.5"
         >{{ newZoneCount }}</UiBadge>
       </span>
+      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.zones') }}</span>
     </button>
 
     <!-- Game/Home (centré, arrondi) -->

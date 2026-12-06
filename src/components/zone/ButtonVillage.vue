@@ -56,7 +56,7 @@ function classes() {
       props.zone.id !== zoneStore.current.id
         && !visit.visited[props.zone.id]
         && canAccess(props.zone)
-        ? 'animate-pulse-alt  animate-count-infinite'
+        ? 'animate-pulse-alt animate-count-2'
         : '',
     ]"
     :disabled="buttonDisabled()"

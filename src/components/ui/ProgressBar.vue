@@ -22,6 +22,11 @@ interface Props {
   responseMs?: number
   /** Durée (ms) du pulse “gain”. */
   pulseMs?: number
+  /**
+   * Traînée de dégâts : la barre descend instantanément et la portion perdue
+   * reste visible un court instant (claire) avant de s'effacer.
+   */
+  trail?: boolean
 }
 const props = withDefaults(defineProps<Props>(), {
   color: 'bg-blue-800',
@@ -30,6 +35,7 @@ const props = withDefaults(defineProps<Props>(), {
   reduceMotion: false,
   responseMs: 220,
   pulseMs: 400,
+  trail: false,
 })
 
 /** Préférence globale (système ou réglage d’accessibilité), combinée à la prop. */
@@ -56,6 +62,12 @@ const targetScale = computed<number>(() => {
 /** Affiché (suivi lissé temps-continu, spam-proof) */
 const displayScale = ref<number>(targetScale.value)
 
+/** Traînée de dégâts (cf. prop `trail`) : portion perdue, affichée en retard. */
+const ghostScale = ref<number>(targetScale.value)
+/** Délai (ms) pendant lequel la traînée reste figée après un coup. */
+const TRAIL_HOLD_MS = 300
+let ghostHoldUntil = 0
+
 /** === rAF loop (unique) ================================================ */
 let rafId: number | null = null
 let lastTs = 0
@@ -70,6 +82,10 @@ function step(ts: number) {
 
   if (reduced.value) {
     // Pas d’anim : on colle instantanément à la cible
+    displayScale.value = desired
+  }
+  else if (props.trail && desired < displayScale.value) {
+    // Avec traînée : la barre principale encaisse le coup immédiatement
     displayScale.value = desired
   }
   else {
@@ -89,12 +105,21 @@ function step(ts: number) {
 
   // Continue tant qu’on n’est pas “suffisamment proche” ; sinon la boucle
   // s’arrête (aucun travail au repos) et sera relancée au prochain changement.
+  if (!props.trail || reduced.value || ghostScale.value < displayScale.value) {
+    ghostScale.value = displayScale.value
+  }
+  else if (ts >= ghostHoldUntil && ghostScale.value > displayScale.value) {
+    const tau = Math.max(60, props.responseMs)
+    ghostScale.value = Math.max(displayScale.value, ghostScale.value - dt / tau)
+  }
+
   const epsilon = 0.001
-  if (Math.abs(displayScale.value - desired) > epsilon) {
+  if (Math.abs(displayScale.value - desired) > epsilon || ghostScale.value - displayScale.value > epsilon) {
     rafId = requestAnimationFrame(step)
   }
   else {
     displayScale.value = desired // snap final
+    ghostScale.value = desired
     rafId = null
   }
 }
@@ -114,7 +139,15 @@ onBeforeUnmount(() => {
 })
 
 /** Relance la boucle dès que la cible change (elle s’arrête au repos). */
-watch(targetScale, ensureLoop)
+watch(targetScale, (next, prev) => {
+  // Chaque nouveau coup fige la traînée un instant (coups enchaînés = une seule traînée)
+  if (props.trail && next < prev) {
+    ghostHoldUntil = (typeof performance !== 'undefined'
+      ? performance.now()
+      : Date.now()) + TRAIL_HOLD_MS
+  }
+  ensureLoop()
+})
 
 /** Redémarrer la boucle si quelque chose change structurellement */
 watch([
@@ -177,9 +210,20 @@ const ariaNow = computed<number>(() => Math.round(props.value))
     :aria-valuemax="clampedMax"
     :aria-valuenow="ariaNow"
   >
+    <!-- Traînée de dégâts, sous la barre principale -->
+    <div
+      v-if="props.trail"
+      class="absolute inset-0 bg-amber-200 will-change-transform dark:bg-amber-100/80"
+      :style="{
+        transform: `scaleX(${ghostScale})`,
+        transformOrigin: 'left',
+      }"
+      aria-hidden="true"
+    />
+
     <!-- Barre principale (transform GPU-friendly) -->
     <div
-      class="h-full will-change-transform"
+      class="relative h-full will-change-transform"
       :class="[barClass]"
       :style="{
         transform: `scaleX(${displayScale})`,

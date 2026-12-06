@@ -36,9 +36,19 @@ export function useBattleCore(options: BattleCoreOptions) {
   const cursorX = ref(0)
   const cursorY = ref(0)
   const cursorClicked = ref(false)
+  /** Incremented each time the player's Shlagémon auto-attacks (lunge animation). */
+  const playerAttackKey = ref(0)
+  /** Incremented each time the enemy auto-attacks (lunge animation). */
+  const enemyAttackKey = ref(0)
+  /**
+   * Both Shlagémon attack once per `tickDelay`, but half a period apart:
+   * the loop runs at `tickDelay / 2` and alternates the attacker, so the
+   * fight reads as an exchange of blows instead of simultaneous hits.
+   */
+  let nextAttacker: 'player' | 'enemy' = 'player'
 
   function startInterval() {
-    battle.startLoop(() => tick(), options.tickDelay ?? 1000)
+    battle.startLoop(() => tick(), (options.tickDelay ?? 1000) / 2)
   }
 
   function stopInterval() {
@@ -62,6 +72,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     enemyHp.value = enemy.value.hpCurrent
     playerFainted.value = false
     enemyFainted.value = false
+    nextAttacker = 'player'
     battleActive.value = true
     manualAttack.startCombat()
     startInterval()
@@ -78,23 +89,31 @@ export function useBattleCore(options: BattleCoreOptions) {
     return checkEnd()
   }
 
+  /** One half-period of the loop: the current attacker strikes, then the turn passes. */
   function tick() {
     if (!battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
-    const { player: resPlayer, enemy: resEnemy } = battle.duel(
-      dex.activeShlagemon,
-      enemy.value,
-      damageModifiers,
-    )
-    showEffect('enemy', resPlayer.effect, resPlayer.crit)
-    enemyHp.value = enemy.value.hpCurrent
-    flashEnemy.value = true
-    hideFlashEnemy()
-    if (resEnemy) {
-      showEffect('player', resEnemy.effect, resEnemy.crit)
+    const attacker = nextAttacker
+    nextAttacker = attacker === 'player'
+      ? 'enemy'
+      : 'player'
+    if (attacker === 'player') {
+      const res = battle.attack(dex.activeShlagemon, enemy.value, true, false, false, damageModifiers)
+      showEffect('enemy', res.effect, res.crit)
+      enemyHp.value = enemy.value.hpCurrent
+      flashEnemy.value = true
+      hideFlashEnemy()
+      playerAttackKey.value++
+      audio.playSynthSfx('playerAttack')
+    }
+    else {
+      const res = battle.attack(enemy.value, dex.activeShlagemon, false, true, false, damageModifiers)
+      showEffect('player', res.effect, res.crit)
       playerHp.value = dex.activeShlagemon.hpCurrent
       flashPlayer.value = true
       hideFlashPlayer()
+      enemyAttackKey.value++
+      audio.playSynthSfx('enemyAttack')
     }
     return checkEnd()
   }
@@ -136,6 +155,8 @@ export function useBattleCore(options: BattleCoreOptions) {
     cursorX,
     cursorY,
     cursorClicked,
+    playerAttackKey,
+    enemyAttackKey,
     playerEffect,
     enemyEffect,
     playerVariant,

@@ -145,7 +145,7 @@ function skipDialog() {
         :type="r.type"
         :class="[
           buttonClass,
-          typingDone && (r.type === 'valid' || r.type === 'primary') && 'animate-pulse-alt',
+          typingDone && (r.type === 'valid' || r.type === 'primary') && 'animate-pulse-alt animate-count-2',
         ]"
         :disabled="!typingDone"
         class="max-w-50vw"

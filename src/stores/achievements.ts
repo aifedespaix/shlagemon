@@ -94,8 +94,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
   captureThresholds.forEach((n) => {
     const def = {
       id: `capture-${n}`,
-      title: `${n.toLocaleString()} captures`,
-      description: `Attraper ${n.toLocaleString()} Shlagémon différents durant vos aventures.`,
+      title: n === 1
+        ? 'Première capture'
+        : `${n.toLocaleString()} captures`,
+      description: n === 1
+        ? 'Attraper votre premier Shlagémon.'
+        : `Attraper ${n.toLocaleString()} Shlagémon différents durant vos aventures.`,
       icon: 'mdi:pokeball',
     }
     defs.push(def)
@@ -116,16 +120,24 @@ export const useAchievementsStore = defineStore('achievements', () => {
   winThresholds.forEach((n) => {
     const defWin = {
       id: `win-${n}`,
-      title: `${n.toLocaleString()} victoires`,
-      description: `Remporter ${n.toLocaleString()} combats contre vos adversaires.`,
+      title: n === 1
+        ? 'Première victoire'
+        : `${n.toLocaleString()} victoires`,
+      description: n === 1
+        ? 'Remporter votre premier combat.'
+        : `Remporter ${n.toLocaleString()} combats contre vos adversaires.`,
       icon: 'carbon:trophy',
     }
     defs.push(defWin)
     defMap[defWin.id] = defWin
     const defStrong = {
       id: `stronger-${n}`,
-      title: `${n.toLocaleString()} victoires difficiles`,
-      description: `Vaincre ${n.toLocaleString()} adversaires plus puissants que vous.`,
+      title: n === 1
+        ? 'Première victoire difficile'
+        : `${n.toLocaleString()} victoires difficiles`,
+      description: n === 1
+        ? 'Vaincre un adversaire plus puissant que vous.'
+        : `Vaincre ${n.toLocaleString()} adversaires plus puissants que vous.`,
       icon: 'carbon:fire',
     }
     defs.push(defStrong)

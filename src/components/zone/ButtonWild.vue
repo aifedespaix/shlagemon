@@ -60,7 +60,7 @@ function classes() {
 
 const { allCaptured, perfectZone, kingDefeated } = useZoneCompletion(props.zone)
 
-const highlightClasses = 'animate-pulse-alt  animate-count-infinite'
+const highlightClasses = 'animate-pulse-alt animate-count-2'
 </script>
 
 <template>

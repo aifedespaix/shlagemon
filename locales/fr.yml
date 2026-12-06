@@ -88,6 +88,7 @@ components:
         missing: Vous n'avez pas capturé tous les Shlagémon de la zone
       winTooltip: Vous avez vaincu {n} Shlagémon dans cette zone
       zoneMons: Shlagémons de la zone
+      kingProgress: 'Victoires avant de pouvoir défier le roi ou la reine : {n} / {max}'
     Round:
       vs: VS
     Shlagemon:
@@ -107,6 +108,10 @@ components:
       reward: +{amount} Shlagédiamonds
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
+    RewardPops:
+      xp: +{n} XP
+    TapHint:
+      label: Tape dessus !
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -763,6 +768,11 @@ components:
       inventory: Inventaire
       zones: Carte / Zones
       home: Accueil / Jeu
+      short:
+        achievements: Succès
+        dex: Dex
+        inventory: Sac
+        zones: Carte
   map:
     ArrowButton:
       prev: Précédent

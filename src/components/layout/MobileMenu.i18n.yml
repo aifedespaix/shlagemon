@@ -5,6 +5,11 @@ fr:
   inventory: Inventaire
   zones: Carte / Zones
   home: Accueil / Jeu
+  short:
+    achievements: Succès
+    dex: Dex
+    inventory: Sac
+    zones: Carte
 en:
   nav: Main navigation bar
   achievements: Achievements
@@ -12,3 +17,8 @@ en:
   inventory: Inventory
   zones: Map / Zones
   home: Home / Game
+  short:
+    achievements: Trophies
+    dex: Dex
+    inventory: Bag
+    zones: Map

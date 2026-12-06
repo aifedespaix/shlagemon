@@ -43,10 +43,7 @@ describe('battle toast visibility', () => {
 
     // Normal tick attack should emit a toast
     showEffect.mockClear()
-    vi.spyOn(battle, 'duel').mockReturnValue({
-      player: { damage: 1, effect: 'super', crit: 'normal' },
-      enemy: null,
-    })
+    vi.spyOn(battle, 'attack').mockReturnValue({ damage: 1, effect: 'super', crit: 'normal' })
     core.tick()
     expect(showEffect).toHaveBeenCalledTimes(1)
   })

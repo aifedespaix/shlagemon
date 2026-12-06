@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp } from '~/data/items'
 
@@ -38,6 +39,8 @@ const zoneMaxLevel = computed(() =>
     : undefined,
 )
 const wearableItemStore = useWearableItemStore()
+const audio = useAudioStore()
+const feedback = useBattleFeedbackStore()
 
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
@@ -79,10 +82,13 @@ const {
   cursorX,
   cursorY,
   cursorClicked,
+  playerAttackKey,
+  enemyAttackKey,
   playerEffect,
   enemyEffect,
   playerVariant,
   enemyVariant,
+  battleActive,
   startBattle: coreStartBattle,
   stopBattle,
   attack,
@@ -92,8 +98,55 @@ const {
   damageMultiplier: props.damageMultiplier,
 })
 
-// Throttle manual click attacks to prevent UI freeze during rapid input
-const throttledAttack = useThrottleFn(attack, 200, false, true)
+/** Manual hits shown where the player tapped. */
+const { entries: clickPops, push: pushClickPop, clear: clearClickPops } = useTimedEntries<Omit<ClickPop, 'id'>>(700, 6)
+/** Incremented on each landed manual hit. */
+const enemyClickHitKey = ref(0)
+/** The enemy recoils on manual hits and on the player's auto-attacks. */
+const enemyHitKey = computed(() => enemyClickHitKey.value + playerAttackKey.value)
+/**
+ * Damage of the latest manual hits, already displayed by `BattleClickPops`:
+ * the matching HP drops are not shown a second time under the enemy name.
+ */
+const clickDamageQueue: number[] = []
+/** Time of the last fight start, used to hide the automatic full heal. */
+let lastBattleStart = 0
+
+function skipEnemyFloating(delta: number): boolean {
+  if (delta < 0 && clickDamageQueue[0] === -delta) {
+    clickDamageQueue.shift()
+    return true
+  }
+  return false
+}
+
+/** Hide the automatic full heal applied between two fights (not a real heal). */
+function skipPlayerFloating(delta: number): boolean {
+  return delta > 0 && (!battleActive.value || Date.now() - lastBattleStart < 150)
+}
+
+/**
+ * Manual hit at a point of the enemy area (px, relative to it): applies the
+ * damage, then plays the hit feedback (number, ring, recoil, sound).
+ */
+function performClickAttack(x: number, y: number) {
+  const before = enemyHp.value
+  attack()
+  const damage = before - enemyHp.value
+  if (damage <= 0)
+    return
+  clickDamageQueue.push(damage)
+  if (clickDamageQueue.length > 3)
+    clickDamageQueue.shift()
+  pushClickPop({ x, y, amount: damage })
+  enemyClickHitKey.value++
+  feedback.registerClick()
+  audio.playSynthSfx('click')
+}
+
+// Throttle manual click attacks to prevent UI freeze during rapid input.
+// Trailing call enabled: a tap made inside the window is delayed, never lost.
+const throttledAttack = useThrottleFn(performClickAttack, 200, true, true)
 
 const showConfetti = ref(false)
 
@@ -107,6 +160,9 @@ watch(canClickAttack, (val) => {
 })
 
 function startBattle() {
+  lastBattleStart = Date.now()
+  clickDamageQueue.length = 0
+  clearClickPops()
   dex.setActiveShlagemon(displayedPlayer.value)
   coreStartBattle(displayedEnemy.value)
 }
@@ -131,6 +187,7 @@ async function onCaptureEnd(success: boolean) {
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny })
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
+      feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, xp, zoneMaxLevel.value))
       await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
       const holder = wearableItemStore.getHolder(multiExp.id)
       if (holder)
@@ -238,13 +295,22 @@ function onMouseLeave() {
 
 const { start: resetCursorClicked } = useTimeoutFn(() => (cursorClicked.value = false), 120, { immediate: false })
 
-function onClick(_e: MouseEvent) {
+const enemyArea = ref<HTMLElement | null>(null)
+
+function onClick(e: MouseEvent) {
   if (!canClickAttack.value)
     return
   // Feedback visuel bref : l'épée « s'enfonce » puis revient à son état normal.
   cursorClicked.value = true
   resetCursorClicked()
-  throttledAttack()
+  const rect = enemyArea.value?.getBoundingClientRect()
+  const x = rect
+    ? e.clientX - rect.left
+    : 0
+  const y = rect
+    ? e.clientY - rect.top
+    : 0
+  throttledAttack(x, y)
 }
 </script>
 
@@ -265,6 +331,9 @@ function onClick(_e: MouseEvent) {
               :hp="playerHp"
               :fainted="playerFainted"
               :flash="flashPlayer"
+              :skip-floating="skipPlayerFloating"
+              :hit-key="enemyAttackKey"
+              :lunge-key="playerAttackKey"
               flipped
               :effects="props.showEffects ? dex.effects : []"
               :disease="disease.active"
@@ -282,6 +351,7 @@ function onClick(_e: MouseEvent) {
         {{ t('components.battle.Round.vs') }}
       </div>
       <div
+        ref="enemyArea"
         class="relative h-full w-full flex-1"
         @click="onClick"
         @mousemove="onMouseMove"
@@ -296,6 +366,9 @@ function onClick(_e: MouseEvent) {
               color="bg-red-500"
               :fainted="enemyFainted"
               :flash="flashEnemy"
+              :hit-key="enemyHitKey"
+              :lunge-key="enemyAttackKey"
+              :skip-floating="skipEnemyFloating"
               :show-ball="showOwnedBall"
               :owned="enemyCaptured"
               :owns-rarity-100="enemyRarity100Owned"
@@ -306,6 +379,9 @@ function onClick(_e: MouseEvent) {
             <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
           </div>
         </Transition>
+        <BattleClickPops :entries="clickPops" />
+        <BattleRewardPops />
+        <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
         <BattleAttackCursor
           v-if="canClickAttack && showAttackCursor"
           :x="cursorX"

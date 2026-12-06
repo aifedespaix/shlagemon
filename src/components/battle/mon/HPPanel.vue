@@ -17,6 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
       :value="props.value"
       :max="props.max"
       :color="props.color"
+      trail
       class="mt-1 w-24"
       :class="{ flash: props.flash }"
     />

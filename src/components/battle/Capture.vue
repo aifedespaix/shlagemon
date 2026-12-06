@@ -135,11 +135,17 @@ defineExpose({ open })
         v-tooltip="captureButtonTooltip"
         variant="outline"
         circle
-        class="flex flex-col items-center gap-2 text-xs"
+        class="relative flex flex-col items-center gap-2 text-xs"
         :aria-label="captureButtonTooltip"
         :disabled="captureButtonDisabled"
         @click="open"
       >
+        <!-- Nombre de balls restantes : explique d'un coup d'œil un bouton grisé faute de balls -->
+        <span
+          class="absolute z-1 min-w-5 rounded-full px-1 text-center text-[10px] text-white font-bold leading-4 -bottom-1 -right-1"
+          :class="currentBallCount > 0 ? 'bg-teal-600' : 'bg-red-600'"
+          aria-hidden="true"
+        >{{ currentBallCount.toLocaleString() }}</span>
         <UiImageByBackground
           src="/items/shlageball/shlageball.webp"
           alt=""
@@ -154,7 +160,9 @@ defineExpose({ open })
       class="absolute inset-0 z-20 flex items-center justify-center bg-black/50 dark:bg-black/70"
     >
       <div class="relative">
+        <!-- :key relance l'animation à chaque secousse (même keyframe sinon ignorée) -->
         <img
+          :key="shake"
           :src="captureBall.image"
           alt=""
           class="h-16 w-16"

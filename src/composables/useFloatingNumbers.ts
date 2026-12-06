@@ -18,11 +18,20 @@ interface PendingDelta {
   readonly delta: number
 }
 
+/** Options for {@link useFloatingNumbers}. */
+export interface FloatingNumbersOptions {
+  /**
+   * Return true to hide a HP change (e.g. damage already shown elsewhere,
+   * or the automatic full heal between two fights).
+   */
+  readonly skip?: (delta: number) => boolean
+}
+
 /**
  * Handles batching and placement logic for floating damage/heal numbers.
  * No direct DOM access to remain SSR friendly.
  */
-export function useFloatingNumbers(hp: Ref<number>, visible: Ref<boolean>) {
+export function useFloatingNumbers(hp: Ref<number>, visible: Ref<boolean>, options: FloatingNumbersOptions = {}) {
   const entries = ref<FloatingEntry[]>([])
   let lastHp = hp.value
   const pending: PendingDelta[] = []
@@ -68,7 +77,7 @@ export function useFloatingNumbers(hp: Ref<number>, visible: Ref<boolean>) {
   }
 
   function pushDelta(delta: number): void {
-    if (delta === 0)
+    if (delta === 0 || options.skip?.(delta))
       return
     pending.push({ delta })
     scheduleFlush()

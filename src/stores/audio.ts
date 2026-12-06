@@ -1,8 +1,10 @@
 import type { SfxId } from '~/data/sfx'
 import type { AudioSettings } from '~/type'
-import { Howl } from 'howler'
+import type { SynthSfxKind } from '~/utils/synthSfx'
+import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
+import { playSynthSfx as playSynth } from '~/utils/synthSfx'
 
 function getTrackSrc(howl: Howl): string | undefined {
   return (howl as unknown as { _src?: string })._src
@@ -200,6 +202,21 @@ export const useAudioStore = defineStore('audio', () => {
     return soundId
   }
 
+  /**
+   * Plays a synthesised combat sound (see `utils/synthSfx`), following the
+   * sound-effect volume and mute settings. Uses Howler's audio context so it
+   * shares the same unlock and master volume as the other effects.
+   */
+  function playSynthSfx(kind: SynthSfxKind) {
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
+      return
+    const ctx = Howler.ctx
+    const destination = Howler.masterGain
+    if (!ctx || !destination || ctx.state !== 'running')
+      return
+    playSynth(ctx, destination, kind, sfxVolume.value * 0.6)
+  }
+
   function stopSfx(id: SfxId, soundId?: number) {
     if (isServer)
       return
@@ -273,6 +290,7 @@ export const useAudioStore = defineStore('audio', () => {
     fadeToRandomMusic,
     stopMusic,
     playSfx,
+    playSynthSfx,
     stopSfx,
     playBuySfx,
     playTypingSfx,

@@ -4,9 +4,11 @@ fr:
     missing: Vous n'avez pas capturé tous les Shlagémon de la zone
   winTooltip: 'Vous avez vaincu {n} Shlagémon dans cette zone'
   zoneMons: Shlagémons de la zone
+  kingProgress: 'Victoires avant de pouvoir défier le roi ou la reine : {n} / {max}'
 en:
   captureTooltip:
     all: You captured all Shlagemon in the area
     missing: You haven't captured all Shlagemon in the area
   winTooltip: 'You defeated {n} Shlagemon in this area'
   zoneMons: Zone Shlagemons
+  kingProgress: 'Wins before you can challenge the king or queen: {n} / {max}'

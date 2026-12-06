@@ -161,18 +161,9 @@ export const useBattleStore = defineStore('battle', () => {
     }
   }
 
-  function duel(player: DexShlagemon, enemy: DexShlagemon, modifiers: AttackModifiers = {}) {
-    const playerResult = attack(player, enemy, true, false, false, modifiers)
-    let enemyResult: AttackResult | null = null
-    if (enemy.hpCurrent > 0)
-      enemyResult = attack(enemy, player, false, true, false, modifiers)
-    return { player: playerResult, enemy: enemyResult }
-  }
-
   return {
     attack,
     clickAttack,
-    duel,
     startLoop,
     stopLoop,
     stopBattle,

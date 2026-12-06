@@ -21,6 +21,9 @@ vi.mock('../src/composables/useBattleCore', () => ({
     cursorX: ref(0),
     cursorY: ref(0),
     cursorClicked,
+    playerAttackKey: ref(0),
+    enemyAttackKey: ref(0),
+    battleActive: ref(true),
     playerEffect: ref(null),
     enemyEffect: ref(null),
     playerVariant: ref(''),
@@ -67,7 +70,7 @@ describe('round click attacks', () => {
   })
   afterEach(() => vi.useRealTimers())
 
-  it('ignores rapid successive clicks inside the throttle window', async () => {
+  it('limits rapid clicks to one hit per window without losing the last one', async () => {
     const wrapper = mountRound()
     const enemySide = wrapper.findAll('div.relative.h-full.w-full.flex-1').at(-1)!
 
@@ -76,9 +79,13 @@ describe('round click attacks', () => {
     await enemySide.trigger('click')
     expect(attack).toHaveBeenCalledTimes(1)
 
+    // The clicks made inside the window are merged into one delayed hit.
+    await vi.advanceTimersByTimeAsync(250)
+    expect(attack).toHaveBeenCalledTimes(2)
+
     await vi.advanceTimersByTimeAsync(250)
     await enemySide.trigger('click')
-    expect(attack).toHaveBeenCalledTimes(2)
+    expect(attack).toHaveBeenCalledTimes(3)
     wrapper.unmount()
   })
 

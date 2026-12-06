@@ -553,15 +553,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     return true
   }
 
-  async function gainXp(
-    mon: DexShlagemon,
-    amount: number,
-    maxLevel = 100,
-    healPercent = 100,
-    zoneMaxLevel?: number,
-  ) {
-    if (mon.lvl >= maxLevel)
-      return
+  /**
+   * XP actually credited to a Shlagémon for a raw amount, once its held item
+   * bonus and the out-levelled zone penalty are applied.
+   *
+   * @param mon - Shlagémon receiving the XP.
+   * @param amount - Raw XP amount.
+   * @param zoneMaxLevel - Maximum level of the current zone, if any.
+   * @returns The effective XP amount.
+   */
+  function effectiveXpGain(mon: DexShlagemon, amount: number, zoneMaxLevel?: number): number {
     const bonus = wearableBonus(mon.heldItemId, 'xp')
     if (bonus)
       amount = Math.round(amount * (1 + bonus / 100))
@@ -572,6 +573,19 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       else if (mon.lvl >= zoneMaxLevel)
         amount = Math.round(amount / 2)
     }
+    return amount
+  }
+
+  async function gainXp(
+    mon: DexShlagemon,
+    amount: number,
+    maxLevel = 100,
+    healPercent = 100,
+    zoneMaxLevel?: number,
+  ) {
+    if (mon.lvl >= maxLevel)
+      return
+    amount = effectiveXpGain(mon, amount, zoneMaxLevel)
     mon.xp += amount
     let evolutionRequested = false
     while (mon.lvl < maxLevel && mon.xp >= xpForLevel(mon.lvl)) {
@@ -824,6 +838,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     effectiveDefense,
     maxHp,
     xpGainForLevel,
+    effectiveXpGain,
     captureBonusPercent,
     clearEffects,
     effects,
