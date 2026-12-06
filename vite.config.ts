@@ -99,22 +99,27 @@ export default defineConfig({
 
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'favicon.png', 'safari-pinned-tab.svg'],
+      includeAssets: ['favicon.png'],
 
       manifest,
       manifestFilename: 'manifest.webmanifest',
 
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,avif,ogg}'],
-        // Les illustrations volumineuses (Shlagémons, personnages, carte) et les musiques
-        // ne sont pas pré-cachées : elles passent par le cache à l'usage (runtimeCaching ci-dessous),
-        // ce qui évite de télécharger des centaines de Mo à l'installation du service worker.
+        globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,avif}'],
+        // Les illustrations volumineuses (Shlagémons, personnages, carte, icônes) et tous les sons
+        // ne sont pas pré-cachés : ils passent par le cache à l'usage (runtimeCaching ci-dessous),
+        // ce qui évite de télécharger des dizaines de Mo à l'installation du service worker.
         globIgnores: [
           'shlagemons/**',
           'characters/**',
           'map/**',
-          'audio/musics/**',
+          'icons/**',
+          'audio/**',
           'screenshots/**',
+          // SVG volumineux (tracés vectoriels de plusieurs Mo) : chargés à la demande.
+          'favicon*.svg',
+          'safari-pinned-tab.svg',
+          'logo.svg',
         ],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         navigateFallback: '/',
@@ -160,7 +165,8 @@ export default defineConfig({
     }),
 
     // https://github.com/webfansplz/vite-plugin-vue-devtools
-    VueDevTools(),
+    // Inutile (et incompatible avec le serveur de test) sous Vitest.
+    ...(process.env.VITEST ? [] : [VueDevTools()]),
   ],
 
   build: {
