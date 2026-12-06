@@ -12,9 +12,10 @@ const disease = useDiseaseStore()
 const showBonus = ref(false)
 const { t } = useI18n()
 
-
 const currentBallHue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
-const currentBallCount = computed(() => ballStore.current ? inventory.items[ballStore.current] ?? 0 : 0)
+const currentBallCount = computed(() => ballStore.current
+  ? inventory.items[ballStore.current] ?? 0
+  : 0)
 </script>
 
 <template>

@@ -9,6 +9,9 @@ export const install: UserModule = ({ app, isClient }) => {
     autoClose: 5000,
     theme: isDark.value ? 'dark' : 'light',
   } as ToastContainerOptions)
-  if (isClient)
-    watch(isDark, val => updateGlobalOptions({ theme: val ? 'dark' : 'light' }))
+  if (isClient) {
+    watch(isDark, val => updateGlobalOptions({
+      theme: val ? 'dark' : 'light',
+    }))
+  }
 }

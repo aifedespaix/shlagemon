@@ -17,13 +17,18 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
 
   // Update the panel when the zone changes
   watch(
-    [() => zone.current?.type, () => zone.current?.id],
+    [
+      () => zone.current?.type,
+      () => zone.current?.id,
+    ],
     ([type, id]) => {
       if (id === 'laboratory') {
         current.value = 'laboratory'
         return
       }
-      current.value = type === 'village' ? 'village' : 'battle'
+      current.value = type === 'village'
+        ? 'village'
+        : 'battle'
     },
     { immediate: true },
   )

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useFocus, useVModel } from '@vueuse/core'
+import { useVModel } from '@vueuse/core'
 import { computed, ref } from 'vue'
 
 type Size = 'sm' | 'md' | 'lg'
@@ -63,7 +63,6 @@ const emit = defineEmits<{
 /** === State ============================================================= */
 const rangeRef = ref<HTMLInputElement | null>(null)
 const internal = useVModel(props, 'modelValue', emit)
-const { focused: isFocused } = useFocus(rangeRef)
 
 /** === Utils ============================================================= */
 const clamp = (v: number): number => Math.min(props.max, Math.max(props.min, v))
@@ -75,7 +74,8 @@ const buttonDelta = computed<number>(() => safeStep.value || Math.max((props.max
 
 /** Snap utilisé par les boutons (+/-). Le natif gère déjà step pour le clavier/souris. */
 function snap(v: number): number {
-  if (safeStep.value <= 0) return clamp(v)
+  if (safeStep.value <= 0)
+    return clamp(v)
   const n = Math.round((v - props.min) / safeStep.value)
   return clamp(props.min + n * safeStep.value)
 }
@@ -103,11 +103,29 @@ const sizeTokens = computed((): Readonly<{
 }> => {
   switch (props.size) {
     case 'sm':
-      return { trackHClass: 'h-1.5', trackHRem: 0.375, thumbRem: 1.0, btnPad: 'px-2 py-1', btnText: 'text-sm' } as const
+      return {
+        trackHClass: 'h-1.5',
+        trackHRem: 0.375,
+        thumbRem: 1.0,
+        btnPad: 'px-2 py-1',
+        btnText: 'text-sm',
+      } as const
     case 'lg':
-      return { trackHClass: 'h-3', trackHRem: 0.75, thumbRem: 1.5, btnPad: 'px-3 py-2', btnText: 'text-base' } as const
+      return {
+        trackHClass: 'h-3',
+        trackHRem: 0.75,
+        thumbRem: 1.5,
+        btnPad: 'px-3 py-2',
+        btnText: 'text-base',
+      } as const
     default:
-      return { trackHClass: 'h-2', trackHRem: 0.5, thumbRem: 1.25, btnPad: 'px-2.5 py-1.5', btnText: 'text-sm' } as const
+      return {
+        trackHClass: 'h-2',
+        trackHRem: 0.5,
+        thumbRem: 1.25,
+        btnPad: 'px-2.5 py-1.5',
+        btnText: 'text-sm',
+      } as const
   }
 })
 
@@ -124,7 +142,8 @@ function onRangeChange(): void {
   emit('change', internal.value)
 }
 function onMinus(): void {
-  if (props.disabled) return
+  if (props.disabled)
+    return
   const next = snap(internal.value - buttonDelta.value)
   if (next !== internal.value) {
     internal.value = next
@@ -133,7 +152,8 @@ function onMinus(): void {
   }
 }
 function onPlus(): void {
-  if (props.disabled) return
+  if (props.disabled)
+    return
   const next = snap(internal.value + buttonDelta.value)
   if (next !== internal.value) {
     internal.value = next
@@ -202,7 +222,7 @@ const ariaValueText = computed(() => props.format(internal.value))
         <input
           ref="rangeRef"
           type="range"
-          class="range-native absolute inset-y-0 bg-transparent cursor-pointer w-auto"
+          class="range-native absolute inset-y-0 w-auto cursor-pointer bg-transparent"
           :style="{ left: `${preMinPercent}%`, width: `${100 - preMinPercent}%` }"
           :min="props.min"
           :max="props.max"
@@ -213,7 +233,7 @@ const ariaValueText = computed(() => props.format(internal.value))
           :aria-valuetext="ariaValueText"
           @input="onRangeInput"
           @change="onRangeChange"
-        />
+        >
       </div>
 
       <!-- + -->
@@ -250,8 +270,10 @@ const ariaValueText = computed(() => props.format(internal.value))
   border-radius: 9999px;
   border: 2px solid transparent;
   background: currentColor; /* hérite de la couleur de texte du range */
-  box-shadow: 0 1px 2px rgba(0,0,0,.25);
-  transition: transform .15s ease-out, box-shadow .15s ease-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
   cursor: grab;
 
   width: var(--thumb-h, 1.25rem);
@@ -266,8 +288,10 @@ const ariaValueText = computed(() => props.format(internal.value))
   border: none;
   border-radius: 9999px;
   background: currentColor;
-  box-shadow: 0 1px 2px rgba(0,0,0,.25);
-  transition: transform .15s ease-out, box-shadow .15s ease-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
   cursor: grab;
 
   width: var(--thumb-h, 1.25rem);
@@ -293,15 +317,15 @@ const ariaValueText = computed(() => props.format(internal.value))
 .range-native:focus-visible::-webkit-slider-thumb {
   outline: none;
   box-shadow:
-    0 0 0 3px rgba(59, 130, 246, .35),
-    0 1px 2px rgba(0,0,0,.25);
+    0 0 0 3px rgba(59, 130, 246, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25);
   transform: scale(1.02);
 }
 .range-native:focus-visible::-moz-range-thumb {
   outline: none;
   box-shadow:
-    0 0 0 3px rgba(59, 130, 246, .35),
-    0 1px 2px rgba(0,0,0,.25);
+    0 0 0 3px rgba(59, 130, 246, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25);
   transform: scale(1.02);
 }
 .range-native:active::-webkit-slider-thumb,
@@ -310,9 +334,11 @@ const ariaValueText = computed(() => props.format(internal.value))
 }
 
 /* Désactivé */
-.range-native:disabled { cursor: not-allowed; }
+.range-native:disabled {
+  cursor: not-allowed;
+}
 .range-native:disabled::-webkit-slider-thumb,
 .range-native:disabled::-moz-range-thumb {
-  opacity: .6;
+  opacity: 0.6;
 }
 </style>

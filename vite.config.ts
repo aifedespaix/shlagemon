@@ -1,4 +1,5 @@
 import path from 'node:path'
+import process from 'node:process'
 import VueI18n from '@intlify/unplugin-vue-i18n/vite'
 import Shiki from '@shikijs/markdown-it'
 import { unheadVueComposablesImports } from '@unhead/vue'
@@ -13,14 +14,17 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import Layouts from 'vite-plugin-vue-layouts'
-import { SITE_URL } from './src/constants/site'
 import generateSitemap from './scripts/generate-sitemap/generate-sitemap'
+import { SITE_URL } from './src/constants/site'
 import { manifest } from './src/pwa/manifest'
 import { localizedRoutes } from './src/router/localizedRoutes'
 import 'vitest/config'
 
 function getAllLocalizedPaths(): string[] {
-  return ['/', ...localizedRoutes.flatMap(route => Object.values(route.paths))]
+  return [
+    '/',
+    ...localizedRoutes.flatMap(route => Object.values(route.paths)),
+  ]
 }
 
 export default defineConfig({
@@ -44,7 +48,12 @@ export default defineConfig({
 
     // https://github.com/antfu/unplugin-auto-import
     AutoImport({
-      include: [/\.[jt]sx?$/, /\.vue$/, /\.vue\?vue/, /\.md$/],
+      include: [
+        /\.[jt]sx?$/,
+        /\.vue$/,
+        /\.vue\?vue/,
+        /\.md$/,
+      ],
       imports: [
         'vue',
         'vue-i18n',
@@ -133,7 +142,9 @@ export default defineConfig({
                 maxEntries: 1500,
                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 jours
               },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
             },
           },
           {
@@ -145,7 +156,9 @@ export default defineConfig({
                 maxEntries: 100,
                 maxAgeSeconds: 60 * 60 * 24 * 60, // 60 jours
               },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
             },
           },
           {
@@ -161,12 +174,18 @@ export default defineConfig({
       runtimeOnly: true,
       compositionOnly: true,
       fullInstall: true,
-      include: [path.resolve(__dirname, 'locales/**')],
+      include: [
+        path.resolve(__dirname, 'locales/**'),
+      ],
     }),
 
     // https://github.com/webfansplz/vite-plugin-vue-devtools
     // Inutile (et incompatible avec le serveur de test) sous Vitest.
-    ...(process.env.VITEST ? [] : [VueDevTools()]),
+    ...(process.env.VITEST
+      ? []
+      : [
+          VueDevTools(),
+        ]),
   ],
 
   build: {

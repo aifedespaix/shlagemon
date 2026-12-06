@@ -104,7 +104,14 @@ export const useEquipmentStore = defineStore('equipment', () => {
     }
   }
 
-  return { holders, equip, unequip, unequipItem, getHolder, reset }
+  return {
+    holders,
+    equip,
+    unequip,
+    unequipItem,
+    getHolder,
+    reset,
+  }
 }, {
   persist: true,
 })

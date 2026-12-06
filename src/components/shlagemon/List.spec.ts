@@ -5,40 +5,89 @@ import { reactive, ref } from 'vue'
 import { multiExp } from '~/data/items'
 import List from './List.vue'
 
-vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
+vi.mock('vue-i18n', () => ({
+  useI18n: () => ({
+    t: (key: string) => key,
+  }),
+}))
 
 const filterStore = reactive({ search: '', sortBy: 'level', sortAsc: false })
-vi.mock('~/stores/dexFilter', () => ({ useDexFilterStore: () => filterStore }))
+vi.mock('~/stores/dexFilter', () => ({
+  useDexFilterStore: () => filterStore,
+}))
 
 const featureLockStore = { isShlagedexLocked: false }
-vi.mock('~/stores/featureLock', () => ({ useFeatureLockStore: () => featureLockStore }))
+vi.mock('~/stores/featureLock', () => ({
+  useFeatureLockStore: () => featureLockStore,
+}))
 
 const laboratoryStore = { isLegendaryBattleActive: false }
-vi.mock('~/stores/laboratory', () => ({ useLaboratoryStore: () => laboratoryStore }))
+vi.mock('~/stores/laboratory', () => ({
+  useLaboratoryStore: () => laboratoryStore,
+}))
 
 const shlagemons = ref<any[]>([])
-const dexStore = reactive({ shlagemons, activeShlagemon: null, newCount: 0, setActiveShlagemon: vi.fn(), markAllSeen: vi.fn() })
-vi.mock('~/stores/shlagedex', () => ({ useShlagedexStore: () => dexStore }))
+const dexStore = reactive({
+  shlagemons,
+  activeShlagemon: null,
+  newCount: 0,
+  setActiveShlagemon: vi.fn(),
+  markAllSeen: vi.fn(),
+})
+vi.mock('~/stores/shlagedex', () => ({
+  useShlagedexStore: () => dexStore,
+}))
 
 const holders = ref<Record<string, string | null>>({})
-const equipmentStore = reactive({ holders, getHolder: (id: string) => holders.value[id] || null })
-vi.mock('~/stores/equipment', () => ({ useEquipmentStore: () => equipmentStore }))
+const equipmentStore = reactive({
+  holders,
+  getHolder: (id: string) => holders.value[id] || null,
+})
+vi.mock('~/stores/equipment', () => ({
+  useEquipmentStore: () => equipmentStore,
+}))
 
 const inventoryStore = reactive({ items: {} as Record<string, number> })
-vi.mock('~/stores/inventory', () => ({ useInventoryStore: () => inventoryStore }))
+vi.mock('~/stores/inventory', () => ({
+  useInventoryStore: () => inventoryStore,
+}))
 
 const wearableOpenSpy = vi.fn()
-vi.mock('~/stores/wearableItem', () => ({ useWearableItemStore: () => ({ open: wearableOpenSpy }) }))
+vi.mock('~/stores/wearableItem', () => ({
+  useWearableItemStore: () => ({ open: wearableOpenSpy }),
+}))
 
 const openSpy = vi.fn()
-vi.mock('~/stores/dexDetailModal', () => ({ useDexDetailModalStore: () => ({ open: openSpy }) }))
+vi.mock('~/stores/dexDetailModal', () => ({
+  useDexDetailModalStore: () => ({ open: openSpy }),
+}))
 
-const type = { id: 'normal', name: 't', description: 'd', color: '#000', resistance: [], weakness: [], tags: [], passiveEffects: [] }
+const type = {
+  id: 'normal',
+  name: 't',
+  description: 'd',
+  color: '#000',
+  resistance: [],
+  weakness: [],
+  tags: [],
+  passiveEffects: [],
+}
 function createMon(heldItemId?: string) {
   return {
     id: 'm1',
-    base: { id: 'b1', name: 'test', description: 'd', types: [type], speciality: 'unique' },
-    baseStats: { hp: 1, attack: 1, defense: 1, smelling: 1 },
+    base: {
+      id: 'b1',
+      name: 'test',
+      description: 'd',
+      types: [type],
+      speciality: 'unique',
+    },
+    baseStats: {
+      hp: 1,
+      attack: 1,
+      defense: 1,
+      smelling: 1,
+    },
     captureDate: '2024-01-01',
     captureCount: 1,
     lvl: 1,
@@ -79,7 +128,13 @@ describe('shlagemon List Multi Exp button', () => {
     const mon = createMon(multiExp.id)
     shlagemons.value.push(mon)
     holders.value[multiExp.id] = mon.id
-    const wrapper = mount(List, { props: { mons: [mon], isMainShlagedex: true }, global: { stubs } })
+    const wrapper = mount(List, {
+      props: {
+        mons: [mon],
+        isMainShlagedex: true,
+      },
+      global: { stubs },
+    })
     const button = wrapper.find('button')
     expect(button.exists()).toBe(true)
     expect(button.classes()).not.toContain('saturate-0')
@@ -89,7 +144,13 @@ describe('shlagemon List Multi Exp button', () => {
     const mon = createMon(multiExp.id)
     shlagemons.value.push(mon)
     holders.value[multiExp.id] = mon.id
-    const wrapper = mount(List, { props: { mons: [mon], isMainShlagedex: true }, global: { stubs } })
+    const wrapper = mount(List, {
+      props: {
+        mons: [mon],
+        isMainShlagedex: true,
+      },
+      global: { stubs },
+    })
     await wrapper.find('button').trigger('click')
     expect(openSpy).toHaveBeenCalledWith(mon)
   })
@@ -98,7 +159,13 @@ describe('shlagemon List Multi Exp button', () => {
     const mon = createMon()
     shlagemons.value.push(mon)
     inventoryStore.items[multiExp.id] = 1
-    const wrapper = mount(List, { props: { mons: [mon], isMainShlagedex: true }, global: { stubs } })
+    const wrapper = mount(List, {
+      props: {
+        mons: [mon],
+        isMainShlagedex: true,
+      },
+      global: { stubs },
+    })
     const button = wrapper.find('button')
     expect(button.exists()).toBe(true)
     expect(button.classes()).toContain('saturate-0')
@@ -108,7 +175,13 @@ describe('shlagemon List Multi Exp button', () => {
     const mon = createMon()
     shlagemons.value.push(mon)
     inventoryStore.items[multiExp.id] = 1
-    const wrapper = mount(List, { props: { mons: [mon], isMainShlagedex: true }, global: { stubs } })
+    const wrapper = mount(List, {
+      props: {
+        mons: [mon],
+        isMainShlagedex: true,
+      },
+      global: { stubs },
+    })
     await wrapper.find('button').trigger('click')
     expect(wearableOpenSpy).toHaveBeenCalledWith(multiExp)
   })
@@ -116,7 +189,13 @@ describe('shlagemon List Multi Exp button', () => {
   it('hides the multi exp button when item not owned', () => {
     const mon = createMon()
     shlagemons.value.push(mon)
-    const wrapper = mount(List, { props: { mons: [mon], isMainShlagedex: true }, global: { stubs } })
+    const wrapper = mount(List, {
+      props: {
+        mons: [mon],
+        isMainShlagedex: true,
+      },
+      global: { stubs },
+    })
     expect(wrapper.find('button').exists()).toBe(false)
   })
 })

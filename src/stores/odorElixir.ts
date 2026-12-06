@@ -37,5 +37,12 @@ export const useOdorElixirStore = defineStore('odorElixir', () => {
     return true
   }
 
-  return { current, isVisible, availableMons, open, close, useOn }
+  return {
+    current,
+    isVisible,
+    availableMons,
+    open,
+    close,
+    useOn,
+  }
 })

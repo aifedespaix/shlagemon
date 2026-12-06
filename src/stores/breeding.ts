@@ -75,7 +75,9 @@ export const useBreedingStore = defineStore('breeding', () => {
 
   const selectedJob = computed<BreedingJob | null>(() => {
     const t = activeEggType.value
-    return t ? (state.byType[t] ?? null) : null
+    return t
+      ? (state.byType[t] ?? null)
+      : null
   })
 
   const isRunningSelected = computed<boolean>(() => selectedJob.value?.status === 'running')
@@ -83,7 +85,9 @@ export const useBreedingStore = defineStore('breeding', () => {
 
   const selectedCost = computed<number>(() => {
     const mon = selectedMon.value
-    return mon ? breedingCost(mon.rarity) : 0
+    return mon
+      ? breedingCost(mon.rarity)
+      : 0
   })
 
   const selectedRemainingMs = computed<number>(() => {
@@ -141,7 +145,9 @@ export const useBreedingStore = defineStore('breeding', () => {
 
     const base = 'components.panel.Breeding.during.selected'
     const i = pickIndex(base)
-    return t(`${base}.${i}`, { shlagemon_name: t(selectedMon.value.base.name) })
+    return t(`${base}.${i}`, {
+      shlagemon_name: t(selectedMon.value.base.name),
+    })
   })
 
   /** ================= Helpers par type (existant) ====================== */
@@ -214,7 +220,9 @@ export const useBreedingStore = defineStore('breeding', () => {
 
   function startSelected(): boolean {
     const mon = selectedMon.value
-    return mon ? start(mon) : false
+    return mon
+      ? start(mon)
+      : false
   }
 
   function completeIfDue(type: EggType): boolean {
@@ -274,8 +282,12 @@ export const useBreedingStore = defineStore('breeding', () => {
       const wasDue = completeIfDue(type)
       if (wasDue) {
         const job = state.byType[type]
-        const mon = job ? dex.shlagemons.find(m => m.id === job.monId) : null
-        const name = mon ? i18n.global.t(mon.base.name) : undefined
+        const mon = job
+          ? dex.shlagemons.find(m => m.id === job.monId)
+          : null
+        const name = mon
+          ? i18n.global.t(mon.base.name)
+          : undefined
         if (name)
           toast.success(i18n.global.t('components.panel.Breeding.toast.finished', { name }))
         else

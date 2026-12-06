@@ -10,7 +10,9 @@ import { pickByAlphabet } from '~/utils/spawn'
 const dex = useShlagedexStore()
 const zone = useZoneStore()
 const zoneMaxLevel = computed(() =>
-  zone.current.type === 'sauvage' ? zone.current.maxLevel : undefined,
+  zone.current.type === 'sauvage'
+    ? zone.current.maxLevel
+    : undefined,
 )
 const { selectedAt } = storeToRefs(zone)
 const progress = useZoneProgressStore()
@@ -25,7 +27,9 @@ const wildLevel = useWildLevelStore()
 const enemy = ref(null as DexShlagemon | null)
 const { t } = useI18n()
 const info = useZoneInfoStore()
-const zoneName = computed(() => info.hasMultipleZones ? t(zone.current.name) : undefined)
+const zoneName = computed(() => info.hasMultipleZones
+  ? t(zone.current.name)
+  : undefined)
 
 function createEnemy(): DexShlagemon | null {
   const available = zone.current.shlagemons?.length ? zone.current.shlagemons : allShlagemons
@@ -95,7 +99,9 @@ const captureTooltip = computed(() =>
 )
 
 const winTooltip = computed(() =>
-  t('components.battle.Main.winTooltip', { n: wins.value.toLocaleString() }),
+  t('components.battle.Main.winTooltip', {
+    n: wins.value.toLocaleString(),
+  }),
 )
 
 async function handleEnd(result: 'win' | 'lose' | 'draw') {

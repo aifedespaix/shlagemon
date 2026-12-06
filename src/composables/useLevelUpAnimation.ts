@@ -14,5 +14,7 @@ export function useLevelUpAnimation(level: Ref<number>) {
     }
   })
 
-  return { pulsing: readonly(pulsing) } as const
+  return {
+    pulsing: readonly(pulsing),
+  } as const
 }

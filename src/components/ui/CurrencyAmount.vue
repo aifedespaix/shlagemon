@@ -14,7 +14,9 @@ const currencyName = computed(() => {
   const base = t(`components.ui.CurrencyAmount.${props.currency}`)
   if (props.currency === 'shlagpur')
     return base
-  return props.amount > 1 ? `${base}s` : base
+  return props.amount > 1
+    ? `${base}s`
+    : base
 })
 const icon = computed(() => {
   if (props.currency === 'shlagidiamond')

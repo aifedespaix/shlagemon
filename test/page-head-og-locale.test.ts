@@ -11,7 +11,10 @@ import { localizedRoutes } from '../src/router/localizedRoutes'
 
 async function renderHead(path: string, routes: RouteRecordRaw[]) {
   const head = createHead()
-  const router = createRouter({ history: createMemoryHistory(), routes })
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes,
+  })
   router.push(path)
   await router.isReady()
 
@@ -36,7 +39,12 @@ describe('oG locale metadata', () => {
   for (const locale of availableLocales) {
     for (const entry of localizedRoutes) {
       const path = entry.paths[locale]
-      routes.push({ path, name: `${locale}-${entry.name}`, component: { template: '<div />' }, meta: { locale } })
+      routes.push({
+        path,
+        name: `${locale}-${entry.name}`,
+        component: { template: '<div />' },
+        meta: { locale },
+      })
     }
   }
 

@@ -7,7 +7,10 @@ export const carabifle: BaseShlagemon = {
   name: 'data.shlagemons.evolutions.carabifle.name',
   description: 'data.shlagemons.evolutions.carabifle.description',
   types: [shlagemonTypes.eau],
-  evolution: { base: tordturc, condition: { type: 'lvl', value: 36 } },
+  evolution: {
+    base: tordturc,
+    condition: { type: 'lvl', value: 36 },
+  },
   speciality: 'evolution1',
 }
 export default carabifle

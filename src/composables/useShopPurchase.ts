@@ -78,7 +78,9 @@ export function useShopPurchase() {
       const cost = (selectedItem.value.price ?? 0) * selectedQty.value
       const currencyKey = selectedItem.value.currency ?? 'shlagidolar'
       const currencySingular = t(`components.ui.CurrencyAmount.${currencyKey}`)
-      const currencyName = cost > 1 ? `${currencySingular}s` : currencySingular
+      const currencyName = cost > 1
+        ? `${currencySingular}s`
+        : currencySingular
       toast.success(t('components.panel.Shop.bought', {
         qty: selectedQty.value,
         item: t(selectedItem.value.name),

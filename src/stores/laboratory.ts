@@ -169,6 +169,13 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
   }
 }, {
   persist: {
-    pick: ['unlocked', 'score', 'hits', 'hitsSinceLegendary', 'legendaryEncounters', 'finaleUnlocked'],
+    pick: [
+      'unlocked',
+      'score',
+      'hits',
+      'hitsSinceLegendary',
+      'legendaryEncounters',
+      'finaleUnlocked',
+    ],
   },
 })

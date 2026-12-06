@@ -11,14 +11,26 @@ import { useShlagedexStore } from '../src/stores/shlagedex'
 import { BREEDING_DURATION_MS } from '../src/utils/breeding'
 
 vi.mock('~/modules/toast', () => ({
-  toast: Object.assign(vi.fn(), { success: vi.fn() }),
+  toast: Object.assign(vi.fn(), {
+    success: vi.fn(),
+  }),
 }))
 vi.mock('~/modules/i18n', () => ({
-  i18n: { global: { t: (k: string) => k, te: () => false } },
+  i18n: {
+    global: {
+      t: (k: string) => k,
+      te: () => false,
+    },
+  },
 }))
-vi.mock('~/stores/achievements', () => ({ notifyAchievement: vi.fn() }))
+vi.mock('~/stores/achievements', () => ({
+  notifyAchievement: vi.fn(),
+}))
 vi.mock('../src/stores/egg', () => ({
-  useEggStore: () => ({ incubator: [], startIncubation: vi.fn() }),
+  useEggStore: () => ({
+    incubator: [],
+    startIncubation: vi.fn(),
+  }),
 }))
 
 describe('breeding store', () => {

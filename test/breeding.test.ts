@@ -82,8 +82,21 @@ vi.mock('../src/stores/breeding', () => ({
 
 const mon = {
   id: 'm1',
-  base: { id: 'm1', name: 'm1', description: '', types: [{ id: 'feu' }], speciality: 'evolution0' },
-  baseStats: { hp: 1, attack: 1, defense: 1, smelling: 1 },
+  base: {
+    id: 'm1',
+    name: 'm1',
+    description: '',
+    types: [
+      { id: 'feu' },
+    ],
+    speciality: 'evolution0',
+  },
+  baseStats: {
+    hp: 1,
+    attack: 1,
+    defense: 1,
+    smelling: 1,
+  },
   captureDate: '',
   captureCount: 1,
   lvl: 1,
@@ -105,7 +118,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Breeding: {
@@ -133,18 +148,26 @@ const globalStubs = {
   LayoutTitledPanel: { template: '<div><slot /><slot name="footer" /></div>' },
   UiButton: { template: '<button @click="$emit(\'click\')"><slot /></button>' },
   CharacterImage: { template: '<div />' },
-  UiTypingText: { props: ['text'], template: '<p class="typing">{{ text }}</p>' },
+  UiTypingText: {
+    props: ['text'],
+    template: '<p class="typing">{{ text }}</p>',
+  },
   UiAdaptiveDisplayer: { template: '<div><slot /></div>' },
   UiCurrencyAmount: { template: '<span />' },
   UiModal: { template: '<div><slot /></div>' },
   ShlagemonSelectModal: { template: '<div />' },
-  UiImageByBackground: { props: ['src'], template: '<img :src="src" />' },
+  UiImageByBackground: {
+    props: ['src'],
+    template: '<img :src="src" />',
+  },
 }
 
 function mountBreeding() {
   return mount(Breeding, {
     global: {
-      plugins: [createI18nInstance()],
+      plugins: [
+        createI18nInstance(),
+      ],
       stubs: globalStubs,
       components: { PoiDialogFlow, DialogBox },
     },

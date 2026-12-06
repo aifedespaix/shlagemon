@@ -37,7 +37,13 @@ const globalReduced = useReducedMotion()
 const reduced = computed<boolean>(() => props.reduceMotion || globalReduced.value)
 
 /** === Helpers =========================================================== */
-const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x)
+function clamp01(x: number): number {
+  return x < 0
+    ? 0
+    : x > 1
+      ? 1
+      : x
+}
 
 /** === Cibles & affichage =============================================== */
 const clampedMax = computed<number>(() => Math.max(0, props.max))
@@ -111,7 +117,10 @@ onBeforeUnmount(() => {
 watch(targetScale, ensureLoop)
 
 /** Redémarrer la boucle si quelque chose change structurellement */
-watch([reduced, () => props.responseMs], () => {
+watch([
+  reduced,
+  () => props.responseMs,
+], () => {
   if (rafId != null)
     cancelAnimationFrame(rafId)
   rafId = null

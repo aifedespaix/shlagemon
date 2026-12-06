@@ -11,7 +11,13 @@ vi.mock('../src/modules/toast', () => {
   fn.success = vi.fn()
   return { toast: fn }
 })
-vi.mock('../src/modules/i18n', () => ({ i18n: { global: { t: (k: string) => k } } }))
+vi.mock('../src/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (k: string) => k,
+    },
+  },
+}))
 
 describe('egg persistence', () => {
   it('restores incubator from storage', () => {

@@ -9,6 +9,8 @@ import { allItems } from '~/data/items'
 export function useHeldItem(mon: Ref<DexShlagemon>) {
   return computed<Item | null>(() => {
     const id = mon.value.heldItemId
-    return id ? allItems.find(i => i.id === id) ?? null : null
+    return id
+      ? allItems.find(i => i.id === id) ?? null
+      : null
   })
 }

@@ -162,7 +162,9 @@ export const useAchievementsStore = defineStore('achievements', () => {
       id: `shiny-${n}`,
       title: `stores.achievements.shinyTitles.${n}`,
       description: 'stores.achievements.shinyDescription',
-      descriptionParams: { n: n.toLocaleString() },
+      descriptionParams: {
+        n: n.toLocaleString(),
+      },
       icon: 'carbon:star',
     }
     defs.push(def)
@@ -182,7 +184,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
       id: `item-${n}`,
       title: `stores.achievements.itemTitles.${itemTitleKeys[n]}`,
       description: 'stores.achievements.itemDescription',
-      descriptionParams: { n: n.toLocaleString(), s: n > 1 ? 's' : '' },
+      descriptionParams: {
+        n: n.toLocaleString(),
+        s: n > 1
+          ? 's'
+          : '',
+      },
       icon: 'carbon:shopping-bag',
     }
     defs.push(def)
@@ -193,8 +200,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
   minigameThresholds.forEach((n) => {
     const def = {
       id: `minigame-${n}`,
-      title: n === 1 ? 'Première partie gagnée' : `${n} victoires mini-jeu`,
-      description: `Remporter ${n} partie${n > 1 ? 's' : ''} d\u2019un mini-jeu.`,
+      title: n === 1
+        ? 'Première partie gagnée'
+        : `${n} victoires mini-jeu`,
+      description: `Remporter ${n} partie${n > 1
+        ? 's'
+        : ''} d\u2019un mini-jeu.`,
       icon: 'carbon:game-console',
     }
     defs.push(def)
@@ -205,8 +216,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
   kingThresholds.forEach((n) => {
     const def = {
       id: `king-${n}`,
-      title: n === 1 ? 'Premier roi' : `${n} rois vaincus`,
-      description: `Terrasser ${n} roi${n > 1 ? 's' : ''} de zone pour restaurer la paix.`,
+      title: n === 1
+        ? 'Premier roi'
+        : `${n} rois vaincus`,
+      description: `Terrasser ${n} roi${n > 1
+        ? 's'
+        : ''} de zone pour restaurer la paix.`,
       icon: 'mdi:crown',
     }
     defs.push(def)
@@ -478,7 +493,11 @@ export const useAchievementsStore = defineStore('achievements', () => {
   watch(level100Count, v => checkThresholds(v, 'lvl100', lvl100Thresholds))
   // Use explicit tuple typing when watching multiple sources
   watch(
-    [() => dex.potentialCompletionPercent, level100Count, () => dex.shlagemons.length],
+    [
+      () => dex.potentialCompletionPercent,
+      level100Count,
+      () => dex.shlagemons.length,
+    ],
     () => {
       if (
         dex.potentialCompletionPercent === 100
@@ -594,10 +613,15 @@ export const useAchievementsStore = defineStore('achievements', () => {
 function translate(key: string, params?: Record<string, unknown>): string {
   const resolved: Record<string, unknown> = {}
   if (params) {
-    for (const [name, value] of Object.entries(params))
-      resolved[name] = typeof value === 'string' && i18n.global.te(value) ? i18n.global.t(value) : value
+    for (const [name, value] of Object.entries(params)) {
+      resolved[name] = typeof value === 'string' && i18n.global.te(value)
+        ? i18n.global.t(value)
+        : value
+    }
   }
-  return i18n.global.te(key) ? i18n.global.t(key, resolved) : key
+  return i18n.global.te(key)
+    ? i18n.global.t(key, resolved)
+    : key
 }
 
 export async function notifyAchievement(event: AchievementEvent) {

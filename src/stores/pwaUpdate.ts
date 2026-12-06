@@ -17,5 +17,10 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
       await updateFn(true)
   }
 
-  return { needRefresh, registerUpdate, showUpdate, reload }
+  return {
+    needRefresh,
+    registerUpdate,
+    showUpdate,
+    reload,
+  }
 })

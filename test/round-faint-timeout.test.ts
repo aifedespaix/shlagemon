@@ -51,7 +51,9 @@ describe('battle round faint fallback', () => {
           ShlagemonXpBar: true,
           BattleShlagemon: { template: '<div />' },
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

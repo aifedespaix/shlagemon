@@ -38,7 +38,12 @@ function mountRound() {
   const player = dex.createShlagemon(carapouffe)
   const enemy = dex.createShlagemon(carapouffe)
   return mount(Round, {
-    props: { player, enemy, captureEnabled: false, showXpBar: false },
+    props: {
+      player,
+      enemy,
+      captureEnabled: false,
+      showXpBar: false,
+    },
     global: {
       plugins: [pinia],
       stubs: {
@@ -47,7 +52,9 @@ function mountRound() {
         ShlagemonXpBar: true,
         BattleShlagemon: { template: '<div />' },
       },
-      directives: { tooltip: () => {} },
+      directives: {
+        tooltip: () => {},
+      },
     },
   })
 }

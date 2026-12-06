@@ -46,7 +46,12 @@ describe('achievements', () => {
     const achievements = useAchievementsStore()
     const dex = useShlagedexStore()
 
-    const mons = [sacdepates, rouxPasCool, fantomanus, jeunebelette]
+    const mons = [
+      sacdepates,
+      rouxPasCool,
+      fantomanus,
+      jeunebelette,
+    ]
     const created = mons.map(base => dex.createShlagemon(base, true))
     created.forEach(mon => mon.rarity = 100)
     await nextTick()

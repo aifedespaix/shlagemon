@@ -17,7 +17,11 @@ describe('arena access requires previous badge', () => {
     zone.setZone('village-paume')
     const arenaPoi = (zone.current as VillageZone).pois.arena
     expect(arenaPoi).toBeDefined()
-    const wrapper = mount(ZoneActions, { global: { plugins: [pinia] } })
+    const wrapper = mount(ZoneActions, {
+      global: {
+        plugins: [pinia],
+      },
+    })
     wrapper.vm.openArena()
     expect(arena.arenaData).toBeNull()
     player.earnBadge('arena20')

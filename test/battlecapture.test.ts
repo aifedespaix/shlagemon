@@ -39,7 +39,9 @@ describe('battleCapture', () => {
       global: {
         plugins: [pinia],
         stubs: ['ImageByBackground', 'ShlagemonImage'],
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 
@@ -67,11 +69,18 @@ describe('battleCapture', () => {
     const stopBattle = vi.fn()
 
     const wrapper = mount(BattleCapture, {
-      props: { enemy, enemyHp: enemy.hp, playerHp: 100, stopBattle },
+      props: {
+        enemy,
+        enemyHp: enemy.hp,
+        playerHp: 100,
+        stopBattle,
+      },
       global: {
         plugins: [pinia],
         stubs: ['ImageByBackground', 'ShlagemonImage'],
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

@@ -5,7 +5,7 @@ en:
       responses:
         next: Continue
     step2:
-      text: 'Yet the Shlagedex counts 170 slots—six legendary specimens refuse to show up.'
+      text: Yet the Shlagedex counts 170 slots—six legendary specimens refuse to show up.
       responses:
         back: Back
         next: More
@@ -58,7 +58,7 @@ fr:
         back: Retour
         next: Et alors ?
     step5:
-      text: 'Viens avec tes notes et tes champions ; nous fabriquerons des capteurs dignes de leur puanteur légendaire.'
+      text: Viens avec tes notes et tes champions ; nous fabriquerons des capteurs dignes de leur puanteur légendaire.
       responses:
         back: Retour
         next: Où les trouver ?

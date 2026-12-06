@@ -8,7 +8,9 @@ const { t } = useI18n()
 
 // Visual effect if item is a capture ball
 const ballFilter = computed(() =>
-  'catchBonus' in props.item ? { filter: `hue-rotate(${ballHues[props.item.id]})` } : {},
+  'catchBonus' in props.item
+    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
+    : {},
 )
 </script>
 
@@ -21,9 +23,9 @@ const ballFilter = computed(() =>
           class="h-full w-full" :class="[props.item.iconClass, props.item.icon]"
         />
         <img
+          v-else-if="props.item.image"
           loading="lazy"
           decoding="async"
-          v-else-if="props.item.image"
           :src="props.item.image"
           :alt="t(props.item.name)"
           class="h-full w-full object-contain"

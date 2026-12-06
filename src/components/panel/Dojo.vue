@@ -23,7 +23,11 @@ function createIntro(next: () => void): DialogNode[] {
       id: 'intro',
       text: t('components.panel.Dojo.intro'),
       responses: [
-        { label: t('components.ui.Infos.ok'), type: 'primary', action: next },
+        {
+          label: t('components.ui.Infos.ok'),
+          type: 'primary',
+          action: next,
+        },
       ],
     },
   ]
@@ -33,7 +37,9 @@ const selected = ref<DexShlagemon | null>(null)
 const selectorOpen = ref(false)
 const points = ref<number>(1)
 const clamp = (val: number, min: number, max: number): number => Math.min(max, Math.max(min, val))
-const safeMax = computed<number>(() => (selected.value ? Math.max(1, 100 - selected.value.rarity) : 1))
+const safeMax = computed<number>(() => (selected.value
+  ? Math.max(1, 100 - selected.value.rarity)
+  : 1))
 
 const base = computed<number>(() => selected.value ? selected.value.rarity : 0)
 
@@ -45,7 +51,9 @@ const targetValue = computed<number>({
   },
 })
 
-const job = computed(() => (selected.value ? dojo.getJob(selected.value.id) : null))
+const job = computed(() => (selected.value
+  ? dojo.getJob(selected.value.id)
+  : null))
 const isRunning = computed<boolean>(() => job.value?.status === 'running')
 const isCompleted = computed<boolean>(() => job.value?.status === 'completed')
 
@@ -56,7 +64,11 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
       id: 'outro',
       text: t(`components.panel.Dojo.outro.${key}`),
       responses: [
-        { label: t('components.ui.Infos.ok'), type: 'valid', action: exit },
+        {
+          label: t('components.ui.Infos.ok'),
+          type: 'valid',
+          action: exit,
+        },
       ],
     },
   ]
@@ -72,7 +84,9 @@ watch(selected, () => {
   points.value = 1
 })
 
-const cost = computed<number>(() => (selected.value ? dojoTrainingCost(selected.value.rarity, clamp(points.value, 1, safeMax.value)) : 0))
+const cost = computed<number>(() => (selected.value
+  ? dojoTrainingCost(selected.value.rarity, clamp(points.value, 1, safeMax.value))
+  : 0))
 const durationMin = computed<number>(() => clamp(points.value, 1, safeMax.value))
 
 const remaining = computed<number>(() => {
@@ -85,7 +99,9 @@ const progress = computed<number>(() => {
     return 0
   const total = job.value.endsAt - job.value.startedAt
   const elapsed = Math.max(0, dojo.now - job.value.startedAt)
-  return total > 0 ? Math.min(100, Math.max(0, (elapsed / total) * 100)) : 0
+  return total > 0
+    ? Math.min(100, Math.max(0, (elapsed / total) * 100))
+    : 0
 })
 
 const remainingLabel = computed<string>(() => {
@@ -114,8 +130,12 @@ function setPointsFromSlider(val: number) {
   targetValue.value = val
 }
 function setPointsFromNumber(val: number | string) {
-  const n = typeof val === 'string' ? Number(val) : val
-  targetValue.value = Number.isFinite(n) ? Math.trunc(n as number) : base.value
+  const n = typeof val === 'string'
+    ? Number(val)
+    : val
+  targetValue.value = Number.isFinite(n)
+    ? Math.trunc(n as number)
+    : base.value
 }
 /** Raccourcis +/- via clavier pour affiner rapidement */
 

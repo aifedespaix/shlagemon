@@ -8,7 +8,9 @@ describe('i18n ssg locale', () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     installI18n({
-      app: { use: () => {} } as any,
+      app: {
+        use: () => {},
+      } as any,
       isClient: false,
       routePath: '/fr/about',
     } as any)
@@ -23,7 +25,9 @@ describe('i18n ssg locale', () => {
     setActivePinia(pinia)
     expect(() =>
       installI18n({
-        app: { use: () => {} } as any,
+        app: {
+          use: () => {},
+        } as any,
         isClient: false,
       } as any),
     ).not.toThrow()

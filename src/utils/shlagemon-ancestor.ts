@@ -19,7 +19,9 @@ export function findRootAncestorId(id: string): string {
   // Walk backward until no previous evolution is found.
   while (true) {
     const previous = allShlagemons.find((candidate) => {
-      const evolutions = candidate.evolutions ?? (candidate.evolution ? [candidate.evolution] : [])
+      const evolutions = candidate.evolutions ?? (candidate.evolution
+        ? [candidate.evolution]
+        : [])
       return evolutions.some(e => e.base.id === current!.id)
     })
     if (!previous)

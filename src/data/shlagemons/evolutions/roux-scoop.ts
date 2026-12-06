@@ -7,7 +7,10 @@ export const rouxScoop: BaseShlagemon = {
   name: 'data.shlagemons.evolutions.roux-scoop.name',
   description: 'data.shlagemons.evolutions.roux-scoop.description',
   types: [shlagemonTypes.normal, shlagemonTypes.vol],
-  evolution: { base: rouxPignolage, condition: { type: 'lvl', value: 36 } },
+  evolution: {
+    base: rouxPignolage,
+    condition: { type: 'lvl', value: 36 },
+  },
   speciality: 'evolution0',
 }
 export default rouxScoop

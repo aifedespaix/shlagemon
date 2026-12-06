@@ -20,14 +20,38 @@ const { t } = useI18n()
 const sizeStyle = computed(() => {
   switch (props.size) {
     case 'lg':
-      return { fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', padding: '0.4rem 1.1rem', borderRadius: '1.5rem', minWidth: '2.4rem', minHeight: '1.8rem' }
+      return {
+        fontSize: 'clamp(1.15rem, 2vw, 1.35rem)',
+        padding: '0.4rem 1.1rem',
+        borderRadius: '1.5rem',
+        minWidth: '2.4rem',
+        minHeight: '1.8rem',
+      }
     case 'base':
-      return { fontSize: 'clamp(1rem, 1.5vw, 1.13rem)', padding: '0.33rem 0.85rem', borderRadius: '1.2rem', minWidth: '2rem', minHeight: '1.5rem' }
+      return {
+        fontSize: 'clamp(1rem, 1.5vw, 1.13rem)',
+        padding: '0.33rem 0.85rem',
+        borderRadius: '1.2rem',
+        minWidth: '2rem',
+        minHeight: '1.5rem',
+      }
     case 'sm':
-      return { fontSize: 'clamp(0.88rem, 1vw, 1rem)', padding: '0.26rem 0.65rem', borderRadius: '1rem', minWidth: '1.6rem', minHeight: '1.18rem' }
+      return {
+        fontSize: 'clamp(0.88rem, 1vw, 1rem)',
+        padding: '0.26rem 0.65rem',
+        borderRadius: '1rem',
+        minWidth: '1.6rem',
+        minHeight: '1.18rem',
+      }
     default: // xs
       // ➜ bien plus petit : micro-badge style "tag"
-      return { fontSize: 'clamp(0.70rem, 0.7vw, 0.85rem)', padding: '0.13rem 0.38rem', borderRadius: '0.7rem', minWidth: '1.1rem', minHeight: '0.9rem' }
+      return {
+        fontSize: 'clamp(0.70rem, 0.7vw, 0.85rem)',
+        padding: '0.13rem 0.38rem',
+        borderRadius: '0.7rem',
+        minWidth: '1.1rem',
+        minHeight: '0.9rem',
+      }
   }
 })
 
@@ -40,7 +64,9 @@ const textColor = computed(() => {
   // YIQ contrast
   const yiq = (r * 299 + g * 587 + b * 114) / 1000
   // Force le blanc ou le noir, pas d’ajustement couleur ici, pour la lisibilité stricte
-  return yiq >= 160 ? '#1a1a1a' : '#fff'
+  return yiq >= 160
+    ? '#1a1a1a'
+    : '#fff'
 })
 
 const typeName = computed(() => t(props.value.name))

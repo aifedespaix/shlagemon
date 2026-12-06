@@ -8,7 +8,15 @@ import { useDexDetailModalStore } from '../src/stores/dexDetailModal'
 import { useDexInfoModalStore } from '../src/stores/dexInfoModal'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 
-const messages = { en: { components: { battle: { Shlagemon: { infoTooltip: 'info' } } } } }
+const messages = {
+  en: {
+    components: {
+      battle: {
+        Shlagemon: { infoTooltip: 'info' },
+      },
+    },
+  },
+}
 
 describe('battle shlagemon info button', () => {
   it('opens detail modal when shlagemon belongs to player', async () => {
@@ -32,7 +40,9 @@ describe('battle shlagemon info button', () => {
           ShlagemonImage: true,
           UiProgressBar: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 
@@ -61,7 +71,9 @@ describe('battle shlagemon info button', () => {
           ShlagemonImage: true,
           UiProgressBar: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

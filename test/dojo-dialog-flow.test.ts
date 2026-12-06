@@ -15,7 +15,9 @@ class ResizeObserver {
 vi.stubGlobal('ResizeObserver', ResizeObserver)
 
 vi.mock('../src/modules/toast', () => ({
-  toast: { success: vi.fn() },
+  toast: {
+    success: vi.fn(),
+  },
 }))
 
 vi.mock('../src/stores/audio', () => ({
@@ -27,11 +29,15 @@ vi.mock('../src/stores/audio', () => ({
 }))
 
 vi.mock('../src/stores/zone', () => ({
-  useZoneStore: () => ({ current: { id: 'zone', type: 'sauvage' } }),
+  useZoneStore: () => ({
+    current: { id: 'zone', type: 'sauvage' },
+  }),
 }))
 
 vi.mock('../src/stores/mainPanel', () => ({
-  useMainPanelStore: () => ({ showVillage: vi.fn() }),
+  useMainPanelStore: () => ({
+    showVillage: vi.fn(),
+  }),
 }))
 
 vi.mock('../src/stores/game', () => ({
@@ -53,7 +59,9 @@ const running = ref(false)
 vi.mock('../src/stores/dojo', () => ({
   dojoTrainingCost: vi.fn(() => 0),
   useDojoStore: () => ({
-    getJob: vi.fn((id: string) => (running.value ? { monId: id, status: 'running' } : null)),
+    getJob: vi.fn((id: string) => (running.value
+      ? { monId: id, status: 'running' }
+      : null)),
     remainingMs: vi.fn(() => 0),
     progressRatio: vi.fn(() => 0),
     startTraining: vi.fn(() => ({ ok: true })),
@@ -69,7 +77,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Dojo: {
@@ -92,7 +102,11 @@ const globalStubs = {
   UiCurrencyAmount: { template: '<span />' },
   UiModal: { template: '<div><slot /></div>' },
   ShlagemonSelectModal: { template: '<div />' },
-  UiNumberInput: { props: ['modelValue'], emits: ['update:modelValue', 'input'], template: '<input :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value); $emit(\'input\', $event.target.value)" />' },
+  UiNumberInput: {
+    props: ['modelValue'],
+    emits: ['update:modelValue', 'input'],
+    template: '<input :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value); $emit(\'input\', $event.target.value)" />',
+  },
   ShlagemonImage: { template: '<div />' },
   CharacterImage: { template: '<div />' },
   UiTypingText: {
@@ -108,7 +122,9 @@ const globalStubs = {
 function mountDojo() {
   return mount(Dojo, {
     global: {
-      plugins: [createI18nInstance()],
+      plugins: [
+        createI18nInstance(),
+      ],
       stubs: globalStubs,
       components: { PoiDialogFlow, DialogBox },
     },

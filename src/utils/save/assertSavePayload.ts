@@ -31,7 +31,7 @@ export function assertSavePayload(value: unknown): asserts value is SavePayload 
   const { version, data, checksum } = value as Record<string, unknown>
 
   if (!Number.isInteger(version))
-    throw new Error('Invalid save payload: missing version')
+    throw new TypeError('Invalid save payload: missing version')
   if (version !== SAVE_VERSION)
     throw new Error(`Unsupported save version: ${version}`)
 

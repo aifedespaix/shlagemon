@@ -34,8 +34,16 @@ const dialogTree = computed<DialogNode[]>(() => [
     id: 'start',
     text: t('components.dialog.ArenaDefeatDialog.steps.step1.text'),
     responses: [
-      { label: t('components.dialog.ArenaDefeatDialog.steps.step1.responses.retry'), type: 'valid', action: retry },
-      { label: t('components.dialog.ArenaDefeatDialog.steps.step1.responses.quit'), type: 'danger', action: quit },
+      {
+        label: t('components.dialog.ArenaDefeatDialog.steps.step1.responses.retry'),
+        type: 'valid',
+        action: retry,
+      },
+      {
+        label: t('components.dialog.ArenaDefeatDialog.steps.step1.responses.quit'),
+        type: 'danger',
+        action: quit,
+      },
     ],
   },
 ])

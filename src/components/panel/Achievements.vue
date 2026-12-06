@@ -7,14 +7,32 @@ const filter = useAchievementsFilterStore()
 const { t } = useI18n()
 const { translate } = useTranslate()
 const statusOptions = [
-  { label: t('components.panel.Achievements.all'), value: 'all' },
-  { label: t('components.panel.Achievements.unlocked'), value: 'unlocked' },
-  { label: t('components.panel.Achievements.locked'), value: 'locked' },
+  {
+    label: t('components.panel.Achievements.all'),
+    value: 'all',
+  },
+  {
+    label: t('components.panel.Achievements.unlocked'),
+    value: 'unlocked',
+  },
+  {
+    label: t('components.panel.Achievements.locked'),
+    value: 'locked',
+  },
 ]
 const sortOptions = [
-  { label: t('components.panel.Achievements.sort.name'), value: 'name' },
-  { label: t('components.panel.Achievements.sort.date'), value: 'date' },
-  { label: t('components.panel.Achievements.sort.progress'), value: 'progress' },
+  {
+    label: t('components.panel.Achievements.sort.name'),
+    value: 'name',
+  },
+  {
+    label: t('components.panel.Achievements.sort.date'),
+    value: 'date',
+  },
+  {
+    label: t('components.panel.Achievements.sort.progress'),
+    value: 'progress',
+  },
 ] as const
 
 const list = computed(() => {
@@ -48,8 +66,12 @@ const sortedList = computed(() => {
       arr.sort((a, b) => {
         const pa = store.getProgress(a.id)
         const pb = store.getProgress(b.id)
-        const va = pa ? pa.value / pa.max : 0
-        const vb = pb ? pb.value / pb.max : 0
+        const va = pa
+          ? pa.value / pa.max
+          : 0
+        const vb = pb
+          ? pb.value / pb.max
+          : 0
         return va - vb
       })
       break
@@ -63,7 +85,9 @@ onMounted(() => store.markAllSeen())
 watch(() => store.unlockedList.length, store.markAllSeen)
 
 function toggleItem(id: string) {
-  openedId.value = openedId.value === id ? null : id
+  openedId.value = openedId.value === id
+    ? null
+    : id
 }
 </script>
 

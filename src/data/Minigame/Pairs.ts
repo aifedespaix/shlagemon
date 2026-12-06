@@ -19,7 +19,11 @@ export const shlagPairsMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.Pairs.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Pairs.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.Pairs.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.Pairs.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const shlagPairsMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.Pairs.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Pairs.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Pairs.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const shlagPairsMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.Pairs.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Pairs.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.Pairs.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Pairs.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.Pairs.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

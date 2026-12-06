@@ -7,7 +7,9 @@ const shortcuts = useShortcutsStore()
 const { t } = useI18n()
 const capture = ref<InstanceType<typeof UiKeyCapture> | null>(null)
 
-const itemName = computed(() => modal.current ? t(modal.current.name) : '')
+const itemName = computed(() => modal.current
+  ? t(modal.current.name)
+  : '')
 
 watch(() => modal.isVisible, (visible) => {
   if (!visible)
@@ -35,9 +37,9 @@ function assign(key: string) {
           :class="[modal.current.iconClass, modal.current.icon]"
         />
         <img
+          v-else-if="modal.current?.image"
           loading="lazy"
           decoding="async"
-          v-else-if="modal.current?.image"
           :src="modal.current.image"
           :alt="itemName"
           class="h-10 w-10 object-contain"

@@ -6,7 +6,10 @@ import { useFaintAutoEmit } from '../src/composables/useFaintAutoEmit'
 const visibility = ref<'visible' | 'hidden'>('visible')
 vi.mock('@vueuse/core', async () => {
   const actual = await vi.importActual<typeof import('@vueuse/core')>('@vueuse/core')
-  return { ...actual, useDocumentVisibility: () => visibility }
+  return {
+    ...actual,
+    useDocumentVisibility: () => visibility,
+  }
 })
 
 describe('useFaintAutoEmit', () => {

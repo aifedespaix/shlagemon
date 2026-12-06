@@ -10,7 +10,9 @@ export const useItemUsageStore = defineStore('itemUsage', () => {
 
   const unusedItemCount = computed(() =>
     Object.entries(inventory.items)
-      .reduce((acc, [id, qty]) => acc + ((qty ?? 0) > 0 && !used.value[id] ? 1 : 0), 0),
+      .reduce((acc, [id, qty]) => acc + ((qty ?? 0) > 0 && !used.value[id]
+        ? 1
+        : 0), 0),
   )
 
   function markUsed(id: string) {
@@ -28,7 +30,14 @@ export const useItemUsageStore = defineStore('itemUsage', () => {
     used.value = {}
   }
 
-  return { used, hasUnusedItem, unusedItemCount, markUsed, markAllUsed, reset }
+  return {
+    used,
+    hasUnusedItem,
+    unusedItemCount,
+    markUsed,
+    markAllUsed,
+    reset,
+  }
 }, {
   persist: true,
 })

@@ -14,12 +14,11 @@ import DuplicateRarityDialog from '~/components/dialog/DuplicateRarityDialog.vue
 import EggBoxDialog from '~/components/dialog/EggBoxDialog.vue'
 import FirstLossDialog from '~/components/dialog/FirstLossDialog.vue'
 import HalfDexDialog from '~/components/dialog/HalfDexDialog.vue'
-import LaboratoryUnlockDialog from '~/components/dialog/LaboratoryUnlockDialog.vue'
-import LaboratoryFinaleInvitationDialog from '~/components/dialog/LaboratoryFinaleInvitationDialog.vue'
-import { allShlagemons } from '~/data/shlagemons'
 import InventoryIntroDialog from '~/components/dialog/InventoryIntroDialog.vue'
 import KingLossDialog from '~/components/dialog/KingLossDialog.vue'
 import KingUnlockDialog from '~/components/dialog/KingUnlockDialog.vue'
+import LaboratoryFinaleInvitationDialog from '~/components/dialog/LaboratoryFinaleInvitationDialog.vue'
+import LaboratoryUnlockDialog from '~/components/dialog/LaboratoryUnlockDialog.vue'
 import Level5Dialog from '~/components/dialog/Level5Dialog.vue'
 import NewZoneDialog from '~/components/dialog/NewZoneDialog.vue'
 import OdorElixirDialog from '~/components/dialog/OdorElixirDialog.vue'
@@ -44,9 +43,10 @@ import {
   vitalityRing,
 } from '~/data/items/wearables/vitalityRing'
 import { advancedXpRing, xpAmulet, xpRing } from '~/data/items/wearables/xpRing'
+import { allShlagemons } from '~/data/shlagemons'
+import { useLaboratoryStore } from '~/stores/laboratory'
 import { useMobileTabStore } from '~/stores/mobileTab'
 import { useUIStore } from '~/stores/ui'
-import { useLaboratoryStore } from '~/stores/laboratory'
 
 interface WearableItemDialogProps {
   item: WearableItem
@@ -215,7 +215,12 @@ export const useDialogStore = defineStore('dialog', () => {
       component: markRaw(EggBoxDialog),
       condition: () =>
         !box.unlocked
-        && ['oeuf-feu', 'oeuf-eau', 'oeuf-herbe', 'oeuf-foudre'].some(id => inventory.items[id])
+        && [
+          'oeuf-feu',
+          'oeuf-eau',
+          'oeuf-herbe',
+          'oeuf-foudre',
+        ].some(id => inventory.items[id])
         && panel.current !== 'miniGame',
     },
     {
@@ -328,7 +333,15 @@ export const useDialogStore = defineStore('dialog', () => {
     done.value = {}
   }
 
-  return { done, isDone, markDone, reset, resetArenaDialogs, dialogs, isDialogVisible }
+  return {
+    done,
+    isDone,
+    markDone,
+    reset,
+    resetArenaDialogs,
+    dialogs,
+    isDialogVisible,
+  }
 }, {
   persist: true,
 })

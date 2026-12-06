@@ -20,11 +20,36 @@ export const manifest = {
   dir: 'ltr',
 
   icons: [
-    { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png', purpose: 'any' },
-    { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-    { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-    { src: '/maskable_icon_x192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-    { src: '/maskable_icon_x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    {
+      src: '/pwa-64x64.png',
+      sizes: '64x64',
+      type: 'image/png',
+      purpose: 'any',
+    },
+    {
+      src: '/pwa-192x192.png',
+      sizes: '192x192',
+      type: 'image/png',
+      purpose: 'any',
+    },
+    {
+      src: '/pwa-512x512.png',
+      sizes: '512x512',
+      type: 'image/png',
+      purpose: 'any',
+    },
+    {
+      src: '/maskable_icon_x192.png',
+      sizes: '192x192',
+      type: 'image/png',
+      purpose: 'maskable',
+    },
+    {
+      src: '/maskable_icon_x512.png',
+      sizes: '512x512',
+      type: 'image/png',
+      purpose: 'maskable',
+    },
   ],
 
   screenshots: [
@@ -42,7 +67,9 @@ export const manifest = {
   file_handlers: [
     {
       action: '/save/import',
-      accept: { 'application/x-shlag': ['.shlag'] },
+      accept: {
+        'application/x-shlag': ['.shlag'],
+      },
     },
   ],
 } satisfies Partial<ManifestOptions>

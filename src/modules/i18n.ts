@@ -78,7 +78,9 @@ export const install: UserModule = async ({ app, isClient, routePath, router }) 
     pathLocale = routePath.split('/')[1] as Locale
 
   const locale: Locale
-    = (pathLocale && availableLocales.includes(pathLocale)) ? pathLocale : defaultLocale
+    = (pathLocale && availableLocales.includes(pathLocale))
+      ? pathLocale
+      : defaultLocale
 
   localeStore.setLocale(locale)
   await loadLanguageAsync(locale)

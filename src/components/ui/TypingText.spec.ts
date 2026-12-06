@@ -16,7 +16,9 @@ describe('ui TypingText', () => {
 
   it('types characters at configured speed and plays SFX once per character', async () => {
     vi.useFakeTimers()
-    const wrapper = mount(TypingText, { props: { text: 'abc', speed: 10 } })
+    const wrapper = mount(TypingText, {
+      props: { text: 'abc', speed: 10 },
+    })
 
     expect(wrapper.text()).toBe('a')
     expect(playTypingSfx).toHaveBeenCalledTimes(1)
@@ -34,7 +36,9 @@ describe('ui TypingText', () => {
 
   it('cancels pending timer when text changes', async () => {
     vi.useFakeTimers()
-    const wrapper = mount(TypingText, { props: { text: 'ab', speed: 10 } })
+    const wrapper = mount(TypingText, {
+      props: { text: 'ab', speed: 10 },
+    })
 
     expect(playTypingSfx).toHaveBeenCalledTimes(1)
 

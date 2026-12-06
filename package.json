@@ -58,6 +58,7 @@
     "@types/howler": "catalog:build",
     "@types/leaflet": "catalog:types",
     "@types/markdown-it-link-attributes": "catalog:types",
+    "@types/node": "catalog:types",
     "@types/nprogress": "catalog:types",
     "@types/three": "catalog:types",
     "@unocss/eslint-config": "catalog:build",

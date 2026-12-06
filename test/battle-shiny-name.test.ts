@@ -6,7 +6,15 @@ import BattleShlagemon from '../src/components/battle/Shlagemon.vue'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 
-const messages = { en: { components: { battle: { Shlagemon: { infoTooltip: 'info' } } } } }
+const messages = {
+  en: {
+    components: {
+      battle: {
+        Shlagemon: { infoTooltip: 'info' },
+      },
+    },
+  },
+}
 
 describe('battle shlagemon shiny name', () => {
   it('adds rainbow class when shlagemon is shiny', () => {
@@ -29,7 +37,9 @@ describe('battle shlagemon shiny name', () => {
           ShlagemonImage: true,
           UiProgressBar: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

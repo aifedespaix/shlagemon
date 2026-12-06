@@ -12,7 +12,14 @@ describe('capture potion', () => {
     const mon = dex.createShlagemon(carapouffe)
     dex.setActiveShlagemon(mon)
 
-    const ball = { id: 'test', name: 't', description: '', price: 0, catchBonus: 1, animation: '' }
+    const ball = {
+      id: 'test',
+      name: 't',
+      description: '',
+      price: 0,
+      catchBonus: 1,
+      animation: '',
+    }
     mon.hpCurrent = 0
     mon.rarity = 99
     vi.spyOn(Math, 'random').mockReturnValue(0.1)

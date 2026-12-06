@@ -16,8 +16,12 @@
 export function observeTooltipAccessibility(
   root: Document | HTMLElement = document,
 ): MutationObserver {
-  const container = root instanceof Document ? root.body : root
-  const doc = root instanceof Document ? root : root.ownerDocument ?? document
+  const container = root instanceof Document
+    ? root.body
+    : root
+  const doc = root instanceof Document
+    ? root
+    : root.ownerDocument ?? document
 
   /**
    * Applies `tabindex` and `inert` attributes based on the current

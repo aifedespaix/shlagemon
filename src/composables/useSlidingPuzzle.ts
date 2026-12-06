@@ -13,7 +13,9 @@ export interface SlidingPuzzle {
 export type PuzzleDirection = 'up' | 'down' | 'left' | 'right'
 
 export function useSlidingPuzzle(size: number | Ref<number>) {
-  const sizeRef = isRef(size) ? size : ref(size)
+  const sizeRef = isRef(size)
+    ? size
+    : ref(size)
   const tiles = ref<number[]>([])
   const emptyIndex = ref(0)
   const image = ref('')
@@ -45,7 +47,12 @@ export function useSlidingPuzzle(size: number | Ref<number>) {
   async function shuffleBoard(moves = 50, delay = 50) {
     shuffling.value = true
     solved.value = false
-    const opposites: Record<PuzzleDirection, PuzzleDirection> = { up: 'down', down: 'up', left: 'right', right: 'left' }
+    const opposites: Record<PuzzleDirection, PuzzleDirection> = {
+      up: 'down',
+      down: 'up',
+      left: 'right',
+      right: 'left',
+    }
     let lastDir: PuzzleDirection | null = null
     for (let i = 0; i < moves; i++) {
       const dirs = validDirections().filter(d => opposites[d] !== lastDir)

@@ -21,7 +21,11 @@ async function setup(routePath: string) {
     wrapper: mount({
       template: '<div></div>',
       setup: () => useLangSwitch(),
-    }, { global: { plugins: [router, pinia] } }),
+    }, {
+      global: {
+        plugins: [router, pinia],
+      },
+    }),
   }
 }
 

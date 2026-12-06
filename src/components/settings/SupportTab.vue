@@ -84,7 +84,8 @@ function openLink(url: string) {
           @click="openLink(link.href)"
         >
           <span
-            :class="`${link.icon} text-xl transition-transform group-hover:scale-110 group-active:scale-90`"
+            class="text-xl transition-transform group-active:scale-90 group-hover:scale-110"
+            :class="link.icon"
             aria-hidden="true"
           />
           <span>{{ link.label }}</span>

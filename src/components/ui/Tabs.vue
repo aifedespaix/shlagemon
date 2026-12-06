@@ -47,7 +47,9 @@ watch(
   () => {
     if (props.tabs[active.value]?.disabled) {
       const idx = props.tabs.findIndex(t => !t.disabled)
-      active.value = idx === -1 ? 0 : idx
+      active.value = idx === -1
+        ? 0
+        : idx
     }
   },
   { immediate: true },
@@ -70,7 +72,9 @@ function onContextMenu(tab: Tab) {
 function select(i: number) {
   if (i === active.value || props.tabs[i]?.disabled)
     return
-  direction.value = i > active.value ? 'left' : 'right'
+  direction.value = i > active.value
+    ? 'left'
+    : 'right'
   active.value = i
 }
 function next() {
@@ -111,12 +115,16 @@ function tabBtnActive(i: number) {
     active.value === i
       ? 'font-bold border-sky-600 dark:border-sky-400 bg-sky-50 dark:bg-sky-900/60 text-sky-700 dark:text-sky-100 shadow-inner'
       : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200',
-    props.tabs[i].highlight && active.value !== i ? 'animate-pulse-alt animate-count-infinite' : '',
+    props.tabs[i].highlight && active.value !== i
+      ? 'animate-pulse-alt animate-count-infinite'
+      : '',
     props.tabs[i].disabled ? 'opacity-40 pointer-events-none' : '',
   ].join(' ')
 }
 
-const transitionName = computed(() => direction.value === 'left' ? 'slide-left' : 'slide-right')
+const transitionName = computed(() => direction.value === 'left'
+  ? 'slide-left'
+  : 'slide-right')
 
 const { t } = useI18n()
 </script>

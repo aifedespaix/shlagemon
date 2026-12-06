@@ -23,9 +23,13 @@ function generateArenaLineup(zoneId: string): BaseShlagemon[] {
       previous.push(z)
   }
   previous.reverse()
-  const lineup = previous.flatMap((z, i) => topShlagemons(z, i < 2 ? 1 : 2))
+  const lineup = previous.flatMap((z, i) => topShlagemons(z, i < 2
+    ? 1
+    : 2))
   const last = lineup[lineup.length - 1]
-  const evolutions = last?.evolutions ?? (last?.evolution ? [last.evolution] : [])
+  const evolutions = last?.evolutions ?? (last?.evolution
+    ? [last.evolution]
+    : [])
   const evo = evolutions[0]
   if (evo?.base)
     lineup[lineup.length - 1] = evo.base

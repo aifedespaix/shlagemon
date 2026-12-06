@@ -45,7 +45,14 @@ export const useMobileTabStore = defineStore('mobileTab', () => {
     last.value = null
   }
 
-  return { current, last, set, toggle, toggleGame, reset }
+  return {
+    current,
+    last,
+    set,
+    toggle,
+    toggleGame,
+    reset,
+  }
 }, {
   persist: true,
 })

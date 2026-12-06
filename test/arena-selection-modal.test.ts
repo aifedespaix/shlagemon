@@ -17,7 +17,12 @@ function createMon(id: string, level: number): DexShlagemon {
       types: [shlagemonTypes.normal],
       speciality: 'evolution0',
     },
-    baseStats: { hp: 10, attack: 10, defense: 10, smelling: 10 },
+    baseStats: {
+      hp: 10,
+      attack: 10,
+      defense: 10,
+      smelling: 10,
+    },
     captureDate: '',
     captureCount: 1,
     lvl: level,
@@ -54,7 +59,9 @@ function createI18nInstance() {
               level: 'lvl {n}',
             },
           },
-          shlagemon: { RarityInfo: { tooltip: '' } },
+          shlagemon: {
+            RarityInfo: { tooltip: '' },
+          },
         },
       },
     },
@@ -70,13 +77,17 @@ const globalStubs = {
   UiButton: { name: 'UiButton', template: '<button><slot /></button>' },
 }
 
-const globalDirectives = { tooltip: () => {} }
+const globalDirectives = {
+  tooltip: () => {},
+}
 
 function mountModal(props: Record<string, unknown>) {
   return mount(SelectionModal, {
     props,
     global: {
-      plugins: [createI18nInstance()],
+      plugins: [
+        createI18nInstance(),
+      ],
       stubs: globalStubs,
       directives: globalDirectives,
     },
@@ -104,7 +115,12 @@ describe('arena selection modal', () => {
     const first = createMon('first', 6)
     const second = createMon('second', 8)
 
-    const wrapper = mountModal({ mon: enemy, selected: [], initial: first, modelValue: true })
+    const wrapper = mountModal({
+      mon: enemy,
+      selected: [],
+      initial: first,
+      modelValue: true,
+    })
     expect(wrapper.text()).toContain('lvl 6')
 
     await wrapper.setProps({ initial: second })

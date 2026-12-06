@@ -22,19 +22,11 @@ const normalizedProgress = computed(() => clamp(props.progress, 0, safeThreshold
 const progressPercentage = computed(() => (normalizedProgress.value / safeThreshold.value) * 100)
 const remainingPoints = computed(() => Math.max(safeThreshold.value - normalizedProgress.value, 0))
 
-const progressLabel = computed(() => t('components.panel.Laboratory.researchBar.progress', {
-  current: n(normalizedProgress.value),
-  total: n(safeThreshold.value),
-}))
-
 const statusLabel = computed(() => (props.ready
   ? t('components.panel.Laboratory.researchBar.ready')
-  : t('components.panel.Laboratory.researchBar.remaining', { remaining: n(remainingPoints.value) })
-))
-
-const rewardLabel = computed(() => (props.reward > 0
-  ? t('components.panel.Laboratory.researchBar.reward', { amount: n(props.reward) })
-  : ''
+  : t('components.panel.Laboratory.researchBar.remaining', {
+      remaining: n(remainingPoints.value),
+    })
 ))
 
 const roundedProgress = computed(() => Math.round(normalizedProgress.value))

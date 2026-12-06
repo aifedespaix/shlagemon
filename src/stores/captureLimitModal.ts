@@ -10,5 +10,10 @@ export const useCaptureLimitModalStore = defineStore('captureLimitModal', () => 
     openModal()
   }
 
-  return { isVisible, requiredLevel, open, close }
+  return {
+    isVisible,
+    requiredLevel,
+    open,
+    close,
+  }
 })

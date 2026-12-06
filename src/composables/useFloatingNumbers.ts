@@ -104,7 +104,9 @@ export function useFloatingNumbers(hp: Ref<number>, visible: Ref<boolean>) {
     for (const { delta } of batch) {
       if (delta === 0)
         continue
-      const kind: FloatingKind = delta < 0 ? 'damage' : 'heal'
+      const kind: FloatingKind = delta < 0
+        ? 'damage'
+        : 'heal'
       const amount = Math.abs(delta)
       let dx = 0
       let dy = 0
@@ -121,9 +123,13 @@ export function useFloatingNumbers(hp: Ref<number>, visible: Ref<boolean>) {
         dy = -((baseRise + extraRise + Math.random() * 10) * 0.5)
         const magnitude = 4 + Math.random() * 6
         rotation = Math.round(magnitude * Math.sign(dx))
-        const average = damageCount > 0 ? totalDamage / damageCount : amount
+        const average = damageCount > 0
+          ? totalDamage / damageCount
+          : amount
         const ratio = amount / average
-        scale = ratio < 1 ? 1 : Math.min(ratio, 3)
+        scale = ratio < 1
+          ? 1
+          : Math.min(ratio, 3)
         totalDamage += amount
         damageCount++
       }

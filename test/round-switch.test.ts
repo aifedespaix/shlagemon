@@ -62,7 +62,9 @@ describe('round battle switching', () => {
           ShlagemonXpBar: true,
           BattleShlagemon: { template: '<div />' },
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
     await nextTick()
@@ -102,7 +104,9 @@ describe('round battle switching', () => {
           ShlagemonXpBar: true,
           BattleShlagemon: { template: '<div />' },
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
     await nextTick()

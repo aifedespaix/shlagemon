@@ -9,7 +9,10 @@ import { localizedRoutes } from '../src/router/localizedRoutes'
 
 async function renderHead(path: string, routes: RouteRecordRaw[]) {
   const head = createHead()
-  const router = createRouter({ history: createMemoryHistory(), routes })
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes,
+  })
   router.push(path)
   await router.isReady()
 
@@ -31,8 +34,18 @@ async function renderHead(path: string, routes: RouteRecordRaw[]) {
 describe('useSeoHead', () => {
   it('generates links for home with root x-default', async () => {
     const routes: RouteRecordRaw[] = [
-      { path: '/fr', name: 'fr-home', component: { template: '<div />' }, meta: { locale: 'fr' } },
-      { path: '/en', name: 'en-home', component: { template: '<div />' }, meta: { locale: 'en' } },
+      {
+        path: '/fr',
+        name: 'fr-home',
+        component: { template: '<div />' },
+        meta: { locale: 'fr' },
+      },
+      {
+        path: '/en',
+        name: 'en-home',
+        component: { template: '<div />' },
+        meta: { locale: 'en' },
+      },
     ]
 
     const head = await renderHead('/fr', routes)
@@ -45,8 +58,18 @@ describe('useSeoHead', () => {
 
   it('uses default locale for x-default on internal pages', async () => {
     const routes: RouteRecordRaw[] = [
-      { path: '/fr/shlagedex', name: 'fr-shlagedex', component: { template: '<div />' }, meta: { locale: 'fr' } },
-      { path: '/en/shlagedex', name: 'en-shlagedex', component: { template: '<div />' }, meta: { locale: 'en' } },
+      {
+        path: '/fr/shlagedex',
+        name: 'fr-shlagedex',
+        component: { template: '<div />' },
+        meta: { locale: 'fr' },
+      },
+      {
+        path: '/en/shlagedex',
+        name: 'en-shlagedex',
+        component: { template: '<div />' },
+        meta: { locale: 'en' },
+      },
     ]
 
     const head = await renderHead('/fr/shlagedex', routes)
@@ -74,8 +97,18 @@ describe('useSeoHead', () => {
 
     it('falls back to best available locale', async () => {
       const routes: RouteRecordRaw[] = [
-        { path: '/en/partial', name: 'en-partial', component: { template: '<div />' }, meta: { locale: 'en' } },
-        { path: '/fr/partial', name: 'fr-partial', component: { template: '<div />' }, meta: { locale: 'fr' } },
+        {
+          path: '/en/partial',
+          name: 'en-partial',
+          component: { template: '<div />' },
+          meta: { locale: 'en' },
+        },
+        {
+          path: '/fr/partial',
+          name: 'fr-partial',
+          component: { template: '<div />' },
+          meta: { locale: 'fr' },
+        },
       ]
 
       const head = await renderHead('/fr/partial', routes)

@@ -40,7 +40,13 @@ describe('trainer battle healing', () => {
     const wrapper = mount(TrainerBattle, {
       global: {
         plugins: [pinia],
-        stubs: ['BattleRound', 'BattleHeader', 'CharacterImage', 'Button', 'ImageByBackground'],
+        stubs: [
+          'BattleRound',
+          'BattleHeader',
+          'CharacterImage',
+          'Button',
+          'ImageByBackground',
+        ],
       },
     })
 

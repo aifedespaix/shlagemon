@@ -104,7 +104,10 @@ describe('king potion', () => {
     store.equip('special-potion')
     const wrapper = mount(KingPotionButton, {
       props: { enemy },
-      global: { plugins: [pinia], stubs: ['UiButton'] },
+      global: {
+        plugins: [pinia],
+        stubs: ['UiButton'],
+      },
     })
     const spy = vi.spyOn(store, 'activate')
     await wrapper.trigger('pointerdown')

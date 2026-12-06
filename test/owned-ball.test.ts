@@ -41,7 +41,9 @@ describe('battle round enemy owned indicator', () => {
           ShlagemonImage: true,
           UiProgressBar: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
     await nextTick()

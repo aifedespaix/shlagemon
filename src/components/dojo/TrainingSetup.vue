@@ -22,7 +22,7 @@ interface Props {
 }
 const props = defineProps<Props>()
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'update:points', value: number): void
   (e: 'slider-input', value: number): void
   (e: 'number-input', value: number | string): void

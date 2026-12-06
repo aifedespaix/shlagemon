@@ -4,7 +4,9 @@
  */
 export function createModalStore(tab?: MobileTab) {
   const isVisible = ref(false)
-  const mobile = tab ? useMobileTabStore() : undefined
+  const mobile = tab
+    ? useMobileTabStore()
+    : undefined
 
   function open() {
     if (tab)

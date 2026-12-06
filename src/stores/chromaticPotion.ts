@@ -44,5 +44,12 @@ export const useChromaticPotionStore = defineStore('chromaticPotion', () => {
     return true
   }
 
-  return { current, isVisible, availableMons, open, close, useOn }
+  return {
+    current,
+    isVisible,
+    availableMons,
+    open,
+    close,
+    useOn,
+  }
 })

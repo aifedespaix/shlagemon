@@ -19,7 +19,9 @@ describe('uiListItem', () => {
   })
 
   it('handles disabled state', () => {
-    const wrapper = mount(UiListItem, { props: { disabled: true } })
+    const wrapper = mount(UiListItem, {
+      props: { disabled: true },
+    })
     expect(wrapper.attributes('aria-disabled')).toBe('true')
     expect(wrapper.attributes('tabindex')).toBe('-1')
   })

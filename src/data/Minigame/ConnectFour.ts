@@ -19,7 +19,11 @@ export const connectFourMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.ConnectFour.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.ConnectFour.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.ConnectFour.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const connectFourMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.ConnectFour.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.ConnectFour.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const connectFourMiniGame: MiniGameDefinition = {
         id: 'draw',
         text: i18n.global.t('data.Minigame.ConnectFour.drawText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.ConnectFour.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.ConnectFour.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]
@@ -63,8 +79,16 @@ export const connectFourMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.ConnectFour.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.ConnectFour.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.ConnectFour.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.ConnectFour.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

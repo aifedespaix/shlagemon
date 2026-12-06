@@ -21,7 +21,9 @@ describe('main panel hydration', () => {
     const zone = useZoneStore()
     const panel = useMainPanelStore()
 
-    const expected = zone.current.type === 'village' ? 'village' : 'battle'
+    const expected = zone.current.type === 'village'
+      ? 'village'
+      : 'battle'
     expect(panel.current).toBe(expected)
   })
 })

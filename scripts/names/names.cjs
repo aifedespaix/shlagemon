@@ -24,8 +24,12 @@ function extractEntries(dir) {
       const content = fs.readFileSync(fullPath, 'utf8')
       const id = content.match(/id:\s*'([^']+)'/)
       const name = content.match(/name:\s*'((?:\\'|[^'])+)'/)
-      if (id && name)
-        entries.push({ id: id[1], name: name[1].replace(/\\'/g, '\'') })
+      if (id && name) {
+        entries.push({
+          id: id[1],
+          name: name[1].replace(/\\'/g, '\''),
+        })
+      }
     }
   }
 

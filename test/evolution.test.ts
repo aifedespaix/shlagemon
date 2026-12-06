@@ -101,7 +101,10 @@ describe('evolution', () => {
       description: '',
       types: [shlagemonTypes.psy],
       speciality: 'evolution1',
-      evolution: { base: stage3, condition: { type: 'lvl', value: 3 } },
+      evolution: {
+        base: stage3,
+        condition: { type: 'lvl', value: 3 },
+      },
     }
     const stage1: BaseShlagemon = {
       id: 'stage1',
@@ -109,7 +112,10 @@ describe('evolution', () => {
       description: '',
       types: [shlagemonTypes.psy],
       speciality: 'evolution0',
-      evolution: { base: stage2, condition: { type: 'lvl', value: 2 } },
+      evolution: {
+        base: stage2,
+        condition: { type: 'lvl', value: 2 },
+      },
     }
     const mon = dex.createShlagemon(stage1)
     const spy = vi.spyOn(evo, 'requestEvolution').mockResolvedValue(true)
@@ -130,7 +136,10 @@ describe('evolution', () => {
       types: [shlagemonTypes.psy],
       speciality: 'evolution0',
     }
-    self.evolution = { base: self, condition: { type: 'lvl', value: 2 } }
+    self.evolution = {
+      base: self,
+      condition: { type: 'lvl', value: 2 },
+    }
     const mon = dex.createShlagemon(self)
     const spy = vi.spyOn(evo, 'requestEvolution')
     await dex.gainXp(mon, xpForLevel(1))

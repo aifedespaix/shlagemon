@@ -8,7 +8,10 @@ export const barbeBizarre: BaseShlagemon = {
   description: 'data.shlagemons.evolutions.barbe-bizarre.description',
 
   types: [shlagemonTypes.plante],
-  evolution: { base: floripute, condition: { type: 'lvl', value: 36 } },
+  evolution: {
+    base: floripute,
+    condition: { type: 'lvl', value: 36 },
+  },
   speciality: 'evolution0',
 }
 export default barbeBizarre

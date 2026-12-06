@@ -19,7 +19,7 @@ function walk(dir, files = []) {
 
 function merge(target, source) {
   for (const key in source) {
-    if (Object.prototype.hasOwnProperty.call(source, key)) {
+    if (Object.hasOwn(source, key)) {
       if (target[key] && typeof target[key] === 'object' && typeof source[key] === 'object')
         merge(target[key], source[key])
       else

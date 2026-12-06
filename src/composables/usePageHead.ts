@@ -47,8 +47,14 @@ export function usePageHead(options: PageHeadOptions = {}) {
       meta: [
         { name: 'description', content: description },
         { name: 'keywords', content: keywords },
-        { name: 'author', content: t('App.author') },
-        { name: 'theme-color', content: isDark.value ? '#1865ab' : '#ffffff' },
+        {
+          name: 'author',
+          content: t('App.author'),
+        },
+        {
+          name: 'theme-color',
+          content: isDark.value ? '#1865ab' : '#ffffff',
+        },
         { name: 'robots', content: 'index,follow' },
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },

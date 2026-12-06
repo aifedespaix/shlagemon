@@ -28,7 +28,10 @@ const selected = ref<Cell[]>([])
 function reset() {
   const mons = shuffle(allShlagemons).slice(0, (GRID_SIZE * GRID_SIZE) / 2)
   const cells: Cell[] = shuffle(
-    mons.flatMap(m => [{ monId: m.id }, { monId: m.id }]),
+    mons.flatMap(m => [
+      { monId: m.id },
+      { monId: m.id },
+    ]),
   ).map((m, i) => ({ id: i, monId: m.monId, state: 'hidden' }))
   board.value = cells
   attempts.value = 0

@@ -17,7 +17,9 @@ export const useMiniGameStore = defineStore('miniGame', () => {
   }
 
   function finish(result: 'win' | 'lose' | 'draw') {
-    const def = currentId.value ? getMiniGame(currentId.value) : undefined
+    const def = currentId.value
+      ? getMiniGame(currentId.value)
+      : undefined
     if (result === 'win' && def) {
       const game = useGameStore()
       const inventory = useInventoryStore()
@@ -47,7 +49,18 @@ export const useMiniGameStore = defineStore('miniGame', () => {
     wins.value = 0
   }
 
-  return { currentId, phase, wins, select, play, finish, quit, reset }
+  return {
+    currentId,
+    phase,
+    wins,
+    select,
+    play,
+    finish,
+    quit,
+    reset,
+  }
 }, {
-  persist: { pick: ['wins'] },
+  persist: {
+    pick: ['wins'],
+  },
 })

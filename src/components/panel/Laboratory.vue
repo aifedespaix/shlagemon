@@ -169,13 +169,17 @@ const _finaleSwitchDisabledIds = computed(() => {
 })
 
 const _finaleSelectedIds = computed(() =>
-  activeDexShlagemon.value ? [activeDexShlagemon.value.id] : [],
+  activeDexShlagemon.value
+    ? [activeDexShlagemon.value.id]
+    : [],
 )
 
 // Depuis main
 const isLegendaryBase = computed(() => legendaryBase.value?.speciality === 'legendary')
 
-const legendaryBaseName = computed(() => legendaryBase.value ? t(legendaryBase.value.name) : '')
+const legendaryBaseName = computed(() => legendaryBase.value
+  ? t(legendaryBase.value.name)
+  : '')
 const legendaryBattleTitle = computed(() => t(
   isLegendaryBase.value
     ? 'components.panel.Laboratory.legendaryBattle.title'
@@ -317,14 +321,22 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
         id: 'finale-intro-1',
         text: t('components.panel.Laboratory.finaleDialog.intro.step1'),
         responses: [
-          { label: t('components.panel.Laboratory.finaleDialog.intro.next'), nextId: 'finale-intro-2', type: 'primary' },
+          {
+            label: t('components.panel.Laboratory.finaleDialog.intro.next'),
+            nextId: 'finale-intro-2',
+            type: 'primary',
+          },
         ],
       },
       {
         id: 'finale-intro-2',
         text: t('components.panel.Laboratory.finaleDialog.intro.step2'),
         responses: [
-          { label: t('components.panel.Laboratory.finaleDialog.intro.next'), nextId: 'finale-intro-3', type: 'primary' },
+          {
+            label: t('components.panel.Laboratory.finaleDialog.intro.next'),
+            nextId: 'finale-intro-3',
+            type: 'primary',
+          },
         ],
       },
       {
@@ -346,14 +358,22 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
         id: 'finale-victory-1',
         text: t('components.panel.Laboratory.finaleDialog.victory.step1'),
         responses: [
-          { label: t('components.panel.Laboratory.finaleDialog.victory.next'), nextId: 'finale-victory-2', type: 'primary' },
+          {
+            label: t('components.panel.Laboratory.finaleDialog.victory.next'),
+            nextId: 'finale-victory-2',
+            type: 'primary',
+          },
         ],
       },
       {
         id: 'finale-victory-2',
         text: t('components.panel.Laboratory.finaleDialog.victory.step2'),
         responses: [
-          { label: t('components.panel.Laboratory.finaleDialog.victory.next'), nextId: 'finale-victory-3', type: 'primary' },
+          {
+            label: t('components.panel.Laboratory.finaleDialog.victory.next'),
+            nextId: 'finale-victory-3',
+            type: 'primary',
+          },
         ],
       },
       {
@@ -375,7 +395,11 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
         id: 'finale-defeat-1',
         text: t('components.panel.Laboratory.finaleDialog.defeat.step1'),
         responses: [
-          { label: t('components.panel.Laboratory.finaleDialog.defeat.next'), nextId: 'finale-defeat-2', type: 'primary' },
+          {
+            label: t('components.panel.Laboratory.finaleDialog.defeat.next'),
+            nextId: 'finale-defeat-2',
+            type: 'primary',
+          },
         ],
       },
       {
@@ -453,7 +477,11 @@ watch([isUnlocked, hasStarted], ([unlockedState, started]) => {
     disposeScene()
 })
 
-watch([hasStarted, () => laboratory.finaleUnlocked, shouldLaunchFinale], ([started, finale, launch]) => {
+watch([
+  hasStarted,
+  () => laboratory.finaleUnlocked,
+  shouldLaunchFinale,
+], ([started, finale, launch]) => {
   if (started && finale && launch && !finaleSessionTriggered.value) {
     finaleSessionTriggered.value = true
     beginFinaleEncounter()
@@ -536,12 +564,16 @@ function onPointerDown(event: PointerEvent) {
   const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1
   const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1)
   updatePointerAim(event)
-  audio.playSfx('laboratory-laser', { rate: randomPitch(1, 0.05) })
+  audio.playSfx('laboratory-laser', {
+    rate: randomPitch(1, 0.05),
+  })
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (result) {
     const reward = laboratory.calculateShlagpurReward(result.rewardMultiplier)
     game.addShlagpur(reward)
-    audio.playSfx('laboratory-explose-a', { rate: randomPitch(1, 0.08) })
+    audio.playSfx('laboratory-explose-a', {
+      rate: randomPitch(1, 0.08),
+    })
     const isTaurus = result.type === 'relic'
     laboratory.registerHit(isTaurus)
     if (isTaurus) {

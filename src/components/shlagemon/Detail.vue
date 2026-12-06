@@ -17,10 +17,22 @@ const stats = computed(() => {
   if (!props.mon)
     return []
   return [
-    { label: t('components.shlagemon.Detail.hp'), value: props.mon.hp },
-    { label: t('components.shlagemon.Detail.attack'), value: props.mon.attack },
-    { label: t('components.shlagemon.Detail.defense'), value: props.mon.defense },
-    { label: t('components.shlagemon.Detail.smell'), value: props.mon.smelling },
+    {
+      label: t('components.shlagemon.Detail.hp'),
+      value: props.mon.hp,
+    },
+    {
+      label: t('components.shlagemon.Detail.attack'),
+      value: props.mon.attack,
+    },
+    {
+      label: t('components.shlagemon.Detail.defense'),
+      value: props.mon.defense,
+    },
+    {
+      label: t('components.shlagemon.Detail.smell'),
+      value: props.mon.smelling,
+    },
   ]
 })
 
@@ -58,8 +70,11 @@ const evolutionInfo = computed(() => {
   const { condition } = props.mon.base.evolution
   if (condition.type === 'lvl')
     return t('components.shlagemon.Detail.evolveByLevel', { level: condition.value })
-  if (condition.type === 'item')
-    return t('components.shlagemon.Detail.evolveByItem', { item: t(condition.value.name) })
+  if (condition.type === 'item') {
+    return t('components.shlagemon.Detail.evolveByItem', {
+      item: t(condition.value.name),
+    })
+  }
   return null
 })
 

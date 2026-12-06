@@ -24,7 +24,9 @@ export const useAudioStore = defineStore('audio', () => {
   const { musicVolume, sfxVolume, isMusicEnabled, isSfxEnabled } = toRefs(settings)
   const isServer = import.meta.env.SSR
   const currentMusic = ref<Howl | null>(null)
-  const sfxMap: Record<SfxId, Howl> = isServer ? ({} as Record<SfxId, Howl>) : preloadSfx()
+  const sfxMap: Record<SfxId, Howl> = isServer
+    ? ({} as Record<SfxId, Howl>)
+    : preloadSfx()
 
   const tracks = {
     battle: [
@@ -183,7 +185,7 @@ export const useAudioStore = defineStore('audio', () => {
     }
   }
 
-  function playSfx(id: SfxId, options: { loop?: boolean; rate?: number } = {}) {
+  function playSfx(id: SfxId, options: { loop?: boolean, rate?: number } = {}) {
     if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
       return undefined
     const sound = sfxMap[id]
@@ -262,7 +264,9 @@ export const useAudioStore = defineStore('audio', () => {
     sfxVolume,
     isMusicEnabled,
     isSfxEnabled,
-    currentMusic: isServer ? skipHydrate(currentMusic) : currentMusic,
+    currentMusic: isServer
+      ? skipHydrate(currentMusic)
+      : currentMusic,
     playMusic,
     fadeToMusic,
     playRandomMusic,

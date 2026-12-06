@@ -22,9 +22,18 @@ export interface ShortcutEntry {
 }
 
 const defaultShortcuts: ShortcutEntry[] = [
-  { key: 'a', action: { type: 'use-item', itemId: potion.id } },
-  { key: 'z', action: { type: 'use-item', itemId: superPotion.id } },
-  { key: 'e', action: { type: 'use-item', itemId: hyperPotion.id } },
+  {
+    key: 'a',
+    action: { type: 'use-item', itemId: potion.id },
+  },
+  {
+    key: 'z',
+    action: { type: 'use-item', itemId: superPotion.id },
+  },
+  {
+    key: 'e',
+    action: { type: 'use-item', itemId: hyperPotion.id },
+  },
 ]
 
 export const useShortcutsStore = defineStore('shortcuts', () => {
@@ -50,7 +59,10 @@ export const useShortcutsStore = defineStore('shortcuts', () => {
 
   function setItemShortcut(itemId: ItemId, key: string) {
     const idx = shortcuts.value.findIndex(s => s.action.type === 'use-item' && s.action.itemId === itemId)
-    const entry: ShortcutEntry = { key, action: { type: 'use-item', itemId } }
+    const entry: ShortcutEntry = {
+      key,
+      action: { type: 'use-item', itemId },
+    }
     if (idx >= 0)
       shortcuts.value[idx] = entry
     else
@@ -105,7 +117,15 @@ export const useShortcutsStore = defineStore('shortcuts', () => {
     }
   }
 
-  return { shortcuts, add, update, remove, reset, setItemShortcut, handleKeydown }
+  return {
+    shortcuts,
+    add,
+    update,
+    remove,
+    reset,
+    setItemShortcut,
+    handleKeydown,
+  }
 }, {
   persist: true,
 })

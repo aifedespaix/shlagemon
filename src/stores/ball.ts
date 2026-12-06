@@ -14,7 +14,9 @@ export const useBallStore = defineStore('ball', () => {
   const isVisible = ref(false)
 
   const currentBall = computed(() =>
-    current.value ? balls.find(b => b.id === current.value) || null : null,
+    current.value
+      ? balls.find(b => b.id === current.value) || null
+      : null,
   )
 
   function open() {

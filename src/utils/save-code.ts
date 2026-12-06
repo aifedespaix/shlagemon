@@ -153,7 +153,9 @@ export function importSave(code: string, secret = DEFAULT_SAVE_KEY): GameSave | 
     const key = CryptoJS.SHA256(secret)
     const iv = CryptoJS.enc.Hex.parse('00000000000000000000000000000000')
     const decrypted = CryptoJS.AES.decrypt(
-      { ciphertext: uint8ArrayToWordArray(encryptedBytes) } as CryptoJS.lib.CipherParams,
+      {
+        ciphertext: uint8ArrayToWordArray(encryptedBytes),
+      } as CryptoJS.lib.CipherParams,
       key,
       { iv, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 },
     )

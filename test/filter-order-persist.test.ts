@@ -28,7 +28,12 @@ describe('filter sort order persistence', () => {
   })
 
   it('restores inventory filter sort order', () => {
-    window.localStorage.setItem('inventoryFilter', JSON.stringify({ search: '', sortBy: 'price', sortAsc: true, category: 'all' }))
+    window.localStorage.setItem('inventoryFilter', JSON.stringify({
+      search: '',
+      sortBy: 'price',
+      sortAsc: true,
+      category: 'all',
+    }))
     initPinia()
     const filter = useInventoryFilterStore()
     expect(filter.sortBy).toBe('price')
@@ -36,7 +41,12 @@ describe('filter sort order persistence', () => {
   })
 
   it('restores achievements filter sort order', () => {
-    window.localStorage.setItem('achievementsFilter', JSON.stringify({ search: '', status: 'all', sortBy: 'date', sortAsc: true }))
+    window.localStorage.setItem('achievementsFilter', JSON.stringify({
+      search: '',
+      status: 'all',
+      sortBy: 'date',
+      sortAsc: true,
+    }))
     initPinia()
     const filter = useAchievementsFilterStore()
     expect(filter.sortBy).toBe('date')

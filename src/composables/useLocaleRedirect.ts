@@ -50,15 +50,21 @@ export function useLocaleRedirect(target: string | Record<Locale, string>) {
 
     if (!targetLocale) {
       const navLanguages = preferredLanguages.value.map(language => language.toLowerCase())
-      targetLocale = navLanguages.some(language => language.startsWith('fr')) ? 'fr' : defaultLocale
+      targetLocale = navLanguages.some(language => language.startsWith('fr'))
+        ? 'fr'
+        : defaultLocale
     }
 
     if (targetLocale !== store.locale)
       store.setLocale(targetLocale)
 
     setTimeout(async () => {
-      const targetPath = typeof target === 'string' ? target : (target[targetLocale] ?? target[defaultLocale] ?? '/')
-      const path = targetPath === '/' ? '' : targetPath
+      const targetPath = typeof target === 'string'
+        ? target
+        : (target[targetLocale] ?? target[defaultLocale] ?? '/')
+      const path = targetPath === '/'
+        ? ''
+        : targetPath
       await router.replace({ path: `/${targetLocale}${path}` })
       isRedirecting.value = false
     }, 200)

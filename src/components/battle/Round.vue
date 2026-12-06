@@ -33,7 +33,9 @@ const dex = useShlagedexStore()
 const disease = useDiseaseStore()
 const zone = useZoneStore()
 const zoneMaxLevel = computed(() =>
-  zone.current.type === 'sauvage' ? zone.current.maxLevel : undefined,
+  zone.current.type === 'sauvage'
+    ? zone.current.maxLevel
+    : undefined,
 )
 const wearableItemStore = useWearableItemStore()
 
@@ -42,20 +44,28 @@ const nextPlayer = ref<DexShlagemon | null>(null)
 const displayedEnemy = ref(props.enemy)
 const nextEnemy = ref<DexShlagemon | null>(null)
 
-const showOwnedBall = computed(() => props.forceShowOwnedBall !== undefined ? props.forceShowOwnedBall : zone.current.type === 'sauvage')
+const showOwnedBall = computed(() => props.forceShowOwnedBall !== undefined
+  ? props.forceShowOwnedBall
+  : zone.current.type === 'sauvage')
 
 const enemyCaptured = computed<boolean>(() =>
-  displayedEnemy.value ? dex.capturedBaseIds.has(displayedEnemy.value.base.id) : false,
+  displayedEnemy.value
+    ? dex.capturedBaseIds.has(displayedEnemy.value.base.id)
+    : false,
 )
 
 const enemyRarity100Owned = computed<boolean>(() => {
   const enemy = displayedEnemy.value
-  return enemy ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.rarity >= 100) : false
+  return enemy
+    ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.rarity >= 100)
+    : false
 })
 
 const enemyShinyOwned = computed<boolean>(() => {
   const enemy = displayedEnemy.value
-  return enemy ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.isShiny) : false
+  return enemy
+    ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.isShiny)
+    : false
 })
 
 const {

@@ -5,17 +5,25 @@ import { useSaveImport } from './useSaveImport'
 
 const push = vi.fn()
 
-vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }))
+vi.mock('vue-router', () => ({
+  useRouter: () => ({ push }),
+}))
 
 vi.mock('~/utils/save-code', () => ({
-  importSave: vi.fn((text: string) => (text === 'valid' ? { player: { name: 'Ash' } } : null)),
+  importSave: vi.fn((text: string) => (text === 'valid'
+    ? {
+        player: { name: 'Ash' },
+      }
+    : null)),
   PERSISTED_STORE_KEYS: ['player'],
 }))
 
 /** jsdom's `File` lacks `text()`, so it is provided explicitly. */
 function makeFile(content: string): File {
   const file = new File([content], 'save.shlag')
-  Object.defineProperty(file, 'text', { value: async () => content })
+  Object.defineProperty(file, 'text', {
+    value: async () => content,
+  })
   return file
 }
 
@@ -29,7 +37,9 @@ describe('useSaveImport', () => {
     const composable = useSaveImport()
     const file = makeFile('valid')
     await composable.loadFromFile(file)
-    expect(composable.payload.value).toEqual({ player: { name: 'Ash' } })
+    expect(composable.payload.value).toEqual({
+      player: { name: 'Ash' },
+    })
     expect(composable.status.value).toBe('loaded')
   })
 
@@ -39,7 +49,9 @@ describe('useSaveImport', () => {
     const form = new FormData()
     form.append('file', file)
     await composable.loadFromShareTarget(form)
-    expect(composable.payload.value).toEqual({ player: { name: 'Ash' } })
+    expect(composable.payload.value).toEqual({
+      player: { name: 'Ash' },
+    })
   })
 
   it('validates payload keys', () => {

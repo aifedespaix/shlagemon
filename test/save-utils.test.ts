@@ -18,12 +18,16 @@ describe('formatPlaytime', () => {
 
 describe('safeJsonParse', () => {
   it('parses valid JSON files', async () => {
-    const file = { text: () => Promise.resolve(JSON.stringify({ foo: 'bar' })) } as unknown as File
+    const file = {
+      text: () => Promise.resolve(JSON.stringify({ foo: 'bar' })),
+    } as unknown as File
     await expect(safeJsonParse(file)).resolves.toEqual({ foo: 'bar' })
   })
 
   it('rejects invalid JSON files', async () => {
-    const file = { text: () => Promise.resolve('{ invalid json') } as unknown as File
+    const file = {
+      text: () => Promise.resolve('{ invalid json'),
+    } as unknown as File
     await expect(safeJsonParse(file)).rejects.toThrow('Invalid JSON')
   })
 })
@@ -55,7 +59,10 @@ describe('verifyChecksum', () => {
   })
 
   it('returns true when checksum is missing', async () => {
-    const payload: SavePayload = { version: SAVE_VERSION, data: { foo: 'bar' } }
+    const payload: SavePayload = {
+      version: SAVE_VERSION,
+      data: { foo: 'bar' },
+    }
     await expect(Promise.resolve(verifyChecksum(payload))).resolves.toBe(true)
   })
 })

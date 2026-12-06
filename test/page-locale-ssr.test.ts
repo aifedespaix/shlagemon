@@ -18,8 +18,17 @@ afterAll(() => {
 async function setup(path: string) {
   const pinia = createPinia()
   setActivePinia(pinia)
-  const router = createRouter({ history: createMemoryHistory(), routes: buildLocalizedRoutes() })
-  installI18n({ app: { use: () => {} } as any, isClient: false, router } as any)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: buildLocalizedRoutes(),
+  })
+  installI18n({
+    app: {
+      use: () => {},
+    } as any,
+    isClient: false,
+    router,
+  } as any)
   localeFromPath({ router, isClient: false } as any)
   await router.push(path)
   await router.isReady()

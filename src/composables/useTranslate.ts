@@ -5,10 +5,14 @@ export function useTranslate() {
     const resolved: Record<string, unknown> = {}
     if (params) {
       for (const [name, value] of Object.entries(params)) {
-        resolved[name] = typeof value === 'string' && te(value) ? t(value) : value
+        resolved[name] = typeof value === 'string' && te(value)
+          ? t(value)
+          : value
       }
     }
-    return te(key) ? t(key, resolved) : key
+    return te(key)
+      ? t(key, resolved)
+      : key
   }
 
   return { translate }

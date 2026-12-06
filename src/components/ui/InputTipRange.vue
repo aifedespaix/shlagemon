@@ -26,7 +26,9 @@ const percent = computed(() =>
 )
 
 const displayValue = computed(() =>
-  props.step < 1 ? props.modelValue.toFixed(2) : props.modelValue.toFixed(0),
+  props.step < 1
+    ? props.modelValue.toFixed(2)
+    : props.modelValue.toFixed(0),
 )
 
 const bubblePercent = ref(percent.value)

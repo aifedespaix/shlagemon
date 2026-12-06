@@ -19,7 +19,11 @@ export const battleshipMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.Battleship.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Battleship.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.Battleship.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.Battleship.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const battleshipMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.Battleship.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Battleship.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Battleship.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const battleshipMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.Battleship.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Battleship.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.Battleship.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Battleship.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.Battleship.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

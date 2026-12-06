@@ -9,20 +9,44 @@ type Cell = null | 'player' | 'ai'
 function generateCombos() {
   const combos: number[][] = []
   for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c <= COLS - 4; c++)
-      combos.push([r * COLS + c, r * COLS + c + 1, r * COLS + c + 2, r * COLS + c + 3])
+    for (let c = 0; c <= COLS - 4; c++) {
+      combos.push([
+        r * COLS + c,
+        r * COLS + c + 1,
+        r * COLS + c + 2,
+        r * COLS + c + 3,
+      ])
+    }
   }
   for (let c = 0; c < COLS; c++) {
-    for (let r = 0; r <= ROWS - 4; r++)
-      combos.push([r * COLS + c, (r + 1) * COLS + c, (r + 2) * COLS + c, (r + 3) * COLS + c])
+    for (let r = 0; r <= ROWS - 4; r++) {
+      combos.push([
+        r * COLS + c,
+        (r + 1) * COLS + c,
+        (r + 2) * COLS + c,
+        (r + 3) * COLS + c,
+      ])
+    }
   }
   for (let r = 0; r <= ROWS - 4; r++) {
-    for (let c = 0; c <= COLS - 4; c++)
-      combos.push([r * COLS + c, (r + 1) * COLS + c + 1, (r + 2) * COLS + c + 2, (r + 3) * COLS + c + 3])
+    for (let c = 0; c <= COLS - 4; c++) {
+      combos.push([
+        r * COLS + c,
+        (r + 1) * COLS + c + 1,
+        (r + 2) * COLS + c + 2,
+        (r + 3) * COLS + c + 3,
+      ])
+    }
   }
   for (let r = 3; r < ROWS; r++) {
-    for (let c = 0; c <= COLS - 4; c++)
-      combos.push([r * COLS + c, (r - 1) * COLS + c + 1, (r - 2) * COLS + c + 2, (r - 3) * COLS + c + 3])
+    for (let c = 0; c <= COLS - 4; c++) {
+      combos.push([
+        r * COLS + c,
+        (r - 1) * COLS + c + 1,
+        (r - 2) * COLS + c + 2,
+        (r - 3) * COLS + c + 3,
+      ])
+    }
   }
   return combos
 }
@@ -169,21 +193,36 @@ function checkWin(board: Cell[], player: 'player' | 'ai'): number[] | null {
         && board[idx + COLS] === player
         && board[idx + COLS * 2] === player
         && board[idx + COLS * 3] === player) {
-        return [idx, idx + COLS, idx + COLS * 2, idx + COLS * 3]
+        return [
+          idx,
+          idx + COLS,
+          idx + COLS * 2,
+          idx + COLS * 3,
+        ]
       }
       // diag down-right
       if (r <= ROWS - 4 && c <= COLS - 4
         && board[idx + COLS + 1] === player
         && board[idx + COLS * 2 + 2] === player
         && board[idx + COLS * 3 + 3] === player) {
-        return [idx, idx + COLS + 1, idx + COLS * 2 + 2, idx + COLS * 3 + 3]
+        return [
+          idx,
+          idx + COLS + 1,
+          idx + COLS * 2 + 2,
+          idx + COLS * 3 + 3,
+        ]
       }
       // diag up-right
       if (r >= 3 && c <= COLS - 4
         && board[idx - COLS + 1] === player
         && board[idx - COLS * 2 + 2] === player
         && board[idx - COLS * 3 + 3] === player) {
-        return [idx, idx - COLS + 1, idx - COLS * 2 + 2, idx - COLS * 3 + 3]
+        return [
+          idx,
+          idx - COLS + 1,
+          idx - COLS * 2 + 2,
+          idx - COLS * 3 + 3,
+        ]
       }
     }
   }
@@ -255,7 +294,17 @@ export function useConnectFour() {
     return false
   }
 
-  return { board, turn, finished, winningCells, lastMove, reset, play, aiMove, checkAndSetWinner }
+  return {
+    board,
+    turn,
+    finished,
+    winningCells,
+    lastMove,
+    reset,
+    play,
+    aiMove,
+    checkAndSetWinner,
+  }
 }
 
 export { checkWin, drop }

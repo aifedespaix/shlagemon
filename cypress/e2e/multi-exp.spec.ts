@@ -5,7 +5,9 @@ describe('multi-exp item', () => {
     cy.visit('/', {
       onBeforeLoad(win) {
         win.localStorage.clear()
-        win.localStorage.setItem('inventory', JSON.stringify({ items: { [multiExp.id]: 1 } }))
+        win.localStorage.setItem('inventory', JSON.stringify({
+          items: { [multiExp.id]: 1 },
+        }))
       },
     })
   })

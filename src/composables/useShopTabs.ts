@@ -20,11 +20,31 @@ export function useShopTabs(selectItem: (item: Item) => void) {
   })
 
   const categoryOptions = [
-    { label: t('components.panel.Shop.category.battle'), value: 'battle', icon: 'i-carbon:crossroads' },
-    { label: t('components.panel.Shop.category.active'), value: 'actif', icon: 'i-carbon-flash' },
-    { label: t('components.panel.Shop.category.passive'), value: 'passif', icon: 'i-carbon-timer' },
-    { label: t('components.panel.Shop.category.utility'), value: 'utilitaire', icon: 'i-carbon-tool-box' },
-    { label: t('components.panel.Shop.category.activable'), value: 'activable', icon: 'i-carbon-fire' },
+    {
+      label: t('components.panel.Shop.category.battle'),
+      value: 'battle',
+      icon: 'i-carbon:crossroads',
+    },
+    {
+      label: t('components.panel.Shop.category.active'),
+      value: 'actif',
+      icon: 'i-carbon-flash',
+    },
+    {
+      label: t('components.panel.Shop.category.passive'),
+      value: 'passif',
+      icon: 'i-carbon-timer',
+    },
+    {
+      label: t('components.panel.Shop.category.utility'),
+      value: 'utilitaire',
+      icon: 'i-carbon-tool-box',
+    },
+    {
+      label: t('components.panel.Shop.category.activable'),
+      value: 'activable',
+      icon: 'i-carbon-fire',
+    },
   ] as const
 
   const availableCategories = computed(() =>
@@ -114,5 +134,10 @@ export function useShopTabs(selectItem: (item: Item) => void) {
 
   const filteredShopItems = getList('all')
 
-  return { activeTab, availableCategories, tabs, filteredShopItems }
+  return {
+    activeTab,
+    availableCategories,
+    tabs,
+    filteredShopItems,
+  }
 }

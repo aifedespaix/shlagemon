@@ -7,7 +7,9 @@ const props = withDefaults(defineProps<{ difficulty?: 'easy' | 'hard' }>(), {
 })
 const emit = defineEmits<{ (e: 'win'): void }>()
 
-const size = computed(() => props.difficulty === 'hard' ? 4 : 3)
+const size = computed(() => props.difficulty === 'hard'
+  ? 4
+  : 3)
 
 const puzzle = useSlidingPuzzle(size)
 const visibleTiles = computed(() =>

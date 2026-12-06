@@ -27,7 +27,17 @@ export const useGameStateStore = defineStore('gameState', () => {
     starterId.value = null
   }
 
-  return { hasPokemon, dialogStep, activeShlagemon, starterId, setHasPokemon, setDialogStep, setStarterId, setActiveShlagemon, reset }
+  return {
+    hasPokemon,
+    dialogStep,
+    activeShlagemon,
+    starterId,
+    setHasPokemon,
+    setDialogStep,
+    setStarterId,
+    setActiveShlagemon,
+    reset,
+  }
 }, {
   persist: true,
 })

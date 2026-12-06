@@ -13,10 +13,10 @@ const { t } = useI18n()
     :class="[props.item.icon, props.item.iconClass]"
   />
   <img
-    loading="lazy"
-    decoding="async"
     v-else-if="props.item.image"
     v-tooltip="t(props.item.name)"
+    loading="lazy"
+    decoding="async"
     v-bind="$attrs"
     :src="props.item.image"
     :alt="t(props.item.name)"

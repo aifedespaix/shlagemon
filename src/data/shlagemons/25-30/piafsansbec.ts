@@ -7,7 +7,10 @@ export const piafsansbec: BaseShlagemon = {
   name: 'data.shlagemons.25-30.piafsansbec.name',
   description: 'data.shlagemons.25-30.piafsansbec.description',
   types: [shlagemonTypes.vol],
-  evolution: { base: rapasdepisse, condition: { type: 'lvl', value: 50 } },
+  evolution: {
+    base: rapasdepisse,
+    condition: { type: 'lvl', value: 50 },
+  },
   speciality: 'evolution0',
 }
 export default piafsansbec

@@ -223,13 +223,22 @@ export const useInventoryStore = defineStore('inventory', () => {
       || (item.type && typeHandlers[item.type]
         ? () => typeHandlers[item.type!](item.power || 0)
         : undefined)
-    const result = handler ? handler() : false
+    const result = handler
+      ? handler()
+      : false
     if (result) {
       itemUsage.markUsed(id)
       if (item.sfxId)
         audio.playSfx(item.sfxId)
-      if (['defense', 'attack', 'vitality', 'xp', 'capture'].includes(item.type ?? ''))
+      if ([
+        'defense',
+        'attack',
+        'vitality',
+        'xp',
+        'capture',
+      ].includes(item.type ?? '')) {
         usePotionInfoStore().trigger()
+      }
       if (item.category === 'battle')
         battleCooldown.start(item.battleCooldown)
     }
@@ -240,7 +249,16 @@ export const useInventoryStore = defineStore('inventory', () => {
     items.value = {}
   }
 
-  return { items, list, add, remove, buy, sell, useItem, reset }
+  return {
+    items,
+    list,
+    add,
+    remove,
+    buy,
+    sell,
+    useItem,
+    reset,
+  }
 }, {
   persist: true,
 })

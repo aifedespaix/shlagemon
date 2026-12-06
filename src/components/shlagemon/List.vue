@@ -44,7 +44,9 @@ const isSelectionLocked = computed(() => baseLocked.value || isLegendaryBattle.v
  */
 const multiExpHolder = computed(() => {
   const holderId = equipment.getHolder(multiExp.id)
-  return holderId ? dex.shlagemons.find(m => m.id === holderId) || null : null
+  return holderId
+    ? dex.shlagemons.find(m => m.id === holderId) || null
+    : null
 })
 
 /**
@@ -67,17 +69,50 @@ function handleMultiExpClick() {
 
 // Options de tri
 const sortOptions = [
-  { label: t('components.shlagemon.List.sort.level'), value: 'level' },
-  { label: t('components.shlagemon.List.sort.rarity'), value: 'rarity' },
-  { label: t('components.shlagemon.List.sort.shiny'), value: 'shiny' },
-  { label: t('components.shlagemon.List.sort.item'), value: 'item' },
-  { label: t('components.shlagemon.List.sort.name'), value: 'name' },
-  { label: t('components.shlagemon.List.sort.type'), value: 'type' },
-  { label: t('components.shlagemon.List.sort.attack'), value: 'attack' },
-  { label: t('components.shlagemon.List.sort.defense'), value: 'defense' },
-  { label: t('components.shlagemon.List.sort.count'), value: 'count' },
-  { label: t('components.shlagemon.List.sort.date'), value: 'date' },
-  { label: t('components.shlagemon.List.sort.evolution'), value: 'evolution' },
+  {
+    label: t('components.shlagemon.List.sort.level'),
+    value: 'level',
+  },
+  {
+    label: t('components.shlagemon.List.sort.rarity'),
+    value: 'rarity',
+  },
+  {
+    label: t('components.shlagemon.List.sort.shiny'),
+    value: 'shiny',
+  },
+  {
+    label: t('components.shlagemon.List.sort.item'),
+    value: 'item',
+  },
+  {
+    label: t('components.shlagemon.List.sort.name'),
+    value: 'name',
+  },
+  {
+    label: t('components.shlagemon.List.sort.type'),
+    value: 'type',
+  },
+  {
+    label: t('components.shlagemon.List.sort.attack'),
+    value: 'attack',
+  },
+  {
+    label: t('components.shlagemon.List.sort.defense'),
+    value: 'defense',
+  },
+  {
+    label: t('components.shlagemon.List.sort.count'),
+    value: 'count',
+  },
+  {
+    label: t('components.shlagemon.List.sort.date'),
+    value: 'date',
+  },
+  {
+    label: t('components.shlagemon.List.sort.evolution'),
+    value: 'evolution',
+  },
 ] as const
 
 // Filter, sort and order Shlagemons efficiently.
@@ -147,7 +182,11 @@ const displayedMons = computed(() => {
     }
   }
 
-  return [...active, ...highlights, ...others]
+  return [
+    ...active,
+    ...highlights,
+    ...others,
+  ]
 })
 
 // Fonction de tri évolution

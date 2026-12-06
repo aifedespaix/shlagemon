@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { toast } from '~/modules/toast'
 import { cloneDexShlagemon } from '~/utils/clone'
 import { delay } from '~/utils/delay'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
-import { toast } from '~/modules/toast'
 
 const dex = useShlagedexStore()
 const arena = useArenaStore()
@@ -25,7 +25,9 @@ const showDex = ref(false)
 const activeSlot = ref<number | null>(null)
 const currentSelection = ref<DexShlagemon | null>(null)
 const selectedEnemy = computed(() =>
-  activeSlot.value !== null ? enemyDexTeam.value[activeSlot.value] : undefined,
+  activeSlot.value !== null
+    ? enemyDexTeam.value[activeSlot.value]
+    : undefined,
 )
 const showDuel = ref(false)
 const infoModal = useDexInfoModalStore()
@@ -96,7 +98,9 @@ function completeArenaDebug() {
   player.earnBadge(arena.arenaData.id)
   badgeBox.addBadge(arena.arenaData.badge)
   progress.completeArena(zone.current.id)
-  toast.success(t('components.dialog.ArenaVictoryDialog.toast', { name: t(arena.arenaData.badge.name) }))
+  toast.success(t('components.dialog.ArenaVictoryDialog.toast', {
+    name: t(arena.arenaData.badge.name),
+  }))
   dialogStore.markDone('arenaVictory')
   arena.reset()
   panel.showVillage()

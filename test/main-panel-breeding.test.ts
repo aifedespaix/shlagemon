@@ -82,7 +82,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Breeding: {
@@ -90,7 +92,11 @@ function createI18nInstance() {
               exit: 'Quitter l\'élevage',
               intro: 'intro',
               outro: { running: 'running', idle: 'idle' },
-              during: { unselected: 'typing', selected: ['sel'], completed: ['done'] },
+              during: {
+                unselected: 'typing',
+                selected: ['sel'],
+                completed: ['done'],
+              },
             },
           },
         },
@@ -102,18 +108,27 @@ function createI18nInstance() {
 const globalStubs = {
   LayoutTitledPanel: { template: '<div><slot /><slot name="footer" /></div>' },
   UiButton: { template: '<button @click="$emit(\'click\')"><slot /></button>' },
-  UiTypingText: { props: ['text'], template: '<p class="typing">{{ text }}</p>' },
+  UiTypingText: {
+    props: ['text'],
+    template: '<p class="typing">{{ text }}</p>',
+  },
   UiAdaptiveDisplayer: { name: 'UiAdaptiveDisplayer', template: '<div><slot /></div>' },
   UiCurrencyAmount: { template: '<span />' },
   UiModal: { template: '<div><slot /></div>' },
   ShlagemonSelectModal: { template: '<div />' },
-  UiImageByBackground: { props: ['src'], template: '<img :src="src" />' },
+  UiImageByBackground: {
+    props: ['src'],
+    template: '<img :src="src" />',
+  },
 }
 
 function mountBreeding() {
   return mount(Breeding, {
     global: {
-      plugins: [createI18nInstance(), createPinia()],
+      plugins: [
+        createI18nInstance(),
+        createPinia(),
+      ],
       stubs: globalStubs,
       components: { PoiDialogFlow, DialogBox },
     },

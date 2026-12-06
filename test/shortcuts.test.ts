@@ -23,8 +23,14 @@ describe('shortcuts', () => {
     inventory.add(potion.id)
     inventory.add(specialPotion.id)
     shortcuts.shortcuts = [
-      { key: 'a', action: { type: 'use-item', itemId: specialPotion.id } },
-      { key: 'a', action: { type: 'use-item', itemId: potion.id } },
+      {
+        key: 'a',
+        action: { type: 'use-item', itemId: specialPotion.id },
+      },
+      {
+        key: 'a',
+        action: { type: 'use-item', itemId: potion.id },
+      },
     ]
     shortcuts.handleKeydown(new KeyboardEvent('keydown', { key: 'a' }))
     expect(kingPotion.current).toBe(specialPotion.id)
@@ -45,7 +51,10 @@ describe('shortcuts', () => {
     dex.setActiveShlagemon(mon)
 
     shortcuts.shortcuts = [
-      { key: 'b', action: { type: 'use-item', itemId: specialPotion.id } },
+      {
+        key: 'b',
+        action: { type: 'use-item', itemId: specialPotion.id },
+      },
     ]
 
     shortcuts.handleKeydown(new KeyboardEvent('keydown', { key: 'b' }))
@@ -68,7 +77,10 @@ describe('shortcuts', () => {
     inventory.add(potion.id, 2)
 
     shortcuts.shortcuts = [
-      { key: 'a', action: { type: 'use-item', itemId: potion.id } },
+      {
+        key: 'a',
+        action: { type: 'use-item', itemId: potion.id },
+      },
     ]
 
     const event = new KeyboardEvent('keydown', { key: 'a' })

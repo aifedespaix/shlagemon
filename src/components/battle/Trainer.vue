@@ -44,12 +44,28 @@ const beforeDialogTree = computed<DialogNode[]>(() => {
       text: t(trainer.value.dialogBefore),
       responses: isZoneKing.value
         ? [
-            { label: t('components.battle.Trainer.quit'), type: 'danger', action: cancelFight },
-            { label: t('components.battle.Trainer.startBattle'), type: 'primary', action: startFight },
+            {
+              label: t('components.battle.Trainer.quit'),
+              type: 'danger',
+              action: cancelFight,
+            },
+            {
+              label: t('components.battle.Trainer.startBattle'),
+              type: 'primary',
+              action: startFight,
+            },
           ]
         : [
-            { label: t('components.battle.Trainer.startBattle'), type: 'primary', action: startFight },
-            { label: t('components.battle.Trainer.quit'), type: 'danger', action: cancelFight },
+            {
+              label: t('components.battle.Trainer.startBattle'),
+              type: 'primary',
+              action: startFight,
+            },
+            {
+              label: t('components.battle.Trainer.quit'),
+              type: 'danger',
+              action: cancelFight,
+            },
           ],
     },
   ]
@@ -64,14 +80,22 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         id: 'start',
         text: t(trainer.value.dialogAfter),
         responses: [
-          { label: t('components.battle.Trainer.continue'), nextId: 'reward', type: 'primary' },
+          {
+            label: t('components.battle.Trainer.continue'),
+            nextId: 'reward',
+            type: 'primary',
+          },
         ],
       },
       {
         id: 'reward',
         text: t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
         responses: [
-          { label: t('components.battle.Trainer.continue'), type: 'valid', action: finish },
+          {
+            label: t('components.battle.Trainer.continue'),
+            type: 'valid',
+            action: finish,
+          },
         ],
       },
     ]
@@ -86,8 +110,16 @@ const afterDialogTree = computed<DialogNode[]>(() => {
           id: 'start',
           text: defeatText,
           responses: [
-            { label: t('components.battle.Trainer.retry'), type: 'valid', action: startFight },
-            { label: t('components.battle.Trainer.quit'), type: 'danger', action: cancelFight },
+            {
+              label: t('components.battle.Trainer.retry'),
+              type: 'valid',
+              action: startFight,
+            },
+            {
+              label: t('components.battle.Trainer.quit'),
+              type: 'danger',
+              action: cancelFight,
+            },
           ],
         },
       ]
@@ -97,7 +129,11 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         id: 'start',
         text: defeatText,
         responses: [
-          { label: t('components.battle.Trainer.continue'), type: 'valid', action: finish },
+          {
+            label: t('components.battle.Trainer.continue'),
+            type: 'valid',
+            action: finish,
+          },
         ],
       },
     ]
@@ -111,13 +147,19 @@ function createEnemy(): DexShlagemon | null {
   const spec = t.shlagemons[enemyIndex.value]
   if (!spec)
     return null
-  const baseId = typeof spec === 'string' ? spec : spec.baseId
+  const baseId = typeof spec === 'string'
+    ? spec
+    : spec.baseId
   const base = allShlagemons.find(b => b.id === baseId)
   if (!base)
     return null
   const max = wildLevel.highestWildLevel
-  const min = isZoneKing.value ? Math.max(1, max - 20) : 1
-  const zoneMax = zone.current.type === 'sauvage' ? zone.current.maxLevel : 1
+  const min = isZoneKing.value
+    ? Math.max(1, max - 20)
+    : 1
+  const zoneMax = zone.current.type === 'sauvage'
+    ? zone.current.maxLevel
+    : 1
 
   let level
   if (zoneMax === 99) {

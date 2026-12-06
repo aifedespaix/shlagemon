@@ -518,12 +518,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       mon.captureDate = new Date().toISOString()
       mon.captureCount = 1
       mon.isNew = true
-      toast(i18n.global.t('stores.shlagedex.evolved', { name: i18n.global.t(mon.base.name) }))
+      toast(i18n.global.t('stores.shlagedex.evolved', {
+        name: i18n.global.t(mon.base.name),
+      }))
     }
   }
 
   async function checkEvolution(mon: DexShlagemon): Promise<boolean> {
-    const evolutions = (mon.base.evolutions ?? (mon.base.evolution ? [mon.base.evolution] : []))
+    const evolutions = (mon.base.evolutions ?? (mon.base.evolution
+      ? [mon.base.evolution]
+      : []))
       .filter(e => e.base.id !== mon.base.id)
     const evo = evolutions.find(e => e.condition.type === 'lvl' && mon.lvl >= e.condition.value)
     if (!evo || !mon.allowEvolution)
@@ -535,7 +539,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   }
 
   async function evolveWithItem(mon: DexShlagemon, item: Item) {
-    const evolutions = (mon.base.evolutions ?? (mon.base.evolution ? [mon.base.evolution] : []))
+    const evolutions = (mon.base.evolutions ?? (mon.base.evolution
+      ? [mon.base.evolution]
+      : []))
       .filter(e => e.base.id !== mon.base.id)
     const evo = evolutions.find(e => e.condition.type === 'item' && e.condition.value.id === item.id)
     if (!evo)
@@ -608,7 +614,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     addShlagemon(mon)
     updateHighestLevel(mon)
     notifyAchievement({ type: 'capture', shiny })
-    toast(i18n.global.t('stores.shlagedex.obtained', { name: i18n.global.t(base.name) }))
+    toast(i18n.global.t('stores.shlagedex.obtained', {
+      name: i18n.global.t(base.name),
+    }))
     return mon
   }
 
@@ -623,7 +631,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         if (shiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
-          toast(i18n.global.t('stores.shlagedex.obtained', { name: i18n.global.t(existing.base.name) }))
+          toast(i18n.global.t('stores.shlagedex.obtained', {
+            name: i18n.global.t(existing.base.name),
+          }))
         }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'))
@@ -674,7 +684,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     addShlagemon(incoming)
     updateHighestLevel(incoming)
     maybePlayRaritySfx(incoming, 0)
-    toast(i18n.global.t('stores.shlagedex.obtained', { name: i18n.global.t(incoming.base.name) }))
+    toast(i18n.global.t('stores.shlagedex.obtained', {
+      name: i18n.global.t(incoming.base.name),
+    }))
     return incoming
   }
 
@@ -693,7 +705,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     maybePlayRaritySfx(existing, previousRarity)
     existing.hpCurrent = maxHp(existing)
     updateHighestLevel(existing)
-    toast(i18n.global.t('stores.shlagedex.statsMerged', { name: i18n.global.t(existing.base.name) }))
+    toast(i18n.global.t('stores.shlagedex.statsMerged', {
+      name: i18n.global.t(existing.base.name),
+    }))
   }
 
   function captureEnemy(enemy: DexShlagemon) {
@@ -709,7 +723,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         if (enemy.isShiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
-          toast(i18n.global.t('stores.shlagedex.obtained', { name: i18n.global.t(existing.base.name) }))
+          toast(i18n.global.t('stores.shlagedex.obtained', {
+            name: i18n.global.t(existing.base.name),
+          }))
         }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'))
@@ -751,7 +767,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     addShlagemon(captured)
     updateHighestLevel(captured)
     maybePlayRaritySfx(captured, 0)
-    toast(i18n.global.t('stores.shlagedex.obtained', { name: i18n.global.t(captured.base.name) }))
+    toast(i18n.global.t('stores.shlagedex.obtained', {
+      name: i18n.global.t(captured.base.name),
+    }))
     return captured
   }
 
@@ -764,7 +782,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (activeShlagemon.value?.id === mon.id)
       activeShlagemon.value = shlagemons.value[0] || null
     recomputeHighestLevel()
-    toast(i18n.global.t('stores.shlagedex.released', { name: i18n.global.t(mon.base.name) }))
+    toast(i18n.global.t('stores.shlagedex.released', {
+      name: i18n.global.t(mon.base.name),
+    }))
   }
 
   return {

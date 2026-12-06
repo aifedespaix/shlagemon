@@ -7,7 +7,10 @@ export const salamiches: BaseShlagemon = {
   name: 'data.shlagemons.salamiches.name',
   description: 'data.shlagemons.salamiches.description',
   types: [shlagemonTypes.feu],
-  evolution: { base: raptorincel, condition: { type: 'lvl', value: 16 } },
+  evolution: {
+    base: raptorincel,
+    condition: { type: 'lvl', value: 16 },
+  },
   speciality: 'evolution0',
 }
 export default salamiches

@@ -38,7 +38,9 @@ export const useManualAttackStatsStore = defineStore('manualAttackStats', () => 
     if (startTime.value === null)
       return
     const duration = (Date.now() - startTime.value) / 1000
-    const cps = duration > 0 ? currentClicks.value / duration : 0
+    const cps = duration > 0
+      ? currentClicks.value / duration
+      : 0
     history.value.push({ clicks: currentClicks.value, duration, cps })
     currentClicks.value = 0
     startTime.value = null

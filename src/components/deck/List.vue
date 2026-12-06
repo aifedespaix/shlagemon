@@ -11,8 +11,14 @@ const props = defineProps<{
 const filter = useDeckFilterStore()
 const { t } = useI18n()
 const sortOptions = [
-  { label: t('components.deck.DeckList.sort.name'), value: 'name' },
-  { label: t('components.deck.DeckList.sort.type'), value: 'type' },
+  {
+    label: t('components.deck.DeckList.sort.name'),
+    value: 'name',
+  },
+  {
+    label: t('components.deck.DeckList.sort.type'),
+    value: 'type',
+  },
 ]
 
 const displayed = computed(() => {

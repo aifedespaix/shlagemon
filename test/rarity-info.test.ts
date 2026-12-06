@@ -8,12 +8,25 @@ describe('component RarityInfo.vue', () => {
     const i18n = createI18n({
       legacy: false,
       locale: 'en',
-      messages: { en: { components: { shlagemon: { RarityInfo: { tooltip: 'Rarity' } } } } },
+      messages: {
+        en: {
+          components: {
+            shlagemon: {
+              RarityInfo: { tooltip: 'Rarity' },
+            },
+          },
+        },
+      },
     })
 
     const wrapper = mount(RarityInfo, {
       props: { rarity: 42 },
-      global: { plugins: [i18n], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [i18n],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
 
     expect(wrapper.text()).toContain('42')

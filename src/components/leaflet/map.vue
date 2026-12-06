@@ -82,8 +82,12 @@ onMounted(() => {
       if (!target || !canAccess(village))
         return
       const idx = savageZones.findIndex(z => z.id === target.id)
-      const arrival = idx % 2 === 0 ? 'vertical' : 'horizontal'
-      const start = arrival === 'vertical' ? 'horizontal' : 'vertical'
+      const arrival = idx % 2 === 0
+        ? 'vertical'
+        : 'horizontal'
+      const start = arrival === 'vertical'
+        ? 'horizontal'
+        : 'vertical'
       const path = buildSimplePath(target.position!, village.position!, start)
       const color = '#22c55e'
       lines.value.push(...drawPolylineWithBorder(path, color, 10))
@@ -105,7 +109,6 @@ onMounted(() => {
     markers.highlightActive(currentId.value)
   }, { immediate: true })
 })
-
 </script>
 
 <template>

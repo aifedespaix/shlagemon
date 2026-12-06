@@ -17,7 +17,9 @@ const newCount = computed(() => dex.newCount)
 /** Shlagémon currently holding the Multi Exp, if any. */
 const multiExpHolder = computed(() => {
   const holderId = equipment.getHolder(multiExp.id)
-  return holderId ? dex.shlagemons.find(m => m.id === holderId) || null : null
+  return holderId
+    ? dex.shlagemons.find(m => m.id === holderId) || null
+    : null
 })
 
 /** Whether the player owns the Multi Exp, either equipped or in inventory. */
@@ -81,8 +83,8 @@ function open(mon: DexShlagemon | null) {
     v-model="showDetail"
     content-padding="none"
     :golden-border="detailMon?.rarity === 100"
-    @close="showDetail = false"
     no-close-button
+    @close="showDetail = false"
   >
     <ShlagemonDetail
       :mon="detailMon"

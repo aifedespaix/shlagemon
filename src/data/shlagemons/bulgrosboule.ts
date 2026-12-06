@@ -7,7 +7,10 @@ export const bulgrosboule: BaseShlagemon = {
   name: 'data.shlagemons.bulgrosboule.name',
   description: 'data.shlagemons.bulgrosboule.description',
   types: [shlagemonTypes.plante],
-  evolution: { base: barbeBizarre, condition: { type: 'lvl', value: 16 } },
+  evolution: {
+    base: barbeBizarre,
+    condition: { type: 'lvl', value: 16 },
+  },
   speciality: 'evolution0',
 }
 export default bulgrosboule

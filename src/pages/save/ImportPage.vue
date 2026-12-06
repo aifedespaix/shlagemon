@@ -66,7 +66,9 @@ const fileSizePretty = computed(() =>
     : '',
 )
 const fileDatePretty = computed(() =>
-  fileMeta.mtime ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(fileMeta.mtime) : '',
+  fileMeta.mtime
+    ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(fileMeta.mtime)
+    : '',
 )
 const canConfirmImport = computed(() => !!saveData.value && acknowledgeOverwrite.value && !loading.value)
 
@@ -74,7 +76,9 @@ const canConfirmImport = computed(() => !!saveData.value && acknowledgeOverwrite
 const { isOverDropZone } = useDropZone(dropZoneRef, (files) => {
   if (files?.length)
     void handleFile(files[0])
-}, { dataTypes: ['*/*'] })
+}, {
+  dataTypes: ['*/*'],
+})
 
 /** === Lifecycle ======================================================== */
 onMounted(() => {
@@ -149,11 +153,21 @@ async function handleFile(file: File) {
     const rawGame = (data as unknown as { game?: { shlagidolar?: number, shlagidiamond?: number, shlagpur?: number } }).game
     const rawPlay = (data as unknown as { playtime?: { seconds?: number } }).playtime
 
-    summary.mons = Array.isArray(rawDex?.shlagemons) ? rawDex!.shlagemons!.length : 0
-    summary.shlagidolar = Number.isFinite(rawGame?.shlagidolar) ? (rawGame!.shlagidolar as number) : 0
-    summary.shlagidiamond = Number.isFinite(rawGame?.shlagidiamond) ? (rawGame!.shlagidiamond as number) : 0
-    summary.shlagpur = Number.isFinite(rawGame?.shlagpur) ? (rawGame!.shlagpur as number) : 0
-    summary.playtime = Number.isFinite(rawPlay?.seconds) ? (rawPlay!.seconds as number) : 0
+    summary.mons = Array.isArray(rawDex?.shlagemons)
+      ? rawDex!.shlagemons!.length
+      : 0
+    summary.shlagidolar = Number.isFinite(rawGame?.shlagidolar)
+      ? (rawGame!.shlagidolar as number)
+      : 0
+    summary.shlagidiamond = Number.isFinite(rawGame?.shlagidiamond)
+      ? (rawGame!.shlagidiamond as number)
+      : 0
+    summary.shlagpur = Number.isFinite(rawGame?.shlagpur)
+      ? (rawGame!.shlagpur as number)
+      : 0
+    summary.playtime = Number.isFinite(rawPlay?.seconds)
+      ? (rawPlay!.seconds as number)
+      : 0
 
     info.value = t('pages.save.ImportPage.fileReady') // add this key in i18n
   }

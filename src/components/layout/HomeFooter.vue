@@ -6,7 +6,9 @@ const { t } = useI18n()
 const route = useRoute()
 const locale = computed(() => route.meta.locale as Locale)
 const policyLink = computed(() =>
-  locale.value === 'fr' ? '/fr/politique-de-confidentialite' : '/en/privacy-policy',
+  locale.value === 'fr'
+    ? '/fr/politique-de-confidentialite'
+    : '/en/privacy-policy',
 )
 </script>
 

@@ -57,11 +57,15 @@ const hasKing = computed(() =>
     : !!(zone.current as VillageZone).pois.king,
 )
 const currentKing = computed(() =>
-  hasKing.value ? zone.getKing(zone.current.id as SavageZoneId) : undefined,
+  hasKing.value
+    ? zone.getKing(zone.current.id as SavageZoneId)
+    : undefined,
 )
 const arenaCompleted = computed(() => progress.isArenaCompleted(zone.current.id))
 const currentArenaData = computed(() =>
-  zone.current.type === 'village' ? getArenaByZoneId(zone.current.id) : undefined,
+  zone.current.type === 'village'
+    ? getArenaByZoneId(zone.current.id)
+    : undefined,
 )
 
 function onPoi(poi: VillagePOI) {

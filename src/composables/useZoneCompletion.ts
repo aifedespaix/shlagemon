@@ -48,5 +48,12 @@ export function useZoneCompletion(zone: Zone) {
 
   const arenaCompleted = computed(() => progress.isArenaCompleted(zone.id))
 
-  return { allCaptured, perfectZone, allShiny, hasKing, kingDefeated, arenaCompleted }
+  return {
+    allCaptured,
+    perfectZone,
+    allShiny,
+    hasKing,
+    kingDefeated,
+    arenaCompleted,
+  }
 }

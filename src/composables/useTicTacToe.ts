@@ -39,7 +39,9 @@ export function findBestMove(state: Cell[]): number {
     if (b.every(Boolean))
       return 0
     const empty = b
-      .map((v, i) => (v ? -1 : i))
+      .map((v, i) => (v
+        ? -1
+        : i))
       .filter(i => i >= 0 && CENTER_CELLS.includes(i))
     if (!empty.length)
       return 0
@@ -68,7 +70,9 @@ export function findBestMove(state: Cell[]): number {
   let bestScore = -Infinity
   let bestIdx = -1
   const empty = state
-    .map((v, i) => (v ? -1 : i))
+    .map((v, i) => (v
+      ? -1
+      : i))
     .filter(i => i >= 0 && CENTER_CELLS.includes(i))
   if (!empty.length)
     return bestIdx
@@ -82,7 +86,9 @@ export function findBestMove(state: Cell[]): number {
     }
   }
   // fallback to first available cell if no move was selected
-  return bestIdx === -1 ? empty[0] : bestIdx
+  return bestIdx === -1
+    ? empty[0]
+    : bestIdx
 }
 
 export function useTicTacToe() {
@@ -140,5 +146,12 @@ export function useTicTacToe() {
 
   reset()
 
-  return { board, turn, finished, reset, play, aiMove }
+  return {
+    board,
+    turn,
+    finished,
+    reset,
+    play,
+    aiMove,
+  }
 }

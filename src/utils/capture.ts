@@ -52,7 +52,14 @@ export function tryCapture(enemy: DexShlagemon, ball: Ball): boolean {
     const captureMod = captureBonusMultiplier()
     console.warn(
       `Capture chance: ${chance.toFixed(2)}%`,
-      { level: enemy.lvl, hpChance, levelBonus, rarityMod, captureMod, levelPenalty },
+      {
+        level: enemy.lvl,
+        hpChance,
+        levelBonus,
+        rarityMod,
+        captureMod,
+        levelPenalty,
+      },
     )
   }
   return Math.random() * 100 < chance
@@ -74,11 +81,15 @@ function captureBonusMultiplier(): number {
 function ballLevelMultiplier(ball: Ball, level: number): number {
   switch (ball.id) {
     case 'shlageball':
-      return level <= 33 ? 1 : 0
+      return level <= 33
+        ? 1
+        : 0
     case 'super-shlageball':
       if (level > 66)
         return 0
-      return level < 33 ? 2 : 1
+      return level < 33
+        ? 2
+        : 1
     case 'hyper-shlageball':
       if (level < 33)
         return 3
@@ -119,8 +130,11 @@ export function levelDifficultyMultiplier(level: number): number {
     { start: 66, end: 99 },
   ] as const
   const tier = tiers.find(t => level >= t.start && level <= t.end)
-  if (!tier)
-    return level > 99 ? 0.5 : 1
+  if (!tier) {
+    return level > 99
+      ? 0.5
+      : 1
+  }
 
   const progress = (level - tier.start) / (tier.end - tier.start)
   const clamped = Math.min(1, Math.max(0, progress))

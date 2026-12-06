@@ -46,7 +46,7 @@ All composables, stores, VueUse utilities, and components are auto-imported than
 
 ## 📁 Project Structure
 
-- `src/components/` – UI components (atomic, reusable, no "Ui" prefix, see [Naming](#component-naming))
+- `src/components/` – UI components (atomic, reusable, no "Ui" prefix, see Naming below)
 - `src/composables/` – Vue composables (`useX.ts`)
 - `src/stores/` – Pinia stores
 - `src/pages/` – Routed pages (file-based routing)

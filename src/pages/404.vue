@@ -11,7 +11,11 @@ usePageHead({
   title: () => t('pages.404.title'),
   description: () => t('pages.404.description'),
 })
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+useHead({
+  meta: [
+    { name: 'robots', content: 'noindex' },
+  ],
+})
 
 const h1Ref = ref<HTMLHeadingElement | null>(null)
 const copied = ref(false)
@@ -25,7 +29,9 @@ const homePath = computed<string>(() => {
   if (m)
     return `/${m[1]}`
   const loc = String(locale?.value ?? '')
-  return loc === 'fr' || loc === 'en' ? `/${loc}` : '/'
+  return loc === 'fr' || loc === 'en'
+    ? `/${loc}`
+    : '/'
 })
 
 /** Mailto (modifiable) avec détails utiles déjà préremplis. */
@@ -69,7 +75,9 @@ async function copyDebug(): Promise<void> {
     }, 1500)
   }
   catch (err) {
-    copyError.value = err instanceof Error ? err.message : 'Copy failed'
+    copyError.value = err instanceof Error
+      ? err.message
+      : 'Copy failed'
   }
 }
 

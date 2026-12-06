@@ -17,18 +17,24 @@ export function useLeafletMarker(options: {
   const anchorY = options.anchorY ?? size
   const icon = iconUrl
     ? new Icon({
-      iconUrl,
-      iconSize: [size, size],
-      iconAnchor: [Math.round(size / 2), anchorY],
-      className,
-    })
+        iconUrl,
+        iconSize: [size, size],
+        iconAnchor: [
+          Math.round(size / 2),
+          anchorY,
+        ],
+        className,
+      })
     : html
       ? new DivIcon({
-        html,
-        className,
-        iconSize: [size, size],
-        iconAnchor: [Math.round(size / 2), anchorY],
-      })
+          html,
+          className,
+          iconSize: [size, size],
+          iconAnchor: [
+            Math.round(size / 2),
+            anchorY,
+          ],
+        })
       : undefined
   const marker = new Marker(position, {
     interactive: options.interactive ?? true,

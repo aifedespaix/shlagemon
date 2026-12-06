@@ -44,7 +44,9 @@ export function generateSitemap(options: SitemapOptions): void {
   const today = new Date().toISOString().split('T')[0]
 
   /** Normalise un chemin ('/fr' ok, 'fr' => '/fr') */
-  const normPath = (p: string) => (p.startsWith('/') ? p : `/${p}`)
+  const normPath = (p: string) => (p.startsWith('/')
+    ? p
+    : `/${p}`)
 
   // --- Agrégation des groupes de routes ---------------------------------
   // Map: "path" => { fr: '/fr/...', en: '/en/...' }

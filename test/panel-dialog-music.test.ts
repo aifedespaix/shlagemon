@@ -21,15 +21,21 @@ vi.mock('../src/stores/audio', () => ({
 }))
 
 vi.mock('../src/stores/zone', () => ({
-  useZoneStore: () => ({ current: { id: 'zone', type: 'sauvage' } }),
+  useZoneStore: () => ({
+    current: { id: 'zone', type: 'sauvage' },
+  }),
 }))
 
 vi.mock('../src/stores/mainPanel', () => ({
-  useMainPanelStore: () => ({ showVillage: vi.fn() }),
+  useMainPanelStore: () => ({
+    showVillage: vi.fn(),
+  }),
 }))
 
 vi.mock('../src/modules/toast', () => ({
-  toast: { success: vi.fn() },
+  toast: {
+    success: vi.fn(),
+  },
 }))
 
 // Panel specific store mocks
@@ -103,11 +109,15 @@ vi.mock('../src/stores/eggBox', () => ({
 }))
 
 vi.mock('../src/stores/eggMonsModal', () => ({
-  useEggMonsModalStore: () => ({ open: vi.fn() }),
+  useEggMonsModalStore: () => ({
+    open: vi.fn(),
+  }),
 }))
 
 vi.mock('../src/stores/eggHatchModal', () => ({
-  useEggHatchModalStore: () => ({ open: vi.fn() }),
+  useEggHatchModalStore: () => ({
+    open: vi.fn(),
+  }),
 }))
 
 function createI18nInstance() {
@@ -116,7 +126,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Breeding: {
@@ -169,7 +181,9 @@ describe('panel dialog music', () => {
   ])('does not play character track in %s panel', async (_, Comp) => {
     mount(Comp, {
       global: {
-        plugins: [createI18nInstance()],
+        plugins: [
+          createI18nInstance(),
+        ],
         stubs: globalStubs,
         components: { PoiDialogFlow, DialogBox },
       },
@@ -186,7 +200,9 @@ describe('panel dialog music', () => {
 
     mount(Breeding, {
       global: {
-        plugins: [createI18nInstance()],
+        plugins: [
+          createI18nInstance(),
+        ],
         stubs: globalStubs,
         components: { PoiDialogFlow, DialogBox },
       },
@@ -201,14 +217,20 @@ describe('panel dialog music', () => {
         title: 'Mini',
         exitText: 'Exit',
         character: norman,
-        createIntro: (start: () => void) => [{
-          id: 'intro',
-          text: 'hi',
-          responses: [{ label: 'ok', type: 'primary', action: start }],
-        }],
+        createIntro: (start: () => void) => [
+          {
+            id: 'intro',
+            text: 'hi',
+            responses: [
+              { label: 'ok', type: 'primary', action: start },
+            ],
+          },
+        ],
       },
       global: {
-        plugins: [createI18nInstance()],
+        plugins: [
+          createI18nInstance(),
+        ],
         stubs: globalStubs,
         components: { DialogBox },
       },

@@ -24,7 +24,12 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
     reduceMotionOverride.value = value
   }
 
-  return { autoHideTooltips, reduceMotionOverride, setAutoHideTooltips, setReduceMotionOverride }
+  return {
+    autoHideTooltips,
+    reduceMotionOverride,
+    setAutoHideTooltips,
+    setReduceMotionOverride,
+  }
 }, {
   persist: true,
 })

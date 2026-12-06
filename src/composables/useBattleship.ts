@@ -29,13 +29,19 @@ function index(row: number, col: number) {
 function placeShip(board: Cell[], length: number, id: number) {
   while (true) {
     const vertical = Math.random() > 0.5
-    const maxRow = vertical ? BOARD_SIZE - length : BOARD_SIZE - 1
-    const maxCol = vertical ? BOARD_SIZE - 1 : BOARD_SIZE - length
+    const maxRow = vertical
+      ? BOARD_SIZE - length
+      : BOARD_SIZE - 1
+    const maxCol = vertical
+      ? BOARD_SIZE - 1
+      : BOARD_SIZE - length
     const r = Math.floor(Math.random() * (maxRow + 1))
     const c = Math.floor(Math.random() * (maxCol + 1))
     let valid = true
     for (let i = 0; i < length; i++) {
-      const idx = vertical ? index(r + i, c) : index(r, c + i)
+      const idx = vertical
+        ? index(r + i, c)
+        : index(r, c + i)
       if (board[idx].ship) {
         valid = false
         break
@@ -44,7 +50,9 @@ function placeShip(board: Cell[], length: number, id: number) {
     if (!valid)
       continue
     for (let i = 0; i < length; i++) {
-      const idx = vertical ? index(r + i, c) : index(r, c + i)
+      const idx = vertical
+        ? index(r + i, c)
+        : index(r, c + i)
       board[idx].ship = true
       board[idx].shipId = id
     }
@@ -210,5 +218,12 @@ export function useBattleship(onEnd: (win: boolean) => void) {
 
   reset()
 
-  return { playerBoard, aiBoard, turn, finished, attack, reset }
+  return {
+    playerBoard,
+    aiBoard,
+    turn,
+    finished,
+    attack,
+    reset,
+  }
 }

@@ -40,13 +40,19 @@ const stubs = {
     emits: ['select', 'change'],
     template: '<div class="mon-preview" />',
   },
-  BreedingCharacter: { props: ['character', 'typingText'], template: '<div />' },
+  BreedingCharacter: {
+    props: ['character', 'typingText'],
+    template: '<div />',
+  },
   BreedingWorking: {
     name: 'BreedingWorking',
     props: ['isRunning', 'progress', 'remainingLabel'],
     template: '<div class="working" />',
   },
-  BreedingInfos: { props: ['selected', 'cost', 'durationMin'], template: '<div />' },
+  BreedingInfos: {
+    props: ['selected', 'cost', 'durationMin'],
+    template: '<div />',
+  },
   ShlagemonSelectModal: { template: '<div />' },
   UiCurrencyAmount: { template: '<span />' },
 }
@@ -57,7 +63,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Breeding: {
@@ -102,7 +110,9 @@ describe('breeding panel preselection', () => {
 
     const wrapper = mount(Breeding, {
       global: {
-        plugins: [createI18nInstance()],
+        plugins: [
+          createI18nInstance(),
+        ],
         stubs,
       },
     })

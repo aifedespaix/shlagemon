@@ -37,7 +37,9 @@ function search(board: (null | 'player' | 'ai')[], playerTurn: boolean): 'ai' | 
     return 'draw'
   if (playerTurn) {
     const empty = board
-      .map((v, i) => (v ? -1 : i))
+      .map((v, i) => (v
+        ? -1
+        : i))
       .filter(i => i >= 0 && CENTER_CELLS.includes(i))
     for (const idx of empty) {
       board[idx] = 'player'

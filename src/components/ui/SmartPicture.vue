@@ -34,14 +34,18 @@ const basePath = computed(() =>
 function buildSrcSet(ext: string) {
   const max = props.widths[props.widths.length - 1]
   return props.widths.map((w) => {
-    const suffix = w === max ? '' : `-w${w}`
+    const suffix = w === max
+      ? ''
+      : `-w${w}`
     return `${basePath.value}${suffix}.${ext} ${w}w`
   }).join(', ')
 }
 
 const imgClass = computed(() => [
   'block w-full h-full',
-  props.fit === 'cover' ? 'object-cover' : 'object-contain',
+  props.fit === 'cover'
+    ? 'object-cover'
+    : 'object-contain',
   props.noAnimation ? '' : 'animate-fade-in',
 ].join(' '))
 

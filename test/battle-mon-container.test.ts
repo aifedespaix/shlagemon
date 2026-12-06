@@ -13,7 +13,24 @@ describe('battle mon container', () => {
     setActivePinia(pinia)
     const dex = useShlagedexStore()
     const mon = dex.createShlagemon(carapouffe)
-    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: { components: { battle: { Shlagemon: { infoTooltip: 'info', ownedTooltip: 'owned', damageTaken: '-{amount}', healedFor: '+{amount}' } } } } } })
+    const i18n = createI18n({
+      legacy: false,
+      locale: 'en',
+      messages: {
+        en: {
+          components: {
+            battle: {
+              Shlagemon: {
+                infoTooltip: 'info',
+                ownedTooltip: 'owned',
+                damageTaken: '-{amount}',
+                healedFor: '+{amount}',
+              },
+            },
+          },
+        },
+      },
+    })
     const wrapper = mount(BattleMonContainer, {
       props: { mon, hp: 10, fainted: true },
       global: {
@@ -28,7 +45,9 @@ describe('battle mon container', () => {
           BattleMonFloatingNumbers: true,
           ShlagemonImage: { template: '<div />' },
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
     wrapper.findComponent(BattleMonImageWithFaint).vm.$emit('faintAnimEnd')

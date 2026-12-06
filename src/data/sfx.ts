@@ -35,9 +35,9 @@ export function preloadSfx(): Record<SfxId, Howl> {
           rate: () => {},
         } as unknown as Howl)
       : new Howl({
-        src: [url],
-        preload: true,
-      })
+          src: [url],
+          preload: true,
+        })
     map[id] = howl
   }
   return map

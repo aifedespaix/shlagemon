@@ -45,7 +45,9 @@ describe('shlagemon detail evolution icon', () => {
           UiButton: true,
           UiCheckBox: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

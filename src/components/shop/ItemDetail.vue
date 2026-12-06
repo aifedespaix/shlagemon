@@ -13,7 +13,9 @@ const qty = ref(props.qty)
 
 // Visual effect if item is a capture ball
 const ballFilter = computed(() =>
-  'catchBonus' in props.item ? { filter: `hue-rotate(${ballHues[props.item.id]})` } : {},
+  'catchBonus' in props.item
+    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
+    : {},
 )
 
 const unitPrice = computed(() => props.item.price ?? 0)
@@ -87,9 +89,9 @@ const details = computed(() =>
         :class="[props.item.iconClass, props.item.icon]"
       />
       <img
+        v-else-if="props.item.image"
         loading="lazy"
         decoding="async"
-        v-else-if="props.item.image"
         :src="props.item.image"
         :alt="t(props.item.name)"
         class="h-10 w-10 object-contain"

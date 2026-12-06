@@ -31,7 +31,10 @@ const { isMobile } = storeToRefs(useUIStore())
 const tabs = computed(() => {
   const arr = [
     {
-      label: { text: t('components.settings.SettingsModal.tabs.save'), icon: 'i-carbon-save' },
+      label: {
+        text: t('components.settings.SettingsModal.tabs.save'),
+        icon: 'i-carbon-save',
+      },
       component: defineComponent({
         name: 'SettingsSaveTabWrapper',
         setup() {
@@ -39,21 +42,45 @@ const tabs = computed(() => {
         },
       }),
     },
-    { label: { text: t('components.settings.SettingsModal.tabs.language'), icon: 'i-carbon-language' }, component: LanguageTab },
-    { label: { text: t('components.settings.SettingsModal.tabs.interface'), icon: 'i-carbon:3d-cursor' }, component: InterfaceTab },
-    { label: { text: t('components.settings.SettingsModal.tabs.accessibility'), icon: 'i-carbon-accessibility' }, component: AccessibilityTab },
+    {
+      label: {
+        text: t('components.settings.SettingsModal.tabs.language'),
+        icon: 'i-carbon-language',
+      },
+      component: LanguageTab,
+    },
+    {
+      label: {
+        text: t('components.settings.SettingsModal.tabs.interface'),
+        icon: 'i-carbon:3d-cursor',
+      },
+      component: InterfaceTab,
+    },
+    {
+      label: {
+        text: t('components.settings.SettingsModal.tabs.accessibility'),
+        icon: 'i-carbon-accessibility',
+      },
+      component: AccessibilityTab,
+    },
   ]
 
   if (!isMobile.value) {
     arr.splice(1, 0, {
-      label: { text: t('components.settings.SettingsModal.tabs.shortcuts'), icon: 'i-carbon-keyboard' },
+      label: {
+        text: t('components.settings.SettingsModal.tabs.shortcuts'),
+        icon: 'i-carbon-keyboard',
+      },
       component: SettingsShortcutsTab,
       footer: ShortcutsTabFooter,
     })
   }
 
   arr.push({
-    label: { text: t('components.settings.SettingsModal.tabs.support'), icon: 'i-carbon-favorite' },
+    label: {
+      text: t('components.settings.SettingsModal.tabs.support'),
+      icon: 'i-carbon-favorite',
+    },
     component: SupportTab,
   })
   return arr

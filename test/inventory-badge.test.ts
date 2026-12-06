@@ -14,7 +14,11 @@ describe('inventory tab badges', () => {
     inventory.add(attackPotion.id)
     inventory.add(capturePotion.id)
 
-    const wrapper = mount(InventoryPanel, { global: { plugins: [pinia] } })
+    const wrapper = mount(InventoryPanel, {
+      global: {
+        plugins: [pinia],
+      },
+    })
     await wrapper.vm.$nextTick()
     const buttons = wrapper.findAll('nav button')
     expect(buttons[0].text()).toContain('1')

@@ -7,7 +7,10 @@ export const carapouffe: BaseShlagemon = {
   name: 'data.shlagemons.carapouffe.name',
   description: 'data.shlagemons.carapouffe.description',
   types: [shlagemonTypes.eau],
-  evolution: { base: carabifle, condition: { type: 'lvl', value: 16 } },
+  evolution: {
+    base: carabifle,
+    condition: { type: 'lvl', value: 16 },
+  },
   speciality: 'evolution0',
 }
 export default carapouffe

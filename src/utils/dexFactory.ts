@@ -81,7 +81,9 @@ export function createDexShlagemon(
     attack: 0,
     defense: 0,
     smelling: 0,
-    sex: Math.random() < 0.5 ? 'male' : 'female',
+    sex: Math.random() < 0.5
+      ? 'male'
+      : 'female',
     isShiny: shiny || Math.random() < 0.01,
     hpCurrent: 0,
     allowEvolution: true,

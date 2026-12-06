@@ -110,7 +110,9 @@ export const install: UserModule = ({ app, isClient }) => {
       : () => []
     FloatingVue.options.themes.tooltip.delay = {
       show: 200,
-      hide: ui.isMobile && accessibility.autoHideTooltips ? 2250 : 0,
+      hide: ui.isMobile && accessibility.autoHideTooltips
+        ? 2250
+        : 0,
     }
   }
 

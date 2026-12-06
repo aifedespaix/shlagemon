@@ -152,7 +152,7 @@ function skipDialog() {
         md="text-sm"
         @click="choose(r)"
       >
-        <img loading="lazy" decoding="async" v-if="r.imageUrl" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
+        <img v-if="r.imageUrl" loading="lazy" decoding="async" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
         {{ r.label }}
       </UiButton>
     </div>

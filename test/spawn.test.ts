@@ -2,10 +2,30 @@ import { describe, expect, it } from 'vitest'
 import { pickByAlphabet } from '../src/utils/spawn'
 
 const list = [
-  { id: 'a', name: 'a', description: '', types: [] },
-  { id: 'b', name: 'b', description: '', types: [] },
-  { id: 'c', name: 'c', description: '', types: [] },
-  { id: 'd', name: 'd', description: '', types: [] },
+  {
+    id: 'a',
+    name: 'a',
+    description: '',
+    types: [],
+  },
+  {
+    id: 'b',
+    name: 'b',
+    description: '',
+    types: [],
+  },
+  {
+    id: 'c',
+    name: 'c',
+    description: '',
+    types: [],
+  },
+  {
+    id: 'd',
+    name: 'd',
+    description: '',
+    types: [],
+  },
 ]
 
 describe('alphabetical spawn', () => {

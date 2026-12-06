@@ -30,7 +30,7 @@ const emit = defineEmits<{ (e: 'finished', finalValue: number): void }>()
  */
 const NumberAnimationComponent = shallowRef<
   null | typeof import('vue-number-animation')['default']
-    >(null)
+>(null)
 
 if (!import.meta.env.SSR) {
   import('vue-number-animation').then((mod) => {

@@ -10,7 +10,9 @@ const variantClasses = computed(() => {
       return 'bg-white/90 dark:bg-gray-800/90'
   }
 })
-const rotation = (Math.random() * 5 + 15) * (Math.random() > 0.5 ? 1 : -1)
+const rotation = (Math.random() * 5 + 15) * (Math.random() > 0.5
+  ? 1
+  : -1)
 </script>
 
 <template>

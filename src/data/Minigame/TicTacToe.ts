@@ -19,7 +19,11 @@ export const ticTacToeMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.TicTacToe.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.TicTacToe.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.TicTacToe.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.TicTacToe.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const ticTacToeMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.TicTacToe.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.TicTacToe.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.TicTacToe.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const ticTacToeMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.TicTacToe.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.TicTacToe.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.TicTacToe.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.TicTacToe.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.TicTacToe.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

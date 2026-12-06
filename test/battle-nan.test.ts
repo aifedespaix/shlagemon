@@ -16,7 +16,10 @@ describe('battle NaN bug', () => {
     dex.createShlagemon(carapouffe)
     zone.setZone('plaine')
     const wrapper = mount(BattleMain, {
-      global: { plugins: [pinia], stubs: ['ProgressBar', 'ImageByBackground'] },
+      global: {
+        plugins: [pinia],
+        stubs: ['ProgressBar', 'ImageByBackground'],
+      },
     })
     await Promise.resolve()
     vi.runOnlyPendingTimers()

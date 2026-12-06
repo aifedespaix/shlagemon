@@ -8,7 +8,9 @@ describe('component Header.vue', () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const wrapper = mount(Header, {
-      global: { plugins: [pinia] },
+      global: {
+        plugins: [pinia],
+      },
     })
     expect(wrapper.find('header').exists()).toBe(true)
     expect(wrapper.html()).toMatchSnapshot()

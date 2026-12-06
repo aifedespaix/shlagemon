@@ -32,11 +32,15 @@ async function parseFile(file) {
   const content = await fs.promises.readFile(file, 'utf8')
   const nameMatch = content.match(/\bname:\s*['"]([^'"]+)['"]/)
   const idMatch = content.match(/\bid:\s*['"]([^'"]+)['"]/)
-  const name = nameMatch ? nameMatch[1] : (idMatch ? idMatch[1] : null)
+  const name = nameMatch
+    ? nameMatch[1]
+    : (idMatch ? idMatch[1] : null)
   const evoMatch = content.match(/evolution:\s*\{[\s\S]*?condition:\s*\{[\s\S]*?type:\s*['"]lvl['"][\s\S]*?value:\s*(\d+)/)
   if (name) {
     const spawn = extractSpawnInfo(file)
-    const evoLevel = evoMatch ? Number(evoMatch[1]) : ''
+    const evoLevel = evoMatch
+      ? Number(evoMatch[1])
+      : ''
     return { name, spawn, evoLevel }
   }
   return null

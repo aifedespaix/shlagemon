@@ -49,7 +49,9 @@ async function handleReload() {
     await store.reload()
   }
   catch (e) {
-    hasError.value = e instanceof Error ? e : new Error('Update failed')
+    hasError.value = e instanceof Error
+      ? e
+      : new Error('Update failed')
     isUpdating.value = false
   }
 }

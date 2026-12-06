@@ -5,8 +5,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { toast } from '~/modules/toast'
 import { useEggStore } from './egg'
 
-vi.mock('~/modules/i18n', () => ({ i18n: { global: { t: (key: string, params?: any) => params?.count ? `${key}:${params.count}` : key } } }))
-vi.mock('~/modules/toast', () => ({ toast: { success: vi.fn() } }))
+vi.mock('~/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (key: string, params?: any) => params?.count
+        ? `${key}:${params.count}`
+        : key,
+    },
+  },
+}))
+vi.mock('~/modules/toast', () => ({
+  toast: {
+    success: vi.fn(),
+  },
+}))
 
 function readyEgg(store: ReturnType<typeof useEggStore>) {
   store.startIncubation('feu' as EggType)

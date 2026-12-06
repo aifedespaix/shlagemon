@@ -7,7 +7,10 @@ export const ratonton: BaseShlagemon = {
   name: 'data.shlagemons.20-25.ratonton.name',
   description: 'data.shlagemons.20-25.ratonton.description',
   types: [shlagemonTypes.normal],
-  evolution: { base: ratartine, condition: { type: 'lvl', value: 45 } },
+  evolution: {
+    base: ratartine,
+    condition: { type: 'lvl', value: 45 },
+  },
   speciality: 'evolution0',
 }
 export default ratonton

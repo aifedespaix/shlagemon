@@ -2,7 +2,13 @@ import type { EggType } from './egg'
 import type { ItemId } from '~/data/items'
 import { defineStore } from 'pinia'
 
-export const eggIds = ['oeuf-feu', 'oeuf-eau', 'oeuf-herbe', 'oeuf-psy', 'oeuf-foudre'] as const
+export const eggIds = [
+  'oeuf-feu',
+  'oeuf-eau',
+  'oeuf-herbe',
+  'oeuf-psy',
+  'oeuf-foudre',
+] as const
 export type EggItemId = typeof eggIds[number]
 
 /**

@@ -10,10 +10,14 @@ export const useWearableItemStore = defineStore('wearableItem', () => {
   const usage = useItemUsageStore()
 
   const holderId = computed(() =>
-    current.value ? equipment.getHolder(current.value.id) : null,
+    current.value
+      ? equipment.getHolder(current.value.id)
+      : null,
   )
   const holder = computed(() =>
-    holderId.value ? dex.shlagemons.find(m => m.id === holderId.value) || null : null,
+    holderId.value
+      ? dex.shlagemons.find(m => m.id === holderId.value) || null
+      : null,
   )
 
   function getHolderId(itemId: string) {
@@ -21,7 +25,9 @@ export const useWearableItemStore = defineStore('wearableItem', () => {
   }
   function getHolder(itemId: string) {
     const id = getHolderId(itemId)
-    return id ? dex.shlagemons.find(m => m.id === id) || null : null
+    return id
+      ? dex.shlagemons.find(m => m.id === id) || null
+      : null
   }
 
   function open(item: Item) {

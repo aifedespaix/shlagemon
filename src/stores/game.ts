@@ -35,7 +35,15 @@ export const useGameStore = defineStore('game', () => {
     shlagpur.value = 0
   }
 
-  return { shlagidolar, shlagidiamond, shlagpur, addShlagidolar, addShlagidiamond, addShlagpur, reset }
+  return {
+    shlagidolar,
+    shlagidiamond,
+    shlagpur,
+    addShlagidolar,
+    addShlagidiamond,
+    addShlagpur,
+    reset,
+  }
 }, {
   persist: true,
 })

@@ -4,7 +4,9 @@ import BoxModal from '../src/components/egg/BoxModal.vue'
 import { useEggBoxStore } from '../src/stores/eggBox'
 
 vi.mock('../src/stores/eggMonsModal', () => ({
-  useEggMonsModalStore: () => ({ open: vi.fn() }),
+  useEggMonsModalStore: () => ({
+    open: vi.fn(),
+  }),
 }))
 
 describe('egg box modal', () => {

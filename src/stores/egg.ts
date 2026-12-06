@@ -139,7 +139,9 @@ export const useEggStore = defineStore('egg', () => {
     if (!readyEggs.length)
       return
     readyEggs.forEach(egg => notifiedReady.add(egg.id))
-    const key = readyEggs.length === 1 ? 'stores.egg.toast.ready' : 'stores.egg.toast.readyMultiple'
+    const key = readyEggs.length === 1
+      ? 'stores.egg.toast.ready'
+      : 'stores.egg.toast.readyMultiple'
     toast.success(i18n.global.t(key, { count: readyEggs.length }))
   }
 
@@ -147,7 +149,17 @@ export const useEggStore = defineStore('egg', () => {
     notifyReady()
   }, 1000)
 
-  return { incubator, startIncubation, hatchEgg, cancelIncubation, isReady, remaining, now, reset, notifyReady }
+  return {
+    incubator,
+    startIncubation,
+    hatchEgg,
+    cancelIncubation,
+    isReady,
+    remaining,
+    now,
+    reset,
+    notifyReady,
+  }
 }, {
   persist: {
     pick: ['incubator'],

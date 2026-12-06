@@ -30,7 +30,13 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
     category.value = 'all'
   }
 
-  return { search, sortBy, sortAsc, category, reset }
+  return {
+    search,
+    sortBy,
+    sortAsc,
+    category,
+    reset,
+  }
 }, {
   persist: {
     afterRestore: () => {

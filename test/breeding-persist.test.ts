@@ -7,10 +7,23 @@ import { useBreedingStore } from '../src/stores/breeding'
 import { useEggBoxStore } from '../src/stores/eggBox'
 import { BREEDING_DURATION_MS } from '../src/utils/breeding'
 
-vi.mock('../src/modules/toast', () => ({ toast: { success: vi.fn() } }))
-vi.mock('../src/modules/i18n', () => ({ i18n: { global: { t: (k: string) => k } } }))
+vi.mock('../src/modules/toast', () => ({
+  toast: {
+    success: vi.fn(),
+  },
+}))
+vi.mock('../src/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (k: string) => k,
+    },
+  },
+}))
 vi.mock('../src/stores/egg', () => ({
-  useEggStore: () => ({ incubator: [], startIncubation: vi.fn() }),
+  useEggStore: () => ({
+    incubator: [],
+    startIncubation: vi.fn(),
+  }),
 }))
 
 describe('breeding persistence', () => {

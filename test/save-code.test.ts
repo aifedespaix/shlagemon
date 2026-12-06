@@ -5,7 +5,9 @@ describe('save code', () => {
   it('round trips correctly', () => {
     const data = {
       game: { shlagidolar: 10 },
-      inventory: { items: { potion: 2 } },
+      inventory: {
+        items: { potion: 2 },
+      },
     }
     const code = exportSave(data)
     const restored = importSave(code)

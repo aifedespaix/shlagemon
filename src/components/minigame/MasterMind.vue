@@ -12,7 +12,9 @@ const { t, tm } = useI18n()
 
 const messages = computed(() => {
   const list = tm('components.minigame.MasterMind.messages')
-  return Array.isArray(list) ? list as string[] : []
+  return Array.isArray(list)
+    ? list as string[]
+    : []
 })
 
 const PALETTE_SIZE = 12
@@ -223,9 +225,9 @@ function getFeedbackBg(fb: 'green' | 'yellow' | 'gray' | undefined) {
           @click="openPicker(i)"
         >
           <img
+            v-if="guess[i]"
             loading="lazy"
             decoding="async"
-            v-if="guess[i]"
             :src="`/shlagemons/${guess[i]}/${guess[i]}.png`"
             class="h-11 w-11 object-contain transition-transform md:h-14 md:w-14"
             :alt="guess[i]!"

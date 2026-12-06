@@ -61,7 +61,9 @@ const laboratoryPoi = computed(() =>
 const hasLaboratory = computed(() => !!laboratoryPoi.value)
 const arenaCompleted = computed(() => progress.isArenaCompleted(zone.current.id))
 const currentArenaData = computed(() =>
-  zone.current.type === 'village' ? getArenaByZoneId(zone.current.id) : undefined,
+  zone.current.type === 'village'
+    ? getArenaByZoneId(zone.current.id)
+    : undefined,
 )
 const canOpenArena = computed(() => {
   if (!currentArenaData.value)
@@ -72,10 +74,14 @@ const canOpenArena = computed(() => {
   return !required || player.hasBadge(required)
 })
 const currentKing = computed(() =>
-  hasKing.value ? zone.getKing(zone.current.id as SavageZoneId) : undefined,
+  hasKing.value
+    ? zone.getKing(zone.current.id as SavageZoneId)
+    : undefined,
 )
 const kingLabel = computed(() =>
-  currentKing.value?.character.gender === 'female' ? 'reine' : 'roi',
+  currentKing.value?.character.gender === 'female'
+    ? 'reine'
+    : 'roi',
 )
 
 function openMinigame() {

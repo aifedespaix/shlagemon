@@ -12,28 +12,44 @@ const dialogTree = computed<DialogNode[]>(() => [
     id: 'start',
     text: t('components.dialog.FirstLossDialog.steps.step1.text'),
     responses: [
-      { label: t('components.dialog.FirstLossDialog.steps.step1.responses.next'), nextId: 'step2', type: 'primary' },
+      {
+        label: t('components.dialog.FirstLossDialog.steps.step1.responses.next'),
+        nextId: 'step2',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step2',
     text: t('components.dialog.FirstLossDialog.steps.step2.text'),
     responses: [
-      { label: t('components.dialog.FirstLossDialog.steps.step2.responses.next'), nextId: 'step3', type: 'primary' },
+      {
+        label: t('components.dialog.FirstLossDialog.steps.step2.responses.next'),
+        nextId: 'step3',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step3',
     text: t('components.dialog.FirstLossDialog.steps.step3.text'),
     responses: [
-      { label: t('components.dialog.FirstLossDialog.steps.step3.responses.next'), nextId: 'step4', type: 'primary' },
+      {
+        label: t('components.dialog.FirstLossDialog.steps.step3.responses.next'),
+        nextId: 'step4',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step4',
     text: t('components.dialog.FirstLossDialog.steps.step4.text'),
     responses: [
-      { label: t('components.dialog.FirstLossDialog.steps.step4.responses.next'), nextId: 'step5', type: 'primary' },
+      {
+        label: t('components.dialog.FirstLossDialog.steps.step4.responses.next'),
+        nextId: 'step5',
+        type: 'primary',
+      },
     ],
   },
   {

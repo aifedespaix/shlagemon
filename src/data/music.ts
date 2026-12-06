@@ -64,5 +64,7 @@ export function getVillageTrack(id?: string): string | undefined {
 }
 
 export function getZoneTrack(id: ZoneId, type: ZoneType): string | undefined {
-  return type === 'village' ? getVillageTrack(id) : getZoneBattleTrack(id)
+  return type === 'village'
+    ? getVillageTrack(id)
+    : getZoneBattleTrack(id)
 }

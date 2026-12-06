@@ -21,7 +21,9 @@ describe('zone info visibility flags', () => {
 
     const wrapper = mount(BattleHeader, {
       props: { zoneName: 'Test Zone' },
-      global: { plugins: [pinia] },
+      global: {
+        plugins: [pinia],
+      },
     })
 
     expect(wrapper.text()).not.toContain('Test Zone')
@@ -36,7 +38,9 @@ describe('zone info visibility flags', () => {
 
     const wrapper = mount(BattleHeader, {
       props: { zoneName: 'Test Zone' },
-      global: { plugins: [pinia] },
+      global: {
+        plugins: [pinia],
+      },
     })
 
     expect(wrapper.text()).toContain('Test Zone')
@@ -60,7 +64,12 @@ describe('zone info visibility flags', () => {
 
     const wrapper = mount(ZoneButtonWild, {
       props: { zone },
-      global: { plugins: [pinia], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [pinia],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
 
     expect(wrapper.text()).not.toContain('1')

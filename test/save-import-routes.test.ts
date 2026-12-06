@@ -6,7 +6,11 @@ function createTestRouter(history: ReturnType<typeof createWebHistory> | ReturnT
   return createRouter({
     history,
     routes: [
-      { path: '/', name: 'root', component: { template: '<div></div>' } },
+      {
+        path: '/',
+        name: 'root',
+        component: { template: '<div></div>' },
+      },
       {
         path: '/save/import',
         name: 'save-import-root',

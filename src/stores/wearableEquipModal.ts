@@ -30,5 +30,12 @@ export const useWearableEquipModalStore = defineStore('wearableEquipModal', () =
     close()
   }
 
-  return { isVisible, currentMon, options, open, close, equip }
+  return {
+    isVisible,
+    currentMon,
+    options,
+    open,
+    close,
+    equip,
+  }
 })

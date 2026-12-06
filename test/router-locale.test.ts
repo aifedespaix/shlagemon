@@ -11,7 +11,11 @@ function setup(path: string) {
   const router = createRouter({
     history: createWebHistory(),
     routes: [
-      { path: '/', name: 'root', component: { template: '<div></div>' } },
+      {
+        path: '/',
+        name: 'root',
+        component: { template: '<div></div>' },
+      },
       ...buildLocalizedRoutes(),
     ],
   })

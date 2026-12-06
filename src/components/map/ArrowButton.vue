@@ -2,9 +2,15 @@
 const props = defineProps<{ direction: 'prev' | 'next', disabled?: boolean }>()
 const emit = defineEmits<{ (e: 'click'): void }>()
 
-const positionClass = computed(() => props.direction === 'prev' ? 'left-0 rounded-bl-0!' : 'right-0 rounded-br-0!')
-const iconClass = computed(() => props.direction === 'prev' ? 'i-carbon:chevron-left' : 'i-carbon:chevron-right')
-const translate = computed(() => props.direction === 'prev' ? '-100%' : '100%')
+const positionClass = computed(() => props.direction === 'prev'
+  ? 'left-0 rounded-bl-0!'
+  : 'right-0 rounded-br-0!')
+const iconClass = computed(() => props.direction === 'prev'
+  ? 'i-carbon:chevron-left'
+  : 'i-carbon:chevron-right')
+const translate = computed(() => props.direction === 'prev'
+  ? '-100%'
+  : '100%')
 const { t } = useI18n()
 const label = computed(() => t(`components.map.ArrowButton.${props.direction}`))
 </script>

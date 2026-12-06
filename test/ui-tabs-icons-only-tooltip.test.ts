@@ -15,13 +15,17 @@ describe('uiTabs icons-only tooltip', () => {
     const tabs = [
       {
         label: { text: 'Save', icon: 'i-carbon-save' },
-        component: defineComponent({ render: () => h('div') }),
+        component: defineComponent({
+          render: () => h('div'),
+        }),
       },
     ] as const
 
     const wrapper = mount(UiTabs, {
       props: { tabs, iconsOnly: true },
-      global: { directives: { tooltip: tooltipDirective } },
+      global: {
+        directives: { tooltip: tooltipDirective },
+      },
     })
 
     const button = wrapper.find('button')

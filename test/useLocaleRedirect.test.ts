@@ -37,14 +37,24 @@ async function setup(options: SetupOptions = {}) {
   if (storeLocale)
     useLocaleStore().setLocale(storeLocale as any)
 
-  const router = createRouter({ history: createWebHistory(), routes: [{ path: '/', component: { template: '<div></div>' } }] })
+  const router = createRouter({
+    history: createWebHistory(),
+    routes: [
+      {
+        path: '/',
+        component: { template: '<div></div>' },
+      },
+    ],
+  })
   const replaceSpy = vi.spyOn(router, 'replace').mockResolvedValue(undefined as any)
 
   mount({
     template: '<div></div>',
     setup: () => useLocaleRedirect(target as any),
   }, {
-    global: { plugins: [router, pinia] },
+    global: {
+      plugins: [router, pinia],
+    },
   })
 
   await vi.advanceTimersByTimeAsync(250)
@@ -82,18 +92,25 @@ describe('useLocaleRedirect', () => {
   })
 
   it('uses navigator languages when no preference', async () => {
-    const { replaceSpy } = await setup({ navigatorLanguages: ['fr-FR'] })
+    const { replaceSpy } = await setup({
+      navigatorLanguages: ['fr-FR'],
+    })
     expect(replaceSpy).toHaveBeenCalledWith({ path: '/fr/foo' })
     expect(useLocaleStore().locale).toBe('fr')
   })
 
   it('falls back to default locale', async () => {
-    const { replaceSpy } = await setup({ navigatorLanguages: ['es-ES'] })
+    const { replaceSpy } = await setup({
+      navigatorLanguages: ['es-ES'],
+    })
     expect(replaceSpy).toHaveBeenCalledWith({ path: `/${defaultLocale}/foo` })
   })
 
   it('handles locale-specific paths', async () => {
-    const { replaceSpy } = await setup({ storedLocale: 'fr', target: { en: '/save/import', fr: '/sauvegarde/importer' } })
+    const { replaceSpy } = await setup({
+      storedLocale: 'fr',
+      target: { en: '/save/import', fr: '/sauvegarde/importer' },
+    })
     expect(replaceSpy).toHaveBeenCalledWith({ path: '/fr/sauvegarde/importer' })
   })
 })

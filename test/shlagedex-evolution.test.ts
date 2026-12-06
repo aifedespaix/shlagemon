@@ -5,14 +5,43 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
-vi.mock('~/modules/i18n', () => ({ i18n: { global: { t: (key: string) => key } } }))
-vi.mock('~/modules/toast', () => ({ toast: vi.fn() }))
-vi.mock('~/stores/audio', () => ({ useAudioStore: () => ({ playSfx: vi.fn() }) }))
-vi.mock('~/stores/disease', () => ({ useDiseaseStore: () => ({ active: false }) }))
-vi.mock('~/stores/equipment', () => ({ useEquipmentStore: () => ({ equip: vi.fn(), unequip: vi.fn() }) }))
-vi.mock('~/stores/evolution', () => ({ useEvolutionStore: () => ({ requestEvolution: vi.fn().mockResolvedValue(true) }) }))
-vi.mock('~/stores/wildLevel', () => ({ useWildLevelStore: () => ({}) }))
-vi.mock('~/stores/zoneAccess', () => ({ useZoneAccess: () => ({ accessibleZones: ref([]) }) }))
+vi.mock('~/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (key: string) => key,
+    },
+  },
+}))
+vi.mock('~/modules/toast', () => ({
+  toast: vi.fn(),
+}))
+vi.mock('~/stores/audio', () => ({
+  useAudioStore: () => ({
+    playSfx: vi.fn(),
+  }),
+}))
+vi.mock('~/stores/disease', () => ({
+  useDiseaseStore: () => ({ active: false }),
+}))
+vi.mock('~/stores/equipment', () => ({
+  useEquipmentStore: () => ({
+    equip: vi.fn(),
+    unequip: vi.fn(),
+  }),
+}))
+vi.mock('~/stores/evolution', () => ({
+  useEvolutionStore: () => ({
+    requestEvolution: vi.fn().mockResolvedValue(true),
+  }),
+}))
+vi.mock('~/stores/wildLevel', () => ({
+  useWildLevelStore: () => ({}),
+}))
+vi.mock('~/stores/zoneAccess', () => ({
+  useZoneAccess: () => ({
+    accessibleZones: ref([]),
+  }),
+}))
 vi.mock('~/data/items', async (importOriginal) => {
   const actual: any = await importOriginal()
   return { ...actual, allItems: [] }
@@ -45,7 +74,10 @@ describe('shlagedex evolution merging', () => {
       types: [],
       speciality: 'unique',
       evolutions: [
-        { base: targetBase, condition: { type: 'item', value: stone } },
+        {
+          base: targetBase,
+          condition: { type: 'item', value: stone },
+        },
       ],
     }
 

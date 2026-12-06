@@ -12,30 +12,54 @@ const dialogTree = computed<DialogNode[]>(() => [
     id: 'start',
     text: t('components.dialog.AttackPotionDialog.steps.step1.text'),
     responses: [
-      { label: t('components.dialog.AttackPotionDialog.steps.step1.responses.next'), nextId: 'step2', type: 'primary' },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step1.responses.next'),
+        nextId: 'step2',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step2',
     text: t('components.dialog.AttackPotionDialog.steps.step2.text'),
     responses: [
-      { label: t('components.dialog.AttackPotionDialog.steps.step2.responses.back'), nextId: 'start', type: 'danger' },
-      { label: t('components.dialog.AttackPotionDialog.steps.step2.responses.next'), nextId: 'step3', type: 'primary' },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step2.responses.back'),
+        nextId: 'start',
+        type: 'danger',
+      },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step2.responses.next'),
+        nextId: 'step3',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step3',
     text: t('components.dialog.AttackPotionDialog.steps.step3.text'),
     responses: [
-      { label: t('components.dialog.AttackPotionDialog.steps.step3.responses.back'), nextId: 'step2', type: 'danger' },
-      { label: t('components.dialog.AttackPotionDialog.steps.step3.responses.next'), nextId: 'step4', type: 'primary' },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step3.responses.back'),
+        nextId: 'step2',
+        type: 'danger',
+      },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step3.responses.next'),
+        nextId: 'step4',
+        type: 'primary',
+      },
     ],
   },
   {
     id: 'step4',
     text: t('components.dialog.AttackPotionDialog.steps.step4.text'),
     responses: [
-      { label: t('components.dialog.AttackPotionDialog.steps.step4.responses.back'), nextId: 'step3', type: 'danger' },
+      {
+        label: t('components.dialog.AttackPotionDialog.steps.step4.responses.back'),
+        nextId: 'step3',
+        type: 'danger',
+      },
       {
         label: t('components.dialog.AttackPotionDialog.steps.step4.responses.valid'),
         type: 'valid',

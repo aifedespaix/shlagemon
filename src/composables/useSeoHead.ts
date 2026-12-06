@@ -28,7 +28,9 @@ export function useSeoHead(): SeoHead {
 
   const currentLocale = computed<Locale>(() => {
     const candidate = route.meta.locale as Locale | undefined
-    return availableLocales.includes(candidate as Locale) ? candidate as Locale : defaultLocale
+    return availableLocales.includes(candidate as Locale)
+      ? candidate as Locale
+      : defaultLocale
   })
   const baseName = computed(() => String(route.name).replace(`${currentLocale.value}-`, ''))
   const entry = computed(() => localizedRoutes.find(r => r.name === baseName.value))

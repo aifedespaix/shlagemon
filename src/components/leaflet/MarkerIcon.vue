@@ -83,12 +83,16 @@ const arenaStyle = computed(() =>
 )
 
 const crownStyle = computed(() =>
-  kingState.value === 'defeated' ? GOLD_FILTER : GREY_FILTER,
+  kingState.value === 'defeated'
+    ? GOLD_FILTER
+    : GREY_FILTER,
 )
 
 /** Highlight doux pour zones non visitées et non vérouillées */
 const pulseClass = computed(() =>
-  (!props.visited && !props.locked) ? 'animate-pulse-alt' : '',
+  (!props.visited && !props.locked)
+    ? 'animate-pulse-alt'
+    : '',
 )
 
 /** Gestion clavier (accessibilité) */

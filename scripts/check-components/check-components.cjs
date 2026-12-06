@@ -7,7 +7,13 @@ const components = new Set()
 for (const match of componentsDefs.matchAll(componentRegex)) {
   components.add(match[1])
 }
-const builtIns = new Set(['Transition', 'TransitionGroup', 'KeepAlive', 'Teleport', 'Suspense'])
+const builtIns = new Set([
+  'Transition',
+  'TransitionGroup',
+  'KeepAlive',
+  'Teleport',
+  'Suspense',
+])
 
 function extractComponentsFromTemplate(content) {
   const templateMatch = content.match(/<template>([\s\S]*?)<\/template>/)

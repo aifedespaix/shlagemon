@@ -36,7 +36,9 @@ export const useZoneStore = defineStore('zone', () => {
 
   function getZoneRank(id: string): number {
     const idx = xpZones.value.findIndex(z => z.id === id)
-    return idx >= 0 ? idx + 1 : 1
+    return idx >= 0
+      ? idx + 1
+      : 1
   }
 
   function getZoneForLevel(level: number): Zone | undefined {
@@ -50,7 +52,9 @@ export const useZoneStore = defineStore('zone', () => {
       return 1
     const { maxLevel } = zone
     const rank = maxLevel / 5
-    return rank >= 0 ? 2 ** rank : 1
+    return rank >= 0
+      ? 2 ** rank
+      : 1
   })
 
   function setZone(id: ZoneId) {

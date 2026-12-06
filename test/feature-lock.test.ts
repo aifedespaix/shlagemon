@@ -25,15 +25,22 @@ describe('feature lock flags', () => {
     const wrapper = mount(ZonePanel, {
       global: {
         plugins: [pinia],
-        provide: { selectZone: vi.fn() },
-        directives: { tooltip: () => {} },
+        provide: {
+          selectZone: vi.fn(),
+        },
+        directives: {
+          tooltip: () => {},
+        },
         components: { ZoneButtonWild, ZoneButtonVillage },
       },
     })
     await wrapper.vm.$nextTick()
     const savageButtons = wrapper.findAll('#savages button')
     const villageButtons = wrapper.findAll('#villages button')
-    const buttons = [...savageButtons, ...villageButtons]
+    const buttons = [
+      ...savageButtons,
+      ...villageButtons,
+    ]
     expect(buttons.length).toBeGreaterThan(0)
     expect(buttons.every(b => b.attributes('disabled') !== undefined)).toBe(true)
   })
@@ -47,7 +54,12 @@ describe('feature lock flags', () => {
     featureLock.lockShlagedex()
     const wrapper = mount(ShlagemonListGeneric, {
       props: { showCheckbox: true },
-      global: { plugins: [pinia], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [pinia],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
     await wrapper.vm.$nextTick()
     const checkbox = wrapper.find('input[type="checkbox"]')
@@ -63,7 +75,12 @@ describe('feature lock flags', () => {
     featureLock.lockShlagedex()
     const wrapper = mount(ShlagemonListGeneric, {
       props: { showCheckbox: true, locked: false },
-      global: { plugins: [pinia], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [pinia],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
     await wrapper.vm.$nextTick()
     const checkbox = wrapper.find('input[type="checkbox"]')
@@ -77,7 +94,14 @@ describe('feature lock flags', () => {
     inventory.add(potion.id)
     const featureLock = useFeatureLockStore()
     featureLock.lockInventory()
-    const wrapper = mount(InventoryPanel, { global: { plugins: [pinia], directives: { tooltip: () => {} } } })
+    const wrapper = mount(InventoryPanel, {
+      global: {
+        plugins: [pinia],
+        directives: {
+          tooltip: () => {},
+        },
+      },
+    })
     await wrapper.vm.$nextTick()
     const button = wrapper.find('button[disabled]')
     expect(button.exists()).toBe(true)

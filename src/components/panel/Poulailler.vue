@@ -25,20 +25,30 @@ function createIntro(next: () => void): DialogNode[] {
       id: 'intro',
       text: t('components.panel.Poulailler.intro'),
       responses: [
-        { label: t('components.ui.Infos.ok'), type: 'primary', action: next },
+        {
+          label: t('components.ui.Infos.ok'),
+          type: 'primary',
+          action: next,
+        },
       ],
     },
   ]
 }
 
 function createOutro(_result: string | undefined, exit: () => void): DialogNode[] {
-  const key = eggs.incubator.length > 0 ? 'running' : 'idle'
+  const key = eggs.incubator.length > 0
+    ? 'running'
+    : 'idle'
   return [
     {
       id: 'outro',
       text: t(`components.panel.Poulailler.outro.${key}`),
       responses: [
-        { label: t('components.ui.Infos.ok'), type: 'valid', action: exit },
+        {
+          label: t('components.ui.Infos.ok'),
+          type: 'valid',
+          action: exit,
+        },
       ],
     },
   ]
@@ -75,7 +85,12 @@ const breedingEggs = useBreedingEggs()
 const incubatorSlots = computed(() => {
   // always 4 slots; fill with null placeholders
   const filled = eggs.incubator.slice(0, INCUBATOR_SLOTS)
-  return [...filled, ...Array.from({ length: Math.max(0, INCUBATOR_SLOTS - filled.length) }).fill(null)]
+  return [
+    ...filled,
+    ...Array.from({
+      length: Math.max(0, INCUBATOR_SLOTS - filled.length),
+    }).fill(null),
+  ]
 })
 
 /** === Helpers =========================================================== */
@@ -119,7 +134,9 @@ function incubateLabel(name: string) {
 }
 
 function breedingLabel(entry: BreedingEntry) {
-  return t('common.eggOf', { name: t(entry.mon.name) }) as string
+  return t('common.eggOf', {
+    name: t(entry.mon.name),
+  }) as string
 }
 
 function eggReadyLabel(type: EggType) {

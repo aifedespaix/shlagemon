@@ -27,7 +27,9 @@ describe('battle shlagemon faint visibility', () => {
           ShlagemonImage: true,
           UiProgressBar: true,
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

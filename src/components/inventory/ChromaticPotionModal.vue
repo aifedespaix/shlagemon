@@ -5,7 +5,9 @@ import { computed } from 'vue'
 const store = useChromaticPotionStore()
 const { t } = useI18n()
 
-const title = computed(() => (store.current ? t('components.inventory.ChromaticPotionModal.title') : ''))
+const title = computed(() => (store.current
+  ? t('components.inventory.ChromaticPotionModal.title')
+  : ''))
 
 function handleSelect(mon: DexShlagemon) {
   store.useOn(mon)

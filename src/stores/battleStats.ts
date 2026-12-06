@@ -18,7 +18,13 @@ export const useBattleStatsStore = defineStore('battleStats', () => {
     kingLosses.value = 0
   }
 
-  return { losses, kingLosses, addLoss, addKingLoss, reset }
+  return {
+    losses,
+    kingLosses,
+    addLoss,
+    addKingLoss,
+    reset,
+  }
 }, {
   persist: true,
 })

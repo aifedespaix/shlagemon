@@ -84,7 +84,9 @@ export function useMapMarkers(map: LeafletMap) {
     const markerSize = 60
     const anchorY = 48
     function buildHtml() {
-      const highlight = !visited.value && !locked ? 'animate-pulse-alt' : ''
+      const highlight = !visited.value && !locked
+        ? 'animate-pulse-alt'
+        : ''
 
       // --- Icône principale (zone) ---
       // const zoneIconStyle
@@ -125,7 +127,9 @@ export function useMapMarkers(map: LeafletMap) {
 
         let crown = ''
         if (kingState.value !== 'none') {
-          const style = kingState.value === 'defeated' ? GOLD_FILTER : GREY_FILTER
+          const style = kingState.value === 'defeated'
+            ? GOLD_FILTER
+            : GREY_FILTER
           crown = `<div class="i-game-icons:queen-crown h-3 w-3" style="${style}"></div>`
         }
 
@@ -154,7 +158,14 @@ export function useMapMarkers(map: LeafletMap) {
       title: i18n.global.t(zone.name),
     })
 
-    watch([captureState, perfectZone, allShiny, kingState, arenaCompleted, visited], () => {
+    watch([
+      captureState,
+      perfectZone,
+      allShiny,
+      kingState,
+      arenaCompleted,
+      visited,
+    ], () => {
       marker.setIcon(new DivIcon({
         html: buildHtml(),
         iconSize: [markerSize, markerSize],

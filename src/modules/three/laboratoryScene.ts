@@ -203,7 +203,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     if (!motionAnimationsEnabled)
       return
 
-    const color = type === 'relic' ? 0xBFDBFE : 0xFCA5A5
+    const color = type === 'relic'
+      ? 0xBFDBFE
+      : 0xFCA5A5
     const material = new THREE.MeshBasicMaterial({
       color,
       transparent: true,
@@ -244,13 +246,19 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
     const coreMaterial = body.core.material as THREE.MeshStandardMaterial
     coreMaterial.color.copy(randomPlanetColour(body.type))
-    coreMaterial.emissive.setHex(body.type === 'relic' ? 0x2768FF : 0x050505)
-    coreMaterial.emissiveIntensity = body.type === 'relic' ? 0.4 : 0.1
+    coreMaterial.emissive.setHex(body.type === 'relic'
+      ? 0x2768FF
+      : 0x050505)
+    coreMaterial.emissiveIntensity = body.type === 'relic'
+      ? 0.4
+      : 0.1
 
     if (body.ring) {
       body.ring.visible = isRelic
       const ringMaterial = body.ring.material as THREE.MeshStandardMaterial
-      ringMaterial.color.copy(isRelic ? new THREE.Color(0xFDE68A) : new THREE.Color(0x0D0D16))
+      ringMaterial.color.copy(isRelic
+        ? new THREE.Color(0xFDE68A)
+        : new THREE.Color(0x0D0D16))
       ringMaterial.emissiveIntensity = isRelic ? 0.25 : 0.05
       body.ring.rotation.set(Math.PI / 2, 0, 0)
       if (body.ringSpin) {
@@ -271,8 +279,11 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     body.scale = scale
     body.rewardMultiplier = computeRewardMultiplier(scale)
     body.group.scale.setScalar(scale)
-    if (body.ring)
-      body.ring.scale.setScalar(isRelic ? THREE.MathUtils.randFloat(1.6, 2.1) : THREE.MathUtils.randFloat(1.2, 1.4))
+    if (body.ring) {
+      body.ring.scale.setScalar(isRelic
+        ? THREE.MathUtils.randFloat(1.6, 2.1)
+        : THREE.MathUtils.randFloat(1.2, 1.4))
+    }
 
     body.group.position.set(
       randomSpread(PLANET_SPREAD_X),
@@ -330,7 +341,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       group,
       core,
       ring: ringMesh,
-      ringSpin: ringMesh ? new THREE.Vector3() : undefined,
+      ringSpin: ringMesh
+        ? new THREE.Vector3()
+        : undefined,
       speed: 0,
       rotation: new THREE.Vector3(),
       type: 'rock',
@@ -458,7 +471,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       const shot = lasers[i]
       if (!shot.hasReachedTarget) {
         shot.elapsed = Math.min(LASER_TRAVEL_DURATION, shot.elapsed + delta)
-        const progress = LASER_TRAVEL_DURATION === 0 ? 1 : shot.elapsed / LASER_TRAVEL_DURATION
+        const progress = LASER_TRAVEL_DURATION === 0
+          ? 1
+          : shot.elapsed / LASER_TRAVEL_DURATION
         shot.travelled = shot.distance * progress
         const length = Math.max(shot.travelled, 0.001)
         shot.mesh.visible = true
@@ -491,7 +506,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     for (let i = explosions.length - 1; i >= 0; i--) {
       const explosion = explosions[i]
       explosion.elapsed = Math.min(explosion.duration, explosion.elapsed + delta)
-      const progress = explosion.duration === 0 ? 1 : explosion.elapsed / explosion.duration
+      const progress = explosion.duration === 0
+        ? 1
+        : explosion.elapsed / explosion.duration
       const easedProgress = THREE.MathUtils.smootherstep(progress, 0, 1)
       const scale = THREE.MathUtils.lerp(explosion.startScale, explosion.endScale, easedProgress)
       explosion.mesh.scale.setScalar(scale)

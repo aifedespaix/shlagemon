@@ -31,7 +31,9 @@ describe('battle toast visibility', () => {
     // Prevent the interval loop from running automatically
     vi.spyOn(battle, 'startLoop').mockImplementation(() => {})
 
-    const core = useBattleCore({ createEnemy: () => enemy })
+    const core = useBattleCore({
+      createEnemy: () => enemy,
+    })
     core.startBattle()
 
     // Manual click attack should not emit toasts

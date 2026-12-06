@@ -31,7 +31,13 @@ export const useAchievementsFilterStore = defineStore('achievementsFilter', () =
     sortAsc.value = true
   }
 
-  return { search, status, sortBy, sortAsc, reset }
+  return {
+    search,
+    status,
+    sortBy,
+    sortAsc,
+    reset,
+  }
 }, {
   persist: {
     afterRestore: () => {

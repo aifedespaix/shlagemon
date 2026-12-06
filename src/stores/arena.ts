@@ -28,7 +28,9 @@ export const useArenaStore = defineStore('arena', () => {
 
   function setArena(arena: Arena) {
     arenaData.value = arena
-    const data = typeof arena.lineup === 'function' ? arena.lineup() : arena.lineup
+    const data = typeof arena.lineup === 'function'
+      ? arena.lineup()
+      : arena.lineup
     setLineup(data, arena.level)
   }
 

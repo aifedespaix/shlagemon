@@ -24,17 +24,39 @@ describe('capture button animation', () => {
     const i18n = createI18n({
       legacy: false,
       locale: 'en',
-      messages: { en: { components: { battle: { Capture: { noBall: '', capture: '', cooldown: '', ko: '', playerKo: '', needBadge: '' } } } } },
+      messages: {
+        en: {
+          components: {
+            battle: {
+              Capture: {
+                noBall: '',
+                capture: '',
+                cooldown: '',
+                ko: '',
+                playerKo: '',
+                needBadge: '',
+              },
+            },
+          },
+        },
+      },
     })
 
     const wrapper = mount(BattleCapture, {
-      props: { enemy, enemyHp: enemy.hp, playerHp: enemy.hp, stopBattle: vi.fn() },
+      props: {
+        enemy,
+        enemyHp: enemy.hp,
+        playerHp: enemy.hp,
+        stopBattle: vi.fn(),
+      },
       global: {
         plugins: [pinia, i18n],
         stubs: {
           ImageByBackground: { template: '<div v-bind="$attrs" />' },
         },
-        directives: { tooltip: () => {} },
+        directives: {
+          tooltip: () => {},
+        },
       },
     })
 

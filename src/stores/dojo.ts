@@ -79,7 +79,9 @@ export const useDojoStore = defineStore('dojo', () => {
     if (!job)
       return 0
     const total = job.endsAt - job.startedAt
-    return total > 0 ? 1 - Math.max(0, job.endsAt - now.value) / total : 1
+    return total > 0
+      ? 1 - Math.max(0, job.endsAt - now.value) / total
+      : 1
   }
 
   function startTraining(monId: string, fromRarity: number, points: number) {

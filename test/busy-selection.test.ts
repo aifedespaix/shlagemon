@@ -17,7 +17,12 @@ describe('busy shlagemon selection', () => {
     expect(busyIds.value).toEqual([mon.id])
     const wrapper = mount(ShlagemonListGeneric, {
       props: { disabledIds: busyIds.value },
-      global: { plugins: [pinia], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [pinia],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
     await wrapper.vm.$nextTick()
     const item = wrapper.find('[role="option"]')

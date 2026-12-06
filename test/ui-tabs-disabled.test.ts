@@ -6,12 +6,26 @@ import UiTabs from '../src/components/ui/Tabs.vue'
 describe('uiTabs disabled behaviour', () => {
   it('switches to first enabled tab when current is disabled', async () => {
     const tabs = ref([
-      { label: { text: 'A' }, component: defineComponent({ render: () => h('div') }) },
-      { label: { text: 'B' }, component: defineComponent({ render: () => h('div') }) },
+      {
+        label: { text: 'A' },
+        component: defineComponent({
+          render: () => h('div'),
+        }),
+      },
+      {
+        label: { text: 'B' },
+        component: defineComponent({
+          render: () => h('div'),
+        }),
+      },
     ])
     const wrapper = mount(UiTabs, {
       props: { tabs: tabs.value },
-      global: { directives: { tooltip: () => {} } },
+      global: {
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
     tabs.value = [
       { ...tabs.value[0], disabled: true },

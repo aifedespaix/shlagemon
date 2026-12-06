@@ -31,16 +31,45 @@ const panel = useMainPanelStore()
 const battleCooldown = useBattleItemCooldownStore()
 const { t } = useI18n()
 const sortOptions = [
-  { label: t('components.panel.Inventory.sort.type'), value: 'type' },
-  { label: t('components.panel.Inventory.sort.name'), value: 'name' },
-  { label: t('components.panel.Inventory.sort.price'), value: 'price' },
+  {
+    label: t('components.panel.Inventory.sort.type'),
+    value: 'type',
+  },
+  {
+    label: t('components.panel.Inventory.sort.name'),
+    value: 'name',
+  },
+  {
+    label: t('components.panel.Inventory.sort.price'),
+    value: 'price',
+  },
 ]
 const categoryOptions = [
-  { label: t('components.panel.Inventory.category.battle'), value: 'battle', icon: 'i-carbon:crossroads' },
-  { label: t('components.panel.Inventory.category.active'), value: 'actif', icon: 'i-carbon-flash' },
-  { label: t('components.panel.Inventory.category.passive'), value: 'passif', icon: 'i-carbon-timer' },
-  { label: t('components.panel.Inventory.category.utility'), value: 'utilitaire', icon: 'i-carbon-tool-box' },
-  { label: t('components.panel.Inventory.category.activable'), value: 'activable', icon: 'i-carbon:touch-1-filled' },
+  {
+    label: t('components.panel.Inventory.category.battle'),
+    value: 'battle',
+    icon: 'i-carbon:crossroads',
+  },
+  {
+    label: t('components.panel.Inventory.category.active'),
+    value: 'actif',
+    icon: 'i-carbon-flash',
+  },
+  {
+    label: t('components.panel.Inventory.category.passive'),
+    value: 'passif',
+    icon: 'i-carbon-timer',
+  },
+  {
+    label: t('components.panel.Inventory.category.utility'),
+    value: 'utilitaire',
+    icon: 'i-carbon-tool-box',
+  },
+  {
+    label: t('components.panel.Inventory.category.activable'),
+    value: 'activable',
+    icon: 'i-carbon:touch-1-filled',
+  },
 ] as const
 
 const isTrainerBattle = computed(() => panel.current === 'trainerBattle')
@@ -214,12 +243,16 @@ function onUse(item: Item) {
   if ('catchBonus' in item) {
     ballStore.equip(item.id as BallId)
     usage.markUsed(item.id)
-    toast(t('components.panel.Inventory.equip', { item: t(item.name) }))
+    toast(t('components.panel.Inventory.equip', {
+      item: t(item.name),
+    }))
   }
   else if (kingPotionIds.includes(item.id)) {
     kingPotion.equip(item.id)
     usage.markUsed(item.id)
-    toast(t('components.panel.Inventory.equip', { item: t(item.name) }))
+    toast(t('components.panel.Inventory.equip', {
+      item: t(item.name),
+    }))
   }
   else if (item.type === 'evolution') {
     evoItemStore.open(item)

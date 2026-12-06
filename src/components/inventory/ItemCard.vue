@@ -47,7 +47,9 @@ const showCooldown = computed(() => isBattleItem.value && battleCooldown.isActiv
 
 // Effet visuel si ball (teinte)
 const ballFilter = computed(() =>
-  'catchBonus' in props.item ? { filter: `hue-rotate(${ballHues[props.item.id]})` } : {},
+  'catchBonus' in props.item
+    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
+    : {},
 )
 
 // Infos pour la modale détaillée
@@ -172,9 +174,9 @@ watch(showInfo, (val) => {
           :class="[props.item.iconClass, props.item.icon]"
         />
         <img
+          v-else-if="props.item.image"
           loading="lazy"
           decoding="async"
-          v-else-if="props.item.image"
           :src="props.item.image"
           :alt="t(props.item.name)"
           class="h-16 w-16 object-contain"

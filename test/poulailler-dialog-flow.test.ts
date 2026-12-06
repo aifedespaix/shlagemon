@@ -16,11 +16,15 @@ vi.mock('../src/stores/audio', () => ({
 }))
 
 vi.mock('../src/stores/zone', () => ({
-  useZoneStore: () => ({ current: { id: 'zone', type: 'sauvage' } }),
+  useZoneStore: () => ({
+    current: { id: 'zone', type: 'sauvage' },
+  }),
 }))
 
 vi.mock('../src/stores/mainPanel', () => ({
-  useMainPanelStore: () => ({ showVillage: vi.fn() }),
+  useMainPanelStore: () => ({
+    showVillage: vi.fn(),
+  }),
 }))
 
 const mockEggStore = {
@@ -41,11 +45,15 @@ vi.mock('../src/stores/eggBox', () => ({
 }))
 
 vi.mock('../src/stores/eggMonsModal', () => ({
-  useEggMonsModalStore: () => ({ open: vi.fn() }),
+  useEggMonsModalStore: () => ({
+    open: vi.fn(),
+  }),
 }))
 
 vi.mock('../src/stores/eggHatchModal', () => ({
-  useEggHatchModalStore: () => ({ open: vi.fn() }),
+  useEggHatchModalStore: () => ({
+    open: vi.fn(),
+  }),
 }))
 
 function createI18nInstance() {
@@ -54,7 +62,9 @@ function createI18nInstance() {
     locale: 'fr',
     messages: {
       fr: {
-        ui: { Info: { ok: 'Ok' } },
+        ui: {
+          Info: { ok: 'Ok' },
+        },
         components: {
           panel: {
             Poulailler: {
@@ -68,7 +78,12 @@ function createI18nInstance() {
               emptySlot: 'Vide',
               tapToHatch: 'Tap',
               ready: 'Prêt',
-              a11y: { showSpecies: 'spec', incubateEgg: 'incubate', eggReady: 'ready', eggProgress: 'progress' },
+              a11y: {
+                showSpecies: 'spec',
+                incubateEgg: 'incubate',
+                eggReady: 'ready',
+                eggProgress: 'progress',
+              },
             },
           },
         },
@@ -97,7 +112,9 @@ const globalStubs = {
 function mountPoulailler() {
   return mount(Poulailler, {
     global: {
-      plugins: [createI18nInstance()],
+      plugins: [
+        createI18nInstance(),
+      ],
       stubs: globalStubs,
       components: { PoiDialogFlow, DialogBox },
     },
@@ -155,7 +172,12 @@ describe('poulailler dialog flow', () => {
   })
 
   it('ignores breeding eggs with unknown mon id', () => {
-    mockEggBoxStore.breeding.push({ id: 'egg1', monId: 'missing-mon', type: 'feu', rarity: 1 })
+    mockEggBoxStore.breeding.push({
+      id: 'egg1',
+      monId: 'missing-mon',
+      type: 'feu',
+      rarity: 1,
+    })
     const wrapper = mountPoulailler()
     expect((wrapper.vm as any).breedingEggs.length).toBe(0)
   })

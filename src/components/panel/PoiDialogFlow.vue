@@ -35,7 +35,9 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{ (e: 'exit'): void }>()
 
 const phase = ref<'intro' | 'content' | 'outro'>(props.createIntro ? 'intro' : 'content')
-const introDialog = computed(() => props.createIntro ? props.createIntro(startContent) : [])
+const introDialog = computed(() => props.createIntro
+  ? props.createIntro(startContent)
+  : [])
 const outroDialog = ref<DialogNode[] | null>(null)
 
 const audio = useAudioStore()

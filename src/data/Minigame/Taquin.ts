@@ -19,7 +19,11 @@ export const shlagTaquinMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.Taquin.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Taquin.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.Taquin.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.Taquin.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const shlagTaquinMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.Taquin.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Taquin.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Taquin.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const shlagTaquinMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.Taquin.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.Taquin.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.Taquin.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.Taquin.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.Taquin.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

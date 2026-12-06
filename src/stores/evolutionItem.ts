@@ -14,14 +14,18 @@ export const useEvolutionItemStore = defineStore('evolutionItem', () => {
     if (!current.value)
       return []
     return dex.shlagemons.filter((m) => {
-      const evolutions = m.base.evolutions ?? (m.base.evolution ? [m.base.evolution] : [])
+      const evolutions = m.base.evolutions ?? (m.base.evolution
+        ? [m.base.evolution]
+        : [])
       return evolutions.some(e => e.condition.type === 'item' && e.condition.value.id === current.value!.id)
     })
   })
 
   function canUse(item: Item) {
     return dex.shlagemons.some((m) => {
-      const evolutions = m.base.evolutions ?? (m.base.evolution ? [m.base.evolution] : [])
+      const evolutions = m.base.evolutions ?? (m.base.evolution
+        ? [m.base.evolution]
+        : [])
       return evolutions.some(e => e.condition.type === 'item' && e.condition.value.id === item.id)
     })
   }
@@ -48,5 +52,13 @@ export const useEvolutionItemStore = defineStore('evolutionItem', () => {
     return success
   }
 
-  return { current, isVisible, availableMons, open, close, useOn, canUse }
+  return {
+    current,
+    isVisible,
+    availableMons,
+    open,
+    close,
+    useOn,
+    canUse,
+  }
 })

@@ -24,7 +24,9 @@ const fallbacks = new Map<number, number>()
 
 function scheduleFallback(id: number) {
   // si reduceMotion, on réduit la durée mais on garde >0 pour garantir un 'end'
-  const dur = reduced.value ? Math.min(props.durationMs, 400) : props.durationMs
+  const dur = reduced.value
+    ? Math.min(props.durationMs, 400)
+    : props.durationMs
   clearFallback(id)
   const t = window.setTimeout(() => {
     emit('end', id)

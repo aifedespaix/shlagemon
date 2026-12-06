@@ -101,7 +101,9 @@ function parseArenas() {
     const id = match[1]
     const lvl = id.match(/\d+/)?.[0]
     arenas.push({
-      nom: lvl ? `Arène lvl ${lvl}` : id,
+      nom: lvl
+        ? `Arène lvl ${lvl}`
+        : id,
       type: 'arena',
       url: tracks[id] || null,
       image: findImage('arenas', id),

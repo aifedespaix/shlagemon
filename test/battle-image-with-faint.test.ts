@@ -7,7 +7,9 @@ describe('battleMonImageWithFaint', () => {
     const wrapper = mount(BattleMonImageWithFaint, {
       props: { id: 'a', alt: 'a', flipped: true },
       global: {
-        stubs: { ShlagemonImage: { template: '<div />' } },
+        stubs: {
+          ShlagemonImage: { template: '<div />' },
+        },
       },
     })
     expect(wrapper.classes()).toContain('-scale-x-100')
@@ -15,9 +17,16 @@ describe('battleMonImageWithFaint', () => {
 
   it('retains flip when fainted', () => {
     const wrapper = mount(BattleMonImageWithFaint, {
-      props: { id: 'a', alt: 'a', flipped: true, fainted: true },
+      props: {
+        id: 'a',
+        alt: 'a',
+        flipped: true,
+        fainted: true,
+      },
       global: {
-        stubs: { ShlagemonImage: { template: '<div />', name: 'ShlagemonImage' } },
+        stubs: {
+          ShlagemonImage: { template: '<div />', name: 'ShlagemonImage' },
+        },
       },
     })
     expect(wrapper.classes()).toContain('-scale-x-100')

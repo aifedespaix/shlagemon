@@ -22,7 +22,9 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
   )
 
   const equipped = computed(() =>
-    current.value ? potions.find(p => p.id === current.value) || null : null,
+    current.value
+      ? potions.find(p => p.id === current.value) || null
+      : null,
   )
 
   const power = computed(() => equipped.value?.power ?? 0)
@@ -56,7 +58,18 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
     used.value = false
   }
 
-  return { owned, current, equipped, power, used, equip, activate, reset }
+  return {
+    owned,
+    current,
+    equipped,
+    power,
+    used,
+    equip,
+    activate,
+    reset,
+  }
 }, {
-  persist: { pick: ['current'] },
+  persist: {
+    pick: ['current'],
+  },
 })

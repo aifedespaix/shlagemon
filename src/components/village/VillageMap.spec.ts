@@ -37,13 +37,17 @@ describe('village map', () => {
   })
 
   it('mounts and displays markers', () => {
-    const wrapper = mount(VillageMap, { props: { village: baseVillage } })
+    const wrapper = mount(VillageMap, {
+      props: { village: baseVillage },
+    })
     const markers = wrapper.element.querySelectorAll('.leaflet-marker-icon')
     expect(markers.length).toBe(1)
   })
 
   it('emits select on marker click', async () => {
-    const wrapper = mount(VillageMap, { props: { village: baseVillage } })
+    const wrapper = mount(VillageMap, {
+      props: { village: baseVillage },
+    })
     const marker = wrapper.element.querySelector('.leaflet-marker-icon') as HTMLElement
     marker.dispatchEvent(new Event('click'))
     const events = wrapper.emitted('select') as Array<[VillagePOI]> | undefined
@@ -52,7 +56,9 @@ describe('village map', () => {
   })
 
   it('updates markers when village changes', async () => {
-    const wrapper = mount(VillageMap, { props: { village: baseVillage } })
+    const wrapper = mount(VillageMap, {
+      props: { village: baseVillage },
+    })
     const newVillage: VillageZone = { ...baseVillage, id: 'village-boule' as VillageZoneId, pois: {} }
     await wrapper.setProps({ village: newVillage } as Partial<InstanceType<typeof VillageMap>['$props']>)
     const markers = wrapper.element.querySelectorAll('.leaflet-marker-icon')

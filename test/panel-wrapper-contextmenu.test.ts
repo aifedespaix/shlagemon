@@ -5,7 +5,9 @@ import PanelWrapper from '../src/components/ui/PanelWrapper.vue'
 
 // Mock UI store to avoid full Pinia setup
 vi.mock('../src/stores/ui', () => ({
-  useUIStore: () => ({ isMobile: ref(false) }),
+  useUIStore: () => ({
+    isMobile: ref(false),
+  }),
 }))
 
 describe('panel wrapper context menu', () => {
@@ -14,7 +16,9 @@ describe('panel wrapper context menu', () => {
     const wrapper = mount(PanelWrapper, {
       props: { title: 'Title', badge: 1, badgeClick },
       slots: { default: '<div>Hello</div>' },
-      global: { stubs: ['UiBadge'] },
+      global: {
+        stubs: ['UiBadge'],
+      },
     })
 
     const title = wrapper.find('.panel-wrapper > div')

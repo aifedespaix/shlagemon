@@ -23,7 +23,9 @@ describe('redirect', () => {
       configurable: true,
     })
 
-    const path = redirect({ params: { all: 'foo' } } as any)
+    const path = redirect({
+      params: { all: 'foo' },
+    } as any)
     expect(path).toBe('/fr/foo')
   })
 
@@ -33,7 +35,9 @@ describe('redirect', () => {
       configurable: true,
     })
 
-    const path = redirect({ params: { all: 'bar' } } as any)
+    const path = redirect({
+      params: { all: 'bar' },
+    } as any)
     expect(path).toBe(`/${defaultLocale}/bar`)
   })
 

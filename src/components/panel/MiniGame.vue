@@ -21,7 +21,9 @@ const gameKey = ref(0)
 
 const miniGameMusic = '/audio/musics/games/mini-game.ogg'
 const zoneTrack = computed(() => getZoneTrack(zone.current.id, zone.current.type) ?? miniGameMusic)
-const gameDef = computed(() => mini.currentId ? getMiniGame(mini.currentId) : undefined)
+const gameDef = computed(() => mini.currentId
+  ? getMiniGame(mini.currentId)
+  : undefined)
 const GameComp = shallowRef()
 
 watchEffect(async () => {

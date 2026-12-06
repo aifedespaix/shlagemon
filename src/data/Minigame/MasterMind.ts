@@ -19,7 +19,11 @@ export const shlagMindMiniGame: MiniGameDefinition = {
         id: 'start',
         text: i18n.global.t('data.Minigame.MasterMind.startText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.MasterMind.yes'), type: 'primary', action: start },
+          {
+            label: i18n.global.t('data.Minigame.MasterMind.yes'),
+            type: 'primary',
+            action: start,
+          },
           {
             label: i18n.global.t('data.Minigame.MasterMind.no'),
             type: 'danger',
@@ -38,7 +42,11 @@ export const shlagMindMiniGame: MiniGameDefinition = {
         id: 'win',
         text: i18n.global.t('data.Minigame.MasterMind.winText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.MasterMind.super'), type: 'valid', action: done },
+          {
+            label: i18n.global.t('data.Minigame.MasterMind.super'),
+            type: 'valid',
+            action: done,
+          },
         ],
       },
     ]
@@ -50,8 +58,16 @@ export const shlagMindMiniGame: MiniGameDefinition = {
         id: 'fail',
         text: i18n.global.t('data.Minigame.MasterMind.loseText'),
         responses: [
-          { label: i18n.global.t('data.Minigame.MasterMind.restart'), type: 'primary', action: () => miniGame.play() },
-          { label: i18n.global.t('data.Minigame.MasterMind.back'), type: 'danger', action: done },
+          {
+            label: i18n.global.t('data.Minigame.MasterMind.restart'),
+            type: 'primary',
+            action: () => miniGame.play(),
+          },
+          {
+            label: i18n.global.t('data.Minigame.MasterMind.back'),
+            type: 'danger',
+            action: done,
+          },
         ],
       },
     ]

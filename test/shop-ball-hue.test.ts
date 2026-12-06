@@ -4,7 +4,11 @@ import ShopItemCard from '../src/components/shop/ItemCard.vue'
 import ShopItemDetail from '../src/components/shop/ItemDetail.vue'
 import { hyperShlageball, superShlageball } from '../src/data/items/shlageball'
 
-vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: string) => k }) }))
+vi.mock('vue-i18n', () => ({
+  useI18n: () => ({
+    t: (k: string) => k,
+  }),
+}))
 vi.mock('../src/stores/game', () => ({
   useGameStore: () => ({
     shlagidolar: 1000,

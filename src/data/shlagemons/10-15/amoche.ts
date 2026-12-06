@@ -7,7 +7,10 @@ export const amoche: BaseShlagemon = {
   name: 'data.shlagemons.10-15.amoche.name',
   description: 'data.shlagemons.10-15.amoche.description',
   types: [shlagemonTypes.poison],
-  evolution: { base: barbok, condition: { type: 'lvl', value: 42 } },
+  evolution: {
+    base: barbok,
+    condition: { type: 'lvl', value: 42 },
+  },
   speciality: 'evolution0',
 }
 export default amoche

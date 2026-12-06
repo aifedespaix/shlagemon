@@ -24,7 +24,9 @@ vi.mock('../src/data/minigames', () => ({
     id: 'test',
     label: 'Test',
     character: { id: 'char', name: 'Char' },
-    component: () => Promise.resolve({ default: defineComponent({ template: '<div />' }) }),
+    component: () => Promise.resolve({
+      default: defineComponent({ template: '<div />' }),
+    }),
     reward: { type: 'money', amount: 0 },
     createIntro: () => [],
     createSuccess: () => [],
@@ -33,11 +35,15 @@ vi.mock('../src/data/minigames', () => ({
 }))
 
 vi.mock('../src/stores/mainPanel', () => ({
-  useMainPanelStore: () => ({ showVillage: vi.fn() }),
+  useMainPanelStore: () => ({
+    showVillage: vi.fn(),
+  }),
 }))
 
 vi.mock('../src/stores/zone', () => ({
-  useZoneStore: () => ({ current: { id: 'zone', type: 'sauvage' } }),
+  useZoneStore: () => ({
+    current: { id: 'zone', type: 'sauvage' },
+  }),
 }))
 
 vi.mock('../src/stores/audio', () => ({
@@ -62,12 +68,18 @@ describe('miniGame restart', () => {
             locale: 'fr',
             messages: {
               fr: {
-                components: { panel: { MiniGame: { exit: 'Exit' } } },
+                components: {
+                  panel: {
+                    MiniGame: { exit: 'Exit' },
+                  },
+                },
               },
             },
           }),
         ],
-        stubs: { LayoutTitledPanel: { template: '<div><slot /><slot name="footer" /></div>' } },
+        stubs: {
+          LayoutTitledPanel: { template: '<div><slot /><slot name="footer" /></div>' },
+        },
       },
     })
 

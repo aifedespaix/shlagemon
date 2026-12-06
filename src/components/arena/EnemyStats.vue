@@ -5,10 +5,22 @@ const props = defineProps<{ mon: DexShlagemon }>()
 const { t } = useI18n()
 
 const stats = computed(() => [
-  { label: t('components.arena.EnemyStats.hp'), value: props.mon.hp },
-  { label: t('components.arena.EnemyStats.attack'), value: props.mon.attack },
-  { label: t('components.arena.EnemyStats.defense'), value: props.mon.defense },
-  { label: t('components.arena.EnemyStats.smell'), value: props.mon.smelling },
+  {
+    label: t('components.arena.EnemyStats.hp'),
+    value: props.mon.hp,
+  },
+  {
+    label: t('components.arena.EnemyStats.attack'),
+    value: props.mon.attack,
+  },
+  {
+    label: t('components.arena.EnemyStats.defense'),
+    value: props.mon.defense,
+  },
+  {
+    label: t('components.arena.EnemyStats.smell'),
+    value: props.mon.smelling,
+  },
 ])
 </script>
 

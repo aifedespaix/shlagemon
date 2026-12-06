@@ -11,7 +11,9 @@ export async function safeJsonParse(file: File): Promise<unknown> {
     return JSON.parse(text)
   }
   catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
+    const message = error instanceof Error
+      ? error.message
+      : String(error)
     throw new Error(`Invalid JSON: ${message}`)
   }
 }

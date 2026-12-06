@@ -28,14 +28,22 @@ const dialogTree = computed((): DialogNode[] => [
     id: 'start',
     text: t('components.dialog.Starter.steps.start.text', { name: profMerdant.name }),
     responses: [
-      { label: t('components.dialog.Starter.steps.start.responses.next'), nextId: '2', type: 'primary' as ButtonType },
+      {
+        label: t('components.dialog.Starter.steps.start.responses.next'),
+        nextId: '2',
+        type: 'primary' as ButtonType,
+      },
     ],
   },
   {
     id: '2',
     text: t('components.dialog.Starter.steps.step2.text'),
     responses: [
-      { label: t('components.dialog.Starter.steps.step2.responses.next'), nextId: 'choice', type: 'primary' as ButtonType },
+      {
+        label: t('components.dialog.Starter.steps.step2.responses.next'),
+        nextId: 'choice',
+        type: 'primary' as ButtonType,
+      },
     ],
   },
   {
@@ -53,7 +61,11 @@ const dialogTree = computed((): DialogNode[] => [
     text: t(`components.dialog.Starter.steps.${s.id}.text`),
     imageUrl: imageUrl(s.id),
     responses: [
-      { label: t('components.dialog.Starter.steps.common.responses.back'), nextId: 'choice', type: 'danger' as ButtonType },
+      {
+        label: t('components.dialog.Starter.steps.common.responses.back'),
+        nextId: 'choice',
+        type: 'danger' as ButtonType,
+      },
       {
         label: t(`components.dialog.Starter.steps.${s.id}.responses.valid`, { name: profMerdant.name }),
         type: 'valid' as ButtonType,

@@ -17,7 +17,9 @@ export const allShlagemons: BaseShlagemon[] = Object.entries(modules)
 
 const evolvedIds = new Set<string>()
 for (const mon of allShlagemons) {
-  const evolutions = mon.evolutions ?? (mon.evolution ? [mon.evolution] : [])
+  const evolutions = mon.evolutions ?? (mon.evolution
+    ? [mon.evolution]
+    : [])
   evolutions.forEach((e) => {
     const id = e.base.id
     if (id)

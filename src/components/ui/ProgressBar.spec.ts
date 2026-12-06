@@ -12,7 +12,9 @@ describe('ui ProgressBar', () => {
     vi.stubGlobal('requestAnimationFrame', raf)
     vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id))
 
-    const wrapper = mount(ProgressBar, { props: { value: 50, max: 100 } })
+    const wrapper = mount(ProgressBar, {
+      props: { value: 50, max: 100 },
+    })
     await vi.advanceTimersByTimeAsync(200)
     const callsAtRest = raf.mock.calls.length
     await vi.advanceTimersByTimeAsync(2000)
@@ -35,7 +37,9 @@ describe('ui ProgressBar', () => {
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 16))
     vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id))
 
-    const wrapper = mount(ProgressBar, { props: { value: 100, max: 100 } })
+    const wrapper = mount(ProgressBar, {
+      props: { value: 100, max: 100 },
+    })
 
     // Allow initial rAF
     await vi.advanceTimersByTimeAsync(16)

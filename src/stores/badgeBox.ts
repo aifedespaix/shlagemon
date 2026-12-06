@@ -89,7 +89,17 @@ export const useBadgeBoxStore = defineStore('badgeBox', () => {
     isModalOpen.value = false
   }
 
-  return { unlocked, badges, isModalOpen, open, close, addBadge, unlock, syncWithPlayerBadges, reset }
+  return {
+    unlocked,
+    badges,
+    isModalOpen,
+    open,
+    close,
+    addBadge,
+    unlock,
+    syncWithPlayerBadges,
+    reset,
+  }
 }, {
   persist: true,
 })

@@ -56,5 +56,11 @@ export const useEvolutionStore = defineStore('evolution', () => {
     }
   }
 
-  return { pending, isVisible, requestEvolution, accept, reject }
+  return {
+    pending,
+    isVisible,
+    requestEvolution,
+    accept,
+    reject,
+  }
 })

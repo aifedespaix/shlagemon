@@ -56,7 +56,9 @@ describe('useMapMarkers', () => {
     const { addMarker } = useMapMarkers(dummyMap)
     addMarker(zone)
     expect(useLeafletMarker).toHaveBeenCalledWith(
-      expect.objectContaining({ title: i18n.global.t(zone.name) }),
+      expect.objectContaining({
+        title: i18n.global.t(zone.name),
+      }),
     )
   })
 

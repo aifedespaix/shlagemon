@@ -31,7 +31,12 @@ export const toast: typeof baseToast = new Proxy(baseToast, {
     if (typeof value !== 'function')
       return value
     return (...args: any[]) => {
-      if (!['dismiss', 'clearAll', 'update', 'done'].includes(String(prop))) {
+      if (![
+        'dismiss',
+        'clearAll',
+        'update',
+        'done',
+      ].includes(String(prop))) {
         const options = args[1] as ToastOptions | undefined
         playToastSound(prop === 'success' || isSuccess(options))
       }

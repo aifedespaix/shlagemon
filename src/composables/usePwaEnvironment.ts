@@ -55,7 +55,9 @@ export function usePwaEnvironment(): PwaEnvironment {
         { removeNullishValues: true },
       )
   const ua = ref(
-    typeof navigator !== 'undefined' ? navigator.userAgent : '',
+    typeof navigator !== 'undefined'
+      ? navigator.userAgent
+      : '',
   ) // Client: reactive UA
 
   const uaLooksAndroidChrome = computed(() =>

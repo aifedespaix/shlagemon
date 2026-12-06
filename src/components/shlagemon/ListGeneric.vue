@@ -46,18 +46,54 @@ const items = Object.fromEntries(allItems.map(i => [i.id, i])) as Record<string,
 const panelRef = ref<{ scrollToTop: () => void } | null>(null)
 
 const sortOptions = [
-  { label: t('components.shlagemon.ListGeneric.sort.level'), value: 'level' },
-  { label: t('components.shlagemon.ListGeneric.sort.rarity'), value: 'rarity' },
-  { label: t('components.shlagemon.ListGeneric.sort.legendary'), value: 'legendary' },
-  { label: t('components.shlagemon.ListGeneric.sort.shiny'), value: 'shiny' },
-  { label: t('components.shlagemon.ListGeneric.sort.item'), value: 'item' },
-  { label: t('components.shlagemon.ListGeneric.sort.name'), value: 'name' },
-  { label: t('components.shlagemon.ListGeneric.sort.type'), value: 'type' },
-  { label: t('components.shlagemon.ListGeneric.sort.attack'), value: 'attack' },
-  { label: t('components.shlagemon.ListGeneric.sort.defense'), value: 'defense' },
-  { label: t('components.shlagemon.ListGeneric.sort.count'), value: 'count' },
-  { label: t('components.shlagemon.ListGeneric.sort.date'), value: 'date' },
-  { label: t('components.shlagemon.ListGeneric.sort.evolution'), value: 'evolution' },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.level'),
+    value: 'level',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.rarity'),
+    value: 'rarity',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.legendary'),
+    value: 'legendary',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.shiny'),
+    value: 'shiny',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.item'),
+    value: 'item',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.name'),
+    value: 'name',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.type'),
+    value: 'type',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.attack'),
+    value: 'attack',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.defense'),
+    value: 'defense',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.count'),
+    value: 'count',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.date'),
+    value: 'date',
+  },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.evolution'),
+    value: 'evolution',
+  },
 ] as const
 
 const displayedMons = computed(() => {
@@ -128,7 +164,11 @@ const displayedMons = computed(() => {
     }
   }
 
-  return [...active, ...highlights, ...others]
+  return [
+    ...active,
+    ...highlights,
+    ...others,
+  ]
 })
 
 function evolutionDistance(mon: DexShlagemon): number {

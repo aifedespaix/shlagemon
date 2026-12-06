@@ -5,7 +5,11 @@ import { createI18n } from 'vue-i18n'
 import HeldItemIcon from '../src/components/battle/mon/HeldItemIcon.vue'
 
 describe('battle held item icon', () => {
-  const messages = { en: { item: { test: 'Test Item' } } }
+  const messages = {
+    en: {
+      item: { test: 'Test Item' },
+    },
+  }
   const i18n = createI18n({ legacy: false, locale: 'en', messages })
 
   it('renders image with alt text', () => {
@@ -18,7 +22,12 @@ describe('battle held item icon', () => {
 
     const wrapper = mount(HeldItemIcon, {
       props: { item },
-      global: { plugins: [i18n], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [i18n],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
 
     const img = wrapper.get('img')
@@ -37,7 +46,12 @@ describe('battle held item icon', () => {
 
     const wrapper = mount(HeldItemIcon, {
       props: { item },
-      global: { plugins: [i18n], directives: { tooltip: () => {} } },
+      global: {
+        plugins: [i18n],
+        directives: {
+          tooltip: () => {},
+        },
+      },
     })
 
     const div = wrapper.get('div')

@@ -42,7 +42,12 @@ describe('zone panel', () => {
     const zone = useZoneStore()
     zone.setZone('village-boule')
     mount(ZonePanel, {
-      global: { plugins: [pinia], provide: { selectZone: vi.fn() } },
+      global: {
+        plugins: [pinia],
+        provide: {
+          selectZone: vi.fn(),
+        },
+      },
     })
     const arenaPoi = (zone.current as VillageZone).pois.arena
     const pois = Object.values((zone.current as VillageZone).pois)
@@ -58,7 +63,12 @@ describe('zone panel', () => {
     const progress = useZoneProgressStore()
     const mon = dex.createShlagemon(carapouffe)
     const wrapper = mount(ZonePanel, {
-      global: { plugins: [pinia], provide: { selectZone: vi.fn() } },
+      global: {
+        plugins: [pinia],
+        provide: {
+          selectZone: vi.fn(),
+        },
+      },
     })
     let btn = [
       ...wrapper.findAll('#savages button'),
@@ -86,7 +96,11 @@ describe('zone panel', () => {
     setActivePinia(pinia)
     const progress = useZoneProgressStore()
     const zone = useZoneStore()
-    const wrapper = mount(ZoneActions, { global: { plugins: [pinia] } })
+    const wrapper = mount(ZoneActions, {
+      global: {
+        plugins: [pinia],
+      },
+    })
     zone.setZone('plaine-kekette')
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).not.toContain('Défier le roi')
@@ -103,7 +117,12 @@ describe('zone panel', () => {
     dex.createShlagemon(carapouffe)
     const panel = useMainPanelStore()
     const wrapper = mount(ZonePanel, {
-      global: { plugins: [pinia], provide: { selectZone: vi.fn() } },
+      global: {
+        plugins: [pinia],
+        provide: {
+          selectZone: vi.fn(),
+        },
+      },
     })
     panel.showTrainerBattle()
     await wrapper.vm.$nextTick()
@@ -119,7 +138,12 @@ describe('zone panel', () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const wrapper = mount(ZonePanel, {
-      global: { plugins: [pinia], provide: { selectZone: vi.fn() } },
+      global: {
+        plugins: [pinia],
+        provide: {
+          selectZone: vi.fn(),
+        },
+      },
     })
     await wrapper.vm.$nextTick()
     const buttons = [

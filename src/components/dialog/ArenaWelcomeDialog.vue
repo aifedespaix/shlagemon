@@ -54,7 +54,11 @@ const dialogTree = computed<DialogNode[]>(() => {
         levelCap: arena.arenaData?.badge.levelCap ?? '',
       }),
       responses: [
-        { label: t('components.dialog.ArenaWelcomeDialog.steps.step1.responses.next'), nextId: 'step2', type: 'primary' },
+        {
+          label: t('components.dialog.ArenaWelcomeDialog.steps.step1.responses.next'),
+          nextId: 'step2',
+          type: 'primary',
+        },
       ],
     },
     {

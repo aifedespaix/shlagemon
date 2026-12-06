@@ -24,7 +24,9 @@ describe('animated number duration', () => {
   it('skips animation when updated too quickly', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(0)
-    const wrapper = mount(AnimatedNumber, { props: { value: 0, duration: 300 } })
+    const wrapper = mount(AnimatedNumber, {
+      props: { value: 0, duration: 300 },
+    })
     await nextTick()
 
     vi.setSystemTime(100)

@@ -13,7 +13,9 @@ describe('achievements progress persistence', () => {
     setActivePinia(pinia)
 
     // simulate saved counters
-    window.localStorage.setItem('achievements', JSON.stringify({ counters: { wins: 5 } }))
+    window.localStorage.setItem('achievements', JSON.stringify({
+      counters: { wins: 5 },
+    }))
 
     const achievements = useAchievementsStore()
     const progress = achievements.getProgress('win-10')

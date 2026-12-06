@@ -115,7 +115,9 @@ import { zonesData } from './zones'
  */
 function getZoneMaxLevel(zoneId: SavageZoneId): number {
   const zone = zonesData.find(z => z.id === zoneId)
-  return zone && zone.type === 'sauvage' ? zone.maxLevel : 1
+  return zone && zone.type === 'sauvage'
+    ? zone.maxLevel
+    : 1
 }
 
 function _createKing(
@@ -132,7 +134,9 @@ function _createKing(
 
   // Gather base shlagemons and their first evolution stage
   const available = (zone.shlagemons ?? [])
-    .flatMap(b => b.evolution?.base ? [b, b.evolution.base] : [b])
+    .flatMap(b => b.evolution?.base
+      ? [b, b.evolution.base]
+      : [b])
     // Remove potential duplicates by id
     .reduce<Record<string, BaseShlagemon>>((acc, mon) => {
       acc[mon.id] = mon
@@ -143,12 +147,19 @@ function _createKing(
   const baseMons = uniqueMons.filter(b => b.speciality === 'evolution0')
   const evolvedMons = uniqueMons.filter(b => b.speciality !== 'evolution0')
 
-  let evolCount = qteShlagemons > 6 ? 3 : qteShlagemons > 3 ? 2 : 1
+  let evolCount = qteShlagemons > 6
+    ? 3
+    : qteShlagemons > 3
+      ? 2
+      : 1
   evolCount = Math.min(evolCount, evolvedMons.length, qteShlagemons)
 
   const selectedBases = baseMons.slice(0, qteShlagemons - evolCount)
   const selectedEvols = evolvedMons.slice(0, evolCount)
-  const selected = [...selectedBases, ...selectedEvols]
+  const selected = [
+    ...selectedBases,
+    ...selectedEvols,
+  ]
 
   const shlagemons: string[] = selected.map(b => b.id)
 
@@ -166,7 +177,7 @@ function _createKing(
 type Kings = Record<SavageZoneId, Trainer>
 
 function _createStaticShlags(_zoneId: SavageZoneId) {
-  return Array.from({ length: 4 }, () => 'wem')
+  return Array.from({ length: 4 }).fill('wem')
 }
 
 export const kings: Kings = {

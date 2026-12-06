@@ -24,7 +24,9 @@ const shake = ref(0)
 const captureCooldown = ref(false)
 
 const currentBallHue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
-const currentBallCount = computed(() => ballStore.current ? inventory.items[ballStore.current] ?? 0 : 0)
+const currentBallCount = computed(() => ballStore.current
+  ? inventory.items[ballStore.current] ?? 0
+  : 0)
 
 const captureChance = computed(() => {
   const id = ballStore.current
