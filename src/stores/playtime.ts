@@ -22,20 +22,16 @@ export const usePlaytimeStore = defineStore('playtime', () => {
   return { seconds, minutes, reset }
 }, {
   persist: {
-    paths: ['seconds'],
-    afterRestore: (ctx) => {
-      if (!ctx.store.seconds) {
-        try {
-          const raw = ctx.storage?.getItem(ctx.key)
-          if (raw) {
-            const data = JSON.parse(raw) as { minutes?: number }
-            if (typeof data.minutes === 'number')
-              ctx.store.seconds = data.minutes * 60
-          }
-        }
-        catch {}
-        ctx.store.$persist()
-      }
+    pick: ['seconds'],
+    serializer: {
+      serialize: JSON.stringify,
+      // Anciennes sauvegardes : le temps de jeu était stocké en minutes.
+      deserialize: (raw) => {
+        const data = JSON.parse(raw) as { seconds?: number, minutes?: number }
+        if (typeof data.seconds !== 'number' && typeof data.minutes === 'number')
+          return { seconds: data.minutes * 60 }
+        return data
+      },
     },
   },
 })

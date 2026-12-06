@@ -7,6 +7,7 @@ import { sacdepates } from '../src/data/shlagemons/01-05/sacdepates'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useDexFilterStore } from '../src/stores/dexFilter'
 import { useShlagedexStore } from '../src/stores/shlagedex'
+import { i18n } from '../src/modules/i18n'
 
 describe('shlagedex sort item', () => {
   it('displays shlagemons with items first', () => {
@@ -39,7 +40,7 @@ describe('shlagedex sort item', () => {
     const items = wrapper.findAll('button.relative')
     expect(items.length).toBe(2)
     // Active Shlagemon should remain first regardless of sort
-    expect(items[0].text()).toContain(withoutItem.base.name)
-    expect(items[1].text()).toContain(withItem.base.name)
+    expect(items[0].text()).toContain(i18n.global.t(withoutItem.base.name))
+    expect(items[1].text()).toContain(i18n.global.t(withItem.base.name))
   })
 })

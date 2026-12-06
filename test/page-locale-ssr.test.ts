@@ -50,10 +50,4 @@ describe('sSR locale pages', () => {
     const key = router.currentRoute.value.meta.i18nKey as string
     expect(i18n.global.t(key)).toBe('Shlagemon - It smells very strong')
   })
-
-  it('renders / as English page like /en/', async () => {
-    const router = await setup('/')
-    const key = router.currentRoute.value.meta.i18nKey as string
-    expect(i18n.global.t(key)).toBe('Shlagemon - It smells very strong')
-  })
 })

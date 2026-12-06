@@ -22,6 +22,7 @@
     "strictNullChecks": true,
     "noUnusedLocals": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,

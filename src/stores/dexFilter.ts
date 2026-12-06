@@ -20,18 +20,7 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
   const sortAsc = ref(false)
 
   const ascendingSorts: DexSort[] = ['name', 'type', 'date', 'evolution']
-  let suppressNextSortAscUpdate = true
-
-  /**
-   * Ensure default orientation per sort key while preserving persisted order on hydration.
-   */
-  watch(sortBy, (value) => {
-    if (suppressNextSortAscUpdate) {
-      suppressNextSortAscUpdate = false
-      return
-    }
-    sortAsc.value = ascendingSorts.includes(value)
-  })
+  const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
 
   function reset() {
     search.value = ''
@@ -39,11 +28,7 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
     sortAsc.value = false
   }
 
-  return { search, sortBy, sortAsc, reset }
+  return { search, sortBy, sortAsc, reset, setHydrating }
 }, {
-  persist: {
-    afterRestore: () => {
-      suppressNextSortAscUpdate = false
-    },
-  },
+  persist: sortDirectionPersistHooks,
 })

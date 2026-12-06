@@ -10,18 +10,7 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
   const category = ref<ItemCategory | 'all'>('all')
 
   const ascendingSorts: InventorySort[] = ['name', 'type']
-  let suppressNextSortAscUpdate = true
-
-  /**
-   * Adjust default orientation when sort key changes, preserving persisted order on hydration.
-   */
-  watch(sortBy, (value) => {
-    if (suppressNextSortAscUpdate) {
-      suppressNextSortAscUpdate = false
-      return
-    }
-    sortAsc.value = ascendingSorts.includes(value)
-  })
+  const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
 
   function reset() {
     search.value = ''
@@ -36,11 +25,8 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
     sortAsc,
     category,
     reset,
+    setHydrating,
   }
 }, {
-  persist: {
-    afterRestore: () => {
-      suppressNextSortAscUpdate = false
-    },
-  },
+  persist: sortDirectionPersistHooks,
 })

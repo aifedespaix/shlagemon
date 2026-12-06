@@ -1,5 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { describe, expect, it, vi } from 'vitest'
+import { createApp } from 'vue'
 import { usePlaytimeStore } from '../src/stores/playtime'
 
 /**
@@ -22,5 +24,17 @@ describe('playtime store', () => {
     expect(store.seconds).toBe(180)
     expect(store.minutes).toBe(3)
     vi.useRealTimers()
+  })
+
+  it('migrates legacy playtime stored in minutes', () => {
+    window.localStorage.setItem('playtime', JSON.stringify({ minutes: 5 }))
+    const pinia = createPinia()
+    pinia.use(piniaPluginPersistedstate)
+    // Plugins are only applied once the pinia instance is installed on an app.
+    createApp({}).use(pinia)
+    setActivePinia(pinia)
+    const store = usePlaytimeStore()
+    expect(store.seconds).toBe(300)
+    window.localStorage.clear()
   })
 })

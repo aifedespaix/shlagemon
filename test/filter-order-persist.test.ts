@@ -52,4 +52,14 @@ describe('filter sort order persistence', () => {
     expect(filter.sortBy).toBe('date')
     expect(filter.sortAsc).toBe(true)
   })
+
+  it('applies the default direction on the first sort change after restoring the default key', () => {
+    window.localStorage.setItem('dexFilter', JSON.stringify({ search: '', sortBy: 'level', sortAsc: false }))
+    initPinia()
+    const filter = useDexFilterStore()
+    filter.sortBy = 'name'
+    expect(filter.sortAsc).toBe(true)
+    filter.sortBy = 'rarity'
+    expect(filter.sortAsc).toBe(false)
+  })
 })

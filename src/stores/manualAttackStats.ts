@@ -68,6 +68,6 @@ export const useManualAttackStatsStore = defineStore('manualAttackStats', () => 
   }
 }, {
   persist: {
-    paths: ['history'],
+    pick: ['history'],
   },
 })

@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick } from 'vue'
 
@@ -27,6 +27,7 @@ describe('animated number duration', () => {
     const wrapper = mount(AnimatedNumber, {
       props: { value: 0, duration: 300 },
     })
+    await flushPromises()
     await nextTick()
 
     vi.setSystemTime(100)

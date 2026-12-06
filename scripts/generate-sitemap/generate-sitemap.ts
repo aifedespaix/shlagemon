@@ -1,10 +1,10 @@
-import type { Locale } from '../../src/constants/locales'
+import type { Locale } from '../../src/constants/locales.ts'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { availableLocales, defaultLocale as defaultLocaleConst } from '../../src/constants/locales'
-import { SITE_URL } from '../../src/constants/site'
-import { localizedRoutes } from '../../src/router/localizedRoutes'
-import { buildLocalizedLinks } from '../../src/utils/seo-links'
+import { availableLocales, defaultLocale as defaultLocaleConst } from '../../src/constants/locales.ts'
+import { SITE_URL } from '../../src/constants/site.ts'
+import { localizedRoutes } from '../../src/router/localizedRoutes.ts'
+import { buildLocalizedLinks } from '../../src/utils/seo-links.ts'
 
 /**
  * Configuration options for sitemap generation.

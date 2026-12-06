@@ -14,10 +14,10 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import Layouts from 'vite-plugin-vue-layouts'
-import generateSitemap from './scripts/generate-sitemap/generate-sitemap'
-import { SITE_URL } from './src/constants/site'
-import { manifest } from './src/pwa/manifest'
-import { localizedRoutes } from './src/router/localizedRoutes'
+import generateSitemap from './scripts/generate-sitemap/generate-sitemap.ts'
+import { SITE_URL } from './src/constants/site.ts'
+import { manifest } from './src/pwa/manifest.ts'
+import { localizedRoutes } from './src/router/localizedRoutes.ts'
 import 'vitest/config'
 
 function getAllLocalizedPaths(): string[] {
@@ -30,7 +30,7 @@ function getAllLocalizedPaths(): string[] {
 export default defineConfig({
   resolve: {
     alias: {
-      '~/': `${path.resolve(__dirname, 'src')}/`,
+      '~/': `${path.resolve(import.meta.dirname, 'src')}/`,
     },
   },
 
@@ -175,7 +175,7 @@ export default defineConfig({
       compositionOnly: true,
       fullInstall: true,
       include: [
-        path.resolve(__dirname, 'locales/**'),
+        path.resolve(import.meta.dirname, 'locales/**'),
       ],
     }),
 

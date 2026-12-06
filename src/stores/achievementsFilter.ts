@@ -11,18 +11,7 @@ export const useAchievementsFilterStore = defineStore('achievementsFilter', () =
   const sortAsc = ref(true)
 
   const ascendingSorts: AchievementSort[] = ['name']
-  let suppressNextSortAscUpdate = true
-
-  /**
-   * Align orientation with current sort key while preserving stored preference on load.
-   */
-  watch(sortBy, (value) => {
-    if (suppressNextSortAscUpdate) {
-      suppressNextSortAscUpdate = false
-      return
-    }
-    sortAsc.value = ascendingSorts.includes(value)
-  })
+  const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
 
   function reset() {
     search.value = ''
@@ -37,11 +26,8 @@ export const useAchievementsFilterStore = defineStore('achievementsFilter', () =
     sortBy,
     sortAsc,
     reset,
+    setHydrating,
   }
 }, {
-  persist: {
-    afterRestore: () => {
-      suppressNextSortAscUpdate = false
-    },
-  },
+  persist: sortDirectionPersistHooks,
 })
