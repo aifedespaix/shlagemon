@@ -40,7 +40,6 @@ const stubs = {
   UiSortControls: { template: '<div></div>' },
   UiSearchInput: { template: '<input />' },
   UiInfo: { template: '<div><slot /></div>' },
-  ShlagemonListItem: { template: '<div class="item" @click="$emit(\'click\')" @activate="$emit(\'activate\')" />' },
   TransitionGroup: { template: '<div><slot /></div>' },
 }
 
@@ -95,13 +94,13 @@ describe('listGeneric', () => {
       global: { stubs },
     })
 
-    const item = wrapper.find('.item')
+    const item = wrapper.find('[role="option"]')
     expect(item.exists()).toBe(true)
 
     await item.trigger('click')
     expect(wrapper.emitted('select')?.[0]).toEqual([mon])
 
-    await item.trigger('activate')
+    await item.trigger('contextmenu')
     expect(wrapper.emitted('activate')?.[0]).toEqual([mon])
   })
 })

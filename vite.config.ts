@@ -213,15 +213,6 @@ export default defineConfig({
   // https://github.com/vitest-dev/vitest
   test: {
     include: ['test/**/*.test.ts', 'src/**/*.spec.ts'],
-    // Specs historiques désynchronisées de l'UI actuelle (jamais exécutées avant que
-    // `src/**/*.spec.ts` ne soit inclus) : à réécrire avant de les réactiver.
-    exclude: [
-      '**/node_modules/**',
-      'src/stores/shlagedex.spec.ts',
-      'src/components/shlagemon/List.spec.ts',
-      'src/components/shlagemon/ListGeneric.spec.ts',
-      'src/components/village/VillageMap.spec.ts',
-    ],
     environment: 'jsdom',
     setupFiles: 'test/setup.ts',
   },

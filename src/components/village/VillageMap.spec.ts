@@ -1,6 +1,7 @@
 import type { VillagePOI, VillageZone, VillageZoneId } from '~/type'
 import { mount } from '@vue/test-utils'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ref } from 'vue'
 import VillageMap from './Map.vue'
 
 const baseVillage: VillageZone = {
@@ -26,42 +27,71 @@ const baseVillage: VillageZone = {
   },
 }
 
+// Leaflet needs real layout, which jsdom lacks: the map and marker composables are replaced
+// so the spec covers the component logic (markers per POI, refresh on change, selection).
+const map = ref({
+  setView: vi.fn(),
+  setMaxBounds: vi.fn(),
+  panTo: vi.fn(),
+  getCenter: vi.fn(() => ({ lat: 0, lng: 0 })),
+  on: vi.fn(),
+  off: vi.fn(),
+})
+const setTileLayer = vi.fn()
+vi.mock('~/composables/leaflet/useLeafletMap', () => ({
+  useLeafletMap: () => ({
+    mapRef: ref(null),
+    map,
+    setTileLayer,
+  }),
+}))
+
+const markers = {
+  add: vi.fn(),
+  clear: vi.fn(),
+  highlight: vi.fn(),
+}
+vi.mock('~/composables/leaflet/usePoiMarkers', () => ({
+  usePoiMarkers: () => markers,
+}))
+
 describe('village map', () => {
-  beforeAll(() => {
-    // jsdom does not implement ResizeObserver.
-    vi.stubGlobal('ResizeObserver', class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    })
+  beforeEach(() => {
+    markers.add.mockClear()
+    markers.clear.mockClear()
+    markers.highlight.mockClear()
+    setTileLayer.mockClear()
   })
 
-  it('mounts and displays markers', () => {
+  it('adds one marker per point of interest on mount', () => {
+    mount(VillageMap, {
+      props: { village: baseVillage },
+    })
+    expect(markers.add).toHaveBeenCalledTimes(1)
+    expect(markers.add.mock.calls[0][0].id).toBe('shop')
+  })
+
+  it('emits select with the point of interest when its marker is chosen', () => {
     const wrapper = mount(VillageMap, {
       props: { village: baseVillage },
     })
-    const markers = wrapper.element.querySelectorAll('.leaflet-marker-icon')
-    expect(markers.length).toBe(1)
-  })
-
-  it('emits select on marker click', async () => {
-    const wrapper = mount(VillageMap, {
-      props: { village: baseVillage },
-    })
-    const marker = wrapper.element.querySelector('.leaflet-marker-icon') as HTMLElement
-    marker.dispatchEvent(new Event('click'))
+    const onSelect = markers.add.mock.calls[0][2] as (poi: VillagePOI) => void
+    onSelect(baseVillage.pois.shop)
     const events = wrapper.emitted('select') as Array<[VillagePOI]> | undefined
     expect(events).toBeTruthy()
     expect(events![0][0].id).toBe('shop')
   })
 
-  it('updates markers when village changes', async () => {
+  it('clears and rebuilds markers when the village changes', async () => {
     const wrapper = mount(VillageMap, {
       props: { village: baseVillage },
     })
+    markers.add.mockClear()
+    markers.clear.mockClear()
     const newVillage: VillageZone = { ...baseVillage, id: 'village-boule' as VillageZoneId, pois: {} }
     await wrapper.setProps({ village: newVillage } as Partial<InstanceType<typeof VillageMap>['$props']>)
-    const markers = wrapper.element.querySelectorAll('.leaflet-marker-icon')
-    expect(markers.length).toBe(0)
+    expect(markers.clear).toHaveBeenCalledTimes(1)
+    expect(markers.add).not.toHaveBeenCalled()
+    expect(setTileLayer).toHaveBeenCalledWith('/map/village-boule/tiles/{z}/{x}/{y}.webp')
   })
 })

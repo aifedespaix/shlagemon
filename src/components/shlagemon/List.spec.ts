@@ -115,6 +115,12 @@ const stubs = {
   TransitionGroup: { template: '<div><slot /></div>' },
 }
 
+/** The header now holds other buttons (sorting…): target the Multi Exp one by its icon. */
+function findMultiExpButton(wrapper: ReturnType<typeof mount>) {
+  const iconClass = String(multiExp.icon).split(' ')[0]
+  return wrapper.findAll('button').find(b => b.find(`span[class~="${iconClass}"]`).exists())
+}
+
 describe('shlagemon List Multi Exp button', () => {
   beforeEach(() => {
     shlagemons.value = []
@@ -135,9 +141,9 @@ describe('shlagemon List Multi Exp button', () => {
       },
       global: { stubs },
     })
-    const button = wrapper.find('button')
-    expect(button.exists()).toBe(true)
-    expect(button.classes()).not.toContain('saturate-0')
+    const button = findMultiExpButton(wrapper)
+    expect(button).toBeDefined()
+    expect(button!.classes()).not.toContain('saturate-0')
   })
 
   it('opens the holder modal on click', async () => {
@@ -151,7 +157,7 @@ describe('shlagemon List Multi Exp button', () => {
       },
       global: { stubs },
     })
-    await wrapper.find('button').trigger('click')
+    await findMultiExpButton(wrapper)!.trigger('click')
     expect(openSpy).toHaveBeenCalledWith(mon)
   })
 
@@ -166,9 +172,9 @@ describe('shlagemon List Multi Exp button', () => {
       },
       global: { stubs },
     })
-    const button = wrapper.find('button')
-    expect(button.exists()).toBe(true)
-    expect(button.classes()).toContain('saturate-0')
+    const button = findMultiExpButton(wrapper)
+    expect(button).toBeDefined()
+    expect(button!.classes()).toContain('saturate-0')
   })
 
   it('opens the equip modal when not equipped', async () => {
@@ -182,7 +188,7 @@ describe('shlagemon List Multi Exp button', () => {
       },
       global: { stubs },
     })
-    await wrapper.find('button').trigger('click')
+    await findMultiExpButton(wrapper)!.trigger('click')
     expect(wearableOpenSpy).toHaveBeenCalledWith(multiExp)
   })
 
@@ -196,6 +202,6 @@ describe('shlagemon List Multi Exp button', () => {
       },
       global: { stubs },
     })
-    expect(wrapper.find('button').exists()).toBe(false)
+    expect(findMultiExpButton(wrapper)).toBeUndefined()
   })
 })

@@ -4,6 +4,8 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
+import { createDexShlagemon } from '~/utils/dexFactory'
+import { useShlagedexStore } from './shlagedex'
 
 vi.mock('~/modules/i18n', () => ({
   i18n: {
@@ -42,64 +44,54 @@ vi.mock('~/stores/zoneAccess', () => ({
     accessibleZones: ref([]),
   }),
 }))
-vi.mock('~/data/items', () => (
-  new Proxy({ allItems: [] as any[] }, {
-    get(target, prop: string) {
-      if (prop in target)
-        return (target as any)[prop]
-      return { id: prop }
-    },
-  })
-))
+vi.mock('~/data/items', async importOriginal => ({
+  ...(await importOriginal<typeof import('~/data/items')>()),
+  allItems: [],
+}))
 vi.mock('~/data/shlagemons', () => ({ allShlagemons: [] }))
 
-export async function describeEvolutionMerge() {
-  const { useShlagedexStore } = await import('./shlagedex')
-  const { createDexShlagemon } = await import('~/utils/dexFactory')
-
-  describe('shlagedex evolution merging', () => {
-    beforeEach(() => {
-      setActivePinia(createPinia())
-    })
-
-    it('keeps shiny status and highest rarity when evolving into an existing form', async () => {
-      const stone: Item = { id: 'stone', name: 'stone', description: 'stone' }
-      const targetBase: BaseShlagemon = {
-        id: 'target',
-        name: 'target',
-        description: 'target',
-        types: [],
-        speciality: 'unique',
-      }
-      const sourceBase: BaseShlagemon = {
-        id: 'source',
-        name: 'source',
-        description: 'source',
-        types: [],
-        speciality: 'unique',
-        evolutions: [
-          {
-            base: targetBase,
-            condition: { type: 'item', value: stone },
-          },
-        ],
-      }
-
-      const store = useShlagedexStore()
-      const existing = createDexShlagemon(targetBase, false, 5, 30, 30)
-      existing.isShiny = false
-      store.shlagemons.push(existing)
-
-      const mon = createDexShlagemon(sourceBase, true, 5, 40, 40)
-      mon.isShiny = true
-      store.shlagemons.push(mon)
-
-      await store.evolveWithItem(mon, stone)
-
-      expect(store.shlagemons).toHaveLength(1)
-      const merged = store.shlagemons[0]
-      expect(merged.isShiny).toBe(true)
-      expect(merged.rarity).toBe(40)
-    })
+describe('shlagedex evolution merging', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
   })
-}
+
+  it('keeps shiny status and highest rarity when evolving into an existing form', async () => {
+    const stone: Item = { id: 'stone', name: 'stone', description: 'stone' }
+    const targetBase: BaseShlagemon = {
+      id: 'target',
+      name: 'target',
+      description: 'target',
+      types: [],
+      speciality: 'unique',
+    }
+    const sourceBase: BaseShlagemon = {
+      id: 'source',
+      name: 'source',
+      description: 'source',
+      types: [],
+      speciality: 'unique',
+      evolutions: [
+        {
+          base: targetBase,
+          condition: { type: 'item', value: stone },
+        },
+      ],
+    }
+
+    const store = useShlagedexStore()
+    const existing = createDexShlagemon(targetBase, false, 5, 30, 30)
+    existing.isShiny = false
+    store.shlagemons.push(existing)
+
+    const mon = createDexShlagemon(sourceBase, true, 5, 40, 40)
+    mon.isShiny = true
+    store.shlagemons.push(mon)
+
+    await store.evolveWithItem(mon, stone)
+
+    expect(store.shlagemons).toHaveLength(1)
+    const merged = store.shlagemons[0]
+    expect(merged.isShiny).toBe(true)
+    expect(merged.rarity).toBe(40)
+  })
+})
