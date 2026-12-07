@@ -26,6 +26,7 @@ export const ACTIVITY_PANELS = [
   'poulailler',
   'dojo',
   'breeding',
+  'bar',
 ] as const
 export type ActivityPanel = typeof ACTIVITY_PANELS[number]
 

@@ -41,5 +41,11 @@ export const village10: Zone = {
         shlageball,
       ],
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -122, lng: 152 },
+    },
   },
 }

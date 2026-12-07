@@ -1,4 +1,5 @@
 import type { ButtonType } from './button'
+import type { Character } from './character'
 
 export interface DialogResponse {
   label: string
@@ -13,4 +14,9 @@ export interface DialogNode {
   text: string
   responses: DialogResponse[]
   imageUrl?: string
+  /**
+   * Character speaking this line, when it differs from the dialog's main
+   * character (e.g. someone cutting into the conversation).
+   */
+  speaker?: Character
 }

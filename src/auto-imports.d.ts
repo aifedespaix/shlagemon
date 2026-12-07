@@ -129,8 +129,10 @@ declare global {
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
   const resolveComponent: typeof import('vue').resolveComponent
+  const resolveConversation: typeof import('./stores/bar').resolveConversation
   const resolveRef: typeof import('@vueuse/core')['resolveRef']
   const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
+  const seatPatrons: typeof import('./stores/bar').seatPatrons
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
@@ -181,6 +183,7 @@ declare global {
   const useAutoEquip: typeof import('./stores/helpers').useAutoEquip
   const useBadgeBoxStore: typeof import('./stores/badgeBox').useBadgeBoxStore
   const useBallStore: typeof import('./stores/ball').useBallStore
+  const useBarStore: typeof import('./stores/bar').useBarStore
   const useBase64: typeof import('@vueuse/core').useBase64
   const useBattery: typeof import('@vueuse/core').useBattery
   const useBattleCore: typeof import('./composables/useBattleCore').useBattleCore
@@ -516,6 +519,9 @@ declare global {
   export type { ArenaResult } from './stores/arena'
   import('./stores/arena')
   // @ts-ignore
+  export type { BarSeat } from './stores/bar'
+  import('./stores/bar')
+  // @ts-ignore
   export type { AttackResult } from './stores/battle'
   import('./stores/battle')
   // @ts-ignore
@@ -692,6 +698,8 @@ declare module 'vue' {
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
+    readonly resolveConversation: UnwrapRef<typeof import('./stores/bar')['resolveConversation']>
+    readonly seatPatrons: UnwrapRef<typeof import('./stores/bar')['seatPatrons']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
@@ -741,6 +749,7 @@ declare module 'vue' {
     readonly useAutoEquip: UnwrapRef<typeof import('./stores/helpers')['useAutoEquip']>
     readonly useBadgeBoxStore: UnwrapRef<typeof import('./stores/badgeBox')['useBadgeBoxStore']>
     readonly useBallStore: UnwrapRef<typeof import('./stores/ball')['useBallStore']>
+    readonly useBarStore: UnwrapRef<typeof import('./stores/bar')['useBarStore']>
     readonly useBase64: UnwrapRef<typeof import('@vueuse/core')['useBase64']>
     readonly useBattery: UnwrapRef<typeof import('@vueuse/core')['useBattery']>
     readonly useBattleCore: UnwrapRef<typeof import('./composables/useBattleCore')['useBattleCore']>

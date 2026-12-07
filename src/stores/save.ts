@@ -16,6 +16,7 @@ const PERSISTED_STORE_GETTERS = {
   achievements: useAchievementsStore,
   achievementsFilter: useAchievementsFilterStore,
   ball: useBallStore,
+  bar: useBarStore,
   battleStats: useBattleStatsStore,
   breeding: useBreedingStore,
   deckFilter: useDeckFilterStore,

@@ -43,6 +43,7 @@ const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, Lay
   dojo: ['left', 'center'],
   breeding: ['left', 'center'],
   poulailler: ['left', 'center'],
+  bar: ['center', 'right'],
   miniGame: ['left', 'right'],
   dialog: ['center', 'center'],
 }

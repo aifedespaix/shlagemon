@@ -13,6 +13,9 @@ fr:
   breedingHint: Faire naître de nouveaux Shlagémon
   laboratory: Laboratoire
   laboratoryHint: Fusions et expériences
+  bar: Bar
+  barHint: Ragots, conseils et rois déchus
+  barNews: '{n} nouveau | {n} nouveaux'
   fightKing: 'Défier la {label} de la zone'
   fightKingHint: Un combat décisif t'attend
   kingDefeated: '{label} vaincu{suffix} !'
@@ -31,6 +34,9 @@ en:
   breedingHint: Bring new Shlagémon into the world
   laboratory: Laboratory
   laboratoryHint: Fusions and experiments
+  bar: Bar
+  barHint: Gossip, tips and fallen kings
+  barNews: '{n} new | {n} new'
   fightKing: 'Challenge the {label} of the zone'
   fightKingHint: A decisive fight awaits
   kingDefeated: '{label} defeated!'

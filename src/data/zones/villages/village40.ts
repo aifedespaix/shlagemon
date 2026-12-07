@@ -73,5 +73,11 @@ export const village40: Zone = {
       position: { lat: -133.93798499659755, lng: 190.74887868514963 },
       miniGame: 'battleship',
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -128, lng: 112 },
+    },
   },
 }

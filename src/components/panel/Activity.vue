@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ActivityContent } from '~/type/layout'
 import ArenaPanel from './Arena.vue'
+import BarPanel from './Bar.vue'
 import BreedingPanel from './Breeding.vue'
 import DialogPanel from './Dialog.vue'
 import DojoPanel from './Dojo.vue'
@@ -23,6 +24,7 @@ const components = {
   poulailler: PoulaillerPanel,
   dojo: DojoPanel,
   breeding: BreedingPanel,
+  bar: BarPanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

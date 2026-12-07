@@ -94,5 +94,11 @@ export const village80: Zone = {
       label: 'Dojo',
       position: { lat: -170, lng: 160 },
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -150, lng: 102 },
+    },
   },
 }

@@ -1,0 +1,284 @@
+fr:
+  josiane:
+    teaser: Tu consommes ou tu squattes ?
+    line1: Bienvenue. Ici, les dresseurs viennent pleurer leurs défaites. Et les rois viennent pleurer les leurs.
+    line2: Écoute les clients, y a parfois une info utile au milieu des conneries. Ceux qui ont un truc pour toi, je te les signale.
+    choices:
+      cola: Commander un Shlagé-Cola
+      colaReply1: Il est tiède. La machine est en grève depuis la dernière réforme.
+      kings: Demander d'où sortent tous ces rois
+      kingsReply1: Ils finissent tous ici après avoir perdu. Le pouvoir, ça monte à la tête. La défaite, ça descend direct au foie.
+  gege:
+    teaser: Il connaît le secret des rois. Il le raconte à tout le monde.
+    line1: Le roi du coin te met des tartes ? Normal. Il fait du tri à l'entrée comme une boîte de nuit à Neuilly, que de la rareté haut de gamme.
+    line2: "Ses Shlagémons ont toujours une rareté proche du niveau de ta zone sauvage la plus haute : vingt en dessous, au pire. Plus t'avances, plus il se la pète."
+    line3: Le truc que personne te dit, c'est que la rareté des sauvages dépend de ta zone la plus haute débloquée, pas de celle où t'es. Va taper du petit niveau avec tes cadors.
+    line4: Et recapture les espèces que t'as déjà. À chaque fois, ton Shlagémon gagne de la rareté, mais il perd autant de niveaux. Faut le remonter derrière, c'est le prix.
+    choices:
+      thanks: Lui payer un verre
+      thanksReply1: T'es un bon, toi. Si tu croises le roi, dis-lui que c'est pas moi qui t'ai rencardé.
+  kevin:
+    teaser: Six fois le même Shlagémon. Pur souche.
+    line1: Moi j'ai six fois le même Shlagémon dans mon équipe. Pur souche. Zéro mélange.
+    line2: Les types variés, c'est le wokisme qui s'infiltre dans les arènes. Demain on va nous obliger à soigner nos Shlagémons avec des potions bio.
+    line3: Il s'est fait éclater trois fois à l'arène cette semaine. Toujours par le même type, en face.
+    line4: Mon chou, pour une arène, il faut des types variés, et la table des types pour savoir qui tape fort sur qui. Ça s'appelle une stratégie, pas un complot.
+    choices:
+      chart: Lui montrer ta table des types
+      chartReply1: C'est un tableau ? Avec des couleurs ? C'est de la propagande.
+      nod: Hocher la tête poliment
+      nodReply1: Toi au moins t'es un vrai. Tu signes ma pétition contre les Shlagémons Eau ? Ils viennent tous de la mer.
+  raymond:
+    teaser: Il capture comme son grand-père. Il capture plus rien.
+    line1: Je capture qu'à la Shlageball de base. Comme mon père, et le père de mon père. La tradition.
+    line2: Bon, depuis le niveau {shlageballMax}, je capture plus rien. C'est la faute à l'invasion des Super-Shlageballs.
+    line3: Au-dessus du niveau {shlageballMax}, la Shlageball de base ne sert plus à rien. Au-dessus de {superMax}, c'est pareil pour la Super, il faut l'Hyper. Faut monter en gamme, Raymond.
+    choices:
+      gift: Lui offrir une Super-Shlageball
+      giftReply1: Une ball verte ? Ça sent l'écolo... Je la garde. Pour l'étudier.
+  jean-mi:
+    teaser: Candidat aux municipales. Programme en cours de rédaction depuis 2014.
+    line1: Le Multi-EXP ? De l'assistanat. Chaque Shlagémon devrait gagner son XP à la sueur de son front, pas toucher les allocs du copain qui combat.
+    line2: Dit le type qui vit chez sa mère à 52 ans.
+    locked:
+      tip1: Le Multi-EXP, tu l'obtiens en battant l'arène du Village Paume. C'est le tournant de l'aventure.
+      tip2: Ton Shlagémon actif combat, et ceux de ta liste touchent une part de l'XP. C'est comme ça qu'on monte toute une équipe sans y passer sa vie.
+    unlocked:
+      tip1: Ta liste de Multi-EXP s'agrandit à chaque objectif rempli. Captures, rois, badges, shiny... Ouvre le Multi-EXP pour voir le prochain.
+      tip2: Mets-y les Shlagémons que tu viens de recapturer. Ils ont perdu des niveaux, ils les reprennent pendant que ton champion bosse.
+    choices:
+      job: Demander à Jean-Mi ce qu'il fait dans la vie
+      jobReply1: Je suis entrepreneur.
+      jobReply2: Il a vendu un vélo sur Leboncoin en 2014.
+  mireille:
+    teaser: Elle a tout capturé. Elle veut que tu le saches.
+    line1: J'ai capturé toutes les espèces que je pouvais atteindre. Toutes. Même les moches. Surtout les moches.
+    line2: Chaque nouvelle espèce dans ton Shlagédex fait monter le bonus de toute ton équipe. Le niveau moyen de tes Shlagémons compte aussi.
+    line3: Alors arrête de bouder les sauvages pas jolis. Une espèce de plus, c'est de la force pour tout le monde. Même pour les moches.
+    choices:
+      show: Lui montrer ton Shlagédex
+      showReply1: Oh, il te manque des trucs. C'est mignon. Reviens quand t'auras fini, on parlera entre adultes.
+  king-ravin-fesse-molle:
+    teaser: Elle commande un pastis. De souche.
+    line1: Je ne bois que du pastis de souche. Le barman m'a dit que l'anis venait de Turquie.
+    line2: J'ai demandé à voir son titre de séjour. À l'anis.
+    line3: Elle a aussi fait reconduire les cacahuètes à la frontière. Elles venaient du Sénégal.
+    choices:
+      beer: Lui offrir une bière belge
+      beerReply1: ... Mets-en deux. C'est pour surveiller.
+      defeat: Lui demander comment s'est passée sa défaite
+      defeatReply1: Je n'ai pas perdu. On m'a remplacée. C'est un grand remplacement de victoire.
+  king-precipice-nanard:
+    teaser: Traverse la rue, il a un boulot pour toi.
+    line1: Je suis le président de ce comptoir. J'ai réformé la carte des boissons. Désormais, vous paierez votre demi deux ans de plus.
+    line2: Et pour ceux qui râlent, j'ai une procédure. La tournée, c'est moi qui décide qui la paie. Sans vote.
+    line3: C'est toujours les mêmes qui paient, et c'est jamais lui.
+    choices:
+      job: Lui demander du travail
+      jobReply1: Traversez la rue ! ... Non, pas celle-là, c'est la terrasse d'un concurrent.
+      drink: Lui commander un verre
+      drinkReply1: Pour le peuple, de l'eau du robinet. Pour moi, un Château Premier de Cordée.
+  king-route-du-nawak:
+    teaser: Elle défend les femmes. Certaines.
+    line1: Je me bats pour la sécurité de toutes les femmes. Toutes.
+    line2: Enfin, sauf les étrangères, les pauvres, les trans et celles qui votent mal. Mais toutes les autres, je les défends à mort.
+    line3: Elle a fait une manif contre le harcèlement de rue. Elle a harcelé trois passants.
+    choices:
+      josiane: Lui demander si elle défend Josiane
+      josianeReply1: Josiane ? C'est quel nom, ça ? ... Ah, c'est français. Alors oui, bien sûr, ma sœur.
+      josianeReply2: Je suis pas ta sœur.
+  king-vallee-des-chieurs:
+    teaser: Elle écrit un livre sur toi. Sans te demander.
+    line1: J'ai inventé un monde avec des dragons, des elfes, de la magie et des balais qui volent.
+    line2: Mais un homme qui devient une femme ? Là, faut pas exagérer, c'est pas crédible.
+    line3: Elle a demandé aux clients de prouver leur genre avant d'aller aux toilettes. On lui en a construit des privées. Avec un sortilège anti-réseaux sociaux.
+    choices:
+      biography: Lui demander d'écrire ta biographie
+      biographyReply1: Avec plaisir ! Tu t'appelleras Shlagy Potter et tu vivras dans un placard. Un placard symbolique, évidemment.
+  king-trou-du-bide:
+    teaser: Le meilleur client. Énorme. Il le dit lui-même.
+    line1: Ce bar, c'est le meilleur bar. Énorme. Des grands gaillards viennent me voir en pleurant, et ils disent « Sir, ce bar est incroyable ».
+    line2: Et l'Hyper-Shlageball, c'est pour les losers. Moi je capture tout à la Super. Les meilleures captures. Personne ne capture mieux que moi.
+    line3: Au-dessus du niveau {superMax}, sa Super-Shlageball ne sert plus à rien, il faut de l'Hyper. Il le sait pas, il lit pas.
+    line4: Fake news. Je vais construire un mur autour du niveau {superMax}. Et c'est les Hyper-Shlageballs qui vont le payer.
+    choices:
+      count: Lui demander combien il a capturé de Shlagémons
+      countReply1: Des millions. Des milliards. Les gens disent que c'est zéro, mais ce sont les mêmes qui disent que j'ai perdu contre toi.
+  king-lac-aux-relous:
+    teaser: Il s'est assis à ta table. Il dit qu'elle a toujours été à lui.
+    line1: Ce n'est pas une bagarre de bar. C'est une opération spéciale de rapprochement de tabourets.
+    line2: Ce tabouret a toujours été à moi. Historiquement. Spirituellement. Le cul qui est dessus est un détail.
+    line3: La dernière fois, il a annexé les toilettes. Trois heures de négociation pour récupérer le PQ.
+    choices:
+      keep: Garder ton tabouret
+      keepReply1: Intéressant. Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore.
+      give: Lui laisser le tabouret
+      giveReply1: Sage décision. Demain je prends la table. Mais ce sera par référendum.
+  king-route-so-dom:
+    teaser: Elle explique aux femmes de rester à la maison. Depuis un bar.
+    line1: La place d'une femme, c'est au foyer. Je le répète tous les soirs, dans mes vidéos, dans les bars, et en conférence à l'étranger.
+    line2: Bref, je ne suis jamais chez moi. Mais c'est pour défendre le droit des femmes à y rester.
+    line3: Elle est venue avec son micro, son caméraman et sa propre lumière. La tradition, ça demande du matériel.
+    choices:
+      cleaning: Lui demander qui fait le ménage chez elle
+      cleaningReply1: Une femme de ménage. Étrangère. Mais c'est différent, elle, elle travaille.
+  king-mont-kouillasse:
+    teaser: Il a racheté le bar. Il l'a renommé X.
+    line1: J'ai racheté le bar. Je l'ai renommé X. J'ai viré les serveurs, les chaises et le règlement.
+    line2: Maintenant, tout le monde a le droit de tout dire. Sauf du mal de moi. Et la coche bleue sur ta bière, c'est 8 Shlagidolars par mois.
+    line3: Moi, il a oublié de me virer. Il était sur son téléphone.
+    choices:
+      mars: Lui demander quand il part sur Mars
+      marsReply1: L'année prochaine. Comme l'année dernière. Et l'année d'avant.
+      hand: Lui tendre la main
+      handReply1: Attention, quand je tends le bras, les gens le prennent mal. Je ne sais vraiment pas pourquoi.
+  king-paturage-crado:
+    teaser: Elle a une réforme pour ton verre.
+    line1: J'ai fait passer ma réforme du comptoir sans vote. Dix-sept fois.
+    line2: Désormais, l'heure de fermeture est repoussée à 64 ans.
+    line3: Elle n'a pas souri depuis des années. On a fait venir un clown, il a démissionné.
+    choices:
+      fun: Lui demander si elle s'amuse
+      funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
+en:
+  josiane:
+    teaser: Are you drinking or just loitering?
+    line1: Welcome. Trainers come here to cry over their defeats. And kings come here to cry over theirs.
+    line2: Listen to the customers, sometimes there's a useful tip buried in the nonsense. I'll point out the ones who have something for you.
+    choices:
+      cola: Order a Shlag-Cola
+      colaReply1: It's lukewarm. The machine has been on strike since the last reform.
+      kings: Ask where all these kings come from
+      kingsReply1: They all end up here after losing. Power goes to your head. Defeat goes straight to your liver.
+  gege:
+    teaser: He knows the kings' secret. He tells everyone.
+    line1: The local king is slapping you around? Of course. He's got a door policy like a posh nightclub, high-end rarity only.
+    line2: 'His Shlagémons always have a rarity close to the level of your highest wild zone: twenty below, at worst. The further you go, the fancier he gets.'
+    line3: What nobody tells you is that wild rarity depends on the highest zone you've unlocked, not the one you're in. Go beat up the low levels with your big guns.
+    line4: And recapture species you already own. Each time your Shlagémon gains rarity, but it loses as many levels. You'll have to level it back up, that's the price.
+    choices:
+      thanks: Buy him a drink
+      thanksReply1: You're a good one. If you meet the king, tell him it wasn't me who tipped you off.
+  kevin:
+    teaser: Six times the same Shlagémon. Pure breed.
+    line1: I've got six times the same Shlagémon in my team. Pure breed. Zero mixing.
+    line2: Mixed types are wokeness creeping into the arenas. Tomorrow they'll force us to heal our Shlagémons with organic potions.
+    line3: He got wrecked three times at the arena this week. Always by the same type, on the other side.
+    line4: Honey, an arena needs mixed types, and the type chart to know who hits hard on whom. It's called a strategy, not a conspiracy.
+    choices:
+      chart: Show him your type chart
+      chartReply1: A table? With colors? That's propaganda.
+      nod: Nod politely
+      nodReply1: At least you're a real one. Will you sign my petition against Water Shlagémons? They all come from the sea.
+  raymond:
+    teaser: He catches like his grandfather did. He catches nothing anymore.
+    line1: I only catch with the basic Shlageball. Like my father, and my father's father. Tradition.
+    line2: Well, since level {shlageballMax} I haven't caught a thing. It's the fault of the Super-Shlageball invasion.
+    line3: Above level {shlageballMax}, the basic Shlageball is useless. Above {superMax}, the same goes for the Super, you need the Hyper. Time to upgrade, Raymond.
+    choices:
+      gift: Give him a Super-Shlageball
+      giftReply1: A green ball? Smells like a tree hugger... I'll keep it. To study it.
+  jean-mi:
+    teaser: Running for mayor. Manifesto being drafted since 2014.
+    line1: The Multi-EXP? Handouts. Every Shlagémon should earn its XP by the sweat of its brow, not live off the benefits of the buddy who fights.
+    line2: Says the guy who's 52 and still lives with his mum.
+    locked:
+      tip1: You get the Multi-EXP by beating the arena of Village Paume. It's the turning point of the adventure.
+      tip2: Your active Shlagémon fights, and those on your list get a share of the XP. That's how you level a whole team without spending your life on it.
+    unlocked:
+      tip1: Your Multi-EXP list grows with every objective you complete. Captures, kings, badges, shinies... Open the Multi-EXP to see the next one.
+      tip2: Put the Shlagémons you just recaptured in it. They lost levels, they get them back while your champion does the work.
+    choices:
+      job: Ask Jean-Mi what he does for a living
+      jobReply1: I'm an entrepreneur.
+      jobReply2: He sold a bike online in 2014.
+  mireille:
+    teaser: She caught everything. She wants you to know.
+    line1: I caught every species I could reach. Every single one. Even the ugly ones. Especially the ugly ones.
+    line2: Every new species in your Shlagédex raises the bonus of your whole team. The average level of your Shlagémons counts too.
+    line3: So stop snubbing the ugly wild ones. One more species is strength for everyone. Even for the ugly ones.
+    choices:
+      show: Show her your Shlagédex
+      showReply1: Oh, you're missing things. Cute. Come back when you're done, we'll talk like grown-ups.
+  king-ravin-fesse-molle:
+    teaser: She's ordering a pastis. Native-born.
+    line1: I only drink native-born pastis. The barman told me the anise came from Turkey.
+    line2: I asked to see its residence permit. The anise's.
+    line3: She also had the peanuts deported. They came from Senegal.
+    choices:
+      beer: Offer her a Belgian beer
+      beerReply1: ... Make it two. It's for surveillance.
+      defeat: Ask her how her defeat went
+      defeatReply1: I didn't lose. I was replaced. It's a great replacement of victory.
+  king-precipice-nanard:
+    teaser: Cross the street, he has a job for you.
+    line1: I am the president of this counter. I reformed the drinks menu. From now on, you'll pay for your pint two more years.
+    line2: And for those who complain, I have a procedure. I decide who pays for the round. Without a vote.
+    line3: It's always the same people who pay, and it's never him.
+    choices:
+      job: Ask him for a job
+      jobReply1: Cross the street! ... No, not that one, that's a competitor's terrace.
+      drink: Order him a drink
+      drinkReply1: For the people, tap water. For me, a Château Premier de Cordée.
+  king-route-du-nawak:
+    teaser: She defends women. Some of them.
+    line1: I fight for the safety of all women. All of them.
+    line2: Well, except foreigners, poor women, trans women and the ones who vote wrong. But all the others, I'll defend them to death.
+    line3: She organised a march against street harassment. She harassed three passers-by.
+    choices:
+      josiane: Ask her if she defends Josiane
+      josianeReply1: Josiane? What kind of name is that? ... Oh, it's French. Then yes, of course, sister.
+      josianeReply2: I'm not your sister.
+  king-vallee-des-chieurs:
+    teaser: She's writing a book about you. Without asking.
+    line1: I invented a world with dragons, elves, magic and flying broomsticks.
+    line2: But a man who becomes a woman? Come on, don't exaggerate, that's not believable.
+    line3: She asked customers to prove their gender before using the toilets. We built her private ones. With an anti-social-media spell.
+    choices:
+      biography: Ask her to write your biography
+      biographyReply1: With pleasure! You'll be called Shlaggy Potter and you'll live in a cupboard. A symbolic cupboard, obviously.
+  king-trou-du-bide:
+    teaser: The best customer. Tremendous. He says so himself.
+    line1: This bar is the best bar. Tremendous. Big strong guys come to me in tears and they say "Sir, this bar is incredible".
+    line2: And the Hyper-Shlageball is for losers. I catch everything with the Super. The best catches. Nobody catches better than me.
+    line3: Above level {superMax}, his Super-Shlageball is useless, you need the Hyper. He doesn't know, he doesn't read.
+    line4: Fake news. I'll build a wall around level {superMax}. And the Hyper-Shlageballs will pay for it.
+    choices:
+      count: Ask him how many Shlagémons he caught
+      countReply1: Millions. Billions. People say it's zero, but they're the same people who say I lost to you.
+  king-lac-aux-relous:
+    teaser: He sat at your table. He says it was always his.
+    line1: This is not a bar fight. It is a special operation to bring stools closer together.
+    line2: This stool has always been mine. Historically. Spiritually. The butt sitting on it is a detail.
+    line3: Last time, he annexed the toilets. Three hours of negotiation to get the toilet paper back.
+    choices:
+      keep: Keep your stool
+      keepReply1: Interesting. You don't often fall out of windows, do you? No? Not yet.
+      give: Let him have the stool
+      giveReply1: Wise decision. Tomorrow I take the table. But it will be by referendum.
+  king-route-so-dom:
+    teaser: She tells women to stay at home. From a bar.
+    line1: A woman's place is in the home. I say it every night, in my videos, in bars, and at conferences abroad.
+    line2: So yes, I'm never at home. But it's to defend women's right to stay there.
+    line3: She came with her mic, her cameraman and her own lighting. Tradition takes a lot of gear.
+    choices:
+      cleaning: Ask her who does the cleaning at her place
+      cleaningReply1: A cleaning lady. A foreigner. But that's different, she works.
+  king-mont-kouillasse:
+    teaser: He bought the bar. He renamed it X.
+    line1: I bought the bar. I renamed it X. I fired the waiters, the chairs and the house rules.
+    line2: Now everyone can say anything. Except bad things about me. And the blue check on your beer is 8 Shlagidolars a month.
+    line3: He forgot to fire me. He was on his phone.
+    choices:
+      mars: Ask him when he's leaving for Mars
+      marsReply1: Next year. Like last year. And the year before.
+      hand: Hold out your hand
+      handReply1: Careful, when I raise my arm people take it badly. I really don't know why.
+  king-paturage-crado:
+    teaser: She has a reform for your drink.
+    line1: I passed my counter reform without a vote. Seventeen times.
+    line2: From now on, closing time is pushed back to age 64.
+    line3: She hasn't smiled in years. We brought in a clown, he resigned.
+    choices:
+      fun: Ask her if she's having fun
+      funReply1: Fun is not in the manifesto. But I take note of your remark. It will change nothing.

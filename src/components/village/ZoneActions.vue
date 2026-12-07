@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SavageZoneId } from '~/type'
+import type { SavageZoneId, VillageZoneId } from '~/type'
 import { getArenaByZoneId } from '~/data/arenas'
 
 const zone = useZoneStore()
@@ -59,6 +59,16 @@ const laboratoryPoi = computed(() =>
     : undefined,
 )
 const hasLaboratory = computed(() => !!laboratoryPoi.value)
+const bar = useBarStore()
+const barPoi = computed(() =>
+  zone.current.type === 'village'
+    ? zone.current.pois.bar
+    : undefined,
+)
+/** Talks not heard yet at this village's bar. */
+const barNews = computed(() => barPoi.value && zone.current.type === 'village'
+  ? bar.unheardCount(zone.current.id as VillageZoneId)
+  : 0)
 const arenaCompleted = computed(() => progress.isArenaCompleted(zone.current.id))
 const currentArenaData = computed(() =>
   zone.current.type === 'village'
@@ -128,6 +138,12 @@ function openBreeding() {
   if (arena.inBattle)
     return
   panel.showBreeding()
+}
+
+function openBar() {
+  if (arena.inBattle)
+    return
+  panel.showBar()
 }
 
 function openLaboratory() {
@@ -210,6 +226,16 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.breedingHint')"
         :disabled="arena.inBattle"
         @click="openBreeding"
+      />
+      <VillagePlaceCard
+        v-if="barPoi"
+        tone="amber"
+        icon="i-game-icons:beer-stein"
+        :label="t('components.village.ZoneActions.bar')"
+        :hint="t('components.village.ZoneActions.barHint')"
+        :badge="barNews ? t('components.village.ZoneActions.barNews', { n: barNews }, barNews) : undefined"
+        :disabled="arena.inBattle"
+        @click="openBar"
       />
       <VillagePlaceCard
         v-if="hasLaboratory"

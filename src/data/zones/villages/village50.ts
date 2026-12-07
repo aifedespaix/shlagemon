@@ -83,5 +83,11 @@ export const village50: Zone = {
       label: 'Poulailler',
       position: { lat: -128.86990141619194, lng: 127.53694175172706 },
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -128, lng: 182 },
+    },
   },
 }

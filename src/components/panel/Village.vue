@@ -103,6 +103,9 @@ function onPoi(poi: VillagePOI) {
     case 'laboratory':
       panel.showLaboratory()
       break
+    case 'bar':
+      panel.showBar()
+      break
     case 'king': {
       const trainer = currentKing.value
       if (!trainer)

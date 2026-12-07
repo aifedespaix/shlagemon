@@ -10,11 +10,14 @@ withDefaults(defineProps<{
   tone?: 'green' | 'violet' | 'red' | 'sky' | 'amber' | 'pink' | 'gray'
   disabled?: boolean
   hero?: boolean
+  /** Short pill next to the label, e.g. how many things are new inside. */
+  badge?: string
 }>(), {
   hint: undefined,
   tone: 'gray',
   disabled: false,
   hero: false,
+  badge: undefined,
 })
 const emit = defineEmits<{ (e: 'click'): void }>()
 
@@ -47,7 +50,13 @@ const tones: Record<'green' | 'violet' | 'red' | 'sky' | 'amber' | 'pink' | 'gra
       <span class="h-7 w-7" :class="icon" aria-hidden="true" />
     </span>
     <span class="min-w-0 flex flex-1 flex-col">
-      <span class="truncate text-base font-bold leading-tight">{{ label }}</span>
+      <span class="flex items-center gap-2">
+        <span class="truncate text-base font-bold leading-tight">{{ label }}</span>
+        <span
+          v-if="badge"
+          class="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 font-semibold dark:bg-sky-900/60 dark:text-sky-200"
+        >{{ badge }}</span>
+      </span>
       <span v-if="hint" class="text-xs text-gray-500 leading-snug dark:text-gray-400">{{ hint }}</span>
     </span>
     <span class="i-carbon:chevron-right h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-0.5" aria-hidden="true" />

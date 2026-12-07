@@ -10,6 +10,7 @@ export const PERSISTED_STORE_KEYS = [
   'achievements',
   'achievementsFilter',
   'ball',
+  'bar',
   'battleStats',
   'breeding',
   'deckFilter',

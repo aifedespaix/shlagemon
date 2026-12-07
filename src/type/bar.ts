@@ -1,0 +1,72 @@
+import type { Character } from './character'
+import type { SavageZoneId, VillageZoneId } from './zone'
+
+/**
+ * One line said at the bar. `text` is an i18n key.
+ * `speaker` defaults to the patron the player is talking to.
+ */
+export interface BarLine {
+  readonly text: string
+  /** Values interpolated in the text, e.g. a game constant. */
+  readonly params?: Readonly<Record<string, string | number>>
+  readonly speaker?: Character
+}
+
+/** Answer the player can give at the end of a conversation. */
+export interface BarChoice {
+  /** i18n key of the button label. */
+  readonly label: string
+  /** Lines said after this answer. */
+  readonly reply: readonly BarLine[]
+}
+
+/** A full talk with a patron. */
+export interface BarConversation {
+  /**
+   * Stable identifier: the conversation counts as heard once finished.
+   * Give a new id to a variant so it is flagged as new again.
+   */
+  readonly id: string
+  readonly lines: readonly BarLine[]
+  readonly choices?: readonly BarChoice[]
+}
+
+/** What a patron may know about the player to adapt their talk. */
+export interface BarContext {
+  /** Village whose bar is open. */
+  readonly villageId: VillageZoneId
+  /** Highest level reached by one of the player's Shlagémons. */
+  readonly highestLevel: number
+  /** Level cap of the highest wild zone unlocked: also the wild rarity cap. */
+  readonly highestWildLevel: number
+  readonly hasBadge: (arenaId: string) => boolean
+  readonly isKingDefeated: (zoneId: SavageZoneId) => boolean
+  /** This village has an arena the player can enter and has not beaten yet. */
+  readonly arenaAvailableHere: boolean
+  /** A king the player can challenge right now but has not beaten yet. */
+  readonly pendingKing: boolean
+  readonly multiExpUnlocked: boolean
+  /** Share of the reachable species already captured, in percent. */
+  readonly reachableDexPercent: number
+}
+
+/**
+ * Someone sitting at a village bar.
+ *
+ * Regulars hold the useful tips; zone kings come to drown their defeat in the
+ * bar of the first village after their zone.
+ */
+export interface BarPatron {
+  readonly id: string
+  readonly character: Character
+  /** i18n key of the one-liner shown on the patron's card. */
+  readonly teaser: string
+  /** Villages whose bar this patron hangs out in. */
+  readonly villages: readonly VillageZoneId[] | 'all'
+  /** Whether the patron is at the bar now. Defaults to always. */
+  readonly isPresent?: (ctx: BarContext) => boolean
+  /** Whether the patron's talk helps the player right now: they get a tip badge. */
+  readonly isRelevant?: (ctx: BarContext) => boolean
+  /** The talk, possibly adapted to the player's progress. */
+  readonly conversation: BarConversation | ((ctx: BarContext) => BarConversation)
+}

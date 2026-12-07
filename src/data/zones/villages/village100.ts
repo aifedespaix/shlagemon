@@ -95,5 +95,11 @@ export const village100: Zone = {
       position: { lat: -103.04004672405347, lng: 73.65783750714516 },
       miniGame: 'shlagpairs',
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -150, lng: 130 },
+    },
   },
 }

@@ -61,6 +61,9 @@ const typingDone = ref(false)
 const audio = useAudioStore()
 const zone = useZoneStore()
 
+/** Character speaking the current line: the node's speaker, or the main character. */
+const speaker = computed<Character>(() => currentNode.value?.speaker ?? character)
+
 const finishResponse = computed<DialogResponse | undefined>(() => {
   for (let nodeIndex = dialogTree.length - 1; nodeIndex >= 0; nodeIndex -= 1) {
     const node = dialogTree[nodeIndex]
@@ -133,10 +136,10 @@ function skipDialog() {
     <div class="grid grid-cols-3 max-h-80 flex-1 justify-center gap-2 rounded" md=" ">
       <div class="flex flex-1 flex-col justify-center gap-1">
         <div class="flex-1 basis-0 overflow-hidden">
-          <CharacterImage :id="character.id" :alt="character.name" class="object-contain" />
+          <CharacterImage :id="speaker.id" :alt="speaker.name" :icon="speaker.icon" class="object-contain" />
         </div>
-        <div class="p-1 text-center font-bold">
-          {{ character.name }}
+        <div class="p-1 text-center font-bold" aria-live="polite">
+          {{ speaker.name }}
         </div>
       </div>
 

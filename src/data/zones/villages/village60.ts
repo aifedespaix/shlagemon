@@ -83,5 +83,11 @@ export const village60: Zone = {
       label: 'Centre d\'élevage',
       position: { lat: -161.77487856491092, lng: 148.44469099948034 },
     },
+    bar: {
+      id: 'bar',
+      type: 'bar',
+      label: 'Bar',
+      position: { lat: -134, lng: 166 },
+    },
   },
 }
