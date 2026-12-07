@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatCompact } from '~/utils/formatCompact'
+
 type EasingName = 'linear' | 'easeInOutCubic' | 'easeOutCubic' | 'easeInCubic'
 
 interface Props {
@@ -9,6 +11,8 @@ interface Props {
   useGrouping?: boolean // <-- manquait !
   easing?: EasingName
   autoplay?: boolean
+  /** Notation compacte à partir de 10 000 (12,3 k, 56 M, 81 Md…) */
+  compact?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +22,7 @@ const props = withDefaults(defineProps<Props>(), {
   useGrouping: true,
   easing: 'linear',
   autoplay: true,
+  compact: false,
 })
 
 const emit = defineEmits<{ (e: 'finished', finalValue: number): void }>()
@@ -49,7 +54,13 @@ const numberFmt = computed(() => new Intl.NumberFormat(
     useGrouping: props.useGrouping,
   },
 ))
-const formatFn = (n: number) => numberFmt.value.format(n)
+function formatFn(n: number) {
+  return props.compact
+    ? formatCompact(n, props.locale
+        ? String(props.locale)
+        : i18nLocale.value)
+    : numberFmt.value.format(n)
+}
 
 const lastTo = ref<number>(props.value)
 const fromVal = ref<number>(props.value)

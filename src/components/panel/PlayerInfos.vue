@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AnimatedNumber from '~/components/ui/AnimatedNumber.vue'
 import { ballHues } from '~/utils/ball'
+import { formatExact } from '~/utils/formatCompact'
 
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 const game = useGameStore()
@@ -11,7 +12,11 @@ const player = usePlayerStore()
 const disease = useDiseaseStore()
 
 const showBonus = ref(false)
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+function exact(currency: 'shlagidolar' | 'shlagidiamond' | 'shlagpur', amount: number) {
+  return `${t(`components.ui.CurrencyAmount.${currency}`)} : ${formatExact(amount, locale.value)}`
+}
 
 const currentBallHue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
 const currentBallCount = computed(() => ballStore.current
@@ -23,10 +28,10 @@ const currentBallCount = computed(() => ballStore.current
   <div
     class="inline-flex items-center font-mono"
     :class="compact
-      ? 'min-w-0 flex-1 justify-evenly gap-1.5 text-xs sm:justify-start sm:gap-4 sm:text-sm'
+      ? 'min-w-0 flex-1 justify-evenly gap-1 text-xs sm:justify-start sm:gap-2 sm:text-sm'
       : 'w-full justify-around gap-3 rounded bg-white p-1 text-xs dark:bg-gray-900 sm:text-sm'"
   >
-    <span v-if="player.pseudo" class="min-w-0 items-center gap-1 font-bold" :class="compact ? 'hidden md:flex' : 'flex'">
+    <span v-if="player.pseudo" class="min-w-0 items-center gap-1 font-bold" :class="compact ? 'hidden lg:flex' : 'flex'">
       {{ player.pseudo }}
       <div
         v-if="disease.active"
@@ -34,41 +39,46 @@ const currentBallCount = computed(() => ballStore.current
         class="i-mdi:emoticon-sick text-red-500"
       />
     </span>
-    <UiCurrencyAmount :amount="game.shlagidolar" currency="shlagidolar" />
-    <UiCurrencyAmount :amount="game.shlagidiamond" currency="shlagidiamond" />
-    <UiCurrencyAmount
-      v-if="game.shlagpur > 0"
-      :amount="game.shlagpur"
-      currency="shlagpur"
-    />
-    <div v-tooltip="t('components.panel.PlayerInfos.averageLevel')" class="min-w-0 items-center gap-1" :class="compact ? 'hidden min-[420px]:flex' : 'flex'">
-      <IconXp class="h-4 w-4" />
-      <AnimatedNumber class="shrink-0 font-bold" :value="Number(dex.averageLevel.toFixed(1))" :precision="1" />
-    </div>
-    <div
-      v-tooltip="t('components.panel.PlayerInfos.bonus')"
-      class="min-w-0 flex cursor-pointer items-center gap-1"
+    <UiStatChip :tooltip="exact('shlagidolar', game.shlagidolar)">
+      <UiCurrencyAmount :amount="game.shlagidolar" currency="shlagidolar" compact no-tooltip />
+    </UiStatChip>
+    <UiStatChip :tooltip="exact('shlagidiamond', game.shlagidiamond)">
+      <UiCurrencyAmount :amount="game.shlagidiamond" currency="shlagidiamond" compact no-tooltip />
+    </UiStatChip>
+    <UiStatChip v-if="game.shlagpur > 0" :tooltip="exact('shlagpur', game.shlagpur)">
+      <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" compact no-tooltip />
+    </UiStatChip>
+    <span :class="compact ? 'hidden min-[420px]:contents' : 'contents'">
+      <UiStatChip :tooltip="`${t('components.panel.PlayerInfos.averageLevel')} : ${formatExact(dex.averageLevel, locale, 1)}`">
+        <IconXp class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        <AnimatedNumber :value="Number(dex.averageLevel.toFixed(1))" :precision="1" />
+      </UiStatChip>
+    </span>
+    <UiStatChip
+      action
+      :tooltip="`${t('components.panel.PlayerInfos.bonus')} : +${formatExact(dex.bonusPercent, locale, 1)} %`"
       @click="showBonus = true"
     >
-      <IconBonus class="h-4 w-4" />
-      <span class="shrink-0 font-bold">+<AnimatedNumber :value="Math.round(dex.bonusPercent)" />%</span>
-    </div>
+      <IconBonus class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+      <span>+<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
+    </UiStatChip>
     <UiModal v-model="showBonus" footer-close>
       <PanelBonusDetails />
     </UiModal>
-    <div
-      v-tooltip="t('components.panel.PlayerInfos.balls')"
-      class="min-w-0 flex cursor-pointer items-center gap-1"
+    <UiStatChip
+      action
+      :tooltip="`${t('components.panel.PlayerInfos.balls')} : ${formatExact(currentBallCount, locale)}`"
+      :label="t('components.panel.PlayerInfos.changeBall')"
       @click="ballStore.open()"
     >
       <img
         src="/items/shlageball/shlageball.webp"
         :alt="t('components.panel.PlayerInfos.ballAlt')"
-        class="h-4 w-4"
+        class="h-3.5 w-3.5 sm:h-4 sm:w-4"
         :style="{ filter: `hue-rotate(${currentBallHue})` }"
       >
-      <AnimatedNumber class="shrink-0 font-bold" :value="currentBallCount" />
-    </div>
+      <AnimatedNumber :value="currentBallCount" compact :locale="locale" />
+    </UiStatChip>
     <BallSelectionModal />
   </div>
 </template>

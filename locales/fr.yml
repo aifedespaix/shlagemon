@@ -849,6 +849,7 @@ components:
       bonus: Bonus
       balls: ShlagéBalls
       ballAlt: ball
+      changeBall: Changer de ShlagéBall
     Poulailler:
       title: Poulailler
       exit: Quitter

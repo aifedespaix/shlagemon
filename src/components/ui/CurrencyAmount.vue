@@ -8,9 +8,13 @@ import { playMotion } from '~/utils/motion'
 const props = defineProps<{
   amount: number
   currency: 'shlagidolar' | 'shlagidiamond' | 'shlagpur'
+  /** Notation compacte (12,3 k, 56 M…) */
+  compact?: boolean
+  /** Pas de bulle propre (le parent en fournit une) */
+  noTooltip?: boolean
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const currencyName = computed(() => {
   const base = t(`components.ui.CurrencyAmount.${props.currency}`)
   if (props.currency === 'shlagpur')
@@ -42,8 +46,8 @@ const icon = computed(() => {
 </script>
 
 <template>
-  <span ref="root" v-tooltip="currencyName" class="inline-flex items-center gap-1">
-    <component :is="icon" class="h-4 w-4" />
-    <AnimatedNumber class="font-bold" :value="amount" />
+  <span ref="root" v-tooltip="noTooltip ? undefined : currencyName" class="inline-flex items-center gap-1">
+    <component :is="icon" class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+    <AnimatedNumber class="font-bold" :value="amount" :compact="compact" :locale="locale" />
   </span>
 </template>

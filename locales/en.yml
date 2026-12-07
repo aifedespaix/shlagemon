@@ -846,6 +846,7 @@ components:
       bonus: Bonus
       balls: ShlageBalls
       ballAlt: ball
+      changeBall: Change ShlagéBall
     Poulailler:
       title: Henhouse
       exit: Exit
