@@ -1392,7 +1392,7 @@ components:
       how: Comment ?
   leaflet:
     CenterMapButton:
-      center: Centrer la carte
+      center: Recentrer
     MarkerIcon:
       allShiny: Tous en version shiny
   shop:

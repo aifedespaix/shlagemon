@@ -54,34 +54,73 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <Transition name="fade-slide">
-    <UiButton
-      v-if="visible"
-      type="icon"
-      class="absolute left-1/2 z-500 rounded-b-0 pb-1 opacity-75 -bottom-1 -translate-x-1/2"
-      :aria-label="t('components.leaflet.CenterMapButton.center')"
-      @click="center"
-    >
-      <div class="i-carbon-location text-xl" />
-    </UiButton>
-  </Transition>
+  <!-- Toujours présent (aucun décalage), grisé et inerte quand la carte est déjà centrée.
+       Coin haut droit, hors des bandes latérales de 44 px. Zone tactile 44 px, visuel 36 px. -->
+  <button
+    type="button"
+    class="center-map-btn"
+    :class="{ 'center-map-btn--idle': !visible }"
+    :disabled="!visible"
+    :aria-label="t('components.leaflet.CenterMapButton.center')"
+    :title="t('components.leaflet.CenterMapButton.center')"
+    @click="center"
+  >
+    <span class="center-map-btn__disc">
+      <span class="i-carbon-center-circle text-xl" aria-hidden="true" />
+    </span>
+  </button>
 </template>
 
 <style scoped>
-.fade-slide-enter-active,
-.fade-slide-leave-active {
+.center-map-btn {
+  position: absolute;
+  z-index: 500;
+  top: 0.25rem;
+  right: 3rem; /* 44 px de bande latérale + 4 px */
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
+}
+.center-map-btn__disc {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: #1f2937;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
   transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
-.fade-slide-enter-from,
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translate(-50%, 100%);
+:global(.dark) .center-map-btn__disc {
+  color: #e5e7eb;
+  background: rgb(31 41 55 / 0.92);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
 }
-.fade-slide-enter-to,
-.fade-slide-leave-from {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.center-map-btn--idle {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .center-map-btn:not(:disabled):hover .center-map-btn__disc {
+    background: #fff;
+  }
+}
+.center-map-btn:not(:disabled):active .center-map-btn__disc {
+  transform: scale(0.92);
+}
+.center-map-btn:focus-visible .center-map-btn__disc {
+  box-shadow: 0 0 0 2px #14b8a6;
 }
 </style>

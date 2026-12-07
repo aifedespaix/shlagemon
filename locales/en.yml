@@ -1389,7 +1389,7 @@ components:
       how: How?
   leaflet:
     CenterMapButton:
-      center: Center map
+      center: Recenter
     MarkerIcon:
       allShiny: All shiny
   shop:
