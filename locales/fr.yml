@@ -62,7 +62,19 @@ components:
       ko: Impossible de capturer un Shlagémon K.O.
       playerKo: Impossible de capturer avec un Shlagémon K.O.
       needBadge: Un badge est nécessaire pour capturer ce niveau
-      capture: Capturer le Shlagémon
+      capture: Capturer le Shlagémon ({chance} % de chance)
+      label:
+        go: Lance !
+        weaken: Affaiblis-le
+        throw: Lancer
+        noBall: Aucune ball
+        badge: Badge requis
+      reason:
+        shiny: Shiny
+        new: Nouveau
+        rarity: Rareté
+      escaped: Échappé…
+      caught: Capturé !
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
     CaptureMenu:
@@ -91,6 +103,15 @@ components:
       kingProgress: 'Victoires avant de pouvoir défier le roi ou la reine : {n} / {max}'
     Round:
       vs: VS
+      status:
+        shiny: SHINY
+        new: NOUVEAU
+        owned: POSSÉDÉ
+      xp: Expérience {n} %
+      capture: Chance de capture {n} %
+      lock:
+        trainer: Dresseur
+        badge: Badge requis
     Shlagemon:
       ownedTooltip: Vous possédez déjà ce Shlagémon
       ownedRarity100Tooltip: Vous possédez ce Shlagémon en rareté 100
@@ -113,6 +134,9 @@ components:
       levelUp: NIV. {n} !
     TapHint:
       label: Tape dessus !
+    InfoCard:
+      hp: PV
+      levelShort: NV
   deck:
     Detail:
       evolution: 'Évolution :'

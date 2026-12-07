@@ -1,0 +1,26 @@
+import type { DexShlagemon } from '~/type/shlagemon'
+
+/** Pourquoi capturer cet ennemi vaut le coup, du plus précieux au moins précieux. */
+export type CaptureInterest = 'shiny' | 'new' | 'rarity'
+
+/** Écart de rareté à partir duquel un doublon est jugé intéressant (au lieu du +1 habituel). */
+export const RARITY_INTEREST_GAP = 2
+
+/**
+ * Indique si capturer `enemy` apporte quelque chose au joueur :
+ * - `shiny` : un shiny que le joueur ne possède pas encore pour cette espèce ;
+ * - `new` : une espèce absente du Shlagédex ;
+ * - `rarity` : un doublon de rareté nettement supérieure à celle possédée.
+ * Renvoie `null` quand la capture n'apporte rien de notable.
+ */
+export function getCaptureInterest(enemy: DexShlagemon, owned: readonly DexShlagemon[]): CaptureInterest | null {
+  const same = owned.filter(mon => mon.base.id === enemy.base.id)
+  if (enemy.isShiny && !same.some(mon => mon.isShiny))
+    return 'shiny'
+  if (!same.length)
+    return 'new'
+  const best = Math.max(...same.map(mon => mon.rarity))
+  if (best < 100 && enemy.rarity - best >= RARITY_INTEREST_GAP)
+    return 'rarity'
+  return null
+}

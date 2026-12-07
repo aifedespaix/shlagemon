@@ -294,6 +294,7 @@ onUnmounted(featureLock.unlockAll)
         :player="dex.activeShlagemon"
         :enemy="enemy"
         :capture-enabled="false"
+        capture-lock="trainer"
         @end="onEnd"
       >
         <template #header>

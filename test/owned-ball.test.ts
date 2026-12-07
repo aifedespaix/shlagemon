@@ -2,15 +2,15 @@ import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
+import BattleInfoCard from '../src/components/battle/InfoCard.vue'
 import BattleRound from '../src/components/battle/Round.vue'
-import BattleShlagemon from '../src/components/battle/Shlagemon.vue'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useMainPanelStore } from '../src/stores/mainPanel'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 import { useZoneStore } from '../src/stores/zone'
 
 describe('battle round enemy owned indicator', () => {
-  it('passes owned prop when enemy is already captured', async () => {
+  it('flags the enemy card as owned when the species is already captured', async () => {
     vi.useFakeTimers()
     const pinia = createPinia()
     setActivePinia(pinia)
@@ -39,6 +39,7 @@ describe('battle round enemy owned indicator', () => {
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
           ShlagemonImage: true,
+          ShlagemonType: true,
           UiProgressBar: true,
         },
         directives: {
@@ -47,12 +48,8 @@ describe('battle round enemy owned indicator', () => {
       },
     })
     await nextTick()
-    const shlagemons = wrapper.findAllComponents(BattleShlagemon)
-    const enemyComp = shlagemons.at(1)!
-    expect(enemyComp.props('owned')).toBe(true)
-    expect(enemyComp.props('showBall')).toBe(true)
-    expect(enemyComp.props('ownsRarity100')).toBe(true)
-    expect(enemyComp.props('ownsShiny')).toBe(true)
+    const enemyCard = wrapper.findAllComponents(BattleInfoCard).find(c => c.props('side') === 'enemy')!
+    expect(enemyCard.props('statusKind')).toBe('owned')
     wrapper.unmount()
     vi.useRealTimers()
   })

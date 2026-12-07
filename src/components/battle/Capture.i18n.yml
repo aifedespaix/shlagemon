@@ -4,11 +4,35 @@ fr:
   ko: Impossible de capturer un Shlagémon K.O.
   playerKo: Impossible de capturer avec un Shlagémon K.O.
   needBadge: Un badge est nécessaire pour capturer ce niveau
-  capture: Capturer le Shlagémon
+  capture: 'Capturer le Shlagémon ({chance} % de chance)'
+  label:
+    go: Lance !
+    weaken: Affaiblis-le
+    throw: Lancer
+    noBall: Aucune ball
+    badge: Badge requis
+  reason:
+    shiny: Shiny
+    new: Nouveau
+    rarity: Rareté
+  escaped: Échappé…
+  caught: Capturé !
 en:
   cooldown: Wait before capturing again
   noBall: No Shlageball, capture impossible
   ko: Impossible to capture a fainted Shlagemon
   playerKo: Can't capture with a fainted Shlagemon
   needBadge: A badge is required to capture this level
-  capture: Capture the Shlagemon
+  capture: 'Capture the Shlagemon ({chance}% chance)'
+  label:
+    go: Throw it!
+    weaken: Weaken it
+    throw: Throw
+    noBall: No ball
+    badge: Badge needed
+  reason:
+    shiny: Shiny
+    new: New
+    rarity: Rarity
+  escaped: Escaped…
+  caught: Caught!

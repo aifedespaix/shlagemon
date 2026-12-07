@@ -48,7 +48,7 @@ function instantDefeatKing() {
 <template>
   <div
     v-if="visible"
-    class="absolute right-1 top-6 z-150 m-1 flex items-center gap-1"
+    class="flex items-center gap-1"
   >
     <UiButton
       class="flex animate-pulse-alt gap-2 text-xs"

@@ -72,7 +72,7 @@ describe('round click attacks', () => {
 
   it('limits rapid clicks to one hit per window without losing the last one', async () => {
     const wrapper = mountRound()
-    const enemySide = wrapper.findAll('div.relative.h-full.w-full.flex-1').at(-1)!
+    const enemySide = wrapper.get('.zone-enemy')
 
     await enemySide.trigger('click')
     await enemySide.trigger('click')
@@ -91,7 +91,7 @@ describe('round click attacks', () => {
 
   it('releases the click feedback shortly after each click', async () => {
     const wrapper = mountRound()
-    const enemySide = wrapper.findAll('div.relative.h-full.w-full.flex-1').at(-1)!
+    const enemySide = wrapper.get('.zone-enemy')
 
     await enemySide.trigger('click')
     expect(cursorClicked.value).toBe(true)

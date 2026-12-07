@@ -41,6 +41,27 @@ function masterShlagChance(enemy: DexShlagemon): number {
   return perAttempt * 100
 }
 
+/** Nombre de secousses de la balle : la chance totale est celle de ces tentatives cumulées. */
+export const CAPTURE_ATTEMPTS = 3
+
+/**
+ * Chance totale de capture (0 à 100) affichée au joueur : celle d'une balle lancée,
+ * toutes secousses comprises. Équivaut aux {@link CAPTURE_ATTEMPTS} tentatives
+ * indépendantes de `getCaptureChance`.
+ */
+export function getTotalCaptureChance(enemy: DexShlagemon, ball: Ball): number {
+  const perAttempt = Math.min(1, Math.max(0, getCaptureChance(enemy, ball) / 100))
+  return (1 - (1 - perAttempt) ** CAPTURE_ATTEMPTS) * 100
+}
+
+/** Tire une seule fois le résultat d'un lancer : les secousses ne sont plus qu'un effet visuel. */
+export function rollCapture(enemy: DexShlagemon, ball: Ball): boolean {
+  const dev = useDeveloperStore()
+  if (dev.debug && ball.id === 'master-shlag')
+    return true
+  return Math.random() * 100 < getTotalCaptureChance(enemy, ball)
+}
+
 export function tryCapture(enemy: DexShlagemon, ball: Ball): boolean {
   const chance = getCaptureChance(enemy, ball)
   const dev = useDeveloperStore()

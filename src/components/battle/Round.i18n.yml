@@ -1,4 +1,20 @@
 fr:
-  vs: VS
+  status:
+    shiny: SHINY
+    new: NOUVEAU
+    owned: POSSÉDÉ
+  xp: 'Expérience {n} %'
+  capture: 'Chance de capture {n} %'
+  lock:
+    trainer: Dresseur
+    badge: Badge requis
 en:
-  vs: VS
+  status:
+    shiny: SHINY
+    new: NEW
+    owned: OWNED
+  xp: 'Experience {n} %'
+  capture: 'Capture chance {n} %'
+  lock:
+    trainer: Trainer
+    badge: Badge needed

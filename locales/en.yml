@@ -62,7 +62,19 @@ components:
       ko: Impossible to capture a fainted Shlagemon
       playerKo: Can't capture with a fainted Shlagemon
       needBadge: A badge is required to capture this level
-      capture: Capture the Shlagemon
+      capture: Capture the Shlagemon ({chance}% chance)
+      label:
+        go: Throw it!
+        weaken: Weaken it
+        throw: Throw
+        noBall: No ball
+        badge: Badge needed
+      reason:
+        shiny: Shiny
+        new: New
+        rarity: Rarity
+      escaped: Escaped…
+      caught: Caught!
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
     CaptureMenu:
@@ -91,6 +103,15 @@ components:
       kingProgress: 'Wins before you can challenge the king or queen: {n} / {max}'
     Round:
       vs: VS
+      status:
+        shiny: SHINY
+        new: NEW
+        owned: OWNED
+      xp: Experience {n} %
+      capture: Capture chance {n} %
+      lock:
+        trainer: Trainer
+        badge: Badge needed
     Shlagemon:
       ownedTooltip: You already own this Shlagemon
       ownedRarity100Tooltip: You own this Shlagemon at rarity 100
@@ -113,6 +134,9 @@ components:
       levelUp: LVL {n}!
     TapHint:
       label: Tap to hit!
+    InfoCard:
+      hp: HP
+      levelShort: LV
   deck:
     Detail:
       evolution: 'Evolution:'

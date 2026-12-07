@@ -1,240 +1,481 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
-import { balls } from '~/data/items/shlageball'
 import { ballHues } from '~/utils/ball'
-import { getCaptureChance, tryCapture } from '~/utils/capture'
+import { rollCapture } from '~/utils/capture'
 
-const props = defineProps<{ enemy: DexShlagemon | null, enemyHp: number, playerHp: number, stopBattle: () => void }>()
-const emit = defineEmits<{ (e: 'finished', success: boolean): void }>()
+/**
+ * Bouton de capture (bas droite de la scène) et séquence de lancer.
+ *
+ * Le résultat est tiré une seule fois au lancer avec la chance totale affichée ;
+ * les secousses de la balle ne sont qu'un effet visuel. L'animation se joue
+ * localement sur la zone de l'ennemi (pas de voile plein écran).
+ */
+const props = defineProps<{
+  enemy: DexShlagemon | null
+  enemyHp: number
+  playerHp: number
+  stopBattle: () => void
+  /** Zone de l'ennemi dans laquelle l'animation est téléportée. */
+  overlayTarget?: HTMLElement | null
+}>()
+const emit = defineEmits<{
+  (e: 'finished', success: boolean): void
+  /** Vrai pendant toute la séquence : l'ennemi réel est masqué derrière la balle. */
+  (e: 'update:capturing', value: boolean): void
+}>()
+
+type Phase = 'idle' | 'shrink' | 'shake' | 'escape' | 'caught'
+
+const SHRINK_MS = 300
+const SHAKE_MS = 360
+const END_MS = 500
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
-const player = usePlayerStore()
 const captureLimitModal = useCaptureLimitModalStore()
 const audio = useAudioStore()
 const dex = useShlagedexStore()
 const { t } = useI18n()
 
-const capturedEnemy = ref<DexShlagemon | null>(null)
+const enemyRef = toRef(props, 'enemy')
+const enemyHpRef = toRef(props, 'enemyHp')
+const { ball, ballCount, chance, needsBadge, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
 
-const showCapture = ref(false)
-const captureBall = ref(balls[0])
+const phase = ref<Phase>('idle')
 const shake = ref(0)
+const capturedEnemy = ref<DexShlagemon | null>(null)
+const usedBall = ref(ball.value)
+const cooldown = ref(false)
+const timers: ReturnType<typeof setTimeout>[] = []
 
-const captureCooldown = ref(false)
-
-const currentBallHue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
-const currentBallCount = computed(() => ballStore.current
-  ? inventory.items[ballStore.current] ?? 0
-  : 0)
-
-const captureChance = computed(() => {
-  const id = ballStore.current
-  if (!props.enemy || !id)
-    return 0
-  const ball = balls.find(b => b.id === id)
-  if (!ball)
-    return 0
-  return getCaptureChance(props.enemy, ball)
-})
-
-const captureAnimationClass = computed(() => {
-  if (currentBallCount.value <= 0)
-    return ''
-  if (captureChance.value > (80 / 3))
-    return 'animate-pulse-special'
-  return ''
-})
-
-const captureButtonDisabled = computed(() =>
-  showCapture.value
-  || captureCooldown.value
-  || currentBallCount.value <= 0
-  || props.enemyHp <= 0
-  || props.playerHp <= 0,
+const busy = computed(() => phase.value !== 'idle')
+const ballDisabled = computed(() =>
+  busy.value || cooldown.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0,
 )
+/** Verrou de badge : le bouton reste cliquable pour expliquer pourquoi. */
+const badgeLocked = computed(() => needsBadge.value && ballCount.value > 0 && !ballDisabled.value)
 
-const captureButtonFilter = computed(() => {
-  const saturation = captureButtonDisabled.value
+const hue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
+const ballFilter = computed(() => {
+  const sat = ballDisabled.value || badgeLocked.value
     ? 0
-    : Math.min(captureChance.value / (50 / 3), 1)
-  return `hue-rotate(${currentBallHue.value}) saturate(${saturation})`
+    : saturation.value
+  return `hue-rotate(${hue.value}) saturate(${sat})`
 })
 
-const captureButtonTooltip = computed(() => {
-  if (captureCooldown.value)
+const label = computed(() => {
+  if (ballCount.value <= 0)
+    return t('components.battle.Capture.label.noBall')
+  if (needsBadge.value)
+    return t('components.battle.Capture.label.badge')
+  if (inviting.value)
+    return t('components.battle.Capture.label.go')
+  if (interest.value)
+    return t('components.battle.Capture.label.weaken')
+  return t('components.battle.Capture.label.throw')
+})
+
+const reason = computed(() => {
+  if (!interest.value || needsBadge.value || ballCount.value <= 0)
+    return null
+  return {
+    shiny: {
+      text: t('components.battle.Capture.reason.shiny'),
+      cls: 'reason-shiny',
+    },
+    new: {
+      text: t('components.battle.Capture.reason.new'),
+      cls: 'reason-new',
+    },
+    rarity: {
+      text: t('components.battle.Capture.reason.rarity'),
+      cls: 'reason-rarity',
+    },
+  }[interest.value]
+})
+
+const tooltip = computed(() => {
+  if (cooldown.value)
     return t('components.battle.Capture.cooldown')
-  if (currentBallCount.value <= 0)
+  if (ballCount.value <= 0)
     return t('components.battle.Capture.noBall')
   if (props.playerHp <= 0)
     return t('components.battle.Capture.playerKo')
   if (props.enemyHp <= 0)
     return t('components.battle.Capture.ko')
-  if (props.enemy && props.enemy.lvl > player.captureLevelCap)
+  if (needsBadge.value)
     return t('components.battle.Capture.needBadge')
-  return t('components.battle.Capture.capture')
+  return t('components.battle.Capture.capture', {
+    chance: Math.round(chance.value),
+  })
 })
 
-function attempt(step: number) {
-  shake.value = step
-  if (!props.enemy)
-    return
-  const success = tryCapture(props.enemy, captureBall.value)
-  if (success)
-    useTimeoutFn(() => finish(true), 500)
-  else if (step >= 3)
-    useTimeoutFn(() => finish(false), 500)
-  else
-    useTimeoutFn(() => attempt(step + 1), 700)
+function later(fn: () => void, ms: number) {
+  timers.push(setTimeout(fn, ms))
+}
+
+function clearTimers() {
+  timers.splice(0).forEach(clearTimeout)
 }
 
 function open() {
   // Ignore les clics répétés tant qu'une capture est en cours (évite de consommer plusieurs balls).
-  if (showCapture.value)
+  if (busy.value)
     return
   const id = ballStore.current
-  if (!id || !props.enemy || currentBallCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0)
+  if (!id || !props.enemy || !ball.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0)
     return
-  if (props.enemy.lvl > player.captureLevelCap) {
+  if (needsBadge.value) {
     captureLimitModal.open(props.enemy.lvl)
     return
   }
   capturedEnemy.value = props.enemy
+  usedBall.value = ball.value
+  const success = rollCapture(props.enemy, ball.value)
+  // Une capture réussie fait toujours trois secousses ; un échec s'arrête à la première ou à la deuxième.
+  const shakes = success
+    ? 3
+    : 1 + Math.floor(Math.random() * 2)
   inventory.remove(id)
-  captureBall.value = balls.find(b => b.id === id) || balls[0]
   props.stopBattle()
-  showCapture.value = true
-  shake.value = 0
+  emit('update:capturing', true)
   audio.playSfx('capture-start')
-  useTimeoutFn(() => attempt(1), 500)
+  shake.value = 0
+  phase.value = 'shrink'
+  for (let i = 1; i <= shakes; i++) {
+    later(() => {
+      phase.value = 'shake'
+      shake.value = i
+    }, SHRINK_MS + (i - 1) * SHAKE_MS)
+  }
+  later(() => {
+    phase.value = success ? 'caught' : 'escape'
+    audio.playSfx(success ? 'capture-success' : 'capture-fail')
+  }, SHRINK_MS + shakes * SHAKE_MS)
+  later(() => finish(success), SHRINK_MS + shakes * SHAKE_MS + END_MS)
 }
 
 function finish(success: boolean) {
-  showCapture.value = false
-  audio.playSfx(success ? 'capture-success' : 'capture-fail')
   if (success && capturedEnemy.value)
     dex.captureEnemy(capturedEnemy.value)
   capturedEnemy.value = null
+  phase.value = 'idle'
+  emit('update:capturing', false)
   emit('finished', success)
   if (success) {
-    captureCooldown.value = true
-    useTimeoutFn(() => (captureCooldown.value = false), 1000)
+    cooldown.value = true
+    later(() => (cooldown.value = false), 1000)
   }
 }
+
+onBeforeUnmount(() => {
+  clearTimers()
+  if (busy.value)
+    emit('update:capturing', false)
+})
 
 defineExpose({ open })
 </script>
 
 <template>
-  <div>
-    <div
-      class="absolute right-50% top-15 translate-x-1/2"
-      sm="top-13"
+  <div class="capture-fab pointer-events-none absolute bottom-2 right-2 z-30 flex flex-col items-center gap-1" md="bottom-3 right-3">
+    <span v-if="reason && !busy" class="reason" :class="reason.cls">{{ reason.text }}</span>
+    <button
+      v-tooltip="tooltip"
+      type="button"
+      class="fab pointer-events-auto"
+      :class="{ inviting: inviting && !ballDisabled, locked: badgeLocked, off: ballDisabled }"
+      :aria-label="tooltip"
+      :disabled="ballDisabled && !badgeLocked"
+      :aria-disabled="ballDisabled"
+      @click="open"
     >
-      <UiButton
-        v-tooltip="captureButtonTooltip"
-        variant="outline"
-        circle
-        class="relative flex flex-col items-center gap-2 text-xs"
-        :aria-label="captureButtonTooltip"
-        :disabled="captureButtonDisabled"
-        @click="open"
+      <span v-if="inviting && !ballDisabled" class="ping" aria-hidden="true" />
+      <img
+        src="/items/shlageball/shlageball.webp"
+        alt=""
+        class="ball-img"
+        :style="{ filter: ballFilter }"
+        draggable="false"
       >
-        <!-- Nombre de balls restantes : explique d'un coup d'œil un bouton grisé faute de balls -->
-        <span
-          class="absolute z-1 min-w-5 rounded-full px-1 text-center text-[10px] text-white font-bold leading-4 -bottom-1 -right-1"
-          :class="currentBallCount > 0 ? 'bg-teal-600' : 'bg-red-600'"
-          aria-hidden="true"
-        >{{ currentBallCount.toLocaleString() }}</span>
-        <UiImageByBackground
-          src="/items/shlageball/shlageball.webp"
-          alt=""
-          class="h-8 w-8 md:h-10 md:w-10"
-          :class="captureAnimationClass"
-          :style="{ filter: captureButtonFilter }"
-        />
-      </UiButton>
-    </div>
-    <div
-      v-if="showCapture && enemy"
-      class="absolute inset-0 z-20 flex items-center justify-center bg-black/50 dark:bg-black/70"
-    >
-      <div class="relative">
-        <!-- :key relance l'animation à chaque secousse (même keyframe sinon ignorée) -->
-        <img
-          :key="shake"
-          :src="captureBall.image"
-          alt=""
-          class="h-16 w-16"
-          :style="{ filter: `hue-rotate(${captureBall.id ? ballHues[captureBall.id] : '0deg'})` }"
-          :class="`shake-${shake}`"
-          md="h-20 w-20"
-        >
+      <span class="count" :class="ballCount > 0 ? 'bg-teal-600' : 'bg-red-600'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+      <span v-if="badgeLocked" class="lock i-carbon-locked" aria-hidden="true" />
+    </button>
+    <span class="label" :class="{ go: inviting }" aria-hidden="true">{{ label }}</span>
+  </div>
+
+  <Teleport :to="overlayTarget ?? 'body'" :disabled="!overlayTarget">
+    <div v-if="busy && enemy" class="capture-overlay" aria-live="polite">
+      <div class="stage">
         <ShlagemonImage
+          v-if="phase === 'shrink'"
           :id="enemy.base.id"
           :alt="t(enemy.base.name)"
           :shiny="enemy.isShiny"
-          class="absolute left-1/2 top-1/2 h-12 w-12 object-contain -translate-x-1/2 -translate-y-1/2"
-          :class="{ 'to-ball': shake > 0 }"
-          md="h-16 w-16"
+          class="to-ball"
           no-animation
         />
+        <img
+          v-else
+          :key="shake + phase"
+          :src="usedBall?.image"
+          alt=""
+          class="ball"
+          :class="[phase === 'shake' ? 'ball-shake' : '', phase === 'escape' ? 'ball-open' : '', phase === 'caught' ? 'ball-caught' : '']"
+          :style="{ filter: `hue-rotate(${usedBall?.id ? ballHues[usedBall.id] : '0deg'})` }"
+        >
+        <span v-if="phase === 'escape'" class="result result-fail">{{ t('components.battle.Capture.escaped') }}</span>
+        <span v-if="phase === 'caught'" class="result result-ok">{{ t('components.battle.Capture.caught') }}</span>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <style scoped>
+.fab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+.fab:hover:not(.off) {
+  transform: scale(1.06);
+}
+.fab:active:not(.off) {
+  transform: scale(0.96);
+}
+.fab:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 2px;
+}
+.fab.off {
+  opacity: 0.6;
+}
+.fab.locked {
+  box-shadow:
+    0 2px 10px rgba(15, 23, 42, 0.25),
+    inset 0 0 0 2px #dc2626;
+}
+@media (min-width: 768px) {
+  .fab {
+    width: 74px;
+    height: 74px;
+  }
+}
+.ball-img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  transition: filter 0.4s ease;
+}
+.inviting .ball-img {
+  animation: rock 1.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #14b8a6;
+  animation: ping 1.6s ease-out infinite;
+}
+.count {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  min-width: 20px;
+  border-radius: 999px;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+.lock {
+  position: absolute;
+  left: -2px;
+  bottom: -2px;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #fff;
+}
+.label {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0 7px;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.label.go {
+  background: #14b8a6;
+  color: #fff;
+}
+.reason {
+  border-radius: 999px;
+  padding: 0 7px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.reason-shiny {
+  background: #c084fc;
+}
+.reason-new {
+  background: #22c55e;
+}
+.reason-rarity {
+  background: #f59e0b;
+}
+
+.capture-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(60%, 120px);
+  aspect-ratio: 1;
+}
+.stage > * {
+  grid-area: 1 / 1;
+}
+.ball {
+  width: 70%;
+}
 .to-ball {
-  animation: capture 0.75s forwards ease-in;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: to-ball 0.3s ease-in forwards;
 }
-.animate-pulse-special {
-  animation: pulse-special 0.75s infinite;
+.ball-shake {
+  animation: ball-shake 0.36s ease-in-out;
 }
-@keyframes pulse-special {
-  from {
-    transform: scale3d(1, 1, 1);
-  }
+.ball-open {
+  animation: ball-open 0.5s ease-out forwards;
+}
+.ball-caught {
+  animation: ball-caught 0.5s ease-out forwards;
+}
+.result {
+  align-self: end;
+  margin-bottom: -22px;
+  border-radius: 999px;
+  padding: 1px 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.result-fail {
+  background: #64748b;
+}
+.result-ok {
+  background: #14b8a6;
+}
 
-  50% {
-    transform: scale3d(1.05, 1.1, 1.05);
+@keyframes rock {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
   }
-
+  15% {
+    transform: rotate(-14deg);
+  }
+  30% {
+    transform: rotate(12deg);
+  }
+  45% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes ping {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+@keyframes to-ball {
   to {
-    transform: scale3d(1, 1, 1);
+    transform: scale(0.2);
+    opacity: 0;
+    filter: brightness(2);
   }
 }
-
-@keyframes capture {
-  from {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    transform: translate(-50%, -50%) scale(0);
-  }
-}
-.shake-1 {
-  animation: shake 0.5s;
-}
-.shake-2 {
-  animation: shake 0.5s;
-}
-.shake-3 {
-  animation: shake 0.5s;
-}
-@keyframes shake {
+@keyframes ball-shake {
   0%,
   100% {
-    transform: translateX(0);
+    transform: rotate(0);
   }
   25% {
-    transform: translateX(-4px);
-  }
-  50% {
-    transform: translateX(4px);
+    transform: rotate(-18deg) translateX(-4px);
   }
   75% {
-    transform: translateX(-4px);
+    transform: rotate(18deg) translateX(4px);
+  }
+}
+@keyframes ball-open {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes ball-caught {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inviting .ball-img,
+  .ping,
+  .to-ball,
+  .ball-shake,
+  .ball-open,
+  .ball-caught {
+    animation: none;
+  }
+  .ping {
+    display: none;
   }
 }
 </style>

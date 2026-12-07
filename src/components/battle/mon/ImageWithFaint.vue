@@ -80,7 +80,7 @@ function onAnimationEnd() {
 </script>
 
 <template>
-  <div class="relative h-full max-h-[34svh] w-full overflow-hidden md:max-h-none" :class="props.flipped ? '-scale-x-100' : ''">
+  <div class="relative h-full w-full overflow-hidden" :class="props.flipped ? '-scale-x-100' : ''">
     <div ref="hitEl" class="h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
       <ShlagemonImage
         :id="props.id"
@@ -95,7 +95,6 @@ function onAnimationEnd() {
   </div>
 </template>
 
-<!-- Mobile : la hauteur du sprite est plafonnée (max-h-[34svh]) pour garder nom et PV juste dessous. -->
 <style scoped>
 .hit-flash {
   animation: hit-flash 0.12s ease-out;

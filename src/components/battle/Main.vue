@@ -169,46 +169,7 @@ function onCapture() {
 </script>
 
 <template>
-  <div class="relative w-full flex flex-col gap-1 overflow-auto p-1">
-    <BattleFightKingButton />
-    <div class="absolute left-0 top-0 flex items-center gap-2">
-      <UiButton
-        v-tooltip="captureTooltip"
-        type="icon"
-        class="rounded-tl-0"
-        :aria-label="t('components.battle.Main.zoneMons')"
-        @click="zoneMonsModal.open()"
-      >
-        <img src="/items/shlageball/shlageball.webp" alt="" class="h-6 w-6" :class="{ 'opacity-50': !hasAllZoneMons }">
-      </UiButton>
-      <div
-        v-if="kingProgress"
-        v-tooltip="kingProgressLabel"
-        class="flex flex-col gap-0.5 text-xs"
-        role="progressbar"
-        :aria-label="kingProgressLabel"
-        :aria-valuemin="0"
-        :aria-valuemax="progress.fightsBeforeKing"
-        :aria-valuenow="kingProgress.value"
-      >
-        <span class="flex items-center gap-1 font-bold">
-          <span class="i-mdi:crown text-amber-500" aria-hidden="true" />
-          {{ kingProgress.value }} / {{ progress.fightsBeforeKing }}
-        </span>
-        <span class="h-1 w-14 overflow-hidden rounded bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-          <span
-            class="block h-full origin-left bg-amber-500 transition-transform duration-300"
-            :style="{ transform: `scaleX(${kingProgress.value / progress.fightsBeforeKing})` }"
-          />
-        </span>
-      </div>
-      <span
-        v-else
-        v-tooltip="winTooltip"
-      >
-        {{ wins.toLocaleString() }}
-      </span>
-    </div>
+  <div class="relative w-full flex flex-1 flex-col overflow-hidden p-1">
     <BattleRound
       v-if="dex.activeShlagemon && enemy"
       :player="dex.activeShlagemon"
@@ -217,10 +178,72 @@ function onCapture() {
       @capture="onCapture"
     >
       <template #header>
-        <BattleHeader :zone-name="zoneName" />
+        <div class="top-bar">
+          <UiButton
+            v-tooltip="captureTooltip"
+            type="icon"
+            size="xs"
+            class="dex-btn"
+            :aria-label="t('components.battle.Main.zoneMons')"
+            @click="zoneMonsModal.open()"
+          >
+            <img src="/items/shlageball/shlageball.webp" alt="" class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }">
+          </UiButton>
+          <div class="top-title">
+            <BattleHeader :zone-name="zoneName" />
+          </div>
+          <div
+            v-if="kingProgress"
+            v-tooltip="kingProgressLabel"
+            class="pill"
+            role="progressbar"
+            :aria-label="kingProgressLabel"
+            :aria-valuemin="0"
+            :aria-valuemax="progress.fightsBeforeKing"
+            :aria-valuenow="kingProgress.value"
+          >
+            <span class="i-mdi:crown text-amber-500" aria-hidden="true" />
+            {{ kingProgress.value }}/{{ progress.fightsBeforeKing }}
+          </div>
+          <div v-else v-tooltip="winTooltip" class="pill">
+            <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
+            {{ wins.toLocaleString() }}
+          </div>
+        </div>
       </template>
+      <BattleFightKingButton />
     </BattleRound>
     <ZoneMonsModal />
     <BattleCaptureLimitModal />
   </div>
 </template>
+
+<style scoped>
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  color: #0f172a;
+}
+.top-title {
+  flex: 1;
+  min-width: 0;
+}
+.top-title :deep(.p-x-20) {
+  padding-inline: 0;
+}
+.pill {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+</style>

@@ -27,7 +27,7 @@ describe('battleCapture', () => {
 
     const enemy = createDexShlagemon(carapouffe)
     const captureSpy = vi.spyOn(dex, 'captureEnemy')
-    vi.spyOn(captureUtils, 'tryCapture').mockReturnValue(true)
+    vi.spyOn(captureUtils, 'rollCapture').mockReturnValue(true)
 
     const wrapper = mount(BattleCapture, {
       props: {
@@ -45,8 +45,8 @@ describe('battleCapture', () => {
       },
     })
 
-    await wrapper.get('button').trigger('click')
-    await vi.advanceTimersByTimeAsync(2000)
+    await wrapper.get('button.fab').trigger('click')
+    await vi.advanceTimersByTimeAsync(3000)
     expect(captureSpy).toHaveBeenCalledWith(enemy)
     expect(dex.shlagemons.some(m => m.base.id === enemy.base.id)).toBe(true)
     vi.useRealTimers()
@@ -65,7 +65,7 @@ describe('battleCapture', () => {
     player.captureLevelCap = 100
 
     const enemy = createDexShlagemon(carapouffe)
-    vi.spyOn(captureUtils, 'tryCapture').mockReturnValue(false)
+    vi.spyOn(captureUtils, 'rollCapture').mockReturnValue(false)
     const stopBattle = vi.fn()
 
     const wrapper = mount(BattleCapture, {
@@ -84,8 +84,8 @@ describe('battleCapture', () => {
       },
     })
 
-    await wrapper.get('button').trigger('click')
-    await wrapper.get('button').trigger('click')
+    await wrapper.get('button.fab').trigger('click')
+    await wrapper.get('button.fab').trigger('click')
     ;(wrapper.vm as unknown as { open: () => void }).open()
 
     expect(inventory.items[shlageball.id]).toBe(2)

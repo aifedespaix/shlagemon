@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
+import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp } from '~/data/items'
+import { xpForLevel } from '~/utils/dexFactory'
 
 const props = withDefaults(defineProps<{
   player: DexShlagemon
@@ -13,6 +15,8 @@ const props = withDefaults(defineProps<{
   tickDelay?: number
   forceShowOwnedBall?: boolean
   damageMultiplier?: number
+  /** Raison du verrou de capture affiché sur la carte ennemie (ex. combat de dresseur). */
+  captureLock?: 'trainer'
 }>(), {
   clickAttack: true,
   captureEnabled: true,
@@ -21,6 +25,7 @@ const props = withDefaults(defineProps<{
   tickDelay: 1000,
   forceShowOwnedBall: undefined,
   damageMultiplier: 1,
+  captureLock: undefined,
 })
 
 const emit = defineEmits<{
@@ -57,18 +62,40 @@ const enemyCaptured = computed<boolean>(() =>
     : false,
 )
 
-const enemyRarity100Owned = computed<boolean>(() => {
-  const enemy = displayedEnemy.value
-  return enemy
-    ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.rarity >= 100)
-    : false
-})
-
 const enemyShinyOwned = computed<boolean>(() => {
   const enemy = displayedEnemy.value
   return enemy
     ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.isShiny)
     : false
+})
+
+const playerMaxHp = computed(() => dex.maxHp(displayedPlayer.value))
+const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
+const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
+const capturing = ref(false)
+
+const enemyRef = computed(() => displayedEnemy.value)
+
+const enemyStatus = computed<{ label: string, kind: 'new' | 'owned' | 'gold' } | null>(() => {
+  if (!showOwnedBall.value)
+    return null
+  const mon = displayedEnemy.value
+  if (mon.isShiny && !enemyShinyOwned.value) {
+    return {
+      label: t('components.battle.Round.status.shiny'),
+      kind: 'gold',
+    }
+  }
+  if (!enemyCaptured.value) {
+    return {
+      label: t('components.battle.Round.status.new'),
+      kind: 'new',
+    }
+  }
+  return {
+    label: t('components.battle.Round.status.owned'),
+    kind: 'owned',
+  }
 })
 
 const {
@@ -98,6 +125,88 @@ const {
   damageMultiplier: props.damageMultiplier,
 })
 
+const enemyHpForStatus = computed(() => enemyHp.value)
+/** Time of the last fight start, used to hide the automatic full heal. */
+let lastBattleStart = 0
+
+const { chance: captureChance, needsBadge: captureNeedsBadge } = useCaptureStatus(enemyRef, enemyHpForStatus)
+
+const playerBar = computed<{ kind: InfoCardBarKind, value: number, label: string }>(() => {
+  const mon = displayedPlayer.value
+  if (!props.showXpBar)
+    return { kind: 'none', value: 0, label: '' }
+  const value = mon.lvl >= 100
+    ? 100
+    : Math.min(100, mon.xp / xpForLevel(mon.lvl) * 100)
+  return {
+    kind: 'xp',
+    value,
+    label: t('components.battle.Round.xp', {
+      n: Math.round(value),
+    }),
+  }
+})
+
+const enemyBar = computed<{ kind: InfoCardBarKind, value: number, label: string }>(() => {
+  if (props.captureLock === 'trainer') {
+    return {
+      kind: 'locked-trainer',
+      value: 0,
+      label: t('components.battle.Round.lock.trainer'),
+    }
+  }
+  if (!props.captureEnabled)
+    return { kind: 'none', value: 0, label: '' }
+  if (captureNeedsBadge.value) {
+    return {
+      kind: 'locked-badge',
+      value: 0,
+      label: t('components.battle.Round.lock.badge'),
+    }
+  }
+  return {
+    kind: 'capture',
+    value: captureChance.value,
+    label: t('components.battle.Round.capture', {
+      n: Math.round(captureChance.value),
+    }),
+  }
+})
+
+/** Réactions des cartes : une clé qui change relance l'animation de contour. */
+const playerReaction = ref<InfoCardReaction>('damage')
+const playerReactionKey = ref(0)
+const enemyReaction = ref<InfoCardReaction>('damage')
+const enemyReactionKey = ref(0)
+
+function reactPlayer(kind: InfoCardReaction) {
+  playerReaction.value = kind
+  playerReactionKey.value++
+}
+function reactEnemy(kind: InfoCardReaction) {
+  enemyReaction.value = kind
+  enemyReactionKey.value++
+}
+
+watch(playerHp, (hp, old) => {
+  if (hp < old)
+    reactPlayer('damage')
+  else if (hp > old && battleActive.value && Date.now() - lastBattleStart >= 150)
+    reactPlayer('heal')
+})
+watch(enemyHp, (hp, old) => {
+  if (hp < old)
+    reactEnemy('damage')
+})
+watch(() => displayedPlayer.value.xp + displayedPlayer.value.lvl * 1e9, (next, prev) => {
+  if (next > prev)
+    reactPlayer('xp')
+})
+watch(capturing, (val) => {
+  if (val)
+    reactEnemy('capture')
+})
+
 /** Manual hits shown where the player tapped. */
 const { entries: clickPops, push: pushClickPop, clear: clearClickPops } = useTimedEntries<Omit<ClickPop, 'id'>>(700, 6)
 /** Incremented on each landed manual hit. */
@@ -109,8 +218,6 @@ const enemyHitKey = computed(() => enemyClickHitKey.value + playerAttackKey.valu
  * the matching HP drops are not shown a second time under the enemy name.
  */
 const clickDamageQueue: number[] = []
-/** Time of the last fight start, used to hide the automatic full heal. */
-let lastBattleStart = 0
 
 function skipEnemyFloating(delta: number): boolean {
   if (delta < 0 && clickDamageQueue[0] === -delta) {
@@ -315,100 +422,196 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div class="w-full flex flex-1 flex-col items-center gap-2 overflow-hidden">
-    <slot name="header" />
-    <div class="relative w-full flex flex-1 items-center justify-center gap-2 overflow-hidden">
-      <div v-if="showConfetti" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div class="confetti">
-          🎉
-        </div>
-      </div>
-      <div class="h-full w-full flex-1">
-        <Transition name="fade-scale" mode="out-in">
-          <div :key="displayedPlayer?.id" class="relative h-full w-full flex justify-center">
-            <BattleShlagemon
-              :mon="displayedPlayer"
-              :hp="playerHp"
-              :fainted="playerFainted"
-              :flash="flashPlayer"
-              :skip-floating="skipPlayerFloating"
-              :hit-key="enemyAttackKey"
-              :lunge-key="playerAttackKey"
-              flipped
-              :effects="props.showEffects ? dex.effects : []"
-              :disease="disease.active"
-              :disease-remaining="disease.remaining"
-              owned
-              belongs-to-player
-              class="flex-1"
-              @faint-end="onPlayerFaintEnd"
-            />
-            <BattleToast v-if="playerEffect" :message="playerEffect" :variant="playerVariant" />
-          </div>
-        </Transition>
-      </div>
-      <div class="vs font-bold">
-        {{ t('components.battle.Round.vs') }}
-      </div>
-      <div
-        ref="enemyArea"
-        class="relative h-full w-full flex-1"
-        @click="onClick"
-        @mousemove="onMouseMove"
-        @mouseenter="onMouseEnter"
-        @mouseleave="onMouseLeave"
-      >
-        <Transition name="fade-scale" mode="out-in">
-          <div :key="displayedEnemy?.id" class="relative h-full w-full flex justify-center">
-            <BattleShlagemon
-              :mon="displayedEnemy"
-              :hp="enemyHp"
-              color="bg-red-500"
-              :fainted="enemyFainted"
-              :flash="flashEnemy"
-              :hit-key="enemyHitKey"
-              :lunge-key="enemyAttackKey"
-              :skip-floating="skipEnemyFloating"
-              :show-ball="showOwnedBall"
-              :owned="enemyCaptured"
-              :owns-rarity-100="enemyRarity100Owned"
-              :owns-shiny="enemyShinyOwned"
-              class="h-full w-full"
-              @faint-end="onEnemyFaintEnd"
-            />
-            <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
-          </div>
-        </Transition>
-        <BattleClickPops :entries="clickPops" />
-        <BattleRewardPops />
-        <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
-        <BattleAttackCursor
-          v-if="canClickAttack && showAttackCursor"
-          :x="cursorX"
-          :y="cursorY"
-          :clicked="cursorClicked"
-        />
+  <div class="scene relative w-full flex-1 overflow-hidden rounded-lg">
+    <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
+
+    <div class="absolute inset-x-0 top-0 z-20">
+      <slot name="header" />
+    </div>
+
+    <div v-if="showConfetti" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+      <div class="confetti">
+        🎉
       </div>
     </div>
-    <slot />
-    <ShlagemonXpBar
-      v-if="props.showXpBar && dex.activeShlagemon"
-      class="max-w-160 w-full self-center px-2"
-      compact
-      :mon="dex.activeShlagemon"
+
+    <!-- Ennemi : haut droite. Toute la zone est cliquable pour attaquer. -->
+    <div
+      ref="enemyArea"
+      class="zone-enemy"
+      @click="onClick"
+      @mousemove="onMouseMove"
+      @mouseenter="onMouseEnter"
+      @mouseleave="onMouseLeave"
+    >
+      <Transition name="fade-scale" mode="out-in">
+        <div :key="displayedEnemy?.id" class="enemy-wrap relative h-full w-full" :class="{ 'is-capturing': capturing }">
+          <BattleShlagemon
+            :mon="displayedEnemy"
+            :hp="enemyHp"
+            :fainted="enemyFainted"
+            :flash="flashEnemy"
+            :hit-key="enemyHitKey"
+            :lunge-key="enemyAttackKey"
+            :skip-floating="skipEnemyFloating"
+            class="h-full w-full"
+            @faint-end="onEnemyFaintEnd"
+          />
+          <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
+        </div>
+      </Transition>
+      <BattleClickPops :entries="clickPops" />
+      <BattleRewardPops />
+      <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
+      <BattleAttackCursor
+        v-if="canClickAttack && showAttackCursor"
+        :x="cursorX"
+        :y="cursorY"
+        :clicked="cursorClicked"
+      />
+    </div>
+
+    <!-- Joueur : bas gauche. -->
+    <div class="zone-player">
+      <Transition name="fade-scale" mode="out-in">
+        <div :key="displayedPlayer?.id" class="relative h-full w-full">
+          <BattleShlagemon
+            :mon="displayedPlayer"
+            :hp="playerHp"
+            :fainted="playerFainted"
+            :flash="flashPlayer"
+            :skip-floating="skipPlayerFloating"
+            :hit-key="enemyAttackKey"
+            :lunge-key="playerAttackKey"
+            flipped
+            :effects="props.showEffects ? dex.effects : []"
+            :disease="disease.active"
+            :disease-remaining="disease.remaining"
+            belongs-to-player
+            class="h-full w-full"
+            @faint-end="onPlayerFaintEnd"
+          />
+          <BattleToast v-if="playerEffect" :message="playerEffect" :variant="playerVariant" />
+        </div>
+      </Transition>
+    </div>
+
+    <BattleInfoCard
+      class="card-enemy"
+      side="enemy"
+      :mon="displayedEnemy"
+      :hp="enemyHp"
+      :max-hp="enemyMaxHp"
+      color="#ef4444"
+      :bar-kind="enemyBar.kind"
+      :bar-value="enemyBar.value"
+      :bar-label="enemyBar.label"
+      :status-label="enemyStatus?.label"
+      :status-kind="enemyStatus?.kind"
+      :reaction="enemyReaction"
+      :reaction-key="enemyReactionKey"
+    />
+    <BattleInfoCard
+      class="card-player"
+      side="player"
+      :mon="displayedPlayer"
+      :hp="playerHp"
+      :max-hp="playerMaxHp"
+      color="#3b82f6"
+      :bar-kind="playerBar.kind"
+      :bar-value="playerBar.value"
+      :bar-label="playerBar.label"
+      :reaction="playerReaction"
+      :reaction-key="playerReactionKey"
+    />
+
+    <div class="absolute bottom-2 left-2 z-20 flex flex-col items-start gap-1" md="bottom-3 left-3">
+      <slot />
+    </div>
+
+    <BattleCapture
+      v-if="props.captureEnabled"
+      :enemy="props.enemy"
+      :enemy-hp="enemyHp"
+      :player-hp="playerHp"
+      :stop-battle="stopBattle"
+      :overlay-target="enemyArea"
+      @update:capturing="capturing = $event"
+      @finished="onCaptureEnd"
     />
   </div>
-  <BattleCapture
-    v-if="props.captureEnabled"
-    :enemy="props.enemy"
-    :enemy-hp="enemyHp"
-    :player-hp="playerHp"
-    :stop-battle="stopBattle"
-    @finished="onCaptureEnd"
-  />
 </template>
 
 <style scoped>
+.scene {
+  container: scene / size;
+  min-height: 260px;
+}
+.zone-enemy {
+  position: absolute;
+  top: 12%;
+  right: 3%;
+  width: 56%;
+  height: 40%;
+  cursor: crosshair;
+}
+.zone-player {
+  position: absolute;
+  bottom: 3%;
+  left: 3%;
+  width: 52%;
+  height: 40%;
+}
+.card-enemy {
+  position: absolute;
+  top: 44px;
+  left: 8px;
+  z-index: 10;
+}
+.card-player {
+  position: absolute;
+  right: 8px;
+  bottom: 116px;
+  z-index: 10;
+}
+.enemy-wrap {
+  transition: opacity 0.2s ease;
+}
+.enemy-wrap.is-capturing {
+  opacity: 0;
+}
+@container scene (min-width: 700px) {
+  .zone-enemy {
+    top: 10%;
+    right: 6%;
+    width: 36%;
+    height: 56%;
+  }
+  .zone-player {
+    bottom: 4%;
+    left: 6%;
+    width: 36%;
+    height: 56%;
+  }
+  .card-enemy {
+    top: 52px;
+    left: 16px;
+  }
+  .card-player {
+    right: 16px;
+    bottom: 128px;
+  }
+}
+@container scene (max-height: 380px) {
+  .zone-enemy {
+    top: 14%;
+    height: 42%;
+  }
+  .zone-player {
+    height: 42%;
+  }
+}
+
 .fade-scale-enter-active,
 .fade-scale-leave-active {
   transition:

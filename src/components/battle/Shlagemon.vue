@@ -5,15 +5,9 @@ import type { DexShlagemon } from '~/type/shlagemon'
 interface Props {
   mon: DexShlagemon
   hp: number
-  color?: string
   flipped?: boolean
   fainted?: boolean
   flash?: boolean
-  levelPosition?: 'top' | 'bottom'
-  showBall?: boolean
-  owned?: boolean
-  ownsRarity100?: boolean
-  ownsShiny?: boolean
   belongsToPlayer?: boolean
   effects?: ActiveEffect[]
   disease?: boolean
@@ -31,5 +25,5 @@ const emit = defineEmits<{ (e: 'faintEnd'): void }>()
 </script>
 
 <template>
-  <BattleMonContainer class="max-w-sm" v-bind="props" @faint-end="emit('faintEnd')" />
+  <BattleMonContainer v-bind="props" @faint-end="emit('faintEnd')" />
 </template>

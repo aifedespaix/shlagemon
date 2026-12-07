@@ -11,15 +11,15 @@ import { useInventoryStore } from '../src/stores/inventory'
 import * as captureUtils from '../src/utils/capture'
 import { createDexShlagemon } from '../src/utils/dexFactory'
 
-describe('capture button animation', () => {
-  it('animates only when at least one ball is available', async () => {
+describe('capture button invitation', () => {
+  it('invites only when a ball is available and the capture is worth it', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const ball = useBallStore()
     const inventory = useInventoryStore()
     ball.current = shlageball.id
     const enemy = createDexShlagemon(carapouffe)
-    vi.spyOn(captureUtils, 'getCaptureChance').mockReturnValue(85)
+    vi.spyOn(captureUtils, 'getTotalCaptureChance').mockReturnValue(85)
 
     const i18n = createI18n({
       legacy: false,
@@ -35,6 +35,14 @@ describe('capture button animation', () => {
                 ko: '',
                 playerKo: '',
                 needBadge: '',
+                label: {
+                  go: '',
+                  weaken: '',
+                  throw: '',
+                  noBall: '',
+                  badge: '',
+                },
+                reason: { shiny: '', new: '', rarity: '' },
               },
             },
           },
@@ -60,10 +68,11 @@ describe('capture button animation', () => {
       },
     })
 
-    const image = wrapper.get('button div')
-    expect(image.classes()).not.toContain('animate-pulse-special')
+    const button = wrapper.get('button.fab')
+    expect(button.classes()).not.toContain('inviting')
     inventory.add(shlageball.id)
     await nextTick()
-    expect(image.classes()).toContain('animate-pulse-special')
+    // Espèce absente du Shlagédex + bonne chance : la balle appelle.
+    expect(button.classes()).toContain('inviting')
   })
 })
