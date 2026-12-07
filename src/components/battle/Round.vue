@@ -617,13 +617,16 @@ function onClick(e: MouseEvent) {
     width: 36%;
     height: 56%;
   }
+  /* Grand écran : chaque carte se colle au sprite de son camp pour qu'on sache à qui elle appartient. */
   .card-enemy {
     top: 52px;
-    left: 16px;
+    right: calc(42% + 12px);
+    left: auto;
   }
   .card-player {
-    right: 16px;
     bottom: 16px;
+    left: calc(42% + 12px);
+    right: auto;
   }
 }
 @container scene (max-height: 380px) {

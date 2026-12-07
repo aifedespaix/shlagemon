@@ -240,17 +240,19 @@ watch(
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
           </span>
         </div>
-        <div class="flex items-center gap-1">
+        <div class="min-w-0 flex items-center gap-1">
           <UiSearchInput
             v-model="filter.search"
+            class="min-w-0 flex-1"
             :is-compact="!props.externalControls"
             :placeholder="t('components.shlagemon.ListGeneric.search')"
           />
           <template v-if="props.externalControls">
             <UiSelectOption
               v-model="filter.sortBy"
-              class="min-w-0 w-1/3 shrink-0"
+              class="w-24 shrink-0 sm:w-28"
               :is-compact="false"
+              dense
               :options="sortOptions"
               :aria-label="t('components.shlagemon.ListGeneric.sortBy')"
             />

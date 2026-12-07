@@ -1,32 +1,8 @@
 /* Fichier généré par scripts/generate-palettes.mjs : ne pas modifier à la main. */
 /* Canaux « r g b » : UnoCSS compose l'opacité (bg-brand-500/15). */
 
-/* magenta · bouton clair #cb2496 */
-:where(:root),
-[data-palette='magenta'] {
-  --brand-50: 254 244 249;
-  --brand-100: 254 229 242;
-  --brand-200: 254 201 230;
-  --brand-300: 255 162 215;
-  --brand-400: 253 112 199;
-  --brand-500: 236 67 178;
-  --brand-600: 203 36 150;
-  --brand-700: 168 22 123;
-  --brand-800: 132 15 96;
-  --brand-900: 99 11 71;
-  --brand-950: 65 8 46;
-  --brand-solid: 203 36 150;
-  --brand-on: 255 255 255;
-  --brand-ink: 168 22 123;
-}
-:where(:root.dark),
-:is(.dark [data-palette='magenta'], .dark[data-palette='magenta']) {
-  --brand-solid: 253 112 199;
-  --brand-on: 65 8 46;
-  --brand-ink: 255 162 215;
-}
-
 /* violet · bouton clair #8458dd */
+:where(:root),
 [data-palette='violet'] {
   --brand-50: 247 245 254;
   --brand-100: 238 233 255;
@@ -43,10 +19,34 @@
   --brand-on: 255 255 255;
   --brand-ink: 108 69 183;
 }
+:where(:root.dark),
 :is(.dark [data-palette='violet'], .dark[data-palette='violet']) {
   --brand-solid: 178 150 254;
   --brand-on: 40 25 71;
   --brand-ink: 200 183 255;
+}
+
+/* magenta · bouton clair #cb2496 */
+[data-palette='magenta'] {
+  --brand-50: 254 244 249;
+  --brand-100: 254 229 242;
+  --brand-200: 254 201 230;
+  --brand-300: 255 162 215;
+  --brand-400: 253 112 199;
+  --brand-500: 236 67 178;
+  --brand-600: 203 36 150;
+  --brand-700: 168 22 123;
+  --brand-800: 132 15 96;
+  --brand-900: 99 11 71;
+  --brand-950: 65 8 46;
+  --brand-solid: 203 36 150;
+  --brand-on: 255 255 255;
+  --brand-ink: 168 22 123;
+}
+:is(.dark [data-palette='magenta'], .dark[data-palette='magenta']) {
+  --brand-solid: 253 112 199;
+  --brand-on: 65 8 46;
+  --brand-ink: 255 162 215;
 }
 
 /* gold · bouton clair #cca71e */

@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
   placeholder?: string
   disabled?: boolean
   isCompact?: boolean
+  /** Bouton plus étroit (marges réduites), à hauteur normale. */
+  dense?: boolean
   ariaLabel?: string
 }>(), {
   isCompact: true,
@@ -45,7 +47,8 @@ const { t } = useI18n()
         :class="[
           props.isCompact
             ? 'px-2 py-1 h-8 text-xs border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800'
-            : 'px-4 py-2 h-11 text-sm border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800',
+            : 'py-2 h-11 text-sm border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800',
+          !props.isCompact ? (props.dense ? 'px-2' : 'px-4') : '',
           { 'ring-2 ring-brand-500': open },
         ]"
       >

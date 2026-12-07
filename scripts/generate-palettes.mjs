@@ -50,8 +50,8 @@ const CHROMA = [
 
 /** Teinte OKLCH et chroma maximal ; `darkOnSolid` force un texte sombre sur le bouton clair. */
 const PALETTES = [
-  { id: 'magenta', hue: 345, chroma: 0.23 },
   { id: 'violet', hue: 295, chroma: 0.2 },
+  { id: 'magenta', hue: 345, chroma: 0.23 },
   {
     id: 'gold',
     hue: 92,
