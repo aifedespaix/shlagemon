@@ -189,8 +189,9 @@ function onCapture() {
   justify-content: space-between;
   gap: 8px;
   min-height: 34px;
+  margin: 6px 6px 0;
   padding: 0 10px;
-  border-radius: 0 0 14px 14px;
+  border-radius: 12px;
   background: var(--sc-glass);
   backdrop-filter: blur(8px);
   box-shadow: var(--sc-shadow);

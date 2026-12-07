@@ -572,7 +572,7 @@ function onClick(e: MouseEvent) {
       :reaction-key="playerReactionKey"
     />
 
-    <div class="absolute bottom-0 left-0 z-20 flex flex-col items-start gap-1">
+    <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
       <slot />
     </div>
   </div>
@@ -600,7 +600,7 @@ function onClick(e: MouseEvent) {
 }
 .card-enemy {
   position: absolute;
-  top: 44px;
+  top: 48px;
   left: 8px;
   z-index: 10;
 }

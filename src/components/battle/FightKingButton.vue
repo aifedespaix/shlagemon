@@ -153,7 +153,7 @@ function instantDefeatKing() {
   height: 38px;
   min-width: 38px;
   padding: 0 10px;
-  border-radius: 0 12px 0 0;
+  border-radius: 12px;
   background-color: var(--sc-glass);
   backdrop-filter: blur(8px);
   box-shadow: var(--sc-shadow);
@@ -166,7 +166,7 @@ function instantDefeatKing() {
 .king-tab::after {
   content: '';
   position: absolute;
-  inset: -3px -6px 0 0;
+  inset: -3px;
 }
 .king-icon {
   font-size: 20px;
