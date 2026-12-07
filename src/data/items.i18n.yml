@@ -81,8 +81,8 @@ en:
     details: An ultra-distilled shlag brew swirling with rainbow foam that refills every drop of your active Shlagémon's HP bar instantly.
   multiExp:
     name: Multi-EXP
-    description: Shares XP with a Shlagémon.
-    details: Shares {percent}% of the XP earned in battle with the holder.
+    description: Shares battle XP with a list of Shlagémons.
+    details: Each Shlagémon in the list gets up to {percent}% of the XP earned in battle. Complete objectives to add more Shlagémons.
   thunderStone:
     name: Thunder Stone
     description: Allows certain electric evolutions.
@@ -236,8 +236,8 @@ fr:
     details: Un breuvage shlag ultra-distillé aux reflets arc-en-ciel qui recharge intégralement la barre de PV de votre Shlagémon actif en un éclair.
   multiExp:
     name: Multi-EXP
-    description: Partage l'XP avec un Shlagémon.
-    details: Permet de partager {percent}% de l'XP gagnée en combat avec le Shlagémon porteur.
+    description: Partage l'XP des combats avec une liste de Shlagémons.
+    details: Chaque Shlagémon de la liste reçoit jusqu'à {percent}% de l'XP gagnée en combat. Remplis des objectifs pour ajouter des Shlagémons.
   thunderStone:
     name: Pierre Foutre
     description: Permet certaines évolutions de type électrique.

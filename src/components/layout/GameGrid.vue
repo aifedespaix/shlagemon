@@ -530,6 +530,7 @@ useEventListener('keydown', (event) => {
     </UiPanelWrapper>
 
     <InventoryWearableItemModal />
+    <MultiExpModal />
     <ShlagemonEvolutionModal />
     <ShlagemonTypeChartModal />
     <ShlagemonWearableEquipModal />

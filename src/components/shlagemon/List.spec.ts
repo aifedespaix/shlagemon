@@ -38,28 +38,14 @@ vi.mock('~/stores/shlagedex', () => ({
   useShlagedexStore: () => dexStore,
 }))
 
-const holders = ref<Record<string, string | null>>({})
-const equipmentStore = reactive({
-  holders,
-  getHolder: (id: string) => holders.value[id] || null,
-})
-vi.mock('~/stores/equipment', () => ({
-  useEquipmentStore: () => equipmentStore,
-}))
-
-const inventoryStore = reactive({ items: {} as Record<string, number> })
-vi.mock('~/stores/inventory', () => ({
-  useInventoryStore: () => inventoryStore,
-}))
-
-const wearableOpenSpy = vi.fn()
-vi.mock('~/stores/wearableItem', () => ({
-  useWearableItemStore: () => ({ open: wearableOpenSpy }),
+const multiExpStore = reactive({ members: [] as any[] })
+vi.mock('~/stores/multiExp', () => ({
+  useMultiExpStore: () => multiExpStore,
 }))
 
 const openSpy = vi.fn()
-vi.mock('~/stores/dexDetailModal', () => ({
-  useDexDetailModalStore: () => ({ open: openSpy }),
+vi.mock('~/stores/multiExpModal', () => ({
+  useMultiExpModalStore: () => ({ open: openSpy }),
 }))
 
 const type = {
@@ -72,7 +58,7 @@ const type = {
   tags: [],
   passiveEffects: [],
 }
-function createMon(heldItemId?: string) {
+function createMon() {
   return {
     id: 'm1',
     base: {
@@ -101,7 +87,7 @@ function createMon(heldItemId?: string) {
     attack: 1,
     defense: 1,
     smelling: 1,
-    heldItemId,
+    heldItemId: null,
   }
 }
 
@@ -124,84 +110,42 @@ function findMultiExpButton(wrapper: ReturnType<typeof mount>) {
 describe('shlagemon List Multi Exp button', () => {
   beforeEach(() => {
     shlagemons.value = []
-    holders.value = {}
+    multiExpStore.members = []
     openSpy.mockClear()
-    wearableOpenSpy.mockClear()
-    inventoryStore.items = {}
   })
 
-  it('renders the multi exp button when equipped even if not in inventory', () => {
-    const mon = createMon(multiExp.id)
-    shlagemons.value.push(mon)
-    holders.value[multiExp.id] = mon.id
-    const wrapper = mount(List, {
-      props: {
-        mons: [mon],
-        isMainShlagedex: true,
-      },
-      global: { stubs },
-    })
-    const button = findMultiExpButton(wrapper)
-    expect(button).toBeDefined()
-    expect(button!.classes()).not.toContain('saturate-0')
-  })
-
-  it('opens the holder modal on click', async () => {
-    const mon = createMon(multiExp.id)
-    shlagemons.value.push(mon)
-    holders.value[multiExp.id] = mon.id
-    const wrapper = mount(List, {
-      props: {
-        mons: [mon],
-        isMainShlagedex: true,
-      },
-      global: { stubs },
-    })
-    await findMultiExpButton(wrapper)!.trigger('click')
-    expect(openSpy).toHaveBeenCalledWith(mon)
-  })
-
-  it('renders the multi exp button when owned but not equipped', () => {
+  function mountList(isMainShlagedex: boolean) {
     const mon = createMon()
     shlagemons.value.push(mon)
-    inventoryStore.items[multiExp.id] = 1
-    const wrapper = mount(List, {
+    return mount(List, {
       props: {
         mons: [mon],
-        isMainShlagedex: true,
+        isMainShlagedex,
       },
       global: { stubs },
     })
-    const button = findMultiExpButton(wrapper)
+  }
+
+  it('shows a greyed button while the list is empty, so the feature stays discoverable', () => {
+    const button = findMultiExpButton(mountList(true))
     expect(button).toBeDefined()
     expect(button!.classes()).toContain('saturate-0')
   })
 
-  it('opens the equip modal when not equipped', async () => {
-    const mon = createMon()
-    shlagemons.value.push(mon)
-    inventoryStore.items[multiExp.id] = 1
-    const wrapper = mount(List, {
-      props: {
-        mons: [mon],
-        isMainShlagedex: true,
-      },
-      global: { stubs },
-    })
-    await findMultiExpButton(wrapper)!.trigger('click')
-    expect(wearableOpenSpy).toHaveBeenCalledWith(multiExp)
+  it('lights the button up once a Shlagémon shares the XP', () => {
+    multiExpStore.members = [
+      createMon(),
+    ]
+    const button = findMultiExpButton(mountList(true))
+    expect(button!.classes()).not.toContain('saturate-0')
   })
 
-  it('hides the multi exp button when item not owned', () => {
-    const mon = createMon()
-    shlagemons.value.push(mon)
-    const wrapper = mount(List, {
-      props: {
-        mons: [mon],
-        isMainShlagedex: true,
-      },
-      global: { stubs },
-    })
-    expect(findMultiExpButton(wrapper)).toBeUndefined()
+  it('opens the Multi Exp modal on click', async () => {
+    await findMultiExpButton(mountList(true))!.trigger('click')
+    expect(openSpy).toHaveBeenCalled()
+  })
+
+  it('hides the button outside the main Shlagédex', () => {
+    expect(findMultiExpButton(mountList(false))).toBeUndefined()
   })
 })

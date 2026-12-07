@@ -26,10 +26,6 @@ const { t } = useI18n()
 const filter = useDexFilterStore()
 const dex = useShlagedexStore()
 const featureLock = useFeatureLockStore()
-const equipment = useEquipmentStore()
-const dexDetailModal = useDexDetailModalStore()
-const inventory = useInventoryStore()
-const wearableItem = useWearableItemStore()
 const laboratory = useLaboratoryStore()
 const baseLocked = computed(() => props.locked ?? featureLock.isShlagedexLocked)
 const items = Object.fromEntries(allItems.map(i => [i.id, i])) as Record<string, typeof allItems[number]>
@@ -39,33 +35,8 @@ const panelRef = ref<{ scrollToTop: () => void } | null>(null)
 const isLegendaryBattle = computed(() => laboratory.isLegendaryBattleActive)
 const isSelectionLocked = computed(() => baseLocked.value || isLegendaryBattle.value)
 
-/**
- * Shlagémon currently holding the Multi Exp, if any.
- */
-const multiExpHolder = computed(() => {
-  const holderId = equipment.getHolder(multiExp.id)
-  return holderId
-    ? dex.shlagemons.find(m => m.id === holderId) || null
-    : null
-})
-
-/**
- * Whether the player owns the Multi Exp, either in inventory or equipped.
- */
-const ownsMultiExp = computed(() => {
-  return (inventory.items[multiExp.id] || 0) > 0 || Boolean(multiExpHolder.value)
-})
-
-/**
- * Handle click on the Multi Exp button.
- * If equipped, opens the detail modal of the holder; otherwise, opens the equip modal.
- */
-function handleMultiExpClick() {
-  if (multiExpHolder.value)
-    dexDetailModal.open(multiExpHolder.value)
-  else
-    wearableItem.open(multiExp)
-}
+const multiExpStore = useMultiExpStore()
+const multiExpModal = useMultiExpModalStore()
 
 // Options de tri
 const sortOptions = [
@@ -257,14 +228,15 @@ watch(
             :placeholder="t('components.shlagemon.List.search')"
           />
           <UiButton
-            v-if="isMainShlagedex && ownsMultiExp"
+            v-if="isMainShlagedex"
             v-tooltip="t(multiExp.name)"
-            :class="{ 'saturate-0': !multiExpHolder }"
+            :aria-label="t(multiExp.name)"
+            :class="{ 'saturate-0': !multiExpStore.members.length }"
             icon
             size="xs"
             variant="outline"
             type="primary"
-            @click="handleMultiExpClick"
+            @click="multiExpModal.open()"
           >
             <span :class="[multiExp.icon, multiExp.iconClass]" />
           </UiButton>

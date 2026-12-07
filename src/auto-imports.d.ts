@@ -17,6 +17,10 @@ declare global {
   const COLS: typeof import('./composables/useConnectFour').COLS
   const EffectScope: typeof import('vue').EffectScope
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
+  const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
+  const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
+  const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
   const ROWS: typeof import('./composables/useConnectFour').ROWS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
@@ -80,6 +84,8 @@ declare global {
   const isShallow: typeof import('vue').isShallow
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const markRaw: typeof import('vue').markRaw
+  const multiExpObjectives: typeof import('./stores/multiExp').multiExpObjectives
+  const multiExpSharePercent: typeof import('./stores/multiExp').multiExpSharePercent
   const nextTick: typeof import('vue').nextTick
   const notifyAchievement: typeof import('./stores/achievements').notifyAchievement
   const onActivated: typeof import('vue').onActivated
@@ -310,6 +316,8 @@ declare global {
   const useMouse: typeof import('@vueuse/core').useMouse
   const useMouseInElement: typeof import('@vueuse/core').useMouseInElement
   const useMousePressed: typeof import('@vueuse/core').useMousePressed
+  const useMultiExpModalStore: typeof import('./stores/multiExpModal').useMultiExpModalStore
+  const useMultiExpStore: typeof import('./stores/multiExp').useMultiExpStore
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
@@ -547,6 +555,9 @@ declare global {
   export type { MobileTab } from './stores/mobileTab'
   import('./stores/mobileTab')
   // @ts-ignore
+  export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
+  import('./stores/multiExp')
+  // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
 }
@@ -564,6 +575,10 @@ declare module 'vue' {
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
+    readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
+    readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
+    readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
@@ -626,6 +641,8 @@ declare module 'vue' {
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
+    readonly multiExpObjectives: UnwrapRef<typeof import('./stores/multiExp')['multiExpObjectives']>
+    readonly multiExpSharePercent: UnwrapRef<typeof import('./stores/multiExp')['multiExpSharePercent']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
     readonly notifyAchievement: UnwrapRef<typeof import('./stores/achievements')['notifyAchievement']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
@@ -853,6 +870,8 @@ declare module 'vue' {
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
     readonly useMouseInElement: UnwrapRef<typeof import('@vueuse/core')['useMouseInElement']>
     readonly useMousePressed: UnwrapRef<typeof import('@vueuse/core')['useMousePressed']>
+    readonly useMultiExpModalStore: UnwrapRef<typeof import('./stores/multiExpModal')['useMultiExpModalStore']>
+    readonly useMultiExpStore: UnwrapRef<typeof import('./stores/multiExp')['useMultiExpStore']>
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>

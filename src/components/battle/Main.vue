@@ -2,7 +2,6 @@
 import type { DexShlagemon } from '~/type'
 import type { SavageZoneId } from '~/type/zone'
 import { storeToRefs } from 'pinia'
-import { multiExp } from '~/data/items'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { createDexShlagemon } from '~/utils/dexFactory'
@@ -17,7 +16,7 @@ const zoneMaxLevel = computed(() =>
 )
 const { selectedAt } = storeToRefs(zone)
 const progress = useZoneProgressStore()
-const wearableItemStore = useWearableItemStore()
+const multiExp = useMultiExpStore()
 const events = useEventStore()
 const game = useGameStore()
 const audio = useAudioStore()
@@ -149,9 +148,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(defeated.lvl)
       await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
-      const holder = wearableItemStore.getHolder(multiExp.id)
-      if (holder)
-        await dex.gainXp(holder, Math.round(xp * 0.5), undefined, undefined, zoneMaxLevel.value)
+      await multiExp.distribute(xp, zoneMaxLevel.value)
     }
   }
   else if (result === 'lose') {
