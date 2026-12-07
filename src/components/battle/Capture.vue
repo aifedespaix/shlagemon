@@ -34,13 +34,17 @@ type Phase = 'idle' | 'throw' | 'land' | 'shake' | 'escape' | 'caught'
 /** Vol de la balle, du bas de la scène jusqu'à l'ennemi. */
 const THROW_MS = 750
 /** Le mon est aspiré dans la balle. */
-const LAND_MS = 380
+const LAND_MS = 520
 /** Pause avant la première secousse. */
 const SETTLE_MS = 200
 /** Une secousse et son temps de repos. */
 const SHAKE_MS = 750
-/** Durée du « boum » (capture) ou de l'ouverture (fuite) avant la fin. */
+/** Durée du « boum » à la capture. */
 const END_MS = 650
+/** La balle s'ouvre et le mon en ressort en grossissant, avant la fin d'un échec. */
+const ESCAPE_MS = 850
+/** Le vrai sprite reprend la place un peu avant la fin de la sortie (il se fond sous la copie). */
+const HANDOFF_MS = 600
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
@@ -222,11 +226,11 @@ function open() {
   later(() => {
     phase.value = success ? 'caught' : 'escape'
     audio.playSfx(success ? 'capture-success' : 'capture-fail')
-    // Évadé : le mon réapparaît tout de suite pendant que la balle s'ouvre.
+    // Évadé : la copie du mon ressort de la balle, puis le vrai sprite prend le relais en dessous.
     if (!success)
-      emit('update:capturing', false)
+      later(() => emit('update:capturing', false), HANDOFF_MS)
   }, resultAt)
-  later(() => finish(success), resultAt + END_MS)
+  later(() => finish(success), resultAt + (success ? END_MS : ESCAPE_MS))
 }
 
 function finish(success: boolean) {
@@ -302,6 +306,16 @@ defineExpose({ open })
 
   <Teleport :to="overlayTarget ?? 'body'" :disabled="!overlayTarget">
     <div v-if="busy && enemy" class="capture-overlay" :style="pathStyle" aria-live="polite">
+      <!-- Z-order, du fond vers l'avant : sprite aspiré, balle, mon qui ressort, anneau, résultat. -->
+      <span v-if="phase === 'land'" class="absorb" aria-hidden="true">
+        <ShlagemonImage
+          :id="enemy.base.id"
+          :alt="t(enemy.base.name)"
+          :shiny="enemy.isShiny"
+          class="to-ball"
+          no-animation
+        />
+      </span>
       <!-- Trajectoire : x en linéaire, y en parabole, la balle tourne sur elle-même. -->
       <div class="fly-x" :class="{ landed: phase !== 'throw' }">
         <div class="fly-y">
@@ -312,12 +326,12 @@ defineExpose({ open })
           </span>
         </div>
       </div>
-      <span v-if="phase === 'land'" class="absorb" aria-hidden="true">
+      <span v-if="phase === 'escape'" class="absorb emerge" aria-hidden="true">
         <ShlagemonImage
           :id="enemy.base.id"
           :alt="t(enemy.base.name)"
           :shiny="enemy.isShiny"
-          class="to-ball"
+          class="from-ball"
           no-animation
         />
       </span>
@@ -481,7 +495,8 @@ defineExpose({ open })
 .capture-overlay {
   position: absolute;
   inset: 0;
-  z-index: 25;
+  /* Sous les cartes d'infos (z-index 10 dans la scène) : elles restent lisibles. */
+  z-index: 5;
   pointer-events: auto;
   overflow: hidden;
 }
@@ -517,7 +532,7 @@ defineExpose({ open })
   animation: spin 0.75s cubic-bezier(0.3, 0.2, 0.6, 1) forwards;
 }
 .ball-land {
-  animation: settle 0.38s ease-out;
+  animation: settle 0.52s ease-out;
 }
 .ball-body {
   display: grid;
@@ -546,7 +561,14 @@ defineExpose({ open })
   height: 100%;
   object-fit: contain;
   transform-origin: 50% 55%;
-  animation: to-ball 0.38s ease-in forwards;
+  animation: to-ball 0.46s cubic-bezier(0.5, 0, 0.9, 0.5) 0.06s both;
+}
+.from-ball {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 55%;
+  animation: from-ball 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 /* Anneau plat qui s'étend : « boum » à la capture, ouverture à la fuite. */
 .burst {
@@ -615,22 +637,59 @@ defineExpose({ open })
     transform: rotate(900deg) scale(1);
   }
 }
+/* Rebond à l'arrivée, puis la balle « avale » : petite gonfle à la fin de l'aspiration. */
 @keyframes settle {
   0% {
     transform: translateY(-14px);
   }
-  55% {
+  25% {
     transform: translateY(4px);
   }
+  70% {
+    transform: translateY(0) scale(1);
+  }
+  88% {
+    transform: scale(1.18);
+  }
   100% {
-    transform: translateY(0);
+    transform: scale(1);
   }
 }
+/* Flash blanc plat, puis le mon est aspiré vers le centre de la balle. */
 @keyframes to-ball {
-  to {
-    transform: scale(0.1);
-    opacity: 0;
-    filter: brightness(2.2);
+  0% {
+    transform: scale(1);
+    filter: none;
+  }
+  35% {
+    transform: scale(1.04);
+    filter: brightness(2.6) saturate(0.2);
+  }
+  100% {
+    transform: scale(0.05) rotate(-18deg);
+    opacity: 0.6;
+    filter: brightness(3) saturate(0);
+  }
+}
+/* Le mon jaillit de la balle : petit, blanc, il grossit avec un léger dépassement. */
+@keyframes from-ball {
+  0% {
+    transform: scale(0.05) rotate(14deg);
+    opacity: 0.6;
+    filter: brightness(3) saturate(0);
+  }
+  45% {
+    transform: scale(1.14);
+    opacity: 1;
+    filter: brightness(1.8) saturate(0.4);
+  }
+  70% {
+    transform: scale(0.95);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
   }
 }
 @keyframes ball-shake {
@@ -717,47 +776,6 @@ defineExpose({ open })
     transform: scale(1.45);
   }
 }
-@keyframes to-ball {
-  to {
-    transform: scale(0.2);
-    opacity: 0;
-    filter: brightness(2);
-  }
-}
-@keyframes ball-shake {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-18deg) translateX(-4px);
-  }
-  75% {
-    transform: rotate(18deg) translateX(4px);
-  }
-}
-@keyframes ball-open {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
-@keyframes ball-caught {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.25);
-    filter: brightness(1.4);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .inviting .cap-icon,
   .dots i,
@@ -770,8 +788,13 @@ defineExpose({ open })
   .ball-caught .ball-body,
   .ball-escape,
   .to-ball,
+  .from-ball,
   .burst {
     animation: none;
+  }
+  /* Sans mouvement : le mon disparaît à l'entrée, apparaît à la sortie, sans transition. */
+  .to-ball {
+    opacity: 0;
   }
   .ping {
     display: none;
