@@ -147,17 +147,5 @@ function leaveVillage() {
     <div v-else class="tiny-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
       <ZoneActions />
     </div>
-    <template #footer>
-      <UiButton
-        type="danger"
-        variant="outline"
-        size="lg"
-        class="w-full flex gap-2"
-        @click="leaveVillage"
-      >
-        <div class="i-carbon:exit" />
-        {{ t('components.panel.Village.exit') }}
-      </UiButton>
-    </template>
   </LayoutTitledPanel>
 </template>

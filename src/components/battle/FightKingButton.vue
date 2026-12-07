@@ -51,20 +51,19 @@ function instantDefeatKing() {
     class="flex items-center gap-1"
   >
     <UiButton
-      class="flex animate-pulse-alt gap-2 text-xs"
-      hover="animate-none"
-      type="danger"
+      variant="plain"
+      tone="boss"
       @click="fightKing"
       @contextmenu.prevent
     >
-      <div>{{ t('components.battle.FightKingButton.challenge', { label: kingLabel }) }}</div>
-      <div class="i-game-icons:queen-crown" />
+      <div class="i-game-icons:queen-crown text-xl" aria-hidden="true" />
+      {{ t('components.battle.FightKingButton.challenge', { label: kingLabel }) }}
     </UiButton>
     <UiButton
       v-if="dev.debug"
       v-tooltip="t('components.battle.FightKingButton.debug.skip')"
       type="icon"
-      size="xs"
+      size="sm"
       :aria-label="t('components.battle.FightKingButton.debug.skip')"
       :tabindex="0"
       @click="instantDefeatKing"

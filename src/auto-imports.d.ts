@@ -10,6 +10,8 @@ export {}
 declare global {
   const BOARD_SIZE: typeof import('./composables/useBattleship').BOARD_SIZE
   const CAPTURE_FULL_COLOR_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_FULL_COLOR_CHANCE
+  const CAPTURE_INVITE_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_CHANCE
+  const CAPTURE_INVITE_HP_RATIO: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_HP_RATIO
   const CAPTURE_INVITE_THRESHOLD: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_THRESHOLD
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
@@ -556,7 +558,8 @@ declare module 'vue' {
   interface ComponentCustomProperties {
     readonly BOARD_SIZE: UnwrapRef<typeof import('./composables/useBattleship')['BOARD_SIZE']>
     readonly CAPTURE_FULL_COLOR_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_FULL_COLOR_CHANCE']>
-    readonly CAPTURE_INVITE_THRESHOLD: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_THRESHOLD']>
+    readonly CAPTURE_INVITE_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_CHANCE']>
+    readonly CAPTURE_INVITE_HP_RATIO: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_HP_RATIO']>
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ButtonTone, ButtonType, ButtonVariantName } from '~/type/button'
 import type { Character } from '~/type/character'
 import type { DialogNode, DialogResponse } from '~/type/dialog'
 import { getCharacterTrack, getZoneTrack } from '~/data/music'
@@ -34,8 +35,26 @@ const { t } = useI18n()
 
 const buttonClass = computed(() =>
   orientation === 'col'
-    ? 'flex w-full flex-col items-center justify-center text-xs'
-    : 'flex flex-1 flex-col items-center justify-center text-xs')
+    ? 'w-full'
+    : 'flex-1')
+
+/**
+ * Rôle de la réponse → rendu du bouton (une seule action « plain » par dialogue) :
+ * valid / primary = confirmer, danger = perte, ghost = refuser, default = alternative.
+ */
+function responseStyle(type: ButtonType | undefined): { variant: ButtonVariantName, tone: ButtonTone } {
+  switch (type) {
+    case 'valid':
+    case 'primary':
+      return { variant: 'plain', tone: 'brand' }
+    case 'danger':
+      return { variant: 'plain', tone: 'danger' }
+    case 'ghost':
+      return { variant: 'ghost', tone: 'neutral' }
+    default:
+      return { variant: 'tonal', tone: 'neutral' }
+  }
+}
 
 const currentNode = ref<DialogNode | undefined>()
 const typingDone = ref(false)
@@ -142,17 +161,16 @@ function skipDialog() {
       <UiButton
         v-for="r in currentNode?.responses"
         :key="r.label"
-        :type="r.type"
+        :variant="responseStyle(r.type).variant"
+        :tone="responseStyle(r.type).tone"
         :class="[
           buttonClass,
           !typingDone && 'pointer-events-none select-none',
-          typingDone && (r.type === 'valid' || r.type === 'primary') && 'animate-pulse-alt animate-count-2',
         ]"
         :disabled="!typingDone"
         :aria-hidden="!typingDone"
         :tabindex="typingDone ? undefined : -1"
         class="max-w-50vw"
-        md="text-sm"
         @click="choose(r)"
       >
         <img v-if="r.imageUrl" loading="lazy" decoding="async" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">

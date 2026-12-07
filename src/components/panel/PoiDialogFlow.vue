@@ -6,8 +6,6 @@ import { getCharacterTrack, getZoneTrack } from '~/data/music'
 interface Props {
   title: string
   exitText: string
-  /** Icon for the exit button. */
-  exitIcon?: string
   character: Character
   /**
    * Generates the intro dialog tree. Call the provided callback to display the content.
@@ -82,7 +80,9 @@ defineExpose({ startContent })
   <LayoutTitledPanel
     :title="props.title"
     :exit-text="props.exitText"
+    :show-exit="phase === 'content'"
     :show-footer="phase === 'content'"
+    @exit="finish()"
   >
     <div class="tiny-scrollbar flex flex-1 flex-col items-center overflow-auto">
       <DialogBox
@@ -105,16 +105,6 @@ defineExpose({ startContent })
     </div>
     <template #footer>
       <slot v-if="phase === 'content'" name="footer" :finish="finish" />
-      <UiButton
-        type="danger"
-        variant="outline"
-        class="flex gap-2 text-xs"
-        size="xs"
-        @click="finish()"
-      >
-        <div :class="props.exitIcon || 'i-carbon:exit'" />
-        {{ props.exitText }}
-      </UiButton>
     </template>
   </LayoutTitledPanel>
 </template>

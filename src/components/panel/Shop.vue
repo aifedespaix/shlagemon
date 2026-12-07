@@ -86,20 +86,6 @@ function closeShop() {
         />
       </div>
 
-      <!-- Barre du bas : quitter -->
-      <div class="shrink-0 px-1 pt-1">
-        <UiButton
-          type="danger"
-          variant="outline"
-          size="lg"
-          class="w-full flex gap-2"
-          @click="closeShop"
-        >
-          <div class="i-carbon:exit" />
-          {{ t('components.panel.Shop.exit') }}
-        </UiButton>
-      </div>
-
       <!-- Fiche article : panneau qui monte depuis le bas -->
       <Transition name="sheet">
         <div
@@ -117,7 +103,7 @@ function closeShop() {
             <ShopItemDetail v-model:qty="selectedQty" :item="selectedItem" />
             <UiButton
               :disabled="!canBuy"
-              type="primary"
+              variant="plain"
               size="lg"
               class="w-full flex flex-wrap items-center gap-2"
               @click="buy"
@@ -130,8 +116,9 @@ function closeShop() {
             </p>
             <UiButton
               variant="outline"
-              size="md"
-              class="w-full flex gap-2"
+              tone="neutral"
+              block
+              class="gap-2"
               @click="selectedItem = null"
             >
               <div class="i-carbon:close" />

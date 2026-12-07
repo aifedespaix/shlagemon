@@ -34,31 +34,20 @@ exports[`component Header.vue > should render 1`] = `
     <!--teleport end-->
   </div>
   <nav data-v-243d8871="" class="flex shrink-0 items-center gap-0.5" aria-label="Actions de l'en-tête">
-    <!-- Actions secondaires : en ligne dès \`sm\`, dans le menu « ⋯ » en dessous --><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Changer de thème" tabindex="0" class="inline-flex items-center justify-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all duration-150 ease-out shadow-sm active:translate-y-[1px] active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none select-none rounded-full aspect-square text-xs px-2 py-1 min-h-[1.75rem] min-w-[1.75rem]
-      bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200
-      hover:bg-gray-200 dark:hover:bg-gray-700
-      focus-visible:ring-2 focus-visible:ring-cyan-400" aria-pressed="false"><span class="h-full w-full flex items-center justify-center text-base" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-sun text-yellow-500"></div></span></button></span><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Audio" tabindex="0" class="inline-flex items-center justify-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all duration-150 ease-out shadow-sm active:translate-y-[1px] active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none select-none rounded-full aspect-square text-xs px-2 py-1 min-h-[1.75rem] min-w-[1.75rem]
-      bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200
-      hover:bg-gray-200 dark:hover:bg-gray-700
-      focus-visible:ring-2 focus-visible:ring-cyan-400"><span class="h-full w-full flex items-center justify-center text-base" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-volume-up text-green-500 dark:text-green-400 transition-colors duration-150" aria-live="polite"></div></span></button></span>
+    <!-- Actions secondaires : en ligne dès \`sm\`, dans le menu « ⋯ » en dessous --><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Changer de thème" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm" aria-pressed="false"><!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-sun text-yellow-500"></div></span></button></span><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Audio" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm"><!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-volume-up text-green-500 dark:text-green-400 transition-colors duration-150" aria-live="polite"></div></span></button></span>
     <!--teleport start-->
-    <!--teleport end--><button data-v-243d8871="" type="button" aria-label="Paramètres" tabindex="0" class="inline-flex items-center justify-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all duration-150 ease-out shadow-sm active:translate-y-[1px] active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none select-none rounded-full aspect-square text-xs px-2 py-1 min-h-[1.75rem] min-w-[1.75rem]
-      bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200
-      hover:bg-gray-200 dark:hover:bg-gray-700
-      focus-visible:ring-2 focus-visible:ring-cyan-400"><span class="h-full w-full flex items-center justify-center text-base" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-settings"></div></span></button>
+    <!--teleport end--><button data-v-243d8871="" type="button" aria-label="Paramètres" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm">
+      <!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-settings"></div></span>
+    </button>
     <!--teleport start-->
     <!--teleport end--><span data-v-243d8871="" class="hidden sm:contents"><!--v-if--></span>
     <!--v-if-->
     <!-- Menu « ⋯ » (mobile) -->
-    <div data-v-243d8871="" class="relative sm:hidden"><button data-v-243d8871="" type="button" aria-label="Plus d'actions" tabindex="0" class="inline-flex items-center justify-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all duration-150 ease-out shadow-sm active:translate-y-[1px] active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none select-none rounded-full aspect-square text-xs px-2 py-1 min-h-[1.75rem] min-w-[1.75rem]
-      bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200
-      hover:bg-gray-200 dark:hover:bg-gray-700
-      focus-visible:ring-2 focus-visible:ring-cyan-400" aria-expanded="false" aria-haspopup="true"><span class="h-full w-full flex items-center justify-center text-base" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-overflow-menu-horizontal"></div></span></button>
+    <div data-v-243d8871="" class="relative sm:hidden"><button data-v-243d8871="" type="button" aria-label="Plus d'actions" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm" aria-expanded="false" aria-haspopup="true">
+        <!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-overflow-menu-horizontal"></div></span>
+      </button>
       <!--v-if-->
-    </div><!-- Le plein écran n'a d'intérêt que sur grand écran : on libère la place sur mobile --><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Plein écran" tabindex="0" class="inline-flex items-center justify-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-all duration-150 ease-out shadow-sm active:translate-y-[1px] active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none select-none rounded-full aspect-square text-xs px-2 py-1 min-h-[1.75rem] min-w-[1.75rem]
-      bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200
-      hover:bg-gray-200 dark:hover:bg-gray-700
-      focus-visible:ring-2 focus-visible:ring-cyan-400"><span class="h-full w-full flex items-center justify-center text-base" aria-hidden="true"><div class="i-carbon-maximize"></div></span></button></span>
+    </div><!-- Le plein écran n'a d'intérêt que sur grand écran : on libère la place sur mobile --><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Plein écran" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm"><!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div class="i-carbon-maximize"></div></span></button></span>
   </nav>
 </header>"
 `;
