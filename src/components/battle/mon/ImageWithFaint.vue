@@ -34,6 +34,8 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{ (e: 'faintAnimEnd'): void }>()
 
 const hitEl = ref<HTMLElement | null>(null)
+/** Conteneur des ombres : rejoue le déplacement horizontal du sprite (transform/opacité seulement). */
+const shadowEl = ref<HTMLElement | null>(null)
 
 /**
  * Recoil: the sprite is pushed back and squashed, then springs back.
@@ -50,6 +52,17 @@ watch(() => props.hitKey, (next, prev) => {
       { transform: 'translateX(7px) scale(0.94, 1.04)', offset: 0.3 },
       { transform: 'translateX(-2px) scale(1.02, 0.98)', offset: 0.7 },
       { transform: 'translateX(0) scale(1, 1)' },
+    ],
+    { duration: 160, easing: 'ease-out' },
+  )
+  // L'ombre encaisse le coup : même recul, même rebond, restée au sol.
+  playMotion(
+    shadowEl.value,
+    [
+      { transform: 'translateX(0) scaleX(1)' },
+      { transform: 'translateX(7px) scaleX(0.94)', offset: 0.3 },
+      { transform: 'translateX(-2px) scaleX(1.02)', offset: 0.7 },
+      { transform: 'translateX(0) scaleX(1)' },
     ],
     { duration: 160, easing: 'ease-out' },
   )
@@ -72,6 +85,32 @@ watch(() => props.lungeKey, (next, prev) => {
     ],
     { duration: 240, easing: 'ease-in-out' },
   )
+  // Le sprite se penche et se soulève : l'ombre file avec lui, s'allonge puis s'éclaircit un peu.
+  playMotion(
+    shadowEl.value,
+    [
+      { transform: 'translateX(0) scaleX(1)', opacity: 1 },
+      { transform: 'translateX(4px) scaleX(1)', opacity: 1, offset: 0.2 },
+      { transform: 'translateX(-18px) scaleX(1.08)', opacity: 0.75, offset: 0.45 },
+      { transform: 'translateX(0) scaleX(1)', opacity: 1 },
+    ],
+    { duration: 240, easing: 'ease-in-out' },
+  )
+})
+
+/** K.O. : le sprite saute puis est éjecté ; l'ombre le suit, rétrécit et s'efface. */
+watch(() => props.fainted, (next) => {
+  if (!next)
+    return
+  playMotion(
+    shadowEl.value,
+    [
+      { transform: 'translateX(0) scale(1)', opacity: 1 },
+      { transform: 'translateX(0) scale(0.9)', opacity: 0.6, offset: 0.2 },
+      { transform: 'translateX(35%) scale(0.2)', opacity: 0 },
+    ],
+    { duration: 600, easing: 'cubic-bezier(0.45, 0, 0.8, 0.6)', fill: 'forwards' },
+  )
 })
 
 function onAnimationEnd() {
@@ -81,10 +120,12 @@ function onAnimationEnd() {
 
 <template>
   <div class="relative h-full w-full" :class="props.flipped ? '-scale-x-100' : ''">
-    <!-- Ombre au sol : silhouette du sprite aplatie, noircie et floutée. Fixe pendant les bonds, s'efface au K.O. -->
+    <!-- Ombre au sol : silhouette du sprite aplatie, noircie et floutée. Le conteneur .shadow-motion rejoue les déplacements du sprite (recul, élan, K.O.). -->
     <div class="ground-shadow" :class="{ out: props.fainted }" aria-hidden="true" />
-    <div class="sprite-shadow" :class="{ 'out': props.fainted, 'to-left': props.flipped }" aria-hidden="true">
-      <ShlagemonImage :id="props.id" class="max-h-full" />
+    <div ref="shadowEl" class="shadow-motion" aria-hidden="true">
+      <div class="sprite-shadow" :class="{ 'out': props.fainted, 'to-left': props.flipped }">
+        <ShlagemonImage :id="props.id" class="max-h-full" />
+      </div>
     </div>
     <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
       <ShlagemonImage
@@ -119,6 +160,12 @@ function onAnimationEnd() {
  * Le sprite est mis en miroir côté joueur : on inverse l'inclinaison pour que la
  * lumière vienne du même côté pour les deux camps (ombre vers la droite à l'écran).
  */
+.shadow-motion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
 .sprite-shadow {
   position: absolute;
   inset: 0;
@@ -136,6 +183,10 @@ function onAnimationEnd() {
 .ground-shadow.out {
   opacity: 0;
   transition-duration: 0.2s;
+}
+.sprite-shadow.out {
+  /* Le conteneur joue le K.O. (600 ms) ; ce fondu ne sert qu'au mouvement réduit. */
+  transition-delay: 0.6s;
 }
 .ground-shadow.out {
   opacity: 0;
