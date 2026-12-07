@@ -417,6 +417,7 @@ declare global {
   const useTranslate: typeof import('./composables/useTranslate').useTranslate
   const useTypeChartAction: typeof import('./composables/useTypeChartAction').useTypeChartAction
   const useTypeChartModalStore: typeof import('./stores/typeChartModal').useTypeChartModalStore
+  const useTypeInfoModalStore: typeof import('./stores/typeInfoModal').useTypeInfoModalStore
   const useUIStore: typeof import('./stores/ui').useUIStore
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
   const useUserMedia: typeof import('@vueuse/core').useUserMedia
@@ -973,6 +974,7 @@ declare module 'vue' {
     readonly useTranslate: UnwrapRef<typeof import('./composables/useTranslate')['useTranslate']>
     readonly useTypeChartAction: UnwrapRef<typeof import('./composables/useTypeChartAction')['useTypeChartAction']>
     readonly useTypeChartModalStore: UnwrapRef<typeof import('./stores/typeChartModal')['useTypeChartModalStore']>
+    readonly useTypeInfoModalStore: UnwrapRef<typeof import('./stores/typeInfoModal')['useTypeInfoModalStore']>
     readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>

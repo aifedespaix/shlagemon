@@ -544,6 +544,7 @@ useEventListener('keydown', (event) => {
     <MultiExpModal />
     <ShlagemonEvolutionModal />
     <ShlagemonTypeChartModal />
+    <ShlagemonTypeInfoModal />
     <ShlagemonWearableEquipModal />
     <ShlagemonDetailModal />
     <ShlagemonDexInfoModal />
