@@ -1,0 +1,17 @@
+/** Short vibration patterns, in milliseconds. */
+export const HAPTIC = {
+  tick: 8,
+  commit: [14, 30, 14],
+} as const satisfies Record<string, number | number[]>
+
+/** Vibrates when the device supports it; does nothing otherwise. */
+export function vibrate(pattern: number | readonly number[]): void {
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function')
+    return
+  try {
+    navigator.vibrate(pattern as number | number[])
+  }
+  catch {
+    // Vibration may be refused by the browser: it is only a bonus.
+  }
+}

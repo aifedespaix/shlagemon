@@ -375,6 +375,7 @@ declare global {
   const useStyleTag: typeof import('@vueuse/core').useStyleTag
   const useSupported: typeof import('@vueuse/core').useSupported
   const useSwipe: typeof import('@vueuse/core').useSwipe
+  const useSwipeHandle: typeof import('./composables/useSwipeHandle').useSwipeHandle
   const useTemplateRef: typeof import('vue').useTemplateRef
   const useTemplateRefsList: typeof import('@vueuse/core').useTemplateRefsList
   const useTemporalNow: typeof import('@vueuse/core').useTemporalNow
@@ -480,6 +481,9 @@ declare global {
   // @ts-ignore
   export type { SlidingPuzzle, PuzzleDirection } from './composables/useSlidingPuzzle'
   import('./composables/useSlidingPuzzle')
+  // @ts-ignore
+  export type { SwipeDirection, SwipeHandleOptions } from './composables/useSwipeHandle'
+  import('./composables/useSwipeHandle')
   // @ts-ignore
   export type { TimedEntry } from './composables/useTimedEntries'
   import('./composables/useTimedEntries')
@@ -907,6 +911,7 @@ declare module 'vue' {
     readonly useStyleTag: UnwrapRef<typeof import('@vueuse/core')['useStyleTag']>
     readonly useSupported: UnwrapRef<typeof import('@vueuse/core')['useSupported']>
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>
+    readonly useSwipeHandle: UnwrapRef<typeof import('./composables/useSwipeHandle')['useSwipeHandle']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
     readonly useTemplateRefsList: UnwrapRef<typeof import('@vueuse/core')['useTemplateRefsList']>
     readonly useTemporalNow: UnwrapRef<typeof import('@vueuse/core')['useTemporalNow']>
