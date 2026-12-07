@@ -43,8 +43,6 @@ exports[`component Header.vue > should render 1`] = `
           <ellipse class="eye" cx="33" cy="52" rx="3.8" ry="4.4" data-v-4a651bab=""></ellipse>
         </g>
       </svg><span>0</span><span class="i-carbon-chevron-down text-[10px] opacity-70 -ml-0.5" aria-hidden="true"></span></button>
-    <!--teleport start-->
-    <!--teleport end-->
   </div>
   <nav data-v-243d8871="" class="flex shrink-0 items-center gap-0.5" aria-label="Actions de l'en-tête">
     <!-- Actions secondaires : en ligne dès \`sm\`, dans le menu « ⋯ » en dessous --><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Changer de thème" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm" aria-pressed="false"><!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-sun text-yellow-500"></div></span></button></span><span data-v-243d8871="" class="hidden sm:contents"><button data-v-243d8871="" type="button" aria-label="Audio" tabindex="0" class="ui-btn ui-btn--icon" data-variant="tonal" data-tone="neutral" data-size="sm"><!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div data-v-243d8871="" class="i-carbon-volume-up text-green-500 dark:text-green-400 transition-colors duration-150" aria-live="polite"></div></span></button></span>

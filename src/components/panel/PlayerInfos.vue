@@ -80,6 +80,5 @@ const currentBallCount = computed(() => ballStore.current
       />
       <AnimatedNumber :value="currentBallCount" compact :locale="locale" />
     </UiStatChip>
-    <BallSelectionModal />
   </div>
 </template>

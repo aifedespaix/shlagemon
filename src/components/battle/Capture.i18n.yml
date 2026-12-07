@@ -4,6 +4,8 @@ fr:
   ko: Impossible de capturer un Shlagémon K.O.
   playerKo: Impossible de capturer avec un Shlagémon K.O.
   needBadge: Un badge est nécessaire pour capturer ce niveau
+  tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
+  tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
   capture: 'Capturer le Shlagémon ({chance} % de chance)'
   label:
     go: Lance !
@@ -11,6 +13,7 @@ fr:
     throw: Lancer
     noBall: Aucune ball
     badge: Badge requis
+    tooWeak: Balle trop faible
     capturing: Capture…
   escaped: Échappé…
   caught: Capturé !
@@ -20,6 +23,8 @@ en:
   ko: Impossible to capture a fainted Shlagemon
   playerKo: Can't capture with a fainted Shlagemon
   needBadge: A badge is required to capture this level
+  tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
+  tooWeakGeneric: Ball too weak for this level, equip a stronger ball
   capture: 'Capture the Shlagemon ({chance}% chance)'
   label:
     go: Throw it!
@@ -27,6 +32,7 @@ en:
     throw: Throw
     noBall: No ball
     badge: Badge needed
+    tooWeak: Ball too weak
     capturing: Capturing…
   escaped: Escaped…
   caught: Caught!

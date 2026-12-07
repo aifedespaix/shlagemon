@@ -65,6 +65,10 @@ components:
       bonus: Capture ×{n}
       guaranteed: Capture garantie
       none: Aucune Shlagéball en stock. Va en acheter à la boutique.
+      infoTarget: 'Ennemi niv. {level} : équipe une balle assez forte.'
+      upTo: Capture jusqu'au niv. {level}
+      anyLevel: Capture à tous les niveaux
+      tooWeak: Trop faible pour un niv. {level}
   battle:
     Capture:
       cooldown: Patientez avant de capturer à nouveau
@@ -80,12 +84,15 @@ components:
         noBall: Aucune ball
         badge: Badge requis
         capturing: Capture…
+        tooWeak: Balle trop faible
       reason:
         shiny: Shiny
         new: À capturer
         rarity: Rareté
       escaped: Échappé…
       caught: Capturé !
+      tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
+      tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
     CaptureMenu:
@@ -1558,16 +1565,16 @@ data:
     shlageball:
       shlageball:
         name: Shlagéball
-        description: Permet de capturer des Shlagémons sauvages.
-        details: Permet de capturer le Shlagémon actuellement en combat. Moins il a de points de vie, plus la chance de capture augmente.
+        description: Capture les Shlagémons sauvages jusqu'au niveau 39.
+        details: Permet de capturer le Shlagémon actuellement en combat, jusqu'au niveau 39. Moins il a de points de vie, plus la chance de capture augmente.
       superShlageball:
         name: Super Shlagéball
-        description: Améliore les chances de capture.
-        details: Capture des Shlagémons plus récalcitrants avec un léger bonus de chance.
+        description: Capture jusqu'au niveau 79, avec des chances doublées jusqu'au niveau 39.
+        details: Prend le relais de la Shlagéball au-delà du niveau 39 et capture jusqu'au niveau 79. Jusqu'au niveau 39, les chances de capture sont doublées.
       hyperShlageball:
         name: Hyper Shlagéball
-        description: Offre de très hautes chances de capture.
-        details: Conçue pour capturer les Shlagémons coriaces, elle bénéficie d’un gros bonus.
+        description: Capture à tous les niveaux, avec un gros bonus sur les bas niveaux.
+        details: Conçue pour les Shlagémons coriaces, elle n'a aucune limite de niveau. Chances de capture ×3 jusqu'au niveau 39 et ×2 jusqu'au niveau 79.
       masterShlageball:
         name: Master Shlag
         description: Capture garantie sur tout Shlagémon non légendaire, avec une chance de capturer les légendaires affaiblis.

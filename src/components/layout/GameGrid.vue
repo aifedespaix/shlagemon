@@ -539,6 +539,7 @@ useEventListener('keydown', (event) => {
       :style="panelStyle('strip')"
     />
 
+    <BallSelectionModal />
     <InventoryWearableItemModal />
     <MultiExpModal />
     <ShlagemonEvolutionModal />

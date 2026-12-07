@@ -2,6 +2,7 @@
 import type { BallId } from '~/data/items/shlageball'
 import { balls } from '~/data/items/shlageball'
 import { ballHues } from '~/utils/ball'
+import { ballMaxLevel, isBallTooWeak } from '~/utils/capture'
 import { safeFocus } from '~/utils/focus'
 import { formatCompact, formatExact } from '~/utils/formatCompact'
 
@@ -16,6 +17,7 @@ const options = computed(() =>
     ...b,
     qty: inventory.items[b.id] || 0,
     selected: ballStore.current === b.id,
+    tooWeak: ballStore.targetLevel !== null && isBallTooWeak(b, ballStore.targetLevel),
   })),
 )
 const hasStock = computed(() => options.value.some(o => o.qty > 0))
@@ -28,17 +30,23 @@ function close() {
   ballStore.close()
 }
 
-function bonusLabel(bonus: number) {
-  return bonus >= 100
-    ? t('components.ball.SelectionModal.guaranteed')
-    : t('components.ball.SelectionModal.bonus', { n: bonus })
+/** Portée de la balle : jusqu'où elle capture (ou capture garantie pour la Master). */
+function reachLabel(ball: { id: BallId, catchBonus: number }) {
+  if (ball.catchBonus >= 100)
+    return t('components.ball.SelectionModal.guaranteed')
+  const max = ballMaxLevel(ball)
+  return max === null
+    ? t('components.ball.SelectionModal.anyLevel')
+    : t('components.ball.SelectionModal.upTo', { level: max })
 }
 
 watch(() => ballStore.isVisible, async (visible) => {
   if (!visible)
     return
   await nextTick()
-  const target = panelRef.value?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)')
+  // Ouvert depuis un combat avec une balle trop faible : on vise la première balle qui convient.
+  const target = panelRef.value?.querySelector<HTMLElement>('[data-fits="true"]:not(:disabled)')
+    ?? panelRef.value?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)')
     ?? panelRef.value?.querySelector<HTMLElement>('button:not(:disabled)')
   safeFocus(target)
 })
@@ -71,7 +79,9 @@ useEventListener('keydown', (e: KeyboardEvent) => {
                 {{ t('components.ball.SelectionModal.title') }}
               </h3>
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                {{ t('components.ball.SelectionModal.info') }}
+                {{ ballStore.targetLevel !== null
+                  ? t('components.ball.SelectionModal.infoTarget', { level: ballStore.targetLevel })
+                  : t('components.ball.SelectionModal.info') }}
               </p>
             </div>
             <button
@@ -96,6 +106,7 @@ useEventListener('keydown', (e: KeyboardEvent) => {
               role="radio"
               :aria-checked="ball.selected"
               :disabled="ball.qty <= 0"
+              :data-fits="ballStore.targetLevel !== null && !ball.tooWeak && !ball.selected"
               class="min-h-16 w-full flex items-center gap-3 border-2 rounded-xl px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-sky-500 focus-visible:outline-offset-2"
               :class="ball.selected
                 ? 'border-sky-600 bg-sky-50 dark:border-sky-400 dark:bg-sky-950'
@@ -113,8 +124,15 @@ useEventListener('keydown', (e: KeyboardEvent) => {
               >
               <span class="min-w-0 flex flex-1 flex-col">
                 <span class="truncate font-semibold">{{ t(ball.name) }}</span>
-                <span class="text-xs text-gray-600 dark:text-gray-300">
-                  {{ ball.qty > 0 ? bonusLabel(ball.catchBonus) : t('components.ball.SelectionModal.out') }}
+                <span class="truncate text-xs text-gray-600 dark:text-gray-300">
+                  {{ ball.qty > 0 ? reachLabel(ball) : t('components.ball.SelectionModal.out') }}
+                </span>
+                <span
+                  v-if="ball.tooWeak"
+                  class="min-w-0 flex items-center gap-1 text-xs text-red-700 font-semibold dark:text-red-300"
+                >
+                  <div i-carbon-warning-alt class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span class="truncate">{{ t('components.ball.SelectionModal.tooWeak', { level: ballStore.targetLevel }) }}</span>
                 </span>
               </span>
               <span class="flex shrink-0 flex-col items-end">

@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { arenas } from '../src/data/arenas'
 import { balls } from '../src/data/items/shlageball'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
-import { captureChanceFromHp, getCaptureChance, tryCapture } from '../src/utils/capture'
+import { zonesData } from '../src/data/zones'
+import { ballMaxLevel, captureChanceFromHp, getCaptureChance, isBallTooWeak, tryCapture } from '../src/utils/capture'
 import { createDexShlagemon } from '../src/utils/dexFactory'
 
 vi.mock('../src/stores/shlagedex', async () => ({
@@ -83,5 +85,39 @@ describe('capture mechanics', () => {
     mon.rarity = 1
     const chance = getCaptureChance(mon, balls[2])
     expect(chance).toBeCloseTo(8.9, 1)
+  })
+
+  it('basic ball reaches every level the first badge allows', () => {
+    const mon = createDexShlagemon(carapouffe, false, 39)
+    mon.hp = 100
+    mon.hpCurrent = 1
+    expect(getCaptureChance(mon, balls[0])).toBeGreaterThan(0)
+    expect(isBallTooWeak(balls[0], 39)).toBe(false)
+    expect(isBallTooWeak(balls[0], 40)).toBe(true)
+  })
+
+  it('super ball reaches level 79 but not 80', () => {
+    const mon = createDexShlagemon(carapouffe, false, 79)
+    mon.hp = 100
+    mon.hpCurrent = 1
+    expect(getCaptureChance(mon, balls[1])).toBeGreaterThan(0)
+    mon.lvl = 80
+    expect(getCaptureChance(mon, balls[1])).toBe(0)
+  })
+
+  it('every badge cap has a ball sold no later than its arena village', () => {
+    const villages = zonesData.filter(z => z.type === 'village')
+    for (const arena of arenas) {
+      // L'arène d'un village se combat au niveau du village + 1 (arena20 : niv. 21).
+      const reachable = villages.filter(v => (v.minLevel ?? 0) < arena.level)
+      const sold = reachable.flatMap(v => v.pois?.shop?.items ?? [])
+      const covers = sold.some((item) => {
+        if (!('catchBonus' in item) || item.currency !== 'shlagidolar')
+          return false
+        const max = ballMaxLevel(item)
+        return max === null || max >= arena.badge.levelCap
+      })
+      expect(covers, `${arena.id} (cap ${arena.badge.levelCap})`).toBe(true)
+    }
   })
 })

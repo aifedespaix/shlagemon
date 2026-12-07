@@ -65,6 +65,10 @@ components:
       bonus: Catch ×{n}
       guaranteed: Guaranteed catch
       none: No Shlageball in stock. Buy some at the shop.
+      infoTarget: 'Foe lvl {level}: equip a strong enough ball.'
+      upTo: Catches up to lvl {level}
+      anyLevel: Catches at any level
+      tooWeak: Too weak for a lvl {level}
   battle:
     Capture:
       cooldown: Wait before capturing again
@@ -80,12 +84,15 @@ components:
         noBall: No ball
         badge: Badge needed
         capturing: Capturing…
+        tooWeak: Ball too weak
       reason:
         shiny: Shiny
         new: To catch
         rarity: Rarity
       escaped: Escaped…
       caught: Caught!
+      tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
+      tooWeakGeneric: Ball too weak for this level, equip a stronger ball
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
     CaptureMenu:
@@ -1555,16 +1562,16 @@ data:
     shlageball:
       shlageball:
         name: Shlagéball
-        description: Used to catch wild Shlagémon.
-        details: Allows you to catch the current opponent. Lower HP means higher catch chance.
+        description: Catches wild Shlagémon up to level 39.
+        details: Allows you to catch the current opponent, up to level 39. Lower HP means higher catch chance.
       superShlageball:
         name: Super Shlagéball
-        description: Improves catch chances.
-        details: Gives a small bonus when catching stubborn Shlagémon.
+        description: Catches up to level 79, with doubled chances up to level 39.
+        details: Takes over from the Shlagéball beyond level 39 and catches up to level 79. Up to level 39, catch chances are doubled.
       hyperShlageball:
         name: Hyper Shlagéball
-        description: Offers very high catch chances.
-        details: Designed for tough Shlagémon, it grants a huge bonus.
+        description: Catches at any level, with a big bonus on lower levels.
+        details: Designed for tough Shlagémon, it has no level limit. Catch chances ×3 up to level 39 and ×2 up to level 79.
       masterShlageball:
         name: Master Shlag
         description: Guarantees capture on any non-legendary Shlagémon, with a chance to snag weakened legendaries.

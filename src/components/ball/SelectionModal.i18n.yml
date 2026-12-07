@@ -1,20 +1,26 @@
 fr:
   title: Choix de la Shlagéball
   info: Touche une balle pour l'équiper.
+  infoTarget: 'Ennemi niv. {level} : équipe une balle assez forte.'
   close: Fermer
   list: Shlagéballs
   equipped: Équipée
   out: Épuisée
-  bonus: 'Capture ×{n}'
+  upTo: "Capture jusqu'au niv. {level}"
+  anyLevel: Capture à tous les niveaux
+  tooWeak: 'Trop faible pour un niv. {level}'
   guaranteed: Capture garantie
   none: Aucune Shlagéball en stock. Va en acheter à la boutique.
 en:
   title: Shlageball selection
   info: Tap a ball to equip it.
+  infoTarget: 'Foe lvl {level}: equip a strong enough ball.'
   close: Close
   list: Shlageballs
   equipped: Equipped
   out: Out of stock
-  bonus: 'Catch ×{n}'
+  upTo: 'Catches up to lvl {level}'
+  anyLevel: Catches at any level
+  tooWeak: 'Too weak for a lvl {level}'
   guaranteed: Guaranteed catch
   none: No Shlageball in stock. Buy some at the shop.

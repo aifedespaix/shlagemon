@@ -12,6 +12,8 @@ export const useBallStore = defineStore('ball', () => {
     (a, b) => b.catchBonus - a.catchBonus,
   )
   const isVisible = ref(false)
+  /** Niveau de l'ennemi à capturer quand le choix est ouvert depuis un combat. */
+  const targetLevel = ref<number | null>(null)
 
   const currentBall = computed(() =>
     current.value
@@ -19,12 +21,19 @@ export const useBallStore = defineStore('ball', () => {
       : null,
   )
 
-  function open() {
+  /**
+   * Ouvre le choix de balle.
+   *
+   * @param level - Niveau de l'ennemi visé : signale les balles trop faibles pour lui.
+   */
+  function open(level?: number) {
+    targetLevel.value = level ?? null
     isVisible.value = true
   }
 
   function close() {
     isVisible.value = false
+    targetLevel.value = null
   }
 
   function equipBall(id: BallId) {
@@ -41,6 +50,7 @@ export const useBallStore = defineStore('ball', () => {
     owned,
     currentBall,
     isVisible,
+    targetLevel,
     open,
     close,
     equip: equipBall,

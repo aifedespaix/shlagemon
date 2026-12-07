@@ -99,22 +99,60 @@ function captureBonusMultiplier(): number {
   return 1 + bonus / 100
 }
 
+/**
+ * Paliers des balles, alignés sur les plafonds des badges d'arène : la
+ * Shlagéball couvre tout ce que permet le badge du village 20 (niv. 39), la
+ * Super tout ce que permettent ceux des villages 40 et 60 (niv. 79), et la
+ * Hyper, vendue au village 80, le reste. Chaque niveau autorisé par un badge
+ * a ainsi une balle achetable dans un village déjà atteint.
+ */
+export const BALL_TIER_1_MAX_LEVEL = 39
+export const BALL_TIER_2_MAX_LEVEL = 79
+
+/**
+ * Niveau maximal qu'une balle peut capturer, ou `null` si elle n'a pas de limite.
+ *
+ * @param ball - Balle (ou son identifiant).
+ */
+export function ballMaxLevel(ball: Pick<Ball, 'id'> | string): number | null {
+  const id = typeof ball === 'string'
+    ? ball
+    : ball.id
+  switch (id) {
+    case 'shlageball':
+      return BALL_TIER_1_MAX_LEVEL
+    case 'super-shlageball':
+      return BALL_TIER_2_MAX_LEVEL
+    default:
+      return null
+  }
+}
+
+/**
+ * Indique si une balle est trop faible pour capturer un Shlagémon de ce niveau.
+ *
+ * @param ball - Balle lancée.
+ * @param level - Niveau de l'ennemi.
+ */
+export function isBallTooWeak(ball: Pick<Ball, 'id'>, level: number): boolean {
+  const max = ballMaxLevel(ball)
+  return max !== null && level > max
+}
+
 function ballLevelMultiplier(ball: Ball, level: number): number {
+  if (isBallTooWeak(ball, level))
+    return 0
   switch (ball.id) {
     case 'shlageball':
-      return level <= 33
-        ? 1
-        : 0
+      return 1
     case 'super-shlageball':
-      if (level > 66)
-        return 0
-      return level < 33
+      return level <= BALL_TIER_1_MAX_LEVEL
         ? 2
         : 1
     case 'hyper-shlageball':
-      if (level < 33)
+      if (level <= BALL_TIER_1_MAX_LEVEL)
         return 3
-      if (level < 66)
+      if (level <= BALL_TIER_2_MAX_LEVEL)
         return 2
       return 1
     default:

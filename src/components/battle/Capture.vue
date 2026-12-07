@@ -55,7 +55,7 @@ const { t } = useI18n()
 
 const enemyRef = toRef(props, 'enemy')
 const enemyHpRef = toRef(props, 'enemyHp')
-const { ball, ballCount, chance, needsBadge, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
+const { ball, ballCount, chance, needsBadge, tooWeak, neededBall, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
 
 const phase = ref<Phase>('idle')
 const shake = ref(0)
@@ -114,10 +114,16 @@ const ballDisabled = computed(() =>
 )
 /** Verrou de badge : le bouton reste cliquable pour expliquer pourquoi. */
 const badgeLocked = computed(() => needsBadge.value && ballCount.value > 0 && !ballDisabled.value)
+/** Balle trop faible pour ce niveau : le bouton reste cliquable et ouvre le choix de balle. */
+const weakLocked = computed(() => tooWeak.value && ballCount.value > 0 && !ballDisabled.value)
+/** Un verrou (badge ou balle) remplace la chance : la balle n'est pas lancée au clic. */
+const locked = computed(() => badgeLocked.value || weakLocked.value)
+/** Barre hachurée : la capture est impossible tant que le verrou n'est pas levé. */
+const blocked = computed(() => needsBadge.value || tooWeak.value)
 
 /** Saturation de l'icône : éteinte quand la capture est impossible ou verrouillée. */
 const ballSaturation = computed(() =>
-  ballDisabled.value || badgeLocked.value
+  ballDisabled.value || locked.value
     ? 0
     : saturation.value,
 )
@@ -133,6 +139,8 @@ const label = computed(() => {
     return t('components.battle.Capture.label.noBall')
   if (needsBadge.value)
     return t('components.battle.Capture.label.badge')
+  if (tooWeak.value)
+    return t('components.battle.Capture.label.tooWeak')
   if (inviting.value)
     return t('components.battle.Capture.label.go')
   if (interest.value)
@@ -143,7 +151,7 @@ const label = computed(() => {
 /** Chance affichée, avec espace insécable : le « % » ne passe jamais à la ligne. */
 const chanceText = computed(() => formatChance(chance.value))
 /** Rien à afficher à droite quand un verrou ou une séquence remplace la chance. */
-const showChance = computed(() => !needsBadge.value && ballCount.value > 0 && phase.value === 'idle')
+const showChance = computed(() => !blocked.value && ballCount.value > 0 && phase.value === 'idle')
 
 /** Importance du bouton : plein seulement quand la balle conseille fortement de lancer. */
 const variant = computed(() => inviting.value && !ballDisabled.value
@@ -154,7 +162,7 @@ const tone = computed(() => {
     return 'ok'
   if (phase.value === 'escape')
     return 'neutral'
-  if (badgeLocked.value)
+  if (locked.value)
     return 'danger'
   return 'brand'
 })
@@ -172,6 +180,14 @@ const tooltip = computed(() => {
     return t('components.battle.Capture.ko')
   if (needsBadge.value)
     return t('components.battle.Capture.needBadge')
+  if (tooWeak.value && props.enemy) {
+    return neededBall.value
+      ? t('components.battle.Capture.tooWeak', {
+          level: props.enemy.lvl,
+          ball: t(neededBall.value.name),
+        })
+      : t('components.battle.Capture.tooWeakGeneric')
+  }
   return t('components.battle.Capture.capture', {
     chance: Math.round(chance.value),
   })
@@ -194,6 +210,11 @@ function open() {
     return
   if (needsBadge.value) {
     captureLimitModal.open(props.enemy.lvl)
+    return
+  }
+  // Balle trop faible : on ne gaspille pas la balle, on propose d'en changer.
+  if (tooWeak.value) {
+    ballStore.open(props.enemy.lvl)
     return
   }
   capturedEnemy.value = props.enemy
@@ -259,12 +280,12 @@ defineExpose({ open })
   <UiButton
     v-tooltip="tooltip"
     class="cap-ext"
-    :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked: badgeLocked, off: ballDisabled, busy }]"
+    :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked, off: ballDisabled, busy }]"
     :variant="variant"
     :tone="tone"
     native-type="button"
     :aria-label="tooltip"
-    :disabled="ballDisabled && !badgeLocked && !busy"
+    :disabled="ballDisabled && !locked && !busy"
     :aria-disabled="ballDisabled"
     @click="open"
   >
@@ -281,21 +302,21 @@ defineExpose({ open })
     <span class="cap-mid">
       <span class="cap-row">
         <b class="cap-label" :class="{ go: inviting }">
-          <span v-if="badgeLocked" class="i-carbon-locked" aria-hidden="true" />{{ label }}
+          <span v-if="locked" class="i-carbon-locked" aria-hidden="true" />{{ label }}
         </b>
         <em v-if="showChance" class="cap-chance">{{ chanceText }}</em>
       </span>
       <span
         class="cap-bar"
-        :class="{ hatch: needsBadge }"
+        :class="{ hatch: blocked }"
         role="progressbar"
         :aria-label="tooltip"
         :aria-valuemin="0"
         :aria-valuemax="100"
-        :aria-valuenow="needsBadge ? 0 : Math.round(chance)"
+        :aria-valuenow="blocked ? 0 : Math.round(chance)"
       >
         <i v-if="busy" class="dots" aria-hidden="true"><i /><i /><i /></i>
-        <template v-else-if="!needsBadge">
+        <template v-else-if="!blocked">
           <i class="fill" :style="{ width: `${Math.min(100, chance)}%` }" />
           <i class="mark" style="left: 15%" />
           <i class="mark" style="left: 40%" />

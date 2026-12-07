@@ -2,7 +2,7 @@ import type { Ref } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { CaptureInterest } from '~/utils/captureInterest'
 import { balls } from '~/data/items/shlageball'
-import { getTotalCaptureChance } from '~/utils/capture'
+import { getTotalCaptureChance, isBallTooWeak } from '~/utils/capture'
 import { getCaptureInterest } from '~/utils/captureInterest'
 
 /** Chance totale (en %) au-dessus de laquelle la balle conseille fortement de lancer (strictement). */
@@ -41,6 +41,24 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
   /** Niveau du Shlagémon au-dessus du plafond permis par les badges. */
   const needsBadge = computed(() => !!enemy.value && enemy.value.lvl > player.captureLevelCap)
 
+  /**
+   * Balle sélectionnée trop faible pour le niveau de l'ennemi (le badge, lui, le permet).
+   * Le verrou de badge passe avant : inutile de parler de balle s'il manque un badge.
+   */
+  const tooWeak = computed(() =>
+    !needsBadge.value
+    && !!enemy.value
+    && !!ball.value
+    && isBallTooWeak(ball.value, enemy.value.lvl),
+  )
+
+  /** Première balle assez forte pour l'ennemi, à conseiller quand la balle actuelle ne suffit pas. */
+  const neededBall = computed(() =>
+    enemy.value
+      ? balls.find(b => b.id !== 'master-shlag' && !isBallTooWeak(b, enemy.value!.lvl)) ?? null
+      : null,
+  )
+
   const interest = computed<CaptureInterest | null>(() =>
     enemy.value
       ? getCaptureInterest(enemy.value, dex.shlagemons)
@@ -62,10 +80,11 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
 
   /**
    * Conseil fort : la capture a de l'intérêt ET (chance > 90 % OU ennemi sous 10 % de PV).
-   * Un ennemi déjà K.O., sans balle ou verrouillé par un badge ne reçoit jamais de conseil fort.
+   * Un ennemi déjà K.O., sans balle, verrouillé par un badge ou hors de portée de la balle ne reçoit jamais de conseil fort.
    */
   const inviting = computed(() =>
     !needsBadge.value
+    && !tooWeak.value
     && ballCount.value > 0
     && enemyHp.value > 0
     && !!interest.value
@@ -77,6 +96,8 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
     ballCount,
     chance,
     needsBadge,
+    tooWeak,
+    neededBall,
     interest,
     saturation,
     hpRatio,
