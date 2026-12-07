@@ -39,8 +39,8 @@ watch(currentZoneId, (id, oldId) => {
 
 <template>
   <div class="relative w-full flex-1 overflow-hidden">
-    <ZonePrevButton class="h-12 w-12" />
-    <ZoneNextButton class="h-12 w-12" />
+    <ZonePrevButton />
+    <ZoneNextButton />
     <div v-if="zone.wildCooldownRemaining > 0" class="absolute bottom-0 left-4 right-4 z-20000">
       <UiProgressBar
         :value="1000 - zone.wildCooldownRemaining"

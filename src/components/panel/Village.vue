@@ -134,8 +134,8 @@ function leaveVillage() {
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"
     >
-      <MapArrowButton direction="prev" :disabled="prevDisabled" class="h-12 w-12" @click="goPrev" />
-      <MapArrowButton direction="next" :disabled="nextDisabled" class="h-12 w-12" @click="goNext" />
+      <MapArrowButton direction="prev" :disabled="prevDisabled" @click="goPrev" />
+      <MapArrowButton direction="next" :disabled="nextDisabled" @click="goNext" />
       <VillageMap
         ref="mapRef"
         :village="zone.current as VillageZone"
