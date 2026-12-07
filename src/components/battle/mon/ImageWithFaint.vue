@@ -81,7 +81,9 @@ function onAnimationEnd() {
 
 <template>
   <div class="relative h-full w-full overflow-hidden" :class="props.flipped ? '-scale-x-100' : ''">
-    <div ref="hitEl" class="h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
+    <!-- Ombre au sol : reste fixe pendant les bonds, s'efface au K.O. -->
+    <div class="ground-shadow" :class="{ out: props.fainted }" aria-hidden="true" />
+    <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
       <ShlagemonImage
         :id="props.id"
         :alt="props.alt"
@@ -96,6 +98,22 @@ function onAnimationEnd() {
 </template>
 
 <style scoped>
+.ground-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 62%;
+  height: 9%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, var(--sc-ground-shadow, rgba(15, 23, 42, 0.22)) 0%, transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.ground-shadow.out {
+  opacity: 0;
+  transition-duration: 0.2s;
+}
 .hit-flash {
   animation: hit-flash 0.12s ease-out;
 }

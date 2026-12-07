@@ -11,6 +11,7 @@
  */
 .scene {
   /* Verre : fond et texte des cartes, pilules, ball de capture */
+  --sc-ground-shadow: rgba(15, 23, 42, 0.18);
   --sc-glass: rgba(255, 255, 255, 0.86);
   --sc-glass-strong: rgba(255, 255, 255, 0.92);
   --sc-fg: #0f172a;
@@ -69,6 +70,7 @@
 }
 
 html.dark .scene {
+  --sc-ground-shadow: rgba(0, 0, 0, 0.38);
   --sc-glass: rgba(15, 23, 42, 0.8);
   --sc-glass-strong: rgba(15, 23, 42, 0.9);
   --sc-fg: #f1f5f9;
