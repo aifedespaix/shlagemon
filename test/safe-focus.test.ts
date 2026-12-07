@@ -32,9 +32,14 @@ describe('scoped :global() selectors', () => {
     // Dans un <style scoped>, `:global(html.x) .y` est compilé en `html.x` seul :
     // les déclarations (display:none…) s'appliquaient à <html> → écran blanc.
     const { readdirSync, readFileSync } = await import('node:fs')
-    const dir = `${process.cwd()}/src/components/battle/`
-    for (const f of readdirSync(dir).filter(n => n.endsWith('.vue'))) {
-      const src = readFileSync(dir + f, 'utf8')
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+      e.isDirectory()
+        ? walk(`${dir}/${e.name}`)
+        : e.name.endsWith('.vue')
+          ? [`${dir}/${e.name}`]
+          : [])
+    for (const f of walk(`${process.cwd()}/src`)) {
+      const src = readFileSync(f, 'utf8')
       expect(src, f).not.toMatch(/:global\((?:[^()]|\([^()]*\))*\)\s+[.#\w]/)
     }
   })

@@ -208,7 +208,7 @@ function clickPrevented(e: MouseEvent) {
   background-color: rgb(255 255 255 / 0.85);
 }
 
-:global(.dark) .swipe-hint {
+:global(.dark .swipe-hint) {
   background-color: rgb(17 24 39 / 0.85);
 }
 
@@ -227,7 +227,7 @@ function clickPrevented(e: MouseEvent) {
   opacity: 0;
 }
 
-:global(.reduce-motion) .swipe-hint-armed {
+:global(.reduce-motion .swipe-hint-armed) {
   transform: none;
   transition: none;
 }
