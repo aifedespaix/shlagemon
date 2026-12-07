@@ -1,5 +1,6 @@
 fr:
   search: Rechercher
+  sortBy: Trier par
   missingHint: Clic droit ici pour voir les Shlagémons manquants
   sort:
     level: Niveau
@@ -16,6 +17,7 @@ fr:
     legendary: Légendaire
 en:
   search: Search
+  sortBy: Sort by
   missingHint: Right-click here to see missing Shlagemons
   sort:
     level: Level

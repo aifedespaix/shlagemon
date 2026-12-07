@@ -11,6 +11,7 @@ import PanelMap from '~/components/panel/Map.vue'
 import PanelShlagedex from '~/components/panel/Shlagedex.vue'
 import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
 import { useSwipeHandle } from '~/composables/useSwipeHandle'
+import { allShlagemons } from '~/data/shlagemons'
 import { TOOL_PANELS } from '~/type/layout'
 import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
@@ -26,6 +27,7 @@ const { t } = useI18n()
 const layout = useLayoutStore()
 const lockStore = useFeatureLockStore()
 const shlagedex = useShlagedexStore()
+const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
 
@@ -447,6 +449,17 @@ useEventListener('keydown', (event) => {
           <div v-else :class="toolMeta[tool].icon" />
         </template>
         <template #actions>
+          <template v-if="tool === 'dex' && shlagedex.shlagemons.length">
+            <button
+              type="button"
+              class="h-11 min-w-11 flex items-center justify-center rounded px-1 text-xs text-gray-600 font-mono tabular-nums transition-colors -my-2 hover:bg-gray-100 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800"
+              :title="t('components.layout.GameGrid.dexCountHint')"
+              :aria-label="t('components.layout.GameGrid.dexCount', { owned: shlagedex.shlagemons.length, total: allShlagemons.length })"
+              @click.stop="dexMissing.open()"
+            >
+              {{ shlagedex.shlagemons.length }} / {{ allShlagemons.length }}
+            </button>
+          </template>
           <template v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2">
             <button
               type="button"

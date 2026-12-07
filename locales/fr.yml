@@ -788,6 +788,10 @@ components:
       resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
       swipeExpand: Agrandir
       swipeCollapse: Réduire
+      dexCount: '{owned} Shlagémons possédés sur {total}'
+      dexCountHint: Voir les Shlagémons manquants
+      sortAscending: 'Tri ascendant : cliquer pour inverser'
+      sortDescending: 'Tri descendant : cliquer pour inverser'
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue
@@ -1316,6 +1320,7 @@ components:
         evolution: Proche d'évoluer
         legendary: Légendaire
       missingHint: Clic droit ici pour voir les Shlagémons manquants
+      sortBy: Trier par
     MissingModal:
       title: Shlagémons manquants
       none: Tu as déjà capturé tous les Shlagémons accessibles.

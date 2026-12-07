@@ -31,6 +31,7 @@ declare module 'vue' {
     BattleHeader: typeof import('./components/battle/Header.vue')['default']
     BattleInfoCard: typeof import('./components/battle/InfoCard.vue')['default']
     BattleKingPotionButton: typeof import('./components/battle/KingPotionButton.vue')['default']
+    BattleLevelSeal: typeof import('./components/battle/LevelSeal.vue')['default']
     BattleMain: typeof import('./components/battle/Main.vue')['default']
     BattleMonContainer: typeof import('./components/battle/mon/Container.vue')['default']
     BattleMonFloatingNumbers: typeof import('./components/battle/mon/FloatingNumbers.vue')['default']

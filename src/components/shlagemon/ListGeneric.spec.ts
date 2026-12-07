@@ -37,7 +37,8 @@ vi.mock('~/stores/shlagedex', () => ({
 
 const stubs = {
   LayoutScrollablePanel: { template: '<div><slot name="header"/><slot name="content"/></div>' },
-  UiSortControls: { template: '<div></div>' },
+  UiSortControls: { template: '<div data-test="sort-controls"></div>' },
+  UiSelectOption: { template: '<div data-test="sort-select"></div>' },
   UiSearchInput: { template: '<input />' },
   UiInfo: { template: '<div><slot /></div>' },
   TransitionGroup: { template: '<div><slot /></div>' },
@@ -102,5 +103,26 @@ describe('listGeneric', () => {
 
     await item.trigger('contextmenu')
     expect(wrapper.emitted('activate')?.[0]).toEqual([mon])
+  })
+
+  it('puts search and sort on one row when controls are external', () => {
+    shlagemons.value = []
+    const wrapper = mount(ListGeneric, {
+      props: { externalControls: true },
+      global: { stubs },
+    })
+    const row = wrapper.find('input[name="search"]').element.closest('div.flex.items-center')!
+    expect(row.querySelector('[aria-label="components.shlagemon.ListGeneric.sortBy"]')).not.toBeNull()
+    expect(row.querySelector('[aria-label="components.ui.SortControls.descending"], [aria-label="components.ui.SortControls.ascending"]')).not.toBeNull()
+    expect(wrapper.text()).not.toContain('/')
+  })
+
+  it('keeps the sort controls and count by default', () => {
+    shlagemons.value = []
+    const wrapper = mount(ListGeneric, {
+      global: { stubs },
+    })
+    expect(wrapper.find('[aria-label="components.shlagemon.ListGeneric.sortBy"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('0 / ')
   })
 })

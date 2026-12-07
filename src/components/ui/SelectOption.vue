@@ -14,6 +14,7 @@ const props = withDefaults(defineProps<{
   placeholder?: string
   disabled?: boolean
   isCompact?: boolean
+  ariaLabel?: string
 }>(), {
   isCompact: true,
 })
@@ -39,6 +40,7 @@ const { t } = useI18n()
   >
     <div class="relative w-full">
       <ListboxButton
+        :aria-label="props.ariaLabel"
         class="relative w-full flex items-center justify-between gap-2 border-2 rounded-lg text-slate-800 shadow-sm transition-all dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-sky-500"
         :class="[
           props.isCompact

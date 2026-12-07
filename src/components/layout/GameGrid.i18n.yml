@@ -6,6 +6,8 @@ fr:
   expand: 'Agrandir : {panel}'
   collapse: 'Réduire : {panel}'
   close: Fermer
+  dexCount: '{owned} Shlagémons possédés sur {total}'
+  dexCountHint: Voir les Shlagémons manquants
 en:
   inventory: Inventory
   achievements: Achievements
@@ -14,3 +16,5 @@ en:
   expand: 'Expand: {panel}'
   collapse: 'Collapse: {panel}'
   close: Close
+  dexCount: '{owned} of {total} Shlagemons owned'
+  dexCountHint: See missing Shlagemons

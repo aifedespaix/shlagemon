@@ -14,6 +14,11 @@ interface Props {
   activeId?: string | null
   /** Force the list into a locked state. */
   locked?: boolean
+  /**
+   * The parent shows the owned count (in a panel title bar): the header is
+   * then a single row, search + sort type + direction icon button.
+   */
+  externalControls?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -22,6 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
   highlightIds: () => [],
   activeId: null,
   locked: undefined,
+  externalControls: false,
 })
 
 const emit = defineEmits<{
@@ -220,7 +226,7 @@ watch(
   <LayoutScrollablePanel ref="panelRef">
     <template #header>
       <div class="sticky top-0 z-40 w-full flex flex-col gap-1 bg-white/70 pt-1 backdrop-blur-lg dark:bg-gray-900/70">
-        <div class="flex items-center gap-1">
+        <div v-if="!props.externalControls" class="flex items-center gap-1">
           <UiSortControls
             v-model:sort-by="filter.sortBy"
             v-model:sort-asc="filter.sortAsc"
@@ -234,11 +240,30 @@ watch(
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
           </span>
         </div>
-        <div class="flex gap-1">
+        <div class="flex items-center gap-1">
           <UiSearchInput
             v-model="filter.search"
+            :is-compact="!props.externalControls"
             :placeholder="t('components.shlagemon.ListGeneric.search')"
           />
+          <template v-if="props.externalControls">
+            <UiSelectOption
+              v-model="filter.sortBy"
+              class="min-w-0 w-1/3 shrink-0"
+              :is-compact="false"
+              :options="sortOptions"
+              :aria-label="t('components.shlagemon.ListGeneric.sortBy')"
+            />
+            <button
+              type="button"
+              class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
+              :title="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
+              :aria-label="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
+              @click="filter.sortAsc = !filter.sortAsc"
+            >
+              <div :class="filter.sortAsc ? 'i-carbon-sort-ascending' : 'i-carbon-sort-descending'" aria-hidden="true" />
+            </button>
+          </template>
           <slot name="header-extra" />
         </div>
       </div>

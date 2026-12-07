@@ -785,6 +785,10 @@ components:
       resizeHandle: Resize the panels (double-click to reset)
       swipeExpand: Expand
       swipeCollapse: Collapse
+      dexCount: '{owned} of {total} Shlagemons owned'
+      dexCountHint: See missing Shlagemons
+      sortAscending: 'Ascending sort: click to reverse'
+      sortDescending: 'Descending sort: click to reverse'
     Header:
       title: Shlagemon - It smells very strong
       language: Language
@@ -1313,6 +1317,7 @@ components:
         evolution: Ready to evolve
         legendary: Legendary
       missingHint: Right-click here to see missing Shlagemons
+      sortBy: Sort by
     MissingModal:
       title: Missing Shlagemons
       none: You have already captured all accessible Shlagemons.

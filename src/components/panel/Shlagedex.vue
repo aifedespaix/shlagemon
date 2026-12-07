@@ -48,6 +48,7 @@ function open(mon: DexShlagemon | null) {
 <template>
   <ShlagemonListGeneric
     show-checkbox
+    external-controls
     :active-id="dex.activeShlagemon?.id"
     @select="open"
     @activate="dex.setActiveShlagemon"
@@ -58,7 +59,7 @@ function open(mon: DexShlagemon | null) {
         v-tooltip="t(multiExp.name)"
         :class="{ 'saturate-0': !multiExpHolder }"
         icon
-        size="xs"
+        size="md"
         variant="outline"
         type="primary"
         @click="handleMultiExpClick"
