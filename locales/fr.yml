@@ -71,7 +71,7 @@ components:
         badge: Badge requis
       reason:
         shiny: Shiny
-        new: Nouveau
+        new: À capturer
         rarity: Rareté
       escaped: Échappé…
       caught: Capturé !

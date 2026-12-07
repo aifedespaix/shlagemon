@@ -13,7 +13,7 @@ fr:
     badge: Badge requis
   reason:
     shiny: Shiny
-    new: Nouveau
+    new: À capturer
     rarity: Rareté
   escaped: Échappé…
   caught: Capturé !
@@ -32,7 +32,7 @@ en:
     badge: Badge needed
   reason:
     shiny: Shiny
-    new: New
+    new: To catch
     rarity: Rarity
   escaped: Escaped…
   caught: Caught!
