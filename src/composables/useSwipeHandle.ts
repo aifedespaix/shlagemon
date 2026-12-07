@@ -11,6 +11,8 @@ export interface SwipeHandleOptions {
   allowed: () => readonly SwipeDirection[]
   /** Called on release past the threshold. */
   onSwipe: (direction: SwipeDirection) => void
+  /** Vibration played on validation; defaults to the usual double tick. */
+  commitHaptic?: (direction: SwipeDirection) => number | readonly number[]
 }
 
 /**
@@ -77,7 +79,7 @@ export function useSwipeHandle(options: SwipeHandleOptions) {
     const direction = armedDirection.value
     reset()
     if (direction) {
-      vibrate(HAPTIC.commit)
+      vibrate(options.commitHaptic?.(direction) ?? HAPTIC.commit)
       options.onSwipe(direction)
     }
   }

@@ -14,7 +14,14 @@ const props = withDefaults(defineProps<{
   /** Whether clicking the title folds the content. Defaults to `true`. */
   collapsible?: boolean
   /** Shows a grab handle on the title bar and spreads these listeners on it. */
-  handle?: { listeners: Record<string, unknown>, armed: boolean, dragging: boolean }
+  handle?: {
+    listeners: Record<string, unknown>
+    armed: boolean
+    dragging: boolean
+    /** Action the drag direction would trigger, shown as a hint in the title bar. */
+    action?: 'expand' | 'collapse' | 'close'
+    label?: string
+  }
 }>(), {
   collapsible: true,
 })
@@ -133,9 +140,25 @@ function clickPrevented(e: MouseEvent) {
       <div
         v-if="props.handle"
         class="panel-grip pointer-events-none absolute left-1/2 top-0.5 h-1 w-10 rounded-full transition-all duration-150 -translate-x-1/2"
-        :class="props.handle.armed ? 'bg-teal-400 w-14' : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
+        :class="props.handle.armed ? (props.handle.action === 'close' ? 'bg-rose-400 w-14' : 'bg-teal-400 w-14') : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
         aria-hidden="true"
       />
+      <Transition name="swipe-hint">
+        <div
+          v-if="props.handle?.action"
+          class="swipe-hint pointer-events-none absolute inset-0 z-1 flex items-center justify-center gap-1 text-sm font-bold"
+          :class="[
+            props.handle.action === 'close' ? 'text-rose-500 dark:text-rose-300' : 'text-teal-600 dark:text-teal-300',
+            props.handle.armed ? 'swipe-hint-armed' : 'opacity-60',
+          ]"
+          aria-hidden="true"
+        >
+          <div
+            :class="props.handle.action === 'close' ? 'i-carbon-close' : props.handle.action === 'expand' ? 'i-carbon-chevron-up' : 'i-carbon-chevron-down'"
+          />
+          {{ props.handle.label }}
+        </div>
+      </Transition>
       <div class="flex items-center gap-1">
         <slot name="icon" />
         <span class="relative pr-4 font-bold">{{ props.title }}
@@ -174,5 +197,34 @@ function clickPrevented(e: MouseEvent) {
 <style scoped>
 .panel-wrapper {
   @apply relative flex flex-col rounded bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800;
+}
+
+.swipe-hint {
+  backdrop-filter: blur(2px);
+  background-color: rgb(255 255 255 / 0.85);
+}
+
+:global(.dark) .swipe-hint {
+  background-color: rgb(17 24 39 / 0.85);
+}
+
+.swipe-hint-armed {
+  transform: scale(1.06);
+  transition: transform 120ms ease;
+}
+
+.swipe-hint-enter-active,
+.swipe-hint-leave-active {
+  transition: opacity 120ms ease;
+}
+
+.swipe-hint-enter-from,
+.swipe-hint-leave-to {
+  opacity: 0;
+}
+
+:global(.reduce-motion) .swipe-hint-armed {
+  transform: none;
+  transition: none;
 }
 </style>

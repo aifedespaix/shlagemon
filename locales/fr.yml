@@ -777,6 +777,8 @@ components:
       expand: 'Agrandir : {panel}'
       collapse: 'Réduire : {panel}'
       close: Fermer
+      swipeExpand: Agrandir
+      swipeCollapse: Réduire
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue

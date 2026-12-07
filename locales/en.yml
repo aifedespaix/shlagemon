@@ -774,6 +774,8 @@ components:
       expand: 'Expand: {panel}'
       collapse: 'Collapse: {panel}'
       close: Close
+      swipeExpand: Expand
+      swipeCollapse: Collapse
     Header:
       title: Shlagemon - It smells very strong
       language: Language

@@ -2,6 +2,8 @@
 export const HAPTIC = {
   tick: 8,
   commit: [14, 30, 14],
+  /** Closing a panel: one long, heavy pulse, distinct from the double tick. */
+  close: [30, 40, 10],
 } as const satisfies Record<string, number | number[]>
 
 /** Vibrates when the device supports it; does nothing otherwise. */
