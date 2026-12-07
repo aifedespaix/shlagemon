@@ -1,227 +1,252 @@
 <script setup lang="ts">
+import type { Component, CSSProperties } from 'vue'
 import type { BadgeColor } from '~/type/badge'
-import { storeToRefs } from 'pinia'
+import type { LayoutPanelId, LayoutScene, PanelPlacement, ToolPanelId } from '~/type/layout'
 import PanelAchievements from '~/components/panel/Achievements.vue'
 import PanelInventory from '~/components/panel/Inventory.vue'
 import PanelMap from '~/components/panel/Map.vue'
 import PanelShlagedex from '~/components/panel/Shlagedex.vue'
 import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
+import { TOOL_PANELS } from '~/type/layout'
+import { computeLayoutGrid } from '~/utils/layoutGrid'
 
+/**
+ * Game screen in three layers: the scene and the tool panels at the base, the
+ * activities over the scene, the expanded tool on top. Every change of
+ * placement is animated with a view transition.
+ */
+
+const { t } = useI18n()
+const layout = useLayoutStore()
 const lockStore = useFeatureLockStore()
 const shlagedex = useShlagedexStore()
-const uiStore = useUIStore()
-const mobileTab = useMobileTabStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
 
-const {
-  isMobile,
-  displayDex,
-  displayZonePanel,
-  displayGamePanel,
-  displayInventory,
-  displayAchievements,
-  group2Classes,
-} = storeToRefs(uiStore)
+const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene))
+const grid = computed(() => computeLayoutGrid(committed.value))
+const isMobile = computed(() => committed.value.breakpoint === 'mobile')
 
-const { current: activeTab } = storeToRefs(mobileTab)
+const gridStyle = computed<CSSProperties>(() => ({
+  gridTemplateColumns: grid.value.columns,
+  gridTemplateRows: grid.value.rows,
+}))
 
-const { t } = useI18n()
+const LAYER_Z_INDEX = { base: 0, activity: 10, expanded: 20 } as const satisfies Record<PanelPlacement['layer'], number>
 
-const bottomComponent = computed(() => {
-  switch (activeTab.value) {
-    case 'achievements':
-      return PanelAchievements
-    case 'zones':
-      return PanelMap
-    case 'dex':
-      return shlagedex.shlagemons.length ? PanelShlagedex : null
-    case 'inventory':
-      return PanelInventory
-    default:
-      return null
+function placementOf(id: LayoutPanelId): PanelPlacement | undefined {
+  return grid.value.placements[id]
+}
+
+/** Position, stacking and view transition name of a panel. */
+function panelStyle(id: LayoutPanelId): CSSProperties {
+  const placement = placementOf(id)
+  if (!placement)
+    return {}
+  return {
+    gridArea: placement.area,
+    zIndex: LAYER_Z_INDEX[placement.layer],
+    viewTransitionName: `layout-${id}`,
   }
-})
+}
 
-const bottomTitle = computed(() => {
-  switch (activeTab.value) {
-    case 'achievements':
-      return t('components.layout.GameGrid.achievements')
-    case 'zones':
-      return t('components.layout.GameGrid.zones')
-    case 'dex':
-      return t('components.layout.GameGrid.dex')
-    case 'inventory':
-      return t('components.layout.GameGrid.inventory')
-    default:
-      return ''
+function isCovered(id: LayoutPanelId): boolean {
+  return placementOf(id)?.covered ?? false
+}
+
+interface ToolMeta {
+  title: string
+  component: Component
+  locked: boolean
+  badge: number
+  badgeColor: BadgeColor
+  badgeClick?: () => void
+  icon?: string
+}
+
+const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
+  inventory: {
+    title: t('components.layout.GameGrid.inventory'),
+    component: PanelInventory,
+    locked: lockStore.isInventoryLocked,
+    badge: usage.unusedItemCount,
+    badgeColor: 'primary',
+    badgeClick: usage.markAllUsed,
+    icon: 'i-carbon-inventory-management',
+  },
+  achievements: {
+    title: t('components.layout.GameGrid.achievements'),
+    component: PanelAchievements,
+    locked: lockStore.areAchievementsLocked,
+    badge: 0,
+    badgeColor: 'info',
+    icon: 'i-carbon-trophy',
+  },
+  map: {
+    title: t('components.layout.GameGrid.zones'),
+    component: PanelMap,
+    locked: lockStore.areZonesLocked,
+    badge: visit.newZoneCount,
+    badgeColor: 'danger',
+    badgeClick: visit.markAllAccessibleVisited,
+    icon: 'i-carbon-map',
+  },
+  dex: {
+    title: t('components.layout.GameGrid.dex'),
+    component: PanelShlagedex,
+    locked: lockStore.isShlagedexLocked,
+    badge: shlagedex.newCount,
+    badgeColor: 'info',
+    badgeClick: shlagedex.markAllSeen,
+  },
+}))
+
+/**
+ * Tool panels mounted so far. A tool stays mounted once shown, so its state
+ * (scroll, filters, map position) survives while it is hidden.
+ */
+const mountedTools = ref<ToolPanelId[]>([])
+watch(() => committed.value.tools, (tools) => {
+  for (const tool of tools) {
+    if (!mountedTools.value.includes(tool))
+      mountedTools.value.push(tool)
   }
-})
+}, { immediate: true })
 
-const bottomLocked = computed(() => {
-  switch (activeTab.value) {
-    case 'achievements':
-      return lockStore.areAchievementsLocked
-    case 'zones':
-      return lockStore.areZonesLocked
-    case 'dex':
-      return lockStore.isShlagedexLocked
-    case 'inventory':
-      return lockStore.isInventoryLocked
-    default:
-      return false
+/** Button shown in the title bar of a tool panel. */
+function toolAction(tool: ToolPanelId) {
+  if (isMobile.value && tool === 'achievements') {
+    return {
+      icon: 'i-carbon-close',
+      label: t('components.layout.GameGrid.close'),
+    }
   }
-})
-
-const newItemCount = computed(() => usage.unusedItemCount)
-const newZoneCount = computed(() => visit.newZoneCount)
-const newDexCount = computed(() => shlagedex.newCount)
-
-const bottomBadge = computed(() => {
-  switch (activeTab.value) {
-    case 'inventory':
-      return newItemCount.value
-    case 'zones':
-      return newZoneCount.value
-    case 'dex':
-      return newDexCount.value
-    default:
-      return 0
+  if (committed.value.expanded === tool) {
+    return {
+      icon: 'i-carbon-minimize',
+      label: t('components.layout.GameGrid.collapse', { panel: toolMeta.value[tool].title }),
+    }
   }
-})
-
-const bottomBadgeColor = computed<BadgeColor>(() => {
-  switch (activeTab.value) {
-    case 'zones':
-      return 'danger'
-    case 'inventory':
-      return 'primary'
-    case 'dex':
-    default:
-      return 'info'
+  return {
+    icon: 'i-carbon-maximize',
+    label: t('components.layout.GameGrid.expand', { panel: toolMeta.value[tool].title }),
   }
-})
+}
 
-const bottomBadgeHandler = computed(() => {
-  switch (activeTab.value) {
-    case 'inventory':
-      return usage.markAllUsed
-    case 'zones':
-      return visit.markAllAccessibleVisited
-    case 'dex':
-      return shlagedex.markAllSeen
-    default:
-      return undefined
+/** Escape brings an expanded tool back to its place. */
+function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
+  if (event.key === 'Escape' && committed.value.expanded === tool) {
+    event.stopPropagation()
+    layout.toggleExpanded(tool)
   }
-})
+}
 </script>
 
 <template>
-  <div class="w-full select-none overflow-hidden">
-    <div
-      class="game h-full flex flex-col gap-1 p-1"
-      md="flex-row justify-between"
+  <div class="layout-stage h-full w-full select-none overflow-hidden p-1" :style="gridStyle">
+    <UiPanelWrapper
+      v-if="placementOf('infos')"
+      is-inline
+      class="layout-panel"
+      :style="panelStyle('infos')"
     >
-      <div v-if="!isMobile && (displayInventory || displayAchievements || displayDex)" class="panel-group flex-1 overflow-hidden" md="max-w-80 basis-1/4">
-        <UiPanelWrapper
-          v-if="displayInventory"
-          :title="t('components.layout.GameGrid.inventory')"
-          class="overflow-hidden"
-          :is-locked="lockStore.isInventoryLocked"
-          :badge="newItemCount"
-          badge-color="primary"
-          :badge-click="usage.markAllUsed"
-        >
-          <template #icon>
-            <div class="i-carbon-inventory-management" />
-          </template>
-          <PanelInventory />
-        </UiPanelWrapper>
+      <PanelPlayerInfos />
+    </UiPanelWrapper>
 
-        <UiPanelWrapper v-if="displayAchievements" :title="t('components.layout.GameGrid.achievements')" class="overflow-hidden" :is-locked="lockStore.areAchievementsLocked">
-          <template #icon>
-            <div class="i-carbon-trophy" />
-          </template>
-          <PanelAchievements />
-        </UiPanelWrapper>
-      </div>
+    <UiPanelWrapper
+      v-if="committed.scene && placementOf('scene')"
+      :collapsible="false"
+      class="layout-panel"
+      :class="{ 'layout-covered': isCovered('scene') }"
+      :style="panelStyle('scene')"
+      :inert="isCovered('scene') || undefined"
+    >
+      <PanelScene :kind="committed.scene" class="flex-1" />
+    </UiPanelWrapper>
 
-      <div v-if="displayGamePanel || displayZonePanel" :class="group2Classes" class="overflow-hidden" md="basis-1/2">
-        <UiPanelWrapper is-inline>
-          <PanelPlayerInfos />
-        </UiPanelWrapper>
+    <template v-for="tool in TOOL_PANELS" :key="tool">
+      <UiPanelWrapper
+        v-if="mountedTools.includes(tool)"
+        v-show="placementOf(tool)"
+        :title="toolMeta[tool].title"
+        :collapsible="false"
+        :is-locked="toolMeta[tool].locked"
+        :badge="toolMeta[tool].badge"
+        :badge-color="toolMeta[tool].badgeColor"
+        :badge-click="toolMeta[tool].badgeClick"
+        class="layout-panel"
+        :class="{
+          'layout-covered': isCovered(tool),
+          'layout-raised': placementOf(tool)?.layer === 'expanded',
+        }"
+        :style="panelStyle(tool)"
+        :inert="isCovered(tool) || undefined"
+        role="region"
+        :aria-label="toolMeta[tool].title"
+        @keydown="onToolKeydown(tool, $event)"
+      >
+        <template #icon>
+          <IconShlagedex v-if="tool === 'dex'" class="h-4 w-4" />
+          <div v-else :class="toolMeta[tool].icon" />
+        </template>
+        <template #actions>
+          <button
+            type="button"
+            class="h-7 w-7 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            :aria-label="toolAction(tool).label"
+            :aria-expanded="committed.expanded === tool"
+            @click.stop="layout.toggleExpanded(tool)"
+          >
+            <div :class="toolAction(tool).icon" aria-hidden="true" />
+          </button>
+        </template>
+        <component :is="toolMeta[tool].component" v-if="tool !== 'dex' || shlagedex.shlagemons.length" />
+      </UiPanelWrapper>
+    </template>
 
-        <UiPanelWrapper v-if="displayGamePanel" class="max-w-6xl w-full self-center overflow-hidden">
-          <PanelMain class="flex-1" />
-        </UiPanelWrapper>
+    <UiPanelWrapper
+      v-if="committed.activity && placementOf('activity')"
+      :collapsible="false"
+      class="layout-panel layout-raised"
+      :class="{ 'layout-covered': isCovered('activity') }"
+      :style="panelStyle('activity')"
+      :inert="isCovered('activity') || undefined"
+    >
+      <PanelActivity :kind="committed.activity" class="flex-1" />
+    </UiPanelWrapper>
 
-        <UiPanelWrapper
-          v-if="displayZonePanel"
-          :title="t('components.layout.GameGrid.zones')"
-          class="overflow-hidden"
-          is-mobile-hidable
-          :is-locked="lockStore.areZonesLocked"
-          :badge="newZoneCount"
-          badge-color="danger"
-          :badge-click="visit.markAllAccessibleVisited"
-        >
-          <template #icon>
-            <div class="i-carbon-map" />
-          </template>
-          <PanelMap />
-        </UiPanelWrapper>
-      </div>
-
-      <div v-if="!isMobile && displayDex" class="panel-group flex-1 overflow-hidden" md="max-w-80 basis-1/4 flex-1 max-h-none">
-        <UiPanelWrapper
-          :title="t('components.layout.GameGrid.dex')"
-          class="overflow-hidden"
-          is-mobile-hidable
-          :is-locked="lockStore.isShlagedexLocked"
-          :badge="newDexCount"
-          badge-color="info"
-          :badge-click="shlagedex.markAllSeen"
-        >
-          <template #icon>
-            <IconShlagedex class="h-4 w-4" />
-          </template>
-          <PanelShlagedex v-if="shlagedex.shlagemons.length" />
-        </UiPanelWrapper>
-      </div>
-
-      <div v-if="isMobile && bottomComponent" class="panel-group max-h-40vh flex-1 overflow-hidden">
-        <UiPanelWrapper
-          :title="bottomTitle"
-          class="overflow-hidden"
-          :is-locked="bottomLocked"
-          :badge="bottomBadge"
-          :badge-color="bottomBadgeColor"
-          :badge-click="bottomBadgeHandler"
-        >
-          <template #icon>
-            <div v-if="activeTab === 'achievements'" class="i-carbon-trophy" />
-            <div v-else-if="activeTab === 'zones'" class="i-carbon-map" />
-            <IconShlagedex v-else-if="activeTab === 'dex'" class="h-4 w-4" />
-            <div v-else-if="activeTab === 'inventory'" class="i-carbon-inventory-management" />
-          </template>
-          <KeepAlive>
-            <component :is="bottomComponent" :key="activeTab" />
-          </KeepAlive>
-        </UiPanelWrapper>
-      </div>
-
-      <InventoryWearableItemModal />
-      <ShlagemonEvolutionModal />
-      <ShlagemonTypeChartModal />
-      <ShlagemonWearableEquipModal />
-      <ShlagemonDetailModal />
-      <ShlagemonDexInfoModal />
-    </div>
+    <InventoryWearableItemModal />
+    <ShlagemonEvolutionModal />
+    <ShlagemonTypeChartModal />
+    <ShlagemonWearableEquipModal />
+    <ShlagemonDetailModal />
+    <ShlagemonDexInfoModal />
   </div>
 </template>
 
 <style scoped>
-.panel-group {
-  @apply gap-1 flex flex-col;
+.layout-stage {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.layout-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    filter 300ms ease,
+    opacity 300ms ease;
+}
+
+.layout-raised {
+  box-shadow:
+    0 10px 30px -10px rgb(15 23 42 / 0.45),
+    0 2px 6px rgb(15 23 42 / 0.15);
+}
+
+.layout-covered {
+  filter: brightness(0.55) saturate(0.8);
+  pointer-events: none;
 }
 </style>

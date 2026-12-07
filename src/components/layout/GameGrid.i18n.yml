@@ -3,8 +3,14 @@ fr:
   achievements: Succès
   zones: Zones
   dex: Shlagédex
+  expand: 'Agrandir : {panel}'
+  collapse: 'Réduire : {panel}'
+  close: Fermer
 en:
   inventory: Inventory
   achievements: Achievements
   zones: Zones
   dex: Shlagedex
+  expand: 'Expand: {panel}'
+  collapse: 'Collapse: {panel}'
+  close: Close

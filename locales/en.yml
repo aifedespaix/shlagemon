@@ -739,6 +739,9 @@ components:
       achievements: Achievements
       zones: Zones
       dex: Shlagedex
+      expand: 'Expand: {panel}'
+      collapse: 'Collapse: {panel}'
+      close: Close
     Header:
       title: Shlagemon - It smells very strong
       language: Language

@@ -1,0 +1,57 @@
+import type { ShallowRef, WatchSource } from 'vue'
+import { isMotionReduced } from '~/utils/motion'
+
+/** View Transitions API, typed locally to stay compatible with older DOM typings. */
+interface ViewTransitionDocument {
+  startViewTransition: (update: () => Promise<void> | void) => unknown
+}
+
+function supportsViewTransitions(doc: Document): doc is Document & ViewTransitionDocument {
+  return typeof (doc as Partial<ViewTransitionDocument>).startViewTransition === 'function'
+}
+
+/**
+ * Mirrors a reactive value, but applies each change inside a View Transition
+ * so that the DOM rendered from it animates between its old and new state.
+ *
+ * Elements carrying a `view-transition-name` morph from their old box to the
+ * new one; the others cross-fade. Without View Transitions support, or when
+ * motion is reduced, changes are applied immediately.
+ *
+ * Changes are detected through `key`, so a new object with the same content
+ * does not start a transition.
+ *
+ * @param source - Value to follow.
+ * @param key - Serializes the value; a transition runs only when it changes.
+ * @returns The committed value, to render from.
+ */
+export function useViewTransitionState<T>(
+  source: WatchSource<T>,
+  key: (value: T) => string,
+): Readonly<ShallowRef<T>> {
+  const read = () => toValue(source)
+  const committed = shallowRef(read())
+  let committedKey = key(committed.value)
+
+  function commit(): void {
+    committed.value = read()
+    committedKey = key(committed.value)
+  }
+
+  watch(() => key(read()), (next) => {
+    if (next === committedKey)
+      return
+    if (typeof document === 'undefined' || !supportsViewTransitions(document) || isMotionReduced()) {
+      commit()
+      return
+    }
+    // The callback reads the latest value: when changes chain quickly, an
+    // interrupted transition still lands on the right state.
+    document.startViewTransition(async () => {
+      commit()
+      await nextTick()
+    })
+  })
+
+  return committed
+}

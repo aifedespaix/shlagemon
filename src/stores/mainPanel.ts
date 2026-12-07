@@ -1,7 +1,18 @@
 import type { SfxId } from '~/data/sfx'
+import type { ActivityPanel, ScenePanel } from '~/type/layout'
 import { defineStore } from 'pinia'
+import { ACTIVITY_PANELS } from '~/type/layout'
 
-export type MainPanel = 'village' | 'battle' | 'trainerBattle' | 'shop' | 'miniGame' | 'arena' | 'poulailler' | 'dojo' | 'breeding' | 'laboratory'
+export type MainPanel = ScenePanel | ActivityPanel
+
+/**
+ * Whether a main panel is an activity, laid over the scene in full screen.
+ *
+ * @param panel - Panel to test.
+ */
+export function isActivityPanel(panel: MainPanel): panel is ActivityPanel {
+  return (ACTIVITY_PANELS as readonly MainPanel[]).includes(panel)
+}
 
 export const useMainPanelStore = defineStore('mainPanel', () => {
   const zone = useZoneStore()
@@ -14,6 +25,34 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
   const current = ref<MainPanel>('village')
 
   const isBattle = computed(() => current.value === 'battle' || current.value === 'trainerBattle')
+
+  /** Scene matching the current zone, shown when no other scene was chosen. */
+  const zoneScene = computed<ScenePanel>(() => {
+    if (zone.current?.id === 'laboratory')
+      return 'laboratory'
+    return zone.current?.type === 'village'
+      ? 'village'
+      : 'battle'
+  })
+
+  /** Whether the current panel is an activity laid over the scene. */
+  const isActivity = computed(() => isActivityPanel(current.value))
+
+  /** Scene shown on the game screen: stays in place under an activity. */
+  const scene = computed<ScenePanel>(() => {
+    const panel = current.value
+    return isActivityPanel(panel)
+      ? zoneScene.value
+      : panel
+  })
+
+  /** Activity shown over the scene, `null` when none is open. */
+  const activity = computed<ActivityPanel | null>(() => {
+    const panel = current.value
+    return isActivityPanel(panel)
+      ? panel
+      : null
+  })
 
   // Update the panel when the zone changes
   watch(
@@ -85,8 +124,6 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     if (arena.inBattle)
       return
     current.value = 'miniGame'
-    if (ui.isMobile)
-      mobile.set('game')
   }
 
   function showPoulailler() {
@@ -111,8 +148,6 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     if (arena.inBattle)
       return
     current.value = 'arena'
-    if (ui.isMobile)
-      mobile.set('game')
   }
 
   function showVillage() {
@@ -128,11 +163,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
   }
 
   function reset() {
-    current.value = zone.current.id === 'laboratory'
-      ? 'laboratory'
-      : zone.current.type === 'village'
-        ? 'village'
-        : 'battle'
+    current.value = zoneScene.value
   }
 
   return {
@@ -149,6 +180,9 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     showLaboratory,
     reset,
     isBattle,
+    isActivity,
+    scene,
+    activity,
   }
 }, {
   persist: {

@@ -35,13 +35,6 @@ export const useUIStore = defineStore('ui', () => {
   const displayAchievements = computed(() => isAchievementVisible.value && !isMobile.value)
   const displayDex = computed(() => isShlagedexVisible.value && !isMobile.value)
 
-  const group2Classes = computed(() => {
-    const classes = ['panel-group']
-    if (!isMobile.value || displayGamePanel.value || displayZonePanel.value)
-      classes.push('flex-1')
-    return classes.join(' ')
-  })
-
   const panelMusics: Partial<Record<MainPanel, string>> = {
     shop: '/audio/musics/shop.ogg',
     poulailler: '/audio/musics/poulailler.ogg',
@@ -106,6 +99,5 @@ export const useUIStore = defineStore('ui', () => {
     displayGamePanel,
     displayInventory,
     displayAchievements,
-    group2Classes,
   }
 })

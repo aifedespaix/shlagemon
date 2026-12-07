@@ -15,6 +15,7 @@ declare global {
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const ROWS: typeof import('./composables/useConnectFour').ROWS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
+  const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const bestColumn: typeof import('./composables/useConnectFour').bestColumn
@@ -65,6 +66,7 @@ declare global {
   const inject: typeof import('vue').inject
   const injectHead: typeof import('@unhead/vue').injectHead
   const injectLocal: typeof import('@vueuse/core').injectLocal
+  const isActivityPanel: typeof import('./stores/mainPanel').isActivityPanel
   const isDark: typeof import('./composables/dark').isDark
   const isDefined: typeof import('@vueuse/core').isDefined
   const isProxy: typeof import('vue').isProxy
@@ -173,6 +175,7 @@ declare global {
   const useBattery: typeof import('@vueuse/core').useBattery
   const useBattleCore: typeof import('./composables/useBattleCore').useBattleCore
   const useBattleEffects: typeof import('./composables/battleEngine').useBattleEffects
+  const useBattleFeedbackStore: typeof import('./stores/battleFeedback').useBattleFeedbackStore
   const useBattleItemCooldownStore: typeof import('./stores/battleItemCooldown').useBattleItemCooldownStore
   const useBattleStatsStore: typeof import('./stores/battleStats').useBattleStatsStore
   const useBattleStore: typeof import('./stores/battle').useBattleStore
@@ -280,6 +283,7 @@ declare global {
   const useLaboratoryStore: typeof import('./stores/laboratory').useLaboratoryStore
   const useLangSwitch: typeof import('./composables/useLangSwitch').useLangSwitch
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
+  const useLayoutStore: typeof import('./stores/layout').useLayoutStore
   const useLevelUpAnimation: typeof import('./composables/useLevelUpAnimation').useLevelUpAnimation
   const useLink: typeof import('vue-router').useLink
   const useLiveAnnouncer: typeof import('@vueuse/core').useLiveAnnouncer
@@ -383,6 +387,7 @@ declare global {
   const useTicTacToe: typeof import('./composables/useTicTacToe').useTicTacToe
   const useTimeAgo: typeof import('@vueuse/core').useTimeAgo
   const useTimeAgoIntl: typeof import('@vueuse/core').useTimeAgoIntl
+  const useTimedEntries: typeof import('./composables/useTimedEntries').useTimedEntries
   const useTimeout: typeof import('@vueuse/core').useTimeout
   const useTimeoutFn: typeof import('@vueuse/core').useTimeoutFn
   const useTimeoutPoll: typeof import('@vueuse/core').useTimeoutPoll
@@ -402,6 +407,7 @@ declare global {
   const useVModel: typeof import('@vueuse/core').useVModel
   const useVModels: typeof import('@vueuse/core').useVModels
   const useVibrate: typeof import('@vueuse/core').useVibrate
+  const useViewTransitionState: typeof import('./composables/useViewTransitionState').useViewTransitionState
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
   const useWearableEquipModalStore: typeof import('./stores/wearableEquipModal').useWearableEquipModalStore
@@ -457,7 +463,7 @@ declare global {
   export type { FaintAutoEmitResult } from './composables/useFaintAutoEmit'
   import('./composables/useFaintAutoEmit')
   // @ts-ignore
-  export type { FloatingKind, FloatingEntry } from './composables/useFloatingNumbers'
+  export type { FloatingKind, FloatingEntry, FloatingNumbersOptions } from './composables/useFloatingNumbers'
   import('./composables/useFloatingNumbers')
   // @ts-ignore
   export type { DurationUnit, DurationPart } from './composables/useFormatDuration'
@@ -475,6 +481,9 @@ declare global {
   export type { SlidingPuzzle, PuzzleDirection } from './composables/useSlidingPuzzle'
   import('./composables/useSlidingPuzzle')
   // @ts-ignore
+  export type { TimedEntry } from './composables/useTimedEntries'
+  import('./composables/useTimedEntries')
+  // @ts-ignore
   export type { TranslateFn } from './composables/useTranslate'
   import('./composables/useTranslate')
   // @ts-ignore
@@ -489,6 +498,9 @@ declare global {
   // @ts-ignore
   export type { AttackResult } from './stores/battle'
   import('./stores/battle')
+  // @ts-ignore
+  export type { BattleRewardEvent } from './stores/battleFeedback'
+  import('./stores/battleFeedback')
   // @ts-ignore
   export type { BreedingJob, BreedingState } from './stores/breeding'
   import('./stores/breeding')
@@ -542,6 +554,7 @@ declare module 'vue' {
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
+    readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly bestColumn: UnwrapRef<typeof import('./composables/useConnectFour')['bestColumn']>
@@ -591,6 +604,7 @@ declare module 'vue' {
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
     readonly injectHead: UnwrapRef<typeof import('@unhead/vue')['injectHead']>
     readonly injectLocal: UnwrapRef<typeof import('@vueuse/core')['injectLocal']>
+    readonly isActivityPanel: UnwrapRef<typeof import('./stores/mainPanel')['isActivityPanel']>
     readonly isDark: UnwrapRef<typeof import('./composables/dark')['isDark']>
     readonly isDefined: UnwrapRef<typeof import('@vueuse/core')['isDefined']>
     readonly isProxy: UnwrapRef<typeof import('vue')['isProxy']>
@@ -696,6 +710,7 @@ declare module 'vue' {
     readonly useBattery: UnwrapRef<typeof import('@vueuse/core')['useBattery']>
     readonly useBattleCore: UnwrapRef<typeof import('./composables/useBattleCore')['useBattleCore']>
     readonly useBattleEffects: UnwrapRef<typeof import('./composables/battleEngine')['useBattleEffects']>
+    readonly useBattleFeedbackStore: UnwrapRef<typeof import('./stores/battleFeedback')['useBattleFeedbackStore']>
     readonly useBattleItemCooldownStore: UnwrapRef<typeof import('./stores/battleItemCooldown')['useBattleItemCooldownStore']>
     readonly useBattleStatsStore: UnwrapRef<typeof import('./stores/battleStats')['useBattleStatsStore']>
     readonly useBattleStore: UnwrapRef<typeof import('./stores/battle')['useBattleStore']>
@@ -803,6 +818,7 @@ declare module 'vue' {
     readonly useLaboratoryStore: UnwrapRef<typeof import('./stores/laboratory')['useLaboratoryStore']>
     readonly useLangSwitch: UnwrapRef<typeof import('./composables/useLangSwitch')['useLangSwitch']>
     readonly useLastChanged: UnwrapRef<typeof import('@vueuse/core')['useLastChanged']>
+    readonly useLayoutStore: UnwrapRef<typeof import('./stores/layout')['useLayoutStore']>
     readonly useLevelUpAnimation: UnwrapRef<typeof import('./composables/useLevelUpAnimation')['useLevelUpAnimation']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
     readonly useLiveAnnouncer: UnwrapRef<typeof import('@vueuse/core')['useLiveAnnouncer']>
@@ -903,6 +919,7 @@ declare module 'vue' {
     readonly useTicTacToe: UnwrapRef<typeof import('./composables/useTicTacToe')['useTicTacToe']>
     readonly useTimeAgo: UnwrapRef<typeof import('@vueuse/core')['useTimeAgo']>
     readonly useTimeAgoIntl: UnwrapRef<typeof import('@vueuse/core')['useTimeAgoIntl']>
+    readonly useTimedEntries: UnwrapRef<typeof import('./composables/useTimedEntries')['useTimedEntries']>
     readonly useTimeout: UnwrapRef<typeof import('@vueuse/core')['useTimeout']>
     readonly useTimeoutFn: UnwrapRef<typeof import('@vueuse/core')['useTimeoutFn']>
     readonly useTimeoutPoll: UnwrapRef<typeof import('@vueuse/core')['useTimeoutPoll']>
@@ -922,6 +939,7 @@ declare module 'vue' {
     readonly useVModel: UnwrapRef<typeof import('@vueuse/core')['useVModel']>
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
     readonly useVibrate: UnwrapRef<typeof import('@vueuse/core')['useVibrate']>
+    readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>
     readonly useWearableEquipModalStore: UnwrapRef<typeof import('./stores/wearableEquipModal')['useWearableEquipModalStore']>

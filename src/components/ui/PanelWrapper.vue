@@ -2,11 +2,30 @@
 import type { BadgeColor } from '~/type/badge'
 import { storeToRefs } from 'pinia'
 
-const props = defineProps<{ title?: string, isInline?: boolean, isScrollable?: boolean, isMobileHidable?: boolean, isLocked?: boolean, badge?: number, badgeColor?: BadgeColor, badgeClick?: () => void }>()
+const props = withDefaults(defineProps<{
+  title?: string
+  isInline?: boolean
+  isScrollable?: boolean
+  isMobileHidable?: boolean
+  isLocked?: boolean
+  badge?: number
+  badgeColor?: BadgeColor
+  badgeClick?: () => void
+  /** Whether clicking the title folds the content. Defaults to `true`. */
+  collapsible?: boolean
+}>(), {
+  collapsible: true,
+})
+/*
+ * Slots:
+ * - default: panel content;
+ * - icon: icon shown before the title;
+ * - actions: buttons shown at the right of the title bar.
+ */
 const opened = ref(true)
 const { isMobile } = storeToRefs(useUIStore())
 
-const hidable = computed(() => !isMobile.value || props.isMobileHidable)
+const hidable = computed(() => props.collapsible && (!isMobile.value || props.isMobileHidable))
 
 function toggle() {
   if (!hidable.value)
@@ -69,7 +88,7 @@ const contentClasses = computed(() => {
 
 const titleClasses = computed(() => {
   const classes = []
-  if (!isMobile.value)
+  if (hidable.value)
     classes.push('cursor-pointer')
 
   return classes.join(' ')
@@ -121,7 +140,8 @@ function clickPrevented(e: MouseEvent) {
             {{ props.badge }}
           </UiBadge></span>
       </div>
-      <div class="relative flex items-center">
+      <div class="relative flex items-center gap-1">
+        <slot name="actions" />
         <div v-if="hidable" class="i-carbon-chevron-down transition-transform" :class="opened ? '' : 'rotate-90'" />
       </div>
     </div>

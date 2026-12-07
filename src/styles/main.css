@@ -2,6 +2,7 @@
 @import './scrollbar.css';
 @import './text.css';
 @import './animations.css';
+@import './layout.css';
 
 html {
   scroll-behavior: smooth;

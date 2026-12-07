@@ -742,6 +742,9 @@ components:
       achievements: Succès
       zones: Zones
       dex: Shlagédex
+      expand: 'Agrandir : {panel}'
+      collapse: 'Réduire : {panel}'
+      close: Fermer
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue

@@ -1,0 +1,83 @@
+/*
+ * Transitions of the game screen layout (see `components/layout/GameGrid.vue`).
+ *
+ * Each panel carries a `view-transition-name` (`layout-<panel>`): when the
+ * layout changes, panels present before and after morph from their old box to
+ * the new one, panels appearing or leaving get the animations below.
+ * Motion is reduced by `useViewTransitionState`, which then skips the
+ * transition entirely.
+ */
+
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Snapshots keep their proportions while the box morphs: no stretched text. */
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Activities grow from the scene and shrink back into it. */
+::view-transition-new(layout-activity):only-child {
+  animation: layout-zoom-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+::view-transition-old(layout-activity):only-child {
+  animation: layout-zoom-out 260ms ease-in both;
+}
+
+/* Tools slide in from the bottom edge and leave the same way. */
+::view-transition-new(layout-map):only-child,
+::view-transition-new(layout-inventory):only-child,
+::view-transition-new(layout-dex):only-child,
+::view-transition-new(layout-achievements):only-child {
+  animation: layout-slide-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+::view-transition-old(layout-map):only-child,
+::view-transition-old(layout-inventory):only-child,
+::view-transition-old(layout-dex):only-child,
+::view-transition-old(layout-achievements):only-child {
+  animation: layout-slide-out 240ms ease-in both;
+}
+
+/* Expanded panels and activities stay above the others while they move. */
+::view-transition-group(layout-activity),
+::view-transition-group(layout-map),
+::view-transition-group(layout-inventory),
+::view-transition-group(layout-dex),
+::view-transition-group(layout-achievements) {
+  z-index: 1;
+}
+
+@keyframes layout-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes layout-zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes layout-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+
+@keyframes layout-slide-out {
+  to {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
