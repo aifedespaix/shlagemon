@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
-import { useDark, useTimeoutFn, useToggle } from '@vueuse/core'
+import { onClickOutside, useDark, useTimeoutFn, useToggle } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAudioStore } from '~/stores/audio'
@@ -17,6 +17,11 @@ const audio = useAudioStore()
 const { t } = useI18n()
 
 const headerId = 'main-header'
+
+// Sur petit écran, les actions secondaires (thème, son, développeur) passent dans un menu « ⋯ »
+const showMore = ref(false)
+const moreRef = ref<HTMLElement | null>(null)
+onClickOutside(moreRef, () => (showMore.value = false))
 
 function onClick() {
   if (clickTimer.value)
@@ -66,7 +71,7 @@ const pwaEnv = usePwaEnvironmentStore()
     <img
       src="/favicon.png"
       :alt="t('components.layout.Header.logoAlt')"
-      class="block h-6 w-6 shrink-0 select-none sm:hidden"
+      class="hidden h-6 w-6 shrink-0 select-none min-[400px]:block sm:hidden"
       draggable="false"
     >
     <img
@@ -81,29 +86,34 @@ const pwaEnv = usePwaEnvironmentStore()
     <div v-else class="flex-1" />
 
     <nav class="flex shrink-0 items-center gap-0.5" :aria-label="t('components.layout.Header.actionsLabel')">
-      <UiButton
-        v-tooltip.bottom="t('components.ThemeToggle.toggle')"
-        type="icon"
-        :aria-label="t('components.ThemeToggle.toggle')"
-        :aria-pressed="isDark"
-        size="xs"
-        @click="toggleDark()"
-      >
-        <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
-      </UiButton>
+      <!-- Actions secondaires : en ligne dès `sm`, dans le menu « ⋯ » en dessous -->
+      <span class="hidden sm:contents">
+        <UiButton
+          v-tooltip.bottom="t('components.ThemeToggle.toggle')"
+          type="icon"
+          :aria-label="t('components.ThemeToggle.toggle')"
+          :aria-pressed="isDark"
+          size="xs"
+          @click="toggleDark()"
+        >
+          <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
+        </UiButton>
+      </span>
 
-      <UiButton
-        v-tooltip.bottom="t('components.layout.Header.audio')"
-        type="icon"
-        :aria-label="t('components.layout.Header.audio')"
-        :tabindex="0"
-        size="xs"
-        @click.stop="onClick"
-        @dblclick.stop="onDoubleClick"
-        @contextmenu.stop.prevent="onContextMenu"
-      >
-        <div :class="audioIconClass" aria-live="polite" />
-      </UiButton>
+      <span class="hidden sm:contents">
+        <UiButton
+          v-tooltip.bottom="t('components.layout.Header.audio')"
+          type="icon"
+          :aria-label="t('components.layout.Header.audio')"
+          :tabindex="0"
+          size="xs"
+          @click.stop="onClick"
+          @dblclick.stop="onDoubleClick"
+          @contextmenu.stop.prevent="onContextMenu"
+        >
+          <div :class="audioIconClass" aria-live="polite" />
+        </UiButton>
+      </span>
       <AudioSettingsModal v-model="showAudio" />
 
       <UiButton
@@ -118,18 +128,65 @@ const pwaEnv = usePwaEnvironmentStore()
       </UiButton>
       <SettingsSettingsModal v-model="showSettings" />
 
-      <UiButton
-        v-if="showDevButton"
-        v-tooltip.bottom="t('components.layout.Header.developer')"
-        type="icon"
-        :aria-label="t('components.layout.Header.developer')"
-        :tabindex="0"
-        size="xs"
-        @click="showDeveloper = true"
-      >
-        <div class="i-carbon-debug" />
-      </UiButton>
+      <span class="hidden sm:contents">
+        <UiButton
+          v-if="showDevButton"
+          v-tooltip.bottom="t('components.layout.Header.developer')"
+          type="icon"
+          :aria-label="t('components.layout.Header.developer')"
+          :tabindex="0"
+          size="xs"
+          @click="showDeveloper = true"
+        >
+          <div class="i-carbon-debug" />
+        </UiButton>
+      </span>
       <DeveloperSettingsModal v-if="showDevButton" v-model="showDeveloper" />
+
+      <!-- Menu « ⋯ » (mobile) -->
+      <div ref="moreRef" class="relative sm:hidden">
+        <UiButton
+          type="icon"
+          size="xs"
+          :aria-label="t('components.layout.Header.more')"
+          :aria-expanded="showMore"
+          aria-haspopup="true"
+          @click="showMore = !showMore"
+        >
+          <div class="i-carbon-overflow-menu-horizontal" />
+        </UiButton>
+        <div
+          v-if="showMore"
+          class="absolute right-0 top-full z-50 mt-1 flex gap-1 border border-gray-200 rounded-lg bg-white p-1 shadow-lg dark:border-gray-700 dark:bg-gray-900"
+        >
+          <UiButton
+            type="icon"
+            size="sm"
+            :aria-label="t('components.ThemeToggle.toggle')"
+            :aria-pressed="isDark"
+            @click="toggleDark()"
+          >
+            <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
+          </UiButton>
+          <UiButton
+            type="icon"
+            size="sm"
+            :aria-label="t('components.layout.Header.audio')"
+            @click.stop="showMore = false; showAudio = true"
+          >
+            <div :class="audioIconClass" />
+          </UiButton>
+          <UiButton
+            v-if="showDevButton"
+            type="icon"
+            size="sm"
+            :aria-label="t('components.layout.Header.developer')"
+            @click="showMore = false; showDeveloper = true"
+          >
+            <div class="i-carbon-debug" />
+          </UiButton>
+        </div>
+      </div>
 
       <!-- Le plein écran n'a d'intérêt que sur grand écran : on libère la place sur mobile -->
       <span v-if="!pwaEnv.isTwa" class="hidden sm:contents">

@@ -8,6 +8,7 @@ fr:
   logoAlt: Logo Shlagémon
   ariaLabel: En-tête
   actionsLabel: Actions de l'en-tête
+  more: Plus d'actions
 en:
   title: Shlagemon - It smells very strong
   language: Language
@@ -18,3 +19,4 @@ en:
   logoAlt: Shlagemon logo
   ariaLabel: Header
   actionsLabel: Header actions
+  more: More actions

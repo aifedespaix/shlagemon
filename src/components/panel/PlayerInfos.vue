@@ -45,23 +45,27 @@ const currentBallCount = computed(() => ballStore.current
     <UiStatChip :tooltip="exact('shlagidiamond', game.shlagidiamond)">
       <UiCurrencyAmount :amount="game.shlagidiamond" currency="shlagidiamond" compact no-tooltip />
     </UiStatChip>
-    <UiStatChip v-if="game.shlagpur > 0" :tooltip="exact('shlagpur', game.shlagpur)">
-      <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" compact no-tooltip />
-    </UiStatChip>
+    <span v-if="game.shlagpur > 0" :class="compact ? 'hidden sm:contents' : 'contents'">
+      <UiStatChip :tooltip="exact('shlagpur', game.shlagpur)">
+        <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" compact no-tooltip />
+      </UiStatChip>
+    </span>
     <span :class="compact ? 'hidden min-[420px]:contents' : 'contents'">
       <UiStatChip :tooltip="`${t('components.panel.PlayerInfos.averageLevel')} : ${formatExact(dex.averageLevel, locale, 1)}`">
         <IconXp class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         <AnimatedNumber :value="Number(dex.averageLevel.toFixed(1))" :precision="1" />
       </UiStatChip>
     </span>
-    <UiStatChip
-      action
-      :tooltip="`${t('components.panel.PlayerInfos.bonus')} : +${formatExact(dex.bonusPercent, locale, 1)} %`"
-      @click="showBonus = true"
-    >
-      <IconBonus class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-      <span>+<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
-    </UiStatChip>
+    <span :class="compact ? 'hidden min-[380px]:contents' : 'contents'">
+      <UiStatChip
+        action
+        :tooltip="`${t('components.panel.PlayerInfos.bonus')} : +${formatExact(dex.bonusPercent, locale, 1)} %`"
+        @click="showBonus = true"
+      >
+        <IconBonus class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        <span>+<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
+      </UiStatChip>
+    </span>
     <UiModal v-model="showBonus" footer-close>
       <PanelBonusDetails />
     </UiModal>

@@ -780,6 +780,7 @@ components:
       logoAlt: Logo Shlagémon
       ariaLabel: En-tête
       actionsLabel: Actions de l'en-tête
+      more: Plus d'actions
     HomeFooter:
       rights: Sûrement quelques droits réservés.
       imageDisclaimer: La plupart des images sont générés par des IA qui volent le travail des artistes, désolé c'est parce-que je ne sais pas dessiner et que j'ai pas les moyen d'acheter des dessins.
