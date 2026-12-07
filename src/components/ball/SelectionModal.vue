@@ -42,7 +42,7 @@ watch(() => ballStore.isVisible, async (visible) => {
   target?.focus()
 })
 
-useEventListener(document, 'keydown', (e: KeyboardEvent) => {
+useEventListener('keydown', (e: KeyboardEvent) => {
   if (ballStore.isVisible && e.key === 'Escape')
     close()
 })
