@@ -1139,6 +1139,14 @@ components:
         interface: Interface
         accessibility: Accessibility
         support: Support
+      close: Close settings
+      sections: Settings sections
+      general: General
+      audio: Audio
+      display: Display
+      shortcuts: Shortcuts
+      data: Data
+      about: Support
     ShortcutsTab:
       add: Add shortcut
       reset: Reset
@@ -1149,6 +1157,71 @@ components:
       discordDesc: To discuss the game and share your ideas, join the community on Discord.
       youtubeLabel: Music playlist
       youtubeDesc: Find all the original music from the game on YouTube.
+    AboutSection:
+      donateLabel: Donate
+      donateDesc: Support development with a one-time or monthly contribution on Ko-fi.
+      discordLabel: Join Discord
+      discordDesc: Talk about the game and share your ideas with the community.
+      youtubeLabel: Music playlist
+      youtubeDesc: All the original music from the game on YouTube.
+      newTab: (opens in a new tab)
+    AudioSection:
+      music: Music
+      musicLabel: Background music
+      musicDescription: Themes for zones, villages and battles.
+      musicVolume: Music volume
+      sfx: Sound effects
+      sfxLabel: Sound effects
+      sfxDescription: Hits, captures, rewards and buttons.
+      sfxVolume: Sound effects volume
+    DataSection:
+      playtime: You have played for {time}.
+      export: Export
+      exportDesc: Generate a code to back up your progress or move it to another device.
+      exportLabel: Save code
+      generate: Generate a save code
+      regenerate: Regenerate code
+      copy: Copy code
+      copied: Copied
+      download: Download a .shlag file
+      import: Import
+      importDesc: Restore a save by pasting a code or choosing a file. It replaces your current progress.
+      importLabel: Code to import
+      importPlaceholder: Paste your save code here
+      pasteCode: Paste a code
+      loadFile: Choose a file
+      load: Load save
+      invalid: Invalid code
+      loaded: Save loaded
+      danger: Danger zone
+      remove: Delete my save
+      removeDesc: Erases all your progress and starts over.
+      removeConfirm: This cannot be undone. All your progress will be lost.
+      removeNow: Delete permanently
+      cancel: Cancel
+    DisplaySection:
+      motion: Animations
+      tooltips: Tooltips
+      reduceMotion:
+        label: Reduce animations
+        description: Stops decorative animations and shortens transitions. By default, follows your system setting.
+        reset: Follow system setting
+      autoHide:
+        label: Automatically hide tooltips
+        description: They close after a short delay. Disable to keep them until you click elsewhere.
+    GeneralSection:
+      language: Language
+      languageDescription: The game is available in French and English.
+      game: Game
+      villagesOnMap: Villages on the map
+      villagesOnMapDescription: Shows villages on an interactive map instead of a list of buttons.
+    ShortcutsSection:
+      title: Keyboard shortcuts
+      description: Bind a key to an item to use it in one move. Click the key, then press the new one.
+      empty: No shortcuts yet.
+      add: Add shortcut
+      reset: Restore default shortcuts
+      remove: Remove shortcut {n}
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

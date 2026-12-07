@@ -1,18 +1,20 @@
 fr:
   title: Paramètres
-  tabs:
-    save: Sauvegarde
-    language: Langue
-    shortcuts: Raccourcis
-    interface: Interface
-    accessibility: Accessibilité
-    support: Soutien
+  close: Fermer les paramètres
+  sections: Sections des paramètres
+  general: Général
+  audio: Audio
+  display: Affichage
+  shortcuts: Raccourcis
+  data: Données
+  about: Soutien
 en:
   title: Settings
-  tabs:
-    save: Save
-    language: Language
-    shortcuts: Shortcuts
-    interface: Interface
-    accessibility: Accessibility
-    support: Support
+  close: Close settings
+  sections: Settings sections
+  general: General
+  audio: Audio
+  display: Display
+  shortcuts: Shortcuts
+  data: Data
+  about: Support

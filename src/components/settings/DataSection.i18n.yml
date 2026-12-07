@@ -1,0 +1,50 @@
+fr:
+  playtime: Tu as joué pendant {time}.
+  export: Exporter
+  exportDesc: Générez un code pour sauvegarder votre progression ou la transférer sur un autre appareil.
+  exportLabel: Code de sauvegarde
+  generate: Générer un code de sauvegarde
+  regenerate: Régénérer le code
+  copy: Copier le code
+  copied: Copié
+  download: Télécharger un fichier .shlag
+  import: Importer
+  importDesc: Restaurez une sauvegarde en collant un code ou en choisissant un fichier. Elle remplace votre progression actuelle.
+  importLabel: Code à importer
+  importPlaceholder: Collez votre code de sauvegarde ici
+  pasteCode: Coller un code
+  loadFile: Choisir un fichier
+  load: Charger la sauvegarde
+  invalid: Code invalide
+  loaded: Sauvegarde chargée
+  danger: Zone sensible
+  remove: Supprimer ma sauvegarde
+  removeDesc: Efface toute votre progression et recommence à zéro.
+  removeConfirm: Cette action est définitive. Toute votre progression sera perdue.
+  removeNow: Supprimer définitivement
+  cancel: Annuler
+en:
+  playtime: You have played for {time}.
+  export: Export
+  exportDesc: Generate a code to back up your progress or move it to another device.
+  exportLabel: Save code
+  generate: Generate a save code
+  regenerate: Regenerate code
+  copy: Copy code
+  copied: Copied
+  download: Download a .shlag file
+  import: Import
+  importDesc: Restore a save by pasting a code or choosing a file. It replaces your current progress.
+  importLabel: Code to import
+  importPlaceholder: Paste your save code here
+  pasteCode: Paste a code
+  loadFile: Choose a file
+  load: Load save
+  invalid: Invalid code
+  loaded: Save loaded
+  danger: Danger zone
+  remove: Delete my save
+  removeDesc: Erases all your progress and starts over.
+  removeConfirm: This cannot be undone. All your progress will be lost.
+  removeNow: Delete permanently
+  cancel: Cancel
