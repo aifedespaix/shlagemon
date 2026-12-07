@@ -96,7 +96,7 @@ const resolved = computed<{ variant: ButtonVariantName, tone: ButtonTone }>(() =
       tone = 'brand'
       break
     default:
-      // Aucun type : sans tone explicite, bouton secondaire teal ;
+      // Aucun type : sans tone explicite, bouton secondaire de marque ;
       // avec un tone ou une variante, on les respecte.
       variant = props.tone || explicit
         ? 'plain'
@@ -162,14 +162,14 @@ function handleClick(e: MouseEvent) {
 <style>
 /* Jetons : un seul endroit pour toutes les couleurs de bouton. */
 .ui-btn {
-  --btn-c: #0d9488;
-  --btn-ink: #0f766e;
-  --btn-on: #fff;
+  --btn-c: rgb(var(--brand-solid));
+  --btn-ink: rgb(var(--brand-ink));
+  --btn-on: rgb(var(--brand-on));
   --btn-h: 2.75rem;
   --btn-px: 1rem;
   --btn-fs: 0.9375rem;
   --btn-r: 0.625rem;
-  --btn-ring: #14b8a6;
+  --btn-ring: rgb(var(--brand-500));
   --btn-surface: #fff;
   --btn-disabled-bg: #eef1f4;
   --btn-disabled-ink: #64748b;
@@ -203,7 +203,7 @@ function handleClick(e: MouseEvent) {
     box-shadow 0.14s ease;
 }
 .dark .ui-btn {
-  --btn-ring: #5eead4;
+  --btn-ring: rgb(var(--brand-300));
   --btn-surface: #131c25;
   --btn-disabled-bg: #1a2530;
   --btn-disabled-ink: #8a9bad;
@@ -227,23 +227,22 @@ function handleClick(e: MouseEvent) {
 .ui-btn[data-tone='neutral'] {
   --btn-c: #475569;
   --btn-ink: #334155;
+  --btn-on: #fff;
 }
 .ui-btn[data-tone='danger'] {
   --btn-c: #dc2626;
   --btn-ink: #b91c1c;
+  --btn-on: #fff;
 }
 .ui-btn[data-tone='boss'] {
   --btn-c: #d97706;
   --btn-ink: #b45309;
+  --btn-on: #fff;
 }
 .ui-btn[data-tone='ok'] {
   --btn-c: #16a34a;
   --btn-ink: #15803d;
-}
-.dark .ui-btn {
-  --btn-c: #14b8a6;
-  --btn-ink: #5eead4;
-  --btn-on: #04211e;
+  --btn-on: #fff;
 }
 .dark .ui-btn[data-tone='neutral'] {
   --btn-c: #94a3b8;

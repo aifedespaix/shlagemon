@@ -25,7 +25,7 @@ const descId = computed(() => (props.description
     :aria-checked="props.modelValue"
     :aria-describedby="descId"
     :disabled="props.disabled"
-    class="min-h-14 w-full flex items-center gap-4 rounded-xl px-3 py-2 text-left outline-none transition-colors hover:bg-gray-100 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/5 dark:focus-visible:ring-teal-300"
+    class="min-h-14 w-full flex items-center gap-4 rounded-xl px-3 py-2 text-left outline-none transition-colors hover:bg-gray-100 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/5 dark:focus-visible:ring-brand-300"
     @click="emit('update:modelValue', !props.modelValue)"
   >
     <span class="min-w-0 flex flex-1 flex-col gap-0.5">
@@ -36,7 +36,7 @@ const descId = computed(() => (props.description
     </span>
     <span
       class="relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200"
-      :class="props.modelValue ? 'bg-teal-500 dark:bg-teal-400' : 'bg-gray-300 dark:bg-gray-600'"
+      :class="props.modelValue ? 'bg-brand' : 'bg-gray-300 dark:bg-gray-600'"
       aria-hidden="true"
     >
       <span

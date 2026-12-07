@@ -56,10 +56,10 @@ const barColor = computed(() => {
   switch (props.barKind) {
     case 'xp': return '#8b5cf6'
     case 'capture': return props.barValue >= 40
-      ? '#0f766e'
+      ? 'rgb(var(--brand-700))'
       : props.barValue >= 15
-        ? '#14b8a6'
-        : '#7dd3c8'
+        ? 'rgb(var(--brand-500))'
+        : 'rgb(var(--brand-300))'
     case 'locked-badge': return '#dc2626'
     default: return '#94a3b8'
   }
@@ -207,7 +207,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   transform: scale(1.12);
 }
 .info-dot:focus-visible {
-  outline: 3px solid #14b8a6;
+  outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 2px;
 }
 .gauge {
@@ -364,7 +364,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   --react: #8b5cf6;
 }
 .react-capture {
-  --react: #14b8a6;
+  --react: rgb(var(--brand-solid));
 }
 @keyframes react-tint {
   0% {

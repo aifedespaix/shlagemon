@@ -1229,6 +1229,7 @@ components:
       autoHide:
         label: Masquer automatiquement les infobulles
         description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
+      palette: Couleurs
     GeneralSection:
       language: Langue
       languageDescription: Le jeu est disponible en français et en anglais.
@@ -1242,6 +1243,13 @@ components:
       add: Ajouter un raccourci
       reset: Rétablir les raccourcis par défaut
       remove: Supprimer le raccourci {n}
+    SettingsPalette:
+      label: Palette de couleurs
+      names:
+        magenta: Magenta
+        violet: Violet
+        gold: Or
+        teal: Lagon
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

@@ -36,14 +36,14 @@ const emit = defineEmits<{
       v-for="item in items"
       :key="item.id"
       type="button"
-      class="relative h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
-      :class="item.active ? 'bg-teal-400/15 text-teal-600 dark:text-teal-300' : ''"
+      class="relative h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+      :class="item.active ? 'bg-brand/15 text-brand-ink' : ''"
       :title="`${item.title} (${item.shortcut})`"
       :aria-label="item.title"
       :aria-pressed="item.active"
       @click="emit('select', item.id)"
     >
-      <span v-if="item.active" class="absolute bottom-2 left-0 top-2 w-0.5 rounded bg-teal-400" aria-hidden="true" />
+      <span v-if="item.active" class="absolute bottom-2 left-0 top-2 w-0.5 rounded bg-brand-400" aria-hidden="true" />
       <div :class="item.icon" class="h-5 w-5" aria-hidden="true" />
       <UiBadge v-if="item.badge > 0" :color="item.badgeColor" size="xs" class="-right-1 -top-1" inner>
         {{ item.badge }}
@@ -52,7 +52,7 @@ const emit = defineEmits<{
     <div class="flex-1" />
     <button
       type="button"
-      class="h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+      class="h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
       :title="`${toggleLabel} ( [ )`"
       :aria-label="toggleLabel"
       :aria-expanded="!railed"

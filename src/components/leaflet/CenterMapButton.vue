@@ -121,6 +121,6 @@ const { t } = useI18n()
   transform: scale(0.92);
 }
 .center-map-btn:focus-visible .center-map-btn__disc {
-  box-shadow: 0 0 0 2px #14b8a6;
+  box-shadow: 0 0 0 2px rgb(var(--brand-solid));
 }
 </style>

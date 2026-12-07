@@ -12,7 +12,7 @@ const { t } = useI18n()
 
 const colorClasses = computed(() => {
   const map: Record<InfoColor, string> = {
-    primary: 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-700 bg-blue-600/10 dark:bg-blue-700/10',
+    primary: 'text-brand-ink border-brand-600 dark:border-brand-700 bg-brand-600/10 dark:bg-brand-700/10',
     alert: 'text-yellow-700 dark:text-yellow-500 border-yellow-500 dark:border-yellow-600 bg-yellow-500/10 dark:bg-yellow-600/10',
     danger: 'text-red-600 dark:text-red-400 border-red-600 dark:border-red-700 bg-red-600/10 dark:bg-red-700/10',
     info: 'text-cyan-600 dark:text-cyan-400 border-cyan-600 dark:border-cyan-700 bg-cyan-600/10 dark:bg-cyan-700/10',

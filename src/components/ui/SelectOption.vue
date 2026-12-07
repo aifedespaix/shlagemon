@@ -41,12 +41,12 @@ const { t } = useI18n()
     <div class="relative w-full">
       <ListboxButton
         :aria-label="props.ariaLabel"
-        class="relative w-full flex items-center justify-between gap-2 border-2 rounded-lg text-slate-800 shadow-sm transition-all dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-sky-500"
+        class="relative w-full flex items-center justify-between gap-2 border-2 rounded-lg text-slate-800 shadow-sm transition-all dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
         :class="[
           props.isCompact
             ? 'px-2 py-1 h-8 text-xs border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800'
             : 'px-4 py-2 h-11 text-sm border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800',
-          { 'ring-2 ring-sky-500': open },
+          { 'ring-2 ring-brand-500': open },
         ]"
       >
         <span class="w-full truncate text-left">
@@ -90,7 +90,7 @@ const { t } = useI18n()
               class="cursor-pointer px-4 transition-colors"
               :class="[
                 props.isCompact ? 'py-1 text-xs' : 'py-2 text-sm',
-                selected ? 'bg-sky-100 dark:bg-sky-600/40 text-sky-700 dark:text-white font-semibold' : 'text-slate-700 dark:text-slate-100',
+                selected ? 'bg-brand-100 dark:bg-brand-600/40 text-brand-700 dark:text-white font-semibold' : 'text-slate-700 dark:text-slate-100',
                 active ? 'bg-slate-100 dark:bg-slate-700' : '',
               ]"
             >

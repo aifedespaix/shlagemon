@@ -8,8 +8,8 @@ export const manifest = {
   display_override: ['window-controls-overlay', 'standalone'],
   launch_handler: { client_mode: 'navigate-existing' },
   orientation: 'any',
-  theme_color: '#1865ab',
-  background_color: '#1865ab',
+  theme_color: '#cb2496',
+  background_color: '#cb2496',
   edge_side_panel: { preferred_width: 400 },
 
   name: 'Shlagémon',

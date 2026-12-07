@@ -102,7 +102,7 @@ useSwipe(container, {
 const tabBtnBase = computed(() =>
   [
     'relative inline-flex items-center justify-center transition-all select-none',
-    'outline-none focus-visible:ring-2 focus-visible:ring-sky-500',
+    'outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
     props.isSmall ? 'text-sm py-1' : 'text-base py-2',
     'border-b-2 border-transparent cursor-pointer group',
     'px-3 whitespace-nowrap',
@@ -113,7 +113,7 @@ const tabBtnBase = computed(() =>
 function tabBtnActive(i: number) {
   return [
     active.value === i
-      ? 'font-bold border-sky-600 dark:border-sky-400 bg-sky-50 dark:bg-sky-900/60 text-sky-700 dark:text-sky-100 shadow-inner'
+      ? 'font-bold border-brand-600 dark:border-brand-400 bg-brand-50 dark:bg-brand-900/60 text-brand-700 dark:text-brand-100 shadow-inner'
       : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200',
     props.tabs[i].highlight && active.value !== i
       ? 'animate-pulse-alt animate-count-2'

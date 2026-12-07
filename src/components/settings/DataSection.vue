@@ -79,8 +79,8 @@ function removeSave() {
   window.location.reload()
 }
 
-const rowClass = 'min-h-14 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left outline-none transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-teal-500 dark:focus-visible:ring-teal-300 hover:bg-gray-100 dark:hover:bg-white/5'
-const fieldClass = 'w-full rounded-xl border border-gray-300 bg-white p-3 text-xs font-mono outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-gray-700 dark:bg-gray-900'
+const rowClass = 'min-h-14 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left outline-none transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand-500 dark:focus-visible:ring-brand-300 hover:bg-gray-100 dark:hover:bg-white/5'
+const fieldClass = 'w-full rounded-xl border border-gray-300 bg-white p-3 text-xs font-mono outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-gray-700 dark:bg-gray-900'
 </script>
 
 <template>
@@ -107,7 +107,7 @@ const fieldClass = 'w-full rounded-xl border border-gray-300 bg-white p-3 text-x
           />
         </div>
         <button type="button" :class="rowClass" @click="copyExport">
-          <span :class="copied ? 'i-carbon-checkmark text-teal-500' : 'i-carbon-copy'" aria-hidden="true" />
+          <span :class="copied ? 'i-carbon-checkmark text-brand-ink' : 'i-carbon-copy'" aria-hidden="true" />
           <span class="flex-1 text-sm font-medium">
             {{ copied ? t('components.settings.DataSection.copied') : t('components.settings.DataSection.copy') }}
           </span>

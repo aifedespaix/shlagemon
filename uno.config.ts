@@ -16,7 +16,43 @@ import {
 
 const isVitest = !!process.env.VITEST
 
+/** Une variable CSS « r g b » (voir `src/styles/palettes.css`) lisible avec opacité. */
+const brandVar = (name: string) => `rgb(var(--brand-${name}) / <alpha-value>)`
+
+/**
+ * Couleur de marque : l'échelle 50-950 vient de la palette active
+ * (`<html data-palette>`), jamais d'une teinte écrite en dur.
+ * - `brand` : fond d'une action principale ; `brand-on` : texte posé dessus ;
+ * - `brand-ink` : texte / icône / lien de marque, lisible en clair et en sombre.
+ */
+const brand = {
+  ...Object.fromEntries(
+    [
+      50,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      950,
+    ].map(step => [
+      step,
+      brandVar(String(step)),
+    ]),
+  ),
+  DEFAULT: brandVar('solid'),
+  on: brandVar('on'),
+  ink: brandVar('ink'),
+}
+
 export default defineConfig({
+  theme: {
+    colors: { brand },
+  },
   shortcuts: [
     ['flex-center', 'flex justify-center items-center'],
     // Dynamic viewport height with safe area handling

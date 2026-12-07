@@ -1,0 +1,14 @@
+fr:
+  label: Palette de couleurs
+  names:
+    magenta: Magenta
+    violet: Violet
+    gold: Or
+    teal: Lagon
+en:
+  label: Color palette
+  names:
+    magenta: Magenta
+    violet: Violet
+    gold: Gold
+    teal: Lagoon

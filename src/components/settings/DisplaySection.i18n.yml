@@ -1,4 +1,5 @@
 fr:
+  palette: Couleurs
   motion: Animations
   tooltips: Infobulles
   reduceMotion:
@@ -9,6 +10,7 @@ fr:
     label: Masquer automatiquement les infobulles
     description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
 en:
+  palette: Colors
   motion: Animations
   tooltips: Tooltips
   reduceMotion:

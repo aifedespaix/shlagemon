@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import SettingsGroup from './SettingsGroup.vue'
+import SettingsPalette from './SettingsPalette.vue'
 import SettingsToggle from './SettingsToggle.vue'
 
 const { t } = useI18n()
@@ -17,6 +18,9 @@ const reduceMotionModel = computed({
 
 <template>
   <div class="flex flex-col gap-5">
+    <SettingsGroup :title="t('components.settings.DisplaySection.palette')">
+      <SettingsPalette />
+    </SettingsGroup>
     <SettingsGroup :title="t('components.settings.DisplaySection.motion')">
       <SettingsToggle
         v-model="reduceMotionModel"

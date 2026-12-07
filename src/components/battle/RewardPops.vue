@@ -35,7 +35,7 @@ watch(() => feedback.lastReward, (reward) => {
         +{{ reward.coins.toLocaleString() }}
         <IconShlagidolar class="h-5 w-5" />
       </span>
-      <span v-if="reward.xp > 0" class="reward-line text-sm text-teal-400">
+      <span v-if="reward.xp > 0" class="reward-line text-sm text-brand-ink">
         {{ t('components.battle.RewardPops.xp', { n: reward.xp.toLocaleString() }) }}
       </span>
     </div>

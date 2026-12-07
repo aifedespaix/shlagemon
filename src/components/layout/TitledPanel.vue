@@ -72,7 +72,7 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
         <button
           v-if="hasExit && !exitInFooter"
           type="button"
-          class="titled-exit relative h-8 inline-flex items-center gap-1 rounded px-1.5 text-xs text-gray-600 font-semibold transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          class="titled-exit relative h-8 inline-flex items-center gap-1 rounded px-1.5 text-xs text-gray-600 font-semibold transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
           :aria-label="props.exitText"
           @click="onExit"
         >

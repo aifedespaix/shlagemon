@@ -88,7 +88,7 @@ const tooltip = computed(() => ({
   inset: -7px;
 }
 .type-icon:focus-visible {
-  outline: 3px solid #14b8a6;
+  outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 2px;
 }
 </style>

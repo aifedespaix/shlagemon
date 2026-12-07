@@ -19,11 +19,11 @@ const props = withDefaults(defineProps<{
 const colorClasses = computed(() => {
   const map: Record<BadgeColor, Record<BadgeVariant, string>> = {
     primary: {
-      solid: 'bg-blue-600 text-white dark:bg-blue-700',
-      outline: 'border border-blue-600 dark:border-blue-700 text-blue-600 dark:text-blue-400 bg-white dark:bg-gray-900',
-      soft: 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300',
-      ghost: 'text-blue-600 dark:text-blue-400 bg-transparent',
-      dashed: 'border border-dashed border-blue-600 dark:border-blue-700 text-blue-600 dark:text-blue-400 bg-transparent',
+      solid: 'bg-brand text-brand-on',
+      outline: 'border border-brand-600 dark:border-brand-700 text-brand-ink bg-white dark:bg-gray-900',
+      soft: 'bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-300',
+      ghost: 'text-brand-ink bg-transparent',
+      dashed: 'border border-dashed border-brand-600 dark:border-brand-700 text-brand-ink bg-transparent',
     },
     alert: {
       solid: 'bg-yellow-400 text-yellow-900 dark:bg-yellow-500',

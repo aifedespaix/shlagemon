@@ -94,7 +94,7 @@ const model = computed({
           </h2>
           <button
             type="button"
-            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none md:hidden hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/10 dark:focus-visible:ring-teal-300"
+            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none md:hidden hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10 dark:focus-visible:ring-brand-300"
             :aria-label="t('components.settings.SettingsModal.close')"
             @click="model = false"
           >
@@ -117,9 +117,9 @@ const model = computed({
             :aria-selected="s.id === active"
             :aria-controls="`${uid}-panel`"
             :tabindex="s.id === active ? 0 : -1"
-            class="min-h-11 flex shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-500 dark:focus-visible:ring-teal-300"
+            class="min-h-11 flex shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 dark:focus-visible:ring-brand-300"
             :class="s.id === active
-              ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300'
+              ? 'bg-brand/15 text-brand-ink'
               : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5'"
             @click="select(s.id)"
             @keydown="onNavKey($event, i)"
@@ -138,7 +138,7 @@ const model = computed({
           </h3>
           <button
             type="button"
-            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/10 dark:focus-visible:ring-teal-300"
+            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10 dark:focus-visible:ring-brand-300"
             :aria-label="t('components.settings.SettingsModal.close')"
             @click="model = false"
           >

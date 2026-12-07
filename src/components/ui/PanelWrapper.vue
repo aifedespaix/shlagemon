@@ -144,7 +144,7 @@ function clickPrevented(e: MouseEvent) {
       <div
         v-if="props.handle"
         class="panel-grip pointer-events-none absolute left-1/2 top-px h-0.5 w-10 rounded-full transition-all duration-150 -translate-x-1/2"
-        :class="props.handle.armed ? (props.handle.action === 'close' ? 'bg-rose-400 w-14' : 'bg-teal-400 w-14') : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
+        :class="props.handle.armed ? (props.handle.action === 'close' ? 'bg-rose-400 w-14' : 'bg-brand-400 w-14') : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
         aria-hidden="true"
       />
       <Transition name="swipe-hint">
@@ -152,7 +152,7 @@ function clickPrevented(e: MouseEvent) {
           v-if="props.handle?.action"
           class="swipe-hint pointer-events-none absolute inset-0 z-1 flex items-center justify-center gap-1 text-sm font-bold"
           :class="[
-            props.handle.action === 'close' ? 'text-rose-500 dark:text-rose-300' : 'text-teal-600 dark:text-teal-300',
+            props.handle.action === 'close' ? 'text-rose-500 dark:text-rose-300' : 'text-brand-ink',
             props.handle.armed ? 'swipe-hint-armed' : 'opacity-60',
           ]"
           aria-hidden="true"

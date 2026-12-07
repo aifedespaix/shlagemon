@@ -62,12 +62,12 @@ function onInput(event: Event) {
 .settings-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 9999px;
-  background: linear-gradient(to right, var(--color-teal, #14b8a6) var(--fill), rgb(156 163 175 / 0.4) var(--fill));
+  background: linear-gradient(to right, rgb(var(--brand-solid)) var(--fill), rgb(156 163 175 / 0.4) var(--fill));
 }
 .settings-range::-moz-range-track {
   height: 6px;
   border-radius: 9999px;
-  background: linear-gradient(to right, #14b8a6 var(--fill), rgb(156 163 175 / 0.4) var(--fill));
+  background: linear-gradient(to right, rgb(var(--brand-solid)) var(--fill), rgb(156 163 175 / 0.4) var(--fill));
 }
 .settings-range::-webkit-slider-thumb {
   appearance: none;
@@ -76,14 +76,14 @@ function onInput(event: Event) {
   margin-top: -7px;
   border-radius: 9999px;
   background: #fff;
-  border: 2px solid #14b8a6;
+  border: 2px solid rgb(var(--brand-solid));
 }
 .settings-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
   background: #fff;
-  border: 2px solid #14b8a6;
+  border: 2px solid rgb(var(--brand-solid));
 }
 .settings-range:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px rgb(20 184 166 / 0.4);

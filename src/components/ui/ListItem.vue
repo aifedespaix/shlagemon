@@ -33,12 +33,12 @@ const colorClassMap: Record<Colors, string[]> = {
     'dark:text-emerald-50',
   ],
   info: [
-    'border-sky-500',
-    'bg-sky-50',
-    'text-sky-900',
-    'dark:border-sky-400',
-    'dark:bg-sky-900/70',
-    'dark:text-sky-50',
+    'border-brand-500',
+    'bg-brand-50',
+    'text-brand-900',
+    'dark:border-brand-400',
+    'dark:bg-brand-900/70',
+    'dark:text-brand-50',
   ],
   warning: [
     'border-amber-500',
@@ -77,16 +77,16 @@ const colorClassMap: Record<Colors, string[]> = {
 const classes = computed(() => {
   const classes: string[] = [
     'relative w-full flex items-center gap-2 px-2 py-1 border rounded-lg shadow-sm outline-none transition-all duration-150',
-    'focus-visible:ring-2 focus-visible:ring-sky-400',
+    'focus-visible:ring-2 focus-visible:ring-brand-400',
     'hover:shadow-lg hover:scale-[1.01] active:scale-100',
   ]
 
   if (props.disabled)
     classes.push('pointer-events-none opacity-50 saturate-0')
   if (props.highlight)
-    classes.push('animate-highlight bg-sky-900/20 dark:bg-sky-900/20')
+    classes.push('animate-highlight bg-brand-900/20 dark:bg-brand-900/20')
   if (props.active)
-    classes.push('bg-sky-100 border-sky-400 ring-2 ring-sky-300 dark:bg-sky-900/50 dark:border-sky-500 dark:ring-sky-700')
+    classes.push('bg-brand-100 border-brand-400 ring-2 ring-brand-300 dark:bg-brand-900/50 dark:border-brand-500 dark:ring-brand-700')
 
   // Color logic
   if (props.color && colorClassMap[props.color])

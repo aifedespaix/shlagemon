@@ -55,7 +55,7 @@ const summary = computed(() => [
   inset: -8px;
 }
 .owned-ball:focus-visible {
-  outline: 3px solid #14b8a6;
+  outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 2px;
   border-radius: 50%;
 }

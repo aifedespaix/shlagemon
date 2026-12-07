@@ -155,6 +155,7 @@ declare module 'vue' {
     SettingsGeneralSection: typeof import('./components/settings/GeneralSection.vue')['default']
     SettingsSettingsGroup: typeof import('./components/settings/SettingsGroup.vue')['default']
     SettingsSettingsModal: typeof import('./components/settings/SettingsModal.vue')['default']
+    SettingsSettingsPalette: typeof import('./components/settings/SettingsPalette.vue')['default']
     SettingsSettingsSegmented: typeof import('./components/settings/SettingsSegmented.vue')['default']
     SettingsSettingsToggle: typeof import('./components/settings/SettingsToggle.vue')['default']
     SettingsSettingsVolume: typeof import('./components/settings/SettingsVolume.vue')['default']

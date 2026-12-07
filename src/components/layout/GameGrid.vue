@@ -452,7 +452,7 @@ useEventListener('keydown', (event) => {
           <template v-if="tool === 'dex' && shlagedex.shlagemons.length">
             <button
               type="button"
-              class="h-11 min-w-11 flex items-center justify-center rounded px-1 text-xs text-gray-600 font-mono tabular-nums transition-colors -my-2 hover:bg-gray-100 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800"
+              class="h-11 min-w-11 flex items-center justify-center rounded px-1 text-xs text-gray-600 font-mono tabular-nums transition-colors -my-2 hover:bg-gray-100 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800"
               :title="t('components.layout.GameGrid.dexCountHint')"
               :aria-label="t('components.layout.GameGrid.dexCount', { owned: shlagedex.shlagemons.length, total: allShlagemons.length })"
               @click.stop="dexMissing.open()"
@@ -463,7 +463,7 @@ useEventListener('keydown', (event) => {
           <template v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2">
             <button
               type="button"
-              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
               :title="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
               :aria-label="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
               :aria-pressed="layout.isFullHeight(tool)"
@@ -473,7 +473,7 @@ useEventListener('keydown', (event) => {
             </button>
             <button
               type="button"
-              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
               :title="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
               :aria-label="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
               :aria-expanded="!layout.sidebar.folded[tool]"
@@ -484,7 +484,7 @@ useEventListener('keydown', (event) => {
           </template>
           <button
             type="button"
-            class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
             :aria-label="toolAction(tool).label"
             :aria-expanded="committed.expanded === tool"
             @click.stop="layout.toggleExpanded(tool)"

@@ -198,7 +198,7 @@ defineExpose({ open })
         :style="{ filter: ballFilter }"
         draggable="false"
       >
-      <span class="count" :class="ballCount > 0 ? 'bg-teal-600' : 'bg-red-600'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+      <span class="count" :class="ballCount > 0 ? 'bg-brand text-brand-on' : 'bg-red-600 text-white'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
       <span v-if="badgeLocked" class="lock i-carbon-locked" aria-hidden="true" />
     </button>
     <span class="label" :class="{ go: inviting }" aria-hidden="true">{{ label }}</span>
@@ -276,7 +276,7 @@ defineExpose({ open })
   transform: scale(0.96);
 }
 .fab:focus-visible {
-  outline: 3px solid #14b8a6;
+  outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 2px;
 }
 .fab.off {
@@ -307,7 +307,7 @@ defineExpose({ open })
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 3px solid #14b8a6;
+  border: 3px solid rgb(var(--brand-solid));
   animation: ping 1.6s ease-out infinite;
 }
 .count {
@@ -317,7 +317,6 @@ defineExpose({ open })
   min-width: 20px;
   border-radius: 999px;
   padding: 0 4px;
-  color: #fff;
   font-size: 10px;
   font-weight: 800;
   line-height: 16px;
@@ -345,7 +344,7 @@ defineExpose({ open })
   white-space: nowrap;
 }
 .label.go {
-  background: #14b8a6;
+  background: rgb(var(--brand-solid));
   color: #fff;
 }
 .reason {
@@ -418,7 +417,7 @@ defineExpose({ open })
   background: #64748b;
 }
 .result-ok {
-  background: #14b8a6;
+  background: rgb(var(--brand-solid));
 }
 
 @keyframes rock {

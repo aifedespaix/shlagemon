@@ -53,7 +53,7 @@ export function usePageHead(options: PageHeadOptions = {}) {
         },
         {
           name: 'theme-color',
-          content: isDark.value ? '#1865ab' : '#ffffff',
+          content: isDark.value ? '#121212' : '#ffffff',
         },
         { name: 'robots', content: 'index,follow' },
         { property: 'og:title', content: title },

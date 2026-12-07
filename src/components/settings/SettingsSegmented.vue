@@ -33,9 +33,9 @@ function move(index: number, delta: number) {
       role="radio"
       :aria-checked="opt.value === props.modelValue"
       :tabindex="opt.value === props.modelValue ? 0 : -1"
-      class="min-h-11 min-w-16 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-500 dark:focus-visible:ring-teal-300"
+      class="min-h-11 min-w-16 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 dark:focus-visible:ring-brand-300"
       :class="opt.value === props.modelValue
-        ? 'bg-white text-teal-700 shadow-sm dark:bg-gray-700 dark:text-teal-300'
+        ? 'bg-white text-brand-ink shadow-sm dark:bg-gray-700'
         : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'"
       @click="emit('update:modelValue', opt.value)"
       @keydown.right.prevent="move(i, 1)"

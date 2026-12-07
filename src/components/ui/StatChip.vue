@@ -46,9 +46,9 @@ function onClick(event: MouseEvent) {
     v-tooltip.bottom="tooltipOptions"
     type="button"
     :aria-label="label ?? tooltip"
-    class="relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none tabular-nums outline-none transition duration-150 ease-out before:absolute sm:gap-1.5 sm:px-2 sm:py-1 sm:text-xs focus-visible:ring-2 focus-visible:ring-cyan-500 before:content-[''] before:-inset-x-0.5 before:-inset-y-2.5"
+    class="relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none tabular-nums outline-none transition duration-150 ease-out before:absolute sm:gap-1.5 sm:px-2 sm:py-1 sm:text-xs focus-visible:ring-2 focus-visible:ring-brand-500 before:content-[''] before:-inset-x-0.5 before:-inset-y-2.5"
     :class="action
-      ? 'cursor-pointer bg-blue-500/10 text-blue-700 ring-1 ring-inset ring-blue-500/40 hover:bg-blue-500/20 active:scale-95 active:bg-blue-500/30 dark:bg-blue-400/10 dark:text-blue-200 dark:ring-blue-400/40'
+      ? 'cursor-pointer bg-brand-500/10 text-brand-700 ring-1 ring-inset ring-brand-500/40 hover:bg-brand-500/20 active:scale-95 active:bg-brand-500/30 dark:bg-brand-400/10 dark:text-brand-200 dark:ring-brand-400/40'
       : 'cursor-default bg-black/5 text-gray-800 active:scale-95 active:bg-black/10 dark:bg-white/10 dark:text-gray-100 dark:active:bg-white/20'"
     @click="onClick"
   >

@@ -36,9 +36,9 @@ const links = computed(() => [
       :href="link.href"
       target="_blank"
       rel="noopener noreferrer"
-      class="min-h-14 flex items-center gap-3 rounded-xl px-3 py-2 outline-none transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/5 dark:focus-visible:ring-teal-300"
+      class="min-h-14 flex items-center gap-3 rounded-xl px-3 py-2 outline-none transition-colors hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/5 dark:focus-visible:ring-brand-300"
     >
-      <span class="h-10 w-10 flex shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-xl text-teal-700 dark:text-teal-300">
+      <span class="h-10 w-10 flex shrink-0 items-center justify-center rounded-xl bg-brand/15 text-xl text-brand-ink">
         <span :class="link.icon" aria-hidden="true" />
       </span>
       <span class="min-w-0 flex flex-1 flex-col gap-0.5">

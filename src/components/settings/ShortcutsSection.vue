@@ -65,7 +65,7 @@ function addShortcut() {
           />
           <button
             type="button"
-            class="h-11 w-11 flex shrink-0 items-center justify-center rounded-xl text-gray-500 outline-none hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-teal-500 dark:hover:bg-white/10"
+            class="h-11 w-11 flex shrink-0 items-center justify-center rounded-xl text-gray-500 outline-none hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10"
             :aria-label="t('components.settings.ShortcutsSection.remove', { n: idx + 1 })"
             @click="store.remove(idx)"
           >

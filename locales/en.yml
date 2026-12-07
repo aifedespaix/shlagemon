@@ -1226,6 +1226,7 @@ components:
       autoHide:
         label: Automatically hide tooltips
         description: They close after a short delay. Disable to keep them until you click elsewhere.
+      palette: Colors
     GeneralSection:
       language: Language
       languageDescription: The game is available in French and English.
@@ -1239,6 +1240,13 @@ components:
       add: Add shortcut
       reset: Restore default shortcuts
       remove: Remove shortcut {n}
+    SettingsPalette:
+      label: Color palette
+      names:
+        magenta: Magenta
+        violet: Violet
+        gold: Gold
+        teal: Lagoon
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

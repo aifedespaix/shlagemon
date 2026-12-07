@@ -51,7 +51,7 @@ function onGame() {
 }
 
 // Pour focus-ring personnalisés UnoCSS only
-const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:focus-visible:ring-teal-300'
+const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:focus-visible:ring-brand-300'
 
 /**
  * Handles the context menu interaction on a navigation button.
@@ -199,8 +199,8 @@ const items = computed<NavItem[]>(() => [
         <span
           class="mode-glyph relative h-12 w-12 flex items-center justify-center border-2 rounded-full shadow-md transition-all duration-200 -mt-5 group-active:scale-95"
           :class="{
-            'border-teal-500 bg-teal-500 text-white shadow-teal-500/40 dark:border-teal-300 dark:bg-teal-300 dark:text-gray-900': gameState === 'game',
-            'border-teal-500 bg-gray-50 text-teal-600 dark:border-teal-300 dark:bg-gray-900 dark:text-teal-300': gameState === 'split',
+            'border-brand bg-brand text-brand-on shadow-brand/40': gameState === 'game',
+            'border-brand bg-gray-50 text-brand-ink dark:bg-gray-900': gameState === 'split',
             'border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500': gameState === 'hidden',
           }"
           aria-hidden="true"
@@ -214,7 +214,7 @@ const items = computed<NavItem[]>(() => [
         </span>
         <span
           class="text-[10px] font-semibold leading-none transition-colors"
-          :class="gameState === 'hidden' ? 'text-gray-500 dark:text-gray-400' : 'text-teal-600 dark:text-teal-300'"
+          :class="gameState === 'hidden' ? 'text-gray-500 dark:text-gray-400' : 'text-brand-ink'"
           aria-hidden="true"
         >{{ t(`components.layout.MobileMenu.mode.${gameState}`) }}</span>
       </button>
@@ -238,14 +238,14 @@ const items = computed<NavItem[]>(() => [
       >
         <!-- Trait de l'onglet actif, collé au bord haut de la barre -->
         <span
-          class="absolute left-1/2 top-0 h-0.5 rounded-full bg-teal-500 transition-all duration-200 -translate-x-1/2 dark:bg-teal-300"
+          class="absolute left-1/2 top-0 h-0.5 rounded-full bg-brand transition-all duration-200 -translate-x-1/2"
           :class="mobile.current === item.tab ? 'w-8 opacity-100' : 'w-0 opacity-0'"
           aria-hidden="true"
         />
         <span
           class="relative h-7 w-12 flex items-center justify-center rounded-full transition-colors duration-200"
           :class="mobile.current === item.tab
-            ? 'bg-teal-500/15 text-teal-600 dark:bg-teal-300/15 dark:text-teal-300'
+            ? 'bg-brand/15 text-brand-ink'
             : 'text-gray-500 dark:text-gray-400 group-active:bg-gray-200/70 dark:group-active:bg-gray-700/60'"
         >
           <IconShlagedex v-if="item.id === 'dex'" class="h-5 w-5" aria-hidden="true" />
@@ -259,7 +259,7 @@ const items = computed<NavItem[]>(() => [
         </span>
         <span
           class="text-[10px] leading-none transition-colors"
-          :class="mobile.current === item.tab ? 'font-semibold text-teal-600 dark:text-teal-300' : 'font-medium text-gray-500 dark:text-gray-400'"
+          :class="mobile.current === item.tab ? 'font-semibold text-brand-ink' : 'font-medium text-gray-500 dark:text-gray-400'"
           aria-hidden="true"
         >{{ item.short }}</span>
       </button>
