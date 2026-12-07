@@ -13,6 +13,8 @@ const props = withDefaults(defineProps<{
   badgeClick?: () => void
   /** Whether clicking the title folds the content. Defaults to `true`. */
   collapsible?: boolean
+  /** Shows a grab handle on the title bar and spreads these listeners on it. */
+  handle?: { listeners: Record<string, unknown>, armed: boolean, dragging: boolean }
 }>(), {
   collapsible: true,
 })
@@ -122,11 +124,18 @@ function clickPrevented(e: MouseEvent) {
   <div class="panel-wrapper" v-bind="$attrs" :class="wrapperClasses">
     <div
       v-if="props.title"
-      class="flex items-center justify-between p-2"
-      :class="titleClasses"
+      class="relative flex items-center justify-between p-2"
+      :class="[titleClasses, props.handle ? 'touch-none' : '']"
+      v-bind="props.handle?.listeners"
       @click="onTitleClick"
       @contextmenu.prevent="onTitleContextMenu"
     >
+      <div
+        v-if="props.handle"
+        class="panel-grip pointer-events-none absolute left-1/2 top-0.5 h-1 w-10 rounded-full transition-all duration-150 -translate-x-1/2"
+        :class="props.handle.armed ? 'bg-teal-400 w-14' : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
+        aria-hidden="true"
+      />
       <div class="flex items-center gap-1">
         <slot name="icon" />
         <span class="relative pr-4 font-bold">{{ props.title }}

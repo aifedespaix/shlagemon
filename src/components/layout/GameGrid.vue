@@ -7,6 +7,7 @@ import PanelInventory from '~/components/panel/Inventory.vue'
 import PanelMap from '~/components/panel/Map.vue'
 import PanelShlagedex from '~/components/panel/Shlagedex.vue'
 import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
+import { useSwipeHandle } from '~/composables/useSwipeHandle'
 import { TOOL_PANELS } from '~/type/layout'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
 
@@ -123,13 +124,52 @@ function toolAction(tool: ToolPanelId) {
   }
   if (committed.value.expanded === tool) {
     return {
-      icon: 'i-carbon-minimize',
+      icon: isMobile.value ? 'i-carbon-chevron-down' : 'i-carbon-minimize',
       label: t('components.layout.GameGrid.collapse', { panel: toolMeta.value[tool].title }),
     }
   }
   return {
-    icon: 'i-carbon-maximize',
+    icon: isMobile.value ? 'i-carbon-chevron-up' : 'i-carbon-fit-to-width',
     label: t('components.layout.GameGrid.expand', { panel: toolMeta.value[tool].title }),
+  }
+}
+
+/**
+ * Mobile only: dragging the title bar of the bottom tool up expands it, down
+ * brings it back. The panel follows the finger and the grip lights up once the
+ * release would trigger the action.
+ */
+const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
+  tool,
+  useSwipeHandle({
+    enabled: () => isMobile.value && tool !== 'achievements' && !!placementOf(tool),
+    allowed: () => committed.value.expanded === tool
+      ? ['down']
+      : ['up'],
+    onSwipe: () => layout.toggleExpanded(tool),
+  }),
+])) as Record<ToolPanelId, ReturnType<typeof useSwipeHandle>>
+
+function handleOf(tool: ToolPanelId) {
+  if (!isMobile.value || tool === 'achievements')
+    return undefined
+  const swipe = swipes[tool]
+  return { listeners: swipe.handlers, armed: swipe.armedDirection.value !== null, dragging: swipe.dragging.value }
+}
+
+/** Panel style, following the finger while its title bar is dragged. */
+function toolStyle(tool: ToolPanelId): CSSProperties {
+  const swipe = swipes[tool]
+  const style = panelStyle(tool)
+  if (!swipe.dragging.value)
+    return style
+  const limit = 90
+  const dy = Math.max(-limit, Math.min(limit, swipe.offset.value * 0.6))
+  return {
+    ...style,
+    transform: `translateY(${dy}px)`,
+    transition: 'none',
+    boxShadow: swipe.armedDirection.value ? '0 0 0 2px rgb(45 212 191 / 0.8)' : undefined,
   }
 }
 
@@ -179,7 +219,8 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
           'layout-covered': isCovered(tool),
           'layout-raised': placementOf(tool)?.layer === 'expanded',
         }"
-        :style="panelStyle(tool)"
+        :style="toolStyle(tool)"
+        :handle="handleOf(tool)"
         :inert="isCovered(tool) || undefined"
         role="region"
         :aria-label="toolMeta[tool].title"
