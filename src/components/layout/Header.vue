@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
-import { useTimeoutFn } from '@vueuse/core'
+import { useDark, useTimeoutFn, useToggle } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAudioStore } from '~/stores/audio'
@@ -9,6 +9,9 @@ const showSettings = ref(false)
 const showAudio = ref(false)
 const showDeveloper = ref(false)
 const showDevButton = import.meta.env.VITE_DEV_TOOLS === 'true'
+const isDark = useDark()
+const toggleDark = useToggle(isDark)
+const layout = useLayoutStore()
 const clickTimer = ref<Stoppable<[]> | null>(null)
 const audio = useAudioStore()
 const { t } = useI18n()
@@ -39,9 +42,9 @@ const audioIconClass = computed(() =>
 const headerClass = [
   'flex items-center justify-between',
   'bg-gray-50/80 dark:bg-gray-900/90',
-  'px-2 sm:px-3',
+  'h-9 min-h-9 gap-2 px-2 sm:h-11 sm:gap-4 sm:px-3',
+  'border-b border-gray-200/70 dark:border-gray-800',
   'backdrop-blur',
-  'shadow-xs',
   'transition-colors',
   'select-none',
   'z-50',
@@ -54,23 +57,40 @@ const pwaEnv = usePwaEnvironmentStore()
 <template>
   <header
     :id="headerId"
-    :style="{ height: '44px', minHeight: '44px', maxHeight: '44px' }"
     :class="headerClass"
     role="banner"
     :tabindex="-1"
     :aria-label="t('components.layout.Header.ariaLabel')"
   >
-    <div class="h-full min-w-0 flex items-center">
-      <img
-        src="/logo.webp"
-        :alt="t('components.layout.Header.logoAlt')"
-        class="block h-full w-auto select-none transition-transform duration-200 hover:scale-105"
-        draggable="false"
-        style="max-height:44px; min-height:44px;"
+    <!-- Logo : pastille carrée sur mobile, mot-symbole dès `sm` -->
+    <img
+      src="/favicon.png"
+      :alt="t('components.layout.Header.logoAlt')"
+      class="block h-6 w-6 shrink-0 select-none sm:hidden"
+      draggable="false"
+    >
+    <img
+      src="/logo.webp"
+      :alt="t('components.layout.Header.logoAlt')"
+      class="hidden h-7 w-auto shrink-0 select-none sm:block"
+      draggable="false"
+    >
+
+    <!-- Argent, niveau moyen, bonus et balles : lisibles d'un coup d'œil -->
+    <PanelPlayerInfos v-if="layout.showInfos" compact />
+    <div v-else class="flex-1" />
+
+    <nav class="flex shrink-0 items-center gap-0.5" :aria-label="t('components.layout.Header.actionsLabel')">
+      <UiButton
+        v-tooltip.bottom="t('components.ThemeToggle.toggle')"
+        type="icon"
+        :aria-label="t('components.ThemeToggle.toggle')"
+        :aria-pressed="isDark"
+        size="xs"
+        @click="toggleDark()"
       >
-    </div>
-    <nav class="h-full flex items-center gap-1" :aria-label="t('components.layout.Header.actionsLabel')">
-      <ThemeToggle />
+        <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
+      </UiButton>
 
       <UiButton
         v-tooltip.bottom="t('components.layout.Header.audio')"
@@ -111,8 +131,10 @@ const pwaEnv = usePwaEnvironmentStore()
       </UiButton>
       <DeveloperSettingsModal v-if="showDevButton" v-model="showDeveloper" />
 
-      <!-- Plein écran : même hauteur/largeur/visuel que les autres ! -->
-      <UiFullscreenToggle v-if="!pwaEnv.isTwa" />
+      <!-- Le plein écran n'a d'intérêt que sur grand écran : on libère la place sur mobile -->
+      <span v-if="!pwaEnv.isTwa" class="hidden sm:contents">
+        <UiFullscreenToggle />
+      </span>
     </nav>
   </header>
 </template>

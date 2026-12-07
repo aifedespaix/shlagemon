@@ -81,9 +81,13 @@ export const useLayoutStore = defineStore('layout', () => {
     return mainPanel.scene
   })
 
+  /** Whether the player's stats (money, level, balls…) are worth showing in the header. */
+  const showInfos = computed(() => ui.displayGamePanel || ui.displayZonePanel || tools.value.length > 0)
+
+  // The stats now live in the header: the grid no longer reserves a row for them.
   const layoutScene = computed<LayoutScene>(() => ({
     breakpoint: breakpoint.value,
-    showInfos: ui.displayGamePanel || ui.displayZonePanel || tools.value.length > 0,
+    showInfos: false,
     scene: scene.value,
     activity: activity.value,
     tools: tools.value,
@@ -148,6 +152,7 @@ export const useLayoutStore = defineStore('layout', () => {
     activity,
     scene,
     layoutScene,
+    showInfos,
     toggleExpanded,
     collapse,
   }

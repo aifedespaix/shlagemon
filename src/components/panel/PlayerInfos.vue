@@ -2,6 +2,7 @@
 import AnimatedNumber from '~/components/ui/AnimatedNumber.vue'
 import { ballHues } from '~/utils/ball'
 
+withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 const game = useGameStore()
 const dex = useShlagedexStore()
 const inventory = useInventoryStore()
@@ -20,10 +21,12 @@ const currentBallCount = computed(() => ballStore.current
 
 <template>
   <div
-    class="w-full inline-flex items-center justify-around gap-3 rounded bg-white p-1 text-xs font-mono dark:bg-gray-900"
-    sm="text-sm"
+    class="inline-flex items-center font-mono"
+    :class="compact
+      ? 'min-w-0 flex-1 justify-evenly gap-1.5 text-xs sm:justify-start sm:gap-4 sm:text-sm'
+      : 'w-full justify-around gap-3 rounded bg-white p-1 text-xs dark:bg-gray-900 sm:text-sm'"
   >
-    <span v-if="player.pseudo" class="min-w-0 flex items-center gap-1 font-bold">
+    <span v-if="player.pseudo" class="min-w-0 items-center gap-1 font-bold" :class="compact ? 'hidden md:flex' : 'flex'">
       {{ player.pseudo }}
       <div
         v-if="disease.active"
@@ -38,7 +41,7 @@ const currentBallCount = computed(() => ballStore.current
       :amount="game.shlagpur"
       currency="shlagpur"
     />
-    <div v-tooltip="t('components.panel.PlayerInfos.averageLevel')" class="min-w-0 flex items-center gap-1">
+    <div v-tooltip="t('components.panel.PlayerInfos.averageLevel')" class="min-w-0 items-center gap-1" :class="compact ? 'hidden min-[420px]:flex' : 'flex'">
       <IconXp class="h-4 w-4" />
       <AnimatedNumber class="shrink-0 font-bold" :value="Number(dex.averageLevel.toFixed(1))" :precision="1" />
     </div>
