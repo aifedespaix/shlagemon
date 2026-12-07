@@ -114,13 +114,6 @@ const maxHp = computed(() => dex.maxHp(props.mon))
         @faint-anim-end="onAnimationEnd"
       />
 
-      <BattleMonLevelIndicator
-        class="absolute left-0"
-        :class="props.levelPosition === 'top' ? 'top-0' : 'bottom-0'"
-        :level="props.mon.lvl"
-        :pulsing="pulsing"
-      />
-
       <BattleMonNameRow
         :name="t(props.mon.base.name)"
         :owned="props.owned"
@@ -133,6 +126,9 @@ const maxHp = computed(() => dex.maxHp(props.mon))
           : t('components.battle.Shlagemon.ownedTooltip')"
         :shiny-label="t('components.battle.Shlagemon.ownedShinyLabel')"
       >
+        <template #level>
+          <BattleMonLevelIndicator :level="props.mon.lvl" :pulsing="pulsing" />
+        </template>
         <template #anchor>
           <BattleMonFloatingNumbers :entries="entries" @end="remove" />
         </template>

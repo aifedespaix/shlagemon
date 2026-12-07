@@ -7,8 +7,8 @@ const props = withDefaults(defineProps<Props>(), { pulsing: false })
 </script>
 
 <template>
-  <div class="text-sm font-bold" :class="{ 'lvl-up': props.pulsing }">
-    lvl {{ props.level }}
+  <div class="rounded-full bg-black/15 px-1.5 text-xs font-bold leading-5 tabular-nums dark:bg-white/15" :class="{ 'lvl-up': props.pulsing }">
+    Nv {{ props.level }}
   </div>
 </template>
 

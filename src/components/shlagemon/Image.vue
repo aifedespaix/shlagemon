@@ -21,7 +21,7 @@ const src = computed(() => `/shlagemons/${props.id}/${props.id}.webp`)
     :widths="props.widths"
     :formats="props.formats"
     sizes="(max-width:640px) 100vw, 384px"
-    class="h-full max-w-sm w-full"
+    class="block h-full max-h-full max-w-sm min-h-0 w-full"
     :class="{ 'is-shiny': props.shiny }"
   />
 </template>

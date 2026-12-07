@@ -81,12 +81,12 @@ function onAnimationEnd() {
 
 <template>
   <div class="relative h-full max-h-[34svh] w-full overflow-hidden md:max-h-none" :class="props.flipped ? '-scale-x-100' : ''">
-    <div ref="hitEl" class="h-full w-full" :class="{ 'hit-flash': props.flash }">
+    <div ref="hitEl" class="h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
       <ShlagemonImage
         :id="props.id"
         :alt="props.alt"
         :shiny="props.shiny"
-        class="min-h-25"
+        class="max-h-full"
         :class="{ faint: props.fainted }"
         @animationend="onAnimationEnd"
       />
