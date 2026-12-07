@@ -1320,6 +1320,18 @@ components:
       view: View statistic
     XpBar:
       experience: Experience
+    OwnedBall:
+      owned: Owned
+      shinyYes: 'Shiny: yes'
+      shinyNo: 'Shiny: no'
+      rarity: Rarity {n}
+      rarityMax: Rarity {n} (max)
+    TypeIcon:
+      weakTo: Weak to
+      resists: Resists
+      strongAgainst: Strong against
+      none: none
+      hint: '{name} type'
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond

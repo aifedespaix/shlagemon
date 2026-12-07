@@ -10,6 +10,7 @@
  */
 import type { GameSave } from '~/utils/save-code'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { safeFocus } from '~/utils/focus'
 import { applySave, importSave } from '~/utils/save-code'
 
 /** === Composables & i18n ============================================== */
@@ -83,7 +84,7 @@ const { isOverDropZone } = useDropZone(dropZoneRef, (files) => {
 /** === Lifecycle ======================================================== */
 onMounted(() => {
   // Announce page context to SR users & place focus
-  titleRef.value?.focus()
+  safeFocus(titleRef.value)
 })
 
 /** === Handlers ========================================================= */
@@ -183,11 +184,11 @@ async function handleFile(file: File) {
 watch(showConfirm, (open) => {
   if (open) {
     previouslyFocused.value = document.activeElement as HTMLElement | null
-    nextTick(() => confirmButtonRef.value?.focus())
+    nextTick(() => safeFocus(confirmButtonRef.value))
   }
   else {
     acknowledgeOverwrite.value = false
-    previouslyFocused.value?.focus()
+    safeFocus(previouslyFocused.value)
   }
 })
 

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import { safeFocus } from '~/utils/focus'
 
 /** Titre + focale + SEO noindex pour une 404 SPA. */
 const router = useRouter()
@@ -84,7 +85,7 @@ async function copyDebug(): Promise<void> {
 onMounted(() => {
   // Focus accessible
   // petit timeout pour laisser le DOM/transition se stabiliser
-  window.setTimeout(() => h1Ref.value?.focus(), 0)
+  window.setTimeout(safeFocus, 0, h1Ref.value)
   // Raccourcis clavier utiles
   window.addEventListener('keydown', onKeydown)
 })

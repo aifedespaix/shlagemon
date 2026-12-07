@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { safeFocus } from '~/utils/focus'
 
 interface PwaUpdateStore {
   needRefresh: boolean
@@ -20,7 +21,7 @@ watch(
   async (val) => {
     if (val) {
       await nextTick()
-      reloadBtnRef.value?.focus()
+      safeFocus(reloadBtnRef.value)
     }
     else {
       isUpdating.value = false

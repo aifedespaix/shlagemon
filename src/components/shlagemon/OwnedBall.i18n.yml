@@ -1,0 +1,12 @@
+fr:
+  owned: Possédé
+  shinyYes: 'Shiny : oui'
+  shinyNo: 'Shiny : non'
+  rarity: 'Rareté {n}'
+  rarityMax: 'Rareté {n} (maximale)'
+en:
+  owned: Owned
+  shinyYes: 'Shiny: yes'
+  shinyNo: 'Shiny: no'
+  rarity: 'Rarity {n}'
+  rarityMax: 'Rarity {n} (max)'

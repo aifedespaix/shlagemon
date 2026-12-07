@@ -78,11 +78,11 @@ watch(() => feedback.lastReward, (reward) => {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :global(html:not(.reduce-motion-off)) .reward-pop {
+  :global(html:not(.reduce-motion-off) .reward-pop) {
     animation: none;
   }
 }
-:global(html.reduce-motion) .reward-pop {
+:global(html.reduce-motion .reward-pop) {
   animation: none;
 }
 </style>

@@ -49,7 +49,8 @@ describe('battle round enemy owned indicator', () => {
     })
     await nextTick()
     const enemyCard = wrapper.findAllComponents(BattleInfoCard).find(c => c.props('side') === 'enemy')!
-    expect(enemyCard.props('statusKind')).toBe('owned')
+    expect(enemyCard.props('owned')).toEqual({ shiny: true, rarity: 100 })
+    expect(enemyCard.props('statusLabel')).toBeFalsy()
     wrapper.unmount()
     vi.useRealTimers()
   })
