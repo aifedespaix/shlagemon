@@ -31,7 +31,11 @@ const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
 
-const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene))
+const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene), (from, to) =>
+  // Same scene and activity: only the tools around it changed, the scene is resized.
+  from.breakpoint === to.breakpoint && from.scene === to.scene && from.activity === to.activity
+    ? 'resize'
+    : 'switch')
 const grid = computed(() => computeLayoutGrid(committed.value))
 const isMobile = computed(() => committed.value.breakpoint === 'mobile')
 

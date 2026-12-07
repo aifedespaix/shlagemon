@@ -21,6 +21,25 @@
   object-position: top center;
 }
 
+/*
+ * Only the tools around the scene changed (a panel opens, closes, grows or
+ * shrinks): the scene is resized, never zoomed. Its snapshot keeps its natural
+ * size (no `cover` scaling, which produced a blurry zoom) and the morphing box
+ * only reveals or hides it, so the bottom of the scene unfolds. Only the new
+ * snapshot is shown, laid out at its final size. Scene or activity changes
+ * keep the cross-fade above.
+ */
+html[data-layout-change='resize']::view-transition-old(layout-scene) {
+  display: none;
+}
+
+html[data-layout-change='resize']::view-transition-new(layout-scene) {
+  object-fit: none;
+  object-position: top center;
+  animation: none;
+  opacity: 1;
+}
+
 /* Activities grow from the scene and shrink back into it. */
 ::view-transition-new(layout-activity):only-child {
   animation: layout-zoom-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;

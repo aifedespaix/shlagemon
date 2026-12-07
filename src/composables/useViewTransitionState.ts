@@ -23,11 +23,15 @@ function supportsViewTransitions(doc: Document): doc is Document & ViewTransitio
  *
  * @param source - Value to follow.
  * @param key - Serializes the value; a transition runs only when it changes.
+ * @param kind - Optional: names the kind of change between two values. It is
+ * exposed as `data-layout-change` on `<html>` while the transition runs, so
+ * the CSS can adapt the animation.
  * @returns The committed value, to render from.
  */
 export function useViewTransitionState<T>(
   source: WatchSource<T>,
   key: (value: T) => string,
+  kind?: (from: T, to: T) => string,
 ): Readonly<ShallowRef<T>> {
   const read = () => toValue(source)
   const committed = shallowRef(read())
@@ -47,10 +51,18 @@ export function useViewTransitionState<T>(
     }
     // The callback reads the latest value: when changes chain quickly, an
     // interrupted transition still lands on the right state.
-    document.startViewTransition(async () => {
+    const root = document.documentElement
+    const transition = document.startViewTransition(async () => {
+      const previous = committed.value
       commit()
+      if (kind)
+        root.dataset.layoutChange = kind(previous, committed.value)
       await nextTick()
-    })
+    }) as { finished?: Promise<unknown> }
+    const clear = () => {
+      delete root.dataset.layoutChange
+    }
+    transition.finished?.then(clear, clear)
   })
 
   return committed
