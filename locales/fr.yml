@@ -857,6 +857,14 @@ components:
         hidden: Masqué
     TitledPanel:
       exit: Quitter
+    FightStrip:
+      back: Revenir au combat
+      hp: '{name} {hp} sur {max} PV'
+      noEnemy: Aucun ennemi
+      ko: K.O.
+      danger: Danger, PV bas
+      defeated: Vaincu
+      capture: Capture…
   map:
     ArrowButton:
       prev: Précédent

@@ -117,6 +117,7 @@ export const useLayoutStore = defineStore('layout', () => {
     tools: tools.value,
     expanded: expanded.value,
     railed: railed.value,
+    fightStrip: ui.isMobile && !!expanded.value && mainPanel.isBattle && !activity.value,
   }))
 
   /**

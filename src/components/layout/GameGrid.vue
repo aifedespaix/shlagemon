@@ -533,6 +533,12 @@ useEventListener('keydown', (event) => {
       <PanelActivity :kind="committed.activity" class="flex-1" />
     </UiPanelWrapper>
 
+    <LayoutFightStrip
+      v-if="isMobile && placementOf('strip')"
+      class="layout-panel"
+      :style="panelStyle('strip')"
+    />
+
     <InventoryWearableItemModal />
     <MultiExpModal />
     <ShlagemonEvolutionModal />

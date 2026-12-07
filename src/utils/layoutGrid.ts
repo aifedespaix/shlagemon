@@ -100,6 +100,12 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   const rows: string[] = []
   if (scene.showInfos)
     rows.push('auto')
+  // Expanded tool over a running fight: a thin strip keeps both HP bars in sight.
+  const stripRow = scene.fightStrip && tool && scene.expanded === tool
+    ? rows.length + 1
+    : null
+  if (stripRow)
+    rows.push('auto')
   const top = rows.length + 1
   rows.push(bottomTool ? MOBILE_HALF_ROW : FULL_ROW)
   if (bottomTool)
@@ -119,6 +125,12 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
     raw.infos = {
       rect: full(1, 2),
       layer: 'base',
+    }
+  }
+  if (stripRow) {
+    raw.strip = {
+      rect: full(stripRow, stripRow + 1),
+      layer: 'expanded',
     }
   }
   if (scene.scene)

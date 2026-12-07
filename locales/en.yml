@@ -854,6 +854,14 @@ components:
         hidden: Hidden
     TitledPanel:
       exit: Leave
+    FightStrip:
+      back: Back to the fight
+      hp: '{name} {hp} of {max} HP'
+      noEnemy: No enemy
+      ko: K.O.
+      danger: Danger, low HP
+      defeated: Defeated
+      capture: Capturing…
   map:
     ArrowButton:
       prev: Previous

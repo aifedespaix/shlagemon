@@ -227,6 +227,16 @@ watch(() => displayedPlayer.value.xp + displayedPlayer.value.lvl * 1e9, (next, p
   if (next > prev)
     reactPlayer('xp')
 })
+// Publie l'état du combat pour le bandeau affiché quand un outil passe en plein écran.
+const hud = useBattleHudStore()
+watchEffect(() => {
+  hud.publish({
+    player: { mon: displayedPlayer.value, hp: playerHp.value, maxHp: playerMaxHp.value },
+    enemy: { mon: displayedEnemy.value, hp: enemyHp.value, maxHp: enemyMaxHp.value },
+    capturing: capturing.value,
+  })
+})
+onBeforeUnmount(() => hud.clear())
 watch(capturing, (val) => {
   if (val)
     reactEnemy('capture')

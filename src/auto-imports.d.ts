@@ -186,6 +186,7 @@ declare global {
   const useBattleCore: typeof import('./composables/useBattleCore').useBattleCore
   const useBattleEffects: typeof import('./composables/battleEngine').useBattleEffects
   const useBattleFeedbackStore: typeof import('./stores/battleFeedback').useBattleFeedbackStore
+  const useBattleHudStore: typeof import('./stores/battleHud').useBattleHudStore
   const useBattleItemCooldownStore: typeof import('./stores/battleItemCooldown').useBattleItemCooldownStore
   const useBattleStatsStore: typeof import('./stores/battleStats').useBattleStatsStore
   const useBattleStore: typeof import('./stores/battle').useBattleStore
@@ -520,6 +521,9 @@ declare global {
   export type { BattleRewardEvent } from './stores/battleFeedback'
   import('./stores/battleFeedback')
   // @ts-ignore
+  export type { BattleHudSide, BattleHudState } from './stores/battleHud'
+  import('./stores/battleHud')
+  // @ts-ignore
   export type { BreedingJob, BreedingState } from './stores/breeding'
   import('./stores/breeding')
   // @ts-ignore
@@ -741,6 +745,7 @@ declare module 'vue' {
     readonly useBattleCore: UnwrapRef<typeof import('./composables/useBattleCore')['useBattleCore']>
     readonly useBattleEffects: UnwrapRef<typeof import('./composables/battleEngine')['useBattleEffects']>
     readonly useBattleFeedbackStore: UnwrapRef<typeof import('./stores/battleFeedback')['useBattleFeedbackStore']>
+    readonly useBattleHudStore: UnwrapRef<typeof import('./stores/battleHud')['useBattleHudStore']>
     readonly useBattleItemCooldownStore: UnwrapRef<typeof import('./stores/battleItemCooldown')['useBattleItemCooldownStore']>
     readonly useBattleStatsStore: UnwrapRef<typeof import('./stores/battleStats')['useBattleStatsStore']>
     readonly useBattleStore: UnwrapRef<typeof import('./stores/battle')['useBattleStore']>

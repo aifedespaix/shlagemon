@@ -42,7 +42,7 @@ export const TOOL_PANELS = [
 export type ToolPanelId = typeof TOOL_PANELS[number]
 
 /** Every panel placed on the layout grid. */
-export type LayoutPanelId = 'infos' | 'scene' | 'activity' | 'rail' | ToolPanelId
+export type LayoutPanelId = 'infos' | 'scene' | 'activity' | 'rail' | 'strip' | ToolPanelId
 
 /** Screen family, each one has its own grid. */
 export type LayoutBreakpoint = 'mobile' | 'desktop'
@@ -68,6 +68,8 @@ export interface LayoutScene {
   expanded: ToolPanelId | null
   /** Desktop: whether the left column is reduced to its icon rail. */
   railed: boolean
+  /** Mobile: a fight runs behind an expanded tool, a strip above it keeps the HP in sight. */
+  fightStrip?: boolean
 }
 
 /** Position of one panel on the grid. */

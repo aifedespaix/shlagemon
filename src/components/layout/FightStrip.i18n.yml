@@ -1,0 +1,16 @@
+fr:
+  back: Revenir au combat
+  hp: '{name} {hp} sur {max} PV'
+  noEnemy: Aucun ennemi
+  ko: K.O.
+  danger: Danger, PV bas
+  defeated: Vaincu
+  capture: Capture…
+en:
+  back: Back to the fight
+  hp: '{name} {hp} of {max} HP'
+  noEnemy: No enemy
+  ko: K.O.
+  danger: Danger, low HP
+  defeated: Defeated
+  capture: Capturing…
