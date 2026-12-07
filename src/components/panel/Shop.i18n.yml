@@ -2,7 +2,9 @@ fr:
   title: Boutique
   details: Détails
   buy: 'Acheter x{qty} pour'
-  back: Retour dans le rayon
+  back: Fermer
+  notEnough: Pas assez de fonds pour cette quantité
+  categories: Catégories
   exit: Quitter la boutique
   bought: 'Vous avez acheté {qty} × {item} pour {cost} {currency}'
   category:
@@ -15,7 +17,9 @@ en:
   title: Shop
   details: Details
   buy: 'Buy x{qty} for'
-  back: Put back
+  back: Close
+  notEnough: Not enough funds for this quantity
+  categories: Categories
   exit: Leave the shop
   bought: 'You bought {qty} × {item} for {cost} {currency}'
   category:

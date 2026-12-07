@@ -138,80 +138,88 @@ function openLaboratory() {
 </script>
 
 <template>
-  <div class="actions-grid grid w-full gap-2 p-1" md="gap-3 p-2">
-    <UiNavigationButton
-      v-if="shopPoi"
-      icon="i-carbon:shopping-bag"
-      :label="t('components.village.ZoneActions.shop')"
-      class="bg-green-600 text-white dark:bg-green-700"
-      hover="bg-green-700 dark:bg-green-800"
-      :disabled="arena.inBattle"
-      @click="panel.showShop()"
-    />
-    <UiNavigationButton
-      v-if="miniGamePoi"
-      icon="i-carbon:game-console"
-      :label="t('components.village.ZoneActions.minigame')"
-      class="bg-violet-600 text-white dark:bg-violet-700"
-      hover="bg-violet-700 dark:bg-violet-800"
-      :disabled="arena.inBattle"
-      @click="openMinigame"
-    />
-    <UiNavigationButton
-      v-if="hasArena && canOpenArena"
-      icon="i-mdi:sword-cross"
-      :label="t('components.village.ZoneActions.arena')"
-      class="bg-red-600 text-white dark:bg-red-700"
-      hover="bg-red-700 dark:bg-red-800"
-      :disabled="arena.inBattle"
-      @click="openArena"
-    />
-    <UiNavigationButton
-      v-if="hasDojo"
-      icon="i-mdi:school"
-      :label="t('components.village.ZoneActions.dojo')"
-      :disabled="arena.inBattle"
-      @click="openDojo"
-    />
-    <UiNavigationButton
-      v-if="hasPoulailler"
-      icon="i-game-icons:bird-house"
-      :label="t('components.village.ZoneActions.henhouse')"
-      :disabled="arena.inBattle"
-      @click="openPoulailler"
-    />
-    <UiNavigationButton
-      v-if="hasBreeding"
-      icon="i-mdi:heart-plus"
-      :label="t('components.village.ZoneActions.breeding')"
-      :disabled="arena.inBattle"
-      @click="openBreeding"
-    />
-    <UiNavigationButton
-      v-if="hasLaboratory"
-      icon="i-mdi:flask"
-      :label="t('components.village.ZoneActions.laboratory')"
-      :disabled="arena.inBattle"
-      @click="openLaboratory"
-    />
-    <UiNavigationButton
+  <div class="w-full flex flex-col gap-2 p-1" md="gap-3 p-2">
+    <VillagePlaceCard
       v-if="hasKing && !progress.isKingDefeated(zone.current.id) && progress.canFightKing(zone.current.id)"
+      hero
+      tone="amber"
       icon="i-game-icons:crown"
       :label="t('components.village.ZoneActions.fightKing', { label: kingLabel })"
+      :hint="t('components.village.ZoneActions.fightKingHint')"
       :disabled="arena.inBattle"
       @click="fightKing"
     />
     <div
       v-else-if="hasKing && progress.isKingDefeated(zone.current.id)"
-      class="flex-center text-xs font-bold"
+      class="flex items-center justify-center gap-2 rounded-2xl bg-amber-100 p-2 text-sm text-amber-800 font-bold dark:bg-amber-900/40 dark:text-amber-200"
     >
+      <span class="i-game-icons:crown h-5 w-5" aria-hidden="true" />
       {{ t('components.village.ZoneActions.kingDefeated', { label: kingLabel.charAt(0).toUpperCase() + kingLabel.slice(1), suffix: kingLabel === 'reine' ? 'e' : '' }) }}
+    </div>
+    <div class="grid gap-2" md="grid-cols-2 gap-3">
+      <VillagePlaceCard
+        v-if="shopPoi"
+        tone="green"
+        icon="i-carbon:shopping-bag"
+        :label="t('components.village.ZoneActions.shop')"
+        :hint="t('components.village.ZoneActions.shopHint')"
+        :disabled="arena.inBattle"
+        @click="panel.showShop()"
+      />
+      <VillagePlaceCard
+        v-if="hasArena && canOpenArena"
+        tone="red"
+        icon="i-mdi:sword-cross"
+        :label="t('components.village.ZoneActions.arena')"
+        :hint="t('components.village.ZoneActions.arenaHint')"
+        :disabled="arena.inBattle"
+        @click="openArena"
+      />
+      <VillagePlaceCard
+        v-if="miniGamePoi"
+        tone="violet"
+        icon="i-carbon:game-console"
+        :label="t('components.village.ZoneActions.minigame')"
+        :hint="t('components.village.ZoneActions.minigameHint')"
+        :disabled="arena.inBattle"
+        @click="openMinigame"
+      />
+      <VillagePlaceCard
+        v-if="hasDojo"
+        tone="sky"
+        icon="i-mdi:school"
+        :label="t('components.village.ZoneActions.dojo')"
+        :hint="t('components.village.ZoneActions.dojoHint')"
+        :disabled="arena.inBattle"
+        @click="openDojo"
+      />
+      <VillagePlaceCard
+        v-if="hasPoulailler"
+        tone="amber"
+        icon="i-game-icons:bird-house"
+        :label="t('components.village.ZoneActions.henhouse')"
+        :hint="t('components.village.ZoneActions.henhouseHint')"
+        :disabled="arena.inBattle"
+        @click="openPoulailler"
+      />
+      <VillagePlaceCard
+        v-if="hasBreeding"
+        tone="pink"
+        icon="i-mdi:heart-plus"
+        :label="t('components.village.ZoneActions.breeding')"
+        :hint="t('components.village.ZoneActions.breedingHint')"
+        :disabled="arena.inBattle"
+        @click="openBreeding"
+      />
+      <VillagePlaceCard
+        v-if="hasLaboratory"
+        tone="violet"
+        icon="i-mdi:flask"
+        :label="t('components.village.ZoneActions.laboratory')"
+        :hint="t('components.village.ZoneActions.laboratoryHint')"
+        :disabled="arena.inBattle"
+        @click="openLaboratory"
+      />
     </div>
   </div>
 </template>
-
-<style scoped>
-.actions-grid {
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-}
-</style>

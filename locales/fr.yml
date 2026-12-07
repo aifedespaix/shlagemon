@@ -869,7 +869,7 @@ components:
       title: Boutique
       details: Détails
       buy: Acheter x{qty} pour
-      back: Retour dans le rayon
+      back: Fermer
       exit: Quitter la boutique
       bought: Vous avez acheté {qty} × {item} pour {cost} {currency}
       category:
@@ -878,6 +878,8 @@ components:
         utility: Utilitaire
         activable: Activable
         battle: Combat
+      notEnough: Pas assez de fonds pour cette quantité
+      categories: Catégories
     Village:
       exit: Quitter le Village
     Zone:
@@ -1227,6 +1229,14 @@ components:
       kingDefeated: '{label} vaincu{suffix} !'
       dojo: Dojo
       laboratory: Laboratoire
+      shopHint: Acheter balls, potions et objets
+      minigameHint: Tenter ta chance
+      arenaHint: Affronter le champion pour un badge
+      dojoHint: Entraîner tes Shlagémon
+      henhouseHint: Œufs et éclosions
+      breedingHint: Faire naître de nouveaux Shlagémon
+      laboratoryHint: Fusions et expériences
+      fightKingHint: Un combat décisif t'attend
     Map:
       ariaLabel: Carte du village
   zone:
@@ -1246,6 +1256,11 @@ components:
       center: Centrer la carte
     MarkerIcon:
       allShiny: Tous en version shiny
+  shop:
+    ItemDetail:
+      unitPrice: Prix unitaire
+      less: Moins
+      more: Plus
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
