@@ -215,8 +215,12 @@ export const useLayoutStore = defineStore('layout', () => {
       toggleExpanded(expanded.value)
   }
 
+  // Switching from one bottom tool to another keeps the expanded state on mobile.
   watch(() => mobile.current, () => {
-    expandedTool.value = null
+    const keep = ui.isMobile && !!expandedTool.value && !!mobileTool.value
+    expandedTool.value = keep
+      ? mobileTool.value
+      : null
   })
   watch(breakpoint, () => {
     expandedTool.value = null

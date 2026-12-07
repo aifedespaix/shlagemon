@@ -91,6 +91,11 @@ describe('layout store — activities on mobile', () => {
     layout.toggleExpanded('map')
     mobile.set('inventory')
     await nextTick()
+    // switching tool keeps the expanded state
+    expect(layout.expanded).toBe('inventory')
+
+    mobile.set('game')
+    await nextTick()
     expect(layout.expanded).toBeNull()
 
     window.matchMedia = originalMatchMedia
