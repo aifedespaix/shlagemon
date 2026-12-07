@@ -18,7 +18,6 @@ const player = usePlayerStore()
 const interfaceStore = useInterfaceStore()
 const { t } = useI18n()
 const { showVillagesOnMap } = storeToRefs(interfaceStore)
-const info = useZoneInfoStore()
 
 const mapRef = ref<InstanceType<typeof VillageMap> | null>(null)
 const activePoiId = ref<string | null>(null)
@@ -127,7 +126,7 @@ function leaveVillage() {
 
 <template>
   <LayoutTitledPanel
-    :title="info.hasMultipleZones ? t(zone.current.name) : ''"
+    :title="t(zone.current.name)"
     :exit-text="t('components.panel.Village.exit')"
     @exit="leaveVillage"
   >
@@ -145,8 +144,20 @@ function leaveVillage() {
         @select="onPoi"
       />
     </div>
-    <div v-else class="flex flex-col items-center gap-2">
+    <div v-else class="tiny-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
       <ZoneActions />
     </div>
+    <template #footer>
+      <UiButton
+        type="danger"
+        variant="outline"
+        size="lg"
+        class="w-full flex gap-2"
+        @click="leaveVillage"
+      >
+        <div class="i-carbon:exit" />
+        {{ t('components.panel.Village.exit') }}
+      </UiButton>
+    </template>
   </LayoutTitledPanel>
 </template>

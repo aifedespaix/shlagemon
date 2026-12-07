@@ -4,11 +4,9 @@
  * It exposes the available categories, the active tab index and
  * a list of tab descriptors used by UiTabs.
  */
-import type { Item, ItemCategory } from '~/type/item'
-import ShopItemCard from '~/components/shop/ItemCard.vue'
-import UiButton from '~/components/ui/Button.vue'
+import type { ItemCategory } from '~/type/item'
 
-export function useShopTabs(selectItem: (item: Item) => void) {
+export function useShopTabs() {
   const zone = useZoneStore()
   const filter = useShopFilterStore()
   const { t } = useI18n()
@@ -92,52 +90,17 @@ export function useShopTabs(selectItem: (item: Item) => void) {
     })
   }
 
-  const tabs = computed(() =>
-    categories.value.map(cat => ({
-      label: cat.label,
-      component: defineComponent({
-        name: `ShopTab_${cat.value}`,
-        setup() {
-          const list = getList(cat.value)
-          return () => h(
-            'div',
-            {
-              class:
-                'tiny-scrollbar grid xl:grid-cols-2 3xl:grid-cols-3 gap-2 overflow-y-auto overflow-x-hidden p-1 auto-rows-min',
-            },
-            list.value.map(item => h(
-              ShopItemCard,
-              {
-                item,
-                class: 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800',
-                onClick: () => selectItem(item),
-              },
-              {
-                default: () => h(
-                  UiButton,
-                  {
-                    class: 'ml-auto text-xs',
-                    onClick: (e: Event) => {
-                      e.stopPropagation()
-                      selectItem(item)
-                    },
-                  },
-                  () => t('components.panel.Shop.details'),
-                ),
-              },
-            )),
-          )
-        },
-      }),
-    })),
-  )
+  const visibleItems = computed(() => {
+    const cat = categories.value[activeTab.value]?.value
+    return getList(cat ?? 'all').value
+  })
 
   const filteredShopItems = getList('all')
 
   return {
     activeTab,
     availableCategories,
-    tabs,
+    visibleItems,
     filteredShopItems,
   }
 }

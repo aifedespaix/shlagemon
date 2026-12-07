@@ -1,20 +1,36 @@
 fr:
   shop: Magasin
+  shopHint: Acheter balls, potions et objets
   minigame: Mini-jeu
+  minigameHint: Tenter ta chance
   arena: Arène
+  arenaHint: Affronter le champion pour un badge
   dojo: Dojo
+  dojoHint: Entraîner tes Shlagémon
   henhouse: Poulailler
+  henhouseHint: Œufs et éclosions
   breeding: Élevage
+  breedingHint: Faire naître de nouveaux Shlagémon
   laboratory: Laboratoire
+  laboratoryHint: Fusions et expériences
   fightKing: 'Défier la {label} de la zone'
+  fightKingHint: Un combat décisif t'attend
   kingDefeated: '{label} vaincu{suffix} !'
 en:
   shop: Shop
+  shopHint: Buy balls, potions and items
   minigame: Minigame
+  minigameHint: Try your luck
   arena: Arena
+  arenaHint: Face the champion for a badge
   dojo: Dojo
+  dojoHint: Train your Shlagémon
   henhouse: Henhouse
+  henhouseHint: Eggs and hatching
   breeding: Breeding
+  breedingHint: Bring new Shlagémon into the world
   laboratory: Laboratory
+  laboratoryHint: Fusions and experiments
   fightKing: 'Challenge the {label} of the zone'
+  fightKingHint: A decisive fight awaits
   kingDefeated: '{label} defeated!'
