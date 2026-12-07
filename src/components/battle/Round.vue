@@ -426,6 +426,7 @@ function onMouseLeave() {
 const { start: resetCursorClicked } = useTimeoutFn(() => (cursorClicked.value = false), 120, { immediate: false })
 
 const enemyArea = ref<HTMLElement | null>(null)
+const sceneEl = ref<HTMLElement | null>(null)
 
 function onClick(e: MouseEvent) {
   if (!canClickAttack.value)
@@ -445,7 +446,7 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div class="scene relative w-full flex-1 overflow-hidden rounded-lg">
+  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg">
     <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
 
     <div class="absolute inset-x-0 top-0 z-20">
@@ -540,7 +541,8 @@ function onClick(e: MouseEvent) {
           :enemy-hp="enemyHp"
           :player-hp="playerHp"
           :stop-battle="stopBattle"
-          :overlay-target="enemyArea"
+          :overlay-target="sceneEl"
+          :enemy-area="enemyArea"
           @update:capturing="capturing = $event"
           @finished="onCaptureEnd"
         />

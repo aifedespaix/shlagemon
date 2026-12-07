@@ -18,8 +18,10 @@ const props = defineProps<{
   enemyHp: number
   playerHp: number
   stopBattle: () => void
-  /** Zone de l'ennemi dans laquelle l'animation est téléportée. */
+  /** Scène de combat dans laquelle l'animation est téléportée. */
   overlayTarget?: HTMLElement | null
+  /** Zone de l'ennemi : point d'arrivée de la balle. */
+  enemyArea?: HTMLElement | null
 }>()
 const emit = defineEmits<{
   (e: 'finished', success: boolean): void
@@ -27,11 +29,18 @@ const emit = defineEmits<{
   (e: 'update:capturing', value: boolean): void
 }>()
 
-type Phase = 'idle' | 'shrink' | 'shake' | 'escape' | 'caught'
+type Phase = 'idle' | 'throw' | 'land' | 'shake' | 'escape' | 'caught'
 
-const SHRINK_MS = 300
-const SHAKE_MS = 360
-const END_MS = 500
+/** Vol de la balle, du bas de la scène jusqu'à l'ennemi. */
+const THROW_MS = 750
+/** Le mon est aspiré dans la balle. */
+const LAND_MS = 380
+/** Pause avant la première secousse. */
+const SETTLE_MS = 200
+/** Une secousse et son temps de repos. */
+const SHAKE_MS = 750
+/** Durée du « boum » (capture) ou de l'ouverture (fuite) avant la fin. */
+const END_MS = 650
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
@@ -50,6 +59,50 @@ const capturedEnemy = ref<DexShlagemon | null>(null)
 const usedBall = ref(ball.value)
 const cooldown = ref(false)
 const timers: ReturnType<typeof setTimeout>[] = []
+/** Points de départ et d'arrivée de la balle, en pixels dans la scène. */
+const path = ref({
+  sx: 0,
+  sy: 0,
+  ex: 0,
+  ey: 0,
+  ew: 0,
+  eh: 0,
+})
+
+/** Mesure le trajet : départ en bas au milieu de la scène, arrivée au centre de l'ennemi. */
+function measurePath() {
+  const scene = props.overlayTarget
+  const area = props.enemyArea
+  if (!scene || !area) {
+    path.value = {
+      sx: 0,
+      sy: 0,
+      ex: 0,
+      ey: 0,
+      ew: 0,
+      eh: 0,
+    }
+    return
+  }
+  const s = scene.getBoundingClientRect()
+  const a = area.getBoundingClientRect()
+  path.value = {
+    sx: s.width / 2,
+    sy: s.height * 0.94,
+    ex: a.left - s.left + a.width / 2,
+    ey: a.top - s.top + a.height * 0.55,
+    ew: a.width,
+    eh: a.height,
+  }
+}
+const pathStyle = computed(() => ({
+  '--sx': `${path.value.sx}px`,
+  '--sy': `${path.value.sy}px`,
+  '--ex': `${path.value.ex}px`,
+  '--ey': `${path.value.ey}px`,
+  '--ew': `${path.value.ew}px`,
+  '--eh': `${path.value.eh}px`,
+}))
 
 const busy = computed(() => phase.value !== 'idle')
 const ballDisabled = computed(() =>
@@ -66,7 +119,7 @@ const ballSaturation = computed(() =>
 )
 
 const label = computed(() => {
-  if (phase.value === 'shrink' || phase.value === 'shake')
+  if (phase.value === 'throw' || phase.value === 'land' || phase.value === 'shake')
     return t('components.battle.Capture.label.capturing')
   if (phase.value === 'caught')
     return t('components.battle.Capture.caught')
@@ -142,27 +195,38 @@ function open() {
   capturedEnemy.value = props.enemy
   usedBall.value = ball.value
   const success = rollCapture(props.enemy, ball.value)
-  // Une capture réussie fait toujours trois secousses ; un échec s'arrête à la première ou à la deuxième.
+  // Mise en scène seulement : le résultat est déjà tiré. Une capture réussie fait
+  // toujours trois secousses ; un échec s'arrête après la première, la deuxième ou la troisième.
   const shakes = success
     ? 3
-    : 1 + Math.floor(Math.random() * 2)
+    : 1 + Math.floor(Math.random() * 3)
   inventory.remove(id)
   props.stopBattle()
-  emit('update:capturing', true)
+  measurePath()
   audio.playSfx('capture-start')
   shake.value = 0
-  phase.value = 'shrink'
+  phase.value = 'throw'
+  // La balle se pose : le vrai sprite est masqué et remplacé par sa copie, aspirée dans la balle.
+  later(() => {
+    phase.value = 'land'
+    emit('update:capturing', true)
+  }, THROW_MS)
+  const firstShake = THROW_MS + LAND_MS + SETTLE_MS
   for (let i = 1; i <= shakes; i++) {
     later(() => {
       phase.value = 'shake'
       shake.value = i
-    }, SHRINK_MS + (i - 1) * SHAKE_MS)
+    }, firstShake + (i - 1) * SHAKE_MS)
   }
+  const resultAt = firstShake + shakes * SHAKE_MS
   later(() => {
     phase.value = success ? 'caught' : 'escape'
     audio.playSfx(success ? 'capture-success' : 'capture-fail')
-  }, SHRINK_MS + shakes * SHAKE_MS)
-  later(() => finish(success), SHRINK_MS + shakes * SHAKE_MS + END_MS)
+    // Évadé : le mon réapparaît tout de suite pendant que la balle s'ouvre.
+    if (!success)
+      emit('update:capturing', false)
+  }, resultAt)
+  later(() => finish(success), resultAt + END_MS)
 }
 
 function finish(success: boolean) {
@@ -237,27 +301,29 @@ defineExpose({ open })
   </UiButton>
 
   <Teleport :to="overlayTarget ?? 'body'" :disabled="!overlayTarget">
-    <div v-if="busy && enemy" class="capture-overlay" aria-live="polite">
-      <div class="stage">
+    <div v-if="busy && enemy" class="capture-overlay" :style="pathStyle" aria-live="polite">
+      <!-- Trajectoire : x en linéaire, y en parabole, la balle tourne sur elle-même. -->
+      <div class="fly-x" :class="{ landed: phase !== 'throw' }">
+        <div class="fly-y">
+          <span class="ball" :class="[`ball-${phase}`]">
+            <span :key="`${phase}${shake}`" class="ball-body" :class="phase === 'shake' ? 'ball-shake' : ''">
+              <BallIcon :ball="usedBall?.id" :size="60" />
+            </span>
+          </span>
+        </div>
+      </div>
+      <span v-if="phase === 'land'" class="absorb" aria-hidden="true">
         <ShlagemonImage
-          v-if="phase === 'shrink'"
           :id="enemy.base.id"
           :alt="t(enemy.base.name)"
           :shiny="enemy.isShiny"
           class="to-ball"
           no-animation
         />
-        <span
-          v-else
-          :key="shake + phase"
-          class="ball"
-          :class="[phase === 'shake' ? 'ball-shake' : '', phase === 'escape' ? 'ball-open' : '', phase === 'caught' ? 'ball-caught' : '']"
-        >
-          <BallIcon :ball="usedBall?.id" :size="72" />
-        </span>
-        <span v-if="phase === 'escape'" class="result result-fail">{{ t('components.battle.Capture.escaped') }}</span>
-        <span v-if="phase === 'caught'" class="result result-ok">{{ t('components.battle.Capture.caught') }}</span>
-      </div>
+      </span>
+      <span v-if="phase === 'caught' || phase === 'escape'" class="burst" :class="`burst-${phase}`" aria-hidden="true" />
+      <span v-if="phase === 'escape'" class="result result-fail">{{ t('components.battle.Capture.escaped') }}</span>
+      <span v-if="phase === 'caught'" class="result result-ok">{{ t('components.battle.Capture.caught') }}</span>
     </div>
   </Teleport>
 </template>
@@ -415,44 +481,95 @@ defineExpose({ open })
 .capture-overlay {
   position: absolute;
   inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 25;
   pointer-events: auto;
+  overflow: hidden;
 }
-.stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(60%, 120px);
-  aspect-ratio: 1;
+/* Les trois couches se positionnent par la même origine : le coin haut gauche de la scène. */
+.fly-x,
+.fly-y {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
-.stage > * {
-  grid-area: 1 / 1;
+/* Position d'arrivée par défaut : sans animation (mouvement réduit), la balle est déjà sur l'ennemi. */
+.fly-x {
+  transform: translateX(var(--ex));
+  animation: fly-x 0.75s linear;
+}
+.fly-y {
+  transform: translateY(var(--ey));
+  animation: fly-y 0.75s linear;
+}
+.fly-x.landed,
+.fly-x.landed .fly-y {
+  animation: none;
 }
 .ball {
   display: grid;
   place-items: center;
+  margin: -30px 0 0 -30px;
+  width: 60px;
+  height: 60px;
+  transform-origin: 50% 50%;
+}
+.ball-throw {
+  animation: spin 0.75s cubic-bezier(0.3, 0.2, 0.6, 1) forwards;
+}
+.ball-land {
+  animation: settle 0.38s ease-out;
+}
+.ball-body {
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 90%;
+}
+.ball-shake {
+  animation: ball-shake 0.75s ease-in-out;
+}
+.ball-caught .ball-body {
+  animation: ball-caught 0.65s ease-out forwards;
+}
+.ball-escape {
+  animation: ball-open 0.5s ease-out forwards;
+}
+.absorb {
+  position: absolute;
+  left: calc(var(--ex) - var(--ew) / 2);
+  top: calc(var(--ey) - var(--eh) * 0.55);
+  width: var(--ew);
+  height: var(--eh);
+  pointer-events: none;
 }
 .to-ball {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  animation: to-ball 0.3s ease-in forwards;
+  transform-origin: 50% 55%;
+  animation: to-ball 0.38s ease-in forwards;
 }
-.ball-shake {
-  animation: ball-shake 0.36s ease-in-out;
+/* Anneau plat qui s'étend : « boum » à la capture, ouverture à la fuite. */
+.burst {
+  position: absolute;
+  left: var(--ex);
+  top: var(--ey);
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border: 3px solid rgb(var(--brand-solid));
+  border-radius: 50%;
+  opacity: 0;
+  animation: burst 0.65s ease-out;
 }
-.ball-open {
-  animation: ball-open 0.5s ease-out forwards;
-}
-.ball-caught {
-  animation: ball-caught 0.5s ease-out forwards;
+.burst-escape {
+  border-color: var(--sc-fail);
+  animation-duration: 0.5s;
 }
 .result {
-  align-self: end;
-  margin-bottom: -22px;
+  position: absolute;
+  left: var(--ex);
+  top: calc(var(--ey) + 44px);
+  transform: translateX(-50%);
   border-radius: 999px;
   padding: 1px 10px;
   color: #fff;
@@ -468,6 +585,107 @@ defineExpose({ open })
   color: rgb(var(--brand-on));
 }
 
+@keyframes fly-x {
+  from {
+    transform: translateX(var(--sx));
+  }
+  to {
+    transform: translateX(var(--ex));
+  }
+}
+/* Monte vite, retombe sur l'ennemi : une vraie parabole. */
+@keyframes fly-y {
+  0% {
+    transform: translateY(var(--sy));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  45% {
+    transform: translateY(calc(var(--ey) - 70px));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: translateY(var(--ey));
+  }
+}
+@keyframes spin {
+  from {
+    transform: rotate(0) scale(1.35);
+  }
+  to {
+    transform: rotate(900deg) scale(1);
+  }
+}
+@keyframes settle {
+  0% {
+    transform: translateY(-14px);
+  }
+  55% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes to-ball {
+  to {
+    transform: scale(0.1);
+    opacity: 0;
+    filter: brightness(2.2);
+  }
+}
+@keyframes ball-shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  12% {
+    transform: rotate(-24deg) translateX(-4px);
+  }
+  30% {
+    transform: rotate(22deg) translateX(4px);
+  }
+  44% {
+    transform: rotate(-10deg);
+  }
+  56% {
+    transform: rotate(5deg);
+  }
+  66% {
+    transform: rotate(0);
+  }
+}
+@keyframes ball-caught {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.22);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ball-open {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
 @keyframes rock {
   0%,
   60%,
@@ -544,14 +762,22 @@ defineExpose({ open })
   .inviting .cap-icon,
   .dots i,
   .ping,
-  .to-ball,
+  .fly-x,
+  .fly-y,
+  .ball-throw,
+  .ball-land,
   .ball-shake,
-  .ball-open,
-  .ball-caught {
+  .ball-caught .ball-body,
+  .ball-escape,
+  .to-ball,
+  .burst {
     animation: none;
   }
   .ping {
     display: none;
+  }
+  .ball-escape {
+    opacity: 0;
   }
 }
 </style>

@@ -46,7 +46,7 @@ describe('battleCapture', () => {
     })
 
     await wrapper.get('button.cap-ext').trigger('click')
-    await vi.advanceTimersByTimeAsync(3000)
+    await vi.advanceTimersByTimeAsync(6000)
     expect(captureSpy).toHaveBeenCalledWith(enemy)
     expect(dex.shlagemons.some(m => m.base.id === enemy.base.id)).toBe(true)
     vi.useRealTimers()
