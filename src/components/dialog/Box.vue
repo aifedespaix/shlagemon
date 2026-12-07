@@ -145,18 +145,23 @@ function skipDialog() {
         :type="r.type"
         :class="[
           buttonClass,
-          !typingDone && 'pointer-events-none select-none opacity-40 blur-md motion-reduce:blur-none motion-reduce:opacity-0',
+          !typingDone && 'pointer-events-none select-none',
           typingDone && (r.type === 'valid' || r.type === 'primary') && 'animate-pulse-alt animate-count-2',
         ]"
         :disabled="!typingDone"
         :aria-hidden="!typingDone"
         :tabindex="typingDone ? undefined : -1"
-        class="max-w-50vw transition-[filter,opacity] duration-300 motion-reduce:transition-none"
+        class="max-w-50vw"
         md="text-sm"
         @click="choose(r)"
       >
         <img v-if="r.imageUrl" loading="lazy" decoding="async" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
-        {{ r.label }}
+        <span
+          class="transition-[filter,opacity] duration-300 motion-reduce:transition-none"
+          :class="!typingDone && 'opacity-40 blur-sm motion-reduce:blur-none motion-reduce:opacity-0'"
+        >
+          {{ r.label }}
+        </span>
       </UiButton>
     </div>
   </div>

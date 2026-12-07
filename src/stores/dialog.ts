@@ -9,7 +9,6 @@ import BadgeBoxDialog from '~/components/dialog/BadgeBoxDialog.vue'
 import CapturePotionDialog from '~/components/dialog/CapturePotionDialog.vue'
 import CroakKingDialog from '~/components/dialog/CroakKingDialog.vue'
 import CuckRingDialog from '~/components/dialog/CuckRingDialog.vue'
-import DeveloperSupportDialog from '~/components/dialog/DeveloperSupportDialog.vue'
 import DuplicateRarityDialog from '~/components/dialog/DuplicateRarityDialog.vue'
 import EggBoxDialog from '~/components/dialog/EggBoxDialog.vue'
 import FirstLossDialog from '~/components/dialog/FirstLossDialog.vue'
@@ -82,9 +81,6 @@ export const useDialogStore = defineStore('dialog', () => {
   const ui: ReturnType<typeof useUIStore> = useUIStore()
   const mobile = useMobileTabStore()
   const potionInfo = usePotionInfoStore()
-  const showDeveloperSupport = computed(
-    () => Boolean(visit.visited['village-boule']),
-  )
 
   const done = ref<DialogDone>({})
   const dialogs: Array<DialogItem | DialogItem<WearableItemDialogProps>> = [
@@ -292,11 +288,6 @@ export const useDialogStore = defineStore('dialog', () => {
       id: 'firstLoss',
       component: markRaw(FirstLossDialog),
       condition: () => stats.losses > 0,
-    },
-    {
-      id: 'developerSupport',
-      component: markRaw(DeveloperSupportDialog),
-      condition: () => showDeveloperSupport.value,
     },
   ]
 

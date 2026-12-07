@@ -299,34 +299,6 @@ components:
           responses:
             back: Back
             valid: Thanks Professor!
-    DeveloperSupportDialog:
-      steps:
-        start:
-          text: Hi, I'm Aife, the developer of this game. If you enjoy Shlagémon and want to support me as I continue developing this game and maybe other projects, you can contribute financially to my work.
-          responses:
-            donate: Donate
-            refuse: Refuse
-        donateYes:
-          text: Thanks so much for your support!
-          responses:
-            next: Next
-        donateNo:
-          text: Not cool, you cheapskate. Oh well, the game is free after all.
-          responses:
-            next: Next
-        discord:
-          text: You can also join the community on Discord to discuss the game, share your ideas, report potential bugs, or just for fun.
-          responses:
-            join: Join
-            skip: Refuse
-        discordYes:
-          text: Thanks! See you on the server. Enjoy the game!
-          responses:
-            finish: Close
-        discordNo:
-          text: You're really disgusting. Oh well... have fun anyway, dickhead.
-          responses:
-            finish: Close
     DuplicateRarityDialog:
       steps:
         step1:
