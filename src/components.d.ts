@@ -36,6 +36,7 @@ declare module 'vue' {
     BattleMonFloatingNumbers: typeof import('./components/battle/mon/FloatingNumbers.vue')['default']
     BattleMonHeldItemIcon: typeof import('./components/battle/mon/HeldItemIcon.vue')['default']
     BattleMonImageWithFaint: typeof import('./components/battle/mon/ImageWithFaint.vue')['default']
+    BattleMonInfoButton: typeof import('./components/battle/mon/InfoButton.vue')['default']
     BattleMonStatusBadges: typeof import('./components/battle/mon/StatusBadges.vue')['default']
     BattleRewardPops: typeof import('./components/battle/RewardPops.vue')['default']
     BattleRound: typeof import('./components/battle/Round.vue')['default']
