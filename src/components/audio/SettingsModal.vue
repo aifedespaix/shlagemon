@@ -1,146 +1,159 @@
 <script setup lang="ts">
-const props = defineProps<{
-  modelValue: boolean
-}>()
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: boolean): void
-}>()
+import AudioSection from '../settings/AudioSection.vue'
 
-// Liaison contrôlée pour la modale (propre)
+/**
+ * Quick audio panel opened from the header. Bottom sheet on mobile (close
+ * button and "Terminé" within thumb reach, swipe down to dismiss), compact
+ * centred dialog on desktop. Content is shared with Settings > Audio.
+ */
+const props = defineProps<{ modelValue: boolean }>()
+const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
+
+const { t } = useI18n()
+const uid = useId()
+
 const show = computed<boolean>({
   get: () => props.modelValue,
   set: (v: boolean) => emit('update:modelValue', v),
 })
 
-const audio = useAudioStore()
-const { t } = useI18n()
+// Swipe down on the handle / header to dismiss.
+const dragY = ref(0)
+const dragging = ref(false)
+let startY = 0
+
+function onPointerDown(event: PointerEvent) {
+  if (event.pointerType === 'mouse')
+    return
+  dragging.value = true
+  startY = event.clientY
+  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+}
+function onPointerMove(event: PointerEvent) {
+  if (dragging.value)
+    dragY.value = Math.max(0, event.clientY - startY)
+}
+function onPointerEnd() {
+  if (!dragging.value)
+    return
+  dragging.value = false
+  const close = dragY.value > 90
+  dragY.value = 0
+  if (close)
+    show.value = false
+}
+watch(show, () => {
+  dragY.value = 0
+  dragging.value = false
+})
 </script>
 
 <template>
   <UiModal
     v-model="show"
-    aria-labelledby="audio-modal-title"
-    aria-describedby="audio-modal-desc"
-    class="max-w-[400px] w-full"
-    footer-close
-    transition="fade scale"
+    :aria-labelledby="`${uid}-title`"
+    class="audio-dialog"
+    content-padding="none"
+    no-close-button
   >
-    <template #default>
-      <div id="audio-modal-desc" class="flex flex-col gap-5 p-2 sm:p-4">
-        <h3 id="audio-modal-title" class="text-center text-lg font-bold">
-          {{ t('components.audio.SettingsModal.title') }}
-        </h3>
-
-        <section
-          class="grid grid-cols-[auto_1fr] grid-rows-2 items-center gap-x-3 gap-y-2 sm:gap-x-4"
-        >
-          <div class="flex items-center justify-center">
-            <UiCheckBox
-              id="music-checkbox"
-              v-model="audio.isMusicEnabled"
-              aria-describedby="music-info"
-              class="col-start-1 row-start-1"
-              :class="audio.isMusicEnabled ? '' : 'opacity-60'"
-            />
-          </div>
-
-          <!-- Ligne 1, colonne 2 : Label -->
-          <label for="music-checkbox" class="col-start-2 row-start-1 cursor-pointer select-none font-medium">
-            {{ t('components.audio.SettingsModal.musicLabel') }}
-          </label>
-
-          <!-- Ligne 2, colonne 1 : Input number (volume direct) -->
-          <div class="h-full w-18">
-            <UiNumberInput
-              v-model="audio.musicVolume"
-              :disabled="!audio.isMusicEnabled"
-              aria-labelledby="music-label"
-              class="col-start-1 row-start-2 w-full flex items-center justify-center h-full!"
-              :min="0"
-              :max="100"
-              step="1"
-              inputmode="numeric"
-            />
-          </div>
-          <!-- Ligne 2, colonne 2 : Input range -->
-          <div>
-            <UiInputTipRange
-              v-model="audio.musicVolume"
-              :disabled="!audio.isMusicEnabled"
-              aria-labelledby="music-label"
-              :aria-disabled="!audio.isMusicEnabled"
-              class="col-start-2 row-start-2 w-full"
-            />
-          </div>
-
-          <!-- Info si musique désactivée (sous la grille en full width) -->
-          <UiInfo
-            v-if="!audio.isMusicEnabled"
-            id="music-info"
-            color="alert"
-            class="col-span-2 row-start-3 mt-2"
+    <div
+      class="audio-sheet flex flex-col"
+      :class="dragging ? '' : 'transition-transform duration-200'"
+      :style="{ transform: dragY ? `translateY(${dragY}px)` : undefined }"
+    >
+      <div
+        class="touch-none select-none sm:cursor-default"
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerEnd"
+        @pointercancel="onPointerEnd"
+      >
+        <div class="flex justify-center pt-2 sm:hidden" :title="t('components.audio.SettingsModal.handle')" aria-hidden="true">
+          <span class="h-1 w-10 rounded-full bg-gray-300 dark:bg-white/20" />
+        </div>
+        <div class="flex items-center justify-between gap-2 px-4 pb-1 pt-2 sm:pt-4">
+          <h2 :id="`${uid}-title`" class="flex items-center gap-2 text-lg font-bold">
+            <span class="i-carbon-volume-up text-xl text-brand-ink" aria-hidden="true" />
+            {{ t('components.audio.SettingsModal.title') }}
+          </h2>
+          <button
+            type="button"
+            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10 dark:focus-visible:ring-brand-300"
+            :aria-label="t('components.audio.SettingsModal.close')"
+            @pointerdown.stop
+            @click="show = false"
           >
-            {{ t('components.audio.SettingsModal.musicDisabledInfo') }}<br>
-            <small class="opacity-80">{{ t('components.audio.SettingsModal.musicDisabledNote') }}</small>
-          </UiInfo>
-        </section>
-        <!-- Bloc effets -->
-        <section
-          class="grid grid-cols-[auto_1fr] grid-rows-2 mt-6 items-center gap-x-3 gap-y-2 sm:gap-x-4"
-        >
-          <!-- Ligne 1, colonne 1 : Checkbox -->
-          <div class="flex items-center justify-center">
-            <UiCheckBox
-              id="sfx-checkbox"
-              v-model="audio.isSfxEnabled"
-              aria-describedby="sfx-info"
-              class="col-start-1 row-start-1"
-              :class="audio.isSfxEnabled ? '' : 'opacity-60'"
-            />
-          </div>
-
-          <!-- Ligne 1, colonne 2 : Label -->
-          <label for="sfx-checkbox" class="col-start-2 row-start-1 cursor-pointer select-none font-medium">
-            {{ t('components.audio.SettingsModal.sfxLabel') }}
-          </label>
-
-          <!-- Ligne 2, colonne 1 : Input number (volume direct) -->
-          <div class="h-full w-18">
-            <UiNumberInput
-              v-model="audio.sfxVolume"
-              :disabled="!audio.isSfxEnabled"
-              aria-labelledby="sfx-label"
-              class="col-start-1 row-start-2 w-full flex items-center justify-center h-full!"
-              :min="0"
-              :max="100"
-              step="1"
-              inputmode="numeric"
-            />
-          </div>
-
-          <!-- Ligne 2, colonne 2 : Input range -->
-          <div>
-            <UiInputTipRange
-              v-model="audio.sfxVolume"
-              :disabled="!audio.isSfxEnabled"
-              aria-labelledby="sfx-label"
-              :aria-disabled="!audio.isSfxEnabled"
-              class="col-start-2 row-start-2 w-full"
-            />
-          </div>
-
-          <!-- Info si effets désactivés (optionnel, exemple) -->
-          <UiInfo
-            v-if="!audio.isSfxEnabled"
-            id="sfx-info"
-            color="alert"
-            class="col-span-2 row-start-3 mt-2"
-          >
-            {{ t('components.audio.SettingsModal.sfxDisabledInfo') }}<br>
-            <small class="opacity-80">{{ t('components.audio.SettingsModal.sfxDisabledNote') }}</small>
-          </UiInfo>
-        </section>
+            <span class="i-carbon-close" aria-hidden="true" />
+          </button>
+        </div>
       </div>
-    </template>
+
+      <div class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-2">
+        <AudioSection />
+      </div>
+
+      <div class="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pb-4 pt-2">
+        <button
+          type="button"
+          class="h-12 w-full rounded-xl bg-brand text-brand-on font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500 hover:brightness-110 dark:focus-visible:ring-brand-300 dark:focus-visible:ring-offset-gray-900"
+          @click="show = false"
+        >
+          {{ t('components.audio.SettingsModal.done') }}
+        </button>
+      </div>
+    </div>
   </UiModal>
 </template>
+
+<style>
+/* Mobile : feuille ancrée en bas. ≥ 640 px : modale centrée compacte. */
+.audio-dialog {
+  max-width: none !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: 92dvh !important;
+  margin: auto 0 0 0 !important;
+  animation: audio-sheet-in 0.25s ease forwards !important;
+}
+.audio-dialog.closing {
+  animation: audio-sheet-out 0.2s ease forwards !important;
+}
+.audio-dialog .modal-content {
+  height: auto !important;
+  max-height: 92dvh;
+  border-radius: 1.5rem 1.5rem 0 0 !important;
+  box-shadow: none !important;
+}
+.audio-dialog .audio-sheet {
+  max-height: 92dvh;
+}
+@media (min-width: 640px) {
+  .audio-dialog {
+    max-width: 26rem !important;
+    margin: auto !important;
+    animation: fade-in 0.2s ease forwards !important;
+  }
+  .audio-dialog.closing {
+    animation: fade-out 0.2s ease forwards !important;
+  }
+  .audio-dialog .modal-content {
+    border-radius: 1.25rem !important;
+  }
+}
+@keyframes audio-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes audio-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+</style>

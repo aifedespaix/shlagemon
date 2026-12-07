@@ -15,6 +15,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'update:enabled', value: boolean): void
   (e: 'update:volume', value: number): void
+  /** Fired once when the user releases the slider (to play a preview). */
+  (e: 'commit'): void
 }>()
 
 const percent = computed(() => Math.round(props.volume * 100))
@@ -46,6 +48,7 @@ function onInput(event: Event) {
         class="settings-range h-11 min-w-0 flex-1 cursor-pointer disabled:cursor-not-allowed"
         :style="{ '--fill': `${percent}%` }"
         @input="onInput"
+        @change="emit('commit')"
       >
       <div class="i-carbon-volume-up shrink-0 text-lg text-gray-500" aria-hidden="true" />
       <span class="w-12 text-right text-sm font-medium tabular-nums">{{ percent }} %</span>
@@ -71,24 +74,24 @@ function onInput(event: Event) {
 }
 .settings-range::-webkit-slider-thumb {
   appearance: none;
-  width: 20px;
-  height: 20px;
-  margin-top: -7px;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
   border-radius: 9999px;
   background: #fff;
   border: 2px solid rgb(var(--brand-solid));
 }
 .settings-range::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   border-radius: 9999px;
   background: #fff;
   border: 2px solid rgb(var(--brand-solid));
 }
 .settings-range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px rgb(20 184 166 / 0.4);
+  box-shadow: 0 0 0 3px rgb(var(--brand-solid) / 0.4);
 }
 .settings-range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px rgb(20 184 166 / 0.4);
+  box-shadow: 0 0 0 3px rgb(var(--brand-solid) / 0.4);
 }
 </style>

@@ -39,13 +39,16 @@ components:
       confirm: Confirm
   audio:
     SettingsModal:
-      title: Audio settings
+      title: Sound
       musicLabel: Music
       musicDisabledInfo: Disabling music reduces your Shlagemons' damage by 10%.
       musicDisabledNote: (Hey, I did not compose a soundtrack for nothing!)
       sfxLabel: Sound effects
       sfxDisabledInfo: Warning, some audio feedback will be missing.
       sfxDisabledNote: (Especially shiny sounds, it'd be a shame to miss one!)
+      close: Close
+      done: Done
+      handle: Drag down to close
   badge:
     BoxModal:
       title: Badge box
@@ -1211,6 +1214,8 @@ components:
       sfxLabel: Sound effects
       sfxDescription: Hits, captures, rewards and buttons.
       sfxVolume: Sound effects volume
+      musicOffHint: Without music, your Shlagemons deal 10% less damage.
+      sfxOffHint: Without sound effects, some feedback (Shiny included) will be silent.
     DataSection:
       playtime: You have played for {time}.
       export: Export

@@ -39,13 +39,16 @@ components:
       confirm: Valider
   audio:
     SettingsModal:
-      title: Paramètres audio
+      title: Son
       musicLabel: Musique
       musicDisabledInfo: Désactiver la musique réduit les dégâts de vos Shlagémons de 10%.
       musicDisabledNote: (Ba oui, je me suis pas cassé le cul à faire une bande-son pour rien !)
       sfxLabel: Effets sonores
       sfxDisabledInfo: Attention, certains feedbacks sonores seront absents.
       sfxDisabledNote: (Notamment les sons liés au Shiny, ça serait dommage d'en rater un, sale connasse !)
+      close: Fermer
+      done: Terminé
+      handle: Faire glisser vers le bas pour fermer
   badge:
     BoxModal:
       title: Boîte à badge
@@ -1214,6 +1217,8 @@ components:
       sfxLabel: Effets sonores
       sfxDescription: Coups, captures, récompenses et boutons.
       sfxVolume: Volume des effets sonores
+      musicOffHint: Sans musique, vos Shlagémons font 10 % de dégâts en moins.
+      sfxOffHint: Sans effets sonores, certains retours (dont le Shiny) seront muets.
     DataSection:
       playtime: Tu as joué pendant {time}.
       export: Exporter
