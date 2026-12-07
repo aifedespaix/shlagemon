@@ -145,10 +145,13 @@ function skipDialog() {
         :type="r.type"
         :class="[
           buttonClass,
+          !typingDone && 'pointer-events-none select-none opacity-40 blur-md motion-reduce:blur-none motion-reduce:opacity-0',
           typingDone && (r.type === 'valid' || r.type === 'primary') && 'animate-pulse-alt animate-count-2',
         ]"
         :disabled="!typingDone"
-        class="max-w-50vw"
+        :aria-hidden="!typingDone"
+        :tabindex="typingDone ? undefined : -1"
+        class="max-w-50vw transition-[filter,opacity] duration-300 motion-reduce:transition-none"
         md="text-sm"
         @click="choose(r)"
       >
