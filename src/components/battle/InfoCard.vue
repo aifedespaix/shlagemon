@@ -95,7 +95,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           <BattleLevelSeal
             :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
             :level="mon.lvl"
-            :color="typeColor"
+            :side="side"
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
@@ -183,13 +183,16 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--type) 70%, #0f172a);
+  background: var(--sc-ally-solid);
   color: #fff;
   font-size: 16px;
   box-shadow:
     0 0 0 2px var(--sc-ring),
     0 2px 6px rgba(15, 23, 42, 0.35);
   transition: transform 0.15s ease;
+}
+.side-enemy .info-dot {
+  background: var(--sc-foe-solid);
 }
 .info-dot:hover {
   transform: scale(1.12);

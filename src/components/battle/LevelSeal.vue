@@ -1,42 +1,25 @@
 <script setup lang="ts">
-import type { DifficultyEstimate, DifficultyLevel } from '~/utils/battleDifficulty'
+import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 
 /**
- * Sceau de niveau d'une carte de combat. Sur la carte ennemie, sa couleur
- * indique la difficulté du combat contre ton Shlagémon actif. La couleur n'est
- * jamais seule : libellé accessible, infobulle détaillée (survol, focus, tap)
+ * Sceau de niveau d'une carte de combat. Fond d'une seule couleur par camp
+ * (bleu allié, rouge ennemi). La difficulté n'est plus portée par la couleur :
+ * libellé accessible, infobulle détaillée (survol, focus, tap)
  * et pastille d'alerte (⚠ dangereux, ☠ mortel).
  */
 const props = defineProps<{
   level: number
-  /** Couleur de repli (type du Shlagémon) quand aucune difficulté n'est donnée. */
-  color: string
+  /** Camp : fond bleu pour l'allié, rouge pour l'ennemi. */
+  side: 'player' | 'enemy'
   /** Estimation de difficulté : absente pour ton propre Shlagémon. */
   difficulty?: DifficultyEstimate | null
 }>()
 
 const { t } = useI18n()
 
-/** Fonds plats, légèrement dégradés ; texte blanc ≥ 4,5:1 sur chaque palier. */
-const palette: Record<DifficultyLevel, [string, string]> = {
-  easy: ['#15803d', '#166534'],
-  medium: ['#4d7c0f', '#a16207'],
-  hard: ['#c2410c', '#9a3412'],
-  dangerous: ['#b91c1c', '#991b1b'],
-  deadly: ['#7f1d1d', '#450a0a'],
-}
-
 const label = computed(() => props.difficulty
   ? t(`components.battle.LevelSeal.difficulty.${props.difficulty.level}`)
   : '')
-
-const background = computed(() => {
-  // Texte blanc : on fonce la couleur du type pour garder le contraste (types clairs).
-  if (!props.difficulty)
-    return `color-mix(in srgb, ${props.color} 62%, #0f172a)`
-  const [from, to] = palette[props.difficulty.level]
-  return `linear-gradient(145deg, ${from}, ${to})`
-})
 
 const ariaLabel = computed(() => props.difficulty
   ? t('components.battle.LevelSeal.hint', {
@@ -89,8 +72,7 @@ const tooltip = computed(() => {
     v-tooltip="tooltip"
     type="button"
     class="seal"
-    :class="difficulty ? `lvl-${difficulty.level}` : ''"
-    :style="{ background }"
+    :class="[`side-${side}`, difficulty ? `lvl-${difficulty.level}` : '']"
     :aria-label="ariaLabel"
     @click.stop
   >
@@ -110,11 +92,14 @@ const tooltip = computed(() => {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+  background: var(--sc-ally-solid);
   color: #fff;
   line-height: 1;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
   cursor: help;
-  transition: background 0.3s ease;
+}
+.seal.side-enemy {
+  background: var(--sc-foe-solid);
 }
 .seal::after {
   content: '';
@@ -147,10 +132,5 @@ const tooltip = computed(() => {
   background: var(--sc-glass-strong, #fff);
   color: var(--sc-danger, #7f1d1d);
   box-shadow: 0 0 0 1px var(--sc-type-edge, rgba(15, 23, 42, 0.25));
-}
-@media (prefers-reduced-motion: reduce) {
-  .seal {
-    transition: none;
-  }
 }
 </style>

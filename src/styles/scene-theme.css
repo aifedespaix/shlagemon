@@ -52,6 +52,10 @@
   --sc-cap-high: rgb(var(--brand-700));
   --sc-focus: rgb(var(--brand-solid));
 
+  /* Fonds pleins par camp (sceau de niveau, pastille « i ») : texte blanc ≥ 4,5:1 */
+  --sc-ally-solid: #1d4ed8;
+  --sc-foe-solid: #b91c1c;
+
   /* Barre du haut et pastilles */
   --sc-top-fade: rgba(255, 255, 255, 0.6);
   --sc-crown: #b45309;
