@@ -20,6 +20,9 @@ function setup(chance: number, hpRatio = 1) {
   ball.current = shlageball.id
   inventory.add(shlageball.id)
   const enemy = createDexShlagemon(carapouffe)
+  // Le dex tire shiny et rareté au hasard : on fige l'ennemi pour un test déterministe.
+  enemy.isShiny = false
+  enemy.rarity = 1
   const hp = Math.max(1, Math.floor(useShlagedexStore().maxHp(enemy) * hpRatio))
   vi.spyOn(captureUtils, 'getTotalCaptureChance').mockReturnValue(chance)
   const i18n = createI18n({
@@ -97,7 +100,10 @@ describe('capture button invitation', () => {
 
   it('never invites when the capture brings nothing', async () => {
     const { wrapper, enemy, pinia } = setup(95)
-    useShlagedexStore(pinia).shlagemons.push(createDexShlagemon(enemy.base))
+    const owned = createDexShlagemon(enemy.base)
+    owned.isShiny = false
+    owned.rarity = 1
+    useShlagedexStore(pinia).shlagemons.push(owned)
     await nextTick()
     expect(wrapper.get('button.fab').classes()).not.toContain('inviting')
   })
