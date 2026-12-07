@@ -91,19 +91,19 @@ const props = defineProps<{
 
 /* Animations réduites : le chiffre reste simplement affiché le temps de sa vie. */
 @media (prefers-reduced-motion: reduce) {
-  :global(html:not(.reduce-motion-off)) .click-num {
+  :global(html:not(.reduce-motion-off) .click-num) {
     animation: none;
     transform: translate(-50%, -120%);
   }
-  :global(html:not(.reduce-motion-off)) .click-ring {
+  :global(html:not(.reduce-motion-off) .click-ring) {
     display: none;
   }
 }
-:global(html.reduce-motion) .click-num {
+:global(html.reduce-motion .click-num) {
   animation: none;
   transform: translate(-50%, -120%);
 }
-:global(html.reduce-motion) .click-ring {
+:global(html.reduce-motion .click-ring) {
   display: none;
 }
 </style>

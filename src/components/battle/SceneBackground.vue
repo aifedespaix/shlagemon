@@ -51,10 +51,10 @@ const style = computed(() => ({
   inset: 0;
   background: rgba(15, 23, 42, 0);
 }
-:global(.dark) .scene-night {
+:global(.dark .scene-night) {
   background: rgba(15, 23, 42, 0.55);
 }
-:global(.dark) .scene-dark .scene-night {
+:global(.dark .scene-dark .scene-night) {
   background: rgba(15, 23, 42, 0.3);
 }
 </style>

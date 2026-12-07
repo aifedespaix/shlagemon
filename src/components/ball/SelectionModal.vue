@@ -2,6 +2,7 @@
 import type { BallId } from '~/data/items/shlageball'
 import { balls } from '~/data/items/shlageball'
 import { ballHues } from '~/utils/ball'
+import { safeFocus } from '~/utils/focus'
 import { formatCompact, formatExact } from '~/utils/formatCompact'
 
 const inventory = useInventoryStore()
@@ -39,7 +40,7 @@ watch(() => ballStore.isVisible, async (visible) => {
   await nextTick()
   const target = panelRef.value?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)')
     ?? panelRef.value?.querySelector<HTMLElement>('button:not(:disabled)')
-  target?.focus()
+  safeFocus(target)
 })
 
 useEventListener('keydown', (e: KeyboardEvent) => {

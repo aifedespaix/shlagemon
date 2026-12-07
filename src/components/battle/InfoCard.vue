@@ -164,7 +164,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   color: #0f172a;
   transition: box-shadow 0.2s ease;
 }
-:global(.dark) .info-card {
+:global(.dark .info-card) {
   background: rgba(255, 255, 255, 0.8);
 }
 .clip {
