@@ -774,6 +774,10 @@ components:
         dex: Dex
         inventory: Bag
         zones: Map
+      mode:
+        aria: Switch between full screen and split screen
+        full: Full
+        split: Split
   map:
     ArrowButton:
       prev: Previous

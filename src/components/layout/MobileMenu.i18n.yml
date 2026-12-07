@@ -5,6 +5,10 @@ fr:
   inventory: Inventaire
   zones: Carte / Zones
   home: Accueil / Jeu
+  mode:
+    aria: Basculer entre plein écran et écran partagé
+    full: Plein
+    split: Partagé
   short:
     achievements: Succès
     dex: Dex
@@ -17,6 +21,10 @@ en:
   inventory: Inventory
   zones: Map / Zones
   home: Home / Game
+  mode:
+    aria: Switch between full screen and split screen
+    full: Full
+    split: Split
   short:
     achievements: Trophies
     dex: Dex

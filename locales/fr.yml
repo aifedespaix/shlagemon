@@ -777,6 +777,10 @@ components:
         dex: Dex
         inventory: Sac
         zones: Carte
+      mode:
+        aria: Basculer entre plein écran et écran partagé
+        full: Plein
+        split: Partagé
   map:
     ArrowButton:
       prev: Précédent

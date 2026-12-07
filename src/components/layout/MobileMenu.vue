@@ -90,160 +90,172 @@ function cancelLongPress() {
 onBeforeUnmount(cancelLongPress)
 
 const { t } = useI18n()
+
+/** Plein écran (jeu seul) ou écran partagé (jeu + outil). */
+const isSplit = computed(() => mobile.current !== 'game')
+
+type NavItem = {
+  id: 'mode'
+} | {
+  id: 'achievements' | 'dex' | 'inventory' | 'zones'
+  tab: 'achievements' | 'dex' | 'inventory' | 'zones'
+  label: string
+  short: string
+  icon: string
+  disabled: boolean
+  count: number
+  dot: boolean
+  badgeColor: 'info' | 'danger'
+  markSeen: () => void
+  onClick: () => void
+}
+
+const items = computed<NavItem[]>(() => [
+  {
+    id: 'achievements',
+    tab: 'achievements',
+    label: t('components.layout.MobileMenu.achievements'),
+    short: t('components.layout.MobileMenu.short.achievements'),
+    icon: 'i-carbon-trophy',
+    disabled: achievementsDisabled.value,
+    count: 0,
+    dot: hasNewAchievements.value,
+    badgeColor: 'info',
+    markSeen: achievements.markAllSeen,
+    onClick: () => mobile.toggle('achievements'),
+  },
+  {
+    id: 'dex',
+    tab: 'dex',
+    label: t('components.layout.MobileMenu.dex'),
+    short: t('components.layout.MobileMenu.short.dex'),
+    icon: '',
+    disabled: dexDisabled.value,
+    count: newDexCount.value,
+    dot: false,
+    badgeColor: 'info',
+    markSeen: shlagedex.markAllSeen,
+    onClick: () => mobile.toggle('dex'),
+  },
+  { id: 'mode' },
+  {
+    id: 'inventory',
+    tab: 'inventory',
+    label: t('components.layout.MobileMenu.inventory'),
+    short: t('components.layout.MobileMenu.short.inventory'),
+    icon: 'i-carbon-inventory-management',
+    disabled: inventoryDisabled.value,
+    count: newItemCount.value,
+    dot: false,
+    badgeColor: 'info',
+    markSeen: usage.markAllUsed,
+    onClick: toggleInventory,
+  },
+  {
+    id: 'zones',
+    tab: 'zones',
+    label: t('components.layout.MobileMenu.zones'),
+    short: t('components.layout.MobileMenu.short.zones'),
+    icon: 'i-carbon-map',
+    disabled: zoneDisabled.value,
+    count: newZoneCount.value,
+    dot: false,
+    badgeColor: 'danger',
+    markSeen: visit.markAllAccessibleVisited,
+    onClick: onZones,
+  },
+])
 </script>
 
 <template>
   <nav
-    class="h-14 w-full flex items-center justify-between border-t border-gray-200 bg-white/90 px-1 shadow-lg md:hidden sm:h-16 dark:border-gray-700 dark:bg-gray-900/95"
+    class="relative h-14 w-full flex items-stretch gap-0.5 border-t border-gray-200/70 bg-gray-50/90 px-1 backdrop-blur md:hidden sm:h-16 dark:border-gray-800 dark:bg-gray-900/95"
     role="navigation"
     :aria-label="t('components.layout.MobileMenu.nav')"
   >
-    <!-- Succession claire : chaque bouton = 1 action, tabIndex, aria, highlight, badge -->
-    <!-- Achievements -->
-    <button
-      type="button"
-      :aria-label="t('components.layout.MobileMenu.achievements')"
-      :tabindex="achievementsDisabled ? -1 : 0"
-      :disabled="achievementsDisabled"
-      class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
-        focusRing,
-        mobile.current === 'achievements'
-          ? 'bg-teal-50 dark:bg-teal-900 text-teal-600 dark:text-teal-400 shadow-sm scale-105'
-          : 'text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
-        achievementsDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer',
-      ]"
-      @click="mobile.toggle('achievements')"
-      @contextmenu.prevent="handleContextMenu(hasNewAchievements, achievements.markAllSeen)"
-      @touchstart.passive="startLongPress(() => handleContextMenu(hasNewAchievements, achievements.markAllSeen))"
-      @touchend="cancelLongPress"
-      @touchmove.passive="cancelLongPress"
-      @touchcancel="cancelLongPress"
-    >
-      <span class="relative flex items-center justify-center">
-        <div class="i-carbon-trophy text-xl" aria-hidden="true" />
-        <UiBadge
-          v-if="hasNewAchievements"
-          color="info"
-          size="xs"
-          class="-right-1.5 -top-1.5"
+    <template v-for="item in items" :key="item.id">
+      <!-- Bascule plein écran / écran partagé, au centre de la barre -->
+      <button
+        v-if="item.id === 'mode'"
+        type="button"
+        :aria-label="t('components.layout.MobileMenu.mode.aria')"
+        :aria-pressed="isSplit"
+        :tabindex="menuDisabled ? -1 : 0"
+        :disabled="menuDisabled"
+        class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-1 transition-colors"
+        :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
+        @click="onGame"
+      >
+        <!-- Mini écran : la zone allumée en teal montre ce qui est affiché -->
+        <span
+          class="mode-glyph h-6 w-8 flex flex-col gap-0.5 border-2 rounded-md p-0.5 transition-colors duration-200"
+          :class="isSplit
+            ? 'border-teal-500 dark:border-teal-300'
+            : 'border-gray-400 dark:border-gray-500'"
+          aria-hidden="true"
+        >
+          <span
+            class="rounded-sm transition-all duration-200"
+            :class="[
+              isSplit ? 'flex-[3] bg-teal-500/45 dark:bg-teal-300/45' : 'flex-1 bg-gray-400/70 dark:bg-gray-500/70',
+            ]"
+          />
+          <span
+            class="rounded-sm transition-all duration-200"
+            :class="isSplit ? 'flex-[2] bg-teal-500 dark:bg-teal-300' : 'flex-none h-0 bg-transparent'"
+          />
+        </span>
+        <span
+          class="text-[10px] font-semibold leading-none transition-colors"
+          :class="isSplit ? 'text-teal-600 dark:text-teal-300' : 'text-gray-500 dark:text-gray-400'"
+          aria-hidden="true"
+        >{{ isSplit ? t('components.layout.MobileMenu.mode.split') : t('components.layout.MobileMenu.mode.full') }}</span>
+      </button>
+
+      <!-- Onglets d'outils -->
+      <button
+        v-else
+        type="button"
+        :aria-label="item.label"
+        :aria-pressed="mobile.current === item.tab"
+        :tabindex="item.disabled ? -1 : 0"
+        :disabled="item.disabled"
+        class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors"
+        :class="[focusRing, item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
+        @click="item.onClick"
+        @contextmenu.prevent="handleContextMenu(item.count > 0, item.markSeen)"
+        @touchstart.passive="startLongPress(() => handleContextMenu(item.count > 0, item.markSeen))"
+        @touchend="cancelLongPress"
+        @touchmove.passive="cancelLongPress"
+        @touchcancel="cancelLongPress"
+      >
+        <!-- Trait de l'onglet actif, collé au bord haut de la barre -->
+        <span
+          class="absolute left-1/2 top-0 h-0.5 rounded-full bg-teal-500 transition-all duration-200 -translate-x-1/2 dark:bg-teal-300"
+          :class="mobile.current === item.tab ? 'w-8 opacity-100' : 'w-0 opacity-0'"
+          aria-hidden="true"
         />
-      </span>
-      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.achievements') }}</span>
-    </button>
-
-    <!-- Dex -->
-    <button
-      type="button"
-      :aria-label="t('components.layout.MobileMenu.dex')"
-      :tabindex="dexDisabled ? -1 : 0"
-      :disabled="dexDisabled"
-      class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
-        focusRing,
-        mobile.current === 'dex'
-          ? 'bg-teal-50 dark:bg-teal-900 text-teal-600 dark:text-teal-400 shadow-sm scale-105'
-          : 'text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
-        dexDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer',
-      ]"
-      @click="mobile.toggle('dex')"
-      @contextmenu.prevent="handleContextMenu(newDexCount > 0, shlagedex.markAllSeen)"
-      @touchstart.passive="startLongPress(() => handleContextMenu(newDexCount > 0, shlagedex.markAllSeen))"
-      @touchend="cancelLongPress"
-      @touchmove.passive="cancelLongPress"
-      @touchcancel="cancelLongPress"
-    >
-      <span class="relative flex items-center justify-center">
-        <IconShlagedex class="h-5 w-5" aria-hidden="true" />
-        <UiBadge
-          v-if="newDexCount > 0"
-          color="info"
-          size="xs"
-          class="-right-1.5 -top-1.5"
-        >{{ newDexCount }}</UiBadge>
-      </span>
-      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.dex') }}</span>
-    </button>
-
-    <!-- Inventory, avec badge animé si highlight -->
-    <button
-      type="button"
-      :aria-label="t('components.layout.MobileMenu.inventory')"
-      :tabindex="inventoryDisabled ? -1 : 0"
-      :disabled="inventoryDisabled"
-      class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
-        focusRing,
-        mobile.current === 'inventory'
-          ? 'bg-teal-50 dark:bg-teal-900 text-teal-600 dark:text-teal-400 shadow-sm scale-105'
-          : 'text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
-        inventoryDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer',
-      ]"
-      @click="toggleInventory"
-      @contextmenu.prevent="handleContextMenu(newItemCount > 0, usage.markAllUsed)"
-      @touchstart.passive="startLongPress(() => handleContextMenu(newItemCount > 0, usage.markAllUsed))"
-      @touchend="cancelLongPress"
-      @touchmove.passive="cancelLongPress"
-      @touchcancel="cancelLongPress"
-    >
-      <span class="relative flex items-center justify-center">
-        <div class="i-carbon-inventory-management text-xl" aria-hidden="true" />
-        <UiBadge
-          v-if="newItemCount > 0"
-          color="info"
-          size="xs"
-          class="-right-1.5 -top-1.5"
-        >{{ newItemCount }}</UiBadge>
-      </span>
-      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.inventory') }}</span>
-    </button>
-
-    <!-- Zones, avec badge animé si highlight -->
-    <button
-      type="button"
-      :aria-label="t('components.layout.MobileMenu.zones')"
-      :tabindex="zoneDisabled ? -1 : 0"
-      :disabled="zoneDisabled"
-      class="group relative h-full flex flex-1 flex-col items-center justify-center transition-all duration-100" :class="[
-        focusRing,
-        mobile.current === 'zones'
-          ? 'bg-teal-50 dark:bg-teal-900 text-teal-600 dark:text-teal-400 shadow-sm scale-105'
-          : 'text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
-        zoneDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer',
-      ]"
-      @click="onZones"
-      @contextmenu.prevent="handleContextMenu(newZoneCount > 0, visit.markAllAccessibleVisited)"
-      @touchstart.passive="startLongPress(() => handleContextMenu(newZoneCount > 0, visit.markAllAccessibleVisited))"
-      @touchend="cancelLongPress"
-      @touchmove.passive="cancelLongPress"
-      @touchcancel="cancelLongPress"
-    >
-      <span class="relative flex items-center justify-center">
-        <div class="i-carbon-map text-xl" aria-hidden="true" />
-        <UiBadge
-          v-if="newZoneCount > 0"
-          color="danger"
-          size="xs"
-          class="-right-1.5 -top-1.5"
-        >{{ newZoneCount }}</UiBadge>
-      </span>
-      <span class="mt-0.5 text-[10px] font-medium leading-none" aria-hidden="true">{{ t('components.layout.MobileMenu.short.zones') }}</span>
-    </button>
-
-    <!-- Game/Home (centré, arrondi) -->
-    <button
-      type="button"
-      :aria-label="t('components.layout.MobileMenu.home')"
-      :tabindex="menuDisabled ? -1 : 0"
-      :disabled="menuDisabled"
-      class="z-10 h-12 w-12 flex flex-col scale-100 items-center justify-center border-4 border-white rounded-full bg-teal-600/90 shadow-lg transition-all duration-150 -mt-6 sm:h-14 sm:w-14 dark:border-gray-900 dark:bg-teal-400/90 sm:-mt-7" :class="[
-        focusRing,
-        mobile.current === 'game'
-          ? 'ring-2 ring-sky-500 dark:ring-sky-400 scale-110'
-          : 'hover:scale-105 hover:ring-2 hover:ring-teal-300 dark:hover:ring-teal-200',
-        menuDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
-      ]"
-      style="box-shadow: 0 2px 12px -2px #14b8a6a9, 0 0px 0px #0000"
-      @click="onGame"
-    >
-      <div class="i-carbon-game-console text-2xl" aria-hidden="true" />
-    </button>
+        <span
+          class="relative h-7 w-12 flex items-center justify-center rounded-full transition-colors duration-200"
+          :class="mobile.current === item.tab
+            ? 'bg-teal-500/15 text-teal-600 dark:bg-teal-300/15 dark:text-teal-300'
+            : 'text-gray-500 dark:text-gray-400 group-active:bg-gray-200/70 dark:group-active:bg-gray-700/60'"
+        >
+          <IconShlagedex v-if="item.id === 'dex'" class="h-5 w-5" aria-hidden="true" />
+          <div v-else :class="item.icon" class="text-xl" aria-hidden="true" />
+          <UiBadge
+            v-if="item.count > 0 || item.dot"
+            :color="item.badgeColor"
+            size="xs"
+            class="-right-0.5 -top-1"
+          >{{ item.count > 0 ? item.count : '' }}</UiBadge>
+        </span>
+        <span
+          class="text-[10px] leading-none transition-colors"
+          :class="mobile.current === item.tab ? 'font-semibold text-teal-600 dark:text-teal-300' : 'font-medium text-gray-500 dark:text-gray-400'"
+          aria-hidden="true"
+        >{{ item.short }}</span>
+      </button>
+    </template>
   </nav>
 </template>
