@@ -347,7 +347,7 @@ function onSplitKeydown(event: KeyboardEvent): void {
 }
 
 // A flyout closes when the player clicks anywhere else.
-useEventListener(document, 'pointerdown', (event) => {
+useEventListener('pointerdown', (event) => {
   if (!layout.flyout)
     return
   const target = event.target as HTMLElement | null
@@ -358,7 +358,7 @@ useEventListener(document, 'pointerdown', (event) => {
 
 // Shortcuts: I inventory, S achievements, [ reduces or deploys the column.
 const keyboardCapture = useKeyboardCaptureStore()
-useEventListener(window, 'keydown', (event) => {
+useEventListener('keydown', (event) => {
   if (isMobile.value || keyboardCapture.capturing || event.defaultPrevented || event.metaKey || event.repeat)
     return
   const target = event.target as HTMLElement | null
