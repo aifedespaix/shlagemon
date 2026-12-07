@@ -1,0 +1,12 @@
+fr:
+  language: Langue
+  languageDescription: Le jeu est disponible en français et en anglais.
+  game: Jeu
+  villagesOnMap: Villages sur la carte
+  villagesOnMapDescription: Affiche les villages sur une carte interactive plutôt que sous forme de boutons.
+en:
+  language: Language
+  languageDescription: The game is available in French and English.
+  game: Game
+  villagesOnMap: Villages on the map
+  villagesOnMapDescription: Shows villages on an interactive map instead of a list of buttons.

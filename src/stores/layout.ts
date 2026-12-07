@@ -201,6 +201,13 @@ export const useLayoutStore = defineStore('layout', () => {
       toggleExpanded(mobileTool.value)
   }
 
+  /** Mobile: closes the open tool to leave the game alone (the gamepad can reopen it). */
+  function closeTool(): void {
+    expandedTool.value = null
+    if (mobileTool.value)
+      mobile.set('game')
+  }
+
   /** Brings the expanded tool panel back to its place. */
   function collapse(): void {
     if (expanded.value)
@@ -249,6 +256,7 @@ export const useLayoutStore = defineStore('layout', () => {
     layoutScene,
     showInfos,
     toggleExpanded,
+    closeTool,
     toggleGameVisibility,
     collapse,
     sidebar,

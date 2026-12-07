@@ -785,6 +785,8 @@ components:
       fullHeight: 'Toute la hauteur : {panel}'
       restoreSplit: Partager la hauteur
       resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
+      swipeExpand: Agrandir
+      swipeCollapse: Réduire
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue
@@ -1150,6 +1152,14 @@ components:
         interface: Interface
         accessibility: Accessibilité
         support: Soutien
+      close: Fermer les paramètres
+      sections: Sections des paramètres
+      general: Général
+      audio: Audio
+      display: Affichage
+      shortcuts: Raccourcis
+      data: Données
+      about: Soutien
     ShortcutsTab:
       add: Ajouter un raccourci
       reset: Réinitialiser
@@ -1160,6 +1170,71 @@ components:
       discordDesc: Pour discuter du jeu et partager tes idées, rejoins la communauté sur Discord.
       youtubeLabel: Playlist musiques
       youtubeDesc: Retrouvez toutes les musiques originales du jeu sur YouTube.
+    AboutSection:
+      donateLabel: Faire un don
+      donateDesc: Soutenez le développement avec un don ponctuel ou mensuel sur Ko-fi.
+      discordLabel: Rejoindre le Discord
+      discordDesc: Discutez du jeu et partagez vos idées avec la communauté.
+      youtubeLabel: Playlist musiques
+      youtubeDesc: Toutes les musiques originales du jeu sur YouTube.
+      newTab: (s'ouvre dans un nouvel onglet)
+    AudioSection:
+      music: Musique
+      musicLabel: Musique d'ambiance
+      musicDescription: Les thèmes des zones, des villages et des combats.
+      musicVolume: Volume de la musique
+      sfx: Effets sonores
+      sfxLabel: Effets sonores
+      sfxDescription: Coups, captures, récompenses et boutons.
+      sfxVolume: Volume des effets sonores
+    DataSection:
+      playtime: Tu as joué pendant {time}.
+      export: Exporter
+      exportDesc: Générez un code pour sauvegarder votre progression ou la transférer sur un autre appareil.
+      exportLabel: Code de sauvegarde
+      generate: Générer un code de sauvegarde
+      regenerate: Régénérer le code
+      copy: Copier le code
+      copied: Copié
+      download: Télécharger un fichier .shlag
+      import: Importer
+      importDesc: Restaurez une sauvegarde en collant un code ou en choisissant un fichier. Elle remplace votre progression actuelle.
+      importLabel: Code à importer
+      importPlaceholder: Collez votre code de sauvegarde ici
+      pasteCode: Coller un code
+      loadFile: Choisir un fichier
+      load: Charger la sauvegarde
+      invalid: Code invalide
+      loaded: Sauvegarde chargée
+      danger: Zone sensible
+      remove: Supprimer ma sauvegarde
+      removeDesc: Efface toute votre progression et recommence à zéro.
+      removeConfirm: Cette action est définitive. Toute votre progression sera perdue.
+      removeNow: Supprimer définitivement
+      cancel: Annuler
+    DisplaySection:
+      motion: Animations
+      tooltips: Infobulles
+      reduceMotion:
+        label: Réduire les animations
+        description: Arrête les animations décoratives et raccourcit les transitions. Par défaut, suit le réglage de votre système.
+        reset: Suivre le réglage du système
+      autoHide:
+        label: Masquer automatiquement les infobulles
+        description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
+    GeneralSection:
+      language: Langue
+      languageDescription: Le jeu est disponible en français et en anglais.
+      game: Jeu
+      villagesOnMap: Villages sur la carte
+      villagesOnMapDescription: Affiche les villages sur une carte interactive plutôt que sous forme de boutons.
+    ShortcutsSection:
+      title: Raccourcis clavier
+      description: Associez une touche à un objet pour l'utiliser en un geste. Cliquez sur la touche, puis appuyez sur la nouvelle.
+      empty: Aucun raccourci pour l'instant.
+      add: Ajouter un raccourci
+      reset: Rétablir les raccourcis par défaut
+      remove: Supprimer le raccourci {n}
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

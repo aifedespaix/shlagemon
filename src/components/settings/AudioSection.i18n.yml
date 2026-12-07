@@ -1,0 +1,18 @@
+fr:
+  music: Musique
+  musicLabel: Musique d'ambiance
+  musicDescription: Les thèmes des zones, des villages et des combats.
+  musicVolume: Volume de la musique
+  sfx: Effets sonores
+  sfxLabel: Effets sonores
+  sfxDescription: Coups, captures, récompenses et boutons.
+  sfxVolume: Volume des effets sonores
+en:
+  music: Music
+  musicLabel: Background music
+  musicDescription: Themes for zones, villages and battles.
+  musicVolume: Music volume
+  sfx: Sound effects
+  sfxLabel: Sound effects
+  sfxDescription: Hits, captures, rewards and buttons.
+  sfxVolume: Sound effects volume

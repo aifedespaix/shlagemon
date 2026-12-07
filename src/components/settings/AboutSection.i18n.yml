@@ -1,0 +1,16 @@
+fr:
+  donateLabel: Faire un don
+  donateDesc: Soutenez le développement avec un don ponctuel ou mensuel sur Ko-fi.
+  discordLabel: Rejoindre le Discord
+  discordDesc: Discutez du jeu et partagez vos idées avec la communauté.
+  youtubeLabel: Playlist musiques
+  youtubeDesc: Toutes les musiques originales du jeu sur YouTube.
+  newTab: (s'ouvre dans un nouvel onglet)
+en:
+  donateLabel: Donate
+  donateDesc: Support development with a one-time or monthly contribution on Ko-fi.
+  discordLabel: Join Discord
+  discordDesc: Talk about the game and share your ideas with the community.
+  youtubeLabel: Music playlist
+  youtubeDesc: All the original music from the game on YouTube.
+  newTab: (opens in a new tab)

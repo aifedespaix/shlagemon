@@ -12,6 +12,7 @@ import PanelShlagedex from '~/components/panel/Shlagedex.vue'
 import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
 import { useSwipeHandle } from '~/composables/useSwipeHandle'
 import { TOOL_PANELS } from '~/type/layout'
+import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
 import { boxStyle, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
 
@@ -132,10 +133,22 @@ function toolAction(tool: ToolPanelId) {
   }
 }
 
+type SwipeAction = 'expand' | 'collapse' | 'close'
+
+/** What a swipe in the given direction does to a tool panel. */
+function swipeAction(tool: ToolPanelId, direction: 'up' | 'down'): SwipeAction {
+  if (committed.value.expanded === tool)
+    return 'collapse'
+  return direction === 'up'
+    ? 'expand'
+    : 'close'
+}
+
 /**
- * Mobile only: dragging the title bar of the bottom tool up expands it, down
- * brings it back. The panel follows the finger and the grip lights up once the
- * release would trigger the action.
+ * Mobile only: dragging the title bar of the bottom tool. Gesture chain:
+ * full screen -down-> split -down-> game alone, and up does the reverse
+ * (game alone is reopened with the gamepad). The panel follows the finger and
+ * the title bar announces the action once the release would trigger it.
  */
 const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
   tool,
@@ -143,8 +156,16 @@ const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
     enabled: () => isMobile.value && !!placementOf(tool),
     allowed: () => committed.value.expanded === tool
       ? ['down']
-      : ['up'],
-    onSwipe: () => layout.toggleExpanded(tool),
+      : ['up', 'down'],
+    onSwipe: (direction) => {
+      if (swipeAction(tool, direction) === 'close')
+        layout.closeTool()
+      else
+        layout.toggleExpanded(tool)
+    },
+    commitHaptic: direction => swipeAction(tool, direction) === 'close'
+      ? HAPTIC.close
+      : HAPTIC.commit,
   }),
 ])) as Record<ToolPanelId, ReturnType<typeof useSwipeHandle>>
 
@@ -152,7 +173,25 @@ function handleOf(tool: ToolPanelId) {
   if (!isMobile.value)
     return undefined
   const swipe = swipes[tool]
-  return { listeners: swipe.handlers, armed: swipe.armedDirection.value !== null, dragging: swipe.dragging.value }
+  // While dragging, announce what the nearest direction would do.
+  const direction = swipe.offset.value < 0
+    ? 'up'
+    : 'down'
+  const action = swipeAction(tool, direction)
+  const labels: Record<SwipeAction, string> = {
+    expand: t('components.layout.GameGrid.swipeExpand'),
+    collapse: t('components.layout.GameGrid.swipeCollapse'),
+    close: t('components.layout.GameGrid.close'),
+  }
+  const possible = swipe.dragging.value && (action !== 'collapse' || direction === 'down')
+    && (direction === 'down' || action === 'expand')
+  return {
+    listeners: swipe.handlers,
+    armed: swipe.armedDirection.value !== null,
+    dragging: swipe.dragging.value,
+    action: possible ? action : undefined,
+    label: labels[action],
+  }
 }
 
 function isSidebarTool(tool: ToolPanelId): tool is SidebarTool {
@@ -219,7 +258,14 @@ function toolStyle(tool: ToolPanelId): CSSProperties {
     ...style,
     transform: `translateY(${dy}px)`,
     transition: 'none',
-    boxShadow: swipe.armedDirection.value ? '0 0 0 2px rgb(45 212 191 / 0.8)' : undefined,
+    boxShadow: swipe.armedDirection.value
+      ? `0 0 0 2px ${swipeAction(tool, swipe.armedDirection.value) === 'close'
+        ? 'rgb(251 113 133 / 0.85)'
+        : 'rgb(45 212 191 / 0.8)'}`
+      : undefined,
+    opacity: swipeAction(tool, 'down') === 'close' && swipe.offset.value > 0
+      ? 1 - Math.min(0.35, swipe.offset.value / 400)
+      : undefined,
   }
 }
 

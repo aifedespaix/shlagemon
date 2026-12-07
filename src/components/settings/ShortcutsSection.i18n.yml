@@ -1,0 +1,14 @@
+fr:
+  title: Raccourcis clavier
+  description: Associez une touche à un objet pour l'utiliser en un geste. Cliquez sur la touche, puis appuyez sur la nouvelle.
+  empty: Aucun raccourci pour l'instant.
+  add: Ajouter un raccourci
+  reset: Rétablir les raccourcis par défaut
+  remove: Supprimer le raccourci {n}
+en:
+  title: Keyboard shortcuts
+  description: Bind a key to an item to use it in one move. Click the key, then press the new one.
+  empty: No shortcuts yet.
+  add: Add shortcut
+  reset: Restore default shortcuts
+  remove: Remove shortcut {n}
