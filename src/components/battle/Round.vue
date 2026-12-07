@@ -393,7 +393,8 @@ function onClick(e: MouseEvent) {
     <slot />
     <ShlagemonXpBar
       v-if="props.showXpBar && dex.activeShlagemon"
-      class="max-w-160 w-full self-center"
+      class="max-w-160 w-full self-center px-2"
+      compact
       :mon="dex.activeShlagemon"
     />
   </div>

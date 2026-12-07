@@ -27,6 +27,8 @@ interface Props {
    * reste visible un court instant (claire) avant de s'effacer.
    */
   trail?: boolean
+  /** Barre fine (4px) à la teinte violette, pour l'XP compacte en combat. */
+  thin?: boolean
 }
 const props = withDefaults(defineProps<Props>(), {
   color: 'bg-blue-800',
@@ -36,6 +38,7 @@ const props = withDefaults(defineProps<Props>(), {
   responseMs: 220,
   pulseMs: 400,
   trail: false,
+  thin: false,
 })
 
 /** Préférence globale (système ou réglage d’accessibilité), combinée à la prop. */
@@ -195,7 +198,9 @@ onBeforeUnmount(() => {
 const barClass = computed<string>(() => {
   if (props.rainbow)
     return 'rainbow-bar rainbow-aura'
-  return props.xp ? 'xp-bar' : props.color!
+  return props.xp
+    ? (props.thin ? 'xp-bar xp-bar-thin' : 'xp-bar')
+    : props.color!
 })
 
 /** === A11y ============================================================= */
@@ -204,7 +209,8 @@ const ariaNow = computed<number>(() => Math.round(props.value))
 
 <template>
   <div
-    class="relative h-2 w-full overflow-hidden rounded bg-gray-200 dark:bg-gray-700"
+    class="relative w-full overflow-hidden rounded bg-gray-200 dark:bg-gray-700"
+    :class="props.thin ? 'h-1' : 'h-2'"
     role="progressbar"
     :aria-valuemin="0"
     :aria-valuemax="clampedMax"
@@ -250,6 +256,12 @@ const ariaNow = computed<number>(() => Math.round(props.value))
 }
 .dark .xp-bar {
   background-image: linear-gradient(90deg, #166534, #0e7490, #166534);
+}
+.xp-bar-thin {
+  background-image: linear-gradient(90deg, #a78bfa, #60a5fa, #a78bfa);
+}
+.dark .xp-bar-thin {
+  background-image: linear-gradient(90deg, #7c3aed, #2563eb, #7c3aed);
 }
 .rainbow-bar {
   background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #3333ff, #ff00cc);
