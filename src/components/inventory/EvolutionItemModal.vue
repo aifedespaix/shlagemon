@@ -22,7 +22,7 @@ const itemName = computed(() => store.current
         >
           <template #left>
             <div class="flex items-center gap-2">
-              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" class="aspect-1 max-w-24!" />
+              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="aspect-1 max-w-24!" />
               <span>{{ t(mon.base.name) }} (lvl {{ mon.lvl }})</span>
             </div>
           </template>

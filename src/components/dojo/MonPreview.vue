@@ -22,6 +22,7 @@ const rarityAfter = computed<number>(() => Math.min(100, props.mon.rarity + prop
     <ShlagemonImage
       :id="mon.base.id"
       :alt="t(mon.base.name)"
+      :shiny="mon.isShiny"
       class="h-full w-full object-contain transition-transform duration-300 will-change-transform"
     />
 

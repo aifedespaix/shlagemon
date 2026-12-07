@@ -19,6 +19,7 @@ const { t } = useI18n()
         <ShlagemonImage
           :id="mon.base.id"
           :alt="t(mon.base.name)"
+          :shiny="mon.isShiny"
           class="h-full w-full object-contain"
           :class="{ 'saturate-0': i < arena.currentIndex }"
         />

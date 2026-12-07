@@ -16,6 +16,7 @@ const { t } = useI18n()
           v-if="modal.mon"
           :id="modal.mon.base.id"
           :alt="t(modal.mon.base.name)"
+          :shiny="modal.mon.isShiny"
         />
       </div>
     </div>

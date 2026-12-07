@@ -41,6 +41,7 @@ const classes = computed(() => {
       <ShlagemonImage
         :id="props.mon.base.id"
         :alt="t(props.mon.base.name)"
+        :shiny="props.mon.isShiny"
         class="rounded object-contain"
       />
     </div>

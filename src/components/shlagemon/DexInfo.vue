@@ -31,7 +31,7 @@ const stats = computed(() => [
       <ShlagemonRarityInfo :rarity="props.mon.rarity" />
     </h3>
     <div class="h-32 w-32">
-      <ShlagemonImage :id="props.mon.base.id" :alt="t(props.mon.base.name)" class="object-contain" />
+      <ShlagemonImage :id="props.mon.base.id" :alt="t(props.mon.base.name)" :shiny="props.mon.isShiny" class="object-contain" />
     </div>
     <div class="flex gap-1">
       <ShlagemonType
