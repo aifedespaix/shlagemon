@@ -1,39 +1,17 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { multiExp } from '~/data/items'
+import { multiExp as multiExpItem } from '~/data/items'
 
 const { t } = useI18n()
 const dex = useShlagedexStore()
-const equipment = useEquipmentStore()
-const inventory = useInventoryStore()
-const wearableItem = useWearableItemStore()
-const dexDetailModal = useDexDetailModalStore()
+const multiExp = useMultiExpStore()
+const multiExpModal = useMultiExpModalStore()
 
 const showDetail = ref(false)
 const detailMon = ref<DexShlagemon | null>(dex.activeShlagemon)
 
 /** Number of newly obtained Shlagémons not yet acknowledged. */
 const newCount = computed(() => dex.newCount)
-/** Shlagémon currently holding the Multi Exp, if any. */
-const multiExpHolder = computed(() => {
-  const holderId = equipment.getHolder(multiExp.id)
-  return holderId
-    ? dex.shlagemons.find(m => m.id === holderId) || null
-    : null
-})
-
-/** Whether the player owns the Multi Exp, either equipped or in inventory. */
-const ownsMultiExp = computed(() => {
-  return (inventory.items[multiExp.id] || 0) > 0 || Boolean(multiExpHolder.value)
-})
-
-/** Handle click on the Multi Exp button. */
-function handleMultiExpClick() {
-  if (multiExpHolder.value)
-    dexDetailModal.open(multiExpHolder.value)
-  else
-    wearableItem.open(multiExp)
-}
 
 /** Open the detail modal for a given Shlagémon. */
 function open(mon: DexShlagemon | null) {
@@ -55,16 +33,16 @@ function open(mon: DexShlagemon | null) {
   >
     <template #header-extra>
       <UiButton
-        v-if="ownsMultiExp"
-        v-tooltip="t(multiExp.name)"
-        :class="{ 'saturate-0': !multiExpHolder }"
+        v-tooltip="t(multiExpItem.name)"
+        :aria-label="t(multiExpItem.name)"
+        :class="{ 'saturate-0': !multiExp.members.length }"
         icon
         size="md"
         variant="outline"
         type="primary"
-        @click="handleMultiExpClick"
+        @click="multiExpModal.open()"
       >
-        <span :class="[multiExp.icon, multiExp.iconClass]" />
+        <span :class="[multiExpItem.icon, multiExpItem.iconClass]" />
       </UiButton>
     </template>
     <template #content-top>

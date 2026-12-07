@@ -27,6 +27,7 @@ export const PERSISTED_STORE_KEYS = [
   'kingPotion',
   'mainPanel',
   'miniGame',
+  'multiExp',
   'player',
   'playtime',
   'potionInfo',

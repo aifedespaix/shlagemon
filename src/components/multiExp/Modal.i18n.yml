@@ -1,0 +1,42 @@
+fr:
+  locked: "Le Multi-EXP s'obtient en battant l'arène du Village Paume. Il partage l'XP de tes combats avec une liste de Shlagémons qui s'allonge avec tes exploits."
+  listTitle: Shlagémons qui partagent l'XP
+  summary: '{count} / {slots} Shlagémons. Réserve : {pool} % de l''XP du combat, partagée entre eux.'
+  share: 'Chacun reçoit {share} % de l''XP.'
+  level: 'Niv. {lvl}'
+  active: (actif, garde son XP normale)
+  remove: 'Retirer {name} du Multi-EXP'
+  freeSlot: Emplacement libre
+  edit: Choisir les Shlagémons
+  lockedSlots: '{n} emplacement(s) restent à débloquer avec les objectifs ci-dessous.'
+  objectivesTitle: Objectifs pour ajouter un Shlagémon
+  done: Objectif atteint
+  todo: Objectif en cours
+  pickerTitle: 'Multi-EXP : {count} / {slots}'
+  objectives:
+    captures: 'Posséder {n} Shlagémons'
+    kings: 'Battre {n} rois'
+    badge: 'Gagner le badge {name}'
+    rarity: Avoir un Shlagémon de rareté 100
+    shiny: 'Posséder {n} Shlagémons shiny'
+en:
+  locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
+  listTitle: Shlagémons sharing the XP
+  summary: '{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them.'
+  share: 'Each one gets {share}% of the XP.'
+  level: 'Lv. {lvl}'
+  active: (active, keeps its normal XP)
+  remove: 'Remove {name} from the Multi-EXP'
+  freeSlot: Free slot
+  edit: Choose Shlagémons
+  lockedSlots: '{n} slot(s) left to unlock with the objectives below.'
+  objectivesTitle: Objectives to add a Shlagémon
+  done: Objective complete
+  todo: Objective in progress
+  pickerTitle: 'Multi-EXP: {count} / {slots}'
+  objectives:
+    captures: 'Own {n} Shlagémons'
+    kings: 'Defeat {n} kings'
+    badge: 'Win the {name} badge'
+    rarity: Own a rarity 100 Shlagémon
+    shiny: 'Own {n} shiny Shlagémons'

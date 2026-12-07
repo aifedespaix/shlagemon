@@ -1,0 +1,255 @@
+import type { DexShlagemon } from '~/type/shlagemon'
+import { defineStore } from 'pinia'
+import { multiExp as multiExpItem } from '~/data/items'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+
+/** Badge (arena id) whose victory unlocks the Multi-EXP. */
+export const MULTI_EXP_UNLOCK_ARENA = 'arena40'
+/** Share of the XP received by a single Shlagémon in the list, in percent. */
+export const MULTI_EXP_MAX_SHARE = 50
+/** Total XP pool with a single slot, in percent. */
+export const MULTI_EXP_BASE_POOL = 50
+/** Extra pool granted by each slot beyond the first, in percent. */
+export const MULTI_EXP_POOL_PER_SLOT = 10
+
+export type MultiExpObjectiveKind = 'captures' | 'badge' | 'kings' | 'rarity' | 'shiny'
+
+export interface MultiExpObjective {
+  id: string
+  kind: MultiExpObjectiveKind
+  /** Value to reach. For `badge`, the arena id is stored in `arenaId`. */
+  target: number
+  arenaId?: string
+}
+
+/** Each completed objective opens one more slot in the Multi-EXP list. */
+export const multiExpObjectives: readonly MultiExpObjective[] = [
+  { id: 'captures-60', kind: 'captures', target: 60 },
+  { id: 'captures-85', kind: 'captures', target: 85 },
+  { id: 'kings-12', kind: 'kings', target: 12 },
+  {
+    id: 'badge-arena60',
+    kind: 'badge',
+    target: 1,
+    arenaId: 'arena60',
+  },
+  { id: 'captures-100', kind: 'captures', target: 100 },
+  { id: 'shiny-5', kind: 'shiny', target: 5 },
+  { id: 'captures-120', kind: 'captures', target: 120 },
+  {
+    id: 'badge-arena80',
+    kind: 'badge',
+    target: 1,
+    arenaId: 'arena80',
+  },
+  { id: 'kings-18', kind: 'kings', target: 18 },
+  { id: 'rarity-100', kind: 'rarity', target: 1 },
+]
+
+/**
+ * XP percentage received by each Shlagémon of the list.
+ *
+ * The pool grows with the unlocked slots and is split between the receivers,
+ * without ever exceeding {@link MULTI_EXP_MAX_SHARE} for a single one: opening
+ * a slot never slows down a list that is already in use.
+ */
+export function multiExpSharePercent(slots: number, receivers: number): number {
+  if (slots <= 0 || receivers <= 0)
+    return 0
+  const pool = MULTI_EXP_BASE_POOL + MULTI_EXP_POOL_PER_SLOT * (slots - 1)
+  return Math.min(MULTI_EXP_MAX_SHARE, pool / receivers)
+}
+
+export const useMultiExpStore = defineStore('multiExp', () => {
+  const dex = useShlagedexStore()
+  const player = usePlayerStore()
+  const progress = useZoneProgressStore()
+  const equipment = useEquipmentStore()
+  const inventory = useInventoryStore()
+
+  /** Shlagémons registered in the list, by DexShlagemon id. */
+  const memberIds = ref<string[]>([])
+  /** The player owned the former single-holder Multi-EXP item. */
+  const legacyUnlocked = ref(false)
+  /** Highest slot count already announced, to toast new slots once. */
+  const announcedSlots = ref(0)
+
+  const unlocked = computed(() => legacyUnlocked.value || player.hasBadge(MULTI_EXP_UNLOCK_ARENA))
+
+  function objectiveProgress(objective: MultiExpObjective): number {
+    switch (objective.kind) {
+      case 'captures':
+        return dex.shlagemons.length
+      case 'kings':
+        return Object.values(progress.kingsDefeated).filter(Boolean).length
+      case 'badge':
+        return objective.arenaId && player.hasBadge(objective.arenaId)
+          ? 1
+          : 0
+      case 'rarity':
+        return dex.shlagemons.some(m => m.rarity >= 100)
+          ? 1
+          : 0
+      case 'shiny':
+        return dex.shlagemons.filter(m => m.isShiny).length
+    }
+  }
+
+  const objectives = computed(() => multiExpObjectives.map((objective) => {
+    const current = objectiveProgress(objective)
+    return {
+      ...objective,
+      current: Math.min(current, objective.target),
+      done: current >= objective.target,
+    }
+  }))
+
+  const completedCount = computed(() => objectives.value.filter(o => o.done).length)
+  const maxSlots = multiExpObjectives.length + 1
+  const slots = computed(() => unlocked.value
+    ? 1 + completedCount.value
+    : 0)
+
+  /** Registered Shlagémons that still exist, in list order, capped by the slots. */
+  const members = computed<DexShlagemon[]>(() => memberIds.value
+    .map(id => dex.shlagemons.find(m => m.id === id))
+    .filter((m): m is DexShlagemon => !!m)
+    .slice(0, slots.value))
+
+  /** Members that receive XP: the active Shlagémon already gets its own. */
+  const receivers = computed(() => members.value.filter(m => m.id !== dex.activeShlagemon?.id))
+  const sharePercent = computed(() => multiExpSharePercent(slots.value, receivers.value.length))
+  const poolPercent = computed(() => slots.value
+    ? MULTI_EXP_BASE_POOL + MULTI_EXP_POOL_PER_SLOT * (slots.value - 1)
+    : 0)
+  const isFull = computed(() => members.value.length >= slots.value)
+
+  function isMember(id: string) {
+    return members.value.some(m => m.id === id)
+  }
+
+  function add(id: string) {
+    if (!unlocked.value || isMember(id) || isFull.value)
+      return false
+    if (!dex.shlagemons.some(m => m.id === id))
+      return false
+    memberIds.value = [
+      ...members.value.map(m => m.id),
+      id,
+    ]
+    return true
+  }
+
+  function remove(id: string) {
+    memberIds.value = memberIds.value.filter(m => m !== id)
+  }
+
+  function toggle(id: string) {
+    if (isMember(id)) {
+      remove(id)
+      return true
+    }
+    return add(id)
+  }
+
+  /**
+   * Give their share of a battle's XP to the members of the list.
+   *
+   * @param xp - Raw XP earned by the active Shlagémon.
+   * @param zoneMaxLevel - Maximum level of the current zone, for the out-levelled penalty.
+   */
+  async function distribute(xp: number, zoneMaxLevel?: number) {
+    const percent = sharePercent.value
+    if (!percent)
+      return
+    const amount = Math.round(xp * percent / 100)
+    if (amount <= 0)
+      return
+    for (const mon of receivers.value)
+      await dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)
+  }
+
+  /**
+   * Saves from before the list held the Multi-EXP as an item: the holder joins
+   * the list and the item leaves the inventory and the held-item slot.
+   */
+  function migrateLegacy() {
+    const holderId = equipment.getHolder(multiExpItem.id)
+    if (holderId) {
+      const mon = dex.shlagemons.find(m => m.id === holderId)
+      if (mon && mon.heldItemId === multiExpItem.id)
+        mon.heldItemId = null
+      equipment.holders[multiExpItem.id] = null
+      legacyUnlocked.value = true
+      if (!memberIds.value.includes(holderId))
+        memberIds.value = [holderId, ...memberIds.value]
+    }
+    if ((inventory.items[multiExpItem.id] || 0) > 0) {
+      inventory.remove(multiExpItem.id, inventory.items[multiExpItem.id])
+      legacyUnlocked.value = true
+    }
+  }
+
+  watch(
+    () => [
+      equipment.getHolder(multiExpItem.id),
+      inventory.items[multiExpItem.id],
+    ],
+    migrateLegacy,
+    { immediate: true },
+  )
+
+  // Forget released Shlagémons so their slot frees up.
+  watch(
+    () => dex.shlagemons.length,
+    () => {
+      const ids = new Set(dex.shlagemons.map(m => m.id))
+      if (memberIds.value.some(id => !ids.has(id)))
+        memberIds.value = memberIds.value.filter(id => ids.has(id))
+    },
+  )
+
+  watch(slots, (value) => {
+    if (value <= announcedSlots.value)
+      return
+    // The first slot is announced by the unlock dialog.
+    if (announcedSlots.value > 0) {
+      toast.success(i18n.global.t('stores.multiExp.newSlot', { slots: value }))
+    }
+    announcedSlots.value = value
+  }, { immediate: true })
+
+  function reset() {
+    memberIds.value = []
+    legacyUnlocked.value = false
+    announcedSlots.value = 0
+  }
+
+  return {
+    memberIds,
+    legacyUnlocked,
+    announcedSlots,
+    unlocked,
+    objectives,
+    completedCount,
+    maxSlots,
+    slots,
+    members,
+    receivers,
+    sharePercent,
+    poolPercent,
+    isFull,
+    isMember,
+    add,
+    remove,
+    toggle,
+    distribute,
+    migrateLegacy,
+    reset,
+  }
+}, {
+  persist: {
+    pick: ['memberIds', 'legacyUnlocked', 'announcedSlots'],
+  },
+})

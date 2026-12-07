@@ -2,7 +2,6 @@
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { multiExp } from '~/data/items'
 import { averageHit, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { xpForLevel } from '~/utils/dexFactory'
@@ -45,7 +44,7 @@ const zoneMaxLevel = computed(() =>
     ? zone.current.maxLevel
     : undefined,
 )
-const wearableItemStore = useWearableItemStore()
+const multiExp = useMultiExpStore()
 const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
 
@@ -322,9 +321,7 @@ async function onCaptureEnd(success: boolean) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
       feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, xp, zoneMaxLevel.value))
       await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
-      const holder = wearableItemStore.getHolder(multiExp.id)
-      if (holder)
-        await dex.gainXp(holder, Math.round(xp * 0.5), undefined, undefined, zoneMaxLevel.value)
+      await multiExp.distribute(xp, zoneMaxLevel.value)
     }
     emit('capture')
     showConfetti.value = true

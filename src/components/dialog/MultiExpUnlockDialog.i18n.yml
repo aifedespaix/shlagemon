@@ -1,0 +1,30 @@
+fr:
+  steps:
+    next: Continuer
+    back: Retour
+    later: Plus tard
+    open: Ouvrir le Multi-EXP
+    step1:
+      text: 'Joli badge ! En tant que {name}, je te remets un objet très spécial : le Multi-EXP.'
+      legacy: 'Ton Multi-EXP a évolué ! Il ne se porte plus comme un anneau : il devient une liste.'
+    step2:
+      text: "Tu choisis des Shlagémons, et à chaque combat ils se partagent une réserve d'XP, même s'ils restent au chaud dans le Shlagédex."
+    step3:
+      text: 'Tu as {slots} emplacement(s) sur {max}. Chaque objectif rempli (captures, rois, badges, rareté, shiny) en ajoute un et grossit la réserve.'
+    step4:
+      text: 'Mon astuce : garde un Shlagémon costaud en combat dans une zone difficile. Ceux de la liste vont grimper à toute vitesse.'
+en:
+  steps:
+    next: Continue
+    back: Back
+    later: Later
+    open: Open the Multi-EXP
+    step1:
+      text: "Nice badge! As {name}, I'm giving you a very special item: the Multi-EXP."
+      legacy: "Your Multi-EXP evolved! It's no longer worn like a ring: it's now a list."
+    step2:
+      text: 'Pick some Shlagémons, and after every battle they share a pool of XP, even while they rest in the Shlagédex.'
+    step3:
+      text: 'You have {slots} slot(s) out of {max}. Each objective you complete (captures, kings, badges, rarity, shinies) adds one and grows the pool.'
+    step4:
+      text: 'My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time.'

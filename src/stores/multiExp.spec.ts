@@ -1,0 +1,184 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
+import { multiExpObjectives, multiExpSharePercent, useMultiExpStore } from './multiExp'
+
+vi.mock('~/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (key: string) => key,
+    },
+  },
+}))
+const toastSuccess = vi.fn()
+vi.mock('~/modules/toast', () => ({
+  toast: {
+    success: (...args: unknown[]) => toastSuccess(...args),
+  },
+}))
+
+interface FakeMon { id: string, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
+
+const gainXp = vi.fn()
+const dex = reactive({
+  shlagemons: [] as FakeMon[],
+  activeShlagemon: null as FakeMon | null,
+  gainXp,
+})
+vi.mock('~/stores/shlagedex', () => ({
+  useShlagedexStore: () => dex,
+}))
+
+const badges = reactive<Record<string, boolean>>({})
+vi.mock('~/stores/player', () => ({
+  usePlayerStore: () => ({
+    hasBadge: (id: string) => !!badges[id],
+  }),
+}))
+
+const progress = reactive({ kingsDefeated: {} as Record<string, boolean> })
+vi.mock('~/stores/zoneProgress', () => ({
+  useZoneProgressStore: () => progress,
+}))
+
+const equipment = reactive({
+  holders: {} as Record<string, string | null>,
+  getHolder(id: string) { return this.holders[id] || null },
+})
+vi.mock('~/stores/equipment', () => ({
+  useEquipmentStore: () => equipment,
+}))
+
+const inventory = reactive({
+  items: {} as Record<string, number>,
+  remove(id: string, qty = 1) {
+    this.items[id] = (this.items[id] || 0) - qty
+    if (this.items[id] <= 0)
+      delete this.items[id]
+  },
+})
+vi.mock('~/stores/inventory', () => ({
+  useInventoryStore: () => inventory,
+}))
+
+function mon(id: string, extra: Partial<FakeMon> = {}): FakeMon {
+  return {
+    id,
+    lvl: 10,
+    rarity: 10,
+    isShiny: false,
+    heldItemId: null,
+    ...extra,
+  }
+}
+
+function populate(count: number) {
+  dex.shlagemons = Array.from({ length: count }, (_, i) => mon(`m${i}`))
+}
+
+describe('multiExpSharePercent', () => {
+  it('gives half the XP to a single Shlagémon', () => {
+    expect(multiExpSharePercent(1, 1)).toBe(50)
+  })
+
+  it('never lowers the share when a slot opens', () => {
+    expect(multiExpSharePercent(2, 1)).toBe(50)
+    expect(multiExpSharePercent(2, 2)).toBe(30)
+    expect(multiExpSharePercent(11, 10)).toBe(15)
+  })
+
+  it('gives nothing without slots or receivers', () => {
+    expect(multiExpSharePercent(0, 3)).toBe(0)
+    expect(multiExpSharePercent(3, 0)).toBe(0)
+  })
+})
+
+describe('multi exp store', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    dex.shlagemons = []
+    dex.activeShlagemon = null
+    gainXp.mockClear()
+    toastSuccess.mockClear()
+    Object.keys(badges).forEach(k => delete badges[k])
+    progress.kingsDefeated = {}
+    equipment.holders = {}
+    inventory.items = {}
+  })
+
+  // The fake stores outlive each test: stop the watchers of the previous store.
+  afterEach(() => useMultiExpStore().$dispose())
+
+  it('stays locked until the second arena is won', () => {
+    populate(3)
+    const store = useMultiExpStore()
+    expect(store.unlocked).toBe(false)
+    expect(store.slots).toBe(0)
+    expect(store.add('m0')).toBe(false)
+    badges.arena40 = true
+    expect(store.unlocked).toBe(true)
+    expect(store.slots).toBe(1)
+    expect(store.add('m0')).toBe(true)
+  })
+
+  it('opens one slot per completed objective', () => {
+    badges.arena40 = true
+    populate(60)
+    progress.kingsDefeated = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`k${i}`, true]))
+    const store = useMultiExpStore()
+    expect(store.completedCount).toBe(2)
+    expect(store.slots).toBe(3)
+    expect(store.maxSlots).toBe(multiExpObjectives.length + 1)
+  })
+
+  it('refuses members beyond the slots', () => {
+    badges.arena40 = true
+    populate(3)
+    const store = useMultiExpStore()
+    expect(store.add('m0')).toBe(true)
+    expect(store.add('m1')).toBe(false)
+    expect(store.members.map(m => m.id)).toEqual(['m0'])
+  })
+
+  it('shares the pool with every member except the active one', async () => {
+    badges.arena40 = true
+    populate(60)
+    const store = useMultiExpStore()
+    store.add('m0')
+    store.add('m1')
+    dex.activeShlagemon = dex.shlagemons[1]
+    await store.distribute(1000, 20)
+    expect(gainXp).toHaveBeenCalledTimes(1)
+    expect(gainXp).toHaveBeenCalledWith(dex.shlagemons[0], 500, undefined, undefined, 20)
+  })
+
+  it('moves a former Multi-EXP holder into the list and frees its held item', async () => {
+    populate(3)
+    dex.shlagemons[2].heldItemId = 'multi-exp'
+    equipment.holders['multi-exp'] = 'm2'
+    const store = useMultiExpStore()
+    await nextTick()
+    expect(store.unlocked).toBe(true)
+    expect(store.members.map(m => m.id)).toEqual(['m2'])
+    expect(dex.shlagemons[2].heldItemId).toBeNull()
+    expect(equipment.holders['multi-exp']).toBeNull()
+  })
+
+  it('unlocks for a player who still had the item in the inventory', () => {
+    inventory.items['multi-exp'] = 1
+    const store = useMultiExpStore()
+    expect(store.unlocked).toBe(true)
+    expect(inventory.items['multi-exp']).toBeUndefined()
+  })
+
+  it('announces new slots after the first one', async () => {
+    badges.arena40 = true
+    populate(59)
+    useMultiExpStore()
+    await nextTick()
+    expect(toastSuccess).not.toHaveBeenCalled()
+    dex.shlagemons.push(mon('extra'))
+    await nextTick()
+    expect(toastSuccess).toHaveBeenCalledTimes(1)
+  })
+})

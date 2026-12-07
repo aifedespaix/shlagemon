@@ -5,17 +5,8 @@ fr:
       responses:
         next: Continuer
     step2:
-      text: "En tant que {name} je suis fier de toi. Pour t'aider dans ton aventure, je vais te remettre un objet très spécial : le Multi-EXP."
-      responses:
-        back: Retour
-        next: Continuer
-    step3:
-      text: Fais-le tenir par un Shlagémon et il recevra la moitié de l'expérience gagnée en combat.
-      responses:
-        back: Retour
-        next: Continuer
-    step4:
-      text: Un seul Shlagémon peut le porter, alors choisis bien son porteur !
+      unlocked: "En tant que {name}, je suis fier de toi. Ton Multi-EXP vient de gagner un emplacement : un Shlagémon de plus peut partager l'XP de tes combats."
+      locked: "En tant que {name}, je suis fier de toi. Bats l'arène du Village Paume et je te remettrai le Multi-EXP : il partage l'XP de tes combats avec tes autres Shlagémons."
       responses:
         back: Retour
         valid: Merci !
@@ -26,17 +17,8 @@ en:
       responses:
         next: Continue
     step2:
-      text: 'As {name}, I am proud of you. To help you on your adventure, I will give you a very special item: the Multi-EXP.'
-      responses:
-        back: Back
-        next: Continue
-    step3:
-      text: Have a Shlagemon hold it and it will receive half the experience earned in battle.
-      responses:
-        back: Back
-        next: Continue
-    step4:
-      text: Only one Shlagemon can hold it, so choose its bearer wisely!
+      unlocked: 'As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP.'
+      locked: "As {name}, I am proud of you. Beat the Village Paume arena and I'll give you the Multi-EXP: it shares your battle XP with your other Shlagémons."
       responses:
         back: Back
         valid: Thanks!

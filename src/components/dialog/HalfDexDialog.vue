@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
 import { profMerdant } from '~/data/characters/prof-merdant'
-import { multiExp } from '~/data/items'
 
-const emit = defineEmits(['done'])
-const inventory = useInventoryStore()
+const emit = defineEmits<{ (e: 'done', id: string): void }>()
+const multiExp = useMultiExpStore()
 const { t } = useI18n()
 
 const dialogTree = computed<DialogNode[]>(() => [
@@ -21,7 +20,9 @@ const dialogTree = computed<DialogNode[]>(() => [
   },
   {
     id: 'step2',
-    text: t('components.dialog.HalfDexDialog.steps.step2.text', { name: profMerdant.name }),
+    text: multiExp.unlocked
+      ? t('components.dialog.HalfDexDialog.steps.step2.unlocked', { name: profMerdant.name })
+      : t('components.dialog.HalfDexDialog.steps.step2.locked', { name: profMerdant.name }),
     responses: [
       {
         label: t('components.dialog.HalfDexDialog.steps.step2.responses.back'),
@@ -29,44 +30,9 @@ const dialogTree = computed<DialogNode[]>(() => [
         type: 'danger',
       },
       {
-        label: t('components.dialog.HalfDexDialog.steps.step2.responses.next'),
-        nextId: 'step3',
-        type: 'primary',
-      },
-    ],
-  },
-  {
-    id: 'step3',
-    text: t('components.dialog.HalfDexDialog.steps.step3.text'),
-    responses: [
-      {
-        label: t('components.dialog.HalfDexDialog.steps.step3.responses.back'),
-        nextId: 'step2',
-        type: 'danger',
-      },
-      {
-        label: t('components.dialog.HalfDexDialog.steps.step3.responses.next'),
-        nextId: 'step4',
-        type: 'primary',
-      },
-    ],
-  },
-  {
-    id: 'step4',
-    text: t('components.dialog.HalfDexDialog.steps.step4.text'),
-    responses: [
-      {
-        label: t('components.dialog.HalfDexDialog.steps.step4.responses.back'),
-        nextId: 'step3',
-        type: 'danger',
-      },
-      {
-        label: t('components.dialog.HalfDexDialog.steps.step4.responses.valid'),
+        label: t('components.dialog.HalfDexDialog.steps.step2.responses.valid'),
         type: 'valid',
-        action: () => {
-          inventory.add(multiExp.id, 1, { toast: true })
-          emit('done', 'halfDex')
-        },
+        action: () => emit('done', 'halfDex'),
       },
     ],
   },

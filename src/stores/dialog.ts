@@ -19,6 +19,7 @@ import KingUnlockDialog from '~/components/dialog/KingUnlockDialog.vue'
 import LaboratoryFinaleInvitationDialog from '~/components/dialog/LaboratoryFinaleInvitationDialog.vue'
 import LaboratoryUnlockDialog from '~/components/dialog/LaboratoryUnlockDialog.vue'
 import Level5Dialog from '~/components/dialog/Level5Dialog.vue'
+import MultiExpUnlockDialog from '~/components/dialog/MultiExpUnlockDialog.vue'
 import NewZoneDialog from '~/components/dialog/NewZoneDialog.vue'
 import OdorElixirDialog from '~/components/dialog/OdorElixirDialog.vue'
 import PotionInfoDialog from '~/components/dialog/PotionInfoDialog.vue'
@@ -81,6 +82,7 @@ export const useDialogStore = defineStore('dialog', () => {
   const ui: ReturnType<typeof useUIStore> = useUIStore()
   const mobile = useMobileTabStore()
   const potionInfo = usePotionInfoStore()
+  const multiExp = useMultiExpStore()
 
   const done = ref<DialogDone>({})
   const dialogs: Array<DialogItem | DialogItem<WearableItemDialogProps>> = [
@@ -108,6 +110,11 @@ export const useDialogStore = defineStore('dialog', () => {
       id: 'level5',
       component: markRaw(Level5Dialog),
       condition: () => dex.highestLevel >= 5,
+    },
+    {
+      id: 'multiExpUnlock',
+      component: markRaw(MultiExpUnlockDialog),
+      condition: () => multiExp.unlocked && panel.current !== 'miniGame' && panel.current !== 'arena',
     },
     {
       id: 'halfDex',
