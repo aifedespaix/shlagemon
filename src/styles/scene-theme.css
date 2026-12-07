@@ -1,0 +1,114 @@
+/*
+ * Jetons de thème de la scène de combat (clair / sombre).
+ *
+ * Tous les composants de `components/battle` et les pastilles posées sur la scène
+ * (type, ball possédée, sceau de niveau) lisent ces variables : aucune couleur de
+ * surface ou de texte ne doit être écrite en dur dans leurs styles.
+ * Les contours ennemi (rouge) et allié (bleu) et les couleurs de jauge sont
+ * volontairement fixes dans les deux thèmes.
+ *
+ * La couleur principale vient des jetons `--brand-*` (palettes.css).
+ */
+.scene {
+  /* Verre : fond et texte des cartes, pilules, ball de capture */
+  --sc-glass: rgba(255, 255, 255, 0.86);
+  --sc-glass-strong: rgba(255, 255, 255, 0.92);
+  --sc-fg: #0f172a;
+  --sc-fg-muted: #475569;
+  --sc-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+  --sc-ring: #fff;
+
+  /* Jauges et barres fines */
+  --sc-track-base: #fff;
+  --sc-tick: rgba(255, 255, 255, 0.7);
+  --sc-fine-track: #e2e8f0;
+  --sc-stripe-a: #e2e8f0;
+  --sc-stripe-b: #cbd5e1;
+  --sc-stripe-fg: #334155;
+  --sc-stripe-red-a: #fee2e2;
+  --sc-stripe-red-b: #fecaca;
+  --sc-stripe-red-fg: #7f1d1d;
+
+  /* Pastilles de statut */
+  --sc-chip-new-bg: #dcfce7;
+  --sc-chip-new-fg: #166534;
+  --sc-chip-active-bg: #dbeafe;
+  --sc-chip-active-fg: #1e40af;
+  --sc-chip-gold-bg: #fef3c7;
+  --sc-chip-gold-fg: #92400e;
+
+  /* Pastilles de raison de capture (texte blanc ≥ 4,5:1) */
+  --sc-reason-shiny: #7e22ce;
+  --sc-reason-new: #15803d;
+  --sc-reason-rarity: #b45309;
+  --sc-fail: #475569;
+  --sc-danger: #b91c1c;
+
+  /* Couleur principale : suit les jetons --brand-* (palettes.css), clair et sombre. */
+  --sc-accent: rgb(var(--brand-solid));
+  --sc-accent-ink: rgb(var(--brand-ink));
+  --sc-cap-low: rgb(var(--brand-300));
+  --sc-cap-mid: rgb(var(--brand-500));
+  --sc-cap-high: rgb(var(--brand-700));
+  --sc-focus: rgb(var(--brand-solid));
+
+  /* Barre du haut et pastilles */
+  --sc-top-fade: rgba(255, 255, 255, 0.6);
+  --sc-crown: #b45309;
+  --sc-type-edge: rgba(15, 23, 42, 0.18);
+
+  /* Nombres flottants (dégâts / soins) : texte + liseré */
+  --sc-float-damage: #dc2626;
+  --sc-float-heal: #15803d;
+  --sc-float-halo: #fff;
+}
+
+html.dark .scene {
+  --sc-glass: rgba(15, 23, 42, 0.8);
+  --sc-glass-strong: rgba(15, 23, 42, 0.9);
+  --sc-fg: #f1f5f9;
+  --sc-fg-muted: #cbd5e1;
+  --sc-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --sc-ring: #0f172a;
+
+  --sc-track-base: #0f172a;
+  --sc-tick: rgba(15, 23, 42, 0.7);
+  --sc-fine-track: #334155;
+  --sc-stripe-a: #1e293b;
+  --sc-stripe-b: #334155;
+  --sc-stripe-fg: #e2e8f0;
+  --sc-stripe-red-a: #450a0a;
+  --sc-stripe-red-b: #5f1414;
+  --sc-stripe-red-fg: #fecaca;
+
+  --sc-chip-new-bg: #14532d;
+  --sc-chip-new-fg: #bbf7d0;
+  --sc-chip-active-bg: #1e3a8a;
+  --sc-chip-active-fg: #bfdbfe;
+  --sc-chip-gold-bg: #78350f;
+  --sc-chip-gold-fg: #fde68a;
+
+  --sc-fail: #64748b;
+
+  --sc-cap-low: rgb(var(--brand-700));
+  --sc-cap-mid: rgb(var(--brand-500));
+  --sc-cap-high: rgb(var(--brand-300));
+
+  --sc-top-fade: rgba(15, 23, 42, 0.75);
+  --sc-crown: #fbbf24;
+  --sc-type-edge: rgba(255, 255, 255, 0.35);
+
+  --sc-float-damage: #fca5a5;
+  --sc-float-heal: #86efac;
+  --sc-float-halo: #0f172a;
+}
+
+/* Infobulles (floating-vue) : lisibles et délimitées sur fond sombre. */
+html.dark .v-popper--theme-tooltip .v-popper__inner {
+  background: #1e293b;
+  color: #f1f5f9;
+  box-shadow: 0 0 0 1px #475569;
+}
+html.dark .v-popper--theme-tooltip .v-popper__arrow-inner {
+  border-color: #1e293b;
+}

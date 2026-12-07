@@ -78,7 +78,7 @@ const tooltip = computed(() => ({
   background: var(--c);
   color: #fff;
   font-size: 13px;
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 0 0 1px var(--sc-type-edge, rgba(15, 23, 42, 0.12));
   cursor: help;
 }
 /* Zone tactile élargie (≥ 36 px) sans agrandir la pastille. */

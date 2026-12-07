@@ -31,8 +31,9 @@ const label = computed(() => props.difficulty
   : '')
 
 const background = computed(() => {
+  // Texte blanc : on fonce la couleur du type pour garder le contraste (types clairs).
   if (!props.difficulty)
-    return props.color
+    return `color-mix(in srgb, ${props.color} 62%, #0f172a)`
   const [from, to] = palette[props.difficulty.level]
   return `linear-gradient(145deg, ${from}, ${to})`
 })
@@ -143,12 +144,9 @@ const tooltip = computed(() => {
   padding: 1px;
   border-radius: 50%;
   box-sizing: border-box;
-  background: #fff;
-  color: #7f1d1d;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
-}
-.lvl-dangerous .flag {
-  color: #b91c1c;
+  background: var(--sc-glass-strong, #fff);
+  color: var(--sc-danger, #7f1d1d);
+  box-shadow: 0 0 0 1px var(--sc-type-edge, rgba(15, 23, 42, 0.25));
 }
 @media (prefers-reduced-motion: reduce) {
   .seal {

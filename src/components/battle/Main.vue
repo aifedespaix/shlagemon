@@ -203,11 +203,11 @@ function onCapture() {
             :aria-valuemax="progress.fightsBeforeKing"
             :aria-valuenow="kingProgress.value"
           >
-            <span class="i-mdi:crown text-amber-500" aria-hidden="true" />
+            <span class="i-mdi:crown sc-crown" aria-hidden="true" />
             {{ kingProgress.value }}/{{ progress.fightsBeforeKing }}
           </div>
           <div v-else v-tooltip="winTooltip" class="pill">
-            <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
+            <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
             {{ wins.toLocaleString() }}
           </div>
         </div>
@@ -224,8 +224,8 @@ function onCapture() {
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-  color: #0f172a;
+  background: linear-gradient(180deg, var(--sc-top-fade), transparent);
+  color: var(--sc-fg);
 }
 .top-title {
   display: flex;
@@ -248,10 +248,14 @@ function onCapture() {
   align-items: center;
   gap: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--sc-glass-strong);
+  color: var(--sc-fg);
   padding: 2px 8px;
   font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+.sc-crown {
+  color: var(--sc-crown);
 }
 </style>

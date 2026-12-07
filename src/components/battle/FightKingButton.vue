@@ -159,8 +159,8 @@ function instantDefeatKing() {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  color: #d97706;
+  background: var(--sc-glass-strong);
+  color: var(--sc-crown);
   font-size: 20px;
 }
 @keyframes king-halo {

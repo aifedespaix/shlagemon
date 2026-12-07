@@ -4,6 +4,7 @@
 @import './animations.css';
 @import './layout.css';
 @import './palettes.css';
+@import './scene-theme.css';
 
 html {
   scroll-behavior: smooth;

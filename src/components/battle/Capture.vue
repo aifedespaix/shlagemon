@@ -262,8 +262,8 @@ defineExpose({ open })
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  background: var(--sc-glass-strong);
+  box-shadow: var(--sc-shadow);
   backdrop-filter: blur(6px);
   transition:
     transform 0.15s ease,
@@ -284,8 +284,8 @@ defineExpose({ open })
 }
 .fab.locked {
   box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.25),
-    inset 0 0 0 2px #dc2626;
+    var(--sc-shadow),
+    inset 0 0 0 2px var(--sc-danger);
 }
 @media (min-width: 768px) {
   .fab {
@@ -330,14 +330,14 @@ defineExpose({ open })
   height: 16px;
   padding: 2px;
   border-radius: 50%;
-  background: #dc2626;
+  background: var(--sc-danger);
   color: #fff;
 }
 .label {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--sc-glass-strong);
   padding: 0 7px;
-  color: #334155;
+  color: var(--sc-fg);
   font-size: 10px;
   font-weight: 800;
   line-height: 16px;
@@ -345,7 +345,7 @@ defineExpose({ open })
 }
 .label.go {
   background: rgb(var(--brand-solid));
-  color: #fff;
+  color: rgb(var(--brand-on));
 }
 .reason {
   border-radius: 999px;
@@ -357,13 +357,13 @@ defineExpose({ open })
   white-space: nowrap;
 }
 .reason-shiny {
-  background: #c084fc;
+  background: var(--sc-reason-shiny);
 }
 .reason-new {
-  background: #22c55e;
+  background: var(--sc-reason-new);
 }
 .reason-rarity {
-  background: #f59e0b;
+  background: var(--sc-reason-rarity);
 }
 
 .capture-overlay {
@@ -414,10 +414,11 @@ defineExpose({ open })
   white-space: nowrap;
 }
 .result-fail {
-  background: #64748b;
+  background: var(--sc-fail);
 }
 .result-ok {
   background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
 }
 
 @keyframes rock {

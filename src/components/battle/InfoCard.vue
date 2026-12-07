@@ -114,7 +114,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
-          <span v-if="barKind === 'capture'" class="aside" :style="{ color: barColor }" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
+          <span v-if="barKind === 'capture'" class="aside" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
         </div>
         <div class="row chips">
           <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
@@ -162,24 +162,21 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   position: relative;
   width: var(--card-w);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--sc-glass);
   backdrop-filter: blur(8px);
   /* Contour fixe : rouge pour l'ennemi, bleu pour le joueur (comme les jauges de PV).
      Les réactions ne le modifient jamais. */
   --edge: #3b82f6;
   box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
+    var(--sc-shadow),
     0 0 0 2px var(--edge);
-  color: #0f172a;
+  color: var(--sc-fg);
 }
 .side-enemy {
   --edge: #ef4444;
 }
 .side-player {
   --edge: #3b82f6;
-}
-:global(.dark .info-card) {
-  background: rgba(255, 255, 255, 0.8);
 }
 .clip {
   overflow: hidden;
@@ -195,11 +192,11 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--type);
+  background: color-mix(in srgb, var(--type) 70%, #0f172a);
   color: #fff;
   font-size: 16px;
   box-shadow:
-    0 0 0 2px #fff,
+    0 0 0 2px var(--sc-ring),
     0 2px 6px rgba(15, 23, 42, 0.35);
   transition: transform 0.15s ease;
 }
@@ -213,7 +210,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 .gauge {
   position: relative;
   height: 9px;
-  background: color-mix(in srgb, var(--gauge) 14%, white);
+  background: color-mix(in srgb, var(--gauge) 18%, var(--sc-track-base));
 }
 .gauge-fill,
 .gauge-trail {
@@ -229,7 +226,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   animation: low-blink 0.9s steps(2, jump-none) infinite;
 }
 .gauge-trail {
-  background: color-mix(in srgb, var(--gauge) 40%, white);
+  background: color-mix(in srgb, var(--gauge) 45%, var(--sc-track-base));
   transition: width 0.9s ease 0.25s;
 }
 .tick {
@@ -237,7 +234,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--sc-tick);
 }
 .body {
   display: flex;
@@ -270,6 +267,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   font-size: 11px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  color: var(--sc-accent-ink);
 }
 .hp {
   display: flex;
@@ -281,7 +279,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 .hp small {
   font-size: 9px;
   font-weight: 700;
-  color: #475569;
+  color: var(--sc-fg-muted);
 }
 .hp b {
   font-size: 13px;
@@ -296,21 +294,21 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   white-space: nowrap;
 }
 .chip-new {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--sc-chip-new-bg);
+  color: var(--sc-chip-new-fg);
 }
 .chip-active {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--sc-chip-active-bg);
+  color: var(--sc-chip-active-fg);
 }
 .chip-gold {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--sc-chip-gold-bg);
+  color: var(--sc-chip-gold-fg);
 }
 .fine {
   position: relative;
   height: 5px;
-  background: color-mix(in srgb, var(--type) 14%, #e2e8f0);
+  background: color-mix(in srgb, var(--type) 14%, var(--sc-fine-track));
 }
 .fine-fill {
   height: 100%;
@@ -318,10 +316,13 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .fine.locked {
   height: 14px;
-  background: repeating-linear-gradient(135deg, #e2e8f0 0 6px, #cbd5e1 6px 12px);
+  background: repeating-linear-gradient(135deg, var(--sc-stripe-a) 0 6px, var(--sc-stripe-b) 6px 12px);
 }
 .fine.kind-locked-badge {
-  background: repeating-linear-gradient(135deg, #fee2e2 0 6px, #fecaca 6px 12px);
+  background: repeating-linear-gradient(135deg, var(--sc-stripe-red-a) 0 6px, var(--sc-stripe-red-b) 6px 12px);
+}
+.fine.kind-locked-badge .fine-label {
+  color: var(--sc-stripe-red-fg);
 }
 .fine-label {
   position: absolute;
@@ -332,7 +333,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   gap: 3px;
   font-size: 9px;
   font-weight: 800;
-  color: #334155;
+  color: var(--sc-stripe-fg);
 }
 .fine:not(.locked) .fine-label {
   display: none;

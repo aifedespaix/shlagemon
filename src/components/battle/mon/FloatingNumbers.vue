@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
       v-for="f in props.entries"
       :key="f.id"
       class="float-chip select-none text-center text-sm font-extrabold drop-shadow"
-      :class="[f.kind === 'damage' ? 'text-red-500 damage' : 'text-green-500 heal']"
+      :class="[f.kind === 'damage' ? 'damage' : 'heal']"
       :style="{
         '--dx': `${f.dx}px`,
         '--dy': `${f.dy}px`,
@@ -89,7 +89,10 @@ onBeforeUnmount(() => {
   top: 0;
   transform: translate3d(0, 0, 0) scale(var(--scale, 1)) rotate(var(--rot, 0deg));
   will-change: transform, opacity;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  /* Liseré contrasté : lisible sur tous les décors, en thème clair comme sombre. */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px var(--sc-float-halo, #fff);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   white-space: nowrap;
   /* dur personnalisable */
   --dur: 2000ms;
@@ -98,6 +101,12 @@ onBeforeUnmount(() => {
 /* ====== Enter only, on utilise TransitionGroup juste pour la séquence ====== */
 .float-enter-active {
   animation: floatDamage var(--dur) cubic-bezier(0.22, 0.8, 0.22, 0.99) both;
+}
+.float-chip.damage {
+  color: var(--sc-float-damage, #dc2626);
+}
+.float-chip.heal {
+  color: var(--sc-float-heal, #15803d);
 }
 .float-chip.heal.float-enter-active {
   animation-name: floatHeal ease-in-out;
