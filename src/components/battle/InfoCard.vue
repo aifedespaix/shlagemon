@@ -74,64 +74,68 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
     :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension }]"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
-    <div class="clip">
-      <div
-        class="gauge"
-        role="progressbar"
-        :aria-label="t('components.battle.InfoCard.hp')"
-        :aria-valuemin="0"
-        :aria-valuemax="maxHp"
-        :aria-valuenow="hp"
-      >
-        <div class="gauge-trail" :style="{ width: `${percent}%` }" />
-        <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
-        <i class="tick" style="left: 25%" />
-        <i class="tick" style="left: 50%" />
-        <i class="tick" style="left: 75%" />
-      </div>
-
-      <div class="body">
-        <div class="row">
-          <BattleLevelSeal
-            :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
-            :level="mon.lvl"
-            :side="side"
-            :difficulty="difficulty"
-          />
-          <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
-          <!-- Mobile : les PV remontent sur la ligne du nom, la ligne des pastilles disparaît. -->
-          <span class="hp hp-inline"><b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b></span>
-          <button
-            v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
-            type="button"
-            class="info-dot"
-            :aria-label="t('components.battle.Shlagemon.infoTooltip')"
-            @click.stop="openInfo"
-          >
-            <span class="i-carbon-information" aria-hidden="true" />
-          </button>
+    <div class="main">
+      <!-- Pointe pleine de la couleur du camp : prolonge le contour vers le sprite (ennemi → droite, joueur → gauche). -->
+      <i class="pointer" aria-hidden="true" />
+      <div class="clip">
+        <div
+          class="gauge"
+          role="progressbar"
+          :aria-label="t('components.battle.InfoCard.hp')"
+          :aria-valuemin="0"
+          :aria-valuemax="maxHp"
+          :aria-valuenow="hp"
+        >
+          <div class="gauge-trail" :style="{ width: `${percent}%` }" />
+          <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
+          <i class="tick" style="left: 25%" />
+          <i class="tick" style="left: 50%" />
+          <i class="tick" style="left: 75%" />
         </div>
-        <div class="row chips">
-          <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
-          <ShlagemonOwnedBall v-if="owned" :shiny="owned.shiny" :rarity="owned.rarity" />
-          <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
-          <span class="hp">
-            <small>{{ t('components.battle.InfoCard.hp') }}</small>
-            <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
-          </span>
-        </div>
-      </div>
 
-      <div
-        v-if="barKind !== 'none'"
-        class="fine"
-        role="progressbar"
-        :aria-label="barLabel"
-        :aria-valuemin="0"
-        :aria-valuemax="100"
-        :aria-valuenow="Math.round(barValue)"
-      >
-        <div class="fine-fill" :style="{ width: `${barValue}%` }" />
+        <div class="body">
+          <div class="row">
+            <BattleLevelSeal
+              :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
+              :level="mon.lvl"
+              :side="side"
+              :difficulty="difficulty"
+            />
+            <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+            <!-- Mobile : les PV remontent sur la ligne du nom, la ligne des pastilles disparaît. -->
+            <span class="hp hp-inline"><b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b></span>
+            <button
+              v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
+              type="button"
+              class="info-dot"
+              :aria-label="t('components.battle.Shlagemon.infoTooltip')"
+              @click.stop="openInfo"
+            >
+              <span class="i-carbon-information" aria-hidden="true" />
+            </button>
+          </div>
+          <div class="row chips">
+            <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
+            <ShlagemonOwnedBall v-if="owned" :shiny="owned.shiny" :rarity="owned.rarity" />
+            <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
+            <span class="hp">
+              <small>{{ t('components.battle.InfoCard.hp') }}</small>
+              <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
+            </span>
+          </div>
+        </div>
+
+        <div
+          v-if="barKind !== 'none'"
+          class="fine"
+          role="progressbar"
+          :aria-label="barLabel"
+          :aria-valuemin="0"
+          :aria-valuemax="100"
+          :aria-valuenow="Math.round(barValue)"
+        >
+          <div class="fine-fill" :style="{ width: `${barValue}%` }" />
+        </div>
       </div>
     </div>
     <!-- Extension : prolonge la carte vers le bas (ex. capture d'un sauvage), dans le même contour. -->
@@ -164,6 +168,33 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .side-player {
   --edge: #3b82f6;
+}
+.main {
+  position: relative;
+}
+.pointer {
+  --ptr-d: 7px;
+  --ptr-h: 14px;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: calc(var(--ptr-d) + 3px);
+  height: var(--ptr-h);
+  margin-top: calc(var(--ptr-h) / -2);
+  background: var(--edge);
+  pointer-events: none;
+}
+/* Base recouvrant le contour de 2 px, pour qu'il se prolonge sans couture. */
+.side-enemy .pointer {
+  left: calc(100% - 1px);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.side-player .pointer {
+  right: calc(100% - 1px);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  /* Onglet de niveau à gauche : la pointe descend sous lui, sur la partie droite du bord. */
+  top: calc(100% - 21px);
+  margin-top: calc(var(--ptr-h) / -2);
 }
 .clip {
   position: relative;
@@ -404,6 +435,13 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   .info-card {
     --seal-w: 40px;
     --seal-h: 40px;
+  }
+  .pointer {
+    --ptr-d: 10px;
+    --ptr-h: 20px;
+  }
+  .side-player .pointer {
+    top: calc((var(--seal-h) + 100% - 14px) / 2);
   }
   .name {
     font-size: 16px;
