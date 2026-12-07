@@ -13,11 +13,14 @@ const props = withDefaults(defineProps<{
   badgeClick?: () => void
   /** Whether clicking the title folds the content. Defaults to `true`. */
   collapsible?: boolean
+  /** Shows a pointer on the title bar, for parents that react to `title-click`. */
+  titleClickable?: boolean
   /** Shows a grab handle on the title bar and spreads these listeners on it. */
   handle?: { listeners: Record<string, unknown>, armed: boolean, dragging: boolean }
 }>(), {
   collapsible: true,
 })
+const emit = defineEmits<{ (e: 'titleClick'): void }>()
 /*
  * Slots:
  * - default: panel content;
@@ -90,7 +93,7 @@ const contentClasses = computed(() => {
 
 const titleClasses = computed(() => {
   const classes = []
-  if (hidable.value)
+  if (hidable.value || props.titleClickable)
     classes.push('cursor-pointer')
 
   return classes.join(' ')
@@ -99,6 +102,7 @@ const titleClasses = computed(() => {
 const showBadge = computed(() => (props.badge ?? 0) > 0)
 
 function onTitleClick() {
+  emit('titleClick')
   toggle()
 }
 

@@ -1,5 +1,7 @@
 import type { ActivityContent, LayoutBreakpoint, LayoutScene, ScenePanel, ToolPanelId } from '~/type/layout'
+import type { SidebarState, SidebarTool } from '~/utils/sidebarLayout'
 import { defineStore } from 'pinia'
+import { DEFAULT_RATIO, defaultSidebarState, hasFullHeight, normalizeSidebarState, SIDEBAR_TOOLS, snapRatio, toggleFold, toggleFullHeight } from '~/utils/sidebarLayout'
 
 /**
  * Describes what the game screen shows, for the three layer layout.
@@ -64,6 +66,30 @@ export const useLayoutStore = defineStore('layout', () => {
       : null
   })
 
+  /** Left sidebar state (rail, folded panels, split ratio), remembered between visits. */
+  const storedSidebar = useLocalStorage<Partial<SidebarState>>('shlagemon-sidebar', {})
+  const sidebar = computed<SidebarState>({
+    get: () => normalizeSidebarState(storedSidebar.value, defaultSidebarState(
+      typeof window === 'undefined'
+        ? 1920
+        : window.innerWidth,
+      typeof window === 'undefined'
+        ? 1080
+        : window.innerHeight,
+    )),
+    set: (value) => { storedSidebar.value = value },
+  })
+  /** Sidebar tool opened as a flyout over the scene while the column is a rail. */
+  const flyout = ref<SidebarTool | null>(null)
+  /** Sidebar tools currently available, in display order. */
+  const sidebarTools = computed(() => SIDEBAR_TOOLS.filter(tool => tools.value.includes(tool)))
+  const railed = computed(() => !ui.isMobile && sidebarTools.value.length > 0 && sidebar.value.rail)
+  const openFlyout = computed<SidebarTool | null>(() =>
+    railed.value && flyout.value && sidebarTools.value.includes(flyout.value)
+      ? flyout.value
+      : null,
+  )
+
   /** Content of the activity layer. Story dialogs take priority. */
   const activity = computed<ActivityContent | null>(() =>
     dialog.isDialogVisible ? 'dialog' : mainPanel.activity,
@@ -90,6 +116,7 @@ export const useLayoutStore = defineStore('layout', () => {
     activity: activity.value,
     tools: tools.value,
     expanded: expanded.value,
+    railed: railed.value,
   }))
 
   /**
@@ -103,6 +130,64 @@ export const useLayoutStore = defineStore('layout', () => {
       : tool
   }
 
+  function updateSidebar(next: SidebarState): void {
+    sidebar.value = next
+  }
+  /** Reduces the left column to its rail, or deploys it again. */
+  function toggleRail(): void {
+    flyout.value = null
+    updateSidebar({ ...sidebar.value, rail: !sidebar.value.rail })
+  }
+  /** Folds a sidebar panel to its title bar, or unfolds it. */
+  function foldSidebarTool(tool: SidebarTool): void {
+    updateSidebar(toggleFold(sidebar.value, tool))
+  }
+  /** Gives a sidebar panel the whole height, or restores the shared height. */
+  function fullHeightSidebarTool(tool: SidebarTool): void {
+    updateSidebar(toggleFullHeight(sidebar.value, tool))
+  }
+  function isFullHeight(tool: SidebarTool): boolean {
+    return hasFullHeight(sidebar.value, tool)
+  }
+  function setSidebarRatio(ratio: number): void {
+    updateSidebar({ ...sidebar.value, ratio })
+  }
+  /** Ends a splitter drag: near an edge the nearest panel folds. */
+  function commitSidebarRatio(ratio: number): void {
+    const snapped = snapRatio(ratio)
+    const next = { ...sidebar.value, ratio: snapped.ratio }
+    updateSidebar(snapped.fold
+      ? toggleFold(next, snapped.fold)
+      : next)
+  }
+  function resetSidebarRatio(): void {
+    updateSidebar({
+      ...sidebar.value,
+      ratio: DEFAULT_RATIO,
+      folded: { inventory: false, achievements: false },
+    })
+  }
+  /** Rail button: opens the tool as a flyout, or closes it. */
+  function toggleFlyout(tool: SidebarTool): void {
+    flyout.value = flyout.value === tool
+      ? null
+      : tool
+  }
+  function closeFlyout(): void {
+    flyout.value = null
+  }
+  /**
+   * Keyboard shortcut of a sidebar tool: toggles its flyout while the column is a rail,
+   * folds or unfolds it otherwise.
+   */
+  function toggleSidebarTool(tool: SidebarTool): void {
+    if (ui.isMobile || !sidebarTools.value.includes(tool))
+      return
+    if (railed.value)
+      toggleFlyout(tool)
+    else
+      foldSidebarTool(tool)
+  }
   /**
    * Mobile gamepad button: opens the last tool beside the game, or switches the
    * open tool between split (game visible above) and full screen.
@@ -127,6 +212,10 @@ export const useLayoutStore = defineStore('layout', () => {
   })
   watch(breakpoint, () => {
     expandedTool.value = null
+    flyout.value = null
+  })
+  watch(expanded, () => {
+    flyout.value = null
   })
 
   /**
@@ -162,5 +251,19 @@ export const useLayoutStore = defineStore('layout', () => {
     toggleExpanded,
     toggleGameVisibility,
     collapse,
+    sidebar,
+    sidebarTools,
+    railed,
+    flyout: openFlyout,
+    toggleRail,
+    foldSidebarTool,
+    fullHeightSidebarTool,
+    isFullHeight,
+    setSidebarRatio,
+    commitSidebarRatio,
+    resetSidebarRatio,
+    toggleFlyout,
+    closeFlyout,
+    toggleSidebarTool,
   }
 })

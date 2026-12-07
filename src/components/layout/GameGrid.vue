@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { Component, CSSProperties } from 'vue'
+import type { RailItem } from '~/components/layout/SidebarRail.vue'
 import type { BadgeColor } from '~/type/badge'
 import type { LayoutPanelId, LayoutScene, PanelPlacement, ToolPanelId } from '~/type/layout'
+import type { SidebarTool } from '~/utils/sidebarLayout'
+import SidebarRail from '~/components/layout/SidebarRail.vue'
 import PanelAchievements from '~/components/panel/Achievements.vue'
 import PanelInventory from '~/components/panel/Inventory.vue'
 import PanelMap from '~/components/panel/Map.vue'
@@ -10,6 +13,7 @@ import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
 import { useSwipeHandle } from '~/composables/useSwipeHandle'
 import { TOOL_PANELS } from '~/type/layout'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
+import { boxStyle, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
 
 /**
  * Game screen in three layers: the scene and the tool panels at the base, the
@@ -151,10 +155,62 @@ function handleOf(tool: ToolPanelId) {
   return { listeners: swipe.handlers, armed: swipe.armedDirection.value !== null, dragging: swipe.dragging.value }
 }
 
+function isSidebarTool(tool: ToolPanelId): tool is SidebarTool {
+  return (SIDEBAR_TOOLS as readonly ToolPanelId[]).includes(tool)
+}
+
+const sidebarPanels = computed(() => SIDEBAR_TOOLS.filter(tool => committed.value.tools.includes(tool)))
+const boxes = computed(() => sidebarBoxes(sidebarPanels.value, layout.sidebar))
+
+/** Whether a sidebar tool is shown as a flyout over the scene (column reduced to its rail). */
+function isFlyout(tool: ToolPanelId): boolean {
+  return !isMobile.value && isSidebarTool(tool) && committed.value.railed
+    && committed.value.expanded !== tool && layout.flyout === tool
+}
+
+/** Whether a tool is currently on screen. */
+function isToolVisible(tool: ToolPanelId): boolean {
+  if (!placementOf(tool))
+    return false
+  if (!isMobile.value && isSidebarTool(tool) && committed.value.railed && committed.value.expanded !== tool)
+    return layout.flyout === tool
+  return true
+}
+
+/** Whether the tool lives in the deployed sidebar (not expanded, not a flyout). */
+function inDeployedSidebar(tool: ToolPanelId): tool is SidebarTool {
+  return !isMobile.value && isSidebarTool(tool) && !committed.value.railed && committed.value.expanded !== tool
+}
+
+/** Sidebar tools get their height from the sidebar state, or float as a flyout. */
+function sidebarStyle(tool: ToolPanelId, style: CSSProperties): CSSProperties {
+  if (isMobile.value || !isSidebarTool(tool) || committed.value.expanded === tool)
+    return style
+  if (isFlyout(tool)) {
+    return {
+      ...style,
+      zIndex: 25,
+      justifySelf: 'start',
+      marginLeft: RAIL_OFFSET,
+      width: '20rem',
+      maxWidth: 'calc(100vw - 4rem)',
+      height: '100%',
+      boxShadow: '0 14px 40px -8px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(100 116 139 / 0.4)',
+    }
+  }
+  if (committed.value.railed)
+    return style
+  return {
+    ...style,
+    marginLeft: RAIL_OFFSET,
+    ...boxStyle(boxes.value[tool]),
+  }
+}
+
 /** Panel style, following the finger while its title bar is dragged. */
 function toolStyle(tool: ToolPanelId): CSSProperties {
   const swipe = swipes[tool]
-  const style = panelStyle(tool)
+  const style = sidebarStyle(tool, panelStyle(tool))
   if (!swipe.dragging.value)
     return style
   const limit = 90
@@ -167,17 +223,134 @@ function toolStyle(tool: ToolPanelId): CSSProperties {
   }
 }
 
-/** Escape brings an expanded tool back to its place. */
+/** Escape brings an expanded tool back to its place, or closes a flyout. */
 function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
+  if (event.key === 'Escape' && isFlyout(tool)) {
+    event.stopPropagation()
+    layout.closeFlyout()
+    return
+  }
   if (event.key === 'Escape' && committed.value.expanded === tool) {
     event.stopPropagation()
     layout.toggleExpanded(tool)
   }
 }
+
+const railItems = computed<RailItem[]>(() => sidebarPanels.value.map(tool => ({
+  id: tool,
+  title: toolMeta.value[tool].title,
+  icon: toolMeta.value[tool].icon ?? '',
+  badge: toolMeta.value[tool].badge,
+  badgeColor: toolMeta.value[tool].badgeColor,
+  active: committed.value.railed
+    ? layout.flyout === tool
+    : !layout.sidebar.folded[tool],
+  shortcut: tool === 'inventory'
+    ? 'I'
+    : 'S',
+})))
+
+const showSplitter = computed(() =>
+  !isMobile.value
+  && !committed.value.railed
+  && !committed.value.expanded
+  && !!placementOf('inventory')
+  && !isCovered('inventory')
+  && isSplit(sidebarPanels.value, layout.sidebar),
+)
+
+/** Title bar click: folds a panel of the deployed sidebar. */
+function onTitleClick(tool: ToolPanelId): void {
+  if (inDeployedSidebar(tool) && sidebarPanels.value.length === 2)
+    layout.foldSidebarTool(tool)
+}
+
+const draggingSplit = ref(false)
+function onSplitPointerDown(event: PointerEvent): void {
+  const handle = event.currentTarget as HTMLElement
+  const area = handle.parentElement
+  if (!area)
+    return
+  event.preventDefault()
+  handle.setPointerCapture(event.pointerId)
+  draggingSplit.value = true
+  const rect = area.getBoundingClientRect()
+  const ratioAt = (y: number) => Math.min(0.96, Math.max(0.04, (y - rect.top) / rect.height))
+  const move = (e: PointerEvent) => layout.setSidebarRatio(ratioAt(e.clientY))
+  const up = (e: PointerEvent) => {
+    handle.removeEventListener('pointermove', move)
+    handle.removeEventListener('pointerup', up)
+    handle.removeEventListener('pointercancel', up)
+    draggingSplit.value = false
+    layout.commitSidebarRatio(ratioAt(e.clientY))
+  }
+  handle.addEventListener('pointermove', move)
+  handle.addEventListener('pointerup', up)
+  handle.addEventListener('pointercancel', up)
+}
+function onSplitKeydown(event: KeyboardEvent): void {
+  const step = event.key === 'ArrowUp'
+    ? -0.05
+    : event.key === 'ArrowDown'
+      ? 0.05
+      : 0
+  if (!step)
+    return
+  event.preventDefault()
+  layout.setSidebarRatio(Math.min(0.8, Math.max(0.2, layout.sidebar.ratio + step)))
+}
+
+// A flyout closes when the player clicks anywhere else.
+useEventListener(document, 'pointerdown', (event) => {
+  if (!layout.flyout)
+    return
+  const target = event.target as HTMLElement | null
+  if (target?.closest('[data-sidebar-flyout], [data-sidebar-rail]'))
+    return
+  layout.closeFlyout()
+})
+
+// Shortcuts: I inventory, S achievements, [ reduces or deploys the column.
+const keyboardCapture = useKeyboardCaptureStore()
+useEventListener(window, 'keydown', (event) => {
+  if (isMobile.value || keyboardCapture.capturing || event.defaultPrevented || event.metaKey || event.repeat)
+    return
+  const target = event.target as HTMLElement | null
+  if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable))
+    return
+  // "[" needs AltGr on some keyboards, so modifiers are only refused for letters.
+  if (event.key === '[' && layout.sidebarTools.length) {
+    event.preventDefault()
+    layout.toggleRail()
+    return
+  }
+  if (event.ctrlKey || event.altKey)
+    return
+  const key = event.key.toLowerCase()
+  if (key === 'i')
+    layout.toggleSidebarTool('inventory')
+  else if (key === 's')
+    layout.toggleSidebarTool('achievements')
+})
 </script>
 
 <template>
-  <div class="layout-stage h-full w-full select-none overflow-hidden p-1" :style="gridStyle">
+  <div class="layout-stage h-full w-full select-none overflow-hidden p-1" :class="{ 'layout-dragging': draggingSplit }" :style="gridStyle">
+    <SidebarRail
+      v-if="!isMobile && placementOf('rail')"
+      class="layout-panel"
+      :class="{ 'layout-covered': isCovered('rail') }"
+      :style="{ ...panelStyle('rail'), width: RAIL_WIDTH, justifySelf: 'start' }"
+      :inert="isCovered('rail') || undefined"
+      data-sidebar-rail
+      :items="railItems"
+      :railed="committed.railed"
+      :label="t('components.layout.GameGrid.railLabel')"
+      :toggle-label="committed.railed ? t('components.layout.GameGrid.railExpand') : t('components.layout.GameGrid.railCollapse')"
+      @select="layout.toggleSidebarTool($event)"
+      @toggle="layout.toggleRail()"
+    />
+
     <UiPanelWrapper
       v-if="placementOf('infos')"
       is-inline
@@ -201,7 +374,9 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
     <template v-for="tool in TOOL_PANELS" :key="tool">
       <UiPanelWrapper
         v-if="mountedTools.includes(tool)"
-        v-show="placementOf(tool)"
+        v-show="isToolVisible(tool)"
+        :title-clickable="inDeployedSidebar(tool) && sidebarPanels.length === 2"
+        :data-sidebar-flyout="isFlyout(tool) || undefined"
         :title="toolMeta[tool].title"
         :collapsible="false"
         :is-locked="toolMeta[tool].locked"
@@ -219,12 +394,35 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
         role="region"
         :aria-label="toolMeta[tool].title"
         @keydown="onToolKeydown(tool, $event)"
+        @title-click="onTitleClick(tool)"
       >
         <template #icon>
           <IconShlagedex v-if="tool === 'dex'" class="h-4 w-4" />
           <div v-else :class="toolMeta[tool].icon" />
         </template>
         <template #actions>
+          <template v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2">
+            <button
+              type="button"
+              class="h-7 w-7 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              :title="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
+              :aria-label="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
+              :aria-pressed="layout.isFullHeight(tool)"
+              @click.stop="layout.fullHeightSidebarTool(tool)"
+            >
+              <div :class="layout.isFullHeight(tool) ? 'i-carbon-center-to-fit' : 'i-carbon-fit-to-height'" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="h-7 w-7 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              :title="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
+              :aria-label="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
+              :aria-expanded="!layout.sidebar.folded[tool]"
+              @click.stop="layout.foldSidebarTool(tool)"
+            >
+              <div class="i-carbon-chevron-down transition-transform" :class="layout.sidebar.folded[tool] ? '-rotate-90' : ''" aria-hidden="true" />
+            </button>
+          </template>
           <button
             type="button"
             class="h-7 w-7 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
@@ -238,6 +436,28 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
         <component :is="toolMeta[tool].component" v-if="tool !== 'dex' || shlagedex.shlagemons.length" />
       </UiPanelWrapper>
     </template>
+
+    <div
+      v-if="showSplitter"
+      class="layout-split pointer-events-none relative"
+      :style="{ ...panelStyle('inventory'), zIndex: 5, marginLeft: RAIL_OFFSET }"
+    >
+      <div
+        class="layout-split-handle pointer-events-auto absolute left-0 right-0 h-3 cursor-row-resize touch-none"
+        :class="{ 'is-dragging': draggingSplit }"
+        :style="{ top: `calc(${layout.sidebar.ratio * 100}% - 0.375rem)` }"
+        role="separator"
+        aria-orientation="horizontal"
+        tabindex="0"
+        :aria-label="t('components.layout.GameGrid.resizeHandle')"
+        :aria-valuenow="Math.round(layout.sidebar.ratio * 100)"
+        aria-valuemin="20"
+        aria-valuemax="80"
+        @pointerdown="onSplitPointerDown"
+        @dblclick="layout.resetSidebarRatio()"
+        @keydown="onSplitKeydown"
+      />
+    </div>
 
     <UiPanelWrapper
       v-if="committed.activity && placementOf('activity')"
@@ -271,7 +491,34 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
   overflow: hidden;
   transition:
     filter 300ms ease,
-    opacity 300ms ease;
+    opacity 300ms ease,
+    height 220ms ease;
+}
+
+.layout-dragging .layout-panel {
+  transition: none;
+}
+
+.layout-split-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: rgb(107 114 128 / 0.55);
+  transform: translate(-50%, -50%);
+  transition:
+    width 150ms ease,
+    background-color 150ms ease;
+}
+
+.layout-split-handle:hover::after,
+.layout-split-handle:focus-visible::after,
+.layout-split-handle.is-dragging::after {
+  width: 3.5rem;
+  background: rgb(45 212 191);
 }
 
 .layout-raised {

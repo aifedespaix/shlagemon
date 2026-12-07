@@ -774,6 +774,14 @@ components:
       expand: 'Expand: {panel}'
       collapse: 'Collapse: {panel}'
       close: Close
+      railLabel: Tools
+      railCollapse: Collapse the column
+      railExpand: Expand the column
+      fold: 'Fold: {panel}'
+      unfold: 'Unfold: {panel}'
+      fullHeight: 'Full height: {panel}'
+      restoreSplit: Share the height
+      resizeHandle: Resize the panels (double-click to reset)
     Header:
       title: Shlagemon - It smells very strong
       language: Language

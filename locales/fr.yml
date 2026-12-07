@@ -777,6 +777,14 @@ components:
       expand: 'Agrandir : {panel}'
       collapse: 'Réduire : {panel}'
       close: Fermer
+      railLabel: Outils
+      railCollapse: Réduire la colonne
+      railExpand: Déployer la colonne
+      fold: 'Plier : {panel}'
+      unfold: 'Déplier : {panel}'
+      fullHeight: 'Toute la hauteur : {panel}'
+      restoreSplit: Partager la hauteur
+      resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue

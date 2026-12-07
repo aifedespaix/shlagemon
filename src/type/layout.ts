@@ -42,7 +42,7 @@ export const TOOL_PANELS = [
 export type ToolPanelId = typeof TOOL_PANELS[number]
 
 /** Every panel placed on the layout grid. */
-export type LayoutPanelId = 'infos' | 'scene' | 'activity' | ToolPanelId
+export type LayoutPanelId = 'infos' | 'scene' | 'activity' | 'rail' | ToolPanelId
 
 /** Screen family, each one has its own grid. */
 export type LayoutBreakpoint = 'mobile' | 'desktop'
@@ -66,6 +66,8 @@ export interface LayoutScene {
   tools: readonly ToolPanelId[]
   /** Tool panel enlarged over the others, if any. Must be listed in `tools`. */
   expanded: ToolPanelId | null
+  /** Desktop: whether the left column is reduced to its icon rail. */
+  railed: boolean
 }
 
 /** Position of one panel on the grid. */

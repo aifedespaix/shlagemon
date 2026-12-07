@@ -8,6 +8,7 @@ import type {
   PanelPlacement,
   ToolPanelId,
 } from '~/type/layout'
+import { RAIL_OFFSET, RAIL_WIDTH } from '~/utils/sidebarLayout'
 
 /** A rectangle of the grid, expressed with grid line numbers (end excluded). */
 interface GridRect {
@@ -25,6 +26,9 @@ interface RawPlacement {
 const COLUMN_ORDER: readonly LayoutColumn[] = ['left', 'center', 'right']
 
 const SIDE_COLUMN = 'minmax(0, min(20rem, 25%))'
+/** Left column: the icon rail, then the panels. */
+const LEFT_COLUMN = `minmax(0, calc(min(20rem, 25%) + ${RAIL_OFFSET}))`
+const RAIL_COLUMN = RAIL_WIDTH
 const CENTER_COLUMN = 'minmax(0, 1fr)'
 const MAIN_ROW = 'minmax(0, 3fr)'
 const SECONDARY_ROW = 'minmax(0, 2fr)'
@@ -190,6 +194,16 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     layer: 'base',
   })
 
+  if (columns.includes('left')) {
+    raw.rail = {
+      rect: {
+        rowStart: top,
+        rowEnd: end,
+        ...span('left', 'left'),
+      },
+      layer: 'base',
+    }
+  }
   if (scene.showInfos) {
     raw.infos = {
       rect: {
@@ -201,16 +215,11 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
       layer: 'base',
     }
   }
-  if (has('inventory')) {
-    raw.inventory = base(top, has('achievements')
-      ? bottom
-      : end, 'left')
-  }
-  if (has('achievements')) {
-    raw.achievements = base(has('inventory')
-      ? bottom
-      : top, end, 'left')
-  }
+  // Both left panels share the whole column: the sidebar state sets their heights.
+  if (has('inventory'))
+    raw.inventory = base(top, end, 'left')
+  if (has('achievements'))
+    raw.achievements = base(top, end, 'left')
   if (has('dex'))
     raw.dex = base(top, end, 'right')
   if (scene.scene) {
@@ -245,9 +254,13 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
   }
 
   return {
-    columns: columns.map(column => column === 'center'
-      ? CENTER_COLUMN
-      : SIDE_COLUMN).join(' '),
+    columns: columns.map((column) => {
+      if (column === 'center')
+        return CENTER_COLUMN
+      if (column === 'left')
+        return scene.railed ? RAIL_COLUMN : LEFT_COLUMN
+      return SIDE_COLUMN
+    }).join(' '),
     rows: rows.join(' '),
     placements: finalize(raw),
   }
