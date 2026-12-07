@@ -45,7 +45,7 @@ describe('battleCapture', () => {
       },
     })
 
-    await wrapper.get('button.fab').trigger('click')
+    await wrapper.get('button.cap-ext').trigger('click')
     await vi.advanceTimersByTimeAsync(3000)
     expect(captureSpy).toHaveBeenCalledWith(enemy)
     expect(dex.shlagemons.some(m => m.base.id === enemy.base.id)).toBe(true)
@@ -84,8 +84,8 @@ describe('battleCapture', () => {
       },
     })
 
-    await wrapper.get('button.fab').trigger('click')
-    await wrapper.get('button.fab').trigger('click')
+    await wrapper.get('button.cap-ext').trigger('click')
+    await wrapper.get('button.cap-ext').trigger('click')
     ;(wrapper.vm as unknown as { open: () => void }).open()
 
     expect(inventory.items[shlageball.id]).toBe(2)

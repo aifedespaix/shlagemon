@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AnimatedNumber from '~/components/ui/AnimatedNumber.vue'
-import { ballHues } from '~/utils/ball'
 import { formatExact } from '~/utils/formatCompact'
 
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
@@ -18,7 +17,6 @@ function exact(currency: 'shlagidolar' | 'shlagidiamond' | 'shlagpur', amount: n
   return `${t(`components.ui.CurrencyAmount.${currency}`)} : ${formatExact(amount, locale.value)}`
 }
 
-const currentBallHue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
 const currentBallCount = computed(() => ballStore.current
   ? inventory.items[ballStore.current] ?? 0
   : 0)
@@ -75,12 +73,11 @@ const currentBallCount = computed(() => ballStore.current
       :label="t('components.panel.PlayerInfos.changeBall')"
       @click="ballStore.open()"
     >
-      <img
-        src="/items/shlageball/shlageball.webp"
-        :alt="t('components.panel.PlayerInfos.ballAlt')"
+      <BallIcon
+        :ball="ballStore.current"
+        :label="t('components.panel.PlayerInfos.ballAlt')"
         class="h-3.5 w-3.5 sm:h-4 sm:w-4"
-        :style="{ filter: `hue-rotate(${currentBallHue})` }"
-      >
+      />
       <AnimatedNumber :value="currentBallCount" compact :locale="locale" />
     </UiStatChip>
     <BallSelectionModal />

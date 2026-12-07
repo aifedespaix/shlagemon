@@ -5,8 +5,8 @@ import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 /** Réaction visuelle de la carte à un évènement de combat. */
 export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture'
 
-/** Variante de la fine barre du bas (XP du joueur, capture de l'ennemi, verrous). */
-export type InfoCardBarKind = 'xp' | 'capture' | 'locked-badge' | 'locked-trainer' | 'none'
+/** Variante de la fine barre du bas (XP du joueur). La capture vit dans le slot `extension`. */
+export type InfoCardBarKind = 'xp' | 'none'
 
 const props = withDefaults(defineProps<{
   /** Côté de la carte : couleur de jauge et alignement. */
@@ -52,21 +52,6 @@ const percent = computed(() => props.maxHp > 0
   : 0)
 const low = computed(() => percent.value > 0 && percent.value < 25)
 
-const barColor = computed(() => {
-  switch (props.barKind) {
-    case 'xp': return '#8b5cf6'
-    case 'capture': return props.barValue >= 40
-      ? 'rgb(var(--brand-700))'
-      : props.barValue >= 15
-        ? 'rgb(var(--brand-500))'
-        : 'rgb(var(--brand-300))'
-    case 'locked-badge': return '#dc2626'
-    default: return '#94a3b8'
-  }
-})
-
-const locked = computed(() => props.barKind === 'locked-badge' || props.barKind === 'locked-trainer')
-
 /** Classe de réaction, retirée après l'animation puis rejouée à chaque clé. */
 const activeReaction = ref<InfoCardReaction | null>(null)
 let reactionTimer: ReturnType<typeof setTimeout> | undefined
@@ -86,7 +71,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 <template>
   <div
     class="info-card"
-    :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '']"
+    :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension }]"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
     <div class="clip">
@@ -114,7 +99,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
-          <span v-if="barKind === 'capture'" class="aside" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
         </div>
         <div class="row chips">
           <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
@@ -130,20 +114,20 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
       <div
         v-if="barKind !== 'none'"
         class="fine"
-        :class="{ locked, [`kind-${barKind}`]: true }"
         role="progressbar"
         :aria-label="barLabel"
         :aria-valuemin="0"
         :aria-valuemax="100"
         :aria-valuenow="Math.round(barValue)"
       >
-        <div v-if="!locked" class="fine-fill" :style="{ width: `${barValue}%`, background: barColor }" />
-        <span v-if="barLabel" class="fine-label">
-          <i v-if="locked" class="i-carbon-locked" />{{ barLabel }}
-        </span>
+        <div class="fine-fill" :style="{ width: `${barValue}%` }" />
       </div>
     </div>
-    <!-- Pastille « détails » qui dépasse du coin bas droit de la carte. -->
+    <!-- Extension : prolonge la carte vers le bas (ex. capture d'un sauvage), dans le même contour. -->
+    <div v-if="$slots.extension" class="extension">
+      <slot name="extension" />
+    </div>
+    <!-- Pastille « détails » qui dépasse du coin haut droit de la carte. -->
     <button
       v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
       type="button"
@@ -182,10 +166,17 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   overflow: hidden;
   border-radius: 14px;
 }
+.has-extension .clip {
+  border-radius: 14px 14px 0 0;
+}
+.extension {
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+}
 .info-dot {
   position: absolute;
   right: -7px;
-  bottom: -9px;
+  top: -9px;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -261,14 +252,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.aside {
-  margin-left: auto;
-  flex: none;
-  font-size: 11px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--sc-accent-ink);
-}
 .hp {
   display: flex;
   align-items: baseline;
@@ -314,29 +297,8 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   height: 100%;
   transition: width 0.4s ease;
 }
-.fine.locked {
-  height: 14px;
-  background: repeating-linear-gradient(135deg, var(--sc-stripe-a) 0 6px, var(--sc-stripe-b) 6px 12px);
-}
-.fine.kind-locked-badge {
-  background: repeating-linear-gradient(135deg, var(--sc-stripe-red-a) 0 6px, var(--sc-stripe-red-b) 6px 12px);
-}
-.fine.kind-locked-badge .fine-label {
-  color: var(--sc-stripe-red-fg);
-}
-.fine-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  font-size: 9px;
-  font-weight: 800;
-  color: var(--sc-stripe-fg);
-}
-.fine:not(.locked) .fine-label {
-  display: none;
+.fine-fill {
+  background: #8b5cf6;
 }
 
 .info-card::after {
@@ -404,6 +366,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 @container scene (max-width: 380px) {
   .info-card {
     --card-w: 180px;
+  }
+  /* Petite carte : le « PV » disparaît pour que le chiffre ne soit jamais tronqué. */
+  .hp small {
+    display: none;
   }
 }
 @container scene (min-width: 700px) {

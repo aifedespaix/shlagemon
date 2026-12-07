@@ -25,10 +25,9 @@ const info = useZoneInfoStore()
         <div class="flex flex-col items-end justify-between">
           <div>{{ props.trainer.character.name }}</div>
           <div class="flex gap-2">
-            <UiImageByBackground
+            <BallIcon
               v-for="i in props.trainer.shlagemons.length"
               :key="i"
-              src="/items/shlageball/shlageball.webp"
               class="h-4 w-4"
               :class="{ 'saturate-0': i <= defeated }"
             />

@@ -53,6 +53,6 @@ describe('shlagemon detail evolution icon', () => {
 
     const button = wrapper.findAll('button').find(b => b.text().includes('Level'))
     expect(button).toBeTruthy()
-    expect(button!.find('img').attributes('src')).toBe('/items/shlageball/shlageball.webp')
+    expect(button!.find('svg.ball-icon').exists()).toBe(true)
   })
 })

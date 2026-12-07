@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
-import { ballHues } from '~/utils/ball'
 import { rollCapture } from '~/utils/capture'
+import { captureLevel, formatChance } from '~/utils/captureDisplay'
 
 /**
- * Bouton de capture (bas droite de la scène) et séquence de lancer.
+ * Extension de capture : languette collée sous la carte de l'ennemi sauvage
+ * (slot `extension` de InfoCard). La balle y sert de bouton, avec la chance et
+ * la barre de chance ; les verrous (badge, plus de ball) s'y lisent aussi.
+ * Gère aussi la séquence de lancer.
  *
  * Le résultat est tiré une seule fois au lancer avec la chance totale affichée ;
  * les secousses de la balle ne sont qu'un effet visuel. L'animation se joue
@@ -55,15 +58,20 @@ const ballDisabled = computed(() =>
 /** Verrou de badge : le bouton reste cliquable pour expliquer pourquoi. */
 const badgeLocked = computed(() => needsBadge.value && ballCount.value > 0 && !ballDisabled.value)
 
-const hue = computed(() => ballStore.current ? ballHues[ballStore.current] : '0deg')
-const ballFilter = computed(() => {
-  const sat = ballDisabled.value || badgeLocked.value
+/** Saturation de l'icône : éteinte quand la capture est impossible ou verrouillée. */
+const ballSaturation = computed(() =>
+  ballDisabled.value || badgeLocked.value
     ? 0
-    : saturation.value
-  return `hue-rotate(${hue.value}) saturate(${sat})`
-})
+    : saturation.value,
+)
 
 const label = computed(() => {
+  if (phase.value === 'shrink' || phase.value === 'shake')
+    return t('components.battle.Capture.label.capturing')
+  if (phase.value === 'caught')
+    return t('components.battle.Capture.caught')
+  if (phase.value === 'escape')
+    return t('components.battle.Capture.escaped')
   if (ballCount.value <= 0)
     return t('components.battle.Capture.label.noBall')
   if (needsBadge.value)
@@ -75,24 +83,26 @@ const label = computed(() => {
   return t('components.battle.Capture.label.throw')
 })
 
-const reason = computed(() => {
-  if (!interest.value || needsBadge.value || ballCount.value <= 0)
-    return null
-  return {
-    shiny: {
-      text: t('components.battle.Capture.reason.shiny'),
-      cls: 'reason-shiny',
-    },
-    new: {
-      text: t('components.battle.Capture.reason.new'),
-      cls: 'reason-new',
-    },
-    rarity: {
-      text: t('components.battle.Capture.reason.rarity'),
-      cls: 'reason-rarity',
-    },
-  }[interest.value]
+/** Chance affichée, avec espace insécable : le « % » ne passe jamais à la ligne. */
+const chanceText = computed(() => formatChance(chance.value))
+/** Rien à afficher à droite quand un verrou ou une séquence remplace la chance. */
+const showChance = computed(() => !needsBadge.value && ballCount.value > 0 && phase.value === 'idle')
+
+/** Importance du bouton : plein seulement quand la balle conseille fortement de lancer. */
+const variant = computed(() => inviting.value && !ballDisabled.value
+  ? 'plain'
+  : 'tonal')
+const tone = computed(() => {
+  if (phase.value === 'caught')
+    return 'ok'
+  if (phase.value === 'escape')
+    return 'neutral'
+  if (badgeLocked.value)
+    return 'danger'
+  return 'brand'
 })
+/** Teinte de la barre selon la chance (< 15 / 15–40 / ≥ 40 %). */
+const level = computed(() => captureLevel(chance.value))
 
 const tooltip = computed(() => {
   if (cooldown.value)
@@ -178,31 +188,53 @@ defineExpose({ open })
 </script>
 
 <template>
-  <div class="capture-fab pointer-events-none absolute z-30 flex flex-col items-center gap-1">
-    <span v-if="reason && !busy" class="reason" :class="reason.cls">{{ reason.text }}</span>
-    <button
-      v-tooltip="tooltip"
-      type="button"
-      class="fab pointer-events-auto"
-      :class="{ inviting: inviting && !ballDisabled, locked: badgeLocked, off: ballDisabled }"
-      :aria-label="tooltip"
-      :disabled="ballDisabled && !badgeLocked"
-      :aria-disabled="ballDisabled"
-      @click="open"
-    >
+  <UiButton
+    v-tooltip="tooltip"
+    class="cap-ext"
+    :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked: badgeLocked, off: ballDisabled, busy }]"
+    :variant="variant"
+    :tone="tone"
+    native-type="button"
+    :aria-label="tooltip"
+    :disabled="ballDisabled && !badgeLocked && !busy"
+    :aria-disabled="ballDisabled"
+    @click="open"
+  >
+    <span class="cap-ball">
       <span v-if="inviting && !ballDisabled" class="ping" aria-hidden="true" />
-      <img
-        src="/items/shlageball/shlageball.webp"
-        alt=""
-        class="ball-img"
-        :style="{ filter: ballFilter }"
-        draggable="false"
+      <BallIcon
+        class="cap-icon"
+        :ball="ball?.id"
+        :size="36"
+        :saturation="ballSaturation"
+      />
+      <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+    </span>
+    <span class="cap-mid">
+      <span class="cap-row">
+        <b class="cap-label" :class="{ go: inviting }">
+          <span v-if="badgeLocked" class="i-carbon-locked" aria-hidden="true" />{{ label }}
+        </b>
+        <em v-if="showChance" class="cap-chance">{{ chanceText }}</em>
+      </span>
+      <span
+        class="cap-bar"
+        :class="{ hatch: needsBadge }"
+        role="progressbar"
+        :aria-label="tooltip"
+        :aria-valuemin="0"
+        :aria-valuemax="100"
+        :aria-valuenow="needsBadge ? 0 : Math.round(chance)"
       >
-      <span class="count" :class="ballCount > 0 ? 'bg-brand text-brand-on' : 'bg-red-600 text-white'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
-      <span v-if="badgeLocked" class="lock i-carbon-locked" aria-hidden="true" />
-    </button>
-    <span class="label" :class="{ go: inviting }" aria-hidden="true">{{ label }}</span>
-  </div>
+        <i v-if="busy" class="dots" aria-hidden="true"><i /><i /><i /></i>
+        <template v-else-if="!needsBadge">
+          <i class="fill" :style="{ width: `${Math.min(100, chance)}%` }" />
+          <i class="mark" style="left: 15%" />
+          <i class="mark" style="left: 40%" />
+        </template>
+      </span>
+    </span>
+  </UiButton>
 
   <Teleport :to="overlayTarget ?? 'body'" :disabled="!overlayTarget">
     <div v-if="busy && enemy" class="capture-overlay" aria-live="polite">
@@ -215,15 +247,14 @@ defineExpose({ open })
           class="to-ball"
           no-animation
         />
-        <img
+        <span
           v-else
           :key="shake + phase"
-          :src="usedBall?.image"
-          alt=""
           class="ball"
           :class="[phase === 'shake' ? 'ball-shake' : '', phase === 'escape' ? 'ball-open' : '', phase === 'caught' ? 'ball-caught' : '']"
-          :style="{ filter: `hue-rotate(${usedBall?.id ? ballHues[usedBall.id] : '0deg'})` }"
         >
+          <BallIcon :ball="usedBall?.id" :size="72" />
+        </span>
         <span v-if="phase === 'escape'" class="result result-fail">{{ t('components.battle.Capture.escaped') }}</span>
         <span v-if="phase === 'caught'" class="result result-ok">{{ t('components.battle.Capture.caught') }}</span>
       </div>
@@ -233,137 +264,152 @@ defineExpose({ open })
 
 <style scoped>
 /*
- * Directement sous la carte de l'ennemi (moitié haute, hors du sprite),
- * alignée sur elle : la ball reste liée aux données de la cible.
+ * Languette sous la carte : même largeur que la carte, coins bas arrondis,
+ * un seul tap. Rien ne passe à la ligne : libellé tronqué, chance insécable.
  */
-.capture-fab {
-  top: 176px;
-  left: 8px;
-  width: 180px;
-  align-items: flex-start;
-  padding-left: 6px;
+.cap-ext {
+  width: 100%;
+  min-height: 46px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 5px 10px 5px 8px;
+  border-top: 1px solid var(--sc-divider, rgba(15, 23, 42, 0.1));
+  border-radius: 0 0 12px 12px;
+  text-align: left;
+  white-space: nowrap;
 }
-@container scene (max-width: 380px) {
-  .capture-fab {
-    top: 170px;
-  }
-}
-@container scene (min-width: 700px) {
-  .capture-fab {
-    top: 150px;
-    left: 16px;
-    width: 290px;
-  }
-}
-.fab {
+.cap-ball {
   position: relative;
+  flex: none;
   display: grid;
   place-items: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: var(--sc-glass-strong);
-  box-shadow: var(--sc-shadow);
-  backdrop-filter: blur(6px);
-  transition:
-    transform 0.15s ease,
-    opacity 0.2s ease;
+  width: 36px;
+  height: 36px;
 }
-.fab:hover:not(.off) {
-  transform: scale(1.06);
-}
-.fab:active:not(.off) {
-  transform: scale(0.96);
-}
-.fab:focus-visible {
-  outline: 3px solid rgb(var(--brand-solid));
-  outline-offset: 2px;
-}
-.fab.off {
-  opacity: 0.6;
-}
-.fab.locked {
-  box-shadow:
-    var(--sc-shadow),
-    inset 0 0 0 2px var(--sc-danger);
-}
-@media (min-width: 768px) {
-  .fab {
-    width: 74px;
-    height: 74px;
-  }
-}
-.ball-img {
-  width: 60%;
-  height: 60%;
-  object-fit: contain;
-  transition: filter 0.4s ease;
-}
-.inviting .ball-img {
+.inviting .cap-icon {
   animation: rock 1.6s ease-in-out infinite;
   transform-origin: 50% 90%;
 }
 .ping {
   position: absolute;
-  inset: 0;
+  inset: -2px;
   border-radius: 50%;
-  border: 3px solid rgb(var(--brand-solid));
+  border: 2px solid currentColor;
+  opacity: 0;
   animation: ping 1.6s ease-out infinite;
 }
 .count {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  min-width: 20px;
+  right: -6px;
+  bottom: -4px;
+  min-width: 18px;
+  border: 1.5px solid var(--sc-ring, #fff);
   border-radius: 999px;
-  padding: 0 4px;
+  padding: 0 3px;
+  color: rgb(var(--brand-on));
   font-size: 10px;
   font-weight: 800;
-  line-height: 16px;
+  line-height: 15px;
   text-align: center;
 }
-.lock {
-  position: absolute;
-  left: -2px;
-  bottom: -2px;
-  width: 16px;
-  height: 16px;
-  padding: 2px;
-  border-radius: 50%;
+.count.ok {
+  background: rgb(var(--brand-solid));
+}
+.count.zero {
   background: var(--sc-danger);
   color: #fff;
 }
-.label {
-  border-radius: 999px;
-  background: var(--sc-glass-strong);
-  padding: 0 7px;
-  color: var(--sc-fg);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 16px;
+.cap-mid {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.cap-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.cap-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.label.go {
-  background: rgb(var(--brand-solid));
-  color: rgb(var(--brand-on));
+.cap-label span {
+  margin-right: 3px;
+  vertical-align: -2px;
 }
-.reason {
-  border-radius: 999px;
-  padding: 0 7px;
-  color: #fff;
-  font-size: 10px;
+.cap-chance {
+  flex: none;
+  font-size: 14px;
+  font-style: normal;
   font-weight: 800;
-  line-height: 16px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.reason-shiny {
-  background: var(--sc-reason-shiny);
+.cap-bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
 }
-.reason-new {
-  background: var(--sc-reason-new);
+.cap-bar.hatch {
+  background: repeating-linear-gradient(135deg, var(--sc-stripe-red-a) 0 6px, var(--sc-stripe-red-b) 6px 12px);
 }
-.reason-rarity {
-  background: var(--sc-reason-rarity);
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: var(--fill-o, 0.75);
+  transition: width 0.4s ease;
+}
+.level-low {
+  --fill-o: 0.45;
+}
+.level-mid {
+  --fill-o: 0.75;
+}
+.level-high {
+  --fill-o: 1;
+}
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 100%;
+}
+.dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  animation: dots 1.2s infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.cap-ext.off:not(.locked) .cap-bar {
+  opacity: 0.5;
 }
 
 .capture-overlay {
@@ -386,7 +432,8 @@ defineExpose({ open })
   grid-area: 1 / 1;
 }
 .ball {
-  width: 70%;
+  display: grid;
+  place-items: center;
 }
 .to-ball {
   width: 100%;
@@ -435,6 +482,11 @@ defineExpose({ open })
   }
   45% {
     transform: rotate(-8deg);
+  }
+}
+@keyframes dots {
+  40% {
+    opacity: 1;
   }
 }
 @keyframes ping {
@@ -489,7 +541,8 @@ defineExpose({ open })
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inviting .ball-img,
+  .inviting .cap-icon,
+  .dots i,
   .ping,
   .to-ball,
   .ball-shake,

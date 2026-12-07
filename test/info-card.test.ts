@@ -65,17 +65,44 @@ describe('battle info card', () => {
     expect(wrapper.get('.name').classes()).toContain('shiny-text')
   })
 
-  it('shows the capture chance and the lock of a locked capture bar', () => {
-    const capture = mountCard({
-      side: 'enemy',
-      barKind: 'capture',
-      barValue: 24,
-      barLabel: 'Capture 24 %',
+  it('renders the extension slot under the card, inside the same edge', () => {
+    const plain = mountCard({ side: 'enemy' })
+    expect(plain.find('.extension').exists()).toBe(false)
+    expect(plain.classes()).not.toContain('has-extension')
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const mon = useShlagedexStore().createShlagemon(carapouffe)
+    const wrapper = mount(InfoCard, {
+      props: {
+        side: 'enemy',
+        mon,
+        hp: 100,
+        maxHp: 200,
+        color: '#ef4444',
+      },
+      slots: { extension: '<button class="probe">capture</button>' },
+      global: {
+        plugins: [
+          pinia,
+          createI18n({
+            legacy: false,
+            locale: 'en',
+            missingWarn: false,
+            fallbackWarn: false,
+            messages: { en: {} },
+          }),
+        ],
+        stubs: { ShlagemonType: true, UiAnimatedNumber: true },
+      },
     })
-    expect(capture.get('.aside').text()).toContain('24')
-    const locked = mountCard({ side: 'enemy', barKind: 'locked-badge', barLabel: 'Badge' })
-    expect(locked.get('.fine').classes()).toContain('locked')
-    expect(locked.find('.aside').exists()).toBe(false)
+    expect(wrapper.classes()).toContain('has-extension')
+    expect(wrapper.get('.extension .probe').exists()).toBe(true)
+  })
+
+  it('only shows the xp bar of the player', () => {
+    const xp = mountCard({ barKind: 'xp', barValue: 40, barLabel: 'Experience 40 %' })
+    expect(xp.get('.fine').attributes('aria-valuenow')).toBe('40')
+    expect(mountCard({}).find('.fine').exists()).toBe(false)
   })
 
   it('replays the reaction at each new key', async () => {

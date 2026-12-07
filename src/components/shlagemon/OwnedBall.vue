@@ -29,12 +29,7 @@ const summary = computed(() => [
     @click.stop
   >
     <span v-if="shiny" class="rainbow" aria-hidden="true" />
-    <img
-      src="/items/shlageball/shlageball.webp"
-      alt=""
-      class="ball-img"
-      draggable="false"
-    >
+    <BallIcon class="ball-img" />
     <span v-if="maxed" class="i-carbon-star-filled star" aria-hidden="true" />
   </button>
 </template>

@@ -33,7 +33,7 @@ describe('owned ball', () => {
       props: { shiny: true, rarity: 1 },
       global,
     })
-    expect(w.find('img').attributes('src')).toBe('/items/shlageball/shlageball.webp')
+    expect(w.find('svg.ball-icon').exists()).toBe(true)
     expect(w.find('.rainbow').exists()).toBe(true)
     expect(mount(OwnedBall, {
       props: { shiny: false, rarity: 1 },

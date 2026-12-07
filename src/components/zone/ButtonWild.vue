@@ -87,13 +87,12 @@ const highlightClasses = 'animate-pulse-alt animate-count-2'
       <span class="text-2xs">{{ t(props.zone.name) }}</span>
     </div>
     <div class="flex items-center justify-center gap-2">
-      <img
+      <BallIcon
         v-if="allCaptured"
-        src="/items/shlageball/shlageball.webp"
-        :alt="t('components.panel.Zone.capturedAlt')"
+        :label="t('components.panel.Zone.capturedAlt')"
         class="h-4 w-4"
         :style="perfectZone ? { filter: 'hue-rotate(60deg) brightness(1.1)' } : {}"
-      >
+      />
       <div
         v-if="kingDefeated"
         class="i-game-icons:crown h-4 w-4"

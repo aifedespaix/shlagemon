@@ -11,10 +11,7 @@ fr:
     throw: Lancer
     noBall: Aucune ball
     badge: Badge requis
-  reason:
-    shiny: Shiny
-    new: À capturer
-    rarity: Rareté
+    capturing: Capture…
   escaped: Échappé…
   caught: Capturé !
 en:
@@ -30,9 +27,6 @@ en:
     throw: Throw
     noBall: No ball
     badge: Badge needed
-  reason:
-    shiny: Shiny
-    new: To catch
-    rarity: Rarity
+    capturing: Capturing…
   escaped: Escaped…
   caught: Caught!

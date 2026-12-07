@@ -2,17 +2,11 @@ fr:
   status:
     shiny: SHINY
     new: À CAPTURER
+    rarity: RARETÉ
   xp: 'Expérience {n} %'
-  capture: 'Chance de capture {n} %'
-  lock:
-    trainer: Dresseur
-    badge: Badge requis
 en:
   status:
     shiny: SHINY
     new: TO CATCH
+    rarity: RARITY
   xp: 'Experience {n} %'
-  capture: 'Capture chance {n} %'
-  lock:
-    trainer: Trainer
-    badge: Badge needed

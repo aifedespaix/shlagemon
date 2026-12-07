@@ -4,6 +4,7 @@ import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/Info
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp } from '~/data/items'
 import { averageHit, estimateDifficulty } from '~/utils/battleDifficulty'
+import { getCaptureInterest } from '~/utils/captureInterest'
 import { xpForLevel } from '~/utils/dexFactory'
 
 const props = withDefaults(defineProps<{
@@ -75,8 +76,6 @@ const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
 
-const enemyRef = computed(() => displayedEnemy.value)
-
 /** Meilleur exemplaire possédé de l'espèce ennemie (ball affichée sur la carte), sinon null. */
 const enemyOwned = computed(() => {
   const enemy = displayedEnemy.value
@@ -90,6 +89,9 @@ const enemyOwned = computed(() => {
     rarity: Math.max(...same.map(m => m.rarity)),
   }
 })
+
+/** L'extension de capture n'existe que face à un sauvage capturable. */
+const showCapture = computed(() => props.captureEnabled && props.captureLock !== 'trainer')
 
 const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() => {
   if (!showOwnedBall.value)
@@ -105,6 +107,12 @@ const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() 
     return {
       label: t('components.battle.Round.status.new'),
       kind: 'new',
+    }
+  }
+  if (getCaptureInterest(mon, dex.shlagemons) === 'rarity') {
+    return {
+      label: t('components.battle.Round.status.rarity'),
+      kind: 'gold',
     }
   }
   return null
@@ -137,11 +145,8 @@ const {
   damageMultiplier: props.damageMultiplier,
 })
 
-const enemyHpForStatus = computed(() => enemyHp.value)
 /** Time of the last fight start, used to hide the automatic full heal. */
 let lastBattleStart = 0
-
-const { chance: captureChance, needsBadge: captureNeedsBadge } = useCaptureStatus(enemyRef, enemyHpForStatus)
 
 const playerBar = computed<{ kind: InfoCardBarKind, value: number, label: string }>(() => {
   const mon = displayedPlayer.value
@@ -155,32 +160,6 @@ const playerBar = computed<{ kind: InfoCardBarKind, value: number, label: string
     value,
     label: t('components.battle.Round.xp', {
       n: Math.round(value),
-    }),
-  }
-})
-
-const enemyBar = computed<{ kind: InfoCardBarKind, value: number, label: string }>(() => {
-  if (props.captureLock === 'trainer') {
-    return {
-      kind: 'locked-trainer',
-      value: 0,
-      label: t('components.battle.Round.lock.trainer'),
-    }
-  }
-  if (!props.captureEnabled)
-    return { kind: 'none', value: 0, label: '' }
-  if (captureNeedsBadge.value) {
-    return {
-      kind: 'locked-badge',
-      value: 0,
-      label: t('components.battle.Round.lock.badge'),
-    }
-  }
-  return {
-    kind: 'capture',
-    value: captureChance.value,
-    label: t('components.battle.Round.capture', {
-      n: Math.round(captureChance.value),
     }),
   }
 })
@@ -550,16 +529,26 @@ function onClick(e: MouseEvent) {
       :hp="enemyHp"
       :max-hp="enemyMaxHp"
       color="#ef4444"
-      :bar-kind="enemyBar.kind"
-      :bar-value="enemyBar.value"
-      :bar-label="enemyBar.label"
       :status-label="enemyStatus?.label"
       :status-kind="enemyStatus?.kind"
       :owned="enemyOwned"
       :difficulty="difficulty"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"
-    />
+    >
+      <!-- Extension de capture : seulement face à un sauvage, jamais face à un dresseur. -->
+      <template v-if="showCapture" #extension>
+        <BattleCapture
+          :enemy="props.enemy"
+          :enemy-hp="enemyHp"
+          :player-hp="playerHp"
+          :stop-battle="stopBattle"
+          :overlay-target="enemyArea"
+          @update:capturing="capturing = $event"
+          @finished="onCaptureEnd"
+        />
+      </template>
+    </BattleInfoCard>
     <BattleInfoCard
       class="card-player"
       side="player"
@@ -577,17 +566,6 @@ function onClick(e: MouseEvent) {
     <div class="absolute bottom-2 left-2 z-20 flex flex-col items-start gap-1" md="bottom-3 left-3">
       <slot />
     </div>
-
-    <BattleCapture
-      v-if="props.captureEnabled"
-      :enemy="props.enemy"
-      :enemy-hp="enemyHp"
-      :player-hp="playerHp"
-      :stop-battle="stopBattle"
-      :overlay-target="enemyArea"
-      @update:capturing="capturing = $event"
-      @finished="onCaptureEnd"
-    />
   </div>
 </template>
 

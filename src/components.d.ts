@@ -20,6 +20,7 @@ declare module 'vue' {
     ArenaSelectionModal: typeof import('./components/arena/SelectionModal.vue')['default']
     AudioSettingsModal: typeof import('./components/audio/SettingsModal.vue')['default']
     BadgeBoxModal: typeof import('./components/badge/BoxModal.vue')['default']
+    BallIcon: typeof import('./components/ball/Icon.vue')['default']
     BallSelectionModal: typeof import('./components/ball/SelectionModal.vue')['default']
     BattleAttackCursor: typeof import('./components/battle/AttackCursor.vue')['default']
     BattleCapture: typeof import('./components/battle/Capture.vue')['default']
