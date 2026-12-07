@@ -96,15 +96,18 @@ describe('layout store — activities on mobile', () => {
     window.matchMedia = originalMatchMedia
   })
 
-  it('always shows achievements expanded and closes them back to the game', () => {
+  it('opens achievements beside the game and lets the gamepad toggle full screen', () => {
     const originalMatchMedia = window.matchMedia
     mockMobile(true)
     const { layout, mobile } = setup()
 
     mobile.set('achievements')
+    expect(layout.expanded).toBeNull()
+    layout.toggleGameVisibility()
     expect(layout.expanded).toBe('achievements')
-    layout.toggleExpanded('achievements')
-    expect(mobile.current).toBe('game')
+    layout.toggleGameVisibility()
+    expect(layout.expanded).toBeNull()
+    expect(mobile.current).toBe('achievements')
 
     window.matchMedia = originalMatchMedia
   })

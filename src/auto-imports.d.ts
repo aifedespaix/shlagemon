@@ -9,6 +9,8 @@
 export {}
 declare global {
   const BOARD_SIZE: typeof import('./composables/useBattleship').BOARD_SIZE
+  const CAPTURE_FULL_COLOR_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_FULL_COLOR_CHANCE
+  const CAPTURE_INVITE_THRESHOLD: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_THRESHOLD
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const EffectScope: typeof import('vue').EffectScope
@@ -189,6 +191,7 @@ declare global {
   const useBusyShlagemonIds: typeof import('./composables/useBusyShlagemonIds').useBusyShlagemonIds
   const useCached: typeof import('@vueuse/core').useCached
   const useCaptureLimitModalStore: typeof import('./stores/captureLimitModal').useCaptureLimitModalStore
+  const useCaptureStatus: typeof import('./composables/useCaptureStatus').useCaptureStatus
   const useChromaticPotionStore: typeof import('./stores/chromaticPotion').useChromaticPotionStore
   const useClipboard: typeof import('@vueuse/core').useClipboard
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
@@ -552,6 +555,8 @@ declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
     readonly BOARD_SIZE: UnwrapRef<typeof import('./composables/useBattleship')['BOARD_SIZE']>
+    readonly CAPTURE_FULL_COLOR_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_FULL_COLOR_CHANCE']>
+    readonly CAPTURE_INVITE_THRESHOLD: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_THRESHOLD']>
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
@@ -728,6 +733,7 @@ declare module 'vue' {
     readonly useBusyShlagemonIds: UnwrapRef<typeof import('./composables/useBusyShlagemonIds')['useBusyShlagemonIds']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
+    readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>
     readonly useChromaticPotionStore: UnwrapRef<typeof import('./stores/chromaticPotion')['useChromaticPotionStore']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>

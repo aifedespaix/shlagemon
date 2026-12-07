@@ -6,9 +6,13 @@ fr:
   zones: Carte / Zones
   home: Accueil / Jeu
   mode:
-    aria: Basculer entre plein écran et écran partagé
-    full: Plein
+    aria:
+      game: Ouvrir le dernier outil sous le jeu
+      split: Plein écran pour l'outil (masquer le jeu)
+      hidden: Réafficher le jeu au-dessus de l'outil
+    game: Jeu
     split: Partagé
+    hidden: Masqué
   short:
     achievements: Succès
     dex: Dex
@@ -22,9 +26,13 @@ en:
   zones: Map / Zones
   home: Home / Game
   mode:
-    aria: Switch between full screen and split screen
-    full: Full
+    aria:
+      game: Open the last tool below the game
+      split: Make the tool full screen (hide the game)
+      hidden: Show the game above the tool again
+    game: Game
     split: Split
+    hidden: Hidden
   short:
     achievements: Trophies
     dex: Dex

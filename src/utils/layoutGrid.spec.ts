@@ -57,13 +57,13 @@ describe('computeLayoutGrid — mobile', () => {
     expect(grid.placements.scene?.covered).toBe(true)
   })
 
-  it('always shows achievements expanded', () => {
+  it('shows achievements beside the scene like any other tool', () => {
     const grid = computeLayoutGrid(scene({
       tools: ['achievements'],
     }))
-    expect(grid.rows).toBe('auto minmax(0, 1fr)')
-    expect(grid.placements.achievements?.layer).toBe('expanded')
-    expect(grid.placements.scene?.covered).toBe(true)
+    expect(grid.rows).toBe('auto minmax(0, 3fr) minmax(0, 2fr)')
+    expect(grid.placements.achievements?.layer).toBe('base')
+    expect(grid.placements.scene?.covered).toBe(false)
   })
 
   it('works without the information bar', () => {

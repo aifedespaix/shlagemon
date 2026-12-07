@@ -3,6 +3,7 @@
 
 // Stores (doivent être typés côté projet)
 const mobile = useMobileTabStore()
+const layout = useLayoutStore()
 const dialog = useDialogStore()
 const inventory = useInventoryStore()
 const usage = useItemUsageStore()
@@ -36,7 +37,7 @@ function onZones() {
 }
 
 function onGame() {
-  mobile.toggleGame((tab) => {
+  layout.toggleGameVisibility((tab) => {
     if (tab === 'dex')
       return !dexDisabled.value
     if (tab === 'inventory')
@@ -91,8 +92,17 @@ onBeforeUnmount(cancelLongPress)
 
 const { t } = useI18n()
 
-/** Plein écran (jeu seul) ou écran partagé (jeu + outil). */
-const isSplit = computed(() => mobile.current !== 'game')
+/**
+ * État de la manette, qui dit si le jeu est visible :
+ * - `game` : jeu seul, aucun outil ouvert (manette pleine) ;
+ * - `split` : un outil est ouvert sous le jeu, qui reste visible au-dessus (manette cerclée) ;
+ * - `hidden` : l'outil couvre tout l'écran, le jeu est masqué (manette grisée).
+ */
+const gameState = computed<'game' | 'split' | 'hidden'>(() => {
+  if (mobile.current === 'game')
+    return 'game'
+  return layout.expanded ? 'hidden' : 'split'
+})
 
 type NavItem = {
   id: 'mode'
@@ -174,42 +184,39 @@ const items = computed<NavItem[]>(() => [
     :aria-label="t('components.layout.MobileMenu.nav')"
   >
     <template v-for="item in items" :key="item.id">
-      <!-- Bascule plein écran / écran partagé, au centre de la barre -->
+      <!-- Manette : met en avant le jeu, au centre de la barre -->
       <button
         v-if="item.id === 'mode'"
         type="button"
-        :aria-label="t('components.layout.MobileMenu.mode.aria')"
-        :aria-pressed="isSplit"
+        :aria-label="t(`components.layout.MobileMenu.mode.aria.${gameState}`)"
+        :aria-pressed="gameState !== 'hidden'"
         :tabindex="menuDisabled ? -1 : 0"
         :disabled="menuDisabled"
-        class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-1 transition-colors"
+        class="group relative min-w-11 flex flex-1 flex-col items-center justify-end gap-0.5 pb-1 transition-colors"
         :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
         @click="onGame"
       >
-        <!-- Mini écran : la zone allumée en teal montre ce qui est affiché -->
         <span
-          class="mode-glyph h-6 w-8 flex flex-col gap-0.5 border-2 rounded-md p-0.5 transition-colors duration-200"
-          :class="isSplit
-            ? 'border-teal-500 dark:border-teal-300'
-            : 'border-gray-400 dark:border-gray-500'"
+          class="mode-glyph relative h-12 w-12 flex items-center justify-center border-2 rounded-full shadow-md transition-all duration-200 -mt-5 group-active:scale-95"
+          :class="{
+            'border-teal-500 bg-teal-500 text-white shadow-teal-500/40 dark:border-teal-300 dark:bg-teal-300 dark:text-gray-900': gameState === 'game',
+            'border-teal-500 bg-gray-50 text-teal-600 dark:border-teal-300 dark:bg-gray-900 dark:text-teal-300': gameState === 'split',
+            'border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500': gameState === 'hidden',
+          }"
           aria-hidden="true"
         >
+          <div class="i-carbon-game-console text-2xl" />
+          <!-- Barre oblique : le gameplay est masqué par l'outil -->
           <span
-            class="rounded-sm transition-all duration-200"
-            :class="[
-              isSplit ? 'flex-[3] bg-teal-500/45 dark:bg-teal-300/45' : 'flex-1 bg-gray-400/70 dark:bg-gray-500/70',
-            ]"
-          />
-          <span
-            class="rounded-sm transition-all duration-200"
-            :class="isSplit ? 'flex-[2] bg-teal-500 dark:bg-teal-300' : 'flex-none h-0 bg-transparent'"
+            v-if="gameState === 'hidden'"
+            class="absolute h-0.5 w-8 rotate-45 rounded-full bg-gray-400 dark:bg-gray-500"
           />
         </span>
         <span
           class="text-[10px] font-semibold leading-none transition-colors"
-          :class="isSplit ? 'text-teal-600 dark:text-teal-300' : 'text-gray-500 dark:text-gray-400'"
+          :class="gameState === 'hidden' ? 'text-gray-500 dark:text-gray-400' : 'text-teal-600 dark:text-teal-300'"
           aria-hidden="true"
-        >{{ isSplit ? t('components.layout.MobileMenu.mode.split') : t('components.layout.MobileMenu.mode.full') }}</span>
+        >{{ t(`components.layout.MobileMenu.mode.${gameState}`) }}</span>
       </button>
 
       <!-- Onglets d'outils -->

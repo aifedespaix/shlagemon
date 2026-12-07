@@ -58,8 +58,6 @@ export const useLayoutStore = defineStore('layout', () => {
 
   /** Tool currently shown expanded, if any. */
   const expanded = computed<ToolPanelId | null>(() => {
-    if (ui.isMobile && mobileTool.value === 'achievements')
-      return 'achievements'
     const tool = expandedTool.value
     return tool && tools.value.includes(tool)
       ? tool
@@ -96,18 +94,26 @@ export const useLayoutStore = defineStore('layout', () => {
 
   /**
    * Expands a tool panel, or brings it back to its place when already expanded.
-   * On mobile, closing the always expanded achievements returns to the game.
    *
    * @param tool - Tool panel to toggle.
    */
   function toggleExpanded(tool: ToolPanelId): void {
-    if (ui.isMobile && tool === 'achievements') {
-      mobile.set('game')
-      return
-    }
     expandedTool.value = expanded.value === tool
       ? null
       : tool
+  }
+
+  /**
+   * Mobile gamepad button: opens the last tool beside the game, or switches the
+   * open tool between split (game visible above) and full screen.
+   *
+   * @param canOpen - Predicate telling whether the stored tab may be reopened.
+   */
+  function toggleGameVisibility(canOpen?: Parameters<typeof mobile.toggleGame>[0]): void {
+    if (mobile.current === 'game')
+      mobile.toggleGame(canOpen)
+    else if (mobileTool.value)
+      toggleExpanded(mobileTool.value)
   }
 
   /** Brings the expanded tool panel back to its place. */
@@ -154,6 +160,7 @@ export const useLayoutStore = defineStore('layout', () => {
     layoutScene,
     showInfos,
     toggleExpanded,
+    toggleGameVisibility,
     collapse,
   }
 })

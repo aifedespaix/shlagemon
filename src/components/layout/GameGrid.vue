@@ -116,12 +116,6 @@ watch(() => committed.value.tools, (tools) => {
 
 /** Button shown in the title bar of a tool panel. */
 function toolAction(tool: ToolPanelId) {
-  if (isMobile.value && tool === 'achievements') {
-    return {
-      icon: 'i-carbon-close',
-      label: t('components.layout.GameGrid.close'),
-    }
-  }
   if (committed.value.expanded === tool) {
     return {
       icon: isMobile.value ? 'i-carbon-chevron-down' : 'i-carbon-minimize',
@@ -142,7 +136,7 @@ function toolAction(tool: ToolPanelId) {
 const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
   tool,
   useSwipeHandle({
-    enabled: () => isMobile.value && tool !== 'achievements' && !!placementOf(tool),
+    enabled: () => isMobile.value && !!placementOf(tool),
     allowed: () => committed.value.expanded === tool
       ? ['down']
       : ['up'],
@@ -151,7 +145,7 @@ const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
 ])) as Record<ToolPanelId, ReturnType<typeof useSwipeHandle>>
 
 function handleOf(tool: ToolPanelId) {
-  if (!isMobile.value || tool === 'achievements')
+  if (!isMobile.value)
     return undefined
   const swipe = swipes[tool]
   return { listeners: swipe.handlers, armed: swipe.armedDirection.value !== null, dragging: swipe.dragging.value }
