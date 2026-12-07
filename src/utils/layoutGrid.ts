@@ -89,10 +89,7 @@ function finalize(raw: Partial<Record<LayoutPanelId, RawPlacement>>): LayoutGrid
  */
 function computeMobile(scene: LayoutScene): LayoutGrid {
   const tool = scene.tools[0] ?? null
-  // Achievements have no spot of their own on mobile: they are always expanded.
-  const bottomTool = tool && tool !== 'achievements'
-    ? tool
-    : null
+  const bottomTool = tool
 
   const rows: string[] = []
   if (scene.showInfos)

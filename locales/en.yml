@@ -799,9 +799,13 @@ components:
         inventory: Bag
         zones: Map
       mode:
-        aria: Switch between full screen and split screen
-        full: Full
+        aria:
+          game: Open the last tool below the game
+          split: Make the tool full screen (hide the game)
+          hidden: Show the game above the tool again
         split: Split
+        game: Game
+        hidden: Hidden
   map:
     ArrowButton:
       prev: Previous

@@ -802,9 +802,13 @@ components:
         inventory: Sac
         zones: Carte
       mode:
-        aria: Basculer entre plein écran et écran partagé
-        full: Plein
+        aria:
+          game: Ouvrir le dernier outil sous le jeu
+          split: Plein écran pour l'outil (masquer le jeu)
+          hidden: Réafficher le jeu au-dessus de l'outil
         split: Partagé
+        game: Jeu
+        hidden: Masqué
   map:
     ArrowButton:
       prev: Précédent
