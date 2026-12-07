@@ -1,0 +1,54 @@
+fr:
+  title: Rapport d'espionnage
+  why: La rareté, ça sert à quoi ?
+  whyShort: Pourquoi ?
+  guideTitle: La rareté expliquée aux nuls
+  summary: 'rareté {king} vs {you}'
+  team: 'Équipe de {name}'
+  you: 'Toi · ×{x}'
+  average: 'rareté moy. {rarity} · ×{x}'
+  level: 'N.{lvl}'
+  monLabel: '{name}, niveau {lvl}, rareté {rarity}'
+  candidate: '{name} (rareté {rarity}, N.{lvl}) ferait mieux : « {verdict} ».'
+  send: L'envoyer
+  fallsHere: sans taper, tu tombes ici
+  verdict:
+    easy: Promenade de santé
+    medium: Ça passe, de justesse
+    hard: Il va falloir taper
+    dangerous: Ça va piquer
+    deadly: Boucherie annoncée
+  outlook:
+    easy: Ton champion devrait plier l'affaire tout seul. Va confisquer cette couronne.
+    medium: "Tu gagnes sans taper, mais en finissant sur les rotules. Une potion dans la poche, c'est pas du luxe."
+  cause:
+    rarity: "Sa rareté gonfle toutes ses stats bien plus que la tienne. À niveau égal, c'est de la triche légale : il te faut des Shlagémons plus rares."
+    level: Tu as trop de niveaux de retard. Va t'entraîner un peu avant de jouer les héros.
+    type: 'Tes stats tiennent la route, mais les types sont contre toi. Un champion mieux assorti ferait des merveilles.'
+en:
+  title: Scouting report
+  why: What's rarity for?
+  whyShort: Why?
+  guideTitle: Rarity for dummies
+  summary: 'rarity {king} vs {you}'
+  team: '{name}''s team'
+  you: 'You · ×{x}'
+  average: 'avg. rarity {rarity} · ×{x}'
+  level: 'Lv{lvl}'
+  monLabel: '{name}, level {lvl}, rarity {rarity}'
+  candidate: '{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”.'
+  send: Send it
+  fallsHere: without tapping, you fall here
+  verdict:
+    easy: A walk in the park
+    medium: Should pass, barely
+    hard: Time to tap
+    dangerous: This is gonna sting
+    deadly: Scheduled massacre
+  outlook:
+    easy: Your champion should wrap this up alone. Go confiscate that crown.
+    medium: "You win without tapping, but crawling to the finish. A potion in your pocket wouldn't hurt."
+  cause:
+    rarity: "Their rarity pumps every stat way more than yours. At equal level it's legal cheating: you need rarer Shlagémons."
+    level: You're too many levels behind. Go train a bit before playing the hero.
+    type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.

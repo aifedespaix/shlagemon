@@ -1,0 +1,74 @@
+import type { Trainer } from '~/type/trainer'
+import { describe, expect, it } from 'vitest'
+import { kings } from '~/data/kings'
+import { cloneForBattle, createTrainerRoster, KING_RARITY_GAP, trainerMonLevel, trainerRarityRange } from './trainerRoster'
+
+const king: Trainer = kings['route-du-nawak']
+
+describe('trainerRarityRange', () => {
+  it('puts a floor under kings only', () => {
+    expect(trainerRarityRange(40, true)).toEqual({ min: 40 - KING_RARITY_GAP, max: 40 })
+    expect(trainerRarityRange(40, false)).toEqual({ min: 1, max: 40 })
+    expect(trainerRarityRange(5, true)).toEqual({ min: 1, max: 5 })
+  })
+})
+
+describe('trainerMonLevel', () => {
+  it('ends one level above the zone cap', () => {
+    const last = king.shlagemons.length - 1
+    expect(trainerMonLevel(king, last, 40)).toBe(41)
+    expect(trainerMonLevel(king, 0, 40)).toBe(41 - last)
+  })
+
+  it('caps everything at 99 in the last zone', () => {
+    expect(trainerMonLevel(king, 0, 99)).toBe(99)
+  })
+
+  it('keeps explicit levels', () => {
+    const trainer: Trainer = {
+      ...king,
+      shlagemons: [
+        { baseId: 'fantomanus', level: 7 },
+      ],
+    }
+    expect(trainerMonLevel(trainer, 0, 40)).toBe(7)
+  })
+})
+
+describe('createTrainerRoster', () => {
+  it('rolls the whole team within the king rarity range', () => {
+    for (let i = 0; i < 20; i++) {
+      const roster = createTrainerRoster(king, { zoneMaxLevel: 40, highestWildLevel: 40, isKing: true })
+      expect(roster).toHaveLength(king.shlagemons.length)
+      for (const mon of roster) {
+        expect(mon.rarity).toBeGreaterThanOrEqual(20)
+        expect(mon.rarity).toBeLessThanOrEqual(40)
+      }
+    }
+  })
+
+  it('skips unknown Shlagémons', () => {
+    const trainer: Trainer = {
+      ...king,
+      shlagemons: ['nope', ...king.shlagemons],
+    }
+    const roster = createTrainerRoster(trainer, { zoneMaxLevel: 40, highestWildLevel: 40, isKing: true })
+    expect(roster).toHaveLength(king.shlagemons.length)
+  })
+})
+
+describe('cloneForBattle', () => {
+  it('copies what the preview showed, at full health', () => {
+    const [mon] = createTrainerRoster(king, { zoneMaxLevel: 40, highestWildLevel: 40, isKing: true })
+    mon.hpCurrent = 1
+    const copy = cloneForBattle(mon)
+    expect(copy.id).not.toBe(mon.id)
+    expect(copy.base.id).toBe(mon.base.id)
+    expect(copy.rarity).toBe(mon.rarity)
+    expect(copy.lvl).toBe(mon.lvl)
+    expect(copy.sex).toBe(mon.sex)
+    expect(copy.isShiny).toBe(mon.isShiny)
+    expect(copy.attack).toBe(mon.attack)
+    expect(copy.hpCurrent).toBe(copy.hp)
+  })
+})

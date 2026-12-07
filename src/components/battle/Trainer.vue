@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import type { DialogNode } from '~/type/dialog'
-import { allShlagemons } from '~/data/shlagemons'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
-import { createDexShlagemon } from '~/utils/dexFactory'
+import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
 
@@ -140,37 +139,32 @@ const afterDialogTree = computed<DialogNode[]>(() => {
   }
 })
 
-function createEnemy(): DexShlagemon | null {
-  const t = trainer.value
-  if (!t || !dex.activeShlagemon)
-    return null
-  const spec = t.shlagemons[enemyIndex.value]
-  if (!spec)
-    return null
-  const baseId = typeof spec === 'string'
-    ? spec
-    : spec.baseId
-  const base = allShlagemons.find(b => b.id === baseId)
-  if (!base)
-    return null
-  const max = wildLevel.highestWildLevel
-  const min = isZoneKing.value
-    ? Math.max(1, max - 20)
-    : 1
-  const zoneMax = zone.current.type === 'sauvage'
-    ? zone.current.maxLevel
-    : 1
+/**
+ * Whole opposing team, rolled once per challenge so the scouting report shows
+ * exactly what will be fought. Retries replay the same team.
+ */
+const roster = ref<DexShlagemon[]>([])
 
-  let level
-  if (zoneMax === 99) {
-    level = 99
-  }
-  else {
-    level = typeof spec === 'string'
-      ? zoneMax + 1 - (t.shlagemons.length - 1 - enemyIndex.value)
-      : spec.level
-  }
-  return createDexShlagemon(base, false, level, max, min)
+function rollRoster() {
+  const t = trainer.value
+  roster.value = t
+    ? createTrainerRoster(t, {
+        zoneMaxLevel: zone.current.type === 'sauvage'
+          ? zone.current.maxLevel
+          : 1,
+        highestWildLevel: wildLevel.highestWildLevel,
+        isKing: Boolean(isZoneKing.value),
+      })
+    : []
+}
+
+function createEnemy(): DexShlagemon | null {
+  if (!dex.activeShlagemon)
+    return null
+  const scouted = roster.value[enemyIndex.value]
+  return scouted
+    ? cloneForBattle(scouted)
+    : null
 }
 
 function startFight() {
@@ -193,10 +187,11 @@ watch(trainer, (t) => {
     kingPotion.reset()
   }
 })
+watch(trainer, rollRoster, { immediate: true })
 
 function nextBattle() {
   enemyIndex.value += 1
-  if (enemyIndex.value < (trainer.value?.shlagemons.length || 0)) {
+  if (enemyIndex.value < roster.value.length) {
     enemy.value = createEnemy()
     return false
   }
@@ -278,9 +273,10 @@ onUnmounted(featureLock.unlockAll)
   <div class="relative w-full flex flex-col gap-1 overflow-auto p-1">
     <div v-if="stage === 'before'" class="h-full flex flex-col items-center gap-2 text-center">
       <template v-if="isZoneKing">
-        <div class="font-bold capitalize">
+        <div class="font-bold first-letter:uppercase">
           {{ t('components.battle.Trainer.zoneKingChallenge', { label: kingLabel }) }}
         </div>
+        <BattleKingScouting class="max-w-xl" :team="roster" :trainer-name="trainer.character.name" />
       </template>
       <DialogBox
         :character="trainer.character"
@@ -305,6 +301,12 @@ onUnmounted(featureLock.unlockAll)
     </template>
 
     <div v-else class="h-full flex flex-col items-center gap-2 text-center">
+      <BattleKingScouting
+        v-if="isZoneKing && result === 'lose'"
+        class="max-w-xl"
+        :team="roster"
+        :trainer-name="trainer.character.name"
+      />
       <DialogBox
         :character="trainer.character"
         :dialog-tree="afterDialogTree"

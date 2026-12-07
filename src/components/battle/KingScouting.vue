@@ -1,0 +1,299 @@
+<script setup lang="ts">
+import type { DexShlagemon } from '~/type/shlagemon'
+import type { DifficultyLevel } from '~/utils/battleDifficulty'
+import { rarityBoost } from '~/utils/dexFactory'
+import { averageRarity, difficultyRank } from '~/utils/kingScouting'
+
+/**
+ * Scouting report shown before (and after losing) a zone king fight: the
+ * king's exact team, the player's champion, a forecast of the whole fight
+ * chained with one Shlagémon, what to fix first, a better fighter when there
+ * is one, and a way to learn why rarity matters.
+ */
+const props = defineProps<{
+  /** Opposing team, exactly as it will be fought, in order. */
+  team: readonly DexShlagemon[]
+  /** Name of the trainer fielding the team. */
+  trainerName: string
+}>()
+
+const { t, n } = useI18n()
+const dex = useShlagedexStore()
+const ui = useUIStore()
+const guideOpen = ref(false)
+
+/**
+ * On mobile the scene is short: the report starts folded into a one-line
+ * summary so the fight buttons stay on screen.
+ */
+const expanded = ref(false)
+const folded = computed(() => ui.isMobile && !expanded.value)
+const detailsId = useId()
+
+const player = computed(() => dex.activeShlagemon)
+const teamRarity = computed(() => averageRarity(props.team))
+const { report, candidate, estimate } = useKingScouting(() => props.team)
+const candidateVerdict = computed(() => candidate.value
+  ? t(`components.battle.KingScouting.verdict.${estimate(candidate.value).level}`)
+  : '')
+
+const verdictMeta: Record<DifficultyLevel, { icon: string, tone: string }> = {
+  easy: { icon: 'i-carbon-checkmark-filled', tone: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' },
+  medium: { icon: 'i-carbon-checkmark-outline', tone: 'bg-lime-500/15 text-lime-800 dark:text-lime-300' },
+  hard: { icon: 'i-carbon-scales', tone: 'bg-amber-500/18 text-amber-800 dark:text-amber-300' },
+  dangerous: { icon: 'i-carbon-warning-alt-filled', tone: 'bg-orange-500/18 text-orange-800 dark:text-orange-300' },
+  deadly: { icon: 'i-game-icons:skull-crossed-bones', tone: 'bg-red-500/18 text-red-800 dark:text-red-300' },
+}
+
+/** The fight is not won without tapping: point to what to fix. */
+const struggling = computed(() => !!report.value && difficultyRank(report.value.level) >= difficultyRank('hard'))
+
+const verdictText = computed(() => {
+  const r = report.value
+  if (!r)
+    return null
+  return {
+    title: t(`components.battle.KingScouting.verdict.${r.level}`),
+    text: struggling.value
+      ? t(`components.battle.KingScouting.cause.${r.cause}`)
+      : t(`components.battle.KingScouting.outlook.${r.level}`),
+  }
+})
+
+function boost(rarity: number) {
+  return n(rarityBoost(rarity), { maximumFractionDigits: 2 })
+}
+
+function monLabel(mon: DexShlagemon, index?: number) {
+  const label = t('components.battle.KingScouting.monLabel', {
+    name: t(mon.base.name),
+    lvl: mon.lvl,
+    rarity: mon.rarity,
+  })
+  return index !== undefined && index === report.value?.fallsAt
+    ? `${label} · ${t('components.battle.KingScouting.fallsHere')}`
+    : label
+}
+
+function sendCandidate() {
+  if (candidate.value)
+    dex.setActiveShlagemon(candidate.value)
+}
+</script>
+
+<template>
+  <section class="scouting w-full flex flex-col gap-1.5 rounded-xl p-2 text-left" :aria-label="t('components.battle.KingScouting.title')">
+    <button
+      v-if="ui.isMobile && report"
+      type="button"
+      class="summary flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs"
+      :class="verdictMeta[report.level].tone"
+      :aria-expanded="expanded"
+      :aria-controls="detailsId"
+      @click="expanded = !expanded"
+    >
+      <span :class="verdictMeta[report.level].icon" class="shrink-0 text-base" aria-hidden="true" />
+      <strong class="min-w-0 flex-1 truncate">{{ verdictText?.title }}</strong>
+      <span class="whitespace-nowrap tabular-nums">
+        {{ t('components.battle.KingScouting.summary', { king: teamRarity, you: player?.rarity ?? 0 }) }}
+      </span>
+      <span class="i-carbon-chevron-down shrink-0 transition-transform" :class="{ 'rotate-180': expanded }" aria-hidden="true" />
+    </button>
+
+    <div v-show="!folded" :id="detailsId" class="flex flex-col gap-1.5">
+      <div class="flex items-end gap-2">
+        <!-- Équipe adverse -->
+        <div class="min-w-0 flex flex-1 flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-x-2 text-xs">
+            <span class="truncate font-semibold">{{ t('components.battle.KingScouting.team', { name: props.trainerName }) }}</span>
+            <span class="whitespace-nowrap tabular-nums opacity-75">
+              {{ t('components.battle.KingScouting.average', { rarity: teamRarity, x: boost(teamRarity) }) }}
+            </span>
+          </div>
+          <ul class="flex flex-wrap gap-1.5">
+            <li
+              v-for="(mon, i) in props.team"
+              :key="mon.id"
+              v-tooltip="monLabel(mon, i)"
+              class="mon-tile mon-enemy"
+              :class="{ 'mon-falls': i === report?.fallsAt }"
+              tabindex="0"
+              :aria-label="monLabel(mon, i)"
+              :style="{ '--i': i }"
+            >
+              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" />
+              <ShlagemonRarity :rarity="mon.rarity" small class="mon-rarity" />
+              <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: mon.lvl }) }}</span>
+              <span v-if="i === report?.fallsAt" class="mon-skull i-game-icons:skull-crossed-bones" aria-hidden="true" />
+            </li>
+          </ul>
+        </div>
+
+        <span class="pb-4 text-xs font-black opacity-50" aria-hidden="true">VS</span>
+
+        <!-- Champion du joueur -->
+        <div v-if="player" class="flex flex-col items-center gap-1">
+          <span class="whitespace-nowrap text-xs font-semibold">
+            {{ t('components.battle.KingScouting.you', { x: boost(player.rarity) }) }}
+          </span>
+          <div
+            v-tooltip="monLabel(player)"
+            class="mon-tile mon-player"
+            tabindex="0"
+            role="img"
+            :aria-label="monLabel(player)"
+          >
+            <ShlagemonImage :id="player.base.id" :alt="t(player.base.name)" :shiny="player.isShiny" class="h-full w-full object-contain" />
+            <ShlagemonRarity :rarity="player.rarity" small class="mon-rarity" />
+            <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: player.lvl }) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-if="report && verdictText"
+        class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs"
+        :class="verdictMeta[report.level].tone"
+      >
+        <span v-if="!ui.isMobile" :class="verdictMeta[report.level].icon" class="shrink-0 text-base" aria-hidden="true" />
+        <p class="min-w-0 flex-1" role="status">
+          <strong v-if="!ui.isMobile">{{ verdictText.title }}.</strong>
+          {{ verdictText.text }}
+        </p>
+        <button
+          type="button"
+          class="help-btn"
+          :aria-label="t('components.battle.KingScouting.why')"
+          :title="t('components.battle.KingScouting.why')"
+          @click="guideOpen = true"
+        >
+          <span class="i-carbon-help text-base" aria-hidden="true" />
+          <span class="font-semibold underline underline-offset-2 decoration-dotted">{{ t('components.battle.KingScouting.whyShort') }}</span>
+        </button>
+      </div>
+
+      <div v-if="candidate" class="flex items-center gap-2 text-xs">
+        <div class="h-7 w-7 shrink-0">
+          <ShlagemonImage :id="candidate.base.id" :alt="t(candidate.base.name)" :shiny="candidate.isShiny" class="h-full w-full object-contain" />
+        </div>
+        <span class="min-w-0 flex-1">
+          {{ t('components.battle.KingScouting.candidate', { name: t(candidate.base.name), lvl: candidate.lvl, rarity: candidate.rarity, verdict: candidateVerdict }) }}
+        </span>
+        <UiButton variant="tonal" tone="brand" size="xs" @click="sendCandidate">
+          {{ t('components.battle.KingScouting.send') }}
+        </UiButton>
+      </div>
+    </div>
+
+    <UiModal v-model="guideOpen" footer-close :aria-label="t('components.battle.KingScouting.guideTitle')">
+      <h2 class="mb-3 pr-8 text-lg font-bold">
+        {{ t('components.battle.KingScouting.guideTitle') }}
+      </h2>
+      <div class="overflow-y-auto">
+        <ShlagemonRarityGuide />
+      </div>
+    </UiModal>
+  </section>
+</template>
+
+<style scoped>
+.scouting {
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+.help-btn {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.75rem;
+  padding: 0 0.4rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  opacity: 0.85;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.help-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.help-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+.help-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.mon-tile {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 2px;
+  border-radius: 0.6rem;
+  outline: none;
+  animation: tile-in 0.35s ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.mon-tile:focus-visible {
+  box-shadow: 0 0 0 3px rgb(59 130 246);
+}
+.mon-enemy {
+  background: rgba(239, 68, 68, 0.16);
+}
+.mon-falls {
+  box-shadow: inset 0 0 0 2px rgb(220 38 38);
+}
+.mon-skull {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: rgb(220 38 38);
+  filter: drop-shadow(0 0 1px white);
+}
+.mon-player {
+  background: rgba(59, 130, 246, 0.18);
+}
+.mon-rarity {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  padding: 0 !important;
+  font-size: 0.6rem;
+  font-weight: 800;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.mon-level {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.1rem;
+  white-space: nowrap;
+  color: white;
+  background: rgba(15, 23, 42, 0.75);
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mon-tile {
+    animation: none;
+  }
+}
+</style>

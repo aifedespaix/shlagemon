@@ -1,0 +1,92 @@
+import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
+import type { Trainer } from '~/type/trainer'
+import { allShlagemons } from '~/data/shlagemons'
+import { createDexShlagemon } from './dexFactory'
+
+/**
+ * Gap between the player's highest wild level and the lowest rarity a zone
+ * king may field. Kings never bring trash: their rarity starts this close to
+ * the top of what the player can meet in the wild.
+ */
+export const KING_RARITY_GAP = 20
+
+/** Rarity bounds of a trainer's Shlagémons. */
+export interface RarityRange {
+  min: number
+  max: number
+}
+
+/** What a trainer roster depends on, read from the player's progress. */
+export interface TrainerRosterContext {
+  /** Max level of the zone the fight happens in (`1` outside wild zones). */
+  zoneMaxLevel: number
+  /** Max level of the highest wild zone the player has unlocked. */
+  highestWildLevel: number
+  /** Zone kings use a rarity floor, regular trainers do not. */
+  isKing: boolean
+}
+
+/**
+ * Rarity bounds of a trainer's Shlagémons for the player's current progress.
+ *
+ * @param highestWildLevel - Max level of the highest unlocked wild zone.
+ * @param isKing - Whether the trainer is a zone king.
+ */
+export function trainerRarityRange(highestWildLevel: number, isKing: boolean): RarityRange {
+  const max = Math.max(1, highestWildLevel)
+  return {
+    min: isKing
+      ? Math.max(1, max - KING_RARITY_GAP)
+      : 1,
+    max,
+  }
+}
+
+/**
+ * Level of the Shlagémon at `index` in a trainer's team. String specs scale on
+ * the zone: the last one sits one level above the zone cap.
+ */
+export function trainerMonLevel(trainer: Trainer, index: number, zoneMaxLevel: number): number {
+  if (zoneMaxLevel === 99)
+    return 99
+  const spec = trainer.shlagemons[index]
+  if (spec && typeof spec !== 'string')
+    return spec.level
+  return zoneMaxLevel + 1 - (trainer.shlagemons.length - 1 - index)
+}
+
+function findBase(id: string): BaseShlagemon | undefined {
+  return allShlagemons.find(b => b.id === id)
+}
+
+/**
+ * Roll a trainer's whole team at once, so it can be shown before the fight
+ * and fought exactly as shown.
+ *
+ * Specs pointing to an unknown Shlagémon are skipped.
+ */
+export function createTrainerRoster(trainer: Trainer, context: TrainerRosterContext): DexShlagemon[] {
+  const { min, max } = trainerRarityRange(context.highestWildLevel, context.isKing)
+  return trainer.shlagemons.flatMap((spec, index) => {
+    const base = findBase(typeof spec === 'string'
+      ? spec
+      : spec.baseId)
+    if (!base)
+      return []
+    const level = trainerMonLevel(trainer, index, context.zoneMaxLevel)
+    return [
+      createDexShlagemon(base, false, level, max, min),
+    ]
+  })
+}
+
+/**
+ * Fresh, full-health copy of a scouted Shlagémon, used as the actual opponent.
+ * Rarity, level, sex and shininess are kept so the fight matches the preview.
+ */
+export function cloneForBattle(mon: DexShlagemon): DexShlagemon {
+  const copy = createDexShlagemon(mon.base, mon.isShiny, mon.lvl, mon.rarity, mon.rarity)
+  copy.sex = mon.sex
+  copy.isShiny = mon.isShiny
+  return copy
+}

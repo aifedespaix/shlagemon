@@ -146,3 +146,126 @@ export function averageHit(opts: {
   const raw = opts.attack * typeAverage * 1.02 * (100 / (100 + opts.defense)) / (opts.defenseBonus ?? 1)
   return Math.max(1, raw)
 }
+
+/** Stats d'un combattant, bonus d'objets et de potions déjà appliqués. */
+export interface DuelSide {
+  attack: number
+  defense: number
+  types: readonly TypeName[]
+  shiny: boolean
+}
+
+/** Bonus du shiny sur l'attaque (voir `battle.attack`). */
+const SHINY_ATTACK_BONUS = 1.15
+
+/**
+ * Dégâts moyens échangés à chaque coup entre ton Shlagémon et un ennemi,
+ * avec les mêmes bonus que le combat : global (Shlagédex) en attaque et en
+ * défense pour le joueur, musique et shiny pour les deux camps.
+ */
+export function duelHits(opts: {
+  player: DuelSide
+  enemy: DuelSide
+  /** `1 + bonus global / 100`. */
+  globalBonus: number
+  /** `1.1` quand la musique est active, `1` sinon. */
+  musicBonus: number
+}): { playerHit: number, enemyHit: number } {
+  const { player, enemy, globalBonus, musicBonus } = opts
+  return {
+    playerHit: averageHit({
+      attack: player.attack * globalBonus * musicBonus * (player.shiny ? SHINY_ATTACK_BONUS : 1),
+      attackerTypes: player.types,
+      defenderTypes: enemy.types,
+      defense: enemy.defense,
+    }),
+    enemyHit: averageHit({
+      attack: enemy.attack * (enemy.shiny ? SHINY_ATTACK_BONUS : 1) * musicBonus,
+      attackerTypes: enemy.types,
+      defenderTypes: player.types,
+      defense: player.defense,
+      defenseBonus: globalBonus,
+    }),
+  }
+}
+
+/** Un adversaire d'une série de combats enchaînés. */
+export interface GauntletStage {
+  /** Dégâts moyens d'un coup du joueur sur cet adversaire. */
+  playerHit: number
+  /** Dégâts moyens d'un coup de cet adversaire sur le joueur. */
+  enemyHit: number
+  enemyHp: number
+}
+
+export interface GauntletInput {
+  stages: readonly GauntletStage[]
+  playerMaxHp: number
+  /** Part des PV manquants rendue après chaque victoire, en %. */
+  healPercent: number
+  tickMs?: number
+}
+
+export interface GauntletRun {
+  survived: boolean
+  /** Index de l'adversaire qui met le joueur K.O., `null` s'il survit. */
+  fallsAt: number | null
+  /** PV restants à la fin (0 en cas de défaite). */
+  hpLeft: number
+}
+
+/** Ratio de PV restants au-delà duquel une série gagnée sans cliquer est « facile ». */
+export const GAUNTLET_EASY_HP_RATIO = 1 / 3
+
+/**
+ * Enchaîne les combats avec un seul Shlagémon, comme face à un roi : les PV
+ * ne remontent que du soin de victoire. Même modèle que `estimateDifficulty`.
+ */
+export function runGauntlet(input: GauntletInput, clicksPerSecond: number): GauntletRun {
+  const second = (input.tickMs ?? 1000) / 1000
+  let hp = input.playerMaxHp
+  for (const [index, stage] of input.stages.entries()) {
+    const dps = stage.playerHit / second + clicksPerSecond * CLICK_DAMAGE
+    const tKill = dps > 0
+      ? stage.enemyHp / dps
+      : Infinity
+    hp -= tKill * stage.enemyHit / second
+    if (hp <= 0)
+      return { survived: false, fallsAt: index, hpLeft: 0 }
+    hp += (input.playerMaxHp - hp) * input.healPercent / 100
+  }
+  return { survived: true, fallsAt: null, hpLeft: hp }
+}
+
+/** Difficulté d'une série de combats et adversaire où tu tombes sans cliquer. */
+export interface GauntletEstimate {
+  level: DifficultyLevel
+  /** Index de l'adversaire qui te met K.O. si tu ne cliques pas, `null` sinon. */
+  fallsAt: number | null
+  /** PV restants en fin de série sans cliquer, rapportés aux PV max (0 à 1). */
+  hpLeftRatio: number
+}
+
+/** Palier de difficulté d'une série enchaînée, sur les mêmes seuils de clics. */
+export function estimateGauntlet(input: GauntletInput): GauntletEstimate {
+  const auto = runGauntlet(input, 0)
+  const hpLeftRatio = input.playerMaxHp > 0
+    ? auto.hpLeft / input.playerMaxHp
+    : 0
+  let level: DifficultyLevel
+  if (auto.survived) {
+    level = hpLeftRatio >= GAUNTLET_EASY_HP_RATIO
+      ? 'easy'
+      : 'medium'
+  }
+  else if (runGauntlet(input, CASUAL_CLICKS_PER_SECOND).survived) {
+    level = 'hard'
+  }
+  else if (runGauntlet(input, FRANTIC_CLICKS_PER_SECOND).survived) {
+    level = 'dangerous'
+  }
+  else {
+    level = 'deadly'
+  }
+  return { level, fallsAt: auto.fallsAt, hpLeftRatio }
+}

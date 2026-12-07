@@ -4,8 +4,18 @@ fr:
       text: Ouch… Ce roi t'a mis une sacrée raclée ! Ces monarques de zone sont bien plus coriaces que les dresseurs lambda.
       responses:
         next: Continuer
+    rarity:
+      text: "Et ne viens pas me dire que t'avais le niveau. Ces monarques alignent des Shlagémons bien plus rares que ce que tu croises dans les fourrés, et la rareté gonfle TOUTES les stats. À niveau égal, tu pars avec un boulet au pied."
+      responses:
+        back: Retour
+        next: Et je fais comment ?
+    scouting:
+      text: "Capture des doublons pour monter ta rareté : la rareté sauvage dépend de ta meilleure zone, alors une zone facile fait très bien l'affaire. Et avant chaque défi, lis le rapport d'espionnage : il te dit si tu vas te faire humilier."
+      responses:
+        back: Retour
+        next: Continuer
     step2:
-      text: Rappelle-toi que chaque Shlagémon possède un type. Clique dessus pour ouvrir la table des types.
+      text: Et rappelle-toi que chaque Shlagémon possède un type. Clique dessus pour ouvrir la table des types.
       responses:
         back: Retour
         next: Continuer
@@ -24,8 +34,18 @@ en:
       text: Ouch… That king gave you quite a beating! These rulers are tougher than regular trainers.
       responses:
         next: Continue
+    rarity:
+      text: "And don't tell me you had the level. These rulers field Shlagémons way rarer than what you meet in the bushes, and rarity pumps EVERY stat. At equal level, you start with a ball and chain."
+      responses:
+        back: Back
+        next: So what do I do?
+    scouting:
+      text: 'Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated.'
+      responses:
+        back: Back
+        next: Continue
     step2:
-      text: Remember every Shlagemon has a type. Click it to open the type chart.
+      text: And remember every Shlagemon has a type. Click it to open the type chart.
       responses:
         back: Back
         next: Continue

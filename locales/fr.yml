@@ -148,7 +148,7 @@ components:
       defeat: Défaite...
       queen: reine
       king: roi
-      zoneKingChallenge: Défi du {label} de la zone
+      zoneKingChallenge: 'Défi : {label} de la zone'
       reward: +{amount} Shlagédiamonds
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
@@ -185,6 +185,50 @@ components:
       clicksCannot: même à fond, ça ne suffit pas
       seconds: '{n} s'
       never: jamais
+    KingScouting:
+      title: Rapport d'espionnage
+      why: La rareté, ça sert à quoi ?
+      guideTitle: La rareté expliquée aux nuls
+      team: Équipe de {name}
+      you: Toi · ×{x}
+      average: rareté moy. {rarity} · ×{x}
+      boost: stats ×{x}
+      level: N.{lvl}
+      monLabel: '{name}, niveau {lvl}, rareté {rarity}'
+      candidate: '{name} (rareté {rarity}, N.{lvl}) ferait mieux : « {verdict} ».'
+      send: L'envoyer
+      verdict:
+        ahead:
+          title: Tu les domines
+          rarity: Tes stats écrasent les siennes. Va lui confisquer sa couronne, poliment ou pas.
+          level: Tes stats écrasent les siennes. Va lui confisquer sa couronne, poliment ou pas.
+        even:
+          title: Ça va se jouer serré
+          rarity: Sur le papier, c'est kif-kif. Les types, tes objets et tes clics feront la différence.
+          level: Sur le papier, c'est kif-kif. Les types, tes objets et tes clics feront la différence.
+        behind:
+          title: Ça va piquer
+          rarity: Sa rareté gonfle toutes ses stats plus que la tienne. À niveau égal, c'est de la triche légale.
+          level: Ses Shlagémons ont quelques niveaux d'avance. Un petit tour en zone difficile ne serait pas du luxe.
+        crushed:
+          title: Boucherie annoncée
+          rarity: 'Ta rareté fait pitié à côté de la sienne. Monter de niveau ne suffira pas : il te faut des Shlagémons plus rares.'
+          level: Tu as trop de niveaux de retard. Reviens quand ton Shlagémon aura de la barbe.
+        easy: Promenade de santé
+        medium: Ça passe, de justesse
+        hard: Il va falloir taper
+        dangerous: Ça va piquer
+        deadly: Boucherie annoncée
+      whyShort: Pourquoi ?
+      summary: rareté {king} vs {you}
+      fallsHere: sans taper, tu tombes ici
+      outlook:
+        easy: Ton champion devrait plier l'affaire tout seul. Va confisquer cette couronne.
+        medium: Tu gagnes sans taper, mais en finissant sur les rotules. Une potion dans la poche, c'est pas du luxe.
+      cause:
+        rarity: "Sa rareté gonfle toutes ses stats bien plus que la tienne. À niveau égal, c'est de la triche légale : il te faut des Shlagémons plus rares."
+        level: Tu as trop de niveaux de retard. Va t'entraîner un peu avant de jouer les héros.
+        type: Tes stats tiennent la route, mais les types sont contre toi. Un champion mieux assorti ferait des merveilles.
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -461,7 +505,7 @@ components:
           responses:
             next: Continuer
         step2:
-          text: Rappelle-toi que chaque Shlagémon possède un type. Clique dessus pour ouvrir la table des types.
+          text: Et rappelle-toi que chaque Shlagémon possède un type. Clique dessus pour ouvrir la table des types.
           responses:
             back: Retour
             next: Continuer
@@ -474,6 +518,16 @@ components:
           text: Utilise ce savoir pour humilier le roi la prochaine fois et faire honneur au Professeur Merdant !
           responses:
             valid: Merci Prof !
+        rarity:
+          text: Et ne viens pas me dire que t'avais le niveau. Ces monarques alignent des Shlagémons bien plus rares que ce que tu croises dans les fourrés, et la rareté gonfle TOUTES les stats. À niveau égal, tu pars avec un boulet au pied.
+          responses:
+            back: Retour
+            next: Et je fais comment ?
+        scouting:
+          text: "Capture des doublons pour monter ta rareté : la rareté sauvage dépend de ta meilleure zone, alors une zone facile fait très bien l'affaire. Et avant chaque défi, lis le rapport d'espionnage : il te dit si tu vas te faire humilier."
+          responses:
+            back: Retour
+            next: Continuer
     KingUnlockDialog:
       steps:
         step1:
@@ -1398,6 +1452,22 @@ components:
       strongAgainst: Efficace contre
       none: aucun
       hint: Type {name}
+    RarityGuide:
+      boost: stats ×{x}
+      what:
+        title: La rareté, le vrai niveau
+        text: "La rareté (de 1 à 100) multiplie toutes les stats de base : PV, attaque, défense, odeur. Le niveau, lui, n'ajoute que 4 % par niveau."
+        scale: Multiplicateur de stats selon la rareté
+        example: 'Exemple : un Shlagémon de rareté 60 niveau 30 met une raclée à un rareté 10 niveau 35. La rareté, ça ne se rattrape pas en grindant bêtement.'
+      kings:
+        title: Les rois ne viennent pas avec des déchets
+        text: Avec ta progression actuelle, les Shlagémons des rois ont une rareté entre {min} et {max}. Dans la nature, la rareté tombe au hasard jusqu'à {max}… et le plus souvent bien en dessous. Le plancher des rois, c'est le plafond de ta chance.
+      farm:
+        title: Comment gonfler la tienne
+        duplicates: Capture des doublons. Si le nouveau est plus rare, ton Shlagémon hérite de sa rareté (et perd autant de niveaux). Sinon il gagne quand même +1 de rareté, contre 1 niveau.
+        lowZones: "La rareté sauvage dépend de ta meilleure zone débloquée (jusqu'à {max}), pas de celle où tu traînes. Retourne dans une zone facile où ton costaud tue tout en un coup : même rareté possible, captures à la chaîne."
+        multiExp: Mets tes Shlagémons fraîchement raréfiés dans le Multi-EXP, ils récupèrent leurs niveaux pendant qu'un autre fait le sale boulot.
+        multiExpLocked: Les niveaux perdus se rattrapent vite. Et plus tard, le Multi-EXP les fera remonter sans même qu'ils combattent.
     TypeInfoModal:
       close: Fermer
       done: Terminé

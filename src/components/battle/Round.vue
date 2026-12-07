@@ -2,7 +2,7 @@
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { averageHit, estimateDifficulty } from '~/utils/battleDifficulty'
+import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { xpForLevel } from '~/utils/dexFactory'
 
@@ -170,25 +170,25 @@ const playerBar = computed<{ kind: InfoCardBarKind, value: number, label: string
 const difficulty = computed(() => {
   const player = displayedPlayer.value
   const enemy = displayedEnemy.value
-  const playerAttackTypes = player.base.types.map(type => type.id)
-  const enemyAttackTypes = enemy.base.types.map(type => type.id)
-  const globalBonus = 1 + dex.bonusPercent / 100
-  const playerHit = averageHit({
-    attack: dex.effectiveAttack(player) * globalBonus * (audio.isMusicEnabled ? 1.1 : 1) * (player.isShiny ? 1.15 : 1),
-    attackerTypes: playerAttackTypes,
-    defenderTypes: enemyAttackTypes,
-    defense: enemy.defense,
-  }) * props.damageMultiplier
-  const enemyHit = averageHit({
-    attack: enemy.attack * (enemy.isShiny ? 1.15 : 1) * (audio.isMusicEnabled ? 1.1 : 1),
-    attackerTypes: enemyAttackTypes,
-    defenderTypes: playerAttackTypes,
-    defense: dex.effectiveDefense(player),
-    defenseBonus: globalBonus,
-  }) * props.damageMultiplier
+  const { playerHit, enemyHit } = duelHits({
+    player: {
+      attack: dex.effectiveAttack(player),
+      defense: dex.effectiveDefense(player),
+      types: player.base.types.map(type => type.id),
+      shiny: player.isShiny,
+    },
+    enemy: {
+      attack: enemy.attack,
+      defense: enemy.defense,
+      types: enemy.base.types.map(type => type.id),
+      shiny: enemy.isShiny,
+    },
+    globalBonus: 1 + dex.bonusPercent / 100,
+    musicBonus: audio.isMusicEnabled ? 1.1 : 1,
+  })
   return estimateDifficulty({
-    playerHit,
-    enemyHit,
+    playerHit: playerHit * props.damageMultiplier,
+    enemyHit: enemyHit * props.damageMultiplier,
     playerHp: playerHp.value,
     playerMaxHp: playerMaxHp.value,
     enemyHp: enemyHp.value > 0 || enemyFainted.value

@@ -148,7 +148,7 @@ components:
       defeat: Defeat...
       queen: queen
       king: king
-      zoneKingChallenge: '{label} zone challenge'
+      zoneKingChallenge: 'Challenge: zone {label}'
       reward: +{amount} Shlagidiamonds
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
@@ -185,6 +185,50 @@ components:
       clicksCannot: not even full speed is enough
       seconds: '{n} s'
       never: never
+    KingScouting:
+      title: Scouting report
+      why: What's rarity for?
+      guideTitle: Rarity for dummies
+      team: "{name}'s team"
+      you: You · ×{x}
+      average: avg. rarity {rarity} · ×{x}
+      boost: stats ×{x}
+      level: Lv{lvl}
+      monLabel: '{name}, level {lvl}, rarity {rarity}'
+      candidate: '{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”.'
+      send: Send it
+      verdict:
+        ahead:
+          title: You outclass them
+          rarity: Your stats crush theirs. Go confiscate that crown, politely or not.
+          level: Your stats crush theirs. Go confiscate that crown, politely or not.
+        even:
+          title: It'll be a close one
+          rarity: On paper it's a tie. Types, items and your clicks will make the difference.
+          level: On paper it's a tie. Types, items and your clicks will make the difference.
+        behind:
+          title: This is gonna sting
+          rarity: Their rarity pumps every stat more than yours. At equal level, they cheat legally.
+          level: Their Shlagémons are a few levels ahead. A quick trip to a harder zone wouldn't hurt.
+        crushed:
+          title: Scheduled massacre
+          rarity: "Your rarity is pathetic next to theirs. Leveling up won't cut it: you need rarer Shlagémons."
+          level: You're way too many levels behind. Come back when your Shlagémon grows a beard.
+        easy: A walk in the park
+        medium: Should pass, barely
+        hard: Time to tap
+        dangerous: This is gonna sting
+        deadly: Scheduled massacre
+      whyShort: Why?
+      summary: rarity {king} vs {you}
+      fallsHere: without tapping, you fall here
+      outlook:
+        easy: Your champion should wrap this up alone. Go confiscate that crown.
+        medium: You win without tapping, but crawling to the finish. A potion in your pocket wouldn't hurt.
+      cause:
+        rarity: "Their rarity pumps every stat way more than yours. At equal level it's legal cheating: you need rarer Shlagémons."
+        level: You're too many levels behind. Go train a bit before playing the hero.
+        type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -461,7 +505,7 @@ components:
           responses:
             next: Continue
         step2:
-          text: Remember every Shlagemon has a type. Click it to open the type chart.
+          text: And remember every Shlagemon has a type. Click it to open the type chart.
           responses:
             back: Back
             next: Continue
@@ -474,6 +518,16 @@ components:
           text: Use this knowledge to humiliate the king next time and make Professor Merdant proud!
           responses:
             valid: Thanks Prof!
+        rarity:
+          text: And don't tell me you had the level. These rulers field Shlagémons way rarer than what you meet in the bushes, and rarity pumps EVERY stat. At equal level, you start with a ball and chain.
+          responses:
+            back: Back
+            next: So what do I do?
+        scouting:
+          text: 'Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated.'
+          responses:
+            back: Back
+            next: Continue
     KingUnlockDialog:
       steps:
         step1:
@@ -1395,6 +1449,22 @@ components:
       strongAgainst: Strong against
       none: none
       hint: '{name} type'
+    RarityGuide:
+      boost: stats ×{x}
+      what:
+        title: Rarity is the real level
+        text: 'Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each.'
+        scale: Stat multiplier by rarity
+        example: "Example: a rarity 60 level 30 Shlagémon beats up a rarity 10 level 35 one. You can't grind your way out of low rarity."
+      kings:
+        title: Kings don't bring trash
+        text: At your current progress, kings field Shlagémons with rarity between {min} and {max}. In the wild, rarity rolls randomly up to {max}… and usually lands far below. The kings' floor is the ceiling of your luck.
+      farm:
+        title: How to pump yours up
+        duplicates: Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.
+        lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
+        multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
+        multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.
     TypeInfoModal:
       close: Close
       done: Done

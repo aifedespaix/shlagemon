@@ -12,6 +12,38 @@ const dialogTree = computed<DialogNode[]>(() => [
     responses: [
       {
         label: t('components.dialog.KingLossDialog.steps.step1.responses.next'),
+        nextId: 'rarity',
+        type: 'primary',
+      },
+    ],
+  },
+  {
+    id: 'rarity',
+    text: t('components.dialog.KingLossDialog.steps.rarity.text'),
+    responses: [
+      {
+        label: t('components.dialog.KingLossDialog.steps.rarity.responses.back'),
+        nextId: 'step1',
+        type: 'danger',
+      },
+      {
+        label: t('components.dialog.KingLossDialog.steps.rarity.responses.next'),
+        nextId: 'scouting',
+        type: 'primary',
+      },
+    ],
+  },
+  {
+    id: 'scouting',
+    text: t('components.dialog.KingLossDialog.steps.scouting.text'),
+    responses: [
+      {
+        label: t('components.dialog.KingLossDialog.steps.scouting.responses.back'),
+        nextId: 'rarity',
+        type: 'danger',
+      },
+      {
+        label: t('components.dialog.KingLossDialog.steps.scouting.responses.next'),
         nextId: 'step2',
         type: 'primary',
       },
@@ -23,7 +55,7 @@ const dialogTree = computed<DialogNode[]>(() => [
     responses: [
       {
         label: t('components.dialog.KingLossDialog.steps.step2.responses.back'),
-        nextId: 'step1',
+        nextId: 'scouting',
         type: 'danger',
       },
       {

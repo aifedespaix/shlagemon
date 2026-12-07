@@ -295,6 +295,7 @@ declare global {
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
   const useKeyboardCaptureStore: typeof import('./stores/keyboardCapture').useKeyboardCaptureStore
   const useKingPotionStore: typeof import('./stores/kingPotion').useKingPotionStore
+  const useKingScouting: typeof import('./composables/useKingScouting').useKingScouting
   const useLaboratoryStore: typeof import('./stores/laboratory').useLaboratoryStore
   const useLangSwitch: typeof import('./composables/useLangSwitch').useLangSwitch
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
@@ -488,6 +489,9 @@ declare global {
   // @ts-ignore
   export type { DurationUnit, DurationPart } from './composables/useFormatDuration'
   import('./composables/useFormatDuration')
+  // @ts-ignore
+  export type { KingScoutReport } from './composables/useKingScouting'
+  import('./composables/useKingScouting')
   // @ts-ignore
   export type { PageHeadOptions } from './composables/usePageHead'
   import('./composables/usePageHead')
@@ -861,6 +865,7 @@ declare module 'vue' {
     readonly useKeyModifier: UnwrapRef<typeof import('@vueuse/core')['useKeyModifier']>
     readonly useKeyboardCaptureStore: UnwrapRef<typeof import('./stores/keyboardCapture')['useKeyboardCaptureStore']>
     readonly useKingPotionStore: UnwrapRef<typeof import('./stores/kingPotion')['useKingPotionStore']>
+    readonly useKingScouting: UnwrapRef<typeof import('./composables/useKingScouting')['useKingScouting']>
     readonly useLaboratoryStore: UnwrapRef<typeof import('./stores/laboratory')['useLaboratoryStore']>
     readonly useLangSwitch: UnwrapRef<typeof import('./composables/useLangSwitch')['useLangSwitch']>
     readonly useLastChanged: UnwrapRef<typeof import('@vueuse/core')['useLastChanged']>

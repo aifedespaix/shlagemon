@@ -1,0 +1,32 @@
+fr:
+  boost: 'stats ×{x}'
+  what:
+    title: La rareté, le vrai niveau
+    text: "La rareté (de 1 à 100) multiplie toutes les stats de base : PV, attaque, défense, odeur. Le niveau, lui, n'ajoute que 4 % par niveau."
+    scale: Multiplicateur de stats selon la rareté
+    example: 'Exemple : un Shlagémon de rareté 60 niveau 30 met une raclée à un rareté 10 niveau 35. La rareté, ça ne se rattrape pas en grindant bêtement.'
+  kings:
+    title: Les rois ne viennent pas avec des déchets
+    text: "Avec ta progression actuelle, les Shlagémons des rois ont une rareté entre {min} et {max}. Dans la nature, la rareté tombe au hasard jusqu'à {max}… et le plus souvent bien en dessous. Le plancher des rois, c'est le plafond de ta chance."
+  farm:
+    title: Comment gonfler la tienne
+    duplicates: 'Capture des doublons. Si le nouveau est plus rare, ton Shlagémon hérite de sa rareté (et perd autant de niveaux). Sinon il gagne quand même +1 de rareté, contre 1 niveau.'
+    lowZones: "La rareté sauvage dépend de ta meilleure zone débloquée (jusqu'à {max}), pas de celle où tu traînes. Retourne dans une zone facile où ton costaud tue tout en un coup : même rareté possible, captures à la chaîne."
+    multiExp: Mets tes Shlagémons fraîchement raréfiés dans le Multi-EXP, ils récupèrent leurs niveaux pendant qu'un autre fait le sale boulot.
+    multiExpLocked: Les niveaux perdus se rattrapent vite. Et plus tard, le Multi-EXP les fera remonter sans même qu'ils combattent.
+en:
+  boost: 'stats ×{x}'
+  what:
+    title: Rarity is the real level
+    text: 'Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each.'
+    scale: Stat multiplier by rarity
+    example: "Example: a rarity 60 level 30 Shlagémon beats up a rarity 10 level 35 one. You can't grind your way out of low rarity."
+  kings:
+    title: Kings don't bring trash
+    text: 'At your current progress, kings field Shlagémons with rarity between {min} and {max}. In the wild, rarity rolls randomly up to {max}… and usually lands far below. The kings'' floor is the ceiling of your luck.'
+  farm:
+    title: How to pump yours up
+    duplicates: 'Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.'
+    lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
+    multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
+    multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.

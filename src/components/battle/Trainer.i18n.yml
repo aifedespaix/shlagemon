@@ -6,7 +6,7 @@ fr:
   defeat: Défaite...
   queen: reine
   king: roi
-  zoneKingChallenge: 'Défi du {label} de la zone'
+  zoneKingChallenge: 'Défi : {label} de la zone'
   reward: '+{amount} Shlagédiamonds'
 en:
   startBattle: Start battle
@@ -16,5 +16,5 @@ en:
   defeat: Defeat...
   queen: queen
   king: king
-  zoneKingChallenge: '{label} zone challenge'
+  zoneKingChallenge: 'Challenge: zone {label}'
   reward: '+{amount} Shlagidiamonds'

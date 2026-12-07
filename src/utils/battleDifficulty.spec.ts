@@ -1,5 +1,6 @@
+import type { TypeName } from '~/type'
 import { describe, expect, it } from 'vitest'
-import { averageHit, estimateDifficulty } from './battleDifficulty'
+import { averageHit, duelHits, estimateDifficulty, estimateGauntlet, runGauntlet } from './battleDifficulty'
 
 const base = { playerMaxHp: 100, tickMs: 1000 }
 
@@ -163,5 +164,102 @@ describe('averageHit', () => {
       defenderTypes: ['normal'],
       defense: 999,
     })).toBe(1)
+  })
+})
+
+describe('duelHits', () => {
+  const side = {
+    attack: 100,
+    defense: 0,
+    types: ['normal'] as TypeName[],
+    shiny: false,
+  }
+
+  it('applies the global bonus to the player only, the music to both', () => {
+    const hits = duelHits({
+      player: side,
+      enemy: side,
+      globalBonus: 1.5,
+      musicBonus: 1.1,
+    })
+    expect(hits.playerHit).toBeCloseTo(averageHit({
+      attack: 100 * 1.5 * 1.1,
+      attackerTypes: ['normal'],
+      defenderTypes: ['normal'],
+      defense: 0,
+    }))
+    expect(hits.enemyHit).toBeCloseTo(averageHit({
+      attack: 100 * 1.1,
+      attackerTypes: ['normal'],
+      defenderTypes: ['normal'],
+      defense: 0,
+      defenseBonus: 1.5,
+    }))
+  })
+
+  it('boosts shiny attackers', () => {
+    const plain = duelHits({
+      player: side,
+      enemy: side,
+      globalBonus: 1,
+      musicBonus: 1,
+    })
+    const shiny = duelHits({
+      player: { ...side, shiny: true },
+      enemy: side,
+      globalBonus: 1,
+      musicBonus: 1,
+    })
+    expect(shiny.playerHit).toBeCloseTo(plain.playerHit * 1.15)
+  })
+})
+
+describe('gauntlet', () => {
+  const stage = { playerHit: 10, enemyHit: 10, enemyHp: 50 }
+
+  it('carries the damage over and heals part of it after each win', () => {
+    // 5 s pour tuer, 50 PV perdus, puis 15 % des 50 manquants rendus.
+    const run = runGauntlet({
+      stages: [stage, stage],
+      playerMaxHp: 100,
+      healPercent: 15,
+    }, 0)
+    expect(run.survived).toBe(true)
+    expect(run.hpLeft).toBeCloseTo((57.5 - 50) + (100 - 7.5) * 0.15)
+  })
+
+  it('reports the opponent you fall against', () => {
+    const run = runGauntlet({
+      stages: [stage, stage, stage],
+      playerMaxHp: 100,
+      healPercent: 15,
+    }, 0)
+    expect(run).toEqual({ survived: false, fallsAt: 2, hpLeft: 0 })
+  })
+
+  it('grades the whole run on the same click thresholds', () => {
+    expect(estimateGauntlet({
+      stages: [stage],
+      playerMaxHp: 100,
+      healPercent: 15,
+    }).level).toBe('easy')
+    expect(estimateGauntlet({
+      stages: [stage],
+      playerMaxHp: 60,
+      healPercent: 15,
+    }).level).toBe('medium')
+    expect(estimateGauntlet({
+      stages: [stage, stage, stage],
+      playerMaxHp: 100,
+      healPercent: 15,
+    }).level).toBe('hard')
+    const hopeless = estimateGauntlet({
+      stages: [
+        { playerHit: 1, enemyHit: 50, enemyHp: 5000 },
+      ],
+      playerMaxHp: 100,
+      healPercent: 15,
+    })
+    expect(hopeless).toMatchObject({ level: 'deadly', fallsAt: 0 })
   })
 })

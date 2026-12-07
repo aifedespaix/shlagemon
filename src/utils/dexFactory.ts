@@ -35,15 +35,15 @@ export function applyStats(mon: DexShlagemon) {
 }
 
 export function applyCurrentStats(mon: DexShlagemon) {
-  const levelBoost = 1.04 ** (mon.lvl - 1)
+  const lvlBoost = levelBoost(mon.lvl)
   const specialityBoost = 1
     + (specialityBonus[mon.base.speciality ?? 'evolution0'] || 0) / 100
 
   const hpBase = Math.floor(mon.baseStats.hp / 5) * 5
-  mon.hp = Math.floor(hpBase * levelBoost)
-  mon.attack = Math.floor(mon.baseStats.attack * levelBoost * specialityBoost)
-  mon.defense = Math.floor(mon.baseStats.defense * levelBoost * specialityBoost)
-  mon.smelling = Math.floor(mon.baseStats.smelling * levelBoost)
+  mon.hp = Math.floor(hpBase * lvlBoost)
+  mon.attack = Math.floor(mon.baseStats.attack * lvlBoost * specialityBoost)
+  mon.defense = Math.floor(mon.baseStats.defense * lvlBoost * specialityBoost)
+  mon.smelling = Math.floor(mon.baseStats.smelling * lvlBoost)
   mon.hpCurrent = mon.hp
 
   if (mon.base.id === marginal.id)
@@ -110,8 +110,25 @@ export function generateRarity(max = 99, min = 1): number {
   return Math.min(max, Math.max(min, value))
 }
 
+/**
+ * Multiplier applied by rarity to every base stat: ×1 at rarity 1, ×2 at 100.
+ *
+ * @param rarity - Rarity of the Shlagémon.
+ */
+export function rarityBoost(rarity: number): number {
+  return 1 + (rarity - 1) / 99
+}
+
+/**
+ * Multiplier applied by the level to every current stat (+4 % per level).
+ *
+ * @param level - Level of the Shlagémon.
+ */
+export function levelBoost(level: number): number {
+  return 1.04 ** (level - 1)
+}
+
 export function statWithRarity(base: number, rarity: number): number {
-  const rarityBoost = 1 + (rarity - 1) / 99 // 1.0 → 2.0
-  const finalValue = base * rarityBoost
+  const finalValue = base * rarityBoost(rarity)
   return Math.floor(finalValue / 5) * 5 // arrondi au multiple de 5 inférieur
 }
