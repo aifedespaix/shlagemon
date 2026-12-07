@@ -144,6 +144,31 @@ components:
     InfoCard:
       hp: PV
       levelShort: NV
+    LevelSeal:
+      level: Niveau {n}
+      hint: 'Niveau {n}, difficulté : {label}. Détails au survol ou au toucher.'
+      hintPlain: Niveau {n}. Détails au survol ou au toucher.
+      difficulty:
+        title: Difficulté
+        easy: Facile
+        medium: Moyen
+        hard: Difficile
+        dangerous: Dangereux
+        deadly: Mortel
+      summary:
+        easy: ton Shlagémon l'emporte seul
+        medium: ton Shlagémon l'emporte seul, de justesse
+        hard: il faudra taper un peu
+        dangerous: il faudra taper à fond
+        deadly: potions et tapotage ne suffiront peut-être pas
+      win: Victoire estimée
+      lose: Tu tiens
+      clicks: Clics nécessaires
+      clicksValue: ≈ {n} par seconde
+      clicksNone: aucun
+      clicksCannot: même à fond, ça ne suffit pas
+      seconds: '{n} s'
+      never: jamais
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -799,6 +824,8 @@ components:
         split: Partagé
         game: Jeu
         hidden: Masqué
+    TitledPanel:
+      exit: Quitter
   map:
     ArrowButton:
       prev: Précédent

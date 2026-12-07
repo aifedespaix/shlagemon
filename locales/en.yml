@@ -144,6 +144,31 @@ components:
     InfoCard:
       hp: HP
       levelShort: LV
+    LevelSeal:
+      level: Level {n}
+      hint: 'Level {n}, difficulty: {label}. Details on hover or tap.'
+      hintPlain: Level {n}. Details on hover or tap.
+      difficulty:
+        title: Difficulty
+        easy: Easy
+        medium: Medium
+        hard: Hard
+        dangerous: Dangerous
+        deadly: Deadly
+      summary:
+        easy: your Shlagémon wins alone
+        medium: your Shlagémon wins alone, barely
+        hard: you will need to tap a bit
+        dangerous: you will need to tap hard
+        deadly: potions and tapping may not be enough
+      win: Estimated win
+      lose: You hold for
+      clicks: Taps needed
+      clicksValue: ≈ {n} per second
+      clicksNone: none
+      clicksCannot: not even full speed is enough
+      seconds: '{n} s'
+      never: never
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -796,6 +821,8 @@ components:
         split: Split
         game: Game
         hidden: Hidden
+    TitledPanel:
+      exit: Leave
   map:
     ArrowButton:
       prev: Previous

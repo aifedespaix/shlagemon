@@ -3,6 +3,7 @@ import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp } from '~/data/items'
+import { averageHit, estimateDifficulty } from '~/utils/battleDifficulty'
 import { xpForLevel } from '~/utils/dexFactory'
 
 const props = withDefaults(defineProps<{
@@ -182,6 +183,41 @@ const enemyBar = computed<{ kind: InfoCardBarKind, value: number, label: string 
       n: Math.round(captureChance.value),
     }),
   }
+})
+
+/**
+ * Difficulté du combat pour ton Shlagémon actif contre l'ennemi affiché.
+ * Se recalcule quand les PV, les stats, les bonus ou le duo changent.
+ */
+const difficulty = computed(() => {
+  const player = displayedPlayer.value
+  const enemy = displayedEnemy.value
+  const playerAttackTypes = player.base.types.map(type => type.id)
+  const enemyAttackTypes = enemy.base.types.map(type => type.id)
+  const globalBonus = 1 + dex.bonusPercent / 100
+  const playerHit = averageHit({
+    attack: dex.effectiveAttack(player) * globalBonus * (audio.isMusicEnabled ? 1.1 : 1) * (player.isShiny ? 1.15 : 1),
+    attackerTypes: playerAttackTypes,
+    defenderTypes: enemyAttackTypes,
+    defense: enemy.defense,
+  }) * props.damageMultiplier
+  const enemyHit = averageHit({
+    attack: enemy.attack * (enemy.isShiny ? 1.15 : 1) * (audio.isMusicEnabled ? 1.1 : 1),
+    attackerTypes: enemyAttackTypes,
+    defenderTypes: playerAttackTypes,
+    defense: dex.effectiveDefense(player),
+    defenseBonus: globalBonus,
+  }) * props.damageMultiplier
+  return estimateDifficulty({
+    playerHit,
+    enemyHit,
+    playerHp: playerHp.value,
+    playerMaxHp: playerMaxHp.value,
+    enemyHp: enemyHp.value > 0 || enemyFainted.value
+      ? enemyHp.value
+      : enemy.hpCurrent,
+    tickMs: props.tickDelay,
+  })
 })
 
 /** Réactions des cartes : une clé qui change relance l'animation de contour. */
@@ -520,6 +556,7 @@ function onClick(e: MouseEvent) {
       :status-label="enemyStatus?.label"
       :status-kind="enemyStatus?.kind"
       :owned="enemyOwned"
+      :difficulty="difficulty"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"
     />

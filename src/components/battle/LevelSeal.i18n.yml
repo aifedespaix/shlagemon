@@ -1,0 +1,50 @@
+fr:
+  level: 'Niveau {n}'
+  hint: 'Niveau {n}, difficulté : {label}. Détails au survol ou au toucher.'
+  hintPlain: 'Niveau {n}. Détails au survol ou au toucher.'
+  difficulty:
+    title: Difficulté
+    easy: Facile
+    medium: Moyen
+    hard: Difficile
+    dangerous: Dangereux
+    deadly: Mortel
+  summary:
+    easy: ton Shlagémon l'emporte seul
+    medium: ton Shlagémon l'emporte seul, de justesse
+    hard: il faudra taper un peu
+    dangerous: il faudra taper à fond
+    deadly: potions et tapotage ne suffiront peut-être pas
+  win: Victoire estimée
+  lose: Tu tiens
+  clicks: Clics nécessaires
+  clicksValue: '≈ {n} par seconde'
+  clicksNone: aucun
+  clicksCannot: même à fond, ça ne suffit pas
+  seconds: '{n} s'
+  never: jamais
+en:
+  level: 'Level {n}'
+  hint: 'Level {n}, difficulty: {label}. Details on hover or tap.'
+  hintPlain: 'Level {n}. Details on hover or tap.'
+  difficulty:
+    title: Difficulty
+    easy: Easy
+    medium: Medium
+    hard: Hard
+    dangerous: Dangerous
+    deadly: Deadly
+  summary:
+    easy: your Shlagémon wins alone
+    medium: your Shlagémon wins alone, barely
+    hard: you will need to tap a bit
+    dangerous: you will need to tap hard
+    deadly: potions and tapping may not be enough
+  win: Estimated win
+  lose: You hold for
+  clicks: Taps needed
+  clicksValue: '≈ {n} per second'
+  clicksNone: none
+  clicksCannot: not even full speed is enough
+  seconds: '{n} s'
+  never: never

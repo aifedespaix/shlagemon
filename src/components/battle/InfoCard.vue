@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 
 /** Réaction visuelle de la carte à un évènement de combat. */
 export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture'
@@ -29,6 +30,8 @@ const props = withDefaults(defineProps<{
   /** Dernier évènement : relancé à chaque changement de `reactionKey`. */
   reaction?: InfoCardReaction
   reactionKey?: number
+  /** Difficulté du combat (carte ennemie) : colore le sceau de niveau. */
+  difficulty?: DifficultyEstimate | null
 }>(), {
   barKind: 'none',
   barValue: 0,
@@ -38,6 +41,7 @@ const props = withDefaults(defineProps<{
   owned: null,
   reaction: 'damage',
   reactionKey: 0,
+  difficulty: null,
 })
 
 const { t } = useI18n()
@@ -103,10 +107,12 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 
       <div class="body">
         <div class="row">
-          <span class="seal" :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }">
-            <small>{{ t('components.battle.InfoCard.levelShort') }}</small>
-            <b>{{ mon.lvl }}</b>
-          </span>
+          <BattleLevelSeal
+            :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
+            :level="mon.lvl"
+            :color="typeColor"
+            :difficulty="difficulty"
+          />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
           <span v-if="barKind === 'capture'" class="aside" :style="{ color: barColor }" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
         </div>
@@ -239,27 +245,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .chips {
   gap: 4px;
-}
-.seal {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--type);
-  color: #fff;
-  line-height: 1;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
-}
-.seal small {
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-.seal b {
-  font-size: 12px;
-  margin-top: -2px;
 }
 .seal.pop {
   animation: seal-pop 0.5s ease;
