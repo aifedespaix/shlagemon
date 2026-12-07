@@ -59,6 +59,7 @@
   /* Barre du haut et pastilles */
   --sc-top-fade: rgba(255, 255, 255, 0.6);
   --sc-crown: #b45309;
+  --sc-boss: #d97706;
   --sc-type-edge: rgba(15, 23, 42, 0.18);
 
   /* Nombres flottants (dégâts / soins) : texte + liseré */
@@ -100,6 +101,7 @@ html.dark .scene {
 
   --sc-top-fade: rgba(15, 23, 42, 0.75);
   --sc-crown: #fbbf24;
+  --sc-boss: #fbbf24;
   --sc-type-edge: rgba(255, 255, 255, 0.35);
 
   --sc-float-damage: #fca5a5;

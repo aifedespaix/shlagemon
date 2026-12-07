@@ -572,7 +572,7 @@ function onClick(e: MouseEvent) {
       :reaction-key="playerReactionKey"
     />
 
-    <div class="absolute bottom-2 left-2 z-20 flex flex-col items-start gap-1" md="bottom-3 left-3">
+    <div class="absolute bottom-0 left-0 z-20 flex flex-col items-start gap-1">
       <slot />
     </div>
   </div>

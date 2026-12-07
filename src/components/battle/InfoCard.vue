@@ -99,6 +99,8 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <!-- Mobile : les PV remontent sur la ligne du nom, la ligne des pastilles disparaît. -->
+          <span class="hp hp-inline"><b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b></span>
           <button
             v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
             type="button"
@@ -370,9 +372,25 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   }
 }
 
+.hp-inline {
+  display: none;
+}
+@container scene (max-width: 699px) {
+  /* Densité « réduite » : nom, niveau, PV sur une seule ligne. */
+  .chips {
+    display: none;
+  }
+  .hp-inline {
+    display: flex;
+    margin-left: auto;
+  }
+  .hp-inline + .info-dot {
+    margin-left: 0;
+  }
+}
 @container scene (max-width: 380px) {
   .info-card {
-    --card-w: 180px;
+    --card-w: 200px;
   }
   /* Petite carte : le « PV » disparaît pour que le chiffre ne soit jamais tronqué. */
   .hp small {

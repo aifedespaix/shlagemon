@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
-import type { SavageZoneId } from '~/type/zone'
 import { storeToRefs } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
@@ -99,24 +98,6 @@ const captureTooltip = computed(() =>
     : t('components.battle.Main.captureTooltip.missing'),
 )
 
-const hasKing = computed(() => zone.current.type === 'sauvage' && !!zone.getKing(zone.current.id as SavageZoneId))
-
-/** Progress toward the king fight while it is still locked, else null. */
-const kingProgress = computed(() => {
-  if (!hasKing.value || progress.canFightKing(zone.current.id))
-    return null
-  return {
-    value: Math.min(wins.value, progress.fightsBeforeKing),
-  }
-})
-
-const kingProgressLabel = computed(() =>
-  t('components.battle.Main.kingProgress', {
-    n: kingProgress.value?.value ?? 0,
-    max: progress.fightsBeforeKing,
-  }),
-)
-
 const winTooltip = computed(() =>
   t('components.battle.Main.winTooltip', {
     n: wins.value.toLocaleString(),
@@ -175,40 +156,25 @@ function onCapture() {
       @capture="onCapture"
     >
       <template #header>
-        <div class="top-bar">
-          <UiButton
+        <div class="rail">
+          <button
             v-tooltip="captureTooltip"
-            type="icon"
-            size="xs"
-            class="dex-btn"
+            type="button"
+            class="rail-dex"
             :aria-label="t('components.battle.Main.zoneMons')"
             @click="zoneMonsModal.open()"
           >
             <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
-          </UiButton>
-          <div class="top-title">
-            <BattleHeader class="title-text" :zone-name="zoneName" />
-            <BattleFightKingButton />
-          </div>
-          <div
-            v-if="kingProgress"
-            v-tooltip="kingProgressLabel"
-            class="pill"
-            role="progressbar"
-            :aria-label="kingProgressLabel"
-            :aria-valuemin="0"
-            :aria-valuemax="progress.fightsBeforeKing"
-            :aria-valuenow="kingProgress.value"
-          >
-            <span class="i-mdi:crown sc-crown" aria-hidden="true" />
-            {{ kingProgress.value }}/{{ progress.fightsBeforeKing }}
-          </div>
-          <div v-else v-tooltip="winTooltip" class="pill">
+            <span v-if="hasAllZoneMons" class="rail-ok i-carbon-checkmark-filled" aria-hidden="true" />
+          </button>
+          <BattleHeader class="title-text" :zone-name="zoneName" />
+          <div v-tooltip="winTooltip" class="rail-wins">
             <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
             {{ wins.toLocaleString() }}
           </div>
         </div>
       </template>
+      <BattleFightKingButton />
     </BattleRound>
     <ZoneMonsModal />
     <BattleCaptureLimitModal />
@@ -216,38 +182,62 @@ function onCapture() {
 </template>
 
 <style scoped>
-.top-bar {
+/* Rail unique : une seule surface de verre pour dex, titre et victoires. */
+.rail {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  background: linear-gradient(180deg, var(--sc-top-fade), transparent);
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 0 0 14px 14px;
+  background: var(--sc-glass);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sc-shadow);
   color: var(--sc-fg);
 }
-.top-title {
-  display: flex;
+.rail .title-text {
   flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-}
-.top-title .title-text {
   width: auto;
   min-width: 0;
+  font-size: 12px;
+  line-height: 1.15;
 }
-.top-title :deep(.p-x-20) {
+.rail :deep(.p-x-20) {
   padding-inline: 0;
 }
-.pill {
+.rail-dex {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+.rail-dex::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.rail-dex:focus-visible {
+  outline: 3px solid var(--sc-focus);
+  border-radius: 8px;
+}
+.rail-ok {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  font-size: 11px;
+  color: #16a34a;
+  background: #fff;
+  border-radius: 50%;
+}
+.rail-wins {
   display: flex;
   flex: none;
   align-items: center;
   gap: 4px;
-  border-radius: 999px;
-  background: var(--sc-glass-strong);
-  color: var(--sc-fg);
-  padding: 2px 8px;
   font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;

@@ -24,6 +24,11 @@ const hasKing = computed(() => !!currentKing.value)
 const defeated = computed(() => progress.isKingDefeated(zoneId.value))
 const ready = computed(() => progress.canFightKing(zoneId.value))
 const remaining = computed(() => Math.max(0, progress.fightsBeforeKing - progress.getWins(zoneId.value)))
+const done = computed(() => Math.min(progress.getWins(zoneId.value), progress.fightsBeforeKing))
+const total = computed(() => progress.fightsBeforeKing)
+const percent = computed(() => total.value > 0
+  ? done.value / total.value * 100
+  : 0)
 const state = computed<'locked' | 'ready' | 'defeated'>(() => defeated.value
   ? 'defeated'
   : ready.value ? 'ready' : 'locked')
@@ -84,91 +89,155 @@ function instantDefeatKing() {
 </script>
 
 <template>
-  <!-- Emplacement réservé : rien ne bouge quand l'état change. -->
-  <div v-if="hasKing" class="king-slot flex shrink-0 items-center gap-1">
-    <span
-      v-if="state === 'defeated'"
-      v-tooltip="tooltip"
-      role="img"
-      tabindex="0"
-      class="king-done"
-      :aria-label="label"
-    >
-      <span class="i-mdi:crown" aria-hidden="true" />
-    </span>
-    <UiButton
-      v-else
-      :key="state"
-      v-tooltip="tooltip"
-      :variant="state === 'ready' ? 'plain' : 'tonal'"
-      :tone="state === 'ready' ? 'boss' : 'neutral'"
-      size="sm"
-      circle
-      class="king-btn"
-      :class="state === 'ready' ? 'king-ready' : 'king-locked'"
-      :aria-label="label"
-      :aria-disabled="state === 'locked' || undefined"
-      @click="onClick"
-      @contextmenu.prevent
-    >
-      <span class="i-game-icons:crossed-swords text-lg" aria-hidden="true" />
-    </UiButton>
+  <!-- Onglet collé au coin bas-gauche de la scène, même langage que le sceau de niveau. -->
+  <div v-if="hasKing" class="king-slot">
     <UiButton
       v-if="dev.debug"
       v-tooltip="t('components.battle.FightKingButton.debug.skip')"
       type="icon"
       size="sm"
+      class="king-debug"
       :aria-label="t('components.battle.FightKingButton.debug.skip')"
       @click="instantDefeatKing"
       @contextmenu.prevent
     >
       <div class="i-carbon-flash-filled" />
     </UiButton>
+    <span
+      v-if="state === 'defeated'"
+      v-tooltip="tooltip"
+      role="img"
+      tabindex="0"
+      class="king-tab king-done"
+      :aria-label="label"
+    >
+      <span class="i-mdi:crown" aria-hidden="true" />
+    </span>
+    <button
+      v-else
+      :key="state"
+      v-tooltip="tooltip"
+      type="button"
+      class="king-tab"
+      :class="state === 'ready' ? 'king-ready' : 'king-locked'"
+      :aria-label="label"
+      :aria-disabled="state === 'locked' || undefined"
+      @click="onClick"
+      @contextmenu.prevent
+    >
+      <span class="i-game-icons:crossed-swords king-icon" aria-hidden="true" />
+      <template v-if="state === 'locked'">
+        <span class="king-count">{{ done }}/{{ total }}</span>
+        <span class="king-bar" aria-hidden="true"><i :style="{ width: `${percent}%` }" /></span>
+      </template>
+    </button>
   </div>
 </template>
 
 <style scoped>
 .king-slot {
-  width: 36px;
-  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
-.king-btn {
+.king-debug {
+  margin-left: 6px;
+}
+.king-tab {
   position: relative;
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  padding: 0;
-}
-/* Zone tactile de 44 px sans agrandir le visuel */
-.king-btn::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-}
-.king-locked {
-  opacity: 0.55;
-  filter: grayscale(1);
-}
-.king-ready {
-  animation: king-halo 1.4s ease-out 1;
-}
-.king-done {
-  display: inline-flex;
-  width: 36px;
-  height: 36px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: var(--sc-glass-strong);
+  gap: 4px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 0 12px 0 0;
+  background-color: var(--sc-glass);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sc-shadow);
+  color: var(--sc-fg);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+/* Zone tactile de 44 px sans agrandir le visuel */
+.king-tab::after {
+  content: '';
+  position: absolute;
+  inset: -3px -6px 0 0;
+}
+.king-icon {
+  font-size: 20px;
+}
+.king-locked {
+  cursor: help;
+  opacity: 0.7;
+  filter: grayscale(1);
+}
+.king-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: rgba(100, 116, 139, 0.35);
+}
+.king-bar i {
+  display: block;
+  height: 100%;
+  background: var(--sc-crown);
+}
+.king-ready {
+  color: var(--sc-boss, #d97706);
+  cursor: pointer;
+  /* Éclat discret : un balayage de lumière toutes les 3,4 s. */
+  background-image: linear-gradient(100deg, transparent 38%, rgba(251, 191, 36, 0.7) 50%, transparent 62%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation: king-shine 3.4s ease-in-out infinite;
+}
+.king-ready .king-icon {
+  animation: king-tilt 3.4s ease-in-out infinite;
+}
+.king-ready:focus-visible,
+.king-locked:focus-visible,
+.king-done:focus-visible {
+  outline: 3px solid var(--sc-focus);
+  outline-offset: -3px;
+}
+.king-done {
   color: var(--sc-crown);
   font-size: 20px;
 }
-@keyframes king-halo {
-  0% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+@keyframes king-shine {
+  0%,
+  55% {
+    background-position: 110% 0;
   }
   100% {
-    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+    background-position: -10% 0;
+  }
+}
+@keyframes king-tilt {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  65% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+  85% {
+    transform: rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .king-ready,
+  .king-ready .king-icon {
+    animation: none;
   }
 }
 </style>
