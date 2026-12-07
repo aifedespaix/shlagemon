@@ -28,12 +28,17 @@ describe('owned ball', () => {
       global,
     }).find('.star').exists()).toBe(true)
   })
-  it('uses the rainbow fill when shiny', () => {
+  it('uses the Shlageball icon, with a rainbow ring when shiny', () => {
     const w = mount(OwnedBall, {
       props: { shiny: true, rarity: 1 },
       global,
     })
-    expect(w.html()).toContain('owned-ball-rainbow)')
+    expect(w.find('img').attributes('src')).toBe('/items/shlageball/shlageball.webp')
+    expect(w.find('.rainbow').exists()).toBe(true)
+    expect(mount(OwnedBall, {
+      props: { shiny: false, rarity: 1 },
+      global,
+    }).find('.rainbow').exists()).toBe(false)
   })
 })
 

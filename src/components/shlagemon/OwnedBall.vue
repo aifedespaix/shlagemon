@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Indicateur « déjà possédé » : une petite ball plate. Arc-en-ciel si le
+ * Indicateur « déjà possédé » : l'icône Shlagéball du jeu. Anneau arc-en-ciel si le
  * joueur possède l'espèce en shiny, étoile jaune en haut à droite si sa
  * rareté est à 100. Détail dans une infobulle (survol, focus, tap).
  */
@@ -28,21 +28,13 @@ const summary = computed(() => [
     :aria-label="summary.join(', ')"
     @click.stop
   >
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <defs>
-        <linearGradient id="owned-ball-rainbow" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ef4444" />
-          <stop offset="0.25" stop-color="#f59e0b" />
-          <stop offset="0.5" stop-color="#22c55e" />
-          <stop offset="0.75" stop-color="#3b82f6" />
-          <stop offset="1" stop-color="#a855f7" />
-        </linearGradient>
-      </defs>
-      <circle cx="12" cy="12" r="10" fill="#f8fafc" stroke="#334155" stroke-width="2" />
-      <path d="M2 12a10 10 0 0 1 20 0z" :fill="shiny ? 'url(#owned-ball-rainbow)' : '#ef4444'" />
-      <path d="M2 12h20" stroke="#334155" stroke-width="2" />
-      <circle cx="12" cy="12" r="3.2" fill="#f8fafc" stroke="#334155" stroke-width="2" />
-    </svg>
+    <span v-if="shiny" class="rainbow" aria-hidden="true" />
+    <img
+      src="/items/shlageball/shlageball.webp"
+      alt=""
+      class="ball-img"
+      draggable="false"
+    >
     <span v-if="maxed" class="i-carbon-star-filled star" aria-hidden="true" />
   </button>
 </template>
@@ -53,8 +45,8 @@ const summary = computed(() => [
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   cursor: help;
 }
 .owned-ball::after {
@@ -66,6 +58,22 @@ const summary = computed(() => [
   outline: 3px solid #14b8a6;
   outline-offset: 2px;
   border-radius: 50%;
+}
+.ball-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rainbow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(#ef4444, #f59e0b, #22c55e, #3b82f6, #a855f7, #ef4444);
+}
+.shiny .ball-img {
+  inset: 0;
+  transform: scale(0.88);
 }
 .star {
   position: absolute;
