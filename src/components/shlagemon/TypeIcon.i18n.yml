@@ -1,0 +1,12 @@
+fr:
+  weakTo: Faible contre
+  resists: Résiste à
+  strongAgainst: Efficace contre
+  none: aucun
+  hint: 'Type {name}'
+en:
+  weakTo: Weak to
+  resists: Resists
+  strongAgainst: Strong against
+  none: none
+  hint: '{name} type'

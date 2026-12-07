@@ -76,7 +76,21 @@ const capturing = ref(false)
 
 const enemyRef = computed(() => displayedEnemy.value)
 
-const enemyStatus = computed<{ label: string, kind: 'new' | 'owned' | 'gold' } | null>(() => {
+/** Meilleur exemplaire possédé de l'espèce ennemie (ball affichée sur la carte), sinon null. */
+const enemyOwned = computed(() => {
+  const enemy = displayedEnemy.value
+  if (!showOwnedBall.value || !enemy)
+    return null
+  const same = dex.shlagemons.filter(m => m.base.id === enemy.base.id)
+  if (!same.length)
+    return null
+  return {
+    shiny: same.some(m => m.isShiny),
+    rarity: Math.max(...same.map(m => m.rarity)),
+  }
+})
+
+const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() => {
   if (!showOwnedBall.value)
     return null
   const mon = displayedEnemy.value
@@ -92,10 +106,7 @@ const enemyStatus = computed<{ label: string, kind: 'new' | 'owned' | 'gold' } |
       kind: 'new',
     }
   }
-  return {
-    label: t('components.battle.Round.status.owned'),
-    kind: 'owned',
-  }
+  return null
 })
 
 const {
@@ -508,6 +519,7 @@ function onClick(e: MouseEvent) {
       :bar-label="enemyBar.label"
       :status-label="enemyStatus?.label"
       :status-kind="enemyStatus?.kind"
+      :owned="enemyOwned"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"
     />

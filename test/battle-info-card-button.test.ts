@@ -52,7 +52,7 @@ describe('battle info card details button', () => {
       },
     })
 
-    await wrapper.find('button').trigger('click')
+    await wrapper.find('.info-dot').trigger('click')
     expect(spy).toHaveBeenCalledWith(mon)
   })
 
@@ -89,7 +89,7 @@ describe('battle info card details button', () => {
       },
     })
 
-    await wrapper.find('button').trigger('click')
+    await wrapper.find('.info-dot').trigger('click')
     expect(spy).toHaveBeenCalledWith(mon)
   })
 })

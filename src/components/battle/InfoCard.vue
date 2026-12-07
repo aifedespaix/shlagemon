@@ -23,7 +23,9 @@ const props = withDefaults(defineProps<{
   barLabel?: string
   /** Pastille de statut : possédé, nouveau, actif… */
   statusLabel?: string
-  statusKind?: 'new' | 'owned' | 'active' | 'gold'
+  statusKind?: 'new' | 'active' | 'gold'
+  /** Meilleur exemplaire déjà possédé de l'espèce : affiche une ball à la place d'un texte. */
+  owned?: { shiny: boolean, rarity: number } | null
   /** Dernier évènement : relancé à chaque changement de `reactionKey`. */
   reaction?: InfoCardReaction
   reactionKey?: number
@@ -32,7 +34,8 @@ const props = withDefaults(defineProps<{
   barValue: 0,
   barLabel: '',
   statusLabel: '',
-  statusKind: 'owned',
+  statusKind: 'new',
+  owned: null,
   reaction: 'damage',
   reactionKey: 0,
 })
@@ -108,7 +111,8 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           <span v-if="barKind === 'capture'" class="aside" :style="{ color: barColor }" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
         </div>
         <div class="row chips">
-          <ShlagemonType v-for="type in mon.base.types" :key="type.id" :value="type" size="xs" />
+          <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
+          <ShlagemonOwnedBall v-if="owned" :shiny="owned.shiny" :rarity="owned.rarity" />
           <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
           <span class="hp">
             <small>{{ t('components.battle.InfoCard.hp') }}</small>
@@ -302,10 +306,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   background: #dcfce7;
   color: #166534;
 }
-.chip-owned {
-  background: #e2e8f0;
-  color: #334155;
-}
 .chip-active {
   background: #dbeafe;
   color: #1e40af;
@@ -431,9 +431,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 @container scene (max-width: 380px) {
   .info-card {
     --card-w: 180px;
-  }
-  .chips :deep(.chip-label) {
-    display: none;
   }
 }
 @container scene (min-width: 700px) {
