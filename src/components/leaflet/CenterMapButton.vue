@@ -102,7 +102,7 @@ const { t } = useI18n()
     background-color 0.15s ease,
     transform 0.15s ease;
 }
-:global(.dark) .center-map-btn__disc {
+:global(.dark .center-map-btn__disc) {
   color: #e5e7eb;
   background: rgb(31 41 55 / 0.92);
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
