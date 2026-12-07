@@ -110,6 +110,7 @@ components:
     healedFor: Healed for {amount} HP
     RewardPops:
       xp: +{n} XP
+      levelUp: LVL {n}!
     TapHint:
       label: Tap to hit!
   deck:

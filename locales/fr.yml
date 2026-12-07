@@ -110,6 +110,7 @@ components:
     healedFor: Soigné de {amount} PV
     RewardPops:
       xp: +{n} XP
+      levelUp: NIV. {n} !
     TapHint:
       label: Tape dessus !
   deck:

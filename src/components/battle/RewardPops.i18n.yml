@@ -1,4 +1,6 @@
 fr:
   xp: '+{n} XP'
+  levelUp: 'NIV. {n} !'
 en:
   xp: '+{n} XP'
+  levelUp: 'LVL {n}!'

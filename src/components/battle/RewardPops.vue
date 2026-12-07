@@ -9,6 +9,15 @@ const feedback = useBattleFeedbackStore()
 const { t } = useI18n()
 const { entries, push } = useTimedEntries<Omit<BattleRewardEvent, 'id'>>(1300, 3)
 
+const dex = useShlagedexStore()
+const { entries: levelEntries, push: pushLevel } = useTimedEntries<{ lvl: number }>(1300, 1)
+
+// « NIV. n ! » quand le Shlagémon actif gagne un niveau.
+watch(() => dex.activeShlagemon?.lvl, (lvl, old) => {
+  if (lvl && old && lvl > old)
+    pushLevel({ lvl })
+})
+
 watch(() => feedback.lastReward, (reward) => {
   if (reward)
     push({ coins: reward.coins, xp: reward.xp })
@@ -29,6 +38,13 @@ watch(() => feedback.lastReward, (reward) => {
       <span v-if="reward.xp > 0" class="reward-line text-sm text-teal-400">
         {{ t('components.battle.RewardPops.xp', { n: reward.xp.toLocaleString() }) }}
       </span>
+    </div>
+    <div
+      v-for="lv in levelEntries"
+      :key="`lvl-${lv.id}`"
+      class="reward-pop absolute text-lg text-violet-300 font-black -top-6"
+    >
+      <span class="reward-line">{{ t('components.battle.RewardPops.levelUp', { n: lv.lvl }) }}</span>
     </div>
   </div>
 </template>
