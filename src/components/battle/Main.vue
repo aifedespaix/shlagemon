@@ -190,7 +190,8 @@ function onCapture() {
             <img src="/items/shlageball/shlageball.webp" alt="" class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }">
           </UiButton>
           <div class="top-title">
-            <BattleHeader :zone-name="zoneName" />
+            <BattleHeader class="title-text" :zone-name="zoneName" />
+            <BattleFightKingButton />
           </div>
           <div
             v-if="kingProgress"
@@ -211,7 +212,6 @@ function onCapture() {
           </div>
         </div>
       </template>
-      <BattleFightKingButton />
     </BattleRound>
     <ZoneMonsModal />
     <BattleCaptureLimitModal />
@@ -228,7 +228,15 @@ function onCapture() {
   color: #0f172a;
 }
 .top-title {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.top-title .title-text {
+  width: auto;
   min-width: 0;
 }
 .top-title :deep(.p-x-20) {

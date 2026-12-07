@@ -101,6 +101,10 @@ components:
       female: the queen
       debug:
         skip: Instantly defeat
+      zoneChallenge: Challenge the zone's {label}
+      locked: '{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}'
+      defeatedMale: King defeated
+      defeatedFemale: Queen defeated
     Main:
       captureTooltip:
         all: You captured all Shlagemon in the area

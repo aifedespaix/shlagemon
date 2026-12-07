@@ -101,6 +101,10 @@ components:
       female: la reine
       debug:
         skip: Vaincre instantanément
+      zoneChallenge: Défier {label} de la zone
+      locked: Encore {n} ennemi à vaincre pour défier {label} | Encore {n} ennemis à vaincre pour défier {label}
+      defeatedMale: Roi vaincu
+      defeatedFemale: Reine vaincue
     Main:
       captureTooltip:
         all: Vous avez capturé tous les Shlagémon de la zone
