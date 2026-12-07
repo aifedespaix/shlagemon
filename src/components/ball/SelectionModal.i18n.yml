@@ -1,6 +1,20 @@
 fr:
   title: Choix de la Shlagéball
-  info: La Super et l'Hyper Shlagéball améliorent vos chances de capture (x1.5 et x2).
+  info: Touche une balle pour l'équiper.
+  close: Fermer
+  list: Shlagéballs
+  equipped: Équipée
+  out: Épuisée
+  bonus: 'Capture ×{n}'
+  guaranteed: Capture garantie
+  none: Aucune Shlagéball en stock. Va en acheter à la boutique.
 en:
   title: Shlageball selection
-  info: The Super and Hyper Shlageballs improve your capture odds (x1.5 and x2).
+  info: Tap a ball to equip it.
+  close: Close
+  list: Shlageballs
+  equipped: Equipped
+  out: Out of stock
+  bonus: 'Catch ×{n}'
+  guaranteed: Guaranteed catch
+  none: No Shlageball in stock. Buy some at the shop.

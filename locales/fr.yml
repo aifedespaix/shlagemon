@@ -54,7 +54,14 @@ components:
   ball:
     SelectionModal:
       title: Choix de la Shlagéball
-      info: La Super et l'Hyper Shlagéball améliorent vos chances de capture (x1.5 et x2).
+      info: Touche une balle pour l'équiper.
+      close: Fermer
+      list: Shlagéballs
+      equipped: Équipée
+      out: Épuisée
+      bonus: Capture ×{n}
+      guaranteed: Capture garantie
+      none: Aucune Shlagéball en stock. Va en acheter à la boutique.
   battle:
     Capture:
       cooldown: Patientez avant de capturer à nouveau

@@ -54,7 +54,14 @@ components:
   ball:
     SelectionModal:
       title: Shlageball selection
-      info: The Super and Hyper Shlageballs improve your capture odds (x1.5 and x2).
+      info: Tap a ball to equip it.
+      close: Close
+      list: Shlageballs
+      equipped: Equipped
+      out: Out of stock
+      bonus: Catch ×{n}
+      guaranteed: Guaranteed catch
+      none: No Shlageball in stock. Buy some at the shop.
   battle:
     Capture:
       cooldown: Wait before capturing again
