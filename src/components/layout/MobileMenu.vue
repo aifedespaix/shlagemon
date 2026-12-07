@@ -115,7 +115,7 @@ type NavItem = {
   disabled: boolean
   count: number
   dot: boolean
-  badgeColor: 'info' | 'danger'
+  badgeColor: 'primary' | 'danger'
   markSeen: () => void
   onClick: () => void
 }
@@ -130,7 +130,7 @@ const items = computed<NavItem[]>(() => [
     disabled: achievementsDisabled.value,
     count: 0,
     dot: hasNewAchievements.value,
-    badgeColor: 'info',
+    badgeColor: 'primary',
     markSeen: achievements.markAllSeen,
     onClick: () => mobile.toggle('achievements'),
   },
@@ -143,7 +143,7 @@ const items = computed<NavItem[]>(() => [
     disabled: dexDisabled.value,
     count: newDexCount.value,
     dot: false,
-    badgeColor: 'info',
+    badgeColor: 'primary',
     markSeen: shlagedex.markAllSeen,
     onClick: () => mobile.toggle('dex'),
   },
@@ -157,7 +157,7 @@ const items = computed<NavItem[]>(() => [
     disabled: inventoryDisabled.value,
     count: newItemCount.value,
     dot: false,
-    badgeColor: 'info',
+    badgeColor: 'primary',
     markSeen: usage.markAllUsed,
     onClick: toggleInventory,
   },
@@ -170,7 +170,7 @@ const items = computed<NavItem[]>(() => [
     disabled: zoneDisabled.value,
     count: newZoneCount.value,
     dot: false,
-    badgeColor: 'danger',
+    badgeColor: 'primary',
     markSeen: visit.markAllAccessibleVisited,
     onClick: onZones,
   },

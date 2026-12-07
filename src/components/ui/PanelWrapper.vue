@@ -168,7 +168,7 @@ function clickPrevented(e: MouseEvent) {
         <span class="relative min-w-0 truncate pr-4 text-sm font-bold leading-none">{{ props.title }}
           <UiBadge
             v-if="showBadge"
-            :color="props.badgeColor || 'info'"
+            :color="props.badgeColor || 'primary'"
             size="xs"
             class="-right-1 -top-1"
             inner

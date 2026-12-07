@@ -91,7 +91,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     component: PanelAchievements,
     locked: lockStore.areAchievementsLocked,
     badge: 0,
-    badgeColor: 'info',
+    badgeColor: 'primary',
     icon: 'i-carbon-trophy',
   },
   map: {
@@ -99,7 +99,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     component: PanelMap,
     locked: lockStore.areZonesLocked,
     badge: visit.newZoneCount,
-    badgeColor: 'danger',
+    badgeColor: 'primary',
     badgeClick: visit.markAllAccessibleVisited,
     icon: 'i-carbon-map',
   },
@@ -108,7 +108,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     component: PanelShlagedex,
     locked: lockStore.isShlagedexLocked,
     badge: shlagedex.newCount,
-    badgeColor: 'info',
+    badgeColor: 'primary',
     badgeClick: shlagedex.markAllSeen,
   },
 }))
