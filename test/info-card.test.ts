@@ -78,11 +78,22 @@ describe('battle info card', () => {
     expect(locked.find('.aside').exists()).toBe(false)
   })
 
-  it('replays the reaction outline at each new key', async () => {
+  it('replays the reaction at each new key', async () => {
     const wrapper = mountCard({})
     await wrapper.setProps({ reaction: 'damage', reactionKey: 1 })
     await nextTick()
     await nextTick()
     expect(wrapper.classes()).toContain('react-damage')
+  })
+
+  it('keeps a fixed red/blue edge that reactions never touch', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/battle/InfoCard.vue', 'utf8').split('<style scoped>')[1]
+    expect(css).toMatch(/\.side-enemy\s*\{\s*--edge: #ef4444/)
+    expect(css).toMatch(/\.side-player\s*\{\s*--edge: #3b82f6/)
+    const reactRules = css.match(/\.react-[a-z]+\s*\{[^}]*\}/g) ?? []
+    expect(reactRules.length).toBeGreaterThan(0)
+    for (const rule of reactRules)
+      expect(rule).not.toMatch(/box-shadow|border|outline/)
   })
 })

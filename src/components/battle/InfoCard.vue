@@ -164,11 +164,19 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(8px);
+  /* Contour fixe : rouge pour l'ennemi, bleu pour le joueur (comme les jauges de PV).
+     Les réactions ne le modifient jamais. */
+  --edge: #3b82f6;
   box-shadow:
     0 2px 10px rgba(15, 23, 42, 0.18),
-    inset 0 0 0 1px color-mix(in srgb, var(--type) 35%, white);
+    0 0 0 2px var(--edge);
   color: #0f172a;
-  transition: box-shadow 0.2s ease;
+}
+.side-enemy {
+  --edge: #ef4444;
+}
+.side-player {
+  --edge: #3b82f6;
 }
 :global(.dark .info-card) {
   background: rgba(255, 255, 255, 0.8);
@@ -368,30 +376,9 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .react-damage {
   animation: card-shake 0.3s ease;
-  box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
-    0 0 0 2px #ef4444;
 }
 .react-crit {
   animation: card-shake 0.35s ease;
-  box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
-    0 0 0 2px #f59e0b;
-}
-.react-heal {
-  box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
-    0 0 0 2px #22c55e;
-}
-.react-xp {
-  box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
-    0 0 0 2px #8b5cf6;
-}
-.react-capture {
-  box-shadow:
-    0 2px 10px rgba(15, 23, 42, 0.18),
-    0 0 0 2px #14b8a6;
 }
 
 @keyframes low-blink {
