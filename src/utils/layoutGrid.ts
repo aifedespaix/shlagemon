@@ -33,6 +33,8 @@ const CENTER_COLUMN = 'minmax(0, 1fr)'
 const MAIN_ROW = 'minmax(0, 3fr)'
 const SECONDARY_ROW = 'minmax(0, 2fr)'
 const FULL_ROW = 'minmax(0, 1fr)'
+/** Mobile split: the scene and the bottom tool get exactly the same height. */
+const MOBILE_HALF_ROW = 'minmax(0, 1fr)'
 
 /** Columns covered by each activity on desktop, from the first to the last. */
 const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, LayoutColumn]> = {
@@ -99,9 +101,9 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   if (scene.showInfos)
     rows.push('auto')
   const top = rows.length + 1
-  rows.push(bottomTool ? MAIN_ROW : FULL_ROW)
+  rows.push(bottomTool ? MOBILE_HALF_ROW : FULL_ROW)
   if (bottomTool)
-    rows.push(SECONDARY_ROW)
+    rows.push(MOBILE_HALF_ROW)
   const end = rows.length + 1
 
   const full = (rowStart: number, rowEnd: number): GridRect => ({

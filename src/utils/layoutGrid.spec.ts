@@ -23,11 +23,11 @@ describe('computeLayoutGrid — mobile', () => {
     expect(grid.placements.scene?.area).toBe('2 / 1 / 3 / 2')
   })
 
-  it('splits the screen between the scene and the bottom tool', () => {
+  it('splits the screen equally between the scene and the bottom tool', () => {
     const grid = computeLayoutGrid(scene({
       tools: ['map'],
     }))
-    expect(grid.rows).toBe('auto minmax(0, 3fr) minmax(0, 2fr)')
+    expect(grid.rows).toBe('auto minmax(0, 1fr) minmax(0, 1fr)')
     expect(grid.placements.scene?.area).toBe('2 / 1 / 3 / 2')
     expect(grid.placements.map).toEqual({ area: '3 / 1 / 4 / 2', layer: 'base', covered: false })
   })
@@ -53,7 +53,7 @@ describe('computeLayoutGrid — mobile', () => {
       tools: ['dex'],
       expanded: 'dex',
     }))
-    expect(grid.rows).toBe('auto minmax(0, 3fr) minmax(0, 2fr)')
+    expect(grid.rows).toBe('auto minmax(0, 1fr) minmax(0, 1fr)')
     expect(grid.placements.dex).toEqual({ area: '2 / 1 / 4 / 2', layer: 'expanded', covered: false })
     expect(grid.placements.scene?.covered).toBe(true)
   })
@@ -62,7 +62,7 @@ describe('computeLayoutGrid — mobile', () => {
     const grid = computeLayoutGrid(scene({
       tools: ['achievements'],
     }))
-    expect(grid.rows).toBe('auto minmax(0, 3fr) minmax(0, 2fr)')
+    expect(grid.rows).toBe('auto minmax(0, 1fr) minmax(0, 1fr)')
     expect(grid.placements.achievements?.layer).toBe('base')
     expect(grid.placements.scene?.covered).toBe(false)
   })
@@ -72,7 +72,7 @@ describe('computeLayoutGrid — mobile', () => {
       showInfos: false,
       tools: ['map'],
     }))
-    expect(grid.rows).toBe('minmax(0, 3fr) minmax(0, 2fr)')
+    expect(grid.rows).toBe('minmax(0, 1fr) minmax(0, 1fr)')
     expect(grid.placements.infos).toBeUndefined()
     expect(grid.placements.scene?.area).toBe('1 / 1 / 2 / 2')
   })

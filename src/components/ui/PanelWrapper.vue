@@ -135,7 +135,7 @@ function clickPrevented(e: MouseEvent) {
   <div class="panel-wrapper" v-bind="$attrs" :class="wrapperClasses">
     <div
       v-if="props.title"
-      class="relative flex items-center justify-between p-2"
+      class="relative h-8 min-h-8 flex shrink-0 items-center justify-between gap-1 px-2"
       :class="[titleClasses, props.handle ? 'touch-none' : '']"
       v-bind="props.handle?.listeners"
       @click="onTitleClick"
@@ -143,7 +143,7 @@ function clickPrevented(e: MouseEvent) {
     >
       <div
         v-if="props.handle"
-        class="panel-grip pointer-events-none absolute left-1/2 top-0.5 h-1 w-10 rounded-full transition-all duration-150 -translate-x-1/2"
+        class="panel-grip pointer-events-none absolute left-1/2 top-px h-0.5 w-10 rounded-full transition-all duration-150 -translate-x-1/2"
         :class="props.handle.armed ? (props.handle.action === 'close' ? 'bg-rose-400 w-14' : 'bg-teal-400 w-14') : props.handle.dragging ? 'bg-gray-500 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'"
         aria-hidden="true"
       />
@@ -163,9 +163,9 @@ function clickPrevented(e: MouseEvent) {
           {{ props.handle.label }}
         </div>
       </Transition>
-      <div class="flex items-center gap-1">
+      <div class="min-w-0 flex items-center gap-1">
         <slot name="icon" />
-        <span class="relative pr-4 font-bold">{{ props.title }}
+        <span class="relative min-w-0 truncate pr-4 text-sm font-bold leading-none">{{ props.title }}
           <UiBadge
             v-if="showBadge"
             :color="props.badgeColor || 'info'"
@@ -176,7 +176,7 @@ function clickPrevented(e: MouseEvent) {
             {{ props.badge }}
           </UiBadge></span>
       </div>
-      <div class="relative flex items-center gap-1">
+      <div class="relative flex shrink-0 items-center">
         <slot name="actions" />
         <div v-if="hidable" class="i-carbon-chevron-down transition-transform" :class="opened ? '' : 'rotate-90'" />
       </div>

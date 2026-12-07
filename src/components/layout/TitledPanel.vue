@@ -33,22 +33,21 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
 </script>
 
 <template>
-  <section class="h-full w-full flex flex-col gap-1 overflow-hidden" :class="[showFooter ? 'p-1' : 'p-0', limitSize ? 'max-w-xl' : '']" v-bind="$attrs">
-    <header v-if="hasHeader" class="grid grid-cols-[1fr_auto_1fr] min-h-11 items-center gap-1" :class="showFooter ? '' : 'px-1 pt-1'">
+  <section class="h-full w-full flex flex-col gap-0.5 overflow-hidden" :class="[showFooter ? 'p-1' : 'p-0', limitSize ? 'max-w-xl' : '']" v-bind="$attrs">
+    <header v-if="hasHeader" class="grid grid-cols-[1fr_auto_1fr] h-8 shrink-0 items-center gap-1" :class="showFooter ? '' : 'px-1 pt-0.5'">
       <div class="flex justify-start">
-        <UiButton
+        <button
           v-if="hasExit"
-          variant="ghost"
-          tone="neutral"
-          native-type="button"
+          type="button"
+          class="titled-exit relative h-8 inline-flex items-center gap-1 rounded px-1.5 text-xs text-gray-600 font-semibold transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 dark:hover:bg-gray-800 dark:hover:text-white"
           :aria-label="props.exitText"
           @click="emit('exit')"
         >
-          <div class="i-carbon:arrow-left" aria-hidden="true" />
+          <div class="i-carbon:arrow-left text-base" aria-hidden="true" />
           {{ t('components.layout.TitledPanel.exit') }}
-        </UiButton>
+        </button>
       </div>
-      <h2 v-if="props.title" class="truncate text-center font-bold">
+      <h2 v-if="props.title" class="min-w-0 truncate text-center text-sm font-bold leading-none">
         {{ props.title }}
       </h2>
       <span v-else />
@@ -62,3 +61,12 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
     </div>
   </section>
 </template>
+
+<style scoped>
+/* Visual height stays 32 px; the touch target reaches 44 px. */
+.titled-exit::after {
+  content: '';
+  position: absolute;
+  inset: -0.375rem -0.25rem;
+}
+</style>
