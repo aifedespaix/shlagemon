@@ -80,9 +80,12 @@ function onAnimationEnd() {
 </script>
 
 <template>
-  <div class="relative h-full w-full overflow-hidden" :class="props.flipped ? '-scale-x-100' : ''">
-    <!-- Ombre au sol : reste fixe pendant les bonds, s'efface au K.O. -->
+  <div class="relative h-full w-full" :class="props.flipped ? '-scale-x-100' : ''">
+    <!-- Ombre au sol : silhouette du sprite aplatie, noircie et floutée. Fixe pendant les bonds, s'efface au K.O. -->
     <div class="ground-shadow" :class="{ out: props.fainted }" aria-hidden="true" />
+    <div class="sprite-shadow" :class="{ 'out': props.fainted, 'to-left': props.flipped }" aria-hidden="true">
+      <ShlagemonImage :id="props.id" class="max-h-full" />
+    </div>
     <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
       <ShlagemonImage
         :id="props.id"
@@ -102,13 +105,37 @@ function onAnimationEnd() {
   position: absolute;
   left: 50%;
   bottom: 5%;
-  width: 62%;
-  height: 9%;
+  width: 46%;
+  height: 6%;
   border-radius: 50%;
   transform: translateX(-50%);
   background: radial-gradient(ellipse at center, var(--sc-ground-shadow, rgba(15, 23, 42, 0.22)) 0%, transparent 70%);
   pointer-events: none;
   transition: opacity 0.25s ease;
+}
+/*
+ * Silhouette au sol : même image que le sprite (jamais en shiny, la teinte est
+ * noyée), écrasée vers les pieds, couchée dans le sens de la lumière, puis noircie.
+ * Le sprite est mis en miroir côté joueur : on inverse l'inclinaison pour que la
+ * lumière vienne du même côté pour les deux camps (ombre vers la droite à l'écran).
+ */
+.sprite-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: translateY(-1%) skewX(-38deg) scaleY(0.26);
+  filter: brightness(0) blur(2px);
+  opacity: var(--sc-sprite-shadow-alpha, 0.2);
+  transition: opacity 0.25s ease;
+}
+.sprite-shadow.to-left {
+  transform: translateY(-1%) skewX(38deg) scaleY(0.26);
+}
+.sprite-shadow.out,
+.ground-shadow.out {
+  opacity: 0;
+  transition-duration: 0.2s;
 }
 .ground-shadow.out {
   opacity: 0;
