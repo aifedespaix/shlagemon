@@ -38,6 +38,7 @@ const props = withDefaults(defineProps<{
 })
 
 const { t } = useI18n()
+const openInfo = useInfoAction(toRef(props, 'mon'), computed(() => props.side === 'player'))
 const typeColor = computed(() => props.mon.base.types[0]?.color ?? '#94a3b8')
 const percent = computed(() => props.maxHp > 0
   ? Math.max(0, Math.min(100, props.hp / props.maxHp * 100))
@@ -81,55 +82,67 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
     :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '']"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
-    <div
-      class="gauge"
-      role="progressbar"
-      :aria-label="t('components.battle.InfoCard.hp')"
-      :aria-valuemin="0"
-      :aria-valuemax="maxHp"
-      :aria-valuenow="hp"
-    >
-      <div class="gauge-trail" :style="{ width: `${percent}%` }" />
-      <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
-      <i class="tick" style="left: 25%" />
-      <i class="tick" style="left: 50%" />
-      <i class="tick" style="left: 75%" />
-    </div>
-
-    <div class="body">
-      <div class="row">
-        <span class="seal" :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }">
-          <small>{{ t('components.battle.InfoCard.levelShort') }}</small>
-          <b>{{ mon.lvl }}</b>
-        </span>
-        <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
-        <span v-if="barKind === 'capture'" class="aside" :style="{ color: barColor }" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
+    <div class="clip">
+      <div
+        class="gauge"
+        role="progressbar"
+        :aria-label="t('components.battle.InfoCard.hp')"
+        :aria-valuemin="0"
+        :aria-valuemax="maxHp"
+        :aria-valuenow="hp"
+      >
+        <div class="gauge-trail" :style="{ width: `${percent}%` }" />
+        <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
+        <i class="tick" style="left: 25%" />
+        <i class="tick" style="left: 50%" />
+        <i class="tick" style="left: 75%" />
       </div>
-      <div class="row chips">
-        <ShlagemonType v-for="type in mon.base.types" :key="type.id" :value="type" size="xs" />
-        <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
-        <span class="hp">
-          <small>{{ t('components.battle.InfoCard.hp') }}</small>
-          <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
+
+      <div class="body">
+        <div class="row">
+          <span class="seal" :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }">
+            <small>{{ t('components.battle.InfoCard.levelShort') }}</small>
+            <b>{{ mon.lvl }}</b>
+          </span>
+          <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <span v-if="barKind === 'capture'" class="aside" :style="{ color: barColor }" aria-hidden="true">{{ Math.round(barValue) }}&nbsp;%</span>
+        </div>
+        <div class="row chips">
+          <ShlagemonType v-for="type in mon.base.types" :key="type.id" :value="type" size="xs" />
+          <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
+          <span class="hp">
+            <small>{{ t('components.battle.InfoCard.hp') }}</small>
+            <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
+          </span>
+        </div>
+      </div>
+
+      <div
+        v-if="barKind !== 'none'"
+        class="fine"
+        :class="{ locked, [`kind-${barKind}`]: true }"
+        role="progressbar"
+        :aria-label="barLabel"
+        :aria-valuemin="0"
+        :aria-valuemax="100"
+        :aria-valuenow="Math.round(barValue)"
+      >
+        <div v-if="!locked" class="fine-fill" :style="{ width: `${barValue}%`, background: barColor }" />
+        <span v-if="barLabel" class="fine-label">
+          <i v-if="locked" class="i-carbon-locked" />{{ barLabel }}
         </span>
       </div>
     </div>
-
-    <div
-      v-if="barKind !== 'none'"
-      class="fine"
-      :class="{ locked, [`kind-${barKind}`]: true }"
-      role="progressbar"
-      :aria-label="barLabel"
-      :aria-valuemin="0"
-      :aria-valuemax="100"
-      :aria-valuenow="Math.round(barValue)"
+    <!-- Pastille « détails » qui dépasse du coin bas droit de la carte. -->
+    <button
+      v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
+      type="button"
+      class="info-dot"
+      :aria-label="t('components.battle.Shlagemon.infoTooltip')"
+      @click.stop="openInfo"
     >
-      <div v-if="!locked" class="fine-fill" :style="{ width: `${barValue}%`, background: barColor }" />
-      <span v-if="barLabel" class="fine-label">
-        <i v-if="locked" class="i-carbon-locked" />{{ barLabel }}
-      </span>
-    </div>
+      <span class="i-carbon-information-filled" aria-hidden="true" />
+    </button>
   </div>
 </template>
 
@@ -138,7 +151,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   --card-w: 208px;
   position: relative;
   width: var(--card-w);
-  overflow: hidden;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(8px);
@@ -150,6 +162,35 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 :global(.dark) .info-card {
   background: rgba(255, 255, 255, 0.8);
+}
+.clip {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.info-dot {
+  position: absolute;
+  right: -7px;
+  bottom: -9px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--type);
+  color: #fff;
+  font-size: 16px;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 2px 6px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s ease;
+}
+.info-dot:hover {
+  transform: scale(1.12);
+}
+.info-dot:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 2px;
 }
 .gauge {
   position: relative;
@@ -304,6 +345,42 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   display: none;
 }
 
+.info-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 14px;
+  background: var(--react, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+[class*='react-']::after {
+  animation: react-tint 0.52s ease-out;
+}
+.react-damage {
+  --react: #ef4444;
+}
+.react-crit {
+  --react: #f59e0b;
+}
+.react-heal {
+  --react: #22c55e;
+}
+.react-xp {
+  --react: #8b5cf6;
+}
+.react-capture {
+  --react: #14b8a6;
+}
+@keyframes react-tint {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 .react-damage {
   animation: card-shake 0.3s ease;
   box-shadow:

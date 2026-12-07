@@ -1,7 +1,7 @@
 fr:
   status:
     shiny: SHINY
-    new: NOUVEAU
+    new: À CAPTURER
     owned: POSSÉDÉ
   xp: 'Expérience {n} %'
   capture: 'Chance de capture {n} %'
@@ -11,7 +11,7 @@ fr:
 en:
   status:
     shiny: SHINY
-    new: NEW
+    new: TO CATCH
     owned: OWNED
   xp: 'Experience {n} %'
   capture: 'Capture chance {n} %'

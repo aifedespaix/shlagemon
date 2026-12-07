@@ -105,7 +105,7 @@ components:
       vs: VS
       status:
         shiny: SHINY
-        new: NOUVEAU
+        new: À CAPTURER
         owned: POSSÉDÉ
       xp: Expérience {n} %
       capture: Chance de capture {n} %

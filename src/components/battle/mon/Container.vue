@@ -74,11 +74,6 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
       :item="heldItem"
       class="absolute bottom-1 left-0 z-150 h-6 w-6"
     />
-    <BattleMonInfoButton
-      class="absolute bottom-1 right-0 z-150"
-      :label="t('components.battle.Shlagemon.infoTooltip')"
-      @open-info="openInfo"
-    />
     <BattleMonImageWithFaint
       :id="props.mon.base.id"
       :alt="t(props.mon.base.name)"

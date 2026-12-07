@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
-import BattleShlagemon from '../src/components/battle/Shlagemon.vue'
+import InfoCard from '../src/components/battle/InfoCard.vue'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useDexDetailModalStore } from '../src/stores/dexDetailModal'
 import { useDexInfoModalStore } from '../src/stores/dexInfoModal'
@@ -18,7 +18,7 @@ const messages = {
   },
 }
 
-describe('battle shlagemon info button', () => {
+describe('battle info card details button', () => {
   it('opens detail modal when shlagemon belongs to player', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
@@ -29,15 +29,21 @@ describe('battle shlagemon info button', () => {
 
     const i18n = createI18n({ legacy: false, locale: 'en', messages })
 
-    const wrapper = mount(BattleShlagemon, {
-      props: { mon, hp: 10, belongsToPlayer: true },
+    const wrapper = mount(InfoCard, {
+      props: {
+        mon,
+        hp: 10,
+        maxHp: 20,
+        color: '#3b82f6',
+        side: 'player',
+      },
       global: {
         plugins: [pinia, i18n],
         stubs: {
           EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
-          ShlagemonImage: true,
+          ShlagemonType: true,
           UiProgressBar: true,
         },
         directives: {
@@ -60,15 +66,21 @@ describe('battle shlagemon info button', () => {
 
     const i18n = createI18n({ legacy: false, locale: 'en', messages })
 
-    const wrapper = mount(BattleShlagemon, {
-      props: { mon, hp: 10, owned: true },
+    const wrapper = mount(InfoCard, {
+      props: {
+        mon,
+        hp: 10,
+        maxHp: 20,
+        color: '#ef4444',
+        side: 'enemy',
+      },
       global: {
         plugins: [pinia, i18n],
         stubs: {
           EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
-          ShlagemonImage: true,
+          ShlagemonType: true,
           UiProgressBar: true,
         },
         directives: {
