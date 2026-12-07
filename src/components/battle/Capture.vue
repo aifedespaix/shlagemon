@@ -178,7 +178,7 @@ defineExpose({ open })
 </script>
 
 <template>
-  <div class="capture-fab pointer-events-none absolute bottom-2 right-2 z-30 flex flex-col items-center gap-1" md="bottom-3 right-3">
+  <div class="capture-fab pointer-events-none absolute z-30 flex flex-col items-center gap-1">
     <span v-if="reason && !busy" class="reason" :class="reason.cls">{{ reason.text }}</span>
     <button
       v-tooltip="tooltip"
@@ -232,6 +232,29 @@ defineExpose({ open })
 </template>
 
 <style scoped>
+/*
+ * Directement sous la carte de l'ennemi (moitié haute, hors du sprite),
+ * alignée sur elle : la ball reste liée aux données de la cible.
+ */
+.capture-fab {
+  top: 176px;
+  left: 8px;
+  width: 180px;
+  align-items: flex-start;
+  padding-left: 6px;
+}
+@container scene (max-width: 380px) {
+  .capture-fab {
+    top: 170px;
+  }
+}
+@container scene (min-width: 700px) {
+  .capture-fab {
+    top: 150px;
+    left: 16px;
+    width: 290px;
+  }
+}
 .fab {
   position: relative;
   display: grid;

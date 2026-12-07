@@ -5,8 +5,10 @@ import { balls } from '~/data/items/shlageball'
 import { getTotalCaptureChance } from '~/utils/capture'
 import { getCaptureInterest } from '~/utils/captureInterest'
 
-/** Seuil de chance totale (en %) à partir duquel la balle invite à lancer quand la capture a de l'intérêt. */
-export const CAPTURE_INVITE_THRESHOLD = 15
+/** Chance totale (en %) au-dessus de laquelle la balle conseille fortement de lancer (strictement). */
+export const CAPTURE_INVITE_CHANCE = 90
+/** Part de PV restants (0–1) sous laquelle l'ennemi est « à l'agonie » : conseil fort (strictement). */
+export const CAPTURE_INVITE_HP_RATIO = 0.1
 /** Chance totale (en %) à partir de laquelle la balle retrouve toutes ses couleurs. */
 export const CAPTURE_FULL_COLOR_CHANCE = 35
 
@@ -48,9 +50,26 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
   /** Saturation de la balle : grise sans chance, pleine couleur à partir de 35 %. */
   const saturation = computed(() => Math.min(1, chance.value / CAPTURE_FULL_COLOR_CHANCE))
 
-  /** La balle « appelle » : bonne chance ET capture intéressante. */
+  /** Part de PV restants de l'ennemi (0–1). */
+  const hpRatio = computed(() => {
+    if (!enemy.value)
+      return 1
+    const max = dex.maxHp(enemy.value)
+    return max > 0
+      ? Math.max(0, enemyHp.value) / max
+      : 1
+  })
+
+  /**
+   * Conseil fort : la capture a de l'intérêt ET (chance > 90 % OU ennemi sous 10 % de PV).
+   * Un ennemi déjà K.O., sans balle ou verrouillé par un badge ne reçoit jamais de conseil fort.
+   */
   const inviting = computed(() =>
-    !needsBadge.value && ballCount.value > 0 && !!interest.value && chance.value >= CAPTURE_INVITE_THRESHOLD,
+    !needsBadge.value
+    && ballCount.value > 0
+    && enemyHp.value > 0
+    && !!interest.value
+    && (chance.value > CAPTURE_INVITE_CHANCE || hpRatio.value < CAPTURE_INVITE_HP_RATIO),
   )
 
   return {
@@ -60,6 +79,7 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
     needsBadge,
     interest,
     saturation,
+    hpRatio,
     inviting,
   }
 }

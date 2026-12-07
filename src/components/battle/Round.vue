@@ -571,7 +571,7 @@ function onClick(e: MouseEvent) {
 .card-player {
   position: absolute;
   right: 8px;
-  bottom: 116px;
+  bottom: 14px;
   z-index: 10;
 }
 .enemy-wrap {
@@ -599,7 +599,7 @@ function onClick(e: MouseEvent) {
   }
   .card-player {
     right: 16px;
-    bottom: 128px;
+    bottom: 16px;
   }
 }
 @container scene (max-height: 380px) {
