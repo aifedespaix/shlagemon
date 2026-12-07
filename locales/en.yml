@@ -76,6 +76,7 @@ components:
         throw: Throw
         noBall: No ball
         badge: Badge needed
+        capturing: Capturing…
       reason:
         shiny: Shiny
         new: To catch
@@ -118,6 +119,7 @@ components:
         shiny: SHINY
         new: TO CATCH
         owned: OWNED
+        rarity: RARITY
       xp: Experience {n} %
       capture: Capture chance {n} %
       lock:
@@ -413,6 +415,9 @@ components:
           responses:
             back: Back
             next: Continue
+            valid: Thanks!
+          unlocked: 'As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP.'
+          locked: "As {name}, I am proud of you. Beat the Village Paume arena and I'll give you the Multi-EXP: it shares your battle XP with your other Shlagémons."
         step3:
           text: Have a Shlagemon hold it and it will receive half the experience earned in battle.
           responses:
@@ -731,6 +736,21 @@ components:
           text: Take a breath, sharpen your team, and meet me in the Laboratory. The final experiment awaits.
           responses:
             valid: To the laboratory!
+    MultiExpUnlockDialog:
+      steps:
+        next: Continue
+        back: Back
+        later: Later
+        open: Open the Multi-EXP
+        step1:
+          text: "Nice badge! As {name}, I'm giving you a very special item: the Multi-EXP."
+          legacy: "Your Multi-EXP evolved! It's no longer worn like a ring: it's now a list."
+        step2:
+          text: Pick some Shlagémons, and after every battle they share a pool of XP, even while they rest in the Shlagédex.
+        step3:
+          text: You have {slots} slot(s) out of {max}. Each objective you complete (captures, kings, badges, rarity, shinies) adds one and grows the pool.
+        step4:
+          text: 'My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time.'
   egg:
     BoxModal:
       title: Egg box
@@ -1414,6 +1434,28 @@ components:
       unitPrice: Unit price
       less: Less
       more: More
+  multiExp:
+    Modal:
+      locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
+      listTitle: Shlagémons sharing the XP
+      summary: '{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them.'
+      share: Each one gets {share}% of the XP.
+      level: Lv. {lvl}
+      active: (active, keeps its normal XP)
+      remove: Remove {name} from the Multi-EXP
+      freeSlot: Free slot
+      edit: Choose Shlagémons
+      lockedSlots: '{n} slot(s) left to unlock with the objectives below.'
+      objectivesTitle: Objectives to add a Shlagémon
+      done: Objective complete
+      todo: Objective in progress
+      pickerTitle: 'Multi-EXP: {count} / {slots}'
+      objectives:
+        captures: Own {n} Shlagémons
+        kings: Defeat {n} kings
+        badge: Win the {name} badge
+        rarity: Own a rarity 100 Shlagémon
+        shiny: Own {n} shiny Shlagémons
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -1655,8 +1697,8 @@ data:
       details: Restores {hp} HP to your active Shlagémon during battle.
     multiExp:
       name: Multi-EXP
-      description: Shares XP with a Shlagémon.
-      details: Shares {percent}% of the XP earned in battle with the holder.
+      description: Shares battle XP with a list of Shlagémons.
+      details: Each Shlagémon in the list gets up to {percent}% of the XP earned in battle. Complete objectives to add more Shlagémons.
     thunderStone:
       name: Thunder Stone
       description: Allows certain electric evolutions.
@@ -2964,6 +3006,8 @@ stores:
     toast:
       shiny: '{name} is now shiny!'
       normal: '{name} is back to normal!'
+  multiExp:
+    newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
 common:
   loading: Loading…
   pleaseWait: Please wait

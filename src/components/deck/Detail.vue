@@ -28,13 +28,13 @@ const { t } = useI18n()
       {{ t(props.mon.description) }}
     </p>
     <div v-if="props.mon.evolution" class="flex flex-col items-center text-sm font-medium">
-      <span>{{ t('components.deck.DeckDetail.evolution') }}</span>
+      <span>{{ t('components.deck.Detail.evolution') }}</span>
       <div class="mt-1 flex items-center gap-1">
         <UiButton variant="outline" @click="emit('openMon', props.mon.evolution.base)">
           {{ t(props.mon.evolution.base.name) }}
         </UiButton>
         <span v-if="props.mon.evolution.condition.type === 'lvl'">
-          - {{ t('components.deck.DeckDetail.level', { n: props.mon.evolution.condition.value }) }}
+          - {{ t('components.deck.Detail.level', { n: props.mon.evolution.condition.value }) }}
         </span>
         <span v-else>
           - {{ t(props.mon.evolution.condition.value.name) }}

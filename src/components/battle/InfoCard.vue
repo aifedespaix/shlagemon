@@ -99,6 +99,15 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <button
+            v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
+            type="button"
+            class="info-dot"
+            :aria-label="t('components.battle.Shlagemon.infoTooltip')"
+            @click.stop="openInfo"
+          >
+            <span class="i-carbon-information" aria-hidden="true" />
+          </button>
         </div>
         <div class="row chips">
           <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
@@ -127,22 +136,14 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
     <div v-if="$slots.extension" class="extension">
       <slot name="extension" />
     </div>
-    <!-- Pastille « détails » qui dépasse du coin haut droit de la carte. -->
-    <button
-      v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
-      type="button"
-      class="info-dot"
-      :aria-label="t('components.battle.Shlagemon.infoTooltip')"
-      @click.stop="openInfo"
-    >
-      <span class="i-carbon-information-filled" aria-hidden="true" />
-    </button>
   </div>
 </template>
 
 <style scoped>
 .info-card {
   --card-w: 208px;
+  --seal-w: 34px;
+  --seal-h: 37px;
   position: relative;
   width: var(--card-w);
   border-radius: 14px;
@@ -163,6 +164,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   --edge: #3b82f6;
 }
 .clip {
+  position: relative;
   overflow: hidden;
   border-radius: 14px;
 }
@@ -174,35 +176,33 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   border-radius: 0 0 14px 14px;
 }
 .info-dot {
-  position: absolute;
-  right: -7px;
-  top: -9px;
-  z-index: 2;
+  position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--sc-ally-solid);
-  color: #fff;
-  font-size: 16px;
-  box-shadow:
-    0 0 0 2px var(--sc-ring),
-    0 2px 6px rgba(15, 23, 42, 0.35);
-  transition: transform 0.15s ease;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: 6px;
+  color: var(--sc-fg-muted);
+  font-size: 17px;
+  transition: color 0.15s ease;
 }
-.side-enemy .info-dot {
-  background: var(--sc-foe-solid);
+.info-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
 }
 .info-dot:hover {
-  transform: scale(1.12);
+  color: var(--sc-fg);
 }
 .info-dot:focus-visible {
   outline: 3px solid rgb(var(--brand-solid));
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 .gauge {
   position: relative;
+  margin-left: var(--seal-w);
   height: 9px;
   background: color-mix(in srgb, var(--gauge) 18%, var(--sc-track-base));
 }
@@ -235,6 +235,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   flex-direction: column;
   gap: 4px;
   padding: 6px 8px 7px;
+}
+.row:first-child {
+  min-height: 22px;
+  padding-left: calc(var(--seal-w) - 8px + 6px);
 }
 .row {
   display: flex;
@@ -378,6 +382,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 @container scene (min-width: 700px) {
   .info-card {
     --card-w: 290px;
+  }
+  .info-card {
+    --seal-w: 40px;
+    --seal-h: 40px;
   }
   .name {
     font-size: 16px;

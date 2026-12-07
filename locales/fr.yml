@@ -76,6 +76,7 @@ components:
         throw: Lancer
         noBall: Aucune ball
         badge: Badge requis
+        capturing: Capture…
       reason:
         shiny: Shiny
         new: À capturer
@@ -118,6 +119,7 @@ components:
         shiny: SHINY
         new: À CAPTURER
         owned: POSSÉDÉ
+        rarity: RARETÉ
       xp: Expérience {n} %
       capture: Chance de capture {n} %
       lock:
@@ -413,6 +415,9 @@ components:
           responses:
             back: Retour
             next: Continuer
+            valid: Merci !
+          unlocked: "En tant que {name}, je suis fier de toi. Ton Multi-EXP vient de gagner un emplacement : un Shlagémon de plus peut partager l'XP de tes combats."
+          locked: "En tant que {name}, je suis fier de toi. Bats l'arène du Village Paume et je te remettrai le Multi-EXP : il partage l'XP de tes combats avec tes autres Shlagémons."
         step3:
           text: Fais-le tenir par un Shlagémon et il recevra la moitié de l'expérience gagnée en combat.
           responses:
@@ -734,6 +739,21 @@ components:
           text: Respire, affûte ton équipe, et retrouve-moi au laboratoire. L'expérience finale t'attend.
           responses:
             valid: En route pour le labo !
+    MultiExpUnlockDialog:
+      steps:
+        next: Continuer
+        back: Retour
+        later: Plus tard
+        open: Ouvrir le Multi-EXP
+        step1:
+          text: 'Joli badge ! En tant que {name}, je te remets un objet très spécial : le Multi-EXP.'
+          legacy: 'Ton Multi-EXP a évolué ! Il ne se porte plus comme un anneau : il devient une liste.'
+        step2:
+          text: Tu choisis des Shlagémons, et à chaque combat ils se partagent une réserve d'XP, même s'ils restent au chaud dans le Shlagédex.
+        step3:
+          text: Tu as {slots} emplacement(s) sur {max}. Chaque objectif rempli (captures, rois, badges, rareté, shiny) en ajoute un et grossit la réserve.
+        step4:
+          text: 'Mon astuce : garde un Shlagémon costaud en combat dans une zone difficile. Ceux de la liste vont grimper à toute vitesse.'
   egg:
     BoxModal:
       title: Boîte à œufs
@@ -1417,6 +1437,28 @@ components:
       unitPrice: Prix unitaire
       less: Moins
       more: Plus
+  multiExp:
+    Modal:
+      locked: Le Multi-EXP s'obtient en battant l'arène du Village Paume. Il partage l'XP de tes combats avec une liste de Shlagémons qui s'allonge avec tes exploits.
+      listTitle: Shlagémons qui partagent l'XP
+      summary: "{count} / {slots} Shlagémons. Réserve : {pool} % de l'XP du combat, partagée entre eux."
+      share: Chacun reçoit {share} % de l'XP.
+      level: Niv. {lvl}
+      active: (actif, garde son XP normale)
+      remove: Retirer {name} du Multi-EXP
+      freeSlot: Emplacement libre
+      edit: Choisir les Shlagémons
+      lockedSlots: '{n} emplacement(s) restent à débloquer avec les objectifs ci-dessous.'
+      objectivesTitle: Objectifs pour ajouter un Shlagémon
+      done: Objectif atteint
+      todo: Objectif en cours
+      pickerTitle: 'Multi-EXP : {count} / {slots}'
+      objectives:
+        captures: Posséder {n} Shlagémons
+        kings: Battre {n} rois
+        badge: Gagner le badge {name}
+        rarity: Avoir un Shlagémon de rareté 100
+        shiny: Posséder {n} Shlagémons shiny
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -1658,8 +1700,8 @@ data:
       details: Redonne {hp} points de vie à votre Shlagémon actif pendant le combat.
     multiExp:
       name: Multi-EXP
-      description: Partage l'XP avec un Shlagémon.
-      details: Permet de partager {percent}% de l'XP gagnée en combat avec le Shlagémon porteur.
+      description: Partage l'XP des combats avec une liste de Shlagémons.
+      details: Chaque Shlagémon de la liste reçoit jusqu'à {percent}% de l'XP gagnée en combat. Remplis des objectifs pour ajouter des Shlagémons.
     thunderStone:
       name: Pierre Foutre
       description: Permet certaines évolutions de type électrique.
@@ -2960,6 +3002,8 @@ stores:
     toast:
       shiny: '{name} est maintenant chromatique !'
       normal: '{name} redevient normal !'
+  multiExp:
+    newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

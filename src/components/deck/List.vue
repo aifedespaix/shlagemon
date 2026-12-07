@@ -12,11 +12,11 @@ const filter = useDeckFilterStore()
 const { t } = useI18n()
 const sortOptions = [
   {
-    label: t('components.deck.DeckList.sort.name'),
+    label: t('components.deck.List.sort.name'),
     value: 'name',
   },
   {
-    label: t('components.deck.DeckList.sort.type'),
+    label: t('components.deck.List.sort.type'),
     value: 'type',
   },
 ]
@@ -57,7 +57,7 @@ const displayed = computed(() => {
         />
         <UiSearchInput
           v-model="filter.search"
-          :placeholder="t('components.deck.DeckList.search')"
+          :placeholder="t('components.deck.List.search')"
           class="flex-1"
         />
       </div>

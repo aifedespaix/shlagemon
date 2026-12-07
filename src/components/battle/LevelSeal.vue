@@ -85,13 +85,16 @@ const tooltip = computed(() => {
 
 <style scoped>
 .seal {
-  position: relative;
+  /* Onglet collé au coin haut-gauche de la carte : seul le coin bas-droit est arrondi. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+  width: var(--seal-w, 34px);
+  height: var(--seal-h, 34px);
+  border-radius: 0 0 12px 0;
   background: var(--sc-ally-solid);
   color: #fff;
   line-height: 1;
@@ -104,33 +107,29 @@ const tooltip = computed(() => {
 .seal::after {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: 0 -6px -6px 0;
 }
 .seal:focus-visible {
   outline: 3px solid rgb(var(--brand-solid));
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 .seal small {
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
 .seal b {
-  font-size: 12px;
-  margin-top: -2px;
+  font-size: 14px;
+  margin-top: -1px;
 }
-/* Pastille d'alerte : dans le coin haut-gauche, loin de la ball et du bouton détails. */
+/* Alerte : petite icône dans le coin bas-droit de l'onglet, sans pastille supplémentaire. */
 .flag {
   position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 14px;
-  height: 14px;
-  padding: 1px;
-  border-radius: 50%;
-  box-sizing: border-box;
-  background: var(--sc-glass-strong, #fff);
-  color: var(--sc-danger, #7f1d1d);
-  box-shadow: 0 0 0 1px var(--sc-type-edge, rgba(15, 23, 42, 0.25));
+  right: 2px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  color: #fff;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
 }
 </style>
