@@ -78,6 +78,26 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
       <!-- Pointe pleine de la couleur du camp : prolonge le contour vers le sprite (ennemi → droite, joueur → gauche). -->
       <i class="pointer" aria-hidden="true" />
       <div class="clip">
+        <!-- Ligne du nom : pleine largeur à côté de l'onglet de niveau, sur 2 lignes au plus. -->
+        <div class="head">
+          <BattleLevelSeal
+            :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
+            :level="mon.lvl"
+            :side="side"
+            :difficulty="difficulty"
+          />
+          <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <button
+            v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
+            type="button"
+            class="info-dot"
+            :aria-label="t('components.battle.Shlagemon.infoTooltip')"
+            @click.stop="openInfo"
+          >
+            <span class="i-carbon-information" aria-hidden="true" />
+          </button>
+        </div>
+
         <div
           class="gauge"
           role="progressbar"
@@ -94,34 +114,14 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
         </div>
 
         <div class="body">
-          <div class="row">
-            <BattleLevelSeal
-              :class="{ pop: reaction === 'xp' && activeReaction === 'xp' }"
-              :level="mon.lvl"
-              :side="side"
-              :difficulty="difficulty"
-            />
-            <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
-            <!-- Mobile : les PV remontent sur la ligne du nom, la ligne des pastilles disparaît. -->
-            <span class="hp hp-inline"><b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b></span>
-            <button
-              v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
-              type="button"
-              class="info-dot"
-              :aria-label="t('components.battle.Shlagemon.infoTooltip')"
-              @click.stop="openInfo"
-            >
-              <span class="i-carbon-information" aria-hidden="true" />
-            </button>
-          </div>
+          <span class="hp">
+            <small>{{ t('components.battle.InfoCard.hp') }}</small>
+            <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
+          </span>
           <div class="row chips">
             <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
             <ShlagemonOwnedBall v-if="owned" :shiny="owned.shiny" :rarity="owned.rarity" />
             <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
-            <span class="hp">
-              <small>{{ t('components.battle.InfoCard.hp') }}</small>
-              <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
-            </span>
           </div>
         </div>
 
@@ -215,7 +215,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   place-items: center;
   width: 20px;
   height: 20px;
-  margin-left: auto;
   border-radius: 6px;
   color: var(--sc-fg-muted);
   font-size: 17px;
@@ -233,9 +232,15 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 1px;
 }
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--seal-h);
+  padding: 3px 8px 3px calc(var(--seal-w) + 6px);
+}
 .gauge {
   position: relative;
-  margin-left: var(--seal-w);
   height: 9px;
   background: color-mix(in srgb, var(--gauge) 18%, var(--sc-track-base));
 }
@@ -267,11 +272,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 6px 8px 7px;
-}
-.row:first-child {
-  min-height: 22px;
-  padding-left: calc(var(--seal-w) - 8px + 6px);
+  padding: 3px 8px 6px;
 }
 .row {
   display: flex;
@@ -286,17 +287,24 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   animation: seal-pop 0.5s ease;
 }
 .name {
-  overflow: hidden;
+  flex: 1;
+  min-width: 0;
   font-weight: 800;
   font-size: 14px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.15;
+  /* Nom entier : retour à la ligne (2 lignes max), jamais de « … » sauf nom démesuré. */
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 .hp {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 3px;
-  margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
 .hp small {
@@ -305,7 +313,8 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   color: var(--sc-fg-muted);
 }
 .hp b {
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 700;
 }
 .chip {
   border-radius: 999px;
@@ -403,29 +412,15 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   }
 }
 
-.hp-inline {
-  display: none;
-}
 @container scene (max-width: 699px) {
-  /* Densité « réduite » : nom, niveau, PV sur une seule ligne. */
+  /* Densité « réduite » : nom, jauge, PV ; la ligne des pastilles disparaît. */
   .chips {
     display: none;
-  }
-  .hp-inline {
-    display: flex;
-    margin-left: auto;
-  }
-  .hp-inline + .info-dot {
-    margin-left: 0;
   }
 }
 @container scene (max-width: 380px) {
   .info-card {
     --card-w: 200px;
-  }
-  /* Petite carte : le « PV » disparaît pour que le chiffre ne soit jamais tronqué. */
-  .hp small {
-    display: none;
   }
 }
 @container scene (min-width: 700px) {
@@ -447,10 +442,14 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
     font-size: 16px;
   }
   .hp b {
-    font-size: 15px;
+    font-size: 12px;
+  }
+  .head {
+    padding-right: 10px;
+    padding-left: calc(var(--seal-w) + 8px);
   }
   .body {
-    padding: 8px 10px 9px;
+    padding: 4px 10px 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
