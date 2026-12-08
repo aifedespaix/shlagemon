@@ -1,0 +1,60 @@
+---
+id: vladimir-putain
+nom: Vladimir Putain
+reference: Vladimir Poutine
+jeu-de-mot: « Poutine » devient « Putain »
+role: Roi du Lac aux Relous (zone 65), puis client du bar de Clitoland
+visuel: voir le portrait
+---
+
+## 1. La cible
+
+L'invasion de l'Ukraine en 2022, présentée comme une « opération militaire
+spéciale » de trois jours. Les annexions « historiques ». Les opposants qui
+tombent des fenêtres ou meurent en prison (Navalny, 2024). Les élections à
+plus de 85 %. Le mandat d'arrêt de la CPI (2023).
+Contradiction centrale : il présente chaque agression comme une défense, et
+chaque vol comme un retour à la maison.
+
+## 2. Caractère
+
+- Froid, calme, menaçant sans élever la voix.
+- Révisionniste : tout a « toujours été à lui ».
+- Veut : reprendre ce qu'il croit lui appartenir. Craint : de perdre la face.
+
+## 3. Voix
+
+En combat, il parle russe (convention actuelle du jeu). Au bar, en français :
+euphémismes militaires (« opération spéciale », « rapprochement »,
+« référendum »), menaces polies sur les fenêtres.
+
+## 4. Gags récurrents
+
+- Les fenêtres et les balcons.
+- L'opération de trois jours qui dure des années.
+- Les élections à 98 % avec un seul inscrit.
+
+## 5. Dans le jeu
+
+- Avant le combat : en russe.
+- Au bar : s'empare de ton tabouret « historiquement ».
+
+## 6. Relations
+
+- Donald Trompe : un admirateur utile.
+- Gérard Despoivrieu : lui a donné un passeport.
+- Marine Lahaine : un ancien prêt, on n'en parle plus.
+
+## 7. Répliques de référence
+
+Au bar : « Ce n'est pas une bagarre de bar. C'est une opération spéciale de
+rapprochement de tabourets. »
+À vérifier : les répliques russes en combat (sens et grammaire), certaines
+semblent mal formées.
+Modèles :
+
+- « Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore. »
+
+## 8. Lignes rouges
+
+Jamais de blague sur les Ukrainiens ni sur les victimes de la guerre.

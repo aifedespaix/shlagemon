@@ -315,6 +315,13 @@ components:
         '1': No way... you beat me! I'm gonna drink.
         '2': Fine, you win. But your Shlagémon looks like a stovepipe.
         '3': Here, take my cash. It smells like tuna, sorry.
+    KingPotionButton:
+      label: King potion
+      hold: Hold 1 s
+      hint: 'Hold 1 s (K key): heal or damage, once per battle'
+      used: Used
+      heal: Heal +{amount}
+      hit: Damage −{amount}
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -1980,13 +1987,13 @@ data:
       details: An ultra-distilled shlag brew swirling with rainbow foam that refills every drop of your active Shlagémon's HP bar instantly.
   kings:
     plaine-kekette:
-      dialogBefore: Hey, if you win I'll treat you to breakfast!
-      dialogAfter: Fine, you won. I'll invite you for that breakfast!
-      dialogDefeat: What a loser, you're buying me an epic breakfast!
+      dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
+      dialogAfter: Fine, I lost. It's immigration's fault. And the heatwave's. Which doesn't exist, by the way.
+      dialogDefeat: I said so! Nobody listens to me but I was right! Cut the mic, we're going to commercials!
     bois-de-bouffon:
-      dialogBefore: This is my turf and you've got way too much hair to pass.
-      dialogAfter: You smashed me good! I'll wash my hair and come back stronger!
-      dialogDefeat: I'm gonna make you eat your hair, you little punk!
+      dialogBefore: "I'm Androu Tarte. Top Shlag. Real men are bald, and you've got way too much hair: you're stuck in the Matrix. My course to escape it is 49.99 a month."
+      dialogAfter: Impossible. A guy with hair beat me. The Matrix is attacking me. I'm going back to Romania, my lawyer is waiting.
+      dialogDefeat: You lost! Shave your head, buy my course and come back when you're a man. A man as defined in my terms of sale.
     chemin-du-slip:
       dialogBefore: Come into my cave if you dare.
       dialogAfter: Your victory won't last, I'm heading back to jail.

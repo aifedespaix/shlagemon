@@ -39,6 +39,7 @@ const info = useZoneInfoStore()
           <CharacterImage
             :id="props.trainer.character.id"
             :alt="props.trainer.character.name"
+            :icon="props.trainer.character.icon"
             class="max-h-full max-w-full object-contain"
           />
         </div>

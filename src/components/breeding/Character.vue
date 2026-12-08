@@ -11,7 +11,7 @@ const props = defineProps<Props>()
 <template>
   <div class="h-full flex flex-col">
     <div class="w-full flex-1 overflow-hidden">
-      <CharacterImage :id="props.character.id" :alt="props.character.name" class="h-full w-full object-contain" />
+      <CharacterImage :id="props.character.id" :alt="props.character.name" :icon="props.character.icon" class="h-full w-full object-contain" />
     </div>
 
     <UiTypingText

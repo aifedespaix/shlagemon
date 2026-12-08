@@ -1,0 +1,58 @@
+---
+id: ondejeune
+nom: Ondejeune
+reference: Ondine, championne d'arène Pokémon (hypothèse, à confirmer par aife)
+jeu-de-mot: « Ondine » + « on déjeune » : elle ne parle que de petit déjeuner
+role: ancienne reine de la Plaine Kékette, remplacée par Pascal Proute ; future habituée du bar
+visuel: rousse à couettes, bretelles, mine blasée
+---
+
+## 1. La cible
+
+Exception à la règle du jeu : ce n'est pas une figure problématique mais une
+parodie Pokémon, la championne « eau » réduite à une ado blasée qui pense à
+manger. Premier roi, donc roi tutoriel : la satire est légère.
+Contradiction centrale : elle joue la dure, mais tout finit en invitation au
+petit déj.
+
+## 2. Caractère
+
+- Ado blasée, soupire avant de parler.
+- Mauvaise perdante, mais vite consolée par la nourriture.
+- Veut : son petit déj. Craint : qu'on la prenne pour une débutante.
+
+## 3. Voix
+
+Phrases courtes, langage d'ado (« de ouf », « grave »). Ramène tout au petit
+déjeuner. Jamais de grands discours.
+
+## 4. Gags récurrents
+
+- Le petit déj comme enjeu de chaque combat.
+- Elle n'a jamais payé le petit déj promis.
+
+## 5. Dans le jeu
+
+- Avant le combat : pari sur un petit déj.
+- Après sa défaite : promet le petit déj, ne le paie jamais.
+
+## 6. Relations
+
+- Caillou : collègue de la première heure, ils se disputent les croissants.
+
+## 7. Répliques de référence
+
+En jeu : « Coucou, si tu gagnes, je te paye le petit déjeuné ! »
+(faute d'orthographe à corriger : « déjeuner »).
+Modèles :
+
+- « T'as gagné ? Ok. Le petit déj, c'est demain. Comme hier. »
+
+## 8. Lignes rouges
+
+Personnage mineur d'apparence : rien de sexuel.
+
+## Décision (aife, 8 décembre 2026)
+
+Parodie Pokémon, pas cohérente comme roi : retiré des rois, à garder comme
+personnage de bar.

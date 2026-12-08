@@ -1,0 +1,14 @@
+fr:
+  label: Potion du roi
+  hold: Maintiens 1 s
+  hint: 'Maintiens 1 s (touche K) : soin ou dégâts, une seule fois par combat'
+  used: Utilisée
+  heal: 'Soin +{amount}'
+  hit: 'Dégâts −{amount}'
+en:
+  label: King potion
+  hold: Hold 1 s
+  hint: 'Hold 1 s (K key): heal or damage, once per battle'
+  used: Used
+  heal: 'Heal +{amount}'
+  hit: 'Damage −{amount}'

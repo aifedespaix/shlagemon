@@ -1,12 +1,12 @@
 en:
   plaine-kekette:
-    dialogBefore: "Hey, if you win I'll treat you to breakfast!"
-    dialogAfter: "Fine, you won. I'll invite you for that breakfast!"
-    dialogDefeat: "What a loser, you're buying me an epic breakfast!"
+    dialogBefore: "We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here."
+    dialogAfter: "Fine, I lost. It's immigration's fault. And the heatwave's. Which doesn't exist, by the way."
+    dialogDefeat: "I said so! Nobody listens to me but I was right! Cut the mic, we're going to commercials!"
   bois-de-bouffon:
-    dialogBefore: "This is my turf and you've got way too much hair to pass."
-    dialogAfter: "You smashed me good! I'll wash my hair and come back stronger!"
-    dialogDefeat: "I'm gonna make you eat your hair, you little punk!"
+    dialogBefore: "I'm Androu Tarte. Top Shlag. Real men are bald, and you've got way too much hair: you're stuck in the Matrix. My course to escape it is 49.99 a month."
+    dialogAfter: "Impossible. A guy with hair beat me. The Matrix is attacking me. I'm going back to Romania, my lawyer is waiting."
+    dialogDefeat: "You lost! Shave your head, buy my course and come back when you're a man. A man as defined in my terms of sale."
   chemin-du-slip:
     dialogBefore: Come into my cave if you dare.
     dialogAfter: "Your victory won't last, I'm heading back to jail."
@@ -81,13 +81,13 @@ en:
     dialogDefeat: "I'm passing a law to ban losers like you from roaming these pastures!"
 fr:
   plaine-kekette:
-    dialogBefore: 'Coucou, si tu gagnes, je te paye le petit déjeuné !'
-    dialogAfter: "Ok, ok, tu as gagné, je vais t'inviter pour ce petit déj !"
-    dialogDefeat: "Mais quel grosse merde, tu vas me payer un petit déj' de ouf !"
+    dialogBefore: "On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives."
+    dialogAfter: "Bon, j'ai perdu. C'est la faute de l'immigration. Et de la canicule. Qui n'existe pas, d'ailleurs."
+    dialogDefeat: "Je l'avais dit ! Personne ne m'écoute mais j'avais raison ! Coupez-lui le micro, on passe à la pub !"
   bois-de-bouffon:
-    dialogBefore: "Ici, c'est ma street, et tu as trop de cheveux pour pouvoir continuer ton chemin."
-    dialogAfter: "Tu m'as bien déglingué, bravo ! Je vais aller me faire un shampoing et je reviendrai bien plus fort !"
-    dialogDefeat: Je vais te faire bouffer tes cheveux espèce de sous merde !
+    dialogBefore: "Moi c'est Androu Tarte. Top Shlag. Les vrais hommes sont chauves, toi t'as trop de cheveux : t'es dans la Matrice. Ma formation pour en sortir, c'est 49,99 par mois."
+    dialogAfter: "Impossible. Un type avec des cheveux m'a battu. C'est la Matrice qui m'attaque. Je retourne en Roumanie, mon avocat m'attend."
+    dialogDefeat: 'Perdu ! Rase-toi la tête, achète ma formation et reviens quand tu seras un homme. Un homme selon mes conditions générales de vente.'
   chemin-du-slip:
     dialogBefore: "Entres dans ma grotte si tu l'oses."
     dialogAfter: 'Ta victoire ne sera que temporaire, je retourne en garde à vue.'

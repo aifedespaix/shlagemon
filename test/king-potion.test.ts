@@ -106,13 +106,13 @@ describe('king potion', () => {
       props: { enemy },
       global: {
         plugins: [pinia],
-        stubs: ['UiButton'],
+        directives: { tooltip: {} },
       },
     })
     const spy = vi.spyOn(store, 'activate')
-    await wrapper.trigger('pointerdown')
+    await wrapper.get('button').trigger('pointerdown')
     vi.advanceTimersByTime(1000)
-    await wrapper.trigger('pointerup')
+    await wrapper.get('button').trigger('pointerup')
     expect(spy).toHaveBeenCalled()
     vi.useRealTimers()
   })
