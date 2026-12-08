@@ -3,7 +3,7 @@ id: ondejeune
 nom: Ondejeune
 reference: Ondine, championne d'arène Pokémon (hypothèse, à confirmer par aife)
 jeu-de-mot: « Ondine » + « on déjeune » : elle ne parle que de petit déjeuner
-role: Reine de la Plaine Kékette (zone 1), premier roi du jeu
+role: ancienne reine de la Plaine Kékette, remplacée par Pascal Proute ; future habituée du bar
 visuel: rousse à couettes, bretelles, mine blasée
 ---
 
@@ -52,6 +52,7 @@ Modèles :
 
 Personnage mineur d'apparence : rien de sexuel.
 
-## Question ouverte
+## Décision (aife, 8 décembre 2026)
 
-Garder ce roi tutoriel tel quel, ou le refondre en figure problématique ?
+Parodie Pokémon, pas cohérente comme roi : retiré des rois, à garder comme
+personnage de bar.

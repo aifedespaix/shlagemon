@@ -2,8 +2,8 @@ import type { Character } from '~/type/character'
 import type { SavageZoneId } from '~/type/zone'
 import type { BaseShlagemon, I18nKey, Trainer } from '~/types'
 import { aliceCordonbleu } from './characters/alice-cordonbleu'
+import { androuTarte } from './characters/androu-tarte'
 import { bouba } from './characters/bouba'
-import { caillou } from './characters/caillou'
 import { charlesManoir } from './characters/charles-manoir'
 import { donaldTrompe } from './characters/donald-trompe'
 import { elisabethBorgne } from './characters/elisabeth-borgne'
@@ -16,7 +16,7 @@ import { marcon } from './characters/marcon'
 import { marineLahaine } from './characters/marine-lahaine'
 import { moniqueCerisier } from './characters/monique-cerisier'
 import { norman } from './characters/norman'
-import { ondejeune } from './characters/ondejeune'
+import { pascalProute } from './characters/pascal-proute'
 import { picassos } from './characters/picassos'
 import { siphanus } from './characters/siphanus'
 import { thaisDescufion } from './characters/thais-descufion'
@@ -183,7 +183,7 @@ function _createStaticShlags(_zoneId: SavageZoneId) {
 export const kings: Kings = {
   'plaine-kekette': {
     id: 'king-plaine-kekette',
-    character: ondejeune,
+    character: pascalProute,
     reward: getZoneMaxLevel('plaine-kekette'),
     dialogBefore: 'data.kings.plaine-kekette.dialogBefore',
     dialogAfter: 'data.kings.plaine-kekette.dialogAfter',
@@ -195,7 +195,7 @@ export const kings: Kings = {
   },
   'bois-de-bouffon': {
     id: 'king-bois-de-bouffon',
-    character: caillou,
+    character: androuTarte,
     dialogBefore: 'data.kings.bois-de-bouffon.dialogBefore',
     dialogAfter: 'data.kings.bois-de-bouffon.dialogAfter',
     dialogDefeat: 'data.kings.bois-de-bouffon.dialogDefeat',
