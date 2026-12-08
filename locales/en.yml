@@ -23,7 +23,7 @@ components:
       debug:
         finish: Finish the arena instantly
     SelectionModal:
-      title: "Duel {n}: against {name}"
+      title: 'Duel {n}: against {name}'
       hint: Winning types come first. Tap a Shlagemon to pick it.
       close: Close
       sort: Sort the list
@@ -41,7 +41,7 @@ components:
     TeamBuilder:
       title: Build your team
       hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
-      tally: "{good} advantages, {bad} disadvantages"
+      tally: '{good} advantages, {bad} disadvantages'
       choose: Choose
       change: Change
       duel: Duel {n} of {total}
@@ -58,14 +58,14 @@ components:
       confirmText: Duels already won are not kept. You can start again.
       keepGoing: Keep fighting
     ResultView:
-      winTitle: "{name} obtained!"
+      winTitle: '{name} obtained!'
       winText: Arena cleared in {n} duels.
       capTitle: Capture level
       capText: You will be able to catch Shlagemon up to level
       collect: Collect the badge
       loseTitle: Defeat in duel {n} of {total}
       quitTitle: Arena abandoned
-      loseText: "{n} of {total} duel(s) won. Your team is kept."
+      loseText: '{n} of {total} duel(s) won. Your team is kept.'
       causeTitle: Why duel {n} failed
       tip: Try "Auto" to rebuild the team from types.
       retry: Retry with the same team
@@ -75,7 +75,7 @@ components:
       lose: Lost
       skipped: Not played
       cause:
-        bad: "{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}."
+        bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
       challengeTitle: Challenge {n} cleared!
@@ -83,8 +83,8 @@ components:
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
-      ruleDuels: "{n} duels in a row, one Shlagemon per duel."
-      ruleAuto: "Automatic battle: no potions or manual attacks, potion bonuses are disabled."
+      ruleDuels: '{n} duels in a row, one Shlagemon per duel.'
+      ruleAuto: 'Automatic battle: no potions or manual attacks, potion bonuses are disabled.'
       ruleLose: Lose a single duel and it's a defeat.
       foes: Your opponents
       level: Lv {n}
@@ -135,7 +135,7 @@ components:
       bonus: Catch ×{n}
       guaranteed: Guaranteed catch
       none: No Shlageball in stock. Buy some at the shop.
-      infoTarget: "Foe lvl {level}: equip a strong enough ball."
+      infoTarget: 'Foe lvl {level}: equip a strong enough ball.'
       upTo: Catches up to lvl {level}
       anyLevel: Catches at any level
       tooWeak: Too weak for a lvl {level}
@@ -161,7 +161,7 @@ components:
         rarity: Rarity
       escaped: Escaped…
       caught: Caught!
-      tooWeak: "Ball too weak for a lvl {level}: equip a {ball}"
+      tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
       tooWeakGeneric: Ball too weak for this level, equip a stronger ball
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
@@ -169,7 +169,7 @@ components:
       captured: You captured {name}!
       fail: Missed!
     DiseaseBadge:
-      tooltip: "Sick: {n} battles remaining"
+      tooltip: 'Sick: {n} battles remaining'
     EffectBadge:
       attack: Your attack is boosted for {remaining} more
       defense: Your defense is boosted for {remaining} more
@@ -183,7 +183,7 @@ components:
       debug:
         skip: Instantly defeat
       zoneChallenge: Challenge the zone's {label}
-      locked: "{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}"
+      locked: '{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}'
       defeatedMale: King defeated
       defeatedFemale: Queen defeated
     Main:
@@ -192,7 +192,7 @@ components:
         missing: You haven't captured all Shlagemon in the area
       winTooltip: You defeated {n} Shlagemon in this area
       zoneMons: Zone Shlagemons
-      kingProgress: "Wins before you can challenge the king or queen: {n} / {max}"
+      kingProgress: 'Wins before you can challenge the king or queen: {n} / {max}'
     Round:
       vs: VS
       status:
@@ -218,7 +218,7 @@ components:
       defeat: Defeat...
       queen: queen
       king: king
-      zoneKingChallenge: "Challenge: zone {label}"
+      zoneKingChallenge: 'Challenge: zone {label}'
       reward: +{amount} Shlagidiamonds
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
@@ -232,7 +232,7 @@ components:
       levelShort: LV
     LevelSeal:
       level: Level {n}
-      hint: "Level {n}, difficulty: {label}. Details on hover or tap."
+      hint: 'Level {n}, difficulty: {label}. Details on hover or tap.'
       hintPlain: Level {n}. Details on hover or tap.
       difficulty:
         title: Difficulty
@@ -253,7 +253,7 @@ components:
       clicksValue: ≈ {n} per second
       clicksNone: none
       clicksCannot: not even full speed is enough
-      seconds: "{n} s"
+      seconds: '{n} s'
       never: never
     KingScouting:
       title: Scouting report
@@ -264,8 +264,8 @@ components:
       average: avg. rarity {rarity} · ×{x}
       boost: stats ×{x}
       level: Lv{lvl}
-      monLabel: "{name}, level {lvl}, rarity {rarity}"
-      candidate: "{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”."
+      monLabel: '{name}, level {lvl}, rarity {rarity}'
+      candidate: '{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”.'
       send: Send it
       verdict:
         ahead:
@@ -301,43 +301,46 @@ components:
         type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.
     TrainerActor:
       start:
-        "1": Get ready to eat dust. And my underwear, too.
-        "2": Your mom said you suck. She said something else, but you don't wanna know.
-        "3": Haven't washed since Monday. Neither has my Shlagémon. Good luck.
+        '1': Get ready to eat dust. And my underwear, too.
+        '2': Your mom said you suck. She said something else, but you don't wanna know.
+        '3': Haven't washed since Monday. Neither has my Shlagémon. Good luck.
       hit:
-        "1": Yeah! Right in the nuts!
-        "2": Go buddy, let him smell your armpits!
-        "3": He's crying already, look at him!
-        "4": Hit harder, I bet my rent on this!
+        '1': Yeah! Right in the nuts!
+        '2': Go buddy, let him smell your armpits!
+        '3': He's crying already, look at him!
+        '4': Hit harder, I bet my rent on this!
       hurt:
-        "1": My Shlagémon is hurt? So is my soul.
-        "2": Ouch! That wasn't in the contract!
-        "3": Cheater! Your Shlagémon smells like cheese!
+        '1': My Shlagémon is hurt? So is my soul.
+        '2': Ouch! That wasn't in the contract!
+        '3': Cheater! Your Shlagémon smells like cheese!
       ko:
-        "1": NO! My baby! He hadn't even finished his kebab!
-        "2": He had two life credits left, you bastard!
-        "3": I'm telling my mom, she's the mayor!
+        '1': NO! My baby! He hadn't even finished his kebab!
+        '2': He had two life credits left, you bastard!
+        '3': I'm telling my mom, she's the mayor!
       you:
-        "1": Even your mom would do better. And she's in pajamas.
-        "2": Haha! Back to your basement, Mike.
-        "3": You're not bad, you're just... no, yeah, you're bad.
+        '1': Even your mom would do better. And she's in pajamas.
+        '2': Haha! Back to your basement, Mike.
+        '3': You're not bad, you're just... no, yeah, you're bad.
       lose:
-        "1": No way... you beat me! I'm gonna drink.
-        "2": Fine, you win. But your Shlagémon looks like a stovepipe.
-        "3": Here, take my cash. It smells like tuna, sorry.
+        '1': No way... you beat me! I'm gonna drink.
+        '2': Fine, you win. But your Shlagémon looks like a stovepipe.
+        '3': Here, take my cash. It smells like tuna, sorry.
     KingPotionButton:
       label: King potion
       hold: Hold 1 s
-      hint: "Hold 1 s (K key): heal or damage, once per battle"
+      hint: 'Hold 1 s (K key): heal or damage, once per battle'
       used: Used
       heal: Heal +{amount}
       hit: Damage −{amount}
+    PotionFx:
+      heal: King potion · Heal
+      hit: King potion · Damage
     SpeedToggle:
       label: Battle speed ×{n}, tap to change
       hint: Speed up the fight. Potions and items keep their real-time cooldown.
   deck:
     Detail:
-      evolution: "Evolution:"
+      evolution: 'Evolution:'
       level: lvl {n}
     List:
       search: Search
@@ -441,7 +444,7 @@ components:
           responses:
             next: Continue
         step2:
-          text: "Let me tell you about a curious item: the Cuck Ring."
+          text: 'Let me tell you about a curious item: the Cuck Ring.'
           responses:
             back: Back
             next: Continue
@@ -451,7 +454,7 @@ components:
             back: Back
             next: Continue
         step4:
-          text: "It makes each attack unpredictable: double damage or healing the foe instead."
+          text: 'It makes each attack unpredictable: double damage or healing the foe instead.'
           responses:
             back: Back
             next: Continue
@@ -546,12 +549,12 @@ components:
           responses:
             next: Continue
         step2:
-          text: "As {name}, I am proud of you. To help you on your adventure, I will give you a very special item: the Multi-EXP."
+          text: 'As {name}, I am proud of you. To help you on your adventure, I will give you a very special item: the Multi-EXP.'
           responses:
             back: Back
             next: Continue
             valid: Thanks!
-          unlocked: "As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP."
+          unlocked: 'As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP.'
           locked: "As {name}, I am proud of you. Beat the Village Paume arena and I'll give you the Multi-EXP: it shares your battle XP with your other Shlagémons."
         step3:
           text: Have a Shlagemon hold it and it will receive half the experience earned in battle.
@@ -605,7 +608,7 @@ components:
             back: Back
             next: So what do I do?
         scouting:
-          text: "Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated."
+          text: 'Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated.'
           responses:
             back: Back
             next: Continue
@@ -793,7 +796,7 @@ components:
         step1:
           text: Impressive! You've captured at least {count} Shlagemons.
         step2:
-          text: "Here is a unique item: {name}."
+          text: 'Here is a unique item: {name}.'
         step3:
           text: It increases the holder's {stat} by {percent}%.
         step4:
@@ -840,7 +843,7 @@ components:
             back: Back
             valid: On my way!
       reward:
-        toast: "{badge} obtained! Capture limit raised to level {level}."
+        toast: '{badge} obtained! Capture limit raised to level {level}.'
     LaboratoryFinaleInvitationDialog:
       steps:
         step1:
@@ -895,7 +898,7 @@ components:
         step3:
           text: You have {slots} slot(s) out of {max}. Each objective you complete (captures, kings, badges, rarity, shinies) adds one and grows the pool.
         step4:
-          text: "My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time."
+          text: 'My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time.'
   egg:
     BoxModal:
       title: Egg box
@@ -937,23 +940,23 @@ components:
       achievements: Achievements
       zones: Zones
       dex: Shlagedex
-      expand: "Expand: {panel}"
-      collapse: "Collapse: {panel}"
+      expand: 'Expand: {panel}'
+      collapse: 'Collapse: {panel}'
       close: Close
       railLabel: Tools
       railCollapse: Collapse the column
       railExpand: Expand the column
-      fold: "Fold: {panel}"
-      unfold: "Unfold: {panel}"
-      fullHeight: "Full height: {panel}"
+      fold: 'Fold: {panel}'
+      unfold: 'Unfold: {panel}'
+      fullHeight: 'Full height: {panel}'
       restoreSplit: Share the height
       resizeHandle: Resize the panels (double-click to reset)
       swipeExpand: Expand
       swipeCollapse: Collapse
-      dexCount: "{owned} of {total} Shlagemons owned"
+      dexCount: '{owned} of {total} Shlagemons owned'
       dexCountHint: See missing Shlagemons
-      sortAscending: "Ascending sort: click to reverse"
-      sortDescending: "Descending sort: click to reverse"
+      sortAscending: 'Ascending sort: click to reverse'
+      sortDescending: 'Descending sort: click to reverse'
     Header:
       title: Shlagemon - It smells very strong
       language: Language
@@ -998,7 +1001,7 @@ components:
       exit: Leave
     FightStrip:
       back: Back to the fight
-      hp: "{name} {hp} of {max} HP"
+      hp: '{name} {hp} of {max} HP'
       noEnemy: No enemy
       ko: K.O.
       danger: Danger, low HP
@@ -1020,7 +1023,7 @@ components:
         - You're one step away from a brain fart.
         - Rarely seen someone so pathetic.
       validate: Validate
-      attemptsLeft: "{n} attempts left"
+      attemptsLeft: '{n} attempts left'
       win: You've cracked a Shlag's mind!
       lose: Even a Grimer would have done it
       legend:
@@ -1029,7 +1032,7 @@ components:
         absent: Not in the combination
       selectSlot: Select a slot
     Pairs:
-      attempts: "{n} attempt | {n} attempts"
+      attempts: '{n} attempt | {n} attempts'
     masterMind:
       SelectionModal:
         title: Choose a Shlagemon
@@ -1047,9 +1050,9 @@ components:
       intro1: The Shlagedex bonus increases the final damage of all your Shlagémons! It represents the maximum bonus you could get by capturing all accessible Shlagémons.
       intro2: It is based on the completion rate of this potential Shlagedex as well as your team's average level.
       formula: Bonus = average level × 2 × (completion rate / 100) / 10
-      completion: "Completion:"
-      averageLevel: "Average level:"
-      currentBonus: "Current bonus:"
+      completion: 'Completion:'
+      averageLevel: 'Average level:'
+      currentBonus: 'Current bonus:'
     Inventory:
       search: Search
       sort:
@@ -1066,7 +1069,7 @@ components:
     MiniGame:
       exit: Exit
     PlayerInfos:
-      sick: "Sick: {n} battles left"
+      sick: 'Sick: {n} battles left'
       dex: ShlageDex
       averageLevel: Average level
       bonus: Bonus
@@ -1090,7 +1093,7 @@ components:
       a11y:
         showSpecies: Show species for {name}
         incubateEgg: Incubate the {name} egg
-        eggReady: "{type} egg ready"
+        eggReady: '{type} egg ready'
         eggProgress: Egg progress
       intro: Welcome to the henhouse. Keep an eye on your eggs.
       outro:
@@ -1175,7 +1178,7 @@ components:
         collectEgg: Collect egg
       toast:
         started: Breeding started!
-        finished: "{name} laid an egg, you can collect it now."
+        finished: '{name} laid an egg, you can collect it now.'
         collected: Egg collected!
       a11y:
         openSelector: Choose parent
@@ -1207,7 +1210,7 @@ components:
           - "Mission accomplished: it's full… and it laid an egg!"
           - I gave it all it needed… and bam! An egg.
           - "I didn't do things halfway: here's the egg!"
-          - "I stuffed it completely… result: a nice warm egg."
+          - 'I stuffed it completely… result: a nice warm egg.'
           - Filled with happiness… and here's an egg as a gift!
       changeSelected: Change {name}
     Shlagedex:
@@ -1226,9 +1229,9 @@ components:
         fight: Enter the final battle
         research: Access the research lab
       researchInProgress: Research operations in progress…
-      score: "Score: {value}"
+      score: 'Score: {value}'
       legendaryCountdown:
-        progress: "Analyzed anomalies: {current}/{total}"
+        progress: 'Analyzed anomalies: {current}/{total}'
         active: Legendary signature detected!
       legendaryDialog:
         intro:
@@ -1287,9 +1290,9 @@ components:
         selectTitle: Choose the next Shlagémon
       researchBar:
         title: Legendary research
-        progress: "Progress: {current}/{total}"
-        remaining: "{remaining} points remaining"
-        ready: "Next Taurus: Legendary battle"
+        progress: 'Progress: {current}/{total}'
+        remaining: '{remaining} points remaining'
+        ready: 'Next Taurus: Legendary battle'
         reward: +{amount} ShlagPur per research point
     Bar:
       title: Cybercafé
@@ -1300,11 +1303,11 @@ components:
       backToCounter: Back to the counter
       counter: Counter
       roundTitle: Buy a round
-      roundHint: "A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}"
+      roundHint: 'A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}'
       buyRound: Round
       tooPoor: You are {missing} Shlagidolars short.
       allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
-      named: "{name} cybercafé"
+      named: '{name} cybercafé'
     Factory:
       title: Gigafactory
       exit: Leave the factory
@@ -1314,38 +1317,38 @@ components:
         cta: See the implants
       outro: Come back when you've got cash. Disruption doesn't wait.
       select: Pick a Shlagémon to optimize
-      change: "{name} selected. Change Shlagémon"
+      change: '{name} selected. Change Shlagémon'
       changeShort: Change
       monInfo: Lv. {lvl} · rarity {rarity}
       busy: Busy elsewhere, can't operate on it.
-      totalLabel: "{n} implant levels"
-      spent: "Total invested at the factory: {amount} ({n} levels fitted)"
+      totalLabel: '{n} implant levels'
+      spent: 'Total invested at the factory: {amount} ({n} levels fitted)'
       quips:
         welcome:
-          "1": Put it on the conveyor belt. It stings a bit, that's normal.
-          "2": This Shlagémon has potential. Weak, but potential.
-          "3": I fired every doctor in the factory. It's 10x faster now.
+          '1': Put it on the conveyor belt. It stings a bit, that's normal.
+          '2': This Shlagémon has potential. Weak, but potential.
+          '3': I fired every doctor in the factory. It's 10x faster now.
         buy:
-          "1": "{name} installed. Warranty lasts until the end of the tweet."
-          "2": Implant successful. Well, 80% successful. It was a test.
-          "3": Another level? You're starting to think like me. That's rare.
-          "4": Installed. If it explodes, it was a "rapid unscheduled disassembly".
-          "5": Your Shlagémon is more efficient now. I deleted its days off.
-          "6": Thanks for the money. It funds a rocket to Mars. Next year.
+          '1': '{name} installed. Warranty lasts until the end of the tweet.'
+          '2': Implant successful. Well, 80% successful. It was a test.
+          '3': Another level? You're starting to think like me. That's rare.
+          '4': Installed. If it explodes, it was a "rapid unscheduled disassembly".
+          '5': Your Shlagémon is more efficient now. I deleted its days off.
+          '6': Thanks for the money. It funds a rocket to Mars. Next year.
         max:
-          "1": "{n} levels at once, {cost} cash. You get hypergrowth."
-          "2": "{n} levels. I'd have done 420, but it's a start."
-          "3": "{cost}? That's what my dog's blue check costs. Approved."
+          '1': '{n} levels at once, {cost} cash. You get hypergrowth.'
+          '2': "{n} levels. I'd have done 420, but it's a start."
+          '3': "{cost}? That's what my dog's blue check costs. Approved."
         milestone:
-          "1": "{name} level {n}! Posting it on X. Under my name, obviously."
-          "2": Level {n}. Shall we salute to celebrate? No? People take everything the wrong way.
-          "3": "{name} at level {n}. This Shlagémon is now smarter than my employees. Low bar."
+          '1': '{name} level {n}! Posting it on X. Under my name, obviously.'
+          '2': Level {n}. Shall we salute to celebrate? No? People take everything the wrong way.
+          '3': '{name} at level {n}. This Shlagémon is now smarter than my employees. Low bar.'
         broke:
-          "1": Not enough cash. Go grind. Remote work is for the weak.
-          "2": You're broke. I started with nothing too. Well, with an emerald mine.
-          "3": Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
+          '1': Not enough cash. Go grind. Remote work is for the weak.
+          '2': You're broke. I started with nothing too. Well, with an emerald mine.
+          '3': Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
         critHigh:
-          "1": The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.
+          '1': The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.
   settings:
     AccessibilityTab:
       autoHide:
@@ -1481,7 +1484,7 @@ components:
     Detail:
       equipItemTitle: Equip an item
       allowEvolution: Allow this Shlagemon to evolve?
-      firstCatch: "First capture: {date}"
+      firstCatch: 'First capture: {date}'
       obtainedTimes: Obtained {count} times
       release: Release
       main: Main
@@ -1506,7 +1509,7 @@ components:
       smell: Smell
       title: Shlagemon Info
     EvolutionModal:
-      evolveTitle: "{name} is evolving"
+      evolveTitle: '{name} is evolving'
       question: '"{from}" wants to evolve into "{to}", will you allow it or stop the spread of shlaguitude?'
       alreadyOwned: You already own this evolution
       yes: Yes
@@ -1562,15 +1565,15 @@ components:
     ListItem:
       shiny: Shiny
       legendary: Legendary
-      implants: "{n} implant levels (Gigafactory)"
+      implants: '{n} implant levels (Gigafactory)'
     Stats:
       view: View statistic
     XpBar:
       experience: Experience
     OwnedBall:
       owned: Owned
-      shinyYes: "Shiny: yes"
-      shinyNo: "Shiny: no"
+      shinyYes: 'Shiny: yes'
+      shinyNo: 'Shiny: no'
       rarity: Rarity {n}
       rarityMax: Rarity {n} (max)
     TypeIcon:
@@ -1578,12 +1581,12 @@ components:
       resists: Resists
       strongAgainst: Strong against
       none: none
-      hint: "{name} type"
+      hint: '{name} type'
     RarityGuide:
       boost: stats ×{x}
       what:
         title: Rarity is the real level
-        text: "Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each."
+        text: 'Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each.'
         scale: Stat multiplier by rarity
         example: "Example: a rarity 60 level 30 Shlagémon beats up a rarity 10 level 35 one. You can't grind your way out of low rarity."
       kings:
@@ -1592,7 +1595,7 @@ components:
       farm:
         title: How to pump yours up
         duplicates: Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.
-        lowZones: "Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen."
+        lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
         multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
         multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.
     TypeInfoModal:
@@ -1635,7 +1638,7 @@ components:
       henhouse: Henhouse
       breeding: Breeding
       fightKing: Challenge the {label} of the zone
-      kingDefeated: "{label} defeated!"
+      kingDefeated: '{label} defeated!'
       dojo: Dojo
       laboratory: Laboratory
       shopHint: Buy balls, potions and items
@@ -1648,7 +1651,7 @@ components:
       fightKingHint: A decisive fight awaits
       bar: Cybercafé
       barHint: Chats, mails, games and drinks at the counter
-      barNews: "{n} new | {n} new"
+      barNews: '{n} new | {n} new'
       challenge: Arena challenge
       challengeHint: Stronger opponents, loot boxes to win ({n}/3)
       factory: Gigafactory
@@ -1657,12 +1660,12 @@ components:
       ariaLabel: Village map
   zone:
     MonsModal:
-      title: "{zone} Shlagemons"
+      title: '{zone} Shlagemons'
   pwa:
     InstallBanner:
       title: Install the app?
       chromium_hint: Faster access, offline, fullscreen.
-      ios_hint: "On iOS: add to Home Screen via the Share menu."
+      ios_hint: 'On iOS: add to Home Screen via the Share menu.'
       ios_instructions: "On iPhone/iPad: tap the 'Share' button, then 'Add to Home Screen'."
       later: Later
       install: Install
@@ -1681,18 +1684,18 @@ components:
     Modal:
       locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
       listTitle: Shlagémons sharing the XP
-      summary: "{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them."
+      summary: '{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them.'
       share: Each one gets {share}% of the XP.
       level: Lv. {lvl}
       active: (active, keeps its normal XP)
       remove: Remove {name} from the Multi-EXP
       freeSlot: Free slot
       edit: Choose Shlagémons
-      lockedSlots: "{n} slot(s) left to unlock with the objectives below."
+      lockedSlots: '{n} slot(s) left to unlock with the objectives below.'
       objectivesTitle: Objectives to add a Shlagémon
       done: Objective complete
       todo: Objective in progress
-      pickerTitle: "Multi-EXP: {count} / {slots}"
+      pickerTitle: 'Multi-EXP: {count} / {slots}'
       objectives:
         captures: Own {n} Shlagémons
         kings: Defeat {n} kings
@@ -1706,16 +1709,16 @@ components:
       heard: Already heard
     DrunkChip:
       levels:
-        "1": Tipsy
-        "2": Merry
-        "3": Drunk
-      tooltip: "{level} for {time} more. Tap to drink a coffee and sober up."
+        '1': Tipsy
+        '2': Merry
+        '3': Drunk
+      tooltip: '{level} for {time} more. Tap to drink a coffee and sober up.'
     Scene:
       patrons: Customers at the counter
       status:
-        tip: "{name}, has a tip for you. {teaser}"
-        new: "{name}, has something new to tell. {teaser}"
-        heard: "{name}. {teaser}"
+        tip: '{name}, has a tip for you. {teaser}'
+        new: '{name}, has something new to tell. {teaser}'
+        heard: '{name}. {teaser}'
   home:
     NewGameModal:
       title: Start a new game?
@@ -1727,9 +1730,9 @@ components:
       title: What's new
   pc:
     Chat:
-      you: "You:"
+      you: 'You:'
       seen: Seen
-      typing: "{name} is typing…"
+      typing: '{name} is typing…'
       showAll: Show all
       replies: Possible replies
       nothingNew: Nothing new. Come back once you've made progress.
@@ -1752,7 +1755,7 @@ components:
       tip: Useful tip for you
       back: Back to contacts
       pick: Pick a conversation on the left.
-      roundHint: "A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}"
+      roundHint: 'A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}'
       order: Order a drink
       tooPoor: You are {missing} Shlagidolars short.
     Screen:
@@ -1760,17 +1763,17 @@ components:
       password: Password
       login: Log in
       loggingIn: Logging in…
-      hint: "Cybercafé password: {password}. Same as everywhere since 2004."
+      hint: 'Cybercafé password: {password}. Same as everywhere since 2004.'
       desktop: Desktop
       start: Shlagdows
       logout: Log out
       openApps: Open windows
       unreadShort: unread
       welcome: Welcome, {name}
-      unread: "{n} unread message | {n} unread messages"
+      unread: '{n} unread message | {n} unread messages'
       newMessage: Sent you a message.
       newMail: New mail
-      drunk: "{level}. Tap to drink a coffee and sober up."
+      drunk: '{level}. Tap to drink a coffee and sober up.'
       wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
       apps:
         messenger: Shlag Messenger
@@ -1803,7 +1806,7 @@ components:
     EtronCoin:
       pair: ETRC / Shlagidolar
       live: Live price, updated every 10 s, even while you're away.
-      chart: "Price over the last 15 minutes: {change}"
+      chart: 'Price over the last 15 minutes: {change}'
       wallet: Your wallet
       tokens: ETRC tokens
       value: Resale value
@@ -1812,36 +1815,36 @@ components:
       sell: Sell everything
       bought: Purchase confirmed. Welcome to the community. There are no refunds.
       sold: Sold. {amount} Shlagidolars came back. The rest went to Mars.
-      disclaimer: "Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite."
+      disclaimer: 'Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite.'
       feed: Étron Muscle's posts
       quiet: Étron Muscle hasn't posted about his coin. He's probably buying something.
       verified: Verified account (paid checkmark)
-      lost: "{n} tokens lost in the migration."
+      lost: '{n} tokens lost in the migration.'
       events:
         pump: Pump
         crash: Crash
         migration: Migration
       posts:
         pump:
-          "1": ETRC will be the official currency of Mars. Next year. Buy now.
-          "2": I just bought 420% of ETRC. The math checks out, I did freshman math.
-          "3": My dog liked ETRC. Bullish signal. 🚀
+          '1': ETRC will be the official currency of Mars. Next year. Buy now.
+          '2': I just bought 420% of ETRC. The math checks out, I did freshman math.
+          '3': My dog liked ETRC. Bullish signal. 🚀
         crash:
-          "1": I didn't sell. I optimized my position. Totally different.
-          "2": The price isn't crashing, it's working from home.
-          "3": Panic sellers are banned. Free speech for buyers only.
+          '1': I didn't sell. I optimized my position. Totally different.
+          '2': The price isn't crashing, it's working from home.
+          '3': Panic sellers are banned. Free speech for buyers only.
         migration:
-          "1": Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
-          "2": New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
-          "3": I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
+          '1': Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
+          '2': New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
+          '3': I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
     Mines:
       level: Difficulty
       levels:
         easy: Cow field
         medium: Pasture
         hard: Farm show
-      left: "{n} cow pats left"
-      time: "{n} seconds"
+      left: '{n} cow pats left'
+      time: '{n} seconds'
       restart: New game
       grid: The meadow
       cell: Cell {x}, {y}
@@ -1850,11 +1853,11 @@ components:
       pat: cow pat
       around: empty | 1 cow pat around | {n} cow pats around
       flagMode: Flag mode
-      reward: "Daily bonus:"
+      reward: 'Daily bonus:'
       rewardTaken: Daily bonus already collected for this level.
-      best: "Best: {n} s"
+      best: 'Best: {n} s'
       won: Meadow cleared in {n} s!
-      paid: "Bonus:"
+      paid: 'Bonus:'
       record: New record!
       lost: Splat. You stepped in it. Click the cow pat to start over.
       hint: Open a cell. Right-click, long press or flag mode to plant a flag.
@@ -1873,22 +1876,22 @@ components:
       empty: Nobody has posted yet. Beat a king, they'll come cry here.
       verified: Verified account (paid checkmark)
       new: New
-      reposts: "{n} reposts"
+      reposts: '{n} reposts'
       like: Like, {n}
   lootbox:
     Gift:
       rarity:
-        "0": Normal
-        "1": Rare
-        "2": Epic
-        "3": Legendary
+        '0': Normal
+        '1': Rare
+        '2': Epic
+        '3': Legendary
       currency:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamonds
         shlagpur: Shlagpurs
     Inbox:
       title: Boxes to open
-      box: "{tier}"
+      box: '{tier}'
       open: Open
       replay: Replay the last opening
     OpenModal:
@@ -1900,7 +1903,7 @@ components:
       open: Open the box
       openAria: Open the box
       skip: Skip
-      announce: "You got: {list}."
+      announce: 'You got: {list}.'
     source:
       arena: Arena victory
       arena-challenge: Arena challenge
@@ -1919,9 +1922,9 @@ components:
       level: Lv. {n}
       levelLabel: Level {n}
       then: then
-      nextLevel: "Next level:"
+      nextLevel: 'Next level:'
       wins: ≈ {n} win in your best zone | ≈ {n} wins in your best zone
-      buyOne: "+1"
+      buyOne: '+1'
       buyOneLabel: Buy one level of {name} for {cost}
       buyMax: Max (+{n})
       buyMaxLabel: Buy {n} levels of {name} for {cost}
@@ -1949,12 +1952,12 @@ components:
       max: Max
 composables:
   useFormatDuration:
-    year: "{count} year | {count} years"
-    month: "{count} month | {count} months"
-    day: "{count} day | {count} days"
-    hour: "{count} hour | {count} hours"
-    minute: "{count} minute | {count} minutes"
-    second: "{count} second | {count} seconds"
+    year: '{count} year | {count} years'
+    month: '{count} month | {count} months'
+    day: '{count} day | {count} days'
+    hour: '{count} hour | {count} hours'
+    minute: '{count} minute | {count} minutes'
+    second: '{count} second | {count} seconds'
     and: and
   useChatTime:
     today: Today
@@ -2294,7 +2297,7 @@ data:
     marais-moudugenou:
       dialogBefore: I know when the next Switch is coming out!
       dialogAfter: You crawl out of the swamp victorious, so you'll never learn the release date...
-      dialogDefeat: "EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat."
+      dialogDefeat: 'EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat.'
     forteresse-petmoalfiak:
       dialogBefore: Hear that little voice in your head telling you to lose? That's me. Welcome to my trip—you're not coming out unscathed!
       dialogAfter: What?! Even my twisted speeches didn't faze you? You must be pretty high too...
@@ -2312,7 +2315,7 @@ data:
       dialogAfter: You won. Would you like a slice of cake before you go? No? You're quite right.
       dialogDefeat: Oh, you lost, sweetie. It's nothing. Run along upstairs, and don't tell anyone you came down here.
     route-aguicheuse:
-      dialogBefore: "Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it."
+      dialogBefore: 'Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it.'
       dialogAfter: My halo... Nobody knew. Well, everybody knew. But nobody knew.
       dialogDefeat: Go in peace, my child. And above all, tell no one what happened on this road. It would spoil so many good works.
     vallee-des-chieurs:
@@ -2369,7 +2372,7 @@ data:
         description: Cringeon was once cool. Cringeon spent too much time scratching minor chords at the edge of an extinct volcano. From now on, Cool's not cool wanders with a guitar too big for his wings, freckles crying, and a check shirt that smells wet grass and regrets. His plumage took on a sad rust colour, and his red wick hides a remorseful look, as if he constantly realized that he could have evolved into a legendary raptor, but preferred to release an independent EP. It's always a little cold around him, even in the summer. Its signature capacity, Refrain Getting into trouble, inflicts a deep discomfort on all the arena, reducing the accuracy of enemy attacks as long as they turn their eyes away. He's very good at driving wild Pokémons away… and dating.
         name: Cringeon
       sacdepates:
-        description: "Pasta bag is a living ball of entangled spaghetti, whose long strands form a moving labyrinth. With two piercing eyes in the middle of his pasta, he intimidates anyone who crosses his infernal gaze. His red feet, smooth and glossy, allow him to ride at all speed on his opponents, whom he crushes without mercy in an acute and diabolical laughter. He spends his days painting himself thoroughly with a fine comb, hoping one day to unravel the infinite knot that he has become. It is said that the more tangled his spaghetti, the more formidable he becomes. Talent: Fatal Node — When Pastafreak undergoes a physical attack, he can wrap around the enemy to trap and immobilize."
+        description: 'Pasta bag is a living ball of entangled spaghetti, whose long strands form a moving labyrinth. With two piercing eyes in the middle of his pasta, he intimidates anyone who crosses his infernal gaze. His red feet, smooth and glossy, allow him to ride at all speed on his opponents, whom he crushes without mercy in an acute and diabolical laughter. He spends his days painting himself thoroughly with a fine comb, hoping one day to unravel the infinite knot that he has become. It is said that the more tangled his spaghetti, the more formidable he becomes. Talent: Fatal Node — When Pastafreak undergoes a physical attack, he can wrap around the enemy to trap and immobilize.'
         name: Pastafreak
     05-10:
       aspigros:
@@ -2394,7 +2397,7 @@ data:
         description: A mass of foul mud that drags slowly. Where he passes, nothing grows because of his toxicity. It is made of a toxic mud. He pollutes everything he touches, even the ground becomes sterile. He stinks so much that people vanish just by crossing him. His body is a concentrate of toxins.
         name: Snotto
       ptitocard:
-        description: "Ptitocard is as fragile as a wet and expressive bellboat as an existential crisis in full crisis. His empty, humid and terribly plaintive gaze melts the most hardened hearts - or annoys them deeply, as desired. It flows more than it swim, and its ventral spiral only runs when it has an anxiety attack. He constantly drools, but not in the mouth: it is his whole body that sweats distress. We think it is sad of birth, but some specialists evoke a simple allergy to life. His special capacity, *infinite tear *, causes fatal boredom in the enemy. An opponent who looks at Ptitocard for more than 10 seconds can fall into a coma of deep indifference. Ptitocard dreams of becoming a big champion ... but does nothing for. It is often found floating on the surface of the puddles, wondering if it really deserves to evolve. Spoiler: not sure."
+        description: 'Ptitocard is as fragile as a wet and expressive bellboat as an existential crisis in full crisis. His empty, humid and terribly plaintive gaze melts the most hardened hearts - or annoys them deeply, as desired. It flows more than it swim, and its ventral spiral only runs when it has an anxiety attack. He constantly drools, but not in the mouth: it is his whole body that sweats distress. We think it is sad of birth, but some specialists evoke a simple allergy to life. His special capacity, *infinite tear *, causes fatal boredom in the enemy. An opponent who looks at Ptitocard for more than 10 seconds can fall into a coma of deep indifference. Ptitocard dreams of becoming a big champion ... but does nothing for. It is often found floating on the surface of the puddles, wondering if it really deserves to evolve. Spoiler: not sure.'
         name: Lamewag
     10-15:
       abraquemar:
@@ -2682,7 +2685,7 @@ data:
         description: Its endless language is dragging everywhere and is mainly used to slander. He likes to criticize his opponents until they abandon by weariness.
         name: Gossipbitch
       lecocu:
-        description: "Lecocu always has a sad look: his wife deceives him with all the local trainers. Despite his unlucky love, he cared for others with a disconcerting kindness."
+        description: 'Lecocu always has a sad look: his wife deceives him with all the local trainers. Despite his unlucky love, he cared for others with a disconcerting kindness.'
         name: Cheated
       rhinofaringite:
         description: This sneezed rhinoceros sneezed from the rocks on its enemies. Its nose runs permanently, which makes it as slippery as it is unpredictable.
@@ -3367,7 +3370,7 @@ data:
       gege:
         teaser: He knows the kings' secret. He tells everyone.
         line1: The local king is slapping you around? Of course. He's got a door policy like a posh nightclub, high-end rarity only.
-        line2: "His Shlagémons always have a rarity close to the level of your highest wild zone: twenty below, at worst. The further you go, the fancier he gets."
+        line2: 'His Shlagémons always have a rarity close to the level of your highest wild zone: twenty below, at worst. The further you go, the fancier he gets.'
         line3: What nobody tells you is that wild rarity depends on the highest zone you've unlocked, not the one you're in. Go beat up the low levels with your big guns.
         line4: And recapture species you already own. Each time your Shlagémon gains rarity, but it loses as many levels. You'll have to level it back up, that's the price.
         choices:
@@ -3827,7 +3830,7 @@ data:
         body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
         attachment: free_round_voucher.pdf
       pascal-plateau:
-        subject: "Invitation: The Shlag Hour, live tonight"
+        subject: 'Invitation: The Shlag Hour, live tonight'
         body1: You beat me live on air, so we're inviting you. You'll get thirty seconds to talk. I'll get two hours to interrupt you.
         body2: "Tonight's debate: are there too many wild Shlagémons? Are you for, or for?"
         body3: Attached are your expenses. Don't spend them on air conditioning, heatwaves don't exist.
@@ -3836,12 +3839,12 @@ data:
         subject: Escape the Matrix (-90% tonight only)
         body1: You beat me. That proves one thing. You've got potential. Wasted, but potential.
         body2: My Top Shlag course is 49.99 a month, cancellable by registered letter sent to Romania. My lawyer signs for it.
-        body3: "PS: shave your head before the first module. Hair slows down the mindset."
+        body3: 'PS: shave your head before the first module. Hair slows down the mindset.'
       siphanus-exclu:
-        subject: "🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)"
+        subject: '🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)'
         body1: Hey shlag fam! My sources are certain, the next Switch is coming soon. Very soon. Or later.
         body2: For the exact date, subscribe to my Premium plan at 9.99 a month. Promo code SIPHANUS for 5% off.
-        body3: "*Confirmed by me. Source: me. Smash that like."
+        body3: '*Confirmed by me. Source: me. Smash that like.'
       filou-costume:
         subject: Thank you for the suit
         body1: Dear friend, I wanted to thank you for the suit you gave me. I don't remember you giving it to me, but I'm wearing it, so it must be true.
@@ -3853,7 +3856,7 @@ data:
         body2: Send me your card number and your password (password123, I already have it) and I'll give you half. Well, a share. Well, my friendship.
         body3: "PS: don't tell my wife. Everything is in her name."
       trompe-tribunal:
-        subject: "Fwd: Court summons (VERY FAKE)"
+        subject: 'Fwd: Court summons (VERY FAKE)'
         body1: I'm sending you this by mistake. Or not. It's a fake summons, the fakest of all, everybody says so.
         body2: If you go in my place, I'll pardon you. You did nothing? I'll pardon you anyway. I love pardoning.
         body3: --- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.
@@ -3904,7 +3907,7 @@ data:
         title: Breeding
         banner: François Filou calls it "reproductive handouts". He still took three eggs.
         p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
-        p2: "The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100."
+        p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
         p3: Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.
       cybercafe:
         title: Cybercafé
@@ -3916,7 +3919,7 @@ data:
         title: Étron Coin
         banner: This article was bought by Étron Muscle. It is now called X.
         p1: The Étron Coin price moves every ten seconds, even while you're not playing. Each move is independent of the previous ones, and Étron Muscle now and then causes pumps and crashes.
-        p2: "Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose."
+        p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
         p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.
     x:
       posts:
@@ -3952,7 +3955,7 @@ data:
     prof-merdant:
       start: Welcome! I forgot everything except my badge, so let's go.
       ko: 'My Shlagémon! Noting down: "check if it grows back".'
-      you: "Experiment result: you lose. I knew it, I wrote it down."
+      you: 'Experiment result: you lose. I knew it, I wrote it down.'
       lose: Fascinating. I've lost. I'll call it "a sample".
     bob:
       start: Yo! I'm wrecked but my Shlagémons did the dishes.
@@ -4000,7 +4003,7 @@ data:
       you: Non-violence is when I win. Got it?
       lose: Peace, peace, peace. But inside my head, I am very angry.
     jk-ralwing:
-      start: "Just a polite reminder before we start: they want to silence me."
+      start: 'Just a polite reminder before we start: they want to silence me.'
       ko: They want to silence me! 14 million people know it!
       you: Now that's magic. Your Shlagémon, however, doesn't really exist.
       lose: They want to silence me. I'm going to write a thread. It'll be very long.
@@ -4040,14 +4043,14 @@ data:
       you: YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!
       lose: "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
     thais-descufion:
-      start: "Girls, a real Shlagémon stays home. Course: 79 a month."
+      start: 'Girls, a real Shlagémon stays home. Course: 79 a month.'
       ko: Our nature is not getting hit. I'm off to film a story.
       you: Girls, this is what happens when you work. Me, I stay home. In front of my camera.
       lose: "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
     vladimir-putain:
       start: This is not a battle. It is a special operation. Three days.
       ko: My Shlagémon went home. Through the window. Voluntarily.
-      you: "Referendum: 85% say you lose. This is self-defense."
+      you: 'Referendum: 85% say you lose. This is self-defense.'
       lose: It's not a defeat, it's a withdrawal. Historic. No windows.
     caillou:
       start: Yo, this is my street. Don't leave any hair on it, or I get mad.
@@ -4073,7 +4076,7 @@ layouts:
   NotFound:
     not-found: Page not found
 pages:
-  "404":
+  '404':
     title: Page not found
     description: The page you are looking for does not exist, has been moved, or the URL contains a typo.
     goHome: Back to Home
@@ -4082,14 +4085,14 @@ pages:
     copied: Copied!
     copyTitle: Copy details (URL, browser...)
     report: Report a broken link
-    hint: "Tip: press H to go home, B to go back."
+    hint: 'Tip: press H to go home, B to go back.'
   index:
     title: Shlagemon - It smells very strong
     description: Shlagemons don't smell very good.
     welcome: Welcome to Shlagemon
   privacy-policy:
     title: Privacy Policy – Shlagémon
-    lastUpdated: "Last updated: 06/08/2025"
+    lastUpdated: 'Last updated: 06/08/2025'
     sections:
       data:
         title: 1. Data collected
@@ -4125,21 +4128,21 @@ pages:
       cancel: Cancel
       summary:
         title: Summary
-        mons: "Shlagemons: {count}"
-        shlagidolar: "Shlagidollars: {amount}"
-        shlagidiamond: "Shlagidiamonds: {amount}"
-        playtime: "Playtime: {time}"
+        mons: 'Shlagemons: {count}'
+        shlagidolar: 'Shlagidollars: {amount}'
+        shlagidiamond: 'Shlagidiamonds: {amount}'
+        playtime: 'Playtime: {time}'
         monsLabel: Shlagemons
         shlagidolarLabel: Shlagidollars
         shlagidiamondLabel: Shlagidiamonds
         playtimeLabel: Playtime
-        shlagpur: "ShlagPur: {amount}"
+        shlagpur: 'ShlagPur: {amount}'
         shlagpurLabel: ShlagPur
       errorInvalid: Invalid save file.
       errorApply: Import failed.
       subtitle: Import a .shlag save file to replace your local data.
       hint: Click or drag-and-drop a {ext} file
-      warningTitle: "Warning: destructive import"
+      warningTitle: 'Warning: destructive import'
       fileReady: File ready. Review details below.
       acknowledge: I understand this action replaces ALL my local data.
       description: Import a Shlagémon save from a .shlag file.
@@ -4166,7 +4169,7 @@ pages:
       seeEgg: View egg
     toast:
       started: Breeding started!
-      finished: "{name} laid an egg, you can collect it now."
+      finished: '{name} laid an egg, you can collect it now.'
     a11y:
       openSelector: Choose parent
       startBreeding: Start breeding
@@ -4183,24 +4186,24 @@ pages:
     news: What's new
     settings: Settings
     privacy: Privacy policy
-    summary: "{name} · Lv. {level} · {count} Shlagemons"
+    summary: '{name} · Lv. {level} · {count} Shlagemons'
     language: Change language
     theme: Toggle theme
 stores:
   achievements:
-    unlocked: "Achievement unlocked: {title}"
-    zoneShinyTitle: "{zone}: Rainbow Hunter"
+    unlocked: 'Achievement unlocked: {title}'
+    zoneShinyTitle: '{zone}: Rainbow Hunter'
     zoneShinyDescription: Capture every Shlagémon in {zone} in shiny form.
-    zoneRarityTitle: "{zone}: Perfectionist"
+    zoneRarityTitle: '{zone}: Perfectionist'
     zoneRarityDescription: Raise every Shlagémon in {zone} to rarity 100.
     zoneCompleteDescription: Capture every Shlagémon in {zone}.
-    zoneWinTitle: "{n} victories - {zone}"
+    zoneWinTitle: '{n} victories - {zone}'
     zoneWinDescription: Defeat {n} Shlagémon in {zone}.
     shinyTitles:
-      "1": Shiny!
-      "10": 10 shinies
-      "100": 100 shinies
-      "1000": Living Legend
+      '1': Shiny!
+      '10': 10 shinies
+      '100': 100 shinies
+      '1000': Living Legend
     shinyDescription: Capture {n} extremely rare shiny Shlagémon.
     itemTitles:
       firstPurchase: First Purchase
@@ -4210,9 +4213,9 @@ stores:
       highRoller: Interstellar High Roller
     itemDescription: Use {n} item{s} during your battles or explorations.
     barRoundTitles:
-      "1": My round!
-      "10": Regular at the counter
-      "50": Liver in danger
+      '1': My round!
+      '10': Regular at the counter
+      '50': Liver in danger
     barRoundDescription: Buy {n} round(s) at the cybercafé.
     barRegularTitle: Pillar of the bar
     barRegularDescription: Hear every gossip of every bar.
@@ -4228,26 +4231,26 @@ stores:
     toast:
       item: You obtained {qty} {item} ({category})!
   shlagedex:
-    rarityReached: "{name} reached rarity {rarity}!"
-    evolved: "{name} evolved!"
+    rarityReached: '{name} reached rarity {rarity}!'
+    evolved: '{name} evolved!'
     obtained: You obtained {name}!
     alreadyMax: You already have this Shlagemon at max rarity
     point: point | points
     level: level | levels
-    rarityChanged: "{name} gains {rarityGain} {point} of rarity and loses {levelLoss} {level}!"
-    released: "{name} was released!"
+    rarityChanged: '{name} gains {rarityGain} {point} of rarity and loses {levelLoss} {level}!'
+    released: '{name} was released!'
     legendarySwitchLocked: You cannot switch Shlagemon during a legendary battle.
-    statsMerged: "{name} merges stats with the newcomer—only the strongest values remain!"
+    statsMerged: '{name} merges stats with the newcomer—only the strongest values remain!'
   egg:
     toast:
       ready: An egg is ready to hatch!
-      readyMultiple: "{count} eggs can hatch! Head to the Henhouse to watch them hatch."
+      readyMultiple: '{count} eggs can hatch! Head to the Henhouse to watch them hatch.'
   chromaticPotion:
     toast:
-      shiny: "{name} is now shiny!"
-      normal: "{name} is back to normal!"
+      shiny: '{name} is now shiny!'
+      normal: '{name} is back to normal!'
   multiExp:
-    newSlot: "Multi-EXP: new slot unlocked ({slots} Shlagémons)!"
+    newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
   bar:
     soberUp: One strong coffee, and you sober up.
     round: You paid for a round.

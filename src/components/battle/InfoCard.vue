@@ -3,7 +3,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 
 /** Réaction visuelle de la carte à un évènement de combat. */
-export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture'
+export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture' | 'potion-heal' | 'potion-hit'
 
 /** Variante de la fine barre du bas (XP du joueur). La capture vit dans le slot `extension`. */
 export type InfoCardBarKind = 'xp' | 'none'
@@ -62,7 +62,9 @@ watch(() => props.reactionKey, (next, prev) => {
   nextTick(() => {
     activeReaction.value = props.reaction
     clearTimeout(reactionTimer)
-    reactionTimer = setTimeout(() => (activeReaction.value = null), 520)
+    reactionTimer = setTimeout(() => (activeReaction.value = null), props.reaction.startsWith('potion')
+      ? 1200
+      : 520)
   })
 })
 onBeforeUnmount(() => clearTimeout(reactionTimer))
@@ -374,6 +376,47 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .react-xp {
   --react: #8b5cf6;
+}
+.react-potion-heal {
+  --react: #22c55e;
+  animation: card-pulse 0.6s ease-out;
+}
+.react-potion-hit {
+  --react: #ef4444;
+  animation: card-shake 0.45s ease 2;
+}
+.react-potion-heal .gauge-fill,
+.react-potion-hit .gauge-fill {
+  animation: gauge-flash 1.1s ease-out;
+}
+.react-potion-heal .gauge,
+.react-potion-hit .gauge {
+  outline: 2px solid var(--react);
+  outline-offset: 1px;
+  animation: gauge-ring 1.1s ease-out forwards;
+}
+.react-potion-heal .hp b,
+.react-potion-hit .hp b {
+  color: var(--react);
+}
+@keyframes card-pulse {
+  40% {
+    transform: scale(1.05);
+  }
+}
+@keyframes gauge-flash {
+  0%,
+  40% {
+    filter: brightness(2.2) saturate(1.4);
+  }
+  100% {
+    filter: none;
+  }
+}
+@keyframes gauge-ring {
+  100% {
+    outline-color: transparent;
+  }
 }
 .react-capture {
   --react: rgb(var(--brand-solid));

@@ -103,6 +103,16 @@ export function useBattleCore(options: BattleCoreOptions) {
     return checkEnd()
   }
 
+  /** Applique à l'affichage un changement de PV ennemi venu d'ailleurs (potion du roi). */
+  function syncEnemyHp() {
+    if (!enemy.value)
+      return false
+    enemyHp.value = enemy.value.hpCurrent
+    flashEnemy.value = true
+    hideFlashEnemy()
+    return checkEnd()
+  }
+
   /** One half-period of the loop: the current attacker strikes, then the turn passes. */
   function tick() {
     if (!battleActive.value || !enemy.value || !dex.activeShlagemon)
@@ -179,6 +189,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     startBattle,
     stopBattle,
     attack,
+    syncEnemyHp,
     tick,
     checkEnd,
   }

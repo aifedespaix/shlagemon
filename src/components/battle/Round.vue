@@ -56,6 +56,7 @@ const zoneMaxLevel = computed(() =>
 const multiExp = useMultiExpStore()
 const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
+const kingPotion = useKingPotionStore()
 
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
@@ -147,6 +148,7 @@ const {
   startBattle: coreStartBattle,
   stopBattle,
   attack,
+  syncEnemyHp,
 } = useBattleCore({
   createEnemy: () => props.enemy,
   tickDelay: () => props.tickDelay,
@@ -224,10 +226,16 @@ function reactEnemy(kind: InfoCardReaction) {
   enemyReactionKey.value++
 }
 
+/** Fin de la fenêtre où la réaction de la potion du roi prime sur les réactions ordinaires. */
+let potionUntil = 0
+/** Effet de la potion du roi en cours (sur le joueur pour un soin, sur l'ennemi pour des dégâts). */
+const potionFx = ref<{ id: number, kind: 'heal' | 'hit', amount: number } | null>(null)
+const { start: hidePotionFx } = useTimeoutFn(() => (potionFx.value = null), 1900, { immediate: false })
+
 watch(playerHp, (hp, old) => {
   if (hp < old)
     reactPlayer('damage')
-  else if (hp > old && battleActive.value && Date.now() - lastBattleStart >= 150)
+  else if (hp > old && Date.now() >= potionUntil && battleActive.value && Date.now() - lastBattleStart >= 150)
     reactPlayer('heal')
 })
 watch(enemyHp, (hp, old) => {
@@ -285,8 +293,26 @@ function skipEnemyFloating(delta: number): boolean {
   return false
 }
 
+watch(() => kingPotion.lastResult, (r) => {
+  if (!r)
+    return
+  potionUntil = Date.now() + 400
+  potionFx.value = r
+  hidePotionFx()
+  if (r.kind === 'heal') {
+    reactPlayer('potion-heal')
+    return
+  }
+  clickDamageQueue.push(r.amount)
+  reactEnemy('potion-hit')
+  enemyClickHitKey.value++
+  syncEnemyHp()
+})
+
 /** Hide the automatic full heal applied between two fights (not a real heal). */
 function skipPlayerFloating(delta: number): boolean {
+  if (delta > 0 && Date.now() < potionUntil)
+    return true
   return delta > 0 && (!battleActive.value || Date.now() - lastBattleStart < 150)
 }
 
@@ -520,6 +546,7 @@ function onClick(e: MouseEvent) {
         </div>
       </Transition>
       <BattleClickPops :entries="clickPops" />
+      <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
       <BattleRewardPops />
       <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
       <BattleAttackCursor
@@ -551,6 +578,7 @@ function onClick(e: MouseEvent) {
             @faint-end="onPlayerFaintEnd"
           />
           <BattleToast v-if="playerEffect" :message="playerEffect" :variant="playerVariant" />
+          <BattlePotionFx v-if="potionFx?.kind === 'heal'" :key="potionFx.id" kind="heal" :amount="potionFx.amount" />
         </div>
       </Transition>
     </div>
