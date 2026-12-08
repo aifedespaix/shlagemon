@@ -189,6 +189,7 @@ declare module 'vue' {
     SettingsSettingsToggle: typeof import('./components/settings/SettingsToggle.vue')['default']
     SettingsSettingsVolume: typeof import('./components/settings/SettingsVolume.vue')['default']
     SettingsShortcutsSection: typeof import('./components/settings/ShortcutsSection.vue')['default']
+    SettingsUpdateRow: typeof import('./components/settings/UpdateRow.vue')['default']
     ShlagemonDetail: typeof import('./components/shlagemon/Detail.vue')['default']
     ShlagemonDetailModal: typeof import('./components/shlagemon/DetailModal.vue')['default']
     ShlagemonDexInfo: typeof import('./components/shlagemon/DexInfo.vue')['default']

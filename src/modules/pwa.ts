@@ -11,6 +11,9 @@ export const install: UserModule = ({ isClient, router }) => {
       const store = usePwaUpdateStore()
       const updateSW = registerSW({
         immediate: true,
+        onRegisteredSW(_url, registration) {
+          store.registerRegistration(registration ?? null)
+        },
         onNeedRefresh() {
           store.showUpdate()
         },

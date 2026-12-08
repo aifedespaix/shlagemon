@@ -5,3 +5,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+/** Date ISO du build, injectée par Vite. */
+declare const __BUILD_TIME__: string

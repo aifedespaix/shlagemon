@@ -1,0 +1,30 @@
+fr:
+  label: Mises à jour
+  idle: Vérifie si une nouvelle version du jeu est disponible.
+  checking: Recherche en cours…
+  upToDate: Tu as la dernière version.
+  available: Une nouvelle version est prête.
+  offline: Pas de connexion, impossible de vérifier.
+  error: La recherche a échoué. Réessaie dans un instant.
+  unsupported: Les mises à jour automatiques ne sont pas actives ici.
+  applying: Mise à jour en cours, le jeu va redémarrer…
+  applyFailed: La mise à jour a échoué.
+  build: 'Version installée : {date}'
+  check: Rechercher
+  apply: Mettre à jour et relancer
+  retry: Réessayer
+en:
+  label: Updates
+  idle: Checks whether a new version of the game is available.
+  checking: Checking…
+  upToDate: You have the latest version.
+  available: A new version is ready.
+  offline: No connection, can't check.
+  error: The check failed. Try again in a moment.
+  unsupported: Automatic updates are not active here.
+  applying: Updating, the game will restart…
+  applyFailed: The update failed.
+  build: 'Installed version: {date}'
+  check: Check
+  apply: Update and restart
+  retry: Retry

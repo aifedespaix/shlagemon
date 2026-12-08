@@ -5,6 +5,7 @@ import { availableLocales } from '~/constants/locales'
 import SettingsGroup from './SettingsGroup.vue'
 import SettingsSegmented from './SettingsSegmented.vue'
 import SettingsToggle from './SettingsToggle.vue'
+import UpdateRow from './UpdateRow.vue'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -44,6 +45,9 @@ async function changeLanguage(value: string) {
         :label="t('components.settings.GeneralSection.villagesOnMap')"
         :description="t('components.settings.GeneralSection.villagesOnMapDescription')"
       />
+    </SettingsGroup>
+    <SettingsGroup :title="t('components.settings.UpdateRow.label')">
+      <UpdateRow />
     </SettingsGroup>
   </div>
 </template>

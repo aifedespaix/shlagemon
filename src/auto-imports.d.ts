@@ -591,6 +591,9 @@ declare global {
   export type { EtronPoint, EtronPost } from './stores/pcGames'
   import('./stores/pcGames')
   // @ts-ignore
+  export type { UpdateCheckStatus } from './stores/pwaUpdate'
+  import('./stores/pwaUpdate')
+  // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
   // @ts-ignore
