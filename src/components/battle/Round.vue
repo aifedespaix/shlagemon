@@ -21,6 +21,8 @@ const props = withDefaults(defineProps<{
   captureLock?: 'trainer'
   /** Dresseur adverse affiché dans la scène (combat de dresseur). */
   trainer?: Character
+  /** Dernier Shlagémon de l'équipe adverse : sa chute fait réagir le dresseur par une défaite. */
+  lastEnemy?: boolean
 }>(), {
   clickAttack: true,
   captureEnabled: true,
@@ -31,6 +33,7 @@ const props = withDefaults(defineProps<{
   damageMultiplier: 1,
   captureLock: undefined,
   trainer: undefined,
+  lastEnemy: false,
 })
 
 const emit = defineEmits<{
@@ -254,15 +257,15 @@ const enemyClickHitKey = ref(0)
 const enemyHitKey = computed(() => enemyClickHitKey.value + playerAttackKey.value)
 
 /** Dernier événement du combat, relayé au dresseur pour qu'il réagisse. */
-const trainerEvent = ref<{ kind: 'start' | 'hit' | 'hurt' | 'ko' | 'you', key: number }>()
+const trainerEvent = ref<{ kind: 'start' | 'hit' | 'hurt' | 'ko' | 'you' | 'lose', key: number }>()
 let trainerEventKey = 0
-function pushTrainerEvent(kind: 'hit' | 'hurt' | 'ko' | 'you') {
+function pushTrainerEvent(kind: 'hit' | 'hurt' | 'ko' | 'you' | 'lose') {
   if (props.trainer)
     trainerEvent.value = { kind, key: ++trainerEventKey }
 }
 watch(enemyAttackKey, () => pushTrainerEvent('hit'))
 watch(enemyHitKey, () => pushTrainerEvent('hurt'))
-watch(enemyFainted, v => v && pushTrainerEvent('ko'))
+watch(enemyFainted, v => v && pushTrainerEvent(props.lastEnemy ? 'lose' : 'ko'))
 watch(playerFainted, v => v && pushTrainerEvent('you'))
 /**
  * Damage of the latest manual hits, already displayed by `BattleClickPops`:
