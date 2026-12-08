@@ -7,14 +7,17 @@ fr:
       line3: Écoute mes clients. Au milieu de leurs conneries, y a des vraies infos. Je te les signale, parce qu'un client qui progresse revient payer sa tournée.
       choices:
         card: Payer par carte
+        cardSay: Je peux payer par carte ?
         cardReply1: Par carte ? Ça laisse des traces, ça. Ici, on paie en liquide. Ou en lingots. Ou en appartement.
         prison: Lui demander comment était la prison
+        prisonSay: "Alors, c'était comment, la prison ?"
         prisonReply1: Une épreuve terrible. Cinq mois. Ensuite le médecin a dit que j'étais trop malade pour la prison. Depuis, je vais beaucoup mieux. Le grand air du moulin.
     taxes:
       line1: Tu sais pourquoi la tournée coûte plus cher quand tu progresses ? Parce que t'as plus d'argent. C'est ça, la justice fiscale.
       line2: Moi, je paie zéro impôt. Les petits paient pour les gros, c'est comme ça que la société tient debout. Toi, par contre, tu paies plein tarif.
       choices:
         unfair: Trouver ça injuste
+        unfairSay: 'Franchement, je trouve ça injuste.'
         unfairReply1: Injuste ? Porte plainte. Le procès durera dix ans, et à la fin je serai trop malade pour être jugé.
   gerard-despoivrieu:
     teaser: Pilier de comptoir. Le comptoir aimerait qu'il le lâche.
@@ -24,8 +27,10 @@ fr:
       line3: Le tribunal a appelé ça autrement, Gérard.
       choices:
         step: Reculer d'un pas
+        stepSay: "Je recule d'un pas, merci."
         stepReply1: Tout le monde recule. Même mon pays. Alors j'ai pris un passeport russe. Là-bas, au moins, on respecte les grands hommes.
         cheers: Trinquer avec lui
+        cheersSay: Tchin ! À votre santé.
         cheersReply1: À la tienne ! ... Ah, c'était la tienne ? Tant pis, je la finis.
     balls:
       line1: Les Shlageballs, moi, je les prends toutes en main. Sans demander. Ça m'a valu quelques soucis, mais là n'est pas la question.
@@ -33,6 +38,7 @@ fr:
       line3: Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien, Gérard. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
       choices:
         shop: Lui conseiller la boutique du village
+        shopSay: Vous devriez passer à la boutique du village.
         shopReply1: La boutique ? J'y vais plus. La vendeuse a porté plainte aussi.
     russia:
       line1: Vladimir m'a invité chez lui. Un homme charmant. Très démocrate. Ses opposants tombent tous amoureux des fenêtres.
@@ -46,6 +52,7 @@ fr:
       line3: Condamné pour provocation à la haine. Plusieurs fois. Il appelle ça ses diplômes.
       choices:
         name: Lui demander son prénom
+        nameSay: "Et vous, c'est quoi votre prénom ?"
         nameReply1: Éric. Un prénom bien de chez nous. Si tu t'appelles autrement, change. C'est une suggestion. Pour l'instant.
     rarity:
       line1: Tu as vu ce qui se passe ? Tu recaptures un Shlagémon que tu as déjà, et hop, il remplace l'ancien. En plus rare. C'est le grand remplacement !
@@ -54,6 +61,7 @@ fr:
       line4: Et la rareté des sauvages dépend de la zone la plus haute que t'as débloquée, pas de celle où tu chasses. Va recapturer dans les petites zones. C'est plus facile, et c'est aussi rare.
       choices:
         thanks: Remercier Éric pour l'astuce
+        thanksSay: "Merci pour l'astuce, Éric."
         thanksReply1: Je n'ai rien dit d'utile ! Je refuse d'être utile ! C'est de la récupération !
     books:
       line1: J'ai écrit un nouveau livre, « La France n'a pas dit son dernier Shlagémon ». Douze tomes. Personne ne les a lus, tout le monde en parle.
@@ -67,6 +75,7 @@ fr:
       line3: Il fait ça depuis des années. Personne n'a jamais entendu la fin de la phrase.
       choices:
         plan: Lui demander son plan
+        planSay: "Et c'est quoi, votre plan ?"
         planReply1: Mon plan, c'est d'avoir un plan. Il sera dévoilé en temps voulu. Par Marine.
     types:
       line1: Pour l'arène, j'ai pris six fois le même Shlagémon. Même type. C'est lui qui a la meilleure coupe. Mes vidéos font des millions de vues.
@@ -74,6 +83,7 @@ fr:
       line3: En arène, il faut des types variés, Jordan. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
       choices:
         chart: Lui montrer la table des types
+        chartSay: 'Tenez, regardez la table des types.'
         chartReply1: Trop d'infos. Mes abonnés décrochent au bout de trois secondes. Tu peux me la faire en danse ?
     europe:
       line1: Je suis député européen. J'y suis allé une fois. Le Wi-Fi était nul, j'ai pas pu filmer.
@@ -87,6 +97,7 @@ fr:
       line3: Touche à rien, François.
       choices:
         wife: Demander des nouvelles de Pénélope
+        wifeSay: 'Et Pénélope, elle va bien ?'
         wifeReply1: Pénélope travaillait énormément. Personne ne l'a jamais vue travailler, c'est dire si elle était discrète. Une collaboratrice exemplaire.
     multiexp:
       line1: Le Multi-EXP, c'est de l'assistanat. Des Shlagémons qui touchent de l'XP sans combattre ! Scandaleux.
@@ -99,6 +110,7 @@ fr:
         tip2: Mets-y les Shlagémons que tu viens de recapturer. Ils ont perdu des niveaux, ils les reprennent pendant que ton champion bosse. Comme Pénélope, mais légal.
       choices:
         job: Lui demander s'il a un poste pour toi
+        jobSay: "Vous n'auriez pas un poste pour moi ?"
         jobReply1: Bien sûr ! Assistant parlementaire de mon Shlagémon. Tu ne fais rien, et tu touches. Signe ici.
     trial:
       line1: On m'a condamné. Moi ! Un homme qui voulait supprimer cinq cent mille fonctionnaires. J'avais commencé par embaucher ma famille, pour avoir quelqu'un à licencier.
@@ -112,6 +124,7 @@ fr:
       line3: Toutes les listes électorales du coin l'ont virée. Sauf la mienne. Je fais payer l'inscription.
       choices:
         friend: Lui demander le nom de son ami
+        friendSay: "Comment il s'appelle, votre ami ?"
         friendReply1: Je ne sais plus. Ils se ressemblent tous un peu, non ?
     dex:
       line1: Je complète mon Shlagédex. Mais seulement avec les espèces de chez nous. Les autres, je fais comme si elles n'existaient pas.
@@ -119,6 +132,7 @@ fr:
       line3: Non, Nadine. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
       choices:
         show: Lui montrer ton Shlagédex
+        showSay: Regardez mon Shlagédex !
         showReply1: Oh, tu as capturé ÇA ? ... Bon. Il est mignon. Mais il reste chez lui, hein.
     tweet:
       line1: J'ai tweeté que les Shlagémons Eau menaçaient notre civilisation. Quarante mille réponses.
@@ -132,6 +146,7 @@ fr:
       line3: À PV pleins, la chance de capture est nulle, ma grande. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur.
       choices:
         breakfast: Lui rappeler le petit déj promis
+        breakfastSay: "Et le petit déj que vous m'aviez promis ?"
         breakfastReply1: Demain. Promis. Comme hier.
     eggs:
       line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
@@ -145,6 +160,7 @@ fr:
       line3: Aujourd'hui, un roi n'accepte le combat qu'après dix victoires dans sa zone. Et Caillou bloquait surtout la porte des toilettes.
       choices:
         hair: Remettre ta mèche en place
+        hairSay: 'Attendez, je remets ma mèche en place.'
         hairReply1: Arrête ça. Tout de suite. Je vais me faire un shampoing. Pour rien. Par principe.
     click:
       line1: Tu sais ce que je fais quand je m'énerve ? Je tape. Je tape sur l'écran. Mille fois par seconde.
@@ -158,8 +174,10 @@ fr:
       line3: Elle a aussi fait reconduire les cacahuètes à la frontière. Elles venaient du Sénégal.
       choices:
         beer: Lui offrir une bière belge
+        beerSay: 'Tenez, je vous offre une bière belge.'
         beerReply1: ... Mets-en deux. C'est pour surveiller.
         defeat: Lui demander comment s'est passée sa défaite
+        defeatSay: "Alors, comment s'est passée votre défaite ?"
         defeatReply1: Je n'ai pas perdu. On m'a remplacée. C'est un grand remplacement de victoire.
     later:
       line1: On m'a condamnée pour avoir détourné l'argent de l'Europe. Moi ! Je déteste l'Europe, je n'allais pas laisser son argent traîner.
@@ -173,8 +191,10 @@ fr:
       line3: Ici aussi, c'est toujours les mêmes qui paient. Moi, jamais. On s'entend bien.
       choices:
         job: Lui demander du travail
+        jobSay: "Vous n'auriez pas du travail pour moi ?"
         jobReply1: Traversez la rue ! ... Non, pas celle-là, c'est la terrasse d'un concurrent.
         drink: Lui commander un verre
+        drinkSay: Je vous commande un verre ?
         drinkReply1: Pour le peuple, de l'eau du robinet. Pour moi, un Château Premier de Cordée.
     later:
       line1: J'ai dissous l'assemblée du comptoir. Pour clarifier.
@@ -188,6 +208,7 @@ fr:
       line3: Elle a fait une manif contre le harcèlement de rue. Elle a harcelé trois passants.
       choices:
         patrick: Lui demander si elle défend Patrick
+        patrickSay: 'Vous défendez Patrick, alors ?'
         patrickReply1: Un homme blanc, riche, persécuté par la justice ? C'est notre cœur de cible.
         patrickReply2: Je l'adore, cette petite.
     later:
@@ -202,6 +223,7 @@ fr:
       line3: Elle a demandé aux clients de prouver leur genre avant d'aller aux toilettes. On lui en a construit des privées. Avec un sortilège anti-réseaux sociaux.
       choices:
         biography: Lui demander d'écrire ta biographie
+        biographySay: Vous pourriez écrire ma biographie ?
         biographyReply1: Avec plaisir ! Tu t'appelleras Shlagy Potter et tu vivras dans un placard. Un placard symbolique, évidemment.
     later:
       line1: On veut me faire taire ! On m'annule ! Je n'ai plus qu'un milliard et un réseau social entier pour me plaindre.
@@ -216,6 +238,7 @@ fr:
       line4: Fake news. Je vais construire un mur autour du niveau {superMax}. Et c'est les Hyper-Shlageballs qui vont le payer.
       choices:
         count: Lui demander combien il a capturé de Shlagémons
+        countSay: Combien de Shlagémons avez-vous capturés ?
         countReply1: Des millions. Des milliards. Les gens disent que c'est zéro, mais ce sont les mêmes qui disent que j'ai perdu contre toi.
     later:
       line1: J'ai mis des droits de douane sur la bière belge. Deux cents pour cent. Maintenant, ce sont les Belges qui paient.
@@ -229,8 +252,10 @@ fr:
       line3: La dernière fois, il a annexé les toilettes. Trois heures de négociation pour récupérer le PQ.
       choices:
         keep: Garder ton tabouret
+        keepSay: 'Je garde mon tabouret, merci.'
         keepReply1: Intéressant. Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore.
         give: Lui laisser le tabouret
+        giveSay: 'Allez, prenez le tabouret.'
         giveReply1: Sage décision. Demain, je prends la table. Mais ce sera par référendum.
     later:
       line1: Je suis venu pour une opération de trois jours. Ça fait trois ans.
@@ -244,6 +269,7 @@ fr:
       line3: Elle est venue avec son micro, son caméraman et sa propre lumière. La tradition, ça demande du matériel.
       choices:
         cleaning: Lui demander qui fait le ménage chez elle
+        cleaningSay: "Et chez vous, c'est qui qui fait le ménage ?"
         cleaningReply1: Une femme de ménage. Étrangère. Mais c'est différent, elle, elle travaille.
     later:
       line1: J'explique aux femmes qu'il ne faut pas travailler. C'est un travail à plein temps. Huit heures de vidéo par jour.
@@ -257,8 +283,10 @@ fr:
       line3: Il a voulu racheter mon bar. Je le lui ai vendu. Trois fois. Il n'a pas remarqué.
       choices:
         mars: Lui demander quand il part sur Mars
+        marsSay: 'Alors, il part quand sur Mars ?'
         marsReply1: L'année prochaine. Comme l'année dernière. Et l'année d'avant.
         hand: Lui tendre la main
+        handSay: 'Tenez, serrons-nous la main.'
         handReply1: Attention, quand je tends le bras, les gens le prennent mal. Je ne sais vraiment pas pourquoi.
     later:
       line1: J'ai créé un département de l'efficacité au comptoir. J'ai viré la moitié des verres.
@@ -272,6 +300,7 @@ fr:
       line3: Elle n'a pas souri depuis des années. On a fait venir un clown, il a démissionné.
       choices:
         fun: Lui demander si elle s'amuse
+        funSay: 'Alors, vous vous amusez ?'
         funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
     later:
       line1: On m'a remerciée. Après tout ce que j'ai fait. J'ai repoussé l'âge de la retraite, et la mienne est arrivée à soixante et un ans.
@@ -286,14 +315,17 @@ en:
       line3: Listen to my customers. Buried in their nonsense there's real info. I'll point it out, because a customer who gets stronger comes back to buy rounds.
       choices:
         card: Pay by card
+        cardSay: Can I pay by card?
         cardReply1: By card? That leaves traces. Here we pay in cash. Or gold bars. Or apartments.
         prison: Ask him how prison was
+        prisonSay: 'So, how was prison?'
         prisonReply1: A terrible ordeal. Five months. Then the doctor said I was too sick for prison. I've felt much better since. The fresh air of the mill.
     taxes:
       line1: Know why a round costs more as you progress? Because you have more money. That's tax justice.
       line2: I pay zero tax. The little people pay for the big ones, that's what keeps society standing. You, however, pay full price.
       choices:
         unfair: Find it unfair
+        unfairSay: 'Honestly, I find that unfair.'
         unfairReply1: Unfair? Sue me. The trial will last ten years, and in the end I'll be too sick to stand trial.
   gerard-despoivrieu:
     teaser: A pillar of the bar. The bar wishes he'd let go.
@@ -303,8 +335,10 @@ en:
       line3: The court called it something else, Gérard.
       choices:
         step: Take a step back
+        stepSay: "I'll take a step back, thanks."
         stepReply1: Everyone steps back. Even my country. So I got a Russian passport. Over there, at least, they respect great men.
         cheers: Clink glasses with him
+        cheersSay: Cheers! To your health.
         cheersReply1: Cheers! ... Oh, that was yours? Too bad, I'll finish it.
     balls:
       line1: Shlageballs? I grab them all. Without asking. It got me into some trouble, but that's not the point.
@@ -312,6 +346,7 @@ en:
       line3: Above level {shlageballMax}, the Shlageball catches nothing, Gérard. You need the Super, and above {superMax}, the Hyper. No means no. Even for a ball.
       choices:
         shop: Suggest the village shop
+        shopSay: You should stop by the village shop.
         shopReply1: The shop? I don't go anymore. The shop girl pressed charges too.
     russia:
       line1: Vladimir invited me over. A charming man. Very democratic. His opponents all fall in love with windows.
@@ -325,6 +360,7 @@ en:
       line3: Convicted of inciting hatred. Several times. He calls them his diplomas.
       choices:
         name: Ask for his first name
+        nameSay: "And what's your first name?"
         nameReply1: Éric. A proper local name. If yours is different, change it. It's a suggestion. For now.
     rarity:
       line1: Do you see what's happening? You recapture a Shlagémon you already have, and boom, it replaces the old one. Rarer. It's the great replacement!
@@ -333,6 +369,7 @@ en:
       line4: And wild rarity depends on the highest zone you unlocked, not the one you hunt in. Go recapture in the low zones. It's easier, and just as rare.
       choices:
         thanks: Thank Éric for the tip
+        thanksSay: 'Thanks for the tip, Éric.'
         thanksReply1: I said nothing useful! I refuse to be useful! This is misappropriation!
     books:
       line1: I wrote a new book, "France Hasn't Said Its Last Shlagémon". Twelve volumes. Nobody read them, everybody talks about them.
@@ -346,6 +383,7 @@ en:
       line3: He's been doing this for years. Nobody has ever heard the end of the sentence.
       choices:
         plan: Ask him for his plan
+        planSay: "So what's your plan?"
         planReply1: My plan is to have a plan. It will be revealed in due time. By Marine.
     types:
       line1: For the arena I took the same Shlagémon six times. Same type. He's got the best haircut. My videos get millions of views.
@@ -353,6 +391,7 @@ en:
       line3: An arena needs mixed types, Jordan. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
       choices:
         chart: Show him the type chart
+        chartSay: 'Here, look at the type chart.'
         chartReply1: Too much info. My followers drop off after three seconds. Can you do it as a dance?
     europe:
       line1: I'm a member of the European Parliament. I went once. The Wi-Fi was bad, I couldn't film.
@@ -366,6 +405,7 @@ en:
       line3: Don't touch anything, François.
       choices:
         wife: Ask how Pénélope is doing
+        wifeSay: So how is Pénélope doing?
         wifeReply1: Pénélope worked tremendously. Nobody ever saw her work, that's how discreet she was. An exemplary assistant.
     multiexp:
       line1: The Multi-EXP is handouts. Shlagémons getting XP without fighting! Outrageous.
@@ -378,6 +418,7 @@ en:
         tip2: Put the Shlagémons you just recaptured on it. They lost levels, they get them back while your champion works. Like Pénélope, but legal.
       choices:
         job: Ask him if he has a job for you
+        jobSay: "Wouldn't you have a job for me?"
         jobReply1: Of course! Parliamentary assistant to my Shlagémon. You do nothing and you get paid. Sign here.
     trial:
       line1: They convicted me. Me! A man who wanted to cut half a million civil servants. I started by hiring my family, so I'd have someone to fire.
@@ -391,6 +432,7 @@ en:
       line3: Every electoral list around here dropped her. Except mine. I charge for registration.
       choices:
         friend: Ask for her friend's name
+        friendSay: "What's your friend's name?"
         friendReply1: I don't remember. They all look a bit alike, don't they?
     dex:
       line1: I'm completing my Shlagédex. But only with species from here. The others, I pretend they don't exist.
@@ -398,6 +440,7 @@ en:
       line3: No, Nadine. Every species caught in the zones you can reach raises your whole team's bonus, along with your Shlagémons' average level. Every species. Especially the ones you snub.
       choices:
         show: Show her your Shlagédex
+        showSay: Look at my Shlagédex!
         showReply1: Oh, you caught THAT? ... Fine. It's cute. But it stays at home, right.
     tweet:
       line1: I tweeted that Water Shlagémons threaten our civilisation. Forty thousand replies.
@@ -411,6 +454,7 @@ en:
       line3: At full HP, the capture chance is zero, kiddo. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder.
       choices:
         breakfast: Remind her of the promised breakfast
+        breakfastSay: What about the breakfast you promised me?
         breakfastReply1: Tomorrow. Promise. Like yesterday.
     eggs:
       line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
@@ -424,6 +468,7 @@ en:
       line3: Nowadays, a king only accepts a fight after ten wins in their zone. And Caillou mostly blocked the toilet door.
       choices:
         hair: Fix your hair
+        hairSay: 'Wait, let me fix my hair.'
         hairReply1: Stop that. Right now. I'm going to shampoo. For nothing. On principle.
     click:
       line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
@@ -437,8 +482,10 @@ en:
       line3: She also had the peanuts deported. They came from Senegal.
       choices:
         beer: Offer her a Belgian beer
+        beerSay: "Here, I'm buying you a Belgian beer."
         beerReply1: ... Make it two. It's for surveillance.
         defeat: Ask her how her defeat went
+        defeatSay: 'So, how did your defeat go?'
         defeatReply1: I didn't lose. I was replaced. It's a great replacement of victory.
     later:
       line1: They convicted me of embezzling European money. Me! I hate Europe, I wasn't going to leave its money lying around.
@@ -452,8 +499,10 @@ en:
       line3: Here too it's always the same people who pay. Never me. We get along well.
       choices:
         job: Ask him for a job
+        jobSay: "Wouldn't you have some work for me?"
         jobReply1: Cross the street! ... No, not that one, that's a competitor's terrace.
         drink: Order him a drink
+        drinkSay: Can I get you a drink?
         drinkReply1: For the people, tap water. For me, a Château Premier de Cordée.
     later:
       line1: I dissolved the counter assembly. To clarify things.
@@ -467,6 +516,7 @@ en:
       line3: She organised a march against street harassment. She harassed three passers-by.
       choices:
         patrick: Ask her if she defends Patrick
+        patrickSay: 'So you defend Patrick, then?'
         patrickReply1: A rich white man persecuted by the courts? He's our core audience.
         patrickReply2: I love this girl.
     later:
@@ -481,6 +531,7 @@ en:
       line3: She asked customers to prove their gender before using the toilets. We built her private ones. With an anti-social-media spell.
       choices:
         biography: Ask her to write your biography
+        biographySay: Could you write my biography?
         biographyReply1: With pleasure! You'll be called Shlaggy Potter and you'll live in a cupboard. A symbolic cupboard, obviously.
     later:
       line1: They want to silence me! I'm being cancelled! I only have a billion and an entire social network left to complain.
@@ -495,6 +546,7 @@ en:
       line4: Fake news. I'll build a wall around level {superMax}. And the Hyper-Shlageballs will pay for it.
       choices:
         count: Ask him how many Shlagémons he caught
+        countSay: How many Shlagémons did you catch?
         countReply1: Millions. Billions. People say it's zero, but they're the same people who say I lost to you.
     later:
       line1: I put tariffs on Belgian beer. Two hundred percent. Now the Belgians pay.
@@ -508,8 +560,10 @@ en:
       line3: Last time, he annexed the toilets. Three hours of negotiation to get the toilet paper back.
       choices:
         keep: Keep your stool
+        keepSay: "I'm keeping my stool, thanks."
         keepReply1: Interesting. You don't often fall out of windows, do you? No? Not yet.
         give: Let him have the stool
+        giveSay: 'Go on, take the stool.'
         giveReply1: Wise decision. Tomorrow I take the table. But it will be by referendum.
     later:
       line1: I came for a three-day operation. It's been three years.
@@ -523,6 +577,7 @@ en:
       line3: She came with her mic, her cameraman and her own lighting. Tradition takes a lot of gear.
       choices:
         cleaning: Ask her who does the cleaning at her place
+        cleaningSay: And who does the cleaning at your place?
         cleaningReply1: A cleaning lady. A foreigner. But that's different, she works.
     later:
       line1: I teach women not to work. It's a full-time job. Eight hours of video a day.
@@ -536,8 +591,10 @@ en:
       line3: He wanted to buy my bar. I sold it to him. Three times. He didn't notice.
       choices:
         mars: Ask him when he's leaving for Mars
+        marsSay: So when is he leaving for Mars?
         marsReply1: Next year. Like last year. And the year before.
         hand: Hold out your hand
+        handSay: "Here, let's shake hands."
         handReply1: Careful, when I raise my arm people take it badly. I really don't know why.
     later:
       line1: I created a department of counter efficiency. I fired half the glasses.
@@ -551,6 +608,7 @@ en:
       line3: She hasn't smiled in years. We brought in a clown, he resigned.
       choices:
         fun: Ask her if she's having fun
+        funSay: 'So, are you having fun?'
         funReply1: Fun is not in the manifesto. But I take note of your remark. It will change nothing.
     later:
       line1: They let me go. After everything I did. I pushed back the retirement age, and mine came at sixty-one.

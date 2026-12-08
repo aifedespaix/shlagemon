@@ -142,7 +142,7 @@ export function conversationMessages(
     {
       key: `${conversation.id}-answer`,
       kind: 'player',
-      text: choice.label,
+      text: choice.say ?? choice.label,
       at: answer.at,
     },
     ...lineMessages(choice.reply, contact, answer.at, `${conversation.id}-reply`),

@@ -16,6 +16,11 @@ export interface BarLine {
 export interface BarChoice {
   /** i18n key of the button label. */
   readonly label: string
+  /**
+   * i18n key of the sentence the player says once the choice is picked,
+   * written in the first person. Falls back to `label` when absent.
+   */
+  readonly say?: string
   /** Lines said after this answer. */
   readonly reply: readonly BarLine[]
 }

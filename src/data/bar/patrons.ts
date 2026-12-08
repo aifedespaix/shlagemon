@@ -47,6 +47,7 @@ function lines(base: string, speakers: Speakers, prefix = 'line'): BarLine[] {
 function choice(base: string, name: string, speakers: Speakers): BarChoice {
   return {
     label: `${base}.choices.${name}`,
+    say: `${base}.choices.${name}Say`,
     reply: lines(base, speakers, `choices.${name}Reply`),
   }
 }
