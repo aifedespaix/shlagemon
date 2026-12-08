@@ -4,18 +4,18 @@
  * Each drink adds {@link DRINK_DURATION_MS} to the time left drunk, capped at
  * {@link MAX_DRUNK_MS}. The drunk level follows the time left: one level per
  * drink still "in the blood", so three drinks in a row make the player drunk
- * and the effect fades level by level.
+ * and the effect fades level by level, drink by drink (up to five drinks).
  */
 
 /** Time one drink keeps the player tipsy, in milliseconds. */
 export const DRINK_DURATION_MS = 2 * 60 * 1000
-/** Highest drunk level: tipsy, merry, drunk. */
-export const MAX_DRUNK_LEVEL = 3
+/** Highest drunk level: tipsy, merry, drunk, wasted, plastered. */
+export const MAX_DRUNK_LEVEL = 5
 /** Longest time the player can stay drunk, in milliseconds. */
 export const MAX_DRUNK_MS = DRINK_DURATION_MS * MAX_DRUNK_LEVEL
 
-/** Drunk levels, from sober (0) to drunk (3). */
-export type DrunkLevel = 0 | 1 | 2 | 3
+/** Drunk levels, from sober (0) to plastered (5). */
+export type DrunkLevel = 0 | 1 | 2 | 3 | 4 | 5
 
 /**
  * Price of a round: about five wins in the highest wild zone unlocked, so it
@@ -71,4 +71,15 @@ export function pickGossip(
   if (!fresh.length)
     return null
   return fresh[Math.floor(random() * fresh.length)] ?? fresh[0]
+}
+
+/**
+ * Drunkenness as a smooth ratio, from 0 (sober) to 1 (plastered). Unlike the
+ * level it fades continuously, so visuals can ease out instead of jumping.
+ *
+ * @param drunkUntil - Sober-up time (epoch ms).
+ * @param now - Current time (epoch ms).
+ */
+export function drunkIntensity(drunkUntil: number, now: number): number {
+  return Math.min(1, Math.max(0, (drunkUntil - now) / MAX_DRUNK_MS))
 }

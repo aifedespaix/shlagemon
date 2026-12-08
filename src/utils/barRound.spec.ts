@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDrink, DRINK_DURATION_MS, drunkLevel, MAX_DRUNK_MS, pickGossip, roundPrice } from './barRound'
+import { addDrink, DRINK_DURATION_MS, drunkIntensity, drunkLevel, MAX_DRUNK_MS, pickGossip, roundPrice } from './barRound'
 
 describe('roundPrice', () => {
   it('costs about five wins of the highest wild zone', () => {
@@ -19,16 +19,26 @@ describe('drunkenness', () => {
     until = addDrink(until, now)
     expect(drunkLevel(until, now)).toBe(2)
     until = addDrink(until, now)
-    until = addDrink(until, now)
     expect(drunkLevel(until, now)).toBe(3)
+    until = addDrink(until, now)
+    until = addDrink(until, now)
+    until = addDrink(until, now)
+    expect(drunkLevel(until, now)).toBe(5)
     expect(until - now).toBe(MAX_DRUNK_MS)
   })
 
   it('fades level by level, then sobers up', () => {
     const until = now + MAX_DRUNK_MS
-    expect(drunkLevel(until, now + DRINK_DURATION_MS + 1)).toBe(2)
-    expect(drunkLevel(until, now + 2 * DRINK_DURATION_MS + 1)).toBe(1)
+    expect(drunkLevel(until, now + DRINK_DURATION_MS + 1)).toBe(4)
+    expect(drunkLevel(until, now + 4 * DRINK_DURATION_MS + 1)).toBe(1)
     expect(drunkLevel(until, until)).toBe(0)
+  })
+
+  it('fades smoothly from 1 to 0', () => {
+    const until = now + MAX_DRUNK_MS
+    expect(drunkIntensity(until, now)).toBe(1)
+    expect(drunkIntensity(until, now + MAX_DRUNK_MS / 2)).toBe(0.5)
+    expect(drunkIntensity(until, until + 1)).toBe(0)
   })
 
   it('starts from now when the previous drinks wore off', () => {

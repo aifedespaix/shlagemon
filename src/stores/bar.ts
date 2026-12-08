@@ -12,7 +12,7 @@ import { pcPosts, pcTrends, X_TRENDS_SHOWN } from '~/data/pc/x'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
-import { addDrink, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
+import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
 import {
   groupMessages as buildGroupMessages,
   conversationMessages,
@@ -310,6 +310,8 @@ export const useBarStore = defineStore('bar', () => {
   /** Drunk level, from sober (0) to drunk (3). */
   const drunkLevel = computed(() => drunkLevelAt(drunkUntil.value, now.value.getTime()))
   /** Seconds left before sobering up. */
+  /** Smooth drunkenness, from sober (0) to plastered (1). */
+  const drunkIntensity = computed(() => drunkIntensityAt(drunkUntil.value, now.value.getTime()))
   const drunkSecondsLeft = computed(() => Math.max(0, Math.ceil((drunkUntil.value - now.value.getTime()) / 1000)))
 
   /**
@@ -405,6 +407,7 @@ export const useBarStore = defineStore('bar', () => {
     roundPrice,
     canAffordRound,
     drunkLevel,
+    drunkIntensity,
     drunkSecondsLeft,
     buyRound,
     soberUp,

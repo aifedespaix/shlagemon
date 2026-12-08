@@ -3,10 +3,14 @@ fr:
     1: Pompette
     2: Éméché
     3: Bourré
+    4: Rétamé
+    5: Complètement pété
   tooltip: '{level}, encore {time}. Touche pour boire un café et dessaouler.'
 en:
   levels:
     1: Tipsy
     2: Merry
     3: Drunk
+    4: Wasted
+    5: Plastered
   tooltip: '{level} for {time} more. Tap to drink a coffee and sober up.'

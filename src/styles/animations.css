@@ -63,6 +63,7 @@ html.reduce-motion *::after {
 .drunk-sway {
   transform-origin: 50% 60%;
   animation: drunk-sway 7s ease-in-out infinite;
+  transition: filter 1s ease;
 }
 
 @keyframes drunk-sway {
