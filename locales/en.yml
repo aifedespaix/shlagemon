@@ -1816,6 +1816,45 @@ components:
       new: New
       reposts: '{n} reposts'
       like: Like, {n}
+  lootbox:
+    Gift:
+      rarity:
+        '0': Normal
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      currency:
+        shlagidolar: Shlagidollars
+        shlagidiamond: Shlagidiamonds
+        shlagpur: Shlagpurs
+    Inbox:
+      title: Boxes to open
+      box: '{tier}'
+      open: Open
+      replay: Replay the last opening
+    OpenModal:
+      rank: Level {n} of 4
+      next: Open the next one ({n})
+      collect: Close
+    OpenView:
+      hint: Tap the box to open it
+      open: Open the box
+      openAria: Open the box
+      skip: Skip
+      announce: 'You got: {list}.'
+    source:
+      arena: Arena victory
+      arena-challenge: Arena challenge
+      king: Zone king
+      bar: Cybercafé
+      achievement: Achievement
+      event: Event
+      debug: Developer mode
+    tier:
+      normal: Normal box
+      rare: Rare box
+      epic: Epic box
+      legendary: Legendary box
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

@@ -78,6 +78,10 @@ components:
         bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
         even: À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).
         good: "Malgré l'avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué."
+      collectKeep: Garder la boîte
+      collectOpen: Ouvrir la boîte
+      boxTitle: '{tier} offerte'
+      boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
@@ -1819,6 +1823,45 @@ components:
       new: Nouveau
       reposts: '{n} reposts'
       like: J'aime, {n}
+  lootbox:
+    Gift:
+      rarity:
+        '0': Normal
+        '1': Rare
+        '2': Épique
+        '3': Légendaire
+      currency:
+        shlagidolar: Shlagidollars
+        shlagidiamond: Shlagidiamants
+        shlagpur: Shlagpurs
+    Inbox:
+      title: Boîtes à ouvrir
+      box: '{tier}'
+      open: Ouvrir
+      replay: Revoir la dernière ouverture
+    OpenModal:
+      rank: Niveau {n} sur 4
+      next: Ouvrir la suivante ({n})
+      collect: Fermer
+    OpenView:
+      hint: Touche la boîte pour l'ouvrir
+      open: Ouvrir la boîte
+      openAria: Ouvrir la boîte
+      skip: Passer
+      announce: 'Tu as obtenu : {list}.'
+    source:
+      arena: Victoire d'arène
+      arena-challenge: Défi d'arène
+      king: Roi de zone
+      bar: Cybercafé
+      achievement: Succès
+      event: Évènement
+      debug: Mode développeur
+    tier:
+      normal: Boîte normale
+      rare: Boîte rare
+      epic: Boîte épique
+      legendary: Boîte légendaire
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

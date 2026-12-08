@@ -1,0 +1,57 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { useLootBoxStore } from './lootBox'
+
+const add = vi.fn()
+const addShlagidolar = vi.fn()
+vi.mock('./inventory', () => ({
+  useInventoryStore: () => ({ add }),
+}))
+vi.mock('./game', () => ({
+  useGameStore: () => ({
+    addShlagidolar,
+    addShlagidiamond: vi.fn(),
+    addShlagpur: vi.fn(),
+  }),
+}))
+vi.stubGlobal('useInventoryStore', () => ({ add }))
+vi.stubGlobal('useGameStore', () => ({
+  addShlagidolar,
+  addShlagidiamond: vi.fn(),
+  addShlagpur: vi.fn(),
+}))
+
+describe('lootBox store', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    add.mockClear()
+    addShlagidolar.mockClear()
+  })
+
+  it('grant ajoute une boîte et refuse un doublon de clé', () => {
+    const store = useLootBoxStore()
+    expect(store.grant('rare', 'arena', 'arena40:first')).toBeTruthy()
+    expect(store.grant('rare', 'arena', 'arena40:first')).toBeNull()
+    expect(store.count).toBe(1)
+    expect(store.grant('rare', 'bar')).toBeTruthy()
+    expect(store.count).toBe(2)
+  })
+
+  it('open applique les gains une seule fois et retire la boîte', () => {
+    const store = useLootBoxStore()
+    const id = store.grant('normal', 'debug')!
+    const gifts = store.open(id, () => 0.5)!
+    expect(gifts).toHaveLength(2)
+    expect(add.mock.calls.length + addShlagidolar.mock.calls.length).toBe(2)
+    expect(store.count).toBe(0)
+    expect(store.lastOpening?.gifts).toEqual(gifts)
+    expect(store.open(id)).toBeNull()
+    expect(add.mock.calls.length + addShlagidolar.mock.calls.length).toBe(2)
+  })
+
+  it('open met à jour la pitié', () => {
+    const store = useLootBoxStore()
+    store.open(store.grant('normal', 'debug')!, () => 0)
+    expect(store.pity.epic).toBe(1)
+  })
+})

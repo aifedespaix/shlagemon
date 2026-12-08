@@ -1,0 +1,106 @@
+<script setup lang="ts">
+import type { LootGift } from '~/type/lootbox'
+import IconShlagidiamond from '~/components/icon/Shlagidiamond.vue'
+import IconShlagidolar from '~/components/icon/Shlagidolar.vue'
+import IconShlagpur from '~/components/icon/Shlagpur.vue'
+import { allItems } from '~/data/items'
+
+/**
+ * Un cadeau tiré : icône, nom, quantité, rareté écrite en toutes lettres
+ * (jamais la couleur seule). `row` donne la variante en ligne (animation C).
+ */
+const props = defineProps<{
+  gift: LootGift
+  row?: boolean
+}>()
+
+const { t } = useI18n()
+
+const item = computed(() => props.gift.kind === 'item'
+  ? allItems.find(i => i.id === (props.gift as Extract<LootGift, { kind: 'item' }>).id)
+  : undefined)
+
+const name = computed(() => props.gift.kind === 'item'
+  ? (item.value
+      ? t(item.value.name)
+      : props.gift.id)
+  : t(`components.lootbox.Gift.currency.${props.gift.currency}`))
+
+const currencyIcon = computed(() => {
+  if (props.gift.kind !== 'currency')
+    return null
+  return { shlagidolar: IconShlagidolar, shlagidiamond: IconShlagidiamond, shlagpur: IconShlagpur }[props.gift.currency]
+})
+</script>
+
+<template>
+  <li class="gift" :class="[`loot-r${props.gift.rarity}`, { 'is-row': props.row }]">
+    <span class="icon" aria-hidden="true">
+      <component :is="currencyIcon" v-if="currencyIcon" class="size-full" />
+      <span v-else-if="item?.icon" :class="[item.icon, item.iconClass]" class="block size-full" />
+      <img v-else-if="item?.image" :src="item.image" alt="" class="size-full object-contain">
+    </span>
+    <span class="name">{{ name }}</span>
+    <span class="qty">×{{ props.gift.qty.toLocaleString() }}</span>
+    <span class="rarity">{{ t(`components.lootbox.Gift.rarity.${props.gift.rarity}`) }}</span>
+  </li>
+</template>
+
+<style scoped>
+.gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 92px;
+  min-height: 118px;
+  padding: 10px 6px 6px;
+  text-align: center;
+  list-style: none;
+  background: var(--ls);
+  border: 2px solid var(--lc);
+  border-top-width: 7px;
+}
+.icon {
+  width: 32px;
+  height: 32px;
+  font-size: 32px;
+}
+.name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.qty {
+  font-size: 12px;
+  font-weight: 800;
+}
+.rarity {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lc);
+}
+.gift.is-row {
+  flex-direction: row;
+  width: 100%;
+  min-height: 0;
+  gap: 10px;
+  padding: 6px 10px;
+  border-width: 2px;
+  border-left-width: 8px;
+  text-align: left;
+}
+.is-row .icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  flex: none;
+}
+.is-row .name {
+  flex: 1;
+  font-size: 13px;
+}
+</style>

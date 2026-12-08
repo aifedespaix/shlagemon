@@ -1,0 +1,12 @@
+fr:
+  hint: Touche la boîte pour l'ouvrir
+  open: Ouvrir la boîte
+  openAria: Ouvrir la boîte
+  skip: Passer
+  announce: 'Tu as obtenu : {list}.'
+en:
+  hint: Tap the box to open it
+  open: Open the box
+  openAria: Open the box
+  skip: Skip
+  announce: 'You got: {list}.'

@@ -4,6 +4,10 @@ fr:
   capTitle: Niveau de capture
   capText: Tu pourras capturer des Shlagémons jusqu'au niveau
   collect: Récupérer le badge
+  collectKeep: Garder la boîte
+  collectOpen: Ouvrir la boîte
+  boxTitle: '{tier} offerte'
+  boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
   loseTitle: Défaite au duel {n} sur {total}
   quitTitle: Arène abandonnée
   loseText: '{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée.'
