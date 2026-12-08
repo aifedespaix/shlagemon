@@ -22,6 +22,8 @@ const props = defineProps<{
   overlayTarget?: HTMLElement | null
   /** Zone de l'ennemi : point d'arrivée de la balle. */
   enemyArea?: HTMLElement | null
+  /** Conteneur du raccourci au pouce (au-dessus de la carte du joueur) ; absent = pas de raccourci. */
+  shortcutTarget?: HTMLElement | null
 }>()
 const emit = defineEmits<{
   (e: 'finished', success: boolean): void
@@ -325,6 +327,34 @@ defineExpose({ open })
     </span>
   </UiButton>
 
+  <!-- Raccourci au pouce : même action que la languette, au-dessus de la carte du joueur. -->
+  <Teleport v-if="shortcutTarget" :to="shortcutTarget">
+    <UiButton
+      v-tooltip="tooltip"
+      class="cap-quick"
+      :class="[{ inviting: inviting && !ballDisabled, locked, off: ballDisabled, busy }]"
+      :variant="variant"
+      :tone="tone"
+      native-type="button"
+      :aria-label="tooltip"
+      :disabled="ballDisabled && !locked && !busy"
+      :aria-disabled="ballDisabled"
+      data-test="capture-shortcut"
+      @click="open"
+    >
+      <span class="cap-ball">
+        <BallIcon
+          class="cap-icon"
+          :ball="ball?.id"
+          :size="30"
+          :saturation="ballSaturation"
+        />
+        <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+        <span v-if="locked" class="quick-lock i-carbon-locked" aria-hidden="true" />
+      </span>
+    </UiButton>
+  </Teleport>
+
   <Teleport :to="overlayTarget ?? 'body'" :disabled="!overlayTarget">
     <div v-if="busy && enemy" class="capture-overlay" :style="pathStyle" aria-live="polite">
       <!-- Z-order, du fond vers l'avant : sprite aspiré, balle, mon qui ressort, anneau, résultat. -->
@@ -510,6 +540,39 @@ defineExpose({ open })
   animation-delay: 0.4s;
 }
 .cap-ext.off:not(.locked) .cap-bar {
+  opacity: 0.5;
+}
+/* Raccourci : cible tactile de 44 px, plat comme la languette, léger retour à l'appui. */
+.cap-quick {
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 12px;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+}
+.cap-quick:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.cap-quick .cap-ball {
+  width: 30px;
+  height: 30px;
+}
+.quick-lock {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  font-size: 12px;
+}
+.cap-quick.inviting .cap-icon {
+  animation: rock 1.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.cap-quick.off:not(.locked) {
   opacity: 0.5;
 }
 
@@ -799,6 +862,7 @@ defineExpose({ open })
 }
 @media (prefers-reduced-motion: reduce) {
   .inviting .cap-icon,
+  .cap-quick.inviting .cap-icon,
   .dots i,
   .ping,
   .fly-x,

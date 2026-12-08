@@ -437,6 +437,8 @@ const { start: resetCursorClicked } = useTimeoutFn(() => (cursorClicked.value = 
 
 const enemyArea = ref<HTMLElement | null>(null)
 const sceneEl = ref<HTMLElement | null>(null)
+/** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
+const shortcutEl = ref<HTMLElement | null>(null)
 
 function onClick(e: MouseEvent) {
   if (!canClickAttack.value)
@@ -553,24 +555,28 @@ function onClick(e: MouseEvent) {
           :stop-battle="stopBattle"
           :overlay-target="sceneEl"
           :enemy-area="enemyArea"
+          :shortcut-target="shortcutEl"
           @update:capturing="capturing = $event"
           @finished="onCaptureEnd"
         />
       </template>
     </BattleInfoCard>
-    <BattleInfoCard
-      class="card-player"
-      side="player"
-      :mon="displayedPlayer"
-      :hp="playerHp"
-      :max-hp="playerMaxHp"
-      color="#3b82f6"
-      :bar-kind="playerBar.kind"
-      :bar-value="playerBar.value"
-      :bar-label="playerBar.label"
-      :reaction="playerReaction"
-      :reaction-key="playerReactionKey"
-    />
+    <div class="player-stack">
+      <div ref="shortcutEl" class="shortcut-slot" />
+      <BattleInfoCard
+        class="card-player"
+        side="player"
+        :mon="displayedPlayer"
+        :hp="playerHp"
+        :max-hp="playerMaxHp"
+        color="#3b82f6"
+        :bar-kind="playerBar.kind"
+        :bar-value="playerBar.value"
+        :bar-label="playerBar.label"
+        :reaction="playerReaction"
+        :reaction-key="playerReactionKey"
+      />
+    </div>
 
     <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
       <slot />
@@ -604,11 +610,19 @@ function onClick(e: MouseEvent) {
   left: 8px;
   z-index: 10;
 }
-.card-player {
+.player-stack {
   position: absolute;
   right: 8px;
   bottom: 14px;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+/* Vide (donc sans hauteur) quand il n'y a pas de raccourci. */
+.shortcut-slot {
+  display: flex;
 }
 .enemy-wrap {
   transition: opacity 0.2s ease;
@@ -635,10 +649,21 @@ function onClick(e: MouseEvent) {
     right: calc(42% + 12px);
     left: auto;
   }
-  .card-player {
+  .player-stack {
     bottom: 16px;
     left: calc(42% + 12px);
     right: auto;
+    align-items: flex-start;
+  }
+  /* Grand écran : la souris est déjà près de la languette, le raccourci serait redondant. */
+  .shortcut-slot {
+    display: none;
+  }
+}
+/* Scène très basse (split) : le raccourci mangerait le sprite ennemi. */
+@container scene (max-height: 300px) {
+  .shortcut-slot {
+    display: none;
   }
 }
 @container scene (max-height: 380px) {
