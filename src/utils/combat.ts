@@ -1,5 +1,29 @@
 import type { TypeName } from '~/type'
 import { shlagemonTypes } from '~/data/shlagemons-type'
+import { baseStats, levelBoost } from '~/utils/dexFactory'
+
+/**
+ * Tempo des combats selon le niveau de l'ennemi.
+ *
+ * L'attaque, la défense et les PV montent tous de 4 % par niveau, mais la
+ * réduction de dégâts `100 / (100 + défense)` garde une constante fixe : plus
+ * la défense grandit, plus chaque coup est amorti, alors que les PV continuent
+ * de grimper. Résultat, un combat à niveau égal durait ~13 s au niveau 1 et
+ * ~70 s au niveau 100.
+ *
+ * Ce multiplicateur, appliqué aux deux camps, annule exactement cette dérive
+ * pour une défense de référence : il vaut 1 au niveau 1 et ~5,3 au niveau 100.
+ * Les deux camps étant accélérés d'autant, l'issue d'un combat, la part de PV
+ * perdue et le poids de la rareté, des types et des bonus ne changent pas :
+ * seule la durée raccourcit.
+ *
+ * @param level - Niveau de l'ennemi (le niveau « de la zone »).
+ */
+export function combatTempo(level: number): number {
+  const ref = baseStats.defense
+  const defenseAt = (lvl: number) => ref * levelBoost(Math.max(1, lvl))
+  return (100 + defenseAt(level)) / (100 + defenseAt(1))
+}
 
 /**
  * Retourne le multiplicateur de dégâts et l'effet visuel associé

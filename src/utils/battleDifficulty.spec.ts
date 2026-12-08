@@ -197,6 +197,24 @@ describe('duelHits', () => {
     }))
   })
 
+  it('applies the combat tempo to both sides alike', () => {
+    const plain = duelHits({
+      player: side,
+      enemy: side,
+      globalBonus: 1.2,
+      musicBonus: 1,
+    })
+    const fast = duelHits({
+      player: side,
+      enemy: side,
+      globalBonus: 1.2,
+      musicBonus: 1,
+      tempo: 3,
+    })
+    expect(fast.playerHit).toBeCloseTo(plain.playerHit * 3)
+    expect(fast.enemyHit).toBeCloseTo(plain.enemyHit * 3)
+  })
+
   it('boosts shiny attackers', () => {
     const plain = duelHits({
       player: side,

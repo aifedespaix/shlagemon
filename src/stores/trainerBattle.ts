@@ -12,11 +12,22 @@ const DEFAULT_LEVEL_UP_HEAL_PERCENT = 15
  */
 const DEFAULT_WIN_HEAL_PERCENT = 15
 
+/** Vitesse des combats de dresseur : ×1 ou ×2. */
+export type TrainerBattleSpeed = 1 | 2
+
 export const useTrainerBattleStore = defineStore('trainerBattle', () => {
   const queue = ref<Trainer[]>([])
   const currentIndex = ref(0)
   const levelUpHealPercent = ref(DEFAULT_LEVEL_UP_HEAL_PERCENT)
   const winHealPercent = ref(DEFAULT_WIN_HEAL_PERCENT)
+  /** Préférence du joueur, mémorisée entre les combats et les sessions. */
+  const speed = ref<TrainerBattleSpeed>(1)
+
+  function toggleSpeed() {
+    speed.value = speed.value === 1
+      ? 2
+      : 1
+  }
 
   function setQueue(list: Trainer[]) {
     queue.value = list
@@ -52,5 +63,11 @@ export const useTrainerBattleStore = defineStore('trainerBattle', () => {
     reset,
     levelUpHealPercent,
     winHealPercent,
+    speed,
+    toggleSpeed,
   }
+}, {
+  persist: {
+    pick: ['speed'],
+  },
 })

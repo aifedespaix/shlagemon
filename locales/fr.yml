@@ -322,6 +322,9 @@ components:
       used: Utilisée
       heal: Soin +{amount}
       hit: Dégâts −{amount}
+    SpeedToggle:
+      label: Vitesse du combat ×{n}, toucher pour changer
+      hint: Accélérer le combat. Les potions et objets gardent leur temps de recharge réel.
   deck:
     Detail:
       evolution: 'Évolution :'

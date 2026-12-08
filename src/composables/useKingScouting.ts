@@ -3,6 +3,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import type { GauntletEstimate } from '~/utils/battleDifficulty'
 import type { ScoutCause } from '~/utils/kingScouting'
 import { duelHits, estimateGauntlet } from '~/utils/battleDifficulty'
+import { combatTempo } from '~/utils/combat'
 import { limitingFactor, strongerCandidate } from '~/utils/kingScouting'
 
 /** Scouting report of the active Shlagémon against a whole trainer team. */
@@ -45,6 +46,7 @@ export function useKingScouting(team: MaybeRefOrGetter<readonly DexShlagemon[]>)
           },
           globalBonus,
           musicBonus,
+          tempo: combatTempo(enemy.lvl),
         })
         return { ...hits, enemyHp: enemy.hp }
       }),

@@ -586,6 +586,9 @@ declare global {
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
+  // @ts-ignore
+  export type { TrainerBattleSpeed } from './stores/trainerBattle'
+  import('./stores/trainerBattle')
 }
 
 // for vue template auto import

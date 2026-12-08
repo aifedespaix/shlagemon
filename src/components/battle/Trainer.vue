@@ -286,9 +286,9 @@ onUnmounted(featureLock.unlockAll)
     </div>
     <template v-else-if="stage === 'battle' && dex.activeShlagemon && enemy">
       <BattleRound
-
         :player="dex.activeShlagemon"
         :enemy="enemy"
+        :tick-delay="1000 / trainerStore.speed"
         :capture-enabled="false"
         capture-lock="trainer"
         :trainer="trainer?.character"
@@ -296,7 +296,10 @@ onUnmounted(featureLock.unlockAll)
         @end="onEnd"
       >
         <template #header>
-          <BattleHeader :trainer="trainer" :defeated="enemyIndex" />
+          <div class="flex items-start justify-between gap-2 p-2">
+            <BattleSpeedToggle />
+            <BattleHeader :trainer="trainer" :defeated="enemyIndex" />
+          </div>
         </template>
         <KingPotionButton v-if="isZoneKing && kingPotion.power" :enemy="enemy" />
       </BattleRound>

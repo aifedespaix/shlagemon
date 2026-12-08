@@ -170,9 +170,12 @@ export function duelHits(opts: {
   globalBonus: number
   /** `1.1` quand la musique est active, `1` sinon. */
   musicBonus: number
+  /** Tempo du combat (`combatTempo(niveau ennemi)`), appliqué aux deux camps. */
+  tempo?: number
 }): { playerHit: number, enemyHit: number } {
   const { player, enemy, globalBonus, musicBonus } = opts
-  return {
+  const tempo = opts.tempo ?? 1
+  const hits = {
     playerHit: averageHit({
       attack: player.attack * globalBonus * musicBonus * (player.shiny ? SHINY_ATTACK_BONUS : 1),
       attackerTypes: player.types,
@@ -187,6 +190,7 @@ export function duelHits(opts: {
       defenseBonus: globalBonus,
     }),
   }
+  return { playerHit: hits.playerHit * tempo, enemyHit: hits.enemyHit * tempo }
 }
 
 /** Un adversaire d'une série de combats enchaînés. */

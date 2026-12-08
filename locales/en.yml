@@ -322,6 +322,9 @@ components:
       used: Used
       heal: Heal +{amount}
       hit: Damage −{amount}
+    SpeedToggle:
+      label: Battle speed ×{n}, tap to change
+      hint: Speed up the fight. Potions and items keep their real-time cooldown.
   deck:
     Detail:
       evolution: 'Evolution:'

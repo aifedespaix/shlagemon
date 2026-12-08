@@ -48,6 +48,7 @@ declare module 'vue' {
     BattleRound: typeof import('./components/battle/Round.vue')['default']
     BattleSceneBackground: typeof import('./components/battle/SceneBackground.vue')['default']
     BattleShlagemon: typeof import('./components/battle/Shlagemon.vue')['default']
+    BattleSpeedToggle: typeof import('./components/battle/SpeedToggle.vue')['default']
     BattleTapHint: typeof import('./components/battle/TapHint.vue')['default']
     BattleToast: typeof import('./components/battle/Toast.vue')['default']
     BattleTrainer: typeof import('./components/battle/Trainer.vue')['default']

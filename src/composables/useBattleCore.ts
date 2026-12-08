@@ -1,5 +1,6 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { combatTempo } from '~/utils/combat'
 
 export interface BattleCoreOptions {
   createEnemy: () => DexShlagemon | null
@@ -13,9 +14,14 @@ export function useBattleCore(options: BattleCoreOptions) {
   const dex = useShlagedexStore()
   const audio = useAudioStore()
   const manualAttack = useManualAttackStatsStore()
-  const damageModifiers = options.damageMultiplier === undefined
+  const baseMultiplier = options.damageMultiplier ?? 1
+  const clickModifiers = options.damageMultiplier === undefined
     ? undefined
     : { damageMultiplier: options.damageMultiplier }
+  /** Coups automatiques : multiplicateur du combat × tempo du niveau ennemi. */
+  function autoModifiers(foe: DexShlagemon) {
+    return { damageMultiplier: baseMultiplier * combatTempo(foe.lvl) }
+  }
   const {
     playerEffect,
     enemyEffect,
@@ -90,7 +96,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     if (!battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     // Manual click attacks intentionally bypass effectiveness toasts.
-    battle.clickAttack(dex.activeShlagemon, enemy.value, damageModifiers)
+    battle.clickAttack(dex.activeShlagemon, enemy.value, clickModifiers)
     enemyHp.value = enemy.value.hpCurrent
     flashEnemy.value = true
     hideFlashEnemy()
@@ -106,7 +112,7 @@ export function useBattleCore(options: BattleCoreOptions) {
       ? 'enemy'
       : 'player'
     if (attacker === 'player') {
-      const res = battle.attack(dex.activeShlagemon, enemy.value, true, false, false, damageModifiers)
+      const res = battle.attack(dex.activeShlagemon, enemy.value, true, false, false, autoModifiers(enemy.value))
       showEffect('enemy', res.effect, res.crit)
       enemyHp.value = enemy.value.hpCurrent
       flashEnemy.value = true
@@ -115,7 +121,7 @@ export function useBattleCore(options: BattleCoreOptions) {
       audio.playSynthSfx('playerAttack')
     }
     else {
-      const res = battle.attack(enemy.value, dex.activeShlagemon, false, true, false, damageModifiers)
+      const res = battle.attack(enemy.value, dex.activeShlagemon, false, true, false, autoModifiers(enemy.value))
       showEffect('player', res.effect, res.crit)
       playerHp.value = dex.activeShlagemon.hpCurrent
       flashPlayer.value = true

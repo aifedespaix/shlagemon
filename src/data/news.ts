@@ -14,6 +14,14 @@ export interface NewsEntry {
 export const news: NewsEntry[] = [
   {
     date: '2026-12-08',
+    title: { fr: 'Combats de haut niveau bien plus courts', en: 'Much shorter high-level fights' },
+    text: {
+      fr: 'Un combat au niveau 100 durait 5 fois plus longtemps qu\'au niveau 1. Il garde maintenant le même rythme, sans changer qui gagne. Et un bouton ×2 accélère les combats de dresseurs et de rois.',
+      en: 'A level 100 fight used to last 5 times longer than a level 1 fight. It now keeps the same pace, without changing who wins. And a ×2 button speeds up trainer and king fights.',
+    },
+  },
+  {
+    date: '2026-12-08',
     title: { fr: 'Une vraie page d\'accueil', en: 'A proper home page' },
     text: {
       fr: 'Le jeu s\'ouvre maintenant sur un écran d\'accueil : continue ta partie en un tap, ou recommence à zéro.',

@@ -5,6 +5,7 @@ import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
+import { combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 
 const props = withDefaults(defineProps<{
@@ -192,6 +193,7 @@ const difficulty = computed(() => {
     },
     globalBonus: 1 + dex.bonusPercent / 100,
     musicBonus: audio.isMusicEnabled ? 1.1 : 1,
+    tempo: combatTempo(enemy.lvl),
   })
   return estimateDifficulty({
     playerHit: playerHit * props.damageMultiplier,
