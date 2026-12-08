@@ -13,6 +13,11 @@ const props = defineProps<{
   villageId: VillageZoneId
 }>()
 
+const emit = defineEmits<{
+  /** The player logged out and the shutdown screen is over. */
+  loggedOut: []
+}>()
+
 const { t, locale } = useI18n()
 const bar = useBarStore()
 const player = usePlayerStore()
@@ -76,13 +81,6 @@ function startTyping() {
     if (typed.value >= PASSWORD.length)
       login()
   }, 70)
-}
-
-function logout() {
-  startMenu.value = false
-  windows.value = []
-  sessionOpen.value = false
-  startTyping()
 }
 
 onMounted(() => {
@@ -348,6 +346,34 @@ watch(postIds, (ids, before) => {
   }
 })
 
+/* ---------- Logout ---------- */
+
+/** Whether the shutdown screen is showing (the logout is under way). */
+const loggingOut = ref(false)
+let logoutTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Shows a short "closing session" screen, then resets the PC and leaves. */
+function logout() {
+  if (loggingOut.value)
+    return
+  startMenu.value = false
+  notices.value = []
+  loggingOut.value = true
+  logoutTimer = setTimeout(() => {
+    logoutTimer = undefined
+    windows.value = []
+    messengerTarget.value = null
+    sessionOpen.value = false
+    loggingOut.value = false
+    emit('loggedOut')
+  }, reducedMotion.value ? 700 : 1600)
+}
+
+onBeforeUnmount(() => {
+  if (logoutTimer)
+    clearTimeout(logoutTimer)
+})
+
 /* ---------- Taskbar ---------- */
 
 const now = ref(Date.now())
@@ -375,6 +401,25 @@ const trashRefused = ref(false)
     :style="{ backgroundImage: wallpaper }"
     @keydown="onKeydown"
   >
+    <!-- Logout -->
+    <div
+      v-if="loggingOut"
+      class="absolute inset-0 z-[2000] flex flex-col items-center justify-center gap-3 bg-gray-900 p-4 text-white"
+      role="status"
+    >
+      <span
+        class="i-carbon:circle-dash h-10 w-10"
+        :class="reducedMotion ? '' : 'animate-spin'"
+        aria-hidden="true"
+      />
+      <p class="text-lg font-bold">
+        {{ t('components.pc.Screen.loggingOut') }}
+      </p>
+      <p class="text-xs text-white/70">
+        {{ t('components.pc.Screen.loggingOutHint') }}
+      </p>
+    </div>
+
     <!-- Login -->
     <div
       v-if="!sessionOpen"

@@ -29,7 +29,7 @@ function onExit() {
     @exit="onExit"
   >
     <div class="min-h-0 flex flex-1 flex-col p-1" md="p-2">
-      <PcScreen :key="villageId" :village-id="villageId" class="flex-1" />
+      <PcScreen :key="villageId" :village-id="villageId" class="flex-1" @logged-out="onExit" />
     </div>
   </LayoutTitledPanel>
 </template>
