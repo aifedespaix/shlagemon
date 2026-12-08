@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 
-const props = defineProps<{ player: DexShlagemon, enemy: DexShlagemon }>()
+const props = defineProps<{ player: DexShlagemon, enemy: DexShlagemon, trainer?: Character, lastEnemy?: boolean }>()
 const emit = defineEmits<{ (e: 'end', win: boolean): void }>()
 const arena = useArenaStore()
 function onEnd(result: 'win' | 'lose' | 'draw') {
@@ -18,6 +19,8 @@ function onEnd(result: 'win' | 'lose' | 'draw') {
     :capture-enabled="false"
     :show-xp-bar="false"
     :show-effects="false"
+    :trainer="props.trainer"
+    :last-enemy="props.lastEnemy"
     @end="onEnd"
   >
     <template #header>

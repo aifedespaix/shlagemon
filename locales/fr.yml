@@ -78,6 +78,10 @@ components:
         bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
         even: À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).
         good: "Malgré l'avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué."
+      collectKeep: Garder la boîte
+      collectOpen: Ouvrir la boîte
+      boxTitle: '{tier} offerte'
+      boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
@@ -1595,7 +1599,7 @@ components:
       laboratoryHint: Fusions et expériences
       fightKingHint: Un combat décisif t'attend
       bar: Cybercafé
-      barHint: Messages, mails et verres au comptoir
+      barHint: Messages, mails, jeux et verres au comptoir
       barNews: '{n} nouveau | {n} nouveaux'
     Map:
       ariaLabel: Carte du village
@@ -1721,6 +1725,8 @@ components:
         mail: Shlagmail
         counter: Le Comptoir
         trash: Corbeille
+        mines: Démineur de bouses
+        etron: Étron Coin
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -1739,6 +1745,103 @@ components:
     Window:
       minimize: Réduire
       close: Fermer
+    EtronCoin:
+      pair: ÉTRC / Shlagidolar
+      live: Cours en direct, mis à jour toutes les 10 s, même quand tu n'es pas là.
+      chart: 'Cours des 15 dernières minutes : {change}'
+      wallet: Ton portefeuille
+      tokens: Jetons ÉTRC
+      value: Valeur à la revente
+      gain: Gain ou perte
+      buy: Acheter pour
+      sell: Tout revendre
+      bought: Achat confirmé. Bienvenue dans la communauté. Il n'y a pas de remboursement.
+      sold: Revendu. {amount} Shlagidolars sont revenus. Les autres sont partis sur Mars.
+      disclaimer: "Frais de réseau Muscle : {fee} % à l'achat et {fee} % à la vente. Ceci n'est pas un conseil financier. C'est même plutôt l'inverse."
+      feed: Les posts d'Étron Muscle
+      quiet: Étron Muscle n'a rien posté sur son coin. Il est sûrement en train de racheter quelque chose.
+      verified: Compte certifié (coche payante)
+      lost: '{n} jetons perdus dans la migration.'
+      events:
+        pump: Pump
+        crash: Krach
+        migration: Migration
+      posts:
+        pump:
+          '1': L'ÉTRC sera la monnaie officielle de Mars. L'an prochain. Achetez maintenant.
+          '2': Je viens d'acheter 420 % de l'ÉTRC. Le calcul est juste, j'ai fait des maths de première année.
+          '3': Mon chien a liké l'ÉTRC. Signal haussier. 🚀
+        crash:
+          '1': Je n'ai pas vendu. J'ai optimisé ma position. C'est différent.
+          '2': Le cours ne s'effondre pas, il fait du télétravail.
+          '3': Les vendeurs paniqués sont bannis. Liberté d'expression pour les acheteurs uniquement.
+        migration:
+          '1': Migration vers ÉTRC 2.0. Vos anciens jetons ne valent plus rien. C'était un test. Merci de votre confiance.
+          '2': Nouvel ÉTRC, nouveau départ. L'ancien s'appelle désormais X et ne vaut rien. Disruptif.
+          '3': J'ai racheté l'ÉTRC à moi-même pour zéro. Les anciens jetons sont annulés. First principles.
+    Mines:
+      level: Difficulté
+      levels:
+        easy: Champ de vaches
+        medium: Pâturage
+        hard: Salon de l'agriculture
+      left: '{n} bouses restantes'
+      time: '{n} secondes'
+      restart: Nouvelle partie
+      grid: Le pré
+      cell: Case {x}, {y}
+      closed: fermée
+      flagged: drapeau
+      pat: bouse
+      around: vide | 1 bouse autour | {n} bouses autour
+      flagMode: Mode drapeau
+      reward: 'Prime du jour :'
+      rewardTaken: Prime du jour déjà touchée pour ce niveau.
+      best: 'Record : {n} s'
+      won: Pré nettoyé en {n} s !
+      paid: 'Prime :'
+      record: Nouveau record !
+      lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
+      hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
+  lootbox:
+    Gift:
+      rarity:
+        '0': Normal
+        '1': Rare
+        '2': Épique
+        '3': Légendaire
+      currency:
+        shlagidolar: Shlagidollars
+        shlagidiamond: Shlagidiamants
+        shlagpur: Shlagpurs
+    Inbox:
+      title: Boîtes à ouvrir
+      box: '{tier}'
+      open: Ouvrir
+      replay: Revoir la dernière ouverture
+    OpenModal:
+      rank: Niveau {n} sur 4
+      next: Ouvrir la suivante ({n})
+      collect: Fermer
+    OpenView:
+      hint: Touche la boîte pour l'ouvrir
+      open: Ouvrir la boîte
+      openAria: Ouvrir la boîte
+      skip: Passer
+      announce: 'Tu as obtenu : {list}.'
+    source:
+      arena: Victoire d'arène
+      arena-challenge: Défi d'arène
+      king: Roi de zone
+      bar: Cybercafé
+      achievement: Succès
+      event: Évènement
+      debug: Mode développeur
+    tier:
+      normal: Boîte normale
+      rare: Boîte rare
+      epic: Boîte épique
+      legendary: Boîte légendaire
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -2072,77 +2175,77 @@ data:
       dialogAfter: Impossible. Un type avec des cheveux m'a battu. C'est la Matrice qui m'attaque. Je retourne en Roumanie, mon avocat m'attend.
       dialogDefeat: Perdu ! Rase-toi la tête, achète ma formation et reviens quand tu seras un homme. Un homme selon mes conditions générales de vente.
     chemin-du-slip:
-      dialogBefore: Entres dans ma grotte si tu l'oses.
-      dialogAfter: Ta victoire ne sera que temporaire, je retourne en garde à vue.
-      dialogDefeat: Tu pues la lose, file te laver !
+      dialogBefore: Salut tout le monde ! Entre dans ma grotte si tu l'oses. Et n'oublie pas de t'abonner.
+      dialogAfter: Ta victoire ne sera que temporaire. Moi, mon dossier a été classé sans suite.
+      dialogDefeat: Tu pues la lose ! File te laver. Et lâche un pouce en partant.
     ravin-fesse-molle:
-      dialogBefore: Yo, j'suis raciste.
-      dialogAfter: Incroyable... tu as gagné. Je vais donc arrêter d'être raciste. Merci de m'avoir ouvert les yeux !
-      dialogDefeat: Dégage ! Retourne dans ton pays !
+      dialogBefore: "Bienvenue dans le Ravin. Vos papiers, s'il vous plaît. Et ceux de vos Shlagémons : je compte au moins trois couleurs de pelage, là."
+      dialogAfter: "Ce n'est pas une défaite. C'est un détournement de victoire. Comme pour les fonds : ce n'était pas moi, c'était le système."
+      dialogDefeat: Merci d'être passé. Mes Shlagémons vont vous raccompagner. Jusqu'à la frontière.
     precipice-nanard:
-      dialogBefore: Je suis prêt à te mettre une sacrée rouste espèce de cassos ! Je déteste les pauvres comme toi, sale bâtard !
-      dialogAfter: Tu m'as explosé le fiak, je vais te foutre une grosse loi dans ta gueule, ça va te calmer.
-      dialogDefeat: T'es une merde, t'as toujours été une merde, tu resteras une merde toute ta vie.
+      dialogBefore: Je vais t'expliquer, avec pédagogie, pourquoi tu vas perdre. Il y a les gens qui réussissent, et les gens qui ne sont rien. Tu vois où tu te situes ?
+      dialogAfter: "Ta victoire est adoptée. Et en même temps, je la réforme. Je t'ai écouté, hein : trois heures. C'est moi qui parlais."
+      dialogDefeat: Perdre contre moi, c'est normal. Pour devenir un meilleur dresseur, il suffit de traverser la rue.
     marais-moudugenou:
       dialogBefore: J'ai des infos sur la sortie de la prochaine Switch !
       dialogAfter: Tu t'extirpes du marais victorieux, tu ne sauras donc jamais quand la prochaine Switch va sortir...
-      dialogDefeat: Je t'éclabousse de ma boue, retourne barboter ailleurs.
+      dialogDefeat: 'EXCLU : tu as perdu ! Vidéo de 45 minutes dessus ce soir. Lâchez un pouce, et code promo SIPHANUS pour -5 % sur ta prochaine défaite.'
     forteresse-petmoalfiak:
       dialogBefore: Tu entends cette petite voix dans ta tête ? Elle te dit de perdre... C’est moi. Bienvenue dans mon trip, tu ne t’en sortiras pas indemne !
       dialogAfter: Quoi ?! Même mes discours tordus ne t’ont pas fait perdre pied ? Tu dois être vraiment perché, toi aussi…
       dialogDefeat: Wow… tu pues la loose ! Attention, les vraies hallucinations commencent à la prochaine pleine lune…
     route-du-nawak:
-      dialogBefore: Je n'aime ni la couleur de tes cheveux, ni la forme de ton nez, ni la taille de tes pieds. Prépare toi à perdre tes couilles !
-      dialogAfter: Tu t'en sors, pour l'instant.
-      dialogDefeat: Je suis obligée de quitter le territoire, mais je reviendrai pour te bouffer le cul, enculé de ta race !
+      dialogBefore: "Je me bats pour la sécurité de toutes les femmes. Toutes. Mais d'abord, ton Shlagémon : il vient d'où, lui ?"
+      dialogAfter: Je ne commenterai pas cette défaite. Le coupable ne colle pas avec mon discours.
+      dialogDefeat: "Perdu ! J'organise une marche pour fêter ça : quatre femmes, encadrées par trente types cagoulés. Pour leur sécurité."
     mont-dracatombe:
-      dialogBefore: Salut, j'aime beaucoup les couleurs mais également tabasser des meufs.
-      dialogAfter: Tu as réussi à me vaincre, je te peindrait tout de même en looser.
-      dialogDefeat: Tu pues la merde, je te nique tes morts !
+      dialogBefore: 'Approche, joli visage. Je vais le faire passer par ma période cubiste : un œil ici, le nez là-bas. Demande à mes muses, elles en parlent encore dans leurs mémoires.'
+      dialogAfter: Tu as réussi à me vaincre. Je te peindrai tout de même en looser. En morceaux.
+      dialogDefeat: "Ce n'est pas un œil au beurre noir. C'est ma période bleue. Et elle est signée : ça vaut une fortune."
     catacombes-merdifientes:
-      dialogBefore: Peux tu m'aider à descendre ce sac dans ma cave, s'il te plaît ?
-      dialogAfter: Je sombre dans l'ombre des catacombes avec mon terrible secret.
-      dialogDefeat: Remonte donc à la surface, larve.
+      dialogBefore: Peux-tu m'aider à descendre ce sac dans ma cave, s'il te plaît ?
+      dialogAfter: Tu as gagné. Tu veux une part de gâteau avant de partir ? Non ? Tu as bien raison.
+      dialogDefeat: Oh, tu as perdu, mon petit. Ce n'est rien. Remonte vite, et ne dis à personne que tu es descendu.
     route-aguicheuse:
-      dialogBefore: Moi j'aide les pauvre mais je les baises aussi. Avec ou sans consentement.
-      dialogAfter: Bien joué, voyageur, tu m'as bien enculé.
-      dialogDefeat: Et je te baise toi aussi, espèce de trou de balle informe !
+      dialogBefore: "Viens, mon enfant. Mon association récupère tout : tes vieux meubles, tes Shlagémons, ta confiance. Même ce qu'on ne lui donne pas."
+      dialogAfter: Mon auréole... Personne ne savait. Enfin, tout le monde savait. Mais personne ne savait.
+      dialogDefeat: Va en paix, mon enfant. Et surtout, ne parle à personne de ce qui s'est passé sur cette route. Ça gâcherait tant de bonnes œuvres.
     vallee-des-chieurs:
-      dialogBefore: Tu es plutôt un garçon ou une fille ? Décide toi car je ne veux pas perdre mon temps avec les indécis.
-      dialogAfter: "Tu m'as ouvert les yeux, je vais t'accepter comme tu es : un vagin à tête de gland."
-      dialogDefeat: Je t'ai violenté aussi fort qu'un expéliermus, tu es un vrai loser.
+      dialogBefore: Bonjour, tu es un garçon ou une fille ? Réponds vite, j'écris mon 400e message sur le sujet aujourd'hui. Et on veut me faire taire !
+      dialogAfter: "Battue ? Je crois aux dragons et aux balais volants, mais pas à ça. Je vais le dire à mes 14 millions d'abonnés : on veut me faire taire !"
+      dialogDefeat: Expelliarmus ! C'est le sort que je réserve aux gens qui me contredisent. Je m'en sers beaucoup.
     trou-du-bide:
-      dialogBefore: Bienvenue dans mon trou, il est imprenable, j'y ai construit un mur titanesque !
-      dialogAfter: Tu as brisé mon trou... je vais te niquer ton père et construire un mur tout autour !
-      dialogDefeat: Boum ! Mon trou t'écrase, petit looser de mort ! J'te baise !
+      dialogBefore: Bienvenue dans mon trou. Le plus beau trou. Énorme. Je l'ai entouré d'un mur, et c'est toi qui vas le payer.
+      dialogAfter: "Je n'ai pas perdu. Le combat a été volé, les gens le disent. Des grands gaillards sont venus me voir en pleurant : « Sir, vous avez gagné. »"
+      dialogDefeat: Boum ! Tu as perdu, c'est énorme. Et je taxe ta défaite à 200 %. Payé par toi, évidemment.
     zone-giga-zob:
       dialogBefore: Je suis paix, je suis amour, tu n'as qu'à m'écouter et tu seras sauvé !
-      dialogAfter: Je te hais, toi et tes idées de merde !
-      dialogDefeat: Je suis ta haine, je suis ta colère, je suis ton désespoir !
+      dialogAfter: Je suis paix... Je suis amour... JE TE HAIS ! Pardon. Je vais jeûner jusqu'à ce que tu t'excuses.
+      dialogDefeat: La non-violence, c'est pour les gens bien. Toi, je t'ai mis une baffe. Avec amour.
     route-so-dom:
-      dialogBefore: Les meufs, c'est toutes des putes, alors que moi j'adoooorrrreee faire la vaiselle !
-      dialogAfter: Tu me l'as mise bien profonde, mais je reviendrai plus forte !
-      dialogDefeat: T'es ma pute, je fais ce que je veux de toi !
+      dialogBefore: "Les filles, une vraie femme ne se bat pas : elle reste au foyer. Mon Shlagémon, lui, est payé pour. Moi aussi, d'ailleurs : ma formation, c'est 97 € par mois."
+      dialogAfter: "Battue... C'est un signe : je dois rester au foyer. Je l'annoncerai demain, en conférence, à l'étranger."
+      dialogDefeat: "Perdu ! Retourne à tes fourneaux. Pas moi, hein : j'ai trois tournages cette semaine."
     lac-aux-relous:
-      dialogBefore: Я люблю хорошие ясли из кулей
-      dialogAfter: Я люблю тебя, хочешь pойти со мной на свидание?
-      dialogDefeat: Я засунул свой палец тебе в задницу
+      dialogBefore: Это не нападение. Это специальная военная операция. На три дня.
+      dialogAfter: Я не проиграл. Это был жест доброй воли.
+      dialogDefeat: Ты проиграл. Не подходи к окнам.
     canyon-a-la-derp:
       dialogBefore: Bienvenue au Canyon-a-la-derp™, le seul endroit où une simple goutte de sueur suffit à prouver ta grandeur... enfin, en théorie.
       dialogAfter: Incroyable, tu as survécu à ma technologie révolutionnaire 100% inefficace. Tu mériterais presque un brevet.
       dialogDefeat: Échec critique détecté. Mais t’inquiète, avec un bon PowerPoint, tu pourrais faire croire que t'as gagné.
     cratere-des-legends:
-      dialogBefore: Wesh fdp.
-      dialogAfter: Je vais retourner a Los Angeles, et je serai beaucoup plus fort enculé !
-      dialogDefeat: Tu es un perdant, tu ne mérites pas de traverser ce cratère ! Baise ton frère.
+      dialogBefore: Wesh. Bouba te parle depuis Los Angeles. Une seule défaite et je tweete sur toi. Cent fois par jour. Mes fans feront le reste.
+      dialogAfter: Bouba a perdu ? Impossible. Je retourne à Los Angeles. Mais je vais tweeter sur toi. Tous les jours. Pendant des années.
+      dialogDefeat: Bouba a gagné. Bouba est un justicier. Bouba ouvre une enquête sur toi, avec six millions d'enquêteurs.
     mont-kouillasse:
-      dialogBefore: Bonjour, en tant que Roi du Mont Kouillasse, j'ai une liberté d'expression TOTALE ! Je peux dire ce que je veux et sucer des petits moustachus Allemands sans aucune censure !
-      dialogAfter: Vas te faire foutre, je t'enverrai dans une fusée pour que t'ailles sucer des couilles sur Mars !
-      dialogDefeat: T'es aussi con que ta mère, tu ne mérites pas de traverser le Mont Kouillasse !
+      dialogBefore: "Bienvenue sur le Mont Kouillasse, rebaptisé X. Ici, liberté d'expression TOTALE. Sauf pour mes critiques : eux, je les masque. C'est pas de la censure, c'est de l'optimisation."
+      dialogAfter: Ce n'était pas une défaite. C'était un test. Allez, je salue ta victoire. Comment ça, « pas comme ça » ?
+      dialogDefeat: Ton Shlagémon n'était pas KO. Il était en télétravail. Viré. Pour revenir, c'est 8 € par mois.
     paturage-crado:
-      dialogBefore: Je vais te faire bouffer ton petit cul !
-      dialogAfter: Alors là bravo, tu as réussi à me battre. Je vais aller me faire un petit café pour me remettre de cette défaite.
-      dialogDefeat: Je vais imposer une loi pour interdire les losers comme toi de se balader dans les pâturages !
+      dialogBefore: Je prends note de votre présence. Dans le cadre de ce combat, votre défaite est nécessaire. Il n'y aura pas de débat.
+      dialogAfter: Vous m'avez battue. Je prends note. On me remercie, donc ? Moi qui comptais travailler jusqu'à 64 ans.
+      dialogDefeat: Votre défaite est actée. Vous travaillerez dans ces pâturages deux ans de plus. Sans vote. 49.3.
   shlagemons:
     01-05:
       fantomanus:
@@ -3620,6 +3723,127 @@ data:
         subject: Ton compte X est suspendu
         body1: Ton compte a été suspendu pour avoir battu le propriétaire de la plateforme. C'est de la liberté d'expression. La mienne.
         body2: Pour le réactiver, passe à X Premium. La coche bleue, 8 Shlagidolars par mois, et le droit de me répondre (en sourdine).
+  trainerLines:
+    prof-merdant:
+      start: Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.
+      ko: 'Mon Shlagémon ! Je note : « vérifier si ça repousse ».'
+      you: "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
+      lose: Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
+    bob:
+      start: Yo ! Je suis déglingué mais mes Shlagémons ont fait le ménage.
+      ko: Pas mon Shlagémon ! Il me devait de l'argent !
+      you: Bah alors ? Même moi je me suis pas battu comme ça.
+      lose: Bravo. Tiens, prends ça, c'est tout ce que j'ai. Ça sent un peu.
+    pascal-proute:
+      start: Est-ce qu'on a encore le droit de gagner ? Je pose la question !
+      ko: Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !
+      you: Je l'avais dit ! Je l'avais dit ! On passe à la pub !
+      lose: C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O.
+    androu-tarte:
+      start: Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
+      ko: La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !
+      you: Tu perds parce que t'as pas de cours. Le cours est à 49,99.
+      lose: C'est la Matrice. Ça dépend que d'elle. Et de mon avocat.
+    charles-manoir:
+      start: Tu entends cette voix ? Elle dit que la pleine lune est à moi.
+      ko: Mes vibrations... elles s'enroulent... elles s'enroulent... aïe.
+      you: Perché, tu es perché. Et tout en bas. C'est joli de là-haut.
+      lose: La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix.
+    donald-trompe:
+      start: Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
+      ko: Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !
+      you: Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr.
+      lose: Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news.
+    elisabeth-borgne:
+      start: Je prends note de votre défi. La réforme du combat est nécessaire.
+      ko: Je prends note. Je dégaine le 49.3, ça passera sans vote.
+      you: Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion.
+      lose: Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans.
+    elizabeth-homeless:
+      start: Une seule goutte de mon Shlagémon, et tu es disrupté. ™
+      ko: Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine.
+      you: Ton combat n'a pas passé la phase de test. Le mien, si. Presque.
+      lose: Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule.
+    etron-muscle:
+      start: Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
+      ko: C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !
+      you: Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain.
+      lose: C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif.
+    glandhi:
+      start: Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
+      ko: Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
+      you: La non-violence, c'est quand je gagne. T'as compris ?
+      lose: Paix, paix, paix. Mais dans ma tête, je suis très en colère.
+    jk-ralwing:
+      start: "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
+      ko: On veut me faire taire ! 14 millions de personnes le savent !
+      you: Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment.
+      lose: On veut me faire taire. Je vais écrire un fil. Il sera très long.
+    labbe-biere:
+      start: Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
+      ko: Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
+      you: Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
+      lose: Je te bénis, mon enfant. Prends, la prochaine fois fais attention.
+    marcon:
+      start: En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
+      ko: Il suffit de traverser la rue pour trouver un autre Shlagémon.
+      you: Je vous ai écouté. Pendant trois heures. C'est moi qui parlais.
+      lose: 'Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3.'
+    marine-lahaine:
+      start: Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
+      ko: Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
+      you: Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
+      lose: Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail.
+    monique-cerisier:
+      start: Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
+      ko: Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire.
+      you: Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît.
+      lose: Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?
+    norman:
+      start: Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
+      ko: Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah.
+      you: T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans.
+      lose: Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce.
+    picassos:
+      start: Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
+      ko: Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!
+      you: 'Tu es mon œuvre, maintenant. Cubisme : tout en morceaux.'
+      lose: Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
+    siphanus:
+      start: EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
+      ko: C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !
+      you: TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
+      lose: "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
+    thais-descufion:
+      start: "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
+      ko: Notre nature, c'est de ne pas se faire frapper. Je file tourner une story.
+      you: Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.
+      lose: La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49.
+    vladimir-putain:
+      start: Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
+      ko: Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
+      you: "Référendum : 85 % pour que tu perdes. C'est une défense."
+      lose: Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres.
+    caillou:
+      start: Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
+      ko: T'as touché mon Shlagémon ! Maintenant je vais te raser !
+      you: Même en perdant, t'as des cheveux. Ça me rend fou.
+      lose: J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer.
+    ondejeune:
+      start: Ouais c'est grave nul de combattre. On va manger après, non ?
+      ko: Nan mais c'est de ouf ! J'avais pas fini mon petit déj !
+      you: T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?
+      lose: Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout.
+    alice-cordonbleu:
+      start: Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
+      ko: Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
+      you: Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.
+      lose: "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
+    bouba:
+      start: Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
+      ko: Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi.
+      you: Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
+      lose: Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -3764,7 +3988,7 @@ stores:
       '1': Ma tournée !
       '10': Habitué du zinc
       '50': Foie en danger
-    barRoundDescription: Payer {n} tournée(s) au bar.
+    barRoundDescription: Payer {n} tournée(s) au cybercafé.
     barRegularTitle: Pilier de comptoir
     barRegularDescription: Entendre tous les ragots de tous les bars.
   disease:

@@ -3,7 +3,7 @@ fr:
     1: Ma tournée !
     10: Habitué du zinc
     50: Foie en danger
-  barRoundDescription: 'Payer {n} tournée(s) au bar.'
+  barRoundDescription: 'Payer {n} tournée(s) au cybercafé.'
   barRegularTitle: Pilier de comptoir
   barRegularDescription: Entendre tous les ragots de tous les bars.
   unlocked: 'Succès déverrouillé : {title}'
@@ -32,7 +32,7 @@ en:
     1: My round!
     10: Regular at the counter
     50: Liver in danger
-  barRoundDescription: 'Buy {n} round(s) at the bar.'
+  barRoundDescription: 'Buy {n} round(s) at the cybercafé.'
   barRegularTitle: Pillar of the bar
   barRegularDescription: Hear every gossip of every bar.
   unlocked: 'Achievement unlocked: {title}'

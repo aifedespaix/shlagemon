@@ -18,6 +18,8 @@ fr:
     messenger: Shlag Messenger
     mail: Shlagmail
     counter: Le Comptoir
+    mines: Démineur de bouses
+    etron: Étron Coin
     trash: Corbeille
   trash:
     program:
@@ -54,6 +56,8 @@ en:
     messenger: Shlag Messenger
     mail: Shlagmail
     counter: The Counter
+    mines: Cow Pat Sweeper
+    etron: Étron Coin
     trash: Recycle Bin
   trash:
     program:

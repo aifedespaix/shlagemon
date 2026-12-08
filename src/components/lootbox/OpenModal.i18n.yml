@@ -1,0 +1,8 @@
+fr:
+  rank: Niveau {n} sur 4
+  next: Ouvrir la suivante ({n})
+  collect: Fermer
+en:
+  rank: Level {n} of 4
+  next: Open the next one ({n})
+  collect: Close

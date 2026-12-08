@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { matchupKind } from '~/utils/arenaMatchup'
-import { arenaBoxTier } from '~/utils/arenaReward'
 
 /**
  * Écran de fin d'arène (victoire ou défaite), à la place des anciens dialogues.
@@ -9,7 +9,7 @@ import { arenaBoxTier } from '~/utils/arenaReward'
  * (même équipe, modifier l'équipe, quitter).
  */
 const emit = defineEmits<{
-  (e: 'collect'): void
+  (e: 'collect', openBox: boolean): void
   (e: 'retry'): void
   (e: 'edit'): void
   (e: 'quit'): void
@@ -24,12 +24,19 @@ const { width } = useElementSize(root)
 const wide = computed(() => width.value >= 720)
 
 const won = computed(() => arena.result === 'win')
+/** Boîte offerte à la première victoire de cette arène (aucune si déjà obtenue). */
+const lootBox = useLootBoxStore()
+const challenge = computed(() => arena.challenge)
+const boxTier = computed(() => {
+  const id = arena.arenaData?.id
+  if (challenge.value > 0)
+    return arenaChallengeTier[challenge.value]
+  return id && !lootBox.granted[`${id}:first`]
+    ? arenaFirstWinTier[id]
+    : undefined
+})
 const total = computed(() => arena.enemyTeam.length)
 const badge = computed(() => arena.arenaData?.badge)
-const challenge = computed(() => arena.challenge)
-const boxTier = computed(() => arena.arenaData
-  ? arenaBoxTier(arena.arenaData.id, challenge.value)
-  : 'normal')
 const capFrom = computed(() => player.captureLevelCap)
 const capTo = computed(() => Math.max(player.captureLevelCap, badge.value?.levelCap ?? 0))
 
@@ -96,14 +103,6 @@ const cause = computed(() => {
       </section>
 
       <section class="details">
-        <div v-if="won" class="reward is-box">
-          <span class="i-carbon-gift reward-icon" aria-hidden="true" />
-          <div class="reward-text">
-            <strong>{{ t('components.arena.ResultView.boxTitle') }}</strong>
-            <span>{{ t('components.arena.ResultView.boxText') }}</span>
-          </div>
-          <span class="reward-value">{{ t(`components.arena.ResultView.tier.${boxTier}`) }}</span>
-        </div>
         <div v-if="won && challenge === 0" class="reward">
           <span class="i-carbon-target reward-icon" aria-hidden="true" />
           <div class="reward-text">
@@ -111,6 +110,13 @@ const cause = computed(() => {
             <span>{{ t('components.arena.ResultView.capText') }}</span>
           </div>
           <span class="reward-value">{{ capFrom }} → {{ capTo }}</span>
+        </div>
+        <div v-if="won && boxTier" class="reward">
+          <span class="box-icon"><LootboxBox :tier="boxTier" /></span>
+          <div class="reward-text">
+            <strong>{{ t('components.arena.ResultView.boxTitle', { tier: t(`components.lootbox.tier.${boxTier}`) }) }}</strong>
+            <span>{{ challenge > 0 ? t('components.arena.ResultView.boxTextChallenge') : t('components.arena.ResultView.boxText') }}</span>
+          </div>
         </div>
         <div v-else-if="cause" class="cause">
           <strong>{{ t('components.arena.ResultView.causeTitle', { n: lostIndex + 1 }) }}</strong>
@@ -142,8 +148,17 @@ const cause = computed(() => {
 
     <div class="foot">
       <template v-if="won">
-        <UiButton variant="plain" tone="ok" size="lg" class="grow" @click="emit('collect')">
-          {{ challenge > 0 ? t('components.arena.ResultView.collectChallenge') : t('components.arena.ResultView.collect') }}
+        <UiButton
+          v-if="boxTier"
+          variant="tonal"
+          tone="neutral"
+          size="lg"
+          @click="emit('collect', false)"
+        >
+          {{ t('components.arena.ResultView.collectKeep') }}
+        </UiButton>
+        <UiButton variant="plain" tone="ok" size="lg" class="grow" @click="emit('collect', true)">
+          {{ boxTier ? t('components.arena.ResultView.collectOpen') : t('components.arena.ResultView.collect') }}
         </UiButton>
       </template>
       <template v-else>
@@ -244,6 +259,11 @@ const cause = computed(() => {
   gap: 4px;
   border-color: #b45309;
   background: rgb(180 83 9 / 0.08);
+}
+.box-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
 }
 .reward-icon {
   font-size: 24px;

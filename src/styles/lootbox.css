@@ -1,0 +1,53 @@
+/*
+ * Jetons de rareté des loot boxes. Aplats, angles droits, aucun dégradé.
+ * Classe `loot-r0` à `loot-r3` : expose --lc (couleur), --ls (fond doux),
+ * --lb (couleur de boîte). Le texte de rareté s'écrit toujours en toutes lettres.
+ */
+:root {
+  --loot-ink: #0f172a;
+  --loot-on: #fff;
+}
+.dark {
+  --loot-ink: #020617;
+  --loot-on: #020617;
+}
+.loot-r0 {
+  --lc: #475569;
+  --ls: #e8edf3;
+  --lb: #64748b;
+}
+.loot-r1 {
+  --lc: #1d4ed8;
+  --ls: #dbe7ff;
+  --lb: #3b82f6;
+}
+.loot-r2 {
+  --lc: #7e22ce;
+  --ls: #f0e4ff;
+  --lb: #8b5cf6;
+}
+.loot-r3 {
+  --lc: #b45309;
+  --ls: #ffedc2;
+  --lb: #f59e0b;
+}
+.dark .loot-r0 {
+  --lc: #94a3b8;
+  --ls: #1e293b;
+  --lb: #94a3b8;
+}
+.dark .loot-r1 {
+  --lc: #60a5fa;
+  --ls: #172554;
+  --lb: #60a5fa;
+}
+.dark .loot-r2 {
+  --lc: #a78bfa;
+  --ls: #2e1065;
+  --lb: #a78bfa;
+}
+.dark .loot-r3 {
+  --lc: #fbbf24;
+  --ls: #451a03;
+  --lb: #fbbf24;
+}

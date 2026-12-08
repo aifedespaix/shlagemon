@@ -1592,7 +1592,7 @@ components:
       laboratoryHint: Fusions and experiments
       fightKingHint: A decisive fight awaits
       bar: Cybercafé
-      barHint: Chats, mails and drinks at the counter
+      barHint: Chats, mails, games and drinks at the counter
       barNews: '{n} new | {n} new'
     Map:
       ariaLabel: Village map
@@ -1718,6 +1718,8 @@ components:
         mail: Shlagmail
         counter: The Counter
         trash: Recycle Bin
+        mines: Cow Pat Sweeper
+        etron: Étron Coin
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -1736,6 +1738,103 @@ components:
     Window:
       minimize: Minimize
       close: Close
+    EtronCoin:
+      pair: ETRC / Shlagidolar
+      live: Live price, updated every 10 s, even while you're away.
+      chart: 'Price over the last 15 minutes: {change}'
+      wallet: Your wallet
+      tokens: ETRC tokens
+      value: Resale value
+      gain: Gain or loss
+      buy: Buy for
+      sell: Sell everything
+      bought: Purchase confirmed. Welcome to the community. There are no refunds.
+      sold: Sold. {amount} Shlagidolars came back. The rest went to Mars.
+      disclaimer: 'Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite.'
+      feed: Étron Muscle's posts
+      quiet: Étron Muscle hasn't posted about his coin. He's probably buying something.
+      verified: Verified account (paid checkmark)
+      lost: '{n} tokens lost in the migration.'
+      events:
+        pump: Pump
+        crash: Crash
+        migration: Migration
+      posts:
+        pump:
+          '1': ETRC will be the official currency of Mars. Next year. Buy now.
+          '2': I just bought 420% of ETRC. The math checks out, I did freshman math.
+          '3': My dog liked ETRC. Bullish signal. 🚀
+        crash:
+          '1': I didn't sell. I optimized my position. Totally different.
+          '2': The price isn't crashing, it's working from home.
+          '3': Panic sellers are banned. Free speech for buyers only.
+        migration:
+          '1': Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
+          '2': New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
+          '3': I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
+    Mines:
+      level: Difficulty
+      levels:
+        easy: Cow field
+        medium: Pasture
+        hard: Farm show
+      left: '{n} cow pats left'
+      time: '{n} seconds'
+      restart: New game
+      grid: The meadow
+      cell: Cell {x}, {y}
+      closed: closed
+      flagged: flag
+      pat: cow pat
+      around: empty | 1 cow pat around | {n} cow pats around
+      flagMode: Flag mode
+      reward: 'Daily bonus:'
+      rewardTaken: Daily bonus already collected for this level.
+      best: 'Best: {n} s'
+      won: Meadow cleared in {n} s!
+      paid: 'Bonus:'
+      record: New record!
+      lost: Splat. You stepped in it. Click the cow pat to start over.
+      hint: Open a cell. Right-click, long press or flag mode to plant a flag.
+  lootbox:
+    Gift:
+      rarity:
+        '0': Normal
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      currency:
+        shlagidolar: Shlagidollars
+        shlagidiamond: Shlagidiamonds
+        shlagpur: Shlagpurs
+    Inbox:
+      title: Boxes to open
+      box: '{tier}'
+      open: Open
+      replay: Replay the last opening
+    OpenModal:
+      rank: Level {n} of 4
+      next: Open the next one ({n})
+      collect: Close
+    OpenView:
+      hint: Tap the box to open it
+      open: Open the box
+      openAria: Open the box
+      skip: Skip
+      announce: 'You got: {list}.'
+    source:
+      arena: Arena victory
+      arena-challenge: Arena challenge
+      king: Zone king
+      bar: Cybercafé
+      achievement: Achievement
+      event: Event
+      debug: Developer mode
+    tier:
+      normal: Normal box
+      rare: Rare box
+      epic: Epic box
+      legendary: Legendary box
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -2069,77 +2168,77 @@ data:
       dialogAfter: Impossible. A guy with hair beat me. The Matrix is attacking me. I'm going back to Romania, my lawyer is waiting.
       dialogDefeat: You lost! Shave your head, buy my course and come back when you're a man. A man as defined in my terms of sale.
     chemin-du-slip:
-      dialogBefore: Come into my cave if you dare.
-      dialogAfter: Your victory won't last, I'm heading back to jail.
-      dialogDefeat: You stink of failure, go clean yourself up!
+      dialogBefore: Hey everybody! Come into my cave if you dare. And don't forget to subscribe.
+      dialogAfter: Your victory is only temporary. Me? My case got dropped.
+      dialogDefeat: You stink of losing! Go wash up. And leave a like on your way out.
     ravin-fesse-molle:
-      dialogBefore: Yo, I'm a straight-up racist.
-      dialogAfter: Unbelievable... you won. Guess I'll stop being racist. Thanks for opening my eyes!
-      dialogDefeat: Get lost! Go back to your country!
+      dialogBefore: "Welcome to the Ravine. Papers, please. And your Shlagemons' too: I count at least three different coat colors there."
+      dialogAfter: "This isn't a defeat. It's misappropriated victory. Like the funds: it wasn't me, it was the system."
+      dialogDefeat: Thank you for stopping by. My Shlagemons will see you out. All the way to the border.
     precipice-nanard:
-      dialogBefore: I'm ready to beat you down, you lowlife! I hate poor folks like you, bastard!
-      dialogAfter: You wrecked my ass, I'm gonna shove a huge law down your throat to shut you up.
-      dialogDefeat: You're trash, you've always been trash, you'll stay trash forever.
+      dialogBefore: Let me explain, very patiently, why you're going to lose. There are people who succeed, and people who are nothing. Can you guess which one you are?
+      dialogAfter: "Your victory is adopted. And at the same time, I'm reforming it. I listened to you, you know: three hours. I was the one talking."
+      dialogDefeat: Losing to me is normal. If you want to become a better trainer, just cross the street.
     marais-moudugenou:
       dialogBefore: I know when the next Switch is coming out!
       dialogAfter: You crawl out of the swamp victorious, so you'll never learn the release date...
-      dialogDefeat: I splash you with my mud, go wallow somewhere else.
+      dialogDefeat: 'EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat.'
     forteresse-petmoalfiak:
       dialogBefore: Hear that little voice in your head telling you to lose? That's me. Welcome to my trip—you're not coming out unscathed!
       dialogAfter: What?! Even my twisted speeches didn't faze you? You must be pretty high too...
       dialogDefeat: Wow... you reek of failure! Real hallucinations start next full moon.
     route-du-nawak:
-      dialogBefore: I don't like your hair, your nose, or your feet. Get ready to lose your balls!
-      dialogAfter: You got away... for now.
-      dialogDefeat: I have to leave, but I'll come back to chew your ass, you worthless punk!
+      dialogBefore: "I fight for the safety of all women. All of them. But first, your Shlagemon: where's it from, exactly?"
+      dialogAfter: No comment on this defeat. The culprit doesn't fit my talking points.
+      dialogDefeat: "You lost! I'm organizing a march to celebrate: four women, escorted by thirty guys in balaclavas. For their safety."
     mont-dracatombe:
-      dialogBefore: Hi, I really love colors... and beating up chicks.
-      dialogAfter: You beat me, but I'll still paint you as a loser.
-      dialogDefeat: You stink like crap, screw your dead ancestors!
+      dialogBefore: "Come closer, pretty face. I'll put it through my Cubist period: one eye here, the nose over there. Ask my muses, they still write about it in their memoirs."
+      dialogAfter: You beat me. I'll still paint you as a loser. In pieces.
+      dialogDefeat: "That's not a black eye. That's my Blue Period. And it's signed: it's worth a fortune."
     catacombes-merdifientes:
       dialogBefore: Could you help me carry this bag down to my cellar, please?
-      dialogAfter: I sink back into the catacombs with my terrible secret.
-      dialogDefeat: Crawl back to the surface, maggot.
+      dialogAfter: You won. Would you like a slice of cake before you go? No? You're quite right.
+      dialogDefeat: Oh, you lost, sweetie. It's nothing. Run along upstairs, and don't tell anyone you came down here.
     route-aguicheuse:
-      dialogBefore: I help the poor but I screw them too—consent or not.
-      dialogAfter: Well played, traveler, you really fucked me over.
-      dialogDefeat: I'm screwing you too, you shapeless asshole!
+      dialogBefore: 'Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it.'
+      dialogAfter: My halo... Nobody knew. Well, everybody knew. But nobody knew.
+      dialogDefeat: Go in peace, my child. And above all, tell no one what happened on this road. It would spoil so many good works.
     vallee-des-chieurs:
-      dialogBefore: So are you a boy or a girl? Decide, I don't waste time on fence-sitters.
-      dialogAfter: "You've opened my eyes—I'll accept you as you are: a vagina with a dickhead."
-      dialogDefeat: I smacked you harder than an Expelliarmus. You're a real loser.
+      dialogBefore: Hello, are you a boy or a girl? Quickly, please, I'm writing my 400th post on the subject today. And they're trying to silence me!
+      dialogAfter: "Beaten? I believe in dragons and flying broomsticks, but not in this. I'll tell my 14 million followers: they're trying to silence me!"
+      dialogDefeat: Expelliarmus! That's the spell I save for people who disagree with me. I use it a lot.
     trou-du-bide:
-      dialogBefore: Welcome to my pit—it's untakeable, I built a titanic wall around it!
-      dialogAfter: You broke my pit... I'm gonna fuck your dad and build a wall around it!
-      dialogDefeat: Boom! My pit crushes you, little dead loser! I'm fucking you!
+      dialogBefore: Welcome to my pit. The most beautiful pit. Tremendous. I built a wall around it, and you're going to pay for it.
+      dialogAfter: "I didn't lose. The fight was stolen, everybody says so. Big strong guys came up to me with tears in their eyes: \"Sir, you won.\""
+      dialogDefeat: Boom! You lost, it's huge. And I'm putting a 200% tariff on your defeat. Paid by you, obviously.
     zone-giga-zob:
       dialogBefore: I am peace, I am love—just listen to me and you'll be saved!
-      dialogAfter: I hate you and your shitty ideas!
-      dialogDefeat: I am your hatred, your anger, your despair!
+      dialogAfter: I am peace... I am love... I HATE YOU! Sorry. I'll fast until you apologize.
+      dialogDefeat: Non-violence is for good people. You get a slap. With love.
     route-so-dom:
-      dialogBefore: Women are all sluts while I just looove doing the dishes!
-      dialogAfter: You really stuck it to me, but I'll come back stronger!
-      dialogDefeat: You're my bitch and I'll do whatever I want with you!
+      dialogBefore: "Girls, a real woman doesn't fight: she stays at home. My Shlagemon gets paid to fight. So do I, actually: my course is 97 a month."
+      dialogAfter: "Beaten... It's a sign: I should stay at home. I'll announce it tomorrow, at a conference abroad."
+      dialogDefeat: "You lost! Back to the kitchen with you. Not me, though: I've got three video shoots this week."
     lac-aux-relous:
-      dialogBefore: I love good nurseries made of bullets.
-      dialogAfter: I love you, wanna go on a date?
-      dialogDefeat: I shoved my finger up your ass.
+      dialogBefore: This is not an attack. It is a special military operation. Three days, tops.
+      dialogAfter: I did not lose. It was a goodwill gesture.
+      dialogDefeat: You lost. Stay away from windows.
     canyon-a-la-derp:
       dialogBefore: Welcome to Canyon-a-la-derp™, where a single drop of sweat proves your greatness... in theory.
       dialogAfter: Incredible, you survived my 100% useless revolutionary tech. You almost deserve a patent.
       dialogDefeat: Critical failure detected. But with a good PowerPoint you could pretend you won.
     cratere-des-legends:
-      dialogBefore: Yo, motherfucker.
-      dialogAfter: I'm heading back to Los Angeles and I'll come back way stronger, asshole!
-      dialogDefeat: You're a loser and don't deserve to cross this crater! Go fuck your brother.
+      dialogBefore: Yo. Bouba's talking to you from L.A. One loss and I tweet about you. A hundred times a day. My fans will handle the rest.
+      dialogAfter: Bouba lost? Impossible. I'm heading back to L.A. But I'll be tweeting about you. Every day. For years.
+      dialogDefeat: Bouba won. Bouba is a vigilante. Bouba is opening an investigation into you, with six million investigators.
     mont-kouillasse:
-      dialogBefore: Hello! As King of Mount Kouillasse I have TOTAL free speech. I can say anything and suck little mustached Germans with zero censorship!
-      dialogAfter: Go fuck yourself—I'll send you on a rocket to suck balls on Mars!
-      dialogDefeat: You're as dumb as your mother. You don't deserve to cross Mount Kouillasse!
+      dialogBefore: "Welcome to Mount Kouillasse, now renamed X. TOTAL free speech here. Except for my critics: I hide them. It's not censorship, it's optimization."
+      dialogAfter: That wasn't a defeat. It was a test. Come on, I salute your victory. What do you mean, "not like that"?
+      dialogDefeat: Your Shlagemon wasn't knocked out. It was working from home. Fired. Coming back costs 8 a month.
     paturage-crado:
-      dialogBefore: I'm gonna make you eat your own little ass!
-      dialogAfter: Well done, you beat me. I'm grabbing a coffee to recover from this defeat.
-      dialogDefeat: I'm passing a law to ban losers like you from roaming these pastures!
+      dialogBefore: Your presence is noted. In the context of this battle, your defeat is necessary. There will be no debate.
+      dialogAfter: You beat me. Noted. So I'm being let go? And I was planning to work until 64.
+      dialogDefeat: Your defeat is enacted. You'll work in these pastures two more years. No vote needed.
   shlagemons:
     01-05:
       fantomanus:
@@ -3624,6 +3723,127 @@ data:
         subject: Your X account is suspended
         body1: Your account was suspended for beating the owner of the platform. That's free speech. Mine.
         body2: To restore it, get X Premium. The blue check, 8 Shlagidolars a month, and the right to reply to me (muted).
+  trainerLines:
+    prof-merdant:
+      start: Welcome! I forgot everything except my badge, so let's go.
+      ko: 'My Shlagémon! Noting down: "check if it grows back".'
+      you: 'Experiment result: you lose. I knew it, I wrote it down.'
+      lose: Fascinating. I've lost. I'll call it "a sample".
+    bob:
+      start: Yo! I'm wrecked but my Shlagémons did the dishes.
+      ko: Not my Shlagémon! He owed me money!
+      you: Is that it? Even I didn't fight that hard.
+      lose: Well done. Here, take this, it's all I've got. It smells a bit.
+    pascal-proute:
+      start: Are we still allowed to win? I'm just asking!
+      ko: Cut his mic! He cheated, it's immigration's fault!
+      you: I told you so! I told you so! Going to commercials!
+      lose: It's staged! It's 38 degrees out, of course I'm out cold.
+    androu-tarte:
+      start: Top G against a little guy. Is your mindset 49.99 a month?
+      ko: The Matrix struck! I never say "ouch", I say "grind"!
+      you: You lose because you don't have the course. It's 49.99.
+      lose: It's the Matrix. It's all on them. And on my lawyer.
+    charles-manoir:
+      start: Do you hear that voice? It says the full moon is mine.
+      ko: My vibrations... they coil... they coil... ouch.
+      you: Perched, you are perched. And way down. The view's lovely up there.
+      lose: The vibration turned. Peace and love, my child. Mostly peace.
+    donald-trompe:
+      start: I'm going to win. I always win. It's huge, nobody does it better.
+      ko: Fake news! My Shlagémon is the best, he just closed his eyes!
+      you: Huge defeat! For you! But it's rigged, of course.
+      lose: Rigged! I won, nobody just wants to say it. Fake news.
+    elisabeth-borgne:
+      start: I take note of your challenge. Battle reform is necessary.
+      ko: Noted. I'm using 49.3, it'll pass without a vote.
+      you: In the context of this fight, you lost. I have no feelings about it.
+      lose: I take note of my defeat. I ask you to work until 64.
+    elizabeth-homeless:
+      start: One single drop of my Shlagémon and you're disrupted. ™
+      ko: Revolutionary! He's never been hurt, it's the machine.
+      you: Your fight failed the test phase. Mine passed. Almost.
+      lose: My technology worked at 100%. That was a bug. In my cell.
+    etron-muscle:
+      start: Your Shlagémon is 420% less efficient. First principles, buddy.
+      ko: It was a test! I'm firing my Shlagémon with a chainsaw!
+      you: Ha! Disruptive! I'm laughing alone. Mars is next year.
+      lose: It was a test! My Shlagémon was designed to lose. Disruptive.
+    glandhi:
+      start: I am peace. I am love. And I need a witness for my chastity.
+      ko: I am peace... I AM ANGER! I am peace. Ouch.
+      you: Non-violence is when I win. Got it?
+      lose: Peace, peace, peace. But inside my head, I am very angry.
+    jk-ralwing:
+      start: 'Just a polite reminder before we start: they want to silence me.'
+      ko: They want to silence me! 14 million people know it!
+      you: Now that's magic. Your Shlagémon, however, doesn't really exist.
+      lose: They want to silence me. I'm going to write a thread. It'll be very long.
+    labbe-biere:
+      start: Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
+      ko: Good Lord! Mercy for the less fortunate! Especially me!
+      you: May goodness be with you. And may my Shlagémon... forgive you.
+      lose: I bless you, my child. Next time, be careful.
+    marcon:
+      start: At the same time, I'm neither right nor left. I win. First in line.
+      ko: You just have to cross the street to find another Shlagémon.
+      you: I listened to you. For three hours. I was the one talking.
+      lose: "Disruptive! I don't lose: I reform my defeat. With 49.3."
+    marine-lahaine:
+      start: As a matter of common sense, I'm escorting you to the exit. It's a priority.
+      ko: My Shlagémon is homegrown. He didn't deserve that. Neither did my computer.
+      you: The French have voted. And they said you should lose. I'll escort you.
+      lose: I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail.
+    monique-cerisier:
+      start: Hello dear. Come sit down, please. I made cookies.
+      ko: Oh, dear... It's nothing, really. It's nothing.
+      you: Gently, dear. Gently. You mustn't be afraid.
+      lose: Oh, you won. You're so kind. Would you like a cookie, please?
+    norman:
+      start: Hey everyone! Today we're doing a battle together. No panic.
+      ko: Oh yeah... is that dismissed too? No? Oh.
+      you: Relax, it's a big-brother fight. Nothing weird here.
+      lose: Hey everyone, today I lost. Subscribe, leave a like.
+    picassos:
+      start: I'm going to make you my masterpiece. Blue period, guaranteed.
+      ko: My Shlagémon is my masterpiece! Who damaged him?!
+      you: "You're my work now. Cubism: all in pieces."
+      lose: My defeat is a work of art. It's worth more than your victory. Frame it.
+    siphanus:
+      start: EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
+      ko: It's CONFIRMED (or not)! My sources say my Shlagémon is fine!
+      you: YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!
+      lose: "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
+    thais-descufion:
+      start: 'Girls, a real Shlagémon stays home. Course: 79 a month.'
+      ko: Our nature is not getting hit. I'm off to film a story.
+      you: Girls, this is what happens when you work. Me, I stay home. In front of my camera.
+      lose: "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
+    vladimir-putain:
+      start: This is not a battle. It is a special operation. Three days.
+      ko: My Shlagémon went home. Through the window. Voluntarily.
+      you: 'Referendum: 85% say you lose. This is self-defense.'
+      lose: It's not a defeat, it's a withdrawal. Historic. No windows.
+    caillou:
+      start: Yo, this is my street. Don't leave any hair on it, or I get mad.
+      ko: You touched my Shlagémon! Now I'm gonna shave you!
+      you: Even when you lose, you've got hair. It drives me nuts.
+      lose: I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry.
+    ondejeune:
+      start: Yeah fighting is so lame. We're getting breakfast after, right?
+      ko: No but it's insane! I hadn't finished my breakfast!
+      you: You're so bad. I'm saying it for you. Coming to breakfast?
+      lose: Okay, you won, seriously. I'll buy your breakfast. That's it.
+    alice-cordonbleu:
+      start: All women deserve safety. Except... well, the list is long.
+      ko: Sisterhood! For all women! Except the ones on your team.
+      you: Safety for all! Except you. And your Shlagémon. Sorry, girl.
+      lose: "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
+    bouba:
+      start: Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
+      ko: Bouba's hurt! Pack, attack! No wait, not you.
+      you: Bouba won. Bouba always wins. Bouba is a justice-bringer.
+      lose: Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.
 layouts:
   NotFound:
     not-found: Page not found
@@ -3768,7 +3988,7 @@ stores:
       '1': My round!
       '10': Regular at the counter
       '50': Liver in danger
-    barRoundDescription: Buy {n} round(s) at the bar.
+    barRoundDescription: Buy {n} round(s) at the cybercafé.
     barRegularTitle: Pillar of the bar
     barRegularDescription: Hear every gossip of every bar.
   disease:

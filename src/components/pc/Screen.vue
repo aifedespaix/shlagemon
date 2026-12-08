@@ -24,7 +24,7 @@ const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'trash'
+type AppId = 'messenger' | 'mail' | 'mines' | 'etron' | 'trash'
 interface PcWindow {
   app: AppId
   x: number
@@ -98,54 +98,50 @@ const fill = computed(() => deskWidth.value < 640 || deskHeight.value < 400)
 const sizes: Record<AppId, { width: number, height: number }> = {
   messenger: { width: 760, height: 520 },
   mail: { width: 700, height: 480 },
+  mines: { width: 620, height: 680 },
+  etron: { width: 520, height: 640 },
   trash: { width: 420, height: 320 },
 }
 
-const apps = computed(() => [
-  {
-    id: 'messenger' as const,
-    icon: 'i-carbon:chat',
-    tile: 'bg-sky-500',
-    label: t('components.pc.Screen.apps.messenger'),
-    badge: bar.unreadChats,
-  },
-  {
-    id: 'mail' as const,
-    icon: 'i-carbon:email',
-    tile: 'bg-rose-500',
-    label: t('components.pc.Screen.apps.mail'),
-    badge: bar.unreadMails,
-  },
-  {
-    id: 'counter' as const,
-    icon: 'i-game-icons:beer-stein',
-    tile: 'bg-amber-500',
-    label: t('components.pc.Screen.apps.counter'),
-    badge: bar.groupUnread,
-  },
-  {
-    id: 'trash' as const,
-    icon: 'i-carbon:trash-can',
-    tile: 'bg-gray-500',
-    label: t('components.pc.Screen.apps.trash'),
-    badge: 0,
-  },
-])
+/** Look of each app, on the desktop, in the start menu and on its window. */
+const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
+  messenger: { icon: 'i-carbon:chat', tile: 'bg-sky-500' },
+  mail: { icon: 'i-carbon:email', tile: 'bg-rose-500' },
+  counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
+  mines: { icon: 'i-mdi:emoticon-poop', tile: 'bg-emerald-600' },
+  etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
+  trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
+}
 
-const titles = computed<Record<AppId, { title: string, icon: string }>>(() => ({
-  messenger: {
-    title: t('components.pc.Screen.apps.messenger'),
-    icon: 'i-carbon:chat',
-  },
-  mail: {
-    title: t('components.pc.Screen.apps.mail'),
-    icon: 'i-carbon:email',
-  },
-  trash: {
-    title: t('components.pc.Screen.apps.trash'),
-    icon: 'i-carbon:trash-can',
-  },
+/** Badge of unread items of each app. */
+const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
+  messenger: bar.unreadChats,
+  mail: bar.unreadMails,
+  counter: bar.groupUnread,
 }))
+
+/** Desktop icons, in order. */
+const apps = computed(() => ([
+  'messenger',
+  'mail',
+  'counter',
+  'mines',
+  'etron',
+  'trash',
+] as const).map(id => ({
+  id,
+  ...appLook[id],
+  label: t(`components.pc.Screen.apps.${id}`),
+  badge: badges.value[id] ?? 0,
+})))
+
+/** Title and icon of an app's window. */
+function titleOf(app: AppId) {
+  return {
+    title: t(`components.pc.Screen.apps.${app}`),
+    icon: appLook[app].icon,
+  }
+}
 
 let topZ = 10
 const focused = computed(() => windows.value
@@ -263,7 +259,7 @@ function notify(notice: Omit<Notice, 'id'>) {
     ...notices.value.slice(-2),
     { ...notice, id },
   ]
-  setTimeout(dismiss, 6000, id)
+  setTimeout(dismiss, 5000, id)
 }
 function dismiss(id: number) {
   notices.value = notices.value.filter(n => n.id !== id)
@@ -415,8 +411,8 @@ const trashRefused = ref(false)
           v-for="win in windows"
           v-show="!win.minimized"
           :key="win.app"
-          :title="titles[win.app].title"
-          :icon="titles[win.app].icon"
+          :title="titleOf(win.app).title"
+          :icon="titleOf(win.app).icon"
           :fill="fill"
           :x="win.x"
           :y="win.y"
@@ -435,6 +431,8 @@ const trashRefused = ref(false)
             :initial="messengerTarget"
           />
           <PcMail v-else-if="win.app === 'mail'" />
+          <PcMines v-else-if="win.app === 'mines'" />
+          <PcEtronCoin v-else-if="win.app === 'etron'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
             <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">
               <li v-for="file in trashFiles" :key="file" class="flex items-center gap-2 py-1.5">
@@ -544,9 +542,9 @@ const trashRefused = ref(false)
               :aria-pressed="focused === win"
               @click="toggle(win)"
             >
-              <span class="h-4 w-4 shrink-0" :class="titles[win.app].icon" aria-hidden="true" />
-              <span class="hidden truncate sm:inline">{{ titles[win.app].title }}</span>
-              <span class="sr-only sm:hidden">{{ titles[win.app].title }}</span>
+              <span class="h-4 w-4 shrink-0" :class="titleOf(win.app).icon" aria-hidden="true" />
+              <span class="hidden truncate sm:inline">{{ titleOf(win.app).title }}</span>
+              <span class="sr-only sm:hidden">{{ titleOf(win.app).title }}</span>
             </button>
           </li>
         </ul>

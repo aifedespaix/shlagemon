@@ -16,7 +16,7 @@ fr:
   laboratory: Laboratoire
   laboratoryHint: Fusions et expériences
   bar: Cybercafé
-  barHint: Messages, mails et verres au comptoir
+  barHint: Messages, mails, jeux et verres au comptoir
   barNews: '{n} nouveau | {n} nouveaux'
   fightKing: 'Défier la {label} de la zone'
   fightKingHint: Un combat décisif t'attend
@@ -39,7 +39,7 @@ en:
   laboratory: Laboratory
   laboratoryHint: Fusions and experiments
   bar: Cybercafé
-  barHint: Chats, mails and drinks at the counter
+  barHint: Chats, mails, games and drinks at the counter
   barNews: '{n} new | {n} new'
   fightKing: 'Challenge the {label} of the zone'
   fightKingHint: A decisive fight awaits

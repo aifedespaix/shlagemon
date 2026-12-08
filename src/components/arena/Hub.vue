@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { arenas } from '~/data/arenas'
-import { arenaBoxTier } from '~/utils/arenaReward'
+import { arenaChallengeTier } from '~/data/lootbox/tiers'
 
 /**
  * Accueil de l'arène : qui t'attend, les règles, les six adversaires (types bien
@@ -91,7 +91,7 @@ function start() {
               @click="pickTier(n)"
             >
               <strong>+{{ n * 10 }} %</strong>
-              <small>{{ t(`components.arena.Hub.tier.${arenaBoxTier(data.id, n)}`) }}</small>
+              <small>{{ t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) }}</small>
               <span v-if="cleared >= n" class="i-carbon-checkmark tier-done" aria-hidden="true" />
             </button>
           </div>

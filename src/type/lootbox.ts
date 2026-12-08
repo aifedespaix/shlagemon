@@ -1,0 +1,47 @@
+import type { ItemId } from '~/data/items'
+
+/** Niveaux de boîte, du moins au plus généreux. */
+export type LootTierId = 'normal' | 'rare' | 'epic' | 'legendary'
+
+/** Rareté d'un cadeau : 0 normal, 1 rare, 2 épique, 3 légendaire. */
+export type LootRarity = 0 | 1 | 2 | 3
+
+export type LootCurrency = 'shlagidolar' | 'shlagidiamond' | 'shlagpur'
+
+/** D'où vient une boîte. Une nouvelle fonctionnalité ajoute sa valeur ici. */
+export type LootSource = 'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'debug'
+
+/** Description d'un niveau de boîte. */
+export interface LootTier {
+  readonly id: LootTierId
+  /** Nombre de cadeaux tirés à l'ouverture. */
+  readonly gifts: number
+  /** Poids de tirage par rareté (normal, rare, épique, légendaire). */
+  readonly weights: readonly [number, number, number, number]
+}
+
+/** Une ligne d'un contenu possible. `ids` : un seul est tiré au hasard. */
+export type LootEntry
+  = | { readonly kind: 'item', readonly ids: readonly ItemId[], readonly qty: readonly [number, number] }
+    | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: readonly [number, number] }
+
+/** Un cadeau tiré. */
+export type LootGift
+  = | { readonly kind: 'item', readonly id: ItemId, readonly qty: number, readonly rarity: LootRarity }
+    | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: number, readonly rarity: LootRarity }
+
+/** Compteurs de pitié : ouvertures consécutives sans épique / sans légendaire. */
+export interface LootPity {
+  epic: number
+  legendary: number
+}
+
+/** Une boîte en attente d'ouverture. */
+export interface LootBoxEntry {
+  readonly id: string
+  readonly tier: LootTierId
+  readonly source: LootSource
+  /** Clé d'unicité de la récompense (ex. `arena40:first`), si elle en a une. */
+  readonly key?: string
+  readonly at: number
+}

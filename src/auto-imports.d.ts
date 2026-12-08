@@ -311,6 +311,8 @@ declare global {
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
   const useLocaleRedirect: typeof import('./composables/useLocaleRedirect').useLocaleRedirect
   const useLocaleStore: typeof import('./stores/locale').useLocaleStore
+  const useLootBoxModalStore: typeof import('./stores/lootBoxModal').useLootBoxModalStore
+  const useLootBoxStore: typeof import('./stores/lootBox').useLootBoxStore
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
   const useMainPanelStore: typeof import('./stores/mainPanel').useMainPanelStore
   const useManualAttackStatsStore: typeof import('./stores/manualAttackStats').useManualAttackStatsStore
@@ -341,6 +343,7 @@ declare global {
   const usePaletteStore: typeof import('./stores/palette').usePaletteStore
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
+  const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePerformanceObserver: typeof import('@vueuse/core').usePerformanceObserver
   const usePermission: typeof import('@vueuse/core').usePermission
@@ -579,6 +582,9 @@ declare global {
   // @ts-ignore
   export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
+  // @ts-ignore
+  export type { EtronPoint, EtronPost } from './stores/pcGames'
+  import('./stores/pcGames')
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
@@ -883,6 +889,8 @@ declare module 'vue' {
     readonly useLocalStorage: UnwrapRef<typeof import('@vueuse/core')['useLocalStorage']>
     readonly useLocaleRedirect: UnwrapRef<typeof import('./composables/useLocaleRedirect')['useLocaleRedirect']>
     readonly useLocaleStore: UnwrapRef<typeof import('./stores/locale')['useLocaleStore']>
+    readonly useLootBoxModalStore: UnwrapRef<typeof import('./stores/lootBoxModal')['useLootBoxModalStore']>
+    readonly useLootBoxStore: UnwrapRef<typeof import('./stores/lootBox')['useLootBoxStore']>
     readonly useMagicKeys: UnwrapRef<typeof import('@vueuse/core')['useMagicKeys']>
     readonly useMainPanelStore: UnwrapRef<typeof import('./stores/mainPanel')['useMainPanelStore']>
     readonly useManualAttackStatsStore: UnwrapRef<typeof import('./stores/manualAttackStats')['useManualAttackStatsStore']>
@@ -913,6 +921,7 @@ declare module 'vue' {
     readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>

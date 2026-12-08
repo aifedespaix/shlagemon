@@ -1,0 +1,10 @@
+fr:
+  title: Boîtes à ouvrir
+  box: '{tier}'
+  open: Ouvrir
+  replay: Revoir la dernière ouverture
+en:
+  title: Boxes to open
+  box: '{tier}'
+  open: Open
+  replay: Replay the last opening

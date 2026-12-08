@@ -35,7 +35,7 @@ const ANIM: Record<Kind, Anim> = {
 /** Situations fréquentes : on ne parle qu'à l'occasion pour ne pas saouler. */
 const RARE: Kind[] = ['hit', 'hurt']
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const message = ref('')
 const shown = ref(false)
 const anim = ref<Anim>('')
@@ -52,8 +52,15 @@ function play(next: Anim) {
 }
 
 function say(kind: Kind) {
-  const n = 1 + Math.floor(Math.random() * LINES[kind])
-  message.value = t(`components.battle.TrainerActor.${kind}.${n}`)
+  // Réplique propre au personnage si elle existe (une fois sur deux), sinon générique.
+  const own = `data.trainerLines.${props.character.id}.${kind}`
+  if (kind !== 'hit' && kind !== 'hurt' && te(own) && Math.random() < 0.6) {
+    message.value = t(own)
+  }
+  else {
+    const n = 1 + Math.floor(Math.random() * LINES[kind])
+    message.value = t(`components.battle.TrainerActor.${kind}.${n}`)
+  }
   shown.value = true
   hide()
   lastSpoke = Date.now()
