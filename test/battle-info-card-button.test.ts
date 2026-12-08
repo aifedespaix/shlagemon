@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import InfoCard from '../src/components/battle/InfoCard.vue'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
-import { useDexDetailModalStore } from '../src/stores/dexDetailModal'
 import { useDexInfoModalStore } from '../src/stores/dexInfoModal'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 
@@ -19,12 +18,12 @@ const messages = {
 }
 
 describe('battle info card details button', () => {
-  it('opens detail modal when shlagemon belongs to player', async () => {
+  it('opens the full fight sheet when shlagemon belongs to player', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const dex = useShlagedexStore()
-    const detailModal = useDexDetailModalStore()
-    const spy = vi.spyOn(detailModal, 'open')
+    const infoModal = useDexInfoModalStore()
+    const spy = vi.spyOn(infoModal, 'open')
     const mon = dex.createShlagemon(carapouffe)
 
     const i18n = createI18n({ legacy: false, locale: 'en', messages })
@@ -53,10 +52,10 @@ describe('battle info card details button', () => {
     })
 
     await wrapper.find('.info-dot').trigger('click')
-    expect(spy).toHaveBeenCalledWith(mon)
+    expect(spy).toHaveBeenCalledWith(mon, expect.objectContaining({ own: true }))
   })
 
-  it('opens info modal for enemy shlagemon', async () => {
+  it('opens the reduced fight sheet for enemy shlagemon', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const dex = useShlagedexStore()
@@ -90,6 +89,6 @@ describe('battle info card details button', () => {
     })
 
     await wrapper.find('.info-dot').trigger('click')
-    expect(spy).toHaveBeenCalledWith(mon)
+    expect(spy).toHaveBeenCalledWith(mon, expect.objectContaining({ own: false }))
   })
 })

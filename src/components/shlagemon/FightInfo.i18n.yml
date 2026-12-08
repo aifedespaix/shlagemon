@@ -1,0 +1,14 @@
+fr:
+  owned: Dans ton Shlagédex
+  ownedDetail: 'Meilleur exemplaire : niveau {level}'
+  notOwned: Pas encore capturé
+  notOwnedDetail: Capture-le pour l'ajouter à ton Shlagédex.
+  shinyNew: Shiny que tu n'as pas encore
+  enemyTitle: Adversaire
+en:
+  owned: In your Shlagedex
+  ownedDetail: 'Best one: level {level}'
+  notOwned: Not captured yet
+  notOwnedDetail: Capture it to add it to your Shlagedex.
+  shinyNew: A shiny you don't have yet
+  enemyTitle: Opponent

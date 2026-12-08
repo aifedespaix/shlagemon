@@ -49,7 +49,7 @@ const { onAnimationEnd, onFaintEnd } = useFaintAutoEmit(toRef(props, 'fainted'))
 onFaintEnd(() => emit('faintEnd'))
 
 const heldItem = useHeldItem(toRef(props, 'mon'))
-const openInfo = useInfoAction(toRef(props, 'mon'), toRef(props, 'belongsToPlayer'))
+const openInfo = useInfoAction(toRef(props, 'mon'), toRef(props, 'belongsToPlayer'), () => ({ hp: props.hp, maxHp: props.mon.hp }))
 
 const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
   f.kind === 'damage'

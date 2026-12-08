@@ -1668,6 +1668,13 @@ components:
       none: Aucun
       chart: Voir le tableau des types
       hitsHard: Tape fort sur
+    FightInfo:
+      owned: Dans ton Shlagédex
+      ownedDetail: 'Meilleur exemplaire : niveau {level}'
+      notOwned: Pas encore capturé
+      notOwnedDetail: Capture-le pour l'ajouter à ton Shlagédex.
+      shinyNew: Shiny que tu n'as pas encore
+      enemyTitle: Adversaire
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant

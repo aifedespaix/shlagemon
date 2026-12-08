@@ -562,6 +562,9 @@ declare global {
   export type { DexSort } from './stores/dexFilter'
   import('./stores/dexFilter')
   // @ts-ignore
+  export type { DexInfoLive } from './stores/dexInfoModal'
+  import('./stores/dexInfoModal')
+  // @ts-ignore
   export type { DialogDone } from './stores/dialog'
   import('./stores/dialog')
   // @ts-ignore

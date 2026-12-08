@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import type { DexShlagemon } from '~/type/shlagemon'
+import WearableItemIcon from '~/components/inventory/WearableItemIcon.vue'
+import { allItems } from '~/data/items'
+
+/** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet). */
+const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
+const { t } = useI18n()
+const wearableItemStore = useWearableItemStore()
+const equipModal = useWearableEquipModalStore()
+
+const heldItem = computed(() => props.mon.heldItemId
+  ? allItems.find(i => i.id === props.mon.heldItemId) || null
+  : null)
+</script>
+
+<template>
+  <ShlagemonDetailBlock v-if="editable || heldItem" :title="t('components.shlagemon.Detail.heldItem')">
+    <div v-if="heldItem" class="flex items-center gap-2 text-sm">
+      <WearableItemIcon :item="heldItem" class="h-8 w-8 shrink-0" />
+      <span class="min-w-0 flex-1 truncate font-semibold">{{ t(heldItem.name) }}</span>
+      <UiButton
+        v-if="editable"
+        v-tooltip="t('components.shlagemon.Detail.unequipItemTooltip')"
+        type="icon"
+        size="sm"
+        :aria-label="t('components.shlagemon.Detail.unequipItemTooltip')"
+        @click="wearableItemStore.removeHolder(heldItem.id)"
+      >
+        <div i-carbon-trash-can />
+      </UiButton>
+    </div>
+    <div v-else class="flex items-center justify-between gap-2 text-sm">
+      <span class="text-gray-500 dark:text-gray-400">{{ t('components.shlagemon.Detail.noItem') }}</span>
+      <UiButton size="sm" :title="t('components.shlagemon.Detail.equipItemTitle')" @click="equipModal.open(mon)">
+        <div i-carbon-add />
+        {{ t('components.shlagemon.Detail.equip') }}
+      </UiButton>
+    </div>
+  </ShlagemonDetailBlock>
+</template>

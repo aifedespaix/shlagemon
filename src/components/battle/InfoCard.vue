@@ -53,7 +53,11 @@ const props = withDefaults(defineProps<{
 })
 
 const { t } = useI18n()
-const openInfo = useInfoAction(toRef(props, 'mon'), computed(() => props.side === 'player'))
+const openInfo = useInfoAction(
+  toRef(props, 'mon'),
+  computed(() => props.side === 'player'),
+  () => ({ hp: props.hp, maxHp: props.maxHp }),
+)
 const typeColor = computed(() => props.mon.base.types[0]?.color ?? '#94a3b8')
 const percent = computed(() => props.maxHp > 0
   ? Math.max(0, Math.min(100, props.hp / props.maxHp * 100))

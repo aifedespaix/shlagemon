@@ -1661,6 +1661,13 @@ components:
       none: None
       chart: View the type chart
       hitsHard: Hits hard against
+    FightInfo:
+      owned: In your Shlagedex
+      ownedDetail: 'Best one: level {level}'
+      notOwned: Not captured yet
+      notOwnedDetail: Capture it to add it to your Shlagedex.
+      shinyNew: A shiny you don't have yet
+      enemyTitle: Opponent
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
