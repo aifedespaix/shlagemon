@@ -14,6 +14,9 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
   const audio = useAudioStore()
 
   const used = ref(false)
+  /** Dernier effet obtenu, affiché par le bouton du combat. */
+  const lastResult = ref<{ id: number, kind: 'heal' | 'hit', amount: number } | null>(null)
+  let resultId = 0
 
   const { current, owned, equip } = useAutoEquip(
     potions,
@@ -39,12 +42,14 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
     if (Math.random() < 0.5) {
       const amount = Math.round((max * potion.power) / 100)
       dex.healActive(amount)
+      lastResult.value = { id: ++resultId, kind: 'heal', amount }
       audio.playSfx('items-KingPotion-heal')
     }
     else if (enemy) {
       const amount = Math.round((enemy.hp * potion.power) / 100)
       enemy.hpCurrent = Math.max(0, enemy.hpCurrent - amount)
       audio.playSfx('items-KingPotion-hit')
+      lastResult.value = { id: ++resultId, kind: 'hit', amount }
     }
     else {
       return false
@@ -56,6 +61,7 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
 
   function reset() {
     used.value = false
+    lastResult.value = null
   }
 
   return {
@@ -64,6 +70,7 @@ export const useKingPotionStore = defineStore('kingPotion', () => {
     equipped,
     power,
     used,
+    lastResult,
     equip,
     activate,
     reset,

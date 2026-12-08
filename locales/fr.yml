@@ -315,6 +315,13 @@ components:
         '1': Pas possible... tu m'as battu ! Je vais boire.
         '2': OK, t'as gagné. Mais ton Shlagémon a l'air d'un tuyau de poêle.
         '3': Tiens, prends ma thune. Elle sent le thon, désolé.
+    KingPotionButton:
+      label: Potion du roi
+      hold: Maintiens 1 s
+      hint: 'Maintiens 1 s (touche K) : soin ou dégâts, une seule fois par combat'
+      used: Utilisée
+      heal: Soin +{amount}
+      hit: Dégâts −{amount}
   deck:
     Detail:
       evolution: 'Évolution :'

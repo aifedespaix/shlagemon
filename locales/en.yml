@@ -315,6 +315,13 @@ components:
         '1': No way... you beat me! I'm gonna drink.
         '2': Fine, you win. But your Shlagémon looks like a stovepipe.
         '3': Here, take my cash. It smells like tuna, sorry.
+    KingPotionButton:
+      label: King potion
+      hold: Hold 1 s
+      hint: 'Hold 1 s (K key): heal or damage, once per battle'
+      used: Used
+      heal: Heal +{amount}
+      hit: Damage −{amount}
   deck:
     Detail:
       evolution: 'Evolution:'
