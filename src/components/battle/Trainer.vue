@@ -171,7 +171,9 @@ function startFight() {
   if (!trainer.value || !dex.activeShlagemon)
     return
   enemyIndex.value = 0
-  if (dex.activeShlagemon.hpCurrent <= 0)
+  // A king fight always starts at full health: entering the zone only healed
+  // the Shlagémon active at that time, not one picked in the scouting report.
+  if (isZoneKing.value || dex.activeShlagemon.hpCurrent <= 0)
     dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
   kingPotion.reset()
   result.value = 'none'
