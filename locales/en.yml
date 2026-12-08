@@ -155,6 +155,7 @@ components:
         badge: Badge needed
         capturing: Capturing…
         tooWeak: Ball too weak
+        owned: Already owned
       reason:
         shiny: Shiny
         new: To catch
@@ -163,6 +164,10 @@ components:
       caught: Caught!
       tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
       tooWeakGeneric: Ball too weak for this level, equip a stronger ball
+      duplicate:
+        rarity: 'Already owned: rarity +{n}, yours loses {n} lvl'
+        shiny: 'Already owned, max rarity: catching adds the shiny'
+        max: 'Already owned, max rarity: catching gives nothing'
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
     CaptureMenu:
@@ -197,7 +202,7 @@ components:
       vs: VS
       status:
         shiny: SHINY
-        new: TO CATCH
+        new: NEW
         owned: OWNED
         rarity: RARITY
       xp: Experience {n} %
@@ -299,6 +304,8 @@ components:
         rarity: "Their rarity pumps every stat way more than yours. At equal level it's legal cheating: you need rarer Shlagémons."
         level: You're too many levels behind. Go train a bit before playing the hero.
         type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.
+      change: Change champion
+      changeTitle: Pick your champion
     TrainerActor:
       start:
         '1': Get ready to eat dust. And my underwear, too.
@@ -1571,11 +1578,15 @@ components:
     XpBar:
       experience: Experience
     OwnedBall:
-      owned: Owned
+      owned: Already caught
       shinyYes: 'Shiny: yes'
       shinyNo: 'Shiny: no'
       rarity: Rarity {n}
       rarityMax: Rarity {n} (max)
+      ownedCount: Already caught ×{n}
+      level: 'Yours: lvl {n}'
+      notOwned: Never caught
+      notOwnedHint: New species for your Shlagedex
     TypeIcon:
       weakTo: Weak to
       resists: Resists

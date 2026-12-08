@@ -159,6 +159,7 @@ components:
         badge: Badge requis
         capturing: Capture…
         tooWeak: Balle trop faible
+        owned: Déjà possédé
       reason:
         shiny: Shiny
         new: À capturer
@@ -167,6 +168,10 @@ components:
       caught: Capturé !
       tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
       tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
+      duplicate:
+        rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv.'
+        shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
+        max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
     CaptureMenu:
@@ -201,7 +206,7 @@ components:
       vs: VS
       status:
         shiny: SHINY
-        new: À CAPTURER
+        new: NOUVEAU
         owned: POSSÉDÉ
         rarity: RARETÉ
       xp: Expérience {n} %
@@ -303,6 +308,8 @@ components:
         rarity: "Sa rareté gonfle toutes ses stats bien plus que la tienne. À niveau égal, c'est de la triche légale : il te faut des Shlagémons plus rares."
         level: Tu as trop de niveaux de retard. Va t'entraîner un peu avant de jouer les héros.
         type: Tes stats tiennent la route, mais les types sont contre toi. Un champion mieux assorti ferait des merveilles.
+      change: Changer de champion
+      changeTitle: Choisis ton champion
     TrainerActor:
       start:
         '1': Prépare-toi à manger la poussière. Et mon slip, aussi.
@@ -1578,11 +1585,15 @@ components:
     XpBar:
       experience: Expérience
     OwnedBall:
-      owned: Possédé
+      owned: Déjà capturé
       shinyYes: 'Shiny : oui'
       shinyNo: 'Shiny : non'
       rarity: Rareté {n}
       rarityMax: Rareté {n} (maximale)
+      ownedCount: Déjà capturé ×{n}
+      level: 'Ton exemplaire : niv. {n}'
+      notOwned: Jamais capturé
+      notOwnedHint: Nouvelle espèce pour ton Shlagédex
     TypeIcon:
       weakTo: Faible contre
       resists: Résiste à

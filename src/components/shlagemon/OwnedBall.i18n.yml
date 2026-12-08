@@ -1,12 +1,20 @@
 fr:
-  owned: Possédé
+  owned: Déjà capturé
+  ownedCount: 'Déjà capturé ×{n}'
+  level: 'Ton exemplaire : niv. {n}'
   shinyYes: 'Shiny : oui'
   shinyNo: 'Shiny : non'
   rarity: 'Rareté {n}'
   rarityMax: 'Rareté {n} (maximale)'
+  notOwned: Jamais capturé
+  notOwnedHint: Nouvelle espèce pour ton Shlagédex
 en:
-  owned: Owned
+  owned: Already caught
+  ownedCount: 'Already caught ×{n}'
+  level: 'Yours: lvl {n}'
   shinyYes: 'Shiny: yes'
   shinyNo: 'Shiny: no'
   rarity: 'Rarity {n}'
   rarityMax: 'Rarity {n} (max)'
+  notOwned: Never caught
+  notOwnedHint: New species for your Shlagedex

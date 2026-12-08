@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
-import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
+import type { InfoCardBarKind, InfoCardOwnership, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
@@ -85,25 +85,31 @@ const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
 
-/** Meilleur exemplaire possédé de l'espèce ennemie (ball affichée sur la carte), sinon null. */
-const enemyOwned = computed(() => {
-  const enemy = displayedEnemy.value
-  if (!showOwnedBall.value || !enemy)
-    return null
-  const same = dex.shlagemons.filter(m => m.base.id === enemy.base.id)
-  if (!same.length)
-    return null
-  return {
-    shiny: same.some(m => m.isShiny),
-    rarity: Math.max(...same.map(m => m.rarity)),
-  }
-})
-
 /** L'extension de capture n'existe que face à un sauvage capturable. */
 const showCapture = computed(() => props.captureEnabled && props.captureLock !== 'trainer')
 
+/**
+ * Possession de l'espèce ennemie, affichée près de son nom : seulement quand la
+ * capture est possible (jamais face à un dresseur ou un roi).
+ */
+const enemyOwnership = computed<InfoCardOwnership | null>(() => {
+  const enemy = displayedEnemy.value
+  if (!showOwnedBall.value || props.captureLock === 'trainer' || !enemy)
+    return null
+  const same = dex.shlagemons.filter(m => m.base.id === enemy.base.id)
+  if (!same.length)
+    return { owned: false }
+  return {
+    owned: true,
+    shiny: same.some(m => m.isShiny),
+    rarity: Math.max(...same.map(m => m.rarity)),
+    level: Math.max(...same.map(m => m.lvl)),
+    count: same.reduce((sum, m) => sum + (m.captureCount ?? 1), 0),
+  }
+})
+
 const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() => {
-  if (!showOwnedBall.value)
+  if (!enemyOwnership.value)
     return null
   const mon = displayedEnemy.value
   if (mon.isShiny && !enemyShinyOwned.value) {
@@ -594,7 +600,7 @@ function onClick(e: MouseEvent) {
       color="#ef4444"
       :status-label="enemyStatus?.label"
       :status-kind="enemyStatus?.kind"
-      :owned="enemyOwned"
+      :ownership="enemyOwnership"
       :difficulty="difficulty"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"

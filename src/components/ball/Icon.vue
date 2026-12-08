@@ -18,11 +18,14 @@ const props = withDefaults(defineProps<{
   saturation?: number
   /** Texte alternatif : sans lui, l'icône est décorative. */
   label?: string
+  /** Contour seul, sans remplissage (ex. espèce jamais capturée). */
+  outline?: boolean
 }>(), {
   ball: 'shlageball',
   size: undefined,
   saturation: 1,
   label: undefined,
+  outline: false,
 })
 
 const colors = computed(() => ballColors[props.ball ?? 'shlageball'] ?? ballColors.shlageball)
@@ -44,6 +47,7 @@ const style = computed(() => ({
 <template>
   <svg
     class="ball-icon"
+    :class="{ 'is-outline': outline }"
     :style="style"
     viewBox="0 0 100 100"
     :role="label ? 'img' : undefined"
@@ -108,5 +112,17 @@ const style = computed(() => ({
 .eye {
   fill: #f0d890;
   stroke-width: 1.4;
+}
+.is-outline .edge {
+  stroke: currentColor;
+  stroke-width: 5;
+}
+.is-outline .edge > * {
+  fill: transparent;
+}
+.is-outline .band-left,
+.is-outline .band-right,
+.is-outline .eye {
+  fill: currentColor;
 }
 </style>

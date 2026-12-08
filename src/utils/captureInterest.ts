@@ -24,3 +24,34 @@ export function getCaptureInterest(enemy: DexShlagemon, owned: readonly DexShlag
     return 'rarity'
   return null
 }
+
+/**
+ * Ce qu'apporte la capture d'un doublon, selon les règles de `captureEnemy` :
+ * - `rarity` : la rareté monte de `gain` et l'exemplaire possédé perd autant de niveaux ;
+ * - `shiny` : rareté déjà maximale, mais la capture ajoute le shiny ;
+ * - `max` : rareté déjà maximale, la capture n'apporte rien.
+ */
+export type DuplicateOutcome
+  = | { kind: 'rarity', gain: number }
+    | { kind: 'shiny' }
+    | { kind: 'max' }
+
+/**
+ * Effet d'une capture de `enemy` sur l'exemplaire déjà possédé, ou `null` si
+ * l'espèce n'est pas possédée (première capture) ou si l'ennemi est un
+ * légendaire fusionné à part.
+ */
+export function getDuplicateOutcome(enemy: DexShlagemon, owned: readonly DexShlagemon[]): DuplicateOutcome | null {
+  const existing = owned.find(mon => mon.base.id === enemy.base.id)
+  if (!existing)
+    return null
+  if (enemy.captureProfile === 'legendary' && enemy.base.speciality !== 'legendary')
+    return null
+  if (existing.rarity >= 100) {
+    return enemy.isShiny && !existing.isShiny
+      ? { kind: 'shiny' }
+      : { kind: 'max' }
+  }
+  const gain = Math.min(100 - existing.rarity, Math.max(1, enemy.rarity - existing.rarity))
+  return { kind: 'rarity', gain }
+}

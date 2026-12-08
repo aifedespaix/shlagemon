@@ -44,6 +44,7 @@ declare module 'vue' {
     BattleMonHeldItemIcon: typeof import('./components/battle/mon/HeldItemIcon.vue')['default']
     BattleMonImageWithFaint: typeof import('./components/battle/mon/ImageWithFaint.vue')['default']
     BattleMonStatusBadges: typeof import('./components/battle/mon/StatusBadges.vue')['default']
+    BattlePotionFx: typeof import('./components/battle/PotionFx.vue')['default']
     BattleRewardPops: typeof import('./components/battle/RewardPops.vue')['default']
     BattleRound: typeof import('./components/battle/Round.vue')['default']
     BattleSceneBackground: typeof import('./components/battle/SceneBackground.vue')['default']

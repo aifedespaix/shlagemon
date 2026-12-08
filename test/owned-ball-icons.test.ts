@@ -40,6 +40,16 @@ describe('owned ball', () => {
       global,
     }).find('.rainbow').exists()).toBe(false)
   })
+  it('shows a grey outline ball with a spark for a species never caught', () => {
+    const w = mount(OwnedBall, {
+      props: { owned: false },
+      global,
+    })
+    expect(w.find('svg.ball-icon').classes()).toContain('is-outline')
+    expect(w.find('.spark').exists()).toBe(true)
+    expect(w.find('.rainbow').exists()).toBe(false)
+    expect(w.find('.star').exists()).toBe(false)
+  })
 })
 
 describe('type icon', () => {

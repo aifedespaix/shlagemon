@@ -1,12 +1,12 @@
 fr:
   status:
     shiny: SHINY
-    new: À CAPTURER
+    new: NOUVEAU
     rarity: RARETÉ
   xp: 'Expérience {n} %'
 en:
   status:
     shiny: SHINY
-    new: TO CATCH
+    new: NEW
     rarity: RARITY
   xp: 'Experience {n} %'

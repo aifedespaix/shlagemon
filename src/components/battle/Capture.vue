@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type'
 import { rollCapture } from '~/utils/capture'
 import { captureLevel, formatChance } from '~/utils/captureDisplay'
+import { getDuplicateOutcome } from '~/utils/captureInterest'
 
 /**
  * Extension de capture : languette collée sous la carte de l'ennemi sauvage
@@ -58,6 +59,20 @@ const { t } = useI18n()
 const enemyRef = toRef(props, 'enemy')
 const enemyHpRef = toRef(props, 'enemyHp')
 const { ball, ballCount, chance, needsBadge, tooWeak, neededBall, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
+
+/** Effet d'une capture sur l'exemplaire déjà possédé (doublon), sinon null. */
+const duplicate = computed(() => props.enemy
+  ? getDuplicateOutcome(props.enemy, dex.shlagemons)
+  : null)
+/** Rappel discret dans l'infobulle : ce que coûte ou rapporte un doublon. */
+const duplicateHint = computed(() => {
+  const outcome = duplicate.value
+  if (!outcome)
+    return ''
+  if (outcome.kind === 'rarity')
+    return t('components.battle.Capture.duplicate.rarity', { n: outcome.gain })
+  return t(`components.battle.Capture.duplicate.${outcome.kind}`)
+})
 
 const phase = ref<Phase>('idle')
 const shake = ref(0)
@@ -147,6 +162,8 @@ const label = computed(() => {
     return t('components.battle.Capture.label.go')
   if (interest.value)
     return t('components.battle.Capture.label.weaken')
+  if (duplicate.value)
+    return t('components.battle.Capture.label.owned')
   return t('components.battle.Capture.label.throw')
 })
 
@@ -171,7 +188,8 @@ const tone = computed(() => {
 /** Teinte de la barre selon la chance (< 15 / 15–40 / ≥ 40 %). */
 const level = computed(() => captureLevel(chance.value))
 
-const tooltip = computed(() => {
+/** Raison principale de l'infobulle (blocage, ou chance de capture). */
+const tooltipMain = computed(() => {
   if (cooldown.value)
     return t('components.battle.Capture.cooldown')
   if (ballCount.value <= 0)
@@ -194,6 +212,17 @@ const tooltip = computed(() => {
     chance: Math.round(chance.value),
   })
 })
+/** Lignes de l'infobulle : la raison, puis le rappel de doublon quand il y en a un. */
+const tooltipLines = computed(() => duplicateHint.value
+  ? [tooltipMain.value, duplicateHint.value]
+  : [tooltipMain.value])
+/** Texte accessible (une phrase par ligne). */
+const tooltip = computed(() => tooltipLines.value.join('. '))
+/** Infobulle visible, une ligne par information (textes i18n uniquement). */
+const tooltipContent = computed(() => ({
+  content: tooltipLines.value.join('<br>'),
+  html: true,
+}))
 
 function later(fn: () => void, ms: number) {
   timers.push(setTimeout(fn, ms))
@@ -280,7 +309,7 @@ defineExpose({ open })
 
 <template>
   <UiButton
-    v-tooltip="tooltip"
+    v-tooltip="tooltipContent"
     class="cap-ext"
     :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked, off: ballDisabled, busy }]"
     :variant="variant"
@@ -330,7 +359,7 @@ defineExpose({ open })
   <!-- Raccourci au pouce : même action que la languette, au-dessus de la carte du joueur. -->
   <Teleport v-if="shortcutTarget" :to="shortcutTarget">
     <UiButton
-      v-tooltip="tooltip"
+      v-tooltip="tooltipContent"
       class="cap-quick"
       :class="[{ inviting: inviting && !ballDisabled, locked, off: ballDisabled, busy }]"
       :variant="variant"

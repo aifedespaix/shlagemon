@@ -8,6 +8,11 @@ export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture' | '
 /** Variante de la fine barre du bas (XP du joueur). La capture vit dans le slot `extension`. */
 export type InfoCardBarKind = 'xp' | 'none'
 
+/** Possession de l'espèce affichée : meilleur exemplaire du Shlagédex, ou jamais capturée. */
+export type InfoCardOwnership
+  = | { owned: false }
+    | { owned: true, shiny: boolean, rarity: number, level: number, count: number }
+
 const props = withDefaults(defineProps<{
   /** Côté de la carte : couleur de jauge et alignement. */
   side: 'player' | 'enemy'
@@ -25,8 +30,11 @@ const props = withDefaults(defineProps<{
   /** Pastille de statut : possédé, nouveau, actif… */
   statusLabel?: string
   statusKind?: 'new' | 'active' | 'gold'
-  /** Meilleur exemplaire déjà possédé de l'espèce : affiche une ball à la place d'un texte. */
-  owned?: { shiny: boolean, rarity: number } | null
+  /**
+   * Possession de l'espèce (combats où la capture est possible) : ball en couleur
+   * si possédée, ball grise en contour sinon. Rien quand `null`.
+   */
+  ownership?: InfoCardOwnership | null
   /** Dernier évènement : relancé à chaque changement de `reactionKey`. */
   reaction?: InfoCardReaction
   reactionKey?: number
@@ -38,7 +46,7 @@ const props = withDefaults(defineProps<{
   barLabel: '',
   statusLabel: '',
   statusKind: 'new',
-  owned: null,
+  ownership: null,
   reaction: 'damage',
   reactionKey: 0,
   difficulty: null,
@@ -89,6 +97,11 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :difficulty="difficulty"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
+          <ShlagemonOwnedBall
+            v-if="ownership"
+            class="owned"
+            v-bind="ownership"
+          />
           <button
             v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
             type="button"
@@ -122,7 +135,6 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           </span>
           <div class="row chips">
             <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
-            <ShlagemonOwnedBall v-if="owned" :shiny="owned.shiny" :rarity="owned.rarity" />
             <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
           </div>
         </div>
@@ -233,6 +245,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 .info-dot:focus-visible {
   outline: 3px solid rgb(var(--brand-solid));
   outline-offset: 1px;
+}
+.head .owned {
+  width: 18px;
+  height: 18px;
 }
 .head {
   display: flex;
@@ -483,6 +499,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   }
   .name {
     font-size: 16px;
+  }
+  .head .owned {
+    width: 22px;
+    height: 22px;
   }
   .hp b {
     font-size: 12px;
