@@ -38,10 +38,12 @@ mépris de grand artiste. Tout devient une œuvre, même ses torts.
 
 ## 7. Répliques de référence
 
-En jeu : « Tu as réussi à me vaincre, je te peindrai tout de même en
-looser. » (orthographe à corriger : « peindrai »)
-À réécrire (trop frontal) : « j'aime beaucoup les couleurs mais également
-tabasser des meufs. »
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Approche, joli visage. Je vais le faire passer par ma période cubiste : un œil ici, le nez là-bas. Demande à mes muses, elles en parlent encore dans leurs mémoires. »
+- Après sa défaite : « Tu as réussi à me vaincre. Je te peindrai tout de même en looser. En morceaux. »
+- Quand tu perds : « Ce n'est pas un œil au beurre noir. C'est ma période bleue. Et elle est signée : ça vaut une fortune. »
+
 Modèles :
 
 - « Ce n'est pas un œil au beurre noir. C'est ma période bleue. »

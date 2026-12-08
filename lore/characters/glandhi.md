@@ -39,8 +39,12 @@ d'un coup. La bascule paix-colère est son gag.
 
 ## 7. Répliques de référence
 
-En jeu : « Je suis paix, je suis amour, tu n'as qu'à m'écouter et tu seras
-sauvé ! » / « Je te hais, toi et tes idées de merde ! »
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Je suis paix, je suis amour, tu n'as qu'à m'écouter et tu seras sauvé ! »
+- Après sa défaite : « Je suis paix... Je suis amour... JE TE HAIS ! Pardon. Je vais jeûner jusqu'à ce que tu t'excuses. »
+- Quand tu perds : « La non-violence, c'est pour les gens bien. Toi, je t'ai mis une baffe. Avec amour. »
+
 Modèles :
 
 - « La non-violence, c'est pour les gens bien. Toi, je te mets une

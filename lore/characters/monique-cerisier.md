@@ -38,8 +38,12 @@ contexte, jamais dans les mots.
 
 ## 7. Répliques de référence
 
-En jeu : « Peux-tu m'aider à descendre ce sac dans ma cave, s'il te
-plaît ? »
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Peux-tu m'aider à descendre ce sac dans ma cave, s'il te plaît ? »
+- Après sa défaite : « Tu as gagné. Tu veux une part de gâteau avant de partir ? Non ? Tu as bien raison. »
+- Quand tu perds : « Oh, tu as perdu, mon petit. Ce n'est rien. Remonte vite, et ne dis à personne que tu es descendu. »
+
 Modèles :
 
 - « Tu as gagné. Tu veux une part de gâteau ? Non ? Tu as raison. »
