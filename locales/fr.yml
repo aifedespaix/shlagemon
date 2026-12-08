@@ -2026,6 +2026,28 @@ components:
           tagline: Branchée sur la Puanteur. Vise le point faible, jusqu'à 30 %.
           effect: Coup critique
       max: Max
+  boost:
+    Chip:
+      label: 'Potions actives : {n}'
+    Modal:
+      title: Potions actives
+      intro: Un seul palier par stat. Auto boit une potion du palier choisi quand l'effet se termine.
+      empty: Stock vide ? Auto s'arrête pour cette stat et tu es prévenu.
+      done: Terminé
+    Row:
+      stat:
+        attack: Attaque
+        defense: Défense
+        xp: XP
+        vitality: Vitalité
+        capture: Capture
+      inactive: Inactif
+      auto: AUTO
+      off: Off
+      stock: ×{n} en stock
+      stockLast: 1 restante
+      stockEmpty: Stock vide
+      groupLabel: 'Renouvellement automatique : {stat}'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -4384,6 +4406,15 @@ stores:
     round: Tu as payé ta tournée.
     allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
     asideAbout: 'Psst. À propos de {name} :'
+  autoPotion:
+    stat:
+      attack: attaque
+      defense: défense
+      xp: XP
+      vitality: vitalité
+      capture: capture
+    renewed: Potion de {stat} +{percent} % renouvelée · reste {left}
+    empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

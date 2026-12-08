@@ -1,0 +1,109 @@
+/* eslint-disable ts/no-use-before-define */
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
+import { useAutoPotionStore } from './autoPotion'
+
+vi.mock('~/modules/i18n', () => ({
+  i18n: {
+    global: {
+      t: (key: string) => key,
+    },
+  },
+}))
+const toastWarning = vi.fn()
+const toastInfo = vi.fn()
+vi.mock('~/modules/toast', () => ({
+  toast: {
+    warning: (...a: unknown[]) => toastWarning(...a),
+    info: (...a: unknown[]) => toastInfo(...a),
+  },
+}))
+
+interface Fx { type: string, percent: number, expiresAt: number }
+const boostAttack = vi.fn((percent: number) => {
+  dex.effects.push({ type: 'attack', percent, expiresAt: Date.now() + 600000 })
+})
+const dex = reactive({
+  effects: [] as Fx[],
+  boostAttack,
+  boostDefense: vi.fn(),
+  boostXp: vi.fn(),
+  boostVitality: vi.fn(),
+  boostCapture: vi.fn(),
+})
+vi.mock('~/stores/shlagedex', () => ({
+  useShlagedexStore: () => dex,
+}))
+
+const inventory = reactive({
+  items: {} as Record<string, number>,
+  remove(id: string, qty = 1) {
+    this.items[id] = (this.items[id] || 0) - qty
+    if (this.items[id] <= 0)
+      delete this.items[id]
+  },
+})
+vi.mock('~/stores/inventory', () => ({
+  useInventoryStore: () => inventory,
+}))
+
+describe('autoPotion store', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    dex.effects.splice(0)
+    inventory.items = {}
+    vi.clearAllMocks()
+  })
+
+  it('drinks one potion immediately when arming a stat with no active effect', () => {
+    inventory.items['super-attack-potion'] = 2
+    const auto = useAutoPotionStore()
+    auto.setTier('attack', 25)
+    expect(boostAttack).toHaveBeenCalledWith(25, expect.anything(), expect.anything())
+    expect(inventory.items['super-attack-potion']).toBe(1)
+    expect(auto.tiers.attack).toBe(25)
+  })
+
+  it('does not drink when an effect is already running', () => {
+    inventory.items['super-attack-potion'] = 2
+    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
+    const auto = useAutoPotionStore()
+    auto.setTier('attack', 25)
+    expect(boostAttack).not.toHaveBeenCalled()
+    expect(inventory.items['super-attack-potion']).toBe(2)
+  })
+
+  it('renews with the same tier once the effect has ended', () => {
+    inventory.items['super-attack-potion'] = 2
+    inventory.items['attack-potion'] = 5
+    const auto = useAutoPotionStore()
+    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
+    auto.setTier('attack', 25)
+    dex.effects.splice(0)
+    auto.tick()
+    expect(boostAttack).toHaveBeenCalledWith(25, expect.anything(), expect.anything())
+    expect(inventory.items['super-attack-potion']).toBe(1)
+    expect(inventory.items['attack-potion']).toBe(5)
+  })
+
+  it('turns Auto off and warns when the stock is empty', () => {
+    const auto = useAutoPotionStore()
+    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
+    auto.setTier('attack', 25)
+    dex.effects.splice(0)
+    auto.tick()
+    expect(auto.tiers.attack).toBeNull()
+    expect(toastWarning).toHaveBeenCalledTimes(1)
+    expect(boostAttack).not.toHaveBeenCalled()
+  })
+
+  it('follows a tier chosen by hand', () => {
+    const auto = useAutoPotionStore()
+    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
+    auto.setTier('attack', 25)
+    dex.effects.splice(0, 1, { type: 'attack', percent: 50, expiresAt: Date.now() + 5000 })
+    auto.tick()
+    expect(auto.tiers.attack).toBe(50)
+  })
+})

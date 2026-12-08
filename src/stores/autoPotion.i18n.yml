@@ -1,0 +1,18 @@
+fr:
+  stat:
+    attack: attaque
+    defense: défense
+    xp: XP
+    vitality: vitalité
+    capture: capture
+  renewed: 'Potion de {stat} +{percent} % renouvelée · reste {left}'
+  empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
+en:
+  stat:
+    attack: attack
+    defense: defense
+    xp: XP
+    vitality: vitality
+    capture: capture
+  renewed: '{stat} potion +{percent}% renewed · {left} left'
+  empty: 'No more {stat} +{percent}% potions: Auto turned off.'

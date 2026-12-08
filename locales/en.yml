@@ -2019,6 +2019,28 @@ components:
           tagline: Wired to the Stench. Hits the weak spot, up to 30%.
           effect: Critical hit
       max: Max
+  boost:
+    Chip:
+      label: 'Active potions: {n}'
+    Modal:
+      title: Active potions
+      intro: One tier per stat. Auto drinks a potion of the chosen tier when the effect ends.
+      empty: Out of stock? Auto stops for that stat and you get a notice.
+      done: Done
+    Row:
+      stat:
+        attack: Attack
+        defense: Defense
+        xp: XP
+        vitality: Vitality
+        capture: Capture
+      inactive: Inactive
+      auto: AUTO
+      off: Off
+      stock: ×{n} in stock
+      stockLast: 1 left
+      stockEmpty: Out of stock
+      groupLabel: 'Auto-renew: {stat}'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -4384,6 +4406,15 @@ stores:
     round: You paid for a round.
     allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
     asideAbout: 'Psst. About {name}:'
+  autoPotion:
+    stat:
+      attack: attack
+      defense: defense
+      xp: XP
+      vitality: vitality
+      capture: capture
+    renewed: '{stat} potion +{percent}% renewed · {left} left'
+    empty: 'No more {stat} +{percent}% potions: Auto turned off.'
 common:
   loading: Loading…
   pleaseWait: Please wait

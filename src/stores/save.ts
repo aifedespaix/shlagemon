@@ -15,6 +15,7 @@ interface ResettableStore { reset?: () => void }
 const PERSISTED_STORE_GETTERS = {
   achievements: useAchievementsStore,
   achievementsFilter: useAchievementsFilterStore,
+  autoPotion: useAutoPotionStore,
   ball: useBallStore,
   bar: useBarStore,
   battleStats: useBattleStatsStore,

@@ -1,0 +1,4 @@
+fr:
+  label: 'Potions actives : {n}'
+en:
+  label: 'Active potions: {n}'

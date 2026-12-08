@@ -86,6 +86,9 @@ const pwaEnv = usePwaEnvironmentStore()
     <div v-else class="flex-1" />
 
     <nav class="flex shrink-0 items-center gap-0.5" :aria-label="t('components.layout.Header.actionsLabel')">
+      <!-- Potions actives et renouvellement auto -->
+      <BoostChip />
+
       <!-- Actions secondaires : en ligne dès `sm`, dans le menu « ⋯ » en dessous -->
       <span class="hidden sm:contents">
         <UiButton

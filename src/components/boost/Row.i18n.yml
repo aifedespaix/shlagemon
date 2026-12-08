@@ -1,0 +1,28 @@
+fr:
+  stat:
+    attack: Attaque
+    defense: Défense
+    xp: XP
+    vitality: Vitalité
+    capture: Capture
+  inactive: Inactif
+  auto: AUTO
+  off: Off
+  stock: ×{n} en stock
+  stockLast: 1 restante
+  stockEmpty: Stock vide
+  groupLabel: 'Renouvellement automatique : {stat}'
+en:
+  stat:
+    attack: Attack
+    defense: Defense
+    xp: XP
+    vitality: Vitality
+    capture: Capture
+  inactive: Inactive
+  auto: AUTO
+  off: Off
+  stock: ×{n} in stock
+  stockLast: 1 left
+  stockEmpty: Out of stock
+  groupLabel: 'Auto-renew: {stat}'

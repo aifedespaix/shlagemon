@@ -8,6 +8,7 @@
 // biome-ignore lint: disable
 export {}
 declare global {
+  const AUTO_POTION_STATS: typeof import('./stores/autoPotion').AUTO_POTION_STATS
   const BOARD_SIZE: typeof import('./composables/useBattleship').BOARD_SIZE
   const CAPTURE_FULL_COLOR_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_FULL_COLOR_CHANCE
   const CAPTURE_INVITE_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_CHANCE
@@ -24,6 +25,7 @@ declare global {
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
   const ROWS: typeof import('./composables/useConnectFour').ROWS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
+  const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -112,6 +114,7 @@ declare global {
   const onUpdated: typeof import('vue').onUpdated
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
   const pausableWatch: typeof import('@vueuse/core').pausableWatch
+  const potionTiersFor: typeof import('./stores/autoPotion').potionTiersFor
   const preferredDark: typeof import('./composables/dark').preferredDark
   const provide: typeof import('vue').provide
   const provideLocal: typeof import('@vueuse/core').provideLocal
@@ -185,6 +188,7 @@ declare global {
   const useAttrs: typeof import('vue').useAttrs
   const useAudioStore: typeof import('./stores/audio').useAudioStore
   const useAutoEquip: typeof import('./stores/helpers').useAutoEquip
+  const useAutoPotionStore: typeof import('./stores/autoPotion').useAutoPotionStore
   const useBadgeBoxStore: typeof import('./stores/badgeBox').useBadgeBoxStore
   const useBallStore: typeof import('./stores/ball').useBallStore
   const useBarStore: typeof import('./stores/bar').useBarStore
@@ -534,6 +538,9 @@ declare global {
   export type { ArenaResult, ArenaSpeed, DuelResult } from './stores/arena'
   import('./stores/arena')
   // @ts-ignore
+  export type { AutoPotionStat, AutoPotionTiers, AutoPotionTier } from './stores/autoPotion'
+  import('./stores/autoPotion')
+  // @ts-ignore
   export type { PcContact, BarRoundResult } from './stores/bar'
   import('./stores/bar')
   // @ts-ignore
@@ -606,6 +613,7 @@ import { UnwrapRef } from 'vue'
 declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
+    readonly AUTO_POTION_STATS: UnwrapRef<typeof import('./stores/autoPotion')['AUTO_POTION_STATS']>
     readonly BOARD_SIZE: UnwrapRef<typeof import('./composables/useBattleship')['BOARD_SIZE']>
     readonly CAPTURE_FULL_COLOR_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_FULL_COLOR_CHANCE']>
     readonly CAPTURE_INVITE_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_CHANCE']>
@@ -621,6 +629,7 @@ declare module 'vue' {
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
+    readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
@@ -708,6 +717,7 @@ declare module 'vue' {
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
+    readonly potionTiersFor: UnwrapRef<typeof import('./stores/autoPotion')['potionTiersFor']>
     readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
@@ -774,6 +784,7 @@ declare module 'vue' {
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
     readonly useAudioStore: UnwrapRef<typeof import('./stores/audio')['useAudioStore']>
     readonly useAutoEquip: UnwrapRef<typeof import('./stores/helpers')['useAutoEquip']>
+    readonly useAutoPotionStore: UnwrapRef<typeof import('./stores/autoPotion')['useAutoPotionStore']>
     readonly useBadgeBoxStore: UnwrapRef<typeof import('./stores/badgeBox')['useBadgeBoxStore']>
     readonly useBallStore: UnwrapRef<typeof import('./stores/ball')['useBallStore']>
     readonly useBarStore: UnwrapRef<typeof import('./stores/bar')['useBarStore']>

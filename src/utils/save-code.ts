@@ -9,6 +9,7 @@ export const DEFAULT_SAVE_KEY = 'shlagemon-save-key'
 export const PERSISTED_STORE_KEYS = [
   'achievements',
   'achievementsFilter',
+  'autoPotion',
   'ball',
   'bar',
   'battleStats',
