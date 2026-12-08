@@ -3,7 +3,7 @@ import type { Stoppable } from '@vueuse/shared'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
-import { pickBestTeam } from '~/utils/arenaMatchup'
+import { isLevelTooLow, pickBestTeam } from '~/utils/arenaMatchup'
 import { cloneDexShlagemon } from '~/utils/clone'
 import { delay } from '~/utils/delay'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
@@ -43,6 +43,7 @@ async function autoSelect() {
   const pool = dex.shlagemons.filter(m => !busy.has(m.id))
   const picks = pickBestTeam(pool, enemyDexTeam.value)
   for (const [i, id] of picks.entries()) {
+    // Un rang sans candidat valide est vidé : l'ancien choix ne doit pas rester s'il est devenu interdit.
     arena.selectPlayer(i, id)
     await delay(80)
   }
@@ -61,6 +62,9 @@ function openDex(i: number) {
 function onMonSelected(mon: DexShlagemon) {
   if (activeSlot.value === null)
     return
+  const foe = enemyDexTeam.value[activeSlot.value]
+  if (foe && isLevelTooLow(mon, foe))
+    return
   arena.selectPlayer(activeSlot.value, mon.id)
   showDex.value = false
 }
@@ -78,6 +82,13 @@ function quit() {
 }
 
 function startBattle() {
+  // Garde-fou : jamais de Shlagémon trop faible face à sa cible, quoi qu'il arrive à la sélection.
+  const invalid = arena.selections.some((id, i) => {
+    const mon = dex.shlagemons.find(m => m.id === id)
+    return !mon || (enemyDexTeam.value[i] && isLevelTooLow(mon, enemyDexTeam.value[i]))
+  })
+  if (invalid)
+    return
   dex.clearEffects()
   const team = arena.selections
     .map(id => dex.shlagemons.find(m => m.id === (id || ''))!)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { matchupKind, sortByAdvantage } from '~/utils/arenaMatchup'
+import { isLevelTooLow, matchupKind, minLevelFor, sortByAdvantage } from '~/utils/arenaMatchup'
 
 /**
  * Choix d'un Shlagémon pour un duel : feuille ancrée en bas sur mobile, modale centrée
@@ -45,11 +45,13 @@ const ordered = computed(() => {
     mon: m,
     kind: matchupKind(m, props.mon),
     busy: busyIds.value.includes(m.id),
+    tooLow: isLevelTooLow(m, props.mon),
     // Placé sur un autre rang : le choisir l'échange de place.
     elsewhere: m.id !== props.initial?.id && props.selected.includes(m.id),
   }))
 })
-const adviceId = computed(() => ordered.value.find(r => !r.busy)?.mon.id)
+const adviceId = computed(() => ordered.value.find(r => !r.busy && !r.tooLow)?.mon.id)
+const minLevel = computed(() => minLevelFor(props.mon))
 
 function pick(mon: DexShlagemon) {
   emit('select', mon)
@@ -96,8 +98,8 @@ function pick(mon: DexShlagemon) {
           <button
             type="button"
             class="pick-row"
-            :class="{ 'is-current': row.mon.id === initial?.id, 'is-busy': row.busy }"
-            :disabled="row.busy"
+            :class="{ 'is-current': row.mon.id === initial?.id, 'is-busy': row.busy || row.tooLow }"
+            :disabled="row.busy || row.tooLow"
             @click="pick(row.mon)"
           >
             <span class="h-12 w-12 flex-none">
@@ -109,7 +111,8 @@ function pick(mon: DexShlagemon) {
                 <span class="flex-none text-xs text-gray-600 dark:text-gray-300">{{ t('components.arena.SelectionModal.level', { n: row.mon.lvl }) }}</span>
               </span>
               <span class="mt-1 flex flex-wrap items-center gap-1.5">
-                <span v-if="row.busy" class="note">{{ t('components.arena.SelectionModal.busy') }}</span>
+                <span v-if="row.tooLow" class="note">{{ t('components.arena.SelectionModal.tooLow', { n: minLevel }) }}</span>
+                <span v-else-if="row.busy" class="note">{{ t('components.arena.SelectionModal.busy') }}</span>
                 <span v-else-if="row.mon.id === initial?.id" class="note">{{ t('components.arena.SelectionModal.current') }}</span>
                 <span v-else-if="row.elsewhere" class="note">{{ t('components.arena.SelectionModal.elsewhere') }}</span>
                 <span v-else-if="row.mon.id === adviceId && sort === 'advice'" class="note is-advice">{{ t('components.arena.SelectionModal.advice') }}</span>
@@ -118,7 +121,7 @@ function pick(mon: DexShlagemon) {
             <span class="flex flex-none items-center gap-1.5" @click.stop>
               <ShlagemonTypeIcon v-for="type in row.mon.base.types" :key="type.id" :value="type" size="lg" />
             </span>
-            <ArenaMatchupBadge :kind="row.kind" compact class="flex-none" />
+            <ArenaMatchupBadge v-if="!row.tooLow" :kind="row.kind" compact class="flex-none" />
           </button>
         </li>
       </ul>

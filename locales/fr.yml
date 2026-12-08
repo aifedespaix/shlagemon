@@ -34,6 +34,7 @@ components:
       current: Choisi ici
       elsewhere: Placé sur un autre duel
       busy: Occupé
+      tooLow: 'Niveau trop bas : il faut au moins {n}'
     MatchupBadge:
       good: Avantage
       even: Neutre
@@ -47,8 +48,10 @@ components:
       duel: Duel {n} sur {total}
       quit: Abandonner
       auto: Auto
-      autoHint: Choisit l'équipe selon les niveaux et les avantages de types
+      autoHint: Choisit l'équipe selon les avantages de types, les niveaux et les stats (écart de niveau limité à 5)
       fight: Combattre
+      noCandidate: "Aucun Shlagémon assez haut niveau pour le duel {n} : il faut au moins le niveau {level}. Fais-en gagner de l'expérience."
+      tooLow: '{name} est trop bas niveau pour le duel {n} : il faut au moins le niveau {level}.'
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Progression des duels

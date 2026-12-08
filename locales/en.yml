@@ -34,6 +34,7 @@ components:
       current: Picked here
       elsewhere: Used in another duel
       busy: Busy
+      tooLow: 'Level too low: at least {n} needed'
     MatchupBadge:
       good: Advantage
       even: Even
@@ -47,8 +48,10 @@ components:
       duel: Duel {n} of {total}
       quit: Give up
       auto: Auto
-      autoHint: Picks the team from levels and type advantages
+      autoHint: Picks the team from type advantages, levels and stats (level gap capped at 5)
       fight: Fight
+      noCandidate: 'No Shlagemon of high enough level for duel {n}: level {level} or higher is required. Train one first.'
+      tooLow: '{name} is too low-level for duel {n}: level {level} or higher is required.'
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Duel progress

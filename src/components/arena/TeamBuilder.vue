@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { matchupKind } from '~/utils/arenaMatchup'
+import { isLevelTooLow, matchupKind, minLevelFor, pickBestTeam } from '~/utils/arenaMatchup'
 
 /**
  * Préparation de l'équipe d'arène : le rang n affronte l'adversaire n.
@@ -17,6 +17,7 @@ const emit = defineEmits<{
 
 const arena = useArenaStore()
 const dex = useShlagedexStore()
+const busyIds = useBusyShlagemonIds()
 const { t } = useI18n()
 
 const root = ref<HTMLElement | null>(null)
@@ -28,7 +29,35 @@ const allies = computed<(DexShlagemon | null)[]>(() =>
   arena.selections.map(id => dex.shlagemons.find(m => m.id === id) ?? null),
 )
 const focus = ref(0)
-const complete = computed(() => allies.value.length > 0 && allies.value.every(Boolean))
+/** Alliés placés mais trop faibles pour leur cible (ex. niveau perdu, Défi plus haut). */
+const tooLowIndex = computed(() => allies.value.findIndex((a, i) => !!a && isLevelTooLow(a, foes.value[i])))
+const complete = computed(() => allies.value.length > 0 && allies.value.every(Boolean) && tooLowIndex.value === -1)
+/** Meilleure équipe réalisable : permet de dire pourquoi un duel ne peut pas être garni. */
+const feasible = computed(() => {
+  const busy = new Set(busyIds.value)
+  return pickBestTeam(dex.shlagemons.filter(m => !busy.has(m.id)), foes.value)
+})
+const canAuto = computed(() => feasible.value.some(Boolean))
+/** Message de blocage clair quand le combat ne peut pas être lancé. */
+const blocker = computed<string | null>(() => {
+  if (complete.value || !foes.value.length)
+    return null
+  const bad = tooLowIndex.value
+  if (bad !== -1) {
+    return t('components.arena.TeamBuilder.tooLow', {
+      name: t(allies.value[bad]!.base.name),
+      n: bad + 1,
+      level: minLevelFor(foes.value[bad]),
+    })
+  }
+  const missing = feasible.value.findIndex((id, i) => !id && !allies.value[i])
+  if (missing === -1)
+    return null
+  return t('components.arena.TeamBuilder.noCandidate', {
+    n: missing + 1,
+    level: minLevelFor(foes.value[missing]),
+  })
+})
 const filled = computed(() => allies.value.filter(Boolean).length)
 
 function kind(i: number) {
@@ -143,6 +172,10 @@ function choose(i: number) {
       </ul>
     </div>
 
+    <p v-if="blocker" class="blocker" role="status">
+      <span class="i-carbon-warning-alt" aria-hidden="true" />{{ blocker }}
+    </p>
+
     <div class="foot">
       <UiButton variant="outline" tone="neutral" size="sm" @click="emit('quit')">
         {{ t('components.arena.TeamBuilder.quit') }}
@@ -152,6 +185,7 @@ function choose(i: number) {
         variant="tonal"
         tone="brand"
         size="sm"
+        :disabled="!canAuto"
         @click="emit('auto')"
       >
         <span class="i-carbon-magic-wand" aria-hidden="true" />
@@ -167,6 +201,23 @@ function choose(i: number) {
 </template>
 
 <style scoped>
+.blocker {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 12px 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--sc-stripe-red-a, #fee2e2);
+  color: var(--sc-stripe-red-fg, #7f1d1d);
+}
+.blocker > span:first-child {
+  flex: none;
+  margin-top: 1px;
+  font-size: 16px;
+}
 .builder {
   display: flex;
   flex-direction: column;
