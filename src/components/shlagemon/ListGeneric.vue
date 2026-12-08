@@ -240,22 +240,24 @@ watch(
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
           </span>
         </div>
-        <div class="min-w-0 flex items-center gap-1">
-          <UiSearchInput
-            v-model="filter.search"
-            class="min-w-0 flex-1"
-            :is-compact="!props.externalControls"
-            :placeholder="t('components.shlagemon.ListGeneric.search')"
-          />
-          <template v-if="props.externalControls">
-            <UiSelectOption
-              v-model="filter.sortBy"
-              class="w-24 shrink-0 sm:w-28"
-              :is-compact="false"
-              dense
-              :options="sortOptions"
-              :aria-label="t('components.shlagemon.ListGeneric.sortBy')"
+        <div class="min-w-0 flex flex-wrap items-center gap-1 sm:flex-nowrap">
+          <div class="min-w-0 w-full sm:w-auto sm:flex-1">
+            <UiSearchInput
+              v-model="filter.search"
+              :is-compact="!props.externalControls"
+              :placeholder="t('components.shlagemon.ListGeneric.search')"
             />
+          </div>
+          <template v-if="props.externalControls">
+            <div class="min-w-0 flex-1 sm:w-32 sm:flex-none">
+              <UiSelectOption
+                v-model="filter.sortBy"
+                :is-compact="false"
+                dense
+                :options="sortOptions"
+                :aria-label="t('components.shlagemon.ListGeneric.sortBy')"
+              />
+            </div>
             <button
               type="button"
               class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
