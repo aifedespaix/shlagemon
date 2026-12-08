@@ -46,8 +46,13 @@ Ton de vidéo de développement personnel (« les filles », « la féminité »
 
 Au bar : « La place d'une femme, c'est au foyer. Je le répète tous les soirs,
 dans mes vidéos, dans les bars, et en conférence à l'étranger. »
-À réécrire (insultes génériques, vise les femmes plus qu'elle) : « Les
-meufs, c'est toutes des putes... »
+
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Les filles, une vraie femme ne se bat pas : elle reste au foyer. Mon Shlagémon, lui, est payé pour. Moi aussi, d'ailleurs : ma formation, c'est 97 € par mois. »
+- Après sa défaite : « Battue... C'est un signe : je dois rester au foyer. Je l'annoncerai demain, en conférence, à l'étranger. »
+- Quand tu perds : « Perdu ! Retourne à tes fourneaux. Pas moi, hein : j'ai trois tournages cette semaine. »
+
 Modèles :
 
 - « Une vraie femme ne se bat pas. Mon Shlagémon, lui, est payé pour. »

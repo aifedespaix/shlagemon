@@ -38,8 +38,12 @@ démunis », « la bonté »). La bénédiction tourne mal à la fin de la phras
 
 ## 7. Répliques de référence
 
-À réécrire (trop frontal, et sans chute) : « Moi j'aide les pauvres mais je
-les baise aussi. Avec ou sans consentement. »
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Viens, mon enfant. Mon association récupère tout : tes vieux meubles, tes Shlagémons, ta confiance. Même ce qu'on ne lui donne pas. »
+- Après sa défaite : « Mon auréole... Personne ne savait. Enfin, tout le monde savait. Mais personne ne savait. »
+- Quand tu perds : « Va en paix, mon enfant. Et surtout, ne parle à personne de ce qui s'est passé sur cette route. Ça gâcherait tant de bonnes œuvres. »
+
 Modèles :
 
 - « Viens, mon enfant. Emmaüs récupère tout. Même ce qui ne lui appartient

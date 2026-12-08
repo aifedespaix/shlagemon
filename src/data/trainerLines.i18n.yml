@@ -1,0 +1,242 @@
+en:
+  prof-merdant:
+    start: "Welcome! I forgot everything except my badge, so let's go."
+    ko: 'My Shlagémon! Noting down: "check if it grows back".'
+    you: 'Experiment result: you lose. I knew it, I wrote it down.'
+    lose: "Fascinating. I've lost. I'll call it \"a sample\"."
+  bob:
+    start: "Yo! I'm wrecked but my Shlagémons did the dishes."
+    ko: Not my Shlagémon! He owed me money!
+    you: "Is that it? Even I didn't fight that hard."
+    lose: "Well done. Here, take this, it's all I've got. It smells a bit."
+  pascal-proute:
+    start: "Are we still allowed to win? I'm just asking!"
+    ko: "Cut his mic! He cheated, it's immigration's fault!"
+    you: I told you so! I told you so! Going to commercials!
+    lose: "It's staged! It's 38 degrees out, of course I'm out cold."
+  androu-tarte:
+    start: Top G against a little guy. Is your mindset 49.99 a month?
+    ko: 'The Matrix struck! I never say "ouch", I say "grind"!'
+    you: "You lose because you don't have the course. It's 49.99."
+    lose: "It's the Matrix. It's all on them. And on my lawyer."
+  charles-manoir:
+    start: Do you hear that voice? It says the full moon is mine.
+    ko: My vibrations... they coil... they coil... ouch.
+    you: "Perched, you are perched. And way down. The view's lovely up there."
+    lose: 'The vibration turned. Peace and love, my child. Mostly peace.'
+  donald-trompe:
+    start: "I'm going to win. I always win. It's huge, nobody does it better."
+    ko: 'Fake news! My Shlagémon is the best, he just closed his eyes!'
+    you: "Huge defeat! For you! But it's rigged, of course."
+    lose: 'Rigged! I won, nobody just wants to say it. Fake news.'
+  elisabeth-borgne:
+    start: I take note of your challenge. Battle reform is necessary.
+    ko: "Noted. I'm using 49.3, it'll pass without a vote."
+    you: 'In the context of this fight, you lost. I have no feelings about it.'
+    lose: I take note of my defeat. I ask you to work until 64.
+  elizabeth-homeless:
+    start: "One single drop of my Shlagémon and you're disrupted. ™"
+    ko: "Revolutionary! He's never been hurt, it's the machine."
+    you: Your fight failed the test phase. Mine passed. Almost.
+    lose: 'My technology worked at 100%. That was a bug. In my cell.'
+  etron-muscle:
+    start: 'Your Shlagémon is 420% less efficient. First principles, buddy.'
+    ko: "It was a test! I'm firing my Shlagémon with a chainsaw!"
+    you: "Ha! Disruptive! I'm laughing alone. Mars is next year."
+    lose: It was a test! My Shlagémon was designed to lose. Disruptive.
+  glandhi:
+    start: I am peace. I am love. And I need a witness for my chastity.
+    ko: I am peace... I AM ANGER! I am peace. Ouch.
+    you: Non-violence is when I win. Got it?
+    lose: 'Peace, peace, peace. But inside my head, I am very angry.'
+  jk-ralwing:
+    start: 'Just a polite reminder before we start: they want to silence me.'
+    ko: They want to silence me! 14 million people know it!
+    you: "Now that's magic. Your Shlagémon, however, doesn't really exist."
+    lose: "They want to silence me. I'm going to write a thread. It'll be very long."
+  labbe-biere:
+    start: 'Come, my child, come. Goodness is in my Shlagémon. And in my sermon.'
+    ko: Good Lord! Mercy for the less fortunate! Especially me!
+    you: May goodness be with you. And may my Shlagémon... forgive you.
+    lose: 'I bless you, my child. Next time, be careful.'
+  marcon:
+    start: "At the same time, I'm neither right nor left. I win. First in line."
+    ko: You just have to cross the street to find another Shlagémon.
+    you: I listened to you. For three hours. I was the one talking.
+    lose: "Disruptive! I don't lose: I reform my defeat. With 49.3."
+  marine-lahaine:
+    start: "As a matter of common sense, I'm escorting you to the exit. It's a priority."
+    ko: "My Shlagémon is homegrown. He didn't deserve that. Neither did my computer."
+    you: "The French have voted. And they said you should lose. I'll escort you."
+    lose: "I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail."
+  monique-cerisier:
+    start: 'Hello dear. Come sit down, please. I made cookies.'
+    ko: "Oh, dear... It's nothing, really. It's nothing."
+    you: "Gently, dear. Gently. You mustn't be afraid."
+    lose: "Oh, you won. You're so kind. Would you like a cookie, please?"
+  norman:
+    start: "Hey everyone! Today we're doing a battle together. No panic."
+    ko: Oh yeah... is that dismissed too? No? Oh.
+    you: "Relax, it's a big-brother fight. Nothing weird here."
+    lose: 'Hey everyone, today I lost. Subscribe, leave a like.'
+  picassos:
+    start: "I'm going to make you my masterpiece. Blue period, guaranteed."
+    ko: My Shlagémon is my masterpiece! Who damaged him?!
+    you: "You're my work now. Cubism: all in pieces."
+    lose: "My defeat is a work of art. It's worth more than your victory. Frame it."
+  siphanus:
+    start: "EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!"
+    ko: "It's CONFIRMED (or not)! My sources say my Shlagémon is fine!"
+    you: "YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!"
+    lose: "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
+  thais-descufion:
+    start: 'Girls, a real Shlagémon stays home. Course: 79 a month.'
+    ko: "Our nature is not getting hit. I'm off to film a story."
+    you: 'Girls, this is what happens when you work. Me, I stay home. In front of my camera.'
+    lose: "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
+  vladimir-putain:
+    start: This is not a battle. It is a special operation. Three days.
+    ko: My Shlagémon went home. Through the window. Voluntarily.
+    you: 'Referendum: 85% say you lose. This is self-defense.'
+    lose: "It's not a defeat, it's a withdrawal. Historic. No windows."
+  caillou:
+    start: "Yo, this is my street. Don't leave any hair on it, or I get mad."
+    ko: "You touched my Shlagémon! Now I'm gonna shave you!"
+    you: "Even when you lose, you've got hair. It drives me nuts."
+    lose: "I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry."
+  ondejeune:
+    start: "Yeah fighting is so lame. We're getting breakfast after, right?"
+    ko: "No but it's insane! I hadn't finished my breakfast!"
+    you: "You're so bad. I'm saying it for you. Coming to breakfast?"
+    lose: "Okay, you won, seriously. I'll buy your breakfast. That's it."
+  alice-cordonbleu:
+    start: 'All women deserve safety. Except... well, the list is long.'
+    ko: Sisterhood! For all women! Except the ones on your team.
+    you: 'Safety for all! Except you. And your Shlagémon. Sorry, girl.'
+    lose: "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
+  bouba:
+    start: 'Bouba is here. I tweet before, during, after. You got 40,000 fans or what?'
+    ko: "Bouba's hurt! Pack, attack! No wait, not you."
+    you: Bouba won. Bouba always wins. Bouba is a justice-bringer.
+    lose: 'Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.'
+fr:
+  prof-merdant:
+    start: "Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti."
+    ko: 'Mon Shlagémon ! Je note : « vérifier si ça repousse ».'
+    you: "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
+    lose: Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
+  bob:
+    start: Yo ! Je suis déglingué mais mes Shlagémons ont fait le ménage.
+    ko: "Pas mon Shlagémon ! Il me devait de l'argent !"
+    you: Bah alors ? Même moi je me suis pas battu comme ça.
+    lose: "Bravo. Tiens, prends ça, c'est tout ce que j'ai. Ça sent un peu."
+  pascal-proute:
+    start: "Est-ce qu'on a encore le droit de gagner ? Je pose la question !"
+    ko: "Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !"
+    you: "Je l'avais dit ! Je l'avais dit ! On passe à la pub !"
+    lose: "C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O."
+  androu-tarte:
+    start: "Top G contre un petit. Ton mindset, c'est 49,99 par mois ?"
+    ko: 'La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !'
+    you: "Tu perds parce que t'as pas de cours. Le cours est à 49,99."
+    lose: "C'est la Matrice. Ça dépend que d'elle. Et de mon avocat."
+  charles-manoir:
+    start: Tu entends cette voix ? Elle dit que la pleine lune est à moi.
+    ko: "Mes vibrations... elles s'enroulent... elles s'enroulent... aïe."
+    you: "Perché, tu es perché. Et tout en bas. C'est joli de là-haut."
+    lose: "La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix."
+  donald-trompe:
+    start: "Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux."
+    ko: 'Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !'
+    you: "Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr."
+    lose: "Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news."
+  elisabeth-borgne:
+    start: Je prends note de votre défi. La réforme du combat est nécessaire.
+    ko: 'Je prends note. Je dégaine le 49.3, ça passera sans vote.'
+    you: "Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion."
+    lose: "Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans."
+  elizabeth-homeless:
+    start: 'Une seule goutte de mon Shlagémon, et tu es disrupté. ™'
+    ko: "Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine."
+    you: "Ton combat n'a pas passé la phase de test. Le mien, si. Presque."
+    lose: "Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule."
+  etron-muscle:
+    start: 'Ton Shlagémon est 420 % moins efficace. First principles, mon pote.'
+    ko: "C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !"
+    you: "Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain."
+    lose: "C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif."
+  glandhi:
+    start: Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
+    ko: Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
+    you: "La non-violence, c'est quand je gagne. T'as compris ?"
+    lose: 'Paix, paix, paix. Mais dans ma tête, je suis très en colère.'
+  jk-ralwing:
+    start: "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
+    ko: On veut me faire taire ! 14 millions de personnes le savent !
+    you: "Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment."
+    lose: On veut me faire taire. Je vais écrire un fil. Il sera très long.
+  labbe-biere:
+    start: 'Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.'
+    ko: Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
+    you: Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
+    lose: 'Je te bénis, mon enfant. Prends, la prochaine fois fais attention.'
+  marcon:
+    start: 'En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.'
+    ko: Il suffit de traverser la rue pour trouver un autre Shlagémon.
+    you: "Je vous ai écouté. Pendant trois heures. C'est moi qui parlais."
+    lose: 'Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3.'
+  marine-lahaine:
+    start: "Par bon sens, je vous raccompagne vers la sortie. C'est une priorité."
+    ko: Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
+    you: Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
+    lose: "Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail."
+  monique-cerisier:
+    start: "Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits."
+    ko: "Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire."
+    you: "Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît."
+    lose: "Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?"
+  norman:
+    start: "Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique."
+    ko: "Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah."
+    you: "T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans."
+    lose: "Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce."
+  picassos:
+    start: "Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti."
+    ko: "Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!"
+    you: 'Tu es mon œuvre, maintenant. Cubisme : tout en morceaux.'
+    lose: Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
+  siphanus:
+    start: 'EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !'
+    ko: "C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !"
+    you: TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
+    lose: "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
+  thais-descufion:
+    start: "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
+    ko: "Notre nature, c'est de ne pas se faire frapper. Je file tourner une story."
+    you: 'Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.'
+    lose: "La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49."
+  vladimir-putain:
+    start: "Ce n'est pas un combat. C'est une opération spéciale. Trois jours."
+    ko: Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
+    you: "Référendum : 85 % pour que tu perdes. C'est une défense."
+    lose: "Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres."
+  caillou:
+    start: "Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve."
+    ko: "T'as touché mon Shlagémon ! Maintenant je vais te raser !"
+    you: "Même en perdant, t'as des cheveux. Ça me rend fou."
+    lose: "J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer."
+  ondejeune:
+    start: "Ouais c'est grave nul de combattre. On va manger après, non ?"
+    ko: "Nan mais c'est de ouf ! J'avais pas fini mon petit déj !"
+    you: "T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?"
+    lose: "Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout."
+  alice-cordonbleu:
+    start: 'Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.'
+    ko: Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
+    you: 'Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.'
+    lose: "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
+  bouba:
+    start: "Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?"
+    ko: "Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi."
+    you: Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
+    lose: 'Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.'

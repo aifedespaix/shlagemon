@@ -292,6 +292,7 @@ onUnmounted(featureLock.unlockAll)
         :capture-enabled="false"
         capture-lock="trainer"
         :trainer="trainer?.character"
+        :last-enemy="enemyIndex >= roster.length - 1"
         @end="onEnd"
       >
         <template #header>
