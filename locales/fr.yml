@@ -78,6 +78,25 @@ components:
         bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
         even: À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).
         good: "Malgré l'avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué."
+    Hub:
+      intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
+      back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
+      ruleDuels: '{n} duels à la suite, un Shlagémon par duel.'
+      ruleAuto: "Combat automatique : pas de potion ni d'attaque manuelle, bonus de potions annulés."
+      ruleLose: Un seul duel perdu et c'est la défaite.
+      foes: Tes adversaires
+      level: Nv {n}
+      typesHint: Touche un type pour voir ses forces et faiblesses, puis choisis tes Shlagémons en conséquence.
+      reward: Capture jusqu'au niveau {n}
+      others: Les arènes
+      arenaLine: Adversaires niv {level} · capture jusqu'au niv {cap}
+      state:
+        done: Badge obtenu
+        here: Ici
+        current: Disponible
+        locked: Verrouillée
+      start: Préparer mon équipe
+      quit: Retour
   audio:
     SettingsModal:
       title: Son
@@ -286,17 +305,6 @@ components:
           text: Bravo pour ta richesse ! Prends donc ce {name}.
           responses:
             valid: Merci professeur !
-    ArenaWelcomeDialog:
-      steps:
-        step1:
-          text: Bienvenue dans l'arène. Si tu en vient à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
-          responses:
-            next: Suite
-        step2:
-          text: Pour y parvenir, tu devras enchaîner 6 combats en un contre un, sans potion ni attaque manuelle, et tes bonus de potions sont annulés. Choisis des Shlagémons entraînés et efficaces contre les types opposés.
-          responses:
-            start: C'est parti !
-            quit: Quitter
     AttackPotionDialog:
       steps:
         step1:

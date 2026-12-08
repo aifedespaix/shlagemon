@@ -78,6 +78,25 @@ components:
         bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
+    Hub:
+      intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
+      back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
+      ruleDuels: '{n} duels in a row, one Shlagemon per duel.'
+      ruleAuto: 'Automatic battle: no potions or manual attacks, potion bonuses are disabled.'
+      ruleLose: Lose a single duel and it's a defeat.
+      foes: Your opponents
+      level: Lv {n}
+      typesHint: Tap a type to see its strengths and weaknesses, then pick your Shlagemon accordingly.
+      reward: Catch up to level {n}
+      others: Arenas
+      arenaLine: Opponents lv {level} · catch up to lv {cap}
+      state:
+        done: Badge earned
+        here: Here
+        current: Available
+        locked: Locked
+      start: Build my team
+      quit: Back
   audio:
     SettingsModal:
       title: Sound
@@ -286,17 +305,6 @@ components:
           text: Congrats on your wealth! Take this {name}.
           responses:
             valid: Thanks professor!
-    ArenaWelcomeDialog:
-      steps:
-        step1:
-          text: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagémons up to level {levelCap}.
-          responses:
-            next: Next
-        step2:
-          text: To succeed, you'll need to win 6 consecutive one-on-one battles, without potions or manual attacks, and your potion bonuses will be disabled. Choose trained Shlagémons effective against opposing types.
-          responses:
-            start: Let's go!
-            quit: Leave
     AttackPotionDialog:
       steps:
         step1:

@@ -1,0 +1,38 @@
+fr:
+  intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
+  back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
+  ruleDuels: '{n} duels à la suite, un Shlagémon par duel.'
+  ruleAuto: "Combat automatique : pas de potion ni d'attaque manuelle, bonus de potions annulés."
+  ruleLose: Un seul duel perdu et c'est la défaite.
+  foes: Tes adversaires
+  level: Nv {n}
+  typesHint: Touche un type pour voir ses forces et faiblesses, puis choisis tes Shlagémons en conséquence.
+  reward: Capture jusqu'au niveau {n}
+  others: Les arènes
+  arenaLine: 'Adversaires niv {level} · capture jusqu''au niv {cap}'
+  state:
+    done: Badge obtenu
+    here: Ici
+    current: Disponible
+    locked: Verrouillée
+  start: Préparer mon équipe
+  quit: Retour
+en:
+  intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
+  back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
+  ruleDuels: '{n} duels in a row, one Shlagemon per duel.'
+  ruleAuto: 'Automatic battle: no potions or manual attacks, potion bonuses are disabled.'
+  ruleLose: Lose a single duel and it's a defeat.
+  foes: Your opponents
+  level: Lv {n}
+  typesHint: Tap a type to see its strengths and weaknesses, then pick your Shlagemon accordingly.
+  reward: Catch up to level {n}
+  others: Arenas
+  arenaLine: 'Opponents lv {level} · catch up to lv {cap}'
+  state:
+    done: Badge earned
+    here: Here
+    current: Available
+    locked: Locked
+  start: Build my team
+  quit: Back

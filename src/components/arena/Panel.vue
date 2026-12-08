@@ -29,6 +29,8 @@ const selectedEnemy = computed(() =>
     : undefined,
 )
 const showDuel = ref(false)
+/** Accueil de l'arène d'abord, puis la préparation de l'équipe. */
+const stage = ref<'hub' | 'build'>('hub')
 const busyIds = useBusyShlagemonIds()
 let nextTimer: Stoppable<[]> | undefined
 
@@ -126,6 +128,7 @@ function retry() {
 /** On retourne à la préparation, l'équipe choisie est gardée. */
 function edit() {
   arena.rematch()
+  stage.value = 'build'
   showDuel.value = false
 }
 
@@ -171,6 +174,11 @@ onUnmounted(() => {
       @collect="collectBadge"
       @retry="retry"
       @edit="edit"
+      @quit="quit"
+    />
+    <ArenaHub
+      v-else-if="stage === 'hub' && !showDuel"
+      @start="stage = 'build'"
       @quit="quit"
     />
     <ArenaTeamBuilder

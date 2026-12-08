@@ -1,7 +1,6 @@
 import type { WearableItem } from '~/type/item'
 import { defineStore } from 'pinia'
 import AnotherShlagemonDialog from '~/components/dialog/AnotherShlagemonDialog.vue'
-import ArenaWelcomeDialog from '~/components/dialog/ArenaWelcomeDialog.vue'
 import AttackPotionDialog from '~/components/dialog/AttackPotionDialog.vue'
 import BadgeBoxDialog from '~/components/dialog/BadgeBoxDialog.vue'
 import CapturePotionDialog from '~/components/dialog/CapturePotionDialog.vue'
@@ -267,11 +266,6 @@ export const useDialogStore = defineStore('dialog', () => {
       id: 'newZone',
       component: markRaw(NewZoneDialog),
       condition: () => visit.hasNewZone,
-    },
-    {
-      id: 'arenaWelcome',
-      component: markRaw(ArenaWelcomeDialog),
-      condition: () => panel.current === 'arena',
     },
     {
       id: 'kingLoss',
