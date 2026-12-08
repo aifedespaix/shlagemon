@@ -125,6 +125,33 @@ watch(() => committed.value.tools, (tools) => {
   }
 }, { immediate: true })
 
+/**
+ * Closing a tool panel. Mobile: back to the game alone (like a swipe down from
+ * the split). Desktop: an expanded tool goes back to its place, a flyout
+ * closes, a tool of the deployed sidebar reduces the column to its rail.
+ * The map and dex columns are permanent on desktop: no cross there.
+ */
+function closeAction(tool: ToolPanelId): (() => void) | null {
+  if (isMobile.value)
+    return () => layout.closeTool()
+  if (committed.value.expanded === tool)
+    return () => layout.toggleExpanded(tool)
+  if (!isSidebarTool(tool))
+    return null
+  if (isFlyout(tool))
+    return () => layout.closeFlyout()
+  if (inDeployedSidebar(tool))
+    return () => layout.toggleRail()
+  return null
+}
+
+function closeLabel(tool: ToolPanelId): string {
+  const panel = toolMeta.value[tool].title
+  if (!isMobile.value && committed.value.expanded !== tool && !isFlyout(tool))
+    return t('components.layout.GameGrid.closeColumn', { panel })
+  return t('components.layout.GameGrid.closePanel', { panel })
+}
+
 /** Button shown in the title bar of a tool panel. */
 function toolAction(tool: ToolPanelId) {
   if (committed.value.expanded === tool) {
@@ -495,6 +522,11 @@ useEventListener('keydown', (event) => {
           >
             <div :class="toolAction(tool).icon" aria-hidden="true" />
           </button>
+          <UiCloseButton
+            v-if="closeAction(tool)"
+            :label="closeLabel(tool)"
+            @click="closeAction(tool)?.()"
+          />
         </template>
         <component :is="toolMeta[tool].component" v-if="tool !== 'dex' || shlagedex.shlagemons.length" />
       </UiPanelWrapper>

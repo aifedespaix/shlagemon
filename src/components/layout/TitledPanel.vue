@@ -13,7 +13,7 @@ interface Props {
    */
   showFooter?: boolean
   /**
-   * Affiche le bouton de sortie dans l'en-tête (ghost neutre, à gauche).
+   * Affiche la croix de fermeture tout à droite de l'en-tête (et Quitter en pied sur mobile).
    *
    * Defaults to `true`.
    */
@@ -31,9 +31,9 @@ const { t } = useI18n()
 
 const isMobile = useMediaQuery('(max-width: 767px)')
 const hasExit = computed(() => props.showExit && !!props.exitText)
-/** Sur mobile, Quitter descend en pied de panneau, à portée du pouce. */
+/** Sur mobile, Quitter est aussi en pied de panneau, à portée du pouce. */
 const exitInFooter = computed(() => hasExit.value && isMobile.value)
-const hasHeader = computed(() => (hasExit.value && !isMobile.value) || !!props.title)
+const hasHeader = computed(() => hasExit.value || !!props.title)
 const leaving = ref(false)
 
 function prefersReducedMotion() {
@@ -46,7 +46,7 @@ function prefersReducedMotion() {
 }
 
 function onExit() {
-  if (!exitInFooter.value) {
+  if (!isMobile.value) {
     emit('exit')
     return
   }
@@ -67,24 +67,19 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
 
 <template>
   <section class="titled-panel h-full w-full flex flex-col gap-0.5 overflow-hidden" :class="[showFooter ? 'p-1' : 'p-0', limitSize ? 'max-w-xl' : '', leaving ? 'titled-panel--leaving' : '']" v-bind="$attrs">
-    <header v-if="hasHeader" class="grid grid-cols-[1fr_auto_1fr] h-8 shrink-0 items-center gap-1" :class="showFooter ? '' : 'px-1 pt-0.5'">
-      <div class="flex justify-start">
-        <button
-          v-if="hasExit && !exitInFooter"
-          type="button"
-          class="titled-exit relative h-8 inline-flex items-center gap-1 rounded px-1.5 text-xs text-gray-600 font-semibold transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-          :aria-label="props.exitText"
-          @click="onExit"
-        >
-          <div class="i-carbon:arrow-left text-base" aria-hidden="true" />
-          {{ t('components.layout.TitledPanel.exit') }}
-        </button>
-      </div>
+    <header v-if="hasHeader" class="grid grid-cols-[2.75rem_1fr_2.75rem] h-8 shrink-0 items-center gap-1" :class="showFooter ? '' : 'px-1 pt-0.5'">
+      <span />
       <h2 v-if="props.title" class="min-w-0 truncate text-center text-sm font-bold leading-none">
         {{ props.title }}
       </h2>
       <span v-else />
-      <span />
+      <UiCloseButton
+        v-if="hasExit"
+        class="justify-self-end"
+        :label="props.exitText"
+        @click="onExit"
+      />
+      <span v-else />
     </header>
     <div class="flex flex-1 flex-col gap-2 overflow-hidden">
       <slot />
@@ -111,12 +106,6 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
 </template>
 
 <style scoped>
-/* Visual height stays 32 px; the touch target reaches 44 px. */
-.titled-exit::after {
-  content: '';
-  position: absolute;
-  inset: -0.375rem -0.25rem;
-}
 .titled-panel {
   transition:
     transform 160ms ease-in,

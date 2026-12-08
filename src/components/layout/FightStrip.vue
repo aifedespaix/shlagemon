@@ -112,7 +112,7 @@ const dragStyle = computed(() => swipe.dragging.value
 
 <template>
   <div
-    class="fight-strip grid grid-cols-[1fr_2rem_1fr] h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
+    class="fight-strip grid grid-cols-[1fr_2.75rem_1fr] h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
     :class="[`is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
     :style="dragStyle"
     v-on="swipe.handlers"
@@ -134,8 +134,9 @@ const dragStyle = computed(() => swipe.dragging.value
 
     <button
       type="button"
-      class="back relative h-8 w-8 flex items-center justify-center rounded-lg bg-gray-900 text-white transition-transform active:scale-95 dark:bg-gray-100 dark:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+      class="back relative h-9 w-11 flex items-center justify-center justify-self-center rounded-xl focus-visible:outline-none"
       :aria-label="label"
+      :title="t('components.layout.FightStrip.back')"
       @click="back"
     >
       <div class="i-game-icons:crossed-swords h-5 w-5" aria-hidden="true" />
@@ -193,17 +194,43 @@ const dragStyle = computed(() => swipe.dragging.value
 .is-armed {
   box-shadow: 0 0 0 2px rgb(var(--brand-500) / 0.8);
 }
-/* 44 px touch target around the 32 px button. */
+/*
+ * Flat button on the theme tokens: solid brand fill (light violet with dark ink
+ * in dark mode), 44 px wide, 36 px tall, touch target grown to 44 px.
+ */
+.back {
+  background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
+  border: 1px solid color-mix(in srgb, rgb(var(--brand-solid)) 70%, black);
+  transition:
+    background-color 0.14s ease,
+    transform 0.12s ease;
+}
 .back::before {
   content: '';
   position: absolute;
-  inset: -0.4375rem -0.375rem;
+  inset: -0.25rem 0;
+}
+.back:hover {
+  background: color-mix(in srgb, rgb(var(--brand-solid)) 88%, black);
+}
+.back:active {
+  transform: scale(0.94);
+  background: color-mix(in srgb, rgb(var(--brand-solid)) 80%, black);
+}
+.back:focus-visible {
+  outline: 2px solid rgb(var(--brand-ink));
+  outline-offset: 2px;
+}
+.strip-ring {
+  display: none;
 }
 .is-capture .back .strip-ring {
+  display: block;
   position: absolute;
   inset: -3px;
-  border: 2px solid rgb(var(--brand-500));
-  border-radius: 0.8rem;
+  border: 2px solid rgb(var(--brand-solid));
+  border-radius: 0.9rem;
   animation: strip-ring 1.1s ease-out infinite;
 }
 .side-sprite.is-ko {
@@ -238,5 +265,32 @@ const dragStyle = computed(() => swipe.dragging.value
   .is-capture .back .strip-ring {
     animation: none;
   }
+  .back,
+  .back:active {
+    transition: none;
+    transform: none;
+  }
+}
+</style>
+
+<style>
+/* Dark theme: lighter edge and lighter hover/press instead of darker. */
+html.dark .fight-strip .back {
+  border-color: color-mix(in srgb, rgb(var(--brand-solid)) 75%, white);
+}
+html.dark .fight-strip .back:hover {
+  background: color-mix(in srgb, rgb(var(--brand-solid)) 88%, white);
+}
+html.dark .fight-strip .back:active {
+  background: color-mix(in srgb, rgb(var(--brand-solid)) 80%, white);
+}
+html.reduce-motion .fight-strip .back,
+html.reduce-motion .fight-strip .back:active {
+  transition: none;
+  transform: none;
+}
+html.reduce-motion .fight-strip .strip-ring,
+html.reduce-motion .fight-strip.is-danger::after {
+  animation: none;
 }
 </style>

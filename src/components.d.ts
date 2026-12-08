@@ -222,6 +222,7 @@ declare module 'vue' {
     UiBadge: typeof import('./components/ui/Badge.vue')['default']
     UiButton: typeof import('./components/ui/Button.vue')['default']
     UiCheckBox: typeof import('./components/ui/CheckBox.vue')['default']
+    UiCloseButton: typeof import('./components/ui/CloseButton.vue')['default']
     UiCurrencyAmount: typeof import('./components/ui/CurrencyAmount.vue')['default']
     UiFullscreenToggle: typeof import('./components/ui/FullscreenToggle.vue')['default']
     UiHourglass: typeof import('./components/ui/Hourglass.vue')['default']

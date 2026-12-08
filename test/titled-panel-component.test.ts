@@ -39,7 +39,7 @@ describe('layoutTitledPanel', () => {
     expect(hidden.find('.foot').exists()).toBe(false)
   })
 
-  it('moves the exit button to the panel foot on mobile', async () => {
+  it('adds an exit button to the panel foot on mobile', async () => {
     const original = window.matchMedia
     window.matchMedia = ((q: string) => ({
       matches: q.includes('max-width'),
@@ -53,7 +53,7 @@ describe('layoutTitledPanel', () => {
       const wrapper = mount(LayoutTitledPanel, {
         props: { title: 'Title', exitText: 'Exit' },
       })
-      expect(wrapper.find('header button').exists()).toBe(false)
+      expect(wrapper.find('header button').exists()).toBe(true)
       const btn = wrapper.find('.titled-panel__exit button')
       expect(btn.exists()).toBe(true)
       vi.useFakeTimers()
