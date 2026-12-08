@@ -132,7 +132,9 @@ declare global {
   const resolveComponent: typeof import('vue').resolveComponent
   const resolveConversation: typeof import('./stores/bar').resolveConversation
   const resolveRef: typeof import('@vueuse/core')['resolveRef']
+  const resolveTalk: typeof import('./stores/bar').resolveTalk
   const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
+  const seatOf: typeof import('./stores/bar').seatOf
   const seatPatrons: typeof import('./stores/bar').seatPatrons
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
@@ -705,7 +707,8 @@ declare module 'vue' {
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
-    readonly resolveConversation: UnwrapRef<typeof import('./stores/bar')['resolveConversation']>
+    readonly resolveTalk: UnwrapRef<typeof import('./stores/bar')['resolveTalk']>
+    readonly seatOf: UnwrapRef<typeof import('./stores/bar')['seatOf']>
     readonly seatPatrons: UnwrapRef<typeof import('./stores/bar')['seatPatrons']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>

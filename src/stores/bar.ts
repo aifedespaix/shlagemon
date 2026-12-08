@@ -1,4 +1,4 @@
-import type { BarContext, BarConversation, BarGossip, BarPatron } from '~/type/bar'
+import type { BarContext, BarConversation, BarGossip, BarPatron, BarTalk } from '~/type/bar'
 import type { SavageZone, SavageZoneId, VillageZoneId } from '~/type/zone'
 import { defineStore } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
@@ -12,18 +12,52 @@ import { addDrink, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOf
 /** A patron sitting at a bar now, with the talk they would have. */
 export interface BarSeat {
   readonly patron: BarPatron
+  /** Talk offered now: the first unlocked one not heard yet, else the last heard. */
   readonly conversation: BarConversation
-  /** The talk helps the player right now. */
+  /** An unlocked talk not heard yet helps the player right now. */
   readonly relevant: boolean
-  /** The player has not finished this talk yet. */
+  /** The talk offered now was not heard yet. */
   readonly unheard: boolean
+  /** Talks heard, out of the talks unlocked so far. */
+  readonly heardCount: number
+  readonly unlockedCount: number
 }
 
-/** Resolve the talk a patron would have in this context. */
-export function resolveConversation(patron: BarPatron, ctx: BarContext): BarConversation {
-  return typeof patron.conversation === 'function'
-    ? patron.conversation(ctx)
-    : patron.conversation
+/** Resolve a talk in this context. */
+export function resolveTalk(talk: BarTalk, ctx: BarContext): BarConversation {
+  return typeof talk.conversation === 'function'
+    ? talk.conversation(ctx)
+    : talk.conversation
+}
+
+/**
+ * Seat of a patron: which talk they offer now and how far the player got.
+ *
+ * @returns `null` when no talk of the patron is unlocked yet.
+ */
+export function seatOf(
+  patron: BarPatron,
+  ctx: BarContext,
+  heard: Readonly<Record<string, boolean>>,
+): BarSeat | null {
+  const unlocked = patron.talks
+    .filter(talk => talk.isUnlocked?.(ctx) ?? true)
+    .map(talk => ({
+      talk,
+      conversation: resolveTalk(talk, ctx),
+    }))
+  if (!unlocked.length)
+    return null
+  const fresh = unlocked.filter(u => !heard[u.conversation.id])
+  const current = fresh[0] ?? unlocked[unlocked.length - 1]
+  return {
+    patron,
+    conversation: current.conversation,
+    relevant: fresh.some(u => u.talk.isRelevant?.(ctx) ?? false),
+    unheard: fresh.length > 0,
+    heardCount: unlocked.length - fresh.length,
+    unlockedCount: unlocked.length,
+  }
 }
 
 /**
@@ -44,15 +78,8 @@ export function seatPatrons(
     : 2
   return patrons
     .filter(p => (p.villages === 'all' || p.villages.includes(ctx.villageId)) && (p.isPresent?.(ctx) ?? true))
-    .map((patron) => {
-      const conversation = resolveConversation(patron, ctx)
-      return {
-        patron,
-        conversation,
-        relevant: patron.isRelevant?.(ctx) ?? false,
-        unheard: !heard[conversation.id],
-      }
-    })
+    .map(patron => seatOf(patron, ctx, heard))
+    .filter((seat): seat is BarSeat => !!seat)
     .map((seat, index) => ({ seat, index }))
     .sort((a, b) => rank(a.seat) - rank(b.seat) || a.index - b.index)
     .map(({ seat }) => seat)

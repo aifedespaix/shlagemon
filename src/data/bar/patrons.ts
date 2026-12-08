@@ -1,4 +1,4 @@
-import type { BarContext, BarConversation, BarLine, BarPatron } from '~/type/bar'
+import type { BarChoice, BarContext, BarConversation, BarLine, BarPatron, BarTalk } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { SavageZoneId, VillageZoneId } from '~/type/zone'
 import { aliceCordonbleu } from '~/data/characters/alice-cordonbleu'
@@ -12,7 +12,7 @@ import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { zonesData } from '~/data/zones'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
-import { gege, jeanMi, josiane, kevin, mireille, raymond } from './regulars'
+import { balkanaille, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
 
 const KEY_ROOT = 'data.bar.patrons'
 
@@ -22,15 +22,18 @@ const BALL_LEVELS = {
   superMax: BALL_TIER_2_MAX_LEVEL,
 } as const
 
+/** Speakers of a talk's lines; `undefined` is the patron themself. */
+type Speakers = readonly (Character | undefined)[]
+
 /** i18n key of a patron's text. */
 function key(patronId: string, path: string): string {
   return `${KEY_ROOT}.${patronId}.${path}`
 }
 
-/** Lines `line1`…`lineN` of a patron, with an optional speaker per line. */
-function lines(patronId: string, speakers: readonly (Character | undefined)[], prefix = 'line'): BarLine[] {
+/** Lines `<prefix>1`…`<prefix>N`, with an optional speaker per line. */
+function lines(base: string, speakers: Speakers, prefix = 'line'): BarLine[] {
   return speakers.map((speaker, index) => ({
-    text: key(patronId, `${prefix}${index + 1}`),
+    text: `${base}.${prefix}${index + 1}`,
     params: BALL_LEVELS,
     ...(speaker
       ? { speaker }
@@ -39,10 +42,40 @@ function lines(patronId: string, speakers: readonly (Character | undefined)[], p
 }
 
 /** A choice `choices.<name>` answered by the lines `choices.<name>Reply1`…. */
-function choice(patronId: string, name: string, speakers: readonly (Character | undefined)[]) {
+function choice(base: string, name: string, speakers: Speakers): BarChoice {
   return {
-    label: key(patronId, `choices.${name}`),
-    reply: lines(patronId, speakers, `choices.${name}Reply`),
+    label: `${base}.choices.${name}`,
+    reply: lines(base, speakers, `choices.${name}Reply`),
+  }
+}
+
+interface TalkSpec {
+  /** Speakers of the lines. */
+  readonly speakers: Speakers
+  /** Choices offered at the end, with the speakers of their reply. */
+  readonly choices?: Readonly<Record<string, Speakers>>
+  readonly isUnlocked?: (ctx: BarContext) => boolean
+  readonly isRelevant?: (ctx: BarContext) => boolean
+  /** Conversation id, `<patron>-<talk>` by default. */
+  readonly id?: string
+}
+
+/** A talk whose texts live under `<patron>.<talk>` in the translations. */
+function talk(patronId: string, name: string, spec: TalkSpec): BarTalk {
+  const base = key(patronId, name)
+  const conversation: BarConversation = {
+    id: spec.id ?? `${patronId}-${name}`,
+    lines: lines(base, spec.speakers),
+    choices: Object.entries(spec.choices ?? {}).map(([choiceName, speakers]) => choice(base, choiceName, speakers)),
+  }
+  return {
+    conversation,
+    ...(spec.isUnlocked
+      ? { isUnlocked: spec.isUnlocked }
+      : {}),
+    ...(spec.isRelevant
+      ? { isRelevant: spec.isRelevant }
+      : {}),
   }
 }
 
@@ -60,12 +93,24 @@ export function barVillageOfKing(zoneId: SavageZoneId): VillageZoneId | undefine
   return village?.id as VillageZoneId | undefined
 }
 
-/** A defeated king, at the bar once beaten. */
+/** Level cap of a wild zone. */
+function zoneMaxLevel(zoneId: SavageZoneId): number {
+  const zone = zonesData.find(z => z.id === zoneId)
+  return zone?.type === 'sauvage'
+    ? zone.maxLevel
+    : 0
+}
+
+/**
+ * A defeated king, at the bar once beaten: the defeat talk first, then a
+ * second talk once the player went fifteen levels further.
+ */
 function king(
   zoneId: SavageZoneId,
   character: Character,
-  speakers: readonly (Character | undefined)[],
-  choices: readonly { name: string, speakers: readonly (Character | undefined)[] }[],
+  defeat: TalkSpec,
+  later: TalkSpec,
+  overrides: Partial<Pick<TalkSpec, 'isRelevant'>> = {},
 ): BarPatron {
   const id = `king-${zoneId}`
   const village = barVillageOfKing(zoneId)
@@ -77,214 +122,277 @@ function king(
       ? [village]
       : [],
     isPresent: ctx => ctx.isKingDefeated(zoneId),
-    conversation: {
-      id,
-      lines: lines(id, speakers),
-      choices: choices.map(c => choice(id, c.name, c.speakers)),
-    },
+    talks: [
+      talk(id, 'defeat', {
+        ...defeat,
+        ...overrides,
+        id,
+      }),
+      talk(id, 'later', {
+        ...later,
+        isUnlocked: ctx => ctx.highestLevel >= zoneMaxLevel(zoneId) + 15,
+      }),
+    ],
   }
 }
 
-/** Josiane, landlady of every bar. */
-const josianePatron: BarPatron = {
-  id: 'josiane',
-  character: josiane,
-  teaser: key('josiane', 'teaser'),
-  villages: 'all',
-  conversation: {
-    id: 'josiane',
-    lines: lines('josiane', [undefined, undefined]),
-    choices: [
-      choice('josiane', 'cola', [undefined]),
-      choice('josiane', 'kings', [undefined]),
-    ],
-  },
+/** Wild levels around a ball cap, when the player needs the next ball. */
+function nearBallCap(ctx: BarContext): boolean {
+  return [BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL]
+    .some(cap => ctx.highestWildLevel > cap - 5 && ctx.highestWildLevel <= cap + 10)
 }
 
-/** Kévin: balanced types win arenas. */
-const kevinPatron: BarPatron = {
-  id: 'kevin',
-  character: kevin,
-  teaser: key('kevin', 'teaser'),
-  villages: 'all',
-  isRelevant: ctx => ctx.arenaAvailableHere,
-  conversation: {
-    id: 'kevin',
-    lines: lines('kevin', [undefined, undefined, josiane, josiane]),
-    choices: [
-      choice('kevin', 'chart', [undefined]),
-      choice('kevin', 'nod', [undefined]),
-    ],
-  },
-}
-
-/** Gégé: kings' rarity, and how to farm rarity. */
-const gegePatron: BarPatron = {
-  id: 'gege',
-  character: gege,
-  teaser: key('gege', 'teaser'),
-  villages: 'all',
-  isRelevant: ctx => ctx.pendingKing,
-  conversation: {
-    id: 'gege',
-    lines: lines('gege', [
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-    ]),
-    choices: [
-      choice('gege', 'thanks', [undefined]),
-    ],
-  },
-}
-
-/** Raymond: the basic Shlageball stops working above level 33. */
-const raymondPatron: BarPatron = {
-  id: 'raymond',
-  character: raymond,
-  teaser: key('raymond', 'teaser'),
-  villages: 'all',
-  isRelevant: ctx => ctx.highestWildLevel > BALL_TIER_1_MAX_LEVEL - 5 && ctx.highestWildLevel <= BALL_TIER_1_MAX_LEVEL + 10,
-  conversation: {
-    id: 'raymond',
-    lines: lines('raymond', [undefined, undefined, josiane]),
-    choices: [
-      choice('raymond', 'gift', [undefined]),
-    ],
-  },
-}
-
-/** Multi-EXP explained by Josiane, against Jean-Mi's rants. */
-function jeanMiConversation(ctx: BarContext): BarConversation {
-  const variant = ctx.multiExpUnlocked ? 'unlocked' : 'locked'
+/** François Filou's Multi-EXP talk, adapted to whether it is unlocked. */
+function multiExpTalk(): BarTalk {
+  const base = key('francois-filou', 'multiexp')
   return {
-    id: `jean-mi-${variant}`,
-    lines: [
-      ...lines('jean-mi', [undefined, josiane]),
-      {
-        text: key('jean-mi', `${variant}.tip1`),
-        speaker: josiane,
-      },
-      {
-        text: key('jean-mi', `${variant}.tip2`),
-        speaker: josiane,
-      },
-    ],
-    choices: [
-      choice('jean-mi', 'job', [undefined, josiane]),
-    ],
+    isRelevant: ctx => !ctx.multiExpUnlocked && ctx.highestLevel >= 30,
+    conversation: (ctx) => {
+      const variant = ctx.multiExpUnlocked ? 'unlocked' : 'locked'
+      return {
+        id: `francois-filou-multiexp-${variant}`,
+        lines: [
+          ...lines(base, [undefined, undefined]),
+          { text: `${base}.${variant}.tip1`, speaker: balkanaille },
+          { text: `${base}.${variant}.tip2`, speaker: balkanaille },
+        ],
+        choices: [
+          choice(base, 'job', [undefined]),
+        ],
+      }
+    },
   }
 }
 
-const jeanMiPatron: BarPatron = {
-  id: 'jean-mi',
-  character: jeanMi,
-  teaser: key('jean-mi', 'teaser'),
-  villages: 'all',
-  isPresent: ctx => ctx.highestLevel >= 20,
-  isRelevant: ctx => !ctx.multiExpUnlocked && ctx.highestLevel >= 30,
-  conversation: jeanMiConversation,
-}
-
-/** Mireille: completing the reachable species boosts the whole team. */
-const mireillePatron: BarPatron = {
-  id: 'mireille',
-  character: mireille,
-  teaser: key('mireille', 'teaser'),
-  villages: 'all',
-  isRelevant: ctx => ctx.reachableDexPercent < 70,
-  conversation: {
-    id: 'mireille',
-    lines: lines('mireille', [undefined, undefined, undefined]),
-    choices: [
-      choice('mireille', 'show', [undefined]),
+/** Every patron of every bar, in the order they stand at the counter. */
+export const barPatrons: readonly BarPatron[] = [
+  {
+    id: 'patrick-balkanaille',
+    character: balkanaille,
+    teaser: key('patrick-balkanaille', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('patrick-balkanaille', 'welcome', {
+        speakers: [undefined, undefined, undefined],
+        choices: {
+          card: [undefined],
+          prison: [undefined],
+        },
+      }),
+      talk('patrick-balkanaille', 'taxes', {
+        speakers: [undefined, undefined],
+        choices: {
+          unfair: [undefined],
+        },
+        isUnlocked: ctx => ctx.highestLevel >= 40,
+      }),
     ],
   },
-}
-
-/** Donald Trompe: above level 66 only the Hyper-Shlageball works. */
-const trompePatron: BarPatron = {
-  ...king('trou-du-bide', donaldTrompe, [undefined, undefined, gege, undefined], [
-    {
-      name: 'count',
-      speakers: [undefined],
+  {
+    id: 'gerard-despoivrieu',
+    character: despoivrieu,
+    teaser: key('gerard-despoivrieu', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('gerard-despoivrieu', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          step: [undefined],
+          cheers: [undefined],
+        },
+      }),
+      talk('gerard-despoivrieu', 'balls', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          shop: [undefined],
+        },
+        isRelevant: nearBallCap,
+      }),
+      talk('gerard-despoivrieu', 'russia', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 60,
+      }),
+    ],
+  },
+  {
+    id: 'eric-zemmerde',
+    character: zemmerde,
+    teaser: key('eric-zemmerde', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('eric-zemmerde', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          name: [undefined],
+        },
+      }),
+      talk('eric-zemmerde', 'rarity', {
+        speakers: [
+          undefined,
+          undefined,
+          balkanaille,
+          balkanaille,
+        ],
+        choices: {
+          thanks: [undefined],
+        },
+        isRelevant: ctx => ctx.pendingKing,
+      }),
+      talk('eric-zemmerde', 'books', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 50,
+      }),
+    ],
+  },
+  {
+    id: 'jordan-bavardella',
+    character: bavardella,
+    teaser: key('jordan-bavardella', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('jordan-bavardella', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          plan: [undefined],
+        },
+      }),
+      talk('jordan-bavardella', 'types', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          chart: [undefined],
+        },
+        isRelevant: ctx => ctx.arenaAvailableHere,
+      }),
+      talk('jordan-bavardella', 'europe', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.hasBadge('arena40'),
+      }),
+    ],
+  },
+  {
+    id: 'francois-filou',
+    character: filou,
+    teaser: key('francois-filou', 'teaser'),
+    villages: 'all',
+    isPresent: ctx => ctx.highestLevel >= 20,
+    talks: [
+      talk('francois-filou', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          wife: [undefined],
+        },
+      }),
+      multiExpTalk(),
+      talk('francois-filou', 'trial', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 70,
+      }),
+    ],
+  },
+  {
+    id: 'nadine-moranus',
+    character: moranus,
+    teaser: key('nadine-moranus', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('nadine-moranus', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          friend: [undefined],
+        },
+      }),
+      talk('nadine-moranus', 'dex', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          show: [undefined],
+        },
+        isRelevant: ctx => ctx.reachableDexPercent < 70,
+      }),
+      talk('nadine-moranus', 'tweet', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 45,
+      }),
+    ],
+  },
+  king('ravin-fesse-molle', marineLahaine, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      beer: [undefined],
+      defeat: [undefined],
     },
-  ]),
-  isRelevant: ctx => ctx.highestWildLevel > BALL_TIER_2_MAX_LEVEL - 5 && ctx.highestWildLevel <= BALL_TIER_2_MAX_LEVEL + 10,
-}
-
-/** Every patron of every bar, in the order they are introduced. */
-export const barPatrons: readonly BarPatron[] = [
-  josianePatron,
-  gegePatron,
-  kevinPatron,
-  raymondPatron,
-  jeanMiPatron,
-  mireillePatron,
-  king('ravin-fesse-molle', marineLahaine, [undefined, undefined, josiane], [
-    {
-      name: 'beer',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('precipice-nanard', marcon, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      job: [undefined],
+      drink: [undefined],
     },
-    {
-      name: 'defeat',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('route-du-nawak', aliceCordonbleu, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      patrick: [undefined, balkanaille],
     },
-  ]),
-  king('precipice-nanard', marcon, [undefined, undefined, josiane], [
-    {
-      name: 'job',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('vallee-des-chieurs', jkRalwing, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      biography: [undefined],
     },
-    {
-      name: 'drink',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('trou-du-bide', donaldTrompe, {
+    speakers: [
+      undefined,
+      undefined,
+      despoivrieu,
+      undefined,
+    ],
+    choices: {
+      count: [undefined],
     },
-  ]),
-  king('route-du-nawak', aliceCordonbleu, [undefined, undefined, josiane], [
-    {
-      name: 'josiane',
-      speakers: [undefined, josiane],
+  }, {
+    speakers: [undefined, despoivrieu, undefined],
+  }, { isRelevant: nearBallCap }),
+  king('lac-aux-relous', vladimirPutain, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      keep: [undefined],
+      give: [undefined],
     },
-  ]),
-  king('vallee-des-chieurs', jkRalwing, [undefined, undefined, josiane], [
-    {
-      name: 'biography',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('route-so-dom', thaisDescufion, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      cleaning: [undefined],
     },
-  ]),
-  trompePatron,
-  king('lac-aux-relous', vladimirPutain, [undefined, undefined, josiane], [
-    {
-      name: 'keep',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('mont-kouillasse', etronMuscle, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      mars: [undefined],
+      hand: [undefined],
     },
-    {
-      name: 'give',
-      speakers: [undefined],
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
+  king('paturage-crado', elisabethBorgne, {
+    speakers: [undefined, undefined, balkanaille],
+    choices: {
+      fun: [undefined],
     },
-  ]),
-  king('route-so-dom', thaisDescufion, [undefined, undefined, josiane], [
-    {
-      name: 'cleaning',
-      speakers: [undefined],
-    },
-  ]),
-  king('mont-kouillasse', etronMuscle, [undefined, undefined, josiane], [
-    {
-      name: 'mars',
-      speakers: [undefined],
-    },
-    {
-      name: 'hand',
-      speakers: [undefined],
-    },
-  ]),
-  king('paturage-crado', elisabethBorgne, [undefined, undefined, josiane], [
-    {
-      name: 'fun',
-      speakers: [undefined],
-    },
-  ]),
+  }, {
+    speakers: [undefined, undefined, balkanaille],
+  }),
 ]

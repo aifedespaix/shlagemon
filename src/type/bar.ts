@@ -59,16 +59,27 @@ export interface BarContext {
 export interface BarPatron {
   readonly id: string
   readonly character: Character
-  /** i18n key of the one-liner shown on the patron's card. */
+  /** i18n key of the one-liner shown under the patron's name. */
   readonly teaser: string
   /** Villages whose bar this patron hangs out in. */
   readonly villages: readonly VillageZoneId[] | 'all'
   /** Whether the patron is at the bar now. Defaults to always. */
   readonly isPresent?: (ctx: BarContext) => boolean
-  /** Whether the patron's talk helps the player right now: they get a tip badge. */
-  readonly isRelevant?: (ctx: BarContext) => boolean
+  /**
+   * The patron's talks, heard one after the other: each visit offers the
+   * first unlocked talk not heard yet, so the character opens up over time.
+   */
+  readonly talks: readonly BarTalk[]
+}
+
+/** One talk of a patron. */
+export interface BarTalk {
   /** The talk, possibly adapted to the player's progress. */
   readonly conversation: BarConversation | ((ctx: BarContext) => BarConversation)
+  /** Whether the talk is available yet. Defaults to always. */
+  readonly isUnlocked?: (ctx: BarContext) => boolean
+  /** Whether the talk helps the player right now: the patron gets a tip badge. */
+  readonly isRelevant?: (ctx: BarContext) => boolean
 }
 
 /**

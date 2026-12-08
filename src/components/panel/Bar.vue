@@ -4,7 +4,7 @@ import type { BarConversation } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { VillageZoneId } from '~/type/zone'
 import { barNames, hasBar } from '~/data/bar/bars'
-import { josiane } from '~/data/bar/regulars'
+import { balkanaille } from '~/data/bar/regulars'
 import { buildBarDialog } from '~/utils/barDialog'
 
 /**
@@ -112,11 +112,11 @@ function buyRound() {
       }
     : {
         kind: 'gossip',
-        character: josiane,
+        character: balkanaille,
         conversation: {
           id: 'all-heard',
           lines: [
-            { text: 'components.panel.Bar.allHeard', speaker: josiane },
+            { text: 'components.panel.Bar.allHeard', speaker: balkanaille },
           ],
         },
       }
@@ -165,17 +165,20 @@ function onExit() {
           orientation="col"
         />
       </div>
-      <div v-else class="max-w-2xl w-full flex flex-col gap-2 p-1" md="gap-3 p-2">
+      <div v-else class="h-full w-full flex flex-col gap-2 p-1" md="gap-3 p-2">
+        <div ref="listRef" class="min-h-0 w-full flex flex-1 flex-col">
+          <BarScene :seats="seats" @talk="talkTo" />
+        </div>
         <section
           ref="counterRef"
           class="flex flex-wrap items-center gap-2 border border-amber-300 rounded-2xl bg-amber-50 p-2 dark:border-amber-700 dark:bg-amber-950/40"
           :aria-label="t('components.panel.Bar.counter')"
         >
-          <span class="h-12 w-12 flex shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
-            <span class="i-game-icons:beer-stein h-7 w-7" aria-hidden="true" />
+          <span class="h-10 w-10 flex shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
+            <span class="i-game-icons:beer-stein h-6 w-6" aria-hidden="true" />
           </span>
           <span class="min-w-0 flex flex-1 flex-col">
-            <span class="text-base font-bold leading-tight">{{ t('components.panel.Bar.roundTitle') }}</span>
+            <span class="text-sm font-bold leading-tight">{{ t('components.panel.Bar.roundTitle') }}</span>
             <span class="text-xs text-gray-600 leading-snug dark:text-gray-300">
               {{ t('components.panel.Bar.roundHint', gossipProgress) }}
             </span>
@@ -199,20 +202,6 @@ function onExit() {
             {{ t('components.panel.Bar.tooPoor', { missing: Math.ceil(bar.roundPrice - game.shlagidolar) }) }}
           </p>
         </section>
-        <p class="text-center text-sm text-gray-600 dark:text-gray-300">
-          {{ t('components.panel.Bar.intro') }}
-        </p>
-        <ul ref="listRef" class="grid gap-2" md="grid-cols-2 gap-3" :aria-label="t('components.panel.Bar.patrons')">
-          <li v-for="seat in seats" :key="seat.patron.id" :data-patron="seat.patron.id">
-            <BarPatronCard
-              :character="seat.patron.character"
-              :teaser="t(seat.patron.teaser)"
-              :relevant="seat.relevant"
-              :unheard="seat.unheard"
-              @talk="talkTo(seat)"
-            />
-          </li>
-        </ul>
       </div>
     </div>
   </LayoutTitledPanel>

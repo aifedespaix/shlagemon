@@ -1646,6 +1646,12 @@ components:
         '2': Éméché
         '3': Bourré
       tooltip: '{level}, encore {time}. Touche pour boire un café et dessaouler.'
+    Scene:
+      patrons: Clients au comptoir
+      status:
+        tip: '{name}, a un conseil pour toi. {teaser}'
+        new: '{name}, a du nouveau à raconter. {teaser}'
+        heard: '{name}. {teaser}'
   home:
     NewGameModal:
       title: Recommencer une nouvelle partie ?
@@ -3122,6 +3128,19 @@ data:
           beerReply1: ... Mets-en deux. C'est pour surveiller.
           defeat: Lui demander comment s'est passée sa défaite
           defeatReply1: Je n'ai pas perdu. On m'a remplacée. C'est un grand remplacement de victoire.
+        defeat:
+          line1: Je ne bois que du pastis de souche. Le barman m'a dit que l'anis venait de Turquie.
+          line2: J'ai demandé à voir son titre de séjour. À l'anis.
+          line3: Elle a aussi fait reconduire les cacahuètes à la frontière. Elles venaient du Sénégal.
+          choices:
+            beer: Lui offrir une bière belge
+            beerReply1: ... Mets-en deux. C'est pour surveiller.
+            defeat: Lui demander comment s'est passée sa défaite
+            defeatReply1: Je n'ai pas perdu. On m'a remplacée. C'est un grand remplacement de victoire.
+        later:
+          line1: On m'a condamnée pour avoir détourné l'argent de l'Europe. Moi ! Je déteste l'Europe, je n'allais pas laisser son argent traîner.
+          line2: Je suis inéligible. Mais je reste au comptoir. Le comptoir, ce n'est pas une élection.
+          line3: Elle paie ses verres avec le salaire de ses assistants. Ils ne sont toujours pas au courant.
       king-precipice-nanard:
         teaser: Traverse la rue, il a un boulot pour toi.
         line1: Je suis le président de ce comptoir. J'ai réformé la carte des boissons. Désormais, vous paierez votre demi deux ans de plus.
@@ -3132,6 +3151,19 @@ data:
           jobReply1: Traversez la rue ! ... Non, pas celle-là, c'est la terrasse d'un concurrent.
           drink: Lui commander un verre
           drinkReply1: Pour le peuple, de l'eau du robinet. Pour moi, un Château Premier de Cordée.
+        defeat:
+          line1: Je suis le président de ce comptoir. J'ai réformé la carte des boissons. Désormais, vous paierez votre demi deux ans de plus.
+          line2: Et pour ceux qui râlent, j'ai une procédure. La tournée, c'est moi qui décide qui la paie. Sans vote.
+          line3: Ici aussi, c'est toujours les mêmes qui paient. Moi, jamais. On s'entend bien.
+          choices:
+            job: Lui demander du travail
+            jobReply1: Traversez la rue ! ... Non, pas celle-là, c'est la terrasse d'un concurrent.
+            drink: Lui commander un verre
+            drinkReply1: Pour le peuple, de l'eau du robinet. Pour moi, un Château Premier de Cordée.
+        later:
+          line1: J'ai dissous l'assemblée du comptoir. Pour clarifier.
+          line2: Résultat, plus personne ne sait qui paie la tournée. C'est très clair.
+          line3: Il a nommé quatre gérants en un an. Aucun n'a trouvé la caisse. Moi, je sais où elle est.
       king-route-du-nawak:
         teaser: Elle défend les femmes. Certaines.
         line1: Je me bats pour la sécurité de toutes les femmes. Toutes.
@@ -3141,6 +3173,18 @@ data:
           josiane: Lui demander si elle défend Josiane
           josianeReply1: Josiane ? C'est quel nom, ça ? ... Ah, c'est français. Alors oui, bien sûr, ma sœur.
           josianeReply2: Je suis pas ta sœur.
+        defeat:
+          line1: Je me bats pour la sécurité de toutes les femmes. Toutes.
+          line2: Enfin, sauf les étrangères, les pauvres, les trans et celles qui votent mal. Mais toutes les autres, je les défends à mort.
+          line3: Elle a fait une manif contre le harcèlement de rue. Elle a harcelé trois passants.
+          choices:
+            patrick: Lui demander si elle défend Patrick
+            patrickReply1: Un homme blanc, riche, persécuté par la justice ? C'est notre cœur de cible.
+            patrickReply2: Je l'adore, cette petite.
+        later:
+          line1: On m'a invitée à la télé pour parler des violences faites aux femmes. J'ai parlé d'immigration pendant une heure.
+          line2: Quand l'agresseur est bien de chez nous, je change de sujet. C'est ma méthode. Très rigoureuse.
+          line3: Elle a eu une émission rien qu'à elle. Les violences, elles, n'ont pas eu une minute.
       king-vallee-des-chieurs:
         teaser: Elle écrit un livre sur toi. Sans te demander.
         line1: J'ai inventé un monde avec des dragons, des elfes, de la magie et des balais qui volent.
@@ -3149,6 +3193,17 @@ data:
         choices:
           biography: Lui demander d'écrire ta biographie
           biographyReply1: Avec plaisir ! Tu t'appelleras Shlagy Potter et tu vivras dans un placard. Un placard symbolique, évidemment.
+        defeat:
+          line1: J'ai inventé un monde avec des dragons, des elfes, de la magie et des balais qui volent.
+          line2: Mais un homme qui devient une femme ? Là, faut pas exagérer, c'est pas crédible.
+          line3: Elle a demandé aux clients de prouver leur genre avant d'aller aux toilettes. On lui en a construit des privées. Avec un sortilège anti-réseaux sociaux.
+          choices:
+            biography: Lui demander d'écrire ta biographie
+            biographyReply1: Avec plaisir ! Tu t'appelleras Shlagy Potter et tu vivras dans un placard. Un placard symbolique, évidemment.
+        later:
+          line1: On veut me faire taire ! On m'annule ! Je n'ai plus qu'un milliard et un réseau social entier pour me plaindre.
+          line2: Je suis la femme la plus réduite au silence de la planète. Je le répète tous les jours. À quatorze millions d'abonnés.
+          line3: Elle a réservé la salle du fond pour sa conférence sur la censure. Complet. Elle a demandé qu'on coupe les micros des autres.
       king-trou-du-bide:
         teaser: Le meilleur client. Énorme. Il le dit lui-même.
         line1: Ce bar, c'est le meilleur bar. Énorme. Des grands gaillards viennent me voir en pleurant, et ils disent « Sir, ce bar est incroyable ».
@@ -3158,6 +3213,18 @@ data:
         choices:
           count: Lui demander combien il a capturé de Shlagémons
           countReply1: Des millions. Des milliards. Les gens disent que c'est zéro, mais ce sont les mêmes qui disent que j'ai perdu contre toi.
+        defeat:
+          line1: Ce bar, c'est le meilleur bar. Énorme. Des grands gaillards viennent me voir en pleurant, et ils disent « Sir, ce bar est incroyable ».
+          line2: Et l'Hyper-Shlageball, c'est pour les losers. Moi, je capture tout à la Super. Les meilleures captures. Personne ne capture mieux que moi.
+          line3: Au-dessus du niveau {superMax}, sa Super-Shlageball ne sert plus à rien, il faut l'Hyper. Même moi je le sais, et je suis bourré depuis 1987.
+          line4: Fake news. Je vais construire un mur autour du niveau {superMax}. Et c'est les Hyper-Shlageballs qui vont le payer.
+          choices:
+            count: Lui demander combien il a capturé de Shlagémons
+            countReply1: Des millions. Des milliards. Les gens disent que c'est zéro, mais ce sont les mêmes qui disent que j'ai perdu contre toi.
+        later:
+          line1: J'ai mis des droits de douane sur la bière belge. Deux cents pour cent. Maintenant, ce sont les Belges qui paient.
+          line2: Non, Donald. C'est moi qui paie. La pinte est à douze balles.
+          line3: Fake news. Et je te gracie. Tu n'as rien fait, mais je te gracie quand même. J'adore gracier.
       king-lac-aux-relous:
         teaser: Il s'est assis à ta table. Il dit qu'elle a toujours été à lui.
         line1: Ce n'est pas une bagarre de bar. C'est une opération spéciale de rapprochement de tabourets.
@@ -3168,6 +3235,19 @@ data:
           keepReply1: Intéressant. Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore.
           give: Lui laisser le tabouret
           giveReply1: Sage décision. Demain je prends la table. Mais ce sera par référendum.
+        defeat:
+          line1: Ce n'est pas une bagarre de bar. C'est une opération spéciale de rapprochement de tabourets.
+          line2: Ce tabouret a toujours été à moi. Historiquement. Spirituellement. Le cul qui est dessus est un détail.
+          line3: La dernière fois, il a annexé les toilettes. Trois heures de négociation pour récupérer le PQ.
+          choices:
+            keep: Garder ton tabouret
+            keepReply1: Intéressant. Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore.
+            give: Lui laisser le tabouret
+            giveReply1: Sage décision. Demain, je prends la table. Mais ce sera par référendum.
+        later:
+          line1: Je suis venu pour une opération de trois jours. Ça fait trois ans.
+          line2: La bière est bonne. Je vais rester. Pour la protéger. Des gens qui la boivent.
+          line3: Il a organisé une élection du meilleur client du bar. Il a eu 98 %. Il était le seul inscrit.
       king-route-so-dom:
         teaser: Elle explique aux femmes de rester à la maison. Depuis un bar.
         line1: La place d'une femme, c'est au foyer. Je le répète tous les soirs, dans mes vidéos, dans les bars, et en conférence à l'étranger.
@@ -3176,6 +3256,17 @@ data:
         choices:
           cleaning: Lui demander qui fait le ménage chez elle
           cleaningReply1: Une femme de ménage. Étrangère. Mais c'est différent, elle, elle travaille.
+        defeat:
+          line1: La place d'une femme, c'est au foyer. Je le répète tous les soirs, dans mes vidéos, dans les bars, et en conférence à l'étranger.
+          line2: Bref, je ne suis jamais chez moi. Mais c'est pour défendre le droit des femmes à y rester.
+          line3: Elle est venue avec son micro, son caméraman et sa propre lumière. La tradition, ça demande du matériel.
+          choices:
+            cleaning: Lui demander qui fait le ménage chez elle
+            cleaningReply1: Une femme de ménage. Étrangère. Mais c'est différent, elle, elle travaille.
+        later:
+          line1: J'explique aux femmes qu'il ne faut pas travailler. C'est un travail à plein temps. Huit heures de vidéo par jour.
+          line2: Un mari ? Je n'ai pas le temps. Je suis trop occupée à expliquer comment être une bonne épouse.
+          line3: Elle vend une formation « Devenir une femme d'intérieur ». Elle se suit en ligne. Depuis un bar.
       king-mont-kouillasse:
         teaser: Il a racheté le bar. Il l'a renommé X.
         line1: J'ai racheté le bar. Je l'ai renommé X. J'ai viré les serveurs, les chaises et le règlement.
@@ -3186,6 +3277,19 @@ data:
           marsReply1: L'année prochaine. Comme l'année dernière. Et l'année d'avant.
           hand: Lui tendre la main
           handReply1: Attention, quand je tends le bras, les gens le prennent mal. Je ne sais vraiment pas pourquoi.
+        defeat:
+          line1: J'ai racheté le bar. Je l'ai renommé X. J'ai viré les serveurs, les chaises et le règlement.
+          line2: Maintenant, tout le monde a le droit de tout dire. Sauf du mal de moi. Et la coche bleue sur ta bière, c'est 8 Shlagidolars par mois.
+          line3: Il a voulu racheter mon bar. Je le lui ai vendu. Trois fois. Il n'a pas remarqué.
+          choices:
+            mars: Lui demander quand il part sur Mars
+            marsReply1: L'année prochaine. Comme l'année dernière. Et l'année d'avant.
+            hand: Lui tendre la main
+            handReply1: Attention, quand je tends le bras, les gens le prennent mal. Je ne sais vraiment pas pourquoi.
+        later:
+          line1: J'ai créé un département de l'efficacité au comptoir. J'ai viré la moitié des verres.
+          line2: Maintenant, les gens boivent à la bouteille. Ça va deux fois plus vite. Efficacité.
+          line3: Il a aussi viré les pompiers. Le bar a brûlé deux fois. Efficacité.
       king-paturage-crado:
         teaser: Elle a une réforme pour ton verre.
         line1: J'ai fait passer ma réforme du comptoir sans vote. Dix-sept fois.
@@ -3194,48 +3298,184 @@ data:
         choices:
           fun: Lui demander si elle s'amuse
           funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
+        defeat:
+          line1: J'ai fait passer ma réforme du comptoir sans vote. Dix-sept fois.
+          line2: Désormais, l'heure de fermeture est repoussée à 64 ans.
+          line3: Elle n'a pas souri depuis des années. On a fait venir un clown, il a démissionné.
+          choices:
+            fun: Lui demander si elle s'amuse
+            funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
+        later:
+          line1: On m'a remerciée. Après tout ce que j'ai fait. J'ai repoussé l'âge de la retraite, et la mienne est arrivée à soixante et un ans.
+          line2: C'est injuste. J'aurais tellement voulu travailler jusqu'à 64 ans. Comme vous tous.
+          line3: Elle passe ses journées ici. Elle appelle ça « rester mobilisée ».
+      patrick-balkanaille:
+        teaser: Le patron. Il encaisse. En liquide, de préférence.
+        welcome:
+          line1: Bienvenue chez moi. Enfin, chez ma femme. Officiellement, je ne possède rien. Ni ce bar, ni le moulin, ni la villa aux Antilles.
+          line2: Ici, tout le monde vient pleurer. Les dresseurs leurs défaites, les rois leurs couronnes. Moi, j'encaisse. C'est ma façon d'écouter.
+          line3: Écoute mes clients. Au milieu de leurs conneries, y a des vraies infos. Je te les signale, parce qu'un client qui progresse revient payer sa tournée.
+          choices:
+            card: Payer par carte
+            cardReply1: Par carte ? Ça laisse des traces, ça. Ici, on paie en liquide. Ou en lingots. Ou en appartement.
+            prison: Lui demander comment était la prison
+            prisonReply1: Une épreuve terrible. Cinq mois. Ensuite le médecin a dit que j'étais trop malade pour la prison. Depuis, je vais beaucoup mieux. Le grand air du moulin.
+        taxes:
+          line1: Tu sais pourquoi la tournée coûte plus cher quand tu progresses ? Parce que t'as plus d'argent. C'est ça, la justice fiscale.
+          line2: Moi, je paie zéro impôt. Les petits paient pour les gros, c'est comme ça que la société tient debout. Toi, par contre, tu paies plein tarif.
+          choices:
+            unfair: Trouver ça injuste
+            unfairReply1: Injuste ? Porte plainte. Le procès durera dix ans, et à la fin je serai trop malade pour être jugé.
+      gerard-despoivrieu:
+        teaser: Pilier de comptoir. Le comptoir aimerait qu'il le lâche.
+        intro:
+          line1: Ah ! Un petit nouveau ! Viens là que je te serre dans mes bras. Bouge pas, c'est affectueux.
+          line2: Moi, je suis un monstre sacré. Quand je bois six bouteilles par jour, c'est de la culture. Quand je mets la main, c'est de la tendresse à l'ancienne.
+          line3: Le tribunal a appelé ça autrement, Gérard.
+          choices:
+            step: Reculer d'un pas
+            stepReply1: Tout le monde recule. Même mon pays. Alors j'ai pris un passeport russe. Là-bas, au moins, on respecte les grands hommes.
+            cheers: Trinquer avec lui
+            cheersReply1: À la tienne ! ... Ah, c'était la tienne ? Tant pis, je la finis.
+        balls:
+          line1: Les Shlageballs, moi, je les prends toutes en main. Sans demander. Ça m'a valu quelques soucis, mais là n'est pas la question.
+          line2: La Shlageball de base, je la lance sur tout ce qui bouge. Même au-dessus du niveau {shlageballMax}. Ils disent non, j'insiste.
+          line3: Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien, Gérard. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
+          choices:
+            shop: Lui conseiller la boutique du village
+            shopReply1: La boutique ? J'y vais plus. La vendeuse a porté plainte aussi.
+        russia:
+          line1: Vladimir m'a invité chez lui. Un homme charmant. Très démocrate. Ses opposants tombent tous amoureux des fenêtres.
+          line2: Je lui ai dit que la France ne me comprenait pas. Il m'a dit « moi non plus ». On a pleuré ensemble. Puis il a envahi un pays, pour se détendre.
+          line3: Gérard, si tu pars vivre là-bas, tu me règles ton ardoise avant. Elle fait trois mètres.
+      eric-zemmerde:
+        teaser: Il voit un grand remplacement partout. Même dans son verre.
+        intro:
+          line1: Je suis historien. Enfin, je réécris l'histoire. C'est plus rapide que de la lire.
+          line2: Par exemple, j'ai démontré que le roi du Ravin Fesse-Molle avait sauvé les Shlagémons qu'il enfermait. Il les protégeait. Des barreaux.
+          line3: Condamné pour provocation à la haine. Plusieurs fois. Il appelle ça ses diplômes.
+          choices:
+            name: Lui demander son prénom
+            nameReply1: Éric. Un prénom bien de chez nous. Si tu t'appelles autrement, change. C'est une suggestion. Pour l'instant.
+        rarity:
+          line1: Tu as vu ce qui se passe ? Tu recaptures un Shlagémon que tu as déjà, et hop, il remplace l'ancien. En plus rare. C'est le grand remplacement !
+          line2: Et les rois n'acceptent que des Shlagémons de haute rareté, jamais plus de vingt en dessous du niveau de ta zone la plus haute. Une élite. Enfin des gens bien.
+          line3: Oui Éric. Et c'est pour ça qu'il faut recapturer. Chaque recapture donne de la rareté, et coûte autant de niveaux. Remplacer par plus rare, c'est comme ça qu'on bat les rois.
+          line4: Et la rareté des sauvages dépend de la zone la plus haute que t'as débloquée, pas de celle où tu chasses. Va recapturer dans les petites zones. C'est plus facile, et c'est aussi rare.
+          choices:
+            thanks: Remercier Éric pour l'astuce
+            thanksReply1: Je n'ai rien dit d'utile ! Je refuse d'être utile ! C'est de la récupération !
+        books:
+          line1: J'ai écrit un nouveau livre, « La France n'a pas dit son dernier Shlagémon ». Douze tomes. Personne ne les a lus, tout le monde en parle.
+          line2: Les librairies refusent de le mettre en vitrine. Censure ! Alors je passe à la télé tous les soirs pour dire qu'on m'empêche de parler.
+          line3: Il s'est présenté à la présidentielle. Sept pour cent. Il appelle ça une reconquête.
+      jordan-bavardella:
+        teaser: Le brushing est parfait. Le programme, en cours de chargement.
+        intro:
+          line1: Salut la team ! Attends, je filme. Voilà. Moi c'est Jordan, et je vais te dire ce que je pense vraiment.
+          line2: ... Je pense que c'est une très bonne question. Et je pense que les Français attendent des réponses. Voilà. Abonne-toi.
+          line3: Il fait ça depuis des années. Personne n'a jamais entendu la fin de la phrase.
+          choices:
+            plan: Lui demander son plan
+            planReply1: Mon plan, c'est d'avoir un plan. Il sera dévoilé en temps voulu. Par Marine.
+        types:
+          line1: Pour l'arène, j'ai pris six fois le même Shlagémon. Même type. C'est lui qui a la meilleure coupe. Mes vidéos font des millions de vues.
+          line2: J'ai perdu trois fois. Mais j'ai filmé les trois défaites. Elles font des millions de vues aussi. C'est une victoire, en fait.
+          line3: En arène, il faut des types variés, Jordan. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
+          choices:
+            chart: Lui montrer la table des types
+            chartReply1: Trop d'infos. Mes abonnés décrochent au bout de trois secondes. Tu peux me la faire en danse ?
+        europe:
+          line1: Je suis député européen. J'y suis allé une fois. Le Wi-Fi était nul, j'ai pas pu filmer.
+          line2: Je suis contre l'Europe, mais pour le salaire de l'Europe. C'est ce qu'on appelle une position nuancée.
+          line3: Il cumule. Je respecte.
+      francois-filou:
+        teaser: Il dénonce l'assistanat. Avec conviction et un costume offert.
+        intro:
+          line1: François Filou, ancien Premier ministre du comptoir. Un jour, j'ai dit que la caisse était en faillite. Puis j'ai pris ce qu'il restait dedans.
+          line2: Ce costume ? Un cadeau. Cette montre ? Un cadeau. Ce bar ? Non, ça, c'est à Patrick.
+          line3: Touche à rien, François.
+          choices:
+            wife: Demander des nouvelles de Pénélope
+            wifeReply1: Pénélope travaillait énormément. Personne ne l'a jamais vue travailler, c'est dire si elle était discrète. Une collaboratrice exemplaire.
+        multiexp:
+          line1: Le Multi-EXP, c'est de l'assistanat. Des Shlagémons qui touchent de l'XP sans combattre ! Scandaleux.
+          line2: Évidemment, les miens sont tous dedans. Mais eux, c'est différent. Ils occupent un emploi parfaitement réel. Demandez à Pénélope.
+          locked:
+            tip1: Le Multi-EXP, tu l'obtiens en battant l'arène du Village Paume. Ton Shlagémon actif combat, et ceux de ta liste touchent une part de l'XP.
+            tip2: C'est le tournant de l'aventure, tu montes toute une équipe sans y passer ta vie. François, lui, monte surtout son compte en banque.
+          unlocked:
+            tip1: Ta liste de Multi-EXP s'agrandit à chaque objectif rempli. Captures, rois, badges, shiny... Ouvre le Multi-EXP pour voir le prochain.
+            tip2: Mets-y les Shlagémons que tu viens de recapturer. Ils ont perdu des niveaux, ils les reprennent pendant que ton champion bosse. Comme Pénélope, mais légal.
+          choices:
+            job: Lui demander s'il a un poste pour toi
+            jobReply1: Bien sûr ! Assistant parlementaire de mon Shlagémon. Tu ne fais rien, et tu touches. Signe ici.
+        trial:
+          line1: On m'a condamné. Moi ! Un homme qui voulait supprimer cinq cent mille fonctionnaires. J'avais commencé par embaucher ma famille, pour avoir quelqu'un à licencier.
+          line2: J'ai fait appel. Puis appel de l'appel. À ce rythme, je serai jugé définitivement au niveau 100.
+          line3: On a le même avocat. Il est très cher. Je le paie en liquide.
+      nadine-moranus:
+        teaser: Elle complète son Shlagédex. Sélectivement.
+        intro:
+          line1: Nadine Moranus. Ce pays est un pays de Shlagémons de race blanche. Je l'ai dit à la télé, je le redis au comptoir.
+          line2: Je n'ai rien contre les autres. J'ai même un ami Shlagémon Feu. Il est très bien intégré, il ne brûle personne.
+          line3: Toutes les listes électorales du coin l'ont virée. Sauf la mienne. Je fais payer l'inscription.
+          choices:
+            friend: Lui demander le nom de son ami
+            friendReply1: Je ne sais plus. Ils se ressemblent tous un peu, non ?
+        dex:
+          line1: Je complète mon Shlagédex. Mais seulement avec les espèces de chez nous. Les autres, je fais comme si elles n'existaient pas.
+          line2: Du coup, mon bonus d'équipe est ridicule. C'est la faute de l'immigration.
+          line3: Non, Nadine. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
+          choices:
+            show: Lui montrer ton Shlagédex
+            showReply1: Oh, tu as capturé ÇA ? ... Bon. Il est mignon. Mais il reste chez lui, hein.
+        tweet:
+          line1: J'ai tweeté que les Shlagémons Eau menaçaient notre civilisation. Quarante mille réponses.
+          line2: Toutes négatives. Mais quarante mille. En nombre, c'est un plébiscite.
+          line3: Elle a supprimé le tweet. Puis elle l'a reposté. Puis supprimé. C'est son cardio.
     gossips:
       resale:
-        line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Il appelle ça une contribution. Moi j'appelle ça un racket.
+        line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Moi aussi je déclare que la moitié. Au fisc. Lui, on l'appelle commerçant. Moi, on m'a appelé détenu.
       rewards:
-        line1: Une zone cinq niveaux plus haut, ça paie le double par victoire. Moi je farme la première zone. Par principe. Je suis pauvre, mais par principe.
+        line1: Une zone cinq niveaux plus haut paie le double par victoire. Moi, je me fais payer dans une zone où je n'ai jamais mis les pieds. Ça s'appelle un emploi. Le juge a ajouté « fictif », mais c'est un détail.
       max-rarity:
-        line1: Un Shlagémon à 100 de rareté, le recapturer ne sert plus à rien. Sauf s'il tombe en shiny. Là, il garde la couleur. Moi je les ai tous en shiny. Même les moches.
+        line1: Un Shlagémon à 100 de rareté, le recapturer ne sert plus à rien. Sauf s'il tombe en shiny, là il garde sa nouvelle couleur. Moi je préfère qu'ils gardent leur couleur d'origine. C'est culturel.
       king-wins:
-        line1: Le roi d'une zone se montre qu'après dix victoires dans sa zone. Moi j'en ai fait neuf, et je suis rentré. Faut pas céder au système.
-        line2: Il a aussi arrêté le régime à la neuvième frite.
+        line1: Le roi d'une zone se montre qu'après dix victoires dans sa zone. J'en ai fait neuf, j'ai filmé un TikTok devant le panneau, et je suis rentré. Trois millions de vues.
+        line2: Il fait pareil avec son programme. Il s'arrête juste avant le chiffrage.
       dojo:
-        line1: Le Dojo, tu paies et ton Shlagémon gagne de la rareté pendant que tu fais autre chose. C'est de l'assistanat. J'y ai inscrit les miens, mais c'est pas pareil.
+        line1: Le Dojo, tu paies et ton Shlagémon gagne de la rareté pendant que tu fais autre chose. C'est de l'assistanat. J'y ai inscrit mon épouse comme coach. Elle n'y a jamais mis les pieds, elle est payée quand même. C'est différent.
       voters:
-        line1: Tu veux savoir le pire ? Ils ont tous voté pour la même chose, et ils se plaignent tous du résultat. Chaque soir. Au même tabouret.
+        line1: Tu veux savoir le pire ? Ils ont tous voté pour moi, et ils se plaignent tous des impôts. Chaque soir. Au même tabouret. Celui que j'ai payé avec leurs impôts.
       gland-cameras:
-        line1: Le maire de Veaux du Gland a fait installer une caméra par habitant. Ils sont douze. Les caméras, cent quarante. Ça fait moins peur, paraît-il.
+        line1: Le maire de Veaux du Gland a fait installer une caméra par habitant. Ils sont douze. Les caméras, cent quarante. Moi j'en voulais deux cents. Pour filmer ceux qui ne sont pas encore arrivés.
       gland-sign:
-        line1: L'ancien patron voulait rebaptiser le village Veaux-du-Gland-de-France. Le panneau était trop petit. Il a fait agrandir le panneau. Pas le village.
+        line1: J'ai voulu rebaptiser le village Veaux-du-Gland-de-France. Le panneau était trop petit, alors j'ai fait agrandir le panneau. Sur fonds publics. Le village, lui, n'a pas bougé.
       boule-pressure:
-        line1: Ici, la bière pression s'appelle la Pression Migratoire. C'est pas moi qui ai choisi le nom. Enfin si. Mais c'est de l'humour, hein.
+        line1: Ici, la bière pression s'appelle la Pression Migratoire. On en sert jamais, mais on en parle tout le temps. C'est pas moi qui ai choisi le nom. Enfin si. Mais c'est de l'humour, le tribunal l'a juste pas compris.
       boule-name:
-        line1: Le nom du bar ? C'est l'ancien patron qui l'a choisi. Il croyait que « fachiste » c'était une sorte de pistache. Il a pas changé quand il a compris.
+        line1: Le nom du bar ? L'ancien gérant croyait que « fachiste » c'était une sorte de pistache. Il a compris, il a pas changé. Moi je l'ai racheté pour le nom. Et pour le compte en Suisse dans l'arrière-salle.
       paume-trickle:
-        line1: Ici, on ruisselle. Le patron boit, et ce qui coule de son verre, c'est pour nous. J'attends depuis 2017. Ça va venir.
+        line1: Ici, on ruisselle. Le patron boit, et ce qui coule de son verre, c'est pour vous. Ça fait depuis 2017 que ça coule. Si vous ne voyez rien, c'est que vous ne travaillez pas assez.
       paume-round:
-        line1: La tournée générale, ici, c'est un concept. Personne ne l'a jamais vue, mais on nous en parle à chaque élection.
+        line1: La tournée générale, ici, c'est un concept. Personne ne l'a jamais vue, mais je la promets à chaque élection. Et je suis réélu à chaque fois. C'est ça, la magie.
       fiente-seagulls:
-        line1: Les mouettes d'ici boivent plus que moi. La préfecture veut les expulser. Elles ont pas de papiers, elles ont des plumes.
+        line1: Les mouettes d'ici boivent plus que moi. Enfin, presque. La préfecture veut les expulser. Moi je leur ai proposé un passeport russe. Ça marche très bien, les passeports russes.
       fiente-beach:
-        line1: Le maire a interdit les maillots trop couvrants sur la plage. Il a oublié d'interdire les mouettes qui chient dessus. Priorités.
+        line1: Le maire a interdit les maillots trop couvrants sur la plage. Il a oublié d'interdire les mouettes qui chient dessus. Moi j'ai proposé d'interdire les mouettes noires. On m'a dit qu'il y en a pas. Justement.
       cassos-mother:
         line1: Tous des assistés, ici. Moi c'est différent. Ma mère me loge, me nourrit et me lave mon linge, mais c'est un investissement familial.
       cassos-grants:
-        line1: Le bar s'appelle comme ça parce qu'il vit de subventions. Comme les grandes entreprises. Sauf qu'ici, on a la décence d'avoir honte.
+        line1: Le bar s'appelle comme ça parce qu'il vit de subventions. Comme les grandes entreprises. Et comme moi. Sauf qu'ici, on a la décence d'avoir honte. Moi j'ai un médecin qui dit que la honte, c'est mauvais pour mon cœur.
       clito-wall:
-        line1: Le mur derrière le comptoir, c'est un cadeau du roi Trompe. Il devait le payer. Il nous a envoyé la facture. Deux fois.
+        line1: Le mur derrière le comptoir, c'est un cadeau du roi Trompe. Il devait le payer, il nous a envoyé la facture. Deux fois. Moi j'aime bien ce mur. On peut s'y appuyer quand on se lève. Enfin, quand on essaie.
       clito-side:
-        line1: Moi je suis pour le mur. Je sais pas de quel côté on est, mais je suis pour.
+        line1: Moi je suis pour le mur. Je sais pas de quel côté on est, mais je suis pour. J'ai fait une vidéo devant, d'ailleurs. Les commentaires étaient dans une langue que je comprends pas. Inquiétant.
       giga-last:
-        line1: Le dernier verre, c'est celui qu'on sert aux rois qui finissent ici. Ils disent tous que c'est le dernier. Ils reviennent tous.
+        line1: Le dernier verre, c'est celui qu'on sert aux rois qui finissent ici. Ils disent tous que c'est le dernier. Ils reviennent tous. Comme moi en politique. Une condamnation, c'est juste une pause.
       giga-coin:
-        line1: Le patron a été élu au plus offrant. Etron Muscle a gagné, en cryptomonnaie. La monnaie s'appelait l'Étron Coin. Elle vaut plus rien depuis mardi.
+        line1: Ici on paie en Étron Coin, la cryptomonnaie d'Etron Muscle. Elle vaut plus rien depuis mardi. Moi je dis que c'est la faute du grand remplacement. Des Shlagidolars par des Étron Coins. C'est documenté.
       lahaine-jukebox:
         line1: J'ai fait installer la préférence nationale sur le juke-box. Il ne passe plus que du Sardou. Même Sardou est venu se plaindre.
       marcon-debate:
@@ -3254,6 +3494,8 @@ data:
         line1: J'ai promis que la bière serait livrée par fusée avant la fin de l'année. Je n'ai pas précisé laquelle.
       borgne-closing:
         line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
+      cassos-hlm:
+        line1: J'ai grandi en HLM, alors je sais de quoi je parle. Tout le monde ici profite du système. Sauf moi. Moi, c'était du mérite. Et un parrain bien placé. Et des cours de diction. Mais surtout du mérite.
 layouts:
   NotFound:
     not-found: Page introuvable

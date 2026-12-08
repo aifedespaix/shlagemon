@@ -1,8 +1,6 @@
 fr:
   title: Bar
   exit: Quitter le bar
-  intro: Assieds-toi et écoute les clients. Ceux qui ont un conseil pour toi sont signalés.
-  patrons: Clients du bar
   counter: Comptoir
   next: Continuer
   backToCounter: Retour au comptoir
@@ -14,8 +12,6 @@ fr:
 en:
   title: Bar
   exit: Leave the bar
-  intro: Take a seat and listen to the customers. The ones with a tip for you are highlighted.
-  patrons: Bar customers
   counter: Counter
   next: Continue
   backToCounter: Back to the counter

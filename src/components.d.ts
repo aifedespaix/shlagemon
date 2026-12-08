@@ -27,6 +27,7 @@ declare module 'vue' {
     BallSelectionModal: typeof import('./components/ball/SelectionModal.vue')['default']
     BarDrunkChip: typeof import('./components/bar/DrunkChip.vue')['default']
     BarPatronCard: typeof import('./components/bar/PatronCard.vue')['default']
+    BarScene: typeof import('./components/bar/Scene.vue')['default']
     BattleAttackCursor: typeof import('./components/battle/AttackCursor.vue')['default']
     BattleCapture: typeof import('./components/battle/Capture.vue')['default']
     BattleCaptureLimitModal: typeof import('./components/battle/CaptureLimitModal.vue')['default']
