@@ -48,7 +48,7 @@ components:
       duel: Duel {n} of {total}
       quit: Give up
       auto: Auto
-      autoHint: Picks the team from type advantages, levels and stats (level gap capped at 5)
+      autoHint: Picks the team from levels and type advantages
       fight: Fight
       noCandidate: 'No Shlagemon of high enough level for duel {n}: level {level} or higher is required. Train one first.'
       tooLow: '{name} is too low-level for duel {n}: level {level} or higher is required.'
@@ -968,6 +968,8 @@ components:
       dexCountHint: See missing Shlagemons
       sortAscending: 'Ascending sort: click to reverse'
       sortDescending: 'Descending sort: click to reverse'
+      closePanel: 'Close: {panel}'
+      closeColumn: Fold the side column ({panel})
     Header:
       title: Shlagemon - It smells very strong
       language: Language

@@ -48,7 +48,7 @@ components:
       duel: Duel {n} sur {total}
       quit: Abandonner
       auto: Auto
-      autoHint: Choisit l'équipe selon les avantages de types, les niveaux et les stats (écart de niveau limité à 5)
+      autoHint: Choisit l'équipe selon les niveaux et les avantages de types
       fight: Combattre
       noCandidate: "Aucun Shlagémon assez haut niveau pour le duel {n} : il faut au moins le niveau {level}. Fais-en gagner de l'expérience."
       tooLow: '{name} est trop bas niveau pour le duel {n} : il faut au moins le niveau {level}.'
@@ -975,6 +975,8 @@ components:
       dexCountHint: Voir les Shlagémons manquants
       sortAscending: 'Tri ascendant : cliquer pour inverser'
       sortDescending: 'Tri descendant : cliquer pour inverser'
+      closePanel: 'Fermer : {panel}'
+      closeColumn: Replier la colonne latérale ({panel})
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue
