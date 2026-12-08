@@ -19,18 +19,21 @@ components:
     error: La mise à jour a échoué. Réessaie.
     retry: Réessayer
   arena:
-    EnemyStats:
-      hp: PV
-      attack: Attaque
-      defense: Défense
-      smell: Puanteur
-      level: lvl {n}
     Panel:
       debug:
         finish: Terminer l'arène instantanément
     SelectionModal:
-      title: Choisir un Shlagémon contre {name}
-      confirm: Valider
+      title: 'Duel {n} : contre {name}'
+      hint: Les types qui l'emportent sont en tête. Touche un Shlagémon pour le choisir.
+      close: Fermer
+      sort: Trier la liste
+      sortAdvice: Conseillés
+      sortLevel: Niveau
+      level: Nv {n}
+      advice: Meilleur choix
+      current: Choisi ici
+      elsewhere: Placé sur un autre duel
+      busy: Occupé
     MatchupBadge:
       good: Avantage
       even: Neutre

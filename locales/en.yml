@@ -19,18 +19,21 @@ components:
     error: The update failed. Please try again.
     retry: Retry
   arena:
-    EnemyStats:
-      hp: HP
-      attack: Attack
-      defense: Defense
-      smell: Smell
-      level: lvl {n}
     Panel:
       debug:
         finish: Finish the arena instantly
     SelectionModal:
-      title: Choose a Shlagemon against {name}
-      confirm: Confirm
+      title: 'Duel {n}: against {name}'
+      hint: Winning types come first. Tap a Shlagemon to pick it.
+      close: Close
+      sort: Sort the list
+      sortAdvice: Recommended
+      sortLevel: Level
+      level: Lv {n}
+      advice: Best pick
+      current: Picked here
+      elsewhere: Used in another duel
+      busy: Busy
     MatchupBadge:
       good: Advantage
       even: Even

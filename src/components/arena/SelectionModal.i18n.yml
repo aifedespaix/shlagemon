@@ -1,6 +1,24 @@
 fr:
-  title: Choisir un Shlagémon contre {name}
-  confirm: Valider
+  title: 'Duel {n} : contre {name}'
+  hint: Les types qui l'emportent sont en tête. Touche un Shlagémon pour le choisir.
+  close: Fermer
+  sort: Trier la liste
+  sortAdvice: Conseillés
+  sortLevel: Niveau
+  level: Nv {n}
+  advice: Meilleur choix
+  current: Choisi ici
+  elsewhere: Placé sur un autre duel
+  busy: Occupé
 en:
-  title: Choose a Shlagemon against {name}
-  confirm: Confirm
+  title: 'Duel {n}: against {name}'
+  hint: Winning types come first. Tap a Shlagemon to pick it.
+  close: Close
+  sort: Sort the list
+  sortAdvice: Recommended
+  sortLevel: Level
+  level: Lv {n}
+  advice: Best pick
+  current: Picked here
+  elsewhere: Used in another duel
+  busy: Busy

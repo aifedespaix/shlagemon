@@ -85,3 +85,11 @@ export function pickBestTeam(candidates: DexShlagemon[], foes: DexShlagemon[]): 
   }
   return result
 }
+
+/**
+ * Candidats triés du plus au moins indiqué face à un adversaire
+ * (avantage de types d'abord, puis niveau et stats). Ne modifie pas la liste reçue.
+ */
+export function sortByAdvantage(candidates: DexShlagemon[], foe: DexShlagemon): DexShlagemon[] {
+  return [...candidates].sort((a, b) => duelScore(b, foe) - duelScore(a, foe))
+}

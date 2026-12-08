@@ -161,6 +161,7 @@ onUnmounted(() => {
       v-if="selectedEnemy && showDex"
       v-model="showDex"
       :mon="selectedEnemy"
+      :rank="(activeSlot ?? 0) + 1"
       :selected="arena.selections.filter(Boolean) as string[]"
       :initial="currentSelection"
       @select="onMonSelected"

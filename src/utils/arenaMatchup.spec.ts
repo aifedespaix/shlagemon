@@ -1,7 +1,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { describe, expect, it } from 'vitest'
 import { shlagemonTypes } from '~/data/shlagemons-type'
-import { matchupKind, pickBestTeam } from './arenaMatchup'
+import { matchupKind, pickBestTeam, sortByAdvantage } from './arenaMatchup'
 
 function mon(id: string, types: (keyof typeof shlagemonTypes)[], lvl = 10, stat = 50): DexShlagemon {
   return {
@@ -52,5 +52,18 @@ describe('arenaMatchup', () => {
     ], foes)
     expect(picked.filter(Boolean)).toEqual(['eau'])
     expect(picked).toHaveLength(3)
+  })
+})
+
+describe('sortByAdvantage', () => {
+  it('met en tête le Shlagémon qui bat l\'adversaire, sans muter la liste', () => {
+    const foe = mon('foe', ['feu'])
+    const list = [
+      mon('feu', ['feu']),
+      mon('plante', ['plante']),
+      mon('eau', ['eau']),
+    ]
+    expect(sortByAdvantage(list, foe).map(m => m.id)[0]).toBe('eau')
+    expect(list.map(m => m.id)).toEqual(['feu', 'plante', 'eau'])
   })
 })
