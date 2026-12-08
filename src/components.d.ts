@@ -25,6 +25,7 @@ declare module 'vue' {
     BadgeBoxModal: typeof import('./components/badge/BoxModal.vue')['default']
     BallIcon: typeof import('./components/ball/Icon.vue')['default']
     BallSelectionModal: typeof import('./components/ball/SelectionModal.vue')['default']
+    BarDrunkChip: typeof import('./components/bar/DrunkChip.vue')['default']
     BarPatronCard: typeof import('./components/bar/PatronCard.vue')['default']
     BattleAttackCursor: typeof import('./components/battle/AttackCursor.vue')['default']
     BattleCapture: typeof import('./components/battle/Capture.vue')['default']

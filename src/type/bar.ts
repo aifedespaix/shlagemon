@@ -70,3 +70,17 @@ export interface BarPatron {
   /** The talk, possibly adapted to the player's progress. */
   readonly conversation: BarConversation | ((ctx: BarContext) => BarConversation)
 }
+
+/**
+ * Gossip told when the player buys a round. Bought gossips are drawn at random
+ * among the unheard ones of the bar.
+ */
+export interface BarGossip {
+  readonly id: string
+  /** Lines of the gossip; the first speaker is the one shown on the card. */
+  readonly lines: readonly (BarLine & { readonly speaker: Character })[]
+  /** Villages whose bar tells it. */
+  readonly villages: readonly VillageZoneId[] | 'all'
+  /** Only told once this zone's king is beaten (the king tells it). */
+  readonly kingZone?: SavageZoneId
+}

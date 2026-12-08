@@ -1278,6 +1278,12 @@ components:
       patrons: Bar customers
       next: Continue
       backToCounter: Back to the counter
+      counter: Counter
+      roundTitle: Buy a round
+      roundHint: 'A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}'
+      buyRound: Round
+      tooPoor: You are {missing} Shlagidolars short.
+      allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
   settings:
     AccessibilityTab:
       autoHide:
@@ -1631,6 +1637,12 @@ components:
       tip: Tip for you
       new: New
       heard: Already heard
+    DrunkChip:
+      levels:
+        '1': Tipsy
+        '2': Merry
+        '3': Drunk
+      tooltip: '{level} for {time} more. Tap to drink a coffee and sober up.'
   home:
     NewGameModal:
       title: Start a new game?
@@ -3186,6 +3198,66 @@ data:
         choices:
           fun: Ask her if she's having fun
           funReply1: Fun is not in the manifesto. But I take note of your remark. It will change nothing.
+    gossips:
+      resale:
+        line1: Sell an item back to the merchant and you only get half the price. He calls it a contribution. I call it a racket.
+      rewards:
+        line1: A zone five levels higher pays twice as much per win. I farm the first zone. On principle. I'm poor, but on principle.
+      max-rarity:
+        line1: A Shlagémon at rarity 100 gains nothing from being recaptured. Unless the new one is shiny. Then it keeps the colors. I have them all shiny. Even the ugly ones.
+      king-wins:
+        line1: A zone's king only shows up after ten wins in their zone. I did nine and went home. You can't give in to the system.
+        line2: He also quit his diet on the ninth fry.
+      dojo:
+        line1: At the Dojo you pay and your Shlagémon gains rarity while you do something else. That's handouts. I signed mine up, but that's different.
+      voters:
+        line1: Want to know the worst part? They all voted for the same thing, and they all complain about the result. Every night. On the same stool.
+      gland-cameras:
+        line1: The mayor of Veaux du Gland installed one camera per inhabitant. There are twelve of them. And a hundred and forty cameras. Apparently it's less scary.
+      gland-sign:
+        line1: The old landlord wanted to rename the village Veaux-du-Gland-of-France. The sign was too small. He had the sign enlarged. Not the village.
+      boule-pressure:
+        line1: Here the draught beer is called the Migratory Pressure. I didn't pick the name. Well, I did. But it's a joke, right.
+      boule-name:
+        line1: The bar's name? The old landlord picked it. He thought "fascist" was a kind of pistachio. He didn't change it once he understood.
+      paume-trickle:
+        line1: Here, it trickles down. The boss drinks, and whatever drips from his glass is for us. I've been waiting since 2017. It's coming.
+      paume-round:
+        line1: The round on the house is a concept here. Nobody has ever seen it, but they tell us about it every election.
+      fiente-seagulls:
+        line1: The seagulls here drink more than I do. The prefecture wants to deport them. They don't have papers, they have feathers.
+      fiente-beach:
+        line1: The mayor banned swimsuits that cover too much on the beach. He forgot to ban the seagulls that crap on them. Priorities.
+      cassos-mother:
+        line1: Everyone here lives on handouts. I'm different. My mum houses me, feeds me and does my laundry, but it's a family investment.
+      cassos-grants:
+        line1: The bar is called that because it lives on subsidies. Like big companies. Except here, we have the decency to be ashamed.
+      clito-wall:
+        line1: The wall behind the counter is a gift from King Trompe. He was supposed to pay for it. He sent us the bill. Twice.
+      clito-side:
+        line1: I'm for the wall. I don't know which side we're on, but I'm for it.
+      giga-last:
+        line1: The last round is the one we serve to the kings who end up here. They all say it's their last. They all come back.
+      giga-coin:
+        line1: The landlord was elected by the highest bidder. Etron Muscle won, in cryptocurrency. It was called the Etron Coin. It's been worthless since Tuesday.
+      lahaine-jukebox:
+        line1: I installed national preference on the jukebox. It only plays French crooners now. Even the crooners came to complain.
+      marcon-debate:
+        line1: I listened to the people during the great counter debate. Three hours of speaking. Me. The people were delighted to hear me.
+      cordonbleu-march:
+        line1: Our march for women's safety was a success. Four women, escorted by thirty hooded guys. For safety.
+      ralwing-book:
+        line1: I wrote a new volume. The big villain is someone who just wants to use the toilets. It's nine hundred pages long.
+      trompe-darts:
+        line1: I won the darts tournament. Nobody else played, but I won. Huge win. The other guy's darts were rigged. He didn't have any.
+      putain-balcony:
+        line1: The previous waiter refused to serve me. He fell off the balcony. The bar is on the ground floor. Very sad.
+      descufion-subscription:
+        line1: I launched a course teaching women to be submissive. The subscription is 49 Shlagidolars a month. I'm a traditional businesswoman.
+      muscle-rocket:
+        line1: I promised beer would be delivered by rocket before the end of the year. I didn't say which year.
+      borgne-closing:
+        line1: I consulted the customers about closing time. They said no. I took note. And I closed.
 layouts:
   NotFound:
     not-found: Page not found
@@ -3326,6 +3398,13 @@ stores:
       bankruptcy: Impending Bankruptcy
       highRoller: Interstellar High Roller
     itemDescription: Use {n} item{s} during your battles or explorations.
+    barRoundTitles:
+      '1': My round!
+      '10': Regular at the counter
+      '50': Liver in danger
+    barRoundDescription: Buy {n} round(s) at the bar.
+    barRegularTitle: Pillar of the bar
+    barRegularDescription: Hear every gossip of every bar.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
@@ -3358,6 +3437,8 @@ stores:
       normal: '{name} is back to normal!'
   multiExp:
     newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
+  bar:
+    soberUp: One strong coffee, and you sober up.
 common:
   loading: Loading…
   pleaseWait: Please wait

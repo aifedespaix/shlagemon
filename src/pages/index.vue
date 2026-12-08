@@ -10,6 +10,7 @@ const app = useAppStore()
 useEggStore()
 useDojoStore()
 useBreedingStore()
+const drunk = useDrunkEffect()
 
 /**
  * Starts playing the current zone's music if music is enabled and nothing is playing.
@@ -40,7 +41,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div id="game" class="relative h-full flex flex-col animate-fade-in select-none overflow-hidden">
+  <div
+    id="game"
+    class="relative h-full flex flex-col animate-fade-in select-none overflow-hidden"
+    :class="drunk.rootClass.value"
+    :style="drunk.rootStyle.value"
+  >
+    <div
+      v-if="drunk.vignetteOpacity.value > 0"
+      class="pointer-events-none absolute inset-0 z-50 transition-opacity duration-1000"
+      :style="{ opacity: drunk.vignetteOpacity.value, background: 'radial-gradient(ellipse at center, transparent 45%, rgb(217 119 6 / 0.55) 100%)' }"
+      aria-hidden="true"
+    />
     <LayoutHeader />
     <LayoutGameGrid class="flex-1" />
     <LayoutMobileMenu />

@@ -1,4 +1,11 @@
 fr:
+  barRoundTitles:
+    1: Ma tournée !
+    10: Habitué du zinc
+    50: Foie en danger
+  barRoundDescription: 'Payer {n} tournée(s) au bar.'
+  barRegularTitle: Pilier de comptoir
+  barRegularDescription: Entendre tous les ragots de tous les bars.
   unlocked: 'Succès déverrouillé : {title}'
   zoneShinyTitle: "{zone} : Chasseur d'arc-en-ciel"
   zoneShinyDescription: 'Capturer tous les Shlagémon de {zone} en version shiny.'
@@ -21,6 +28,13 @@ fr:
     highRoller: Flambeur intersidéral
   itemDescription: 'Utiliser {n} objet{s} pendant vos combats ou explorations.'
 en:
+  barRoundTitles:
+    1: My round!
+    10: Regular at the counter
+    50: Liver in danger
+  barRoundDescription: 'Buy {n} round(s) at the bar.'
+  barRegularTitle: Pillar of the bar
+  barRegularDescription: Hear every gossip of every bar.
   unlocked: 'Achievement unlocked: {title}'
   zoneShinyTitle: '{zone}: Rainbow Hunter'
   zoneShinyDescription: 'Capture every Shlagémon in {zone} in shiny form.'

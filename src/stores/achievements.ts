@@ -20,6 +20,8 @@ export type AchievementEvent
     | { type: 'item-used' }
     | { type: 'king-defeated' }
     | { type: 'minigame-win' }
+    | { type: 'bar-round' }
+    | { type: 'bar-all-gossips' }
 
 export const useAchievementsStore = defineStore('achievements', () => {
   const game = useGameStore()
@@ -38,6 +40,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
     kings: 0,
     shiny: 0,
     minigameWins: 0,
+    barRounds: 0,
   })
 
   const unlocked = useLocalStorage<Record<string, number>>(
@@ -59,6 +62,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
     counters.kings = 0
     counters.shiny = 0
     counters.minigameWins = 0
+    counters.barRounds = 0
     unlocked.value = {}
     lastSeenCount.value = 0
   }
@@ -223,6 +227,27 @@ export const useAchievementsStore = defineStore('achievements', () => {
     defs.push(def)
     defMap[def.id] = def
   })
+
+  const barRoundThresholds = [1, 10, 50]
+  barRoundThresholds.forEach((n) => {
+    const def = {
+      id: `bar-round-${n}`,
+      title: `stores.achievements.barRoundTitles.${n}`,
+      description: 'stores.achievements.barRoundDescription',
+      descriptionParams: { n },
+      icon: 'game-icons:beer-stein',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const barRegular = {
+    id: 'bar-all-gossips',
+    title: 'stores.achievements.barRegularTitle',
+    description: 'stores.achievements.barRegularDescription',
+    icon: 'game-icons:drinking',
+  }
+  defs.push(barRegular)
+  defMap[barRegular.id] = barRegular
 
   const kingThresholds = [1, 2, 3, 4, 5, 6, 7]
   kingThresholds.forEach((n) => {
@@ -397,6 +422,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
       case 'minigame-win':
         counters.minigameWins += 1
         break
+      case 'bar-round':
+        counters.barRounds += 1
+        break
+      case 'bar-all-gossips':
+        unlock('bar-all-gossips')
+        break
     }
   }
 
@@ -408,29 +439,31 @@ export const useAchievementsStore = defineStore('achievements', () => {
   }
 
   const thresholdMap = {
-    money: moneyThresholds,
-    capture: captureThresholds,
-    avg: levelThresholds,
-    win: winThresholds,
-    stronger: winThresholds,
-    loss: lossThresholds,
-    item: itemThresholds,
-    king: kingThresholds,
-    shiny: shinyThresholds,
-    minigame: minigameThresholds,
+    'money': moneyThresholds,
+    'capture': captureThresholds,
+    'avg': levelThresholds,
+    'win': winThresholds,
+    'stronger': winThresholds,
+    'loss': lossThresholds,
+    'item': itemThresholds,
+    'king': kingThresholds,
+    'shiny': shinyThresholds,
+    'minigame': minigameThresholds,
+    'bar-round': barRoundThresholds,
   } as const
 
   const thresholdCounters = computed(() => ({
-    money: game.shlagidolar,
-    capture: counters.captures,
-    avg: dex.averageLevel,
-    win: counters.wins,
-    stronger: counters.winsStronger,
-    loss: counters.losses,
-    item: counters.itemsUsed,
-    king: counters.kings,
-    shiny: counters.shiny,
-    minigame: counters.minigameWins,
+    'money': game.shlagidolar,
+    'capture': counters.captures,
+    'avg': dex.averageLevel,
+    'win': counters.wins,
+    'stronger': counters.winsStronger,
+    'loss': counters.losses,
+    'item': counters.itemsUsed,
+    'king': counters.kings,
+    'shiny': counters.shiny,
+    'minigame': counters.minigameWins,
+    'bar-round': counters.barRounds,
   }))
 
   watch(thresholdCounters, (vals) => {

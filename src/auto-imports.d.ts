@@ -69,6 +69,7 @@ declare global {
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
   const getValidColumns: typeof import('./composables/useConnectFour').getValidColumns
+  const gossipsAt: typeof import('./stores/bar').gossipsAt
   const h: typeof import('vue').h
   const ignorableWatch: typeof import('@vueuse/core').ignorableWatch
   const inject: typeof import('vue').inject
@@ -241,6 +242,7 @@ declare global {
   const useDojoStore: typeof import('./stores/dojo').useDojoStore
   const useDraggable: typeof import('@vueuse/core').useDraggable
   const useDropZone: typeof import('@vueuse/core').useDropZone
+  const useDrunkEffect: typeof import('./composables/useDrunkEffect').useDrunkEffect
   const useEggBoxStore: typeof import('./stores/eggBox').useEggBoxStore
   const useEggHatchModalStore: typeof import('./stores/eggHatchModal').useEggHatchModalStore
   const useEggMonsModalStore: typeof import('./stores/eggMonsModal').useEggMonsModalStore
@@ -523,7 +525,7 @@ declare global {
   export type { ArenaResult, ArenaSpeed, DuelResult } from './stores/arena'
   import('./stores/arena')
   // @ts-ignore
-  export type { BarSeat } from './stores/bar'
+  export type { BarSeat, BarRoundResult } from './stores/bar'
   import('./stores/bar')
   // @ts-ignore
   export type { AttackResult } from './stores/battle'
@@ -642,6 +644,7 @@ declare module 'vue' {
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getCurrentWatcher: UnwrapRef<typeof import('vue')['getCurrentWatcher']>
     readonly getValidColumns: UnwrapRef<typeof import('./composables/useConnectFour')['getValidColumns']>
+    readonly gossipsAt: UnwrapRef<typeof import('./stores/bar')['gossipsAt']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
@@ -811,6 +814,7 @@ declare module 'vue' {
     readonly useDojoStore: UnwrapRef<typeof import('./stores/dojo')['useDojoStore']>
     readonly useDraggable: UnwrapRef<typeof import('@vueuse/core')['useDraggable']>
     readonly useDropZone: UnwrapRef<typeof import('@vueuse/core')['useDropZone']>
+    readonly useDrunkEffect: UnwrapRef<typeof import('./composables/useDrunkEffect')['useDrunkEffect']>
     readonly useEggBoxStore: UnwrapRef<typeof import('./stores/eggBox')['useEggBoxStore']>
     readonly useEggHatchModalStore: UnwrapRef<typeof import('./stores/eggHatchModal')['useEggHatchModalStore']>
     readonly useEggMonsModalStore: UnwrapRef<typeof import('./stores/eggMonsModal')['useEggMonsModalStore']>

@@ -37,6 +37,7 @@ const currentBallCount = computed(() => ballStore.current
         class="i-mdi:emoticon-sick text-red-500"
       />
     </span>
+    <BarDrunkChip />
     <UiStatChip :tooltip="exact('shlagidolar', game.shlagidolar)">
       <UiCurrencyAmount :amount="game.shlagidolar" currency="shlagidolar" compact no-tooltip />
     </UiStatChip>

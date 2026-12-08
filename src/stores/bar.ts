@@ -1,8 +1,13 @@
-import type { BarContext, BarConversation, BarPatron } from '~/type/bar'
+import type { BarContext, BarConversation, BarGossip, BarPatron } from '~/type/bar'
 import type { SavageZone, SavageZoneId, VillageZoneId } from '~/type/zone'
 import { defineStore } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
+import { barGossips } from '~/data/bar/gossips'
 import { barPatrons } from '~/data/bar/patrons'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
+import { addDrink, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
 
 /** A patron sitting at a bar now, with the talk they would have. */
 export interface BarSeat {
@@ -54,11 +59,42 @@ export function seatPatrons(
 }
 
 /**
- * Village bars: who sits there, and which talks the player already heard.
+ * Gossips told at a bar now: the bar's own, the shared ones, and those of the
+ * kings already beaten.
+ */
+export function gossipsAt(
+  gossips: readonly BarGossip[],
+  villageId: VillageZoneId,
+  isKingDefeated: (zoneId: SavageZoneId) => boolean,
+): BarGossip[] {
+  return gossips.filter(g =>
+    (g.villages === 'all' || g.villages.includes(villageId))
+    && (!g.kingZone || isKingDefeated(g.kingZone)),
+  )
+}
+
+/** Outcome of a round: the gossip told, or `null` when the bar has none left. */
+export interface BarRoundResult {
+  readonly gossip: BarGossip | null
+}
+
+/**
+ * Village bars: who sits there, which talks the player already heard, the
+ * rounds and the drunkenness they cause.
  */
 export const useBarStore = defineStore('bar', () => {
   /** Conversation ids the player listened to until the end. */
   const heard = ref<Record<string, boolean>>({})
+  /** Gossips already bought with a round. */
+  const gossipHeard = ref<Record<string, boolean>>({})
+  /** Time at which the player sobers up (epoch ms), 0 when sober. */
+  const drunkUntil = ref(0)
+  const now = ref(new Date())
+  useIntervalFn(() => {
+    now.value = new Date()
+  }, 1000)
+
+  const game = useGameStore()
 
   const dex = useShlagedexStore()
   const wildLevel = useWildLevelStore()
@@ -108,20 +144,84 @@ export const useBarStore = defineStore('bar', () => {
     heard.value[conversationId] = true
   }
 
+  /** Price of a round, growing with the player's progress. */
+  const roundPrice = computed(() => priceOfRound(wildLevel.highestWildLevel))
+  const canAffordRound = computed(() => game.shlagidolar >= roundPrice.value)
+
+  /** Drunk level, from sober (0) to drunk (3). */
+  const drunkLevel = computed(() => drunkLevelAt(drunkUntil.value, now.value.getTime()))
+  /** Seconds left before sobering up. */
+  const drunkSecondsLeft = computed(() => Math.max(0, Math.ceil((drunkUntil.value - now.value.getTime()) / 1000)))
+
+  /** Gossips told at the bar of a village. */
+  function gossips(villageId: VillageZoneId): BarGossip[] {
+    return gossipsAt(barGossips, villageId, id => progress.isKingDefeated(id))
+  }
+
+  /** How many of a bar's gossips the player heard. */
+  function gossipProgress(villageId: VillageZoneId) {
+    const list = gossips(villageId)
+    return { heard: list.filter(g => gossipHeard.value[g.id]).length, total: list.length }
+  }
+
+  /**
+   * Pay a round: the player drinks one more glass and hears a gossip not
+   * heard yet, drawn at random.
+   *
+   * @returns The result, or `null` when the player cannot pay.
+   */
+  function buyRound(villageId: VillageZoneId): BarRoundResult | null {
+    if (!canAffordRound.value)
+      return null
+    game.addShlagidolar(-roundPrice.value)
+    drunkUntil.value = addDrink(drunkUntil.value, Date.now())
+    now.value = new Date()
+
+    const list = gossips(villageId)
+    const id = pickGossip(list.map(g => g.id), gossipHeard.value)
+    const gossip = list.find(g => g.id === id) ?? null
+    if (gossip)
+      gossipHeard.value[gossip.id] = true
+    notifyAchievement({ type: 'bar-round' })
+    if (barGossips.every(g => gossipHeard.value[g.id]))
+      notifyAchievement({ type: 'bar-all-gossips' })
+    return { gossip }
+  }
+
+  /** A strong coffee: the player sobers up at once. */
+  function soberUp() {
+    if (!drunkUntil.value)
+      return
+    drunkUntil.value = 0
+    toast(i18n.global.t('stores.bar.soberUp'))
+  }
+
   function reset() {
     heard.value = {}
+    gossipHeard.value = {}
+    drunkUntil.value = 0
   }
 
   return {
     heard,
+    gossipHeard,
+    drunkUntil,
     context,
     seats,
     unheardCount,
     markHeard,
+    roundPrice,
+    canAffordRound,
+    drunkLevel,
+    drunkSecondsLeft,
+    gossips,
+    gossipProgress,
+    buyRound,
+    soberUp,
     reset,
   }
 }, {
   persist: {
-    pick: ['heard'],
+    pick: ['heard', 'gossipHeard', 'drunkUntil'],
   },
 })

@@ -58,3 +58,27 @@ html.reduce-motion *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 1ms !important;
 }
+
+/* Ivresse du bar : l'écran tangue (amplitude via --drunk-amp, voir useDrunkEffect). */
+.drunk-sway {
+  transform-origin: 50% 60%;
+  animation: drunk-sway 7s ease-in-out infinite;
+}
+
+@keyframes drunk-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  25% {
+    transform: rotate(calc(var(--drunk-amp, 0) * 1deg))
+      translate(calc(var(--drunk-amp, 0) * 6px), calc(var(--drunk-amp, 0) * -3px));
+  }
+  50% {
+    transform: rotate(calc(var(--drunk-amp, 0) * -0.3deg)) translate(0, calc(var(--drunk-amp, 0) * 4px));
+  }
+  75% {
+    transform: rotate(calc(var(--drunk-amp, 0) * -1deg))
+      translate(calc(var(--drunk-amp, 0) * -6px), calc(var(--drunk-amp, 0) * -2px));
+  }
+}

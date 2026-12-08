@@ -1281,6 +1281,12 @@ components:
       patrons: Clients du bar
       next: Continuer
       backToCounter: Retour au comptoir
+      counter: Comptoir
+      roundTitle: Payer une tournée
+      roundHint: 'Un verre pour toi, un ragot pour tes oreilles. Ragots entendus ici : {heard} / {total}'
+      buyRound: Tournée
+      tooPoor: Il te manque {missing} Shlagidolars.
+      allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
   settings:
     AccessibilityTab:
       autoHide:
@@ -1634,6 +1640,12 @@ components:
       tip: Conseil pour toi
       new: Nouveau
       heard: Déjà écouté
+    DrunkChip:
+      levels:
+        '1': Pompette
+        '2': Éméché
+        '3': Bourré
+      tooltip: '{level}, encore {time}. Touche pour boire un café et dessaouler.'
   home:
     NewGameModal:
       title: Recommencer une nouvelle partie ?
@@ -3182,6 +3194,66 @@ data:
         choices:
           fun: Lui demander si elle s'amuse
           funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
+    gossips:
+      resale:
+        line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Il appelle ça une contribution. Moi j'appelle ça un racket.
+      rewards:
+        line1: Une zone cinq niveaux plus haut, ça paie le double par victoire. Moi je farme la première zone. Par principe. Je suis pauvre, mais par principe.
+      max-rarity:
+        line1: Un Shlagémon à 100 de rareté, le recapturer ne sert plus à rien. Sauf s'il tombe en shiny. Là, il garde la couleur. Moi je les ai tous en shiny. Même les moches.
+      king-wins:
+        line1: Le roi d'une zone se montre qu'après dix victoires dans sa zone. Moi j'en ai fait neuf, et je suis rentré. Faut pas céder au système.
+        line2: Il a aussi arrêté le régime à la neuvième frite.
+      dojo:
+        line1: Le Dojo, tu paies et ton Shlagémon gagne de la rareté pendant que tu fais autre chose. C'est de l'assistanat. J'y ai inscrit les miens, mais c'est pas pareil.
+      voters:
+        line1: Tu veux savoir le pire ? Ils ont tous voté pour la même chose, et ils se plaignent tous du résultat. Chaque soir. Au même tabouret.
+      gland-cameras:
+        line1: Le maire de Veaux du Gland a fait installer une caméra par habitant. Ils sont douze. Les caméras, cent quarante. Ça fait moins peur, paraît-il.
+      gland-sign:
+        line1: L'ancien patron voulait rebaptiser le village Veaux-du-Gland-de-France. Le panneau était trop petit. Il a fait agrandir le panneau. Pas le village.
+      boule-pressure:
+        line1: Ici, la bière pression s'appelle la Pression Migratoire. C'est pas moi qui ai choisi le nom. Enfin si. Mais c'est de l'humour, hein.
+      boule-name:
+        line1: Le nom du bar ? C'est l'ancien patron qui l'a choisi. Il croyait que « fachiste » c'était une sorte de pistache. Il a pas changé quand il a compris.
+      paume-trickle:
+        line1: Ici, on ruisselle. Le patron boit, et ce qui coule de son verre, c'est pour nous. J'attends depuis 2017. Ça va venir.
+      paume-round:
+        line1: La tournée générale, ici, c'est un concept. Personne ne l'a jamais vue, mais on nous en parle à chaque élection.
+      fiente-seagulls:
+        line1: Les mouettes d'ici boivent plus que moi. La préfecture veut les expulser. Elles ont pas de papiers, elles ont des plumes.
+      fiente-beach:
+        line1: Le maire a interdit les maillots trop couvrants sur la plage. Il a oublié d'interdire les mouettes qui chient dessus. Priorités.
+      cassos-mother:
+        line1: Tous des assistés, ici. Moi c'est différent. Ma mère me loge, me nourrit et me lave mon linge, mais c'est un investissement familial.
+      cassos-grants:
+        line1: Le bar s'appelle comme ça parce qu'il vit de subventions. Comme les grandes entreprises. Sauf qu'ici, on a la décence d'avoir honte.
+      clito-wall:
+        line1: Le mur derrière le comptoir, c'est un cadeau du roi Trompe. Il devait le payer. Il nous a envoyé la facture. Deux fois.
+      clito-side:
+        line1: Moi je suis pour le mur. Je sais pas de quel côté on est, mais je suis pour.
+      giga-last:
+        line1: Le dernier verre, c'est celui qu'on sert aux rois qui finissent ici. Ils disent tous que c'est le dernier. Ils reviennent tous.
+      giga-coin:
+        line1: Le patron a été élu au plus offrant. Etron Muscle a gagné, en cryptomonnaie. La monnaie s'appelait l'Étron Coin. Elle vaut plus rien depuis mardi.
+      lahaine-jukebox:
+        line1: J'ai fait installer la préférence nationale sur le juke-box. Il ne passe plus que du Sardou. Même Sardou est venu se plaindre.
+      marcon-debate:
+        line1: J'ai écouté le peuple pendant le grand débat du comptoir. Trois heures de parole. Moi. Le peuple était très content de m'entendre.
+      cordonbleu-march:
+        line1: Notre marche pour la sécurité des femmes était un succès. Quatre femmes, encadrées par trente types cagoulés. Pour la sécurité.
+      ralwing-book:
+        line1: J'ai écrit un nouveau tome. Le grand méchant est quelqu'un qui veut juste aller aux toilettes. Il fait neuf cents pages.
+      trompe-darts:
+        line1: J'ai gagné le tournoi de fléchettes. Personne d'autre n'a joué, mais j'ai gagné. Énorme victoire. Les fléchettes de l'autre étaient truquées. Il n'en avait pas.
+      putain-balcony:
+        line1: Le serveur précédent a refusé de me servir. Il est tombé du balcon. Le bar est de plain-pied. C'est très triste.
+      descufion-subscription:
+        line1: J'ai lancé une formation pour apprendre aux femmes à être soumises. L'abonnement est à 49 Shlagidolars par mois. Je suis une femme d'affaires traditionnelle.
+      muscle-rocket:
+        line1: J'ai promis que la bière serait livrée par fusée avant la fin de l'année. Je n'ai pas précisé laquelle.
+      borgne-closing:
+        line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -3322,6 +3394,13 @@ stores:
       bankruptcy: Banqueroute imminente
       highRoller: Flambeur intersidéral
     itemDescription: Utiliser {n} objet{s} pendant vos combats ou explorations.
+    barRoundTitles:
+      '1': Ma tournée !
+      '10': Habitué du zinc
+      '50': Foie en danger
+    barRoundDescription: Payer {n} tournée(s) au bar.
+    barRegularTitle: Pilier de comptoir
+    barRegularDescription: Entendre tous les ragots de tous les bars.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !
@@ -3354,6 +3433,8 @@ stores:
       normal: '{name} redevient normal !'
   multiExp:
     newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
+  bar:
+    soberUp: Un café bien serré, et tu dessaoules.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

@@ -3,12 +3,24 @@ fr:
   exit: Quitter le bar
   intro: Assieds-toi et écoute les clients. Ceux qui ont un conseil pour toi sont signalés.
   patrons: Clients du bar
+  counter: Comptoir
   next: Continuer
   backToCounter: Retour au comptoir
+  roundTitle: Payer une tournée
+  roundHint: 'Un verre pour toi, un ragot pour tes oreilles. Ragots entendus ici : {heard} / {total}'
+  buyRound: Tournée
+  tooPoor: 'Il te manque {missing} Shlagidolars.'
+  allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
 en:
   title: Bar
   exit: Leave the bar
   intro: Take a seat and listen to the customers. The ones with a tip for you are highlighted.
   patrons: Bar customers
+  counter: Counter
   next: Continue
   backToCounter: Back to the counter
+  roundTitle: Buy a round
+  roundHint: 'A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}'
+  buyRound: Round
+  tooPoor: 'You are {missing} Shlagidolars short.'
+  allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
