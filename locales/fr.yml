@@ -1537,6 +1537,27 @@ components:
       unequipItemTooltip: Déséquiper cet objet
       debug:
         shiny: Basculer le shiny
+      level: Niveau {n}
+      sex:
+        male: Mâle
+        female: Femelle
+      shiny: Shiny
+      multiExp: Multi-EXP
+      busy: Occupé
+      xp: Expérience
+      maxLevel: Niveau max
+      stats: Statistiques
+      implants: Implants
+      evolution: Évolution
+      evolveProgress: Niveau {level} / {target}
+      evolveReady: Prêt à évoluer
+      heldItem: Objet tenu
+      noItem: Aucun objet équipé
+      equip: Équiper
+      history: Historique
+      firstCatchLabel: Première capture
+      obtainedLabel: Obtenu
+      setMain: Définir comme principal
     DexInfo:
       hp: PV
       attack: Attaque

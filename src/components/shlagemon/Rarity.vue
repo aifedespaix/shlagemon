@@ -3,7 +3,7 @@ const props = defineProps<{ rarity: number, small?: boolean }>()
 
 const classes = computed(() => {
   const unocss: string[] = []
-  unocss.push('text-grey-900 dark:text-grey-300')
+  unocss.push('text-gray-900 dark:text-gray-300')
   if (props.small) {
     unocss.push('text-xs w-6 h-6')
   }
@@ -11,7 +11,7 @@ const classes = computed(() => {
     unocss.push('w-10 h-10')
   }
   if (props.rarity < 10) {
-    unocss.push('bg-grey-300 bg-dark:grey-800')
+    unocss.push('bg-gray-300 dark:bg-gray-800')
   }
   else if (props.rarity < 50) {
     unocss.push('bg-blue-300 dark:bg-blue-800')

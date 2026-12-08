@@ -1530,6 +1530,27 @@ components:
       unequipItemTooltip: Unequip this item
       debug:
         shiny: Toggle shiny
+      level: Level {n}
+      sex:
+        male: Male
+        female: Female
+      shiny: Shiny
+      multiExp: Multi-EXP
+      busy: Busy
+      xp: Experience
+      maxLevel: Max level
+      stats: Stats
+      implants: Implants
+      evolution: Evolution
+      evolveProgress: Level {level} / {target}
+      evolveReady: Ready to evolve
+      heldItem: Held item
+      noItem: No item equipped
+      equip: Equip
+      history: History
+      firstCatchLabel: First capture
+      obtainedLabel: Obtained
+      setMain: Set as main
     DexInfo:
       hp: HP
       attack: Attack
