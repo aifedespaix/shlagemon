@@ -16,6 +16,7 @@ declare global {
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const EffectScope: typeof import('vue').EffectScope
+  const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
@@ -600,6 +601,7 @@ declare module 'vue' {
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
+    readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>

@@ -1,0 +1,18 @@
+fr:
+  name: Shlagipédia
+  tagline: L'encyclopédie libre que tout le monde peut modifier. Surtout Étron Muscle. Les règles cachées du jeu, vérifiées, puis contestées.
+  homeSlug: Accueil
+  back: Page précédente
+  forward: Page suivante
+  home: Accueil
+  articles: Articles
+  from: Un article de Shlagipédia, l'encyclopédie qui n'a pas d'avis (mais ses lecteurs, si).
+en:
+  name: Shlagipedia
+  tagline: The free encyclopedia anyone can edit. Especially Étron Muscle. The game's hidden rules, checked, then disputed.
+  homeSlug: Main_Page
+  back: Previous page
+  forward: Next page
+  home: Home
+  articles: Articles
+  from: From Shlagipedia, the encyclopedia with no opinion (its readers have plenty).

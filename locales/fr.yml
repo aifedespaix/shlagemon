@@ -1723,6 +1723,8 @@ components:
         trash: Corbeille
         mines: Démineur de bouses
         etron: Étron Coin
+        x: X
+        wiki: Shlagipédia
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -1738,6 +1740,7 @@ components:
           note: Supprimé « par sécurité ».
         empty: Vider la corbeille
         refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
+      newPost: A posté sur X.
     Window:
       minimize: Réduire
       close: Fermer
@@ -1799,6 +1802,23 @@ components:
       record: Nouveau record !
       lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
       hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
+    Wiki:
+      name: Shlagipédia
+      tagline: L'encyclopédie libre que tout le monde peut modifier. Surtout Étron Muscle. Les règles cachées du jeu, vérifiées, puis contestées.
+      homeSlug: Accueil
+      back: Page précédente
+      forward: Page suivante
+      home: Accueil
+      articles: Articles
+      from: Un article de Shlagipédia, l'encyclopédie qui n'a pas d'avis (mais ses lecteurs, si).
+    X:
+      trends: Tendances pour toi
+      feed: Fil d'actualité
+      empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
+      verified: Compte certifié (coche payante)
+      new: Nouveau
+      reposts: '{n} reposts'
+      like: J'aime, {n}
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -3575,6 +3595,32 @@ data:
           line1: J'ai tweeté que les Shlagémons Eau menaçaient notre civilisation. Quarante mille réponses.
           line2: Toutes négatives. Mais quarante mille. En nombre, c'est un plébiscite.
           line3: Elle a supprimé le tweet. Puis elle l'a reposté. Puis supprimé. C'est son cardio.
+      ondejeune:
+        teaser: Ex-reine de la Plaine Kékette. Elle te doit un petit déj.
+        intro:
+          line1: Coucou. Ouais, c'est moi, l'ancienne reine de la Plaine Kékette. Ils m'ont remplacée par un mec qui crie à la télé. Grave.
+          line2: Moi je capture à PV pleins. Je lance la ball direct, comme on trempe un croissant entier dans le café. Ça rentre jamais, c'est de ouf.
+          line3: À PV pleins, la chance de capture est nulle, ma grande. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur.
+          choices:
+            breakfast: Lui rappeler le petit déj promis
+            breakfastReply1: Demain. Promis. Comme hier.
+        eggs:
+          line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
+          line2: J'ai mis mon Shlagémon le plus rare. L'œuf a coûté une blinde. Je l'ai même pas mangé.
+          line3: Heureusement. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
+      caillou:
+        teaser: Ancien roi du Bois de Bouffon. Allergique aux cheveux des autres.
+        intro:
+          line1: Ici, c'est ma street. Enfin, c'était. Ils m'ont remplacé par un coach qui vend des formations. Lui, il a même pas de cheveux non plus, c'est déjà ça.
+          line2: Moi, à mon époque, tu défiais le roi direct. Tu débarquais, t'avais des cheveux, je te bloquais.
+          line3: Aujourd'hui, un roi n'accepte le combat qu'après dix victoires dans sa zone. Et Caillou bloquait surtout la porte des toilettes.
+          choices:
+            hair: Remettre ta mèche en place
+            hairReply1: Arrête ça. Tout de suite. Je vais me faire un shampoing. Pour rien. Par principe.
+        click:
+          line1: Tu sais ce que je fais quand je m'énerve ? Je tape. Je tape sur l'écran. Mille fois par seconde.
+          line2: L'ennemi prend rien de plus. C'est truqué. Comme les shampoings.
+          line3: Cliquer sur l'ennemi pendant le combat ajoute des coups, un cinquième d'un coup normal chacun. Mais le jeu compte cinq clics par seconde au plus. Au-delà, tu tapes dans le vide.
     gossips:
       resale:
         line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Moi aussi je déclare que la moitié. Au fisc. Lui, on l'appelle commerçant. Moi, on m'a appelé détenu.
@@ -3680,6 +3726,93 @@ data:
         subject: Ton compte X est suspendu
         body1: Ton compte a été suspendu pour avoir battu le propriétaire de la plateforme. C'est de la liberté d'expression. La mienne.
         body2: Pour le réactiver, passe à X Premium. La coche bleue, 8 Shlagidolars par mois, et le droit de me répondre (en sourdine).
+    wiki:
+      capture:
+        title: Capture
+        banner: La neutralité de cet article est contestée par Gérard Despoivrieu, qui « insiste ».
+        p1: La chance de capture dépend d'abord des PV qui restent à la cible. À PV pleins, elle est nulle. Plus la cible est affaiblie, plus la ball a de chances de prendre.
+        p2: La rareté rend la capture plus difficile. Un Shlagémon de rareté 100 est quatre fois plus dur à capturer qu'un Shlagémon de rareté 1.
+        p3: Chaque ball a un niveau maximum. La Shlageball ne capture plus rien au-dessus du niveau {shlageballMax}, la Super-Shlageball au-dessus du niveau {superMax}. Au-delà, il faut l'Hyper-Shlageball. Quand c'est non, c'est non.
+        p4: La Master-Shlag capture à coup sûr, sauf les légendaires, qui gardent une petite chance d'y échapper. [réf. nécessaire selon Pascal Proute]
+      rarity:
+        title: Rareté
+        banner: Cet article a été qualifié de « grand remplacement » par Éric Zemmerde. Plusieurs fois.
+        p1: Chaque Shlagémon a une rareté de 1 à 100. Plus elle est haute, plus il est fort.
+        p2: Recapturer un Shlagémon que tu as déjà lui donne de la rareté, un point au minimum, ou directement la rareté du sauvage capturé si elle est plus haute. En échange, il perd autant de niveaux, son XP repart de zéro et il est soigné.
+        p3: La rareté des sauvages dépend de la zone sauvage la plus haute que tu as débloquée, pas de celle où tu chasses. Recapturer dans les petites zones est donc plus facile, et tout aussi rentable.
+        p4: À rareté 100, une recapture ne sert plus qu'à obtenir la version shiny.
+      kings:
+        title: Rois de zone
+        banner: Pascal Proute exige un droit de réponse. Il l'exerce depuis deux heures.
+        p1: Un roi n'accepte le combat qu'après {fights} victoires dans sa zone.
+        p2: "Les rois n'alignent jamais de déchets : la rareté de leurs Shlagémons ne descend jamais à plus de {gap} points sous le niveau de ta zone sauvage la plus haute. C'est pour ça qu'il faut recapturer avant de les défier."
+        p3: L'équipe d'un roi est tirée quand tu le défies, et tu la vois avant le combat. Si tu perds et réessaies, c'est la même équipe. Si tu pars et reviens, il en tire une nouvelle.
+      multiExp:
+        title: Multi-EXP
+        banner: François Filou dénonce un « assistanat d'État ». Tous ses Shlagémons en bénéficient.
+        p1: Le Multi-EXP s'obtient en battant l'arène du Village Paume. Ton Shlagémon actif combat, et ceux de ta liste touchent une part de l'XP sans combattre.
+        p2: La liste commence avec une place. Chaque objectif rempli (captures, rois battus, badges, shiny, rareté 100) en ouvre une de plus, jusqu'à onze.
+        p3: Avec une seule place, ton receveur touche la moitié de l'XP. Chaque place en plus agrandit la part à partager, sans jamais dépasser la moitié de l'XP pour un seul Shlagémon. Ouvrir une place ne ralentit donc jamais ta liste.
+      dex:
+        title: Bonus de Shlagédex
+        banner: Nadine Moranus a demandé que certaines espèces soient retirées de cet article.
+        p1: Le bonus d'équipe augmente les dégâts que tu infliges et réduit ceux que tu subis, pour tous tes Shlagémons.
+        p2: Il dépend de deux choses, le niveau moyen de tes Shlagémons et la part des espèces capturées parmi celles que tu peux atteindre. Par exemple, avec un niveau moyen de 50 et toutes les espèces atteignables, il vaut +10 %.
+        p3: Chaque nouvelle espèce compte, même celle que tu trouves moche. Surtout celle-là.
+      battle:
+        title: Combat
+        banner: Jordan Bavardella a jugé cet article « trop long, pas lu ».
+        p1: Ton Shlagémon attaque tout seul, mais tu peux aussi cliquer sur l'ennemi. Un clic inflige un cinquième d'un coup normal, et le jeu compte au plus cinq clics par seconde. Cliquer plus vite ne sert à rien, à part au poignet.
+        p2: Un Shlagémon shiny tape 15 % plus fort.
+        p3: Avec la musique activée, les coups font 10 % de dégâts en plus. Pour tout le monde, l'ennemi compris. [réf. nécessaire]
+      breeding:
+        title: Élevage
+        banner: François Filou y voit un « assistanat reproductif ». Il a quand même pris trois œufs.
+        p1: L'élevage du Village Cassos-Land produit un œuf à partir d'un de tes Shlagémons. L'œuf est du type principal du parent et garde sa rareté.
+        p2: 'Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100.'
+        p3: L'élevage dure {minutes} minutes. Ensuite, il faut encore attendre l'éclosion, d'autant plus longue que l'œuf est rare.
+      cybercafe:
+        title: Cybercafé
+        banner: Article sponsorisé par l'établissement. Paiement en liquide.
+        p1: Le prix d'une tournée vaut à peu près cinq victoires dans ta zone sauvage la plus haute. Elle met un ragot pas encore entendu dans le groupe du comptoir.
+        p2: Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu'à {levels} niveaux d'ivresse. Un café, en touchant l'indicateur, te dessoûle d'un coup.
+        p3: Le démineur de bouses paie une prime une fois par jour et par niveau, de {easy} à {hard} tournées selon la difficulté.
+      etron:
+        title: Étron Coin
+        banner: Cet article a été racheté par Étron Muscle. Il s'appelle désormais X.
+        p1: Le cours de l'Étron Coin bouge toutes les dix secondes, même quand tu ne joues pas. Chaque mouvement est indépendant des précédents, et Étron Muscle provoque de temps en temps des hausses et des krachs.
+        p2: 'Chaque achat et chaque vente coûte {fee} % de frais, et le cours a tendance à baisser. Aucune stratégie ne bat le marché : en moyenne, on y perd.'
+        p3: Si le cours s'effondre trop bas, la monnaie migre vers une nouvelle version et les anciens jetons ne valent plus rien. C'était un test.
+    x:
+      posts:
+        king-plaine-kekette: Je viens de perdre contre un dresseur de niveau ridicule. Est-ce qu'on a encore le droit de dire qu'il a triché ? JE POSE LA QUESTION. On en parle ce soir, juste après la pub.
+        king-bois-de-bouffon: "J'ai perdu ? Non. La Matrice a perdu. Un Top G ne perd pas, il pivote. Formation « Perdre comme un mâle alpha » : 49,99 par mois, lien en bio."
+        king-ravin-fesse-molle: Défaite au Ravin Fesse-Molle. Je demande un recomptage des PV. Les Shlagémons de souche d'abord, y compris au moment du KO.
+        king-precipice-nanard: J'ai écouté ce dresseur. J'ai entendu sa victoire. J'ai donc décidé, seul et en responsabilité, que ce combat n'avait pas eu lieu.
+        king-marais-moudugenou: "🚨 EXCLU : j'ai perdu VOLONTAIREMENT (c'est CONFIRMÉ, ou pas). La vraie raison dans ma vidéo de 47 minutes. Code SIPHA10 sur le booster à 89 €."
+        king-route-du-nawak: Agressée par un dresseur ! Bon, battue loyalement dans un combat que j'avais demandé. Mais il avait une tête louche.
+        king-vallee-des-chieurs: On veut me faire taire. Je viens de perdre un combat et je le dis à 14 millions de personnes. Ce silence est assourdissant.
+        king-trou-du-bide: J'ai GAGNÉ ce combat. Énorme victoire, la plus grande de l'histoire. Les PV ont été truqués par la gauche radicale. Le dresseur sera gracié quand même. FAKE NEWS !
+        king-route-so-dom: Les filles, une vraie femme sait perdre avec grâce et rentrer au foyer. Je vous explique tout dans ma masterclass de quatre heures (97 €), tournée depuis un bar.
+        king-lac-aux-relous: Ce n'était pas une défaite. C'était un retrait de bonne volonté. L'arène reste historiquement à nous. Les commentaires sont fermés, comme les fenêtres.
+        king-mont-kouillasse: Je n'ai pas perdu. J'ai testé la défaite, 420 % plus efficace que prévu. Au fait, j'ai racheté le Mont Kouillasse. Il s'appelle X.
+        king-paturage-crado: Je prends note de ma défaite. Elle ne changera rien. Le résultat du combat est adopté sans vote.
+        king-cratere-des-legends: Le Duc a pas perdu, le Duc a laissé gagner. Classe. Ceux qui disent le contraire, je tweete sur vous jusqu'à 4 h du mat.
+        balkanaille-hiring: Le cyber recrute ! Serveur ou serveuse, paiement en liquide, contrat au nom de ma femme. Pas de questions, pas de fiche de paie.
+        bavardella-announce: Grosse annonce demain sur ma vision des Shlagémons. Activez les notifications. (Annonce reportée à une date ultérieure.)
+        moranus-water: Les Shlagémons Eau, c'est pas chez nous. [Supprimé] [Reposté] [Supprimé] [Reposté]
+        zemmerde-book: Mon treizième tome sort. 1 400 pages pour démontrer que le Shlagédex était plus beau avant. Personne n'a lu les douze premiers, preuve qu'ils sont censurés.
+        despoivrieu-moscow: Coucou de Moscou ! 🍷 Vladimir m'a prêté une datcha. Elle a beaucoup de fenêtres. Je reste au rez-de-chaussée.
+      trends:
+        capture: À PV pleins, aucune ball ne prend. Affaiblis d'abord.
+        balls: Shlageball jusqu'au niveau {shlageballMax}, Super jusqu'au {superMax}, puis Hyper.
+        recapture: La recapture rend plus rare. Les rois adorent les rares.
+        multiExp: François Filou s'indigne. Le Multi-EXP s'obtient à l'arène du Village Paume.
+        dex: Chaque espèce capturée renforce toute ton équipe.
+        breeding: Les œufs de l'élevage gardent la rareté du parent.
+        music: La musique fait taper plus fort. Tout le monde.
+        etron: Le cours monte, le cours s'effondre. Devine qui gagne.
+        cybercafe: Un verre, un ragot. Et une gueule de bois de deux minutes.
   trainerLines:
     prof-merdant:
       start: Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.

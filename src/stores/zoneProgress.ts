@@ -1,8 +1,11 @@
 import { defineStore } from 'pinia'
 
+/** Wins needed in a wild zone before its king accepts a fight. */
+export const FIGHTS_BEFORE_KING = 10
+
 export const useZoneProgressStore = defineStore('zoneProgress', () => {
   const wins = ref<Record<string, number>>({})
-  const fightsBeforeKing = 10
+  const fightsBeforeKing = FIGHTS_BEFORE_KING
   const kingsDefeated = ref<Record<string, boolean>>({})
   const arenasCompleted = ref<Record<string, boolean>>({})
   const lastEncounters = ref<Record<string, string[]>>({})

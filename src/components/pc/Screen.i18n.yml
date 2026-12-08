@@ -12,12 +12,15 @@ fr:
   unread: '{n} message non lu | {n} messages non lus'
   newMessage: T'a envoyé un message.
   newMail: Nouveau mail
+  newPost: A posté sur X.
   drunk: '{level}. Touche pour boire un café et dessaouler.'
   wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
   apps:
     messenger: Shlag Messenger
     mail: Shlagmail
     counter: Le Comptoir
+    x: X
+    wiki: Shlagipédia
     mines: Démineur de bouses
     etron: Étron Coin
     trash: Corbeille
@@ -50,12 +53,15 @@ en:
   unread: '{n} unread message | {n} unread messages'
   newMessage: Sent you a message.
   newMail: New mail
+  newPost: Posted on X.
   drunk: '{level}. Tap to drink a coffee and sober up.'
   wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
   apps:
     messenger: Shlag Messenger
     mail: Shlagmail
     counter: The Counter
+    x: X
+    wiki: Shlagipedia
     mines: Cow Pat Sweeper
     etron: Étron Coin
     trash: Recycle Bin

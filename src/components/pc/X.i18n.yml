@@ -1,0 +1,16 @@
+fr:
+  trends: Tendances pour toi
+  feed: Fil d'actualité
+  empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
+  verified: Compte certifié (coche payante)
+  new: Nouveau
+  reposts: '{n} reposts'
+  like: "J'aime, {n}"
+en:
+  trends: Trends for you
+  feed: Feed
+  empty: Nobody has posted yet. Beat a king, they'll come cry here.
+  verified: Verified account (paid checkmark)
+  new: New
+  reposts: '{n} reposts'
+  like: 'Like, {n}'
