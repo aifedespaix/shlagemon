@@ -289,6 +289,32 @@ components:
         rarity: "Sa rareté gonfle toutes ses stats bien plus que la tienne. À niveau égal, c'est de la triche légale : il te faut des Shlagémons plus rares."
         level: Tu as trop de niveaux de retard. Va t'entraîner un peu avant de jouer les héros.
         type: Tes stats tiennent la route, mais les types sont contre toi. Un champion mieux assorti ferait des merveilles.
+    TrainerActor:
+      start:
+        '1': Prépare-toi à manger la poussière. Et mon slip, aussi.
+        '2': Ta mère m'a dit que t'étais nul. Elle a dit autre chose, mais tu veux pas savoir.
+        '3': Je me suis pas lavé depuis lundi. Mon Shlagémon non plus. Bonne chance.
+      hit:
+        '1': Ouais ! Dans les valseuses !
+        '2': Vas-y mon pote, fais-lui sentir tes aisselles !
+        '3': Il pleure déjà, regarde-le !
+        '4': Tape plus fort, j'ai misé mon loyer !
+      hurt:
+        '1': Mon Shlagémon a mal ? Moi aussi, j'ai mal à l'âme.
+        '2': Aïe ! Ça, c'était pas dans le contrat !
+        '3': Tricheur ! Ton Shlagémon sent le fromage !
+      ko:
+        '1': NON ! Mon bébé ! Il avait même pas fini son kebab !
+        '2': Il lui restait deux crédits de vie, enfoiré !
+        '3': Je vais le dire à ma maman, elle est maire !
+      you:
+        '1': Même ta mère ferait mieux. Et elle est en pyjama.
+        '2': Ahah ! Retourne dans ta cave, Michel.
+        '3': T'es pas nul, t'es juste... non, si, t'es nul.
+      lose:
+        '1': Pas possible... tu m'as battu ! Je vais boire.
+        '2': OK, t'as gagné. Mais ton Shlagémon a l'air d'un tuyau de poêle.
+        '3': Tiens, prends ma thune. Elle sent le thon, désolé.
   deck:
     Detail:
       evolution: 'Évolution :'

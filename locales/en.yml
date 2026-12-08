@@ -289,6 +289,32 @@ components:
         rarity: "Their rarity pumps every stat way more than yours. At equal level it's legal cheating: you need rarer Shlagémons."
         level: You're too many levels behind. Go train a bit before playing the hero.
         type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.
+    TrainerActor:
+      start:
+        '1': Get ready to eat dust. And my underwear, too.
+        '2': Your mom said you suck. She said something else, but you don't wanna know.
+        '3': Haven't washed since Monday. Neither has my Shlagémon. Good luck.
+      hit:
+        '1': Yeah! Right in the nuts!
+        '2': Go buddy, let him smell your armpits!
+        '3': He's crying already, look at him!
+        '4': Hit harder, I bet my rent on this!
+      hurt:
+        '1': My Shlagémon is hurt? So is my soul.
+        '2': Ouch! That wasn't in the contract!
+        '3': Cheater! Your Shlagémon smells like cheese!
+      ko:
+        '1': NO! My baby! He hadn't even finished his kebab!
+        '2': He had two life credits left, you bastard!
+        '3': I'm telling my mom, she's the mayor!
+      you:
+        '1': Even your mom would do better. And she's in pajamas.
+        '2': Haha! Back to your basement, Mike.
+        '3': You're not bad, you're just... no, yeah, you're bad.
+      lose:
+        '1': No way... you beat me! I'm gonna drink.
+        '2': Fine, you win. But your Shlagémon looks like a stovepipe.
+        '3': Here, take my cash. It smells like tuna, sorry.
   deck:
     Detail:
       evolution: 'Evolution:'

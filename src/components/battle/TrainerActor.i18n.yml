@@ -1,0 +1,52 @@
+fr:
+  start:
+    1: Prépare-toi à manger la poussière. Et mon slip, aussi.
+    2: Ta mère m'a dit que t'étais nul. Elle a dit autre chose, mais tu veux pas savoir.
+    3: Je me suis pas lavé depuis lundi. Mon Shlagémon non plus. Bonne chance.
+  hit:
+    1: Ouais ! Dans les valseuses !
+    2: Vas-y mon pote, fais-lui sentir tes aisselles !
+    3: Il pleure déjà, regarde-le !
+    4: Tape plus fort, j'ai misé mon loyer !
+  hurt:
+    1: Mon Shlagémon a mal ? Moi aussi, j'ai mal à l'âme.
+    2: Aïe ! Ça, c'était pas dans le contrat !
+    3: Tricheur ! Ton Shlagémon sent le fromage !
+  ko:
+    1: NON ! Mon bébé ! Il avait même pas fini son kebab !
+    2: Il lui restait deux crédits de vie, enfoiré !
+    3: Je vais le dire à ma maman, elle est maire !
+  you:
+    1: Même ta mère ferait mieux. Et elle est en pyjama.
+    2: Ahah ! Retourne dans ta cave, Michel.
+    3: T'es pas nul, t'es juste... non, si, t'es nul.
+  lose:
+    1: Pas possible... tu m'as battu ! Je vais boire.
+    2: OK, t'as gagné. Mais ton Shlagémon a l'air d'un tuyau de poêle.
+    3: Tiens, prends ma thune. Elle sent le thon, désolé.
+en:
+  start:
+    1: Get ready to eat dust. And my underwear, too.
+    2: Your mom said you suck. She said something else, but you don't wanna know.
+    3: Haven't washed since Monday. Neither has my Shlagémon. Good luck.
+  hit:
+    1: Yeah! Right in the nuts!
+    2: Go buddy, let him smell your armpits!
+    3: He's crying already, look at him!
+    4: Hit harder, I bet my rent on this!
+  hurt:
+    1: My Shlagémon is hurt? So is my soul.
+    2: Ouch! That wasn't in the contract!
+    3: Cheater! Your Shlagémon smells like cheese!
+  ko:
+    1: NO! My baby! He hadn't even finished his kebab!
+    2: He had two life credits left, you bastard!
+    3: I'm telling my mom, she's the mayor!
+  you:
+    1: Even your mom would do better. And she's in pajamas.
+    2: Haha! Back to your basement, Mike.
+    3: You're not bad, you're just... no, yeah, you're bad.
+  lose:
+    1: No way... you beat me! I'm gonna drink.
+    2: Fine, you win. But your Shlagémon looks like a stovepipe.
+    3: Here, take my cash. It smells like tuna, sorry.

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardReaction } from '~/components/battle/InfoCard.vue'
+import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
@@ -18,6 +19,8 @@ const props = withDefaults(defineProps<{
   damageMultiplier?: number
   /** Raison du verrou de capture affiché sur la carte ennemie (ex. combat de dresseur). */
   captureLock?: 'trainer'
+  /** Dresseur adverse affiché dans la scène (combat de dresseur). */
+  trainer?: Character
 }>(), {
   clickAttack: true,
   captureEnabled: true,
@@ -27,6 +30,7 @@ const props = withDefaults(defineProps<{
   forceShowOwnedBall: undefined,
   damageMultiplier: 1,
   captureLock: undefined,
+  trainer: undefined,
 })
 
 const emit = defineEmits<{
@@ -248,6 +252,18 @@ const { entries: clickPops, push: pushClickPop, clear: clearClickPops } = useTim
 const enemyClickHitKey = ref(0)
 /** The enemy recoils on manual hits and on the player's auto-attacks. */
 const enemyHitKey = computed(() => enemyClickHitKey.value + playerAttackKey.value)
+
+/** Dernier événement du combat, relayé au dresseur pour qu'il réagisse. */
+const trainerEvent = ref<{ kind: 'start' | 'hit' | 'hurt' | 'ko' | 'you', key: number }>()
+let trainerEventKey = 0
+function pushTrainerEvent(kind: 'hit' | 'hurt' | 'ko' | 'you') {
+  if (props.trainer)
+    trainerEvent.value = { kind, key: ++trainerEventKey }
+}
+watch(enemyAttackKey, () => pushTrainerEvent('hit'))
+watch(enemyHitKey, () => pushTrainerEvent('hurt'))
+watch(enemyFainted, v => v && pushTrainerEvent('ko'))
+watch(playerFainted, v => v && pushTrainerEvent('you'))
 /**
  * Damage of the latest manual hits, already displayed by `BattleClickPops`:
  * the matching HP drops are not shown a second time under the enemy name.
@@ -458,7 +474,7 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg">
+  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer }">
     <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
 
     <div class="absolute inset-x-0 top-0 z-20">
@@ -531,6 +547,8 @@ function onClick(e: MouseEvent) {
         </div>
       </Transition>
     </div>
+
+    <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :event="trainerEvent" />
 
     <BattleInfoCard
       class="card-enemy"
@@ -630,7 +648,22 @@ function onClick(e: MouseEvent) {
 .enemy-wrap.is-capturing {
   opacity: 0;
 }
+/* Le dresseur occupe le coin haut-droit : l'ennemi se décale vers la gauche. */
+.has-trainer .zone-enemy {
+  right: 20%;
+  top: 19%;
+  width: 50%;
+}
 @container scene (min-width: 700px) {
+  .has-trainer .zone-enemy {
+    right: 21%;
+    top: 12%;
+    width: 34%;
+    height: 54%;
+  }
+  .has-trainer .card-enemy {
+    right: calc(55% + 12px);
+  }
   .zone-enemy {
     top: 10%;
     right: 6%;
