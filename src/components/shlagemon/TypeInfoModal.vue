@@ -14,25 +14,33 @@ const typeChart = useTypeChartModalStore()
 const { t } = useI18n()
 const uid = useId()
 
-const type = computed<ShlagemonType | null>(() => store.typeId ? shlagemonTypes[store.typeId] : null)
+const types = computed<ShlagemonType[]>(() => store.typeIds.map(id => shlagemonTypes[id]).filter(Boolean))
+const type = computed<ShlagemonType | null>(() => types.value[0] ?? null)
+const isMon = computed(() => !!store.monName)
 
+/** Faiblesses, résistances et forces cumulées de tous les types affichés. */
 const sections = computed(() => {
-  const current = type.value
-  if (!current)
+  if (!types.value.length)
     return []
-  const strong = (Object.values(shlagemonTypes) as ShlagemonType[])
-    .filter(other => other.weakness.includes(current.id))
-    .map(other => other.id)
+  const ids = types.value.map(x => x.id)
+  const uniq = (list: TypeName[]) => [
+    ...new Set<TypeName>(list),
+  ]
+  const resistance = uniq(types.value.flatMap(x => x.resistance))
+  const strong = uniq((Object.values(shlagemonTypes) as ShlagemonType[])
+    .filter(other => other.weakness.some(w => ids.includes(w)))
+    .map(other => other.id))
+  // Une faiblesse d'un type annulée par la résistance de l'autre n'en est plus une.
+  const weakness = uniq(types.value.flatMap(x => x.weakness)).filter(w => types.value.length === 1 || !resistance.includes(w))
   return [
-    { key: 'weakTo', icon: 'i-carbon-arrow-down', ids: current.weakness },
-    { key: 'resists', icon: 'i-carbon-security', ids: current.resistance },
-    { key: 'strongAgainst', icon: 'i-carbon-arrow-up', ids: strong },
-  ].map(section => ({
-    ...section,
-    ids: [
-      ...new Set<TypeName>(section.ids),
-    ],
-  }))
+    { key: 'weakTo', icon: 'i-carbon-arrow-down', ids: weakness },
+    { key: 'resists', icon: 'i-carbon-security', ids: resistance },
+    {
+      key: isMon.value ? 'hitsHard' : 'strongAgainst',
+      icon: 'i-carbon-arrow-up',
+      ids: strong,
+    },
+  ]
 })
 
 function openChart() {
@@ -100,13 +108,18 @@ watch(() => store.isVisible, () => {
         <div class="flex items-center justify-between gap-3 px-4 pb-1 pt-2 sm:pt-4">
           <h2 :id="`${uid}-title`" class="flex items-center gap-3 text-lg font-bold">
             <span
-              class="h-9 w-9 flex items-center justify-center rounded-full text-xl text-white"
-              :style="{ background: type.color }"
+              v-for="ty in types"
+              :key="ty.id"
+              class="h-9 w-9 flex items-center justify-center rounded-full text-xl text-white -mr-1"
+              :style="{ background: ty.color }"
               aria-hidden="true"
             >
-              <span :class="typeIcons[type.id]" />
+              <span :class="typeIcons[ty.id]" />
             </span>
-            {{ t(type.name) }}
+            <span class="min-w-0 flex flex-col leading-tight">
+              <span v-if="store.monName" class="truncate">{{ t(store.monName) }}</span>
+              <span :class="store.monName ? 'text-sm font-normal text-gray-600 dark:text-gray-300' : ''">{{ types.map(ty => t(ty.name)).join(' · ') }}</span>
+            </span>
           </h2>
           <button
             type="button"

@@ -22,6 +22,11 @@ const dex = useShlagedexStore()
 const ui = useUIStore()
 const guideOpen = ref(false)
 const pickerOpen = ref(false)
+const typeInfo = useTypeInfoModalStore()
+
+function showTypes(mon: DexShlagemon) {
+  typeInfo.openForMon(mon.base.name, mon.base.types.map(x => x.id))
+}
 
 /**
  * On mobile the scene is short: the report starts folded into a one-line
@@ -112,20 +117,22 @@ function sendCandidate() {
             </span>
           </div>
           <ul class="flex flex-wrap gap-1.5">
-            <li
-              v-for="(mon, i) in props.team"
-              :key="mon.id"
-              v-tooltip="monLabel(mon, i)"
-              class="mon-tile mon-enemy"
-              :class="{ 'mon-falls': i === report?.fallsAt }"
-              tabindex="0"
-              :aria-label="monLabel(mon, i)"
-              :style="{ '--i': i }"
-            >
-              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" />
-              <ShlagemonRarity :rarity="mon.rarity" small class="mon-rarity" />
-              <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: mon.lvl }) }}</span>
-              <span v-if="i === report?.fallsAt" class="mon-skull i-game-icons:skull-crossed-bones" aria-hidden="true" />
+            <li v-for="(mon, i) in props.team" :key="mon.id" class="contents">
+              <button
+                v-tooltip="monLabel(mon, i)"
+                type="button"
+                class="mon-tile mon-enemy mon-info"
+                :class="{ 'mon-falls': i === report?.fallsAt }"
+                :aria-label="`${monLabel(mon, i)} · ${t('components.battle.KingScouting.types')}`"
+                :style="{ '--i': i }"
+                @click="showTypes(mon)"
+              >
+                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" />
+                <ShlagemonRarity :rarity="mon.rarity" small class="mon-rarity" />
+                <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: mon.lvl }) }}</span>
+                <span v-if="i === report?.fallsAt" class="mon-skull i-game-icons:skull-crossed-bones" aria-hidden="true" />
+                <span class="mon-hint i-carbon-information" aria-hidden="true" />
+              </button>
             </li>
           </ul>
         </div>
@@ -265,6 +272,20 @@ function sendCandidate() {
   height: 1.1rem;
   color: rgb(220 38 38);
   filter: drop-shadow(0 0 1px white);
+}
+.mon-info {
+  cursor: pointer;
+}
+.mon-info:hover {
+  background: rgba(239, 68, 68, 0.28);
+}
+.mon-hint {
+  position: absolute;
+  right: 1px;
+  bottom: 9px;
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0.55;
 }
 .mon-player {
   background: rgba(59, 130, 246, 0.18);

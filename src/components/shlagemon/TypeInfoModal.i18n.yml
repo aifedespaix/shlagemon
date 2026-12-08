@@ -5,6 +5,7 @@ fr:
   weakTo: Faible contre
   resists: Résiste à
   strongAgainst: Efficace contre
+  hitsHard: Tape fort sur
   none: Aucun
   chart: Voir le tableau des types
 en:
@@ -14,5 +15,6 @@ en:
   weakTo: Weak to
   resists: Resists
   strongAgainst: Strong against
+  hitsHard: Hits hard against
   none: None
   chart: View the type chart

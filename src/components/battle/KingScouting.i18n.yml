@@ -12,6 +12,7 @@ fr:
   candidate: '{name} (rareté {rarity}, N.{lvl}) ferait mieux : « {verdict} ».'
   send: L'envoyer
   change: Changer de champion
+  types: Voir ses types
   changeTitle: Choisis ton champion
   fallsHere: sans taper, tu tombes ici
   verdict:
@@ -41,6 +42,7 @@ en:
   candidate: '{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”.'
   send: Send it
   change: Change champion
+  types: See its types
   changeTitle: Pick your champion
   fallsHere: without tapping, you fall here
   verdict:
