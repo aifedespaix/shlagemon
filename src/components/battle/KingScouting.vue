@@ -21,6 +21,7 @@ const { t, n } = useI18n()
 const dex = useShlagedexStore()
 const ui = useUIStore()
 const guideOpen = ref(false)
+const pickerOpen = ref(false)
 
 /**
  * On mobile the scene is short: the report starts folded into a one-line
@@ -136,17 +137,18 @@ function sendCandidate() {
           <span class="whitespace-nowrap text-xs font-semibold">
             {{ t('components.battle.KingScouting.you', { x: boost(player.rarity) }) }}
           </span>
-          <div
+          <button
             v-tooltip="monLabel(player)"
-            class="mon-tile mon-player"
-            tabindex="0"
-            role="img"
-            :aria-label="monLabel(player)"
+            type="button"
+            class="mon-tile mon-player mon-change"
+            :aria-label="`${monLabel(player)} · ${t('components.battle.KingScouting.change')}`"
+            @click="pickerOpen = true"
           >
             <ShlagemonImage :id="player.base.id" :alt="t(player.base.name)" :shiny="player.isShiny" class="h-full w-full object-contain" />
             <ShlagemonRarity :rarity="player.rarity" small class="mon-rarity" />
             <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: player.lvl }) }}</span>
-          </div>
+            <span class="mon-swap i-carbon-reset" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -184,6 +186,13 @@ function sendCandidate() {
         </UiButton>
       </div>
     </div>
+
+    <ShlagemonSelectModal
+      v-model="pickerOpen"
+      :title="t('components.battle.KingScouting.changeTitle')"
+      :locked="false"
+      selects-active
+    />
 
     <UiModal v-model="guideOpen" footer-close :aria-label="t('components.battle.KingScouting.guideTitle')">
       <h2 class="mb-3 pr-8 text-lg font-bold">
@@ -259,6 +268,23 @@ function sendCandidate() {
 }
 .mon-player {
   background: rgba(59, 130, 246, 0.18);
+}
+.mon-change {
+  cursor: pointer;
+}
+.mon-change:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+.mon-swap {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 2px;
+  border-radius: 9999px;
+  color: white;
+  background: rgb(37 99 235);
 }
 .mon-rarity {
   position: absolute;
