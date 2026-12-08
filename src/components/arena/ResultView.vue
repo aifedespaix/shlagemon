@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { arenaFirstWinTier } from '~/data/lootbox/tiers'
+import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { matchupKind } from '~/utils/arenaMatchup'
 
 /**
@@ -26,8 +26,11 @@ const wide = computed(() => width.value >= 720)
 const won = computed(() => arena.result === 'win')
 /** Boîte offerte à la première victoire de cette arène (aucune si déjà obtenue). */
 const lootBox = useLootBoxStore()
+const challenge = computed(() => arena.challenge)
 const boxTier = computed(() => {
   const id = arena.arenaData?.id
+  if (challenge.value > 0)
+    return arenaChallengeTier[challenge.value]
   return id && !lootBox.granted[`${id}:first`]
     ? arenaFirstWinTier[id]
     : undefined
@@ -82,7 +85,11 @@ const cause = computed(() => {
             :src="`/icons/badges/${badge.id}.webp`"
             :alt="t(badge.name)"
           >
-          <h2>{{ t('components.arena.ResultView.winTitle', { name: badge ? t(badge.name) : '' }) }}</h2>
+          <h2>
+            {{ challenge > 0
+              ? t('components.arena.ResultView.challengeTitle', { n: challenge })
+              : t('components.arena.ResultView.winTitle', { name: badge ? t(badge.name) : '' }) }}
+          </h2>
           <p>{{ t('components.arena.ResultView.winText', { n: total }) }}</p>
         </template>
         <template v-else>
@@ -96,7 +103,7 @@ const cause = computed(() => {
       </section>
 
       <section class="details">
-        <div v-if="won" class="reward">
+        <div v-if="won && challenge === 0" class="reward">
           <span class="i-carbon-target reward-icon" aria-hidden="true" />
           <div class="reward-text">
             <strong>{{ t('components.arena.ResultView.capTitle') }}</strong>
@@ -108,7 +115,7 @@ const cause = computed(() => {
           <span class="box-icon"><LootboxBox :tier="boxTier" /></span>
           <div class="reward-text">
             <strong>{{ t('components.arena.ResultView.boxTitle', { tier: t(`components.lootbox.tier.${boxTier}`) }) }}</strong>
-            <span>{{ t('components.arena.ResultView.boxText') }}</span>
+            <span>{{ challenge > 0 ? t('components.arena.ResultView.boxTextChallenge') : t('components.arena.ResultView.boxText') }}</span>
           </div>
         </div>
         <div v-else-if="cause" class="cause">

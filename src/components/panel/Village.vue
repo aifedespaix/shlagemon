@@ -10,7 +10,6 @@ const mobile = useMobileTabStore()
 const zone = useZoneStore()
 const panel = useMainPanelStore()
 const mini = useMiniGameStore()
-const progress = useZoneProgressStore()
 const trainerBattle = useTrainerBattleStore()
 const arena = useArenaStore()
 const dialog = useDialogStore()
@@ -60,7 +59,6 @@ const currentKing = computed(() =>
     ? zone.getKing(zone.current.id as SavageZoneId)
     : undefined,
 )
-const arenaCompleted = computed(() => progress.isArenaCompleted(zone.current.id))
 const currentArenaData = computed(() =>
   zone.current.type === 'village'
     ? getArenaByZoneId(zone.current.id)
@@ -84,12 +82,10 @@ function onPoi(poi: VillagePOI) {
       const data = currentArenaData.value
       if (!data)
         return
-      if (arenaCompleted.value && !useDeveloperStore().debug)
-        return
       const required = data.requiredBadgeId
       if (required && !player.hasBadge(required))
         return
-      arena.setArena(data)
+      arena.open(data, zone.current.id)
       dialog.resetArenaDialogs()
       panel.showArena()
       break

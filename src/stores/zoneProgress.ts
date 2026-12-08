@@ -8,6 +8,8 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
   const fightsBeforeKing = FIGHTS_BEFORE_KING
   const kingsDefeated = ref<Record<string, boolean>>({})
   const arenasCompleted = ref<Record<string, boolean>>({})
+  /** Plus haut palier de Défi réussi par arène (0 = aucun, 3 = max). */
+  const challengeCleared = ref<Record<string, number>>({})
   const lastEncounters = ref<Record<string, string[]>>({})
   const encounterCounts = ref<Record<string, number>>({})
 
@@ -33,6 +35,19 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
 
   function completeArena(id: string) {
     arenasCompleted.value[id] = true
+  }
+
+  function getChallengeCleared(id: string) {
+    return challengeCleared.value[id] || 0
+  }
+
+  function clearChallenge(id: string, tier: number) {
+    challengeCleared.value[id] = Math.max(getChallengeCleared(id), tier)
+  }
+
+  /** Palier proposé par défaut : le premier non réussi, sinon le plus haut. */
+  function nextChallenge(id: string) {
+    return Math.min(getChallengeCleared(id) + 1, 3)
   }
 
   function registerEncounter(zoneId: string, monId: string) {
@@ -64,6 +79,7 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
     wins.value = {}
     kingsDefeated.value = {}
     arenasCompleted.value = {}
+    challengeCleared.value = {}
   }
 
   return {
@@ -71,6 +87,10 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
     kingsDefeated,
     fightsBeforeKing,
     arenasCompleted,
+    challengeCleared,
+    getChallengeCleared,
+    clearChallenge,
+    nextChallenge,
     encounterCounts,
     lastEncounters,
     addWin,

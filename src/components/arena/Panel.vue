@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { arenaFirstWinTier } from '~/data/lootbox/tiers'
+import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
 import { pickBestTeam } from '~/utils/arenaMatchup'
 import { cloneDexShlagemon } from '~/utils/clone'
@@ -106,9 +106,18 @@ function grantFirstWinBox(arenaId: string): string | null {
     : null
 }
 
+/** Défi réussi : palier mémorisé, une boîte à chaque victoire (rejouable). */
+function earnChallenge(): string | null {
+  progress.clearChallenge(zone.current.id, arena.challenge)
+  toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }))
+  return lootBox.grant(arenaChallengeTier[arena.challenge], 'arena-challenge')
+}
+
 function earnBadge(): string | null {
   if (!arena.arenaData)
     return null
+  if (arena.challenge > 0)
+    return earnChallenge()
   player.earnBadge(arena.arenaData.id)
   badgeBox.addBadge(arena.arenaData.badge)
   progress.completeArena(zone.current.id)

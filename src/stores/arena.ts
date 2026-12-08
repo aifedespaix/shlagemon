@@ -22,6 +22,8 @@ export const useArenaStore = defineStore('arena', () => {
   const inBattle = ref(false)
   /** Résultat de chaque duel déjà joué (index = rang). */
   const duelResults = ref<DuelResult[]>([])
+  /** Palier de Défi : 0 = arène normale, 1 à 3 = adversaires +10 / +20 / +30 % de niveau. */
+  const challenge = ref<0 | 1 | 2 | 3>(0)
   /** Vitesse du combat automatique. */
   const speed = ref<ArenaSpeed>(1)
 
@@ -33,12 +35,22 @@ export const useArenaStore = defineStore('arena', () => {
     selections.value = Array.from({ length: enemies.length }).fill(null) as (string | null)[]
   }
 
-  function setArena(arena: Arena) {
+  function setArena(arena: Arena, tier: 0 | 1 | 2 | 3 = 0) {
     arenaData.value = arena
+    challenge.value = tier
     const data = typeof arena.lineup === 'function'
       ? arena.lineup()
       : arena.lineup
-    setLineup(data, arena.level)
+    setLineup(data, Math.round(arena.level * (1 + tier * 0.1)))
+  }
+
+  /** Ouvre l'arène : normale, ou Défi au premier palier non réussi si elle est terminée. */
+  function open(arena: Arena, zoneId: string) {
+    const progress = useZoneProgressStore()
+    const done = progress.isArenaCompleted(zoneId)
+    setArena(arena, done
+      ? progress.nextChallenge(zoneId) as 1 | 2 | 3
+      : 0)
   }
 
   function selectPlayer(index: number, id: string | null) {
@@ -88,6 +100,7 @@ export const useArenaStore = defineStore('arena', () => {
     lineup.value = []
     lineupDex.value = []
     arenaData.value = null
+    challenge.value = 0
     selections.value = []
     currentIndex.value = 0
     result.value = 'none'
@@ -102,6 +115,7 @@ export const useArenaStore = defineStore('arena', () => {
     lineup,
     lineupDex,
     arenaData,
+    challenge,
     selections,
     currentIndex,
     result,
@@ -112,6 +126,7 @@ export const useArenaStore = defineStore('arena', () => {
     recordDuel,
     rematch,
     setArena,
+    open,
     setLineup,
     selectPlayer,
     start,

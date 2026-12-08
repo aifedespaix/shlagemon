@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { arenas } from '~/data/arenas'
+import { arenaChallengeTier } from '~/data/lootbox/tiers'
 
 /**
  * Accueil de l'arène : qui t'attend, les règles, les six adversaires (types bien
@@ -20,6 +21,15 @@ const { width } = useElementSize(root)
 const wide = computed(() => width.value >= 720)
 
 const data = computed(() => arena.arenaData)
+const progress = useZoneProgressStore()
+const zone = useZoneStore()
+const isChallenge = computed(() => !!data.value && progress.isArenaCompleted(zone.current.id))
+const cleared = computed(() => progress.getChallengeCleared(zone.current.id))
+const tiers = [1, 2, 3] as const
+function pickTier(n: 1 | 2 | 3) {
+  if (data.value)
+    arena.setArena(data.value, n)
+}
 const firstVisit = computed(() => !dialog.isDone('arenaWelcomeIntro'))
 
 function stateOf(id: string, required?: string): 'done' | 'current' | 'locked' {
@@ -56,12 +66,38 @@ function start() {
           </div>
           <div class="bubble">
             <strong>{{ data.character.name }}</strong>
-            <p>
+            <p v-if="isChallenge">
+              {{ t('components.arena.Hub.challengeIntro') }}
+            </p>
+            <p v-else>
               {{ firstVisit
                 ? t('components.arena.Hub.intro', { levelCap: data.badge.levelCap })
                 : t('components.arena.Hub.back', { levelCap: data.badge.levelCap }) }}
             </p>
           </div>
+        </div>
+
+        <div v-if="isChallenge" class="challenge">
+          <h3>{{ t('components.arena.Hub.challengeTitle') }}</h3>
+          <div class="tiers" role="radiogroup" :aria-label="t('components.arena.Hub.challengeTitle')">
+            <button
+              v-for="n in tiers"
+              :key="n"
+              type="button"
+              role="radio"
+              class="tier"
+              :class="{ 'is-on': arena.challenge === n }"
+              :aria-checked="arena.challenge === n"
+              @click="pickTier(n)"
+            >
+              <strong>+{{ n * 10 }} %</strong>
+              <small>{{ t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) }}</small>
+              <span v-if="cleared >= n" class="i-carbon-checkmark tier-done" aria-hidden="true" />
+            </button>
+          </div>
+          <p class="foes-hint">
+            {{ t('components.arena.Hub.challengeHint') }}
+          </p>
         </div>
 
         <ul class="rules">
@@ -89,7 +125,7 @@ function start() {
           </p>
         </div>
 
-        <div class="reward">
+        <div v-if="!isChallenge" class="reward">
           <img class="reward-badge" :src="`/icons/badges/${data.badge.id}.webp`" :alt="t(data.badge.name)">
           <div class="reward-text">
             <strong>{{ t(data.badge.name) }}</strong>
@@ -282,6 +318,42 @@ h3 {
 .reward-text span {
   font-size: 12px;
   opacity: 0.75;
+}
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(148 163 184 / 0.5);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.tier.is-on {
+  border-color: rgb(var(--brand-solid));
+  background: rgb(var(--brand-solid) / 0.12);
+}
+.tier strong {
+  font-size: 15px;
+}
+.tier small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.tier-done {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 14px;
+  color: #15803d;
 }
 .arena-list {
   display: flex;

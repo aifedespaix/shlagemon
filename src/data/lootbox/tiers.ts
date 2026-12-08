@@ -44,3 +44,10 @@ export const arenaFirstWinTier: Record<string, LootTierId> = {
   arena60: 'rare',
   arena80: 'epic',
 }
+
+/** Boîte donnée à chaque victoire d'un palier de Défi d'arène (1 à 3). */
+export const arenaChallengeTier: Record<number, LootTierId> = {
+  1: 'rare',
+  2: 'epic',
+  3: 'legendary',
+}
