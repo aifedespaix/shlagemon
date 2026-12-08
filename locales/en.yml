@@ -1833,6 +1833,8 @@ components:
         empty: Empty the bin
         refused: The bin refuses to empty itself. It too clings to its old ideas.
       newPost: Posted on Touitère.
+      loggingOut: Closing session…
+      loggingOutHint: Thanks for using the cyber café. See you soon.
     Window:
       minimize: Minimize
       close: Close

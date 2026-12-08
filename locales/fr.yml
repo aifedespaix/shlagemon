@@ -1840,6 +1840,8 @@ components:
         empty: Vider la corbeille
         refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
       newPost: A posté sur Touitère.
+      loggingOut: Fermeture de session…
+      loggingOutHint: Merci d'avoir utilisé le cyber. À bientôt.
     Window:
       minimize: Réduire
       close: Fermer
