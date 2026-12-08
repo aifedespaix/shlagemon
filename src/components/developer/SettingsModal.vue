@@ -305,13 +305,10 @@ const sections = computed<DevSection[]>(() => [
 </script>
 
 <template>
-  <UiModal v-model="show" content-padding="none">
+  <UiModal v-model="show" size="xl" title="Paramètres développeur" content-padding="none">
     <LayoutScrollablePanel>
       <template #header>
         <div>
-          <h3 class="mb-2 p-2 text-center text-lg font-bold">
-            Paramètres développeur
-          </h3>
           <UiCheckBox v-model="dev.debug" class="flex items-center justify-between">
             <span>Mode debug</span>
           </UiCheckBox>

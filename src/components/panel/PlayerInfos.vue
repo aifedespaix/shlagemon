@@ -65,7 +65,7 @@ const currentBallCount = computed(() => ballStore.current
         <span>+<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
       </UiStatChip>
     </span>
-    <UiModal v-model="showBonus" footer-close>
+    <UiModal v-model="showBonus">
       <PanelBonusDetails />
     </UiModal>
     <UiStatChip

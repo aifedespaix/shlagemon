@@ -166,7 +166,7 @@ watch(showInfo, (val) => {
       </div>
     </template>
 
-    <UiModal v-model="showInfo" footer-close>
+    <UiModal v-model="showInfo">
       <div class="flex flex-col items-center gap-2">
         <div
           v-if="props.item.icon"

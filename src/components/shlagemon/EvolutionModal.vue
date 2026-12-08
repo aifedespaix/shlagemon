@@ -16,13 +16,11 @@ const hasEvolution = computed(() => {
        write to it and trigger an error. -->
   <UiModal
     :model-value="store.isVisible"
+    :title="t('components.shlagemon.EvolutionModal.evolveTitle', { name: store.pending ? t(store.pending.mon.base.name) : '' })"
     :close-on-outside-click="false"
     @close="store.reject"
   >
     <div class="flex flex-col items-center gap-4">
-      <h3 class="text-center text-lg font-bold">
-        {{ t('components.shlagemon.EvolutionModal.evolveTitle', { name: store.pending ? t(store.pending.mon.base.name) : '' }) }}
-      </h3>
       <p class="text-center">
         {{ t('components.shlagemon.EvolutionModal.question', {
           from: store.pending ? t(store.pending.mon.base.name) : '',

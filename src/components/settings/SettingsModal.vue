@@ -80,27 +80,14 @@ const model = computed({
 <template>
   <UiModal
     v-model="model"
-    :aria-labelledby="`${uid}-title`"
-    class="settings-dialog"
+    :title="t('components.settings.SettingsModal.title')"
+    size="xl"
+    fill
     content-padding="none"
-    no-close-button
   >
     <div class="min-h-0 flex flex-1 flex-col md:flex-row">
       <!-- Navigation : liste verticale sur PC, puces défilantes sur mobile -->
       <div class="shrink-0 border-b border-gray-200 md:w-56 md:border-b-0 md:border-r dark:border-white/10">
-        <div class="flex items-center justify-between gap-2 px-4 pt-3 md:pb-2">
-          <h2 :id="`${uid}-title`" class="text-lg font-bold">
-            {{ t('components.settings.SettingsModal.title') }}
-          </h2>
-          <button
-            type="button"
-            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none md:hidden hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10 dark:focus-visible:ring-brand-300"
-            :aria-label="t('components.settings.SettingsModal.close')"
-            @click="model = false"
-          >
-            <span class="i-carbon-close" aria-hidden="true" />
-          </button>
-        </div>
         <div
           role="tablist"
           :aria-label="t('components.settings.SettingsModal.sections')"
@@ -132,19 +119,6 @@ const model = computed({
 
       <!-- Contenu de la section active -->
       <div class="min-h-0 min-w-0 flex flex-1 flex-col">
-        <div class="hidden items-center justify-between px-6 pt-4 md:flex">
-          <h3 class="text-xl font-bold">
-            {{ label(current.id) }}
-          </h3>
-          <button
-            type="button"
-            class="h-11 w-11 flex items-center justify-center rounded-xl text-xl outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-white/10 dark:focus-visible:ring-brand-300"
-            :aria-label="t('components.settings.SettingsModal.close')"
-            @click="model = false"
-          >
-            <span class="i-carbon-close" aria-hidden="true" />
-          </button>
-        </div>
         <div
           :id="`${uid}-panel`"
           ref="panel"
@@ -159,29 +133,3 @@ const model = computed({
     </div>
   </UiModal>
 </template>
-
-<style>
-/* Mobile : feuille plein écran ancrée en bas. PC : modale centrée avec navigation latérale. */
-.settings-dialog {
-  max-width: none !important;
-  width: 100% !important;
-  height: 92dvh !important;
-  max-height: 92dvh !important;
-  min-height: 0 !important;
-  margin: auto 0 0 0 !important;
-}
-.settings-dialog .modal-content {
-  border-radius: 1.5rem 1.5rem 0 0 !important;
-  box-shadow: none !important;
-}
-@media (min-width: 768px) {
-  .settings-dialog {
-    max-width: 52rem !important;
-    height: min(40rem, 90dvh) !important;
-    margin: auto !important;
-  }
-  .settings-dialog .modal-content {
-    border-radius: 1.25rem !important;
-  }
-}
-</style>

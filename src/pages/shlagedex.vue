@@ -23,7 +23,7 @@ function open(mon: BaseShlagemon) {
       :on-item-click="open"
       :selected-id="selected?.id"
     />
-    <UiModal v-model="showDetail" footer-close @close="showDetail = false">
+    <UiModal v-model="showDetail" @close="showDetail = false">
       <DeckDetail :mon="selected" @open-mon="open" />
     </UiModal>
     <ShlagemonTypeChartModal />

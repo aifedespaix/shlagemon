@@ -12,7 +12,6 @@ const modal = useMultiExpModalStore()
 const dex = useShlagedexStore()
 const { t } = useI18n()
 
-const titleId = useId()
 const showPicker = ref(false)
 
 const memberIds = computed(() => store.members.map(m => m.id))
@@ -43,15 +42,12 @@ function onPick(mon: DexShlagemon) {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" footer-close :aria-labelledby="titleId">
+  <UiModal v-model="modal.isVisible">
+    <template #title>
+      <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-2xl" aria-hidden="true" />
+      {{ t(multiExpItem.name) }}
+    </template>
     <div class="flex flex-col gap-4">
-      <header class="flex items-center gap-2">
-        <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-2xl" aria-hidden="true" />
-        <h3 :id="titleId" class="text-lg font-bold">
-          {{ t(multiExpItem.name) }}
-        </h3>
-      </header>
-
       <p v-if="!store.unlocked" class="text-sm">
         {{ t('components.multiExp.Modal.locked') }}
       </p>

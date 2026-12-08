@@ -11,11 +11,11 @@ function owned(id: string) {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" footer-close>
-    <div class="flex items-center gap-1">
-      <BallIcon class="h-4 w-4" />
+  <UiModal v-model="modal.isVisible" size="lg">
+    <template #title>
+      <BallIcon class="h-5 w-5" />
       {{ t('components.zone.MonsModal.title', { zone: t(zone.current.name) }) }}
-    </div>
+    </template>
     <div class="flex flex-wrap justify-center gap-2 p-2">
       <div
         v-for="mon in mons"

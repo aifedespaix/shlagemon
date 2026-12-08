@@ -19,14 +19,10 @@ function formatDate(iso: string): string {
 <template>
   <UiModal
     :model-value="props.modelValue"
-    footer-close
-    :aria-label="t('components.home.NewsModal.title')"
+    :title="t('components.home.NewsModal.title')"
     @update:model-value="emit('update:modelValue', $event)"
   >
-    <div class="max-h-[70dvh] flex flex-col gap-4 overflow-auto p-1">
-      <h2 class="text-lg font-bold">
-        {{ t('components.home.NewsModal.title') }}
-      </h2>
+    <div class="flex flex-col gap-4">
       <ul class="flex flex-col gap-3">
         <li v-for="entry in news" :key="entry.date + entry.title.fr" class="flex flex-col gap-0.5 border-t border-gray-200 pt-3 first:border-0 dark:border-gray-700 first:pt-0">
           <time class="text-xs text-gray-500 dark:text-gray-400" :datetime="entry.date">{{ formatDate(entry.date) }}</time>

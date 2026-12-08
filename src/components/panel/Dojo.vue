@@ -238,7 +238,6 @@ const ids = {
       <ShlagemonSelectModal
         v-model="selectorOpen"
         :title="t('components.panel.Dojo.selectMon')"
-        title-id="dojo-select-title"
         :disabled-ids="busyIds"
         @select="selectMon"
       />

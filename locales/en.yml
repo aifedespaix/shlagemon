@@ -306,6 +306,7 @@ components:
         type: Your stats hold up, but the types are against you. A better-matched champion would work wonders.
       change: Change champion
       changeTitle: Pick your champion
+      types: See its types
     TrainerActor:
       start:
         '1': Get ready to eat dust. And my underwear, too.
@@ -1618,6 +1619,7 @@ components:
       strongAgainst: Strong against
       none: None
       chart: View the type chart
+      hitsHard: Hits hard against
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -1641,6 +1643,8 @@ components:
       ok: Ok
     Tabs:
       navigation: Tab navigation
+    Modal:
+      close: Close
   village:
     ZoneActions:
       shop: Shop
@@ -1723,6 +1727,8 @@ components:
         '1': Tipsy
         '2': Merry
         '3': Drunk
+        '4': Wasted
+        '5': Plastered
       tooltip: '{level} for {time} more. Tap to drink a coffee and sober up.'
     Scene:
       patrons: Customers at the counter
@@ -3447,6 +3453,8 @@ data:
             beerReply1: ... Make it two. It's for surveillance.
             defeat: Ask her how her defeat went
             defeatReply1: I didn't lose. I was replaced. It's a great replacement of victory.
+            beerSay: Here, I'm buying you a Belgian beer.
+            defeatSay: So, how did your defeat go?
         later:
           line1: They convicted me of embezzling European money. Me! I hate Europe, I wasn't going to leave its money lying around.
           line2: I'm ineligible. But I'm staying at the counter. The counter isn't an election.
@@ -3470,6 +3478,8 @@ data:
             jobReply1: Cross the street! ... No, not that one, that's a competitor's terrace.
             drink: Order him a drink
             drinkReply1: For the people, tap water. For me, a Château Premier de Cordée.
+            jobSay: Wouldn't you have some work for me?
+            drinkSay: Can I get you a drink?
         later:
           line1: I dissolved the counter assembly. To clarify things.
           line2: Now nobody knows who pays for the round. It's very clear.
@@ -3491,6 +3501,7 @@ data:
             patrick: Ask her if she defends Patrick
             patrickReply1: A rich white man persecuted by the courts? He's our core audience.
             patrickReply2: I love this girl.
+            patrickSay: So you defend Patrick, then?
         later:
           line1: They invited me on TV to talk about violence against women. I talked about immigration for an hour.
           line2: When the attacker is a local, I change the subject. That's my method. Very rigorous.
@@ -3510,6 +3521,7 @@ data:
           choices:
             biography: Ask her to write your biography
             biographyReply1: With pleasure! You'll be called Shlaggy Potter and you'll live in a cupboard. A symbolic cupboard, obviously.
+            biographySay: Could you write my biography?
         later:
           line1: They want to silence me! I'm being cancelled! I only have a billion and an entire social network left to complain.
           line2: I'm the most silenced woman on the planet. I say it every day. To fourteen million followers.
@@ -3531,6 +3543,7 @@ data:
           choices:
             count: Ask him how many Shlagémons he caught
             countReply1: Millions. Billions. People say it's zero, but they're the same people who say I lost to you.
+            countSay: How many Shlagémons did you catch?
         later:
           line1: I put tariffs on Belgian beer. Two hundred percent. Now the Belgians pay.
           line2: No, Donald. I pay. A pint costs twelve bucks now.
@@ -3554,6 +3567,8 @@ data:
             keepReply1: Interesting. You don't often fall out of windows, do you? No? Not yet.
             give: Let him have the stool
             giveReply1: Wise decision. Tomorrow I take the table. But it will be by referendum.
+            keepSay: I'm keeping my stool, thanks.
+            giveSay: Go on, take the stool.
         later:
           line1: I came for a three-day operation. It's been three years.
           line2: The beer is good. I'll stay. To protect it. From the people drinking it.
@@ -3573,6 +3588,7 @@ data:
           choices:
             cleaning: Ask her who does the cleaning at her place
             cleaningReply1: A cleaning lady. A foreigner. But that's different, she works.
+            cleaningSay: And who does the cleaning at your place?
         later:
           line1: I teach women not to work. It's a full-time job. Eight hours of video a day.
           line2: A husband? I don't have time. I'm too busy explaining how to be a good wife.
@@ -3596,6 +3612,8 @@ data:
             marsReply1: Next year. Like last year. And the year before.
             hand: Hold out your hand
             handReply1: Careful, when I raise my arm people take it badly. I really don't know why.
+            marsSay: So when is he leaving for Mars?
+            handSay: Here, let's shake hands.
         later:
           line1: I created a department of counter efficiency. I fired half the glasses.
           line2: Now people drink from the bottle. Twice as fast. Efficiency.
@@ -3615,6 +3633,7 @@ data:
           choices:
             fun: Ask her if she's having fun
             funReply1: Fun is not in the manifesto. But I take note of your remark. It will change nothing.
+            funSay: So, are you having fun?
         later:
           line1: They let me go. After everything I did. I pushed back the retirement age, and mine came at sixty-one.
           line2: It's unfair. I so wanted to work until 64. Like all of you.
@@ -3630,12 +3649,15 @@ data:
             cardReply1: By card? That leaves traces. Here we pay in cash. Or gold bars. Or apartments.
             prison: Ask him how prison was
             prisonReply1: A terrible ordeal. Five months. Then the doctor said I was too sick for prison. I've felt much better since. The fresh air of the mill.
+            cardSay: Can I pay by card?
+            prisonSay: So, how was prison?
         taxes:
           line1: Know why a round costs more as you progress? Because you have more money. That's tax justice.
           line2: I pay zero tax. The little people pay for the big ones, that's what keeps society standing. You, however, pay full price.
           choices:
             unfair: Find it unfair
             unfairReply1: Unfair? Sue me. The trial will last ten years, and in the end I'll be too sick to stand trial.
+            unfairSay: Honestly, I find that unfair.
       gerard-despoivrieu:
         teaser: A pillar of the bar. The bar wishes he'd let go.
         intro:
@@ -3647,6 +3669,8 @@ data:
             stepReply1: Everyone steps back. Even my country. So I got a Russian passport. Over there, at least, they respect great men.
             cheers: Clink glasses with him
             cheersReply1: Cheers! ... Oh, that was yours? Too bad, I'll finish it.
+            stepSay: I'll take a step back, thanks.
+            cheersSay: Cheers! To your health.
         balls:
           line1: Shlageballs? I grab them all. Without asking. It got me into some trouble, but that's not the point.
           line2: I throw the basic Shlageball at anything that moves. Even above level {shlageballMax}. They say no, I insist.
@@ -3654,6 +3678,7 @@ data:
           choices:
             shop: Suggest the village shop
             shopReply1: The shop? I don't go anymore. The shop girl pressed charges too.
+            shopSay: You should stop by the village shop.
         russia:
           line1: Vladimir invited me over. A charming man. Very democratic. His opponents all fall in love with windows.
           line2: I told him France doesn't understand me. He said "me neither". We cried together. Then he invaded a country, to relax.
@@ -3667,6 +3692,7 @@ data:
           choices:
             name: Ask for his first name
             nameReply1: Éric. A proper local name. If yours is different, change it. It's a suggestion. For now.
+            nameSay: And what's your first name?
         rarity:
           line1: Do you see what's happening? You recapture a Shlagémon you already have, and boom, it replaces the old one. Rarer. It's the great replacement!
           line2: And kings only accept high-rarity Shlagémons, never more than twenty below your highest zone's level. An elite. Finally, decent people.
@@ -3675,6 +3701,7 @@ data:
           choices:
             thanks: Thank Éric for the tip
             thanksReply1: I said nothing useful! I refuse to be useful! This is misappropriation!
+            thanksSay: Thanks for the tip, Éric.
         books:
           line1: I wrote a new book, "France Hasn't Said Its Last Shlagémon". Twelve volumes. Nobody read them, everybody talks about them.
           line2: Bookshops refuse to put it in the window. Censorship! So I go on TV every night to say I'm not allowed to speak.
@@ -3688,6 +3715,7 @@ data:
           choices:
             plan: Ask him for his plan
             planReply1: My plan is to have a plan. It will be revealed in due time. By Marine.
+            planSay: So what's your plan?
         types:
           line1: For the arena I took the same Shlagémon six times. Same type. He's got the best haircut. My videos get millions of views.
           line2: I lost three times. But I filmed all three defeats. They get millions of views too. So it's a win, really.
@@ -3695,6 +3723,7 @@ data:
           choices:
             chart: Show him the type chart
             chartReply1: Too much info. My followers drop off after three seconds. Can you do it as a dance?
+            chartSay: Here, look at the type chart.
         europe:
           line1: I'm a member of the European Parliament. I went once. The Wi-Fi was bad, I couldn't film.
           line2: I'm against Europe, but in favour of Europe's salary. It's called a nuanced position.
@@ -3708,6 +3737,7 @@ data:
           choices:
             wife: Ask how Pénélope is doing
             wifeReply1: Pénélope worked tremendously. Nobody ever saw her work, that's how discreet she was. An exemplary assistant.
+            wifeSay: So how is Pénélope doing?
         multiexp:
           line1: The Multi-EXP is handouts. Shlagémons getting XP without fighting! Outrageous.
           line2: Of course, mine are all on it. But that's different. They hold a perfectly real job. Ask Pénélope.
@@ -3720,6 +3750,7 @@ data:
           choices:
             job: Ask him if he has a job for you
             jobReply1: Of course! Parliamentary assistant to my Shlagémon. You do nothing and you get paid. Sign here.
+            jobSay: Wouldn't you have a job for me?
         trial:
           line1: They convicted me. Me! A man who wanted to cut half a million civil servants. I started by hiring my family, so I'd have someone to fire.
           line2: I appealed. Then appealed the appeal. At this rate, my final verdict will come at level 100.
@@ -3733,6 +3764,7 @@ data:
           choices:
             friend: Ask for her friend's name
             friendReply1: I don't remember. They all look a bit alike, don't they?
+            friendSay: What's your friend's name?
         dex:
           line1: I'm completing my Shlagédex. But only with species from here. The others, I pretend they don't exist.
           line2: So my team bonus is ridiculous. It's immigration's fault.
@@ -3740,6 +3772,7 @@ data:
           choices:
             show: Show her your Shlagédex
             showReply1: Oh, you caught THAT? ... Fine. It's cute. But it stays at home, right.
+            showSay: Look at my Shlagédex!
         tweet:
           line1: I tweeted that Water Shlagémons threaten our civilisation. Forty thousand replies.
           line2: All negative. But forty thousand. By the numbers, it's a landslide.
@@ -3753,6 +3786,7 @@ data:
           choices:
             breakfast: Remind her of the promised breakfast
             breakfastReply1: Tomorrow. Promise. Like yesterday.
+            breakfastSay: What about the breakfast you promised me?
         eggs:
           line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
           line2: I put in my rarest Shlagémon. The egg cost a fortune. I didn't even eat it.
@@ -3766,6 +3800,7 @@ data:
           choices:
             hair: Fix your hair
             hairReply1: Stop that. Right now. I'm going to shampoo. For nothing. On principle.
+            hairSay: Wait, let me fix my hair.
         click:
           line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
           line2: The enemy takes nothing extra. It's rigged. Like shampoos.

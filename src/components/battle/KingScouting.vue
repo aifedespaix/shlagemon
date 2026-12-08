@@ -201,13 +201,8 @@ function sendCandidate() {
       selects-active
     />
 
-    <UiModal v-model="guideOpen" footer-close :aria-label="t('components.battle.KingScouting.guideTitle')">
-      <h2 class="mb-3 pr-8 text-lg font-bold">
-        {{ t('components.battle.KingScouting.guideTitle') }}
-      </h2>
-      <div class="overflow-y-auto">
-        <ShlagemonRarityGuide />
-      </div>
+    <UiModal v-model="guideOpen" :title="t('components.battle.KingScouting.guideTitle')">
+      <ShlagemonRarityGuide />
     </UiModal>
   </section>
 </template>

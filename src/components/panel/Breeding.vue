@@ -142,7 +142,6 @@ function collect() {
         <ShlagemonSelectModal
           v-model="selectorOpen"
           :title="t('components.panel.Breeding.selectMon')"
-          title-id="breeding-select-title"
           :disabled-ids="busyIds"
           @select="selectMon"
         />

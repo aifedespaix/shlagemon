@@ -4,11 +4,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <UiModal v-model="store.isVisible" footer-close>
-    <div class="flex flex-col items-center gap-2 overflow-hidden">
-      <h3 class="text-center text-lg font-bold">
-        {{ t('components.shlagemon.WearableEquipModal.title') }}
-      </h3>
+  <UiModal v-model="store.isVisible" :title="t('components.shlagemon.WearableEquipModal.title')">
+    <div class="flex flex-col items-center gap-2">
       <div v-if="store.options.length" class="tiny-scrollbar w-full flex flex-col gap-2 overflow-auto p-1">
         <UiListItem
           v-for="o in store.options"

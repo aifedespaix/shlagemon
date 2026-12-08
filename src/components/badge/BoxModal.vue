@@ -4,11 +4,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <UiModal v-model="box.isModalOpen" footer-close>
+  <UiModal v-model="box.isModalOpen" :title="t('components.badge.BoxModal.title')">
     <div class="flex flex-col gap-2">
-      <h3 class="text-center text-lg font-bold">
-        {{ t('components.badge.BoxModal.title') }}
-      </h3>
       <div v-if="box.badges.length" class="flex flex-col gap-1 p-1">
         <UiListItem
           v-for="badge in box.badges"

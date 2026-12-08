@@ -12,13 +12,10 @@ const { t } = useI18n()
 <template>
   <UiModal
     :model-value="props.modelValue"
-    :aria-label="t('components.home.NewGameModal.title')"
+    :title="t('components.home.NewGameModal.title')"
     @update:model-value="emit('update:modelValue', $event)"
   >
     <div role="alertdialog" class="flex flex-col gap-4 p-1">
-      <h2 class="text-lg font-bold">
-        {{ t('components.home.NewGameModal.title') }}
-      </h2>
       <p class="text-sm text-gray-600 dark:text-gray-300">
         {{ t('components.home.NewGameModal.warning') }}
       </p>

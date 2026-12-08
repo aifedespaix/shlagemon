@@ -9,13 +9,13 @@ function owned(id: string) {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" footer-close>
-    <div class="flex items-center gap-1">
+  <UiModal v-model="modal.isVisible">
+    <template #title>
       <div v-if="modal.item?.icon" class="h-6 w-6" :class="[modal.item.icon, modal.item.iconClass]" />
       {{ t('components.egg.MonsModal.title', { name: modal.item ? t(modal.item.name) : '' }) }}
-    </div>
+    </template>
 
-    <div class="tiny-scrollbar flex flex-wrap justify-center gap-2 overflow-auto p-2">
+    <div class="flex flex-wrap justify-center gap-2 overflow-auto p-2">
       <div
         v-for="mon in modal.mons"
         :key="mon.id"

@@ -8,7 +8,6 @@ import { tierRank } from '~/data/lootbox/tiers'
 const modal = useLootBoxModalStore()
 const loot = useLootBoxStore()
 const { t } = useI18n()
-const titleId = useId()
 
 /** Boîte en cours : retirée de la file dès le tirage, donc mémorisée ici. */
 const current = computed(() => loot.pending.find(b => b.id === modal.boxId))
@@ -43,16 +42,11 @@ function openNext() {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" :aria-labelledby="titleId">
+  <UiModal v-model="modal.isVisible" :title="t(`components.lootbox.tier.${tier}`)">
     <div class="flex flex-col gap-3">
-      <header class="text-center">
-        <h3 :id="titleId" class="text-lg font-bold">
-          {{ t(`components.lootbox.tier.${tier}`) }}
-        </h3>
-        <p class="text-xs opacity-70">
-          {{ t('components.lootbox.OpenModal.rank', { n: tierRank(tier) + 1 }) }}
-        </p>
-      </header>
+      <p class="text-center text-xs opacity-70 -mt-1">
+        {{ t('components.lootbox.OpenModal.rank', { n: tierRank(tier) + 1 }) }}
+      </p>
       <LootboxOpenView :key="run" :tier="tier" :roll="roll" :replay="replay">
         <template #done>
           <UiButton v-if="loot.count > 0" variant="tonal" tone="brand" @click="openNext">

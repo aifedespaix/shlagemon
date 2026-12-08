@@ -1,10 +1,6 @@
 fr:
   title: Son
-  close: Fermer
   done: Terminé
-  handle: Faire glisser vers le bas pour fermer
 en:
   title: Sound
-  close: Close
   done: Done
-  handle: Drag down to close

@@ -1,6 +1,5 @@
 fr:
   title: Paramètres
-  close: Fermer les paramètres
   sections: Sections des paramètres
   general: Général
   audio: Audio
@@ -10,7 +9,6 @@ fr:
   about: Soutien
 en:
   title: Settings
-  close: Close settings
   sections: Settings sections
   general: General
   audio: Audio

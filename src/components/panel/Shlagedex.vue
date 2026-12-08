@@ -62,7 +62,6 @@ function open(mon: DexShlagemon | null) {
     v-model="showDetail"
     content-padding="none"
     :golden-border="detailMon?.rarity === 100"
-    no-close-button
     @close="showDetail = false"
   >
     <ShlagemonDetail

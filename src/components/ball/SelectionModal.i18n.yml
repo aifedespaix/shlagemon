@@ -2,7 +2,6 @@ fr:
   title: Choix de la Shlagéball
   info: Touche une balle pour l'équiper.
   infoTarget: 'Ennemi niv. {level} : équipe une balle assez forte.'
-  close: Fermer
   list: Shlagéballs
   equipped: Équipée
   out: Épuisée
@@ -15,7 +14,6 @@ en:
   title: Shlageball selection
   info: Tap a ball to equip it.
   infoTarget: 'Foe lvl {level}: equip a strong enough ball.'
-  close: Close
   list: Shlageballs
   equipped: Equipped
   out: Out of stock

@@ -24,11 +24,8 @@ function openEgg(id: EggItemId) {
 </script>
 
 <template>
-  <UiModal v-model="box.isModalOpen" footer-close>
+  <UiModal v-model="box.isModalOpen" :title="t('components.egg.BoxModal.title')">
     <div class="flex flex-col gap-2">
-      <h3 class="text-center text-lg font-bold">
-        {{ t('components.egg.BoxModal.title') }}
-      </h3>
       <div v-if="hasEggs" class="flex flex-col gap-1 p-1">
         <UiListItem
           v-for="id in typeEggs"

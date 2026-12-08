@@ -13,11 +13,11 @@ const missing = computed<readonly BaseShlagemon[]>(() => {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" footer-close>
-    <h3 class="mb-2 flex items-center gap-2 text-lg font-bold">
+  <UiModal v-model="modal.isVisible" size="lg">
+    <template #title>
       <div class="i-carbon-search" />
-      <div>{{ t('components.shlagemon.MissingModal.title') }}</div>
-    </h3>
+      {{ t('components.shlagemon.MissingModal.title') }}
+    </template>
 
     <div v-if="missing.length === 0" class="text-sm opacity-70">
       {{ t('components.shlagemon.MissingModal.none') }}

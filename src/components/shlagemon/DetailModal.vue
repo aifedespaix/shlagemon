@@ -7,7 +7,6 @@ const modal = useDexDetailModalStore()
 <template>
   <UiModal
     v-model="modal.isVisible"
-    no-close-button
     content-padding="none"
     :golden-border="modal.mon?.rarity === 100"
     @close="modal.close()"

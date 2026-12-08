@@ -243,16 +243,13 @@ const captureInfo = computed(() => {
           {{ t('components.shlagemon.Detail.main') }}
         </UiButton>
       </div>
-      <UiModal v-model="showConfirm" :close-on-outside-click="false">
+      <UiModal v-model="showConfirm" size="sm" :title="t('components.shlagemon.Detail.confirmTitle')" :close-on-outside-click="false">
         <div class="flex flex-col items-center gap-4">
-          <h3 class="text-lg font-bold">
-            {{ t('components.shlagemon.Detail.confirmTitle') }}
-          </h3>
           <p class="text-center text-sm">
             {{ t('components.shlagemon.Detail.confirmText') }}
           </p>
           <div class="flex gap-2">
-            <UiButton tyb="valid" class="flex items-center gap-1" @click="confirmRelease">
+            <UiButton type="valid" class="flex items-center gap-1" @click="confirmRelease">
               <div i-carbon-checkmark />
               {{ t('components.shlagemon.Detail.yes') }}
             </UiButton>

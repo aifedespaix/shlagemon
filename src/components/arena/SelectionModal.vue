@@ -33,7 +33,6 @@ const open = useVModel(props, 'modelValue', emit)
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const busyIds = useBusyShlagemonIds()
-const uid = useId()
 
 type Sort = 'advice' | 'level'
 const sort = ref<Sort>('advice')
@@ -56,81 +55,17 @@ function pick(mon: DexShlagemon) {
   emit('select', mon)
   open.value = false
 }
-
-// Glisser vers le bas sur l'en-tête pour fermer (mobile).
-const dragY = ref(0)
-const dragging = ref(false)
-let startY = 0
-function onPointerDown(event: PointerEvent) {
-  if (event.pointerType === 'mouse')
-    return
-  dragging.value = true
-  startY = event.clientY
-  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
-}
-function onPointerMove(event: PointerEvent) {
-  if (dragging.value)
-    dragY.value = Math.max(0, event.clientY - startY)
-}
-function onPointerEnd() {
-  if (!dragging.value)
-    return
-  dragging.value = false
-  const close = dragY.value > 90
-  dragY.value = 0
-  if (close)
-    open.value = false
-}
-watch(open, () => {
-  dragY.value = 0
-  dragging.value = false
-})
 </script>
 
 <template>
-  <UiModal
-    v-model="open"
-    class="arena-pick-dialog"
-    content-padding="none"
-    no-close-button
-    :aria-labelledby="`${uid}-title`"
-  >
-    <div
-      class="flex flex-col"
-      :class="dragging ? '' : 'transition-transform duration-200'"
-      :style="{ transform: dragY ? `translateY(${dragY}px)` : undefined }"
-    >
-      <div
-        class="touch-none select-none"
-        @pointerdown="onPointerDown"
-        @pointermove="onPointerMove"
-        @pointerup="onPointerEnd"
-        @pointercancel="onPointerEnd"
-      >
-        <div class="flex justify-center pt-2 sm:hidden" aria-hidden="true">
-          <span class="h-1 w-10 rounded-full bg-gray-300 dark:bg-white/20" />
-        </div>
-        <div class="flex items-center justify-between gap-3 px-4 pb-1 pt-2 sm:pt-4">
-          <div class="min-w-0">
-            <h2 :id="`${uid}-title`" class="truncate text-lg font-bold">
-              {{ t('components.arena.SelectionModal.title', { n: rank || 1, name: t(mon.base.name) }) }}
-            </h2>
-            <p class="text-xs text-gray-600 dark:text-gray-300">
-              {{ t('components.arena.SelectionModal.hint') }}
-            </p>
-          </div>
-          <button
-            type="button"
-            class="h-11 w-11 flex flex-none items-center justify-center rounded-xl text-xl outline-none hover:bg-gray-100 focus-visible:ring-2 dark:hover:bg-white/10"
-            :aria-label="t('components.arena.SelectionModal.close')"
-            @pointerdown.stop
-            @click="open = false"
-          >
-            <span class="i-carbon-close" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
+  <UiModal v-model="open" class="arena-pick-dialog" size="md" content-padding="none">
+    <template #title>
+      <span class="min-w-0 flex flex-col">
+        <span class="truncate">{{ t('components.arena.SelectionModal.title', { n: rank || 1, name: t(mon.base.name) }) }}</span>
+        <span class="text-xs text-gray-600 font-normal dark:text-gray-300">{{ t('components.arena.SelectionModal.hint') }}</span>
+      </span>
+    </template>
+    <div class="flex flex-col">
       <div class="px-4 pb-2">
         <ArenaCombatant :mon="mon" side="enemy" />
       </div>
@@ -156,7 +91,7 @@ watch(open, () => {
         </UiButton>
       </div>
 
-      <ul class="pick-list tiny-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <ul class="pick-list px-4 pb-4">
         <li v-for="row in ordered" :key="row.mon.id">
           <button
             type="button"
@@ -192,38 +127,6 @@ watch(open, () => {
 </template>
 
 <style>
-/* Mobile : feuille ancrée en bas. ≥ 640 px : modale centrée plus large. */
-.arena-pick-dialog {
-  max-width: none !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  max-height: 92dvh !important;
-  margin: auto 0 0 0 !important;
-  animation: type-sheet-in 0.25s ease forwards !important;
-}
-.arena-pick-dialog.closing {
-  animation: type-sheet-out 0.2s ease forwards !important;
-}
-.arena-pick-dialog .modal-content {
-  height: auto !important;
-  max-height: 92dvh;
-  border-radius: 1.5rem 1.5rem 0 0 !important;
-  box-shadow: none !important;
-}
-@media (min-width: 640px) {
-  .arena-pick-dialog {
-    max-width: 34rem !important;
-    margin: auto !important;
-    animation: fade-in 0.2s ease forwards !important;
-  }
-  .arena-pick-dialog.closing {
-    animation: fade-out 0.2s ease forwards !important;
-  }
-  .arena-pick-dialog .modal-content {
-    border-radius: 1.25rem !important;
-    max-height: 88dvh;
-  }
-}
 .arena-pick-dialog .pick-list {
   display: flex;
   flex-direction: column;

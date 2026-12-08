@@ -66,11 +66,8 @@ function confirmGiveUp() {
       <span class="i-carbon-close" aria-hidden="true" />
     </button>
 
-    <UiModal v-model="confirming" :aria-labelledby="undefined">
-      <div class="flex flex-col gap-3 p-1">
-        <h3 class="text-lg font-bold">
-          {{ t('components.arena.BattleHeader.confirmTitle') }}
-        </h3>
+    <UiModal v-model="confirming" size="sm" :title="t('components.arena.BattleHeader.confirmTitle')">
+      <div class="flex flex-col gap-3">
         <p class="text-sm">
           {{ t('components.arena.BattleHeader.confirmText') }}
         </p>

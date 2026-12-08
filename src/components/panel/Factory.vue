@@ -228,7 +228,6 @@ function buy(id: ImplantId, count: 1 | 'max') {
       <ShlagemonSelectModal
         v-model="selectorOpen"
         :title="t('components.panel.Factory.select')"
-        title-id="factory-select-title"
         @select="selectMon"
       />
     </template>

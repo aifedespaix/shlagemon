@@ -1,7 +1,5 @@
 fr:
-  close: Fermer
   done: Terminé
-  handle: Faire glisser vers le bas pour fermer
   weakTo: Faible contre
   resists: Résiste à
   strongAgainst: Efficace contre
@@ -9,9 +7,7 @@ fr:
   none: Aucun
   chart: Voir le tableau des types
 en:
-  close: Close
   done: Done
-  handle: Drag down to close
   weakTo: Weak to
   resists: Resists
   strongAgainst: Strong against

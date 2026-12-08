@@ -4,11 +4,11 @@ const modal = useTypeChartModalStore()
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible">
-    <h3 class="flex items-center gap-2 text-lg font-bold">
+  <UiModal v-model="modal.isVisible" size="lg">
+    <template #title>
       <div class="i-carbon-data-table" />
-      <div>{{ t('components.shlagemon.TypeChartModal.title') }}</div>
-    </h3>
+      {{ t('components.shlagemon.TypeChartModal.title') }}
+    </template>
     <ShlagemonTypeChart v-model:highlight="modal.highlight" />
   </UiModal>
 </template>

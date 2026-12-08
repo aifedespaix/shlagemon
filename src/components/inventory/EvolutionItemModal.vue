@@ -8,11 +8,8 @@ const itemName = computed(() => store.current
 </script>
 
 <template>
-  <UiModal v-model="store.isVisible" footer-close>
-    <div class="flex flex-col gap-2 overflow-hidden">
-      <h3 class="text-center text-lg font-bold">
-        {{ store.current ? t('components.inventory.EvolutionItemModal.title', { name: itemName }) : '' }}
-      </h3>
+  <UiModal v-model="store.isVisible" :title="store.current ? t('components.inventory.EvolutionItemModal.title', { name: itemName }) : ''">
+    <div class="flex flex-col gap-2">
       <div v-if="store.availableMons.length" class="tiny-scrollbar flex flex-1 flex-col gap-2 overflow-auto p-1">
         <UiListItem
           v-for="mon in store.availableMons"

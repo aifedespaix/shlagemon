@@ -417,12 +417,8 @@ function onDropzoneKeydown(e: KeyboardEvent) {
   </div>
 
   <!-- Confirm Modal -->
-  <UiModal v-model="showConfirm" aria-labelledby="confirmTitle" @close="showConfirm = false">
+  <UiModal v-model="showConfirm" :title="t('pages.save.ImportPage.confirmTitle')" @close="showConfirm = false">
     <div class="flex flex-col gap-4">
-      <h2 id="confirmTitle" class="text-lg font-800">
-        {{ t('pages.save.ImportPage.confirmTitle') }}
-      </h2>
-
       <!-- Recap list in a11y-friendly format -->
       <dl class="grid grid-cols-1 gap-3 rounded-md bg-gray-50 p-3 sm:grid-cols-2 dark:bg-gray-900/40">
         <div>
