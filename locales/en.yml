@@ -57,6 +57,27 @@ components:
       confirmTitle: Give up the arena?
       confirmText: Duels already won are not kept. You can start again.
       keepGoing: Keep fighting
+    ResultView:
+      winTitle: '{name} obtained!'
+      winText: Arena cleared in {n} duels.
+      capTitle: Capture level
+      capText: You will be able to catch Shlagemon up to level
+      collect: Collect the badge
+      loseTitle: Defeat in duel {n} of {total}
+      quitTitle: Arena abandoned
+      loseText: '{n} of {total} duel(s) won. Your team is kept.'
+      causeTitle: Why duel {n} failed
+      tip: Try "Auto" to rebuild the team from types.
+      retry: Retry with the same team
+      edit: Edit the team
+      quit: Quit
+      win: Won
+      lose: Lost
+      skipped: Not played
+      cause:
+        bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
+        even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
+        good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
   audio:
     SettingsModal:
       title: Sound
@@ -265,20 +286,6 @@ components:
           text: Congrats on your wealth! Take this {name}.
           responses:
             valid: Thanks professor!
-    ArenaDefeatDialog:
-      steps:
-        step1:
-          text: Defeat… Want to try again?
-          responses:
-            retry: Retry
-            quit: Quit
-    ArenaVictoryDialog:
-      toast: '{name} obtained!'
-      steps:
-        step1:
-          text: Congratulations! You triumphed at the arena.
-          responses:
-            collect: Collect the badge
     ArenaWelcomeDialog:
       steps:
         step1:

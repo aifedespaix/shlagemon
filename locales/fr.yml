@@ -57,6 +57,27 @@ components:
       confirmTitle: Abandonner l'arène ?
       confirmText: Les duels gagnés ne sont pas conservés. Tu pourras recommencer.
       keepGoing: Continuer le combat
+    ResultView:
+      winTitle: '{name} obtenu !'
+      winText: Arène vaincue en {n} duels.
+      capTitle: Niveau de capture
+      capText: Tu pourras capturer des Shlagémons jusqu'au niveau
+      collect: Récupérer le badge
+      loseTitle: Défaite au duel {n} sur {total}
+      quitTitle: Arène abandonnée
+      loseText: '{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée.'
+      causeTitle: Pourquoi le duel {n} a échoué
+      tip: Essaie « Auto » pour recomposer l'équipe selon les types.
+      retry: Réessayer avec la même équipe
+      edit: Modifier l'équipe
+      quit: Quitter
+      win: Gagné
+      lose: Perdu
+      skipped: Non joué
+      cause:
+        bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
+        even: À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).
+        good: "Malgré l'avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué."
   audio:
     SettingsModal:
       title: Son
@@ -265,20 +286,6 @@ components:
           text: Bravo pour ta richesse ! Prends donc ce {name}.
           responses:
             valid: Merci professeur !
-    ArenaDefeatDialog:
-      steps:
-        step1:
-          text: Défaite… Veux-tu retenter ta chance ?
-          responses:
-            retry: Réessayer
-            quit: Quitter
-    ArenaVictoryDialog:
-      toast: '{name} obtenu !'
-      steps:
-        step1:
-          text: Félicitations ! Tu as triomphé de l'arène.
-          responses:
-            collect: Récupérer le badge
     ArenaWelcomeDialog:
       steps:
         step1:

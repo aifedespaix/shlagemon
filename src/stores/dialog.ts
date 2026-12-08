@@ -1,8 +1,6 @@
 import type { WearableItem } from '~/type/item'
 import { defineStore } from 'pinia'
 import AnotherShlagemonDialog from '~/components/dialog/AnotherShlagemonDialog.vue'
-import ArenaDefeatDialog from '~/components/dialog/ArenaDefeatDialog.vue'
-import ArenaVictoryDialog from '~/components/dialog/ArenaVictoryDialog.vue'
 import ArenaWelcomeDialog from '~/components/dialog/ArenaWelcomeDialog.vue'
 import AttackPotionDialog from '~/components/dialog/AttackPotionDialog.vue'
 import BadgeBoxDialog from '~/components/dialog/BadgeBoxDialog.vue'
@@ -70,7 +68,6 @@ export const useDialogStore = defineStore('dialog', () => {
   const dex = useShlagedexStore()
   const panel = useMainPanelStore()
   const stats = useBattleStatsStore()
-  const arena = useArenaStore()
   const progress = useZoneProgressStore()
   const zone = useZoneStore()
   const visit = useZoneVisitStore()
@@ -277,16 +274,6 @@ export const useDialogStore = defineStore('dialog', () => {
       condition: () => panel.current === 'arena',
     },
     {
-      id: 'arenaVictory',
-      component: markRaw(ArenaVictoryDialog),
-      condition: () => arena.badgeEarned,
-    },
-    {
-      id: 'arenaDefeat',
-      component: markRaw(ArenaDefeatDialog),
-      condition: () => arena.result === 'lose',
-    },
-    {
       id: 'kingLoss',
       component: markRaw(KingLossDialog),
       condition: () => stats.kingLosses > 0,
@@ -322,8 +309,6 @@ export const useDialogStore = defineStore('dialog', () => {
 
   function resetArenaDialogs() {
     done.value.arenaWelcome = false
-    done.value.arenaVictory = false
-    done.value.arenaDefeat = false
     // keep arenaWelcomeIntro to avoid repeating the full introduction
   }
 

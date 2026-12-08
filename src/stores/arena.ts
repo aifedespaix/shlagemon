@@ -71,6 +71,17 @@ export const useArenaStore = defineStore('arena', () => {
     inBattle.value = false
   }
 
+  /** Retour à la préparation après un échec : l'équipe choisie est conservée. */
+  function rematch() {
+    team.value = []
+    enemyTeam.value = []
+    currentIndex.value = 0
+    result.value = 'none'
+    badgeEarned.value = false
+    inBattle.value = false
+    duelResults.value = []
+  }
+
   function reset() {
     team.value = []
     enemyTeam.value = []
@@ -99,6 +110,7 @@ export const useArenaStore = defineStore('arena', () => {
     duelResults,
     speed,
     recordDuel,
+    rematch,
     setArena,
     setLineup,
     selectPlayer,

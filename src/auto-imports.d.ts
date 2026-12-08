@@ -520,7 +520,7 @@ declare global {
   export type { AchievementSort, AchievementFilterStatus } from './stores/achievementsFilter'
   import('./stores/achievementsFilter')
   // @ts-ignore
-  export type { ArenaResult } from './stores/arena'
+  export type { ArenaResult, ArenaSpeed, DuelResult } from './stores/arena'
   import('./stores/arena')
   // @ts-ignore
   export type { BarSeat } from './stores/bar'

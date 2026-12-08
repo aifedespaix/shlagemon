@@ -1,0 +1,42 @@
+fr:
+  winTitle: '{name} obtenu !'
+  winText: Arène vaincue en {n} duels.
+  capTitle: Niveau de capture
+  capText: Tu pourras capturer des Shlagémons jusqu'au niveau
+  collect: Récupérer le badge
+  loseTitle: Défaite au duel {n} sur {total}
+  quitTitle: Arène abandonnée
+  loseText: '{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée.'
+  causeTitle: Pourquoi le duel {n} a échoué
+  tip: Essaie « Auto » pour recomposer l'équipe selon les types.
+  retry: Réessayer avec la même équipe
+  edit: Modifier l'équipe
+  quit: Quitter
+  win: Gagné
+  lose: Perdu
+  skipped: Non joué
+  cause:
+    bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
+    even: 'À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).'
+    good: 'Malgré l''avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué.'
+en:
+  winTitle: '{name} obtained!'
+  winText: Arena cleared in {n} duels.
+  capTitle: Capture level
+  capText: You will be able to catch Shlagemon up to level
+  collect: Collect the badge
+  loseTitle: Defeat in duel {n} of {total}
+  quitTitle: Arena abandoned
+  loseText: '{n} of {total} duel(s) won. Your team is kept.'
+  causeTitle: Why duel {n} failed
+  tip: Try "Auto" to rebuild the team from types.
+  retry: Retry with the same team
+  edit: Edit the team
+  quit: Quit
+  win: Won
+  lose: Lost
+  skipped: Not played
+  cause:
+    bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
+    even: 'With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).'
+    good: 'Despite {ally}''s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short.'

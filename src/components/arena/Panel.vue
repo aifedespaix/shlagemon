@@ -16,7 +16,6 @@ const badgeBox = useBadgeBoxStore()
 const player = usePlayerStore()
 const progress = useZoneProgressStore()
 const developer = useDeveloperStore()
-const dialogStore = useDialogStore()
 const savedActive = ref<DexShlagemon | null>(null)
 const { t } = useI18n()
 
@@ -94,18 +93,40 @@ function startBattle() {
   showDuel.value = true
 }
 
-function completeArenaDebug() {
-  if (!developer.debug || !arena.arenaData)
+function earnBadge() {
+  if (!arena.arenaData)
     return
   player.earnBadge(arena.arenaData.id)
   badgeBox.addBadge(arena.arenaData.badge)
   progress.completeArena(zone.current.id)
-  toast.success(t('components.dialog.ArenaVictoryDialog.toast', {
+  toast.success(t('components.arena.ResultView.winTitle', {
     name: t(arena.arenaData.badge.name),
   }))
-  dialogStore.markDone('arenaVictory')
+}
+
+/** Victoire : on prend le badge puis retour au village. */
+function collectBadge() {
+  earnBadge()
   arena.reset()
   panel.showVillage()
+}
+
+function completeArenaDebug() {
+  if (!developer.debug || !arena.arenaData)
+    return
+  collectBadge()
+}
+
+/** Même équipe, on relance tout de suite. */
+function retry() {
+  arena.rematch()
+  startBattle()
+}
+
+/** On retourne à la préparation, l'équipe choisie est gardée. */
+function edit() {
+  arena.rematch()
+  showDuel.value = false
 }
 
 function onDuelEnd(win: boolean) {
@@ -145,8 +166,15 @@ onUnmounted(() => {
 
 <template>
   <div class="relative h-full w-full flex flex-col overflow-hidden">
+    <ArenaResultView
+      v-if="arena.result !== 'none' && !showDuel"
+      @collect="collectBadge"
+      @retry="retry"
+      @edit="edit"
+      @quit="quit"
+    />
     <ArenaTeamBuilder
-      v-show="!showDuel"
+      v-else-if="!showDuel"
       @slot="openDex"
       @auto="autoSelect"
       @fight="startBattle"
