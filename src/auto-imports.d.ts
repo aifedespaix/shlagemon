@@ -16,6 +16,7 @@ declare global {
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const EffectScope: typeof import('vue').EffectScope
+  const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
@@ -311,6 +312,8 @@ declare global {
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
   const useLocaleRedirect: typeof import('./composables/useLocaleRedirect').useLocaleRedirect
   const useLocaleStore: typeof import('./stores/locale').useLocaleStore
+  const useLootBoxModalStore: typeof import('./stores/lootBoxModal').useLootBoxModalStore
+  const useLootBoxStore: typeof import('./stores/lootBox').useLootBoxStore
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
   const useMainPanelStore: typeof import('./stores/mainPanel').useMainPanelStore
   const useManualAttackStatsStore: typeof import('./stores/manualAttackStats').useManualAttackStatsStore
@@ -603,6 +606,7 @@ declare module 'vue' {
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
+    readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
@@ -890,6 +894,8 @@ declare module 'vue' {
     readonly useLocalStorage: UnwrapRef<typeof import('@vueuse/core')['useLocalStorage']>
     readonly useLocaleRedirect: UnwrapRef<typeof import('./composables/useLocaleRedirect')['useLocaleRedirect']>
     readonly useLocaleStore: UnwrapRef<typeof import('./stores/locale')['useLocaleStore']>
+    readonly useLootBoxModalStore: UnwrapRef<typeof import('./stores/lootBoxModal')['useLootBoxModalStore']>
+    readonly useLootBoxStore: UnwrapRef<typeof import('./stores/lootBox')['useLootBoxStore']>
     readonly useMagicKeys: UnwrapRef<typeof import('@vueuse/core')['useMagicKeys']>
     readonly useMainPanelStore: UnwrapRef<typeof import('./stores/mainPanel')['useMainPanelStore']>
     readonly useManualAttackStatsStore: UnwrapRef<typeof import('./stores/manualAttackStats')['useManualAttackStatsStore']>

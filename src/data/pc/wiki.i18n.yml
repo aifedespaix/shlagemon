@@ -1,0 +1,114 @@
+fr:
+  capture:
+    title: Capture
+    banner: La neutralité de cet article est contestée par Gérard Despoivrieu, qui « insiste ».
+    p1: La chance de capture dépend d'abord des PV qui restent à la cible. À PV pleins, elle est nulle. Plus la cible est affaiblie, plus la ball a de chances de prendre.
+    p2: La rareté rend la capture plus difficile. Un Shlagémon de rareté 100 est quatre fois plus dur à capturer qu'un Shlagémon de rareté 1.
+    p3: 'Chaque ball a un niveau maximum. La Shlageball ne capture plus rien au-dessus du niveau {shlageballMax}, la Super-Shlageball au-dessus du niveau {superMax}. Au-delà, il faut l''Hyper-Shlageball. Quand c''est non, c''est non.'
+    p4: La Master-Shlag capture à coup sûr, sauf les légendaires, qui gardent une petite chance d'y échapper. [réf. nécessaire selon Pascal Proute]
+  rarity:
+    title: Rareté
+    banner: Cet article a été qualifié de « grand remplacement » par Éric Zemmerde. Plusieurs fois.
+    p1: Chaque Shlagémon a une rareté de 1 à 100. Plus elle est haute, plus il est fort.
+    p2: Recapturer un Shlagémon que tu as déjà lui donne de la rareté, un point au minimum, ou directement la rareté du sauvage capturé si elle est plus haute. En échange, il perd autant de niveaux, son XP repart de zéro et il est soigné.
+    p3: La rareté des sauvages dépend de la zone sauvage la plus haute que tu as débloquée, pas de celle où tu chasses. Recapturer dans les petites zones est donc plus facile, et tout aussi rentable.
+    p4: À rareté 100, une recapture ne sert plus qu'à obtenir la version shiny.
+  kings:
+    title: Rois de zone
+    banner: Pascal Proute exige un droit de réponse. Il l'exerce depuis deux heures.
+    p1: 'Un roi n''accepte le combat qu''après {fights} victoires dans sa zone.'
+    p2: 'Les rois n''alignent jamais de déchets : la rareté de leurs Shlagémons ne descend jamais à plus de {gap} points sous le niveau de ta zone sauvage la plus haute. C''est pour ça qu''il faut recapturer avant de les défier.'
+    p3: L'équipe d'un roi est tirée quand tu le défies, et tu la vois avant le combat. Si tu perds et réessaies, c'est la même équipe. Si tu pars et reviens, il en tire une nouvelle.
+  multiExp:
+    title: Multi-EXP
+    banner: François Filou dénonce un « assistanat d'État ». Tous ses Shlagémons en bénéficient.
+    p1: Le Multi-EXP s'obtient en battant l'arène du Village Paume. Ton Shlagémon actif combat, et ceux de ta liste touchent une part de l'XP sans combattre.
+    p2: La liste commence avec une place. Chaque objectif rempli (captures, rois battus, badges, shiny, rareté 100) en ouvre une de plus, jusqu'à onze.
+    p3: Avec une seule place, ton receveur touche la moitié de l'XP. Chaque place en plus agrandit la part à partager, sans jamais dépasser la moitié de l'XP pour un seul Shlagémon. Ouvrir une place ne ralentit donc jamais ta liste.
+  dex:
+    title: Bonus de Shlagédex
+    banner: Nadine Moranus a demandé que certaines espèces soient retirées de cet article.
+    p1: Le bonus d'équipe augmente les dégâts que tu infliges et réduit ceux que tu subis, pour tous tes Shlagémons.
+    p2: Il dépend de deux choses, le niveau moyen de tes Shlagémons et la part des espèces capturées parmi celles que tu peux atteindre. Par exemple, avec un niveau moyen de 50 et toutes les espèces atteignables, il vaut +10 %.
+    p3: Chaque nouvelle espèce compte, même celle que tu trouves moche. Surtout celle-là.
+  battle:
+    title: Combat
+    banner: Jordan Bavardella a jugé cet article « trop long, pas lu ».
+    p1: Ton Shlagémon attaque tout seul, mais tu peux aussi cliquer sur l'ennemi. Un clic inflige un cinquième d'un coup normal, et le jeu compte au plus cinq clics par seconde. Cliquer plus vite ne sert à rien, à part au poignet.
+    p2: Un Shlagémon shiny tape 15 % plus fort.
+    p3: Avec la musique activée, les coups font 10 % de dégâts en plus. Pour tout le monde, l'ennemi compris. [réf. nécessaire]
+  breeding:
+    title: Élevage
+    banner: François Filou y voit un « assistanat reproductif ». Il a quand même pris trois œufs.
+    p1: L'élevage du Village Cassos-Land produit un œuf à partir d'un de tes Shlagémons. L'œuf est du type principal du parent et garde sa rareté.
+    p2: 'Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100.'
+    p3: "L'élevage dure {minutes} minutes. Ensuite, il faut encore attendre l'éclosion, d'autant plus longue que l'œuf est rare."
+  cybercafe:
+    title: Cybercafé
+    banner: Article sponsorisé par l'établissement. Paiement en liquide.
+    p1: Le prix d'une tournée vaut à peu près cinq victoires dans ta zone sauvage la plus haute. Elle met un ragot pas encore entendu dans le groupe du comptoir.
+    p2: 'Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu''à {levels} niveaux d''ivresse. Un café, en touchant l''indicateur, te dessoûle d''un coup.'
+    p3: 'Le démineur de bouses paie une prime une fois par jour et par niveau, de {easy} à {hard} tournées selon la difficulté.'
+  etron:
+    title: Étron Coin
+    banner: Cet article a été racheté par Étron Muscle. Il s'appelle désormais X.
+    p1: Le cours de l'Étron Coin bouge toutes les dix secondes, même quand tu ne joues pas. Chaque mouvement est indépendant des précédents, et Étron Muscle provoque de temps en temps des hausses et des krachs.
+    p2: 'Chaque achat et chaque vente coûte {fee} % de frais, et le cours a tendance à baisser. Aucune stratégie ne bat le marché : en moyenne, on y perd.'
+    p3: Si le cours s'effondre trop bas, la monnaie migre vers une nouvelle version et les anciens jetons ne valent plus rien. C'était un test.
+en:
+  capture:
+    title: Capture
+    banner: The neutrality of this article is disputed by Gérard Despoivrieu, who "insists".
+    p1: The capture chance depends first on the target's remaining HP. At full HP, it is zero. The weaker the target, the better the ball's odds.
+    p2: Rarity makes capture harder. A rarity 100 Shlagémon is four times harder to catch than a rarity 1 one.
+    p3: 'Each ball has a maximum level. The Shlageball no longer catches anything above level {shlageballMax}, the Super Shlageball above level {superMax}. Beyond that, you need the Hyper Shlageball. No means no.'
+    p4: The Master Shlag always catches, except legendaries, which keep a small chance to escape. [citation needed according to Pascal Proute]
+  rarity:
+    title: Rarity
+    banner: This article was called a "great replacement" by Éric Zemmerde. Several times.
+    p1: Every Shlagémon has a rarity from 1 to 100. The higher, the stronger.
+    p2: Recapturing a Shlagémon you already own gives it rarity, at least one point, or straight away the wild one's rarity if it is higher. In exchange, it loses as many levels, its XP restarts from zero and it is healed.
+    p3: Wild rarity depends on the highest wild zone you unlocked, not on the one you hunt in. Recapturing in low zones is therefore easier, and just as rewarding.
+    p4: At rarity 100, a recapture only helps to get the shiny version.
+  kings:
+    title: Zone kings
+    banner: Pascal Proute demands a right of reply. He has been exercising it for two hours.
+    p1: 'A king only accepts a fight after {fights} wins in their zone.'
+    p2: 'Kings never field trash: their Shlagémons'' rarity never drops more than {gap} points below the level of your highest wild zone. That is why you must recapture before challenging them.'
+    p3: A king's team is drawn when you challenge them, and you see it before the fight. If you lose and retry, it's the same team. If you leave and come back, they draw a new one.
+  multiExp:
+    title: Multi-EXP
+    banner: François Filou denounces "state handouts". All his Shlagémons benefit from it.
+    p1: You get the Multi-EXP by beating the Village Paume arena. Your active Shlagémon fights, and those on your list receive a share of the XP without fighting.
+    p2: The list starts with one slot. Each objective completed (captures, kings beaten, badges, shinies, rarity 100) opens one more, up to eleven.
+    p3: With one slot, your receiver gets half the XP. Each extra slot grows the share to split, never more than half the XP for a single Shlagémon. Opening a slot never slows your list down.
+  dex:
+    title: Shlagédex bonus
+    banner: Nadine Moranus asked for some species to be removed from this article.
+    p1: The team bonus increases the damage you deal and reduces the damage you take, for all your Shlagémons.
+    p2: It depends on two things, the average level of your Shlagémons and the share of species caught among those you can reach. For example, with an average level of 50 and every reachable species, it is worth +10%.
+    p3: Every new species counts, even the one you find ugly. Especially that one.
+  battle:
+    title: Combat
+    banner: Jordan Bavardella rated this article "too long, didn't read".
+    p1: Your Shlagémon attacks on its own, but you can also click the enemy. A click deals a fifth of a normal hit, and the game counts at most five clicks per second. Clicking faster only helps your wrist.
+    p2: A shiny Shlagémon hits 15% harder.
+    p3: With music on, hits deal 10% more damage. For everyone, enemy included. [citation needed]
+  breeding:
+    title: Breeding
+    banner: François Filou calls it "reproductive handouts". He still took three eggs.
+    p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
+    p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
+    p3: 'Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.'
+  cybercafe:
+    title: Cybercafé
+    banner: Article sponsored by the establishment. Cash only.
+    p1: A round costs about five wins in your highest wild zone. It puts a gossip you haven't heard yet in the counter's group.
+    p2: 'Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. A coffee, by tapping the indicator, sobers you up at once.'
+    p3: 'The Cow Pat Sweeper pays a bonus once a day per level, from {easy} to {hard} rounds depending on the difficulty.'
+  etron:
+    title: Étron Coin
+    banner: This article was bought by Étron Muscle. It is now called X.
+    p1: The Étron Coin price moves every ten seconds, even while you're not playing. Each move is independent of the previous ones, and Étron Muscle now and then causes pumps and crashes.
+    p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
+    p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.

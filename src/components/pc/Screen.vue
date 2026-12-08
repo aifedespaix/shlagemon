@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
 import { usePlayerStore } from '~/stores/player'
 
@@ -24,7 +25,7 @@ const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'mines' | 'etron' | 'trash'
+type AppId = 'messenger' | 'mail' | 'x' | 'wiki' | 'mines' | 'etron' | 'trash'
 interface PcWindow {
   app: AppId
   x: number
@@ -98,6 +99,8 @@ const fill = computed(() => deskWidth.value < 640 || deskHeight.value < 400)
 const sizes: Record<AppId, { width: number, height: number }> = {
   messenger: { width: 760, height: 520 },
   mail: { width: 700, height: 480 },
+  x: { width: 760, height: 560 },
+  wiki: { width: 760, height: 560 },
   mines: { width: 620, height: 680 },
   etron: { width: 520, height: 640 },
   trash: { width: 420, height: 320 },
@@ -108,6 +111,8 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   messenger: { icon: 'i-carbon:chat', tile: 'bg-sky-500' },
   mail: { icon: 'i-carbon:email', tile: 'bg-rose-500' },
   counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
+  x: { icon: 'i-carbon:logo-x', tile: 'bg-black' },
+  wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
   mines: { icon: 'i-mdi:emoticon-poop', tile: 'bg-emerald-600' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
@@ -118,6 +123,7 @@ const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
   messenger: bar.unreadChats,
   mail: bar.unreadMails,
   counter: bar.groupUnread,
+  x: bar.unreadPosts,
 }))
 
 /** Desktop icons, in order. */
@@ -125,6 +131,8 @@ const apps = computed(() => ([
   'messenger',
   'mail',
   'counter',
+  'x',
+  'wiki',
   'mines',
   'etron',
   'trash',
@@ -201,6 +209,18 @@ function openApp(app: AppId, chat?: string) {
     else
       messengerTarget.value = chat
   }
+}
+
+/** Article the Shlagipédia should show, as asked by a trend of X. */
+const wikiArticle = ref<PcArticleId | null>(null)
+
+function openArticle(id: PcArticleId) {
+  // Reset first, so asking twice for the same article navigates again.
+  wikiArticle.value = null
+  nextTick(() => {
+    wikiArticle.value = id
+  })
+  openApp('wiki')
 }
 
 function launch(id: AppId | 'counter') {
@@ -307,6 +327,23 @@ watch(mailIds, (ids, before) => {
       text: t(mail.subject),
       icon: 'i-carbon:email',
       open: () => openApp('mail'),
+    })
+  }
+})
+
+const postIds = computed(() => bar.feed.map(p => p.post.id))
+watch(postIds, (ids, before) => {
+  if (!sessionOpen.value)
+    return
+  for (const id of ids.filter(id => !before.includes(id))) {
+    const post = bar.feed.find(p => p.post.id === id)?.post
+    if (!post)
+      continue
+    notify({
+      title: post.author.name,
+      text: t('components.pc.Screen.newPost'),
+      icon: 'i-carbon:logo-x',
+      open: () => openApp('x'),
     })
   }
 })
@@ -431,6 +468,8 @@ const trashRefused = ref(false)
             :initial="messengerTarget"
           />
           <PcMail v-else-if="win.app === 'mail'" />
+          <PcX v-else-if="win.app === 'x'" @open-article="openArticle" />
+          <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
           <PcMines v-else-if="win.app === 'mines'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">

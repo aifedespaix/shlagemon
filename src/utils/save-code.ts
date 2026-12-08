@@ -26,6 +26,7 @@ export const PERSISTED_STORE_KEYS = [
   'inventoryFilter',
   'itemUsage',
   'kingPotion',
+  'lootBox',
   'mainPanel',
   'miniGame',
   'multiExp',

@@ -5,8 +5,9 @@
  * - `click`: dry, high "tock" for the player's manual hits.
  * - `playerAttack`: punchy "thwack" when the player's Shlagémon attacks.
  * - `enemyAttack`: heavier, lower thud when the enemy attacks.
+ * - `loot*`: rising chimes played when a loot box gift of that rarity appears.
  */
-export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack'
+export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary'
 
 interface SynthRecipe {
   /** Start and end frequency of the pitched body (Hz). */
@@ -46,6 +47,38 @@ const RECIPES: Record<SynthSfxKind, SynthRecipe> = {
     duration: 0.16,
     noiseGain: 0.55,
     bodyGain: 0.3,
+  },
+  lootNormal: {
+    freq: [520, 420],
+    wave: 'triangle',
+    noiseFreq: 4000,
+    duration: 0.12,
+    noiseGain: 0.15,
+    bodyGain: 0.35,
+  },
+  lootRare: {
+    freq: [700, 560],
+    wave: 'triangle',
+    noiseFreq: 4500,
+    duration: 0.18,
+    noiseGain: 0.15,
+    bodyGain: 0.4,
+  },
+  lootEpic: {
+    freq: [900, 720],
+    wave: 'square',
+    noiseFreq: 5000,
+    duration: 0.26,
+    noiseGain: 0.2,
+    bodyGain: 0.3,
+  },
+  lootLegendary: {
+    freq: [1200, 900],
+    wave: 'square',
+    noiseFreq: 6000,
+    duration: 0.4,
+    noiseGain: 0.25,
+    bodyGain: 0.35,
   },
 }
 

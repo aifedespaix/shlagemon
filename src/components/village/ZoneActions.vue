@@ -76,8 +76,6 @@ const currentArenaData = computed(() =>
 const canOpenArena = computed(() => {
   if (!currentArenaData.value)
     return false
-  if (arenaCompleted.value && !useDeveloperStore().debug)
-    return false
   const required = currentArenaData.value.requiredBadgeId
   return !required || player.hasBadge(required)
 })
@@ -105,7 +103,7 @@ function openArena() {
     return
   if (currentArenaData.value.requiredBadgeId && !player.hasBadge(currentArenaData.value.requiredBadgeId))
     return
-  arena.setArena(currentArenaData.value)
+  arena.open(currentArenaData.value, zone.current.id)
   dialog.resetArenaDialogs()
   panel.showArena()
 }
@@ -184,8 +182,8 @@ function openLaboratory() {
         v-if="hasArena && canOpenArena"
         tone="red"
         icon="i-mdi:sword-cross"
-        :label="t('components.village.ZoneActions.arena')"
-        :hint="t('components.village.ZoneActions.arenaHint')"
+        :label="arenaCompleted ? t('components.village.ZoneActions.challenge') : t('components.village.ZoneActions.arena')"
+        :hint="arenaCompleted ? t('components.village.ZoneActions.challengeHint', { n: progress.getChallengeCleared(zone.current.id) }) : t('components.village.ZoneActions.arenaHint')"
         :disabled="arena.inBattle"
         @click="openArena"
       />

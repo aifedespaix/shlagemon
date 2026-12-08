@@ -3,7 +3,7 @@ id: ondejeune
 nom: Ondejeune
 reference: Ondine, championne d'arène Pokémon (hypothèse, à confirmer par aife)
 jeu-de-mot: « Ondine » + « on déjeune » : elle ne parle que de petit déjeuner
-role: ancienne reine de la Plaine Kékette, remplacée par Pascal Proute ; future habituée du bar
+role: ancienne reine de la Plaine Kékette, remplacée par Pascal Proute ; contact du cybercafé (Shlag Messenger), astuces de début de jeu
 visuel: rousse à couettes, bretelles, mine blasée
 ---
 
@@ -56,3 +56,5 @@ Personnage mineur d'apparence : rien de sexuel.
 
 Parodie Pokémon, pas cohérente comme roi : retiré des rois, à garder comme
 personnage de bar.
+Mis en œuvre le 8 décembre 2026 : contact du cybercafé, qui écrit au joueur dès
+le début et donne des astuces de base.

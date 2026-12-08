@@ -1,5 +1,5 @@
 import type { BarContext, BarConversation, BarGossip, BarPatron } from '~/type/bar'
-import type { PcMail } from '~/type/pc'
+import type { PcMail, PcPost, PcTrend } from '~/type/pc'
 import type { SavageZone, SavageZoneId, VillageZoneId } from '~/type/zone'
 import type { ChatAnswer, ChatMessage, RoundEntry } from '~/utils/pcChat'
 import { defineStore } from 'pinia'
@@ -8,6 +8,7 @@ import { barGossips } from '~/data/bar/gossips'
 import { barPatrons } from '~/data/bar/patrons'
 import { balkanaille } from '~/data/bar/regulars'
 import { pcMails } from '~/data/pc/mails'
+import { pcPosts, pcTrends, X_TRENDS_SHOWN } from '~/data/pc/x'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
@@ -78,6 +79,12 @@ export const useBarStore = defineStore('bar', () => {
   const mails = ref<Record<string, number>>({})
   const mailRead = ref<Record<string, boolean>>({})
   const mailClaimed = ref<Record<string, boolean>>({})
+  /** Post ids of the X network mapped to the time they were published. */
+  const posts = ref<Record<string, number>>({})
+  /** Posts the player liked. */
+  const postLiked = ref<Record<string, boolean>>({})
+  /** Last time the player opened the X network. */
+  const xSeenAt = ref(0)
   /** Time at which the player sobers up (epoch ms), 0 when sober. */
   const drunkUntil = ref(0)
   const now = ref(new Date())
@@ -135,12 +142,15 @@ export const useBarStore = defineStore('bar', () => {
     return {
       talks: barPatrons.flatMap(p => talksToDeliver(p, ctx, delivered.value, heard.value)),
       mails: pcMails.filter(m => !mails.value[m.id] && m.isUnlocked(ctx)).map(m => m.id),
+      posts: pcPosts.filter(p => !posts.value[p.id] && p.isUnlocked(ctx)).map(p => p.id),
     }
   })
 
   // Stamp what arrives with the time it arrived: the history tells the game.
-  watch(arrivals, ({ talks, mails: mailIds }) => {
+  watch(arrivals, ({ talks, mails: mailIds, posts: postIds }) => {
     const at = Date.now()
+    for (const id of postIds)
+      posts.value[id] = at
     for (const id of talks)
       delivered.value[id] = at
     for (const id of mailIds)
@@ -265,6 +275,29 @@ export const useBarStore = defineStore('bar', () => {
     return amount
   }
 
+  /** Posts of the X network, the latest first. */
+  const feed = computed<{ post: PcPost, at: number }[]>(() => pcPosts
+    .filter(p => posts.value[p.id])
+    .map(post => ({ post, at: posts.value[post.id] }))
+    .sort((a, b) => b.at - a.at))
+
+  /** Posts published since the player last opened the X network. */
+  const unreadPosts = computed(() => feed.value.filter(p => p.at > xSeenAt.value).length)
+
+  function markXSeen() {
+    xSeenAt.value = Date.now()
+  }
+
+  function toggleLike(id: string) {
+    postLiked.value[id] = !postLiked.value[id]
+  }
+
+  /** Trends that concern the player now, the most useful first. */
+  const trends = computed<PcTrend[]>(() => {
+    const ctx = currentContext.value
+    return pcTrends.filter(t => t.isActive(ctx)).slice(0, X_TRENDS_SHOWN)
+  })
+
   /** Chats waiting for the player: contacts with a new conversation. */
   const unreadChats = computed(() => contacts.value.filter(c => c.pendingId).length)
   /** Everything new on the PC, for the badge on the cybercafé. */
@@ -325,6 +358,9 @@ export const useBarStore = defineStore('bar', () => {
     mails.value = {}
     mailRead.value = {}
     mailClaimed.value = {}
+    posts.value = {}
+    postLiked.value = {}
+    xSeenAt.value = 0
     drunkUntil.value = 0
   }
 
@@ -337,8 +373,17 @@ export const useBarStore = defineStore('bar', () => {
     mails,
     mailRead,
     mailClaimed,
+    posts,
+    postLiked,
+    xSeenAt,
     drunkUntil,
     context,
+    currentContext,
+    feed,
+    unreadPosts,
+    markXSeen,
+    toggleLike,
+    trends,
     contacts,
     thread,
     conversation,
@@ -376,6 +421,9 @@ export const useBarStore = defineStore('bar', () => {
       'mails',
       'mailRead',
       'mailClaimed',
+      'posts',
+      'postLiked',
+      'xSeenAt',
       'drunkUntil',
     ],
   },

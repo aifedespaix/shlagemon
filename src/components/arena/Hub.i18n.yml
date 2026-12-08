@@ -1,5 +1,13 @@
 fr:
   intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
+  challengeIntro: Tu reviens me défier ? Mes Shlagémons se sont entraînés. Plus le défi est dur, meilleure est la boîte.
+  challengeTitle: Défi
+  challengeHint: 'Adversaires renforcés (niveau en plus), pas de nouveau badge. Chaque victoire donne une loot box.'
+  tier:
+    normal: Boîte normale
+    rare: Boîte rare
+    epic: Boîte épique
+    legendary: Boîte légendaire
   back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
   ruleDuels: '{n} duels à la suite, un Shlagémon par duel.'
   ruleAuto: "Combat automatique : pas de potion ni d'attaque manuelle, bonus de potions annulés."
@@ -18,6 +26,14 @@ fr:
   start: Préparer mon équipe
   quit: Retour
 en:
+  challengeIntro: Back for more? My Shlagemon have been training. The harder the challenge, the better the box.
+  challengeTitle: Challenge
+  challengeHint: 'Stronger opponents (extra levels), no new badge. Each win gives a loot box.'
+  tier:
+    normal: Normal box
+    rare: Rare box
+    epic: Epic box
+    legendary: Legendary box
   intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
   back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
   ruleDuels: '{n} duels in a row, one Shlagemon per duel.'

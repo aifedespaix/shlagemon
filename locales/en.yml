@@ -78,6 +78,8 @@ components:
         bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
+      challengeTitle: Challenge {n} cleared!
+      boxTextChallenge: Every challenge win gives a box. Open it now or later from the inventory.
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
@@ -97,6 +99,14 @@ components:
         locked: Locked
       start: Build my team
       quit: Back
+      challengeIntro: Back for more? My Shlagemon have been training. The harder the challenge, the better the box.
+      challengeTitle: Challenge
+      challengeHint: Stronger opponents (extra levels), no new badge. Each win gives a loot box.
+      tier:
+        normal: Normal box
+        rare: Rare box
+        epic: Epic box
+        legendary: Legendary box
   audio:
     SettingsModal:
       title: Sound
@@ -1597,6 +1607,8 @@ components:
       bar: Cybercafé
       barHint: Chats, mails, games and drinks at the counter
       barNews: '{n} new | {n} new'
+      challenge: Arena challenge
+      challengeHint: Stronger opponents, loot boxes to win ({n}/3)
     Map:
       ariaLabel: Village map
   zone:
@@ -1723,6 +1735,8 @@ components:
         trash: Recycle Bin
         mines: Cow Pat Sweeper
         etron: Étron Coin
+        x: X
+        wiki: Shlagipedia
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -1738,6 +1752,7 @@ components:
           note: Deleted "for security reasons".
         empty: Empty the bin
         refused: The bin refuses to empty itself. It too clings to its old ideas.
+      newPost: Posted on X.
     Window:
       minimize: Minimize
       close: Close
@@ -1799,6 +1814,62 @@ components:
       record: New record!
       lost: Splat. You stepped in it. Click the cow pat to start over.
       hint: Open a cell. Right-click, long press or flag mode to plant a flag.
+    Wiki:
+      name: Shlagipedia
+      tagline: The free encyclopedia anyone can edit. Especially Étron Muscle. The game's hidden rules, checked, then disputed.
+      homeSlug: Main_Page
+      back: Previous page
+      forward: Next page
+      home: Home
+      articles: Articles
+      from: From Shlagipedia, the encyclopedia with no opinion (its readers have plenty).
+    X:
+      trends: Trends for you
+      feed: Feed
+      empty: Nobody has posted yet. Beat a king, they'll come cry here.
+      verified: Verified account (paid checkmark)
+      new: New
+      reposts: '{n} reposts'
+      like: Like, {n}
+  lootbox:
+    Gift:
+      rarity:
+        '0': Normal
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      currency:
+        shlagidolar: Shlagidollars
+        shlagidiamond: Shlagidiamonds
+        shlagpur: Shlagpurs
+    Inbox:
+      title: Boxes to open
+      box: '{tier}'
+      open: Open
+      replay: Replay the last opening
+    OpenModal:
+      rank: Level {n} of 4
+      next: Open the next one ({n})
+      collect: Close
+    OpenView:
+      hint: Tap the box to open it
+      open: Open the box
+      openAria: Open the box
+      skip: Skip
+      announce: 'You got: {list}.'
+    source:
+      arena: Arena victory
+      arena-challenge: Arena challenge
+      king: Zone king
+      bar: Cybercafé
+      achievement: Achievement
+      event: Event
+      debug: Developer mode
+    tier:
+      normal: Normal box
+      rare: Rare box
+      epic: Epic box
+      legendary: Legendary box
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -3582,6 +3653,32 @@ data:
           line1: I tweeted that Water Shlagémons threaten our civilisation. Forty thousand replies.
           line2: All negative. But forty thousand. By the numbers, it's a landslide.
           line3: She deleted the tweet. Then reposted it. Then deleted it. That's her cardio.
+      ondejeune:
+        teaser: Former queen of Plaine Kékette. She owes you breakfast.
+        intro:
+          line1: Hey. Yeah, it's me, the former queen of Plaine Kékette. They replaced me with a guy who yells on TV. Seriously.
+          line2: I capture at full HP. I throw the ball right away, like dunking a whole croissant in your coffee. Never fits, it's insane.
+          line3: At full HP, the capture chance is zero, kiddo. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder.
+          choices:
+            breakfast: Remind her of the promised breakfast
+            breakfastReply1: Tomorrow. Promise. Like yesterday.
+        eggs:
+          line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
+          line2: I put in my rarest Shlagémon. The egg cost a fortune. I didn't even eat it.
+          line3: Good thing. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
+      caillou:
+        teaser: Former king of Bois de Bouffon. Allergic to other people's hair.
+        intro:
+          line1: This is my street. Well, it was. They replaced me with a coach who sells courses. He has no hair either, at least.
+          line2: Back in my day, you challenged the king right away. You showed up with hair, I blocked you.
+          line3: Nowadays, a king only accepts a fight after ten wins in their zone. And Caillou mostly blocked the toilet door.
+          choices:
+            hair: Fix your hair
+            hairReply1: Stop that. Right now. I'm going to shampoo. For nothing. On principle.
+        click:
+          line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
+          line2: The enemy takes nothing extra. It's rigged. Like shampoos.
+          line3: Clicking the enemy during a fight adds hits, a fifth of a normal hit each. But the game counts five clicks per second at most. Beyond that, you're hitting air.
     gossips:
       resale:
         line1: Sell an item back to the merchant and you only get half the price. I also only declare half. To the taxman. He gets called a shopkeeper. I got called an inmate.
@@ -3687,6 +3784,93 @@ data:
         subject: Your X account is suspended
         body1: Your account was suspended for beating the owner of the platform. That's free speech. Mine.
         body2: To restore it, get X Premium. The blue check, 8 Shlagidolars a month, and the right to reply to me (muted).
+    wiki:
+      capture:
+        title: Capture
+        banner: The neutrality of this article is disputed by Gérard Despoivrieu, who "insists".
+        p1: The capture chance depends first on the target's remaining HP. At full HP, it is zero. The weaker the target, the better the ball's odds.
+        p2: Rarity makes capture harder. A rarity 100 Shlagémon is four times harder to catch than a rarity 1 one.
+        p3: Each ball has a maximum level. The Shlageball no longer catches anything above level {shlageballMax}, the Super Shlageball above level {superMax}. Beyond that, you need the Hyper Shlageball. No means no.
+        p4: The Master Shlag always catches, except legendaries, which keep a small chance to escape. [citation needed according to Pascal Proute]
+      rarity:
+        title: Rarity
+        banner: This article was called a "great replacement" by Éric Zemmerde. Several times.
+        p1: Every Shlagémon has a rarity from 1 to 100. The higher, the stronger.
+        p2: Recapturing a Shlagémon you already own gives it rarity, at least one point, or straight away the wild one's rarity if it is higher. In exchange, it loses as many levels, its XP restarts from zero and it is healed.
+        p3: Wild rarity depends on the highest wild zone you unlocked, not on the one you hunt in. Recapturing in low zones is therefore easier, and just as rewarding.
+        p4: At rarity 100, a recapture only helps to get the shiny version.
+      kings:
+        title: Zone kings
+        banner: Pascal Proute demands a right of reply. He has been exercising it for two hours.
+        p1: A king only accepts a fight after {fights} wins in their zone.
+        p2: "Kings never field trash: their Shlagémons' rarity never drops more than {gap} points below the level of your highest wild zone. That is why you must recapture before challenging them."
+        p3: A king's team is drawn when you challenge them, and you see it before the fight. If you lose and retry, it's the same team. If you leave and come back, they draw a new one.
+      multiExp:
+        title: Multi-EXP
+        banner: François Filou denounces "state handouts". All his Shlagémons benefit from it.
+        p1: You get the Multi-EXP by beating the Village Paume arena. Your active Shlagémon fights, and those on your list receive a share of the XP without fighting.
+        p2: The list starts with one slot. Each objective completed (captures, kings beaten, badges, shinies, rarity 100) opens one more, up to eleven.
+        p3: With one slot, your receiver gets half the XP. Each extra slot grows the share to split, never more than half the XP for a single Shlagémon. Opening a slot never slows your list down.
+      dex:
+        title: Shlagédex bonus
+        banner: Nadine Moranus asked for some species to be removed from this article.
+        p1: The team bonus increases the damage you deal and reduces the damage you take, for all your Shlagémons.
+        p2: It depends on two things, the average level of your Shlagémons and the share of species caught among those you can reach. For example, with an average level of 50 and every reachable species, it is worth +10%.
+        p3: Every new species counts, even the one you find ugly. Especially that one.
+      battle:
+        title: Combat
+        banner: Jordan Bavardella rated this article "too long, didn't read".
+        p1: Your Shlagémon attacks on its own, but you can also click the enemy. A click deals a fifth of a normal hit, and the game counts at most five clicks per second. Clicking faster only helps your wrist.
+        p2: A shiny Shlagémon hits 15% harder.
+        p3: With music on, hits deal 10% more damage. For everyone, enemy included. [citation needed]
+      breeding:
+        title: Breeding
+        banner: François Filou calls it "reproductive handouts". He still took three eggs.
+        p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
+        p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
+        p3: Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.
+      cybercafe:
+        title: Cybercafé
+        banner: Article sponsored by the establishment. Cash only.
+        p1: A round costs about five wins in your highest wild zone. It puts a gossip you haven't heard yet in the counter's group.
+        p2: Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. A coffee, by tapping the indicator, sobers you up at once.
+        p3: The Cow Pat Sweeper pays a bonus once a day per level, from {easy} to {hard} rounds depending on the difficulty.
+      etron:
+        title: Étron Coin
+        banner: This article was bought by Étron Muscle. It is now called X.
+        p1: The Étron Coin price moves every ten seconds, even while you're not playing. Each move is independent of the previous ones, and Étron Muscle now and then causes pumps and crashes.
+        p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
+        p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.
+    x:
+      posts:
+        king-plaine-kekette: I just lost to a trainer of a ridiculous level. Are we still allowed to say he cheated? I'M JUST ASKING. We'll discuss it tonight, right after the ads.
+        king-bois-de-bouffon: "Did I lose? No. The Matrix lost. A Top G doesn't lose, he pivots. \"Lose like an alpha male\" course: 49.99 a month, link in bio."
+        king-ravin-fesse-molle: Defeat at Ravin Fesse-Molle. I demand an HP recount. Native Shlagémons first, including at knockout time.
+        king-precipice-nanard: I listened to this trainer. I heard his victory. I therefore decided, alone and responsibly, that this fight never happened.
+        king-marais-moudugenou: "🚨 EXCLUSIVE: I lost ON PURPOSE (it's CONFIRMED, or not). The real reason in my 47-minute video. Code SIPHA10 on the 89 € booster."
+        king-route-du-nawak: Assaulted by a trainer! Well, fairly beaten in a fight I asked for. But he looked shady.
+        king-vallee-des-chieurs: They want to silence me. I just lost a fight and I'm telling 14 million people. The silence is deafening.
+        king-trou-du-bide: I WON this fight. Huge victory, the biggest in history. The HP were rigged by the radical left. The trainer will be pardoned anyway. FAKE NEWS!
+        king-route-so-dom: Girls, a real woman knows how to lose gracefully and go back home. I explain it all in my four-hour masterclass (97 €), filmed in a bar.
+        king-lac-aux-relous: It was not a defeat. It was a goodwill withdrawal. The arena remains historically ours. Comments are closed, like the windows.
+        king-mont-kouillasse: I didn't lose. I tested losing, 420% more efficient than expected. By the way, I bought Mont Kouillasse. It's called X now.
+        king-paturage-crado: I take note of my defeat. It won't change anything. The result of the fight is adopted without a vote.
+        king-cratere-des-legends: The Duke didn't lose, the Duke let you win. Classy. Anyone who says otherwise, I'll tweet about you till 4 a.m.
+        balkanaille-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
+        bavardella-announce: Big announcement tomorrow about my vision for Shlagémons. Turn on notifications. (Announcement postponed to a later date.)
+        moranus-water: Water Shlagémons don't belong here. [Deleted] [Reposted] [Deleted] [Reposted]
+        zemmerde-book: My thirteenth volume is out. 1,400 pages proving the Shlagédex was prettier before. Nobody read the first twelve, proof they're censored.
+        despoivrieu-moscow: Hello from Moscow! 🍷 Vladimir lent me a dacha. It has lots of windows. I'm staying on the ground floor.
+      trends:
+        capture: At full HP, no ball works. Weaken first.
+        balls: Shlageball up to level {shlageballMax}, Super up to {superMax}, then Hyper.
+        recapture: Recapturing makes it rarer. Kings love rare ones.
+        multiExp: François Filou is outraged. The Multi-EXP comes from the Village Paume arena.
+        dex: Every species caught strengthens your whole team.
+        breeding: Breeding eggs keep the parent's rarity.
+        music: Music makes hits harder. Everyone's.
+        etron: The price goes up, the price crashes. Guess who wins.
+        cybercafe: One drink, one gossip. And a two-minute hangover.
   trainerLines:
     prof-merdant:
       start: Welcome! I forgot everything except my badge, so let's go.

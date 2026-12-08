@@ -3,7 +3,7 @@ id: caillou
 nom: Caillou
 reference: Pierre, champion d'arène Pokémon, croisé avec le dessin animé Caillou (hypothèse, à confirmer par aife)
 jeu-de-mot: Pierre devient Caillou, le gamin chauve du dessin animé
-role: ancien roi du Bois de Bouffon, remplacé par Androu Tarte ; futur habitué du bar
+role: ancien roi du Bois de Bouffon, remplacé par Androu Tarte ; contact du cybercafé (Shlag Messenger), astuces de début de jeu
 visuel: chauve, gilet orange, grand sourire
 ---
 
@@ -50,3 +50,5 @@ Pas de blague sur la calvitie liée à la maladie.
 
 Parodie Pokémon, pas cohérente comme roi : retiré des rois, à garder comme
 personnage de bar.
+Mis en œuvre le 8 décembre 2026 : contact du cybercafé, qui écrit au joueur dès
+le début et donne des astuces de base.

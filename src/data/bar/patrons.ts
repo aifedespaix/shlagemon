@@ -2,12 +2,14 @@ import type { BarChoice, BarContext, BarConversation, BarLine, BarPatron, BarTal
 import type { Character } from '~/type/character'
 import type { SavageZoneId, VillageZoneId } from '~/type/zone'
 import { aliceCordonbleu } from '~/data/characters/alice-cordonbleu'
+import { caillou } from '~/data/characters/caillou'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { elisabethBorgne } from '~/data/characters/elisabeth-borgne'
 import { etronMuscle } from '~/data/characters/etron-muscle'
 import { jkRalwing } from '~/data/characters/jk-ralwing'
 import { marcon } from '~/data/characters/marcon'
 import { marineLahaine } from '~/data/characters/marine-lahaine'
+import { ondejeune } from '~/data/characters/ondejeune'
 import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { zonesData } from '~/data/zones'
@@ -310,6 +312,44 @@ export const barPatrons: readonly BarPatron[] = [
       talk('nadine-moranus', 'tweet', {
         speakers: [undefined, undefined, balkanaille],
         isUnlocked: ctx => ctx.highestLevel >= 45,
+      }),
+    ],
+  },
+  {
+    id: 'ondejeune',
+    character: ondejeune,
+    teaser: key('ondejeune', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('ondejeune', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          breakfast: [undefined],
+        },
+        isRelevant: ctx => ctx.highestLevel < 15,
+      }),
+      talk('ondejeune', 'eggs', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 60,
+      }),
+    ],
+  },
+  {
+    id: 'caillou',
+    character: caillou,
+    teaser: key('caillou', 'teaser'),
+    villages: 'all',
+    talks: [
+      talk('caillou', 'intro', {
+        speakers: [undefined, undefined, balkanaille],
+        choices: {
+          hair: [undefined],
+        },
+        isRelevant: ctx => ctx.highestLevel < 15,
+      }),
+      talk('caillou', 'click', {
+        speakers: [undefined, undefined, balkanaille],
+        isUnlocked: ctx => ctx.highestLevel >= 8,
       }),
     ],
   },

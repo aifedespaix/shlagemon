@@ -19,6 +19,8 @@ const progress = useZoneProgressStore()
 const badgeBox = useBadgeBoxStore()
 const trainerBattle = useTrainerBattleStore()
 
+const lootBox = useLootBoxStore()
+
 const hasActiveMon = computed(() => Boolean(dex.activeShlagemon))
 
 function addMoney() {
@@ -175,6 +177,12 @@ const sections = computed<DevSection[]>(() => [
         icon: 'i-carbon-diamond',
         onClick: addDiamonds,
       },
+      ...(['normal', 'rare', 'epic', 'legendary'] as const).map(tier => ({
+        key: `loot-${tier}`,
+        label: `Boîte ${tier}`,
+        icon: 'i-carbon-gift',
+        onClick: () => { lootBox.grant(tier, 'debug') },
+      })),
       {
         key: 'reset-money',
         label: 'Réinitialiser l\'argent',

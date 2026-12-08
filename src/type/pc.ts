@@ -28,3 +28,60 @@ export interface PcMail {
   readonly isUnlocked: (ctx: BarContext) => boolean
   readonly attachment?: PcMailAttachment
 }
+
+/** A post of the X network, written once its author has a reason to. */
+export interface PcPost {
+  readonly id: string
+  readonly author: Character
+  /** Handle shown after the name, without the `@`. */
+  readonly handle: string
+  /** i18n key of the text. */
+  readonly text: string
+  /** Fake counters, for the look of a viral post. */
+  readonly likes: number
+  readonly reposts: number
+  /** Whether the post has been published. */
+  readonly isUnlocked: (ctx: BarContext) => boolean
+}
+
+/** A trend of the X network: a hint that opens a Shlagipédia article. */
+export interface PcTrend {
+  readonly id: string
+  /** Hashtag shown, without the `#`. */
+  readonly tag: string
+  /** i18n key of the line under the hashtag. */
+  readonly hint: string
+  /** Article opened by the trend. */
+  readonly article: PcArticleId
+  /** Whether the trend concerns the player now. */
+  readonly isActive: (ctx: BarContext) => boolean
+}
+
+/** Articles of the Shlagipédia. */
+export const PC_ARTICLE_IDS = [
+  'capture',
+  'rarity',
+  'kings',
+  'multiExp',
+  'dex',
+  'battle',
+  'breeding',
+  'cybercafe',
+  'etron',
+] as const
+export type PcArticleId = typeof PC_ARTICLE_IDS[number]
+
+/** A Shlagipédia article, disputed by a character in its banner. */
+export interface PcArticle {
+  readonly id: PcArticleId
+  /** i18n key of the title. */
+  readonly title: string
+  /** Character who disputes the article in the banner. */
+  readonly disputedBy: Character
+  /** i18n key of the banner. */
+  readonly banner: string
+  /** i18n keys of the paragraphs. */
+  readonly paragraphs: readonly string[]
+  /** Values quoted by the paragraphs. */
+  readonly params?: Readonly<Record<string, string | number>>
+}

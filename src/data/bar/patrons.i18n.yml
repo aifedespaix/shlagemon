@@ -124,6 +124,32 @@ fr:
       line1: J'ai tweeté que les Shlagémons Eau menaçaient notre civilisation. Quarante mille réponses.
       line2: Toutes négatives. Mais quarante mille. En nombre, c'est un plébiscite.
       line3: Elle a supprimé le tweet. Puis elle l'a reposté. Puis supprimé. C'est son cardio.
+  ondejeune:
+    teaser: Ex-reine de la Plaine Kékette. Elle te doit un petit déj.
+    intro:
+      line1: Coucou. Ouais, c'est moi, l'ancienne reine de la Plaine Kékette. Ils m'ont remplacée par un mec qui crie à la télé. Grave.
+      line2: Moi je capture à PV pleins. Je lance la ball direct, comme on trempe un croissant entier dans le café. Ça rentre jamais, c'est de ouf.
+      line3: À PV pleins, la chance de capture est nulle, ma grande. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur.
+      choices:
+        breakfast: Lui rappeler le petit déj promis
+        breakfastReply1: Demain. Promis. Comme hier.
+    eggs:
+      line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
+      line2: J'ai mis mon Shlagémon le plus rare. L'œuf a coûté une blinde. Je l'ai même pas mangé.
+      line3: Heureusement. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
+  caillou:
+    teaser: Ancien roi du Bois de Bouffon. Allergique aux cheveux des autres.
+    intro:
+      line1: Ici, c'est ma street. Enfin, c'était. Ils m'ont remplacé par un coach qui vend des formations. Lui, il a même pas de cheveux non plus, c'est déjà ça.
+      line2: Moi, à mon époque, tu défiais le roi direct. Tu débarquais, t'avais des cheveux, je te bloquais.
+      line3: Aujourd'hui, un roi n'accepte le combat qu'après dix victoires dans sa zone. Et Caillou bloquait surtout la porte des toilettes.
+      choices:
+        hair: Remettre ta mèche en place
+        hairReply1: Arrête ça. Tout de suite. Je vais me faire un shampoing. Pour rien. Par principe.
+    click:
+      line1: Tu sais ce que je fais quand je m'énerve ? Je tape. Je tape sur l'écran. Mille fois par seconde.
+      line2: L'ennemi prend rien de plus. C'est truqué. Comme les shampoings.
+      line3: Cliquer sur l'ennemi pendant le combat ajoute des coups, un cinquième d'un coup normal chacun. Mais le jeu compte cinq clics par seconde au plus. Au-delà, tu tapes dans le vide.
   king-ravin-fesse-molle:
     teaser: Elle commande un pastis. De souche.
     defeat:
@@ -377,6 +403,32 @@ en:
       line1: I tweeted that Water Shlagémons threaten our civilisation. Forty thousand replies.
       line2: All negative. But forty thousand. By the numbers, it's a landslide.
       line3: She deleted the tweet. Then reposted it. Then deleted it. That's her cardio.
+  ondejeune:
+    teaser: Former queen of Plaine Kékette. She owes you breakfast.
+    intro:
+      line1: Hey. Yeah, it's me, the former queen of Plaine Kékette. They replaced me with a guy who yells on TV. Seriously.
+      line2: I capture at full HP. I throw the ball right away, like dunking a whole croissant in your coffee. Never fits, it's insane.
+      line3: At full HP, the capture chance is zero, kiddo. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder.
+      choices:
+        breakfast: Remind her of the promised breakfast
+        breakfastReply1: Tomorrow. Promise. Like yesterday.
+    eggs:
+      line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
+      line2: I put in my rarest Shlagémon. The egg cost a fortune. I didn't even eat it.
+      line3: Good thing. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
+  caillou:
+    teaser: Former king of Bois de Bouffon. Allergic to other people's hair.
+    intro:
+      line1: This is my street. Well, it was. They replaced me with a coach who sells courses. He has no hair either, at least.
+      line2: Back in my day, you challenged the king right away. You showed up with hair, I blocked you.
+      line3: Nowadays, a king only accepts a fight after ten wins in their zone. And Caillou mostly blocked the toilet door.
+      choices:
+        hair: Fix your hair
+        hairReply1: Stop that. Right now. I'm going to shampoo. For nothing. On principle.
+    click:
+      line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
+      line2: The enemy takes nothing extra. It's rigged. Like shampoos.
+      line3: Clicking the enemy during a fight adds hits, a fifth of a normal hit each. But the game counts five clicks per second at most. Beyond that, you're hitting air.
   king-ravin-fesse-molle:
     teaser: She's ordering a pastis. Native-born.
     defeat:

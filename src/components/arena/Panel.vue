@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
 import { pickBestTeam } from '~/utils/arenaMatchup'
 import { cloneDexShlagemon } from '~/utils/clone'
@@ -16,6 +17,8 @@ const badgeBox = useBadgeBoxStore()
 const player = usePlayerStore()
 const progress = useZoneProgressStore()
 const developer = useDeveloperStore()
+const lootBox = useLootBoxStore()
+const lootBoxModal = useLootBoxModalStore()
 const savedActive = ref<DexShlagemon | null>(null)
 const { t } = useI18n()
 
@@ -95,22 +98,42 @@ function startBattle() {
   showDuel.value = true
 }
 
-function earnBadge() {
+/** Première victoire : la boîte de l'arène rejoint la file (une seule fois par arène). */
+function grantFirstWinBox(arenaId: string): string | null {
+  const tier = arenaFirstWinTier[arenaId]
+  return tier
+    ? lootBox.grant(tier, 'arena', `${arenaId}:first`)
+    : null
+}
+
+/** Défi réussi : palier mémorisé, une boîte à chaque victoire (rejouable). */
+function earnChallenge(): string | null {
+  progress.clearChallenge(zone.current.id, arena.challenge)
+  toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }))
+  return lootBox.grant(arenaChallengeTier[arena.challenge], 'arena-challenge')
+}
+
+function earnBadge(): string | null {
   if (!arena.arenaData)
-    return
+    return null
+  if (arena.challenge > 0)
+    return earnChallenge()
   player.earnBadge(arena.arenaData.id)
   badgeBox.addBadge(arena.arenaData.badge)
   progress.completeArena(zone.current.id)
   toast.success(t('components.arena.ResultView.winTitle', {
     name: t(arena.arenaData.badge.name),
   }))
+  return grantFirstWinBox(arena.arenaData.id)
 }
 
 /** Victoire : on prend le badge puis retour au village. */
-function collectBadge() {
-  earnBadge()
+function collectBadge(openBox = false) {
+  const boxId = earnBadge()
   arena.reset()
   panel.showVillage()
+  if (openBox && boxId)
+    lootBoxModal.openBox(boxId)
 }
 
 function completeArenaDebug() {

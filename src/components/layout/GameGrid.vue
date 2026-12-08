@@ -542,6 +542,7 @@ useEventListener('keydown', (event) => {
     <BallSelectionModal />
     <InventoryWearableItemModal />
     <MultiExpModal />
+    <LootboxOpenModal />
     <ShlagemonEvolutionModal />
     <ShlagemonTypeChartModal />
     <ShlagemonTypeInfoModal />
