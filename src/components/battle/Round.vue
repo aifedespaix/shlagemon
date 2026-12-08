@@ -140,7 +140,7 @@ const {
   attack,
 } = useBattleCore({
   createEnemy: () => props.enemy,
-  tickDelay: props.tickDelay,
+  tickDelay: () => props.tickDelay,
   damageMultiplier: props.damageMultiplier,
 })
 

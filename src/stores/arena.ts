@@ -4,6 +4,9 @@ import { useWildLevelStore } from '~/stores/wildLevel'
 import { createDexShlagemon } from '~/utils/dexFactory'
 
 export type ArenaResult = 'none' | 'win' | 'lose'
+export type ArenaSpeed = 1 | 2
+/** Issue d'un duel, dans l'ordre des rangs. */
+export type DuelResult = 'win' | 'lose'
 
 export const useArenaStore = defineStore('arena', () => {
   const team = ref<DexShlagemon[]>([])
@@ -17,6 +20,10 @@ export const useArenaStore = defineStore('arena', () => {
   const result = ref<ArenaResult>('none')
   const badgeEarned = ref(false)
   const inBattle = ref(false)
+  /** Résultat de chaque duel déjà joué (index = rang). */
+  const duelResults = ref<DuelResult[]>([])
+  /** Vitesse du combat automatique. */
+  const speed = ref<ArenaSpeed>(1)
 
   function setLineup(enemies: BaseShlagemon[], level: number) {
     lineup.value = enemies
@@ -49,7 +56,12 @@ export const useArenaStore = defineStore('arena', () => {
     currentIndex.value = 0
     result.value = 'none'
     badgeEarned.value = false
+    duelResults.value = []
     inBattle.value = true
+  }
+
+  function recordDuel(win: boolean) {
+    duelResults.value.push(win ? 'win' : 'lose')
   }
 
   function finish(win: boolean) {
@@ -70,6 +82,7 @@ export const useArenaStore = defineStore('arena', () => {
     result.value = 'none'
     badgeEarned.value = false
     inBattle.value = false
+    duelResults.value = []
   }
 
   return {
@@ -83,6 +96,9 @@ export const useArenaStore = defineStore('arena', () => {
     result,
     badgeEarned,
     inBattle,
+    duelResults,
+    speed,
+    recordDuel,
     setArena,
     setLineup,
     selectPlayer,

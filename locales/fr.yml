@@ -49,6 +49,14 @@ components:
       auto: Auto
       autoHint: Choisit l'équipe selon les niveaux et les avantages de types
       fight: Combattre
+    BattleHeader:
+      duel: Duel {n}/{total}
+      progress: Progression des duels
+      speed: Vitesse du combat ×{n}, toucher pour changer
+      giveUp: Abandonner
+      confirmTitle: Abandonner l'arène ?
+      confirmText: Les duels gagnés ne sont pas conservés. Tu pourras recommencer.
+      keepGoing: Continuer le combat
   audio:
     SettingsModal:
       title: Son

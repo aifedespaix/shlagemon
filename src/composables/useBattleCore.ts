@@ -1,8 +1,10 @@
+import type { MaybeRefOrGetter } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 
 export interface BattleCoreOptions {
   createEnemy: () => DexShlagemon | null
-  tickDelay?: number
+  /** Délai entre deux coups d'un même combattant ; peut changer en cours de combat (vitesse ×2). */
+  tickDelay?: MaybeRefOrGetter<number>
   damageMultiplier?: number
 }
 
@@ -48,8 +50,14 @@ export function useBattleCore(options: BattleCoreOptions) {
   let nextAttacker: 'player' | 'enemy' = 'player'
 
   function startInterval() {
-    battle.startLoop(() => tick(), (options.tickDelay ?? 1000) / 2)
+    battle.startLoop(() => tick(), (toValue(options.tickDelay) ?? 1000) / 2)
   }
+
+  // Changement de vitesse en plein combat : on relance la boucle au nouveau rythme.
+  watch(() => toValue(options.tickDelay), () => {
+    if (battleActive.value)
+      startInterval()
+  })
 
   function stopInterval() {
     battle.stopBattle()

@@ -61,6 +61,13 @@ function onMonSelected(mon: DexShlagemon) {
   showDex.value = false
 }
 
+/** Abandon en plein combat : compte comme une défaite. */
+function giveUp() {
+  nextTimer?.stop()
+  arena.finish(false)
+  showDuel.value = false
+}
+
 function quit() {
   arena.reset()
   panel.showVillage()
@@ -102,6 +109,7 @@ function completeArenaDebug() {
 }
 
 function onDuelEnd(win: boolean) {
+  arena.recordDuel(win)
   if (!win) {
     arena.finish(false)
     showDuel.value = false
@@ -173,7 +181,7 @@ onUnmounted(() => {
         @end="onDuelEnd"
       >
         <template #header>
-          <ArenaBattleHeader />
+          <ArenaBattleHeader @give-up="giveUp" />
         </template>
       </ArenaDuel>
     </div>

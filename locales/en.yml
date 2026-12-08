@@ -49,6 +49,14 @@ components:
       auto: Auto
       autoHint: Picks the team from levels and type advantages
       fight: Fight
+    BattleHeader:
+      duel: Duel {n}/{total}
+      progress: Duel progress
+      speed: Battle speed ×{n}, tap to change
+      giveUp: Give up
+      confirmTitle: Give up the arena?
+      confirmText: Duels already won are not kept. You can start again.
+      keepGoing: Keep fighting
   audio:
     SettingsModal:
       title: Sound
