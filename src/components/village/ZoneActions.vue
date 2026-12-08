@@ -39,6 +39,9 @@ const dojoPoi = computed(() =>
     : undefined,
 )
 const hasDojo = computed(() => !!dojoPoi.value)
+const hasFactory = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.factory,
+)
 
 const breedingPoi = computed(() =>
   zone.current.type === 'village'
@@ -130,6 +133,12 @@ function openDojo() {
   panel.showDojo()
 }
 
+function openFactory() {
+  if (arena.inBattle)
+    return
+  panel.showFactory()
+}
+
 function openBreeding() {
   if (arena.inBattle)
     return
@@ -204,6 +213,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.dojoHint')"
         :disabled="arena.inBattle"
         @click="openDojo"
+      />
+      <VillagePlaceCard
+        v-if="hasFactory"
+        tone="sky"
+        icon="i-mdi:factory"
+        :label="t('components.village.ZoneActions.factory')"
+        :hint="t('components.village.ZoneActions.factoryHint')"
+        :disabled="arena.inBattle"
+        @click="openFactory"
       />
       <VillagePlaceCard
         v-if="hasPoulailler"

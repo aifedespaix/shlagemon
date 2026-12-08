@@ -101,5 +101,11 @@ export const village100: Zone = {
       label: 'Cybercafé',
       position: { lat: -150, lng: 130 },
     },
+    factory: {
+      id: 'factory',
+      type: 'factory',
+      label: 'Giga-Usine',
+      position: { lat: -60, lng: 160 },
+    },
   },
 }

@@ -265,6 +265,7 @@ declare global {
   const useEvolutionItemStore: typeof import('./stores/evolutionItem').useEvolutionItemStore
   const useEvolutionStore: typeof import('./stores/evolution').useEvolutionStore
   const useEyeDropper: typeof import('@vueuse/core').useEyeDropper
+  const useFactoryStore: typeof import('./stores/factory').useFactoryStore
   const useFaintAutoEmit: typeof import('./composables/useFaintAutoEmit').useFaintAutoEmit
   const useFavicon: typeof import('@vueuse/core').useFavicon
   const useFeatureLockStore: typeof import('./stores/featureLock').useFeatureLockStore
@@ -569,6 +570,9 @@ declare global {
   export type { EventMap, EventCallback } from './stores/event'
   import('./stores/event')
   // @ts-ignore
+  export type { ImplantPurchase } from './stores/factory'
+  import('./stores/factory')
+  // @ts-ignore
   export type { InventorySort } from './stores/inventoryFilter'
   import('./stores/inventoryFilter')
   // @ts-ignore
@@ -847,6 +851,7 @@ declare module 'vue' {
     readonly useEvolutionItemStore: UnwrapRef<typeof import('./stores/evolutionItem')['useEvolutionItemStore']>
     readonly useEvolutionStore: UnwrapRef<typeof import('./stores/evolution')['useEvolutionStore']>
     readonly useEyeDropper: UnwrapRef<typeof import('@vueuse/core')['useEyeDropper']>
+    readonly useFactoryStore: UnwrapRef<typeof import('./stores/factory')['useFactoryStore']>
     readonly useFaintAutoEmit: UnwrapRef<typeof import('./composables/useFaintAutoEmit')['useFaintAutoEmit']>
     readonly useFavicon: UnwrapRef<typeof import('@vueuse/core')['useFavicon']>
     readonly useFeatureLockStore: UnwrapRef<typeof import('./stores/featureLock')['useFeatureLockStore']>

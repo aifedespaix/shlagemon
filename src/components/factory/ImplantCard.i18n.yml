@@ -1,0 +1,64 @@
+fr:
+  level: Niv. {n}
+  levelLabel: Niveau {n}
+  then: puis
+  nextLevel: 'Niveau suivant :'
+  wins: '≈ {n} victoire dans ta meilleure zone | ≈ {n} victoires dans ta meilleure zone'
+  buyOne: '+1'
+  buyOneLabel: Acheter un niveau de {name} pour {cost}
+  buyMax: Max (+{n})
+  max: Max
+  buyMaxLabel: Acheter {n} niveaux de {name} pour {cost}
+  missing: Il te manque {amount}
+  implants:
+    attack:
+      name: Bras Tendu™ bionique
+      tagline: Geste mal interprété, frappe très bien comprise.
+      effect: Attaque
+      stat: Attaque actuelle
+    defense:
+      name: Carrosserie Cybertruck
+      tagline: Vitres incassables. Testées une fois, en public.
+      effect: Défense
+      stat: Défense actuelle
+    vitality:
+      name: Batterie Gigacell
+      tagline: Autonomie annoncée ×10. Livraison l'an prochain.
+      effect: PV max
+      stat: PV max actuels
+    crit:
+      name: Puce Neuralienk
+      tagline: Branchée sur la Puanteur. Vise le point faible, jusqu'à 30 %.
+      effect: Coup critique
+en:
+  level: Lv. {n}
+  levelLabel: Level {n}
+  then: then
+  nextLevel: 'Next level:'
+  wins: '≈ {n} win in your best zone | ≈ {n} wins in your best zone'
+  buyOne: '+1'
+  buyOneLabel: Buy one level of {name} for {cost}
+  buyMax: Max (+{n})
+  max: Max
+  buyMaxLabel: Buy {n} levels of {name} for {cost}
+  missing: You are {amount} short
+  implants:
+    attack:
+      name: Bionic Straight Arm™
+      tagline: Gesture misunderstood, punch very well understood.
+      effect: Attack
+      stat: Current attack
+    defense:
+      name: Cybertruck Bodywork
+      tagline: Unbreakable windows. Tested once, live on stage.
+      effect: Defense
+      stat: Current defense
+    vitality:
+      name: Gigacell Battery
+      tagline: 10× battery life announced. Shipping next year.
+      effect: Max HP
+      stat: Current max HP
+    crit:
+      name: Neuralienk Chip
+      tagline: Wired to the Stench. Hits the weak spot, up to 30%.
+      effect: Critical hit

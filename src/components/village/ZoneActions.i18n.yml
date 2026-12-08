@@ -9,6 +9,8 @@ fr:
   challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
   dojo: Dojo
   dojoHint: Entraîner tes Shlagémon
+  factory: Giga-Usine
+  factoryHint: Greffer des implants à tes Shlagémon
   henhouse: Poulailler
   henhouseHint: Œufs et éclosions
   breeding: Élevage
@@ -32,6 +34,8 @@ en:
   challengeHint: Stronger opponents, loot boxes to win ({n}/3)
   dojo: Dojo
   dojoHint: Train your Shlagémon
+  factory: Gigafactory
+  factoryHint: Fit your Shlagémon with implants
   henhouse: Henhouse
   henhouseHint: Eggs and hatching
   breeding: Breeding

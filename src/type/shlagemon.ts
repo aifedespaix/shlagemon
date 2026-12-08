@@ -2,6 +2,7 @@ import type { I18nKey } from './i18n'
 import type { ShlagemonEvolution } from './shlagemonEvolution'
 import type { ShlagemonType } from './shlagemonType'
 import type { Stats } from './stats'
+import type { ImplantLevels } from '~/utils/implants'
 
 export type Sex = 'male' | 'female'
 
@@ -84,4 +85,10 @@ export interface DexShlagemon extends Stats {
    * behaviour without mutating the shared base definition.
    */
   captureProfile?: CaptureProfile
+
+  /**
+   * Cybernetic implants bought at Étron Muscle's Giga-Usine, by implant id.
+   * Missing means level 0.
+   */
+  implants?: ImplantLevels
 }

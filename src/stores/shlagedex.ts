@@ -17,6 +17,7 @@ import {
   xpForLevel,
   xpRewardForLevel,
 } from '~/utils/dexFactory'
+import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
 import { generateUuid } from '~/utils/uuid'
 
@@ -140,6 +141,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   function effectiveAttack(mon: DexShlagemon): number {
     const bonus = attackBonusPercent.value
       + wearableBonus(mon.heldItemId, 'attack')
+      + implantStatPercent(mon.implants?.attack)
     return Math.round(mon.attack * (1 + bonus / 100))
   }
 
@@ -152,6 +154,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   function effectiveDefense(mon: DexShlagemon): number {
     const bonus = defenseBonusPercent.value
       + wearableBonus(mon.heldItemId, 'defense')
+      + implantStatPercent(mon.implants?.defense)
     return Math.floor(mon.defense * (1 + bonus / 100))
   }
 
@@ -159,6 +162,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const isActive = activeShlagemon.value?.id === mon.id
     let bonus = isActive ? vitalityBonusPercent.value : 0
     bonus += wearableBonus(mon.heldItemId, 'vitality')
+    bonus += implantStatPercent(mon.implants?.vitality)
     return Math.round(mon.hp * (1 + bonus / 100))
   }
 
@@ -479,6 +483,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       existing.captureCount += 1
       const previousRarity = existing.rarity
       existing.isShiny ||= mon.isShiny
+      existing.implants = mergeImplants(existing.implants, mon.implants)
       existing.rarity = Math.max(existing.rarity, mon.rarity)
       if (existing.rarity !== previousRarity) {
         maybePlayRaritySfx(existing, previousRarity)

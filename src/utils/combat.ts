@@ -1,6 +1,7 @@
 import type { TypeName } from '~/type'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { baseStats, levelBoost } from '~/utils/dexFactory'
+import { BASE_CRIT_CHANCE } from '~/utils/implants'
 
 /**
  * Tempo des combats selon le niveau de l'ennemi.
@@ -52,12 +53,19 @@ export function getTypeMultiplier(
 }
 
 /**
- * Calcule les dégâts en fonction du type et du multiplicateur
+ * Calcule les dégâts en fonction du type et du multiplicateur.
+ *
+ * @param base - Attaque de base, bonus compris.
+ * @param attackType - Type de l'attaque.
+ * @param targetTypes - Type(s) de la cible.
+ * @param critChance - Chance de coup critique (×2), 2 % par défaut ; la puce
+ *   Neuralienk de la Giga-Usine l'augmente pour les Shlagémons du joueur.
  */
 export function computeDamage(
   base: number,
   attackType: TypeName,
   targetTypes: TypeName | TypeName[],
+  critChance = BASE_CRIT_CHANCE,
 ): { damage: number, effect: 'super' | 'not' | 'normal', crit: 'critical' | 'weak' | 'normal' } {
   const types = Array.isArray(targetTypes)
     ? targetTypes
@@ -75,7 +83,7 @@ export function computeDamage(
   let multiplier = typeMultiplier * variance
   let crit: 'critical' | 'weak' | 'normal' = 'normal'
 
-  if (Math.random() < 1 / 50) {
+  if (Math.random() < critChance) {
     multiplier *= 2
     crit = 'critical'
   }

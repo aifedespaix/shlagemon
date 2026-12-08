@@ -1,0 +1,88 @@
+fr:
+  title: Giga-Usine
+  exit: Quitter l'usine
+  intro:
+    first: >-
+      Bienvenue à la Giga-Usine. Ici, on ne soigne pas les Shlagémons : on les
+      optimise. Bras, carrosserie, batterie, puce dans le cerveau. Aucune limite,
+      à part ton compte en banque. First principles.
+    again: Re. Ton Shlagémon est 420 % sous-optimisé. On corrige ça ?
+    cta: Voir les implants
+  outro: Reviens quand t'as du cash. La disruption n'attend pas.
+  select: Choisir un Shlagémon à optimiser
+  change: '{name} sélectionné. Changer de Shlagémon'
+  changeShort: Changer
+  monInfo: Niv. {lvl} · rareté {rarity}
+  busy: Occupé ailleurs, impossible de l'opérer.
+  totalLabel: '{n} niveaux d''implants'
+  spent: 'Total investi à l''usine : {amount} ({n} niveaux greffés)'
+  quips:
+    welcome:
+      1: Pose-le sur le tapis roulant. Ça pique un peu, c'est normal.
+      2: Ce Shlagémon a du potentiel. Faible, mais du potentiel.
+      3: J'ai viré tous les médecins de l'usine. Ça va 10 fois plus vite.
+    buy:
+      1: '{name} installé. Garantie : jusqu''à la fin du tweet.'
+      2: Greffe réussie. Enfin, réussie à 80 %. C'est un test.
+      3: Encore un niveau ? Tu commences à penser comme moi. C'est rare.
+      4: 'Installé. Si ça explose, c''était un « démontage rapide imprévu ».'
+      5: Ton Shlagémon est plus efficace. J'ai supprimé ses jours de repos.
+      6: Merci pour ton argent. Il finance une fusée qui ira sur Mars. L'an prochain.
+    max:
+      1: '{n} niveaux d''un coup, {cost} cash. Toi, tu as compris l''hypercroissance.'
+      2: '{n} niveaux. J''aurais fait 420, mais c''est un bon début.'
+      3: '{cost} ? C''est le prix de la coche bleue de mon chien. Validé.'
+    milestone:
+      1: '{name} niveau {n} ! Je poste ça sur X. Sous mon nom, évidemment.'
+      2: 'Niveau {n}. On fait un salut pour fêter ça ? Non ? Les gens prennent tout mal.'
+      3: '{name} au niveau {n}. Ce Shlagémon est maintenant plus intelligent que mes salariés. C''était pas dur.'
+    broke:
+      1: Pas assez de cash. Va farmer. Le télétravail, c'est pour les faibles.
+      2: T'es fauché. Moi aussi j'ai commencé avec rien. Enfin, avec une mine d'émeraudes.
+      3: Ton solde est trop bas. Achète de l'Étron Coin, il va remonter. Promis.
+    critHigh:
+      1: La puce vise le point faible une fois sur quatre. J'ai testé sur des singes. Ils vont bien. Globalement.
+en:
+  title: Gigafactory
+  exit: Leave the factory
+  intro:
+    first: >-
+      Welcome to the Gigafactory. We don't heal Shlagémons here: we optimize
+      them. Arm, bodywork, battery, a chip in the brain. No limit, except your
+      bank account. First principles.
+    again: Hey. Your Shlagémon is 420% under-optimized. Shall we fix that?
+    cta: See the implants
+  outro: Come back when you've got cash. Disruption doesn't wait.
+  select: Pick a Shlagémon to optimize
+  change: '{name} selected. Change Shlagémon'
+  changeShort: Change
+  monInfo: Lv. {lvl} · rarity {rarity}
+  busy: Busy elsewhere, can't operate on it.
+  totalLabel: '{n} implant levels'
+  spent: 'Total invested at the factory: {amount} ({n} levels fitted)'
+  quips:
+    welcome:
+      1: Put it on the conveyor belt. It stings a bit, that's normal.
+      2: This Shlagémon has potential. Weak, but potential.
+      3: I fired every doctor in the factory. It's 10x faster now.
+    buy:
+      1: '{name} installed. Warranty lasts until the end of the tweet.'
+      2: Implant successful. Well, 80% successful. It was a test.
+      3: Another level? You're starting to think like me. That's rare.
+      4: 'Installed. If it explodes, it was a "rapid unscheduled disassembly".'
+      5: Your Shlagémon is more efficient now. I deleted its days off.
+      6: Thanks for the money. It funds a rocket to Mars. Next year.
+    max:
+      1: '{n} levels at once, {cost} cash. You get hypergrowth.'
+      2: '{n} levels. I''d have done 420, but it''s a start.'
+      3: '{cost}? That''s what my dog''s blue check costs. Approved.'
+    milestone:
+      1: '{name} level {n}! Posting it on X. Under my name, obviously.'
+      2: 'Level {n}. Shall we salute to celebrate? No? People take everything the wrong way.'
+      3: '{name} at level {n}. This Shlagémon is now smarter than my employees. Low bar.'
+    broke:
+      1: Not enough cash. Go grind. Remote work is for the weak.
+      2: You're broke. I started with nothing too. Well, with an emerald mine.
+      3: Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
+    critHigh:
+      1: The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.

@@ -5,6 +5,7 @@ import BarPanel from './Bar.vue'
 import BreedingPanel from './Breeding.vue'
 import DialogPanel from './Dialog.vue'
 import DojoPanel from './Dojo.vue'
+import FactoryPanel from './Factory.vue'
 import MiniGamePanel from './MiniGame.vue'
 import PoulaillerPanel from './Poulailler.vue'
 import ShopPanel from './Shop.vue'
@@ -25,6 +26,7 @@ const components = {
   dojo: DojoPanel,
   breeding: BreedingPanel,
   bar: BarPanel,
+  factory: FactoryPanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

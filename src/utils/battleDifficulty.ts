@@ -1,5 +1,6 @@
 import type { TypeName } from '~/type'
 import { getTypeMultiplier } from '~/utils/combat'
+import { BASE_CRIT_CHANCE } from '~/utils/implants'
 
 /**
  * Estimation de la difficulté d'un combat entre ton Shlagémon actif et un
@@ -123,7 +124,8 @@ export function estimateDifficulty(raw: DifficultyInput): DifficultyEstimate {
  * Dégâts moyens d'un coup automatique, sans variance aléatoire (moyenne 1) :
  * `attack × bonus × avantage de type × 100 / (100 + défense)`. Les types de
  * l'attaquant sont utilisés en alternance, on prend donc la moyenne.
- * Le critique (1 chance sur 50, ×2) ajoute 2 % en moyenne.
+ * Le critique (×2) ajoute sa chance en moyenne : 2 % de base, plus avec la
+ * puce Neuralienk de la Giga-Usine.
  */
 export function averageHit(opts: {
   /** Attaque après bonus (potions, objets, global, musique, shiny). */
@@ -134,6 +136,8 @@ export function averageHit(opts: {
   defense: number
   /** Réduction supplémentaire des dégâts subis (bonus global du joueur en défense). */
   defenseBonus?: number
+  /** Chance de coup critique de l'attaquant (2 % par défaut). */
+  critChance?: number
 }): number {
   const types = opts.attackerTypes.length
     ? opts.attackerTypes
@@ -143,7 +147,7 @@ export function averageHit(opts: {
       .map(def => getTypeMultiplier(atk, def).multiplier)
       .reduce((acc, cur) => acc * cur, 1))
     .reduce((acc, cur) => acc + cur, 0) / types.length
-  const raw = opts.attack * typeAverage * 1.02 * (100 / (100 + opts.defense)) / (opts.defenseBonus ?? 1)
+  const raw = opts.attack * typeAverage * (1 + (opts.critChance ?? BASE_CRIT_CHANCE)) * (100 / (100 + opts.defense)) / (opts.defenseBonus ?? 1)
   return Math.max(1, raw)
 }
 
@@ -153,6 +157,8 @@ export interface DuelSide {
   defense: number
   types: readonly TypeName[]
   shiny: boolean
+  /** Chance de coup critique (2 % par défaut). */
+  critChance?: number
 }
 
 /** Bonus du shiny sur l'attaque (voir `battle.attack`). */
@@ -181,6 +187,7 @@ export function duelHits(opts: {
       attackerTypes: player.types,
       defenderTypes: enemy.types,
       defense: enemy.defense,
+      critChance: player.critChance,
     }),
     enemyHit: averageHit({
       attack: enemy.attack * (enemy.shiny ? SHINY_ATTACK_BONUS : 1) * musicBonus,

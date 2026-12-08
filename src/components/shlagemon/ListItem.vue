@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { implantTotal } from '~/utils/implants'
 
 const _props = defineProps({
   mon: { type: Object as PropType<DexShlagemon>, required: true },
@@ -15,6 +16,8 @@ const emit = defineEmits(['click', 'activate'])
 const { t } = useI18n()
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
+/** Implant levels bought at the Giga-Usine, shown as a small cog badge. */
+const implants = computed(() => implantTotal(_props.mon.implants))
 
 const itemClass = computed(() => {
   const { isActive, isHighlighted, mon } = _props
@@ -91,7 +94,15 @@ const itemClass = computed(() => {
     <!-- Colonne droite, compacte et alignée -->
     <template #right>
       <div class="h-full min-w-7 flex flex-col items-end justify-between gap-0.5">
-        <div class="flex-1">
+        <div class="flex flex-1 items-start gap-0.5">
+          <span
+            v-if="implants"
+            class="flex items-center text-[10px] text-sky-600 font-bold leading-none dark:text-sky-300"
+            :title="t('components.shlagemon.ListItem.implants', { n: implants })"
+            :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
+          >
+            <span class="i-mdi:cog h-3 w-3" aria-hidden="true" />{{ implants }}
+          </span>
           <InventoryWearableItemIcon
             v-if="item"
             :item="item!"

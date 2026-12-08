@@ -7,6 +7,7 @@ import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
+import { implantCritChance } from '~/utils/implants'
 
 const props = withDefaults(defineProps<{
   player: DexShlagemon
@@ -184,6 +185,7 @@ const difficulty = computed(() => {
       defense: dex.effectiveDefense(player),
       types: player.base.types.map(type => type.id),
       shiny: player.isShiny,
+      critChance: implantCritChance(player.implants?.crit),
     },
     enemy: {
       attack: enemy.attack,

@@ -4,6 +4,7 @@ import type { GauntletEstimate } from '~/utils/battleDifficulty'
 import type { ScoutCause } from '~/utils/kingScouting'
 import { duelHits, estimateGauntlet } from '~/utils/battleDifficulty'
 import { combatTempo } from '~/utils/combat'
+import { implantCritChance } from '~/utils/implants'
 import { limitingFactor, strongerCandidate } from '~/utils/kingScouting'
 
 /** Scouting report of the active Shlagémon against a whole trainer team. */
@@ -31,6 +32,7 @@ export function useKingScouting(team: MaybeRefOrGetter<readonly DexShlagemon[]>)
       defense: dex.effectiveDefense(mon),
       types: mon.base.types.map(type => type.id),
       shiny: mon.isShiny,
+      critChance: implantCritChance(mon.implants?.crit),
     }
     const globalBonus = 1 + dex.bonusPercent / 100
     const musicBonus = audio.isMusicEnabled ? 1.1 : 1

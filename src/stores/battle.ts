@@ -5,6 +5,7 @@ import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
 import { computeDamage } from '~/utils/combat'
+import { implantCritChance } from '~/utils/implants'
 
 export interface AttackResult {
   damage: number
@@ -89,7 +90,10 @@ export const useBattleStore = defineStore('battle', () => {
       ? dex.effectiveDefense(defender)
       : defender.defense
     const baseAttack = Math.round(attackStat * atkBonus * musicBonus * shinyBonus)
-    const result = computeDamage(baseAttack, atkType, defTypes)
+    const critChance = isPlayerAttacker
+      ? implantCritChance(attacker.implants?.crit)
+      : undefined
+    const result = computeDamage(baseAttack, atkType, defTypes, critChance)
     // Application des bonus/malus d'attaque et de défense (potions et bonus global)
     const defenseFactor = 100 / (100 + defenseStat)
     const rawDamage = result.damage * defenseFactor / defBonus

@@ -26,6 +26,7 @@ const PERSISTED_STORE_GETTERS = {
   egg: useEggStore,
   eggBox: useEggBoxStore,
   equipment: useEquipmentStore,
+  factory: useFactoryStore,
   game: useGameStore,
   gameState: useGameStateStore,
   inventory: useInventoryStore,

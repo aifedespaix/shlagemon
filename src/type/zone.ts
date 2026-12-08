@@ -27,7 +27,7 @@ export interface VillagePOI {
    * in the village panel and actions menu. Unknown types fallback to the
    * default trainer battle behavior.
    */
-  readonly type: 'shop' | 'arena' | 'minigame' | 'poulailler' | 'dojo' | 'breeding' | string
+  readonly type: 'shop' | 'arena' | 'minigame' | 'poulailler' | 'dojo' | 'breeding' | 'factory' | string
   readonly label: string
   readonly position: Position
   /** Items available in the shop when the POI type is `shop`. */

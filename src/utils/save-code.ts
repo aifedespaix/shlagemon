@@ -20,6 +20,7 @@ export const PERSISTED_STORE_KEYS = [
   'egg',
   'eggBox',
   'equipment',
+  'factory',
   'game',
   'gameState',
   'inventory',
