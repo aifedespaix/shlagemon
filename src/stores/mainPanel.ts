@@ -19,8 +19,6 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
   const dex = useShlagedexStore()
   const battle = useBattleStore()
   const arena = useArenaStore()
-  const ui = useUIStore()
-  const mobile = useMobileTabStore()
   const audio = useAudioStore()
   const current = ref<MainPanel>('village')
 
@@ -118,8 +116,6 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     if (dex.activeShlagemon)
       dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
     current.value = 'trainerBattle'
-    if (ui.isMobile)
-      mobile.set('inventory')
   }
 
   function showMiniGame() {
