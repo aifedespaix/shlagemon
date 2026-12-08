@@ -4,7 +4,7 @@ nom: Pascal Proute
 reference: Pascal Praud, présentateur de « L'Heure des pros » sur CNews
 jeu-de-mot: « Praud » devient « Proute » : beaucoup de bruit, beaucoup d'air
 role: Roi de la Plaine Kékette (zone 1), premier roi du jeu
-visuel: à dessiner. Piste : costume, bouche grande ouverte, micro géant, bandeau « EN DIRECT » qui clignote
+visuel: cheveux gris en bataille, lunettes, en sueur, doigt levé pour couper la parole, micro « C-NUL », thermomètre qui explose dans la poche
 ---
 
 ## 1. La cible

@@ -4,7 +4,7 @@ nom: Androu Tarte
 reference: Andrew Tate, influenceur masculiniste
 jeu-de-mot: « Andrew Tate » devient « Androu Tarte », une tarte dans la gueule
 role: Roi du Bois de Bouffon (zone 5)
-visuel: à dessiner. Piste : crâne rasé luisant, lunettes noires, cigare, torse bombé, petite voiture de sport en jouet sous le bras
+visuel: crâne rasé luisant, lunettes noires, cigare, chaîne en or, mains sur les hanches, baskets de luxe
 ---
 
 ## 1. La cible
