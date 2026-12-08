@@ -7,6 +7,8 @@ fr:
   desktop: Bureau
   start: Shlagdows
   logout: Se déconnecter
+  loggingOut: Fermeture de session…
+  loggingOutHint: Merci d'avoir utilisé le cyber. À bientôt.
   openApps: Fenêtres ouvertes
   welcome: Bienvenue, {name}
   unread: '{n} message non lu | {n} messages non lus'
@@ -48,6 +50,8 @@ en:
   desktop: Desktop
   start: Shlagdows
   logout: Log out
+  loggingOut: Closing session…
+  loggingOutHint: Thanks for using the cyber café. See you soon.
   openApps: Open windows
   welcome: Welcome, {name}
   unread: '{n} unread message | {n} unread messages'
