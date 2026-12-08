@@ -6,9 +6,11 @@ import { typeIcons } from '~/utils/typeIcons'
  * Type affiché en simple pastille ronde (icône + couleur). Toucher la pastille
  * ouvre la modale d'infos du type (forces, faiblesses, résistances).
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   value: Readonly<ShlagemonType>
-}>()
+  /** `md` (22 px, cartes de combat) ou `lg` (32 px, écrans où le type guide un choix). */
+  size?: 'md' | 'lg'
+}>(), { size: 'md' })
 
 const { t } = useI18n()
 const modal = useTypeInfoModalStore()
@@ -21,6 +23,7 @@ const icon = computed(() => typeIcons[props.value.id])
   <button
     type="button"
     class="type-icon"
+    :class="{ 'is-lg': size === 'lg' }"
     :style="{ '--c': value.color }"
     :aria-label="t('components.shlagemon.TypeIcon.hint', { name })"
     @click.stop="modal.open(value.id)"
@@ -43,6 +46,11 @@ const icon = computed(() => typeIcons[props.value.id])
   font-size: 13px;
   box-shadow: inset 0 0 0 1px var(--sc-type-edge, rgba(15, 23, 42, 0.12));
   cursor: pointer;
+}
+.type-icon.is-lg {
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
 }
 /* Zone tactile élargie (≥ 36 px) sans agrandir la pastille. */
 .type-icon::after {

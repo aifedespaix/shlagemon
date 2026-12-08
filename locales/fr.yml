@@ -26,17 +26,26 @@ components:
       smell: Puanteur
       level: lvl {n}
     Panel:
-      selectSix: Vous devez sélectionner 6 Shlagémons pour combattre dans l'arène
-      autoBattleInfo: Le combat est automatique et se déroule sans clics.
-      quit: Abandonner
-      fight: Combattre
-      title: Arène
-      autoSelect: Sélection automatique de l'équipe
       debug:
         finish: Terminer l'arène instantanément
     SelectionModal:
       title: Choisir un Shlagémon contre {name}
       confirm: Valider
+    MatchupBadge:
+      good: Avantage
+      even: Neutre
+      bad: Désavantage
+    TeamBuilder:
+      title: Compose ton équipe
+      hint: Chaque Shlagémon affronte l'adversaire de son rang. Touche un type pour voir ses forces et faiblesses.
+      tally: '{good} avantages, {bad} désavantages'
+      choose: Choisir
+      change: Changer
+      duel: Duel {n} sur {total}
+      quit: Abandonner
+      auto: Auto
+      autoHint: Choisit l'équipe selon les niveaux et les avantages de types
+      fight: Combattre
   audio:
     SettingsModal:
       title: Son

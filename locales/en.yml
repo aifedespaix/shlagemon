@@ -26,17 +26,26 @@ components:
       smell: Smell
       level: lvl {n}
     Panel:
-      selectSix: You must select 6 Shlagemon to fight in the arena
-      autoBattleInfo: The battle is automatic and proceeds without clicks.
-      quit: Give up
-      fight: Fight
-      title: Arena
-      autoSelect: Automatic team selection
       debug:
         finish: Finish the arena instantly
     SelectionModal:
       title: Choose a Shlagemon against {name}
       confirm: Confirm
+    MatchupBadge:
+      good: Advantage
+      even: Even
+      bad: Disadvantage
+    TeamBuilder:
+      title: Build your team
+      hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
+      tally: '{good} advantages, {bad} disadvantages'
+      choose: Choose
+      change: Change
+      duel: Duel {n} of {total}
+      quit: Give up
+      auto: Auto
+      autoHint: Picks the team from levels and type advantages
+      fight: Fight
   audio:
     SettingsModal:
       title: Sound

@@ -1,18 +1,6 @@
 fr:
-  selectSix: Vous devez sélectionner 6 Shlagémons pour combattre dans l'arène
-  autoBattleInfo: Le combat est automatique et se déroule sans clics.
-  quit: Abandonner
-  fight: Combattre
-  title: Arène
-  autoSelect: Sélection automatique de l'équipe
   debug:
     finish: Terminer l'arène instantanément
 en:
-  selectSix: You must select 6 Shlagemon to fight in the arena
-  autoBattleInfo: The battle is automatic and proceeds without clicks.
-  quit: Give up
-  fight: Fight
-  title: Arena
-  autoSelect: Automatic team selection
   debug:
     finish: Finish the arena instantly

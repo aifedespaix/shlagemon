@@ -1,0 +1,22 @@
+fr:
+  title: Compose ton équipe
+  hint: Chaque Shlagémon affronte l'adversaire de son rang. Touche un type pour voir ses forces et faiblesses.
+  tally: '{good} avantages, {bad} désavantages'
+  choose: Choisir
+  change: Changer
+  duel: Duel {n} sur {total}
+  quit: Abandonner
+  auto: Auto
+  autoHint: Choisit l'équipe selon les niveaux et les avantages de types
+  fight: Combattre
+en:
+  title: Build your team
+  hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
+  tally: '{good} advantages, {bad} disadvantages'
+  choose: Choose
+  change: Change
+  duel: Duel {n} of {total}
+  quit: Give up
+  auto: Auto
+  autoHint: Picks the team from levels and type advantages
+  fight: Fight
