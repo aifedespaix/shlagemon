@@ -341,6 +341,7 @@ declare global {
   const usePaletteStore: typeof import('./stores/palette').usePaletteStore
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
+  const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePerformanceObserver: typeof import('@vueuse/core').usePerformanceObserver
   const usePermission: typeof import('@vueuse/core').usePermission
@@ -579,6 +580,9 @@ declare global {
   // @ts-ignore
   export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
+  // @ts-ignore
+  export type { EtronPoint, EtronPost } from './stores/pcGames'
+  import('./stores/pcGames')
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
@@ -913,6 +917,7 @@ declare module 'vue' {
     readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>

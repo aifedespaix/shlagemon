@@ -1592,7 +1592,7 @@ components:
       laboratoryHint: Fusions and experiments
       fightKingHint: A decisive fight awaits
       bar: Cybercafé
-      barHint: Chats, mails and drinks at the counter
+      barHint: Chats, mails, games and drinks at the counter
       barNews: '{n} new | {n} new'
     Map:
       ariaLabel: Village map
@@ -1718,6 +1718,8 @@ components:
         mail: Shlagmail
         counter: The Counter
         trash: Recycle Bin
+        mines: Cow Pat Sweeper
+        etron: Étron Coin
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -1736,6 +1738,64 @@ components:
     Window:
       minimize: Minimize
       close: Close
+    EtronCoin:
+      pair: ETRC / Shlagidolar
+      live: Live price, updated every 10 s, even while you're away.
+      chart: 'Price over the last 15 minutes: {change}'
+      wallet: Your wallet
+      tokens: ETRC tokens
+      value: Resale value
+      gain: Gain or loss
+      buy: Buy for
+      sell: Sell everything
+      bought: Purchase confirmed. Welcome to the community. There are no refunds.
+      sold: Sold. {amount} Shlagidolars came back. The rest went to Mars.
+      disclaimer: 'Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite.'
+      feed: Étron Muscle's posts
+      quiet: Étron Muscle hasn't posted about his coin. He's probably buying something.
+      verified: Verified account (paid checkmark)
+      lost: '{n} tokens lost in the migration.'
+      events:
+        pump: Pump
+        crash: Crash
+        migration: Migration
+      posts:
+        pump:
+          '1': ETRC will be the official currency of Mars. Next year. Buy now.
+          '2': I just bought 420% of ETRC. The math checks out, I did freshman math.
+          '3': My dog liked ETRC. Bullish signal. 🚀
+        crash:
+          '1': I didn't sell. I optimized my position. Totally different.
+          '2': The price isn't crashing, it's working from home.
+          '3': Panic sellers are banned. Free speech for buyers only.
+        migration:
+          '1': Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
+          '2': New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
+          '3': I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
+    Mines:
+      level: Difficulty
+      levels:
+        easy: Cow field
+        medium: Pasture
+        hard: Farm show
+      left: '{n} cow pats left'
+      time: '{n} seconds'
+      restart: New game
+      grid: The meadow
+      cell: Cell {x}, {y}
+      closed: closed
+      flagged: flag
+      pat: cow pat
+      around: empty | 1 cow pat around | {n} cow pats around
+      flagMode: Flag mode
+      reward: 'Daily bonus:'
+      rewardTaken: Daily bonus already collected for this level.
+      best: 'Best: {n} s'
+      won: Meadow cleared in {n} s!
+      paid: 'Bonus:'
+      record: New record!
+      lost: Splat. You stepped in it. Click the cow pat to start over.
+      hint: Open a cell. Right-click, long press or flag mode to plant a flag.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -3768,7 +3828,7 @@ stores:
       '1': My round!
       '10': Regular at the counter
       '50': Liver in danger
-    barRoundDescription: Buy {n} round(s) at the bar.
+    barRoundDescription: Buy {n} round(s) at the cybercafé.
     barRegularTitle: Pillar of the bar
     barRegularDescription: Hear every gossip of every bar.
   disease:

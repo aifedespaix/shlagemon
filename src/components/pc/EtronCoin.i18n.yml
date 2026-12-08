@@ -1,0 +1,68 @@
+fr:
+  pair: ÉTRC / Shlagidolar
+  live: Cours en direct, mis à jour toutes les 10 s, même quand tu n'es pas là.
+  chart: 'Cours des 15 dernières minutes : {change}'
+  wallet: Ton portefeuille
+  tokens: Jetons ÉTRC
+  value: Valeur à la revente
+  gain: Gain ou perte
+  buy: Acheter pour
+  sell: Tout revendre
+  bought: Achat confirmé. Bienvenue dans la communauté. Il n'y a pas de remboursement.
+  sold: 'Revendu. {amount} Shlagidolars sont revenus. Les autres sont partis sur Mars.'
+  disclaimer: 'Frais de réseau Muscle : {fee} % à l''achat et {fee} % à la vente. Ceci n''est pas un conseil financier. C''est même plutôt l''inverse.'
+  feed: Les posts d'Étron Muscle
+  quiet: Étron Muscle n'a rien posté sur son coin. Il est sûrement en train de racheter quelque chose.
+  verified: Compte certifié (coche payante)
+  lost: '{n} jetons perdus dans la migration.'
+  events:
+    pump: Pump
+    crash: Krach
+    migration: Migration
+  posts:
+    pump:
+      1: L'ÉTRC sera la monnaie officielle de Mars. L'an prochain. Achetez maintenant.
+      2: Je viens d'acheter 420 % de l'ÉTRC. Le calcul est juste, j'ai fait des maths de première année.
+      3: Mon chien a liké l'ÉTRC. Signal haussier. 🚀
+    crash:
+      1: Je n'ai pas vendu. J'ai optimisé ma position. C'est différent.
+      2: Le cours ne s'effondre pas, il fait du télétravail.
+      3: Les vendeurs paniqués sont bannis. Liberté d'expression pour les acheteurs uniquement.
+    migration:
+      1: Migration vers ÉTRC 2.0. Vos anciens jetons ne valent plus rien. C'était un test. Merci de votre confiance.
+      2: Nouvel ÉTRC, nouveau départ. L'ancien s'appelle désormais X et ne vaut rien. Disruptif.
+      3: J'ai racheté l'ÉTRC à moi-même pour zéro. Les anciens jetons sont annulés. First principles.
+en:
+  pair: ETRC / Shlagidolar
+  live: Live price, updated every 10 s, even while you're away.
+  chart: 'Price over the last 15 minutes: {change}'
+  wallet: Your wallet
+  tokens: ETRC tokens
+  value: Resale value
+  gain: Gain or loss
+  buy: Buy for
+  sell: Sell everything
+  bought: Purchase confirmed. Welcome to the community. There are no refunds.
+  sold: 'Sold. {amount} Shlagidolars came back. The rest went to Mars.'
+  disclaimer: 'Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite.'
+  feed: Étron Muscle's posts
+  quiet: Étron Muscle hasn't posted about his coin. He's probably buying something.
+  verified: Verified account (paid checkmark)
+  lost: '{n} tokens lost in the migration.'
+  events:
+    pump: Pump
+    crash: Crash
+    migration: Migration
+  posts:
+    pump:
+      1: ETRC will be the official currency of Mars. Next year. Buy now.
+      2: I just bought 420% of ETRC. The math checks out, I did freshman math.
+      3: My dog liked ETRC. Bullish signal. 🚀
+    crash:
+      1: I didn't sell. I optimized my position. Totally different.
+      2: The price isn't crashing, it's working from home.
+      3: Panic sellers are banned. Free speech for buyers only.
+    migration:
+      1: Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
+      2: New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
+      3: I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
