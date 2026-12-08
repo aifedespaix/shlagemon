@@ -82,6 +82,8 @@ components:
       collectOpen: Ouvrir la boîte
       boxTitle: '{tier} offerte'
       boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
+      challengeTitle: Défi {n} réussi !
+      boxTextChallenge: Chaque victoire de Défi donne une boîte. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
@@ -101,6 +103,14 @@ components:
         locked: Verrouillée
       start: Préparer mon équipe
       quit: Retour
+      challengeIntro: Tu reviens me défier ? Mes Shlagémons se sont entraînés. Plus le défi est dur, meilleure est la boîte.
+      challengeTitle: Défi
+      challengeHint: Adversaires renforcés (niveau en plus), pas de nouveau badge. Chaque victoire donne une loot box.
+      tier:
+        normal: Boîte normale
+        rare: Boîte rare
+        epic: Boîte épique
+        legendary: Boîte légendaire
   audio:
     SettingsModal:
       title: Son
@@ -1601,6 +1611,8 @@ components:
       bar: Cybercafé
       barHint: Messages, mails, jeux et verres au comptoir
       barNews: '{n} nouveau | {n} nouveaux'
+      challenge: Défi d'arène
+      challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
     Map:
       ariaLabel: Carte du village
   zone:

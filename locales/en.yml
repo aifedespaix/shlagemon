@@ -78,6 +78,8 @@ components:
         bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
+      challengeTitle: Challenge {n} cleared!
+      boxTextChallenge: Every challenge win gives a box. Open it now or later from the inventory.
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
@@ -97,6 +99,14 @@ components:
         locked: Locked
       start: Build my team
       quit: Back
+      challengeIntro: Back for more? My Shlagemon have been training. The harder the challenge, the better the box.
+      challengeTitle: Challenge
+      challengeHint: Stronger opponents (extra levels), no new badge. Each win gives a loot box.
+      tier:
+        normal: Normal box
+        rare: Rare box
+        epic: Epic box
+        legendary: Legendary box
   audio:
     SettingsModal:
       title: Sound
@@ -1594,6 +1604,8 @@ components:
       bar: Cybercafé
       barHint: Chats, mails, games and drinks at the counter
       barNews: '{n} new | {n} new'
+      challenge: Arena challenge
+      challengeHint: Stronger opponents, loot boxes to win ({n}/3)
     Map:
       ariaLabel: Village map
   zone:
