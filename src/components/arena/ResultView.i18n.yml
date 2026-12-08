@@ -4,6 +4,16 @@ fr:
   capTitle: Niveau de capture
   capText: Tu pourras capturer des Shlagémons jusqu'au niveau
   collect: Récupérer le badge
+  collectChallenge: Récupérer la récompense
+  challengeTitle: Défi {n} réussi !
+  challengeWon: Défi {n} réussi !
+  boxTitle: Boîte bonus
+  boxText: Une loot box t'attend, à ouvrir quand tu veux.
+  tier:
+    normal: Normale
+    rare: Rare
+    epic: Épique
+    legendary: Légendaire
   loseTitle: Défaite au duel {n} sur {total}
   quitTitle: Arène abandonnée
   loseText: '{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée.'
@@ -25,6 +35,16 @@ en:
   capTitle: Capture level
   capText: You will be able to catch Shlagemon up to level
   collect: Collect the badge
+  collectChallenge: Collect the reward
+  challengeTitle: Challenge {n} cleared!
+  challengeWon: Challenge {n} cleared!
+  boxTitle: Bonus box
+  boxText: A loot box is waiting, open it whenever you like.
+  tier:
+    normal: Normal
+    rare: Rare
+    epic: Epic
+    legendary: Legendary
   loseTitle: Defeat in duel {n} of {total}
   quitTitle: Arena abandoned
   loseText: '{n} of {total} duel(s) won. Your team is kept.'

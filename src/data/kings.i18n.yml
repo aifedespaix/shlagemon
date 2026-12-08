@@ -8,77 +8,77 @@ en:
     dialogAfter: "Impossible. A guy with hair beat me. The Matrix is attacking me. I'm going back to Romania, my lawyer is waiting."
     dialogDefeat: "You lost! Shave your head, buy my course and come back when you're a man. A man as defined in my terms of sale."
   chemin-du-slip:
-    dialogBefore: "Hey everybody! Come into my cave if you dare. And don't forget to subscribe."
-    dialogAfter: Your victory is only temporary. Me? My case got dropped.
-    dialogDefeat: You stink of losing! Go wash up. And leave a like on your way out.
+    dialogBefore: Come into my cave if you dare.
+    dialogAfter: "Your victory won't last, I'm heading back to jail."
+    dialogDefeat: 'You stink of failure, go clean yourself up!'
   ravin-fesse-molle:
-    dialogBefore: "Welcome to the Ravine. Papers, please. And your Shlagemons' too: I count at least three different coat colors there."
-    dialogAfter: "This isn't a defeat. It's misappropriated victory. Like the funds: it wasn't me, it was the system."
-    dialogDefeat: Thank you for stopping by. My Shlagemons will see you out. All the way to the border.
+    dialogBefore: "Yo, I'm a straight-up racist."
+    dialogAfter: "Unbelievable... you won. Guess I'll stop being racist. Thanks for opening my eyes!"
+    dialogDefeat: Get lost! Go back to your country!
   precipice-nanard:
-    dialogBefore: "Let me explain, very patiently, why you're going to lose. There are people who succeed, and people who are nothing. Can you guess which one you are?"
-    dialogAfter: "Your victory is adopted. And at the same time, I'm reforming it. I listened to you, you know: three hours. I was the one talking."
-    dialogDefeat: 'Losing to me is normal. If you want to become a better trainer, just cross the street.'
+    dialogBefore: "I'm ready to beat you down, you lowlife! I hate poor folks like you, bastard!"
+    dialogAfter: "You wrecked my ass, I'm gonna shove a huge law down your throat to shut you up."
+    dialogDefeat: "You're trash, you've always been trash, you'll stay trash forever."
   marais-moudugenou:
     dialogBefore: I know when the next Switch is coming out!
     dialogAfter: "You crawl out of the swamp victorious, so you'll never learn the release date..."
-    dialogDefeat: 'EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat.'
+    dialogDefeat: 'I splash you with my mud, go wallow somewhere else.'
   forteresse-petmoalfiak:
     dialogBefore: "Hear that little voice in your head telling you to lose? That's me. Welcome to my trip—you're not coming out unscathed!"
     dialogAfter: "What?! Even my twisted speeches didn't faze you? You must be pretty high too..."
     dialogDefeat: Wow... you reek of failure! Real hallucinations start next full moon.
   route-du-nawak:
-    dialogBefore: "I fight for the safety of all women. All of them. But first, your Shlagemon: where's it from, exactly?"
-    dialogAfter: "No comment on this defeat. The culprit doesn't fit my talking points."
-    dialogDefeat: "You lost! I'm organizing a march to celebrate: four women, escorted by thirty guys in balaclavas. For their safety."
+    dialogBefore: "I don't like your hair, your nose, or your feet. Get ready to lose your balls!"
+    dialogAfter: You got away... for now.
+    dialogDefeat: "I have to leave, but I'll come back to chew your ass, you worthless punk!"
   mont-dracatombe:
-    dialogBefore: "Come closer, pretty face. I'll put it through my Cubist period: one eye here, the nose over there. Ask my muses, they still write about it in their memoirs."
-    dialogAfter: "You beat me. I'll still paint you as a loser. In pieces."
-    dialogDefeat: "That's not a black eye. That's my Blue Period. And it's signed: it's worth a fortune."
+    dialogBefore: 'Hi, I really love colors... and beating up chicks.'
+    dialogAfter: "You beat me, but I'll still paint you as a loser."
+    dialogDefeat: 'You stink like crap, screw your dead ancestors!'
   catacombes-merdifientes:
     dialogBefore: 'Could you help me carry this bag down to my cellar, please?'
-    dialogAfter: "You won. Would you like a slice of cake before you go? No? You're quite right."
-    dialogDefeat: "Oh, you lost, sweetie. It's nothing. Run along upstairs, and don't tell anyone you came down here."
+    dialogAfter: I sink back into the catacombs with my terrible secret.
+    dialogDefeat: 'Crawl back to the surface, maggot.'
   route-aguicheuse:
-    dialogBefore: 'Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it.'
-    dialogAfter: 'My halo... Nobody knew. Well, everybody knew. But nobody knew.'
-    dialogDefeat: 'Go in peace, my child. And above all, tell no one what happened on this road. It would spoil so many good works.'
+    dialogBefore: I help the poor but I screw them too—consent or not.
+    dialogAfter: 'Well played, traveler, you really fucked me over.'
+    dialogDefeat: "I'm screwing you too, you shapeless asshole!"
   vallee-des-chieurs:
-    dialogBefore: "Hello, are you a boy or a girl? Quickly, please, I'm writing my 400th post on the subject today. And they're trying to silence me!"
-    dialogAfter: "Beaten? I believe in dragons and flying broomsticks, but not in this. I'll tell my 14 million followers: they're trying to silence me!"
-    dialogDefeat: "Expelliarmus! That's the spell I save for people who disagree with me. I use it a lot."
+    dialogBefore: "So are you a boy or a girl? Decide, I don't waste time on fence-sitters."
+    dialogAfter: "You've opened my eyes—I'll accept you as you are: a vagina with a dickhead."
+    dialogDefeat: "I smacked you harder than an Expelliarmus. You're a real loser."
   trou-du-bide:
-    dialogBefore: "Welcome to my pit. The most beautiful pit. Tremendous. I built a wall around it, and you're going to pay for it."
-    dialogAfter: "I didn't lose. The fight was stolen, everybody says so. Big strong guys came up to me with tears in their eyes: \"Sir, you won.\""
-    dialogDefeat: "Boom! You lost, it's huge. And I'm putting a 200% tariff on your defeat. Paid by you, obviously."
+    dialogBefore: "Welcome to my pit—it's untakeable, I built a titanic wall around it!"
+    dialogAfter: "You broke my pit... I'm gonna fuck your dad and build a wall around it!"
+    dialogDefeat: "Boom! My pit crushes you, little dead loser! I'm fucking you!"
   zone-giga-zob:
     dialogBefore: "I am peace, I am love—just listen to me and you'll be saved!"
-    dialogAfter: "I am peace... I am love... I HATE YOU! Sorry. I'll fast until you apologize."
-    dialogDefeat: Non-violence is for good people. You get a slap. With love.
+    dialogAfter: I hate you and your shitty ideas!
+    dialogDefeat: 'I am your hatred, your anger, your despair!'
   route-so-dom:
-    dialogBefore: "Girls, a real woman doesn't fight: she stays at home. My Shlagemon gets paid to fight. So do I, actually: my course is 97 a month."
-    dialogAfter: "Beaten... It's a sign: I should stay at home. I'll announce it tomorrow, at a conference abroad."
-    dialogDefeat: "You lost! Back to the kitchen with you. Not me, though: I've got three video shoots this week."
+    dialogBefore: Women are all sluts while I just looove doing the dishes!
+    dialogAfter: "You really stuck it to me, but I'll come back stronger!"
+    dialogDefeat: "You're my bitch and I'll do whatever I want with you!"
   lac-aux-relous:
-    dialogBefore: 'This is not an attack. It is a special military operation. Three days, tops.'
-    dialogAfter: I did not lose. It was a goodwill gesture.
-    dialogDefeat: You lost. Stay away from windows.
+    dialogBefore: I love good nurseries made of bullets.
+    dialogAfter: 'I love you, wanna go on a date?'
+    dialogDefeat: I shoved my finger up your ass.
   canyon-a-la-derp:
     dialogBefore: 'Welcome to Canyon-a-la-derp™, where a single drop of sweat proves your greatness... in theory.'
     dialogAfter: 'Incredible, you survived my 100% useless revolutionary tech. You almost deserve a patent.'
     dialogDefeat: Critical failure detected. But with a good PowerPoint you could pretend you won.
   cratere-des-legends:
-    dialogBefore: "Yo. Bouba's talking to you from L.A. One loss and I tweet about you. A hundred times a day. My fans will handle the rest."
-    dialogAfter: "Bouba lost? Impossible. I'm heading back to L.A. But I'll be tweeting about you. Every day. For years."
-    dialogDefeat: 'Bouba won. Bouba is a vigilante. Bouba is opening an investigation into you, with six million investigators.'
+    dialogBefore: 'Yo, motherfucker.'
+    dialogAfter: "I'm heading back to Los Angeles and I'll come back way stronger, asshole!"
+    dialogDefeat: "You're a loser and don't deserve to cross this crater! Go fuck your brother."
   mont-kouillasse:
-    dialogBefore: "Welcome to Mount Kouillasse, now renamed X. TOTAL free speech here. Except for my critics: I hide them. It's not censorship, it's optimization."
-    dialogAfter: "That wasn't a defeat. It was a test. Come on, I salute your victory. What do you mean, \"not like that\"?"
-    dialogDefeat: "Your Shlagemon wasn't knocked out. It was working from home. Fired. Coming back costs 8 a month."
+    dialogBefore: Hello! As King of Mount Kouillasse I have TOTAL free speech. I can say anything and suck little mustached Germans with zero censorship!
+    dialogAfter: "Go fuck yourself—I'll send you on a rocket to suck balls on Mars!"
+    dialogDefeat: "You're as dumb as your mother. You don't deserve to cross Mount Kouillasse!"
   paturage-crado:
-    dialogBefore: 'Your presence is noted. In the context of this battle, your defeat is necessary. There will be no debate.'
-    dialogAfter: "You beat me. Noted. So I'm being let go? And I was planning to work until 64."
-    dialogDefeat: "Your defeat is enacted. You'll work in these pastures two more years. No vote needed."
+    dialogBefore: "I'm gonna make you eat your own little ass!"
+    dialogAfter: "Well done, you beat me. I'm grabbing a coffee to recover from this defeat."
+    dialogDefeat: "I'm passing a law to ban losers like you from roaming these pastures!"
 fr:
   plaine-kekette:
     dialogBefore: "On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives."
@@ -89,74 +89,74 @@ fr:
     dialogAfter: "Impossible. Un type avec des cheveux m'a battu. C'est la Matrice qui m'attaque. Je retourne en Roumanie, mon avocat m'attend."
     dialogDefeat: 'Perdu ! Rase-toi la tête, achète ma formation et reviens quand tu seras un homme. Un homme selon mes conditions générales de vente.'
   chemin-du-slip:
-    dialogBefore: "Salut tout le monde ! Entre dans ma grotte si tu l'oses. Et n'oublie pas de t'abonner."
-    dialogAfter: 'Ta victoire ne sera que temporaire. Moi, mon dossier a été classé sans suite.'
-    dialogDefeat: Tu pues la lose ! File te laver. Et lâche un pouce en partant.
+    dialogBefore: "Entres dans ma grotte si tu l'oses."
+    dialogAfter: 'Ta victoire ne sera que temporaire, je retourne en garde à vue.'
+    dialogDefeat: 'Tu pues la lose, file te laver !'
   ravin-fesse-molle:
-    dialogBefore: "Bienvenue dans le Ravin. Vos papiers, s'il vous plaît. Et ceux de vos Shlagémons : je compte au moins trois couleurs de pelage, là."
-    dialogAfter: "Ce n'est pas une défaite. C'est un détournement de victoire. Comme pour les fonds : ce n'était pas moi, c'était le système."
-    dialogDefeat: "Merci d'être passé. Mes Shlagémons vont vous raccompagner. Jusqu'à la frontière."
+    dialogBefore: "Yo, j'suis raciste."
+    dialogAfter: "Incroyable... tu as gagné. Je vais donc arrêter d'être raciste. Merci de m'avoir ouvert les yeux !"
+    dialogDefeat: Dégage ! Retourne dans ton pays !
   precipice-nanard:
-    dialogBefore: "Je vais t'expliquer, avec pédagogie, pourquoi tu vas perdre. Il y a les gens qui réussissent, et les gens qui ne sont rien. Tu vois où tu te situes ?"
-    dialogAfter: "Ta victoire est adoptée. Et en même temps, je la réforme. Je t'ai écouté, hein : trois heures. C'est moi qui parlais."
-    dialogDefeat: "Perdre contre moi, c'est normal. Pour devenir un meilleur dresseur, il suffit de traverser la rue."
+    dialogBefore: 'Je suis prêt à te mettre une sacrée rouste espèce de cassos ! Je déteste les pauvres comme toi, sale bâtard !'
+    dialogAfter: "Tu m'as explosé le fiak, je vais te foutre une grosse loi dans ta gueule, ça va te calmer."
+    dialogDefeat: "T'es une merde, t'as toujours été une merde, tu resteras une merde toute ta vie."
   marais-moudugenou:
     dialogBefore: "J'ai des infos sur la sortie de la prochaine Switch !"
     dialogAfter: "Tu t'extirpes du marais victorieux, tu ne sauras donc jamais quand la prochaine Switch va sortir..."
-    dialogDefeat: 'EXCLU : tu as perdu ! Vidéo de 45 minutes dessus ce soir. Lâchez un pouce, et code promo SIPHANUS pour -5 % sur ta prochaine défaite.'
+    dialogDefeat: "Je t'éclabousse de ma boue, retourne barboter ailleurs."
   forteresse-petmoalfiak:
     dialogBefore: 'Tu entends cette petite voix dans ta tête ? Elle te dit de perdre... C’est moi. Bienvenue dans mon trip, tu ne t’en sortiras pas indemne !'
     dialogAfter: 'Quoi ?! Même mes discours tordus ne t’ont pas fait perdre pied ? Tu dois être vraiment perché, toi aussi…'
     dialogDefeat: 'Wow… tu pues la loose ! Attention, les vraies hallucinations commencent à la prochaine pleine lune…'
   route-du-nawak:
-    dialogBefore: "Je me bats pour la sécurité de toutes les femmes. Toutes. Mais d'abord, ton Shlagémon : il vient d'où, lui ?"
-    dialogAfter: Je ne commenterai pas cette défaite. Le coupable ne colle pas avec mon discours.
-    dialogDefeat: "Perdu ! J'organise une marche pour fêter ça : quatre femmes, encadrées par trente types cagoulés. Pour leur sécurité."
+    dialogBefore: "Je n'aime ni la couleur de tes cheveux, ni la forme de ton nez, ni la taille de tes pieds. Prépare toi à perdre tes couilles !"
+    dialogAfter: "Tu t'en sors, pour l'instant."
+    dialogDefeat: 'Je suis obligée de quitter le territoire, mais je reviendrai pour te bouffer le cul, enculé de ta race !'
   mont-dracatombe:
-    dialogBefore: 'Approche, joli visage. Je vais le faire passer par ma période cubiste : un œil ici, le nez là-bas. Demande à mes muses, elles en parlent encore dans leurs mémoires.'
-    dialogAfter: Tu as réussi à me vaincre. Je te peindrai tout de même en looser. En morceaux.
-    dialogDefeat: "Ce n'est pas un œil au beurre noir. C'est ma période bleue. Et elle est signée : ça vaut une fortune."
+    dialogBefore: "Salut, j'aime beaucoup les couleurs mais également tabasser des meufs."
+    dialogAfter: 'Tu as réussi à me vaincre, je te peindrait tout de même en looser.'
+    dialogDefeat: 'Tu pues la merde, je te nique tes morts !'
   catacombes-merdifientes:
-    dialogBefore: "Peux-tu m'aider à descendre ce sac dans ma cave, s'il te plaît ?"
-    dialogAfter: Tu as gagné. Tu veux une part de gâteau avant de partir ? Non ? Tu as bien raison.
-    dialogDefeat: "Oh, tu as perdu, mon petit. Ce n'est rien. Remonte vite, et ne dis à personne que tu es descendu."
+    dialogBefore: "Peux tu m'aider à descendre ce sac dans ma cave, s'il te plaît ?"
+    dialogAfter: "Je sombre dans l'ombre des catacombes avec mon terrible secret."
+    dialogDefeat: 'Remonte donc à la surface, larve.'
   route-aguicheuse:
-    dialogBefore: "Viens, mon enfant. Mon association récupère tout : tes vieux meubles, tes Shlagémons, ta confiance. Même ce qu'on ne lui donne pas."
-    dialogAfter: 'Mon auréole... Personne ne savait. Enfin, tout le monde savait. Mais personne ne savait.'
-    dialogDefeat: "Va en paix, mon enfant. Et surtout, ne parle à personne de ce qui s'est passé sur cette route. Ça gâcherait tant de bonnes œuvres."
+    dialogBefore: "Moi j'aide les pauvre mais je les baises aussi. Avec ou sans consentement."
+    dialogAfter: "Bien joué, voyageur, tu m'as bien enculé."
+    dialogDefeat: 'Et je te baise toi aussi, espèce de trou de balle informe !'
   vallee-des-chieurs:
-    dialogBefore: "Bonjour, tu es un garçon ou une fille ? Réponds vite, j'écris mon 400e message sur le sujet aujourd'hui. Et on veut me faire taire !"
-    dialogAfter: "Battue ? Je crois aux dragons et aux balais volants, mais pas à ça. Je vais le dire à mes 14 millions d'abonnés : on veut me faire taire !"
-    dialogDefeat: "Expelliarmus ! C'est le sort que je réserve aux gens qui me contredisent. Je m'en sers beaucoup."
+    dialogBefore: Tu es plutôt un garçon ou une fille ? Décide toi car je ne veux pas perdre mon temps avec les indécis.
+    dialogAfter: "Tu m'as ouvert les yeux, je vais t'accepter comme tu es : un vagin à tête de gland."
+    dialogDefeat: "Je t'ai violenté aussi fort qu'un expéliermus, tu es un vrai loser."
   trou-du-bide:
-    dialogBefore: "Bienvenue dans mon trou. Le plus beau trou. Énorme. Je l'ai entouré d'un mur, et c'est toi qui vas le payer."
-    dialogAfter: "Je n'ai pas perdu. Le combat a été volé, les gens le disent. Des grands gaillards sont venus me voir en pleurant : « Sir, vous avez gagné. »"
-    dialogDefeat: "Boum ! Tu as perdu, c'est énorme. Et je taxe ta défaite à 200 %. Payé par toi, évidemment."
+    dialogBefore: "Bienvenue dans mon trou, il est imprenable, j'y ai construit un mur titanesque !"
+    dialogAfter: Tu as brisé mon trou... je vais te niquer ton père et construire un mur tout autour !
+    dialogDefeat: "Boum ! Mon trou t'écrase, petit looser de mort ! J'te baise !"
   zone-giga-zob:
     dialogBefore: "Je suis paix, je suis amour, tu n'as qu'à m'écouter et tu seras sauvé !"
-    dialogAfter: "Je suis paix... Je suis amour... JE TE HAIS ! Pardon. Je vais jeûner jusqu'à ce que tu t'excuses."
-    dialogDefeat: "La non-violence, c'est pour les gens bien. Toi, je t'ai mis une baffe. Avec amour."
+    dialogAfter: 'Je te hais, toi et tes idées de merde !'
+    dialogDefeat: 'Je suis ta haine, je suis ta colère, je suis ton désespoir !'
   route-so-dom:
-    dialogBefore: "Les filles, une vraie femme ne se bat pas : elle reste au foyer. Mon Shlagémon, lui, est payé pour. Moi aussi, d'ailleurs : ma formation, c'est 97 € par mois."
-    dialogAfter: "Battue... C'est un signe : je dois rester au foyer. Je l'annoncerai demain, en conférence, à l'étranger."
-    dialogDefeat: "Perdu ! Retourne à tes fourneaux. Pas moi, hein : j'ai trois tournages cette semaine."
+    dialogBefore: "Les meufs, c'est toutes des putes, alors que moi j'adoooorrrreee faire la vaiselle !"
+    dialogAfter: "Tu me l'as mise bien profonde, mais je reviendrai plus forte !"
+    dialogDefeat: "T'es ma pute, je fais ce que je veux de toi !"
   lac-aux-relous:
-    dialogBefore: Это не нападение. Это специальная военная операция. На три дня.
-    dialogAfter: Я не проиграл. Это был жест доброй воли.
-    dialogDefeat: Ты проиграл. Не подходи к окнам.
+    dialogBefore: Я люблю хорошие ясли из кулей
+    dialogAfter: 'Я люблю тебя, хочешь pойти со мной на свидание?'
+    dialogDefeat: Я засунул свой палец тебе в задницу
   canyon-a-la-derp:
     dialogBefore: 'Bienvenue au Canyon-a-la-derp™, le seul endroit où une simple goutte de sueur suffit à prouver ta grandeur... enfin, en théorie.'
     dialogAfter: 'Incroyable, tu as survécu à ma technologie révolutionnaire 100% inefficace. Tu mériterais presque un brevet.'
     dialogDefeat: "Échec critique détecté. Mais t’inquiète, avec un bon PowerPoint, tu pourrais faire croire que t'as gagné."
   cratere-des-legends:
-    dialogBefore: Wesh. Bouba te parle depuis Los Angeles. Une seule défaite et je tweete sur toi. Cent fois par jour. Mes fans feront le reste.
-    dialogAfter: Bouba a perdu ? Impossible. Je retourne à Los Angeles. Mais je vais tweeter sur toi. Tous les jours. Pendant des années.
-    dialogDefeat: "Bouba a gagné. Bouba est un justicier. Bouba ouvre une enquête sur toi, avec six millions d'enquêteurs."
+    dialogBefore: Wesh fdp.
+    dialogAfter: 'Je vais retourner a Los Angeles, et je serai beaucoup plus fort enculé !'
+    dialogDefeat: 'Tu es un perdant, tu ne mérites pas de traverser ce cratère ! Baise ton frère.'
   mont-kouillasse:
-    dialogBefore: "Bienvenue sur le Mont Kouillasse, rebaptisé X. Ici, liberté d'expression TOTALE. Sauf pour mes critiques : eux, je les masque. C'est pas de la censure, c'est de l'optimisation."
-    dialogAfter: "Ce n'était pas une défaite. C'était un test. Allez, je salue ta victoire. Comment ça, « pas comme ça » ?"
-    dialogDefeat: "Ton Shlagémon n'était pas KO. Il était en télétravail. Viré. Pour revenir, c'est 8 € par mois."
+    dialogBefore: "Bonjour, en tant que Roi du Mont Kouillasse, j'ai une liberté d'expression TOTALE ! Je peux dire ce que je veux et sucer des petits moustachus Allemands sans aucune censure !"
+    dialogAfter: "Vas te faire foutre, je t'enverrai dans une fusée pour que t'ailles sucer des couilles sur Mars !"
+    dialogDefeat: "T'es aussi con que ta mère, tu ne mérites pas de traverser le Mont Kouillasse !"
   paturage-crado:
-    dialogBefore: "Je prends note de votre présence. Dans le cadre de ce combat, votre défaite est nécessaire. Il n'y aura pas de débat."
-    dialogAfter: "Vous m'avez battue. Je prends note. On me remercie, donc ? Moi qui comptais travailler jusqu'à 64 ans."
-    dialogDefeat: Votre défaite est actée. Vous travaillerez dans ces pâturages deux ans de plus. Sans vote. 49.3.
+    dialogBefore: Je vais te faire bouffer ton petit cul !
+    dialogAfter: 'Alors là bravo, tu as réussi à me battre. Je vais aller me faire un petit café pour me remettre de cette défaite.'
+    dialogDefeat: Je vais imposer une loi pour interdire les losers comme toi de se balader dans les pâturages !

@@ -5,6 +5,8 @@ fr:
   minigameHint: Tenter ta chance
   arena: Arène
   arenaHint: Affronter le champion pour un badge
+  challenge: Défi d'arène
+  challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
   dojo: Dojo
   dojoHint: Entraîner tes Shlagémon
   henhouse: Poulailler
@@ -26,6 +28,8 @@ en:
   minigameHint: Try your luck
   arena: Arena
   arenaHint: Face the champion for a badge
+  challenge: Arena challenge
+  challengeHint: Stronger opponents, loot boxes to win ({n}/3)
   dojo: Dojo
   dojoHint: Train your Shlagémon
   henhouse: Henhouse

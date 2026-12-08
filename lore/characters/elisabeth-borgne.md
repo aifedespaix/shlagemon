@@ -45,13 +45,8 @@ Langue administrative (« je prends note », « la réforme est nécessaire »,
 
 Au bar : « J'ai fait passer ma réforme du comptoir sans vote. Dix-sept
 fois. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Je prends note de votre présence. Dans le cadre de ce combat, votre défaite est nécessaire. Il n'y aura pas de débat. »
-- Après sa défaite : « Vous m'avez battue. Je prends note. On me remercie, donc ? Moi qui comptais travailler jusqu'à 64 ans. »
-- Quand tu perds : « Votre défaite est actée. Vous travaillerez dans ces pâturages deux ans de plus. Sans vote. 49.3. »
-
+À réécrire (générique, pas dans sa voix) : « Je vais te faire bouffer ton
+petit cul ! »
 Modèles :
 
 - « Votre victoire est notée. Elle n'est pas retenue. 49.3. »

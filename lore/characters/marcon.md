@@ -50,13 +50,8 @@ lâchées avec le sourire. Ne s'énerve jamais : il condescend.
 
 Au bar : « J'ai écouté le peuple pendant le grand débat du comptoir. Trois
 heures de parole. Moi. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Je vais t'expliquer, avec pédagogie, pourquoi tu vas perdre. Il y a les gens qui réussissent, et les gens qui ne sont rien. Tu vois où tu te situes ? »
-- Après sa défaite : « Ta victoire est adoptée. Et en même temps, je la réforme. Je t'ai écouté, hein : trois heures. C'est moi qui parlais. »
-- Quand tu perds : « Perdre contre moi, c'est normal. Pour devenir un meilleur dresseur, il suffit de traverser la rue. »
-
+À réécrire (insulte générique) : « T'es une merde, t'as toujours été une
+merde... »
 Modèles :
 
 - « Perdre contre toi ? Il suffit de traverser la rue pour trouver un

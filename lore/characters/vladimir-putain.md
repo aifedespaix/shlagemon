@@ -49,14 +49,8 @@ euphémismes militaires (« opération spéciale », « rapprochement »,
 
 Au bar : « Ce n'est pas une bagarre de bar. C'est une opération spéciale de
 rapprochement de tabourets. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Это не нападение. Это специальная военная операция. На три дня. »
-- Après sa défaite : « Я не проиграл. Это был жест доброй воли. »
-- Quand tu perds : « Ты проиграл. Не подходи к окнам. »
-- Traduction : « Ce n'est pas une attaque, c'est une opération militaire spéciale. Pour trois jours. » / « Je n'ai pas perdu. C'était un geste de bonne volonté. » / « Tu as perdu. Ne t'approche pas des fenêtres. »
-
+À vérifier : les répliques russes en combat (sens et grammaire), certaines
+semblent mal formées.
 Modèles :
 
 - « Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore. »

@@ -51,12 +51,9 @@ phrase. Ne dit jamais « je ne sais pas » : il dit « mes sources ».
 
 ## 7. Répliques de référence
 
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « J'ai des infos sur la sortie de la prochaine Switch ! »
-- Après sa défaite : « Tu t'extirpes du marais victorieux, tu ne sauras donc jamais quand la prochaine Switch va sortir... »
-- Quand tu perds : « EXCLU : tu as perdu ! Vidéo de 45 minutes dessus ce soir. Lâchez un pouce, et code promo SIPHANUS pour -5 % sur ta prochaine défaite. »
-
+En jeu : « J'ai des infos sur la sortie de la prochaine Switch ! » / « Tu
+t'extirpes du marais victorieux, tu ne sauras donc jamais quand la
+prochaine Switch va sortir... »
 Modèles :
 
 - « EXCLU : tu vas perdre. Source : moi. Code promo SIPHANUS pour -5 % sur

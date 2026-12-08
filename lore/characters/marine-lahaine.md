@@ -12,10 +12,8 @@ visuel: sourire de communicante, chat sous le bras
 La « dédiabolisation » : un parti fondé par d'anciens collabos et Waffen-SS,
 repeint en bleu marine avec des chatons. La préférence nationale appliquée à
 tout. Condamnée en mars 2025 pour détournement de fonds européens (assistants
-parlementaires). Condamnation confirmée en appel le 7 juillet 2026 : un an
-ferme sous bracelet électronique, inéligibilité ramenée à 15 mois ferme, ce
-qui lui laisse la présidentielle 2027 (vérifié en décembre 2026, sources :
-France 24, Public Sénat).
+parlementaires), inéligibilité avec exécution provisoire. **Appel jugé en
+2026 : vérifier l'issue avant d'écrire.**
 Contradiction centrale : elle déteste l'Europe, mais pas son argent. Elle se
 dit candidate du peuple, mais vit d'héritage et de mandats.
 
@@ -57,13 +55,8 @@ elle dit « raccompagner ». Jamais vulgaire. Le racisme passe par les objets
 
 Au bar : « Je ne bois que du pastis de souche. » / « Je n'ai pas perdu. On
 m'a remplacée. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Bienvenue dans le Ravin. Vos papiers, s'il vous plaît. Et ceux de vos Shlagémons : je compte au moins trois couleurs de pelage, là. »
-- Après sa défaite : « Ce n'est pas une défaite. C'est un détournement de victoire. Comme pour les fonds : ce n'était pas moi, c'était le système. »
-- Quand tu perds : « Merci d'être passé. Mes Shlagémons vont vous raccompagner. Jusqu'à la frontière. »
-
+À réécrire (trop frontal, elle ne le dirait jamais) : « Yo, j'suis raciste. »
+/ « Dégage ! Retourne dans ton pays ! »
 Modèles :
 
 - « Bienvenue dans le Ravin. Vos papiers, et ceux de vos Shlagémons. »

@@ -45,13 +45,8 @@ l'obsession. Commence chaque plainte par « on veut me faire taire ».
 
 Au bar : « J'ai inventé un monde avec des dragons... Mais un homme qui
 devient une femme ? Là, faut pas exagérer. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Bonjour, tu es un garçon ou une fille ? Réponds vite, j'écris mon 400e message sur le sujet aujourd'hui. Et on veut me faire taire ! »
-- Après sa défaite : « Battue ? Je crois aux dragons et aux balais volants, mais pas à ça. Je vais le dire à mes 14 millions d'abonnés : on veut me faire taire ! »
-- Quand tu perds : « Expelliarmus ! C'est le sort que je réserve aux gens qui me contredisent. Je m'en sers beaucoup. »
-
+À réécrire (l'insulte vise les personnes trans plus qu'elle) : « je vais
+t'accepter comme tu es : un vagin à tête de gland. »
 Modèles :
 
 - « Expelliarmus ! Ah non, je l'utilise sur les gens qui me contredisent. »

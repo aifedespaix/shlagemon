@@ -48,13 +48,8 @@ me voir en pleurant, Sir »). Répète « fake news ».
 ## 7. Répliques de référence
 
 Au bar : « Ce bar, c'est le meilleur bar. Énorme. »
-
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Bienvenue dans mon trou. Le plus beau trou. Énorme. Je l'ai entouré d'un mur, et c'est toi qui vas le payer. »
-- Après sa défaite : « Je n'ai pas perdu. Le combat a été volé, les gens le disent. Des grands gaillards sont venus me voir en pleurant : « Sir, vous avez gagné. » »
-- Quand tu perds : « Boum ! Tu as perdu, c'est énorme. Et je taxe ta défaite à 200 %. Payé par toi, évidemment. »
-
+À réécrire (insultes génériques) : « je vais te niquer ton père et
+construire un mur tout autour ! »
 Modèles :
 
 - « Je n'ai pas perdu. Le combat a été volé. Les gens le disent. »

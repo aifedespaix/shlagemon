@@ -106,9 +106,20 @@ function earnBadge() {
   }))
 }
 
-/** Victoire : on prend le badge puis retour au village. */
+/** Défi réussi : on note le palier puis la récompense est donnée. */
+function earnChallenge() {
+  if (!arena.arenaData || arena.challenge === 0)
+    return
+  progress.clearChallenge(zone.current.id, arena.challenge)
+  toast.success(t('components.arena.ResultView.challengeWon', { n: arena.challenge }))
+}
+
+/** Victoire : on prend le badge (ou le palier de Défi) puis retour au village. */
 function collectBadge() {
-  earnBadge()
+  if (arena.challenge > 0)
+    earnChallenge()
+  else
+    earnBadge()
   arena.reset()
   panel.showVillage()
 }

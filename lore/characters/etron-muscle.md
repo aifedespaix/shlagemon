@@ -56,12 +56,9 @@ il dit « c'était un test ».
 
 ## 7. Répliques de référence
 
-En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
-
-- Avant le combat : « Bienvenue sur le Mont Kouillasse, rebaptisé X. Ici, liberté d'expression TOTALE. Sauf pour mes critiques : eux, je les masque. C'est pas de la censure, c'est de l'optimisation. »
-- Après sa défaite : « Ce n'était pas une défaite. C'était un test. Allez, je salue ta victoire. Comment ça, « pas comme ça » ? »
-- Quand tu perds : « Ton Shlagémon n'était pas KO. Il était en télétravail. Viré. Pour revenir, c'est 8 € par mois. »
-
+En jeu : « En tant que Roi du Mont Kouillasse, j'ai une liberté
+d'expression TOTALE ! » / au bar : « J'ai racheté le bar. Je l'ai renommé
+X. »
 Modèles :
 
 - « Ce Shlagémon n'était pas KO. Il était en télétravail. Viré. »
