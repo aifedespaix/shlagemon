@@ -1,7 +1,7 @@
 import type { BarConversation, BarGossip } from '~/type/bar'
 import { describe, expect, it } from 'vitest'
 import { balkanaille, despoivrieu } from '~/data/bar/regulars'
-import { conversationMessages, groupMessages, sameDay } from './pcChat'
+import { asideMessages, conversationAsides, conversationMessages, groupMessages, sameDay } from './pcChat'
 
 const conversation: BarConversation = {
   id: 'talk',
@@ -26,21 +26,59 @@ const conversation: BarConversation = {
 }
 
 describe('conversationMessages', () => {
-  it('stamps the lines with the delivery time and tells who speaks', () => {
+  it('keeps only what the contact says, stamped with the delivery time', () => {
     const messages = conversationMessages(conversation, balkanaille, 100)
     expect(messages.map(m => [m.kind, m.text, m.at])).toEqual([
       ['contact', 'hello', 100],
-      ['other', 'aside', 100],
     ])
   })
 
   it('adds the reply and its answer at the time the player sent it', () => {
     const messages = conversationMessages(conversation, balkanaille, 100, { choice: 1, at: 500 })
-    expect(messages.slice(2).map(m => [m.kind, m.text, m.at])).toEqual([
+    expect(messages.slice(1).map(m => [m.kind, m.text, m.at])).toEqual([
       ['player', 'no', 500],
       ['contact', 'too bad', 500],
     ])
     expect(new Set(messages.map(m => m.key)).size).toBe(messages.length)
+  })
+})
+
+describe('asides', () => {
+  const withReplyAside: BarConversation = {
+    ...conversation,
+    choices: [
+      {
+        label: 'yes',
+        reply: [
+          { text: 'late aside', speaker: despoivrieu },
+        ],
+      },
+    ],
+  }
+
+  it('lists the lines another character says, reply included', () => {
+    expect(conversationAsides(conversation, balkanaille).map(l => l.text)).toEqual(['aside'])
+    expect(conversationAsides(withReplyAside, balkanaille, { choice: 0, at: 1 }).map(l => l.text)).toEqual(['aside', 'late aside'])
+    expect(conversationAsides(withReplyAside, balkanaille).map(l => l.text)).toEqual(['aside'])
+  })
+
+  it('opens with a line naming the contact, then the aside, all from the speaker', () => {
+    const messages = asideMessages('talk', balkanaille, conversationAsides(conversation, balkanaille), 300, 'about')
+    expect(messages.map(m => [m.kind, m.text, m.at, m.speaker?.id])).toEqual([
+      [
+        'contact',
+        'about',
+        300,
+        despoivrieu.id,
+      ],
+      [
+        'contact',
+        'aside',
+        300,
+        despoivrieu.id,
+      ],
+    ])
+    expect(messages[0].params).toEqual({ name: balkanaille.name })
   })
 })
 

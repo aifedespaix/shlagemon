@@ -84,7 +84,7 @@ const style = computed(() => props.fill
       @pointerup="onPointerUp"
       @pointercancel="onPointerUp"
     >
-      <span class="h-4 w-4 shrink-0" :class="icon" aria-hidden="true" />
+      <PcAppIcon :icon="icon" class="h-4 w-4 shrink-0" />
       <h2 class="min-w-0 flex-1 truncate text-sm font-bold">
         {{ title }}
       </h2>

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { barPatrons } from './bar/patrons'
 import { kings } from './kings'
-import { pcPosts } from './pc/x'
+import { pcPosts } from './pc/touitere'
 
 const LORE_DIR = resolve(__dirname, '../../lore/characters')
 

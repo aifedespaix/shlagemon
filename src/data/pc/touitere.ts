@@ -18,9 +18,9 @@ import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
 
-const KEY_ROOT = 'data.pc.x'
+const KEY_ROOT = 'data.pc.touitere'
 
-/** A post whose text lives under `data.pc.x.posts.<id>`. */
+/** A post whose text lives under `data.pc.touitere.posts.<id>`. */
 function post(
   id: string,
   author: Character,
@@ -68,7 +68,7 @@ export const pcPosts: readonly PcPost[] = [
 ]
 
 /** Ball caps quoted by the trends. */
-export const X_PARAMS = {
+export const TOUITERE_PARAMS = {
   shlageballMax: BALL_TIER_1_MAX_LEVEL,
   superMax: BALL_TIER_2_MAX_LEVEL,
 } as const
@@ -79,7 +79,7 @@ function nearBallCap(ctx: BarContext): boolean {
     .some(cap => ctx.highestWildLevel > cap - 5 && ctx.highestWildLevel <= cap + 10)
 }
 
-/** A trend whose line lives under `data.pc.x.trends.<id>`. */
+/** A trend whose line lives under `data.pc.touitere.trends.<id>`. */
 function trend(id: string, tag: string, article: PcTrend['article'], isActive: PcTrend['isActive']): PcTrend {
   return {
     id,
@@ -107,4 +107,4 @@ export const pcTrends: readonly PcTrend[] = [
 ]
 
 /** Trends shown in the sidebar. */
-export const X_TRENDS_SHOWN = 4
+export const TOUITERE_TRENDS_SHOWN = 4

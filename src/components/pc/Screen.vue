@@ -25,7 +25,7 @@ const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'x' | 'wiki' | 'mines' | 'etron' | 'trash'
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'mines' | 'etron' | 'trash'
 interface PcWindow {
   app: AppId
   x: number
@@ -99,7 +99,7 @@ const fill = computed(() => deskWidth.value < 640 || deskHeight.value < 400)
 const sizes: Record<AppId, { width: number, height: number }> = {
   messenger: { width: 760, height: 520 },
   mail: { width: 700, height: 480 },
-  x: { width: 760, height: 560 },
+  touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
   mines: { width: 620, height: 680 },
   etron: { width: 520, height: 640 },
@@ -111,7 +111,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   messenger: { icon: 'i-carbon:chat', tile: 'bg-sky-500' },
   mail: { icon: 'i-carbon:email', tile: 'bg-rose-500' },
   counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
-  x: { icon: 'i-carbon:logo-x', tile: 'bg-black' },
+  touitere: { icon: '/pc/touitere.svg', tile: 'bg-white' },
   wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
   mines: { icon: 'i-mdi:emoticon-poop', tile: 'bg-emerald-600' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
@@ -123,7 +123,7 @@ const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
   messenger: bar.unreadChats,
   mail: bar.unreadMails,
   counter: bar.groupUnread,
-  x: bar.unreadPosts,
+  touitere: bar.unreadPosts,
 }))
 
 /** Desktop icons, in order. */
@@ -131,7 +131,7 @@ const apps = computed(() => ([
   'messenger',
   'mail',
   'counter',
-  'x',
+  'touitere',
   'wiki',
   'mines',
   'etron',
@@ -274,6 +274,9 @@ const notices = ref<Notice[]>([])
 let noticeId = 0
 
 function notify(notice: Omit<Notice, 'id'>) {
+  // Several messages from the same person at once make a single toast.
+  if (notices.value.some(n => n.title === notice.title && n.text === notice.text))
+    return
   const id = ++noticeId
   notices.value = [
     ...notices.value.slice(-2),
@@ -342,8 +345,26 @@ watch(postIds, (ids, before) => {
     notify({
       title: post.author.name,
       text: t('components.pc.Screen.newPost'),
-      icon: 'i-carbon:logo-x',
-      open: () => openApp('x'),
+      icon: '/pc/touitere.svg',
+      open: () => openApp('touitere'),
+    })
+  }
+})
+
+// A regular finished a chat: another character whispers about it in their own DM.
+const asideIds = computed(() => Object.keys(bar.asides))
+watch(asideIds, (ids, before) => {
+  if (!sessionOpen.value)
+    return
+  for (const id of ids.filter(id => !before.includes(id))) {
+    const patron = bar.asideSpeaker(id)
+    if (!patron)
+      continue
+    notify({
+      title: patron.character.name,
+      text: t('components.pc.Screen.newMessage'),
+      icon: 'i-carbon:chat',
+      open: () => openApp('messenger', patron.id),
     })
   }
 })
@@ -429,7 +450,7 @@ const trashRefused = ref(false)
               @click="launch(app.id)"
             >
               <span class="relative h-12 w-12 flex items-center justify-center rounded-xl shadow-lg ring-2 ring-white/40" :class="app.tile">
-                <span class="h-7 w-7" :class="app.icon" aria-hidden="true" />
+                <PcAppIcon :icon="app.icon" class="h-8 w-8" />
                 <span
                   v-if="app.badge"
                   class="absolute min-w-5 rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-5 ring-2 ring-white -right-2 -top-2"
@@ -468,7 +489,7 @@ const trashRefused = ref(false)
             :initial="messengerTarget"
           />
           <PcMail v-else-if="win.app === 'mail'" />
-          <PcX v-else-if="win.app === 'x'" @open-article="openArticle" />
+          <PcTouitere v-else-if="win.app === 'touitere'" @open-article="openArticle" />
           <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
           <PcMines v-else-if="win.app === 'mines'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
@@ -506,7 +527,7 @@ const trashRefused = ref(false)
               class="min-w-0 flex flex-1 items-start gap-2 text-left focus-visible:outline-2 focus-visible:outline-blue-500"
               @click="n.open(); dismiss(n.id)"
             >
-              <span class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" :class="n.icon" aria-hidden="true" />
+              <PcAppIcon :icon="n.icon" class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
               <span class="min-w-0 flex flex-col">
                 <span class="truncate text-sm font-bold">{{ n.title }}</span>
                 <span class="line-clamp-2 text-xs text-gray-600 dark:text-gray-300">{{ n.text }}</span>
@@ -555,7 +576,7 @@ const trashRefused = ref(false)
               @click="launch(app.id)"
             >
               <span class="h-7 w-7 flex items-center justify-center rounded-lg text-white" :class="app.tile">
-                <span class="h-4 w-4" :class="app.icon" aria-hidden="true" />
+                <PcAppIcon :icon="app.icon" class="h-4 w-4" />
               </span>
               <span class="flex-1">{{ app.label }}</span>
               <span v-if="app.badge" class="rounded-full bg-red-600 px-1.5 text-[11px] text-white font-bold">{{ app.badge }}</span>
@@ -581,7 +602,7 @@ const trashRefused = ref(false)
               :aria-pressed="focused === win"
               @click="toggle(win)"
             >
-              <span class="h-4 w-4 shrink-0" :class="titleOf(win.app).icon" aria-hidden="true" />
+              <PcAppIcon :icon="titleOf(win.app).icon" class="h-4 w-4 shrink-0" />
               <span class="hidden truncate sm:inline">{{ titleOf(win.app).title }}</span>
               <span class="sr-only sm:hidden">{{ titleOf(win.app).title }}</span>
             </button>

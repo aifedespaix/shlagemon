@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 import { kings } from '~/data/kings'
 import { PC_ARTICLE_IDS } from '~/type/pc'
-import { pcPosts, pcTrends } from './x'
+import { pcPosts, pcTrends } from './touitere'
 
 type Tree = Record<string, unknown>
-const translations = parse(readFileSync(resolve(__dirname, 'x.i18n.yml'), 'utf8')) as Record<'fr' | 'en', Tree>
+const translations = parse(readFileSync(resolve(__dirname, 'touitere.i18n.yml'), 'utf8')) as Record<'fr' | 'en', Tree>
 
 function lookup(tree: Tree, key: string): unknown {
-  return key.replace(/^data\.pc\.x\./, '').split('.').reduce<unknown>((node, part) => (node as Tree | undefined)?.[part], tree)
+  return key.replace(/^data\.pc\.touitere\./, '').split('.').reduce<unknown>((node, part) => (node as Tree | undefined)?.[part], tree)
 }
 
 describe('x network', () => {

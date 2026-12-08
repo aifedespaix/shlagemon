@@ -1488,6 +1488,21 @@ components:
         violet: Violet
         gold: Gold
         teal: Lagoon
+    UpdateRow:
+      label: Updates
+      idle: Checks whether a new version of the game is available.
+      checking: Checking…
+      upToDate: You have the latest version.
+      available: A new version is ready.
+      offline: No connection, can't check.
+      error: The check failed. Try again in a moment.
+      unsupported: Automatic updates are not active here.
+      applying: Updating, the game will restart…
+      applyFailed: The update failed.
+      build: 'Installed version: {date}'
+      check: Check
+      apply: Update and restart
+      retry: Retry
   shlagemon:
     Detail:
       equipItemTitle: Equip an item
@@ -1801,6 +1816,7 @@ components:
         etron: Étron Coin
         x: X
         wiki: Shlagipedia
+        touitere: Touitère
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -1816,7 +1832,7 @@ components:
           note: Deleted "for security reasons".
         empty: Empty the bin
         refused: The bin refuses to empty itself. It too clings to its old ideas.
-      newPost: Posted on X.
+      newPost: Posted on Touitère.
     Window:
       minimize: Minimize
       close: Close
@@ -1888,6 +1904,14 @@ components:
       articles: Articles
       from: From Shlagipedia, the encyclopedia with no opinion (its readers have plenty).
     X:
+      trends: Trends for you
+      feed: Feed
+      empty: Nobody has posted yet. Beat a king, they'll come cry here.
+      verified: Verified account (paid checkmark)
+      new: New
+      reposts: '{n} reposts'
+      like: Like, {n}
+    Touitere:
       trends: Trends for you
       feed: Feed
       empty: Nobody has posted yet. Beat a king, they'll come cry here.
@@ -3546,7 +3570,7 @@ data:
             countSay: How many Shlagémons did you catch?
         later:
           line1: I put tariffs on Belgian beer. Two hundred percent. Now the Belgians pay.
-          line2: No, Donald. I pay. A pint costs twelve bucks now.
+          line2: His tariffs? I'm the one paying them. A pint costs twelve bucks now.
           line3: Fake news. And I pardon you. You did nothing, but I pardon you anyway. I love pardoning.
       king-lac-aux-relous:
         teaser: He sat at your table. He says it was always his.
@@ -3663,7 +3687,7 @@ data:
         intro:
           line1: Ah! A newbie! Come here, let me hug you. Don't move, it's affectionate.
           line2: I'm a living legend. When I drink six bottles a day, it's culture. When I put my hands on people, it's old-school tenderness.
-          line3: The court called it something else, Gérard.
+          line3: The court called it something else.
           choices:
             step: Take a step back
             stepReply1: Everyone steps back. Even my country. So I got a Russian passport. Over there, at least, they respect great men.
@@ -3674,7 +3698,7 @@ data:
         balls:
           line1: Shlageballs? I grab them all. Without asking. It got me into some trouble, but that's not the point.
           line2: I throw the basic Shlageball at anything that moves. Even above level {shlageballMax}. They say no, I insist.
-          line3: Above level {shlageballMax}, the Shlageball catches nothing, Gérard. You need the Super, and above {superMax}, the Hyper. No means no. Even for a ball.
+          line3: He's wrong. Above level {shlageballMax}, the Shlageball catches nothing. You need the Super, and above {superMax}, the Hyper. No means no. Even for a ball.
           choices:
             shop: Suggest the village shop
             shopReply1: The shop? I don't go anymore. The shop girl pressed charges too.
@@ -3682,7 +3706,7 @@ data:
         russia:
           line1: Vladimir invited me over. A charming man. Very democratic. His opponents all fall in love with windows.
           line2: I told him France doesn't understand me. He said "me neither". We cried together. Then he invaded a country, to relax.
-          line3: Gérard, if you move there, settle your tab first. It's three meters long.
+          line3: If he moves there, he settles his tab first. It's three meters long.
       eric-zemmerde:
         teaser: He sees a great replacement everywhere. Even in his glass.
         intro:
@@ -3696,7 +3720,7 @@ data:
         rarity:
           line1: Do you see what's happening? You recapture a Shlagémon you already have, and boom, it replaces the old one. Rarer. It's the great replacement!
           line2: And kings only accept high-rarity Shlagémons, never more than twenty below your highest zone's level. An elite. Finally, decent people.
-          line3: Yes, Éric. And that's why you must recapture. Each recapture adds rarity and costs as many levels. Replacing with rarer is how you beat kings.
+          line3: "He's right without meaning to: you must recapture. Each recapture adds rarity and costs as many levels. Replacing with rarer is how you beat kings."
           line4: And wild rarity depends on the highest zone you unlocked, not the one you hunt in. Go recapture in the low zones. It's easier, and just as rare.
           choices:
             thanks: Thank Éric for the tip
@@ -3719,7 +3743,7 @@ data:
         types:
           line1: For the arena I took the same Shlagémon six times. Same type. He's got the best haircut. My videos get millions of views.
           line2: I lost three times. But I filmed all three defeats. They get millions of views too. So it's a win, really.
-          line3: An arena needs mixed types, Jordan. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
+          line3: He's got it all wrong. An arena needs mixed types. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
           choices:
             chart: Show him the type chart
             chartReply1: Too much info. My followers drop off after three seconds. Can you do it as a dance?
@@ -3733,7 +3757,7 @@ data:
         intro:
           line1: François Filou, former Prime Minister of the counter. One day I said the till was bankrupt. Then I took what was left in it.
           line2: This suit? A gift. This watch? A gift. This bar? No, that's Patrick's.
-          line3: Don't touch anything, François.
+          line3: If he offers you a suit, say no. He touches everything that isn't his.
           choices:
             wife: Ask how Pénélope is doing
             wifeReply1: Pénélope worked tremendously. Nobody ever saw her work, that's how discreet she was. An exemplary assistant.
@@ -3768,7 +3792,7 @@ data:
         dex:
           line1: I'm completing my Shlagédex. But only with species from here. The others, I pretend they don't exist.
           line2: So my team bonus is ridiculous. It's immigration's fault.
-          line3: No, Nadine. Every species caught in the zones you can reach raises your whole team's bonus, along with your Shlagémons' average level. Every species. Especially the ones you snub.
+          line3: She's got it all wrong. Every species caught in the zones you can reach raises your whole team's bonus, along with your Shlagémons' average level. Every species. Especially the ones you snub.
           choices:
             show: Show her your Shlagédex
             showReply1: Oh, you caught THAT? ... Fine. It's cute. But it stays at home, right.
@@ -3782,7 +3806,7 @@ data:
         intro:
           line1: Hey. Yeah, it's me, the former queen of Plaine Kékette. They replaced me with a guy who yells on TV. Seriously.
           line2: I capture at full HP. I throw the ball right away, like dunking a whole croissant in your coffee. Never fits, it's insane.
-          line3: At full HP, the capture chance is zero, kiddo. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder.
+          line3: "She's wrong: at full HP, the capture chance is zero. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder."
           choices:
             breakfast: Remind her of the promised breakfast
             breakfastReply1: Tomorrow. Promise. Like yesterday.
@@ -3790,7 +3814,7 @@ data:
         eggs:
           line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
           line2: I put in my rarest Shlagémon. The egg cost a fortune. I didn't even eat it.
-          line3: Good thing. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
+          line3: Good thing she didn't eat it. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
       caillou:
         teaser: Former king of Bois de Bouffon. Allergic to other people's hair.
         intro:
@@ -3968,6 +3992,36 @@ data:
         p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
         p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.
     x:
+      posts:
+        king-plaine-kekette: I just lost to a trainer of a ridiculous level. Are we still allowed to say he cheated? I'M JUST ASKING. We'll discuss it tonight, right after the ads.
+        king-bois-de-bouffon: "Did I lose? No. The Matrix lost. A Top G doesn't lose, he pivots. \"Lose like an alpha male\" course: 49.99 a month, link in bio."
+        king-ravin-fesse-molle: Defeat at Ravin Fesse-Molle. I demand an HP recount. Native Shlagémons first, including at knockout time.
+        king-precipice-nanard: I listened to this trainer. I heard his victory. I therefore decided, alone and responsibly, that this fight never happened.
+        king-marais-moudugenou: "🚨 EXCLUSIVE: I lost ON PURPOSE (it's CONFIRMED, or not). The real reason in my 47-minute video. Code SIPHA10 on the 89 € booster."
+        king-route-du-nawak: Assaulted by a trainer! Well, fairly beaten in a fight I asked for. But he looked shady.
+        king-vallee-des-chieurs: They want to silence me. I just lost a fight and I'm telling 14 million people. The silence is deafening.
+        king-trou-du-bide: I WON this fight. Huge victory, the biggest in history. The HP were rigged by the radical left. The trainer will be pardoned anyway. FAKE NEWS!
+        king-route-so-dom: Girls, a real woman knows how to lose gracefully and go back home. I explain it all in my four-hour masterclass (97 €), filmed in a bar.
+        king-lac-aux-relous: It was not a defeat. It was a goodwill withdrawal. The arena remains historically ours. Comments are closed, like the windows.
+        king-mont-kouillasse: I didn't lose. I tested losing, 420% more efficient than expected. By the way, I bought Mont Kouillasse. It's called X now.
+        king-paturage-crado: I take note of my defeat. It won't change anything. The result of the fight is adopted without a vote.
+        king-cratere-des-legends: The Duke didn't lose, the Duke let you win. Classy. Anyone who says otherwise, I'll tweet about you till 4 a.m.
+        balkanaille-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
+        bavardella-announce: Big announcement tomorrow about my vision for Shlagémons. Turn on notifications. (Announcement postponed to a later date.)
+        moranus-water: Water Shlagémons don't belong here. [Deleted] [Reposted] [Deleted] [Reposted]
+        zemmerde-book: My thirteenth volume is out. 1,400 pages proving the Shlagédex was prettier before. Nobody read the first twelve, proof they're censored.
+        despoivrieu-moscow: Hello from Moscow! 🍷 Vladimir lent me a dacha. It has lots of windows. I'm staying on the ground floor.
+      trends:
+        capture: At full HP, no ball works. Weaken first.
+        balls: Shlageball up to level {shlageballMax}, Super up to {superMax}, then Hyper.
+        recapture: Recapturing makes it rarer. Kings love rare ones.
+        multiExp: François Filou is outraged. The Multi-EXP comes from the Village Paume arena.
+        dex: Every species caught strengthens your whole team.
+        breeding: Breeding eggs keep the parent's rarity.
+        music: Music makes hits harder. Everyone's.
+        etron: The price goes up, the price crashes. Guess who wins.
+        cybercafe: One drink, one gossip. And a two-minute hangover.
+    touitere:
       posts:
         king-plaine-kekette: I just lost to a trainer of a ridiculous level. Are we still allowed to say he cheated? I'M JUST ASKING. We'll discuss it tonight, right after the ads.
         king-bois-de-bouffon: "Did I lose? No. The Matrix lost. A Top G doesn't lose, he pivots. \"Lose like an alpha male\" course: 49.99 a month, link in bio."
@@ -4301,6 +4355,7 @@ stores:
     soberUp: One strong coffee, and you sober up.
     round: You paid for a round.
     allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
+    asideAbout: 'Psst. About {name}:'
 common:
   loading: Loading…
   pleaseWait: Please wait

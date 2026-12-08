@@ -24,7 +24,7 @@ fr:
     intro:
       line1: Ah ! Un petit nouveau ! Viens là que je te serre dans mes bras. Bouge pas, c'est affectueux.
       line2: Moi, je suis un monstre sacré. Quand je bois six bouteilles par jour, c'est de la culture. Quand je mets la main, c'est de la tendresse à l'ancienne.
-      line3: Le tribunal a appelé ça autrement, Gérard.
+      line3: Le tribunal a appelé ça autrement.
       choices:
         step: Reculer d'un pas
         stepSay: "Je recule d'un pas, merci."
@@ -35,7 +35,7 @@ fr:
     balls:
       line1: Les Shlageballs, moi, je les prends toutes en main. Sans demander. Ça m'a valu quelques soucis, mais là n'est pas la question.
       line2: La Shlageball de base, je la lance sur tout ce qui bouge. Même au-dessus du niveau {shlageballMax}. Ils disent non, j'insiste.
-      line3: Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien, Gérard. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
+      line3: Il se trompe. Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
       choices:
         shop: Lui conseiller la boutique du village
         shopSay: Vous devriez passer à la boutique du village.
@@ -43,7 +43,7 @@ fr:
     russia:
       line1: Vladimir m'a invité chez lui. Un homme charmant. Très démocrate. Ses opposants tombent tous amoureux des fenêtres.
       line2: Je lui ai dit que la France ne me comprenait pas. Il m'a dit « moi non plus ». On a pleuré ensemble. Puis il a envahi un pays, pour se détendre.
-      line3: Gérard, si tu pars vivre là-bas, tu me règles ton ardoise avant. Elle fait trois mètres.
+      line3: S'il part vivre là-bas, il me règle son ardoise avant. Elle fait trois mètres.
   eric-zemmerde:
     teaser: Il voit un grand remplacement partout. Même dans son verre.
     intro:
@@ -57,7 +57,7 @@ fr:
     rarity:
       line1: Tu as vu ce qui se passe ? Tu recaptures un Shlagémon que tu as déjà, et hop, il remplace l'ancien. En plus rare. C'est le grand remplacement !
       line2: Et les rois n'acceptent que des Shlagémons de haute rareté, jamais plus de vingt en dessous du niveau de ta zone la plus haute. Une élite. Enfin des gens bien.
-      line3: Oui Éric. Et c'est pour ça qu'il faut recapturer. Chaque recapture donne de la rareté, et coûte autant de niveaux. Remplacer par plus rare, c'est comme ça qu'on bat les rois.
+      line3: "Il a raison sans le vouloir : il faut recapturer. Chaque recapture donne de la rareté, et coûte autant de niveaux. Remplacer par plus rare, c'est comme ça qu'on bat les rois."
       line4: Et la rareté des sauvages dépend de la zone la plus haute que t'as débloquée, pas de celle où tu chasses. Va recapturer dans les petites zones. C'est plus facile, et c'est aussi rare.
       choices:
         thanks: Remercier Éric pour l'astuce
@@ -80,7 +80,7 @@ fr:
     types:
       line1: Pour l'arène, j'ai pris six fois le même Shlagémon. Même type. C'est lui qui a la meilleure coupe. Mes vidéos font des millions de vues.
       line2: J'ai perdu trois fois. Mais j'ai filmé les trois défaites. Elles font des millions de vues aussi. C'est une victoire, en fait.
-      line3: En arène, il faut des types variés, Jordan. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
+      line3: Il a tout faux. En arène, il faut des types variés. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
       choices:
         chart: Lui montrer la table des types
         chartSay: 'Tenez, regardez la table des types.'
@@ -94,7 +94,7 @@ fr:
     intro:
       line1: François Filou, ancien Premier ministre du comptoir. Un jour, j'ai dit que la caisse était en faillite. Puis j'ai pris ce qu'il restait dedans.
       line2: Ce costume ? Un cadeau. Cette montre ? Un cadeau. Ce bar ? Non, ça, c'est à Patrick.
-      line3: Touche à rien, François.
+      line3: S'il te propose un costume, refuse. Il touche à tout ce qui n'est pas à lui.
       choices:
         wife: Demander des nouvelles de Pénélope
         wifeSay: 'Et Pénélope, elle va bien ?'
@@ -129,7 +129,7 @@ fr:
     dex:
       line1: Je complète mon Shlagédex. Mais seulement avec les espèces de chez nous. Les autres, je fais comme si elles n'existaient pas.
       line2: Du coup, mon bonus d'équipe est ridicule. C'est la faute de l'immigration.
-      line3: Non, Nadine. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
+      line3: Elle a tout faux. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
       choices:
         show: Lui montrer ton Shlagédex
         showSay: Regardez mon Shlagédex !
@@ -143,7 +143,7 @@ fr:
     intro:
       line1: Coucou. Ouais, c'est moi, l'ancienne reine de la Plaine Kékette. Ils m'ont remplacée par un mec qui crie à la télé. Grave.
       line2: Moi je capture à PV pleins. Je lance la ball direct, comme on trempe un croissant entier dans le café. Ça rentre jamais, c'est de ouf.
-      line3: À PV pleins, la chance de capture est nulle, ma grande. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur.
+      line3: "Elle a tort : à PV pleins, la chance de capture est nulle. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur."
       choices:
         breakfast: Lui rappeler le petit déj promis
         breakfastSay: "Et le petit déj que vous m'aviez promis ?"
@@ -151,7 +151,7 @@ fr:
     eggs:
       line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
       line2: J'ai mis mon Shlagémon le plus rare. L'œuf a coûté une blinde. Je l'ai même pas mangé.
-      line3: Heureusement. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
+      line3: Heureusement qu'elle l'a pas mangé. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
   caillou:
     teaser: Ancien roi du Bois de Bouffon. Allergique aux cheveux des autres.
     intro:
@@ -242,7 +242,7 @@ fr:
         countReply1: Des millions. Des milliards. Les gens disent que c'est zéro, mais ce sont les mêmes qui disent que j'ai perdu contre toi.
     later:
       line1: J'ai mis des droits de douane sur la bière belge. Deux cents pour cent. Maintenant, ce sont les Belges qui paient.
-      line2: Non, Donald. C'est moi qui paie. La pinte est à douze balles.
+      line2: Ses droits de douane, c'est moi qui les paie. La pinte est à douze balles.
       line3: Fake news. Et je te gracie. Tu n'as rien fait, mais je te gracie quand même. J'adore gracier.
   king-lac-aux-relous:
     teaser: Il s'est assis à ta table. Il dit qu'elle a toujours été à lui.
@@ -332,7 +332,7 @@ en:
     intro:
       line1: Ah! A newbie! Come here, let me hug you. Don't move, it's affectionate.
       line2: I'm a living legend. When I drink six bottles a day, it's culture. When I put my hands on people, it's old-school tenderness.
-      line3: The court called it something else, Gérard.
+      line3: The court called it something else.
       choices:
         step: Take a step back
         stepSay: "I'll take a step back, thanks."
@@ -343,7 +343,7 @@ en:
     balls:
       line1: Shlageballs? I grab them all. Without asking. It got me into some trouble, but that's not the point.
       line2: I throw the basic Shlageball at anything that moves. Even above level {shlageballMax}. They say no, I insist.
-      line3: Above level {shlageballMax}, the Shlageball catches nothing, Gérard. You need the Super, and above {superMax}, the Hyper. No means no. Even for a ball.
+      line3: He's wrong. Above level {shlageballMax}, the Shlageball catches nothing. You need the Super, and above {superMax}, the Hyper. No means no. Even for a ball.
       choices:
         shop: Suggest the village shop
         shopSay: You should stop by the village shop.
@@ -351,7 +351,7 @@ en:
     russia:
       line1: Vladimir invited me over. A charming man. Very democratic. His opponents all fall in love with windows.
       line2: I told him France doesn't understand me. He said "me neither". We cried together. Then he invaded a country, to relax.
-      line3: Gérard, if you move there, settle your tab first. It's three meters long.
+      line3: If he moves there, he settles his tab first. It's three meters long.
   eric-zemmerde:
     teaser: He sees a great replacement everywhere. Even in his glass.
     intro:
@@ -365,7 +365,7 @@ en:
     rarity:
       line1: Do you see what's happening? You recapture a Shlagémon you already have, and boom, it replaces the old one. Rarer. It's the great replacement!
       line2: And kings only accept high-rarity Shlagémons, never more than twenty below your highest zone's level. An elite. Finally, decent people.
-      line3: Yes, Éric. And that's why you must recapture. Each recapture adds rarity and costs as many levels. Replacing with rarer is how you beat kings.
+      line3: "He's right without meaning to: you must recapture. Each recapture adds rarity and costs as many levels. Replacing with rarer is how you beat kings."
       line4: And wild rarity depends on the highest zone you unlocked, not the one you hunt in. Go recapture in the low zones. It's easier, and just as rare.
       choices:
         thanks: Thank Éric for the tip
@@ -388,7 +388,7 @@ en:
     types:
       line1: For the arena I took the same Shlagémon six times. Same type. He's got the best haircut. My videos get millions of views.
       line2: I lost three times. But I filmed all three defeats. They get millions of views too. So it's a win, really.
-      line3: An arena needs mixed types, Jordan. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
+      line3: He's got it all wrong. An arena needs mixed types. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
       choices:
         chart: Show him the type chart
         chartSay: 'Here, look at the type chart.'
@@ -402,7 +402,7 @@ en:
     intro:
       line1: François Filou, former Prime Minister of the counter. One day I said the till was bankrupt. Then I took what was left in it.
       line2: This suit? A gift. This watch? A gift. This bar? No, that's Patrick's.
-      line3: Don't touch anything, François.
+      line3: If he offers you a suit, say no. He touches everything that isn't his.
       choices:
         wife: Ask how Pénélope is doing
         wifeSay: So how is Pénélope doing?
@@ -437,7 +437,7 @@ en:
     dex:
       line1: I'm completing my Shlagédex. But only with species from here. The others, I pretend they don't exist.
       line2: So my team bonus is ridiculous. It's immigration's fault.
-      line3: No, Nadine. Every species caught in the zones you can reach raises your whole team's bonus, along with your Shlagémons' average level. Every species. Especially the ones you snub.
+      line3: She's got it all wrong. Every species caught in the zones you can reach raises your whole team's bonus, along with your Shlagémons' average level. Every species. Especially the ones you snub.
       choices:
         show: Show her your Shlagédex
         showSay: Look at my Shlagédex!
@@ -451,7 +451,7 @@ en:
     intro:
       line1: Hey. Yeah, it's me, the former queen of Plaine Kékette. They replaced me with a guy who yells on TV. Seriously.
       line2: I capture at full HP. I throw the ball right away, like dunking a whole croissant in your coffee. Never fits, it's insane.
-      line3: At full HP, the capture chance is zero, kiddo. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder.
+      line3: "She's wrong: at full HP, the capture chance is zero. Hit first. The less HP it has left, the better the ball works. And the rarer it is, the harder."
       choices:
         breakfast: Remind her of the promised breakfast
         breakfastSay: What about the breakfast you promised me?
@@ -459,7 +459,7 @@ en:
     eggs:
       line1: Did you know they make eggs at the Village Cassos-Land breeding center? I go there for the omelet.
       line2: I put in my rarest Shlagémon. The egg cost a fortune. I didn't even eat it.
-      line3: Good thing. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
+      line3: Good thing she didn't eat it. The egg keeps the parent's rarity and main type. The rarer the parent, the pricier, but you get a rare one without hunting it. Not an omelet.
   caillou:
     teaser: Former king of Bois de Bouffon. Allergic to other people's hair.
     intro:
@@ -550,7 +550,7 @@ en:
         countReply1: Millions. Billions. People say it's zero, but they're the same people who say I lost to you.
     later:
       line1: I put tariffs on Belgian beer. Two hundred percent. Now the Belgians pay.
-      line2: No, Donald. I pay. A pint costs twelve bucks now.
+      line2: His tariffs? I'm the one paying them. A pint costs twelve bucks now.
       line3: Fake news. And I pardon you. You did nothing, but I pardon you anyway. I love pardoning.
   king-lac-aux-relous:
     teaser: He sat at your table. He says it was always his.

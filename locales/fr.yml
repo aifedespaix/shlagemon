@@ -1495,6 +1495,21 @@ components:
         violet: Violet
         gold: Or
         teal: Lagon
+    UpdateRow:
+      label: Mises à jour
+      idle: Vérifie si une nouvelle version du jeu est disponible.
+      checking: Recherche en cours…
+      upToDate: Tu as la dernière version.
+      available: Une nouvelle version est prête.
+      offline: Pas de connexion, impossible de vérifier.
+      error: La recherche a échoué. Réessaie dans un instant.
+      unsupported: Les mises à jour automatiques ne sont pas actives ici.
+      applying: Mise à jour en cours, le jeu va redémarrer…
+      applyFailed: La mise à jour a échoué.
+      build: 'Version installée : {date}'
+      check: Rechercher
+      apply: Mettre à jour et relancer
+      retry: Réessayer
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet
@@ -1808,6 +1823,7 @@ components:
         etron: Étron Coin
         x: X
         wiki: Shlagipédia
+        touitere: Touitère
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -1823,7 +1839,7 @@ components:
           note: Supprimé « par sécurité ».
         empty: Vider la corbeille
         refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
-      newPost: A posté sur X.
+      newPost: A posté sur Touitère.
     Window:
       minimize: Réduire
       close: Fermer
@@ -1895,6 +1911,14 @@ components:
       articles: Articles
       from: Un article de Shlagipédia, l'encyclopédie qui n'a pas d'avis (mais ses lecteurs, si).
     X:
+      trends: Tendances pour toi
+      feed: Fil d'actualité
+      empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
+      verified: Compte certifié (coche payante)
+      new: Nouveau
+      reposts: '{n} reposts'
+      like: J'aime, {n}
+    Touitere:
       trends: Tendances pour toi
       feed: Fil d'actualité
       empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
@@ -3546,7 +3570,7 @@ data:
             countSay: Combien de Shlagémons avez-vous capturés ?
         later:
           line1: J'ai mis des droits de douane sur la bière belge. Deux cents pour cent. Maintenant, ce sont les Belges qui paient.
-          line2: Non, Donald. C'est moi qui paie. La pinte est à douze balles.
+          line2: Ses droits de douane, c'est moi qui les paie. La pinte est à douze balles.
           line3: Fake news. Et je te gracie. Tu n'as rien fait, mais je te gracie quand même. J'adore gracier.
       king-lac-aux-relous:
         teaser: Il s'est assis à ta table. Il dit qu'elle a toujours été à lui.
@@ -3663,7 +3687,7 @@ data:
         intro:
           line1: Ah ! Un petit nouveau ! Viens là que je te serre dans mes bras. Bouge pas, c'est affectueux.
           line2: Moi, je suis un monstre sacré. Quand je bois six bouteilles par jour, c'est de la culture. Quand je mets la main, c'est de la tendresse à l'ancienne.
-          line3: Le tribunal a appelé ça autrement, Gérard.
+          line3: Le tribunal a appelé ça autrement.
           choices:
             step: Reculer d'un pas
             stepReply1: Tout le monde recule. Même mon pays. Alors j'ai pris un passeport russe. Là-bas, au moins, on respecte les grands hommes.
@@ -3674,7 +3698,7 @@ data:
         balls:
           line1: Les Shlageballs, moi, je les prends toutes en main. Sans demander. Ça m'a valu quelques soucis, mais là n'est pas la question.
           line2: La Shlageball de base, je la lance sur tout ce qui bouge. Même au-dessus du niveau {shlageballMax}. Ils disent non, j'insiste.
-          line3: Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien, Gérard. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
+          line3: Il se trompe. Au-dessus du niveau {shlageballMax}, la Shlageball ne capture plus rien. Il faut la Super, et au-dessus de {superMax}, l'Hyper. Quand c'est non, c'est non. Même pour une ball.
           choices:
             shop: Lui conseiller la boutique du village
             shopReply1: La boutique ? J'y vais plus. La vendeuse a porté plainte aussi.
@@ -3682,7 +3706,7 @@ data:
         russia:
           line1: Vladimir m'a invité chez lui. Un homme charmant. Très démocrate. Ses opposants tombent tous amoureux des fenêtres.
           line2: Je lui ai dit que la France ne me comprenait pas. Il m'a dit « moi non plus ». On a pleuré ensemble. Puis il a envahi un pays, pour se détendre.
-          line3: Gérard, si tu pars vivre là-bas, tu me règles ton ardoise avant. Elle fait trois mètres.
+          line3: S'il part vivre là-bas, il me règle son ardoise avant. Elle fait trois mètres.
       eric-zemmerde:
         teaser: Il voit un grand remplacement partout. Même dans son verre.
         intro:
@@ -3696,7 +3720,7 @@ data:
         rarity:
           line1: Tu as vu ce qui se passe ? Tu recaptures un Shlagémon que tu as déjà, et hop, il remplace l'ancien. En plus rare. C'est le grand remplacement !
           line2: Et les rois n'acceptent que des Shlagémons de haute rareté, jamais plus de vingt en dessous du niveau de ta zone la plus haute. Une élite. Enfin des gens bien.
-          line3: Oui Éric. Et c'est pour ça qu'il faut recapturer. Chaque recapture donne de la rareté, et coûte autant de niveaux. Remplacer par plus rare, c'est comme ça qu'on bat les rois.
+          line3: "Il a raison sans le vouloir : il faut recapturer. Chaque recapture donne de la rareté, et coûte autant de niveaux. Remplacer par plus rare, c'est comme ça qu'on bat les rois."
           line4: Et la rareté des sauvages dépend de la zone la plus haute que t'as débloquée, pas de celle où tu chasses. Va recapturer dans les petites zones. C'est plus facile, et c'est aussi rare.
           choices:
             thanks: Remercier Éric pour l'astuce
@@ -3719,7 +3743,7 @@ data:
         types:
           line1: Pour l'arène, j'ai pris six fois le même Shlagémon. Même type. C'est lui qui a la meilleure coupe. Mes vidéos font des millions de vues.
           line2: J'ai perdu trois fois. Mais j'ai filmé les trois défaites. Elles font des millions de vues aussi. C'est une victoire, en fait.
-          line3: En arène, il faut des types variés, Jordan. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
+          line3: Il a tout faux. En arène, il faut des types variés. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
           choices:
             chart: Lui montrer la table des types
             chartReply1: Trop d'infos. Mes abonnés décrochent au bout de trois secondes. Tu peux me la faire en danse ?
@@ -3733,7 +3757,7 @@ data:
         intro:
           line1: François Filou, ancien Premier ministre du comptoir. Un jour, j'ai dit que la caisse était en faillite. Puis j'ai pris ce qu'il restait dedans.
           line2: Ce costume ? Un cadeau. Cette montre ? Un cadeau. Ce bar ? Non, ça, c'est à Patrick.
-          line3: Touche à rien, François.
+          line3: S'il te propose un costume, refuse. Il touche à tout ce qui n'est pas à lui.
           choices:
             wife: Demander des nouvelles de Pénélope
             wifeReply1: Pénélope travaillait énormément. Personne ne l'a jamais vue travailler, c'est dire si elle était discrète. Une collaboratrice exemplaire.
@@ -3768,7 +3792,7 @@ data:
         dex:
           line1: Je complète mon Shlagédex. Mais seulement avec les espèces de chez nous. Les autres, je fais comme si elles n'existaient pas.
           line2: Du coup, mon bonus d'équipe est ridicule. C'est la faute de l'immigration.
-          line3: Non, Nadine. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
+          line3: Elle a tout faux. Chaque espèce capturée dans les zones que tu peux atteindre fait monter le bonus de toute ton équipe, avec le niveau moyen de tes Shlagémons. Toutes les espèces. Surtout celles que tu boudes.
           choices:
             show: Lui montrer ton Shlagédex
             showReply1: Oh, tu as capturé ÇA ? ... Bon. Il est mignon. Mais il reste chez lui, hein.
@@ -3782,7 +3806,7 @@ data:
         intro:
           line1: Coucou. Ouais, c'est moi, l'ancienne reine de la Plaine Kékette. Ils m'ont remplacée par un mec qui crie à la télé. Grave.
           line2: Moi je capture à PV pleins. Je lance la ball direct, comme on trempe un croissant entier dans le café. Ça rentre jamais, c'est de ouf.
-          line3: À PV pleins, la chance de capture est nulle, ma grande. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur.
+          line3: "Elle a tort : à PV pleins, la chance de capture est nulle. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur."
           choices:
             breakfast: Lui rappeler le petit déj promis
             breakfastReply1: Demain. Promis. Comme hier.
@@ -3790,7 +3814,7 @@ data:
         eggs:
           line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
           line2: J'ai mis mon Shlagémon le plus rare. L'œuf a coûté une blinde. Je l'ai même pas mangé.
-          line3: Heureusement. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
+          line3: Heureusement qu'elle l'a pas mangé. L'œuf garde la rareté et le type principal du parent. Plus le parent est rare, plus c'est cher, mais tu récupères un rare sans le chasser. Pas une omelette.
       caillou:
         teaser: Ancien roi du Bois de Bouffon. Allergique aux cheveux des autres.
         intro:
@@ -3968,6 +3992,36 @@ data:
         p2: 'Chaque achat et chaque vente coûte {fee} % de frais, et le cours a tendance à baisser. Aucune stratégie ne bat le marché : en moyenne, on y perd.'
         p3: Si le cours s'effondre trop bas, la monnaie migre vers une nouvelle version et les anciens jetons ne valent plus rien. C'était un test.
     x:
+      posts:
+        king-plaine-kekette: Je viens de perdre contre un dresseur de niveau ridicule. Est-ce qu'on a encore le droit de dire qu'il a triché ? JE POSE LA QUESTION. On en parle ce soir, juste après la pub.
+        king-bois-de-bouffon: "J'ai perdu ? Non. La Matrice a perdu. Un Top G ne perd pas, il pivote. Formation « Perdre comme un mâle alpha » : 49,99 par mois, lien en bio."
+        king-ravin-fesse-molle: Défaite au Ravin Fesse-Molle. Je demande un recomptage des PV. Les Shlagémons de souche d'abord, y compris au moment du KO.
+        king-precipice-nanard: J'ai écouté ce dresseur. J'ai entendu sa victoire. J'ai donc décidé, seul et en responsabilité, que ce combat n'avait pas eu lieu.
+        king-marais-moudugenou: "🚨 EXCLU : j'ai perdu VOLONTAIREMENT (c'est CONFIRMÉ, ou pas). La vraie raison dans ma vidéo de 47 minutes. Code SIPHA10 sur le booster à 89 €."
+        king-route-du-nawak: Agressée par un dresseur ! Bon, battue loyalement dans un combat que j'avais demandé. Mais il avait une tête louche.
+        king-vallee-des-chieurs: On veut me faire taire. Je viens de perdre un combat et je le dis à 14 millions de personnes. Ce silence est assourdissant.
+        king-trou-du-bide: J'ai GAGNÉ ce combat. Énorme victoire, la plus grande de l'histoire. Les PV ont été truqués par la gauche radicale. Le dresseur sera gracié quand même. FAKE NEWS !
+        king-route-so-dom: Les filles, une vraie femme sait perdre avec grâce et rentrer au foyer. Je vous explique tout dans ma masterclass de quatre heures (97 €), tournée depuis un bar.
+        king-lac-aux-relous: Ce n'était pas une défaite. C'était un retrait de bonne volonté. L'arène reste historiquement à nous. Les commentaires sont fermés, comme les fenêtres.
+        king-mont-kouillasse: Je n'ai pas perdu. J'ai testé la défaite, 420 % plus efficace que prévu. Au fait, j'ai racheté le Mont Kouillasse. Il s'appelle X.
+        king-paturage-crado: Je prends note de ma défaite. Elle ne changera rien. Le résultat du combat est adopté sans vote.
+        king-cratere-des-legends: Le Duc a pas perdu, le Duc a laissé gagner. Classe. Ceux qui disent le contraire, je tweete sur vous jusqu'à 4 h du mat.
+        balkanaille-hiring: Le cyber recrute ! Serveur ou serveuse, paiement en liquide, contrat au nom de ma femme. Pas de questions, pas de fiche de paie.
+        bavardella-announce: Grosse annonce demain sur ma vision des Shlagémons. Activez les notifications. (Annonce reportée à une date ultérieure.)
+        moranus-water: Les Shlagémons Eau, c'est pas chez nous. [Supprimé] [Reposté] [Supprimé] [Reposté]
+        zemmerde-book: Mon treizième tome sort. 1 400 pages pour démontrer que le Shlagédex était plus beau avant. Personne n'a lu les douze premiers, preuve qu'ils sont censurés.
+        despoivrieu-moscow: Coucou de Moscou ! 🍷 Vladimir m'a prêté une datcha. Elle a beaucoup de fenêtres. Je reste au rez-de-chaussée.
+      trends:
+        capture: À PV pleins, aucune ball ne prend. Affaiblis d'abord.
+        balls: Shlageball jusqu'au niveau {shlageballMax}, Super jusqu'au {superMax}, puis Hyper.
+        recapture: La recapture rend plus rare. Les rois adorent les rares.
+        multiExp: François Filou s'indigne. Le Multi-EXP s'obtient à l'arène du Village Paume.
+        dex: Chaque espèce capturée renforce toute ton équipe.
+        breeding: Les œufs de l'élevage gardent la rareté du parent.
+        music: La musique fait taper plus fort. Tout le monde.
+        etron: Le cours monte, le cours s'effondre. Devine qui gagne.
+        cybercafe: Un verre, un ragot. Et une gueule de bois de deux minutes.
+    touitere:
       posts:
         king-plaine-kekette: Je viens de perdre contre un dresseur de niveau ridicule. Est-ce qu'on a encore le droit de dire qu'il a triché ? JE POSE LA QUESTION. On en parle ce soir, juste après la pub.
         king-bois-de-bouffon: "J'ai perdu ? Non. La Matrice a perdu. Un Top G ne perd pas, il pivote. Formation « Perdre comme un mâle alpha » : 49,99 par mois, lien en bio."
@@ -4301,6 +4355,7 @@ stores:
     soberUp: Un café bien serré, et tu dessaoules.
     round: Tu as payé ta tournée.
     allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
+    asideAbout: 'Psst. À propos de {name} :'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

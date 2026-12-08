@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 7 62 55" width="64" height="64">
+  <!-- Touitère: a bird drawn in a hurry. Lopsided body, wing too small, beak off-centre, one eye bigger than the other, a single crooked leg. -->
+  <g stroke="#14324d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail, three feathers that do not agree -->
+    <path d="M13 33 L3 27 L8 35 L2 38 L11 39 Z" fill="#3b9be0"/>
+    <!-- leg, only one, bent the wrong way -->
+    <path d="M33 49 L35 57 L31 60 M35 57 L39 59" fill="none"/>
+    <!-- body, a potato -->
+    <path d="M12 36 C10 24 21 15 33 17 C45 18 53 27 50 38 C48 47 37 52 27 50 C18 49 13 44 12 36 Z" fill="#4aa8e8"/>
+    <!-- belly patch, not quite centred -->
+    <path d="M30 46 C24 45 22 40 25 35 C31 37 38 39 41 43 C38 46 34 47 30 46 Z" fill="#cfe9fb" stroke-width="2"/>
+    <!-- wing, too small and upside down -->
+    <path d="M22 31 C25 25 33 26 32 32 C29 35 24 35 22 31 Z" fill="#2f86c8"/>
+    <!-- head tuft -->
+    <path d="M35 17 C34 12 37 9 40 11 M38 17 C39 13 43 12 44 15" fill="none"/>
+    <!-- beak, glued on slightly too low -->
+    <path d="M49 30 L61 33 L50 37 Z" fill="#f5b52e"/>
+    <path d="M50 34 L58 33.6" fill="none" stroke-width="1.6"/>
+  </g>
+  <!-- eyes, one big, one small -->
+  <circle cx="41" cy="26" r="4.6" fill="#fff" stroke="#14324d" stroke-width="2"/>
+  <circle cx="42.3" cy="26.6" r="2" fill="#14324d"/>
+  <circle cx="47.5" cy="24.5" r="2.4" fill="#fff" stroke="#14324d" stroke-width="1.6"/>
+  <circle cx="47.9" cy="25" r="1" fill="#14324d"/>
+</svg>

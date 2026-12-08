@@ -8,13 +8,15 @@ import { barGossips } from '~/data/bar/gossips'
 import { barPatrons } from '~/data/bar/patrons'
 import { balkanaille } from '~/data/bar/regulars'
 import { pcMails } from '~/data/pc/mails'
-import { pcPosts, pcTrends, X_TRENDS_SHOWN } from '~/data/pc/x'
+import { pcPosts, pcTrends, TOUITERE_TRENDS_SHOWN } from '~/data/pc/touitere'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
 import {
+  asideMessages,
   groupMessages as buildGroupMessages,
+  conversationAsides,
   conversationMessages,
   deliveredConversations,
   indexConversations,
@@ -37,6 +39,19 @@ export interface PcContact {
   readonly relevant: boolean
   /** Time of the contact's latest message (epoch ms). */
   readonly lastAt: number
+  /** Asides the contact sent that the player has not read yet. */
+  readonly freshAsides: boolean
+}
+
+/** An aside: what someone added to another contact's conversation. */
+interface PcAside {
+  /** Conversation the aside comes from. */
+  readonly conversationId: string
+  /** Contact whose conversation it is. */
+  readonly about: BarPatron
+  readonly lines: ReturnType<typeof conversationAsides>
+  /** When it reached the player (epoch ms). */
+  readonly at: number
 }
 
 /**
@@ -79,12 +94,16 @@ export const useBarStore = defineStore('bar', () => {
   const mails = ref<Record<string, number>>({})
   const mailRead = ref<Record<string, boolean>>({})
   const mailClaimed = ref<Record<string, boolean>>({})
+  /** Conversation ids whose asides reached the player, with the time. */
+  const asides = ref<Record<string, number>>({})
+  /** Last time the player read their asides, by speaker id. */
+  const asidesReadAt = ref<Record<string, number>>({})
   /** Post ids of the X network mapped to the time they were published. */
   const posts = ref<Record<string, number>>({})
   /** Posts the player liked. */
   const postLiked = ref<Record<string, boolean>>({})
   /** Last time the player opened the X network. */
-  const xSeenAt = ref(0)
+  const touitereSeenAt = ref(0)
   /** Time at which the player sobers up (epoch ms), 0 when sober. */
   const drunkUntil = ref(0)
   const now = ref(new Date())
@@ -157,27 +176,73 @@ export const useBarStore = defineStore('bar', () => {
       mails.value[id] = at
   }, { immediate: true })
 
+  /** Asides that reached the player, by the id of the character who wrote them. */
+  const asidesBySpeaker = computed(() => {
+    const out = new Map<string, PcAside[]>()
+    for (const [conversationId, at] of Object.entries(asides.value)) {
+      const entry = conversations.get(conversationId)
+      if (!entry)
+        continue
+      const lines = conversationAsides(entry.conversation, entry.patron.character, answers.value[conversationId])
+      const speaker = lines[0]?.speaker
+      if (!speaker)
+        continue
+      out.set(speaker.id, [
+        ...(out.get(speaker.id) ?? []),
+        {
+          conversationId,
+          about: entry.patron,
+          lines,
+          at,
+        },
+      ])
+    }
+    return out
+  })
+
+  function asidesOf(patron: BarPatron): PcAside[] {
+    return asidesBySpeaker.value.get(patron.character.id) ?? []
+  }
+
+  /** Send a conversation's asides, once, when the player finished it. */
+  function stampAside(conversationId: string, at = Date.now()) {
+    const entry = conversations.get(conversationId)
+    if (!entry || asides.value[conversationId])
+      return
+    if (conversationAsides(entry.conversation, entry.patron.character, answers.value[conversationId]).length)
+      asides.value[conversationId] = at
+  }
+
+  // Older saves heard conversations before asides existed: send theirs at
+  // the time the conversation arrived (also runs once the save is loaded).
+  watch(() => Object.keys(heard.value).length, () => {
+    for (const id of Object.keys(heard.value))
+      stampAside(id, delivered.value[id] || Date.now())
+  }, { immediate: true })
+
   /** Contacts who wrote to the player, the latest first. */
   const contacts = computed<PcContact[]>(() => {
     const ctx = currentContext.value
     return barPatrons
       .map((patron) => {
         const list = deliveredConversations(patron, delivered.value)
-        if (!list.length)
+        const mine = asidesOf(patron)
+        if (!list.length && !mine.length)
           return null
         const pendingId = pendingConversation(patron, delivered.value, heard.value)
         const pendingTalk = pendingId
           ? patron.talks.find(t => resolveTalk(t, ctx).id === pendingId)
           : undefined
-        const last = list[list.length - 1]
-        const answer = answers.value[last.conversation.id]
+        const last = list.at(-1)
+        const answer = last ? answers.value[last.conversation.id] : undefined
         return {
           patron,
           ...(pendingId
             ? { pendingId }
             : {}),
           relevant: !!pendingTalk?.isRelevant?.(ctx),
-          lastAt: Math.max(last.at, answer?.at ?? 0),
+          lastAt: Math.max(last?.at ?? 0, answer?.at ?? 0, ...mine.map(a => a.at)),
+          freshAsides: mine.some(a => a.at > (asidesReadAt.value[patron.character.id] ?? 0)),
         }
       })
       .filter((c): c is PcContact => !!c)
@@ -189,8 +254,31 @@ export const useBarStore = defineStore('bar', () => {
     const patron = barPatrons.find(p => p.id === patronId)
     if (!patron)
       return []
-    return deliveredConversations(patron, delivered.value).flatMap(({ conversation, at }) =>
+    const own = deliveredConversations(patron, delivered.value).flatMap(({ conversation, at }) =>
       conversationMessages(conversation, patron.character, at, answers.value[conversation.id]))
+    const notes = asidesOf(patron).flatMap(aside =>
+      asideMessages(aside.conversationId, aside.about.character, aside.lines, aside.at, 'stores.bar.asideAbout'))
+    // A stable sort keeps each conversation's bubbles in order.
+    return [
+      ...own,
+      ...notes,
+    ].sort((a, b) => a.at - b.at)
+  }
+
+  /** Contact who whispers about a conversation, if anyone does. */
+  function asideSpeaker(conversationId: string): BarPatron | undefined {
+    const entry = conversations.get(conversationId)
+    if (!entry)
+      return undefined
+    const speaker = conversationAsides(entry.conversation, entry.patron.character, answers.value[conversationId])[0]?.speaker
+    return speaker && barPatrons.find(p => p.character.id === speaker.id)
+  }
+
+  /** Remember that the player read a contact's asides. */
+  function markAsidesRead(patronId: string) {
+    const patron = barPatrons.find(p => p.id === patronId)
+    if (patron && asidesOf(patron).length)
+      asidesReadAt.value[patron.character.id] = Date.now()
   }
 
   /** A conversation by id. */
@@ -211,6 +299,7 @@ export const useBarStore = defineStore('bar', () => {
   /** Remember that a conversation was read until the end. */
   function markHeard(conversationId: string) {
     heard.value[conversationId] = true
+    stampAside(conversationId)
   }
 
   /** Gossips told at the counter of a village. */
@@ -282,10 +371,10 @@ export const useBarStore = defineStore('bar', () => {
     .sort((a, b) => b.at - a.at))
 
   /** Posts published since the player last opened the X network. */
-  const unreadPosts = computed(() => feed.value.filter(p => p.at > xSeenAt.value).length)
+  const unreadPosts = computed(() => feed.value.filter(p => p.at > touitereSeenAt.value).length)
 
-  function markXSeen() {
-    xSeenAt.value = Date.now()
+  function markTouitereSeen() {
+    touitereSeenAt.value = Date.now()
   }
 
   function toggleLike(id: string) {
@@ -295,11 +384,11 @@ export const useBarStore = defineStore('bar', () => {
   /** Trends that concern the player now, the most useful first. */
   const trends = computed<PcTrend[]>(() => {
     const ctx = currentContext.value
-    return pcTrends.filter(t => t.isActive(ctx)).slice(0, X_TRENDS_SHOWN)
+    return pcTrends.filter(t => t.isActive(ctx)).slice(0, TOUITERE_TRENDS_SHOWN)
   })
 
   /** Chats waiting for the player: contacts with a new conversation. */
-  const unreadChats = computed(() => contacts.value.filter(c => c.pendingId).length)
+  const unreadChats = computed(() => contacts.value.filter(c => c.pendingId || c.freshAsides).length)
   /** Everything new on the PC, for the badge on the cybercafé. */
   const unreadCount = computed(() => unreadChats.value + unreadMails.value)
 
@@ -360,9 +449,11 @@ export const useBarStore = defineStore('bar', () => {
     mails.value = {}
     mailRead.value = {}
     mailClaimed.value = {}
+    asides.value = {}
+    asidesReadAt.value = {}
     posts.value = {}
     postLiked.value = {}
-    xSeenAt.value = 0
+    touitereSeenAt.value = 0
     drunkUntil.value = 0
   }
 
@@ -375,15 +466,19 @@ export const useBarStore = defineStore('bar', () => {
     mails,
     mailRead,
     mailClaimed,
+    asides,
+    asidesReadAt,
+    markAsidesRead,
+    asideSpeaker,
     posts,
     postLiked,
-    xSeenAt,
+    touitereSeenAt,
     drunkUntil,
     context,
     currentContext,
     feed,
     unreadPosts,
-    markXSeen,
+    markTouitereSeen,
     toggleLike,
     trends,
     contacts,
@@ -424,9 +519,11 @@ export const useBarStore = defineStore('bar', () => {
       'mails',
       'mailRead',
       'mailClaimed',
+      'asides',
+      'asidesReadAt',
       'posts',
       'postLiked',
-      'xSeenAt',
+      'touitereSeenAt',
       'drunkUntil',
     ],
   },

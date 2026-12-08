@@ -123,9 +123,15 @@ function lineMessages(
   })
 }
 
+/** Lines a contact writes in their own chat: the lines of anyone else are asides. */
+function ownLines(lines: readonly BarLine[], contact: Character): BarLine[] {
+  return lines.filter(line => !line.speaker || line.speaker.id === contact.id)
+}
+
 /**
- * Bubbles of one conversation: its lines, then the player's reply and the
- * answer to it once the player picked one.
+ * Bubbles of one conversation: the contact's lines, then the player's reply
+ * and the contact's answer once the player picked one. Lines said by someone
+ * else are left out: see {@link conversationAsides}.
  */
 export function conversationMessages(
   conversation: BarConversation,
@@ -133,7 +139,7 @@ export function conversationMessages(
   deliveredAt: number,
   answer?: ChatAnswer,
 ): ChatMessage[] {
-  const messages = lineMessages(conversation.lines, contact, deliveredAt, conversation.id)
+  const messages = lineMessages(ownLines(conversation.lines, contact), contact, deliveredAt, conversation.id)
   const choice = answer ? conversation.choices?.[answer.choice] : undefined
   if (!answer || !choice)
     return messages
@@ -142,10 +148,64 @@ export function conversationMessages(
     {
       key: `${conversation.id}-answer`,
       kind: 'player',
-      text: choice.say ?? choice.label,
+      text: choice.label,
       at: answer.at,
     },
-    ...lineMessages(choice.reply, contact, answer.at, `${conversation.id}-reply`),
+    ...lineMessages(ownLines(choice.reply, contact), contact, answer.at, `${conversation.id}-reply`),
+  ]
+}
+
+/**
+ * Lines of a conversation said by someone other than the contact (Balkanaille
+ * correcting a regular): they reach the player in that person's own chat,
+ * once the conversation is over.
+ */
+export function conversationAsides(
+  conversation: BarConversation,
+  contact: Character,
+  answer?: ChatAnswer,
+): (BarLine & { readonly speaker: Character })[] {
+  const choice = answer ? conversation.choices?.[answer.choice] : undefined
+  return [
+    ...conversation.lines,
+    ...(choice?.reply ?? []),
+  ]
+    .filter((line): line is BarLine & { readonly speaker: Character } => !!line.speaker && line.speaker.id !== contact.id)
+}
+
+/**
+ * Bubbles of an aside in the chat of the person who says it: a line naming
+ * the contact it is about, then the aside itself.
+ */
+export function asideMessages(
+  conversationId: string,
+  about: Character,
+  lines: readonly (BarLine & { readonly speaker: Character })[],
+  at: number,
+  introText: string,
+): ChatMessage[] {
+  const speaker = lines[0]?.speaker
+  if (!speaker)
+    return []
+  return [
+    {
+      key: `${conversationId}-aside-intro`,
+      kind: 'contact',
+      speaker,
+      text: introText,
+      params: { name: about.name },
+      at,
+    },
+    ...lines.map((line, index): ChatMessage => ({
+      key: `${conversationId}-aside-${index}`,
+      kind: 'contact',
+      speaker,
+      text: line.text,
+      ...(line.params
+        ? { params: line.params }
+        : {}),
+      at,
+    })),
   ]
 }
 

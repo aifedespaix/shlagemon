@@ -45,22 +45,11 @@ const revealFrom = ref(0)
 const openKey = ref(0)
 
 function open(id: string) {
-  if (id === GROUP) {
-    const index = bar.groupMessages.findIndex(m => m.at > bar.groupReadAt)
-    revealFrom.value = index === -1
-      ? bar.groupMessages.length
-      : index
-  }
-  else {
-    const pendingId = bar.contacts.find(c => c.patron.id === id)?.pendingId
-    const list = bar.thread(id)
-    const index = pendingId
-      ? list.findIndex(m => m.key.startsWith(`${pendingId}-`))
-      : -1
-    revealFrom.value = index === -1
-      ? list.length
-      : index
-  }
+  // What arrived before the chat opens is history: it shows at once. Only
+  // what arrives while it is open plays the typing indicator.
+  revealFrom.value = id === GROUP
+    ? bar.groupMessages.length
+    : bar.thread(id).length
   openKey.value += 1
   selected.value = id
 }
@@ -91,6 +80,8 @@ function onIdle() {
     bar.markGroupRead()
     return
   }
+  if (selected.value)
+    bar.markAsidesRead(selected.value)
   const id = contact.value?.pendingId
   if (!id)
     return
@@ -156,7 +147,7 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
           >
             <PcAvatar :character="c.patron.character" online class="h-10 w-10" />
             <span class="min-w-0 flex flex-1 flex-col">
-              <span class="truncate text-sm" :class="c.pendingId ? 'font-bold' : 'font-semibold'">{{ c.patron.character.name }}</span>
+              <span class="truncate text-sm" :class="c.pendingId || c.freshAsides ? 'font-bold' : 'font-semibold'">{{ c.patron.character.name }}</span>
               <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t(c.patron.teaser) }}</span>
             </span>
             <span class="flex flex-col items-end gap-1">
@@ -168,7 +159,7 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
                 :aria-label="t('components.pc.Messenger.tip')"
               />
               <span
-                v-else-if="c.pendingId"
+                v-else-if="c.pendingId || c.freshAsides"
                 class="h-2.5 w-2.5 rounded-full bg-blue-600"
                 role="img"
                 :aria-label="t('components.pc.Messenger.unread')"

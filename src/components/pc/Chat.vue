@@ -3,8 +3,9 @@ import type { ChatMessage } from '~/utils/pcChat'
 import { sameDay } from '~/utils/pcChat'
 
 /**
- * A chat window's history: bubbles grouped by day, the new ones arriving one
- * by one behind a "typing…" indicator, then the replies the player can pick.
+ * A chat window's history: bubbles grouped by day. What arrived before the
+ * chat opened is shown at once; what arrives while it is open comes one bubble
+ * at a time behind a "typing…" indicator. Then the replies the player can pick.
  */
 const props = withDefaults(defineProps<{
   /** Every bubble of the chat, oldest first. */
@@ -72,14 +73,25 @@ function step() {
     step()
     return
   }
-  typing.value = next
-  scrollToEnd()
+  // A contact reads the player's reply, or comes back later, before typing.
+  const previous = props.messages[visible.value - 1]
+  const pause = !previous
+    ? 0
+    : previous.kind === 'player'
+      ? 900
+      : previous.at !== next.at
+        ? 1200
+        : 0
   timer = setTimeout(() => {
-    typing.value = null
-    visible.value += 1
+    typing.value = next
     scrollToEnd()
-    timer = setTimeout(step, 250)
-  }, typingDelay(next))
+    timer = setTimeout(() => {
+      typing.value = null
+      visible.value += 1
+      scrollToEnd()
+      timer = setTimeout(step, 250)
+    }, typingDelay(next))
+  }, pause)
 }
 
 function showAll() {
