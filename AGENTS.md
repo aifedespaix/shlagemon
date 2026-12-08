@@ -130,6 +130,14 @@ All composables, stores, VueUse utilities, and components are auto-imported than
 
 ---
 
+## ✍️ Character Writing
+
+- Every character has a writing sheet in `lore/characters/<id>.md` (same id as `src/data/characters/<id>.ts`): satire target, personality, voice, running gags, in-game role, relations, reference lines and red lines.
+- Before writing any character text (battle lines, bar dialogues, gossips, descriptions), read `lore/characters/_ton.md` and the sheet of every character who speaks.
+- These sheets are never imported by the game. Keep them in step when a character's lines change.
+
+---
+
 ## 🔐 Security
 
 - Always validate and sanitize all user inputs and props.

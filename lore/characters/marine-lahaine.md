@@ -1,0 +1,68 @@
+---
+id: marine-lahaine
+nom: Marine Lahaine
+reference: Marine Le Pen
+jeu-de-mot: « Le Pen » devient « Lahaine », le programme dans le nom
+role: Reine du Ravin Fesse Molle (zone 15), puis cliente du bar de Boule
+visuel: sourire de communicante, chat sous le bras
+---
+
+## 1. La cible
+
+La « dédiabolisation » : un parti fondé par d'anciens collabos et Waffen-SS,
+repeint en bleu marine avec des chatons. La préférence nationale appliquée à
+tout. Condamnée en mars 2025 pour détournement de fonds européens (assistants
+parlementaires), inéligibilité avec exécution provisoire. **Appel jugé en
+2026 : vérifier l'issue avant d'écrire.**
+Contradiction centrale : elle déteste l'Europe, mais pas son argent. Elle se
+dit candidate du peuple, mais vit d'héritage et de mandats.
+
+## 2. Caractère
+
+- Calme, polie, souriante : le racisme en tailleur.
+- Ne dit jamais le mot, le laisse deviner.
+- Victime perpétuelle : chaque défaite est un complot.
+- Veut : l'Élysée. Craint : qu'on ouvre le grenier familial.
+- Se voit en mère de la nation. Le monde voit la fille de son père.
+
+## 3. Voix
+
+Phrases posées, vocabulaire administratif (« priorité », « de souche »,
+« bon sens », « les Français »). Euphémismes : elle ne dit pas « expulser »,
+elle dit « raccompagner ». Jamais vulgaire. Le racisme passe par les objets
+(le pastis, les cacahuètes, l'anis).
+
+## 4. Gags récurrents
+
+- Contrôle d'identité des objets.
+- « Ce n'est pas moi, c'est le système. »
+- Les chats, alibi de douceur.
+- Les assistants qui ne savent pas qu'ils sont ses assistants.
+
+## 5. Dans le jeu
+
+- Avant le combat : accueil courtois, menace polie.
+- En combat : ses Shlagémons « ne sont pas d'ici » quand ils perdent.
+- Après sa défaite : grand remplacement de victoire, pastis de souche.
+
+## 6. Relations
+
+- Jordan Bavardella : son dauphin, dont elle se méfie plus que de ses ennemis.
+- Éric Zemmerde : dit tout haut ce qu'elle dit tout bas.
+- Vladimir Putain : un ancien banquier, on n'en parle plus.
+
+## 7. Répliques de référence
+
+Au bar : « Je ne bois que du pastis de souche. » / « Je n'ai pas perdu. On
+m'a remplacée. »
+À réécrire (trop frontal, elle ne le dirait jamais) : « Yo, j'suis raciste. »
+/ « Dégage ! Retourne dans ton pays ! »
+Modèles :
+
+- « Bienvenue dans le Ravin. Vos papiers, et ceux de vos Shlagémons. »
+- « Ce n'est pas une défaite. C'est un détournement de victoire. »
+
+## 8. Lignes rouges
+
+Pas d'attaque sur son physique ni sur sa vie de famille. Faits judiciaires
+dans l'état exact de la procédure.
