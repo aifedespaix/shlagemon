@@ -66,10 +66,23 @@ function close() {
   if (!dialog || dialog.classList.contains('closing'))
     return
   dialog.classList.add('closing')
-  useEventListener(dialog, 'animationend', () => {
+  // Filet de sécurité : si aucune animation de sortie ne tourne (keyframes
+  // introuvables, animations réduites, onglet en arrière-plan), animationend
+  // n'arrive jamais et la modale resterait bloquée ouverte.
+  let done = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const finish = () => {
+    if (done)
+      return
+    done = true
+    clearTimeout(timer)
+    dialog.removeEventListener('animationend', finish)
     dialog.classList.remove('closing')
-    dialog.close()
-  }, { once: true })
+    if (dialog.open)
+      dialog.close()
+  }
+  timer = setTimeout(finish, 350)
+  dialog.addEventListener('animationend', finish, { once: true })
 }
 </script>
 

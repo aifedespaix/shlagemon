@@ -187,13 +187,29 @@ watch(() => store.isVisible, () => {
   .type-dialog {
     max-width: 24rem !important;
     margin: auto !important;
-    animation: fade-in 0.2s ease forwards !important;
+    animation: type-fade-in 0.2s ease forwards !important;
   }
   .type-dialog.closing {
-    animation: fade-out 0.2s ease forwards !important;
+    animation: type-fade-out 0.2s ease forwards !important;
   }
   .type-dialog .modal-content {
     border-radius: 1.25rem !important;
+  }
+}
+@keyframes type-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes type-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 @keyframes type-sheet-in {
