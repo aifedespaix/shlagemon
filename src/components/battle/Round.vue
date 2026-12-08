@@ -5,7 +5,7 @@ import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
-import { combatTempo } from '~/utils/combat'
+import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 import { implantCritChance } from '~/utils/implants'
 
@@ -356,7 +356,24 @@ watch(canClickAttack, (val) => {
     showAttackCursor.value = false
 })
 
+/** Reprise différée du combat après une capture ratée (un seul minuteur, jamais cumulé). */
+let resumeTimer: ReturnType<typeof setTimeout> | undefined
+function clearResumeTimer() {
+  if (resumeTimer !== undefined) {
+    clearTimeout(resumeTimer)
+    resumeTimer = undefined
+  }
+}
+onBeforeUnmount(clearResumeTimer)
+
+/** Arrêt du combat par la capture : annule aussi une reprise encore en attente. */
+function stopBattleForCapture() {
+  clearResumeTimer()
+  stopBattle()
+}
+
 function startBattle() {
+  clearResumeTimer()
   lastBattleStart = Date.now()
   clickDamageQueue.length = 0
   clearClickPops()
@@ -393,7 +410,12 @@ async function onCaptureEnd(success: boolean) {
     useTimeoutFn(() => (showConfetti.value = false), 800)
   }
   else {
-    startBattle()
+    // Capture ratée : les attaques automatiques reprennent après une courte pause.
+    clearResumeTimer()
+    resumeTimer = setTimeout(() => {
+      resumeTimer = undefined
+      startBattle()
+    }, CAPTURE_FAIL_PAUSE_MS)
   }
 }
 
@@ -611,7 +633,7 @@ function onClick(e: MouseEvent) {
           :enemy="props.enemy"
           :enemy-hp="enemyHp"
           :player-hp="playerHp"
-          :stop-battle="stopBattle"
+          :stop-battle="stopBattleForCapture"
           :overlay-target="sceneEl"
           :enemy-area="enemyArea"
           :shortcut-target="shortcutEl"

@@ -94,3 +94,9 @@ export function computeDamage(
   const damage = Math.round(base * multiplier)
   return { damage, effect, crit }
 }
+
+/**
+ * Pause (ms) des attaques automatiques après une capture ratée, pour laisser le temps
+ * de relancer une ball sans que les deux Shlagémon se frappent.
+ */
+export const CAPTURE_FAIL_PAUSE_MS = 800
