@@ -1,0 +1,12 @@
+fr:
+  title: Recommencer une nouvelle partie ?
+  warning: Ta progression actuelle sera effacée définitivement. Tu peux d'abord l'exporter pour la garder de côté.
+  export: Exporter ma sauvegarde d'abord
+  confirm: Effacer et recommencer
+  cancel: Annuler
+en:
+  title: Start a new game?
+  warning: Your current progress will be permanently erased. You can export it first to keep a copy.
+  export: Export my save first
+  confirm: Erase and start over
+  cancel: Cancel

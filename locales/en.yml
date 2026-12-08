@@ -1570,6 +1570,15 @@ components:
       tip: Tip for you
       new: New
       heard: Already heard
+  home:
+    NewGameModal:
+      title: Start a new game?
+      warning: Your current progress will be permanently erased. You can export it first to keep a copy.
+      export: Export my save first
+      confirm: Erase and start over
+      cancel: Cancel
+    NewsModal:
+      title: What's new
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -3218,6 +3227,21 @@ pages:
       openSelector: Choose parent
       startBreeding: Start breeding
       goToEgg: Go to egg
+  home:
+    title: Shlagemon - It smells very strong
+    description: Shlagemons don't smell very good. Catch them, evolve them and become the best trainer around.
+    tagline: Shlagemons don't smell very good.
+    logoAlt: Shlagemon
+    continue: Continue
+    start: Start the adventure
+    newGame: New game
+    import: Import
+    news: What's new
+    settings: Settings
+    privacy: Privacy policy
+    summary: '{name} · Lv. {level} · {count} Shlagemons'
+    language: Change language
+    theme: Toggle theme
 stores:
   achievements:
     unlocked: 'Achievement unlocked: {title}'

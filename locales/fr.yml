@@ -1573,6 +1573,15 @@ components:
       tip: Conseil pour toi
       new: Nouveau
       heard: Déjà écouté
+  home:
+    NewGameModal:
+      title: Recommencer une nouvelle partie ?
+      warning: Ta progression actuelle sera effacée définitivement. Tu peux d'abord l'exporter pour la garder de côté.
+      export: Exporter ma sauvegarde d'abord
+      confirm: Effacer et recommencer
+      cancel: Annuler
+    NewsModal:
+      title: Nouveautés
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -3214,6 +3223,21 @@ pages:
       openSelector: Choisir le parent
       startBreeding: Lancer l'élevage
       goToEgg: Aller à l'œuf
+  home:
+    title: Shlagémon - Ça sent très fort
+    description: Les Shlagémons ne sentent pas très bon. Capture-les, fais-les évoluer et deviens le meilleur dresseur de la zone.
+    tagline: Les Shlagémons ne sentent pas très bon.
+    logoAlt: Shlagémon
+    continue: Continuer
+    start: Commencer l'aventure
+    newGame: Nouvelle partie
+    import: Importer
+    news: Nouveautés
+    settings: Paramètres
+    privacy: Politique de confidentialité
+    summary: '{name} · Niv. {level} · {count} Shlagémons'
+    language: Changer de langue
+    theme: Changer de thème
 stores:
   achievements:
     unlocked: 'Succès déverrouillé : {title}'

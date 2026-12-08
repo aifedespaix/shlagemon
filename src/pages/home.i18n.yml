@@ -1,0 +1,30 @@
+fr:
+  title: Shlagémon - Ça sent très fort
+  description: Les Shlagémons ne sentent pas très bon. Capture-les, fais-les évoluer et deviens le meilleur dresseur de la zone.
+  tagline: Les Shlagémons ne sentent pas très bon.
+  logoAlt: Shlagémon
+  continue: Continuer
+  start: Commencer l'aventure
+  newGame: Nouvelle partie
+  import: Importer
+  news: Nouveautés
+  settings: Paramètres
+  privacy: Politique de confidentialité
+  summary: '{name} · Niv. {level} · {count} Shlagémons'
+  language: Changer de langue
+  theme: Changer de thème
+en:
+  title: Shlagemon - It smells very strong
+  description: Shlagemons don't smell very good. Catch them, evolve them and become the best trainer around.
+  tagline: Shlagemons don't smell very good.
+  logoAlt: Shlagemon
+  continue: Continue
+  start: Start the adventure
+  newGame: New game
+  import: Import
+  news: What's new
+  settings: Settings
+  privacy: Privacy policy
+  summary: '{name} · Lv. {level} · {count} Shlagemons'
+  language: Change language
+  theme: Toggle theme

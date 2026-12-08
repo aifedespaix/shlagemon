@@ -34,10 +34,20 @@ export interface LocalizedRoute {
 export const localizedRoutes: LocalizedRoute[] = [
   {
     name: 'home',
-    component: () => import('~/pages/index.vue'),
+    component: () => import('~/pages/home.vue'),
     paths: {
       fr: '/fr',
       en: '/en',
+    },
+    i18nKey: 'pages.home.title',
+    layout: 'empty',
+  },
+  {
+    name: 'play',
+    component: () => import('~/pages/index.vue'),
+    paths: {
+      fr: '/fr/jouer',
+      en: '/en/play',
     },
     i18nKey: 'pages.index.title',
     layout: 'empty',

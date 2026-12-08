@@ -36,7 +36,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'root',
     component: isSSR
-      ? () => import('~/pages/index.vue') // SSG/SSR : contenu réel de l'index
+      ? () => import('~/pages/home.vue') // SSG/SSR : contenu réel de l'accueil
       : () => import('~/pages/root.vue'), // Client only : redirection pour i18n paths
   },
   {

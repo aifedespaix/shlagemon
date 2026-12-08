@@ -90,6 +90,8 @@ declare module 'vue' {
     EggBoxModal: typeof import('./components/egg/BoxModal.vue')['default']
     EggHatchModal: typeof import('./components/egg/HatchModal.vue')['default']
     EggMonsModal: typeof import('./components/egg/MonsModal.vue')['default']
+    HomeNewGameModal: typeof import('./components/home/NewGameModal.vue')['default']
+    HomeNewsModal: typeof import('./components/home/NewsModal.vue')['default']
     IconBonus: typeof import('./components/icon/Bonus.vue')['default']
     IconDisease: typeof import('./components/icon/Disease.vue')['default']
     IconMultiExp: typeof import('./components/icon/MultiExp.vue')['default']
