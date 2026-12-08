@@ -9,10 +9,11 @@ visuel: voir le portrait
 
 ## 1. La cible
 
-Le rappeur qui mène depuis des années des campagnes de harcèlement en ligne
-contre ses cibles, notamment l'agente d'influenceurs Magali Berdah. Exilé à
-Los Angeles (Miami selon les périodes). **Statut judiciaire exact à vérifier
-avant d'écrire.**
+Le rappeur aux tweets en rafale contre ses cibles, notamment l'agente
+d'influenceurs Magali Berdah. Renvoyé devant le tribunal pour
+cyberharcèlement de Magali Berdah, procès renvoyé au 25 mars 2027 : il est
+présumé innocent, ne jamais écrire « condamné » (vérifié en décembre 2026,
+sources : franceinfo). Exilé à Los Angeles (Miami selon les périodes).
 Contradiction centrale : il se pose en justicier contre les arnaqueurs, et
 lance ses fans en meute sur une personne.
 
@@ -44,8 +45,12 @@ troisième personne quand il gagne.
 
 ## 7. Répliques de référence
 
-À réécrire (insultes génériques, rien sur lui) : « Wesh fdp. » / « Baise
-ton frère. »
+En combat (réécrites en décembre 2026, FR et EN dans `src/data/kings.i18n.yml`) :
+
+- Avant le combat : « Wesh. Bouba te parle depuis Los Angeles. Une seule défaite et je tweete sur toi. Cent fois par jour. Mes fans feront le reste. »
+- Après sa défaite : « Bouba a perdu ? Impossible. Je retourne à Los Angeles. Mais je vais tweeter sur toi. Tous les jours. Pendant des années. »
+- Quand tu perds : « Bouba a gagné. Bouba est un justicier. Bouba ouvre une enquête sur toi, avec six millions d'enquêteurs. »
+
 Modèles :
 
 - « T'as gagné ? Je vais tweeter. Cent fois. Mes fans vont te trouver. »
