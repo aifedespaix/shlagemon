@@ -1,0 +1,20 @@
+fr:
+  rarity:
+    '0': Normal
+    '1': Rare
+    '2': Épique
+    '3': Légendaire
+  currency:
+    shlagidolar: Shlagidollars
+    shlagidiamond: Shlagidiamants
+    shlagpur: Shlagpurs
+en:
+  rarity:
+    '0': Normal
+    '1': Rare
+    '2': Epic
+    '3': Legendary
+  currency:
+    shlagidolar: Shlagidollars
+    shlagidiamond: Shlagidiamonds
+    shlagpur: Shlagpurs

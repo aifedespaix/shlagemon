@@ -1,0 +1,16 @@
+fr:
+  arena: Victoire d'arène
+  arena-challenge: Défi d'arène
+  king: Roi de zone
+  bar: Cybercafé
+  achievement: Succès
+  event: Évènement
+  debug: Mode développeur
+en:
+  arena: Arena victory
+  arena-challenge: Arena challenge
+  king: Zone king
+  bar: Cybercafé
+  achievement: Achievement
+  event: Event
+  debug: Developer mode

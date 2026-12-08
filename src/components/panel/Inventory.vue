@@ -16,6 +16,7 @@ import { useKingPotionStore } from '~/stores/kingPotion'
 import InventoryItemCard from '../inventory/ItemCard.vue'
 
 const inventory = useInventoryStore()
+const lootBox = useLootBoxStore()
 const eggBox = useEggBoxStore()
 const badgeBox = useBadgeBoxStore()
 const ballStore = useBallStore()
@@ -279,7 +280,8 @@ function onUse(item: Item) {
 </script>
 
 <template>
-  <section v-if="inventory.list.length" class="h-full w-full flex flex-col gap-1 overflow-hidden">
+  <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
+    <LootboxInbox />
     <div class="flex flex-wrap gap-1 px-2 pt-1">
       <UiSortControls
         v-model:sort-by="filter.sortBy"
