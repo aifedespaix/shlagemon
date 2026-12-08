@@ -1,0 +1,14 @@
+fr:
+  you: 'Toi :'
+  seen: Vu
+  typing: '{name} est en train d''écrire…'
+  showAll: Tout afficher
+  replies: Réponses possibles
+  nothingNew: Rien de nouveau. Reviens quand tu auras progressé.
+en:
+  you: 'You:'
+  seen: Seen
+  typing: '{name} is typing…'
+  showAll: Show all
+  replies: Possible replies
+  nothingNew: Nothing new. Come back once you've made progress.

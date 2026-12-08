@@ -1,93 +1,46 @@
-import type { BarContext, BarConversation, BarGossip, BarPatron, BarTalk } from '~/type/bar'
+import type { BarContext, BarConversation, BarGossip, BarPatron } from '~/type/bar'
+import type { PcMail } from '~/type/pc'
 import type { SavageZone, SavageZoneId, VillageZoneId } from '~/type/zone'
+import type { ChatAnswer, ChatMessage, RoundEntry } from '~/utils/pcChat'
 import { defineStore } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
 import { barGossips } from '~/data/bar/gossips'
 import { barPatrons } from '~/data/bar/patrons'
+import { balkanaille } from '~/data/bar/regulars'
+import { pcMails } from '~/data/pc/mails'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { addDrink, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
+import {
+  groupMessages as buildGroupMessages,
+  conversationMessages,
+  deliveredConversations,
+  indexConversations,
+  pendingConversation,
+  resolveTalk,
+  talksToDeliver,
+} from '~/utils/pcChat'
 
-/** A patron sitting at a bar now, with the talk they would have. */
-export interface BarSeat {
+/** Village used for the context when the player is not in a village. */
+const DEFAULT_VILLAGE: VillageZoneId = 'village-veaux-du-gland'
+/** Rounds kept in the group chat history. */
+const MAX_ROUNDS = 200
+
+/** A contact of Shlag Messenger: a regular, or a king beaten earlier. */
+export interface PcContact {
   readonly patron: BarPatron
-  /** Talk offered now: the first unlocked one not heard yet, else the last heard. */
-  readonly conversation: BarConversation
-  /** An unlocked talk not heard yet helps the player right now. */
+  /** Conversation the player has not finished, if the contact wrote one. */
+  readonly pendingId?: string
+  /** The pending conversation helps the player right now. */
   readonly relevant: boolean
-  /** The talk offered now was not heard yet. */
-  readonly unheard: boolean
-  /** Talks heard, out of the talks unlocked so far. */
-  readonly heardCount: number
-  readonly unlockedCount: number
-}
-
-/** Resolve a talk in this context. */
-export function resolveTalk(talk: BarTalk, ctx: BarContext): BarConversation {
-  return typeof talk.conversation === 'function'
-    ? talk.conversation(ctx)
-    : talk.conversation
+  /** Time of the contact's latest message (epoch ms). */
+  readonly lastAt: number
 }
 
 /**
- * Seat of a patron: which talk they offer now and how far the player got.
- *
- * @returns `null` when no talk of the patron is unlocked yet.
- */
-export function seatOf(
-  patron: BarPatron,
-  ctx: BarContext,
-  heard: Readonly<Record<string, boolean>>,
-): BarSeat | null {
-  const unlocked = patron.talks
-    .filter(talk => talk.isUnlocked?.(ctx) ?? true)
-    .map(talk => ({
-      talk,
-      conversation: resolveTalk(talk, ctx),
-    }))
-  if (!unlocked.length)
-    return null
-  const fresh = unlocked.filter(u => !heard[u.conversation.id])
-  const current = fresh[0] ?? unlocked[unlocked.length - 1]
-  return {
-    patron,
-    conversation: current.conversation,
-    relevant: fresh.some(u => u.talk.isRelevant?.(ctx) ?? false),
-    unheard: fresh.length > 0,
-    heardCount: unlocked.length - fresh.length,
-    unlockedCount: unlocked.length,
-  }
-}
-
-/**
- * Patrons sitting at a village bar, the most useful first: unheard tips, then
- * other unheard talks, then the rest, each group in data order.
- *
- * @param patrons - Every patron.
- * @param ctx - Player progress.
- * @param heard - Conversations already finished.
- */
-export function seatPatrons(
-  patrons: readonly BarPatron[],
-  ctx: BarContext,
-  heard: Readonly<Record<string, boolean>>,
-): BarSeat[] {
-  const rank = (seat: BarSeat) => seat.unheard
-    ? seat.relevant ? 0 : 1
-    : 2
-  return patrons
-    .filter(p => (p.villages === 'all' || p.villages.includes(ctx.villageId)) && (p.isPresent?.(ctx) ?? true))
-    .map(patron => seatOf(patron, ctx, heard))
-    .filter((seat): seat is BarSeat => !!seat)
-    .map((seat, index) => ({ seat, index }))
-    .sort((a, b) => rank(a.seat) - rank(b.seat) || a.index - b.index)
-    .map(({ seat }) => seat)
-}
-
-/**
- * Gossips told at a bar now: the bar's own, the shared ones, and those of the
- * kings already beaten.
+ * Gossips told at a counter: the village's own, the shared ones, and those of
+ * the kings already beaten.
  */
 export function gossipsAt(
   gossips: readonly BarGossip[],
@@ -100,20 +53,31 @@ export function gossipsAt(
   )
 }
 
-/** Outcome of a round: the gossip told, or `null` when the bar has none left. */
+/** Outcome of a round: the gossip told, or `null` when none was left. */
 export interface BarRoundResult {
   readonly gossip: BarGossip | null
 }
 
 /**
- * Village bars: who sits there, which talks the player already heard, the
- * rounds and the drunkenness they cause.
+ * The village cybercafés: the PC's messages and mails, which arrive as the
+ * player progresses, the drinks ordered at the counter and the drunkenness
+ * they cause. Every cybercafé shares the same account.
  */
 export const useBarStore = defineStore('bar', () => {
-  /** Conversation ids the player listened to until the end. */
+  /** Conversation ids the player read until the end. */
   const heard = ref<Record<string, boolean>>({})
-  /** Gossips already bought with a round. */
-  const gossipHeard = ref<Record<string, boolean>>({})
+  /** Conversation ids mapped to the time they arrived. */
+  const delivered = ref<Record<string, number>>({})
+  /** Replies the player sent, by conversation id. */
+  const answers = ref<Record<string, ChatAnswer>>({})
+  /** Rounds paid at the counter, oldest first. */
+  const rounds = ref<RoundEntry[]>([])
+  /** Last time the player read the counter's group chat. */
+  const groupReadAt = ref(0)
+  /** Mail ids mapped to the time they arrived. */
+  const mails = ref<Record<string, number>>({})
+  const mailRead = ref<Record<string, boolean>>({})
+  const mailClaimed = ref<Record<string, boolean>>({})
   /** Time at which the player sobers up (epoch ms), 0 when sober. */
   const drunkUntil = ref(0)
   const now = ref(new Date())
@@ -122,7 +86,7 @@ export const useBarStore = defineStore('bar', () => {
   }, 1000)
 
   const game = useGameStore()
-
+  const zone = useZoneStore()
   const dex = useShlagedexStore()
   const wildLevel = useWildLevelStore()
   const player = usePlayerStore()
@@ -138,7 +102,7 @@ export const useBarStore = defineStore('bar', () => {
     && !progress.isKingDefeated(z.id),
   ))
 
-  /** Player progress, as the patrons of a village see it. */
+  /** Player progress, as seen from a village. */
   function context(villageId: VillageZoneId): BarContext {
     const arena = getArenaByZoneId(villageId)
     return {
@@ -156,20 +120,155 @@ export const useBarStore = defineStore('bar', () => {
     }
   }
 
-  /** Patrons sitting at the bar of a village, the most useful first. */
-  function seats(villageId: VillageZoneId): BarSeat[] {
-    return seatPatrons(barPatrons, context(villageId), heard.value)
+  /** Progress as seen from the current village, or a default one. */
+  const currentContext = computed(() => context(
+    zone.current.type === 'village' && zone.current.id !== 'laboratory'
+      ? zone.current.id as VillageZoneId
+      : DEFAULT_VILLAGE,
+  ))
+
+  const conversations = indexConversations(barPatrons)
+
+  /** Conversations and mails that should arrive now. */
+  const arrivals = computed(() => {
+    const ctx = currentContext.value
+    return {
+      talks: barPatrons.flatMap(p => talksToDeliver(p, ctx, delivered.value, heard.value)),
+      mails: pcMails.filter(m => !mails.value[m.id] && m.isUnlocked(ctx)).map(m => m.id),
+    }
+  })
+
+  // Stamp what arrives with the time it arrived: the history tells the game.
+  watch(arrivals, ({ talks, mails: mailIds }) => {
+    const at = Date.now()
+    for (const id of talks)
+      delivered.value[id] = at
+    for (const id of mailIds)
+      mails.value[id] = at
+  }, { immediate: true })
+
+  /** Contacts who wrote to the player, the latest first. */
+  const contacts = computed<PcContact[]>(() => {
+    const ctx = currentContext.value
+    return barPatrons
+      .map((patron) => {
+        const list = deliveredConversations(patron, delivered.value)
+        if (!list.length)
+          return null
+        const pendingId = pendingConversation(patron, delivered.value, heard.value)
+        const pendingTalk = pendingId
+          ? patron.talks.find(t => resolveTalk(t, ctx).id === pendingId)
+          : undefined
+        const last = list[list.length - 1]
+        const answer = answers.value[last.conversation.id]
+        return {
+          patron,
+          ...(pendingId
+            ? { pendingId }
+            : {}),
+          relevant: !!pendingTalk?.isRelevant?.(ctx),
+          lastAt: Math.max(last.at, answer?.at ?? 0),
+        }
+      })
+      .filter((c): c is PcContact => !!c)
+      .sort((a, b) => b.lastAt - a.lastAt)
+  })
+
+  /** Bubbles of the chat with a contact, oldest first. */
+  function thread(patronId: string): ChatMessage[] {
+    const patron = barPatrons.find(p => p.id === patronId)
+    if (!patron)
+      return []
+    return deliveredConversations(patron, delivered.value).flatMap(({ conversation, at }) =>
+      conversationMessages(conversation, patron.character, at, answers.value[conversation.id]))
   }
 
-  /** Number of talks the player has not heard yet at a village bar. */
-  function unheardCount(villageId: VillageZoneId): number {
-    return seats(villageId).filter(s => s.unheard).length
+  /** A conversation by id. */
+  function conversation(id: string): BarConversation | undefined {
+    return conversations.get(id)?.conversation
   }
 
-  /** Remember that a conversation was listened to until the end. */
+  /** Send a reply to a conversation. */
+  function answer(conversationId: string, choice: number) {
+    if (answers.value[conversationId])
+      return
+    answers.value[conversationId] = {
+      choice,
+      at: Date.now(),
+    }
+  }
+
+  /** Remember that a conversation was read until the end. */
   function markHeard(conversationId: string) {
     heard.value[conversationId] = true
   }
+
+  /** Gossips told at the counter of a village. */
+  function gossips(villageId: VillageZoneId): BarGossip[] {
+    return gossipsAt(barGossips, villageId, id => progress.isKingDefeated(id))
+  }
+
+  /** Gossips the player already heard, by id. */
+  const gossipHeard = computed(() => Object.fromEntries(
+    rounds.value.filter(r => r.gossip).map(r => [r.gossip as string, true]),
+  ) as Record<string, boolean>)
+
+  /** How many of a counter's gossips the player heard. */
+  function gossipProgress(villageId: VillageZoneId) {
+    const list = gossips(villageId)
+    return { heard: list.filter(g => gossipHeard.value[g.id]).length, total: list.length }
+  }
+
+  /** Bubbles of the counter's group chat, oldest first. */
+  const groupMessages = computed(() => buildGroupMessages(
+    rounds.value,
+    barGossips,
+    balkanaille,
+    'stores.bar.allHeard',
+    'stores.bar.round',
+  ))
+  const groupUnread = computed(() => rounds.value.filter(r => r.at > groupReadAt.value).length)
+
+  function markGroupRead() {
+    groupReadAt.value = Date.now()
+  }
+
+  /** Mails received, the latest first. */
+  const inbox = computed<{ mail: PcMail, at: number }[]>(() => pcMails
+    .filter(m => mails.value[m.id])
+    .map(mail => ({ mail, at: mails.value[mail.id] }))
+    .sort((a, b) => b.at - a.at))
+
+  const unreadMails = computed(() => inbox.value.filter(m => !m.mail.spam && !mailRead.value[m.mail.id]).length)
+
+  function markMailRead(id: string) {
+    mailRead.value[id] = true
+  }
+
+  /** Amount of a mail's attachment for the player now. */
+  function attachmentAmount(mail: PcMail): number {
+    return mail.attachment?.amount(currentContext.value) ?? 0
+  }
+
+  /**
+   * Collect the Shlagidolars attached to a mail, once.
+   *
+   * @returns The amount collected, 0 when there was nothing to collect.
+   */
+  function claimAttachment(id: string): number {
+    const mail = pcMails.find(m => m.id === id)
+    if (!mail?.attachment || mailClaimed.value[id] || !mails.value[id])
+      return 0
+    const amount = attachmentAmount(mail)
+    mailClaimed.value[id] = true
+    game.addShlagidolar(amount)
+    return amount
+  }
+
+  /** Chats waiting for the player: contacts with a new conversation. */
+  const unreadChats = computed(() => contacts.value.filter(c => c.pendingId).length)
+  /** Everything new on the PC, for the badge on the cybercafé. */
+  const unreadCount = computed(() => unreadChats.value + unreadMails.value)
 
   /** Price of a round, growing with the player's progress. */
   const roundPrice = computed(() => priceOfRound(wildLevel.highestWildLevel))
@@ -180,20 +279,9 @@ export const useBarStore = defineStore('bar', () => {
   /** Seconds left before sobering up. */
   const drunkSecondsLeft = computed(() => Math.max(0, Math.ceil((drunkUntil.value - now.value.getTime()) / 1000)))
 
-  /** Gossips told at the bar of a village. */
-  function gossips(villageId: VillageZoneId): BarGossip[] {
-    return gossipsAt(barGossips, villageId, id => progress.isKingDefeated(id))
-  }
-
-  /** How many of a bar's gossips the player heard. */
-  function gossipProgress(villageId: VillageZoneId) {
-    const list = gossips(villageId)
-    return { heard: list.filter(g => gossipHeard.value[g.id]).length, total: list.length }
-  }
-
   /**
-   * Pay a round: the player drinks one more glass and hears a gossip not
-   * heard yet, drawn at random.
+   * Order a round at the counter: the player drinks one more glass and a
+   * gossip not heard yet, drawn at random, lands in the group chat.
    *
    * @returns The result, or `null` when the player cannot pay.
    */
@@ -207,8 +295,13 @@ export const useBarStore = defineStore('bar', () => {
     const list = gossips(villageId)
     const id = pickGossip(list.map(g => g.id), gossipHeard.value)
     const gossip = list.find(g => g.id === id) ?? null
-    if (gossip)
-      gossipHeard.value[gossip.id] = true
+    rounds.value = [
+      ...rounds.value,
+      {
+        at: Date.now(),
+        gossip: gossip?.id ?? null,
+      },
+    ].slice(-MAX_ROUNDS)
     notifyAchievement({ type: 'bar-round' })
     if (barGossips.every(g => gossipHeard.value[g.id]))
       notifyAchievement({ type: 'bar-all-gossips' })
@@ -225,30 +318,65 @@ export const useBarStore = defineStore('bar', () => {
 
   function reset() {
     heard.value = {}
-    gossipHeard.value = {}
+    delivered.value = {}
+    answers.value = {}
+    rounds.value = []
+    groupReadAt.value = 0
+    mails.value = {}
+    mailRead.value = {}
+    mailClaimed.value = {}
     drunkUntil.value = 0
   }
 
   return {
     heard,
-    gossipHeard,
+    delivered,
+    answers,
+    rounds,
+    groupReadAt,
+    mails,
+    mailRead,
+    mailClaimed,
     drunkUntil,
     context,
-    seats,
-    unheardCount,
+    contacts,
+    thread,
+    conversation,
+    answer,
     markHeard,
+    gossips,
+    gossipHeard,
+    gossipProgress,
+    groupMessages,
+    groupUnread,
+    markGroupRead,
+    inbox,
+    unreadMails,
+    markMailRead,
+    attachmentAmount,
+    claimAttachment,
+    unreadChats,
+    unreadCount,
     roundPrice,
     canAffordRound,
     drunkLevel,
     drunkSecondsLeft,
-    gossips,
-    gossipProgress,
     buyRound,
     soberUp,
     reset,
   }
 }, {
   persist: {
-    pick: ['heard', 'gossipHeard', 'drunkUntil'],
+    pick: [
+      'heard',
+      'delivered',
+      'answers',
+      'rounds',
+      'groupReadAt',
+      'mails',
+      'mailRead',
+      'mailClaimed',
+      'drunkUntil',
+    ],
   },
 })

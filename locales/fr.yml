@@ -1282,8 +1282,8 @@ components:
         ready: 'Taurus suivant : Combat légendaire'
         reward: +{amount} ShlagPur par point de recherche
     Bar:
-      title: Bar
-      exit: Quitter le bar
+      title: Cybercafé
+      exit: Quitter le cybercafé
       intro: Assieds-toi et écoute les clients. Ceux qui ont un conseil pour toi sont signalés.
       patrons: Clients du bar
       next: Continuer
@@ -1294,6 +1294,7 @@ components:
       buyRound: Tournée
       tooPoor: Il te manque {missing} Shlagidolars.
       allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
+      named: Cybercafé {name}
   settings:
     AccessibilityTab:
       autoHide:
@@ -1593,8 +1594,8 @@ components:
       breedingHint: Faire naître de nouveaux Shlagémon
       laboratoryHint: Fusions et expériences
       fightKingHint: Un combat décisif t'attend
-      bar: Bar
-      barHint: Ragots, conseils et rois déchus
+      bar: Cybercafé
+      barHint: Messages, mails et verres au comptoir
       barNews: '{n} nouveau | {n} nouveaux'
     Map:
       ariaLabel: Carte du village
@@ -1668,6 +1669,76 @@ components:
       cancel: Annuler
     NewsModal:
       title: Nouveautés
+  pc:
+    Chat:
+      you: 'Toi :'
+      seen: Vu
+      typing: "{name} est en train d'écrire…"
+      showAll: Tout afficher
+      replies: Réponses possibles
+      nothingNew: Rien de nouveau. Reviens quand tu auras progressé.
+    Mail:
+      folders: Dossiers
+      inbox: Réception
+      spam: Spam
+      empty: Aucun mail ici.
+      hasAttachment: Pièce jointe
+      back: Retour à la liste
+      pick: Choisis un mail à gauche.
+      claim: Télécharger
+      collected: +{n} Shlagidolars ajoutés à ton porte-monnaie.
+      alreadyCollected: Déjà téléchargé.
+    Messenger:
+      contacts: Contacts
+      group: Les Patriotes du Comptoir
+      groupStatus: Le groupe des habitués. Ragots à chaque tournée.
+      unread: non lu
+      tip: Astuce utile pour toi
+      back: Retour aux contacts
+      pick: Choisis une conversation à gauche.
+      roundHint: 'Un verre pour toi, un ragot dans le groupe. Ragots entendus ici : {heard} / {total}'
+      order: Commander un verre
+      tooPoor: Il te manque {missing} Shlagidolars.
+    Screen:
+      guest: Invité
+      password: Mot de passe
+      login: Se connecter
+      loggingIn: Connexion en cours…
+      hint: 'Mot de passe du cyber : {password}. Comme partout depuis 2004.'
+      desktop: Bureau
+      start: Shlagdows
+      logout: Se déconnecter
+      openApps: Fenêtres ouvertes
+      unreadShort: non lus
+      welcome: Bienvenue, {name}
+      unread: '{n} message non lu | {n} messages non lus'
+      newMessage: T'a envoyé un message.
+      newMail: Nouveau mail
+      drunk: '{level}. Touche pour boire un café et dessaouler.'
+      wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
+      apps:
+        messenger: Shlag Messenger
+        mail: Shlagmail
+        counter: Le Comptoir
+        trash: Corbeille
+      trash:
+        program:
+          name: programme_economique_v12_FINAL_vraiment.docx
+          note: 0 Ko. Comme d'habitude.
+        apology:
+          name: excuses_publiques_brouillon.txt
+          note: Jamais envoyé. Jamais servi.
+        tab:
+          name: ardoise_gege_2019-2026.xlsx
+          note: Ouvert par erreur par le patron. Refermé en pleurant.
+        holidays:
+          name: photos_vacances_moscou.zip
+          note: Supprimé « par sécurité ».
+        empty: Vider la corbeille
+        refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
+    Window:
+      minimize: Réduire
+      close: Fermer
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -1677,6 +1748,9 @@ composables:
     minute: '{count} minute | {count} minutes'
     second: '{count} seconde | {count} secondes'
     and: et
+  useChatTime:
+    today: Aujourd'hui
+    yesterday: Hier
 data:
   badges:
     space:
@@ -3503,6 +3577,49 @@ data:
         line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
       cassos-hlm:
         line1: J'ai grandi en HLM, alors je sais de quoi je parle. Tout le monde ici profite du système. Sauf moi. Moi, c'était du mérite. Et un parrain bien placé. Et des cours de diction. Mais surtout du mérite.
+  pc:
+    mails:
+      welcome:
+        subject: Bienvenue au Cyber Balkanaille
+        body1: Ton compte est créé. Identifiant, ton nom. Mot de passe, motdepasse123, comme tout le monde. C'est plus simple pour les contrôles fiscaux.
+        body2: "Règlement du cyber : 1. Le cyber est au nom de ma femme. 2. Les verres se paient au comptoir, en liquide de préférence. 3. Si un inspecteur demande, tu ne m'as jamais vu."
+        body3: Mes habitués vont t'écrire sur Shlag Messenger. Ils racontent n'importe quoi, mais je corrige derrière, gratuitement. C'est mon côté social. Ci-joint un bon pour ta première tournée.
+        attachment: bon_tournee_offerte.pdf
+      pascal-plateau:
+        subject: "Invitation : L'Heure des Shlags, ce soir en direct"
+        body1: Tu m'as battu en direct, alors on t'invite. Tu auras trente secondes pour parler. Moi, deux heures pour te couper la parole.
+        body2: 'Thème du débat : est-ce que les Shlagémons sauvages sont trop nombreux ? Tu es pour, ou tu es pour ?'
+        body3: Ci-joint ton défraiement. Ne le dépense pas en climatisation, la canicule n'existe pas.
+        attachment: defraiement_plateau.pdf
+      androu-formation:
+        subject: Sors de la Matrice (-90 % ce soir seulement)
+        body1: Tu m'as battu. Ça prouve une chose. T'as du potentiel. Gâché, mais du potentiel.
+        body2: Ma formation Top Shlag, c'est 49,99 par mois, résiliable par courrier recommandé envoyé en Roumanie. Mon avocat le réceptionne.
+        body3: 'PS : rase-toi la tête avant le premier module. Les cheveux ralentissent le mindset.'
+      siphanus-exclu:
+        subject: '🔥 EXCLU : la date de la prochaine Switch (CONFIRMÉ*)'
+        body1: Salut la shlagcommu ! Mes sources sont formelles, la prochaine Switch sort bientôt. Très bientôt. Ou plus tard.
+        body2: Pour avoir la date exacte, abonne-toi à mon offre Premium à 9,99 par mois. Code promo SIPHANUS pour -5 %.
+        body3: '*Confirmé par moi. Source : moi. Lâche un pouce.'
+      filou-costume:
+        subject: Merci pour le costume
+        body1: Cher ami, je tenais à vous remercier pour le costume que vous m'avez offert. Je ne me souviens pas que vous me l'ayez offert, mais je l'ai sur le dos, donc c'est que c'est vrai.
+        body2: Si un juge vous pose la question, c'était un cadeau, entre amis. Mon épouse vous enverra un mot de remerciement. Elle est très occupée, elle travaille énormément pour moi.
+      prince-heritage:
+        from: Prince Patrick de Levallois
+        subject: URGENT – héritage de 12 millions de Shlagidolars
+        body1: Cher ami, je suis un prince dont la fortune est bloquée au Liechtenstein, pour raisons de santé.
+        body2: Envoie-moi le code de ta carte et ton mot de passe (motdepasse123, je l'ai déjà) et je te reverse la moitié. Enfin, une partie. Enfin, mon amitié.
+        body3: "PS : n'en parle pas à ma femme. Tout est à son nom."
+      trompe-tribunal:
+        subject: 'Fwd: Convocation au tribunal (TRÈS FAUSSE)'
+        body1: Je t'envoie ça par erreur. Ou pas. C'est une fausse convocation, la plus fausse de toutes, tout le monde le dit.
+        body2: Si tu y vas à ma place, je te gracie. Tu n'as rien fait ? Je te gracie quand même. J'adore gracier.
+        body3: --- Message transféré --- M. D. Trompe est convoqué pour la quatre-vingt-douzième fois. Merci de venir cette fois avec un avocat qui n'est pas lui-même en prison.
+      muscle-x:
+        subject: Ton compte X est suspendu
+        body1: Ton compte a été suspendu pour avoir battu le propriétaire de la plateforme. C'est de la liberté d'expression. La mienne.
+        body2: Pour le réactiver, passe à X Premium. La coche bleue, 8 Shlagidolars par mois, et le droit de me répondre (en sourdine).
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -3684,6 +3801,8 @@ stores:
     newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
   bar:
     soberUp: Un café bien serré, et tu dessaoules.
+    round: Tu as payé ta tournée.
+    allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

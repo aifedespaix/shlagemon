@@ -207,6 +207,7 @@ declare global {
   const useCached: typeof import('@vueuse/core').useCached
   const useCaptureLimitModalStore: typeof import('./stores/captureLimitModal').useCaptureLimitModalStore
   const useCaptureStatus: typeof import('./composables/useCaptureStatus').useCaptureStatus
+  const useChatTime: typeof import('./composables/useChatTime').useChatTime
   const useChromaticPotionStore: typeof import('./stores/chromaticPotion').useChromaticPotionStore
   const useClipboard: typeof import('@vueuse/core').useClipboard
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
@@ -340,6 +341,7 @@ declare global {
   const usePaletteStore: typeof import('./stores/palette').usePaletteStore
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
+  const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePerformanceObserver: typeof import('@vueuse/core').usePerformanceObserver
   const usePermission: typeof import('@vueuse/core').usePermission
   const usePlayerStore: typeof import('./stores/player').usePlayerStore
@@ -527,7 +529,7 @@ declare global {
   export type { ArenaResult, ArenaSpeed, DuelResult } from './stores/arena'
   import('./stores/arena')
   // @ts-ignore
-  export type { BarSeat, BarRoundResult } from './stores/bar'
+  export type { PcContact, BarRoundResult } from './stores/bar'
   import('./stores/bar')
   // @ts-ignore
   export type { AttackResult } from './stores/battle'
@@ -707,9 +709,6 @@ declare module 'vue' {
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
-    readonly resolveTalk: UnwrapRef<typeof import('./stores/bar')['resolveTalk']>
-    readonly seatOf: UnwrapRef<typeof import('./stores/bar')['seatOf']>
-    readonly seatPatrons: UnwrapRef<typeof import('./stores/bar')['seatPatrons']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
@@ -780,6 +779,7 @@ declare module 'vue' {
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
     readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>
+    readonly useChatTime: UnwrapRef<typeof import('./composables/useChatTime')['useChatTime']>
     readonly useChromaticPotionStore: UnwrapRef<typeof import('./stores/chromaticPotion')['useChromaticPotionStore']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
@@ -913,6 +913,7 @@ declare module 'vue' {
     readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>
     readonly usePlayerStore: UnwrapRef<typeof import('./stores/player')['usePlayerStore']>

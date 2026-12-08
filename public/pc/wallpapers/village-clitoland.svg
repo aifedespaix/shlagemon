@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Parodie du logo lumineux des années 2010, coincé derrière le grand mur. -->
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#3aa0ff"/><stop offset=".5" stop-color="#0b4fa8"/><stop offset="1" stop-color="#031b3d"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <pattern id="brick" width="160" height="80" patternUnits="userSpaceOnUse">
+      <rect width="160" height="80" fill="#a8452f"/>
+      <path d="M0 40H160M0 80H160M80 0V40M0 40V80M160 40V80" stroke="#6e2a1b" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="800" cy="420" r="330" fill="url(#glow)"/>
+  <g transform="translate(800 420) skewY(-6)" stroke="#fff" stroke-width="4">
+    <path d="M-170 -150 q85 -30 160 0 v140 q-75 -30 -160 0z" fill="#f25022"/>
+    <path d="M10 -150 q85 -30 160 0 v140 q-75 -30 -160 0z" fill="#7fba00"/>
+    <path d="M-170 10 q85 -30 160 0 v140 q-75 -30 -160 0z" fill="#00a4ef"/>
+    <path d="M10 10 q85 -30 160 0 v140 q-75 -30 -160 0z" fill="#ffb900"/>
+  </g>
+  <rect x="0" y="560" width="1600" height="440" fill="url(#brick)" stroke="#3a140b" stroke-width="8"/>
+  <rect x="0" y="540" width="1600" height="30" fill="#d9d4c7" stroke="#2a2a2a" stroke-width="6"/>
+</svg>

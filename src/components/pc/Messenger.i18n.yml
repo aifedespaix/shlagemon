@@ -1,0 +1,22 @@
+fr:
+  contacts: Contacts
+  group: Les Patriotes du Comptoir
+  groupStatus: Le groupe des habitués. Ragots à chaque tournée.
+  unread: non lu
+  tip: Astuce utile pour toi
+  back: Retour aux contacts
+  pick: Choisis une conversation à gauche.
+  roundHint: 'Un verre pour toi, un ragot dans le groupe. Ragots entendus ici : {heard} / {total}'
+  order: Commander un verre
+  tooPoor: 'Il te manque {missing} Shlagidolars.'
+en:
+  contacts: Contacts
+  group: The Counter Patriots
+  groupStatus: The regulars' group. Gossip with every round.
+  unread: unread
+  tip: Useful tip for you
+  back: Back to contacts
+  pick: Pick a conversation on the left.
+  roundHint: 'A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}'
+  order: Order a drink
+  tooPoor: 'You are {missing} Shlagidolars short.'

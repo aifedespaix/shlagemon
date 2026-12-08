@@ -1279,8 +1279,8 @@ components:
         ready: 'Next Taurus: Legendary battle'
         reward: +{amount} ShlagPur per research point
     Bar:
-      title: Bar
-      exit: Leave the bar
+      title: Cybercafé
+      exit: Leave the cybercafé
       intro: Take a seat and listen to the customers. The ones with a tip for you are highlighted.
       patrons: Bar customers
       next: Continue
@@ -1291,6 +1291,7 @@ components:
       buyRound: Round
       tooPoor: You are {missing} Shlagidolars short.
       allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
+      named: '{name} cybercafé'
   settings:
     AccessibilityTab:
       autoHide:
@@ -1590,8 +1591,8 @@ components:
       breedingHint: Bring new Shlagémon into the world
       laboratoryHint: Fusions and experiments
       fightKingHint: A decisive fight awaits
-      bar: Bar
-      barHint: Gossip, tips and fallen kings
+      bar: Cybercafé
+      barHint: Chats, mails and drinks at the counter
       barNews: '{n} new | {n} new'
     Map:
       ariaLabel: Village map
@@ -1665,6 +1666,76 @@ components:
       cancel: Cancel
     NewsModal:
       title: What's new
+  pc:
+    Chat:
+      you: 'You:'
+      seen: Seen
+      typing: '{name} is typing…'
+      showAll: Show all
+      replies: Possible replies
+      nothingNew: Nothing new. Come back once you've made progress.
+    Mail:
+      folders: Folders
+      inbox: Inbox
+      spam: Spam
+      empty: No mail here.
+      hasAttachment: Attachment
+      back: Back to the list
+      pick: Pick a mail on the left.
+      claim: Download
+      collected: +{n} Shlagidolars added to your wallet.
+      alreadyCollected: Already downloaded.
+    Messenger:
+      contacts: Contacts
+      group: The Counter Patriots
+      groupStatus: The regulars' group. Gossip with every round.
+      unread: unread
+      tip: Useful tip for you
+      back: Back to contacts
+      pick: Pick a conversation on the left.
+      roundHint: 'A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}'
+      order: Order a drink
+      tooPoor: You are {missing} Shlagidolars short.
+    Screen:
+      guest: Guest
+      password: Password
+      login: Log in
+      loggingIn: Logging in…
+      hint: 'Cybercafé password: {password}. Same as everywhere since 2004.'
+      desktop: Desktop
+      start: Shlagdows
+      logout: Log out
+      openApps: Open windows
+      unreadShort: unread
+      welcome: Welcome, {name}
+      unread: '{n} unread message | {n} unread messages'
+      newMessage: Sent you a message.
+      newMail: New mail
+      drunk: '{level}. Tap to drink a coffee and sober up.'
+      wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
+      apps:
+        messenger: Shlag Messenger
+        mail: Shlagmail
+        counter: The Counter
+        trash: Recycle Bin
+      trash:
+        program:
+          name: economic_program_v12_FINAL_really.docx
+          note: 0 KB. As usual.
+        apology:
+          name: public_apology_draft.txt
+          note: Never sent. Never used.
+        tab:
+          name: gege_tab_2019-2026.xlsx
+          note: Opened by mistake by the owner. Closed in tears.
+        holidays:
+          name: moscow_holiday_pics.zip
+          note: Deleted "for security reasons".
+        empty: Empty the bin
+        refused: The bin refuses to empty itself. It too clings to its old ideas.
+    Window:
+      minimize: Minimize
+      close: Close
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -1674,6 +1745,9 @@ composables:
     minute: '{count} minute | {count} minutes'
     second: '{count} second | {count} seconds'
     and: and
+  useChatTime:
+    today: Today
+    yesterday: Yesterday
 data:
   badges:
     space:
@@ -3507,6 +3581,49 @@ data:
         line1: I consulted the customers about closing time. They said no. I took note. And I closed.
       cassos-hlm:
         line1: I grew up in social housing, so I know what I'm talking about. Everyone here games the system. Except me. Me, it was merit. And a well-placed mentor. And elocution lessons. But mostly merit.
+  pc:
+    mails:
+      welcome:
+        subject: Welcome to Cyber Balkanaille
+        body1: Your account is ready. Login, your name. Password, password123, like everyone. It makes tax audits easier.
+        body2: "House rules: 1. The cyber café is in my wife's name. 2. Drinks are paid at the counter, cash preferred. 3. If an inspector asks, you've never seen me."
+        body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
+        attachment: free_round_voucher.pdf
+      pascal-plateau:
+        subject: 'Invitation: The Shlag Hour, live tonight'
+        body1: You beat me live on air, so we're inviting you. You'll get thirty seconds to talk. I'll get two hours to interrupt you.
+        body2: "Tonight's debate: are there too many wild Shlagémons? Are you for, or for?"
+        body3: Attached are your expenses. Don't spend them on air conditioning, heatwaves don't exist.
+        attachment: studio_expenses.pdf
+      androu-formation:
+        subject: Escape the Matrix (-90% tonight only)
+        body1: You beat me. That proves one thing. You've got potential. Wasted, but potential.
+        body2: My Top Shlag course is 49.99 a month, cancellable by registered letter sent to Romania. My lawyer signs for it.
+        body3: 'PS: shave your head before the first module. Hair slows down the mindset.'
+      siphanus-exclu:
+        subject: '🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)'
+        body1: Hey shlag fam! My sources are certain, the next Switch is coming soon. Very soon. Or later.
+        body2: For the exact date, subscribe to my Premium plan at 9.99 a month. Promo code SIPHANUS for 5% off.
+        body3: '*Confirmed by me. Source: me. Smash that like.'
+      filou-costume:
+        subject: Thank you for the suit
+        body1: Dear friend, I wanted to thank you for the suit you gave me. I don't remember you giving it to me, but I'm wearing it, so it must be true.
+        body2: If a judge asks, it was a gift, between friends. My wife will send you a thank-you note. She's very busy, she works a great deal for me.
+      prince-heritage:
+        from: Prince Patrick of Levallois
+        subject: URGENT – inheritance of 12 million Shlagidolars
+        body1: Dear friend, I am a prince whose fortune is frozen in Liechtenstein, for health reasons.
+        body2: Send me your card number and your password (password123, I already have it) and I'll give you half. Well, a share. Well, my friendship.
+        body3: "PS: don't tell my wife. Everything is in her name."
+      trompe-tribunal:
+        subject: 'Fwd: Court summons (VERY FAKE)'
+        body1: I'm sending you this by mistake. Or not. It's a fake summons, the fakest of all, everybody says so.
+        body2: If you go in my place, I'll pardon you. You did nothing? I'll pardon you anyway. I love pardoning.
+        body3: --- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.
+      muscle-x:
+        subject: Your X account is suspended
+        body1: Your account was suspended for beating the owner of the platform. That's free speech. Mine.
+        body2: To restore it, get X Premium. The blue check, 8 Shlagidolars a month, and the right to reply to me (muted).
 layouts:
   NotFound:
     not-found: Page not found
@@ -3688,6 +3805,8 @@ stores:
     newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
   bar:
     soberUp: One strong coffee, and you sober up.
+    round: You paid for a round.
+    allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
 common:
   loading: Loading…
   pleaseWait: Please wait

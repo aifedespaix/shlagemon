@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SavageZoneId, VillageZoneId } from '~/type'
+import type { SavageZoneId } from '~/type'
 import { getArenaByZoneId } from '~/data/arenas'
 
 const zone = useZoneStore()
@@ -65,10 +65,8 @@ const barPoi = computed(() =>
     ? zone.current.pois.bar
     : undefined,
 )
-/** Talks not heard yet at this village's bar. */
-const barNews = computed(() => barPoi.value && zone.current.type === 'village'
-  ? bar.unheardCount(zone.current.id as VillageZoneId)
-  : 0)
+/** Chats and mails not read yet on the cybercafé computer. */
+const barNews = computed(() => barPoi.value ? bar.unreadCount : 0)
 const arenaCompleted = computed(() => progress.isArenaCompleted(zone.current.id))
 const currentArenaData = computed(() =>
   zone.current.type === 'village'
@@ -230,7 +228,7 @@ function openLaboratory() {
       <VillagePlaceCard
         v-if="barPoi"
         tone="amber"
-        icon="i-game-icons:beer-stein"
+        icon="i-mdi:desktop-classic"
         :label="t('components.village.ZoneActions.bar')"
         :hint="t('components.village.ZoneActions.barHint')"
         :badge="barNews ? t('components.village.ZoneActions.barNews', { n: barNews }, barNews) : undefined"

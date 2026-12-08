@@ -1,0 +1,22 @@
+fr:
+  folders: Dossiers
+  inbox: Réception
+  spam: Spam
+  empty: Aucun mail ici.
+  hasAttachment: Pièce jointe
+  back: Retour à la liste
+  pick: Choisis un mail à gauche.
+  claim: Télécharger
+  collected: '+{n} Shlagidolars ajoutés à ton porte-monnaie.'
+  alreadyCollected: Déjà téléchargé.
+en:
+  folders: Folders
+  inbox: Inbox
+  spam: Spam
+  empty: No mail here.
+  hasAttachment: Attachment
+  back: Back to the list
+  pick: Pick a mail on the left.
+  claim: Download
+  collected: '+{n} Shlagidolars added to your wallet.'
+  alreadyCollected: Already downloaded.

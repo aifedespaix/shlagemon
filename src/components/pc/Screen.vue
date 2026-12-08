@@ -1,0 +1,575 @@
+<script setup lang="ts">
+import type { VillageZoneId } from '~/type/zone'
+import { usePlayerStore } from '~/stores/player'
+
+/**
+ * The cybercafé computer: a login screen, then a desktop with its apps
+ * (Shlag Messenger, Shlagmail, the counter's group, the trash), floating
+ * windows on wide screens, a taskbar with a start menu, and notifications
+ * when someone writes.
+ */
+const props = defineProps<{
+  villageId: VillageZoneId
+}>()
+
+const { t, locale } = useI18n()
+const bar = useBarStore()
+const player = usePlayerStore()
+const chatTime = useChatTime()
+const reducedMotion = useReducedMotion()
+const { loggedIn: sessionOpen } = usePcSession()
+
+const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
+const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
+
+/* ---------- Windows ---------- */
+
+type AppId = 'messenger' | 'mail' | 'trash'
+interface PcWindow {
+  app: AppId
+  x: number
+  y: number
+  z: number
+  minimized: boolean
+}
+
+/** Open windows, in opening order. */
+const windows = ref<PcWindow[]>([])
+/** Whether the start menu is open. */
+const startMenu = ref(false)
+
+/* ---------- Login ---------- */
+
+const PASSWORD = 'motdepasse123'
+const typed = ref(0)
+const loggingIn = ref(false)
+let typingTimer: ReturnType<typeof setInterval> | undefined
+
+function stopTyping() {
+  if (typingTimer)
+    clearInterval(typingTimer)
+  typingTimer = undefined
+}
+
+function login() {
+  if (loggingIn.value || sessionOpen.value)
+    return
+  stopTyping()
+  typed.value = PASSWORD.length
+  loggingIn.value = true
+  setTimeout(() => {
+    sessionOpen.value = true
+    loggingIn.value = false
+    welcome()
+  }, reducedMotion.value ? 0 : 450)
+}
+
+function startTyping() {
+  if (reducedMotion.value) {
+    typed.value = PASSWORD.length
+    return
+  }
+  typed.value = 0
+  typingTimer = setInterval(() => {
+    typed.value += 1
+    if (typed.value >= PASSWORD.length)
+      login()
+  }, 70)
+}
+
+function logout() {
+  startMenu.value = false
+  windows.value = []
+  sessionOpen.value = false
+  startTyping()
+}
+
+onMounted(() => {
+  if (!sessionOpen.value)
+    startTyping()
+})
+onBeforeUnmount(stopTyping)
+
+const desktop = ref<HTMLElement | null>(null)
+const { width: deskWidth, height: deskHeight } = useElementSize(desktop)
+/** Windows float only when there is room for them. */
+const fill = computed(() => deskWidth.value < 640 || deskHeight.value < 400)
+
+const sizes: Record<AppId, { width: number, height: number }> = {
+  messenger: { width: 760, height: 520 },
+  mail: { width: 700, height: 480 },
+  trash: { width: 420, height: 320 },
+}
+
+const apps = computed(() => [
+  {
+    id: 'messenger' as const,
+    icon: 'i-carbon:chat',
+    tile: 'bg-sky-500',
+    label: t('components.pc.Screen.apps.messenger'),
+    badge: bar.unreadChats,
+  },
+  {
+    id: 'mail' as const,
+    icon: 'i-carbon:email',
+    tile: 'bg-rose-500',
+    label: t('components.pc.Screen.apps.mail'),
+    badge: bar.unreadMails,
+  },
+  {
+    id: 'counter' as const,
+    icon: 'i-game-icons:beer-stein',
+    tile: 'bg-amber-500',
+    label: t('components.pc.Screen.apps.counter'),
+    badge: bar.groupUnread,
+  },
+  {
+    id: 'trash' as const,
+    icon: 'i-carbon:trash-can',
+    tile: 'bg-gray-500',
+    label: t('components.pc.Screen.apps.trash'),
+    badge: 0,
+  },
+])
+
+const titles = computed<Record<AppId, { title: string, icon: string }>>(() => ({
+  messenger: {
+    title: t('components.pc.Screen.apps.messenger'),
+    icon: 'i-carbon:chat',
+  },
+  mail: {
+    title: t('components.pc.Screen.apps.mail'),
+    icon: 'i-carbon:email',
+  },
+  trash: {
+    title: t('components.pc.Screen.apps.trash'),
+    icon: 'i-carbon:trash-can',
+  },
+}))
+
+let topZ = 10
+const focused = computed(() => windows.value
+  .filter(w => !w.minimized)
+  .reduce<PcWindow | undefined>((top, w) => !top || w.z > top.z
+    ? w
+    : top, undefined))
+
+function size(app: AppId) {
+  const base = sizes[app]
+  return {
+    width: Math.min(base.width, Math.max(280, deskWidth.value - 24)),
+    height: Math.min(base.height, Math.max(240, deskHeight.value - 24)),
+  }
+}
+
+function clamp(app: AppId, x: number, y: number) {
+  const { width } = size(app)
+  return {
+    x: Math.round(Math.min(Math.max(x, 96 - width), deskWidth.value - 96)),
+    y: Math.round(Math.min(Math.max(y, 0), deskHeight.value - 36)),
+  }
+}
+
+function focus(win: PcWindow) {
+  win.minimized = false
+  if (win.z !== topZ)
+    win.z = ++topZ
+}
+
+/** Chat to open in the messenger once it is mounted. */
+const messengerTarget = ref<string | null>(null)
+let messenger: { open: (id: string) => void } | null = null
+function setMessenger(el: unknown) {
+  messenger = el as typeof messenger
+}
+
+function openApp(app: AppId, chat?: string) {
+  startMenu.value = false
+  const existing = windows.value.find(w => w.app === app)
+  if (existing) {
+    focus(existing)
+  }
+  else {
+    const { width, height } = size(app)
+    const offset = windows.value.length * 28
+    windows.value.push({
+      app,
+      ...clamp(app, (deskWidth.value - width) / 2 + offset, Math.max(8, (deskHeight.value - height) / 2 - 16) + offset),
+      z: ++topZ,
+      minimized: false,
+    })
+  }
+  if (app === 'messenger' && chat) {
+    if (existing)
+      nextTick(() => messenger?.open(chat))
+    else
+      messengerTarget.value = chat
+  }
+}
+
+function launch(id: AppId | 'counter') {
+  if (id === 'counter')
+    openApp('messenger', 'group')
+  else
+    openApp(id)
+}
+
+function close(win: PcWindow) {
+  windows.value = windows.value.filter(w => w !== win)
+  if (win.app === 'messenger')
+    messengerTarget.value = null
+}
+
+function move(win: PcWindow, x: number, y: number) {
+  Object.assign(win, clamp(win.app, x, y))
+}
+
+/** Taskbar button: brings the window up, or hides it when it is on top. */
+function toggle(win: PcWindow) {
+  if (focused.value === win)
+    win.minimized = true
+  else
+    focus(win)
+}
+
+/* ---------- Start menu ---------- */
+
+const startRef = ref<HTMLElement | null>(null)
+onClickOutside(startRef, () => {
+  startMenu.value = false
+})
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && startMenu.value) {
+    startMenu.value = false
+    event.stopPropagation()
+  }
+}
+
+/* ---------- Notifications ---------- */
+
+interface Notice {
+  id: number
+  title: string
+  text: string
+  icon: string
+  open: () => void
+}
+const notices = ref<Notice[]>([])
+let noticeId = 0
+
+function notify(notice: Omit<Notice, 'id'>) {
+  const id = ++noticeId
+  notices.value = [
+    ...notices.value.slice(-2),
+    { ...notice, id },
+  ]
+  setTimeout(dismiss, 6000, id)
+}
+function dismiss(id: number) {
+  notices.value = notices.value.filter(n => n.id !== id)
+}
+
+function welcome() {
+  const count = bar.unreadChats + bar.unreadMails
+  if (!count)
+    return
+  notify({
+    title: t('components.pc.Screen.welcome', { name: pseudo.value }),
+    text: t('components.pc.Screen.unread', { n: count }, count),
+    icon: 'i-carbon:notification',
+    open: () => openApp(bar.unreadChats ? 'messenger' : 'mail'),
+  })
+}
+
+const pendingIds = computed(() => bar.contacts.filter(c => c.pendingId).map(c => c.pendingId!))
+watch(pendingIds, (ids, before) => {
+  if (!sessionOpen.value)
+    return
+  for (const id of ids.filter(id => !before.includes(id))) {
+    const contact = bar.contacts.find(c => c.pendingId === id)
+    if (!contact)
+      continue
+    notify({
+      title: contact.patron.character.name,
+      text: t('components.pc.Screen.newMessage'),
+      icon: 'i-carbon:chat',
+      open: () => openApp('messenger', contact.patron.id),
+    })
+  }
+})
+
+const mailIds = computed(() => bar.inbox.map(m => m.mail.id))
+watch(mailIds, (ids, before) => {
+  if (!sessionOpen.value)
+    return
+  for (const id of ids.filter(id => !before.includes(id))) {
+    const mail = bar.inbox.find(m => m.mail.id === id)?.mail
+    if (!mail || mail.spam)
+      continue
+    notify({
+      title: t('components.pc.Screen.newMail'),
+      text: t(mail.subject),
+      icon: 'i-carbon:email',
+      open: () => openApp('mail'),
+    })
+  }
+})
+
+/* ---------- Taskbar ---------- */
+
+const now = ref(Date.now())
+useIntervalFn(() => {
+  now.value = Date.now()
+}, 15_000)
+const clock = computed(() => chatTime.time(now.value))
+const date = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'short' }).format(now.value))
+const drunkLabel = computed(() => t(`components.bar.DrunkChip.levels.${bar.drunkLevel}`))
+
+/* ---------- Trash ---------- */
+
+const trashFiles = [
+  'program',
+  'apology',
+  'tab',
+  'holidays',
+] as const
+const trashRefused = ref(false)
+</script>
+
+<template>
+  <div
+    class="relative h-full min-h-0 w-full flex flex-col overflow-hidden rounded-xl bg-gray-900 bg-cover bg-center text-gray-900 dark:text-gray-100"
+    :style="{ backgroundImage: wallpaper }"
+    @keydown="onKeydown"
+  >
+    <!-- Login -->
+    <div
+      v-if="!sessionOpen"
+      class="flex flex-1 flex-col items-center justify-center gap-3 bg-black/35 p-4 text-white backdrop-blur-sm"
+    >
+      <span class="h-24 w-24 flex items-center justify-center border-4 border-white/80 rounded-full bg-white/20 shadow-lg">
+        <span class="i-carbon:user-avatar-filled h-16 w-16" aria-hidden="true" />
+      </span>
+      <p class="text-2xl font-bold drop-shadow">
+        {{ pseudo }}
+      </p>
+      <form class="flex flex-col items-center gap-2" @submit.prevent="login">
+        <label class="sr-only" for="pc-password">{{ t('components.pc.Screen.password') }}</label>
+        <div class="flex items-center overflow-hidden border border-white/60 rounded-lg bg-white/90 text-gray-900 shadow">
+          <input
+            id="pc-password"
+            type="password"
+            readonly
+            class="w-48 bg-transparent px-3 py-2 text-lg tracking-widest outline-none"
+            :value="PASSWORD.slice(0, typed)"
+            aria-describedby="pc-password-hint"
+          >
+          <button
+            type="submit"
+            class="h-11 w-11 flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-white"
+            :disabled="loggingIn"
+            :aria-label="t('components.pc.Screen.login')"
+          >
+            <span v-if="loggingIn" class="i-carbon:circle-dash h-5 w-5 animate-spin" aria-hidden="true" />
+            <span v-else class="i-carbon:arrow-right h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <p id="pc-password-hint" class="max-w-xs text-center text-xs text-white/90 drop-shadow">
+          {{ loggingIn ? t('components.pc.Screen.loggingIn') : t('components.pc.Screen.hint', { password: PASSWORD }) }}
+        </p>
+      </form>
+    </div>
+
+    <!-- Desktop -->
+    <template v-else>
+      <div ref="desktop" class="relative min-h-0 flex-1">
+        <ul
+          class="absolute left-2 top-2 grid grid-flow-col grid-rows-[repeat(auto-fill,6rem)] gap-1"
+          style="max-height: calc(100% - 1rem)"
+          :aria-label="t('components.pc.Screen.desktop')"
+        >
+          <li v-for="app in apps" :key="app.id">
+            <button
+              type="button"
+              :aria-label="app.badge ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}` : app.label"
+              class="group h-24 w-20 flex flex-col items-center gap-1 rounded-lg p-1 text-white focus-visible:bg-white/25 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+              @click="launch(app.id)"
+            >
+              <span class="relative h-12 w-12 flex items-center justify-center rounded-xl shadow-lg ring-2 ring-white/40" :class="app.tile">
+                <span class="h-7 w-7" :class="app.icon" aria-hidden="true" />
+                <span
+                  v-if="app.badge"
+                  class="absolute min-w-5 rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-5 ring-2 ring-white -right-2 -top-2"
+                >
+                  {{ app.badge }}
+                </span>
+              </span>
+              <span class="[text-shadow:0_1px_2px_rgb(0_0_0/0.9)] line-clamp-2 text-center text-xs font-semibold leading-tight">
+                {{ app.label }}
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <PcWindow
+          v-for="win in windows"
+          v-show="!win.minimized"
+          :key="win.app"
+          :title="titles[win.app].title"
+          :icon="titles[win.app].icon"
+          :fill="fill"
+          :x="win.x"
+          :y="win.y"
+          v-bind="size(win.app)"
+          :z="win.z"
+          :active="focused === win"
+          @focus="focus(win)"
+          @minimize="win.minimized = true"
+          @close="close(win)"
+          @move="(x: number, y: number) => move(win, x, y)"
+        >
+          <PcMessenger
+            v-if="win.app === 'messenger'"
+            :ref="setMessenger"
+            :village-id="villageId"
+            :initial="messengerTarget"
+          />
+          <PcMail v-else-if="win.app === 'mail'" />
+          <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
+            <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">
+              <li v-for="file in trashFiles" :key="file" class="flex items-center gap-2 py-1.5">
+                <span class="i-carbon:document h-5 w-5 shrink-0 text-gray-500" aria-hidden="true" />
+                <span class="min-w-0 flex flex-1 flex-col">
+                  <span class="truncate text-xs font-mono">{{ t(`components.pc.Screen.trash.${file}.name`) }}</span>
+                  <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t(`components.pc.Screen.trash.${file}.note`) }}</span>
+                </span>
+              </li>
+            </ul>
+            <div class="mt-auto flex flex-col items-end gap-1">
+              <UiButton size="sm" variant="outline" tone="neutral" native-type="button" @click="trashRefused = true">
+                <span class="i-carbon:trash-can" aria-hidden="true" />
+                {{ t('components.pc.Screen.trash.empty') }}
+              </UiButton>
+              <p v-if="trashRefused" class="text-right text-xs text-gray-600 dark:text-gray-300" role="status">
+                {{ t('components.pc.Screen.trash.refused') }}
+              </p>
+            </div>
+          </div>
+        </PcWindow>
+
+        <!-- Notifications -->
+        <ul class="pointer-events-none absolute bottom-2 right-2 z-[1000] w-72 flex flex-col gap-2" aria-live="polite">
+          <li
+            v-for="n in notices"
+            :key="n.id"
+            class="pointer-events-auto flex items-start gap-2 border border-gray-200 rounded-lg bg-white/95 p-2 shadow-xl dark:border-gray-700 dark:bg-gray-800/95"
+          >
+            <button
+              type="button"
+              class="min-w-0 flex flex-1 items-start gap-2 text-left focus-visible:outline-2 focus-visible:outline-blue-500"
+              @click="n.open(); dismiss(n.id)"
+            >
+              <span class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" :class="n.icon" aria-hidden="true" />
+              <span class="min-w-0 flex flex-col">
+                <span class="truncate text-sm font-bold">{{ n.title }}</span>
+                <span class="line-clamp-2 text-xs text-gray-600 dark:text-gray-300">{{ n.text }}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="h-6 w-6 flex shrink-0 items-center justify-center rounded text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700"
+              :aria-label="t('components.pc.Window.close')"
+              @click="dismiss(n.id)"
+            >
+              <span class="i-carbon:close h-4 w-4" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Taskbar -->
+      <footer class="relative z-[1001] h-11 flex shrink-0 items-center gap-1 border-t border-white/10 bg-gray-900/85 px-1 text-white backdrop-blur">
+        <div ref="startRef" class="relative">
+          <button
+            type="button"
+            class="h-9 flex items-center gap-1.5 rounded-md from-green-500 to-green-700 bg-gradient-to-b px-2.5 text-sm font-bold italic shadow focus-visible:outline-2 focus-visible:outline-white hover:brightness-110"
+            :aria-expanded="startMenu"
+            aria-haspopup="menu"
+            @click="startMenu = !startMenu"
+          >
+            <span class="i-mdi:emoticon-poop h-5 w-5" aria-hidden="true" />
+            {{ t('components.pc.Screen.start') }}
+          </button>
+          <div
+            v-if="startMenu"
+            class="absolute bottom-11 left-0 w-60 overflow-hidden border border-gray-300 rounded-lg bg-white text-gray-900 shadow-2xl dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+            role="menu"
+          >
+            <div class="flex items-center gap-2 from-blue-700 to-sky-500 bg-gradient-to-r px-3 py-2 text-white">
+              <span class="i-carbon:user-avatar-filled h-8 w-8" aria-hidden="true" />
+              <span class="truncate font-bold">{{ pseudo }}</span>
+            </div>
+            <button
+              v-for="app in apps"
+              :key="app.id"
+              type="button"
+              role="menuitem"
+              class="w-full flex items-center gap-2 px-3 py-2 text-left text-sm focus-visible:bg-blue-100 hover:bg-blue-50 focus-visible:outline-none dark:focus-visible:bg-gray-700 dark:hover:bg-gray-700"
+              @click="launch(app.id)"
+            >
+              <span class="h-7 w-7 flex items-center justify-center rounded-lg text-white" :class="app.tile">
+                <span class="h-4 w-4" :class="app.icon" aria-hidden="true" />
+              </span>
+              <span class="flex-1">{{ app.label }}</span>
+              <span v-if="app.badge" class="rounded-full bg-red-600 px-1.5 text-[11px] text-white font-bold">{{ app.badge }}</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              class="w-full flex items-center gap-2 border-t border-gray-200 px-3 py-2 text-left text-sm dark:border-gray-700 focus-visible:bg-red-100 hover:bg-red-50 focus-visible:outline-none dark:hover:bg-red-900/30"
+              @click="logout"
+            >
+              <span class="i-carbon:power h-5 w-5 text-red-600" aria-hidden="true" />
+              {{ t('components.pc.Screen.logout') }}
+            </button>
+          </div>
+        </div>
+
+        <ul class="min-w-0 flex flex-1 items-center gap-1 overflow-x-auto" :aria-label="t('components.pc.Screen.openApps')">
+          <li v-for="win in windows" :key="win.app" class="min-w-0">
+            <button
+              type="button"
+              class="h-9 max-w-40 min-w-0 flex items-center gap-1.5 rounded-md px-2 text-sm hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+              :class="focused === win ? 'bg-white/20 shadow-[inset_0_-2px_0_rgb(96_165_250)]' : ''"
+              :aria-pressed="focused === win"
+              @click="toggle(win)"
+            >
+              <span class="h-4 w-4 shrink-0" :class="titles[win.app].icon" aria-hidden="true" />
+              <span class="hidden truncate sm:inline">{{ titles[win.app].title }}</span>
+              <span class="sr-only sm:hidden">{{ titles[win.app].title }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="flex shrink-0 items-center gap-2 px-1 text-xs">
+          <button
+            v-if="bar.drunkLevel > 0"
+            type="button"
+            class="flex items-center gap-1 rounded px-1 py-0.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+            :title="t('components.pc.Screen.drunk', { level: drunkLabel })"
+            :aria-label="t('components.pc.Screen.drunk', { level: drunkLabel })"
+            @click="bar.soberUp()"
+          >
+            <span class="i-game-icons:beer-stein h-4 w-4 text-amber-400" aria-hidden="true" />
+            <span class="hidden sm:inline">{{ drunkLabel }}</span>
+          </button>
+          <span class="i-carbon:wifi h-4 w-4" :title="t('components.pc.Screen.wifi')" role="img" :aria-label="t('components.pc.Screen.wifi')" />
+          <time class="flex flex-col items-end leading-tight tabular-nums" :title="date">
+            <span>{{ clock }}</span>
+            <span class="hidden text-[10px] opacity-75 sm:inline">{{ date }}</span>
+          </time>
+        </div>
+      </footer>
+    </template>
+  </div>
+</template>

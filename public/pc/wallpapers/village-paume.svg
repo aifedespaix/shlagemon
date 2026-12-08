@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Parodie des vagues dégradées de macOS, avec un palmier qui a l'air paumé. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".5" stop-color="#ff4d8d"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d1b8a"/><stop offset="1" stop-color="#e0447a"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#5a1fb8"/></linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0f4f"/><stop offset="1" stop-color="#3b2bbf"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <path d="M0 520 C300 380 600 640 900 520 S1400 360 1600 460 V1000 H0Z" fill="url(#w2)"/>
+  <path d="M0 640 C350 520 650 760 1000 640 S1450 520 1600 600 V1000 H0Z" fill="url(#w1)"/>
+  <path d="M0 790 C300 700 700 880 1100 780 S1500 720 1600 760 V1000 H0Z" fill="url(#w3)"/>
+  <g fill="#14092e" transform="translate(1240 360) rotate(18)">
+    <path d="M0 0 q-12 160 20 330 l-16 2 q-30 -170 -18 -332z"/>
+    <path d="M-2 2 q-110 -40 -190 30 q85 -10 190 -18z M2 0 q110 -60 200 0 q-95 -10 -200 6z M0 4 q-30 -110 -150 -110 q90 40 150 112z"/>
+  </g>
+</svg>

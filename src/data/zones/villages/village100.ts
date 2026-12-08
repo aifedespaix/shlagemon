@@ -98,7 +98,7 @@ export const village100: Zone = {
     bar: {
       id: 'bar',
       type: 'bar',
-      label: 'Bar',
+      label: 'Cybercafé',
       position: { lat: -150, lng: 130 },
     },
   },

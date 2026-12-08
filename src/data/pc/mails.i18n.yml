@@ -1,0 +1,84 @@
+fr:
+  welcome:
+    subject: Bienvenue au Cyber Balkanaille
+    body1: Ton compte est créé. Identifiant, ton nom. Mot de passe, motdepasse123, comme tout le monde. C'est plus simple pour les contrôles fiscaux.
+    body2: "Règlement du cyber : 1. Le cyber est au nom de ma femme. 2. Les verres se paient au comptoir, en liquide de préférence. 3. Si un inspecteur demande, tu ne m'as jamais vu."
+    body3: Mes habitués vont t'écrire sur Shlag Messenger. Ils racontent n'importe quoi, mais je corrige derrière, gratuitement. C'est mon côté social. Ci-joint un bon pour ta première tournée.
+    attachment: bon_tournee_offerte.pdf
+  pascal-plateau:
+    subject: "Invitation : L'Heure des Shlags, ce soir en direct"
+    body1: Tu m'as battu en direct, alors on t'invite. Tu auras trente secondes pour parler. Moi, deux heures pour te couper la parole.
+    body2: 'Thème du débat : est-ce que les Shlagémons sauvages sont trop nombreux ? Tu es pour, ou tu es pour ?'
+    body3: Ci-joint ton défraiement. Ne le dépense pas en climatisation, la canicule n'existe pas.
+    attachment: defraiement_plateau.pdf
+  androu-formation:
+    subject: Sors de la Matrice (-90 % ce soir seulement)
+    body1: Tu m'as battu. Ça prouve une chose. T'as du potentiel. Gâché, mais du potentiel.
+    body2: Ma formation Top Shlag, c'est 49,99 par mois, résiliable par courrier recommandé envoyé en Roumanie. Mon avocat le réceptionne.
+    body3: 'PS : rase-toi la tête avant le premier module. Les cheveux ralentissent le mindset.'
+  siphanus-exclu:
+    subject: '🔥 EXCLU : la date de la prochaine Switch (CONFIRMÉ*)'
+    body1: Salut la shlagcommu ! Mes sources sont formelles, la prochaine Switch sort bientôt. Très bientôt. Ou plus tard.
+    body2: Pour avoir la date exacte, abonne-toi à mon offre Premium à 9,99 par mois. Code promo SIPHANUS pour -5 %.
+    body3: '*Confirmé par moi. Source : moi. Lâche un pouce.'
+  filou-costume:
+    subject: Merci pour le costume
+    body1: Cher ami, je tenais à vous remercier pour le costume que vous m'avez offert. Je ne me souviens pas que vous me l'ayez offert, mais je l'ai sur le dos, donc c'est que c'est vrai.
+    body2: Si un juge vous pose la question, c'était un cadeau, entre amis. Mon épouse vous enverra un mot de remerciement. Elle est très occupée, elle travaille énormément pour moi.
+  prince-heritage:
+    from: Prince Patrick de Levallois
+    subject: URGENT – héritage de 12 millions de Shlagidolars
+    body1: Cher ami, je suis un prince dont la fortune est bloquée au Liechtenstein, pour raisons de santé.
+    body2: Envoie-moi le code de ta carte et ton mot de passe (motdepasse123, je l'ai déjà) et je te reverse la moitié. Enfin, une partie. Enfin, mon amitié.
+    body3: "PS : n'en parle pas à ma femme. Tout est à son nom."
+  trompe-tribunal:
+    subject: 'Fwd: Convocation au tribunal (TRÈS FAUSSE)'
+    body1: Je t'envoie ça par erreur. Ou pas. C'est une fausse convocation, la plus fausse de toutes, tout le monde le dit.
+    body2: Si tu y vas à ma place, je te gracie. Tu n'as rien fait ? Je te gracie quand même. J'adore gracier.
+    body3: "--- Message transféré --- M. D. Trompe est convoqué pour la quatre-vingt-douzième fois. Merci de venir cette fois avec un avocat qui n'est pas lui-même en prison."
+  muscle-x:
+    subject: Ton compte X est suspendu
+    body1: Ton compte a été suspendu pour avoir battu le propriétaire de la plateforme. C'est de la liberté d'expression. La mienne.
+    body2: Pour le réactiver, passe à X Premium. La coche bleue, 8 Shlagidolars par mois, et le droit de me répondre (en sourdine).
+en:
+  welcome:
+    subject: Welcome to Cyber Balkanaille
+    body1: Your account is ready. Login, your name. Password, password123, like everyone. It makes tax audits easier.
+    body2: "House rules: 1. The cyber café is in my wife's name. 2. Drinks are paid at the counter, cash preferred. 3. If an inspector asks, you've never seen me."
+    body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
+    attachment: free_round_voucher.pdf
+  pascal-plateau:
+    subject: 'Invitation: The Shlag Hour, live tonight'
+    body1: You beat me live on air, so we're inviting you. You'll get thirty seconds to talk. I'll get two hours to interrupt you.
+    body2: "Tonight's debate: are there too many wild Shlagémons? Are you for, or for?"
+    body3: Attached are your expenses. Don't spend them on air conditioning, heatwaves don't exist.
+    attachment: studio_expenses.pdf
+  androu-formation:
+    subject: Escape the Matrix (-90% tonight only)
+    body1: You beat me. That proves one thing. You've got potential. Wasted, but potential.
+    body2: My Top Shlag course is 49.99 a month, cancellable by registered letter sent to Romania. My lawyer signs for it.
+    body3: 'PS: shave your head before the first module. Hair slows down the mindset.'
+  siphanus-exclu:
+    subject: '🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)'
+    body1: Hey shlag fam! My sources are certain, the next Switch is coming soon. Very soon. Or later.
+    body2: For the exact date, subscribe to my Premium plan at 9.99 a month. Promo code SIPHANUS for 5% off.
+    body3: '*Confirmed by me. Source: me. Smash that like.'
+  filou-costume:
+    subject: Thank you for the suit
+    body1: Dear friend, I wanted to thank you for the suit you gave me. I don't remember you giving it to me, but I'm wearing it, so it must be true.
+    body2: If a judge asks, it was a gift, between friends. My wife will send you a thank-you note. She's very busy, she works a great deal for me.
+  prince-heritage:
+    from: Prince Patrick of Levallois
+    subject: URGENT – inheritance of 12 million Shlagidolars
+    body1: Dear friend, I am a prince whose fortune is frozen in Liechtenstein, for health reasons.
+    body2: Send me your card number and your password (password123, I already have it) and I'll give you half. Well, a share. Well, my friendship.
+    body3: "PS: don't tell my wife. Everything is in her name."
+  trompe-tribunal:
+    subject: 'Fwd: Court summons (VERY FAKE)'
+    body1: I'm sending you this by mistake. Or not. It's a fake summons, the fakest of all, everybody says so.
+    body2: If you go in my place, I'll pardon you. You did nothing? I'll pardon you anyway. I love pardoning.
+    body3: '--- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.'
+  muscle-x:
+    subject: Your X account is suspended
+    body1: Your account was suspended for beating the owner of the platform. That's free speech. Mine.
+    body2: To restore it, get X Premium. The blue check, 8 Shlagidolars a month, and the right to reply to me (muted).

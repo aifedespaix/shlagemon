@@ -1,0 +1,72 @@
+fr:
+  guest: Invité
+  password: Mot de passe
+  login: Se connecter
+  loggingIn: Connexion en cours…
+  hint: 'Mot de passe du cyber : {password}. Comme partout depuis 2004.'
+  desktop: Bureau
+  start: Shlagdows
+  logout: Se déconnecter
+  openApps: Fenêtres ouvertes
+  welcome: Bienvenue, {name}
+  unread: '{n} message non lu | {n} messages non lus'
+  newMessage: T'a envoyé un message.
+  newMail: Nouveau mail
+  drunk: '{level}. Touche pour boire un café et dessaouler.'
+  wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
+  apps:
+    messenger: Shlag Messenger
+    mail: Shlagmail
+    counter: Le Comptoir
+    trash: Corbeille
+  trash:
+    program:
+      name: programme_economique_v12_FINAL_vraiment.docx
+      note: 0 Ko. Comme d'habitude.
+    apology:
+      name: excuses_publiques_brouillon.txt
+      note: Jamais envoyé. Jamais servi.
+    tab:
+      name: ardoise_gege_2019-2026.xlsx
+      note: Ouvert par erreur par le patron. Refermé en pleurant.
+    holidays:
+      name: photos_vacances_moscou.zip
+      note: Supprimé « par sécurité ».
+    empty: Vider la corbeille
+    refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
+en:
+  guest: Guest
+  password: Password
+  login: Log in
+  loggingIn: Logging in…
+  hint: 'Cybercafé password: {password}. Same as everywhere since 2004.'
+  desktop: Desktop
+  start: Shlagdows
+  logout: Log out
+  openApps: Open windows
+  welcome: Welcome, {name}
+  unread: '{n} unread message | {n} unread messages'
+  newMessage: Sent you a message.
+  newMail: New mail
+  drunk: '{level}. Tap to drink a coffee and sober up.'
+  wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
+  apps:
+    messenger: Shlag Messenger
+    mail: Shlagmail
+    counter: The Counter
+    trash: Recycle Bin
+  trash:
+    program:
+      name: economic_program_v12_FINAL_really.docx
+      note: 0 KB. As usual.
+    apology:
+      name: public_apology_draft.txt
+      note: Never sent. Never used.
+    tab:
+      name: gege_tab_2019-2026.xlsx
+      note: Opened by mistake by the owner. Closed in tears.
+    holidays:
+      name: moscow_holiday_pics.zip
+      note: Deleted "for security reasons".
+    empty: Empty the bin
+    refused: The bin refuses to empty itself. It too clings to its old ideas.

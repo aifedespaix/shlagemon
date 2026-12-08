@@ -80,6 +80,11 @@ export interface BarTalk {
   readonly isUnlocked?: (ctx: BarContext) => boolean
   /** Whether the talk helps the player right now: the patron gets a tip badge. */
   readonly isRelevant?: (ctx: BarContext) => boolean
+  /**
+   * Every version `conversation` can return, when it is a function: a
+   * version received earlier stays readable in the chat history.
+   */
+  readonly variants?: readonly BarConversation[]
 }
 
 /**

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Parodie de la galaxie violette du chat de 2007, traversée par une fusée qui rate Mars. -->
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#2a0f5c"/><stop offset=".7" stop-color="#0d0524"/><stop offset="1" stop-color="#030108"/></radialGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6bd5" stop-opacity="0"/><stop offset=".5" stop-color="#b86bff" stop-opacity=".9"/><stop offset="1" stop-color="#5ec8f2" stop-opacity="0"/></linearGradient>
+    <radialGradient id="mars" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#a0391c"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M-100 900 C300 500 700 700 900 300 S1400 100 1700 -50 L1700 80 C1400 220 1000 380 900 520 S300 760 -100 1000Z" fill="url(#aurora)"/>
+  <g fill="#fff">
+    <circle cx="100" cy="90" r="2"/><circle cx="300" cy="260" r="3"/><circle cx="520" cy="120" r="2"/><circle cx="700" cy="330" r="2"/><circle cx="880" cy="70" r="3"/>
+    <circle cx="1020" cy="220" r="2"/><circle cx="1180" cy="90" r="2"/><circle cx="1500" cy="160" r="3"/><circle cx="1400" cy="420" r="2"/><circle cx="160" cy="520" r="2"/>
+    <circle cx="420" cy="640" r="3"/><circle cx="640" cy="900" r="2"/><circle cx="980" cy="780" r="2"/><circle cx="1560" cy="860" r="2"/><circle cx="60" cy="900" r="3"/>
+  </g>
+  <circle cx="1280" cy="700" r="180" fill="url(#mars)" stroke="#2a0c05" stroke-width="8"/>
+  <g transform="translate(560 420) rotate(-120)" stroke="#111" stroke-width="6">
+    <path d="M0 -120 q50 50 50 140 v70 h-100 v-70 q0 -90 50 -140z" fill="#eee"/>
+    <circle cx="0" cy="-20" r="22" fill="#5ec8f2"/>
+    <path d="M-50 50 l-40 60 h40z M50 50 l40 60 h-40z" fill="#e8463b"/>
+    <path d="M-30 90 q30 100 60 0z" fill="#ffb347"/>
+  </g>
+</svg>

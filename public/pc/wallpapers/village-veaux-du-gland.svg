@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Parodie de la colline verte la plus célèbre des années 2000, avec une vache. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fd6"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fcf3a"/><stop offset="1" stop-color="#2f8a1c"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".9">
+    <ellipse cx="300" cy="200" rx="140" ry="40"/><ellipse cx="380" cy="180" rx="90" ry="45"/>
+    <ellipse cx="1150" cy="140" rx="170" ry="38"/><ellipse cx="1240" cy="120" rx="100" ry="40"/>
+  </g>
+  <path d="M0 640 C300 520 700 520 1000 600 S1450 720 1600 650 V1000 H0Z" fill="url(#hill)"/>
+  <path d="M0 800 C400 720 900 760 1600 820 V1000 H0Z" fill="#3c9b24"/>
+  <g transform="translate(1120 690)" stroke="#111" stroke-width="5">
+    <rect x="0" y="0" width="150" height="80" rx="30" fill="#fff"/>
+    <circle cx="40" cy="30" r="16" fill="#111" stroke="none"/><circle cx="100" cy="50" r="12" fill="#111" stroke="none"/>
+    <rect x="140" y="-25" width="60" height="55" rx="18" fill="#fff"/>
+    <circle cx="185" cy="-2" r="5" fill="#111" stroke="none"/>
+    <path d="M20 80v45M50 80v45M110 80v45M135 80v45" fill="none"/>
+    <path d="M200 20 q14 6 22 -4" fill="none"/>
+  </g>
+</svg>

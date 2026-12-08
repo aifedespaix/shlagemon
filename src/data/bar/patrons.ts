@@ -145,22 +145,21 @@ function nearBallCap(ctx: BarContext): boolean {
 /** François Filou's Multi-EXP talk, adapted to whether it is unlocked. */
 function multiExpTalk(): BarTalk {
   const base = key('francois-filou', 'multiexp')
+  const variants = (['locked', 'unlocked'] as const).map((variant): BarConversation => ({
+    id: `francois-filou-multiexp-${variant}`,
+    lines: [
+      ...lines(base, [undefined, undefined]),
+      { text: `${base}.${variant}.tip1`, speaker: balkanaille },
+      { text: `${base}.${variant}.tip2`, speaker: balkanaille },
+    ],
+    choices: [
+      choice(base, 'job', [undefined]),
+    ],
+  }))
   return {
     isRelevant: ctx => !ctx.multiExpUnlocked && ctx.highestLevel >= 30,
-    conversation: (ctx) => {
-      const variant = ctx.multiExpUnlocked ? 'unlocked' : 'locked'
-      return {
-        id: `francois-filou-multiexp-${variant}`,
-        lines: [
-          ...lines(base, [undefined, undefined]),
-          { text: `${base}.${variant}.tip1`, speaker: balkanaille },
-          { text: `${base}.${variant}.tip2`, speaker: balkanaille },
-        ],
-        choices: [
-          choice(base, 'job', [undefined]),
-        ],
-      }
-    },
+    conversation: ctx => variants[ctx.multiExpUnlocked ? 1 : 0],
+    variants,
   }
 }
 

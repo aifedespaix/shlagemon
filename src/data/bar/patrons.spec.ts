@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { resolveTalk, seatPatrons } from '~/stores/bar'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
+import { pendingConversation, resolveTalk, talksToDeliver } from '~/utils/pcChat'
 import { barNames } from './bars'
 import { barPatrons, barVillageOfKing } from './patrons'
 
@@ -65,8 +65,13 @@ function allKeys(): string[] {
   ]
 }
 
-function seat(ctx: BarContext, heard: Record<string, boolean>, id: string) {
-  return seatPatrons(barPatrons, ctx, heard).find(s => s.patron.id === id)
+function patron(id: string) {
+  return barPatrons.find(p => p.id === id)!
+}
+
+/** Stamps every id as delivered at the same time. */
+function stamp(ids: readonly string[]): Record<string, number> {
+  return Object.fromEntries(ids.map(id => [id, 1]))
 }
 
 describe('bar patrons', () => {
@@ -112,58 +117,57 @@ describe('bar patrons', () => {
   })
 })
 
-describe('seatPatrons', () => {
-  it('only seats a king once beaten, in their village', () => {
-    const ids = (ctx: BarContext) => seatPatrons(barPatrons, ctx, {}).map(s => s.patron.id)
-    expect(ids(context())).not.toContain('king-ravin-fesse-molle')
-    expect(ids(context({
+describe('patron chats', () => {
+  it('only lets a king write once beaten', () => {
+    const king = patron('king-ravin-fesse-molle')
+    expect(talksToDeliver(king, context(), {}, {})).toEqual([])
+    expect(talksToDeliver(king, context({
       isKingDefeated: id => id === 'ravin-fesse-molle',
-    }))).toContain('king-ravin-fesse-molle')
-    expect(ids(context({
-      villageId: 'village-paume',
-      isKingDefeated: id => id === 'ravin-fesse-molle',
-    }))).not.toContain('king-ravin-fesse-molle')
+    }), {}, {}))
+      .toEqual(['king-ravin-fesse-molle'])
   })
 
-  it('only seats François Filou from level 20', () => {
-    expect(seat(context({ highestLevel: 19 }), {}, 'francois-filou')).toBeUndefined()
-    expect(seat(context({ highestLevel: 20 }), {}, 'francois-filou')).toBeDefined()
+  it('only lets François Filou write from level 20', () => {
+    expect(talksToDeliver(patron('francois-filou'), context({ highestLevel: 19 }), {}, {})).toEqual([])
+    expect(talksToDeliver(patron('francois-filou'), context({ highestLevel: 20 }), {}, {})).toEqual(['francois-filou-intro'])
   })
 
-  it('puts patrons with a useful tip first and fully heard ones last', () => {
-    const seats = seatPatrons(barPatrons, context({ pendingKing: true }), { 'patrick-balkanaille-welcome': true })
-    expect(seats[0].patron.id).toBe('eric-zemmerde')
-    expect(seats[0].relevant).toBe(true)
-    expect(seats.at(-1)?.patron.id).toBe('patrick-balkanaille')
-    expect(seats.at(-1)?.unheard).toBe(false)
+  it('sends the next talk only once the previous one is read', () => {
+    const gerard = patron('gerard-despoivrieu')
+    const first = talksToDeliver(gerard, context(), {}, {})
+    expect(first).toEqual(['gerard-despoivrieu-intro'])
+    const delivered = stamp(first)
+    expect(talksToDeliver(gerard, context(), delivered, {})).toEqual([])
+    expect(pendingConversation(gerard, delivered, {})).toBe('gerard-despoivrieu-intro')
+    const heard = { 'gerard-despoivrieu-intro': true }
+    expect(talksToDeliver(gerard, context(), delivered, heard)).toEqual(['gerard-despoivrieu-balls'])
+    expect(pendingConversation(gerard, delivered, heard)).toBeUndefined()
   })
 
-  it('moves on to the next talk once one is heard', () => {
-    const first = seat(context(), {}, 'gerard-despoivrieu')!
-    expect(first.conversation.id).toBe('gerard-despoivrieu-intro')
-    expect(first.heardCount).toBe(0)
-    const next = seat(context(), { 'gerard-despoivrieu-intro': true }, 'gerard-despoivrieu')!
-    expect(next.conversation.id).toBe('gerard-despoivrieu-balls')
-    expect(next.heardCount).toBe(1)
-    expect(next.unlockedCount).toBe(2)
+  it('delivers at once the talks an older save already heard', () => {
+    const gerard = patron('gerard-despoivrieu')
+    const heard = { 'gerard-despoivrieu-intro': true }
+    expect(talksToDeliver(gerard, context(), {}, heard)).toEqual(['gerard-despoivrieu-intro', 'gerard-despoivrieu-balls'])
   })
 
-  it('unlocks the second talk of a king second talk fifteen levels after their zone', () => {
+  it('sends the second talk of a king fifteen levels after their zone', () => {
+    const king = patron('king-ravin-fesse-molle')
     const ctx = (highestLevel: number) => context({
       highestLevel,
       isKingDefeated: id => id === 'ravin-fesse-molle',
     })
+    const delivered = stamp(['king-ravin-fesse-molle'])
     const heard = { 'king-ravin-fesse-molle': true }
-    expect(seat(ctx(20), heard, 'king-ravin-fesse-molle')?.unheard).toBe(false)
-    expect(seat(ctx(200), heard, 'king-ravin-fesse-molle')?.conversation.id).toBe('king-ravin-fesse-molle-later')
+    expect(talksToDeliver(king, ctx(20), delivered, heard)).toEqual([])
+    expect(talksToDeliver(king, ctx(200), delivered, heard)).toEqual(['king-ravin-fesse-molle-later'])
   })
 
-  it('flags the Multi-EXP talk as new again once the Multi-EXP is unlocked', () => {
+  it('writes again about the Multi-EXP once it is unlocked', () => {
+    const filou = patron('francois-filou')
+    const delivered = stamp(['francois-filou-intro', 'francois-filou-multiexp-locked'])
     const heard = { 'francois-filou-intro': true, 'francois-filou-multiexp-locked': true }
-    const before = seat(context({ highestLevel: 30 }), heard, 'francois-filou')
-    const after = seat(context({ highestLevel: 30, multiExpUnlocked: true }), heard, 'francois-filou')
-    expect(before?.unheard).toBe(false)
-    expect(after?.unheard).toBe(true)
-    expect(after?.conversation.id).toBe('francois-filou-multiexp-unlocked')
+    expect(talksToDeliver(filou, context({ highestLevel: 30 }), delivered, heard)).toEqual([])
+    expect(talksToDeliver(filou, context({ highestLevel: 30, multiExpUnlocked: true }), delivered, heard))
+      .toEqual(['francois-filou-multiexp-unlocked'])
   })
 })
