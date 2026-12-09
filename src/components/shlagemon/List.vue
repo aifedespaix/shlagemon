@@ -235,7 +235,7 @@ watch(
           <UiButton
             v-if="isMainShlagedex && multiExpStore.unlocked"
             v-tooltip="t(multiExp.name)"
-            :aria-label="t(multiExp.name)"
+            :aria-label="`${t(multiExp.name)} (${multiExpStore.members.length}/${multiExpStore.slots})`"
             :class="{ 'saturate-0': !multiExpStore.members.length }"
             icon
             size="xs"
@@ -244,8 +244,8 @@ watch(
             @click="multiExpModal.open()"
           >
             <span :class="[multiExp.icon, multiExp.iconClass]" />
+            <MultiExpBadges corner />
           </UiButton>
-          <MultiExpBadges v-if="isMainShlagedex && multiExpStore.unlocked" class="shrink-0" />
         </div>
       </div>
     </template>
