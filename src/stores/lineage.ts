@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
-import { buildLineageIndex, getLineageStatus } from '~/utils/lineage'
+import { buildLineageIndex, getLineageStatus, knownSpeciesIds } from '~/utils/lineage'
 
 /**
  * Avancement du joueur dans les lignées évolutives : une lignée est complète
@@ -11,10 +11,17 @@ export const useLineageStore = defineStore('lineage', () => {
   const index = buildLineageIndex(allShlagemons)
   const ownedIds = computed(() => new Set(dex.shlagemons.map(m => m.base.id)))
 
+  /** Espèces découvertes (possédées, battues, pré-évolutions de possédées). */
+  const knownIds = computed(() => knownSpeciesIds(
+    allShlagemons,
+    ownedIds.value,
+    dex.shlagemons.flatMap(m => m.defeatedSpecies ?? []),
+  ))
+
   /** État de la lignée de l'espèce `baseId` (réactif au Shlagédex). */
   function statusOf(baseId: string) {
     return getLineageStatus(baseId, ownedIds.value, index)
   }
 
-  return { ownedIds, statusOf }
+  return { ownedIds, knownIds, statusOf }
 })

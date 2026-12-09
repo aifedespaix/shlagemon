@@ -15,7 +15,7 @@ fr:
     date: Première capture
     evolution: Proche d'évoluer
     legendary: Légendaire
-    lineage: Lignée (formes manquantes)
+    lineage: Lignée
 en:
   search: Search
   sortBy: Sort by
@@ -33,4 +33,4 @@ en:
     date: First capture
     evolution: Ready to evolve
     legendary: Legendary
-    lineage: Evolution line (missing forms)
+    lineage: Evolution line

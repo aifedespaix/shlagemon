@@ -120,3 +120,36 @@ export function getLineageStatus(
     complete: missing.length === 0,
   }
 }
+
+/**
+ * Espèces « découvertes » : possédées, déjà battues par un Shlagémon du joueur,
+ * ou pré-évolutions d'une espèce possédée (on y est forcément passé).
+ * Les évolutions d'une espèce possédée ne sont pas découvertes pour autant.
+ */
+export function knownSpeciesIds(
+  all: readonly BaseShlagemon[],
+  ownedIds: ReadonlySet<string>,
+  defeatedIds: Iterable<string> = [],
+): Set<string> {
+  const parents = new Map<string, string[]>()
+  for (const b of all) {
+    for (const evo of evolutionsOf(b)) {
+      const list = parents.get(evo.base.id) ?? []
+      list.push(b.id)
+      parents.set(evo.base.id, list)
+    }
+  }
+  const known = new Set<string>(defeatedIds)
+  const stack = [...ownedIds]
+  while (stack.length) {
+    const id = stack.pop()!
+    if (known.has(id) && !ownedIds.has(id))
+      continue
+    known.add(id)
+    for (const p of parents.get(id) ?? []) {
+      if (!known.has(p))
+        stack.push(p)
+    }
+  }
+  return known
+}

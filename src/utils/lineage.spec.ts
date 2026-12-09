@@ -1,7 +1,7 @@
 import type { BaseShlagemon } from '~/type'
 import { describe, expect, it } from 'vitest'
 import { allShlagemons } from '~/data/shlagemons'
-import { buildLineageIndex, getLineageStatus } from './lineage'
+import { buildLineageIndex, getLineageStatus, knownSpeciesIds } from './lineage'
 
 function mon(id: string, evolutions: BaseShlagemon[] = []): BaseShlagemon {
   return {
@@ -52,6 +52,13 @@ describe('lineage', () => {
 
   it('branches : il faut toutes les formes', () => {
     expect(getLineageStatus('eevee', new Set(['eevee', 'e1']), index).missing.map(m => m.id)).toEqual(['e2'])
+  })
+
+  it('découvertes : possédées, battues, pré-évolutions des possédées', () => {
+    const all = [c, b, a, e1, e2, eevee, solo]
+    const known = knownSpeciesIds(all, new Set(['c']), ['e1'])
+    expect([...known].sort()).toEqual(['a', 'b', 'c', 'e1'])
+    expect(knownSpeciesIds(all, new Set(['a'])).has('b')).toBe(false)
   })
 
   it('les données réelles : chaque espèce appartient à une lignée qui la contient', () => {

@@ -37,9 +37,10 @@ const summary = computed(() => {
         :class="owned.has(m.id) ? 'is-owned' : 'is-absent'"
       >
         <span class="h-7 w-7 shrink-0">
-          <ShlagemonImage :id="m.id" :alt="t(m.name)" class="h-full w-full object-contain" />
+          <ShlagemonImage v-if="lineage.knownIds.has(m.id)" :id="m.id" :alt="t(m.name)" class="h-full w-full object-contain" />
+          <span v-else class="h-full w-full flex items-center justify-center text-base" aria-hidden="true">?</span>
         </span>
-        <span class="truncate">{{ t(m.name) }}</span>
+        <span class="truncate">{{ lineage.knownIds.has(m.id) ? t(m.name) : t('components.shlagemon.detail.Lineage.unknown') }}</span>
         <span
           :class="owned.has(m.id) ? 'i-carbon-checkmark text-emerald-600 dark:text-emerald-400' : 'i-carbon-circle-dash opacity-60'"
           :aria-label="owned.has(m.id) ? t('components.shlagemon.detail.Lineage.owned') : t('components.shlagemon.detail.Lineage.notOwned')"
