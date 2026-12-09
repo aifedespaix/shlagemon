@@ -2084,6 +2084,24 @@ components:
       tooLong: Cible atteinte en {n} coups, il en faut {par} ou moins. Annule des coups ou recommence.
       perfect: Parfait ! {n} coups, le minimum.
       won: Gagné en {n} coups. Le minimum était {best}.
+    Picross:
+      levels:
+        '1': 5×5
+        '2': 10×10
+        '3': 12×12
+      grid: Grille de Picross
+      cell: 'Case {x}, {y} : {state}'
+      empty: vide
+      filled: pleine
+      crossed: barrée
+      tool: Outil
+      fill: Remplir
+      cross: Barrer
+      count: '{n} / {total} cases'
+      clear: Effacer
+      next: Autre grille
+      hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou outil Barrer pour noter une case vide.
+      won: Grille résolue !
   lootbox:
     Gift:
       rarity:

@@ -2077,6 +2077,24 @@ components:
       tooLong: Target reached in {n} moves, you need {par} or fewer. Undo some moves or restart.
       perfect: Perfect! {n} moves, the minimum.
       won: Won in {n} moves. The minimum was {best}.
+    Picross:
+      levels:
+        '1': 5×5
+        '2': 10×10
+        '3': 12×12
+      grid: Picross grid
+      cell: 'Cell {x}, {y}: {state}'
+      empty: empty
+      filled: filled
+      crossed: crossed
+      tool: Tool
+      fill: Fill
+      cross: Cross
+      count: '{n} / {total} cells'
+      clear: Clear
+      next: Another grid
+      hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or the Cross tool to note an empty cell.
+      won: Grid solved!
   lootbox:
     Gift:
       rarity:

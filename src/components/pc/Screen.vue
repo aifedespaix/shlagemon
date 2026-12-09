@@ -540,6 +540,7 @@ const trashRefused = ref(false)
           <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
           <PcMines v-else-if="win.app === 'mines'" />
           <PcRicochet v-else-if="win.app === 'ricochet'" />
+          <PcPicross v-else-if="win.app === 'picross'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
             <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">

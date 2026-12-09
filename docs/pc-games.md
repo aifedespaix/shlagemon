@@ -31,3 +31,7 @@ Piège UnoCSS : le build lit le code compilé des composants ; ne pas écrire de
 ## Ricochet Robots
 
 Plateau carré (8, 10, 12), 2 à 4 robots. Les puzzles sont générés depuis une graine puis vérifiés par un parcours en largeur : le meilleur score est connu. On gagne en amenant le robot étoile sur la cible en `meilleur + marge` coups (marge 3, 2, 1).
+
+## Picross
+
+Grilles 5×5, 10×10, 12×12. L'image est tirée d'une graine puis gardée seulement si la logique ligne par ligne suffit à la résoudre (aucun pari). La victoire se juge sur les indices des lignes et colonnes, pas sur l'image tirée : toute grille qui les respecte est valable. Dessin : toucher ou glisser pour remplir, outil « Barrer » ou clic droit pour noter une case vide.
