@@ -187,15 +187,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 /* Respect du prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  .snack-slide-enter-active,
-  .snack-slide-leave-active {
-    transition:
-      opacity 0.15s linear,
-      transform 0.15s linear;
-  }
-  .indeterminate-bar {
-    animation-duration: 2s;
-  }
+html.reduce-motion .snack-slide-enter-active,
+html.reduce-motion .snack-slide-leave-active {
+  transition:
+    opacity 0.15s linear,
+    transform 0.15s linear;
+}
+html.reduce-motion .indeterminate-bar {
+  animation-duration: 2s;
 }
 </style>

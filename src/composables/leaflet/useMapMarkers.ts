@@ -199,12 +199,12 @@ export function useMapMarkers(map: LeafletMap) {
 
     const entry = { marker, update, hovered: false }
 
-    marker.on('mouseover', () => {
+    marker.on('pointerover', () => {
       entry.hovered = true
       highlightActive()
     })
 
-    marker.on('mouseout', () => {
+    marker.on('pointerout', () => {
       entry.hovered = false
       highlightActive()
     })

@@ -76,9 +76,7 @@ onBeforeUnmount(() => window.clearTimeout(flashTimer))
     box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .xp-level-flash {
-    animation: none;
-  }
+html.reduce-motion .xp-level-flash {
+  animation: none;
 }
 </style>

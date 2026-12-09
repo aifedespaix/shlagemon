@@ -134,7 +134,7 @@ export default defineConfig({
           'logo.svg',
         ],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
-        navigateFallback: '/',
+        navigateFallback: '/index.html',
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'image',

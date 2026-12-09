@@ -519,16 +519,14 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
     padding: 4px 10px 8px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gauge-trail,
-  .gauge-fill,
-  .fine-fill {
-    transition: none;
-  }
-  .gauge-fill.low,
-  [class*='react-'],
-  .seal.pop {
-    animation: none;
-  }
+html.reduce-motion .gauge-trail,
+html.reduce-motion .gauge-fill,
+html.reduce-motion .fine-fill {
+  transition: none;
+}
+html.reduce-motion .gauge-fill.low,
+html.reduce-motion [class*='react-'],
+html.reduce-motion .seal.pop {
+  animation: none;
 }
 </style>

@@ -371,16 +371,4 @@ html.reduce-motion .ui-btn__spin {
   animation: none;
   border-style: dotted;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ui-btn {
-    transition: none;
-  }
-  .ui-btn:active:not(:disabled) {
-    transform: none;
-  }
-  .ui-btn__spin {
-    animation: none;
-    border-style: dotted;
-  }
-}
 </style>

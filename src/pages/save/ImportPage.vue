@@ -509,10 +509,8 @@ function onDropzoneKeydown(e: KeyboardEvent) {
 }
 
 /* Reduce motion for users preferring fewer animations */
-@media (prefers-reduced-motion: reduce) {
-  .fade-slide-enter-active,
-  .fade-slide-leave-active {
-    transition: none !important;
-  }
+html.reduce-motion .fade-slide-enter-active,
+html.reduce-motion .fade-slide-leave-active {
+  transition: none !important;
 }
 </style>

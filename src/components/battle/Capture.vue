@@ -889,32 +889,30 @@ defineExpose({ open })
     transform: scale(1.45);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .inviting .cap-icon,
-  .cap-quick.inviting .cap-icon,
-  .dots i,
-  .ping,
-  .fly-x,
-  .fly-y,
-  .ball-throw,
-  .ball-land,
-  .ball-shake,
-  .ball-caught .ball-body,
-  .ball-escape,
-  .to-ball,
-  .from-ball,
-  .burst {
-    animation: none;
-  }
-  /* Sans mouvement : le mon disparaît à l'entrée, apparaît à la sortie, sans transition. */
-  .to-ball {
-    opacity: 0;
-  }
-  .ping {
-    display: none;
-  }
-  .ball-escape {
-    opacity: 0;
-  }
+html.reduce-motion .inviting .cap-icon,
+html.reduce-motion .cap-quick.inviting .cap-icon,
+html.reduce-motion .dots i,
+html.reduce-motion .ping,
+html.reduce-motion .fly-x,
+html.reduce-motion .fly-y,
+html.reduce-motion .ball-throw,
+html.reduce-motion .ball-land,
+html.reduce-motion .ball-shake,
+html.reduce-motion .ball-caught .ball-body,
+html.reduce-motion .ball-escape,
+html.reduce-motion .to-ball,
+html.reduce-motion .from-ball,
+html.reduce-motion .burst {
+  animation: none;
+}
+/* Sans mouvement : le mon disparaît à l'entrée, apparaît à la sortie, sans transition. */
+html.reduce-motion .to-ball {
+  opacity: 0;
+}
+html.reduce-motion .ping {
+  display: none;
+}
+html.reduce-motion .ball-escape {
+  opacity: 0;
 }
 </style>
