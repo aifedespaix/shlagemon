@@ -113,7 +113,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
     background-color 0.15s,
     border-color 0.15s;
 }
-:global(.dark) .seg {
+.dark .seg {
   border-color: rgb(255 255 255 / 0.15);
 }
 .seg-main {
