@@ -148,7 +148,8 @@ export function conversationMessages(
     {
       key: `${conversation.id}-answer`,
       kind: 'player',
-      text: choice.label,
+      // The player sends the sentence, not the button's intent.
+      text: choice.say ?? choice.label,
       at: answer.at,
     },
     ...lineMessages(ownLines(choice.reply, contact), contact, answer.at, `${conversation.id}-reply`),

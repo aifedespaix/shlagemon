@@ -5,15 +5,20 @@ import { sameDay } from '~/utils/pcChat'
 /**
  * A chat window's history: bubbles grouped by day. What arrived before the
  * chat opened is shown at once; what arrives while it is open comes one bubble
- * at a time behind a "typing…" indicator. Then the replies the player can pick.
+ * at a time behind a "typing…" indicator. Then the replies the player can pick:
+ * the player never types, a picked reply is typed for them in the read-only
+ * field (with key sounds), then sent.
  */
 const props = withDefaults(defineProps<{
   /** Every bubble of the chat, oldest first. */
   messages: readonly ChatMessage[]
   /** Bubbles before this index are already read and shown at once. */
   revealFrom: number
-  /** i18n keys of the replies offered once every bubble is shown. */
-  choices?: readonly string[]
+  /**
+   * Replies offered once every bubble is shown: `label` is the intent on the
+   * button, `say` the sentence actually sent (both i18n keys).
+   */
+  choices?: readonly { label: string, say: string }[]
   /** Accessible name of the history. */
   label: string
 }>(), {
@@ -30,6 +35,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const chatTime = useChatTime()
 const reduced = useReducedMotion()
+const audio = useAudioStore()
 
 const visible = ref(Math.min(props.revealFrom, props.messages.length))
 const typing = ref<ChatMessage | null>(null)
@@ -112,7 +118,57 @@ onMounted(() => {
   scrollToEnd()
   step()
 })
-onBeforeUnmount(() => clearTimeout(timer))
+/* ---------- Scripted composer ---------- */
+
+/** Reply being typed in the field, by index, and how much of it shows. */
+const drafting = ref<number | null>(null)
+const draft = ref('')
+const sending = ref(false)
+let draftTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Whole typing lasts about a second, whatever the length. */
+const DRAFT_DURATION = 900
+const DRAFT_TICK = 30
+
+function pick(index: number) {
+  if (drafting.value !== null)
+    return
+  const full = t(props.choices[index].say)
+  if (reduced.value) {
+    emit('choose', index)
+    return
+  }
+  drafting.value = index
+  draft.value = ''
+  const ticks = Math.max(1, Math.round(DRAFT_DURATION / DRAFT_TICK))
+  const perTick = Math.max(1, Math.ceil(full.length / ticks))
+  let tick = 0
+  const type = () => {
+    draft.value = full.slice(0, draft.value.length + perTick)
+    if (tick++ % 3 === 0)
+      audio.playTypingSfx()
+    if (draft.value.length < full.length) {
+      draftTimer = setTimeout(type, DRAFT_TICK)
+      return
+    }
+    // A beat on the full sentence, the send button lights up, then it goes.
+    draftTimer = setTimeout(() => {
+      sending.value = true
+      draftTimer = setTimeout(() => {
+        sending.value = false
+        drafting.value = null
+        draft.value = ''
+        emit('choose', index)
+      }, 180)
+    }, 220)
+  }
+  type()
+}
+
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  clearTimeout(draftTimer)
+})
 
 /** Shown bubbles, each with the day label when the day changes. */
 const rows = computed(() => props.messages.slice(0, visible.value).map((message, index, list) => {
@@ -129,7 +185,7 @@ const rows = computed(() => props.messages.slice(0, visible.value).map((message,
 
 const lastPlayerKey = computed(() => [...rows.value].reverse().find(r => r.message.kind === 'player')?.message.key)
 const revealing = computed(() => visible.value < props.messages.length)
-const showChoices = computed(() => !revealing.value && props.choices.length > 0)
+const showChoices = computed(() => (!revealing.value && props.choices.length > 0) || drafting.value !== null)
 </script>
 
 <template>
@@ -210,21 +266,54 @@ const showChoices = computed(() => !revealing.value && props.choices.length > 0)
           {{ t('components.pc.Chat.showAll') }}
         </UiButton>
       </div>
-      <div
-        v-else-if="showChoices"
-        class="flex flex-col gap-1.5"
-        role="group"
-        :aria-label="t('components.pc.Chat.replies')"
-      >
-        <button
-          v-for="(choice, index) in props.choices"
-          :key="choice"
-          type="button"
-          class="w-full border border-blue-300 rounded-xl bg-blue-50 px-3 py-2 text-left text-sm text-blue-900 transition-colors dark:border-blue-700 dark:bg-blue-950/60 hover:bg-blue-100 dark:text-blue-100 focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 dark:hover:bg-blue-900/60"
-          @click="emit('choose', index)"
+      <div v-else-if="showChoices" class="flex flex-col gap-2">
+        <div
+          class="flex flex-col gap-1.5"
+          role="group"
+          :aria-label="t('components.pc.Chat.replies')"
         >
-          {{ t(choice) }}
-        </button>
+          <button
+            v-for="(choice, index) in props.choices"
+            :key="choice.label"
+            type="button"
+            class="w-full flex items-center gap-2 border rounded-xl px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+            :class="drafting === index
+              ? 'border-blue-500 bg-blue-100 text-blue-900 dark:border-blue-400 dark:bg-blue-900/70 dark:text-blue-50'
+              : drafting !== null
+                ? 'border-gray-200 bg-gray-50 text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-500'
+                : 'border-blue-300 bg-blue-50 text-blue-900 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/60 dark:text-blue-100 dark:hover:bg-blue-900/60'"
+            :disabled="drafting !== null"
+            @click="pick(index)"
+          >
+            <span class="i-carbon:reply h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
+            <span class="italic">{{ t(choice.label) }}</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div
+            class="min-h-9 min-w-0 flex flex-1 items-center border border-gray-300 rounded-full bg-gray-50 px-3 py-1.5 text-sm dark:border-gray-600 dark:bg-gray-900"
+            role="textbox"
+            aria-readonly="true"
+            :aria-label="t('components.pc.Chat.draft')"
+          >
+            <span v-if="drafting !== null" class="min-w-0 break-words text-gray-900 dark:text-gray-50">
+              {{ draft }}<span class="pc-caret" aria-hidden="true" />
+            </span>
+            <span v-else class="truncate text-gray-400 dark:text-gray-500">{{ t('components.pc.Chat.composer') }}</span>
+          </div>
+          <span
+            class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full transition-all duration-150"
+            :class="sending
+              ? 'scale-90 bg-blue-700 text-white'
+              : drafting !== null
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-200 text-gray-400 dark:bg-gray-700 dark:text-gray-500'"
+            role="img"
+            :aria-label="t('components.pc.Chat.send')"
+          >
+            <span class="i-carbon:send-filled h-4 w-4" aria-hidden="true" />
+          </span>
+        </div>
       </div>
       <slot v-else name="composer">
         <p class="text-center text-xs text-gray-500 dark:text-gray-400">
@@ -248,6 +337,20 @@ const showChoices = computed(() => !revealing.value && props.choices.length > 0)
 }
 .pc-typing span:nth-child(3) {
   animation-delay: 0.3s;
+}
+.pc-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: pc-caret 0.8s steps(1) infinite;
+}
+@keyframes pc-caret {
+  50% {
+    opacity: 0;
+  }
 }
 @keyframes pc-typing {
   0%,

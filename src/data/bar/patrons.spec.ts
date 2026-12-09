@@ -59,6 +59,9 @@ function allKeys(): string[] {
       ...c.lines.map(l => l.text),
       ...(c.choices ?? []).flatMap(ch => [
         ch.label,
+        ...(ch.say
+          ? [ch.say]
+          : []),
         ...ch.reply.map(r => r.text),
       ]),
     ]),
@@ -169,5 +172,15 @@ describe('patron chats', () => {
     expect(talksToDeliver(filou, context({ highestLevel: 30 }), delivered, heard)).toEqual([])
     expect(talksToDeliver(filou, context({ highestLevel: 30, multiExpUnlocked: true }), delivered, heard))
       .toEqual(['francois-filou-multiexp-unlocked'])
+  })
+})
+
+describe('player replies', () => {
+  it('send a sentence of their own, different from the button intent', () => {
+    for (const choice of allConversations().flatMap(c => c.choices ?? [])) {
+      expect(choice.say, choice.label).toBeTruthy()
+      for (const locale of ['fr', 'en'] as const)
+        expect(lookup(translations[locale], choice.say!), `${locale} ${choice.say}`).not.toBe(lookup(translations[locale], choice.label))
+    }
   })
 })

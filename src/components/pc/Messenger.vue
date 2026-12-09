@@ -66,7 +66,7 @@ const choices = computed(() => {
   const id = contact.value?.pendingId
   if (!id || bar.answers[id])
     return []
-  return bar.conversation(id)?.choices?.map(c => c.label) ?? []
+  return bar.conversation(id)?.choices?.map(c => ({ label: c.label, say: c.say ?? c.label })) ?? []
 })
 
 function choose(index: number) {

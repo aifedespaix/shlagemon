@@ -18,6 +18,7 @@ const conversation: BarConversation = {
     },
     {
       label: 'no',
+      say: 'no, thanks',
       reply: [
         { text: 'too bad' },
       ],
@@ -36,7 +37,7 @@ describe('conversationMessages', () => {
   it('adds the reply and its answer at the time the player sent it', () => {
     const messages = conversationMessages(conversation, balkanaille, 100, { choice: 1, at: 500 })
     expect(messages.slice(1).map(m => [m.kind, m.text, m.at])).toEqual([
-      ['player', 'no', 500],
+      ['player', 'no, thanks', 500],
       ['contact', 'too bad', 500],
     ])
     expect(new Set(messages.map(m => m.key)).size).toBe(messages.length)

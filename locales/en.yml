@@ -1801,6 +1801,9 @@ components:
       showAll: Show all
       replies: Possible replies
       nothingNew: Nothing new. Come back once you've made progress.
+      composer: Pick a reply above
+      draft: Message being typed
+      send: Send
     Mail:
       folders: Folders
       inbox: Inbox

@@ -5,6 +5,9 @@ fr:
   showAll: Tout afficher
   replies: Réponses possibles
   nothingNew: Rien de nouveau. Reviens quand tu auras progressé.
+  composer: Choisis une réponse au-dessus
+  draft: Message en cours d'écriture
+  send: Envoyer
 en:
   you: 'You:'
   seen: Seen
@@ -12,3 +15,6 @@ en:
   showAll: Show all
   replies: Possible replies
   nothingNew: Nothing new. Come back once you've made progress.
+  composer: Pick a reply above
+  draft: Message being typed
+  send: Send

@@ -1808,6 +1808,9 @@ components:
       showAll: Tout afficher
       replies: Réponses possibles
       nothingNew: Rien de nouveau. Reviens quand tu auras progressé.
+      composer: Choisis une réponse au-dessus
+      draft: Message en cours d'écriture
+      send: Envoyer
     Mail:
       folders: Dossiers
       inbox: Réception
