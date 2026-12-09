@@ -48,7 +48,6 @@ const { entries, remove } = useFloatingNumbers(hp, visible, {
 const { onAnimationEnd, onFaintEnd } = useFaintAutoEmit(toRef(props, 'fainted'))
 onFaintEnd(() => emit('faintEnd'))
 
-const heldItem = useHeldItem(toRef(props, 'mon'))
 const openInfo = useInfoAction(toRef(props, 'mon'), toRef(props, 'belongsToPlayer'), () => ({ hp: props.hp, maxHp: props.mon.hp }))
 
 const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
@@ -68,11 +67,6 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
       :effects="props.effects"
       :disease="props.disease"
       :disease-remaining="props.diseaseRemaining"
-    />
-    <BattleMonHeldItemIcon
-      v-if="heldItem"
-      :item="heldItem"
-      class="absolute bottom-1 left-0 z-150 h-6 w-6"
     />
     <BattleMonImageWithFaint
       :id="props.mon.base.id"

@@ -1,6 +1,8 @@
 fr:
   hp: PV
   levelShort: NV
+  heldItem: 'Objet équipé : {name}'
 en:
   hp: HP
   levelShort: LV
+  heldItem: 'Held item: {name}'

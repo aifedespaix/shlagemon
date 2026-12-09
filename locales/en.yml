@@ -238,6 +238,7 @@ components:
     InfoCard:
       hp: HP
       levelShort: LV
+      heldItem: 'Held item: {name}'
     LevelSeal:
       level: Level {n}
       hint: 'Level {n}, difficulty: {label}. Details on hover or tap.'

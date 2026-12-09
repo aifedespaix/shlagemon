@@ -242,6 +242,7 @@ components:
     InfoCard:
       hp: PV
       levelShort: NV
+      heldItem: 'Objet équipé : {name}'
     LevelSeal:
       level: Niveau {n}
       hint: 'Niveau {n}, difficulté : {label}. Détails au survol ou au toucher.'

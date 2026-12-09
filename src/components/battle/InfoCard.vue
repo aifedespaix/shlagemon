@@ -53,6 +53,16 @@ const props = withDefaults(defineProps<{
 })
 
 const { t } = useI18n()
+// Objet équipé : seulement pour le joueur, à l'emplacement de la pastille de capture adverse.
+const heldItemRef = useHeldItem(toRef(props, 'mon'))
+const heldItem = computed(() => props.side === 'player'
+  ? heldItemRef.value
+  : null)
+const heldLabel = computed(() => heldItem.value
+  ? t('components.battle.InfoCard.heldItem', {
+      name: t(heldItem.value.name),
+    })
+  : '')
 const openInfo = useInfoAction(
   toRef(props, 'mon'),
   computed(() => props.side === 'player'),
@@ -106,6 +116,16 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             class="owned"
             v-bind="ownership"
           />
+          <button
+            v-if="heldItem"
+            v-tooltip="heldLabel"
+            type="button"
+            class="held"
+            :aria-label="heldLabel"
+            @click.stop
+          >
+            <BattleMonHeldItemIcon :item="heldItem" tooltip="" class="held-icon" />
+          </button>
           <button
             v-tooltip="t('components.battle.Shlagemon.infoTooltip')"
             type="button"
@@ -253,6 +273,30 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 .head .owned {
   width: 18px;
   height: 18px;
+}
+/* Objet équipé : même gabarit que la pastille de capture adverse, cible tactile élargie. */
+.held {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  cursor: help;
+}
+.held::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.held:focus-visible {
+  outline: 3px solid rgb(var(--brand-solid));
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.held-icon {
+  width: 100%;
+  height: 100%;
 }
 .head {
   display: flex;
@@ -504,7 +548,8 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   .name {
     font-size: 16px;
   }
-  .head .owned {
+  .head .owned,
+  .held {
     width: 22px;
     height: 22px;
   }
