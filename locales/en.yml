@@ -2029,9 +2029,13 @@ components:
   boost:
     Chip:
       label: 'Active potions: {n}'
+      title: Active potions
+      none: Auto-renew and stock
+      running: '{n} running'
+      autoOn: Auto ×{n}
     Modal:
       title: Active potions
-      intro: One tier per stat. Auto drinks a potion of the chosen tier when the effect ends.
+      intro: One tier per stat, re-drunk each time it ends.
       empty: Out of stock? Auto stops for that stat and you get a notice.
       done: Done
     Row:
@@ -2048,6 +2052,8 @@ components:
       stockLast: 1 left
       stockEmpty: Out of stock
       groupLabel: 'Auto-renew: {stat}'
+      manual: manual
+      none: None
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

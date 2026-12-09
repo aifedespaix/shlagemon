@@ -2036,9 +2036,13 @@ components:
   boost:
     Chip:
       label: 'Potions actives : {n}'
+      title: Potions actives
+      none: Renouvellement auto et stock
+      running: '{n} en cours'
+      autoOn: Auto ×{n}
     Modal:
       title: Potions actives
-      intro: Un seul palier par stat. Auto boit une potion du palier choisi quand l'effet se termine.
+      intro: Un palier par stat, renouvelé à chaque fin d'effet.
       empty: Stock vide ? Auto s'arrête pour cette stat et tu es prévenu.
       done: Terminé
     Row:
@@ -2055,6 +2059,8 @@ components:
       stockLast: 1 restante
       stockEmpty: Stock vide
       groupLabel: 'Renouvellement automatique : {stat}'
+      manual: manuel
+      none: Aucune
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
