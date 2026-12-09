@@ -1,0 +1,22 @@
+fr:
+  title: 'Vous possédez déjà « {to} »'
+  compact: 'En évoluant, « {from} » sera fusionné avec lui. Un seul des deux restera.'
+  intro: '« {from} » disparaît et « {to} » reste, avec le meilleur des deux :'
+  best: 'Niveau {lvl} et rareté {rarity} (les plus hauts des deux)'
+  shiny: "Shiny conservé si l'un des deux l'est"
+  implants: 'Implants : le niveau le plus haut de chacun'
+  species: Espèces déjà battues cumulées
+  itemMoves: "L'objet tenu par « {from} » passe sur « {to} »"
+  itemSwap: "L'objet tenu par « {from} » passe sur « {to} », celui qu'il tenait retourne au sac"
+  itemKeep: "« {to} » garde l'objet qu'il tient"
+en:
+  title: 'You already own "{to}"'
+  compact: 'When "{from}" evolves it will be merged into it. Only one of the two remains.'
+  intro: '"{from}" goes away and "{to}" stays, with the best of both:'
+  best: 'Level {lvl} and rarity {rarity} (the highest of the two)'
+  shiny: Shiny is kept if either one is
+  implants: 'Implants: the highest level of each'
+  species: Defeated species are combined
+  itemMoves: 'The item held by "{from}" moves to "{to}"'
+  itemSwap: 'The item held by "{from}" moves to "{to}", and the one it held goes back to the bag'
+  itemKeep: '"{to}" keeps the item it holds'

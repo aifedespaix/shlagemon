@@ -68,6 +68,12 @@ const allowEvolution = computed({
     <p v-else class="evo-row">
       {{ info }}
     </p>
+    <ShlagemonEvolutionMergeNotice
+      v-if="mon.base.evolution && mon.allowEvolution !== false"
+      :mon="mon"
+      :to="mon.base.evolution.base"
+      compact
+    />
     <template v-if="progress">
       <ShlagemonDetailBar
         small

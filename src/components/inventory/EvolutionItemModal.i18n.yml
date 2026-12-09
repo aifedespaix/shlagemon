@@ -2,7 +2,9 @@ fr:
   title: 'Utiliser {name}'
   evolve: Évoluer
   noCompatible: Aucun Shlagémon compatible.
+  willMerge: 'Fusion avec « {to} » que vous possédez déjà'
 en:
   title: 'Use {name}'
   evolve: Evolve
   noCompatible: No compatible Shlagemon.
+  willMerge: 'Will merge with "{to}", which you already own'

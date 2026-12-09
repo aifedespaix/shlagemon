@@ -932,6 +932,7 @@ components:
       title: Utiliser {name}
       evolve: Évoluer
       noCompatible: Aucun Shlagémon compatible.
+      willMerge: Fusion avec « {to} » que vous possédez déjà
     ItemCard:
       action:
         open: Ouvrir
@@ -1699,6 +1700,17 @@ components:
       notOwnedDetail: Capture-le pour l'ajouter à ton Shlagédex.
       shinyNew: Shiny que tu n'as pas encore
       enemyTitle: Adversaire
+    EvolutionMergeNotice:
+      title: Vous possédez déjà « {to} »
+      compact: En évoluant, « {from} » sera fusionné avec lui. Un seul des deux restera.
+      intro: '« {from} » disparaît et « {to} » reste, avec le meilleur des deux :'
+      best: Niveau {lvl} et rareté {rarity} (les plus hauts des deux)
+      shiny: Shiny conservé si l'un des deux l'est
+      implants: 'Implants : le niveau le plus haut de chacun'
+      species: Espèces déjà battues cumulées
+      itemMoves: L'objet tenu par « {from} » passe sur « {to} »
+      itemSwap: L'objet tenu par « {from} » passe sur « {to} », celui qu'il tenait retourne au sac
+      itemKeep: « {to} » garde l'objet qu'il tient
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant

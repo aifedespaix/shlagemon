@@ -490,6 +490,14 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       const previousRarity = existing.rarity
       existing.isShiny ||= mon.isShiny
       existing.implants = mergeImplants(existing.implants, mon.implants)
+      if (mon.defeatedSpecies?.length) {
+        existing.defeatedSpecies = [
+          ...new Set([
+            ...(existing.defeatedSpecies ?? []),
+            ...mon.defeatedSpecies,
+          ]),
+        ]
+      }
       existing.rarity = Math.max(existing.rarity, mon.rarity)
       if (existing.rarity !== previousRarity) {
         maybePlayRaritySfx(existing, previousRarity)

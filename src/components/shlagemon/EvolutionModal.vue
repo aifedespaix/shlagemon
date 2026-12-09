@@ -1,13 +1,6 @@
 <script setup lang="ts">
 const store = useEvolutionStore()
-const dex = useShlagedexStore()
 const { t } = useI18n()
-
-const hasEvolution = computed(() => {
-  if (!store.pending)
-    return false
-  return dex.shlagemons.some(m => m.base.id === store.pending!.to.id)
-})
 </script>
 
 <template>
@@ -27,12 +20,12 @@ const hasEvolution = computed(() => {
           to: store.pending ? t(store.pending.to.name) : '',
         }) }}
       </p>
-      <p
-        v-if="hasEvolution"
-        class="text-center text-xs text-red-500 dark:text-red-400"
-      >
-        {{ t('components.shlagemon.EvolutionModal.alreadyOwned') }}
-      </p>
+      <ShlagemonEvolutionMergeNotice
+        v-if="store.pending"
+        :mon="store.pending.mon"
+        :to="store.pending.to"
+        class="w-full"
+      />
       <div class="flex gap-2">
         <UiButton type="valid" class="flex items-center gap-1" @click="store.accept">
           <div i-carbon-checkmark />
