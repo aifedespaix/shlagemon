@@ -1,4 +1,8 @@
 fr:
   message: Vous avez obtenu {name} !
+  messageMany: '{count} Shlagémons ont éclos !'
+  ok: Super
 en:
   message: You obtained {name}!
+  messageMany: '{count} Shlagémons hatched!'
+  ok: Great

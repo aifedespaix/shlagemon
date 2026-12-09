@@ -5,7 +5,7 @@ import { baseShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { generateRarity } from '~/utils/dexFactory'
-import { hatchDurationForRarity } from '~/utils/egg'
+import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
 import { eggSerializer } from '~/utils/egg-serialize'
 import { pickRandom } from '~/utils/spawn'
 
@@ -50,7 +50,7 @@ export const useEggStore = defineStore('egg', () => {
   }
 
   function startIncubation(type: EggType, config: IncubationConfig = {}) {
-    if (incubator.value.length >= 4)
+    if (incubator.value.length >= INCUBATOR_SLOTS)
       return false
 
     const { isBreeding, forcedMonId, forcedRarity } = config

@@ -32,6 +32,7 @@ const mockEggStore = {
   startIncubation: vi.fn(),
   hatchEgg: vi.fn(),
   isReady: vi.fn(() => false),
+  now: Date.now(),
 }
 
 vi.mock('../src/stores/egg', () => ({
@@ -53,6 +54,10 @@ vi.mock('../src/stores/eggMonsModal', () => ({
 vi.mock('../src/stores/eggHatchModal', () => ({
   useEggHatchModalStore: () => ({
     open: vi.fn(),
+    openMany: vi.fn(),
+    mons: [],
+    mon: null,
+    isVisible: false,
   }),
 }))
 

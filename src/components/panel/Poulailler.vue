@@ -3,9 +3,11 @@ import type { BreedingEntry } from '~/composables/useBreedingEggs'
 import type { EggType } from '~/stores/egg'
 import type { EggItemId } from '~/stores/eggBox'
 import type { DialogNode } from '~/type/dialog'
+import type { Item } from '~/type/item'
 import { eggColorClass, eggTypeMap } from '~/constants/egg'
 import { magalieBredouille } from '~/data/characters/magalie-bredouille'
 import { allItems } from '~/data/items'
+import { durationMinutes, formatCountdown, hatchDurationForRarity, INCUBATOR_SLOTS, MAX_HATCH_DURATION_MS, MIN_HATCH_DURATION_MS } from '~/utils/egg'
 
 /** === Stores ============================================================ */
 const eggs = useEggStore()
@@ -13,7 +15,7 @@ const box = useEggBoxStore()
 const eggMonsModal = useEggMonsModalStore()
 const hatchModal = useEggHatchModalStore()
 const panel = useMainPanelStore()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 function onExit() {
   panel.showVillage()
@@ -55,18 +57,12 @@ function createOutro(_result: string | undefined, exit: () => void): DialogNode[
 }
 
 /** === Const / Types ===================================================== */
-const INCUBATOR_SLOTS = 4 as const
 const eggIds = Object.keys(eggTypeMap) as unknown as readonly EggItemId[]
 
 interface InventoryEntry {
   readonly id: EggItemId
   readonly qty: number
-  readonly item: {
-    readonly id: string
-    readonly name: string
-    readonly icon?: string
-    readonly iconClass?: string
-  }
+  readonly item: Item
 }
 
 /** === Computeds ========================================================= */
@@ -82,36 +78,88 @@ const typeEggs = computed<InventoryEntry[]>(() => {
 
 const breedingEggs = useBreedingEggs()
 
-const incubatorSlots = computed(() => {
-  // always 4 slots; fill with null placeholders
-  const filled = eggs.incubator.slice(0, INCUBATOR_SLOTS)
-  return [
-    ...filled,
-    ...Array.from({
-      length: Math.max(0, INCUBATOR_SLOTS - filled.length),
-    }).fill(null),
-  ]
+const used = computed(() => eggs.incubator.length)
+const isFull = computed(() => used.value >= INCUBATOR_SLOTS)
+const hasAnyEgg = computed(() => typeEggs.value.length > 0 || breedingEggs.value.length > 0)
+
+/** Œufs de l'incubateur, enrichis pour l'affichage (le plus avancé en premier). */
+const slots = computed(() => {
+  const now = eggs.now
+  const list = eggs.incubator.slice(0, INCUBATOR_SLOTS).map((egg) => {
+    const total = Math.max(1, egg.hatchesAt - egg.startedAt)
+    const ready = egg.hatchesAt <= now
+    return {
+      egg,
+      ready,
+      progress: ready
+        ? 1
+        : Math.min(1, Math.max(0, (now - egg.startedAt) / total)),
+      seconds: Math.max(0, Math.ceil((egg.hatchesAt - now) / 1000)),
+      name: egg.isBreeding
+        ? t('common.eggOf', {
+          name: t(egg.base.name),
+        }) as string
+        : eggName(egg.type),
+    }
+  })
+  return list.sort((a, b) => a.egg.hatchesAt - b.egg.hatchesAt)
 })
 
+const emptySlots = computed(() => Math.max(0, INCUBATOR_SLOTS - slots.value.length))
+const readySlots = computed(() => slots.value.filter(s => s.ready))
+const nextSeconds = computed(() => {
+  const pending = slots.value.filter(s => !s.ready)
+  return pending.length ? pending[0].seconds : 0
+})
+
+const fullMessage = computed(() => {
+  if (readySlots.value.length)
+    return t('components.panel.Poulailler.fullReady') as string
+  if (nextSeconds.value > 0) {
+    return t('components.panel.Poulailler.fullNext', {
+      time: formatCountdown(nextSeconds.value),
+    }) as string
+  }
+  return t('components.panel.Poulailler.full') as string
+})
+
+const minMinutes = durationMinutes(MIN_HATCH_DURATION_MS)
+const maxMinutes = durationMinutes(MAX_HATCH_DURATION_MS)
+
 /** === Helpers =========================================================== */
-function fmtSec(total: number): string {
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+const timeFormatter = computed(() => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }))
+
+function clock(ms: number): string {
+  return timeFormatter.value.format(new Date(ms))
+}
+
+/** Nom de l'œuf commun correspondant à un type (« Œuf de feu »). */
+function eggName(type: EggType): string {
+  const id = eggIds.find(i => eggTypeMap[i] === type)
+  const item = id
+    ? allItems.find(i => i.id === id)
+    : undefined
+  return item
+    ? t(item.name) as string
+    : type
+}
+
+function breedingName(entry: BreedingEntry): string {
+  return t('common.eggOf', {
+    name: t(entry.mon.name),
+  }) as string
 }
 
 /** === Actions =========================================================== */
-/** Démarre l’incubation si slot libre */
 function startIncubation(id: EggItemId): void {
-  if (eggs.incubator.length >= INCUBATOR_SLOTS)
+  if (isFull.value)
     return
-  if (eggs.startIncubation(eggTypeMap[id])) {
+  if (eggs.startIncubation(eggTypeMap[id]))
     box.removeEgg(id)
-  }
 }
 
 function startBreedingIncubation(entry: BreedingEntry): void {
-  if (eggs.incubator.length >= INCUBATOR_SLOTS)
+  if (isFull.value)
     return
   if (eggs.startIncubation(entry.type, { isBreeding: true, forcedMonId: entry.monId, forcedRarity: entry.rarity }))
     box.removeBreedingEgg(entry.id)
@@ -123,24 +171,17 @@ function hatch(id: number): void {
     hatchModal.open(mon)
 }
 
+function hatchAll(): void {
+  const mons = readySlots.value
+    .map(s => eggs.hatchEgg(s.egg.id))
+    .filter((m): m is NonNullable<typeof m> => !!m)
+  if (mons.length)
+    hatchModal.openMany(mons)
+}
+
 function showEggMons(id: EggItemId): void {
   const item = allItems.find(i => i.id === id)!
   eggMonsModal.open(id, item)
-}
-
-/** Accessibilité: aria-labels */
-function incubateLabel(name: string) {
-  return t('components.panel.Poulailler.a11y.incubateEgg', { name }) as string
-}
-
-function breedingLabel(entry: BreedingEntry) {
-  return t('common.eggOf', {
-    name: t(entry.mon.name),
-  }) as string
-}
-
-function eggReadyLabel(type: EggType) {
-  return t('components.panel.Poulailler.a11y.eggReady', { type }) as string
 }
 </script>
 
@@ -155,167 +196,216 @@ function eggReadyLabel(type: EggType) {
     @exit="onExit"
   >
     <template #default>
-      <div class="area w-full flex-1 overflow-hidden">
-        <div class="area-grid h-full w-full gap-2 overflow-hidden">
-          <!-- Colonne gauche : Inventaire -->
-          <section
-            class="min-h-0 flex flex-col border rounded-lg bg-white/60 dark:bg-gray-900/40"
-            aria-labelledby="eggs-inventory-title"
-          >
-            <header class="sticky top-0 z-1 rounded-t-lg bg-[inherit] p-2">
-              <h4 id="eggs-inventory-title" class="text-base font-semibold">
-                {{ t('components.panel.Poulailler.yourEggs') }}
-              </h4>
-            </header>
-
-            <div
-              v-if="typeEggs.length || breedingEggs.length"
-              class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto pr-1"
-              role="list"
-              :aria-label="t('components.panel.Poulailler.eggInventoryList')"
-            >
-              <!-- Œufs de reproduction -->
-              <article
-                v-for="entry in breedingEggs"
-                :key="entry.id"
-                role="listitem"
-                class="group flex items-center justify-between gap-2 border-b p-2 transition-colors last:border-b-0 hover:bg-gray/5"
-              >
-                <div class="min-w-0 flex flex-1 items-center gap-2 overflow-hidden text-left">
-                  <div class="i-game-icons:cosmic-egg h-6 w-6 shrink-0" :class="eggColorClass(entry.type)" aria-hidden="true" />
-                  <span class="truncate text-sm font-medium" :class="eggColorClass(entry.type)">
-                    {{ breedingLabel(entry) }}
-                  </span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <UiButton
-                    size="xs"
-                    class="flex items-center gap-1 px-2 py-1 text-xs transition-all hover:translate-y--0.5"
-                    :disabled="eggs.incubator.length >= 4"
-                    :aria-label="incubateLabel(breedingLabel(entry))"
-                    @click="startBreedingIncubation(entry)"
-                  >
-                    <div class="i-carbon:chemistry text-base" aria-hidden="true" />
-                    <span class="hidden sm:inline">
-                      {{ t('components.panel.Poulailler.incubate') }}
-                    </span>
-                  </UiButton>
-                </div>
-              </article>
-
-              <!-- Œufs normaux -->
-              <article
-                v-for="entry in typeEggs"
-                :key="entry.id"
-                role="listitem"
-                class="group flex items-center justify-between gap-2 border-b p-2 transition-colors last:border-b-0 hover:bg-gray/5"
-              >
-                <button
-                  type="button"
-                  class="min-w-0 flex flex-1 items-center gap-2 overflow-hidden text-left outline-none"
-                  :aria-label="t('components.panel.Poulailler.a11y.showSpecies', { name: t(entry.item.name) })"
-                  @click="showEggMons(entry.id)"
-                >
-                  <div
-                    v-if="entry.item.icon"
-                    class="h-6 w-6 shrink-0"
-                    :class="[entry.item.icon, entry.item.iconClass]"
-                    aria-hidden="true"
-                  />
-                  <span class="truncate text-sm font-medium">
-                    {{ t(entry.item.name) }}
-                  </span>
-                </button>
-                <div class="flex items-center gap-2">
-                  <span class="shrink-0 text-xs text-gray-700 font-semibold dark:text-gray-200">
-                    ×{{ entry.qty }}
-                  </span>
-                  <UiButton
-                    size="xs"
-                    class="flex items-center gap-1 px-2 py-1 text-xs transition-all hover:translate-y--0.5"
-                    :disabled="eggs.incubator.length >= 4"
-                    :aria-label="incubateLabel(t(entry.item.name) as string)"
-                    @click="startIncubation(entry.id)"
-                  >
-                    <div class="i-carbon:chemistry text-base" aria-hidden="true" />
-                    <span class="hidden sm:inline">
-                      {{ t('components.panel.Poulailler.incubate') }}
-                    </span>
-                  </UiButton>
-                </div>
-              </article>
-            </div>
-
-            <p v-else class="mt-4 text-center text-sm text-gray-600 dark:text-gray-300">
-              {{ t('components.panel.Poulailler.noEggBox') }}
-            </p>
-          </section>
-
-          <!-- Colonne droite : Incubateur -->
-          <section
-            class="min-h-0 flex flex-col border rounded-lg bg-white/60 p-3 dark:bg-gray-900/40"
-            aria-labelledby="incubator-title"
-          >
-            <header class="sticky top-0 z-1 mb-2 rounded-t-lg bg-[inherit] p-3 -m-3">
-              <h4 id="incubator-title" class="text-base font-semibold">
+      <div class="henhouse h-full min-h-0 w-full flex-1 overflow-hidden">
+        <div class="henhouse__grid h-full gap-2 p-1">
+          <!-- Incubateur -->
+          <section class="min-h-0 flex flex-col gap-2" aria-labelledby="incubator-title">
+            <header class="min-h-9 flex items-center gap-2">
+              <h3 id="incubator-title" class="text-sm font-bold">
                 {{ t('components.panel.Poulailler.incubator') }}
-              </h4>
+              </h3>
+              <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold tabular-nums dark:bg-gray-800">
+                {{ t('components.panel.Poulailler.slots', { used, total: INCUBATOR_SLOTS }) }}
+              </span>
+              <UiButton
+                v-if="readySlots.length > 1"
+                class="ml-auto"
+                variant="plain"
+                tone="brand"
+                size="sm"
+                native-type="button"
+                @click="hatchAll"
+              >
+                <div class="i-game-icons:egg-eye" aria-hidden="true" />
+                {{ t('components.panel.Poulailler.hatchAll', { count: readySlots.length }) }}
+              </UiButton>
             </header>
 
-            <div
-              class="grid grid-cols-2 grid-rows-2 flex-1 gap-3 overflow-hidden"
-              role="grid"
-              aria-rowcount="2"
-              aria-colcount="2"
-            >
-              <div
-                v-for="(slot, idx) in incubatorSlots"
-                :key="slot?.id ?? `empty-${idx}`"
-                role="gridcell"
-                class="flex items-center justify-center border rounded-lg bg-white/50 p-2 shadow-sm transition-all dark:bg-gray-950/40 hover:shadow-md"
+            <ul class="tiny-scrollbar min-h-0 flex flex-col gap-2 overflow-y-auto">
+              <li
+                v-for="slot in slots"
+                :key="slot.egg.id"
+                class="flex items-center gap-3 border rounded-xl p-2 transition-colors"
+                :class="slot.ready
+                  ? 'border-brand-600 bg-brand-50 dark:border-brand-500 dark:bg-brand-900/30'
+                  : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800'"
               >
-                <template v-if="slot">
-                  <button
-                    type="button"
-                    class="group ring-primary w-full flex flex-col items-center gap-1 outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-                    :aria-label="eggs.isReady(slot) ? eggReadyLabel(slot.type) : t('components.panel.Poulailler.a11y.eggProgress')"
-                    :title="eggs.isReady(slot) ? (t('components.panel.Poulailler.tapToHatch') as string) : undefined"
-                    @click="eggs.isReady(slot) && hatch(slot.id)"
-                  >
-                    <div
-                      class="i-game-icons:egg-eye transition-transform duration-300"
-                      :class="[
-                        eggs.isReady(slot)
-                          ? 'h-14 w-14 animate-pulse-alt animate-count-infinite group-hover:scale-110 cursor-pointer'
-                          : 'h-10 w-10 animate-bounce animate-count-infinite',
-                        eggColorClass(slot.type),
-                      ]"
-                      aria-hidden="true"
-                    />
+                <span
+                  class="h-11 w-11 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-900"
+                  aria-hidden="true"
+                >
+                  <span class="i-game-icons:egg-eye h-7 w-7" :class="[eggColorClass(slot.egg.type), slot.ready ? 'animate-pulse-alt animate-count-infinite' : '']" />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="truncate text-sm font-semibold">{{ slot.name }}</span>
                     <span
-                      v-if="!eggs.isReady(slot)"
-                      class="text-xs text-gray-700 tabular-nums dark:text-gray-200"
-                      aria-live="polite"
+                      v-if="slot.egg.isBreeding"
+                      class="shrink-0 rounded bg-pink-100 px-1.5 py-0.5 text-[0.625rem] text-pink-700 font-bold uppercase dark:bg-pink-900/50 dark:text-pink-300"
                     >
-                      {{ fmtSec(eggs.remaining(slot)) }}
-                    </span>
-                    <span
-                      v-else
-                      class="text-primary-600 dark:text-primary-400 rounded px-2 py-0.5 text-xs font-semibold"
-                    >
-                      {{ t('components.panel.Poulailler.ready') }}
-                    </span>
-                  </button>
-                </template>
-                <template v-else>
-                  <div class="flex flex-col items-center gap-2 opacity-70">
-                    <div class="i-ph:egg-light h-10 w-10" aria-hidden="true" />
-                    <span class="text-center text-[11px] text-gray-500 dark:text-gray-400">
-                      {{ t('components.panel.Poulailler.emptySlot') }}
+                      {{ t('components.panel.Poulailler.breedingTag') }}
                     </span>
                   </div>
-                </template>
-              </div>
+                  <div
+                    class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
+                    role="progressbar"
+                    :aria-label="t('components.panel.Poulailler.a11y.progress')"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    :aria-valuenow="Math.round(slot.progress * 100)"
+                  >
+                    <div
+                      class="h-full rounded-full bg-brand-600 transition-[width] duration-1000 ease-linear dark:bg-brand-400"
+                      :style="{ width: `${slot.progress * 100}%` }"
+                    />
+                  </div>
+                  <div class="mt-1 flex flex-wrap gap-x-2 text-xs text-gray-600 dark:text-gray-300">
+                    <template v-if="slot.ready">
+                      <span class="text-brand-ink font-semibold">{{ t('components.panel.Poulailler.ready') }}</span>
+                    </template>
+                    <template v-else>
+                      <span class="tabular-nums">{{ t('components.panel.Poulailler.remaining', { time: formatCountdown(slot.seconds) }) }}</span>
+                      <span>{{ t('components.panel.Poulailler.hatchesAt', { time: clock(slot.egg.hatchesAt) }) }}</span>
+                    </template>
+                    <span>{{ t('components.panel.Poulailler.rarity', { value: slot.egg.rarity }) }}</span>
+                  </div>
+                </div>
+                <UiButton
+                  v-if="slot.ready"
+                  variant="plain"
+                  tone="brand"
+                  size="md"
+                  native-type="button"
+                  :aria-label="t('components.panel.Poulailler.a11y.hatchEgg', { name: slot.name })"
+                  @click="hatch(slot.egg.id)"
+                >
+                  {{ t('components.panel.Poulailler.hatch') }}
+                </UiButton>
+              </li>
+
+              <li
+                v-for="n in emptySlots"
+                :key="`empty-${n}`"
+                class="min-h-11 flex items-center gap-3 border border-gray-300 rounded-xl border-dashed px-2 py-1.5 text-gray-500 dark:border-gray-600 dark:text-gray-400"
+              >
+                <span class="i-game-icons:cosmic-egg h-6 w-6 shrink-0 opacity-30" aria-hidden="true" />
+                <div class="min-w-0 text-sm">
+                  <span class="font-medium">{{ t('components.panel.Poulailler.emptySlot') }}</span>
+                  <span v-if="n === 1" class="ml-1 text-xs">
+                    · {{ hasAnyEgg ? t('components.panel.Poulailler.emptySlotHint') : t('components.panel.Poulailler.emptySlotNoEgg') }}
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Boîte à œufs -->
+          <section class="min-h-0 flex flex-col gap-2" aria-labelledby="box-title">
+            <header class="min-h-9 flex items-center gap-2">
+              <h3 id="box-title" class="text-sm font-bold">
+                {{ t('components.panel.Poulailler.box') }}
+              </h3>
+            </header>
+
+            <p
+              v-if="isFull && hasAnyEgg"
+              class="flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200"
+              role="status"
+            >
+              <span class="i-carbon:information mt-0.5 shrink-0 text-base" aria-hidden="true" />
+              {{ fullMessage }}
+            </p>
+
+            <div v-if="hasAnyEgg" class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto">
+              <template v-if="breedingEggs.length">
+                <h4 v-if="typeEggs.length" class="mb-1 text-xs text-gray-500 font-semibold uppercase dark:text-gray-400">
+                  {{ t('components.panel.Poulailler.breedingEggs') }}
+                </h4>
+                <ul class="mb-2 flex flex-col gap-2">
+                  <li
+                    v-for="entry in breedingEggs"
+                    :key="entry.id"
+                    class="min-h-14 flex items-center gap-3 border border-gray-200 rounded-xl bg-white p-2 dark:border-gray-700 dark:bg-gray-800"
+                  >
+                    <span class="h-11 w-11 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-900" aria-hidden="true">
+                      <span class="i-game-icons:cosmic-egg h-7 w-7" :class="eggColorClass(entry.type)" />
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="truncate text-sm font-semibold">
+                        {{ breedingName(entry) }}
+                      </div>
+                      <div class="text-xs text-gray-600 dark:text-gray-300">
+                        {{ t('components.panel.Poulailler.breedingEggHint', { rarity: entry.rarity, minutes: durationMinutes(hatchDurationForRarity(entry.rarity)) }) }}
+                      </div>
+                    </div>
+                    <UiButton
+                      variant="tonal"
+                      tone="brand"
+                      size="md"
+                      native-type="button"
+                      :disabled="isFull"
+                      :aria-label="t('components.panel.Poulailler.a11y.incubateEgg', { name: breedingName(entry) })"
+                      @click="startBreedingIncubation(entry)"
+                    >
+                      {{ t('components.panel.Poulailler.incubate') }}
+                    </UiButton>
+                  </li>
+                </ul>
+              </template>
+
+              <template v-if="typeEggs.length">
+                <h4 v-if="breedingEggs.length" class="mb-1 text-xs text-gray-500 font-semibold uppercase dark:text-gray-400">
+                  {{ t('components.panel.Poulailler.commonEggs') }}
+                </h4>
+                <ul class="flex flex-col gap-2">
+                  <li
+                    v-for="entry in typeEggs"
+                    :key="entry.id"
+                    class="min-h-14 flex items-center gap-2 border border-gray-200 rounded-xl bg-white p-2 dark:border-gray-700 dark:bg-gray-800"
+                  >
+                    <button
+                      type="button"
+                      class="min-h-11 min-w-0 flex flex-1 items-center gap-3 text-left"
+                      :aria-label="`${t(entry.item.name)} — ${t('components.panel.Poulailler.speciesButton')}`"
+                      @click="showEggMons(entry.id)"
+                    >
+                      <span class="h-11 w-11 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-900" aria-hidden="true">
+                        <span v-if="entry.item.icon" class="h-7 w-7" :class="[entry.item.icon, entry.item.iconClass]" />
+                      </span>
+                      <span class="min-w-0">
+                        <span class="flex items-center gap-1.5">
+                          <span class="truncate text-sm font-semibold">{{ t(entry.item.name) }}</span>
+                          <span class="shrink-0 rounded bg-gray-100 px-1.5 text-xs font-bold tabular-nums dark:bg-gray-700">×{{ entry.qty }}</span>
+                        </span>
+                        <span class="block text-xs text-gray-600 dark:text-gray-300">
+                          {{ t('components.panel.Poulailler.commonEggHint', { min: minMinutes, max: maxMinutes }) }}
+                        </span>
+                      </span>
+                    </button>
+                    <UiButton
+                      variant="tonal"
+                      tone="brand"
+                      size="md"
+                      native-type="button"
+                      :disabled="isFull"
+                      :aria-label="t('components.panel.Poulailler.a11y.incubateEgg', { name: t(entry.item.name) })"
+                      @click="startIncubation(entry.id)"
+                    >
+                      {{ t('components.panel.Poulailler.incubate') }}
+                    </UiButton>
+                  </li>
+                </ul>
+              </template>
+            </div>
+
+            <div v-else class="flex flex-1 flex-col items-center justify-center gap-1 p-4 text-center text-gray-600 dark:text-gray-300">
+              <span class="i-game-icons:cosmic-egg h-10 w-10 opacity-30" aria-hidden="true" />
+              <p class="text-sm font-semibold">
+                {{ t('components.panel.Poulailler.emptyBox') }}
+              </p>
+              <p class="text-xs">
+                {{ t('components.panel.Poulailler.emptyBoxHint') }}
+              </p>
             </div>
           </section>
         </div>
@@ -329,38 +419,20 @@ function eggReadyLabel(type: EggType) {
 </template>
 
 <style scoped>
-/* micro-ajustements focus visibles sur fond translucide */
-:focus-visible {
-  outline: none;
-}
-.area {
-  /* On observe largeur + hauteur du parent direct de la grille */
+.henhouse {
   container-type: size;
-  container-name: area;
-  min-height: 0; /* évite les overflow surprises dans des layouts flex */
+  container-name: henhouse;
 }
-
-/* Valeur par défaut (optionnelle) */
-.area-grid {
+.henhouse__grid {
   display: grid;
-  gap: 0.5rem; /* = gap-2 */
+  grid-template-columns: minmax(0, 1fr);
+  /* Incubateur à sa hauteur naturelle, la boîte prend le reste et défile seule. */
+  grid-template-rows: auto minmax(0, 1fr);
 }
-
-/* Plus large que haut → 2 colonnes, 1 ligne */
-@container area (aspect-ratio > 1) {
-  .area-grid {
-    display: grid;
+@container henhouse (min-width: 42rem) {
+  .henhouse__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr;
-  }
-}
-
-/* Plus haut que large → 1 colonne, 2 lignes */
-@container area (aspect-ratio < 1) {
-  .area-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
   }
 }
 </style>

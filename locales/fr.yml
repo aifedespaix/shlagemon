@@ -923,6 +923,8 @@ components:
       empty: Aucun œuf
     HatchModal:
       message: Vous avez obtenu {name} !
+      messageMany: '{count} Shlagémons ont éclos !'
+      ok: Super
     MonsModal:
       title: Shlagémons de {name}
   inventory:
@@ -1104,22 +1106,44 @@ components:
       yourEggs: Vos œufs
       incubate: Incuber
       noEggBox: Aucun œuf dans la boîte
-      emptySlot: Emplacement vide
+      emptySlot: Emplacement libre
       tapToHatch: Appuyez pour faire éclore
-      ready: Prêt
+      ready: Prêt à éclore !
       legend:
         bouncing: En incubation
         pulsing: Prêt à éclore
       a11y:
         showSpecies: Voir les espèces pour {name}
-        incubateEgg: Incuber l’œuf {name}
+        incubateEgg: Incuber {name}
         eggReady: Œuf {type} prêt
         eggProgress: Progression de l’œuf
+        hatchEgg: Faire éclore {name}
+        progress: Progression de l'incubation
       intro: Bienvenue au poulailler. Ici, tu peux surveiller tes œufs.
       outro:
         running: Je m'occupe de tes œufs, t'inquiètes j'en volerai pas un seul, reviens vite pour les voir éclore !
         idle: Reviens me voir quand tu voudras faire éclore des œufs de Shlagémons
       eggInventoryList: Liste des œufs de l'inventaire
+      slots: '{used}/{total}'
+      hatchAll: Tout faire éclore ({count})
+      hatch: Faire éclore
+      remaining: '{time} restant'
+      hatchesAt: éclot à {time}
+      rarity: Rareté {value}
+      breedingTag: Élevage
+      emptySlotHint: Choisis un œuf dans ta boîte.
+      emptySlotNoEgg: Aucun œuf à incuber pour l'instant.
+      box: Boîte à œufs
+      breedingEggs: Œufs d'élevage
+      commonEggs: Œufs trouvés
+      breedingEggHint: Rareté {rarity} · incubation {minutes} min
+      commonEggHint: Espèce au hasard · {min} à {max} min
+      speciesButton: Espèces possibles
+      full: Incubateur plein.
+      fullNext: Incubateur plein. Prochain œuf prêt dans {time}.
+      fullReady: Incubateur plein. Fais éclore un œuf prêt pour libérer une place.
+      emptyBox: Ta boîte à œufs est vide.
+      emptyBoxHint: Les œufs se trouvent en explorant ou grâce à l'élevage.
     Shop:
       title: Boutique
       details: Détails

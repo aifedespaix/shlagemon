@@ -6,22 +6,33 @@ fr:
     running: "Je m'occupe de tes œufs, t'inquiètes j'en volerai pas un seul, reviens vite pour les voir éclore !"
     idle: Reviens me voir quand tu voudras faire éclore des œufs de Shlagémons
   incubator: Incubateur
-  noEgg: Aucun œuf
-  yourEggs: Vos œufs
+  slots: '{used}/{total}'
+  hatchAll: Tout faire éclore ({count})
+  hatch: Faire éclore
+  ready: Prêt à éclore !
+  remaining: '{time} restant'
+  hatchesAt: 'éclot à {time}'
+  rarity: 'Rareté {value}'
+  breedingTag: Élevage
+  emptySlot: Emplacement libre
+  emptySlotHint: Choisis un œuf dans ta boîte.
+  emptySlotNoEgg: Aucun œuf à incuber pour l'instant.
+  box: Boîte à œufs
   incubate: Incuber
-  noEggBox: Aucun œuf dans la boîte
-  emptySlot: Emplacement vide
-  tapToHatch: Appuyez pour faire éclore
-  ready: Prêt
-  legend:
-    bouncing: En incubation
-    pulsing: Prêt à éclore
+  breedingEggs: Œufs d'élevage
+  commonEggs: Œufs trouvés
+  breedingEggHint: 'Rareté {rarity} · incubation {minutes} min'
+  commonEggHint: 'Espèce au hasard · {min} à {max} min'
+  speciesButton: Espèces possibles
+  full: Incubateur plein.
+  fullNext: 'Incubateur plein. Prochain œuf prêt dans {time}.'
+  fullReady: Incubateur plein. Fais éclore un œuf prêt pour libérer une place.
+  emptyBox: Ta boîte à œufs est vide.
+  emptyBoxHint: Les œufs se trouvent en explorant ou grâce à l'élevage.
   a11y:
-    showSpecies: Voir les espèces pour {name}
-    incubateEgg: Incuber l’œuf {name}
-    eggReady: Œuf {type} prêt
-    eggProgress: Progression de l’œuf
-  eggInventoryList: Liste des œufs de l'inventaire
+    incubateEgg: Incuber {name}
+    hatchEgg: Faire éclore {name}
+    progress: Progression de l'incubation
 en:
   title: Henhouse
   exit: Exit
@@ -30,19 +41,30 @@ en:
     running: "I'll take care of your eggs, don't worry I won't steal a single one, come back soon to see them hatch!"
     idle: Come back whenever you want to hatch Shlagémon eggs
   incubator: Incubator
-  noEgg: No egg
-  yourEggs: Your eggs
+  slots: '{used}/{total}'
+  hatchAll: Hatch all ({count})
+  hatch: Hatch
+  ready: Ready to hatch!
+  remaining: '{time} left'
+  hatchesAt: 'hatches at {time}'
+  rarity: 'Rarity {value}'
+  breedingTag: Breeding
+  emptySlot: Free slot
+  emptySlotHint: Pick an egg from your box.
+  emptySlotNoEgg: No egg to incubate right now.
+  box: Egg box
   incubate: Incubate
-  noEggBox: No egg in the box
-  emptySlot: Empty slot
-  tapToHatch: Tap to hatch
-  ready: Ready
-  legend:
-    bouncing: Incubating
-    pulsing: Ready to hatch
+  breedingEggs: Breeding eggs
+  commonEggs: Found eggs
+  breedingEggHint: 'Rarity {rarity} · {minutes} min incubation'
+  commonEggHint: 'Random species · {min} to {max} min'
+  speciesButton: Possible species
+  full: Incubator full.
+  fullNext: 'Incubator full. Next egg ready in {time}.'
+  fullReady: Incubator full. Hatch a ready egg to free a slot.
+  emptyBox: Your egg box is empty.
+  emptyBoxHint: Eggs are found while exploring or through breeding.
   a11y:
-    showSpecies: Show species for {name}
-    incubateEgg: Incubate the {name} egg
-    eggReady: '{type} egg ready'
-    eggProgress: Egg progress
-  eggInventoryList: Egg inventory list
+    incubateEgg: Incubate {name}
+    hatchEgg: Hatch {name}
+    progress: Incubation progress

@@ -916,6 +916,8 @@ components:
       empty: No egg
     HatchModal:
       message: You obtained {name}!
+      messageMany: '{count} Shlagémons hatched!'
+      ok: Great
     MonsModal:
       title: Shlagemons from {name}
   inventory:
@@ -1097,22 +1099,44 @@ components:
       yourEggs: Your eggs
       incubate: Incubate
       noEggBox: No egg in the box
-      emptySlot: Empty slot
+      emptySlot: Free slot
       tapToHatch: Tap to hatch
-      ready: Ready
+      ready: Ready to hatch!
       legend:
         bouncing: Incubating
         pulsing: Ready to hatch
       a11y:
         showSpecies: Show species for {name}
-        incubateEgg: Incubate the {name} egg
+        incubateEgg: Incubate {name}
         eggReady: '{type} egg ready'
         eggProgress: Egg progress
+        hatchEgg: Hatch {name}
+        progress: Incubation progress
       intro: Welcome to the henhouse. Keep an eye on your eggs.
       outro:
         running: I'll take care of your eggs, don't worry I won't steal a single one, come back soon to see them hatch!
         idle: Come back whenever you want to hatch Shlagémon eggs
       eggInventoryList: Egg inventory list
+      slots: '{used}/{total}'
+      hatchAll: Hatch all ({count})
+      hatch: Hatch
+      remaining: '{time} left'
+      hatchesAt: hatches at {time}
+      rarity: Rarity {value}
+      breedingTag: Breeding
+      emptySlotHint: Pick an egg from your box.
+      emptySlotNoEgg: No egg to incubate right now.
+      box: Egg box
+      breedingEggs: Breeding eggs
+      commonEggs: Found eggs
+      breedingEggHint: Rarity {rarity} · {minutes} min incubation
+      commonEggHint: Random species · {min} to {max} min
+      speciesButton: Possible species
+      full: Incubator full.
+      fullNext: Incubator full. Next egg ready in {time}.
+      fullReady: Incubator full. Hatch a ready egg to free a slot.
+      emptyBox: Your egg box is empty.
+      emptyBoxHint: Eggs are found while exploring or through breeding.
     Shop:
       title: Shop
       details: Details

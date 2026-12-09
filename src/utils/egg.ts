@@ -24,3 +24,26 @@ export function hatchDurationForRarity(rarity: number): number {
     + ratio * (MAX_HATCH_DURATION_MS - MIN_HATCH_DURATION_MS),
   )
 }
+
+/** Nombre d'emplacements de l'incubateur du poulailler. */
+export const INCUBATOR_SLOTS = 4
+
+/**
+ * Formate un compte à rebours en secondes : `mm:ss`, ou `h:mm:ss` à partir d'une heure.
+ */
+export function formatCountdown(totalSeconds: number): string {
+  const s = Math.max(0, Math.floor(totalSeconds))
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const sec = s % 60
+  const mm = m.toString().padStart(2, '0')
+  const ss = sec.toString().padStart(2, '0')
+  return h > 0
+    ? `${h}:${mm}:${ss}`
+    : `${mm}:${ss}`
+}
+
+/** Durée en minutes arrondie, pour un libellé court (« 12 min »). */
+export function durationMinutes(ms: number): number {
+  return Math.max(1, Math.round(ms / 60_000))
+}

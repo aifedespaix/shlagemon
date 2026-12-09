@@ -3,12 +3,27 @@ import { defineStore } from 'pinia'
 
 export const useEggHatchModalStore = defineStore('eggHatchModal', () => {
   const { isVisible, open: openModal, close } = createModalStore()
-  const mon = ref<DexShlagemon | null>(null)
+  /** Shlagémons éclos à présenter (un seul, ou plusieurs après « Tout faire éclore »). */
+  const mons = ref<DexShlagemon[]>([])
+  const mon = computed<DexShlagemon | null>(() => mons.value[0] ?? null)
 
   function open(newMon: DexShlagemon) {
-    mon.value = newMon
+    openMany([newMon])
+  }
+
+  function openMany(list: DexShlagemon[]) {
+    if (!list.length)
+      return
+    mons.value = list
     openModal()
   }
 
-  return { isVisible, mon, open, close }
+  return {
+    isVisible,
+    mon,
+    mons,
+    open,
+    openMany,
+    close,
+  }
 })
