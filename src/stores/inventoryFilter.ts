@@ -7,7 +7,7 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
   const search = ref('')
   const sortBy = ref<InventorySort>('name')
   const sortAsc = ref(true)
-  const category = ref<ItemCategory | 'all'>('all')
+  const category = ref<ItemCategory | 'all' | 'boites'>('all')
 
   const ascendingSorts: InventorySort[] = ['name', 'type']
   const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)

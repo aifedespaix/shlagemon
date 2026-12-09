@@ -136,6 +136,7 @@ declare module 'vue' {
     LootboxInbox: typeof import('./components/lootbox/Inbox.vue')['default']
     LootboxOpenModal: typeof import('./components/lootbox/OpenModal.vue')['default']
     LootboxOpenView: typeof import('./components/lootbox/OpenView.vue')['default']
+    LootboxRecap: typeof import('./components/lootbox/Recap.vue')['default']
     LootboxSparkles: typeof import('./components/lootbox/Sparkles.vue')['default']
     MapArrowButton: typeof import('./components/map/ArrowButton.vue')['default']
     MinigameBattleship: typeof import('./components/minigame/Battleship.vue')['default']

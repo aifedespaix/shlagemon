@@ -48,6 +48,9 @@ const sweep = ref<LootRarity | null>(null)
 const bursts = ref<Burst[]>([])
 const flash = ref<{ id: number, rarity: LootRarity, strong: boolean } | null>(null)
 const rays = ref<LootRarity | null>(null)
+/** Nombre de marches allumées sur l'échelle de rareté. */
+const ladder = ref(0)
+const hit = ref<{ id: number, strong: boolean } | null>(null)
 let burstId = 0
 const timers: ReturnType<typeof setTimeout>[] = []
 
@@ -121,8 +124,18 @@ function doFlash(rarity: LootRarity, strong: boolean) {
     flash.value = { id: ++burstId, rarity, strong }
 }
 
+/** Coup de la scène : un petit sursaut à l'éclat, plus net à l'apothéose. */
+function doHit(strong: boolean) {
+  if (reduced.value)
+    return
+  // On retire la classe un instant pour que l'animation redémarre.
+  hit.value = null
+  later(() => (hit.value = { id: ++burstId, strong }), 20)
+}
+
 function finish() {
   clearTimers()
+  ladder.value = best.value + 1
   lidOpen.value = true
   sweep.value = null
   shown.value = gifts.value.length
@@ -150,6 +163,15 @@ function play(list: LootGift[]) {
   const wait = reduced.value ? 0 : charge.value
 
   if (!reduced.value) {
+    // Échelle de rareté : une marche s'allume à chaque palier, jusqu'à la meilleure.
+    for (let i = 0; i <= top; i++) {
+      later(() => {
+        ladder.value = i + 1
+        sfx(`lootStep${i}` as SynthSfxKind)
+      }, wait * (top === 0
+        ? 0.45
+        : 0.18 + 0.62 * (i / top)))
+    }
     scheduleTicks(wait)
     // Le son de charge se cale pour culminer pile à l'éclat.
     const long = top >= 2
@@ -160,6 +182,7 @@ function play(list: LootGift[]) {
     lidOpen.value = true
     phase.value = 'reveal'
     sfx('lootBurst')
+    doHit(top >= 2)
     burst(top, BURST_COUNT[top], 120 + top * 22)
     doFlash(top, false)
     let at = reduced.value ? 60 : 380
@@ -175,6 +198,7 @@ function play(list: LootGift[]) {
         later(() => {
           burst(g.rarity, APOTHEOSIS_COUNT[g.rarity], 190 + g.rarity * 15)
           doFlash(g.rarity, true)
+          doHit(true)
           if (g.rarity >= 3) {
             rays.value = 3
             burst(3, 34, 170, 'fall')
@@ -197,6 +221,7 @@ function play(list: LootGift[]) {
 function start() {
   if (phase.value !== 'closed' || !props.roll)
     return
+  sfx('lootGrab')
   const list = props.roll()
   if (list)
     play(list)
@@ -216,7 +241,11 @@ onMounted(() => {
 
 <template>
   <div class="open-view">
-    <div class="stage" :class="`loot-r${rank}`" @click="tapStage">
+    <div
+      class="stage"
+      :class="[`loot-r${rank}`, { 'is-dim': phase === 'opening' && !reduced, 'is-hit': hit && !hit.strong, 'is-hit-strong': hit?.strong }]"
+      @click="tapStage"
+    >
       <div v-if="!reduced" class="fx" aria-hidden="true">
         <span v-if="phase === 'opening'" class="halo" :style="{ '--charge': `${charge}ms` }" />
         <svg v-if="rays !== null" class="rays loot-r3" viewBox="-160 -160 320 320">
@@ -244,6 +273,14 @@ onMounted(() => {
           :mode="b.mode"
         />
       </div>
+      <ol v-if="phase !== 'closed' && !reduced" class="ladder" aria-hidden="true">
+        <li
+          v-for="n in 4"
+          :key="n"
+          class="step"
+          :class="[`loot-r${n - 1}`, { 'is-on': ladder >= n }]"
+        />
+      </ol>
       <span v-if="sweep !== null" :key="sweep" class="sweep" :class="`loot-r${sweep}`" aria-hidden="true" />
       <button
         type="button"
@@ -296,6 +333,85 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* Échelle de rareté : quatre barres plates qui s'allument une à une. */
+.ladder {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  width: 168px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.step {
+  flex: 1;
+  height: 6px;
+  background: rgb(128 128 128 / 0.3);
+  transform-origin: bottom;
+  transition: background 0.1s;
+}
+.step.is-on {
+  background: var(--lc);
+  animation: step-on 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes step-on {
+  0% {
+    transform: scaleY(3.2);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* Suspense : la scène s'assombrit un peu, la boîte ressort. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: radial-gradient(circle at 50% 46%, transparent 20%, rgb(0 0 0 / 0.38) 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  pointer-events: none;
+}
+.stage.is-dim::before {
+  opacity: 1;
+}
+.stage.is-hit {
+  animation: hit 0.28s ease-out;
+}
+.stage.is-hit-strong {
+  animation: hit-strong 0.42s ease-out;
+}
+@keyframes hit {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(4px);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes hit-strong {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translate(-5px, 4px);
+  }
+  35% {
+    transform: translate(5px, -4px);
+  }
+  55% {
+    transform: translate(-3px, 2px);
+  }
+  75% {
+    transform: translate(2px, -1px);
+  }
+}
 .open-view {
   display: flex;
   flex-direction: column;

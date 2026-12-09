@@ -1,11 +1,12 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { floorIndexes } from '~/utils/lootFloor'
 import { useLootBoxStore } from './lootBox'
 
 const add = vi.fn()
 const addShlagidolar = vi.fn()
 vi.mock('./inventory', () => ({
-  useInventoryStore: () => ({ add }),
+  useInventoryStore: () => ({ add, list: [] }),
 }))
 vi.mock('./game', () => ({
   useGameStore: () => ({
@@ -14,7 +15,11 @@ vi.mock('./game', () => ({
     addShlagpur: vi.fn(),
   }),
 }))
-vi.stubGlobal('useInventoryStore', () => ({ add }))
+vi.stubGlobal('useInventoryStore', () => ({ add, list: [] }))
+vi.stubGlobal('useShlagedexStore', () => ({ highestLevel: 1 }))
+vi.stubGlobal('useZoneAccess', () => ({
+  canAccess: () => false,
+}))
 vi.stubGlobal('useGameStore', () => ({
   addShlagidolar,
   addShlagidiamond: vi.fn(),
@@ -47,6 +52,23 @@ describe('lootBox store', () => {
     expect(store.lastOpening?.gifts).toEqual(gifts)
     expect(store.open(id)).toBeNull()
     expect(add.mock.calls.length + addShlagidolar.mock.calls.length).toBe(2)
+  })
+
+  it('openAll ouvre toutes les boîtes et garde le détail', () => {
+    const store = useLootBoxStore()
+    store.grant('normal', 'debug')
+    store.grant('rare', 'debug')
+    const done = store.openAll(() => 0.5)!
+    expect(done.map(d => d.tier)).toEqual(['normal', 'rare'])
+    expect(store.count).toBe(0)
+    expect(store.lastBatch).toEqual(done)
+    expect(store.openAll()).toBeNull()
+  })
+
+  it('open applique le plancher de palier', () => {
+    const store = useLootBoxStore()
+    store.open(store.grant('normal', 'debug')!, () => 0, floorIndexes(['hyper-potion']))
+    expect(add.mock.calls[0][0]).toBe('hyper-potion')
   })
 
   it('open met à jour la pitié', () => {

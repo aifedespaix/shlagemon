@@ -2,9 +2,13 @@ fr:
   title: Boîtes à ouvrir
   box: '{tier}'
   open: Ouvrir
+  openAll: Tout ouvrir ({n})
   replay: Revoir la dernière ouverture
+  empty: Aucune boîte à ouvrir
 en:
   title: Boxes to open
   box: '{tier}'
   open: Open
+  openAll: Open all ({n})
   replay: Replay the last opening
+  empty: No box to open

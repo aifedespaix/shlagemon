@@ -45,3 +45,9 @@ export interface LootBoxEntry {
   readonly key?: string
   readonly at: number
 }
+
+/** Résultat de l'ouverture d'une boîte. */
+export interface LootOpening {
+  readonly tier: LootTierId
+  readonly gifts: LootGift[]
+}

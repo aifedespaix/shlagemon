@@ -1108,6 +1108,7 @@ components:
         utility: Utility
         activable: Activable
         battle: Battle
+        boxes: Boxes
       equip: You equipped the {item}
     MiniGame:
       exit: Exit
@@ -2245,6 +2246,8 @@ components:
       box: '{tier}'
       open: Open
       replay: Replay the last opening
+      openAll: Open all ({n})
+      empty: No box to open
     OpenModal:
       rank: Level {n} of 4
       next: Open the next one ({n})
@@ -2268,6 +2271,9 @@ components:
       rare: Rare box
       epic: Epic box
       legendary: Legendary box
+    Recap:
+      title: Open all
+      summary: '{n} boxes opened'
   factory:
     ImplantCard:
       level: Lv. {n}

@@ -14,6 +14,7 @@ import {
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import InventoryItemCard from '../inventory/ItemCard.vue'
+import LootboxInbox from '../lootbox/Inbox.vue'
 
 const inventory = useInventoryStore()
 const lootBox = useLootBoxStore()
@@ -75,18 +76,34 @@ const categoryOptions = [
 
 const isTrainerBattle = computed(() => panel.current === 'trainerBattle')
 
+/** Catégorie à part : les loot boxes en attente (pas des objets d'inventaire). */
+const boxesOption = {
+  label: t('components.panel.Inventory.category.boxes'),
+  value: 'boites',
+  icon: 'i-carbon-gift',
+} as const
+
 const availableCategories = computed(() =>
-  categoryOptions
-    .filter(opt => isTrainerBattle.value
-      ? opt.value === 'battle' || inventory.list.some(entry => entry.item.category === opt.value)
-      : inventory.list.some(entry => entry.item.category === opt.value))
+  [
+    ...(lootBox.count || lootBox.lastOpening
+      ? [boxesOption]
+      : []),
+    ...categoryOptions,
+  ]
+    .filter((opt) => {
+      if (opt.value === 'boites')
+        return true
+      if (isTrainerBattle.value && opt.value === 'battle')
+        return true
+      return inventory.list.some(entry => entry.item.category === opt.value)
+    })
     .map(opt => ({
       label: {
         text: opt.label,
         icon: opt.icon,
       },
       value: opt.value,
-      disabled: isTrainerBattle.value && opt.value !== 'battle',
+      disabled: isTrainerBattle.value && opt.value !== 'battle' && opt.value !== 'boites',
     })),
 )
 
@@ -94,7 +111,7 @@ const activeTab = ref(0)
 const categories = computed(() => availableCategories.value)
 
 const newItemCountByCategory = computed(() => {
-  const counts: Partial<Record<ItemCategory, number>> = {}
+  const counts: Partial<Record<ItemCategory | 'boites', number>> = { boites: lootBox.count }
   for (const { item } of inventory.list) {
     if (!usage.used[item.id] && item.category)
       counts[item.category] = (counts[item.category] || 0) + 1
@@ -102,8 +119,10 @@ const newItemCountByCategory = computed(() => {
   return counts
 })
 
-const tabComponents = new Map<ItemCategory | 'all', Component>()
-function getTabComponent(category: ItemCategory | 'all') {
+const tabComponents = new Map<ItemCategory | 'all' | 'boites', Component>()
+function getTabComponent(category: ItemCategory | 'all' | 'boites') {
+  if (category === 'boites')
+    return LootboxInbox
   if (tabComponents.has(category))
     return tabComponents.get(category)!
   const comp = defineComponent({
@@ -147,7 +166,10 @@ const tabs = computed(() =>
       component: getTabComponent(cat.value),
       highlight: count > 0,
       badge: count,
-      markAllSeen: () => markCategoryUsed(cat.value),
+      markAllSeen: () => {
+        if (cat.value !== 'boites')
+          markCategoryUsed(cat.value)
+      },
       disabled: cat.disabled,
       tooltip: cat.label.text,
     }
@@ -171,6 +193,10 @@ watch(availableCategories, (cats) => {
     filter.category = 'all'
   else if (!cats.some(c => c.value === filter.category))
     filter.category = cats.find(c => !c.disabled)?.value ?? cats[0].value
+  // L'onglet « Boîtes » apparaît et disparaît : on garde la même catégorie active.
+  const idx = cats.findIndex(c => c.value === filter.category)
+  if (idx !== -1 && idx !== activeTab.value)
+    activeTab.value = idx
 }, { immediate: true })
 
 watch(isTrainerBattle, (val) => {
@@ -178,7 +204,7 @@ watch(isTrainerBattle, (val) => {
     filter.category = 'battle'
 }, { immediate: true })
 
-function getList(category: ItemCategory | 'all') {
+function getList(category: ItemCategory | 'all' | 'boites') {
   return computed(() => {
     let list = inventory.list.slice()
     if (category !== 'all')
@@ -281,7 +307,6 @@ function onUse(item: Item) {
 
 <template>
   <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
-    <LootboxInbox />
     <BoostChip />
     <div class="flex flex-wrap gap-1 px-2 pt-1">
       <UiSortControls

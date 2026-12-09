@@ -22,9 +22,13 @@ export type CaptureSfxKind = 'capThrow' | 'capSuck' | 'capShake1' | 'capShake2' 
 /**
  * Loot box sounds. `lootTick` (rumble), `lootCharge`/`lootChargeBig` (rising
  * sweep before the lid pops), `lootBurst` (the pop), `lootSparkle` (glitter)
- * and one jingle per rarity, richer and longer as rarity rises.
+ * and one jingle per rarity, richer and longer as rarity rises. Interaction
+ * sounds: `lootGrab` (latch clunk when the box is opened), `lootStep0..3`
+ * (the rarity ladder lighting up, one rising note per step), `lootCard` (a
+ * gift landing), `lootCollect` (coins, on "Collect"), `lootAll` ("open all"
+ * whoosh) and `lootTally` (tiny tick for each row of the recap).
  */
-export type LootSfxKind = 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary'
+export type LootSfxKind = 'lootGrab' | 'lootStep0' | 'lootStep1' | 'lootStep2' | 'lootStep3' | 'lootCard' | 'lootCollect' | 'lootAll' | 'lootTally' | 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary'
 
 interface SynthRecipe {
   /** Start and end frequency of the pitched body (Hz). */
@@ -178,7 +182,105 @@ function jingle(ctx: BaseAudioContext, dest: AudioNode, semis: number[], step: n
   })
 }
 
+/** Une marche de l'échelle de rareté : une note montante et un « tic ». */
+function ladderStep(ctx: BaseAudioContext, dest: AudioNode, volume: number, semi: number): void {
+  const o = bus(ctx, dest, volume, 0.4)
+  note(ctx, o, {
+    at: 0,
+    f: hz(semi),
+    d: 0.2,
+    wave: 'triangle',
+    g: 0.3,
+  })
+  note(ctx, o, {
+    at: 0,
+    f: hz(semi + 12),
+    d: 0.14,
+    wave: 'sine',
+    g: 0.12,
+  })
+  sweep(ctx, o, 0, 0.05, 3000, 1500, 0.15)
+}
+
 const LOOT_PLAYERS: Record<LootSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
+  // Prise en main : un « clac » de loquet, sec, puis un souffle.
+  lootGrab: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    note(ctx, o, {
+      at: 0,
+      f: 300,
+      to: 110,
+      d: 0.09,
+      wave: 'square',
+      g: 0.22,
+    })
+    note(ctx, o, {
+      at: 0.06,
+      f: 520,
+      to: 260,
+      d: 0.08,
+      wave: 'triangle',
+      g: 0.3,
+    })
+    sweep(ctx, o, 0, 0.12, 2400, 800, 0.35)
+  },
+  lootStep0: (ctx, dest, v) => ladderStep(ctx, dest, v, 3),
+  lootStep1: (ctx, dest, v) => ladderStep(ctx, dest, v, 7),
+  lootStep2: (ctx, dest, v) => ladderStep(ctx, dest, v, 10),
+  lootStep3: (ctx, dest, v) => ladderStep(ctx, dest, v, 15),
+  // Un cadeau se pose : « plop » arrondi et petit ting.
+  lootCard: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    note(ctx, o, {
+      at: 0,
+      f: 380 * (0.95 + Math.random() * 0.1),
+      to: 150,
+      d: 0.12,
+      wave: 'sine',
+      g: 0.55,
+    })
+    note(ctx, o, {
+      at: 0.03,
+      f: hz(24 + Math.floor(Math.random() * 5)),
+      d: 0.1,
+      g: 0.1,
+    })
+  },
+  // Récupérer : cascade de pièces.
+  lootCollect: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.7)
+    ;[0, 0.07, 0.14, 0.23].forEach((at, i) => {
+      note(ctx, o, {
+        at,
+        f: hz(19 + i * 3),
+        d: 0.12,
+        wave: 'square',
+        g: 0.1,
+      })
+      note(ctx, o, {
+        at,
+        f: hz(31 + i * 3),
+        d: 0.1,
+        wave: 'sine',
+        g: 0.12,
+      })
+    })
+  },
+  // Tout ouvrir : souffle montant et trois notes qui s'enchaînent.
+  lootAll: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.8)
+    sweep(ctx, o, 0, 0.45, 400, 4000, 0.45)
+    jingle(ctx, o, [-2, 3, 7], 0.07, 'triangle', 0.22, 0.3)
+  },
+  lootTally: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.15)
+    note(ctx, o, {
+      at: 0,
+      f: hz(26 + Math.floor(Math.random() * 4)),
+      d: 0.06,
+      g: 0.12,
+    })
+  },
   lootTick: (ctx, dest, v) => {
     const o = bus(ctx, dest, v, 0.2)
     note(ctx, o, {
