@@ -29,6 +29,7 @@ fr:
     lights: Éteins-tout
     sokoban: Pousse-bouse
     sudoku: Sudoku
+    chess: Mat en N coups
     etron: Étron Coin
     trash: Corbeille
   trash:
@@ -77,6 +78,7 @@ en:
     lights: Lights Out
     sokoban: Dung Pusher
     sudoku: Sudoku
+    chess: Mate in N
     etron: Étron Coin
     trash: Recycle Bin
   trash:

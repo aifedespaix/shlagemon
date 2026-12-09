@@ -7,7 +7,7 @@ import type { LootTierId } from '~/type/lootbox'
  * the only place that sets the rewards (see `docs/pc-games.md`).
  */
 
-export type PcGameId = 'mines' | 'ricochet' | 'picross' | 'lights' | 'sokoban' | 'sudoku'
+export type PcGameId = 'mines' | 'ricochet' | 'picross' | 'lights' | 'sokoban' | 'sudoku' | 'chess'
 
 export const PC_GAME_LEVELS = [1, 2, 3] as const
 export type PcGameLevel = typeof PC_GAME_LEVELS[number]
@@ -83,6 +83,16 @@ export const pcGames: Record<PcGameId, PcGameDef> = {
     boxes: { 1: 1, 2: 3, 3: 5 },
     minutes: { 1: 5, 2: 12, 3: 25 },
   },
+  chess: {
+    id: 'chess',
+    icon: 'i-mdi:chess-knight',
+    tile: 'bg-slate-700',
+    width: 520,
+    height: 680,
+    tier: 'normal',
+    boxes: { 1: 1, 2: 3, 3: 5 },
+    minutes: { 1: 2, 2: 8, 3: 20 },
+  },
   picross: {
     id: 'picross',
     icon: 'i-mdi:grid',
@@ -106,7 +116,7 @@ export const villageGames: Record<BarVillageId, readonly PcGameId[]> = {
   'village-caca-boudin': ['picross'],
   'village-cassos-land': ['sokoban'],
   'village-clitoland': ['sudoku'],
-  'village-giga-schlag': [],
+  'village-giga-schlag': ['chess'],
 }
 
 /** Boxes given by a level of a game. */

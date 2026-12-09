@@ -47,3 +47,21 @@ Entrepôts 6×6 (2 caisses), 7×7 (3), 8×8 (4). Chaque entrepôt est fabriqué 
 ## Sudoku
 
 Grilles à 40, 32 et 26 chiffres donnés. On part d'une grille pleine (tirée d'une graine) et on retire des chiffres un par un en gardant seulement ceux dont le retrait laisse **une seule solution** (comptée par un solveur). Les notes au crayon servent de brouillon.
+
+## Mat en N coups (échecs)
+
+Les blancs jouent et font mat en 1, 2 ou 3 coups quoi que jouent les noirs. Moteur de règles dans `src/utils/chess.ts` (coups légaux, échec, mat, pat, solveur de mats forcés ; pas de roque ni de prise en passant, un pion arrivé au bout devient dame). Les problèmes sont dans `src/data/pc/chessPuzzles.ts` : 24, 20 et 20 positions trouvées hors ligne par `scripts/gen-chess-puzzles.ts` (`node --experimental-strip-types scripts/gen-chess-puzzles.ts <niveau> <nombre> <graine>`), chacune avec **un seul premier coup gagnant** et aucun mat plus court ; `chessPuzzles.spec.ts` le revérifie. Chaque problème est affiché au hasard à l'endroit ou en miroir. Les noirs jouent la défense qui retarde le plus le mat.
+
+## Répartition par village
+
+| Village (niveau mini) | Jeu                | Pourquoi                                    |
+| --------------------- | ------------------ | ------------------------------------------- |
+| Veaux du Gland (10)   | Démineur de bouses | Thème campagne, déjà connu, très court      |
+| Boule (20)            | Éteins-tout        | Règle de 10 secondes, découverte            |
+| Paume du cul (40)     | Ricochet Robots    | Premier vrai casse-tête, demandé par aife   |
+| Caca-Boudin (50)      | Picross            | Logique pure, plus long                     |
+| Cassos-Land (60)      | Pousse-bouse       | Thème casse / entrepôt, réflexion en avance |
+| Clitoland (80)        | Sudoku             | Long, davantage de boîtes                   |
+| Giga-Schlag (100)     | Mat en N coups     | Le plus exigeant, pour le dernier village   |
+
+Un seul jeu par village pour l'instant ; la limite est de deux (`data/pc/games.spec.ts`).

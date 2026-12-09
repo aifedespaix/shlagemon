@@ -1,0 +1,48 @@
+fr:
+  levels:
+    '1': Mat en 1
+    '2': Mat en 2
+    '3': Mat en 3
+  goal: 'Les blancs jouent et font mat en {n} coup | Les blancs jouent et font mat en {n} coups'
+  left: '{n} coup restant | {n} coups restants'
+  board: Échiquier
+  white: blanc
+  black: noir
+  pieces:
+    king: roi
+    queen: dame
+    rook: tour
+    bishop: fou
+    knight: cavalier
+    pawn: pion
+  restart: Recommencer
+  next: Autre problème
+  hint: Touche une pièce blanche, puis une case en surbrillance. Les noirs répondent au mieux. Pas de roque ni de prise en passant ; un pion qui arrive au bout devient dame.
+  check: Ton roi est en échec.
+  noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
+  stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
+  won: Échec et mat !
+en:
+  levels:
+    '1': Mate in 1
+    '2': Mate in 2
+    '3': Mate in 3
+  goal: 'White to play and mate in {n} move | White to play and mate in {n} moves'
+  left: '{n} move left | {n} moves left'
+  board: Chessboard
+  white: white
+  black: black
+  pieces:
+    king: king
+    queen: queen
+    rook: rook
+    bishop: bishop
+    knight: knight
+    pawn: pawn
+  restart: Restart
+  next: Another problem
+  hint: Tap a white piece, then a highlighted square. Black answers as best it can. No castling and no en passant; a pawn reaching the end becomes a queen.
+  check: Your king is in check.
+  noMate: Not mate in time. Restart the position and look for another move.
+  stalemate: Stalemate! The black king cannot move but is not in check. That does not count.
+  won: Checkmate!

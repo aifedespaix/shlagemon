@@ -1951,6 +1951,7 @@ components:
         lights: Éteins-tout
         sokoban: Pousse-bouse
         sudoku: Sudoku
+        chess: Mat en N coups
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -2211,6 +2212,30 @@ components:
       hint: Choisis une case, puis un chiffre. Chaque ligne, colonne et carré de 3×3 doit contenir 1 à 9 une seule fois. Les notes servent de brouillon.
       clash: Un chiffre est en double dans une ligne, une colonne ou un carré.
       won: Grille complète !
+    Chess:
+      levels:
+        '1': Mat en 1
+        '2': Mat en 2
+        '3': Mat en 3
+      goal: Les blancs jouent et font mat en {n} coup | Les blancs jouent et font mat en {n} coups
+      left: '{n} coup restant | {n} coups restants'
+      board: Échiquier
+      white: blanc
+      black: noir
+      pieces:
+        king: roi
+        queen: dame
+        rook: tour
+        bishop: fou
+        knight: cavalier
+        pawn: pion
+      restart: Recommencer
+      next: Autre problème
+      hint: Touche une pièce blanche, puis une case en surbrillance. Les noirs répondent au mieux. Pas de roque ni de prise en passant ; un pion qui arrive au bout devient dame.
+      check: Ton roi est en échec.
+      noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
+      stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
+      won: Échec et mat !
   lootbox:
     Gift:
       rarity:

@@ -1944,6 +1944,7 @@ components:
         lights: Lights Out
         sokoban: Dung Pusher
         sudoku: Sudoku
+        chess: Mate in N
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2204,6 +2205,30 @@ components:
       hint: Pick a cell, then a digit. Every row, column and 3×3 box must hold 1 to 9 once. Notes are for scratch work.
       clash: A digit appears twice in a row, column or box.
       won: Grid complete!
+    Chess:
+      levels:
+        '1': Mate in 1
+        '2': Mate in 2
+        '3': Mate in 3
+      goal: White to play and mate in {n} move | White to play and mate in {n} moves
+      left: '{n} move left | {n} moves left'
+      board: Chessboard
+      white: white
+      black: black
+      pieces:
+        king: king
+        queen: queen
+        rook: rook
+        bishop: bishop
+        knight: knight
+        pawn: pawn
+      restart: Restart
+      next: Another problem
+      hint: Tap a white piece, then a highlighted square. Black answers as best it can. No castling and no en passant; a pawn reaching the end becomes a queen.
+      check: Your king is in check.
+      noMate: Not mate in time. Restart the position and look for another move.
+      stalemate: Stalemate! The black king cannot move but is not in check. That does not count.
+      won: Checkmate!
   lootbox:
     Gift:
       rarity:
