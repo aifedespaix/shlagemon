@@ -33,6 +33,8 @@ const isMobile = useMediaQuery('(max-width: 767px)')
 const hasExit = computed(() => props.showExit && !!props.exitText)
 /** Sur mobile, Quitter est aussi en pied de panneau, à portée du pouce. */
 const exitInFooter = computed(() => hasExit.value && isMobile.value)
+/** Sur PC, bouton « Quitter » libellé en haut à gauche (retour), à la place de la croix. */
+const exitInHeader = computed(() => hasExit.value && !isMobile.value)
 const hasHeader = computed(() => hasExit.value || !!props.title)
 const leaving = ref(false)
 
@@ -67,14 +69,27 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
 
 <template>
   <section class="titled-panel h-full w-full flex flex-col gap-0.5 overflow-hidden" :class="[showFooter ? 'p-1' : 'p-0', limitSize ? 'max-w-xl' : '', leaving ? 'titled-panel--leaving' : '']" v-bind="$attrs">
-    <header v-if="hasHeader" class="grid grid-cols-[2.75rem_1fr_2.75rem] h-8 shrink-0 items-center gap-1" :class="showFooter ? '' : 'px-1 pt-0.5'">
-      <span />
+    <header v-if="hasHeader" class="grid min-h-8 shrink-0 items-center gap-1" :class="[showFooter ? '' : 'px-1 pt-0.5', exitInHeader ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[2.75rem_1fr_2.75rem]']">
+      <UiButton
+        v-if="exitInHeader"
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        native-type="button"
+        class="justify-self-start"
+        :aria-label="props.exitText"
+        @click="onExit"
+      >
+        <div class="i-carbon:arrow-left" aria-hidden="true" />
+        {{ t('components.layout.TitledPanel.exit') }}
+      </UiButton>
+      <span v-else />
       <h2 v-if="props.title" class="min-w-0 truncate text-center text-sm font-bold leading-none">
         {{ props.title }}
       </h2>
       <span v-else />
       <UiCloseButton
-        v-if="hasExit"
+        v-if="hasExit && !exitInHeader"
         class="justify-self-end"
         :label="props.exitText"
         @click="onExit"
