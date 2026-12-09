@@ -1,242 +1,1152 @@
-en:
-  prof-merdant:
-    start: "Welcome! I forgot everything except my badge, so let's go."
-    ko: 'My Shlagémon! Noting down: "check if it grows back".'
-    you: 'Experiment result: you lose. I knew it, I wrote it down.'
-    lose: "Fascinating. I've lost. I'll call it \"a sample\"."
-  bob:
-    start: "Yo! I'm wrecked but my Shlagémons did the dishes."
-    ko: Not my Shlagémon! He owed me money!
-    you: "Is that it? Even I didn't fight that hard."
-    lose: "Well done. Here, take this, it's all I've got. It smells a bit."
-  pascal-proute:
-    start: "Are we still allowed to win? I'm just asking!"
-    ko: "Cut his mic! He cheated, it's immigration's fault!"
-    you: I told you so! I told you so! Going to commercials!
-    lose: "It's staged! It's 38 degrees out, of course I'm out cold."
-  androu-tarte:
-    start: Top G against a little guy. Is your mindset 49.99 a month?
-    ko: 'The Matrix struck! I never say "ouch", I say "grind"!'
-    you: "You lose because you don't have the course. It's 49.99."
-    lose: "It's the Matrix. It's all on them. And on my lawyer."
-  charles-manoir:
-    start: Do you hear that voice? It says the full moon is mine.
-    ko: My vibrations... they coil... they coil... ouch.
-    you: "Perched, you are perched. And way down. The view's lovely up there."
-    lose: 'The vibration turned. Peace and love, my child. Mostly peace.'
-  donald-trompe:
-    start: "I'm going to win. I always win. It's huge, nobody does it better."
-    ko: 'Fake news! My Shlagémon is the best, he just closed his eyes!'
-    you: "Huge defeat! For you! But it's rigged, of course."
-    lose: 'Rigged! I won, nobody just wants to say it. Fake news.'
-  elisabeth-borgne:
-    start: I take note of your challenge. Battle reform is necessary.
-    ko: "Noted. I'm using 49.3, it'll pass without a vote."
-    you: 'In the context of this fight, you lost. I have no feelings about it.'
-    lose: I take note of my defeat. I ask you to work until 64.
-  elizabeth-homeless:
-    start: "One single drop of my Shlagémon and you're disrupted. ™"
-    ko: "Revolutionary! He's never been hurt, it's the machine."
-    you: Your fight failed the test phase. Mine passed. Almost.
-    lose: 'My technology worked at 100%. That was a bug. In my cell.'
-  etron-muscle:
-    start: 'Your Shlagémon is 420% less efficient. First principles, buddy.'
-    ko: "It was a test! I'm firing my Shlagémon with a chainsaw!"
-    you: "Ha! Disruptive! I'm laughing alone. Mars is next year."
-    lose: It was a test! My Shlagémon was designed to lose. Disruptive.
-  glandhi:
-    start: I am peace. I am love. And I need a witness for my chastity.
-    ko: I am peace... I AM ANGER! I am peace. Ouch.
-    you: Non-violence is when I win. Got it?
-    lose: 'Peace, peace, peace. But inside my head, I am very angry.'
-  jk-ralwing:
-    start: 'Just a polite reminder before we start: they want to silence me.'
-    ko: They want to silence me! 14 million people know it!
-    you: "Now that's magic. Your Shlagémon, however, doesn't really exist."
-    lose: "They want to silence me. I'm going to write a thread. It'll be very long."
-  labbe-biere:
-    start: 'Come, my child, come. Goodness is in my Shlagémon. And in my sermon.'
-    ko: Good Lord! Mercy for the less fortunate! Especially me!
-    you: May goodness be with you. And may my Shlagémon... forgive you.
-    lose: 'I bless you, my child. Next time, be careful.'
-  marcon:
-    start: "At the same time, I'm neither right nor left. I win. First in line."
-    ko: You just have to cross the street to find another Shlagémon.
-    you: I listened to you. For three hours. I was the one talking.
-    lose: "Disruptive! I don't lose: I reform my defeat. With 49.3."
-  marine-lahaine:
-    start: "As a matter of common sense, I'm escorting you to the exit. It's a priority."
-    ko: "My Shlagémon is homegrown. He didn't deserve that. Neither did my computer."
-    you: "The French have voted. And they said you should lose. I'll escort you."
-    lose: "I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail."
-  monique-cerisier:
-    start: 'Hello dear. Come sit down, please. I made cookies.'
-    ko: "Oh, dear... It's nothing, really. It's nothing."
-    you: "Gently, dear. Gently. You mustn't be afraid."
-    lose: "Oh, you won. You're so kind. Would you like a cookie, please?"
-  norman:
-    start: "Hey everyone! Today we're doing a battle together. No panic."
-    ko: Oh yeah... is that dismissed too? No? Oh.
-    you: "Relax, it's a big-brother fight. Nothing weird here."
-    lose: 'Hey everyone, today I lost. Subscribe, leave a like.'
-  picassos:
-    start: "I'm going to make you my masterpiece. Blue period, guaranteed."
-    ko: My Shlagémon is my masterpiece! Who damaged him?!
-    you: "You're my work now. Cubism: all in pieces."
-    lose: "My defeat is a work of art. It's worth more than your victory. Frame it."
-  siphanus:
-    start: "EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!"
-    ko: "It's CONFIRMED (or not)! My sources say my Shlagémon is fine!"
-    you: "YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!"
-    lose: "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
-  thais-descufion:
-    start: 'Girls, a real Shlagémon stays home. Course: 79 a month.'
-    ko: "Our nature is not getting hit. I'm off to film a story."
-    you: 'Girls, this is what happens when you work. Me, I stay home. In front of my camera.'
-    lose: "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
-  vladimir-putain:
-    start: This is not a battle. It is a special operation. Three days.
-    ko: My Shlagémon went home. Through the window. Voluntarily.
-    you: 'Referendum: 85% say you lose. This is self-defense.'
-    lose: "It's not a defeat, it's a withdrawal. Historic. No windows."
-  caillou:
-    start: "Yo, this is my street. Don't leave any hair on it, or I get mad."
-    ko: "You touched my Shlagémon! Now I'm gonna shave you!"
-    you: "Even when you lose, you've got hair. It drives me nuts."
-    lose: "I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry."
-  ondejeune:
-    start: "Yeah fighting is so lame. We're getting breakfast after, right?"
-    ko: "No but it's insane! I hadn't finished my breakfast!"
-    you: "You're so bad. I'm saying it for you. Coming to breakfast?"
-    lose: "Okay, you won, seriously. I'll buy your breakfast. That's it."
-  alice-cordonbleu:
-    start: 'All women deserve safety. Except... well, the list is long.'
-    ko: Sisterhood! For all women! Except the ones on your team.
-    you: 'Safety for all! Except you. And your Shlagémon. Sorry, girl.'
-    lose: "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
-  bouba:
-    start: 'Bouba is here. I tweet before, during, after. You got 40,000 fans or what?'
-    ko: "Bouba's hurt! Pack, attack! No wait, not you."
-    you: Bouba won. Bouba always wins. Bouba is a justice-bringer.
-    lose: 'Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.'
 fr:
   prof-merdant:
-    start: "Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti."
-    ko: 'Mon Shlagémon ! Je note : « vérifier si ça repousse ».'
-    you: "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
-    lose: Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
-  bob:
-    start: Yo ! Je suis déglingué mais mes Shlagémons ont fait le ménage.
-    ko: "Pas mon Shlagémon ! Il me devait de l'argent !"
-    you: Bah alors ? Même moi je me suis pas battu comme ça.
-    lose: "Bravo. Tiens, prends ça, c'est tout ce que j'ai. Ça sent un peu."
+    start:
+      '1': Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.
+      '2': Attends, j'ai noté où j'ai garé mon badge. Ah non, je l'ai mangé. Allons-y.
+      '3': "Protocole : on se bat, puis je perds mes notes. L'ordre peut varier."
+    hit:
+      '1': 'Observation n°1 : ça tape. Je note.'
+      '2': Mon échantillon mord ! C'est dans le protocole, je crois.
+      '3': 'Hypothèse : plus il tape, moins tu restes debout.'
+    hurt:
+      '1': Aïe, c'est mon échantillon ! Ne le jetez pas, il est fragile.
+      '2': 'Je note : « ça fait mal ». Fascinant.'
+      '3': Mon assistant a vu ça ? Non, il est parti en 2019.
+    ko:
+      '1': 'Mon Shlagémon ! Je note : « vérifier si ça repousse ».'
+      '2': Mon spécimen ! Il était sous garantie, je crois. Où est le ticket ?
+      '3': Un de moins dans le labo. Il y en avait trop, de toute façon.
+    you:
+      '1': "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
+      '2': 'Résultat statistiquement significatif : tu es nul. Échantillon de un.'
+      '3': Expérience concluante. Je ne sais plus ce que je voulais prouver.
+    lose:
+      '1': Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
+      '2': Défaite enregistrée. Je la range avec mes clés. Quelque part.
+      '3': Je suis battu ? Tant mieux, j'avais oublié comment on gagne.
   pascal-proute:
-    start: "Est-ce qu'on a encore le droit de gagner ? Je pose la question !"
-    ko: "Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !"
-    you: "Je l'avais dit ! Je l'avais dit ! On passe à la pub !"
-    lose: "C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O."
+    start:
+      '1': Est-ce qu'on a encore le droit de gagner ? Je pose la question !
+      '2': Une minute, j'ai un édito sur toi. Il dure deux heures, on commence.
+      '3': Ne m'interrompez pas ! C'est MOI qui interromps, ici !
+    hit:
+      '1': Ça, c'est de la sécurité ! Enfin ! Vous l'avez vu en direct !
+      '2': Est-ce qu'on a encore le droit de gagner ? Je pose la question, pendant que je frappe !
+      '3': "Je l'ai dit trois cents fois à l'antenne : il faut cogner !"
+    hurt:
+      '1': Coupez-lui le micro à ton Shlagémon ! Il est partial !
+      '2': On ne peut plus rien faire à mon Shlagémon dans ce pays !
+      '3': Ça, c'est une dérive ! Je la signale à mes invités !
+    ko:
+      '1': Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !
+      '2': On ne peut plus rien dire ! Même pas « aïe » en direct !
+      '3': Cet incident est lié à l'immigration, j'en suis sûr. Je cherche le lien.
+    you:
+      '1': Je l'avais dit ! Je l'avais dit ! On passe à la pub !
+      '2': Je l'avais dit hier, avant-hier, et la semaine dernière ! Pub !
+      '3': Fait divers ! Et pas un mot de la gauche ! Je coupe, on passe à la météo.
+    lose:
+      '1': C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O.
+      '2': Je suis sanctionné par l'Arcom, maintenant, c'est ça ? Je le savais !
+      '3': Ils m'ont battu parce que je dis la vérité. Je le répète pendant deux heures.
   androu-tarte:
-    start: "Top G contre un petit. Ton mindset, c'est 49,99 par mois ?"
-    ko: 'La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !'
-    you: "Tu perds parce que t'as pas de cours. Le cours est à 49,99."
-    lose: "C'est la Matrice. Ça dépend que d'elle. Et de mon avocat."
-  charles-manoir:
-    start: Tu entends cette voix ? Elle dit que la pleine lune est à moi.
-    ko: "Mes vibrations... elles s'enroulent... elles s'enroulent... aïe."
-    you: "Perché, tu es perché. Et tout en bas. C'est joli de là-haut."
-    lose: "La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix."
-  donald-trompe:
-    start: "Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux."
-    ko: 'Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !'
-    you: "Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr."
-    lose: "Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news."
-  elisabeth-borgne:
-    start: Je prends note de votre défi. La réforme du combat est nécessaire.
-    ko: 'Je prends note. Je dégaine le 49.3, ça passera sans vote.'
-    you: "Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion."
-    lose: "Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans."
-  elizabeth-homeless:
-    start: 'Une seule goutte de mon Shlagémon, et tu es disrupté. ™'
-    ko: "Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine."
-    you: "Ton combat n'a pas passé la phase de test. Le mien, si. Presque."
-    lose: "Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule."
-  etron-muscle:
-    start: 'Ton Shlagémon est 420 % moins efficace. First principles, mon pote.'
-    ko: "C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !"
-    you: "Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain."
-    lose: "C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif."
-  glandhi:
-    start: Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
-    ko: Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
-    you: "La non-violence, c'est quand je gagne. T'as compris ?"
-    lose: 'Paix, paix, paix. Mais dans ma tête, je suis très en colère.'
-  jk-ralwing:
-    start: "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
-    ko: On veut me faire taire ! 14 millions de personnes le savent !
-    you: "Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment."
-    lose: On veut me faire taire. Je vais écrire un fil. Il sera très long.
-  labbe-biere:
-    start: 'Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.'
-    ko: Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
-    you: Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
-    lose: 'Je te bénis, mon enfant. Prends, la prochaine fois fais attention.'
-  marcon:
-    start: 'En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.'
-    ko: Il suffit de traverser la rue pour trouver un autre Shlagémon.
-    you: "Je vous ai écouté. Pendant trois heures. C'est moi qui parlais."
-    lose: 'Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3.'
-  marine-lahaine:
-    start: "Par bon sens, je vous raccompagne vers la sortie. C'est une priorité."
-    ko: Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
-    you: Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
-    lose: "Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail."
-  monique-cerisier:
-    start: "Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits."
-    ko: "Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire."
-    you: "Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît."
-    lose: "Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?"
+    start:
+      '1': Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
+      '2': Je suis en Roumanie, tu es en dessous. C'est la hiérarchie, mon pote.
+      '3': 'Mon cigare, ma voiture, mes muscles. Toi : une chaise. Top G.'
+    hit:
+      '1': Grind ! Ça, c'est le mindset du gagnant à 49,99 par mois !
+      '2': Pas de pitié dans la Matrice, petit ! Sauf pour mes abonnés.
+      '3': 'Regarde-moi ça : discipline, force, et trois cigares par jour.'
+    hurt:
+      '1': Ça, c'est la Matrice qui attaque ! Je ne ressens rien, je ressens la douleur !
+      '2': Un vrai homme ne dit pas « aïe ». Il le dit dans une vidéo, payante.
+      '3': Mon frère, tu as vu ça ? Mon frère ? Il est avec le juge.
+    ko:
+      '1': La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !
+      '2': Mon Shlagémon est tombé ? Il n'a pas payé l'abonnement mindset.
+      '3': La Matrice est jalouse de moi. Mon Shlagémon est une victime.
+    you:
+      '1': Tu perds parce que t'as pas de cours. Le cours est à 49,99.
+      '2': Pas de cours, pas de victoire. Va sur mon site, c'est 49,99.
+      '3': Les vrais hommes gagnent. Toi, tu es sur la banquette arrière. Top G !
+    lose:
+      '1': C'est la Matrice. Ça dépend que d'elle. Et de mon avocat.
+      '2': Ça n'a jamais existé. Je poste une vidéo où j'ai gagné.
+      '3': J'ai perdu à cause d'un complot. Tu peux m'envoyer 49,99 pour mon avocat.
   norman:
-    start: "Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique."
-    ko: "Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah."
-    you: "T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans."
-    lose: "Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce."
-  picassos:
-    start: "Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti."
-    ko: "Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!"
-    you: 'Tu es mon œuvre, maintenant. Cubisme : tout en morceaux.'
-    lose: Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
+    start:
+      '1': Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
+      '2': "Salut tout le monde ! Aujourd'hui, challenge : un combat avec moi. Tu peux rester dormir après."
+      '3': Bienvenue sur ma chaîne ! Moi c'est Norman, et toi, t'as quel âge exactement ?
+    hit:
+      '1': Ah ouais, ça tape ! N'oublie pas de liker, mon pote.
+      '2': C'est du contenu de qualité, ça, laissez un commentaire !
+      '3': "Mes Shlagémons, c'est comme mes fans : ils viennent tous de partout."
+    hurt:
+      '1': Aïe ! Ça sera coupé au montage, ça !
+      '2': Il a mal ? Ça, ça reste entre nous, hein ? Comme d'habitude.
+      '3': Non mais ça va, on est entre potes, on peut se taper dessus.
+    ko:
+      '1': Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah.
+      '2': Ah non, pas ça ! J'ai déjà été en garde à vue pour moins que ça !
+      '3': Classé sans suite, ça aussi ? Il faut que je vérifie.
+    you:
+      '1': T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans.
+      '2': Ça fait 3 000 vues rien que sur ça. Abonne-toi, mon grand.
+      '3': Tu me suis sur les réseaux ? Non ? Tu devrais. Je te DM.
+    lose:
+      '1': Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce.
+      '2': Salut tout le monde, c'est une défaite scénarisée. Je vous le promets.
+      '3': Bon. Il y a eu une enquête. Une défaite, c'est pas pire.
+  marine-lahaine:
+    start:
+      '1': Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
+      '2': Bonjour. Par bon sens, je vous invite à quitter l'arène. Poliment.
+      '3': Je n'ai rien contre vous. Je veux juste un combat « de chez nous ».
+    hit:
+      '1': 'Priorité nationale : ce coup, il est français.'
+      '2': Je ne frappe pas, je raccompagne vers la sortie.
+      '3': Le bon sens, c'est de taper avant qu'on nous tape. Moi, je n'ai jamais dit ça.
+    hurt:
+      '1': On touche à mon Shlagémon ? C'est de la persécution, c'est évident.
+      '2': Je préfère ne pas commenter ce coup. Je vais écrire à un juge.
+      '3': Les Français ont mal, et ils savent qui accuser. Pas moi, bien sûr.
+    ko:
+      '1': Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
+      '2': "Mon Shlagémon est tombé : c'est l'Europe, forcément. Pour une fois, je la cite."
+      '3': Ce n'est pas un échec. C'est une assistante parlementaire manquante.
+    you:
+      '1': Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
+      '2': Vous voyez, le peuple a parlé. Je l'ai écouté, à l'arrière-plan.
+      '3': Je n'ai pas gagné, j'ai « raccompagné ». C'est très différent.
+    lose:
+      '1': Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail.
+      '2': Ma défaite est une condamnation politique. J'ai fait appel. Évidemment.
+      '3': Je perds, mais je garde mon bracelet. Il est joli, non ?
+  marcon:
+    start:
+      '1': En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
+      '2': En même temps, je vous explique le combat avant qu'on commence. Trois heures, à peu près.
+      '3': Premier de cordée ! Toi, tu es sur le quai. Traverse la rue, tu trouveras un combat plus facile.
+    hit:
+      '1': "Ça, c'est du ruissellement : je tape en haut, ça tombe sur toi."
+      '2': Je suis disruptif, je réforme tes points de vie.
+      '3': Tu n'es rien, petit. Enfin, pas encore. Un coup de plus.
+    hurt:
+      '1': Je vous ai écoutés. Ça fait mal quand même. Je réforme.
+      '2': Le Shlagémon ne ruisselle pas assez de PV, je le dis depuis longtemps.
+      '3': Un pognon de dingue pour ce coup-là. Je le note.
+    ko:
+      '1': Il suffit de traverser la rue pour trouver un autre Shlagémon.
+      '2': Je préfère « mis en réforme ». Mon Shlagémon est mis en réforme.
+      '3': Traverse la rue, il y a un autre Shlagémon. Moi, j'attends.
+    you:
+      '1': Je vous ai écouté. Pendant trois heures. C'est moi qui parlais.
+      '2': Tu as perdu, mais en même temps, tu as aussi gagné de l'expérience. Un tout petit peu.
+      '3': Je t'ai écouté perdre. C'était long, mais utile pour moi.
+    lose:
+      '1': 'Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3.'
+      '2': "Je n'ai pas perdu : j'ai fait passer ça au 49.3, sans vote."
+      '3': Pas de défaite. Disruption de la victoire. Premier de cordée, toujours.
   siphanus:
-    start: 'EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !'
-    ko: "C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !"
-    you: TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
-    lose: "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
-  thais-descufion:
-    start: "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
-    ko: "Notre nature, c'est de ne pas se faire frapper. Je file tourner une story."
-    you: 'Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.'
-    lose: "La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49."
-  vladimir-putain:
-    start: "Ce n'est pas un combat. C'est une opération spéciale. Trois jours."
-    ko: Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
-    you: "Référendum : 85 % pour que tu perdes. C'est une défense."
-    lose: "Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres."
-  caillou:
-    start: "Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve."
-    ko: "T'as touché mon Shlagémon ! Maintenant je vais te raser !"
-    you: "Même en perdant, t'as des cheveux. Ça me rend fou."
-    lose: "J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer."
-  ondejeune:
-    start: "Ouais c'est grave nul de combattre. On va manger après, non ?"
-    ko: "Nan mais c'est de ouf ! J'avais pas fini mon petit déj !"
-    you: "T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?"
-    lose: "Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout."
+    start:
+      '1': EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
+      '2': EXCLU ! Le combat de ta vie ! Ou pas, je n'ai pas vérifié ! Lâche un pouce !
+      '3': Tu vas pas y CROIRE ! Mon Shlagémon est à 12,99 sur ma boutique !
+    hit:
+      '1': 'CONFIRMÉ (ou pas) : ça fait mal ! Code SIPHANUS pour des dégâts doublés !'
+      '2': 'Miniature : bouche ouverte, flèche rouge, tu es à terre !'
+      '3': Mes sources disent que ça va encore frapper ! Mes sources, c'est moi.
+    hurt:
+      '1': Il a mal ? C'est de l'info exclusive ! Mets un pouce !
+      '2': Mon Shlagémon encaisse comme mes abonnés ! Merci, la team !
+      '3': "Aïe ! J'en fais une vidéo ! Titre : « TU NE VAS PAS CROIRE CE COUP »"
+    ko:
+      '1': C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !
+      '2': Mon Shlagémon est KO ! Je rembourse personne. Code SIPHANUS, -5 %.
+      '3': 'EXCLU : mon Shlagémon est tombé ! Mes sources le démentent déjà.'
+    you:
+      '1': TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
+      '2': "C'est CONFIRMÉ : tu perds ! Abonne-toi, c'est gratuit (non)."
+      '3': Tu as perdu, comme la prochaine console que j'ai annoncée. Pouce !
+    lose:
+      '1': "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
+      '2': "INFO : j'ai perdu mais je dis que j'ai gagné. Ma communauté me croit."
+      '3': Ta victoire est un FAUX ! Je fais une vidéo sur ta victoire. Don conseillé.
+  charles-manoir:
+    start:
+      '1': Tu entends cette voix ? Elle dit que la pleine lune est à moi.
+      '2': Tu entends ? La vibration dit que tu es perdu. Moi, je suis juste là.
+      '3': La famille t'attend à la porte. Elle est nombreuse. Elle est patiente.
+    hit:
+      '1': Je ne frappe pas. Mon Shlagémon frappe. Je suggère, simplement.
+      '2': Helter Skelter, mon enfant. Tout va se mettre à descendre.
+      '3': Tes cheveux, tes vibrations... ça se tord. C'est beau, non ?
+    hurt:
+      '1': Ça fait mal... mais c'est la vibration. Elle est comme ça, elle tord.
+      '2': Je me suis fait toucher sans toucher personne. Étrange, non ?
+      '3': Les disciples diront que c'est toi. Ils font toujours ça pour moi.
+    ko:
+      '1': Mes vibrations... elles s'enroulent... elles s'enroulent... aïe.
+      '2': Mon Shlagémon part chez la pleine lune. Il reviendra. Je l'ai dit.
+      '3': Il n'a rien fait. C'est quelqu'un d'autre qui l'a décidé. Moi, je dormais.
+    you:
+      '1': Perché, tu es perché. Et tout en bas. C'est joli de là-haut.
+      '2': Tu es tombé, mon enfant. La paix et l'amour. Surtout la paix.
+      '3': Je n'ai rien fait, j'ai juste murmuré. Quelqu'un d'autre a gagné.
+    lose:
+      '1': La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix.
+      '2': Je perds, mais mes disciples gagneront à ma place. Ils sont partout.
+      '3': Ce n'est pas une défaite, c'est une longue prison. Je suis calme.
   alice-cordonbleu:
-    start: 'Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.'
-    ko: Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
-    you: 'Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.'
-    lose: "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
+    start:
+      '1': Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
+      '2': Toutes les femmes méritent la sécurité. Je vais t'expliquer lesquelles, en détail.
+      '3': Je me bats pour la sororité. Pour celles qui votent comme moi.
+    hit:
+      '1': Ça, c'est pour la sécurité des femmes ! Sauf celles de ton équipe !
+      '2': Je frappe pour les victimes ! Enfin, celles qui servent mon discours.
+      '3': Sororité ! Mais pas toi. Toi, tu n'étais pas sur la liste.
+    hurt:
+      '1': On attaque une femme ! Enfin, mon Shlagémon. Je mène une campagne.
+      '2': Quel manque de respect ! Je ne parle que des gens de mon camp.
+      '3': Je vais en parler sur un plateau télé. Avec les bons invités.
+    ko:
+      '1': Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
+      '2': Mon Shlagémon est à terre ! L'agresseur est évidemment ton Shlagémon !
+      '3': Si c'était ton camp, j'aurais déjà écrit un communiqué. Là, je me tais.
+    you:
+      '1': Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.
+      '2': Sécurité pour toutes ! Sauf pour toi, dans ce cas précis.
+      '3': Tu as perdu, et je ne dis rien sur l'agresseur. Il est « bien de chez nous ».
+    lose:
+      '1': "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
+      '2': J'ai perdu contre un étranger ? C'est un sujet. Je prépare une manif.
+      '3': Aucun commentaire. L'auteur est de chez nous. Je ne dis rien.
+  picassos:
+    start:
+      '1': Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
+      '2': Tu es ma nouvelle toile. Reste tranquille, je vais t'abîmer joliment.
+      '3': Mon atelier est ouvert, mes muses sont parties. Toi, tu seras la suivante.
+    hit:
+      '1': 'Un coup de pinceau ! Cubisme : je te démonte en morceaux.'
+      '2': Période rose ! Enfin, c'est le rose de ta joue après la gifle.
+      '3': Je signe cette œuvre. Elle vaudra des millions. Pas pour toi.
+    hurt:
+      '1': Tu m'abîmes ? Moi, un chef-d'œuvre ? Les muses l'ont toutes dit avant toi.
+      '2': Aïe ! Une critique ! Ne m'en parle plus, je suis un génie.
+      '3': Mon Shlagémon saigne. Je vais en faire un tableau. Période bleue.
+    ko:
+      '1': Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!
+      '2': Mon modèle est à terre ! Qui a osé abîmer ma muse ?!
+      '3': Un chef-d'œuvre meurt. Je le remplace par une toile plus jeune.
+    you:
+      '1': 'Tu es mon œuvre, maintenant. Cubisme : tout en morceaux.'
+      '2': Tu es à terre, mon œuvre. Je te signe en bas à droite.
+      '3': Mes muses se souviennent de moi pour ça. Toi aussi, tu t'en souviendras.
+    lose:
+      '1': Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
+      '2': Ma défaite est déjà exposée au musée. Entrée gratuite pour toi.
+      '3': Je perds ? L'art pardonne tout. Même moi.
+  monique-cerisier:
+    start:
+      '1': Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
+      '2': Bonjour, mon petit. Tu pourrais m'aider à descendre à la cave, s'il te plaît ?
+      '3': Entre, entre. Je vais mettre la bouilloire. On a tout le temps.
+    hit:
+      '1': Oh, pardon, mon petit. Je suis maladroite, c'est mon Shlagémon.
+      '2': Un petit coup, un tout petit. C'est pour ton bien, tu verras.
+      '3': Viens plus près, s'il te plaît. Mon Shlagémon ne mord pas. Pas toujours.
+    hurt:
+      '1': Oh ! Mon petit, ce n'est pas gentil. Mais je te pardonne, bien sûr.
+      '2': Ça ne fait rien, ça ne fait rien... il faudra tout de même qu'on parle.
+      '3': Je vais en parler à mon mari. Il est dans la cave. Il sera ravi.
+    ko:
+      '1': Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire.
+      '2': Mon Shlagémon dort, c'est tout. Il va bien. Je vais le mettre à la cave.
+      '3': Oh, ce n'est rien, mon petit. Les enfants se relèvent toujours.
+    you:
+      '1': Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît.
+      '2': Ne t'inquiète pas, mon petit. La cave est chauffée. Tu seras bien.
+      '3': Tu as perdu. Reste dîner, s'il te plaît. Ça ne te prendra pas longtemps.
+    lose:
+      '1': Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?
+      '2': Tu as gagné, mon petit ! Voudrais-tu me raccompagner à la cave ?
+      '3': Bravo, mon petit. Je vais te donner mon adresse. Pour une prochaine fois.
+  labbe-biere:
+    start:
+      '1': Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
+      '2': Viens, mon enfant. Je te bénis avant le combat. Reste près de moi.
+      '3': Ma cape est chaude, mon béret est doux. N'aie crainte.
+    hit:
+      '1': Ce coup est une charité, mon enfant. Reçois-le avec humilité.
+      '2': Je donne beaucoup, aux plus démunis. Surtout des coups.
+      '3': Que la bonté descende sur toi. Et mon Shlagémon avec.
+    hurt:
+      '1': Pitié ! Je suis un vieil homme, on ne frappe pas un saint !
+      '2': Ça brûle comme l'enfer. Je prierai pour toi, mon enfant. Et pour mon dossier.
+      '3': Qui a fouillé mes archives ? Mon Shlagémon n'a rien fait !
+    ko:
+      '1': Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
+      '2': Mon Shlagémon est tombé. Pardon. Je prie pour son âme. Et la mienne.
+      '3': Dieu est bon, mon enfant. Il l'est un peu moins avec moi aujourd'hui.
+    you:
+      '1': Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
+      '2': Que la paix soit avec toi. Et que le silence soit avec moi.
+      '3': Tu es tombé, mon enfant. Viens, je vais te relever. Ne dis rien à personne.
+    lose:
+      '1': Je te bénis, mon enfant. Prends, la prochaine fois fais attention.
+      '2': Je te bénis. Je t'en prie, ne parle pas de moi aux journalistes.
+      '3': J'ai perdu, mais la charité gagne toujours. Ne regarde pas mes dossiers.
+  jk-ralwing:
+    start:
+      '1': "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
+      '2': Je veux simplement dire une chose, et vous allez encore me traiter de tout. Commençons.
+      '3': Je crois aux dragons, aux elfes, aux balais volants. Mais pas à tes arguments.
+    hit:
+      '1': Un coup de sort ! Enfin, un sort légèrement transphobe.
+      '2': Je tape, et je tweete aussitôt. Quatorze millions de gens regardent.
+      '3': Accio dégâts ! Ça marche mieux que mes derniers romans.
+    hurt:
+      '1': On veut me faire taire ! Mon Shlagémon est un symbole !
+      '2': Je vais écrire un long fil sur ce coup. Il sera très long.
+      '3': Je suis victime ! Je ne le suis pas, mais je le suis quand même.
+    ko:
+      '1': On veut me faire taire ! 14 millions de personnes le savent !
+      '2': Mon Shlagémon est tombé. Je ne dis rien. Si, je dis un fil de quarante tweets.
+      '3': Ils me font taire ! Mon Shlagémon ne parle même plus !
+    you:
+      '1': Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment.
+      '2': Tu as perdu. Je ne dis pas pourquoi. Je le dis dans un fil.
+      '3': C'est de la magie. Tu n'as pas gagné parce que tu n'existes pas vraiment.
+    lose:
+      '1': On veut me faire taire. Je vais écrire un fil. Il sera très long.
+      '2': On m'a réduite au silence. Devant quatorze millions de gens.
+      '3': J'ai perdu, mais j'ai gagné. Ne me demande pas de t'expliquer.
+  donald-trompe:
+    start:
+      '1': Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
+      '2': Je vais te battre comme personne n'a jamais battu. Mon mur est plus grand que ton équipe.
+      '3': Le Mexique paie pour ce combat. Il l'ignore encore. Allons-y !
+    hit:
+      '1': Énorme ! Ce coup, personne n'en a donné un pareil. Des gens pleurent.
+      '2': Un droit de douane sur tes PV. Tu le paies. En fait, ce sont tes électeurs.
+      '3': Le meilleur coup de l'histoire. Le plus grand. Vraiment, Sir.
+    hurt:
+      '1': Fake news ! Ce coup n'a jamais eu lieu. J'ai les vidéos, elles sont truquées.
+      '2': Quel coup lamentable. Une honte. J'ai déjà été condamné pour moins.
+      '3': Ça fait mal, mais c'est truqué, donc ça ne compte pas.
+    ko:
+      '1': Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !
+      '2': Mon Shlagémon n'est pas tombé ! Il s'est couché pour économiser des impôts !
+      '3': Truqué ! Je demande un recomptage ! Des milliers de gens le demandent !
+    you:
+      '1': Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr.
+      '2': Tu as perdu, loser. Perdant ! Énorme perdant ! Le plus grand du monde.
+      '3': Un combat magnifique. Le plus beau. Et tu es sorti le plus nul. Triste !
+    lose:
+      '1': Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news.
+      '2': J'ai gagné ! Les juges ont triché, mais j'ai gagné. 34 fois.
+      '3': Grâce présidentielle ! Je me gracie moi-même. Fake news !
+  glandhi:
+    start:
+      '1': Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
+      '2': Je suis paix. Je suis amour. Je suis aussi très au calme, dans un lit, avec des témoins.
+      '3': La non-violence est ma voie. Mon Shlagémon, lui, est plus nuancé.
+    hit:
+      '1': Je suis paix. Mais ce coup, c'est de l'amour. Avec les poings.
+      '2': Ahimsa ! Ça veut dire « pas de violence ». Sauf pour toi, ça ne compte pas.
+      '3': La grève de la faim me donne de la force. J'ai grignoté, mais je tape fort.
+    hurt:
+      '1': Ça fait mal... je suis paix... je suis AÏE ! Je suis paix.
+      '2': Mon Shlagémon pratique la non-violence passive. Sauf quand il souffre.
+      '3': On ne frappe pas un saint ! Même quand il a écrit des lettres... déplacées.
+    ko:
+      '1': Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
+      '2': Mon Shlagémon est tombé. Paix. Amour. Colère. Je jeûne trois minutes.
+      '3': Je suis paix... mais je vais te haïr tout bas, en pagne.
+    you:
+      '1': La non-violence, c'est quand je gagne. T'as compris ?
+      '2': Tu as perdu. C'est de la non-violence. Elle fait quand même des victimes.
+      '3': Je te pardonne. Ça compte comme un coup supplémentaire. Namasté.
+    lose:
+      '1': Paix, paix, paix. Mais dans ma tête, je suis très en colère.
+      '2': J'ai perdu, et c'est la paix. Mais dans ma tête, je prépare une marche.
+      '3': Je jeûne jusqu'à ce que tu t'excuses. Pour toi, c'est le début.
+  thais-descufion:
+    start:
+      '1': "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
+      '2': "Les filles, un combat, c'est comme un foyer : on s'y soumet. Formation : 79 par mois."
+      '3': Je ne travaille pas, je suis au foyer. Devant mes trois caméras, toute la journée.
+    hit:
+      '1': "Ça, c'est la douceur féminine ! Elle est parfaite. Code promo : DOUCEUR."
+      '2': Les filles, voici comment frapper sans casser son vernis. Lien en bio.
+      '3': La féminité, c'est savoir porter un coup. Avec grâce, et un bon cadrage.
+    hurt:
+      '1': Aïe ! Mon maquillage ! Je vais devoir refaire ma story.
+      '2': Ça, c'est la nature qui parle. Mais j'ai déjà une formation sur ça.
+      '3': Je suis une vraie femme, donc je ne me plains pas. Je tourne une vidéo là-dessus.
+    ko:
+      '1': Notre nature, c'est de ne pas se faire frapper. Je file tourner une story.
+      '2': Mon Shlagémon est à terre. Je suis une femme au foyer, c'est mon mari qui gère.
+      '3': Il faut accepter sa chute, les filles. Et se relever pour la story.
+    you:
+      '1': Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.
+      '2': Voilà ce qui arrive quand on travaille au lieu de rester au foyer. 79, merci.
+      '3': Tu as perdu, ma belle. Reviens quand tu auras l'abonnement premium.
+    lose:
+      '1': La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49.
+      '2': La défaite est un état d'esprit. Le mien est à 49 par mois.
+      '3': J'ai perdu parce que je ne travaille pas. Enfin, je ne travaille « pas ».
+  vladimir-putain:
+    start:
+      '1': Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
+      '2': Ce n'est pas un combat. C'est un rapprochement. Dans trois jours, tout est réglé.
+      '3': Je suis venu récupérer ce qui m'appartenait. Ton équipe, par exemple.
+    hit:
+      '1': Opération spéciale en cours. Aucune frappe n'a eu lieu.
+      '2': C'est de la défense. Je défends mon droit de te taper dessus.
+      '3': Tes points de vie ont voté. 85 % pour partir.
+    hurt:
+      '1': Mon Shlagémon a mal ? Il est tombé de la fenêtre. Volontairement.
+      '2': Une provocation ! Je réponds par un référendum.
+      '3': Ce coup n'est pas arrivé. Les journalistes qui disent le contraire auront des problèmes.
+    ko:
+      '1': Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
+      '2': Retrait historique de mon Shlagémon. Un geste de paix. Pas de fenêtres.
+      '3': Mon Shlagémon est retourné à la maison. C'était un choix. De ma part.
+    you:
+      '1': "Référendum : 85 % pour que tu perdes. C'est une défense."
+      '2': "Ton Shlagémon tombe : c'est un retour à la maison. Comme tout le reste."
+      '3': Rapprochement terminé. Ton territoire est désormais le mien.
+    lose:
+      '1': Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres.
+      '2': Ce n'est pas une défaite. C'est une pause stratégique. Longue. Très longue.
+      '3': Un mandat d'arrêt ? Je ne voyage plus. C'est mon choix.
+  elizabeth-homeless:
+    start:
+      '1': Une seule goutte de mon Shlagémon, et tu es disrupté. ™
+      '2': Une seule goutte de ton sang, et je te bats. Je te le promets. Tu me crois, n'est-ce pas ?
+      '3': Voix grave, col roulé noir, aplomb parfait. Prépare-toi à être disrupté.
+    hit:
+      '1': Mon coup passe 240 tests en une seule goutte. Tous réussis. Presque.
+      '2': Révolutionnaire ! Aucun appareil n'a été utilisé dans ce coup. Il n'en reste pas.
+      '3': Ça, c'est de la technologie. Elle fonctionne. Dans mon PowerPoint.
+    hurt:
+      '1': Ce coup est un faux positif. Mon laboratoire est formel.
+      '2': Ne regardez pas la démo ! Elle n'est pas prête ! Elle ne le sera jamais !
+      '3': Aïe, une panne ? Non, une fonctionnalité. Disruptive.
+    ko:
+      '1': Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine.
+      '2': Mon Shlagémon ne marche plus. Il marchait avant. Sur le papier.
+      '3': Il a été victime d'un sabotage. Il me faudra neuf milliards pour le réparer.
+    you:
+      '1': Ton combat n'a pas passé la phase de test. Le mien, si. Presque.
+      '2': Tu as perdu. Je l'avais calculé, sur un appareil qui n'existe pas.
+      '3': Résultat négatif. Ça veut dire que tu as perdu. Pas besoin de seconde goutte.
+    lose:
+      '1': Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule.
+      '2': Ma technologie fonctionnait. C'est mon cellulaire qui s'est trompé. En prison.
+      '3': Je perds, mais je lève des fonds sur ma défaite. Neuf milliards, tu viens ?
   bouba:
-    start: "Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?"
-    ko: "Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi."
-    you: Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
-    lose: 'Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.'
+    start:
+      '1': Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
+      '2': Bouba est de retour de Los Angeles ! T'as pris ton billet pour me voir perdre ?
+      '3': Je clashe tout le monde, et aujourd'hui, c'est toi. C'est cadeau.
+    hit:
+      '1': Clash ! Punchline ! Ça fait un million de vues sur mes réseaux !
+      '2': Bouba frappe. La meute suit. Enfin, la meute est dans mes DM.
+      '3': Je ne harcèle personne, je « débusque ». C'est mon métier de justicier.
+    hurt:
+      '1': Bouba a mal ! Meute, au secours ! Non, attends, pas toi.
+      '2': T'as osé toucher Bouba ? Tu vas voir mes stories, de l'autre côté de l'océan.
+      '3': Ça, c'est un clash. Je le prends mal. Je poste.
+    ko:
+      '1': Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi.
+      '2': Mon Shlagémon est KO ! Un complot, forcément. Je poste une story.
+      '3': Ils ont frappé Bouba ! Meute, à l'attaque ! Bon, pas de meute, c'est ma meute.
+    you:
+      '1': Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
+      '2': Bouba a gagné. Bouba gagne toujours. Bouba est un patron.
+      '3': Tu as perdu, gamin. Va me faire un tweet, je te RT. Pour te clasher.
+    lose:
+      '1': Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.
+      '2': Je suis présumé innocent de cette défaite. Le procès est en mars 2027.
+      '3': J'ai perdu ? Mon avocat va clasher le juge. À Miami.
+  etron-muscle:
+    start:
+      '1': Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
+      '2': Je rachète ton Shlagémon pour 44 milliards, puis je le casse. First principles.
+      '3': Mars, c'est l'an prochain. Ton Shlagémon, lui, est déjà obsolète.
+    hit:
+      '1': Ce coup est 420 % plus efficace que le tien. Je ne vérifie jamais.
+      '2': Une tronçonneuse ! Je licencie tes PV. Efficacité maximale !
+      '3': Mème ! Haha ! Un coup. Personne ne rit, c'est un test.
+    hurt:
+      '1': Je bannis ce coup ! Il n'a pas de compte vérifié !
+      '2': C'était un test, un coup de moins pour mon Shlagémon. Disruptif.
+      '3': On se moque de moi sur les réseaux ? Je rachète les réseaux.
+    ko:
+      '1': C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !
+      '2': C'était un test ! Mon Shlagémon est sous abonnement. Il se réactive à 8 dollars.
+      '3': Panne technique ! Je licencie le Shlagémon à la tronçonneuse. En direct.
+    you:
+      '1': Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain.
+      '2': 'Ton Shlagémon : licencié. Merci pour ton service. Je vais te bloquer.'
+      '3': Haha ! Disruption ! Je me marre tout seul. Comme d'habitude.
+    lose:
+      '1': C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif.
+      '2': C'était un test. Je ne perds jamais, je teste. Il y a des failles.
+      '3': Je me bannis moi-même de ce combat. Mars, c'est l'an prochain.
+  elisabeth-borgne:
+    start:
+      '1': Je prends note de votre défi. La réforme du combat est nécessaire.
+      '2': Je prends note de votre présence. Je prends note de tout. Je ne change rien.
+      '3': Dans le cadre de ce combat, la réforme est nécessaire. Veuillez patienter.
+    hit:
+      '1': Ce coup est passé en force. Sans vote. Je prends note.
+      '2': Je constate que ce coup est conforme. Je le soumets au 49.3.
+      '3': Il faudra travailler jusqu'à 64 ans pour encaisser un coup comme celui-ci.
+    hurt:
+      '1': Je prends note de ce coup. Je ne ressens rien. Je note, c'est tout.
+      '2': Une motion de censure ? Non ? Dommage, je l'aurais appréciée.
+      '3': Ce coup n'a pas été voté. Il est donc caduc. Veuillez le retirer.
+    ko:
+      '1': Je prends note. Je dégaine le 49.3, ça passera sans vote.
+      '2': Mon Shlagémon est à terre. Je prends note. Je le remets à la retraite. À 64 ans.
+      '3': Un incident. Je le renvoie en commission. Elle délibérera longtemps.
+    you:
+      '1': Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion.
+      '2': Votre Shlagémon est à terre. Je n'ai pas d'émotion. Je prends note de son départ.
+      '3': La réforme est passée. Vous n'avez pas été consulté. C'est normal.
+    lose:
+      '1': Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans.
+      '2': Je prends note de ma défaite. J'ai été remerciée. Par celui que j'ai servi.
+      '3': On me met à la retraite ? Je prends note. J'avais prévu 64 ans pour les autres.
+  caillou:
+    start:
+      '1': Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
+      '2': Yo, tu t'en prends à ma street ? Tu portes une casquette, j'espère. Garde-la.
+      '3': Ça roule ? Moi, c'est le vent qui me fatigue. Et tes cheveux.
+    hit:
+      '1': Dans ta tignasse ! Voilà ce qu'on fait avec les cheveux !
+      '2': Je suis calme. Très calme. Mon Shlagémon, lui, tape sur les cheveux.
+      '3': Un coup pour chaque épi. Il y en a beaucoup, c'est vexant.
+    hurt:
+      '1': Pas la tête ! C'est tout ce que j'ai de précieux !
+      '2': Aïe ! Mon crâne est sensible. Au vent. Aux coups. Aux cheveux.
+      '3': Qui a lancé ça ? Tu as des cheveux, je te surveille.
+    ko:
+      '1': T'as touché mon Shlagémon ! Maintenant je vais te raser !
+      '2': Mon Shlagémon a perdu ses cheveux. Enfin, ses poils. Je suis dévasté.
+      '3': Tu as touché mon Shlagémon ! Maintenant, je vais te raser les sourcils !
+    you:
+      '1': Même en perdant, t'as des cheveux. Ça me rend fou.
+      '2': T'as perdu, mais tu as des cheveux. Ça m'énerve, ça m'énerve !
+      '3': Perdu. Rentre chez toi avec ta tignasse. Moi, je retourne au miroir.
+    lose:
+      '1': J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer.
+      '2': J'ai perdu, et tu as des cheveux. Je suis calme. Je vais pleurer discrètement.
+      '3': Tiens, prends mon peigne. Il ne me sert à rien. C'est ça, ma vie.
+  ondejeune:
+    start:
+      '1': Ouais c'est grave nul de combattre. On va manger après, non ?
+      '2': Ouais, bon, on se bat ? De ouf. Ça va être rapide, j'ai faim.
+      '3': T'es nouveau ? Je suis la première championne, c'est du tuto, normalement.
+    hit:
+      '1': Pif paf, c'est fait. Maintenant, on va manger ?
+      '2': Mon Shlagémon tape de ouf, mais mollement. Comme moi.
+      '3': Vas-y, fais-le vite, j'ai un croissant qui m'attend.
+    hurt:
+      '1': Aïe ! Grave pas cool ! Je boude jusqu'au goûter.
+      '2': Pas sur mon Shlagémon ! Il a pas fini son petit déj !
+      '3': T'es relou, tu sais. Un peu. Grave.
+    ko:
+      '1': Nan mais c'est de ouf ! J'avais pas fini mon petit déj !
+      '2': Mon Shlagémon est tombé, c'est grave nul. Faut que je mange un truc.
+      '3': Mon Shlagémon dort, c'est tout. Moi aussi je ferais bien une sieste.
+    you:
+      '1': T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?
+      '2': T'as perdu, de ouf. Pas grave, viens, on mange un bout.
+      '3': Je gagne et je suis même pas contente. Je veux mon petit déj.
+    lose:
+      '1': Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout.
+      '2': Bon, t'as gagné, grave. Je te paie un croissant. C'est tout ce que j'ai.
+      '3': J'ai perdu, mais c'est pas grave, y a des pancakes. On y va ?
+en:
+  prof-merdant:
+    start:
+      '1': Welcome! I forgot everything except my badge, so let's go.
+      '2': Wait, I noted where I parked my badge. Oh no, I ate it. Let's go.
+      '3': 'Protocol: we fight, then I lose my notes. Order may vary.'
+    hit:
+      '1': 'Observation #1: it hits. Noting it down.'
+      '2': My sample bites! That's in the protocol, I think.
+      '3': 'Hypothesis: the more he hits, the less you stay standing.'
+    hurt:
+      '1': Ouch, that's my sample! Don't throw it away, it's fragile.
+      '2': 'Noting: "it hurts". Fascinating.'
+      '3': Did my assistant see that? No, he left in 2019.
+    ko:
+      '1': 'My Shlagémon! Noting down: "check if it grows back".'
+      '2': My specimen! He was under warranty, I think. Where's the receipt?
+      '3': One less in the lab. There were too many anyway.
+    you:
+      '1': 'Experiment result: you lose. I knew it, I wrote it down.'
+      '2': "Statistically significant result: you're bad. Sample size: one."
+      '3': Conclusive experiment. I forgot what I wanted to prove.
+    lose:
+      '1': Fascinating. I've lost. I'll call it "a sample".
+      '2': Defeat recorded. Filing it with my keys. Somewhere.
+      '3': I lost? Good, I'd forgotten how to win.
+  pascal-proute:
+    start:
+      '1': Are we still allowed to win? I'm just asking!
+      '2': One minute, I've got an editorial about you. It runs two hours, let's start.
+      '3': Don't interrupt me! I'M the one who interrupts here!
+    hit:
+      '1': That's what I call security! At last! You saw it live!
+      '2': Are we still allowed to win? I'm asking while I'm hitting!
+      '3': 'I said it three hundred times on air: you have to hit hard!'
+    hurt:
+      '1': Cut your Shlagémon's mic! He's biased!
+      '2': You can't do anything to my Shlagémon in this country anymore!
+      '3': That's a drift! I'm flagging it to my guests!
+    ko:
+      '1': Cut his mic! He cheated, it's immigration's fault!
+      '2': You can't say anything anymore! Not even "ouch" on air!
+      '3': This incident is linked to immigration, I'm sure. Looking for the link.
+    you:
+      '1': I told you so! I told you so! Going to commercials!
+      '2': I said it yesterday, the day before, and last week! Ad break!
+      '3': Crime story! And not a word from the left! Cutting to the weather.
+    lose:
+      '1': It's staged! It's 38 degrees out, of course I'm out cold.
+      '2': I'm sanctioned by the regulator now, is that it? I knew it!
+      '3': They beat me because I tell the truth. I'll repeat it for two hours.
+  androu-tarte:
+    start:
+      '1': Top G against a little guy. Is your mindset 49.99 a month?
+      '2': I'm in Romania, you're below. That's the hierarchy, buddy.
+      '3': 'My cigar, my car, my muscles. You: a chair. Top G.'
+    hit:
+      '1': Grind! That's the winner's mindset for $49.99 a month!
+      '2': No mercy in the Matrix, kid! Except for my subscribers.
+      '3': 'Look at that: discipline, strength, and three cigars a day.'
+    hurt:
+      '1': That's the Matrix attacking! I feel nothing, I feel pain!
+      '2': A real man doesn't say "ouch". He says it in a video, paid.
+      '3': My brother, did you see that? My brother? He's with the judge.
+    ko:
+      '1': The Matrix struck! I never say "ouch", I say "grind"!
+      '2': My Shlagémon went down? He didn't pay the mindset subscription.
+      '3': The Matrix is jealous of me. My Shlagémon is a victim.
+    you:
+      '1': You lose because you don't have the course. It's 49.99.
+      '2': No course, no victory. Go to my site, it's 49.99.
+      '3': Real men win. You're in the back seat. Top G!
+    lose:
+      '1': It's the Matrix. It's all on them. And on my lawyer.
+      '2': This never happened. I'm posting a video where I won.
+      '3': I lost because of a conspiracy. Send me 49.99 for my lawyer.
+  norman:
+    start:
+      '1': Hey everyone! Today we're doing a battle together. No panic.
+      '2': "Hey everyone! Today's challenge: a fight with me. You can stay over after."
+      '3': Welcome to my channel! I'm Norman, and how old are you exactly?
+    hit:
+      '1': Oh yeah, that hits! Don't forget to like, buddy.
+      '2': That's quality content, leave a comment!
+      '3': 'My Shlagémons are like my fans: they come from everywhere.'
+    hurt:
+      '1': Ouch! That'll be cut in the edit!
+      '2': He's hurt? That stays between us, right? As usual.
+      '3': Hey it's fine, we're friends, we can hit each other.
+    ko:
+      '1': Oh yeah... is that dismissed too? No? Oh.
+      '2': Oh no, not that! I've been held in custody for less than this!
+      '3': Case dismissed on this too? I need to check.
+    you:
+      '1': Relax, it's a big-brother fight. Nothing weird here.
+      '2': That's 3,000 views on that alone. Subscribe, big guy.
+      '3': Are you following me online? No? You should. I'll DM you.
+    lose:
+      '1': Hey everyone, today I lost. Subscribe, leave a like.
+      '2': Hey everyone, that's a scripted defeat. I promise.
+      '3': Well. There's been an investigation. A defeat isn't worse.
+  marine-lahaine:
+    start:
+      '1': As a matter of common sense, I'm escorting you to the exit. It's a priority.
+      '2': Hello. For common sense, I invite you to leave the arena. Politely.
+      '3': I have nothing against you. I just want a "home-grown" fight.
+    hit:
+      '1': 'National priority: that hit is French.'
+      '2': I'm not hitting, I'm escorting you to the exit.
+      '3': Common sense is to hit before being hit. I never said that.
+    hurt:
+      '1': Someone hit my Shlagémon? That's persecution, obviously.
+      '2': I'd rather not comment on that hit. I'll write to a judge.
+      '3': The French are hurting, and they know who to blame. Not me, of course.
+    ko:
+      '1': My Shlagémon is homegrown. He didn't deserve that. Neither did my computer.
+      '2': "My Shlagémon fell: it's Europe, obviously. For once I'm citing it."
+      '3': It's not a failure. It's a missing parliamentary assistant.
+    you:
+      '1': The French have voted. And they said you should lose. I'll escort you.
+      '2': You see, the people have spoken. I listened, in the background.
+      '3': I didn't win, I "escorted". It's very different.
+    lose:
+      '1': I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail.
+      '2': My defeat is a political sentence. I've appealed. Obviously.
+      '3': I lose, but I keep my bracelet. It's pretty, isn't it?
+  marcon:
+    start:
+      '1': At the same time, I'm neither right nor left. I win. First in line.
+      '2': At the same time, I'll explain the fight before we start. Three hours, roughly.
+      '3': First of the rope! You're on the platform. Cross the street, you'll find an easier fight.
+    hit:
+      '1': "That's trickle-down: I hit from above, it lands on you."
+      '2': I'm disruptive, I'm reforming your hit points.
+      '3': You're nothing, kid. Well, not yet. One more hit.
+    hurt:
+      '1': I listened to you. It still hurts. I'm reforming.
+      '2': The Shlagémon isn't trickling enough HP, I've said it for a while.
+      '3': A crazy amount of cash for that hit. Noted.
+    ko:
+      '1': You just have to cross the street to find another Shlagémon.
+      '2': I prefer "reformed". My Shlagémon is reformed.
+      '3': Cross the street, there's another Shlagémon. I'll wait.
+    you:
+      '1': I listened to you. For three hours. I was the one talking.
+      '2': You lost, but at the same time you also gained experience. A tiny bit.
+      '3': I listened to you lose. It was long, but useful for me.
+    lose:
+      '1': "Disruptive! I don't lose: I reform my defeat. With 49.3."
+      '2': "I didn't lose: I pushed it through with 49.3, no vote."
+      '3': No defeat. Victory disruption. First of the rope, always.
+  siphanus:
+    start:
+      '1': EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
+      '2': EXCLUSIVE! The fight of your life! Or not, I didn't check! Drop a like!
+      '3': You won't BELIEVE it! My Shlagémon is $12.99 in my shop!
+    hit:
+      '1': 'CONFIRMED (or not): it hurts! Code SIPHANUS for double damage!'
+      '2': "Thumbnail: open mouth, red arrow, you're down!"
+      '3': My sources say it'll hit again! My sources are me.
+    hurt:
+      '1': He's hurt? That's exclusive news! Drop a like!
+      '2': My Shlagémon takes it like my subscribers do! Thanks, team!
+      '3': "Ouch! I'm making a video! Title: \"YOU WON'T BELIEVE THIS HIT\""
+    ko:
+      '1': It's CONFIRMED (or not)! My sources say my Shlagémon is fine!
+      '2': My Shlagémon is KO! I refund nobody. Code SIPHANUS, 5% off.
+      '3': 'EXCLUSIVE: my Shlagémon fell! My sources already deny it.'
+    you:
+      '1': YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!
+      '2': "It's CONFIRMED: you lose! Subscribe, it's free (not)."
+      '3': You lost, like the next console I announced. Like!
+    lose:
+      '1': "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
+      '2': 'NEWS: I lost but I say I won. My community believes me.'
+      '3': Your victory is FAKE! I'm making a video about your victory. Donation advised.
+  charles-manoir:
+    start:
+      '1': Do you hear that voice? It says the full moon is mine.
+      '2': Do you hear? The vibration says you're lost. I'm just here.
+      '3': The family is waiting at the door. They're many. They're patient.
+    hit:
+      '1': I don't hit. My Shlagémon hits. I merely suggest.
+      '2': Helter Skelter, my child. Everything's about to come down.
+      '3': Your hair, your vibrations... it twists. Beautiful, isn't it?
+    hurt:
+      '1': It hurts... but it's the vibration. It's like that, it twists.
+      '2': I got hit without touching anyone. Strange, isn't it?
+      '3': The disciples will say it was you. They always do that for me.
+    ko:
+      '1': My vibrations... they coil... they coil... ouch.
+      '2': My Shlagémon goes to the full moon. He'll be back. I said so.
+      '3': He did nothing. Someone else decided. I was sleeping.
+    you:
+      '1': Perched, you are perched. And way down. The view's lovely up there.
+      '2': You fell, my child. Peace and love. Mostly peace.
+      '3': I did nothing, I only whispered. Someone else won.
+    lose:
+      '1': The vibration turned. Peace and love, my child. Mostly peace.
+      '2': I lose, but my disciples will win in my place. They're everywhere.
+      '3': It's not a defeat, it's a long prison. I'm calm.
+  alice-cordonbleu:
+    start:
+      '1': All women deserve safety. Except... well, the list is long.
+      '2': All women deserve safety. I'll explain which ones, in detail.
+      '3': I fight for sisterhood. For those who vote like me.
+    hit:
+      '1': That's for women's safety! Except those on your team!
+      '2': I hit for the victims! Well, those who serve my speech.
+      '3': Sisterhood! But not you. You weren't on the list.
+    hurt:
+      '1': They're attacking a woman! Well, my Shlagémon. I'm running a campaign.
+      '2': What disrespect! I'm only talking about my side.
+      '3': I'll talk about it on a TV show. With the right guests.
+    ko:
+      '1': Sisterhood! For all women! Except the ones on your team.
+      '2': My Shlagémon is down! The aggressor is obviously your Shlagémon!
+      '3': If it were your side, I'd have written a statement already. Here, I stay quiet.
+    you:
+      '1': Safety for all! Except you. And your Shlagémon. Sorry, girl.
+      '2': Safety for all! Except you, in this particular case.
+      '3': You lost, and I say nothing about the aggressor. He's "one of ours".
+    lose:
+      '1': "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
+      '2': I lost against a foreigner? That's an issue. I'm organizing a march.
+      '3': No comment. The perpetrator is one of ours. I say nothing.
+  picassos:
+    start:
+      '1': I'm going to make you my masterpiece. Blue period, guaranteed.
+      '2': You're my new canvas. Stay still, I'll ruin you beautifully.
+      '3': My studio is open, my muses have left. You'll be the next one.
+    hit:
+      '1': 'A brushstroke! Cubism: I take you apart in pieces.'
+      '2': Rose period! Well, it's the pink of your cheek after the slap.
+      '3': I sign this work. It'll be worth millions. Not for you.
+    hurt:
+      '1': You're damaging me? A masterpiece? The muses all said it before you.
+      '2': Ouch! A critique! Don't mention it again, I'm a genius.
+      '3': My Shlagémon bleeds. I'll make a painting of it. Blue period.
+    ko:
+      '1': My Shlagémon is my masterpiece! Who damaged him?!
+      '2': My model is down! Who dared damage my muse?!
+      '3': A masterpiece dies. I replace it with a younger canvas.
+    you:
+      '1': "You're my work now. Cubism: all in pieces."
+      '2': You're down, my work. I'm signing you at bottom right.
+      '3': My muses remember me for this. You'll remember it too.
+    lose:
+      '1': My defeat is a work of art. It's worth more than your victory. Frame it.
+      '2': My defeat is already on show in the museum. Free entry for you.
+      '3': I lose? Art forgives everything. Even me.
+  monique-cerisier:
+    start:
+      '1': Hello dear. Come sit down, please. I made cookies.
+      '2': Hello, dear. Could you help me down to the cellar, please?
+      '3': Come in, come in. I'll put the kettle on. We've got all the time.
+    hit:
+      '1': Oh, sorry, dear. I'm clumsy, it's my Shlagémon.
+      '2': A little hit, a tiny one. It's for your own good, you'll see.
+      '3': Come closer, please. My Shlagémon doesn't bite. Not always.
+    hurt:
+      '1': Oh! Dear, that's not nice. But I forgive you, of course.
+      '2': It doesn't matter, it doesn't matter... we'll need to talk, though.
+      '3': I'll tell my husband. He's in the cellar. He'll be delighted.
+    ko:
+      '1': Oh, dear... It's nothing, really. It's nothing.
+      '2': My Shlagémon is sleeping, that's all. He's fine. I'll put him in the cellar.
+      '3': Oh, it's nothing, dear. Children always get back up.
+    you:
+      '1': Gently, dear. Gently. You mustn't be afraid.
+      '2': Don't worry, dear. The cellar is heated. You'll be fine.
+      '3': You lost. Stay for dinner, please. It won't take you long.
+    lose:
+      '1': Oh, you won. You're so kind. Would you like a cookie, please?
+      '2': You won, dear! Would you walk me back down to the cellar?
+      '3': Well done, dear. I'll give you my address. For next time.
+  labbe-biere:
+    start:
+      '1': Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
+      '2': Come, my child. I bless you before the fight. Stay close.
+      '3': My cape is warm, my beret is soft. Fear not.
+    hit:
+      '1': This hit is charity, my child. Receive it with humility.
+      '2': I give a lot to the poorest. Mostly blows.
+      '3': May kindness descend upon you. And my Shlagémon with it.
+    hurt:
+      '1': Mercy! I'm an old man, you don't hit a saint!
+      '2': It burns like hell. I'll pray for you, child. And for my file.
+      '3': Who searched my archives? My Shlagémon did nothing!
+    ko:
+      '1': Good Lord! Mercy for the less fortunate! Especially me!
+      '2': My Shlagémon fell. Forgive me. I pray for his soul. And mine.
+      '3': God is good, my child. A little less so with me today.
+    you:
+      '1': May goodness be with you. And may my Shlagémon... forgive you.
+      '2': May peace be with you. And silence be with me.
+      '3': You fell, my child. Come, I'll lift you. Tell no one.
+    lose:
+      '1': I bless you, my child. Next time, be careful.
+      '2': I bless you. Please don't talk about me to journalists.
+      '3': I lost, but charity always wins. Don't look at my files.
+  jk-ralwing:
+    start:
+      '1': 'Just a polite reminder before we start: they want to silence me.'
+      '2': I just want to say one thing, and you'll call me everything again. Let's begin.
+      '3': I believe in dragons, elves, flying brooms. But not in your arguments.
+    hit:
+      '1': A spell! Well, a slightly transphobic one.
+      '2': I hit, and I tweet right away. Fourteen million people are watching.
+      '3': Accio damage! It works better than my last novels.
+    hurt:
+      '1': They want to silence me! My Shlagémon is a symbol!
+      '2': I'll write a long thread about that hit. It'll be very long.
+      '3': I'm a victim! I'm not, but I am anyway.
+    ko:
+      '1': They want to silence me! 14 million people know it!
+      '2': My Shlagémon fell. I say nothing. Actually, a forty-tweet thread.
+      '3': They silence me! My Shlagémon doesn't even talk anymore!
+    you:
+      '1': Now that's magic. Your Shlagémon, however, doesn't really exist.
+      '2': You lost. I won't say why. I'll say it in a thread.
+      '3': It's magic. You didn't win because you don't really exist.
+    lose:
+      '1': They want to silence me. I'm going to write a thread. It'll be very long.
+      '2': I've been reduced to silence. In front of fourteen million people.
+      '3': I lost, but I won. Don't ask me to explain.
+  donald-trompe:
+    start:
+      '1': I'm going to win. I always win. It's huge, nobody does it better.
+      '2': I'm going to beat you like nobody's ever beaten. My wall is bigger than your team.
+      '3': Mexico is paying for this fight. They don't know yet. Let's go!
+    hit:
+      '1': Huge! Nobody ever landed a hit like that. People are crying.
+      '2': A tariff on your HP. You pay. Actually, it's your voters.
+      '3': Best hit in history. The biggest. Really, Sir.
+    hurt:
+      '1': Fake news! That hit never happened. I have the videos, they're rigged.
+      '2': What a pathetic hit. A disgrace. I've been convicted for less.
+      '3': It hurts, but it's rigged, so it doesn't count.
+    ko:
+      '1': Fake news! My Shlagémon is the best, he just closed his eyes!
+      '2': My Shlagémon didn't fall! He lay down to save on taxes!
+      '3': Rigged! I demand a recount! Thousands of people are asking!
+    you:
+      '1': Huge defeat! For you! But it's rigged, of course.
+      '2': You lost, loser. Huge loser! The biggest in the world.
+      '3': A beautiful fight. The best. And you came out the worst. Sad!
+    lose:
+      '1': Rigged! I won, nobody just wants to say it. Fake news.
+      '2': I won! The judges cheated, but I won. 34 times.
+      '3': Presidential pardon! I'm pardoning myself. Fake news!
+  glandhi:
+    start:
+      '1': I am peace. I am love. And I need a witness for my chastity.
+      '2': I am peace. I am love. I'm also very calm, in bed, with witnesses.
+      '3': Non-violence is my path. My Shlagémon is more nuanced.
+    hit:
+      '1': I'm peace. But this hit is love. With fists.
+      '2': Ahimsa! It means "no violence". Except for you, it doesn't count.
+      '3': The hunger strike gives me strength. I snacked, but I hit hard.
+    hurt:
+      '1': It hurts... I am peace... I am OUCH! I am peace.
+      '2': My Shlagémon practices passive non-violence. Except when he suffers.
+      '3': You don't hit a saint! Even when he wrote... unfortunate letters.
+    ko:
+      '1': I am peace... I AM ANGER! I am peace. Ouch.
+      '2': My Shlagémon fell. Peace. Love. Anger. I'm fasting three minutes.
+      '3': I am peace... but I'll hate you quietly, in a loincloth.
+    you:
+      '1': Non-violence is when I win. Got it?
+      '2': You lost. It's non-violence. It still claims victims.
+      '3': I forgive you. It counts as one more hit. Namaste.
+    lose:
+      '1': Peace, peace, peace. But inside my head, I am very angry.
+      '2': I lost, and it's peace. But in my head, I'm planning a march.
+      '3': I fast until you apologize. For you, it's just the beginning.
+  thais-descufion:
+    start:
+      '1': 'Girls, a real Shlagémon stays home. Course: 79 a month.'
+      '2': 'Girls, a fight is like a home: you submit to it. Course: $79 a month.'
+      '3': I don't work, I'm at home. In front of my three cameras, all day.
+    hit:
+      '1': "That's feminine softness! It's perfect. Promo code: SOFTNESS."
+      '2': Girls, here's how to hit without chipping your nail polish. Link in bio.
+      '3': Femininity is knowing how to land a hit. With grace, and a good frame.
+    hurt:
+      '1': Ouch! My makeup! I'll have to redo my story.
+      '2': That's nature speaking. But I already have a course on that.
+      '3': I'm a real woman, so I don't complain. I'm filming a video about it.
+    ko:
+      '1': Our nature is not getting hit. I'm off to film a story.
+      '2': My Shlagémon is down. I'm a housewife, my husband handles it.
+      '3': You have to accept your fall, girls. And get up for the story.
+    you:
+      '1': Girls, this is what happens when you work. Me, I stay home. In front of my camera.
+      '2': That's what happens when you work instead of staying home. $79, thanks.
+      '3': You lost, my dear. Come back when you have the premium subscription.
+    lose:
+      '1': "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
+      '2': Defeat is a mindset. Mine is $49 a month.
+      '3': I lost because I don't work. Well, I "don't" work.
+  vladimir-putain:
+    start:
+      '1': This is not a battle. It is a special operation. Three days.
+      '2': It's not a fight. It's a rapprochement. In three days, it's settled.
+      '3': I came to take back what was mine. Your team, for instance.
+    hit:
+      '1': Special operation underway. No strike has taken place.
+      '2': It's defense. I'm defending my right to hit you.
+      '3': Your HP voted. 85% to leave.
+    hurt:
+      '1': My Shlagémon is hurt? He fell out of the window. Voluntarily.
+      '2': A provocation! I respond with a referendum.
+      '3': That hit didn't happen. Journalists saying otherwise will have issues.
+    ko:
+      '1': My Shlagémon went home. Through the window. Voluntarily.
+      '2': Historic withdrawal of my Shlagémon. A gesture of peace. No windows.
+      '3': My Shlagémon went back home. It was a choice. Mine.
+    you:
+      '1': 'Referendum: 85% say you lose. This is self-defense.'
+      '2': "Your Shlagémon falls: it's a return home. Like everything else."
+      '3': Rapprochement complete. Your territory is now mine.
+    lose:
+      '1': It's not a defeat, it's a withdrawal. Historic. No windows.
+      '2': It's not a defeat. It's a strategic pause. Long. Very long.
+      '3': An arrest warrant? I don't travel anymore. It's my choice.
+  elizabeth-homeless:
+    start:
+      '1': One single drop of my Shlagémon and you're disrupted. ™
+      '2': One drop of your blood, and I beat you. I promise. You believe me, right?
+      '3': Deep voice, black turtleneck, perfect confidence. Get ready to be disrupted.
+    hit:
+      '1': My hit runs 240 tests from a single drop. All passed. Almost.
+      '2': Revolutionary! No device was used in this hit. None remain.
+      '3': That's technology. It works. In my PowerPoint.
+    hurt:
+      '1': This hit is a false positive. My lab is categorical.
+      '2': Don't watch the demo! It's not ready! It never will be!
+      '3': Ouch, a fault? No, a feature. Disruptive.
+    ko:
+      '1': Revolutionary! He's never been hurt, it's the machine.
+      '2': My Shlagémon doesn't work anymore. It worked before. On paper.
+      '3': He was the victim of sabotage. I'll need nine billion to repair him.
+    you:
+      '1': Your fight failed the test phase. Mine passed. Almost.
+      '2': You lost. I calculated it, on a device that doesn't exist.
+      '3': Negative result. It means you lost. No second drop needed.
+    lose:
+      '1': My technology worked at 100%. That was a bug. In my cell.
+      '2': My technology worked. It's my cell that was wrong. In prison.
+      '3': I lose, but I raise funds on my defeat. Nine billion, you in?
+  bouba:
+    start:
+      '1': Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
+      '2': Bouba is back from Los Angeles! Did you buy a ticket to watch me lose?
+      '3': I clash everybody, and today it's you. It's a gift.
+    hit:
+      '1': Clash! Punchline! That's a million views on my feed!
+      '2': Bouba hits. The pack follows. Well, the pack is in my DMs.
+      '3': I don't harass anyone, I "expose". It's my job as a vigilante.
+    hurt:
+      '1': Bouba is hurt! Pack, help! No wait, not you.
+      '2': You dared touch Bouba? You'll see my stories, from across the ocean.
+      '3': That's a clash. I take it badly. Posting.
+    ko:
+      '1': Bouba's hurt! Pack, attack! No wait, not you.
+      '2': My Shlagémon is KO! A conspiracy, obviously. I'm posting a story.
+      '3': They hit Bouba! Pack, attack! Okay, no pack, it's my pack.
+    you:
+      '1': Bouba won. Bouba always wins. Bouba is a justice-bringer.
+      '2': Bouba won. Bouba always wins. Bouba is a boss.
+      '3': You lost, kid. Go tweet about it, I'll RT. To clash you.
+    lose:
+      '1': Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.
+      '2': I'm presumed innocent of this defeat. The trial is in March 2027.
+      '3': I lost? My lawyer will clash the judge. In Miami.
+  etron-muscle:
+    start:
+      '1': Your Shlagémon is 420% less efficient. First principles, buddy.
+      '2': I'm buying your Shlagémon for $44 billion, then breaking it. First principles.
+      '3': Mars is next year. Your Shlagémon is already obsolete.
+    hit:
+      '1': This hit is 420% more efficient than yours. I never check.
+      '2': A chainsaw! I'm firing your HP. Maximum efficiency!
+      '3': Meme! Haha! A hit. Nobody laughs, it's a test.
+    hurt:
+      '1': I'm banning that hit! It has no verified account!
+      '2': It was a test, one hit fewer for my Shlagémon. Disruptive.
+      '3': They're mocking me online? I'll buy the network.
+    ko:
+      '1': It was a test! I'm firing my Shlagémon with a chainsaw!
+      '2': It was a test! My Shlagémon is under subscription. It reactivates for $8.
+      '3': Technical failure! I'm firing the Shlagémon with a chainsaw. Live.
+    you:
+      '1': Ha! Disruptive! I'm laughing alone. Mars is next year.
+      '2': "Your Shlagémon: fired. Thanks for your service. I'll block you."
+      '3': Haha! Disruption! I'm laughing alone. As usual.
+    lose:
+      '1': It was a test! My Shlagémon was designed to lose. Disruptive.
+      '2': It was a test. I never lose, I test. There are flaws.
+      '3': I'm banning myself from this fight. Mars is next year.
+  elisabeth-borgne:
+    start:
+      '1': I take note of your challenge. Battle reform is necessary.
+      '2': I take note of your presence. I take note of everything. I change nothing.
+      '3': Within the framework of this fight, the reform is necessary. Please wait.
+    hit:
+      '1': That hit was forced through. No vote. Noted.
+      '2': I note this hit is compliant. I'm submitting it under 49.3.
+      '3': You'll have to work until 64 to withstand a hit like that.
+    hurt:
+      '1': I take note of this hit. I feel nothing. I note, that's all.
+      '2': A no-confidence motion? No? Pity, I'd have appreciated it.
+      '3': That hit hasn't been voted. It's therefore void. Please withdraw it.
+    ko:
+      '1': Noted. I'm using 49.3, it'll pass without a vote.
+      '2': My Shlagémon is down. Noted. I'm retiring him. At 64.
+      '3': An incident. I'm sending it back to committee. They'll deliberate long.
+    you:
+      '1': In the context of this fight, you lost. I have no feelings about it.
+      '2': Your Shlagémon is down. I have no emotion. I note its departure.
+      '3': The reform has passed. You weren't consulted. That's normal.
+    lose:
+      '1': I take note of my defeat. I ask you to work until 64.
+      '2': I take note of my defeat. I've been thanked. By the one I served.
+      '3': They're retiring me? Noted. I'd planned 64 for others.
+  caillou:
+    start:
+      '1': Yo, this is my street. Don't leave any hair on it, or I get mad.
+      '2': Yo, you're picking a fight on my street? You'd better wear a cap. Keep it on.
+      '3': How's it going? The wind tires me out. And your hair.
+    hit:
+      '1': Right in the mop! That's what we do to hair!
+      '2': I'm calm. Very calm. My Shlagémon hits hair.
+      '3': One hit for each strand. There are many, it's insulting.
+    hurt:
+      '1': Not the head! It's all I've got that's precious!
+      '2': Ouch! My scalp is sensitive. To wind. To blows. To hair.
+      '3': Who threw that? You've got hair, I'm watching you.
+    ko:
+      '1': You touched my Shlagémon! Now I'm gonna shave you!
+      '2': My Shlagémon lost his hair. Well, fur. I'm devastated.
+      '3': You touched my Shlagémon! Now I'm shaving your eyebrows!
+    you:
+      '1': Even when you lose, you've got hair. It drives me nuts.
+      '2': You lost, but you've got hair. It annoys me, it annoys me!
+      '3': Lost. Go home with your mop. I'm going back to the mirror.
+    lose:
+      '1': I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry.
+      '2': I lost, and you have hair. I'm calm. I'll cry quietly.
+      '3': Here, take my comb. It's no use to me. That's my life.
+  ondejeune:
+    start:
+      '1': Yeah fighting is so lame. We're getting breakfast after, right?
+      '2': Yeah, okay, we fight? Totally. Make it quick, I'm hungry.
+      '3': You new? I'm the first champion, it's basically the tutorial.
+    hit:
+      '1': Bam bam, done. Now can we eat?
+      '2': My Shlagémon hits hard, but lazily. Like me.
+      '3': Go on, make it quick, I've got a croissant waiting.
+    hurt:
+      '1': Ouch! Totally uncool! I'm sulking until snack time.
+      '2': Not my Shlagémon! He hasn't finished his breakfast!
+      '3': You're annoying, you know. A bit. A lot.
+    ko:
+      '1': No but it's insane! I hadn't finished my breakfast!
+      '2': My Shlagémon fell, totally lame. I need to eat something.
+      '3': My Shlagémon's just sleeping. I could use a nap too.
+    you:
+      '1': You're so bad. I'm saying it for you. Coming to breakfast?
+      '2': You lost, wow. No biggie, come on, let's grab a bite.
+      '3': I win and I'm not even happy. I want my breakfast.
+    lose:
+      '1': Okay, you won, seriously. I'll buy your breakfast. That's it.
+      '2': Okay, you won, totally. I'll buy you a croissant. It's all I've got.
+      '3': I lost, but whatever, there are pancakes. Shall we?

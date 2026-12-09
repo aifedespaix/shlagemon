@@ -15,15 +15,6 @@ const props = defineProps<{
   event?: { kind: Kind, key: number }
 }>()
 
-/** Nombre de répliques par situation dans le fichier i18n. */
-const LINES: Record<Kind, number> = {
-  start: 3,
-  hit: 4,
-  hurt: 3,
-  ko: 3,
-  you: 3,
-  lose: 3,
-}
 const ANIM: Record<Kind, Anim> = {
   start: 'talk',
   hit: 'hype',
@@ -31,6 +22,11 @@ const ANIM: Record<Kind, Anim> = {
   ko: 'rage',
   you: 'hype',
   lose: 'cry',
+}
+/** Durée de lecture : un minimum, plus environ 60 ms par caractère. */
+const MIN_HOLD_MS = 3500
+function holdFor(text: string) {
+  return Math.min(9000, Math.max(MIN_HOLD_MS, 1800 + text.length * 70))
 }
 /** Situations fréquentes : on ne parle qu'à l'occasion pour ne pas saouler. */
 const RARE: Kind[] = ['hit', 'hurt']
@@ -41,8 +37,10 @@ const shown = ref(false)
 const anim = ref<Anim>('')
 const animKey = ref(0)
 let lastSpoke = 0
+/** Durée d'affichage de la bulle courante (ms). */
+const hold = ref(MIN_HOLD_MS)
 
-const { start: hide } = useTimeoutFn(() => (shown.value = false), 2800, { immediate: false })
+const { start: hide, stop: cancelHide } = useTimeoutFn(() => (shown.value = false), hold, { immediate: false })
 const { start: endAnim } = useTimeoutFn(() => (anim.value = ''), 1200, { immediate: false })
 
 function play(next: Anim) {
@@ -51,17 +49,48 @@ function play(next: Anim) {
   endAnim()
 }
 
+/** Répliques disponibles pour ce personnage et cette situation (clés numérotées). */
+function keysFor(kind: Kind): string[] {
+  const keys: string[] = []
+  for (let n = 1; te(`${linesPath(kind)}.${n}`); n++)
+    keys.push(`${linesPath(kind)}.${n}`)
+  return keys
+}
+function linesPath(kind: Kind) {
+  return `data.trainerLines.${props.character.id}.${kind}`
+}
+
+/** Sac mélangé par situation : aucune réplique ne revient avant que les autres soient passées. */
+const bags: Partial<Record<Kind, string[]>> = {}
+const lastKey: Partial<Record<Kind, string>> = {}
+function pick(kind: Kind): string | undefined {
+  let bag = bags[kind]
+  if (!bag?.length) {
+    const last = lastKey[kind]
+    bag = keysFor(kind)
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bag[i], bag[j]] = [bag[j], bag[i]]
+    }
+    // Évite de répéter la dernière réplique en début de nouveau sac.
+    if (bag.length > 1 && bag[bag.length - 1] === last)
+      bag.unshift(bag.pop()!)
+    bags[kind] = bag
+  }
+  const key = bag.pop()
+  if (key)
+    lastKey[kind] = key
+  return key
+}
 function say(kind: Kind) {
-  // Réplique propre au personnage si elle existe (une fois sur deux), sinon générique.
-  const own = `data.trainerLines.${props.character.id}.${kind}`
-  if (kind !== 'hit' && kind !== 'hurt' && te(own) && Math.random() < 0.6) {
-    message.value = t(own)
-  }
-  else {
-    const n = 1 + Math.floor(Math.random() * LINES[kind])
-    message.value = t(`components.battle.TrainerActor.${kind}.${n}`)
-  }
+  // Uniquement des répliques propres au personnage : pas de phrase générique.
+  const key = pick(kind)
+  if (!key)
+    return
+  message.value = t(key)
+  hold.value = holdFor(message.value)
   shown.value = true
+  cancelHide()
   hide()
   lastSpoke = Date.now()
 }
@@ -72,7 +101,7 @@ watch(() => props.event?.key, () => {
     return
   if (RARE.includes(kind)) {
     // Réaction muette fréquente, réplique rare (6 s mini entre deux).
-    if (Date.now() - lastSpoke < 6000 || Math.random() > 0.3)
+    if (Date.now() - lastSpoke < 9000 || Math.random() > 0.3)
       return
   }
   play(ANIM[kind])
@@ -97,10 +126,10 @@ onMounted(() => {
           class="h-full w-full"
         />
       </div>
-    </div>
-    <div class="actor-bubble" :class="{ show: shown }">
-      <small>{{ props.character.name }}</small>
-      {{ message }}
+      <div class="actor-bubble" :class="{ show: shown }">
+        <small>{{ props.character.name }}</small>
+        {{ message }}
+      </div>
     </div>
   </div>
 </template>
@@ -147,12 +176,14 @@ onMounted(() => {
 .actor-sprite.cry {
   animation: actor-cry 0.9s ease-in-out 2;
 }
+/* Bulle posée sur le bas du portrait : le haut de la scène est masqué par l'interface. */
 .actor-bubble {
   position: absolute;
-  right: 6%;
-  top: 41%;
+  right: 42%;
+  bottom: 0;
+  z-index: 2;
   width: max-content;
-  max-width: 150px;
+  max-width: min(150px, 52vw);
   padding: 6px 9px;
   border: 2px solid #0f172a;
   border-radius: 12px;
@@ -162,15 +193,15 @@ onMounted(() => {
   font-weight: 700;
   line-height: 1.25;
   opacity: 0;
-  transform: scale(0.8);
-  transform-origin: 85% 0;
+  transform: translateY(6px) scale(0.85);
+  transform-origin: 85% 100%;
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
 }
 .actor-bubble.show {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 .actor-bubble small {
   display: block;
@@ -178,19 +209,6 @@ onMounted(() => {
   color: #64748b;
   font-size: 10px;
   font-weight: 600;
-}
-/* Queue vers le haut, en direction du dresseur. */
-.actor-bubble::after {
-  content: '';
-  position: absolute;
-  top: -7px;
-  right: 22px;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid #0f172a;
-  border-left: 2px solid #0f172a;
-  background: #fff;
-  transform: rotate(45deg);
 }
 @container scene (min-width: 700px) {
   .actor-body {
@@ -200,14 +218,10 @@ onMounted(() => {
     height: 48%;
   }
   .actor-bubble {
-    right: 2%;
-    top: 4%;
-    max-width: 190px;
-  }
-  .actor-bubble::after {
-    top: auto;
-    bottom: -7px;
-    transform: rotate(225deg);
+    right: 0;
+    bottom: 4%;
+    max-width: 210px;
+    font-size: 13px;
   }
 }
 @keyframes actor-idle {
