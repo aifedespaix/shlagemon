@@ -1,0 +1,42 @@
+fr:
+  levels:
+    '1': 6×6 · 2 caisses
+    '2': 7×7 · 3 caisses
+    '3': 8×8 · 4 caisses
+  moves: '{n} pas | {n} pas'
+  placed: '{n} / {total} en place'
+  board: Entrepôt
+  crate: caisse
+  crateDone: caisse en place
+  player: toi
+  dir:
+    up: Haut
+    right: Droite
+    down: Bas
+    left: Gauche
+  undo: Annuler
+  restart: Recommencer
+  next: Autre entrepôt
+  hint: Pousse chaque caisse sur un rond vert. Tu ne peux que pousser, jamais tirer. Touche à côté de toi pour avancer.
+  won: 'Entrepôt rangé en {n} pas.'
+en:
+  levels:
+    '1': 6×6 · 2 crates
+    '2': 7×7 · 3 crates
+    '3': 8×8 · 4 crates
+  moves: '{n} step | {n} steps'
+  placed: '{n} / {total} in place'
+  board: Warehouse
+  crate: crate
+  crateDone: crate in place
+  player: you
+  dir:
+    up: Up
+    right: Right
+    down: Down
+    left: Left
+  undo: Undo
+  restart: Restart
+  next: Another warehouse
+  hint: Push each crate onto a green circle. You can only push, never pull. Tap next to yourself to walk.
+  won: 'Warehouse tidied in {n} steps.'

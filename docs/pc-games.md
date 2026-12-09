@@ -39,3 +39,7 @@ Grilles 5×5, 10×10, 12×12. L'image est tirée d'une graine puis gardée seule
 ## Éteins-tout (Lights Out)
 
 Tableaux 4×4, 5×5, 6×6. Chaque tableau est fabriqué en appuyant sur des lampes au hasard depuis un tableau éteint : il est donc toujours résoluble (rappuyer sur les mêmes lampes l'éteint).
+
+## Pousse-bouse (Sokoban)
+
+Entrepôts 6×6 (2 caisses), 7×7 (3), 8×8 (4). Chaque entrepôt est fabriqué en jouant une salle déjà rangée à l'envers (le joueur tire les caisses loin de leurs cibles) : la solution est connue et le niveau toujours résoluble. On ne peut que pousser ; annuler et recommencer sont gratuits.

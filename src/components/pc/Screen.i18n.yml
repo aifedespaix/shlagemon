@@ -27,6 +27,7 @@ fr:
     ricochet: Ricochet Robots
     picross: Picross
     lights: Éteins-tout
+    sokoban: Pousse-bouse
     etron: Étron Coin
     trash: Corbeille
   trash:
@@ -73,6 +74,7 @@ en:
     ricochet: Ricochet Robots
     picross: Picross
     lights: Lights Out
+    sokoban: Dung Pusher
     etron: Étron Coin
     trash: Recycle Bin
   trash:

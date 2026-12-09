@@ -567,6 +567,7 @@ const trashRefused = ref(false)
           <PcMines v-else-if="win.app === 'mines'" />
           <PcRicochet v-else-if="win.app === 'ricochet'" />
           <PcLightsOut v-else-if="win.app === 'lights'" />
+          <PcSokoban v-else-if="win.app === 'sokoban'" />
           <PcPicross v-else-if="win.app === 'picross'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
