@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { PcGameLevel } from '~/data/pc/games'
 import type { MinesBoard, MinesLevel } from '~/utils/minesweeper'
-import { chord, createBoard, MINES_LEVELS, minesLeft, reveal, toggleFlag } from '~/utils/minesweeper'
+import { chord, createBoard, MINES_LEVELS, minesLeft, minesLevelNumber, reveal, toggleFlag } from '~/utils/minesweeper'
 
 /**
  * "Démineur de bouses": the cybercafé's minesweeper. Click to open a cell,
- * right-click, long press or the flag mode to flag a pat. Each level pays a
- * reward once a day.
+ * right-click, long press or the flag mode to flag a pat. Each level pays
+ * loot boxes once a day.
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
@@ -15,7 +16,7 @@ const board = ref<MinesBoard>(createBoard(level.value))
 /** Touch screens: a tap flags instead of opening. */
 const flagMode = ref(false)
 const seconds = ref(0)
-const result = ref<{ reward: number, record: boolean } | null>(null)
+const result = ref<{ boxes: string[], record: boolean } | null>(null)
 
 const timer = useIntervalFn(() => {
   seconds.value = Math.min(999, seconds.value + 1)
@@ -169,25 +170,19 @@ const face = computed(() => {
 })
 
 const lcd = (n: number) => String(Math.max(-99, Math.min(999, n))).padStart(3, '0')
-const rewardToday = computed(() => games.minesRewardAvailable(level.value))
+const levelNumber = computed(() => minesLevelNumber(level.value))
+const levelLabels = computed(() => Object.fromEntries(MINES_LEVELS.map(l => [
+  minesLevelNumber(l),
+  t(`components.pc.Mines.levels.${l}`),
+])) as Record<PcGameLevel, string>)
+function pickLevel(n: PcGameLevel) {
+  newGame(MINES_LEVELS[n - 1])
+}
 </script>
 
 <template>
   <div ref="root" class="tiny-scrollbar h-full min-h-0 flex flex-col items-center gap-2 overflow-auto bg-gray-200 p-2 dark:bg-gray-800">
-    <div class="flex flex-wrap items-center justify-center gap-1" role="radiogroup" :aria-label="t('components.pc.Mines.level')">
-      <button
-        v-for="l in MINES_LEVELS"
-        :key="l"
-        type="button"
-        role="radio"
-        :aria-checked="level === l"
-        class="rounded-md px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
-        :class="level === l ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'"
-        @click="newGame(l)"
-      >
-        {{ t(`components.pc.Mines.levels.${l}`) }}
-      </button>
-    </div>
+    <PcGameLevelPicker game="mines" :model-value="levelNumber" :labels="levelLabels" class="shrink-0" style="max-width: 28rem" @update:model-value="pickLevel" />
 
     <div class="w-full flex flex-col border-4 border-b-white border-l-gray-400 border-r-white border-t-gray-400 bg-gray-300 p-1.5 dark:border-b-gray-600 dark:border-l-gray-900 dark:border-r-gray-600 dark:border-t-gray-900 dark:bg-gray-700" :style="{ maxWidth: boardWidth }">
       <div class="mb-1.5 flex items-center justify-between gap-2">
@@ -253,22 +248,16 @@ const rewardToday = computed(() => games.minesRewardAvailable(level.value))
         <span class="i-mdi:flag h-4 w-4" aria-hidden="true" />
         {{ t('components.pc.Mines.flagMode') }}
       </button>
-      <span class="flex-1 text-gray-600 dark:text-gray-300">
-        <template v-if="rewardToday">
-          {{ t('components.pc.Mines.reward') }}
-          <UiCurrencyAmount :amount="games.minesReward(level)" currency="shlagidolar" />
-        </template>
-        <template v-else>{{ t('components.pc.Mines.rewardTaken') }}</template>
-        <span v-if="games.minesBest[level] !== undefined"> · {{ t('components.pc.Mines.best', { n: games.minesBest[level] }) }}</span>
+      <span v-if="games.minesBest[level] !== undefined" class="flex-1 text-right text-gray-600 dark:text-gray-300">
+        {{ t('components.pc.Mines.best', { n: games.minesBest[level] }) }}
       </span>
     </div>
+
+    <PcGameReward v-if="status === 'won' && result" game="mines" :boxes="result.boxes" />
 
     <p class="min-h-5 text-center text-sm font-semibold" role="status">
       <template v-if="status === 'won' && result">
         {{ t('components.pc.Mines.won', { n: seconds }) }}
-        <template v-if="result.reward">
-          {{ t('components.pc.Mines.paid') }} <UiCurrencyAmount :amount="result.reward" currency="shlagidolar" />
-        </template>
         <template v-if="result.record">
           {{ t('components.pc.Mines.record') }}
         </template>

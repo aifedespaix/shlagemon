@@ -1936,6 +1936,8 @@ components:
         x: X
         wiki: Shlagipedia
         touitere: Touitère
+        ricochet: Ricochet Robots
+        picross: Picross
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2040,6 +2042,39 @@ components:
       new: New
       reposts: '{n} reposts'
       like: Like, {n}
+    game:
+      LevelPicker:
+        level: Difficulty level
+        number: Lv. {n}
+        available: '{n} boxes to win today'
+        taken: Today's boxes already won
+        rule: Each level gives its boxes once a day. Play the three in any order.
+      Reward:
+        won: '{n} box added to the inventory | {n} boxes added to the inventory'
+        open: Open
+        taken: Today's boxes already won for this level. Come back tomorrow, or play for fun.
+    Ricochet:
+      levels:
+        '1': 8×8
+        '2': 10×10
+        '3': 12×12
+      moves: '{n} move | {n} moves'
+      goal: 'Goal: {n} moves or fewer'
+      board: Game board
+      robot: Robot {n} {target}
+      main: (bring it onto the target)
+      dir:
+        up: Up
+        right: Right
+        down: Down
+        left: Left
+      undo: Undo
+      reset: Restart
+      next: Another board
+      hint: Tap a robot, then tap the board or an arrow. It slides until a wall or another robot stops it. Bring the star onto the target.
+      tooLong: Target reached in {n} moves, you need {par} or fewer. Undo some moves or restart.
+      perfect: Perfect! {n} moves, the minimum.
+      won: Won in {n} moves. The minimum was {best}.
   lootbox:
     Gift:
       rarity:
@@ -4133,7 +4168,7 @@ data:
         banner: Article sponsored by the establishment. Cash only.
         p1: A round costs about five wins in your highest wild zone. It puts a gossip you haven't heard yet in the counter's group.
         p2: Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. A coffee, by tapping the indicator, sobers you up at once.
-        p3: The Cow Pat Sweeper pays a bonus once a day per level, from {easy} to {hard} rounds depending on the difficulty.
+        p3: The cybercafé games have three levels, to play in any order. Each level gives its reward boxes once a day, more of them the harder it is. Each village only has its own games.
       etron:
         title: Étron Coin
         banner: This article was bought by Étron Muscle. It is now called X.

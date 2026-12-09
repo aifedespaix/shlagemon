@@ -1,0 +1,12 @@
+fr:
+  level: Niveau de difficulté
+  number: Niv. {n}
+  available: '{n} boîtes à gagner aujourd''hui'
+  taken: Boîtes du jour déjà gagnées
+  rule: Chaque niveau donne ses boîtes une fois par jour. Les trois se jouent dans l'ordre que tu veux.
+en:
+  level: Difficulty level
+  number: Lv. {n}
+  available: '{n} boxes to win today'
+  taken: Today's boxes already won
+  rule: Each level gives its boxes once a day. Play the three in any order.

@@ -8,7 +8,6 @@ import { DRINK_DURATION_MS, MAX_DRUNK_LEVEL } from '~/utils/barRound'
 import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
 import { ETRC_FEE } from '~/utils/etronCoin'
-import { MINES_REWARD_ROUNDS } from '~/utils/minesweeper'
 import { KING_RARITY_GAP } from '~/utils/trainerRoster'
 
 const KEY_ROOT = 'data.pc.wiki'
@@ -59,8 +58,6 @@ export const pcArticles: readonly PcArticle[] = [
   article('cybercafe', balkanaille, 3, {
     minutes: DRINK_DURATION_MS / 60_000,
     levels: MAX_DRUNK_LEVEL,
-    easy: MINES_REWARD_ROUNDS.easy,
-    hard: MINES_REWARD_ROUNDS.hard,
   }),
   article('etron', etronMuscle, 3, {
     fee: Math.round(ETRC_FEE * 100),

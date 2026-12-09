@@ -1,0 +1,44 @@
+fr:
+  levels:
+    '1': 8×8
+    '2': 10×10
+    '3': 12×12
+  moves: '{n} coup | {n} coups'
+  goal: 'Objectif : {n} coups ou moins'
+  board: Plateau de jeu
+  robot: 'Robot {n} {target}'
+  main: (à amener sur la cible)
+  dir:
+    up: Haut
+    right: Droite
+    down: Bas
+    left: Gauche
+  undo: Annuler
+  reset: Recommencer
+  next: Autre plateau
+  hint: Touche un robot, puis touche le plateau ou une flèche. Il glisse jusqu'à un mur ou un autre robot. Amène l'étoile sur la cible.
+  tooLong: 'Cible atteinte en {n} coups, il en faut {par} ou moins. Annule des coups ou recommence.'
+  perfect: 'Parfait ! {n} coups, le minimum.'
+  won: 'Gagné en {n} coups. Le minimum était {best}.'
+en:
+  levels:
+    '1': 8×8
+    '2': 10×10
+    '3': 12×12
+  moves: '{n} move | {n} moves'
+  goal: 'Goal: {n} moves or fewer'
+  board: Game board
+  robot: 'Robot {n} {target}'
+  main: (bring it onto the target)
+  dir:
+    up: Up
+    right: Right
+    down: Down
+    left: Left
+  undo: Undo
+  reset: Restart
+  next: Another board
+  hint: Tap a robot, then tap the board or an arrow. It slides until a wall or another robot stops it. Bring the star onto the target.
+  tooLong: 'Target reached in {n} moves, you need {par} or fewer. Undo some moves or restart.'
+  perfect: 'Perfect! {n} moves, the minimum.'
+  won: 'Won in {n} moves. The minimum was {best}.'

@@ -14,11 +14,8 @@ fr:
   pat: bouse
   around: 'vide | 1 bouse autour | {n} bouses autour'
   flagMode: Mode drapeau
-  reward: 'Prime du jour :'
-  rewardTaken: Prime du jour déjà touchée pour ce niveau.
   best: 'Record : {n} s'
   won: 'Pré nettoyé en {n} s !'
-  paid: 'Prime :'
   record: Nouveau record !
   lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
   hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
@@ -38,11 +35,8 @@ en:
   pat: cow pat
   around: 'empty | 1 cow pat around | {n} cow pats around'
   flagMode: Flag mode
-  reward: 'Daily bonus:'
-  rewardTaken: Daily bonus already collected for this level.
   best: 'Best: {n} s'
   won: 'Meadow cleared in {n} s!'
-  paid: 'Bonus:'
   record: New record!
   lost: Splat. You stepped in it. Click the cow pat to start over.
   hint: Open a cell. Right-click, long press or flag mode to plant a flag.

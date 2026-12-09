@@ -1,0 +1,33 @@
+# Jeux des PC de village
+
+Chaque cybercafé a un PC avec **1 ou 2 jeux uniques** (jamais le même jeu dans deux villages). Un jeu a **3 niveaux** jouables dans n'importe quel ordre. Gagner un niveau donne des **loot boxes** (voir `docs/lootbox.md`, source `'bar'`), plus d'argent.
+
+## Barème (`src/data/pc/games.ts`)
+
+| Jeu                | Niveau 1 | Niveau 2 | Niveau 3 | Pourquoi                                   |
+| ------------------ | -------- | -------- | -------- | ------------------------------------------ |
+| Démineur de bouses | 1 boîte  | 2 boîtes | 3 boîtes | 2 à 10 min                                 |
+| Ricochet Robots    | 1 boîte  | 2 boîtes | 3 boîtes | 2 à 10 min                                 |
+| Picross            | 1 boîte  | 3 boîtes | 5 boîtes | 2 à 25 min : plus long, donc plus généreux |
+
+Règle : un jeu rapide donne 1, 2, 3 boîtes ; un jeu long à résoudre donne davantage. Le tableau `boxes` de chaque jeu est le seul endroit à régler.
+
+## Anti-abus
+
+**Une récompense par niveau et par jour** (jour local, `utils/dayKey.ts`). Gagner à nouveau le même niveau le même jour est gratuit mais ne paie rien ; un nouveau puzzle est toujours proposé. Les trois niveaux d'un jeu se jouent librement, chacun paie sa propre fois. Aucune boîte n'est perdue : elles rejoignent la file « à ouvrir » de l'inventaire.
+
+Le store `pcGames` garde `rewardDay` (`jeu:niveau` → jour) ; `winGame(jeu, niveau)` renvoie les identifiants des boîtes données (liste vide si déjà payé aujourd'hui).
+
+## Ajouter un jeu
+
+1. Écrire les règles dans `src/utils/<jeu>.ts` (pur, générateur déterministe `seededRandom`, tests `*.spec.ts`).
+2. Ajouter l'entrée dans `pcGames` et le village dans `villageGames` (`src/data/pc/games.ts`).
+3. Créer `src/components/pc/<Jeu>.vue` avec `PcGameLevelPicker` et `PcGameReward`, appeler `games.winGame(id, niveau)` à la victoire.
+4. Ajouter l'icône dans `Screen.vue` (une ligne `v-else-if`) et son nom dans `Screen.i18n.yml`.
+5. `pnpm i18n`, puis `pnpm build`.
+
+Piège UnoCSS : le build lit le code compilé des composants ; ne pas écrire de classes `row-start-N` dans des chaînes JS (l'attributify en tire du CSS invalide).
+
+## Ricochet Robots
+
+Plateau carré (8, 10, 12), 2 à 4 robots. Les puzzles sont générés depuis une graine puis vérifiés par un parcours en largeur : le meilleur score est connu. On gagne en amenant le robot étoile sur la cible en `meilleur + marge` coups (marge 3, 2, 1).

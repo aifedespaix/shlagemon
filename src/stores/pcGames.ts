@@ -1,8 +1,11 @@
+import type { PcGameId, PcGameLevel } from '~/data/pc/games'
 import type { EtronEvent } from '~/utils/etronCoin'
 import type { MinesLevel } from '~/utils/minesweeper'
 import { defineStore } from 'pinia'
+import { boxesFor, pcGames } from '~/data/pc/games'
 import { notifyAchievement } from '~/stores/achievements'
-import { roundPrice } from '~/utils/barRound'
+import { useLootBoxStore } from '~/stores/lootBox'
+import { dayKey } from '~/utils/dayKey'
 import {
   ETRC_HISTORY,
   ETRC_LAUNCH_PRICE,
@@ -12,7 +15,7 @@ import {
   proceedsFor,
   tokensFor,
 } from '~/utils/etronCoin'
-import { MINES_REWARD_ROUNDS } from '~/utils/minesweeper'
+import { minesLevelNumber } from '~/utils/minesweeper'
 
 /** A price point of the Étron Coin chart. */
 export interface EtronPoint {
@@ -32,58 +35,62 @@ export interface EtronPost {
 /** Posts kept in the feed. */
 const MAX_POSTS = 20
 
-/** Local calendar day of a time, as `YYYY-MM-DD`. */
-function dayKey(at: number): string {
-  const d = new Date(at)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
 /**
- * Games of the cybercafé computer: the "Démineur de bouses" (best times and
- * a reward once a day per level) and the Étron Coin wallet (a market that
+ * Games of the cybercafé computer: the loot boxes they pay (once a day per
+ * level), the "Démineur de bouses" best times and the Étron Coin wallet (a market that
  * moves even while the player is away, and the tokens the player holds).
  */
 export const usePcGamesStore = defineStore('pcGames', () => {
   const game = useGameStore()
-  const wildLevel = useWildLevelStore()
 
-  /* ---------- Minesweeper ---------- */
+  /* ---------- Games and their loot boxes ---------- */
 
-  /** Best time of each level, in seconds. */
+  /**
+   * Day of the last reward of each level of each game (`game:level`): one
+   * reward a day per level, so a level cannot be farmed. Playing again is
+   * free, it just pays nothing until tomorrow.
+   */
+  const rewardDay = ref<Record<string, string>>({})
+  /** Games won, by game. */
+  const wins = ref<Partial<Record<PcGameId, number>>>({})
+  /** Best time of each minesweeper level, in seconds. */
   const minesBest = ref<Partial<Record<MinesLevel, number>>>({})
-  /** Day of the last reward of each level. */
-  const minesRewardDay = ref<Partial<Record<MinesLevel, string>>>({})
-  const minesWins = ref(0)
 
-  /** Reward of a level, in Shlagidolars, at the player's progress. */
-  function minesReward(level: MinesLevel): number {
-    return MINES_REWARD_ROUNDS[level] * roundPrice(wildLevel.highestWildLevel)
-  }
+  const rewardKey = (id: PcGameId, level: PcGameLevel) => `${id}:${level}`
 
-  /** Whether the reward of a level can still be won today. */
-  function minesRewardAvailable(level: MinesLevel, now = Date.now()): boolean {
-    return minesRewardDay.value[level] !== dayKey(now)
+  /** Whether a level can still pay its reward today. */
+  function rewardAvailable(id: PcGameId, level: PcGameLevel, now = Date.now()): boolean {
+    return rewardDay.value[rewardKey(id, level)] !== dayKey(now)
   }
 
   /**
-   * Record a won game.
+   * Record a won game and pay its boxes, once a day per level.
    *
-   * @returns The reward paid, 0 when already won today, and whether the time
-   * is a new record.
+   * @returns The ids of the boxes given: empty when the level already paid today.
    */
-  function winMines(level: MinesLevel, seconds: number): { reward: number, record: boolean } {
-    minesWins.value += 1
+  function winGame(id: PcGameId, level: PcGameLevel, now = Date.now()): string[] {
+    wins.value[id] = (wins.value[id] ?? 0) + 1
     notifyAchievement({ type: 'minigame-win' })
+    if (!rewardAvailable(id, level, now))
+      return []
+    rewardDay.value[rewardKey(id, level)] = dayKey(now)
+    const lootBox = useLootBoxStore()
+    return Array.from({
+      length: boxesFor(id, level),
+    }, () => lootBox.grant(pcGames[id].tier, 'bar'))
+      .filter((box): box is string => box !== null)
+  }
+
+  /** Record a won minesweeper and pay its boxes. */
+  function winMines(level: MinesLevel, seconds: number): { boxes: string[], record: boolean } {
     const best = minesBest.value[level]
     const record = best === undefined || seconds < best
     if (record)
       minesBest.value[level] = seconds
-    if (!minesRewardAvailable(level))
-      return { reward: 0, record }
-    const reward = minesReward(level)
-    minesRewardDay.value[level] = dayKey(Date.now())
-    game.addShlagidolar(reward)
-    return { reward, record }
+    return {
+      boxes: winGame('mines', minesLevelNumber(level)),
+      record,
+    }
   }
 
   /* ---------- Étron Coin ---------- */
@@ -179,8 +186,8 @@ export const usePcGamesStore = defineStore('pcGames', () => {
 
   function reset() {
     minesBest.value = {}
-    minesRewardDay.value = {}
-    minesWins.value = 0
+    rewardDay.value = {}
+    wins.value = {}
     etronPrice.value = ETRC_LAUNCH_PRICE
     etronAt.value = 0
     etronHistory.value = []
@@ -191,10 +198,10 @@ export const usePcGamesStore = defineStore('pcGames', () => {
 
   return {
     minesBest,
-    minesRewardDay,
-    minesWins,
-    minesReward,
-    minesRewardAvailable,
+    rewardDay,
+    wins,
+    rewardAvailable,
+    winGame,
     winMines,
     etronPrice,
     etronAt,
@@ -212,8 +219,8 @@ export const usePcGamesStore = defineStore('pcGames', () => {
   persist: {
     pick: [
       'minesBest',
-      'minesRewardDay',
-      'minesWins',
+      'rewardDay',
+      'wins',
       'etronPrice',
       'etronAt',
       'etronHistory',

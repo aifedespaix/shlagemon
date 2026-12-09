@@ -16,11 +16,9 @@ export const MINES_CONFIG: Record<MinesLevel, { readonly cols: number, readonly 
   hard: { cols: 16, rows: 16, mines: 40 },
 }
 
-/** Daily reward of each level, in rounds of the counter (see `roundPrice`). */
-export const MINES_REWARD_ROUNDS: Record<MinesLevel, number> = {
-  easy: 1,
-  medium: 3,
-  hard: 6,
+/** Level of the loot box scale (1 to 3) of a minesweeper level. */
+export function minesLevelNumber(level: MinesLevel): 1 | 2 | 3 {
+  return (MINES_LEVELS.indexOf(level) + 1) as 1 | 2 | 3
 }
 
 export interface MinesCell {

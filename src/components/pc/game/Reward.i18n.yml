@@ -1,0 +1,8 @@
+fr:
+  won: '{n} boîte ajoutée à l''inventaire | {n} boîtes ajoutées à l''inventaire'
+  open: Ouvrir
+  taken: Boîtes du jour déjà gagnées pour ce niveau. Reviens demain, ou joue pour le plaisir.
+en:
+  won: '{n} box added to the inventory | {n} boxes added to the inventory'
+  open: Open
+  taken: Today's boxes already won for this level. Come back tomorrow, or play for fun.

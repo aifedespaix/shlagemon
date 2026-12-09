@@ -48,7 +48,7 @@ fr:
     banner: Article sponsorisé par l'établissement. Paiement en liquide.
     p1: Le prix d'une tournée vaut à peu près cinq victoires dans ta zone sauvage la plus haute. Elle met un ragot pas encore entendu dans le groupe du comptoir.
     p2: 'Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu''à {levels} niveaux d''ivresse. Un café, en touchant l''indicateur, te dessoûle d''un coup.'
-    p3: 'Le démineur de bouses paie une prime une fois par jour et par niveau, de {easy} à {hard} tournées selon la difficulté.'
+    p3: Les jeux du cyber ont trois niveaux, à faire dans l'ordre que tu veux. Chaque niveau donne ses boîtes de récompense une fois par jour, de plus en plus selon la difficulté. Chaque village n'a que ses propres jeux.
   etron:
     title: Étron Coin
     banner: Cet article a été racheté par Étron Muscle. Il s'appelle désormais X.
@@ -105,7 +105,7 @@ en:
     banner: Article sponsored by the establishment. Cash only.
     p1: A round costs about five wins in your highest wild zone. It puts a gossip you haven't heard yet in the counter's group.
     p2: 'Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. A coffee, by tapping the indicator, sobers you up at once.'
-    p3: 'The Cow Pat Sweeper pays a bonus once a day per level, from {easy} to {hard} rounds depending on the difficulty.'
+    p3: The cybercafé games have three levels, to play in any order. Each level gives its reward boxes once a day, more of them the harder it is. Each village only has its own games.
   etron:
     title: Étron Coin
     banner: This article was bought by Étron Muscle. It is now called X.

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { PcGameId } from '~/data/pc/games'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
+import { pcGameLooks, pcGameSizes, villageGames } from '~/data/pc/games'
 import { usePlayerStore } from '~/stores/player'
 
 /**
@@ -30,7 +32,7 @@ const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'mines' | 'etron' | 'trash'
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'etron' | 'trash' | PcGameId
 interface PcWindow {
   app: AppId
   x: number
@@ -95,23 +97,23 @@ const { width: deskWidth, height: deskHeight } = useElementSize(desktop)
 const fill = computed(() => deskWidth.value < 640 || deskHeight.value < 400)
 
 const sizes: Record<AppId, { width: number, height: number }> = {
+  ...pcGameSizes,
   messenger: { width: 760, height: 520 },
   mail: { width: 700, height: 480 },
   touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
-  mines: { width: 620, height: 680 },
   etron: { width: 520, height: 640 },
   trash: { width: 420, height: 320 },
 }
 
 /** Look of each app, on the desktop, in the start menu and on its window. */
 const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
+  ...pcGameLooks,
   messenger: { icon: 'i-carbon:chat', tile: 'bg-sky-500' },
   mail: { icon: 'i-carbon:email', tile: 'bg-rose-500' },
   counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
   touitere: { icon: '/pc/touitere.svg', tile: 'bg-white' },
   wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
-  mines: { icon: 'i-mdi:emoticon-poop', tile: 'bg-emerald-600' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
 }
@@ -124,14 +126,14 @@ const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
   touitere: bar.unreadPosts,
 }))
 
-/** Desktop icons, in order. */
+/** Desktop icons, in order: the games of the village sit before the market. */
 const apps = computed(() => ([
   'messenger',
   'mail',
   'counter',
   'touitere',
   'wiki',
-  'mines',
+  ...(villageGames[props.villageId as keyof typeof villageGames] ?? []),
   'etron',
   'trash',
 ] as const).map(id => ({
@@ -537,6 +539,7 @@ const trashRefused = ref(false)
           <PcTouitere v-else-if="win.app === 'touitere'" @open-article="openArticle" />
           <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
           <PcMines v-else-if="win.app === 'mines'" />
+          <PcRicochet v-else-if="win.app === 'ricochet'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
             <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">
