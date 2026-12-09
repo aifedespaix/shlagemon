@@ -19,6 +19,7 @@ import {
 } from '~/utils/dexFactory'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
+import { recordDefeatedSpecies, speciesBonusMultiplier } from '~/utils/speciesBonus'
 import { generateUuid } from '~/utils/uuid'
 
 export const useShlagedexStore = defineStore('shlagedex', () => {
@@ -142,7 +143,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const bonus = attackBonusPercent.value
       + wearableBonus(mon.heldItemId, 'attack')
       + implantStatPercent(mon.implants?.attack)
-    return Math.round(mon.attack * (1 + bonus / 100))
+    return Math.round(mon.attack * (1 + bonus / 100) * speciesBonusMultiplier(mon))
   }
 
   /**
@@ -155,7 +156,12 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const bonus = defenseBonusPercent.value
       + wearableBonus(mon.heldItemId, 'defense')
       + implantStatPercent(mon.implants?.defense)
-    return Math.floor(mon.defense * (1 + bonus / 100))
+    return Math.floor(mon.defense * (1 + bonus / 100) * speciesBonusMultiplier(mon))
+  }
+
+  /** Enregistre l'espèce battue par `mon` (bonus caché). */
+  function recordDefeat(mon: DexShlagemon, enemy: DexShlagemon) {
+    recordDefeatedSpecies(mon, enemy.base.id)
   }
 
   function maxHp(mon: DexShlagemon): number {
@@ -163,7 +169,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     let bonus = isActive ? vitalityBonusPercent.value : 0
     bonus += wearableBonus(mon.heldItemId, 'vitality')
     bonus += implantStatPercent(mon.implants?.vitality)
-    return Math.round(mon.hp * (1 + bonus / 100))
+    return Math.round(mon.hp * (1 + bonus / 100) * speciesBonusMultiplier(mon))
   }
 
   function xpGainForLevel(level: number): number {
@@ -842,6 +848,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     effectiveAttack,
     effectiveDefense,
     maxHp,
+    recordDefeat,
     xpGainForLevel,
     effectiveXpGain,
     captureBonusPercent,

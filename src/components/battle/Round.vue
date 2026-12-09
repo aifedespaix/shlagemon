@@ -388,12 +388,16 @@ function emitResult(result: 'win' | 'lose' | 'draw') {
 function handleEnd() {
   const win = enemyHp.value <= 0 && playerHp.value > 0
   const lose = playerHp.value <= 0 && enemyHp.value > 0
-  if (win)
+  if (win) {
+    dex.recordDefeat(displayedPlayer.value, displayedEnemy.value)
     emitResult('win')
-  else if (lose)
+  }
+  else if (lose) {
     emitResult('lose')
-  else
+  }
+  else {
     emitResult('draw')
+  }
 }
 
 async function onCaptureEnd(success: boolean) {

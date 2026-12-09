@@ -107,6 +107,7 @@ export const shlagedexSerializer: Serializer = {
           heldItemId: mon.heldItemId ?? null,
           rarityFollowsLevel: mon.rarityFollowsLevel ?? false,
           busy: mon.busy ?? false,
+          defeatedSpecies: mon.defeatedSpecies ?? [],
         }
       })
       .filter((m): m is DexShlagemon => Boolean(m))
@@ -133,6 +134,7 @@ export const shlagedexSerializer: Serializer = {
           heldItemId: activeData.heldItemId ?? null,
           rarityFollowsLevel: activeData.rarityFollowsLevel ?? false,
           busy: activeData.busy ?? false,
+          defeatedSpecies: activeData.defeatedSpecies ?? [],
         }
       }
       else {

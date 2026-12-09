@@ -91,4 +91,10 @@ export interface DexShlagemon extends Stats {
    * Missing means level 0.
    */
   implants?: ImplantLevels
+
+  /**
+   * Ids des espèces adverses déjà battues par ce Shlagémon (bonus caché,
+   * voir utils/speciesBonus). Absent sur les anciennes sauvegardes.
+   */
+  defeatedSpecies?: string[]
 }
