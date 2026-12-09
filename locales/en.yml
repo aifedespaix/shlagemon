@@ -1943,6 +1943,7 @@ components:
         picross: Picross
         lights: Lights Out
         sokoban: Dung Pusher
+        sudoku: Sudoku
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2187,6 +2188,22 @@ components:
       next: Another warehouse
       hint: Push each crate onto a green circle. You can only push, never pull. Tap next to yourself to walk.
       won: Warehouse tidied in {n} steps.
+    Sudoku:
+      levels:
+        '1': Easy
+        '2': Medium
+        '3': Hard
+      grid: Sudoku grid
+      cell: 'Cell {x}, {y}: {value}'
+      empty: empty
+      given: given
+      digit: Digit {n}
+      pencil: Notes
+      erase: Erase
+      next: Another grid
+      hint: Pick a cell, then a digit. Every row, column and 3×3 box must hold 1 to 9 once. Notes are for scratch work.
+      clash: A digit appears twice in a row, column or box.
+      won: Grid complete!
   lootbox:
     Gift:
       rarity:

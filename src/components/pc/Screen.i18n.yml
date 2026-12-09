@@ -28,6 +28,7 @@ fr:
     picross: Picross
     lights: Éteins-tout
     sokoban: Pousse-bouse
+    sudoku: Sudoku
     etron: Étron Coin
     trash: Corbeille
   trash:
@@ -75,6 +76,7 @@ en:
     picross: Picross
     lights: Lights Out
     sokoban: Dung Pusher
+    sudoku: Sudoku
     etron: Étron Coin
     trash: Recycle Bin
   trash:

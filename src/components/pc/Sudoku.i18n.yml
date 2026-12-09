@@ -1,0 +1,32 @@
+fr:
+  levels:
+    '1': Facile
+    '2': Moyen
+    '3': Difficile
+  grid: Grille de Sudoku
+  cell: 'Case {x}, {y} : {value}'
+  empty: vide
+  given: donnée
+  digit: Chiffre {n}
+  pencil: Notes
+  erase: Effacer
+  next: Autre grille
+  hint: Choisis une case, puis un chiffre. Chaque ligne, colonne et carré de 3×3 doit contenir 1 à 9 une seule fois. Les notes servent de brouillon.
+  clash: Un chiffre est en double dans une ligne, une colonne ou un carré.
+  won: Grille complète !
+en:
+  levels:
+    '1': Easy
+    '2': Medium
+    '3': Hard
+  grid: Sudoku grid
+  cell: 'Cell {x}, {y}: {value}'
+  empty: empty
+  given: given
+  digit: Digit {n}
+  pencil: Notes
+  erase: Erase
+  next: Another grid
+  hint: Pick a cell, then a digit. Every row, column and 3×3 box must hold 1 to 9 once. Notes are for scratch work.
+  clash: A digit appears twice in a row, column or box.
+  won: Grid complete!

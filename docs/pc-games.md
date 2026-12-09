@@ -43,3 +43,7 @@ Tableaux 4×4, 5×5, 6×6. Chaque tableau est fabriqué en appuyant sur des lamp
 ## Pousse-bouse (Sokoban)
 
 Entrepôts 6×6 (2 caisses), 7×7 (3), 8×8 (4). Chaque entrepôt est fabriqué en jouant une salle déjà rangée à l'envers (le joueur tire les caisses loin de leurs cibles) : la solution est connue et le niveau toujours résoluble. On ne peut que pousser ; annuler et recommencer sont gratuits.
+
+## Sudoku
+
+Grilles à 40, 32 et 26 chiffres donnés. On part d'une grille pleine (tirée d'une graine) et on retire des chiffres un par un en gardant seulement ceux dont le retrait laisse **une seule solution** (comptée par un solveur). Les notes au crayon servent de brouillon.
