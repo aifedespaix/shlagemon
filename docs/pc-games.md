@@ -35,3 +35,7 @@ Plateau carré (8, 10, 12), 2 à 4 robots. Les puzzles sont générés depuis un
 ## Picross
 
 Grilles 5×5, 10×10, 12×12. L'image est tirée d'une graine puis gardée seulement si la logique ligne par ligne suffit à la résoudre (aucun pari). La victoire se juge sur les indices des lignes et colonnes, pas sur l'image tirée : toute grille qui les respecte est valable. Dessin : toucher ou glisser pour remplir, outil « Barrer » ou clic droit pour noter une case vide.
+
+## Éteins-tout (Lights Out)
+
+Tableaux 4×4, 5×5, 6×6. Chaque tableau est fabriqué en appuyant sur des lampes au hasard depuis un tableau éteint : il est donc toujours résoluble (rappuyer sur les mêmes lampes l'éteint).

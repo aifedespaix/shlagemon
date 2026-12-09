@@ -1,0 +1,30 @@
+fr:
+  levels:
+    '1': 4×4
+    '2': 5×5
+    '3': 6×6
+  moves: '{n} coup | {n} coups'
+  lit: 'aucune lampe allumée | {n} lampe allumée | {n} lampes allumées'
+  board: Tableau de lampes
+  cell: 'Lampe {x}, {y} : {state}'
+  on: allumée
+  off: éteinte
+  restart: Recommencer
+  next: Autre tableau
+  hint: Toucher une lampe la bascule, ainsi que ses quatre voisines. Éteins tout le tableau.
+  won: 'Tout est éteint en {n} coups.'
+en:
+  levels:
+    '1': 4×4
+    '2': 5×5
+    '3': 6×6
+  moves: '{n} move | {n} moves'
+  lit: 'no lamp lit | {n} lamp lit | {n} lamps lit'
+  board: Lamp board
+  cell: 'Lamp {x}, {y}: {state}'
+  on: lit
+  off: off
+  restart: Restart
+  next: Another board
+  hint: Tapping a lamp flips it and its four neighbours. Switch the whole board off.
+  won: 'Everything is off in {n} moves.'

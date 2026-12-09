@@ -26,6 +26,7 @@ fr:
     mines: Démineur de bouses
     ricochet: Ricochet Robots
     picross: Picross
+    lights: Éteins-tout
     etron: Étron Coin
     trash: Corbeille
   trash:
@@ -71,6 +72,7 @@ en:
     mines: Cow Pat Sweeper
     ricochet: Ricochet Robots
     picross: Picross
+    lights: Lights Out
     etron: Étron Coin
     trash: Recycle Bin
   trash:

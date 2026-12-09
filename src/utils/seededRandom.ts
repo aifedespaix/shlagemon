@@ -44,3 +44,8 @@ export function shuffled<T>(random: () => number, list: readonly T[]): T[] {
   }
   return out
 }
+
+/** A seed for a new puzzle, from the clock: each call differs. */
+export function freshSeed(...parts: (string | number)[]): number {
+  return hashSeed(...parts, Date.now(), Math.random())
+}

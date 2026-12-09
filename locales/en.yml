@@ -1940,6 +1940,7 @@ components:
         touitere: Touitère
         ricochet: Ricochet Robots
         picross: Picross
+        lights: Lights Out
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2095,6 +2096,21 @@ components:
       next: Another grid
       hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or the Cross tool to note an empty cell.
       won: Grid solved!
+    LightsOut:
+      levels:
+        '1': 4×4
+        '2': 5×5
+        '3': 6×6
+      moves: '{n} move | {n} moves'
+      lit: no lamp lit | {n} lamp lit | {n} lamps lit
+      board: Lamp board
+      cell: 'Lamp {x}, {y}: {state}'
+      on: lit
+      off: off
+      restart: Restart
+      next: Another board
+      hint: Tapping a lamp flips it and its four neighbours. Switch the whole board off.
+      won: Everything is off in {n} moves.
   lootbox:
     Gift:
       rarity:

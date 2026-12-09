@@ -1947,6 +1947,7 @@ components:
         touitere: Touitère
         ricochet: Ricochet Robots
         picross: Picross
+        lights: Éteins-tout
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -2102,6 +2103,21 @@ components:
       next: Autre grille
       hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou outil Barrer pour noter une case vide.
       won: Grille résolue !
+    LightsOut:
+      levels:
+        '1': 4×4
+        '2': 5×5
+        '3': 6×6
+      moves: '{n} coup | {n} coups'
+      lit: aucune lampe allumée | {n} lampe allumée | {n} lampes allumées
+      board: Tableau de lampes
+      cell: 'Lampe {x}, {y} : {state}'
+      on: allumée
+      off: éteinte
+      restart: Recommencer
+      next: Autre tableau
+      hint: Toucher une lampe la bascule, ainsi que ses quatre voisines. Éteins tout le tableau.
+      won: Tout est éteint en {n} coups.
   lootbox:
     Gift:
       rarity:
