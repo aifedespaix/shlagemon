@@ -143,6 +143,7 @@ declare module 'vue' {
     MinigameShlagCard: typeof import('./components/minigame/ShlagCard.vue')['default']
     MinigameTaquin: typeof import('./components/minigame/Taquin.vue')['default']
     MinigameTicTacToe: typeof import('./components/minigame/TicTacToe.vue')['default']
+    MultiExpBadges: typeof import('./components/multiExp/Badges.vue')['default']
     MultiExpModal: typeof import('./components/multiExp/Modal.vue')['default']
     PanelAchievements: typeof import('./components/panel/Achievements.vue')['default']
     PanelActiveShlagemon: typeof import('./components/panel/ActiveShlagemon.vue')['default']
