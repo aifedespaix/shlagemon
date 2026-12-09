@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import type { DialogNode } from '~/type/dialog'
+import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
@@ -8,6 +9,7 @@ import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
 
 const dex = useShlagedexStore()
+const multiExp = useMultiExpStore()
 const trainerStore = useTrainerBattleStore()
 const battleStats = useBattleStatsStore()
 const zone = useZoneStore()
@@ -167,10 +169,29 @@ function createEnemy(): DexShlagemon | null {
     : null
 }
 
+/** Soin de niveau déjà rendu sur ce combat de dresseur (plafonné, voir utils/levelUpHeal). */
+const levelHealBudget = { usedPercent: 0 }
+
+/** XP du Shlagémon vaincu : actif + Multi-XP, soin partiel au niveau gagné. */
+async function rewardXp(defeated: DexShlagemon) {
+  const active = dex.activeShlagemon
+  if (!active)
+    return
+  const xp = dex.xpGainForLevel(defeated.lvl)
+  const zoneMax = zone.current.type === 'sauvage'
+    ? zone.current.maxLevel
+    : undefined
+  const healed = await dex.gainXpPartialHeal(active, xp, levelHealBudget, zoneMax)
+  if (healed > 0)
+    toast.info(t('components.battle.Trainer.levelHeal', { n: healed }))
+  await multiExp.distribute(xp, zoneMax, true)
+}
+
 function startFight() {
   if (!trainer.value || !dex.activeShlagemon)
     return
   enemyIndex.value = 0
+  levelHealBudget.usedPercent = 0
   // A king fight always starts at full health: entering the zone only healed
   // the Shlagémon active at that time, not one picked in the scouting report.
   if (isZoneKing.value || dex.activeShlagemon.hpCurrent <= 0)
@@ -208,6 +229,7 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     return
   }
   if (type === 'win') {
+    await rewardXp(defeated)
     if (dex.activeShlagemon) {
       const missing = dex.maxHp(dex.activeShlagemon) - dex.activeShlagemon.hpCurrent
       if (missing > 0) {

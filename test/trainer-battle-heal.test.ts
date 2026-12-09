@@ -10,7 +10,7 @@ import { useZoneProgressStore } from '../src/stores/zoneProgress'
 
 // Ensure player shlagemon heals a portion of lost HP between trainer battles.
 describe('trainer battle healing', () => {
-  it('heals player and grants no xp between fights', async () => {
+  it('heals player and grants xp between fights', async () => {
     const pinia = createPinia()
     setActivePinia(pinia)
 
@@ -54,10 +54,11 @@ describe('trainer battle healing', () => {
     player.hpCurrent -= 10
     const hpBefore = player.hpCurrent
     const xpBefore = player.xp
+    const lvlBefore = player.lvl
     await wrapper.vm.onEnd('win')
-    const max = dex.maxHp(player)
-    const expected = hpBefore + Math.round((max - hpBefore) * 0.15)
-    expect(player.hpCurrent).toBe(expected)
-    expect(player.xp).toBe(xpBefore)
+    // XP is now granted against trainers (partial level-up heal on top of the 15 % one).
+    expect(player.xp > xpBefore || player.lvl > lvlBefore).toBe(true)
+    expect(player.hpCurrent).toBeGreaterThan(hpBefore)
+    expect(player.hpCurrent).toBeLessThanOrEqual(dex.maxHp(player))
   })
 })

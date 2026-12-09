@@ -22,6 +22,7 @@ components:
     Panel:
       debug:
         finish: Finish the arena instantly
+      levelHeal: 'Level up: +{n} HP'
     SelectionModal:
       title: 'Duel {n}: against {name}'
       hint: Winning types come first. Tap a Shlagemon to pick it.
@@ -239,6 +240,7 @@ components:
       king: king
       zoneKingChallenge: 'Challenge: zone {label}'
       reward: +{amount} Shlagidiamonds
+      levelHeal: 'Level up: +{n} HP'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:

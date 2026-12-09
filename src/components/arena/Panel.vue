@@ -11,6 +11,9 @@ import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 const dex = useShlagedexStore()
 const arena = useArenaStore()
 const featureLock = useFeatureLockStore()
+const multiExp = useMultiExpStore()
+/** Budget de soin de niveau de chaque Shlagémon de l'équipe, par id (voir utils/levelUpHeal). */
+const levelHealBudgets = new Map<string, { usedPercent: number }>()
 const panel = useMainPanelStore()
 const zone = useZoneStore()
 const badgeBox = useBadgeBoxStore()
@@ -104,6 +107,7 @@ function startBattle() {
     clone.hpCurrent = clone.hp
     return clone
   })
+  levelHealBudgets.clear()
   arena.start(team, enemies)
   arena.currentIndex = 0
   showDuel.value = true
@@ -166,8 +170,29 @@ function edit() {
   showDuel.value = false
 }
 
-function onDuelEnd(win: boolean) {
+/**
+ * XP du duel gagné, versée au vrai Shlagémon (le combat se joue sur un clone) :
+ * soin partiel au niveau gagné, plafonné sur le combat.
+ */
+async function rewardDuelXp() {
+  const fighter = arena.team[arena.currentIndex]
+  const defeated = arena.enemyTeam[arena.currentIndex]
+  const real = fighter && dex.shlagemons.find(m => m.id === fighter.id)
+  if (!real || !defeated)
+    return
+  const budget = levelHealBudgets.get(real.id) ?? { usedPercent: 0 }
+  levelHealBudgets.set(real.id, budget)
+  const xp = dex.xpGainForLevel(defeated.lvl)
+  const healed = await dex.gainXpPartialHeal(real, xp, budget)
+  if (healed > 0)
+    toast.info(t('components.arena.Panel.levelHeal', { n: healed }))
+  await multiExp.distribute(xp, undefined, true)
+}
+
+async function onDuelEnd(win: boolean) {
   arena.recordDuel(win)
+  if (win)
+    await rewardDuelXp()
   if (!win) {
     arena.finish(false)
     showDuel.value = false

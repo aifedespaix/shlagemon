@@ -1,6 +1,8 @@
 fr:
   debug:
     finish: Terminer l'arène instantanément
+  levelHeal: 'Niveau gagné : +{n} PV'
 en:
   debug:
     finish: Finish the arena instantly
+  levelHeal: 'Level up: +{n} HP'

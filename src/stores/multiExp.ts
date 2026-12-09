@@ -158,16 +158,21 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    *
    * @param xp - Raw XP earned by the active Shlagémon.
    * @param zoneMaxLevel - Maximum level of the current zone, for the out-levelled penalty.
+   * @param partialHeal - Dresseur / arène : soin partiel au niveau gagné au lieu du soin complet.
    */
-  async function distribute(xp: number, zoneMaxLevel?: number) {
+  async function distribute(xp: number, zoneMaxLevel?: number, partialHeal = false) {
     const percent = sharePercent.value
     if (!percent)
       return
     const amount = Math.round(xp * percent / 100)
     if (amount <= 0)
       return
-    for (const mon of receivers.value)
-      await dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)
+    for (const mon of receivers.value) {
+      if (partialHeal)
+        await dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, zoneMaxLevel)
+      else
+        await dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)
+    }
   }
 
   /**

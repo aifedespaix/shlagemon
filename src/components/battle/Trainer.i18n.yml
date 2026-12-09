@@ -8,6 +8,7 @@ fr:
   king: roi
   zoneKingChallenge: 'Défi : {label} de la zone'
   reward: '+{amount} Shlagédiamonds'
+  levelHeal: 'Niveau gagné : +{n} PV'
 en:
   startBattle: Start battle
   quit: Surrender
@@ -18,3 +19,4 @@ en:
   king: king
   zoneKingChallenge: 'Challenge: zone {label}'
   reward: '+{amount} Shlagidiamonds'
+  levelHeal: 'Level up: +{n} HP'

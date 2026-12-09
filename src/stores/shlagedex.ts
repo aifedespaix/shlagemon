@@ -18,6 +18,7 @@ import {
   xpRewardForLevel,
 } from '~/utils/dexFactory'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
+import { levelUpHeal } from '~/utils/levelUpHeal'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
 import { recordDefeatedSpecies, speciesBonusMultiplier } from '~/utils/speciesBonus'
 import { generateUuid } from '~/utils/uuid'
@@ -601,9 +602,10 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     maxLevel = 100,
     healPercent = 100,
     zoneMaxLevel?: number,
-  ) {
+  ): Promise<number> {
     if (mon.lvl >= maxLevel)
-      return
+      return 0
+    const startLevel = mon.lvl
     amount = effectiveXpGain(mon, amount, zoneMaxLevel)
     mon.xp += amount
     let evolutionRequested = false
@@ -628,6 +630,38 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     }
     if (mon.lvl >= maxLevel)
       mon.xp = 0
+    return mon.lvl - startLevel
+  }
+
+  /**
+   * XP d'un combat contre un dresseur ou à l'arène : pas de soin complet au
+   * niveau gagné, mais un soin partiel (voir `levelUpHeal`) cumulé dans `budget`.
+   *
+   * @param mon - Shlagémon qui gagne l'XP.
+   * @param amount - XP brute.
+   * @param budget - Cumul du soin déjà rendu sur ce combat (muté).
+   * @param budget.usedPercent - Part des PV max déjà rendue (en %).
+   * @param zoneMaxLevel - Niveau max de la zone, pour la pénalité de sur-niveau.
+   * @returns PV rendus (0 si aucun niveau gagné).
+   */
+  async function gainXpPartialHeal(
+    mon: DexShlagemon,
+    amount: number,
+    budget: { usedPercent: number },
+    zoneMaxLevel?: number,
+  ): Promise<number> {
+    const levels = await gainXp(mon, amount, undefined, 0, zoneMaxLevel)
+    if (levels <= 0)
+      return 0
+    const res = levelUpHeal({
+      levelsGained: levels,
+      maxHp: maxHp(mon),
+      hpCurrent: mon.hpCurrent,
+      usedPercent: budget.usedPercent,
+    })
+    budget.usedPercent = res.usedPercent
+    mon.hpCurrent += res.amount
+    return res.amount
   }
 
   /**
@@ -844,6 +878,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     captureEnemy,
     releaseShlagemon,
     gainXp,
+    gainXpPartialHeal,
     healActive,
     healActivePercent,
     boostDefense,

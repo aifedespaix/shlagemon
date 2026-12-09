@@ -22,6 +22,7 @@ components:
     Panel:
       debug:
         finish: Terminer l'arène instantanément
+      levelHeal: 'Niveau gagné : +{n} PV'
     SelectionModal:
       title: 'Duel {n} : contre {name}'
       hint: Les types qui l'emportent sont en tête. Touche un Shlagémon pour le choisir.
@@ -243,6 +244,7 @@ components:
       king: roi
       zoneKingChallenge: 'Défi : {label} de la zone'
       reward: +{amount} Shlagédiamonds
+      levelHeal: 'Niveau gagné : +{n} PV'
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
