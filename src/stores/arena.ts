@@ -1,7 +1,8 @@
 import type { Arena, BaseShlagemon, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
 import { useWildLevelStore } from '~/stores/wildLevel'
-import { createDexShlagemon } from '~/utils/dexFactory'
+import { cloneDexShlagemon } from '~/utils/clone'
+import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 
 export type ArenaResult = 'none' | 'win' | 'lose'
 export type ArenaSpeed = 1 | 2
@@ -72,6 +73,44 @@ export const useArenaStore = defineStore('arena', () => {
     inBattle.value = true
   }
 
+  /** Combattant frais : copie du vrai Shlagémon tel qu'il est maintenant (espèce, niveau, stats), PV pleins. */
+  function buildFighter(real: DexShlagemon): DexShlagemon {
+    const clone = cloneDexShlagemon(toRaw(real))
+    applyStats(clone)
+    applyCurrentStats(clone)
+    clone.hpCurrent = clone.hp
+    return clone
+  }
+
+  /**
+   * Relit le vrai Shlagémon du rang donné juste avant son duel : s'il a évolué
+   * (multi-XP, XP des duels précédents), c'est sa nouvelle forme qui combat.
+   * Si le vrai Shlagémon a disparu, on garde la copie existante.
+   */
+  function refreshFighter(index: number) {
+    const current = team.value[index]
+    if (!current)
+      return
+    const real = useShlagedexStore().shlagemons.find(m => m.id === current.id)
+    if (real)
+      team.value[index] = buildFighter(real)
+  }
+
+  /**
+   * Une évolution a fusionné `oldId` dans un doublon `newId` : la sélection et
+   * l'équipe suivent le Shlagémon restant (sauf s'il est déjà dans l'équipe).
+   */
+  function remapMon(oldId: string, newId: string) {
+    if (selections.value.includes(newId) || team.value.some(m => m.id === newId))
+      return
+    selections.value = selections.value.map(id => id === oldId
+      ? newId
+      : id)
+    team.value = team.value.map(m => m.id === oldId
+      ? { ...m, id: newId }
+      : m)
+  }
+
   function recordDuel(win: boolean) {
     duelResults.value.push(win ? 'win' : 'lose')
   }
@@ -123,6 +162,9 @@ export const useArenaStore = defineStore('arena', () => {
     inBattle,
     duelResults,
     speed,
+    buildFighter,
+    refreshFighter,
+    remapMon,
     recordDuel,
     rematch,
     setArena,

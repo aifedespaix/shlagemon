@@ -6,7 +6,6 @@ import { toast } from '~/modules/toast'
 import { isLevelTooLow, pickBestTeam } from '~/utils/arenaMatchup'
 import { cloneDexShlagemon } from '~/utils/clone'
 import { delay } from '~/utils/delay'
-import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 
 const dex = useShlagedexStore()
 const arena = useArenaStore()
@@ -95,13 +94,7 @@ function startBattle() {
   dex.clearEffects()
   const team = arena.selections
     .map(id => dex.shlagemons.find(m => m.id === (id || ''))!)
-    .map((mon) => {
-      const clone = cloneDexShlagemon(toRaw(mon))
-      applyStats(clone)
-      applyCurrentStats(clone)
-      clone.hpCurrent = clone.hp
-      return clone
-    })
+    .map(mon => arena.buildFighter(mon))
   const enemies = enemyDexTeam.value.map((m) => {
     const clone = cloneDexShlagemon(toRaw(m))
     clone.hpCurrent = clone.hp
@@ -211,6 +204,8 @@ async function onDuelEnd(win: boolean) {
 function proceedNext() {
   nextTimer?.stop()
   arena.currentIndex += 1
+  // Il a pu évoluer entre-temps (multi-XP) : on relit sa forme actuelle.
+  arena.refreshFighter(arena.currentIndex)
   showDuel.value = true
 }
 

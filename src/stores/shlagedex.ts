@@ -525,6 +525,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       const index = shlagemons.value.findIndex(m => m.id === mon.id)
       if (index !== -1)
         shlagemons.value.splice(index, 1)
+      useArenaStore().remapMon(mon.id, existing.id)
       if (activeShlagemon.value?.id === mon.id)
         activeShlagemon.value = existing
       existing.isNew = true
