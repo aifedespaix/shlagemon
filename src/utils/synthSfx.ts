@@ -6,8 +6,18 @@
  * - `playerAttack`: punchy "thwack" when the player's Shlagémon attacks.
  * - `enemyAttack`: heavier, lower thud when the enemy attacks.
  * - `loot*`: loot box opening (rumble, charge, burst, glitter, jingle per rarity).
+ * - `cap*`: capture sequence (throw, suction, shakes, result, locked click).
  */
-export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | LootSfxKind
+export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | LootSfxKind | CaptureSfxKind
+
+/**
+ * Capture sounds, in the order of the sequence: `capThrow` ("fwip"), `capSuck`
+ * (the mon is pulled into the ball), `capShake1/2/3` ("toc", rising pitch),
+ * then one result: `capCatch` (jingle), `capDupe` (short neutral note),
+ * `capShiny` (sparkling arpeggio) or `capFail` ("boing"). `capLock` is the
+ * dry click of a locked capture.
+ */
+export type CaptureSfxKind = 'capThrow' | 'capSuck' | 'capShake1' | 'capShake2' | 'capShake3' | 'capCatch' | 'capDupe' | 'capShiny' | 'capFail' | 'capLock'
 
 /**
  * Loot box sounds. `lootTick` (rumble), `lootCharge`/`lootChargeBig` (rising
@@ -278,6 +288,149 @@ const LOOT_PLAYERS: Record<LootSfxKind, (ctx: BaseAudioContext, dest: AudioNode,
   },
 }
 
+/** Pitch of the three "toc" shakes (semitones above A4): C4, E4, G4. */
+const SHAKE_SEMIS = [-9, -5, -2] as const
+
+/** One "toc": a short pitched knock, falling a little, plus a dry tick. */
+function toc(ctx: BaseAudioContext, dest: AudioNode, semi: number): void {
+  const f = hz(semi)
+  note(ctx, dest, {
+    at: 0,
+    f,
+    to: f * 0.72,
+    d: 0.13,
+    wave: 'triangle',
+    g: 0.55,
+  })
+  note(ctx, dest, {
+    at: 0,
+    f: f * 2,
+    to: f * 1.4,
+    d: 0.05,
+    wave: 'sine',
+    g: 0.18,
+  })
+  sweep(ctx, dest, 0, 0.035, 1800, 700, 0.22, 1.5)
+}
+
+const CAPTURE_PLAYERS: Record<CaptureSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
+  // Lancer : souffle montant et sifflement bref.
+  capThrow: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    sweep(ctx, o, 0, 0.2, 500, 3600, 0.4, 1.6)
+    note(ctx, o, {
+      at: 0,
+      f: 320,
+      to: 1000,
+      d: 0.16,
+      wave: 'sine',
+      g: 0.12,
+    })
+  },
+  // Aspiration : souffle qui s'engouffre (aigu vers grave) et petit « clac » de fermeture.
+  capSuck: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.7)
+    sweep(ctx, o, 0, 0.48, 3000, 350, 0.38, 2)
+    note(ctx, o, {
+      at: 0,
+      f: 1000,
+      to: 170,
+      d: 0.48,
+      wave: 'triangle',
+      g: 0.14,
+    })
+    note(ctx, o, {
+      at: 0.47,
+      f: 210,
+      to: 100,
+      d: 0.08,
+      wave: 'sine',
+      g: 0.5,
+    })
+  },
+  capShake1: (ctx, dest, v) => toc(ctx, bus(ctx, dest, v, 0.3), SHAKE_SEMIS[0]),
+  capShake2: (ctx, dest, v) => toc(ctx, bus(ctx, dest, v, 0.3), SHAKE_SEMIS[1]),
+  capShake3: (ctx, dest, v) => toc(ctx, bus(ctx, dest, v, 0.3), SHAKE_SEMIS[2]),
+  // Capture réussie : « clac » de verrouillage puis arpège do-mi-sol-do.
+  capCatch: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1)
+    note(ctx, o, {
+      at: 0,
+      f: 230,
+      to: 110,
+      d: 0.09,
+      wave: 'sine',
+      g: 0.5,
+    })
+    jingle(ctx, o, [3, 7, 10, 15], 0.085, 'triangle', 0.28, 0.45)
+  },
+  // Doublon : une seule note neutre, plus courte, sans fanfare.
+  capDupe: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.4)
+    note(ctx, o, {
+      at: 0,
+      f: 230,
+      to: 110,
+      d: 0.09,
+      wave: 'sine',
+      g: 0.5,
+    })
+    note(ctx, o, {
+      at: 0.02,
+      f: hz(3),
+      d: 0.2,
+      wave: 'triangle',
+      g: 0.28,
+    })
+  },
+  // Shiny : arpège ascendant sur deux octaves, chaleureux, nappe de paillettes aiguës.
+  capShiny: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.8)
+    jingle(ctx, o, [3, 7, 10, 15, 19, 22], 0.075, 'triangle', 0.24, 0.8)
+    sweep(ctx, o, 0.1, 0.9, 4000, 9500, 0.14, 2.5)
+    glitter(ctx, o, 0.2, 0.9, 10, 0.14)
+  },
+  // Raté : « boing » de ressort (hauteur qui chute avec un vibrato) et petit souffle.
+  capFail: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    const start = ctx.currentTime
+    const osc = ctx.createOscillator()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(520, start)
+    osc.frequency.exponentialRampToValueAtTime(170, start + 0.38)
+    const lfo = ctx.createOscillator()
+    lfo.frequency.value = 26
+    const depth = ctx.createGain()
+    depth.gain.setValueAtTime(110, start)
+    depth.gain.exponentialRampToValueAtTime(8, start + 0.38)
+    lfo.connect(depth).connect(osc.frequency)
+    const env = ctx.createGain()
+    env.gain.setValueAtTime(0.0001, start)
+    env.gain.exponentialRampToValueAtTime(0.5, start + 0.012)
+    env.gain.exponentialRampToValueAtTime(0.0001, start + 0.4)
+    osc.connect(env).connect(o)
+    osc.start(start)
+    lfo.start(start)
+    osc.stop(start + 0.42)
+    lfo.stop(start + 0.42)
+    sweep(ctx, o, 0, 0.1, 2400, 600, 0.2)
+  },
+  // Verrouillé : « clic » sec, deux micro-impacts rapprochés.
+  capLock: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.15)
+    sweep(ctx, o, 0, 0.025, 2600, 1600, 0.45, 3)
+    note(ctx, o, {
+      at: 0,
+      f: 190,
+      to: 120,
+      d: 0.04,
+      wave: 'square',
+      g: 0.2,
+    })
+    sweep(ctx, o, 0.05, 0.02, 1500, 900, 0.25, 3)
+  },
+}
+
 /**
  * Plays one synthesised sound.
  *
@@ -296,6 +449,10 @@ export function playSynthSfx(
     return
   if (kind in LOOT_PLAYERS) {
     LOOT_PLAYERS[kind as LootSfxKind](ctx, destination, volume)
+    return
+  }
+  if (kind in CAPTURE_PLAYERS) {
+    CAPTURE_PLAYERS[kind as CaptureSfxKind](ctx, destination, volume)
     return
   }
   const recipe = RECIPES[kind as keyof typeof RECIPES]

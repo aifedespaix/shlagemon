@@ -4,6 +4,7 @@ import type { CaptureState } from '~/utils/captureProgress'
 import { rollCapture } from '~/utils/capture'
 import { captureLevel, formatChance } from '~/utils/captureDisplay'
 import { getDuplicateOutcome } from '~/utils/captureInterest'
+import { captureResultSfx, captureShakeSfx } from '~/utils/captureSfx'
 import { buildCaptureLockTip, buildCaptureTip } from '~/utils/captureTip'
 
 /**
@@ -284,14 +285,18 @@ function open() {
   if (busy.value)
     return
   const id = ballStore.current
-  if (!id || !props.enemy || !ball.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0)
+  if (!id || !props.enemy || !ball.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0) {
+    audio.playSynthSfx('capLock')
     return
+  }
   if (needsBadge.value) {
+    audio.playSynthSfx('capLock')
     captureLimitModal.open(props.enemy.lvl)
     return
   }
   // Balle trop faible : on ne gaspille pas la balle, on propose d'en changer.
   if (tooWeak.value) {
+    audio.playSynthSfx('capLock')
     ballStore.open(props.enemy.lvl)
     return
   }
@@ -306,12 +311,13 @@ function open() {
   inventory.remove(id)
   props.stopBattle()
   measurePath()
-  audio.playSfx('capture-start')
+  audio.playSynthSfx('capThrow')
   shake.value = 0
   phase.value = 'throw'
   // La balle se pose : le vrai sprite est masqué et remplacé par sa copie, aspirée dans la balle.
   later(() => {
     phase.value = 'land'
+    audio.playSynthSfx('capSuck')
     publish('land', 0, shakes)
     emit('update:capturing', true)
   }, THROW_MS)
@@ -321,6 +327,7 @@ function open() {
     later(() => {
       phase.value = 'shake'
       shake.value = i
+      audio.playSynthSfx(captureShakeSfx(i))
       publish('shake', i, shakes)
     }, firstShake + (i - 1) * SHAKE_MS)
   }
@@ -328,7 +335,11 @@ function open() {
   later(() => {
     phase.value = success ? 'caught' : 'escape'
     publish(success ? 'caught' : 'escape', shakes, shakes)
-    audio.playSfx(success ? 'capture-success' : 'capture-fail')
+    audio.playSynthSfx(captureResultSfx({
+      success,
+      duplicate: !!duplicate.value,
+      shiny: !!capturedEnemy.value?.isShiny,
+    }))
     // Évadé : la copie du mon ressort de la balle, puis le vrai sprite prend le relais en dessous.
     if (!success)
       later(() => emit('update:capturing', false), HANDOFF_MS)
@@ -365,12 +376,12 @@ defineExpose({ open })
   <UiButton
     v-tooltip="tooltipContent"
     class="cap-ext"
-    :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked, off: ballDisabled && !busy, busy, working, caught: phase === 'caught', escaped: phase === 'escape' }]"
+    :class="[`level-${level}`, { inviting: inviting && !ballDisabled, locked, nobal: ballCount <= 0, off: ballDisabled && !busy, busy, working, caught: phase === 'caught', escaped: phase === 'escape' }]"
     :variant="variant"
     :tone="tone"
     native-type="button"
     :aria-label="tooltip"
-    :disabled="ballDisabled && !locked && !busy"
+    :disabled="ballDisabled && !locked && !busy && ballCount > 0"
     :aria-disabled="ballDisabled"
     @click="open"
   >
@@ -417,12 +428,12 @@ defineExpose({ open })
     <UiButton
       v-tooltip="tooltipContent"
       class="cap-quick"
-      :class="[{ inviting: inviting && !ballDisabled, locked, off: ballDisabled, busy }]"
+      :class="[{ inviting: inviting && !ballDisabled, locked, nobal: ballCount <= 0, off: ballDisabled, busy }]"
       :variant="variant"
       :tone="tone"
       native-type="button"
       :aria-label="tooltip"
-      :disabled="ballDisabled && !locked && !busy"
+      :disabled="ballDisabled && !locked && !busy && ballCount > 0"
       :aria-disabled="ballDisabled"
       data-test="capture-shortcut"
       @click="open"
@@ -676,6 +687,14 @@ defineExpose({ open })
 }
 .cap-ext.off:not(.locked) .cap-bar {
   opacity: 0.5;
+}
+/* Plus de ball : reste cliquable (clic sec) mais garde l'allure d'un bouton désactivé. */
+.cap-ext.nobal:not(.busy),
+.cap-quick.nobal:not(.busy) {
+  border-color: var(--btn-disabled-line);
+  background: var(--btn-disabled-bg);
+  color: var(--btn-disabled-ink);
+  cursor: not-allowed;
 }
 /* Raccourci : cible tactile de 44 px, plat comme la languette, léger retour à l'appui. */
 .cap-quick {
