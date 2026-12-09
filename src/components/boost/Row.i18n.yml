@@ -6,11 +6,9 @@ fr:
     vitality: Vitalité
     capture: Capture
   inactive: Inactif
-  auto: AUTO
   off: Off
-  stock: ×{n} en stock
-  stockLast: 1 restante
-  stockEmpty: Stock vide
+  manual: manuel
+  none: Aucune
   groupLabel: 'Renouvellement automatique : {stat}'
 en:
   stat:
@@ -20,9 +18,7 @@ en:
     vitality: Vitality
     capture: Capture
   inactive: Inactive
-  auto: AUTO
   off: Off
-  stock: ×{n} in stock
-  stockLast: 1 left
-  stockEmpty: Out of stock
+  manual: manual
+  none: None
   groupLabel: 'Auto-renew: {stat}'

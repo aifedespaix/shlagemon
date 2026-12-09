@@ -1,10 +1,6 @@
 fr:
   title: Potions actives
-  intro: Un seul palier par stat. Auto boit une potion du palier choisi quand l'effet se termine.
-  empty: Stock vide ? Auto s'arrête pour cette stat et tu es prévenu.
-  done: Terminé
+  intro: Un palier par stat, renouvelé à chaque fin d'effet.
 en:
   title: Active potions
-  intro: One tier per stat. Auto drinks a potion of the chosen tier when the effect ends.
-  empty: Out of stock? Auto stops for that stat and you get a notice.
-  done: Done
+  intro: One tier per stat, re-drunk each time it ends.

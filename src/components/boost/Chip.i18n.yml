@@ -1,4 +1,10 @@
 fr:
-  label: 'Potions actives : {n}'
+  title: Potions actives
+  none: Renouvellement auto et stock
+  running: '{n} en cours'
+  autoOn: 'Auto ×{n}'
 en:
-  label: 'Active potions: {n}'
+  title: Active potions
+  none: Auto-renew and stock
+  running: '{n} running'
+  autoOn: 'Auto ×{n}'

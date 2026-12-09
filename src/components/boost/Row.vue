@@ -4,9 +4,9 @@ import { potionTiersFor } from '~/stores/autoPotion'
 import { formatDuration } from '~/utils/formatDuration'
 
 /**
- * Une ligne par stat : effet en cours (palier, compte à rebours), stock du
- * palier reconduit et segment Off / +10 / +25 / +50. Un segment est exclusif :
- * un seul palier par stat.
+ * Une stat : en-tête (nom, effet en cours + compte à rebours) et 4 boutons
+ * plats Off / +10 / +25 / +50 qui affichent le stock de chaque palier. Un
+ * palier sans stock est désactivé et dit pourquoi (« Aucune »).
  */
 const props = defineProps<{ stat: AutoPotionStat, now: number }>()
 
@@ -24,24 +24,16 @@ const progress = computed(() => {
     return 0
   return Math.max(0, Math.min(100, ((effect.value.expiresAt - props.now) / 600000) * 100))
 })
-// Stock du palier surveillé : celui d'Auto, sinon celui de l'effet en cours.
-const watched = computed(() => armed.value ?? effect.value?.percent ?? null)
-const stock = computed(() => {
-  const item = watched.value === null
-    ? undefined
-    : auto.itemFor(props.stat, watched.value)
-  return item
-    ? auto.stockOf(item)
-    : null
-})
-const stockClass = computed(() => {
-  if (stock.value === 0)
-    return 'text-red-600 font-semibold dark:text-red-400'
-  if (stock.value === 1)
-    return 'text-amber-600 font-semibold dark:text-amber-400'
-  return ''
-})
-const iconItem = computed(() => tiers.value.find(x => x.percent === watched.value)?.item ?? tiers.value[0]?.item)
+const options = computed(() => tiers.value.map((tier) => {
+  const stock = auto.stockOf(tier.item)
+  return {
+    percent: tier.percent,
+    stock,
+    on: armed.value === tier.percent,
+    running: effect.value?.percent === tier.percent,
+    disabled: stock <= 0 && armed.value !== tier.percent,
+  }
+}))
 
 const colorClass: Record<AutoPotionStat, string> = {
   attack: 'text-red-500 dark:text-red-400',
@@ -50,49 +42,30 @@ const colorClass: Record<AutoPotionStat, string> = {
   vitality: 'text-violet-500 dark:text-violet-400',
   capture: 'text-teal-500 dark:text-teal-400',
 }
-
-function canPick(percent: number) {
-  if (armed.value === percent)
-    return true
-  const item = auto.itemFor(props.stat, percent)
-  return !!item && auto.stockOf(item) > 0
-}
+const iconItem = computed(() => tiers.value[0]?.item)
 </script>
 
 <template>
-  <div class="flex flex-col gap-2 border-b border-gray-200 py-3 last:border-b-0 dark:border-white/10">
-    <div class="flex items-center gap-3">
-      <div
-        class="h-9 w-9 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-white/10"
-        :class="colorClass[props.stat]"
+  <div class="border-b border-gray-200 py-2 last:border-b-0 dark:border-white/10">
+    <div class="mb-1.5 flex items-center gap-2 px-1">
+      <span
+        class="h-5 w-5 shrink-0"
+        :class="[iconItem?.icon, iconItem?.iconClass, colorClass[props.stat]]"
         aria-hidden="true"
-      >
-        <div class="h-6 w-6" :class="[iconItem?.icon, iconItem?.iconClass]" />
-      </div>
-      <div class="min-w-0 flex-1">
-        <div class="flex flex-wrap items-baseline gap-x-2">
-          <span class="text-sm font-semibold">{{ t(`components.boost.Row.stat.${props.stat}`) }}</span>
-          <span v-if="effect" class="text-xs text-gray-500 dark:text-gray-400">+{{ effect.percent }} %</span>
-          <span v-else class="text-xs text-gray-500 dark:text-gray-400">{{ t('components.boost.Row.inactive') }}</span>
-          <span v-if="armed !== null" class="text-[10px] text-brand-ink font-bold tracking-wide">↻ {{ t('components.boost.Row.auto') }}</span>
-        </div>
-        <div class="mt-0.5 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-          <template v-if="effect">
-            <span class="h-1 w-16 overflow-hidden rounded bg-gray-200 dark:bg-white/10" aria-hidden="true">
-              <span class="block h-full bg-current" :class="colorClass[props.stat]" :style="{ width: `${progress}%` }" />
-            </span>
-            <span class="font-mono">{{ remaining }}</span>
-          </template>
-          <span v-if="stock !== null" :class="stockClass">
-            <template v-if="stock === 0">{{ t('components.boost.Row.stockEmpty') }}</template>
-            <template v-else-if="stock === 1">{{ t('components.boost.Row.stockLast') }}</template>
-            <template v-else>{{ t('components.boost.Row.stock', { n: stock }) }}</template>
+      />
+      <span class="text-sm font-semibold">{{ t(`components.boost.Row.stat.${props.stat}`) }}</span>
+      <span class="min-w-0 flex flex-1 items-center justify-end gap-2 text-xs text-gray-500 dark:text-gray-400">
+        <template v-if="effect">
+          <span class="h-1 w-10 overflow-hidden rounded bg-gray-200 dark:bg-white/10" aria-hidden="true">
+            <span class="block h-full bg-current" :class="colorClass[props.stat]" :style="{ width: `${progress}%` }" />
           </span>
-        </div>
-      </div>
+          <span class="font-mono">+{{ effect.percent }} % · {{ remaining }}</span>
+        </template>
+        <span v-else>{{ t('components.boost.Row.inactive') }}</span>
+      </span>
     </div>
     <div
-      class="inline-flex self-start overflow-hidden border border-gray-200 rounded-lg dark:border-white/15"
+      class="grid grid-cols-4 gap-1"
       role="group"
       :aria-label="t('components.boost.Row.groupLabel', { stat: t(`components.boost.Row.stat.${props.stat}`) })"
     >
@@ -103,19 +76,23 @@ function canPick(percent: number) {
         :aria-pressed="armed === null"
         @click="auto.setTier(props.stat, null)"
       >
-        {{ t('components.boost.Row.off') }}
+        <span class="seg-main">{{ t('components.boost.Row.off') }}</span>
+        <span class="seg-sub">{{ t('components.boost.Row.manual') }}</span>
       </button>
       <button
-        v-for="tier in tiers"
-        :key="tier.percent"
+        v-for="o in options"
+        :key="o.percent"
         type="button"
         class="seg"
-        :class="armed === tier.percent ? 'seg-on' : ''"
-        :aria-pressed="armed === tier.percent"
-        :disabled="!canPick(tier.percent)"
-        @click="auto.setTier(props.stat, tier.percent)"
+        :class="[o.on ? 'seg-on' : '', o.running && !o.on ? 'seg-running' : '']"
+        :aria-pressed="o.on"
+        :disabled="o.disabled"
+        @click="auto.setTier(props.stat, o.percent)"
       >
-        +{{ tier.percent }}
+        <span class="seg-main">+{{ o.percent }}</span>
+        <span class="seg-sub" :class="o.stock === 1 && !o.on ? 'seg-warn' : ''">
+          {{ o.stock > 0 ? `×${o.stock}` : t('components.boost.Row.none') }}
+        </span>
       </button>
     </div>
   </div>
@@ -123,26 +100,49 @@ function canPick(percent: number) {
 
 <style scoped>
 .seg {
-  min-width: 44px;
-  min-height: 36px;
-  padding: 0 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgb(107 114 128);
-  border-right: 1px solid rgb(0 0 0 / 0.08);
+  display: flex;
+  min-height: 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 8px;
+  line-height: 1.15;
+  color: inherit;
   transition:
     background-color 0.15s,
-    color 0.15s;
+    border-color 0.15s;
 }
-.seg:last-child {
-  border-right: 0;
+:global(.dark) .seg {
+  border-color: rgb(255 255 255 / 0.15);
+}
+.seg-main {
+  font-size: 14px;
+  font-weight: 700;
+}
+.seg-sub {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.seg-warn {
+  color: rgb(217 119 6);
+  opacity: 1;
+  font-weight: 600;
+}
+.seg-running {
+  border-color: rgb(var(--brand-solid));
 }
 .seg:disabled {
-  opacity: 0.4;
+  border-style: dashed;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 .seg-on {
   background: rgb(var(--brand-solid));
+  border-color: rgb(var(--brand-solid));
   color: #fff;
+}
+.seg-on .seg-sub {
+  opacity: 0.9;
 }
 </style>

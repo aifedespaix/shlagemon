@@ -2,8 +2,8 @@
 import { AUTO_POTION_STATS } from '~/stores/autoPotion'
 
 /**
- * « Potions actives » : état des 5 boosts de 10 min et renouvellement
- * automatique. Feuille en bas sur mobile, modale compacte sur PC.
+ * « Potions actives » : état des 5 boosts de 10 min, stock par palier et
+ * renouvellement automatique. Tient sans défilement sur mobile.
  */
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
@@ -35,19 +35,11 @@ onUnmounted(pause)
       <span class="i-carbon-flash text-xl text-brand-ink" aria-hidden="true" />
       {{ t('components.boost.Modal.title') }}
     </template>
-    <div class="px-4 py-2">
-      <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+    <div class="px-3 pb-3 pt-1">
+      <p class="mb-1 px-1 text-xs text-gray-500 dark:text-gray-400">
         {{ t('components.boost.Modal.intro') }}
       </p>
       <BoostRow v-for="stat in AUTO_POTION_STATS" :key="stat" :stat="stat" :now="now" />
-      <p class="mt-2 pb-2 text-xs text-gray-500 dark:text-gray-400">
-        {{ t('components.boost.Modal.empty') }}
-      </p>
     </div>
-    <template #footer>
-      <UiButton variant="plain" tone="brand" size="lg" block native-type="button" @click="show = false">
-        {{ t('components.boost.Modal.done') }}
-      </UiButton>
-    </template>
   </UiModal>
 </template>

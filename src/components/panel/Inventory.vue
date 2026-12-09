@@ -282,6 +282,7 @@ function onUse(item: Item) {
 <template>
   <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
     <LootboxInbox />
+    <BoostChip />
     <div class="flex flex-wrap gap-1 px-2 pt-1">
       <UiSortControls
         v-model:sort-by="filter.sortBy"
