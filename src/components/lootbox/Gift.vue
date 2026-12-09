@@ -62,6 +62,40 @@ const currencyIcon = computed(() => {
   border: 2px solid var(--lc);
   border-top-width: 7px;
 }
+/* Épique et légendaire : une onde de la couleur de rareté à l'arrivée, puis un reflet. */
+.gift.loot-r2,
+.gift.loot-r3 {
+  position: relative;
+  overflow: hidden;
+}
+.gift.loot-r2::after,
+.gift.loot-r3::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 28%;
+  background: #fff;
+  opacity: 0;
+  transform: skewX(-20deg) translateX(0);
+  pointer-events: none;
+  animation: glint 0.9s ease-in-out 0.45s;
+}
+.gift.loot-r3::after {
+  animation-iteration-count: 3;
+  animation-duration: 1.2s;
+}
+@keyframes glint {
+  0% {
+    opacity: 0.7;
+    transform: skewX(-20deg) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: skewX(-20deg) translateX(520%);
+  }
+}
 .icon {
   width: 32px;
   height: 32px;

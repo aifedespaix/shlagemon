@@ -52,10 +52,10 @@ const rank = computed(() => tierRank(props.tier))
 }
 .lid {
   transform-origin: 6% 100%;
-  transition: transform 0.4s cubic-bezier(0.2, 1.1, 0.4, 1);
+  transition: transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .is-open .lid {
-  transform: translate(8px, -18px) rotate(-12deg);
+  transform: translate(10px, -26px) rotate(-16deg);
 }
 .shake-1 {
   animation: shake 0.5s ease-in-out;
@@ -85,16 +85,6 @@ const rank = computed(() => tierRank(props.tier))
   }
   75% {
     transform: rotate(-2deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lid {
-    transition: none;
-  }
-  .shake-1,
-  .shake-2,
-  .shake-3 {
-    animation: none;
   }
 }
 </style>
