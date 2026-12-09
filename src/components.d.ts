@@ -29,6 +29,7 @@ declare module 'vue' {
     BattleAttackCursor: typeof import('./components/battle/AttackCursor.vue')['default']
     BattleCapture: typeof import('./components/battle/Capture.vue')['default']
     BattleCaptureLimitModal: typeof import('./components/battle/CaptureLimitModal.vue')['default']
+    BattleCaptureProgress: typeof import('./components/battle/CaptureProgress.vue')['default']
     BattleClickPops: typeof import('./components/battle/ClickPops.vue')['default']
     BattleDiseaseBadge: typeof import('./components/battle/DiseaseBadge.vue')['default']
     BattleEffectBadge: typeof import('./components/battle/EffectBadge.vue')['default']
