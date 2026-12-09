@@ -4,8 +4,8 @@ import { xpForLevel } from '~/utils/dexFactory'
 
 /**
  * Fiche d'un Shlagémon possédé, affichée dans un `UiModal` (le parent fournit le
- * gabarit et la croix). Une colonne sur mobile ; sur PC, le visuel à gauche et
- * les sections à droite. Les actions restent collées en bas. Les sections sont
+ * gabarit et la croix). Une colonne sur mobile ; sur PC, à gauche le visuel,
+ * l'objet tenu et l'historique, à droite l'état, les stats et l'évolution. Les actions restent collées en bas. Les sections sont
  * des sous-composants partagés avec la fiche de combat (`FightInfo`).
  */
 const props = defineProps<{ mon: DexShlagemon | null }>()
@@ -66,31 +66,35 @@ function confirmRelease() {
       </UiCheckBox>
     </ShlagemonDetailHeader>
 
-    <div class="grid flex-1 gap-4 px-4 pb-4 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
-      <ShlagemonDetailVisual :mon="mon">
-        <ShlagemonDetailChip v-if="isActive" tone="bg-brand/15 text-brand-ink">
-          <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
-        </ShlagemonDetailChip>
-        <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
-          <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
-        </ShlagemonDetailChip>
-        <ShlagemonDetailChip v-if="inMultiExp" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">
-          <span i-carbon-growth /> {{ t('components.shlagemon.Detail.multiExp') }}
-        </ShlagemonDetailChip>
-        <ShlagemonDetailChip v-if="isSick" tone="bg-red-500/15 text-red-700 dark:text-red-300">
-          <span i-carbon-warning /> {{ t('components.shlagemon.Detail.sick') }}
-        </ShlagemonDetailChip>
-        <ShlagemonDetailChip v-if="mon.busy" tone="bg-amber-500/15 text-amber-700 dark:text-amber-300">
-          <span i-carbon-time /> {{ t('components.shlagemon.Detail.busy') }}
-        </ShlagemonDetailChip>
-      </ShlagemonDetailVisual>
+    <div class="grid flex-1 gap-4 px-4 pb-4 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:items-start">
+      <!-- Colonne gauche (PC) : visuel, objet tenu, historique. Sur mobile le wrapper disparaît (contents) -->
+      <div class="contents sm:flex sm:flex-col sm:gap-4">
+        <ShlagemonDetailVisual :mon="mon">
+          <ShlagemonDetailChip v-if="isActive" tone="bg-brand/15 text-brand-ink">
+            <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
+          </ShlagemonDetailChip>
+          <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+            <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
+          </ShlagemonDetailChip>
+          <ShlagemonDetailChip v-if="inMultiExp" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">
+            <span i-carbon-growth /> {{ t('components.shlagemon.Detail.multiExp') }}
+          </ShlagemonDetailChip>
+          <ShlagemonDetailChip v-if="isSick" tone="bg-red-500/15 text-red-700 dark:text-red-300">
+            <span i-carbon-warning /> {{ t('components.shlagemon.Detail.sick') }}
+          </ShlagemonDetailChip>
+          <ShlagemonDetailChip v-if="mon.busy" tone="bg-amber-500/15 text-amber-700 dark:text-amber-300">
+            <span i-carbon-time /> {{ t('components.shlagemon.Detail.busy') }}
+          </ShlagemonDetailChip>
+        </ShlagemonDetailVisual>
+        <ShlagemonDetailHeldItem :mon="mon" editable class="order-5 sm:order-none" />
+        <ShlagemonDetailHistory :mon="mon" class="order-6 sm:order-none" />
+      </div>
 
-      <div class="min-w-0 flex flex-col gap-4">
-        <ShlagemonDetailVitals :hp="mon.hpCurrent" :hp-max="mon.hp" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" />
-        <ShlagemonDetailStatBars :mon="mon" show-implants />
-        <ShlagemonDetailEvolution :mon="mon" editable />
-        <ShlagemonDetailHeldItem :mon="mon" editable />
-        <ShlagemonDetailHistory :mon="mon" />
+      <!-- Colonne droite (PC) : état, stats, évolution -->
+      <div class="contents sm:min-w-0 sm:flex sm:flex-col sm:gap-4">
+        <ShlagemonDetailVitals :hp="mon.hpCurrent" :hp-max="mon.hp" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" class="order-2 sm:order-none" />
+        <ShlagemonDetailStatBars :mon="mon" show-implants class="order-3 sm:order-none" />
+        <ShlagemonDetailEvolution :mon="mon" editable class="order-4 sm:order-none" />
       </div>
     </div>
 
