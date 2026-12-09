@@ -977,6 +977,7 @@ components:
       swipeCollapse: Réduire
       dexCount: '{owned} Shlagémons possédés sur {total}'
       dexCountHint: Voir les Shlagémons manquants
+      moreActions: Autres actions
       sortAscending: 'Tri ascendant : cliquer pour inverser'
       sortDescending: 'Tri descendant : cliquer pour inverser'
       closePanel: 'Fermer : {panel}'

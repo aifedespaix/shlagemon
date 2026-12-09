@@ -148,7 +148,7 @@ function closeAction(tool: ToolPanelId): (() => void) | null {
 function closeLabel(tool: ToolPanelId): string {
   const panel = toolMeta.value[tool].title
   if (!isMobile.value && committed.value.expanded !== tool && !isFlyout(tool))
-    return t('components.layout.GameGrid.closeColumn', { panel })
+    return `${t('components.layout.GameGrid.closeColumn', { panel })} ( [ )`
   return t('components.layout.GameGrid.closePanel', { panel })
 }
 
@@ -161,9 +161,41 @@ function toolAction(tool: ToolPanelId) {
     }
   }
   return {
-    icon: isMobile.value ? 'i-carbon-chevron-up' : 'i-carbon-fit-to-width',
+    icon: isMobile.value ? 'i-carbon-chevron-up' : 'i-carbon-maximize',
     label: t('components.layout.GameGrid.expand', { panel: toolMeta.value[tool].title }),
   }
+}
+
+/** Secondary actions of a deployed sidebar panel, grouped in its « ⋯ » menu. */
+function menuItems(tool: ToolPanelId) {
+  const panel = toolMeta.value[tool].title
+  const folded = !!layout.sidebar.folded[tool as SidebarTool]
+  const full = layout.isFullHeight(tool as SidebarTool)
+  return [
+    {
+      id: 'fold',
+      icon: folded ? 'i-carbon-row-expand' : 'i-carbon-row-collapse',
+      label: folded
+        ? t('components.layout.GameGrid.unfold', { panel })
+        : t('components.layout.GameGrid.fold', { panel }),
+    },
+    {
+      id: 'height',
+      icon: full ? 'i-carbon-center-to-fit' : 'i-carbon-fit-to-height',
+      label: full
+        ? t('components.layout.GameGrid.restoreSplit')
+        : t('components.layout.GameGrid.fullHeight', { panel }),
+    },
+  ]
+}
+
+function onMenuSelect(tool: ToolPanelId, id: string): void {
+  if (!isSidebarTool(tool))
+    return
+  if (id === 'fold')
+    layout.foldSidebarTool(tool)
+  else if (id === 'height')
+    layout.fullHeightSidebarTool(tool)
 }
 
 type SwipeAction = 'expand' | 'collapse' | 'close'
@@ -491,37 +523,22 @@ useEventListener('keydown', (event) => {
               {{ shlagedex.shlagemons.length }} / {{ allShlagemons.length }}
             </button>
           </template>
-          <template v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2">
-            <button
-              type="button"
-              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-              :title="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
-              :aria-label="layout.isFullHeight(tool) ? t('components.layout.GameGrid.restoreSplit') : t('components.layout.GameGrid.fullHeight', { panel: toolMeta[tool].title })"
-              :aria-pressed="layout.isFullHeight(tool)"
-              @click.stop="layout.fullHeightSidebarTool(tool)"
-            >
-              <div :class="layout.isFullHeight(tool) ? 'i-carbon-center-to-fit' : 'i-carbon-fit-to-height'" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-              :title="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
-              :aria-label="layout.sidebar.folded[tool] ? t('components.layout.GameGrid.unfold', { panel: toolMeta[tool].title }) : t('components.layout.GameGrid.fold', { panel: toolMeta[tool].title })"
-              :aria-expanded="!layout.sidebar.folded[tool]"
-              @click.stop="layout.foldSidebarTool(tool)"
-            >
-              <div class="i-carbon-chevron-down transition-transform" :class="layout.sidebar.folded[tool] ? '-rotate-90' : ''" aria-hidden="true" />
-            </button>
-          </template>
           <button
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            :title="toolAction(tool).label"
             :aria-label="toolAction(tool).label"
             :aria-expanded="committed.expanded === tool"
             @click.stop="layout.toggleExpanded(tool)"
           >
             <div :class="toolAction(tool).icon" aria-hidden="true" />
           </button>
+          <LayoutPanelMenu
+            v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2"
+            :label="t('components.layout.GameGrid.moreActions')"
+            :items="menuItems(tool)"
+            @select="onMenuSelect(tool, $event)"
+          />
           <UiCloseButton
             v-if="closeAction(tool)"
             :label="closeLabel(tool)"

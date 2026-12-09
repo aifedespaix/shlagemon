@@ -970,6 +970,7 @@ components:
       swipeCollapse: Collapse
       dexCount: '{owned} of {total} Shlagemons owned'
       dexCountHint: See missing Shlagemons
+      moreActions: More actions
       sortAscending: 'Ascending sort: click to reverse'
       sortDescending: 'Descending sort: click to reverse'
       closePanel: 'Close: {panel}'

@@ -122,6 +122,7 @@ declare module 'vue' {
     LayoutHomeFooter: typeof import('./components/layout/HomeFooter.vue')['default']
     LayoutHomeHeader: typeof import('./components/layout/HomeHeader.vue')['default']
     LayoutMobileMenu: typeof import('./components/layout/MobileMenu.vue')['default']
+    LayoutPanelMenu: typeof import('./components/layout/PanelMenu.vue')['default']
     LayoutScrollablePanel: typeof import('./components/layout/ScrollablePanel.vue')['default']
     LayoutSidebarRail: typeof import('./components/layout/SidebarRail.vue')['default']
     LayoutTitledPanel: typeof import('./components/layout/TitledPanel.vue')['default']

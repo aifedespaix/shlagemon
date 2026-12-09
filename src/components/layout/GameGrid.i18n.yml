@@ -10,6 +10,7 @@ fr:
   closeColumn: 'Replier la colonne latérale ({panel})'
   dexCount: '{owned} Shlagémons possédés sur {total}'
   dexCountHint: Voir les Shlagémons manquants
+  moreActions: Autres actions
 en:
   inventory: Inventory
   achievements: Achievements
@@ -22,3 +23,4 @@ en:
   closeColumn: 'Fold the side column ({panel})'
   dexCount: '{owned} of {total} Shlagemons owned'
   dexCountHint: See missing Shlagemons
+  moreActions: More actions
