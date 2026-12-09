@@ -3,6 +3,7 @@ import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardOwnership, InfoCardReaction } from '~/components/battle/InfoCard.vue'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
+import type { CaptureState } from '~/utils/captureProgress'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
@@ -84,6 +85,8 @@ const playerMaxHp = computed(() => dex.maxHp(displayedPlayer.value))
 const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
+/** Étape de la tentative de capture, affichée sur la carte de l'ennemi. */
+const captureState = ref<CaptureState | null>(null)
 
 /** L'extension de capture n'existe que face à un sauvage capturable. */
 const showCapture = computed(() => props.captureEnabled && props.captureLock !== 'trainer')
@@ -628,6 +631,7 @@ function onClick(e: MouseEvent) {
       :status-kind="enemyStatus?.kind"
       :ownership="enemyOwnership"
       :difficulty="difficulty"
+      :capture="captureState"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"
     >
@@ -642,6 +646,7 @@ function onClick(e: MouseEvent) {
           :enemy-area="enemyArea"
           :shortcut-target="shortcutEl"
           @update:capturing="capturing = $event"
+          @update:state="captureState = $event"
           @finished="onCaptureEnd"
         />
       </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { DifficultyEstimate } from '~/utils/battleDifficulty'
+import type { CaptureState } from '~/utils/captureProgress'
 
 /** Réaction visuelle de la carte à un évènement de combat. */
 export type InfoCardReaction = 'damage' | 'crit' | 'heal' | 'xp' | 'capture' | 'potion-heal' | 'potion-hit'
@@ -40,6 +41,8 @@ const props = withDefaults(defineProps<{
   reactionKey?: number
   /** Difficulté du combat (carte ennemie) : colore le sceau de niveau. */
   difficulty?: DifficultyEstimate | null
+  /** Tentative de capture en cours : la jauge et les puces laissent place au panneau de progression. */
+  capture?: CaptureState | null
 }>(), {
   barKind: 'none',
   barValue: 0,
@@ -50,6 +53,7 @@ const props = withDefaults(defineProps<{
   reaction: 'damage',
   reactionKey: 0,
   difficulty: null,
+  capture: null,
 })
 
 const { t } = useI18n()
@@ -95,7 +99,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 <template>
   <div
     class="info-card"
-    :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension }]"
+    :class="[`side-${side}`, activeReaction ? `react-${activeReaction}` : '', { 'has-extension': !!$slots.extension, 'capture-on': !!capture, 'capture-ok': capture?.phase === 'caught', 'capture-ko': capture?.phase === 'escape' }]"
     :style="{ '--type': typeColor, '--gauge': color }"
   >
     <div class="main">
@@ -137,7 +141,10 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           </button>
         </div>
 
+        <BattleCaptureProgress v-if="capture" :state="capture" />
+
         <div
+          v-if="!capture"
           class="gauge"
           role="progressbar"
           :aria-label="t('components.battle.InfoCard.hp')"
@@ -152,7 +159,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           <i class="tick" style="left: 75%" />
         </div>
 
-        <div class="body">
+        <div v-if="!capture" class="body">
           <span class="hp">
             <small>{{ t('components.battle.InfoCard.hp') }}</small>
             <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
@@ -206,6 +213,16 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 }
 .side-player {
   --edge: #3b82f6;
+}
+/* Capture en cours : le contour passe à la couleur principale, gris si la balle a cédé. */
+.side-enemy.capture-on {
+  --edge: rgb(var(--brand-solid));
+}
+.side-enemy.capture-ko {
+  --edge: var(--sc-fail);
+}
+.info-card {
+  transition: box-shadow 0.25s ease;
 }
 .main {
   position: relative;

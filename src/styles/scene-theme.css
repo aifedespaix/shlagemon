@@ -122,3 +122,130 @@ html.dark .v-popper--theme-tooltip .v-popper__inner {
 html.dark .v-popper--theme-tooltip .v-popper__arrow-inner {
   border-color: #1e293b;
 }
+
+/*
+ * Infobulle de capture condensée (utils/captureTip.ts) : tuile sombre sans marge,
+ * probabilité en grand, rareté en ambre, niveau perdu en rouge, balls en bleu.
+ */
+html {
+  --ct-amber: #b45309;
+  --ct-amber-bg: #fef3c7;
+  --ct-red: #b91c1c;
+  --ct-red-bg: #fee2e2;
+  --ct-blue: #1d4ed8;
+  --ct-blue-bg: #dbeafe;
+  --ct-slate: #475569;
+  --ct-slate-bg: #e2e8f0;
+}
+html.dark {
+  --ct-amber: #fbbf24;
+  --ct-amber-bg: #78350f;
+  --ct-red: #fca5a5;
+  --ct-red-bg: #7f1d1d;
+  --ct-blue: #93c5fd;
+  --ct-blue-bg: #1e3a8a;
+  --ct-slate: #94a3b8;
+  --ct-slate-bg: #334155;
+}
+.v-popper--theme-tooltip.capture-tip .v-popper__inner {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #f1f5f9;
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.v-popper--theme-tooltip.capture-tip .v-popper__arrow-container {
+  display: none;
+}
+.ct {
+  width: 128px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.ct small {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ct-ri {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 2px;
+  vertical-align: -1px;
+}
+.ct-main {
+  padding: 7px 10px 6px;
+  background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
+}
+.ct-main b {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ct-main b i {
+  margin-left: 1px;
+  font-size: 15px;
+  font-style: normal;
+}
+.ct-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ct-two > div {
+  padding: 5px 8px;
+}
+.ct-two b {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.ct-r {
+  background: var(--ct-amber-bg);
+  color: var(--ct-amber);
+}
+.ct-l {
+  background: var(--ct-red-bg);
+  color: var(--ct-red);
+}
+.ct-two .nil {
+  background: var(--ct-slate-bg);
+  color: var(--ct-slate);
+}
+.ct-b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--ct-blue-bg);
+  color: var(--ct-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ct-locked {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 190px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.ct-lock {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}

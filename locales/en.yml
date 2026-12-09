@@ -159,6 +159,7 @@ components:
         capturing: Capturing…
         tooWeak: Ball too weak
         owned: Already owned
+        wait: Hold on…
       reason:
         shiny: Shiny
         new: To catch
@@ -171,6 +172,16 @@ components:
         rarity: 'Already owned: rarity +{n}, yours loses {n} lvl'
         shiny: 'Already owned, max rarity: catching adds the shiny'
         max: 'Already owned, max rarity: catching gives nothing'
+      tip:
+        capture: capture
+        rarity: rarity
+        level: level
+        fresh: New
+        max: Max
+        shiny: Shiny
+        cooldown: Hold on…
+        ko: Enemy fainted
+        playerKo: Your mon fainted
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
     CaptureMenu:
@@ -350,6 +361,18 @@ components:
     SpeedToggle:
       label: Battle speed ×{n}, tap to change
       hint: Speed up the fight. Potions and items keep their real-time cooldown.
+    CaptureProgress:
+      label: Capture progress
+      throw: Throw
+      land: Absorbing
+      shake: Shake {n}/3
+      stepThrow: Throw
+      stepLand: Absorbed
+      stepShake: Shakes
+      caught: Caught!
+      caughtSub: Added to the Shlagedex
+      escaped: It escaped
+      escapedSub: Throw another ball
   deck:
     Detail:
       evolution: 'Evolution:'

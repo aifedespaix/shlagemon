@@ -163,6 +163,7 @@ components:
         capturing: Capture…
         tooWeak: Balle trop faible
         owned: Déjà possédé
+        wait: Patiente…
       reason:
         shiny: Shiny
         new: À capturer
@@ -175,6 +176,16 @@ components:
         rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv.'
         shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
         max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
+      tip:
+        capture: capture
+        rarity: rareté
+        level: niveau
+        fresh: Nouveau
+        max: Max
+        shiny: Shiny
+        cooldown: Patiente…
+        ko: Ennemi K.O.
+        playerKo: Ton mon est K.O.
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
     CaptureMenu:
@@ -354,6 +365,18 @@ components:
     SpeedToggle:
       label: Vitesse du combat ×{n}, toucher pour changer
       hint: Accélérer le combat. Les potions et objets gardent leur temps de recharge réel.
+    CaptureProgress:
+      label: Progression de la capture
+      throw: Lancer
+      land: Aspiration
+      shake: Secousse {n}/3
+      stepThrow: Lancer
+      stepLand: Aspiré
+      stepShake: Secousses
+      caught: Capturé !
+      caughtSub: Ajouté au Shlagédex
+      escaped: Il s'est échappé
+      escapedSub: Relance une ball
   deck:
     Detail:
       evolution: 'Évolution :'

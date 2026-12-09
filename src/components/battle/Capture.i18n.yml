@@ -15,11 +15,22 @@ fr:
     badge: Badge requis
     tooWeak: Balle trop faible
     capturing: Capture…
+    wait: Patiente…
     owned: Déjà possédé
   duplicate:
     rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv.'
     shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
     max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
+  tip:
+    capture: capture
+    rarity: rareté
+    level: niveau
+    fresh: Nouveau
+    max: Max
+    shiny: Shiny
+    cooldown: Patiente…
+    ko: Ennemi K.O.
+    playerKo: Ton mon est K.O.
   escaped: Échappé…
   caught: Capturé !
 en:
@@ -39,10 +50,21 @@ en:
     badge: Badge needed
     tooWeak: Ball too weak
     capturing: Capturing…
+    wait: Hold on…
     owned: Already owned
   duplicate:
     rarity: 'Already owned: rarity +{n}, yours loses {n} lvl'
     shiny: 'Already owned, max rarity: catching adds the shiny'
     max: 'Already owned, max rarity: catching gives nothing'
+  tip:
+    capture: capture
+    rarity: rarity
+    level: level
+    fresh: New
+    max: Max
+    shiny: Shiny
+    cooldown: Hold on…
+    ko: Enemy fainted
+    playerKo: Your mon fainted
   escaped: Escaped…
   caught: Caught!

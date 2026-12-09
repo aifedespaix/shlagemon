@@ -1,0 +1,24 @@
+fr:
+  label: Progression de la capture
+  throw: Lancer
+  land: Aspiration
+  shake: Secousse {n}/3
+  stepThrow: Lancer
+  stepLand: Aspiré
+  stepShake: Secousses
+  caught: Capturé !
+  caughtSub: Ajouté au Shlagédex
+  escaped: Il s'est échappé
+  escapedSub: Relance une ball
+en:
+  label: Capture progress
+  throw: Throw
+  land: Absorbing
+  shake: Shake {n}/3
+  stepThrow: Throw
+  stepLand: Absorbed
+  stepShake: Shakes
+  caught: Caught!
+  caughtSub: Added to the Shlagedex
+  escaped: It escaped
+  escapedSub: Throw another ball
