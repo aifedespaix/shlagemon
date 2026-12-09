@@ -40,15 +40,27 @@ export const useEvolutionItemStore = defineStore('evolutionItem', () => {
     current.value = null
   }
 
+  /**
+   * Consomme `item` pour faire évoluer `mon` (confirmation d'évolution incluse).
+   * Logique unique, partagée par l'inventaire et le raccourci de la fiche.
+   */
+  async function evolveWith(mon: DexShlagemon, item: Item) {
+    if (!inventory.items[item.id])
+      return false
+    const success = await dex.evolveWithItem(mon, item)
+    if (success) {
+      inventory.remove(item.id)
+      usage.markUsed(item.id)
+    }
+    return success
+  }
+
   async function useOn(mon: DexShlagemon) {
     if (!current.value)
       return false
-    const success = await dex.evolveWithItem(mon, current.value)
-    if (success) {
-      inventory.remove(current.value.id)
-      usage.markUsed(current.value.id)
+    const success = await evolveWith(mon, current.value)
+    if (success)
       close()
-    }
     return success
   }
 
@@ -59,6 +71,7 @@ export const useEvolutionItemStore = defineStore('evolutionItem', () => {
     open,
     close,
     useOn,
+    evolveWith,
     canUse,
   }
 })

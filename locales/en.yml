@@ -1740,6 +1740,11 @@ components:
         missing: '{n} form missing from the line | {n} forms missing from the line'
         owned: Owned
         notOwned: Not owned yet
+      Evolution:
+        useItem: 'Evolve with: {item}'
+        missing: You don't have the {item}
+        disabled: Evolution is disabled for this Shlagémon
+        locked: Items can't be used right now
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond

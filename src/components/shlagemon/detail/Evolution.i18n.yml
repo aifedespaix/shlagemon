@@ -1,0 +1,10 @@
+fr:
+  useItem: 'Évoluer avec : {item}'
+  missing: "Tu n'as pas l'objet {item}"
+  disabled: "L'évolution est désactivée pour ce Shlagémon"
+  locked: "Impossible d'utiliser un objet pour le moment"
+en:
+  useItem: 'Evolve with: {item}'
+  missing: "You don't have the {item}"
+  disabled: Evolution is disabled for this Shlagémon
+  locked: "Items can't be used right now"

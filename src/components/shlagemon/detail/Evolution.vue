@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Item } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { useDexDetailModalStore } from '~/stores/dexDetailModal'
 
@@ -10,6 +11,10 @@ const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
 const { t } = useI18n()
 const store = useShlagedexStore()
 const detailModal = useDexDetailModalStore()
+const inventory = useInventoryStore()
+const evolutionItem = useEvolutionItemStore()
+const featureLock = useFeatureLockStore()
+const busyEvolving = ref(false)
 
 const ownedEvolution = computed(() => {
   const evo = props.mon.base.evolution
@@ -25,13 +30,59 @@ const info = computed(() => {
   const { condition } = evo
   if (condition.type === 'lvl')
     return t('components.shlagemon.Detail.evolveByLevel', { level: condition.value })
-  if (condition.type === 'item') {
+  if (condition.type === 'item' && !props.editable) {
     return t('components.shlagemon.Detail.evolveByItem', {
       item: t(condition.value.name),
     })
   }
   return null
 })
+
+/** Raison commune à tous les objets (évolution désactivée, inventaire verrouillé). */
+const globalReason = computed(() => {
+  if (props.mon.allowEvolution === false)
+    return t('components.shlagemon.detail.Evolution.disabled')
+  if (featureLock.isInventoryLocked)
+    return t('components.shlagemon.detail.Evolution.locked')
+  return ''
+})
+
+/** Évolutions par objet : un raccourci par objet, avec le stock et la raison d'un blocage. */
+const itemOptions = computed(() => {
+  const list = props.mon.base.evolutions ?? (props.mon.base.evolution
+    ? [props.mon.base.evolution]
+    : [])
+  return list
+    .filter(e => e.condition.type === 'item' && e.base.id !== props.mon.base.id)
+    .map((e) => {
+      const item = (e.condition as { value: Item }).value
+      const stock = inventory.items[item.id] ?? 0
+      const reason = !globalReason.value && !stock
+        ? t('components.shlagemon.detail.Evolution.missing', {
+            item: t(item.name),
+          })
+        : ''
+      return {
+        item,
+        to: e.base,
+        stock,
+        reason,
+        blocked: !!globalReason.value || !stock,
+      }
+    })
+})
+
+async function useItem(item: Item) {
+  if (busyEvolving.value)
+    return
+  busyEvolving.value = true
+  try {
+    await evolutionItem.evolveWith(props.mon, item)
+  }
+  finally {
+    busyEvolving.value = false
+  }
+}
 
 const progress = computed(() => {
   const evo = props.mon.base.evolution
@@ -55,9 +106,30 @@ const allowEvolution = computed({
 </script>
 
 <template>
-  <ShlagemonDetailBlock v-if="info" :title="t('components.shlagemon.Detail.evolution')">
+  <ShlagemonDetailBlock v-if="info || (editable && itemOptions.length)" :title="t('components.shlagemon.Detail.evolution')">
+    <div v-if="editable && itemOptions.length" class="flex flex-col gap-2">
+      <div v-for="opt in itemOptions" :key="opt.item.id" class="flex flex-col gap-1">
+        <UiButton
+          :disabled="opt.blocked || busyEvolving"
+          class="flex items-center justify-between gap-2 text-left"
+          @click="useItem(opt.item)"
+        >
+          <span class="flex items-center gap-2">
+            <span class="i-carbon-flash" aria-hidden="true" />
+            {{ t('components.shlagemon.detail.Evolution.useItem', { item: t(opt.item.name) }) }}
+          </span>
+          <span class="text-xs font-mono">×{{ opt.stock }}</span>
+        </UiButton>
+        <p v-if="opt.reason" class="px-1 text-xs text-gray-500 dark:text-gray-400">
+          {{ opt.reason }}
+        </p>
+      </div>
+      <p v-if="globalReason" class="px-1 text-xs text-gray-500 dark:text-gray-400">
+        {{ globalReason }}
+      </p>
+    </div>
     <button
-      v-if="editable && ownedEvolution"
+      v-if="editable && ownedEvolution && info"
       type="button"
       class="evo-row w-full text-left"
       @click="detailModal.open(ownedEvolution!)"
@@ -65,7 +137,7 @@ const allowEvolution = computed({
       <span class="flex-1">{{ info }}</span>
       <BallIcon class="h-4 w-4 shrink-0" />
     </button>
-    <p v-else class="evo-row">
+    <p v-else-if="info" class="evo-row">
       {{ info }}
     </p>
     <ShlagemonEvolutionMergeNotice
