@@ -13,8 +13,6 @@ import { minesLevelNumber } from '~/utils/minesweeper'
  * own store.
  */
 export const usePcGamesStore = defineStore('pcGames', () => {
-  const game = useGameStore()
-
   /* ---------- Games and their loot boxes ---------- */
 
   /**

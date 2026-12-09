@@ -112,14 +112,17 @@ export const useEtronStore = defineStore('etron', () => {
       fiveMinutes.value.slice(),
       hours.value.slice(),
     ]
+    // Events still to close: kept apart so a month of steps stays fast.
+    let open = list.filter(e => e.to === undefined)
     const arrived: DecisionEntry[] = []
     let pending = decisions.value.filter(d => d.choice === undefined).length
     let current = price.value
     let gap = quiet.value
     for (let i = 1; i <= steps; i++) {
       const time = start + i * ETRC_STEP_MS
-      const open = list.filter(e => e.to === undefined)
-      const active = open.filter(e => e.end > time).length
+      const active = open.reduce((n, e) => n + (e.end > time
+        ? 1
+        : 0), 0)
       gap++
       if (gap >= ETRC_EVENT_GAP_STEPS && active < ETRC_MAX_ACTIVE && random() < ETRC_EVENT_CHANCE) {
         const def = pickEvent(current, random, list.slice(-8).map(e => e.key.split('.').pop()!))
@@ -136,10 +139,15 @@ export const useEtronStore = defineStore('etron', () => {
           e.from = current
       }
       current = nextPrice(current, time, open, random)
+      let closed = false
       for (const e of open) {
-        if (time >= e.end && e.to === undefined)
+        if (time >= e.end) {
           e.to = current
+          closed = true
+        }
       }
+      if (closed)
+        open = open.filter(e => e.to === undefined)
       if (!seed && pending < MAX_PENDING && random() < DECISION_CHANCE) {
         const recent = [
           ...decisions.value,

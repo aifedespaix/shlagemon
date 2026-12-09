@@ -22,9 +22,9 @@ components:
     Panel:
       debug:
         finish: Finish the arena instantly
-      levelHeal: 'Level up: +{n} HP'
+      levelHeal: "Level up: +{n} HP"
     SelectionModal:
-      title: 'Duel {n}: against {name}'
+      title: "Duel {n}: against {name}"
       hint: Winning types come first. Tap a Shlagemon to pick it.
       close: Close
       sort: Sort the list
@@ -35,7 +35,7 @@ components:
       current: Picked here
       elsewhere: Used in another duel
       busy: Busy
-      tooLow: 'Level too low: at least {n} needed'
+      tooLow: "Level too low: at least {n} needed"
     MatchupBadge:
       good: Advantage
       even: Even
@@ -43,7 +43,7 @@ components:
     TeamBuilder:
       title: Build your team
       hint: Each Shlagemon fights the opponent of its rank. Tap a type to see its strengths and weaknesses.
-      tally: '{good} advantages, {bad} disadvantages'
+      tally: "{good} advantages, {bad} disadvantages"
       choose: Choose
       change: Change
       duel: Duel {n} of {total}
@@ -51,8 +51,8 @@ components:
       auto: Auto
       autoHint: Picks the team from levels and type advantages
       fight: Fight
-      noCandidate: 'No Shlagemon of high enough level for duel {n}: level {level} or higher is required. Train one first.'
-      tooLow: '{name} is too low-level for duel {n}: level {level} or higher is required.'
+      noCandidate: "No Shlagemon of high enough level for duel {n}: level {level} or higher is required. Train one first."
+      tooLow: "{name} is too low-level for duel {n}: level {level} or higher is required."
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Duel progress
@@ -62,14 +62,14 @@ components:
       confirmText: Duels already won are not kept. You can start again.
       keepGoing: Keep fighting
     ResultView:
-      winTitle: '{name} obtained!'
+      winTitle: "{name} obtained!"
       winText: Arena cleared in {n} duels.
       capTitle: Capture level
       capText: You will be able to catch Shlagemon up to level
       collect: Collect the badge
       loseTitle: Defeat in duel {n} of {total}
       quitTitle: Arena abandoned
-      loseText: '{n} of {total} duel(s) won. Your team is kept.'
+      loseText: "{n} of {total} duel(s) won. Your team is kept."
       causeTitle: Why duel {n} failed
       tip: Try "Auto" to rebuild the team from types.
       retry: Retry with the same team
@@ -79,7 +79,7 @@ components:
       lose: Lost
       skipped: Not played
       cause:
-        bad: '{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}.'
+        bad: "{ally} ({allyTypes}) was at a type disadvantage against {foe} ({foeTypes}), levels {allyLvl} vs {foeLvl}."
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
       challengeTitle: Challenge {n} cleared!
@@ -87,8 +87,8 @@ components:
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
-      ruleDuels: '{n} duels in a row, one Shlagemon per duel.'
-      ruleAuto: 'Automatic battle: no potions or manual attacks, potion bonuses are disabled.'
+      ruleDuels: "{n} duels in a row, one Shlagemon per duel."
+      ruleAuto: "Automatic battle: no potions or manual attacks, potion bonuses are disabled."
       ruleLose: Lose a single duel and it's a defeat.
       foes: Your opponents
       level: Lv {n}
@@ -139,7 +139,7 @@ components:
       bonus: Catch ×{n}
       guaranteed: Guaranteed catch
       none: No Shlageball in stock. Buy some at the shop.
-      infoTarget: 'Foe lvl {level}: equip a strong enough ball.'
+      infoTarget: "Foe lvl {level}: equip a strong enough ball."
       upTo: Catches up to lvl {level}
       anyLevel: Catches at any level
       tooWeak: Too weak for a lvl {level}
@@ -167,12 +167,12 @@ components:
         rarity: Rarity
       escaped: Escaped…
       caught: Caught!
-      tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
+      tooWeak: "Ball too weak for a lvl {level}: equip a {ball}"
       tooWeakGeneric: Ball too weak for this level, equip a stronger ball
       duplicate:
-        rarity: 'Already owned: rarity +{n}, yours loses {n} lvl'
-        shiny: 'Already owned, max rarity: catching adds the shiny'
-        max: 'Already owned, max rarity: catching gives nothing'
+        rarity: "Already owned: rarity +{n}, yours loses {n} lvl"
+        shiny: "Already owned, max rarity: catching adds the shiny"
+        max: "Already owned, max rarity: catching gives nothing"
       tip:
         capture: capture
         rarity: rarity
@@ -189,7 +189,7 @@ components:
       captured: You captured {name}!
       fail: Missed!
     DiseaseBadge:
-      tooltip: 'Sick: {n} battles remaining'
+      tooltip: "Sick: {n} battles remaining"
     EffectBadge:
       attack: Your attack is boosted for {remaining} more
       defense: Your defense is boosted for {remaining} more
@@ -203,7 +203,7 @@ components:
       debug:
         skip: Instantly defeat
       zoneChallenge: Challenge the zone's {label}
-      locked: '{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}'
+      locked: "{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}"
       defeatedMale: King defeated
       defeatedFemale: Queen defeated
     Main:
@@ -212,7 +212,7 @@ components:
         missing: You haven't captured all Shlagemon in the area
       winTooltip: You defeated {n} Shlagemon in this area
       zoneMons: Zone Shlagemons
-      kingProgress: 'Wins before you can challenge the king or queen: {n} / {max}'
+      kingProgress: "Wins before you can challenge the king or queen: {n} / {max}"
     Round:
       vs: VS
       status:
@@ -238,9 +238,9 @@ components:
       defeat: Defeat...
       queen: queen
       king: king
-      zoneKingChallenge: 'Challenge: zone {label}'
+      zoneKingChallenge: "Challenge: zone {label}"
       reward: +{amount} Shlagidiamonds
-      levelHeal: 'Level up: +{n} HP'
+      levelHeal: "Level up: +{n} HP"
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -251,10 +251,10 @@ components:
     InfoCard:
       hp: HP
       levelShort: LV
-      heldItem: 'Held item: {name}'
+      heldItem: "Held item: {name}"
     LevelSeal:
       level: Level {n}
-      hint: 'Level {n}, difficulty: {label}. Details on hover or tap.'
+      hint: "Level {n}, difficulty: {label}. Details on hover or tap."
       hintPlain: Level {n}. Details on hover or tap.
       difficulty:
         title: Difficulty
@@ -275,7 +275,7 @@ components:
       clicksValue: ≈ {n} per second
       clicksNone: none
       clicksCannot: not even full speed is enough
-      seconds: '{n} s'
+      seconds: "{n} s"
       never: never
     KingScouting:
       title: Scouting report
@@ -286,8 +286,8 @@ components:
       average: avg. rarity {rarity} · ×{x}
       boost: stats ×{x}
       level: Lv{lvl}
-      monLabel: '{name}, level {lvl}, rarity {rarity}'
-      candidate: '{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”.'
+      monLabel: "{name}, level {lvl}, rarity {rarity}"
+      candidate: "{name} (rarity {rarity}, Lv{lvl}) would do better: “{verdict}”."
       send: Send it
       verdict:
         ahead:
@@ -326,34 +326,34 @@ components:
       types: See its types
     TrainerActor:
       start:
-        '1': Get ready to eat dust. And my underwear, too.
-        '2': Your mom said you suck. She said something else, but you don't wanna know.
-        '3': Haven't washed since Monday. Neither has my Shlagémon. Good luck.
+        "1": Get ready to eat dust. And my underwear, too.
+        "2": Your mom said you suck. She said something else, but you don't wanna know.
+        "3": Haven't washed since Monday. Neither has my Shlagémon. Good luck.
       hit:
-        '1': Yeah! Right in the nuts!
-        '2': Go buddy, let him smell your armpits!
-        '3': He's crying already, look at him!
-        '4': Hit harder, I bet my rent on this!
+        "1": Yeah! Right in the nuts!
+        "2": Go buddy, let him smell your armpits!
+        "3": He's crying already, look at him!
+        "4": Hit harder, I bet my rent on this!
       hurt:
-        '1': My Shlagémon is hurt? So is my soul.
-        '2': Ouch! That wasn't in the contract!
-        '3': Cheater! Your Shlagémon smells like cheese!
+        "1": My Shlagémon is hurt? So is my soul.
+        "2": Ouch! That wasn't in the contract!
+        "3": Cheater! Your Shlagémon smells like cheese!
       ko:
-        '1': NO! My baby! He hadn't even finished his kebab!
-        '2': He had two life credits left, you bastard!
-        '3': I'm telling my mom, she's the mayor!
+        "1": NO! My baby! He hadn't even finished his kebab!
+        "2": He had two life credits left, you bastard!
+        "3": I'm telling my mom, she's the mayor!
       you:
-        '1': Even your mom would do better. And she's in pajamas.
-        '2': Haha! Back to your basement, Mike.
-        '3': You're not bad, you're just... no, yeah, you're bad.
+        "1": Even your mom would do better. And she's in pajamas.
+        "2": Haha! Back to your basement, Mike.
+        "3": You're not bad, you're just... no, yeah, you're bad.
       lose:
-        '1': No way... you beat me! I'm gonna drink.
-        '2': Fine, you win. But your Shlagémon looks like a stovepipe.
-        '3': Here, take my cash. It smells like tuna, sorry.
+        "1": No way... you beat me! I'm gonna drink.
+        "2": Fine, you win. But your Shlagémon looks like a stovepipe.
+        "3": Here, take my cash. It smells like tuna, sorry.
     KingPotionButton:
       label: King potion
       hold: Hold 1 s
-      hint: 'Hold 1 s (K key): heal or damage, once per battle'
+      hint: "Hold 1 s (K key): heal or damage, once per battle"
       used: Used
       heal: Heal +{amount}
       hit: Damage −{amount}
@@ -377,7 +377,7 @@ components:
       escapedSub: Throw another ball
   deck:
     Detail:
-      evolution: 'Evolution:'
+      evolution: "Evolution:"
       level: lvl {n}
     List:
       search: Search
@@ -481,7 +481,7 @@ components:
           responses:
             next: Continue
         step2:
-          text: 'Let me tell you about a curious item: the Cuck Ring.'
+          text: "Let me tell you about a curious item: the Cuck Ring."
           responses:
             back: Back
             next: Continue
@@ -491,7 +491,7 @@ components:
             back: Back
             next: Continue
         step4:
-          text: 'It makes each attack unpredictable: double damage or healing the foe instead.'
+          text: "It makes each attack unpredictable: double damage or healing the foe instead."
           responses:
             back: Back
             next: Continue
@@ -586,12 +586,12 @@ components:
           responses:
             next: Continue
         step2:
-          text: 'As {name}, I am proud of you. To help you on your adventure, I will give you a very special item: the Multi-EXP.'
+          text: "As {name}, I am proud of you. To help you on your adventure, I will give you a very special item: the Multi-EXP."
           responses:
             back: Back
             next: Continue
             valid: Thanks!
-          unlocked: 'As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP.'
+          unlocked: "As {name}, I am proud of you. Your Multi-EXP just gained a slot: one more Shlagémon can share your battle XP."
           locked: "As {name}, I am proud of you. Beat the Village Paume arena and I'll give you the Multi-EXP: it shares your battle XP with your other Shlagémons."
         step3:
           text: Have a Shlagemon hold it and it will receive half the experience earned in battle.
@@ -645,7 +645,7 @@ components:
             back: Back
             next: So what do I do?
         scouting:
-          text: 'Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated.'
+          text: "Catch duplicates to raise your rarity: wild rarity depends on your best zone, so an easy zone does the job just fine. And before every challenge, read the scouting report: it tells you whether you are about to get humiliated."
           responses:
             back: Back
             next: Continue
@@ -833,7 +833,7 @@ components:
         step1:
           text: Impressive! You've captured at least {count} Shlagemons.
         step2:
-          text: 'Here is a unique item: {name}.'
+          text: "Here is a unique item: {name}."
         step3:
           text: It increases the holder's {stat} by {percent}%.
         step4:
@@ -880,7 +880,7 @@ components:
             back: Back
             valid: On my way!
       reward:
-        toast: '{badge} obtained! Capture limit raised to level {level}.'
+        toast: "{badge} obtained! Capture limit raised to level {level}."
     LaboratoryFinaleInvitationDialog:
       steps:
         step1:
@@ -935,14 +935,14 @@ components:
         step3:
           text: You have {slots} slot(s) out of {max}. Each objective you complete (captures, kings, badges, rarity, shinies) adds one and grows the pool.
         step4:
-          text: 'My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time.'
+          text: "My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time."
   egg:
     BoxModal:
       title: Egg box
       empty: No egg
     HatchModal:
       message: You obtained {name}!
-      messageMany: '{count} Shlagémons hatched!'
+      messageMany: "{count} Shlagémons hatched!"
       ok: Great
     MonsModal:
       title: Shlagemons from {name}
@@ -980,25 +980,25 @@ components:
       achievements: Achievements
       zones: Zones
       dex: Shlagedex
-      expand: 'Expand: {panel}'
-      collapse: 'Collapse: {panel}'
+      expand: "Expand: {panel}"
+      collapse: "Collapse: {panel}"
       close: Close
       railLabel: Tools
       railCollapse: Collapse the column
       railExpand: Expand the column
-      fold: 'Fold: {panel}'
-      unfold: 'Unfold: {panel}'
-      fullHeight: 'Full height: {panel}'
+      fold: "Fold: {panel}"
+      unfold: "Unfold: {panel}"
+      fullHeight: "Full height: {panel}"
       restoreSplit: Share the height
       resizeHandle: Resize the panels (double-click to reset)
       swipeExpand: Expand
       swipeCollapse: Collapse
-      dexCount: '{owned} of {total} Shlagemons owned'
+      dexCount: "{owned} of {total} Shlagemons owned"
       dexCountHint: See missing Shlagemons
       moreActions: More actions
-      sortAscending: 'Ascending sort: click to reverse'
-      sortDescending: 'Descending sort: click to reverse'
-      closePanel: 'Close: {panel}'
+      sortAscending: "Ascending sort: click to reverse"
+      sortDescending: "Descending sort: click to reverse"
+      closePanel: "Close: {panel}"
       closeColumn: Fold the side column ({panel})
     Header:
       title: Shlagemon - It smells very strong
@@ -1044,7 +1044,7 @@ components:
       exit: Leave
     FightStrip:
       back: Back to the fight
-      hp: '{name} {hp} of {max} HP'
+      hp: "{name} {hp} of {max} HP"
       noEnemy: No enemy
       ko: K.O.
       danger: Danger, low HP
@@ -1066,7 +1066,7 @@ components:
         - You're one step away from a brain fart.
         - Rarely seen someone so pathetic.
       validate: Validate
-      attemptsLeft: '{n} attempts left'
+      attemptsLeft: "{n} attempts left"
       win: You've cracked a Shlag's mind!
       lose: Even a Grimer would have done it
       legend:
@@ -1075,7 +1075,7 @@ components:
         absent: Not in the combination
       selectSlot: Select a slot
     Pairs:
-      attempts: '{n} attempt | {n} attempts'
+      attempts: "{n} attempt | {n} attempts"
     masterMind:
       SelectionModal:
         title: Choose a Shlagemon
@@ -1093,9 +1093,9 @@ components:
       intro1: The Shlagedex bonus increases the final damage of all your Shlagémons! It represents the maximum bonus you could get by capturing all accessible Shlagémons.
       intro2: It is based on the completion rate of this potential Shlagedex as well as your team's average level.
       formula: Bonus = average level × 2 × (completion rate / 100) / 10
-      completion: 'Completion:'
-      averageLevel: 'Average level:'
-      currentBonus: 'Current bonus:'
+      completion: "Completion:"
+      averageLevel: "Average level:"
+      currentBonus: "Current bonus:"
     Inventory:
       search: Search
       sort:
@@ -1112,7 +1112,7 @@ components:
     MiniGame:
       exit: Exit
     PlayerInfos:
-      sick: 'Sick: {n} battles left'
+      sick: "Sick: {n} battles left"
       dex: ShlageDex
       averageLevel: Average level
       bonus: Bonus
@@ -1136,7 +1136,7 @@ components:
       a11y:
         showSpecies: Show species for {name}
         incubateEgg: Incubate {name}
-        eggReady: '{type} egg ready'
+        eggReady: "{type} egg ready"
         eggProgress: Egg progress
         hatchEgg: Hatch {name}
         progress: Incubation progress
@@ -1145,10 +1145,10 @@ components:
         running: I'll take care of your eggs, don't worry I won't steal a single one, come back soon to see them hatch!
         idle: Come back whenever you want to hatch Shlagémon eggs
       eggInventoryList: Egg inventory list
-      slots: '{used}/{total}'
+      slots: "{used}/{total}"
       hatchAll: Hatch all ({count})
       hatch: Hatch
-      remaining: '{time} left'
+      remaining: "{time} left"
       hatchesAt: hatches at {time}
       rarity: Rarity {value}
       breedingTag: Breeding
@@ -1243,7 +1243,7 @@ components:
         collectEgg: Collect egg
       toast:
         started: Breeding started!
-        finished: '{name} laid an egg, you can collect it now.'
+        finished: "{name} laid an egg, you can collect it now."
         collected: Egg collected!
       a11y:
         openSelector: Choose parent
@@ -1275,7 +1275,7 @@ components:
           - "Mission accomplished: it's full… and it laid an egg!"
           - I gave it all it needed… and bam! An egg.
           - "I didn't do things halfway: here's the egg!"
-          - 'I stuffed it completely… result: a nice warm egg.'
+          - "I stuffed it completely… result: a nice warm egg."
           - Filled with happiness… and here's an egg as a gift!
       changeSelected: Change {name}
     Shlagedex:
@@ -1294,9 +1294,9 @@ components:
         fight: Enter the final battle
         research: Access the research lab
       researchInProgress: Research operations in progress…
-      score: 'Score: {value}'
+      score: "Score: {value}"
       legendaryCountdown:
-        progress: 'Analyzed anomalies: {current}/{total}'
+        progress: "Analyzed anomalies: {current}/{total}"
         active: Legendary signature detected!
       legendaryDialog:
         intro:
@@ -1355,9 +1355,9 @@ components:
         selectTitle: Choose the next Shlagémon
       researchBar:
         title: Legendary research
-        progress: 'Progress: {current}/{total}'
-        remaining: '{remaining} points remaining'
-        ready: 'Next Taurus: Legendary battle'
+        progress: "Progress: {current}/{total}"
+        remaining: "{remaining} points remaining"
+        ready: "Next Taurus: Legendary battle"
         reward: +{amount} ShlagPur per research point
     Bar:
       title: Cybercafé
@@ -1368,11 +1368,11 @@ components:
       backToCounter: Back to the counter
       counter: Counter
       roundTitle: Buy a round
-      roundHint: 'A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}'
+      roundHint: "A drink for you, a gossip for your ears. Gossips heard here: {heard} / {total}"
       buyRound: Round
       tooPoor: You are {missing} Shlagidolars short.
       allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
-      named: '{name} cybercafé'
+      named: "{name} cybercafé"
     Factory:
       title: Gigafactory
       exit: Leave the factory
@@ -1382,38 +1382,38 @@ components:
         cta: See the implants
       outro: Come back when you've got cash. Disruption doesn't wait.
       select: Pick a Shlagémon to optimize
-      change: '{name} selected. Change Shlagémon'
+      change: "{name} selected. Change Shlagémon"
       changeShort: Change
       monInfo: Lv. {lvl} · rarity {rarity}
       busy: Busy elsewhere, can't operate on it.
-      totalLabel: '{n} implant levels'
-      spent: 'Total invested at the factory: {amount} ({n} levels fitted)'
+      totalLabel: "{n} implant levels"
+      spent: "Total invested at the factory: {amount} ({n} levels fitted)"
       quips:
         welcome:
-          '1': Put it on the conveyor belt. It stings a bit, that's normal.
-          '2': This Shlagémon has potential. Weak, but potential.
-          '3': I fired every doctor in the factory. It's 10x faster now.
+          "1": Put it on the conveyor belt. It stings a bit, that's normal.
+          "2": This Shlagémon has potential. Weak, but potential.
+          "3": I fired every doctor in the factory. It's 10x faster now.
         buy:
-          '1': '{name} installed. Warranty lasts until the end of the tweet.'
-          '2': Implant successful. Well, 80% successful. It was a test.
-          '3': Another level? You're starting to think like me. That's rare.
-          '4': Installed. If it explodes, it was a "rapid unscheduled disassembly".
-          '5': Your Shlagémon is more efficient now. I deleted its days off.
-          '6': Thanks for the money. It funds a rocket to Mars. Next year.
+          "1": "{name} installed. Warranty lasts until the end of the tweet."
+          "2": Implant successful. Well, 80% successful. It was a test.
+          "3": Another level? You're starting to think like me. That's rare.
+          "4": Installed. If it explodes, it was a "rapid unscheduled disassembly".
+          "5": Your Shlagémon is more efficient now. I deleted its days off.
+          "6": Thanks for the money. It funds a rocket to Mars. Next year.
         max:
-          '1': '{n} levels at once, {cost} cash. You get hypergrowth.'
-          '2': "{n} levels. I'd have done 420, but it's a start."
-          '3': "{cost}? That's what my dog's blue check costs. Approved."
+          "1": "{n} levels at once, {cost} cash. You get hypergrowth."
+          "2": "{n} levels. I'd have done 420, but it's a start."
+          "3": "{cost}? That's what my dog's blue check costs. Approved."
         milestone:
-          '1': '{name} level {n}! Posting it on X. Under my name, obviously.'
-          '2': Level {n}. Shall we salute to celebrate? No? People take everything the wrong way.
-          '3': '{name} at level {n}. This Shlagémon is now smarter than my employees. Low bar.'
+          "1": "{name} level {n}! Posting it on X. Under my name, obviously."
+          "2": Level {n}. Shall we salute to celebrate? No? People take everything the wrong way.
+          "3": "{name} at level {n}. This Shlagémon is now smarter than my employees. Low bar."
         broke:
-          '1': Not enough cash. Go grind. Remote work is for the weak.
-          '2': You're broke. I started with nothing too. Well, with an emerald mine.
-          '3': Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
+          "1": Not enough cash. Go grind. Remote work is for the weak.
+          "2": You're broke. I started with nothing too. Well, with an emerald mine.
+          "3": Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
         critHigh:
-          '1': The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.
+          "1": The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.
   settings:
     AccessibilityTab:
       autoHide:
@@ -1556,7 +1556,7 @@ components:
       unsupported: Automatic updates are not active here.
       applying: Updating, the game will restart…
       applyFailed: The update failed.
-      build: 'Installed version: {date}'
+      build: "Installed version: {date}"
       check: Check
       apply: Update and restart
       retry: Retry
@@ -1564,7 +1564,7 @@ components:
     Detail:
       equipItemTitle: Equip an item
       allowEvolution: Allow this Shlagemon to evolve?
-      firstCatch: 'First capture: {date}'
+      firstCatch: "First capture: {date}"
       obtainedTimes: Obtained {count} times
       release: Release
       main: Main
@@ -1610,7 +1610,7 @@ components:
       smell: Smell
       title: Shlagemon Info
     EvolutionModal:
-      evolveTitle: '{name} is evolving'
+      evolveTitle: "{name} is evolving"
       question: '"{from}" wants to evolve into "{to}", will you allow it or stop the spread of shlaguitude?'
       alreadyOwned: You already own this evolution
       yes: Yes
@@ -1667,19 +1667,19 @@ components:
     ListItem:
       shiny: Shiny
       legendary: Legendary
-      implants: '{n} implant levels (Gigafactory)'
+      implants: "{n} implant levels (Gigafactory)"
     Stats:
       view: View statistic
     XpBar:
       experience: Experience
     OwnedBall:
       owned: Already caught
-      shinyYes: 'Shiny: yes'
-      shinyNo: 'Shiny: no'
+      shinyYes: "Shiny: yes"
+      shinyNo: "Shiny: no"
       rarity: Rarity {n}
       rarityMax: Rarity {n} (max)
       ownedCount: Already caught ×{n}
-      level: 'Yours: lvl {n}'
+      level: "Yours: lvl {n}"
       notOwned: Never caught
       notOwnedHint: New species for your Shlagedex
     TypeIcon:
@@ -1687,12 +1687,12 @@ components:
       resists: Resists
       strongAgainst: Strong against
       none: none
-      hint: '{name} type'
+      hint: "{name} type"
     RarityGuide:
       boost: stats ×{x}
       what:
         title: Rarity is the real level
-        text: 'Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each.'
+        text: "Rarity (1 to 100) multiplies every base stat: HP, attack, defense, smell. Levels only add 4% each."
         scale: Stat multiplier by rarity
         example: "Example: a rarity 60 level 30 Shlagémon beats up a rarity 10 level 35 one. You can't grind your way out of low rarity."
       kings:
@@ -1701,7 +1701,7 @@ components:
       farm:
         title: How to pump yours up
         duplicates: Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.
-        lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
+        lowZones: "Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen."
         multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
         multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.
     TypeInfoModal:
@@ -1716,7 +1716,7 @@ components:
       hitsHard: Hits hard against
     FightInfo:
       owned: In your Shlagedex
-      ownedDetail: 'Best one: level {level}'
+      ownedDetail: "Best one: level {level}"
       notOwned: Not captured yet
       notOwnedDetail: Capture it to add it to your Shlagedex.
       shinyNew: A shiny you don't have yet
@@ -1727,24 +1727,24 @@ components:
       intro: '"{from}" goes away and "{to}" stays, with the best of both:'
       best: Level {lvl} and rarity {rarity} (the highest of the two)
       shiny: Shiny is kept if either one is
-      implants: 'Implants: the highest level of each'
+      implants: "Implants: the highest level of each"
       species: Defeated species are combined
       itemMoves: The item held by "{from}" moves to "{to}"
       itemSwap: The item held by "{from}" moves to "{to}", and the one it held goes back to the bag
       itemKeep: '"{to}" keeps the item it holds'
     LineageDot:
       complete: Complete line
-      missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
+      missing: "Incomplete line: {n} form missing | Incomplete line: {n} forms missing"
     detail:
       Lineage:
         title: Evolution line
         complete: Complete line
-        missing: '{n} form missing from the line | {n} forms missing from the line'
+        missing: "{n} form missing from the line | {n} forms missing from the line"
         owned: Owned
         notOwned: Not owned yet
         unknown: Unknown
       Evolution:
-        useItem: 'Evolve with: {item}'
+        useItem: "Evolve with: {item}"
         missing: You don't have the {item}
         disabled: Evolution is disabled for this Shlagémon
         locked: Items can't be used right now
@@ -1781,7 +1781,7 @@ components:
       henhouse: Henhouse
       breeding: Breeding
       fightKing: Challenge the {label} of the zone
-      kingDefeated: '{label} defeated!'
+      kingDefeated: "{label} defeated!"
       dojo: Dojo
       laboratory: Laboratory
       shopHint: Buy balls, potions and items
@@ -1794,7 +1794,7 @@ components:
       fightKingHint: A decisive fight awaits
       bar: Cybercafé
       barHint: Chats, mails, games and drinks at the counter
-      barNews: '{n} new | {n} new'
+      barNews: "{n} new | {n} new"
       challenge: Arena challenge
       challengeHint: Stronger opponents, loot boxes to win ({n}/3)
       factory: Gigafactory
@@ -1803,12 +1803,12 @@ components:
       ariaLabel: Village map
   zone:
     MonsModal:
-      title: '{zone} Shlagemons'
+      title: "{zone} Shlagemons"
   pwa:
     InstallBanner:
       title: Install the app?
       chromium_hint: Faster access, offline, fullscreen.
-      ios_hint: 'On iOS: add to Home Screen via the Share menu.'
+      ios_hint: "On iOS: add to Home Screen via the Share menu."
       ios_instructions: "On iPhone/iPad: tap the 'Share' button, then 'Add to Home Screen'."
       later: Later
       install: Install
@@ -1827,29 +1827,29 @@ components:
     Modal:
       locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
       listTitle: Shlagémons sharing the XP
-      summary: '{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them.'
+      summary: "{count} / {slots} Shlagémons. Pool: {pool}% of the battle XP, split between them."
       share: Each one gets {share}% of the XP.
       level: Lv. {lvl}
       active: (active, keeps its normal XP)
       remove: Remove {name} from the Multi-EXP
       freeSlot: Free slot
       edit: Choose Shlagémons
-      lockedSlots: '{n} slot(s) left to unlock with the objectives below.'
+      lockedSlots: "{n} slot(s) left to unlock with the objectives below."
       objectivesTitle: Objectives to add a Shlagémon
       done: Objective complete
       todo: Objective in progress
-      pickerTitle: 'Multi-EXP: {count} / {slots}'
+      pickerTitle: "Multi-EXP: {count} / {slots}"
       objectives:
         captures: Own {n} Shlagémons
         kings: Defeat {n} kings
         badge: Win the {name} badge
         rarity: Own a rarity 100 Shlagémon
         shiny: Own {n} shiny Shlagémons
-      freeSlots: '{n} free slot(s)'
+      freeSlots: "{n} free slot(s)"
       openDetail: Open {name} details
     Badges:
-      active: '{n} Shlagémon(s) with Multi-EXP active'
-      free: '{n} free slot(s)'
+      active: "{n} Shlagémon(s) with Multi-EXP active"
+      free: "{n} free slot(s)"
   bar:
     PatronCard:
       tip: Tip for you
@@ -1857,18 +1857,18 @@ components:
       heard: Already heard
     DrunkChip:
       levels:
-        '1': Tipsy
-        '2': Merry
-        '3': Drunk
-        '4': Wasted
-        '5': Plastered
-      tooltip: '{level} for {time} more. Tap to drink a coffee and sober up.'
+        "1": Tipsy
+        "2": Merry
+        "3": Drunk
+        "4": Wasted
+        "5": Plastered
+      tooltip: "{level} for {time} more. Tap to drink a coffee and sober up."
     Scene:
       patrons: Customers at the counter
       status:
-        tip: '{name}, has a tip for you. {teaser}'
-        new: '{name}, has something new to tell. {teaser}'
-        heard: '{name}. {teaser}'
+        tip: "{name}, has a tip for you. {teaser}"
+        new: "{name}, has something new to tell. {teaser}"
+        heard: "{name}. {teaser}"
   home:
     NewGameModal:
       title: Start a new game?
@@ -1880,9 +1880,9 @@ components:
       title: What's new
   pc:
     Chat:
-      you: 'You:'
+      you: "You:"
       seen: Seen
-      typing: '{name} is typing…'
+      typing: "{name} is typing…"
       showAll: Show all
       replies: Possible replies
       nothingNew: Nothing new. Come back once you've made progress.
@@ -1908,25 +1908,26 @@ components:
       tip: Useful tip for you
       back: Back to contacts
       pick: Pick a conversation on the left.
-      roundHint: 'A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}'
+      roundHint: "A drink for you, a gossip in the group. Gossips heard here: {heard} / {total}"
       order: Order a drink
       tooPoor: You are {missing} Shlagidolars short.
+      market: Market message
     Screen:
       guest: Guest
       password: Password
       login: Log in
       loggingIn: Logging in…
-      hint: 'Cybercafé password: {password}. Same as everywhere since 2004.'
+      hint: "Cybercafé password: {password}. Same as everywhere since 2004."
       desktop: Desktop
       start: Shlagdows
       logout: Log out
       openApps: Open windows
       unreadShort: unread
       welcome: Welcome, {name}
-      unread: '{n} unread message | {n} unread messages'
+      unread: "{n} unread message | {n} unread messages"
       newMessage: Sent you a message.
       newMail: New mail
-      drunk: '{level}. Tap to drink a coffee and sober up.'
+      drunk: "{level}. Tap to drink a coffee and sober up."
       wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
       apps:
         messenger: Shlag Messenger
@@ -1963,9 +1964,9 @@ components:
       minimize: Minimize
       close: Close
     EtronCoin:
-      pair: ETRC / Shlagidolar
+      pair: ETRC · Étron Coin
       live: Live price, updated every 10 s, even while you're away.
-      chart: 'Price over the last 15 minutes: {change}'
+      chart: "Price over the last 15 minutes: {change}"
       wallet: Your wallet
       tokens: ETRC tokens
       value: Resale value
@@ -1974,36 +1975,39 @@ components:
       sell: Sell everything
       bought: Purchase confirmed. Welcome to the community. There are no refunds.
       sold: Sold. {amount} Shlagidolars came back. The rest went to Mars.
-      disclaimer: 'Muscle network fees: {fee}% on buying and {fee}% on selling. This is not financial advice. It is rather the opposite.'
+      disclaimer: The price moves every 10 s, even while you're away. Events announce the trend, never the exact figure. 3% fee on sales only. This is not financial advice.
       feed: Étron Muscle's posts
       quiet: Étron Muscle hasn't posted about his coin. He's probably buying something.
       verified: Verified account (paid checkmark)
-      lost: '{n} tokens lost in the migration.'
-      events:
-        pump: Pump
-        crash: Crash
-        migration: Migration
+      lost: "{n} tokens lost in the migration."
+      events: Market events
       posts:
         pump:
-          '1': ETRC will be the official currency of Mars. Next year. Buy now.
-          '2': I just bought 420% of ETRC. The math checks out, I did freshman math.
-          '3': My dog liked ETRC. Bullish signal. 🚀
+          "1": ETRC will be the official currency of Mars. Next year. Buy now.
+          "2": I just bought 420% of ETRC. The math checks out, I did freshman math.
+          "3": My dog liked ETRC. Bullish signal. 🚀
         crash:
-          '1': I didn't sell. I optimized my position. Totally different.
-          '2': The price isn't crashing, it's working from home.
-          '3': Panic sellers are banned. Free speech for buyers only.
+          "1": I didn't sell. I optimized my position. Totally different.
+          "2": The price isn't crashing, it's working from home.
+          "3": Panic sellers are banned. Free speech for buyers only.
         migration:
-          '1': Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
-          '2': New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
-          '3': I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
+          "1": Migrating to ETRC 2.0. Your old tokens are worthless. It was a test. Thanks for your trust.
+          "2": New ETRC, fresh start. The old one is now called X and is worth nothing. Disruptive.
+          "3": I bought ETRC from myself for zero. Old tokens are cancelled. First principles.
+      perShare: SD per share
+      over: over {period}
+      period: Chart period
+      tabs:
+        market: Market
+        events: Events
     Mines:
       level: Difficulty
       levels:
         easy: Cow field
         medium: Pasture
         hard: Farm show
-      left: '{n} cow pats left'
-      time: '{n} seconds'
+      left: "{n} cow pats left"
+      time: "{n} seconds"
       restart: New game
       grid: The meadow
       cell: Cell {x}, {y}
@@ -2012,11 +2016,11 @@ components:
       pat: cow pat
       around: empty | 1 cow pat around | {n} cow pats around
       flagMode: Flag mode
-      reward: 'Daily bonus:'
+      reward: "Daily bonus:"
       rewardTaken: Daily bonus already collected for this level.
-      best: 'Best: {n} s'
+      best: "Best: {n} s"
       won: Meadow cleared in {n} s!
-      paid: 'Bonus:'
+      paid: "Bonus:"
       record: New record!
       lost: Splat. You stepped in it. Click the cow pat to start over.
       hint: Open a cell. Right-click, long press or flag mode to plant a flag.
@@ -2035,7 +2039,7 @@ components:
       empty: Nobody has posted yet. Beat a king, they'll come cry here.
       verified: Verified account (paid checkmark)
       new: New
-      reposts: '{n} reposts'
+      reposts: "{n} reposts"
       like: Like, {n}
     Touitere:
       trends: Trends for you
@@ -2043,26 +2047,26 @@ components:
       empty: Nobody has posted yet. Beat a king, they'll come cry here.
       verified: Verified account (paid checkmark)
       new: New
-      reposts: '{n} reposts'
+      reposts: "{n} reposts"
       like: Like, {n}
     game:
       LevelPicker:
         level: Difficulty level
         number: Lv. {n}
-        available: '{n} boxes to win today'
+        available: "{n} boxes to win today"
         taken: Today's boxes already won
         rule: Each level gives its boxes once a day. Play the three in any order.
       Reward:
-        won: '{n} box added to the inventory | {n} boxes added to the inventory'
+        won: "{n} box added to the inventory | {n} boxes added to the inventory"
         open: Open
         taken: Today's boxes already won for this level. Come back tomorrow, or play for fun.
     Ricochet:
       levels:
-        '1': 8×8
-        '2': 10×10
-        '3': 12×12
-      moves: '{n} move | {n} moves'
-      goal: 'Goal: {n} moves or fewer'
+        "1": 8×8
+        "2": 10×10
+        "3": 12×12
+      moves: "{n} move | {n} moves"
+      goal: "Goal: {n} moves or fewer"
       board: Game board
       robot: Robot {n} {target}
       main: (bring it onto the target)
@@ -2080,51 +2084,101 @@ components:
       won: Won in {n} moves. The minimum was {best}.
     Picross:
       levels:
-        '1': 5×5
-        '2': 10×10
-        '3': 12×12
+        "1": 5×5
+        "2": 10×10
+        "3": 12×12
       grid: Picross grid
-      cell: 'Cell {x}, {y}: {state}'
+      cell: "Cell {x}, {y}: {state}"
       empty: empty
       filled: filled
       crossed: crossed
       tool: Tool
       fill: Fill
       cross: Cross
-      count: '{n} / {total} cells'
+      count: "{n} / {total} cells"
       clear: Clear
       next: Another grid
       hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or the Cross tool to note an empty cell.
       won: Grid solved!
     LightsOut:
       levels:
-        '1': 4×4
-        '2': 5×5
-        '3': 6×6
-      moves: '{n} move | {n} moves'
+        "1": 4×4
+        "2": 5×5
+        "3": 6×6
+      moves: "{n} move | {n} moves"
       lit: no lamp lit | {n} lamp lit | {n} lamps lit
       board: Lamp board
-      cell: 'Lamp {x}, {y}: {state}'
+      cell: "Lamp {x}, {y}: {state}"
       on: lit
       off: off
       restart: Restart
       next: Another board
       hint: Tapping a lamp flips it and its four neighbours. Switch the whole board off.
       won: Everything is off in {n} moves.
+    etron:
+      Chart:
+        now: now
+        label: ETRC price over {period}
+        average: your average
+        vsAverage: "{n}% vs your average"
+      Decision:
+        choices: Your answer
+        marketUp: The price will rise
+        marketDown: The price will fall
+        shares: "{n} share given | {n} shares given"
+      Events:
+        legend: ▲ expected rise, ▼ expected drop. More arrows means a stronger effect. Tap an event to see it on the chart.
+        empty: Nothing to report on the market right now.
+        announced: Announced · effect in {n} min
+        running: Running · {move} over {minutes} min
+        done: Over · {move}
+        target: Target {move} in {minutes} min
+      Position:
+        title: Your position
+        gain: Gain or loss
+        none: You hold no shares
+        shares: Shares held
+        average: Average buying price
+        price: Current price
+        value: Position value
+        net: Net if you sell ({fee}% fee)
+      Ticket:
+        title: Order
+        side: Order side
+        buy: Buy
+        sell: Sell
+        lot: Quantity
+        max: Max
+        line: "{n} × {price} = {total} SD"
+        after: You will hold {shares} shares, average price {average}
+        balance: "Balance after buying: {amount} SD"
+        noFee: No fee on purchases.
+        fee: "Selling fee: −{fee} SD"
+        receive: You receive {amount} SD
+        realised: "Realised gain on this sale: {gain} SD"
+        buyAction: Buy {n} share · {total} SD | Buy {n} shares · {total} SD
+        sellAction: Sell {n} share · {total} SD | Sell {n} shares · {total} SD
+        bought: "Bought {n} at {price}. Average price: {average}."
+        sold: "Sold {n} for {amount} SD. Gain: {gain} SD."
+      periods:
+        h1: 1 h
+        h10: 10 h
+        d2: 2 days
+        m1: 1 month
   lootbox:
     Gift:
       rarity:
-        '0': Normal
-        '1': Rare
-        '2': Epic
-        '3': Legendary
+        "0": Normal
+        "1": Rare
+        "2": Epic
+        "3": Legendary
       currency:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamonds
         shlagpur: Shlagpurs
     Inbox:
       title: Boxes to open
-      box: '{tier}'
+      box: "{tier}"
       open: Open
       replay: Replay the last opening
     OpenModal:
@@ -2136,7 +2190,7 @@ components:
       open: Open the box
       openAria: Open the box
       skip: Skip
-      announce: 'You got: {list}.'
+      announce: "You got: {list}."
     source:
       arena: Arena victory
       arena-challenge: Arena challenge
@@ -2155,9 +2209,9 @@ components:
       level: Lv. {n}
       levelLabel: Level {n}
       then: then
-      nextLevel: 'Next level:'
+      nextLevel: "Next level:"
       wins: ≈ {n} win in your best zone | ≈ {n} wins in your best zone
-      buyOne: '+1'
+      buyOne: "+1"
       buyOneLabel: Buy one level of {name} for {cost}
       buyMax: Max (+{n})
       buyMaxLabel: Buy {n} levels of {name} for {cost}
@@ -2185,10 +2239,10 @@ components:
       max: Max
   boost:
     Chip:
-      label: 'Active potions: {n}'
+      label: "Active potions: {n}"
       title: Active potions
       none: Auto-renew and stock
-      running: '{n} running'
+      running: "{n} running"
       autoOn: Auto ×{n}
     Modal:
       title: Active potions
@@ -2208,17 +2262,17 @@ components:
       stock: ×{n} in stock
       stockLast: 1 left
       stockEmpty: Out of stock
-      groupLabel: 'Auto-renew: {stat}'
+      groupLabel: "Auto-renew: {stat}"
       manual: manual
       none: None
 composables:
   useFormatDuration:
-    year: '{count} year | {count} years'
-    month: '{count} month | {count} months'
-    day: '{count} day | {count} days'
-    hour: '{count} hour | {count} hours'
-    minute: '{count} minute | {count} minutes'
-    second: '{count} second | {count} seconds'
+    year: "{count} year | {count} years"
+    month: "{count} month | {count} months"
+    day: "{count} day | {count} days"
+    hour: "{count} hour | {count} hours"
+    minute: "{count} minute | {count} minutes"
+    second: "{count} second | {count} seconds"
     and: and
   useChatTime:
     today: Today
@@ -2558,7 +2612,7 @@ data:
     marais-moudugenou:
       dialogBefore: I know when the next Switch is coming out!
       dialogAfter: You crawl out of the swamp victorious, so you'll never learn the release date...
-      dialogDefeat: 'EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat.'
+      dialogDefeat: "EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat."
     forteresse-petmoalfiak:
       dialogBefore: Hear that little voice in your head telling you to lose? That's me. Welcome to my trip—you're not coming out unscathed!
       dialogAfter: What?! Even my twisted speeches didn't faze you? You must be pretty high too...
@@ -2576,7 +2630,7 @@ data:
       dialogAfter: You won. Would you like a slice of cake before you go? No? You're quite right.
       dialogDefeat: Oh, you lost, sweetie. It's nothing. Run along upstairs, and don't tell anyone you came down here.
     route-aguicheuse:
-      dialogBefore: 'Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it.'
+      dialogBefore: "Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it."
       dialogAfter: My halo... Nobody knew. Well, everybody knew. But nobody knew.
       dialogDefeat: Go in peace, my child. And above all, tell no one what happened on this road. It would spoil so many good works.
     vallee-des-chieurs:
@@ -2633,7 +2687,7 @@ data:
         description: Cringeon was once cool. Cringeon spent too much time scratching minor chords at the edge of an extinct volcano. From now on, Cool's not cool wanders with a guitar too big for his wings, freckles crying, and a check shirt that smells wet grass and regrets. His plumage took on a sad rust colour, and his red wick hides a remorseful look, as if he constantly realized that he could have evolved into a legendary raptor, but preferred to release an independent EP. It's always a little cold around him, even in the summer. Its signature capacity, Refrain Getting into trouble, inflicts a deep discomfort on all the arena, reducing the accuracy of enemy attacks as long as they turn their eyes away. He's very good at driving wild Pokémons away… and dating.
         name: Cringeon
       sacdepates:
-        description: 'Pasta bag is a living ball of entangled spaghetti, whose long strands form a moving labyrinth. With two piercing eyes in the middle of his pasta, he intimidates anyone who crosses his infernal gaze. His red feet, smooth and glossy, allow him to ride at all speed on his opponents, whom he crushes without mercy in an acute and diabolical laughter. He spends his days painting himself thoroughly with a fine comb, hoping one day to unravel the infinite knot that he has become. It is said that the more tangled his spaghetti, the more formidable he becomes. Talent: Fatal Node — When Pastafreak undergoes a physical attack, he can wrap around the enemy to trap and immobilize.'
+        description: "Pasta bag is a living ball of entangled spaghetti, whose long strands form a moving labyrinth. With two piercing eyes in the middle of his pasta, he intimidates anyone who crosses his infernal gaze. His red feet, smooth and glossy, allow him to ride at all speed on his opponents, whom he crushes without mercy in an acute and diabolical laughter. He spends his days painting himself thoroughly with a fine comb, hoping one day to unravel the infinite knot that he has become. It is said that the more tangled his spaghetti, the more formidable he becomes. Talent: Fatal Node — When Pastafreak undergoes a physical attack, he can wrap around the enemy to trap and immobilize."
         name: Pastafreak
     05-10:
       aspigros:
@@ -2658,7 +2712,7 @@ data:
         description: A mass of foul mud that drags slowly. Where he passes, nothing grows because of his toxicity. It is made of a toxic mud. He pollutes everything he touches, even the ground becomes sterile. He stinks so much that people vanish just by crossing him. His body is a concentrate of toxins.
         name: Snotto
       ptitocard:
-        description: 'Ptitocard is as fragile as a wet and expressive bellboat as an existential crisis in full crisis. His empty, humid and terribly plaintive gaze melts the most hardened hearts - or annoys them deeply, as desired. It flows more than it swim, and its ventral spiral only runs when it has an anxiety attack. He constantly drools, but not in the mouth: it is his whole body that sweats distress. We think it is sad of birth, but some specialists evoke a simple allergy to life. His special capacity, *infinite tear *, causes fatal boredom in the enemy. An opponent who looks at Ptitocard for more than 10 seconds can fall into a coma of deep indifference. Ptitocard dreams of becoming a big champion ... but does nothing for. It is often found floating on the surface of the puddles, wondering if it really deserves to evolve. Spoiler: not sure.'
+        description: "Ptitocard is as fragile as a wet and expressive bellboat as an existential crisis in full crisis. His empty, humid and terribly plaintive gaze melts the most hardened hearts - or annoys them deeply, as desired. It flows more than it swim, and its ventral spiral only runs when it has an anxiety attack. He constantly drools, but not in the mouth: it is his whole body that sweats distress. We think it is sad of birth, but some specialists evoke a simple allergy to life. His special capacity, *infinite tear *, causes fatal boredom in the enemy. An opponent who looks at Ptitocard for more than 10 seconds can fall into a coma of deep indifference. Ptitocard dreams of becoming a big champion ... but does nothing for. It is often found floating on the surface of the puddles, wondering if it really deserves to evolve. Spoiler: not sure."
         name: Lamewag
     10-15:
       abraquemar:
@@ -2946,7 +3000,7 @@ data:
         description: Its endless language is dragging everywhere and is mainly used to slander. He likes to criticize his opponents until they abandon by weariness.
         name: Gossipbitch
       lecocu:
-        description: 'Lecocu always has a sad look: his wife deceives him with all the local trainers. Despite his unlucky love, he cared for others with a disconcerting kindness.'
+        description: "Lecocu always has a sad look: his wife deceives him with all the local trainers. Despite his unlucky love, he cared for others with a disconcerting kindness."
         name: Cheated
       rhinofaringite:
         description: This sneezed rhinoceros sneezed from the rocks on its enemies. Its nose runs permanently, which makes it as slippery as it is unpredictable.
@@ -3631,7 +3685,7 @@ data:
       gege:
         teaser: He knows the kings' secret. He tells everyone.
         line1: The local king is slapping you around? Of course. He's got a door policy like a posh nightclub, high-end rarity only.
-        line2: 'His Shlagémons always have a rarity close to the level of your highest wild zone: twenty below, at worst. The further you go, the fancier he gets.'
+        line2: "His Shlagémons always have a rarity close to the level of your highest wild zone: twenty below, at worst. The further you go, the fancier he gets."
         line3: What nobody tells you is that wild rarity depends on the highest zone you've unlocked, not the one you're in. Go beat up the low levels with your big guns.
         line4: And recapture species you already own. Each time your Shlagémon gains rarity, but it loses as many levels. You'll have to level it back up, that's the price.
         choices:
@@ -4120,7 +4174,7 @@ data:
         body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
         attachment: free_round_voucher.pdf
       pascal-plateau:
-        subject: 'Invitation: The Shlag Hour, live tonight'
+        subject: "Invitation: The Shlag Hour, live tonight"
         body1: You beat me live on air, so we're inviting you. You'll get thirty seconds to talk. I'll get two hours to interrupt you.
         body2: "Tonight's debate: are there too many wild Shlagémons? Are you for, or for?"
         body3: Attached are your expenses. Don't spend them on air conditioning, heatwaves don't exist.
@@ -4129,12 +4183,12 @@ data:
         subject: Escape the Matrix (-90% tonight only)
         body1: You beat me. That proves one thing. You've got potential. Wasted, but potential.
         body2: My Top Shlag course is 49.99 a month, cancellable by registered letter sent to Romania. My lawyer signs for it.
-        body3: 'PS: shave your head before the first module. Hair slows down the mindset.'
+        body3: "PS: shave your head before the first module. Hair slows down the mindset."
       siphanus-exclu:
-        subject: '🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)'
+        subject: "🔥 EXCLUSIVE: next Switch release date (CONFIRMED*)"
         body1: Hey shlag fam! My sources are certain, the next Switch is coming soon. Very soon. Or later.
         body2: For the exact date, subscribe to my Premium plan at 9.99 a month. Promo code SIPHANUS for 5% off.
-        body3: '*Confirmed by me. Source: me. Smash that like.'
+        body3: "*Confirmed by me. Source: me. Smash that like."
       filou-costume:
         subject: Thank you for the suit
         body1: Dear friend, I wanted to thank you for the suit you gave me. I don't remember you giving it to me, but I'm wearing it, so it must be true.
@@ -4146,7 +4200,7 @@ data:
         body2: Send me your card number and your password (password123, I already have it) and I'll give you half. Well, a share. Well, my friendship.
         body3: "PS: don't tell my wife. Everything is in her name."
       trompe-tribunal:
-        subject: 'Fwd: Court summons (VERY FAKE)'
+        subject: "Fwd: Court summons (VERY FAKE)"
         body1: I'm sending you this by mistake. Or not. It's a fake summons, the fakest of all, everybody says so.
         body2: If you go in my place, I'll pardon you. You did nothing? I'll pardon you anyway. I love pardoning.
         body3: --- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.
@@ -4197,7 +4251,7 @@ data:
         title: Breeding
         banner: François Filou calls it "reproductive handouts". He still took three eggs.
         p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
-        p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
+        p2: "The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100."
         p3: Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.
       cybercafe:
         title: Cybercafé
@@ -4208,9 +4262,9 @@ data:
       etron:
         title: Étron Coin
         banner: This article was bought by Étron Muscle. It is now called X.
-        p1: The Étron Coin price moves every ten seconds, even while you're not playing. Each move is independent of the previous ones, and Étron Muscle now and then causes pumps and crashes.
-        p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
-        p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.
+        p1: The Étron Coin price moves every ten seconds, even while you're not playing. With no news, it hovers around 100 Shlagidolars a share.
+        p2: "Each market event announces a trend (up or down), its strength and its duration: the direction is certain, the exact figure is not. A careful player can bet on it. Selling costs {fee}% in fees, buying does not."
+        p3: Mails and messages sometimes offer a choice. Some move the market, others cost or earn Shlagidolars. Think before you click.
     x:
       posts:
         king-plaine-kekette: I just lost to a trainer of a ridiculous level. Are we still allowed to say he cheated? I'M JUST ASKING. We'll discuss it tonight, right after the ads.
@@ -4274,29 +4328,29 @@ data:
   trainerLines:
     prof-merdant:
       start:
-        '1': Welcome! I forgot everything except my badge, so let's go.
-        '2': Wait, I noted where I parked my badge. Oh no, I ate it. Let's go.
-        '3': 'Protocol: we fight, then I lose my notes. Order may vary.'
+        "1": Welcome! I forgot everything except my badge, so let's go.
+        "2": Wait, I noted where I parked my badge. Oh no, I ate it. Let's go.
+        "3": "Protocol: we fight, then I lose my notes. Order may vary."
       ko:
-        '1': 'My Shlagémon! Noting down: "check if it grows back".'
-        '2': My specimen! He was under warranty, I think. Where's the receipt?
-        '3': One less in the lab. There were too many anyway.
+        "1": 'My Shlagémon! Noting down: "check if it grows back".'
+        "2": My specimen! He was under warranty, I think. Where's the receipt?
+        "3": One less in the lab. There were too many anyway.
       you:
-        '1': 'Experiment result: you lose. I knew it, I wrote it down.'
-        '2': "Statistically significant result: you're bad. Sample size: one."
-        '3': Conclusive experiment. I forgot what I wanted to prove.
+        "1": "Experiment result: you lose. I knew it, I wrote it down."
+        "2": "Statistically significant result: you're bad. Sample size: one."
+        "3": Conclusive experiment. I forgot what I wanted to prove.
       lose:
-        '1': Fascinating. I've lost. I'll call it "a sample".
-        '2': Defeat recorded. Filing it with my keys. Somewhere.
-        '3': I lost? Good, I'd forgotten how to win.
+        "1": Fascinating. I've lost. I'll call it "a sample".
+        "2": Defeat recorded. Filing it with my keys. Somewhere.
+        "3": I lost? Good, I'd forgotten how to win.
       hit:
-        '1': 'Observation #1: it hits. Noting it down.'
-        '2': My sample bites! That's in the protocol, I think.
-        '3': 'Hypothesis: the more he hits, the less you stay standing.'
+        "1": "Observation #1: it hits. Noting it down."
+        "2": My sample bites! That's in the protocol, I think.
+        "3": "Hypothesis: the more he hits, the less you stay standing."
       hurt:
-        '1': Ouch, that's my sample! Don't throw it away, it's fragile.
-        '2': 'Noting: "it hurts". Fascinating.'
-        '3': Did my assistant see that? No, he left in 2019.
+        "1": Ouch, that's my sample! Don't throw it away, it's fragile.
+        "2": 'Noting: "it hurts". Fascinating.'
+        "3": Did my assistant see that? No, he left in 2019.
     bob:
       start: Yo! I'm wrecked but my Shlagémons did the dishes.
       ko: Not my Shlagémon! He owed me money!
@@ -4304,559 +4358,862 @@ data:
       lose: Well done. Here, take this, it's all I've got. It smells a bit.
     pascal-proute:
       start:
-        '1': Are we still allowed to win? I'm just asking!
-        '2': One minute, I've got an editorial about you. It runs two hours, let's start.
-        '3': Don't interrupt me! I'M the one who interrupts here!
+        "1": Are we still allowed to win? I'm just asking!
+        "2": One minute, I've got an editorial about you. It runs two hours, let's start.
+        "3": Don't interrupt me! I'M the one who interrupts here!
       ko:
-        '1': Cut his mic! He cheated, it's immigration's fault!
-        '2': You can't say anything anymore! Not even "ouch" on air!
-        '3': This incident is linked to immigration, I'm sure. Looking for the link.
+        "1": Cut his mic! He cheated, it's immigration's fault!
+        "2": You can't say anything anymore! Not even "ouch" on air!
+        "3": This incident is linked to immigration, I'm sure. Looking for the link.
       you:
-        '1': I told you so! I told you so! Going to commercials!
-        '2': I said it yesterday, the day before, and last week! Ad break!
-        '3': Crime story! And not a word from the left! Cutting to the weather.
+        "1": I told you so! I told you so! Going to commercials!
+        "2": I said it yesterday, the day before, and last week! Ad break!
+        "3": Crime story! And not a word from the left! Cutting to the weather.
       lose:
-        '1': It's staged! It's 38 degrees out, of course I'm out cold.
-        '2': I'm sanctioned by the regulator now, is that it? I knew it!
-        '3': They beat me because I tell the truth. I'll repeat it for two hours.
+        "1": It's staged! It's 38 degrees out, of course I'm out cold.
+        "2": I'm sanctioned by the regulator now, is that it? I knew it!
+        "3": They beat me because I tell the truth. I'll repeat it for two hours.
       hit:
-        '1': That's what I call security! At last! You saw it live!
-        '2': Are we still allowed to win? I'm asking while I'm hitting!
-        '3': 'I said it three hundred times on air: you have to hit hard!'
+        "1": That's what I call security! At last! You saw it live!
+        "2": Are we still allowed to win? I'm asking while I'm hitting!
+        "3": "I said it three hundred times on air: you have to hit hard!"
       hurt:
-        '1': Cut your Shlagémon's mic! He's biased!
-        '2': You can't do anything to my Shlagémon in this country anymore!
-        '3': That's a drift! I'm flagging it to my guests!
+        "1": Cut your Shlagémon's mic! He's biased!
+        "2": You can't do anything to my Shlagémon in this country anymore!
+        "3": That's a drift! I'm flagging it to my guests!
     androu-tarte:
       start:
-        '1': Top G against a little guy. Is your mindset 49.99 a month?
-        '2': I'm in Romania, you're below. That's the hierarchy, buddy.
-        '3': 'My cigar, my car, my muscles. You: a chair. Top G.'
+        "1": Top G against a little guy. Is your mindset 49.99 a month?
+        "2": I'm in Romania, you're below. That's the hierarchy, buddy.
+        "3": "My cigar, my car, my muscles. You: a chair. Top G."
       ko:
-        '1': The Matrix struck! I never say "ouch", I say "grind"!
-        '2': My Shlagémon went down? He didn't pay the mindset subscription.
-        '3': The Matrix is jealous of me. My Shlagémon is a victim.
+        "1": The Matrix struck! I never say "ouch", I say "grind"!
+        "2": My Shlagémon went down? He didn't pay the mindset subscription.
+        "3": The Matrix is jealous of me. My Shlagémon is a victim.
       you:
-        '1': You lose because you don't have the course. It's 49.99.
-        '2': No course, no victory. Go to my site, it's 49.99.
-        '3': Real men win. You're in the back seat. Top G!
+        "1": You lose because you don't have the course. It's 49.99.
+        "2": No course, no victory. Go to my site, it's 49.99.
+        "3": Real men win. You're in the back seat. Top G!
       lose:
-        '1': It's the Matrix. It's all on them. And on my lawyer.
-        '2': This never happened. I'm posting a video where I won.
-        '3': I lost because of a conspiracy. Send me 49.99 for my lawyer.
+        "1": It's the Matrix. It's all on them. And on my lawyer.
+        "2": This never happened. I'm posting a video where I won.
+        "3": I lost because of a conspiracy. Send me 49.99 for my lawyer.
       hit:
-        '1': Grind! That's the winner's mindset for $49.99 a month!
-        '2': No mercy in the Matrix, kid! Except for my subscribers.
-        '3': 'Look at that: discipline, strength, and three cigars a day.'
+        "1": Grind! That's the winner's mindset for $49.99 a month!
+        "2": No mercy in the Matrix, kid! Except for my subscribers.
+        "3": "Look at that: discipline, strength, and three cigars a day."
       hurt:
-        '1': That's the Matrix attacking! I feel nothing, I feel pain!
-        '2': A real man doesn't say "ouch". He says it in a video, paid.
-        '3': My brother, did you see that? My brother? He's with the judge.
+        "1": That's the Matrix attacking! I feel nothing, I feel pain!
+        "2": A real man doesn't say "ouch". He says it in a video, paid.
+        "3": My brother, did you see that? My brother? He's with the judge.
     charles-manoir:
       start:
-        '1': Do you hear that voice? It says the full moon is mine.
-        '2': Do you hear? The vibration says you're lost. I'm just here.
-        '3': The family is waiting at the door. They're many. They're patient.
+        "1": Do you hear that voice? It says the full moon is mine.
+        "2": Do you hear? The vibration says you're lost. I'm just here.
+        "3": The family is waiting at the door. They're many. They're patient.
       ko:
-        '1': My vibrations... they coil... they coil... ouch.
-        '2': My Shlagémon goes to the full moon. He'll be back. I said so.
-        '3': He did nothing. Someone else decided. I was sleeping.
+        "1": My vibrations... they coil... they coil... ouch.
+        "2": My Shlagémon goes to the full moon. He'll be back. I said so.
+        "3": He did nothing. Someone else decided. I was sleeping.
       you:
-        '1': Perched, you are perched. And way down. The view's lovely up there.
-        '2': You fell, my child. Peace and love. Mostly peace.
-        '3': I did nothing, I only whispered. Someone else won.
+        "1": Perched, you are perched. And way down. The view's lovely up there.
+        "2": You fell, my child. Peace and love. Mostly peace.
+        "3": I did nothing, I only whispered. Someone else won.
       lose:
-        '1': The vibration turned. Peace and love, my child. Mostly peace.
-        '2': I lose, but my disciples will win in my place. They're everywhere.
-        '3': It's not a defeat, it's a long prison. I'm calm.
+        "1": The vibration turned. Peace and love, my child. Mostly peace.
+        "2": I lose, but my disciples will win in my place. They're everywhere.
+        "3": It's not a defeat, it's a long prison. I'm calm.
       hit:
-        '1': I don't hit. My Shlagémon hits. I merely suggest.
-        '2': Helter Skelter, my child. Everything's about to come down.
-        '3': Your hair, your vibrations... it twists. Beautiful, isn't it?
+        "1": I don't hit. My Shlagémon hits. I merely suggest.
+        "2": Helter Skelter, my child. Everything's about to come down.
+        "3": Your hair, your vibrations... it twists. Beautiful, isn't it?
       hurt:
-        '1': It hurts... but it's the vibration. It's like that, it twists.
-        '2': I got hit without touching anyone. Strange, isn't it?
-        '3': The disciples will say it was you. They always do that for me.
+        "1": It hurts... but it's the vibration. It's like that, it twists.
+        "2": I got hit without touching anyone. Strange, isn't it?
+        "3": The disciples will say it was you. They always do that for me.
     donald-trompe:
       start:
-        '1': I'm going to win. I always win. It's huge, nobody does it better.
-        '2': I'm going to beat you like nobody's ever beaten. My wall is bigger than your team.
-        '3': Mexico is paying for this fight. They don't know yet. Let's go!
+        "1": I'm going to win. I always win. It's huge, nobody does it better.
+        "2": I'm going to beat you like nobody's ever beaten. My wall is bigger than your team.
+        "3": Mexico is paying for this fight. They don't know yet. Let's go!
       ko:
-        '1': Fake news! My Shlagémon is the best, he just closed his eyes!
-        '2': My Shlagémon didn't fall! He lay down to save on taxes!
-        '3': Rigged! I demand a recount! Thousands of people are asking!
+        "1": Fake news! My Shlagémon is the best, he just closed his eyes!
+        "2": My Shlagémon didn't fall! He lay down to save on taxes!
+        "3": Rigged! I demand a recount! Thousands of people are asking!
       you:
-        '1': Huge defeat! For you! But it's rigged, of course.
-        '2': You lost, loser. Huge loser! The biggest in the world.
-        '3': A beautiful fight. The best. And you came out the worst. Sad!
+        "1": Huge defeat! For you! But it's rigged, of course.
+        "2": You lost, loser. Huge loser! The biggest in the world.
+        "3": A beautiful fight. The best. And you came out the worst. Sad!
       lose:
-        '1': Rigged! I won, nobody just wants to say it. Fake news.
-        '2': I won! The judges cheated, but I won. 34 times.
-        '3': Presidential pardon! I'm pardoning myself. Fake news!
+        "1": Rigged! I won, nobody just wants to say it. Fake news.
+        "2": I won! The judges cheated, but I won. 34 times.
+        "3": Presidential pardon! I'm pardoning myself. Fake news!
       hit:
-        '1': Huge! Nobody ever landed a hit like that. People are crying.
-        '2': A tariff on your HP. You pay. Actually, it's your voters.
-        '3': Best hit in history. The biggest. Really, Sir.
+        "1": Huge! Nobody ever landed a hit like that. People are crying.
+        "2": A tariff on your HP. You pay. Actually, it's your voters.
+        "3": Best hit in history. The biggest. Really, Sir.
       hurt:
-        '1': Fake news! That hit never happened. I have the videos, they're rigged.
-        '2': What a pathetic hit. A disgrace. I've been convicted for less.
-        '3': It hurts, but it's rigged, so it doesn't count.
+        "1": Fake news! That hit never happened. I have the videos, they're rigged.
+        "2": What a pathetic hit. A disgrace. I've been convicted for less.
+        "3": It hurts, but it's rigged, so it doesn't count.
     elisabeth-borgne:
       start:
-        '1': I take note of your challenge. Battle reform is necessary.
-        '2': I take note of your presence. I take note of everything. I change nothing.
-        '3': Within the framework of this fight, the reform is necessary. Please wait.
+        "1": I take note of your challenge. Battle reform is necessary.
+        "2": I take note of your presence. I take note of everything. I change nothing.
+        "3": Within the framework of this fight, the reform is necessary. Please wait.
       ko:
-        '1': Noted. I'm using 49.3, it'll pass without a vote.
-        '2': My Shlagémon is down. Noted. I'm retiring him. At 64.
-        '3': An incident. I'm sending it back to committee. They'll deliberate long.
+        "1": Noted. I'm using 49.3, it'll pass without a vote.
+        "2": My Shlagémon is down. Noted. I'm retiring him. At 64.
+        "3": An incident. I'm sending it back to committee. They'll deliberate long.
       you:
-        '1': In the context of this fight, you lost. I have no feelings about it.
-        '2': Your Shlagémon is down. I have no emotion. I note its departure.
-        '3': The reform has passed. You weren't consulted. That's normal.
+        "1": In the context of this fight, you lost. I have no feelings about it.
+        "2": Your Shlagémon is down. I have no emotion. I note its departure.
+        "3": The reform has passed. You weren't consulted. That's normal.
       lose:
-        '1': I take note of my defeat. I ask you to work until 64.
-        '2': I take note of my defeat. I've been thanked. By the one I served.
-        '3': They're retiring me? Noted. I'd planned 64 for others.
+        "1": I take note of my defeat. I ask you to work until 64.
+        "2": I take note of my defeat. I've been thanked. By the one I served.
+        "3": They're retiring me? Noted. I'd planned 64 for others.
       hit:
-        '1': That hit was forced through. No vote. Noted.
-        '2': I note this hit is compliant. I'm submitting it under 49.3.
-        '3': You'll have to work until 64 to withstand a hit like that.
+        "1": That hit was forced through. No vote. Noted.
+        "2": I note this hit is compliant. I'm submitting it under 49.3.
+        "3": You'll have to work until 64 to withstand a hit like that.
       hurt:
-        '1': I take note of this hit. I feel nothing. I note, that's all.
-        '2': A no-confidence motion? No? Pity, I'd have appreciated it.
-        '3': That hit hasn't been voted. It's therefore void. Please withdraw it.
+        "1": I take note of this hit. I feel nothing. I note, that's all.
+        "2": A no-confidence motion? No? Pity, I'd have appreciated it.
+        "3": That hit hasn't been voted. It's therefore void. Please withdraw it.
     elizabeth-homeless:
       start:
-        '1': One single drop of my Shlagémon and you're disrupted. ™
-        '2': One drop of your blood, and I beat you. I promise. You believe me, right?
-        '3': Deep voice, black turtleneck, perfect confidence. Get ready to be disrupted.
+        "1": One single drop of my Shlagémon and you're disrupted. ™
+        "2": One drop of your blood, and I beat you. I promise. You believe me, right?
+        "3": Deep voice, black turtleneck, perfect confidence. Get ready to be disrupted.
       ko:
-        '1': Revolutionary! He's never been hurt, it's the machine.
-        '2': My Shlagémon doesn't work anymore. It worked before. On paper.
-        '3': He was the victim of sabotage. I'll need nine billion to repair him.
+        "1": Revolutionary! He's never been hurt, it's the machine.
+        "2": My Shlagémon doesn't work anymore. It worked before. On paper.
+        "3": He was the victim of sabotage. I'll need nine billion to repair him.
       you:
-        '1': Your fight failed the test phase. Mine passed. Almost.
-        '2': You lost. I calculated it, on a device that doesn't exist.
-        '3': Negative result. It means you lost. No second drop needed.
+        "1": Your fight failed the test phase. Mine passed. Almost.
+        "2": You lost. I calculated it, on a device that doesn't exist.
+        "3": Negative result. It means you lost. No second drop needed.
       lose:
-        '1': My technology worked at 100%. That was a bug. In my cell.
-        '2': My technology worked. It's my cell that was wrong. In prison.
-        '3': I lose, but I raise funds on my defeat. Nine billion, you in?
+        "1": My technology worked at 100%. That was a bug. In my cell.
+        "2": My technology worked. It's my cell that was wrong. In prison.
+        "3": I lose, but I raise funds on my defeat. Nine billion, you in?
       hit:
-        '1': My hit runs 240 tests from a single drop. All passed. Almost.
-        '2': Revolutionary! No device was used in this hit. None remain.
-        '3': That's technology. It works. In my PowerPoint.
+        "1": My hit runs 240 tests from a single drop. All passed. Almost.
+        "2": Revolutionary! No device was used in this hit. None remain.
+        "3": That's technology. It works. In my PowerPoint.
       hurt:
-        '1': This hit is a false positive. My lab is categorical.
-        '2': Don't watch the demo! It's not ready! It never will be!
-        '3': Ouch, a fault? No, a feature. Disruptive.
+        "1": This hit is a false positive. My lab is categorical.
+        "2": Don't watch the demo! It's not ready! It never will be!
+        "3": Ouch, a fault? No, a feature. Disruptive.
     etron-muscle:
       start:
-        '1': Your Shlagémon is 420% less efficient. First principles, buddy.
-        '2': I'm buying your Shlagémon for $44 billion, then breaking it. First principles.
-        '3': Mars is next year. Your Shlagémon is already obsolete.
+        "1": Your Shlagémon is 420% less efficient. First principles, buddy.
+        "2": I'm buying your Shlagémon for $44 billion, then breaking it. First principles.
+        "3": Mars is next year. Your Shlagémon is already obsolete.
       ko:
-        '1': It was a test! I'm firing my Shlagémon with a chainsaw!
-        '2': It was a test! My Shlagémon is under subscription. It reactivates for $8.
-        '3': Technical failure! I'm firing the Shlagémon with a chainsaw. Live.
+        "1": It was a test! I'm firing my Shlagémon with a chainsaw!
+        "2": It was a test! My Shlagémon is under subscription. It reactivates for $8.
+        "3": Technical failure! I'm firing the Shlagémon with a chainsaw. Live.
       you:
-        '1': Ha! Disruptive! I'm laughing alone. Mars is next year.
-        '2': "Your Shlagémon: fired. Thanks for your service. I'll block you."
-        '3': Haha! Disruption! I'm laughing alone. As usual.
+        "1": Ha! Disruptive! I'm laughing alone. Mars is next year.
+        "2": "Your Shlagémon: fired. Thanks for your service. I'll block you."
+        "3": Haha! Disruption! I'm laughing alone. As usual.
       lose:
-        '1': It was a test! My Shlagémon was designed to lose. Disruptive.
-        '2': It was a test. I never lose, I test. There are flaws.
-        '3': I'm banning myself from this fight. Mars is next year.
+        "1": It was a test! My Shlagémon was designed to lose. Disruptive.
+        "2": It was a test. I never lose, I test. There are flaws.
+        "3": I'm banning myself from this fight. Mars is next year.
       hit:
-        '1': This hit is 420% more efficient than yours. I never check.
-        '2': A chainsaw! I'm firing your HP. Maximum efficiency!
-        '3': Meme! Haha! A hit. Nobody laughs, it's a test.
+        "1": This hit is 420% more efficient than yours. I never check.
+        "2": A chainsaw! I'm firing your HP. Maximum efficiency!
+        "3": Meme! Haha! A hit. Nobody laughs, it's a test.
       hurt:
-        '1': I'm banning that hit! It has no verified account!
-        '2': It was a test, one hit fewer for my Shlagémon. Disruptive.
-        '3': They're mocking me online? I'll buy the network.
+        "1": I'm banning that hit! It has no verified account!
+        "2": It was a test, one hit fewer for my Shlagémon. Disruptive.
+        "3": They're mocking me online? I'll buy the network.
     glandhi:
       start:
-        '1': I am peace. I am love. And I need a witness for my chastity.
-        '2': I am peace. I am love. I'm also very calm, in bed, with witnesses.
-        '3': Non-violence is my path. My Shlagémon is more nuanced.
+        "1": I am peace. I am love. And I need a witness for my chastity.
+        "2": I am peace. I am love. I'm also very calm, in bed, with witnesses.
+        "3": Non-violence is my path. My Shlagémon is more nuanced.
       ko:
-        '1': I am peace... I AM ANGER! I am peace. Ouch.
-        '2': My Shlagémon fell. Peace. Love. Anger. I'm fasting three minutes.
-        '3': I am peace... but I'll hate you quietly, in a loincloth.
+        "1": I am peace... I AM ANGER! I am peace. Ouch.
+        "2": My Shlagémon fell. Peace. Love. Anger. I'm fasting three minutes.
+        "3": I am peace... but I'll hate you quietly, in a loincloth.
       you:
-        '1': Non-violence is when I win. Got it?
-        '2': You lost. It's non-violence. It still claims victims.
-        '3': I forgive you. It counts as one more hit. Namaste.
+        "1": Non-violence is when I win. Got it?
+        "2": You lost. It's non-violence. It still claims victims.
+        "3": I forgive you. It counts as one more hit. Namaste.
       lose:
-        '1': Peace, peace, peace. But inside my head, I am very angry.
-        '2': I lost, and it's peace. But in my head, I'm planning a march.
-        '3': I fast until you apologize. For you, it's just the beginning.
+        "1": Peace, peace, peace. But inside my head, I am very angry.
+        "2": I lost, and it's peace. But in my head, I'm planning a march.
+        "3": I fast until you apologize. For you, it's just the beginning.
       hit:
-        '1': I'm peace. But this hit is love. With fists.
-        '2': Ahimsa! It means "no violence". Except for you, it doesn't count.
-        '3': The hunger strike gives me strength. I snacked, but I hit hard.
+        "1": I'm peace. But this hit is love. With fists.
+        "2": Ahimsa! It means "no violence". Except for you, it doesn't count.
+        "3": The hunger strike gives me strength. I snacked, but I hit hard.
       hurt:
-        '1': It hurts... I am peace... I am OUCH! I am peace.
-        '2': My Shlagémon practices passive non-violence. Except when he suffers.
-        '3': You don't hit a saint! Even when he wrote... unfortunate letters.
+        "1": It hurts... I am peace... I am OUCH! I am peace.
+        "2": My Shlagémon practices passive non-violence. Except when he suffers.
+        "3": You don't hit a saint! Even when he wrote... unfortunate letters.
     jk-ralwing:
       start:
-        '1': 'Just a polite reminder before we start: they want to silence me.'
-        '2': I just want to say one thing, and you'll call me everything again. Let's begin.
-        '3': I believe in dragons, elves, flying brooms. But not in your arguments.
+        "1": "Just a polite reminder before we start: they want to silence me."
+        "2": I just want to say one thing, and you'll call me everything again. Let's begin.
+        "3": I believe in dragons, elves, flying brooms. But not in your arguments.
       ko:
-        '1': They want to silence me! 14 million people know it!
-        '2': My Shlagémon fell. I say nothing. Actually, a forty-tweet thread.
-        '3': They silence me! My Shlagémon doesn't even talk anymore!
+        "1": They want to silence me! 14 million people know it!
+        "2": My Shlagémon fell. I say nothing. Actually, a forty-tweet thread.
+        "3": They silence me! My Shlagémon doesn't even talk anymore!
       you:
-        '1': Now that's magic. Your Shlagémon, however, doesn't really exist.
-        '2': You lost. I won't say why. I'll say it in a thread.
-        '3': It's magic. You didn't win because you don't really exist.
+        "1": Now that's magic. Your Shlagémon, however, doesn't really exist.
+        "2": You lost. I won't say why. I'll say it in a thread.
+        "3": It's magic. You didn't win because you don't really exist.
       lose:
-        '1': They want to silence me. I'm going to write a thread. It'll be very long.
-        '2': I've been reduced to silence. In front of fourteen million people.
-        '3': I lost, but I won. Don't ask me to explain.
+        "1": They want to silence me. I'm going to write a thread. It'll be very long.
+        "2": I've been reduced to silence. In front of fourteen million people.
+        "3": I lost, but I won. Don't ask me to explain.
       hit:
-        '1': A spell! Well, a slightly transphobic one.
-        '2': I hit, and I tweet right away. Fourteen million people are watching.
-        '3': Accio damage! It works better than my last novels.
+        "1": A spell! Well, a slightly transphobic one.
+        "2": I hit, and I tweet right away. Fourteen million people are watching.
+        "3": Accio damage! It works better than my last novels.
       hurt:
-        '1': They want to silence me! My Shlagémon is a symbol!
-        '2': I'll write a long thread about that hit. It'll be very long.
-        '3': I'm a victim! I'm not, but I am anyway.
+        "1": They want to silence me! My Shlagémon is a symbol!
+        "2": I'll write a long thread about that hit. It'll be very long.
+        "3": I'm a victim! I'm not, but I am anyway.
     labbe-biere:
       start:
-        '1': Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
-        '2': Come, my child. I bless you before the fight. Stay close.
-        '3': My cape is warm, my beret is soft. Fear not.
+        "1": Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
+        "2": Come, my child. I bless you before the fight. Stay close.
+        "3": My cape is warm, my beret is soft. Fear not.
       ko:
-        '1': Good Lord! Mercy for the less fortunate! Especially me!
-        '2': My Shlagémon fell. Forgive me. I pray for his soul. And mine.
-        '3': God is good, my child. A little less so with me today.
+        "1": Good Lord! Mercy for the less fortunate! Especially me!
+        "2": My Shlagémon fell. Forgive me. I pray for his soul. And mine.
+        "3": God is good, my child. A little less so with me today.
       you:
-        '1': May goodness be with you. And may my Shlagémon... forgive you.
-        '2': May peace be with you. And silence be with me.
-        '3': You fell, my child. Come, I'll lift you. Tell no one.
+        "1": May goodness be with you. And may my Shlagémon... forgive you.
+        "2": May peace be with you. And silence be with me.
+        "3": You fell, my child. Come, I'll lift you. Tell no one.
       lose:
-        '1': I bless you, my child. Next time, be careful.
-        '2': I bless you. Please don't talk about me to journalists.
-        '3': I lost, but charity always wins. Don't look at my files.
+        "1": I bless you, my child. Next time, be careful.
+        "2": I bless you. Please don't talk about me to journalists.
+        "3": I lost, but charity always wins. Don't look at my files.
       hit:
-        '1': This hit is charity, my child. Receive it with humility.
-        '2': I give a lot to the poorest. Mostly blows.
-        '3': May kindness descend upon you. And my Shlagémon with it.
+        "1": This hit is charity, my child. Receive it with humility.
+        "2": I give a lot to the poorest. Mostly blows.
+        "3": May kindness descend upon you. And my Shlagémon with it.
       hurt:
-        '1': Mercy! I'm an old man, you don't hit a saint!
-        '2': It burns like hell. I'll pray for you, child. And for my file.
-        '3': Who searched my archives? My Shlagémon did nothing!
+        "1": Mercy! I'm an old man, you don't hit a saint!
+        "2": It burns like hell. I'll pray for you, child. And for my file.
+        "3": Who searched my archives? My Shlagémon did nothing!
     marcon:
       start:
-        '1': At the same time, I'm neither right nor left. I win. First in line.
-        '2': At the same time, I'll explain the fight before we start. Three hours, roughly.
-        '3': First of the rope! You're on the platform. Cross the street, you'll find an easier fight.
+        "1": At the same time, I'm neither right nor left. I win. First in line.
+        "2": At the same time, I'll explain the fight before we start. Three hours, roughly.
+        "3": First of the rope! You're on the platform. Cross the street, you'll find an easier fight.
       ko:
-        '1': You just have to cross the street to find another Shlagémon.
-        '2': I prefer "reformed". My Shlagémon is reformed.
-        '3': Cross the street, there's another Shlagémon. I'll wait.
+        "1": You just have to cross the street to find another Shlagémon.
+        "2": I prefer "reformed". My Shlagémon is reformed.
+        "3": Cross the street, there's another Shlagémon. I'll wait.
       you:
-        '1': I listened to you. For three hours. I was the one talking.
-        '2': You lost, but at the same time you also gained experience. A tiny bit.
-        '3': I listened to you lose. It was long, but useful for me.
+        "1": I listened to you. For three hours. I was the one talking.
+        "2": You lost, but at the same time you also gained experience. A tiny bit.
+        "3": I listened to you lose. It was long, but useful for me.
       lose:
-        '1': "Disruptive! I don't lose: I reform my defeat. With 49.3."
-        '2': "I didn't lose: I pushed it through with 49.3, no vote."
-        '3': No defeat. Victory disruption. First of the rope, always.
+        "1": "Disruptive! I don't lose: I reform my defeat. With 49.3."
+        "2": "I didn't lose: I pushed it through with 49.3, no vote."
+        "3": No defeat. Victory disruption. First of the rope, always.
       hit:
-        '1': "That's trickle-down: I hit from above, it lands on you."
-        '2': I'm disruptive, I'm reforming your hit points.
-        '3': You're nothing, kid. Well, not yet. One more hit.
+        "1": "That's trickle-down: I hit from above, it lands on you."
+        "2": I'm disruptive, I'm reforming your hit points.
+        "3": You're nothing, kid. Well, not yet. One more hit.
       hurt:
-        '1': I listened to you. It still hurts. I'm reforming.
-        '2': The Shlagémon isn't trickling enough HP, I've said it for a while.
-        '3': A crazy amount of cash for that hit. Noted.
+        "1": I listened to you. It still hurts. I'm reforming.
+        "2": The Shlagémon isn't trickling enough HP, I've said it for a while.
+        "3": A crazy amount of cash for that hit. Noted.
     marine-lahaine:
       start:
-        '1': As a matter of common sense, I'm escorting you to the exit. It's a priority.
-        '2': Hello. For common sense, I invite you to leave the arena. Politely.
-        '3': I have nothing against you. I just want a "home-grown" fight.
+        "1": As a matter of common sense, I'm escorting you to the exit. It's a priority.
+        "2": Hello. For common sense, I invite you to leave the arena. Politely.
+        "3": I have nothing against you. I just want a "home-grown" fight.
       ko:
-        '1': My Shlagémon is homegrown. He didn't deserve that. Neither did my computer.
-        '2': "My Shlagémon fell: it's Europe, obviously. For once I'm citing it."
-        '3': It's not a failure. It's a missing parliamentary assistant.
+        "1": My Shlagémon is homegrown. He didn't deserve that. Neither did my computer.
+        "2": "My Shlagémon fell: it's Europe, obviously. For once I'm citing it."
+        "3": It's not a failure. It's a missing parliamentary assistant.
       you:
-        '1': The French have voted. And they said you should lose. I'll escort you.
-        '2': You see, the people have spoken. I listened, in the background.
-        '3': I didn't win, I "escorted". It's very different.
+        "1": The French have voted. And they said you should lose. I'll escort you.
+        "2": You see, the people have spoken. I listened, in the background.
+        "3": I didn't win, I "escorted". It's very different.
       lose:
-        '1': I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail.
-        '2': My defeat is a political sentence. I've appealed. Obviously.
-        '3': I lose, but I keep my bracelet. It's pretty, isn't it?
+        "1": I'd rather lose fair and square than win with Europe's money. Sorry, that's a detail.
+        "2": My defeat is a political sentence. I've appealed. Obviously.
+        "3": I lose, but I keep my bracelet. It's pretty, isn't it?
       hit:
-        '1': 'National priority: that hit is French.'
-        '2': I'm not hitting, I'm escorting you to the exit.
-        '3': Common sense is to hit before being hit. I never said that.
+        "1": "National priority: that hit is French."
+        "2": I'm not hitting, I'm escorting you to the exit.
+        "3": Common sense is to hit before being hit. I never said that.
       hurt:
-        '1': Someone hit my Shlagémon? That's persecution, obviously.
-        '2': I'd rather not comment on that hit. I'll write to a judge.
-        '3': The French are hurting, and they know who to blame. Not me, of course.
+        "1": Someone hit my Shlagémon? That's persecution, obviously.
+        "2": I'd rather not comment on that hit. I'll write to a judge.
+        "3": The French are hurting, and they know who to blame. Not me, of course.
     monique-cerisier:
       start:
-        '1': Hello dear. Come sit down, please. I made cookies.
-        '2': Hello, dear. Could you help me down to the cellar, please?
-        '3': Come in, come in. I'll put the kettle on. We've got all the time.
+        "1": Hello dear. Come sit down, please. I made cookies.
+        "2": Hello, dear. Could you help me down to the cellar, please?
+        "3": Come in, come in. I'll put the kettle on. We've got all the time.
       ko:
-        '1': Oh, dear... It's nothing, really. It's nothing.
-        '2': My Shlagémon is sleeping, that's all. He's fine. I'll put him in the cellar.
-        '3': Oh, it's nothing, dear. Children always get back up.
+        "1": Oh, dear... It's nothing, really. It's nothing.
+        "2": My Shlagémon is sleeping, that's all. He's fine. I'll put him in the cellar.
+        "3": Oh, it's nothing, dear. Children always get back up.
       you:
-        '1': Gently, dear. Gently. You mustn't be afraid.
-        '2': Don't worry, dear. The cellar is heated. You'll be fine.
-        '3': You lost. Stay for dinner, please. It won't take you long.
+        "1": Gently, dear. Gently. You mustn't be afraid.
+        "2": Don't worry, dear. The cellar is heated. You'll be fine.
+        "3": You lost. Stay for dinner, please. It won't take you long.
       lose:
-        '1': Oh, you won. You're so kind. Would you like a cookie, please?
-        '2': You won, dear! Would you walk me back down to the cellar?
-        '3': Well done, dear. I'll give you my address. For next time.
+        "1": Oh, you won. You're so kind. Would you like a cookie, please?
+        "2": You won, dear! Would you walk me back down to the cellar?
+        "3": Well done, dear. I'll give you my address. For next time.
       hit:
-        '1': Oh, sorry, dear. I'm clumsy, it's my Shlagémon.
-        '2': A little hit, a tiny one. It's for your own good, you'll see.
-        '3': Come closer, please. My Shlagémon doesn't bite. Not always.
+        "1": Oh, sorry, dear. I'm clumsy, it's my Shlagémon.
+        "2": A little hit, a tiny one. It's for your own good, you'll see.
+        "3": Come closer, please. My Shlagémon doesn't bite. Not always.
       hurt:
-        '1': Oh! Dear, that's not nice. But I forgive you, of course.
-        '2': It doesn't matter, it doesn't matter... we'll need to talk, though.
-        '3': I'll tell my husband. He's in the cellar. He'll be delighted.
+        "1": Oh! Dear, that's not nice. But I forgive you, of course.
+        "2": It doesn't matter, it doesn't matter... we'll need to talk, though.
+        "3": I'll tell my husband. He's in the cellar. He'll be delighted.
     norman:
       start:
-        '1': Hey everyone! Today we're doing a battle together. No panic.
-        '2': "Hey everyone! Today's challenge: a fight with me. You can stay over after."
-        '3': Welcome to my channel! I'm Norman, and how old are you exactly?
+        "1": Hey everyone! Today we're doing a battle together. No panic.
+        "2": "Hey everyone! Today's challenge: a fight with me. You can stay over after."
+        "3": Welcome to my channel! I'm Norman, and how old are you exactly?
       ko:
-        '1': Oh yeah... is that dismissed too? No? Oh.
-        '2': Oh no, not that! I've been held in custody for less than this!
-        '3': Case dismissed on this too? I need to check.
+        "1": Oh yeah... is that dismissed too? No? Oh.
+        "2": Oh no, not that! I've been held in custody for less than this!
+        "3": Case dismissed on this too? I need to check.
       you:
-        '1': Relax, it's a big-brother fight. Nothing weird here.
-        '2': That's 3,000 views on that alone. Subscribe, big guy.
-        '3': Are you following me online? No? You should. I'll DM you.
+        "1": Relax, it's a big-brother fight. Nothing weird here.
+        "2": That's 3,000 views on that alone. Subscribe, big guy.
+        "3": Are you following me online? No? You should. I'll DM you.
       lose:
-        '1': Hey everyone, today I lost. Subscribe, leave a like.
-        '2': Hey everyone, that's a scripted defeat. I promise.
-        '3': Well. There's been an investigation. A defeat isn't worse.
+        "1": Hey everyone, today I lost. Subscribe, leave a like.
+        "2": Hey everyone, that's a scripted defeat. I promise.
+        "3": Well. There's been an investigation. A defeat isn't worse.
       hit:
-        '1': Oh yeah, that hits! Don't forget to like, buddy.
-        '2': That's quality content, leave a comment!
-        '3': 'My Shlagémons are like my fans: they come from everywhere.'
+        "1": Oh yeah, that hits! Don't forget to like, buddy.
+        "2": That's quality content, leave a comment!
+        "3": "My Shlagémons are like my fans: they come from everywhere."
       hurt:
-        '1': Ouch! That'll be cut in the edit!
-        '2': He's hurt? That stays between us, right? As usual.
-        '3': Hey it's fine, we're friends, we can hit each other.
+        "1": Ouch! That'll be cut in the edit!
+        "2": He's hurt? That stays between us, right? As usual.
+        "3": Hey it's fine, we're friends, we can hit each other.
     picassos:
       start:
-        '1': I'm going to make you my masterpiece. Blue period, guaranteed.
-        '2': You're my new canvas. Stay still, I'll ruin you beautifully.
-        '3': My studio is open, my muses have left. You'll be the next one.
+        "1": I'm going to make you my masterpiece. Blue period, guaranteed.
+        "2": You're my new canvas. Stay still, I'll ruin you beautifully.
+        "3": My studio is open, my muses have left. You'll be the next one.
       ko:
-        '1': My Shlagémon is my masterpiece! Who damaged him?!
-        '2': My model is down! Who dared damage my muse?!
-        '3': A masterpiece dies. I replace it with a younger canvas.
+        "1": My Shlagémon is my masterpiece! Who damaged him?!
+        "2": My model is down! Who dared damage my muse?!
+        "3": A masterpiece dies. I replace it with a younger canvas.
       you:
-        '1': "You're my work now. Cubism: all in pieces."
-        '2': You're down, my work. I'm signing you at bottom right.
-        '3': My muses remember me for this. You'll remember it too.
+        "1": "You're my work now. Cubism: all in pieces."
+        "2": You're down, my work. I'm signing you at bottom right.
+        "3": My muses remember me for this. You'll remember it too.
       lose:
-        '1': My defeat is a work of art. It's worth more than your victory. Frame it.
-        '2': My defeat is already on show in the museum. Free entry for you.
-        '3': I lose? Art forgives everything. Even me.
+        "1": My defeat is a work of art. It's worth more than your victory. Frame it.
+        "2": My defeat is already on show in the museum. Free entry for you.
+        "3": I lose? Art forgives everything. Even me.
       hit:
-        '1': 'A brushstroke! Cubism: I take you apart in pieces.'
-        '2': Rose period! Well, it's the pink of your cheek after the slap.
-        '3': I sign this work. It'll be worth millions. Not for you.
+        "1": "A brushstroke! Cubism: I take you apart in pieces."
+        "2": Rose period! Well, it's the pink of your cheek after the slap.
+        "3": I sign this work. It'll be worth millions. Not for you.
       hurt:
-        '1': You're damaging me? A masterpiece? The muses all said it before you.
-        '2': Ouch! A critique! Don't mention it again, I'm a genius.
-        '3': My Shlagémon bleeds. I'll make a painting of it. Blue period.
+        "1": You're damaging me? A masterpiece? The muses all said it before you.
+        "2": Ouch! A critique! Don't mention it again, I'm a genius.
+        "3": My Shlagémon bleeds. I'll make a painting of it. Blue period.
     siphanus:
       start:
-        '1': EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
-        '2': EXCLUSIVE! The fight of your life! Or not, I didn't check! Drop a like!
-        '3': You won't BELIEVE it! My Shlagémon is $12.99 in my shop!
+        "1": EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
+        "2": EXCLUSIVE! The fight of your life! Or not, I didn't check! Drop a like!
+        "3": You won't BELIEVE it! My Shlagémon is $12.99 in my shop!
       ko:
-        '1': It's CONFIRMED (or not)! My sources say my Shlagémon is fine!
-        '2': My Shlagémon is KO! I refund nobody. Code SIPHANUS, 5% off.
-        '3': 'EXCLUSIVE: my Shlagémon fell! My sources already deny it.'
+        "1": It's CONFIRMED (or not)! My sources say my Shlagémon is fine!
+        "2": My Shlagémon is KO! I refund nobody. Code SIPHANUS, 5% off.
+        "3": "EXCLUSIVE: my Shlagémon fell! My sources already deny it."
       you:
-        '1': YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!
-        '2': "It's CONFIRMED: you lose! Subscribe, it's free (not)."
-        '3': You lost, like the next console I announced. Like!
+        "1": YOU LOSE! You won't believe it! Drop a like! Code SIPHANUS!
+        "2": "It's CONFIRMED: you lose! Subscribe, it's free (not)."
+        "3": You lost, like the next console I announced. Like!
       lose:
-        '1': "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
-        '2': 'NEWS: I lost but I say I won. My community believes me.'
-        '3': Your victory is FAKE! I'm making a video about your victory. Donation advised.
+        "1": "EXCLUSIVE: I lost! My sources say it's rigged! Code SIPHANUS!"
+        "2": "NEWS: I lost but I say I won. My community believes me."
+        "3": Your victory is FAKE! I'm making a video about your victory. Donation advised.
       hit:
-        '1': 'CONFIRMED (or not): it hurts! Code SIPHANUS for double damage!'
-        '2': "Thumbnail: open mouth, red arrow, you're down!"
-        '3': My sources say it'll hit again! My sources are me.
+        "1": "CONFIRMED (or not): it hurts! Code SIPHANUS for double damage!"
+        "2": "Thumbnail: open mouth, red arrow, you're down!"
+        "3": My sources say it'll hit again! My sources are me.
       hurt:
-        '1': He's hurt? That's exclusive news! Drop a like!
-        '2': My Shlagémon takes it like my subscribers do! Thanks, team!
-        '3': "Ouch! I'm making a video! Title: \"YOU WON'T BELIEVE THIS HIT\""
+        "1": He's hurt? That's exclusive news! Drop a like!
+        "2": My Shlagémon takes it like my subscribers do! Thanks, team!
+        "3": "Ouch! I'm making a video! Title: \"YOU WON'T BELIEVE THIS HIT\""
     thais-descufion:
       start:
-        '1': 'Girls, a real Shlagémon stays home. Course: 79 a month.'
-        '2': 'Girls, a fight is like a home: you submit to it. Course: $79 a month.'
-        '3': I don't work, I'm at home. In front of my three cameras, all day.
+        "1": "Girls, a real Shlagémon stays home. Course: 79 a month."
+        "2": "Girls, a fight is like a home: you submit to it. Course: $79 a month."
+        "3": I don't work, I'm at home. In front of my three cameras, all day.
       ko:
-        '1': Our nature is not getting hit. I'm off to film a story.
-        '2': My Shlagémon is down. I'm a housewife, my husband handles it.
-        '3': You have to accept your fall, girls. And get up for the story.
+        "1": Our nature is not getting hit. I'm off to film a story.
+        "2": My Shlagémon is down. I'm a housewife, my husband handles it.
+        "3": You have to accept your fall, girls. And get up for the story.
       you:
-        '1': Girls, this is what happens when you work. Me, I stay home. In front of my camera.
-        '2': That's what happens when you work instead of staying home. $79, thanks.
-        '3': You lost, my dear. Come back when you have the premium subscription.
+        "1": Girls, this is what happens when you work. Me, I stay home. In front of my camera.
+        "2": That's what happens when you work instead of staying home. $79, thanks.
+        "3": You lost, my dear. Come back when you have the premium subscription.
       lose:
-        '1': "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
-        '2': Defeat is a mindset. Mine is $49 a month.
-        '3': I lost because I don't work. Well, I "don't" work.
+        "1": "Femininity is knowing how to lose. I don't work, I lose. Subscription: 49."
+        "2": Defeat is a mindset. Mine is $49 a month.
+        "3": I lost because I don't work. Well, I "don't" work.
       hit:
-        '1': "That's feminine softness! It's perfect. Promo code: SOFTNESS."
-        '2': Girls, here's how to hit without chipping your nail polish. Link in bio.
-        '3': Femininity is knowing how to land a hit. With grace, and a good frame.
+        "1": "That's feminine softness! It's perfect. Promo code: SOFTNESS."
+        "2": Girls, here's how to hit without chipping your nail polish. Link in bio.
+        "3": Femininity is knowing how to land a hit. With grace, and a good frame.
       hurt:
-        '1': Ouch! My makeup! I'll have to redo my story.
-        '2': That's nature speaking. But I already have a course on that.
-        '3': I'm a real woman, so I don't complain. I'm filming a video about it.
+        "1": Ouch! My makeup! I'll have to redo my story.
+        "2": That's nature speaking. But I already have a course on that.
+        "3": I'm a real woman, so I don't complain. I'm filming a video about it.
     vladimir-putain:
       start:
-        '1': This is not a battle. It is a special operation. Three days.
-        '2': It's not a fight. It's a rapprochement. In three days, it's settled.
-        '3': I came to take back what was mine. Your team, for instance.
+        "1": This is not a battle. It is a special operation. Three days.
+        "2": It's not a fight. It's a rapprochement. In three days, it's settled.
+        "3": I came to take back what was mine. Your team, for instance.
       ko:
-        '1': My Shlagémon went home. Through the window. Voluntarily.
-        '2': Historic withdrawal of my Shlagémon. A gesture of peace. No windows.
-        '3': My Shlagémon went back home. It was a choice. Mine.
+        "1": My Shlagémon went home. Through the window. Voluntarily.
+        "2": Historic withdrawal of my Shlagémon. A gesture of peace. No windows.
+        "3": My Shlagémon went back home. It was a choice. Mine.
       you:
-        '1': 'Referendum: 85% say you lose. This is self-defense.'
-        '2': "Your Shlagémon falls: it's a return home. Like everything else."
-        '3': Rapprochement complete. Your territory is now mine.
+        "1": "Referendum: 85% say you lose. This is self-defense."
+        "2": "Your Shlagémon falls: it's a return home. Like everything else."
+        "3": Rapprochement complete. Your territory is now mine.
       lose:
-        '1': It's not a defeat, it's a withdrawal. Historic. No windows.
-        '2': It's not a defeat. It's a strategic pause. Long. Very long.
-        '3': An arrest warrant? I don't travel anymore. It's my choice.
+        "1": It's not a defeat, it's a withdrawal. Historic. No windows.
+        "2": It's not a defeat. It's a strategic pause. Long. Very long.
+        "3": An arrest warrant? I don't travel anymore. It's my choice.
       hit:
-        '1': Special operation underway. No strike has taken place.
-        '2': It's defense. I'm defending my right to hit you.
-        '3': Your HP voted. 85% to leave.
+        "1": Special operation underway. No strike has taken place.
+        "2": It's defense. I'm defending my right to hit you.
+        "3": Your HP voted. 85% to leave.
       hurt:
-        '1': My Shlagémon is hurt? He fell out of the window. Voluntarily.
-        '2': A provocation! I respond with a referendum.
-        '3': That hit didn't happen. Journalists saying otherwise will have issues.
+        "1": My Shlagémon is hurt? He fell out of the window. Voluntarily.
+        "2": A provocation! I respond with a referendum.
+        "3": That hit didn't happen. Journalists saying otherwise will have issues.
     caillou:
       start:
-        '1': Yo, this is my street. Don't leave any hair on it, or I get mad.
-        '2': Yo, you're picking a fight on my street? You'd better wear a cap. Keep it on.
-        '3': How's it going? The wind tires me out. And your hair.
+        "1": Yo, this is my street. Don't leave any hair on it, or I get mad.
+        "2": Yo, you're picking a fight on my street? You'd better wear a cap. Keep it on.
+        "3": How's it going? The wind tires me out. And your hair.
       ko:
-        '1': You touched my Shlagémon! Now I'm gonna shave you!
-        '2': My Shlagémon lost his hair. Well, fur. I'm devastated.
-        '3': You touched my Shlagémon! Now I'm shaving your eyebrows!
+        "1": You touched my Shlagémon! Now I'm gonna shave you!
+        "2": My Shlagémon lost his hair. Well, fur. I'm devastated.
+        "3": You touched my Shlagémon! Now I'm shaving your eyebrows!
       you:
-        '1': Even when you lose, you've got hair. It drives me nuts.
-        '2': You lost, but you've got hair. It annoys me, it annoys me!
-        '3': Lost. Go home with your mop. I'm going back to the mirror.
+        "1": Even when you lose, you've got hair. It drives me nuts.
+        "2": You lost, but you've got hair. It annoys me, it annoys me!
+        "3": Lost. Go home with your mop. I'm going back to the mirror.
       lose:
-        '1': I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry.
-        '2': I lost, and you have hair. I'm calm. I'll cry quietly.
-        '3': Here, take my comb. It's no use to me. That's my life.
+        "1": I lost... and you've got hair. I'm calm. Very calm. I'm gonna cry.
+        "2": I lost, and you have hair. I'm calm. I'll cry quietly.
+        "3": Here, take my comb. It's no use to me. That's my life.
       hit:
-        '1': Right in the mop! That's what we do to hair!
-        '2': I'm calm. Very calm. My Shlagémon hits hair.
-        '3': One hit for each strand. There are many, it's insulting.
+        "1": Right in the mop! That's what we do to hair!
+        "2": I'm calm. Very calm. My Shlagémon hits hair.
+        "3": One hit for each strand. There are many, it's insulting.
       hurt:
-        '1': Not the head! It's all I've got that's precious!
-        '2': Ouch! My scalp is sensitive. To wind. To blows. To hair.
-        '3': Who threw that? You've got hair, I'm watching you.
+        "1": Not the head! It's all I've got that's precious!
+        "2": Ouch! My scalp is sensitive. To wind. To blows. To hair.
+        "3": Who threw that? You've got hair, I'm watching you.
     ondejeune:
       start:
-        '1': Yeah fighting is so lame. We're getting breakfast after, right?
-        '2': Yeah, okay, we fight? Totally. Make it quick, I'm hungry.
-        '3': You new? I'm the first champion, it's basically the tutorial.
+        "1": Yeah fighting is so lame. We're getting breakfast after, right?
+        "2": Yeah, okay, we fight? Totally. Make it quick, I'm hungry.
+        "3": You new? I'm the first champion, it's basically the tutorial.
       ko:
-        '1': No but it's insane! I hadn't finished my breakfast!
-        '2': My Shlagémon fell, totally lame. I need to eat something.
-        '3': My Shlagémon's just sleeping. I could use a nap too.
+        "1": No but it's insane! I hadn't finished my breakfast!
+        "2": My Shlagémon fell, totally lame. I need to eat something.
+        "3": My Shlagémon's just sleeping. I could use a nap too.
       you:
-        '1': You're so bad. I'm saying it for you. Coming to breakfast?
-        '2': You lost, wow. No biggie, come on, let's grab a bite.
-        '3': I win and I'm not even happy. I want my breakfast.
+        "1": You're so bad. I'm saying it for you. Coming to breakfast?
+        "2": You lost, wow. No biggie, come on, let's grab a bite.
+        "3": I win and I'm not even happy. I want my breakfast.
       lose:
-        '1': Okay, you won, seriously. I'll buy your breakfast. That's it.
-        '2': Okay, you won, totally. I'll buy you a croissant. It's all I've got.
-        '3': I lost, but whatever, there are pancakes. Shall we?
+        "1": Okay, you won, seriously. I'll buy your breakfast. That's it.
+        "2": Okay, you won, totally. I'll buy you a croissant. It's all I've got.
+        "3": I lost, but whatever, there are pancakes. Shall we?
       hit:
-        '1': Bam bam, done. Now can we eat?
-        '2': My Shlagémon hits hard, but lazily. Like me.
-        '3': Go on, make it quick, I've got a croissant waiting.
+        "1": Bam bam, done. Now can we eat?
+        "2": My Shlagémon hits hard, but lazily. Like me.
+        "3": Go on, make it quick, I've got a croissant waiting.
       hurt:
-        '1': Ouch! Totally uncool! I'm sulking until snack time.
-        '2': Not my Shlagémon! He hasn't finished his breakfast!
-        '3': You're annoying, you know. A bit. A lot.
+        "1": Ouch! Totally uncool! I'm sulking until snack time.
+        "2": Not my Shlagémon! He hasn't finished his breakfast!
+        "3": You're annoying, you know. A bit. A lot.
     alice-cordonbleu:
       start:
-        '1': All women deserve safety. Except... well, the list is long.
-        '2': All women deserve safety. I'll explain which ones, in detail.
-        '3': I fight for sisterhood. For those who vote like me.
+        "1": All women deserve safety. Except... well, the list is long.
+        "2": All women deserve safety. I'll explain which ones, in detail.
+        "3": I fight for sisterhood. For those who vote like me.
       ko:
-        '1': Sisterhood! For all women! Except the ones on your team.
-        '2': My Shlagémon is down! The aggressor is obviously your Shlagémon!
-        '3': If it were your side, I'd have written a statement already. Here, I stay quiet.
+        "1": Sisterhood! For all women! Except the ones on your team.
+        "2": My Shlagémon is down! The aggressor is obviously your Shlagémon!
+        "3": If it were your side, I'd have written a statement already. Here, I stay quiet.
       you:
-        '1': Safety for all! Except you. And your Shlagémon. Sorry, girl.
-        '2': Safety for all! Except you, in this particular case.
-        '3': You lost, and I say nothing about the aggressor. He's "one of ours".
+        "1": Safety for all! Except you. And your Shlagémon. Sorry, girl.
+        "2": Safety for all! Except you, in this particular case.
+        "3": You lost, and I say nothing about the aggressor. He's "one of ours".
       lose:
-        '1': "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
-        '2': I lost against a foreigner? That's an issue. I'm organizing a march.
-        '3': No comment. The perpetrator is one of ours. I say nothing.
+        "1": "I lost, and I'm not saying a word: the attacker is \"one of ours\"."
+        "2": I lost against a foreigner? That's an issue. I'm organizing a march.
+        "3": No comment. The perpetrator is one of ours. I say nothing.
       hit:
-        '1': That's for women's safety! Except those on your team!
-        '2': I hit for the victims! Well, those who serve my speech.
-        '3': Sisterhood! But not you. You weren't on the list.
+        "1": That's for women's safety! Except those on your team!
+        "2": I hit for the victims! Well, those who serve my speech.
+        "3": Sisterhood! But not you. You weren't on the list.
       hurt:
-        '1': They're attacking a woman! Well, my Shlagémon. I'm running a campaign.
-        '2': What disrespect! I'm only talking about my side.
-        '3': I'll talk about it on a TV show. With the right guests.
+        "1": They're attacking a woman! Well, my Shlagémon. I'm running a campaign.
+        "2": What disrespect! I'm only talking about my side.
+        "3": I'll talk about it on a TV show. With the right guests.
     bouba:
       start:
-        '1': Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
-        '2': Bouba is back from Los Angeles! Did you buy a ticket to watch me lose?
-        '3': I clash everybody, and today it's you. It's a gift.
+        "1": Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
+        "2": Bouba is back from Los Angeles! Did you buy a ticket to watch me lose?
+        "3": I clash everybody, and today it's you. It's a gift.
       ko:
-        '1': Bouba's hurt! Pack, attack! No wait, not you.
-        '2': My Shlagémon is KO! A conspiracy, obviously. I'm posting a story.
-        '3': They hit Bouba! Pack, attack! Okay, no pack, it's my pack.
+        "1": Bouba's hurt! Pack, attack! No wait, not you.
+        "2": My Shlagémon is KO! A conspiracy, obviously. I'm posting a story.
+        "3": They hit Bouba! Pack, attack! Okay, no pack, it's my pack.
       you:
-        '1': Bouba won. Bouba always wins. Bouba is a justice-bringer.
-        '2': Bouba won. Bouba always wins. Bouba is a boss.
-        '3': You lost, kid. Go tweet about it, I'll RT. To clash you.
+        "1": Bouba won. Bouba always wins. Bouba is a justice-bringer.
+        "2": Bouba won. Bouba always wins. Bouba is a boss.
+        "3": You lost, kid. Go tweet about it, I'll RT. To clash you.
       lose:
-        '1': Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.
-        '2': I'm presumed innocent of this defeat. The trial is in March 2027.
-        '3': I lost? My lawyer will clash the judge. In Miami.
+        "1": Bouba loses in L.A. Bouba loses in Miami. Bouba, presumed innocent.
+        "2": I'm presumed innocent of this defeat. The trial is in March 2027.
+        "3": I lost? My lawyer will clash the judge. In Miami.
       hit:
-        '1': Clash! Punchline! That's a million views on my feed!
-        '2': Bouba hits. The pack follows. Well, the pack is in my DMs.
-        '3': I don't harass anyone, I "expose". It's my job as a vigilante.
+        "1": Clash! Punchline! That's a million views on my feed!
+        "2": Bouba hits. The pack follows. Well, the pack is in my DMs.
+        "3": I don't harass anyone, I "expose". It's my job as a vigilante.
       hurt:
-        '1': Bouba is hurt! Pack, help! No wait, not you.
-        '2': You dared touch Bouba? You'll see my stories, from across the ocean.
-        '3': That's a clash. I take it badly. Posting.
+        "1": Bouba is hurt! Pack, help! No wait, not you.
+        "2": You dared touch Bouba? You'll see my stories, from across the ocean.
+        "3": That's a clash. I take it badly. Posting.
+  etronDecisions:
+    tip:
+      body: "Psst. I have a tip: I'm about to announce something huge. Do you listen or do you just trust me?"
+      c1: Listen to the tip
+      c1r1: He was right. The announcement is coming, the price shivers.
+      c1r2: "It was a trap: he was selling while you listened."
+      c2: Ignore
+      c2r1: You ignore him. He sulks in his corner.
+    sponsor:
+      subject: Sponsor my next announcement
+      body: Bro, my next announcement needs a sponsor. Two rounds and your name appears in tiny letters. The price should follow, normally.
+      c1: Sponsor (2 rounds)
+      c1r1: Your name is tiny, but the price takes off.
+      c1r2: Announcement flopped. Your name is tiny on a flop.
+      c2: Decline
+      c2r1: You decline. He'll sponsor it himself, with his own money.
+    airdrop:
+      body: Hey shlagcommunity! Free airdrop of 5 ETRC shares, click the link in my bio. (No risk*)
+      c1: Click the link
+      c1r1: "The link worked: 5 shares land in your wallet."
+      c1r2: The link was a scam. Two rounds lighter.
+      c2: Ignore
+      c2r1: You ignore it. *The risk was real.
+    insider:
+      subject: Privileged information
+      body: Dear friend, I have confidential information about ETRC. I'll let you have it for two rounds. It's not a crime, it's a conversation.
+      c1: Pay 2 rounds
+      c1r1: "His info was good: a big rise is coming."
+      c1r2: "His info was wrong: a drop is coming."
+      c2: Politely decline
+      c2r1: He writes your refusal in a notebook. For later.
+    pump-group:
+      body: Join my private Top Shlag group. We all buy at 6 pm sharp. Then it's every man for himself.
+      c1: Join the group
+      c1r1: "Everyone buys: the price goes up."
+      c1r2: "Androu sold before everyone: the price drops."
+      c2: Decline
+      c2r1: You decline. He calls you a sheep, which is false.
+    bar-rumor:
+      body: Yeah... hic... I heard at the counter that ETRC would collapse. A guy said it. Or a dog.
+      c1: Spread the rumor
+      c1r1: "The rumor goes round the bar: people sell."
+      c1r2: Nobody believes you. Gérard sleeps on the counter.
+      c2: Deny it
+      c2r1: "Your denial reassures: the price regains color."
+      c2r2: Nobody listens. Not even the dog.
+    retweet:
+      body: Retweet my post and I'll give you a round. If you refuse, I'll remember. Not for long, but hard.
+      c1: Retweet
+      c1r1: You retweet, he pays you a round. The price likes it.
+      c2: Refuse
+      c2r1: He sulks and sells a handful of coins. The price feels it.
+    interview:
+      subject: Interview about ETRC
+      body: You're invited to The Shlag Hour to talk about ETRC. You get thirty seconds. I get two hours. It's live.
+      c1: Accept the interview
+      c1r1: You were convincing in thirty seconds. The price rises.
+      c1r2: You mumble live. The price drops.
+      c2: Decline
+      c2r1: So he'll talk for two hours without you.
+    tax:
+      subject: Tax on ETRC gains
+      body: My firm spotted your gains. Pay 2 rounds upfront and I exempt you for life. Otherwise, an audit is possible. Or not. I decide.
+      c1: Pay the exemption
+      c1r1: You are exempt. The paper is signed in his own hand.
+      c2: Don't pay
+      c2r1: "Surprise audit: 5 rounds of adjustment."
+      c2r2: No audit. He probably forgot.
+    bar-menu:
+      body: I'm putting ETRC on the bar menu, next to the peanuts. It costs two rounds of advertising. Everything is in my wife's name.
+      c1: Fund the display
+      c1r1: The whole bar gets into ETRC. The price rises.
+      c1r2: The poster fell behind the fridge.
+      c2: Decline
+      c2r1: He puts peanuts instead.
+    phishing:
+      subject: Your hot wallet is in danger
+      body: Your wallet will be suspended in 5 minutes. Click here to secure it. This is an official message, it is written in red.
+      c1: Click to secure it
+      c1r1: "Phishing, obviously: 3 rounds gone."
+      c1r2: "Miracle: it was a real gift of 3 shares."
+      c2: Delete
+      c2r1: You delete it. You're smarter than that.
+    charity:
+      body: My son, the Marsh Church accepts donations in ETRC. A round for the parish and heaven will repay you. Probably.
+      c1: Give a round
+      c1r1: "Blessed be your gesture: the faithful start buying."
+      c1r2: Heaven didn't answer. The collection did.
+      c2: Walk on
+      c2r1: He blesses your back as you walk away.
+    mining-farm:
+      subject: Invest in my mining farm
+      body: My mining farm is in a cellar. With your help it will be in two cellars. Invest 3 rounds and I'll pay back double. Or I'll pay you back my friendship.
+      c1: Invest 3 rounds
+      c1r1: "The farm runs: you get back 6 rounds, a gain of 3."
+      c1r2: The cellar flooded. You lose 3 rounds, and so does the price.
+      c2: Decline
+      c2r1: He looks for another sponsor, in another cellar.
+    whale:
+      body: I have a lot of ETRC and I'm thinking of selling everything. Is it your business? No. But I'm telling you anyway.
+      c1: Beg him to hold
+      c1r1: He holds. For now, that's all you get.
+      c1r2: He sells anyway, just to contradict you.
+      c2: Encourage him to sell
+      c2r1: He sells everything. The price takes the hit.
+    live:
+      body: I'm doing a live on ETRC in 5 minutes. Come talk. You'll get more views than me, so no. Come anyway.
+      c1: Join the live
+      c1r1: Your talk hits home. The price climbs.
+      c1r2: You stammer in front of 12,000 people. The price winces.
+      c2: Decline
+      c2r1: He does the live alone, with his dog.
+    welcome-gift:
+      subject: Welcome gift
+      body: Dear community member, here are 3 free shares. A small subscription of 1 round applies, because nothing is free except friendship.
+      c1: Accept the gift
+      c1r1: You get 3 shares and a subscription. Well played.
+      c2: Refuse
+      c2r1: He takes offense and sells to console himself.
+    survey:
+      subject: Survey about ETRC
+      body: "For my thesis I'm surveying ETRC holders. Question: do you think the price will go up? Answer honestly or enthusiastically."
+      c1: Answer "it's going up"
+      c1r1: Your enthusiasm is quoted in the thesis. The price likes it.
+      c1r2: He also names you in a footnote, which hurts.
+      c2: Answer honestly
+      c2r1: You answer "I don't know". It's the shortest thesis in the world.
+    fomo:
+      body: The whole bar is buying ETRC tonight. Everyone. Even the dog. What do you do?
+      c1: Follow the crowd
+      c1r1: "You buy with them: the price rises a little."
+      c2: Keep calm
+      c2r1: "Calm pays off: one more round in your pocket."
+      c2r2: You watch the crowd buy. They enjoy it.
+    fake-audit:
+      subject: Audit certified by myself
+      body: I certify ETRC "the most solid on the market" for 4 rounds. The certificate is gold. Well, yellow. Well, printed in yellow.
+      c1: Pay for the audit
+      c1r1: "The certificate reassures: big rise."
+      c1r2: "The rigged audit is exposed: big drop."
+      c2: Decline
+      c2r1: He certifies it anyway, without telling you.
+    meme:
+      body: 'A meme of you is circulating: "The Shlagémon staring at their wallet". Do you like it or report it?'
+      c1: Like it
+      c1r1: The meme goes viral. ETRC benefits.
+      c2: Report it
+      c2r1: "Streisand effect: everyone sees it and laughs at ETRC."
+    loan:
+      subject: A small loan between friends
+      body: Dear friend, I'll advance you 5 rounds, no papers, no interest. As for the repayment date, I'll remember it when the time comes. Or not.
+      c1: Take the loan
+      c1r1: He forgets the loan. You keep 5 rounds.
+      c1r2: He remembers the loan, with interest. You lose 3 rounds.
+      c2: Refuse
+      c2r1: You decline. He says "it was a test".
+    lunch:
+      body: Étron Muscle invites you for lunch. He's paying. Well, it's an all-you-can-eat buffet, so nobody really pays.
+      c1: Go
+      c1r1: "You celebrate ETRC at the buffet. Photos and all: the price rises."
+      c1r2: The bill lands on you. One round less.
+      c2: Decline
+      c2r1: You lunch alone. Calm, but no story.
+    password:
+      body: Your password motdepasse123 is in a leak. It's not me, everyone has it. Do you change it or own it?
+      c1: Change it
+      c1r1: You pick motdepasse1234. Safer, officially.
+      c2: Do nothing
+      c2r1: "Someone helped themselves: 2 rounds less."
+      c2r2: Nothing happens. This time.
+    rug-talk:
+      body: They say Muscle is preparing a rug pull. I'm saying what they say. I'm not saying it's true. I'm just repeating it very loudly.
+      c1: Spread the rumor
+      c1r1: "Doubt sets in: the sellers arrive."
+      c1r2: Nobody takes you seriously.
+      c2: Defend Muscle
+      c2r1: Your defense reassures the buyers.
+      c2r2: Nobody listens. Neither does Muscle.
+    fingers:
+      subject: "Contest: how many fingers?"
+      body: Community contest! I hide some fingers behind my back. Guess how many, win 10 shares. I haven't decided how many I have yet.
+      c1: 3 fingers
+      c1r1: "Well guessed: 10 shares for you."
+      c1r2: "Missed. Entry fee: one round."
+      c2: 5 fingers
+      c2r1: "Well guessed: 10 shares for you."
+      c2r2: "Missed. Entry fee: one round."
+      c3: 10 fingers
+      c3r1: "Well guessed: 10 shares for you."
+      c3r2: "Missed. Entry fee: one round."
+    trading-course:
+      subject: Top Shlag Trading Course
+      body: 49.99 to learn to win on ETRC, from a man who never did. He's therefore well placed to explain.
+      c1: Buy the course
+      c1r1: 'The course fits one line: "buy low, sell high". 2 rounds.'
+      c1r2: "One tip was useful: the price twitches. 2 rounds anyway."
+      c2: Ignore
+      c2r1: You keep your money. He loses his 49.99.
+    strike:
+      body: My miners threaten to strike. I count on you to support them. Or to break them. I don't know what I want.
+      c1: Support the miners
+      c1r1: The miners win, the price suffers. You get a round of thanks.
+      c1r2: The strike goes nowhere. They go back to the cellar.
+      c2: Break the strike
+      c2r1: Production restarts, and so does the price.
+    mars:
+      subject: Ticket to Mars
+      body: "One-way ticket to Mars: 5 rounds. The rocket is under construction. It's in my garage. It's made of cardboard."
+      c1: Buy a ticket
+      c1r1: "The hype is huge: big rise, but you have no seat."
+      c1r2: "The cardboard rocket leaks: the price drops."
+      c2: Decline
+      c2r1: You stay on Earth. Étron leaves without you, on a bike.
+    dividend:
+      body: The counter hands out a "dividend" to those who hold ETRC. I haven't checked what it is. Do you come get yours?
+      c1: Go get it
+      c1r1: "It really was a dividend: 2 rounds."
+      c1r2: It was a voucher for one peanut. You ate it.
+      c2: Skip it
+      c2r1: You skip it. The peanuts are his.
+    petition:
+      subject: Petition against ETRC
+      body: "I'm launching a petition \"To end ETRC\". I already have 3 signatures: mine, my publisher's and my cat's. Will you sign?"
+      c1: Sign
+      c1r1: "The petition makes noise: the price drops."
+      c1r2: Four signatures. The cat signed twice.
+      c2: Counter-petition
+      c2r1: "Your counter-petition does better: the price rises."
+      c2r2: Your counter-petition gets lost in the spam.
+    cashback:
+      subject: Exceptional cashback
+      body: You won 10% cashback on your ETRC losses. To receive it, confirm your balance and a round of processing fees.
+      c1: Confirm
+      c1r1: "The cashback is real: 3 rounds net."
+      c1r2: Processing fees cashed, cashback gone.
+      c2: Report the message
+      c2r1: You report the message. He sends twenty more.
+    flash-sale:
+      body: "FLASH SALE: all my followers are selling their ETRC this hour. Do you believe me or do you believe me? (Source: me.)"
+      c1: Believe him and relay it
+      c1r1: Your relay panics the sellers.
+      c1r2: Nobody sells. Siphanus apologizes. Falsely.
+      c2: Call him a liar
+      c2r1: Your denial calms everyone down.
+      c2r2: He blocks you. Nothing else happens.
+    welcome-bar:
+      body: "Hic... a tip: toilet paper is dropping. Will ETRC benefit? Or not? I'm drunk, but not dumb. Well, drunk."
+      c1: Buy him a drink
+      c1r1: He talks louder. The bar buys. One round.
+      c1r2: He falls asleep. One round.
+      c2: Walk on
+      c2r1: You walk on. He talks to the wall.
+  etronEvents:
+    tshirt: Étron Muscle wears an ETRC T-shirt on TV
+    influencer: A Bar influencer recommends ETRC
+    wifi-free: The cybercafé gives holders free wifi
+    miner-block: A miner finds a rare block in the sewers
+    viral-post: A viral Touitère post talks about ETRC
+    poison-fashion: Poison Shlagémons are in fashion
+    burp-festival: Burp festival sponsored by ETRC
+    crowd: Record crowd at the cybercafé
+    never-sell: Étron Muscle swears he will never sell
+    pigeons: The pigeons of the square love the logo
+    childish-update: "Update: transactions twice as childish"
+    merger-rumor: Rumor of a merger with the Sulfuric Fund
+    deadlift: Étron Muscle lifts 200 kg live
+    champion-holds: An arena champion admits holding ETRC
+    paper-shortage: "Paper shortage: poop becomes a safe haven"
+    burn: Étron Muscle burns 10% of the coins
+    marsh-bank: A Marsh bank opens an ETRC counter
+    book: Release of the book "Push Harder"
+    audit-ok: "Audit: the vault is full, really"
+    halving: "Halving announced: fewer coins in circulation"
+    king-tax: The King accepts ETRC for taxes
+    trash-corp: Partnership announced with Trash Corp
+    village-money: The town hall adopts ETRC as local currency
+    anonymous-fund: An anonymous fund buys in bulk
+    vip-shop: Every trainer wants the VIP shop
+    lost-wallet: A trainer drops their wallet in the toilet
+    fans-insult: Étron Muscle insults his fans live
+    wifi-shortage: Wifi shortage at the cybercafé
+    fees-up: Transaction fees go up
+    retreat: Étron Muscle goes "find himself" for a week
+    blackout: Power cut at the cybercafé
+    bad-review: Bad review on Touitère
+    talk-cancelled: Étron Muscle cancels his talk
+    paper-back: Paper is back on shelves, the safe haven is over
+    wifi-promo-end: Wifi promotions end
+    caught-selling: Étron Muscle caught selling
+    protocol-bug: "Protocol bug: transactions blocked"
+    bar-police: The Bar police investigate ETRC
+    pyramid: An influencer cries pyramid scheme
+    shlagcoin-dog: ShlagCoin releases a logo with a dog
+    leak: 'Leak: the password was "muscle123"'
+    miner-dump: A miner dumps a lot
+    founders-fight: Public fight between two founders
+    manure-storm: "Manure storm: miners unplug"
+    rug-rumor: Rug pull rumor on a forum
+    whale-sells: A big wallet sells everything
+    hacker: The hacker Roux empties a hot wallet
+    king-ban: The King bans ETRC
+    mint-million: Surprise minting of one million coins
+    audit-hole: The audit reveals a hole in the vault
 layouts:
   NotFound:
     not-found: Page not found
 pages:
-  '404':
+  "404":
     title: Page not found
     description: The page you are looking for does not exist, has been moved, or the URL contains a typo.
     goHome: Back to Home
@@ -4865,14 +5222,14 @@ pages:
     copied: Copied!
     copyTitle: Copy details (URL, browser...)
     report: Report a broken link
-    hint: 'Tip: press H to go home, B to go back.'
+    hint: "Tip: press H to go home, B to go back."
   index:
     title: Shlagemon - It smells very strong
     description: Shlagemons don't smell very good.
     welcome: Welcome to Shlagemon
   privacy-policy:
     title: Privacy Policy – Shlagémon
-    lastUpdated: 'Last updated: 06/08/2025'
+    lastUpdated: "Last updated: 06/08/2025"
     sections:
       data:
         title: 1. Data collected
@@ -4908,21 +5265,21 @@ pages:
       cancel: Cancel
       summary:
         title: Summary
-        mons: 'Shlagemons: {count}'
-        shlagidolar: 'Shlagidollars: {amount}'
-        shlagidiamond: 'Shlagidiamonds: {amount}'
-        playtime: 'Playtime: {time}'
+        mons: "Shlagemons: {count}"
+        shlagidolar: "Shlagidollars: {amount}"
+        shlagidiamond: "Shlagidiamonds: {amount}"
+        playtime: "Playtime: {time}"
         monsLabel: Shlagemons
         shlagidolarLabel: Shlagidollars
         shlagidiamondLabel: Shlagidiamonds
         playtimeLabel: Playtime
-        shlagpur: 'ShlagPur: {amount}'
+        shlagpur: "ShlagPur: {amount}"
         shlagpurLabel: ShlagPur
       errorInvalid: Invalid save file.
       errorApply: Import failed.
       subtitle: Import a .shlag save file to replace your local data.
       hint: Click or drag-and-drop a {ext} file
-      warningTitle: 'Warning: destructive import'
+      warningTitle: "Warning: destructive import"
       fileReady: File ready. Review details below.
       acknowledge: I understand this action replaces ALL my local data.
       description: Import a Shlagémon save from a .shlag file.
@@ -4949,7 +5306,7 @@ pages:
       seeEgg: View egg
     toast:
       started: Breeding started!
-      finished: '{name} laid an egg, you can collect it now.'
+      finished: "{name} laid an egg, you can collect it now."
     a11y:
       openSelector: Choose parent
       startBreeding: Start breeding
@@ -4966,24 +5323,24 @@ pages:
     news: What's new
     settings: Settings
     privacy: Privacy policy
-    summary: '{name} · Lv. {level} · {count} Shlagemons'
+    summary: "{name} · Lv. {level} · {count} Shlagemons"
     language: Change language
     theme: Toggle theme
 stores:
   achievements:
-    unlocked: 'Achievement unlocked: {title}'
-    zoneShinyTitle: '{zone}: Rainbow Hunter'
+    unlocked: "Achievement unlocked: {title}"
+    zoneShinyTitle: "{zone}: Rainbow Hunter"
     zoneShinyDescription: Capture every Shlagémon in {zone} in shiny form.
-    zoneRarityTitle: '{zone}: Perfectionist'
+    zoneRarityTitle: "{zone}: Perfectionist"
     zoneRarityDescription: Raise every Shlagémon in {zone} to rarity 100.
     zoneCompleteDescription: Capture every Shlagémon in {zone}.
-    zoneWinTitle: '{n} victories - {zone}'
+    zoneWinTitle: "{n} victories - {zone}"
     zoneWinDescription: Defeat {n} Shlagémon in {zone}.
     shinyTitles:
-      '1': Shiny!
-      '10': 10 shinies
-      '100': 100 shinies
-      '1000': Living Legend
+      "1": Shiny!
+      "10": 10 shinies
+      "100": 100 shinies
+      "1000": Living Legend
     shinyDescription: Capture {n} extremely rare shiny Shlagémon.
     itemTitles:
       firstPurchase: First Purchase
@@ -4993,9 +5350,9 @@ stores:
       highRoller: Interstellar High Roller
     itemDescription: Use {n} item{s} during your battles or explorations.
     barRoundTitles:
-      '1': My round!
-      '10': Regular at the counter
-      '50': Liver in danger
+      "1": My round!
+      "10": Regular at the counter
+      "50": Liver in danger
     barRoundDescription: Buy {n} round(s) at the cybercafé.
     barRegularTitle: Pillar of the bar
     barRegularDescription: Hear every gossip of every bar.
@@ -5011,31 +5368,31 @@ stores:
     toast:
       item: You obtained {qty} {item} ({category})!
   shlagedex:
-    rarityReached: '{name} reached rarity {rarity}!'
-    evolved: '{name} evolved!'
+    rarityReached: "{name} reached rarity {rarity}!"
+    evolved: "{name} evolved!"
     obtained: You obtained {name}!
     alreadyMax: You already have this Shlagemon at max rarity
     point: point | points
     level: level | levels
-    rarityChanged: '{name} gains {rarityGain} {point} of rarity and loses {levelLoss} {level}!'
-    released: '{name} was released!'
+    rarityChanged: "{name} gains {rarityGain} {point} of rarity and loses {levelLoss} {level}!"
+    released: "{name} was released!"
     legendarySwitchLocked: You cannot switch Shlagemon during a legendary battle.
-    statsMerged: '{name} merges stats with the newcomer—only the strongest values remain!'
+    statsMerged: "{name} merges stats with the newcomer—only the strongest values remain!"
   egg:
     toast:
       ready: An egg is ready to hatch!
-      readyMultiple: '{count} eggs can hatch! Head to the Henhouse to watch them hatch.'
+      readyMultiple: "{count} eggs can hatch! Head to the Henhouse to watch them hatch."
   chromaticPotion:
     toast:
-      shiny: '{name} is now shiny!'
-      normal: '{name} is back to normal!'
+      shiny: "{name} is now shiny!"
+      normal: "{name} is back to normal!"
   multiExp:
-    newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
+    newSlot: "Multi-EXP: new slot unlocked ({slots} Shlagémons)!"
   bar:
     soberUp: One strong coffee, and you sober up.
     round: You paid for a round.
     allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
-    asideAbout: 'Psst. About {name}:'
+    asideAbout: "Psst. About {name}:"
   autoPotion:
     stat:
       attack: attack
@@ -5043,8 +5400,8 @@ stores:
       xp: XP
       vitality: vitality
       capture: capture
-    renewed: '{stat} potion +{percent}% renewed · {left} left'
-    empty: 'No more {stat} +{percent}% potions: Auto turned off.'
+    renewed: "{stat} potion +{percent}% renewed · {left} left"
+    empty: "No more {stat} +{percent}% potions: Auto turned off."
 common:
   loading: Loading…
   pleaseWait: Please wait

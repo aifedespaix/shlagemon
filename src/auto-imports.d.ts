@@ -262,6 +262,7 @@ declare global {
   const useElementSize: typeof import('@vueuse/core').useElementSize
   const useElementVisibility: typeof import('@vueuse/core').useElementVisibility
   const useEquipmentStore: typeof import('./stores/equipment').useEquipmentStore
+  const useEtronStore: typeof import('./stores/etron').useEtronStore
   const useEventBus: typeof import('@vueuse/core').useEventBus
   const useEventListener: typeof import('@vueuse/core').useEventListener
   const useEventSource: typeof import('@vueuse/core').useEventSource
@@ -578,6 +579,9 @@ declare global {
   export type { EggItemId, BreedingEggItem } from './stores/eggBox'
   import('./stores/eggBox')
   // @ts-ignore
+  export type { EtronPoint, DecisionEntry } from './stores/etron'
+  import('./stores/etron')
+  // @ts-ignore
   export type { EventMap, EventCallback } from './stores/event'
   import('./stores/event')
   // @ts-ignore
@@ -598,9 +602,6 @@ declare global {
   // @ts-ignore
   export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
-  // @ts-ignore
-  export type { EtronPoint, EtronPost } from './stores/pcGames'
-  import('./stores/pcGames')
   // @ts-ignore
   export type { UpdateCheckStatus } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
@@ -862,6 +863,7 @@ declare module 'vue' {
     readonly useElementSize: UnwrapRef<typeof import('@vueuse/core')['useElementSize']>
     readonly useElementVisibility: UnwrapRef<typeof import('@vueuse/core')['useElementVisibility']>
     readonly useEquipmentStore: UnwrapRef<typeof import('./stores/equipment')['useEquipmentStore']>
+    readonly useEtronStore: UnwrapRef<typeof import('./stores/etron')['useEtronStore']>
     readonly useEventBus: UnwrapRef<typeof import('@vueuse/core')['useEventBus']>
     readonly useEventListener: UnwrapRef<typeof import('@vueuse/core')['useEventListener']>
     readonly useEventSource: UnwrapRef<typeof import('@vueuse/core')['useEventSource']>
