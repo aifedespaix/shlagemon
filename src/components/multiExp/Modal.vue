@@ -12,6 +12,7 @@ const modal = useMultiExpModalStore()
 const dex = useShlagedexStore()
 const { t } = useI18n()
 
+const detailModal = useDexDetailModalStore()
 const showPicker = ref(false)
 
 const memberIds = computed(() => store.members.map(m => m.id))
@@ -53,24 +54,40 @@ function onPick(mon: DexShlagemon) {
       </p>
 
       <section v-else class="flex flex-col gap-2" :aria-label="t('components.multiExp.Modal.listTitle')">
+        <MultiExpBadges />
         <p class="text-sm">
           {{ t('components.multiExp.Modal.summary', { count: store.members.length, slots: store.slots, pool: store.poolPercent }) }}
           <template v-if="store.receivers.length">
             {{ t('components.multiExp.Modal.share', { share }) }}
           </template>
         </p>
-        <ul class="flex flex-col gap-1">
+        <ul
+          v-if="store.members.length"
+          class="max-h-56 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
+          :aria-label="t('components.multiExp.Modal.listTitle')"
+        >
           <li
             v-for="mon in store.members"
             :key="mon.id"
-            class="flex items-center gap-2 border border-gray-200 rounded-lg p-1 dark:border-gray-700"
+            class="flex items-center gap-2 border border-gray-200 rounded-lg px-2 py-1 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
-            <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-10 w-10 object-contain" />
-            <span class="flex-1 truncate font-semibold">{{ t(mon.base.name) }}</span>
-            <span class="text-sm tabular-nums">{{ t('components.multiExp.Modal.level', { lvl: mon.lvl }) }}</span>
-            <span v-if="mon.id === dex.activeShlagemon?.id" class="text-xs opacity-75">
-              {{ t('components.multiExp.Modal.active') }}
-            </span>
+            <button
+              type="button"
+              class="min-w-0 flex flex-1 items-center gap-2 rounded text-left"
+              :aria-label="t('components.multiExp.Modal.openDetail', { name: t(mon.base.name) })"
+              @click="detailModal.open(mon)"
+            >
+              <span class="h-9 w-9 flex shrink-0 items-center justify-center overflow-hidden">
+                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="max-h-9 max-w-9 object-contain" />
+              </span>
+              <span class="min-w-0 flex flex-1 flex-col leading-tight">
+                <span class="truncate text-base font-semibold">{{ t(mon.base.name) }}</span>
+                <span v-if="mon.id === dex.activeShlagemon?.id" class="truncate text-xs opacity-75">
+                  {{ t('components.multiExp.Modal.active') }}
+                </span>
+              </span>
+              <span class="shrink-0 whitespace-nowrap text-sm tabular-nums">{{ t('components.multiExp.Modal.level', { lvl: mon.lvl }) }}</span>
+            </button>
             <UiButton
               size="xs"
               variant="ghost"
@@ -82,14 +99,10 @@ function onPick(mon: DexShlagemon) {
               <span class="i-carbon:close" aria-hidden="true" />
             </UiButton>
           </li>
-          <li
-            v-for="n in freeSlots"
-            :key="`free-${n}`"
-            class="flex items-center justify-center border border-gray-300 rounded-lg border-dashed p-2 text-sm opacity-75 dark:border-gray-600"
-          >
-            {{ t('components.multiExp.Modal.freeSlot') }}
-          </li>
         </ul>
+        <p v-if="freeSlots > 0" class="border border-gray-300 rounded-lg border-dashed px-2 py-1 text-center text-sm opacity-75 dark:border-gray-600">
+          {{ t('components.multiExp.Modal.freeSlots', { n: freeSlots }) }}
+        </p>
         <UiButton
           v-if="freeSlots > 0 || store.members.length"
           variant="tonal"

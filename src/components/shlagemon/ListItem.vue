@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { multiExp as multiExpItem } from '~/data/items'
 import { implantTotal } from '~/utils/implants'
 
 const _props = defineProps({
@@ -14,6 +15,9 @@ const _props = defineProps({
 })
 const emit = defineEmits(['click', 'activate'])
 const { t } = useI18n()
+const multiExpStore = useMultiExpStore()
+/** Le Shlagémon partage l'XP via le Multi-EXP : affiché comme un objet équipé. */
+const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMember(_props.mon.id))
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
 /** Implant levels bought at the Giga-Usine, shown as a small cog badge. */
@@ -103,6 +107,14 @@ const itemClass = computed(() => {
           >
             <span class="i-mdi:cog h-3 w-3" aria-hidden="true" />{{ implants }}
           </span>
+          <span
+            v-if="isMultiExp"
+            v-tooltip="t(multiExpItem.name)"
+            :class="[multiExpItem.icon, multiExpItem.iconClass]"
+            class="h-4 w-4"
+            role="img"
+            :aria-label="t(multiExpItem.name)"
+          />
           <InventoryWearableItemIcon
             v-if="item"
             :item="item!"

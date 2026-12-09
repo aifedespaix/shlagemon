@@ -1802,6 +1802,11 @@ components:
         badge: Win the {name} badge
         rarity: Own a rarity 100 Shlagémon
         shiny: Own {n} shiny Shlagémons
+      freeSlots: '{n} free slot(s)'
+      openDetail: Open {name} details
+    Badges:
+      active: '{n} Shlagémon(s) with Multi-EXP active'
+      free: '{n} free slot(s)'
   bar:
     PatronCard:
       tip: Tip for you

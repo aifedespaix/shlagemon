@@ -38,7 +38,11 @@ vi.mock('~/stores/shlagedex', () => ({
   useShlagedexStore: () => dexStore,
 }))
 
-const multiExpStore = reactive({ members: [] as any[] })
+const multiExpStore = reactive({
+  members: [] as any[],
+  unlocked: true,
+  isMember: (id: string) => multiExpStore.members.some((m: any) => m.id === id),
+})
 vi.mock('~/stores/multiExp', () => ({
   useMultiExpStore: () => multiExpStore,
 }))

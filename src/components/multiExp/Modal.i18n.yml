@@ -5,8 +5,9 @@ fr:
   share: 'Chacun reçoit {share} % de l''XP.'
   level: 'Niv. {lvl}'
   active: (actif, garde son XP normale)
+  openDetail: 'Voir la fiche de {name}'
   remove: 'Retirer {name} du Multi-EXP'
-  freeSlot: Emplacement libre
+  freeSlots: '{n} emplacement(s) libre(s)'
   edit: Choisir les Shlagémons
   lockedSlots: '{n} emplacement(s) restent à débloquer avec les objectifs ci-dessous.'
   objectivesTitle: Objectifs pour ajouter un Shlagémon
@@ -26,8 +27,9 @@ en:
   share: 'Each one gets {share}% of the XP.'
   level: 'Lv. {lvl}'
   active: (active, keeps its normal XP)
+  openDetail: 'Open {name} details'
   remove: 'Remove {name} from the Multi-EXP'
-  freeSlot: Free slot
+  freeSlots: '{n} free slot(s)'
   edit: Choose Shlagémons
   lockedSlots: '{n} slot(s) left to unlock with the objectives below.'
   objectivesTitle: Objectives to add a Shlagémon

@@ -40,6 +40,12 @@ const emit = defineEmits<{
 const { t } = useI18n()
 
 const filter = useDexFilterStore()
+const multiExpStore = useMultiExpStore()
+
+/** Objet équipé ou Multi-EXP actif : sert au tri « par objet équipé ». */
+function hasItemOrMultiExp(mon: DexShlagemon) {
+  return Boolean(mon.heldItemId) || (multiExpStore.unlocked && multiExpStore.isMember(mon.id))
+}
 const dex = useShlagedexStore()
 const featureLock = useFeatureLockStore()
 const laboratory = useLaboratoryStore()
@@ -124,7 +130,7 @@ const displayedMons = computed(() => {
       filtered.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
       break
     case 'item':
-      filtered.sort((a, b) => Number(Boolean(a.heldItemId)) - Number(Boolean(b.heldItemId)))
+      filtered.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))
       break
     case 'attack':
       filtered.sort((a, b) => a.attack - b.attack)

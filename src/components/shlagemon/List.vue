@@ -36,6 +36,11 @@ const isLegendaryBattle = computed(() => laboratory.isLegendaryBattleActive)
 const isSelectionLocked = computed(() => baseLocked.value || isLegendaryBattle.value)
 
 const multiExpStore = useMultiExpStore()
+
+/** Objet équipé ou Multi-EXP actif : sert au tri « par objet équipé ». */
+function hasItemOrMultiExp(mon: DexShlagemon) {
+  return Boolean(mon.heldItemId) || (multiExpStore.unlocked && multiExpStore.isMember(mon.id))
+}
 const multiExpModal = useMultiExpModalStore()
 
 // Options de tri
@@ -107,7 +112,7 @@ const displayedMons = computed(() => {
       filtered.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
       break
     case 'item':
-      filtered.sort((a, b) => Number(Boolean(a.heldItemId)) - Number(Boolean(b.heldItemId)))
+      filtered.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))
       break
     case 'attack':
       filtered.sort((a, b) => a.attack - b.attack)
@@ -228,7 +233,7 @@ watch(
             :placeholder="t('components.shlagemon.List.search')"
           />
           <UiButton
-            v-if="isMainShlagedex"
+            v-if="isMainShlagedex && multiExpStore.unlocked"
             v-tooltip="t(multiExp.name)"
             :aria-label="t(multiExp.name)"
             :class="{ 'saturate-0': !multiExpStore.members.length }"
@@ -240,6 +245,7 @@ watch(
           >
             <span :class="[multiExp.icon, multiExp.iconClass]" />
           </UiButton>
+          <MultiExpBadges v-if="isMainShlagedex && multiExpStore.unlocked" class="shrink-0" />
         </div>
       </div>
     </template>

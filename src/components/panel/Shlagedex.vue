@@ -33,6 +33,7 @@ function open(mon: DexShlagemon | null) {
   >
     <template #header-extra>
       <UiButton
+        v-if="multiExp.unlocked"
         v-tooltip="t(multiExpItem.name)"
         :aria-label="t(multiExpItem.name)"
         :class="{ 'saturate-0': !multiExp.members.length }"
@@ -44,6 +45,7 @@ function open(mon: DexShlagemon | null) {
       >
         <span :class="[multiExpItem.icon, multiExpItem.iconClass]" />
       </UiButton>
+      <MultiExpBadges v-if="multiExp.unlocked" />
     </template>
     <template #content-top>
       <div v-if="newCount > 0" class="mb-1">
