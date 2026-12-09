@@ -312,6 +312,7 @@ declare global {
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
   const useLayoutStore: typeof import('./stores/layout').useLayoutStore
   const useLevelUpAnimation: typeof import('./composables/useLevelUpAnimation').useLevelUpAnimation
+  const useLineageStore: typeof import('./stores/lineage').useLineageStore
   const useLink: typeof import('vue-router').useLink
   const useLiveAnnouncer: typeof import('@vueuse/core').useLiveAnnouncer
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
@@ -911,6 +912,7 @@ declare module 'vue' {
     readonly useLastChanged: UnwrapRef<typeof import('@vueuse/core')['useLastChanged']>
     readonly useLayoutStore: UnwrapRef<typeof import('./stores/layout')['useLayoutStore']>
     readonly useLevelUpAnimation: UnwrapRef<typeof import('./composables/useLevelUpAnimation')['useLevelUpAnimation']>
+    readonly useLineageStore: UnwrapRef<typeof import('./stores/lineage')['useLineageStore']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
     readonly useLiveAnnouncer: UnwrapRef<typeof import('@vueuse/core')['useLiveAnnouncer']>
     readonly useLocalStorage: UnwrapRef<typeof import('@vueuse/core')['useLocalStorage']>

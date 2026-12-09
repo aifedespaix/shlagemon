@@ -1,0 +1,12 @@
+fr:
+  title: Lignée
+  complete: Lignée complète
+  missing: 'Il manque {n} forme à la lignée | Il manque {n} formes à la lignée'
+  owned: Possédé
+  notOwned: Pas encore possédé
+en:
+  title: Evolution line
+  complete: Complete line
+  missing: '{n} form missing from the line | {n} forms missing from the line'
+  owned: Owned
+  notOwned: Not owned yet

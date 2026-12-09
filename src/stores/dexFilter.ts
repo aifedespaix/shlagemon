@@ -13,6 +13,7 @@ export type DexSort
     | 'date'
     | 'evolution'
     | 'legendary'
+    | 'lineage'
 
 export const useDexFilterStore = defineStore('dexFilter', () => {
   const search = ref('')

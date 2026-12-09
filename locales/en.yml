@@ -1632,6 +1632,7 @@ components:
         date: First capture
         evolution: Ready to evolve
         legendary: Legendary
+        lineage: Evolution line (missing forms)
       missingHint: Right-click here to see missing Shlagemons
       sortBy: Sort by
     MissingModal:
@@ -1705,6 +1706,16 @@ components:
       itemMoves: The item held by "{from}" moves to "{to}"
       itemSwap: The item held by "{from}" moves to "{to}", and the one it held goes back to the bag
       itemKeep: '"{to}" keeps the item it holds'
+    LineageDot:
+      complete: Complete line
+      missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
+    detail:
+      Lineage:
+        title: Evolution line
+        complete: Complete line
+        missing: '{n} form missing from the line | {n} forms missing from the line'
+        owned: Owned
+        notOwned: Not owned yet
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond

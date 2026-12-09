@@ -49,6 +49,7 @@ function hasItemOrMultiExp(mon: DexShlagemon) {
 const dex = useShlagedexStore()
 const featureLock = useFeatureLockStore()
 const laboratory = useLaboratoryStore()
+const lineage = useLineageStore()
 
 const baseLocked = computed(() => props.locked ?? featureLock.isShlagedexLocked)
 const isLegendaryBattle = computed(() => laboratory.isLegendaryBattleActive)
@@ -106,6 +107,10 @@ const sortOptions = [
     label: t('components.shlagemon.ListGeneric.sort.evolution'),
     value: 'evolution',
   },
+  {
+    label: t('components.shlagemon.ListGeneric.sort.lineage'),
+    value: 'lineage',
+  },
 ] as const
 
 const displayedMons = computed(() => {
@@ -153,6 +158,9 @@ const displayedMons = computed(() => {
     case 'evolution':
       filtered.sort((a, b) => evolutionDistance(a) - evolutionDistance(b))
       break
+    case 'lineage':
+      filtered.sort((a, b) => lineageRank(a) - lineageRank(b))
+      break
   }
   if (!filter.sortAsc)
     filtered.reverse()
@@ -182,6 +190,14 @@ const displayedMons = computed(() => {
     ...others,
   ]
 })
+
+/** Espèce seule : -1 ; lignée complète : 0 ; sinon le nombre de formes manquantes. */
+function lineageRank(mon: DexShlagemon): number {
+  const s = lineage.statusOf(mon.base.id)
+  return s.single
+    ? -1
+    : s.missing.length
+}
 
 function evolutionDistance(mon: DexShlagemon): number {
   const evo = mon.base.evolution
@@ -246,8 +262,9 @@ watch(
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
           </span>
         </div>
-        <div class="min-w-0 flex flex-wrap items-center gap-1 sm:flex-nowrap">
-          <div class="min-w-0 w-full sm:w-auto sm:flex-1">
+        <div class="min-w-0 flex flex-wrap items-center gap-1" :class="{ 'sm:flex-nowrap': !props.externalControls }">
+          <!-- Recherche seule sur sa ligne ; les autres contrôles passent dessous (Shlagédex) -->
+          <div class="min-w-0 w-full" :class="{ 'sm:w-auto sm:flex-1': !props.externalControls }">
             <UiSearchInput
               v-model="filter.search"
               :is-compact="!props.externalControls"
@@ -255,7 +272,7 @@ watch(
             />
           </div>
           <template v-if="props.externalControls">
-            <div class="min-w-0 flex-1 sm:w-32 sm:flex-none">
+            <div class="min-w-0 flex-1">
               <UiSelectOption
                 v-model="filter.sortBy"
                 :is-compact="false"

@@ -1639,6 +1639,7 @@ components:
         date: Première capture
         evolution: Proche d'évoluer
         legendary: Légendaire
+        lineage: Lignée (formes manquantes)
       missingHint: Clic droit ici pour voir les Shlagémons manquants
       sortBy: Trier par
     MissingModal:
@@ -1712,6 +1713,16 @@ components:
       itemMoves: L'objet tenu par « {from} » passe sur « {to} »
       itemSwap: L'objet tenu par « {from} » passe sur « {to} », celui qu'il tenait retourne au sac
       itemKeep: « {to} » garde l'objet qu'il tient
+    LineageDot:
+      complete: Lignée complète
+      missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
+    detail:
+      Lineage:
+        title: Lignée
+        complete: Lignée complète
+        missing: Il manque {n} forme à la lignée | Il manque {n} formes à la lignée
+        owned: Possédé
+        notOwned: Pas encore possédé
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant

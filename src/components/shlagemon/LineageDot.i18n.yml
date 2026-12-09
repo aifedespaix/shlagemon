@@ -1,0 +1,6 @@
+fr:
+  complete: Lignée complète
+  missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
+en:
+  complete: Complete line
+  missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'

@@ -64,6 +64,7 @@ const itemClass = computed(() => {
           :shiny="mon.isShiny"
           class="h-full w-full rounded object-contain"
         />
+        <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute -bottom-0.5 -left-0.5" />
         <span
           v-if="mon.isShiny"
           class="pointer-events-none absolute left-0 top-0 animate-pulse select-none text-xs text-yellow-400"

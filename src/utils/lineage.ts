@@ -1,0 +1,122 @@
+import type { BaseShlagemon } from '~/type'
+
+/**
+ * Lignée évolutive : toutes les espèces reliées entre elles par une évolution,
+ * pré-évolutions et branches multiples comprises (par niveau comme par objet).
+ * Ordre des membres : racines d'abord, puis parcours en largeur.
+ */
+export type LineageIndex = ReadonlyMap<string, readonly BaseShlagemon[]>
+
+export interface LineageStatus {
+  /** Espèces de la lignée (racine → dernières évolutions). */
+  members: readonly BaseShlagemon[]
+  /** Espèces de la lignée déjà possédées. */
+  owned: readonly BaseShlagemon[]
+  /** Espèces de la lignée pas encore possédées. */
+  missing: readonly BaseShlagemon[]
+  /** Vrai si l'espèce n'a ni évolution ni pré-évolution : rien à compléter. */
+  single: boolean
+  /** Vrai si toute la lignée est possédée (une espèce seule l'est par définition). */
+  complete: boolean
+}
+
+function evolutionsOf(base: BaseShlagemon) {
+  return base.evolutions ?? (base.evolution
+    ? [base.evolution]
+    : [])
+}
+
+/**
+ * Construit l'index espèce → lignée à partir de la liste des espèces.
+ * Les cibles d'évolution absentes de `all` sont ajoutées à la lignée.
+ */
+export function buildLineageIndex(all: readonly BaseShlagemon[]): LineageIndex {
+  const nodes = new Map<string, BaseShlagemon>()
+  const next = new Map<string, string[]>()
+  const adjacent = new Map<string, Set<string>>()
+  const hasParent = new Set<string>()
+
+  const touch = (b: BaseShlagemon) => {
+    if (!nodes.has(b.id)) {
+      nodes.set(b.id, b)
+      adjacent.set(b.id, new Set())
+      next.set(b.id, [])
+    }
+  }
+  for (const b of all)
+    touch(b)
+  for (const b of all) {
+    for (const evo of evolutionsOf(b)) {
+      touch(evo.base)
+      next.get(b.id)!.push(evo.base.id)
+      adjacent.get(b.id)!.add(evo.base.id)
+      adjacent.get(evo.base.id)!.add(b.id)
+      hasParent.add(evo.base.id)
+    }
+  }
+
+  const index = new Map<string, readonly BaseShlagemon[]>()
+  for (const id of nodes.keys()) {
+    if (index.has(id))
+      continue
+    // Composante connexe (liens dans les deux sens).
+    const component = new Set<string>()
+    const stack = [id]
+    while (stack.length) {
+      const cur = stack.pop()!
+      if (component.has(cur))
+        continue
+      component.add(cur)
+      for (const n of adjacent.get(cur)!)
+        stack.push(n)
+    }
+    // Tri racines → feuilles par parcours en largeur.
+    const ordered: string[] = []
+    const seen = new Set<string>()
+    const queue = [...component].filter(c => !hasParent.has(c))
+    for (const q of queue) seen.add(q)
+    while (queue.length) {
+      const cur = queue.shift()!
+      ordered.push(cur)
+      for (const n of next.get(cur)!) {
+        if (!seen.has(n)) {
+          seen.add(n)
+          queue.push(n)
+        }
+      }
+    }
+    // Cycle éventuel (ne devrait pas exister) : on n'oublie personne.
+    for (const c of component) {
+      if (!seen.has(c))
+        ordered.push(c)
+    }
+    const members = ordered.map(c => nodes.get(c)!)
+    for (const c of component)
+      index.set(c, members)
+  }
+  return index
+}
+
+/**
+ * Où en est le joueur dans la lignée d'une espèce.
+ *
+ * @param baseId - Espèce dont on veut la lignée.
+ * @param ownedIds - Identifiants des espèces présentes dans le Shlagédex.
+ * @param index - Index des lignées.
+ */
+export function getLineageStatus(
+  baseId: string,
+  ownedIds: ReadonlySet<string>,
+  index: LineageIndex,
+): LineageStatus {
+  const members = index.get(baseId) ?? []
+  const owned = members.filter(m => ownedIds.has(m.id))
+  const missing = members.filter(m => !ownedIds.has(m.id))
+  return {
+    members,
+    owned,
+    missing,
+    single: members.length <= 1,
+    complete: missing.length === 0,
+  }
+}
