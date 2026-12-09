@@ -1,0 +1,10 @@
+fr:
+  now: maintenant
+  label: 'Cours de l''ÉTRC sur {period}'
+  average: ton prix moyen
+  vsAverage: '{n} % vs ton prix moyen'
+en:
+  now: now
+  label: 'ETRC price over {period}'
+  average: your average
+  vsAverage: '{n}% vs your average'

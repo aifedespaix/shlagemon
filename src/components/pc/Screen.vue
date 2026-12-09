@@ -2,6 +2,7 @@
 import type { PcGameId } from '~/data/pc/games'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
+import { etronDecision } from '~/data/etronDecisions'
 import { pcGameLooks, pcGameSizes, villageGames } from '~/data/pc/games'
 import { usePlayerStore } from '~/stores/player'
 
@@ -22,6 +23,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const bar = useBarStore()
+const market = useEtronStore()
 const player = usePlayerStore()
 const chatTime = useChatTime()
 const reducedMotion = useReducedMotion()
@@ -102,7 +104,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   mail: { width: 700, height: 480 },
   touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
-  etron: { width: 520, height: 640 },
+  etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
 }
 
@@ -120,8 +122,8 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
 
 /** Badge of unread items of each app. */
 const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
-  messenger: bar.unreadChats,
-  mail: bar.unreadMails,
+  messenger: bar.unreadChats + market.pendingMessages.length,
+  mail: bar.unreadMails + market.pendingMail.length,
   counter: bar.groupUnread,
   touitere: bar.unreadPosts,
 }))
@@ -289,7 +291,7 @@ function dismiss(id: number) {
 }
 
 function welcome() {
-  const count = bar.unreadChats + bar.unreadMails
+  const count = bar.unreadChats + bar.unreadMails + market.pendingMail.length + market.pendingMessages.length
   if (!count)
     return
   notify({
@@ -330,6 +332,30 @@ watch(mailIds, (ids, before) => {
       text: t(mail.subject),
       icon: 'i-carbon:email',
       open: () => openApp('mail'),
+    })
+  }
+})
+
+// The market keeps moving while the PC is open: news and mails arrive here.
+market.sync()
+useIntervalFn(() => market.sync(), 10_000)
+
+const decisionIds = computed(() => market.decisions.map(d => d.id))
+watch(decisionIds, (ids, before) => {
+  if (!sessionOpen.value)
+    return
+  for (const id of ids.filter(id => !before.includes(id))) {
+    const def = etronDecision(id)
+    if (!def)
+      continue
+    const mail = def.channel === 'mail'
+    notify({
+      title: def.from.name,
+      text: mail && def.subject
+        ? t(def.subject)
+        : t('components.pc.Screen.newMessage'),
+      icon: mail ? 'i-carbon:email' : 'i-carbon:chat',
+      open: () => openApp(mail ? 'mail' : 'messenger'),
     })
   }
 })

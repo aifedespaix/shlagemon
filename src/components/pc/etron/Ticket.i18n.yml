@@ -1,0 +1,36 @@
+fr:
+  title: Ordre
+  side: Sens de l'ordre
+  buy: Acheter
+  sell: Vendre
+  lot: Quantité
+  max: Max
+  line: '{n} × {price} = {total} SD'
+  after: 'Tu auras {shares} actions, prix moyen {average}'
+  balance: 'Solde après achat : {amount} SD'
+  noFee: Pas de frais à l'achat.
+  fee: 'Frais de vente : −{fee} SD'
+  receive: 'Tu reçois {amount} SD'
+  realised: 'Gain réalisé sur cette vente : {gain} SD'
+  buyAction: Acheter {n} action · {total} SD | Acheter {n} actions · {total} SD
+  sellAction: Vendre {n} action · {total} SD | Vendre {n} actions · {total} SD
+  bought: 'Acheté {n} à {price}. Prix moyen : {average}.'
+  sold: 'Vendu {n} pour {amount} SD. Gain : {gain} SD.'
+en:
+  title: Order
+  side: Order side
+  buy: Buy
+  sell: Sell
+  lot: Quantity
+  max: Max
+  line: '{n} × {price} = {total} SD'
+  after: 'You will hold {shares} shares, average price {average}'
+  balance: 'Balance after buying: {amount} SD'
+  noFee: No fee on purchases.
+  fee: 'Selling fee: −{fee} SD'
+  receive: 'You receive {amount} SD'
+  realised: 'Realised gain on this sale: {gain} SD'
+  buyAction: Buy {n} share · {total} SD | Buy {n} shares · {total} SD
+  sellAction: Sell {n} share · {total} SD | Sell {n} shares · {total} SD
+  bought: 'Bought {n} at {price}. Average price: {average}.'
+  sold: 'Sold {n} for {amount} SD. Gain: {gain} SD.'

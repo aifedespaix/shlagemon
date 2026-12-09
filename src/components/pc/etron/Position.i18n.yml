@@ -1,0 +1,18 @@
+fr:
+  title: Ta position
+  gain: Gain ou perte
+  none: Tu ne possèdes aucune action
+  shares: Actions possédées
+  average: Prix moyen d'achat
+  price: Cours actuel
+  value: Valeur de la position
+  net: Net si tu vends ({fee} % de frais)
+en:
+  title: Your position
+  gain: Gain or loss
+  none: You hold no shares
+  shares: Shares held
+  average: Average buying price
+  price: Current price
+  value: Position value
+  net: Net if you sell ({fee}% fee)

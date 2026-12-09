@@ -1,0 +1,504 @@
+fr:
+  tip:
+    body: "Psst. J'ai un tuyau : je vais annoncer un truc énorme. Tu m'écoutes ou tu me fais confiance ?"
+    c1: Écouter le tuyau
+    c1r1: "Il avait raison. L'annonce arrive, le cours frémit."
+    c1r2: "C'était un piège : il vendait pendant que tu écoutais."
+    c2: Ignorer
+    c2r1: Tu ignores. Il boude dans son coin.
+  sponsor:
+    subject: Sponsorise ma prochaine annonce
+    body: "Frérot, ma prochaine annonce a besoin d'un sponsor. Deux tournées et ton nom apparaît en tout petit. Le cours devrait suivre, normalement."
+    c1: Sponsoriser (2 tournées)
+    c1r1: 'Ton nom est en tout petit, mais le cours décolle.'
+    c1r2: Annonce ratée. Ton nom est en tout petit sur un flop.
+    c2: Refuser
+    c2r1: 'Tu refuses. Il sponsorisera lui-même, avec ton argent à lui.'
+  airdrop:
+    body: 'Salut la shlagcommu ! Airdrop gratuit de 5 actions ÉTRC, clique sur mon lien en bio. (Aucun risque*)'
+    c1: Cliquer sur le lien
+    c1r1: 'Le lien marchait : 5 actions arrivent dans ton portefeuille.'
+    c1r2: Le lien était une arnaque. Deux tournées de moins.
+    c2: Ignorer
+    c2r1: 'Tu ignores. *Le risque existait.'
+  insider:
+    subject: Informations privilégiées
+    body: "Cher ami, j'ai une information confidentielle sur l'ÉTRC. Je vous la cède pour deux tournées. Ce n'est pas un délit, c'est une conversation."
+    c1: Payer 2 tournées
+    c1r1: 'Son info était bonne : grosse hausse en vue.'
+    c1r2: 'Son info était fausse : une baisse arrive.'
+    c2: Décliner poliment
+    c2r1: Il note ton refus dans un carnet. Pour plus tard.
+  pump-group:
+    body: 'Rejoins mon groupe privé Top Shlag. On achète tous à 18 h pile. Ensuite, chacun pour soi.'
+    c1: Rejoindre le groupe
+    c1r1: 'Tout le monde achète : le cours monte.'
+    c1r2: 'Androu a vendu avant tout le monde : le cours chute.'
+    c2: Refuser
+    c2r1: 'Tu refuses. Il te traite de mouton, ce qui est faux.'
+  bar-rumor:
+    body: "Oui... hic... j'ai entendu au comptoir que l'ÉTRC allait s'écrouler. Un type l'a dit. Ou un chien."
+    c1: Répandre la rumeur
+    c1r1: 'La rumeur fait le tour du bar : les gens vendent.'
+    c1r2: Personne ne te croit. Gérard dort sur le comptoir.
+    c2: Démentir
+    c2r1: 'Ton démenti rassure : le cours reprend des couleurs.'
+    c2r2: "Personne n'écoute. Le chien non plus."
+  retweet:
+    body: "Retweete mon post et je te donne une tournée. Si tu refuses, je m'en souviendrai. Pas longtemps, mais fort."
+    c1: Retweeter
+    c1r1: 'Tu retweetes, il te paie une tournée. Le cours aime.'
+    c2: Refuser
+    c2r1: Il boude et vend une poignée de pièces. Le cours le sent.
+  interview:
+    subject: "Interview sur l'ÉTRC"
+    body: "On t'invite à L'Heure des Shlags pour parler de l'ÉTRC. Tu auras trente secondes. Moi, deux heures. Ça passe en direct."
+    c1: "Accepter l'interview"
+    c1r1: Tu as été convaincant en trente secondes. Le cours monte.
+    c1r2: "Tu t'embrouilles en direct. Le cours baisse."
+    c2: Refuser
+    c2r1: Il parlera donc deux heures sans toi.
+  tax:
+    subject: Fiscalité des gains ÉTRC
+    body: "Mon cabinet a repéré tes gains. Paie 2 tournées d'avance et je t'exonère à vie. Sinon, un contrôle est possible. Ou pas. Je décide."
+    c1: "Payer l'exonération"
+    c1r1: 'Tu es exonéré. Le papier est signé de sa main, à lui.'
+    c2: Ne pas payer
+    c2r1: 'Contrôle surprise : 5 tournées de redressement.'
+    c2r2: Aucun contrôle. Il avait sûrement oublié.
+  bar-menu:
+    body: "Je mets l'ÉTRC au menu du bar, à côté des cacahuètes. Ça coûte deux tournées d'affichage. Tout est au nom de ma femme."
+    c1: "Financer l'affichage"
+    c1r1: "Le bar entier se met à l'ÉTRC. Le cours monte."
+    c1r2: "L'affiche est tombée derrière le frigo."
+    c2: Refuser
+    c2r1: Il met des cacahuètes à la place.
+  phishing:
+    subject: Votre portefeuille chaud est en danger
+    body: 'Votre portefeuille sera suspendu dans 5 minutes. Cliquez ici pour le sécuriser. Ceci est un message officiel, il est écrit en rouge.'
+    c1: Cliquer pour sécuriser
+    c1r1: 'Phishing, évidemment : 3 tournées envolées.'
+    c1r2: "Miracle : c'était un vrai lot de 3 actions."
+    c2: Supprimer
+    c2r1: Tu supprimes. Tu es plus malin que ça.
+  charity:
+    body: "Mon fils, l'Église des Marais accepte les dons en ÉTRC. Une tournée pour la paroisse et le ciel te le rendra. Probablement."
+    c1: Donner une tournée
+    c1r1: 'Béni soit ton geste : les fidèles se mettent à acheter.'
+    c1r2: "Le ciel n'a pas répondu. La quête, si."
+    c2: Passer son chemin
+    c2r1: "Il bénit ton dos qui s'éloigne."
+  mining-farm:
+    subject: Investis dans ma ferme à minage
+    body: 'Ma ferme à minage est dans une cave. Avec ton aide, elle sera dans deux caves. Investis 3 tournées, je te reverse le double. Ou je te reverse mon amitié.'
+    c1: Investir 3 tournées
+    c1r1: 'La ferme tourne : tu récupères 6 tournées, soit 3 de gain.'
+    c1r2: 'La cave a inondé. Tu perds 3 tournées, le cours aussi.'
+    c2: Refuser
+    c2r1: 'Il cherche un autre sponsor, dans une autre cave.'
+  whale:
+    body: "J'ai beaucoup d'ÉTRC et je songe à tout vendre. Ça te regarde ? Non. Mais je te le dis quand même."
+    c1: Le supplier de tenir
+    c1r1: "Il tient. Pour l'instant, c'est tout ce que tu obtiens."
+    c1r2: 'Il vend quand même, juste pour te contredire.'
+    c2: "L'encourager à vendre"
+    c2r1: Il vend tout. Le cours encaisse le choc.
+  live:
+    body: "Je fais un live sur l'ÉTRC dans 5 minutes. Viens parler. Tu auras plus de vues que moi, donc non. Viens quand même."
+    c1: Venir au live
+    c1r1: Ton intervention fait mouche. Le cours grimpe.
+    c1r2: Tu bafouilles devant 12 000 personnes. Le cours grimace.
+    c2: Décliner
+    c2r1: 'Il fait le live seul, avec son chien.'
+  welcome-gift:
+    subject: Cadeau de bienvenue
+    body: "Cher membre de la communauté, voici 3 actions offertes. Un petit abonnement de 1 tournée s'applique, parce que rien n'est gratuit sauf l'amitié."
+    c1: Accepter le cadeau
+    c1r1: Tu reçois 3 actions et un abonnement. Bien joué.
+    c2: Refuser
+    c2r1: Il se vexe et vend pour se consoler.
+  survey:
+    subject: "Enquête sur l'ÉTRC"
+    body: "Dans le cadre de ma thèse, je sonde les détenteurs d'ÉTRC. Question : à votre avis, le cours va-t-il monter ? Répondez avec honnêteté ou avec enthousiasme."
+    c1: Répondre « ça monte »
+    c1r1: Ton enthousiasme est repris dans la thèse. Le cours aime.
+    c1r2: 'Il cite aussi ton nom en note de bas de page, ça gêne.'
+    c2: Répondre honnêtement
+    c2r1: "Tu réponds « je ne sais pas ». C'est la thèse la plus courte du monde."
+  fomo:
+    body: "Tout le bar achète de l'ÉTRC ce soir. Tout le monde. Même le chien. Tu fais quoi ?"
+    c1: Suivre la foule
+    c1r1: 'Tu achètes avec eux : le cours monte un peu.'
+    c2: Garder son calme
+    c2r1: 'Le calme paie : une tournée de plus dans ta poche.'
+    c2r2: Tu regardes la foule acheter. Elle aime ça.
+  fake-audit:
+    subject: Audit certifié par moi-même
+    body: "Je certifie l'ÉTRC « le plus solide du marché » pour 4 tournées. Le certificat est en or. Enfin, jaune. Enfin, imprimé en jaune."
+    c1: "Payer l'audit"
+    c1r1: 'Le certificat rassure : grosse hausse.'
+    c1r2: "L'audit truqué est démasqué : grosse baisse."
+    c2: Refuser
+    c2r1: 'Il certifie quand même, sans te le dire.'
+  meme:
+    body: "Un meme de toi circule : « Le Shlagémon qui regarde son portefeuille ». Tu l'aimes ou tu le signales ?"
+    c1: "L'aimer"
+    c1r1: "Le meme devient viral. L'ÉTRC en profite."
+    c2: Le signaler
+    c2r1: "Effet Streisand : tout le monde le voit, et rit de l'ÉTRC."
+  loan:
+    subject: Un petit prêt entre amis
+    body: "Cher ami, je vous avance 5 tournées, sans papiers ni intérêts. Quant à la date du remboursement, je m'en souviendrai le moment venu. Ou pas."
+    c1: Prendre le prêt
+    c1r1: Il oublie le prêt. Tu gardes 5 tournées.
+    c1r2: 'Il se souvient du prêt, avec des intérêts. Tu perds 3 tournées.'
+    c2: Refuser
+    c2r1: "Tu déclines. Il dit « c'était un test »."
+  lunch:
+    body: "Étron Muscle t'invite à déjeuner. Il paie. Enfin, c'est un buffet à volonté, donc personne ne paie vraiment."
+    c1: Y aller
+    c1r1: "Vous fêtez l'ÉTRC au buffet. Photos à l'appui : le cours monte."
+    c1r2: "L'addition tombe sur toi. Une tournée de moins."
+    c2: Décliner
+    c2r1: 'Tu déjeunes seul. Calme, mais sans histoire.'
+  password:
+    body: "Ton mot de passe motdepasse123 est dans une fuite. Ce n'est pas moi, c'est tout le monde qui l'a. Tu changes ou tu assumes ?"
+    c1: Le changer
+    c1r1: 'Tu choisis motdepasse1234. Plus sûr, officiellement.'
+    c2: Ne rien faire
+    c2r1: "Quelqu'un s'est servi : 2 tournées en moins."
+    c2r2: Il ne se passe rien. Cette fois.
+  rug-talk:
+    body: "On dit que Muscle prépare un rug pull. Je dis ce qu'on dit. Je ne dis pas que c'est vrai. Je le répète juste très fort."
+    c1: Répandre la rumeur
+    c1r1: "Le doute s'installe : les vendeurs arrivent."
+    c1r2: Personne ne te prend au sérieux.
+    c2: Défendre Muscle
+    c2r1: Ta défense rassure les acheteurs.
+    c2r2: "Personne n'écoute. Muscle non plus."
+  fingers:
+    subject: 'Concours : combien de doigts ?'
+    body: "Concours de la communauté ! Je cache des doigts derrière mon dos. Devine combien, gagne 10 actions. Je n'ai pas encore décidé combien j'en ai."
+    c1: 3 doigts
+    c1r1: 'Bien vu : 10 actions pour toi.'
+    c1r2: 'Raté. Participation : une tournée.'
+    c2: 5 doigts
+    c2r1: 'Bien vu : 10 actions pour toi.'
+    c2r2: 'Raté. Participation : une tournée.'
+    c3: 10 doigts
+    c3r1: 'Bien vu : 10 actions pour toi.'
+    c3r2: 'Raté. Participation : une tournée.'
+  trading-course:
+    subject: Formation Trading Top Shlag
+    body: "49,99 pour apprendre à gagner sur l'ÉTRC, par un homme qui n'y a jamais gagné. Il est donc très bien placé pour t'expliquer."
+    c1: Acheter la formation
+    c1r1: 'La formation tient en une ligne : « achète bas, vends haut ». 2 tournées.'
+    c1r2: 'Un conseil était utile : le cours frémit. 2 tournées quand même.'
+    c2: Ignorer
+    c2r1: 'Tu gardes ton argent. Lui, ses 49,99 en moins.'
+  strike:
+    body: Mes mineurs menacent de faire grève. Je compte sur toi pour les soutenir. Ou pour les briser. Je ne sais pas ce que je veux.
+    c1: Soutenir les mineurs
+    c1r1: 'Les mineurs gagnent, le cours trinque. Tu reçois 1 tournée de reconnaissance.'
+    c1r2: Grève sans suite. Ils rentrent à la cave.
+    c2: Briser la grève
+    c2r1: 'La production repart, le cours aussi.'
+  mars:
+    subject: Billet pour Mars
+    body: 'Billet aller simple pour Mars : 5 tournées. La fusée est en construction. Elle est dans mon garage. Elle est en carton.'
+    c1: Acheter un billet
+    c1r1: "La hype est énorme : grosse hausse, mais tu n'as pas de place."
+    c1r2: "La fusée en carton prend l'eau : baisse du cours."
+    c2: Refuser
+    c2r1: 'Tu restes sur Terre. Étron part sans toi, en vélo.'
+  dividend:
+    body: "Le comptoir distribue un « dividende » à ceux qui tiennent l'ÉTRC. Je n'ai pas vérifié ce que c'est. Tu viens chercher le tien ?"
+    c1: Aller le chercher
+    c1r1: "C'était bien un dividende : 2 tournées."
+    c1r2: "C'était un bon pour une cacahuète. Tu l'as mangée."
+    c2: Laisser tomber
+    c2r1: Tu laisses tomber. Les cacahuètes sont à lui.
+  petition:
+    subject: "Pétition contre l'ÉTRC"
+    body: "Je lance une pétition « Pour la fin de l'ÉTRC ». J'ai déjà 3 signatures : la mienne, celle de mon éditeur et celle de mon chat. Tu signes ?"
+    c1: Signer
+    c1r1: 'La pétition fait du bruit : le cours baisse.'
+    c1r2: Quatre signatures. Le chat a signé deux fois.
+    c2: Contre-pétition
+    c2r1: 'Ta contre-pétition fait mieux : le cours monte.'
+    c2r2: "Ta contre-pétition s'égare dans les spams."
+  cashback:
+    subject: Cashback exceptionnel
+    body: 'Vous avez gagné 10 % de cashback sur vos pertes ÉTRC. Pour le recevoir, confirmez votre solde et une tournée de frais de dossier.'
+    c1: Confirmer
+    c1r1: 'Le cashback est réel : 3 tournées nettes.'
+    c1r2: 'Frais de dossier encaissés, cashback envolé.'
+    c2: Signaler le message
+    c2r1: Tu signales le message. Il en renvoie vingt autres.
+  flash-sale:
+    body: 'VENTE FLASH : mes abonnés vendent tous leur ÉTRC cette heure-ci. Tu me crois ou tu me crois ? (Source : moi.)'
+    c1: Le croire et le relayer
+    c1r1: Ton relais fait paniquer les vendeurs.
+    c1r2: "Personne ne vend. Siphanus s'excuse. Faussement."
+    c2: Le traiter de menteur
+    c2r1: Ton démenti calme tout le monde.
+    c2r2: "Il te bloque. Rien d'autre ne se passe."
+  welcome-bar:
+    body: "Hic... un tuyau : le papier toilette baisse. L'ÉTRC va en profiter ? Ou pas ? Je suis soûl, mais pas bête. Enfin, soûl."
+    c1: Lui payer un verre
+    c1r1: Il parle plus fort. Le bar achète. 1 tournée.
+    c1r2: "Il s'endort. 1 tournée."
+    c2: Passer son chemin
+    c2r1: Tu passes. Il parle au mur.
+en:
+  tip:
+    body: "Psst. I have a tip: I'm about to announce something huge. Do you listen or do you just trust me?"
+    c1: Listen to the tip
+    c1r1: 'He was right. The announcement is coming, the price shivers.'
+    c1r2: 'It was a trap: he was selling while you listened.'
+    c2: Ignore
+    c2r1: You ignore him. He sulks in his corner.
+  sponsor:
+    subject: Sponsor my next announcement
+    body: 'Bro, my next announcement needs a sponsor. Two rounds and your name appears in tiny letters. The price should follow, normally.'
+    c1: Sponsor (2 rounds)
+    c1r1: 'Your name is tiny, but the price takes off.'
+    c1r2: Announcement flopped. Your name is tiny on a flop.
+    c2: Decline
+    c2r1: "You decline. He'll sponsor it himself, with his own money."
+  airdrop:
+    body: 'Hey shlagcommunity! Free airdrop of 5 ETRC shares, click the link in my bio. (No risk*)'
+    c1: Click the link
+    c1r1: 'The link worked: 5 shares land in your wallet.'
+    c1r2: The link was a scam. Two rounds lighter.
+    c2: Ignore
+    c2r1: 'You ignore it. *The risk was real.'
+  insider:
+    subject: Privileged information
+    body: "Dear friend, I have confidential information about ETRC. I'll let you have it for two rounds. It's not a crime, it's a conversation."
+    c1: Pay 2 rounds
+    c1r1: 'His info was good: a big rise is coming.'
+    c1r2: 'His info was wrong: a drop is coming.'
+    c2: Politely decline
+    c2r1: He writes your refusal in a notebook. For later.
+  pump-group:
+    body: "Join my private Top Shlag group. We all buy at 6 pm sharp. Then it's every man for himself."
+    c1: Join the group
+    c1r1: 'Everyone buys: the price goes up.'
+    c1r2: 'Androu sold before everyone: the price drops.'
+    c2: Decline
+    c2r1: 'You decline. He calls you a sheep, which is false.'
+  bar-rumor:
+    body: Yeah... hic... I heard at the counter that ETRC would collapse. A guy said it. Or a dog.
+    c1: Spread the rumor
+    c1r1: 'The rumor goes round the bar: people sell.'
+    c1r2: Nobody believes you. Gérard sleeps on the counter.
+    c2: Deny it
+    c2r1: 'Your denial reassures: the price regains color.'
+    c2r2: Nobody listens. Not even the dog.
+  retweet:
+    body: "Retweet my post and I'll give you a round. If you refuse, I'll remember. Not for long, but hard."
+    c1: Retweet
+    c1r1: 'You retweet, he pays you a round. The price likes it.'
+    c2: Refuse
+    c2r1: He sulks and sells a handful of coins. The price feels it.
+  interview:
+    subject: Interview about ETRC
+    body: "You're invited to The Shlag Hour to talk about ETRC. You get thirty seconds. I get two hours. It's live."
+    c1: Accept the interview
+    c1r1: You were convincing in thirty seconds. The price rises.
+    c1r2: You mumble live. The price drops.
+    c2: Decline
+    c2r1: "So he'll talk for two hours without you."
+  tax:
+    subject: Tax on ETRC gains
+    body: 'My firm spotted your gains. Pay 2 rounds upfront and I exempt you for life. Otherwise, an audit is possible. Or not. I decide.'
+    c1: Pay the exemption
+    c1r1: You are exempt. The paper is signed in his own hand.
+    c2: "Don't pay"
+    c2r1: 'Surprise audit: 5 rounds of adjustment.'
+    c2r2: No audit. He probably forgot.
+  bar-menu:
+    body: "I'm putting ETRC on the bar menu, next to the peanuts. It costs two rounds of advertising. Everything is in my wife's name."
+    c1: Fund the display
+    c1r1: The whole bar gets into ETRC. The price rises.
+    c1r2: The poster fell behind the fridge.
+    c2: Decline
+    c2r1: He puts peanuts instead.
+  phishing:
+    subject: Your hot wallet is in danger
+    body: 'Your wallet will be suspended in 5 minutes. Click here to secure it. This is an official message, it is written in red.'
+    c1: Click to secure it
+    c1r1: 'Phishing, obviously: 3 rounds gone.'
+    c1r2: 'Miracle: it was a real gift of 3 shares.'
+    c2: Delete
+    c2r1: "You delete it. You're smarter than that."
+  charity:
+    body: 'My son, the Marsh Church accepts donations in ETRC. A round for the parish and heaven will repay you. Probably.'
+    c1: Give a round
+    c1r1: 'Blessed be your gesture: the faithful start buying.'
+    c1r2: "Heaven didn't answer. The collection did."
+    c2: Walk on
+    c2r1: He blesses your back as you walk away.
+  mining-farm:
+    subject: Invest in my mining farm
+    body: "My mining farm is in a cellar. With your help it will be in two cellars. Invest 3 rounds and I'll pay back double. Or I'll pay you back my friendship."
+    c1: Invest 3 rounds
+    c1r1: 'The farm runs: you get back 6 rounds, a gain of 3.'
+    c1r2: 'The cellar flooded. You lose 3 rounds, and so does the price.'
+    c2: Decline
+    c2r1: 'He looks for another sponsor, in another cellar.'
+  whale:
+    body: "I have a lot of ETRC and I'm thinking of selling everything. Is it your business? No. But I'm telling you anyway."
+    c1: Beg him to hold
+    c1r1: "He holds. For now, that's all you get."
+    c1r2: 'He sells anyway, just to contradict you.'
+    c2: Encourage him to sell
+    c2r1: He sells everything. The price takes the hit.
+  live:
+    body: "I'm doing a live on ETRC in 5 minutes. Come talk. You'll get more views than me, so no. Come anyway."
+    c1: Join the live
+    c1r1: Your talk hits home. The price climbs.
+    c1r2: 'You stammer in front of 12,000 people. The price winces.'
+    c2: Decline
+    c2r1: 'He does the live alone, with his dog.'
+  welcome-gift:
+    subject: Welcome gift
+    body: 'Dear community member, here are 3 free shares. A small subscription of 1 round applies, because nothing is free except friendship.'
+    c1: Accept the gift
+    c1r1: You get 3 shares and a subscription. Well played.
+    c2: Refuse
+    c2r1: He takes offense and sells to console himself.
+  survey:
+    subject: Survey about ETRC
+    body: "For my thesis I'm surveying ETRC holders. Question: do you think the price will go up? Answer honestly or enthusiastically."
+    c1: "Answer \"it's going up\""
+    c1r1: Your enthusiasm is quoted in the thesis. The price likes it.
+    c1r2: 'He also names you in a footnote, which hurts.'
+    c2: Answer honestly
+    c2r1: "You answer \"I don't know\". It's the shortest thesis in the world."
+  fomo:
+    body: The whole bar is buying ETRC tonight. Everyone. Even the dog. What do you do?
+    c1: Follow the crowd
+    c1r1: 'You buy with them: the price rises a little.'
+    c2: Keep calm
+    c2r1: 'Calm pays off: one more round in your pocket.'
+    c2r2: You watch the crowd buy. They enjoy it.
+  fake-audit:
+    subject: Audit certified by myself
+    body: 'I certify ETRC "the most solid on the market" for 4 rounds. The certificate is gold. Well, yellow. Well, printed in yellow.'
+    c1: Pay for the audit
+    c1r1: 'The certificate reassures: big rise.'
+    c1r2: 'The rigged audit is exposed: big drop.'
+    c2: Decline
+    c2r1: 'He certifies it anyway, without telling you.'
+  meme:
+    body: 'A meme of you is circulating: "The Shlagémon staring at their wallet". Do you like it or report it?'
+    c1: Like it
+    c1r1: The meme goes viral. ETRC benefits.
+    c2: Report it
+    c2r1: 'Streisand effect: everyone sees it and laughs at ETRC.'
+  loan:
+    subject: A small loan between friends
+    body: "Dear friend, I'll advance you 5 rounds, no papers, no interest. As for the repayment date, I'll remember it when the time comes. Or not."
+    c1: Take the loan
+    c1r1: He forgets the loan. You keep 5 rounds.
+    c1r2: 'He remembers the loan, with interest. You lose 3 rounds.'
+    c2: Refuse
+    c2r1: 'You decline. He says "it was a test".'
+  lunch:
+    body: "Étron Muscle invites you for lunch. He's paying. Well, it's an all-you-can-eat buffet, so nobody really pays."
+    c1: Go
+    c1r1: 'You celebrate ETRC at the buffet. Photos and all: the price rises.'
+    c1r2: The bill lands on you. One round less.
+    c2: Decline
+    c2r1: 'You lunch alone. Calm, but no story.'
+  password:
+    body: "Your password motdepasse123 is in a leak. It's not me, everyone has it. Do you change it or own it?"
+    c1: Change it
+    c1r1: 'You pick motdepasse1234. Safer, officially.'
+    c2: Do nothing
+    c2r1: 'Someone helped themselves: 2 rounds less.'
+    c2r2: Nothing happens. This time.
+  rug-talk:
+    body: "They say Muscle is preparing a rug pull. I'm saying what they say. I'm not saying it's true. I'm just repeating it very loudly."
+    c1: Spread the rumor
+    c1r1: 'Doubt sets in: the sellers arrive.'
+    c1r2: Nobody takes you seriously.
+    c2: Defend Muscle
+    c2r1: Your defense reassures the buyers.
+    c2r2: Nobody listens. Neither does Muscle.
+  fingers:
+    subject: 'Contest: how many fingers?'
+    body: "Community contest! I hide some fingers behind my back. Guess how many, win 10 shares. I haven't decided how many I have yet."
+    c1: 3 fingers
+    c1r1: 'Well guessed: 10 shares for you.'
+    c1r2: 'Missed. Entry fee: one round.'
+    c2: 5 fingers
+    c2r1: 'Well guessed: 10 shares for you.'
+    c2r2: 'Missed. Entry fee: one round.'
+    c3: 10 fingers
+    c3r1: 'Well guessed: 10 shares for you.'
+    c3r2: 'Missed. Entry fee: one round.'
+  trading-course:
+    subject: Top Shlag Trading Course
+    body: "49.99 to learn to win on ETRC, from a man who never did. He's therefore well placed to explain."
+    c1: Buy the course
+    c1r1: 'The course fits one line: "buy low, sell high". 2 rounds.'
+    c1r2: 'One tip was useful: the price twitches. 2 rounds anyway.'
+    c2: Ignore
+    c2r1: You keep your money. He loses his 49.99.
+  strike:
+    body: "My miners threaten to strike. I count on you to support them. Or to break them. I don't know what I want."
+    c1: Support the miners
+    c1r1: 'The miners win, the price suffers. You get a round of thanks.'
+    c1r2: The strike goes nowhere. They go back to the cellar.
+    c2: Break the strike
+    c2r1: 'Production restarts, and so does the price.'
+  mars:
+    subject: Ticket to Mars
+    body: "One-way ticket to Mars: 5 rounds. The rocket is under construction. It's in my garage. It's made of cardboard."
+    c1: Buy a ticket
+    c1r1: 'The hype is huge: big rise, but you have no seat.'
+    c1r2: 'The cardboard rocket leaks: the price drops.'
+    c2: Decline
+    c2r1: 'You stay on Earth. Étron leaves without you, on a bike.'
+  dividend:
+    body: "The counter hands out a \"dividend\" to those who hold ETRC. I haven't checked what it is. Do you come get yours?"
+    c1: Go get it
+    c1r1: 'It really was a dividend: 2 rounds.'
+    c1r2: It was a voucher for one peanut. You ate it.
+    c2: Skip it
+    c2r1: You skip it. The peanuts are his.
+  petition:
+    subject: Petition against ETRC
+    body: "I'm launching a petition \"To end ETRC\". I already have 3 signatures: mine, my publisher's and my cat's. Will you sign?"
+    c1: Sign
+    c1r1: 'The petition makes noise: the price drops.'
+    c1r2: Four signatures. The cat signed twice.
+    c2: Counter-petition
+    c2r1: 'Your counter-petition does better: the price rises.'
+    c2r2: Your counter-petition gets lost in the spam.
+  cashback:
+    subject: Exceptional cashback
+    body: 'You won 10% cashback on your ETRC losses. To receive it, confirm your balance and a round of processing fees.'
+    c1: Confirm
+    c1r1: 'The cashback is real: 3 rounds net.'
+    c1r2: 'Processing fees cashed, cashback gone.'
+    c2: Report the message
+    c2r1: You report the message. He sends twenty more.
+  flash-sale:
+    body: 'FLASH SALE: all my followers are selling their ETRC this hour. Do you believe me or do you believe me? (Source: me.)'
+    c1: Believe him and relay it
+    c1r1: Your relay panics the sellers.
+    c1r2: Nobody sells. Siphanus apologizes. Falsely.
+    c2: Call him a liar
+    c2r1: Your denial calms everyone down.
+    c2r2: He blocks you. Nothing else happens.
+  welcome-bar:
+    body: "Hic... a tip: toilet paper is dropping. Will ETRC benefit? Or not? I'm drunk, but not dumb. Well, drunk."
+    c1: Buy him a drink
+    c1r1: He talks louder. The bar buys. One round.
+    c1r2: He falls asleep. One round.
+    c2: Walk on
+    c2r1: You walk on. He talks to the wall.

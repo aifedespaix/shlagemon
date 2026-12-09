@@ -1,0 +1,14 @@
+fr:
+  legend: ▲ hausse attendue, ▼ baisse attendue. Plus il y a de flèches, plus l'effet est fort. Touche un événement pour le voir sur le graphique.
+  empty: Rien à signaler sur le marché pour l'instant.
+  announced: 'Annoncé · effet dans {n} min'
+  running: 'En cours · {move} sur {minutes} min'
+  done: 'Terminé · {move}'
+  target: 'Cible {move} en {minutes} min'
+en:
+  legend: ▲ expected rise, ▼ expected drop. More arrows means a stronger effect. Tap an event to see it on the chart.
+  empty: Nothing to report on the market right now.
+  announced: 'Announced · effect in {n} min'
+  running: 'Running · {move} over {minutes} min'
+  done: 'Over · {move}'
+  target: 'Target {move} in {minutes} min'

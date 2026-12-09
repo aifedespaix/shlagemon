@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PcMail } from '~/type/pc'
+import { etronDecision } from '~/data/etronDecisions'
 
 /**
  * Shlagmail: the mails received as the player progresses, sorted into the
@@ -8,6 +9,7 @@ import type { PcMail } from '~/type/pc'
 const { t } = useI18n()
 const bar = useBarStore()
 const chatTime = useChatTime()
+const market = useEtronStore()
 
 type Folder = 'inbox' | 'spam'
 const folder = ref<Folder>('inbox')
@@ -18,7 +20,19 @@ const { width } = useElementSize(root)
 const narrow = computed(() => width.value > 0 && width.value < 560)
 
 const list = computed(() => bar.inbox.filter(m => (folder.value === 'spam') === !!m.mail.spam))
+/** Mails of the market that ask for an answer, newest first. */
+const decisionRows = computed(() => folder.value === 'inbox'
+  ? market.decisions
+      .map(entry => ({
+        entry,
+        def: etronDecision(entry.id),
+      }))
+      .filter(row => row.def?.channel === 'mail')
+      .reverse()
+  : [])
+const openDecision = computed(() => decisionRows.value.find(row => `decision:${row.entry.id}` === openId.value))
 const opened = computed(() => bar.inbox.find(m => m.mail.id === openId.value))
+const hasOpen = computed(() => !!opened.value || !!openDecision.value)
 const spamCount = computed(() => bar.inbox.filter(m => m.mail.spam && !bar.mailRead[m.mail.id]).length)
 
 function senderName(mail: PcMail): string {
@@ -68,11 +82,29 @@ watch(openId, () => {
     </div>
     <div class="min-h-0 flex flex-1">
       <ul
-        v-show="!narrow || !opened"
+        v-show="!narrow || !hasOpen"
         class="tiny-scrollbar min-h-0 overflow-y-auto border-r border-gray-200 dark:border-gray-700"
         :class="narrow ? 'w-full' : 'w-72 shrink-0'"
         role="list"
       >
+        <li v-for="{ entry, def } in decisionRows" :key="`decision:${entry.id}`">
+          <button
+            type="button"
+            class="w-full flex items-start gap-2 border-b border-gray-100 px-2 py-2 text-left transition-colors dark:border-gray-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/30 focus-visible:-outline-offset-2"
+            :class="openId === `decision:${entry.id}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
+            :aria-current="openId === `decision:${entry.id}` ? 'true' : undefined"
+            @click="openId = `decision:${entry.id}`"
+          >
+            <PcAvatar :character="def!.from" class="h-9 w-9" />
+            <span class="min-w-0 flex flex-1 flex-col">
+              <span class="flex items-baseline gap-2">
+                <span class="min-w-0 flex-1 truncate text-sm" :class="entry.choice === undefined ? 'font-bold' : ''">{{ def!.from.name }}</span>
+                <span class="shrink-0 text-[10px] text-gray-500 dark:text-gray-400">{{ chatTime.short(entry.at) }}</span>
+              </span>
+              <span class="truncate text-xs" :class="entry.choice === undefined ? 'font-semibold' : 'text-gray-600 dark:text-gray-300'">{{ t(def!.subject!) }}</span>
+            </span>
+          </button>
+        </li>
         <li v-for="{ mail, at } in list" :key="mail.id">
           <button
             type="button"
@@ -99,7 +131,33 @@ watch(openId, () => {
         </li>
       </ul>
       <article
-        v-if="opened"
+        v-if="openDecision"
+        class="tiny-scrollbar min-h-0 min-w-0 flex flex-1 flex-col gap-3 overflow-y-auto p-3"
+        :aria-label="t(openDecision.def!.subject!)"
+      >
+        <button
+          v-if="narrow"
+          type="button"
+          class="flex items-center self-start gap-1 rounded px-1 text-sm text-blue-700 dark:text-blue-300 hover:underline focus-visible:outline-2 focus-visible:outline-blue-500"
+          @click="openId = null"
+        >
+          <span class="i-carbon:arrow-left" aria-hidden="true" />
+          {{ t('components.pc.Mail.back') }}
+        </button>
+        <h3 class="text-base font-bold leading-snug">
+          {{ t(openDecision.def!.subject!) }}
+        </h3>
+        <div class="flex items-center gap-2">
+          <PcAvatar :character="openDecision.def!.from" class="h-10 w-10" />
+          <div class="min-w-0 flex flex-col text-sm">
+            <span class="truncate font-semibold">{{ openDecision.def!.from.name }} <span class="text-xs text-gray-500 font-normal dark:text-gray-400">&lt;{{ openDecision.def!.address }}&gt;</span></span>
+            <span class="text-xs text-gray-500 dark:text-gray-400 first-letter:uppercase">{{ chatTime.day(openDecision.entry.at) }}, {{ chatTime.time(openDecision.entry.at) }}</span>
+          </div>
+        </div>
+        <PcEtronDecision :entry="openDecision.entry" />
+      </article>
+      <article
+        v-else-if="opened"
         class="tiny-scrollbar min-h-0 min-w-0 flex flex-1 flex-col gap-3 overflow-y-auto p-3"
         :aria-label="t(opened.mail.subject)"
       >

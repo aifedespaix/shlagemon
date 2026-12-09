@@ -1,7 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
-import { ETRC_FEE, ETRC_HISTORY, ETRC_STEP_MS } from '~/utils/etronCoin'
 import { useLootBoxStore } from './lootBox'
 import { usePcGamesStore } from './pcGames'
 
@@ -53,28 +52,5 @@ describe('pc games store', () => {
     expect(store.rewardAvailable('ricochet', 2)).toBe(true)
     expect(store.rewardAvailable('mines', 1)).toBe(true)
     expect(store.winGame('ricochet', 3)).toHaveLength(3)
-  })
-
-  it('starts the market with a chart and catches up the time away', () => {
-    const store = usePcGamesStore()
-    store.syncEtron()
-    expect(store.etronHistory).toHaveLength(ETRC_HISTORY)
-    const at = store.etronAt
-    vi.setSystemTime(Date.now() + 5 * ETRC_STEP_MS)
-    store.syncEtron()
-    expect(store.etronAt).toBe(at + 5 * ETRC_STEP_MS)
-    expect(store.etronHistory).toHaveLength(ETRC_HISTORY)
-  })
-
-  it('buys and sells with the fee', () => {
-    const store = usePcGamesStore()
-    store.syncEtron()
-    expect(store.buyEtron(1000)).toBe(true)
-    expect(game.shlagidolar).toBe(9000)
-    expect(store.etronInvested).toBe(1000)
-    const proceeds = store.sellEtron()
-    expect(proceeds).toBe(Math.floor(1000 * (1 - ETRC_FEE) ** 2))
-    expect(store.etronTokens).toBe(0)
-    expect(store.buyEtron(0)).toBe(false)
   })
 })

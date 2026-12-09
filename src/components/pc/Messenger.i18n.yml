@@ -3,6 +3,7 @@ fr:
   group: Les Patriotes du Comptoir
   groupStatus: Le groupe des habitués. Ragots à chaque tournée.
   unread: non lu
+  market: Message du marché
   tip: Astuce utile pour toi
   back: Retour aux contacts
   pick: Choisis une conversation à gauche.
@@ -14,6 +15,7 @@ en:
   group: The Counter Patriots
   groupStatus: The regulars' group. Gossip with every round.
   unread: unread
+  market: Market message
   tip: Useful tip for you
   back: Back to contacts
   pick: Pick a conversation on the left.

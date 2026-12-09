@@ -1,0 +1,10 @@
+fr:
+  choices: Ta réponse
+  marketUp: Le cours va monter
+  marketDown: Le cours va baisser
+  shares: '{n} action offerte | {n} actions offertes'
+en:
+  choices: Your answer
+  marketUp: The price will rise
+  marketDown: The price will fall
+  shares: '{n} share given | {n} shares given'

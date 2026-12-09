@@ -52,9 +52,9 @@ fr:
   etron:
     title: Étron Coin
     banner: Cet article a été racheté par Étron Muscle. Il s'appelle désormais X.
-    p1: Le cours de l'Étron Coin bouge toutes les dix secondes, même quand tu ne joues pas. Chaque mouvement est indépendant des précédents, et Étron Muscle provoque de temps en temps des hausses et des krachs.
-    p2: 'Chaque achat et chaque vente coûte {fee} % de frais, et le cours a tendance à baisser. Aucune stratégie ne bat le marché : en moyenne, on y perd.'
-    p3: Si le cours s'effondre trop bas, la monnaie migre vers une nouvelle version et les anciens jetons ne valent plus rien. C'était un test.
+    p1: Le cours de l'Étron Coin bouge toutes les dix secondes, même quand tu ne joues pas. Sans nouvelle, il oscille autour de 100 Shlagidolars l'action.
+    p2: 'Chaque événement du marché annonce une tendance (hausse ou baisse), sa force et sa durée : le sens est sûr, le chiffre exact ne l''est pas. Un joueur attentif peut parier dessus. La vente coûte {fee} % de frais, pas l''achat.'
+    p3: Des mails et des messages te proposent parfois un choix. Certains font bouger le marché, d'autres coûtent ou rapportent des Shlagidolars. Réfléchis avant de cliquer.
 en:
   capture:
     title: Capture
@@ -109,6 +109,6 @@ en:
   etron:
     title: Étron Coin
     banner: This article was bought by Étron Muscle. It is now called X.
-    p1: The Étron Coin price moves every ten seconds, even while you're not playing. Each move is independent of the previous ones, and Étron Muscle now and then causes pumps and crashes.
-    p2: 'Each buy and each sale costs {fee}% in fees, and the price tends to fall. No strategy beats the market: on average, you lose.'
-    p3: If the price collapses too low, the coin migrates to a new version and the old tokens are worth nothing. It was a test.
+    p1: The Étron Coin price moves every ten seconds, even while you're not playing. With no news, it hovers around 100 Shlagidolars a share.
+    p2: 'Each market event announces a trend (up or down), its strength and its duration: the direction is certain, the exact figure is not. A careful player can bet on it. Selling costs {fee}% in fees, buying does not.'
+    p3: Mails and messages sometimes offer a choice. Some move the market, others cost or earn Shlagidolars. Think before you click.

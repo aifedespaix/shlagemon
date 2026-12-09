@@ -1,5 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import { ETRC_FEE, ETRC_LAUNCH_PRICE, nextPrice, proceedsFor, tokensFor } from './etronCoin'
+import {
+  averageAfter,
+  costFor,
+  createEvent,
+  ETRC_FEE,
+  ETRC_LAUNCH_PRICE,
+  ETRC_MAX_PRICE,
+  ETRC_MIN_PRICE,
+  ETRC_STEP_MS,
+  eventPhase,
+  eventTarget,
+  markersFor,
+  maxShares,
+  nextPrice,
+  pickEvent,
+  proceedsFor,
+  seriesFor,
+} from './etronCoin'
+
+/** A source whose normal draw is exactly zero: the noise-free market. */
+function quiet() {
+  let n = 0
+  return () => n++ % 2 === 0
+    ? 0.5
+    : 0.25
+}
 
 function seeded(seed = 1) {
   let s = seed
@@ -10,36 +35,95 @@ function seeded(seed = 1) {
 }
 
 describe('étron coin', () => {
-  it('loses money on average', () => {
+  it('has no drift: holding for an hour is a fair bet before the fee', () => {
     const random = seeded(42)
     let total = 0
-    const runs = 400
+    const runs = 300
     for (let run = 0; run < runs; run++) {
-      // Buy, hold one hour, sell.
       let price = ETRC_LAUNCH_PRICE
-      const tokens = tokensFor(1000, price)
-      let migrated = false
-      for (let i = 0; i < 360; i++) {
-        const step = nextPrice(price, random)
-        price = step.price
-        migrated ||= step.event === 'migration'
-      }
-      total += migrated
-        ? 0
-        : proceedsFor(tokens, price)
+      for (let i = 0; i < 360; i++)
+        price = nextPrice(price, i * ETRC_STEP_MS, [], random)
+      total += price
     }
-    expect(total / runs).toBeLessThan(1000)
+    expect(total / runs).toBeGreaterThan(ETRC_LAUNCH_PRICE * 0.97)
+    expect(total / runs).toBeLessThan(ETRC_LAUNCH_PRICE * 1.03)
   })
 
-  it('takes the fee both ways', () => {
-    const tokens = tokensFor(1000, 100)
-    expect(tokens).toBeCloseTo(10 * (1 - ETRC_FEE))
-    expect(proceedsFor(tokens, 100)).toBe(Math.floor(1000 * (1 - ETRC_FEE) ** 2))
+  it('keeps the price inside its bounds', () => {
+    expect(nextPrice(ETRC_MIN_PRICE, 0, [], () => 0.0000001)).toBeGreaterThanOrEqual(ETRC_MIN_PRICE)
+    expect(nextPrice(ETRC_MAX_PRICE, 0, [], () => 0.9999)).toBeLessThanOrEqual(ETRC_MAX_PRICE)
   })
 
-  it('migrates to a new coin when the price collapses', () => {
-    const draws = [0.0001, 0.5, 0.9]
-    const step = nextPrice(1.001, () => draws.shift() ?? 0.9)
-    expect(step).toEqual({ price: ETRC_LAUNCH_PRICE, event: 'migration' })
+  it('pushes the price up while a good event runs, and only then', () => {
+    const calm = quiet()
+    const event = createEvent({ key: 'k', sign: 1, tier: 3 }, 0, () => 0.5)
+    expect(eventPhase(event, 0)).toBe('announced')
+    expect(eventPhase(event, event.start)).toBe('running')
+    expect(eventPhase(event, event.end)).toBe('done')
+    let price = ETRC_LAUNCH_PRICE
+    for (let at = event.start; at < event.end; at += ETRC_STEP_MS)
+      price = nextPrice(price, at, [event], calm)
+    expect(price / ETRC_LAUNCH_PRICE - 1).toBeGreaterThan(eventTarget(event) * 0.8)
+    const after = nextPrice(price, event.end, [event], calm)
+    expect(Math.abs(after / price - 1)).toBeLessThan(0.01)
+  })
+
+  it('pushes the price down with a bad event', () => {
+    const calm = quiet()
+    const event = createEvent({ key: 'k', sign: -1, tier: 2 }, 0, () => 0.5)
+    let price = ETRC_LAUNCH_PRICE
+    for (let at = event.start; at < event.end; at += ETRC_STEP_MS)
+      price = nextPrice(price, at, [event], calm)
+    expect(price).toBeLessThan(ETRC_LAUNCH_PRICE * 0.93)
+  })
+
+  it('picks bad news when the price is high and good news when it is low', () => {
+    const random = seeded(7)
+    let ups = 0
+    for (let i = 0; i < 200; i++) {
+      ups += pickEvent(ETRC_LAUNCH_PRICE * 1.6, random).sign > 0
+        ? 1
+        : 0
+    }
+    expect(ups).toBeLessThan(80)
+    ups = 0
+    for (let i = 0; i < 200; i++) {
+      ups += pickEvent(ETRC_LAUNCH_PRICE * 0.6, random).sign > 0
+        ? 1
+        : 0
+    }
+    expect(ups).toBeGreaterThan(120)
+  })
+
+  it('takes the fee on sales only', () => {
+    expect(costFor(10, 100)).toBe(1000)
+    expect(proceedsFor(10, 100)).toBe(Math.floor(1000 * (1 - ETRC_FEE)))
+    expect(maxShares(1050, 100)).toBe(10)
+    expect(maxShares(50, 100)).toBe(0)
+  })
+
+  it('averages the buying price', () => {
+    expect(averageAfter(10, 100, 10, 120)).toBe(110)
+    expect(averageAfter(0, 0, 5, 80)).toBe(80)
+  })
+
+  it('reads a chart period from the right history', () => {
+    const now = 100 * 60_000
+    const history = {
+      minutes: Array.from({ length: 100 }, (_, i) => [i * 60_000, 100 + i] as const),
+      fiveMinutes: [] as (readonly [number, number])[],
+      hours: [] as (readonly [number, number])[],
+    }
+    const points = seriesFor('h1', history, 150, now)
+    expect(points[0]![0]).toBeGreaterThanOrEqual(now - 3_600_000)
+    expect(points.at(-1)).toEqual([now, 150])
+  })
+
+  it('keeps only strong events on long periods', () => {
+    const calm = () => 0.5
+    const small = createEvent({ key: 'a', sign: 1, tier: 1 }, 0, calm)
+    const big = createEvent({ key: 'b', sign: 1, tier: 3 }, 0, calm)
+    expect(markersFor([small, big], 'h1', 0)).toHaveLength(2)
+    expect(markersFor([small, big], 'm1', 0)).toEqual([big])
   })
 })

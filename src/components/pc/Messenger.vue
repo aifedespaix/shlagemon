@@ -2,6 +2,7 @@
 import type { VillageZoneId } from '~/type/zone'
 import type { ChatMessage } from '~/utils/pcChat'
 import { barPatrons } from '~/data/bar/patrons'
+import { etronDecision } from '~/data/etronDecisions'
 
 /**
  * Shlag Messenger: the contacts who wrote to the player, the counter's group
@@ -22,11 +23,23 @@ const { t } = useI18n()
 const bar = useBarStore()
 const game = useGameStore()
 const chatTime = useChatTime()
+const market = useEtronStore()
 
 const root = ref<HTMLElement | null>(null)
 const { width } = useElementSize(root)
 /** One pane at a time on narrow windows. */
 const narrow = computed(() => width.value > 0 && width.value < 560)
+
+/** Messages of the market that ask for an answer, newest first. */
+const decisionRows = computed(() => market.decisions
+  .map(entry => ({
+    entry,
+    def: etronDecision(entry.id),
+  }))
+  .filter(row => row.def?.channel === 'message')
+  .reverse())
+const DECISION = 'decision:'
+const openDecision = computed(() => decisionRows.value.find(row => `${DECISION}${row.entry.id}` === selected.value))
 
 const contact = computed(() => bar.contacts.find(c => c.patron.id === selected.value))
 
@@ -45,6 +58,10 @@ const revealFrom = ref(0)
 const openKey = ref(0)
 
 function open(id: string) {
+  if (id.startsWith(DECISION)) {
+    selected.value = id
+    return
+  }
   // What arrived before the chat opens is history: it shows at once. Only
   // what arrives while it is open plays the typing indicator.
   revealFrom.value = id === GROUP
@@ -137,6 +154,25 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
             </span>
           </button>
         </li>
+        <li v-for="{ entry, def } in decisionRows" :key="`${DECISION}${entry.id}`">
+          <button
+            type="button"
+            class="w-full flex items-center gap-2 px-2 py-2 text-left transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/30 focus-visible:-outline-offset-2"
+            :class="selected === `${DECISION}${entry.id}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
+            :aria-current="selected === `${DECISION}${entry.id}` ? 'true' : undefined"
+            @click="open(`${DECISION}${entry.id}`)"
+          >
+            <PcAvatar :character="def!.from" online class="h-10 w-10" />
+            <span class="min-w-0 flex flex-1 flex-col">
+              <span class="truncate text-sm" :class="entry.choice === undefined ? 'font-bold' : 'font-semibold'">{{ def!.from.name }}</span>
+              <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t('components.pc.Messenger.market') }}</span>
+            </span>
+            <span class="flex flex-col items-end gap-1">
+              <span class="text-[10px] text-gray-500 dark:text-gray-400">{{ chatTime.short(entry.at) }}</span>
+              <span v-if="entry.choice === undefined" class="h-2.5 w-2.5 rounded-full bg-blue-600" role="img" :aria-label="t('components.pc.Messenger.unread')" />
+            </span>
+          </button>
+        </li>
         <li v-for="c in bar.contacts" :key="c.patron.id">
           <button
             type="button"
@@ -170,7 +206,29 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
       </ul>
     </nav>
     <section
-      v-if="selected"
+      v-if="openDecision"
+      class="min-w-0 flex flex-1 flex-col"
+      :aria-label="openDecision.def!.from.name"
+    >
+      <header class="flex items-center gap-2 border-b border-gray-200 from-blue-600 to-sky-500 bg-gradient-to-r px-2 py-1.5 text-white dark:border-gray-700">
+        <button
+          v-if="narrow"
+          type="button"
+          class="h-8 w-8 flex items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+          :aria-label="t('components.pc.Messenger.back')"
+          @click="selected = null"
+        >
+          <span class="i-carbon:arrow-left h-5 w-5" aria-hidden="true" />
+        </button>
+        <PcAvatar :character="openDecision.def!.from" online class="h-8 w-8" />
+        <span class="truncate text-sm font-bold">{{ openDecision.def!.from.name }}</span>
+      </header>
+      <div class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto p-3">
+        <PcEtronDecision :entry="openDecision.entry" />
+      </div>
+    </section>
+    <section
+      v-else-if="selected"
       v-show="!narrow || selected"
       class="min-w-0 flex flex-1 flex-col"
       :aria-label="chatTitle"
