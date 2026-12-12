@@ -176,6 +176,7 @@ declare module 'vue' {
     PcAvatar: typeof import('./components/pc/Avatar.vue')['default']
     PcChat: typeof import('./components/pc/Chat.vue')['default']
     PcChess: typeof import('./components/pc/Chess.vue')['default']
+    PcDPad: typeof import('./components/pc/DPad.vue')['default']
     PcEtronChart: typeof import('./components/pc/etron/Chart.vue')['default']
     PcEtronCoin: typeof import('./components/pc/EtronCoin.vue')['default']
     PcEtronDecision: typeof import('./components/pc/etron/Decision.vue')['default']

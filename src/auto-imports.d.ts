@@ -16,6 +16,7 @@ declare global {
   const CAPTURE_INVITE_THRESHOLD: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_THRESHOLD
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
+  const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
@@ -63,6 +64,7 @@ declare global {
   const defineAsyncComponent: typeof import('vue').defineAsyncComponent
   const defineComponent: typeof import('vue').defineComponent
   const describeEvolutionMerge: typeof import('./stores/shlagedex.spec').describeEvolutionMerge
+  const directionFromKey: typeof import('./composables/useDirectionKeys').directionFromKey
   const dojoTrainingCost: typeof import('./stores/dojo').dojoTrainingCost
   const drop: typeof import('./composables/useConnectFour').drop
   const durationParts: typeof import('./composables/useFormatDuration').durationParts
@@ -89,6 +91,7 @@ declare global {
   const isReadonly: typeof import('vue').isReadonly
   const isRef: typeof import('vue').isRef
   const isShallow: typeof import('vue').isShallow
+  const isTypingTarget: typeof import('./composables/useDirectionKeys').isTypingTarget
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const markRaw: typeof import('vue').markRaw
   const multiExpObjectives: typeof import('./stores/multiExp').multiExpObjectives
@@ -247,6 +250,7 @@ declare global {
   const useDexInfoModalStore: typeof import('./stores/dexInfoModal').useDexInfoModalStore
   const useDexMissingModalStore: typeof import('./stores/dexMissingModal').useDexMissingModalStore
   const useDialogStore: typeof import('./stores/dialog').useDialogStore
+  const useDirectionKeys: typeof import('./composables/useDirectionKeys').useDirectionKeys
   const useDiseaseStore: typeof import('./stores/disease').useDiseaseStore
   const useDisplayMedia: typeof import('@vueuse/core').useDisplayMedia
   const useDocumentVisibility: typeof import('@vueuse/core').useDocumentVisibility
@@ -507,6 +511,9 @@ declare global {
   export type { BreedingEntry } from './composables/useBreedingEggs'
   import('./composables/useBreedingEggs')
   // @ts-ignore
+  export type { Direction4, DirectionKeysOptions } from './composables/useDirectionKeys'
+  import('./composables/useDirectionKeys')
+  // @ts-ignore
   export type { FaintAutoEmitResult } from './composables/useFaintAutoEmit'
   import('./composables/useFaintAutoEmit')
   // @ts-ignore
@@ -643,6 +650,7 @@ declare module 'vue' {
     readonly CAPTURE_INVITE_HP_RATIO: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_HP_RATIO']>
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
+    readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
@@ -689,6 +697,7 @@ declare module 'vue' {
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
+    readonly directionFromKey: UnwrapRef<typeof import('./composables/useDirectionKeys')['directionFromKey']>
     readonly dojoTrainingCost: UnwrapRef<typeof import('./stores/dojo')['dojoTrainingCost']>
     readonly drop: UnwrapRef<typeof import('./composables/useConnectFour')['drop']>
     readonly durationParts: UnwrapRef<typeof import('./composables/useFormatDuration')['durationParts']>
@@ -715,6 +724,7 @@ declare module 'vue' {
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
+    readonly isTypingTarget: UnwrapRef<typeof import('./composables/useDirectionKeys')['isTypingTarget']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
     readonly multiExpObjectives: UnwrapRef<typeof import('./stores/multiExp')['multiExpObjectives']>
@@ -866,6 +876,7 @@ declare module 'vue' {
     readonly useDexInfoModalStore: UnwrapRef<typeof import('./stores/dexInfoModal')['useDexInfoModalStore']>
     readonly useDexMissingModalStore: UnwrapRef<typeof import('./stores/dexMissingModal')['useDexMissingModalStore']>
     readonly useDialogStore: UnwrapRef<typeof import('./stores/dialog')['useDialogStore']>
+    readonly useDirectionKeys: UnwrapRef<typeof import('./composables/useDirectionKeys')['useDirectionKeys']>
     readonly useDiseaseStore: UnwrapRef<typeof import('./stores/disease')['useDiseaseStore']>
     readonly useDisplayMedia: UnwrapRef<typeof import('@vueuse/core')['useDisplayMedia']>
     readonly useDocumentVisibility: UnwrapRef<typeof import('@vueuse/core')['useDocumentVisibility']>

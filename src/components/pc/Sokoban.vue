@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PcGameLevel } from '~/data/pc/games'
 import type { Dir, SokobanPuzzle, SokobanState } from '~/utils/sokoban'
+import { DIRECTIONS, useDirectionKeys } from '~/composables/useDirectionKeys'
 import { freshSeed } from '~/utils/seededRandom'
 import { generateSokoban, isSolved, move } from '~/utils/sokoban'
 
@@ -83,30 +84,16 @@ function onCell(cell: number) {
         : 0))
 }
 
-const keys: Record<string, Dir> = {
-  ArrowUp: 0,
-  ArrowRight: 1,
-  ArrowDown: 2,
-  ArrowLeft: 3,
-}
+useDirectionKeys(dir => walk(DIRECTIONS.indexOf(dir) as Dir), {
+  enabled: () => !won.value,
+  repeat: true,
+})
 function onKeydown(event: KeyboardEvent) {
-  const dir = keys[event.key]
-  if (dir !== undefined) {
-    event.preventDefault()
-    walk(dir)
-  }
-  else if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
+  if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
     event.preventDefault()
     undo()
   }
 }
-
-const arrows: { dir: Dir, icon: string, key: string }[] = [
-  { dir: 3, icon: 'i-carbon:arrow-left', key: 'left' },
-  { dir: 0, icon: 'i-carbon:arrow-up', key: 'up' },
-  { dir: 2, icon: 'i-carbon:arrow-down', key: 'down' },
-  { dir: 1, icon: 'i-carbon:arrow-right', key: 'right' },
-]
 </script>
 
 <template>
@@ -153,21 +140,7 @@ const arrows: { dir: Dir, icon: string, key: string }[] = [
     </div>
 
     <div class="max-w-[19rem] w-full flex flex-col gap-1.5">
-      <div class="grid grid-cols-4 gap-1.5">
-        <UiButton
-          v-for="a in arrows"
-          :key="a.dir"
-          variant="tonal"
-          tone="neutral"
-          native-type="button"
-          block
-          :aria-label="t(`components.pc.Sokoban.dir.${a.key}`)"
-          :disabled="won"
-          @click="walk(a.dir)"
-        >
-          <span class="h-5 w-5" :class="a.icon" aria-hidden="true" />
-        </UiButton>
-      </div>
+      <PcDPad class="self-center" :disabled="won" repeat @move="walk(DIRECTIONS.indexOf($event) as Dir)" />
       <div class="flex items-center justify-between gap-1.5">
         <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="!history.length || won" @click="undo">
           {{ t('components.pc.Sokoban.undo') }}

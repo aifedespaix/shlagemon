@@ -2368,6 +2368,14 @@ components:
       tray:
         open: Open Splotireichy
         playing: 'Splotireichy: {title}'
+    DPad:
+      label: Directional pad
+      hint: Arrows, WASD or ZQSD
+      dir:
+        up: Up
+        right: Right
+        down: Down
+        left: Left
   lootbox:
     Gift:
       rarity:

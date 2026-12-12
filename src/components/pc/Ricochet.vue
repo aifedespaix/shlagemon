@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PcGameLevel } from '~/data/pc/games'
 import type { Direction, RicochetPuzzle } from '~/utils/ricochet'
+import { DIRECTIONS, useDirectionKeys } from '~/composables/useDirectionKeys'
 import { generatePuzzle, isSolved, moveRobot } from '~/utils/ricochet'
 import { hashSeed } from '~/utils/seededRandom'
 
@@ -105,19 +106,10 @@ function onCell(cell: number) {
         : 0))
 }
 
-const arrows: Record<string, Direction> = {
-  ArrowUp: 0,
-  ArrowRight: 1,
-  ArrowDown: 2,
-  ArrowLeft: 3,
-}
+useDirectionKeys(dir => move(DIRECTIONS.indexOf(dir) as Direction), {
+  enabled: () => !won.value,
+})
 function onKeydown(event: KeyboardEvent) {
-  const dir = arrows[event.key]
-  if (dir !== undefined) {
-    event.preventDefault()
-    move(dir)
-    return
-  }
   const n = Number(event.key)
   if (n >= 1 && n <= robots.value.length)
     selected.value = n - 1
@@ -146,13 +138,6 @@ function spot(cell: number) {
     height: `${100 / n}%`,
   }
 }
-
-const arrowButtons: { dir: Direction, icon: string, key: string }[] = [
-  { dir: 3, icon: 'i-carbon:arrow-left', key: 'left' },
-  { dir: 0, icon: 'i-carbon:arrow-up', key: 'up' },
-  { dir: 2, icon: 'i-carbon:arrow-down', key: 'down' },
-  { dir: 1, icon: 'i-carbon:arrow-right', key: 'right' },
-]
 </script>
 
 <template>
@@ -209,21 +194,7 @@ const arrowButtons: { dir: Direction, icon: string, key: string }[] = [
     </div>
 
     <div class="max-w-[19rem] w-full flex flex-col gap-1.5">
-      <div class="grid grid-cols-4 gap-1.5">
-        <UiButton
-          v-for="a in arrowButtons"
-          :key="a.dir"
-          variant="tonal"
-          tone="neutral"
-          native-type="button"
-          block
-          :aria-label="t(`components.pc.Ricochet.dir.${a.key}`)"
-          :disabled="won"
-          @click="move(a.dir)"
-        >
-          <span class="h-5 w-5" :class="a.icon" aria-hidden="true" />
-        </UiButton>
-      </div>
+      <PcDPad class="self-center" :disabled="won" @move="move(DIRECTIONS.indexOf($event) as Direction)" />
       <div class="flex items-center justify-between gap-1.5">
         <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="!moves || won" @click="undo">
           {{ t('components.pc.Ricochet.undo') }}

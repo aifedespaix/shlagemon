@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PuzzleDirection } from '~/composables/useSlidingPuzzle'
+import { useDirectionKeys } from '~/composables/useDirectionKeys'
 import { useSlidingPuzzle } from '~/composables/useSlidingPuzzle'
 
 const props = withDefaults(defineProps<{ difficulty?: 'easy' | 'hard' }>(), {
@@ -37,17 +38,8 @@ useSwipe(wrapper, {
 const preventScroll = (e: TouchEvent) => e.preventDefault()
 useEventListener(wrapper, 'touchmove', preventScroll, { passive: false })
 
-useEventListener('keydown', (e: KeyboardEvent) => {
-  if (puzzle.solved.value || puzzle.shuffling.value)
-    return
-  if (e.key === 'ArrowUp')
-    puzzle.move('up')
-  else if (e.key === 'ArrowDown')
-    puzzle.move('down')
-  else if (e.key === 'ArrowLeft')
-    puzzle.move('left')
-  else if (e.key === 'ArrowRight')
-    puzzle.move('right')
+useDirectionKeys(dir => puzzle.move(dir), {
+  enabled: () => !puzzle.solved.value && !puzzle.shuffling.value,
 })
 
 onMounted(async () => {

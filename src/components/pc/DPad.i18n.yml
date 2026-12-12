@@ -1,0 +1,16 @@
+fr:
+  label: Croix directionnelle
+  hint: Flèches, ZQSD ou WASD
+  dir:
+    up: Haut
+    right: Droite
+    down: Bas
+    left: Gauche
+en:
+  label: Directional pad
+  hint: Arrows, WASD or ZQSD
+  dir:
+    up: Up
+    right: Right
+    down: Down
+    left: Left
