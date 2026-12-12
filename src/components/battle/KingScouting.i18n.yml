@@ -15,6 +15,11 @@ fr:
   types: Voir ses types
   changeTitle: Choisis ton champion
   fallsHere: sans taper, tu tombes ici
+  kit:
+    attack: 'potion d''attaque +{percent} %'
+    defense: 'potion de défense +{percent} %'
+    vitality: 'potion de vitalité +{percent} %'
+    heal: '{count} potion(s) de soin ({percent} %)'
   duoTitle: Partenaire imposé
   duoHint: 'Duo imposé : si ton champion tombe, ton partenaire prend le relais (niveau {lvl} minimum). La prévision ci-dessous ne compte que le champion.'
   duoPick: Choisir un partenaire
@@ -50,6 +55,11 @@ en:
   types: See its types
   changeTitle: Pick your champion
   fallsHere: without tapping, you fall here
+  kit:
+    attack: 'attack potion +{percent}%'
+    defense: 'defense potion +{percent}%'
+    vitality: 'vitality potion +{percent}%'
+    heal: '{count} healing potion(s) ({percent}%)'
   duoTitle: Required partner
   duoHint: 'Required duo: if your champion falls, your partner takes over (level {lvl} minimum). The forecast below only counts the champion.'
   duoPick: Pick a partner

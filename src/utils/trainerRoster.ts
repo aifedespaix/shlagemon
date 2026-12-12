@@ -1,6 +1,7 @@
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import type { Trainer } from '~/type/trainer'
 import { allShlagemons } from '~/data/shlagemons'
+import { applyEnemyKit, rollEnemyKit } from '~/utils/enemyKit'
 import { createDexShlagemon } from './dexFactory'
 
 /**
@@ -96,9 +97,9 @@ export function createTrainerRoster(trainer: Trainer, context: TrainerRosterCont
     const level = context.isKing && typeof spec === 'string'
       ? adaptiveKingLevel(baseLevel, trainer.shlagemons.length - 1 - index, context.playerLevel)
       : baseLevel
-    return [
-      createDexShlagemon(base, false, level, max, min),
-    ]
+    const mon = createDexShlagemon(base, false, level, max, min)
+    applyEnemyKit(mon, rollEnemyKit(level, context.isKing))
+    return [mon]
   })
 }
 
@@ -110,5 +111,6 @@ export function cloneForBattle(mon: DexShlagemon): DexShlagemon {
   const copy = createDexShlagemon(mon.base, mon.isShiny, mon.lvl, mon.rarity, mon.rarity)
   copy.sex = mon.sex
   copy.isShiny = mon.isShiny
+  applyEnemyKit(copy, mon.kit)
   return copy
 }

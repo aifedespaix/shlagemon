@@ -19,6 +19,7 @@ const GLYPHS: Record<ActiveEffect['type'], string> = {
   vitality: 'i-carbon-favorite-filled',
   xp: 'i-carbon-star-filled',
   capture: 'i-carbon-radio-button-checked',
+  heal: 'i-carbon-add-filled',
 }
 
 const { t } = useI18n()
@@ -37,6 +38,19 @@ onUnmounted(pause)
 
 const items = computed(() => props.effects
   .map((e) => {
+    if (e.permanent) {
+      // Potion d'adversaire : pas de minuteur, fond plein, infobulle sans durée.
+      return {
+        id: e.id,
+        type: e.type,
+        icon: e.icon ?? 'i-game-icons:magic-potion',
+        remaining: Infinity,
+        fraction: 1,
+        last: false,
+        seconds: 0,
+        tooltip: t(`components.battle.EffectChips.${e.type}Fixed`, { percent: e.percent, count: e.amount ?? 1 }),
+      }
+    }
     const remaining = Math.max(0, e.expiresAt - now.value)
     const total = Math.max(e.total ?? DEFAULT_TOTAL, remaining, 1)
     return {
@@ -160,6 +174,9 @@ const items = computed(() => props.effects
 .fx-capture {
   --c: #14b8a6;
 }
+.fx-heal {
+  --c: #db2777;
+}
 html.dark .fx-attack {
   --c: #fb923c;
 }
@@ -174,6 +191,9 @@ html.dark .fx-xp {
 }
 html.dark .fx-capture {
   --c: #2dd4bf;
+}
+html.dark .fx-heal {
+  --c: #f472b6;
 }
 @keyframes fx-blink {
   50% {

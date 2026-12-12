@@ -334,6 +334,11 @@ components:
       duoPick: Pick a partner
       duoNone: No eligible partner (level {lvl} minimum). Level up another Shlagémon, Multi-EXP helps.
       duoChange: Change partner
+      kit:
+        attack: attack potion +{percent}%
+        defense: defense potion +{percent}%
+        vitality: vitality potion +{percent}%
+        heal: '{count} healing potion(s) ({percent}%)'
     TrainerActor:
       start:
         '1': Get ready to eat dust. And my underwear, too.
@@ -391,6 +396,10 @@ components:
       xp: XP gains +{percent}% · {remaining} left
       vitality: Vitality +{percent}% · {remaining} left
       capture: Capture +{percent}% · {remaining} left
+      attackFixed: Attack potion +{percent}%
+      defenseFixed: Defense potion +{percent}%
+      vitalityFixed: Vitality potion +{percent}% HP
+      healFixed: 'Healing potions: {count} (restores {percent}% HP, used when badly hurt)'
   deck:
     Detail:
       evolution: 'Evolution:'

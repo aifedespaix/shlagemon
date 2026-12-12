@@ -51,14 +51,18 @@ export function useVillageProgress() {
       list.push({
         id: 'king',
         icon: 'i-game-icons:crown',
-        label: t(k('king'), { zone: t(w.name) }),
+        label: t(k('king'), {
+          zone: t(w.name),
+        }),
         value: beaten
           ? t(k('kingBeaten'))
           : wins >= FIGHTS_BEFORE_KING
             ? t(k('kingReady'))
             : t(k('kingWins'), { n: wins, max: FIGHTS_BEFORE_KING }),
         done: beaten,
-        ratio: beaten ? 1 : wins / FIGHTS_BEFORE_KING * 0.9,
+        ratio: beaten
+          ? 1
+          : wins / FIGHTS_BEFORE_KING * 0.9,
       })
     }
     const mons = w?.shlagemons ?? []
@@ -80,7 +84,9 @@ export function useVillageProgress() {
         id: 'arena',
         icon: 'i-mdi:sword-cross',
         label: t(k('arena')),
-        value: badge ? t(k('arenaBadge')) : t(k('arenaTodo')),
+        value: badge
+          ? t(k('arenaBadge'))
+          : t(k('arenaTodo')),
         done: badge,
         ratio: badge ? 1 : 0,
       }, {
@@ -98,9 +104,13 @@ export function useVillageProgress() {
         id: 'miniGame',
         icon: 'i-carbon:game-console',
         label: t(k('miniGame')),
-        value: wins ? t(k('miniGameWins'), wins) : t(k('miniGameNever')),
+        value: wins
+          ? t(k('miniGameWins'), wins)
+          : t(k('miniGameNever')),
         done: wins > 0,
-        ratio: wins > 0 ? 1 : 0,
+        ratio: wins > 0
+          ? 1
+          : 0,
       })
     }
     if (hasBar(v.id)) {

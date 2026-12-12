@@ -5,6 +5,7 @@ import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
 import { computeDamage } from '~/utils/combat'
+import { kitStatPercent } from '~/utils/enemyKit'
 import { implantCritChance } from '~/utils/implants'
 
 export interface AttackResult {
@@ -85,10 +86,10 @@ export const useBattleStore = defineStore('battle', () => {
       : 1
     const attackStat = isPlayerAttacker
       ? dex.effectiveAttack(attacker)
-      : attacker.attack
+      : Math.round(attacker.attack * (1 + kitStatPercent(attacker, 'attack') / 100))
     const defenseStat = isPlayerDefender
       ? dex.effectiveDefense(defender)
-      : defender.defense
+      : Math.round(defender.defense * (1 + kitStatPercent(defender, 'defense') / 100))
     const baseAttack = Math.round(attackStat * atkBonus * musicBonus * shinyBonus)
     const critChance = isPlayerAttacker
       ? implantCritChance(attacker.implants?.crit)

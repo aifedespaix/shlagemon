@@ -1,6 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { combatTempo } from '~/utils/combat'
+import { drinkEnemyHeal, shouldEnemyHeal } from '~/utils/enemyKit'
 
 export interface BattleCoreOptions {
   createEnemy: () => DexShlagemon | null
@@ -45,6 +46,9 @@ export function useBattleCore(options: BattleCoreOptions) {
   const cursorY = ref(0)
   const cursorClicked = ref(false)
   /** Incremented each time the player's Shlagémon auto-attacks (lunge animation). */
+  /** Dernière potion de soin bue par l'adversaire (id croissant, PV rendus). */
+  const enemyHeal = ref<{ id: number, amount: number } | null>(null)
+  let enemyHealId = 0
   const playerAttackKey = ref(0)
   /** Incremented each time the enemy auto-attacks (lunge animation). */
   const enemyAttackKey = ref(0)
@@ -131,6 +135,14 @@ export function useBattleCore(options: BattleCoreOptions) {
       audio.playSynthSfx('playerAttack')
     }
     else {
+      // L'adversaire entamé boit une potion de soin à la place de son coup.
+      if (shouldEnemyHeal(enemy.value, Math.random())) {
+        const amount = drinkEnemyHeal(enemy.value)
+        enemyHp.value = enemy.value.hpCurrent
+        enemyHeal.value = { id: ++enemyHealId, amount }
+        audio.playSfx('items-KingPotion-heal')
+        return false
+      }
       const res = battle.attack(enemy.value, dex.activeShlagemon, false, true, false, autoModifiers(enemy.value))
       showEffect('player', res.effect, res.crit)
       playerHp.value = dex.activeShlagemon.hpCurrent
@@ -181,6 +193,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     cursorClicked,
     playerAttackKey,
     enemyAttackKey,
+    enemyHeal,
     playerEffect,
     enemyEffect,
     playerVariant,

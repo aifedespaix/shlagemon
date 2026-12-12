@@ -79,9 +79,23 @@ function monLabel(mon: DexShlagemon, index?: number) {
     lvl: mon.lvl,
     rarity: mon.rarity,
   })
+  const kit = kitText(mon)
   return index !== undefined && index === report.value?.fallsAt
-    ? `${label} · ${t('components.battle.KingScouting.fallsHere')}`
-    : label
+    ? `${label}${kit} · ${t('components.battle.KingScouting.fallsHere')}`
+    : `${label}${kit}`
+}
+
+/** Potions de l'adversaire, ajoutées à l'infobulle de sa tuile. */
+function kitText(mon: DexShlagemon): string {
+  const kit = mon.kit
+  if (!kit)
+    return ''
+  const parts: string[] = []
+  if (kit.buff)
+    parts.push(t(`components.battle.KingScouting.kit.${kit.buff.type}`, { percent: kit.buff.percent }))
+  if (kit.heals)
+    parts.push(t('components.battle.KingScouting.kit.heal', { count: kit.heals, percent: kit.healPercent }))
+  return ` · ${parts.join(', ')}`
 }
 
 function sendCandidate() {
@@ -133,6 +147,7 @@ function sendCandidate() {
                 <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" />
                 <ShlagemonRarity :rarity="mon.rarity" small class="mon-rarity" />
                 <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: mon.lvl }) }}</span>
+                <span v-if="mon.kit" class="mon-kit i-game-icons:magic-potion" aria-hidden="true" />
                 <span v-if="i === report?.fallsAt" class="mon-skull i-game-icons:skull-crossed-bones" aria-hidden="true" />
                 <span class="mon-hint i-carbon-information" aria-hidden="true" />
               </button>
@@ -307,6 +322,17 @@ function sendCandidate() {
 }
 .mon-info:hover {
   background: rgba(239, 68, 68, 0.28);
+}
+.mon-kit {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 1rem;
+  height: 1rem;
+  padding: 1px;
+  border-radius: 9999px;
+  color: white;
+  background: rgb(219 39 119);
 }
 .mon-hint {
   position: absolute;

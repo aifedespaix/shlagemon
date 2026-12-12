@@ -2,6 +2,7 @@ import type { I18nKey } from './i18n'
 import type { ShlagemonEvolution } from './shlagemonEvolution'
 import type { ShlagemonType } from './shlagemonType'
 import type { Stats } from './stats'
+import type { EnemyKit } from '~/utils/enemyKit'
 import type { ImplantLevels } from '~/utils/implants'
 
 export type Sex = 'male' | 'female'
@@ -36,6 +37,8 @@ export type CaptureProfile = 'default' | 'legendary'
 
 export interface DexShlagemon extends Stats {
   id: string
+  /** Potions d'un adversaire de dresseur (jamais sauvegardé). */
+  kit?: EnemyKit
   base: BaseShlagemon
   baseStats: Stats
   /**

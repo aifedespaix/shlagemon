@@ -338,6 +338,11 @@ components:
       duoPick: Choisir un partenaire
       duoNone: Aucun partenaire éligible (niveau {lvl} minimum). Monte un autre Shlagémon, le Multi-XP aide.
       duoChange: Changer de partenaire
+      kit:
+        attack: potion d'attaque +{percent} %
+        defense: potion de défense +{percent} %
+        vitality: potion de vitalité +{percent} %
+        heal: '{count} potion(s) de soin ({percent} %)'
     TrainerActor:
       start:
         '1': Prépare-toi à manger la poussière. Et mon slip, aussi.
@@ -395,6 +400,10 @@ components:
       xp: Gains d'XP +{percent} % · encore {remaining}
       vitality: Vitalité +{percent} % · encore {remaining}
       capture: Capture +{percent} % · encore {remaining}
+      attackFixed: Potion d'attaque +{percent} %
+      defenseFixed: Potion de défense +{percent} %
+      vitalityFixed: Potion de vitalité +{percent} % PV
+      healFixed: 'Potions de soin : {count} (rend {percent} % des PV, utilisée quand il est bien entamé)'
   deck:
     Detail:
       evolution: 'Évolution :'

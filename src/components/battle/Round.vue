@@ -8,6 +8,7 @@ import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
+import { enemyKitEffects } from '~/utils/enemyKit'
 import { implantCritChance } from '~/utils/implants'
 
 const props = withDefaults(defineProps<{
@@ -144,6 +145,7 @@ const {
   cursorClicked,
   playerAttackKey,
   enemyAttackKey,
+  enemyHeal,
   playerEffect,
   enemyEffect,
   playerVariant,
@@ -296,6 +298,13 @@ function skipEnemyFloating(delta: number): boolean {
   }
   return false
 }
+
+watch(enemyHeal, (heal) => {
+  if (heal)
+    reactEnemy('potion-heal')
+})
+
+const enemyEffects = computed(() => enemyKitEffects(displayedEnemy.value))
 
 watch(() => kingPotion.lastResult, (r) => {
   if (!r)
@@ -626,6 +635,7 @@ function onClick(e: MouseEvent) {
       :ownership="enemyOwnership"
       :difficulty="difficulty"
       :capture="captureState"
+      :effects="enemyEffects"
       :reaction="enemyReaction"
       :reaction-key="enemyReactionKey"
     >

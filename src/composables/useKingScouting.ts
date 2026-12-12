@@ -4,6 +4,7 @@ import type { GauntletEstimate } from '~/utils/battleDifficulty'
 import type { ScoutCause } from '~/utils/kingScouting'
 import { duelHits, estimateGauntlet } from '~/utils/battleDifficulty'
 import { combatTempo } from '~/utils/combat'
+import { kitStatPercent } from '~/utils/enemyKit'
 import { implantCritChance } from '~/utils/implants'
 import { limitingFactor, strongerCandidate } from '~/utils/kingScouting'
 
@@ -41,8 +42,8 @@ export function useKingScouting(team: MaybeRefOrGetter<readonly DexShlagemon[]>)
         const hits = duelHits({
           player,
           enemy: {
-            attack: enemy.attack,
-            defense: enemy.defense,
+            attack: enemy.attack * (1 + kitStatPercent(enemy, 'attack') / 100),
+            defense: enemy.defense * (1 + kitStatPercent(enemy, 'defense') / 100),
             types: enemy.base.types.map(type => type.id),
             shiny: enemy.isShiny,
           },
