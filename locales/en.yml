@@ -1913,6 +1913,12 @@ components:
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map
+    InfoBand:
+      captured: '{n} of {max} zone Shlagemon captured'
+      wins: You defeated {n} Shlagemon in this area
+      details: See the zone Shlagemon
+      capturedLabel: captured
+      winsLabel: defeated
   pwa:
     InstallBanner:
       title: Install the app?

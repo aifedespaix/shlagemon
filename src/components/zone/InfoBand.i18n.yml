@@ -1,0 +1,12 @@
+fr:
+  captured: '{n} sur {max} Shlagémons de la zone capturés'
+  wins: 'Vous avez vaincu {n} Shlagémon dans cette zone'
+  details: Voir les Shlagémons de la zone
+  capturedLabel: capturés
+  winsLabel: vaincus
+en:
+  captured: '{n} of {max} zone Shlagemon captured'
+  wins: 'You defeated {n} Shlagemon in this area'
+  details: See the zone Shlagemon
+  capturedLabel: captured
+  winsLabel: defeated

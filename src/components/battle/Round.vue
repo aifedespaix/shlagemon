@@ -721,6 +721,15 @@ function onClick(e: MouseEvent) {
   top: 12%;
   height: 40%;
 }
+/* The info band (captures, wins) sits at the top: everything starts below it. */
+:where(.scene:has(.zone-info)) .zone-enemy {
+  top: 14%;
+  height: 38%;
+}
+:where(.scene:has(.zone-header):has(.zone-info)) .zone-enemy {
+  top: 22%;
+  height: 34%;
+}
 .zone-player {
   position: absolute;
   bottom: 3%;
@@ -734,8 +743,14 @@ function onClick(e: MouseEvent) {
   left: 8px;
   z-index: 10;
 }
+:where(.scene:has(.zone-info)) .card-enemy {
+  top: 38px;
+}
 :where(.scene:has(.zone-header)) .card-enemy {
   top: 48px;
+}
+:where(.scene:has(.zone-header):has(.zone-info)) .card-enemy {
+  top: 78px;
 }
 .player-stack {
   position: absolute;
@@ -790,6 +805,12 @@ function onClick(e: MouseEvent) {
     top: 52px;
     right: calc(42% + 12px);
     left: auto;
+  }
+  :where(.scene:has(.zone-info)) .card-enemy {
+    top: 82px;
+  }
+  :where(.scene:has(.zone-info)) .zone-enemy {
+    top: 14%;
   }
   .player-stack {
     bottom: 16px;

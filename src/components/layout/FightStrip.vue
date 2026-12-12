@@ -21,19 +21,8 @@ const isVillage = computed(() => !mainPanel.isBattle)
 const atVillage = computed(() => isVillage.value && layout.tools.length === 0)
 const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
-const shlagedex = useShlagedexStore()
-const progress = useZoneProgressStore()
-const zoneMonsModal = useZoneMonsModalStore()
-
-/** Game alone in a wild fight: the strip is the zone bar (travel, zone dex, victories). */
+/** Game alone in a wild fight: the strip is the zone bar (travel only; captures and wins live in the scene's info band). */
 const isZone = computed(() => layout.tools.length === 0)
-const wins = computed(() => progress.getWins(zoneStore.current.id))
-const hasAllZoneMons = computed(() => {
-  const list = zoneStore.current.shlagemons
-  if (!list?.length)
-    return true
-  return list.every(base => shlagedex.shlagemons.some(mon => mon.base.id === base.id))
-})
 
 /** Desktop: the map hides the scene, so the strip carries the way back to it. */
 const showBack = computed(() => !ui.isMobile && layout.mapOpen)
@@ -140,24 +129,8 @@ const dragStyle = computed(() => swipe.dragging.value
     <template v-if="isZone">
       <!-- Same bar in a fight, a village and a lab: back arrow far left, forward far right, name in the middle. -->
       <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]">
-        <template v-if="!atVillage" #left>
-          <button
-            type="button"
-            class="zone-dex relative h-8 w-8 flex flex-none items-center justify-center"
-            :aria-label="t('components.layout.FightStrip.zoneMons')"
-            :title="t('components.layout.FightStrip.zoneMons')"
-            @click="zoneMonsModal.open()"
-          >
-            <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
-            <span v-if="hasAllZoneMons" class="i-carbon-checkmark-filled absolute bottom-0 right-0 rounded-full bg-white text-[11px] text-green-600" aria-hidden="true" />
-          </button>
-        </template>
         <template #right>
-          <span v-if="!atVillage" class="flex flex-none items-center gap-1 text-[12px] font-extrabold tabular-nums" :title="t('components.layout.FightStrip.wins', { n: wins.toLocaleString() })">
-            <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
-            {{ wins.toLocaleString() }}
-          </span>
-          <span v-else-if="objectives.length" class="flex flex-none items-center gap-1.5 text-[11px]">
+          <span v-if="atVillage && objectives.length" class="flex flex-none items-center gap-1.5 text-[11px]">
             <span class="font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
             <span class="h-1 w-8 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
               <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
@@ -244,11 +217,6 @@ const dragStyle = computed(() => swipe.dragging.value
 </template>
 
 <style scoped>
-.zone-dex::after {
-  content: '';
-  position: absolute;
-  inset: -0.25rem;
-}
 .fight-strip {
   position: relative;
 }

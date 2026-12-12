@@ -302,6 +302,7 @@ declare module 'vue' {
     ZoneButtonVillage: typeof import('./components/zone/ButtonVillage.vue')['default']
     ZoneButtonWild: typeof import('./components/zone/ButtonWild.vue')['default']
     ZoneHeader: typeof import('./components/zone/Header.vue')['default']
+    ZoneInfoBand: typeof import('./components/zone/InfoBand.vue')['default']
     ZoneMonsModal: typeof import('./components/zone/MonsModal.vue')['default']
     ZoneStepper: typeof import('./components/zone/Stepper.vue')['default']
   }

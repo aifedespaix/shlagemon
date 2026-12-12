@@ -1,0 +1,88 @@
+<script setup lang="ts">
+/**
+ * Slim informational band at the top of the wild fight scene: how far the zone
+ * is completed (captured species) and how many Shlagemon were defeated there.
+ * It is not navigation, so it stays out of the zone stepper; a tap opens the
+ * zone's Shlagemon list for the details.
+ */
+const { t } = useI18n()
+const zone = useZoneStore()
+const dex = useShlagedexStore()
+const progress = useZoneProgressStore()
+const modal = useZoneMonsModalStore()
+
+const total = computed(() => zone.current.shlagemons?.length ?? 0)
+const captured = computed(() => (zone.current.shlagemons ?? []).filter(base => dex.shlagemons.some(m => m.base.id === base.id)).length)
+const complete = computed(() => captured.value >= total.value)
+const wins = computed(() => progress.getWins(zone.current.id))
+const label = computed(() => `${t('components.zone.InfoBand.captured', { n: captured.value, max: total.value })}. ${t('components.zone.InfoBand.wins', {
+  n: wins.value.toLocaleString(),
+})}`)
+</script>
+
+<template>
+  <button
+    type="button"
+    class="zone-info"
+    :aria-label="`${label}. ${t('components.zone.InfoBand.details')}`"
+    :title="t('components.zone.InfoBand.details')"
+    @click="modal.open()"
+  >
+    <span v-if="total" class="zi-item" :class="{ 'is-done': complete }">
+      <BallIcon class="h-4 w-4" :class="{ 'opacity-50': !complete }" />
+      <span class="tabular-nums">{{ captured }}/{{ total }}</span>
+      <span class="zi-label">{{ t('components.zone.InfoBand.capturedLabel') }}</span>
+      <span v-if="complete" class="i-carbon-checkmark-filled text-green-600" aria-hidden="true" />
+    </span>
+    <span class="zi-item">
+      <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
+      <span class="tabular-nums">{{ wins.toLocaleString() }}</span>
+      <span class="zi-label">{{ t('components.zone.InfoBand.winsLabel') }}</span>
+    </span>
+  </button>
+</template>
+
+<style scoped>
+.zone-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: calc(100% - 12px);
+  height: 26px;
+  margin: 6px 6px 0;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sc-fg);
+  background: var(--sc-glass);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--sc-shadow);
+  -webkit-tap-highlight-color: transparent;
+}
+.zone-header + .zone-info {
+  margin-top: 4px;
+}
+.zi-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.zi-label {
+  font-weight: 600;
+  opacity: 0.7;
+}
+.sc-crown {
+  color: var(--sc-crown);
+}
+@media (hover: hover) {
+  .zone-info:hover {
+    filter: brightness(1.06);
+  }
+}
+.zone-info:focus-visible {
+  outline: 3px solid var(--sc-focus);
+}
+</style>

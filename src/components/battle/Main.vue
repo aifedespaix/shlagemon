@@ -21,12 +21,10 @@ const events = useEventStore()
 const game = useGameStore()
 const audio = useAudioStore()
 const battleStats = useBattleStatsStore()
-const zoneMonsModal = useZoneMonsModalStore()
 const wildLevel = useWildLevelStore()
 const feedback = useBattleFeedbackStore()
 
 const enemy = ref(null as DexShlagemon | null)
-const { t } = useI18n()
 
 function createEnemy(): DexShlagemon | null {
   const available = zone.current.shlagemons?.length ? zone.current.shlagemons : allShlagemons
@@ -81,26 +79,6 @@ watch(
   },
 )
 
-const wins = computed(() => progress.getWins(zone.current.id))
-const hasAllZoneMons = computed(() => {
-  const list = zone.current.shlagemons
-  if (!list?.length)
-    return true
-  return list.every(base => dex.shlagemons.some(mon => mon.base.id === base.id))
-})
-
-const captureTooltip = computed(() =>
-  hasAllZoneMons.value
-    ? t('components.battle.Main.captureTooltip.all')
-    : t('components.battle.Main.captureTooltip.missing'),
-)
-
-const winTooltip = computed(() =>
-  t('components.battle.Main.winTooltip', {
-    n: wins.value.toLocaleString(),
-  }),
-)
-
 async function handleEnd(result: 'win' | 'lose' | 'draw') {
   const defeated = enemy.value
   events.emit('battle:end')
@@ -153,26 +131,8 @@ function onCapture() {
       @capture="onCapture"
     >
       <template #header>
-        <ZoneHeader v-if="!ui.isMobile">
-          <template #left>
-            <button
-              v-tooltip="captureTooltip"
-              type="button"
-              class="rail-dex"
-              :aria-label="t('components.battle.Main.zoneMons')"
-              @click="zoneMonsModal.open()"
-            >
-              <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
-              <span v-if="hasAllZoneMons" class="rail-ok i-carbon-checkmark-filled" aria-hidden="true" />
-            </button>
-          </template>
-          <template #right>
-            <div v-tooltip="winTooltip" class="rail-wins">
-              <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
-              {{ wins.toLocaleString() }}
-            </div>
-          </template>
-        </ZoneHeader>
+        <ZoneHeader v-if="!ui.isMobile" />
+        <ZoneInfoBand />
       </template>
       <BattleFightKingButton />
     </BattleRound>
@@ -180,57 +140,3 @@ function onCapture() {
     <BattleCaptureLimitModal />
   </div>
 </template>
-
-<style scoped>
-.rail-dex {
-  justify-self: start;
-}
-.rail > .rail-wins {
-  justify-self: end;
-}
-.rail .title-text {
-  width: auto;
-  min-width: 0;
-  font-size: 12px;
-  line-height: 1.15;
-}
-.rail-dex {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-}
-.rail-dex::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-}
-.rail-dex:focus-visible {
-  outline: 3px solid var(--sc-focus);
-  border-radius: 8px;
-}
-.rail-ok {
-  position: absolute;
-  right: 0;
-  bottom: 1px;
-  font-size: 11px;
-  color: #16a34a;
-  background: #fff;
-  border-radius: 50%;
-}
-.rail-wins {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.sc-crown {
-  color: var(--sc-crown);
-}
-</style>
