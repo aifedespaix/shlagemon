@@ -11,15 +11,26 @@ const base = {
 }
 
 describe('layoutGrid: fight strip', () => {
-  it('reserves a row above an expanded tool when a fight runs', () => {
-    const grid = computeLayoutGrid({ ...base, expanded: 'inventory', fightStrip: true })
+  it('pins a strip above the sheet when a fight runs', () => {
+    const grid = computeLayoutGrid({ ...base, expanded: null, fightStrip: true })
     expect(grid.rows.startsWith('auto')).toBe(true)
     expect(grid.placements.strip?.area).toBe('1 / 1 / 2 / 2')
-    expect(grid.placements.inventory?.area).toBe('2 / 1 / 4 / 2')
+    expect(grid.placements.inventory?.area).toBe('3 / 1 / 4 / 2')
   })
 
-  it('has no strip in split or without a fight', () => {
-    expect(computeLayoutGrid({ ...base, expanded: null, fightStrip: true }).placements.strip).toBeUndefined()
+  it('keeps the strip above a sheet raised to the whole height', () => {
+    const grid = computeLayoutGrid({ ...base, expanded: 'inventory', fightStrip: true })
+    expect(grid.placements.strip?.area).toBe('1 / 1 / 2 / 2')
+    expect(grid.placements.inventory?.area).toBe('2 / 1 / 3 / 2')
+  })
+
+  it('has no strip without a fight or without a tool', () => {
     expect(computeLayoutGrid({ ...base, expanded: 'inventory' }).placements.strip).toBeUndefined()
+    expect(computeLayoutGrid({
+      ...base,
+      tools: [],
+      expanded: null,
+      fightStrip: true,
+    }).placements.strip).toBeUndefined()
   })
 })

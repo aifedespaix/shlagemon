@@ -1,0 +1,14 @@
+fr:
+  prev: 'Zone précédente : {zone}'
+  next: 'Zone suivante : {zone}'
+  noPrev: Pas de zone avant celle-ci
+  noNext: Bats le roi de la zone pour ouvrir la suivante
+  openMap: Ouvrir la carte (grand voyage)
+  newZones: '{n} nouvelle zone | {n} nouvelles zones'
+en:
+  prev: 'Previous zone: {zone}'
+  next: 'Next zone: {zone}'
+  noPrev: No zone before this one
+  noNext: Beat the zone king to open the next one
+  openMap: Open the map (long trip)
+  newZones: '{n} new zone | {n} new zones'

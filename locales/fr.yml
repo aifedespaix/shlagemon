@@ -1041,12 +1041,15 @@ components:
         zones: Carte
       mode:
         aria:
-          game: Ouvrir le dernier outil sous le jeu
+          game: Rouvrir le dernier outil par-dessus le jeu
           split: Plein écran pour l'outil (masquer le jeu)
           hidden: Réafficher le jeu au-dessus de l'outil
+          back: Revenir au jeu
         split: Partagé
         game: Jeu
         hidden: Masqué
+        back: Retour
+      mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
     TitledPanel:
       exit: Quitter
     FightStrip:
@@ -1812,6 +1815,13 @@ components:
   zone:
     MonsModal:
       title: Shlagémons de {zone}
+    Stepper:
+      prev: 'Zone précédente : {zone}'
+      next: 'Zone suivante : {zone}'
+      noPrev: Pas de zone avant celle-ci
+      noNext: Bats le roi de la zone pour ouvrir la suivante
+      openMap: Ouvrir la carte (grand voyage)
+      newZones: '{n} nouvelle zone | {n} nouvelles zones'
   pwa:
     InstallBanner:
       title: Installer l’application ?

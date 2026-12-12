@@ -26,10 +26,6 @@ const feedback = useBattleFeedbackStore()
 
 const enemy = ref(null as DexShlagemon | null)
 const { t } = useI18n()
-const info = useZoneInfoStore()
-const zoneName = computed(() => info.hasMultipleZones
-  ? t(zone.current.name)
-  : undefined)
 
 function createEnemy(): DexShlagemon | null {
   const available = zone.current.shlagemons?.length ? zone.current.shlagemons : allShlagemons
@@ -167,7 +163,7 @@ function onCapture() {
             <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
             <span v-if="hasAllZoneMons" class="rail-ok i-carbon-checkmark-filled" aria-hidden="true" />
           </button>
-          <BattleHeader class="title-text" :zone-name="zoneName" />
+          <ZoneStepper class="title-text" />
           <div v-tooltip="winTooltip" class="rail-wins">
             <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
             {{ wins.toLocaleString() }}
@@ -203,9 +199,6 @@ function onCapture() {
   min-width: 0;
   font-size: 12px;
   line-height: 1.15;
-}
-.rail :deep(.p-x-20) {
-  padding-inline: 0;
 }
 .rail-dex {
   position: relative;

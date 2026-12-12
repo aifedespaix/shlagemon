@@ -4,51 +4,42 @@ import type { ZoneId } from '~/type/zone'
 import { storeToRefs } from 'pinia'
 import { onMounted, watch } from 'vue'
 
+/**
+ * World map, for long trips. It replaces the scene while open and closes
+ * itself once a zone is chosen: the player lands straight in that zone.
+ */
 const zone = useZoneStore()
-const mobileTab = useMobileTabStore()
-const { currentZoneId, current } = storeToRefs(zone)
-const { isMobile } = storeToRefs(useUIStore())
-const { showVillagesOnMap } = storeToRefs(useInterfaceStore())
+const layout = useLayoutStore()
+const { currentZoneId } = storeToRefs(zone)
 const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 
 function onSelect(id: ZoneId) {
+  if (!layout.mapOpen)
+    return
   if (id !== currentZoneId.value)
     zone.setZone(id)
+  layout.closeMap()
 }
 
-provide('selectZone', (id: ZoneId) => {
-  mapRef.value?.selectZone(id)
-})
-
 onMounted(() => {
-  mapRef.value?.selectZone(currentZoneId.value)
+  mapRef.value?.centerOn(currentZoneId.value)
 })
 
-watch(currentZoneId, (id, oldId) => {
-  mapRef.value?.selectZone(id)
-  if (
-    isMobile.value
-    && id !== oldId
-    && showVillagesOnMap.value
-    && current.value.type === 'village'
-  ) {
-    mobileTab.set('game')
-  }
+watch(currentZoneId, id => mapRef.value?.centerOn(id))
+
+// Each opening shows the current zone in the middle, once the map has a size.
+const root = ref<HTMLElement | null>(null)
+let shown = false
+useResizeObserver(root, ([entry]) => {
+  const visible = entry.contentRect.width > 0 && entry.contentRect.height > 0
+  if (visible && !shown)
+    mapRef.value?.centerOn(currentZoneId.value)
+  shown = visible
 })
 </script>
 
 <template>
-  <div class="relative w-full flex-1 overflow-hidden">
-    <ZonePrevButton />
-    <ZoneNextButton />
-    <div v-if="zone.wildCooldownRemaining > 0" class="absolute bottom-0 left-4 right-4 z-20000">
-      <UiProgressBar
-        :value="1000 - zone.wildCooldownRemaining"
-        :max="1000"
-        color="bg-blue-600 dark:bg-blue-700"
-        class="mb-1 h-1"
-      />
-    </div>
+  <div ref="root" class="relative w-full flex-1 overflow-hidden">
     <LeafletMap ref="mapRef" @select="onSelect" />
   </div>
 </template>

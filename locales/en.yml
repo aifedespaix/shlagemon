@@ -1034,12 +1034,15 @@ components:
         zones: Map
       mode:
         aria:
-          game: Open the last tool below the game
+          game: Reopen the last tool over the game
           split: Make the tool full screen (hide the game)
           hidden: Show the game above the tool again
+          back: Back to the game
         split: Split
         game: Game
         hidden: Hidden
+        back: Back
+      mapBlocked: Map closed during a trainer fight, finish it first
     TitledPanel:
       exit: Leave
     FightStrip:
@@ -1805,6 +1808,13 @@ components:
   zone:
     MonsModal:
       title: '{zone} Shlagemons'
+    Stepper:
+      prev: 'Previous zone: {zone}'
+      next: 'Next zone: {zone}'
+      noPrev: No zone before this one
+      noNext: Beat the zone king to open the next one
+      openMap: Open the map (long trip)
+      newZones: '{n} new zone | {n} new zones'
   pwa:
     InstallBanner:
       title: Install the app?

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-// Types explicites pour la sécurité + lisibilité
+import { toast } from '~/modules/toast'
+import { HAPTIC, vibrate } from '~/utils/haptics'
 
+const { t } = useI18n()
 // Stores (doivent être typés côté projet)
 const mobile = useMobileTabStore()
 const layout = useLayoutStore()
@@ -32,8 +34,19 @@ function toggleInventory() {
   mobile.toggle('inventory')
 }
 
+/** The map is shut during a trainer fight: the tab says why instead of doing nothing. */
+const zoneBlocked = computed(() => layout.mapBlocker === 'fight')
+
 function onZones() {
-  mobile.toggle('zones')
+  if (zoneBlocked.value) {
+    vibrate(HAPTIC.tick)
+    toast.info(t('components.layout.MobileMenu.mapBlocked'), { toastId: 'map-blocked' })
+    return
+  }
+  if (mobile.current === 'zones')
+    layout.closeMap()
+  else
+    layout.openMap()
 }
 
 function onGame() {
@@ -90,19 +103,14 @@ function cancelLongPress() {
 
 onBeforeUnmount(cancelLongPress)
 
-const { t } = useI18n()
-
 /**
- * État de la manette, qui dit si le jeu est visible :
- * - `game` : jeu seul, aucun outil ouvert (manette pleine) ;
- * - `split` : un outil est ouvert sous le jeu, qui reste visible au-dessus (manette cerclée) ;
- * - `hidden` : l'outil couvre tout l'écran, le jeu est masqué (manette grisée).
+ * État de la manette :
+ * - `game` : le jeu occupe tout l'écran (manette pleine), un appui rouvre le dernier outil ;
+ * - `back` : un outil ou la carte couvre le jeu (manette cerclée), un appui y revient.
  */
-const gameState = computed<'game' | 'split' | 'hidden'>(() => {
-  if (mobile.current === 'game')
-    return 'game'
-  return layout.expanded ? 'hidden' : 'split'
-})
+const gameState = computed<'game' | 'back'>(() => mobile.current === 'game'
+  ? 'game'
+  : 'back')
 
 type NavItem = {
   id: 'mode'
@@ -164,7 +172,9 @@ const items = computed<NavItem[]>(() => [
   {
     id: 'zones',
     tab: 'zones',
-    label: t('components.layout.MobileMenu.zones'),
+    label: zoneBlocked.value
+      ? t('components.layout.MobileMenu.mapBlocked')
+      : t('components.layout.MobileMenu.zones'),
     short: t('components.layout.MobileMenu.short.zones'),
     icon: 'i-carbon-map',
     disabled: zoneDisabled.value,
@@ -189,7 +199,7 @@ const items = computed<NavItem[]>(() => [
         v-if="item.id === 'mode'"
         type="button"
         :aria-label="t(`components.layout.MobileMenu.mode.aria.${gameState}`)"
-        :aria-pressed="gameState !== 'hidden'"
+        :aria-pressed="gameState === 'game'"
         :tabindex="menuDisabled ? -1 : 0"
         :disabled="menuDisabled"
         class="group relative min-w-11 flex flex-1 flex-col items-center justify-end gap-0.5 pb-1 transition-colors"
@@ -200,21 +210,14 @@ const items = computed<NavItem[]>(() => [
           class="mode-glyph relative h-12 w-12 flex items-center justify-center border-2 rounded-full shadow-md transition-all duration-200 -mt-5 group-active:scale-95"
           :class="{
             'border-brand bg-brand text-brand-on shadow-brand/40': gameState === 'game',
-            'border-brand bg-gray-50 text-brand-ink dark:bg-gray-900': gameState === 'split',
-            'border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500': gameState === 'hidden',
+            'border-brand bg-gray-50 text-brand-ink dark:bg-gray-900': gameState === 'back',
           }"
           aria-hidden="true"
         >
           <div class="i-carbon-game-console text-2xl" />
-          <!-- Barre oblique : le gameplay est masqué par l'outil -->
-          <span
-            v-if="gameState === 'hidden'"
-            class="absolute h-0.5 w-8 rotate-45 rounded-full bg-gray-400 dark:bg-gray-500"
-          />
         </span>
         <span
-          class="text-[10px] font-semibold leading-none transition-colors"
-          :class="gameState === 'hidden' ? 'text-gray-500 dark:text-gray-400' : 'text-brand-ink'"
+          class="text-[10px] text-brand-ink font-semibold leading-none transition-colors"
           aria-hidden="true"
         >{{ t(`components.layout.MobileMenu.mode.${gameState}`) }}</span>
       </button>
@@ -250,6 +253,11 @@ const items = computed<NavItem[]>(() => [
         >
           <IconShlagedex v-if="item.id === 'dex'" class="h-5 w-5" aria-hidden="true" />
           <div v-else :class="item.icon" class="text-xl" aria-hidden="true" />
+          <span
+            v-if="item.id === 'zones' && zoneBlocked"
+            class="i-carbon-locked absolute bottom-0 right-1.5 text-xs text-gray-500 dark:text-gray-400"
+            aria-hidden="true"
+          />
           <UiBadge
             v-if="item.count > 0 || item.dot"
             :color="item.badgeColor"

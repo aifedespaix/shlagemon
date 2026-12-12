@@ -292,5 +292,6 @@ declare module 'vue' {
     ZoneMonsModal: typeof import('./components/zone/MonsModal.vue')['default']
     ZoneNextButton: typeof import('./components/zone/NextButton.vue')['default']
     ZonePrevButton: typeof import('./components/zone/PrevButton.vue')['default']
+    ZoneStepper: typeof import('./components/zone/Stepper.vue')['default']
   }
 }

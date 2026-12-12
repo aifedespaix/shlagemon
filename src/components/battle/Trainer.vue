@@ -17,7 +17,7 @@ const progress = useZoneProgressStore()
 const panel = useMainPanelStore()
 const featureLock = useFeatureLockStore()
 const game = useGameStore()
-const mobile = useMobileTabStore()
+const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
 const kingPotion = useKingPotionStore()
 const battleCooldown = useBattleItemCooldownStore()
@@ -271,7 +271,7 @@ function finish() {
     zone.setZone(zone.current.id)
     panel.showBattle()
     if (trainer.value?.id.startsWith('king-'))
-      mobile.set('zones')
+      layout.openMap()
   }
   else if (result.value === 'lose') {
     stage.value = 'before'

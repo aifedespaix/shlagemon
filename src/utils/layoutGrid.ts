@@ -30,11 +30,10 @@ const SIDE_COLUMN = 'minmax(0, min(20rem, 25%))'
 const LEFT_COLUMN = `minmax(0, calc(min(20rem, 25%) + ${RAIL_OFFSET}))`
 const RAIL_COLUMN = RAIL_WIDTH
 const CENTER_COLUMN = 'minmax(0, 1fr)'
-const MAIN_ROW = 'minmax(0, 3fr)'
-const SECONDARY_ROW = 'minmax(0, 2fr)'
 const FULL_ROW = 'minmax(0, 1fr)'
-/** Mobile split: the scene and the bottom tool get exactly the same height. */
-const MOBILE_HALF_ROW = 'minmax(0, 1fr)'
+/** Mobile bottom sheet: a quarter of the height stays on the scene, the sheet takes the rest. */
+const SHEET_GAP_ROW = 'minmax(0, 1fr)'
+const SHEET_ROW = 'minmax(0, 3fr)'
 
 /** Columns covered by each activity on desktop, from the first to the last. */
 const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, LayoutColumn]> = {
@@ -91,47 +90,51 @@ function finalize(raw: Partial<Record<LayoutPanelId, RawPlacement>>): LayoutGrid
 }
 
 /**
- * Mobile grid: one column, the scene on top and at most one tool below it.
- * Activities replace the scene in place, expanded tools take the whole height
- * under the information bar.
+ * Mobile grid: one column and never a split. The scene takes the whole height;
+ * a tool (inventory, dex, achievements) floats over it as a bottom sheet that
+ * leaves the top of the scene in sight, dimmed, and the map covers it whole.
+ * While a fight runs under a tool, a thin strip pinned on top keeps both HP
+ * bars in sight.
  */
 function computeMobile(scene: LayoutScene): LayoutGrid {
   const tool = scene.tools[0] ?? null
-  const bottomTool = tool
+  const full = tool === 'map' || (!!tool && scene.expanded === tool)
 
   const rows: string[] = []
   if (scene.showInfos)
     rows.push('auto')
-  // Expanded tool over a running fight: a thin strip keeps both HP bars in sight.
-  const stripRow = scene.fightStrip && tool && scene.expanded === tool
-    ? rows.length + 1
+  const top = rows.length + 1
+  const stripRow = scene.fightStrip && tool
+    ? top
     : null
   if (stripRow)
     rows.push('auto')
-  const top = rows.length + 1
-  rows.push(bottomTool ? MOBILE_HALF_ROW : FULL_ROW)
-  if (bottomTool)
-    rows.push(MOBILE_HALF_ROW)
+  const bodyTop = rows.length + 1
+  if (!tool || full)
+    rows.push(FULL_ROW)
+  else
+    rows.push(SHEET_GAP_ROW, SHEET_ROW)
   const end = rows.length + 1
 
-  const full = (rowStart: number, rowEnd: number): GridRect => ({
+  const span = (rowStart: number, rowEnd: number): GridRect => ({
     rowStart,
     rowEnd,
     colStart: 1,
     colEnd: 2,
   })
-  const sceneRect = full(top, top + 1)
+  // The scene keeps the whole height: tools and the strip are laid over it.
+  const sceneRect = span(top, end)
   const raw: Partial<Record<LayoutPanelId, RawPlacement>> = {}
 
   if (scene.showInfos) {
     raw.infos = {
-      rect: full(1, 2),
+      rect: span(1, 2),
       layer: 'base',
     }
   }
   if (stripRow) {
     raw.strip = {
-      rect: full(stripRow, stripRow + 1),
+      rect: span(stripRow, stripRow + 1),
       layer: 'expanded',
     }
   }
@@ -140,15 +143,12 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   if (scene.activity)
     raw.activity = { rect: sceneRect, layer: 'activity' }
   if (tool) {
-    raw[tool] = scene.expanded === tool || !bottomTool
-      ? {
-          rect: full(top, end),
-          layer: 'expanded',
-        }
-      : {
-          rect: full(top + 1, end),
-          layer: 'base',
-        }
+    raw[tool] = {
+      rect: full
+        ? span(bodyTop, end)
+        : span(end - 1, end),
+      layer: 'expanded',
+    }
   }
 
   return {
@@ -160,8 +160,9 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
 
 /**
  * Desktop grid: up to three columns. Inventory and achievements on the left,
- * the scene and the map in the center, the dex on the right. Activities and
- * expanded tools span several columns and leave the others usable.
+ * the dex on the right and, in the center, either the scene or the map, never
+ * both. Activities and expanded tools span several columns and leave the
+ * others usable.
  */
 function computeDesktop(scene: LayoutScene): LayoutGrid {
   const has = (tool: ToolPanelId) => scene.tools.includes(tool)
@@ -196,9 +197,15 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
   if (scene.showInfos)
     rows.push('auto')
   const top = rows.length + 1
-  rows.push(MAIN_ROW, SECONDARY_ROW)
-  const bottom = top + 1
-  const end = top + 2
+  // Fight running behind the map: a strip above the map keeps the HP in sight.
+  const stripRow = scene.fightStrip && has('map')
+    ? top
+    : null
+  if (stripRow)
+    rows.push('auto')
+  const bodyTop = rows.length + 1
+  rows.push(FULL_ROW)
+  const end = rows.length + 1
 
   const raw: Partial<Record<LayoutPanelId, RawPlacement>> = {}
   const base = (rowStart: number, rowEnd: number, column: LayoutColumn): RawPlacement => ({
@@ -238,13 +245,29 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     raw.achievements = base(top, end, 'left')
   if (has('dex'))
     raw.dex = base(top, end, 'right')
-  if (scene.scene) {
-    raw.scene = base(top, has('map')
-      ? bottom
-      : end, 'center')
+  if (scene.scene)
+    raw.scene = base(top, end, 'center')
+  // The map is one of the three central views: it replaces the scene, never splits it.
+  if (has('map')) {
+    raw.map = {
+      rect: {
+        rowStart: bodyTop,
+        rowEnd: end,
+        ...span('center', 'center'),
+      },
+      layer: 'activity',
+    }
   }
-  if (has('map'))
-    raw.map = base(bottom, end, 'center')
+  if (stripRow) {
+    raw.strip = {
+      rect: {
+        rowStart: stripRow,
+        rowEnd: stripRow + 1,
+        ...span('center', 'center'),
+      },
+      layer: 'expanded',
+    }
+  }
 
   if (scene.activity) {
     const [from, to] = DESKTOP_ACTIVITY_SPAN[scene.activity]

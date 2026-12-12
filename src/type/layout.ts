@@ -2,11 +2,14 @@
  * Types of the game screen layout system.
  *
  * The game screen is a grid with three layers:
- * - the **base** layer: the game scene, the tool panels (map, inventory, dex,
+ * - the **base** layer: the game scene, the side tool panels (inventory, dex,
  *   achievements) and the player information bar, each in its own cell;
  * - the **activity** layer: rich interfaces (shop, arena, dojo…) laid over the
  *   scene, the scene stays mounted underneath;
  * - the **expanded** layer: a tool panel enlarged on demand, above everything.
+ *
+ * The center never splits: it shows the scene (village or fight) or the map.
+ * On mobile, the other tools float over the scene as a bottom sheet.
  */
 
 /** Panels that render the game scene, one at a time. */
@@ -70,7 +73,10 @@ export interface LayoutScene {
   expanded: ToolPanelId | null
   /** Desktop: whether the left column is reduced to its icon rail. */
   railed: boolean
-  /** Mobile: a fight runs behind an expanded tool, a strip above it keeps the HP in sight. */
+  /**
+   * A fight runs hidden behind a tool (mobile) or the map (both): a thin strip
+   * above it keeps both HP bars in sight.
+   */
   fightStrip?: boolean
 }
 

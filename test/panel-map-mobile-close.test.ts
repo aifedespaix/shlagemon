@@ -2,16 +2,19 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
-import { useInterfaceStore } from '../src/stores/interface'
+import { useLayoutStore } from '../src/stores/layout'
 import { useMobileTabStore } from '../src/stores/mobileTab'
 import { useZoneStore } from '../src/stores/zone'
 
 vi.mock('../src/components/leaflet/map.vue', () => ({
   default: defineComponent({
+    name: 'LeafletMapMock',
     emits: ['select'],
     setup(_, { expose }) {
-      function selectZone() {}
-      expose({ selectZone })
+      expose({
+        selectZone() {},
+        centerOn() {},
+      })
       return () => h('div')
     },
   }),
@@ -19,82 +22,61 @@ vi.mock('../src/components/leaflet/map.vue', () => ({
 
 import PanelMap from '../src/components/panel/Map.vue'
 
-describe('panel map mobile behaviour', () => {
-  it('closes zones panel on mobile after selecting a village when villages are shown on map', async () => {
-    const originalMatchMedia = window.matchMedia
-    window.matchMedia = vi.fn().mockImplementation(() => ({
-      matches: true,
-      media: '',
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    })) as any
+function mockMobile() {
+  const original = window.matchMedia
+  window.matchMedia = vi.fn().mockImplementation(() => ({
+    matches: true,
+    media: '',
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })) as any
+  return () => {
+    window.matchMedia = original
+  }
+}
 
-    const wrapper = mount(PanelMap, {
-      global: {
-        stubs: {
-          ZonePrevButton: true,
-          ZoneNextButton: true,
-          UiProgressBar: true,
-        },
-      },
-    })
+describe('panel map: a long trip', () => {
+  it.each(['village', 'sauvage'] as const)('closes itself once a %s zone is chosen', async (type) => {
+    const restore = mockMobile()
+    const wrapper = mount(PanelMap)
 
     const zone = useZoneStore()
     const mobileTab = useMobileTabStore()
-    const interfaceStore = useInterfaceStore()
-    interfaceStore.setShowVillagesOnMap(true)
+    useLayoutStore()
     mobileTab.set('zones')
 
-    const firstVillage = zone.zones.find(z => z.type === 'village')!
-    zone.setZone(firstVillage.id)
+    const target = zone.zones.find(z => z.type === type && z.id !== zone.currentZoneId)!
+    wrapper.findComponent({ name: 'LeafletMapMock' }).vm.$emit('select', target.id)
     await nextTick()
 
+    expect(zone.currentZoneId).toBe(target.id)
     expect(mobileTab.current).toBe('game')
 
     wrapper.unmount()
-    window.matchMedia = originalMatchMedia
+    restore()
   })
+})
 
-  it('keeps zones panel open on mobile after selecting a wild zone', async () => {
-    const originalMatchMedia = window.matchMedia
-    window.matchMedia = vi.fn().mockImplementation(() => ({
-      matches: true,
-      media: '',
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    })) as any
-
-    const wrapper = mount(PanelMap, {
-      global: {
-        stubs: {
-          ZonePrevButton: true,
-          ZoneNextButton: true,
-          UiProgressBar: true,
-        },
-      },
-    })
-
+describe('panel map: closing without travelling', () => {
+  it('tapping the current zone just closes the map', async () => {
+    const restore = mockMobile()
+    const wrapper = mount(PanelMap)
     const zone = useZoneStore()
     const mobileTab = useMobileTabStore()
-    const interfaceStore = useInterfaceStore()
-    interfaceStore.setShowVillagesOnMap(true)
+    useLayoutStore()
     mobileTab.set('zones')
+    const before = zone.currentZoneId
 
-    const wildZone = zone.zones.find(z => z.type === 'sauvage' && z.id !== zone.currentZoneId)!
-    zone.setZone(wildZone.id)
+    wrapper.findComponent({ name: 'LeafletMapMock' }).vm.$emit('select', before)
     await nextTick()
 
-    expect(mobileTab.current).toBe('zones')
-
+    expect(zone.currentZoneId).toBe(before)
+    expect(mobileTab.current).toBe('game')
     wrapper.unmount()
-    window.matchMedia = originalMatchMedia
+    restore()
   })
 })

@@ -464,6 +464,7 @@ declare global {
   const useZoneInfoStore: typeof import('./stores/zoneInfo').useZoneInfoStore
   const useZoneMonsModalStore: typeof import('./stores/zoneMonsModal').useZoneMonsModalStore
   const useZoneProgressStore: typeof import('./stores/zoneProgress').useZoneProgressStore
+  const useZoneStepper: typeof import('./composables/useZoneStepper').useZoneStepper
   const useZoneStore: typeof import('./stores/zone').useZoneStore
   const useZoneVisitStore: typeof import('./stores/zoneVisit').useZoneVisitStore
   const watch: typeof import('vue').watch
@@ -1062,6 +1063,7 @@ declare module 'vue' {
     readonly useZoneInfoStore: UnwrapRef<typeof import('./stores/zoneInfo')['useZoneInfoStore']>
     readonly useZoneMonsModalStore: UnwrapRef<typeof import('./stores/zoneMonsModal')['useZoneMonsModalStore']>
     readonly useZoneProgressStore: UnwrapRef<typeof import('./stores/zoneProgress')['useZoneProgressStore']>
+    readonly useZoneStepper: UnwrapRef<typeof import('./composables/useZoneStepper')['useZoneStepper']>
     readonly useZoneStore: UnwrapRef<typeof import('./stores/zone')['useZoneStore']>
     readonly useZoneVisitStore: UnwrapRef<typeof import('./stores/zoneVisit')['useZoneVisitStore']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>

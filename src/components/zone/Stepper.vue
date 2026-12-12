@@ -1,0 +1,181 @@
+<script setup lang="ts">
+import { toast } from '~/modules/toast'
+import { HAPTIC, vibrate } from '~/utils/haptics'
+
+/**
+ * Zone header shared by the fight and the village, always at the same place:
+ * ‹ previous zone · current zone (opens the map) · next zone ›.
+ * The arrows travel zone by zone, the map is kept for long trips.
+ */
+const { t } = useI18n()
+const zone = useZoneStore()
+const ui = useUIStore()
+const layout = useLayoutStore()
+const visit = useZoneVisitStore()
+const info = useZoneInfoStore()
+const { prev, next, busy, goPrev, goNext } = useZoneStepper()
+
+/** The arrows only show once a second zone is open. */
+const travelling = computed(() => info.hasMultipleZones)
+const levels = computed(() => zone.current.type === 'sauvage'
+  ? `${zone.current.minLevel} - ${zone.current.maxLevel}`
+  : '')
+const canMap = computed(() => ui.displayZonePanel && layout.canOpenMap)
+const newZones = computed(() => visit.newZoneCount)
+
+const prevLabel = computed(() => prev.value
+  ? t('components.zone.Stepper.prev', {
+      zone: t(prev.value.name),
+    })
+  : t('components.zone.Stepper.noPrev'))
+const nextLabel = computed(() => next.value
+  ? t('components.zone.Stepper.next', {
+      zone: t(next.value.name),
+    })
+  : t('components.zone.Stepper.noNext'))
+
+function step(direction: 'prev' | 'next'): void {
+  const target = direction === 'prev'
+    ? prev.value
+    : next.value
+  if (!target) {
+    if (direction === 'next')
+      toast.info(t('components.zone.Stepper.noNext'))
+    return
+  }
+  if (busy.value)
+    return
+  vibrate(HAPTIC.tick)
+  if (direction === 'prev')
+    goPrev()
+  else
+    goNext()
+}
+
+function openMap(): void {
+  if (!canMap.value)
+    return
+  vibrate(HAPTIC.tick)
+  layout.openMap()
+}
+</script>
+
+<template>
+  <div class="zone-stepper min-w-0 flex items-center justify-center gap-0.5">
+    <button
+      v-if="travelling"
+      type="button"
+      class="zs-step"
+      :class="{ 'zs-off': !prev || busy }"
+      :aria-label="prevLabel"
+      :title="prevLabel"
+      :aria-disabled="!prev || busy"
+      @click="step('prev')"
+    >
+      <span class="i-carbon:chevron-left text-lg" aria-hidden="true" />
+    </button>
+
+    <component
+      :is="canMap ? 'button' : 'div'"
+      :type="canMap ? 'button' : undefined"
+      class="zs-where min-w-0 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5"
+      :class="{ 'zs-link': canMap }"
+      :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
+      :title="canMap ? t('components.zone.Stepper.openMap') : undefined"
+      @click="openMap"
+    >
+      <span v-if="canMap" class="relative flex-none">
+        <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
+        <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
+      </span>
+      <span class="min-w-0 flex flex-col items-center leading-tight">
+        <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
+        <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
+      </span>
+    </component>
+
+    <button
+      v-if="travelling"
+      type="button"
+      class="zs-step"
+      :class="{ 'zs-off': !next || busy }"
+      :aria-label="nextLabel"
+      :title="nextLabel"
+      :aria-disabled="!next || busy"
+      @click="step('next')"
+    >
+      <span class="i-carbon:chevron-right text-lg" aria-hidden="true" />
+    </button>
+  </div>
+</template>
+
+<style scoped>
+.zs-step {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: inherit;
+  background: rgb(var(--brand-500) / 0.12);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.2s ease,
+    transform 0.12s ease;
+}
+/* 44 px touch target without a taller header. */
+.zs-step::after {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
+}
+@media (hover: hover) {
+  .zs-step:not(.zs-off):hover {
+    background: rgb(var(--brand-500) / 0.24);
+  }
+  .zs-where.zs-link:hover {
+    background: rgb(var(--brand-500) / 0.1);
+  }
+}
+.zs-step:not(.zs-off):active {
+  transform: scale(0.9);
+}
+.zs-step.zs-off {
+  opacity: 0.3;
+  cursor: default;
+}
+.zs-step:focus-visible,
+.zs-where.zs-link:focus-visible {
+  outline: 2px solid rgb(var(--brand-500));
+  outline-offset: 1px;
+}
+.zs-where {
+  min-height: 2rem;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+.zs-where.zs-link {
+  cursor: pointer;
+}
+.zs-dot {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.25rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgb(var(--brand-500));
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .zs-step,
+  .zs-step:not(.zs-off):active {
+    transition: none;
+    transform: none;
+  }
+}
+</style>

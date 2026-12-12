@@ -17,9 +17,30 @@ export const useLayoutStore = defineStore('layout', () => {
   const mainPanel = useMainPanelStore()
   const dialog = useDialogStore()
   const shlagedex = useShlagedexStore()
+  const arena = useArenaStore()
+  const lock = useFeatureLockStore()
+  const gameState = useGameStateStore()
 
   /** Tool enlarged on request of the player. */
   const expandedTool = ref<ToolPanelId | null>(null)
+
+  /** Desktop: whether the map replaces the scene in the center. Mobile uses its `zones` tab. */
+  const desktopMap = ref(false)
+
+  /**
+   * Why the map cannot be opened right now, `null` when it can. The map is the
+   * way to travel far: it stays shut during a trainer, king or arena fight.
+   */
+  const mapBlocker = computed<'locked' | 'dialog' | 'fight' | null>(() => {
+    if (arena.inBattle || mainPanel.current === 'trainerBattle' || mainPanel.current === 'arena')
+      return 'fight'
+    if (lock.areZonesLocked || !gameState.hasPokemon)
+      return 'locked'
+    if (dialog.isDialogVisible)
+      return 'dialog'
+    return null
+  })
+  const canOpenMap = computed(() => mapBlocker.value === null)
 
   const breakpoint = computed<LayoutBreakpoint>(() => ui.isMobile ? 'mobile' : 'desktop')
 
@@ -51,7 +72,7 @@ export const useLayoutStore = defineStore('layout', () => {
       list.push('inventory')
     if (ui.displayAchievements)
       list.push('achievements')
-    if (ui.displayZonePanel)
+    if (desktopMap.value && canOpenMap.value)
       list.push('map')
     if (ui.displayDex)
       list.push('dex')
@@ -106,7 +127,12 @@ export const useLayoutStore = defineStore('layout', () => {
   })
 
   /** Whether the player's stats (money, level, balls…) are worth showing in the header. */
-  const showInfos = computed(() => ui.displayGamePanel || ui.displayZonePanel || tools.value.length > 0)
+  const showInfos = computed(() => ui.displayGamePanel || tools.value.length > 0)
+
+  /** Whether the map is on screen, in place of the scene. */
+  const mapOpen = computed(() => tools.value.includes('map'))
+  /** Mobile: whether a tool floats over the scene as a bottom sheet. */
+  const sheetOpen = computed(() => ui.isMobile && !!mobileTool.value && mobileTool.value !== 'map')
 
   // The stats now live in the header: the grid no longer reserves a row for them.
   const layoutScene = computed<LayoutScene>(() => ({
@@ -117,7 +143,9 @@ export const useLayoutStore = defineStore('layout', () => {
     tools: tools.value,
     expanded: expanded.value,
     railed: railed.value,
-    fightStrip: ui.isMobile && !!expanded.value && mainPanel.isBattle && !activity.value,
+    fightStrip: mainPanel.isBattle && !activity.value && (ui.isMobile
+      ? tools.value.length > 0
+      : mapOpen.value),
   }))
 
   /**
@@ -190,16 +218,16 @@ export const useLayoutStore = defineStore('layout', () => {
       foldSidebarTool(tool)
   }
   /**
-   * Mobile gamepad button: opens the last tool beside the game, or switches the
-   * open tool between split (game visible above) and full screen.
+   * Mobile gamepad button: reopens the last tool over the game, or closes the
+   * open tool (sheet or map) to give the whole screen back to the game.
    *
    * @param canOpen - Predicate telling whether the stored tab may be reopened.
    */
   function toggleGameVisibility(canOpen?: Parameters<typeof mobile.toggleGame>[0]): void {
     if (mobile.current === 'game')
       mobile.toggleGame(canOpen)
-    else if (mobileTool.value)
-      toggleExpanded(mobileTool.value)
+    else
+      closeTool()
   }
 
   /** Mobile: closes the open tool to leave the game alone (the gamepad can reopen it). */
@@ -207,6 +235,45 @@ export const useLayoutStore = defineStore('layout', () => {
     expandedTool.value = null
     if (mobileTool.value)
       mobile.set('game')
+  }
+
+  /**
+   * Opens the map in place of the scene, for a long trip.
+   *
+   * @returns Whether the map could be opened.
+   */
+  function openMap(): boolean {
+    if (!canOpenMap.value)
+      return false
+    if (ui.isMobile)
+      mobile.set('zones')
+    else
+      desktopMap.value = true
+    return true
+  }
+
+  /** Closes the map and gives the center back to the scene. */
+  function closeMap(): void {
+    desktopMap.value = false
+    if (mobile.current === 'zones')
+      mobile.set('game')
+  }
+
+  function toggleMap(): void {
+    if (mapOpen.value)
+      closeMap()
+    else
+      openMap()
+  }
+
+  /** Back to the game: closes the map, the bottom sheet or the expanded tool. */
+  function backToGame(): void {
+    if (mapOpen.value)
+      closeMap()
+    else if (ui.isMobile)
+      closeTool()
+    else
+      collapse()
   }
 
   /** Brings the expanded tool panel back to its place. */
@@ -225,7 +292,16 @@ export const useLayoutStore = defineStore('layout', () => {
   watch(breakpoint, () => {
     expandedTool.value = null
     flyout.value = null
+    closeMap()
   })
+  // The map closes as soon as it is no longer allowed (trainer fight, dialog…).
+  watch(canOpenMap, (can) => {
+    if (!can)
+      closeMap()
+  })
+  // A reload never reopens the map over the game.
+  if (mobile.current === 'zones')
+    mobile.set('game')
   watch(expanded, () => {
     flyout.value = null
   })
@@ -237,10 +313,12 @@ export const useLayoutStore = defineStore('layout', () => {
    */
   let tabToRestore: typeof mobile.current | null = null
   watch(() => mainPanel.isActivity, (isActivity, wasActivity) => {
+    if (isActivity)
+      desktopMap.value = false
     if (!ui.isMobile)
       return
     if (isActivity && !wasActivity) {
-      tabToRestore = mobile.current === 'game'
+      tabToRestore = mobile.current === 'game' || mobile.current === 'zones'
         ? null
         : mobile.current
       mobile.set('game')
@@ -262,6 +340,14 @@ export const useLayoutStore = defineStore('layout', () => {
     showInfos,
     toggleExpanded,
     closeTool,
+    mapOpen,
+    sheetOpen,
+    mapBlocker,
+    canOpenMap,
+    openMap,
+    closeMap,
+    toggleMap,
+    backToGame,
     toggleGameVisibility,
     collapse,
     sidebar,

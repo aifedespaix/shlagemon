@@ -7,7 +7,7 @@ const zone = useZoneStore()
 const progress = useZoneProgressStore()
 const dev = useDeveloperStore()
 const game = useGameStore()
-const mobile = useMobileTabStore()
+const layout = useLayoutStore()
 const { t } = useI18n()
 const hint = ref(false)
 let hintTimer: ReturnType<typeof setTimeout> | undefined
@@ -84,7 +84,7 @@ function instantDefeatKing() {
     game.addShlagidiamond(trainer.reward)
   zone.setZone(zone.current.id)
   panel.showBattle()
-  mobile.set('zones')
+  layout.openMap()
 }
 </script>
 

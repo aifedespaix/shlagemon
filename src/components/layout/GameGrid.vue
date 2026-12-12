@@ -30,6 +30,7 @@ const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
+const ui = useUIStore()
 
 const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene), (from, to) =>
   // Same scene and activity: only the tools around it changed, the scene is resized.
@@ -126,12 +127,14 @@ watch(() => committed.value.tools, (tools) => {
 }, { immediate: true })
 
 /**
- * Closing a tool panel. Mobile: back to the game alone (like a swipe down from
- * the split). Desktop: an expanded tool goes back to its place, a flyout
+ * Closing a tool panel. The map gives the center back to the scene. Mobile:
+ * back to the game alone (like a swipe down on the sheet). Desktop: an expanded tool goes back to its place, a flyout
  * closes, a tool of the deployed sidebar reduces the column to its rail.
  * The map and dex columns are permanent on desktop: no cross there.
  */
 function closeAction(tool: ToolPanelId): (() => void) | null {
+  if (tool === 'map')
+    return () => layout.closeMap()
   if (isMobile.value)
     return () => layout.closeTool()
   if (committed.value.expanded === tool)
@@ -147,7 +150,7 @@ function closeAction(tool: ToolPanelId): (() => void) | null {
 
 function closeLabel(tool: ToolPanelId): string {
   const panel = toolMeta.value[tool].title
-  if (!isMobile.value && committed.value.expanded !== tool && !isFlyout(tool))
+  if (!isMobile.value && tool !== 'map' && committed.value.expanded !== tool && !isFlyout(tool))
     return `${t('components.layout.GameGrid.closeColumn', { panel })} ( [ )`
   return t('components.layout.GameGrid.closePanel', { panel })
 }
@@ -202,6 +205,8 @@ type SwipeAction = 'expand' | 'collapse' | 'close'
 
 /** What a swipe in the given direction does to a tool panel. */
 function swipeAction(tool: ToolPanelId, direction: 'up' | 'down'): SwipeAction {
+  if (tool === 'map')
+    return 'close'
   if (committed.value.expanded === tool)
     return 'collapse'
   return direction === 'up'
@@ -210,21 +215,21 @@ function swipeAction(tool: ToolPanelId, direction: 'up' | 'down'): SwipeAction {
 }
 
 /**
- * Mobile only: dragging the title bar of the bottom tool. Gesture chain:
- * full screen -down-> split -down-> game alone, and up does the reverse
- * (game alone is reopened with the gamepad). The panel follows the finger and
+ * Mobile only: dragging the title bar of the bottom sheet. Gesture chain:
+ * full height -down-> sheet -down-> game alone, and up does the reverse
+ * (game alone is reopened with the gamepad). The map only closes downwards. The panel follows the finger and
  * the title bar announces the action once the release would trigger it.
  */
 const swipes = Object.fromEntries(TOOL_PANELS.map(tool => [
   tool,
   useSwipeHandle({
     enabled: () => isMobile.value && !!placementOf(tool),
-    allowed: () => committed.value.expanded === tool
+    allowed: () => tool === 'map' || committed.value.expanded === tool
       ? ['down']
       : ['up', 'down'],
     onSwipe: (direction) => {
       if (swipeAction(tool, direction) === 'close')
-        layout.closeTool()
+        closeAction(tool)?.()
       else
         layout.toggleExpanded(tool)
     },
@@ -334,8 +339,13 @@ function toolStyle(tool: ToolPanelId): CSSProperties {
   }
 }
 
-/** Escape brings an expanded tool back to its place, or closes a flyout. */
+/** Escape closes the map or the mobile sheet, brings an expanded tool back to its place, or closes a flyout. */
 function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
+  if (event.key === 'Escape' && (tool === 'map' || (isMobile.value && layout.sheetOpen))) {
+    event.stopPropagation()
+    closeAction(tool)?.()
+    return
+  }
   if (event.key === 'Escape' && isFlyout(tool)) {
     event.stopPropagation()
     layout.closeFlyout()
@@ -369,6 +379,12 @@ const showSplitter = computed(() =>
   && !isCovered('inventory')
   && isSplit(sidebarPanels.value, layout.sidebar),
 )
+
+/** Mobile: a bottom sheet is open, the game above it closes it on tap. */
+const sheetScrim = computed(() => {
+  const tool = committed.value.tools[0]
+  return isMobile.value && !!tool && tool !== 'map' && committed.value.expanded !== tool
+})
 
 /** Title bar click: folds a panel of the deployed sidebar. */
 function onTitleClick(tool: ToolPanelId): void {
@@ -421,7 +437,7 @@ useEventListener('pointerdown', (event) => {
   layout.closeFlyout()
 })
 
-// Shortcuts: I inventory, S achievements, [ reduces or deploys the column.
+// Shortcuts: I inventory, S achievements, M map, [ reduces or deploys the column.
 const keyboardCapture = useKeyboardCaptureStore()
 useEventListener('keydown', (event) => {
   if (isMobile.value || keyboardCapture.capturing || event.defaultPrevented || event.metaKey || event.repeat)
@@ -438,7 +454,9 @@ useEventListener('keydown', (event) => {
   if (event.ctrlKey || event.altKey)
     return
   const key = event.key.toLowerCase()
-  if (key === 'i')
+  if (key === 'm' && (layout.mapOpen || ui.displayZonePanel))
+    layout.toggleMap()
+  else if (key === 'i')
     layout.toggleSidebarTool('inventory')
   else if (key === 's')
     layout.toggleSidebarTool('achievements')
@@ -498,6 +516,7 @@ useEventListener('keydown', (event) => {
         :class="{
           'layout-covered': isCovered(tool),
           'layout-raised': placementOf(tool)?.layer === 'expanded',
+          'layout-sheet': isMobile && tool !== 'map' && committed.expanded !== tool,
         }"
         :style="toolStyle(tool)"
         :handle="handleOf(tool)"
@@ -524,6 +543,7 @@ useEventListener('keydown', (event) => {
             </button>
           </template>
           <button
+            v-if="tool !== 'map'"
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
             :title="toolAction(tool).label"
@@ -571,6 +591,15 @@ useEventListener('keydown', (event) => {
       />
     </div>
 
+    <!-- Mobile sheet: a tap on the dimmed game above closes it, and does nothing else. -->
+    <div
+      v-if="sheetScrim"
+      class="layout-scrim"
+      :style="{ gridArea: placementOf('scene')?.area ?? placementOf('activity')?.area, zIndex: 15 }"
+      aria-hidden="true"
+      @click="layout.closeTool()"
+    />
+
     <UiPanelWrapper
       v-if="committed.activity && placementOf('activity')"
       :collapsible="false"
@@ -583,7 +612,7 @@ useEventListener('keydown', (event) => {
     </UiPanelWrapper>
 
     <LayoutFightStrip
-      v-if="isMobile && placementOf('strip')"
+      v-if="placementOf('strip')"
       class="layout-panel"
       :style="panelStyle('strip')"
     />
@@ -654,6 +683,20 @@ useEventListener('keydown', (event) => {
   box-shadow:
     0 10px 30px -10px rgb(15 23 42 / 0.45),
     0 2px 6px rgb(15 23 42 / 0.15);
+}
+
+.layout-scrim {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The sheet rises from the bottom edge. */
+.layout-sheet {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow:
+    0 -12px 32px -12px rgb(15 23 42 / 0.5),
+    0 -1px 0 rgb(100 116 139 / 0.25);
 }
 
 .layout-covered {

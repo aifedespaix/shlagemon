@@ -5,14 +5,13 @@ fr:
   inventory: Inventaire
   zones: Carte / Zones
   home: Accueil / Jeu
+  mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
   mode:
     aria:
-      game: Ouvrir le dernier outil sous le jeu
-      split: Plein écran pour l'outil (masquer le jeu)
-      hidden: Réafficher le jeu au-dessus de l'outil
+      game: Rouvrir le dernier outil par-dessus le jeu
+      back: Revenir au jeu
     game: Jeu
-    split: Partagé
-    hidden: Masqué
+    back: Retour
   short:
     achievements: Succès
     dex: Dex
@@ -25,14 +24,13 @@ en:
   inventory: Inventory
   zones: Map / Zones
   home: Home / Game
+  mapBlocked: Map closed during a trainer fight, finish it first
   mode:
     aria:
-      game: Open the last tool below the game
-      split: Make the tool full screen (hide the game)
-      hidden: Show the game above the tool again
+      game: Reopen the last tool over the game
+      back: Back to the game
     game: Game
-    split: Split
-    hidden: Hidden
+    back: Back
   short:
     achievements: Trophies
     dex: Dex

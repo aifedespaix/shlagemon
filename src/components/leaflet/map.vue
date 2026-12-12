@@ -24,16 +24,25 @@ const { currentId } = storeToRefs(zoneStore)
 
 const getTarget = () => zoneStore.current.position
 
-function selectZone(id: ZoneId) {
-  emit('select', id)
+/** Centers the map on a zone, without selecting it. */
+function centerOn(id: ZoneId) {
   const zone = zones.find(z => z.id === id)
   const pos = zone?.position
-  if (pos)
-    leafletMap.value?.panTo([pos.lat, pos.lng])
+  if (!pos || !leafletMap.value)
+    return
+  // The map may have just been shown: measure it again before panning.
+  leafletMap.value.invalidateSize()
+  leafletMap.value.panTo([pos.lat, pos.lng], { animate: false })
+}
+
+function selectZone(id: ZoneId) {
+  emit('select', id)
+  centerOn(id)
 }
 
 defineExpose({
   selectZone,
+  centerOn,
 })
 
 onMounted(() => {

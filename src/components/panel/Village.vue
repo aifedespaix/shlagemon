@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
 import ZoneActions from '../village/ZoneActions.vue'
 
-const mobile = useMobileTabStore()
+const layout = useLayoutStore()
 
 const zone = useZoneStore()
 const panel = useMainPanelStore()
@@ -121,11 +121,12 @@ function onPoi(poi: VillagePOI) {
   }
 }
 
+/** Leaving a village lands on its wild zone, with the map open to choose where to go. */
 function leaveVillage() {
   if (zone.current.attachedTo)
     zone.setZone(zone.current.attachedTo)
   panel.showBattle()
-  mobile.set('zones')
+  layout.openMap()
 }
 </script>
 
@@ -135,6 +136,9 @@ function leaveVillage() {
     :exit-text="t('components.panel.Village.exit')"
     @exit="leaveVillage"
   >
+    <template #title>
+      <ZoneStepper />
+    </template>
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"

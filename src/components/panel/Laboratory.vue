@@ -813,6 +813,9 @@ function onLegendaryCapture() {
     exit-text=""
     :show-footer="false"
   >
+    <template #title>
+      <ZoneStepper />
+    </template>
     <div
       class="relative h-full flex flex-1 overflow-hidden"
       @pointerdown="onPointerDown"

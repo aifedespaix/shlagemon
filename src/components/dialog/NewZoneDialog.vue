@@ -5,7 +5,7 @@ import { xpPotion } from '~/data/items'
 
 const emit = defineEmits(['done'])
 const inventory = useInventoryStore()
-const mobile = useMobileTabStore()
+const layout = useLayoutStore()
 const { t } = useI18n()
 
 const dialogTree = computed<DialogNode[]>(() => [
@@ -66,8 +66,8 @@ const dialogTree = computed<DialogNode[]>(() => [
         type: 'valid',
         action: () => {
           inventory.add(xpPotion.id, 1, { toast: true })
-          mobile.set('zones')
           emit('done', 'newZone')
+          layout.openMap()
         },
       },
     ],

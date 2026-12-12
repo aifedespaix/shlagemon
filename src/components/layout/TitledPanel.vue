@@ -35,7 +35,7 @@ const hasExit = computed(() => props.showExit && !!props.exitText)
 const exitInFooter = computed(() => hasExit.value && isMobile.value)
 /** Sur PC, bouton « Quitter » libellé en haut à gauche (retour), à la place de la croix. */
 const exitInHeader = computed(() => hasExit.value && !isMobile.value)
-const hasHeader = computed(() => hasExit.value || !!props.title)
+const hasHeader = computed(() => hasExit.value || !!props.title || !!slots.title)
 const leaving = ref(false)
 
 function prefersReducedMotion() {
@@ -84,7 +84,10 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
         {{ t('components.layout.TitledPanel.exit') }}
       </UiButton>
       <span v-else />
-      <h2 v-if="props.title" class="min-w-0 truncate text-center text-sm font-bold leading-none">
+      <div v-if="slots.title" class="min-w-0 text-sm">
+        <slot name="title" />
+      </div>
+      <h2 v-else-if="props.title" class="min-w-0 truncate text-center text-sm font-bold leading-none">
         {{ props.title }}
       </h2>
       <span v-else />

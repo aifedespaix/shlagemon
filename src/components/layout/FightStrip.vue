@@ -3,10 +3,9 @@ import { useSwipeHandle } from '~/composables/useSwipeHandle'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 
 /**
- * Mobile: thin strip shown above a tool panel enlarged to full screen. The
- * fight keeps running behind it, so it keeps both HP bars in sight and a
- * single button brings the split back (tap, or a drag down like the panel
- * title bars).
+ * Thin strip shown while a fight runs hidden behind a tool (mobile sheet) or
+ * the map. It keeps both HP bars in sight and a single button brings the
+ * fight back (tap, or a drag down like the panel title bars).
  */
 
 const { t } = useI18n()
@@ -93,13 +92,13 @@ const announce = computed(() => {
 
 function back(): void {
   vibrate(HAPTIC.commit)
-  layout.collapse()
+  layout.backToGame()
 }
 
 const swipe = useSwipeHandle({
   enabled: () => true,
   allowed: () => ['down'],
-  onSwipe: () => layout.collapse(),
+  onSwipe: () => layout.backToGame(),
 })
 
 const dragStyle = computed(() => swipe.dragging.value

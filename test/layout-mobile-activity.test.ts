@@ -45,7 +45,7 @@ describe('layout store — activities on mobile', () => {
       mockMobile(true)
       const { layout, panel, mobile } = setup()
 
-      mobile.set('zones')
+      mobile.set('inventory')
       panel[open]()
       await nextTick()
       expect(mobile.current).toBe('game')
@@ -54,19 +54,35 @@ describe('layout store — activities on mobile', () => {
 
       panel.showVillage()
       await nextTick()
-      expect(mobile.current).toBe('zones')
+      expect(mobile.current).toBe('inventory')
       expect(panel.activity).toBeNull()
 
       window.matchMedia = originalMatchMedia
     },
   )
 
-  it('keeps a tool opened during the activity', async () => {
+  it('never reopens the map after an activity: it is for long trips only', async () => {
     const originalMatchMedia = window.matchMedia
     mockMobile(true)
     const { panel, mobile } = setup()
 
     mobile.set('zones')
+    panel.showShop()
+    await nextTick()
+    expect(mobile.current).toBe('game')
+    panel.showVillage()
+    await nextTick()
+    expect(mobile.current).toBe('game')
+
+    window.matchMedia = originalMatchMedia
+  })
+
+  it('keeps a tool opened during the activity', async () => {
+    const originalMatchMedia = window.matchMedia
+    mockMobile(true)
+    const { panel, mobile } = setup()
+
+    mobile.set('dex')
     panel.showShop()
     await nextTick()
     mobile.set('inventory')
@@ -101,17 +117,18 @@ describe('layout store — activities on mobile', () => {
     window.matchMedia = originalMatchMedia
   })
 
-  it('opens achievements beside the game and lets the gamepad toggle full screen', () => {
+  it('opens achievements as a sheet over the game, the gamepad closes and reopens it', () => {
     const originalMatchMedia = window.matchMedia
     mockMobile(true)
     const { layout, mobile } = setup()
 
     mobile.set('achievements')
+    expect(layout.sheetOpen).toBe(true)
     expect(layout.expanded).toBeNull()
     layout.toggleGameVisibility()
-    expect(layout.expanded).toBe('achievements')
+    expect(mobile.current).toBe('game')
+    expect(layout.sheetOpen).toBe(false)
     layout.toggleGameVisibility()
-    expect(layout.expanded).toBeNull()
     expect(mobile.current).toBe('achievements')
 
     window.matchMedia = originalMatchMedia
