@@ -1,0 +1,14 @@
+fr:
+  title: Ton avancement ici
+  summary: '{done} objectif sur {total} terminé | {done} objectifs sur {total} terminés'
+  showDetail: Voir le détail de l'avancement
+  hideDetail: Masquer le détail de l'avancement
+  done: Terminé
+  todo: À faire
+en:
+  title: Your progress here
+  summary: '{done} of {total} goal done | {done} of {total} goals done'
+  showDetail: Show progress details
+  hideDetail: Hide progress details
+  done: Done
+  todo: To do

@@ -93,8 +93,8 @@ function finalize(raw: Partial<Record<LayoutPanelId, RawPlacement>>): LayoutGrid
  * Mobile grid: one column and never a split. The scene takes the whole height;
  * a tool (inventory, dex, achievements) floats over it as a bottom sheet that
  * leaves the top of the scene in sight, dimmed, and the map covers it whole.
- * While a fight runs under a tool, a thin strip pinned on top keeps both HP
- * bars in sight.
+ * While a fight or a village runs under a tool, a recap strip pinned at the
+ * bottom, near the thumb, keeps it in sight.
  */
 function computeMobile(scene: LayoutScene): LayoutGrid {
   const tool = scene.tools[0] ?? null
@@ -104,17 +104,20 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   if (scene.showInfos)
     rows.push('auto')
   const top = rows.length + 1
-  const stripRow = scene.fightStrip && tool
-    ? top
-    : null
-  if (stripRow)
-    rows.push('auto')
+  const hasStrip = !!(scene.fightStrip && tool)
   const bodyTop = rows.length + 1
   if (!tool || full)
     rows.push(FULL_ROW)
   else
     rows.push(SHEET_GAP_ROW, SHEET_ROW)
+  const bodyEnd = rows.length + 1
+  // The recap sits at the bottom, under the sheet or the map, right above the thumb.
+  if (hasStrip)
+    rows.push('auto')
   const end = rows.length + 1
+  const stripRow = hasStrip
+    ? bodyEnd
+    : null
 
   const span = (rowStart: number, rowEnd: number): GridRect => ({
     rowStart,
@@ -145,8 +148,8 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   if (tool) {
     raw[tool] = {
       rect: full
-        ? span(bodyTop, end)
-        : span(end - 1, end),
+        ? span(bodyTop, bodyEnd)
+        : span(bodyEnd - 1, bodyEnd),
       layer: 'expanded',
     }
   }

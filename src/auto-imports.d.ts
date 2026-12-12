@@ -447,6 +447,7 @@ declare global {
   const useVModels: typeof import('@vueuse/core').useVModels
   const useVibrate: typeof import('@vueuse/core').useVibrate
   const useViewTransitionState: typeof import('./composables/useViewTransitionState').useViewTransitionState
+  const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
   const useWearableEquipModalStore: typeof import('./stores/wearableEquipModal').useWearableEquipModalStore
@@ -532,6 +533,9 @@ declare global {
   // @ts-ignore
   export type { TranslateFn } from './composables/useTranslate'
   import('./composables/useTranslate')
+  // @ts-ignore
+  export type { VillageObjective } from './composables/useVillageProgress'
+  import('./composables/useVillageProgress')
   // @ts-ignore
   export type { Achievement, AchievementEvent } from './stores/achievements'
   import('./stores/achievements')
@@ -1047,6 +1051,7 @@ declare module 'vue' {
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
     readonly useVibrate: UnwrapRef<typeof import('@vueuse/core')['useVibrate']>
     readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
+    readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>
     readonly useWearableEquipModalStore: UnwrapRef<typeof import('./stores/wearableEquipModal')['useWearableEquipModalStore']>

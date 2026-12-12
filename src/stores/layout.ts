@@ -143,9 +143,10 @@ export const useLayoutStore = defineStore('layout', () => {
     tools: tools.value,
     expanded: expanded.value,
     railed: railed.value,
-    fightStrip: mainPanel.isBattle && !activity.value && (ui.isMobile
-      ? tools.value.length > 0
-      : mapOpen.value),
+    // Mobile: the recap also names the village under a sheet or the map.
+    fightStrip: !activity.value && (ui.isMobile
+      ? tools.value.length > 0 && (mainPanel.isBattle || mainPanel.current === 'village')
+      : mapOpen.value && mainPanel.isBattle),
   }))
 
   /**

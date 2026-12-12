@@ -287,6 +287,7 @@ declare module 'vue' {
     UpdateSnackbar: typeof import('./components/UpdateSnackbar.vue')['default']
     VillageMap: typeof import('./components/village/Map.vue')['default']
     VillagePlaceCard: typeof import('./components/village/PlaceCard.vue')['default']
+    VillageProgress: typeof import('./components/village/Progress.vue')['default']
     VillageZoneActions: typeof import('./components/village/ZoneActions.vue')['default']
     ZoneButtonVillage: typeof import('./components/zone/ButtonVillage.vue')['default']
     ZoneButtonWild: typeof import('./components/zone/ButtonWild.vue')['default']

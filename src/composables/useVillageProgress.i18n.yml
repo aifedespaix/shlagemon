@@ -1,0 +1,32 @@
+fr:
+  king: 'Roi de {zone}'
+  kingBeaten: Battu
+  kingReady: Prêt à l'affronter
+  kingWins: '{n}/{max} victoires'
+  captures: Shlagémons de la zone
+  arena: Arène
+  arenaBadge: Badge obtenu
+  arenaTodo: Pas encore
+  challenge: Défi de l'arène
+  challengeTier: 'Palier {n}/{max}'
+  miniGame: Mini-jeu
+  miniGameWins: 'Gagné {n} fois | Gagné {n} fois'
+  miniGameNever: Jamais gagné
+  cybercafe: Jeux du cybercafé
+  cybercafeLevels: '{n}/{max} niveaux'
+en:
+  king: '{zone} king'
+  kingBeaten: Beaten
+  kingReady: Ready to fight
+  kingWins: '{n}/{max} wins'
+  captures: Shlagémons of the zone
+  arena: Arena
+  arenaBadge: Badge earned
+  arenaTodo: Not yet
+  challenge: Arena challenge
+  challengeTier: 'Tier {n}/{max}'
+  miniGame: Mini-game
+  miniGameWins: 'Won once | Won {n} times'
+  miniGameNever: Never won
+  cybercafe: Cybercafé games
+  cybercafeLevels: '{n}/{max} levels'

@@ -11,17 +11,17 @@ const base = {
 }
 
 describe('layoutGrid: fight strip', () => {
-  it('pins a strip above the sheet when a fight runs', () => {
+  it('pins the recap under the sheet, near the thumb, when a fight runs', () => {
     const grid = computeLayoutGrid({ ...base, expanded: null, fightStrip: true })
-    expect(grid.rows.startsWith('auto')).toBe(true)
-    expect(grid.placements.strip?.area).toBe('1 / 1 / 2 / 2')
-    expect(grid.placements.inventory?.area).toBe('3 / 1 / 4 / 2')
+    expect(grid.rows.endsWith('auto')).toBe(true)
+    expect(grid.placements.strip?.area).toBe('3 / 1 / 4 / 2')
+    expect(grid.placements.inventory?.area).toBe('2 / 1 / 3 / 2')
   })
 
-  it('keeps the strip above a sheet raised to the whole height', () => {
+  it('keeps the recap under a sheet raised to the whole height', () => {
     const grid = computeLayoutGrid({ ...base, expanded: 'inventory', fightStrip: true })
-    expect(grid.placements.strip?.area).toBe('1 / 1 / 2 / 2')
-    expect(grid.placements.inventory?.area).toBe('2 / 1 / 3 / 2')
+    expect(grid.placements.strip?.area).toBe('2 / 1 / 3 / 2')
+    expect(grid.placements.inventory?.area).toBe('1 / 1 / 2 / 2')
   })
 
   it('has no strip without a fight or without a tool', () => {

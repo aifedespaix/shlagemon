@@ -160,6 +160,7 @@ function openLaboratory() {
 
 <template>
   <div class="w-full flex flex-col gap-2 p-1" md="gap-3 p-2">
+    <VillageProgress />
     <VillagePlaceCard
       v-if="hasKing && !progress.isKingDefeated(zone.current.id) && progress.canFightKing(zone.current.id)"
       hero

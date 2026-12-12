@@ -3,14 +3,20 @@ import { useSwipeHandle } from '~/composables/useSwipeHandle'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 
 /**
- * Thin strip shown while a fight runs hidden behind a tool (mobile sheet) or
- * the map. It keeps both HP bars in sight and a single button brings the
- * fight back (tap, or a drag down like the panel title bars).
+ * Thin recap strip shown while a fight runs hidden behind a tool (mobile
+ * sheet) or the map: it keeps both HP bars in sight. On mobile, in a village,
+ * it names the village and the progress made there. A single button brings
+ * the game back (tap, or a drag down like the panel title bars).
  */
 
 const { t } = useI18n()
 const layout = useLayoutStore()
 const hud = useBattleHudStore()
+const mainPanel = useMainPanelStore()
+const zoneStore = useZoneStore()
+/** Village recap: its name and the progress of the player there. */
+const isVillage = computed(() => !mainPanel.isBattle)
+const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
 const state = computed(() => hud.current)
 const player = computed(() => state.value?.player ?? null)
@@ -112,10 +118,34 @@ const dragStyle = computed(() => swipe.dragging.value
 <template>
   <div
     class="fight-strip grid grid-cols-[1fr_2.75rem_1fr] h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
-    :class="[`is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
+    :class="[isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
     :style="dragStyle"
     v-on="swipe.handlers"
   >
+    <template v-if="isVillage">
+      <div class="side min-w-0 flex items-center gap-1.5 text-[12px]">
+        <span class="i-carbon:location-filled h-4 w-4 flex-none text-brand-ink" aria-hidden="true" />
+        <span class="truncate text-gray-900 font-semibold dark:text-gray-100">{{ t(zoneStore.current.name) }}</span>
+      </div>
+      <button
+        type="button"
+        class="back relative h-9 w-11 flex items-center justify-center justify-self-center rounded-xl focus-visible:outline-none"
+        :aria-label="t('components.layout.FightStrip.backVillage', { village: t(zoneStore.current.name) })"
+        :title="t('components.layout.FightStrip.backVillage', { village: t(zoneStore.current.name) })"
+        @click="back"
+      >
+        <div class="i-carbon:home h-5 w-5" aria-hidden="true" />
+      </button>
+      <div v-if="objectives.length" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
+        <span class="truncate text-gray-500 dark:text-gray-400">{{ t('components.layout.FightStrip.progress') }}</span>
+        <span class="flex-none font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
+        <span class="h-1 w-10 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+          <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
+        </span>
+      </div>
+      <span v-else />
+    </template>
+    <template v-else>
     <div class="side min-w-0 flex items-center gap-1.5">
       <div v-if="player" class="side-sprite h-7 w-7 flex-none" :class="{ 'is-ko': kind === 'defeat' }">
         <ShlagemonImage :id="player.mon.base.id" :shiny="player.mon.isShiny" :widths="[128, 256]" class="object-contain" />
@@ -157,7 +187,8 @@ const dragStyle = computed(() => swipe.dragging.value
       </div>
     </div>
 
-    <span class="sr-only" role="status" aria-live="polite">{{ announce }}</span>
+    </template>
+    <span v-if="!isVillage" class="sr-only" role="status" aria-live="polite">{{ announce }}</span>
   </div>
 </template>
 

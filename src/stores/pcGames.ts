@@ -1,7 +1,7 @@
 import type { PcGameId, PcGameLevel } from '~/data/pc/games'
 import type { MinesLevel } from '~/utils/minesweeper'
 import { defineStore } from 'pinia'
-import { boxesFor, pcGames } from '~/data/pc/games'
+import { boxesFor, PC_GAME_LEVELS, pcGames } from '~/data/pc/games'
 import { notifyAchievement } from '~/stores/achievements'
 import { useLootBoxStore } from '~/stores/lootBox'
 import { dayKey } from '~/utils/dayKey'
@@ -51,6 +51,11 @@ export const usePcGamesStore = defineStore('pcGames', () => {
       .filter((box): box is string => box !== null)
   }
 
+  /** Levels of a game won at least once (a won level keeps its reward day). */
+  function levelsWon(id: PcGameId): number {
+    return PC_GAME_LEVELS.filter(level => rewardKey(id, level) in rewardDay.value).length
+  }
+
   /** Record a won minesweeper and pay its boxes. */
   function winMines(level: MinesLevel, seconds: number): { boxes: string[], record: boolean } {
     const best = minesBest.value[level]
@@ -80,6 +85,7 @@ export const usePcGamesStore = defineStore('pcGames', () => {
     rewardDay,
     wins,
     rewardAvailable,
+    levelsWon,
     winGame,
     winMines,
     etronInvested,

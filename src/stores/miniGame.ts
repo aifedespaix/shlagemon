@@ -6,6 +6,8 @@ export const useMiniGameStore = defineStore('miniGame', () => {
   const currentId = ref<MiniGameId | null>(null)
   const phase = ref<'intro' | 'game' | 'success' | 'failure' | 'draw'>('intro')
   const wins = ref(0)
+  /** Victories by village, for the progress block of each village. */
+  const winsByZone = ref<Record<string, number>>({})
 
   function select(id: MiniGameId) {
     currentId.value = id
@@ -28,6 +30,8 @@ export const useMiniGameStore = defineStore('miniGame', () => {
       else if (def.reward.type === 'item')
         inventory.add(def.reward.itemId)
       wins.value += 1
+      const zoneId = useZoneStore().currentId
+      winsByZone.value[zoneId] = (winsByZone.value[zoneId] ?? 0) + 1
       notifyAchievement({ type: 'minigame-win' })
     }
     if (result === 'win')
@@ -47,12 +51,14 @@ export const useMiniGameStore = defineStore('miniGame', () => {
     currentId.value = null
     phase.value = 'intro'
     wins.value = 0
+    winsByZone.value = {}
   }
 
   return {
     currentId,
     phase,
     wins,
+    winsByZone,
     select,
     play,
     finish,
@@ -61,6 +67,6 @@ export const useMiniGameStore = defineStore('miniGame', () => {
   }
 }, {
   persist: {
-    pick: ['wins'],
+    pick: ['wins', 'winsByZone'],
   },
 })

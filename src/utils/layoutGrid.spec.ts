@@ -33,27 +33,27 @@ describe('computeLayoutGrid — mobile', () => {
     expect(grid.placements.inventory).toEqual({ area: '3 / 1 / 4 / 2', layer: 'expanded', covered: false })
   })
 
-  it('pins the fight strip on top of the scene while a sheet is open', () => {
+  it('pins the recap at the bottom, near the thumb, while a sheet is open', () => {
     const grid = computeLayoutGrid(scene({
       scene: 'battle',
       tools: ['dex'],
       fightStrip: true,
     }))
-    expect(grid.rows).toBe('auto auto minmax(0, 1fr) minmax(0, 3fr)')
-    expect(grid.placements.strip).toEqual({ area: '2 / 1 / 3 / 2', layer: 'expanded', covered: false })
+    expect(grid.rows).toBe('auto minmax(0, 1fr) minmax(0, 3fr) auto')
+    expect(grid.placements.strip).toEqual({ area: '4 / 1 / 5 / 2', layer: 'expanded', covered: false })
     expect(grid.placements.scene?.area).toBe('2 / 1 / 5 / 2')
-    expect(grid.placements.dex?.area).toBe('4 / 1 / 5 / 2')
+    expect(grid.placements.dex?.area).toBe('3 / 1 / 4 / 2')
   })
 
-  it('raises the sheet to the whole height under the strip', () => {
+  it('raises the sheet to the whole height above the recap', () => {
     const grid = computeLayoutGrid(scene({
       scene: 'battle',
       tools: ['dex'],
       expanded: 'dex',
       fightStrip: true,
     }))
-    expect(grid.rows).toBe('auto auto minmax(0, 1fr)')
-    expect(grid.placements.dex).toEqual({ area: '3 / 1 / 4 / 2', layer: 'expanded', covered: false })
+    expect(grid.rows).toBe('auto minmax(0, 1fr) auto')
+    expect(grid.placements.dex).toEqual({ area: '2 / 1 / 3 / 2', layer: 'expanded', covered: false })
     expect(grid.placements.strip?.covered).toBe(false)
   })
 
@@ -72,9 +72,9 @@ describe('computeLayoutGrid — mobile', () => {
       tools: ['map'],
       fightStrip: true,
     }))
-    expect(grid.rows).toBe('auto auto minmax(0, 1fr)')
-    expect(grid.placements.strip?.area).toBe('2 / 1 / 3 / 2')
-    expect(grid.placements.map?.area).toBe('3 / 1 / 4 / 2')
+    expect(grid.rows).toBe('auto minmax(0, 1fr) auto')
+    expect(grid.placements.strip?.area).toBe('3 / 1 / 4 / 2')
+    expect(grid.placements.map?.area).toBe('2 / 1 / 3 / 2')
   })
 
   it('lays an activity over the scene, which stays mounted underneath', () => {
