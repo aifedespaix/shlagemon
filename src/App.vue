@@ -5,4 +5,5 @@ useReducedMotionClass()
 <template>
   <RouterView />
   <PwaInstallBanner />
+  <ZoneTravelCard />
 </template>

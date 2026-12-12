@@ -1561,6 +1561,9 @@ components:
         label: Automatically hide tooltips
         description: They close after a short delay. Disable to keep them until you click elsewhere.
       palette: Colors
+      zoneTravel:
+        label: Travel map
+        description: Shows a short map of the trip when you change zone with the arrows. Skipped when animations are reduced.
     GeneralSection:
       language: Language
       languageDescription: The game is available in French and English.
@@ -1859,6 +1862,9 @@ components:
       noNext: Beat the zone king to open the next one
       openMap: Open the map (long trip)
       newZones: '{n} new zone | {n} new zones'
+    TravelCard:
+      label: Trip from {from} to {to}
+      dismiss: Close the trip map
   pwa:
     InstallBanner:
       title: Install the app?

@@ -6,7 +6,7 @@ import SettingsToggle from './SettingsToggle.vue'
 
 const { t } = useI18n()
 const accessibility = useAccessibilityStore()
-const { autoHideTooltips, reduceMotionOverride } = storeToRefs(accessibility)
+const { autoHideTooltips, reduceMotionOverride, zoneTravelAnimation } = storeToRefs(accessibility)
 const reduceMotion = useReducedMotion()
 
 /** Reflects the effective state; toggling stores an explicit choice. */
@@ -26,6 +26,11 @@ const reduceMotionModel = computed({
         v-model="reduceMotionModel"
         :label="t('components.settings.DisplaySection.reduceMotion.label')"
         :description="t('components.settings.DisplaySection.reduceMotion.description')"
+      />
+      <SettingsToggle
+        v-model="zoneTravelAnimation"
+        :label="t('components.settings.DisplaySection.zoneTravel.label')"
+        :description="t('components.settings.DisplaySection.zoneTravel.description')"
       />
       <div v-if="reduceMotionOverride !== null" class="px-3 pb-2">
         <UiButton

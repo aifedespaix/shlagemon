@@ -1568,6 +1568,9 @@ components:
         label: Masquer automatiquement les infobulles
         description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
       palette: Couleurs
+      zoneTravel:
+        label: Carte de voyage
+        description: Affiche une courte carte avec le trajet quand vous changez de zone avec les flèches. Ignorée si les animations sont réduites.
     GeneralSection:
       language: Langue
       languageDescription: Le jeu est disponible en français et en anglais.
@@ -1866,6 +1869,9 @@ components:
       noNext: Bats le roi de la zone pour ouvrir la suivante
       openMap: Ouvrir la carte (grand voyage)
       newZones: '{n} nouvelle zone | {n} nouvelles zones'
+    TravelCard:
+      label: Voyage de {from} vers {to}
+      dismiss: Fermer la carte du voyage
   pwa:
     InstallBanner:
       title: Installer l’application ?

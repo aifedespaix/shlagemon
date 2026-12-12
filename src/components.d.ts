@@ -295,5 +295,6 @@ declare module 'vue' {
     ZoneButtonWild: typeof import('./components/zone/ButtonWild.vue')['default']
     ZoneMonsModal: typeof import('./components/zone/MonsModal.vue')['default']
     ZoneStepper: typeof import('./components/zone/Stepper.vue')['default']
+    ZoneTravelCard: typeof import('./components/zone/TravelCard.vue')['default']
   }
 }

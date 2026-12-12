@@ -16,6 +16,9 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
    */
   const reduceMotionOverride = ref<boolean | null>(null)
 
+  /** Whether a short map card shows the trip when stepping between zones. */
+  const zoneTravelAnimation = ref(true)
+
   function setAutoHideTooltips(value: boolean) {
     autoHideTooltips.value = value
   }
@@ -27,6 +30,7 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
   return {
     autoHideTooltips,
     reduceMotionOverride,
+    zoneTravelAnimation,
     setAutoHideTooltips,
     setReduceMotionOverride,
   }

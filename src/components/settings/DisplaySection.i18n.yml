@@ -6,6 +6,9 @@ fr:
     label: Réduire les animations
     description: Arrête les animations décoratives et raccourcit les transitions. Par défaut, suit le réglage de votre système.
     reset: Suivre le réglage du système
+  zoneTravel:
+    label: Carte de voyage
+    description: Affiche une courte carte avec le trajet quand vous changez de zone avec les flèches. Ignorée si les animations sont réduites.
   autoHide:
     label: Masquer automatiquement les infobulles
     description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
@@ -17,6 +20,9 @@ en:
     label: Reduce animations
     description: Stops decorative animations and shortens transitions. By default, follows your system setting.
     reset: Follow system setting
+  zoneTravel:
+    label: Travel map
+    description: Shows a short map of the trip when you change zone with the arrows. Skipped when animations are reduced.
   autoHide:
     label: Automatically hide tooltips
     description: They close after a short delay. Disable to keep them until you click elsewhere.
