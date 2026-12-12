@@ -15,6 +15,11 @@ fr:
   types: Voir ses types
   changeTitle: Choisis ton champion
   fallsHere: sans taper, tu tombes ici
+  duoTitle: Partenaire imposé
+  duoHint: 'Duo imposé : si ton champion tombe, ton partenaire prend le relais (niveau {lvl} minimum). La prévision ci-dessous ne compte que le champion.'
+  duoPick: Choisir un partenaire
+  duoNone: Aucun partenaire éligible (niveau {lvl} minimum). Monte un autre Shlagémon, le Multi-XP aide.
+  duoChange: Changer de partenaire
   verdict:
     easy: Promenade de santé
     medium: Ça passe, de justesse
@@ -45,6 +50,11 @@ en:
   types: See its types
   changeTitle: Pick your champion
   fallsHere: without tapping, you fall here
+  duoTitle: Required partner
+  duoHint: 'Required duo: if your champion falls, your partner takes over (level {lvl} minimum). The forecast below only counts the champion.'
+  duoPick: Pick a partner
+  duoNone: No eligible partner (level {lvl} minimum). Level up another Shlagémon, Multi-EXP helps.
+  duoChange: Change partner
   verdict:
     easy: A walk in the park
     medium: Should pass, barely

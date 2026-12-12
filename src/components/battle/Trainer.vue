@@ -4,6 +4,7 @@ import type { DialogNode } from '~/type/dialog'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
+import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
@@ -20,6 +21,7 @@ const game = useGameStore()
 const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
 const kingPotion = useKingPotionStore()
+const duo = useDuoPartnerStore()
 const battleCooldown = useBattleItemCooldownStore()
 const { t, te } = useI18n()
 
@@ -147,6 +149,7 @@ function rollRoster() {
           : 1,
         highestWildLevel: wildLevel.highestWildLevel,
         isKing: Boolean(isZoneKing.value),
+        playerLevel: dex.highestLevel,
       })
     : []
 }
@@ -169,20 +172,22 @@ async function rewardXp(defeated: DexShlagemon) {
   if (!active)
     return
   const xp = dex.xpGainForLevel(defeated.lvl)
-  const zoneMax = zone.current.type === 'sauvage'
-    ? zone.current.maxLevel
-    : undefined
-  const healed = await dex.gainXpPartialHeal(active, xp, levelHealBudget, zoneMax)
+  const healed = await dex.gainXpPartialHeal(active, multiExp.keptXp(xp), levelHealBudget, defeated.lvl)
   if (healed > 0)
     toast.info(t('components.battle.Trainer.levelHeal', { n: healed }))
-  await multiExp.distribute(xp, zoneMax, true)
+  await multiExp.distribute(xp, defeated.lvl, true)
 }
 
 function startFight() {
   if (!trainer.value || !dex.activeShlagemon)
     return
+  if (!duo.ready) {
+    toast.warn(t('components.battle.Trainer.duoMissing', { lvl: duo.minLevel }))
+    return
+  }
   enemyIndex.value = 0
   levelHealBudget.usedPercent = 0
+  duo.begin()
   // A king fight always starts at full health: entering the zone only healed
   // the Shlagémon active at that time, not one picked in the scouting report.
   if (isZoneKing.value || dex.activeShlagemon.hpCurrent <= 0)
@@ -202,6 +207,23 @@ watch(trainer, (t) => {
   }
 })
 watch(trainer, rollRoster, { immediate: true })
+
+/** Duo imposé : rois des zones 60 et plus. Recalculé avec l'équipe du roi. */
+function configureDuo() {
+  const zoneMax = zone.current.type === 'sauvage'
+    ? zone.current.maxLevel
+    : 0
+  duo.configure(
+    isDuoRequired(zoneMax, Boolean(isZoneKing.value)),
+    duoMinPartnerLevel(roster.value.map(m => m.lvl)),
+  )
+}
+watch(roster, configureDuo, { immediate: true })
+// Le champion change dans le rapport d'espionnage : le partenaire doit rester un autre Shlagémon.
+watch(() => dex.activeShlagemon?.id, () => {
+  if (stage.value === 'before')
+    duo.ensurePartner()
+})
 
 function nextBattle() {
   enemyIndex.value += 1
@@ -238,6 +260,14 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     }
   }
   else if (type === 'lose') {
+    // Duo : le partenaire prend la place du champion tombé, face au même adversaire.
+    if (duo.relay()) {
+      toast.info(t('components.battle.Trainer.duoRelay', {
+        name: t(dex.activeShlagemon?.base.name ?? ''),
+      }))
+      enemy.value = defeated
+      return
+    }
     if (isZoneKing.value)
       battleStats.addKingLoss()
     else
@@ -276,7 +306,11 @@ onMounted(() => {
   featureLock.lockAchievements()
   battleCooldown.reset()
 })
-onUnmounted(featureLock.unlockAll)
+onUnmounted(() => {
+  featureLock.unlockAll()
+  duo.restore()
+  duo.reset()
+})
 </script>
 
 <template>

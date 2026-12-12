@@ -24,6 +24,25 @@ export interface TrainerRosterContext {
   highestWildLevel: number
   /** Zone kings use a rarity floor, regular trainers do not. */
   isKing: boolean
+  /** Meilleur niveau du joueur : les rois s'y adaptent (voir `adaptiveKingLevel`). */
+  playerLevel?: number
+}
+
+/** Un roi suit le meilleur niveau du joueur moins ce retard (le dernier Shlagémon du roi). */
+export const KING_ADAPT_LAG = 2
+/** Au plus ce nombre de niveaux au-dessus du niveau normal du roi. */
+export const KING_ADAPT_MAX_BONUS = 10
+
+/**
+ * Niveau d'un Shlagémon de roi quand le joueur est très en avance : le dernier
+ * suit `playerLevel - KING_ADAPT_LAG`, les précédents baissent d'un niveau chacun.
+ * Jamais sous le niveau normal, jamais plus de `KING_ADAPT_MAX_BONUS` au-dessus, 99 max.
+ */
+export function adaptiveKingLevel(baseLevel: number, fromLast: number, playerLevel?: number): number {
+  if (!playerLevel)
+    return baseLevel
+  const wanted = playerLevel - KING_ADAPT_LAG - fromLast
+  return Math.min(99, Math.max(baseLevel, Math.min(wanted, baseLevel + KING_ADAPT_MAX_BONUS)))
 }
 
 /**
@@ -73,7 +92,10 @@ export function createTrainerRoster(trainer: Trainer, context: TrainerRosterCont
       : spec.baseId)
     if (!base)
       return []
-    const level = trainerMonLevel(trainer, index, context.zoneMaxLevel)
+    const baseLevel = trainerMonLevel(trainer, index, context.zoneMaxLevel)
+    const level = context.isKing && typeof spec === 'string'
+      ? adaptiveKingLevel(baseLevel, trainer.shlagemons.length - 1 - index, context.playerLevel)
+      : baseLevel
     return [
       createDexShlagemon(base, false, level, max, min),
     ]

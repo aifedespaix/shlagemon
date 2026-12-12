@@ -21,7 +21,9 @@ import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { levelUpHeal } from '~/utils/levelUpHeal'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
 import { recordDefeatedSpecies, speciesBonusMultiplier } from '~/utils/speciesBonus'
+import { teamMalusPercent } from '~/utils/teamMalus'
 import { generateUuid } from '~/utils/uuid'
+import { xpPenaltyFactor } from '~/utils/xpPenalty'
 
 export const useShlagedexStore = defineStore('shlagedex', () => {
   const shlagemons = ref<DexShlagemon[]>([])
@@ -98,9 +100,21 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       : 0,
   )
   // Reduced global bonus by a factor of 10 for better balancing
-  const bonusPercent = computed(
+  const baseBonusPercent = computed(
     () => averageLevel.value * 2 * (potentialCompletionPercent.value / 100) / 10,
   )
+  /** Malus (%, ≥ 0) quand le principal dépasse trop le reste de l'équipe (voir utils/teamMalus). */
+  const teamMalusValue = computed(() => {
+    const active = activeShlagemon.value
+    if (!active)
+      return 0
+    return teamMalusPercent(
+      active.lvl,
+      shlagemons.value.filter(m => m.id !== active.id).map(m => m.lvl),
+    )
+  })
+  /** Bonus global affiché et appliqué ; négatif si l'équipe est déséquilibrée. */
+  const bonusPercent = computed(() => baseBonusPercent.value - teamMalusValue.value)
   const bonusMultiplier = computed(() => 1 + bonusPercent.value / 100)
 
   const xpBonusPercent = computed(() => {
@@ -160,8 +174,14 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     return Math.floor(mon.defense * (1 + bonus / 100) * speciesBonusMultiplier(mon))
   }
 
-  /** Enregistre l'espèce battue par `mon` (bonus caché). */
+  /**
+   * Enregistre l'espèce battue par `mon` (bonus caché), mais seulement si le combat
+   * était à niveau : écraser un adversaire de plus de `XP_FREE_GAP` niveaux plus
+   * faible ne compte pas, comme pour l'XP.
+   */
   function recordDefeat(mon: DexShlagemon, enemy: DexShlagemon) {
+    if (xpPenaltyFactor(mon.lvl, enemy.lvl) < 1)
+      return
     recordDefeatedSpecies(mon, enemy.base.id)
   }
 
@@ -587,25 +607,21 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
 
   /**
    * XP actually credited to a Shlagémon for a raw amount, once its held item
-   * bonus and the out-levelled zone penalty are applied.
+   * bonus and the out-levelled penalty are applied.
    *
    * @param mon - Shlagémon receiving the XP.
    * @param amount - Raw XP amount.
-   * @param zoneMaxLevel - Maximum level of the current zone, if any.
+   * @param enemyLevel - Level of the defeated opponent, if any.
    * @returns The effective XP amount.
    */
-  function effectiveXpGain(mon: DexShlagemon, amount: number, zoneMaxLevel?: number): number {
+  function effectiveXpGain(mon: DexShlagemon, amount: number, enemyLevel?: number): number {
     const bonus = wearableBonus(mon.heldItemId, 'xp')
     if (bonus)
       amount = Math.round(amount * (1 + bonus / 100))
-    if (zoneMaxLevel) {
-      // Severely reduce XP when the Shlagémon outlevels the zone
-      if (mon.lvl >= zoneMaxLevel + 5)
-        amount = Math.round(amount / 10)
-      else if (mon.lvl >= zoneMaxLevel)
-        amount = Math.round(amount / 2)
-    }
-    return amount
+    // Sur-niveau : voir utils/xpPenalty (écart avec l'adversaire, partout).
+    return Math.max(amount > 0
+      ? 1
+      : 0, Math.round(amount * xpPenaltyFactor(mon.lvl, enemyLevel)))
   }
 
   async function gainXp(
@@ -613,12 +629,12 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     amount: number,
     maxLevel = 100,
     healPercent = 100,
-    zoneMaxLevel?: number,
+    enemyLevel?: number,
   ): Promise<number> {
     if (mon.lvl >= maxLevel)
       return 0
     const startLevel = mon.lvl
-    amount = effectiveXpGain(mon, amount, zoneMaxLevel)
+    amount = effectiveXpGain(mon, amount, enemyLevel)
     mon.xp += amount
     let evolutionRequested = false
     while (mon.lvl < maxLevel && mon.xp >= xpForLevel(mon.lvl)) {
@@ -653,16 +669,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
    * @param amount - XP brute.
    * @param budget - Cumul du soin déjà rendu sur ce combat (muté).
    * @param budget.usedPercent - Part des PV max déjà rendue (en %).
-   * @param zoneMaxLevel - Niveau max de la zone, pour la pénalité de sur-niveau.
+   * @param enemyLevel - Niveau de l'adversaire vaincu, pour la pénalité de sur-niveau.
    * @returns PV rendus (0 si aucun niveau gagné).
    */
   async function gainXpPartialHeal(
     mon: DexShlagemon,
     amount: number,
     budget: { usedPercent: number },
-    zoneMaxLevel?: number,
+    enemyLevel?: number,
   ): Promise<number> {
-    const levels = await gainXp(mon, amount, undefined, 0, zoneMaxLevel)
+    const levels = await gainXp(mon, amount, undefined, 0, enemyLevel)
     if (levels <= 0)
       return 0
     const res = levelUpHeal({
@@ -876,6 +892,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     averageLevel,
     potentialCompletionPercent,
     bonusPercent,
+    baseBonusPercent,
+    teamMalusPercent: teamMalusValue,
     bonusMultiplier,
     newCount,
     markSeen,

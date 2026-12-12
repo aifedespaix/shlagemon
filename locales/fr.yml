@@ -248,6 +248,8 @@ components:
       bye:
         win: Merci, à la prochaine.
         lose: Je reviendrai.
+      duoMissing: "Duo imposé : choisis un partenaire de niveau {lvl} ou plus dans le rapport d'espionnage."
+      duoRelay: '{name} prend le relais !'
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -331,6 +333,11 @@ components:
       change: Changer de champion
       changeTitle: Choisis ton champion
       types: Voir ses types
+      duoTitle: Partenaire imposé
+      duoHint: 'Duo imposé : si ton champion tombe, ton partenaire prend le relais (niveau {lvl} minimum). La prévision ci-dessous ne compte que le champion.'
+      duoPick: Choisir un partenaire
+      duoNone: Aucun partenaire éligible (niveau {lvl} minimum). Monte un autre Shlagémon, le Multi-XP aide.
+      duoChange: Changer de partenaire
     TrainerActor:
       start:
         '1': Prépare-toi à manger la poussière. Et mon slip, aussi.
@@ -1126,6 +1133,8 @@ components:
       completion: 'Complétion :'
       averageLevel: 'Niveau moyen :'
       currentBonus: 'Bonus actuel :'
+      teamMalus: 'Équipe déséquilibrée : −{n} % (déjà retiré du bonus)'
+      teamHint: Si ton Shlagémon principal a plus de 10 niveaux d'avance sur la moyenne de tes 5 meilleurs autres Shlagémons, le bonus baisse de 1,5 % par niveau (jusqu'à −25 %), et peut devenir négatif. Monte une vraie équipe, le Multi-XP aide.
     Inventory:
       search: Rechercher
       sort:

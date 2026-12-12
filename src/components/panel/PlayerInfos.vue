@@ -58,11 +58,11 @@ const currentBallCount = computed(() => ballStore.current
     <span :class="compact ? 'hidden min-[380px]:contents' : 'contents'">
       <UiStatChip
         action
-        :tooltip="`${t('components.panel.PlayerInfos.bonus')} : +${formatExact(dex.bonusPercent, locale, 1)} %`"
+        :tooltip="`${t('components.panel.PlayerInfos.bonus')} : ${dex.bonusPercent >= 0 ? '+' : ''}${formatExact(dex.bonusPercent, locale, 1)} %`"
         @click="showBonus = true"
       >
         <IconBonus class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-        <span>+<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
+        <span :class="{ 'text-red-600 dark:text-red-400': dex.bonusPercent < 0 }">{{ dex.bonusPercent < 0 ? '' : '+' }}<AnimatedNumber :value="Math.round(dex.bonusPercent)" compact :locale="locale" />%</span>
       </UiStatChip>
     </span>
     <UiModal v-model="showBonus">

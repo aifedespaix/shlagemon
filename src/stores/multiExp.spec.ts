@@ -165,6 +165,26 @@ describe('multi exp store', () => {
     expect(gainXp).toHaveBeenCalledWith(dex.shlagemons[0], 500, undefined, undefined, 20)
   })
 
+  it('makes the active Shlagémon give up half of what goes to the list', async () => {
+    populate(2)
+    badges.arena40 = true
+    const store = useMultiExpStore()
+    store.add('m0')
+    dex.activeShlagemon = dex.shlagemons[1]
+    // 1 emplacement : 50 % partent vers la liste, le principal garde 75 %.
+    expect(store.activeKeepRatio).toBe(0.75)
+    expect(store.keptXp(1000)).toBe(750)
+  })
+
+  it('keeps all the XP when nobody receives', () => {
+    populate(1)
+    badges.arena40 = true
+    const store = useMultiExpStore()
+    dex.activeShlagemon = dex.shlagemons[0]
+    expect(store.activeKeepRatio).toBe(1)
+    expect(store.keptXp(1000)).toBe(1000)
+  })
+
   it('moves a former Multi-EXP holder into the list and frees its held item', async () => {
     populate(3)
     dex.shlagemons[2].heldItemId = 'multi-exp'

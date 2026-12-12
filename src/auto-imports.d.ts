@@ -21,6 +21,7 @@ declare global {
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
+  const MULTI_EXP_MAX_ACTIVE_COST: typeof import('./stores/multiExp').MULTI_EXP_MAX_ACTIVE_COST
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
@@ -249,6 +250,7 @@ declare global {
   const useDraggable: typeof import('@vueuse/core').useDraggable
   const useDropZone: typeof import('@vueuse/core').useDropZone
   const useDrunkEffect: typeof import('./composables/useDrunkEffect').useDrunkEffect
+  const useDuoPartnerStore: typeof import('./stores/duoPartner').useDuoPartnerStore
   const useEggBoxStore: typeof import('./stores/eggBox').useEggBoxStore
   const useEggHatchModalStore: typeof import('./stores/eggHatchModal').useEggHatchModalStore
   const useEggMonsModalStore: typeof import('./stores/eggMonsModal').useEggMonsModalStore
@@ -644,6 +646,7 @@ declare module 'vue' {
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
+    readonly MULTI_EXP_MAX_ACTIVE_COST: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_ACTIVE_COST']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
@@ -872,6 +875,7 @@ declare module 'vue' {
     readonly useDraggable: UnwrapRef<typeof import('@vueuse/core')['useDraggable']>
     readonly useDropZone: UnwrapRef<typeof import('@vueuse/core')['useDropZone']>
     readonly useDrunkEffect: UnwrapRef<typeof import('./composables/useDrunkEffect')['useDrunkEffect']>
+    readonly useDuoPartnerStore: UnwrapRef<typeof import('./stores/duoPartner')['useDuoPartnerStore']>
     readonly useEggBoxStore: UnwrapRef<typeof import('./stores/eggBox')['useEggBoxStore']>
     readonly useEggHatchModalStore: UnwrapRef<typeof import('./stores/eggHatchModal')['useEggHatchModalStore']>
     readonly useEggMonsModalStore: UnwrapRef<typeof import('./stores/eggMonsModal')['useEggMonsModalStore']>

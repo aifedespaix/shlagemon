@@ -1,6 +1,8 @@
 fr:
   startBattle: Démarrer le combat
   quit: Abandonner
+  duoMissing: 'Duo imposé : choisis un partenaire de niveau {lvl} ou plus dans le rapport d''espionnage.'
+  duoRelay: '{name} prend le relais !'
   bye:
     win: Merci, à la prochaine.
     lose: Je reviendrai.
@@ -14,6 +16,8 @@ fr:
 en:
   startBattle: Start battle
   quit: Surrender
+  duoMissing: 'Duo required: pick a partner of level {lvl} or more in the scouting report.'
+  duoRelay: '{name} takes over!'
   bye:
     win: Thanks, see you.
     lose: I'll be back.

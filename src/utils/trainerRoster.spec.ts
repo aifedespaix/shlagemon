@@ -1,7 +1,7 @@
 import type { Trainer } from '~/type/trainer'
 import { describe, expect, it } from 'vitest'
 import { kings } from '~/data/kings'
-import { cloneForBattle, createTrainerRoster, KING_RARITY_GAP, trainerMonLevel, trainerRarityRange } from './trainerRoster'
+import { adaptiveKingLevel, cloneForBattle, createTrainerRoster, KING_RARITY_GAP, trainerMonLevel, trainerRarityRange } from './trainerRoster'
 
 const king: Trainer = kings['route-du-nawak']
 
@@ -70,5 +70,23 @@ describe('cloneForBattle', () => {
     expect(copy.isShiny).toBe(mon.isShiny)
     expect(copy.attack).toBe(mon.attack)
     expect(copy.hpCurrent).toBe(copy.hp)
+  })
+})
+
+describe('adaptiveKingLevel', () => {
+  it('keeps the normal level when the player is not far ahead', () => {
+    expect(adaptiveKingLevel(41, 0, 43)).toBe(41)
+    expect(adaptiveKingLevel(41, 0, undefined)).toBe(41)
+  })
+
+  it('follows the player level minus two, last Shlagémon first', () => {
+    expect(adaptiveKingLevel(41, 0, 50)).toBe(48)
+    expect(adaptiveKingLevel(40, 1, 50)).toBe(47)
+  })
+
+  it('is capped at +10 over the normal level and at 99', () => {
+    expect(adaptiveKingLevel(41, 0, 90)).toBe(51)
+    expect(adaptiveKingLevel(95, 0, 99)).toBe(97)
+    expect(adaptiveKingLevel(99, 0, 99)).toBe(99)
   })
 })

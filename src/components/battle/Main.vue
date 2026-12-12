@@ -120,13 +120,13 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
-        ? dex.effectiveXpGain(dex.activeShlagemon, dex.xpGainForLevel(defeated.lvl), zoneMaxLevel.value)
+        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(dex.xpGainForLevel(defeated.lvl)), defeated.lvl)
         : 0,
     )
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(defeated.lvl)
-      await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
-      await multiExp.distribute(xp, zoneMaxLevel.value)
+      await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
+      await multiExp.distribute(xp, defeated.lvl)
     }
   }
   else if (result === 'lose') {

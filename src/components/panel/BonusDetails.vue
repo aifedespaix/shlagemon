@@ -21,8 +21,15 @@ const { t } = useI18n()
       </div>
       <div class="flex items-center gap-2">
         <IconBonus class="h-5 w-5" />
-        <span>{{ t('components.panel.BonusDetails.currentBonus') }} +{{ Math.round(dex.bonusPercent) }}%</span>
+        <span>{{ t('components.panel.BonusDetails.currentBonus') }} {{ dex.bonusPercent < 0 ? '' : '+' }}{{ Math.round(dex.bonusPercent) }}%</span>
       </div>
+      <div v-if="dex.teamMalusPercent > 0" class="flex items-center gap-2 text-red-600 dark:text-red-400">
+        <IconBonus class="h-5 w-5" />
+        <span>{{ t('components.panel.BonusDetails.teamMalus', { n: Math.round(dex.teamMalusPercent) }) }}</span>
+      </div>
+      <p class="mt-1 text-xs op-70">
+        {{ t('components.panel.BonusDetails.teamHint') }}
+      </p>
     </div>
   </div>
 </template>

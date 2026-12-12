@@ -176,10 +176,10 @@ async function rewardDuelXp() {
   const budget = levelHealBudgets.get(real.id) ?? { usedPercent: 0 }
   levelHealBudgets.set(real.id, budget)
   const xp = dex.xpGainForLevel(defeated.lvl)
-  const healed = await dex.gainXpPartialHeal(real, xp, budget)
+  const healed = await dex.gainXpPartialHeal(real, multiExp.keptXp(xp), budget, defeated.lvl)
   if (healed > 0)
     toast.info(t('components.arena.Panel.levelHeal', { n: healed }))
-  await multiExp.distribute(xp, undefined, true)
+  await multiExp.distribute(xp, defeated.lvl, true)
 }
 
 async function onDuelEnd(win: boolean) {

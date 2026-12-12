@@ -244,6 +244,8 @@ components:
       bye:
         win: Thanks, see you.
         lose: I'll be back.
+      duoMissing: 'Duo required: pick a partner of level {lvl} or more in the scouting report.'
+      duoRelay: '{name} takes over!'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -327,6 +329,11 @@ components:
       change: Change champion
       changeTitle: Pick your champion
       types: See its types
+      duoTitle: Required partner
+      duoHint: 'Required duo: if your champion falls, your partner takes over (level {lvl} minimum). The forecast below only counts the champion.'
+      duoPick: Pick a partner
+      duoNone: No eligible partner (level {lvl} minimum). Level up another Shlagémon, Multi-EXP helps.
+      duoChange: Change partner
     TrainerActor:
       start:
         '1': Get ready to eat dust. And my underwear, too.
@@ -1119,6 +1126,8 @@ components:
       completion: 'Completion:'
       averageLevel: 'Average level:'
       currentBonus: 'Current bonus:'
+      teamMalus: 'Unbalanced team: −{n}% (already deducted from the bonus)'
+      teamHint: If your main Shlagémon is more than 10 levels above the average of your 5 best other Shlagémons, the bonus drops by 1.5% per level (down to −25%) and can turn negative. Raise a real team, Multi-EXP helps.
     Inventory:
       search: Search
       sort:

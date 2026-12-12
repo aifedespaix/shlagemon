@@ -23,6 +23,9 @@ const ui = useUIStore()
 const guideOpen = ref(false)
 const pickerOpen = ref(false)
 const typeInfo = useTypeInfoModalStore()
+const duo = useDuoPartnerStore()
+const duoPickerOpen = ref(false)
+const duoDisabledIds = computed(() => dex.shlagemons.filter(m => !duo.eligible.some(e => e.id === m.id)).map(m => m.id))
 
 function showTypes(mon: DexShlagemon) {
   typeInfo.openForMon(mon.base.name, mon.base.types.map(x => x.id))
@@ -159,6 +162,29 @@ function sendCandidate() {
         </div>
       </div>
 
+      <div v-if="duo.required && !duo.relayed" class="duo-box flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs">
+        <button
+          v-if="duo.partner"
+          v-tooltip="t('components.battle.KingScouting.duoChange')"
+          type="button"
+          class="mon-tile mon-player mon-change"
+          :aria-label="`${monLabel(duo.partner)} · ${t('components.battle.KingScouting.duoChange')}`"
+          @click="duoPickerOpen = true"
+        >
+          <ShlagemonImage :id="duo.partner.base.id" :alt="t(duo.partner.base.name)" :shiny="duo.partner.isShiny" class="h-full w-full object-contain" />
+          <ShlagemonRarity :rarity="duo.partner.rarity" small class="mon-rarity" />
+          <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: duo.partner.lvl }) }}</span>
+          <span class="mon-swap i-carbon-reset" aria-hidden="true" />
+        </button>
+        <UiButton v-else variant="tonal" tone="brand" size="xs" :disabled="!duo.eligible.length" @click="duoPickerOpen = true">
+          {{ t('components.battle.KingScouting.duoPick') }}
+        </UiButton>
+        <p class="min-w-0 flex-1" role="status">
+          <strong>{{ t('components.battle.KingScouting.duoTitle') }}.</strong>
+          {{ duo.partner || duo.eligible.length ? t('components.battle.KingScouting.duoHint', { lvl: duo.minLevel }) : t('components.battle.KingScouting.duoNone', { lvl: duo.minLevel }) }}
+        </p>
+      </div>
+
       <div
         v-if="report && verdictText"
         class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs"
@@ -199,6 +225,14 @@ function sendCandidate() {
       :title="t('components.battle.KingScouting.changeTitle')"
       :locked="false"
       selects-active
+    />
+
+    <ShlagemonSelectModal
+      v-model="duoPickerOpen"
+      :title="t('components.battle.KingScouting.duoPick')"
+      :disabled-ids="duoDisabledIds"
+      :selected-ids="duo.partner ? [duo.partner.id] : []"
+      @select="duo.setPartner"
     />
 
     <UiModal v-model="guideOpen" :title="t('components.battle.KingScouting.guideTitle')">
@@ -337,5 +371,8 @@ function sendCandidate() {
   .mon-tile {
     animation: none;
   }
+}
+.duo-box {
+  background: rgba(124, 58, 237, 0.12);
 }
 </style>

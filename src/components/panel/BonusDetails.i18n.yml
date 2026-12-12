@@ -6,6 +6,8 @@ fr:
   completion: 'Complétion :'
   averageLevel: 'Niveau moyen :'
   currentBonus: 'Bonus actuel :'
+  teamMalus: 'Équipe déséquilibrée : −{n} % (déjà retiré du bonus)'
+  teamHint: Si ton Shlagémon principal a plus de 10 niveaux d'avance sur la moyenne de tes 5 meilleurs autres Shlagémons, le bonus baisse de 1,5 % par niveau (jusqu'à −25 %), et peut devenir négatif. Monte une vraie équipe, le Multi-XP aide.
 en:
   intro1: The Shlagedex bonus increases the final damage of all your Shlagémons! It represents the maximum bonus you could get by capturing all accessible Shlagémons.
   intro2: >-
@@ -14,3 +16,5 @@ en:
   completion: 'Completion:'
   averageLevel: 'Average level:'
   currentBonus: 'Current bonus:'
+  teamMalus: 'Unbalanced team: −{n}% (already deducted from the bonus)'
+  teamHint: If your main Shlagémon is more than 10 levels above the average of your 5 best other Shlagémons, the bonus drops by 1.5% per level (down to −25%) and can turn negative. Raise a real team, Multi-EXP helps.

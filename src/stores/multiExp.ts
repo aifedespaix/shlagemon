@@ -13,6 +13,9 @@ export const MULTI_EXP_BASE_POOL = 50
 /** Extra pool granted by each slot beyond the first, in percent. */
 export const MULTI_EXP_POOL_PER_SLOT = 10
 
+/** Plus grosse part (en %) de son gain que le principal cède à la liste. */
+export const MULTI_EXP_MAX_ACTIVE_COST = 50
+
 export type MultiExpObjectiveKind = 'captures' | 'badge' | 'kings' | 'rarity' | 'shiny'
 
 export interface MultiExpObjective {
@@ -125,6 +128,22 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     : 0)
   const isFull = computed(() => members.value.length >= slots.value)
 
+  /**
+   * Part de l'XP que le Shlagémon principal garde : il en cède la moitié de ce
+   * qui part vers la liste, jusqu'à la moitié de son gain. Sans receveur, il garde tout.
+   */
+  const activeKeepRatio = computed(() => {
+    const given = sharePercent.value * receivers.value.length
+    return 1 - Math.min(MULTI_EXP_MAX_ACTIVE_COST, given / 2) / 100
+  })
+
+  /** XP réellement créditée au principal pour une XP brute (voir `activeKeepRatio`). */
+  function keptXp(xp: number): number {
+    return Math.max(xp > 0
+      ? 1
+      : 0, Math.round(xp * activeKeepRatio.value))
+  }
+
   function isMember(id: string) {
     return members.value.some(m => m.id === id)
   }
@@ -169,10 +188,10 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    * Give their share of a battle's XP to the members of the list.
    *
    * @param xp - Raw XP earned by the active Shlagémon.
-   * @param zoneMaxLevel - Maximum level of the current zone, for the out-levelled penalty.
+   * @param enemyLevel - Level of the defeated opponent, for the out-levelled penalty of each receiver.
    * @param partialHeal - Dresseur / arène : soin partiel au niveau gagné au lieu du soin complet.
    */
-  async function distribute(xp: number, zoneMaxLevel?: number, partialHeal = false) {
+  async function distribute(xp: number, enemyLevel?: number, partialHeal = false) {
     const percent = sharePercent.value
     if (!percent)
       return
@@ -182,8 +201,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     // En parallèle : tous les niveaux sont gagnés d'un coup et les évolutions
     // arrivent ensemble dans la file de `useEvolutionStore` (présentées une à une).
     await Promise.all([...receivers.value].map(mon => partialHeal
-      ? dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, zoneMaxLevel)
-      : dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)))
+      ? dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, enemyLevel)
+      : dex.gainXp(mon, amount, undefined, undefined, enemyLevel)))
   }
 
   /**
@@ -262,6 +281,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     replace,
     toggle,
     distribute,
+    activeKeepRatio,
+    keptXp,
     migrateLegacy,
     reset,
   }

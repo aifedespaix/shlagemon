@@ -49,11 +49,6 @@ const { t } = useI18n()
 const dex = useShlagedexStore()
 const disease = useDiseaseStore()
 const zone = useZoneStore()
-const zoneMaxLevel = computed(() =>
-  zone.current.type === 'sauvage'
-    ? zone.current.maxLevel
-    : undefined,
-)
 const multiExp = useMultiExpStore()
 const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
@@ -408,9 +403,9 @@ async function onCaptureEnd(success: boolean) {
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny })
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
-      feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, xp, zoneMaxLevel.value))
-      await dex.gainXp(dex.activeShlagemon, xp, undefined, undefined, zoneMaxLevel.value)
-      await multiExp.distribute(xp, zoneMaxLevel.value)
+      feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(xp), props.enemy.lvl))
+      await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, props.enemy.lvl)
+      await multiExp.distribute(xp, props.enemy.lvl)
     }
     emit('capture')
     showConfetti.value = true
