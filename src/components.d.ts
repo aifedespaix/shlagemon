@@ -201,6 +201,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     SettingsAboutSection: typeof import('./components/settings/AboutSection.vue')['default']
     SettingsAudioSection: typeof import('./components/settings/AudioSection.vue')['default']
+    SettingsCharacterThemes: typeof import('./components/settings/CharacterThemes.vue')['default']
     SettingsDataSection: typeof import('./components/settings/DataSection.vue')['default']
     SettingsDisplaySection: typeof import('./components/settings/DisplaySection.vue')['default']
     SettingsGeneralSection: typeof import('./components/settings/GeneralSection.vue')['default']

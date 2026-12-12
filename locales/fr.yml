@@ -1512,6 +1512,7 @@ components:
       sfxVolume: Volume des effets sonores
       musicOffHint: Sans musique, vos Shlagémons font 10 % de dégâts en moins.
       sfxOffHint: Sans effets sonores, certains retours (dont le Shiny) seront muets.
+      characters: Musiques des personnages
     DataSection:
       playtime: Tu as joué pendant {time}.
       export: Exporter
@@ -1583,6 +1584,11 @@ components:
       check: Rechercher
       apply: Mettre à jour et relancer
       retry: Réessayer
+    CharacterThemes:
+      play: Écouter
+      stop: Arrêter
+      missing: Pas de musique
+      musicOff: La musique est désactivée, activez-la plus haut pour écouter.
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet
