@@ -131,39 +131,40 @@ const dragStyle = computed(() => swipe.dragging.value
 <template>
   <div
     class="fight-strip grid h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
-    :class="[showBack ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[1fr_3.25rem_1fr]', isZone ? 'is-zone' : isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
+    :class="[isZone ? 'grid-cols-1' : showBack ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[1fr_3.25rem_1fr]', isZone ? 'is-zone' : isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
     :style="dragStyle"
     role="group"
     :aria-label="isVillage ? t(zoneStore.current.name) : label"
     v-on="swipe.handlers"
   >
     <template v-if="isZone">
-      <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]" />
-      <span aria-hidden="true" />
-      <div v-if="atVillage" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
-        <template v-if="objectives.length">
-          <span class="flex-none font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
-          <span class="h-1 w-10 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-            <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
+      <!-- Same bar in a fight, a village and a lab: back arrow far left, forward far right, name in the middle. -->
+      <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]">
+        <template v-if="!atVillage" #left>
+          <button
+            type="button"
+            class="zone-dex relative h-8 w-8 flex flex-none items-center justify-center"
+            :aria-label="t('components.layout.FightStrip.zoneMons')"
+            :title="t('components.layout.FightStrip.zoneMons')"
+            @click="zoneMonsModal.open()"
+          >
+            <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
+            <span v-if="hasAllZoneMons" class="i-carbon-checkmark-filled absolute bottom-0 right-0 rounded-full bg-white text-[11px] text-green-600" aria-hidden="true" />
+          </button>
+        </template>
+        <template #right>
+          <span v-if="!atVillage" class="flex flex-none items-center gap-1 text-[12px] font-extrabold tabular-nums" :title="t('components.layout.FightStrip.wins', { n: wins.toLocaleString() })">
+            <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
+            {{ wins.toLocaleString() }}
+          </span>
+          <span v-else-if="objectives.length" class="flex flex-none items-center gap-1.5 text-[11px]">
+            <span class="font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
+            <span class="h-1 w-8 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+              <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
+            </span>
           </span>
         </template>
-      </div>
-      <div v-else class="min-w-0 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          class="zone-dex relative h-8 w-8 flex flex-none items-center justify-center"
-          :aria-label="t('components.layout.FightStrip.zoneMons')"
-          :title="t('components.layout.FightStrip.zoneMons')"
-          @click="zoneMonsModal.open()"
-        >
-          <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
-          <span v-if="hasAllZoneMons" class="i-carbon-checkmark-filled absolute bottom-0 right-0 rounded-full bg-white text-[11px] text-green-600" aria-hidden="true" />
-        </button>
-        <span class="flex flex-none items-center gap-1 text-[12px] font-extrabold tabular-nums" :title="t('components.layout.FightStrip.wins', { n: wins.toLocaleString() })">
-          <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
-          {{ wins.toLocaleString() }}
-        </span>
-      </div>
+      </ZoneStepper>
     </template>
     <template v-else-if="isVillage">
       <div class="side min-w-0 flex items-center gap-1.5 text-[12px]">

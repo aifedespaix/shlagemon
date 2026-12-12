@@ -13,14 +13,28 @@ const { t } = useI18n()
 const zone = useZoneStore()
 const layout = useLayoutStore()
 const travel = useZoneTravelStore()
+const accessibility = useAccessibilityStore()
+const reducedMotion = useReducedMotion()
 const { currentZoneId } = storeToRefs(zone)
 const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 
 function onSelect(id: ZoneId) {
   if (!layout.mapOpen)
     return
-  if (id !== currentZoneId.value)
+  const from = currentZoneId.value
+  if (id !== from)
     zone.setZone(id)
+  // Same trace as with the arrows, over the whole distance: the map stays open until the walk is over.
+  const played = id !== from
+    && zone.currentId !== from
+    && accessibility.zoneTravelMode !== 'off'
+    && !reducedMotion.value
+  if (played) {
+    travel.step(from, id, { fromMap: true })
+    return
+  }
+  if (zone.currentId !== from && !reducedMotion.value)
+    travel.markArrival()
   layout.closeMap()
 }
 

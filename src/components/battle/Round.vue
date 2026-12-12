@@ -54,6 +54,29 @@ const multiExp = useMultiExpStore()
 const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
 const kingPotion = useKingPotionStore()
+const travel = useZoneTravelStore()
+const reducedMotion = useReducedMotion()
+
+/**
+ * Short arrival (about 0.4 s) when the scene comes back from the map: our
+ * Shlagémon leaves its ball, the enemy slides in. Pure CSS on transform and
+ * opacity, nothing waits for it: the fight goes on underneath. Never in front
+ * of a trainer, who already has her own entrance.
+ */
+const ARRIVAL_MS = 450
+const arriving = ref(false)
+function playArrival(): void {
+  if (props.trainer || reducedMotion.value || Date.now() - travel.arrivalAt > 1500)
+    return
+  travel.arrivalAt = 0
+  arriving.value = true
+  setTimeout(() => (arriving.value = false), ARRIVAL_MS)
+}
+onMounted(playArrival)
+watch(() => travel.arrivalAt, (at) => {
+  if (at)
+    playArrival()
+})
 
 const displayedPlayer = ref(props.player)
 const nextPlayer = ref<DexShlagemon | null>(null)
@@ -546,7 +569,7 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer }">
+  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer, 'is-arriving': arriving }">
     <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
 
     <div class="absolute inset-x-0 top-0 z-20">
@@ -598,6 +621,7 @@ function onClick(e: MouseEvent) {
 
     <!-- Joueur : bas gauche. -->
     <div class="zone-player">
+      <span v-if="arriving" class="arrival-ball" aria-hidden="true"><BallIcon class="h-8 w-8" /></span>
       <Transition name="fade-scale" mode="out-in">
         <div :key="displayedPlayer?.id" class="relative h-full w-full">
           <BattleShlagemon
@@ -686,11 +710,16 @@ function onClick(e: MouseEvent) {
 }
 .zone-enemy {
   position: absolute;
-  top: 12%;
+  top: 5%;
   right: 3%;
   width: 56%;
-  height: 40%;
+  height: 44%;
   cursor: crosshair;
+}
+/* The zone rail (desktop) takes the top: everything starts below it. */
+:where(.scene:has(.zone-header)) .zone-enemy {
+  top: 12%;
+  height: 40%;
 }
 .zone-player {
   position: absolute;
@@ -701,9 +730,12 @@ function onClick(e: MouseEvent) {
 }
 .card-enemy {
   position: absolute;
-  top: 48px;
+  top: 8px;
   left: 8px;
   z-index: 10;
+}
+:where(.scene:has(.zone-header)) .card-enemy {
+  top: 48px;
 }
 .player-stack {
   position: absolute;
@@ -728,7 +760,7 @@ function onClick(e: MouseEvent) {
 /* Le dresseur occupe le coin haut-droit : l'ennemi se décale vers la gauche. */
 .has-trainer .zone-enemy {
   right: 20%;
-  top: 19%;
+  top: 13%;
   width: 50%;
 }
 @container scene (min-width: 700px) {
@@ -783,6 +815,88 @@ function onClick(e: MouseEvent) {
   }
   .zone-player {
     height: 42%;
+  }
+}
+
+/* Arrivée depuis la carte : sortie de ball du joueur, glissement de l'ennemi. */
+.is-arriving .zone-player > :not(.arrival-ball) {
+  animation: arrival-out 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  transform-origin: 50% 85%;
+}
+.is-arriving .zone-enemy {
+  animation: arrival-in 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) 0.08s both;
+}
+.arrival-ball {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: arrival-ball 0.4s ease-out both;
+}
+.arrival-ball::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
+  animation: arrival-flash 0.4s ease-out both;
+}
+@keyframes arrival-out {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.25);
+    filter: brightness(3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+@keyframes arrival-in {
+  from {
+    opacity: 0;
+    transform: translate(18%, -6%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arrival-ball {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes arrival-flash {
+  0%,
+  25% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
   }
 }
 

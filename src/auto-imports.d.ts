@@ -468,6 +468,7 @@ declare global {
   const useZoneProgressStore: typeof import('./stores/zoneProgress').useZoneProgressStore
   const useZoneStepper: typeof import('./composables/useZoneStepper').useZoneStepper
   const useZoneStore: typeof import('./stores/zone').useZoneStore
+  const useZoneTravelDirector: typeof import('./composables/useZoneTravelDirector').useZoneTravelDirector
   const useZoneTravelStore: typeof import('./stores/zoneTravel').useZoneTravelStore
   const useZoneVisitStore: typeof import('./stores/zoneVisit').useZoneVisitStore
   const watch: typeof import('vue').watch
@@ -627,6 +628,9 @@ declare global {
   // @ts-ignore
   export type { TrainerBattleSpeed } from './stores/trainerBattle'
   import('./stores/trainerBattle')
+  // @ts-ignore
+  export type { TravelMapApi } from './stores/zoneTravel'
+  import('./stores/zoneTravel')
 }
 
 // for vue template auto import
@@ -656,7 +660,6 @@ declare module 'vue' {
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
-    readonly TRAVEL_DURATION_MS: UnwrapRef<typeof import('./stores/zoneTravel')['TRAVEL_DURATION_MS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly bestColumn: UnwrapRef<typeof import('./composables/useConnectFour')['bestColumn']>
@@ -1094,6 +1097,7 @@ declare module 'vue' {
     readonly useZoneProgressStore: UnwrapRef<typeof import('./stores/zoneProgress')['useZoneProgressStore']>
     readonly useZoneStepper: UnwrapRef<typeof import('./composables/useZoneStepper')['useZoneStepper']>
     readonly useZoneStore: UnwrapRef<typeof import('./stores/zone')['useZoneStore']>
+    readonly useZoneTravelDirector: UnwrapRef<typeof import('./composables/useZoneTravelDirector')['useZoneTravelDirector']>
     readonly useZoneTravelStore: UnwrapRef<typeof import('./stores/zoneTravel')['useZoneTravelStore']>
     readonly useZoneVisitStore: UnwrapRef<typeof import('./stores/zoneVisit')['useZoneVisitStore']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>

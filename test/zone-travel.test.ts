@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { zonesData } from '~/data/zones'
 import { useZoneTravelStore } from '~/stores/zoneTravel'
 import { buildZigzagPath } from '~/utils/mapPaths'
-import { easeInOut, partialPath, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
+import { easeInOut, MAP_TRIP_MAX_MS, partialPath, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
 
 const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
 const zone = (id: string) => zonesData.find(z => z.id === id)!
@@ -63,6 +63,17 @@ describe('path helpers', () => {
     expect(stepDuration(parts, 0.5, false)).toBeCloseTo(single / 2)
   })
 
+  it('lets a trip from the map last longer, but not forever', () => {
+    const far = travelParts(zone('plaine-kekette'), zone('village-veaux-du-gland'), savages)
+    const long = travelParts(zone(savages[savages.length - 1].id), zone('plaine-kekette'), savages)
+    const arrows = stepDuration(long, 1, false)
+    const map = stepDuration(long, 1, false, MAP_TRIP_MAX_MS)
+    expect(arrows).toBe(900)
+    expect(map).toBeGreaterThan(arrows)
+    expect(map).toBeLessThanOrEqual(MAP_TRIP_MAX_MS)
+    expect(stepDuration(far, 1, false, MAP_TRIP_MAX_MS)).toBeGreaterThanOrEqual(520)
+  })
+
   it('eases from 0 to 1', () => {
     expect(easeInOut(0)).toBe(0)
     expect(easeInOut(1)).toBe(1)
@@ -80,6 +91,22 @@ describe('zoneTravel store', () => {
     expect(s.fromId).toBe('plaine-kekette')
     expect(s.toId).toBe('bois-de-bouffon')
     expect(s.fade).toBe(0)
+  })
+
+  it('starts a trip from the open map without fading it in', () => {
+    const s = useZoneTravelStore()
+    s.step('plaine-kekette', 'chemin-du-slip', { fromMap: true })
+    expect(s.fromMap).toBe(true)
+    expect(s.fade).toBe(1)
+    s.reset()
+    expect(s.fromMap).toBe(false)
+  })
+
+  it('marks an arrival for the scene', () => {
+    const s = useZoneTravelStore()
+    expect(s.arrivalAt).toBe(0)
+    s.markArrival()
+    expect(s.arrivalAt).toBeGreaterThan(0)
   })
 
   it('chains steps on the same trip', () => {

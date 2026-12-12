@@ -1,7 +1,7 @@
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { zonesData } from '~/data/zones'
-import { easeInOut, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
+import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
 
 type Phase = 'wait' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 
@@ -42,6 +42,7 @@ export function useZoneTravelDirector(): void {
     const outMs = reduced
       ? 200
       : 380 * scale
+    const fromMap = travel.fromMap
     const openedHere = !layout.mapOpen
     if (openedHere && !layout.openMap()) {
       travel.reset()
@@ -76,10 +77,11 @@ export function useZoneTravelDirector(): void {
       const api = travel.api
       api?.clear()
       api?.dim(false)
-      if (openedHere && layout.mapOpen)
+      if ((openedHere || fromMap) && layout.mapOpen)
         layout.closeMap()
       api?.active(zone.currentId)
       travel.reset()
+      travel.markArrival()
     }
 
     function beginStep(now: number) {
@@ -89,7 +91,9 @@ export function useZoneTravelDirector(): void {
         ? travelParts(from, to, savages)
         : []
       currentLen = current.reduce((sum, p) => sum + pathLength(p.points), 0)
-      currentDur = stepDuration(current, scale, travel.route.length > 2)
+      currentDur = stepDuration(current, scale, travel.route.length > 2, fromMap
+        ? MAP_TRIP_MAX_MS
+        : undefined)
       walkedParts.push(...current)
       travel.api?.focus(null)
       go('step', now)
@@ -124,6 +128,10 @@ export function useZoneTravelDirector(): void {
           break
         }
         case 'in':
+          if (fromMap) {
+            go('focusFrom', now)
+            break
+          }
           travel.fade = easeInOut(Math.min(1, t / inMs))
           if (t >= inMs) {
             travel.fade = 1

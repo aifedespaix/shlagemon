@@ -65,71 +65,78 @@ function openMap(): void {
 </script>
 
 <template>
-  <div class="zone-stepper min-w-0 items-center gap-0.5" :class="showMapButton ? 'zs-grid' : 'flex justify-center'">
-    <span v-if="showMapButton" aria-hidden="true" />
-    <div class="zs-core min-w-0 flex items-center justify-center gap-0.5">
-      <button
-        v-if="travelling"
-        type="button"
-        class="zs-step"
-        :class="{ 'zs-off': !prev || busy }"
-        :aria-label="prevLabel"
-        :title="prevLabel"
-        :aria-disabled="!prev || busy"
-        @click="step('prev')"
-      >
-        <span class="i-carbon:chevron-left text-lg" aria-hidden="true" />
-      </button>
+  <div class="zone-stepper zs-bar min-w-0">
+    <!-- Far left: back. Far right: forward. The name sits in the middle, the little icons balance on each side of it. -->
+    <button
+      v-if="travelling"
+      type="button"
+      class="zs-step zs-prev"
+      :class="{ 'zs-off': !prev || busy }"
+      :aria-label="prevLabel"
+      :title="prevLabel"
+      :aria-disabled="!prev || busy"
+      @click="step('prev')"
+    >
+      <span class="i-carbon:chevron-left text-lg" aria-hidden="true" />
+    </button>
+    <span v-else class="zs-prev" aria-hidden="true" />
 
-      <component
-        :is="canMap ? 'button' : 'div'"
-        :type="canMap ? 'button' : undefined"
-        class="zs-where min-w-0 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5"
-        :class="{ 'zs-link': canMap }"
-        :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
-        :title="canMap ? t('components.zone.Stepper.openMap') : undefined"
+    <div class="zs-side zs-left">
+      <!-- Desktop: an explicit, named way to the map, with its shortcut. -->
+      <button
+        v-if="showMapButton"
+        type="button"
+        class="zs-map text-brand-ink"
+        :aria-label="t('components.zone.Stepper.openMap')"
+        :title="`${t('components.zone.Stepper.openMap')} (M)`"
         @click="openMap"
       >
-        <span v-if="canMap" class="relative flex-none">
-          <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
+        <span class="relative flex-none">
+          <span class="i-carbon:map block text-base" aria-hidden="true" />
           <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
         </span>
-        <span class="min-w-0 flex flex-col items-center leading-tight">
-          <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
-          <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
-        </span>
-      </component>
-
-      <button
-        v-if="travelling"
-        type="button"
-        class="zs-step"
-        :class="{ 'zs-off': !next || busy }"
-        :aria-label="nextLabel"
-        :title="nextLabel"
-        :aria-disabled="!next || busy"
-        @click="step('next')"
-      >
-        <span class="i-carbon:chevron-right text-lg" aria-hidden="true" />
+        <span>{{ t('components.zone.Stepper.map') }}</span>
+        <kbd class="zs-key" aria-hidden="true">M</kbd>
       </button>
+      <slot name="left" />
     </div>
 
-    <!-- Desktop: an explicit, named way to the map, with its shortcut. -->
-    <button
-      v-if="showMapButton"
-      type="button"
-      class="zs-map text-brand-ink"
-      :aria-label="t('components.zone.Stepper.openMap')"
-      :title="`${t('components.zone.Stepper.openMap')} (M)`"
+    <component
+      :is="canMap ? 'button' : 'div'"
+      :type="canMap ? 'button' : undefined"
+      class="zs-where min-w-0 flex items-center justify-center gap-1.5 rounded-lg px-1.5"
+      :class="{ 'zs-link': canMap }"
+      :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
+      :title="canMap ? t('components.zone.Stepper.openMap') : undefined"
       @click="openMap"
     >
-      <span class="relative flex-none">
-        <span class="i-carbon:map block text-base" aria-hidden="true" />
+      <span v-if="canMap && !showMapButton" class="relative flex-none">
+        <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
         <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
       </span>
-      <span>{{ t('components.zone.Stepper.map') }}</span>
-      <kbd class="zs-key" aria-hidden="true">M</kbd>
+      <span class="min-w-0 flex flex-col items-center leading-tight">
+        <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
+        <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
+      </span>
+    </component>
+
+    <div class="zs-side zs-right">
+      <slot name="right" />
+    </div>
+
+    <button
+      v-if="travelling"
+      type="button"
+      class="zs-step zs-next"
+      :class="{ 'zs-off': !next || busy }"
+      :aria-label="nextLabel"
+      :title="nextLabel"
+      :aria-disabled="!next || busy"
+      @click="step('next')"
+    >
+      <span class="i-carbon:chevron-right text-lg" aria-hidden="true" />
     </button>
+    <span v-else class="zs-next" aria-hidden="true" />
   </div>
 </template>
 
@@ -185,9 +192,30 @@ function openMap(): void {
 .zs-where.zs-link {
   cursor: pointer;
 }
-.zs-grid {
+/* Arrows at the edges, name in the exact middle (both side columns share the leftover), icons balanced around it. */
+.zs-bar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr) 2rem;
+  align-items: center;
+  column-gap: 0.375rem;
+  width: 100%;
+}
+.zs-prev,
+.zs-next {
+  width: 2rem;
+  height: 2rem;
+}
+.zs-side {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.375rem;
+}
+.zs-left {
+  justify-content: flex-end;
+}
+.zs-right {
+  justify-content: flex-start;
 }
 .zs-map {
   flex: none;
@@ -195,8 +223,6 @@ function openMap(): void {
   align-items: center;
   gap: 0.375rem;
   height: 2rem;
-  justify-self: start;
-  margin-left: 0.5rem;
   padding: 0 0.625rem;
   border-radius: 0.5rem;
   font-size: 0.8125rem;

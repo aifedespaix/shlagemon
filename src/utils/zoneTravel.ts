@@ -12,6 +12,8 @@ export interface TravelPart {
 const MS_PER_UNIT = 12.8
 const MIN_STEP_MS = 520
 const MAX_STEP_MS = 900
+/** Longest walk of a trip started from the open map (several zones at once). */
+export const MAP_TRIP_MAX_MS = 1800
 
 /** Wild zone a zone hangs from: itself, or the wild zone of a village. */
 function anchorOf(zone: Zone, savages: Zone[]): Zone | undefined {
@@ -100,9 +102,9 @@ export function pointAt(points: PathPoint[], f: number): PathPoint {
 }
 
 /** Duration of the walk along a step: longer trips take longer, within bounds. */
-export function stepDuration(parts: TravelPart[], scale: number, chained: boolean): number {
+export function stepDuration(parts: TravelPart[], scale: number, chained: boolean, maxMs: number = MAX_STEP_MS): number {
   const length = parts.reduce((sum, p) => sum + pathLength(p.points), 0)
-  const base = Math.min(MAX_STEP_MS, Math.max(MIN_STEP_MS, length * MS_PER_UNIT))
+  const base = Math.min(maxMs, Math.max(MIN_STEP_MS, length * MS_PER_UNIT))
   return base * scale * (chained ? 0.72 : 1)
 }
 
