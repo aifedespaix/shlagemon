@@ -33,6 +33,10 @@ export function potionTiersFor(stat: AutoPotionStat): AutoPotionTier[] {
 /** Identifiants de toutes les potions de stats (tous paliers). */
 export const STAT_POTION_IDS: string[] = AUTO_POTION_STATS.flatMap(s => potionTiersFor(s).map(t => t.item.id))
 
+interface Renewed { stat: AutoPotionStat, percent: number, left: number }
+interface Empty { stat: AutoPotionStat, percent: number }
+interface ConsumeBatch { renewed: Renewed[], empty: Empty[] }
+
 function emptyTiers(): AutoPotionTiers {
   return {
     attack: null,
@@ -91,26 +95,68 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
   }
 
   /** Boit une potion du palier voulu. Éteint Auto si le stock est vide. */
-  function consume(stat: AutoPotionStat, percent: number): boolean {
+  function consume(stat: AutoPotionStat, percent: number, batch?: ConsumeBatch): boolean {
     const item = itemFor(stat, percent)
     if (!item)
       return false
     if (stockOf(item) <= 0) {
       tiers.value[stat] = null
-      toast.warning(i18n.global.t('stores.autoPotion.empty', {
-        stat: statLabel(stat),
-        percent,
-      }))
+      if (batch) {
+        batch.empty.push({ stat, percent })
+      }
+      else {
+        notifyEmpty([
+          { stat, percent },
+        ])
+      }
       return false
     }
     inventory.remove(item.id as ItemId)
     boost(stat, item)
-    toast.info(i18n.global.t('stores.autoPotion.renewed', {
-      stat: statLabel(stat),
+    const done = {
+      stat,
       percent,
       left: stockOf(item),
-    }))
+    }
+    if (batch)
+      batch.renewed.push(done)
+    else
+      notifyRenewed([done])
     return true
+  }
+
+  /** Une seule notification, même si plusieurs potions sont reconduites d'un coup. */
+  function notifyRenewed(list: Renewed[]) {
+    if (list.length === 0)
+      return
+    if (list.length === 1) {
+      const [r] = list
+      toast.info(i18n.global.t('stores.autoPotion.renewed', {
+        stat: statLabel(r.stat),
+        percent: r.percent,
+        left: r.left,
+      }))
+      return
+    }
+    toast.info(i18n.global.t('stores.autoPotion.renewedMany', {
+      n: list.length,
+      list: list.map(r => `${statLabel(r.stat)} +${r.percent} %`).join(', '),
+    }, list.length))
+  }
+
+  function notifyEmpty(list: Empty[]) {
+    if (list.length === 0)
+      return
+    if (list.length === 1) {
+      toast.warning(i18n.global.t('stores.autoPotion.empty', {
+        stat: statLabel(list[0].stat),
+        percent: list[0].percent,
+      }))
+      return
+    }
+    toast.warning(i18n.global.t('stores.autoPotion.emptyMany', {
+      list: list.map(r => statLabel(r.stat)).join(', '),
+    }))
   }
 
   /**
@@ -131,6 +177,7 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
 
   /** À appeler régulièrement : reconduit les effets terminés, suit un palier changé à la main. */
   function tick() {
+    const batch: ConsumeBatch = { renewed: [], empty: [] }
     for (const stat of AUTO_POTION_STATS) {
       const tier = tiers.value[stat]
       if (tier === null)
@@ -141,8 +188,10 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
           tiers.value[stat] = effect.percent
         continue
       }
-      consume(stat, tier)
+      consume(stat, tier, batch)
     }
+    notifyRenewed(batch.renewed)
+    notifyEmpty(batch.empty)
   }
 
   useIntervalFn(tick, 1000)

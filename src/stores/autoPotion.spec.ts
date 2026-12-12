@@ -87,6 +87,20 @@ describe('autoPotion store', () => {
     expect(inventory.items['attack-potion']).toBe(5)
   })
 
+  it('groups several renewals of one tick into a single toast', () => {
+    inventory.items['super-attack-potion'] = 3
+    inventory.items['super-defense-potion'] = 3
+    const auto = useAutoPotionStore()
+    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
+    dex.effects.push({ type: 'defense', percent: 25, expiresAt: Date.now() + 5000 })
+    auto.setTier('attack', 25)
+    auto.setTier('defense', 25)
+    dex.effects.splice(0)
+    auto.tick()
+    expect(toastInfo).toHaveBeenCalledTimes(1)
+    expect(toastInfo.mock.calls[0][0]).toBe('stores.autoPotion.renewedMany')
+  })
+
   it('turns Auto off and warns when the stock is empty', () => {
     const auto = useAutoPotionStore()
     dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })

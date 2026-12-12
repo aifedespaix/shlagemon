@@ -6,7 +6,9 @@ fr:
     vitality: vitalité
     capture: capture
   renewed: 'Potion de {stat} +{percent} % renouvelée · reste {left}'
+  renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
   empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
+  emptyMany: 'Plus de potions ({list}) : Auto désactivé.'
 en:
   stat:
     attack: attack
@@ -15,4 +17,6 @@ en:
     vitality: vitality
     capture: capture
   renewed: '{stat} potion +{percent}% renewed · {left} left'
+  renewedMany: '{n} automatic potion taken ({list}) | {n} automatic potions taken ({list})'
+  emptyMany: 'Out of potions ({list}): Auto turned off.'
   empty: 'No more {stat} +{percent}% potions: Auto turned off.'
