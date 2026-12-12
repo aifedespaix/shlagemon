@@ -1004,18 +1004,14 @@ components:
       railExpand: Déployer la colonne
       fold: 'Plier : {panel}'
       unfold: 'Déplier : {panel}'
-      fullHeight: 'Toute la hauteur : {panel}'
-      restoreSplit: Partager la hauteur
       resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
       swipeExpand: Agrandir
       swipeCollapse: Réduire
       dexCount: '{owned} Shlagémons possédés sur {total}'
       dexCountHint: Voir les Shlagémons manquants
-      moreActions: Autres actions
       sortAscending: 'Tri ascendant : cliquer pour inverser'
       sortDescending: 'Tri descendant : cliquer pour inverser'
       closePanel: 'Fermer : {panel}'
-      closeColumn: Replier la colonne latérale ({panel})
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue

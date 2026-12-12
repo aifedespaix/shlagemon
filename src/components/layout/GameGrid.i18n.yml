@@ -7,10 +7,10 @@ fr:
   collapse: 'Réduire : {panel}'
   close: Fermer
   closePanel: 'Fermer : {panel}'
-  closeColumn: 'Replier la colonne latérale ({panel})'
+  fold: 'Plier : {panel}'
+  unfold: 'Déplier : {panel}'
   dexCount: '{owned} Shlagémons possédés sur {total}'
   dexCountHint: Voir les Shlagémons manquants
-  moreActions: Autres actions
 en:
   inventory: Inventory
   achievements: Achievements
@@ -20,7 +20,7 @@ en:
   collapse: 'Collapse: {panel}'
   close: Close
   closePanel: 'Close: {panel}'
-  closeColumn: 'Fold the side column ({panel})'
+  fold: 'Fold: {panel}'
+  unfold: 'Unfold: {panel}'
   dexCount: '{owned} of {total} Shlagemons owned'
   dexCountHint: See missing Shlagemons
-  moreActions: More actions

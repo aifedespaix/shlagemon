@@ -997,18 +997,14 @@ components:
       railExpand: Expand the column
       fold: 'Fold: {panel}'
       unfold: 'Unfold: {panel}'
-      fullHeight: 'Full height: {panel}'
-      restoreSplit: Share the height
       resizeHandle: Resize the panels (double-click to reset)
       swipeExpand: Expand
       swipeCollapse: Collapse
       dexCount: '{owned} of {total} Shlagemons owned'
       dexCountHint: See missing Shlagemons
-      moreActions: More actions
       sortAscending: 'Ascending sort: click to reverse'
       sortDescending: 'Descending sort: click to reverse'
       closePanel: 'Close: {panel}'
-      closeColumn: Fold the side column ({panel})
     Header:
       title: Shlagemon - It smells very strong
       language: Language

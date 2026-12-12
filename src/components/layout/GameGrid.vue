@@ -128,31 +128,21 @@ watch(() => committed.value.tools, (tools) => {
 
 /**
  * Closing a tool panel. The map gives the center back to the scene. Mobile:
- * back to the game alone (like a swipe down on the sheet). Desktop: an expanded tool goes back to its place, a flyout
- * closes, a tool of the deployed sidebar reduces the column to its rail.
- * The map and dex columns are permanent on desktop: no cross there.
+ * back to the game alone (like a swipe down on the sheet). Desktop: only a flyout has a cross. The deployed sidebar
+ * has none (the rail button and « [ » reduce the column), and the map and dex columns are permanent.
  */
 function closeAction(tool: ToolPanelId): (() => void) | null {
   if (tool === 'map')
     return () => layout.closeMap()
   if (isMobile.value)
     return () => layout.closeTool()
-  if (committed.value.expanded === tool)
-    return () => layout.toggleExpanded(tool)
-  if (!isSidebarTool(tool))
-    return null
-  if (isFlyout(tool))
+  if (isSidebarTool(tool) && isFlyout(tool))
     return () => layout.closeFlyout()
-  if (inDeployedSidebar(tool))
-    return () => layout.toggleRail()
   return null
 }
 
 function closeLabel(tool: ToolPanelId): string {
-  const panel = toolMeta.value[tool].title
-  if (!isMobile.value && tool !== 'map' && committed.value.expanded !== tool && !isFlyout(tool))
-    return `${t('components.layout.GameGrid.closeColumn', { panel })} ( [ )`
-  return t('components.layout.GameGrid.closePanel', { panel })
+  return t('components.layout.GameGrid.closePanel', { panel: toolMeta.value[tool].title })
 }
 
 /** Button shown in the title bar of a tool panel. */
@@ -169,36 +159,17 @@ function toolAction(tool: ToolPanelId) {
   }
 }
 
-/** Secondary actions of a deployed sidebar panel, grouped in its « ⋯ » menu. */
-function menuItems(tool: ToolPanelId) {
+/** Fold button of a deployed sidebar panel: a chevron towards where the panel goes. */
+function foldAction(tool: ToolPanelId) {
   const panel = toolMeta.value[tool].title
   const folded = !!layout.sidebar.folded[tool as SidebarTool]
-  const full = layout.isFullHeight(tool as SidebarTool)
-  return [
-    {
-      id: 'fold',
-      icon: folded ? 'i-carbon-row-expand' : 'i-carbon-row-collapse',
-      label: folded
-        ? t('components.layout.GameGrid.unfold', { panel })
-        : t('components.layout.GameGrid.fold', { panel }),
-    },
-    {
-      id: 'height',
-      icon: full ? 'i-carbon-center-to-fit' : 'i-carbon-fit-to-height',
-      label: full
-        ? t('components.layout.GameGrid.restoreSplit')
-        : t('components.layout.GameGrid.fullHeight', { panel }),
-    },
-  ]
-}
-
-function onMenuSelect(tool: ToolPanelId, id: string): void {
-  if (!isSidebarTool(tool))
-    return
-  if (id === 'fold')
-    layout.foldSidebarTool(tool)
-  else if (id === 'height')
-    layout.fullHeightSidebarTool(tool)
+  return {
+    folded,
+    icon: folded ? 'i-carbon-chevron-down' : 'i-carbon-chevron-up',
+    label: folded
+      ? t('components.layout.GameGrid.unfold', { panel })
+      : t('components.layout.GameGrid.fold', { panel }),
+  }
 }
 
 type SwipeAction = 'expand' | 'collapse' | 'close'
@@ -543,7 +514,7 @@ useEventListener('keydown', (event) => {
             </button>
           </template>
           <button
-            v-if="tool !== 'map'"
+            v-if="isMobile && tool !== 'map'"
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
             :title="toolAction(tool).label"
@@ -553,12 +524,18 @@ useEventListener('keydown', (event) => {
           >
             <div :class="toolAction(tool).icon" aria-hidden="true" />
           </button>
-          <LayoutPanelMenu
+          <button
             v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2"
-            :label="t('components.layout.GameGrid.moreActions')"
-            :items="menuItems(tool)"
-            @select="onMenuSelect(tool, $event)"
-          />
+            type="button"
+            class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            :title="foldAction(tool).label"
+            :aria-label="foldAction(tool).label"
+            :aria-expanded="!foldAction(tool).folded"
+            @pointerdown.stop
+            @click.stop="layout.foldSidebarTool(tool)"
+          >
+            <div :class="foldAction(tool).icon" aria-hidden="true" />
+          </button>
           <UiCloseButton
             v-if="closeAction(tool)"
             :label="closeLabel(tool)"

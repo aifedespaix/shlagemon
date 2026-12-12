@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   defaultSidebarState,
   FOLDED_HEIGHT,
-  hasFullHeight,
   isSplit,
   normalizeSidebarState,
   sidebarBoxes,
   snapRatio,
   toggleFold,
-  toggleFullHeight,
 } from './sidebarLayout'
 
 const open = defaultSidebarState(1920, 1080)
@@ -39,12 +37,11 @@ describe('sidebar layout', () => {
     }, open).folded.achievements).toBe(false)
   })
 
-  it('gives a panel the whole height then restores the split', () => {
-    const full = toggleFullHeight(open, 'inventory')
-    expect(hasFullHeight(full, 'inventory')).toBe(true)
-    expect(full.folded.achievements).toBe(true)
-    expect(toggleFullHeight(full, 'inventory').folded).toEqual({ inventory: false, achievements: false })
-    expect(hasFullHeight(toggleFullHeight(open, 'achievements'), 'achievements')).toBe(true)
+  it('gives a panel the whole height by folding the other one', () => {
+    const full = toggleFold(open, 'achievements')
+    expect(full.folded).toEqual({ inventory: false, achievements: true })
+    expect(toggleFold(full, 'achievements').folded).toEqual({ inventory: false, achievements: false })
+    expect(toggleFold(full, 'inventory').folded).toEqual({ inventory: true, achievements: false })
   })
 
   it('shares the height according to the ratio', () => {

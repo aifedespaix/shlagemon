@@ -1,7 +1,7 @@
 import type { ActivityContent, LayoutBreakpoint, LayoutScene, ScenePanel, ToolPanelId } from '~/type/layout'
 import type { SidebarState, SidebarTool } from '~/utils/sidebarLayout'
 import { defineStore } from 'pinia'
-import { DEFAULT_RATIO, defaultSidebarState, hasFullHeight, normalizeSidebarState, SIDEBAR_TOOLS, snapRatio, toggleFold, toggleFullHeight } from '~/utils/sidebarLayout'
+import { DEFAULT_RATIO, defaultSidebarState, normalizeSidebarState, SIDEBAR_TOOLS, snapRatio, toggleFold } from '~/utils/sidebarLayout'
 
 /**
  * Describes what the game screen shows, for the three layer layout.
@@ -175,13 +175,6 @@ export const useLayoutStore = defineStore('layout', () => {
   function foldSidebarTool(tool: SidebarTool): void {
     updateSidebar(toggleFold(sidebar.value, tool))
   }
-  /** Gives a sidebar panel the whole height, or restores the shared height. */
-  function fullHeightSidebarTool(tool: SidebarTool): void {
-    updateSidebar(toggleFullHeight(sidebar.value, tool))
-  }
-  function isFullHeight(tool: SidebarTool): boolean {
-    return hasFullHeight(sidebar.value, tool)
-  }
   function setSidebarRatio(ratio: number): void {
     updateSidebar({ ...sidebar.value, ratio })
   }
@@ -218,7 +211,7 @@ export const useLayoutStore = defineStore('layout', () => {
       return
     if (railed.value)
       toggleFlyout(tool)
-    else
+    else if (sidebarTools.value.length === 2)
       foldSidebarTool(tool)
   }
   /**
@@ -360,8 +353,6 @@ export const useLayoutStore = defineStore('layout', () => {
     flyout: openFlyout,
     toggleRail,
     foldSidebarTool,
-    fullHeightSidebarTool,
-    isFullHeight,
     setSidebarRatio,
     commitSidebarRatio,
     resetSidebarRatio,

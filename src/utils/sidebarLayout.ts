@@ -74,22 +74,6 @@ export function toggleFold(state: SidebarState, tool: SidebarTool): SidebarState
 }
 
 /**
- * Gives a panel the whole height by folding the other one, or restores the
- * shared height when it already has it.
- */
-export function toggleFullHeight(state: SidebarState, tool: SidebarTool): SidebarState {
-  const folded = state.folded[other(tool)]
-    ? { inventory: false, achievements: false }
-    : { inventory: false, achievements: false, [other(tool)]: true }
-  return { ...state, folded }
-}
-
-/** Whether a panel has the whole height because the other one is folded. */
-export function hasFullHeight(state: SidebarState, tool: SidebarTool): boolean {
-  return !state.folded[tool] && state.folded[other(tool)]
-}
-
-/**
  * Ends a drag of the splitter: near an edge the nearest panel folds, otherwise
  * the ratio stays within its bounds.
  *
