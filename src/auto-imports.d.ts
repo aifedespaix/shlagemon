@@ -354,6 +354,7 @@ declare global {
   const useParentElement: typeof import('@vueuse/core').useParentElement
   const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
+  const usePcSfx: typeof import('./composables/usePcSfx').usePcSfx
   const usePerformanceObserver: typeof import('@vueuse/core').usePerformanceObserver
   const usePermission: typeof import('@vueuse/core').usePermission
   const usePlayerStore: typeof import('./stores/player').usePlayerStore
@@ -961,6 +962,7 @@ declare module 'vue' {
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
     readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
+    readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>
     readonly usePlayerStore: UnwrapRef<typeof import('./stores/player')['usePlayerStore']>

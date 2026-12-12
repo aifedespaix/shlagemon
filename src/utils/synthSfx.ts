@@ -100,9 +100,9 @@ interface Note {
 }
 
 /** Semitones above A4 (440 Hz). */
-const hz = (semi: number) => 440 * 2 ** (semi / 12)
+export const hz = (semi: number) => 440 * 2 ** (semi / 12)
 
-function bus(ctx: BaseAudioContext, destination: AudioNode, volume: number, ttl: number) {
+export function bus(ctx: BaseAudioContext, destination: AudioNode, volume: number, ttl: number) {
   const node = ctx.createGain()
   node.gain.value = volume
   node.connect(destination)
@@ -110,7 +110,7 @@ function bus(ctx: BaseAudioContext, destination: AudioNode, volume: number, ttl:
   return node
 }
 
-function note(ctx: BaseAudioContext, dest: AudioNode, n: Note): void {
+export function note(ctx: BaseAudioContext, dest: AudioNode, n: Note): void {
   const start = ctx.currentTime + n.at
   const end = start + n.d
   const osc = ctx.createOscillator()
@@ -128,7 +128,7 @@ function note(ctx: BaseAudioContext, dest: AudioNode, n: Note): void {
 }
 
 /** Filtered noise whose centre frequency glides from `from` to `to`. */
-function sweep(ctx: BaseAudioContext, dest: AudioNode, at: number, d: number, from: number, to: number, g: number, q = 1.2): void {
+export function sweep(ctx: BaseAudioContext, dest: AudioNode, at: number, d: number, from: number, to: number, g: number, q = 1.2): void {
   const start = ctx.currentTime + at
   const src = ctx.createBufferSource()
   src.buffer = noiseBuffer(ctx)
@@ -161,7 +161,7 @@ function glitter(ctx: BaseAudioContext, dest: AudioNode, at: number, span: numbe
 }
 
 /** Arpeggio then sustained chord, each voice slightly doubled for width. */
-function jingle(ctx: BaseAudioContext, dest: AudioNode, semis: number[], step: number, wave: OscillatorType, g: number, tail: number): void {
+export function jingle(ctx: BaseAudioContext, dest: AudioNode, semis: number[], step: number, wave: OscillatorType, g: number, tail: number): void {
   semis.forEach((s, i) => {
     note(ctx, dest, {
       at: i * step,

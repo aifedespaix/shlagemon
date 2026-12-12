@@ -12,6 +12,7 @@ import { hashSeed } from '~/utils/seededRandom'
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 const reducedMotion = useReducedMotion()
 
 const level = ref<PcGameLevel>(1)
@@ -69,12 +70,19 @@ function move(dir: Direction) {
   if (won.value)
     return
   const next = moveRobot(board.value, robots.value, selected.value, dir)
-  if (next[selected.value] === robots.value[selected.value])
+  if (next[selected.value] === robots.value[selected.value]) {
+    sfx.play('gWrong')
     return
+  }
   history.value.push(robots.value)
   robots.value = next
-  if (won.value)
+  if (won.value) {
+    sfx.play('gWin')
     boxes.value = games.winGame('ricochet', level.value)
+  }
+  else {
+    sfx.play('gSlide')
+  }
 }
 
 /** Tap on a cell: select the robot on it, or send the selected robot that way. */
@@ -82,6 +90,7 @@ function onCell(cell: number) {
   const robot = robots.value.indexOf(cell)
   if (robot !== -1) {
     selected.value = robot
+    sfx.play('gTap')
     return
   }
   const from = robots.value[selected.value]

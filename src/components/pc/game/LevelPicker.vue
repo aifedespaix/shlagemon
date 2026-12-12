@@ -19,6 +19,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const tier = computed(() => pcGames[props.game].tier)
 const available = computed(() => PC_GAME_LEVELS.map(level => games.rewardAvailable(props.game, level)))
@@ -37,7 +38,7 @@ const available = computed(() => PC_GAME_LEVELS.map(level => games.rewardAvailab
         :class="modelValue === level
           ? 'border-blue-600 bg-blue-600 text-white'
           : 'border-transparent bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'"
-        @click="emit('update:modelValue', level)"
+        @click="sfx.play('pcClick'); emit('update:modelValue', level)"
       >
         <span class="font-bold">{{ t('components.pc.game.LevelPicker.number', { n: level }) }} · {{ labels[level] }}</span>
         <span class="flex items-center gap-1" :class="available[i] ? '' : 'opacity-60'">

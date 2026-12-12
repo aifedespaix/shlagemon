@@ -11,6 +11,7 @@ import { conflicts, generateSudoku, isComplete, PEERS } from '~/utils/sudoku'
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<SudokuPuzzle>(generateSudoku(1, freshSeed('sudoku')))
@@ -66,8 +67,13 @@ function enter(digit: number) {
     for (const p of PEERS[cell])
       notes.value[p] &= ~(1 << digit)
   }
-  if (isComplete(grid.value))
+  if (isComplete(grid.value)) {
+    sfx.play('gWin')
     boxes.value = games.winGame('sudoku', level.value)
+  }
+  else {
+    sfx.play(grid.value[cell] ? 'gTap' : 'gMark')
+  }
 }
 
 function onKeydown(event: KeyboardEvent) {

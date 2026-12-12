@@ -28,6 +28,7 @@ const player = usePlayerStore()
 const chatTime = useChatTime()
 const reducedMotion = useReducedMotion()
 const { loggedIn: sessionOpen } = usePcSession()
+const sfx = usePcSfx()
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
@@ -67,6 +68,7 @@ function login() {
   stopTyping()
   typed.value = PASSWORD.length
   loggingIn.value = true
+  sfx.play('pcLogin')
   setTimeout(() => {
     sessionOpen.value = true
     loggingIn.value = false
@@ -88,8 +90,10 @@ function startTyping() {
 }
 
 onMounted(() => {
-  if (!sessionOpen.value)
+  if (!sessionOpen.value) {
+    sfx.play('pcBoot')
     startTyping()
+  }
 })
 onBeforeUnmount(stopTyping)
 
@@ -196,6 +200,7 @@ function openApp(app: AppId, chat?: string) {
     focus(existing)
   }
   else {
+    sfx.play('pcOpen')
     const { width, height } = size(app)
     const offset = windows.value.length * 28
     windows.value.push({
@@ -233,6 +238,7 @@ function launch(id: AppId | 'counter') {
 }
 
 function close(win: PcWindow) {
+  sfx.play('pcClose')
   windows.value = windows.value.filter(w => w !== win)
   if (win.app === 'messenger')
     messengerTarget.value = null
@@ -280,6 +286,7 @@ function notify(notice: Omit<Notice, 'id'>) {
   if (notices.value.some(n => n.title === notice.title && n.text === notice.text))
     return
   const id = ++noticeId
+  sfx.play('pcNotify')
   notices.value = [
     ...notices.value.slice(-2),
     { ...notice, id },
@@ -408,6 +415,7 @@ function logout() {
   startMenu.value = false
   notices.value = []
   loggingOut.value = true
+  sfx.play('pcShutdown')
   logoutTimer = setTimeout(() => {
     logoutTimer = undefined
     windows.value = []

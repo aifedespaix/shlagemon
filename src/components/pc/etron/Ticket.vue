@@ -9,6 +9,7 @@ import { averageAfter, costFor, ETRC_FEE, maxShares, proceedsFor } from '~/utils
 const { t, locale } = useI18n()
 const market = useEtronStore()
 const game = useGameStore()
+const sfx = usePcSfx()
 
 type Side = 'buy' | 'sell'
 const side = ref<Side>('buy')
@@ -55,6 +56,7 @@ function submit() {
   if (buying.value) {
     const at = market.price
     if (market.buy(n)) {
+      sfx.play('gCoin')
       feedback.value = t('components.pc.etron.Ticket.bought', {
         n,
         price: nf.value.format(at),
@@ -66,6 +68,7 @@ function submit() {
     const gain = realised.value
     const received = market.sell(n)
     if (received) {
+      sfx.play('gCoin')
       feedback.value = t('components.pc.etron.Ticket.sold', {
         n,
         amount: nf0.value.format(received),

@@ -10,6 +10,7 @@ import { chord, createBoard, MINES_LEVELS, minesLeft, minesLevelNumber, reveal, 
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const level = ref<MinesLevel>('easy')
 const board = ref<MinesBoard>(createBoard(level.value))
@@ -38,8 +39,16 @@ function afterMove() {
     timer.resume()
   if (status.value === 'won' || status.value === 'lost')
     timer.pause()
-  if (status.value === 'won' && !result.value)
+  if (status.value === 'won' && !result.value) {
+    sfx.play('gWin')
     result.value = games.winMines(level.value, seconds.value)
+  }
+  else if (status.value === 'lost') {
+    sfx.play('gBoom')
+  }
+  else {
+    sfx.play('gTap')
+  }
 }
 
 function open(index: number) {
@@ -56,6 +65,7 @@ function open(index: number) {
 }
 
 function flag(index: number) {
+  sfx.play('gMark')
   toggleFlag(board.value, index)
 }
 

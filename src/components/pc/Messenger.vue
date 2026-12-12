@@ -21,6 +21,7 @@ const selected = ref<string | null>(null)
 const GROUP = 'group'
 const { t } = useI18n()
 const bar = useBarStore()
+const audio = useAudioStore()
 const game = useGameStore()
 const chatTime = useChatTime()
 const market = useEtronStore()
@@ -110,7 +111,12 @@ function onIdle() {
 const gossipProgress = computed(() => bar.gossipProgress(props.villageId))
 
 function orderRound() {
-  bar.buyRound(props.villageId)
+  if (!bar.buyRound(props.villageId))
+    return
+  // Glasses touch, then the potion's gulp, lower and slower: it is alcohol.
+  audio.playSynthSfx('barClink')
+  audio.playSfx('items-passive-potion', { rate: 0.72 })
+  setTimeout(() => audio.playSfx('items-passive-potion', { rate: 0.6 }), 420)
 }
 
 const lastGroupAt = computed(() => bar.groupMessages.at(-1)?.at)

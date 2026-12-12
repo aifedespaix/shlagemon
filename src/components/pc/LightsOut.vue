@@ -10,6 +10,7 @@ import { freshSeed } from '~/utils/seededRandom'
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<LightsPuzzle>(generateLights(1, freshSeed('lights')))
@@ -43,8 +44,13 @@ function toggle(index: number) {
     return
   lights.value = press(lights.value, size.value, index)
   moves.value++
-  if (isDark(lights.value))
+  if (isDark(lights.value)) {
+    sfx.play('gWin')
     boxes.value = games.winGame('lights', level.value)
+  }
+  else {
+    sfx.play('gToggle')
+  }
 }
 
 function label(index: number): string {

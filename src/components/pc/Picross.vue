@@ -12,6 +12,7 @@ import { hashSeed } from '~/utils/seededRandom'
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<PicrossPuzzle>(generatePicross(1, hashSeed('picross', Date.now())))
@@ -79,13 +80,19 @@ function cellAt(event: PointerEvent): number | null {
 }
 
 function paint(index: number) {
-  if (marks.value[index] !== paintValue)
+  if (marks.value[index] !== paintValue) {
     marks.value[index] = paintValue
+    sfx.play(paintValue === 0
+      ? 'gTap'
+      : 'gMark')
+  }
 }
 
 function check() {
-  if (!won.value && isSolved(puzzle.value, marks.value))
+  if (!won.value && isSolved(puzzle.value, marks.value)) {
+    sfx.play('gWin')
     boxes.value = games.winGame('picross', level.value)
+  }
 }
 
 function onPointerDown(event: PointerEvent) {

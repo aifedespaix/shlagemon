@@ -12,6 +12,7 @@ import { generateSokoban, isSolved, move } from '~/utils/sokoban'
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 
 const level = ref<PcGameLevel>(1)
 const puzzle = shallowRef<SokobanPuzzle>(generateSokoban(1, freshSeed('sokoban')))
@@ -50,12 +51,20 @@ function walk(dir: Dir) {
   if (won.value)
     return
   const next = move(room.value, state.value, dir)
-  if (!next)
+  if (!next) {
+    sfx.play('gWrong')
     return
+  }
+  const pushed = next.crates.some((c, i) => c !== state.value.crates[i])
   history.value.push(state.value)
   state.value = next
-  if (isSolved(room.value, next))
+  if (isSolved(room.value, next)) {
+    sfx.play('gWin')
     boxes.value = games.winGame('sokoban', level.value)
+  }
+  else {
+    sfx.play(pushed ? 'gPush' : 'gSlide')
+  }
 }
 
 function onCell(cell: number) {

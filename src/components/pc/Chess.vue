@@ -12,6 +12,7 @@ import { bestDefence, colorOf, inCheck, isCheckmate, isStalemate, legalMoves, pl
  */
 const { t } = useI18n()
 const games = usePcGamesStore()
+const sfx = usePcSfx()
 const reducedMotion = useReducedMotion()
 
 const level = ref<PcGameLevel>(1)
@@ -63,24 +64,29 @@ function nextPuzzle(next: PcGameLevel = level.value) {
 function finishWhiteMove(after: ChessPosition) {
   if (isCheckmate(after)) {
     status.value = 'won'
+    sfx.play('gWin')
     boxes.value = games.winGame('chess', level.value)
     return
   }
   if (isStalemate(after)) {
     status.value = 'failed'
+    sfx.play('gLose')
     failReason.value = 'stalemate'
     return
   }
   if (used.value >= level.value) {
     status.value = 'failed'
+    sfx.play('gLose')
     failReason.value = 'noMate'
     return
   }
   thinking.value = true
   replyTimer = setTimeout(() => {
     const reply: ChessMove | null = bestDefence(after, left.value)
-    if (reply)
+    if (reply) {
+      sfx.play(position.value.board[reply.to] ? 'gChessTake' : 'gChessMove')
       position.value = play(after, reply)
+    }
     thinking.value = false
   }, reducedMotion.value ? 0 : 450)
 }
@@ -93,9 +99,11 @@ function onSquare(square: number) {
     selected.value = selected.value === square
       ? -1
       : square
+    sfx.play('gTap')
     return
   }
   if (selected.value >= 0 && targets.value.includes(square)) {
+    sfx.play(position.value.board[square] ? 'gChessTake' : 'gChessMove')
     const after = play(position.value, { from: selected.value, to: square })
     position.value = after
     selected.value = -1
