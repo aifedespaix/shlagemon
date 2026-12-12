@@ -1053,6 +1053,7 @@ components:
         dex: Dex
         inventory: Bag
         zones: Map
+        settings: Settings
       mode:
         aria:
           game: Reopen the last tool over the game
@@ -1066,6 +1067,7 @@ components:
             combat: Fight in progress
             village: Open the map
             game: Game in progress
+          openMap: Open the map
         split: Split
         game: Game
         hidden: Hidden
@@ -1073,6 +1075,7 @@ components:
         combat: Fight
         village: Village
       mapBlocked: Map closed during a trainer fight, finish it first
+      settings: Settings
     TitledPanel:
       exit: Leave
     FightStrip:

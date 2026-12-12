@@ -22,7 +22,6 @@ const newItemCount = computed(() => usage.unusedItemCount)
 const newDexCount = computed(() => shlagedex.newCount)
 
 const menuDisabled = computed(() => dialog.isDialogVisible || panel.current === 'arena')
-const zoneDisabled = menuDisabled
 const dexDisabled = computed(() => menuDisabled.value || shlagedex.shlagemons.length === 0)
 const achievementsDisabled = computed(() => menuDisabled.value || !achievements.hasAny)
 const hasNewAchievements = computed(() => achievements.hasNewUnlocked)
@@ -32,21 +31,6 @@ const inventoryDisabled = computed(() =>
 
 function toggleInventory() {
   mobile.toggle('inventory')
-}
-
-/** The map is shut during a trainer fight: the tab says why instead of doing nothing. */
-const zoneBlocked = computed(() => layout.mapBlocker === 'fight')
-
-function onZones() {
-  if (zoneBlocked.value) {
-    vibrate(HAPTIC.tick)
-    toast.info(t('components.layout.MobileMenu.mapBlocked'), { toastId: 'map-blocked' })
-    return
-  }
-  if (mobile.current === 'zones')
-    layout.closeMap()
-  else
-    layout.openMap()
 }
 
 // Pour focus-ring personnalisés UnoCSS only
@@ -90,10 +74,10 @@ function cancelLongPress() {
 onBeforeUnmount(cancelLongPress)
 
 /**
- * Bouton central, « là où tu es » :
- * - `open` : un outil ou la carte couvre le jeu (rond plein), un appui revient au jeu ;
- * - jeu seul : rond cerclé, un appui ouvre la carte au village et ne fait rien ailleurs.
- * Son icône suit la scène (épées en combat, maison au village, manette sinon).
+ * Bouton central : bascule carte / zone.
+ * - carte ouverte : rond plein, l'icône et le nom sont ceux de la scène, un appui referme la carte ;
+ * - outil ouvert : même rond plein, un appui revient au jeu ;
+ * - jeu seul : rond cerclé « Carte », un appui ouvre la carte (refusé pendant un combat de dresseur).
  */
 const scene = computed<'combat' | 'village' | 'game'>(() => panel.isBattle
   ? 'combat'
@@ -105,26 +89,43 @@ const SCENE_ICONS = {
   village: 'i-carbon:home',
   game: 'i-carbon-game-console',
 } as const
+/** The map is shut during a trainer fight: the button says why instead of doing nothing. */
+const zoneBlocked = computed(() => layout.mapBlocker === 'fight')
+
 const isOpen = computed(() => mobile.current !== 'game')
-const modeIcon = computed(() => SCENE_ICONS[scene.value])
-/** Jeu seul hors village : rien à ouvrir, le bouton n'est qu'un repère. */
-const modeInert = computed(() => !isOpen.value && (scene.value !== 'village' || !layout.canOpenMap))
-const modeAria = computed(() => isOpen.value
-  ? t(`components.layout.MobileMenu.mode.aria.back.${scene.value}`)
-  : t(`components.layout.MobileMenu.mode.aria.here.${scene.value}`))
+const mapIsOpen = computed(() => mobile.current === 'zones')
+const modeIcon = computed(() => isOpen.value ? SCENE_ICONS[scene.value] : 'i-carbon-map')
+const modeLabel = computed(() => isOpen.value
+  ? t(`components.layout.MobileMenu.mode.${scene.value}`)
+  : t('components.layout.MobileMenu.short.zones'))
+const modeAria = computed(() => {
+  if (isOpen.value)
+    return t(`components.layout.MobileMenu.mode.aria.back.${scene.value}`)
+  return zoneBlocked.value
+    ? t('components.layout.MobileMenu.mapBlocked')
+    : t('components.layout.MobileMenu.mode.aria.openMap')
+})
 
 function onGame() {
-  if (isOpen.value)
+  if (isOpen.value) {
     layout.backToGame()
-  else if (scene.value === 'village')
-    layout.openMap()
+    return
+  }
+  if (zoneBlocked.value) {
+    vibrate(HAPTIC.tick)
+    toast.info(t('components.layout.MobileMenu.mapBlocked'), { toastId: 'map-blocked' })
+    return
+  }
+  layout.openMap()
 }
+
+const showSettings = ref(false)
 
 type NavItem = {
   id: 'mode'
 } | {
-  id: 'achievements' | 'dex' | 'inventory' | 'zones'
-  tab: 'achievements' | 'dex' | 'inventory' | 'zones'
+  id: 'achievements' | 'dex' | 'inventory' | 'settings'
+  tab?: 'achievements' | 'dex' | 'inventory'
   label: string
   short: string
   icon: string
@@ -178,19 +179,16 @@ const items = computed<NavItem[]>(() => [
     onClick: toggleInventory,
   },
   {
-    id: 'zones',
-    tab: 'zones',
-    label: zoneBlocked.value
-      ? t('components.layout.MobileMenu.mapBlocked')
-      : t('components.layout.MobileMenu.zones'),
-    short: t('components.layout.MobileMenu.short.zones'),
-    icon: 'i-carbon-map',
-    disabled: zoneDisabled.value,
-    count: newZoneCount.value,
+    id: 'settings',
+    label: t('components.layout.MobileMenu.settings'),
+    short: t('components.layout.MobileMenu.short.settings'),
+    icon: 'i-carbon-settings',
+    disabled: false,
+    count: 0,
     dot: false,
     badgeColor: 'primary',
-    markSeen: visit.markAllAccessibleVisited,
-    onClick: onZones,
+    markSeen: () => {},
+    onClick: () => { showSettings.value = true },
   },
 ])
 </script>
@@ -207,11 +205,11 @@ const items = computed<NavItem[]>(() => [
         v-if="item.id === 'mode'"
         type="button"
         :aria-label="modeAria"
-        :aria-pressed="isOpen"
-        :tabindex="menuDisabled || modeInert ? -1 : 0"
-        :disabled="menuDisabled || modeInert"
+        :aria-pressed="mapIsOpen"
+        :tabindex="menuDisabled ? -1 : 0"
+        :disabled="menuDisabled"
         class="mode-btn group relative z-10 min-w-11 flex flex-1 flex-col items-center justify-end gap-0.5 pb-1 transition-colors"
-        :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : modeInert ? 'cursor-default' : 'cursor-pointer']"
+        :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : zoneBlocked && !isOpen ? 'opacity-60 cursor-pointer' : 'cursor-pointer']"
         @click="onGame"
       >
         <span
@@ -224,11 +222,22 @@ const items = computed<NavItem[]>(() => [
           <Transition name="mode-icon" mode="out-in">
             <div :key="modeIcon" :class="modeIcon" class="text-2xl" />
           </Transition>
+          <span
+            v-if="!isOpen && zoneBlocked"
+            class="i-carbon-locked absolute bottom-0 right-0 rounded-full bg-gray-50 text-xs text-gray-500 dark:bg-gray-900 dark:text-gray-400"
+            aria-hidden="true"
+          />
+          <UiBadge
+            v-if="!isOpen && newZoneCount > 0"
+            color="primary"
+            size="xs"
+            class="-right-1 -top-1"
+          >{{ newZoneCount }}</UiBadge>
         </span>
         <span
           class="text-[10px] text-brand-ink font-semibold leading-none transition-colors"
           aria-hidden="true"
-        >{{ t(`components.layout.MobileMenu.mode.${scene}`) }}</span>
+        >{{ modeLabel }}</span>
       </button>
 
       <!-- Onglets d'outils -->
@@ -236,13 +245,13 @@ const items = computed<NavItem[]>(() => [
         v-else
         type="button"
         :aria-label="item.label"
-        :aria-pressed="mobile.current === item.tab"
+        :aria-pressed="item.tab ? mobile.current === item.tab : undefined"
         :tabindex="item.disabled ? -1 : 0"
         :disabled="item.disabled"
         class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors"
         :class="[focusRing, item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
         @click="item.onClick"
-        @contextmenu.prevent="handleContextMenu(item.count > 0, item.markSeen)"
+        @contextmenu="item.count > 0 && ($event.preventDefault(), handleContextMenu(true, item.markSeen))"
         @touchstart.passive="startLongPress(() => handleContextMenu(item.count > 0, item.markSeen))"
         @touchend="cancelLongPress"
         @touchmove.passive="cancelLongPress"
@@ -262,11 +271,6 @@ const items = computed<NavItem[]>(() => [
         >
           <IconShlagedex v-if="item.id === 'dex'" class="h-5 w-5" aria-hidden="true" />
           <div v-else :class="item.icon" class="text-xl" aria-hidden="true" />
-          <span
-            v-if="item.id === 'zones' && zoneBlocked"
-            class="i-carbon-locked absolute bottom-0 right-1.5 text-xs text-gray-500 dark:text-gray-400"
-            aria-hidden="true"
-          />
           <UiBadge
             v-if="item.count > 0 || item.dot"
             :color="item.badgeColor"
@@ -281,6 +285,7 @@ const items = computed<NavItem[]>(() => [
         >{{ item.short }}</span>
       </button>
     </template>
+    <SettingsSettingsModal v-model="showSettings" />
   </nav>
 </template>
 

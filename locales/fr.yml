@@ -1060,6 +1060,7 @@ components:
         dex: Dex
         inventory: Sac
         zones: Carte
+        settings: Réglages
       mode:
         aria:
           game: Rouvrir le dernier outil par-dessus le jeu
@@ -1073,6 +1074,7 @@ components:
             combat: Combat en cours
             village: Ouvrir la carte
             game: Jeu en cours
+          openMap: Ouvrir la carte
         split: Partagé
         game: Jeu
         hidden: Masqué
@@ -1080,6 +1082,7 @@ components:
         combat: Combat
         village: Village
       mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
+      settings: Paramètres
     TitledPanel:
       exit: Quitter
     FightStrip:

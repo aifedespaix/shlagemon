@@ -5,9 +5,11 @@ fr:
   inventory: Inventaire
   zones: Carte / Zones
   home: Accueil / Jeu
+  settings: Paramètres
   mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
   mode:
     aria:
+      openMap: Ouvrir la carte
       back:
         combat: Revenir au combat
         village: Revenir au village
@@ -24,6 +26,7 @@ fr:
     dex: Dex
     inventory: Sac
     zones: Carte
+    settings: Réglages
 en:
   nav: Main navigation bar
   achievements: Achievements
@@ -31,9 +34,11 @@ en:
   inventory: Inventory
   zones: Map / Zones
   home: Home / Game
+  settings: Settings
   mapBlocked: Map closed during a trainer fight, finish it first
   mode:
     aria:
+      openMap: Open the map
       back:
         combat: Back to the fight
         village: Back to the village
@@ -50,3 +55,4 @@ en:
     dex: Dex
     inventory: Bag
     zones: Map
+    settings: Settings
