@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import type { CaptureState } from '~/utils/captureProgress'
+import { ballColors } from '~/utils/ball'
 import { rollCapture } from '~/utils/capture'
 import { captureLevel, formatChance } from '~/utils/captureDisplay'
 import { getDuplicateOutcome } from '~/utils/captureInterest'
@@ -121,7 +122,10 @@ function measurePath() {
     eh: a.height,
   }
 }
+/** Teinte de la ball lancée : le mon en prend la couleur en étant aspiré. */
+const tint = computed(() => (ballColors[usedBall.value?.id ?? 'shlageball'] ?? ballColors.shlageball).top)
 const pathStyle = computed(() => ({
+  '--tint': tint.value,
   '--sx': `${path.value.sx}px`,
   '--sy': `${path.value.sy}px`,
   '--ex': `${path.value.ex}px`,
@@ -396,6 +400,7 @@ defineExpose({ open })
         :ball="ball?.id"
         :size="36"
         :saturation="ballSaturation"
+        :sparkle="phase === 'caught'"
       />
       <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
     </span>
@@ -472,7 +477,7 @@ defineExpose({ open })
         <div class="fly-y">
           <span class="ball" :class="[`ball-${phase}`]">
             <span :key="`${phase}${shake}`" class="ball-body" :class="phase === 'shake' ? 'ball-shake' : ''">
-              <BallIcon :ball="usedBall?.id" :size="60" />
+              <BallIcon :ball="usedBall?.id" :size="60" :sparkle="phase === 'caught'" />
             </span>
           </span>
         </div>
@@ -810,7 +815,7 @@ defineExpose({ open })
   height: 100%;
   object-fit: contain;
   transform-origin: 50% 55%;
-  animation: to-ball 0.46s cubic-bezier(0.5, 0, 0.9, 0.5) 0.06s both;
+  animation: to-ball 0.46s cubic-bezier(0.4, 0, 0.8, 0.6) 0.04s both;
 }
 .from-ball {
   width: 100%;
@@ -904,33 +909,39 @@ defineExpose({ open })
     transform: scale(1);
   }
 }
-/* Flash blanc plat, puis le mon est aspiré vers le centre de la balle. */
+/* Le mon rétrécit d'un trait vers le centre de la balle : flash blanc, teinte de la balle, puis disparition. */
 @keyframes to-ball {
   0% {
     transform: scale(1);
+    opacity: 1;
     filter: none;
   }
-  35% {
-    transform: scale(1.04);
-    filter: brightness(2.6) saturate(0.2);
+  25% {
+    transform: scale(0.85) rotate(-4deg);
+    filter: brightness(2.4) saturate(0.2) drop-shadow(0 0 10px var(--tint));
+  }
+  70% {
+    transform: scale(0.3) rotate(-12deg);
+    opacity: 0.9;
+    filter: brightness(1.6) saturate(0.3) drop-shadow(0 0 14px var(--tint));
   }
   100% {
-    transform: scale(0.05) rotate(-18deg);
-    opacity: 0.6;
-    filter: brightness(3) saturate(0);
+    transform: scale(0.02) rotate(-18deg);
+    opacity: 0;
+    filter: brightness(2) saturate(0) drop-shadow(0 0 14px var(--tint));
   }
 }
 /* Le mon jaillit de la balle : petit, blanc, il grossit avec un léger dépassement. */
 @keyframes from-ball {
   0% {
-    transform: scale(0.05) rotate(14deg);
-    opacity: 0.6;
-    filter: brightness(3) saturate(0);
+    transform: scale(0.02) rotate(14deg);
+    opacity: 0;
+    filter: brightness(2) saturate(0) drop-shadow(0 0 14px var(--tint));
   }
   45% {
     transform: scale(1.14);
     opacity: 1;
-    filter: brightness(1.8) saturate(0.4);
+    filter: brightness(1.8) saturate(0.4) drop-shadow(0 0 10px var(--tint));
   }
   70% {
     transform: scale(0.95);

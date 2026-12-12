@@ -20,12 +20,15 @@ const props = withDefaults(defineProps<{
   label?: string
   /** Contour seul, sans remplissage (ex. espèce jamais capturée). */
   outline?: boolean
+  /** Capture validée : le centre de la ball (l'œil) brille et scintille une fois. */
+  sparkle?: boolean
 }>(), {
   ball: 'shlageball',
   size: undefined,
   saturation: 1,
   label: undefined,
   outline: false,
+  sparkle: false,
 })
 
 const colors = computed(() => ballColors[props.ball ?? 'shlageball'] ?? ballColors.shlageball)
@@ -47,7 +50,7 @@ const style = computed(() => ({
 <template>
   <svg
     class="ball-icon"
-    :class="{ 'is-outline': outline }"
+    :class="{ 'is-outline': outline, 'is-sparkle': sparkle }"
     :style="style"
     viewBox="0 0 100 100"
     :role="label ? 'img' : undefined"
@@ -66,6 +69,10 @@ const style = computed(() => ({
       <ellipse class="eye-ring" cx="33" cy="52" rx="10" ry="11.5" />
       <ellipse class="eye-mid" cx="33" cy="52" rx="6.5" ry="7.5" />
       <ellipse class="eye" cx="33" cy="52" rx="3.8" ry="4.4" />
+    </g>
+    <g v-if="sparkle" class="glint">
+      <circle class="glint-halo" cx="33" cy="52" r="13" />
+      <path class="glint-star" d="M33 33Q35.2 49.8 52 52Q35.2 54.2 33 71Q30.8 54.2 14 52Q30.8 49.8 33 33z" />
     </g>
   </svg>
 </template>
@@ -124,5 +131,59 @@ const style = computed(() => ({
 .is-outline .band-right,
 .is-outline .eye {
   fill: currentColor;
+}
+.is-sparkle .eye {
+  fill: #fff3b0;
+}
+.glint-halo,
+.glint-star {
+  fill: #fff6c0;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.glint-halo {
+  animation: glint-halo 0.8s ease-out both;
+}
+.glint-star {
+  animation: glint-star 0.8s ease-out both;
+}
+@keyframes glint-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+@keyframes glint-star {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15) rotate(45deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.8) rotate(80deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(100deg);
+  }
+}
+/* Mouvement réduit : pas d'éclat, seul le centre change de teinte (voir .is-sparkle .eye). */
+html.reduce-motion .glint-halo,
+html.reduce-motion .glint-star {
+  display: none;
 }
 </style>
