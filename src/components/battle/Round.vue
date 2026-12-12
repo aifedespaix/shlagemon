@@ -569,144 +569,154 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <div ref="sceneEl" class="scene relative w-full flex-1 overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer, 'is-arriving': arriving }">
+  <!--
+    Structure : l'entête (rail, bandeau de zone) est DANS LE FLUX au-dessus de la scène ;
+    tout ce qui est positionné de façon absolue vit dans `.stage`, donc ne peut jamais
+    passer sous l'entête, quelle que soit sa hauteur.
+  -->
+  <div ref="sceneEl" class="scene relative min-h-0 w-full flex flex-1 flex-col overflow-hidden rounded-lg" :class="{ 'has-trainer': props.trainer, 'is-arriving': arriving }">
     <BattleSceneBackground :zone-id="zone.current.id" :tint="enemyTint" />
 
-    <div class="absolute inset-x-0 top-0 z-20">
+    <div class="relative z-20 flex-none">
       <slot name="header" />
     </div>
 
-    <div v-if="showConfetti" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-      <div class="confetti">
-        🎉
+    <div class="stage relative min-h-0 flex-1">
+      <div v-if="showConfetti" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+        <div class="confetti">
+          🎉
+        </div>
       </div>
-    </div>
 
-    <!-- Ennemi : haut droite. Toute la zone est cliquable pour attaquer. -->
-    <div
-      ref="enemyArea"
-      class="zone-enemy"
-      @click="onClick"
-      @mousemove="onMouseMove"
-      @mouseenter="onMouseEnter"
-      @mouseleave="onMouseLeave"
-    >
-      <Transition name="fade-scale" mode="out-in">
-        <div :key="displayedEnemy?.id" class="enemy-wrap relative h-full w-full" :class="{ 'is-capturing': capturing }">
-          <BattleShlagemon
-            :mon="displayedEnemy"
-            :hp="enemyHp"
-            :fainted="enemyFainted"
-            :flash="flashEnemy"
-            :hit-key="enemyHitKey"
-            :lunge-key="enemyAttackKey"
-            :skip-floating="skipEnemyFloating"
-            class="h-full w-full"
-            @faint-end="onEnemyFaintEnd"
-          />
-          <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
-        </div>
-      </Transition>
-      <BattleClickPops :entries="clickPops" />
-      <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
-      <BattleRewardPops />
-      <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
-      <BattleAttackCursor
-        v-if="canClickAttack && showAttackCursor"
-        :x="cursorX"
-        :y="cursorY"
-        :clicked="cursorClicked"
-      />
-    </div>
-
-    <!-- Joueur : bas gauche. -->
-    <div class="zone-player">
-      <span v-if="arriving" class="arrival-ball" aria-hidden="true"><BallIcon class="h-8 w-8" /></span>
-      <Transition name="fade-scale" mode="out-in">
-        <div :key="displayedPlayer?.id" class="relative h-full w-full">
-          <BattleShlagemon
-            :mon="displayedPlayer"
-            :hp="playerHp"
-            :fainted="playerFainted"
-            :flash="flashPlayer"
-            :skip-floating="skipPlayerFloating"
-            :hit-key="enemyAttackKey"
-            :lunge-key="playerAttackKey"
-            flipped
-            :disease="disease.active"
-            :disease-remaining="disease.remaining"
-            belongs-to-player
-            class="h-full w-full"
-            @faint-end="onPlayerFaintEnd"
-          />
-          <BattleToast v-if="playerEffect" :message="playerEffect" :variant="playerVariant" />
-          <BattlePotionFx v-if="potionFx?.kind === 'heal'" :key="potionFx.id" kind="heal" :amount="potionFx.amount" />
-        </div>
-      </Transition>
-    </div>
-
-    <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :event="trainerEvent" />
-
-    <BattleInfoCard
-      class="card-enemy"
-      side="enemy"
-      :mon="displayedEnemy"
-      :hp="enemyHp"
-      :max-hp="enemyMaxHp"
-      color="#ef4444"
-      :status-label="enemyStatus?.label"
-      :status-kind="enemyStatus?.kind"
-      :ownership="enemyOwnership"
-      :difficulty="difficulty"
-      :capture="captureState"
-      :effects="enemyEffects"
-      :reaction="enemyReaction"
-      :reaction-key="enemyReactionKey"
-    >
-      <!-- Extension de capture : seulement face à un sauvage, jamais face à un dresseur. -->
-      <template v-if="showCapture" #extension>
-        <BattleCapture
-          :enemy="props.enemy"
-          :enemy-hp="enemyHp"
-          :player-hp="playerHp"
-          :stop-battle="stopBattleForCapture"
-          :overlay-target="sceneEl"
-          :enemy-area="enemyArea"
-          :shortcut-target="shortcutEl"
-          @update:capturing="capturing = $event"
-          @update:state="captureState = $event"
-          @finished="onCaptureEnd"
+      <!-- Ennemi : haut droite. Toute la zone est cliquable pour attaquer. -->
+      <div
+        ref="enemyArea"
+        class="zone-enemy"
+        @click="onClick"
+        @mousemove="onMouseMove"
+        @mouseenter="onMouseEnter"
+        @mouseleave="onMouseLeave"
+      >
+        <Transition name="fade-scale" mode="out-in">
+          <div :key="displayedEnemy?.id" class="enemy-wrap relative h-full w-full" :class="{ 'is-capturing': capturing }">
+            <BattleShlagemon
+              :mon="displayedEnemy"
+              :hp="enemyHp"
+              :fainted="enemyFainted"
+              :flash="flashEnemy"
+              :hit-key="enemyHitKey"
+              :lunge-key="enemyAttackKey"
+              :skip-floating="skipEnemyFloating"
+              class="h-full w-full"
+              @faint-end="onEnemyFaintEnd"
+            />
+            <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
+          </div>
+        </Transition>
+        <BattleClickPops :entries="clickPops" />
+        <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
+        <BattleRewardPops />
+        <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
+        <BattleAttackCursor
+          v-if="canClickAttack && showAttackCursor"
+          :x="cursorX"
+          :y="cursorY"
+          :clicked="cursorClicked"
         />
-      </template>
-    </BattleInfoCard>
-    <div class="player-stack">
-      <div ref="shortcutEl" class="shortcut-slot" />
-      <BattleInfoCard
-        class="card-player"
-        side="player"
-        :mon="displayedPlayer"
-        :hp="playerHp"
-        :max-hp="playerMaxHp"
-        color="#3b82f6"
-        :bar-kind="playerBar.kind"
-        :bar-value="playerBar.value"
-        :bar-label="playerBar.label"
-        :effects="props.showEffects ? dex.effects : []"
-        :reaction="playerReaction"
-        :reaction-key="playerReactionKey"
-      />
-    </div>
+      </div>
 
-    <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
-      <slot />
+      <!-- Joueur : bas gauche. -->
+      <div class="zone-player">
+        <span v-if="arriving" class="arrival-ball" aria-hidden="true"><BallIcon class="h-8 w-8" /></span>
+        <Transition name="fade-scale" mode="out-in">
+          <div :key="displayedPlayer?.id" class="relative h-full w-full">
+            <BattleShlagemon
+              :mon="displayedPlayer"
+              :hp="playerHp"
+              :fainted="playerFainted"
+              :flash="flashPlayer"
+              :skip-floating="skipPlayerFloating"
+              :hit-key="enemyAttackKey"
+              :lunge-key="playerAttackKey"
+              flipped
+              :disease="disease.active"
+              :disease-remaining="disease.remaining"
+              belongs-to-player
+              class="h-full w-full"
+              @faint-end="onPlayerFaintEnd"
+            />
+            <BattleToast v-if="playerEffect" :message="playerEffect" :variant="playerVariant" />
+            <BattlePotionFx v-if="potionFx?.kind === 'heal'" :key="potionFx.id" kind="heal" :amount="potionFx.amount" />
+          </div>
+        </Transition>
+      </div>
+
+      <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :event="trainerEvent" />
+
+      <BattleInfoCard
+        class="card-enemy"
+        side="enemy"
+        :mon="displayedEnemy"
+        :hp="enemyHp"
+        :max-hp="enemyMaxHp"
+        color="#ef4444"
+        :status-label="enemyStatus?.label"
+        :status-kind="enemyStatus?.kind"
+        :ownership="enemyOwnership"
+        :difficulty="difficulty"
+        :capture="captureState"
+        :effects="enemyEffects"
+        :reaction="enemyReaction"
+        :reaction-key="enemyReactionKey"
+      >
+        <!-- Extension de capture : seulement face à un sauvage, jamais face à un dresseur. -->
+        <template v-if="showCapture" #extension>
+          <BattleCapture
+            :enemy="props.enemy"
+            :enemy-hp="enemyHp"
+            :player-hp="playerHp"
+            :stop-battle="stopBattleForCapture"
+            :overlay-target="sceneEl"
+            :enemy-area="enemyArea"
+            :shortcut-target="shortcutEl"
+            @update:capturing="capturing = $event"
+            @update:state="captureState = $event"
+            @finished="onCaptureEnd"
+          />
+        </template>
+      </BattleInfoCard>
+      <div class="player-stack">
+        <div ref="shortcutEl" class="shortcut-slot" />
+        <BattleInfoCard
+          class="card-player"
+          side="player"
+          :mon="displayedPlayer"
+          :hp="playerHp"
+          :max-hp="playerMaxHp"
+          color="#3b82f6"
+          :bar-kind="playerBar.kind"
+          :bar-value="playerBar.value"
+          :bar-label="playerBar.label"
+          :effects="props.showEffects ? dex.effects : []"
+          :reaction="playerReaction"
+          :reaction-key="playerReactionKey"
+        />
+      </div>
+
+      <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
+        <slot />
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .scene {
-  container: scene / size;
   min-height: 260px;
+}
+/* La scène proprement dite : c'est elle qui sert de conteneur aux requêtes `@container scene`. */
+.stage {
+  container: scene / size;
 }
 .zone-enemy {
   position: absolute;
@@ -715,20 +725,6 @@ function onClick(e: MouseEvent) {
   width: 56%;
   height: 44%;
   cursor: crosshair;
-}
-/* The zone rail (desktop) takes the top: everything starts below it. */
-:where(.scene:has(.zone-header)) .zone-enemy {
-  top: 12%;
-  height: 40%;
-}
-/* The info band (captures, wins) sits at the top: everything starts below it. */
-:where(.scene:has(.zone-info)) .zone-enemy {
-  top: 14%;
-  height: 38%;
-}
-:where(.scene:has(.zone-header):has(.zone-info)) .zone-enemy {
-  top: 22%;
-  height: 34%;
 }
 .zone-player {
   position: absolute;
@@ -742,15 +738,6 @@ function onClick(e: MouseEvent) {
   top: 8px;
   left: 8px;
   z-index: 10;
-}
-:where(.scene:has(.zone-info)) .card-enemy {
-  top: 38px;
-}
-:where(.scene:has(.zone-header)) .card-enemy {
-  top: 48px;
-}
-:where(.scene:has(.zone-header):has(.zone-info)) .card-enemy {
-  top: 78px;
 }
 .player-stack {
   position: absolute;
@@ -805,12 +792,6 @@ function onClick(e: MouseEvent) {
     top: 52px;
     right: calc(42% + 12px);
     left: auto;
-  }
-  :where(.scene:has(.zone-info)) .card-enemy {
-    top: 82px;
-  }
-  :where(.scene:has(.zone-info)) .zone-enemy {
-    top: 14%;
   }
   .player-stack {
     bottom: 16px;
