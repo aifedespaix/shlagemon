@@ -47,7 +47,7 @@ fr:
     title: Cybercafé
     banner: Article sponsorisé par l'établissement. Paiement en liquide.
     p1: Le prix d'une tournée vaut à peu près cinq victoires dans ta zone sauvage la plus haute. Elle met un ragot pas encore entendu dans le groupe du comptoir.
-    p2: 'Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu''à {levels} niveaux d''ivresse. Un café, en touchant l''indicateur, te dessoûle d''un coup.'
+    p2: 'Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu''à {levels} niveaux d''ivresse. Rien ne te dessoûle plus vite : tu attends, et l''indicateur affiche le temps restant.'
     p3: Les jeux du cyber ont trois niveaux, à faire dans l'ordre que tu veux. Chaque niveau donne ses boîtes de récompense une fois par jour, de plus en plus selon la difficulté. Chaque village n'a que ses propres jeux.
   etron:
     title: Étron Coin
@@ -104,7 +104,7 @@ en:
     title: Cybercafé
     banner: Article sponsored by the establishment. Cash only.
     p1: A round costs about five wins in your highest wild zone. It puts a gossip you haven't heard yet in the counter's group.
-    p2: 'Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. A coffee, by tapping the indicator, sobers you up at once.'
+    p2: 'Each drink makes you tipsy for {minutes} more minutes, up to {levels} levels of drunkenness. Nothing sobers you up faster: you wait it out, and the indicator shows the time left.'
     p3: The cybercafé games have three levels, to play in any order. Each level gives its reward boxes once a day, more of them the harder it is. Each village only has its own games.
   etron:
     title: Étron Coin

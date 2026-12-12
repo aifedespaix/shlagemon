@@ -9,8 +9,6 @@ import { barPatrons } from '~/data/bar/patrons'
 import { balkanaille } from '~/data/bar/regulars'
 import { pcMails } from '~/data/pc/mails'
 import { pcPosts, pcTrends, TOUITERE_TRENDS_SHOWN } from '~/data/pc/touitere'
-import { i18n } from '~/modules/i18n'
-import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
 import {
@@ -432,14 +430,6 @@ export const useBarStore = defineStore('bar', () => {
     return { gossip }
   }
 
-  /** A strong coffee: the player sobers up at once. */
-  function soberUp() {
-    if (!drunkUntil.value)
-      return
-    drunkUntil.value = 0
-    toast(i18n.global.t('stores.bar.soberUp'))
-  }
-
   function reset() {
     heard.value = {}
     delivered.value = {}
@@ -505,7 +495,6 @@ export const useBarStore = defineStore('bar', () => {
     drunkIntensity,
     drunkSecondsLeft,
     buyRound,
-    soberUp,
     reset,
   }
 }, {

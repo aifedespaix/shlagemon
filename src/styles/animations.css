@@ -59,27 +59,174 @@ html.reduce-motion *::after {
   transition-duration: 1ms !important;
 }
 
-/* Ivresse du bar : l'écran tangue (amplitude via --drunk-amp, voir useDrunkEffect). */
-.drunk-sway {
+/*
+ * Ivresse du bar (voir useDrunkEffect). Les effets s'ajoutent par palier.
+ * Chaque propriété (translate, rotate, scale) a sa propre durée : les
+ * cycles ne se resynchronisent jamais, l'écran « divague ». Tout passe par
+ * transform/opacity : rien n'est recalculé par Vue ni repeint à chaque frame.
+ * --drunk-amp : amplitude du palier ; --drunk-lurch : force des embardées.
+ */
+.drunk-fx {
   transform-origin: 50% 60%;
-  animation: drunk-sway 7s ease-in-out infinite;
+  animation:
+    drunk-wander 13s ease-in-out infinite,
+    drunk-roll 8.3s ease-in-out infinite,
+    drunk-breathe 11s ease-in-out infinite;
   transition: filter 1s ease;
 }
 
-@keyframes drunk-sway {
+@keyframes drunk-wander {
   0%,
   100% {
-    transform: rotate(0deg) translate(0, 0);
+    translate: 0 0;
   }
-  25% {
-    transform: rotate(calc(var(--drunk-amp, 0) * 1deg))
-      translate(calc(var(--drunk-amp, 0) * 6px), calc(var(--drunk-amp, 0) * -3px));
+  18% {
+    translate: calc(var(--drunk-amp, 0) * 7px) calc(var(--drunk-amp, 0) * -3px);
+  }
+  41% {
+    translate: calc(var(--drunk-amp, 0) * -5px) calc(var(--drunk-amp, 0) * 4px);
+  }
+  /* Embardée : brève, ample, puis le retour. */
+  58% {
+    translate: calc(var(--drunk-amp, 0) * -6px) calc(var(--drunk-amp, 0) * 1px);
+  }
+  64% {
+    translate: calc(var(--drunk-amp, 0) * 6px + var(--drunk-lurch, 0) * 14px) calc(var(--drunk-lurch, 0) * -6px);
+  }
+  82% {
+    translate: calc(var(--drunk-amp, 0) * -4px) calc(var(--drunk-amp, 0) * -2px);
+  }
+}
+
+@keyframes drunk-roll {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: calc(var(--drunk-amp, 0) * 0.55deg);
+  }
+  70% {
+    rotate: calc(var(--drunk-amp, 0) * -0.7deg);
+  }
+}
+
+@keyframes drunk-breathe {
+  0%,
+  100% {
+    scale: 1;
   }
   50% {
-    transform: rotate(calc(var(--drunk-amp, 0) * -0.3deg)) translate(0, calc(var(--drunk-amp, 0) * 4px));
+    scale: calc(1 + var(--drunk-amp, 0) * 0.006);
   }
-  75% {
-    transform: rotate(calc(var(--drunk-amp, 0) * -1deg))
-      translate(calc(var(--drunk-amp, 0) * -6px), calc(var(--drunk-amp, 0) * -2px));
+}
+
+/* Palier 3+ : les blocs de l'écran partent chacun de leur côté. */
+.drunk-split > :where(:not(.drunk-layer)):nth-child(odd) {
+  animation: drunk-drift-a 4.7s ease-in-out infinite;
+}
+
+.drunk-split > :where(:not(.drunk-layer)):nth-child(even) {
+  animation: drunk-drift-b 6.1s ease-in-out infinite;
+}
+
+@keyframes drunk-drift-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: calc(var(--drunk-amp, 0) * 5px) calc(var(--drunk-amp, 0) * -1.5px);
+  }
+}
+
+@keyframes drunk-drift-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: calc(var(--drunk-amp, 0) * -6px) calc(var(--drunk-amp, 0) * 2px);
+  }
+}
+
+/* Calques d'ambiance : vignette chaude + bandes qui défilent (sens opposés). */
+.drunk-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgb(217 119 6 / 0.55) 100%);
+  transition: opacity 1s ease;
+}
+
+.drunk-vignette-pulse {
+  animation: drunk-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes drunk-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.drunk-bands {
+  position: absolute;
+  inset: 0 0 -200px 0;
+  will-change: transform;
+}
+
+.drunk-bands-light {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 52px,
+    rgb(255 255 255 / 0.07) 52px 64px,
+    transparent 64px 130px,
+    rgb(255 220 160 / 0.05) 130px 138px,
+    transparent 138px 200px
+  );
+  animation: drunk-bands-down 7s linear infinite;
+}
+
+.drunk-bands-dark {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 90px,
+    rgb(40 10 60 / 0.09) 90px 108px,
+    transparent 108px 170px
+  );
+  animation: drunk-bands-up 11s linear infinite;
+}
+
+.drunk-bands-tear {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 140px,
+    rgb(255 0 90 / 0.18) 140px 142px,
+    transparent 142px 146px,
+    rgb(0 200 255 / 0.18) 146px 148px,
+    transparent 148px 200px
+  );
+  animation: drunk-bands-down 3.6s linear infinite;
+}
+
+/* Un cycle de défilement = une période exacte du motif (200 px, 200 px, 170 px). */
+@keyframes drunk-bands-down {
+  from {
+    transform: translateY(-200px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes drunk-bands-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-170px);
   }
 }

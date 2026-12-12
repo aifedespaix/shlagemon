@@ -22,9 +22,9 @@ components:
     Panel:
       debug:
         finish: Terminer l'arène instantanément
-      levelHeal: 'Niveau gagné : +{n} PV'
+      levelHeal: "Niveau gagné : +{n} PV"
     SelectionModal:
-      title: 'Duel {n} : contre {name}'
+      title: "Duel {n} : contre {name}"
       hint: Les types qui l'emportent sont en tête. Touche un Shlagémon pour le choisir.
       close: Fermer
       sort: Trier la liste
@@ -35,7 +35,7 @@ components:
       current: Choisi ici
       elsewhere: Placé sur un autre duel
       busy: Occupé
-      tooLow: 'Niveau trop bas : il faut au moins {n}'
+      tooLow: "Niveau trop bas : il faut au moins {n}"
     MatchupBadge:
       good: Avantage
       even: Neutre
@@ -43,7 +43,7 @@ components:
     TeamBuilder:
       title: Compose ton équipe
       hint: Chaque Shlagémon affronte l'adversaire de son rang. Touche un type pour voir ses forces et faiblesses.
-      tally: '{good} avantages, {bad} désavantages'
+      tally: "{good} avantages, {bad} désavantages"
       choose: Choisir
       change: Changer
       duel: Duel {n} sur {total}
@@ -52,7 +52,7 @@ components:
       autoHint: Choisit l'équipe selon les niveaux et les avantages de types
       fight: Combattre
       noCandidate: "Aucun Shlagémon assez haut niveau pour le duel {n} : il faut au moins le niveau {level}. Fais-en gagner de l'expérience."
-      tooLow: '{name} est trop bas niveau pour le duel {n} : il faut au moins le niveau {level}.'
+      tooLow: "{name} est trop bas niveau pour le duel {n} : il faut au moins le niveau {level}."
     BattleHeader:
       duel: Duel {n}/{total}
       progress: Progression des duels
@@ -62,14 +62,14 @@ components:
       confirmText: Les duels gagnés ne sont pas conservés. Tu pourras recommencer.
       keepGoing: Continuer le combat
     ResultView:
-      winTitle: '{name} obtenu !'
+      winTitle: "{name} obtenu !"
       winText: Arène vaincue en {n} duels.
       capTitle: Niveau de capture
       capText: Tu pourras capturer des Shlagémons jusqu'au niveau
       collect: Récupérer le badge
       loseTitle: Défaite au duel {n} sur {total}
       quitTitle: Arène abandonnée
-      loseText: '{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée.'
+      loseText: "{n} duel(s) gagné(s) sur {total}. Ton équipe est conservée."
       causeTitle: Pourquoi le duel {n} a échoué
       tip: Essaie « Auto » pour recomposer l'équipe selon les types.
       retry: Réessayer avec la même équipe
@@ -79,19 +79,19 @@ components:
       lose: Perdu
       skipped: Non joué
       cause:
-        bad: '{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}.'
+        bad: "{ally} ({allyTypes}) était en désavantage de types face à {foe} ({foeTypes}), niveaux {allyLvl} contre {foeLvl}."
         even: À types équivalents, {foe} (niv {foeLvl}) a pris le dessus sur {ally} (niv {allyLvl}).
         good: "Malgré l'avantage de types de {ally}, {foe} (niv {foeLvl}) a gagné : le niveau ({allyLvl} contre {foeLvl}) ou les stats ont manqué."
       collectKeep: Garder la boîte
       collectOpen: Ouvrir la boîte
-      boxTitle: '{tier} offerte'
+      boxTitle: "{tier} offerte"
       boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
       challengeTitle: Défi {n} réussi !
       boxTextChallenge: Chaque victoire de Défi donne une boîte. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
-      ruleDuels: '{n} duels à la suite, un Shlagémon par duel.'
+      ruleDuels: "{n} duels à la suite, un Shlagémon par duel."
       ruleAuto: "Combat automatique : pas de potion ni d'attaque manuelle, bonus de potions annulés."
       ruleLose: Un seul duel perdu et c'est la défaite.
       foes: Tes adversaires
@@ -143,7 +143,7 @@ components:
       bonus: Capture ×{n}
       guaranteed: Capture garantie
       none: Aucune Shlagéball en stock. Va en acheter à la boutique.
-      infoTarget: 'Ennemi niv. {level} : équipe une balle assez forte.'
+      infoTarget: "Ennemi niv. {level} : équipe une balle assez forte."
       upTo: Capture jusqu'au niv. {level}
       anyLevel: Capture à tous les niveaux
       tooWeak: Trop faible pour un niv. {level}
@@ -171,12 +171,12 @@ components:
         rarity: Rareté
       escaped: Échappé…
       caught: Capturé !
-      tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
+      tooWeak: "Balle trop faible pour un niv. {level} : équipe une {ball}"
       tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
       duplicate:
-        rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv.'
-        shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
-        max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
+        rarity: "Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv."
+        shiny: "Déjà possédé, rareté max : la capture ajoute le shiny"
+        max: "Déjà possédé, rareté max : la capture ne rapporte rien"
       tip:
         capture: capture
         rarity: rareté
@@ -193,7 +193,7 @@ components:
       captured: Vous avez capturé {name} !
       fail: Raté !
     DiseaseBadge:
-      tooltip: 'Malade : {n} combats restants'
+      tooltip: "Malade : {n} combats restants"
     EffectBadge:
       attack: Votre attaque est boostée pour encore {remaining}
       defense: Votre défense est boostée pour encore {remaining}
@@ -216,7 +216,7 @@ components:
         missing: Vous n'avez pas capturé tous les Shlagémon de la zone
       winTooltip: Vous avez vaincu {n} Shlagémon dans cette zone
       zoneMons: Shlagémons de la zone
-      kingProgress: 'Victoires avant de pouvoir défier le roi ou la reine : {n} / {max}'
+      kingProgress: "Victoires avant de pouvoir défier le roi ou la reine : {n} / {max}"
     Round:
       vs: VS
       status:
@@ -242,9 +242,9 @@ components:
       defeat: Défaite...
       queen: reine
       king: roi
-      zoneKingChallenge: 'Défi : {label} de la zone'
+      zoneKingChallenge: "Défi : {label} de la zone"
       reward: +{amount} Shlagédiamonds
-      levelHeal: 'Niveau gagné : +{n} PV'
+      levelHeal: "Niveau gagné : +{n} PV"
       bye:
         win: Merci, à la prochaine.
         lose: Je reviendrai.
@@ -258,10 +258,10 @@ components:
     InfoCard:
       hp: PV
       levelShort: NV
-      heldItem: 'Objet équipé : {name}'
+      heldItem: "Objet équipé : {name}"
     LevelSeal:
       level: Niveau {n}
-      hint: 'Niveau {n}, difficulté : {label}. Détails au survol ou au toucher.'
+      hint: "Niveau {n}, difficulté : {label}. Détails au survol ou au toucher."
       hintPlain: Niveau {n}. Détails au survol ou au toucher.
       difficulty:
         title: Difficulté
@@ -282,7 +282,7 @@ components:
       clicksValue: ≈ {n} par seconde
       clicksNone: aucun
       clicksCannot: même à fond, ça ne suffit pas
-      seconds: '{n} s'
+      seconds: "{n} s"
       never: jamais
     KingScouting:
       title: Rapport d'espionnage
@@ -293,8 +293,8 @@ components:
       average: rareté moy. {rarity} · ×{x}
       boost: stats ×{x}
       level: N.{lvl}
-      monLabel: '{name}, niveau {lvl}, rareté {rarity}'
-      candidate: '{name} (rareté {rarity}, N.{lvl}) ferait mieux : « {verdict} ».'
+      monLabel: "{name}, niveau {lvl}, rareté {rarity}"
+      candidate: "{name} (rareté {rarity}, N.{lvl}) ferait mieux : « {verdict} »."
       send: L'envoyer
       verdict:
         ahead:
@@ -311,7 +311,7 @@ components:
           level: Ses Shlagémons ont quelques niveaux d'avance. Un petit tour en zone difficile ne serait pas du luxe.
         crushed:
           title: Boucherie annoncée
-          rarity: 'Ta rareté fait pitié à côté de la sienne. Monter de niveau ne suffira pas : il te faut des Shlagémons plus rares.'
+          rarity: "Ta rareté fait pitié à côté de la sienne. Monter de niveau ne suffira pas : il te faut des Shlagémons plus rares."
           level: Tu as trop de niveaux de retard. Reviens quand ton Shlagémon aura de la barbe.
         easy: Promenade de santé
         medium: Ça passe, de justesse
@@ -333,34 +333,34 @@ components:
       types: Voir ses types
     TrainerActor:
       start:
-        '1': Prépare-toi à manger la poussière. Et mon slip, aussi.
-        '2': Ta mère m'a dit que t'étais nul. Elle a dit autre chose, mais tu veux pas savoir.
-        '3': Je me suis pas lavé depuis lundi. Mon Shlagémon non plus. Bonne chance.
+        "1": Prépare-toi à manger la poussière. Et mon slip, aussi.
+        "2": Ta mère m'a dit que t'étais nul. Elle a dit autre chose, mais tu veux pas savoir.
+        "3": Je me suis pas lavé depuis lundi. Mon Shlagémon non plus. Bonne chance.
       hit:
-        '1': Ouais ! Dans les valseuses !
-        '2': Vas-y mon pote, fais-lui sentir tes aisselles !
-        '3': Il pleure déjà, regarde-le !
-        '4': Tape plus fort, j'ai misé mon loyer !
+        "1": Ouais ! Dans les valseuses !
+        "2": Vas-y mon pote, fais-lui sentir tes aisselles !
+        "3": Il pleure déjà, regarde-le !
+        "4": Tape plus fort, j'ai misé mon loyer !
       hurt:
-        '1': Mon Shlagémon a mal ? Moi aussi, j'ai mal à l'âme.
-        '2': Aïe ! Ça, c'était pas dans le contrat !
-        '3': Tricheur ! Ton Shlagémon sent le fromage !
+        "1": Mon Shlagémon a mal ? Moi aussi, j'ai mal à l'âme.
+        "2": Aïe ! Ça, c'était pas dans le contrat !
+        "3": Tricheur ! Ton Shlagémon sent le fromage !
       ko:
-        '1': NON ! Mon bébé ! Il avait même pas fini son kebab !
-        '2': Il lui restait deux crédits de vie, enfoiré !
-        '3': Je vais le dire à ma maman, elle est maire !
+        "1": NON ! Mon bébé ! Il avait même pas fini son kebab !
+        "2": Il lui restait deux crédits de vie, enfoiré !
+        "3": Je vais le dire à ma maman, elle est maire !
       you:
-        '1': Même ta mère ferait mieux. Et elle est en pyjama.
-        '2': Ahah ! Retourne dans ta cave, Michel.
-        '3': T'es pas nul, t'es juste... non, si, t'es nul.
+        "1": Même ta mère ferait mieux. Et elle est en pyjama.
+        "2": Ahah ! Retourne dans ta cave, Michel.
+        "3": T'es pas nul, t'es juste... non, si, t'es nul.
       lose:
-        '1': Pas possible... tu m'as battu ! Je vais boire.
-        '2': OK, t'as gagné. Mais ton Shlagémon a l'air d'un tuyau de poêle.
-        '3': Tiens, prends ma thune. Elle sent le thon, désolé.
+        "1": Pas possible... tu m'as battu ! Je vais boire.
+        "2": OK, t'as gagné. Mais ton Shlagémon a l'air d'un tuyau de poêle.
+        "3": Tiens, prends ma thune. Elle sent le thon, désolé.
     KingPotionButton:
       label: Potion du roi
       hold: Maintiens 1 s
-      hint: 'Maintiens 1 s (touche K) : soin ou dégâts, une seule fois par combat'
+      hint: "Maintiens 1 s (touche K) : soin ou dégâts, une seule fois par combat"
       used: Utilisée
       heal: Soin +{amount}
       hit: Dégâts −{amount}
@@ -390,7 +390,7 @@ components:
       capture: Capture +{percent} % · encore {remaining}
   deck:
     Detail:
-      evolution: 'Évolution :'
+      evolution: "Évolution :"
       level: lvl {n}
     List:
       search: Rechercher
@@ -846,7 +846,7 @@ components:
         step1:
           text: Impressionnant ! Tu as capturé au moins {count} Shlagémons.
         step2:
-          text: 'Voici un objet unique : {name}.'
+          text: "Voici un objet unique : {name}."
         step3:
           text: Il augmente {stat} du porteur de {percent}%.
         step4:
@@ -919,7 +919,7 @@ components:
             back: Retour
             next: Quelle suite ?
         step5:
-          text: 'Il reste pourtant une ultime épreuve. Pas une chasse, pas une collecte : un duel. Mon duel.'
+          text: "Il reste pourtant une ultime épreuve. Pas une chasse, pas une collecte : un duel. Mon duel."
           responses:
             back: Retour
             next: Un duel ?
@@ -944,21 +944,21 @@ components:
         later: Plus tard
         open: Ouvrir le Multi-EXP
         step1:
-          text: 'Joli badge ! En tant que {name}, je te remets un objet très spécial : le Multi-EXP.'
-          legacy: 'Ton Multi-EXP a évolué ! Il ne se porte plus comme un anneau : il devient une liste.'
+          text: "Joli badge ! En tant que {name}, je te remets un objet très spécial : le Multi-EXP."
+          legacy: "Ton Multi-EXP a évolué ! Il ne se porte plus comme un anneau : il devient une liste."
         step2:
           text: Tu choisis des Shlagémons, et à chaque combat ils se partagent une réserve d'XP, même s'ils restent au chaud dans le Shlagédex.
         step3:
           text: Tu as {slots} emplacement(s) sur {max}. Chaque objectif rempli (captures, rois, badges, rareté, shiny) en ajoute un et grossit la réserve.
         step4:
-          text: 'Mon astuce : garde un Shlagémon costaud en combat dans une zone difficile. Ceux de la liste vont grimper à toute vitesse.'
+          text: "Mon astuce : garde un Shlagémon costaud en combat dans une zone difficile. Ceux de la liste vont grimper à toute vitesse."
   egg:
     BoxModal:
       title: Boîte à œufs
       empty: Aucun œuf
     HatchModal:
       message: Vous avez obtenu {name} !
-      messageMany: '{count} Shlagémons ont éclos !'
+      messageMany: "{count} Shlagémons ont éclos !"
       ok: Super
     MonsModal:
       title: Shlagémons de {name}
@@ -996,25 +996,25 @@ components:
       achievements: Succès
       zones: Zones
       dex: Shlagédex
-      expand: 'Agrandir : {panel}'
-      collapse: 'Réduire : {panel}'
+      expand: "Agrandir : {panel}"
+      collapse: "Réduire : {panel}"
       close: Fermer
       railLabel: Outils
       railCollapse: Réduire la colonne
       railExpand: Déployer la colonne
-      fold: 'Plier : {panel}'
-      unfold: 'Déplier : {panel}'
-      fullHeight: 'Toute la hauteur : {panel}'
+      fold: "Plier : {panel}"
+      unfold: "Déplier : {panel}"
+      fullHeight: "Toute la hauteur : {panel}"
       restoreSplit: Partager la hauteur
       resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
       swipeExpand: Agrandir
       swipeCollapse: Réduire
-      dexCount: '{owned} Shlagémons possédés sur {total}'
+      dexCount: "{owned} Shlagémons possédés sur {total}"
       dexCountHint: Voir les Shlagémons manquants
       moreActions: Autres actions
-      sortAscending: 'Tri ascendant : cliquer pour inverser'
-      sortDescending: 'Tri descendant : cliquer pour inverser'
-      closePanel: 'Fermer : {panel}'
+      sortAscending: "Tri ascendant : cliquer pour inverser"
+      sortDescending: "Tri descendant : cliquer pour inverser"
+      closePanel: "Fermer : {panel}"
       closeColumn: Replier la colonne latérale ({panel})
     Header:
       title: Shlagémon - Ça sent très fort
@@ -1072,13 +1072,13 @@ components:
       exit: Quitter
     FightStrip:
       back: Revenir au combat
-      hp: '{name} {hp} sur {max} PV'
+      hp: "{name} {hp} sur {max} PV"
       noEnemy: Aucun ennemi
       ko: K.O.
       danger: Danger, PV bas
       defeated: Vaincu
       capture: Capture…
-      backVillage: 'Revenir au village : {village}'
+      backVillage: "Revenir au village : {village}"
       progress: Avancement
   map:
     ArrowButton:
@@ -1096,7 +1096,7 @@ components:
         - T'es à deux doigts de faire un pet cérébral.
         - Rarement vu quelqu'un aussi merdique.
       validate: Valider
-      attemptsLeft: '{n} tentatives restantes'
+      attemptsLeft: "{n} tentatives restantes"
       win: T'as percé le cerveau d'un Shlag !
       lose: Même un Petmorv y serait arrivé
       legend:
@@ -1105,7 +1105,7 @@ components:
         absent: Absent de la combinaison
       selectSlot: Sélectionne une case
     Pairs:
-      attempts: '{n} tentative | {n} tentatives'
+      attempts: "{n} tentative | {n} tentatives"
     masterMind:
       SelectionModal:
         title: Choisis un Shlagémon
@@ -1123,9 +1123,9 @@ components:
       intro1: Le bonus du Shlagedex augmente les dégâts finaux de tous vos Shlagémons ! Il représente le bonus maximal que vous pouvez obtenir en capturant tous les Shlagémons accessibles.
       intro2: Il se base sur le pourcentage de complétion de ce Shlagédex potentiel ainsi que sur le niveau moyen de votre équipe.
       formula: Bonus = niveau moyen × 2 × (taux de complétion / 100) / 10
-      completion: 'Complétion :'
-      averageLevel: 'Niveau moyen :'
-      currentBonus: 'Bonus actuel :'
+      completion: "Complétion :"
+      averageLevel: "Niveau moyen :"
+      currentBonus: "Bonus actuel :"
     Inventory:
       search: Rechercher
       sort:
@@ -1143,7 +1143,7 @@ components:
     MiniGame:
       exit: Quitter
     PlayerInfos:
-      sick: 'Malade : {n} combats restants'
+      sick: "Malade : {n} combats restants"
       dex: ShlagéDex
       averageLevel: Niveau moyen
       bonus: Bonus
@@ -1176,10 +1176,10 @@ components:
         running: Je m'occupe de tes œufs, t'inquiètes j'en volerai pas un seul, reviens vite pour les voir éclore !
         idle: Reviens me voir quand tu voudras faire éclore des œufs de Shlagémons
       eggInventoryList: Liste des œufs de l'inventaire
-      slots: '{used}/{total}'
+      slots: "{used}/{total}"
       hatchAll: Tout faire éclore ({count})
       hatch: Faire éclore
-      remaining: '{time} restant'
+      remaining: "{time} restant"
       hatchesAt: éclot à {time}
       rarity: Rareté {value}
       breedingTag: Élevage
@@ -1283,7 +1283,7 @@ components:
         collectEgg: Récupérer l'œuf
       toast:
         started: Élevage lancé !
-        finished: '{name} a pondu un œuf, vous pouvez le récupérer dès maintenant.'
+        finished: "{name} a pondu un œuf, vous pouvez le récupérer dès maintenant."
         collected: Œuf récupéré !
       a11y:
         openSelector: Choisir le parent
@@ -1312,10 +1312,10 @@ components:
           - Ohoh… {shlagemon_name}, prépare-toi pour un ensemencement magistral !
         completed:
           - ça y est je lui ai tout mis dedans, il a sorti un oeuf !
-          - 'Mission accomplie : il est plein… et il a pondu !'
+          - "Mission accomplie : il est plein… et il a pondu !"
           - Je lui ai mis tout ce qu’il fallait… et paf ! Un œuf.
-          - 'Je n’ai pas fait les choses à moitié : voilà l’œuf !'
-          - 'Je lui ai mis tout le paquet… résultat : un œuf bien chaud.'
+          - "Je n’ai pas fait les choses à moitié : voilà l’œuf !"
+          - "Je lui ai mis tout le paquet… résultat : un œuf bien chaud."
           - Rempli de bonheur… et voilà un œuf en cadeau !
       changeSelected: Changer {name}
     Shlagedex:
@@ -1334,20 +1334,20 @@ components:
         fight: Lancer le combat final
         research: Accéder au labo de recherche
       researchInProgress: Travaux de recherche en cours…
-      score: 'Score : {value}'
+      score: "Score : {value}"
       legendaryCountdown:
-        progress: 'Anomalies analysées : {current}/{total}'
+        progress: "Anomalies analysées : {current}/{total}"
         active: Signature légendaire localisée !
       legendaryDialog:
         intro:
-          text: 'On a intercepté un signal légendaire : {name}. C’est ton moment, capture-le avant qu’il ne s’échappe !'
+          text: "On a intercepté un signal légendaire : {name}. C’est ton moment, capture-le avant qu’il ne s’échappe !"
           hunt: C’est parti !
           skip: Continuer les recherches
         victory:
           text: Nous avons neutralisé {name}, mais la bête s’est dissipée avant la capture. On recalibre les capteurs et on retente dès qu’un nouveau signal apparaît.
           continue: Retour au laboratoire
         defeat:
-          text: '{name} nous a repoussés, mais ses effluves saturent encore nos filtres. Reprends ton souffle, on le coincera au prochain essai.'
+          text: "{name} nous a repoussés, mais ses effluves saturent encore nos filtres. Reprends ton souffle, on le coincera au prochain essai."
           continue: Retour au laboratoire
         capture:
           text: Incroyable ! {name} est sécurisé dans ta Shlagéball. Tout le laboratoire applaudit ta prouesse !
@@ -1361,7 +1361,7 @@ components:
             text: "{name} s'est volatilisé avant que nous puissions conserver l'échantillon. Les capteurs se sont enrichis ; on relance la traque dès qu'un nouveau signal répond."
             continue: Retour au laboratoire
           defeat:
-            text: 'Le spécimen {name} a tenu bon. Ses données nourrissent toutefois nos scanners : reprends ton souffle, on retente bientôt.'
+            text: "Le spécimen {name} a tenu bon. Ses données nourrissent toutefois nos scanners : reprends ton souffle, on retente bientôt."
             continue: Retour au laboratoire
           capture:
             text: Magnifique ! {name} rejoint ta collection. J'ai fusionné ses caractéristiques avec ton exemplaire pour conserver le meilleur des deux.
@@ -1373,7 +1373,7 @@ components:
       finaleDialog:
         intro:
           step1: Te voilà, maître Shlagémon. Voyons comment tu encaisses mes cultures privées.
-          step2: 'Pas de charme, pas de radar, pas de renfort : juste toi, six horreurs et mon clipboard.'
+          step2: "Pas de charme, pas de radar, pas de renfort : juste toi, six horreurs et mon clipboard."
           step3: Prouve-moi que ton anti-shlagitude dépasse le simple coup de chance.
           start: Lancer
           next: Suivant
@@ -1395,9 +1395,9 @@ components:
         selectTitle: Choisis le prochain Shlagémon
       researchBar:
         title: Recherche légendaire
-        progress: 'Progression : {current}/{total}'
-        remaining: 'Points restants : {remaining}'
-        ready: 'Taurus suivant : Combat légendaire'
+        progress: "Progression : {current}/{total}"
+        remaining: "Points restants : {remaining}"
+        ready: "Taurus suivant : Combat légendaire"
         reward: +{amount} ShlagPur par point de recherche
     Bar:
       title: Cybercafé
@@ -1408,7 +1408,7 @@ components:
       backToCounter: Retour au comptoir
       counter: Comptoir
       roundTitle: Payer une tournée
-      roundHint: 'Un verre pour toi, un ragot pour tes oreilles. Ragots entendus ici : {heard} / {total}'
+      roundHint: "Un verre pour toi, un ragot pour tes oreilles. Ragots entendus ici : {heard} / {total}"
       buyRound: Tournée
       tooPoor: Il te manque {missing} Shlagidolars.
       allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
@@ -1417,12 +1417,12 @@ components:
       title: Giga-Usine
       exit: Quitter l'usine
       intro:
-        first: 'Bienvenue à la Giga-Usine. Ici, on ne soigne pas les Shlagémons : on les optimise. Bras, carrosserie, batterie, puce dans le cerveau. Aucune limite, à part ton compte en banque. First principles.'
+        first: "Bienvenue à la Giga-Usine. Ici, on ne soigne pas les Shlagémons : on les optimise. Bras, carrosserie, batterie, puce dans le cerveau. Aucune limite, à part ton compte en banque. First principles."
         again: Re. Ton Shlagémon est 420 % sous-optimisé. On corrige ça ?
         cta: Voir les implants
       outro: Reviens quand t'as du cash. La disruption n'attend pas.
       select: Choisir un Shlagémon à optimiser
-      change: '{name} sélectionné. Changer de Shlagémon'
+      change: "{name} sélectionné. Changer de Shlagémon"
       changeShort: Changer
       monInfo: Niv. {lvl} · rareté {rarity}
       busy: Occupé ailleurs, impossible de l'opérer.
@@ -1430,30 +1430,30 @@ components:
       spent: "Total investi à l'usine : {amount} ({n} niveaux greffés)"
       quips:
         welcome:
-          '1': Pose-le sur le tapis roulant. Ça pique un peu, c'est normal.
-          '2': Ce Shlagémon a du potentiel. Faible, mais du potentiel.
-          '3': J'ai viré tous les médecins de l'usine. Ça va 10 fois plus vite.
+          "1": Pose-le sur le tapis roulant. Ça pique un peu, c'est normal.
+          "2": Ce Shlagémon a du potentiel. Faible, mais du potentiel.
+          "3": J'ai viré tous les médecins de l'usine. Ça va 10 fois plus vite.
         buy:
-          '1': "{name} installé. Garantie : jusqu'à la fin du tweet."
-          '2': Greffe réussie. Enfin, réussie à 80 %. C'est un test.
-          '3': Encore un niveau ? Tu commences à penser comme moi. C'est rare.
-          '4': Installé. Si ça explose, c'était un « démontage rapide imprévu ».
-          '5': Ton Shlagémon est plus efficace. J'ai supprimé ses jours de repos.
-          '6': Merci pour ton argent. Il finance une fusée qui ira sur Mars. L'an prochain.
+          "1": "{name} installé. Garantie : jusqu'à la fin du tweet."
+          "2": Greffe réussie. Enfin, réussie à 80 %. C'est un test.
+          "3": Encore un niveau ? Tu commences à penser comme moi. C'est rare.
+          "4": Installé. Si ça explose, c'était un « démontage rapide imprévu ».
+          "5": Ton Shlagémon est plus efficace. J'ai supprimé ses jours de repos.
+          "6": Merci pour ton argent. Il finance une fusée qui ira sur Mars. L'an prochain.
         max:
-          '1': "{n} niveaux d'un coup, {cost} cash. Toi, tu as compris l'hypercroissance."
-          '2': "{n} niveaux. J'aurais fait 420, mais c'est un bon début."
-          '3': "{cost} ? C'est le prix de la coche bleue de mon chien. Validé."
+          "1": "{n} niveaux d'un coup, {cost} cash. Toi, tu as compris l'hypercroissance."
+          "2": "{n} niveaux. J'aurais fait 420, mais c'est un bon début."
+          "3": "{cost} ? C'est le prix de la coche bleue de mon chien. Validé."
         milestone:
-          '1': '{name} niveau {n} ! Je poste ça sur X. Sous mon nom, évidemment.'
-          '2': Niveau {n}. On fait un salut pour fêter ça ? Non ? Les gens prennent tout mal.
-          '3': "{name} au niveau {n}. Ce Shlagémon est maintenant plus intelligent que mes salariés. C'était pas dur."
+          "1": "{name} niveau {n} ! Je poste ça sur X. Sous mon nom, évidemment."
+          "2": Niveau {n}. On fait un salut pour fêter ça ? Non ? Les gens prennent tout mal.
+          "3": "{name} au niveau {n}. Ce Shlagémon est maintenant plus intelligent que mes salariés. C'était pas dur."
         broke:
-          '1': Pas assez de cash. Va farmer. Le télétravail, c'est pour les faibles.
-          '2': T'es fauché. Moi aussi j'ai commencé avec rien. Enfin, avec une mine d'émeraudes.
-          '3': Ton solde est trop bas. Achète de l'Étron Coin, il va remonter. Promis.
+          "1": Pas assez de cash. Va farmer. Le télétravail, c'est pour les faibles.
+          "2": T'es fauché. Moi aussi j'ai commencé avec rien. Enfin, avec une mine d'émeraudes.
+          "3": Ton solde est trop bas. Achète de l'Étron Coin, il va remonter. Promis.
         critHigh:
-          '1': La puce vise le point faible une fois sur quatre. J'ai testé sur des singes. Ils vont bien. Globalement.
+          "1": La puce vise le point faible une fois sur quatre. J'ai testé sur des singes. Ils vont bien. Globalement.
   settings:
     AccessibilityTab:
       autoHide:
@@ -1597,7 +1597,7 @@ components:
       unsupported: Les mises à jour automatiques ne sont pas actives ici.
       applying: Mise à jour en cours, le jeu va redémarrer…
       applyFailed: La mise à jour a échoué.
-      build: 'Version installée : {date}'
+      build: "Version installée : {date}"
       check: Rechercher
       apply: Mettre à jour et relancer
       retry: Réessayer
@@ -1610,7 +1610,7 @@ components:
     Detail:
       equipItemTitle: Équiper un objet
       allowEvolution: Autoriser ce Shlagémon à évoluer ?
-      firstCatch: 'Première capture : {date}'
+      firstCatch: "Première capture : {date}"
       obtainedTimes: Obtenu {count} fois
       release: Relâcher
       main: Principal
@@ -1656,7 +1656,7 @@ components:
       smell: Puanteur
       title: Informations Shlagémon
     EvolutionModal:
-      evolveTitle: '{name} évolue'
+      evolveTitle: "{name} évolue"
       question: « {from} » veut évoluer en « {to} », voulez-vous le laisser faire ou l'empêcher de répandre sa shlaguitude ?
       alreadyOwned: Vous possédez déjà l'évolution de ce Shlagémon
       yes: Oui
@@ -1720,12 +1720,12 @@ components:
       experience: Expérience
     OwnedBall:
       owned: Déjà capturé
-      shinyYes: 'Shiny : oui'
-      shinyNo: 'Shiny : non'
+      shinyYes: "Shiny : oui"
+      shinyNo: "Shiny : non"
       rarity: Rareté {n}
       rarityMax: Rareté {n} (maximale)
       ownedCount: Déjà capturé ×{n}
-      level: 'Ton exemplaire : niv. {n}'
+      level: "Ton exemplaire : niv. {n}"
       notOwned: Jamais capturé
       notOwnedHint: Nouvelle espèce pour ton Shlagédex
     TypeIcon:
@@ -1740,7 +1740,7 @@ components:
         title: La rareté, le vrai niveau
         text: "La rareté (de 1 à 100) multiplie toutes les stats de base : PV, attaque, défense, odeur. Le niveau, lui, n'ajoute que 4 % par niveau."
         scale: Multiplicateur de stats selon la rareté
-        example: 'Exemple : un Shlagémon de rareté 60 niveau 30 met une raclée à un rareté 10 niveau 35. La rareté, ça ne se rattrape pas en grindant bêtement.'
+        example: "Exemple : un Shlagémon de rareté 60 niveau 30 met une raclée à un rareté 10 niveau 35. La rareté, ça ne se rattrape pas en grindant bêtement."
       kings:
         title: Les rois ne viennent pas avec des déchets
         text: Avec ta progression actuelle, les Shlagémons des rois ont une rareté entre {min} et {max}. Dans la nature, la rareté tombe au hasard jusqu'à {max}… et le plus souvent bien en dessous. Le plancher des rois, c'est le plafond de ta chance.
@@ -1762,7 +1762,7 @@ components:
       hitsHard: Tape fort sur
     FightInfo:
       owned: Dans ton Shlagédex
-      ownedDetail: 'Meilleur exemplaire : niveau {level}'
+      ownedDetail: "Meilleur exemplaire : niveau {level}"
       notOwned: Pas encore capturé
       notOwnedDetail: Capture-le pour l'ajouter à ton Shlagédex.
       shinyNew: Shiny que tu n'as pas encore
@@ -1770,17 +1770,17 @@ components:
     EvolutionMergeNotice:
       title: Vous possédez déjà « {to} »
       compact: En évoluant, « {from} » sera fusionné avec lui. Un seul des deux restera.
-      intro: '« {from} » disparaît et « {to} » reste, avec le meilleur des deux :'
+      intro: "« {from} » disparaît et « {to} » reste, avec le meilleur des deux :"
       best: Niveau {lvl} et rareté {rarity} (les plus hauts des deux)
       shiny: Shiny conservé si l'un des deux l'est
-      implants: 'Implants : le niveau le plus haut de chacun'
+      implants: "Implants : le niveau le plus haut de chacun"
       species: Espèces déjà battues cumulées
       itemMoves: L'objet tenu par « {from} » passe sur « {to} »
       itemSwap: L'objet tenu par « {from} » passe sur « {to} », celui qu'il tenait retourne au sac
       itemKeep: « {to} » garde l'objet qu'il tient
     LineageDot:
       complete: Lignée complète
-      missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
+      missing: "Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes"
     detail:
       Lineage:
         title: Lignée
@@ -1790,7 +1790,7 @@ components:
         notOwned: Pas encore possédé
         unknown: Inconnu
       Evolution:
-        useItem: 'Évoluer avec : {item}'
+        useItem: "Évoluer avec : {item}"
         missing: Tu n'as pas l'objet {item}
         disabled: L'évolution est désactivée pour ce Shlagémon
         locked: Impossible d'utiliser un objet pour le moment
@@ -1827,7 +1827,7 @@ components:
       henhouse: Poulailler
       breeding: Élevage
       fightKing: Défier la {label} de la zone
-      kingDefeated: '{label} vaincu{suffix} !'
+      kingDefeated: "{label} vaincu{suffix} !"
       dojo: Dojo
       laboratory: Laboratoire
       shopHint: Acheter balls, potions et objets
@@ -1840,7 +1840,7 @@ components:
       fightKingHint: Un combat décisif t'attend
       bar: Cybercafé
       barHint: Messages, mails, jeux et verres au comptoir
-      barNews: '{n} nouveau | {n} nouveaux'
+      barNews: "{n} nouveau | {n} nouveaux"
       challenge: Défi d'arène
       challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
       factory: Giga-Usine
@@ -1849,7 +1849,7 @@ components:
       ariaLabel: Carte du village
     Progress:
       title: Ton avancement ici
-      summary: '{done} objectif sur {total} terminé | {done} objectifs sur {total} terminés'
+      summary: "{done} objectif sur {total} terminé | {done} objectifs sur {total} terminés"
       showDetail: Voir le détail de l'avancement
       hideDetail: Masquer le détail de l'avancement
       done: Terminé
@@ -1858,17 +1858,17 @@ components:
     MonsModal:
       title: Shlagémons de {zone}
     Stepper:
-      prev: 'Zone précédente : {zone}'
-      next: 'Zone suivante : {zone}'
+      prev: "Zone précédente : {zone}"
+      next: "Zone suivante : {zone}"
       noPrev: Pas de zone avant celle-ci
       noNext: Bats le roi de la zone pour ouvrir la suivante
       openMap: Ouvrir la carte (grand voyage)
-      newZones: '{n} nouvelle zone | {n} nouvelles zones'
+      newZones: "{n} nouvelle zone | {n} nouvelles zones"
   pwa:
     InstallBanner:
       title: Installer l’application ?
       chromium_hint: Accès rapide, hors-ligne, plein écran.
-      ios_hint: 'Sur iOS : ajouter à l’écran d’accueil via le menu Partager.'
+      ios_hint: "Sur iOS : ajouter à l’écran d’accueil via le menu Partager."
       ios_instructions: "Sur iPhone/iPad : touchez le bouton 'Partager', puis 'Sur l’écran d’accueil'."
       later: Plus tard
       install: Installer
@@ -1894,22 +1894,22 @@ components:
       remove: Retirer {name} du Multi-EXP
       freeSlot: Emplacement libre
       edit: Choisir les Shlagémons
-      lockedSlots: '{n} emplacement(s) restent à débloquer avec les objectifs ci-dessous.'
+      lockedSlots: "{n} emplacement(s) restent à débloquer avec les objectifs ci-dessous."
       objectivesTitle: Objectifs pour ajouter un Shlagémon
       done: Objectif atteint
       todo: Objectif en cours
-      pickerTitle: 'Multi-EXP : {count} / {slots}'
+      pickerTitle: "Multi-EXP : {count} / {slots}"
       objectives:
         captures: Posséder {n} Shlagémons
         kings: Battre {n} rois
         badge: Gagner le badge {name}
         rarity: Avoir un Shlagémon de rareté 100
         shiny: Posséder {n} Shlagémons shiny
-      freeSlots: '{n} emplacement(s) libre(s)'
+      freeSlots: "{n} emplacement(s) libre(s)"
       openDetail: Voir la fiche de {name}
     Badges:
-      active: '{n} Shlagémon(s) avec le Multi-EXP actif'
-      free: '{n} place(s) disponible(s)'
+      active: "{n} Shlagémon(s) avec le Multi-EXP actif"
+      free: "{n} place(s) disponible(s)"
   bar:
     PatronCard:
       tip: Conseil pour toi
@@ -1917,18 +1917,18 @@ components:
       heard: Déjà écouté
     DrunkChip:
       levels:
-        '1': Pompette
-        '2': Éméché
-        '3': Bourré
-        '4': Rétamé
-        '5': Complètement pété
-      tooltip: '{level}, encore {time}. Touche pour boire un café et dessaouler.'
+        "1": Pompette
+        "2": Éméché
+        "3": Bourré
+        "4": Rétamé
+        "5": Complètement pété
+      tooltip: "{level}, encore {time}."
     Scene:
       patrons: Clients au comptoir
       status:
-        tip: '{name}, a un conseil pour toi. {teaser}'
-        new: '{name}, a du nouveau à raconter. {teaser}'
-        heard: '{name}. {teaser}'
+        tip: "{name}, a un conseil pour toi. {teaser}"
+        new: "{name}, a du nouveau à raconter. {teaser}"
+        heard: "{name}. {teaser}"
   home:
     NewGameModal:
       title: Recommencer une nouvelle partie ?
@@ -1940,7 +1940,7 @@ components:
       title: Nouveautés
   pc:
     Chat:
-      you: 'Toi :'
+      you: "Toi :"
       seen: Vu
       typing: "{name} est en train d'écrire…"
       showAll: Tout afficher
@@ -1968,7 +1968,7 @@ components:
       tip: Astuce utile pour toi
       back: Retour aux contacts
       pick: Choisis une conversation à gauche.
-      roundHint: 'Un verre pour toi, un ragot dans le groupe. Ragots entendus ici : {heard} / {total}'
+      roundHint: "Un verre pour toi, un ragot dans le groupe. Ragots entendus ici : {heard} / {total}"
       order: Commander un verre
       tooPoor: Il te manque {missing} Shlagidolars.
       market: Message du marché
@@ -1977,17 +1977,17 @@ components:
       password: Mot de passe
       login: Se connecter
       loggingIn: Connexion en cours…
-      hint: 'Mot de passe du cyber : {password}. Comme partout depuis 2004.'
+      hint: "Mot de passe du cyber : {password}. Comme partout depuis 2004."
       desktop: Bureau
       start: Shlagdows
       logout: Se déconnecter
       openApps: Fenêtres ouvertes
       unreadShort: non lus
       welcome: Bienvenue, {name}
-      unread: '{n} message non lu | {n} messages non lus'
+      unread: "{n} message non lu | {n} messages non lus"
       newMessage: T'a envoyé un message.
       newMail: Nouveau mail
-      drunk: '{level}. Touche pour boire un café et dessaouler.'
+      drunk: "{level}."
       wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
       apps:
         messenger: Shlag Messenger
@@ -2029,7 +2029,7 @@ components:
     EtronCoin:
       pair: ÉTRC · Étron Coin
       live: Cours en direct, mis à jour toutes les 10 s, même quand tu n'es pas là.
-      chart: 'Cours des 15 dernières minutes : {change}'
+      chart: "Cours des 15 dernières minutes : {change}"
       wallet: Ton portefeuille
       tokens: Jetons ÉTRC
       value: Valeur à la revente
@@ -2042,21 +2042,21 @@ components:
       feed: Les posts d'Étron Muscle
       quiet: Étron Muscle n'a rien posté sur son coin. Il est sûrement en train de racheter quelque chose.
       verified: Compte certifié (coche payante)
-      lost: '{n} jetons perdus dans la migration.'
+      lost: "{n} jetons perdus dans la migration."
       events: Événements du marché
       posts:
         pump:
-          '1': L'ÉTRC sera la monnaie officielle de Mars. L'an prochain. Achetez maintenant.
-          '2': Je viens d'acheter 420 % de l'ÉTRC. Le calcul est juste, j'ai fait des maths de première année.
-          '3': Mon chien a liké l'ÉTRC. Signal haussier. 🚀
+          "1": L'ÉTRC sera la monnaie officielle de Mars. L'an prochain. Achetez maintenant.
+          "2": Je viens d'acheter 420 % de l'ÉTRC. Le calcul est juste, j'ai fait des maths de première année.
+          "3": Mon chien a liké l'ÉTRC. Signal haussier. 🚀
         crash:
-          '1': Je n'ai pas vendu. J'ai optimisé ma position. C'est différent.
-          '2': Le cours ne s'effondre pas, il fait du télétravail.
-          '3': Les vendeurs paniqués sont bannis. Liberté d'expression pour les acheteurs uniquement.
+          "1": Je n'ai pas vendu. J'ai optimisé ma position. C'est différent.
+          "2": Le cours ne s'effondre pas, il fait du télétravail.
+          "3": Les vendeurs paniqués sont bannis. Liberté d'expression pour les acheteurs uniquement.
         migration:
-          '1': Migration vers ÉTRC 2.0. Vos anciens jetons ne valent plus rien. C'était un test. Merci de votre confiance.
-          '2': Nouvel ÉTRC, nouveau départ. L'ancien s'appelle désormais X et ne vaut rien. Disruptif.
-          '3': J'ai racheté l'ÉTRC à moi-même pour zéro. Les anciens jetons sont annulés. First principles.
+          "1": Migration vers ÉTRC 2.0. Vos anciens jetons ne valent plus rien. C'était un test. Merci de votre confiance.
+          "2": Nouvel ÉTRC, nouveau départ. L'ancien s'appelle désormais X et ne vaut rien. Disruptif.
+          "3": J'ai racheté l'ÉTRC à moi-même pour zéro. Les anciens jetons sont annulés. First principles.
       perShare: SD par action
       over: sur {period}
       period: Période du graphique
@@ -2069,8 +2069,8 @@ components:
         easy: Champ de vaches
         medium: Pâturage
         hard: Salon de l'agriculture
-      left: '{n} bouses restantes'
-      time: '{n} secondes'
+      left: "{n} bouses restantes"
+      time: "{n} secondes"
       restart: Nouvelle partie
       grid: Le pré
       cell: Case {x}, {y}
@@ -2079,11 +2079,11 @@ components:
       pat: bouse
       around: vide | 1 bouse autour | {n} bouses autour
       flagMode: Mode drapeau
-      reward: 'Prime du jour :'
+      reward: "Prime du jour :"
       rewardTaken: Prime du jour déjà touchée pour ce niveau.
-      best: 'Record : {n} s'
+      best: "Record : {n} s"
       won: Pré nettoyé en {n} s !
-      paid: 'Prime :'
+      paid: "Prime :"
       record: Nouveau record !
       lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
       hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
@@ -2102,7 +2102,7 @@ components:
       empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
       verified: Compte certifié (coche payante)
       new: Nouveau
-      reposts: '{n} reposts'
+      reposts: "{n} reposts"
       like: J'aime, {n}
     Touitere:
       trends: Tendances pour toi
@@ -2110,7 +2110,7 @@ components:
       empty: Personne n'a encore posté. Bats un roi, il viendra pleurer ici.
       verified: Compte certifié (coche payante)
       new: Nouveau
-      reposts: '{n} reposts'
+      reposts: "{n} reposts"
       like: J'aime, {n}
     game:
       LevelPicker:
@@ -2125,11 +2125,11 @@ components:
         taken: Boîtes du jour déjà gagnées pour ce niveau. Reviens demain, ou joue pour le plaisir.
     Ricochet:
       levels:
-        '1': 8×8
-        '2': 10×10
-        '3': 12×12
-      moves: '{n} coup | {n} coups'
-      goal: 'Objectif : {n} coups ou moins'
+        "1": 8×8
+        "2": 10×10
+        "3": 12×12
+      moves: "{n} coup | {n} coups"
+      goal: "Objectif : {n} coups ou moins"
       board: Plateau de jeu
       robot: Robot {n} {target}
       main: (à amener sur la cible)
@@ -2147,31 +2147,31 @@ components:
       won: Gagné en {n} coups. Le minimum était {best}.
     Picross:
       levels:
-        '1': 5×5
-        '2': 10×10
-        '3': 12×12
+        "1": 5×5
+        "2": 10×10
+        "3": 12×12
       grid: Grille de Picross
-      cell: 'Case {x}, {y} : {state}'
+      cell: "Case {x}, {y} : {state}"
       empty: vide
       filled: pleine
       crossed: barrée
       tool: Outil
       fill: Remplir
       cross: Barrer
-      count: '{n} / {total} cases'
+      count: "{n} / {total} cases"
       clear: Effacer
       next: Autre grille
       hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou outil Barrer pour noter une case vide.
       won: Grille résolue !
     LightsOut:
       levels:
-        '1': 4×4
-        '2': 5×5
-        '3': 6×6
-      moves: '{n} coup | {n} coups'
+        "1": 4×4
+        "2": 5×5
+        "3": 6×6
+      moves: "{n} coup | {n} coups"
       lit: aucune lampe allumée | {n} lampe allumée | {n} lampes allumées
       board: Tableau de lampes
-      cell: 'Lampe {x}, {y} : {state}'
+      cell: "Lampe {x}, {y} : {state}"
       on: allumée
       off: éteinte
       restart: Recommencer
@@ -2183,12 +2183,12 @@ components:
         now: maintenant
         label: Cours de l'ÉTRC sur {period}
         average: ton prix moyen
-        vsAverage: '{n} % vs ton prix moyen'
+        vsAverage: "{n} % vs ton prix moyen"
       Decision:
         choices: Ta réponse
         marketUp: Le cours va monter
         marketDown: Le cours va baisser
-        shares: '{n} action offerte | {n} actions offertes'
+        shares: "{n} action offerte | {n} actions offertes"
       Events:
         legend: ▲ hausse attendue, ▼ baisse attendue. Plus il y a de flèches, plus l'effet est fort. Touche un événement pour le voir sur le graphique.
         empty: Rien à signaler sur le marché pour l'instant.
@@ -2212,17 +2212,17 @@ components:
         sell: Vendre
         lot: Quantité
         max: Max
-        line: '{n} × {price} = {total} SD'
+        line: "{n} × {price} = {total} SD"
         after: Tu auras {shares} actions, prix moyen {average}
-        balance: 'Solde après achat : {amount} SD'
+        balance: "Solde après achat : {amount} SD"
         noFee: Pas de frais à l'achat.
-        fee: 'Frais de vente : −{fee} SD'
+        fee: "Frais de vente : −{fee} SD"
         receive: Tu reçois {amount} SD
-        realised: 'Gain réalisé sur cette vente : {gain} SD'
+        realised: "Gain réalisé sur cette vente : {gain} SD"
         buyAction: Acheter {n} action · {total} SD | Acheter {n} actions · {total} SD
         sellAction: Vendre {n} action · {total} SD | Vendre {n} actions · {total} SD
-        bought: 'Acheté {n} à {price}. Prix moyen : {average}.'
-        sold: 'Vendu {n} pour {amount} SD. Gain : {gain} SD.'
+        bought: "Acheté {n} à {price}. Prix moyen : {average}."
+        sold: "Vendu {n} pour {amount} SD. Gain : {gain} SD."
       periods:
         h1: 1 h
         h10: 10 h
@@ -2230,11 +2230,11 @@ components:
         m1: 1 mois
     Sokoban:
       levels:
-        '1': 6×6 · 2 caisses
-        '2': 7×7 · 3 caisses
-        '3': 8×8 · 4 caisses
-      moves: '{n} pas | {n} pas'
-      placed: '{n} / {total} en place'
+        "1": 6×6 · 2 caisses
+        "2": 7×7 · 3 caisses
+        "3": 8×8 · 4 caisses
+      moves: "{n} pas | {n} pas"
+      placed: "{n} / {total} en place"
       board: Entrepôt
       crate: caisse
       crateDone: caisse en place
@@ -2251,11 +2251,11 @@ components:
       won: Entrepôt rangé en {n} pas.
     Sudoku:
       levels:
-        '1': Facile
-        '2': Moyen
-        '3': Difficile
+        "1": Facile
+        "2": Moyen
+        "3": Difficile
       grid: Grille de Sudoku
-      cell: 'Case {x}, {y} : {value}'
+      cell: "Case {x}, {y} : {value}"
       empty: vide
       given: donnée
       digit: Chiffre {n}
@@ -2267,11 +2267,11 @@ components:
       won: Grille complète !
     Chess:
       levels:
-        '1': Mat en 1
-        '2': Mat en 2
-        '3': Mat en 3
+        "1": Mat en 1
+        "2": Mat en 2
+        "3": Mat en 3
       goal: Les blancs jouent et font mat en {n} coup | Les blancs jouent et font mat en {n} coups
-      left: '{n} coup restant | {n} coups restants'
+      left: "{n} coup restant | {n} coups restants"
       board: Échiquier
       white: blanc
       black: noir
@@ -2292,17 +2292,17 @@ components:
   lootbox:
     Gift:
       rarity:
-        '0': Normal
-        '1': Rare
-        '2': Épique
-        '3': Légendaire
+        "0": Normal
+        "1": Rare
+        "2": Épique
+        "3": Légendaire
       currency:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamants
         shlagpur: Shlagpurs
     Inbox:
       title: Boîtes à ouvrir
-      box: '{tier}'
+      box: "{tier}"
       open: Ouvrir
       replay: Revoir la dernière ouverture
       openAll: Tout ouvrir ({n})
@@ -2316,7 +2316,7 @@ components:
       open: Ouvrir la boîte
       openAria: Ouvrir la boîte
       skip: Passer
-      announce: 'Tu as obtenu : {list}.'
+      announce: "Tu as obtenu : {list}."
     source:
       arena: Victoire d'arène
       arena-challenge: Défi d'arène
@@ -2332,15 +2332,15 @@ components:
       legendary: Boîte légendaire
     Recap:
       title: Tout ouvrir
-      summary: '{n} boîtes ouvertes'
+      summary: "{n} boîtes ouvertes"
   factory:
     ImplantCard:
       level: Niv. {n}
       levelLabel: Niveau {n}
       then: puis
-      nextLevel: 'Niveau suivant :'
+      nextLevel: "Niveau suivant :"
       wins: ≈ {n} victoire dans ta meilleure zone | ≈ {n} victoires dans ta meilleure zone
-      buyOne: '+1'
+      buyOne: "+1"
       buyOneLabel: Acheter un niveau de {name} pour {cost}
       buyMax: Max (+{n})
       buyMaxLabel: Acheter {n} niveaux de {name} pour {cost}
@@ -2368,10 +2368,10 @@ components:
       max: Max
   boost:
     Chip:
-      label: 'Potions actives : {n}'
+      label: "Potions actives : {n}"
       title: Potions actives
       none: Renouvellement auto et stock
-      running: '{n} en cours'
+      running: "{n} en cours"
       autoOn: Auto ×{n}
     Modal:
       title: Potions actives
@@ -2391,17 +2391,17 @@ components:
       stock: ×{n} en stock
       stockLast: 1 restante
       stockEmpty: Stock vide
-      groupLabel: 'Renouvellement automatique : {stat}'
+      groupLabel: "Renouvellement automatique : {stat}"
       manual: manuel
       none: Aucune
 composables:
   useFormatDuration:
-    year: '{count} an | {count} ans'
-    month: '{count} mois'
-    day: '{count} jour | {count} jours'
-    hour: '{count} heure | {count} heures'
-    minute: '{count} minute | {count} minutes'
-    second: '{count} seconde | {count} secondes'
+    year: "{count} an | {count} ans"
+    month: "{count} mois"
+    day: "{count} jour | {count} jours"
+    hour: "{count} heure | {count} heures"
+    minute: "{count} minute | {count} minutes"
+    second: "{count} seconde | {count} secondes"
     and: et
   useChatTime:
     today: Aujourd'hui
@@ -2410,7 +2410,7 @@ composables:
     king: Roi de {zone}
     kingBeaten: Battu
     kingReady: Prêt à l'affronter
-    kingWins: '{n}/{max} victoires'
+    kingWins: "{n}/{max} victoires"
     captures: Shlagémons de la zone
     arena: Arène
     arenaBadge: Badge obtenu
@@ -2421,7 +2421,7 @@ composables:
     miniGameWins: Gagné {n} fois | Gagné {n} fois
     miniGameNever: Jamais gagné
     cybercafe: Jeux du cybercafé
-    cybercafeLevels: '{n}/{max} niveaux'
+    cybercafeLevels: "{n}/{max} niveaux"
 data:
   badges:
     space:
@@ -2732,7 +2732,7 @@ data:
     chromaticPotion:
       name: Potion chromatique
       description: Inverse l'état shiny de n'importe quel Shlagémon.
-      details: 'Choisis un Shlagémon pour basculer sa chroma : shiny devient terne, terne devient shiny.'
+      details: "Choisis un Shlagémon pour basculer sa chroma : shiny devient terne, terne devient shiny."
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.
@@ -2757,7 +2757,7 @@ data:
     marais-moudugenou:
       dialogBefore: J'ai des infos sur la sortie de la prochaine Switch !
       dialogAfter: Tu t'extirpes du marais victorieux, tu ne sauras donc jamais quand la prochaine Switch va sortir...
-      dialogDefeat: 'EXCLU : tu as perdu ! Vidéo de 45 minutes dessus ce soir. Lâchez un pouce, et code promo SIPHANUS pour -5 % sur ta prochaine défaite.'
+      dialogDefeat: "EXCLU : tu as perdu ! Vidéo de 45 minutes dessus ce soir. Lâchez un pouce, et code promo SIPHANUS pour -5 % sur ta prochaine défaite."
     forteresse-petmoalfiak:
       dialogBefore: Tu entends cette petite voix dans ta tête ? Elle te dit de perdre... C’est moi. Bienvenue dans mon trip, tu ne t’en sortiras pas indemne !
       dialogAfter: Quoi ?! Même mes discours tordus ne t’ont pas fait perdre pied ? Tu dois être vraiment perché, toi aussi…
@@ -2767,7 +2767,7 @@ data:
       dialogAfter: Je ne commenterai pas cette défaite. Le coupable ne colle pas avec mon discours.
       dialogDefeat: "Perdu ! J'organise une marche pour fêter ça : quatre femmes, encadrées par trente types cagoulés. Pour leur sécurité."
     mont-dracatombe:
-      dialogBefore: 'Approche, joli visage. Je vais le faire passer par ma période cubiste : un œil ici, le nez là-bas. Demande à mes muses, elles en parlent encore dans leurs mémoires.'
+      dialogBefore: "Approche, joli visage. Je vais le faire passer par ma période cubiste : un œil ici, le nez là-bas. Demande à mes muses, elles en parlent encore dans leurs mémoires."
       dialogAfter: Tu as réussi à me vaincre. Je te peindrai tout de même en looser. En morceaux.
       dialogDefeat: "Ce n'est pas un œil au beurre noir. C'est ma période bleue. Et elle est signée : ça vaut une fortune."
     catacombes-merdifientes:
@@ -2832,7 +2832,7 @@ data:
         description: Roux pas Cool était anciennement cool. Roux pas Cool a passé trop de temps à gratter des accords mineurs au bord d’un volcan éteint. Désormais, Roux pas Cool erre avec une guitare trop grande pour ses ailes, des taches de rousseur qui pleurent, et une chemise à carreaux qui sent l’herbe humide et les regrets. Son plumage a pris une teinte rouille triste, et sa mèche rousse cache un regard empli de remords, comme s’il réalisait constamment qu’il aurait pu évoluer en rapace légendaire, mais a préféré sortir un EP en indépendant. Il fait toujours un peu froid autour de lui, même en plein été. Sa capacité signature, Refrain Gênant, inflige un malaise profond à toute l’arène, réduisant la précision des attaques ennemies tant qu’ils détournent le regard. Il est très doué pour faire fuir les Pokémon sauvages… et les rendez-vous galants.
         name: Roux pas Cool
       sacdepates:
-        description: 'Sac de Pâtes est une boule vivante de spaghettis emmêlés, dont les longs brins forment un labyrinthe mouvant. Doté de deux yeux perçants incrustés au milieu de ses pâtes, il intimide quiconque croise son regard infernal. Ses pieds rouges, lisses et luisants, lui permettent de rouler à toute vitesse sur ses adversaires, qu’il écrase sans pitié dans un rire aigu et diabolique. Il passe ses journées à se peigner minutieusement avec un peigne fin, espérant un jour démêler le nœud infini qu’il est devenu. On raconte que plus ses spaghettis sont emmêlés, plus il devient redoutable. Talent : Nœud Fatal — Quand Sacdepâtes subit une attaque physique, il peut s’enrouler autour de l’ennemi pour le piéger et l’immobiliser.'
+        description: "Sac de Pâtes est une boule vivante de spaghettis emmêlés, dont les longs brins forment un labyrinthe mouvant. Doté de deux yeux perçants incrustés au milieu de ses pâtes, il intimide quiconque croise son regard infernal. Ses pieds rouges, lisses et luisants, lui permettent de rouler à toute vitesse sur ses adversaires, qu’il écrase sans pitié dans un rire aigu et diabolique. Il passe ses journées à se peigner minutieusement avec un peigne fin, espérant un jour démêler le nœud infini qu’il est devenu. On raconte que plus ses spaghettis sont emmêlés, plus il devient redoutable. Talent : Nœud Fatal — Quand Sacdepâtes subit une attaque physique, il peut s’enrouler autour de l’ennemi pour le piéger et l’immobiliser."
         name: Sac de Pâtes
     05-10:
       aspigros:
@@ -2857,7 +2857,7 @@ data:
         description: Une masse de boue nauséabonde qui se traîne lentement. Là où il passe, plus rien ne pousse à cause de sa toxicité. Il est fait d'une boue toxique. Il pollue tout ce qu’il touche, même le sol devient stérile. Il pue tellement que des gens s’évanouissent rien qu’en le croisant. Son corps est un concentré de toxines.
         name: Metamorve
       ptitocard:
-        description: 'Ptitocard est aussi fragile qu’une biscotte mouillée et aussi expressif qu’un poisson-panique en pleine crise existentielle. Son regard vide, humide et terriblement plaintif fait fondre les cœurs les plus endurcis — ou les agace profondément, au choix. Il coule plus qu’il ne nage, et sa spirale ventrale ne tourne que lorsqu’il fait une crise d’angoisse. Il bave en permanence, mais pas de la bouche : c’est tout son corps qui transpire la détresse. On pense qu’il est triste de naissance, mais certains spécialistes évoquent une simple allergie à la vie. Sa capacité spéciale, *Larme Infinie*, provoque l’ennui mortel chez l’ennemi. Un adversaire qui regarde Ptitocard pendant plus de 10 secondes peut tomber dans un coma d’indifférence profonde. Ptitocard rêve de devenir un grand champion… mais ne fait rien pour. On le trouve souvent flottant à la surface des flaques, en train de se demander s’il mérite vraiment d’évoluer. Spoiler : pas sûr.'
+        description: "Ptitocard est aussi fragile qu’une biscotte mouillée et aussi expressif qu’un poisson-panique en pleine crise existentielle. Son regard vide, humide et terriblement plaintif fait fondre les cœurs les plus endurcis — ou les agace profondément, au choix. Il coule plus qu’il ne nage, et sa spirale ventrale ne tourne que lorsqu’il fait une crise d’angoisse. Il bave en permanence, mais pas de la bouche : c’est tout son corps qui transpire la détresse. On pense qu’il est triste de naissance, mais certains spécialistes évoquent une simple allergie à la vie. Sa capacité spéciale, *Larme Infinie*, provoque l’ennui mortel chez l’ennemi. Un adversaire qui regarde Ptitocard pendant plus de 10 secondes peut tomber dans un coma d’indifférence profonde. Ptitocard rêve de devenir un grand champion… mais ne fait rien pour. On le trouve souvent flottant à la surface des flaques, en train de se demander s’il mérite vraiment d’évoluer. Spoiler : pas sûr."
         name: Ptitocard
     10-15:
       abraquemar:
@@ -3145,7 +3145,7 @@ data:
         description: Sa langue interminable traîne partout et sert principalement à médire. Il aime critiquer ses adversaires jusqu'à ce qu'ils abandonnent par lassitude.
         name: Languedepute
       lecocu:
-        description: 'Lecocu porte toujours un air triste : sa femme le trompe avec tous les dresseurs du coin. Malgré sa malchance amoureuse, il soigne les autres avec une gentillesse déconcertante.'
+        description: "Lecocu porte toujours un air triste : sa femme le trompe avec tous les dresseurs du coin. Malgré sa malchance amoureuse, il soigne les autres avec une gentillesse déconcertante."
         name: Lecocu
       rhinofaringite:
         description: Ce rhinocéros enrhumé éternue des rochers sur ses ennemis. Son nez coule en permanence, ce qui le rend aussi glissant qu'imprévisible.
@@ -3200,7 +3200,7 @@ data:
         Aujourd’hui, Artichaud veille sur les zones de non-droit climatiques, où il impose son règne moite et frigorifié, entre deux éternuements fumants et des engelures de l’aisselle.
       name: Artichaud
     bulgrosboule:
-      description: 'Bulgrosboule est connu pour ses fesses titanesques capables d’éclipser le soleil couchant. Il avance à reculons, plus par fierté que par stratégie, laissant échapper des bulles parfumées d’une zone que les dresseurs préfèrent ne pas mentionner. Son cri ressemble à un bain moussant sous pression, et sa capacité signature, *Éruption Fessale*, propulse ses ennemis dans une brume tiède et collante. Doté d’une peau rebondie comme une piscine gonflable de brocante, il adore rebondir sur place en gloussant, ce qui désoriente la plupart des adversaires. Bulgrosboule est très affectueux, surtout avec ceux qui le massent. Attention toutefois : s’il se met à trembler des miches, c’est trop tard. Il va buller.'
+      description: "Bulgrosboule est connu pour ses fesses titanesques capables d’éclipser le soleil couchant. Il avance à reculons, plus par fierté que par stratégie, laissant échapper des bulles parfumées d’une zone que les dresseurs préfèrent ne pas mentionner. Son cri ressemble à un bain moussant sous pression, et sa capacité signature, *Éruption Fessale*, propulse ses ennemis dans une brume tiède et collante. Doté d’une peau rebondie comme une piscine gonflable de brocante, il adore rebondir sur place en gloussant, ce qui désoriente la plupart des adversaires. Bulgrosboule est très affectueux, surtout avec ceux qui le massent. Attention toutefois : s’il se met à trembler des miches, c’est trop tard. Il va buller."
       name: Bulgrosboule
     carapouffe:
       description: Carapouffe s'est enfoncée dans sa propre carapace moelleuse, elle ne se déplace qu’en roulant lentement, laissant derrière elle une traînée de paillettes et de gloss fondu. Son maquillage dégouline en permanence, formant une couche protectrice impénétrable — les scientifiques appellent ça le « fard d’armure ». Dotée d’un regard mi-séduisant, mi-comateux, elle hypnotise ses adversaires en leur lançant des œillades flasques, accompagnées d’un soupir de lassitude cosmique. Elle passe ses journées à se recoiffer sans bouger la tête, grâce à un système complexe de brosses dissimulées dans son chignon. Sa voix est rauque, son parfum est toxique, et sa principale attaque, "Écrasement Moussant", consiste à s’écrouler violemment sur son ennemi en faisant claquer ses faux ongles.
@@ -4314,19 +4314,19 @@ data:
       pascal-plateau:
         subject: "Invitation : L'Heure des Shlags, ce soir en direct"
         body1: Tu m'as battu en direct, alors on t'invite. Tu auras trente secondes pour parler. Moi, deux heures pour te couper la parole.
-        body2: 'Thème du débat : est-ce que les Shlagémons sauvages sont trop nombreux ? Tu es pour, ou tu es pour ?'
+        body2: "Thème du débat : est-ce que les Shlagémons sauvages sont trop nombreux ? Tu es pour, ou tu es pour ?"
         body3: Ci-joint ton défraiement. Ne le dépense pas en climatisation, la canicule n'existe pas.
         attachment: defraiement_plateau.pdf
       androu-formation:
         subject: Sors de la Matrice (-90 % ce soir seulement)
         body1: Tu m'as battu. Ça prouve une chose. T'as du potentiel. Gâché, mais du potentiel.
         body2: Ma formation Top Shlag, c'est 49,99 par mois, résiliable par courrier recommandé envoyé en Roumanie. Mon avocat le réceptionne.
-        body3: 'PS : rase-toi la tête avant le premier module. Les cheveux ralentissent le mindset.'
+        body3: "PS : rase-toi la tête avant le premier module. Les cheveux ralentissent le mindset."
       siphanus-exclu:
-        subject: '🔥 EXCLU : la date de la prochaine Switch (CONFIRMÉ*)'
+        subject: "🔥 EXCLU : la date de la prochaine Switch (CONFIRMÉ*)"
         body1: Salut la shlagcommu ! Mes sources sont formelles, la prochaine Switch sort bientôt. Très bientôt. Ou plus tard.
         body2: Pour avoir la date exacte, abonne-toi à mon offre Premium à 9,99 par mois. Code promo SIPHANUS pour -5 %.
-        body3: '*Confirmé par moi. Source : moi. Lâche un pouce.'
+        body3: "*Confirmé par moi. Source : moi. Lâche un pouce."
       filou-costume:
         subject: Merci pour le costume
         body1: Cher ami, je tenais à vous remercier pour le costume que vous m'avez offert. Je ne me souviens pas que vous me l'ayez offert, mais je l'ai sur le dos, donc c'est que c'est vrai.
@@ -4338,7 +4338,7 @@ data:
         body2: Envoie-moi le code de ta carte et ton mot de passe (motdepasse123, je l'ai déjà) et je te reverse la moitié. Enfin, une partie. Enfin, mon amitié.
         body3: "PS : n'en parle pas à ma femme. Tout est à son nom."
       trompe-tribunal:
-        subject: 'Fwd: Convocation au tribunal (TRÈS FAUSSE)'
+        subject: "Fwd: Convocation au tribunal (TRÈS FAUSSE)"
         body1: Je t'envoie ça par erreur. Ou pas. C'est une fausse convocation, la plus fausse de toutes, tout le monde le dit.
         body2: Si tu y vas à ma place, je te gracie. Tu n'as rien fait ? Je te gracie quand même. J'adore gracier.
         body3: --- Message transféré --- M. D. Trompe est convoqué pour la quatre-vingt-douzième fois. Merci de venir cette fois avec un avocat qui n'est pas lui-même en prison.
@@ -4389,13 +4389,13 @@ data:
         title: Élevage
         banner: François Filou y voit un « assistanat reproductif ». Il a quand même pris trois œufs.
         p1: L'élevage du Village Cassos-Land produit un œuf à partir d'un de tes Shlagémons. L'œuf est du type principal du parent et garde sa rareté.
-        p2: 'Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100.'
+        p2: "Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100."
         p3: L'élevage dure {minutes} minutes. Ensuite, il faut encore attendre l'éclosion, d'autant plus longue que l'œuf est rare.
       cybercafe:
         title: Cybercafé
         banner: Article sponsorisé par l'établissement. Paiement en liquide.
         p1: Le prix d'une tournée vaut à peu près cinq victoires dans ta zone sauvage la plus haute. Elle met un ragot pas encore entendu dans le groupe du comptoir.
-        p2: Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu'à {levels} niveaux d'ivresse. Un café, en touchant l'indicateur, te dessoûle d'un coup.
+        p2: "Chaque verre te rend pompette pendant {minutes} minutes de plus, jusqu'à {levels} niveaux d'ivresse. Rien ne te dessoûle plus vite : tu attends, et l'indicateur affiche le temps restant."
         p3: Les jeux du cyber ont trois niveaux, à faire dans l'ordre que tu veux. Chaque niveau donne ses boîtes de récompense une fois par jour, de plus en plus selon la difficulté. Chaque village n'a que ses propres jeux.
       etron:
         title: Étron Coin
@@ -4466,34 +4466,34 @@ data:
   trainerLines:
     prof-merdant:
       start:
-        '1': Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.
-        '2': Attends, j'ai noté où j'ai garé mon badge. Ah non, je l'ai mangé. Allons-y.
-        '3': "Protocole : on se bat, puis je perds mes notes. L'ordre peut varier."
+        "1": Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.
+        "2": Attends, j'ai noté où j'ai garé mon badge. Ah non, je l'ai mangé. Allons-y.
+        "3": "Protocole : on se bat, puis je perds mes notes. L'ordre peut varier."
       ko:
-        '1': 'Mon Shlagémon ! Je note : « vérifier si ça repousse ».'
-        '2': Mon spécimen ! Il était sous garantie, je crois. Où est le ticket ?
-        '3': Un de moins dans le labo. Il y en avait trop, de toute façon.
+        "1": "Mon Shlagémon ! Je note : « vérifier si ça repousse »."
+        "2": Mon spécimen ! Il était sous garantie, je crois. Où est le ticket ?
+        "3": Un de moins dans le labo. Il y en avait trop, de toute façon.
       you:
-        '1': "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
-        '2': 'Résultat statistiquement significatif : tu es nul. Échantillon de un.'
-        '3': Expérience concluante. Je ne sais plus ce que je voulais prouver.
+        "1": "Résultat de l'expérience : tu perds. Je le savais, je l'ai noté."
+        "2": "Résultat statistiquement significatif : tu es nul. Échantillon de un."
+        "3": Expérience concluante. Je ne sais plus ce que je voulais prouver.
       lose:
-        '1': Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
-        '2': Défaite enregistrée. Je la range avec mes clés. Quelque part.
-        '3': Je suis battu ? Tant mieux, j'avais oublié comment on gagne.
+        "1": Fascinant. Je suis battu. Je vais appeler ça « un échantillon ».
+        "2": Défaite enregistrée. Je la range avec mes clés. Quelque part.
+        "3": Je suis battu ? Tant mieux, j'avais oublié comment on gagne.
       hit:
-        '1': 'Observation n°1 : ça tape. Je note.'
-        '2': Mon échantillon mord ! C'est dans le protocole, je crois.
-        '3': 'Hypothèse : plus il tape, moins tu restes debout.'
+        "1": "Observation n°1 : ça tape. Je note."
+        "2": Mon échantillon mord ! C'est dans le protocole, je crois.
+        "3": "Hypothèse : plus il tape, moins tu restes debout."
       hurt:
-        '1': Aïe, c'est mon échantillon ! Ne le jetez pas, il est fragile.
-        '2': 'Je note : « ça fait mal ». Fascinant.'
-        '3': Mon assistant a vu ça ? Non, il est parti en 2019.
+        "1": Aïe, c'est mon échantillon ! Ne le jetez pas, il est fragile.
+        "2": "Je note : « ça fait mal ». Fascinant."
+        "3": Mon assistant a vu ça ? Non, il est parti en 2019.
       bye:
         win:
-          '1': Merci, Professeur. Pensez à retrouver vos notes.
+          "1": Merci, Professeur. Pensez à retrouver vos notes.
         lose:
-          '1': Pas grave, Professeur. Notez-le quelque part.
+          "1": Pas grave, Professeur. Notez-le quelque part.
     bob:
       start: Yo ! Je suis déglingué mais mes Shlagémons ont fait le ménage.
       ko: Pas mon Shlagémon ! Il me devait de l'argent !
@@ -4501,664 +4501,664 @@ data:
       lose: Bravo. Tiens, prends ça, c'est tout ce que j'ai. Ça sent un peu.
     pascal-proute:
       start:
-        '1': Est-ce qu'on a encore le droit de gagner ? Je pose la question !
-        '2': Une minute, j'ai un édito sur toi. Il dure deux heures, on commence.
-        '3': Ne m'interrompez pas ! C'est MOI qui interromps, ici !
+        "1": Est-ce qu'on a encore le droit de gagner ? Je pose la question !
+        "2": Une minute, j'ai un édito sur toi. Il dure deux heures, on commence.
+        "3": Ne m'interrompez pas ! C'est MOI qui interromps, ici !
       ko:
-        '1': Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !
-        '2': On ne peut plus rien dire ! Même pas « aïe » en direct !
-        '3': Cet incident est lié à l'immigration, j'en suis sûr. Je cherche le lien.
+        "1": Coupez-lui le micro ! Il a triché, c'est la faute de l'immigration !
+        "2": On ne peut plus rien dire ! Même pas « aïe » en direct !
+        "3": Cet incident est lié à l'immigration, j'en suis sûr. Je cherche le lien.
       you:
-        '1': Je l'avais dit ! Je l'avais dit ! On passe à la pub !
-        '2': Je l'avais dit hier, avant-hier, et la semaine dernière ! Pub !
-        '3': Fait divers ! Et pas un mot de la gauche ! Je coupe, on passe à la météo.
+        "1": Je l'avais dit ! Je l'avais dit ! On passe à la pub !
+        "2": Je l'avais dit hier, avant-hier, et la semaine dernière ! Pub !
+        "3": Fait divers ! Et pas un mot de la gauche ! Je coupe, on passe à la météo.
       lose:
-        '1': C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O.
-        '2': Je suis sanctionné par l'Arcom, maintenant, c'est ça ? Je le savais !
-        '3': Ils m'ont battu parce que je dis la vérité. Je le répète pendant deux heures.
+        "1": C'est une mise en scène ! Il fait 38 degrés, c'est normal que je sois K.O.
+        "2": Je suis sanctionné par l'Arcom, maintenant, c'est ça ? Je le savais !
+        "3": Ils m'ont battu parce que je dis la vérité. Je le répète pendant deux heures.
       hit:
-        '1': Ça, c'est de la sécurité ! Enfin ! Vous l'avez vu en direct !
-        '2': Est-ce qu'on a encore le droit de gagner ? Je pose la question, pendant que je frappe !
-        '3': "Je l'ai dit trois cents fois à l'antenne : il faut cogner !"
+        "1": Ça, c'est de la sécurité ! Enfin ! Vous l'avez vu en direct !
+        "2": Est-ce qu'on a encore le droit de gagner ? Je pose la question, pendant que je frappe !
+        "3": "Je l'ai dit trois cents fois à l'antenne : il faut cogner !"
       hurt:
-        '1': Coupez-lui le micro à ton Shlagémon ! Il est partial !
-        '2': On ne peut plus rien faire à mon Shlagémon dans ce pays !
-        '3': Ça, c'est une dérive ! Je la signale à mes invités !
+        "1": Coupez-lui le micro à ton Shlagémon ! Il est partial !
+        "2": On ne peut plus rien faire à mon Shlagémon dans ce pays !
+        "3": Ça, c'est une dérive ! Je la signale à mes invités !
       bye:
         win:
-          '1': Merci pour l'édito. Je repasse à la pub.
+          "1": Merci pour l'édito. Je repasse à la pub.
         lose:
-          '1': Je file avant le prochain édito.
+          "1": Je file avant le prochain édito.
     androu-tarte:
       start:
-        '1': Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
-        '2': Je suis en Roumanie, tu es en dessous. C'est la hiérarchie, mon pote.
-        '3': 'Mon cigare, ma voiture, mes muscles. Toi : une chaise. Top G.'
+        "1": Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
+        "2": Je suis en Roumanie, tu es en dessous. C'est la hiérarchie, mon pote.
+        "3": "Mon cigare, ma voiture, mes muscles. Toi : une chaise. Top G."
       ko:
-        '1': La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !
-        '2': Mon Shlagémon est tombé ? Il n'a pas payé l'abonnement mindset.
-        '3': La Matrice est jalouse de moi. Mon Shlagémon est une victime.
+        "1": La Matrice a frappé ! Je ne dis jamais « aïe », je dis « grind » !
+        "2": Mon Shlagémon est tombé ? Il n'a pas payé l'abonnement mindset.
+        "3": La Matrice est jalouse de moi. Mon Shlagémon est une victime.
       you:
-        '1': Tu perds parce que t'as pas de cours. Le cours est à 49,99.
-        '2': Pas de cours, pas de victoire. Va sur mon site, c'est 49,99.
-        '3': Les vrais hommes gagnent. Toi, tu es sur la banquette arrière. Top G !
+        "1": Tu perds parce que t'as pas de cours. Le cours est à 49,99.
+        "2": Pas de cours, pas de victoire. Va sur mon site, c'est 49,99.
+        "3": Les vrais hommes gagnent. Toi, tu es sur la banquette arrière. Top G !
       lose:
-        '1': C'est la Matrice. Ça dépend que d'elle. Et de mon avocat.
-        '2': Ça n'a jamais existé. Je poste une vidéo où j'ai gagné.
-        '3': J'ai perdu à cause d'un complot. Tu peux m'envoyer 49,99 pour mon avocat.
+        "1": C'est la Matrice. Ça dépend que d'elle. Et de mon avocat.
+        "2": Ça n'a jamais existé. Je poste une vidéo où j'ai gagné.
+        "3": J'ai perdu à cause d'un complot. Tu peux m'envoyer 49,99 pour mon avocat.
       hit:
-        '1': Grind ! Ça, c'est le mindset du gagnant à 49,99 par mois !
-        '2': Pas de pitié dans la Matrice, petit ! Sauf pour mes abonnés.
-        '3': 'Regarde-moi ça : discipline, force, et trois cigares par jour.'
+        "1": Grind ! Ça, c'est le mindset du gagnant à 49,99 par mois !
+        "2": Pas de pitié dans la Matrice, petit ! Sauf pour mes abonnés.
+        "3": "Regarde-moi ça : discipline, force, et trois cigares par jour."
       hurt:
-        '1': Ça, c'est la Matrice qui attaque ! Je ne ressens rien, je ressens la douleur !
-        '2': Un vrai homme ne dit pas « aïe ». Il le dit dans une vidéo, payante.
-        '3': Mon frère, tu as vu ça ? Mon frère ? Il est avec le juge.
+        "1": Ça, c'est la Matrice qui attaque ! Je ne ressens rien, je ressens la douleur !
+        "2": Un vrai homme ne dit pas « aïe ». Il le dit dans une vidéo, payante.
+        "3": Mon frère, tu as vu ça ? Mon frère ? Il est avec le juge.
       bye:
         win:
-          '1': Merci pour le cours. Gratuit, il vaut mieux.
+          "1": Merci pour le cours. Gratuit, il vaut mieux.
         lose:
-          '1': Je garde mes 49,99. Salut, Top G.
+          "1": Je garde mes 49,99. Salut, Top G.
     charles-manoir:
       start:
-        '1': Tu entends cette voix ? Elle dit que la pleine lune est à moi.
-        '2': Tu entends ? La vibration dit que tu es perdu. Moi, je suis juste là.
-        '3': La famille t'attend à la porte. Elle est nombreuse. Elle est patiente.
+        "1": Tu entends cette voix ? Elle dit que la pleine lune est à moi.
+        "2": Tu entends ? La vibration dit que tu es perdu. Moi, je suis juste là.
+        "3": La famille t'attend à la porte. Elle est nombreuse. Elle est patiente.
       ko:
-        '1': Mes vibrations... elles s'enroulent... elles s'enroulent... aïe.
-        '2': Mon Shlagémon part chez la pleine lune. Il reviendra. Je l'ai dit.
-        '3': Il n'a rien fait. C'est quelqu'un d'autre qui l'a décidé. Moi, je dormais.
+        "1": Mes vibrations... elles s'enroulent... elles s'enroulent... aïe.
+        "2": Mon Shlagémon part chez la pleine lune. Il reviendra. Je l'ai dit.
+        "3": Il n'a rien fait. C'est quelqu'un d'autre qui l'a décidé. Moi, je dormais.
       you:
-        '1': Perché, tu es perché. Et tout en bas. C'est joli de là-haut.
-        '2': Tu es tombé, mon enfant. La paix et l'amour. Surtout la paix.
-        '3': Je n'ai rien fait, j'ai juste murmuré. Quelqu'un d'autre a gagné.
+        "1": Perché, tu es perché. Et tout en bas. C'est joli de là-haut.
+        "2": Tu es tombé, mon enfant. La paix et l'amour. Surtout la paix.
+        "3": Je n'ai rien fait, j'ai juste murmuré. Quelqu'un d'autre a gagné.
       lose:
-        '1': La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix.
-        '2': Je perds, mais mes disciples gagneront à ma place. Ils sont partout.
-        '3': Ce n'est pas une défaite, c'est une longue prison. Je suis calme.
+        "1": La vibration a tourné. La paix et l'amour, mon enfant. Surtout la paix.
+        "2": Je perds, mais mes disciples gagneront à ma place. Ils sont partout.
+        "3": Ce n'est pas une défaite, c'est une longue prison. Je suis calme.
       hit:
-        '1': Je ne frappe pas. Mon Shlagémon frappe. Je suggère, simplement.
-        '2': Helter Skelter, mon enfant. Tout va se mettre à descendre.
-        '3': Tes cheveux, tes vibrations... ça se tord. C'est beau, non ?
+        "1": Je ne frappe pas. Mon Shlagémon frappe. Je suggère, simplement.
+        "2": Helter Skelter, mon enfant. Tout va se mettre à descendre.
+        "3": Tes cheveux, tes vibrations... ça se tord. C'est beau, non ?
       hurt:
-        '1': Ça fait mal... mais c'est la vibration. Elle est comme ça, elle tord.
-        '2': Je me suis fait toucher sans toucher personne. Étrange, non ?
-        '3': Les disciples diront que c'est toi. Ils font toujours ça pour moi.
+        "1": Ça fait mal... mais c'est la vibration. Elle est comme ça, elle tord.
+        "2": Je me suis fait toucher sans toucher personne. Étrange, non ?
+        "3": Les disciples diront que c'est toi. Ils font toujours ça pour moi.
       bye:
         win:
-          '1': Merci, mon ami. Que la lune te garde.
+          "1": Merci, mon ami. Que la lune te garde.
         lose:
-          '1': La vibration reviendra. Paix.
+          "1": La vibration reviendra. Paix.
     donald-trompe:
       start:
-        '1': Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
-        '2': Je vais te battre comme personne n'a jamais battu. Mon mur est plus grand que ton équipe.
-        '3': Le Mexique paie pour ce combat. Il l'ignore encore. Allons-y !
+        "1": Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
+        "2": Je vais te battre comme personne n'a jamais battu. Mon mur est plus grand que ton équipe.
+        "3": Le Mexique paie pour ce combat. Il l'ignore encore. Allons-y !
       ko:
-        '1': Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !
-        '2': Mon Shlagémon n'est pas tombé ! Il s'est couché pour économiser des impôts !
-        '3': Truqué ! Je demande un recomptage ! Des milliers de gens le demandent !
+        "1": Fake news ! Mon Shlagémon est le meilleur, il a juste fermé les yeux !
+        "2": Mon Shlagémon n'est pas tombé ! Il s'est couché pour économiser des impôts !
+        "3": Truqué ! Je demande un recomptage ! Des milliers de gens le demandent !
       you:
-        '1': Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr.
-        '2': Tu as perdu, loser. Perdant ! Énorme perdant ! Le plus grand du monde.
-        '3': Un combat magnifique. Le plus beau. Et tu es sorti le plus nul. Triste !
+        "1": Énorme défaite ! Pour toi ! Mais c'est truqué, bien sûr.
+        "2": Tu as perdu, loser. Perdant ! Énorme perdant ! Le plus grand du monde.
+        "3": Un combat magnifique. Le plus beau. Et tu es sorti le plus nul. Triste !
       lose:
-        '1': Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news.
-        '2': J'ai gagné ! Les juges ont triché, mais j'ai gagné. 34 fois.
-        '3': Grâce présidentielle ! Je me gracie moi-même. Fake news !
+        "1": Truqué ! J'ai gagné, c'est juste que personne ne veut le dire. Fake news.
+        "2": J'ai gagné ! Les juges ont triché, mais j'ai gagné. 34 fois.
+        "3": Grâce présidentielle ! Je me gracie moi-même. Fake news !
       hit:
-        '1': Énorme ! Ce coup, personne n'en a donné un pareil. Des gens pleurent.
-        '2': Un droit de douane sur tes PV. Tu le paies. En fait, ce sont tes électeurs.
-        '3': Le meilleur coup de l'histoire. Le plus grand. Vraiment, Sir.
+        "1": Énorme ! Ce coup, personne n'en a donné un pareil. Des gens pleurent.
+        "2": Un droit de douane sur tes PV. Tu le paies. En fait, ce sont tes électeurs.
+        "3": Le meilleur coup de l'histoire. Le plus grand. Vraiment, Sir.
       hurt:
-        '1': Fake news ! Ce coup n'a jamais eu lieu. J'ai les vidéos, elles sont truquées.
-        '2': Quel coup lamentable. Une honte. J'ai déjà été condamné pour moins.
-        '3': Ça fait mal, mais c'est truqué, donc ça ne compte pas.
+        "1": Fake news ! Ce coup n'a jamais eu lieu. J'ai les vidéos, elles sont truquées.
+        "2": Quel coup lamentable. Une honte. J'ai déjà été condamné pour moins.
+        "3": Ça fait mal, mais c'est truqué, donc ça ne compte pas.
       bye:
         win:
-          '1': Énorme combat. Truqué, bien sûr. Au revoir.
+          "1": Énorme combat. Truqué, bien sûr. Au revoir.
         lose:
-          '1': Au revoir. Ce n'est pas une défaite, c'est énorme.
+          "1": Au revoir. Ce n'est pas une défaite, c'est énorme.
     elisabeth-borgne:
       start:
-        '1': Je prends note de votre défi. La réforme du combat est nécessaire.
-        '2': Je prends note de votre présence. Je prends note de tout. Je ne change rien.
-        '3': Dans le cadre de ce combat, la réforme est nécessaire. Veuillez patienter.
+        "1": Je prends note de votre défi. La réforme du combat est nécessaire.
+        "2": Je prends note de votre présence. Je prends note de tout. Je ne change rien.
+        "3": Dans le cadre de ce combat, la réforme est nécessaire. Veuillez patienter.
       ko:
-        '1': Je prends note. Je dégaine le 49.3, ça passera sans vote.
-        '2': Mon Shlagémon est à terre. Je prends note. Je le remets à la retraite. À 64 ans.
-        '3': Un incident. Je le renvoie en commission. Elle délibérera longtemps.
+        "1": Je prends note. Je dégaine le 49.3, ça passera sans vote.
+        "2": Mon Shlagémon est à terre. Je prends note. Je le remets à la retraite. À 64 ans.
+        "3": Un incident. Je le renvoie en commission. Elle délibérera longtemps.
       you:
-        '1': Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion.
-        '2': Votre Shlagémon est à terre. Je n'ai pas d'émotion. Je prends note de son départ.
-        '3': La réforme est passée. Vous n'avez pas été consulté. C'est normal.
+        "1": Dans le cadre de ce combat, vous avez perdu. Je n'ai pas d'émotion.
+        "2": Votre Shlagémon est à terre. Je n'ai pas d'émotion. Je prends note de son départ.
+        "3": La réforme est passée. Vous n'avez pas été consulté. C'est normal.
       lose:
-        '1': Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans.
-        '2': Je prends note de ma défaite. J'ai été remerciée. Par celui que j'ai servi.
-        '3': On me met à la retraite ? Je prends note. J'avais prévu 64 ans pour les autres.
+        "1": Je prends note de ma défaite. Je vous demande de travailler jusqu'à 64 ans.
+        "2": Je prends note de ma défaite. J'ai été remerciée. Par celui que j'ai servi.
+        "3": On me met à la retraite ? Je prends note. J'avais prévu 64 ans pour les autres.
       hit:
-        '1': Ce coup est passé en force. Sans vote. Je prends note.
-        '2': Je constate que ce coup est conforme. Je le soumets au 49.3.
-        '3': Il faudra travailler jusqu'à 64 ans pour encaisser un coup comme celui-ci.
+        "1": Ce coup est passé en force. Sans vote. Je prends note.
+        "2": Je constate que ce coup est conforme. Je le soumets au 49.3.
+        "3": Il faudra travailler jusqu'à 64 ans pour encaisser un coup comme celui-ci.
       hurt:
-        '1': Je prends note de ce coup. Je ne ressens rien. Je note, c'est tout.
-        '2': Une motion de censure ? Non ? Dommage, je l'aurais appréciée.
-        '3': Ce coup n'a pas été voté. Il est donc caduc. Veuillez le retirer.
+        "1": Je prends note de ce coup. Je ne ressens rien. Je note, c'est tout.
+        "2": Une motion de censure ? Non ? Dommage, je l'aurais appréciée.
+        "3": Ce coup n'a pas été voté. Il est donc caduc. Veuillez le retirer.
       bye:
         win:
-          '1': Je prends note. À 64 ans, on se revoit.
+          "1": Je prends note. À 64 ans, on se revoit.
         lose:
-          '1': Je prends note. Je vous salue.
+          "1": Je prends note. Je vous salue.
     elizabeth-homeless:
       start:
-        '1': Une seule goutte de mon Shlagémon, et tu es disrupté. ™
-        '2': Une seule goutte de ton sang, et je te bats. Je te le promets. Tu me crois, n'est-ce pas ?
-        '3': Voix grave, col roulé noir, aplomb parfait. Prépare-toi à être disrupté.
+        "1": Une seule goutte de mon Shlagémon, et tu es disrupté. ™
+        "2": Une seule goutte de ton sang, et je te bats. Je te le promets. Tu me crois, n'est-ce pas ?
+        "3": Voix grave, col roulé noir, aplomb parfait. Prépare-toi à être disrupté.
       ko:
-        '1': Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine.
-        '2': Mon Shlagémon ne marche plus. Il marchait avant. Sur le papier.
-        '3': Il a été victime d'un sabotage. Il me faudra neuf milliards pour le réparer.
+        "1": Révolutionnaire ! Il ne s'est jamais fait mal, c'est la machine.
+        "2": Mon Shlagémon ne marche plus. Il marchait avant. Sur le papier.
+        "3": Il a été victime d'un sabotage. Il me faudra neuf milliards pour le réparer.
       you:
-        '1': Ton combat n'a pas passé la phase de test. Le mien, si. Presque.
-        '2': Tu as perdu. Je l'avais calculé, sur un appareil qui n'existe pas.
-        '3': Résultat négatif. Ça veut dire que tu as perdu. Pas besoin de seconde goutte.
+        "1": Ton combat n'a pas passé la phase de test. Le mien, si. Presque.
+        "2": Tu as perdu. Je l'avais calculé, sur un appareil qui n'existe pas.
+        "3": Résultat négatif. Ça veut dire que tu as perdu. Pas besoin de seconde goutte.
       lose:
-        '1': Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule.
-        '2': Ma technologie fonctionnait. C'est mon cellulaire qui s'est trompé. En prison.
-        '3': Je perds, mais je lève des fonds sur ma défaite. Neuf milliards, tu viens ?
+        "1": Ma technologie marchait à 100 %. Là, c'était un bug. Dans ma cellule.
+        "2": Ma technologie fonctionnait. C'est mon cellulaire qui s'est trompé. En prison.
+        "3": Je perds, mais je lève des fonds sur ma défaite. Neuf milliards, tu viens ?
       hit:
-        '1': Mon coup passe 240 tests en une seule goutte. Tous réussis. Presque.
-        '2': Révolutionnaire ! Aucun appareil n'a été utilisé dans ce coup. Il n'en reste pas.
-        '3': Ça, c'est de la technologie. Elle fonctionne. Dans mon PowerPoint.
+        "1": Mon coup passe 240 tests en une seule goutte. Tous réussis. Presque.
+        "2": Révolutionnaire ! Aucun appareil n'a été utilisé dans ce coup. Il n'en reste pas.
+        "3": Ça, c'est de la technologie. Elle fonctionne. Dans mon PowerPoint.
       hurt:
-        '1': Ce coup est un faux positif. Mon laboratoire est formel.
-        '2': Ne regardez pas la démo ! Elle n'est pas prête ! Elle ne le sera jamais !
-        '3': Aïe, une panne ? Non, une fonctionnalité. Disruptive.
+        "1": Ce coup est un faux positif. Mon laboratoire est formel.
+        "2": Ne regardez pas la démo ! Elle n'est pas prête ! Elle ne le sera jamais !
+        "3": Aïe, une panne ? Non, une fonctionnalité. Disruptive.
       bye:
         win:
-          '1': Merci. Je disrupte la sortie.
+          "1": Merci. Je disrupte la sortie.
         lose:
-          '1': Bug détecté. Je quitte la cellule.
+          "1": Bug détecté. Je quitte la cellule.
     etron-muscle:
       start:
-        '1': Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
-        '2': Je rachète ton Shlagémon pour 44 milliards, puis je le casse. First principles.
-        '3': Mars, c'est l'an prochain. Ton Shlagémon, lui, est déjà obsolète.
+        "1": Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
+        "2": Je rachète ton Shlagémon pour 44 milliards, puis je le casse. First principles.
+        "3": Mars, c'est l'an prochain. Ton Shlagémon, lui, est déjà obsolète.
       ko:
-        '1': C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !
-        '2': C'était un test ! Mon Shlagémon est sous abonnement. Il se réactive à 8 dollars.
-        '3': Panne technique ! Je licencie le Shlagémon à la tronçonneuse. En direct.
+        "1": C'était un test ! Je licencie mon Shlagémon à la tronçonneuse !
+        "2": C'était un test ! Mon Shlagémon est sous abonnement. Il se réactive à 8 dollars.
+        "3": Panne technique ! Je licencie le Shlagémon à la tronçonneuse. En direct.
       you:
-        '1': Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain.
-        '2': 'Ton Shlagémon : licencié. Merci pour ton service. Je vais te bloquer.'
-        '3': Haha ! Disruption ! Je me marre tout seul. Comme d'habitude.
+        "1": Ha ! Disruptif ! Je ris tout seul. Mars, c'est l'an prochain.
+        "2": "Ton Shlagémon : licencié. Merci pour ton service. Je vais te bloquer."
+        "3": Haha ! Disruption ! Je me marre tout seul. Comme d'habitude.
       lose:
-        '1': C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif.
-        '2': C'était un test. Je ne perds jamais, je teste. Il y a des failles.
-        '3': Je me bannis moi-même de ce combat. Mars, c'est l'an prochain.
+        "1": C'était un test ! Mon Shlagémon a été conçu pour perdre. Disruptif.
+        "2": C'était un test. Je ne perds jamais, je teste. Il y a des failles.
+        "3": Je me bannis moi-même de ce combat. Mars, c'est l'an prochain.
       hit:
-        '1': Ce coup est 420 % plus efficace que le tien. Je ne vérifie jamais.
-        '2': Une tronçonneuse ! Je licencie tes PV. Efficacité maximale !
-        '3': Mème ! Haha ! Un coup. Personne ne rit, c'est un test.
+        "1": Ce coup est 420 % plus efficace que le tien. Je ne vérifie jamais.
+        "2": Une tronçonneuse ! Je licencie tes PV. Efficacité maximale !
+        "3": Mème ! Haha ! Un coup. Personne ne rit, c'est un test.
       hurt:
-        '1': Je bannis ce coup ! Il n'a pas de compte vérifié !
-        '2': C'était un test, un coup de moins pour mon Shlagémon. Disruptif.
-        '3': On se moque de moi sur les réseaux ? Je rachète les réseaux.
+        "1": Je bannis ce coup ! Il n'a pas de compte vérifié !
+        "2": C'était un test, un coup de moins pour mon Shlagémon. Disruptif.
+        "3": On se moque de moi sur les réseaux ? Je rachète les réseaux.
       bye:
         win:
-          '1': Merci. Mars, c'est l'an prochain, hein.
+          "1": Merci. Mars, c'est l'an prochain, hein.
         lose:
-          '1': Test réussi. À bientôt, disruptif.
+          "1": Test réussi. À bientôt, disruptif.
     glandhi:
       start:
-        '1': Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
-        '2': Je suis paix. Je suis amour. Je suis aussi très au calme, dans un lit, avec des témoins.
-        '3': La non-violence est ma voie. Mon Shlagémon, lui, est plus nuancé.
+        "1": Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
+        "2": Je suis paix. Je suis amour. Je suis aussi très au calme, dans un lit, avec des témoins.
+        "3": La non-violence est ma voie. Mon Shlagémon, lui, est plus nuancé.
       ko:
-        '1': Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
-        '2': Mon Shlagémon est tombé. Paix. Amour. Colère. Je jeûne trois minutes.
-        '3': Je suis paix... mais je vais te haïr tout bas, en pagne.
+        "1": Je suis paix... JE SUIS COLÈRE ! Je suis paix. Aïe.
+        "2": Mon Shlagémon est tombé. Paix. Amour. Colère. Je jeûne trois minutes.
+        "3": Je suis paix... mais je vais te haïr tout bas, en pagne.
       you:
-        '1': La non-violence, c'est quand je gagne. T'as compris ?
-        '2': Tu as perdu. C'est de la non-violence. Elle fait quand même des victimes.
-        '3': Je te pardonne. Ça compte comme un coup supplémentaire. Namasté.
+        "1": La non-violence, c'est quand je gagne. T'as compris ?
+        "2": Tu as perdu. C'est de la non-violence. Elle fait quand même des victimes.
+        "3": Je te pardonne. Ça compte comme un coup supplémentaire. Namasté.
       lose:
-        '1': Paix, paix, paix. Mais dans ma tête, je suis très en colère.
-        '2': J'ai perdu, et c'est la paix. Mais dans ma tête, je prépare une marche.
-        '3': Je jeûne jusqu'à ce que tu t'excuses. Pour toi, c'est le début.
+        "1": Paix, paix, paix. Mais dans ma tête, je suis très en colère.
+        "2": J'ai perdu, et c'est la paix. Mais dans ma tête, je prépare une marche.
+        "3": Je jeûne jusqu'à ce que tu t'excuses. Pour toi, c'est le début.
       hit:
-        '1': Je suis paix. Mais ce coup, c'est de l'amour. Avec les poings.
-        '2': Ahimsa ! Ça veut dire « pas de violence ». Sauf pour toi, ça ne compte pas.
-        '3': La grève de la faim me donne de la force. J'ai grignoté, mais je tape fort.
+        "1": Je suis paix. Mais ce coup, c'est de l'amour. Avec les poings.
+        "2": Ahimsa ! Ça veut dire « pas de violence ». Sauf pour toi, ça ne compte pas.
+        "3": La grève de la faim me donne de la force. J'ai grignoté, mais je tape fort.
       hurt:
-        '1': Ça fait mal... je suis paix... je suis AÏE ! Je suis paix.
-        '2': Mon Shlagémon pratique la non-violence passive. Sauf quand il souffre.
-        '3': On ne frappe pas un saint ! Même quand il a écrit des lettres... déplacées.
+        "1": Ça fait mal... je suis paix... je suis AÏE ! Je suis paix.
+        "2": Mon Shlagémon pratique la non-violence passive. Sauf quand il souffre.
+        "3": On ne frappe pas un saint ! Même quand il a écrit des lettres... déplacées.
       bye:
         win:
-          '1': Paix et amour. Garde ta chasteté.
+          "1": Paix et amour. Garde ta chasteté.
         lose:
-          '1': Namasté. Je ne suis pas en colère.
+          "1": Namasté. Je ne suis pas en colère.
     jk-ralwing:
       start:
-        '1': "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
-        '2': Je veux simplement dire une chose, et vous allez encore me traiter de tout. Commençons.
-        '3': Je crois aux dragons, aux elfes, aux balais volants. Mais pas à tes arguments.
+        "1": "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
+        "2": Je veux simplement dire une chose, et vous allez encore me traiter de tout. Commençons.
+        "3": Je crois aux dragons, aux elfes, aux balais volants. Mais pas à tes arguments.
       ko:
-        '1': On veut me faire taire ! 14 millions de personnes le savent !
-        '2': Mon Shlagémon est tombé. Je ne dis rien. Si, je dis un fil de quarante tweets.
-        '3': Ils me font taire ! Mon Shlagémon ne parle même plus !
+        "1": On veut me faire taire ! 14 millions de personnes le savent !
+        "2": Mon Shlagémon est tombé. Je ne dis rien. Si, je dis un fil de quarante tweets.
+        "3": Ils me font taire ! Mon Shlagémon ne parle même plus !
       you:
-        '1': Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment.
-        '2': Tu as perdu. Je ne dis pas pourquoi. Je le dis dans un fil.
-        '3': C'est de la magie. Tu n'as pas gagné parce que tu n'existes pas vraiment.
+        "1": Ça, c'est de la magie. Ton Shlagémon, lui, n'existe pas vraiment.
+        "2": Tu as perdu. Je ne dis pas pourquoi. Je le dis dans un fil.
+        "3": C'est de la magie. Tu n'as pas gagné parce que tu n'existes pas vraiment.
       lose:
-        '1': On veut me faire taire. Je vais écrire un fil. Il sera très long.
-        '2': On m'a réduite au silence. Devant quatorze millions de gens.
-        '3': J'ai perdu, mais j'ai gagné. Ne me demande pas de t'expliquer.
+        "1": On veut me faire taire. Je vais écrire un fil. Il sera très long.
+        "2": On m'a réduite au silence. Devant quatorze millions de gens.
+        "3": J'ai perdu, mais j'ai gagné. Ne me demande pas de t'expliquer.
       hit:
-        '1': Un coup de sort ! Enfin, un sort légèrement transphobe.
-        '2': Je tape, et je tweete aussitôt. Quatorze millions de gens regardent.
-        '3': Accio dégâts ! Ça marche mieux que mes derniers romans.
+        "1": Un coup de sort ! Enfin, un sort légèrement transphobe.
+        "2": Je tape, et je tweete aussitôt. Quatorze millions de gens regardent.
+        "3": Accio dégâts ! Ça marche mieux que mes derniers romans.
       hurt:
-        '1': On veut me faire taire ! Mon Shlagémon est un symbole !
-        '2': Je vais écrire un long fil sur ce coup. Il sera très long.
-        '3': Je suis victime ! Je ne le suis pas, mais je le suis quand même.
+        "1": On veut me faire taire ! Mon Shlagémon est un symbole !
+        "2": Je vais écrire un long fil sur ce coup. Il sera très long.
+        "3": Je suis victime ! Je ne le suis pas, mais je le suis quand même.
       bye:
         win:
-          '1': Un fil de remerciement ? Il sera très court.
+          "1": Un fil de remerciement ? Il sera très court.
         lose:
-          '1': Je ne vous ferai pas taire. Au revoir.
+          "1": Je ne vous ferai pas taire. Au revoir.
     labbe-biere:
       start:
-        '1': Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
-        '2': Viens, mon enfant. Je te bénis avant le combat. Reste près de moi.
-        '3': Ma cape est chaude, mon béret est doux. N'aie crainte.
+        "1": Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
+        "2": Viens, mon enfant. Je te bénis avant le combat. Reste près de moi.
+        "3": Ma cape est chaude, mon béret est doux. N'aie crainte.
       ko:
-        '1': Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
-        '2': Mon Shlagémon est tombé. Pardon. Je prie pour son âme. Et la mienne.
-        '3': Dieu est bon, mon enfant. Il l'est un peu moins avec moi aujourd'hui.
+        "1": Mon Dieu ! Pitié pour les plus démunis ! Surtout pour moi !
+        "2": Mon Shlagémon est tombé. Pardon. Je prie pour son âme. Et la mienne.
+        "3": Dieu est bon, mon enfant. Il l'est un peu moins avec moi aujourd'hui.
       you:
-        '1': Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
-        '2': Que la paix soit avec toi. Et que le silence soit avec moi.
-        '3': Tu es tombé, mon enfant. Viens, je vais te relever. Ne dis rien à personne.
+        "1": Que la bonté soit avec toi. Et que mon Shlagémon te... pardonne.
+        "2": Que la paix soit avec toi. Et que le silence soit avec moi.
+        "3": Tu es tombé, mon enfant. Viens, je vais te relever. Ne dis rien à personne.
       lose:
-        '1': Je te bénis, mon enfant. Prends, la prochaine fois fais attention.
-        '2': Je te bénis. Je t'en prie, ne parle pas de moi aux journalistes.
-        '3': J'ai perdu, mais la charité gagne toujours. Ne regarde pas mes dossiers.
+        "1": Je te bénis, mon enfant. Prends, la prochaine fois fais attention.
+        "2": Je te bénis. Je t'en prie, ne parle pas de moi aux journalistes.
+        "3": J'ai perdu, mais la charité gagne toujours. Ne regarde pas mes dossiers.
       hit:
-        '1': Ce coup est une charité, mon enfant. Reçois-le avec humilité.
-        '2': Je donne beaucoup, aux plus démunis. Surtout des coups.
-        '3': Que la bonté descende sur toi. Et mon Shlagémon avec.
+        "1": Ce coup est une charité, mon enfant. Reçois-le avec humilité.
+        "2": Je donne beaucoup, aux plus démunis. Surtout des coups.
+        "3": Que la bonté descende sur toi. Et mon Shlagémon avec.
       hurt:
-        '1': Pitié ! Je suis un vieil homme, on ne frappe pas un saint !
-        '2': Ça brûle comme l'enfer. Je prierai pour toi, mon enfant. Et pour mon dossier.
-        '3': Qui a fouillé mes archives ? Mon Shlagémon n'a rien fait !
+        "1": Pitié ! Je suis un vieil homme, on ne frappe pas un saint !
+        "2": Ça brûle comme l'enfer. Je prierai pour toi, mon enfant. Et pour mon dossier.
+        "3": Qui a fouillé mes archives ? Mon Shlagémon n'a rien fait !
       bye:
         win:
-          '1': Merci, mon père. Bonne bénédiction.
+          "1": Merci, mon père. Bonne bénédiction.
         lose:
-          '1': Bénis-moi, mon père. Je repasse.
+          "1": Bénis-moi, mon père. Je repasse.
     marcon:
       start:
-        '1': En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
-        '2': En même temps, je vous explique le combat avant qu'on commence. Trois heures, à peu près.
-        '3': Premier de cordée ! Toi, tu es sur le quai. Traverse la rue, tu trouveras un combat plus facile.
+        "1": En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
+        "2": En même temps, je vous explique le combat avant qu'on commence. Trois heures, à peu près.
+        "3": Premier de cordée ! Toi, tu es sur le quai. Traverse la rue, tu trouveras un combat plus facile.
       ko:
-        '1': Il suffit de traverser la rue pour trouver un autre Shlagémon.
-        '2': Je préfère « mis en réforme ». Mon Shlagémon est mis en réforme.
-        '3': Traverse la rue, il y a un autre Shlagémon. Moi, j'attends.
+        "1": Il suffit de traverser la rue pour trouver un autre Shlagémon.
+        "2": Je préfère « mis en réforme ». Mon Shlagémon est mis en réforme.
+        "3": Traverse la rue, il y a un autre Shlagémon. Moi, j'attends.
       you:
-        '1': Je vous ai écouté. Pendant trois heures. C'est moi qui parlais.
-        '2': Tu as perdu, mais en même temps, tu as aussi gagné de l'expérience. Un tout petit peu.
-        '3': Je t'ai écouté perdre. C'était long, mais utile pour moi.
+        "1": Je vous ai écouté. Pendant trois heures. C'est moi qui parlais.
+        "2": Tu as perdu, mais en même temps, tu as aussi gagné de l'expérience. Un tout petit peu.
+        "3": Je t'ai écouté perdre. C'était long, mais utile pour moi.
       lose:
-        '1': 'Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3.'
-        '2': "Je n'ai pas perdu : j'ai fait passer ça au 49.3, sans vote."
-        '3': Pas de défaite. Disruption de la victoire. Premier de cordée, toujours.
+        "1": "Disruptif ! Je ne perds pas : je réforme ma défaite. Au 49.3."
+        "2": "Je n'ai pas perdu : j'ai fait passer ça au 49.3, sans vote."
+        "3": Pas de défaite. Disruption de la victoire. Premier de cordée, toujours.
       hit:
-        '1': "Ça, c'est du ruissellement : je tape en haut, ça tombe sur toi."
-        '2': Je suis disruptif, je réforme tes points de vie.
-        '3': Tu n'es rien, petit. Enfin, pas encore. Un coup de plus.
+        "1": "Ça, c'est du ruissellement : je tape en haut, ça tombe sur toi."
+        "2": Je suis disruptif, je réforme tes points de vie.
+        "3": Tu n'es rien, petit. Enfin, pas encore. Un coup de plus.
       hurt:
-        '1': Je vous ai écoutés. Ça fait mal quand même. Je réforme.
-        '2': Le Shlagémon ne ruisselle pas assez de PV, je le dis depuis longtemps.
-        '3': Un pognon de dingue pour ce coup-là. Je le note.
+        "1": Je vous ai écoutés. Ça fait mal quand même. Je réforme.
+        "2": Le Shlagémon ne ruisselle pas assez de PV, je le dis depuis longtemps.
+        "3": Un pognon de dingue pour ce coup-là. Je le note.
       bye:
         win:
-          '1': Merci. Je ne reviens pas, je me réforme.
+          "1": Merci. Je ne reviens pas, je me réforme.
         lose:
-          '1': En même temps, je pars. Et en même temps, non.
+          "1": En même temps, je pars. Et en même temps, non.
     marine-lahaine:
       start:
-        '1': Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
-        '2': Bonjour. Par bon sens, je vous invite à quitter l'arène. Poliment.
-        '3': Je n'ai rien contre vous. Je veux juste un combat « de chez nous ».
+        "1": Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
+        "2": Bonjour. Par bon sens, je vous invite à quitter l'arène. Poliment.
+        "3": Je n'ai rien contre vous. Je veux juste un combat « de chez nous ».
       ko:
-        '1': Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
-        '2': "Mon Shlagémon est tombé : c'est l'Europe, forcément. Pour une fois, je la cite."
-        '3': Ce n'est pas un échec. C'est une assistante parlementaire manquante.
+        "1": Mon Shlagémon est de souche. Il ne méritait pas ça. Mon ordinateur non plus.
+        "2": "Mon Shlagémon est tombé : c'est l'Europe, forcément. Pour une fois, je la cite."
+        "3": Ce n'est pas un échec. C'est une assistante parlementaire manquante.
       you:
-        '1': Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
-        '2': Vous voyez, le peuple a parlé. Je l'ai écouté, à l'arrière-plan.
-        '3': Je n'ai pas gagné, j'ai « raccompagné ». C'est très différent.
+        "1": Les Français ont voté. Et ils ont dit que tu devais perdre. Je raccompagne.
+        "2": Vous voyez, le peuple a parlé. Je l'ai écouté, à l'arrière-plan.
+        "3": Je n'ai pas gagné, j'ai « raccompagné ». C'est très différent.
       lose:
-        '1': Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail.
-        '2': Ma défaite est une condamnation politique. J'ai fait appel. Évidemment.
-        '3': Je perds, mais je garde mon bracelet. Il est joli, non ?
+        "1": Je préfère perdre à la loyale que gagner avec l'argent de l'Europe. Pardon, c'est un détail.
+        "2": Ma défaite est une condamnation politique. J'ai fait appel. Évidemment.
+        "3": Je perds, mais je garde mon bracelet. Il est joli, non ?
       hit:
-        '1': 'Priorité nationale : ce coup, il est français.'
-        '2': Je ne frappe pas, je raccompagne vers la sortie.
-        '3': Le bon sens, c'est de taper avant qu'on nous tape. Moi, je n'ai jamais dit ça.
+        "1": "Priorité nationale : ce coup, il est français."
+        "2": Je ne frappe pas, je raccompagne vers la sortie.
+        "3": Le bon sens, c'est de taper avant qu'on nous tape. Moi, je n'ai jamais dit ça.
       hurt:
-        '1': On touche à mon Shlagémon ? C'est de la persécution, c'est évident.
-        '2': Je préfère ne pas commenter ce coup. Je vais écrire à un juge.
-        '3': Les Français ont mal, et ils savent qui accuser. Pas moi, bien sûr.
+        "1": On touche à mon Shlagémon ? C'est de la persécution, c'est évident.
+        "2": Je préfère ne pas commenter ce coup. Je vais écrire à un juge.
+        "3": Les Français ont mal, et ils savent qui accuser. Pas moi, bien sûr.
       bye:
         win:
-          '1': Je vous raccompagne vers la sortie. Par bon sens.
+          "1": Je vous raccompagne vers la sortie. Par bon sens.
         lose:
-          '1': Je me raccompagne moi-même. Priorité nationale.
+          "1": Je me raccompagne moi-même. Priorité nationale.
     monique-cerisier:
       start:
-        '1': Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
-        '2': Bonjour, mon petit. Tu pourrais m'aider à descendre à la cave, s'il te plaît ?
-        '3': Entre, entre. Je vais mettre la bouilloire. On a tout le temps.
+        "1": Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
+        "2": Bonjour, mon petit. Tu pourrais m'aider à descendre à la cave, s'il te plaît ?
+        "3": Entre, entre. Je vais mettre la bouilloire. On a tout le temps.
       ko:
-        '1': Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire.
-        '2': Mon Shlagémon dort, c'est tout. Il va bien. Je vais le mettre à la cave.
-        '3': Oh, ce n'est rien, mon petit. Les enfants se relèvent toujours.
+        "1": Oh, mon petit... Ce n'est rien, hein. Ce n'est rien. Tu peux me croire.
+        "2": Mon Shlagémon dort, c'est tout. Il va bien. Je vais le mettre à la cave.
+        "3": Oh, ce n'est rien, mon petit. Les enfants se relèvent toujours.
       you:
-        '1': Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît.
-        '2': Ne t'inquiète pas, mon petit. La cave est chauffée. Tu seras bien.
-        '3': Tu as perdu. Reste dîner, s'il te plaît. Ça ne te prendra pas longtemps.
+        "1": Doucement, mon petit. Doucement. Reste avec moi, s'il te plaît.
+        "2": Ne t'inquiète pas, mon petit. La cave est chauffée. Tu seras bien.
+        "3": Tu as perdu. Reste dîner, s'il te plaît. Ça ne te prendra pas longtemps.
       lose:
-        '1': Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?
-        '2': Tu as gagné, mon petit ! Voudrais-tu me raccompagner à la cave ?
-        '3': Bravo, mon petit. Je vais te donner mon adresse. Pour une prochaine fois.
+        "1": Oh, tu as gagné. Tu es gentil. Voudrais-tu un biscuit, s'il te plaît ?
+        "2": Tu as gagné, mon petit ! Voudrais-tu me raccompagner à la cave ?
+        "3": Bravo, mon petit. Je vais te donner mon adresse. Pour une prochaine fois.
       hit:
-        '1': Oh, pardon, mon petit. Je suis maladroite, c'est mon Shlagémon.
-        '2': Un petit coup, un tout petit. C'est pour ton bien, tu verras.
-        '3': Viens plus près, s'il te plaît. Mon Shlagémon ne mord pas. Pas toujours.
+        "1": Oh, pardon, mon petit. Je suis maladroite, c'est mon Shlagémon.
+        "2": Un petit coup, un tout petit. C'est pour ton bien, tu verras.
+        "3": Viens plus près, s'il te plaît. Mon Shlagémon ne mord pas. Pas toujours.
       hurt:
-        '1': Oh ! Mon petit, ce n'est pas gentil. Mais je te pardonne, bien sûr.
-        '2': Ça ne fait rien, ça ne fait rien... il faudra tout de même qu'on parle.
-        '3': Je vais en parler à mon mari. Il est dans la cave. Il sera ravi.
+        "1": Oh ! Mon petit, ce n'est pas gentil. Mais je te pardonne, bien sûr.
+        "2": Ça ne fait rien, ça ne fait rien... il faudra tout de même qu'on parle.
+        "3": Je vais en parler à mon mari. Il est dans la cave. Il sera ravi.
       bye:
         win:
-          '1': Merci pour les biscuits. J'y vais, mamie.
+          "1": Merci pour les biscuits. J'y vais, mamie.
         lose:
-          '1': Garde-moi un biscuit pour la prochaine.
+          "1": Garde-moi un biscuit pour la prochaine.
     norman:
       start:
-        '1': Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
-        '2': "Salut tout le monde ! Aujourd'hui, challenge : un combat avec moi. Tu peux rester dormir après."
-        '3': Bienvenue sur ma chaîne ! Moi c'est Norman, et toi, t'as quel âge exactement ?
+        "1": Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
+        "2": "Salut tout le monde ! Aujourd'hui, challenge : un combat avec moi. Tu peux rester dormir après."
+        "3": Bienvenue sur ma chaîne ! Moi c'est Norman, et toi, t'as quel âge exactement ?
       ko:
-        '1': Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah.
-        '2': Ah non, pas ça ! J'ai déjà été en garde à vue pour moins que ça !
-        '3': Classé sans suite, ça aussi ? Il faut que je vérifie.
+        "1": Ah ouais... c'est classé sans suite ça aussi ? Non ? Ah.
+        "2": Ah non, pas ça ! J'ai déjà été en garde à vue pour moins que ça !
+        "3": Classé sans suite, ça aussi ? Il faut que je vérifie.
       you:
-        '1': T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans.
-        '2': Ça fait 3 000 vues rien que sur ça. Abonne-toi, mon grand.
-        '3': Tu me suis sur les réseaux ? Non ? Tu devrais. Je te DM.
+        "1": T'inquiète, c'est un combat de grand frère. Y a rien de bizarre là-dedans.
+        "2": Ça fait 3 000 vues rien que sur ça. Abonne-toi, mon grand.
+        "3": Tu me suis sur les réseaux ? Non ? Tu devrais. Je te DM.
       lose:
-        '1': Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce.
-        '2': Salut tout le monde, c'est une défaite scénarisée. Je vous le promets.
-        '3': Bon. Il y a eu une enquête. Une défaite, c'est pas pire.
+        "1": Salut tout le monde, aujourd'hui, j'ai perdu. Abonnez-vous, mettez un pouce.
+        "2": Salut tout le monde, c'est une défaite scénarisée. Je vous le promets.
+        "3": Bon. Il y a eu une enquête. Une défaite, c'est pas pire.
       hit:
-        '1': Ah ouais, ça tape ! N'oublie pas de liker, mon pote.
-        '2': C'est du contenu de qualité, ça, laissez un commentaire !
-        '3': "Mes Shlagémons, c'est comme mes fans : ils viennent tous de partout."
+        "1": Ah ouais, ça tape ! N'oublie pas de liker, mon pote.
+        "2": C'est du contenu de qualité, ça, laissez un commentaire !
+        "3": "Mes Shlagémons, c'est comme mes fans : ils viennent tous de partout."
       hurt:
-        '1': Aïe ! Ça sera coupé au montage, ça !
-        '2': Il a mal ? Ça, ça reste entre nous, hein ? Comme d'habitude.
-        '3': Non mais ça va, on est entre potes, on peut se taper dessus.
+        "1": Aïe ! Ça sera coupé au montage, ça !
+        "2": Il a mal ? Ça, ça reste entre nous, hein ? Comme d'habitude.
+        "3": Non mais ça va, on est entre potes, on peut se taper dessus.
       bye:
         win:
-          '1': Pouce bleu, abonne-toi, et salut.
+          "1": Pouce bleu, abonne-toi, et salut.
         lose:
-          '1': Salut tout le monde, c'était un combat.
+          "1": Salut tout le monde, c'était un combat.
     picassos:
       start:
-        '1': Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
-        '2': Tu es ma nouvelle toile. Reste tranquille, je vais t'abîmer joliment.
-        '3': Mon atelier est ouvert, mes muses sont parties. Toi, tu seras la suivante.
+        "1": Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
+        "2": Tu es ma nouvelle toile. Reste tranquille, je vais t'abîmer joliment.
+        "3": Mon atelier est ouvert, mes muses sont parties. Toi, tu seras la suivante.
       ko:
-        '1': Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!
-        '2': Mon modèle est à terre ! Qui a osé abîmer ma muse ?!
-        '3': Un chef-d'œuvre meurt. Je le remplace par une toile plus jeune.
+        "1": Mon Shlagémon, c'est mon chef-d'œuvre ! Qui l'a abîmé ?!
+        "2": Mon modèle est à terre ! Qui a osé abîmer ma muse ?!
+        "3": Un chef-d'œuvre meurt. Je le remplace par une toile plus jeune.
       you:
-        '1': 'Tu es mon œuvre, maintenant. Cubisme : tout en morceaux.'
-        '2': Tu es à terre, mon œuvre. Je te signe en bas à droite.
-        '3': Mes muses se souviennent de moi pour ça. Toi aussi, tu t'en souviendras.
+        "1": "Tu es mon œuvre, maintenant. Cubisme : tout en morceaux."
+        "2": Tu es à terre, mon œuvre. Je te signe en bas à droite.
+        "3": Mes muses se souviennent de moi pour ça. Toi aussi, tu t'en souviendras.
       lose:
-        '1': Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
-        '2': Ma défaite est déjà exposée au musée. Entrée gratuite pour toi.
-        '3': Je perds ? L'art pardonne tout. Même moi.
+        "1": Ma défaite est une œuvre. Elle vaut plus que ta victoire. Cadre-la.
+        "2": Ma défaite est déjà exposée au musée. Entrée gratuite pour toi.
+        "3": Je perds ? L'art pardonne tout. Même moi.
       hit:
-        '1': 'Un coup de pinceau ! Cubisme : je te démonte en morceaux.'
-        '2': Période rose ! Enfin, c'est le rose de ta joue après la gifle.
-        '3': Je signe cette œuvre. Elle vaudra des millions. Pas pour toi.
+        "1": "Un coup de pinceau ! Cubisme : je te démonte en morceaux."
+        "2": Période rose ! Enfin, c'est le rose de ta joue après la gifle.
+        "3": Je signe cette œuvre. Elle vaudra des millions. Pas pour toi.
       hurt:
-        '1': Tu m'abîmes ? Moi, un chef-d'œuvre ? Les muses l'ont toutes dit avant toi.
-        '2': Aïe ! Une critique ! Ne m'en parle plus, je suis un génie.
-        '3': Mon Shlagémon saigne. Je vais en faire un tableau. Période bleue.
+        "1": Tu m'abîmes ? Moi, un chef-d'œuvre ? Les muses l'ont toutes dit avant toi.
+        "2": Aïe ! Une critique ! Ne m'en parle plus, je suis un génie.
+        "3": Mon Shlagémon saigne. Je vais en faire un tableau. Période bleue.
       bye:
         win:
-          '1': Merci pour le tableau. Encadre-le.
+          "1": Merci pour le tableau. Encadre-le.
         lose:
-          '1': Je te laisse ta période bleue.
+          "1": Je te laisse ta période bleue.
     siphanus:
       start:
-        '1': EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
-        '2': EXCLU ! Le combat de ta vie ! Ou pas, je n'ai pas vérifié ! Lâche un pouce !
-        '3': Tu vas pas y CROIRE ! Mon Shlagémon est à 12,99 sur ma boutique !
+        "1": EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
+        "2": EXCLU ! Le combat de ta vie ! Ou pas, je n'ai pas vérifié ! Lâche un pouce !
+        "3": Tu vas pas y CROIRE ! Mon Shlagémon est à 12,99 sur ma boutique !
       ko:
-        '1': C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !
-        '2': Mon Shlagémon est KO ! Je rembourse personne. Code SIPHANUS, -5 %.
-        '3': 'EXCLU : mon Shlagémon est tombé ! Mes sources le démentent déjà.'
+        "1": C'est CONFIRMÉ (ou pas) ! Mes sources disent que mon Shlagémon va bien !
+        "2": Mon Shlagémon est KO ! Je rembourse personne. Code SIPHANUS, -5 %.
+        "3": "EXCLU : mon Shlagémon est tombé ! Mes sources le démentent déjà."
       you:
-        '1': TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
-        '2': "C'est CONFIRMÉ : tu perds ! Abonne-toi, c'est gratuit (non)."
-        '3': Tu as perdu, comme la prochaine console que j'ai annoncée. Pouce !
+        "1": TU PERDS ! Vous allez pas y croire ! Lâchez un pouce ! Code SIPHANUS !
+        "2": "C'est CONFIRMÉ : tu perds ! Abonne-toi, c'est gratuit (non)."
+        "3": Tu as perdu, comme la prochaine console que j'ai annoncée. Pouce !
       lose:
-        '1': "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
-        '2': "INFO : j'ai perdu mais je dis que j'ai gagné. Ma communauté me croit."
-        '3': Ta victoire est un FAUX ! Je fais une vidéo sur ta victoire. Don conseillé.
+        "1": "EXCLU : j'ai perdu ! Mes sources disent que c'est truqué ! Code SIPHANUS !"
+        "2": "INFO : j'ai perdu mais je dis que j'ai gagné. Ma communauté me croit."
+        "3": Ta victoire est un FAUX ! Je fais une vidéo sur ta victoire. Don conseillé.
       hit:
-        '1': 'CONFIRMÉ (ou pas) : ça fait mal ! Code SIPHANUS pour des dégâts doublés !'
-        '2': 'Miniature : bouche ouverte, flèche rouge, tu es à terre !'
-        '3': Mes sources disent que ça va encore frapper ! Mes sources, c'est moi.
+        "1": "CONFIRMÉ (ou pas) : ça fait mal ! Code SIPHANUS pour des dégâts doublés !"
+        "2": "Miniature : bouche ouverte, flèche rouge, tu es à terre !"
+        "3": Mes sources disent que ça va encore frapper ! Mes sources, c'est moi.
       hurt:
-        '1': Il a mal ? C'est de l'info exclusive ! Mets un pouce !
-        '2': Mon Shlagémon encaisse comme mes abonnés ! Merci, la team !
-        '3': "Aïe ! J'en fais une vidéo ! Titre : « TU NE VAS PAS CROIRE CE COUP »"
+        "1": Il a mal ? C'est de l'info exclusive ! Mets un pouce !
+        "2": Mon Shlagémon encaisse comme mes abonnés ! Merci, la team !
+        "3": "Aïe ! J'en fais une vidéo ! Titre : « TU NE VAS PAS CROIRE CE COUP »"
       bye:
         win:
-          '1': 'Code SIPHANUS : 100 % de départ en moins.'
+          "1": "Code SIPHANUS : 100 % de départ en moins."
         lose:
-          '1': Lâche un pouce, je m'en vais.
+          "1": Lâche un pouce, je m'en vais.
     thais-descufion:
       start:
-        '1': "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
-        '2': "Les filles, un combat, c'est comme un foyer : on s'y soumet. Formation : 79 par mois."
-        '3': Je ne travaille pas, je suis au foyer. Devant mes trois caméras, toute la journée.
+        "1": "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
+        "2": "Les filles, un combat, c'est comme un foyer : on s'y soumet. Formation : 79 par mois."
+        "3": Je ne travaille pas, je suis au foyer. Devant mes trois caméras, toute la journée.
       ko:
-        '1': Notre nature, c'est de ne pas se faire frapper. Je file tourner une story.
-        '2': Mon Shlagémon est à terre. Je suis une femme au foyer, c'est mon mari qui gère.
-        '3': Il faut accepter sa chute, les filles. Et se relever pour la story.
+        "1": Notre nature, c'est de ne pas se faire frapper. Je file tourner une story.
+        "2": Mon Shlagémon est à terre. Je suis une femme au foyer, c'est mon mari qui gère.
+        "3": Il faut accepter sa chute, les filles. Et se relever pour la story.
       you:
-        '1': Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.
-        '2': Voilà ce qui arrive quand on travaille au lieu de rester au foyer. 79, merci.
-        '3': Tu as perdu, ma belle. Reviens quand tu auras l'abonnement premium.
+        "1": Les filles, voilà ce qui arrive quand on travaille. Moi je reste au foyer. Devant ma caméra.
+        "2": Voilà ce qui arrive quand on travaille au lieu de rester au foyer. 79, merci.
+        "3": Tu as perdu, ma belle. Reviens quand tu auras l'abonnement premium.
       lose:
-        '1': La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49.
-        '2': La défaite est un état d'esprit. Le mien est à 49 par mois.
-        '3': J'ai perdu parce que je ne travaille pas. Enfin, je ne travaille « pas ».
+        "1": La féminité, c'est savoir perdre. Je ne travaille pas, je perds. Abo à 49.
+        "2": La défaite est un état d'esprit. Le mien est à 49 par mois.
+        "3": J'ai perdu parce que je ne travaille pas. Enfin, je ne travaille « pas ».
       hit:
-        '1': "Ça, c'est la douceur féminine ! Elle est parfaite. Code promo : DOUCEUR."
-        '2': Les filles, voici comment frapper sans casser son vernis. Lien en bio.
-        '3': La féminité, c'est savoir porter un coup. Avec grâce, et un bon cadrage.
+        "1": "Ça, c'est la douceur féminine ! Elle est parfaite. Code promo : DOUCEUR."
+        "2": Les filles, voici comment frapper sans casser son vernis. Lien en bio.
+        "3": La féminité, c'est savoir porter un coup. Avec grâce, et un bon cadrage.
       hurt:
-        '1': Aïe ! Mon maquillage ! Je vais devoir refaire ma story.
-        '2': Ça, c'est la nature qui parle. Mais j'ai déjà une formation sur ça.
-        '3': Je suis une vraie femme, donc je ne me plains pas. Je tourne une vidéo là-dessus.
+        "1": Aïe ! Mon maquillage ! Je vais devoir refaire ma story.
+        "2": Ça, c'est la nature qui parle. Mais j'ai déjà une formation sur ça.
+        "3": Je suis une vraie femme, donc je ne me plains pas. Je tourne une vidéo là-dessus.
       bye:
         win:
-          '1': Merci. Je retourne bosser, moi.
+          "1": Merci. Je retourne bosser, moi.
         lose:
-          '1': Abonnement à 79 ? Non merci. Salut.
+          "1": Abonnement à 79 ? Non merci. Salut.
     vladimir-putain:
       start:
-        '1': Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
-        '2': Ce n'est pas un combat. C'est un rapprochement. Dans trois jours, tout est réglé.
-        '3': Je suis venu récupérer ce qui m'appartenait. Ton équipe, par exemple.
+        "1": Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
+        "2": Ce n'est pas un combat. C'est un rapprochement. Dans trois jours, tout est réglé.
+        "3": Je suis venu récupérer ce qui m'appartenait. Ton équipe, par exemple.
       ko:
-        '1': Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
-        '2': Retrait historique de mon Shlagémon. Un geste de paix. Pas de fenêtres.
-        '3': Mon Shlagémon est retourné à la maison. C'était un choix. De ma part.
+        "1": Mon Shlagémon est retourné à la maison. Par la fenêtre. Volontairement.
+        "2": Retrait historique de mon Shlagémon. Un geste de paix. Pas de fenêtres.
+        "3": Mon Shlagémon est retourné à la maison. C'était un choix. De ma part.
       you:
-        '1': "Référendum : 85 % pour que tu perdes. C'est une défense."
-        '2': "Ton Shlagémon tombe : c'est un retour à la maison. Comme tout le reste."
-        '3': Rapprochement terminé. Ton territoire est désormais le mien.
+        "1": "Référendum : 85 % pour que tu perdes. C'est une défense."
+        "2": "Ton Shlagémon tombe : c'est un retour à la maison. Comme tout le reste."
+        "3": Rapprochement terminé. Ton territoire est désormais le mien.
       lose:
-        '1': Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres.
-        '2': Ce n'est pas une défaite. C'est une pause stratégique. Longue. Très longue.
-        '3': Un mandat d'arrêt ? Je ne voyage plus. C'est mon choix.
+        "1": Ce n'est pas une défaite, c'est un retrait. Historique. Pas de fenêtres.
+        "2": Ce n'est pas une défaite. C'est une pause stratégique. Longue. Très longue.
+        "3": Un mandat d'arrêt ? Je ne voyage plus. C'est mon choix.
       hit:
-        '1': Opération spéciale en cours. Aucune frappe n'a eu lieu.
-        '2': C'est de la défense. Je défends mon droit de te taper dessus.
-        '3': Tes points de vie ont voté. 85 % pour partir.
+        "1": Opération spéciale en cours. Aucune frappe n'a eu lieu.
+        "2": C'est de la défense. Je défends mon droit de te taper dessus.
+        "3": Tes points de vie ont voté. 85 % pour partir.
       hurt:
-        '1': Mon Shlagémon a mal ? Il est tombé de la fenêtre. Volontairement.
-        '2': Une provocation ! Je réponds par un référendum.
-        '3': Ce coup n'est pas arrivé. Les journalistes qui disent le contraire auront des problèmes.
+        "1": Mon Shlagémon a mal ? Il est tombé de la fenêtre. Volontairement.
+        "2": Une provocation ! Je réponds par un référendum.
+        "3": Ce coup n'est pas arrivé. Les journalistes qui disent le contraire auront des problèmes.
       bye:
         win:
-          '1': Retrait, pas défaite. Au revoir.
+          "1": Retrait, pas défaite. Au revoir.
         lose:
-          '1': Merci pour l'opération. Pas de fenêtre.
+          "1": Merci pour l'opération. Pas de fenêtre.
     caillou:
       start:
-        '1': Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
-        '2': Yo, tu t'en prends à ma street ? Tu portes une casquette, j'espère. Garde-la.
-        '3': Ça roule ? Moi, c'est le vent qui me fatigue. Et tes cheveux.
+        "1": Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
+        "2": Yo, tu t'en prends à ma street ? Tu portes une casquette, j'espère. Garde-la.
+        "3": Ça roule ? Moi, c'est le vent qui me fatigue. Et tes cheveux.
       ko:
-        '1': T'as touché mon Shlagémon ! Maintenant je vais te raser !
-        '2': Mon Shlagémon a perdu ses cheveux. Enfin, ses poils. Je suis dévasté.
-        '3': Tu as touché mon Shlagémon ! Maintenant, je vais te raser les sourcils !
+        "1": T'as touché mon Shlagémon ! Maintenant je vais te raser !
+        "2": Mon Shlagémon a perdu ses cheveux. Enfin, ses poils. Je suis dévasté.
+        "3": Tu as touché mon Shlagémon ! Maintenant, je vais te raser les sourcils !
       you:
-        '1': Même en perdant, t'as des cheveux. Ça me rend fou.
-        '2': T'as perdu, mais tu as des cheveux. Ça m'énerve, ça m'énerve !
-        '3': Perdu. Rentre chez toi avec ta tignasse. Moi, je retourne au miroir.
+        "1": Même en perdant, t'as des cheveux. Ça me rend fou.
+        "2": T'as perdu, mais tu as des cheveux. Ça m'énerve, ça m'énerve !
+        "3": Perdu. Rentre chez toi avec ta tignasse. Moi, je retourne au miroir.
       lose:
-        '1': J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer.
-        '2': J'ai perdu, et tu as des cheveux. Je suis calme. Je vais pleurer discrètement.
-        '3': Tiens, prends mon peigne. Il ne me sert à rien. C'est ça, ma vie.
+        "1": J'ai perdu... et t'as des cheveux. Je suis calme. Très calme. Je vais pleurer.
+        "2": J'ai perdu, et tu as des cheveux. Je suis calme. Je vais pleurer discrètement.
+        "3": Tiens, prends mon peigne. Il ne me sert à rien. C'est ça, ma vie.
       hit:
-        '1': Dans ta tignasse ! Voilà ce qu'on fait avec les cheveux !
-        '2': Je suis calme. Très calme. Mon Shlagémon, lui, tape sur les cheveux.
-        '3': Un coup pour chaque épi. Il y en a beaucoup, c'est vexant.
+        "1": Dans ta tignasse ! Voilà ce qu'on fait avec les cheveux !
+        "2": Je suis calme. Très calme. Mon Shlagémon, lui, tape sur les cheveux.
+        "3": Un coup pour chaque épi. Il y en a beaucoup, c'est vexant.
       hurt:
-        '1': Pas la tête ! C'est tout ce que j'ai de précieux !
-        '2': Aïe ! Mon crâne est sensible. Au vent. Aux coups. Aux cheveux.
-        '3': Qui a lancé ça ? Tu as des cheveux, je te surveille.
+        "1": Pas la tête ! C'est tout ce que j'ai de précieux !
+        "2": Aïe ! Mon crâne est sensible. Au vent. Aux coups. Aux cheveux.
+        "3": Qui a lancé ça ? Tu as des cheveux, je te surveille.
       bye:
         win:
-          '1': Pas de cheveux dessus, promis. Salut.
+          "1": Pas de cheveux dessus, promis. Salut.
         lose:
-          '1': Garde ta street. Je garde mes cheveux.
+          "1": Garde ta street. Je garde mes cheveux.
     ondejeune:
       start:
-        '1': Ouais c'est grave nul de combattre. On va manger après, non ?
-        '2': Ouais, bon, on se bat ? De ouf. Ça va être rapide, j'ai faim.
-        '3': T'es nouveau ? Je suis la première championne, c'est du tuto, normalement.
+        "1": Ouais c'est grave nul de combattre. On va manger après, non ?
+        "2": Ouais, bon, on se bat ? De ouf. Ça va être rapide, j'ai faim.
+        "3": T'es nouveau ? Je suis la première championne, c'est du tuto, normalement.
       ko:
-        '1': Nan mais c'est de ouf ! J'avais pas fini mon petit déj !
-        '2': Mon Shlagémon est tombé, c'est grave nul. Faut que je mange un truc.
-        '3': Mon Shlagémon dort, c'est tout. Moi aussi je ferais bien une sieste.
+        "1": Nan mais c'est de ouf ! J'avais pas fini mon petit déj !
+        "2": Mon Shlagémon est tombé, c'est grave nul. Faut que je mange un truc.
+        "3": Mon Shlagémon dort, c'est tout. Moi aussi je ferais bien une sieste.
       you:
-        '1': T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?
-        '2': T'as perdu, de ouf. Pas grave, viens, on mange un bout.
-        '3': Je gagne et je suis même pas contente. Je veux mon petit déj.
+        "1": T'es nul de ouf. Je dis ça pour toi. Tu viens au petit déj ?
+        "2": T'as perdu, de ouf. Pas grave, viens, on mange un bout.
+        "3": Je gagne et je suis même pas contente. Je veux mon petit déj.
       lose:
-        '1': Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout.
-        '2': Bon, t'as gagné, grave. Je te paie un croissant. C'est tout ce que j'ai.
-        '3': J'ai perdu, mais c'est pas grave, y a des pancakes. On y va ?
+        "1": Bon, t'as gagné, grave. Je te paye le petit déj. C'est tout.
+        "2": Bon, t'as gagné, grave. Je te paie un croissant. C'est tout ce que j'ai.
+        "3": J'ai perdu, mais c'est pas grave, y a des pancakes. On y va ?
       hit:
-        '1': Pif paf, c'est fait. Maintenant, on va manger ?
-        '2': Mon Shlagémon tape de ouf, mais mollement. Comme moi.
-        '3': Vas-y, fais-le vite, j'ai un croissant qui m'attend.
+        "1": Pif paf, c'est fait. Maintenant, on va manger ?
+        "2": Mon Shlagémon tape de ouf, mais mollement. Comme moi.
+        "3": Vas-y, fais-le vite, j'ai un croissant qui m'attend.
       hurt:
-        '1': Aïe ! Grave pas cool ! Je boude jusqu'au goûter.
-        '2': Pas sur mon Shlagémon ! Il a pas fini son petit déj !
-        '3': T'es relou, tu sais. Un peu. Grave.
+        "1": Aïe ! Grave pas cool ! Je boude jusqu'au goûter.
+        "2": Pas sur mon Shlagémon ! Il a pas fini son petit déj !
+        "3": T'es relou, tu sais. Un peu. Grave.
       bye:
         win:
-          '1': C'est de la balle. Petit déj ?
+          "1": C'est de la balle. Petit déj ?
         lose:
-          '1': Grave nul. Je prends le petit déj.
+          "1": Grave nul. Je prends le petit déj.
     alice-cordonbleu:
       start:
-        '1': Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
-        '2': Toutes les femmes méritent la sécurité. Je vais t'expliquer lesquelles, en détail.
-        '3': Je me bats pour la sororité. Pour celles qui votent comme moi.
+        "1": Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
+        "2": Toutes les femmes méritent la sécurité. Je vais t'expliquer lesquelles, en détail.
+        "3": Je me bats pour la sororité. Pour celles qui votent comme moi.
       ko:
-        '1': Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
-        '2': Mon Shlagémon est à terre ! L'agresseur est évidemment ton Shlagémon !
-        '3': Si c'était ton camp, j'aurais déjà écrit un communiqué. Là, je me tais.
+        "1": Sororité ! Pour toutes les femmes ! Sauf celles de ton équipe.
+        "2": Mon Shlagémon est à terre ! L'agresseur est évidemment ton Shlagémon !
+        "3": Si c'était ton camp, j'aurais déjà écrit un communiqué. Là, je me tais.
       you:
-        '1': Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.
-        '2': Sécurité pour toutes ! Sauf pour toi, dans ce cas précis.
-        '3': Tu as perdu, et je ne dis rien sur l'agresseur. Il est « bien de chez nous ».
+        "1": Sécurité pour toutes ! Sauf toi. Et ton Shlagémon. Sorry, girl.
+        "2": Sécurité pour toutes ! Sauf pour toi, dans ce cas précis.
+        "3": Tu as perdu, et je ne dis rien sur l'agresseur. Il est « bien de chez nous ».
       lose:
-        '1': "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
-        '2': J'ai perdu contre un étranger ? C'est un sujet. Je prépare une manif.
-        '3': Aucun commentaire. L'auteur est de chez nous. Je ne dis rien.
+        "1": "J'ai perdu, et je ne dis rien : l'agresseur est « bien de chez nous »."
+        "2": J'ai perdu contre un étranger ? C'est un sujet. Je prépare une manif.
+        "3": Aucun commentaire. L'auteur est de chez nous. Je ne dis rien.
       hit:
-        '1': Ça, c'est pour la sécurité des femmes ! Sauf celles de ton équipe !
-        '2': Je frappe pour les victimes ! Enfin, celles qui servent mon discours.
-        '3': Sororité ! Mais pas toi. Toi, tu n'étais pas sur la liste.
+        "1": Ça, c'est pour la sécurité des femmes ! Sauf celles de ton équipe !
+        "2": Je frappe pour les victimes ! Enfin, celles qui servent mon discours.
+        "3": Sororité ! Mais pas toi. Toi, tu n'étais pas sur la liste.
       hurt:
-        '1': On attaque une femme ! Enfin, mon Shlagémon. Je mène une campagne.
-        '2': Quel manque de respect ! Je ne parle que des gens de mon camp.
-        '3': Je vais en parler sur un plateau télé. Avec les bons invités.
+        "1": On attaque une femme ! Enfin, mon Shlagémon. Je mène une campagne.
+        "2": Quel manque de respect ! Je ne parle que des gens de mon camp.
+        "3": Je vais en parler sur un plateau télé. Avec les bons invités.
       bye:
         win:
-          '1': Merci, sécurité pour toutes. Sauf peut-être toi.
+          "1": Merci, sécurité pour toutes. Sauf peut-être toi.
         lose:
-          '1': Je pars en sécurité. Sorry, girl.
+          "1": Je pars en sécurité. Sorry, girl.
     bouba:
       start:
-        '1': Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
-        '2': Bouba est de retour de Los Angeles ! T'as pris ton billet pour me voir perdre ?
-        '3': Je clashe tout le monde, et aujourd'hui, c'est toi. C'est cadeau.
+        "1": Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
+        "2": Bouba est de retour de Los Angeles ! T'as pris ton billet pour me voir perdre ?
+        "3": Je clashe tout le monde, et aujourd'hui, c'est toi. C'est cadeau.
       ko:
-        '1': Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi.
-        '2': Mon Shlagémon est KO ! Un complot, forcément. Je poste une story.
-        '3': Ils ont frappé Bouba ! Meute, à l'attaque ! Bon, pas de meute, c'est ma meute.
+        "1": Bouba a mal ! Meute, à l'attaque ! Non, attends, pas toi.
+        "2": Mon Shlagémon est KO ! Un complot, forcément. Je poste une story.
+        "3": Ils ont frappé Bouba ! Meute, à l'attaque ! Bon, pas de meute, c'est ma meute.
       you:
-        '1': Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
-        '2': Bouba a gagné. Bouba gagne toujours. Bouba est un patron.
-        '3': Tu as perdu, gamin. Va me faire un tweet, je te RT. Pour te clasher.
+        "1": Bouba a gagné. Bouba gagne toujours. Bouba est un justicier.
+        "2": Bouba a gagné. Bouba gagne toujours. Bouba est un patron.
+        "3": Tu as perdu, gamin. Va me faire un tweet, je te RT. Pour te clasher.
       lose:
-        '1': Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.
-        '2': Je suis présumé innocent de cette défaite. Le procès est en mars 2027.
-        '3': J'ai perdu ? Mon avocat va clasher le juge. À Miami.
+        "1": Bouba perd à L.A. Bouba perd à Miami. Bouba, présumé innocent.
+        "2": Je suis présumé innocent de cette défaite. Le procès est en mars 2027.
+        "3": J'ai perdu ? Mon avocat va clasher le juge. À Miami.
       hit:
-        '1': Clash ! Punchline ! Ça fait un million de vues sur mes réseaux !
-        '2': Bouba frappe. La meute suit. Enfin, la meute est dans mes DM.
-        '3': Je ne harcèle personne, je « débusque ». C'est mon métier de justicier.
+        "1": Clash ! Punchline ! Ça fait un million de vues sur mes réseaux !
+        "2": Bouba frappe. La meute suit. Enfin, la meute est dans mes DM.
+        "3": Je ne harcèle personne, je « débusque ». C'est mon métier de justicier.
       hurt:
-        '1': Bouba a mal ! Meute, au secours ! Non, attends, pas toi.
-        '2': T'as osé toucher Bouba ? Tu vas voir mes stories, de l'autre côté de l'océan.
-        '3': Ça, c'est un clash. Je le prends mal. Je poste.
+        "1": Bouba a mal ! Meute, au secours ! Non, attends, pas toi.
+        "2": T'as osé toucher Bouba ? Tu vas voir mes stories, de l'autre côté de l'océan.
+        "3": Ça, c'est un clash. Je le prends mal. Je poste.
       bye:
         win:
-          '1': Bouba est parti. Bouba tweete.
+          "1": Bouba est parti. Bouba tweete.
         lose:
-          '1': Présumé innocent. Au revoir, Bouba.
+          "1": Présumé innocent. Au revoir, Bouba.
   etronDecisions:
     tip:
       body: "Psst. J'ai un tuyau : je vais annoncer un truc énorme. Tu m'écoutes ou tu me fais confiance ?"
@@ -5178,7 +5178,7 @@ data:
     airdrop:
       body: Salut la shlagcommu ! Airdrop gratuit de 5 actions ÉTRC, clique sur mon lien en bio. (Aucun risque*)
       c1: Cliquer sur le lien
-      c1r1: 'Le lien marchait : 5 actions arrivent dans ton portefeuille.'
+      c1r1: "Le lien marchait : 5 actions arrivent dans ton portefeuille."
       c1r2: Le lien était une arnaque. Deux tournées de moins.
       c2: Ignorer
       c2r1: Tu ignores. *Le risque existait.
@@ -5186,24 +5186,24 @@ data:
       subject: Informations privilégiées
       body: Cher ami, j'ai une information confidentielle sur l'ÉTRC. Je vous la cède pour deux tournées. Ce n'est pas un délit, c'est une conversation.
       c1: Payer 2 tournées
-      c1r1: 'Son info était bonne : grosse hausse en vue.'
-      c1r2: 'Son info était fausse : une baisse arrive.'
+      c1r1: "Son info était bonne : grosse hausse en vue."
+      c1r2: "Son info était fausse : une baisse arrive."
       c2: Décliner poliment
       c2r1: Il note ton refus dans un carnet. Pour plus tard.
     pump-group:
       body: Rejoins mon groupe privé Top Shlag. On achète tous à 18 h pile. Ensuite, chacun pour soi.
       c1: Rejoindre le groupe
-      c1r1: 'Tout le monde achète : le cours monte.'
-      c1r2: 'Androu a vendu avant tout le monde : le cours chute.'
+      c1r1: "Tout le monde achète : le cours monte."
+      c1r2: "Androu a vendu avant tout le monde : le cours chute."
       c2: Refuser
       c2r1: Tu refuses. Il te traite de mouton, ce qui est faux.
     bar-rumor:
       body: Oui... hic... j'ai entendu au comptoir que l'ÉTRC allait s'écrouler. Un type l'a dit. Ou un chien.
       c1: Répandre la rumeur
-      c1r1: 'La rumeur fait le tour du bar : les gens vendent.'
+      c1r1: "La rumeur fait le tour du bar : les gens vendent."
       c1r2: Personne ne te croit. Gérard dort sur le comptoir.
       c2: Démentir
-      c2r1: 'Ton démenti rassure : le cours reprend des couleurs.'
+      c2r1: "Ton démenti rassure : le cours reprend des couleurs."
       c2r2: Personne n'écoute. Le chien non plus.
     retweet:
       body: Retweete mon post et je te donne une tournée. Si tu refuses, je m'en souviendrai. Pas longtemps, mais fort.
@@ -5225,7 +5225,7 @@ data:
       c1: Payer l'exonération
       c1r1: Tu es exonéré. Le papier est signé de sa main, à lui.
       c2: Ne pas payer
-      c2r1: 'Contrôle surprise : 5 tournées de redressement.'
+      c2r1: "Contrôle surprise : 5 tournées de redressement."
       c2r2: Aucun contrôle. Il avait sûrement oublié.
     bar-menu:
       body: Je mets l'ÉTRC au menu du bar, à côté des cacahuètes. Ça coûte deux tournées d'affichage. Tout est au nom de ma femme.
@@ -5238,14 +5238,14 @@ data:
       subject: Votre portefeuille chaud est en danger
       body: Votre portefeuille sera suspendu dans 5 minutes. Cliquez ici pour le sécuriser. Ceci est un message officiel, il est écrit en rouge.
       c1: Cliquer pour sécuriser
-      c1r1: 'Phishing, évidemment : 3 tournées envolées.'
+      c1r1: "Phishing, évidemment : 3 tournées envolées."
       c1r2: "Miracle : c'était un vrai lot de 3 actions."
       c2: Supprimer
       c2r1: Tu supprimes. Tu es plus malin que ça.
     charity:
       body: Mon fils, l'Église des Marais accepte les dons en ÉTRC. Une tournée pour la paroisse et le ciel te le rendra. Probablement.
       c1: Donner une tournée
-      c1r1: 'Béni soit ton geste : les fidèles se mettent à acheter.'
+      c1r1: "Béni soit ton geste : les fidèles se mettent à acheter."
       c1r2: Le ciel n'a pas répondu. La quête, si.
       c2: Passer son chemin
       c2r1: Il bénit ton dos qui s'éloigne.
@@ -5253,7 +5253,7 @@ data:
       subject: Investis dans ma ferme à minage
       body: Ma ferme à minage est dans une cave. Avec ton aide, elle sera dans deux caves. Investis 3 tournées, je te reverse le double. Ou je te reverse mon amitié.
       c1: Investir 3 tournées
-      c1r1: 'La ferme tourne : tu récupères 6 tournées, soit 3 de gain.'
+      c1r1: "La ferme tourne : tu récupères 6 tournées, soit 3 de gain."
       c1r2: La cave a inondé. Tu perds 3 tournées, le cours aussi.
       c2: Refuser
       c2r1: Il cherche un autre sponsor, dans une autre cave.
@@ -5289,15 +5289,15 @@ data:
     fomo:
       body: Tout le bar achète de l'ÉTRC ce soir. Tout le monde. Même le chien. Tu fais quoi ?
       c1: Suivre la foule
-      c1r1: 'Tu achètes avec eux : le cours monte un peu.'
+      c1r1: "Tu achètes avec eux : le cours monte un peu."
       c2: Garder son calme
-      c2r1: 'Le calme paie : une tournée de plus dans ta poche.'
+      c2r1: "Le calme paie : une tournée de plus dans ta poche."
       c2r2: Tu regardes la foule acheter. Elle aime ça.
     fake-audit:
       subject: Audit certifié par moi-même
       body: Je certifie l'ÉTRC « le plus solide du marché » pour 4 tournées. Le certificat est en or. Enfin, jaune. Enfin, imprimé en jaune.
       c1: Payer l'audit
-      c1r1: 'Le certificat rassure : grosse hausse.'
+      c1r1: "Le certificat rassure : grosse hausse."
       c1r2: "L'audit truqué est démasqué : grosse baisse."
       c2: Refuser
       c2r1: Il certifie quand même, sans te le dire.
@@ -5338,23 +5338,23 @@ data:
       c2r1: Ta défense rassure les acheteurs.
       c2r2: Personne n'écoute. Muscle non plus.
     fingers:
-      subject: 'Concours : combien de doigts ?'
+      subject: "Concours : combien de doigts ?"
       body: Concours de la communauté ! Je cache des doigts derrière mon dos. Devine combien, gagne 10 actions. Je n'ai pas encore décidé combien j'en ai.
       c1: 3 doigts
-      c1r1: 'Bien vu : 10 actions pour toi.'
-      c1r2: 'Raté. Participation : une tournée.'
+      c1r1: "Bien vu : 10 actions pour toi."
+      c1r2: "Raté. Participation : une tournée."
       c2: 5 doigts
-      c2r1: 'Bien vu : 10 actions pour toi.'
-      c2r2: 'Raté. Participation : une tournée.'
+      c2r1: "Bien vu : 10 actions pour toi."
+      c2r2: "Raté. Participation : une tournée."
       c3: 10 doigts
-      c3r1: 'Bien vu : 10 actions pour toi.'
-      c3r2: 'Raté. Participation : une tournée.'
+      c3r1: "Bien vu : 10 actions pour toi."
+      c3r2: "Raté. Participation : une tournée."
     trading-course:
       subject: Formation Trading Top Shlag
       body: 49,99 pour apprendre à gagner sur l'ÉTRC, par un homme qui n'y a jamais gagné. Il est donc très bien placé pour t'expliquer.
       c1: Acheter la formation
-      c1r1: 'La formation tient en une ligne : « achète bas, vends haut ». 2 tournées.'
-      c1r2: 'Un conseil était utile : le cours frémit. 2 tournées quand même.'
+      c1r1: "La formation tient en une ligne : « achète bas, vends haut ». 2 tournées."
+      c1r2: "Un conseil était utile : le cours frémit. 2 tournées quand même."
       c2: Ignorer
       c2r1: Tu gardes ton argent. Lui, ses 49,99 en moins.
     strike:
@@ -5366,7 +5366,7 @@ data:
       c2r1: La production repart, le cours aussi.
     mars:
       subject: Billet pour Mars
-      body: 'Billet aller simple pour Mars : 5 tournées. La fusée est en construction. Elle est dans mon garage. Elle est en carton.'
+      body: "Billet aller simple pour Mars : 5 tournées. La fusée est en construction. Elle est dans mon garage. Elle est en carton."
       c1: Acheter un billet
       c1r1: "La hype est énorme : grosse hausse, mais tu n'as pas de place."
       c1r2: "La fusée en carton prend l'eau : baisse du cours."
@@ -5383,21 +5383,21 @@ data:
       subject: Pétition contre l'ÉTRC
       body: "Je lance une pétition « Pour la fin de l'ÉTRC ». J'ai déjà 3 signatures : la mienne, celle de mon éditeur et celle de mon chat. Tu signes ?"
       c1: Signer
-      c1r1: 'La pétition fait du bruit : le cours baisse.'
+      c1r1: "La pétition fait du bruit : le cours baisse."
       c1r2: Quatre signatures. Le chat a signé deux fois.
       c2: Contre-pétition
-      c2r1: 'Ta contre-pétition fait mieux : le cours monte.'
+      c2r1: "Ta contre-pétition fait mieux : le cours monte."
       c2r2: Ta contre-pétition s'égare dans les spams.
     cashback:
       subject: Cashback exceptionnel
       body: Vous avez gagné 10 % de cashback sur vos pertes ÉTRC. Pour le recevoir, confirmez votre solde et une tournée de frais de dossier.
       c1: Confirmer
-      c1r1: 'Le cashback est réel : 3 tournées nettes.'
+      c1r1: "Le cashback est réel : 3 tournées nettes."
       c1r2: Frais de dossier encaissés, cashback envolé.
       c2: Signaler le message
       c2r1: Tu signales le message. Il en renvoie vingt autres.
     flash-sale:
-      body: 'VENTE FLASH : mes abonnés vendent tous leur ÉTRC cette heure-ci. Tu me crois ou tu me crois ? (Source : moi.)'
+      body: "VENTE FLASH : mes abonnés vendent tous leur ÉTRC cette heure-ci. Tu me crois ou tu me crois ? (Source : moi.)"
       c1: Le croire et le relayer
       c1r1: Ton relais fait paniquer les vendeurs.
       c1r2: Personne ne vend. Siphanus s'excuse. Faussement.
@@ -5422,16 +5422,16 @@ data:
     crowd: Record d'affluence au cybercafé
     never-sell: Étron Muscle jure qu'il ne vendra jamais
     pigeons: Les pigeons de la place adorent le logo
-    childish-update: 'Mise à jour : transactions deux fois plus puériles'
+    childish-update: "Mise à jour : transactions deux fois plus puériles"
     merger-rumor: Rumeur de fusion avec le Sulfuric Fund
     deadlift: Étron Muscle soulève 200 kg en direct
     champion-holds: Un champion d'arène avoue détenir des ÉTRC
-    paper-shortage: 'Pénurie de papier : la crotte devient valeur refuge'
+    paper-shortage: "Pénurie de papier : la crotte devient valeur refuge"
     burn: Étron Muscle brûle 10 % des pièces
     marsh-bank: Une banque des Marais ouvre un guichet ÉTRC
     book: Sortie du livre « Pousse plus fort »
-    audit-ok: 'Audit : la caisse est pleine, vraiment'
-    halving: 'Halving annoncé : moins de pièces en circulation'
+    audit-ok: "Audit : la caisse est pleine, vraiment"
+    halving: "Halving annoncé : moins de pièces en circulation"
     king-tax: Le Roi accepte l'ÉTRC pour l'impôt
     trash-corp: Partenariat annoncé avec la Poubelle Corp
     village-money: La mairie adopte l'ÉTRC comme monnaie locale
@@ -5448,14 +5448,14 @@ data:
     paper-back: Le papier revient en rayon, fin de la valeur refuge
     wifi-promo-end: Fin des promotions wifi
     caught-selling: Étron Muscle surpris en train de vendre
-    protocol-bug: 'Bug du protocole : transactions bloquées'
+    protocol-bug: "Bug du protocole : transactions bloquées"
     bar-police: La police du Bar enquête sur l'ÉTRC
     pyramid: Un influenceur crie à la pyramide
     shlagcoin-dog: La ShlagCoin sort un logo avec un chien
-    leak: 'Fuite : le mot de passe était « muscle123 »'
+    leak: "Fuite : le mot de passe était « muscle123 »"
     miner-dump: Gros dump d'un mineur
     founders-fight: Dispute publique entre deux fondateurs
-    manure-storm: 'Tempête de fumier : les mineurs débranchent'
+    manure-storm: "Tempête de fumier : les mineurs débranchent"
     rug-rumor: Rumeur de rug pull sur un forum
     whale-sells: Un gros portefeuille vend tout
     hacker: Le hacker Roux vide un portefeuille chaud
@@ -5466,7 +5466,7 @@ layouts:
   NotFound:
     not-found: Page introuvable
 pages:
-  '404':
+  "404":
     title: Page introuvable
     description: La page que vous cherchez n'existe pas, a été déplacée ou l'URL contient une erreur.
     goHome: Retour à l’accueil
@@ -5475,14 +5475,14 @@ pages:
     copied: Copié !
     copyTitle: Copier les détails (URL, navigateur...)
     report: Signaler un lien cassé
-    hint: 'Astuce : appuyez sur H pour aller à l’accueil, B pour revenir en arrière.'
+    hint: "Astuce : appuyez sur H pour aller à l’accueil, B pour revenir en arrière."
   index:
     title: Shlagémon - Ça sent très fort
     description: Les Shlagémons ne sentent pas très bon.
     welcome: Bienvenue dans Shlagémon
   privacy-policy:
     title: Politique de Confidentialité – Shlagémon
-    lastUpdated: 'Dernière mise à jour : 06/08/2025'
+    lastUpdated: "Dernière mise à jour : 06/08/2025"
     sections:
       data:
         title: 1. Données collectées
@@ -5518,21 +5518,21 @@ pages:
       cancel: Annuler
       summary:
         title: Récapitulatif
-        mons: 'Shlagémons : {count}'
-        shlagidolar: 'Shlagidolars : {amount}'
-        shlagidiamond: 'Shlagidiamonds : {amount}'
-        playtime: 'Temps de jeu : {time}'
+        mons: "Shlagémons : {count}"
+        shlagidolar: "Shlagidolars : {amount}"
+        shlagidiamond: "Shlagidiamonds : {amount}"
+        playtime: "Temps de jeu : {time}"
         monsLabel: Shlagémons
         shlagidolarLabel: Shlagidolars
         shlagidiamondLabel: Shlagidiamonds
         playtimeLabel: Temps de jeu
-        shlagpur: 'ShlagPur : {amount}'
+        shlagpur: "ShlagPur : {amount}"
         shlagpurLabel: ShlagPur
       errorInvalid: Fichier de sauvegarde invalide.
       errorApply: L'import a échoué.
       subtitle: Importez une sauvegarde .shlag pour remplacer vos données locales.
       hint: Cliquez ou glissez-déposez un fichier {ext}
-      warningTitle: 'Attention : import destructif'
+      warningTitle: "Attention : import destructif"
       fileReady: Fichier prêt. Vérifiez les détails ci-dessous.
       acknowledge: Je comprends que cette action remplace TOUTES mes données locales.
       description: Importez une sauvegarde Shlagémon depuis un fichier .shlag.
@@ -5559,7 +5559,7 @@ pages:
       seeEgg: Voir l'œuf
     toast:
       started: Élevage lancé !
-      finished: '{name} a pondu un œuf, vous pouvez le récupérer dès maintenant.'
+      finished: "{name} a pondu un œuf, vous pouvez le récupérer dès maintenant."
     a11y:
       openSelector: Choisir le parent
       startBreeding: Lancer l'élevage
@@ -5576,24 +5576,24 @@ pages:
     news: Nouveautés
     settings: Paramètres
     privacy: Politique de confidentialité
-    summary: '{name} · Niv. {level} · {count} Shlagémons'
+    summary: "{name} · Niv. {level} · {count} Shlagémons"
     language: Changer de langue
     theme: Changer de thème
 stores:
   achievements:
-    unlocked: 'Succès déverrouillé : {title}'
+    unlocked: "Succès déverrouillé : {title}"
     zoneShinyTitle: "{zone} : Chasseur d'arc-en-ciel"
     zoneShinyDescription: Capturer tous les Shlagémon de {zone} en version shiny.
-    zoneRarityTitle: '{zone} : Perfectionniste'
+    zoneRarityTitle: "{zone} : Perfectionniste"
     zoneRarityDescription: Amener tous les Shlagémon de {zone} à la rareté 100.
     zoneCompleteDescription: Capturer tous les Shlagémon de {zone}.
-    zoneWinTitle: '{n} victoires - {zone}'
+    zoneWinTitle: "{n} victoires - {zone}"
     zoneWinDescription: Vaincre {n} Shlagémon dans {zone}.
     shinyTitles:
-      '1': Shiny!
-      '10': 10 shinies
-      '100': 100 shinies
-      '1000': Légende vivante
+      "1": Shiny!
+      "10": 10 shinies
+      "100": 100 shinies
+      "1000": Légende vivante
     shinyDescription: Capturer {n} Shlagémon shiny extrêmement rares.
     itemTitles:
       firstPurchase: Premier craquage
@@ -5603,9 +5603,9 @@ stores:
       highRoller: Flambeur intersidéral
     itemDescription: Utiliser {n} objet{s} pendant vos combats ou explorations.
     barRoundTitles:
-      '1': Ma tournée !
-      '10': Habitué du zinc
-      '50': Foie en danger
+      "1": Ma tournée !
+      "10": Habitué du zinc
+      "50": Foie en danger
     barRoundDescription: Payer {n} tournée(s) au cybercafé.
     barRegularTitle: Pilier de comptoir
     barRegularDescription: Entendre tous les ragots de tous les bars.
@@ -5621,31 +5621,31 @@ stores:
     toast:
       item: Tu obtiens {qty} {item} ({category}) !
   shlagedex:
-    rarityReached: '{name} atteint la rareté {rarity} !'
-    evolved: '{name} a évolué !'
+    rarityReached: "{name} atteint la rareté {rarity} !"
+    evolved: "{name} a évolué !"
     obtained: Tu as obtenu {name} !
     alreadyMax: Vous avez déjà ce Shlagémon au maximum de sa rareté
     point: point | points
     level: niveau | niveaux
-    rarityChanged: '{name} gagne {rarityGain} {point} de rareté et perd {levelLoss} {level} !'
-    released: '{name} a été relâché !'
+    rarityChanged: "{name} gagne {rarityGain} {point} de rareté et perd {levelLoss} {level} !"
+    released: "{name} a été relâché !"
     legendarySwitchLocked: Impossible de changer de Shlagémon pendant un combat légendaire.
-    statsMerged: '{name} fusionne ses stats : seules les meilleures valeurs sont conservées !'
+    statsMerged: "{name} fusionne ses stats : seules les meilleures valeurs sont conservées !"
   egg:
     toast:
       ready: Un œuf est prêt à éclore !
       readyMultiple: "{count} œufs sont prêts à éclore ! Rendez-vous au Poulailler pour assister à l'éclosion."
   chromaticPotion:
     toast:
-      shiny: '{name} est maintenant chromatique !'
-      normal: '{name} redevient normal !'
+      shiny: "{name} est maintenant chromatique !"
+      normal: "{name} redevient normal !"
   multiExp:
-    newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
+    newSlot: "Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !"
   bar:
     soberUp: Un café bien serré, et tu dessaoules.
     round: Tu as payé ta tournée.
     allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.
-    asideAbout: 'Psst. À propos de {name} :'
+    asideAbout: "Psst. À propos de {name} :"
   autoPotion:
     stat:
       attack: attaque
@@ -5654,9 +5654,9 @@ stores:
       vitality: vitalité
       capture: capture
     renewed: Potion de {stat} +{percent} % renouvelée · reste {left}
-    empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
-    renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
-    emptyMany: 'Plus de potions ({list}) : Auto désactivé.'
+    empty: "Plus de potion de {stat} +{percent} % : Auto désactivé."
+    renewedMany: "{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})"
+    emptyMany: "Plus de potions ({list}) : Auto désactivé."
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

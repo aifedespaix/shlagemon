@@ -47,12 +47,7 @@ onMounted(() => {
     :class="drunk.rootClass.value"
     :style="drunk.rootStyle.value"
   >
-    <div
-      v-if="drunk.vignetteOpacity.value > 0"
-      class="pointer-events-none absolute inset-0 z-50 transition-opacity duration-1000"
-      :style="{ opacity: drunk.vignetteOpacity.value, background: 'radial-gradient(ellipse at center, transparent 45%, rgb(217 119 6 / 0.55) 100%)' }"
-      aria-hidden="true"
-    />
+    <LayoutDrunkOverlay v-bind="drunk.overlay.value" />
     <LayoutHeader />
     <LayoutGameGrid class="flex-1" />
     <LayoutMobileMenu />

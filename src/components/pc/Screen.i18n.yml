@@ -15,7 +15,7 @@ fr:
   newMessage: T'a envoyé un message.
   newMail: Nouveau mail
   newPost: A posté sur Touitère.
-  drunk: '{level}. Touche pour boire un café et dessaouler.'
+  drunk: '{level}.'
   wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
   apps:
     messenger: Shlag Messenger
@@ -64,7 +64,7 @@ en:
   newMessage: Sent you a message.
   newMail: New mail
   newPost: Posted on Touitère.
-  drunk: '{level}. Tap to drink a coffee and sober up.'
+  drunk: '{level}.'
   wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
   apps:
     messenger: Shlag Messenger

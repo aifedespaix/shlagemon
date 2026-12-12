@@ -117,6 +117,7 @@ declare module 'vue' {
     InventoryWearableItemModal: typeof import('./components/inventory/WearableItemModal.vue')['default']
     LaboratoryHud: typeof import('./components/laboratory/Hud.vue')['default']
     LanguageSelector: typeof import('./components/LanguageSelector.vue')['default']
+    LayoutDrunkOverlay: typeof import('./components/layout/DrunkOverlay.vue')['default']
     LayoutFightStrip: typeof import('./components/layout/FightStrip.vue')['default']
     LayoutGameGrid: typeof import('./components/layout/GameGrid.vue')['default']
     LayoutHeader: typeof import('./components/layout/Header.vue')['default']

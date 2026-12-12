@@ -697,17 +697,16 @@ const trashRefused = ref(false)
         </ul>
 
         <div class="flex shrink-0 items-center gap-2 px-1 text-xs">
-          <button
+          <span
             v-if="bar.drunkLevel > 0"
-            type="button"
-            class="flex items-center gap-1 rounded px-1 py-0.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+            class="flex items-center gap-1 px-1 py-0.5"
             :title="t('components.pc.Screen.drunk', { level: drunkLabel })"
+            role="img"
             :aria-label="t('components.pc.Screen.drunk', { level: drunkLabel })"
-            @click="bar.soberUp()"
           >
             <span class="i-game-icons:beer-stein h-4 w-4 text-amber-400" aria-hidden="true" />
             <span class="hidden sm:inline">{{ drunkLabel }}</span>
-          </button>
+          </span>
           <span class="i-carbon:wifi h-4 w-4" :title="t('components.pc.Screen.wifi')" role="img" :aria-label="t('components.pc.Screen.wifi')" />
           <time class="flex flex-col items-end leading-tight tabular-nums" :title="date">
             <span>{{ clock }}</span>
