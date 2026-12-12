@@ -117,7 +117,7 @@ export const useEggStore = defineStore('egg', () => {
       ? baseShlagemons.find(b => b.id === egg.forcedMonId) ?? egg.base
       : egg.base
     const rarity = clampRarity(egg.forcedRarity ?? egg.rarity)
-    return dex.captureShlagemon(base, false, rarity)
+    return dex.captureShlagemon(base, false, rarity, { source: 'egg' })
   }
 
   function cancelIncubation(id: number) {

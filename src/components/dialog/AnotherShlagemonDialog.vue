@@ -24,7 +24,7 @@ const dialogTree = computed<DialogNode[]>(() => [
         label: t('components.dialog.AnotherShlagemonDialog.steps.step1.responses.valid'),
         type: 'valid',
         action: () => {
-          dex.createShlagemon(mon)
+          dex.createShlagemon(mon, false, { source: 'gift' })
           emit('done', 'richReward')
         },
       },

@@ -3,7 +3,7 @@ import type { PersistedStateOptions } from 'pinia-plugin-persistedstate'
 import type { I18nKey } from '~/type'
 import type { ActiveEffect } from '~/type/effect'
 import type { Item, WearableItem } from '~/type/item'
-import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
+import type { BaseShlagemon, CaptureOrigin, DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
 import { allItems } from '~/data/items'
 import { allShlagemons } from '~/data/shlagemons'
@@ -702,10 +702,12 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
    * @param shiny - Whether the created Shlagémon is shiny.
    * @returns The created DexShlagémon instance.
    */
-  function createShlagemon(base: BaseShlagemon, shiny = false) {
+  function createShlagemon(base: BaseShlagemon, shiny = false, origin?: CaptureOrigin) {
     const mon = createDexShlagemon(base, shiny, 1, wildLevel.highestWildLevel)
     mon.captureDate = new Date().toISOString()
     mon.captureCount = 1
+    if (origin)
+      mon.captureOrigin = { ...origin, baseId: base.id }
     addShlagemon(mon)
     updateHighestLevel(mon)
     notifyAchievement({ type: 'capture', shiny })
@@ -719,6 +721,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     base: BaseShlagemon,
     shiny = false,
     rarity?: number,
+    origin?: CaptureOrigin,
   ) {
     const existing = shlagemons.value.find(mon => mon.base.id === base.id)
     if (existing) {
@@ -776,6 +779,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     )
     incoming.captureDate = new Date().toISOString()
     incoming.captureCount = 1
+    if (origin)
+      incoming.captureOrigin = { ...origin, baseId: base.id }
     addShlagemon(incoming)
     updateHighestLevel(incoming)
     maybePlayRaritySfx(incoming, 0)
@@ -805,7 +810,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     }))
   }
 
-  function captureEnemy(enemy: DexShlagemon) {
+  function captureEnemy(enemy: DexShlagemon, origin?: CaptureOrigin) {
     const existing = shlagemons.value.find(mon => mon.base.id === enemy.base.id)
     if (existing) {
       const mergeLegendary = enemy.captureProfile === 'legendary' && enemy.base.speciality !== 'legendary'
@@ -858,6 +863,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       captureDate: new Date().toISOString(),
       captureCount: 1,
       isNew: true,
+      captureOrigin: origin
+        ? { ...origin, baseId: enemy.base.id }
+        : undefined,
     }
     addShlagemon(captured)
     updateHighestLevel(captured)

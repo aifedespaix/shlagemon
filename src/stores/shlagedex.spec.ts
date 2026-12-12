@@ -95,3 +95,23 @@ describe('shlagedex evolution merging', () => {
     expect(merged.rarity).toBe(40)
   })
 })
+
+describe('shlagedex capture origin', () => {
+  it('stocke la zone à la capture et la garde à l\'évolution', () => {
+    setActivePinia(createPinia())
+    const dex = useShlagedexStore()
+    const base = {
+      id: 'orig-x',
+      name: 'x',
+      description: 'x',
+      types: [],
+      speciality: 'evolution0',
+    } as unknown as BaseShlagemon
+    const enemy = createDexShlagemon(base, false, 5)
+    const mon = dex.captureEnemy(enemy, { zoneId: 'plaine-kekette' })
+    expect(mon.captureOrigin).toEqual({ zoneId: 'plaine-kekette', baseId: 'orig-x' })
+    const evo = { ...base, id: 'orig-y' } as BaseShlagemon
+    mon.base = evo
+    expect(mon.captureOrigin?.baseId).toBe('orig-x')
+  })
+})

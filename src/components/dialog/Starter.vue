@@ -71,7 +71,7 @@ const dialogTree = computed((): DialogNode[] => [
         type: 'valid' as ButtonType,
         action: () => {
           gameState.setStarterId(s.id)
-          const mon = dex.createShlagemon(s)
+          const mon = dex.createShlagemon(s, false, { source: 'starter' })
           mon.rarityFollowsLevel = true
           mon.rarity = 1
           gameState.setHasPokemon(true)

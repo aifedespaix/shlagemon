@@ -3,6 +3,7 @@ import type { Serializer } from 'pinia-plugin-persistedstate'
 import type { ActiveEffect } from '~/type/effect'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { allShlagemons } from '~/data/shlagemons'
+import { normalizeCaptureOrigin } from './captureOrigin'
 import { baseStats, statWithRarity } from './dexFactory'
 import { deduplicateDex } from './saveFix'
 
@@ -108,6 +109,7 @@ export const shlagedexSerializer: Serializer = {
           rarityFollowsLevel: mon.rarityFollowsLevel ?? false,
           busy: mon.busy ?? false,
           defeatedSpecies: mon.defeatedSpecies ?? [],
+          captureOrigin: normalizeCaptureOrigin(mon.captureOrigin),
         }
       })
       .filter((m): m is DexShlagemon => Boolean(m))
@@ -135,6 +137,7 @@ export const shlagedexSerializer: Serializer = {
           rarityFollowsLevel: activeData.rarityFollowsLevel ?? false,
           busy: activeData.busy ?? false,
           defeatedSpecies: activeData.defeatedSpecies ?? [],
+          captureOrigin: normalizeCaptureOrigin(activeData.captureOrigin),
         }
       }
       else {

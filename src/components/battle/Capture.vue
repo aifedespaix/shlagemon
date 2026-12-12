@@ -60,6 +60,7 @@ const ballStore = useBallStore()
 const captureLimitModal = useCaptureLimitModalStore()
 const audio = useAudioStore()
 const dex = useShlagedexStore()
+const zoneStore = useZoneStore()
 const { t } = useI18n()
 
 const enemyRef = toRef(props, 'enemy')
@@ -357,7 +358,7 @@ function open() {
 
 function finish(success: boolean) {
   if (success && capturedEnemy.value)
-    dex.captureEnemy(capturedEnemy.value)
+    dex.captureEnemy(capturedEnemy.value, { zoneId: zoneStore.currentId })
   capturedEnemy.value = null
   phase.value = 'idle'
   emit('update:state', null)

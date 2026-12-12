@@ -147,7 +147,7 @@ export const useInventoryStore = defineStore('inventory', () => {
         return false
       }
       const base = allShlagemons[Math.floor(Math.random() * allShlagemons.length)]
-      const mon = dex.captureShlagemon(base)
+      const mon = dex.captureShlagemon(base, false, undefined, { source: 'item' })
       notifyAchievement({ type: 'capture', shiny: mon.isShiny })
       remove(id)
       return true

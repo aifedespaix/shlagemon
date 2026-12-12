@@ -1672,6 +1672,16 @@ components:
       firstCatchLabel: Première capture
       obtainedLabel: Obtenu
       setMain: Définir comme principal
+      originLabel: Capturé à
+      originZone: '{zone}'
+      originEvolved: Capturé sous forme de {form} à {zone}
+      originEvolvedSource: 'Obtenu sous forme de {form} : {source}'
+      originUnknown: Origine inconnue
+      source:
+        starter: Cadeau du Professeur
+        egg: Éclos au poulailler
+        gift: Cadeau
+        item: Obtenu grâce à un objet
     DexInfo:
       hp: PV
       attack: Attaque

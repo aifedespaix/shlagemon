@@ -35,6 +35,21 @@ export interface BaseShlagemon {
 
 export type CaptureProfile = 'default' | 'legendary'
 
+/** Hors zone : d'où vient un Shlagémon obtenu autrement qu'en combat sauvage. */
+export type CaptureSource = 'starter' | 'egg' | 'gift' | 'item'
+
+/**
+ * Où a été obtenu le Shlagémon : soit une zone (`zoneId`), soit une source
+ * (`source`). `baseId` est l'espèce telle qu'elle a été obtenue : si elle
+ * diffère de l'espèce actuelle, c'est une évolution. Absent sur les anciennes
+ * sauvegardes (origine inconnue).
+ */
+export interface CaptureOrigin {
+  zoneId?: string
+  source?: CaptureSource
+  baseId?: string
+}
+
 export interface DexShlagemon extends Stats {
   id: string
   /** Potions d'un adversaire de dresseur (jamais sauvegardé). */
@@ -45,6 +60,8 @@ export interface DexShlagemon extends Stats {
    * ISO string representing the first time this Shlagémon was obtained.
    */
   captureDate: string
+  /** Origine de la première capture, conservée à l'évolution. */
+  captureOrigin?: CaptureOrigin
   /**
    * Number of times this Shlagémon has been captured or created via evolution.
    */

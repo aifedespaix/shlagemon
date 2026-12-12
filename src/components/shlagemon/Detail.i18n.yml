@@ -38,6 +38,16 @@ fr:
   equip: Équiper
   history: Historique
   firstCatchLabel: Première capture
+  originLabel: Capturé à
+  originZone: '{zone}'
+  originEvolved: 'Capturé sous forme de {form} à {zone}'
+  originEvolvedSource: 'Obtenu sous forme de {form} : {source}'
+  originUnknown: Origine inconnue
+  source:
+    starter: Cadeau du Professeur
+    egg: Éclos au poulailler
+    gift: Cadeau
+    item: Obtenu grâce à un objet
   obtainedLabel: Obtenu
   setMain: Définir comme principal
 en:
@@ -80,5 +90,15 @@ en:
   equip: Equip
   history: History
   firstCatchLabel: First capture
+  originLabel: Caught at
+  originZone: '{zone}'
+  originEvolved: 'Caught as {form} at {zone}'
+  originEvolvedSource: 'Obtained as {form}: {source}'
+  originUnknown: Unknown origin
+  source:
+    starter: Gift from the Professor
+    egg: Hatched at the hen house
+    gift: Gift
+    item: Obtained with an item
   obtainedLabel: Obtained
   setMain: Set as main
