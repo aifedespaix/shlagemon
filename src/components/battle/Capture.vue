@@ -260,7 +260,11 @@ const tooltipContent = computed(() => ({
   // Sous la languette : au-dessus, elle masquerait le nom et la jauge de la carte.
   placement: 'bottom',
   // Pas d'infobulle pendant la tentative : la carte raconte déjà ce qui se passe.
-  disabled: busy.value,
+  // Surtout pas `disabled` : floating-vue démonte alors ses écouteurs et, une fois
+  // remontés, l'infobulle ne s'affiche plus au survol. On coupe les déclencheurs.
+  triggers: busy.value
+    ? []
+    : ['hover', 'focus', 'touch'],
 }))
 
 /** Publie l'étape en cours à la carte de l'ennemi. */

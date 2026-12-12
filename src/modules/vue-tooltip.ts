@@ -34,6 +34,9 @@ export const install: UserModule = ({ app, isClient }) => {
     instantMove: false,
     // Auto destroy tooltip DOM nodes (ms)
     disposeTimeout: 5000,
+    // Never move focus into the popper: it blurs the hovered/tapped button, and the
+    // `focus` trigger then hides the tooltip right after it appeared (after any click or tap).
+    noAutoFocus: true,
     // Triggers on the popper itself
     popperTriggers: [],
     // Positioning strategy
