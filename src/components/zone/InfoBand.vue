@@ -22,10 +22,10 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
 
 <template>
   <button
+    v-tooltip="t('components.zone.InfoBand.details')"
     type="button"
     class="zone-info"
     :aria-label="`${label}. ${t('components.zone.InfoBand.details')}`"
-    :title="t('components.zone.InfoBand.details')"
     @click="modal.open()"
   >
     <span v-if="total" class="zi-item" :class="{ 'is-done': complete }">
