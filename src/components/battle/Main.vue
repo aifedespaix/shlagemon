@@ -181,9 +181,9 @@ function onCapture() {
 <style scoped>
 /* Rail unique : une seule surface de verre pour dex, titre et victoires. */
 .rail {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   min-height: 34px;
   margin: 6px 6px 0;
@@ -194,8 +194,13 @@ function onCapture() {
   box-shadow: var(--sc-shadow);
   color: var(--sc-fg);
 }
+.rail > .rail-dex {
+  justify-self: start;
+}
+.rail > .rail-wins {
+  justify-self: end;
+}
 .rail .title-text {
-  flex: 1;
   width: auto;
   min-width: 0;
   font-size: 12px;
