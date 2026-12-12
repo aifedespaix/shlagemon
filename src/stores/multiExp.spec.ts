@@ -140,6 +140,19 @@ describe('multi exp store', () => {
     expect(store.members.map(m => m.id)).toEqual(['m0'])
   })
 
+  it('swaps a member for another when the list is full', () => {
+    badges.arena40 = true
+    populate(3)
+    const store = useMultiExpStore()
+    store.add('m0')
+    expect(store.isFull).toBe(true)
+    expect(store.replace('m0', 'm1')).toBe(true)
+    expect(store.members.map(m => m.id)).toEqual(['m1'])
+    expect(store.replace('m0', 'm2')).toBe(false)
+    expect(store.replace('m1', 'm1')).toBe(false)
+    expect(store.replace('m1', 'ghost')).toBe(false)
+  })
+
   it('shares the pool with every member except the active one', async () => {
     badges.arena40 = true
     populate(60)

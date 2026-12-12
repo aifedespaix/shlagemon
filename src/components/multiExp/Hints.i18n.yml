@@ -1,0 +1,26 @@
+fr:
+  group: Lignée et évolution
+  missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
+  complete: Lignée complète
+  newEvolution: 'Évolue en {names} (pas encore possédé) :'
+  ownedEvolution: 'Évolue en {names} (déjà possédé) :'
+  byItem: avec un objet
+  ready: 'niveau {target} atteint, prêt à évoluer'
+  remaining: 'encore {n} niveau, niveau {target} | encore {n} niveaux, niveau {target}'
+  blocked: (évolution désactivée sur ce Shlagémon)
+  itemShort: Objet
+  readyShort: Prêt
+  levelShort: 'Niv. {n}'
+en:
+  group: Line and evolution
+  missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
+  complete: Complete line
+  newEvolution: 'Evolves into {names} (not owned yet):'
+  ownedEvolution: 'Evolves into {names} (already owned):'
+  byItem: with an item
+  ready: 'level {target} reached, ready to evolve'
+  remaining: '{n} more level, level {target} | {n} more levels, level {target}'
+  blocked: (evolution disabled on this Shlagémon)
+  itemShort: Item
+  readyShort: Ready
+  levelShort: 'Lv. {n}'

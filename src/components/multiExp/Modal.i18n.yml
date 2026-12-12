@@ -14,6 +14,14 @@ fr:
   done: Objectif atteint
   todo: Objectif en cours
   pickerTitle: 'Multi-EXP : {count} / {slots}'
+  sortByEvolution: Évolution proche d'abord
+  legend: Légende
+  legends:
+    missing: Nombre de formes de la lignée pas encore possédées
+    complete: Lignée complète, rien à chercher
+    new: "Va évoluer en une espèce que tu n'as pas : à garder"
+    owned: 'Son évolution est déjà possédée (pointillés) : tu peux le retirer'
+    item: Évolue avec un objet (éclair)
   objectives:
     captures: 'Posséder {n} Shlagémons'
     kings: 'Battre {n} rois'
@@ -36,6 +44,14 @@ en:
   done: Objective complete
   todo: Objective in progress
   pickerTitle: 'Multi-EXP: {count} / {slots}'
+  sortByEvolution: Closest evolution first
+  legend: Legend
+  legends:
+    missing: Forms of the line you don't own yet
+    complete: Complete line, nothing left to find
+    new: "Will evolve into a species you don't own: keep it"
+    owned: 'Its evolution is already owned (dashed): you can remove it'
+    item: Evolves with an item (bolt)
   objectives:
     captures: 'Own {n} Shlagémons'
     kings: 'Defeat {n} kings'

@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { getArena } from '~/data/arenas'
 import { multiExp as multiExpItem } from '~/data/items'
+import { getMultiExpHint, multiExpHintRank } from '~/utils/multiExpHint'
 
 /**
  * Manage the Multi-EXP list: who shares the XP, how much each gets, and the
@@ -14,6 +15,20 @@ const { t } = useI18n()
 
 const detailModal = useDexDetailModalStore()
 const showPicker = ref(false)
+const lineage = useLineageStore()
+/** Ordre d'affichage : celui de la liste, ou les évolutions les plus proches d'abord. */
+const sortByEvolution = ref(false)
+const legendOpen = ref(false)
+
+const rows = computed(() => {
+  const list = store.members.map(mon => ({
+    mon,
+    rank: multiExpHintRank(getMultiExpHint(mon, lineage.ownedIds, lineage.statusOf(mon.base.id))),
+  }))
+  return sortByEvolution.value
+    ? [...list].sort((a, b) => a.rank - b.rank)
+    : list
+})
 
 const memberIds = computed(() => store.members.map(m => m.id))
 const freeSlots = computed(() => Math.max(0, store.slots - store.members.length))
@@ -36,6 +51,39 @@ function objectiveLabel(objective: typeof store.objectives[number]) {
       : '',
   })
 }
+
+const legendItems = computed(() => [
+  {
+    key: 'missing',
+    cls: 'pill-missing',
+    icon: 'i-carbon:catalog',
+    text: '2',
+  },
+  {
+    key: 'complete',
+    cls: 'pill-complete',
+    icon: 'i-carbon:checkmark-filled',
+    text: '',
+  },
+  {
+    key: 'new',
+    cls: 'pill-new',
+    icon: 'i-carbon:arrow-up',
+    text: t('components.multiExp.Hints.levelShort', { n: 'N' }),
+  },
+  {
+    key: 'owned',
+    cls: 'pill-owned',
+    icon: 'i-carbon:copy',
+    text: t('components.multiExp.Hints.levelShort', { n: 'N' }),
+  },
+  {
+    key: 'item',
+    cls: 'pill-new',
+    icon: 'i-carbon:flash',
+    text: t('components.multiExp.Hints.itemShort'),
+  },
+])
 
 function onPick(mon: DexShlagemon) {
   store.toggle(mon.id)
@@ -61,13 +109,43 @@ function onPick(mon: DexShlagemon) {
             {{ t('components.multiExp.Modal.share', { share }) }}
           </template>
         </p>
+        <div v-if="store.members.length > 1" class="flex items-center justify-between gap-2">
+          <UiButton
+            size="xs"
+            variant="ghost"
+            :aria-pressed="sortByEvolution"
+            @click="sortByEvolution = !sortByEvolution"
+          >
+            <span :class="sortByEvolution ? 'i-carbon:checkbox-checked-filled' : 'i-carbon:checkbox'" aria-hidden="true" />
+            {{ t('components.multiExp.Modal.sortByEvolution') }}
+          </UiButton>
+          <UiButton
+            size="xs"
+            variant="ghost"
+            :aria-expanded="legendOpen"
+            @click="legendOpen = !legendOpen"
+          >
+            <span class="i-carbon:information" aria-hidden="true" />
+            {{ t('components.multiExp.Modal.legend') }}
+          </UiButton>
+        </div>
+        <ul
+          v-if="legendOpen && store.members.length"
+          class="flex flex-col gap-1 rounded-lg bg-gray-100 p-2 text-xs dark:bg-white/5"
+          :aria-label="t('components.multiExp.Modal.legend')"
+        >
+          <li v-for="item in legendItems" :key="item.key" class="flex items-center gap-2">
+            <span class="legend-pill" :class="item.cls"><span :class="item.icon" aria-hidden="true" />{{ item.text }}</span>
+            <span>{{ t(`components.multiExp.Modal.legends.${item.key}`) }}</span>
+          </li>
+        </ul>
         <ul
           v-if="store.members.length"
-          class="max-h-56 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
+          class="max-h-72 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
           :aria-label="t('components.multiExp.Modal.listTitle')"
         >
           <li
-            v-for="mon in store.members"
+            v-for="{ mon } in rows"
             :key="mon.id"
             class="flex items-center gap-2 border border-gray-200 rounded-lg px-2 py-1 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
@@ -85,6 +163,7 @@ function onPick(mon: DexShlagemon) {
                 <span v-if="mon.id === dex.activeShlagemon?.id" class="truncate text-xs opacity-75">
                   {{ t('components.multiExp.Modal.active') }}
                 </span>
+                <MultiExpHints :mon="mon" class="mt-0.5" />
               </span>
               <span class="shrink-0 whitespace-nowrap text-sm tabular-nums">{{ t('components.multiExp.Modal.level', { lvl: mon.lvl }) }}</span>
             </button>
@@ -145,3 +224,51 @@ function onPick(mon: DexShlagemon) {
     @select="onPick"
   />
 </template>
+
+<style scoped>
+.legend-pill {
+  display: inline-flex;
+  min-width: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.pill-missing {
+  background: rgb(217 119 6 / 0.16);
+  color: rgb(180 83 9);
+}
+.pill-complete {
+  background: rgb(5 150 105 / 0.16);
+  color: rgb(4 120 87);
+}
+.pill-new {
+  background: rgb(5 150 105);
+  color: #fff;
+}
+.pill-owned {
+  border: 1px dashed rgb(107 114 128);
+  color: rgb(75 85 99);
+}
+.dark .pill-missing {
+  background: rgb(217 119 6 / 0.25);
+  color: rgb(252 211 77);
+}
+.dark .pill-complete {
+  background: rgb(5 150 105 / 0.25);
+  color: rgb(110 231 183);
+}
+.dark .pill-new {
+  background: rgb(16 185 129);
+  color: rgb(2 44 34);
+}
+.dark .pill-owned {
+  border-color: rgb(156 163 175);
+  color: rgb(209 213 219);
+}
+</style>

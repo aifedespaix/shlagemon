@@ -18,14 +18,12 @@ const { t } = useI18n()
 const developer = useDeveloperStore()
 const store = useShlagedexStore()
 const disease = useDiseaseStore()
-const multiExp = useMultiExpStore()
 const showConfirm = ref(false)
 
 const MAX_LEVEL = 100
 
 const isActive = computed(() => !!props.mon && props.mon.id === store.activeShlagemon?.id)
 const isSick = computed(() => disease.active && isActive.value)
-const inMultiExp = computed(() => !!props.mon && multiExp.isMember(props.mon.id))
 const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL)
 const xpMax = computed(() => xpForLevel(props.mon?.lvl ?? 1))
 
@@ -76,9 +74,6 @@ function confirmRelease() {
           <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
             <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
           </ShlagemonDetailChip>
-          <ShlagemonDetailChip v-if="inMultiExp" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">
-            <span i-carbon-growth /> {{ t('components.shlagemon.Detail.multiExp') }}
-          </ShlagemonDetailChip>
           <ShlagemonDetailChip v-if="isSick" tone="bg-red-500/15 text-red-700 dark:text-red-300">
             <span i-carbon-warning /> {{ t('components.shlagemon.Detail.sick') }}
           </ShlagemonDetailChip>
@@ -86,6 +81,7 @@ function confirmRelease() {
             <span i-carbon-time /> {{ t('components.shlagemon.Detail.busy') }}
           </ShlagemonDetailChip>
         </ShlagemonDetailVisual>
+        <MultiExpDetailAction :mon="mon" class="order-1 sm:order-none" />
         <ShlagemonDetailHeldItem :mon="mon" editable class="order-5 sm:order-none" />
         <ShlagemonDetailHistory :mon="mon" class="order-6 sm:order-none" />
       </div>

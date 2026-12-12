@@ -1,0 +1,30 @@
+fr:
+  member: Dans le Multi-EXP
+  remove: 'Retirer {name} du Multi-EXP'
+  removeShort: Retirer
+  add: 'Ajouter {name} au Multi-EXP'
+  swap: 'Multi-EXP plein : choisir qui remplacer par {name}'
+  addShort: Ajouter au Multi-EXP
+  full: Multi-EXP plein
+  fullHint: Touche pour choisir qui remplacer
+  slots: '{n} place(s) libre(s)'
+  swapTitle: Multi-EXP plein
+  swapText: 'Qui remplacer par {name} ? Compare les pastilles : garde ceux dont l''évolution est nouvelle.'
+  swapOut: 'Remplacer {out} par {name}'
+  swapped: '{name} remplace {out} dans le Multi-EXP'
+  manage: Gérer la liste
+en:
+  member: In the Multi-EXP
+  remove: 'Remove {name} from the Multi-EXP'
+  removeShort: Remove
+  add: 'Add {name} to the Multi-EXP'
+  swap: 'Multi-EXP full: choose who {name} replaces'
+  addShort: Add to Multi-EXP
+  full: Multi-EXP full
+  fullHint: Tap to choose who to replace
+  slots: '{n} free slot(s)'
+  swapTitle: Multi-EXP full
+  swapText: 'Who should {name} replace? Compare the pills: keep those whose evolution is new.'
+  swapOut: 'Replace {out} with {name}'
+  swapped: '{name} replaces {out} in the Multi-EXP'
+  manage: Manage the list

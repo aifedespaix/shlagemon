@@ -1905,9 +1905,45 @@ components:
         shiny: Own {n} shiny Shlagémons
       freeSlots: "{n} free slot(s)"
       openDetail: Open {name} details
+      sortByEvolution: Closest evolution first
+      legend: Legend
+      legends:
+        missing: Forms of the line you don't own yet
+        complete: Complete line, nothing left to find
+        new: "Will evolve into a species you don't own: keep it"
+        owned: "Its evolution is already owned (dashed): you can remove it"
+        item: Evolves with an item (bolt)
     Badges:
       active: "{n} Shlagémon(s) with Multi-EXP active"
       free: "{n} free slot(s)"
+    DetailAction:
+      member: In the Multi-EXP
+      remove: Remove {name} from the Multi-EXP
+      removeShort: Remove
+      add: Add {name} to the Multi-EXP
+      swap: "Multi-EXP full: choose who {name} replaces"
+      addShort: Add to Multi-EXP
+      full: Multi-EXP full
+      fullHint: Tap to choose who to replace
+      slots: "{n} free slot(s)"
+      swapTitle: Multi-EXP full
+      swapText: "Who should {name} replace? Compare the pills: keep those whose evolution is new."
+      swapOut: Replace {out} with {name}
+      swapped: "{name} replaces {out} in the Multi-EXP"
+      manage: Manage the list
+    Hints:
+      group: Line and evolution
+      missing: "Incomplete line: {n} form missing | Incomplete line: {n} forms missing"
+      complete: Complete line
+      newEvolution: "Evolves into {names} (not owned yet):"
+      ownedEvolution: "Evolves into {names} (already owned):"
+      byItem: with an item
+      ready: level {target} reached, ready to evolve
+      remaining: "{n} more level, level {target} | {n} more levels, level {target}"
+      blocked: (evolution disabled on this Shlagémon)
+      itemShort: Item
+      readyShort: Ready
+      levelShort: Lv. {n}
   bar:
     PatronCard:
       tip: Tip for you

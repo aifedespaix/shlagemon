@@ -145,6 +145,18 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     memberIds.value = memberIds.value.filter(m => m !== id)
   }
 
+  /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
+  function replace(outId: string, inId: string) {
+    if (!unlocked.value || !isMember(outId) || isMember(inId))
+      return false
+    if (!dex.shlagemons.some(m => m.id === inId))
+      return false
+    memberIds.value = members.value.map(m => m.id === outId
+      ? inId
+      : m.id)
+    return true
+  }
+
   function toggle(id: string) {
     if (isMember(id)) {
       remove(id)
@@ -247,6 +259,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     isMember,
     add,
     remove,
+    replace,
     toggle,
     distribute,
     migrateLegacy,
