@@ -59,16 +59,17 @@ function handleActivate(mon: DexShlagemon) {
 </script>
 
 <template>
-  <UiModal v-model="open" size="lg" :title="title">
-    <div class="flex flex-col gap-2">
+  <UiModal v-model="open" size="lg" fill :title="title" content-padding="none">
+    <!-- Hauteur fixe (fill) : la modale ne rétrécit pas quand la liste se vide. Recherche et tri restent fixes, seule la liste défile. -->
+    <div class="min-h-0 flex flex-1 flex-col gap-2 px-4 pb-4 pt-2">
       <slot name="header" />
 
-      <p v-if="locked" class="text-center text-sm">
+      <p v-if="locked" class="shrink-0 text-center text-sm">
         {{ t('components.shlagemon.SelectModal.locked') }}
       </p>
       <ShlagemonListGeneric
         v-if="dex.shlagemons.length"
-        class="flex flex-1 flex-col"
+        class="min-h-0 flex-1"
         :highlight-ids="selectedIds"
         :disabled-ids="disabledIds"
         :locked="locked"
@@ -76,7 +77,7 @@ function handleActivate(mon: DexShlagemon) {
         @select="handleSelect"
         @activate="handleActivate"
       />
-      <p v-else class="text-center text-sm">
+      <p v-else class="m-auto text-center text-sm">
         {{ t('components.shlagemon.SelectModal.noAvailable') }}
       </p>
       <slot />

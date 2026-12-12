@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { reactive, ref } from 'vue'
+import { nextTick, reactive, ref } from 'vue'
 
 import ListGeneric from './ListGeneric.vue'
 
@@ -124,5 +124,46 @@ describe('listGeneric', () => {
     })
     expect(wrapper.find('[aria-label="components.shlagemon.ListGeneric.sortBy"]').exists()).toBe(false)
     expect(wrapper.text()).toContain('0 / ')
+  })
+
+  it('filters by name ignoring accents after the typing pause', async () => {
+    vi.useFakeTimers()
+    const a = createMon('a')
+    const b = createMon('b')
+    a.base = { ...a.base, id: 'ba', name: 'Évoli' }
+    b.base = { ...b.base, id: 'bb', name: 'Salamèche' }
+    shlagemons.value = [a, b]
+    filterStore.search = ''
+    const wrapper = mount(ListGeneric, {
+      global: { stubs },
+    })
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(2)
+
+    filterStore.search = 'evo'
+    await nextTick()
+    // Filtrage différé : la liste ne bouge pas pendant la frappe.
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(2)
+    await vi.advanceTimersByTimeAsync(200)
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(1)
+
+    filterStore.search = 'zzz'
+    await vi.advanceTimersByTimeAsync(200)
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(0)
+    expect(wrapper.find('[role="status"]').exists()).toBe(true)
+
+    // Effacer est immédiat.
+    filterStore.search = ''
+    await nextTick()
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(2)
+    filterStore.search = ''
+    vi.useRealTimers()
+  })
+
+  it('renders cards progressively, not all at once', () => {
+    shlagemons.value = Array.from({ length: 200 }, (_, i) => createMon(`m${i}`))
+    const wrapper = mount(ListGeneric, {
+      global: { stubs },
+    })
+    expect(wrapper.findAll('[role="option"]').length).toBeLessThan(200)
   })
 })

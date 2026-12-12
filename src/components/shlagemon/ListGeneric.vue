@@ -37,7 +37,7 @@ const emit = defineEmits<{
   (e: 'activate', mon: DexShlagemon): void
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const filter = useDexFilterStore()
 const multiExpStore = useMultiExpStore()
@@ -113,57 +113,92 @@ const sortOptions = [
   },
 ] as const
 
-const displayedMons = computed(() => {
-  const query = filter.search.trim().toLowerCase()
-  const filtered: DexShlagemon[] = []
-  for (const mon of dex.shlagemons) {
-    if (query && !t(mon.base.name).toLowerCase().includes(query))
-      continue
-    filtered.push(mon)
+/** Retire accents et casse : « Évoli » se trouve en tapant « evo ». */
+function normalize(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+/**
+ * Index de recherche : nom affiché + nom normalisé, calculés une seule fois par
+ * espèce (et par langue) au lieu de `t()` à chaque frappe et à chaque comparaison de tri.
+ */
+let nameIndex = new Map<string, { label: string, norm: string }>()
+watch(() => locale?.value, () => {
+  nameIndex = new Map()
+}, { flush: 'sync' })
+function nameOf(mon: DexShlagemon) {
+  const key = mon.base.id
+  let entry = nameIndex.get(key)
+  if (!entry) {
+    const label = t(mon.base.name)
+    entry = {
+      label,
+      norm: normalize(label),
+    }
+    nameIndex.set(key, entry)
   }
+  return entry
+}
+
+/**
+ * Requête de recherche : la saisie reste instantanée dans le champ, mais le
+ * filtrage de la liste attend une courte pause de frappe. Effacer est immédiat.
+ */
+const SEARCH_DELAY_MS = 150
+const rawQuery = computed(() => normalize(filter.search.trim()))
+const delayedQuery = refDebounced(rawQuery, SEARCH_DELAY_MS)
+const query = computed(() => rawQuery.value ? delayedQuery.value : '')
+
+/**
+ * Liste triée et groupée (actif, puis nouveaux/surlignés, puis le reste).
+ * Ne dépend pas de la recherche : taper ne relance donc jamais le tri.
+ */
+const sortedMons = computed(() => {
+  void locale?.value
+  const sorted: DexShlagemon[] = [...dex.shlagemons]
   switch (filter.sortBy) {
     case 'level':
-      filtered.sort((a, b) => a.lvl - b.lvl)
+      sorted.sort((a, b) => a.lvl - b.lvl)
       break
     case 'rarity':
-      filtered.sort((a, b) => a.rarity - b.rarity)
+      sorted.sort((a, b) => a.rarity - b.rarity)
       break
     case 'legendary':
-      filtered.sort((a, b) => Number(a.base.speciality === 'legendary') - Number(b.base.speciality === 'legendary'))
+      sorted.sort((a, b) => Number(a.base.speciality === 'legendary') - Number(b.base.speciality === 'legendary'))
       break
     case 'shiny':
-      filtered.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
+      sorted.sort((a, b) => Number(a.isShiny) - Number(b.isShiny))
       break
     case 'item':
-      filtered.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))
+      sorted.sort((a, b) => Number(hasItemOrMultiExp(a)) - Number(hasItemOrMultiExp(b)))
       break
     case 'attack':
-      filtered.sort((a, b) => a.attack - b.attack)
+      sorted.sort((a, b) => a.attack - b.attack)
       break
     case 'defense':
-      filtered.sort((a, b) => a.defense - b.defense)
+      sorted.sort((a, b) => a.defense - b.defense)
       break
     case 'count':
-      filtered.sort((a, b) => a.captureCount - b.captureCount)
+      sorted.sort((a, b) => a.captureCount - b.captureCount)
       break
     case 'date':
-      filtered.sort((a, b) => new Date(a.captureDate).getTime() - new Date(b.captureDate).getTime())
+      sorted.sort((a, b) => new Date(a.captureDate).getTime() - new Date(b.captureDate).getTime())
       break
     case 'name':
-      filtered.sort((a, b) => t(a.base.name).localeCompare(t(b.base.name)))
+      sorted.sort((a, b) => nameOf(a).label.localeCompare(nameOf(b).label))
       break
     case 'type':
-      filtered.sort((a, b) => (a.base.types[0]?.name || '').localeCompare(b.base.types[0]?.name || ''))
+      sorted.sort((a, b) => (a.base.types[0]?.name || '').localeCompare(b.base.types[0]?.name || ''))
       break
     case 'evolution':
-      filtered.sort((a, b) => evolutionDistance(a) - evolutionDistance(b))
+      sorted.sort((a, b) => evolutionDistance(a) - evolutionDistance(b))
       break
     case 'lineage':
-      filtered.sort((a, b) => lineageRank(a) - lineageRank(b))
+      sorted.sort((a, b) => lineageRank(a) - lineageRank(b))
       break
   }
   if (!filter.sortAsc)
-    filtered.reverse()
+    sorted.reverse()
 
   const activeId = props.activeId
   const highlightSet = new Set(props.highlightIds)
@@ -172,7 +207,7 @@ const displayedMons = computed(() => {
   const highlights: DexShlagemon[] = []
   const others: DexShlagemon[] = []
 
-  for (const mon of filtered) {
+  for (const mon of sorted) {
     if (activeId && mon.id === activeId) {
       active.push(mon)
     }
@@ -189,6 +224,45 @@ const displayedMons = computed(() => {
     ...highlights,
     ...others,
   ]
+})
+
+/** Liste filtrée par la recherche (l'ordre du tri est conservé). */
+const displayedMons = computed(() => {
+  const q = query.value
+  if (!q)
+    return sortedMons.value
+  return sortedMons.value.filter(mon => nameOf(mon).norm.includes(q))
+})
+
+/**
+ * Rendu progressif : seules les premières cartes sont montées, la suite arrive
+ * en défilant. Monter des centaines de cartes d'un coup (images, types,
+ * mises en page) est ce qui gelait l'écran à chaque frappe.
+ */
+const RENDER_STEP = 40
+const renderLimit = ref(RENDER_STEP)
+const visibleMons = computed(() => displayedMons.value.slice(0, renderLimit.value))
+const hasMore = computed(() => renderLimit.value < displayedMons.value.length)
+const sentinel = ref<HTMLElement | null>(null)
+const { pause: pauseSentinel, resume: resumeSentinel } = useIntersectionObserver(
+  sentinel,
+  ([entry]) => {
+    if (!entry?.isIntersecting)
+      return
+    renderLimit.value += RENDER_STEP
+    // Ré-observe après le rendu : si la sentinelle est encore visible, on continue.
+    pauseSentinel()
+    nextTick(resumeSentinel)
+  },
+  { rootMargin: '300px' },
+)
+// Nouvelle recherche ou nouveau tri : on repart du haut de la liste.
+watch([
+  query,
+  () => filter.sortBy,
+  () => filter.sortAsc,
+], () => {
+  renderLimit.value = RENDER_STEP
 })
 
 /** Espèce seule : -1 ; lignée complète : 0 ; sinon le nombre de formes manquantes. */
@@ -297,7 +371,7 @@ watch(
     </template>
 
     <template #content>
-      <TransitionGroup name="fade-list" tag="div" class="grid grid-cols-1 gap-1">
+      <div class="grid grid-cols-1 gap-1">
         <slot name="content-top" />
         <div v-if="isLegendaryBattle" class="col-span-1">
           <UiInfo color="warning">
@@ -308,7 +382,7 @@ watch(
           </UiInfo>
         </div>
         <ShlagemonListItem
-          v-for="mon in displayedMons"
+          v-for="mon in visibleMons"
           :key="mon.id"
           :mon="mon"
           :is-active="isActive(mon)"
@@ -320,30 +394,17 @@ watch(
           @click="() => handleSelect(mon)"
           @activate="() => handleActivate(mon)"
         />
-      </TransitionGroup>
+      </div>
+      <!-- Sentinelle : déclenche le rendu des cartes suivantes en défilant -->
+      <div v-if="hasMore" ref="sentinel" class="h-px shrink-0" aria-hidden="true" />
+      <!-- Aucun résultat : centré dans l'espace (la modale garde sa taille) -->
+      <p
+        v-if="!displayedMons.length"
+        class="my-auto py-8 text-center text-sm opacity-70"
+        role="status"
+      >
+        {{ t('components.shlagemon.ListGeneric.noResult') }}
+      </p>
     </template>
   </LayoutScrollablePanel>
 </template>
-
-<style scoped>
-:deep(.fade-list-move) {
-  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-:deep(.fade-list-enter-active),
-:deep(.fade-list-leave-active) {
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
-}
-:deep(.fade-list-enter-from),
-:deep(.fade-list-leave-to) {
-  opacity: 0;
-  transform: translateY(12px) scale(0.98);
-}
-
-:deep(.fade-list-leave-active) {
-  position: absolute;
-  width: 100%;
-}
-</style>

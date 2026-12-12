@@ -1,8 +1,10 @@
 fr:
+  xp: Expérience
   shiny: Shiny
   legendary: Légendaire
   implants: '{n} niveaux d''implants (Giga-Usine)'
 en:
+  xp: Experience
   shiny: Shiny
   legendary: Legendary
   implants: '{n} implant levels (Gigafactory)'

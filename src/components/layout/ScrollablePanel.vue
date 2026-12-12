@@ -21,7 +21,7 @@ defineExpose({ scrollToTop })
     </div>
     <div
       ref="contentRef"
-      class="tiny-scrollbar flex flex-col gap-1 overflow-x-hidden overflow-y-auto p-1"
+      class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1"
     >
       <slot name="content" />
     </div>

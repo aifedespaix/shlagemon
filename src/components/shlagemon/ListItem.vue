@@ -2,6 +2,7 @@
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp as multiExpItem } from '~/data/items'
+import { xpForLevel } from '~/utils/dexFactory'
 import { implantTotal } from '~/utils/implants'
 
 const _props = defineProps({
@@ -14,6 +15,7 @@ const _props = defineProps({
   showCheckbox: { type: Boolean, default: false },
 })
 const emit = defineEmits(['click', 'activate'])
+const MAX_LEVEL = 100
 const { t } = useI18n()
 const multiExpStore = useMultiExpStore()
 /** Le Shlagémon partage l'XP via le Multi-EXP : affiché comme un objet équipé. */
@@ -22,6 +24,17 @@ const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMemb
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
 /** Implant levels bought at the Giga-Usine, shown as a small cog badge. */
 const implants = computed(() => implantTotal(_props.mon.implants))
+
+/** Progression d'XP vers le niveau suivant, 0–100 (barre pleine au niveau max, comme ailleurs). */
+const xpPercent = computed(() => {
+  const { lvl, xp } = _props.mon
+  if (lvl >= MAX_LEVEL)
+    return 100
+  const max = xpForLevel(lvl)
+  return max > 0
+    ? Math.min(100, Math.max(0, (xp / max) * 100))
+    : 0
+})
 
 const itemClass = computed(() => {
   const { isActive, isHighlighted, mon } = _props
@@ -54,6 +67,17 @@ const itemClass = computed(() => {
       class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gray-300/60 dark:bg-gray-700/60"
     >
       <UiHourglass :animated="true" class="text-gray-700 dark:text-gray-300" />
+    </div>
+    <!-- Fine barre d'XP tout en bas de la carte, sans valeurs (plate, comme celle des cartes de combat) -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden rounded-b-[7px] bg-violet-500/15"
+      role="progressbar"
+      :aria-label="t('components.shlagemon.ListItem.xp')"
+      :aria-valuemin="0"
+      :aria-valuemax="100"
+      :aria-valuenow="Math.round(xpPercent)"
+    >
+      <div class="h-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
     <!-- Image Shlagemon, carré, prend toute la hauteur -->
     <template #left>
