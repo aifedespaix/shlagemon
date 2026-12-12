@@ -5,8 +5,6 @@ import { storeToRefs } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
 import ZoneActions from '../village/ZoneActions.vue'
 
-const layout = useLayoutStore()
-
 const zone = useZoneStore()
 const panel = useMainPanelStore()
 const mini = useMiniGameStore()
@@ -121,12 +119,11 @@ function onPoi(poi: VillagePOI) {
   }
 }
 
-/** Leaving a village lands on its wild zone, with the map open to choose where to go. */
+/** Leaving a village drops the player into its adjacent wild zone, in combat, without opening the map. */
 function leaveVillage() {
   if (zone.current.attachedTo)
     zone.setZone(zone.current.attachedTo)
   panel.showBattle()
-  layout.openMap()
 }
 </script>
 
