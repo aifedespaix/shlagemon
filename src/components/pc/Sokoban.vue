@@ -106,15 +106,15 @@ function onKeydown(event: KeyboardEvent) {
     </div>
 
     <div
-      class="grid aspect-square max-w-[19rem] w-full select-none overflow-hidden rounded-lg bg-stone-300 dark:bg-stone-700"
-      :style="{ gridTemplateColumns: `repeat(${room.width}, minmax(0, 1fr))` }"
+      class="grid aspect-square max-w-[19rem] w-full shrink-0 select-none overflow-hidden rounded-lg bg-stone-300 dark:bg-stone-700"
+      :style="{ gridTemplateColumns: `repeat(${room.width}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${room.height}, minmax(0, 1fr))` }"
       role="group"
       :aria-label="t('components.pc.Sokoban.board')"
     >
       <div
         v-for="(wall, i) in room.walls"
         :key="i"
-        class="relative flex items-center justify-center"
+        class="relative min-h-0 min-w-0 flex items-center justify-center"
         :class="wall ? 'bg-stone-700 dark:bg-stone-950' : 'border border-stone-400/50 dark:border-stone-600/60'"
         @click="onCell(i)"
       >

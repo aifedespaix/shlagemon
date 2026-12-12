@@ -145,8 +145,8 @@ function label(i: number): string {
     <PcGameLevelPicker game="sudoku" :model-value="level" :labels="levelLabels" class="max-w-md shrink-0" @update:model-value="start" />
 
     <div
-      class="grid aspect-square max-w-[22rem] w-full select-none border-2 border-gray-700 bg-white dark:border-gray-300 dark:bg-gray-900"
-      style="grid-template-columns: repeat(9, minmax(0, 1fr))"
+      class="grid aspect-square max-w-[22rem] w-full shrink-0 select-none border-2 border-gray-700 bg-white dark:border-gray-300 dark:bg-gray-900"
+      style="grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr))"
       role="grid"
       :aria-label="t('components.pc.Sudoku.grid')"
     >
@@ -155,7 +155,7 @@ function label(i: number): string {
         :key="i"
         type="button"
         role="gridcell"
-        class="relative min-w-0 flex items-center justify-center p-0 text-lg font-bold leading-none sm:text-xl focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
+        class="relative size-full min-h-0 min-w-0 flex items-center justify-center overflow-hidden p-0 text-lg font-bold leading-none sm:text-xl focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
         :class="[
           edge(i),
           selected === i ? 'bg-blue-200 dark:bg-blue-900' : related(i) ? 'bg-blue-50 dark:bg-gray-800' : v && v === selectedDigit ? 'bg-blue-100 dark:bg-blue-950' : '',

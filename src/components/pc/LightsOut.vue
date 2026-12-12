@@ -72,8 +72,8 @@ function label(index: number): string {
     </div>
 
     <div
-      class="grid aspect-square max-w-[19rem] w-full gap-1.5 rounded-lg bg-gray-900 p-2"
-      :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }"
+      class="grid aspect-square max-w-[19rem] w-full shrink-0 gap-1.5 rounded-lg bg-gray-900 p-2"
+      :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size}, minmax(0, 1fr))` }"
       role="group"
       :aria-label="t('components.pc.LightsOut.board')"
     >
@@ -81,7 +81,7 @@ function label(index: number): string {
         v-for="(on, i) in lights"
         :key="i"
         type="button"
-        class="rounded-md transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white"
+        class="min-h-0 min-w-0 rounded-md transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white"
         :class="on ? 'bg-amber-300 shadow-[0_0_10px_rgb(252_211_77/0.8)]' : 'bg-gray-700 hover:bg-gray-600'"
         :aria-label="label(i)"
         :aria-pressed="on"

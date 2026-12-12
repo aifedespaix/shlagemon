@@ -156,8 +156,8 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
     </div>
 
     <div
-      class="grid aspect-square max-w-[22rem] w-full select-none overflow-hidden border-2 border-gray-700 dark:border-gray-300"
-      style="grid-template-columns: repeat(8, minmax(0, 1fr))"
+      class="grid aspect-square max-w-[22rem] w-full shrink-0 select-none overflow-hidden border-2 border-gray-700 dark:border-gray-300"
+      style="grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr))"
       role="grid"
       :aria-label="t('components.pc.Chess.board')"
     >
@@ -166,7 +166,7 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
         :key="i"
         type="button"
         role="gridcell"
-        class="relative min-w-0 flex items-center justify-center p-0 text-[clamp(18px,6.2vw,34px)] leading-none focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
+        class="relative size-full min-h-0 min-w-0 flex items-center justify-center overflow-hidden p-0 text-[clamp(18px,6.2vw,34px)] leading-none focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
         :class="[
           (Math.floor(i / 8) + i) % 2 ? 'bg-emerald-700 dark:bg-emerald-900' : 'bg-amber-100 dark:bg-amber-200',
           selected === i ? 'ring-4 ring-inset ring-blue-500' : '',

@@ -160,7 +160,7 @@ function spot(cell: number) {
       role="group"
       :aria-label="t('components.pc.Ricochet.board')"
     >
-      <div class="grid h-full w-full" :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }">
+      <div class="grid h-full w-full" :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size}, minmax(0, 1fr))` }">
         <div
           v-for="cell in size * size"
           :key="cell"
