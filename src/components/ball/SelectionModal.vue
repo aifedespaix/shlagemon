@@ -98,7 +98,7 @@ watch(() => ballStore.isVisible, async (visible) => {
             </span>
           </span>
           <span class="flex shrink-0 flex-col items-end">
-            <span class="text-lg font-bold tabular-nums" :title="formatExact(ball.qty, locale)">
+            <span v-tooltip="formatExact(ball.qty, locale)" class="text-lg font-bold tabular-nums">
               ×{{ formatCompact(ball.qty, locale) }}
             </span>
             <span

@@ -13,11 +13,11 @@ const emit = defineEmits<{ (e: 'click', event: MouseEvent): void }>()
 
 <template>
   <UiButton
+    v-tooltip="label"
     variant="ghost"
     tone="neutral"
     native-type="button"
     :aria-label="label"
-    :title="label"
     class="panel-close shrink-0 -my-1.5"
     @pointerdown.stop
     @click.stop="emit('click', $event)"

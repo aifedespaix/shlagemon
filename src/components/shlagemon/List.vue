@@ -220,8 +220,8 @@ watch(
             :options="sortOptions"
           />
           <span
+            v-tooltip="t('components.shlagemon.ListGeneric.missingHint')"
             class="ml-auto select-none text-xs font-mono opacity-70"
-            :title="t('components.shlagemon.ListGeneric.missingHint')"
             @contextmenu.prevent="useDexMissingModalStore().open()"
           >
             {{ displayedMons.length }} / {{ props.mons.length }}

@@ -711,9 +711,9 @@ const trashRefused = ref(false)
             :aria-label="t('components.pc.Player.tray.playing', { title: music.current.title })"
           >
             <button
+              v-tooltip="t('components.pc.Player.tray.open')"
               type="button"
               class="max-w-28 flex items-center gap-1 truncate rounded px-1 py-1 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
-              :title="t('components.pc.Player.tray.open')"
               @click="openApp('player')"
             >
               <span class="i-mdi:headphones h-4 w-4 shrink-0 text-[#2be06a]" aria-hidden="true" />
@@ -738,16 +738,16 @@ const trashRefused = ref(false)
           </div>
           <span
             v-if="bar.drunkLevel > 0"
+            v-tooltip="t('components.pc.Screen.drunk', { level: drunkLabel })"
             class="flex items-center gap-1 px-1 py-0.5"
-            :title="t('components.pc.Screen.drunk', { level: drunkLabel })"
             role="img"
             :aria-label="t('components.pc.Screen.drunk', { level: drunkLabel })"
           >
             <span class="i-game-icons:beer-stein h-4 w-4 text-amber-400" aria-hidden="true" />
             <span class="hidden sm:inline">{{ drunkLabel }}</span>
           </span>
-          <span class="i-carbon:wifi h-4 w-4" :title="t('components.pc.Screen.wifi')" role="img" :aria-label="t('components.pc.Screen.wifi')" />
-          <time class="flex flex-col items-end leading-tight tabular-nums" :title="date">
+          <span v-tooltip="t('components.pc.Screen.wifi')" class="i-carbon:wifi h-4 w-4" role="img" :aria-label="t('components.pc.Screen.wifi')" />
+          <time v-tooltip="date" class="flex flex-col items-end leading-tight tabular-nums">
             <span>{{ clock }}</span>
             <span class="hidden text-[10px] opacity-75 sm:inline">{{ date }}</span>
           </time>

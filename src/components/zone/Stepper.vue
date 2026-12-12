@@ -69,11 +69,11 @@ function openMap(): void {
     <!-- Far left: back. Far right: forward. The name sits in the middle, the little icons balance on each side of it. -->
     <button
       v-if="travelling"
+      v-tooltip="prevLabel"
       type="button"
       class="zs-step zs-prev"
       :class="{ 'zs-off': !prev || busy }"
       :aria-label="prevLabel"
-      :title="prevLabel"
       :aria-disabled="!prev || busy"
       @click="step('prev')"
     >
@@ -85,15 +85,15 @@ function openMap(): void {
       <!-- Desktop: an explicit, named way to the map, with its shortcut. -->
       <button
         v-if="showMapButton"
+        v-tooltip="`${t('components.zone.Stepper.openMap')} (M)`"
         type="button"
         class="zs-map text-brand-ink"
         :aria-label="t('components.zone.Stepper.openMap')"
-        :title="`${t('components.zone.Stepper.openMap')} (M)`"
         @click="openMap"
       >
         <span class="relative flex-none">
           <span class="i-carbon:map block text-base" aria-hidden="true" />
-          <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
+          <span v-if="newZones > 0" v-tooltip="t('components.zone.Stepper.newZones', newZones)" class="zs-dot" :aria-label="t('components.zone.Stepper.newZones', newZones)" />
         </span>
         <span>{{ t('components.zone.Stepper.map') }}</span>
         <kbd class="zs-key" aria-hidden="true">M</kbd>
@@ -103,16 +103,16 @@ function openMap(): void {
 
     <component
       :is="canMap ? 'button' : 'div'"
+      v-tooltip="canMap ? t('components.zone.Stepper.openMap') : undefined"
       :type="canMap ? 'button' : undefined"
       class="zs-where min-w-0 flex items-center justify-center gap-1.5 rounded-lg px-1.5"
       :class="{ 'zs-link': canMap }"
       :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
-      :title="canMap ? t('components.zone.Stepper.openMap') : undefined"
       @click="openMap"
     >
       <span v-if="canMap && !showMapButton" class="relative flex-none">
         <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
-        <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
+        <span v-if="newZones > 0" v-tooltip="t('components.zone.Stepper.newZones', newZones)" class="zs-dot" :aria-label="t('components.zone.Stepper.newZones', newZones)" />
       </span>
       <span class="min-w-0 flex flex-col items-center leading-tight">
         <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
@@ -126,11 +126,11 @@ function openMap(): void {
 
     <button
       v-if="travelling"
+      v-tooltip="nextLabel"
       type="button"
       class="zs-step zs-next"
       :class="{ 'zs-off': !next || busy }"
       :aria-label="nextLabel"
-      :title="nextLabel"
       :aria-disabled="!next || busy"
       @click="step('next')"
     >

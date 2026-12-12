@@ -54,7 +54,7 @@ const actions = computed(() => ETRON_TRIGGERS.map((def) => {
         {{ t('components.pc.etron.Triggers.hours') }}
       </h4>
       <ul class="flex flex-wrap gap-x-3 gap-y-0.5 font-mono">
-        <li v-for="h in hours" :key="h.id" :class="tone(h.sign)" :title="t(`data.etronTriggers.hours.${h.id}`)">
+        <li v-for="h in hours" :key="h.id" v-tooltip="t(`data.etronTriggers.hours.${h.id}`)" :class="tone(h.sign)">
           {{ h.hour }} h {{ arrows(h.sign, h.tier) }}
         </li>
       </ul>

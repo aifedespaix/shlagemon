@@ -1,6 +1,6 @@
-import { hideAllPoppers } from 'floating-vue'
+import { hideTooltip } from './tooltip'
 
-/** Identifiant du conteneur des infobulles (option `container` de floating-vue). */
+/** Identifiant du conteneur des infobulles (où `utils/tooltip.ts` loge son nœud). */
 export const TOOLTIP_HOST_ID = 'tooltip-host'
 
 /**
@@ -60,7 +60,7 @@ export function installTooltipHost(): HTMLElement | null {
     }
     // Une modale vient de se fermer : ses infobulles seraient orphelines.
     if (stack.length < before)
-      hideAllPoppers()
+      hideTooltip()
     const target = pickTooltipContainer<HTMLElement>(stack, document.body)
     if (host.parentElement !== target || !host.matches(':popover-open')) {
       if (host.parentElement !== target)

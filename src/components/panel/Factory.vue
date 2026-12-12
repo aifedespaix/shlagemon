@@ -190,8 +190,8 @@ function buy(id: ImplantId, count: 1 | 'max') {
           </span>
           <span
             v-if="total"
+            v-tooltip="t('components.panel.Factory.totalLabel', { n: total })"
             class="flex shrink-0 items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 font-bold dark:bg-sky-900/60 dark:text-sky-200"
-            :title="t('components.panel.Factory.totalLabel', { n: total })"
           >
             <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />
             {{ total }}

@@ -11,7 +11,7 @@ const info = useZoneInfoStore()
   <div class="w-full flex items-center gap-2 overflow-hidden font-bold" :class="props.trainer ? 'justify-end' : 'justify-center'">
     <template v-if="props.zoneName && info.hasMultipleZones">
       <div class="flex flex-col items-center justify-center p-x-20">
-        <div class="w-full overflow-hidden text-ellipsis whitespace-nowrap text-center" :title="props.zoneName">
+        <div v-tooltip="props.zoneName" class="w-full overflow-hidden text-ellipsis whitespace-nowrap text-center">
           {{ props.zoneName }}
         </div>
         <div v-if="zone.current.type === 'sauvage'" class="whitespace-nowrap text-xs">

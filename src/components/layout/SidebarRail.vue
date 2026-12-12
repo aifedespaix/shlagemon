@@ -35,10 +35,10 @@ const emit = defineEmits<{
     <button
       v-for="item in items"
       :key="item.id"
+      v-tooltip="`${item.title} (${item.shortcut})`"
       type="button"
       class="relative h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
       :class="item.active ? 'bg-brand/15 text-brand-ink' : ''"
-      :title="`${item.title} (${item.shortcut})`"
       :aria-label="item.title"
       :aria-pressed="item.active"
       @click="emit('select', item.id)"
@@ -51,9 +51,9 @@ const emit = defineEmits<{
     </button>
     <div class="flex-1" />
     <button
+      v-tooltip="`${toggleLabel} ( [ )`"
       type="button"
       class="h-9 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-      :title="`${toggleLabel} ( [ )`"
       :aria-label="toggleLabel"
       :aria-expanded="!railed"
       @click="emit('toggle')"

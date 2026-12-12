@@ -32,9 +32,9 @@ onBeforeUnmount(() => window.clearTimeout(flashTimer))
 <template>
   <div
     v-if="props.compact"
+    v-tooltip="t('components.shlagemon.XpBar.experience')"
     class="xp-compact flex items-center gap-1.5 rounded"
     :class="{ 'xp-level-flash': levelFlash }"
-    :title="t('components.shlagemon.XpBar.experience')"
   >
     <span class="text-[9px] text-violet-500 font-bold leading-none tracking-wider dark:text-violet-300" aria-hidden="true">XP</span>
     <UiProgressBar

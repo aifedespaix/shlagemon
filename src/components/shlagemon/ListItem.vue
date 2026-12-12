@@ -130,8 +130,8 @@ const itemClass = computed(() => {
         <div class="flex flex-1 items-start gap-0.5">
           <span
             v-if="implants"
+            v-tooltip="t('components.shlagemon.ListItem.implants', { n: implants })"
             class="flex items-center text-[10px] text-sky-600 font-bold leading-none dark:text-sky-300"
-            :title="t('components.shlagemon.ListItem.implants', { n: implants })"
             :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
           >
             <span class="i-mdi:cog h-3 w-3" aria-hidden="true" />{{ implants }}

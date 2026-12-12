@@ -22,9 +22,9 @@ const label = computed(() => t(`components.arena.MatchupBadge.${props.kind}`))
 
 <template>
   <span
+    v-tooltip="label"
     class="matchup"
     :class="`is-${kind}`"
-    :title="label"
     :aria-label="label"
     role="img"
   >

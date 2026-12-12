@@ -19,10 +19,10 @@ const label = computed(() => {
 <template>
   <span
     v-if="!status.single"
+    v-tooltip="label"
     role="img"
     class="lineage-dot"
     :class="status.complete ? 'is-complete' : 'is-missing'"
-    :title="label"
     :aria-label="label"
   >
     <span v-if="status.complete" class="i-carbon-checkmark" aria-hidden="true" />

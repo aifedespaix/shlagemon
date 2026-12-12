@@ -211,10 +211,10 @@ function sendCandidate() {
           {{ verdictText.text }}
         </p>
         <button
+          v-tooltip="t('components.battle.KingScouting.why')"
           type="button"
           class="help-btn"
           :aria-label="t('components.battle.KingScouting.why')"
-          :title="t('components.battle.KingScouting.why')"
           @click="guideOpen = true"
         >
           <span class="i-carbon-help text-base" aria-hidden="true" />

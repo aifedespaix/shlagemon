@@ -20,18 +20,14 @@ const emit = defineEmits<{ (e: 'click', event: MouseEvent): void }>()
 const ui = useUIStore()
 
 const tooltipOptions = computed(() => {
-  // Écran tactile : un tap ouvre la bulle (information) ; une action garde son tap pour elle.
+  // Écran tactile : un tap ouvre la bulle (information) ; une action garde son tap
+  // pour elle (l'appui long ouvre alors la bulle).
   if (ui.isMobile && !props.action) {
     return {
       content: props.tooltip,
-      triggers: ['click'],
-      hideTriggers: (events: string[]) => [...events, 'click'],
-      autoHide: true,
-      delay: { show: 0, hide: 0 },
+      triggers: ['click' as const],
     }
   }
-  if (ui.isMobile)
-    return { content: props.tooltip, triggers: [] }
   return props.tooltip
 })
 

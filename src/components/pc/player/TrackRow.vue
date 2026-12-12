@@ -66,18 +66,18 @@ const { t } = useI18n()
 
     <template v-if="unlocked">
       <button
+        v-tooltip="t('components.pc.Player.addTo')"
         type="button"
         class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]"
-        :title="t('components.pc.Player.addTo')"
         :aria-label="t('components.pc.Player.addTo')"
         @click.stop="$emit('add')"
       >
         <span class="i-carbon:add-alt h-5 w-5" aria-hidden="true" />
       </button>
       <button
+        v-tooltip="t('components.pc.Player.more')"
         type="button"
         class="h-9 w-8 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]"
-        :title="t('components.pc.Player.more')"
         :aria-label="t('components.pc.Player.more')"
         @click.stop="$emit('more')"
       >

@@ -180,11 +180,11 @@ const ariaValueText = computed(() => props.format(internal.value))
     <div class="flex items-center gap-1">
       <!-- − -->
       <UiButton
+        v-tooltip="`−${buttonDelta} (${format(snap(internal - buttonDelta))}${unit})`"
         native-type="button"
         :disabled="props.disabled || internal <= props.min"
         size="xs"
         :aria-label="`Diminuer de ${buttonDelta} (${format(snap(internal - buttonDelta))}${unit})`"
-        :title="`−${buttonDelta} (${format(snap(internal - buttonDelta))}${unit})`"
         class="border border-gray-300 rounded-md bg-gray-1 transition-colors dark:border-gray-700 dark:bg-gray-9 hover:bg-gray-2 dark:hover:bg-gray-8"
         :class="[sizeTokens.btnPad, sizeTokens.btnText]"
         @click="onMinus"
@@ -238,11 +238,11 @@ const ariaValueText = computed(() => props.format(internal.value))
 
       <!-- + -->
       <UiButton
+        v-tooltip="`+${buttonDelta} (${format(snap(internal + buttonDelta))}${unit})`"
         native-type="button"
         :disabled="props.disabled || internal >= props.max"
         size="xs"
         :aria-label="`Augmenter de ${buttonDelta} (${format(snap(internal + buttonDelta))}${unit})`"
-        :title="`+${buttonDelta} (${format(snap(internal + buttonDelta))}${unit})`"
         class="border border-gray-300 rounded-md bg-gray-1 transition-colors dark:border-gray-700 dark:bg-gray-9 hover:bg-gray-2 dark:hover:bg-gray-8"
         :class="[sizeTokens.btnPad, sizeTokens.btnText]"
         @click="onPlus"

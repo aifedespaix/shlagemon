@@ -113,14 +113,41 @@ html.dark .scene {
   --sc-float-halo: #0f172a;
 }
 
-/* Infobulles (floating-vue) : lisibles et délimitées sur fond sombre. */
-html.dark .v-popper--theme-tooltip .v-popper__inner {
+/* Infobulles (utils/tooltip.ts) : un seul nœud `.tt`, plat, clair et sombre. */
+.tt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+}
+.tt[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+html.dark .tt {
   background: #1e293b;
   color: #f1f5f9;
   box-shadow: 0 0 0 1px #475569;
 }
-html.dark .v-popper--theme-tooltip .v-popper__arrow-inner {
-  border-color: #1e293b;
+@media (prefers-reduced-motion: reduce) {
+  .tt {
+    transition: none;
+  }
 }
 
 /*
@@ -147,7 +174,7 @@ html.dark {
   --ct-slate: #94a3b8;
   --ct-slate-bg: #334155;
 }
-.v-popper--theme-tooltip.capture-tip .v-popper__inner {
+.tt.capture-tip {
   padding: 0;
   overflow: hidden;
   border-radius: 10px;
@@ -156,9 +183,6 @@ html.dark {
   box-shadow:
     0 6px 18px rgba(15, 23, 42, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.v-popper--theme-tooltip.capture-tip .v-popper__arrow-container {
-  display: none;
 }
 .ct {
   width: 128px;
@@ -263,7 +287,4 @@ html.dark {
   overflow: visible;
   pointer-events: none;
   color: inherit;
-}
-#tooltip-host .v-popper__popper:not(.v-popper__popper--hidden) {
-  pointer-events: auto;
 }

@@ -179,10 +179,10 @@ function onKeydown(e: KeyboardEvent): void {
         </button>
 
         <button
+          v-tooltip="t?.('pages.404.copyTitle') ?? 'Copier les détails (URL, UA...)'"
           type="button"
           class="inline-flex items-center gap-2 border border-gray-300 rounded-xl bg-white px-4 py-2 text-sm text-gray-800 font-medium shadow-sm transition-all hover:translate-y--0.5 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900"
           :aria-pressed="copied ? 'true' : 'false'"
-          :title="t?.('pages.404.copyTitle') ?? 'Copier les détails (URL, UA...)'"
           data-testid="btn-copy"
           @click="copyDebug"
         >

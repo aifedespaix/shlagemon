@@ -12,9 +12,9 @@ const label = computed(() => t(`components.map.ArrowButton.${props.direction}`))
     <!-- Bande latérale pleine hauteur : 44 px de zone tactile, fond discret qui s'estompe vers le centre. -->
     <button
       v-if="!disabled"
+      v-tooltip="label"
       type="button"
       :aria-label="label"
-      :title="label"
       class="map-arrow absolute inset-y-0 z-501 w-11 flex items-center text-white/80 outline-none"
       :class="isPrev ? 'left-0 justify-start pl-1 map-arrow--prev' : 'right-0 justify-end pr-1 map-arrow--next'"
       @click="emit('click')"

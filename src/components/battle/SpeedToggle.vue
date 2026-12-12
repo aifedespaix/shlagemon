@@ -10,12 +10,12 @@ const fast = computed(() => trainerBattle.speed === 2)
 
 <template>
   <button
+    v-tooltip="t('components.battle.SpeedToggle.hint')"
     type="button"
     class="speed-toggle"
     :class="{ 'is-fast': fast }"
     :aria-pressed="fast"
     :aria-label="t('components.battle.SpeedToggle.label', { n: trainerBattle.speed })"
-    :title="t('components.battle.SpeedToggle.hint')"
     @click="trainerBattle.toggleSpeed()"
   >
     <span class="i-mdi-fast-forward text-sm" aria-hidden="true" />

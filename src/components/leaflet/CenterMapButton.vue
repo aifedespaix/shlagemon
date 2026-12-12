@@ -57,12 +57,12 @@ const { t } = useI18n()
   <!-- Toujours présent (aucun décalage), grisé et inerte quand la carte est déjà centrée.
        Coin haut droit, hors des bandes latérales de 44 px. Zone tactile 44 px, visuel 36 px. -->
   <button
+    v-tooltip="t('components.leaflet.CenterMapButton.center')"
     type="button"
     class="center-map-btn"
     :class="{ 'center-map-btn--idle': !visible }"
     :disabled="!visible"
     :aria-label="t('components.leaflet.CenterMapButton.center')"
-    :title="t('components.leaflet.CenterMapButton.center')"
     @click="center"
   >
     <span class="center-map-btn__disc">

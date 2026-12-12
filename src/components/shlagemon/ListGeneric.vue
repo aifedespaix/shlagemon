@@ -332,8 +332,8 @@ watch(
             :options="sortOptions"
           />
           <span
+            v-tooltip="t('components.shlagemon.ListGeneric.missingHint')"
             class="ml-auto select-none text-xs font-mono opacity-70"
-            :title="t('components.shlagemon.ListGeneric.missingHint')"
             @contextmenu.prevent="useDexMissingModalStore().open()"
           >
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
@@ -359,9 +359,9 @@ watch(
               />
             </div>
             <button
+              v-tooltip="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
               type="button"
               class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
-              :title="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
               :aria-label="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
               @click="filter.sortAsc = !filter.sortAsc"
             >

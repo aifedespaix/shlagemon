@@ -344,7 +344,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         <span class="i-carbon:chevron-left h-5 w-5" aria-hidden="true" />
       </button>
       <PcPlayerLogo :size="28" wordmark class="min-w-0 flex-1" />
-      <p class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums" :title="t('components.pc.Player.unlockedTitle')">
+      <p v-tooltip="t('components.pc.Player.unlockedTitle')" class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums">
         {{ t('components.pc.Player.unlocked', { n: ready, total: musicTracks.length }) }}
       </p>
     </header>
@@ -770,7 +770,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
             {{ t('components.pc.Player.nothingPlaying') }}
           </p>
         </div>
-        <button v-if="player.current" type="button" class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]" :title="t('components.pc.Player.addTo')" :aria-label="t('components.pc.Player.addTo')" @click="openPicker(player.current!.id)">
+        <button v-if="player.current" v-tooltip="t('components.pc.Player.addTo')" type="button" class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]" :aria-label="t('components.pc.Player.addTo')" @click="openPicker(player.current!.id)">
           <span class="i-carbon:add-alt h-5 w-5" aria-hidden="true" />
         </button>
       </div>
@@ -892,7 +892,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         <button v-for="p in library.playlists" :key="p.id" type="button" class="row" @click="togglePlaylist(p.id)">
           <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="32" />
           <span class="min-w-0 flex-1 truncate">{{ p.name }}</span>
-          <span v-if="p.tracks.includes(sheet.id)" class="i-carbon:checkmark-filled h-5 w-5 text-[#2be06a]" :title="t('components.pc.Player.alreadyIn')" />
+          <span v-if="p.tracks.includes(sheet.id)" v-tooltip="t('components.pc.Player.alreadyIn')" class="i-carbon:checkmark-filled h-5 w-5 text-[#2be06a]" :aria-label="t('components.pc.Player.alreadyIn')" />
           <span v-else class="text-xs text-[#9aa39d]">{{ p.tracks.length }}</span>
         </button>
       </template>

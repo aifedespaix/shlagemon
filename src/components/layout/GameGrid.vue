@@ -504,9 +504,9 @@ useEventListener('keydown', (event) => {
         <template #actions>
           <template v-if="tool === 'dex' && shlagedex.shlagemons.length">
             <button
+              v-tooltip="t('components.layout.GameGrid.dexCountHint')"
               type="button"
               class="h-11 min-w-11 flex items-center justify-center rounded px-1 text-xs text-gray-600 font-mono tabular-nums transition-colors -my-2 hover:bg-gray-100 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800"
-              :title="t('components.layout.GameGrid.dexCountHint')"
               :aria-label="t('components.layout.GameGrid.dexCount', { owned: shlagedex.shlagemons.length, total: allShlagemons.length })"
               @click.stop="dexMissing.open()"
             >
@@ -515,9 +515,9 @@ useEventListener('keydown', (event) => {
           </template>
           <button
             v-if="isMobile && tool !== 'map'"
+            v-tooltip="toolAction(tool).label"
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-            :title="toolAction(tool).label"
             :aria-label="toolAction(tool).label"
             :aria-expanded="committed.expanded === tool"
             @click.stop="layout.toggleExpanded(tool)"
@@ -526,9 +526,9 @@ useEventListener('keydown', (event) => {
           </button>
           <button
             v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2"
+            v-tooltip="foldAction(tool).label"
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-            :title="foldAction(tool).label"
             :aria-label="foldAction(tool).label"
             :aria-expanded="!foldAction(tool).folded"
             @pointerdown.stop
