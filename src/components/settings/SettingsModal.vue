@@ -71,6 +71,46 @@ function onNavKey(event: KeyboardEvent, index: number) {
   nextTick(() => tabEls.value[target]?.focus())
 }
 
+/** Swipe gauche/droite sur le contenu : section suivante / précédente. */
+let swipeBlocked = false
+function startsOnHorizontalControl(start: EventTarget | null) {
+  let el = start instanceof Element
+    ? start
+    : null
+  while (el && el !== panel.value) {
+    if (el.matches('input[type="range"], [role="slider"], input, textarea, select'))
+      return true
+    if (el instanceof HTMLElement && el.scrollWidth > el.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(el).overflowX))
+      return true
+    el = el.parentElement
+  }
+  return false
+}
+function onPanelTouchStart(event: TouchEvent) {
+  swipeBlocked = startsOnHorizontalControl(event.target)
+}
+useSwipe(panel, {
+  threshold: 50,
+  passive: true,
+  onSwipeEnd(_, direction) {
+    if (swipeBlocked)
+      return
+    const delta = direction === 'left'
+      ? 1
+      : direction === 'right'
+        ? -1
+        : 0
+    if (!delta)
+      return
+    const list = sections.value
+    const index = list.findIndex(s => s.id === active.value) + delta
+    if (index < 0 || index >= list.length)
+      return
+    select(list[index].id)
+    nextTick(() => tabEls.value[index]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }))
+  },
+})
+
 const model = computed({
   get: () => props.modelValue,
   set: (v: boolean) => emit('update:modelValue', v),
@@ -126,6 +166,7 @@ const model = computed({
           :aria-labelledby="`${uid}-tab-${current.id}`"
           tabindex="0"
           class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-4 outline-none md:px-6"
+          @touchstart.passive="onPanelTouchStart"
         >
           <component :is="current.component" />
         </div>
