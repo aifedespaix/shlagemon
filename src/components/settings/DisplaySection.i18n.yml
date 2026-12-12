@@ -7,8 +7,11 @@ fr:
     description: Arrête les animations décoratives et raccourcit les transitions. Par défaut, suit le réglage de votre système.
     reset: Suivre le réglage du système
   zoneTravel:
-    label: Carte de voyage
-    description: Affiche une courte carte avec le trajet quand vous changez de zone avec les flèches. Ignorée si les animations sont réduites.
+    label: Voyage sur la carte
+    description: Quand vous changez de zone avec les flèches, la carte s'ouvre et un tracé coloré rejoint la zone suivante. Le combat est en pause. Avec les animations réduites, un simple fondu.
+    full: Complet
+    fast: Rapide
+    off: Désactivé
   autoHide:
     label: Masquer automatiquement les infobulles
     description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
@@ -21,8 +24,11 @@ en:
     description: Stops decorative animations and shortens transitions. By default, follows your system setting.
     reset: Follow system setting
   zoneTravel:
-    label: Travel map
-    description: Shows a short map of the trip when you change zone with the arrows. Skipped when animations are reduced.
+    label: Trip on the map
+    description: When you change zone with the arrows, the map opens and a colored trace walks to the next zone. The fight is paused. With reduced animations, a simple fade.
+    full: Full
+    fast: Fast
+    off: Off
   autoHide:
     label: Automatically hide tooltips
     description: They close after a short delay. Disable to keep them until you click elsewhere.

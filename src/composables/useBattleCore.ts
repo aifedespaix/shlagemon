@@ -12,6 +12,7 @@ export interface BattleCoreOptions {
 
 export function useBattleCore(options: BattleCoreOptions) {
   const battle = useBattleStore()
+  const travel = useZoneTravelStore()
   const dex = useShlagedexStore()
   const audio = useAudioStore()
   const manualAttack = useManualAttackStatsStore()
@@ -97,7 +98,7 @@ export function useBattleCore(options: BattleCoreOptions) {
   }
 
   function attack() {
-    if (!battleActive.value || !enemy.value || !dex.activeShlagemon)
+    if (travel.active || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     // Manual click attacks intentionally bypass effectiveness toasts.
     battle.clickAttack(dex.activeShlagemon, enemy.value, clickModifiers)
@@ -119,7 +120,8 @@ export function useBattleCore(options: BattleCoreOptions) {
 
   /** One half-period of the loop: the current attacker strikes, then the turn passes. */
   function tick() {
-    if (!battleActive.value || !enemy.value || !dex.activeShlagemon)
+    // The fight waits while the trip between zones is on screen.
+    if (travel.active || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     const attacker = nextAttacker
     nextAttacker = attacker === 'player'

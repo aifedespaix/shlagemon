@@ -17,6 +17,8 @@ const mainPanel = useMainPanelStore()
 const zoneStore = useZoneStore()
 /** Village recap: its name and the progress of the player there. */
 const isVillage = computed(() => !mainPanel.isBattle)
+/** Village or laboratory alone on screen: same zone bar as a fight, progress on the right. */
+const atVillage = computed(() => isVillage.value && layout.tools.length === 0)
 const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
 const shlagedex = useShlagedexStore()
@@ -24,7 +26,7 @@ const progress = useZoneProgressStore()
 const zoneMonsModal = useZoneMonsModalStore()
 
 /** Game alone in a wild fight: the strip is the zone bar (travel, zone dex, victories). */
-const isZone = computed(() => !isVillage.value && layout.tools.length === 0)
+const isZone = computed(() => layout.tools.length === 0)
 const wins = computed(() => progress.getWins(zoneStore.current.id))
 const hasAllZoneMons = computed(() => {
   const list = zoneStore.current.shlagemons
@@ -138,7 +140,15 @@ const dragStyle = computed(() => swipe.dragging.value
     <template v-if="isZone">
       <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]" />
       <span aria-hidden="true" />
-      <div class="min-w-0 flex items-center justify-end gap-2">
+      <div v-if="atVillage" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
+        <template v-if="objectives.length">
+          <span class="flex-none font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
+          <span class="h-1 w-10 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+            <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
+          </span>
+        </template>
+      </div>
+      <div v-else class="min-w-0 flex items-center justify-end gap-2">
         <button
           type="button"
           class="zone-dex relative h-8 w-8 flex flex-none items-center justify-center"

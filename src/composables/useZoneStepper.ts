@@ -10,8 +10,8 @@ export function useZoneStepper() {
   const dex = useShlagedexStore()
   const arena = useArenaStore()
   const travel = useZoneTravelStore()
+  const layout = useLayoutStore()
   const accessibility = useAccessibilityStore()
-  const reducedMotion = useReducedMotion()
   const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
   const index = computed(() => accessibleZones.value.findIndex(z => z.id === zone.currentId))
@@ -21,18 +21,21 @@ export function useZoneStepper() {
   const next = computed<Zone | null>(() => index.value >= 0 && index.value < accessibleZones.value.length - 1
     ? accessibleZones.value[index.value + 1]
     : null)
-  /** Moves are refused during an arena fight and for a short while after entering a wild zone. */
-  const busy = computed(() => arena.inBattle || zone.wildCooldownRemaining > 0)
+  /**
+   * Moves are refused during an arena fight and for a short while after entering a wild zone.
+   * The wait is skipped while a trip plays: steps then chain on the same map.
+   */
+  const busy = computed(() => arena.inBattle || (zone.wildCooldownRemaining > 0 && !travel.active))
 
   function go(target: Zone | null): void {
     if (!target || busy.value)
       return
     const from = zone.currentId
     zone.setZone(target.id)
-    // The trip card is purely visual: skipped when the player turned it off or
-    // asked for reduced motion.
-    if (accessibility.zoneTravelAnimation && !reducedMotion.value && zone.currentId !== from)
-      travel.start(from, target.id)
+    // The zone has changed; the trip on the map only illustrates it (and holds the combat).
+    // It is skipped when turned off, or when the map cannot open (dialog, fight, locked zones).
+    if (accessibility.zoneTravelMode !== 'off' && zone.currentId !== from && (travel.active || layout.canOpenMap))
+      travel.step(from, target.id)
   }
 
   return {

@@ -6,6 +6,7 @@ fr:
   openMap: Ouvrir la carte (grand voyage)
   newZones: '{n} nouvelle zone | {n} nouvelles zones'
   map: Carte
+  village: Village
 en:
   prev: 'Previous zone: {zone}'
   next: 'Next zone: {zone}'
@@ -14,3 +15,4 @@ en:
   openMap: Open the map (long trip)
   newZones: '{n} new zone | {n} new zones'
   map: Map
+  village: Village

@@ -1467,6 +1467,11 @@ components:
           '3': Your balance is too low. Buy Étron Coin, it'll bounce back. Promise.
         critHigh:
           '1': The chip hits the weak spot one time in four. Tested on monkeys. They're fine. Mostly.
+    Map:
+      travelling: 'Trip: {from} to {to}'
+      paused: Fight paused
+      skip: Tap to skip
+      skipLabel: Skip the trip
   settings:
     AccessibilityTab:
       autoHide:
@@ -1580,8 +1585,11 @@ components:
         description: They close after a short delay. Disable to keep them until you click elsewhere.
       palette: Colors
       zoneTravel:
-        label: Travel map
-        description: Shows a short map of the trip when you change zone with the arrows. Skipped when animations are reduced.
+        label: Trip on the map
+        description: When you change zone with the arrows, the map opens and a colored trace walks to the next zone. The fight is paused. With reduced animations, a simple fade.
+        full: Full
+        fast: Fast
+        off: Off
     GeneralSection:
       language: Language
       languageDescription: The game is available in French and English.
@@ -1896,6 +1904,7 @@ components:
       openMap: Open the map (long trip)
       newZones: '{n} new zone | {n} new zones'
       map: Map
+      village: Village
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map

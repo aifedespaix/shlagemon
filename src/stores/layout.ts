@@ -148,7 +148,7 @@ export const useLayoutStore = defineStore('layout', () => {
     fightStrip: !activity.value && (ui.isMobile
       ? tools.value.length > 0
         ? mainPanel.isBattle || mainPanel.current === 'village'
-        : mainPanel.current === 'battle'
+        : mainPanel.current === 'battle' || mainPanel.current === 'village' || mainPanel.current === 'laboratory'
       : mapOpen.value && (mainPanel.isBattle || mainPanel.current === 'village')),
   }))
 

@@ -1,53 +1,9 @@
 import type { LatLngExpression, Map as LeafletMap } from 'leaflet'
-import type { Position, Zone } from '~/type'
 import { Polyline, SVG } from 'leaflet'
 
+export { buildSimplePath, buildVillagePath, buildZigzagPath } from '~/utils/mapPaths'
+
 const renderer = new SVG({ padding: 40 })
-
-export function buildZigzagPath(zones: Zone[]): LatLngExpression[] {
-  const path: LatLngExpression[] = []
-  let alternate = true
-
-  for (let i = 0; i < zones.length - 1; i++) {
-    const from = zones[i].position
-    const to = zones[i + 1].position
-
-    if (i === 0)
-      path.push([from.lat, from.lng])
-
-    if (alternate) {
-      path.push([to.lat, from.lng])
-      path.push([to.lat, to.lng])
-    }
-    else {
-      path.push([from.lat, to.lng])
-      path.push([to.lat, to.lng])
-    }
-
-    alternate = !alternate
-  }
-
-  return path
-}
-
-export function buildSimplePath(
-  from: Position,
-  to: Position,
-  first: 'vertical' | 'horizontal' = 'vertical',
-): LatLngExpression[] {
-  if (first === 'vertical') {
-    return [
-      [from.lat, from.lng],
-      [to.lat, from.lng],
-      [to.lat, to.lng],
-    ]
-  }
-  return [
-    [from.lat, from.lng],
-    [from.lat, to.lng],
-    [to.lat, to.lng],
-  ]
-}
 
 export function useMapPaths(map: LeafletMap) {
   function drawPolylineWithBorder(

@@ -14,6 +14,8 @@ const dialog = useDialogStore()
 const player = usePlayerStore()
 const interfaceStore = useInterfaceStore()
 const { t } = useI18n()
+const ui = useUIStore()
+const { doneCount, objectives, percent } = useVillageProgress()
 const { showVillagesOnMap } = storeToRefs(interfaceStore)
 
 const mapRef = ref<InstanceType<typeof VillageMap> | null>(null)
@@ -132,15 +134,35 @@ function leaveVillage() {
 
 <template>
   <LayoutTitledPanel
-    :title="t(zone.current.name)"
+    title=""
     :exit-text="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
-    :exit-label="attachedZone ? t('components.panel.Village.back', { zone: t(attachedZone.name) }) : undefined"
-    exit-icon="i-carbon:arrow-left"
+    :show-exit="ui.isMobile"
     @exit="leaveVillage"
   >
-    <template #title>
-      <ZoneStepper />
-    </template>
+    <!-- Desktop: same header as the fight. Mobile: the zone bar at the bottom, like in the fight. -->
+    <ZoneHeader v-if="!ui.isMobile">
+      <template #left>
+        <UiButton
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          native-type="button"
+          :aria-label="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
+          @click="leaveVillage"
+        >
+          <div class="i-carbon:arrow-left" aria-hidden="true" />
+          <span class="max-w-40 truncate">{{ attachedZone ? t('components.panel.Village.back', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit') }}</span>
+        </UiButton>
+      </template>
+      <template v-if="objectives.length" #right>
+        <div class="flex items-center gap-1.5 text-[11px]">
+          <span class="font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
+          <span class="h-1 w-10 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+            <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${percent}%` }" />
+          </span>
+        </div>
+      </template>
+    </ZoneHeader>
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"

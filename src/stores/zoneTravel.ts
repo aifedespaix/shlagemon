@@ -1,60 +1,85 @@
+import type { Map as LeafletMap } from 'leaflet'
 import type { ZoneId } from '~/type/zone'
+import type { PathPoint } from '~/utils/mapPaths'
+import type { TravelPart } from '~/utils/zoneTravel'
 import { defineStore } from 'pinia'
 
-/** Total time the travel card stays on screen. */
-export const TRAVEL_DURATION_MS = 800
-/** A step taken within this delay extends the same trip. */
-const CHAIN_WINDOW_MS = TRAVEL_DURATION_MS
+/** What the travel animation can do on the real map (registered by the map once mounted). */
+export interface TravelMapApi {
+  map: LeafletMap
+  /** Centers the camera without animation. */
+  center: (point: PathPoint) => void
+  /** Fades the paths already drawn so the colored trace stands out. */
+  dim: (on: boolean) => void
+  /** Colors the first `walked` map units of the stretches, end to end. */
+  trace: (parts: TravelPart[], walked: number) => void
+  /** Walker on the path, or `null` to hide it. */
+  walker: (point: PathPoint | null) => void
+  /** Highlights a zone: pulsing ring and its name, `null` to clear. */
+  focus: (id: ZoneId | null, progress?: number) => void
+  /** Marks a zone as the active one. */
+  active: (id: ZoneId) => void
+  /** Removes everything the trip added. */
+  clear: () => void
+}
 
 /**
- * State of the short "trip" animation shown when the player steps from one
- * zone to the next with the arrows. It never blocks the game: the zone has
- * already changed when it starts, and the card only illustrates the move.
+ * Full-screen trip between zones. Stepping with the arrows opens the real map
+ * (combat paused), walks the colored trace to the next zone, then closes the
+ * map. The zone itself changes at the click: only the display waits.
  */
 export const useZoneTravelStore = defineStore('zoneTravel', () => {
-  /** Zone the trip started from. */
-  const fromId = ref<ZoneId | null>(null)
-  /** Zone reached by the latest step. */
-  const toId = ref<ZoneId | null>(null)
-  /** Changes at every step: restarts the animation. */
-  const key = ref(0)
+  /** Zones of the trip, from the departure to the latest arrival. */
+  const route = ref<ZoneId[]>([])
   const active = ref(false)
-  let startedAt = 0
-  let timer: ReturnType<typeof setTimeout> | undefined
+  /** 0 (hidden) to 1 (shown): fade of the map. */
+  const fade = ref(1)
+  /** Asked by the player (tap, Escape): the director ends the trip at once. */
+  const skipRequested = ref(false)
+  const api = shallowRef<TravelMapApi | null>(null)
 
-  function dismiss() {
-    active.value = false
-    fromId.value = null
-    toId.value = null
-    if (timer)
-      clearTimeout(timer)
-    timer = undefined
+  const fromId = computed(() => route.value[0] ?? null)
+  const toId = computed(() => route.value[route.value.length - 1] ?? null)
+
+  function registerMap(value: TravelMapApi | null) {
+    api.value = value
   }
 
-  /** Shows (or extends, when steps are chained quickly) a trip. */
-  function start(from: ZoneId, to: ZoneId, duration = TRAVEL_DURATION_MS) {
-    const now = Date.now()
-    const chained = active.value && now - startedAt < CHAIN_WINDOW_MS
-    if (!chained)
-      fromId.value = from
-    toId.value = to
-    startedAt = now
-    key.value++
-    active.value = true
-    if (timer)
-      clearTimeout(timer)
-    timer = setTimeout(dismiss, duration)
-    // Going back to where the chain started cancels it.
-    if (fromId.value === toId.value)
-      dismiss()
+  /** Starts a trip, or lengthens the one in progress. */
+  function step(from: ZoneId, to: ZoneId) {
+    if (!active.value) {
+      route.value = [from, to]
+      skipRequested.value = false
+      fade.value = 0
+      active.value = true
+      return
+    }
+    route.value = [...route.value, to]
+  }
+
+  function skip() {
+    if (active.value)
+      skipRequested.value = true
+  }
+
+  function reset() {
+    active.value = false
+    skipRequested.value = false
+    route.value = []
+    fade.value = 1
   }
 
   return {
+    route,
+    active,
+    fade,
+    skipRequested,
+    api,
     fromId,
     toId,
-    key,
-    active,
-    start,
-    dismiss,
+    registerMap,
+    step,
+    skip,
+    reset,
   }
 })

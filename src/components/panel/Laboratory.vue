@@ -805,6 +805,7 @@ function onLegendaryCapture() {
   legendaryEnemy.value = null
   laboratory.setLegendaryBattleActive(false)
 }
+const ui = useUIStore()
 </script>
 
 <template>
@@ -813,9 +814,8 @@ function onLegendaryCapture() {
     exit-text=""
     :show-footer="false"
   >
-    <template #title>
-      <ZoneStepper />
-    </template>
+    <!-- Desktop: same header as the fight and the village. Mobile: the zone bar at the bottom. -->
+    <ZoneHeader v-if="!ui.isMobile" />
     <div
       class="relative h-full flex flex-1 overflow-hidden"
       @pointerdown="onPointerDown"

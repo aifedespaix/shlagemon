@@ -1,0 +1,206 @@
+import type { PathPoint } from '~/utils/mapPaths'
+import type { TravelPart } from '~/utils/zoneTravel'
+import { zonesData } from '~/data/zones'
+import { easeInOut, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
+
+type Phase = 'wait' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
+
+/** Longest wait for the real map to be on screen before the trip starts anyway. */
+const MAP_WAIT_MS = 900
+
+/**
+ * Plays the trip between zones on the real map: fade in, current zone
+ * highlighted, colored trace walking to the next zone (the camera follows),
+ * arrival zone highlighted, fade out. Steps taken meanwhile extend the trip.
+ * Call once, from the root component.
+ */
+export function useZoneTravelDirector(): void {
+  if (typeof window === 'undefined')
+    return
+  const travel = useZoneTravelStore()
+  const layout = useLayoutStore()
+  const zone = useZoneStore()
+  const accessibility = useAccessibilityStore()
+  const reducedMotion = useReducedMotion()
+  const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
+  const byId = (id: string) => zonesData.find(z => z.id === id)
+
+  let token = 0
+  let frame = 0
+
+  function run() {
+    const mine = ++token
+    const fast = accessibility.zoneTravelMode === 'fast'
+    const reduced = reducedMotion.value
+    const scale = fast ? 0.5 : 1
+    const focusMs = reduced
+      ? 0
+      : fast ? 120 : 300
+    const inMs = reduced
+      ? 150
+      : 250 * scale
+    const outMs = reduced
+      ? 200
+      : 380 * scale
+    const openedHere = !layout.mapOpen
+    if (openedHere && !layout.openMap()) {
+      travel.reset()
+      return
+    }
+
+    let phase: Phase = 'wait'
+    let phaseAt = performance.now()
+    /** Steps already walked. */
+    let done = 0
+    /** Parts of every step walked or being walked, in order. */
+    const walkedParts: TravelPart[] = []
+    let walkedBefore = 0
+    let current: TravelPart[] = []
+    let currentLen = 0
+    let currentDur = 0
+
+    const position = (id: string): PathPoint | null => {
+      const z = byId(id)
+      return z?.position
+        ? [z.position.lat, z.position.lng]
+        : null
+    }
+
+    function go(next: Phase, now: number) {
+      phase = next
+      phaseAt = now
+    }
+
+    function finish() {
+      cancelAnimationFrame(frame)
+      const api = travel.api
+      api?.clear()
+      api?.dim(false)
+      if (openedHere && layout.mapOpen)
+        layout.closeMap()
+      api?.active(zone.currentId)
+      travel.reset()
+    }
+
+    function beginStep(now: number) {
+      const from = byId(travel.route[done])
+      const to = byId(travel.route[done + 1])
+      current = from && to
+        ? travelParts(from, to, savages)
+        : []
+      currentLen = current.reduce((sum, p) => sum + pathLength(p.points), 0)
+      currentDur = stepDuration(current, scale, travel.route.length > 2)
+      walkedParts.push(...current)
+      travel.api?.focus(null)
+      go('step', now)
+    }
+
+    function tick(now: number) {
+      if (mine !== token)
+        return
+      frame = requestAnimationFrame(tick)
+      const api = travel.api
+      if (travel.skipRequested || (phase !== 'wait' && !layout.mapOpen)) {
+        finish()
+        return
+      }
+      const t = now - phaseAt
+      const first = position(travel.route[0])
+      const last = position(travel.route[travel.route.length - 1])
+
+      switch (phase) {
+        case 'wait': {
+          if (api && layout.mapOpen)
+            api.map.invalidateSize()
+          const ready = !!api && layout.mapOpen && api.map.getSize().x > 0
+          if (ready || t > MAP_WAIT_MS) {
+            api?.dim(!reduced)
+            api?.active(travel.route[0])
+            const start = reduced ? last : first
+            if (start)
+              api?.center(start)
+            go('in', now)
+          }
+          break
+        }
+        case 'in':
+          travel.fade = easeInOut(Math.min(1, t / inMs))
+          if (t >= inMs) {
+            travel.fade = 1
+            go('focusFrom', now)
+          }
+          break
+        case 'focusFrom':
+          if (!reduced) {
+            api?.focus(travel.route[0], focusMs
+              ? Math.min(1, t / focusMs)
+              : 1)
+          }
+          if (t >= focusMs) {
+            if (reduced || done >= travel.route.length - 1)
+              go('focusTo', now)
+            else
+              beginStep(now)
+          }
+          break
+        case 'step': {
+          const f = easeInOut(Math.min(1, t / (currentDur || 1)))
+          api?.trace(walkedParts, walkedBefore + currentLen * f)
+          const pts = current.flatMap(p => p.points)
+          if (pts.length) {
+            const point = pointAt(pts, f)
+            api?.center(point)
+            api?.walker(point)
+          }
+          if (t >= currentDur) {
+            walkedBefore += currentLen
+            done++
+            api?.walker(null)
+            const arrived = travel.route[done]
+            if (done < travel.route.length - 1) {
+              // Next step of a chain: no pause on the way.
+              beginStep(now)
+            }
+            else {
+              api?.active(arrived)
+              go('focusTo', now)
+            }
+          }
+          break
+        }
+        case 'focusTo':
+          if (done < travel.route.length - 1) {
+            beginStep(now)
+            break
+          }
+          api?.active(travel.route[travel.route.length - 1])
+          if (last)
+            api?.center(last)
+          api?.focus(travel.route[travel.route.length - 1], focusMs
+            ? Math.min(1, t / focusMs)
+            : 1)
+          if (t >= focusMs + (reduced ? 120 : 0))
+            go('out', now)
+          break
+        case 'out':
+          if (done < travel.route.length - 1) {
+            travel.fade = 1
+            beginStep(now)
+            break
+          }
+          travel.fade = 1 - easeInOut(Math.min(1, t / outMs))
+          if (t >= outMs)
+            finish()
+          break
+      }
+    }
+    frame = requestAnimationFrame(tick)
+  }
+
+  watch(() => travel.active, (on) => {
+    if (on)
+      run()
+    else
+      token++
+  })
+}

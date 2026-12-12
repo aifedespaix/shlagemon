@@ -1,0 +1,10 @@
+fr:
+  travelling: 'Voyage : {from} vers {to}'
+  paused: Combat en pause
+  skip: Toucher pour passer
+  skipLabel: Passer le voyage
+en:
+  travelling: 'Trip: {from} to {to}'
+  paused: Fight paused
+  skip: Tap to skip
+  skipLabel: Skip the trip

@@ -1474,6 +1474,11 @@ components:
           '3': Ton solde est trop bas. Achète de l'Étron Coin, il va remonter. Promis.
         critHigh:
           '1': La puce vise le point faible une fois sur quatre. J'ai testé sur des singes. Ils vont bien. Globalement.
+    Map:
+      travelling: 'Voyage : {from} vers {to}'
+      paused: Combat en pause
+      skip: Toucher pour passer
+      skipLabel: Passer le voyage
   settings:
     AccessibilityTab:
       autoHide:
@@ -1587,8 +1592,11 @@ components:
         description: Elles se ferment après un court délai. Désactivez pour les garder jusqu'à un clic ailleurs.
       palette: Couleurs
       zoneTravel:
-        label: Carte de voyage
-        description: Affiche une courte carte avec le trajet quand vous changez de zone avec les flèches. Ignorée si les animations sont réduites.
+        label: Voyage sur la carte
+        description: Quand vous changez de zone avec les flèches, la carte s'ouvre et un tracé coloré rejoint la zone suivante. Le combat est en pause. Avec les animations réduites, un simple fondu.
+        full: Complet
+        fast: Rapide
+        off: Désactivé
     GeneralSection:
       language: Langue
       languageDescription: Le jeu est disponible en français et en anglais.
@@ -1903,6 +1911,7 @@ components:
       openMap: Ouvrir la carte (grand voyage)
       newZones: '{n} nouvelle zone | {n} nouvelles zones'
       map: Carte
+      village: Village
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage

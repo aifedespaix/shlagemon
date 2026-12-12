@@ -1,6 +1,0 @@
-fr:
-  label: 'Voyage de {from} vers {to}'
-  dismiss: Fermer la carte du voyage
-en:
-  label: 'Trip from {from} to {to}'
-  dismiss: Close the trip map

@@ -1,59 +1,102 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { zonesData } from '~/data/zones'
 import { useZoneTravelStore } from '~/stores/zoneTravel'
-import { TRAVEL_ASPECT, travelFrame } from '~/utils/zoneTravel'
+import { buildZigzagPath } from '~/utils/mapPaths'
+import { easeInOut, partialPath, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
 
-describe('travelFrame', () => {
-  it('keeps the aspect ratio and contains every point', () => {
-    const pts = [
-      { lat: -24, lng: 104 },
-      { lat: -61, lng: 146 },
-    ]
-    const f = travelFrame(pts)
-    expect(f.w / f.h).toBeCloseTo(TRAVEL_ASPECT)
-    for (const p of pts) {
-      expect(p.lng).toBeGreaterThanOrEqual(f.x)
-      expect(p.lng).toBeLessThanOrEqual(f.x + f.w)
-      expect(-p.lat).toBeGreaterThanOrEqual(f.y)
-      expect(-p.lat).toBeLessThanOrEqual(f.y + f.h)
-    }
+const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
+const zone = (id: string) => zonesData.find(z => z.id === id)!
+
+describe('travelParts', () => {
+  it('follows the zigzag between two wild zones', () => {
+    const parts = travelParts(zone('plaine-kekette'), zone('bois-de-bouffon'), savages)
+    expect(parts).toHaveLength(1)
+    expect(parts[0].kind).toBe('wild')
+    const full = buildZigzagPath(savages)
+    expect(parts[0].points).toEqual(full.slice(0, 3))
   })
 
-  it('does not over-zoom very close zones', () => {
-    const f = travelFrame([
-      { lat: 0, lng: 0 },
-      { lat: 0, lng: 1 },
+  it('reverses the path when going back', () => {
+    const fwd = travelParts(zone('plaine-kekette'), zone('bois-de-bouffon'), savages)
+    const back = travelParts(zone('bois-de-bouffon'), zone('plaine-kekette'), savages)
+    expect(back[0].points).toEqual(fwd[0].points.slice().reverse())
+  })
+
+  it('walks the green path to a village and back from it', () => {
+    const to = travelParts(zone('bois-de-bouffon'), zone('village-veaux-du-gland'), savages)
+    expect(to.map(p => p.kind)).toEqual(['village'])
+    const from = travelParts(zone('village-veaux-du-gland'), zone('chemin-du-slip'), savages)
+    expect(from.map(p => p.kind)).toEqual(['village', 'wild'])
+    expect(from[0].points).toEqual(to[0].points.slice().reverse())
+  })
+
+  it('ends on the position of the arrival zone', () => {
+    const parts = travelParts(zone('plaine-kekette'), zone('bois-de-bouffon'), savages)
+    const last = parts[parts.length - 1].points.at(-1)!
+    expect(last).toEqual([zone('bois-de-bouffon').position.lat, zone('bois-de-bouffon').position.lng])
+  })
+})
+
+describe('path helpers', () => {
+  const pts: [number, number][] = [
+    [0, 0],
+    [0, 10],
+    [10, 10],
+  ]
+  it('measures and cuts a path', () => {
+    expect(pathLength(pts)).toBe(20)
+    expect(partialPath(pts, 0.25)).toEqual([
+      [0, 0],
+      [0, 5],
     ])
-    expect(f.w).toBeGreaterThanOrEqual(70)
+    expect(partialPath(pts, 1)).toEqual(pts)
+    expect(pointAt(pts, 0.75)).toEqual([5, 10])
+  })
+
+  it('keeps durations in bounds and shortens chained steps', () => {
+    const parts = travelParts(zone('plaine-kekette'), zone('bois-de-bouffon'), savages)
+    const single = stepDuration(parts, 1, false)
+    expect(single).toBeGreaterThanOrEqual(520)
+    expect(single).toBeLessThanOrEqual(900)
+    expect(stepDuration(parts, 1, true)).toBeLessThan(single)
+    expect(stepDuration(parts, 0.5, false)).toBeCloseTo(single / 2)
+  })
+
+  it('eases from 0 to 1', () => {
+    expect(easeInOut(0)).toBe(0)
+    expect(easeInOut(1)).toBe(1)
+    expect(easeInOut(0.5)).toBeCloseTo(0.5)
   })
 })
 
 describe('zoneTravel store', () => {
-  beforeEach(() => {
-    setActivePinia(createPinia())
-    vi.useFakeTimers()
-  })
+  beforeEach(() => setActivePinia(createPinia()))
 
-  it('shows then hides the trip', () => {
+  it('starts a trip', () => {
     const s = useZoneTravelStore()
-    s.start('plaine-kekette', 'bois-de-bouffon')
+    s.step('plaine-kekette', 'bois-de-bouffon')
     expect(s.active).toBe(true)
-    vi.advanceTimersByTime(1000)
-    expect(s.active).toBe(false)
-  })
-
-  it('chains quick steps from the original departure', () => {
-    const s = useZoneTravelStore()
-    s.start('plaine-kekette', 'bois-de-bouffon')
-    s.start('bois-de-bouffon', 'village-veaux-du-gland')
     expect(s.fromId).toBe('plaine-kekette')
-    expect(s.toId).toBe('village-veaux-du-gland')
+    expect(s.toId).toBe('bois-de-bouffon')
+    expect(s.fade).toBe(0)
   })
 
-  it('cancels when coming back to the start', () => {
+  it('chains steps on the same trip', () => {
     const s = useZoneTravelStore()
-    s.start('plaine-kekette', 'bois-de-bouffon')
-    s.start('bois-de-bouffon', 'plaine-kekette')
+    s.step('plaine-kekette', 'bois-de-bouffon')
+    s.step('bois-de-bouffon', 'village-veaux-du-gland')
+    expect(s.route).toEqual(['plaine-kekette', 'bois-de-bouffon', 'village-veaux-du-gland'])
+  })
+
+  it('skips and resets', () => {
+    const s = useZoneTravelStore()
+    s.step('plaine-kekette', 'bois-de-bouffon')
+    s.skip()
+    expect(s.skipRequested).toBe(true)
+    s.reset()
     expect(s.active).toBe(false)
+    expect(s.route).toEqual([])
+    expect(s.skipRequested).toBe(false)
   })
 })

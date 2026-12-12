@@ -16,8 +16,11 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
    */
   const reduceMotionOverride = ref<boolean | null>(null)
 
-  /** Whether a short map card shows the trip when stepping between zones. */
-  const zoneTravelAnimation = ref(true)
+  /**
+   * Trip on the map when stepping between zones with the arrows: `full`,
+   * `fast` (about twice as quick) or `off` (the zone just changes).
+   */
+  const zoneTravelMode = ref<'full' | 'fast' | 'off'>('full')
 
   function setAutoHideTooltips(value: boolean) {
     autoHideTooltips.value = value
@@ -30,7 +33,7 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
   return {
     autoHideTooltips,
     reduceMotionOverride,
-    zoneTravelAnimation,
+    zoneTravelMode,
     setAutoHideTooltips,
     setReduceMotionOverride,
   }

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 useReducedMotionClass()
+useZoneTravelDirector()
 </script>
 
 <template>
   <RouterView />
   <PwaInstallBanner />
-  <ZoneTravelCard />
 </template>

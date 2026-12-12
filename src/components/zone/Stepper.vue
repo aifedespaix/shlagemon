@@ -18,9 +18,10 @@ const { prev, next, busy, goPrev, goNext } = useZoneStepper()
 
 /** The arrows only show once a second zone is open. */
 const travelling = computed(() => info.hasMultipleZones)
+/** Second line, always present so the stepper keeps the same height in a fight and in a village. */
 const levels = computed(() => zone.current.type === 'sauvage'
   ? `${zone.current.minLevel} - ${zone.current.maxLevel}`
-  : '')
+  : t('components.zone.Stepper.village'))
 const canMap = computed(() => ui.displayZonePanel && layout.canOpenMap)
 const newZones = computed(() => visit.newZoneCount)
 /** Desktop only: mobile keeps its own bar button. */

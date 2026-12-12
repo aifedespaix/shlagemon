@@ -153,23 +153,26 @@ function onCapture() {
       @capture="onCapture"
     >
       <template #header>
-        <div v-if="!ui.isMobile" class="rail">
-          <button
-            v-tooltip="captureTooltip"
-            type="button"
-            class="rail-dex"
-            :aria-label="t('components.battle.Main.zoneMons')"
-            @click="zoneMonsModal.open()"
-          >
-            <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
-            <span v-if="hasAllZoneMons" class="rail-ok i-carbon-checkmark-filled" aria-hidden="true" />
-          </button>
-          <ZoneStepper class="title-text" />
-          <div v-tooltip="winTooltip" class="rail-wins">
-            <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
-            {{ wins.toLocaleString() }}
-          </div>
-        </div>
+        <ZoneHeader v-if="!ui.isMobile">
+          <template #left>
+            <button
+              v-tooltip="captureTooltip"
+              type="button"
+              class="rail-dex"
+              :aria-label="t('components.battle.Main.zoneMons')"
+              @click="zoneMonsModal.open()"
+            >
+              <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
+              <span v-if="hasAllZoneMons" class="rail-ok i-carbon-checkmark-filled" aria-hidden="true" />
+            </button>
+          </template>
+          <template #right>
+            <div v-tooltip="winTooltip" class="rail-wins">
+              <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
+              {{ wins.toLocaleString() }}
+            </div>
+          </template>
+        </ZoneHeader>
       </template>
       <BattleFightKingButton />
     </BattleRound>
@@ -179,22 +182,7 @@ function onCapture() {
 </template>
 
 <style scoped>
-/* Rail unique : une seule surface de verre pour dex, titre et victoires. */
-.rail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  margin: 6px 6px 0;
-  padding: 0 10px;
-  border-radius: 12px;
-  background: var(--sc-glass);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--sc-shadow);
-  color: var(--sc-fg);
-}
-.rail > .rail-dex {
+.rail-dex {
   justify-self: start;
 }
 .rail > .rail-wins {
