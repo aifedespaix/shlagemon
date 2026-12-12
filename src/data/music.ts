@@ -68,8 +68,3 @@ export function getZoneTrack(id: ZoneId, type: ZoneType): string | undefined {
     ? getVillageTrack(id)
     : getZoneBattleTrack(id)
 }
-
-/** Ids of every character theme shipped in `public/audio/musics/character`. */
-export function getCharacterTrackIds(): string[] {
-  return Object.keys(characterTracks).sort()
-}

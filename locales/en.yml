@@ -2000,6 +2000,7 @@ components:
         sokoban: Dung Pusher
         sudoku: Sudoku
         chess: Mate in N
+        player: Splotireichy
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2284,6 +2285,63 @@ components:
       noMate: Not mate in time. Restart the position and look for another move.
       stalemate: Stalemate! The black king cannot move but is not in check. That does not count.
       won: Checkmate!
+    Player:
+      name: Splotireichy
+      tagline: Wir spielen. Du zahlst.
+      tabs:
+        library: Bibliothek
+        history: Verlauf
+        playlists: Spiellisten
+      views:
+        artists: Künstler
+        albums: Alben
+        titles: Titel
+      unlocked: '{n} / {total} playable'
+      locked: Gesperrt
+      lockedTitle: ???
+      lockedHint: A music unlocks when you discover its zone or its character, or hear it in the game.
+      back: Back
+      tracks: no tracks | 1 track | {n} tracks
+      play: Play
+      pause: Pause
+      next: Next
+      previous: Previous
+      shuffle: Shuffle
+      repeatAll: Repeat all
+      repeatOne: Repeat this track
+      stop: Stop
+      addTo: Add to a playlist
+      nothingPlaying: Nothing playing. Pick a track.
+      historyEmpty: Nothing listened to yet. Splotireichy remembers everything, don't worry.
+      historyClear: Clear history
+      playlistsEmpty: No playlists. Make one, we'll keep it in a drawer.
+      newPlaylist: New playlist
+      playlistName: Playlist name
+      create: Create
+      cancel: Cancel
+      rename: Rename
+      delete: Delete
+      emptyPlaylist: This playlist is empty. Add tracks from the library.
+      addedTo: Added to "{name}"
+      alreadyIn: Already in this playlist
+      moveUp: Move up
+      moveDown: Move down
+      remove: Remove
+      playAll: Play all
+      listenedAt: at {time}
+      from: 'From: {source}'
+      ads:
+        a1: Your subscription funds the Security of Ichraelle™. Thank you for your support.
+        a2: 'Dein Jahr: this year, you funded 3 tanks (model: Panzer-Poot).'
+        a3: 'Terms of service, page 311: you allow Splotireichy to buy drones with your head.'
+        a4: '"We condemn all violence, including the violence we fund." The CEO.'
+        a5: 'Unsubscribing: allow three days. It is a special operation.'
+        a6: Splotireichy does not do politics. Splotireichy makes music for those who do.
+        a7: 'Go Premium: zero ads, and exactly the same thing, only more discreet.'
+        a8: Ichraelle thanks you. Ichraelle does not know why, but thanks.
+      tray:
+        open: Open Splotireichy
+        playing: 'Splotireichy: {title}'
   lootbox:
     Gift:
       rarity:

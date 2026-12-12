@@ -19,6 +19,7 @@ declare global {
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
@@ -339,6 +340,8 @@ declare global {
   const useMousePressed: typeof import('@vueuse/core').useMousePressed
   const useMultiExpModalStore: typeof import('./stores/multiExpModal').useMultiExpModalStore
   const useMultiExpStore: typeof import('./stores/multiExp').useMultiExpStore
+  const useMusicLibraryStore: typeof import('./stores/musicLibrary').useMusicLibraryStore
+  const useMusicPlayerStore: typeof import('./stores/musicPlayer').useMusicPlayerStore
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
@@ -610,6 +613,12 @@ declare global {
   export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
   // @ts-ignore
+  export type { MusicPlaylist } from './stores/musicLibrary'
+  import('./stores/musicLibrary')
+  // @ts-ignore
+  export type { RepeatMode } from './stores/musicPlayer'
+  import('./stores/musicPlayer')
+  // @ts-ignore
   export type { UpdateCheckStatus } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
   // @ts-ignore
@@ -635,6 +644,7 @@ declare module 'vue' {
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
@@ -947,6 +957,8 @@ declare module 'vue' {
     readonly useMousePressed: UnwrapRef<typeof import('@vueuse/core')['useMousePressed']>
     readonly useMultiExpModalStore: UnwrapRef<typeof import('./stores/multiExpModal')['useMultiExpModalStore']>
     readonly useMultiExpStore: UnwrapRef<typeof import('./stores/multiExp')['useMultiExpStore']>
+    readonly useMusicLibraryStore: UnwrapRef<typeof import('./stores/musicLibrary')['useMusicLibraryStore']>
+    readonly useMusicPlayerStore: UnwrapRef<typeof import('./stores/musicPlayer')['useMusicPlayerStore']>
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>

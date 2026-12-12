@@ -7,11 +7,9 @@ fr:
   sfxLabel: Effets sonores
   sfxDescription: Coups, captures, récompenses et boutons.
   sfxVolume: Volume des effets sonores
-  characters: Musiques des personnages
   musicOffHint: Sans musique, vos Shlagémons font 10 % de dégâts en moins.
   sfxOffHint: Sans effets sonores, certains retours (dont le Shiny) seront muets.
 en:
-  characters: Character themes
   music: Music
   musicLabel: Background music
   musicDescription: Themes for zones, villages and battles.

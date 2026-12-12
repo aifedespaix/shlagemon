@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CharacterThemes from './CharacterThemes.vue'
 import SettingsGroup from './SettingsGroup.vue'
 import SettingsVolume from './SettingsVolume.vue'
 
@@ -47,8 +46,5 @@ function previewSfx() {
     >
       {{ t('components.settings.AudioSection.sfxOffHint') }}
     </p>
-    <SettingsGroup :title="t('components.settings.AudioSection.characters')">
-      <CharacterThemes />
-    </SettingsGroup>
   </div>
 </template>

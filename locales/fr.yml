@@ -2007,6 +2007,7 @@ components:
         sokoban: Pousse-bouse
         sudoku: Sudoku
         chess: Mat en N coups
+        player: Splotireichy
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -2291,6 +2292,63 @@ components:
       noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
       stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
       won: Échec et mat !
+    Player:
+      name: Splotireichy
+      tagline: Wir spielen. Du zahlst.
+      tabs:
+        library: Bibliothek
+        history: Verlauf
+        playlists: Spiellisten
+      views:
+        artists: Künstler
+        albums: Alben
+        titles: Titel
+      unlocked: '{n} / {total} écoutables'
+      locked: Gesperrt
+      lockedTitle: ???
+      lockedHint: Une musique se débloque quand tu découvres sa zone, son personnage, ou que tu l'entends en jeu.
+      back: Retour
+      tracks: aucun titre | 1 titre | {n} titres
+      play: Lire
+      pause: Pause
+      next: Suivant
+      previous: Précédent
+      shuffle: Aléatoire
+      repeatAll: Tout répéter
+      repeatOne: Répéter ce titre
+      stop: Arrêter
+      addTo: Ajouter à une playlist
+      nothingPlaying: Rien en cours. Choisis un titre.
+      historyEmpty: Aucune écoute pour l'instant. Splotireichy se souvient de tout, ne t'inquiète pas.
+      historyClear: Effacer l'historique
+      playlistsEmpty: Aucune playlist. Crée-en une, on la mettra dans un tiroir.
+      newPlaylist: Nouvelle playlist
+      playlistName: Nom de la playlist
+      create: Créer
+      cancel: Annuler
+      rename: Renommer
+      delete: Supprimer
+      emptyPlaylist: Cette playlist est vide. Ajoute des titres depuis la bibliothèque.
+      addedTo: Ajouté à « {name} »
+      alreadyIn: Déjà dans cette playlist
+      moveUp: Monter
+      moveDown: Descendre
+      remove: Retirer
+      playAll: Tout lire
+      listenedAt: à {time}
+      from: 'Depuis : {source}'
+      ads:
+        a1: Votre abonnement finance la Sécurité d'Ichraelle™. Merci pour votre soutien.
+        a2: "Dein Jahr : cette année, vous avez financé 3 chars d'assaut (modèle : Panzer-Pouet)."
+        a3: "Conditions d'utilisation, page 311 : vous autorisez Splotireichy à acheter des drones avec votre tête."
+        a4: « Nous condamnons toutes les violences, y compris celles que nous finançons. » Le PDG.
+        a5: "Désabonnement : comptez trois jours. C'est une opération spéciale."
+        a6: Splotireichy ne fait pas de politique. Splotireichy fait de la musique pour ceux qui en font.
+        a7: 'Passez Premium : zéro pub, et exactement la même chose en plus discret.'
+        a8: Ichraelle vous remercie. Ichraelle ne sait pas pourquoi, mais merci.
+      tray:
+        open: Ouvrir Splotireichy
+        playing: 'Splotireichy : {title}'
   lootbox:
     Gift:
       rarity:

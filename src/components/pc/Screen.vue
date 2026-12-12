@@ -29,13 +29,14 @@ const chatTime = useChatTime()
 const reducedMotion = useReducedMotion()
 const { loggedIn: sessionOpen } = usePcSession()
 const sfx = usePcSfx()
+const music = useMusicPlayerStore()
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'etron' | 'trash' | PcGameId
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | PcGameId
 interface PcWindow {
   app: AppId
   x: number
@@ -108,6 +109,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   mail: { width: 700, height: 480 },
   touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
+  player: { width: 560, height: 620 },
   etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
 }
@@ -120,6 +122,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
   touitere: { icon: '/pc/touitere.svg', tile: 'bg-white' },
   wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
+  player: { icon: 'i-mdi:headphones', tile: 'bg-amber-500 text-stone-900' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
 }
@@ -139,6 +142,7 @@ const apps = computed(() => ([
   'counter',
   'touitere',
   'wiki',
+  'player',
   ...(villageGames[props.villageId as keyof typeof villageGames] ?? []),
   'etron',
   'trash',
@@ -429,6 +433,8 @@ function logout() {
 onBeforeUnmount(() => {
   if (logoutTimer)
     clearTimeout(logoutTimer)
+  // Leaving the PC ends the music of the player; the game's own comes back.
+  music.stop()
 })
 
 /* ---------- Taskbar ---------- */
@@ -572,6 +578,7 @@ const trashRefused = ref(false)
           <PcMail v-else-if="win.app === 'mail'" />
           <PcTouitere v-else-if="win.app === 'touitere'" @open-article="openArticle" />
           <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
+          <PcPlayer v-else-if="win.app === 'player'" />
           <PcMines v-else-if="win.app === 'mines'" />
           <PcRicochet v-else-if="win.app === 'ricochet'" />
           <PcLightsOut v-else-if="win.app === 'lights'" />
@@ -697,6 +704,38 @@ const trashRefused = ref(false)
         </ul>
 
         <div class="flex shrink-0 items-center gap-2 px-1 text-xs">
+          <div
+            v-if="music.active && music.current"
+            class="flex items-center gap-0.5 rounded-md bg-amber-500/20 pl-1.5"
+            role="group"
+            :aria-label="t('components.pc.Player.tray.playing', { title: music.current.title })"
+          >
+            <button
+              type="button"
+              class="max-w-28 flex items-center gap-1 truncate rounded px-1 py-1 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+              :title="t('components.pc.Player.tray.open')"
+              @click="openApp('player')"
+            >
+              <span class="i-mdi:headphones h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+              <span class="hidden truncate sm:inline">{{ music.current.title }}</span>
+            </button>
+            <button
+              type="button"
+              class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+              :aria-label="music.status === 'playing' ? t('components.pc.Player.pause') : t('components.pc.Player.play')"
+              @click="music.toggle()"
+            >
+              <span :class="music.status === 'playing' ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="h-8 w-8 flex items-center justify-center rounded hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+              :aria-label="t('components.pc.Player.stop')"
+              @click="music.stop()"
+            >
+              <span class="i-carbon:stop-filled-alt h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
           <span
             v-if="bar.drunkLevel > 0"
             class="flex items-center gap-1 px-1 py-0.5"

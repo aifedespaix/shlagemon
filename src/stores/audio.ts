@@ -74,7 +74,16 @@ export const useAudioStore = defineStore('audio', () => {
     return list[Math.floor(Math.random() * list.length)]
   }
 
-  function createMusic(src: string) {
+  /**
+   * Tells the music library which music the game plays. Loaded on demand: the
+   * library reads the game's progress, and importing it here would tie the
+   * audio store to half of the stores.
+   */
+  function noteHeard(track: string) {
+    import('~/stores/musicLibrary').then(m => m.useMusicLibraryStore().hear(track)).catch(() => {})
+  }
+
+  function createMusic(src: string, loop = true) {
     if (import.meta.env.VITEST || isServer) {
       const stub = {
         _src: src,
@@ -85,13 +94,14 @@ export const useAudioStore = defineStore('audio', () => {
         volume: () => {},
         fade: () => {},
         once: () => {},
+        on: () => {},
       }
       return stub as unknown as Howl
     }
     const music = new Howl({
       src: [src],
       volume: musicVolume.value,
-      loop: true,
+      loop,
       onplayerror: () => {
         music.once('unlock', () => music.play())
       },
@@ -99,15 +109,32 @@ export const useAudioStore = defineStore('audio', () => {
     return music
   }
 
-  function playMusic(track: string) {
+  /**
+   * Plays a music. With `loop: false` it plays once and calls `onEnd`, which
+   * the Splotireichy player uses to go on to the next track.
+   */
+  function playMusic(track: string, options: { loop?: boolean, onEnd?: () => void } = {}) {
     if (isServer)
       return
     stopMusic()
     // Vite auto import path public
     track = track.replace('/public', '')
-    currentMusic.value = createMusic(track)
+    noteHeard(track)
+    currentMusic.value = createMusic(track, options.loop ?? true)
+    if (options.onEnd)
+      currentMusic.value.once('end', options.onEnd)
     if (!import.meta.env.VITEST && isMusicEnabled.value)
       currentMusic.value.play()
+  }
+
+  /** Pauses the current music, to be resumed where it stopped. */
+  function pauseMusic() {
+    currentMusic.value?.pause()
+  }
+
+  function resumeMusic() {
+    if (!import.meta.env.VITEST && isMusicEnabled.value)
+      currentMusic.value?.play()
   }
 
   let fadeTimer: ReturnType<typeof useTimeoutFn> | null = null
@@ -134,6 +161,7 @@ export const useAudioStore = defineStore('audio', () => {
       fadeTimer = null
     }
 
+    noteHeard(track)
     const old = currentMusic.value
     const next = createMusic(track)
 
@@ -296,6 +324,8 @@ export const useAudioStore = defineStore('audio', () => {
     stopMusic,
     playSfx,
     playSynthSfx,
+    pauseMusic,
+    resumeMusic,
     stopSfx,
     playBuySfx,
     playTypingSfx,
