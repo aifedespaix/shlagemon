@@ -31,12 +31,13 @@ const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
 const ui = useUIStore()
+const travel = useZoneTravelStore()
 
 const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene), (from, to) =>
   // Same scene and activity: only the tools around it changed, the scene is resized.
   from.breakpoint === to.breakpoint && from.scene === to.scene && from.activity === to.activity
     ? 'resize'
-    : 'switch')
+    : 'switch', () => travel.active || Date.now() - travel.arrivalAt < 300)
 const grid = computed(() => computeLayoutGrid(committed.value))
 const isMobile = computed(() => committed.value.breakpoint === 'mobile')
 
@@ -125,6 +126,26 @@ watch(() => committed.value.tools, (tools) => {
       mountedTools.value.push(tool)
   }
 }, { immediate: true })
+
+/**
+ * The map is the heaviest panel (Leaflet, markers, tiles): it is mounted
+ * hidden as soon as the game is idle and the zones are unlocked, so that the
+ * first opening (or the first trip) does not pay for its creation.
+ */
+if (typeof window !== 'undefined') {
+  watch(() => !lockStore.areZonesLocked, (free) => {
+    if (!free || mountedTools.value.includes('map'))
+      return
+    const mount = () => {
+      if (!mountedTools.value.includes('map'))
+        mountedTools.value.push('map')
+    }
+    if ('requestIdleCallback' in window)
+      window.requestIdleCallback(mount, { timeout: 4000 })
+    else
+      setTimeout(mount, 2000)
+  }, { immediate: true })
+}
 
 /**
  * Closing a tool panel. The map gives the center back to the scene. Mobile:

@@ -5,7 +5,7 @@ import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { CircleMarker, Tooltip } from 'leaflet'
 import { storeToRefs } from 'pinia'
-import { onBeforeUnmount, onMounted, ref, toRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, toRef, watch } from 'vue'
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useMapMarkers } from '~/composables/leaflet/useMapMarkers'
 import { buildSimplePath, buildZigzagPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
@@ -76,7 +76,8 @@ onMounted(() => {
   const savageZones = zones.filter(z => z.type === 'sauvage' && z.position)
   const villages = zones.filter(z => z.type === 'village' && z.position)
 
-  const lines = ref<Polyline[]>([])
+  // Plain array: Leaflet layers must not be wrapped in Vue reactive proxies.
+  const lines: { value: Polyline[] } = { value: [] }
 
   function clear() {
     lines.value.forEach(l => l.remove())
@@ -113,20 +114,24 @@ onMounted(() => {
     })
   }
 
-  watch([
-    accessibleZones,
-    () => zoneStore.wildCooldownRemaining,
-  ], () => {
-    const inCooldown = zoneStore.wildCooldownRemaining > 0
+  // The cooldown only matters as a yes/no: watching its value (it moves every
+  // 100 ms) rebuilt every marker and every line ten times after each move.
+  const inCooldown = computed(() => zoneStore.wildCooldownRemaining > 0)
+
+  function syncMarkers() {
     zones.forEach((zone) => {
       if (!zone.position)
         return
-      const locked = inCooldown || !canAccess(zone)
-      markers.setInactive(zone.id, locked)
+      markers.setInactive(zone.id, inCooldown.value || !canAccess(zone))
     })
-    draw()
     markers.highlightActive(currentId.value)
+  }
+
+  watch(accessibleZones, () => {
+    syncMarkers()
+    draw()
   }, { immediate: true })
+  watch(inCooldown, syncMarkers)
 
   // --- Zone trip: colored trace, walker and highlights drawn on this real map.
   const BRAND = '#8458dd'

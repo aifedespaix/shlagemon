@@ -32,6 +32,8 @@ export function useViewTransitionState<T>(
   source: WatchSource<T>,
   key: (value: T) => string,
   kind?: (from: T, to: T) => string,
+  /** When it returns true, the change is applied at once, without a transition. */
+  skip?: () => boolean,
 ): Readonly<ShallowRef<T>> {
   const read = () => toValue(source)
   const committed = shallowRef(read())
@@ -45,7 +47,7 @@ export function useViewTransitionState<T>(
   watch(() => key(read()), (next) => {
     if (next === committedKey)
       return
-    if (typeof document === 'undefined' || !supportsViewTransitions(document) || isMotionReduced()) {
+    if (typeof document === 'undefined' || !supportsViewTransitions(document) || isMotionReduced() || skip?.()) {
       commit()
       return
     }

@@ -174,12 +174,25 @@ export function useMapMarkers(map: LeafletMap) {
     })
 
     function update(value: boolean) {
+      if (value === locked && marker.getElement())
+        return
       locked = value
-      marker.setIcon(new DivIcon({
-        html: buildHtml(),
-        iconSize: [markerSize, markerSize],
-        iconAnchor: [markerSize / 2, anchorY],
-      }))
+      // Toggle classes on the existing element: rebuilding the icon replaces
+      // the DOM and reloads the images, which is costly for a dozen markers.
+      const inner = marker.getElement()?.firstElementChild as HTMLElement | null
+      if (inner) {
+        inner.classList.toggle('grayscale', locked)
+        inner.classList.toggle('opacity-50', locked)
+        if (!visited.value)
+          inner.querySelector('img')?.classList.toggle('animate-pulse-alt', !locked)
+      }
+      else {
+        marker.setIcon(new DivIcon({
+          html: buildHtml(),
+          iconSize: [markerSize, markerSize],
+          iconAnchor: [markerSize / 2, anchorY],
+        }))
+      }
       if (!onSelect)
         return
       if (!locked && !clickHandler) {
