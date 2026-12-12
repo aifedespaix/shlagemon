@@ -85,7 +85,16 @@ class Song:
         self.length = 0.0
 
     def part(self, name, program, **kw) -> Part:
-        p = Part(name, program, channel=len(self.parts), **kw)
+        used = {q.channel for q in self.parts}
+        channel = next(c for c in range(16) if c != 9 and c not in used)
+        p = Part(name, program, channel=channel, **kw)
+        self.parts.append(p)
+        return p
+
+    def drums(self, name='batterie', **kw) -> Part:
+        """The General MIDI kit, on channel 10. Pitches are percussion notes:
+        36 kick, 38 snare, 42 closed hat, 46 open hat, 47 tom, 49 crash, 56 cowbell."""
+        p = Part(name, 0, channel=9, **kw)
         self.parts.append(p)
         return p
 
