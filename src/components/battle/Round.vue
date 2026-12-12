@@ -605,7 +605,6 @@ function onClick(e: MouseEvent) {
             :hit-key="enemyAttackKey"
             :lunge-key="playerAttackKey"
             flipped
-            :effects="props.showEffects ? dex.effects : []"
             :disease="disease.active"
             :disease-remaining="disease.remaining"
             belongs-to-player
@@ -663,6 +662,7 @@ function onClick(e: MouseEvent) {
         :bar-kind="playerBar.kind"
         :bar-value="playerBar.value"
         :bar-label="playerBar.label"
+        :effects="props.showEffects ? dex.effects : []"
         :reaction="playerReaction"
         :reaction-key="playerReactionKey"
       />

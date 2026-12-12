@@ -39,7 +39,6 @@ describe('battle info card details button', () => {
       global: {
         plugins: [pinia, i18n],
         stubs: {
-          EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
           ShlagemonType: true,
@@ -76,7 +75,6 @@ describe('battle info card details button', () => {
       global: {
         plugins: [pinia, i18n],
         stubs: {
-          EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
           ShlagemonType: true,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ActiveEffect } from '~/type/effect'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { DifficultyEstimate } from '~/utils/battleDifficulty'
 import type { CaptureState } from '~/utils/captureProgress'
@@ -43,6 +44,8 @@ const props = withDefaults(defineProps<{
   difficulty?: DifficultyEstimate | null
   /** Tentative de capture en cours : la jauge et les puces laissent place au panneau de progression. */
   capture?: CaptureState | null
+  /** Potions passives actives (carte du joueur) : pastilles à fond progressif. */
+  effects?: ActiveEffect[]
 }>(), {
   barKind: 'none',
   barValue: 0,
@@ -54,6 +57,7 @@ const props = withDefaults(defineProps<{
   reactionKey: 0,
   difficulty: null,
   capture: null,
+  effects: () => [],
 })
 
 const { t } = useI18n()
@@ -168,6 +172,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
             <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
           </div>
+          <BattleEffectChips v-if="effects.length" :effects="effects" />
         </div>
 
         <div

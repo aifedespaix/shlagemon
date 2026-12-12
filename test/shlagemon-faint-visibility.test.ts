@@ -21,7 +21,6 @@ describe('battle shlagemon faint visibility', () => {
       global: {
         plugins: [pinia],
         stubs: {
-          EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
           ShlagemonImage: true,

@@ -23,7 +23,14 @@ describe('village progress', () => {
     const zone = useZoneStore()
     zone.setZone('village-boule')
     const { objectives } = harness()
-    expect(objectives.value.map(o => o.id)).toEqual(['king', 'captures', 'arena', 'challenge', 'miniGame', 'cybercafe'])
+    expect(objectives.value.map(o => o.id)).toEqual([
+      'king',
+      'captures',
+      'arena',
+      'challenge',
+      'miniGame',
+      'cybercafe',
+    ])
   })
 
   it('counts the mini-game wins of this village only', () => {

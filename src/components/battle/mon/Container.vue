@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FloatingEntry } from '~/composables/useFloatingNumbers'
-import type { ActiveEffect } from '~/type/effect'
 import type { DexShlagemon } from '~/type/shlagemon'
 
 interface Props {
@@ -10,7 +9,6 @@ interface Props {
   fainted?: boolean
   flash?: boolean
   belongsToPlayer?: boolean
-  effects?: ActiveEffect[]
   disease?: boolean
   diseaseRemaining?: number
   /** Incremented on each manual hit to play the sprite recoil. */
@@ -26,7 +24,6 @@ const props = withDefaults(defineProps<Props>(), {
   fainted: false,
   flash: false,
   belongsToPlayer: false,
-  effects: () => [],
   disease: false,
   diseaseRemaining: 0,
   hitKey: 0,
@@ -64,7 +61,6 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
     @contextmenu.prevent="openInfo"
   >
     <BattleMonStatusBadges
-      :effects="props.effects"
       :disease="props.disease"
       :disease-remaining="props.diseaseRemaining"
     />

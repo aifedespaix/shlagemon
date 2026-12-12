@@ -35,7 +35,6 @@ describe('battle round enemy owned indicator', () => {
           BattleAttackCursor: true,
           BattleToast: true,
           ShlagemonXpBar: true,
-          EffectBadge: true,
           DiseaseBadge: true,
           InventoryWearableItemIcon: true,
           ShlagemonImage: true,

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ActiveEffect } from '~/type/effect'
 import type { DexShlagemon } from '~/type/shlagemon'
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
   fainted?: boolean
   flash?: boolean
   belongsToPlayer?: boolean
-  effects?: ActiveEffect[]
   disease?: boolean
   diseaseRemaining?: number
   /** Incremented on each manual hit to play the sprite recoil. */

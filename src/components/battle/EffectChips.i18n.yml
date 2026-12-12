@@ -1,0 +1,12 @@
+fr:
+  attack: 'Attaque +{percent} % · encore {remaining}'
+  defense: 'Défense +{percent} % · encore {remaining}'
+  xp: 'Gains d''XP +{percent} % · encore {remaining}'
+  vitality: 'Vitalité +{percent} % · encore {remaining}'
+  capture: 'Capture +{percent} % · encore {remaining}'
+en:
+  attack: 'Attack +{percent}% · {remaining} left'
+  defense: 'Defense +{percent}% · {remaining} left'
+  xp: 'XP gains +{percent}% · {remaining} left'
+  vitality: 'Vitality +{percent}% · {remaining} left'
+  capture: 'Capture +{percent}% · {remaining} left'

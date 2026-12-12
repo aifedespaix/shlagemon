@@ -316,6 +316,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = effects.value.find(e => e.type === 'defense')
     if (existing) {
       if (existing.percent === percent) {
+        existing.total = Math.max(0, existing.expiresAt - now) + duration
         existing.expiresAt += duration
         existing.timeout?.stop?.()
         existing.timeout = useTimeoutFn(() => removeEffect(existing.id), existing.expiresAt - now) as Stoppable
@@ -331,6 +332,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       icon,
       iconClass,
       expiresAt: now + duration,
+      total: duration,
       timeout: useTimeoutFn(() => removeEffect(id), duration) as Stoppable,
     }
     effects.value.push(effect)
@@ -347,6 +349,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = effects.value.find(e => e.type === 'attack')
     if (existing) {
       if (existing.percent === percent) {
+        existing.total = Math.max(0, existing.expiresAt - now) + duration
         existing.expiresAt += duration
         existing.timeout?.stop?.()
         existing.timeout = useTimeoutFn(() => removeEffect(existing.id), existing.expiresAt - now) as Stoppable
@@ -362,6 +365,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       icon,
       iconClass,
       expiresAt: now + duration,
+      total: duration,
       timeout: useTimeoutFn(() => removeEffect(id), duration) as Stoppable,
     }
     effects.value.push(effect)
@@ -378,6 +382,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = effects.value.find(e => e.type === 'vitality')
     if (existing) {
       if (existing.percent === percent) {
+        existing.total = Math.max(0, existing.expiresAt - now) + duration
         existing.expiresAt += duration
         existing.timeout?.stop?.()
         existing.timeout = useTimeoutFn(() => removeEffect(existing.id), existing.expiresAt - now) as Stoppable
@@ -393,6 +398,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       icon,
       iconClass,
       expiresAt: now + duration,
+      total: duration,
       timeout: useTimeoutFn(() => removeEffect(id), duration) as Stoppable,
     }
     effects.value.push(effect)
@@ -409,6 +415,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = effects.value.find(e => e.type === 'xp')
     if (existing) {
       if (existing.percent === percent) {
+        existing.total = Math.max(0, existing.expiresAt - now) + duration
         existing.expiresAt += duration
         existing.timeout?.stop?.()
         existing.timeout = useTimeoutFn(() => removeEffect(existing.id), existing.expiresAt - now) as Stoppable
@@ -424,6 +431,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       icon,
       iconClass,
       expiresAt: now + duration,
+      total: duration,
       amount: 0,
       timeout: useTimeoutFn(() => removeEffect(id), duration) as Stoppable,
     }
@@ -441,6 +449,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = effects.value.find(e => e.type === 'capture')
     if (existing) {
       if (existing.percent === percent) {
+        existing.total = Math.max(0, existing.expiresAt - now) + duration
         existing.expiresAt += duration
         existing.timeout?.stop?.()
         existing.timeout = useTimeoutFn(() => removeEffect(existing.id), existing.expiresAt - now) as Stoppable
@@ -456,6 +465,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       icon,
       iconClass,
       expiresAt: now + duration,
+      total: duration,
       timeout: useTimeoutFn(() => removeEffect(id), duration) as Stoppable,
     }
     effects.value.push(effect)
