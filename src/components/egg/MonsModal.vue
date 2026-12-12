@@ -1,11 +1,8 @@
 <script setup lang="ts">
 const modal = useEggMonsModalStore()
-const dex = useShlagedexStore()
 const { t } = useI18n()
 
-function owned(id: string) {
-  return dex.shlagemons.some(m => m.base.id === id)
-}
+const owned = useKnownShlagemon()
 </script>
 
 <template>
@@ -22,12 +19,18 @@ function owned(id: string) {
         class="flex flex-col items-center"
       >
         <ShlagemonImage
+          v-if="owned(mon.id)"
           :id="mon.id"
           :alt="t(mon.name)"
           class="min-h-16 min-w-16 object-contain max-w-24!"
-          :class="owned(mon.id) ? '' : 'grayscale opacity-50'"
         />
-        <span>{{ t(mon.name) }}</span>
+        <ShlagemonSilhouette
+          v-else
+          :id="mon.id"
+          class="min-h-16 min-w-16 object-contain max-w-24!"
+        />
+        <span v-if="owned(mon.id)">{{ t(mon.name) }}</span>
+        <span v-else class="text-lg opacity-60" aria-label="?">?</span>
       </div>
     </div>
   </UiModal>

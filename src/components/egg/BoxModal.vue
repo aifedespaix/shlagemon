@@ -11,6 +11,14 @@ const { t } = useI18n()
 const typeEggs = computed(() => eggIds.filter(id => box.eggs[id]))
 
 const breedingEggs = useBreedingEggs()
+const isKnown = useKnownShlagemon()
+function eggLabel(mon: { id: string, name: string }) {
+  return isKnown(mon.id)
+    ? t('common.eggOf', {
+        name: t(mon.name),
+      })
+    : t('common.eggUnknown')
+}
 
 const hasEggs = computed(() => typeEggs.value.length > 0 || breedingEggs.value.length > 0)
 
@@ -52,9 +60,10 @@ function openEgg(id: EggItemId) {
         >
           <template #left>
             <div class="flex items-center gap-1">
-              <div class="i-game-icons:cosmic-egg h-6 w-6" :class="eggColorClass(entry.type)" />
+              <div v-if="isKnown(entry.mon.id)" class="i-game-icons:cosmic-egg h-6 w-6" :class="eggColorClass(entry.type)" />
+              <ShlagemonSilhouette v-else :id="entry.mon.id" class="h-6 w-6" />
               <span class="text-sm" :class="eggColorClass(entry.type)">
-                {{ t('common.eggOf', { name: t(entry.mon.name) }) }}
+                {{ eggLabel(entry.mon) }}
               </span>
             </div>
           </template>

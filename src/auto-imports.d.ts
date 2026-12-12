@@ -308,6 +308,7 @@ declare global {
   const useKeyboardCaptureStore: typeof import('./stores/keyboardCapture').useKeyboardCaptureStore
   const useKingPotionStore: typeof import('./stores/kingPotion').useKingPotionStore
   const useKingScouting: typeof import('./composables/useKingScouting').useKingScouting
+  const useKnownShlagemon: typeof import('./composables/useKnownShlagemon').useKnownShlagemon
   const useLaboratoryStore: typeof import('./stores/laboratory').useLaboratoryStore
   const useLangSwitch: typeof import('./composables/useLangSwitch').useLangSwitch
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
@@ -933,6 +934,7 @@ declare module 'vue' {
     readonly useKeyboardCaptureStore: UnwrapRef<typeof import('./stores/keyboardCapture')['useKeyboardCaptureStore']>
     readonly useKingPotionStore: UnwrapRef<typeof import('./stores/kingPotion')['useKingPotionStore']>
     readonly useKingScouting: UnwrapRef<typeof import('./composables/useKingScouting')['useKingScouting']>
+    readonly useKnownShlagemon: UnwrapRef<typeof import('./composables/useKnownShlagemon')['useKnownShlagemon']>
     readonly useLaboratoryStore: UnwrapRef<typeof import('./stores/laboratory')['useLaboratoryStore']>
     readonly useLangSwitch: UnwrapRef<typeof import('./composables/useLangSwitch')['useLangSwitch']>
     readonly useLastChanged: UnwrapRef<typeof import('@vueuse/core')['useLastChanged']>

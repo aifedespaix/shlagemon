@@ -82,6 +82,8 @@ const used = computed(() => eggs.incubator.length)
 const isFull = computed(() => used.value >= INCUBATOR_SLOTS)
 const hasAnyEgg = computed(() => typeEggs.value.length > 0 || breedingEggs.value.length > 0)
 
+const isKnown = useKnownShlagemon()
+
 /** Œufs de l'incubateur, enrichis pour l'affichage (le plus avancé en premier). */
 const slots = computed(() => {
   const now = eggs.now
@@ -96,9 +98,7 @@ const slots = computed(() => {
         : Math.min(1, Math.max(0, (now - egg.startedAt) / total)),
       seconds: Math.max(0, Math.ceil((egg.hatchesAt - now) / 1000)),
       name: egg.isBreeding
-        ? t('common.eggOf', {
-          name: t(egg.base.name),
-        }) as string
+        ? eggLabel(egg.base)
         : eggName(egg.type),
     }
   })
@@ -144,10 +144,17 @@ function eggName(type: EggType): string {
     : type
 }
 
+/** Œuf d'une espèce inconnue : pas de nom (on ne spoile pas l'espèce). */
+function eggLabel(mon: { id: string, name: string }): string {
+  return (isKnown(mon.id)
+    ? t('common.eggOf', {
+        name: t(mon.name),
+      })
+    : t('common.eggUnknown')) as string
+}
+
 function breedingName(entry: BreedingEntry): string {
-  return t('common.eggOf', {
-    name: t(entry.mon.name),
-  }) as string
+  return eggLabel(entry.mon)
 }
 
 /** === Actions =========================================================== */
@@ -328,7 +335,8 @@ function showEggMons(id: EggItemId): void {
                     class="min-h-14 flex items-center gap-3 border border-gray-200 rounded-xl bg-white p-2 dark:border-gray-700 dark:bg-gray-800"
                   >
                     <span class="h-11 w-11 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-900" aria-hidden="true">
-                      <span class="i-game-icons:cosmic-egg h-7 w-7" :class="eggColorClass(entry.type)" />
+                      <span v-if="isKnown(entry.mon.id)" class="i-game-icons:cosmic-egg h-7 w-7" :class="eggColorClass(entry.type)" />
+                      <ShlagemonSilhouette v-else :id="entry.mon.id" class="h-9 w-9" />
                     </span>
                     <div class="min-w-0 flex-1">
                       <div class="truncate text-sm font-semibold">

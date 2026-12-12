@@ -4,6 +4,7 @@ fr:
   copy: Copier
   remove: Supprimer
   eggOf: 'Œuf de {name}'
+  eggUnknown: Œuf mystère
 
 en:
   loading: Loading…
@@ -11,3 +12,4 @@ en:
   copy: Copy
   remove: Remove
   eggOf: 'Egg of {name}'
+  eggUnknown: Mystery egg

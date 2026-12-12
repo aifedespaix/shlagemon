@@ -1738,6 +1738,8 @@ components:
     MissingModal:
       title: Missing Shlagemons
       none: You have already captured all accessible Shlagemons.
+      legendaries: '{count} unknown legendary(ies)'
+      legendariesHint: Their names stay secret, only their types are revealed.
     ListItem:
       shiny: Shiny
       legendary: Legendary
@@ -5942,3 +5944,4 @@ common:
   min: Min
   max: Max
   eggOf: Egg of {name}
+  eggUnknown: Mystery egg

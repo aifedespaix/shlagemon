@@ -1745,6 +1745,8 @@ components:
     MissingModal:
       title: Shlagémons manquants
       none: Tu as déjà capturé tous les Shlagémons accessibles.
+      legendaries: '{count} légendaire(s) inconnu(s)'
+      legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
     ListItem:
       shiny: Shiny
       legendary: Légendaire
@@ -5942,3 +5944,4 @@ common:
   min: Min
   max: Max
   eggOf: Œuf de {name}
+  eggUnknown: Œuf mystère
