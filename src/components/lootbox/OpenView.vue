@@ -41,6 +41,8 @@ type Phase = 'closed' | 'opening' | 'reveal' | 'done'
 interface Burst { id: number, rarity: LootRarity, count: number, reach: number, mode: 'burst' | 'fall' }
 
 const phase = ref<Phase>('closed')
+/** Vrai si la boîte n'existe plus au moment d'ouvrir : plus de bouton Ouvrir. */
+const missing = ref(false)
 const gifts = ref<LootGift[]>([])
 const shown = ref(0)
 const lidOpen = ref(false)
@@ -197,6 +199,7 @@ function play(list: LootGift[]) {
         later(() => (sweep.value = g.rarity), when - 420)
         later(() => {
           burst(g.rarity, APOTHEOSIS_COUNT[g.rarity], 190 + g.rarity * 15)
+          sfx('lootBoom')
           doFlash(g.rarity, true)
           doHit(true)
           if (g.rarity >= 3) {
@@ -225,6 +228,8 @@ function start() {
   const list = props.roll()
   if (list)
     play(list)
+  else
+    missing.value = true
 }
 
 /** Toucher la scène pendant l'animation la saute. */
@@ -292,22 +297,23 @@ onMounted(() => {
           'is-popped': phase === 'reveal' && !reduced,
         }"
         :style="{ '--charge': `${charge}ms` }"
-        :disabled="phase !== 'closed'"
+        :disabled="phase !== 'closed' || missing"
         :aria-label="t('components.lootbox.OpenView.openAria')"
         @click="start"
       >
         <LootboxBox :tier="props.tier" :open="lidOpen" />
       </button>
       <p v-if="phase === 'closed'" class="hint">
-        {{ t('components.lootbox.OpenView.hint') }}
+        {{ missing ? t('components.lootbox.OpenView.missing') : t('components.lootbox.OpenView.hint') }}
       </p>
       <ul class="gifts" :class="{ 'is-list': reduced }">
         <LootboxGift v-for="(g, i) in visible" :key="i" :gift="g" :row="reduced" :class="reduced ? '' : 'pop'" />
       </ul>
     </div>
     <div class="foot">
+      <slot v-if="phase === 'closed' && missing" name="done" />
       <UiButton
-        v-if="phase === 'closed'"
+        v-else-if="phase === 'closed'"
         variant="plain"
         tone="brand"
         size="lg"

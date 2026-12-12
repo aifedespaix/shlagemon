@@ -58,7 +58,7 @@ describe('rollBox', () => {
           ? g.kind === 'item' && e.ids.includes(g.id)
           : g.kind === 'currency' && e.currency === g.currency)!
         expect(g.qty).toBeGreaterThanOrEqual(entry.qty[0])
-        expect(g.qty).toBeLessThanOrEqual(entry.qty[1])
+        expect(g.qty).toBeLessThanOrEqual(Math.ceil(entry.qty[1] * lootTiers.legendary.qtyMul))
       }
     }
   })
@@ -68,6 +68,8 @@ describe('rollBox', () => {
       id: 'normal',
       gifts: 2,
       weights: [1, 0, 0, 0],
+      minBest: 0,
+      qtyMul: 1,
     }
     const rolled = rollBox(lowOnly, seeded(2), { epic: 10, legendary: 0 })
     expect(Math.max(...rolled.gifts.map(g => g.rarity))).toBeGreaterThanOrEqual(2)
@@ -79,6 +81,8 @@ describe('rollBox', () => {
       id: 'normal',
       gifts: 2,
       weights: [1, 0, 0, 0],
+      minBest: 0,
+      qtyMul: 1,
     }
     const rolled = rollBox(lowOnly, seeded(2), { epic: 0, legendary: 40 })
     expect(rolled.gifts.some(g => g.rarity === 3)).toBe(true)
@@ -90,6 +94,8 @@ describe('rollBox', () => {
       id: 'normal',
       gifts: 2,
       weights: [1, 0, 0, 0],
+      minBest: 0,
+      qtyMul: 1,
     }
     expect(rollBox(lowOnly, seeded(2), { epic: 3, legendary: 4 }).pity).toEqual({ epic: 4, legendary: 5 })
   })

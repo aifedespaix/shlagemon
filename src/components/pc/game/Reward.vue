@@ -15,6 +15,9 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const modal = useLootBoxModalStore()
+const loot = useLootBoxStore()
+/** Boîtes de cette victoire pas encore ouvertes (le bouton disparaît ensuite). */
+const openable = computed(() => props.boxes.filter(id => loot.pending.some(b => b.id === id)))
 const tier = computed(() => pcGames[props.game].tier)
 </script>
 
@@ -25,7 +28,7 @@ const tier = computed(() => pcGames[props.game].tier)
         <LootboxBox :tier="tier" />
       </span>
       <span class="text-sm font-bold">{{ t('components.pc.game.Reward.won', { n: boxes.length }, boxes.length) }}</span>
-      <UiButton variant="plain" tone="ok" size="sm" native-type="button" @click="modal.openBox(boxes[0])">
+      <UiButton v-if="openable.length" variant="plain" tone="ok" size="sm" native-type="button" @click="modal.openBox(openable[0])">
         {{ t('components.pc.game.Reward.open') }}
       </UiButton>
     </template>

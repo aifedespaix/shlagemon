@@ -27,7 +27,7 @@ describe('lootFloor', () => {
     const out = applyLootFloor(gift('shlageball'), floorIndexes(['hyper-shlageball']))
     expect(out).toEqual({
       kind: 'item',
-      id: 'hyper-shlageball',
+      id: 'super-shlageball',
       qty: 2,
       rarity: 0,
     })

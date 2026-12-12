@@ -2405,6 +2405,7 @@ components:
       hint: Touche la boîte pour l'ouvrir
       open: Ouvrir la boîte
       openAria: Ouvrir la boîte
+      missing: Cette boîte a déjà été ouverte
       skip: Passer
       announce: 'Tu as obtenu : {list}.'
     source:

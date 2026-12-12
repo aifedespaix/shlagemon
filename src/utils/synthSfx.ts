@@ -26,9 +26,10 @@ export type CaptureSfxKind = 'capThrow' | 'capSuck' | 'capShake1' | 'capShake2' 
  * sounds: `lootGrab` (latch clunk when the box is opened), `lootStep0..3`
  * (the rarity ladder lighting up, one rising note per step), `lootCard` (a
  * gift landing), `lootCollect` (coins, on "Collect"), `lootAll` ("open all"
- * whoosh) and `lootTally` (tiny tick for each row of the recap).
+ * whoosh), `lootTally` (tiny tick for each row of the recap) and `lootBoom`
+ * (deep hit under the epic/legendary climax).
  */
-export type LootSfxKind = 'lootGrab' | 'lootStep0' | 'lootStep1' | 'lootStep2' | 'lootStep3' | 'lootCard' | 'lootCollect' | 'lootAll' | 'lootTally' | 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary'
+export type LootSfxKind = 'lootGrab' | 'lootStep0' | 'lootStep1' | 'lootStep2' | 'lootStep3' | 'lootCard' | 'lootCollect' | 'lootAll' | 'lootTally' | 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary' | 'lootBoom'
 
 interface SynthRecipe {
   /** Start and end frequency of the pitched body (Hz). */
@@ -202,6 +203,58 @@ function ladderStep(ctx: BaseAudioContext, dest: AudioNode, volume: number, semi
   sweep(ctx, o, 0, 0.05, 3000, 1500, 0.15)
 }
 
+/**
+ * Gain de présence par son de loot box. Les sons sont synthétisés avec de
+ * petits gains par note : mesurés hors-ligne (RMS sur la partie audible), ils
+ * sortaient 3 à 4 fois sous les sons échantillonnés du jeu. Chaque facteur
+ * amène le son vers la cible RMS visée (≈ 0,10-0,20) ; le limiteur de
+ * `lootOutput` retient les pics.
+ */
+export const LOOT_GAIN: Record<LootSfxKind, number> = {
+  lootGrab: 1.8,
+  lootStep0: 2.4,
+  lootStep1: 2.4,
+  lootStep2: 2.5,
+  lootStep3: 2.6,
+  lootCard: 1.9,
+  lootCollect: 2.4,
+  lootAll: 2.2,
+  lootTally: 4.5,
+  lootTick: 1.8,
+  lootCharge: 3.2,
+  lootChargeBig: 3.4,
+  lootBurst: 1.4,
+  lootSparkle: 3.6,
+  lootNormal: 1.7,
+  lootRare: 1.9,
+  lootEpic: 2.6,
+  lootLegendary: 2,
+  lootBoom: 1.3,
+}
+
+/** Vrai pour les sons de loot box (voir `LOOT_GAIN`). */
+export function isLootSfx(kind: string): kind is LootSfxKind {
+  return kind in LOOT_GAIN
+}
+
+const limiterCache = new WeakMap<BaseAudioContext, DynamicsCompressorNode>()
+
+/** Limiteur commun aux sons de loot box : retient les pics après le gain de présence. */
+function lootOutput(ctx: BaseAudioContext, destination: AudioNode): AudioNode {
+  let node = limiterCache.get(ctx)
+  if (!node) {
+    node = ctx.createDynamicsCompressor()
+    node.threshold.value = -10
+    node.knee.value = 6
+    node.ratio.value = 10
+    node.attack.value = 0.002
+    node.release.value = 0.12
+    node.connect(destination)
+    limiterCache.set(ctx, node)
+  }
+  return node
+}
+
 const LOOT_PLAYERS: Record<LootSfxKind, (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void> = {
   // Prise en main : un « clac » de loquet, sec, puis un souffle.
   lootGrab: (ctx, dest, v) => {
@@ -341,6 +394,28 @@ const LOOT_PLAYERS: Record<LootSfxKind, (ctx: BaseAudioContext, dest: AudioNode,
   lootSparkle: (ctx, dest, v) => {
     const o = bus(ctx, dest, v, 0.6)
     glitter(ctx, o, 0, 0.3, 3, 0.18)
+  },
+  // Apothéose épique/légendaire : coup grave, onde de choc et gerbe aiguë.
+  lootBoom: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.2)
+    note(ctx, o, {
+      at: 0,
+      f: 130,
+      to: 36,
+      d: 0.7,
+      wave: 'sine',
+      g: 0.95,
+    })
+    note(ctx, o, {
+      at: 0,
+      f: 260,
+      to: 70,
+      d: 0.3,
+      wave: 'triangle',
+      g: 0.4,
+    })
+    sweep(ctx, o, 0, 0.5, 5000, 300, 0.7, 0.6)
+    glitter(ctx, o, 0.05, 0.5, 6, 0.14)
   },
   // Commun : deux notes sobres.
   lootNormal: (ctx, dest, v) => {
@@ -550,7 +625,7 @@ export function playSynthSfx(
   if (volume <= 0)
     return
   if (kind in LOOT_PLAYERS) {
-    LOOT_PLAYERS[kind as LootSfxKind](ctx, destination, volume)
+    LOOT_PLAYERS[kind as LootSfxKind](ctx, lootOutput(ctx, destination), volume * LOOT_GAIN[kind as LootSfxKind])
     return
   }
   if (kind in CAPTURE_PLAYERS) {

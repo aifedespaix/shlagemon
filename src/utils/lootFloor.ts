@@ -42,7 +42,12 @@ export function applyLootFloor(gift: LootGift, floors: Record<string, number>): 
     const index = ladder.indexOf(gift.id)
     if (index === -1)
       continue
-    const floor = floors[family] ?? -1
+    // Une rareté ne monte pas au-delà de son propre palier : un cadeau
+    // « normal » devient au mieux « super », jamais « hyper » (réservé à
+    // l'épique) ; les autres raretés gardent leur objet.
+    const floor = gift.rarity === 0
+      ? Math.min(floors[family] ?? -1, 1)
+      : -1
     return index >= floor
       ? gift
       : { ...gift, id: ladder[floor] as typeof gift.id }

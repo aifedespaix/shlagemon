@@ -10,10 +10,17 @@ export const useLootBoxModalStore = defineStore('lootBoxModal', () => {
   /** Vrai quand la fenêtre montre le récapitulatif de « Tout ouvrir ». */
   const batch = ref(false)
 
-  function openBox(id: string) {
+  /**
+   * Ouvre la fenêtre sur une boîte précise.
+   * @returns `false` (sans rien ouvrir) si la boîte n'est plus en attente.
+   */
+  function openBox(id: string): boolean {
+    if (!useLootBoxStore().pending.some(b => b.id === id))
+      return false
     batch.value = false
     boxId.value = id
     isVisible.value = true
+    return true
   }
 
   /** Ouvre toutes les boîtes en attente d'un coup et montre le récapitulatif. */

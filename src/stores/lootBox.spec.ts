@@ -68,7 +68,8 @@ describe('lootBox store', () => {
   it('open applique le plancher de palier', () => {
     const store = useLootBoxStore()
     store.open(store.grant('normal', 'debug')!, () => 0, floorIndexes(['hyper-potion']))
-    expect(add.mock.calls[0][0]).toBe('hyper-potion')
+    // Le plancher d'un cadeau normal s'arrête à « super » : « hyper » est réservé à l'épique.
+    expect(add.mock.calls[0][0]).toBe('super-potion')
   })
 
   it('open met à jour la pitié', () => {

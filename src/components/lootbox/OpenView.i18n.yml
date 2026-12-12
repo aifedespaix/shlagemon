@@ -1,11 +1,13 @@
 fr:
   hint: Touche la boîte pour l'ouvrir
+  missing: Cette boîte a déjà été ouverte
   open: Ouvrir la boîte
   openAria: Ouvrir la boîte
   skip: Passer
   announce: 'Tu as obtenu : {list}.'
 en:
   hint: Tap the box to open it
+  missing: This box has already been opened
   open: Open the box
   openAria: Open the box
   skip: Skip

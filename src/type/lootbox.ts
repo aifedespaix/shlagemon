@@ -18,6 +18,12 @@ export interface LootTier {
   readonly gifts: number
   /** Poids de tirage par rareté (normal, rare, épique, légendaire). */
   readonly weights: readonly [number, number, number, number]
+  /** Pas de pitié (épique/légendaire garanti) sur ce niveau. */
+  readonly noPity?: boolean
+  /** Rareté minimale garantie pour le meilleur cadeau de la boîte. */
+  readonly minBest: LootRarity
+  /** Multiplicateur de quantité des cadeaux courants (raretés 0-1 et monnaies). */
+  readonly qtyMul: number
 }
 
 /** Une ligne d'un contenu possible. `ids` : un seul est tiré au hasard. */

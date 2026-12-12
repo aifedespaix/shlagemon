@@ -1,29 +1,39 @@
 import type { LootTier, LootTierId } from '~/type/lootbox'
 
 /**
- * Niveaux de boîte. Les poids sont ceux de la spec (docs/lootbox.md) :
- * à régler ici seulement, rien d'autre ne les duplique.
+ * Niveaux de boîte. Les poids et garanties sont documentés dans
+ * docs/lootbox.md (table par niveau) ; test/lootbox-coherence vérifie que la
+ * valeur espérée croît d'un niveau à l'autre. À régler ici seulement.
  */
 export const lootTiers: Record<LootTierId, LootTier> = {
   normal: {
     id: 'normal',
     gifts: 2,
-    weights: [80, 18, 2, 0],
+    weights: [85, 15, 0, 0],
+    noPity: true,
+    minBest: 0,
+    qtyMul: 1,
   },
   rare: {
     id: 'rare',
     gifts: 3,
-    weights: [55, 35, 9, 1],
+    weights: [50, 40, 10, 0],
+    minBest: 1,
+    qtyMul: 1,
   },
   epic: {
     id: 'epic',
-    gifts: 3,
-    weights: [25, 45, 25, 5],
+    gifts: 4,
+    weights: [10, 35, 45, 10],
+    minBest: 2,
+    qtyMul: 1.5,
   },
   legendary: {
     id: 'legendary',
     gifts: 4,
-    weights: [0, 40, 45, 15],
+    weights: [0, 10, 55, 35],
+    minBest: 2,
+    qtyMul: 2,
   },
 }
 

@@ -6,7 +6,7 @@ import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
-import { playSynthSfx as playSynth } from '~/utils/synthSfx'
+import { isLootSfx, playSynthSfx as playSynth } from '~/utils/synthSfx'
 
 function getTrackSrc(howl: Howl): string | undefined {
   return (howl as unknown as { _src?: string })._src
@@ -242,12 +242,26 @@ export const useAudioStore = defineStore('audio', () => {
       return
     const ctx = Howler.ctx
     const destination = Howler.masterGain
-    if (!ctx || !destination || ctx.state !== 'running')
+    if (!ctx || !destination)
       return
-    if (isPcSfx(kind))
-      playPcSfx(ctx, destination, kind, sfxVolume.value * 0.6)
-    else
-      playSynth(ctx, destination, kind, sfxVolume.value * 0.6)
+    // Les loot boxes ont leur propre gain de présence (LOOT_GAIN) : pleine échelle.
+    const volume = sfxVolume.value * (isLootSfx(kind)
+      ? 1
+      : 0.6)
+    const play = () => {
+      if (isPcSfx(kind))
+        playPcSfx(ctx, destination, kind, volume)
+      else
+        playSynth(ctx, destination, kind, volume)
+    }
+    if (ctx.state === 'running') {
+      play()
+      return
+    }
+    // Contexte suspendu (mobile avant le premier geste, onglet repris) : on
+    // le réveille depuis le geste en cours et on joue dès qu'il tourne.
+    if (ctx.state === 'suspended')
+      ctx.resume().then(play).catch(() => {})
   }
 
   function stopSfx(id: SfxId, soundId?: number) {

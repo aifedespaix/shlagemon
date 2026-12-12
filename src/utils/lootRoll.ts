@@ -33,13 +33,20 @@ function pickEntry(rarity: LootRarity, rng: Rng, itemOnly: boolean): LootEntry {
   return pool[Math.floor(rng() * pool.length)]
 }
 
-function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false): LootGift {
+/** Les cadeaux courants gagnent en quantité dans les boîtes hautes ; pas les trophées rares. */
+function scale(qty: number, rarity: LootRarity, kind: LootEntry['kind'], mul: number): number {
+  return rarity <= 1 || kind === 'currency'
+    ? Math.max(1, Math.round(qty * mul))
+    : qty
+}
+
+function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false, mul = 1): LootGift {
   const entry = pickEntry(rarity, rng, itemOnly)
   if (entry.kind === 'currency') {
     return {
       kind: 'currency',
       currency: entry.currency,
-      qty: intBetween(entry.qty, rng),
+      qty: scale(intBetween(entry.qty, rng), rarity, 'currency', mul),
       rarity,
     }
   }
@@ -47,7 +54,7 @@ function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false): LootGift {
   return {
     kind: 'item',
     id,
-    qty: intBetween(entry.qty, rng),
+    qty: scale(intBetween(entry.qty, rng), rarity, 'item', mul),
     rarity,
   }
 }
@@ -64,12 +71,20 @@ function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false): LootGift {
 export function rollBox(tier: LootTier, rng: Rng, pity: LootPity): RollResult {
   const rarities: LootRarity[] = Array.from({ length: tier.gifts }, () => pickRarity(tier.weights, rng))
 
-  if (pity.legendary >= LOOT_PITY.legendary && !rarities.includes(3))
-    rarities[rarities.indexOf(Math.max(...rarities) as LootRarity)] = 3
-  if (pity.epic >= LOOT_PITY.epic && !rarities.some(r => r >= 2))
-    rarities[rarities.indexOf(Math.max(...rarities) as LootRarity)] = 2
+  const raise = (to: LootRarity) => {
+    rarities[rarities.indexOf(Math.max(...rarities) as LootRarity)] = to
+  }
+  // La pitié ne s'applique pas aux boîtes qui n'ont pas vocation à donner d'épique.
+  const can = (_to: LootRarity) => !tier.noPity
+  if (can(3) && pity.legendary >= LOOT_PITY.legendary && !rarities.includes(3))
+    raise(3)
+  if (can(2) && pity.epic >= LOOT_PITY.epic && !rarities.some(r => r >= 2))
+    raise(2)
+  // Garantie du niveau : le meilleur cadeau est au moins `minBest`.
+  if (Math.max(...rarities) < tier.minBest)
+    raise(tier.minBest)
 
-  const gifts = rarities.map((r, i) => makeGift(r, rng, i === 0))
+  const gifts = rarities.map((r, i) => makeGift(r, rng, i === 0, tier.qtyMul))
   gifts.sort((a, b) => a.rarity - b.rarity)
 
   const best = Math.max(...gifts.map(g => g.rarity))

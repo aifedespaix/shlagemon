@@ -24,17 +24,20 @@ useLootBoxStore().grant('rare', 'arena', 'arena40:first')
 
 ## Niveaux et probabilités (`src/data/lootbox/tiers.ts`)
 
-| Boîte      | Cadeaux | Normal | Rare | Épique | Légendaire | Source type                    |
-| ---------- | ------- | ------ | ---- | ------ | ---------- | ------------------------------ |
-| Normale    | 2       | 80 %   | 18 % | 2 %    | 0 %        | 1re victoire arène 20          |
-| Rare       | 3       | 55 %   | 35 % | 9 %    | 1 %        | arènes 40 et 60, Défi niveau 1 |
-| Épique     | 3       | 25 %   | 45 % | 25 %   | 5 %        | arène 80, Défi niveau 2        |
-| Légendaire | 4       | 0 %    | 40 % | 45 %   | 15 %       | Défi niveau 3                  |
+| Boîte      | Cadeaux | Normal | Rare | Épique | Légendaire | Meilleur ≥ | Quantités courantes | Source type                    |
+| ---------- | ------- | ------ | ---- | ------ | ---------- | ---------- | ------------------- | ------------------------------ |
+| Normale    | 2       | 85 %   | 15 % | 0 %    | 0 %        | -          | ×1                  | 1re victoire arène 20          |
+| Rare       | 3       | 50 %   | 40 % | 10 %   | 0 %        | Rare       | ×1                  | arènes 40 et 60, Défi niveau 1 |
+| Épique     | 4       | 10 %   | 35 % | 45 %   | 10 %       | Épique     | ×1,5                | arène 80, Défi niveau 2        |
+| Légendaire | 4       | 0 %    | 10 % | 55 %   | 35 %       | Épique     | ×2                  | Défi niveau 3                  |
+
+Hiérarchie : un même objet exact n'existe que dans une seule rareté (potion → super → hyper : normal, rare, épique). « Quantités courantes » multiplie les cadeaux normaux/rares et les monnaies ; les objets épiques et légendaires gardent leur quantité. Le plancher de palier (`lootFloor.ts`) ne remonte un cadeau normal que jusqu'à « super », jamais « hyper » : on ne peut plus trouver une hyper potion d'expérience dans une boîte normale. `src/data/lootbox/coherence.spec.ts` impose : objets uniques par rareté, valeur espérée ×1,5 minimum d'un niveau au suivant, cadeaux/garanties/quantités jamais décroissants.
 
 Chaque cadeau est tiré indépendamment. Garanties (`src/utils/lootRoll.ts`) :
 
 - le premier cadeau tiré est un objet (jamais seulement de l'argent) ;
-- **pitié** : après 10 ouvertures sans cadeau épique ou mieux, un cadeau est relevé à épique ; après 40 sans légendaire, à légendaire. Le compteur est global et retombe à zéro quand la rareté tombe.
+- **garantie du niveau** (`minBest`) : le meilleur cadeau est au moins de la rareté indiquée ;
+- **pitié** (sauf boîte normale) : après 10 ouvertures sans cadeau épique ou mieux, un cadeau est relevé à épique ; après 40 sans légendaire, à légendaire. Le compteur est global et retombe à zéro quand la rareté tombe.
 
 ## Contenus (`src/data/lootbox/pools.ts`)
 
@@ -66,6 +69,10 @@ Défilé : la boîte tremble (1 à 3 fois selon la meilleure rareté, sans la r�
 - Écran de victoire d'arène (première victoire) : « Ouvrir la boîte » ou « Garder la boîte ».
 - Inventaire : en tête, les boîtes à ouvrir et « Revoir la dernière ouverture ».
 - Mode développeur : boutons pour s'offrir une boîte de chaque niveau.
+
+## Sons
+
+Tous passent par `playSynthSfx` (store audio) : gain de présence par son (`LOOT_GAIN` dans `synthSfx.ts`), limiteur commun, volume SFX du joueur à pleine échelle (les autres synthés restent à 60 %). Si le contexte audio est suspendu (mobile, avant le premier geste), il est réveillé depuis le geste en cours. Niveaux mesurés hors-ligne (Chromium, `OfflineAudioContext`) : RMS 0,10-0,18 pour les loot, contre 0,05-0,12 pour les sons échantillonnés du jeu ; pics ≤ 0,86. Sons : secousse (`lootTick`), charge (`lootCharge`/`Big`), échelle (`lootStep0-3`), éclat (`lootBurst`), jingle par rareté, apothéose (`lootBoom`), cadeaux, récap.
 
 ## Tests
 
