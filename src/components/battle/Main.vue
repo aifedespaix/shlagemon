@@ -6,6 +6,7 @@ import { useWildLevelStore } from '~/stores/wildLevel'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { pickByAlphabet } from '~/utils/spawn'
 
+const ui = useUIStore()
 const dex = useShlagedexStore()
 const zone = useZoneStore()
 const zoneMaxLevel = computed(() =>
@@ -152,7 +153,7 @@ function onCapture() {
       @capture="onCapture"
     >
       <template #header>
-        <div class="rail">
+        <div v-if="!ui.isMobile" class="rail">
           <button
             v-tooltip="captureTooltip"
             type="button"

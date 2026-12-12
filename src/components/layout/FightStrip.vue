@@ -18,6 +18,20 @@ const zoneStore = useZoneStore()
 const isVillage = computed(() => !mainPanel.isBattle)
 const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
+const shlagedex = useShlagedexStore()
+const progress = useZoneProgressStore()
+const zoneMonsModal = useZoneMonsModalStore()
+
+/** Game alone in a wild fight: the strip is the zone bar (travel, zone dex, victories). */
+const isZone = computed(() => !isVillage.value && layout.tools.length === 0)
+const wins = computed(() => progress.getWins(zoneStore.current.id))
+const hasAllZoneMons = computed(() => {
+  const list = zoneStore.current.shlagemons
+  if (!list?.length)
+    return true
+  return list.every(base => shlagedex.shlagemons.some(mon => mon.base.id === base.id))
+})
+
 const state = computed(() => hud.current)
 const player = computed(() => state.value?.player ?? null)
 const enemy = computed(() => state.value?.enemy ?? null)
@@ -95,7 +109,7 @@ const announce = computed(() => {
 })
 
 const swipe = useSwipeHandle({
-  enabled: () => true,
+  enabled: () => !isZone.value,
   allowed: () => ['down'],
   onSwipe: () => layout.backToGame(),
 })
@@ -111,13 +125,33 @@ const dragStyle = computed(() => swipe.dragging.value
 <template>
   <div
     class="fight-strip grid grid-cols-[1fr_3.25rem_1fr] h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
-    :class="[isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
+    :class="[isZone ? 'is-zone' : isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
     :style="dragStyle"
     role="group"
     :aria-label="isVillage ? t(zoneStore.current.name) : label"
     v-on="swipe.handlers"
   >
-    <template v-if="isVillage">
+    <template v-if="isZone">
+      <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]" />
+      <span aria-hidden="true" />
+      <div class="min-w-0 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          class="zone-dex relative h-8 w-8 flex flex-none items-center justify-center"
+          :aria-label="t('components.layout.FightStrip.zoneMons')"
+          :title="t('components.layout.FightStrip.zoneMons')"
+          @click="zoneMonsModal.open()"
+        >
+          <BallIcon class="h-5 w-5" :class="{ 'opacity-50': !hasAllZoneMons }" />
+          <span v-if="hasAllZoneMons" class="i-carbon-checkmark-filled absolute bottom-0 right-0 rounded-full bg-white text-[11px] text-green-600" aria-hidden="true" />
+        </button>
+        <span class="flex flex-none items-center gap-1 text-[12px] font-extrabold tabular-nums" :title="t('components.layout.FightStrip.wins', { n: wins.toLocaleString() })">
+          <span class="i-carbon-trophy text-amber-500" aria-hidden="true" />
+          {{ wins.toLocaleString() }}
+        </span>
+      </div>
+    </template>
+    <template v-else-if="isVillage">
       <div class="side min-w-0 flex items-center gap-1.5 text-[12px]">
         <span class="i-carbon:location-filled h-4 w-4 flex-none text-brand-ink" aria-hidden="true" />
         <span class="truncate text-gray-900 font-semibold dark:text-gray-100">{{ t(zoneStore.current.name) }}</span>
@@ -166,11 +200,16 @@ const dragStyle = computed(() => swipe.dragging.value
         </div>
       </div>
     </template>
-    <span v-if="!isVillage" class="sr-only" role="status" aria-live="polite">{{ announce }}</span>
+    <span v-if="!isVillage && !isZone" class="sr-only" role="status" aria-live="polite">{{ announce }}</span>
   </div>
 </template>
 
 <style scoped>
+.zone-dex::after {
+  content: '';
+  position: absolute;
+  inset: -0.25rem;
+}
 .fight-strip {
   position: relative;
 }

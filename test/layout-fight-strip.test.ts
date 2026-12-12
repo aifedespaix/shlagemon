@@ -24,13 +24,18 @@ describe('layoutGrid: fight strip', () => {
     expect(grid.placements.inventory?.area).toBe('1 / 1 / 2 / 2')
   })
 
-  it('has no strip without a fight or without a tool', () => {
+  it('has no strip without a fight', () => {
     expect(computeLayoutGrid({ ...base, expanded: 'inventory' }).placements.strip).toBeUndefined()
-    expect(computeLayoutGrid({
+  })
+
+  it('puts the zone bar in its own row under the scene when no tool is open', () => {
+    const grid = computeLayoutGrid({
       ...base,
       tools: [],
       expanded: null,
       fightStrip: true,
-    }).placements.strip).toBeUndefined()
+    })
+    expect(grid.placements.strip?.area).toBe('2 / 1 / 3 / 2')
+    expect(grid.placements.scene?.area).toBe('1 / 1 / 2 / 2')
   })
 })

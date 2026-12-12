@@ -1,4 +1,6 @@
 fr:
+  zoneMons: Shlagémons de la zone
+  wins: '{n} victoires dans cette zone'
   progress: Avancement
   hp: '{name} {hp} sur {max} PV'
   noEnemy: Aucun ennemi
@@ -7,6 +9,8 @@ fr:
   defeated: Vaincu
   capture: Capture…
 en:
+  zoneMons: Zone Shlagemons
+  wins: '{n} wins in this zone'
   progress: Progress
   hp: '{name} {hp} of {max} HP'
   noEnemy: No enemy

@@ -1080,6 +1080,8 @@ components:
       capture: Capture…
       backVillage: 'Revenir au village : {village}'
       progress: Avancement
+      zoneMons: Shlagémons de la zone
+      wins: '{n} victoires dans cette zone'
   map:
     ArrowButton:
       prev: Précédent

@@ -143,9 +143,12 @@ export const useLayoutStore = defineStore('layout', () => {
     tools: tools.value,
     expanded: expanded.value,
     railed: railed.value,
-    // Mobile: the recap also names the village under a sheet or the map.
+    // Mobile: one bar at the bottom. Under a sheet or the map it is the recap (fight or
+    // village); with the game alone, in a wild fight, it is the zone bar.
     fightStrip: !activity.value && (ui.isMobile
-      ? tools.value.length > 0 && (mainPanel.isBattle || mainPanel.current === 'village')
+      ? tools.value.length > 0
+        ? mainPanel.isBattle || mainPanel.current === 'village'
+        : mainPanel.current === 'battle'
       : mapOpen.value && mainPanel.isBattle),
   }))
 

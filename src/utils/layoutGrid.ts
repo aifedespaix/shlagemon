@@ -104,7 +104,8 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
   if (scene.showInfos)
     rows.push('auto')
   const top = rows.length + 1
-  const hasStrip = !!(scene.fightStrip && tool)
+  // Without a tool the strip is the zone bar: its own row under the scene.
+  const hasStrip = !!scene.fightStrip
   const bodyTop = rows.length + 1
   if (!tool || full)
     rows.push(FULL_ROW)
@@ -126,7 +127,7 @@ function computeMobile(scene: LayoutScene): LayoutGrid {
     colEnd: 2,
   })
   // The scene keeps the whole height: tools and the strip are laid over it.
-  const sceneRect = span(top, end)
+  const sceneRect = span(top, tool ? end : bodyEnd)
   const raw: Partial<Record<LayoutPanelId, RawPlacement>> = {}
 
   if (scene.showInfos) {
