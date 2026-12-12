@@ -183,6 +183,8 @@ declare module 'vue' {
     PcEtronEvents: typeof import('./components/pc/etron/Events.vue')['default']
     PcEtronPosition: typeof import('./components/pc/etron/Position.vue')['default']
     PcEtronTicket: typeof import('./components/pc/etron/Ticket.vue')['default']
+    PcEtronTriggers: typeof import('./components/pc/etron/Triggers.vue')['default']
+    PcEtronWhy: typeof import('./components/pc/etron/Why.vue')['default']
     PcGameLevelPicker: typeof import('./components/pc/game/LevelPicker.vue')['default']
     PcGameReward: typeof import('./components/pc/game/Reward.vue')['default']
     PcLightsOut: typeof import('./components/pc/LightsOut.vue')['default']

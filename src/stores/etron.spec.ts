@@ -142,4 +142,40 @@ describe('étron market store', () => {
         expect(d.subject && d.address).toBeTruthy()
     }
   })
+
+  it('starts an event when the player triggers one, weaker than a news', () => {
+    const market = useEtronStore()
+    market.sync()
+    const before = market.events.length
+    const event = market.notify({ type: 'achievement' })
+    expect(event?.source).toBe('action')
+    expect(event?.sign).toBe(1)
+    expect(event?.cause).toBe('data.etronTriggers.achievement.cause')
+    expect(market.events.length).toBeGreaterThan(before - 1)
+    // Tier 1 news is 4 % ±15 %; actions count for 75 % of it.
+    expect(Math.expm1(event!.total)).toBeLessThanOrEqual(0.04 * 1.15 * 0.75 + 1e-9)
+    expect(market.activity.sleeps.achievement).toBeGreaterThan(Date.now())
+    // It sleeps afterwards.
+    expect(market.notify({ type: 'achievement' })).toBeUndefined()
+  })
+
+  it('keeps the shares and the money in line with a free quantity', () => {
+    const market = useEtronStore()
+    market.sync()
+    const cash = game.shlagidolar
+    expect(market.buy(400)).toBe(true)
+    expect(market.shares).toBe(400)
+    expect(game.shlagidolar).toBeLessThan(cash)
+    expect(market.buy(10_000_000)).toBe(false)
+    expect(market.sell(400)).toBeGreaterThan(0)
+    expect(market.shares).toBe(0)
+  })
+
+  it('plays the events of the hours on the dot', () => {
+    const market = useEtronStore()
+    market.sync()
+    const hours = market.events.filter(e => e.source === 'hour')
+    expect(hours.length).toBeGreaterThan(0)
+    expect(hours.every(e => e.key.startsWith('data.etronTriggers.hours.'))).toBe(true)
+  })
 })

@@ -3,6 +3,7 @@ import type { SavageZone, SavageZoneId, Zone, ZoneId } from '~/type/zone'
 import { defineStore } from 'pinia'
 import { kings as kingsData } from '~/data/kings'
 import { zonesData } from '~/data/zones'
+import { notifyEtron } from '~/utils/etronNotify'
 
 export const useZoneStore = defineStore('zone', () => {
   const zones = ref<Zone[]>(zonesData)
@@ -73,6 +74,7 @@ export const useZoneStore = defineStore('zone', () => {
         const laboratory = useLaboratoryStore()
         if (laboratory.isLegendaryBattleActive)
           laboratory.setLegendaryBattleActive(false)
+        notifyEtron({ type: 'zone' })
       }
       currentId.value = id
       selectedAt.value = Date.now()

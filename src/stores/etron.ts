@@ -1,5 +1,6 @@
 import type { EtronEventDef } from '~/data/etronEvents'
 import type { MarketEvent } from '~/utils/etronCoin'
+import type { ActivityState, EtronSignal, FiredTrigger } from '~/utils/etronTriggers'
 import { defineStore } from 'pinia'
 import { ETRON_DECISIONS, etronDecision } from '~/data/etronDecisions'
 import { etronEventKey } from '~/data/etronEvents'
@@ -19,6 +20,14 @@ import {
   pickEvent,
   proceedsFor,
 } from '~/utils/etronCoin'
+import {
+  emptyActivity,
+  ETRC_ACTION_STRENGTH,
+  hourlyEvent,
+  hourOfDay,
+  localHourIndex,
+  registerSignal,
+} from '~/utils/etronTriggers'
 
 /** A price point: time (epoch ms) and price. */
 export type EtronPoint = readonly [at: number, price: number]
@@ -88,6 +97,8 @@ export const useEtronStore = defineStore('etron', () => {
   const shares = ref(0)
   const average = ref(0)
   const decisions = ref<DecisionEntry[]>([])
+  /** What the player did lately, for the triggers. */
+  const activity = ref<ActivityState>(emptyActivity())
 
   /** Move the market up to now: every step missed while away is played. */
   function sync(now = Date.now(), random: () => number = Math.random) {
@@ -118,8 +129,28 @@ export const useEtronStore = defineStore('etron', () => {
     let pending = decisions.value.filter(d => d.choice === undefined).length
     let current = price.value
     let gap = quiet.value
+    const offset = new Date(start).getTimezoneOffset()
+    let hourIndex = localHourIndex(start, offset)
     for (let i = 1; i <= steps; i++) {
       const time = start + i * ETRC_STEP_MS
+      const hour = localHourIndex(time, offset)
+      if (hour !== hourIndex) {
+        hourIndex = hour
+        // An hour on the dot: the same news every day, in the same direction.
+        const slot = hourlyEvent(hourOfDay(hour))
+        if (slot) {
+          const event = createEvent({
+            key: `data.etronTriggers.hours.${slot[1]}`,
+            sign: slot[2],
+            tier: slot[3],
+            source: 'hour',
+            cause: 'components.pc.etron.Events.hourCause',
+            params: { hour: slot[0] },
+          }, time, random)
+          list.push(event)
+          open.push(event)
+        }
+      }
       const active = open.reduce((n, e) => n + (e.end > time
         ? 1
         : 0), 0)
@@ -221,6 +252,40 @@ export const useEtronStore = defineStore('etron', () => {
     ].slice(-ETRC_MAX_EVENTS)
   }
 
+  /**
+   * The market hears about an action of the player. When a trigger fires,
+   * an event starts now, a little weaker than a news of the same strength.
+   *
+   * @returns The event started, if any.
+   */
+  function notify(signal: EtronSignal, now = Date.now()): MarketEvent | undefined {
+    const fired: FiredTrigger | null = registerSignal(activity.value, signal, now)
+    if (!fired)
+      return undefined
+    sync(now)
+    const { def } = fired
+    const params: Record<string, string | number> = { n: fired.count }
+    if (fired.species)
+      params.name = fired.species
+    const event = createEvent({
+      key: `data.etronTriggers.${def.id}.news`,
+      sign: def.sign,
+      tier: def.tier,
+      source: 'action',
+      cause: `data.etronTriggers.${def.id}.cause`,
+      params,
+    }, now)
+    const strength = ETRC_ACTION_STRENGTH
+    events.value = [
+      ...events.value,
+      {
+        ...event,
+        total: Math.log(1 + (Math.expm1(event.total)) * strength),
+      },
+    ].slice(-ETRC_MAX_EVENTS)
+    return events.value.at(-1)
+  }
+
   /** What an answer did, to show it. */
   interface Answer {
     readonly outcome: number
@@ -275,6 +340,7 @@ export const useEtronStore = defineStore('etron', () => {
     shares.value = 0
     average.value = 0
     decisions.value = []
+    activity.value = emptyActivity()
   }
 
   return {
@@ -287,6 +353,7 @@ export const useEtronStore = defineStore('etron', () => {
     shares,
     average,
     decisions,
+    activity,
     quiet,
     value,
     gain,
@@ -297,6 +364,7 @@ export const useEtronStore = defineStore('etron', () => {
     buy,
     sell,
     inject,
+    notify,
     answer,
     reset,
   }
@@ -313,6 +381,7 @@ export const useEtronStore = defineStore('etron', () => {
       'shares',
       'average',
       'decisions',
+      'activity',
     ],
   },
 })

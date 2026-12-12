@@ -3,8 +3,14 @@ fr:
   side: Sens de l'ordre
   buy: Acheter
   sell: Vendre
-  lot: Quantité
+  quantity: Quantité d'actions
+  lot: Raccourcis de quantité
   max: Max
+  all: Tout vendre
+  canBuy: 'Tu peux en acheter jusqu''à {max}.'
+  canSell: 'Tu en possèdes {max}.'
+  tooPoor: 'Pas assez de Shlagidolars : {max} actions au maximum.'
+  tooMany: 'Tu ne possèdes que {max} actions.'
   line: '{n} × {price} = {total} SD'
   after: 'Tu auras {shares} actions, prix moyen {average}'
   balance: 'Solde après achat : {amount} SD'
@@ -21,8 +27,14 @@ en:
   side: Order side
   buy: Buy
   sell: Sell
-  lot: Quantity
+  quantity: Number of shares
+  lot: Quantity shortcuts
   max: Max
+  all: Sell all
+  canBuy: 'You can buy up to {max}.'
+  canSell: 'You hold {max}.'
+  tooPoor: 'Not enough Shlagidollars: {max} shares at most.'
+  tooMany: 'You only hold {max} shares.'
   line: '{n} × {price} = {total} SD'
   after: 'You will hold {shares} shares, average price {average}'
   balance: 'Balance after buying: {amount} SD'

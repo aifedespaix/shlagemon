@@ -2065,6 +2065,10 @@ components:
       tabs:
         market: Market
         events: Events
+      holding: You hold
+      sharesUnit: share | shares
+      worth: worth
+      none: You hold no shares.
     Mines:
       level: Difficulty
       levels:
@@ -2198,6 +2202,11 @@ components:
         running: Running · {move} over {minutes} min
         done: Over · {move}
         target: Target {move} in {minutes} min
+        hourCause: 'Hour on the dot: {hour}:00, like every day.'
+        toast: '{arrow} Your action moves ÉTRC: {news}'
+        source:
+          hour: Hour on the dot
+          action: Your action
       Position:
         title: Your position
         gain: Gain or loss
@@ -2212,7 +2221,7 @@ components:
         side: Order side
         buy: Buy
         sell: Sell
-        lot: Quantity
+        lot: Quantity shortcuts
         max: Max
         line: '{n} × {price} = {total} SD'
         after: You will hold {shares} shares, average price {average}
@@ -2225,11 +2234,26 @@ components:
         sellAction: Sell {n} share · {total} SD | Sell {n} shares · {total} SD
         bought: 'Bought {n} at {price}. Average price: {average}.'
         sold: 'Sold {n} for {amount} SD. Gain: {gain} SD.'
+        quantity: Number of shares
+        all: Sell all
+        canBuy: You can buy up to {max}.
+        canSell: You hold {max}.
+        tooPoor: 'Not enough Shlagidollars: {max} shares at most.'
+        tooMany: You only hold {max} shares.
       periods:
         h1: 1 h
         h10: 10 h
         d2: 2 days
         m1: 1 month
+      Triggers:
+        title: What moves the price
+        intro: Your actions and some hours on the dot push the price. Action effects are a bit weaker than news, they rest after use, and at most 3 per hour (2 bullish).
+        hours: Hours on the dot (local time)
+        actions: Your actions
+        sleeping: Resting for {n} more min
+      Why:
+        title: Why it moves
+        calm: Nothing is pushing the price right now. It drifts with the noise.
     Sokoban:
       levels:
         '1': 6×6 · 2 crates
@@ -5528,6 +5552,68 @@ data:
     king-ban: The King bans ETRC
     mint-million: Surprise minting of one million coins
     audit-hole: The audit reveals a hole in the vault
+  etronTriggers:
+    scarcity:
+      news: '{name} shortage: collectors fall back on ÉTRC'
+      cause: 'You took down {n} {name} in a short time: the species is getting rare.'
+      hint: Taking down the same Shlagémon {n} times in {minutes} min makes the species rare.
+    tenKills:
+      news: 'Small win: ten Shlagémons on the floor, Étron Muscle gets a like'
+      cause: You took down {n} Shlagémons in a few minutes.
+      hint: Take down {n} Shlagémons in {minutes} min.
+    massacre:
+      news: Shlagémon defenders protest in front of the cybercafé
+      cause: '{n} Shlagémons taken down in an hour: public opinion is outraged.'
+      hint: Taking down {n} Shlagémons in {minutes} min angers the public.
+    tourism:
+      news: Travel agencies launch ÉTRC tours
+      cause: 'You changed zone {n} times in two minutes: tourism is back.'
+      hint: Change zone {n} times in {minutes} min.
+    jetLag:
+      news: 'Jet lag: travellers forget their ÉTRC'
+      cause: '{n} zone changes in ten minutes: everybody is dizzy.'
+      hint: Change zone {n} times in {minutes} min.
+    collectors:
+      news: "Collectors' fair: catchers want more"
+      cause: You caught {n} Shlagémons in a short time.
+      hint: Catch {n} Shlagémons in {minutes} min.
+    shiny:
+      news: 'A shiny was spotted: ÉTRC shines too'
+      cause: You caught a shiny Shlagémon.
+      hint: Catch a shiny Shlagémon.
+    losses:
+      news: 'Viral video of a rout: market morale collapses'
+      cause: You lost {n} fights almost in a row.
+      hint: Lose {n} fights in {minutes} min.
+    achievement:
+      news: Étron Muscle congratulates a player in public and brags about it
+      cause: You unlocked an achievement.
+      hint: Unlock an achievement.
+    king:
+      news: 'A king falls: bets open on the successor'
+      cause: You beat a king.
+      hint: Beat a king.
+    round:
+      news: 'Rounds of drinks at the Bar: people sell ÉTRC to pay'
+      cause: You bought {n} rounds in fifteen minutes.
+      hint: Buy {n} rounds in {minutes} min.
+    jackpot:
+      news: A cybercafé player wins and blows it all on ÉTRC
+      cause: You won a PC game.
+      hint: Win a PC game.
+    potions:
+      news: 'Items sell badly: fed up with the waste'
+      cause: You used {n} items in ten minutes.
+      hint: Use {n} items in {minutes} min.
+    hours:
+      midnight: 'Midnight: Marsh miners switch off their rigs and sell'
+      insomnia: '3 a.m.: insomniacs buy anything'
+      opening: 'Cybercafé opens: the queue is already outside'
+      lunch: 'Lunch break: selling some ÉTRC to pay for the kebab'
+      office: 'Office hours end: everyone checks the price'
+      happy: 'Bar happy hour: ÉTRC round for everybody'
+      news: '8 p.m. news: a report casts doubt on crypto'
+      hangover: '10 p.m.: investors nurse their aperitif hangover'
 layouts:
   NotFound:
     not-found: Page not found

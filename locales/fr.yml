@@ -2072,6 +2072,10 @@ components:
       tabs:
         market: Marché
         events: Événements
+      holding: Tu possèdes
+      sharesUnit: action | actions
+      worth: valeur
+      none: Tu ne possèdes aucune action.
     Mines:
       level: Difficulté
       levels:
@@ -2205,6 +2209,11 @@ components:
         running: En cours · {move} sur {minutes} min
         done: Terminé · {move}
         target: Cible {move} en {minutes} min
+        hourCause: 'Heure pile : {hour} h, comme tous les jours.'
+        toast: "{arrow} Ton action fait bouger l'ÉTRC : {news}"
+        source:
+          hour: Heure pile
+          action: Ton action
       Position:
         title: Ta position
         gain: Gain ou perte
@@ -2219,7 +2228,7 @@ components:
         side: Sens de l'ordre
         buy: Acheter
         sell: Vendre
-        lot: Quantité
+        lot: Raccourcis de quantité
         max: Max
         line: '{n} × {price} = {total} SD'
         after: Tu auras {shares} actions, prix moyen {average}
@@ -2232,11 +2241,26 @@ components:
         sellAction: Vendre {n} action · {total} SD | Vendre {n} actions · {total} SD
         bought: 'Acheté {n} à {price}. Prix moyen : {average}.'
         sold: 'Vendu {n} pour {amount} SD. Gain : {gain} SD.'
+        quantity: Quantité d'actions
+        all: Tout vendre
+        canBuy: Tu peux en acheter jusqu'à {max}.
+        canSell: Tu en possèdes {max}.
+        tooPoor: 'Pas assez de Shlagidolars : {max} actions au maximum.'
+        tooMany: Tu ne possèdes que {max} actions.
       periods:
         h1: 1 h
         h10: 10 h
         d2: 2 jours
         m1: 1 mois
+      Triggers:
+        title: Ce qui fait bouger le cours
+        intro: Tes actions et certaines heures pile poussent le cours. Les effets de tes actions sont un peu plus faibles que ceux des nouvelles, ils se reposent après usage, et au plus 3 par heure (2 à la hausse).
+        hours: Heures pile (heure locale)
+        actions: Tes actions
+        sleeping: Se repose encore {n} min
+      Why:
+        title: Pourquoi ça bouge
+        calm: Rien ne pousse le cours pour l'instant. Il flotte au gré du bruit.
     Sokoban:
       levels:
         '1': 6×6 · 2 caisses
@@ -5528,6 +5552,68 @@ data:
     king-ban: Le Roi interdit l'ÉTRC
     mint-million: Émission surprise d'un million de pièces
     audit-hole: L'audit révèle un trou dans la caisse
+  etronTriggers:
+    scarcity:
+      news: "Pénurie de {name} : les collectionneurs se rabattent sur l'ÉTRC"
+      cause: "Tu as terrassé {n} {name} en peu de temps : l'espèce se raréfie."
+      hint: Terrasser {n} fois le même Shlagémon en {minutes} min raréfie l'espèce.
+    tenKills:
+      news: 'Petit succès : dix Shlagémons au tapis, Étron Muscle liké'
+      cause: Tu as terrassé {n} Shlagémons en quelques minutes.
+      hint: Terrasser {n} Shlagémons en {minutes} min.
+    massacre:
+      news: Les défenseurs des Shlagémons manifestent devant le cybercafé
+      cause: "{n} Shlagémons terrassés en une heure : l'opinion s'indigne."
+      hint: Terrasser {n} Shlagémons en {minutes} min fâche l'opinion.
+    tourism:
+      news: Les agences de voyage organisent des circuits ÉTRC
+      cause: 'Tu as changé de zone {n} fois en deux minutes : le tourisme repart.'
+      hint: Changer de zone {n} fois en {minutes} min.
+    jetLag:
+      news: 'Décalage horaire : les voyageurs oublient leurs ÉTRC'
+      cause: '{n} changements de zone en dix minutes : tout le monde a le tournis.'
+      hint: Changer de zone {n} fois en {minutes} min.
+    collectors:
+      news: 'Salon de la collection : les captureurs en redemandent'
+      cause: Tu as capturé {n} Shlagémons en peu de temps.
+      hint: Capturer {n} Shlagémons en {minutes} min.
+    shiny:
+      news: "Un chromatique est signalé : l'ÉTRC brille aussi"
+      cause: Tu as capturé un Shlagémon chromatique.
+      hint: Capturer un Shlagémon chromatique.
+    losses:
+      news: "Vidéo virale d'une déroute : le moral du marché s'effondre"
+      cause: Tu as perdu {n} combats de suite ou presque.
+      hint: Perdre {n} combats en {minutes} min.
+    achievement:
+      news: Étron Muscle félicite un joueur en public et en profite pour se vanter
+      cause: Tu as débloqué un succès.
+      hint: Débloquer un succès.
+    king:
+      news: 'Un roi est déchu : les paris sont ouverts sur son successeur'
+      cause: Tu as battu un roi.
+      hint: Battre un roi.
+    round:
+      news: 'Tournées en série au Bar : les gens vendent des ÉTRC pour payer'
+      cause: Tu as payé {n} tournées en quinze minutes.
+      hint: Payer {n} tournées en {minutes} min.
+    jackpot:
+      news: Un joueur du cybercafé gagne et flambe tout en ÉTRC
+      cause: Tu as gagné à un jeu du PC.
+      hint: Gagner à un jeu du PC.
+    potions:
+      news: 'Les objets se vendent mal : ras-le-bol du gaspillage'
+      cause: Tu as utilisé {n} objets en dix minutes.
+      hint: Utiliser {n} objets en {minutes} min.
+    hours:
+      midnight: 'Minuit : les mineurs des Marais coupent leurs machines et vendent'
+      insomnia: "3 h du matin : les insomniaques achètent n'importe quoi"
+      opening: "Ouverture du cybercafé : la file d'attente est déjà dehors"
+      lunch: 'Pause déjeuner : on vend un ÉTRC pour payer le kebab'
+      office: 'Sortie de bureau : tout le monde regarde le cours'
+      happy: "Happy hour au Bar : tournée d'ÉTRC pour tout le monde"
+      news: 'Journal de 20 h : un reportage jette le doute sur la crypto'
+      hangover: "22 h : la gueule de bois des investisseurs de l'apéro"
 layouts:
   NotFound:
     not-found: Page introuvable

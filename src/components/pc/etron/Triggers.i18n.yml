@@ -1,0 +1,12 @@
+fr:
+  title: Ce qui fait bouger le cours
+  intro: 'Tes actions et certaines heures pile poussent le cours. Les effets de tes actions sont un peu plus faibles que ceux des nouvelles, ils se reposent après usage, et au plus 3 par heure (2 à la hausse).'
+  hours: Heures pile (heure locale)
+  actions: Tes actions
+  sleeping: 'Se repose encore {n} min'
+en:
+  title: What moves the price
+  intro: 'Your actions and some hours on the dot push the price. Action effects are a bit weaker than news, they rest after use, and at most 3 per hour (2 bullish).'
+  hours: Hours on the dot (local time)
+  actions: Your actions
+  sleeping: 'Resting for {n} more min'

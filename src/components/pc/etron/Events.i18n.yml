@@ -5,6 +5,11 @@ fr:
   running: 'En cours · {move} sur {minutes} min'
   done: 'Terminé · {move}'
   target: 'Cible {move} en {minutes} min'
+  hourCause: 'Heure pile : {hour} h, comme tous les jours.'
+  toast: '{arrow} Ton action fait bouger l''ÉTRC : {news}'
+  source:
+    hour: Heure pile
+    action: Ton action
 en:
   legend: ▲ expected rise, ▼ expected drop. More arrows means a stronger effect. Tap an event to see it on the chart.
   empty: Nothing to report on the market right now.
@@ -12,3 +17,8 @@ en:
   running: 'Running · {move} over {minutes} min'
   done: 'Over · {move}'
   target: 'Target {move} in {minutes} min'
+  hourCause: 'Hour on the dot: {hour}:00, like every day.'
+  toast: '{arrow} Your action moves ÉTRC: {news}'
+  source:
+    hour: Hour on the dot
+    action: Your action

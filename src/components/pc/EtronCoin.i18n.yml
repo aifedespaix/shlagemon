@@ -5,6 +5,10 @@ fr:
   period: Période du graphique
   events: Événements du marché
   disclaimer: Le cours bouge toutes les 10 s, même quand tu n'es pas là. Les événements annoncent la tendance, jamais le chiffre exact. Frais de 3 % à la vente seulement. Ceci n'est pas un conseil financier.
+  holding: Tu possèdes
+  sharesUnit: action | actions
+  worth: valeur
+  none: Tu ne possèdes aucune action.
   tabs:
     market: Marché
     events: Événements
@@ -15,6 +19,10 @@ en:
   period: Chart period
   events: Market events
   disclaimer: The price moves every 10 s, even while you're away. Events announce the trend, never the exact figure. 3% fee on sales only. This is not financial advice.
+  holding: You hold
+  sharesUnit: share | shares
+  worth: worth
+  none: You hold no shares.
   tabs:
     market: Market
     events: Events

@@ -38,6 +38,7 @@ const change = computed(() => {
   return market.price / first - 1
 })
 const nf = computed(() => new Intl.NumberFormat(locale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+const nf0 = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }))
 const active = computed(() => market.events.filter(e => clock.value < e.end).length)
 
 function pick(event: MarketEvent) {
@@ -86,6 +87,16 @@ function pick(event: MarketEvent) {
               <b class="text-2xl font-semibold font-mono tabular-nums">{{ nf.format(market.price) }}</b>
               <span class="text-xs text-gray-500 dark:text-gray-400">{{ t('components.pc.EtronCoin.perShare') }}</span>
             </span>
+            <span class="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[13px]" data-test="etron-holding">
+              <template v-if="market.shares > 0">
+                <span>{{ t('components.pc.EtronCoin.holding') }} <b class="text-base font-mono tabular-nums">{{ nf0.format(market.shares) }}</b> {{ t('components.pc.EtronCoin.sharesUnit', market.shares) }}</span>
+                <span class="text-gray-500 dark:text-gray-400">· {{ t('components.pc.EtronCoin.worth') }} <b class="font-mono tabular-nums">{{ nf0.format(market.value) }}</b> SD</span>
+                <span class="font-semibold font-mono tabular-nums" :class="market.gain >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'">
+                  {{ market.gain >= 0 ? '▲ +' : '▼ −' }}{{ nf0.format(Math.abs(market.gain)) }} SD
+                </span>
+              </template>
+              <span v-else class="text-gray-500 dark:text-gray-400">{{ t('components.pc.EtronCoin.none') }}</span>
+            </span>
           </div>
           <div class="flex flex-col items-end gap-1.5">
             <span
@@ -110,6 +121,7 @@ function pick(event: MarketEvent) {
             </div>
           </div>
         </header>
+        <PcEtronWhy :events="market.events" :now="clock" :selected="selected" @pick="pick" />
         <PcEtronChart
           :points="points"
           :period="period"

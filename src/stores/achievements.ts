@@ -1,8 +1,10 @@
+import type { EtronSignal } from '~/utils/etronTriggers'
 import { defineStore } from 'pinia'
 import { nextTick } from 'vue'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyEtron } from '~/utils/etronNotify'
 
 export interface Achievement {
   id: string
@@ -15,7 +17,7 @@ export interface Achievement {
 
 export type AchievementEvent
   = | { type: 'capture', shiny?: boolean }
-    | { type: 'battle-win', stronger: boolean }
+    | { type: 'battle-win', stronger: boolean, species?: string }
     | { type: 'battle-loss' }
     | { type: 'item-used' }
     | { type: 'king-defeated' }
@@ -669,11 +671,32 @@ function translate(key: string, params?: Record<string, unknown>): string {
     : key
 }
 
+/** The market reads the player's actions: which signal an event is, if any. */
+function marketSignal(event: AchievementEvent): EtronSignal | null {
+  switch (event.type) {
+    case 'battle-win': return event.species
+      ? { type: 'win', species: event.species }
+      : null
+    case 'battle-loss': return { type: 'loss' }
+    case 'capture': return { type: 'capture', shiny: !!event.shiny }
+    case 'king-defeated': return { type: 'king' }
+    case 'bar-round': return { type: 'bar' }
+    case 'minigame-win': return { type: 'minigame' }
+    case 'item-used': return { type: 'item' }
+    default: return null
+  }
+}
+
 export async function notifyAchievement(event: AchievementEvent) {
   const store = useAchievementsStore()
   store.handleEvent(event)
+  const signal = marketSignal(event)
+  if (signal)
+    notifyEtron(signal)
   await nextTick()
   const unlocked = store.consumeUnlocked()
+  if (unlocked.length)
+    notifyEtron({ type: 'achievement' })
   unlocked.forEach((def) => {
     const title = translate(def.title, def.titleParams)
     const message = i18n.global.t('stores.achievements.unlocked', { title })

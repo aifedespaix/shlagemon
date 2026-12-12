@@ -1,0 +1,124 @@
+fr:
+  scarcity:
+    news: "Pénurie de {name} : les collectionneurs se rabattent sur l'ÉTRC"
+    cause: "Tu as terrassé {n} {name} en peu de temps : l'espèce se raréfie."
+    hint: "Terrasser {n} fois le même Shlagémon en {minutes} min raréfie l'espèce."
+  tenKills:
+    news: 'Petit succès : dix Shlagémons au tapis, Étron Muscle liké'
+    cause: 'Tu as terrassé {n} Shlagémons en quelques minutes.'
+    hint: 'Terrasser {n} Shlagémons en {minutes} min.'
+  massacre:
+    news: Les défenseurs des Shlagémons manifestent devant le cybercafé
+    cause: "{n} Shlagémons terrassés en une heure : l'opinion s'indigne."
+    hint: "Terrasser {n} Shlagémons en {minutes} min fâche l'opinion."
+  tourism:
+    news: Les agences de voyage organisent des circuits ÉTRC
+    cause: 'Tu as changé de zone {n} fois en deux minutes : le tourisme repart.'
+    hint: 'Changer de zone {n} fois en {minutes} min.'
+  jetLag:
+    news: 'Décalage horaire : les voyageurs oublient leurs ÉTRC'
+    cause: '{n} changements de zone en dix minutes : tout le monde a le tournis.'
+    hint: 'Changer de zone {n} fois en {minutes} min.'
+  collectors:
+    news: 'Salon de la collection : les captureurs en redemandent'
+    cause: 'Tu as capturé {n} Shlagémons en peu de temps.'
+    hint: 'Capturer {n} Shlagémons en {minutes} min.'
+  shiny:
+    news: "Un chromatique est signalé : l'ÉTRC brille aussi"
+    cause: Tu as capturé un Shlagémon chromatique.
+    hint: Capturer un Shlagémon chromatique.
+  losses:
+    news: "Vidéo virale d'une déroute : le moral du marché s'effondre"
+    cause: 'Tu as perdu {n} combats de suite ou presque.'
+    hint: 'Perdre {n} combats en {minutes} min.'
+  achievement:
+    news: Étron Muscle félicite un joueur en public et en profite pour se vanter
+    cause: Tu as débloqué un succès.
+    hint: Débloquer un succès.
+  king:
+    news: 'Un roi est déchu : les paris sont ouverts sur son successeur'
+    cause: Tu as battu un roi.
+    hint: Battre un roi.
+  round:
+    news: 'Tournées en série au Bar : les gens vendent des ÉTRC pour payer'
+    cause: 'Tu as payé {n} tournées en quinze minutes.'
+    hint: 'Payer {n} tournées en {minutes} min.'
+  jackpot:
+    news: Un joueur du cybercafé gagne et flambe tout en ÉTRC
+    cause: Tu as gagné à un jeu du PC.
+    hint: Gagner à un jeu du PC.
+  potions:
+    news: 'Les objets se vendent mal : ras-le-bol du gaspillage'
+    cause: 'Tu as utilisé {n} objets en dix minutes.'
+    hint: 'Utiliser {n} objets en {minutes} min.'
+  hours:
+    midnight: 'Minuit : les mineurs des Marais coupent leurs machines et vendent'
+    insomnia: "3 h du matin : les insomniaques achètent n'importe quoi"
+    opening: "Ouverture du cybercafé : la file d'attente est déjà dehors"
+    lunch: 'Pause déjeuner : on vend un ÉTRC pour payer le kebab'
+    office: 'Sortie de bureau : tout le monde regarde le cours'
+    happy: "Happy hour au Bar : tournée d'ÉTRC pour tout le monde"
+    news: 'Journal de 20 h : un reportage jette le doute sur la crypto'
+    hangover: "22 h : la gueule de bois des investisseurs de l'apéro"
+en:
+  scarcity:
+    news: '{name} shortage: collectors fall back on ÉTRC'
+    cause: 'You took down {n} {name} in a short time: the species is getting rare.'
+    hint: 'Taking down the same Shlagémon {n} times in {minutes} min makes the species rare.'
+  tenKills:
+    news: 'Small win: ten Shlagémons on the floor, Étron Muscle gets a like'
+    cause: 'You took down {n} Shlagémons in a few minutes.'
+    hint: 'Take down {n} Shlagémons in {minutes} min.'
+  massacre:
+    news: Shlagémon defenders protest in front of the cybercafé
+    cause: '{n} Shlagémons taken down in an hour: public opinion is outraged.'
+    hint: 'Taking down {n} Shlagémons in {minutes} min angers the public.'
+  tourism:
+    news: Travel agencies launch ÉTRC tours
+    cause: 'You changed zone {n} times in two minutes: tourism is back.'
+    hint: 'Change zone {n} times in {minutes} min.'
+  jetLag:
+    news: 'Jet lag: travellers forget their ÉTRC'
+    cause: '{n} zone changes in ten minutes: everybody is dizzy.'
+    hint: 'Change zone {n} times in {minutes} min.'
+  collectors:
+    news: "Collectors' fair: catchers want more"
+    cause: 'You caught {n} Shlagémons in a short time.'
+    hint: 'Catch {n} Shlagémons in {minutes} min.'
+  shiny:
+    news: 'A shiny was spotted: ÉTRC shines too'
+    cause: You caught a shiny Shlagémon.
+    hint: Catch a shiny Shlagémon.
+  losses:
+    news: 'Viral video of a rout: market morale collapses'
+    cause: 'You lost {n} fights almost in a row.'
+    hint: 'Lose {n} fights in {minutes} min.'
+  achievement:
+    news: Étron Muscle congratulates a player in public and brags about it
+    cause: You unlocked an achievement.
+    hint: Unlock an achievement.
+  king:
+    news: 'A king falls: bets open on the successor'
+    cause: You beat a king.
+    hint: Beat a king.
+  round:
+    news: 'Rounds of drinks at the Bar: people sell ÉTRC to pay'
+    cause: 'You bought {n} rounds in fifteen minutes.'
+    hint: 'Buy {n} rounds in {minutes} min.'
+  jackpot:
+    news: A cybercafé player wins and blows it all on ÉTRC
+    cause: You won a PC game.
+    hint: Win a PC game.
+  potions:
+    news: 'Items sell badly: fed up with the waste'
+    cause: 'You used {n} items in ten minutes.'
+    hint: 'Use {n} items in {minutes} min.'
+  hours:
+    midnight: 'Midnight: Marsh miners switch off their rigs and sell'
+    insomnia: '3 a.m.: insomniacs buy anything'
+    opening: 'Cybercafé opens: the queue is already outside'
+    lunch: 'Lunch break: selling some ÉTRC to pay for the kebab'
+    office: 'Office hours end: everyone checks the price'
+    happy: 'Bar happy hour: ÉTRC round for everybody'
+    news: '8 p.m. news: a report casts doubt on crypto'
+    hangover: '10 p.m.: investors nurse their aperitif hangover'

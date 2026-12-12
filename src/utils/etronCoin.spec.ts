@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   averageAfter,
+  checkOrder,
   costFor,
   createEvent,
   ETRC_FEE,
   ETRC_LAUNCH_PRICE,
   ETRC_MAX_PRICE,
+  ETRC_MAX_QUANTITY,
   ETRC_MIN_PRICE,
   ETRC_STEP_MS,
   eventPhase,
@@ -13,6 +15,7 @@ import {
   markersFor,
   maxShares,
   nextPrice,
+  parseQuantity,
   pickEvent,
   proceedsFor,
   seriesFor,
@@ -125,5 +128,24 @@ describe('étron coin', () => {
     const big = createEvent({ key: 'b', sign: 1, tier: 3 }, 0, calm)
     expect(markersFor([small, big], 'h1', 0)).toHaveLength(2)
     expect(markersFor([small, big], 'm1', 0)).toEqual([big])
+  })
+})
+
+describe('order quantity', () => {
+  it('reads what the player types', () => {
+    expect(parseQuantity('250')).toBe(250)
+    expect(parseQuantity('1 000 000')).toBe(1_000_000)
+    expect(parseQuantity('')).toBe(0)
+    expect(parseQuantity('abc')).toBe(0)
+    expect(parseQuantity('-5')).toBe(0)
+    expect(parseQuantity('9'.repeat(30))).toBe(ETRC_MAX_QUANTITY)
+  })
+
+  it('refuses orders the cash or the shares cannot cover', () => {
+    expect(checkOrder('buy', 0, 1000, 0, 100)).toBe('empty')
+    expect(checkOrder('buy', 10, 1000, 0, 100)).toBeNull()
+    expect(checkOrder('buy', 11, 1000, 0, 100)).toBe('cash')
+    expect(checkOrder('sell', 5, 0, 4, 100)).toBe('shares')
+    expect(checkOrder('sell', 4, 0, 4, 100)).toBeNull()
   })
 })

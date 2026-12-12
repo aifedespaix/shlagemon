@@ -116,7 +116,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     progress.addWin(zone.current.id)
     const coinsBefore = game.shlagidolar
     game.addShlagidolar(zone.rewardMultiplier)
-    notifyAchievement({ type: 'battle-win', stronger })
+    notifyAchievement({ type: 'battle-win', stronger, species: defeated.base.id })
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon

@@ -61,7 +61,15 @@ export interface MarketEvent {
   /** Prices when the effect started and ended, known once they are past. */
   from?: number
   to?: number
+  /** What brought the news: the usual wire, the hour on the dot, or the player. */
+  source?: EventSource
+  /** i18n key explaining why it moved (hours and actions). */
+  cause?: string
+  /** Values of the texts, an i18n key being translated first. */
+  params?: Readonly<Record<string, string | number>>
 }
+
+export type EventSource = 'news' | 'hour' | 'action'
 
 export type EventPhase = 'announced' | 'running' | 'done'
 
@@ -94,7 +102,7 @@ function gaussian(random: () => number): number {
 
 /** A new event, announced at a time. */
 export function createEvent(
-  def: Pick<EtronEventDef, 'sign' | 'tier'> & { key: string },
+  def: Pick<EtronEventDef, 'sign' | 'tier'> & { key: string } & Partial<Pick<MarketEvent, 'source' | 'cause' | 'params'>>,
   at: number,
   random: () => number = Math.random,
 ): MarketEvent {
@@ -109,6 +117,9 @@ export function createEvent(
     start,
     end: start + tier.minutes * MINUTE,
     total: Math.log(1 + def.sign * size),
+    ...(def.source && { source: def.source }),
+    ...(def.cause && { cause: def.cause }),
+    ...(def.params && { params: def.params }),
   }
 }
 
@@ -171,6 +182,37 @@ export function costFor(shares: number, price: number): number {
 /** Most shares an amount of Shlagidolars buys. */
 export function maxShares(cash: number, price: number): number {
   return Math.max(0, Math.floor(cash / price))
+}
+
+/** Largest quantity the order field accepts. */
+export const ETRC_MAX_QUANTITY = 1_000_000_000_000
+
+/**
+ * Reads a quantity typed by the player: digits only, spaces and separators
+ * ignored. Anything else gives 0.
+ */
+export function parseQuantity(text: string): number {
+  const digits = text.replace(/[\s.,_']/g, '')
+  if (!/^\d+$/.test(digits))
+    return 0
+  return Math.min(ETRC_MAX_QUANTITY, Number(digits))
+}
+
+/** Why an order cannot go through, if it cannot. */
+export type OrderProblem = 'empty' | 'cash' | 'shares'
+
+/** Checks an order against the cash and the shares held. */
+export function checkOrder(side: 'buy' | 'sell', quantity: number, cash: number, held: number, price: number): OrderProblem | null {
+  if (quantity < 1)
+    return 'empty'
+  if (side === 'buy') {
+    return costFor(quantity, price) > cash
+      ? 'cash'
+      : null
+  }
+  return quantity > held
+    ? 'shares'
+    : null
 }
 
 /** Shlagidolars received for selling shares, after the fee. */

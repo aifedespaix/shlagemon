@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MarketEvent } from '~/utils/etronCoin'
 import { ETRC_TIERS, eventPhase, eventResult, eventTarget } from '~/utils/etronCoin'
+import { translateEtron } from '~/utils/etronNotify'
 
 /**
  * Market events, newest first: what is announced, what is running, and what
@@ -46,6 +47,10 @@ const rows = computed(() => [...props.events].sort((a, b) => b.at - a.at).map((e
   }
   return {
     event: e,
+    news: translateEtron(e.key, e.params),
+    cause: e.cause
+      ? translateEtron(e.cause, e.params)
+      : '',
     phase,
     status,
     progress,
@@ -83,7 +88,11 @@ const rows = computed(() => [...props.events].sort((a, b) => b.at - a.at).map((e
         {{ row.arrows }}
       </span>
       <span class="min-w-0 flex flex-col gap-1">
-        <span class="text-[13px] leading-snug">{{ t(row.event.key) }}</span>
+        <span class="text-[13px] leading-snug">{{ row.news }}</span>
+        <span v-if="row.event.source && row.event.source !== 'news'" class="w-fit rounded px-1.5 text-[10.5px] font-semibold" :class="row.event.source === 'action' ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'">
+          {{ t(`components.pc.etron.Events.source.${row.event.source}`) }}
+        </span>
+        <span v-if="row.cause" class="text-[11.5px] text-gray-500 leading-snug dark:text-gray-400">{{ row.cause }}</span>
         <span class="text-[11.5px] font-mono" :class="row.phase === 'running' ? (row.event.sign > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'text-gray-500 dark:text-gray-400'">{{ row.status }}</span>
         <span v-if="row.phase === 'running'" class="h-0.5 overflow-hidden rounded bg-gray-200 dark:bg-gray-700">
           <span class="block h-full" :class="row.event.sign > 0 ? 'bg-emerald-500' : 'bg-rose-500'" :style="{ width: `${Math.round(row.progress * 100)}%` }" />
@@ -91,5 +100,6 @@ const rows = computed(() => [...props.events].sort((a, b) => b.at - a.at).map((e
         <span v-if="row.target" class="text-[11.5px] text-gray-500 font-mono dark:text-gray-400">{{ row.target }}</span>
       </span>
     </button>
+    <PcEtronTriggers :now="now" />
   </div>
 </template>
