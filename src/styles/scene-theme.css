@@ -249,3 +249,21 @@ html.dark {
   width: 16px;
   height: 16px;
 }
+
+/* Conteneur des infobulles (popover dans le top layer, voir utils/tooltipHost.ts). */
+#tooltip-host {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  color: inherit;
+}
+#tooltip-host .v-popper__popper:not(.v-popper__popper--hidden) {
+  pointer-events: auto;
+}

@@ -1,6 +1,7 @@
 import type { UserModule } from '~/types'
 import FloatingVue from 'floating-vue'
 import { observeTooltipAccessibility } from '~/utils/tooltipAccessibility'
+import { installTooltipHost, TOOLTIP_HOST_ID } from '~/utils/tooltipHost'
 
 export const install: UserModule = ({ app, isClient }) => {
   // FloatingVue depends on browser APIs. During SSR we still need the
@@ -19,6 +20,9 @@ export const install: UserModule = ({ app, isClient }) => {
     return
   }
 
+  // Conteneur des infobulles, déplacé dans la modale ouverte (top layer).
+  installTooltipHost()
+
   app.use(FloatingVue, {
     // Disable popper components
     disabled: false,
@@ -27,7 +31,7 @@ export const install: UserModule = ({ app, isClient }) => {
     // Default position offset along cross axis (px)
     skidding: 0,
     // Default container where the tooltip will be appended
-    container: 'body',
+    container: `#${TOOLTIP_HOST_ID}`,
     // Element used to compute position and size boundaries
     boundary: undefined,
     // Skip delay & CSS transitions when another popper is shown, so that the popper appear to instanly move to the new position.
