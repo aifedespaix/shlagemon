@@ -1,10 +1,12 @@
 fr:
   evolveTitle: '{name} évolue'
   question: "« {from} » veut évoluer en « {to} », voulez-vous le laisser faire ou l'empêcher de répandre sa shlaguitude ?"
+  counter: 'Évolution {current} sur {total}'
   yes: Oui
   no: Non
 en:
   evolveTitle: '{name} is evolving'
   question: '"{from}" wants to evolve into "{to}", will you allow it or stop the spread of shlaguitude?'
+  counter: 'Evolution {current} of {total}'
   yes: Yes
   no: No

@@ -1,6 +1,15 @@
 <script setup lang="ts">
 const store = useEvolutionStore()
 const { t } = useI18n()
+
+/**
+ * Fermeture par l'utilisateur (Échap, clic extérieur, croix) = refus. Quand la
+ * file est vide, c'est la fermeture normale après une réponse : rien à refuser.
+ */
+function onClose() {
+  if (store.pending)
+    store.reject()
+}
 </script>
 
 <template>
@@ -11,9 +20,12 @@ const { t } = useI18n()
     :model-value="store.isVisible"
     :title="t('components.shlagemon.EvolutionModal.evolveTitle', { name: store.pending ? t(store.pending.mon.base.name) : '' })"
     :close-on-outside-click="false"
-    @close="store.reject"
+    @close="onClose"
   >
     <div class="flex flex-col items-center gap-4">
+      <p v-if="store.total > 1" class="text-sm opacity-70" data-test="evolution-counter">
+        {{ t('components.shlagemon.EvolutionModal.counter', { current: store.position, total: store.total }) }}
+      </p>
       <p class="text-center">
         {{ t('components.shlagemon.EvolutionModal.question', {
           from: store.pending ? t(store.pending.mon.base.name) : '',

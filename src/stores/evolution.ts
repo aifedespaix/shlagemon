@@ -11,13 +11,20 @@ export const useEvolutionStore = defineStore('evolution', () => {
   const queue = ref<EvolutionRequest[]>([])
   const pending = computed(() => queue.value[0] || null)
   const isVisible = computed(() => pending.value !== null)
+  /** Demandes déjà traitées dans la série en cours (remis à 0 quand la file se vide). */
+  const handled = ref(0)
+  /** Rang de la demande affichée dans la série (1-based). */
+  const position = computed(() => handled.value + 1)
+  /** Taille de la série en cours : traitées + en attente. */
+  const total = computed(() => handled.value + queue.value.length)
   const audio = useAudioStore()
 
   /**
    * Queue an evolution request for the given Shlagémon.
    *
-   * Duplicate requests for the same target are ignored to prevent multiple
-   * prompts in a single sequence.
+   * A Shlagémon already waiting in the queue is not queued twice, but nothing
+   * else is ever dropped: requests are shown one after the other, in order,
+   * and neither accepting nor refusing one affects the others.
    *
    * @param mon - The Shlagémon that might evolve.
    * @param to - The target base form after evolution.
@@ -25,7 +32,7 @@ export const useEvolutionStore = defineStore('evolution', () => {
    * user, `false` otherwise.
    */
   function requestEvolution(mon: DexShlagemon, to: BaseShlagemon) {
-    if (queue.value.some(req => req.mon.id === mon.id && req.to.id === to.id))
+    if (queue.value.some(req => req.mon.id === mon.id))
       return Promise.resolve(false)
     return new Promise<boolean>((resolve) => {
       queue.value.push({ mon, to, resolve })
@@ -36,8 +43,11 @@ export const useEvolutionStore = defineStore('evolution', () => {
 
   function next() {
     queue.value.shift()
+    handled.value += 1
     if (pending.value)
       audio.playSfx('evolution')
+    else
+      handled.value = 0
   }
 
   function accept() {
@@ -59,6 +69,8 @@ export const useEvolutionStore = defineStore('evolution', () => {
   return {
     pending,
     isVisible,
+    position,
+    total,
     requestEvolution,
     accept,
     reject,

@@ -167,12 +167,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     const amount = Math.round(xp * percent / 100)
     if (amount <= 0)
       return
-    for (const mon of receivers.value) {
-      if (partialHeal)
-        await dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, zoneMaxLevel)
-      else
-        await dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)
-    }
+    // En parallèle : tous les niveaux sont gagnés d'un coup et les évolutions
+    // arrivent ensemble dans la file de `useEvolutionStore` (présentées une à une).
+    await Promise.all([...receivers.value].map(mon => partialHeal
+      ? dex.gainXpPartialHeal(mon, amount, { usedPercent: 0 }, zoneMaxLevel)
+      : dex.gainXp(mon, amount, undefined, undefined, zoneMaxLevel)))
   }
 
   /**

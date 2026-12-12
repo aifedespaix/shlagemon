@@ -564,7 +564,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (!evo || !mon.allowEvolution)
       return false
     const accepted = await evolutionStore.requestEvolution(mon, evo.base)
-    if (accepted)
+    // Le Shlagémon a pu fusionner / disparaître pendant l'attente de la file.
+    if (accepted && shlagemons.value.some(m => m.id === mon.id))
       applyEvolution(mon, evo.base)
     return true
   }
@@ -578,7 +579,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (!evo)
       return false
     const accepted = await evolutionStore.requestEvolution(mon, evo.base)
-    if (!accepted)
+    if (!accepted || !shlagemons.value.some(m => m.id === mon.id))
       return false
     applyEvolution(mon, evo.base)
     return true

@@ -72,12 +72,18 @@ function onDialogClick(e: MouseEvent) {
     close()
 }
 
+let cancelClosing: (() => void) | null = null
+
 watch(() => props.modelValue, (v) => {
   const dialog = dialogRef.value
   if (!dialog)
     return
   if (v) {
     resetDrag()
+    // Rouverte pendant l'animation de sortie : on annule la fermeture, sinon
+    // l'événement `close` natif arriverait juste après et fermerait (ou
+    // refuserait, pour une modale de choix) le nouveau contenu.
+    cancelClosing?.()
     if (!dialog.open && typeof dialog.showModal === 'function')
       dialog.showModal()
   }
@@ -103,8 +109,16 @@ function close() {
     clearTimeout(timer)
     dialog.removeEventListener('animationend', finish)
     dialog.classList.remove('closing')
+    cancelClosing = null
     if (dialog.open)
       dialog.close()
+  }
+  cancelClosing = () => {
+    done = true
+    clearTimeout(timer)
+    dialog.removeEventListener('animationend', finish)
+    dialog.classList.remove('closing')
+    cancelClosing = null
   }
   timer = setTimeout(finish, 350)
   dialog.addEventListener('animationend', finish, { once: true })
