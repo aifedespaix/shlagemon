@@ -44,6 +44,30 @@ onMounted(() => {
   filter.search = ''
 })
 
+// Glisser à gauche / à droite change de catégorie, comme dans l'inventaire.
+const swipeZone = ref<HTMLElement | null>(null)
+const categoriesNav = ref<HTMLElement | null>(null)
+useSwipe(swipeZone, {
+  threshold: 50,
+  onSwipeEnd(_, dir) {
+    if (selectedItem.value || searching.value)
+      return
+    const count = availableCategories.value.length
+    if (dir === 'left' && activeTab.value < count - 1)
+      activeTab.value++
+    else if (dir === 'right' && activeTab.value > 0)
+      activeTab.value--
+  },
+})
+
+// Garde la puce active visible quand on change de catégorie en glissant.
+watch(activeTab, async () => {
+  await nextTick()
+  categoriesNav.value
+    ?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    ?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+})
+
 function balanceFor(currency: string | undefined) {
   switch (currency) {
     case 'shlagidiamond':
@@ -75,7 +99,7 @@ function closeShop() {
     :show-footer="false"
     @exit="closeShop"
   >
-    <div class="relative min-h-0 flex flex-1 flex-col">
+    <div ref="swipeZone" class="relative min-h-0 flex flex-1 flex-col">
       <!-- Recherche et tri : au-dessus des catégories, visibles dès que la boutique est bien remplie -->
       <div v-if="showTools" class="flex shrink-0 flex-col gap-2 px-1 pb-2">
         <div class="flex items-center gap-2">
@@ -108,6 +132,7 @@ function closeShop() {
       <!-- Catégories : puces larges, défilables au pouce -->
       <nav
         v-if="availableCategories.length > 1"
+        ref="categoriesNav"
         class="no-scrollbar flex shrink-0 gap-2 overflow-x-auto px-1 pb-2"
         :aria-label="t('components.panel.Shop.categories')"
       >
