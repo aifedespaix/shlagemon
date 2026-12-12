@@ -446,7 +446,7 @@ defineExpose({ open })
         <BallIcon
           class="cap-icon"
           :ball="ball?.id"
-          :size="30"
+          :size="44"
           :saturation="ballSaturation"
         />
         <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
@@ -703,13 +703,13 @@ defineExpose({ open })
 /* Raccourci : cible tactile de 44 px, plat comme la languette, léger retour à l'appui. */
 .cap-quick {
   flex: none;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  min-height: 44px;
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
   padding: 0;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 16px;
   touch-action: manipulation;
   transition: transform 0.12s ease;
 }
@@ -717,14 +717,21 @@ defineExpose({ open })
   transform: scale(0.92);
 }
 .cap-quick .cap-ball {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+}
+.cap-quick .count {
+  right: -9px;
+  bottom: -7px;
+  min-width: 22px;
+  font-size: 12px;
+  line-height: 19px;
 }
 .quick-lock {
   position: absolute;
-  left: -6px;
-  top: -6px;
-  font-size: 12px;
+  left: -8px;
+  top: -8px;
+  font-size: 16px;
 }
 .cap-quick.inviting .cap-icon {
   animation: rock 1.6s ease-in-out infinite;
