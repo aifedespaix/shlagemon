@@ -8,6 +8,8 @@ fr:
   danger: Danger, PV bas
   defeated: Vaincu
   capture: Capture…
+  backToFight: Retour au combat
+  backToVillage: Retour au village
 en:
   zoneMons: Zone Shlagemons
   wins: '{n} wins in this zone'
@@ -18,3 +20,5 @@ en:
   danger: Danger, low HP
   defeated: Defeated
   capture: Capturing…
+  backToFight: Back to the fight
+  backToVillage: Back to the village

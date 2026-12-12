@@ -1071,6 +1071,8 @@ components:
       progress: Progress
       zoneMons: Zone Shlagemons
       wins: "{n} wins in this zone"
+      backToFight: Back to the fight
+      backToVillage: Back to the village
   map:
     ArrowButton:
       prev: Previous
@@ -1213,6 +1215,8 @@ components:
         name: Name
     Village:
       exit: Leave the village
+      back: Back to {zone}
+      backTo: Back to the fight in {zone}
     Zone:
       capturedAlt: captured
     Dojo:
@@ -1859,6 +1863,7 @@ components:
       noNext: Beat the zone king to open the next one
       openMap: Open the map (long trip)
       newZones: "{n} new zone | {n} new zones"
+      map: Map
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map

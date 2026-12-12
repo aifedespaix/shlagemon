@@ -18,6 +18,10 @@ interface Props {
    * Defaults to `true`.
    */
   showExit?: boolean
+  /** Libellé visible du bouton de retour de l'en-tête PC (défaut « Quitter »). */
+  exitLabel?: string
+  /** Icône du bouton de retour de l'en-tête PC. */
+  exitIcon?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -80,8 +84,8 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
         :aria-label="props.exitText"
         @click="onExit"
       >
-        <div class="i-carbon:arrow-left" aria-hidden="true" />
-        {{ t('components.layout.TitledPanel.exit') }}
+        <div :class="props.exitIcon ?? 'i-carbon:arrow-left'" aria-hidden="true" />
+        <span class="max-w-48 truncate">{{ props.exitLabel ?? t('components.layout.TitledPanel.exit') }}</span>
       </UiButton>
       <span v-else />
       <div v-if="slots.title" class="min-w-0 text-sm">

@@ -119,6 +119,9 @@ function onPoi(poi: VillagePOI) {
   }
 }
 
+/** Wild zone the village is attached to: where « Retour » leads. */
+const attachedZone = computed(() => zone.zones.find(z => z.id === (zone.current as VillageZone).attachedTo))
+
 /** Leaving a village drops the player into its adjacent wild zone, in combat, without opening the map. */
 function leaveVillage() {
   if (zone.current.attachedTo)
@@ -130,7 +133,9 @@ function leaveVillage() {
 <template>
   <LayoutTitledPanel
     :title="t(zone.current.name)"
-    :exit-text="t('components.panel.Village.exit')"
+    :exit-text="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
+    :exit-label="attachedZone ? t('components.panel.Village.back', { zone: t(attachedZone.name) }) : undefined"
+    exit-icon="i-carbon:arrow-left"
     @exit="leaveVillage"
   >
     <template #title>

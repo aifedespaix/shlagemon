@@ -11,6 +11,7 @@ import { useSwipeHandle } from '~/composables/useSwipeHandle'
 
 const { t } = useI18n()
 const layout = useLayoutStore()
+const ui = useUIStore()
 const hud = useBattleHudStore()
 const mainPanel = useMainPanelStore()
 const zoneStore = useZoneStore()
@@ -31,6 +32,9 @@ const hasAllZoneMons = computed(() => {
     return true
   return list.every(base => shlagedex.shlagemons.some(mon => mon.base.id === base.id))
 })
+
+/** Desktop: the map hides the scene, so the strip carries the way back to it. */
+const showBack = computed(() => !ui.isMobile && layout.mapOpen)
 
 const state = computed(() => hud.current)
 const player = computed(() => state.value?.player ?? null)
@@ -124,8 +128,8 @@ const dragStyle = computed(() => swipe.dragging.value
 
 <template>
   <div
-    class="fight-strip grid grid-cols-[1fr_3.25rem_1fr] h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
-    :class="[isZone ? 'is-zone' : isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
+    class="fight-strip grid h-11 touch-none items-center gap-2 border border-gray-200 rounded bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800"
+    :class="[showBack ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[1fr_3.25rem_1fr]', isZone ? 'is-zone' : isVillage ? 'is-village' : `is-${kind}`, { 'is-armed': swipe.armedDirection.value }]"
     :style="dragStyle"
     role="group"
     :aria-label="isVillage ? t(zoneStore.current.name) : label"
@@ -156,7 +160,19 @@ const dragStyle = computed(() => swipe.dragging.value
         <span class="i-carbon:location-filled h-4 w-4 flex-none text-brand-ink" aria-hidden="true" />
         <span class="truncate text-gray-900 font-semibold dark:text-gray-100">{{ t(zoneStore.current.name) }}</span>
       </div>
-      <span aria-hidden="true" />
+      <UiButton
+        v-if="showBack"
+        variant="tonal"
+        tone="brand"
+        size="sm"
+        native-type="button"
+        class="back-to-scene"
+        @click="layout.backToGame()"
+      >
+        <div :class="isVillage ? 'i-carbon:location-filled' : 'i-carbon:arrow-left'" aria-hidden="true" />
+        {{ isVillage ? t('components.layout.FightStrip.backToVillage') : t('components.layout.FightStrip.backToFight') }}
+      </UiButton>
+      <span v-else aria-hidden="true" />
       <div v-if="objectives.length" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
         <span class="truncate text-gray-500 dark:text-gray-400">{{ t('components.layout.FightStrip.progress') }}</span>
         <span class="flex-none font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
@@ -182,8 +198,20 @@ const dragStyle = computed(() => swipe.dragging.value
         </div>
       </div>
 
-      <!-- The central button of the app bar sits here, in front of the strip. -->
-      <span aria-hidden="true" />
+      <!-- Mobile: the central button of the app bar sits here, in front of the strip. -->
+      <UiButton
+        v-if="showBack"
+        variant="tonal"
+        tone="brand"
+        size="sm"
+        native-type="button"
+        class="back-to-scene"
+        @click="layout.backToGame()"
+      >
+        <div :class="isVillage ? 'i-carbon:location-filled' : 'i-carbon:arrow-left'" aria-hidden="true" />
+        {{ isVillage ? t('components.layout.FightStrip.backToVillage') : t('components.layout.FightStrip.backToFight') }}
+      </UiButton>
+      <span v-else aria-hidden="true" />
 
       <div class="side min-w-0 flex flex-row-reverse items-center gap-1.5">
         <div v-if="enemy" class="side-sprite h-7 w-7 flex-none" :class="{ 'is-gone': kind === 'victory' }">

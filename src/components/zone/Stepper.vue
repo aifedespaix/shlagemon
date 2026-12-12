@@ -7,6 +7,7 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
  * ‹ previous zone · current zone (opens the map) · next zone ›.
  * The arrows travel zone by zone, the map is kept for long trips.
  */
+const props = defineProps<{ /** Hides the map button (when the host already offers one). */ compact?: boolean }>()
 const { t } = useI18n()
 const zone = useZoneStore()
 const ui = useUIStore()
@@ -22,6 +23,8 @@ const levels = computed(() => zone.current.type === 'sauvage'
   : '')
 const canMap = computed(() => ui.displayZonePanel && layout.canOpenMap)
 const newZones = computed(() => visit.newZoneCount)
+/** Desktop only: mobile keeps its own bar button. */
+const showMapButton = computed(() => canMap.value && !ui.isMobile && !props.compact)
 
 const prevLabel = computed(() => prev.value
   ? t('components.zone.Stepper.prev', {
@@ -106,6 +109,23 @@ function openMap(): void {
     >
       <span class="i-carbon:chevron-right text-lg" aria-hidden="true" />
     </button>
+
+    <!-- Desktop: an explicit, named way to the map, with its shortcut. -->
+    <button
+      v-if="showMapButton"
+      type="button"
+      class="zs-map text-brand-ink"
+      :aria-label="t('components.zone.Stepper.openMap')"
+      :title="`${t('components.zone.Stepper.openMap')} (M)`"
+      @click="openMap"
+    >
+      <span class="relative flex-none">
+        <span class="i-carbon:map block text-base" aria-hidden="true" />
+        <span v-if="newZones > 0" class="zs-dot" :title="t('components.zone.Stepper.newZones', newZones)" />
+      </span>
+      <span>{{ t('components.zone.Stepper.map') }}</span>
+      <kbd class="zs-key" aria-hidden="true">M</kbd>
+    </button>
   </div>
 </template>
 
@@ -160,6 +180,37 @@ function openMap(): void {
 }
 .zs-where.zs-link {
   cursor: pointer;
+}
+.zs-map {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2rem;
+  margin-left: 0.375rem;
+  padding: 0 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: rgb(var(--brand-500) / 0.16);
+  transition: background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .zs-map:hover {
+    background: rgb(var(--brand-500) / 0.28);
+  }
+}
+.zs-map:focus-visible {
+  outline: 2px solid rgb(var(--brand-500));
+  outline-offset: 1px;
+}
+.zs-key {
+  padding: 0 0.3rem;
+  border-radius: 0.25rem;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  line-height: 1.1rem;
+  background: rgb(var(--brand-500) / 0.2);
 }
 .zs-dot {
   position: absolute;

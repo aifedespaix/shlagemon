@@ -1,4 +1,8 @@
 fr:
   exit: Quitter le Village
+  back: 'Retour à {zone}'
+  backTo: 'Retour au combat à {zone}'
 en:
   exit: Leave the village
+  back: 'Back to {zone}'
+  backTo: 'Back to the fight in {zone}'

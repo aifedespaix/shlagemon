@@ -149,7 +149,7 @@ export const useLayoutStore = defineStore('layout', () => {
       ? tools.value.length > 0
         ? mainPanel.isBattle || mainPanel.current === 'village'
         : mainPanel.current === 'battle'
-      : mapOpen.value && mainPanel.isBattle),
+      : mapOpen.value && (mainPanel.isBattle || mainPanel.current === 'village')),
   }))
 
   /**
