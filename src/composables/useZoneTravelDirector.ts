@@ -8,6 +8,9 @@ type Phase = 'wait' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 /** Longest wait for the real map to be on screen before the trip starts anyway. */
 const MAP_WAIT_MS = 900
 
+/** Delay between two footsteps of the trip. */
+const STEP_MS = 260
+
 /**
  * Plays the trip between zones on the real map: fade in, current zone
  * highlighted, colored trace walking to the next zone (the camera follows),
@@ -25,6 +28,7 @@ export function useZoneTravelDirector(): void {
   const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
   const byId = (id: string) => zonesData.find(z => z.id === id)
 
+  const audio = useAudioStore()
   let token = 0
   let frame = 0
 
@@ -59,6 +63,8 @@ export function useZoneTravelDirector(): void {
     let current: TravelPart[] = []
     let currentLen = 0
     let currentDur = 0
+    let lastStepAt = 0
+    let stepCount = 0
 
     const position = (id: string): PathPoint | null => {
       const z = byId(id)
@@ -95,6 +101,8 @@ export function useZoneTravelDirector(): void {
         ? MAP_TRIP_MAX_MS
         : undefined)
       walkedParts.push(...current)
+      lastStepAt = now - STEP_MS
+
       travel.api?.focus(null)
       go('step', now)
     }
@@ -153,6 +161,16 @@ export function useZoneTravelDirector(): void {
           break
         case 'step': {
           const f = easeInOut(Math.min(1, t / (currentDur || 1)))
+          // Footsteps while the trace walks (not for the last stretch of the ease).
+          const stepMs = fast
+            ? STEP_MS * 0.7
+            : STEP_MS
+          if (!reduced && t < currentDur - stepMs * 0.5 && now - lastStepAt >= stepMs) {
+            lastStepAt = now
+            audio.playSynthSfx(stepCount++ % 2
+              ? 'stepB'
+              : 'stepA')
+          }
           api?.trace(walkedParts, walkedBefore + currentLen * f)
           const pts = current.flatMap(p => p.points)
           if (pts.length) {

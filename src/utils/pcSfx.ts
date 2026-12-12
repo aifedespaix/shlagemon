@@ -5,6 +5,7 @@
  * - `pc*`: the computer itself (boot, login, shutdown, click, windows, mail).
  * - `g*`: the games (tap, flag, slide, push, wrong move, win, lose, boom…).
  * - `barClink`: glasses touching, before the gulp of a round at the bar.
+ * - `stepA` / `stepB`: footsteps of the trip on the map (left, right).
  */
 import { bus, hz, jingle, note, sweep } from './synthSfx'
 
@@ -13,6 +14,7 @@ export type PcSfxKind
     | 'gTap' | 'gMark' | 'gToggle' | 'gSlide' | 'gPush' | 'gWrong' | 'gWin' | 'gLose' | 'gBoom'
     | 'gChessMove' | 'gChessTake' | 'gCoin'
     | 'barClink'
+    | 'stepA' | 'stepB'
 
 type Player = (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void
 
@@ -341,6 +343,31 @@ const PLAYERS: Record<PcSfxKind, Player> = {
       g: 0.16,
     })
     sweep(ctx, o, 0, 0.03, 6000, 3000, 0.15)
+  },
+  // Pas sur la carte : « toc » sourd + un peu de gravier. B est un cran plus aigu.
+  stepA: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.2)
+    note(ctx, o, {
+      at: 0,
+      f: 150 * (0.95 + Math.random() * 0.1),
+      to: 70,
+      d: 0.08,
+      wave: 'sine',
+      g: 0.5,
+    })
+    sweep(ctx, o, 0, 0.06, 1800, 700, 0.18, 0.8)
+  },
+  stepB: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.2)
+    note(ctx, o, {
+      at: 0,
+      f: 175 * (0.95 + Math.random() * 0.1),
+      to: 80,
+      d: 0.08,
+      wave: 'sine',
+      g: 0.45,
+    })
+    sweep(ctx, o, 0, 0.06, 2200, 800, 0.16, 0.8)
   },
 }
 

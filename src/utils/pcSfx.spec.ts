@@ -22,6 +22,8 @@ const kinds = [
   'gChessTake',
   'gCoin',
   'barClink',
+  'stepA',
+  'stepB',
 ] as const
 
 /** A context that accepts every call, to check each recipe runs to the end. */
