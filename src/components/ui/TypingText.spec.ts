@@ -14,22 +14,23 @@ describe('ui TypingText', () => {
     playTypingSfx.mockReset()
   })
 
-  it('types characters at configured speed and plays SFX once per character', async () => {
+  it('reveals characters from real elapsed time and throttles the SFX', async () => {
     vi.useFakeTimers()
     const wrapper = mount(TypingText, {
-      props: { text: 'abc', speed: 10 },
+      props: { text: 'abcdefghij', speed: 10 },
     })
-
     expect(wrapper.text()).toBe('a')
     expect(playTypingSfx).toHaveBeenCalledTimes(1)
 
-    await vi.advanceTimersByTimeAsync(10)
-    expect(wrapper.text()).toBe('ab')
-    expect(playTypingSfx).toHaveBeenCalledTimes(2)
+    // One long frame: the text catches up with the clock, one sound only.
+    vi.setSystemTime(Date.now() + 40)
+    await vi.advanceTimersByTimeAsync(40)
+    expect(wrapper.text().length).toBeGreaterThanOrEqual(4)
+    expect(playTypingSfx.mock.calls.length).toBeLessThanOrEqual(2)
 
-    await vi.advanceTimersByTimeAsync(10)
-    expect(wrapper.text()).toBe('abc')
-    expect(playTypingSfx).toHaveBeenCalledTimes(3)
+    await vi.advanceTimersByTimeAsync(500)
+    expect(wrapper.text()).toBe('abcdefghij')
+    expect(wrapper.emitted('finished')).toHaveLength(1)
 
     vi.useRealTimers()
   })
@@ -44,10 +45,9 @@ describe('ui TypingText', () => {
 
     await wrapper.setProps({ text: 'x' })
     expect(wrapper.text()).toBe('x')
-    expect(playTypingSfx).toHaveBeenCalledTimes(2)
 
     await vi.runAllTimersAsync()
-    expect(playTypingSfx).toHaveBeenCalledTimes(2)
+    expect(wrapper.text()).toBe('x')
 
     vi.useRealTimers()
   })
