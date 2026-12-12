@@ -13,6 +13,8 @@ const _props = defineProps({
   disabled: { type: Boolean, default: false },
   item: { type: Object as PropType<WearableItem | null>, default: null },
   showCheckbox: { type: Boolean, default: false },
+  /** Pastilles de lignée et d'évolution (sélecteur du Multi-EXP uniquement). */
+  showLineage: { type: Boolean, default: false },
 })
 const emit = defineEmits(['click', 'activate'])
 const MAX_LEVEL = 100
@@ -110,12 +112,14 @@ const itemClass = computed(() => {
           <div class="i-carbon-crown inline-block align-middle text-base" />
         </span>
       </div>
-      <div class="flex gap-0.5">
+      <div class="min-w-0 flex items-center gap-1 overflow-hidden">
+        <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
         <ShlagemonType
           v-for="type in mon.base.types"
           :key="type.id"
           :value="type"
           size="xs"
+          class="shrink-0"
           open-on-click
         />
       </div>

@@ -23,6 +23,8 @@ interface Props {
    * Defaults to `true` to preserve current behaviour.
    */
   closeOnSelect?: boolean
+  /** Affiche les pastilles de lignée et d'évolution (choix des membres du Multi-EXP). */
+  showLineage?: boolean
 }
 
 defineOptions({ name: 'ShlagemonSelectModal' })
@@ -33,6 +35,7 @@ const props = withDefaults(defineProps<Props>(), {
   locked: false,
   selectsActive: false,
   closeOnSelect: true,
+  showLineage: false,
 })
 
 const emit = defineEmits<{
@@ -73,6 +76,7 @@ function handleActivate(mon: DexShlagemon) {
         :highlight-ids="selectedIds"
         :disabled-ids="disabledIds"
         :locked="locked"
+        :show-lineage="showLineage"
         :active-id="dex.activeShlagemon?.id"
         @select="handleSelect"
         @activate="handleActivate"

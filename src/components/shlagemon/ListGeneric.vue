@@ -19,6 +19,8 @@ interface Props {
    * then a single row, search + sort type + direction icon button.
    */
   externalControls?: boolean
+  /** Pastilles de lignée/évolution sur chaque carte (sélecteur du Multi-EXP). */
+  showLineage?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -28,6 +30,7 @@ const props = withDefaults(defineProps<Props>(), {
   activeId: null,
   locked: undefined,
   externalControls: false,
+  showLineage: false,
 })
 
 const emit = defineEmits<{
@@ -391,6 +394,7 @@ watch(
           :locked="isLocked"
           :item="mon.heldItemId ? items[mon.heldItemId] : null"
           :show-checkbox="props.showCheckbox"
+          :show-lineage="props.showLineage"
           @click="() => handleSelect(mon)"
           @activate="() => handleActivate(mon)"
         />

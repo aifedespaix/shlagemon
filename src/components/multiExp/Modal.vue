@@ -221,6 +221,7 @@ function onPick(mon: DexShlagemon) {
     :selected-ids="memberIds"
     :disabled-ids="disabledIds"
     :close-on-select="false"
+    show-lineage
     @select="onPick"
   />
 </template>
