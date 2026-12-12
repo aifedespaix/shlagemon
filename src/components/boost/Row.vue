@@ -59,7 +59,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
           <span class="h-1 w-10 overflow-hidden rounded bg-gray-200 dark:bg-white/10" aria-hidden="true">
             <span class="block h-full bg-current" :class="colorClass[props.stat]" :style="{ width: `${progress}%` }" />
           </span>
-          <span class="font-mono">+{{ effect.percent }} % · {{ remaining }}</span>
+          <span class="font-mono">+{{ effect.percent }}&nbsp;% · {{ remaining }}</span>
         </template>
         <span v-else>{{ t('components.boost.Row.inactive') }}</span>
       </span>
@@ -89,7 +89,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
         :disabled="o.disabled"
         @click="auto.setTier(props.stat, o.percent)"
       >
-        <span class="seg-main">+{{ o.percent }}</span>
+        <span class="seg-main">+{{ o.percent }}&nbsp;%</span>
         <span class="seg-sub" :class="o.stock === 1 && !o.on ? 'seg-warn' : ''">
           {{ o.stock > 0 ? `×${o.stock}` : t('components.boost.Row.none') }}
         </span>
