@@ -241,6 +241,9 @@ components:
       zoneKingChallenge: 'Challenge: zone {label}'
       reward: +{amount} Shlagidiamonds
       levelHeal: 'Level up: +{n} HP'
+      bye:
+        win: Thanks, see you.
+        lose: I'll be back.
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -4440,6 +4443,11 @@ data:
         '1': Ouch, that's my sample! Don't throw it away, it's fragile.
         '2': 'Noting: "it hurts". Fascinating.'
         '3': Did my assistant see that? No, he left in 2019.
+      bye:
+        win:
+          '1': Thanks, Professor. Try to find your notes.
+        lose:
+          '1': No worries, Professor. Write it down somewhere.
     bob:
       start: Yo! I'm wrecked but my Shlagémons did the dishes.
       ko: Not my Shlagémon! He owed me money!
@@ -4470,6 +4478,11 @@ data:
         '1': Cut your Shlagémon's mic! He's biased!
         '2': You can't do anything to my Shlagémon in this country anymore!
         '3': That's a drift! I'm flagging it to my guests!
+      bye:
+        win:
+          '1': Thanks for the editorial. Back to the ads.
+        lose:
+          '1': I'm off before the next editorial.
     androu-tarte:
       start:
         '1': Top G against a little guy. Is your mindset 49.99 a month?
@@ -4495,6 +4508,11 @@ data:
         '1': That's the Matrix attacking! I feel nothing, I feel pain!
         '2': A real man doesn't say "ouch". He says it in a video, paid.
         '3': My brother, did you see that? My brother? He's with the judge.
+      bye:
+        win:
+          '1': Thanks for the lesson. Free, it's better.
+        lose:
+          '1': I'm keeping my 49.99. Bye, Top G.
     charles-manoir:
       start:
         '1': Do you hear that voice? It says the full moon is mine.
@@ -4520,6 +4538,11 @@ data:
         '1': It hurts... but it's the vibration. It's like that, it twists.
         '2': I got hit without touching anyone. Strange, isn't it?
         '3': The disciples will say it was you. They always do that for me.
+      bye:
+        win:
+          '1': Thanks, my friend. May the moon keep you.
+        lose:
+          '1': The vibe will be back. Peace.
     donald-trompe:
       start:
         '1': I'm going to win. I always win. It's huge, nobody does it better.
@@ -4545,6 +4568,11 @@ data:
         '1': Fake news! That hit never happened. I have the videos, they're rigged.
         '2': What a pathetic hit. A disgrace. I've been convicted for less.
         '3': It hurts, but it's rigged, so it doesn't count.
+      bye:
+        win:
+          '1': Huge fight. Rigged, of course. Goodbye.
+        lose:
+          '1': Goodbye. Not a loss, it's huge.
     elisabeth-borgne:
       start:
         '1': I take note of your challenge. Battle reform is necessary.
@@ -4570,6 +4598,11 @@ data:
         '1': I take note of this hit. I feel nothing. I note, that's all.
         '2': A no-confidence motion? No? Pity, I'd have appreciated it.
         '3': That hit hasn't been voted. It's therefore void. Please withdraw it.
+      bye:
+        win:
+          '1': I take note. See you at 64.
+        lose:
+          '1': I take note. Greetings.
     elizabeth-homeless:
       start:
         '1': One single drop of my Shlagémon and you're disrupted. ™
@@ -4595,6 +4628,11 @@ data:
         '1': This hit is a false positive. My lab is categorical.
         '2': Don't watch the demo! It's not ready! It never will be!
         '3': Ouch, a fault? No, a feature. Disruptive.
+      bye:
+        win:
+          '1': Thanks. I'm disrupting the exit.
+        lose:
+          '1': Bug detected. Leaving the cell.
     etron-muscle:
       start:
         '1': Your Shlagémon is 420% less efficient. First principles, buddy.
@@ -4620,6 +4658,11 @@ data:
         '1': I'm banning that hit! It has no verified account!
         '2': It was a test, one hit fewer for my Shlagémon. Disruptive.
         '3': They're mocking me online? I'll buy the network.
+      bye:
+        win:
+          '1': Thanks. Mars is next year, right.
+        lose:
+          '1': Test passed. See you, disruptor.
     glandhi:
       start:
         '1': I am peace. I am love. And I need a witness for my chastity.
@@ -4645,6 +4688,11 @@ data:
         '1': It hurts... I am peace... I am OUCH! I am peace.
         '2': My Shlagémon practices passive non-violence. Except when he suffers.
         '3': You don't hit a saint! Even when he wrote... unfortunate letters.
+      bye:
+        win:
+          '1': Peace and love. Keep your chastity.
+        lose:
+          '1': Namaste. I'm not angry.
     jk-ralwing:
       start:
         '1': 'Just a polite reminder before we start: they want to silence me.'
@@ -4670,6 +4718,11 @@ data:
         '1': They want to silence me! My Shlagémon is a symbol!
         '2': I'll write a long thread about that hit. It'll be very long.
         '3': I'm a victim! I'm not, but I am anyway.
+      bye:
+        win:
+          '1': A thank-you thread? It'll be very short.
+        lose:
+          '1': I won't silence you. Goodbye.
     labbe-biere:
       start:
         '1': Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
@@ -4695,6 +4748,11 @@ data:
         '1': Mercy! I'm an old man, you don't hit a saint!
         '2': It burns like hell. I'll pray for you, child. And for my file.
         '3': Who searched my archives? My Shlagémon did nothing!
+      bye:
+        win:
+          '1': Thanks, Father. Bless you.
+        lose:
+          '1': Bless me, Father. I'll be back.
     marcon:
       start:
         '1': At the same time, I'm neither right nor left. I win. First in line.
@@ -4720,6 +4778,11 @@ data:
         '1': I listened to you. It still hurts. I'm reforming.
         '2': The Shlagémon isn't trickling enough HP, I've said it for a while.
         '3': A crazy amount of cash for that hit. Noted.
+      bye:
+        win:
+          '1': Thanks. I'm not coming back, I'm reforming.
+        lose:
+          '1': At the same time, I'm leaving. And not.
     marine-lahaine:
       start:
         '1': As a matter of common sense, I'm escorting you to the exit. It's a priority.
@@ -4745,6 +4808,11 @@ data:
         '1': Someone hit my Shlagémon? That's persecution, obviously.
         '2': I'd rather not comment on that hit. I'll write to a judge.
         '3': The French are hurting, and they know who to blame. Not me, of course.
+      bye:
+        win:
+          '1': Let me show you out. For common sense.
+        lose:
+          '1': I'll show myself out. National priority.
     monique-cerisier:
       start:
         '1': Hello dear. Come sit down, please. I made cookies.
@@ -4770,6 +4838,11 @@ data:
         '1': Oh! Dear, that's not nice. But I forgive you, of course.
         '2': It doesn't matter, it doesn't matter... we'll need to talk, though.
         '3': I'll tell my husband. He's in the cellar. He'll be delighted.
+      bye:
+        win:
+          '1': Thanks for the cookies. I'm off, granny.
+        lose:
+          '1': Save me a cookie for next time.
     norman:
       start:
         '1': Hey everyone! Today we're doing a battle together. No panic.
@@ -4795,6 +4868,11 @@ data:
         '1': Ouch! That'll be cut in the edit!
         '2': He's hurt? That stays between us, right? As usual.
         '3': Hey it's fine, we're friends, we can hit each other.
+      bye:
+        win:
+          '1': Thumbs up, subscribe, and bye.
+        lose:
+          '1': Hi everyone, that was a fight.
     picassos:
       start:
         '1': I'm going to make you my masterpiece. Blue period, guaranteed.
@@ -4820,6 +4898,11 @@ data:
         '1': You're damaging me? A masterpiece? The muses all said it before you.
         '2': Ouch! A critique! Don't mention it again, I'm a genius.
         '3': My Shlagémon bleeds. I'll make a painting of it. Blue period.
+      bye:
+        win:
+          '1': Thanks for the painting. Frame it.
+        lose:
+          '1': I'll leave you your blue period.
     siphanus:
       start:
         '1': EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
@@ -4845,6 +4928,11 @@ data:
         '1': He's hurt? That's exclusive news! Drop a like!
         '2': My Shlagémon takes it like my subscribers do! Thanks, team!
         '3': "Ouch! I'm making a video! Title: \"YOU WON'T BELIEVE THIS HIT\""
+      bye:
+        win:
+          '1': 'Code SIPHANUS: 100% off for my leaving.'
+        lose:
+          '1': Drop a thumb, I'm leaving.
     thais-descufion:
       start:
         '1': 'Girls, a real Shlagémon stays home. Course: 79 a month.'
@@ -4870,6 +4958,11 @@ data:
         '1': Ouch! My makeup! I'll have to redo my story.
         '2': That's nature speaking. But I already have a course on that.
         '3': I'm a real woman, so I don't complain. I'm filming a video about it.
+      bye:
+        win:
+          '1': Thanks. I'm going back to work.
+        lose:
+          '1': A 79 subscription? No thanks. Bye.
     vladimir-putain:
       start:
         '1': This is not a battle. It is a special operation. Three days.
@@ -4895,6 +4988,11 @@ data:
         '1': My Shlagémon is hurt? He fell out of the window. Voluntarily.
         '2': A provocation! I respond with a referendum.
         '3': That hit didn't happen. Journalists saying otherwise will have issues.
+      bye:
+        win:
+          '1': Withdrawal, not defeat. Goodbye.
+        lose:
+          '1': Thanks for the operation. No windows.
     caillou:
       start:
         '1': Yo, this is my street. Don't leave any hair on it, or I get mad.
@@ -4920,6 +5018,11 @@ data:
         '1': Not the head! It's all I've got that's precious!
         '2': Ouch! My scalp is sensitive. To wind. To blows. To hair.
         '3': Who threw that? You've got hair, I'm watching you.
+      bye:
+        win:
+          '1': No hair on it, promise. Bye.
+        lose:
+          '1': Keep your street. I'll keep my hair.
     ondejeune:
       start:
         '1': Yeah fighting is so lame. We're getting breakfast after, right?
@@ -4945,6 +5048,11 @@ data:
         '1': Ouch! Totally uncool! I'm sulking until snack time.
         '2': Not my Shlagémon! He hasn't finished his breakfast!
         '3': You're annoying, you know. A bit. A lot.
+      bye:
+        win:
+          '1': Super cool. Breakfast?
+        lose:
+          '1': So lame. I'll take breakfast.
     alice-cordonbleu:
       start:
         '1': All women deserve safety. Except... well, the list is long.
@@ -4970,6 +5078,11 @@ data:
         '1': They're attacking a woman! Well, my Shlagémon. I'm running a campaign.
         '2': What disrespect! I'm only talking about my side.
         '3': I'll talk about it on a TV show. With the right guests.
+      bye:
+        win:
+          '1': Thanks, safety for all. Except maybe you.
+        lose:
+          '1': I'm leaving safely. Sorry, girl.
     bouba:
       start:
         '1': Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
@@ -4995,6 +5108,11 @@ data:
         '1': Bouba is hurt! Pack, help! No wait, not you.
         '2': You dared touch Bouba? You'll see my stories, from across the ocean.
         '3': That's a clash. I take it badly. Posting.
+      bye:
+        win:
+          '1': Bouba has left. Bouba tweets.
+        lose:
+          '1': Presumed innocent. Goodbye, Bouba.
   etronDecisions:
     tip:
       body: "Psst. I have a tip: I'm about to announce something huge. Do you listen or do you just trust me?"

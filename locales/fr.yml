@@ -245,6 +245,9 @@ components:
       zoneKingChallenge: 'Défi : {label} de la zone'
       reward: +{amount} Shlagédiamonds
       levelHeal: 'Niveau gagné : +{n} PV'
+      bye:
+        win: Merci, à la prochaine.
+        lose: Je reviendrai.
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -4440,6 +4443,11 @@ data:
         '1': Aïe, c'est mon échantillon ! Ne le jetez pas, il est fragile.
         '2': 'Je note : « ça fait mal ». Fascinant.'
         '3': Mon assistant a vu ça ? Non, il est parti en 2019.
+      bye:
+        win:
+          '1': Merci, Professeur. Pensez à retrouver vos notes.
+        lose:
+          '1': Pas grave, Professeur. Notez-le quelque part.
     bob:
       start: Yo ! Je suis déglingué mais mes Shlagémons ont fait le ménage.
       ko: Pas mon Shlagémon ! Il me devait de l'argent !
@@ -4470,6 +4478,11 @@ data:
         '1': Coupez-lui le micro à ton Shlagémon ! Il est partial !
         '2': On ne peut plus rien faire à mon Shlagémon dans ce pays !
         '3': Ça, c'est une dérive ! Je la signale à mes invités !
+      bye:
+        win:
+          '1': Merci pour l'édito. Je repasse à la pub.
+        lose:
+          '1': Je file avant le prochain édito.
     androu-tarte:
       start:
         '1': Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
@@ -4495,6 +4508,11 @@ data:
         '1': Ça, c'est la Matrice qui attaque ! Je ne ressens rien, je ressens la douleur !
         '2': Un vrai homme ne dit pas « aïe ». Il le dit dans une vidéo, payante.
         '3': Mon frère, tu as vu ça ? Mon frère ? Il est avec le juge.
+      bye:
+        win:
+          '1': Merci pour le cours. Gratuit, il vaut mieux.
+        lose:
+          '1': Je garde mes 49,99. Salut, Top G.
     charles-manoir:
       start:
         '1': Tu entends cette voix ? Elle dit que la pleine lune est à moi.
@@ -4520,6 +4538,11 @@ data:
         '1': Ça fait mal... mais c'est la vibration. Elle est comme ça, elle tord.
         '2': Je me suis fait toucher sans toucher personne. Étrange, non ?
         '3': Les disciples diront que c'est toi. Ils font toujours ça pour moi.
+      bye:
+        win:
+          '1': Merci, mon ami. Que la lune te garde.
+        lose:
+          '1': La vibration reviendra. Paix.
     donald-trompe:
       start:
         '1': Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
@@ -4545,6 +4568,11 @@ data:
         '1': Fake news ! Ce coup n'a jamais eu lieu. J'ai les vidéos, elles sont truquées.
         '2': Quel coup lamentable. Une honte. J'ai déjà été condamné pour moins.
         '3': Ça fait mal, mais c'est truqué, donc ça ne compte pas.
+      bye:
+        win:
+          '1': Énorme combat. Truqué, bien sûr. Au revoir.
+        lose:
+          '1': Au revoir. Ce n'est pas une défaite, c'est énorme.
     elisabeth-borgne:
       start:
         '1': Je prends note de votre défi. La réforme du combat est nécessaire.
@@ -4570,6 +4598,11 @@ data:
         '1': Je prends note de ce coup. Je ne ressens rien. Je note, c'est tout.
         '2': Une motion de censure ? Non ? Dommage, je l'aurais appréciée.
         '3': Ce coup n'a pas été voté. Il est donc caduc. Veuillez le retirer.
+      bye:
+        win:
+          '1': Je prends note. À 64 ans, on se revoit.
+        lose:
+          '1': Je prends note. Je vous salue.
     elizabeth-homeless:
       start:
         '1': Une seule goutte de mon Shlagémon, et tu es disrupté. ™
@@ -4595,6 +4628,11 @@ data:
         '1': Ce coup est un faux positif. Mon laboratoire est formel.
         '2': Ne regardez pas la démo ! Elle n'est pas prête ! Elle ne le sera jamais !
         '3': Aïe, une panne ? Non, une fonctionnalité. Disruptive.
+      bye:
+        win:
+          '1': Merci. Je disrupte la sortie.
+        lose:
+          '1': Bug détecté. Je quitte la cellule.
     etron-muscle:
       start:
         '1': Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
@@ -4620,6 +4658,11 @@ data:
         '1': Je bannis ce coup ! Il n'a pas de compte vérifié !
         '2': C'était un test, un coup de moins pour mon Shlagémon. Disruptif.
         '3': On se moque de moi sur les réseaux ? Je rachète les réseaux.
+      bye:
+        win:
+          '1': Merci. Mars, c'est l'an prochain, hein.
+        lose:
+          '1': Test réussi. À bientôt, disruptif.
     glandhi:
       start:
         '1': Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
@@ -4645,6 +4688,11 @@ data:
         '1': Ça fait mal... je suis paix... je suis AÏE ! Je suis paix.
         '2': Mon Shlagémon pratique la non-violence passive. Sauf quand il souffre.
         '3': On ne frappe pas un saint ! Même quand il a écrit des lettres... déplacées.
+      bye:
+        win:
+          '1': Paix et amour. Garde ta chasteté.
+        lose:
+          '1': Namasté. Je ne suis pas en colère.
     jk-ralwing:
       start:
         '1': "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
@@ -4670,6 +4718,11 @@ data:
         '1': On veut me faire taire ! Mon Shlagémon est un symbole !
         '2': Je vais écrire un long fil sur ce coup. Il sera très long.
         '3': Je suis victime ! Je ne le suis pas, mais je le suis quand même.
+      bye:
+        win:
+          '1': Un fil de remerciement ? Il sera très court.
+        lose:
+          '1': Je ne vous ferai pas taire. Au revoir.
     labbe-biere:
       start:
         '1': Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
@@ -4695,6 +4748,11 @@ data:
         '1': Pitié ! Je suis un vieil homme, on ne frappe pas un saint !
         '2': Ça brûle comme l'enfer. Je prierai pour toi, mon enfant. Et pour mon dossier.
         '3': Qui a fouillé mes archives ? Mon Shlagémon n'a rien fait !
+      bye:
+        win:
+          '1': Merci, mon père. Bonne bénédiction.
+        lose:
+          '1': Bénis-moi, mon père. Je repasse.
     marcon:
       start:
         '1': En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
@@ -4720,6 +4778,11 @@ data:
         '1': Je vous ai écoutés. Ça fait mal quand même. Je réforme.
         '2': Le Shlagémon ne ruisselle pas assez de PV, je le dis depuis longtemps.
         '3': Un pognon de dingue pour ce coup-là. Je le note.
+      bye:
+        win:
+          '1': Merci. Je ne reviens pas, je me réforme.
+        lose:
+          '1': En même temps, je pars. Et en même temps, non.
     marine-lahaine:
       start:
         '1': Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
@@ -4745,6 +4808,11 @@ data:
         '1': On touche à mon Shlagémon ? C'est de la persécution, c'est évident.
         '2': Je préfère ne pas commenter ce coup. Je vais écrire à un juge.
         '3': Les Français ont mal, et ils savent qui accuser. Pas moi, bien sûr.
+      bye:
+        win:
+          '1': Je vous raccompagne vers la sortie. Par bon sens.
+        lose:
+          '1': Je me raccompagne moi-même. Priorité nationale.
     monique-cerisier:
       start:
         '1': Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
@@ -4770,6 +4838,11 @@ data:
         '1': Oh ! Mon petit, ce n'est pas gentil. Mais je te pardonne, bien sûr.
         '2': Ça ne fait rien, ça ne fait rien... il faudra tout de même qu'on parle.
         '3': Je vais en parler à mon mari. Il est dans la cave. Il sera ravi.
+      bye:
+        win:
+          '1': Merci pour les biscuits. J'y vais, mamie.
+        lose:
+          '1': Garde-moi un biscuit pour la prochaine.
     norman:
       start:
         '1': Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
@@ -4795,6 +4868,11 @@ data:
         '1': Aïe ! Ça sera coupé au montage, ça !
         '2': Il a mal ? Ça, ça reste entre nous, hein ? Comme d'habitude.
         '3': Non mais ça va, on est entre potes, on peut se taper dessus.
+      bye:
+        win:
+          '1': Pouce bleu, abonne-toi, et salut.
+        lose:
+          '1': Salut tout le monde, c'était un combat.
     picassos:
       start:
         '1': Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
@@ -4820,6 +4898,11 @@ data:
         '1': Tu m'abîmes ? Moi, un chef-d'œuvre ? Les muses l'ont toutes dit avant toi.
         '2': Aïe ! Une critique ! Ne m'en parle plus, je suis un génie.
         '3': Mon Shlagémon saigne. Je vais en faire un tableau. Période bleue.
+      bye:
+        win:
+          '1': Merci pour le tableau. Encadre-le.
+        lose:
+          '1': Je te laisse ta période bleue.
     siphanus:
       start:
         '1': EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
@@ -4845,6 +4928,11 @@ data:
         '1': Il a mal ? C'est de l'info exclusive ! Mets un pouce !
         '2': Mon Shlagémon encaisse comme mes abonnés ! Merci, la team !
         '3': "Aïe ! J'en fais une vidéo ! Titre : « TU NE VAS PAS CROIRE CE COUP »"
+      bye:
+        win:
+          '1': 'Code SIPHANUS : 100 % de départ en moins.'
+        lose:
+          '1': Lâche un pouce, je m'en vais.
     thais-descufion:
       start:
         '1': "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
@@ -4870,6 +4958,11 @@ data:
         '1': Aïe ! Mon maquillage ! Je vais devoir refaire ma story.
         '2': Ça, c'est la nature qui parle. Mais j'ai déjà une formation sur ça.
         '3': Je suis une vraie femme, donc je ne me plains pas. Je tourne une vidéo là-dessus.
+      bye:
+        win:
+          '1': Merci. Je retourne bosser, moi.
+        lose:
+          '1': Abonnement à 79 ? Non merci. Salut.
     vladimir-putain:
       start:
         '1': Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
@@ -4895,6 +4988,11 @@ data:
         '1': Mon Shlagémon a mal ? Il est tombé de la fenêtre. Volontairement.
         '2': Une provocation ! Je réponds par un référendum.
         '3': Ce coup n'est pas arrivé. Les journalistes qui disent le contraire auront des problèmes.
+      bye:
+        win:
+          '1': Retrait, pas défaite. Au revoir.
+        lose:
+          '1': Merci pour l'opération. Pas de fenêtre.
     caillou:
       start:
         '1': Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
@@ -4920,6 +5018,11 @@ data:
         '1': Pas la tête ! C'est tout ce que j'ai de précieux !
         '2': Aïe ! Mon crâne est sensible. Au vent. Aux coups. Aux cheveux.
         '3': Qui a lancé ça ? Tu as des cheveux, je te surveille.
+      bye:
+        win:
+          '1': Pas de cheveux dessus, promis. Salut.
+        lose:
+          '1': Garde ta street. Je garde mes cheveux.
     ondejeune:
       start:
         '1': Ouais c'est grave nul de combattre. On va manger après, non ?
@@ -4945,6 +5048,11 @@ data:
         '1': Aïe ! Grave pas cool ! Je boude jusqu'au goûter.
         '2': Pas sur mon Shlagémon ! Il a pas fini son petit déj !
         '3': T'es relou, tu sais. Un peu. Grave.
+      bye:
+        win:
+          '1': C'est de la balle. Petit déj ?
+        lose:
+          '1': Grave nul. Je prends le petit déj.
     alice-cordonbleu:
       start:
         '1': Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
@@ -4970,6 +5078,11 @@ data:
         '1': On attaque une femme ! Enfin, mon Shlagémon. Je mène une campagne.
         '2': Quel manque de respect ! Je ne parle que des gens de mon camp.
         '3': Je vais en parler sur un plateau télé. Avec les bons invités.
+      bye:
+        win:
+          '1': Merci, sécurité pour toutes. Sauf peut-être toi.
+        lose:
+          '1': Je pars en sécurité. Sorry, girl.
     bouba:
       start:
         '1': Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
@@ -4995,6 +5108,11 @@ data:
         '1': Bouba a mal ! Meute, au secours ! Non, attends, pas toi.
         '2': T'as osé toucher Bouba ? Tu vas voir mes stories, de l'autre côté de l'océan.
         '3': Ça, c'est un clash. Je le prends mal. Je poste.
+      bye:
+        win:
+          '1': Bouba est parti. Bouba tweete.
+        lose:
+          '1': Présumé innocent. Au revoir, Bouba.
   etronDecisions:
     tip:
       body: "Psst. J'ai un tuyau : je vais annoncer un truc énorme. Tu m'écoutes ou tu me fais confiance ?"

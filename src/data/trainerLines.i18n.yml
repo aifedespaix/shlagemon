@@ -1,5 +1,10 @@
 fr:
   prof-merdant:
+    bye:
+      win:
+        '1': 'Merci, Professeur. Pensez à retrouver vos notes.'
+      lose:
+        '1': 'Pas grave, Professeur. Notez-le quelque part.'
     start:
       '1': Bienvenue ! J'ai tout oublié sauf mon badge, donc c'est parti.
       '2': Attends, j'ai noté où j'ai garé mon badge. Ah non, je l'ai mangé. Allons-y.
@@ -25,6 +30,11 @@ fr:
       '2': Défaite enregistrée. Je la range avec mes clés. Quelque part.
       '3': Je suis battu ? Tant mieux, j'avais oublié comment on gagne.
   pascal-proute:
+    bye:
+      win:
+        '1': 'Merci pour l''édito. Je repasse à la pub.'
+      lose:
+        '1': Je file avant le prochain édito.
     start:
       '1': Est-ce qu'on a encore le droit de gagner ? Je pose la question !
       '2': Une minute, j'ai un édito sur toi. Il dure deux heures, on commence.
@@ -50,6 +60,11 @@ fr:
       '2': Je suis sanctionné par l'Arcom, maintenant, c'est ça ? Je le savais !
       '3': Ils m'ont battu parce que je dis la vérité. Je le répète pendant deux heures.
   androu-tarte:
+    bye:
+      win:
+        '1': 'Merci pour le cours. Gratuit, il vaut mieux.'
+      lose:
+        '1': 'Je garde mes 49,99. Salut, Top G.'
     start:
       '1': Top G contre un petit. Ton mindset, c'est 49,99 par mois ?
       '2': Je suis en Roumanie, tu es en dessous. C'est la hiérarchie, mon pote.
@@ -75,6 +90,11 @@ fr:
       '2': Ça n'a jamais existé. Je poste une vidéo où j'ai gagné.
       '3': J'ai perdu à cause d'un complot. Tu peux m'envoyer 49,99 pour mon avocat.
   norman:
+    bye:
+      win:
+        '1': 'Pouce bleu, abonne-toi, et salut.'
+      lose:
+        '1': 'Salut tout le monde, c''était un combat.'
     start:
       '1': Salut tout le monde ! Aujourd'hui, on fait un combat ensemble. Pas de panique.
       '2': "Salut tout le monde ! Aujourd'hui, challenge : un combat avec moi. Tu peux rester dormir après."
@@ -100,6 +120,11 @@ fr:
       '2': Salut tout le monde, c'est une défaite scénarisée. Je vous le promets.
       '3': Bon. Il y a eu une enquête. Une défaite, c'est pas pire.
   marine-lahaine:
+    bye:
+      win:
+        '1': Je vous raccompagne vers la sortie. Par bon sens.
+      lose:
+        '1': Je me raccompagne moi-même. Priorité nationale.
     start:
       '1': Par bon sens, je vous raccompagne vers la sortie. C'est une priorité.
       '2': Bonjour. Par bon sens, je vous invite à quitter l'arène. Poliment.
@@ -125,6 +150,11 @@ fr:
       '2': Ma défaite est une condamnation politique. J'ai fait appel. Évidemment.
       '3': Je perds, mais je garde mon bracelet. Il est joli, non ?
   marcon:
+    bye:
+      win:
+        '1': 'Merci. Je ne reviens pas, je me réforme.'
+      lose:
+        '1': 'En même temps, je pars. Et en même temps, non.'
     start:
       '1': En même temps, je suis ni de droite ni de gauche. Je gagne. Premier de cordée.
       '2': En même temps, je vous explique le combat avant qu'on commence. Trois heures, à peu près.
@@ -150,6 +180,11 @@ fr:
       '2': "Je n'ai pas perdu : j'ai fait passer ça au 49.3, sans vote."
       '3': Pas de défaite. Disruption de la victoire. Premier de cordée, toujours.
   siphanus:
+    bye:
+      win:
+        '1': 'Code SIPHANUS : 100 % de départ en moins.'
+      lose:
+        '1': 'Lâche un pouce, je m''en vais.'
     start:
       '1': EXCLU ! Tu vas perdre !! Code SIPHANUS pour 5 % de défaite en moins !
       '2': EXCLU ! Le combat de ta vie ! Ou pas, je n'ai pas vérifié ! Lâche un pouce !
@@ -175,6 +210,11 @@ fr:
       '2': "INFO : j'ai perdu mais je dis que j'ai gagné. Ma communauté me croit."
       '3': Ta victoire est un FAUX ! Je fais une vidéo sur ta victoire. Don conseillé.
   charles-manoir:
+    bye:
+      win:
+        '1': 'Merci, mon ami. Que la lune te garde.'
+      lose:
+        '1': La vibration reviendra. Paix.
     start:
       '1': Tu entends cette voix ? Elle dit que la pleine lune est à moi.
       '2': Tu entends ? La vibration dit que tu es perdu. Moi, je suis juste là.
@@ -200,6 +240,11 @@ fr:
       '2': Je perds, mais mes disciples gagneront à ma place. Ils sont partout.
       '3': Ce n'est pas une défaite, c'est une longue prison. Je suis calme.
   alice-cordonbleu:
+    bye:
+      win:
+        '1': 'Merci, sécurité pour toutes. Sauf peut-être toi.'
+      lose:
+        '1': 'Je pars en sécurité. Sorry, girl.'
     start:
       '1': Toutes les femmes méritent la sécurité. Sauf... bon, la liste est longue.
       '2': Toutes les femmes méritent la sécurité. Je vais t'expliquer lesquelles, en détail.
@@ -225,6 +270,11 @@ fr:
       '2': J'ai perdu contre un étranger ? C'est un sujet. Je prépare une manif.
       '3': Aucun commentaire. L'auteur est de chez nous. Je ne dis rien.
   picassos:
+    bye:
+      win:
+        '1': Merci pour le tableau. Encadre-le.
+      lose:
+        '1': Je te laisse ta période bleue.
     start:
       '1': Je vais faire de toi mon chef-d'œuvre. Période bleue, c'est garanti.
       '2': Tu es ma nouvelle toile. Reste tranquille, je vais t'abîmer joliment.
@@ -250,6 +300,11 @@ fr:
       '2': Ma défaite est déjà exposée au musée. Entrée gratuite pour toi.
       '3': Je perds ? L'art pardonne tout. Même moi.
   monique-cerisier:
+    bye:
+      win:
+        '1': 'Merci pour les biscuits. J''y vais, mamie.'
+      lose:
+        '1': Garde-moi un biscuit pour la prochaine.
     start:
       '1': Bonjour mon petit. Viens t'asseoir, s'il te plaît. J'ai fait des biscuits.
       '2': Bonjour, mon petit. Tu pourrais m'aider à descendre à la cave, s'il te plaît ?
@@ -275,6 +330,11 @@ fr:
       '2': Tu as gagné, mon petit ! Voudrais-tu me raccompagner à la cave ?
       '3': Bravo, mon petit. Je vais te donner mon adresse. Pour une prochaine fois.
   labbe-biere:
+    bye:
+      win:
+        '1': 'Merci, mon père. Bonne bénédiction.'
+      lose:
+        '1': 'Bénis-moi, mon père. Je repasse.'
     start:
       '1': Viens, mon enfant, viens. La bonté est dans mon Shlagémon. Et dans mon sermon.
       '2': Viens, mon enfant. Je te bénis avant le combat. Reste près de moi.
@@ -300,6 +360,11 @@ fr:
       '2': Je te bénis. Je t'en prie, ne parle pas de moi aux journalistes.
       '3': J'ai perdu, mais la charité gagne toujours. Ne regarde pas mes dossiers.
   jk-ralwing:
+    bye:
+      win:
+        '1': Un fil de remerciement ? Il sera très court.
+      lose:
+        '1': Je ne vous ferai pas taire. Au revoir.
     start:
       '1': "Juste un petit rappel poli avant qu'on commence : on veut me faire taire."
       '2': Je veux simplement dire une chose, et vous allez encore me traiter de tout. Commençons.
@@ -325,6 +390,11 @@ fr:
       '2': On m'a réduite au silence. Devant quatorze millions de gens.
       '3': J'ai perdu, mais j'ai gagné. Ne me demande pas de t'expliquer.
   donald-trompe:
+    bye:
+      win:
+        '1': 'Énorme combat. Truqué, bien sûr. Au revoir.'
+      lose:
+        '1': 'Au revoir. Ce n''est pas une défaite, c''est énorme.'
     start:
       '1': Je vais gagner. Je gagne toujours. C'est énorme, personne ne fait mieux.
       '2': Je vais te battre comme personne n'a jamais battu. Mon mur est plus grand que ton équipe.
@@ -350,6 +420,11 @@ fr:
       '2': J'ai gagné ! Les juges ont triché, mais j'ai gagné. 34 fois.
       '3': Grâce présidentielle ! Je me gracie moi-même. Fake news !
   glandhi:
+    bye:
+      win:
+        '1': Paix et amour. Garde ta chasteté.
+      lose:
+        '1': Namasté. Je ne suis pas en colère.
     start:
       '1': Je suis paix. Je suis amour. Et je veux un témoin pour ma chasteté.
       '2': Je suis paix. Je suis amour. Je suis aussi très au calme, dans un lit, avec des témoins.
@@ -375,6 +450,11 @@ fr:
       '2': J'ai perdu, et c'est la paix. Mais dans ma tête, je prépare une marche.
       '3': Je jeûne jusqu'à ce que tu t'excuses. Pour toi, c'est le début.
   thais-descufion:
+    bye:
+      win:
+        '1': 'Merci. Je retourne bosser, moi.'
+      lose:
+        '1': Abonnement à 79 ? Non merci. Salut.
     start:
       '1': "Les filles, un vrai Shlagémon, c'est un Shlagémon au foyer. Formation : 79 par mois."
       '2': "Les filles, un combat, c'est comme un foyer : on s'y soumet. Formation : 79 par mois."
@@ -400,6 +480,11 @@ fr:
       '2': La défaite est un état d'esprit. Le mien est à 49 par mois.
       '3': J'ai perdu parce que je ne travaille pas. Enfin, je ne travaille « pas ».
   vladimir-putain:
+    bye:
+      win:
+        '1': 'Retrait, pas défaite. Au revoir.'
+      lose:
+        '1': 'Merci pour l''opération. Pas de fenêtre.'
     start:
       '1': Ce n'est pas un combat. C'est une opération spéciale. Trois jours.
       '2': Ce n'est pas un combat. C'est un rapprochement. Dans trois jours, tout est réglé.
@@ -425,6 +510,11 @@ fr:
       '2': Ce n'est pas une défaite. C'est une pause stratégique. Longue. Très longue.
       '3': Un mandat d'arrêt ? Je ne voyage plus. C'est mon choix.
   elizabeth-homeless:
+    bye:
+      win:
+        '1': Merci. Je disrupte la sortie.
+      lose:
+        '1': Bug détecté. Je quitte la cellule.
     start:
       '1': Une seule goutte de mon Shlagémon, et tu es disrupté. ™
       '2': Une seule goutte de ton sang, et je te bats. Je te le promets. Tu me crois, n'est-ce pas ?
@@ -450,6 +540,11 @@ fr:
       '2': Ma technologie fonctionnait. C'est mon cellulaire qui s'est trompé. En prison.
       '3': Je perds, mais je lève des fonds sur ma défaite. Neuf milliards, tu viens ?
   bouba:
+    bye:
+      win:
+        '1': Bouba est parti. Bouba tweete.
+      lose:
+        '1': 'Présumé innocent. Au revoir, Bouba.'
     start:
       '1': Bouba arrive. Je tweete avant, pendant, après. T'as 40 000 fans ou quoi ?
       '2': Bouba est de retour de Los Angeles ! T'as pris ton billet pour me voir perdre ?
@@ -475,6 +570,11 @@ fr:
       '2': Je suis présumé innocent de cette défaite. Le procès est en mars 2027.
       '3': J'ai perdu ? Mon avocat va clasher le juge. À Miami.
   etron-muscle:
+    bye:
+      win:
+        '1': 'Merci. Mars, c''est l''an prochain, hein.'
+      lose:
+        '1': 'Test réussi. À bientôt, disruptif.'
     start:
       '1': Ton Shlagémon est 420 % moins efficace. First principles, mon pote.
       '2': Je rachète ton Shlagémon pour 44 milliards, puis je le casse. First principles.
@@ -500,6 +600,11 @@ fr:
       '2': C'était un test. Je ne perds jamais, je teste. Il y a des failles.
       '3': Je me bannis moi-même de ce combat. Mars, c'est l'an prochain.
   elisabeth-borgne:
+    bye:
+      win:
+        '1': 'Je prends note. À 64 ans, on se revoit.'
+      lose:
+        '1': Je prends note. Je vous salue.
     start:
       '1': Je prends note de votre défi. La réforme du combat est nécessaire.
       '2': Je prends note de votre présence. Je prends note de tout. Je ne change rien.
@@ -525,6 +630,11 @@ fr:
       '2': Je prends note de ma défaite. J'ai été remerciée. Par celui que j'ai servi.
       '3': On me met à la retraite ? Je prends note. J'avais prévu 64 ans pour les autres.
   caillou:
+    bye:
+      win:
+        '1': 'Pas de cheveux dessus, promis. Salut.'
+      lose:
+        '1': Garde ta street. Je garde mes cheveux.
     start:
       '1': Yo, c'est ma street ici. Pose pas de cheveux dessus, ou je m'énerve.
       '2': Yo, tu t'en prends à ma street ? Tu portes une casquette, j'espère. Garde-la.
@@ -550,6 +660,11 @@ fr:
       '2': J'ai perdu, et tu as des cheveux. Je suis calme. Je vais pleurer discrètement.
       '3': Tiens, prends mon peigne. Il ne me sert à rien. C'est ça, ma vie.
   ondejeune:
+    bye:
+      win:
+        '1': 'C''est de la balle. Petit déj ?'
+      lose:
+        '1': Grave nul. Je prends le petit déj.
     start:
       '1': Ouais c'est grave nul de combattre. On va manger après, non ?
       '2': Ouais, bon, on se bat ? De ouf. Ça va être rapide, j'ai faim.
@@ -576,6 +691,11 @@ fr:
       '3': J'ai perdu, mais c'est pas grave, y a des pancakes. On y va ?
 en:
   prof-merdant:
+    bye:
+      win:
+        '1': 'Thanks, Professor. Try to find your notes.'
+      lose:
+        '1': 'No worries, Professor. Write it down somewhere.'
     start:
       '1': Welcome! I forgot everything except my badge, so let's go.
       '2': Wait, I noted where I parked my badge. Oh no, I ate it. Let's go.
@@ -601,6 +721,11 @@ en:
       '2': Defeat recorded. Filing it with my keys. Somewhere.
       '3': I lost? Good, I'd forgotten how to win.
   pascal-proute:
+    bye:
+      win:
+        '1': Thanks for the editorial. Back to the ads.
+      lose:
+        '1': 'I''m off before the next editorial.'
     start:
       '1': Are we still allowed to win? I'm just asking!
       '2': One minute, I've got an editorial about you. It runs two hours, let's start.
@@ -626,6 +751,11 @@ en:
       '2': I'm sanctioned by the regulator now, is that it? I knew it!
       '3': They beat me because I tell the truth. I'll repeat it for two hours.
   androu-tarte:
+    bye:
+      win:
+        '1': 'Thanks for the lesson. Free, it''s better.'
+      lose:
+        '1': 'I''m keeping my 49.99. Bye, Top G.'
     start:
       '1': Top G against a little guy. Is your mindset 49.99 a month?
       '2': I'm in Romania, you're below. That's the hierarchy, buddy.
@@ -651,6 +781,11 @@ en:
       '2': This never happened. I'm posting a video where I won.
       '3': I lost because of a conspiracy. Send me 49.99 for my lawyer.
   norman:
+    bye:
+      win:
+        '1': 'Thumbs up, subscribe, and bye.'
+      lose:
+        '1': 'Hi everyone, that was a fight.'
     start:
       '1': Hey everyone! Today we're doing a battle together. No panic.
       '2': "Hey everyone! Today's challenge: a fight with me. You can stay over after."
@@ -676,6 +811,11 @@ en:
       '2': Hey everyone, that's a scripted defeat. I promise.
       '3': Well. There's been an investigation. A defeat isn't worse.
   marine-lahaine:
+    bye:
+      win:
+        '1': Let me show you out. For common sense.
+      lose:
+        '1': 'I''ll show myself out. National priority.'
     start:
       '1': As a matter of common sense, I'm escorting you to the exit. It's a priority.
       '2': Hello. For common sense, I invite you to leave the arena. Politely.
@@ -701,6 +841,11 @@ en:
       '2': My defeat is a political sentence. I've appealed. Obviously.
       '3': I lose, but I keep my bracelet. It's pretty, isn't it?
   marcon:
+    bye:
+      win:
+        '1': 'Thanks. I''m not coming back, I''m reforming.'
+      lose:
+        '1': 'At the same time, I''m leaving. And not.'
     start:
       '1': At the same time, I'm neither right nor left. I win. First in line.
       '2': At the same time, I'll explain the fight before we start. Three hours, roughly.
@@ -726,6 +871,11 @@ en:
       '2': "I didn't lose: I pushed it through with 49.3, no vote."
       '3': No defeat. Victory disruption. First of the rope, always.
   siphanus:
+    bye:
+      win:
+        '1': 'Code SIPHANUS: 100% off for my leaving.'
+      lose:
+        '1': 'Drop a thumb, I''m leaving.'
     start:
       '1': EXCLUSIVE! You're going to lose!! Code SIPHANUS for 5% less defeat!
       '2': EXCLUSIVE! The fight of your life! Or not, I didn't check! Drop a like!
@@ -751,6 +901,11 @@ en:
       '2': 'NEWS: I lost but I say I won. My community believes me.'
       '3': Your victory is FAKE! I'm making a video about your victory. Donation advised.
   charles-manoir:
+    bye:
+      win:
+        '1': 'Thanks, my friend. May the moon keep you.'
+      lose:
+        '1': The vibe will be back. Peace.
     start:
       '1': Do you hear that voice? It says the full moon is mine.
       '2': Do you hear? The vibration says you're lost. I'm just here.
@@ -776,6 +931,11 @@ en:
       '2': I lose, but my disciples will win in my place. They're everywhere.
       '3': It's not a defeat, it's a long prison. I'm calm.
   alice-cordonbleu:
+    bye:
+      win:
+        '1': 'Thanks, safety for all. Except maybe you.'
+      lose:
+        '1': 'I''m leaving safely. Sorry, girl.'
     start:
       '1': All women deserve safety. Except... well, the list is long.
       '2': All women deserve safety. I'll explain which ones, in detail.
@@ -801,6 +961,11 @@ en:
       '2': I lost against a foreigner? That's an issue. I'm organizing a march.
       '3': No comment. The perpetrator is one of ours. I say nothing.
   picassos:
+    bye:
+      win:
+        '1': Thanks for the painting. Frame it.
+      lose:
+        '1': 'I''ll leave you your blue period.'
     start:
       '1': I'm going to make you my masterpiece. Blue period, guaranteed.
       '2': You're my new canvas. Stay still, I'll ruin you beautifully.
@@ -826,6 +991,11 @@ en:
       '2': My defeat is already on show in the museum. Free entry for you.
       '3': I lose? Art forgives everything. Even me.
   monique-cerisier:
+    bye:
+      win:
+        '1': 'Thanks for the cookies. I''m off, granny.'
+      lose:
+        '1': Save me a cookie for next time.
     start:
       '1': Hello dear. Come sit down, please. I made cookies.
       '2': Hello, dear. Could you help me down to the cellar, please?
@@ -851,6 +1021,11 @@ en:
       '2': You won, dear! Would you walk me back down to the cellar?
       '3': Well done, dear. I'll give you my address. For next time.
   labbe-biere:
+    bye:
+      win:
+        '1': 'Thanks, Father. Bless you.'
+      lose:
+        '1': 'Bless me, Father. I''ll be back.'
     start:
       '1': Come, my child, come. Goodness is in my Shlagémon. And in my sermon.
       '2': Come, my child. I bless you before the fight. Stay close.
@@ -876,6 +1051,11 @@ en:
       '2': I bless you. Please don't talk about me to journalists.
       '3': I lost, but charity always wins. Don't look at my files.
   jk-ralwing:
+    bye:
+      win:
+        '1': 'A thank-you thread? It''ll be very short.'
+      lose:
+        '1': 'I won''t silence you. Goodbye.'
     start:
       '1': 'Just a polite reminder before we start: they want to silence me.'
       '2': I just want to say one thing, and you'll call me everything again. Let's begin.
@@ -901,6 +1081,11 @@ en:
       '2': I've been reduced to silence. In front of fourteen million people.
       '3': I lost, but I won. Don't ask me to explain.
   donald-trompe:
+    bye:
+      win:
+        '1': 'Huge fight. Rigged, of course. Goodbye.'
+      lose:
+        '1': 'Goodbye. Not a loss, it''s huge.'
     start:
       '1': I'm going to win. I always win. It's huge, nobody does it better.
       '2': I'm going to beat you like nobody's ever beaten. My wall is bigger than your team.
@@ -926,6 +1111,11 @@ en:
       '2': I won! The judges cheated, but I won. 34 times.
       '3': Presidential pardon! I'm pardoning myself. Fake news!
   glandhi:
+    bye:
+      win:
+        '1': Peace and love. Keep your chastity.
+      lose:
+        '1': 'Namaste. I''m not angry.'
     start:
       '1': I am peace. I am love. And I need a witness for my chastity.
       '2': I am peace. I am love. I'm also very calm, in bed, with witnesses.
@@ -951,6 +1141,11 @@ en:
       '2': I lost, and it's peace. But in my head, I'm planning a march.
       '3': I fast until you apologize. For you, it's just the beginning.
   thais-descufion:
+    bye:
+      win:
+        '1': 'Thanks. I''m going back to work.'
+      lose:
+        '1': A 79 subscription? No thanks. Bye.
     start:
       '1': 'Girls, a real Shlagémon stays home. Course: 79 a month.'
       '2': 'Girls, a fight is like a home: you submit to it. Course: $79 a month.'
@@ -976,6 +1171,11 @@ en:
       '2': Defeat is a mindset. Mine is $49 a month.
       '3': I lost because I don't work. Well, I "don't" work.
   vladimir-putain:
+    bye:
+      win:
+        '1': 'Withdrawal, not defeat. Goodbye.'
+      lose:
+        '1': Thanks for the operation. No windows.
     start:
       '1': This is not a battle. It is a special operation. Three days.
       '2': It's not a fight. It's a rapprochement. In three days, it's settled.
@@ -1001,6 +1201,11 @@ en:
       '2': It's not a defeat. It's a strategic pause. Long. Very long.
       '3': An arrest warrant? I don't travel anymore. It's my choice.
   elizabeth-homeless:
+    bye:
+      win:
+        '1': 'Thanks. I''m disrupting the exit.'
+      lose:
+        '1': Bug detected. Leaving the cell.
     start:
       '1': One single drop of my Shlagémon and you're disrupted. ™
       '2': One drop of your blood, and I beat you. I promise. You believe me, right?
@@ -1026,6 +1231,11 @@ en:
       '2': My technology worked. It's my cell that was wrong. In prison.
       '3': I lose, but I raise funds on my defeat. Nine billion, you in?
   bouba:
+    bye:
+      win:
+        '1': Bouba has left. Bouba tweets.
+      lose:
+        '1': 'Presumed innocent. Goodbye, Bouba.'
     start:
       '1': Bouba is here. I tweet before, during, after. You got 40,000 fans or what?
       '2': Bouba is back from Los Angeles! Did you buy a ticket to watch me lose?
@@ -1051,6 +1261,11 @@ en:
       '2': I'm presumed innocent of this defeat. The trial is in March 2027.
       '3': I lost? My lawyer will clash the judge. In Miami.
   etron-muscle:
+    bye:
+      win:
+        '1': 'Thanks. Mars is next year, right.'
+      lose:
+        '1': 'Test passed. See you, disruptor.'
     start:
       '1': Your Shlagémon is 420% less efficient. First principles, buddy.
       '2': I'm buying your Shlagémon for $44 billion, then breaking it. First principles.
@@ -1076,6 +1291,11 @@ en:
       '2': It was a test. I never lose, I test. There are flaws.
       '3': I'm banning myself from this fight. Mars is next year.
   elisabeth-borgne:
+    bye:
+      win:
+        '1': I take note. See you at 64.
+      lose:
+        '1': I take note. Greetings.
     start:
       '1': I take note of your challenge. Battle reform is necessary.
       '2': I take note of your presence. I take note of everything. I change nothing.
@@ -1101,6 +1321,11 @@ en:
       '2': I take note of my defeat. I've been thanked. By the one I served.
       '3': They're retiring me? Noted. I'd planned 64 for others.
   caillou:
+    bye:
+      win:
+        '1': 'No hair on it, promise. Bye.'
+      lose:
+        '1': 'Keep your street. I''ll keep my hair.'
     start:
       '1': Yo, this is my street. Don't leave any hair on it, or I get mad.
       '2': Yo, you're picking a fight on my street? You'd better wear a cap. Keep it on.
@@ -1126,6 +1351,11 @@ en:
       '2': I lost, and you have hair. I'm calm. I'll cry quietly.
       '3': Here, take my comb. It's no use to me. That's my life.
   ondejeune:
+    bye:
+      win:
+        '1': Super cool. Breakfast?
+      lose:
+        '1': 'So lame. I''ll take breakfast.'
     start:
       '1': Yeah fighting is so lame. We're getting breakfast after, right?
       '2': Yeah, okay, we fight? Totally. Make it quick, I'm hungry.

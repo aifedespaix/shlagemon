@@ -21,7 +21,7 @@ const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
 const kingPotion = useKingPotionStore()
 const battleCooldown = useBattleItemCooldownStore()
-const { t } = useI18n()
+const { t, te } = useI18n()
 
 const trainer = computed(() => trainerStore.current)
 const isZoneKing = computed(() => trainer.value?.id.startsWith('king-'))
@@ -72,6 +72,17 @@ const beforeDialogTree = computed<DialogNode[]>(() => {
   ]
 })
 
+/**
+ * Mot d'au revoir du joueur : réplique propre au dresseur (victoire ou défaite),
+ * sinon formule générique. C'est l'unique issue du dialogue de fin.
+ */
+function byeLabel(outcome: 'win' | 'lose'): string {
+  const key = `data.trainerLines.${trainer.value?.character.id}.bye.${outcome}.1`
+  return te(key)
+    ? t(key)
+    : t(`components.battle.Trainer.bye.${outcome}`)
+}
+
 const afterDialogTree = computed<DialogNode[]>(() => {
   if (!trainer.value)
     return []
@@ -93,7 +104,7 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         text: t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
         responses: [
           {
-            label: t('components.battle.Trainer.continue'),
+            label: byeLabel('win'),
             type: 'valid',
             action: finish,
           },
@@ -105,35 +116,15 @@ const afterDialogTree = computed<DialogNode[]>(() => {
     const defeatText = trainer.value.dialogDefeat
       ? t(trainer.value.dialogDefeat)
       : t('components.battle.Trainer.defeat')
-    if (isZoneKing.value) {
-      return [
-        {
-          id: 'start',
-          text: defeatText,
-          responses: [
-            {
-              label: t('components.battle.Trainer.retry'),
-              type: 'valid',
-              action: startFight,
-            },
-            {
-              label: t('components.battle.Trainer.quit'),
-              type: 'danger',
-              action: cancelFight,
-            },
-          ],
-        },
-      ]
-    }
     return [
       {
         id: 'start',
         text: defeatText,
         responses: [
           {
-            label: t('components.battle.Trainer.continue'),
+            label: byeLabel('lose'),
             type: 'valid',
-            action: finish,
+            action: cancelFight,
           },
         ],
       },
@@ -272,11 +263,6 @@ function finish() {
     panel.showBattle()
     if (trainer.value?.id.startsWith('king-'))
       layout.openMap()
-  }
-  else if (result.value === 'lose') {
-    stage.value = 'before'
-    enemyIndex.value = 0
-    result.value = 'none'
   }
 }
 

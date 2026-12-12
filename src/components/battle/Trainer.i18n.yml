@@ -1,7 +1,9 @@
 fr:
   startBattle: Démarrer le combat
   quit: Abandonner
-  retry: Recommencer
+  bye:
+    win: Merci, à la prochaine.
+    lose: Je reviendrai.
   continue: Continuer
   defeat: Défaite...
   queen: reine
@@ -12,7 +14,9 @@ fr:
 en:
   startBattle: Start battle
   quit: Surrender
-  retry: Retry
+  bye:
+    win: Thanks, see you.
+    lose: I'll be back.
   continue: Continue
   defeat: Defeat...
   queen: queen
