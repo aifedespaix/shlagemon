@@ -1158,6 +1158,8 @@ components:
         battle: Combat
         boxes: Boîtes
       equip: Vous avez équipé la {item}
+      noResults: Aucun résultat
+      clearSearch: Effacer la recherche
     MiniGame:
       exit: Quitter
     PlayerInfos:

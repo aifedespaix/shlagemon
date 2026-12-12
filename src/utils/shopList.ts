@@ -104,7 +104,7 @@ export function sortShopItems(items: Item[], sort: ShopSort, nameOf: (item: Item
   }
 }
 
-function normalize(s: string) {
+export function normalize(s: string) {
   return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 
@@ -113,4 +113,24 @@ export function matchesSearch(item: Item, query: string, nameOf: (item: Item) =>
   if (!q)
     return true
   return normalize(nameOf(item)).includes(q)
+}
+
+/** Prépare la requête une fois pour toutes (sans accents, minuscule). */
+export function normalizeQuery(query: string): string {
+  return normalize(query.trim())
+}
+
+/**
+ * Filtre des entrées d'inventaire par nom, avec un index de noms déjà normalisés.
+ * Une requête vide renvoie la liste inchangée.
+ */
+export function filterBySearchIndex<T extends { item: Item }>(
+  entries: T[],
+  query: string,
+  index: Map<string, string>,
+): T[] {
+  const q = normalizeQuery(query)
+  if (!q)
+    return entries
+  return entries.filter(e => (index.get(e.item.id) ?? '').includes(q))
 }

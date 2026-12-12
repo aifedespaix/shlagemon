@@ -1,5 +1,7 @@
 fr:
   search: Rechercher
+  noResults: Aucun résultat
+  clearSearch: Effacer la recherche
   sort:
     type: Type
     name: Nom
@@ -14,6 +16,8 @@ fr:
   equip: 'Vous avez équipé la {item}'
 en:
   search: Search
+  noResults: No results
+  clearSearch: Clear search
   sort:
     type: Type
     name: Name

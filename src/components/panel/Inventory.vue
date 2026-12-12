@@ -13,6 +13,7 @@ import {
 } from '~/data/items'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
+import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
 import LootboxInbox from '../lootbox/Inbox.vue'
 
@@ -211,36 +212,58 @@ function getList(category: ItemCategory | 'all' | 'boites') {
       list = list.filter(e => e.item.category === category)
     else if (isTrainerBattle.value)
       list = list.filter(e => e.item.category === 'battle')
-    const q = filter.search.toLowerCase().trim()
-    if (q) {
-      list = list.filter(entry =>
-        t(entry.item.name).toLowerCase().includes(q),
-      )
-    }
-    switch (filter.sortBy) {
-      case 'type':
-        list.sort((a, b) => {
-          const typeComp = (a.item.type || '').localeCompare(b.item.type || '')
-          if (typeComp !== 0)
-            return typeComp
-          return (a.item.power || 0) - (b.item.power || 0)
-        })
-        break
-      case 'name':
-        list.sort((a, b) =>
-          t(a.item.name).localeCompare(t(b.item.name)),
-        )
-        break
-      case 'price':
-        list.sort((a, b) => (a.item.price ?? 0) - (b.item.price ?? 0))
-        break
-    }
-    if (!filter.sortAsc)
-      list.reverse()
-    return list
+    return sortEntries(list)
   })
 }
+
+/** Tri commun aux onglets et aux résultats de recherche. */
+function sortEntries<T extends { item: Item }>(entries: T[]): T[] {
+  const list = entries.slice()
+  switch (filter.sortBy) {
+    case 'type':
+      list.sort((a, b) => {
+        const typeComp = (a.item.type || '').localeCompare(b.item.type || '')
+        if (typeComp !== 0)
+          return typeComp
+        return (a.item.power || 0) - (b.item.power || 0)
+      })
+      break
+    case 'name':
+      list.sort((a, b) =>
+        t(a.item.name).localeCompare(t(b.item.name)),
+      )
+      break
+    case 'price':
+      list.sort((a, b) => (a.item.price ?? 0) - (b.item.price ?? 0))
+      break
+  }
+  if (!filter.sortAsc)
+    list.reverse()
+  return list
+}
+
+/** Index de noms normalisés, recalculé seulement quand l'inventaire ou la langue change. */
+const searchIndex = computed(() => {
+  const index = new Map<string, string>()
+  for (const { item } of inventory.list)
+    index.set(item.id, normalize(t(item.name)))
+  return index
+})
+/** Saisie différée : le filtre ne se recalcule pas à chaque frappe. */
+const debouncedSearch = refDebounced(computed(() => filter.search), 120)
+/** La recherche est active dès qu'elle est remplie (le texte brut, pas le différé, pour réagir au vidage). */
+const searching = computed(() => normalizeQuery(filter.search).length > 0)
+/** Résultats : tous les objets, quelle que soit la catégorie (hors combat de dresseur : objets de combat seulement). */
+const searchResults = computed(() => {
+  let list = inventory.list.slice()
+  if (isTrainerBattle.value)
+    list = list.filter(e => e.item.category === 'battle')
+  return sortEntries(filterBySearchIndex(list, debouncedSearch.value, searchIndex.value))
+})
 const filteredList = getList('all')
+function clearSearch() {
+  filter.search = ''
+}
 
 function isCardDisabled(item: Item) {
   if (featureLock.isInventoryLocked)
@@ -308,20 +331,44 @@ function onUse(item: Item) {
 <template>
   <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
     <BoostChip />
-    <div class="flex flex-wrap gap-1 px-2 pt-1">
+    <!-- Recherche + tri au-dessus des catégories ; la recherche outrepasse la catégorie -->
+    <div class="flex items-center gap-1 px-2 pt-1">
+      <UiSearchInput
+        v-model="filter.search"
+        class="min-w-0 flex-1"
+        :placeholder="t('components.panel.Inventory.search')"
+      />
       <UiSortControls
         v-model:sort-by="filter.sortBy"
         v-model:sort-asc="filter.sortAsc"
+        class="shrink-0"
         :options="sortOptions"
       />
-      <UiSearchInput
-        v-model="filter.search"
-        class="min-w-22 flex-1"
-        :placeholder="t('components.panel.Inventory.search')"
+    </div>
+    <div
+      v-if="searching"
+      class="tiny-scrollbar mt-1 min-h-0 flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto p-1"
+      data-testid="inventory-search-results"
+    >
+      <InventoryItemCard
+        v-for="entry in searchResults"
+        :key="entry.item.id"
+        :item="entry.item"
+        :qty="entry.qty"
+        :disabled="isCardDisabled(entry.item)"
+        :action-disabled="isActionDisabled(entry.item)"
+        @use="onUse(entry.item)"
+        @sell="inventory.sell(entry.item.id)"
       />
+      <div v-if="!searchResults.length" class="flex flex-col items-center gap-2 px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p>{{ t('components.panel.Inventory.noResults') }}</p>
+        <UiButton type="default" class="text-xs" @click="clearSearch">
+          {{ t('components.panel.Inventory.clearSearch') }}
+        </UiButton>
+      </div>
     </div>
     <UiTabs
-      v-if="availableCategories.length > 0"
+      v-else-if="availableCategories.length > 0"
       v-model="activeTab"
       is-small
       :tabs="tabs"

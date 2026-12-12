@@ -1151,6 +1151,8 @@ components:
         battle: Battle
         boxes: Boxes
       equip: You equipped the {item}
+      noResults: No results
+      clearSearch: Clear search
     MiniGame:
       exit: Exit
     PlayerInfos:
