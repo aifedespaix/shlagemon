@@ -1046,11 +1046,20 @@ components:
           game: Reopen the last tool over the game
           split: Make the tool full screen (hide the game)
           hidden: Show the game above the tool again
-          back: Back to the game
+          back:
+            combat: Back to the fight
+            village: Back to the village
+            game: Back to the game
+          here:
+            combat: Fight in progress
+            village: Open the map
+            game: Game in progress
         split: Split
         game: Game
         hidden: Hidden
         back: Back
+        combat: Fight
+        village: Village
       mapBlocked: Map closed during a trainer fight, finish it first
     TitledPanel:
       exit: Leave

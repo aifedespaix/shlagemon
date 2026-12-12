@@ -49,20 +49,6 @@ function onZones() {
     layout.openMap()
 }
 
-function onGame() {
-  layout.toggleGameVisibility((tab) => {
-    if (tab === 'dex')
-      return !dexDisabled.value
-    if (tab === 'inventory')
-      return !inventoryDisabled.value
-    if (tab === 'zones')
-      return !zoneDisabled.value
-    if (tab === 'achievements')
-      return !achievementsDisabled.value
-    return true
-  })
-}
-
 // Pour focus-ring personnalisés UnoCSS only
 const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:focus-visible:ring-brand-300'
 
@@ -104,13 +90,35 @@ function cancelLongPress() {
 onBeforeUnmount(cancelLongPress)
 
 /**
- * État de la manette :
- * - `game` : le jeu occupe tout l'écran (manette pleine), un appui rouvre le dernier outil ;
- * - `back` : un outil ou la carte couvre le jeu (manette cerclée), un appui y revient.
+ * Bouton central, « là où tu es » :
+ * - `open` : un outil ou la carte couvre le jeu (rond plein), un appui revient au jeu ;
+ * - jeu seul : rond cerclé, un appui ouvre la carte au village et ne fait rien ailleurs.
+ * Son icône suit la scène (épées en combat, maison au village, manette sinon).
  */
-const gameState = computed<'game' | 'back'>(() => mobile.current === 'game'
-  ? 'game'
-  : 'back')
+const scene = computed<'combat' | 'village' | 'game'>(() => panel.isBattle
+  ? 'combat'
+  : panel.current === 'village'
+    ? 'village'
+    : 'game')
+const SCENE_ICONS = {
+  combat: 'i-game-icons:crossed-swords',
+  village: 'i-carbon:home',
+  game: 'i-carbon-game-console',
+} as const
+const isOpen = computed(() => mobile.current !== 'game')
+const modeIcon = computed(() => SCENE_ICONS[scene.value])
+/** Jeu seul hors village : rien à ouvrir, le bouton n'est qu'un repère. */
+const modeInert = computed(() => !isOpen.value && (scene.value !== 'village' || !layout.canOpenMap))
+const modeAria = computed(() => isOpen.value
+  ? t(`components.layout.MobileMenu.mode.aria.back.${scene.value}`)
+  : t(`components.layout.MobileMenu.mode.aria.here.${scene.value}`))
+
+function onGame() {
+  if (isOpen.value)
+    layout.backToGame()
+  else if (scene.value === 'village')
+    layout.openMap()
+}
 
 type NavItem = {
   id: 'mode'
@@ -189,37 +197,38 @@ const items = computed<NavItem[]>(() => [
 
 <template>
   <nav
-    class="relative h-14 w-full flex items-stretch gap-0.5 border-t border-gray-200/70 bg-gray-50/90 px-1 backdrop-blur md:hidden sm:h-16 dark:border-gray-800 dark:bg-gray-900/95"
+    class="relative z-30 h-14 w-full flex items-stretch gap-0.5 border-t border-gray-200/70 bg-gray-50/90 px-1 backdrop-blur md:hidden sm:h-16 dark:border-gray-800 dark:bg-gray-900/95"
     role="navigation"
     :aria-label="t('components.layout.MobileMenu.nav')"
   >
     <template v-for="item in items" :key="item.id">
-      <!-- Manette : met en avant le jeu, au centre de la barre -->
+      <!-- Bouton central : retour au jeu (même action que l'ancien bouton du récap) -->
       <button
         v-if="item.id === 'mode'"
         type="button"
-        :aria-label="t(`components.layout.MobileMenu.mode.aria.${gameState}`)"
-        :aria-pressed="gameState === 'game'"
-        :tabindex="menuDisabled ? -1 : 0"
-        :disabled="menuDisabled"
-        class="group relative min-w-11 flex flex-1 flex-col items-center justify-end gap-0.5 pb-1 transition-colors"
-        :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
+        :aria-label="modeAria"
+        :aria-pressed="isOpen"
+        :tabindex="menuDisabled || modeInert ? -1 : 0"
+        :disabled="menuDisabled || modeInert"
+        class="mode-btn group relative z-10 min-w-11 flex flex-1 flex-col items-center justify-end gap-0.5 pb-1 transition-colors"
+        :class="[focusRing, menuDisabled ? 'opacity-40 cursor-not-allowed' : modeInert ? 'cursor-default' : 'cursor-pointer']"
         @click="onGame"
       >
         <span
           class="mode-glyph relative h-12 w-12 flex items-center justify-center border-2 rounded-full shadow-md transition-all duration-200 -mt-5 group-active:scale-95"
-          :class="{
-            'border-brand bg-brand text-brand-on shadow-brand/40': gameState === 'game',
-            'border-brand bg-gray-50 text-brand-ink dark:bg-gray-900': gameState === 'back',
-          }"
+          :class="isOpen
+            ? 'border-brand bg-brand text-brand-on shadow-brand/40'
+            : 'border-brand bg-gray-50 text-brand-ink dark:bg-gray-900'"
           aria-hidden="true"
         >
-          <div class="i-carbon-game-console text-2xl" />
+          <Transition name="mode-icon" mode="out-in">
+            <div :key="modeIcon" :class="modeIcon" class="text-2xl" />
+          </Transition>
         </span>
         <span
           class="text-[10px] text-brand-ink font-semibold leading-none transition-colors"
           aria-hidden="true"
-        >{{ t(`components.layout.MobileMenu.mode.${gameState}`) }}</span>
+        >{{ t(`components.layout.MobileMenu.mode.${scene}`) }}</span>
       </button>
 
       <!-- Onglets d'outils -->
@@ -274,3 +283,34 @@ const items = computed<NavItem[]>(() => [
     </template>
   </nav>
 </template>
+
+<style scoped>
+/* Icon swap: short crossfade with a quarter-turn and a scale, never longer than 220 ms. */
+.mode-icon-enter-active,
+.mode-icon-leave-active {
+  transition:
+    opacity 0.11s ease,
+    transform 0.11s ease;
+}
+.mode-icon-enter-from {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.5);
+}
+.mode-icon-leave-to {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-icon-enter-active,
+  .mode-icon-leave-active {
+    transition: none;
+  }
+}
+</style>
+
+<style>
+html.reduce-motion .mode-glyph .mode-icon-enter-active,
+html.reduce-motion .mode-glyph .mode-icon-leave-active {
+  transition: none;
+}
+</style>

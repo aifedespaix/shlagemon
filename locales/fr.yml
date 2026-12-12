@@ -1053,11 +1053,20 @@ components:
           game: Rouvrir le dernier outil par-dessus le jeu
           split: Plein écran pour l'outil (masquer le jeu)
           hidden: Réafficher le jeu au-dessus de l'outil
-          back: Revenir au jeu
+          back:
+            combat: Revenir au combat
+            village: Revenir au village
+            game: Revenir au jeu
+          here:
+            combat: Combat en cours
+            village: Ouvrir la carte
+            game: Jeu en cours
         split: Partagé
         game: Jeu
         hidden: Masqué
         back: Retour
+        combat: Combat
+        village: Village
       mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
     TitledPanel:
       exit: Quitter

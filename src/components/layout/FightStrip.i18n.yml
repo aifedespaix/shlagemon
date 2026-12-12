@@ -1,6 +1,4 @@
 fr:
-  back: Revenir au combat
-  backVillage: 'Revenir au village : {village}'
   progress: Avancement
   hp: '{name} {hp} sur {max} PV'
   noEnemy: Aucun ennemi
@@ -9,8 +7,6 @@ fr:
   defeated: Vaincu
   capture: Capture…
 en:
-  back: Back to the fight
-  backVillage: 'Back to the village: {village}'
   progress: Progress
   hp: '{name} {hp} of {max} HP'
   noEnemy: No enemy
