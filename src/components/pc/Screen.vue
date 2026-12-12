@@ -122,7 +122,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   counter: { icon: 'i-game-icons:beer-stein', tile: 'bg-amber-500' },
   touitere: { icon: '/pc/touitere.svg', tile: 'bg-white' },
   wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
-  player: { icon: 'i-mdi:headphones', tile: 'bg-amber-500 text-stone-900' },
+  player: { icon: '/pc/splotireichy.svg', tile: 'bg-[#0e100f]' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
 }
@@ -706,7 +706,7 @@ const trashRefused = ref(false)
         <div class="flex shrink-0 items-center gap-2 px-1 text-xs">
           <div
             v-if="music.active && music.current"
-            class="flex items-center gap-0.5 rounded-md bg-amber-500/20 pl-1.5"
+            class="flex items-center gap-0.5 rounded-md bg-[#2be06a]/20 pl-1.5"
             role="group"
             :aria-label="t('components.pc.Player.tray.playing', { title: music.current.title })"
           >
@@ -716,7 +716,7 @@ const trashRefused = ref(false)
               :title="t('components.pc.Player.tray.open')"
               @click="openApp('player')"
             >
-              <span class="i-mdi:headphones h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+              <span class="i-mdi:headphones h-4 w-4 shrink-0 text-[#2be06a]" aria-hidden="true" />
               <span class="hidden truncate sm:inline">{{ music.current.title }}</span>
             </button>
             <button

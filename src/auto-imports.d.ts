@@ -13,7 +13,6 @@ declare global {
   const CAPTURE_FULL_COLOR_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_FULL_COLOR_CHANCE
   const CAPTURE_INVITE_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_CHANCE
   const CAPTURE_INVITE_HP_RATIO: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_HP_RATIO
-  const CAPTURE_INVITE_THRESHOLD: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_THRESHOLD
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
@@ -63,7 +62,6 @@ declare global {
   const debouncedWatch: typeof import('@vueuse/core').debouncedWatch
   const defineAsyncComponent: typeof import('vue').defineAsyncComponent
   const defineComponent: typeof import('vue').defineComponent
-  const describeEvolutionMerge: typeof import('./stores/shlagedex.spec').describeEvolutionMerge
   const directionFromKey: typeof import('./composables/useDirectionKeys').directionFromKey
   const dojoTrainingCost: typeof import('./stores/dojo').dojoTrainingCost
   const drop: typeof import('./composables/useConnectFour').drop
@@ -140,19 +138,12 @@ declare global {
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
   const resolveComponent: typeof import('vue').resolveComponent
-  const resolveConversation: typeof import('./stores/bar').resolveConversation
-  const resolveRef: typeof import('@vueuse/core')['resolveRef']
-  const resolveTalk: typeof import('./stores/bar').resolveTalk
-  const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
-  const seatOf: typeof import('./stores/bar').seatOf
-  const seatPatrons: typeof import('./stores/bar').seatPatrons
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
   const sortDirectionPersistHooks: typeof import('./composables/useSortDirectionDefault').sortDirectionPersistHooks
   const syncRef: typeof import('@vueuse/core').syncRef
   const syncRefs: typeof import('@vueuse/core').syncRefs
-  const templateRef: typeof import('@vueuse/core')['templateRef']
   const throttledRef: typeof import('@vueuse/core').throttledRef
   const throttledWatch: typeof import('@vueuse/core').throttledWatch
   const toRaw: typeof import('vue').toRaw
@@ -398,9 +389,6 @@ declare global {
   const useScrollLock: typeof import('@vueuse/core').useScrollLock
   const useSeoHead: typeof import('./composables/useSeoHead').useSeoHead
   const useSeoMeta: typeof import('@unhead/vue').useSeoMeta
-  const useServerHead: typeof import('@unhead/vue')['useServerHead']
-  const useServerHeadSafe: typeof import('@unhead/vue')['useServerHeadSafe']
-  const useServerSeoMeta: typeof import('@unhead/vue')['useServerSeoMeta']
   const useSessionStorage: typeof import('@vueuse/core').useSessionStorage
   const useShare: typeof import('@vueuse/core').useShare
   const useShlagedexStore: typeof import('./stores/shlagedex').useShlagedexStore

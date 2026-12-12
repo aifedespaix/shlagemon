@@ -4,93 +4,43 @@ import { getMusicAlbum, getMusicArtist, getMusicTrack, musicAlbums, musicArtists
 import { MAX_PLAYLISTS } from '~/stores/musicLibrary'
 
 /**
- * Splotireichy: the music player of the cybercafé PCs. Library by artist,
- * album and title (a locked music shows as "???"), listening history and
- * playlists. The music goes on when the window closes: the taskbar of the PC
- * then holds the controls (see `Screen.vue`).
+ * Splotireichy: the music player of the cybercafé PCs, a parody of the big
+ * green music apps. Three entries (Accueil, Rechercher, Bibliothèque), pages
+ * for an artist, an album or a playlist, and a play bar at the bottom. A
+ * locked music shows as "???" with a line saying how to unlock it. The music
+ * goes on when the window closes: the taskbar of the PC then holds the
+ * controls (see `Screen.vue`).
  */
 const { t, locale } = useI18n()
 const library = useMusicLibraryStore()
 const player = useMusicPlayerStore()
+const audio = useAudioStore()
 const sfx = usePcSfx()
 
-type Tab = 'library' | 'history' | 'playlists'
-type LibraryView = 'artists' | 'albums' | 'titles'
-const tab = ref<Tab>('library')
-const view = ref<LibraryView>('artists')
-/** Artist or album opened in the library, or playlist opened in the playlists. */
-const openArtist = ref<string | null>(null)
-const openAlbum = ref<string | null>(null)
-const openPlaylist = ref<string | null>(null)
+type Tab = 'home' | 'search' | 'library'
+type LibraryView = 'playlists' | 'artists' | 'albums' | 'history'
+interface Page { type: 'artist' | 'album' | 'playlist', id: string }
+type SheetState
+  = | { kind: 'track', id: string, from?: string }
+    | { kind: 'picker', id: string }
+    | { kind: 'new', trackId?: string }
+    | { kind: 'playlist', id: string }
+    | { kind: 'rename', id: string }
+    | { kind: 'delete', id: string }
+
+const tab = ref<Tab>('home')
+const libraryView = ref<LibraryView>('playlists')
+/** Pages opened over the current entry, the last one is shown. */
+const stack = ref<Page[]>([])
+const page = computed(() => stack.value[stack.value.length - 1])
+const sheet = ref<SheetState | null>(null)
+const query = ref('')
+const nameInput = ref('')
+const notice = ref('')
+const scroller = ref<HTMLElement | null>(null)
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
 const ready = computed(() => musicTracks.filter(tr => library.isUnlocked(tr.id)).length)
-
-function go(next: Tab) {
-  sfx.play('pcClick')
-  tab.value = next
-}
-
-function chooseView(next: LibraryView) {
-  sfx.play('pcClick')
-  view.value = next
-  openArtist.value = null
-  openAlbum.value = null
-}
-
-function back() {
-  sfx.play('pcClick')
-  if (tab.value === 'playlists')
-    openPlaylist.value = null
-  else if (openAlbum.value)
-    openAlbum.value = null
-  else
-    openArtist.value = null
-}
-
-const canGoBack = computed(() => tab.value === 'playlists'
-  ? !!openPlaylist.value
-  : !!(openArtist.value || openAlbum.value))
-
-/** Musics listed by the library, for the current artist, album or view. */
-const listed = computed<MusicTrack[]>(() => {
-  if (openAlbum.value) {
-    const album = getMusicAlbum(openAlbum.value)
-    return (album?.tracks ?? []).map(id => getMusicTrack(id)).filter((x): x is MusicTrack => !!x)
-  }
-  return []
-})
-
-const albumsOfArtist = computed(() => musicAlbums.filter(a => a.artist === openArtist.value))
-const artistName = (id: string) => getMusicArtist(id)?.name ?? ''
-const albumName = (id: string) => getMusicAlbum(id)?.name ?? ''
-
-function unlockedIn(ids: readonly string[]) {
-  return ids.filter(id => library.isUnlocked(id)).length
-}
-
-/* ---------- Playback ---------- */
-
-function playFrom(ids: readonly string[], id: string, from: string) {
-  if (!library.isUnlocked(id))
-    return
-  sfx.play('pcClick')
-  if (player.currentId === id && player.active)
-    player.toggle()
-  else
-    player.play([...ids], id, from)
-}
-
-/* ---------- Playlists ---------- */
-
-const newName = ref('')
-const creating = ref(false)
-const renaming = ref(false)
-const renameValue = ref('')
-const playlist = computed(() => library.playlists.find(p => p.id === openPlaylist.value))
-/** Track waiting to be added to a playlist (the menu is open). */
-const menuTrack = ref<string | null>(null)
-const notice = ref('')
-let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
 function say(text: string) {
   notice.value = text
@@ -99,373 +49,907 @@ function say(text: string) {
     notice.value = ''
   }, 2500)
 }
-onBeforeUnmount(() => clearTimeout(noticeTimer))
+
+function go(next: Tab) {
+  sfx.play('pcClick')
+  tab.value = next
+  stack.value = []
+  scroller.value?.scrollTo?.({ top: 0 })
+}
+
+function open(type: Page['type'], id: string) {
+  sfx.play('pcClick')
+  sheet.value = null
+  stack.value = [
+    ...stack.value,
+    { type, id },
+  ]
+  scroller.value?.scrollTo?.({ top: 0 })
+}
+
+function back() {
+  sfx.play('pcClick')
+  stack.value = stack.value.slice(0, -1)
+}
+
+/* ---------- Names, lists and locks ---------- */
+
+const artistName = (id: string) => getMusicArtist(id)?.name ?? ''
+const albumName = (id: string) => getMusicAlbum(id)?.name ?? ''
+const playlistOf = (id: string) => library.playlists.find(p => p.id === id)
+const tracksOf = (ids: readonly string[]) => ids.map(id => getMusicTrack(id)).filter((x): x is MusicTrack => !!x)
+const artistTracks = (id: string) => musicTracks.filter(x => x.artist === id)
+const unlockedIn = (ids: readonly string[]) => ids.filter(id => library.isUnlocked(id)).length
+
+/** Short line saying how to unlock a music. */
+function lockHint(track: MusicTrack): string {
+  const rule = track.unlock
+  if (typeof rule === 'number')
+    return t('components.pc.Player.hint.level', { n: rule })
+  return t(`components.pc.Player.hint.${rule ?? 'game'}`)
+}
+
+function normalize(s: string) {
+  return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+}
+
+const needle = computed(() => normalize(query.value))
+const found = computed(() => {
+  const n = needle.value
+  if (!n)
+    return null
+  return {
+    tracks: musicTracks.filter(x => library.isUnlocked(x.id) && normalize(x.title).includes(n)),
+    artists: musicArtists.filter(x => normalize(x.name).includes(n)),
+    albums: musicAlbums.filter(x => normalize(x.name).includes(n)),
+  }
+})
+const foundNothing = computed(() => !!found.value && !found.value.tracks.length && !found.value.artists.length && !found.value.albums.length)
+
+const recent = computed(() => {
+  const seen = new Set<string>()
+  const out: MusicTrack[] = []
+  for (const h of [...library.history].reverse()) {
+    const tr = getMusicTrack(h.id)
+    if (tr && !seen.has(h.id)) {
+      seen.add(h.id)
+      out.push(tr)
+    }
+    if (out.length >= 10)
+      break
+  }
+  return out
+})
+const historyList = computed(() => [...library.history].reverse().filter(h => getMusicTrack(h.id)))
+const timeFormat = computed(() => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }))
+
+/* ---------- Playback ---------- */
+
+const isCurrent = (id: string) => player.currentId === id && player.active
+const isPlaying = (id: string) => player.currentId === id && player.status === 'playing'
+
+function playFrom(ids: readonly string[], id: string, from: string) {
+  if (!library.isUnlocked(id))
+    return
+  sfx.play('pcClick')
+  if (isCurrent(id) && player.source === from)
+    player.toggle()
+  else
+    player.play([...ids], id, from)
+}
+
+/** Plays a whole list: from its first playable music, or at random if shuffle is on. */
+function playList(ids: readonly string[], from: string) {
+  const playable = ids.filter(id => library.isUnlocked(id))
+  if (!playable.length)
+    return
+  if (player.active && player.source === from) {
+    sfx.play('pcClick')
+    player.toggle()
+    return
+  }
+  const start = player.shuffle
+    ? playable[Math.floor(Math.random() * playable.length)]
+    : playable[0]
+  playFrom(ids, start, from)
+}
+
+function playRandom() {
+  sfx.play('pcClick')
+  player.setShuffle(true)
+  const playable = musicTracks.filter(x => library.isUnlocked(x.id))
+  if (playable.length) {
+    const start = playable[Math.floor(Math.random() * playable.length)]
+    player.play(playable.map(x => x.id), start.id, t('components.pc.Player.nav.library'))
+  }
+}
+
+function listPlaying(from: string) {
+  return player.status === 'playing' && player.source === from
+}
+
+function enqueue(id: string) {
+  if (player.enqueue(id)) {
+    sfx.play('gTap')
+    say(t('components.pc.Player.queued'))
+  }
+  sheet.value = null
+}
+
+/* ---------- Playlists ---------- */
+
+function openPicker(id: string) {
+  sfx.play('pcClick')
+  sheet.value = { kind: 'picker', id }
+}
+
+function openNew(trackId?: string) {
+  if (library.playlists.length >= MAX_PLAYLISTS) {
+    say(t('components.pc.Player.playlistsFull', { n: MAX_PLAYLISTS }))
+    return
+  }
+  nameInput.value = t('components.pc.Player.defaultName', { n: library.playlists.length + 1 })
+  sheet.value = { kind: 'new', trackId }
+}
 
 function createPlaylist() {
-  const list = library.createPlaylist(newName.value)
+  if (sheet.value?.kind !== 'new')
+    return
+  const trackId = sheet.value.trackId
+  const list = library.createPlaylist(nameInput.value)
   if (!list)
     return
   sfx.play('pcOpen')
-  newName.value = ''
-  creating.value = false
-  if (menuTrack.value) {
-    library.addToPlaylist(list.id, menuTrack.value)
+  sheet.value = null
+  if (trackId) {
+    library.addToPlaylist(list.id, trackId)
     say(t('components.pc.Player.addedTo', { name: list.name }))
-    menuTrack.value = null
   }
   else {
-    openPlaylist.value = list.id
+    open('playlist', list.id)
   }
 }
 
-function addTo(playlistId: string) {
-  if (!menuTrack.value)
+/** Adds the music to the playlist, or takes it out if it is already in. */
+function togglePlaylist(playlistId: string) {
+  if (sheet.value?.kind !== 'picker')
     return
-  const name = library.playlists.find(p => p.id === playlistId)?.name ?? ''
-  if (library.addToPlaylist(playlistId, menuTrack.value)) {
+  const id = sheet.value.id
+  const list = playlistOf(playlistId)
+  if (!list)
+    return
+  if (list.tracks.includes(id)) {
+    library.removeFromPlaylist(playlistId, id)
+    sfx.play('pcClick')
+    say(t('components.pc.Player.removedFrom', { name: list.name }))
+  }
+  else if (library.addToPlaylist(playlistId, id)) {
     sfx.play('gTap')
-    say(t('components.pc.Player.addedTo', { name }))
+    say(t('components.pc.Player.addedTo', { name: list.name }))
   }
-  else {
-    sfx.play('gWrong')
-    say(t('components.pc.Player.alreadyIn'))
-  }
-  menuTrack.value = null
+  sheet.value = null
 }
 
-function startRename() {
-  renameValue.value = playlist.value?.name ?? ''
-  renaming.value = true
+function removeFromPlaylist(playlistId: string, id: string) {
+  library.removeFromPlaylist(playlistId, id)
+  sheet.value = null
+  say(t('components.pc.Player.removedFrom', { name: playlistOf(playlistId)?.name ?? '' }))
+}
+
+function move(playlistId: string, id: string, by: number) {
+  const list = playlistOf(playlistId)
+  if (!list)
+    return
+  const i = list.tracks.indexOf(id)
+  library.moveInPlaylist(playlistId, i, i + by)
+  sheet.value = null
+}
+
+function startRename(id: string) {
+  nameInput.value = playlistOf(id)?.name ?? ''
+  sheet.value = { kind: 'rename', id }
 }
 
 function applyRename() {
-  if (openPlaylist.value)
-    library.renamePlaylist(openPlaylist.value, renameValue.value)
-  renaming.value = false
+  if (sheet.value?.kind === 'rename')
+    library.renamePlaylist(sheet.value.id, nameInput.value)
+  sheet.value = null
 }
 
-function removePlaylist() {
-  if (!openPlaylist.value)
-    return
+function removePlaylist(id: string) {
   sfx.play('pcClose')
-  library.deletePlaylist(openPlaylist.value)
-  openPlaylist.value = null
+  library.deletePlaylist(id)
+  sheet.value = null
+  stack.value = stack.value.filter(p => !(p.type === 'playlist' && p.id === id))
 }
 
-const timeFormat = computed(() => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }))
-const historyList = computed(() => [...library.history].reverse())
+const sheetTrack = computed(() => {
+  const s = sheet.value
+  return s && (s.kind === 'track' || s.kind === 'picker')
+    ? getMusicTrack(s.id)
+    : undefined
+})
+const sheetTitle = computed(() => {
+  const s = sheet.value
+  if (!s)
+    return ''
+  if (s.kind === 'track')
+    return sheetTrack.value?.title ?? ''
+  if (s.kind === 'picker')
+    return t('components.pc.Player.addTo')
+  if (s.kind === 'new')
+    return t('components.pc.Player.newPlaylist')
+  if (s.kind === 'rename')
+    return t('components.pc.Player.rename')
+  if (s.kind === 'delete')
+    return t('components.pc.Player.deleteTitle')
+  return playlistOf(s.id)?.name ?? ''
+})
 
-/** Advert line shown under the title, a new one for each track played. */
+/* ---------- Progress bar and volume ---------- */
+
+const elapsed = ref(0)
+const length = ref(0)
+let ticker: ReturnType<typeof setInterval> | undefined
+
+function tick() {
+  const howl = audio.currentMusic
+  if (!howl || !player.active) {
+    elapsed.value = 0
+    length.value = 0
+    return
+  }
+  const pos = howl.seek()
+  elapsed.value = typeof pos === 'number'
+    ? pos
+    : 0
+  length.value = howl.duration() || 0
+}
+
+function seek(event: Event) {
+  const ratio = Number((event.target as HTMLInputElement).value) / 1000
+  audio.currentMusic?.seek(ratio * length.value)
+  tick()
+}
+
+function clock(seconds: number) {
+  const s = Math.max(0, Math.floor(seconds))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+onMounted(() => {
+  tick()
+  ticker = setInterval(tick, 250)
+})
+onBeforeUnmount(() => {
+  clearInterval(ticker)
+  clearTimeout(noticeTimer)
+})
+
+/** Advert shown on the home page, a new one for each track played. */
 const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index, 0) % 8) + 1}`))
 </script>
 
 <template>
-  <div class="relative h-full min-h-0 flex flex-col bg-stone-950 text-stone-100">
-    <header class="flex items-center gap-2 border-b border-white/10 bg-stone-900 px-3 py-2">
-      <span class="h-8 w-8 flex shrink-0 items-center justify-center rounded-full bg-amber-500 text-stone-900">
-        <span class="i-mdi:food-hot-dog h-5 w-5" aria-hidden="true" />
-      </span>
-      <div class="min-w-0 flex-1 leading-tight">
-        <p class="m-0 text-base font-bold tracking-wide">
-          {{ t('components.pc.Player.name') }}
-        </p>
-        <p class="m-0 truncate text-[11px] text-stone-400 italic">
-          {{ t('components.pc.Player.tagline') }}
-        </p>
-      </div>
-      <p class="m-0 shrink-0 text-xs text-amber-400 tabular-nums">
+  <div class="relative h-full min-h-0 flex flex-col bg-[#0e100f] text-[#f3f6f4]">
+    <!-- Top bar -->
+    <header class="flex items-center gap-2 px-3 py-2">
+      <button
+        v-if="page"
+        type="button"
+        class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full bg-black/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]"
+        :aria-label="t('components.pc.Player.back')"
+        @click="back"
+      >
+        <span class="i-carbon:chevron-left h-5 w-5" aria-hidden="true" />
+      </button>
+      <PcPlayerLogo :size="28" wordmark class="min-w-0 flex-1" />
+      <p class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums" :title="t('components.pc.Player.unlockedTitle')">
         {{ t('components.pc.Player.unlocked', { n: ready, total: musicTracks.length }) }}
       </p>
     </header>
 
-    <nav class="flex border-b border-white/10 bg-stone-900" role="tablist">
-      <button
-        v-for="id in (['library', 'history', 'playlists'] as const)"
-        :key="id"
-        type="button"
-        role="tab"
-        class="min-h-10 flex-1 border-b-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 focus-visible:-outline-offset-2"
-        :class="tab === id ? 'border-amber-500 text-amber-400' : 'border-transparent text-stone-400'"
-        :aria-selected="tab === id"
-        @click="go(id)"
-      >
-        {{ t(`components.pc.Player.tabs.${id}`) }}
-      </button>
-    </nav>
+    <!-- Content -->
+    <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+      <!-- Pages -->
+      <template v-if="page">
+        <template v-if="page.type === 'artist'">
+          <section class="flex items-center gap-3 pb-3 pt-1">
+            <PcPlayerCover :seed="page.id" icon="i-mdi:account-music" :size="88" round />
+            <div class="min-w-0">
+              <p class="m-0 text-xs text-[#9aa39d] uppercase">
+                {{ t('components.pc.Player.kind.artist') }}
+              </p>
+              <h2 class="m-0 text-xl font-extrabold leading-tight">
+                {{ artistName(page.id) }}
+              </h2>
+              <p class="m-0 text-xs text-[#9aa39d]">
+                {{ t('components.pc.Player.count', { n: unlockedIn(artistTracks(page.id).map(x => x.id)), total: artistTracks(page.id).length }) }}
+              </p>
+            </div>
+          </section>
+          <div class="flex items-center gap-3 pb-2">
+            <button type="button" class="h-12 w-12 flex items-center justify-center rounded-full bg-[#2be06a] text-[#06140b] hover:bg-[#53eb86] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-white" :disabled="!unlockedIn(artistTracks(page.id).map(x => x.id))" :aria-label="listPlaying(artistName(page.id)) ? t('components.pc.Player.pause') : t('components.pc.Player.play')" @click="playList(artistTracks(page.id).map(x => x.id), artistName(page.id))">
+              <span :class="listPlaying(artistName(page.id)) ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-6 w-6" aria-hidden="true" />
+            </button>
+            <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10" :class="player.shuffle ? 'text-[#2be06a]' : 'text-[#9aa39d]'" :aria-pressed="player.shuffle" :aria-label="t('components.pc.Player.shuffle')" @click="player.setShuffle(!player.shuffle)">
+              <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <template v-for="al in musicAlbums.filter(x => x.artist === page!.id)" :key="al.id">
+            <button type="button" class="mb-1 mt-3 flex items-center gap-2 text-left text-sm font-bold hover:underline focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('album', al.id)">
+              {{ al.name }}
+              <span class="i-carbon:chevron-right h-4 w-4 text-[#9aa39d]" aria-hidden="true" />
+            </button>
+            <ul class="m-0 list-none p-0">
+              <PcPlayerTrackRow
+                v-for="(tr, i) in tracksOf(al.tracks)"
+                :key="tr.id"
+                :track="tr"
+                :index="i + 1"
+                :unlocked="library.isUnlocked(tr.id)"
+                :playing="isPlaying(tr.id)"
+                :current="isCurrent(tr.id)"
+                :hint="lockHint(tr)"
+                @play="playFrom(al.tracks, tr.id, al.name)"
+                @add="openPicker(tr.id)"
+                @more="sheet = { kind: 'track', id: tr.id }"
+              />
+            </ul>
+          </template>
+        </template>
 
-    <div class="min-h-0 flex-1 overflow-y-auto p-2">
-      <button
-        v-if="canGoBack"
-        type="button"
-        class="mb-2 flex items-center gap-1 text-sm text-amber-400 focus-visible:outline-2 focus-visible:outline-amber-400"
-        @click="back"
-      >
-        <span class="i-carbon:arrow-left" aria-hidden="true" />
-        {{ t('components.pc.Player.back') }}
-      </button>
+        <template v-else-if="page.type === 'album'">
+          <section class="flex items-center gap-3 pb-3 pt-1">
+            <PcPlayerCover :seed="page.id" icon="i-mdi:album" :size="88" />
+            <div class="min-w-0">
+              <p class="m-0 text-xs text-[#9aa39d] uppercase">
+                {{ t('components.pc.Player.kind.album') }}
+              </p>
+              <h2 class="m-0 text-xl font-extrabold leading-tight">
+                {{ albumName(page.id) }}
+              </h2>
+              <button type="button" class="m-0 text-xs text-[#9aa39d] hover:underline" @click="open('artist', getMusicAlbum(page.id)?.artist ?? '')">
+                {{ artistName(getMusicAlbum(page.id)?.artist ?? '') }}
+              </button>
+              <p class="m-0 text-xs text-[#9aa39d]">
+                {{ t('components.pc.Player.count', { n: unlockedIn(getMusicAlbum(page.id)?.tracks ?? []), total: getMusicAlbum(page.id)?.tracks.length ?? 0 }) }}
+              </p>
+            </div>
+          </section>
+          <div class="flex items-center gap-3 pb-2">
+            <button type="button" class="h-12 w-12 flex items-center justify-center rounded-full bg-[#2be06a] text-[#06140b] hover:bg-[#53eb86] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-white" :disabled="!unlockedIn(getMusicAlbum(page.id)?.tracks ?? [])" :aria-label="listPlaying(albumName(page.id)) ? t('components.pc.Player.pause') : t('components.pc.Player.play')" @click="playList(getMusicAlbum(page.id)?.tracks ?? [], albumName(page.id))">
+              <span :class="listPlaying(albumName(page.id)) ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-6 w-6" aria-hidden="true" />
+            </button>
+            <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10" :class="player.shuffle ? 'text-[#2be06a]' : 'text-[#9aa39d]'" :aria-pressed="player.shuffle" :aria-label="t('components.pc.Player.shuffle')" @click="player.setShuffle(!player.shuffle)">
+              <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <ul class="m-0 list-none p-0">
+            <PcPlayerTrackRow
+              v-for="(tr, i) in tracksOf(getMusicAlbum(page.id)?.tracks ?? [])"
+              :key="tr.id"
+              :track="tr"
+              :index="i + 1"
+              :unlocked="library.isUnlocked(tr.id)"
+              :playing="isPlaying(tr.id)"
+              :current="isCurrent(tr.id)"
+              :hint="lockHint(tr)"
+              @play="playFrom(getMusicAlbum(page!.id)?.tracks ?? [], tr.id, albumName(page!.id))"
+              @add="openPicker(tr.id)"
+              @more="sheet = { kind: 'track', id: tr.id }"
+            />
+          </ul>
+        </template>
 
-      <!-- Library -->
-      <template v-if="tab === 'library'">
-        <div v-if="!openArtist && !openAlbum" class="mb-2 flex gap-1" role="group">
+        <template v-else-if="playlistOf(page.id)">
+          <section class="flex items-center gap-3 pb-3 pt-1">
+            <PcPlayerCover :seed="page.id" icon="i-mdi:playlist-music" :size="88" />
+            <div class="min-w-0">
+              <p class="m-0 text-xs text-[#9aa39d] uppercase">
+                {{ t('components.pc.Player.kind.playlist') }}
+              </p>
+              <h2 class="m-0 break-words text-xl font-extrabold leading-tight">
+                {{ playlistOf(page.id)!.name }}
+              </h2>
+              <p class="m-0 text-xs text-[#9aa39d]">
+                {{ t('components.pc.Player.tracks', { n: playlistOf(page.id)!.tracks.length }, playlistOf(page.id)!.tracks.length) }}
+              </p>
+            </div>
+          </section>
+          <div class="flex items-center gap-3 pb-2">
+            <button type="button" class="h-12 w-12 flex items-center justify-center rounded-full bg-[#2be06a] text-[#06140b] hover:bg-[#53eb86] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-white" :disabled="!unlockedIn(playlistOf(page.id)!.tracks)" :aria-label="listPlaying(playlistOf(page.id)!.name) ? t('components.pc.Player.pause') : t('components.pc.Player.play')" @click="playList(playlistOf(page.id)!.tracks, playlistOf(page.id)!.name)">
+              <span :class="listPlaying(playlistOf(page.id)!.name) ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-6 w-6" aria-hidden="true" />
+            </button>
+            <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10" :class="player.shuffle ? 'text-[#2be06a]' : 'text-[#9aa39d]'" :aria-pressed="player.shuffle" :aria-label="t('components.pc.Player.shuffle')" @click="player.setShuffle(!player.shuffle)">
+              <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+            </button>
+            <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full text-[#9aa39d] hover:bg-white/10 hover:text-white" :aria-label="t('components.pc.Player.more')" @click="sheet = { kind: 'playlist', id: page!.id }">
+              <span class="i-carbon:overflow-menu-horizontal h-6 w-6" aria-hidden="true" />
+            </button>
+          </div>
+          <div v-if="!playlistOf(page.id)!.tracks.length" class="flex flex-col items-center gap-2 rounded-xl bg-[#181b19] p-5 text-center">
+            <span class="i-carbon:music-add h-8 w-8 text-[#9aa39d]" aria-hidden="true" />
+            <p class="m-0 text-sm font-bold">
+              {{ t('components.pc.Player.emptyPlaylistTitle') }}
+            </p>
+            <p class="m-0 text-xs text-[#9aa39d]">
+              {{ t('components.pc.Player.emptyPlaylist') }}
+            </p>
+            <button type="button" class="rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-bold hover:scale-105" @click="go('search')">
+              {{ t('components.pc.Player.findTracks') }}
+            </button>
+          </div>
+          <ul class="m-0 list-none p-0">
+            <PcPlayerTrackRow
+              v-for="(tr, i) in tracksOf(playlistOf(page.id)!.tracks)"
+              :key="tr.id"
+              :track="tr"
+              :index="i + 1"
+              :unlocked="library.isUnlocked(tr.id)"
+              :playing="isPlaying(tr.id)"
+              :current="isCurrent(tr.id)"
+              :subtitle="artistName(tr.artist)"
+              :hint="lockHint(tr)"
+              @play="playFrom(playlistOf(page!.id)!.tracks, tr.id, playlistOf(page!.id)!.name)"
+              @add="openPicker(tr.id)"
+              @more="sheet = { kind: 'track', id: tr.id, from: page!.id }"
+            />
+          </ul>
+        </template>
+      </template>
+
+      <!-- Accueil -->
+      <template v-else-if="tab === 'home'">
+        <h1 class="m-0 pb-3 pt-1 text-xl font-extrabold">
+          {{ t('components.pc.Player.home.title') }}
+        </h1>
+        <button type="button" class="mb-4 w-full flex items-center justify-center gap-2 rounded-full bg-[#2be06a] px-4 py-3 text-[#06140b] font-bold hover:bg-[#53eb86] focus-visible:outline-2 focus-visible:outline-white" @click="playRandom">
+          <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+          {{ t('components.pc.Player.home.random') }}
+        </button>
+
+        <h2 class="m-0 pb-2 text-base font-bold">
+          {{ t('components.pc.Player.home.recent') }}
+        </h2>
+        <p v-if="!recent.length" class="m-0 mb-4 rounded-xl bg-[#181b19] p-3 text-sm text-[#9aa39d]">
+          {{ t('components.pc.Player.historyEmpty') }}
+        </p>
+        <ul v-else class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
+          <li v-for="tr in recent" :key="tr.id" class="w-28 shrink-0">
+            <button type="button" class="w-full flex flex-col gap-1 rounded-lg bg-[#181b19] p-2 text-left hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="playFrom(recent.map(x => x.id), tr.id, t('components.pc.Player.home.recent'))">
+              <PcPlayerCover :seed="tr.album" :icon="isPlaying(tr.id) ? 'i-carbon:pause-filled' : 'i-mdi:album'" :size="96" />
+              <span class="truncate text-sm font-semibold" :class="isCurrent(tr.id) ? 'text-[#2be06a]' : ''">{{ tr.title }}</span>
+              <span class="truncate text-xs text-[#9aa39d]">{{ artistName(tr.artist) }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <template v-if="library.playlists.length">
+          <h2 class="m-0 pb-2 text-base font-bold">
+            {{ t('components.pc.Player.home.playlists') }}
+          </h2>
+          <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
+            <li v-for="p in library.playlists" :key="p.id" class="w-28 shrink-0">
+              <button type="button" class="w-full flex flex-col gap-1 rounded-lg bg-[#181b19] p-2 text-left hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('playlist', p.id)">
+                <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="96" />
+                <span class="truncate text-sm font-semibold">{{ p.name }}</span>
+                <span class="truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length) }}</span>
+              </button>
+            </li>
+          </ul>
+        </template>
+
+        <h2 class="m-0 pb-2 text-base font-bold">
+          {{ t('components.pc.Player.home.artists') }}
+        </h2>
+        <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
+          <li v-for="ar in musicArtists" :key="ar.id" class="w-28 shrink-0">
+            <button type="button" class="w-full flex flex-col items-center gap-1 rounded-lg bg-[#181b19] p-2 text-center hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
+              <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="96" round />
+              <span class="w-full truncate text-sm font-semibold">{{ ar.name }}</span>
+              <span class="text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.artist') }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <aside class="border border-white/10 rounded-xl p-3">
+          <p class="m-0 text-[10px] text-[#9aa39d] tracking-widest uppercase">
+            {{ t('components.pc.Player.sponsored') }}
+          </p>
+          <p class="m-0 mt-1 text-sm text-[#cfd6d1] italic">
+            {{ ad }}
+          </p>
+        </aside>
+        <p class="mb-0 mt-3 text-xs text-[#6b736d]">
+          {{ t('components.pc.Player.lockedHint') }}
+        </p>
+      </template>
+
+      <!-- Rechercher -->
+      <template v-else-if="tab === 'search'">
+        <div class="sticky top-0 z-10 bg-[#0e100f] pb-2 pt-1">
+          <label class="flex items-center gap-2 rounded-full bg-[#232724] px-3">
+            <span class="i-carbon:search h-5 w-5 text-[#9aa39d]" aria-hidden="true" />
+            <input v-model="query" type="search" class="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-[#f3f6f4] outline-none placeholder:text-[#9aa39d]" :placeholder="t('components.pc.Player.search.placeholder')" :aria-label="t('components.pc.Player.search.placeholder')">
+          </label>
+        </div>
+
+        <template v-if="!found">
+          <h2 class="m-0 pb-2 pt-1 text-base font-bold">
+            {{ t('components.pc.Player.search.browse') }}
+          </h2>
+          <ul class="grid grid-cols-2 m-0 list-none gap-2 p-0">
+            <li v-for="ar in musicArtists" :key="ar.id">
+              <button type="button" class="relative h-20 w-full overflow-hidden rounded-lg p-2 text-left text-sm font-bold focus-visible:outline-2 focus-visible:outline-white" :style="{ background: `hsl(${(ar.name.length * 47) % 360} 34% 30%)` }" @click="open('artist', ar.id)">
+                <span class="line-clamp-2">{{ ar.name }}</span>
+              </button>
+            </li>
+          </ul>
+        </template>
+
+        <p v-else-if="foundNothing" class="m-0 p-3 text-center text-sm text-[#9aa39d]">
+          {{ t('components.pc.Player.search.none', { q: query }) }}
+        </p>
+
+        <template v-else>
+          <template v-if="found.artists.length">
+            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
+              {{ t('components.pc.Player.views.artists') }}
+            </h2>
+            <ul class="m-0 list-none p-0">
+              <li v-for="ar in found.artists" :key="ar.id">
+                <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
+                  <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="44" round />
+                  <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ ar.name }}</span>
+                </button>
+              </li>
+            </ul>
+          </template>
+          <template v-if="found.albums.length">
+            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
+              {{ t('components.pc.Player.views.albums') }}
+            </h2>
+            <ul class="m-0 list-none p-0">
+              <li v-for="al in found.albums" :key="al.id">
+                <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('album', al.id)">
+                  <PcPlayerCover :seed="al.id" icon="i-mdi:album" :size="44" />
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-semibold">{{ al.name }}</span>
+                    <span class="block truncate text-xs text-[#9aa39d]">{{ artistName(al.artist) }}</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </template>
+          <template v-if="found.tracks.length">
+            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
+              {{ t('components.pc.Player.views.titles') }}
+            </h2>
+            <ul class="m-0 list-none p-0">
+              <PcPlayerTrackRow
+                v-for="(tr, i) in found.tracks"
+                :key="tr.id"
+                :track="tr"
+                :index="i + 1"
+                :unlocked="true"
+                :playing="isPlaying(tr.id)"
+                :current="isCurrent(tr.id)"
+                :subtitle="`${artistName(tr.artist)} · ${albumName(tr.album)}`"
+                @play="playFrom(found!.tracks.map(x => x.id), tr.id, t('components.pc.Player.nav.search'))"
+                @add="openPicker(tr.id)"
+                @more="sheet = { kind: 'track', id: tr.id }"
+              />
+            </ul>
+          </template>
+        </template>
+      </template>
+
+      <!-- Bibliothèque -->
+      <template v-else>
+        <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
+          {{ t('components.pc.Player.nav.library') }}
+        </h1>
+        <div class="mb-3 flex flex-wrap gap-2" role="group">
           <button
-            v-for="id in (['artists', 'albums', 'titles'] as const)"
+            v-for="id in (['playlists', 'artists', 'albums', 'history'] as const)"
             :key="id"
             type="button"
-            class="rounded-full px-3 py-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-amber-400"
-            :class="view === id ? 'bg-amber-500 text-stone-900' : 'bg-white/10 text-stone-200'"
-            :aria-pressed="view === id"
-            @click="chooseView(id)"
+            class="rounded-full px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#2be06a]"
+            :class="libraryView === id ? 'bg-[#f3f6f4] text-[#0e100f]' : 'bg-[#232724] text-[#f3f6f4] hover:bg-[#2d322f]'"
+            :aria-pressed="libraryView === id"
+            @click="libraryView = id; sfx.play('pcClick')"
           >
             {{ t(`components.pc.Player.views.${id}`) }}
           </button>
         </div>
 
-        <ul v-if="openAlbum" class="m-0 list-none p-0">
-          <li class="mb-1 px-1 text-sm font-bold">
-            {{ albumName(openAlbum) }}
-            <span class="text-stone-400 font-normal"> · {{ artistName(getMusicAlbum(openAlbum)?.artist ?? '') }}</span>
-          </li>
-          <PcPlayerTrackRow
-            v-for="tr in listed"
-            :key="tr.id"
-            :track="tr"
-            :unlocked="library.isUnlocked(tr.id)"
-            :playing="player.currentId === tr.id && player.status === 'playing'"
-            :current="player.currentId === tr.id && player.active"
-            @play="playFrom(listed.map(x => x.id), tr.id, albumName(openAlbum!))"
-            @add="menuTrack = tr.id"
-          />
-        </ul>
-
-        <ul v-else-if="openArtist" class="m-0 flex flex-col list-none gap-1 p-0">
-          <li v-for="al in albumsOfArtist" :key="al.id">
-            <button
-              type="button"
-              class="w-full flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-400"
-              @click="openAlbum = al.id; sfx.play('pcClick')"
-            >
-              <span class="i-mdi:album h-6 w-6 shrink-0 text-amber-400" aria-hidden="true" />
-              <span class="min-w-0 flex-1 truncate font-semibold">{{ al.name }}</span>
-              <span class="text-xs text-stone-400 tabular-nums">{{ unlockedIn(al.tracks) }} / {{ al.tracks.length }}</span>
-            </button>
-          </li>
-        </ul>
-
-        <ul v-else-if="view === 'artists'" class="m-0 flex flex-col list-none gap-1 p-0">
-          <li v-for="ar in musicArtists" :key="ar.id">
-            <button
-              type="button"
-              class="w-full flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-400"
-              @click="openArtist = ar.id; sfx.play('pcClick')"
-            >
-              <span class="i-mdi:account-music h-6 w-6 shrink-0 text-amber-400" aria-hidden="true" />
-              <span class="min-w-0 flex-1">
-                <span class="block truncate font-semibold">{{ ar.name }}</span>
-                <span class="block text-xs text-stone-400">{{ ar.albums.length }} {{ t('components.pc.Player.views.albums') }}</span>
-              </span>
-              <span class="text-xs text-stone-400 tabular-nums">{{ unlockedIn(musicTracks.filter(x => x.artist === ar.id).map(x => x.id)) }} / {{ musicTracks.filter(x => x.artist === ar.id).length }}</span>
-            </button>
-          </li>
-        </ul>
-
-        <ul v-else-if="view === 'albums'" class="m-0 flex flex-col list-none gap-1 p-0">
-          <li v-for="al in musicAlbums" :key="al.id">
-            <button
-              type="button"
-              class="w-full flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-400"
-              @click="openAlbum = al.id; sfx.play('pcClick')"
-            >
-              <span class="i-mdi:album h-6 w-6 shrink-0 text-amber-400" aria-hidden="true" />
-              <span class="min-w-0 flex-1">
-                <span class="block truncate font-semibold">{{ al.name }}</span>
-                <span class="block truncate text-xs text-stone-400">{{ artistName(al.artist) }}</span>
-              </span>
-              <span class="text-xs text-stone-400 tabular-nums">{{ unlockedIn(al.tracks) }} / {{ al.tracks.length }}</span>
-            </button>
-          </li>
-        </ul>
-
-        <ul v-else class="m-0 list-none p-0">
-          <PcPlayerTrackRow
-            v-for="tr in musicTracks"
-            :key="tr.id"
-            :track="tr"
-            show-album
-            :album-label="albumName(tr.album)"
-            :unlocked="library.isUnlocked(tr.id)"
-            :playing="player.currentId === tr.id && player.status === 'playing'"
-            :current="player.currentId === tr.id && player.active"
-            @play="playFrom(musicTracks.map(x => x.id), tr.id, t('components.pc.Player.views.titles'))"
-            @add="menuTrack = tr.id"
-          />
-        </ul>
-        <p class="mt-3 text-xs text-stone-500">
-          {{ t('components.pc.Player.lockedHint') }}
-        </p>
-      </template>
-
-      <!-- History -->
-      <template v-else-if="tab === 'history'">
-        <p v-if="!historyList.length" class="m-0 p-3 text-sm text-stone-400">
-          {{ t('components.pc.Player.historyEmpty') }}
-        </p>
-        <template v-else>
-          <ul class="m-0 list-none p-0">
-            <PcPlayerTrackRow
-              v-for="(h, i) in historyList"
-              :key="`${h.id}-${h.at}-${i}`"
-              :track="getMusicTrack(h.id)!"
-              :unlocked="true"
-              :playing="player.currentId === h.id && player.status === 'playing'"
-              :current="player.currentId === h.id && player.active"
-              :extra="timeFormat.format(h.at)"
-              @play="playFrom([h.id], h.id, t('components.pc.Player.tabs.history'))"
-              @add="menuTrack = h.id"
-            />
-          </ul>
-          <button type="button" class="mt-2 text-xs text-stone-400 underline" @click="library.clearHistory()">
-            {{ t('components.pc.Player.historyClear') }}
+        <template v-if="libraryView === 'playlists'">
+          <button type="button" class="mb-2 w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="openNew()">
+            <span class="h-12 w-12 flex shrink-0 items-center justify-center rounded-md bg-[#232724] text-[#2be06a]">
+              <span class="i-carbon:add h-6 w-6" aria-hidden="true" />
+            </span>
+            <span class="text-sm font-semibold">{{ t('components.pc.Player.newPlaylist') }}</span>
           </button>
-        </template>
-      </template>
-
-      <!-- Playlists -->
-      <template v-else>
-        <template v-if="!playlist">
-          <p v-if="!library.playlists.length" class="m-0 p-1 text-sm text-stone-400">
-            {{ t('components.pc.Player.playlistsEmpty') }}
-          </p>
-          <ul class="m-0 flex flex-col list-none gap-1 p-0">
+          <div v-if="!library.playlists.length" class="flex flex-col items-center gap-2 rounded-xl bg-[#181b19] p-5 text-center">
+            <span class="i-mdi:playlist-music h-8 w-8 text-[#9aa39d]" aria-hidden="true" />
+            <p class="m-0 text-sm font-bold">
+              {{ t('components.pc.Player.playlistsEmptyTitle') }}
+            </p>
+            <p class="m-0 text-xs text-[#9aa39d]">
+              {{ t('components.pc.Player.playlistsEmpty') }}
+            </p>
+            <button type="button" class="rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-bold hover:scale-105" @click="openNew()">
+              {{ t('components.pc.Player.newPlaylist') }}
+            </button>
+          </div>
+          <ul class="m-0 list-none p-0">
             <li v-for="p in library.playlists" :key="p.id">
-              <button
-                type="button"
-                class="w-full flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-400"
-                @click="openPlaylist = p.id; sfx.play('pcClick')"
-              >
-                <span class="i-mdi:playlist-music h-6 w-6 shrink-0 text-amber-400" aria-hidden="true" />
-                <span class="min-w-0 flex-1 truncate font-semibold">{{ p.name }}</span>
-                <span class="text-xs text-stone-400">{{ t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length) }}</span>
+              <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('playlist', p.id)">
+                <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="48" />
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-semibold">{{ p.name }}</span>
+                  <span class="block truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.playlist') }} · {{ t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length) }}</span>
+                </span>
               </button>
             </li>
           </ul>
-          <form v-if="creating" class="mt-2 flex gap-1" @submit.prevent="createPlaylist">
-            <input v-model="newName" maxlength="40" class="min-w-0 flex-1 rounded-lg bg-white/10 px-3 py-2 text-sm" :placeholder="t('components.pc.Player.playlistName')" :aria-label="t('components.pc.Player.playlistName')" autofocus>
-            <button type="submit" class="rounded-lg bg-amber-500 px-3 text-sm text-stone-900 font-bold">
-              {{ t('components.pc.Player.create') }}
-            </button>
-          </form>
-          <button
-            v-else-if="library.playlists.length < MAX_PLAYLISTS"
-            type="button"
-            class="mt-2 flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-2 text-sm text-stone-900 font-bold"
-            @click="creating = true"
-          >
-            <span class="i-carbon:add" aria-hidden="true" />
-            {{ t('components.pc.Player.newPlaylist') }}
-          </button>
         </template>
+
+        <ul v-else-if="libraryView === 'artists'" class="m-0 list-none p-0">
+          <li v-for="ar in musicArtists" :key="ar.id">
+            <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
+              <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="48" round />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-semibold">{{ ar.name }}</span>
+                <span class="block truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.artist') }} · {{ t('components.pc.Player.count', { n: unlockedIn(artistTracks(ar.id).map(x => x.id)), total: artistTracks(ar.id).length }) }}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <ul v-else-if="libraryView === 'albums'" class="m-0 list-none p-0">
+          <li v-for="al in musicAlbums" :key="al.id">
+            <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('album', al.id)">
+              <PcPlayerCover :seed="al.id" icon="i-mdi:album" :size="48" />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-sm font-semibold">{{ al.name }}</span>
+                <span class="block truncate text-xs text-[#9aa39d]">{{ artistName(al.artist) }} · {{ t('components.pc.Player.count', { n: unlockedIn(al.tracks), total: al.tracks.length }) }}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
         <template v-else>
-          <div class="mb-2 flex items-center gap-2">
-            <form v-if="renaming" class="min-w-0 flex flex-1 gap-1" @submit.prevent="applyRename">
-              <input v-model="renameValue" maxlength="40" class="min-w-0 flex-1 rounded-lg bg-white/10 px-3 py-1.5 text-sm" :aria-label="t('components.pc.Player.playlistName')">
-              <button type="submit" class="rounded-lg bg-amber-500 px-3 text-sm text-stone-900 font-bold">
-                OK
-              </button>
-            </form>
-            <h3 v-else class="m-0 min-w-0 flex-1 truncate text-base">
-              {{ playlist.name }}
-            </h3>
-            <button type="button" class="text-xs text-stone-300 underline" @click="startRename">
-              {{ t('components.pc.Player.rename') }}
-            </button>
-            <button type="button" class="text-xs text-red-400 underline" @click="removePlaylist">
-              {{ t('components.pc.Player.delete') }}
-            </button>
+          <div v-if="!historyList.length" class="flex flex-col items-center gap-2 rounded-xl bg-[#181b19] p-5 text-center">
+            <span class="i-carbon:recently-viewed h-8 w-8 text-[#9aa39d]" aria-hidden="true" />
+            <p class="m-0 text-sm text-[#9aa39d]">
+              {{ t('components.pc.Player.historyEmpty') }}
+            </p>
           </div>
-          <p v-if="!playlist.tracks.length" class="m-0 text-sm text-stone-400">
-            {{ t('components.pc.Player.emptyPlaylist') }}
-          </p>
-          <ul class="m-0 list-none p-0">
-            <PcPlayerTrackRow
-              v-for="(id, i) in playlist.tracks"
-              :key="id"
-              :track="getMusicTrack(id)!"
-              :unlocked="library.isUnlocked(id)"
-              :playing="player.currentId === id && player.status === 'playing'"
-              :current="player.currentId === id && player.active"
-              removable
-              @play="playFrom(playlist.tracks, id, playlist.name)"
-              @remove="library.removeFromPlaylist(playlist.id, id)"
-              @up="library.moveInPlaylist(playlist.id, i, i - 1)"
-              @down="library.moveInPlaylist(playlist.id, i, i + 1)"
-            />
-          </ul>
+          <template v-else>
+            <ul class="m-0 list-none p-0">
+              <PcPlayerTrackRow
+                v-for="(h, i) in historyList"
+                :key="`${h.id}-${h.at}-${i}`"
+                :track="getMusicTrack(h.id)!"
+                :unlocked="library.isUnlocked(h.id)"
+                :playing="isPlaying(h.id)"
+                :current="isCurrent(h.id)"
+                :subtitle="artistName(getMusicTrack(h.id)!.artist)"
+                :hint="lockHint(getMusicTrack(h.id)!)"
+                :extra="timeFormat.format(h.at)"
+                :index="i + 1"
+                @play="playFrom([h.id], h.id, t('components.pc.Player.views.history'))"
+                @add="openPicker(h.id)"
+                @more="sheet = { kind: 'track', id: h.id }"
+              />
+            </ul>
+            <button type="button" class="mt-2 text-xs text-[#9aa39d] underline hover:text-white" @click="library.clearHistory()">
+              {{ t('components.pc.Player.historyClear') }}
+            </button>
+          </template>
         </template>
       </template>
     </div>
 
-    <!-- Add to playlist -->
-    <div v-if="menuTrack" class="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-2" @click.self="menuTrack = null">
-      <div class="max-w-sm w-full flex flex-col gap-1 rounded-xl bg-stone-800 p-3" role="dialog" :aria-label="t('components.pc.Player.addTo')">
-        <p class="m-0 text-sm font-bold">
-          {{ t('components.pc.Player.addTo') }}
-        </p>
-        <button v-for="p in library.playlists" :key="p.id" type="button" class="rounded-lg bg-white/10 px-3 py-2 text-left text-sm hover:bg-white/20" @click="addTo(p.id)">
-          {{ p.name }}
-        </button>
-        <form v-if="creating" class="flex gap-1" @submit.prevent="createPlaylist">
-          <input v-model="newName" maxlength="40" class="min-w-0 flex-1 rounded-lg bg-white/10 px-3 py-2 text-sm" :placeholder="t('components.pc.Player.playlistName')" :aria-label="t('components.pc.Player.playlistName')">
-          <button type="submit" class="rounded-lg bg-amber-500 px-3 text-sm text-stone-900 font-bold">
-            {{ t('components.pc.Player.create') }}
-          </button>
-        </form>
-        <button v-else-if="library.playlists.length < MAX_PLAYLISTS" type="button" class="rounded-lg bg-amber-500 px-3 py-2 text-left text-sm text-stone-900 font-bold" @click="creating = true">
-          + {{ t('components.pc.Player.newPlaylist') }}
-        </button>
-        <button type="button" class="text-xs text-stone-400 underline" @click="menuTrack = null; creating = false">
-          {{ t('components.pc.Player.cancel') }}
+    <!-- Play bar -->
+    <footer class="border-t border-white/10 bg-[#181b19] px-3 pb-1 pt-2">
+      <div class="flex items-center gap-2">
+        <PcPlayerCover v-if="player.current" :seed="player.current.album" icon="i-mdi:album" :size="36" />
+        <div class="min-w-0 flex-1 leading-tight">
+          <template v-if="player.current">
+            <p class="m-0 truncate text-sm font-bold">
+              {{ player.current.title }}
+            </p>
+            <p class="m-0 truncate text-xs text-[#9aa39d]">
+              {{ artistName(player.current.artist) }}
+            </p>
+          </template>
+          <p v-else class="m-0 text-xs text-[#9aa39d]">
+            {{ t('components.pc.Player.nothingPlaying') }}
+          </p>
+        </div>
+        <button v-if="player.current" type="button" class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]" :title="t('components.pc.Player.addTo')" :aria-label="t('components.pc.Player.addTo')" @click="openPicker(player.current!.id)">
+          <span class="i-carbon:add-alt h-5 w-5" aria-hidden="true" />
         </button>
       </div>
-    </div>
 
-    <p v-if="notice" class="absolute bottom-24 left-1/2 z-20 m-0 max-w-[90%] rounded-full bg-amber-500 px-3 py-1 text-xs text-stone-900 font-semibold -translate-x-1/2" role="status">
+      <div class="mt-1 flex items-center gap-2 text-[11px] text-[#9aa39d] tabular-nums">
+        <span class="w-8 text-right">{{ clock(elapsed) }}</span>
+        <input
+          type="range"
+          min="0"
+          max="1000"
+          class="h-4 min-w-0 flex-1"
+          style="accent-color: #2be06a"
+          :value="length ? Math.round((elapsed / length) * 1000) : 0"
+          :disabled="!player.active"
+          :aria-label="t('components.pc.Player.progress')"
+          @input="seek"
+        >
+        <span class="w-8">{{ clock(length) }}</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-1">
+        <div class="flex items-center">
+          <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" :class="player.shuffle ? 'text-[#2be06a]' : 'text-[#9aa39d]'" :aria-label="t('components.pc.Player.shuffle')" :aria-pressed="player.shuffle" @click="player.setShuffle(!player.shuffle)">
+            <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-40" :disabled="!player.active" :aria-label="t('components.pc.Player.previous')" @click="player.previousTrack()">
+            <span class="i-carbon:skip-back-filled h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="mx-1 h-10 w-10 flex items-center justify-center rounded-full bg-[#f3f6f4] text-[#0e100f] hover:scale-105 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[#2be06a]" :disabled="!player.active" :aria-label="player.status === 'playing' ? t('components.pc.Player.pause') : t('components.pc.Player.play')" @click="player.toggle()">
+            <span :class="player.status === 'playing' ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-40" :disabled="!player.active" :aria-label="t('components.pc.Player.next')" @click="player.next()">
+            <span class="i-carbon:skip-forward-filled h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" :class="player.repeat === 'one' ? 'text-[#2be06a]' : 'text-[#9aa39d]'" :aria-label="player.repeat === 'one' ? t('components.pc.Player.repeatOne') : t('components.pc.Player.repeatAll')" @click="player.cycleRepeat()">
+            <span :class="player.repeat === 'one' ? 'i-carbon:repeat-one' : 'i-carbon:repeat'" class="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="flex items-center gap-1 text-[#9aa39d]">
+          <span :class="audio.musicVolume === 0 ? 'i-carbon:volume-mute' : 'i-carbon:volume-up'" class="h-5 w-5 shrink-0" aria-hidden="true" />
+          <input
+            v-model.number="audio.musicVolume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            class="h-4 w-16 sm:w-24"
+            style="accent-color: #2be06a"
+            :aria-label="t('components.pc.Player.volume')"
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Navigation -->
+    <nav class="flex border-t border-white/10 bg-[#0e100f]" :aria-label="t('components.pc.Player.nav.label')">
+      <button
+        v-for="item in ([
+          { id: 'home', icon: 'i-carbon:home' },
+          { id: 'search', icon: 'i-carbon:search' },
+          { id: 'library', icon: 'i-carbon:book' },
+        ] as const)"
+        :key="item.id"
+        type="button"
+        class="min-h-12 flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-[#2be06a] focus-visible:-outline-offset-2"
+        :class="tab === item.id ? 'text-[#f3f6f4]' : 'text-[#9aa39d] hover:text-white'"
+        :aria-current="tab === item.id ? 'page' : undefined"
+        @click="go(item.id)"
+      >
+        <span :class="item.icon" class="h-5 w-5" aria-hidden="true" />
+        {{ t(`components.pc.Player.nav.${item.id}`) }}
+      </button>
+    </nav>
+
+    <p v-if="notice" class="pointer-events-none absolute bottom-40 left-1/2 z-40 m-0 max-w-[90%] w-max rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-semibold -translate-x-1/2" role="status">
       {{ notice }}
     </p>
 
-    <!-- Now playing -->
-    <footer class="border-t border-white/10 bg-stone-900 px-3 py-2">
-      <template v-if="player.current">
-        <p class="m-0 truncate text-sm font-bold">
-          {{ player.current.title }}
-          <span class="text-stone-400 font-normal"> · {{ artistName(player.current.artist) }}</span>
-        </p>
-        <p class="m-0 truncate text-[11px] text-amber-400/90 italic" :title="ad">
-          {{ ad }}
-        </p>
+    <!-- Menus -->
+    <PcPlayerSheet v-if="sheet" :title="sheetTitle" @close="sheet = null">
+      <!-- A music -->
+      <template v-if="sheet.kind === 'track' && sheetTrack">
+        <button type="button" class="row" @click="playFrom([sheet.id], sheet.id, ''); sheet = null">
+          <span class="i-carbon:play-filled-alt h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.play') }}
+        </button>
+        <button type="button" class="row" @click="enqueue(sheet.id)">
+          <span class="i-carbon:add-filled h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.addToQueue') }}
+        </button>
+        <button type="button" class="row" @click="openPicker(sheet.id)">
+          <span class="i-carbon:music-add h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.addTo') }}
+        </button>
+        <button type="button" class="row" @click="open('artist', sheetTrack.artist)">
+          <span class="i-carbon:user h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.goArtist') }}
+        </button>
+        <button type="button" class="row" @click="open('album', sheetTrack.album)">
+          <span class="i-carbon:cd-archive h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.goAlbum') }}
+        </button>
+        <template v-if="sheet.from && playlistOf(sheet.from)">
+          <button type="button" class="row" :disabled="playlistOf(sheet.from)!.tracks.indexOf(sheet.id) === 0" @click="move(sheet.from, sheet.id, -1)">
+            <span class="i-carbon:arrow-up h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.moveUp') }}
+          </button>
+          <button type="button" class="row" :disabled="playlistOf(sheet.from)!.tracks.indexOf(sheet.id) === playlistOf(sheet.from)!.tracks.length - 1" @click="move(sheet.from, sheet.id, 1)">
+            <span class="i-carbon:arrow-down h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.moveDown') }}
+          </button>
+          <button type="button" class="row text-red-400" @click="removeFromPlaylist(sheet.from, sheet.id)">
+            <span class="i-carbon:subtract-alt h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.removeFromPlaylist') }}
+          </button>
+        </template>
       </template>
-      <p v-else class="m-0 text-sm text-stone-400">
-        {{ t('components.pc.Player.nothingPlaying') }}
-      </p>
-      <div class="mt-1 flex items-center justify-center gap-2">
-        <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10" :class="player.shuffle ? 'text-amber-400' : 'text-stone-300'" :aria-label="t('components.pc.Player.shuffle')" :aria-pressed="player.shuffle" @click="player.setShuffle(!player.shuffle)">
-          <span class="i-carbon:shuffle h-5 w-5" aria-hidden="true" />
+
+      <!-- Pick a playlist -->
+      <template v-else-if="sheet.kind === 'picker'">
+        <button type="button" class="row" @click="openNew(sheet.id)">
+          <span class="h-8 w-8 flex items-center justify-center rounded bg-[#2be06a] text-[#06140b]"><span class="i-carbon:add h-5 w-5" aria-hidden="true" /></span>{{ t('components.pc.Player.newPlaylist') }}
         </button>
-        <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-40" :disabled="!player.active" :aria-label="t('components.pc.Player.previous')" @click="player.previousTrack()">
-          <span class="i-carbon:skip-back-filled h-5 w-5" aria-hidden="true" />
+        <p v-if="!library.playlists.length" class="m-0 px-3 py-2 text-xs text-[#9aa39d]">
+          {{ t('components.pc.Player.playlistsEmpty') }}
+        </p>
+        <button v-for="p in library.playlists" :key="p.id" type="button" class="row" @click="togglePlaylist(p.id)">
+          <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="32" />
+          <span class="min-w-0 flex-1 truncate">{{ p.name }}</span>
+          <span v-if="p.tracks.includes(sheet.id)" class="i-carbon:checkmark-filled h-5 w-5 text-[#2be06a]" :title="t('components.pc.Player.alreadyIn')" />
+          <span v-else class="text-xs text-[#9aa39d]">{{ p.tracks.length }}</span>
         </button>
-        <button type="button" class="h-11 w-11 flex items-center justify-center rounded-full bg-amber-500 text-stone-900 disabled:opacity-40" :disabled="!player.active" :aria-label="player.status === 'playing' ? t('components.pc.Player.pause') : t('components.pc.Player.play')" @click="player.toggle()">
-          <span :class="player.status === 'playing' ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="h-6 w-6" aria-hidden="true" />
+      </template>
+
+      <!-- New or renamed playlist -->
+      <form v-else-if="sheet.kind === 'new' || sheet.kind === 'rename'" class="flex flex-col gap-3 p-3" @submit.prevent="sheet.kind === 'new' ? createPlaylist() : applyRename()">
+        <label class="text-xs text-[#9aa39d]" for="sp-name">{{ t('components.pc.Player.playlistName') }}</label>
+        <input id="sp-name" v-model="nameInput" maxlength="40" autofocus class="rounded-md bg-[#0e100f] px-3 py-2 text-base text-[#f3f6f4] outline-none focus:ring-2 focus:ring-[#2be06a]" @focus="($event.target as HTMLInputElement).select()">
+        <button type="submit" class="rounded-full bg-[#2be06a] px-4 py-2 text-sm text-[#06140b] font-bold hover:bg-[#53eb86] disabled:opacity-40" :disabled="!nameInput.trim()">
+          {{ sheet.kind === 'new' ? t('components.pc.Player.create') : t('components.pc.Player.save') }}
         </button>
-        <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-40" :disabled="!player.active" :aria-label="t('components.pc.Player.next')" @click="player.next()">
-          <span class="i-carbon:skip-forward-filled h-5 w-5" aria-hidden="true" />
+      </form>
+
+      <!-- Playlist menu -->
+      <template v-else-if="sheet.kind === 'playlist'">
+        <button type="button" class="row" @click="startRename(sheet.id)">
+          <span class="i-carbon:edit h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.rename') }}
         </button>
-        <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full hover:bg-white/10" :class="player.repeat === 'one' ? 'text-amber-400' : 'text-stone-300'" :aria-label="player.repeat === 'one' ? t('components.pc.Player.repeatOne') : t('components.pc.Player.repeatAll')" @click="player.cycleRepeat()">
-          <span :class="player.repeat === 'one' ? 'i-carbon:repeat-one' : 'i-carbon:repeat'" class="h-5 w-5" aria-hidden="true" />
+        <button type="button" class="row text-red-400" @click="sheet = { kind: 'delete', id: sheet.id }">
+          <span class="i-carbon:trash-can h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.delete') }}
         </button>
-        <button type="button" class="h-9 w-9 flex items-center justify-center rounded-full text-stone-300 hover:bg-white/10 disabled:opacity-40" :disabled="!player.active" :aria-label="t('components.pc.Player.stop')" @click="player.stop()">
-          <span class="i-carbon:stop-filled-alt h-5 w-5" aria-hidden="true" />
+      </template>
+
+      <div v-else-if="sheet.kind === 'delete'" class="flex flex-col gap-3 p-3">
+        <p class="m-0 text-sm">
+          {{ t('components.pc.Player.deleteAsk', { name: playlistOf(sheet.id)?.name ?? '' }) }}
+        </p>
+        <button type="button" class="rounded-full bg-red-500 px-4 py-2 text-sm text-white font-bold hover:bg-red-400" @click="removePlaylist(sheet.id)">
+          {{ t('components.pc.Player.delete') }}
+        </button>
+        <button type="button" class="rounded-full bg-[#2d322f] px-4 py-2 text-sm font-bold hover:bg-[#3a403c]" @click="sheet = null">
+          {{ t('components.pc.Player.cancel') }}
         </button>
       </div>
-    </footer>
+    </PcPlayerSheet>
   </div>
 </template>
+
+<style scoped>
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.row:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+}
+.row:disabled {
+  opacity: 0.4;
+}
+.row:focus-visible {
+  outline: 2px solid #2be06a;
+}
+</style>

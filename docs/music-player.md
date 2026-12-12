@@ -1,6 +1,6 @@
 # Splotireichy, le lecteur de musique des PC
 
-Appli de tous les cybercafés (`components/pc/Player.vue`), parodie d'un lecteur en ligne, en faux allemand. La société est fictive ; la satire vise l'entreprise et ses dirigeants (le pays « Ichraelle » est un pays inventé), jamais un peuple. Les publicités qui défilent sous le titre sont dans `Player.i18n.yml` (`ads`).
+Appli de tous les cybercafés (`components/pc/Player.vue`), parodie d'un lecteur en ligne : logo (disque vert, trois arcs ratés dont une saucisse, un tréma) dans `player/Logo.vue` et `public/pc/splotireichy.svg`, thème sombre vert propre au lecteur, textes en français (le jeu de mots reste dans le nom, le logo et les pubs). Navigation Accueil / Rechercher / Bibliothèque, pages artiste, album et playlist, barre de lecture en bas (progression, volume = volume musique du jeu), menu « + » et « ⋯ » par titre (playlist, file d'attente), titres verrouillés affichés « ??? » avec une ligne d'explication. La société est fictive ; la satire vise l'entreprise et ses dirigeants (le pays « Ichraelle » est un pays inventé), jamais un peuple. Les publicités (carte « Publicité » de l'accueil) sont dans `Player.i18n.yml` (`ads`).
 
 ## Données
 

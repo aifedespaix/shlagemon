@@ -87,6 +87,21 @@ export const useMusicPlayerStore = defineStore('musicPlayer', () => {
     source.value = from
   }
 
+  /**
+   * Adds a music at the end of the queue. If nothing is playing, it starts.
+   *
+   * @returns false when the music is locked.
+   */
+  function enqueue(id: string): boolean {
+    if (!library.isUnlocked(id))
+      return false
+    if (status.value === 'stopped')
+      play([id], id, '')
+    else
+      queue.value = [...queue.value, id]
+    return true
+  }
+
   function next() {
     if (!queue.value.length)
       return
@@ -146,6 +161,7 @@ export const useMusicPlayerStore = defineStore('musicPlayer', () => {
     currentId,
     active,
     play,
+    enqueue,
     next,
     previousTrack,
     toggle,
