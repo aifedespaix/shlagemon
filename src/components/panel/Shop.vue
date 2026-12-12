@@ -81,16 +81,19 @@ function closeShop() {
         <div class="flex items-center gap-2">
           <UiSearchInput
             v-model="filter.search"
+            class="min-w-0 flex-1"
             :is-compact="false"
             :placeholder="t('components.panel.Shop.search')"
           />
-          <UiSelectOption
-            v-model="filter.sort"
-            class="w-40 shrink-0"
-            :is-compact="false"
-            :options="sortOptions"
-            :aria-label="t('components.panel.Shop.sortLabel')"
-          />
+          <div class="w-36 shrink-0 sm:w-44">
+            <UiSelectOption
+              v-model="filter.sort"
+              :is-compact="false"
+              dense
+              :options="sortOptions"
+              :aria-label="t('components.panel.Shop.sortLabel')"
+            />
+          </div>
         </div>
         <UiCheckBox
           v-model="filter.hideLower"

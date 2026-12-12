@@ -20,7 +20,7 @@ function clear() {
 </script>
 
 <template>
-  <div class="relative w-full">
+  <div class="relative min-w-0 w-full">
     <input
       name="search"
       :value="props.modelValue"
