@@ -52,12 +52,22 @@ function emptyTiers(): AutoPotionTiers {
  *
  * Pour chaque stat, on mémorise le palier à reconduire (ou rien). Quand l'effet
  * de la stat n'est plus actif, une potion de ce même palier est consommée.
- * Stock vide : Auto s'éteint pour la stat et un toast prévient.
+ * Stock vide : le palier reste mémorisé (« en attente de stock »), une seule
+ * alerte est affichée, et la reconduction reprend dès qu'une potion de ce
+ * palier est de nouveau possédée. Aucun repli automatique vers un autre palier.
  */
 export const useAutoPotionStore = defineStore('autoPotion', () => {
   const tiers = ref<AutoPotionTiers>(emptyTiers())
   /** Le joueur a déjà ouvert la feuille « Potions actives ». */
   const seen = ref(false)
+  /** Stats déjà averties d'un stock vide (non persisté, évite le spam). */
+  const warned = ref<Record<AutoPotionStat, boolean>>({
+    attack: false,
+    defense: false,
+    xp: false,
+    vitality: false,
+    capture: false,
+  })
   const dex = useShlagedexStore()
   const inventory = useInventoryStore()
 
@@ -94,23 +104,39 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
     return i18n.global.t(`stores.autoPotion.stat.${stat}`)
   }
 
-  /** Boit une potion du palier voulu. Éteint Auto si le stock est vide. */
+  /** Palier choisi, sans potion en stock et pas déjà en cours : on attend du stock. */
+  function isWaiting(stat: AutoPotionStat): boolean {
+    const tier = tiers.value[stat]
+    if (tier === null)
+      return false
+    const item = itemFor(stat, tier)
+    if (!item || stockOf(item) > 0)
+      return false
+    return effectOf(stat)?.percent !== tier
+  }
+
+  const waitingCount = computed(() => AUTO_POTION_STATS.filter(isWaiting).length)
+
+  /** Boit une potion du palier voulu. Stock vide : le palier est conservé, une seule alerte. */
   function consume(stat: AutoPotionStat, percent: number, batch?: ConsumeBatch): boolean {
     const item = itemFor(stat, percent)
     if (!item)
       return false
     if (stockOf(item) <= 0) {
-      tiers.value[stat] = null
-      if (batch) {
-        batch.empty.push({ stat, percent })
-      }
-      else {
-        notifyEmpty([
-          { stat, percent },
-        ])
+      if (!warned.value[stat]) {
+        warned.value[stat] = true
+        if (batch) {
+          batch.empty.push({ stat, percent })
+        }
+        else {
+          notifyEmpty([
+            { stat, percent },
+          ])
+        }
       }
       return false
     }
+    warned.value[stat] = false
     inventory.remove(item.id as ItemId)
     boost(stat, item)
     const done = {
@@ -164,6 +190,11 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
    * Si la stat n'a aucun effet en cours, une potion est bue tout de suite.
    */
   function setTier(stat: AutoPotionStat, percent: number | null) {
+    applyTier(stat, percent)
+  }
+
+  function applyTier(stat: AutoPotionStat, percent: number | null, batch?: ConsumeBatch) {
+    warned.value[stat] = false
     if (percent === null) {
       tiers.value[stat] = null
       return
@@ -172,22 +203,37 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
       return
     tiers.value[stat] = percent
     if (!effectOf(stat))
-      consume(stat, percent)
+      consume(stat, percent, batch)
   }
 
-  /** À appeler régulièrement : reconduit les effets terminés, suit un palier changé à la main. */
+  /** Règle toutes les stats sur le même palier (`null` = tout désactiver), avec une seule notification. */
+  function setAllTiers(percent: number | null) {
+    const batch: ConsumeBatch = { renewed: [], empty: [] }
+    for (const stat of AUTO_POTION_STATS)
+      applyTier(stat, percent, batch)
+    notifyRenewed(batch.renewed)
+    notifyEmpty(batch.empty)
+  }
+
+  /** Palier commun à toutes les stats (`null` si elles diffèrent ou si Auto est éteint). */
+  const commonTier = computed<number | null>(() => {
+    const first = tiers.value[AUTO_POTION_STATS[0]]
+    return AUTO_POTION_STATS.every(s => tiers.value[s] === first)
+      ? first
+      : null
+  })
+
+  /** À appeler régulièrement : reconduit les effets terminés avec le palier choisi. */
   function tick() {
     const batch: ConsumeBatch = { renewed: [], empty: [] }
     for (const stat of AUTO_POTION_STATS) {
       const tier = tiers.value[stat]
       if (tier === null)
         continue
-      const effect = effectOf(stat)
-      if (effect) {
-        if (effect.percent !== tier && itemFor(stat, effect.percent))
-          tiers.value[stat] = effect.percent
+      // Un effet encore actif (même d'un autre palier) n'est jamais remplacé :
+      // le palier choisi est bu à sa fin, sans repli vers un autre palier.
+      if (effectOf(stat))
         continue
-      }
       consume(stat, tier, batch)
     }
     notifyRenewed(batch.renewed)
@@ -203,6 +249,13 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
   function reset() {
     tiers.value = emptyTiers()
     seen.value = false
+    warned.value = {
+      attack: false,
+      defense: false,
+      xp: false,
+      vitality: false,
+      capture: false,
+    }
   }
 
   return {
@@ -210,6 +263,10 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
     seen,
     markSeen,
     activeCount,
+    waitingCount,
+    isWaiting,
+    commonTier,
+    setAllTiers,
     effectOf,
     itemFor,
     stockOf,

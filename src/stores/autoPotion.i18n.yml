@@ -7,8 +7,8 @@ fr:
     capture: capture
   renewed: 'Potion de {stat} +{percent} % renouvelée · reste {left}'
   renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
-  empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
-  emptyMany: 'Plus de potions ({list}) : Auto désactivé.'
+  empty: 'Plus de potion de {stat} +{percent} % : en attente de stock.'
+  emptyMany: 'Plus de potions ({list}) : en attente de stock.'
 en:
   stat:
     attack: attack
@@ -18,5 +18,5 @@ en:
     capture: capture
   renewed: '{stat} potion +{percent}% renewed · {left} left'
   renewedMany: '{n} automatic potion taken ({list}) | {n} automatic potions taken ({list})'
-  emptyMany: 'Out of potions ({list}): Auto turned off.'
-  empty: 'No more {stat} +{percent}% potions: Auto turned off.'
+  emptyMany: 'Out of potions ({list}): waiting for stock.'
+  empty: 'No more {stat} +{percent}% potions: waiting for stock.'

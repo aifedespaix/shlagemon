@@ -2591,11 +2591,16 @@ components:
       none: Renouvellement auto et stock
       running: '{n} en cours'
       autoOn: Auto ×{n}
+      waiting: '{n} en attente de stock'
     Modal:
       title: Potions actives
       intro: Un palier par stat, renouvelé à chaque fin d'effet.
       empty: Stock vide ? Auto s'arrête pour cette stat et tu es prévenu.
       done: Terminé
+      allLabel: Régler toutes les potions
+      all: Tout en +{percent} %
+      allOn: Toutes les stats en +{percent} %
+      allOff: Tout désactiver
     Row:
       stat:
         attack: Attaque
@@ -2612,6 +2617,7 @@ components:
       groupLabel: 'Renouvellement automatique : {stat}'
       manual: manuel
       none: Aucune
+      waiting: En attente de stock +{percent} %
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -5933,9 +5939,9 @@ stores:
       vitality: vitalité
       capture: capture
     renewed: Potion de {stat} +{percent} % renouvelée · reste {left}
-    empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
+    empty: 'Plus de potion de {stat} +{percent} % : en attente de stock.'
     renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
-    emptyMany: 'Plus de potions ({list}) : Auto désactivé.'
+    emptyMany: 'Plus de potions ({list}) : en attente de stock.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

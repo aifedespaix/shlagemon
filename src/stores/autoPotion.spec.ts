@@ -101,23 +101,73 @@ describe('autoPotion store', () => {
     expect(toastInfo.mock.calls[0][0]).toBe('stores.autoPotion.renewedMany')
   })
 
-  it('turns Auto off and warns when the stock is empty', () => {
+  it('keeps the tier and warns only once when the stock is empty', () => {
     const auto = useAutoPotionStore()
     dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
     auto.setTier('attack', 25)
     dex.effects.splice(0)
     auto.tick()
-    expect(auto.tiers.attack).toBeNull()
+    auto.tick()
+    auto.tick()
+    expect(auto.tiers.attack).toBe(25)
+    expect(auto.isWaiting('attack')).toBe(true)
     expect(toastWarning).toHaveBeenCalledTimes(1)
     expect(boostAttack).not.toHaveBeenCalled()
   })
 
-  it('follows a tier chosen by hand', () => {
+  it('resumes by itself once a potion of the tier is owned again', () => {
     const auto = useAutoPotionStore()
-    dex.effects.push({ type: 'attack', percent: 25, expiresAt: Date.now() + 5000 })
     auto.setTier('attack', 25)
-    dex.effects.splice(0, 1, { type: 'attack', percent: 50, expiresAt: Date.now() + 5000 })
+    expect(auto.isWaiting('attack')).toBe(true)
+    inventory.items['super-attack-potion'] = 1
+    auto.tick()
+    expect(boostAttack).toHaveBeenCalledWith(25, expect.anything(), expect.anything())
+    expect(auto.isWaiting('attack')).toBe(false)
+  })
+
+  it('warns again after a restock followed by a new shortage', () => {
+    inventory.items['super-attack-potion'] = 1
+    const auto = useAutoPotionStore()
+    auto.setTier('attack', 25)
+    dex.effects.splice(0)
+    auto.tick()
+    expect(toastWarning).toHaveBeenCalledTimes(1)
+    inventory.items['super-attack-potion'] = 1
+    auto.tick()
+    dex.effects.splice(0)
+    auto.tick()
+    expect(toastWarning).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps a chosen tier without stock instead of falling back to the running one', () => {
+    inventory.items['attack-potion'] = 3
+    const auto = useAutoPotionStore()
+    dex.effects.push({ type: 'attack', percent: 10, expiresAt: Date.now() + 5000 })
+    auto.setTier('attack', 10)
+    auto.setTier('attack', 50)
     auto.tick()
     expect(auto.tiers.attack).toBe(50)
+    dex.effects.splice(0)
+    auto.tick()
+    expect(auto.tiers.attack).toBe(50)
+    expect(inventory.items['attack-potion']).toBe(3)
+    expect(boostAttack).not.toHaveBeenCalled()
+    inventory.items['hyper-attack-potion'] = 1
+    auto.tick()
+    expect(boostAttack).toHaveBeenCalledWith(50, expect.anything(), expect.anything())
+  })
+
+  it('sets every stat to one tier with a single notification', () => {
+    inventory.items['super-attack-potion'] = 2
+    inventory.items['super-defense-potion'] = 2
+    const auto = useAutoPotionStore()
+    auto.setAllTiers(25)
+    expect(auto.commonTier).toBe(25)
+    expect(auto.activeCount).toBe(5)
+    expect(toastInfo).toHaveBeenCalledTimes(1)
+    expect(toastWarning).toHaveBeenCalledTimes(1)
+    auto.setAllTiers(null)
+    expect(auto.commonTier).toBeNull()
+    expect(auto.activeCount).toBe(0)
   })
 })

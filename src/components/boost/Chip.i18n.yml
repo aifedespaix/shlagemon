@@ -3,8 +3,10 @@ fr:
   none: Renouvellement auto et stock
   running: '{n} en cours'
   autoOn: 'Auto ×{n}'
+  waiting: '{n} en attente de stock'
 en:
   title: Active potions
   none: Auto-renew and stock
   running: '{n} running'
   autoOn: 'Auto ×{n}'
+  waiting: '{n} waiting for stock'

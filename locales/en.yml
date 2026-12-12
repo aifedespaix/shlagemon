@@ -2584,11 +2584,16 @@ components:
       none: Auto-renew and stock
       running: '{n} running'
       autoOn: Auto ×{n}
+      waiting: '{n} waiting for stock'
     Modal:
       title: Active potions
       intro: One tier per stat, re-drunk each time it ends.
       empty: Out of stock? Auto stops for that stat and you get a notice.
       done: Done
+      allLabel: Set all potions
+      all: All +{percent}%
+      allOn: All stats on +{percent}%
+      allOff: Turn all off
     Row:
       stat:
         attack: Attack
@@ -2605,6 +2610,7 @@ components:
       groupLabel: 'Auto-renew: {stat}'
       manual: manual
       none: None
+      waiting: Waiting for stock +{percent}%
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -5933,9 +5939,9 @@ stores:
       vitality: vitality
       capture: capture
     renewed: '{stat} potion +{percent}% renewed · {left} left'
-    empty: 'No more {stat} +{percent}% potions: Auto turned off.'
+    empty: 'No more {stat} +{percent}% potions: waiting for stock.'
     renewedMany: '{n} automatic potion taken ({list}) | {n} automatic potions taken ({list})'
-    emptyMany: 'Out of potions ({list}): Auto turned off.'
+    emptyMany: 'Out of potions ({list}): waiting for stock.'
 common:
   loading: Loading…
   pleaseWait: Please wait

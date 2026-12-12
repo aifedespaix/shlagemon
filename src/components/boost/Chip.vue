@@ -22,6 +22,8 @@ const summary = computed(() => {
     parts.push(t('components.boost.Chip.running', { n: activeCount.value }))
   if (auto.activeCount > 0)
     parts.push(t('components.boost.Chip.autoOn', { n: auto.activeCount }))
+  if (auto.waitingCount > 0)
+    parts.push(t('components.boost.Chip.waiting', { n: auto.waitingCount }))
   return parts.length
     ? parts.join(' · ')
     : t('components.boost.Chip.none')

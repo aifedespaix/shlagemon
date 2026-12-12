@@ -6,7 +6,7 @@ import { formatDuration } from '~/utils/formatDuration'
 /**
  * Une stat : en-tête (nom, effet en cours + compte à rebours) et 4 boutons
  * plats Off / +10 / +25 / +50 qui affichent le stock de chaque palier. Un
- * palier sans stock est désactivé et dit pourquoi (« Aucune »).
+ * palier sans stock reste choisissable (pointillés, « Aucune ») : il attend du stock.
  */
 const props = defineProps<{ stat: AutoPotionStat, now: number }>()
 
@@ -19,6 +19,7 @@ const armed = computed(() => auto.tiers[props.stat])
 const remaining = computed(() => effect.value
   ? formatDuration(effect.value.expiresAt - props.now)
   : '')
+const waiting = computed(() => auto.isWaiting(props.stat))
 const progress = computed(() => {
   if (!effect.value)
     return 0
@@ -31,7 +32,7 @@ const options = computed(() => tiers.value.map((tier) => {
     stock,
     on: armed.value === tier.percent,
     running: effect.value?.percent === tier.percent,
-    disabled: stock <= 0 && armed.value !== tier.percent,
+    empty: stock <= 0,
   }
 }))
 
@@ -61,7 +62,8 @@ const iconItem = computed(() => tiers.value[0]?.item)
           </span>
           <span class="font-mono">+{{ effect.percent }}&nbsp;% · {{ remaining }}</span>
         </template>
-        <span v-else>{{ t('components.boost.Row.inactive') }}</span>
+        <span v-else-if="!waiting">{{ t('components.boost.Row.inactive') }}</span>
+        <span v-if="waiting" class="seg-warn font-semibold">{{ t('components.boost.Row.waiting', { percent: armed }) }}</span>
       </span>
     </div>
     <div
@@ -84,9 +86,8 @@ const iconItem = computed(() => tiers.value[0]?.item)
         :key="o.percent"
         type="button"
         class="seg"
-        :class="[o.on ? 'seg-on' : '', o.running && !o.on ? 'seg-running' : '']"
+        :class="[o.on ? 'seg-on' : '', o.running && !o.on ? 'seg-running' : '', o.empty ? 'seg-empty' : '']"
         :aria-pressed="o.on"
-        :disabled="o.disabled"
         @click="auto.setTier(props.stat, o.percent)"
       >
         <span class="seg-main">+{{ o.percent }}&nbsp;%</span>
@@ -101,7 +102,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
 <style scoped>
 .seg {
   display: flex;
-  min-height: 42px;
+  min-height: 44px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -132,10 +133,11 @@ const iconItem = computed(() => tiers.value[0]?.item)
 .seg-running {
   border-color: rgb(var(--brand-solid));
 }
-.seg:disabled {
+.seg-empty {
   border-style: dashed;
-  opacity: 0.45;
-  cursor: not-allowed;
+}
+.seg-empty:not(.seg-on) {
+  opacity: 0.6;
 }
 .seg-on {
   background: rgb(var(--brand-solid));

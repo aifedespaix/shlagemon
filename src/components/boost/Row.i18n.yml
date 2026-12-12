@@ -10,6 +10,7 @@ fr:
   manual: manuel
   none: Aucune
   groupLabel: 'Renouvellement automatique : {stat}'
+  waiting: 'En attente de stock +{percent} %'
 en:
   stat:
     attack: Attack
@@ -22,3 +23,4 @@ en:
   manual: manual
   none: None
   groupLabel: 'Auto-renew: {stat}'
+  waiting: 'Waiting for stock +{percent}%'
