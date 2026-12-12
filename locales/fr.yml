@@ -1191,6 +1191,15 @@ components:
         battle: Combat
       notEnough: Pas assez de fonds pour cette quantité
       categories: Catégories
+      search: Rechercher un article
+      sortLabel: Trier
+      hideLower: Masquer les versions inférieures
+      empty: Aucun article ne correspond.
+      sort:
+        logical: Ordre logique
+        priceAsc: Prix croissant
+        priceDesc: Prix décroissant
+        name: Nom
     Village:
       exit: Quitter le Village
     Zone:

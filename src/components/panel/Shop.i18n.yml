@@ -7,6 +7,15 @@ fr:
   categories: Catégories
   exit: Quitter la boutique
   bought: 'Vous avez acheté {qty} × {item} pour {cost} {currency}'
+  search: Rechercher un article
+  sortLabel: Trier
+  hideLower: Masquer les versions inférieures
+  empty: Aucun article ne correspond.
+  sort:
+    logical: Ordre logique
+    priceAsc: Prix croissant
+    priceDesc: Prix décroissant
+    name: Nom
   category:
     active: Actif
     passive: Passif
@@ -22,6 +31,15 @@ en:
   categories: Categories
   exit: Leave the shop
   bought: 'You bought {qty} × {item} for {cost} {currency}'
+  search: Search an item
+  sortLabel: Sort
+  hideLower: Hide lower versions
+  empty: No matching item.
+  sort:
+    logical: Logical order
+    priceAsc: Price, low to high
+    priceDesc: Price, high to low
+    name: Name
   category:
     active: Active
     passive: Passive

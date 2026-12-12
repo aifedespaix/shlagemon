@@ -12,10 +12,37 @@ const {
 } = useShopPurchase()
 
 const {
+  filter,
+  searching,
+  showTools,
+  hiddenCount,
   activeTab,
   availableCategories,
   visibleItems,
 } = useShopTabs()
+
+const sortOptions = computed(() => [
+  {
+    value: 'logical',
+    label: t('components.panel.Shop.sort.logical'),
+  },
+  {
+    value: 'priceAsc',
+    label: t('components.panel.Shop.sort.priceAsc'),
+  },
+  {
+    value: 'priceDesc',
+    label: t('components.panel.Shop.sort.priceDesc'),
+  },
+  {
+    value: 'name',
+    label: t('components.panel.Shop.sort.name'),
+  },
+])
+
+onMounted(() => {
+  filter.search = ''
+})
 
 function balanceFor(currency: string | undefined) {
   switch (currency) {
@@ -49,6 +76,32 @@ function closeShop() {
     @exit="closeShop"
   >
     <div class="relative min-h-0 flex flex-1 flex-col">
+      <!-- Recherche et tri : au-dessus des catégories, visibles dès que la boutique est bien remplie -->
+      <div v-if="showTools" class="flex shrink-0 flex-col gap-2 px-1 pb-2">
+        <div class="flex items-center gap-2">
+          <UiSearchInput
+            v-model="filter.search"
+            :is-compact="false"
+            :placeholder="t('components.panel.Shop.search')"
+          />
+          <UiSelectOption
+            v-model="filter.sort"
+            class="w-40 shrink-0"
+            :is-compact="false"
+            :options="sortOptions"
+            :aria-label="t('components.panel.Shop.sortLabel')"
+          />
+        </div>
+        <UiCheckBox
+          v-model="filter.hideLower"
+          class="text-sm"
+          :disabled="searching"
+        >
+          {{ t('components.panel.Shop.hideLower') }}
+          <span v-if="hiddenCount" class="text-gray-500 dark:text-gray-400">({{ hiddenCount }})</span>
+        </UiCheckBox>
+      </div>
+
       <!-- Catégories : puces larges, défilables au pouce -->
       <nav
         v-if="availableCategories.length > 1"
@@ -60,11 +113,11 @@ function closeShop() {
           :key="cat.value"
           type="button"
           class="min-h-11 flex shrink-0 items-center gap-1 rounded-full px-4 text-sm font-semibold transition"
-          :class="activeTab === i
+          :class="activeTab === i && !searching
             ? 'bg-sky-600 text-white shadow dark:bg-sky-500'
             : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200'"
-          :aria-pressed="activeTab === i"
-          @click="activeTab = i"
+          :aria-pressed="activeTab === i && !searching"
+          @click="filter.search = ''; activeTab = i"
         >
           <span :class="cat.label.icon" class="h-5 w-5" aria-hidden="true" />
           {{ cat.label.text }}
@@ -72,6 +125,9 @@ function closeShop() {
       </nav>
 
       <!-- Liste d'articles : une colonne, grosses cartes tactiles -->
+      <p v-if="!visibleItems.length" class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        {{ t('components.panel.Shop.empty') }}
+      </p>
       <div
         role="list"
         class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto px-1 pb-2"

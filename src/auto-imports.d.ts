@@ -24,6 +24,7 @@ declare global {
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
   const ROWS: typeof import('./composables/useConnectFour').ROWS
+  const SHOP_SEARCH_MIN_ITEMS: typeof import('./composables/useShopTabs').SHOP_SEARCH_MIN_ITEMS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
@@ -634,6 +635,7 @@ declare module 'vue' {
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
+    readonly SHOP_SEARCH_MIN_ITEMS: UnwrapRef<typeof import('./composables/useShopTabs')['SHOP_SEARCH_MIN_ITEMS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>

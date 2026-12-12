@@ -1184,6 +1184,15 @@ components:
         battle: Battle
       notEnough: Not enough funds for this quantity
       categories: Categories
+      search: Search an item
+      sortLabel: Sort
+      hideLower: Hide lower versions
+      empty: No matching item.
+      sort:
+        logical: Logical order
+        priceAsc: Price, low to high
+        priceDesc: Price, high to low
+        name: Name
     Village:
       exit: Leave the village
     Zone:

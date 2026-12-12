@@ -4,7 +4,10 @@
  * It exposes the available categories, the active tab index and
  * a list of tab descriptors used by UiTabs.
  */
-import type { ItemCategory } from '~/type/item'
+import { countLowerTiers, hideLowerTiers, matchesSearch, sortShopItems } from '~/utils/shopList'
+
+/** Nombre d'articles à partir duquel la recherche et le tri apparaissent. */
+export const SHOP_SEARCH_MIN_ITEMS = 10
 
 export function useShopTabs() {
   const zone = useZoneStore()
@@ -16,6 +19,17 @@ export function useShopTabs() {
       return []
     return zone.current.pois.shop?.items || []
   })
+
+  const searching = computed(() => filter.search.trim().length > 0)
+  const showTools = computed(() => shopItems.value.length >= SHOP_SEARCH_MIN_ITEMS)
+  const hiddenCount = computed(() => countLowerTiers(shopItems.value))
+
+  /** Articles retenus : la recherche outrepasse le masquage des versions inférieures. */
+  const poolItems = computed(() =>
+    filter.hideLower && !searching.value
+      ? hideLowerTiers(shopItems.value)
+      : shopItems.value,
+  )
 
   const categoryOptions = [
     {
@@ -47,7 +61,7 @@ export function useShopTabs() {
 
   const availableCategories = computed(() =>
     categoryOptions
-      .filter(opt => shopItems.value.some(i => i.category === opt.value))
+      .filter(opt => poolItems.value.some(i => i.category === opt.value))
       .map(opt => ({
         label: { text: opt.label, icon: opt.icon },
         value: opt.value,
@@ -76,28 +90,28 @@ export function useShopTabs() {
       filter.category = cats[0].value
   }, { immediate: true })
 
-  function getList(category: ItemCategory | 'all') {
-    return computed(() => {
-      let list = shopItems.value.slice()
-      if (category !== 'all')
-        list = list.filter(item => item.category === category)
-      return list.sort((a, b) => {
-        const typeComp = (a.type || '').localeCompare(b.type || '')
-        if (typeComp !== 0)
-          return typeComp
-        return (a.power || 0) - (b.power || 0)
-      })
-    })
-  }
+  const nameOf = (item: { name: string }) => t(item.name)
 
   const visibleItems = computed(() => {
-    const cat = categories.value[activeTab.value]?.value
-    return getList(cat ?? 'all').value
+    let list = poolItems.value.slice()
+    if (searching.value) {
+      list = list.filter(item => matchesSearch(item, filter.search, nameOf))
+    }
+    else {
+      const cat = categories.value[activeTab.value]?.value
+      if (cat)
+        list = list.filter(item => item.category === cat)
+    }
+    return sortShopItems(list, filter.sort, nameOf)
   })
 
-  const filteredShopItems = getList('all')
+  const filteredShopItems = computed(() => sortShopItems(shopItems.value, 'logical', nameOf))
 
   return {
+    searching,
+    showTools,
+    hiddenCount,
+    filter,
     activeTab,
     availableCategories,
     visibleItems,
