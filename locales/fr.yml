@@ -5615,6 +5615,8 @@ stores:
       capture: capture
     renewed: Potion de {stat} +{percent} % renouvelée · reste {left}
     empty: 'Plus de potion de {stat} +{percent} % : Auto désactivé.'
+    renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
+    emptyMany: 'Plus de potions ({list}) : Auto désactivé.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter
