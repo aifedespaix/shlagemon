@@ -2387,6 +2387,7 @@ components:
       swapOut: Remplacer {out} par {name}
       swapped: '{name} remplace {out} dans le Multi-EXP'
       manage: Gérer la liste
+      busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
     Hints:
       group: Lignée et évolution
       missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
@@ -6757,6 +6758,7 @@ stores:
       normal: '{name} redevient normal !'
   multiExp:
     newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
+    busyRemoved: '{names} est occupé et quitte le Multi-EXP.'
   bar:
     round: Tu as payé ta tournée.
     allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.

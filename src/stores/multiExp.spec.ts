@@ -11,13 +11,15 @@ vi.mock('~/modules/i18n', () => ({
   },
 }))
 const toastSuccess = vi.fn()
+const toastWarning = vi.fn()
 vi.mock('~/modules/toast', () => ({
   toast: {
     success: (...args: unknown[]) => toastSuccess(...args),
+    warning: (...args: unknown[]) => toastWarning(...args),
   },
 }))
 
-interface FakeMon { id: string, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
+interface FakeMon { id: string, busy?: boolean, base: { name: string }, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
 
 const gainXp = vi.fn()
 const dex = reactive({
@@ -64,6 +66,7 @@ vi.mock('~/stores/inventory', () => ({
 function mon(id: string, extra: Partial<FakeMon> = {}): FakeMon {
   return {
     id,
+    base: { name: `name.${id}` },
     lvl: 10,
     rarity: 10,
     isShiny: false,
@@ -100,6 +103,7 @@ describe('multi exp store', () => {
     dex.activeShlagemon = null
     gainXp.mockClear()
     toastSuccess.mockClear()
+    toastWarning.mockClear()
     Object.keys(badges).forEach(k => delete badges[k])
     progress.kingsDefeated = {}
     equipment.holders = {}
@@ -213,5 +217,66 @@ describe('multi exp store', () => {
     dex.shlagemons.push(mon('extra'))
     await nextTick()
     expect(toastSuccess).toHaveBeenCalledTimes(1)
+  })
+
+  describe('busy Shlagémons', () => {
+    it('refuses to add or swap in a busy Shlagémon', () => {
+      badges.arena40 = true
+      populate(3)
+      dex.shlagemons[1].busy = true
+      const store = useMultiExpStore()
+      expect(store.add('m1')).toBe(false)
+      expect(store.toggle('m1')).toBe(false)
+      expect(store.add('m0')).toBe(true)
+      expect(store.replace('m0', 'm1')).toBe(false)
+      expect(store.members.map(m => m.id)).toEqual(['m0'])
+    })
+
+    it('removes a member that becomes busy and notifies', async () => {
+      badges.arena40 = true
+      populate(3)
+      const store = useMultiExpStore()
+      store.add('m0')
+      dex.shlagemons[0].busy = true
+      await nextTick()
+      expect(store.memberIds).toEqual([])
+      expect(store.isMember('m0')).toBe(false)
+      expect(toastWarning).toHaveBeenCalledTimes(1)
+      expect(toastWarning.mock.calls[0][1]).toMatchObject({ category: 'shlagemon' })
+    })
+
+    it('keeps the other members when one becomes busy', async () => {
+      badges.arena40 = true
+      populate(60)
+      progress.kingsDefeated = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`k${i}`, true]))
+      const store = useMultiExpStore()
+      store.add('m0')
+      store.add('m1')
+      dex.shlagemons[1].busy = true
+      await nextTick()
+      expect(store.memberIds).toEqual(['m0'])
+    })
+
+    it('cleans a busy member found in a loaded save', async () => {
+      badges.arena40 = true
+      populate(2)
+      dex.shlagemons[0].busy = true
+      const store = useMultiExpStore()
+      store.memberIds = ['m0']
+      dex.shlagemons = [...dex.shlagemons]
+      await nextTick()
+      expect(store.memberIds).toEqual([])
+    })
+
+    it('lets the Shlagémon back in once it is free again', async () => {
+      badges.arena40 = true
+      populate(2)
+      const store = useMultiExpStore()
+      store.add('m0')
+      dex.shlagemons[0].busy = true
+      await nextTick()
+      dex.shlagemons[0].busy = false
+      expect(store.add('m0')).toBe(true)
+    })
   })
 })

@@ -1,4 +1,6 @@
 fr:
   newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
+  busyRemoved: '{names} est occupé et quitte le Multi-EXP.'
 en:
   newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
+  busyRemoved: '{names} is busy and leaves the Multi-EXP.'

@@ -64,6 +64,10 @@ function openManage() {
         {{ t('components.multiExp.DetailAction.removeShort') }}
       </UiButton>
     </template>
+    <div v-else-if="mon.busy" class="flex items-center gap-2 opacity-70">
+      <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
+      <span class="text-sm">{{ t('components.multiExp.DetailAction.busy') }}</span>
+    </div>
     <button
       v-else
       type="button"

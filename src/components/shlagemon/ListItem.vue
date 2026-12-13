@@ -251,7 +251,7 @@ function onActivate() {
     :tabindex="locked || disabled ? -1 : 0"
     class="dex-grid-item relative min-w-0 flex flex-col items-stretch gap-1 border rounded-lg bg-white px-2 pb-3.5 pt-2 text-center shadow-sm outline-none transition-all duration-150 active:scale-100 hover:scale-[1.02] dark:bg-gray-900/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-brand-400"
     :class="[
-      locked || disabled ? 'pointer-events-none opacity-50 saturate-0' : '',
+      locked || disabled ? `${mon.busy ? '' : 'pointer-events-none'} opacity-50 saturate-0` : '',
       itemClass,
       shouldHighlight ? 'animate-highlight' : '',
     ]"

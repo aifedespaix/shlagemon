@@ -36,9 +36,9 @@ const lockedSlots = computed(() => store.maxSlots - store.slots)
 const share = computed(() => Math.round(store.sharePercent * 10) / 10)
 
 /** Once the list is full, only current members can be picked (to remove them). */
-const disabledIds = computed(() => store.isFull
-  ? dex.shlagemons.filter(m => !store.isMember(m.id)).map(m => m.id)
-  : [])
+const disabledIds = computed(() => dex.shlagemons
+  .filter(m => m.busy || (store.isFull && !store.isMember(m.id)))
+  .map(m => m.id))
 
 function objectiveLabel(objective: typeof store.objectives[number]) {
   const arena = objective.arenaId

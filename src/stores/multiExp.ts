@@ -148,8 +148,13 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     return members.value.some(m => m.id === id)
   }
 
+  /** Un Shlagémon occupé (élevage, dojo, expédition…) ne peut pas rejoindre la liste. */
+  function isBusy(id: string) {
+    return !!dex.shlagemons.find(m => m.id === id)?.busy
+  }
+
   function add(id: string) {
-    if (!unlocked.value || isMember(id) || isFull.value)
+    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id))
       return false
     if (!dex.shlagemons.some(m => m.id === id))
       return false
@@ -166,7 +171,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
   function replace(outId: string, inId: string) {
-    if (!unlocked.value || !isMember(outId) || isMember(inId))
+    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId))
       return false
     if (!dex.shlagemons.some(m => m.id === inId))
       return false
@@ -245,6 +250,24 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     },
   )
 
+  /**
+   * Un Shlagémon qui part en élevage, au dojo ou en expédition quitte la liste
+   * (il ne peut plus recevoir d'XP) ; couvre aussi les vieilles sauvegardes où
+   * un occupé est encore enregistré. Le joueur est prévenu.
+   */
+  watch(
+    () => dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id)).map(m => m.id).join(','),
+    (key) => {
+      if (!key)
+        return
+      const gone = dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id))
+      memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
+      const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
+      toast.warning(i18n.global.t('stores.multiExp.busyRemoved', { names, count: gone.length }), { category: 'shlagemon', level: 1 })
+    },
+    { immediate: true },
+  )
+
   watch(slots, (value) => {
     if (value <= announcedSlots.value)
       return
@@ -276,6 +299,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     poolPercent,
     isFull,
     isMember,
+    isBusy,
     add,
     remove,
     replace,

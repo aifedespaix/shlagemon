@@ -2380,6 +2380,7 @@ components:
       swapOut: Replace {out} with {name}
       swapped: '{name} replaces {out} in the Multi-EXP'
       manage: Manage the list
+      busy: 'Busy: cannot join the Multi-EXP'
     Hints:
       group: Line and evolution
       missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
@@ -6757,6 +6758,7 @@ stores:
       normal: '{name} is back to normal!'
   multiExp:
     newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
+    busyRemoved: '{names} is busy and leaves the Multi-EXP.'
   bar:
     round: You paid for a round.
     allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
