@@ -9,6 +9,7 @@ fr:
   double: Doubler
   deal: 'Distribuer ({n})'
   again: 'Rejouer ({n})'
+  againDouble: 'Mise ×2 ({n})'
   stake: Mise
   noChips: 'Plus de jetons : aller au guichet'
   outcome:
@@ -33,6 +34,7 @@ en:
   double: Double
   deal: 'Deal ({n})'
   again: 'Play again ({n})'
+  againDouble: 'Double stake ({n})'
   stake: Stake
   noChips: 'Out of chips: go to the counter'
   outcome:

@@ -10,46 +10,109 @@ import {
   SLOT_WEIGHTS,
   slotRtp,
 } from '~/utils/casino/slots'
+import { isMotionReduced } from '~/utils/motion'
 
-/** « Shlag-O-Matic » : trois rouleaux, une ligne, mises de 5 à 250 jetons. */
+/**
+ * « Shlag-O-Matic » : trois rouleaux, une ligne, mises de 5 à 250 jetons.
+ * Le résultat est tiré par le store avant l'animation ; chaque rouleau garde sa
+ * bande jusqu'au prochain tirage et s'arrête exactement sur son symbole final :
+ * aucun échange de contenu en fin de tour (c'était la cause du clignotement).
+ */
 const emit = defineEmits<{ (e: 'result', payload: { bet: number, payout: number }): void, (e: 'goCounter'): void }>()
 const casino = useCasinoStore()
 const { t } = useI18n()
+const sfx = usePcSfx()
 
-const GLYPH: Record<SlotSymbol, string> = {
-  beer: '🍺',
-  paper: '🧻',
-  frog: '🐸',
-  poop: '💩',
-  diamond: '💎',
-  seven: '7️⃣',
-}
-const CELL = 64
+const CELL = 72
 const STAKES = [5, 10, 25, 50, 100, 250]
 const stake = ref(10)
 const spinning = ref(false)
-const reels = ref<SlotSymbol[]>(['seven', 'diamond', 'seven'])
+const stopped = ref([true, true, true])
 const result = ref<{ bet: number, payout: number } | null>(null)
 const held = ref(0)
 const strips = ref<HTMLElement[]>([])
 const lever = ref<HTMLElement | null>(null)
+const lights = ref(0)
 
 const shown = computed(() => casino.chips - held.value)
 const canSpin = computed(() => !spinning.value && stake.value >= SLOT_MIN_STAKE && shown.value >= stake.value)
+const tier = computed<'none' | 'refund' | 'win' | 'jackpot'>(() => {
+  const r = result.value
+  if (!r || spinning.value || r.payout <= 0)
+    return 'none'
+  if (r.payout >= r.bet * 100)
+    return 'jackpot'
+  return r.payout > r.bet
+    ? 'win'
+    : 'refund'
+})
 
-/** Bande d'un rouleau : symboles aléatoires puis le symbole d'arrêt en dernier. */
-const bands = ref<SlotSymbol[][]>([[], [], []])
-function buildBand(final: SlotSymbol): SlotSymbol[] {
-  const band: SlotSymbol[] = []
-  for (let i = 0; i < 18; i++)
-    band.push(SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)])
-  band.push(final)
-  return band
+/** Chaque rouleau : sa bande (le symbole affiché est toujours le dernier). */
+const bands = ref<SlotSymbol[][]>([
+  ['seven'],
+  ['diamond'],
+  ['seven'],
+])
+function restOffset(i: number) {
+  return -(bands.value[i].length - 1) * CELL
 }
-bands.value = reels.value.map(s => [s])
+function place(i: number, y: number) {
+  const el = strips.value[i]
+  if (el)
+    el.style.transform = `translateY(${y}px)`
+}
+onMounted(() => bands.value.forEach((_, i) => place(i, restOffset(i))))
+
+let ticker: ReturnType<typeof setInterval> | undefined
+let blinker: ReturnType<typeof setInterval> | undefined
+onBeforeUnmount(() => {
+  clearInterval(ticker)
+  clearInterval(blinker)
+})
+function startLights() {
+  clearInterval(blinker)
+  if (isMotionReduced())
+    return
+  blinker = setInterval(() => lights.value++, 140)
+}
 
 function setStake(v: number) {
   stake.value = Math.min(v, SLOT_MAX_STAKE)
+  sfx.play('bjChip')
+}
+
+/** Fait tourner le rouleau `i` jusqu'à `final`, puis le pose sans à-coup. */
+async function runReel(i: number, final: SlotSymbol, duration: number) {
+  const current = bands.value[i][bands.value[i].length - 1]
+  const band: SlotSymbol[] = [current]
+  for (let k = 0; k < 14 + i * 4; k++)
+    band.push(SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)])
+  band.push(final)
+  bands.value[i] = band
+  await nextTick()
+  place(i, 0)
+  const el = strips.value[i]
+  const end = restOffset(i)
+  if (el && typeof el.animate === 'function' && !isMotionReduced()) {
+    const anim = el.animate(
+      [
+        { transform: 'translateY(0)' },
+        { transform: `translateY(${end}px)` },
+      ],
+      { duration, easing: 'cubic-bezier(.25,.6,.3,1.04)', fill: 'forwards' },
+    )
+    await new Promise<void>((resolve) => {
+      anim.onfinish = () => resolve()
+      anim.oncancel = () => resolve()
+    })
+    place(i, end)
+    anim.cancel()
+  }
+  else {
+    place(i, end)
+  }
+  stopped.value[i] = true
+  sfx.play('slotStop')
 }
 
 async function spin() {
@@ -61,35 +124,37 @@ async function spin() {
   spinning.value = true
   result.value = null
   held.value = res.payout
-  bands.value = res.reels.map(buildBand)
-  await nextTick()
+  stopped.value = [false, false, false]
+  sfx.play('slotLever')
+  startLights()
   void animateTo(lever.value, [
     { transform: 'rotate(0deg)' },
-    { transform: 'rotate(55deg)', offset: 0.3 },
+    { transform: 'rotate(70deg)', offset: 0.25 },
     { transform: 'rotate(0deg)' },
-  ], { duration: 500 })
-  const durations = [1300, 1800, 2300]
-  await Promise.all(strips.value.map((el, i) => {
-    const dist = (bands.value[i].length - 1) * CELL
-    return animateTo(el, [
-      { transform: 'translateY(0)' },
-      { transform: `translateY(-${dist}px)` },
-    ], {
-      duration: durations[i],
-      easing: 'cubic-bezier(.3,.1,.2,1)',
-    })
-  }))
-  strips.value.forEach((el) => {
-    if (el)
-      el.style.transform = ''
-  })
-  await wait(50)
-  reels.value = res.reels
-  bands.value = res.reels.map(s => [s])
-  // le décalage animé est déjà retiré avec la bande
+  ], { duration: 520 })
+  await wait(220)
+  if (!isMotionReduced()) {
+    clearInterval(ticker)
+    ticker = setInterval(() => sfx.play('slotTick'), 85)
+  }
+  const durations = [1200, 1700, 2300]
+  await Promise.all(res.reels.map((sym, i) => runReel(i, sym, durations[i])))
+  clearInterval(ticker)
   held.value = 0
   result.value = { bet: res.stake, payout: res.payout }
   spinning.value = false
+  const bigWin = res.payout >= res.stake * 100
+  sfx.play(bigWin
+    ? 'slotJackpot'
+    : res.payout > res.stake
+      ? 'slotWin'
+      : res.payout > 0
+        ? 'bjPush'
+        : 'slotLose')
+  if (res.payout > 0)
+    setTimeout(clearInterval, bigWin ? 3200 : 1600, blinker)
+  else
+    clearInterval(blinker)
   emit('result', { bet: res.stake, payout: res.payout })
 }
 
@@ -97,48 +162,70 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
 </script>
 
 <template>
-  <div class="grid gap-3" lg="grid-cols-[22rem_1fr]">
+  <div class="grid gap-3" lg="grid-cols-[23rem_1fr]">
     <!-- La machine -->
-    <div class="mx-auto max-w-sm w-full flex flex-col items-center gap-3 border-4 border-amber-500 rounded-3xl bg-red-900 p-4">
-      <div class="rounded-lg bg-black px-4 py-1 text-center text-sm text-amber-300 tracking-widest font-mono" aria-hidden="true">
-        SHLAG-O-MATIC
+    <div class="cabinet mx-auto max-w-sm w-full flex flex-col items-center gap-3 rounded-3xl p-3">
+      <div class="marquee w-full flex items-center justify-between gap-1 rounded-xl px-3 py-2">
+        <span
+          v-for="b in 5"
+          :key="`l${b}`"
+          class="bulb"
+          :class="(tier !== 'none' || spinning) && (b + lights) % 2 === 0 ? 'bulb-on' : ''"
+          aria-hidden="true"
+        />
+        <span class="mx-1 whitespace-nowrap text-center text-sm text-amber-200 font-extrabold tracking-[0.15em]" aria-hidden="true">SHLAG-O-MATIC</span>
+        <span
+          v-for="b in 5"
+          :key="`r${b}`"
+          class="bulb"
+          :class="(tier !== 'none' || spinning) && (b + lights) % 2 === 1 ? 'bulb-on' : ''"
+          aria-hidden="true"
+        />
       </div>
-      <div class="relative flex items-stretch gap-2">
-        <div class="flex gap-1 rounded-xl bg-amber-100 p-2">
+
+      <div class="w-full flex items-center gap-2">
+        <div class="window flex flex-1 justify-center gap-1.5 rounded-2xl p-2" :class="{ 'window-win': tier === 'win' || tier === 'jackpot' }">
           <div
             v-for="(band, i) in bands"
             :key="i"
-            class="reel overflow-hidden rounded-md bg-white"
+            class="reel relative overflow-hidden rounded-lg"
             :style="{ height: `${CELL}px`, width: `${CELL}px` }"
           >
-            <div :ref="(el) => { if (el) strips[i] = el as HTMLElement }" class="strip">
-              <div
-                v-for="(s, k) in band"
-                :key="k"
-                class="flex items-center justify-center text-4xl"
-                :style="{ height: `${CELL}px` }"
-              >
-                {{ GLYPH[s] }}
+            <div :ref="(el) => { if (el) strips[i] = el as HTMLElement }" class="strip" :class="{ 'strip-blur': spinning && !stopped[i] }">
+              <div v-for="(sym, k) in band" :key="k" class="p-2" :style="{ height: `${CELL}px`, width: `${CELL}px` }">
+                <CasinoSlotSymbol :symbol="sym" />
               </div>
             </div>
+            <div class="reel-shade pointer-events-none absolute inset-0" aria-hidden="true" />
           </div>
-          <div class="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 bg-red-600/70" aria-hidden="true" />
+          <div class="payline pointer-events-none" aria-hidden="true" />
         </div>
         <button
           type="button"
-          class="min-w-11 flex flex-col items-center justify-start disabled:opacity-50"
+          class="lever-btn h-24 w-11 flex shrink-0 flex-col items-center justify-start disabled:opacity-50"
           :disabled="!canSpin"
           :aria-label="t('components.casino.Slots.pull')"
           @click="spin"
         >
-          <span ref="lever" class="block h-14 w-2 rounded bg-gray-300" style="transform-origin: 50% 100%">
-            <span class="block h-5 w-5 rounded-full bg-red-500 -ml-1.5 -mt-3" />
+          <span ref="lever" class="lever block" style="transform-origin: 50% 100%">
+            <span class="lever-ball" />
+            <span class="lever-rod" />
           </span>
+          <span class="lever-base" />
         </button>
       </div>
-      <div class="min-h-10 w-full rounded-lg bg-black px-3 py-1 text-center text-sm text-green-400 font-mono" role="status" aria-live="polite">
+
+      <div
+        class="lcd min-h-12 w-full flex items-center justify-center rounded-lg px-3 py-1 text-center text-sm tracking-wide font-mono"
+        :class="tier === 'jackpot' ? 'lcd-jackpot' : ''"
+        role="status"
+        aria-live="polite"
+      >
         <template v-if="spinning">
           {{ t('components.casino.Slots.spinning') }}
+        </template>
+        <template v-else-if="tier === 'jackpot'">
+          {{ t('components.casino.Slots.jackpot', { n: result?.payout }) }}
         </template>
         <template v-else-if="result">
           {{ result.payout > 0 ? t('components.casino.Slots.won', { n: result.payout }) : t('components.casino.Slots.lost') }}
@@ -170,7 +257,7 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <UiButton type="primary" :disabled="!canSpin" @click="spin">
+        <UiButton type="primary" class="min-h-12 px-6 text-base" :disabled="!canSpin" @click="spin">
           {{ t('components.casino.Slots.spin', { n: stake }) }}
         </UiButton>
         <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.casino.Slots.balance', { n: shown }) }}</span>
@@ -179,39 +266,32 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
         </UiButton>
       </div>
       <!-- Table des gains -->
-      <table class="w-full text-left text-sm">
-        <caption class="mb-1 text-left text-sm font-semibold">
+      <div>
+        <p class="mb-1 text-sm font-semibold">
           {{ t('components.casino.Slots.paytable') }}
-        </caption>
-        <thead class="sr-only">
-          <tr>
-            <th>{{ t('components.casino.Slots.symbol') }}</th>
-            <th>{{ t('components.casino.Slots.pays') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="s in [...SLOT_SYMBOLS].reverse()" :key="s" class="border-t border-gray-200 dark:border-gray-700">
-            <td class="py-1">
-              {{ GLYPH[s].repeat(3) }}
-            </td>
-            <td class="py-1 text-right font-semibold tabular-nums">
-              ×{{ SLOT_TRIPLE[s] }}
-            </td>
-            <td class="py-1 pl-3 text-right text-xs text-gray-500 tabular-nums">
-              {{ SLOT_WEIGHTS[s] }} %
-            </td>
-          </tr>
-          <tr class="border-t border-gray-200 dark:border-gray-700">
-            <td class="py-1">
-              {{ SLOT_REFUND.map(s => GLYPH[s]).join(' ') }} ×2
-            </td>
-            <td class="py-1 text-right font-semibold">
-              {{ t('components.casino.Slots.refund') }}
-            </td>
-            <td />
-          </tr>
-        </tbody>
-      </table>
+        </p>
+        <ul class="grid grid-cols-2 gap-1.5" sm="grid-cols-3">
+          <li
+            v-for="s in [...SLOT_SYMBOLS].reverse()"
+            :key="s"
+            class="flex items-center gap-1.5 border border-gray-200 rounded-xl bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-800"
+          >
+            <span class="h-7 flex shrink-0 gap-0.5">
+              <span v-for="k in 3" :key="k" class="h-7 w-5"><CasinoSlotSymbol :symbol="s" /></span>
+            </span>
+            <span class="ml-auto text-right leading-tight">
+              <span class="block text-sm font-bold tabular-nums">×{{ SLOT_TRIPLE[s] }}</span>
+              <span class="block text-[10px] text-gray-500 tabular-nums">{{ SLOT_WEIGHTS[s] }} %</span>
+            </span>
+          </li>
+          <li class="flex items-center gap-1.5 border border-gray-200 rounded-xl bg-white px-2 py-1 text-xs dark:border-gray-700 dark:bg-gray-800">
+            <span class="h-6 flex gap-0.5">
+              <span v-for="s in SLOT_REFUND" :key="s" class="h-6 w-5"><CasinoSlotSymbol :symbol="s" /></span>
+            </span>
+            <span class="ml-auto text-right font-semibold leading-tight">×2 · {{ t('components.casino.Slots.refund') }}</span>
+          </li>
+        </ul>
+      </div>
       <details class="text-xs text-gray-600 dark:text-gray-300">
         <summary class="min-h-11 flex cursor-pointer items-center">
           {{ t('components.casino.Slots.oddsTitle') }}
@@ -221,3 +301,85 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
     </div>
   </div>
 </template>
+
+<style scoped>
+.cabinet {
+  background: #8f1d3f;
+  border: 4px solid #e8b23a;
+}
+.marquee {
+  background: #5e1029;
+}
+.bulb {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #7a2a43;
+  transition: background 0.1s;
+}
+.bulb-on {
+  background: #ffd34d;
+}
+.window {
+  position: relative;
+  background: #2a0a17;
+  border: 3px solid #e8b23a;
+}
+.window-win {
+  border-color: #fff3b0;
+}
+.reel {
+  background: #fdf6e3;
+}
+.reel-shade {
+  background: linear-gradient(#0000001f, #0000 28%, #0000 72%, #0000001f);
+}
+.strip-blur {
+  filter: blur(1.4px);
+}
+.payline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: #e5334a;
+  opacity: 0.55;
+}
+.lever-btn {
+  position: relative;
+}
+.lever {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lever-ball {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: #e5334a;
+}
+.lever-rod {
+  width: 0.5rem;
+  height: 3.2rem;
+  background: #d8dce2;
+  border-radius: 0.25rem;
+}
+.lever-base {
+  width: 1.6rem;
+  height: 0.8rem;
+  border-radius: 0.4rem;
+  background: #e8b23a;
+}
+.lcd {
+  background: #0c1a12;
+  color: #5eea8a;
+}
+.lcd-jackpot {
+  background: #ffd34d;
+  color: #5e1029;
+  font-weight: 800;
+}
+</style>

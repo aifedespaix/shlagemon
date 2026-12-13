@@ -14,6 +14,8 @@ export type PcSfxKind
     | 'gTap' | 'gMark' | 'gToggle' | 'gSlide' | 'gPush' | 'gWrong' | 'gWin' | 'gLose' | 'gBoom'
     | 'gChessMove' | 'gChessTake' | 'gCoin'
     | 'barClink'
+    | 'slotLever' | 'slotTick' | 'slotStop' | 'slotWin' | 'slotJackpot' | 'slotLose'
+    | 'bjDeal' | 'bjFlip' | 'bjChip' | 'bjWin' | 'bjNatural' | 'bjPush' | 'bjLose'
     | 'stepA' | 'stepB'
 
 type Player = (ctx: BaseAudioContext, dest: AudioNode, volume: number) => void
@@ -343,6 +345,197 @@ const PLAYERS: Record<PcSfxKind, Player> = {
       g: 0.16,
     })
     sweep(ctx, o, 0, 0.03, 6000, 3000, 0.15)
+  },
+  // --- Casino : machine à sous ---
+  // Levier : ressort qui grince, puis « clac » mécanique.
+  slotLever: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    sweep(ctx, o, 0, 0.22, 500, 1500, 0.2, 2)
+    note(ctx, o, {
+      at: 0.22,
+      f: 120,
+      to: 60,
+      d: 0.1,
+      wave: 'square',
+      g: 0.3,
+    })
+    sweep(ctx, o, 0.22, 0.05, 2500, 900, 0.25)
+  },
+  // Cliquetis d'un rouleau qui défile.
+  slotTick: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.1)
+    note(ctx, o, {
+      at: 0,
+      f: 900 * (0.92 + Math.random() * 0.16),
+      to: 500,
+      d: 0.03,
+      wave: 'square',
+      g: 0.06,
+    })
+    sweep(ctx, o, 0, 0.025, 3500, 1800, 0.08)
+  },
+  // Arrêt d'un rouleau : « tok » sec.
+  slotStop: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    note(ctx, o, {
+      at: 0,
+      f: 220,
+      to: 90,
+      d: 0.12,
+      wave: 'sine',
+      g: 0.5,
+    })
+    sweep(ctx, o, 0, 0.05, 2800, 1000, 0.25)
+  },
+  // Petit gain : arpège gai et pièces qui tombent.
+  slotWin: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.6)
+    jingle(ctx, o, [3, 7, 10, 15], 0.09, 'square', 0.1, 0.5)
+    for (let i = 0; i < 6; i++) {
+      note(ctx, o, {
+        at: 0.5 + i * 0.07,
+        f: hz(30 + (i % 3) * 3),
+        d: 0.1,
+        wave: 'triangle',
+        g: 0.14,
+      })
+    }
+  },
+  // Jackpot : fanfare, montée, pluie de pièces.
+  slotJackpot: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 3.6)
+    sweep(ctx, o, 0, 0.7, 300, 3000, 0.25, 1)
+    ;[0, 4, 7, 12, 7, 12, 16, 19].forEach((s, i) => {
+      note(ctx, o, {
+        at: 0.5 + i * 0.12,
+        f: hz(s + 3),
+        d: 0.25,
+        wave: 'square',
+        g: 0.12,
+      })
+      note(ctx, o, {
+        at: 0.5 + i * 0.12,
+        f: hz(s + 15),
+        d: 0.2,
+        wave: 'triangle',
+        g: 0.14,
+      })
+    })
+    for (let i = 0; i < 18; i++) {
+      note(ctx, o, {
+        at: 1.5 + i * 0.1 + Math.random() * 0.04,
+        f: hz(28 + Math.floor(Math.random() * 10)),
+        d: 0.12,
+        wave: 'triangle',
+        g: 0.14,
+      })
+    }
+  },
+  // Perdu : deux notes qui descendent, discrètes.
+  slotLose: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.8)
+    note(ctx, o, {
+      at: 0,
+      f: hz(0),
+      to: hz(-3),
+      d: 0.2,
+      wave: 'triangle',
+      g: 0.2,
+    })
+    note(ctx, o, {
+      at: 0.2,
+      f: hz(-5),
+      to: hz(-12),
+      d: 0.35,
+      wave: 'triangle',
+      g: 0.2,
+    })
+  },
+  // --- Casino : blackjack ---
+  // Carte qui glisse sur le tapis : souffle bref.
+  bjDeal: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    sweep(ctx, o, 0, 0.11, 1200, 5000, 0.3, 0.7)
+    note(ctx, o, {
+      at: 0.1,
+      f: 300,
+      to: 180,
+      d: 0.04,
+      wave: 'sine',
+      g: 0.15,
+    })
+  },
+  // Carte retournée : claquement léger.
+  bjFlip: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    sweep(ctx, o, 0, 0.05, 4000, 2000, 0.3, 0.9)
+    sweep(ctx, o, 0.06, 0.07, 1500, 4500, 0.22, 0.8)
+  },
+  // Jeton posé : « clic » de céramique.
+  bjChip: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    note(ctx, o, {
+      at: 0,
+      f: hz(24),
+      d: 0.05,
+      wave: 'triangle',
+      g: 0.25,
+    })
+    note(ctx, o, {
+      at: 0.03,
+      f: hz(31),
+      d: 0.12,
+      wave: 'sine',
+      g: 0.2,
+    })
+    sweep(ctx, o, 0, 0.03, 5000, 3000, 0.15)
+  },
+  bjWin: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.2)
+    jingle(ctx, o, [0, 4, 7, 12], 0.1, 'triangle', 0.2, 0.5)
+  },
+  // Blackjack naturel : fanfare plus longue.
+  bjNatural: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 2.2)
+    jingle(ctx, o, [0, 4, 7, 12, 16, 19], 0.09, 'square', 0.1, 0.9)
+    for (let i = 0; i < 8; i++) {
+      note(ctx, o, {
+        at: 0.7 + i * 0.08,
+        f: hz(30 + (i % 4) * 2),
+        d: 0.1,
+        wave: 'triangle',
+        g: 0.13,
+      })
+    }
+  },
+  bjPush: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    note(ctx, o, {
+      at: 0,
+      f: hz(2),
+      d: 0.14,
+      wave: 'triangle',
+      g: 0.2,
+    })
+    note(ctx, o, {
+      at: 0.14,
+      f: hz(2),
+      d: 0.2,
+      wave: 'triangle',
+      g: 0.2,
+    })
+  },
+  bjLose: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1)
+    ;[4, 1, -3].forEach((s, i) => {
+      note(ctx, o, {
+        at: i * 0.18,
+        f: hz(s),
+        d: 0.22,
+        wave: 'sawtooth',
+        g: 0.12,
+      })
+    })
   },
   // Pas sur la carte : « toc » sourd + un peu de gravier. B est un cran plus aigu.
   stepA: (ctx, dest, v) => {

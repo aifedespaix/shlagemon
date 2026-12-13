@@ -148,37 +148,44 @@ const totalDollars = computed(() => {
         <h3 class="step-title">
           <span class="step-n">1</span>{{ t('components.casino.Exchange.step1') }}
         </h3>
-        <div class="flex flex-col gap-1.5" role="radiogroup" :aria-label="t('components.casino.Exchange.step1')">
+        <div class="grid grid-cols-2 gap-2" sm="grid-cols-4" role="radiogroup" :aria-label="t('components.casino.Exchange.step1')">
           <button
             v-for="row in ROWS"
             :key="row.id"
             type="button"
             role="radio"
             :aria-checked="side === row.id"
-            class="min-h-14 flex items-center gap-3 border-2 rounded-xl px-3 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-amber-500"
+            class="relative min-h-32 flex flex-col items-center gap-1 border-2 rounded-2xl px-2 py-3 text-center transition focus-visible:outline-2 focus-visible:outline-amber-500"
             :class="side === row.id
               ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40'
               : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 hover:border-amber-300'"
             @click="side = row.id"
           >
-            <span :class="row.icon" class="h-6 w-6 shrink-0" aria-hidden="true" />
-            <span class="min-w-0 flex flex-1 flex-col">
-              <span class="truncate text-sm font-bold">
-                {{ t(`components.casino.Exchange.give.${row.id}`) }}
-                <span
-                  v-if="trend(row.id)"
-                  class="ml-1 text-xs"
-                  :class="trend(row.id) === 'up' ? 'text-emerald-600' : trend(row.id) === 'down' ? 'text-red-600' : 'text-gray-500'"
-                  :title="t(`components.casino.Exchange.trend.${trend(row.id)}`)"
-                >
-                  {{ trend(row.id) === 'up' ? '▲' : trend(row.id) === 'down' ? '▼' : '—' }}
-                  {{ t(`components.casino.Exchange.trend.${trend(row.id)}`) }}
-                </span>
-              </span>
-              <span class="text-xs text-gray-600 dark:text-gray-300">{{ rateText(row.id) }}</span>
+            <span
+              v-if="side === row.id"
+              class="i-mdi:check-circle absolute right-1.5 top-1.5 h-4 w-4 text-amber-500"
+              aria-hidden="true"
+            />
+            <span
+              class="h-11 w-11 flex items-center justify-center rounded-full"
+              :class="side === row.id ? 'bg-emerald-800 text-amber-200' : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200'"
+            >
+              <span :class="row.icon" class="h-6 w-6" aria-hidden="true" />
             </span>
-            <span class="shrink-0 text-right text-sm font-bold tabular-nums">
+            <span class="text-sm font-bold leading-tight">
+              {{ rowLabel(row.id) }}
+            </span>
+            <span class="text-lg font-bold leading-none tabular-nums">
               {{ n(row.id === 'chips' ? casino.chips : casino.owned(row.id)) }}
+            </span>
+            <span class="text-[11px] text-gray-600 leading-tight dark:text-gray-300">{{ rateText(row.id) }}</span>
+            <span
+              v-if="trend(row.id)"
+              class="text-[11px] font-semibold"
+              :class="trend(row.id) === 'up' ? 'text-emerald-600 dark:text-emerald-400' : trend(row.id) === 'down' ? 'text-red-600 dark:text-red-400' : 'text-gray-500'"
+            >
+              {{ trend(row.id) === 'up' ? '▲' : trend(row.id) === 'down' ? '▼' : '—' }}
+              {{ t(`components.casino.Exchange.trend.${trend(row.id)}`) }}
             </span>
           </button>
         </div>

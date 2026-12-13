@@ -3,6 +3,7 @@ fr:
   spinning: Les rouleaux tournent…
   won: 'GAGNÉ : {n} JETONS'
   lost: PERDU. REJOUEZ.
+  jackpot: 'JACKPOT ! {n} JETONS'
   insert: INSÉREZ VOTRE MISE
   stake: Mise
   spin: 'Lancer ({n})'
@@ -19,6 +20,7 @@ en:
   spinning: The reels are spinning…
   won: 'WON: {n} CHIPS'
   lost: LOST. PLAY AGAIN.
+  jackpot: 'JACKPOT! {n} CHIPS'
   insert: INSERT YOUR STAKE
   stake: Stake
   spin: 'Spin ({n})'

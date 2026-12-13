@@ -3330,6 +3330,7 @@ components:
       double: Double
       deal: Deal ({n})
       again: Play again ({n})
+      againDouble: 'Double stake ({n})'
       stake: Stake
       noChips: 'Out of chips: go to the counter'
       outcome:
@@ -3428,6 +3429,7 @@ components:
       spinning: The reels are spinning…
       won: 'WON: {n} CHIPS'
       lost: LOST. PLAY AGAIN.
+      jackpot: 'JACKPOT! {n} CHIPS'
       insert: INSERT YOUR STAKE
       stake: Stake
       spin: Spin ({n})

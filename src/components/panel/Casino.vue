@@ -99,6 +99,14 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
 
 casino.rollDay()
 say('welcome')
+
+/** Précharge les poses : un changement d'humeur ne doit jamais faire clignoter le portrait. */
+onMounted(() => {
+  Object.values(BERNARD_POSES).forEach((pose) => {
+    const img = new Image()
+    img.src = `/characters/${bernardTapiVert.id}/${pose}.webp`
+  })
+})
 </script>
 
 <template>

@@ -3337,6 +3337,7 @@ components:
       double: Doubler
       deal: Distribuer ({n})
       again: Rejouer ({n})
+      againDouble: 'Mise ×2 ({n})'
       stake: Mise
       noChips: 'Plus de jetons : aller au guichet'
       outcome:
@@ -3435,6 +3436,7 @@ components:
       spinning: Les rouleaux tournent…
       won: 'GAGNÉ : {n} JETONS'
       lost: PERDU. REJOUEZ.
+      jackpot: 'JACKPOT ! {n} JETONS'
       insert: INSÉREZ VOTRE MISE
       stake: Mise
       spin: Lancer ({n})
