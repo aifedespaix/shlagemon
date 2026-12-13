@@ -225,6 +225,9 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
 
   /** À appeler régulièrement : reconduit les effets terminés avec le palier choisi. */
   function tick() {
+    // Potions en pause (arène) : aucune reconduction, le stock reste intact.
+    if (dex.effectsSuspended)
+      return
     const batch: ConsumeBatch = { renewed: [], empty: [] }
     for (const stat of AUTO_POTION_STATS) {
       const tier = tiers.value[stat]

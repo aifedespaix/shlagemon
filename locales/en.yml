@@ -111,6 +111,9 @@ components:
         rare: Rare box
         epic: Epic box
         legendary: Legendary box
+    PotionsPaused:
+      label: Potions paused
+      tooltip: In the arena, potions have no effect and their timers are frozen. They resume when you leave.
   audio:
     SettingsModal:
       title: Sound
@@ -6268,6 +6271,7 @@ stores:
   inventory:
     toast:
       item: You obtained {qty} {item} ({category})!
+    potionPausedArena: 'Potions are paused in the arena: keep it for later.'
   shlagedex:
     rarityReached: "{name} reached rarity {rarity}!"
     evolved: "{name} evolved!"

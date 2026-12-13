@@ -91,7 +91,6 @@ function startBattle() {
   })
   if (invalid)
     return
-  dex.clearEffects()
   const team = arena.selections
     .map(id => dex.shlagemons.find(m => m.id === (id || ''))!)
     .map(mon => arena.buildFighter(mon))
@@ -223,6 +222,7 @@ onUnmounted(() => {
 
 <template>
   <div class="relative h-full w-full flex flex-col overflow-hidden">
+    <ArenaPotionsPaused />
     <ArenaResultView
       v-if="arena.result !== 'none' && !showDuel"
       @collect="collectBadge"

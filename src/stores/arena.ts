@@ -33,6 +33,19 @@ export const useArenaStore = defineStore('arena', () => {
    */
   const mainBeforeArena = ref<string | null>(null)
 
+  /**
+   * Tant qu'une arène est ouverte (préparation, combat, résultat), les potions de
+   * stat sont en pause : aucun bonus, minuteurs gelés, auto-renouvellement coupé.
+   * Elles repartent à la fermeture (sortie, victoire, défaite ou rechargement).
+   */
+  watch(() => arenaData.value !== null, (open) => {
+    const dex = useShlagedexStore()
+    if (open)
+      dex.suspendEffects()
+    else
+      dex.resumeEffects()
+  }, { flush: 'sync' })
+
   /** Remet le Shlagémon principal d'avant l'arène, s'il existe encore. */
   function restoreMain() {
     const id = mainBeforeArena.value

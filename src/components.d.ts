@@ -18,6 +18,7 @@ declare module 'vue' {
     ArenaHub: typeof import('./components/arena/Hub.vue')['default']
     ArenaMatchupBadge: typeof import('./components/arena/MatchupBadge.vue')['default']
     ArenaPanel: typeof import('./components/arena/Panel.vue')['default']
+    ArenaPotionsPaused: typeof import('./components/arena/PotionsPaused.vue')['default']
     ArenaResultView: typeof import('./components/arena/ResultView.vue')['default']
     ArenaSelectionModal: typeof import('./components/arena/SelectionModal.vue')['default']
     ArenaTeamBuilder: typeof import('./components/arena/TeamBuilder.vue')['default']

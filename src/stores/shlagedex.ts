@@ -30,6 +30,12 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   const activeShlagemon = ref<DexShlagemon | null>(null)
   const highestLevel = ref(0)
   const effects = ref<ActiveEffect[]>([])
+  /**
+   * Instant où les potions ont été mises en pause (arène) ; `null` = actives.
+   * Persisté : un rechargement en pleine arène reprend les potions à la reconnexion.
+   */
+  const suspendedAt = ref<number | null>(null)
+  const effectsSuspended = computed(() => suspendedAt.value !== null)
   const audio = useAudioStore()
   const disease = useDiseaseStore()
   const equipment = useEquipmentStore()
@@ -118,6 +124,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   const bonusMultiplier = computed(() => 1 + bonusPercent.value / 100)
 
   const xpBonusPercent = computed(() => {
+    if (effectsSuspended.value)
+      return 0
     const effect = effects.value.find(e => e.type === 'xp')
     return effect?.percent || 0
   })
@@ -135,21 +143,29 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   }
 
   const attackBonusPercent = computed(() => {
+    if (effectsSuspended.value)
+      return 0
     const effect = effects.value.find(e => e.type === 'attack')
     return effect?.percent || 0
   })
 
   const defenseBonusPercent = computed(() => {
+    if (effectsSuspended.value)
+      return 0
     const effect = effects.value.find(e => e.type === 'defense')
     return effect?.percent || 0
   })
 
   const vitalityBonusPercent = computed(() => {
+    if (effectsSuspended.value)
+      return 0
     const effect = effects.value.find(e => e.type === 'vitality')
     return effect?.percent || 0
   })
 
   const captureBonusPercent = computed(() => {
+    if (effectsSuspended.value)
+      return 0
     const effect = effects.value.find(e => e.type === 'capture')
     return effect?.percent || 0
   })
@@ -314,11 +330,43 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   }
 
   function cleanupEffects() {
+    // Pendant la pause (arène), le temps ne s'écoule pas : rien n'expire.
+    if (suspendedAt.value !== null)
+      return
     const now = Date.now()
     effects.value.slice().forEach((e) => {
       if (e.expiresAt <= now)
         removeEffect(e.id)
     })
+  }
+
+  /**
+   * Met les potions de stat en pause : leurs bonus tombent à 0 et leur minuteur
+   * est gelé, sans rien supprimer. À appeler à l'entrée en arène.
+   */
+  function suspendEffects() {
+    if (suspendedAt.value !== null)
+      return
+    suspendedAt.value = Date.now()
+    effects.value.forEach(e => e.timeout?.stop?.())
+  }
+
+  /** Reprend les potions : la durée passée en pause est ajoutée à chaque expiration. */
+  function resumeEffects() {
+    const since = suspendedAt.value
+    if (since === null)
+      return
+    const now = Date.now()
+    const delta = Math.max(0, now - since)
+    suspendedAt.value = null
+    effects.value.slice().forEach((e) => {
+      if (e.permanent)
+        return
+      e.expiresAt += delta
+      e.timeout?.stop?.()
+      e.timeout = useTimeoutFn(() => removeEffect(e.id), Math.max(0, e.expiresAt - now)) as Stoppable
+    })
+    cleanupEffects()
   }
 
   function clearEffects() {
@@ -891,6 +939,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   }
 
   return {
+    suspendedAt,
     completionPercent,
     shlagemons,
     activeShlagemon,
@@ -935,6 +984,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     captureBonusPercent,
     clearEffects,
     effects,
+    effectsSuspended,
+    suspendEffects,
+    resumeEffects,
     evolveWithItem,
     removeEffect,
   }
@@ -943,6 +995,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     serializer: shlagedexSerializer,
     afterHydrate(ctx) {
       const store = ctx.store as ReturnType<typeof useShlagedexStore>
+      // Un rechargement ferme l'arène : on rend les potions avant de juger leur expiration.
+      const since = store.suspendedAt as number | null
+      if (since !== null && since !== undefined) {
+        const gap = Math.max(0, Date.now() - since)
+        store.effects.forEach((e) => {
+          if (!e.permanent)
+            e.expiresAt += gap
+        })
+        store.suspendedAt = null
+      }
       const now = Date.now()
       store.effects.slice().forEach((e) => {
         const effect = e as ActiveEffect

@@ -186,6 +186,12 @@ export const useInventoryStore = defineStore('inventory', () => {
       },
     }
 
+    /** En arène, une potion de stat n'a aucun effet : on la garde dans le sac. */
+    const pausedPotion = () => {
+      toast.info(i18n.global.t('stores.inventory.potionPausedArena'))
+      return false
+    }
+
     const typeHandlers: Record<string, (power: number) => boolean> = {
       heal: (p: number) => {
         dex.healActive(p)
@@ -193,26 +199,36 @@ export const useInventoryStore = defineStore('inventory', () => {
         return true
       },
       defense: (p: number) => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
         dex.boostDefense(p, icon, iconClass)
         remove(id)
         return true
       },
       attack: (p: number) => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
         dex.boostAttack(p, icon, iconClass)
         remove(id)
         return true
       },
       vitality: (p: number) => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
         dex.boostVitality(p, icon, iconClass)
         remove(id)
         return true
       },
       capture: (p: number) => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
         dex.boostCapture(p, icon, iconClass)
         remove(id)
         return true
       },
       xp: (p: number) => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
         dex.boostXp(p, icon, iconClass)
         remove(id)
         return true

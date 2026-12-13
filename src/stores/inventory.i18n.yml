@@ -1,6 +1,8 @@
 fr:
+  potionPausedArena: 'Les potions sont en pause en arène : garde-la pour plus tard.'
   toast:
     item: 'Tu obtiens {qty} {item} ({category}) !'
 en:
+  potionPausedArena: 'Potions are paused in the arena: keep it for later.'
   toast:
     item: 'You obtained {qty} {item} ({category})!'

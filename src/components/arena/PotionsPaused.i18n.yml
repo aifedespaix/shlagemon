@@ -1,0 +1,6 @@
+fr:
+  label: Potions en pause
+  tooltip: En arène, les potions n'ont aucun effet et leur durée est gelée. Elles reprennent à la sortie.
+en:
+  label: Potions paused
+  tooltip: In the arena, potions have no effect and their timers are frozen. They resume when you leave.
