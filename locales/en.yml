@@ -1144,8 +1144,23 @@ components:
         misplaced: Present, wrong position
         absent: Not in the combination
       selectSlot: Select a slot
+      hint: Drag or tap a Shlagemon
+      solution: The answer was
+      board: Attempts
+      palette: Available Shlagemons
+      clear: Clear
+      keepGreens: Keep correct
+      keepGreensTip: Reuse the correctly placed Shlagemons from the last attempt
+      legendShort:
+        correct: Right
+        misplaced: Misplaced
+        absent: Absent
     Pairs:
-      attempts: "{n} attempt | {n} attempts"
+      attempts: "{n} try | {n} tries"
+      found: "{n}/{total} pairs"
+      hiddenCard: Card {n}
+      board: Cards
+      shuffle: Shuffle and restart
     masterMind:
       SelectionModal:
         title: Choose a Shlagemon
@@ -6271,7 +6286,7 @@ stores:
   inventory:
     toast:
       item: You obtained {qty} {item} ({category})!
-    potionPausedArena: 'Potions are paused in the arena: keep it for later.'
+    potionPausedArena: "Potions are paused in the arena: keep it for later."
   shlagedex:
     rarityReached: "{name} reached rarity {rarity}!"
     evolved: "{name} evolved!"

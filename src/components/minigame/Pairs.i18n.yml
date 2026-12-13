@@ -1,4 +1,12 @@
 fr:
-  attempts: '{n} tentative | {n} tentatives'
+  attempts: '{n} essai | {n} essais'
+  found: '{n}/{total} paires'
+  hiddenCard: Carte {n}
+  board: Cartes
+  shuffle: Mélanger et recommencer
 en:
-  attempts: '{n} attempt | {n} attempts'
+  attempts: '{n} try | {n} tries'
+  found: '{n}/{total} pairs'
+  hiddenCard: Card {n}
+  board: Cards
+  shuffle: Shuffle and restart

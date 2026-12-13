@@ -15,6 +15,17 @@ fr:
     misplaced: Présent, mauvaise place
     absent: Absent de la combinaison
   selectSlot: Sélectionne une case
+  hint: Glisse ou touche un Shlagémon
+  solution: La solution était
+  board: Tentatives
+  palette: Shlagémons disponibles
+  clear: Effacer
+  keepGreens: Garder les bons
+  keepGreensTip: Reprend les Shlagémons bien placés de la dernière tentative
+  legendShort:
+    correct: Bon
+    misplaced: Mal placé
+    absent: Absent
 en:
   messages:
     - You're getting closer… or not.
@@ -32,3 +43,14 @@ en:
     misplaced: Present, wrong position
     absent: Not in the combination
   selectSlot: Select a slot
+  hint: Drag or tap a Shlagemon
+  solution: The answer was
+  board: Attempts
+  palette: Available Shlagemons
+  clear: Clear
+  keepGreens: Keep correct
+  keepGreensTip: Reuse the correctly placed Shlagemons from the last attempt
+  legendShort:
+    correct: Right
+    misplaced: Misplaced
+    absent: Absent
