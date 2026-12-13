@@ -144,18 +144,8 @@ const dragStyle = computed(() => swipe.dragging.value
         <span class="i-carbon:location-filled h-4 w-4 flex-none text-brand-ink" aria-hidden="true" />
         <span class="truncate text-gray-900 font-semibold dark:text-gray-100">{{ t(zoneStore.current.name) }}</span>
       </div>
-      <UiButton
-        v-if="showBack"
-        variant="tonal"
-        tone="brand"
-        size="sm"
-        native-type="button"
-        class="back-to-scene"
-        @click="layout.backToGame()"
-      >
-        <div :class="isVillage ? 'i-carbon:location-filled' : 'i-carbon:arrow-left'" aria-hidden="true" />
-        {{ isVillage ? t('components.layout.FightStrip.backToVillage') : t('components.layout.FightStrip.backToFight') }}
-      </UiButton>
+      <!-- Desktop: round button over the strip. Mobile: the central button of the app bar sits here, in front of it. -->
+      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" />
       <span v-else aria-hidden="true" />
       <div v-if="objectives.length" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
         <span class="truncate text-gray-500 dark:text-gray-400">{{ t('components.layout.FightStrip.progress') }}</span>
@@ -182,19 +172,8 @@ const dragStyle = computed(() => swipe.dragging.value
         </div>
       </div>
 
-      <!-- Mobile: the central button of the app bar sits here, in front of the strip. -->
-      <UiButton
-        v-if="showBack"
-        variant="tonal"
-        tone="brand"
-        size="sm"
-        native-type="button"
-        class="back-to-scene"
-        @click="layout.backToGame()"
-      >
-        <div :class="isVillage ? 'i-carbon:location-filled' : 'i-carbon:arrow-left'" aria-hidden="true" />
-        {{ isVillage ? t('components.layout.FightStrip.backToVillage') : t('components.layout.FightStrip.backToFight') }}
-      </UiButton>
+      <!-- Desktop: round button over the strip. Mobile: the central button of the app bar sits here, in front of it. -->
+      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" />
       <span v-else aria-hidden="true" />
 
       <div class="side min-w-0 flex flex-row-reverse items-center gap-1.5">

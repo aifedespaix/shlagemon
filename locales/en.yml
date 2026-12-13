@@ -1111,6 +1111,12 @@ components:
       wins: '{n} wins in this zone'
       backToFight: Back to the fight
       backToVillage: Back to the village
+    BackToSceneButton:
+      fight: Back to the fight
+      village: Back to the village
+      ariaFight: Close the map and go back to the fight
+      ariaVillage: Close the map and go back to the village
+      key: Esc
   map:
     ArrowButton:
       prev: Previous
@@ -1982,6 +1988,9 @@ components:
       newZones: '{n} new zone | {n} new zones'
       map: Map
       village: Village
+      openMapShort: Open the map
+      mapAria: Open the map. {zone}, {sub}. Shortcut M
+      progress: '{done} of {total} objectives done'
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map

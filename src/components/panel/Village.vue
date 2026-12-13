@@ -15,7 +15,7 @@ const player = usePlayerStore()
 const interfaceStore = useInterfaceStore()
 const { t } = useI18n()
 const ui = useUIStore()
-const { doneCount, objectives, percent } = useVillageProgress()
+const { doneCount, objectives } = useVillageProgress()
 const { showVillagesOnMap } = storeToRefs(interfaceStore)
 
 const mapRef = ref<InstanceType<typeof VillageMap> | null>(null)
@@ -140,29 +140,7 @@ function leaveVillage() {
     @exit="leaveVillage"
   >
     <!-- Desktop: same header as the fight. Mobile: the zone bar at the bottom, like in the fight. -->
-    <ZoneHeader v-if="!ui.isMobile">
-      <template #left>
-        <UiButton
-          variant="ghost"
-          tone="neutral"
-          size="sm"
-          native-type="button"
-          :aria-label="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
-          @click="leaveVillage"
-        >
-          <div class="i-carbon:arrow-left" aria-hidden="true" />
-          <span class="max-w-40 truncate">{{ attachedZone ? t('components.panel.Village.back', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit') }}</span>
-        </UiButton>
-      </template>
-      <template v-if="objectives.length" #right>
-        <div class="flex items-center gap-1.5 text-[11px]">
-          <span class="font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
-          <span class="h-1 w-10 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-            <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${percent}%` }" />
-          </span>
-        </div>
-      </template>
-    </ZoneHeader>
+    <ZoneHeader v-if="!ui.isMobile" :progress="objectives.length ? { done: doneCount, total: objectives.length } : undefined" />
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"
@@ -179,6 +157,21 @@ function leaveVillage() {
     </div>
     <div v-else class="tiny-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
       <ZoneActions />
+    </div>
+    <!-- Desktop: the way out of the village sits at the bottom, away from the zone bar. -->
+    <div v-if="!ui.isMobile" class="flex flex-none justify-center pb-1">
+      <UiButton
+        variant="tonal"
+        tone="neutral"
+        size="sm"
+        native-type="button"
+        :aria-label="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
+        @click="leaveVillage"
+      >
+        <div class="i-carbon:logout" aria-hidden="true" />
+        <span>{{ t('components.panel.Village.exit') }}</span>
+        <span v-if="attachedZone" class="max-w-48 truncate font-normal opacity-70">· {{ t(attachedZone.name) }}</span>
+      </UiButton>
     </div>
   </LayoutTitledPanel>
 </template>

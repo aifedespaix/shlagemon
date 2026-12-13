@@ -1118,6 +1118,12 @@ components:
       wins: '{n} victoires dans cette zone'
       backToFight: Retour au combat
       backToVillage: Retour au village
+    BackToSceneButton:
+      fight: Retour au combat
+      village: Retour au village
+      ariaFight: Fermer la carte et retourner au combat
+      ariaVillage: Fermer la carte et retourner au village
+      key: Échap
   map:
     ArrowButton:
       prev: Précédent
@@ -1989,6 +1995,9 @@ components:
       newZones: '{n} nouvelle zone | {n} nouvelles zones'
       map: Carte
       village: Village
+      openMapShort: Ouvrir la carte
+      mapAria: Ouvrir la carte. {zone}, {sub}. Raccourci M
+      progress: '{done} objectifs sur {total} accomplis'
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage

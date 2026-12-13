@@ -1,0 +1,12 @@
+fr:
+  fight: Retour au combat
+  village: Retour au village
+  ariaFight: Fermer la carte et retourner au combat
+  ariaVillage: Fermer la carte et retourner au village
+  key: Échap
+en:
+  fight: Back to the fight
+  village: Back to the village
+  ariaFight: Close the map and go back to the fight
+  ariaVillage: Close the map and go back to the village
+  key: Esc

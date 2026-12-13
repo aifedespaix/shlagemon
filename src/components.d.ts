@@ -118,6 +118,7 @@ declare module 'vue' {
     LaboratoryExpeditions: typeof import('./components/laboratory/Expeditions.vue')['default']
     LaboratoryHud: typeof import('./components/laboratory/Hud.vue')['default']
     LanguageSelector: typeof import('./components/LanguageSelector.vue')['default']
+    LayoutBackToSceneButton: typeof import('./components/layout/BackToSceneButton.vue')['default']
     LayoutDrunkOverlay: typeof import('./components/layout/DrunkOverlay.vue')['default']
     LayoutFightStrip: typeof import('./components/layout/FightStrip.vue')['default']
     LayoutGameGrid: typeof import('./components/layout/GameGrid.vue')['default']

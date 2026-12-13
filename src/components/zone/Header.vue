@@ -1,22 +1,18 @@
 <script setup lang="ts">
+defineProps<{ /** Village objectives, shown in the zone button. */ progress?: { done: number, total: number } }>()
+
 /**
  * Zone header of the desktop scenes (fight and village): one glass rail with
- * the zone stepper at the exact same place, whatever the scene. Only the two
- * sides change: the zone dex and victories in a fight, the way back and the
- * progress in a village. On mobile the same stepper lives in the bottom bar.
+ * the zone stepper at the exact same place, whatever the scene. The merged
+ * map / zone button carries the village progress. Leaving a village is done
+ * from the bottom of the village, not from here. On mobile the same stepper
+ * lives in the bottom bar.
  */
 </script>
 
 <template>
   <div class="scene zone-header">
-    <ZoneStepper class="zh-center">
-      <template #left>
-        <slot name="left" />
-      </template>
-      <template #right>
-        <slot name="right" />
-      </template>
-    </ZoneStepper>
+    <ZoneStepper class="zh-center" :progress="progress" />
   </div>
 </template>
 
@@ -24,7 +20,7 @@
 .zone-header {
   display: flex;
   align-items: center;
-  height: 36px;
+  height: 40px;
   flex: none;
   margin: 6px 6px 0;
   padding: 0 6px;

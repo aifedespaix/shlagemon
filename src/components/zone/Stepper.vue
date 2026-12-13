@@ -7,7 +7,12 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
  * ‹ previous zone · current zone (opens the map) · next zone ›.
  * The arrows travel zone by zone, the map is kept for long trips.
  */
-const props = defineProps<{ /** Hides the map button (when the host already offers one). */ compact?: boolean }>()
+const props = defineProps<{
+  /** Hides the map button (when the host already offers one). */
+  compact?: boolean
+  /** Village objectives done, shown in the button (second line + thin bar). */
+  progress?: { done: number, total: number }
+}>()
 const { t } = useI18n()
 const zone = useZoneStore()
 const ui = useUIStore()
@@ -18,12 +23,28 @@ const { prev, next, busy, goPrev, goNext } = useZoneStepper()
 
 /** The arrows only show once a second zone is open. */
 const travelling = computed(() => info.hasMultipleZones)
+const newZones = computed(() => visit.newZoneCount)
+const hasProgress = computed(() => zone.current.type !== 'sauvage' && !!props.progress && props.progress.total > 0)
+const progressPercent = computed(() => hasProgress.value && props.progress
+  ? Math.min(100, Math.round((props.progress.done / props.progress.total) * 100))
+  : 0)
 /** Second line, always present so the stepper keeps the same height in a fight and in a village. */
 const levels = computed(() => zone.current.type === 'sauvage'
   ? `${zone.current.minLevel} - ${zone.current.maxLevel}`
-  : t('components.zone.Stepper.village'))
+  : hasProgress.value && props.progress
+    ? `${t('components.zone.Stepper.village')} · ${props.progress.done}/${props.progress.total}`
+    : t('components.zone.Stepper.village'))
+const mapTip = computed(() => {
+  const base = `${t('components.zone.Stepper.openMapShort')} (M)`
+  return newZones.value > 0
+    ? `${base} · ${t('components.zone.Stepper.newZones', newZones.value)}`
+    : base
+})
+const mapAria = computed(() => t('components.zone.Stepper.mapAria', {
+  zone: t(zone.current.name),
+  sub: levels.value,
+}))
 const canMap = computed(() => ui.displayZonePanel && layout.canOpenMap)
-const newZones = computed(() => visit.newZoneCount)
 /** Desktop only: mobile keeps its own bar button. */
 const showMapButton = computed(() => canMap.value && !ui.isMobile && !props.compact)
 
@@ -82,27 +103,34 @@ function openMap(): void {
     <span v-else class="zs-prev" aria-hidden="true" />
 
     <div class="zs-side zs-left">
-      <!-- Desktop: an explicit, named way to the map, with its shortcut. -->
-      <button
-        v-if="showMapButton"
-        v-tooltip="`${t('components.zone.Stepper.openMap')} (M)`"
-        type="button"
-        class="zs-map text-brand-ink"
-        :aria-label="t('components.zone.Stepper.openMap')"
-        @click="openMap"
-      >
-        <span class="relative flex-none">
-          <span class="i-carbon:map block text-base" aria-hidden="true" />
-          <span v-if="newZones > 0" v-tooltip="t('components.zone.Stepper.newZones', newZones)" class="zs-dot" :aria-label="t('components.zone.Stepper.newZones', newZones)" />
-        </span>
-        <span>{{ t('components.zone.Stepper.map') }}</span>
-        <kbd class="zs-key" aria-hidden="true">M</kbd>
-      </button>
       <slot name="left" />
     </div>
 
+    <!-- Desktop: one button for the map and the zone name: icon, name + detail, shortcut. -->
+    <button
+      v-if="showMapButton"
+      v-tooltip="mapTip"
+      type="button"
+      class="zs-merged"
+      :aria-label="mapAria"
+      @click="openMap"
+    >
+      <span class="relative flex-none">
+        <span class="i-carbon:map block text-base text-brand-ink" aria-hidden="true" />
+        <span v-if="newZones > 0" class="zs-dot" aria-hidden="true" />
+      </span>
+      <span class="min-w-0 flex flex-1 flex-col items-center leading-tight">
+        <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
+        <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
+      </span>
+      <kbd class="zs-key" aria-hidden="true">M</kbd>
+      <span v-if="hasProgress" class="zs-progress" role="progressbar" :aria-valuenow="progress?.done" aria-valuemin="0" :aria-valuemax="progress?.total" :aria-label="t('components.zone.Stepper.progress', { done: progress?.done, total: progress?.total })">
+        <span class="block h-full bg-emerald-500" :style="{ width: `${progressPercent}%` }" />
+      </span>
+    </button>
     <component
       :is="canMap ? 'button' : 'div'"
+      v-else
       v-tooltip="canMap ? t('components.zone.Stepper.openMap') : undefined"
       :type="canMap ? 'button' : undefined"
       class="zs-where min-w-0 flex items-center justify-center gap-1.5 rounded-lg px-1.5"
@@ -110,7 +138,7 @@ function openMap(): void {
       :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
       @click="openMap"
     >
-      <span v-if="canMap && !showMapButton" class="relative flex-none">
+      <span v-if="canMap" class="relative flex-none">
         <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
         <span v-if="newZones > 0" v-tooltip="t('components.zone.Stepper.newZones', newZones)" class="zs-dot" :aria-label="t('components.zone.Stepper.newZones', newZones)" />
       </span>
@@ -217,35 +245,48 @@ function openMap(): void {
 .zs-right {
   justify-content: flex-start;
 }
-.zs-map {
-  flex: none;
+.zs-merged {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.625rem;
+  min-width: 0;
+  max-width: 100%;
   height: 2rem;
-  padding: 0 0.625rem;
+  padding: 0 0.5rem 0 0.625rem;
+  overflow: hidden;
   border-radius: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  background: rgb(var(--brand-500) / 0.16);
+  color: inherit;
+  background: rgb(var(--brand-500) / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(var(--brand-500) / 0.38);
   transition: background-color 0.15s ease;
 }
 @media (hover: hover) {
-  .zs-map:hover {
-    background: rgb(var(--brand-500) / 0.28);
+  .zs-merged:hover {
+    background: rgb(var(--brand-500) / 0.32);
   }
 }
-.zs-map:focus-visible {
+.zs-merged:focus-visible {
   outline: 2px solid rgb(var(--brand-500));
-  outline-offset: 1px;
+  outline-offset: 2px;
+}
+.zs-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgb(var(--brand-500) / 0.25);
 }
 .zs-key {
   padding: 0 0.3rem;
   border-radius: 0.25rem;
   font-family: inherit;
   font-size: 0.6875rem;
+  font-weight: 800;
   line-height: 1.1rem;
-  background: rgb(var(--brand-500) / 0.2);
+  color: rgb(var(--brand-ink));
+  background: rgb(var(--brand-500) / 0.28);
 }
 .zs-dot {
   position: absolute;
@@ -255,7 +296,7 @@ function openMap(): void {
   height: 0.45rem;
   border-radius: 9999px;
   background: rgb(var(--brand-500));
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.9);
+  box-shadow: 0 0 0 2px var(--sc-glass, rgb(255 255 255 / 0.9));
 }
 @media (prefers-reduced-motion: reduce) {
   .zs-step,
