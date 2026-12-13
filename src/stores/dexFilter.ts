@@ -19,6 +19,8 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
   const search = ref('')
   const sortBy = ref<DexSort>('level')
   const sortAsc = ref(false)
+  /** Présentation de la liste : lignes ou tuiles (conservée entre les visites). */
+  const view = useLocalStorage<'list' | 'grid'>('dexView', 'list')
 
   const ascendingSorts: DexSort[] = ['name', 'type', 'date', 'evolution']
   const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
@@ -33,6 +35,7 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
     search,
     sortBy,
     sortAsc,
+    view,
     reset,
     setHydrating,
   }

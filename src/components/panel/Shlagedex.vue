@@ -48,7 +48,7 @@ function open(mon: DexShlagemon | null) {
       </UiButton>
     </template>
     <template #content-top>
-      <div v-if="newCount > 0" class="mb-1">
+      <div v-if="newCount > 0" class="col-span-full mb-1">
         <UiInfo
           color="info"
           class="col-span-2 row-start-3"

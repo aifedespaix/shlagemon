@@ -1935,6 +1935,8 @@ components:
       missingHint: Right-click here to see missing Shlagemons
       sortBy: Sort by
       noResult: No Shlagemon matches your search.
+      viewGrid: Show as grid
+      viewList: Show as list
     MissingModal:
       title: Missing Shlagemons
       none: You have already captured all accessible Shlagemons.
@@ -1946,6 +1948,12 @@ components:
       legendary: Legendary
       implants: '{n} implant levels (Gigafactory)'
       xp: Experience
+      new: New
+      levelShort: Lv
+      rarity: Rarity
+      attack: ATK
+      defense: DEF
+      busy: Busy
     Stats:
       view: View statistic
     XpBar:

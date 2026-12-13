@@ -1,9 +1,21 @@
 fr:
+  new: Nouveau
+  levelShort: Nv
+  rarity: Rareté
+  attack: ATQ
+  defense: DÉF
+  busy: Occupé
   xp: Expérience
   shiny: Shiny
   legendary: Légendaire
   implants: '{n} niveaux d''implants (Giga-Usine)'
 en:
+  new: New
+  levelShort: Lv
+  rarity: Rarity
+  attack: ATK
+  defense: DEF
+  busy: Busy
   xp: Experience
   shiny: Shiny
   legendary: Legendary

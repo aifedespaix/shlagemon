@@ -1,4 +1,6 @@
 fr:
+  viewGrid: Afficher en grille
+  viewList: Afficher en liste
   search: Rechercher
   noResult: Aucun Shlagémon ne correspond à la recherche.
   sortBy: Trier par
@@ -18,6 +20,8 @@ fr:
     legendary: Légendaire
     lineage: Lignée
 en:
+  viewGrid: Show as grid
+  viewList: Show as list
   search: Search
   noResult: No Shlagemon matches your search.
   sortBy: Sort by

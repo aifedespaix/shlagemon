@@ -331,9 +331,18 @@ watch(
             v-model:sort-asc="filter.sortAsc"
             :options="sortOptions"
           />
+          <button
+            v-tooltip="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
+            type="button"
+            class="ml-auto h-8 w-8 flex shrink-0 items-center justify-center border border-slate-400 rounded-lg bg-white text-base text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
+            :aria-label="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
+            @click="filter.view = filter.view === 'grid' ? 'list' : 'grid'"
+          >
+            <div :class="filter.view === 'grid' ? 'i-carbon-list' : 'i-carbon-grid'" aria-hidden="true" />
+          </button>
           <span
             v-tooltip="t('components.shlagemon.ListGeneric.missingHint')"
-            class="ml-auto select-none text-xs font-mono opacity-70"
+            class="select-none text-xs font-mono opacity-70"
             @contextmenu.prevent="useDexMissingModalStore().open()"
           >
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
@@ -367,6 +376,15 @@ watch(
             >
               <div :class="filter.sortAsc ? 'i-carbon-sort-ascending' : 'i-carbon-sort-descending'" aria-hidden="true" />
             </button>
+            <button
+              v-tooltip="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
+              type="button"
+              class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
+              :aria-label="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
+              @click="filter.view = filter.view === 'grid' ? 'list' : 'grid'"
+            >
+              <div :class="filter.view === 'grid' ? 'i-carbon-list' : 'i-carbon-grid'" aria-hidden="true" />
+            </button>
           </template>
           <slot name="header-extra" />
         </div>
@@ -374,9 +392,9 @@ watch(
     </template>
 
     <template #content>
-      <div class="grid grid-cols-1 gap-1">
+      <div class="grid gap-1" :class="filter.view === 'grid' ? 'grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5' : 'grid-cols-1'">
         <slot name="content-top" />
-        <div v-if="isLegendaryBattle" class="col-span-1">
+        <div v-if="isLegendaryBattle" class="col-span-full">
           <UiInfo color="warning">
             <span class="flex items-center gap-2">
               <span class="i-lucide:swords text-base" />
@@ -395,6 +413,8 @@ watch(
           :item="mon.heldItemId ? items[mon.heldItemId] : null"
           :show-checkbox="props.showCheckbox"
           :show-lineage="props.showLineage"
+          :layout="filter.view"
+          :sort-by="filter.sortBy"
           @click="() => handleSelect(mon)"
           @activate="() => handleActivate(mon)"
         />

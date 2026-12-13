@@ -1942,6 +1942,8 @@ components:
       missingHint: Clic droit ici pour voir les Shlagémons manquants
       sortBy: Trier par
       noResult: Aucun Shlagémon ne correspond à la recherche.
+      viewGrid: Afficher en grille
+      viewList: Afficher en liste
     MissingModal:
       title: Shlagémons manquants
       none: Tu as déjà capturé tous les Shlagémons accessibles.
@@ -1953,6 +1955,12 @@ components:
       legendary: Légendaire
       implants: "{n} niveaux d'implants (Giga-Usine)"
       xp: Expérience
+      new: Nouveau
+      levelShort: Nv
+      rarity: Rareté
+      attack: ATQ
+      defense: DÉF
+      busy: Occupé
     Stats:
       view: Voir la statistique
     XpBar:
