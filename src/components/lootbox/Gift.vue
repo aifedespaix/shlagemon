@@ -4,8 +4,8 @@ import IconShlagidiamond from '~/components/icon/Shlagidiamond.vue'
 import IconShlagidolar from '~/components/icon/Shlagidolar.vue'
 import IconShlagpur from '~/components/icon/Shlagpur.vue'
 import { allItems } from '~/data/items'
-import { itemFilter } from '~/utils/itemVisual'
 import { formatCompact } from '~/utils/formatCompact'
+import { itemFilter } from '~/utils/itemVisual'
 
 /**
  * Un cadeau tiré : icône, nom, quantité, rareté écrite en toutes lettres
@@ -122,7 +122,8 @@ const currencyIcon = computed(() => {
 .gift.is-row {
   flex-direction: row;
   width: 100%;
-  min-height: 0;
+  min-height: 44px;
+  flex: none;
   gap: 10px;
   padding: 6px 10px;
   border-width: 2px;

@@ -621,6 +621,7 @@ useEventListener('keydown', (event) => {
     <InventoryWearableItemModal />
     <MultiExpModal />
     <LootboxOpenModal />
+    <InventoryOdorElixirEffect />
     <LoginCalendarModal />
     <PcPlayerBilling />
     <ShlagemonEvolutionModal />

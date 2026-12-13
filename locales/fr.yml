@@ -1019,6 +1019,9 @@ components:
     ItemShortcutModal:
       title: Assigner un raccourci clavier pour cet objet
       pressKey: Appuyez sur une touche pour assigner le raccourci clavier
+    OdorElixirEffect:
+      title: '{name} sent la rareté !'
+      line: 'Rareté {before} → {after} : elle suit désormais le niveau'
     OdorElixirModal:
       title: Choisir le bénéficiaire de {name}
       noAvailable: Aucun Shlagémon n'a besoin de cet élixir.

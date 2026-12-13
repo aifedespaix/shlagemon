@@ -1,0 +1,6 @@
+fr:
+  title: '{name} sent la rareté !'
+  line: 'Rareté {before} → {after} : elle suit désormais le niveau'
+en:
+  title: '{name} smells rare!'
+  line: 'Rarity {before} → {after}: it now follows the level'

@@ -87,6 +87,8 @@ export const treasures: Record<LootRarity, readonly TreasureSlot[]> = {
     treasure(0.7, [1, 1], 'bouteille-pisse'),
     treasure(0.7, [1, 1], 'defibrilateur'),
     treasure(1, [1, 2], 'shlag-potion'),
+    // Fait suivre la rareté du niveau : puissant mais lent à rentabiliser, donc épique.
+    treasure(0.9, [1, 1], 'elixir-odeur'),
     // Anneaux : uniques, écartés une fois possédés.
     treasure(0.8, [1, 1], 'attack-ring'),
     treasure(0.8, [1, 1], 'defense-ring'),
@@ -97,6 +99,7 @@ export const treasures: Record<LootRarity, readonly TreasureSlot[]> = {
     treasure(1, [1, 1], 'master-shlag'),
     treasure(1, [1, 1], 'chromatic-potion'),
     treasure(1, [1, 1], 'shlag-pure-potion'),
+    treasure(0.8, [1, 1], 'fabulous-potion'),
     treasure(1, [1, 1], 'ultra-steroide'),
     treasure(0.8, [1, 1], 'advanced-attack-ring'),
     treasure(0.8, [1, 1], 'advanced-defense-ring'),

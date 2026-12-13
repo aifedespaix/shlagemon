@@ -114,6 +114,7 @@ declare module 'vue' {
     InventoryEvolutionItemModal: typeof import('./components/inventory/EvolutionItemModal.vue')['default']
     InventoryItemCard: typeof import('./components/inventory/ItemCard.vue')['default']
     InventoryItemShortcutModal: typeof import('./components/inventory/ItemShortcutModal.vue')['default']
+    InventoryOdorElixirEffect: typeof import('./components/inventory/OdorElixirEffect.vue')['default']
     InventoryOdorElixirModal: typeof import('./components/inventory/OdorElixirModal.vue')['default']
     InventoryWearableItemIcon: typeof import('./components/inventory/WearableItemIcon.vue')['default']
     InventoryWearableItemModal: typeof import('./components/inventory/WearableItemModal.vue')['default']

@@ -61,7 +61,7 @@ onBeforeUnmount(() => timers.splice(0).forEach(clearTimeout))
     <p class="m-0 text-center text-sm font-bold">
       {{ t('components.lootbox.Recap.summary', { n: props.openings.length }) }}
     </p>
-    <ul class="tiny-scrollbar m-0 max-h-[50vh] flex flex-col list-none gap-1.5 overflow-y-auto p-0" @click="skip">
+    <ul class="recap-list tiny-scrollbar m-0 flex flex-col list-none gap-1.5 overflow-y-auto p-0 pr-1" @click="skip">
       <LootboxGift
         v-for="(g, i) in gifts.slice(0, shown)"
         :key="i"
@@ -80,6 +80,18 @@ onBeforeUnmount(() => timers.splice(0).forEach(clearTimeout))
 </template>
 
 <style scoped>
+/* Liste à hauteur stable : les lignes gardent leur taille (jamais écrasées), la liste défile, les boutons restent visibles. */
+.recap-list {
+  --recap-room: calc(92dvh - 13rem);
+  min-height: min(22rem, var(--recap-room));
+  max-height: var(--recap-room);
+  overscroll-behavior: contain;
+  align-content: flex-start;
+}
+.recap-list > :deep(.gift) {
+  flex: none;
+  min-height: 44px;
+}
 .recap-in {
   animation: recap-in 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }

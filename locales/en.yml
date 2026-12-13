@@ -1012,6 +1012,9 @@ components:
     ItemShortcutModal:
       title: Assign a keyboard shortcut for this item
       pressKey: Press a key to assign the shortcut
+    OdorElixirEffect:
+      title: '{name} smells rare!'
+      line: 'Rarity {before} → {after}: it now follows the level'
     OdorElixirModal:
       title: Choose the recipient of {name}
       noAvailable: No Shlagemon needs this elixir.

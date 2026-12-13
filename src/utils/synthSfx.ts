@@ -27,9 +27,10 @@ export type CaptureSfxKind = 'capThrow' | 'capSuck' | 'capShake1' | 'capShake2' 
  * (the rarity ladder lighting up, one rising note per step), `lootCard` (a
  * gift landing), `lootCollect` (coins, on "Collect"), `lootAll` ("open all"
  * whoosh), `lootTally` (tiny tick for each row of the recap) and `lootBoom`
- * (deep hit under the epic/legendary climax).
+ * (deep hit under the epic/legendary climax). `odorSpray` / `odorAura` are the
+ * Odor Elixir confirmation: a perfume "pshhh" then a rising shimmer.
  */
-export type LootSfxKind = 'lootGrab' | 'lootStep0' | 'lootStep1' | 'lootStep2' | 'lootStep3' | 'lootCard' | 'lootCollect' | 'lootAll' | 'lootTally' | 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary' | 'lootBoom'
+export type LootSfxKind = 'lootGrab' | 'lootStep0' | 'lootStep1' | 'lootStep2' | 'lootStep3' | 'lootCard' | 'lootCollect' | 'lootAll' | 'lootTally' | 'lootTick' | 'lootCharge' | 'lootChargeBig' | 'lootBurst' | 'lootSparkle' | 'lootNormal' | 'lootRare' | 'lootEpic' | 'lootLegendary' | 'lootBoom' | 'odorSpray' | 'odorAura'
 
 interface SynthRecipe {
   /** Start and end frequency of the pitched body (Hz). */
@@ -230,6 +231,8 @@ export const LOOT_GAIN: Record<LootSfxKind, number> = {
   lootEpic: 2.6,
   lootLegendary: 2,
   lootBoom: 1.3,
+  odorSpray: 3,
+  odorAura: 2.6,
 }
 
 /** Vrai pour les sons de loot box (voir `LOOT_GAIN`). */
@@ -416,6 +419,34 @@ const LOOT_PLAYERS: Record<LootSfxKind, (ctx: BaseAudioContext, dest: AudioNode,
     })
     sweep(ctx, o, 0, 0.5, 5000, 300, 0.7, 0.6)
     glitter(ctx, o, 0.05, 0.5, 6, 0.14)
+  },
+  // Élixir d'odeur, 1/2 : un flacon qu'on vaporise (souffle sifflant, deux « pschit »).
+  odorSpray: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    sweep(ctx, o, 0, 0.22, 3200, 7000, 0.5, 0.9)
+    sweep(ctx, o, 0.18, 0.3, 6500, 2500, 0.45, 0.9)
+    note(ctx, o, {
+      at: 0,
+      f: hz(-9),
+      to: hz(-14),
+      d: 0.12,
+      wave: 'sine',
+      g: 0.2,
+    })
+  },
+  // Élixir d'odeur, 2/3 : l'effet prend, arpège montant et nappe scintillante.
+  odorAura: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.3)
+    jingle(ctx, o, [0, 4, 7, 12], 0.09, 'triangle', 0.26, 0.6)
+    note(ctx, o, {
+      at: 0.05,
+      f: hz(-12),
+      to: hz(0),
+      d: 0.7,
+      wave: 'sine',
+      g: 0.3,
+    })
+    glitter(ctx, o, 0.25, 0.7, 6, 0.14)
   },
   // Commun : deux notes sobres.
   lootNormal: (ctx, dest, v) => {

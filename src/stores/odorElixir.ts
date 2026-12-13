@@ -9,6 +9,9 @@ import { useShlagedexStore } from './shlagedex'
 export const useOdorElixirStore = defineStore('odorElixir', () => {
   const current = ref<Item | null>(null)
   const isVisible = ref(false)
+  /** Dernier usage réussi : pilote le retour visuel et sonore (`OdorElixirEffect`). */
+  const lastUse = ref<{ key: number, monId: string, baseId: string, isShiny: boolean, name: string, before: number, after: number } | null>(null)
+  let seq = 0
   const dex = useShlagedexStore()
   const inventory = useInventoryStore()
   const usage = useItemUsageStore()
@@ -30,7 +33,17 @@ export const useOdorElixirStore = defineStore('odorElixir', () => {
   function useOn(mon: DexShlagemon) {
     if (!current.value)
       return false
+    const before = mon.rarity
     dex.applyOdorElixir(mon)
+    lastUse.value = {
+      key: ++seq,
+      monId: mon.id,
+      baseId: mon.base.id,
+      isShiny: !!mon.isShiny,
+      name: mon.base.name,
+      before,
+      after: mon.rarity,
+    }
     inventory.remove(current.value.id)
     usage.markUsed(current.value.id)
     close()
@@ -40,6 +53,7 @@ export const useOdorElixirStore = defineStore('odorElixir', () => {
   return {
     current,
     isVisible,
+    lastUse,
     availableMons,
     open,
     close,
