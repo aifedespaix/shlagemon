@@ -64,10 +64,26 @@ vi.mock('../src/stores/dojo', () => ({
       : null)),
     remainingMs: vi.fn(() => 0),
     progressRatio: vi.fn(() => 0),
+    costFor: vi.fn(() => 0),
+    now: 0,
     startTraining: vi.fn(() => ({ ok: true })),
     completeIfDue: vi.fn(() => false),
     collect: vi.fn(),
-    byMonId: {},
+    get byMonId() {
+      return running.value
+        ? {
+            m1: {
+              monId: 'm1',
+              status: 'running',
+              fromRarity: 1,
+              targetRarity: 2,
+              points: 1,
+              startedAt: 0,
+              endsAt: 1,
+            },
+          }
+        : {}
+    },
   }),
 }))
 
@@ -165,8 +181,8 @@ describe('dojo dialog flow', () => {
     const wrapper = mountDojo()
     await nextTick()
     const flow = wrapper.findComponent(PoiDialogFlow)
-    await wrapper.findComponent(DialogBox).find('button').trigger('click')
-    await nextTick()
+    // Avec un entraînement en cours, l'écran s'ouvre directement sur le contenu.
+    expect(flow.vm.phase).toBe('content')
     ;(wrapper.vm as any).selected = mon
     await nextTick()
     ;(flow.vm as any).finish()

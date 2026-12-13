@@ -1,0 +1,8 @@
+fr:
+  price: Prix
+  wins: '≈ {n} victoire dans ta meilleure zone | ≈ {n} victoires dans ta meilleure zone'
+  missing: 'Il te manque {amount}'
+en:
+  price: Price
+  wins: '≈ {n} win in your best zone | ≈ {n} wins in your best zone'
+  missing: 'You are {amount} short'

@@ -1,0 +1,38 @@
+fr:
+  steps:
+    choose:
+      title: Choisis un Shlagémon
+      text: 'Il se met au repos pendant l''entraînement : il ne peut plus se battre, mais tes autres Shlagémons le peuvent.'
+    set:
+      title: Règle les points de rareté
+      text: Fais glisser la jauge. Chaque point dure 1 minute et se paie en Shlagidolars.
+    collect:
+      title: Récupère-le plus fort
+      text: 'À la fin, sa rareté monte et toutes ses statistiques de base augmentent. Ses PV sont rendus.'
+  rarity:
+    title: À quoi sert la rareté ?
+    text: 'C''est un multiplicateur de statistiques. Un Shlagémon de rareté 1 a les stats de base ×1, un de rareté 100 les a ×2.'
+  price:
+    title: Combien ça coûte ?
+    text: 'Chaque point coûte plus cher que le précédent. Le prix se compte en victoires de ta meilleure zone, il reste donc toujours à ta portée.'
+    at: 'Rareté {rarity}'
+    wins: '{n} victoire | {n} victoires'
+en:
+  steps:
+    choose:
+      title: Pick a Shlagémon
+      text: 'It rests during training: it cannot fight, but your other Shlagémons can.'
+    set:
+      title: Set the rarity points
+      text: Drag the gauge. Each point takes 1 minute and is paid in Shlagidollars.
+    collect:
+      title: Take it back stronger
+      text: 'When done, its rarity goes up and all its base stats increase. Its HP are restored.'
+  rarity:
+    title: What is rarity for?
+    text: 'It is a stat multiplier. A rarity 1 Shlagémon has base stats ×1, a rarity 100 one has them ×2.'
+  price:
+    title: How much does it cost?
+    text: 'Each point costs more than the previous one. The price is counted in wins of your best zone, so it always stays within reach.'
+    at: 'Rarity {rarity}'
+    wins: '{n} win | {n} wins'

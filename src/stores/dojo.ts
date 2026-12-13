@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
+import { DOJO_POINT_DURATION_MS, dojoCost } from '~/utils/dojo'
+import { useWildLevelStore } from './wildLevel'
 
 /**
  * Parameters for a dojo training job.
@@ -18,20 +20,15 @@ export interface DojoTrainingJob {
   status: 'running' | 'completed'
 }
 
-const COST_A = 1000
-const COST_B = 10000 ** (1 / 98)
-
 /**
- * Compute the total training cost for increasing rarity.
+ * Prix total d'un entraînement (voir `~/utils/dojo`).
  *
- * @param rarity Current rarity before training.
- * @param points Desired rarity points.
+ * @param rarity Rareté avant l'entraînement.
+ * @param points Points de rareté visés.
+ * @param highestWildLevel Niveau max de la meilleure zone sauvage débloquée.
  */
-export function dojoTrainingCost(rarity: number, points: number): number {
-  const r = Math.max(1, rarity)
-  const k = Math.max(0, points)
-  const cost = COST_A * COST_B ** (r - 1) * (COST_B ** k - 1) / (COST_B - 1)
-  return Math.ceil(cost)
+export function dojoTrainingCost(rarity: number, points: number, highestWildLevel?: number): number {
+  return dojoCost(rarity, points, highestWildLevel)
 }
 
 interface HydratedDojoStore {
@@ -44,6 +41,12 @@ export const useDojoStore = defineStore('dojo', () => {
   const byMonId = ref<Record<string, DojoTrainingJob | undefined>>({})
   const game = useGameStore()
   const dex = useShlagedexStore()
+  const wildLevel = useWildLevelStore()
+
+  /** Prix d'un entraînement, selon la meilleure zone débloquée. */
+  function costFor(rarity: number, points: number): number {
+    return dojoCost(rarity, points, wildLevel.highestWildLevel)
+  }
   /** Current timestamp used to compute progress for running jobs. */
   const now = ref<number>(Date.now())
 
@@ -92,7 +95,7 @@ export const useDojoStore = defineStore('dojo', () => {
     const capped = Math.min(points, 100 - fromRarity)
     if (capped < 1)
       return { ok: false as const, reason: 'invalid_points' as const }
-    const cost = dojoTrainingCost(fromRarity, capped)
+    const cost = costFor(fromRarity, capped)
     if (game.shlagidolar < cost)
       return { ok: false as const, reason: 'insufficient_funds' as const }
     game.addShlagidolar(-cost)
@@ -101,7 +104,7 @@ export const useDojoStore = defineStore('dojo', () => {
     byMonId.value[monId] = {
       monId,
       startedAt,
-      endsAt: startedAt + capped * 60_000,
+      endsAt: startedAt + capped * DOJO_POINT_DURATION_MS,
       fromRarity,
       points: capped,
       targetRarity: Math.min(100, fromRarity + capped),
@@ -151,6 +154,7 @@ export const useDojoStore = defineStore('dojo', () => {
 
   return {
     byMonId,
+    costFor,
     getJob,
     isTraining,
     remainingMs,

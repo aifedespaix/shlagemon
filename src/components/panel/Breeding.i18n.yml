@@ -20,6 +20,10 @@ fr:
       - 'Je n’ai pas fait les choses à moitié : voilà l’œuf !'
       - 'Je lui ai mis tout le paquet… résultat : un œuf bien chaud.'
       - Rempli de bonheur… et voilà un œuf en cadeau !
+    running:
+      - "Ne t'inquiète pas, tes Shlagémons sont entre de bonnes mains. Les œufs arrivent !"
+      - Ça travaille dur ici… reviens vite chercher tes œufs.
+      - 'Les parents sont occupés, mais ils ne se plaignent pas. Enfin, pas trop.'
   selectMon: Choisir un Shlagémon
   changeSelected: Changer {name}
   selected: Shlagémon sélectionné
@@ -34,6 +38,7 @@ fr:
     payAndStart: Payer & lancer
     changeMon: Changer de Shlagémon
     collectEgg: Récupérer l'œuf
+    collectAll: Tout récupérer ({count})
   toast:
     started: Élevage lancé !
     finished: '{name} a pondu un œuf, vous pouvez le récupérer dès maintenant.'
@@ -46,6 +51,11 @@ fr:
     changeParent: Changer de parent
     collectEgg: Récupérer l'œuf
     normanCareMessage: Message rassurant de Norman
+  jobs: Élevages en cours
+  emptyJobs: Aucun élevage en cours
+  emptyJobsHint: 'Confie un parent à Norman : il te rendra un œuf de même rareté, à couver au poulailler.'
+  collectHint: Les œufs récupérés vont dans la boîte à œufs du poulailler.
+
 en:
   title: Breeding
   exit: Leave the breeding center
@@ -68,6 +78,10 @@ en:
       - "I didn't do things halfway: here's the egg!"
       - 'I stuffed it completely… result: a nice warm egg.'
       - "Filled with happiness… and here's an egg as a gift!"
+    running:
+      - "Don't worry, your Shlagémons are in good hands. Eggs are coming!"
+      - Hard at work in here… come back soon for your eggs.
+      - "The parents are busy, but they're not complaining. Well, not much."
   selectMon: Choose a Shlagémon
   changeSelected: Change {name}
   selected: Selected Shlagémon
@@ -82,6 +96,7 @@ en:
     payAndStart: Pay & start
     changeMon: Change Shlagémon
     collectEgg: Collect egg
+    collectAll: Collect all ({count})
   toast:
     started: Breeding started!
     finished: '{name} laid an egg, you can collect it now.'
@@ -94,3 +109,7 @@ en:
     changeParent: Change parent
     collectEgg: Collect egg
     normanCareMessage: Reassuring message from Norman
+  jobs: Ongoing breedings
+  emptyJobs: No breeding in progress
+  emptyJobsHint: 'Hand a parent to Norman: he will give you back an egg of the same rarity, to incubate at the henhouse.'
+  collectHint: Collected eggs go into the henhouse egg box.

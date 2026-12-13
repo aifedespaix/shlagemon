@@ -1285,12 +1285,14 @@ components:
         minute: minute
         minutes: minutes
         remaining: Temps restant
-        endsAt: Se termine à {time}
+        endsAt: fin à {time}
+        value: '{n} minute | {n} minutes'
       cta:
         payAndStart: Payer & lancer
         trainingRunning: Entraînement en cours
         changeMon: Changer de Shlagémon
         collect: Récupérer le Shlagémon
+        collectAll: Tout récupérer ({count})
       toast:
         started: Entraînement lancé !
         finished: Entraînement terminé ! Récupère ton Shlagémon.
@@ -1304,6 +1306,31 @@ components:
       outro:
         running: Ton Shlagémon s'entraîne. Reviens plus tard pour voir les résultats.
         idle: Aucun entraînement en cours. Reviens quand tu veux renforcer tes Shlagémons.
+      during:
+        unselected:
+          - Le chemin de la perfection commence par un premier pas. Choisis ton disciple.
+          - Un Shlagémon qui s'entraîne est un Shlagémon qui sent plus fort.
+        selected:
+          - '{shlagemon_name} a du potentiel. Règle ses points, et que la sueur coule.'
+          - Chaque point de rareté, c'est une minute de souffrance pour {shlagemon_name}.
+        running:
+          - Tes disciples transpirent. C'est bon signe.
+          - La patience est la plus puante des vertus.
+        completed:
+          - Un de tes disciples a fini. Viens le récupérer, il a changé.
+          - L'entraînement est terminé. L'odeur de la victoire flotte dans l'air.
+      how: Comment ça marche ?
+      newTraining: Nouvel entraînement
+      change: Changer {name}
+      changeShort: Changer
+      level: Niv. {n}
+      plan: Points d'entraînement
+      quick: Raccourcis de points
+      maxAffordable: Max abordable (+{n})
+      toMax: Jusqu'à 100
+      jobs: Entraînements en cours
+      emptyJobs: Aucun entraînement en cours
+      emptyJobsHint: Un point de rareté prend une minute. Tu peux entraîner plusieurs Shlagémons en même temps.
     Breeding:
       name: Élevage
       introDialog: Bienvenue au centre d'élevage. Choisis le Shlagémon à reproduire.
@@ -1323,6 +1350,7 @@ components:
         seeEgg: Voir l'œuf
         changeMon: Changer de Shlagémon
         collectEgg: Récupérer l'œuf
+        collectAll: Tout récupérer ({count})
       toast:
         started: Élevage lancé !
         finished: '{name} a pondu un œuf, vous pouvez le récupérer dès maintenant.'
@@ -1359,7 +1387,15 @@ components:
           - 'Je n’ai pas fait les choses à moitié : voilà l’œuf !'
           - 'Je lui ai mis tout le paquet… résultat : un œuf bien chaud.'
           - Rempli de bonheur… et voilà un œuf en cadeau !
+        running:
+          - Ne t'inquiète pas, tes Shlagémons sont entre de bonnes mains. Les œufs arrivent !
+          - Ça travaille dur ici… reviens vite chercher tes œufs.
+          - Les parents sont occupés, mais ils ne se plaignent pas. Enfin, pas trop.
       changeSelected: Changer {name}
+      jobs: Élevages en cours
+      emptyJobs: Aucun élevage en cours
+      emptyJobsHint: 'Confie un parent à Norman : il te rendra un œuf de même rareté, à couver au poulailler.'
+      collectHint: Les œufs récupérés vont dans la boîte à œufs du poulailler.
     Shlagedex:
       new: Vous avez {n} nouveau Shlagémon | Vous avez {n} nouveaux Shlagémons
     Laboratory:
@@ -1888,6 +1924,10 @@ components:
       navigation: Navigation par onglets
     Modal:
       close: Fermer
+    CostBlock:
+      price: Prix
+      wins: ≈ {n} victoire dans ta meilleure zone | ≈ {n} victoires dans ta meilleure zone
+      missing: Il te manque {amount}
   village:
     ZoneActions:
       shop: Magasin
@@ -2678,6 +2718,64 @@ components:
         rare: rare
         epic: épique
         legendary: légendaire
+  breeding:
+    Composer:
+      title: Nouvel élevage
+      parent: Le parent
+      choose: Choisir le parent
+      change: Changer {name}
+      level: Niv. {n}
+      eggPlaceholder: Œuf
+      sameRarity: même rareté
+      hatch: Éclot en ≈ {n} min
+      explain: Norman couve ton Shlagémon, puis te rend un œuf de l'espèce de base de sa lignée, avec la même rareté que lui. Il faut ensuite le faire éclore au poulailler. Un seul élevage à la fois par type d'œuf.
+      typeBusy: "Un élevage de ce type d'œuf est déjà en cours : récupère-le d'abord, ou choisis un parent d'un autre type."
+      start: Payer et lancer l'élevage
+    JobRow:
+      progress: Progression de l'élevage
+      ready: Œuf prêt
+      remaining: Reste {time}
+      endsAt: prêt à {time}
+      rarity: Rareté {value}
+      collect: Récupérer
+      collectLabel: Récupérer l'œuf de {name}
+  dojo:
+    HowItWorks:
+      steps:
+        choose:
+          title: Choisis un Shlagémon
+          text: "Il se met au repos pendant l'entraînement : il ne peut plus se battre, mais tes autres Shlagémons le peuvent."
+        set:
+          title: Règle les points de rareté
+          text: Fais glisser la jauge. Chaque point dure 1 minute et se paie en Shlagidolars.
+        collect:
+          title: Récupère-le plus fort
+          text: À la fin, sa rareté monte et toutes ses statistiques de base augmentent. Ses PV sont rendus.
+      rarity:
+        title: À quoi sert la rareté ?
+        text: C'est un multiplicateur de statistiques. Un Shlagémon de rareté 1 a les stats de base ×1, un de rareté 100 les a ×2.
+      price:
+        title: Combien ça coûte ?
+        text: Chaque point coûte plus cher que le précédent. Le prix se compte en victoires de ta meilleure zone, il reste donc toujours à ta portée.
+        at: Rareté {rarity}
+        wins: '{n} victoire | {n} victoires'
+    JobRow:
+      progress: Progression de l'entraînement
+      ready: Entraînement terminé
+      remaining: Reste {time}
+      endsAt: fin à {time}
+      points: '{n} point | {n} points'
+      collect: Récupérer
+      collectLabel: Récupérer {name}
+    RarityGauge:
+      current: 'Rareté actuelle : {n}'
+      after: 'Après : {n}'
+      label: Rareté visée
+      valueText: de {from} à {to}
+      boost: 'Puissance de base : ×{from} → ×{to}'
+    StatsCompare:
+      title: Ce que tu gagnes
+      hint: Statistiques de base, avant le niveau. La barre va jusqu'à la valeur de la rareté 100.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -4673,7 +4771,7 @@ data:
         title: Élevage
         banner: François Filou y voit un « assistanat reproductif ». Il a quand même pris trois œufs.
         p1: L'élevage du Village Cassos-Land produit un œuf à partir d'un de tes Shlagémons. L'œuf est du type principal du parent et garde sa rareté.
-        p2: 'Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100.'
+        p2: "Le prix se compte en victoires dans ta meilleure zone sauvage, et grimpe vite avec la rareté : {wins1} victoires à rareté 1, {wins50} à rareté 50, {wins100} à rareté 100. L'écran affiche toujours le prix exact."
         p3: L'élevage dure {minutes} minutes. Ensuite, il faut encore attendre l'éclosion, d'autant plus longue que l'œuf est rare.
       cybercafe:
         title: Cybercafé

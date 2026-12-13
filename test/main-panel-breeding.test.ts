@@ -59,6 +59,9 @@ vi.mock('../src/stores/breeding', () => ({
     ensureSelectionFromJobs: vi.fn(),
     byType: {},
     selectedMon: null,
+    allJobs: [],
+    isTypeBusy: () => false,
+    setSelected: vi.fn(),
     activeEggType: null,
     typingText: '',
     get activeJob() {
@@ -144,14 +147,12 @@ describe('main panel breeding', () => {
     expect(panel.current).toBe('breeding')
   })
 
-  it('renders two columns with Norman image and typing animation', async () => {
+  it('shows Norman and his line in the content phase', async () => {
     const wrapper = mountBreeding()
     const flow = wrapper.findComponent(PoiDialogFlow)
     ;(flow.vm as any).phase = 'content'
     await nextTick()
-    const grids = wrapper.findAll('.area-grid')
-    expect(grids.length).toBe(1)
     expect(wrapper.html()).toContain('/characters/norman')
-    expect(wrapper.find('.typing').exists()).toBe(true)
+    expect(wrapper.text()).toContain('typing')
   })
 })

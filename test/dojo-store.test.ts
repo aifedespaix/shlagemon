@@ -12,8 +12,10 @@ describe('dojo store', () => {
   })
 
   it('computes cost correctly', () => {
-    expect(dojoTrainingCost(1, 1)).toBe(1000)
-    expect(dojoTrainingCost(99, 1)).toBe(10000000)
+    // Zone 85 : une victoire rapporte 2^17. Le premier point coûte 2 victoires, le 99e en coûte 60.
+    expect(dojoTrainingCost(1, 1, 85)).toBe(2 * 2 ** 17)
+    expect(dojoTrainingCost(99, 1, 85)).toBe(60 * 2 ** 17)
+    expect(dojoTrainingCost(50, 0, 85)).toBe(0)
   })
 
   it('starts, completes and collects a training job', () => {

@@ -50,7 +50,7 @@ vi.mock('../src/stores/game', () => ({
   }),
 }))
 
-const getJob = vi.fn(() => null)
+const getJob = vi.fn<() => any>(() => null)
 vi.mock('../src/stores/breeding', () => ({
   useBreedingStore: () => ({
     byType: {},
@@ -63,6 +63,14 @@ vi.mock('../src/stores/breeding', () => ({
     completeIfDue: vi.fn(),
     ensureSelectionFromJobs: vi.fn(),
     selectedMon: null,
+    get allJobs() {
+      const j = getJob()
+      return j
+        ? [j]
+        : []
+    },
+    isTypeBusy: () => false,
+    setSelected: vi.fn(),
     activeEggType: null,
     typingText: 'Confie moi un de tes Shlagémons, je vais l\'ensemencer avec tendresse et amour !',
     get activeJob() {
@@ -211,7 +219,15 @@ describe('breeding dialog flow', () => {
   })
 
   it('completes a job and shows running outro message', async () => {
-    getJob.mockReturnValue({ status: 'running' })
+    getJob.mockReturnValue({
+      status: 'running',
+      type: 'feu',
+      rarity: 1,
+      monId: 'm1',
+      parentId: 'm1',
+      startedAt: 0,
+      endsAt: 1,
+    })
     const wrapper = mountBreeding()
     await nextTick()
     // Skip intro

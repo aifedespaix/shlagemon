@@ -1,0 +1,16 @@
+fr:
+  progress: Progression de l'entraînement
+  ready: Entraînement terminé
+  remaining: 'Reste {time}'
+  endsAt: 'fin à {time}'
+  points: '{n} point | {n} points'
+  collect: Récupérer
+  collectLabel: Récupérer {name}
+en:
+  progress: Training progress
+  ready: Training done
+  remaining: '{time} left'
+  endsAt: 'ends at {time}'
+  points: '{n} point | {n} points'
+  collect: Collect
+  collectLabel: Collect {name}

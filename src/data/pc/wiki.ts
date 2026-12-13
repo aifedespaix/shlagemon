@@ -5,7 +5,7 @@ import { etronMuscle } from '~/data/characters/etron-muscle'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { FIGHTS_BEFORE_KING } from '~/stores/zoneProgress'
 import { DRINK_DURATION_MS, MAX_DRUNK_LEVEL } from '~/utils/barRound'
-import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
+import { BREEDING_DURATION_MS, breedingWins } from '~/utils/breeding'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
 import { ETRC_FEE } from '~/utils/etronCoin'
 import { KING_RARITY_GAP } from '~/utils/trainerRoster'
@@ -51,9 +51,9 @@ export const pcArticles: readonly PcArticle[] = [
   article('battle', bavardella, 3),
   article('breeding', filou, 3, {
     minutes: BREEDING_DURATION_MS / 60_000,
-    cost1: breedingCost(1),
-    cost50: breedingCost(50),
-    cost100: breedingCost(100),
+    wins1: breedingWins(1),
+    wins50: breedingWins(50),
+    wins100: breedingWins(100),
   }),
   article('cybercafe', balkanaille, 3, {
     minutes: DRINK_DURATION_MS / 60_000,

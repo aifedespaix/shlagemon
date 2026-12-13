@@ -2,7 +2,7 @@ import type { EggType } from './egg'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { useIntervalFn } from '@vueuse/core'
 import { defineStore } from 'pinia'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
@@ -10,6 +10,7 @@ import { findRootAncestorId } from '~/utils/shlagemon-ancestor'
 import { useEggBoxStore } from './eggBox'
 import { useGameStore } from './game'
 import { useShlagedexStore } from './shlagedex'
+import { useWildLevelStore } from './wildLevel'
 
 export interface BreedingJob {
   readonly type: EggType
@@ -46,6 +47,17 @@ export const useBreedingStore = defineStore('breeding', () => {
   const game = useGameStore()
   const eggBox = useEggBoxStore()
   const dex = useShlagedexStore()
+  const wildLevel = useWildLevelStore()
+
+  /** Prix d'un élevage pour une rareté, selon la meilleure zone débloquée. */
+  function costFor(rarity: number): number {
+    return breedingCost(rarity, wildLevel.highestWildLevel)
+  }
+
+  /** Un Shlagémon peut être confié si aucun élevage de son type d'œuf n'est en cours. */
+  function isTypeBusy(mon: DexShlagemon): boolean {
+    return Boolean(state.byType[mon.base.types[0].id as EggType])
+  }
 
   /** ================= Getters sélection / jobs actifs ================== */
   const allJobs = computed<BreedingJob[]>(() =>
@@ -86,7 +98,7 @@ export const useBreedingStore = defineStore('breeding', () => {
   const selectedCost = computed<number>(() => {
     const mon = selectedMon.value
     return mon
-      ? breedingCost(mon.rarity)
+      ? costFor(mon.rarity)
       : 0
   })
 
@@ -124,32 +136,6 @@ export const useBreedingStore = defineStore('breeding', () => {
 
   const durationMin = Math.round(BREEDING_DURATION_MS / 60000)
 
-  const typingText = computed<string>(() => {
-    const { t, tm } = i18n.global
-    const pickIndex = (key: string, fallback = 0): number => {
-      const arr = tm(key)
-      return Array.isArray(arr) && arr.length > 0
-        ? Math.floor(Math.random() * arr.length)
-        : fallback
-    }
-
-    if (isCompletedSelected.value) {
-      const base = 'components.panel.Breeding.during.completed'
-      const i = pickIndex(base)
-      return t(`${base}.${i}`)
-    }
-
-    if (!selectedMon.value) {
-      return t('components.panel.Breeding.during.unselected')
-    }
-
-    const base = 'components.panel.Breeding.during.selected'
-    const i = pickIndex(base)
-    return t(`${base}.${i}`, {
-      shlagemon_name: t(selectedMon.value.base.name),
-    })
-  })
-
   /** ================= Helpers par type (existant) ====================== */
   function getJob(type: EggType): BreedingJob | null {
     return state.byType[type] ?? null
@@ -182,22 +168,13 @@ export const useBreedingStore = defineStore('breeding', () => {
     state.selectedMonId = mon?.id ?? null
   }
 
-  /** Aligne la sélection sur le job actif (utile quand on ouvre l’écran). */
-  function ensureSelectionFromJobs(): void {
-    if (!activeJob.value)
-      return
-    if (state.selectedMonId !== activeJob.value.monId) {
-      state.selectedMonId = activeJob.value.monId
-    }
-  }
-
   function start(mon: DexShlagemon): boolean {
     const { t } = i18n.global
     const type = mon.base.types[0].id as EggType
     if (state.byType[type])
       return false
 
-    const cost = breedingCost(mon.rarity)
+    const cost = costFor(mon.rarity)
     if (game.shlagidolar < cost)
       return false
 
@@ -213,7 +190,7 @@ export const useBreedingStore = defineStore('breeding', () => {
       status: 'running',
     }
     dex.setBusy(mon.id, true)
-    setSelected(mon) // verrou visuel
+    setSelected(null) // le formulaire est prêt pour un autre élevage
     toast.success(t('components.panel.Breeding.toast.started'))
     return true
   }
@@ -271,7 +248,7 @@ export const useBreedingStore = defineStore('breeding', () => {
     const type = mon.base.types[0].id as EggType
     if (state.byType[type])
       return false
-    return game.shlagidolar >= breedingCost(mon.rarity)
+    return game.shlagidolar >= costFor(mon.rarity)
   })
 
   const canCollectSelected = computed<boolean>(() => isCompletedSelected.value)
@@ -301,15 +278,6 @@ export const useBreedingStore = defineStore('breeding', () => {
     notifyCompleted()
   }, 1000)
 
-  // À chaque changement de jobs, on s’assure que la sélection colle au job actif.
-  watch(
-    () => state.byType,
-    () => {
-      ensureSelectionFromJobs()
-    },
-    { deep: true, immediate: true },
-  )
-
   return {
     // state
     byType: state.byType,
@@ -331,9 +299,10 @@ export const useBreedingStore = defineStore('breeding', () => {
     selectedProgress,
     selectedProgressPercent,
     durationMin,
-    typingText,
 
     // helpers par type
+    costFor,
+    isTypeBusy,
     getJob,
     isRunning,
     remainingMs,
@@ -341,7 +310,6 @@ export const useBreedingStore = defineStore('breeding', () => {
 
     // actions
     setSelected,
-    ensureSelectionFromJobs,
     start,
     startSelected,
     completeIfDue,

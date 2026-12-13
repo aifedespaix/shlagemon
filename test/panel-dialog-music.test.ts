@@ -51,6 +51,9 @@ vi.mock('../src/stores/breeding', () => ({
     completeIfDue: vi.fn(),
     ensureSelectionFromJobs: vi.fn(),
     selectedMon: null,
+    allJobs: [],
+    isTypeBusy: () => false,
+    setSelected: vi.fn(),
     activeEggType: null,
     typingText: '',
     get activeJob() {
@@ -85,6 +88,8 @@ vi.mock('../src/stores/dojo', () => ({
     getJob: vi.fn(),
     remainingMs: vi.fn(),
     progressRatio: vi.fn(),
+    costFor: vi.fn(() => 0),
+    now: 0,
     startTraining: vi.fn(),
     completeIfDue: vi.fn(),
     byMonId: {},

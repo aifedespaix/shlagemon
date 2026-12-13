@@ -1,0 +1,16 @@
+fr:
+  progress: Progression de l'élevage
+  ready: Œuf prêt
+  remaining: 'Reste {time}'
+  endsAt: 'prêt à {time}'
+  rarity: 'Rareté {value}'
+  collect: Récupérer
+  collectLabel: Récupérer l'œuf de {name}
+en:
+  progress: Breeding progress
+  ready: Egg ready
+  remaining: '{time} left'
+  endsAt: 'ready at {time}'
+  rarity: 'Rarity {value}'
+  collect: Collect
+  collectLabel: Collect the egg of {name}

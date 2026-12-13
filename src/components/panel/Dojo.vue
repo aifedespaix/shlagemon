@@ -1,17 +1,89 @@
 <script setup lang="ts">
-import type { DojoTrainingJob } from '~/stores/dojo'
 import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { computed, onMounted, ref, watch } from 'vue'
 import { glandhi } from '~/data/characters/glandhi'
-import { dojoTrainingCost, useDojoStore } from '~/stores/dojo'
+import { dojoDurationMs, dojoTrainingWins, MAX_RARITY } from '~/utils/dojo'
 
 const panel = useMainPanelStore()
 const dojo = useDojoStore()
 const game = useGameStore()
 const dex = useShlagedexStore()
 const busyIds = useBusyShlagemonIds()
-const { t } = useI18n()
+const { t, tm, locale } = useI18n()
+
+const selected = ref<DexShlagemon | null>(null)
+const selectorOpen = ref(false)
+const howOpen = ref(false)
+/** Rareté d'arrivée choisie avec la jauge. */
+const target = ref(1)
+
+const current = computed(() => selected.value?.rarity ?? 1)
+const maxed = computed(() => current.value >= MAX_RARITY)
+const safeMax = computed(() => Math.max(0, MAX_RARITY - current.value))
+const points = computed(() => maxed.value
+  ? 0
+  : Math.min(safeMax.value, Math.max(1, target.value - current.value)))
+const cost = computed(() => dojo.costFor(current.value, points.value))
+const wins = computed(() => dojoTrainingWins(current.value, points.value))
+const durationMin = computed(() => Math.round(dojoDurationMs(points.value) / 60_000))
+const endsAt = computed(() => new Date(dojo.now + dojoDurationMs(points.value)))
+const canStart = computed(() => Boolean(selected.value) && points.value >= 1 && cost.value <= game.shlagidolar)
+
+/** Plus grand nombre de points que le portefeuille permet de payer d'un coup. */
+const affordablePoints = computed(() => {
+  if (!selected.value)
+    return 0
+  let best = 0
+  for (let k = 1; k <= safeMax.value; k++) {
+    if (dojo.costFor(current.value, k) > game.shlagidolar)
+      break
+    best = k
+  }
+  return best
+})
+
+const QUICK = [1, 5, 10, 25] as const
+
+const timeFormatter = computed(() => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }))
+
+/** Tri : terminés d'abord, puis par heure de fin. */
+const jobs = computed(() => Object.values(dojo.byMonId)
+  .filter((j): j is NonNullable<typeof j> => Boolean(j))
+  .sort((a, b) => Number(b.status === 'completed') - Number(a.status === 'completed') || a.endsAt - b.endsAt))
+const readyJobs = computed(() => jobs.value.filter(j => j.status === 'completed'))
+
+const introFactory = computed(() => (jobs.value.length ? undefined : createIntro))
+
+function monOf(id: string): DexShlagemon | null {
+  return dex.shlagemons.find(m => m.id === id) ?? null
+}
+
+/** Réplique de Glandhi selon la situation, tirée une fois par changement d'état. */
+const quipState = computed(() => {
+  if (readyJobs.value.length)
+    return 'completed'
+  if (selected.value)
+    return 'selected'
+  if (jobs.value.length)
+    return 'running'
+  return 'unselected'
+})
+const quip = ref('')
+watch(quipState, () => {
+  const base = `components.panel.Dojo.during.${quipState.value}`
+  const lines = tm(base)
+  const list = Array.isArray(lines)
+    ? lines
+    : []
+  const i = list.length
+    ? Math.floor(Math.random() * list.length)
+    : 0
+  quip.value = t(`${base}.${i}`, {
+    shlagemon_name: selected.value
+      ? t(selected.value.base.name)
+      : '',
+  })
+}, { immediate: true })
 
 function onExit() {
   panel.showVillage()
@@ -33,32 +105,8 @@ function createIntro(next: () => void): DialogNode[] {
   ]
 }
 
-const selected = ref<DexShlagemon | null>(null)
-const selectorOpen = ref(false)
-const points = ref<number>(1)
-const clamp = (val: number, min: number, max: number): number => Math.min(max, Math.max(min, val))
-const safeMax = computed<number>(() => (selected.value
-  ? Math.max(1, 100 - selected.value.rarity)
-  : 1))
-
-const base = computed<number>(() => selected.value ? selected.value.rarity : 0)
-
-const targetValue = computed<number>({
-  get: () => clamp(base.value + points.value, base.value, base.value + safeMax.value),
-  set: (target: number) => {
-    const delta = target - base.value
-    points.value = clamp(Math.round(delta), 0, safeMax.value)
-  },
-})
-
-const job = computed(() => (selected.value
-  ? dojo.getJob(selected.value.id)
-  : null))
-const isRunning = computed<boolean>(() => job.value?.status === 'running')
-const isCompleted = computed<boolean>(() => job.value?.status === 'completed')
-
 function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  const key = isRunning.value ? 'running' : 'idle'
+  const key = jobs.value.length ? 'running' : 'idle'
   return [
     {
       id: 'outro',
@@ -74,93 +122,35 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
   ]
 }
 
-function openSelector() {
-  if (isRunning.value)
-    return
-  selectorOpen.value = true
-}
-
-watch(selected, () => {
-  points.value = 1
-})
-
-const cost = computed<number>(() => (selected.value
-  ? dojoTrainingCost(selected.value.rarity, clamp(points.value, 1, safeMax.value))
-  : 0))
-const durationMin = computed<number>(() => clamp(points.value, 1, safeMax.value))
-
-const remaining = computed<number>(() => {
-  if (!job.value)
-    return 0
-  return Math.max(0, Math.ceil((job.value.endsAt - dojo.now) / 1000))
-})
-const progress = computed<number>(() => {
-  if (!job.value)
-    return 0
-  const total = job.value.endsAt - job.value.startedAt
-  const elapsed = Math.max(0, dojo.now - job.value.startedAt)
-  return total > 0
-    ? Math.min(100, Math.max(0, (elapsed / total) * 100))
-    : 0
-})
-
-const remainingLabel = computed<string>(() => {
-  const s = remaining.value
-  const m = Math.floor(s / 60)
-  const r = s % 60
-  return `${m}:${String(r).padStart(2, '0')}`
-})
-
-onMounted(() => {
-  if (selected.value)
-    return
-  const job = Object.values(dojo.byMonId).find(Boolean) as DojoTrainingJob | undefined
-  if (job) {
-    const mon = dex.shlagemons.find(m => m.id === job.monId) ?? null
-    selected.value = mon
-  }
-})
-
 function selectMon(mon: DexShlagemon) {
   selected.value = mon
+  target.value = Math.min(MAX_RARITY, mon.rarity + 1)
   selectorOpen.value = false
 }
 
-function setPointsFromSlider(val: number) {
-  targetValue.value = val
+function addPoints(n: number) {
+  target.value = Math.min(MAX_RARITY, current.value + n)
 }
-function setPointsFromNumber(val: number | string) {
-  const n = typeof val === 'string'
-    ? Number(val)
-    : val
-  targetValue.value = Number.isFinite(n)
-    ? Math.trunc(n as number)
-    : base.value
-}
-/** Raccourcis +/- via clavier pour affiner rapidement */
 
 function start() {
-  if (!selected.value)
+  const mon = selected.value
+  if (!mon || !canStart.value)
     return
-  dojo.startTraining(selected.value.id, selected.value.rarity, points.value)
-}
-
-function collect() {
-  if (!selected.value)
-    return
-  if (dojo.collect(selected.value.id))
+  const res = dojo.startTraining(mon.id, mon.rarity, points.value)
+  if (res.ok)
     selected.value = null
 }
 
-/** === A11y IDs ========================================================== */
-const ids = {
-  title: 'dojo-title',
-  slider: 'dojo-points-slider',
-  number: 'dojo-points-number',
-  cost: 'dojo-cost',
-  duration: 'dojo-duration',
-  progress: 'dojo-progress',
-} as const
+function collect(monId: string) {
+  dojo.collect(monId)
+}
+
+function collectAll() {
+  for (const job of readyJobs.value)
+    dojo.collect(job.monId)
+}
+
+defineExpose({ selected })
 </script>
 
 <template>
@@ -168,147 +158,244 @@ const ids = {
     :title="t('components.panel.Dojo.title')"
     :exit-text="t('components.panel.Dojo.exit')"
     :character="glandhi"
-    :create-intro="createIntro"
+    :create-intro="introFactory"
     :create-outro="createOutro"
     :play-character-track="false"
     @exit="onExit"
   >
     <template #default>
-      <div class="min-h-0 w-full flex-1">
-        <div class="h-full flex flex-1 flex-col items-center justify-center">
-          <UiButton v-if="!selected" type="primary" class="aspect-square w-24" @click="openSelector">
-            {{ t('components.panel.Dojo.selectMon') }}
-          </UiButton>
+      <div class="dojo tiny-scrollbar h-full min-h-0 w-full flex-1 overflow-y-auto">
+        <div class="dojo__grid mx-auto max-w-5xl gap-3 p-1">
+          <div class="dojo__quip flex items-start gap-2">
+            <UiCharacterQuip class="min-w-0 flex-1" :character="glandhi" :text="quip" />
+            <UiButton
+              variant="ghost"
+              tone="neutral"
+              size="md"
+              native-type="button"
+              :aria-label="t('components.panel.Dojo.how')"
+              @click="howOpen = true"
+            >
+              <div class="i-carbon-help" aria-hidden="true" />
+            </UiButton>
+          </div>
 
-          <UiAdaptiveDisplayer v-else class="w-full flex-1 gap-3 md:gap-4">
-            <div class="flex-1 overflow-hidden">
-              <DojoMonPreview
-                v-if="selected"
-                :mon="selected"
-                :points="points"
-                :show-preview="!isCompleted"
-                class="h-full w-full"
-                @click="openSelector"
+          <div class="dojo__col">
+            <!-- Shlagémon à entraîner -->
+            <section class="flex flex-col gap-3 border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800" style="order: 1" aria-labelledby="dojo-mon">
+              <h3 id="dojo-mon" class="text-sm font-bold">
+                {{ t('components.panel.Dojo.newTraining') }}
+              </h3>
+              <button
+                type="button"
+                class="min-h-20 flex items-center gap-3 border rounded-xl p-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-brand-600"
+                :class="selected
+                  ? 'border-gray-200 bg-gray-50 hover:border-brand-600 dark:border-gray-600 dark:bg-gray-900'
+                  : 'justify-center border-dashed border-gray-400 hover:border-brand-600 dark:border-gray-500'"
+                :aria-label="selected ? t('components.panel.Dojo.change', { name: t(selected.base.name) }) : t('components.panel.Dojo.selectMon')"
+                @click="selectorOpen = true"
+              >
+                <template v-if="selected">
+                  <span class="h-16 w-16 flex shrink-0"><ShlagemonImage :id="selected.base.id" :alt="t(selected.base.name)" :shiny="selected.isShiny" class="h-full w-full object-contain" /></span>
+                  <span class="min-w-0 flex flex-1 flex-col">
+                    <span class="truncate font-bold">{{ t(selected.base.name) }}</span>
+                    <span class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
+                      <ShlagemonRarity :rarity="selected.rarity" small />
+                      {{ t('components.panel.Dojo.level', { n: selected.lvl }) }}
+                    </span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-1 text-xs text-brand-ink font-semibold">
+                    {{ t('components.panel.Dojo.changeShort') }}
+                    <span class="i-mdi:swap-horizontal h-4 w-4" aria-hidden="true" />
+                  </span>
+                </template>
+                <template v-else>
+                  <span class="i-carbon:add-large h-6 w-6 text-gray-500 dark:text-gray-400" aria-hidden="true" />
+                  <span class="text-sm font-semibold">{{ t('components.panel.Dojo.selectMon') }}</span>
+                </template>
+              </button>
+
+              <p v-if="selected && maxed" class="rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200" role="status">
+                {{ t('components.panel.Dojo.rarity.limitReached') }}
+              </p>
+              <DojoRarityGauge
+                v-else-if="selected"
+                :current="current"
+                :target="Math.max(target, current + 1)"
+                @update:target="target = $event"
               />
-            </div>
+            </section>
 
-            <div class="min-w-0 w-full flex flex-1 flex-col justify-center gap-3">
-              <div class="flex flex-1 flex-col justify-center overflow-hidden">
-                <DojoTrainingSetup
-                  v-if="!isRunning"
-                  :points="points"
-                  :max-points="safeMax"
-                  :cost="cost"
-                  :duration-min="durationMin"
-                  :shlagidolar="game.shlagidolar"
-                  :ids="ids"
-                  @slider-input="setPointsFromSlider"
-                  @number-input="setPointsFromNumber"
-                />
-
-                <DojoTrainingProgress
-                  v-if="job"
-                  :is-running="isRunning"
-                  :is-completed="isCompleted"
-                  :progress="progress"
-                  :remaining-label="remainingLabel"
-                  :ids="{ progress: ids.progress }"
-                />
-              </div>
-            </div>
-          </UiAdaptiveDisplayer>
-
-          <div v-if="selected && !job" class="w-full p-2">
-            <UiSlider
-              v-model="targetValue"
-              :min="base"
-              :max="base + safeMax"
-              :step="1"
-              unit=" points"
-              :origin="0"
-              name="points slider"
-              :format="val => `+${val - base}`"
-              @change="setPointsFromNumber"
+            <DojoStatsCompare
+              v-if="selected && !maxed"
+              style="order: 3"
+              :current="current"
+              :target="Math.max(target, current + 1)"
             />
           </div>
+
+          <div class="dojo__col">
+            <!-- Réglage, prix, lancement -->
+            <section
+              v-if="selected && !maxed"
+              class="flex flex-col gap-3 border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
+              style="order: 2"
+              aria-labelledby="dojo-plan"
+            >
+              <header class="flex items-baseline justify-between gap-2">
+                <h3 id="dojo-plan" class="text-sm font-bold">
+                  {{ t('components.panel.Dojo.plan') }}
+                </h3>
+                <span class="text-lg font-bold tabular-nums">+{{ points }}</span>
+              </header>
+
+              <div class="flex flex-wrap gap-1.5" role="group" :aria-label="t('components.panel.Dojo.quick')">
+                <UiButton
+                  v-for="n in QUICK"
+                  :key="n"
+                  variant="tonal"
+                  tone="neutral"
+                  size="sm"
+                  native-type="button"
+                  :disabled="n > safeMax"
+                  @click="addPoints(n)"
+                >
+                  +{{ n }}
+                </UiButton>
+                <UiButton
+                  variant="tonal"
+                  tone="brand"
+                  size="sm"
+                  native-type="button"
+                  :disabled="affordablePoints < 1 || (affordablePoints === points)"
+                  @click="addPoints(affordablePoints)"
+                >
+                  {{ t('components.panel.Dojo.maxAffordable', { n: affordablePoints }) }}
+                </UiButton>
+                <UiButton
+                  variant="tonal"
+                  tone="neutral"
+                  size="sm"
+                  native-type="button"
+                  :disabled="points === safeMax"
+                  @click="addPoints(safeMax)"
+                >
+                  {{ t('components.panel.Dojo.toMax') }}
+                </UiButton>
+              </div>
+
+              <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
+                <dt class="text-gray-600 dark:text-gray-300">
+                  {{ t('components.panel.Dojo.duration.label') }}
+                </dt>
+                <dd class="text-right tabular-nums">
+                  {{ t('components.panel.Dojo.duration.value', { n: durationMin }, durationMin) }}
+                  <span class="text-xs text-gray-600 dark:text-gray-300">· {{ t('components.panel.Dojo.duration.endsAt', { time: timeFormatter.format(endsAt) }) }}</span>
+                </dd>
+              </dl>
+
+              <UiCostBlock :amount="cost" :wins="wins" :budget="game.shlagidolar" />
+
+              <UiButton variant="plain" tone="brand" size="lg" block native-type="button" :disabled="!canStart" @click="start">
+                {{ t('components.panel.Dojo.cta.payAndStart') }}
+              </UiButton>
+            </section>
+
+            <section
+              v-else-if="!selected"
+              class="border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
+              style="order: 2"
+            >
+              <DojoHowItWorks />
+            </section>
+
+            <!-- Entraînements en cours -->
+            <section class="flex flex-col gap-2" style="order: 4" aria-labelledby="dojo-jobs">
+              <header class="min-h-9 flex items-center gap-2">
+                <h3 id="dojo-jobs" class="text-sm font-bold">
+                  {{ t('components.panel.Dojo.jobs') }}
+                </h3>
+                <span v-if="jobs.length" class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold tabular-nums dark:bg-gray-800">
+                  {{ jobs.length }}
+                </span>
+                <UiButton
+                  v-if="readyJobs.length > 1"
+                  class="ml-auto"
+                  variant="plain"
+                  tone="brand"
+                  size="sm"
+                  native-type="button"
+                  @click="collectAll"
+                >
+                  {{ t('components.panel.Dojo.cta.collectAll', { count: readyJobs.length }) }}
+                </UiButton>
+              </header>
+              <ul v-if="jobs.length" class="flex flex-col gap-2">
+                <DojoJobRow
+                  v-for="job in jobs"
+                  :key="job.monId"
+                  :job="job"
+                  :mon="monOf(job.monId)"
+                  :progress="dojo.progressRatio(job.monId)"
+                  :seconds="Math.ceil(dojo.remainingMs(job.monId) / 1000)"
+                  :clock="timeFormatter.format(new Date(job.endsAt))"
+                  @collect="collect(job.monId)"
+                />
+              </ul>
+              <div v-else class="flex flex-col items-center gap-1 border border-gray-300 rounded-xl border-dashed p-4 text-center text-gray-600 dark:border-gray-600 dark:text-gray-300">
+                <span class="i-carbon-timer h-8 w-8 opacity-40" aria-hidden="true" />
+                <p class="text-sm font-semibold">
+                  {{ t('components.panel.Dojo.emptyJobs') }}
+                </p>
+                <p class="text-xs">
+                  {{ t('components.panel.Dojo.emptyJobsHint') }}
+                </p>
+              </div>
+            </section>
+          </div>
         </div>
-      </div>
 
-      <!-- Sélecteur -->
-      <ShlagemonSelectModal
-        v-model="selectorOpen"
-        :title="t('components.panel.Dojo.selectMon')"
-        :disabled-ids="busyIds"
-        @select="selectMon"
-      />
-    </template>
-    <template #footer>
-      <div class="w-full flex justify-end gap-1 md:flex-nowrap md:justify-end">
-        <UiButton
-          v-if="selected && !job"
-          :disabled="cost > game.shlagidolar || points < 1 || (safeMax === 1 && points === 1)"
-          type="primary"
-          class="flex flex-1 flex-wrap items-center gap-1"
-          @click="start"
-        >
-          {{ t('components.panel.Dojo.cta.payAndStart') }}
-          <UiCurrencyAmount :amount="cost" currency="shlagidolar" />
-        </UiButton>
-
-        <UiButton
-          v-if="isCompleted"
-          type="primary"
-          variant="outline"
-          class="flex items-center gap-1"
-          @click="collect"
-        >
-          {{ t('components.panel.Dojo.cta.collect') }}
-        </UiButton>
+        <ShlagemonSelectModal
+          v-model="selectorOpen"
+          :title="t('components.panel.Dojo.selectMon')"
+          :disabled-ids="busyIds"
+          @select="selectMon"
+        />
+        <UiModal v-model="howOpen" :title="t('components.panel.Dojo.how')" size="md">
+          <DojoHowItWorks />
+        </UiModal>
       </div>
     </template>
   </PanelPoiDialogFlow>
 </template>
 
 <style scoped>
-/* Slider moderne — reste purgeable côté UnoCSS grâce aux utilitaires utilisés ailleurs */
-.dojo-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(34, 197, 94, 0.9), rgba(34, 197, 94, 0.5));
-  outline: none;
+.dojo {
+  container-type: inline-size;
+  container-name: dojo;
 }
-.dojo-slider::-webkit-slider-runnable-track,
-.dojo-slider::-moz-range-track {
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: transparent;
+.dojo__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
 }
-.dojo-slider::-webkit-slider-thumb,
-.dojo-slider::-moz-range-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 9999px;
-  background: white;
-  border: 2px solid rgb(34 197 94);
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
-  cursor: pointer;
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.2s ease;
+/* Étroit : les colonnes disparaissent et les blocs se rangent selon `order`. */
+.dojo__col {
+  display: contents;
 }
-.dojo-slider::-webkit-slider-thumb:focus,
-.dojo-slider::-webkit-slider-thumb:active,
-.dojo-slider::-moz-range-thumb:focus,
-.dojo-slider::-moz-range-thumb:active {
-  transform: scale(1.05);
-  box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
-}
-/* Dark */
-:where(html.dark) .dojo-slider {
-  background: linear-gradient(90deg, rgba(34, 197, 94, 0.8), rgba(34, 197, 94, 0.35));
+@container dojo (min-width: 42rem) {
+  .dojo__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .dojo__quip {
+    grid-column: 1 / -1;
+  }
+  .dojo__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
 }
 </style>

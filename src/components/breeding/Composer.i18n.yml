@@ -1,0 +1,24 @@
+fr:
+  title: Nouvel élevage
+  parent: Le parent
+  choose: Choisir le parent
+  change: Changer {name}
+  level: Niv. {n}
+  eggPlaceholder: Œuf
+  sameRarity: même rareté
+  hatch: 'Éclot en ≈ {n} min'
+  explain: "Norman couve ton Shlagémon, puis te rend un œuf de l'espèce de base de sa lignée, avec la même rareté que lui. Il faut ensuite le faire éclore au poulailler. Un seul élevage à la fois par type d'œuf."
+  typeBusy: "Un élevage de ce type d'œuf est déjà en cours : récupère-le d'abord, ou choisis un parent d'un autre type."
+  start: Payer et lancer l'élevage
+en:
+  title: New breeding
+  parent: The parent
+  choose: Choose the parent
+  change: Change {name}
+  level: Lv. {n}
+  eggPlaceholder: Egg
+  sameRarity: same rarity
+  hatch: 'Hatches in ≈ {n} min'
+  explain: 'Norman nurses your Shlagémon, then gives back an egg of the base species of its lineage, with the same rarity. You then hatch it at the henhouse. Only one breeding at a time per egg type.'
+  typeBusy: 'A breeding of this egg type is already running: collect it first, or pick a parent of another type.'
+  start: Pay and start breeding

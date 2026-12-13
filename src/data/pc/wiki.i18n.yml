@@ -41,7 +41,7 @@ fr:
     title: Élevage
     banner: François Filou y voit un « assistanat reproductif ». Il a quand même pris trois œufs.
     p1: L'élevage du Village Cassos-Land produit un œuf à partir d'un de tes Shlagémons. L'œuf est du type principal du parent et garde sa rareté.
-    p2: 'Le prix grimpe vite avec la rareté : {cost1} Shlagidolars à rareté 1, {cost50} à rareté 50, {cost100} à rareté 100.'
+    p2: "Le prix se compte en victoires dans ta meilleure zone sauvage, et grimpe vite avec la rareté : {wins1} victoires à rareté 1, {wins50} à rareté 50, {wins100} à rareté 100. L'écran affiche toujours le prix exact."
     p3: "L'élevage dure {minutes} minutes. Ensuite, il faut encore attendre l'éclosion, d'autant plus longue que l'œuf est rare."
   cybercafe:
     title: Cybercafé
@@ -98,7 +98,7 @@ en:
     title: Breeding
     banner: François Filou calls it "reproductive handouts". He still took three eggs.
     p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
-    p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
+    p2: 'The price is counted in wins in your best wild zone and climbs fast with rarity: {wins1} wins at rarity 1, {wins50} at rarity 50, {wins100} at rarity 100. The screen always shows the exact price.'
     p3: 'Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.'
   cybercafe:
     title: Cybercafé

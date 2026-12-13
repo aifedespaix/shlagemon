@@ -1,0 +1,12 @@
+fr:
+  current: 'Rareté actuelle : {n}'
+  after: 'Après : {n}'
+  label: Rareté visée
+  valueText: 'de {from} à {to}'
+  boost: 'Puissance de base : ×{from} → ×{to}'
+en:
+  current: 'Current rarity: {n}'
+  after: 'After: {n}'
+  label: Target rarity
+  valueText: 'from {from} to {to}'
+  boost: 'Base power: ×{from} → ×{to}'

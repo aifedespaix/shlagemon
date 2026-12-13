@@ -21,7 +21,8 @@ fr:
     minute: minute
     minutes: minutes
     remaining: Temps restant
-    endsAt: Se termine à {time}
+    value: '{n} minute | {n} minutes'
+    endsAt: 'fin à {time}'
   progress: Progression
   status:
     running: Entraînement en cours
@@ -31,10 +32,37 @@ fr:
     changeMon: Changer de Shlagémon
     trainingRunning: Entraînement en cours
     collect: Récupérer le Shlagémon
+    collectAll: Tout récupérer ({count})
   toast:
     started: Entraînement lancé !
     finished: Entraînement terminé ! Récupère ton Shlagémon.
     collected: Shlagémon récupéré ! Rareté améliorée.
+  during:
+    unselected:
+      - Le chemin de la perfection commence par un premier pas. Choisis ton disciple.
+      - "Un Shlagémon qui s'entraîne est un Shlagémon qui sent plus fort."
+    selected:
+      - '{shlagemon_name} a du potentiel. Règle ses points, et que la sueur coule.'
+      - "Chaque point de rareté, c'est une minute de souffrance pour {shlagemon_name}."
+    running:
+      - "Tes disciples transpirent. C'est bon signe."
+      - La patience est la plus puante des vertus.
+    completed:
+      - 'Un de tes disciples a fini. Viens le récupérer, il a changé.'
+      - "L'entraînement est terminé. L'odeur de la victoire flotte dans l'air."
+  how: Comment ça marche ?
+  newTraining: Nouvel entraînement
+  change: Changer {name}
+  changeShort: Changer
+  level: Niv. {n}
+  plan: Points d'entraînement
+  quick: Raccourcis de points
+  maxAffordable: 'Max abordable (+{n})'
+  toMax: Jusqu'à 100
+  jobs: Entraînements en cours
+  emptyJobs: Aucun entraînement en cours
+  emptyJobsHint: Un point de rareté prend une minute. Tu peux entraîner plusieurs Shlagémons en même temps.
+
 en:
   title: Dojo
   exit: Leave the dojo
@@ -58,7 +86,8 @@ en:
     minute: minute
     minutes: minutes
     remaining: Remaining time
-    endsAt: Ends at {time}
+    value: '{n} minute | {n} minutes'
+    endsAt: 'ends at {time}'
   progress: Progress
   status:
     running: Training in progress
@@ -68,7 +97,33 @@ en:
     changeMon: Change Shlagémon
     trainingRunning: Training in progress
     collect: Retrieve Shlagémon
+    collectAll: Collect all ({count})
   toast:
     started: Training started!
     finished: Training finished! Retrieve your Shlagémon.
     collected: Shlagémon retrieved! Rarity improved.
+  during:
+    unselected:
+      - The path to perfection starts with a first step. Pick your disciple.
+      - A Shlagémon that trains is a Shlagémon that smells stronger.
+    selected:
+      - '{shlagemon_name} has potential. Set its points and let the sweat flow.'
+      - 'Each rarity point is one minute of suffering for {shlagemon_name}.'
+    running:
+      - "Your disciples are sweating. That's a good sign."
+      - Patience is the smelliest of virtues.
+    completed:
+      - 'One of your disciples is done. Come and get it, it has changed.'
+      - Training is over. The smell of victory is in the air.
+  how: How does it work?
+  newTraining: New training
+  change: Change {name}
+  changeShort: Change
+  level: Lv. {n}
+  plan: Training points
+  quick: Point shortcuts
+  maxAffordable: 'Max affordable (+{n})'
+  toMax: Up to 100
+  jobs: Ongoing trainings
+  emptyJobs: No training in progress
+  emptyJobsHint: One rarity point takes one minute. You can train several Shlagémons at once.

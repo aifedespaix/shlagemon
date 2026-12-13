@@ -1,34 +1,63 @@
 /**
- * Utilities for Shlagémon breeding mechanics.
+ * Utilitaires de l'élevage (centre d'élevage de Norman).
+ *
+ * Le prix d'un élevage se compte en victoires, pas en Shlagidolars bruts :
+ * une victoire sauvage rapporte `2^(niveau max de la zone / 5)`, donc le prix
+ * en argent suit la meilleure zone débloquée, exactement comme les implants de
+ * la Giga-Usine. Un œuf coûte toujours le même effort, de l'arrivée au centre
+ * (zone 65) jusqu'à la fin du jeu.
  */
 
-/**
- * Fixed duration for a breeding attempt in milliseconds.
- */
+/** Durée fixe d'un élevage, en millisecondes. */
 export const BREEDING_DURATION_MS = 300_000
-// export const BREEDING_DURATION_MS = 300_000
+
+/** Victoires pour un œuf de rareté 1. */
+export const BREEDING_MIN_WINS = 5
+
+/** Victoires supplémentaires pour un œuf de rareté 100 (courbe cubique). */
+export const BREEDING_EXTRA_WINS = 595
 
 /**
- * Base cost applied to a rarity 1 breeding attempt.
+ * Niveau max de la meilleure zone sauvage quand le village d'élevage s'ouvre
+ * (niveau 60 : zone 60-65). Sert de repère quand le contexte du joueur est inconnu
+ * (wiki du PC, tests).
  */
-export const COST_BASE_A = 1_000
+export const BREEDING_REFERENCE_WILD_LEVEL = 65
+
+/** Rareté bornée à [1, 100] et arrondie. */
+function clampRarity(rarity: number): number {
+  return Math.min(100, Math.max(1, Math.round(rarity)))
+}
 
 /**
- * Exponential growth factor used in the breeding cost formula.
- */
-export const COST_GROWTH_C = 1.1
-
-/**
- * Compute the currency cost for breeding based on rarity.
+ * Argent rapporté par une victoire sauvage dans la meilleure zone débloquée.
  *
- * Cost follows an exponential curve: \(A \times C^{r-1}\) where `A`
- * is {@link COST_BASE_A}, `C` is {@link COST_GROWTH_C} and `r` is the
- * rarity clamped to the [1, 100] range.
- *
- * @param rarity - Rarity value of the resulting egg.
- * @returns Rounded cost for the breeding attempt.
+ * @param highestWildLevel - Niveau max de la meilleure zone sauvage débloquée.
  */
-export function breedingCost(rarity: number): number {
-  const r = Math.min(100, Math.max(1, Math.round(rarity)))
-  return Math.round(COST_BASE_A * COST_GROWTH_C ** (r - 1))
+export function winValue(highestWildLevel: number): number {
+  return 2 ** (Math.max(1, highestWildLevel) / 5)
+}
+
+/**
+ * Nombre de victoires que coûte un élevage selon la rareté du parent.
+ * Courbe cubique : 5 à la rareté 1, ~25 à 25, ~80 à 50, ~255 à 75, 600 à 100.
+ *
+ * @param rarity - Rareté du parent (et donc de l'œuf).
+ */
+export function breedingWins(rarity: number): number {
+  const t = (clampRarity(rarity) - 1) / 99
+  return Math.round(BREEDING_MIN_WINS + BREEDING_EXTRA_WINS * t ** 3)
+}
+
+/**
+ * Prix d'un élevage en Shlagidolars.
+ *
+ * @param rarity - Rareté du parent.
+ * @param highestWildLevel - Niveau max de la meilleure zone sauvage débloquée.
+ */
+export function breedingCost(
+  rarity: number,
+  highestWildLevel: number = BREEDING_REFERENCE_WILD_LEVEL,
+): number {
+  return Math.round(breedingWins(rarity) * winValue(highestWildLevel))
 }

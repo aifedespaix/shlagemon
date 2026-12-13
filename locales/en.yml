@@ -1278,12 +1278,14 @@ components:
         minute: minute
         minutes: minutes
         remaining: Remaining time
-        endsAt: Ends at {time}
+        endsAt: ends at {time}
+        value: '{n} minute | {n} minutes'
       cta:
         payAndStart: Pay & start
         trainingRunning: Training in progress
         changeMon: Change Shlagémon
         collect: Retrieve Shlagémon
+        collectAll: Collect all ({count})
       toast:
         started: Training started!
         finished: Training finished! Retrieve your Shlagémon.
@@ -1297,6 +1299,31 @@ components:
       outro:
         running: Your Shlagémon is training. Come back later to see the results.
         idle: No training in progress. Come back whenever you want to strengthen your Shlagémons.
+      during:
+        unselected:
+          - The path to perfection starts with a first step. Pick your disciple.
+          - A Shlagémon that trains is a Shlagémon that smells stronger.
+        selected:
+          - '{shlagemon_name} has potential. Set its points and let the sweat flow.'
+          - Each rarity point is one minute of suffering for {shlagemon_name}.
+        running:
+          - Your disciples are sweating. That's a good sign.
+          - Patience is the smelliest of virtues.
+        completed:
+          - One of your disciples is done. Come and get it, it has changed.
+          - Training is over. The smell of victory is in the air.
+      how: How does it work?
+      newTraining: New training
+      change: Change {name}
+      changeShort: Change
+      level: Lv. {n}
+      plan: Training points
+      quick: Point shortcuts
+      maxAffordable: Max affordable (+{n})
+      toMax: Up to 100
+      jobs: Ongoing trainings
+      emptyJobs: No training in progress
+      emptyJobsHint: One rarity point takes one minute. You can train several Shlagémons at once.
     Breeding:
       name: Breeding
       introDialog: Welcome to the breeding center. Pick the parent to breed.
@@ -1316,6 +1343,7 @@ components:
         seeEgg: View egg
         changeMon: Change Shlagémon
         collectEgg: Collect egg
+        collectAll: Collect all ({count})
       toast:
         started: Breeding started!
         finished: '{name} laid an egg, you can collect it now.'
@@ -1352,7 +1380,15 @@ components:
           - "I didn't do things halfway: here's the egg!"
           - 'I stuffed it completely… result: a nice warm egg.'
           - Filled with happiness… and here's an egg as a gift!
+        running:
+          - Don't worry, your Shlagémons are in good hands. Eggs are coming!
+          - Hard at work in here… come back soon for your eggs.
+          - The parents are busy, but they're not complaining. Well, not much.
       changeSelected: Change {name}
+      jobs: Ongoing breedings
+      emptyJobs: No breeding in progress
+      emptyJobsHint: 'Hand a parent to Norman: he will give you back an egg of the same rarity, to incubate at the henhouse.'
+      collectHint: Collected eggs go into the henhouse egg box.
     Shlagedex:
       new: You have {n} new Shlagemon | You have {n} new Shlagemons
     Laboratory:
@@ -1881,6 +1917,10 @@ components:
       navigation: Tab navigation
     Modal:
       close: Close
+    CostBlock:
+      price: Price
+      wins: ≈ {n} win in your best zone | ≈ {n} wins in your best zone
+      missing: You are {amount} short
   village:
     ZoneActions:
       shop: Shop
@@ -2671,6 +2711,64 @@ components:
         rare: rare
         epic: epic
         legendary: legendary
+  breeding:
+    Composer:
+      title: New breeding
+      parent: The parent
+      choose: Choose the parent
+      change: Change {name}
+      level: Lv. {n}
+      eggPlaceholder: Egg
+      sameRarity: same rarity
+      hatch: Hatches in ≈ {n} min
+      explain: Norman nurses your Shlagémon, then gives back an egg of the base species of its lineage, with the same rarity. You then hatch it at the henhouse. Only one breeding at a time per egg type.
+      typeBusy: 'A breeding of this egg type is already running: collect it first, or pick a parent of another type.'
+      start: Pay and start breeding
+    JobRow:
+      progress: Breeding progress
+      ready: Egg ready
+      remaining: '{time} left'
+      endsAt: ready at {time}
+      rarity: Rarity {value}
+      collect: Collect
+      collectLabel: Collect the egg of {name}
+  dojo:
+    HowItWorks:
+      steps:
+        choose:
+          title: Pick a Shlagémon
+          text: 'It rests during training: it cannot fight, but your other Shlagémons can.'
+        set:
+          title: Set the rarity points
+          text: Drag the gauge. Each point takes 1 minute and is paid in Shlagidollars.
+        collect:
+          title: Take it back stronger
+          text: When done, its rarity goes up and all its base stats increase. Its HP are restored.
+      rarity:
+        title: What is rarity for?
+        text: It is a stat multiplier. A rarity 1 Shlagémon has base stats ×1, a rarity 100 one has them ×2.
+      price:
+        title: How much does it cost?
+        text: Each point costs more than the previous one. The price is counted in wins of your best zone, so it always stays within reach.
+        at: Rarity {rarity}
+        wins: '{n} win | {n} wins'
+    JobRow:
+      progress: Training progress
+      ready: Training done
+      remaining: '{time} left'
+      endsAt: ends at {time}
+      points: '{n} point | {n} points'
+      collect: Collect
+      collectLabel: Collect {name}
+    RarityGauge:
+      current: 'Current rarity: {n}'
+      after: 'After: {n}'
+      label: Target rarity
+      valueText: from {from} to {to}
+      boost: 'Base power: ×{from} → ×{to}'
+    StatsCompare:
+      title: What you gain
+      hint: Base stats, before level. The bar goes up to the rarity 100 value.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -4673,7 +4771,7 @@ data:
         title: Breeding
         banner: François Filou calls it "reproductive handouts". He still took three eggs.
         p1: The breeding center in Village Cassos-Land makes an egg from one of your Shlagémons. The egg has the parent's main type and keeps its rarity.
-        p2: 'The price climbs fast with rarity: {cost1} Shlagidolars at rarity 1, {cost50} at rarity 50, {cost100} at rarity 100.'
+        p2: 'The price is counted in wins in your best wild zone and climbs fast with rarity: {wins1} wins at rarity 1, {wins50} at rarity 50, {wins100} at rarity 100. The screen always shows the exact price.'
         p3: Breeding takes {minutes} minutes. Then you still wait for the hatch, longer for rarer eggs.
       cybercafe:
         title: Cybercafé
