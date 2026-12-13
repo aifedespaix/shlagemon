@@ -15,7 +15,7 @@ const { translate } = useTranslate()
 
 const openedId = ref<string | null>(null)
 const folds = ref<Partial<Record<AchievementCategory, boolean>>>({})
-const showFilters = ref(false)
+const section = useLocalStorage<'search' | 'filters' | null>('achievementsTools', null)
 
 type Row = Achievement & { achieved: boolean, unlockedAt: number | null }
 const rows = computed(() => store.list.map((a: Row) => ({
@@ -147,8 +147,20 @@ const groups = computed(() => achievementCategories
   .filter(g => g.items.length))
 
 const activeFilters = computed(() => filter.categories.length + filter.tiers.length)
+const filterCount = computed(() => activeFilters.value + Number(!!filter.search.trim()) + Number(filter.status !== 'all'))
 const searching = computed(() => !!filter.search.trim() || activeFilters.value > 0 || filter.status !== 'all')
 
+function toggleSection(value: 'search' | 'filters') {
+  section.value = section.value === value
+    ? null
+    : value
+}
+function resetFilters() {
+  filter.search = ''
+  filter.status = 'all'
+  filter.categories = []
+  filter.tiers = []
+}
 function isOpen(cat: AchievementCategory) {
   const v = folds.value[cat]
   return v === undefined
@@ -197,13 +209,13 @@ watch(() => store.unlockedList.length, store.markAllSeen)
 <template>
   <LayoutScrollablePanel>
     <template #header>
-      <div class="w-full flex flex-col gap-2 p-2">
+      <div class="w-full flex flex-col px-2 pb-1.5 pt-2">
         <div class="flex items-baseline gap-2">
           <span class="text-xl font-extrabold leading-none">{{ store.unlockedList.length }}</span>
           <span class="text-xs text-slate-500 dark:text-slate-400">{{ t('components.panel.Achievements.total', { n: rows.length }) }}</span>
           <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">{{ percent }} %</span>
         </div>
-        <div class="flex gap-0.5" aria-hidden="true">
+        <div class="mt-2 flex gap-0.5" aria-hidden="true">
           <div
             v-for="b in tierBars"
             :key="b.d"
@@ -216,6 +228,7 @@ watch(() => store.unlockedList.length, store.markAllSeen)
 
         <UiButton
           v-if="store.claimableBoxCount > 0"
+          class="mt-2"
           variant="plain"
           tone="ok"
           size="sm"
@@ -226,12 +239,35 @@ watch(() => store.unlockedList.length, store.markAllSeen)
           {{ t('components.panel.Achievements.claimAll', { n: store.claimableBoxCount }, store.claimableBoxCount) }}
         </UiButton>
 
-        <div class="flex gap-1">
-          <UiSearchInput
-            v-model="filter.search"
-            class="min-w-22 flex-1"
-            :placeholder="t('components.panel.Achievements.search')"
-          />
+        <!-- One toolbar line; search and filters unfold below it. -->
+        <div class="mt-2 flex items-center gap-1.5">
+          <button
+            v-tooltip="t('components.panel.Achievements.searchTool')"
+            type="button"
+            class="a-tool relative"
+            :class="{ 'is-on': section === 'search' }"
+            :aria-label="t('components.panel.Achievements.searchTool')"
+            :aria-expanded="section === 'search'"
+            @click="toggleSection('search')"
+          >
+            <div class="i-carbon-search" />
+            <span v-if="filter.search.trim()" class="a-dot" aria-hidden="true" />
+          </button>
+          <button
+            v-tooltip="t('components.panel.Achievements.filters')"
+            type="button"
+            class="a-tool relative"
+            :class="{ 'is-on': section === 'filters' }"
+            :aria-label="t('components.panel.Achievements.filters')"
+            :aria-expanded="section === 'filters'"
+            @click="toggleSection('filters')"
+          >
+            <div class="i-carbon-filter" />
+            <span v-if="filterCount" class="a-count" aria-hidden="true">{{ filterCount }}</span>
+          </button>
+          <span class="min-w-0 flex-1 truncate text-xs text-slate-500 dark:text-slate-400">
+            <template v-if="searching">{{ t('components.panel.Achievements.results', { n: filtered.length }, filtered.length) }}</template>
+          </span>
           <UiSortControls
             v-model:sort-by="filter.sortBy"
             v-model:sort-asc="filter.sortAsc"
@@ -239,71 +275,94 @@ watch(() => store.unlockedList.length, store.markAllSeen)
           />
         </div>
 
-        <div class="grid grid-cols-4 gap-1" role="tablist">
-          <button
-            v-for="o in statusOptions"
-            :key="o.value"
-            type="button"
-            role="tab"
-            :aria-selected="filter.status === o.value"
-            class="truncate border rounded-md px-1 py-1 text-[11px]"
-            :class="filter.status === o.value
-              ? 'bg-slate-800 text-white border-slate-800 font-bold dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-              : 'border-slate-300 dark:border-slate-600'"
-            @click="filter.status = o.value"
-          >
-            {{ o.label }}
+        <!-- Folded filters stay visible as removable chips. -->
+        <div v-if="searching && !section" class="mt-1.5 flex flex-wrap items-center gap-1">
+          <button v-if="filter.search.trim()" type="button" class="a-chip" :aria-label="t('components.panel.Achievements.removeFilter')" @click="filter.search = ''">
+            <div class="i-carbon-search" />
+            <span class="max-w-28 truncate">{{ filter.search.trim() }}</span>
+            <div class="i-carbon-close text-xs" />
+          </button>
+          <button v-if="filter.status !== 'all'" type="button" class="a-chip" :aria-label="t('components.panel.Achievements.removeFilter')" @click="filter.status = 'all'">
+            {{ statusOptions.find(o => o.value === filter.status)?.label }}
+            <div class="i-carbon-close text-xs" />
+          </button>
+          <button v-for="c in filter.categories" :key="c" type="button" class="a-chip" :aria-label="t('components.panel.Achievements.removeFilter')" @click="filter.toggleCategory(c)">
+            <div :class="achievementCategoryStyle[c].icon" :style="{ color: achievementCategoryStyle[c].color }" />
+            {{ t(`components.panel.Achievements.category.${c}`) }}
+            <div class="i-carbon-close text-xs" />
+          </button>
+          <button v-for="n in filter.tiers" :key="n" type="button" class="a-chip" :aria-label="t('components.panel.Achievements.removeFilter')" @click="filter.toggleTier(n)">
+            <span class="h-2 w-2 rounded-sm" :style="{ background: `var(--ach-t${n})` }" />
+            {{ t(`components.panel.Achievements.tier.${n}`) }}
+            <div class="i-carbon-close text-xs" />
+          </button>
+          <button v-if="filterCount > 1" type="button" class="px-1 text-xs text-slate-500 underline dark:text-slate-400" @click="resetFilters">
+            {{ t('components.panel.Achievements.reset') }}
           </button>
         </div>
 
-        <button
-          type="button"
-          class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"
-          :aria-expanded="showFilters || activeFilters > 0"
-          @click="showFilters = !showFilters"
-        >
-          <div class="i-carbon-filter" />
-          {{ t('components.panel.Achievements.filters') }}<template v-if="activeFilters">
-            · {{ activeFilters }}
-          </template>
-          <div class="i-carbon-chevron-down ml-auto transition-transform" :class="showFilters || activeFilters ? 'rotate-180' : ''" />
-        </button>
-        <template v-if="showFilters || activeFilters">
-          <div class="flex justify-between">
-            <button
-              v-for="c in achievementCategories"
-              :key="c"
-              v-tooltip="t(`components.panel.Achievements.category.${c}`)"
-              type="button"
-              class="h-8 w-8 flex items-center justify-center border-2 rounded-full text-base"
-              :class="[filter.categories.length && !filter.categories.includes(c) ? 'opacity-50' : '']"
-              :style="filter.categories.includes(c)
-                ? { color: achievementCategoryStyle[c].color, borderColor: achievementCategoryStyle[c].color, background: `color-mix(in srgb, ${achievementCategoryStyle[c].color} 16%, transparent)` }
-                : { color: 'rgb(100 116 139)', borderColor: 'rgb(148 163 184 / 0.5)' }"
-              :aria-pressed="filter.categories.includes(c)"
-              :aria-label="t(`components.panel.Achievements.category.${c}`)"
-              @click="filter.toggleCategory(c)"
-            >
-              <div :class="achievementCategoryStyle[c].icon" />
-            </button>
+        <UiFold :open="section === 'search'">
+          <UiSearchInput
+            v-model="filter.search"
+            class="mt-1.5"
+            :placeholder="t('components.panel.Achievements.search')"
+          />
+        </UiFold>
+
+        <UiFold :open="section === 'filters'">
+          <div class="mt-1.5 flex flex-col gap-2">
+            <div class="grid grid-cols-4 gap-1" role="tablist">
+              <button
+                v-for="o in statusOptions"
+                :key="o.value"
+                type="button"
+                role="tab"
+                :aria-selected="filter.status === o.value"
+                class="truncate border rounded-md px-1 py-1 text-[11px]"
+                :class="filter.status === o.value
+                  ? 'bg-slate-800 text-white border-slate-800 font-bold dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
+                  : 'border-slate-300 dark:border-slate-600'"
+                @click="filter.status = o.value"
+              >
+                {{ o.label }}
+              </button>
+            </div>
+            <div class="flex justify-between">
+              <button
+                v-for="c in achievementCategories"
+                :key="c"
+                v-tooltip="t(`components.panel.Achievements.category.${c}`)"
+                type="button"
+                class="h-8 w-8 flex items-center justify-center border-2 rounded-full text-base"
+                :class="[filter.categories.length && !filter.categories.includes(c) ? 'opacity-50' : '']"
+                :style="filter.categories.includes(c)
+                  ? { color: achievementCategoryStyle[c].color, borderColor: achievementCategoryStyle[c].color, background: `color-mix(in srgb, ${achievementCategoryStyle[c].color} 16%, transparent)` }
+                  : { color: 'rgb(100 116 139)', borderColor: 'rgb(148 163 184 / 0.5)' }"
+                :aria-pressed="filter.categories.includes(c)"
+                :aria-label="t(`components.panel.Achievements.category.${c}`)"
+                @click="filter.toggleCategory(c)"
+              >
+                <div :class="achievementCategoryStyle[c].icon" />
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>{{ t('components.panel.Achievements.tierLabel') }}</span>
+              <button
+                v-for="tl in tierLabels"
+                :key="tl.n"
+                type="button"
+                class="flex items-center gap-1 border rounded px-1.5 py-0.5"
+                :class="filter.tiers.includes(tl.n) ? 'font-bold text-slate-800 dark:text-slate-100' : ''"
+                :style="{ borderColor: filter.tiers.includes(tl.n) ? `var(--ach-t${tl.n})` : 'rgb(148 163 184 / 0.5)' }"
+                :aria-pressed="filter.tiers.includes(tl.n)"
+                @click="filter.toggleTier(tl.n)"
+              >
+                <span class="h-2 w-2 rounded-sm" :style="{ background: `var(--ach-t${tl.n})` }" />
+                {{ tl.label }}
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-            <span>{{ t('components.panel.Achievements.tierLabel') }}</span>
-            <button
-              v-for="tl in tierLabels"
-              :key="tl.n"
-              type="button"
-              class="flex items-center gap-1 border rounded px-1.5 py-0.5"
-              :class="filter.tiers.includes(tl.n) ? 'font-bold text-slate-800 dark:text-slate-100' : ''"
-              :style="{ borderColor: filter.tiers.includes(tl.n) ? `var(--ach-t${tl.n})` : 'rgb(148 163 184 / 0.5)' }"
-              :aria-pressed="filter.tiers.includes(tl.n)"
-              @click="filter.toggleTier(tl.n)"
-            >
-              <span class="h-2 w-2 rounded-sm" :style="{ background: `var(--ach-t${tl.n})` }" />
-              {{ tl.label }}
-            </button>
-          </div>
-        </template>
+        </UiFold>
       </div>
     </template>
 
@@ -386,3 +445,76 @@ watch(() => store.unlockedList.length, store.markAllSeen)
     </template>
   </LayoutScrollablePanel>
 </template>
+
+<style scoped>
+.a-tool {
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(203 213 225);
+  border-radius: 0.5rem;
+  color: rgb(71 85 105);
+}
+
+.a-tool:hover,
+.a-tool.is-on {
+  background: rgb(241 245 249);
+}
+
+.dark .a-tool {
+  border-color: rgb(71 85 105);
+  color: rgb(203 213 225);
+}
+
+.dark .a-tool:hover,
+.dark .a-tool.is-on {
+  background: rgb(30 41 59);
+}
+
+.a-dot {
+  position: absolute;
+  right: 0.3rem;
+  top: 0.3rem;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(225 29 72);
+}
+
+.a-count {
+  position: absolute;
+  right: -0.3rem;
+  top: -0.3rem;
+  display: flex;
+  height: 1rem;
+  min-width: 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(225 29 72);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.a-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgb(203 213 225);
+  border-radius: 9999px;
+  background: rgb(241 245 249);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.dark .a-chip {
+  border-color: rgb(71 85 105);
+  background: rgb(30 41 59);
+}
+</style>

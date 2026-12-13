@@ -12,6 +12,10 @@ fr:
   claimAll: 'Tout récupérer · {n} boîte | Tout récupérer · {n} boîtes'
   claimN: 'Récupérer {n}'
   claimed: "{n} boîte ajoutée à l'inventaire (onglet Boîtes) | {n} boîtes ajoutées à l'inventaire (onglet Boîtes)"
+  searchTool: Rechercher
+  results: '{n} résultat | {n} résultats'
+  removeFilter: Retirer ce filtre
+  reset: Réinitialiser
   empty: Aucun succès ne correspond.
   sort:
     difficulty: Difficulté
@@ -46,6 +50,10 @@ en:
   claimAll: 'Claim all · {n} box | Claim all · {n} boxes'
   claimN: 'Claim {n}'
   claimed: '{n} box added to your inventory (Boxes tab) | {n} boxes added to your inventory (Boxes tab)'
+  searchTool: Search
+  results: '{n} result | {n} results'
+  removeFilter: Remove this filter
+  reset: Reset
   empty: No achievement matches.
   sort:
     difficulty: Difficulty

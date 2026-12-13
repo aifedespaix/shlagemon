@@ -1276,6 +1276,10 @@ components:
       claimAll: Tout récupérer · {n} boîte | Tout récupérer · {n} boîtes
       claimN: Récupérer {n}
       claimed: "{n} boîte ajoutée à l'inventaire (onglet Boîtes) | {n} boîtes ajoutées à l'inventaire (onglet Boîtes)"
+      searchTool: Rechercher
+      results: '{n} résultat | {n} résultats'
+      removeFilter: Retirer ce filtre
+      reset: Réinitialiser
       empty: Aucun succès ne correspond.
       tier:
         '1': Bronze

@@ -299,6 +299,7 @@ declare module 'vue' {
     UiCloseButton: typeof import('./components/ui/CloseButton.vue')['default']
     UiCostBlock: typeof import('./components/ui/CostBlock.vue')['default']
     UiCurrencyAmount: typeof import('./components/ui/CurrencyAmount.vue')['default']
+    UiFold: typeof import('./components/ui/Fold.vue')['default']
     UiFullscreenToggle: typeof import('./components/ui/FullscreenToggle.vue')['default']
     UiHourglass: typeof import('./components/ui/Hourglass.vue')['default']
     UiImageByBackground: typeof import('./components/ui/ImageByBackground.vue')['default']

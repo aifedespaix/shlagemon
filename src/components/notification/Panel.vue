@@ -89,7 +89,7 @@ watch(() => store.entries, () => {
 
 <template>
   <div class="min-h-0 w-full flex flex-1 flex-col text-gray-900 dark:text-gray-100">
-    <div class="flex flex-col gap-1.5 px-2 pb-2">
+    <div class="flex flex-col px-2 pb-1">
       <!-- One compact line: search and filters unfold below. -->
       <div class="flex items-center gap-1.5">
         <button
@@ -152,7 +152,7 @@ watch(() => store.entries, () => {
       </div>
 
       <!-- Folded filters stay visible as removable chips. -->
-      <div v-if="isFiltering && !store.toolsSection" class="flex flex-wrap items-center gap-1">
+      <div v-if="isFiltering && !store.toolsSection" class="mt-1.5 flex flex-wrap items-center gap-1">
         <button v-if="query.trim()" type="button" class="n-chip" :aria-label="t('components.notification.Panel.removeFilter')" @click="query = ''">
           <span class="i-carbon-search" aria-hidden="true" />
           <span class="max-w-28 truncate">{{ query.trim() }}</span>
@@ -173,71 +173,67 @@ watch(() => store.entries, () => {
         </button>
       </div>
 
-      <div class="n-fold" :class="{ 'is-open': store.toolsSection === 'search' }">
-        <div class="min-h-0 overflow-hidden">
-          <label class="mt-0.5 flex items-center gap-1.5 border border-gray-200 rounded-lg bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800 focus-within:ring-2 focus-within:ring-brand-400">
-            <span class="i-carbon-search shrink-0 text-gray-400" aria-hidden="true" />
-            <input
-              ref="searchInput"
-              v-model="query"
-              type="search"
-              class="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none"
-              :tabindex="store.toolsSection === 'search' ? 0 : -1"
-              :placeholder="t('components.notification.Panel.search')"
-              :aria-label="t('components.notification.Panel.search')"
-              @keydown.esc="store.toolsSection = null"
+      <UiFold :open="store.toolsSection === 'search'">
+        <label class="mt-1.5 flex items-center gap-1.5 border border-gray-200 rounded-lg bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800 focus-within:ring-2 focus-within:ring-brand-400">
+          <span class="i-carbon-search shrink-0 text-gray-400" aria-hidden="true" />
+          <input
+            ref="searchInput"
+            v-model="query"
+            type="search"
+            class="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none"
+            :tabindex="store.toolsSection === 'search' ? 0 : -1"
+            :placeholder="t('components.notification.Panel.search')"
+            :aria-label="t('components.notification.Panel.search')"
+            @keydown.esc="store.toolsSection = null"
+          >
+        </label>
+      </UiFold>
+
+      <UiFold :open="store.toolsSection === 'filters'">
+        <div class="mt-1.5 flex items-center justify-between gap-2 md:gap-1">
+          <!-- Importance: joined squares with a star each. -->
+          <div class="inline-flex shrink-0 overflow-hidden border border-gray-200 rounded-md dark:border-gray-700" role="group" :aria-label="t('components.notification.Panel.levelGroup')">
+            <button
+              v-for="l in [...NOTIFICATION_LEVELS].reverse()"
+              :key="l"
+              v-tooltip="levelNames[l]"
+              type="button"
+              class="h-8 w-8 flex items-center justify-center border-r border-gray-200 transition-colors md:h-7 md:w-7 last:border-r-0 dark:border-gray-700"
+              :class="level === l
+                ? (l === 2 ? 'bg-rose-600 text-white' : 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900')
+                : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'"
+              :tabindex="store.toolsSection === 'filters' ? 0 : -1"
+              :aria-label="levelNames[l]"
+              :aria-pressed="level === l"
+              @click="toggleLevel(l)"
             >
-          </label>
-        </div>
-      </div>
+              <NotificationLevelStar :level="l" />
+            </button>
+          </div>
 
-      <div class="n-fold" :class="{ 'is-open': store.toolsSection === 'filters' }">
-        <div class="min-h-0 overflow-hidden">
-          <div class="mt-0.5 flex items-center justify-between gap-2 md:gap-1">
-            <!-- Importance: joined squares with a star each. -->
-            <div class="inline-flex shrink-0 overflow-hidden border border-gray-200 rounded-md dark:border-gray-700" role="group" :aria-label="t('components.notification.Panel.levelGroup')">
-              <button
-                v-for="l in [...NOTIFICATION_LEVELS].reverse()"
-                :key="l"
-                v-tooltip="levelNames[l]"
-                type="button"
-                class="h-8 w-8 flex items-center justify-center border-r border-gray-200 transition-colors md:h-7 md:w-7 last:border-r-0 dark:border-gray-700"
-                :class="level === l
-                  ? (l === 2 ? 'bg-rose-600 text-white' : 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900')
-                  : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'"
-                :tabindex="store.toolsSection === 'filters' ? 0 : -1"
-                :aria-label="levelNames[l]"
-                :aria-pressed="level === l"
-                @click="toggleLevel(l)"
-              >
-                <NotificationLevelStar :level="l" />
-              </button>
-            </div>
-
-            <!-- Categories: round colored icons. -->
-            <div class="flex items-center gap-1 md:gap-0.5" role="group" :aria-label="t('components.notification.Panel.categoryGroup')">
-              <button
-                v-for="c in NOTIFICATION_CATEGORIES"
-                :key="c"
-                v-tooltip="categoryName(c) + (store.muted[c] ? ` · ${t('components.notification.Panel.mutedShort')}` : '')"
-                type="button"
-                class="n-cat-btn relative h-8 w-8 flex items-center justify-center rounded-full text-base transition-colors md:h-6 md:w-6 md:text-sm"
-                :class="{ 'is-on': category === c, 'is-muted': store.muted[c] }"
-                :style="{ '--c': CATEGORY_META[c].color }"
-                :tabindex="store.toolsSection === 'filters' ? 0 : -1"
-                :aria-label="categoryName(c)"
-                :aria-pressed="category === c"
-                @click="toggleCategory(c)"
-              >
-                <span :class="CATEGORY_META[c].icon" aria-hidden="true" />
-                <span v-if="hasUnread(c) && category !== c" class="absolute h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white -right-0.5 -top-0.5 dark:ring-gray-900" aria-hidden="true" />
-              </button>
-            </div>
+          <!-- Categories: round colored icons. -->
+          <div class="flex items-center gap-1 md:gap-0.5" role="group" :aria-label="t('components.notification.Panel.categoryGroup')">
+            <button
+              v-for="c in NOTIFICATION_CATEGORIES"
+              :key="c"
+              v-tooltip="categoryName(c) + (store.muted[c] ? ` · ${t('components.notification.Panel.mutedShort')}` : '')"
+              type="button"
+              class="n-cat-btn relative h-8 w-8 flex items-center justify-center rounded-full text-base transition-colors md:h-6 md:w-6 md:text-sm"
+              :class="{ 'is-on': category === c, 'is-muted': store.muted[c] }"
+              :style="{ '--c': CATEGORY_META[c].color }"
+              :tabindex="store.toolsSection === 'filters' ? 0 : -1"
+              :aria-label="categoryName(c)"
+              :aria-pressed="category === c"
+              @click="toggleCategory(c)"
+            >
+              <span :class="CATEGORY_META[c].icon" aria-hidden="true" />
+              <span v-if="hasUnread(c) && category !== c" class="absolute h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white -right-0.5 -top-0.5 dark:ring-gray-900" aria-hidden="true" />
+            </button>
           </div>
         </div>
-      </div>
+      </UiFold>
 
-      <div v-if="showSettings" class="border border-gray-200 rounded-lg bg-gray-50 p-2 dark:border-gray-700 dark:bg-gray-800/60">
+      <div v-if="showSettings" class="mt-1.5 border border-gray-200 rounded-lg bg-gray-50 p-2 dark:border-gray-700 dark:bg-gray-800/60">
         <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
           {{ t('components.notification.Panel.popupsHint') }}
         </p>
@@ -406,22 +402,5 @@ watch(() => store.entries, () => {
 
 .dark .n-chip:hover {
   background: rgb(55 65 81);
-}
-
-/* Unfold animation (grid rows 0fr -> 1fr), short. */
-.n-fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.18s ease;
-}
-
-.n-fold.is-open {
-  grid-template-rows: 1fr;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .n-fold {
-    transition: none;
-  }
 }
 </style>
