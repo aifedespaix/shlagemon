@@ -2103,7 +2103,7 @@ components:
       todo: To do
       complete: Village complete
       completeSub: Every goal is done
-      boxToast: 'Village completed! {tier} added to your inventory.'
+      boxToast: Village completed! {tier} added to your inventory.
       doing: In progress
       locked: Locked
       lockedHint: Arena badge required
@@ -2573,6 +2573,12 @@ components:
         canSell: You hold {max}.
         tooPoor: 'Not enough Shlagidollars: {max} shares at most.'
         tooMany: You only hold {max} shares.
+        less: One share less
+        more: One share more
+        slider: Share of the maximum
+        addTitle: Add to the quantity
+        partBuy: Or buy a share of what you can afford
+        partSell: Or sell a share of what you hold
       periods:
         h1: 1 h
         h10: 10 h

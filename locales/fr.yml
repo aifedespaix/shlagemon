@@ -2110,7 +2110,7 @@ components:
       todo: À faire
       complete: Village complété
       completeSub: Tous les objectifs sont terminés
-      boxToast: 'Village complété ! {tier} ajoutée à ton inventaire.'
+      boxToast: Village complété ! {tier} ajoutée à ton inventaire.
       doing: En cours
       locked: Verrouillé
       lockedHint: Badge d'arène requis
@@ -2580,6 +2580,12 @@ components:
         canSell: Tu en possèdes {max}.
         tooPoor: 'Pas assez de Shlagidolars : {max} actions au maximum.'
         tooMany: Tu ne possèdes que {max} actions.
+        less: Une action de moins
+        more: Une action de plus
+        slider: Part du maximum
+        addTitle: Ajouter à la quantité
+        partBuy: Ou acheter une part de ce que tu peux payer
+        partSell: Ou vendre une part de ce que tu possèdes
       periods:
         h1: 1 h
         h10: 10 h

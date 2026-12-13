@@ -5,6 +5,12 @@ fr:
   sell: Vendre
   quantity: Quantité d'actions
   lot: Raccourcis de quantité
+  less: Une action de moins
+  more: Une action de plus
+  slider: Part du maximum
+  addTitle: Ajouter à la quantité
+  partBuy: Ou acheter une part de ce que tu peux payer
+  partSell: Ou vendre une part de ce que tu possèdes
   max: Max
   all: Tout vendre
   canBuy: 'Tu peux en acheter jusqu''à {max}.'
@@ -29,6 +35,12 @@ en:
   sell: Sell
   quantity: Number of shares
   lot: Quantity shortcuts
+  less: One share less
+  more: One share more
+  slider: Share of the maximum
+  addTitle: Add to the quantity
+  partBuy: Or buy a share of what you can afford
+  partSell: Or sell a share of what you hold
   max: Max
   all: Sell all
   canBuy: 'You can buy up to {max}.'
