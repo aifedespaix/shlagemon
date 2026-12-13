@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import type { Item } from '~/type/item'
-import { ballHues } from '~/utils/ball'
+import { itemFilter } from '~/utils/itemVisual'
 
 const props = defineProps<{ item: Item, affordable?: boolean }>()
 
 const { t } = useI18n()
 
 // Visual effect if item is a capture ball
-const ballFilter = computed(() =>
-  'catchBonus' in props.item
-    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
-    : {},
-)
+const ballFilter = computed(() => itemFilter(props.item))
 </script>
 
 <template>

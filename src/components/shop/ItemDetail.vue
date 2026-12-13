@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Item } from '~/type/item'
-import { ballHues } from '~/utils/ball'
+import { itemFilter } from '~/utils/itemVisual'
 
 const props = withDefaults(defineProps<{ item: Item, qty?: number }>(), { qty: 1 })
 
@@ -12,11 +12,7 @@ const game = useGameStore()
 const qty = ref(props.qty)
 
 // Visual effect if item is a capture ball
-const ballFilter = computed(() =>
-  'catchBonus' in props.item
-    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
-    : {},
-)
+const ballFilter = computed(() => itemFilter(props.item))
 
 const unitPrice = computed(() => props.item.price ?? 0)
 

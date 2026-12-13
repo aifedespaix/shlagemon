@@ -7,7 +7,7 @@ import UiKbd from '~/components/ui/Kbd.vue'
 import UiListItem from '~/components/ui/ListItem.vue'
 import UiModal from '~/components/ui/Modal.vue'
 import { badgeBox, eggBox, fabulousPotion, mysteriousPotion, specialPotion } from '~/data/items'
-import { ballHues } from '~/utils/ball'
+import { itemFilter } from '~/utils/itemVisual'
 
 const props = defineProps<{
   /** Item to display. */
@@ -46,11 +46,7 @@ const isBattleItem = computed(() => props.item.category === 'battle')
 const showCooldown = computed(() => isBattleItem.value && battleCooldown.isActive)
 
 // Effet visuel si ball (teinte)
-const ballFilter = computed(() =>
-  'catchBonus' in props.item
-    ? { filter: `hue-rotate(${ballHues[props.item.id]})` }
-    : {},
-)
+const ballFilter = computed(() => itemFilter(props.item))
 
 // Infos pour la modale détaillée
 const details = computed(() =>

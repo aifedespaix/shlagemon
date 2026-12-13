@@ -77,3 +77,24 @@ describe('cohérence des niveaux de boîte', () => {
     expect((applyLootFloor(g, floors) as { id: string }).id).toBe('super-xp-potion')
   })
 })
+
+describe('visuels des objets de loot box', () => {
+  it('chaque objet des pools existe et a un visuel propre', async () => {
+    const { allItems } = await import('~/data/items')
+    const { itemVisualKey } = await import('~/utils/itemVisual')
+    const ids = new Set<string>()
+    for (const pool of Object.values(lootPools)) {
+      for (const e of pool)
+        idsOf(e).forEach(id => ids.add(id))
+    }
+    const owner = new Map<string, string>()
+    for (const id of ids) {
+      const item = allItems.find(i => i.id === id)
+      expect(item, `objet inconnu : ${id}`).toBeDefined()
+      expect(item!.icon || item!.image, `${id} sans visuel`).toBeTruthy()
+      const key = itemVisualKey(item!)
+      expect(owner.get(key), `${id} a le même visuel que ${owner.get(key)}`).toBeUndefined()
+      owner.set(key, id)
+    }
+  })
+})

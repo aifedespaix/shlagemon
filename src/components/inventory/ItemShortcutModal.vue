@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type UiKeyCapture from '~/components/ui/KeyCapture.vue'
 import type { ItemId } from '~/data/items'
+import { itemFilter } from '~/utils/itemVisual'
 
 const modal = useItemShortcutModalStore()
 const shortcuts = useShortcutsStore()
@@ -40,6 +41,7 @@ function assign(key: string) {
           :src="modal.current.image"
           :alt="itemName"
           class="h-10 w-10 object-contain"
+          :style="itemFilter(modal.current)"
         >
         <span class="text-center font-semibold">{{ itemName }}</span>
       </div>
