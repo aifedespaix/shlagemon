@@ -1,0 +1,58 @@
+fr:
+  tipWild: Zone sauvage · niveaux {min} à {max}
+  tipVillage: Village · niveau {min}
+  captured: Capturés
+  shiny: Shiny
+  rarity: Rareté 100
+  kingDone: Roi battu
+  kingTodo: Roi à affronter
+  arenaDone: Arène terminée
+  arenaTodo: Arène à faire
+  locked: Verrouillée.
+  lockKing: Bats le roi de « {zone} » pour l'ouvrir.
+  lockLevel: Niveau {level} requis.
+  lockZone: Ouvre d'abord « {zone} ».
+  lockLab: Pas encore accessible.
+  toastLocked: '{zone} est verrouillée. {why}'
+  ariaZone: '{name}. {n} sur {total} capturés'
+  ariaLocked: '{name}. Verrouillée'
+  legend:
+    title: Légende
+    toggle: Légende de la carte
+    none: Rien de capturé
+    some: Partiel (l'anneau suit la part capturée)
+    all: Tout capturé
+    perfect: Tout en rareté 100
+    shiny: Shiny, vide / partiel / plein
+    rarity: Rareté 100, vide / partiel / plein
+    locked: Zone verrouillée
+    next: Prochaine étape
+en:
+  tipWild: Wild zone · levels {min} to {max}
+  tipVillage: Village · level {min}
+  captured: Captured
+  shiny: Shiny
+  rarity: Rarity 100
+  kingDone: King defeated
+  kingTodo: King to beat
+  arenaDone: Arena cleared
+  arenaTodo: Arena to do
+  locked: Locked.
+  lockKing: Beat the king of "{zone}" to open it.
+  lockLevel: Level {level} required.
+  lockZone: Open "{zone}" first.
+  lockLab: Not available yet.
+  toastLocked: '{zone} is locked. {why}'
+  ariaZone: '{name}. {n} of {total} captured'
+  ariaLocked: '{name}. Locked'
+  legend:
+    title: Legend
+    toggle: Map legend
+    none: Nothing captured
+    some: Partial (the ring follows the captured share)
+    all: All captured
+    perfect: All at rarity 100
+    shiny: Shiny, empty / partial / full
+    rarity: Rarity 100, empty / partial / full
+    locked: Locked zone
+    next: Next step

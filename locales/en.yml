@@ -2135,8 +2135,35 @@ components:
   leaflet:
     CenterMapButton:
       center: Recenter
-    MarkerIcon:
-      allShiny: All shiny
+    map:
+      tipWild: Wild zone · levels {min} to {max}
+      tipVillage: Village · level {min}
+      captured: Captured
+      shiny: Shiny
+      rarity: Rarity 100
+      kingDone: King defeated
+      kingTodo: King to beat
+      arenaDone: Arena cleared
+      arenaTodo: Arena to do
+      locked: Locked.
+      lockKing: Beat the king of "{zone}" to open it.
+      lockLevel: Level {level} required.
+      lockZone: Open "{zone}" first.
+      lockLab: Not available yet.
+      toastLocked: '{zone} is locked. {why}'
+      ariaZone: '{name}. {n} of {total} captured'
+      ariaLocked: '{name}. Locked'
+      legend:
+        title: Legend
+        toggle: Map legend
+        none: Nothing captured
+        some: Partial (the ring follows the captured share)
+        all: All captured
+        perfect: All at rarity 100
+        shiny: Shiny, empty / partial / full
+        rarity: Rarity 100, empty / partial / full
+        locked: Locked zone
+        next: Next step
   shop:
     ItemDetail:
       unitPrice: Unit price

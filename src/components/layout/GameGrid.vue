@@ -30,6 +30,7 @@ const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const visit = useZoneVisitStore()
+const zoneStore = useZoneStore()
 const ui = useUIStore()
 const travel = useZoneTravelStore()
 
@@ -97,7 +98,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     icon: 'i-carbon-trophy',
   },
   map: {
-    title: t('components.layout.GameGrid.zones'),
+    title: `${t('components.layout.GameGrid.zones')} · ${t(zoneStore.current.name)}`,
     component: PanelMap,
     locked: lockStore.areZonesLocked,
     badge: visit.newZoneCount,

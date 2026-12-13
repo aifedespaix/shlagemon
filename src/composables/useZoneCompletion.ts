@@ -40,6 +40,24 @@ export function useZoneCompletion(zone: Zone) {
     })
   })
 
+  /** Number of species of the zone (the dex holds one entry per species). */
+  const total = computed(() => zone.shlagemons?.length ?? 0)
+
+  /** Species of the zone already in the dex. */
+  const capturedCount = computed(() => (zone.shlagemons ?? [])
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id))
+    .length)
+
+  /** Species of the zone owned in shiny version. */
+  const shinyCount = computed(() => (zone.shlagemons ?? [])
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.isShiny === true))
+    .length)
+
+  /** Species of the zone owned at rarity 100. */
+  const maxRarityCount = computed(() => (zone.shlagemons ?? [])
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.rarity === 100))
+    .length)
+
   const hasKing = computed(() => (zone.type === 'sauvage'
     ? zone.hasKing !== false
     : !!zone.pois.king))
@@ -49,6 +67,10 @@ export function useZoneCompletion(zone: Zone) {
   const arenaCompleted = computed(() => progress.isArenaCompleted(zone.id))
 
   return {
+    total,
+    capturedCount,
+    shinyCount,
+    maxRarityCount,
     allCaptured,
     perfectZone,
     allShiny,

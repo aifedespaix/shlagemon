@@ -5,13 +5,17 @@ import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { CircleMarker, Tooltip } from 'leaflet'
 import { storeToRefs } from 'pinia'
-import { computed, onBeforeUnmount, onMounted, toRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef, unref, watch } from 'vue'
 import { useLeafletMap } from '~/composables/leaflet/useLeafletMap'
 import { useMapMarkers } from '~/composables/leaflet/useMapMarkers'
-import { buildSimplePath, buildZigzagPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
+import { buildNextStepPath, buildVillagePath, buildZigzagPath, roundPath, useMapPaths } from '~/composables/leaflet/useMapPaths'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+import { useLaboratoryStore } from '~/stores/laboratory'
 import { useZoneStore } from '~/stores/zone'
+import { brandColor } from '~/utils/mapColors'
+import { zoneCondition } from '~/utils/zoneCondition'
 import { partialPath, pathLength } from '~/utils/zoneTravel'
 import 'leaflet/dist/leaflet.css'
 
@@ -22,6 +26,8 @@ const emit = defineEmits<{
   (e: 'select', id: ZoneId): void
 }>()
 
+const { t } = useI18n()
+const legendOpen = ref(false)
 const { mapRef, map: leafletMap } = useLeafletMap()
 const zones = props.zones ?? zonesData
 const zoneStore = useZoneStore()
@@ -55,16 +61,51 @@ defineExpose({
 onMounted(() => {
   const map = leafletMap.value!
   const markers = useMapMarkers(map)
-  const { drawPolylineWithBorder } = useMapPaths(map)
+  const { drawRoute } = useMapPaths(map)
 
   const dex = useShlagedexStore()
+  const progress = useZoneProgressStore()
+  const laboratory = useLaboratoryStore()
   const { canAccess, accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
+
+  /** Why a closed zone is closed, in a sentence. */
+  function lockText(zone: Zone): string {
+    const cond = zoneCondition(zone, {
+      zones,
+      canAccess,
+      highestLevel: dex.highestLevel,
+      laboratoryUnlocked: !!unref(laboratory.unlocked),
+      isKingDefeated: id => progress.isKingDefeated(id),
+    })
+    switch (cond?.kind) {
+      case 'king':
+        return t('components.leaflet.map.lockKing', {
+          zone: t(cond.zone.name),
+        })
+      case 'level':
+        return t('components.leaflet.map.lockLevel', { level: cond.level })
+      case 'zone':
+        return t('components.leaflet.map.lockZone', {
+          zone: t(cond.zone.name),
+        })
+      case 'laboratory':
+        return t('components.leaflet.map.lockLab')
+      default:
+        return ''
+    }
+  }
 
   zones.forEach((zone) => {
     if (!zone.position)
       return
-    const locked = !canAccess(zone)
-    markers.addMarker(zone, selectZone, locked)
+    markers.addMarker(zone, {
+      onSelect: selectZone,
+      onLocked: z => toast.info(t('components.leaflet.map.toastLocked', {
+        zone: t(z.name),
+        why: lockText(z),
+      })),
+      lockText,
+    }, !canAccess(zone))
   })
 
   markers.highlightActive(currentId.value)
@@ -89,30 +130,24 @@ onMounted(() => {
   function draw() {
     clear()
 
-    const accessibleSavage = savageZones.filter(z =>
+    const unlocked = savageZones.filter(z =>
       accessibleZones.value.some(a => a.id === z.id),
-    )
-    const accessibleCount = accessibleSavage.length
+    ).length
 
-    if (accessibleCount > 1) {
-      const path = buildZigzagPath(savageZones.slice(0, accessibleCount))
-      lines.value.push(...drawPolylineWithBorder(path, '#facc15'))
-    }
+    if (unlocked > 1)
+      lines.value.push(...drawRoute(roundPath(buildZigzagPath(savageZones.slice(0, unlocked))), 'main'))
+
+    // Dotted step towards the next zone to open: the goal is always on the map.
+    const next = buildNextStepPath(savageZones, unlocked)
+    if (next.length)
+      lines.value.push(...drawRoute(roundPath(next), 'next'))
 
     villages.forEach((village) => {
-      const target = zones.find(z => z.id === village.attachedTo)
-      if (!target || !canAccess(village))
+      if (!canAccess(village))
         return
-      const idx = savageZones.findIndex(z => z.id === target.id)
-      const arrival = idx % 2 === 0
-        ? 'vertical'
-        : 'horizontal'
-      const start = arrival === 'vertical'
-        ? 'horizontal'
-        : 'vertical'
-      const path = buildSimplePath(target.position!, village.position!, start)
-      const color = '#22c55e'
-      lines.value.push(...drawPolylineWithBorder(path, color, 10))
+      const path = buildVillagePath(village, savageZones)
+      if (path.length)
+        lines.value.push(...drawRoute(roundPath(path), 'village'))
     })
   }
 
@@ -124,7 +159,7 @@ onMounted(() => {
     zones.forEach((zone) => {
       if (!zone.position)
         return
-      markers.setInactive(zone.id, inCooldown.value || !canAccess(zone))
+      markers.setState(zone.id, !canAccess(zone), inCooldown.value)
     })
     markers.highlightActive(currentId.value)
   }
@@ -136,19 +171,19 @@ onMounted(() => {
   watch(inCooldown, syncMarkers)
 
   // --- Zone trip: colored trace, walker and highlights drawn on this real map.
-  const BRAND = '#8458dd'
   const traceLines: Polyline[][] = []
+  const smoothParts = new WeakMap<PathPoint[], PathPoint[]>()
   const walker = new CircleMarker([0, 0], {
     radius: 11,
     color: '#ffffff',
     weight: 4,
-    fillColor: BRAND,
+    fillColor: brandColor(),
     fillOpacity: 1,
     interactive: false,
   })
   const ring = new CircleMarker([0, 0], {
     radius: 30,
-    color: BRAND,
+    color: brandColor(),
     weight: 4,
     fill: false,
     interactive: false,
@@ -175,11 +210,18 @@ onMounted(() => {
         const local = Math.min(1, Math.max(0, (walked - done) / (len || 1)))
         done += len
         if (!traceLines[i]) {
-          const village = part.kind === 'village'
-          traceLines[i] = drawPolylineWithBorder([], village ? '#22c55e' : '#facc15', village ? 10 : 14)
+          traceLines[i] = drawRoute([], part.kind === 'village'
+            ? 'traceVillage'
+            : 'trace')
+        }
+        // Same rounded corners as the road underneath; the walk is measured on the raw path.
+        let smooth = smoothParts.get(part.points)
+        if (!smooth) {
+          smooth = roundPath(part.points)
+          smoothParts.set(part.points, smooth)
         }
         const pts = local > 0
-          ? partialPath(part.points, local)
+          ? partialPath(smooth, local)
           : []
         traceLines[i].forEach(l => l.setLatLngs(pts))
       })
@@ -191,8 +233,12 @@ onMounted(() => {
         return
       }
       walker.setLatLng(point)
-      if (!map.hasLayer(walker))
+      if (!map.hasLayer(walker)) {
+        walker.setStyle({
+          fillColor: brandColor(),
+        })
         walker.addTo(map)
+      }
       walker.bringToFront()
     },
     focus: (id: ZoneId | null, progress = 1) => {
@@ -210,8 +256,12 @@ onMounted(() => {
       ring.setStyle({
         opacity: Math.min(1, progress * 3),
       })
-      if (!map.hasLayer(ring))
+      if (!map.hasLayer(ring)) {
+        ring.setStyle({
+          color: brandColor(),
+        })
         ring.addTo(map)
+      }
       if (captionId !== zone.id) {
         removeCaption()
         caption = new Tooltip({
@@ -245,6 +295,30 @@ onMounted(() => {
 <template>
   <div class="relative h-full w-full">
     <LeafletCenterMapButton :map="leafletMap" :get-target="getTarget" />
+    <div class="map-legend">
+      <div v-if="legendOpen" id="map-legend-card" class="map-legend__card" role="note">
+        <b>{{ t('components.leaflet.map.legend.title') }}</b>
+        <span class="map-legend__row"><i class="map-legend__ring" style="--c: #9a97a8" />{{ t('components.leaflet.map.legend.none') }}</span>
+        <span class="map-legend__row"><i class="map-legend__ring" style="--c: rgb(var(--brand-solid))" />{{ t('components.leaflet.map.legend.some') }}</span>
+        <span class="map-legend__row"><i class="map-legend__ring" style="--c: #16a34a" />{{ t('components.leaflet.map.legend.all') }}</span>
+        <span class="map-legend__row"><i class="map-legend__ring" style="--c: #e8a800" />{{ t('components.leaflet.map.legend.perfect') }}</span>
+        <span class="map-legend__row"><span class="map-legend__star">&#9733;</span>{{ t('components.leaflet.map.legend.shiny') }}</span>
+        <span class="map-legend__row"><span class="map-legend__h">100</span>{{ t('components.leaflet.map.legend.rarity') }}</span>
+        <span class="map-legend__row"><span class="i-carbon:locked text-sm" aria-hidden="true" />{{ t('components.leaflet.map.legend.locked') }}</span>
+        <span class="map-legend__row"><span class="map-legend__dots" aria-hidden="true" />{{ t('components.leaflet.map.legend.next') }}</span>
+      </div>
+      <button
+        v-tooltip="t('components.leaflet.map.legend.toggle')"
+        type="button"
+        class="map-legend__btn"
+        :aria-expanded="legendOpen"
+        aria-controls="map-legend-card"
+        :aria-label="t('components.leaflet.map.legend.toggle')"
+        @click="legendOpen = !legendOpen"
+      >
+        <span :class="legendOpen ? 'i-carbon:close' : 'i-carbon:help'" class="text-xl" aria-hidden="true" />
+      </button>
+    </div>
     <div ref="mapRef" class="h-full w-full" v-bind="$attrs" />
   </div>
 </template>
@@ -255,13 +329,321 @@ onMounted(() => {
   padding: 2px 9px;
   border: 0;
   border-radius: 7px;
-  background: rgb(132 88 221);
+  background: rgb(var(--brand-solid));
   box-shadow: none;
-  color: #fff;
+  color: rgb(var(--brand-on));
   font-size: 12px;
   font-weight: 700;
 }
 .leaflet-tooltip-bottom.travel-cap::before {
   display: none;
+}
+
+/* --- Zone markers (HTML injected by Leaflet, so global styles) --- */
+.zm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+.zm-ico {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+.zm-img {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+.zm-disc {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+}
+.zm-ring {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  --zm-c: #9a97a8;
+  background: conic-gradient(var(--zm-c) calc(var(--zm-f, 0) * 1turn), rgb(20 20 35 / 0.35) 0);
+  -webkit-mask: radial-gradient(circle, transparent 24px, #000 25px, #000 29px, transparent 30px);
+  mask: radial-gradient(circle, transparent 24px, #000 25px, #000 29px, transparent 30px);
+}
+.zm-ring.zm-some {
+  --zm-c: rgb(var(--brand-solid));
+}
+.zm-ring.zm-full {
+  --zm-c: #16a34a;
+}
+.zm-ring.zm-gold {
+  --zm-c: #e8a800;
+}
+.zm-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  color: #1c1b22;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.zm-n.full {
+  color: #15803d;
+}
+.zm-n.zero {
+  color: #8a8797;
+}
+.zm-st {
+  font-size: 10px;
+}
+.zm-st.none {
+  color: #c4c1cf;
+}
+.zm-st.some {
+  color: rgb(var(--brand-solid));
+}
+.zm-st.all {
+  color: #e8a800;
+}
+.zm-h {
+  padding: 0 3px;
+  border: 1px solid #c4c1cf;
+  border-radius: 4px;
+  color: #a09dae;
+  font-size: 9.5px;
+  line-height: 13px;
+}
+.zm-h.some {
+  border-color: rgb(var(--brand-solid));
+  color: rgb(var(--brand-solid));
+}
+.zm-h.all {
+  border-color: #e8a800;
+  background: #e8a800;
+  color: #fff;
+}
+.zm-arena {
+  display: flex;
+  align-items: center;
+  margin-top: -4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgb(15 15 25 / 0.75);
+}
+.zm-lock {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #2a2838;
+  color: #fff;
+  font-size: 11px;
+}
+.zm-locked .zm-lock {
+  display: grid;
+}
+.zm-locked .zm-img,
+.zm-busy .zm-img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.zm-locked .zm-ring,
+.zm-locked .zm-disc,
+.zm-locked .zm-chip,
+.zm-locked .zm-arena {
+  display: none;
+}
+.zm-busy .zm-chip {
+  opacity: 0.6;
+}
+/* Where the player stands: brand halo (no icon rebuild, only a class). */
+.zm-act .zm-img {
+  filter: drop-shadow(0 0 5px rgb(var(--brand-solid))) drop-shadow(0 0 12px rgb(var(--brand-solid)));
+}
+.zm:not(.zm-locked):not(.zm-busy) .zm-fresh {
+  animation: zm-pulse 1.6s ease-in-out infinite;
+}
+@keyframes zm-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zm .zm-fresh {
+    animation: none !important;
+  }
+}
+.leaflet-marker-icon:focus-visible .zm-img {
+  outline: 2px solid rgb(var(--brand-solid));
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* --- Zone tooltip (rendered in the shared tooltip node) --- */
+.tt.zone-tip {
+  min-width: 190px;
+  text-align: left;
+}
+.zt {
+  display: grid;
+  gap: 3px;
+}
+.zt b {
+  font-size: 13px;
+}
+.zt-sub {
+  margin-bottom: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.zt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.zt-segs {
+  display: flex;
+  gap: 3px;
+}
+.zt-segs i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(128 128 150 / 0.35);
+}
+.zt-segs i.on.c {
+  background: rgb(var(--brand-300, 180 150 240));
+}
+.zt-segs i.on.s {
+  background: linear-gradient(90deg, #f472b6, #fbbf24, #34d399, #60a5fa);
+}
+.zt-segs i.on.g {
+  background: #e8a800;
+}
+.zt-note {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgb(128 128 150 / 0.3);
+  font-size: 11.5px;
+}
+.zt-lock {
+  font-weight: 600;
+}
+
+/* --- Legend --- */
+.map-legend {
+  position: absolute;
+  z-index: 500;
+  left: 0.25rem;
+  bottom: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.map-legend__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+  color: #1f2937;
+  cursor: pointer;
+}
+.dark .map-legend__btn {
+  background: rgb(31 41 55 / 0.92);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+  color: #e5e7eb;
+}
+.map-legend__btn:focus-visible {
+  outline: 2px solid rgb(var(--brand-solid));
+  outline-offset: 2px;
+}
+.map-legend__card {
+  display: grid;
+  gap: 4px;
+  max-width: 240px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+  color: #1c1b22;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.dark .map-legend__card {
+  background: rgb(24 24 32 / 0.96);
+  color: #f3f2f7;
+}
+.map-legend__card b {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.map-legend__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-legend__ring {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--c);
+  border-radius: 50%;
+}
+.map-legend__star {
+  flex: none;
+  width: 14px;
+  color: #e8a800;
+  text-align: center;
+}
+.map-legend__h {
+  flex: none;
+  padding: 0 3px;
+  border: 1px solid #e8a800;
+  border-radius: 4px;
+  color: #b07f00;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 13px;
+}
+.map-legend__dots {
+  flex: none;
+  width: 14px;
+  height: 0;
+  border-top: 4px dotted rgb(var(--brand-solid));
 }
 </style>

@@ -384,6 +384,15 @@ export const tooltipDirective: Directive<HTMLElement, TooltipValue> = {
   getSSRProps: () => ({}),
 }
 
+/**
+ * Same as `v-tooltip` for an element Vue does not render (a Leaflet marker).
+ * Call it again to change the content; an empty value removes the tooltip.
+ */
+export function setTooltip(el: HTMLElement, value: TooltipValue, modifiers: Record<string, boolean> = {}) {
+  install()
+  sync(el, { value, modifiers } as DirectiveBinding<TooltipValue>)
+}
+
 export function setTooltipRuntime(r: TooltipRuntime) {
   runtime = r
 }

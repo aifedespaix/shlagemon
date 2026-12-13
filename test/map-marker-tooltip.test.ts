@@ -4,9 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 import { useLeafletMarker } from '../src/composables/leaflet/useLeafletMarker'
 import { useMapMarkers } from '../src/composables/leaflet/useMapMarkers'
-import { i18n } from '../src/modules/i18n'
 
-const { useLeafletMarkerMock, useZoneCompletionMock } = vi.hoisted(() => ({
+const { useLeafletMarkerMock, useZoneCompletionMock, setTooltipMock } = vi.hoisted(() => ({
   useLeafletMarkerMock: vi.fn(() => ({
     on: vi.fn(),
     off: vi.fn(),
@@ -14,6 +13,7 @@ const { useLeafletMarkerMock, useZoneCompletionMock } = vi.hoisted(() => ({
     getElement: vi.fn(() => document.createElement('div')),
   })),
   useZoneCompletionMock: vi.fn(),
+  setTooltipMock: vi.fn(),
 }))
 
 vi.mock('../src/composables/leaflet/useLeafletMarker', () => ({
@@ -24,9 +24,26 @@ vi.mock('../src/composables/useZoneCompletion', () => ({
   useZoneCompletion: useZoneCompletionMock,
 }))
 
+vi.mock('../src/utils/tooltip', () => ({
+  setTooltip: setTooltipMock,
+}))
+
 vi.mock('../src/stores/zoneVisit', () => ({
   useZoneVisitStore: () => ({ visited: {} }),
 }))
+
+function completion(over: Record<string, unknown> = {}) {
+  return {
+    total: ref(4),
+    capturedCount: ref(3),
+    shinyCount: ref(1),
+    maxRarityCount: ref(0),
+    hasKing: ref(true),
+    kingDefeated: ref(false),
+    arenaCompleted: ref(false),
+    ...over,
+  }
+}
 
 describe('useMapMarkers', () => {
   const zone: Zone = {
@@ -37,58 +54,75 @@ describe('useMapMarkers', () => {
     minLevel: 1,
     maxLevel: 2,
   }
+  const dummyMap = {} as LeafletMap
+
+  function htmlOf() {
+    return useLeafletMarkerMock.mock.calls[0][0].html as string
+  }
 
   beforeEach(() => {
     useLeafletMarkerMock.mockClear()
     useZoneCompletionMock.mockReset()
+    setTooltipMock.mockClear()
   })
 
-  it('assigns zone name as marker title', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(true),
-      perfectZone: ref(false),
-      allShiny: ref(false),
-      hasKing: ref(true),
-      kingDefeated: ref(false),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
-    addMarker(zone)
-    expect(useLeafletMarker).toHaveBeenCalledWith(
-      expect.objectContaining({
-        title: i18n.global.t(zone.name),
-      }),
-    )
+  it('leaves the native title off the marker and uses the shared tooltip', () => {
+    useZoneCompletionMock.mockReturnValue(completion())
+    useMapMarkers(dummyMap).addMarker(zone)
+    const options = (useLeafletMarker as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0]
+    expect(options.title).toBeUndefined()
+    expect(setTooltipMock).toHaveBeenCalled()
+    const value = setTooltipMock.mock.calls[0][1]
+    expect(value.html).toBe(true)
+    expect(value.content).toContain('3/4')
   })
 
-  it('renders badge container for non-village zones', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(true),
-      perfectZone: ref(false),
-      allShiny: ref(false),
-      hasKing: ref(true),
-      kingDefeated: ref(true),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
-    addMarker(zone)
-    const html = useLeafletMarkerMock.mock.calls[0][0].html as string
-    expect(html).toContain('bg-dark/75')
+  it('shows captured count and a partial ring', () => {
+    useZoneCompletionMock.mockReturnValue(completion())
+    useMapMarkers(dummyMap).addMarker(zone)
+    const html = htmlOf()
+    expect(html).toContain('3/4')
+    expect(html).toContain('zm-some')
+    expect(html).toContain('--zm-f:0.75')
   })
 
-  it('does not render grey arena icon when village lacks an arena', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(true),
-      perfectZone: ref(false),
-      allShiny: ref(false),
-      hasKing: ref(false),
-      kingDefeated: ref(false),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
+  it('marks every state: none, shiny partial, rarity full', () => {
+    useZoneCompletionMock.mockReturnValue(completion({
+      capturedCount: ref(4),
+      shinyCount: ref(2),
+      maxRarityCount: ref(4),
+    }))
+    useMapMarkers(dummyMap).addMarker(zone)
+    const html = htmlOf()
+    expect(html).toContain('zm-gold')
+    expect(html).toContain('zm-st some')
+    expect(html).toContain('zm-h all')
+  })
+
+  it('shows an empty chip when nothing is captured', () => {
+    useZoneCompletionMock.mockReturnValue(completion({
+      capturedCount: ref(0),
+      shinyCount: ref(0),
+    }))
+    useMapMarkers(dummyMap).addMarker(zone)
+    const html = htmlOf()
+    expect(html).toContain('0/4')
+    expect(html).toContain('zm-none')
+    expect(html).toContain('zm-st none')
+  })
+
+  it('flags a closed zone and explains why in its tooltip', () => {
+    useZoneCompletionMock.mockReturnValue(completion())
+    useMapMarkers(dummyMap).addMarker(zone, {
+      lockText: () => 'Bats le roi',
+    }, true)
+    expect(htmlOf()).toContain('zm-locked')
+    const value = setTooltipMock.mock.calls[0][1]
+    expect(value.content).toContain('Bats le roi')
+  })
+
+  it('does not render the arena icon when a village lacks one', () => {
+    useZoneCompletionMock.mockReturnValue(completion())
     const village: Zone = {
       id: 'test-village',
       name: 'test.village.name',
@@ -98,57 +132,24 @@ describe('useMapMarkers', () => {
       minLevel: 1,
       pois: {},
     }
-    addMarker(village)
-    const html = useLeafletMarkerMock.mock.calls[0][0].html as string
-    expect(html).not.toContain('i-mdi:sword-cross')
+    useMapMarkers(dummyMap).addMarker(village)
+    expect(htmlOf()).not.toContain('i-mdi:sword-cross')
   })
 
-  it('applies grayscale style when zone not fully captured', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(false),
-      perfectZone: ref(false),
-      allShiny: ref(false),
-      hasKing: ref(true),
-      kingDefeated: ref(false),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
-    addMarker(zone)
-    const html = useLeafletMarkerMock.mock.calls[0][0].html as string
-    expect(html).toContain('grayscale(1)')
-  })
-
-  it('adds shiny star and perfect zone effects when applicable', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(true),
-      perfectZone: ref(true),
-      allShiny: ref(true),
-      hasKing: ref(true),
-      kingDefeated: ref(false),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
-    addMarker(zone)
-    const html = useLeafletMarkerMock.mock.calls[0][0].html as string
-    expect(html).toContain('mask-rainbow')
-    expect(html).toContain('drop-shadow(0 0 2px #facc15)')
-  })
-
-  it('hides crown when zone has no king', () => {
-    useZoneCompletionMock.mockReturnValue({
-      allCaptured: ref(true),
-      perfectZone: ref(false),
-      allShiny: ref(false),
-      hasKing: ref(false),
-      kingDefeated: ref(false),
-      arenaCompleted: ref(false),
-    })
-    const dummyMap = {} as LeafletMap
-    const { addMarker } = useMapMarkers(dummyMap)
-    addMarker(zone)
-    const html = useLeafletMarkerMock.mock.calls[0][0].html as string
-    expect(html).not.toContain('queen-crown')
+  it('shows the arena icon when a village has one', () => {
+    useZoneCompletionMock.mockReturnValue(completion())
+    const village = {
+      id: 'v',
+      name: 'v',
+      type: 'village',
+      villageType: 'basic',
+      position: { lat: 0, lng: 0 },
+      minLevel: 1,
+      pois: {
+        arena: { arena: {} },
+      },
+    } as unknown as Zone
+    useMapMarkers(dummyMap).addMarker(village)
+    expect(htmlOf()).toContain('i-mdi:sword-cross')
   })
 })

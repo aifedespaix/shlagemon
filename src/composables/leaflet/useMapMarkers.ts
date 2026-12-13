@@ -6,43 +6,65 @@ import { useZoneCompletion } from '~/composables/useZoneCompletion'
 import { i18n } from '~/modules/i18n'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
+import { setTooltip } from '~/utils/tooltip'
 import { useLeafletMarker } from './useLeafletMarker'
+
+export interface MarkerOptions {
+  /** Open zone tapped. */
+  onSelect?: (id: ZoneId) => void
+  /** Closed zone tapped: tells why it is closed. */
+  onLocked?: (zone: Zone) => void
+  /** Why the zone is closed, shown in its tooltip (empty when open). */
+  lockText?: (zone: Zone) => string
+}
+
+type Level = 'none' | 'some' | 'all'
+
+function levelOf(count: number, total: number): Level {
+  if (count <= 0)
+    return 'none'
+  return count >= total
+    ? 'all'
+    : 'some'
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"]/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+  })[c] as string)
+}
+
+/** One thin segment per species of the zone, filled up to `count`. */
+function segments(count: number, total: number, kind: 'c' | 's' | 'g'): string {
+  let html = '<span class="zt-segs">'
+  for (let i = 0; i < total; i++) {
+    html += `<i class="${i < count
+      ? `on ${kind}`
+      : ''}"></i>`
+  }
+  return `${html}</span>`
+}
 
 export function useMapMarkers(map: LeafletMap) {
   const markers = new Map<ZoneId, {
     marker: Marker
-    update: (inactive: boolean) => void
-    hovered: boolean
+    setState: (locked: boolean, busy: boolean) => void
   }>()
   let active: ZoneId | undefined
 
+  /** Marks the zone where the player stands (class on the inner node: no icon rebuild). */
   function highlightActive(id?: ZoneId) {
     if (id !== undefined)
       active = id
     markers.forEach((entry, zoneId) => {
-      const el = entry.marker.getElement() as HTMLElement | null
-      if (!el)
-        return
-
-      if (zoneId === active) {
-        el.style.filter = `
-          drop-shadow(0 0 0px #3b82f6)       /* effet bord net */
-          drop-shadow(0 0 6px #3b82f6)       /* halo diffus autour */
-          drop-shadow(0 0 16px #3b82f6)      /* aura externe étendue */
-        `
-      }
-      else if (entry.hovered) {
-        el.style.filter = `
-          drop-shadow(0 0 0px #ffffff)
-          drop-shadow(0 0 6px #ffffff)
-          drop-shadow(0 0 16px #ffffff)
-        `
-      }
-      else {
-        el.style.filter = ''
-      }
+      const inner = entry.marker.getElement()?.firstElementChild as HTMLElement | null
+      inner?.classList.toggle('zm-act', zoneId === active)
     })
   }
+
   function iconPath(zone: Zone): string {
     if (zone.id === 'laboratory')
       return '/icons/village/arena.webp'
@@ -53,99 +75,134 @@ export function useMapMarkers(map: LeafletMap) {
 
   function addMarker(
     zone: Zone,
-    onSelect?: (id: ZoneId) => void,
+    options: MarkerOptions = {},
     inactive = false,
   ) {
-    const { allCaptured, perfectZone, allShiny, hasKing, kingDefeated, arenaCompleted } = useZoneCompletion(zone)
+    const t = (key: string, params?: Record<string, unknown>) => i18n.global.t(key, params ?? {})
+    const completion = useZoneCompletion(zone)
+    const { total, capturedCount, shinyCount, maxRarityCount, hasKing, kingDefeated, arenaCompleted } = completion
     const visit = useZoneVisitStore()
     const visited = computed(() => !!visit.visited[zone.id])
+    const wild = zone.type === 'sauvage'
     let locked = inactive
-    let clickHandler: (() => void) | null = null
+    let busy = false
 
-    type CaptureState = 'missing' | 'complete' | 'perfect' | 'shiny'
-    const captureState = computed<CaptureState>(() => {
-      if (!allCaptured.value)
-        return 'missing'
-      if (allShiny.value)
-        return 'shiny'
-      if (perfectZone.value)
-        return 'perfect'
-      return 'complete'
-    })
-
-    type KingState = 'none' | 'undefeated' | 'defeated'
-    const kingState = computed<KingState>(() => {
-      if (!hasKing.value)
-        return 'none'
-      return kingDefeated.value ? 'defeated' : 'undefeated'
-    })
-
-    const iconClassSize = 12
     const markerSize = 60
     const anchorY = 48
+
     function buildHtml() {
-      const highlight = !visited.value && !locked
-        ? 'animate-pulse-alt'
-        : ''
+      const classes = ['zm']
+      if (locked)
+        classes.push('zm-locked')
+      if (busy)
+        classes.push('zm-busy')
+      if (zone.id === active)
+        classes.push('zm-act')
 
-      // --- Icône principale (zone) ---
-      // const zoneIconStyle
-      //   = zone.type !== 'village'
-      //     ? (!allCaptured.value
-      //         ? GREY_FILTER
-      //         : perfectZone.value
-      //           ? GOLD_FILTER
-      //           : '')
-      //     : ''
-      const baseIcon = `<img src="${iconPath(zone)}" class="w-${iconClassSize} h-${iconClassSize} block ${highlight}" />`
-
-      // --- Badges / chip sous l'icône ---
-      let badges = ''
-
-      if (zone.type === 'village') {
-        const hasArena = Boolean(zone.pois?.arena)
-        let arena = ''
-        if (hasArena)
-          arena = `<div class="i-mdi:sword-cross h-3 w-3" style="${arenaCompleted.value ? GOLD_FILTER : GREY_FILTER}"></div>`
-
-        badges = arena
-      }
-      else {
-        const ballStyle = captureState.value === 'missing'
-          ? GREY_FILTER
-          : perfectZone.value
-            ? GOLD_FILTER
+      let ring = ''
+      let below = ''
+      if (wild) {
+        const all = total.value > 0 && capturedCount.value >= total.value
+        const perfect = all && maxRarityCount.value >= total.value
+        const fraction = total.value
+          ? capturedCount.value / total.value
+          : 0
+        const tone = capturedCount.value === 0
+          ? 'none'
+          : perfect
+            ? 'gold'
+            : all
+              ? 'full'
+              : 'some'
+        ring = `<span class="zm-disc"></span><span class="zm-ring zm-${tone}" style="--zm-f:${fraction > 0
+          ? Math.max(fraction, 0.04)
+          : 0}"></span>`
+        const num = capturedCount.value === 0
+          ? 'zero'
+          : all
+            ? 'full'
             : ''
-        const ball = `<img src="/items/shlageball/shlageball.webp" class="h-3 w-3" style="${ballStyle}" />`
-
-        const shinyBadge = allShiny.value
-          ? '<div class="i-mdi:star h-2 w-2 mask-rainbow absolute -top-1 -right-1"></div>'
-          : ''
-        const ballWithBadge = shinyBadge
-          ? `<div class="relative">${ball}${shinyBadge}</div>`
-          : ball
-
-        let crown = ''
-        if (kingState.value !== 'none') {
-          const style = kingState.value === 'defeated'
-            ? GOLD_FILTER
-            : GREY_FILTER
-          crown = `<div class="i-game-icons:queen-crown h-3 w-3" style="${style}"></div>`
-        }
-
-        const items = [ballWithBadge, crown].filter(Boolean).join('')
-        badges = `<div class="flex items-center gap-0.5">${items}</div>`
+        below = `<div class="zm-chip"><span class="zm-n ${num}">${capturedCount.value}/${total.value}</span>`
+          + `<span class="zm-st ${levelOf(shinyCount.value, total.value)}">&#9733;</span>`
+          + `<span class="zm-h ${levelOf(maxRarityCount.value, total.value)}">100</span></div>`
+      }
+      else if (zone.type === 'village' && zone.pois.arena) {
+        const style = arenaCompleted.value
+          ? GOLD_FILTER
+          : GREY_FILTER
+        below = `<div class="zm-arena"><div class="i-mdi:sword-cross h-3 w-3" style="${style}"></div></div>`
       }
 
-      const hasBadges = Boolean(badges)
-      const badgesContainer = hasBadges
-        ? `<div class="flex gap-0.5 -mt-1 bg-dark/75 px-2 py-1 rounded-full items-center">${badges}</div>`
+      const fresh = !visited.value
+        ? 'zm-fresh'
         : ''
-
-      return `<div class="flex flex-col items-center ${locked ? 'grayscale opacity-50' : ''}">
-    ${baseIcon}
-    ${badgesContainer}
+      return `<div class="${classes.join(' ')}">
+    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span></div>
+    ${below}
   </div>`
+    }
+
+    /** Rich tooltip (hover on desktop, long press on touch): level, progress, king, or why it is closed. */
+    function tipHtml(): string {
+      const name = escapeHtml(t(zone.name))
+      const sub = wild
+        ? t('components.leaflet.map.tipWild', {
+            min: zone.minLevel,
+            max: zone.type === 'sauvage'
+              ? zone.maxLevel
+              : 0,
+          })
+        : t('components.leaflet.map.tipVillage', { min: zone.minLevel })
+      let html = `<div class="zt"><b>${name}</b><span class="zt-sub">${escapeHtml(sub)}</span>`
+      if (locked) {
+        const why = options.lockText?.(zone) ?? ''
+        html += `<div class="zt-note zt-lock">${escapeHtml(t('components.leaflet.map.locked'))}${why
+          ? ` ${escapeHtml(why)}`
+          : ''}</div></div>`
+        return html
+      }
+      if (wild && total.value > 0) {
+        const rows: [string, number, 'c' | 's' | 'g'][] = [
+          [
+            t('components.leaflet.map.captured'),
+            capturedCount.value,
+            'c',
+          ],
+          [
+            t('components.leaflet.map.shiny'),
+            shinyCount.value,
+            's',
+          ],
+          [
+            t('components.leaflet.map.rarity'),
+            maxRarityCount.value,
+            'g',
+          ],
+        ]
+        rows.forEach(([label, count, kind]) => {
+          html += `<div class="zt-row"><span>${escapeHtml(label)}</span><span>${count}/${total.value}</span></div>${segments(count, total.value, kind)}`
+        })
+        if (hasKing.value) {
+          html += `<div class="zt-note">${escapeHtml(t(kingDefeated.value
+            ? 'components.leaflet.map.kingDone'
+            : 'components.leaflet.map.kingTodo'))}</div>`
+        }
+      }
+      else if (zone.type === 'village' && zone.pois.arena) {
+        html += `<div class="zt-note">${escapeHtml(t(arenaCompleted.value
+          ? 'components.leaflet.map.arenaDone'
+          : 'components.leaflet.map.arenaTodo'))}</div>`
+      }
+      return `${html}</div>`
+    }
+
+    function ariaLabel(): string {
+      const name = t(zone.name)
+      if (locked)
+        return t('components.leaflet.map.ariaLocked', { name })
+      if (wild && total.value > 0)
+        return t('components.leaflet.map.ariaZone', { name, n: capturedCount.value, total: total.value })
+      return name
     }
 
     const marker = useLeafletMarker({
@@ -155,81 +212,77 @@ export function useMapMarkers(map: LeafletMap) {
       size: markerSize,
       anchorY,
       interactive: true,
-      title: i18n.global.t(zone.name),
     })
 
-    watch([
-      captureState,
-      perfectZone,
-      allShiny,
-      kingState,
-      arenaCompleted,
-      visited,
-    ], () => {
+    /** The marker element is replaced by `setIcon`: tooltip and ARIA must follow. */
+    function decorate() {
+      const el = marker.getElement() as HTMLElement | null
+      if (!el)
+        return
+      el.setAttribute('aria-label', ariaLabel())
+      el.setAttribute('aria-disabled', String(locked))
+      setTooltip(el, {
+        content: tipHtml(),
+        html: true,
+        popperClass: 'zone-tip',
+        placement: 'top',
+      })
+    }
+
+    function rebuild() {
       marker.setIcon(new DivIcon({
         html: buildHtml(),
         iconSize: [markerSize, markerSize],
         iconAnchor: [markerSize / 2, anchorY],
       }))
-    })
+      decorate()
+    }
 
-    function update(value: boolean) {
-      if (value === locked && marker.getElement())
+    watch([
+      capturedCount,
+      shinyCount,
+      maxRarityCount,
+      kingDefeated,
+      arenaCompleted,
+      visited,
+    ], rebuild)
+    decorate()
+
+    function setState(nextLocked: boolean, nextBusy: boolean) {
+      if (nextLocked === locked && nextBusy === busy && marker.getElement())
         return
-      locked = value
+      const lockChanged = nextLocked !== locked
+      locked = nextLocked
+      busy = nextBusy
       // Toggle classes on the existing element: rebuilding the icon replaces
       // the DOM and reloads the images, which is costly for a dozen markers.
       const inner = marker.getElement()?.firstElementChild as HTMLElement | null
-      if (inner) {
-        inner.classList.toggle('grayscale', locked)
-        inner.classList.toggle('opacity-50', locked)
-        if (!visited.value)
-          inner.querySelector('img')?.classList.toggle('animate-pulse-alt', !locked)
-      }
-      else {
-        marker.setIcon(new DivIcon({
-          html: buildHtml(),
-          iconSize: [markerSize, markerSize],
-          iconAnchor: [markerSize / 2, anchorY],
-        }))
-      }
-      if (!onSelect)
+      if (!inner) {
+        rebuild()
         return
-      if (!locked && !clickHandler) {
-        clickHandler = () => onSelect(zone.id)
-        marker.on('click', clickHandler)
       }
-      else if (locked && clickHandler) {
-        marker.off('click', clickHandler)
-        clickHandler = null
-      }
+      inner.classList.toggle('zm-locked', locked)
+      inner.classList.toggle('zm-busy', busy)
+      if (lockChanged)
+        decorate()
     }
 
-    if (onSelect && !locked) {
-      clickHandler = () => onSelect(zone.id)
-      marker.on('click', clickHandler)
-    }
-
-    const entry = { marker, update, hovered: false }
-
-    marker.on('pointerover', () => {
-      entry.hovered = true
-      highlightActive()
+    marker.on('click', () => {
+      if (locked)
+        options.onLocked?.(zone)
+      else if (!busy)
+        options.onSelect?.(zone.id)
     })
 
-    marker.on('pointerout', () => {
-      entry.hovered = false
-      highlightActive()
-    })
-
-    markers.set(zone.id, entry)
+    markers.set(zone.id, { marker, setState })
     highlightActive()
     return marker
   }
 
-  function setInactive(id: ZoneId, value: boolean) {
-    markers.get(id)?.update(value)
+  /** `locked`: the zone is closed. `busy`: a short pause after a move (taps are ignored). */
+  function setState(id: ZoneId, locked: boolean, busy: boolean) {
+    markers.get(id)?.setState(locked, busy)
   }
 
-  return { addMarker, highlightActive, setInactive }
+  return { addMarker, highlightActive, setState }
 }

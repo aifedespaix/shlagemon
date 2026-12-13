@@ -1,34 +1,73 @@
 import type { LatLngExpression, Map as LeafletMap } from 'leaflet'
 import { Polyline, SVG } from 'leaflet'
+import { brandColor } from '~/utils/mapColors'
 
-export { buildSimplePath, buildVillagePath, buildZigzagPath } from '~/utils/mapPaths'
+export { buildNextStepPath, buildSimplePath, buildVillagePath, buildZigzagPath, roundPath } from '~/utils/mapPaths'
 
 const renderer = new SVG({ padding: 40 })
 
+/** Kinds of road: open wild route, village branch, dotted next step, and the colored trace of a trip. */
+export type RouteKind = 'main' | 'village' | 'next' | 'trace' | 'traceVillage'
+
+interface RouteStyle {
+  width: number
+  color: string
+  dash?: string
+}
+
+/** Thin pale line with a dark 1 px edge: reads on both the light land and the dark sea. */
+const CASING = 'rgba(28, 20, 56, 0.55)'
+
+function styleOf(kind: RouteKind): RouteStyle {
+  switch (kind) {
+    case 'village':
+      return { width: 3, color: '#e8f7e4' }
+    case 'next':
+      return {
+        width: 5,
+        color: brandColor(),
+        dash: '1 12',
+      }
+    case 'trace':
+      return {
+        width: 6,
+        color: brandColor(),
+      }
+    case 'traceVillage':
+      return {
+        width: 4,
+        color: brandColor(),
+      }
+    default:
+      return { width: 5, color: '#fff6d6' }
+  }
+}
+
 export function useMapPaths(map: LeafletMap) {
-  function drawPolylineWithBorder(
-    path: LatLngExpression[],
-    color = '#ffaa00',
-    weight = 14,
-  ) {
+  /** Draws a road (edge + line) and returns both lines. */
+  function drawRoute(path: LatLngExpression[], kind: RouteKind = 'main') {
+    const { width, color, dash } = styleOf(kind)
+    const common = {
+      lineCap: 'round' as const,
+      lineJoin: 'round' as const,
+      smoothFactor: 1,
+      renderer,
+      dashArray: dash,
+    }
     const border = new Polyline(path, {
-      color: '#000000',
-      weight: weight + 4,
+      ...common,
+      color: CASING,
+      weight: width + 2,
       opacity: 1,
-      smoothFactor: 4,
-      renderer,
     }).addTo(map)
-
     const line = new Polyline(path, {
+      ...common,
       color,
-      weight,
+      weight: width,
       opacity: 1,
-      smoothFactor: 4,
-      renderer,
     }).addTo(map)
-
     return [border, line]
   }
 
-  return { drawPolylineWithBorder }
+  return { drawRoute }
 }

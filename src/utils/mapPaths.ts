@@ -70,3 +70,56 @@ export function buildVillagePath(village: Zone, savages: Zone[]): PathPoint[] {
     : 'vertical'
   return buildSimplePath(target.position, village.position, start)
 }
+
+/**
+ * Same path with its right angles rounded: each corner is replaced by a small
+ * quadratic curve of at most `radius` map units (never more than half of a side).
+ * The result is a plain polyline, since Leaflet cannot draw arcs.
+ *
+ * @param points - Path to smooth.
+ * @param radius - Corner radius, in map units (1 unit = 4 px at the map's zoom).
+ * @param steps - Segments used to draw each corner.
+ */
+export function roundPath(points: PathPoint[], radius = 4, steps = 6): PathPoint[] {
+  if (points.length < 3 || radius <= 0)
+    return points.slice()
+  const out: PathPoint[] = [points[0]]
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1]
+    const b = points[i]
+    const c = points[i + 1]
+    const l1 = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const l2 = Math.hypot(c[0] - b[0], c[1] - b[1])
+    const r = Math.min(radius, l1 / 2, l2 / 2)
+    if (r < 0.01) {
+      out.push(b)
+      continue
+    }
+    const p1: PathPoint = [b[0] + (a[0] - b[0]) * r / l1, b[1] + (a[1] - b[1]) * r / l1]
+    const p2: PathPoint = [b[0] + (c[0] - b[0]) * r / l2, b[1] + (c[1] - b[1]) * r / l2]
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps
+      const u = 1 - t
+      out.push([
+        u * u * p1[0] + 2 * u * t * b[0] + t * t * p2[0],
+        u * u * p1[1] + 2 * u * t * b[1] + t * t * p2[1],
+      ])
+    }
+  }
+  out.push(points[points.length - 1])
+  return out
+}
+
+/**
+ * Points of the last stretch of a zigzag path: the step from the last of
+ * `unlocked` wild zones to the next one, which the map draws dotted.
+ *
+ * @param savages - Every wild zone, in order.
+ * @param unlocked - How many of them are open.
+ */
+export function buildNextStepPath(savages: Zone[], unlocked: number): PathPoint[] {
+  if (unlocked < 1 || unlocked >= savages.length)
+    return []
+  const full = buildZigzagPath(savages.slice(0, unlocked + 1))
+  return full.slice(2 * (unlocked - 1))
+}
