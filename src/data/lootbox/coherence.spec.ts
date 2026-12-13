@@ -114,9 +114,10 @@ describe('visuels des objets de loot box', () => {
     const { allItems } = await import('~/data/items')
     const { itemVisualKey } = await import('~/utils/itemVisual')
     const ids = new Set<string>()
-    for (const pool of Object.values(lootPools)) {
-      for (const e of pool)
-        idsOf(e).forEach(id => ids.add(id))
+    Object.values(lootFamilies).flat().forEach(id => ids.add(id))
+    for (const slots of Object.values(treasures)) {
+      for (const slot of slots)
+        slot.ids.forEach(id => ids.add(id))
     }
     const owner = new Map<string, string>()
     for (const id of ids) {
