@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AchievementItem: typeof import('./components/achievement/Item.vue')['default']
+    AchievementMedal: typeof import('./components/achievement/Medal.vue')['default']
     ArenaBattleHeader: typeof import('./components/arena/BattleHeader.vue')['default']
     ArenaCombatant: typeof import('./components/arena/Combatant.vue')['default']
     ArenaDuel: typeof import('./components/arena/Duel.vue')['default']

@@ -1,43 +1,84 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ achievement: Achievement & { achieved: boolean }, opened?: boolean }>(), {
-  opened: false,
-})
-const emit = defineEmits(['toggle'])
+import { achievementMeta, achievementReward } from '~/utils/achievementMeta'
+import { achievementBoxColor } from '~/utils/achievementStyle'
+
+/** Une ligne du carnet : médaille, titre, progression et récompense. */
+const props = withDefaults(defineProps<{
+  achievement: Achievement & { achieved: boolean }
+  opened?: boolean
+}>(), { opened: false })
+const emit = defineEmits<{ (e: 'toggle'): void, (e: 'claim'): void }>()
 
 const store = useAchievementsStore()
-const progress = computed(() => store.getProgress(props.achievement.id))
-
+const { t } = useI18n()
 const { translate } = useTranslate()
 
-function toggle() {
-  emit('toggle')
-}
+const meta = computed(() => achievementMeta(props.achievement.id) ?? { category: 'misc' as const, difficulty: 1 as const })
+const reward = computed(() => achievementReward(props.achievement.id))
+const progress = computed(() => store.getProgress(props.achievement.id))
+const claimed = computed(() => store.isClaimed(props.achievement.id))
+const canClaim = computed(() => props.achievement.achieved && !!reward.value && !claimed.value)
+const description = computed(() => translate(props.achievement.description, props.achievement.descriptionParams))
+const showProgress = computed(() => !props.achievement.achieved && progress.value && progress.value.max > 1)
 </script>
 
 <template>
-  <UiListItem
-    :color="props.achievement.achieved ? 'success' : 'locked'"
+  <div
+    class="min-w-0 flex cursor-pointer items-center gap-2 rounded-md px-1 py-1.5 hover:bg-black/5 dark:hover:bg-white/5"
     role="button"
+    :aria-expanded="props.opened"
     :aria-label="translate(props.achievement.title, props.achievement.titleParams)"
-    @click="toggle"
+    @click="emit('toggle')"
   >
-    <template #left>
-      <div :class="props.achievement.icon" class="inline-block text-lg" />
-    </template>
-
-    <div class="min-w-0 w-full flex cursor-pointer items-center justify-between">
-      <span class="flex-1 truncate font-bold">{{ translate(props.achievement.title, props.achievement.titleParams) }}</span>
-      <div class="i-carbon-chevron-down ml-2 transition-transform" :class="props.opened ? '' : 'rotate-90'" />
-    </div>
-
-    <div v-show="props.opened" class="mt-1 w-full text-xs">
-      <p>{{ translate(props.achievement.description, props.achievement.descriptionParams) }}</p>
-      <div v-if="!props.achievement.achieved && progress" class="mt-1">
-        <div class="mb-1 text-center">
-          {{ progress.value.toLocaleString() }} / {{ progress.max.toLocaleString() }}
+    <AchievementMedal
+      :category="meta.category"
+      :difficulty="meta.difficulty"
+      :locked="!props.achievement.achieved"
+      :size="28"
+    />
+    <div class="min-w-0 flex-1">
+      <div class="text-xs font-semibold leading-tight" :class="props.opened ? '' : 'truncate'">
+        {{ translate(props.achievement.title, props.achievement.titleParams) }}
+      </div>
+      <div class="text-[11px] text-slate-500 leading-tight dark:text-slate-400" :class="props.opened ? '' : 'truncate'">
+        <template v-if="showProgress && !props.opened">
+          {{ progress!.value.toLocaleString() }} / {{ progress!.max.toLocaleString() }}
+        </template>
+        <template v-else>
+          {{ description }}
+        </template>
+      </div>
+      <div v-if="props.opened && showProgress" class="mt-1">
+        <UiProgressBar :value="progress!.value" :max="progress!.max" class="h-1" />
+        <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+          {{ progress!.value.toLocaleString() }} / {{ progress!.max.toLocaleString() }}
         </div>
-        <UiProgressBar :value="progress.value" :max="progress.max" class="h-1" />
       </div>
     </div>
-  </UiListItem>
+    <button
+      v-if="canClaim && reward"
+      type="button"
+      class="flex flex-none items-center gap-1 rounded-md px-2 py-1 text-[11px] text-white font-bold dark:text-slate-900"
+      :style="{ background: achievementBoxColor(reward.tier) }"
+      @click.stop="emit('claim')"
+    >
+      <div class="i-carbon-gift" />
+      {{ t('components.achievement.Item.claim', { n: reward.count }) }}
+    </button>
+    <div
+      v-else-if="reward && claimed"
+      class="flex flex-none items-center gap-0.5 text-[11px] text-slate-500 dark:text-slate-400"
+    >
+      <div class="i-carbon-checkmark" />
+      {{ t('components.achievement.Item.claimed') }}
+    </div>
+    <div
+      v-else-if="reward"
+      v-tooltip="t('components.achievement.Item.rewardTip', { n: reward.count, tier: t(`components.lootbox.tier.${reward.tier}`) })"
+      class="flex flex-none items-center gap-0.5 border border-slate-300 rounded-md border-dashed px-1.5 py-0.5 text-[11px] text-slate-500 dark:border-slate-600 dark:text-slate-400"
+    >
+      <div class="i-carbon-gift" :style="{ color: achievementBoxColor(reward.tier) }" />
+      ×{{ reward.count }}
+    </div>
+  </div>
 </template>

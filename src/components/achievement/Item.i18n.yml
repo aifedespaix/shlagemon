@@ -1,0 +1,8 @@
+fr:
+  claim: '+{n}'
+  claimed: Récupéré
+  rewardTip: 'Récompense : {n} × {tier}'
+en:
+  claim: '+{n}'
+  claimed: Claimed
+  rewardTip: 'Reward: {n} × {tier}'

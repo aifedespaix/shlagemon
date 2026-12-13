@@ -1260,6 +1260,31 @@ components:
         name: Nom
         date: Date
         progress: Progression
+        difficulty: Difficulté
+      claim: À récupérer
+      total: / {n} succès
+      filters: Filtres
+      tierLabel: Palier
+      todo: À récupérer
+      todoAll: Tout ({n})
+      claimAll: Tout récupérer · {n} boîte | Tout récupérer · {n} boîtes
+      claimN: Récupérer {n}
+      claimed: "{n} boîte ajoutée à l'inventaire (onglet Boîtes) | {n} boîtes ajoutées à l'inventaire (onglet Boîtes)"
+      empty: Aucun succès ne correspond.
+      tier:
+        '1': Bronze
+        '2': Argent
+        '3': Or
+        '4': Platine
+      category:
+        combat: Combat
+        capture: Capture
+        collection: Collection
+        progress: Progression
+        economy: Économie
+        zone: Zones
+        king: Rois
+        misc: Divers
     BonusDetails:
       intro1: Le bonus du Shlagedex augmente les dégâts finaux de tous vos Shlagémons ! Il représente le bonus maximal que vous pouvez obtenir en capturant tous les Shlagémons accessibles.
       intro2: Il se base sur le pourcentage de complétion de ce Shlagédex potentiel ainsi que sur le niveau moyen de votre équipe.
@@ -2117,8 +2142,8 @@ components:
       next: Prochain
       globalAlt: 'Avancement global : {percent} %'
       go:
-        king: 'Aller défier le roi de {zone}'
-        wild: 'Aller dans {zone}'
+        king: Aller défier le roi de {zone}
+        wild: Aller dans {zone}
         blocked: Indisponible pendant un combat
       goShort:
         king: Défier
@@ -3102,6 +3127,11 @@ components:
         normal: boîte normale
         rare: boîte rare
         epic: boîte épique
+  achievement:
+    Item:
+      claim: +{n}
+      claimed: Récupéré
+      rewardTip: 'Récompense : {n} × {tier}'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

@@ -1,0 +1,71 @@
+/*
+ * Jetons des succès : bague de palier (bronze à platine), couleur de catégorie
+ * et couleur de boîte. Aplats uniquement, aucun relief.
+ */
+:root {
+  --ach-t1: #b36b35;
+  --ach-t2: #8793a1;
+  --ach-t3: #d99a0b;
+  --ach-t4: #2b9bb8;
+  --ach-box-normal: #64748b;
+  --ach-box-rare: #2f6fe0;
+  --ach-box-epic: #9333ea;
+  --ach-box-legendary: #d97706;
+}
+.dark {
+  --ach-t1: #d08a52;
+  --ach-t2: #a9b4c1;
+  --ach-t3: #f0b429;
+  --ach-t4: #4cc3e0;
+  --ach-box-normal: #94a3b8;
+  --ach-box-rare: #5b9bff;
+  --ach-box-epic: #b77cf5;
+  --ach-box-legendary: #f5a524;
+}
+.ach-medal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid var(--tc);
+  background: color-mix(in srgb, var(--tc) 12%, transparent);
+  color: var(--cc);
+}
+.ach-medal.is-platinum {
+  box-shadow:
+    0 0 0 2px var(--ach-ring-gap, transparent),
+    0 0 0 3.5px var(--tc);
+}
+.ach-medal.is-locked {
+  --tc: rgb(148 163 184 / 0.55);
+  background: rgb(148 163 184 / 0.15);
+  color: rgb(100 116 139);
+}
+.ach-medal.is-locked > div {
+  opacity: 0.6;
+}
+.ach-ring {
+  display: grid;
+  flex: none;
+  place-items: center;
+  position: relative;
+  border-radius: 9999px;
+  color: var(--cc);
+  background: conic-gradient(var(--cc) calc(var(--p) * 1%), color-mix(in srgb, var(--cc) 18%, transparent) 0);
+}
+.ach-ring::before {
+  content: '';
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 9999px;
+  background: var(--ach-ring-gap, #fff);
+}
+.dark {
+  --ach-ring-gap: #1e293b;
+}
+:root {
+  --ach-ring-gap: #fff;
+}
+.ach-ring > div {
+  position: relative;
+}

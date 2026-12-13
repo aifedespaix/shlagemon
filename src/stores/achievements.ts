@@ -4,6 +4,7 @@ import { nextTick } from 'vue'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { achievementReward } from '~/utils/achievementMeta'
 import { notifyEtron } from '~/utils/etronNotify'
 
 export interface Achievement {
@@ -55,7 +56,11 @@ export const useAchievementsStore = defineStore('achievements', () => {
     0,
   )
 
+  /** Succès dont la récompense en boîtes a été récupérée. */
+  const claimed = ref<Record<string, true>>({})
+
   function reset() {
+    claimed.value = {}
     counters.captures = 0
     counters.wins = 0
     counters.winsStronger = 0
@@ -388,6 +393,42 @@ export const useAchievementsStore = defineStore('achievements', () => {
     })),
   )
   const unlockedList = computed(() => list.value.filter(a => a.achieved))
+
+  /** Succès débloqués dont la boîte n'a pas encore été récupérée. */
+  const claimableList = computed(() =>
+    unlockedList.value.filter(a => achievementReward(a.id) && !claimed.value[a.id]),
+  )
+  const claimableBoxCount = computed(() =>
+    claimableList.value.reduce((sum, a) => sum + (achievementReward(a.id)?.count ?? 0), 0),
+  )
+
+  function isClaimed(id: string): boolean {
+    return !!claimed.value[id]
+  }
+
+  /**
+   * Récupère les boîtes d'un succès débloqué. La clé `achievement:<id>:<n>`
+   * empêche tout double gain, même si la sauvegarde est rechargée.
+   * @returns Le nombre de boîtes ajoutées.
+   */
+  function claim(id: string): number {
+    const reward = achievementReward(id)
+    if (!reward || !unlocked.value[id] || claimed.value[id])
+      return 0
+    const loot = useLootBoxStore()
+    let given = 0
+    for (let i = 0; i < reward.count; i++) {
+      if (loot.grant(reward.tier, 'achievement', `achievement:${id}:${i}`))
+        given++
+    }
+    claimed.value[id] = true
+    return given
+  }
+
+  function claimAll(ids?: string[]): number {
+    const targets = ids ?? claimableList.value.map(a => a.id)
+    return targets.reduce((sum, id) => sum + claim(id), 0)
+  }
   const hasAny = computed(() => unlockedList.value.length > 0)
   const unlockedCount = computed(() => unlockedList.value.length)
   const hasNewUnlocked = computed(() => unlockedCount.value > lastSeenCount.value)
@@ -644,6 +685,12 @@ export const useAchievementsStore = defineStore('achievements', () => {
     unlockedList,
     hasAny,
     hasNewUnlocked,
+    claimableList,
+    claimableBoxCount,
+    isClaimed,
+    claim,
+    claimAll,
+    claimed,
     handleEvent,
     reset,
     markAllSeen,
@@ -653,7 +700,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   }
 }, {
   persist: {
-    pick: ['counters'],
+    pick: ['counters', 'claimed'],
   },
 })
 

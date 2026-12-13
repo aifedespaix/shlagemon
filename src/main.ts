@@ -8,6 +8,7 @@ import '@unocss/reset/tailwind.css'
 import './styles/main.css'
 import './styles/battle.css'
 import './styles/lootbox.css'
+import './styles/achievements.css'
 import 'uno.css'
 import 'vue3-toastify/dist/index.css'
 

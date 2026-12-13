@@ -1253,6 +1253,31 @@ components:
         name: Name
         date: Date unlocked
         progress: Progress
+        difficulty: Difficulty
+      claim: To claim
+      total: / {n} achievements
+      filters: Filters
+      tierLabel: Tier
+      todo: To claim
+      todoAll: All ({n})
+      claimAll: Claim all · {n} box | Claim all · {n} boxes
+      claimN: Claim {n}
+      claimed: '{n} box added to your inventory (Boxes tab) | {n} boxes added to your inventory (Boxes tab)'
+      empty: No achievement matches.
+      tier:
+        '1': Bronze
+        '2': Silver
+        '3': Gold
+        '4': Platinum
+      category:
+        combat: Combat
+        capture: Capture
+        collection: Collection
+        progress: Progression
+        economy: Economy
+        zone: Zones
+        king: Kings
+        misc: Misc
     BonusDetails:
       intro1: The Shlagedex bonus increases the final damage of all your Shlagémons! It represents the maximum bonus you could get by capturing all accessible Shlagémons.
       intro2: It is based on the completion rate of this potential Shlagedex as well as your team's average level.
@@ -2110,8 +2135,8 @@ components:
       next: Next
       globalAlt: 'Overall progress: {percent}%'
       go:
-        king: 'Go and challenge the king of {zone}'
-        wild: 'Go to {zone}'
+        king: Go and challenge the king of {zone}
+        wild: Go to {zone}
         blocked: Unavailable during a fight
       goShort:
         king: Challenge
@@ -3095,6 +3120,11 @@ components:
         normal: normal box
         rare: rare box
         epic: epic box
+  achievement:
+    Item:
+      claim: +{n}
+      claimed: Claimed
+      rewardTip: 'Reward: {n} × {tier}'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
