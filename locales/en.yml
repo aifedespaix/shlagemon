@@ -2097,6 +2097,13 @@ components:
       price: Price
       wins: ≈ {n} win in your best zone | ≈ {n} wins in your best zone
       missing: You are {amount} short
+    QuantityPicker:
+      less: Less
+      more: More
+      slider: Quantity
+      max: Max
+      decrease: Remove {n}
+      increase: Add {n}
   village:
     ZoneActions:
       shop: Shop

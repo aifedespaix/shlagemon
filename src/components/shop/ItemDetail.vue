@@ -35,38 +35,13 @@ const maxQty = computed(() => {
   return Math.max(1, affordable)
 })
 
-const steps = [1, 10, 100, 1000]
-
-const availableSteps = computed(() =>
-  steps.filter((step) => {
-    if (step === 1)
-      return true
-    const price = unitPrice.value
-    if (price <= 0)
-      return true
-    return balanceFor(props.item.currency) >= step * price
-  }),
-)
-
 watch(() => props.qty, (v) => {
   qty.value = v
 })
 
 watch(qty, (v) => {
-  if (v < 1)
-    qty.value = 1
-  else if (v > maxQty.value)
-    qty.value = maxQty.value
-  emit('update:qty', qty.value)
+  emit('update:qty', v)
 })
-
-function adjustQty(v: number) {
-  qty.value += v
-}
-
-function setMax() {
-  qty.value = maxQty.value
-}
 
 const details = computed(() =>
   t(
@@ -110,88 +85,6 @@ const details = computed(() =>
       {{ details }}
     </p>
 
-    <div class="flex items-center justify-center gap-3">
-      <button
-        type="button"
-        class="step-btn"
-        :disabled="qty <= 1"
-        :aria-label="t('components.shop.ItemDetail.less')"
-        @click="adjustQty(-1)"
-      >
-        <span class="i-carbon:subtract h-6 w-6" />
-      </button>
-      <div class="w-28">
-        <UiNumberInput v-model="qty" :min="1" :max="maxQty" class="!py-3 !text-xl !font-bold" />
-      </div>
-      <button
-        type="button"
-        class="step-btn"
-        :disabled="qty >= maxQty"
-        :aria-label="t('components.shop.ItemDetail.more')"
-        @click="adjustQty(1)"
-      >
-        <span class="i-carbon:add h-6 w-6" />
-      </button>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-center gap-2">
-      <button
-        v-for="step in availableSteps.filter(s => s > 1)"
-        :key="step"
-        type="button"
-        class="chip-btn"
-        :disabled="qty >= maxQty"
-        @click="adjustQty(step)"
-      >
-        +{{ step.toLocaleString() }}
-      </button>
-      <button
-        type="button"
-        class="chip-btn chip-btn-max"
-        :disabled="qty >= maxQty"
-        @click="setMax"
-      >
-        MAX
-      </button>
-    </div>
+    <UiQuantityPicker v-model="qty" :min="1" :max="maxQty" />
   </div>
 </template>
-
-<style scoped>
-.step-btn {
-  display: flex;
-  height: 3rem;
-  width: 3rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: rgb(14 165 233 / 0.15);
-  color: rgb(3 105 161);
-  transition: transform 0.1s;
-}
-.step-btn:active:not(:disabled) {
-  transform: scale(0.92);
-}
-.step-btn:disabled {
-  opacity: 0.35;
-}
-.chip-btn {
-  min-height: 2.75rem;
-  min-width: 3.5rem;
-  border-radius: 9999px;
-  padding: 0 1rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  background: rgb(156 163 175 / 0.2);
-}
-.chip-btn:active:not(:disabled) {
-  transform: scale(0.95);
-}
-.chip-btn:disabled {
-  opacity: 0.35;
-}
-.chip-btn-max {
-  background: rgb(14 165 233 / 0.2);
-  color: rgb(3 105 161);
-}
-</style>

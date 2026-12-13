@@ -306,6 +306,7 @@ declare module 'vue' {
     UiPanelWrapper: typeof import('./components/ui/PanelWrapper.vue')['default']
     UiPictureImage: typeof import('./components/ui/PictureImage.vue')['default']
     UiProgressBar: typeof import('./components/ui/ProgressBar.vue')['default']
+    UiQuantityPicker: typeof import('./components/ui/QuantityPicker.vue')['default']
     UiSearchInput: typeof import('./components/ui/SearchInput.vue')['default']
     UiSelectOption: typeof import('./components/ui/SelectOption.vue')['default']
     UiSlider: typeof import('./components/ui/Slider.vue')['default']

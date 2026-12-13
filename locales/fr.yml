@@ -2104,6 +2104,13 @@ components:
       price: Prix
       wins: ≈ {n} victoire dans ta meilleure zone | ≈ {n} victoires dans ta meilleure zone
       missing: Il te manque {amount}
+    QuantityPicker:
+      less: Moins
+      more: Plus
+      slider: Quantité
+      max: Max
+      decrease: Retirer {n}
+      increase: Ajouter {n}
   village:
     ZoneActions:
       shop: Magasin

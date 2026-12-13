@@ -1,0 +1,14 @@
+fr:
+  less: Moins
+  more: Plus
+  slider: Quantité
+  max: Max
+  decrease: Retirer {n}
+  increase: Ajouter {n}
+en:
+  less: Less
+  more: More
+  slider: Quantity
+  max: Max
+  decrease: Remove {n}
+  increase: Add {n}
