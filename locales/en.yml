@@ -2109,6 +2109,13 @@ components:
       lockedHint: Arena badge required
       next: Next
       globalAlt: 'Overall progress: {percent}%'
+      go:
+        king: 'Go and challenge the king of {zone}'
+        wild: 'Go to {zone}'
+        blocked: Unavailable during a fight
+      goShort:
+        king: Challenge
+        wild: Go
       itemAlt: '{label}: {value}, {state}'
   zone:
     MonsModal:

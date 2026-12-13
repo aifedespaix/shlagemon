@@ -13,6 +13,13 @@ fr:
   lockedHint: Badge d'arène requis
   next: Prochain
   globalAlt: 'Avancement global : {percent} %'
+  go:
+    king: 'Aller défier le roi de {zone}'
+    wild: 'Aller dans {zone}'
+    blocked: Indisponible pendant un combat
+  goShort:
+    king: Défier
+    wild: Y aller
   itemAlt: '{label} : {value}, {state}'
 en:
   title: Your progress here
@@ -29,4 +36,11 @@ en:
   lockedHint: Arena badge required
   next: Next
   globalAlt: 'Overall progress: {percent}%'
+  go:
+    king: 'Go and challenge the king of {zone}'
+    wild: 'Go to {zone}'
+    blocked: Unavailable during a fight
+  goShort:
+    king: Challenge
+    wild: Go
   itemAlt: '{label}: {value}, {state}'

@@ -15,6 +15,40 @@ const lootBox = useLootBoxStore()
 const reduced = useReducedMotion()
 const open = ref(false)
 const detailId = useId()
+const shortcut = useKingShortcutStore()
+const progressStore = useZoneProgressStore()
+
+/**
+ * Goals with a clear destination are shortcuts: the king and the captures lead
+ * to the wild zone (the king's dialog opens on arrival when it can be fought).
+ */
+function actionOf(o: VillageObjective): 'king' | 'wild' | null {
+  if (o.done || o.locked || !wild.value)
+    return null
+  if (o.id === 'king') {
+    return progressStore.canFightKing(wild.value.id)
+      ? 'king'
+      : 'wild'
+  }
+  return o.id === 'captures'
+    ? 'wild'
+    : null
+}
+function actionLabel(o: VillageObjective) {
+  const kind = actionOf(o)
+  return kind
+    ? t(`components.village.Progress.go.${kind}`, {
+        zone: t(wild.value!.name),
+      })
+    : ''
+}
+function go(o: VillageObjective) {
+  const w = wild.value
+  const kind = actionOf(o)
+  if (!w || !kind || shortcut.blocked)
+    return
+  shortcut.goTo(w.id, { king: kind === 'king' })
+}
 
 const allDone = computed(() => objectives.value.length > 0 && doneCount.value === objectives.value.length)
 
@@ -184,29 +218,39 @@ const popped = (i: number) => elapsed.value >= START + i * STAGGER + DUR * 0.85
     <div class="vp-fold" :class="{ 'is-open': open }">
       <div :id="detailId" class="min-h-0 overflow-hidden" :inert="!open">
         <ul class="vp-grid m-0 list-none p-0 pb-1 pt-4">
-          <li
-            v-for="(o, i) in objectives" :key="o.id"
-            class="vp-tile" :class="[`is-${stateOf(o)}`, { 'is-next': o === next }]"
-            role="img" :aria-label="altOf(o)"
-          >
-            <span v-if="o === next" class="vp-tag">{{ t('components.village.Progress.next') }}</span>
-            <span class="relative h-16 w-16">
-              <svg :width="BIG.size" :height="BIG.size" :viewBox="`0 0 ${BIG.size} ${BIG.size}`" aria-hidden="true">
-                <circle class="vp-track" :class="{ 'is-dashed': o.locked }" :cx="BIG.size / 2" :cy="BIG.size / 2" :r="(BIG.size - BIG.stroke) / 2" :stroke-width="BIG.stroke" />
-                <circle
-                  class="vp-fg" :class="o.done ? 'is-done' : 'is-doing'"
-                  :cx="BIG.size / 2" :cy="BIG.size / 2" :r="(BIG.size - BIG.stroke) / 2" :stroke-width="BIG.stroke"
-                  :stroke-dasharray="bigC" :stroke-dashoffset="open ? offset(o, i) : bigC"
-                />
-              </svg>
-              <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                <span v-if="o.locked" class="i-carbon:locked h-6 w-6 opacity-60" />
-                <span v-else :class="[o.icon, o.done ? 'text-emerald-500' : o.ratio > 0 ? 'text-brand-500' : 'opacity-60']" class="h-6 w-6" />
+          <li v-for="(o, i) in objectives" :key="o.id" class="vp-cell">
+            <component
+              :is="actionOf(o) ? 'button' : 'div'"
+              v-tooltip="actionOf(o) ? (shortcut.blocked ? t('components.village.Progress.go.blocked') : actionLabel(o)) : undefined"
+              class="vp-tile" :class="[`is-${stateOf(o)}`, { 'is-next': o === next, 'is-action': actionOf(o), 'is-blocked': actionOf(o) && shortcut.blocked }]"
+              v-bind="actionOf(o)
+                ? { 'type': 'button', 'aria-label': `${altOf(o)}. ${actionLabel(o)}`, 'aria-disabled': shortcut.blocked || undefined }
+                : { 'role': 'img', 'aria-label': altOf(o) }"
+              @click="actionOf(o) && go(o)"
+            >
+              <span v-if="o === next" class="vp-tag">{{ t('components.village.Progress.next') }}</span>
+              <span class="relative h-16 w-16">
+                <svg :width="BIG.size" :height="BIG.size" :viewBox="`0 0 ${BIG.size} ${BIG.size}`" aria-hidden="true">
+                  <circle class="vp-track" :class="{ 'is-dashed': o.locked }" :cx="BIG.size / 2" :cy="BIG.size / 2" :r="(BIG.size - BIG.stroke) / 2" :stroke-width="BIG.stroke" />
+                  <circle
+                    class="vp-fg" :class="o.done ? 'is-done' : 'is-doing'"
+                    :cx="BIG.size / 2" :cy="BIG.size / 2" :r="(BIG.size - BIG.stroke) / 2" :stroke-width="BIG.stroke"
+                    :stroke-dasharray="bigC" :stroke-dashoffset="open ? offset(o, i) : bigC"
+                  />
+                </svg>
+                <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                  <span v-if="o.locked" class="i-carbon:locked h-6 w-6 opacity-60" />
+                  <span v-else :class="[o.icon, o.done ? 'text-emerald-500' : o.ratio > 0 ? 'text-brand-500' : 'opacity-60']" class="h-6 w-6" />
+                </span>
+                <span v-if="o.done && open && popped(i)" class="vp-check" aria-hidden="true"><span class="i-carbon:checkmark h-3 w-3" /></span>
               </span>
-              <span v-if="o.done && open && popped(i)" class="vp-check" aria-hidden="true"><span class="i-carbon:checkmark h-3 w-3" /></span>
-            </span>
-            <span class="vp-label">{{ o.label }}</span>
-            <span class="vp-value tabular-nums">{{ shownValue(o, i) }}</span>
+              <span class="vp-label">{{ o.label }}</span>
+              <span class="vp-value tabular-nums">{{ shownValue(o, i) }}</span>
+              <span v-if="actionOf(o)" class="vp-go" aria-hidden="true">
+                {{ t(`components.village.Progress.goShort.${actionOf(o)}`) }}
+                <span class="i-carbon:arrow-right h-3 w-3" />
+              </span>
+            </component>
           </li>
         </ul>
       </div>
@@ -286,7 +330,11 @@ const popped = (i: number) => elapsed.value >= START + i * STAGGER + DUR * 0.85
   grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
   gap: 8px;
 }
+.vp-cell {
+  display: flex;
+}
 .vp-tile {
+  width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -299,6 +347,30 @@ const popped = (i: number) => elapsed.value >= START + i * STAGGER + DUR * 0.85
 .vp-tile.is-next {
   background: rgb(var(--brand-500) / 0.1);
   outline: 1.5px solid rgb(var(--brand-500) / 0.5);
+}
+.vp-tile.is-action {
+  cursor: pointer;
+  border: 1px solid rgb(var(--brand-500) / 0.3);
+  transition: background-color 0.15s;
+}
+.vp-tile.is-action:hover {
+  background: rgb(var(--brand-500) / 0.12);
+}
+.vp-tile.is-action:focus-visible {
+  outline: 2px solid rgb(var(--brand-500));
+  outline-offset: 2px;
+}
+.vp-tile.is-blocked {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.vp-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgb(var(--brand-500));
 }
 .vp-tile.is-locked {
   opacity: 0.55;
