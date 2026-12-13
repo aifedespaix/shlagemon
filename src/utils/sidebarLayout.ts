@@ -20,7 +20,7 @@ export const RAIL_WIDTH = '3rem'
 /** Space between the rail and the panels (grid gap). */
 export const RAIL_OFFSET = '3.25rem'
 /** Height of a folded panel: its title bar. */
-export const FOLDED_HEIGHT = '2.5rem'
+export const FOLDED_HEIGHT = 'calc(2rem + 2px)'
 export const DEFAULT_RATIO = 0.6
 export const MIN_RATIO = 0.2
 export const MAX_RATIO = 0.8

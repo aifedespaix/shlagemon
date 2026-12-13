@@ -508,6 +508,7 @@ useEventListener('keydown', (event) => {
         class="layout-panel"
         :class="{
           'layout-covered': isCovered(tool),
+          'layout-folded': inDeployedSidebar(tool) && sidebarPanels.length === 2 && layout.sidebar.folded[tool as SidebarTool],
           'layout-raised': placementOf(tool)?.layer === 'expanded',
           'layout-sheet': isMobile && tool !== 'map' && committed.expanded !== tool,
         }"
@@ -645,6 +646,12 @@ useEventListener('keydown', (event) => {
     filter 300ms ease,
     opacity 300ms ease,
     height 220ms ease;
+}
+
+/* A folded panel only shows its title bar: the content must not peek out under it. */
+.layout-panel.layout-folded > :deep(:not(:first-child)) {
+  visibility: hidden;
+  transition: visibility 0s 220ms;
 }
 
 .layout-panel.layout-strip {
