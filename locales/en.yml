@@ -1770,10 +1770,11 @@ components:
           '1': Nothing useless? Come back when your bag overflows.
       donate:
         title: Donation bin
-        ready: '{n} useless or surplus items: {pts} donation points.'
-        none: Nothing useless right now. Keep your bag, or pick yourself.
+        ready: '{n} surely useless items: {pts} donation points.'
+        none: Nothing surely useless right now. Keep your bag, or pick yourself.
         useless: Give all the useless
         choose: Choose myself
+        hint: Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.
       pot:
         title: Pot
         next: '{pts} points. Next tier: {next} points ({name}).'
@@ -1802,6 +1803,22 @@ components:
         title: How it works
         body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
       footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
+      reason:
+        evolution: All the linked evolutions are already in your Shlagedex.
+        tier: 'You own better: {better}.'
+      recap:
+        title: Give away the useless?
+        intro: This is what leaves. Nothing else is touched.
+        total: '{n} items, {pts} donation points'
+        confirm: Give all
+        capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
+      wanted:
+        title: Wanted items
+        intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
+        left: Renewed in {time}
+        have: You have {n} · +{bonus} bonus points
+        give: Give
+        done: Done
   settings:
     AccessibilityTab:
       autoHide:
@@ -3426,18 +3443,24 @@ components:
     DonationModal:
       title: Choose my donations
       empty: Your bag has nothing to give. Unique items and equipment stay yours.
-      addSurplus: Add surplus
       clear: Clear
       group:
         useless: Useless
         surplus: Surplus
         useful: Useful
-      have: You have {n} · {pts} points each
+      have: You have {n} · up to {pts} points each
       less: One less
       more: One more
       all: All
       total: '{n} items, {pts} points'
       donate: Give
+      addUseless: Add the useless
+      reason:
+        evolution: All the linked evolutions are already in your Shlagedex.
+        tier: 'You own better: {better}.'
+        surplus: Beyond {n} copies.
+        wanted: 'Wanted: {qty} copies = +{bonus} bonus points.'
+      capped: 'Hourly cap: {n} points lost.'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

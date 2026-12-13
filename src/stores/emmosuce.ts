@@ -1,8 +1,10 @@
 import type { ItemId } from '~/data/items'
-import type { ShelfSlot } from '~/utils/emmosuce'
+import type { Item } from '~/type/item'
+import type { DonationQuote, DonationState, ShelfSlot, WantedSlot } from '~/utils/emmosuce'
 import { defineStore } from 'pinia'
 import { allItems } from '~/data/items'
-import { buildShelf, donationPoints, hourKey, isTradable, levelFor } from '~/utils/emmosuce'
+import { villageZones } from '~/data/zones/villages'
+import { buildShelf, buildWanted, dayOf, hourKey, isTradable, levelFor, quoteDonation, wantedWindowOf } from '~/utils/emmosuce'
 
 /**
  * Émmosüce, la ressourcerie de l'abbé Bière : on donne l'inutile, la cagnotte monte,
@@ -40,9 +42,76 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     return Math.max(0, slot.qty - (bought.value[slot.index] ?? 0))
   }
 
-  /** Donne des objets : renvoie les points gagnés. */
-  function donate(entries: readonly { id: string, qty: number }[]): number {
-    let gained = 0
+  /** État du barème (plafond horaire, rendements du jour, recherchés honorés). */
+  const capHour = ref(0)
+  const capPoints = ref(0)
+  const countsDay = ref(0)
+  const counts = ref<Record<string, number>>({})
+  const wantedWindow = ref(0)
+  const wantedClaimed = ref<number[]>([])
+
+  function state(): DonationState {
+    return {
+      hour: capHour.value,
+      hourPoints: capPoints.value,
+      day: countsDay.value,
+      counts: counts.value,
+      wantedWindow: wantedWindow.value,
+      wantedClaimed: wantedClaimed.value,
+    }
+  }
+
+  /** Objets plausibles : ceux du sac et ceux vendus dans les villages débloqués. */
+  function wantedCandidates(): Item[] {
+    const ids = new Set<string>(inventory.list.map(e => e.item.id))
+    const dex = useShlagedexStore()
+    const { canAccess } = useZoneAccess(toRef(dex, 'highestLevel'))
+    for (const village of villageZones) {
+      if (village.type !== 'village' || !canAccess(village))
+        continue
+      for (const poi of Object.values(village.pois)) {
+        if (poi.type === 'shop')
+          poi.items?.forEach(i => ids.add(i.id))
+      }
+    }
+    return allItems.filter(i => ids.has(i.id))
+  }
+
+  /** Objets recherchés de la fenêtre courante, avec ceux déjà honorés. */
+  function wanted(now = Date.now()): WantedSlot[] {
+    const w = wantedWindowOf(hourKey(now))
+    return buildWanted(w, wantedCandidates(), wantedWindow.value === w
+      ? wantedClaimed.value
+      : [])
+  }
+
+  /** Points qu'un don rapporterait (sans le faire). */
+  function quote(entries: readonly { id: string, qty: number }[], now = Date.now()): DonationQuote {
+    const list = entries.flatMap((e) => {
+      const item = allItems.find(i => i.id === e.id)
+      const n = Math.min(Math.floor(e.qty), inventory.items[e.id as ItemId] ?? 0)
+      return item && isTradable(item) && n > 0
+        ? [
+            { item, qty: n },
+          ]
+        : []
+    })
+    return quoteDonation(list, state(), wanted(now), hourKey(now))
+  }
+
+  /** Donne : retire du sac, applique le barème. Retourne les points gagnés. */
+  function donate(entries: readonly { id: string, qty: number }[], now = Date.now()): number {
+    const hour = hourKey(now)
+    const q = quote(entries, now)
+    if (countsDay.value !== dayOf(hour)) {
+      countsDay.value = dayOf(hour)
+      counts.value = {}
+    }
+    const win = wantedWindowOf(hour)
+    if (wantedWindow.value !== win) {
+      wantedWindow.value = win
+      wantedClaimed.value = []
+    }
     for (const { id, qty } of entries) {
       const item = allItems.find(i => i.id === id)
       const have = inventory.items[id as ItemId] ?? 0
@@ -50,11 +119,20 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       if (!item || !isTradable(item) || n <= 0)
         continue
       inventory.remove(id as ItemId, n)
-      gained += donationPoints(item) * n
+      counts.value[id] = (counts.value[id] ?? 0) + n
       donatedItems.value += n
     }
-    points.value += gained
-    return gained
+    const base = q.points - q.bonus
+    capPoints.value = (capHour.value === hour
+      ? capPoints.value
+      : 0) + base
+    capHour.value = hour
+    wantedClaimed.value = [
+      ...wantedClaimed.value,
+      ...q.claimed,
+    ]
+    points.value += q.points
+    return q.points
   }
 
   /** Achète `qty` exemplaires d'un rayon ouvert, payés dans la monnaie de l'objet. */
@@ -94,6 +172,12 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     introSeen.value = false
     boughtHour.value = 0
     bought.value = {}
+    capHour.value = 0
+    capPoints.value = 0
+    countsDay.value = 0
+    counts.value = {}
+    wantedWindow.value = 0
+    wantedClaimed.value = []
   }
 
   return {
@@ -106,6 +190,14 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     shelf,
     remaining,
     donate,
+    quote,
+    wanted,
+    capHour,
+    capPoints,
+    countsDay,
+    counts,
+    wantedWindow,
+    wantedClaimed,
     buy,
     markIntroSeen,
     reset,
@@ -118,6 +210,12 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       'introSeen',
       'boughtHour',
       'bought',
+      'capHour',
+      'capPoints',
+      'countsDay',
+      'counts',
+      'wantedWindow',
+      'wantedClaimed',
     ],
   },
 })

@@ -1,4 +1,5 @@
 import type { Item } from '~/type/item'
+import { itemFamily } from './shopList'
 
 /** Niveaux de la cagnotte : points de don cumulés requis. */
 export const EMM_THRESHOLDS = [0, 100, 400, 1500, 5000] as const
@@ -112,9 +113,55 @@ export function reserveOf(item: Item): number {
   return 10
 }
 
-/** Range un objet possédé : inutile (aucun Shlagémon ne s'en sert), surplus au-delà de la réserve, utile sinon. */
-export function donationGroup(item: Item, qty: number, evolutionUsable: boolean): { group: DonationGroup, donatable: number } {
-  if (item.type === 'evolution' && !evolutionUsable)
+/** Pourquoi un objet est jugé inutile : toujours une certitude, jamais une estimation. */
+export type UselessReason
+  = | { kind: 'evolution' }
+    | { kind: 'tier', betterId: string }
+
+export interface UselessContext {
+  /** Tous les objets du jeu (pour retrouver les paliers d'une famille). */
+  catalog: readonly Item[]
+  /** Quantité possédée par objet. */
+  owned: (id: string) => number
+  /** Pour chaque pierre/objet d'évolution : bases des Shlagémons qu'il fait évoluer. */
+  evolutionTargets: ReadonlyMap<string, readonly string[]>
+  /** Bases déjà présentes dans le Shlagédex. */
+  capturedBaseIds: ReadonlySet<string>
+}
+
+/**
+ * Un objet est inutile seulement si c'est certain :
+ * 1. objet d'évolution dont toutes les évolutions liées sont déjà dans le Shlagédex
+ *    (un objet sans aucune évolution liée n'est PAS jugé inutile) ;
+ * 2. palier inférieur d'une famille payée en dollars (potions, balls) quand le joueur
+ *    possède déjà un palier supérieur. Les autres monnaies ne sont pas comparables.
+ * Le plus haut palier possédé n'est donc jamais proposé.
+ */
+export function uselessReason(item: Item, ctx: UselessContext): UselessReason | null {
+  if (item.type === 'evolution') {
+    const targets = ctx.evolutionTargets.get(item.id)
+    if (targets?.length && targets.every(id => ctx.capturedBaseIds.has(id)))
+      return { kind: 'evolution' }
+    return null
+  }
+  const family = itemFamily(item)
+  if (!family || (item.currency ?? 'shlagidolar') !== 'shlagidolar')
+    return null
+  let better: Item | null = null
+  for (const other of ctx.catalog) {
+    if (other.id === item.id || itemFamily(other) !== family || (other.currency ?? 'shlagidolar') !== 'shlagidolar')
+      continue
+    if ((other.price ?? 0) > (item.price ?? 0) && ctx.owned(other.id) > 0 && (!better || (other.price ?? 0) > (better.price ?? 0)))
+      better = other
+  }
+  return better
+    ? { kind: 'tier', betterId: better.id }
+    : null
+}
+
+/** Range un objet possédé : inutile (certain), surplus au-delà de la réserve, utile sinon. */
+export function donationGroup(item: Item, qty: number, useless: UselessReason | null): { group: DonationGroup, donatable: number } {
+  if (useless)
     return { group: 'useless', donatable: qty }
   const reserve = reserveOf(item)
   if (qty > reserve)
@@ -201,4 +248,149 @@ export function buildShelf(hour: number, level: number, catalog: readonly Item[]
 export function secondsToRestock(now: number): number {
   const d = new Date(now)
   return 3600 - (d.getMinutes() * 60 + d.getSeconds())
+}
+
+/* ───────────── Barème des dons : variété, rendements décroissants, objets recherchés ───────────── */
+
+/** Points de base maximum qu'on peut gagner par heure en donnant (hors bonus des objets recherchés). */
+export const HOURLY_CAP = 120
+/**
+ * Rendement par exemplaire d'un même objet donné dans la journée :
+ * 5 premiers à 100 %, jusqu'à 20 à 40 %, jusqu'à 50 à 10 %, ensuite 2 %.
+ */
+export const DAILY_STEPS: readonly (readonly [number, number])[] = [
+  [5, 1],
+  [20, 0.4],
+  [50, 0.1],
+  [Number.POSITIVE_INFINITY, 0.02],
+]
+/** Durée d'une liste d'objets recherchés, en heures. */
+export const WANTED_HOURS = 6
+export const WANTED_COUNT = 3
+/** Bonus par exemplaire demandé, selon la rareté (normal, rare, épique). */
+export const WANTED_BONUS = [40, 90, 160] as const
+
+export interface DonationState {
+  /** Heure (hourKey) et points de base déjà gagnés dans cette heure. */
+  hour: number
+  hourPoints: number
+  /** Jour et exemplaires déjà donnés ce jour-là, par objet. */
+  day: number
+  counts: Readonly<Record<string, number>>
+  /** Fenêtre des recherchés et rayons déjà honorés. */
+  wantedWindow: number
+  wantedClaimed: readonly number[]
+}
+
+export interface WantedSlot {
+  index: number
+  itemId: string
+  qty: number
+  bonus: number
+  claimed: boolean
+}
+
+export const dayOf = (hour: number): number => Math.floor(hour / 24)
+export const wantedWindowOf = (hour: number): number => Math.floor(hour / WANTED_HOURS)
+
+/** Multiplicateur du (n+1)ᵉ exemplaire donné du jour. */
+export function dailyMultiplier(already: number): number {
+  for (const [limit, mult] of DAILY_STEPS) {
+    if (already < limit)
+      return mult
+  }
+  return DAILY_STEPS[DAILY_STEPS.length - 1][1]
+}
+
+/**
+ * Objets recherchés de la fenêtre : même liste pour tout le monde et à chaque rechargement.
+ * @param window Fenêtre de renouvellement (voir `wantedWindowOf`).
+ * @param candidates Objets plausibles pour le joueur (boutiques débloquées, sac).
+ * @param claimed Rayons déjà honorés.
+ */
+export function buildWanted(window: number, candidates: readonly Item[], claimed: readonly number[] = []): WantedSlot[] {
+  const pool = candidates
+    .filter(i => isTradable(i) && i.currency !== 'shlagpur' && i.type !== 'evolution' && itemRarity(i) <= 2)
+    .sort((a, b) => a.id.localeCompare(b.id))
+  const out: WantedSlot[] = []
+  const used = new Set<string>()
+  const rng = mulberry(window * 2654435 + 99)
+  for (let k = 0; k < WANTED_COUNT && used.size < pool.length; k++) {
+    let item = pool[Math.floor(rng() * pool.length)]
+    while (used.has(item.id))
+      item = pool[(pool.indexOf(item) + 1) % pool.length]
+    used.add(item.id)
+    const rarity = itemRarity(item) as 0 | 1 | 2
+    const qty = rarity === 0
+      ? 3
+      : rarity === 1
+        ? 2
+        : 1
+    out.push({
+      index: k,
+      itemId: item.id,
+      qty,
+      bonus: WANTED_BONUS[rarity] * qty,
+      claimed: claimed.includes(k),
+    })
+  }
+  return out
+}
+
+export interface DonationQuote {
+  /** Points ajoutés à la cagnotte (base plafonnée + bonus). */
+  points: number
+  bonus: number
+  /** Points de base perdus à cause du plafond horaire. */
+  lost: number
+  /** Rayons recherchés honorés par ce don. */
+  claimed: number[]
+}
+
+/** Calcule ce que rapporte un don, sans rien modifier. L'état est lu à la date de `hour`. */
+export function quoteDonation(
+  entries: readonly { item: Item, qty: number }[],
+  state: DonationState,
+  wanted: readonly WantedSlot[],
+  hour: number,
+): DonationQuote {
+  const counts = state.day === dayOf(hour)
+    ? state.counts
+    : {}
+  const done = state.hour === hour
+    ? state.hourPoints
+    : 0
+  let raw = 0
+  for (const { item, qty } of entries) {
+    const pts = donationPoints(item)
+    const base = counts[item.id] ?? 0
+    for (let i = 0; i < qty; i++)
+      raw += pts * dailyMultiplier(base + i)
+  }
+  const room = Math.max(0, HOURLY_CAP - done)
+  const capped = Math.min(raw, room)
+  let bonus = 0
+  const claimed: number[] = []
+  for (const w of wanted) {
+    if (w.claimed)
+      continue
+    const given = entries.find(e => e.item.id === w.itemId)?.qty ?? 0
+    if (given >= w.qty) {
+      bonus += w.bonus
+      claimed.push(w.index)
+    }
+  }
+  return {
+    points: Math.round(capped) + bonus,
+    bonus,
+    lost: Math.round(raw - capped),
+    claimed,
+  }
+}
+
+/** Secondes avant le renouvellement de la liste des objets recherchés. */
+export function secondsToWantedChange(now: number): number {
+  const d = new Date(now)
+  const hoursLeft = WANTED_HOURS - 1 - (hourKey(now) % WANTED_HOURS)
+  return hoursLeft * 3600 + 3600 - (d.getMinutes() * 60 + d.getSeconds())
 }

@@ -1,6 +1,6 @@
 import type { Item } from '~/type/item'
 import { describe, expect, it } from 'vitest'
-import { buildShelf, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, isTradable, itemRarity, levelFor } from './emmosuce'
+import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, uselessReason } from './emmosuce'
 
 const items: Item[] = [
   {
@@ -86,8 +86,199 @@ describe('emmosuce', () => {
       currency: 'shlagidiamond',
       type: 'evolution',
     } as Item
-    expect(donationGroup(evo, 3, false)).toEqual({ group: 'useless', donatable: 3 })
-    expect(donationGroup(items[0], 14, true)).toEqual({ group: 'surplus', donatable: 4 })
-    expect(donationGroup(items[0], 4, true).donatable).toBe(0)
+    expect(donationGroup(evo, 3, { kind: 'evolution' })).toEqual({ group: 'useless', donatable: 3 })
+    expect(donationGroup(items[0], 14, null)).toEqual({ group: 'surplus', donatable: 4 })
+    expect(donationGroup(items[0], 4, null).donatable).toBe(0)
+  })
+})
+
+describe('uselessReason', () => {
+  const mk = (id: string, type: string, price: number, extra: Record<string, unknown> = {}) =>
+    ({
+      id,
+      name: id as any,
+      description: id as any,
+      type,
+      power: price,
+      price,
+      ...extra,
+    }) as Item
+  const potion = mk('potion', 'heal', 100)
+  const superP = mk('super-potion', 'heal', 1000)
+  const hyperP = mk('hyper-potion', 'heal', 10000)
+  const atk = mk('attack-potion', 'attack', 60)
+  const ball = mk('shlageball', 'ball', 10, { type: undefined, power: undefined, catchBonus: 1 })
+  const hyperBall = mk('hyper-shlageball', 'ball', 10000, { type: undefined, power: undefined, catchBonus: 3 })
+  const master = mk('master', 'ball', 100, {
+    type: undefined,
+    power: undefined,
+    catchBonus: 999,
+    currency: 'shlagpur',
+  })
+  const shlagPotion = mk('shlag-potion', 'heal', 1000, { currency: 'shlagpur' })
+  const stone = mk('pierre', 'evolution', 10, { power: undefined, currency: 'shlagidiamond' })
+  const catalog = [
+    potion,
+    superP,
+    hyperP,
+    atk,
+    ball,
+    hyperBall,
+    master,
+    shlagPotion,
+    stone,
+  ]
+  const ctx = (owned: string[], captured: string[] = []) => ({
+    catalog,
+    owned: (id: string) => owned.includes(id)
+      ? 1
+      : 0,
+    evolutionTargets: new Map([
+      [
+        'pierre',
+        ['a', 'b'],
+      ],
+    ]),
+    capturedBaseIds: new Set(captured),
+  })
+
+  it('palier inférieur inutile seulement si on possède mieux', () => {
+    expect(uselessReason(potion, ctx(['potion', 'super-potion']))).toEqual({ kind: 'tier', betterId: 'super-potion' })
+    expect(uselessReason(superP, ctx(['super-potion', 'hyper-potion']))).toEqual({ kind: 'tier', betterId: 'hyper-potion' })
+    expect(uselessReason(potion, ctx(['potion', 'super-potion', 'hyper-potion']))).toEqual({ kind: 'tier', betterId: 'hyper-potion' })
+  })
+
+  it('ne propose jamais le plus haut palier possédé', () => {
+    expect(uselessReason(hyperP, ctx(['hyper-potion', 'potion']))).toBeNull()
+    expect(uselessReason(superP, ctx(['super-potion']))).toBeNull()
+  })
+
+  it('ne mélange pas les familles', () => {
+    expect(uselessReason(atk, ctx(['attack-potion', 'hyper-potion']))).toBeNull()
+  })
+
+  it('les balls suivent la même règle, la master ball reste à part', () => {
+    expect(uselessReason(ball, ctx(['shlageball', 'hyper-shlageball']))).toEqual({ kind: 'tier', betterId: 'hyper-shlageball' })
+    expect(uselessReason(ball, ctx(['shlageball', 'master']))).toBeNull()
+    expect(uselessReason(master, ctx(['master', 'hyper-shlageball']))).toBeNull()
+  })
+
+  it('une autre monnaie n\'est jamais comparée', () => {
+    expect(uselessReason(shlagPotion, ctx(['shlag-potion', 'hyper-potion']))).toBeNull()
+    expect(uselessReason(potion, ctx(['potion', 'shlag-potion']))).toBeNull()
+  })
+
+  it('pierre d\'évolution inutile quand toutes les évolutions sont obtenues', () => {
+    expect(uselessReason(stone, ctx(['pierre'], ['a', 'b']))).toEqual({ kind: 'evolution' })
+    expect(uselessReason(stone, ctx(['pierre'], ['a']))).toBeNull()
+    expect(uselessReason(stone, {
+      ...ctx(['pierre'], ['a']),
+      evolutionTargets: new Map(),
+    })).toBeNull()
+  })
+})
+
+describe('barème des dons', () => {
+  const cheap: Item = {
+    id: 'c',
+    name: 'c' as any,
+    description: 'c' as any,
+    price: 100,
+  }
+  const mid: Item = {
+    id: 'm',
+    name: 'm' as any,
+    description: 'm' as any,
+    price: 5000,
+  }
+  const empty = {
+    hour: 10,
+    hourPoints: 0,
+    day: 0,
+    counts: {},
+    wantedWindow: 0,
+    wantedClaimed: [],
+  }
+
+  it('rendements décroissants par objet et par jour', () => {
+    expect(dailyMultiplier(0)).toBe(1)
+    expect(dailyMultiplier(5)).toBe(0.4)
+    expect(dailyMultiplier(20)).toBe(0.1)
+    expect(dailyMultiplier(1000)).toBe(0.02)
+  })
+
+  it('un million de potions bon marché rapporte au plus le plafond horaire', () => {
+    const q = quoteDonation([
+      { item: cheap, qty: 1_000_000 },
+    ], empty, [], 10)
+    expect(q.points).toBe(HOURLY_CAP)
+    expect(q.lost).toBeGreaterThan(0)
+  })
+
+  it('le plafond tient compte de l\'heure déjà gagnée et repart à l\'heure suivante', () => {
+    const st = { ...empty, hourPoints: HOURLY_CAP - 2 }
+    expect(quoteDonation([
+      { item: mid, qty: 5 },
+    ], st, [], 10).points).toBe(2)
+    expect(quoteDonation([
+      { item: mid, qty: 1 },
+    ], st, [], 11).points).toBe(12)
+  })
+
+  it('les doublons du jour rapportent moins, le lendemain remet à zéro', () => {
+    const st = {
+      ...empty,
+      day: 0,
+      counts: { m: 5 },
+    }
+    expect(quoteDonation([
+      { item: mid, qty: 1 },
+    ], st, [], 10).points).toBe(5)
+    expect(quoteDonation([
+      { item: mid, qty: 1 },
+    ], st, [], 30).points).toBe(12)
+  })
+
+  it('les objets recherchés sont stables, plausibles et donnent un bonus hors plafond', () => {
+    const pool: Item[] = ['a', 'b', 'c', 'd', 'e'].map(id => ({
+      id,
+      name: id as any,
+      description: id as any,
+      price: 500,
+    }) as Item)
+    const w1 = buildWanted(7, pool)
+    expect(buildWanted(7, pool)).toEqual(w1)
+    expect(new Set(w1.map(w => w.itemId)).size).toBe(w1.length)
+    expect(w1.length).toBe(3)
+    expect(buildWanted(8, pool)).not.toEqual(w1)
+    const evo = {
+      id: 'e',
+      name: 'e' as any,
+      description: 'e' as any,
+      price: 10,
+      currency: 'shlagidiamond',
+      type: 'evolution',
+    } as Item
+    const pur = {
+      id: 'p',
+      name: 'p' as any,
+      description: 'p' as any,
+      price: 10,
+      currency: 'shlagpur',
+    } as Item
+    expect(buildWanted(1, [evo, pur])).toEqual([])
+    const item = pool.find(p => p.id === w1[0].itemId)!
+    const full = { ...empty, hourPoints: HOURLY_CAP }
+    const q = quoteDonation([
+      { item, qty: w1[0].qty },
+    ], full, w1, 10)
+    expect(q.points).toBe(w1[0].bonus)
+    expect(q.claimed).toEqual([0])
+    expect(quoteDonation([
+      { item, qty: w1[0].qty - 1 },
+    ], full, w1, 10).bonus).toBe(0)
+    expect(quoteDonation([
+      { item, qty: w1[0].qty },
+    ], full, w1.map(w => ({ ...w, claimed: true })), 10).bonus).toBe(0)
   })
 })

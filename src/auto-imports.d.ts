@@ -456,6 +456,7 @@ declare global {
   const useTypeInfoModalStore: typeof import('./stores/typeInfoModal').useTypeInfoModalStore
   const useUIStore: typeof import('./stores/ui').useUIStore
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
+  const useUselessItems: typeof import('./composables/useUselessItems').useUselessItems
   const useUserMedia: typeof import('@vueuse/core').useUserMedia
   const useVModel: typeof import('@vueuse/core').useVModel
   const useVModels: typeof import('@vueuse/core').useVModels
@@ -1111,6 +1112,7 @@ declare module 'vue' {
     readonly useTypeInfoModalStore: UnwrapRef<typeof import('./stores/typeInfoModal')['useTypeInfoModalStore']>
     readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
+    readonly useUselessItems: UnwrapRef<typeof import('./composables/useUselessItems')['useUselessItems']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>
     readonly useVModel: UnwrapRef<typeof import('@vueuse/core')['useVModel']>
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>

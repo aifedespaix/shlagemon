@@ -1777,10 +1777,11 @@ components:
           '1': Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
       donate:
         title: Bac à dons
-        ready: '{n} objets inutiles ou en surplus : {pts} points de don.'
-        none: Rien d'inutile pour l'instant. Garde ton sac, ou choisis toi-même.
+        ready: '{n} objets inutiles à coup sûr : {pts} points de don.'
+        none: Rien d'inutile à coup sûr pour l'instant. Garde ton sac, ou choisis toi-même.
         useless: Tout donner l'inutile
         choose: Choisir moi-même
+        hint: Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés.
       pot:
         title: Cagnotte
         next: '{pts} points. Prochain palier : {next} points ({name}).'
@@ -1809,6 +1810,22 @@ components:
         title: Comment ça marche
         body: "Chaque heure, l'étal est tiré au sort (le même pour tout le monde, recharger ne change rien). Les remises dépendent de ta cagnotte : jusqu'à 15 % au début, jusqu'à 60 % au sommet. Un objet donné ne vaut que 30 % de son prix en points : acheter pour redonner ne rapporte jamais. Les objets uniques et équipements ne se donnent pas."
       footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
+      reason:
+        evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
+        tier: 'Tu as mieux : {better}.'
+      recap:
+        title: Donner l'inutile ?
+        intro: Voici ce qui part. Rien d'autre ne sera touché.
+        total: '{n} objets, {pts} points de don'
+        confirm: Tout donner
+        capped: 'Plafond horaire atteint : {n} points seraient perdus. Reviens plus tard pour le reste.'
+      wanted:
+        title: Objets recherchés
+        intro: 'Le magasin cherche ces objets. Donne la quantité demandée : gros bonus de points, hors plafond. La liste change toute seule.'
+        left: Renouvelés dans {time}
+        have: Tu en as {n} · +{bonus} points de bonus
+        give: Donner
+        done: Honoré
   settings:
     AccessibilityTab:
       autoHide:
@@ -3433,18 +3450,24 @@ components:
     DonationModal:
       title: Choisir mes dons
       empty: Ton sac n'a rien à donner. Les objets uniques et les équipements restent à toi.
-      addSurplus: Ajouter les surplus
       clear: Vider
       group:
         useless: Inutile
         surplus: Surplus
         useful: Utile
-      have: Tu en as {n} · {pts} points chacun
+      have: Tu en as {n} · jusqu'à {pts} points chacun
       less: Un de moins
       more: Un de plus
       all: Tout
       total: '{n} objets, {pts} points'
       donate: Donner
+      addUseless: Ajouter l'inutile
+      reason:
+        evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
+        tier: 'Tu as mieux : {better}.'
+        surplus: Au-delà de {n} exemplaires.
+        wanted: 'Recherché : {qty} exemplaires = +{bonus} points de bonus.'
+      capped: 'Plafond horaire : {n} points perdus.'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

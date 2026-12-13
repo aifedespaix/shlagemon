@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
-import type { ShelfSlot } from '~/utils/emmosuce'
+import type { ShelfSlot, UselessReason } from '~/utils/emmosuce'
 import { labbeBiere } from '~/data/characters/labbe-biere'
 import { allItems } from '~/data/items'
 import {
-  donationGroup,
-  donationPoints,
   EMM_DISCOUNTS,
   EMM_SLOTS,
   EMM_THRESHOLDS,
   isTradable,
   secondsToRestock,
+  secondsToWantedChange,
 } from '~/utils/emmosuce'
 
 /**
@@ -20,7 +19,7 @@ import {
 const panel = useMainPanelStore()
 const emmosuce = useEmmosuceStore()
 const inventory = useInventoryStore()
-const evolution = useEvolutionItemStore()
+const { reasonOf } = useUselessItems()
 const { t } = useI18n()
 
 const now = ref(Date.now())
@@ -66,34 +65,64 @@ const countdown = computed(() => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 })
 
-/** Ce qu'on peut donner d'un clic : l'inutile et les surplus. */
+const itemOf = (id: string) => allItems.find(i => i.id === id)
+
+/** Ce que « Tout donner l'inutile » prend : seulement l'inutile certain, jamais les surplus. */
 const quickList = computed(() => {
-  const list: { id: string, qty: number }[] = []
-  let points = 0
+  const list: { id: string, qty: number, name: string, reason: UselessReason, points: number }[] = []
   for (const { item, qty } of inventory.list) {
     if (!isTradable(item) || qty <= 0)
       continue
-    const { group, donatable } = donationGroup(item, qty, item.type === 'evolution'
-      ? evolution.canUse(item)
-      : true)
-    if (group !== 'useful' && donatable > 0) {
-      list.push({ id: item.id, qty: donatable })
-      points += donatable * donationPoints(item)
-    }
+    const reason = reasonOf(item)
+    if (!reason)
+      continue
+    list.push({
+      id: item.id,
+      qty,
+      name: item.name,
+      reason,
+      points: emmosuce.quote([
+        { id: item.id, qty },
+      ], now.value).points,
+    })
   }
+  const q = emmosuce.quote(list, now.value)
   return {
     list,
-    points,
+    points: q.points,
+    lost: q.lost,
     count: list.reduce((s, e) => s + e.qty, 0),
   }
 })
+
+const recap = ref(false)
+function reasonText(r: UselessReason) {
+  return r.kind === 'evolution'
+    ? t('components.panel.Emmosuce.reason.evolution')
+    : t('components.panel.Emmosuce.reason.tier', {
+        better: t(itemOf(r.betterId)?.name ?? r.betterId),
+      })
+}
+const wanted = computed(() => emmosuce.wanted(now.value))
+const wantedLeft = computed(() => {
+  const s = secondsToWantedChange(now.value)
+  return `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}`
+})
+const haveOf = (id: string) => inventory.items[id as keyof typeof inventory.items] ?? 0
+function giveWanted(w: { itemId: string, qty: number }) {
+  const gained = emmosuce.donate([
+    { id: w.itemId, qty: w.qty },
+  ], now.value)
+  say('donate', { pts: gained })
+}
 
 function giveUseless() {
   if (!quickList.value.count) {
     say('nothing')
     return
   }
-  const gained = emmosuce.donate(quickList.value.list)
+  const gained = emmosuce.donate(quickList.value.list.map(e => ({ id: e.id, qty: e.qty })))
+  recap.value = false
   say('donate', { pts: gained })
 }
 const modal = ref(false)
@@ -102,7 +131,6 @@ function onDonated(pts: number) {
     say('donate', { pts })
 }
 
-const itemOf = (id: string) => allItems.find(i => i.id === id)
 function canAfford(slot: ShelfSlot, qty: number) {
   const item = itemOf(slot.itemId)
   const cost = slot.price * qty
@@ -205,12 +233,39 @@ const RARITY_CLS = [
                 ? t('components.panel.Emmosuce.donate.ready', { n: quickList.count, pts: quickList.points })
                 : t('components.panel.Emmosuce.donate.none') }}
             </p>
-            <UiButton type="primary" :disabled="!quickList.count" @click="giveUseless">
+            <p class="text-[11px] text-gray-500 dark:text-gray-400">
+              {{ t('components.panel.Emmosuce.donate.hint') }}
+            </p>
+            <UiButton type="primary" :disabled="!quickList.count" @click="recap = true">
               {{ t('components.panel.Emmosuce.donate.useless') }}
             </UiButton>
             <UiButton variant="outline" @click="modal = true">
               {{ t('components.panel.Emmosuce.donate.choose') }}
             </UiButton>
+          </section>
+
+          <!-- Objets recherchés -->
+          <section class="flex flex-col gap-2 border border-amber-300 rounded-2xl bg-amber-50 p-3 dark:border-amber-700 dark:bg-gray-800" md="col-span-2">
+            <h3 class="flex items-center justify-between font-bold">
+              {{ t('components.panel.Emmosuce.wanted.title') }}
+              <span class="text-xs text-gray-600 font-normal dark:text-gray-300">{{ t('components.panel.Emmosuce.wanted.left', { time: wantedLeft }) }}</span>
+            </h3>
+            <p class="text-xs text-gray-600 dark:text-gray-300">
+              {{ t('components.panel.Emmosuce.wanted.intro') }}
+            </p>
+            <ul class="flex flex-col gap-1">
+              <li v-for="w in wanted" :key="w.index" class="min-h-14 flex items-center gap-2 border border-amber-200 rounded-xl bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-900">
+                <EmmosuceItemIcon v-if="itemOf(w.itemId)" :item="itemOf(w.itemId)!" />
+                <span class="min-w-0 flex flex-1 flex-col">
+                  <span class="truncate text-sm font-semibold">{{ w.qty }} × {{ t(itemOf(w.itemId)?.name ?? w.itemId) }}</span>
+                  <span class="text-xs text-gray-500">{{ t('components.panel.Emmosuce.wanted.have', { n: haveOf(w.itemId), bonus: w.bonus }) }}</span>
+                </span>
+                <span v-if="w.claimed" class="text-xs text-green-700 font-bold dark:text-green-400">{{ t('components.panel.Emmosuce.wanted.done') }}</span>
+                <UiButton v-else size="sm" type="primary" :disabled="haveOf(w.itemId) < w.qty" @click="giveWanted(w)">
+                  {{ t('components.panel.Emmosuce.wanted.give') }}
+                </UiButton>
+              </li>
+            </ul>
           </section>
 
           <!-- Cagnotte -->
@@ -307,6 +362,32 @@ const RARITY_CLS = [
         </p>
       </div>
       <EmmosuceDonationModal v-model="modal" @donated="onDonated" />
+      <UiModal v-model="recap" :title="t('components.panel.Emmosuce.recap.title')" size="md">
+        <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
+          {{ t('components.panel.Emmosuce.recap.intro') }}
+        </p>
+        <ul class="flex flex-col gap-1">
+          <li v-for="e in quickList.list" :key="e.id" class="flex items-center gap-2 border border-gray-200 rounded-xl px-2 py-1 dark:border-gray-700">
+            <EmmosuceItemIcon v-if="itemOf(e.id)" :item="itemOf(e.id)!" />
+            <span class="min-w-0 flex flex-1 flex-col">
+              <span class="truncate text-sm font-semibold">{{ e.qty }} × {{ t(e.name) }}</span>
+              <span class="text-xs text-gray-500">{{ reasonText(e.reason) }}</span>
+            </span>
+            <span class="text-sm font-bold tabular-nums">+{{ e.points }}</span>
+          </li>
+        </ul>
+        <p v-if="quickList.lost" class="mt-2 text-xs text-amber-700 dark:text-amber-300">
+          {{ t('components.panel.Emmosuce.recap.capped', { n: quickList.lost }) }}
+        </p>
+        <template #footer>
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="text-sm">{{ t('components.panel.Emmosuce.recap.total', { n: quickList.count, pts: quickList.points }) }}</span>
+            <UiButton type="primary" @click="giveUseless">
+              {{ t('components.panel.Emmosuce.recap.confirm') }}
+            </UiButton>
+          </div>
+        </template>
+      </UiModal>
     </template>
   </PanelPoiDialogFlow>
 </template>

@@ -28,10 +28,27 @@ fr:
       1: Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
   donate:
     title: Bac à dons
-    ready: '{n} objets inutiles ou en surplus : {pts} points de don.'
-    none: Rien d'inutile pour l'instant. Garde ton sac, ou choisis toi-même.
+    ready: '{n} objets inutiles à coup sûr : {pts} points de don.'
+    none: Rien d'inutile à coup sûr pour l'instant. Garde ton sac, ou choisis toi-même.
+    hint: "Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés."
     useless: Tout donner l'inutile
     choose: Choisir moi-même
+  reason:
+    evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
+    tier: 'Tu as mieux : {better}.'
+  recap:
+    title: Donner l'inutile ?
+    intro: Voici ce qui part. Rien d'autre ne sera touché.
+    total: '{n} objets, {pts} points de don'
+    confirm: Tout donner
+    capped: 'Plafond horaire atteint : {n} points seraient perdus. Reviens plus tard pour le reste.'
+  wanted:
+    title: Objets recherchés
+    intro: 'Le magasin cherche ces objets. Donne la quantité demandée : gros bonus de points, hors plafond. La liste change toute seule.'
+    left: 'Renouvelés dans {time}'
+    have: 'Tu en as {n} · +{bonus} points de bonus'
+    give: Donner
+    done: Honoré
   pot:
     title: Cagnotte
     next: '{pts} points. Prochain palier : {next} points ({name}).'
@@ -95,10 +112,27 @@ en:
       1: Nothing useless? Come back when your bag overflows.
   donate:
     title: Donation bin
-    ready: '{n} useless or surplus items: {pts} donation points.'
-    none: Nothing useless right now. Keep your bag, or pick yourself.
+    ready: '{n} surely useless items: {pts} donation points.'
+    none: Nothing surely useless right now. Keep your bag, or pick yourself.
+    hint: 'Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.'
     useless: Give all the useless
     choose: Choose myself
+  reason:
+    evolution: All the linked evolutions are already in your Shlagedex.
+    tier: 'You own better: {better}.'
+  recap:
+    title: Give away the useless?
+    intro: This is what leaves. Nothing else is touched.
+    total: '{n} items, {pts} donation points'
+    confirm: Give all
+    capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
+  wanted:
+    title: Wanted items
+    intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
+    left: 'Renewed in {time}'
+    have: 'You have {n} · +{bonus} bonus points'
+    give: Give
+    done: Done
   pot:
     title: Pot
     next: '{pts} points. Next tier: {next} points ({name}).'
