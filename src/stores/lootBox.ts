@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { kingBoxTiers, lootTiers } from '~/data/lootbox/tiers'
 import { savageZones } from '~/data/zones/savages'
 import { villageZones } from '~/data/zones/villages'
+import { dayKey } from '~/utils/dayKey'
 import { diamondsPerKing, dollarsPerWin, SHLAGPUR_PER_MINUTE } from '~/utils/lootEconomy'
 import { floorIndexes } from '~/utils/lootFloor'
 import { rollBox } from '~/utils/lootRoll'
@@ -21,6 +22,8 @@ export const useLootBoxStore = defineStore('lootBox', () => {
   /** Clés de récompenses déjà données (une clé ne donne qu'une boîte). */
   const granted = ref<Record<string, true>>({})
   /** Dernière ouverture, pour rejouer l'animation après un rechargement. */
+  /** Jour de la dernière boîte donnée pour chaque clé quotidienne. */
+  const daily = ref<Record<string, string>>({})
   const lastOpening = ref<{ tier: LootTierId, gifts: LootGift[] } | null>(null)
 
   /** Dernier « Tout ouvrir », pour le récapitulatif. */
@@ -49,6 +52,22 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       at: Date.now(),
     })
     return id
+  }
+
+  /** Une clé quotidienne peut-elle encore donner une boîte aujourd'hui ? */
+  function dailyAvailable(key: string, now = Date.now()): boolean {
+    return daily.value[key] !== dayKey(now)
+  }
+
+  /**
+   * Boîte limitée à une par jour calendaire et par clé (ex. une arène rejouée).
+   * @returns L'identifiant de la boîte, ou `null` si la clé a déjà payé aujourd'hui.
+   */
+  function grantDaily(tier: LootTierId, source: LootSource, key: string, now = Date.now()): string | null {
+    if (!dailyAvailable(key, now))
+      return null
+    daily.value[key] = dayKey(now)
+    return grant(tier, source)
   }
 
   /**
@@ -170,6 +189,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     pending.value = []
     pity.value = { epic: 0, legendary: 0 }
     granted.value = {}
+    daily.value = {}
     lastOpening.value = null
     lastBatch.value = null
   }
@@ -178,10 +198,13 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     pending,
     pity,
     granted,
+    daily,
     lastOpening,
     lastBatch,
     count,
     grant,
+    grantDaily,
+    dailyAvailable,
     grantKing,
     buildContext,
     open,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Stoppable } from '@vueuse/shared'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
+import { arenaChallengeTier, arenaFirstWinTier, arenaChallengeKey as challengeKey } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
 import { isLevelTooLow, pickBestTeam } from '~/utils/arenaMatchup'
 import { cloneDexShlagemon } from '~/utils/clone'
@@ -117,7 +117,7 @@ function grantFirstWinBox(arenaId: string): string | null {
 function earnChallenge(): string | null {
   progress.clearChallenge(zone.current.id, arena.challenge)
   toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }))
-  return lootBox.grant(arenaChallengeTier[arena.challenge], 'arena-challenge')
+  return lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))
 }
 
 function earnBadge(): string | null {

@@ -3,6 +3,7 @@ fr:
   summary: '{done} objectif sur {total} terminé | {done} objectifs sur {total} terminés'
   complete: Village complété
   completeSub: Tous les objectifs sont terminés
+  boxToast: 'Village complété ! {tier} ajoutée à ton inventaire.'
   showDetail: Voir le détail de l'avancement
   hideDetail: Masquer le détail de l'avancement
   done: Terminé
@@ -18,6 +19,7 @@ en:
   summary: '{done} of {total} goal done | {done} of {total} goals done'
   complete: Village complete
   completeSub: Every goal is done
+  boxToast: 'Village completed! {tier} added to your inventory.'
   showDetail: Show progress details
   hideDetail: Hide progress details
   done: Done

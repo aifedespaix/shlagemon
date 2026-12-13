@@ -83,7 +83,9 @@ components:
         even: With even types, {foe} (lv {foeLvl}) got the better of {ally} (lv {allyLvl}).
         good: "Despite {ally}'s type advantage, {foe} (lv {foeLvl}) won: level ({allyLvl} vs {foeLvl}) or stats fell short."
       challengeTitle: Challenge {n} cleared!
-      boxTextChallenge: Every challenge win gives a box. Open it now or later from the inventory.
+      boxTextChallenge: One box a day per challenge tier. Open it now or later from the inventory.
+      boxDoneTitle: Today's box already collected
+      boxDoneText: This tier gives another box tomorrow. You can still replay it for fun.
     Hub:
       intro: Welcome to the arena. If you manage to conquer it, you'll be able to catch Shlagemon up to level {levelCap}.
       back: Welcome back. Beat them all and you'll catch up to level {levelCap}.
@@ -105,7 +107,8 @@ components:
       quit: Back
       challengeIntro: Back for more? My Shlagemon have been training. The harder the challenge, the better the box.
       challengeTitle: Challenge
-      challengeHint: Stronger opponents (extra levels), no new badge. Each win gives a loot box.
+      challengeHint: Stronger opponents (extra levels), no new badge. Each tier gives one loot box a day.
+      boxTomorrow: Box tomorrow
       tier:
         normal: Normal box
         rare: Rare box
@@ -2100,6 +2103,7 @@ components:
       todo: To do
       complete: Village complete
       completeSub: Every goal is done
+      boxToast: 'Village completed! {tier} added to your inventory.'
       doing: In progress
       locked: Locked
       lockedHint: Arena badge required
@@ -2900,6 +2904,7 @@ components:
       debug: Developer mode
       login: Login calendar
       laboratory: Laboratory
+      village: Village completed
     tier:
       normal: Normal box
       rare: Rare box

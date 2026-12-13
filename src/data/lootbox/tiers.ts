@@ -62,6 +62,22 @@ export const arenaChallengeTier: Record<number, LootTierId> = {
   3: 'legendary',
 }
 
+/** Clé quotidienne d'un palier de Défi : une boîte par jour, par arène et par palier. */
+export const arenaChallengeKey = (arenaId: string, tier: number) => `${arenaId}:challenge:${tier}`
+
+/**
+ * Boîte d'un village terminé à 100 % (une seule fois par village), selon le
+ * niveau max de sa zone sauvage : plus généreuse qu'un roi, car le village
+ * demande bien plus de travail.
+ */
+export function villageCompleteTier(maxLevel: number): LootTierId {
+  if (maxLevel <= 30)
+    return 'rare'
+  if (maxLevel <= 75)
+    return 'epic'
+  return 'legendary'
+}
+
 /**
  * Boîtes données en battant le roi d'une zone sauvage, selon le niveau max de
  * la zone : une seule au début, jusqu'à trois à la fin.

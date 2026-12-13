@@ -90,3 +90,18 @@ describe('lootBox store', () => {
     expect(store.pity.epic).toBe(1)
   })
 })
+
+describe('lootBox daily grants', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('pays once a day per key, then again the next day', () => {
+    const store = useLootBoxStore()
+    const day = new Date(2026, 11, 13, 10).getTime()
+    expect(store.grantDaily('rare', 'arena-challenge', 'arena20:challenge:1', day)).not.toBeNull()
+    expect(store.grantDaily('rare', 'arena-challenge', 'arena20:challenge:1', day + 3_600_000)).toBeNull()
+    expect(store.grantDaily('rare', 'arena-challenge', 'arena20:challenge:2', day)).not.toBeNull()
+    expect(store.dailyAvailable('arena20:challenge:1', day)).toBe(false)
+    expect(store.grantDaily('rare', 'arena-challenge', 'arena20:challenge:1', day + 86_400_000)).not.toBeNull()
+    expect(store.count).toBe(3)
+  })
+})

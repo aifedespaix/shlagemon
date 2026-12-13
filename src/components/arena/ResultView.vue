@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
+import { arenaChallengeKey, arenaChallengeTier, arenaFirstWinTier } from '~/data/lootbox/tiers'
 import { matchupKind } from '~/utils/arenaMatchup'
 
 /**
@@ -29,8 +29,11 @@ const lootBox = useLootBoxStore()
 const challenge = computed(() => arena.challenge)
 const boxTier = computed(() => {
   const id = arena.arenaData?.id
-  if (challenge.value > 0)
-    return arenaChallengeTier[challenge.value]
+  if (challenge.value > 0) {
+    return id && lootBox.dailyAvailable(arenaChallengeKey(id, challenge.value))
+      ? arenaChallengeTier[challenge.value]
+      : undefined
+  }
   return id && !lootBox.granted[`${id}:first`]
     ? arenaFirstWinTier[id]
     : undefined
@@ -116,6 +119,13 @@ const cause = computed(() => {
           <div class="reward-text">
             <strong>{{ t('components.arena.ResultView.boxTitle', { tier: t(`components.lootbox.tier.${boxTier}`) }) }}</strong>
             <span>{{ challenge > 0 ? t('components.arena.ResultView.boxTextChallenge') : t('components.arena.ResultView.boxText') }}</span>
+          </div>
+        </div>
+        <div v-else-if="won && challenge > 0" class="reward is-done">
+          <span class="i-carbon-time reward-icon" aria-hidden="true" />
+          <div class="reward-text">
+            <strong>{{ t('components.arena.ResultView.boxDoneTitle') }}</strong>
+            <span>{{ t('components.arena.ResultView.boxDoneText') }}</span>
           </div>
         </div>
         <div v-else-if="cause" class="cause">

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { VillageObjective } from '~/composables/useVillageProgress'
+import { villageCompleteTier } from '~/data/lootbox/tiers'
+import { toast } from '~/modules/toast'
 
 /**
  * « Ton avancement ici » : what the player has done in this village and its
@@ -8,12 +10,34 @@ import type { VillageObjective } from '~/composables/useVillageProgress'
  * values counting up. The goal to do next is highlighted.
  */
 const { t } = useI18n()
-const { objectives, doneCount, percent } = useVillageProgress()
+const { objectives, doneCount, percent, village, wild } = useVillageProgress()
+const lootBox = useLootBoxStore()
 const reduced = useReducedMotion()
 const open = ref(false)
 const detailId = useId()
 
 const allDone = computed(() => objectives.value.length > 0 && doneCount.value === objectives.value.length)
+
+/**
+ * Village terminé : une boîte, une seule fois par village (clé unique). Aussi
+ * donnée en rattrapage si le village était déjà fini avant cette récompense.
+ */
+function rewardComplete() {
+  const v = village.value
+  if (!v || !allDone.value || import.meta.env.SSR)
+    return
+  const tier = villageCompleteTier(wild.value?.maxLevel ?? v.minLevel)
+  if (lootBox.grant(tier, 'village', `village:${v.id}`)) {
+    toast.success(t('components.village.Progress.boxToast', {
+      tier: t(`components.lootbox.tier.${tier}`),
+    }))
+  }
+}
+watch([
+  allDone,
+  () => village.value?.id,
+], rewardComplete, { immediate: true })
+
 const next = computed(() => objectives.value.find(o => !o.done && !o.locked))
 
 type State = 'done' | 'doing' | 'todo' | 'locked'

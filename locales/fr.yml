@@ -87,7 +87,9 @@ components:
       boxTitle: '{tier} offerte'
       boxText: Première victoire dans cette arène. Tu peux l'ouvrir maintenant ou plus tard, depuis l'inventaire.
       challengeTitle: Défi {n} réussi !
-      boxTextChallenge: Chaque victoire de Défi donne une boîte. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
+      boxTextChallenge: Une boîte par jour et par palier de Défi. Ouvre-la maintenant ou plus tard, depuis l'inventaire.
+      boxDoneTitle: Boîte du jour déjà obtenue
+      boxDoneText: Ce palier ne redonne une boîte que demain. Tu peux le rejouer pour le plaisir.
     Hub:
       intro: Bienvenue dans l'arène. Si tu en viens à bout, tu pourras capturer des Shlagémons jusqu'au niveau {levelCap}.
       back: Te revoilà. Vaincs-les tous et tu captureras jusqu'au niveau {levelCap}.
@@ -109,7 +111,8 @@ components:
       quit: Retour
       challengeIntro: Tu reviens me défier ? Mes Shlagémons se sont entraînés. Plus le défi est dur, meilleure est la boîte.
       challengeTitle: Défi
-      challengeHint: Adversaires renforcés (niveau en plus), pas de nouveau badge. Chaque victoire donne une loot box.
+      challengeHint: Adversaires renforcés (niveau en plus), pas de nouveau badge. Chaque palier donne une loot box par jour.
+      boxTomorrow: Boîte demain
       tier:
         normal: Boîte normale
         rare: Boîte rare
@@ -2107,6 +2110,7 @@ components:
       todo: À faire
       complete: Village complété
       completeSub: Tous les objectifs sont terminés
+      boxToast: 'Village complété ! {tier} ajoutée à ton inventaire.'
       doing: En cours
       locked: Verrouillé
       lockedHint: Badge d'arène requis
@@ -2907,6 +2911,7 @@ components:
       debug: Mode développeur
       login: Calendrier de connexion
       laboratory: Laboratoire
+      village: Village terminé
     tier:
       normal: Boîte normale
       rare: Boîte rare

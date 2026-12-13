@@ -143,5 +143,11 @@ export function useVillageProgress(target?: MaybeRefOrGetter<VillageZone | null>
     ? Math.round(objectives.value.reduce((sum, o) => sum + o.ratio, 0) / objectives.value.length * 100)
     : 0)
 
-  return { objectives, doneCount, percent }
+  return {
+    objectives,
+    doneCount,
+    percent,
+    village,
+    wild,
+  }
 }

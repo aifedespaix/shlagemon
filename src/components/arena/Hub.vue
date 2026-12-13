@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { arenas } from '~/data/arenas'
-import { arenaChallengeTier } from '~/data/lootbox/tiers'
+import { arenaChallengeKey, arenaChallengeTier } from '~/data/lootbox/tiers'
 
 /**
  * Accueil de l'arène : qui t'attend, les règles, les six adversaires (types bien
@@ -26,6 +26,11 @@ const zone = useZoneStore()
 const isChallenge = computed(() => !!data.value && progress.isArenaCompleted(zone.current.id))
 const cleared = computed(() => progress.getChallengeCleared(zone.current.id))
 const tiers = [1, 2, 3] as const
+const lootBox = useLootBoxStore()
+/** Le palier peut-il encore donner sa boîte aujourd'hui ? */
+function boxReady(n: number) {
+  return !!data.value && lootBox.dailyAvailable(arenaChallengeKey(data.value.id, n))
+}
 function pickTier(n: 1 | 2 | 3) {
   if (data.value)
     arena.setArena(data.value, n)
@@ -91,7 +96,7 @@ function start() {
               @click="pickTier(n)"
             >
               <strong>+{{ n * 10 }} %</strong>
-              <small>{{ t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) }}</small>
+              <small>{{ boxReady(n) ? t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) : t('components.arena.Hub.boxTomorrow') }}</small>
               <span v-if="cleared >= n" class="i-carbon-checkmark tier-done" aria-hidden="true" />
             </button>
           </div>
