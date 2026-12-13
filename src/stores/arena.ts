@@ -27,6 +27,23 @@ export const useArenaStore = defineStore('arena', () => {
   const challenge = ref<0 | 1 | 2 | 3>(0)
   /** Vitesse du combat automatique. */
   const speed = ref<ArenaSpeed>(1)
+  /**
+   * Shlagémon principal au lancement de l'arène, rendu à la fin (victoire, défaite,
+   * abandon, sortie ou rechargement). Persisté pour survivre à un rechargement.
+   */
+  const mainBeforeArena = ref<string | null>(null)
+
+  /** Remet le Shlagémon principal d'avant l'arène, s'il existe encore. */
+  function restoreMain() {
+    const id = mainBeforeArena.value
+    mainBeforeArena.value = null
+    if (!id)
+      return
+    const dex = useShlagedexStore()
+    const mon = dex.shlagemons.find(m => m.id === id)
+    if (mon && !mon.busy && dex.activeShlagemon?.id !== id)
+      dex.activeShlagemon = mon
+  }
 
   function setLineup(enemies: BaseShlagemon[], level: number) {
     lineup.value = enemies
@@ -64,6 +81,9 @@ export const useArenaStore = defineStore('arena', () => {
   }
 
   function start(player: DexShlagemon[], enemy: DexShlagemon[]) {
+    // Un rejeu enchaîne sans fin d'arène : on garde le principal d'origine.
+    if (!mainBeforeArena.value)
+      mainBeforeArena.value = useShlagedexStore().activeShlagemon?.id ?? null
     team.value = player
     enemyTeam.value = enemy
     currentIndex.value = 0
@@ -101,6 +121,8 @@ export const useArenaStore = defineStore('arena', () => {
    * l'équipe suivent le Shlagémon restant (sauf s'il est déjà dans l'équipe).
    */
   function remapMon(oldId: string, newId: string) {
+    if (mainBeforeArena.value === oldId)
+      mainBeforeArena.value = newId
     if (selections.value.includes(newId) || team.value.some(m => m.id === newId))
       return
     selections.value = selections.value.map(id => id === oldId
@@ -120,6 +142,7 @@ export const useArenaStore = defineStore('arena', () => {
     if (win)
       badgeEarned.value = true
     inBattle.value = false
+    restoreMain()
   }
 
   /** Retour à la préparation après un échec : l'équipe choisie est conservée. */
@@ -134,6 +157,7 @@ export const useArenaStore = defineStore('arena', () => {
   }
 
   function reset() {
+    restoreMain()
     team.value = []
     enemyTeam.value = []
     lineup.value = []
@@ -162,6 +186,8 @@ export const useArenaStore = defineStore('arena', () => {
     inBattle,
     duelResults,
     speed,
+    mainBeforeArena,
+    restoreMain,
     buildFighter,
     refreshFighter,
     remapMon,
@@ -175,4 +201,12 @@ export const useArenaStore = defineStore('arena', () => {
     finish,
     reset,
   }
+}, {
+  persist: {
+    pick: ['mainBeforeArena'],
+    // Après un rechargement, aucun combat d'arène n'est en cours : on rend le principal.
+    afterHydrate(ctx) {
+      (ctx.store as ReturnType<typeof useArenaStore>).restoreMain()
+    },
+  },
 })

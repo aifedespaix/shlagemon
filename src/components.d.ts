@@ -91,6 +91,7 @@ declare module 'vue' {
     DialogRainbowPotionDialog: typeof import('./components/dialog/RainbowPotionDialog.vue')['default']
     DialogStarter: typeof import('./components/dialog/Starter.vue')['default']
     DialogWearableItemDialog: typeof import('./components/dialog/WearableItemDialog.vue')['default']
+    DialogWemHintDialog: typeof import('./components/dialog/WemHintDialog.vue')['default']
     DojoMonPreview: typeof import('./components/dojo/MonPreview.vue')['default']
     DojoTrainingProgress: typeof import('./components/dojo/TrainingProgress.vue')['default']
     DojoTrainingSetup: typeof import('./components/dojo/TrainingSetup.vue')['default']
