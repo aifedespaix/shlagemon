@@ -11,6 +11,14 @@
   --ach-box-rare: #2f6fe0;
   --ach-box-epic: #9333ea;
   --ach-box-legendary: #d97706;
+  --ach-cat-combat: #e5484d;
+  --ach-cat-capture: #3b82f6;
+  --ach-cat-collection: #8b5cf6;
+  --ach-cat-progress: #22a06b;
+  --ach-cat-economy: #d99a1e;
+  --ach-cat-zone: #0ea5a4;
+  --ach-cat-king: #f97316;
+  --ach-cat-misc: #ec4899;
 }
 .dark {
   --ach-t1: #d08a52;
@@ -21,6 +29,14 @@
   --ach-box-rare: #5b9bff;
   --ach-box-epic: #b77cf5;
   --ach-box-legendary: #f5a524;
+  --ach-cat-combat: #ff7a7f;
+  --ach-cat-capture: #6aa6ff;
+  --ach-cat-collection: #b39cff;
+  --ach-cat-progress: #4cd495;
+  --ach-cat-economy: #f0bb4a;
+  --ach-cat-zone: #3fd0cf;
+  --ach-cat-king: #ff9a4d;
+  --ach-cat-misc: #f472b6;
 }
 .ach-medal {
   display: grid;
@@ -41,6 +57,10 @@
   background: rgb(148 163 184 / 0.15);
   color: rgb(100 116 139);
 }
+.dark .ach-medal.is-locked {
+  background: rgb(148 163 184 / 0.12);
+  color: rgb(148 163 184);
+}
 .ach-medal.is-locked > div {
   opacity: 0.6;
 }
@@ -60,8 +80,8 @@
   border-radius: 9999px;
   background: var(--ach-ring-gap, #fff);
 }
-.dark {
-  --ach-ring-gap: #1e293b;
+html.dark {
+  --ach-ring-gap: #111827;
 }
 :root {
   --ach-ring-gap: #fff;

@@ -5,14 +5,14 @@ import type { AchievementCategory } from '~/utils/achievementMeta'
  * écrites en toutes lettres pour qu'UnoCSS les voie.
  */
 export const achievementCategoryStyle: Record<AchievementCategory, { icon: string, color: string }> = {
-  combat: { icon: 'i-mdi-sword-cross', color: '#e5484d' },
-  capture: { icon: 'i-mdi-pokeball', color: '#3b82f6' },
-  collection: { icon: 'i-mdi-book-open-page-variant', color: '#8b5cf6' },
-  progress: { icon: 'i-carbon-chart-line', color: '#22a06b' },
-  economy: { icon: 'i-carbon-money', color: '#d99a1e' },
-  zone: { icon: 'i-mdi-map-marker', color: '#0ea5a4' },
-  king: { icon: 'i-mdi-crown', color: '#f97316' },
-  misc: { icon: 'i-carbon-game-console', color: '#ec4899' },
+  combat: { icon: 'i-mdi-sword-cross', color: 'var(--ach-cat-combat)' },
+  capture: { icon: 'i-mdi-pokeball', color: 'var(--ach-cat-capture)' },
+  collection: { icon: 'i-mdi-book-open-page-variant', color: 'var(--ach-cat-collection)' },
+  progress: { icon: 'i-carbon-chart-line', color: 'var(--ach-cat-progress)' },
+  economy: { icon: 'i-carbon-money', color: 'var(--ach-cat-economy)' },
+  zone: { icon: 'i-mdi-map-marker', color: 'var(--ach-cat-zone)' },
+  king: { icon: 'i-mdi-crown', color: 'var(--ach-cat-king)' },
+  misc: { icon: 'i-carbon-game-console', color: 'var(--ach-cat-misc)' },
 }
 
 /** Couleur CSS de la boîte offerte, selon son niveau. */
