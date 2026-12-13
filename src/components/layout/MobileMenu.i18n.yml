@@ -5,7 +5,7 @@ fr:
   inventory: Inventaire
   zones: Carte / Zones
   home: Accueil / Jeu
-  settings: Paramètres
+  notifications: Notifications
   mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
   mode:
     aria:
@@ -26,7 +26,7 @@ fr:
     dex: Dex
     inventory: Sac
     zones: Carte
-    settings: Réglages
+    notifications: Notifs
 en:
   nav: Main navigation bar
   achievements: Achievements
@@ -34,7 +34,7 @@ en:
   inventory: Inventory
   zones: Map / Zones
   home: Home / Game
-  settings: Settings
+  notifications: Notifications
   mapBlocked: Map closed during a trainer fight, finish it first
   mode:
     aria:
@@ -55,4 +55,4 @@ en:
     dex: Dex
     inventory: Bag
     zones: Map
-    settings: Settings
+    notifications: Alerts

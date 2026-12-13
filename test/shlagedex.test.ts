@@ -40,6 +40,7 @@ describe('shlagedex capture', () => {
     expect(mon.lvl).toBe(6)
     expect(toastMock).toHaveBeenCalledWith(
       `${i18n.global.t(mon.base.name)} gagne 4 points de rareté et perd 4 niveaux !`,
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 
@@ -59,6 +60,7 @@ describe('shlagedex capture', () => {
     expect(mon.lvl).toBe(4)
     expect(toastMock).toHaveBeenCalledWith(
       `${i18n.global.t(mon.base.name)} gagne 1 point de rareté et perd 1 niveau !`,
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 
@@ -117,6 +119,7 @@ describe('shlagedex capture', () => {
     expect(mon.lvl).toBe(5)
     expect(toastMock).toHaveBeenCalledWith(
       'Vous avez déjà ce Shlagémon au maximum de sa rareté',
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 
@@ -136,6 +139,7 @@ describe('shlagedex capture', () => {
     expect(existing.lvl).toBe(8)
     expect(toastMock).toHaveBeenCalledWith(
       'Vous avez déjà ce Shlagémon au maximum de sa rareté',
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 
@@ -191,6 +195,7 @@ describe('shlagedex capture', () => {
     expect(existing.smelling).toBeGreaterThanOrEqual(enemy.smelling)
     expect(toastMock).toHaveBeenCalledWith(
       `${i18n.global.t(existing.base.name)} fusionne ses stats : seules les meilleures valeurs sont conservées !`,
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 })
@@ -244,6 +249,7 @@ describe('duplicate capture at max rarity with both methods', () => {
     expect(mon.lvl).toBe(12)
     expect(toastMock).toHaveBeenCalledWith(
       'Vous avez déjà ce Shlagémon au maximum de sa rareté',
+      expect.objectContaining({ category: 'shlagemon' }),
     )
 
     toastMock.mockClear()
@@ -254,6 +260,7 @@ describe('duplicate capture at max rarity with both methods', () => {
     expect(mon.lvl).toBe(12)
     expect(toastMock).toHaveBeenCalledWith(
       'Vous avez déjà ce Shlagémon au maximum de sa rareté',
+      expect.objectContaining({ category: 'shlagemon' }),
     )
   })
 })

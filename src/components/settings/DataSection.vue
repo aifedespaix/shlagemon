@@ -34,7 +34,7 @@ async function copyExport() {
   if (!exportCode.value)
     await generateExport()
   await copy(exportCode.value)
-  toast.success(t('components.settings.DataSection.copied'))
+  toast.success(t('components.settings.DataSection.copied'), { category: 'system', level: 0, pop: true })
 }
 
 async function downloadExport() {
@@ -54,12 +54,12 @@ async function loadImport() {
   await paint()
   const data = importSave(importCode.value)
   if (!data) {
-    toast.error(t('components.settings.DataSection.invalid'))
+    toast.error(t('components.settings.DataSection.invalid'), { category: 'system', level: 1, pop: true })
     loading.value = false
     return
   }
   applySave(data)
-  toast.success(t('components.settings.DataSection.loaded'))
+  toast.success(t('components.settings.DataSection.loaded'), { category: 'system', level: 0, pop: true })
   window.location.reload()
 }
 

@@ -61,6 +61,6 @@ describe('dojo persistence', () => {
 
     const dojo = useDojoStore()
     expect(dojo.getJob('m1')?.status).toBe('completed')
-    expect(toast.success).toHaveBeenCalledWith('components.panel.Dojo.toast.finished')
+    expect(toast.success).toHaveBeenCalledWith('components.panel.Dojo.toast.finished', expect.objectContaining({ category: 'breeding', level: 2 }))
   })
 })

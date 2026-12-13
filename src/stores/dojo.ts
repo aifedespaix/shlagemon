@@ -3,6 +3,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 import { DOJO_POINT_DURATION_MS, dojoCost } from '~/utils/dojo'
+import { travelAction } from '~/utils/notificationActions'
 import { useWildLevelStore } from './wildLevel'
 
 /**
@@ -53,8 +54,13 @@ export const useDojoStore = defineStore('dojo', () => {
   function notifyCompleted() {
     now.value = Date.now()
     for (const id of Object.keys(byMonId.value)) {
-      if (completeIfDue(id))
-        toast.success(i18n.global.t('components.panel.Dojo.toast.finished'))
+      if (completeIfDue(id)) {
+        toast.success(i18n.global.t('components.panel.Dojo.toast.finished'), {
+          category: 'breeding',
+          level: 2,
+          action: travelAction('dojo'),
+        })
+      }
     }
   }
 
@@ -112,7 +118,7 @@ export const useDojoStore = defineStore('dojo', () => {
       status: 'running',
     }
     dex.setBusy(monId, true)
-    toast.success(i18n.global.t('components.panel.Dojo.toast.started'))
+    toast.success(i18n.global.t('components.panel.Dojo.toast.started'), { category: 'breeding', level: 0, pop: true })
     return { ok: true as const }
   }
 
@@ -139,7 +145,7 @@ export const useDojoStore = defineStore('dojo', () => {
     }
     delete byMonId.value[monId]
     dex.setBusy(monId, false)
-    toast.success(i18n.global.t('components.panel.Dojo.toast.collected'))
+    toast.success(i18n.global.t('components.panel.Dojo.toast.collected'), { category: 'breeding', level: 0, pop: true })
     return true
   }
 

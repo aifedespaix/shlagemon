@@ -214,7 +214,7 @@ async function rewardXp(defeated: DexShlagemon) {
   const xp = dex.xpGainForLevel(defeated.lvl)
   const healed = await dex.gainXpPartialHeal(active, multiExp.keptXp(xp), levelHealBudget, defeated.lvl)
   if (healed > 0)
-    toast.info(t('components.battle.Trainer.levelHeal', { n: healed }))
+    toast.info(t('components.battle.Trainer.levelHeal', { n: healed }), { category: 'combat', level: 0 })
   await multiExp.distribute(xp, defeated.lvl, true)
 }
 
@@ -307,7 +307,7 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     if (duo.relay()) {
       toast.info(t('components.battle.Trainer.duoRelay', {
         name: t(dex.activeShlagemon?.base.name ?? ''),
-      }))
+      }), { category: 'combat', level: 0 })
       enemy.value = defeated
       return
     }

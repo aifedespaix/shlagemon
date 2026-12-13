@@ -15,7 +15,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { TOOL_PANELS } from '~/type/layout'
 import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
-import { boxStyle, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
+import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
 
 /**
  * Game screen in three layers: the scene and the tool panels at the base, the
@@ -33,6 +33,7 @@ const visit = useZoneVisitStore()
 const zoneStore = useZoneStore()
 const ui = useUIStore()
 const travel = useZoneTravelStore()
+const notifications = useNotificationsStore()
 
 const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene), (from, to) =>
   // Same scene and activity: only the tools around it changed, the scene is resized.
@@ -309,10 +310,37 @@ function sidebarStyle(tool: ToolPanelId, style: CSSProperties): CSSProperties {
   }
 }
 
+/**
+ * Desktop: the notification journal sits under the dex, in the right column.
+ * Hidden when the dex is enlarged (it then covers the column) or on mobile.
+ */
+const showNotifications = computed(() =>
+  !isMobile.value
+  && !!placementOf('dex')
+  && committed.value.expanded !== 'dex',
+)
+watch(showNotifications, (shown) => {
+  notifications.desktopPanelShown = shown
+}, { immediate: true })
+
+const NOTIFICATIONS_GAP = '0.25rem'
+/** Heights of the dex and the journal, which share the right column. */
+const rightColumnBoxes = computed(() => notifications.panelFolded
+  ? {
+      dex: { height: `calc(100% - ${FOLDED_HEIGHT} - ${NOTIFICATIONS_GAP})`, alignSelf: 'start' },
+      notifications: { height: FOLDED_HEIGHT, alignSelf: 'end' },
+    }
+  : {
+      dex: { height: `calc(58% - ${NOTIFICATIONS_GAP} / 2)`, alignSelf: 'start' },
+      notifications: { height: `calc(42% - ${NOTIFICATIONS_GAP} / 2)`, alignSelf: 'end' },
+    })
+
 /** Panel style, following the finger while its title bar is dragged. */
 function toolStyle(tool: ToolPanelId): CSSProperties {
   const swipe = swipes[tool]
   const style = sidebarStyle(tool, panelStyle(tool))
+  if (tool === 'dex' && showNotifications.value)
+    Object.assign(style, rightColumnBoxes.value.dex)
   if (!swipe.dragging.value)
     return style
   const limit = 90
@@ -568,6 +596,50 @@ useEventListener('keydown', (event) => {
         <component :is="toolMeta[tool].component" v-if="tool !== 'dex' || shlagedex.shlagemons.length" />
       </UiPanelWrapper>
     </template>
+
+    <UiPanelWrapper
+      v-if="showNotifications"
+      :collapsible="false"
+      title-clickable
+      :title="t('components.notification.Panel.title')"
+      :badge="notifications.unreadCount"
+      class="layout-panel"
+      :class="{ 'layout-covered': isCovered('dex'), 'layout-folded': notifications.panelFolded }"
+      :style="{ ...panelStyle('dex'), ...rightColumnBoxes.notifications }"
+      :inert="isCovered('dex') || undefined"
+      role="region"
+      :aria-label="t('components.notification.Panel.title')"
+      @title-click="notifications.toggleFold()"
+    >
+      <template #icon>
+        <NotificationBell class="text-base" />
+      </template>
+      <template #actions>
+        <button
+          v-if="notifications.unreadCount"
+          v-tooltip="t('components.notification.Panel.markAllRead')"
+          type="button"
+          class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          :aria-label="t('components.notification.Panel.markAllRead')"
+          @pointerdown.stop
+          @click.stop="notifications.markAllRead()"
+        >
+          <div class="i-carbon-checkmark" aria-hidden="true" />
+        </button>
+        <button
+          v-tooltip="notifications.panelFolded ? t('components.layout.GameGrid.unfold', { panel: t('components.notification.Panel.title') }) : t('components.layout.GameGrid.fold', { panel: t('components.notification.Panel.title') })"
+          type="button"
+          class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          :aria-label="notifications.panelFolded ? t('components.layout.GameGrid.unfold', { panel: t('components.notification.Panel.title') }) : t('components.layout.GameGrid.fold', { panel: t('components.notification.Panel.title') })"
+          :aria-expanded="!notifications.panelFolded"
+          @pointerdown.stop
+          @click.stop="notifications.toggleFold()"
+        >
+          <div :class="notifications.panelFolded ? 'i-carbon-chevron-up' : 'i-carbon-chevron-down'" aria-hidden="true" />
+        </button>
+      </template>
+      <NotificationPanel />
+    </UiPanelWrapper>
 
     <div
       v-if="showSplitter"

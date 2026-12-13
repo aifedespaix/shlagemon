@@ -295,14 +295,14 @@ function onUse(item: Item) {
     usage.markUsed(item.id)
     toast(t('components.panel.Inventory.equip', {
       item: t(item.name),
-    }))
+    }), { category: 'money', level: 0, pop: true })
   }
   else if (kingPotionIds.includes(item.id)) {
     kingPotion.equip(item.id)
     usage.markUsed(item.id)
     toast(t('components.panel.Inventory.equip', {
       item: t(item.name),
-    }))
+    }), { category: 'money', level: 0, pop: true })
   }
   else if (item.type === 'evolution') {
     evoItemStore.open(item)

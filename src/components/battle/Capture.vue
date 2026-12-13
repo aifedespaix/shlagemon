@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import type { CaptureState } from '~/utils/captureProgress'
+import { toast } from '~/modules/toast'
 import { ballColors } from '~/utils/ball'
 import { rollCapture } from '~/utils/capture'
 import { captureLevel, formatChance } from '~/utils/captureDisplay'
 import { getDuplicateOutcome } from '~/utils/captureInterest'
 import { captureResultSfx, captureShakeSfx } from '~/utils/captureSfx'
 import { buildCaptureLockTip, buildCaptureTip } from '~/utils/captureTip'
+import { arenaTravelAction } from '~/utils/notificationActions'
 
 /**
  * Extension de capture : languette collée sous la carte de l'ennemi sauvage
@@ -57,7 +59,6 @@ const HANDOFF_MS = 600
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
-const captureLimitModal = useCaptureLimitModalStore()
 const audio = useAudioStore()
 const dex = useShlagedexStore()
 const zoneStore = useZoneStore()
@@ -299,7 +300,12 @@ function open() {
   }
   if (needsBadge.value) {
     audio.playSynthSfx('capLock')
-    captureLimitModal.open(props.enemy.lvl)
+    // Pop-up with a shortcut to the arena of the village, instead of a dead end.
+    toast.warning(t('components.battle.CaptureLimitModal.notification', { level: props.enemy.lvl }), {
+      category: 'combat',
+      level: 2,
+      action: arenaTravelAction(zoneStore.currentId),
+    })
     return
   }
   // Balle trop faible : on ne gaspille pas la balle, on propose d'en changer.

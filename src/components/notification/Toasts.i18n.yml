@@ -1,0 +1,10 @@
+fr:
+  label: Nouvelles notifications
+  dismiss: Ranger la notification
+  more: '+{count}'
+  fold: Replier
+en:
+  label: New notifications
+  dismiss: Put the notification away
+  more: '+{count}'
+  fold: Fold

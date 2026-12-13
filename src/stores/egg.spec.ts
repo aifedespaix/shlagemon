@@ -38,6 +38,6 @@ describe('egg store notifications', () => {
     readyEgg(store)
     store.notifyReady()
     expect(toast.success).toHaveBeenCalledTimes(1)
-    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.readyMultiple:2')
+    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.readyMultiple:2', expect.objectContaining({ category: 'breeding', level: 2 }))
   })
 })

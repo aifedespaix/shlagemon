@@ -352,6 +352,8 @@ declare global {
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
+  const useNotificationTime: typeof import('./composables/useNotificationTime').useNotificationTime
+  const useNotificationsStore: typeof import('./stores/notifications').useNotificationsStore
   const useNow: typeof import('@vueuse/core').useNow
   const useObjectUrl: typeof import('@vueuse/core').useObjectUrl
   const useOdorElixirStore: typeof import('./stores/odorElixir').useOdorElixirStore
@@ -632,6 +634,9 @@ declare global {
   // @ts-ignore
   export type { RepeatMode } from './stores/musicPlayer'
   import('./stores/musicPlayer')
+  // @ts-ignore
+  export type { ToastState } from './stores/notifications'
+  import('./stores/notifications')
   // @ts-ignore
   export type { UpdateCheckStatus } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
@@ -997,6 +1002,8 @@ declare module 'vue' {
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>
+    readonly useNotificationTime: UnwrapRef<typeof import('./composables/useNotificationTime')['useNotificationTime']>
+    readonly useNotificationsStore: UnwrapRef<typeof import('./stores/notifications')['useNotificationsStore']>
     readonly useNow: UnwrapRef<typeof import('@vueuse/core')['useNow']>
     readonly useObjectUrl: UnwrapRef<typeof import('@vueuse/core')['useObjectUrl']>
     readonly useOdorElixirStore: UnwrapRef<typeof import('./stores/odorElixir')['useOdorElixirStore']>

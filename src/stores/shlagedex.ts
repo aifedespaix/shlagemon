@@ -19,6 +19,7 @@ import {
 } from '~/utils/dexFactory'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { levelUpHeal } from '~/utils/levelUpHeal'
+import { openAction } from '~/utils/notificationActions'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
 import { recordDefeatedSpecies, speciesBonusMultiplier } from '~/utils/speciesBonus'
 import { teamMalusPercent } from '~/utils/teamMalus'
@@ -583,7 +584,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         toast(i18n.global.t('stores.shlagedex.rarityReached', {
           name: i18n.global.t(existing.base.name),
           rarity: existing.rarity,
-        }))
+        }), { category: 'shlagemon', level: 1 })
       }
       applyStats(existing)
       if (mon.lvl > existing.lvl) {
@@ -619,7 +620,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       mon.isNew = true
       toast(i18n.global.t('stores.shlagedex.evolved', {
         name: i18n.global.t(mon.base.name),
-      }))
+      }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openAction('dex'),
+      })
     }
   }
 
@@ -761,7 +766,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     notifyAchievement({ type: 'capture', shiny })
     toast(i18n.global.t('stores.shlagedex.obtained', {
       name: i18n.global.t(base.name),
-    }))
+    }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openAction('dex'),
+    })
     return mon
   }
 
@@ -779,10 +788,14 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
           existing.isShiny = true
           toast(i18n.global.t('stores.shlagedex.obtained', {
             name: i18n.global.t(existing.base.name),
-          }))
+          }), {
+            category: 'shlagemon',
+            level: 1,
+            action: openAction('dex'),
+          })
         }
         else {
-          toast(i18n.global.t('stores.shlagedex.alreadyMax'))
+          toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
         }
         return existing
       }
@@ -815,7 +828,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       applyCurrentStats(existing)
       existing.hpCurrent = maxHp(existing)
       updateHighestLevel(existing)
-      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss))
+      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss), { category: 'shlagemon', level: 1 })
       return existing
     }
     const incoming = createDexShlagemon(
@@ -834,7 +847,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     maybePlayRaritySfx(incoming, 0)
     toast(i18n.global.t('stores.shlagedex.obtained', {
       name: i18n.global.t(incoming.base.name),
-    }))
+    }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openAction('dex'),
+    })
     return incoming
   }
 
@@ -855,7 +872,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     updateHighestLevel(existing)
     toast(i18n.global.t('stores.shlagedex.statsMerged', {
       name: i18n.global.t(existing.base.name),
-    }))
+    }), { category: 'shlagemon', level: 1 })
   }
 
   function captureEnemy(enemy: DexShlagemon, origin?: CaptureOrigin) {
@@ -873,10 +890,14 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
           existing.isShiny = true
           toast(i18n.global.t('stores.shlagedex.obtained', {
             name: i18n.global.t(existing.base.name),
-          }))
+          }), {
+            category: 'shlagemon',
+            level: 1,
+            action: openAction('dex'),
+          })
         }
         else {
-          toast(i18n.global.t('stores.shlagedex.alreadyMax'))
+          toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
         }
         return existing
       }
@@ -901,7 +922,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       applyCurrentStats(existing)
       existing.hpCurrent = maxHp(existing)
       updateHighestLevel(existing)
-      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss))
+      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss), { category: 'shlagemon', level: 1 })
       return existing
     }
     const captured: DexShlagemon = {
@@ -920,7 +941,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     maybePlayRaritySfx(captured, 0)
     toast(i18n.global.t('stores.shlagedex.obtained', {
       name: i18n.global.t(captured.base.name),
-    }))
+    }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openAction('dex'),
+    })
     return captured
   }
 
@@ -935,7 +960,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     recomputeHighestLevel()
     toast(i18n.global.t('stores.shlagedex.released', {
       name: i18n.global.t(mon.base.name),
-    }))
+    }), { category: 'shlagemon', level: 0, pop: true })
   }
 
   return {

@@ -86,7 +86,7 @@ export function useShopPurchase() {
         item: t(selectedItem.value.name),
         cost: cost.toLocaleString(),
         currency: currencyName,
-      }))
+      }), { category: 'money', level: 0, pop: true })
       selectedItem.value = null
     }
   }

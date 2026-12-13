@@ -1,0 +1,18 @@
+fr:
+  travelBlocked: Impossible de voyager pour l'instant.
+  action:
+    travel: Aller à {zone}
+    open:
+      inventory: Ouvrir l'inventaire
+      achievements: Voir les succès
+      dex: Voir dans le Shlagédex
+      map: Ouvrir la carte
+en:
+  travelBlocked: Can't travel right now.
+  action:
+    travel: Go to {zone}
+    open:
+      inventory: Open the inventory
+      achievements: See achievements
+      dex: See in the Shlagédex
+      map: Open the map

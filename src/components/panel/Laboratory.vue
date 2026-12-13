@@ -657,13 +657,13 @@ function beginWave() {
     ? 3
     : waveTarget(laboratory.legendaryEncounters)
   wave.start(target)
-  toast.info(t('components.panel.Laboratory.wave.start', { target }))
+  toast.info(t('components.panel.Laboratory.wave.start', { target }), { category: 'shlagemon', level: 0 })
 }
 
 function resolveWave(outcome: 'success' | 'failed') {
   wave.stop()
   if (outcome === 'success') {
-    toast.success(t('components.panel.Laboratory.wave.success'))
+    toast.success(t('components.panel.Laboratory.wave.success'), { category: 'shlagemon', level: 1 })
     laboratory.recordLegendaryEncounter()
     laboratory.recordWaveWon()
     expeditions.accelerate(WAVE_EXPEDITION_BOOST_MS)
@@ -674,7 +674,7 @@ function resolveWave(outcome: 'success' | 'failed') {
   const threshold = researchThreshold.value
   laboratory.resetScore()
   laboratory.addScore(threshold * WAVE_FAIL_KEEP_RATIO, threshold)
-  toast.warning(t('components.panel.Laboratory.wave.failed'))
+  toast.warning(t('components.panel.Laboratory.wave.failed'), { category: 'shlagemon', level: 1 })
 }
 
 const LEGENDARY_SEQUENCE: Array<{ id: string, level: number }> = [
@@ -719,7 +719,7 @@ function beginLegendaryEncounter() {
   legendaryLevel.value = encounter.level
   legendaryShiny.value = encounter.shiny
   if (encounter.shiny)
-    toast.info(t('components.panel.Laboratory.shinySignal'))
+    toast.info(t('components.panel.Laboratory.shinySignal'), { category: 'shlagemon', level: 2 })
   legendaryEnemy.value = null
   legendaryState.value = 'intro'
   if (debug.value)
@@ -830,7 +830,7 @@ function startFinaleBattle() {
 function rewardFinaleVictory() {
   const id = useLootBoxStore().grant('legendary', 'laboratory', 'laboratory:finale')
   if (id)
-    toast.success(t('components.panel.Laboratory.finaleReward'))
+    toast.success(t('components.panel.Laboratory.finaleReward'), { category: 'shlagemon', level: 1 })
 }
 
 function advanceFinaleEnemy() {

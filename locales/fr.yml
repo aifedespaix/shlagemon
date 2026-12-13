@@ -195,6 +195,7 @@ components:
         playerKo: Ton mon est K.O.
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
+      notification: "Capture impossible : il te faut le badge de l'arène du village pour attraper un Shlagémon de niveau {level}."
     CaptureMenu:
       captured: Vous avez capturé {name} !
       fail: Raté !
@@ -1089,6 +1090,7 @@ components:
         inventory: Sac
         zones: Carte
         settings: Réglages
+        notifications: Notifs
       mode:
         aria:
           game: Rouvrir le dernier outil par-dessus le jeu
@@ -1111,6 +1113,7 @@ components:
         village: Village
       mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
       settings: Paramètres
+      notifications: Notifications
     TitledPanel:
       exit: Quitter
     FightStrip:
@@ -3135,6 +3138,50 @@ components:
       claim: +{n}
       claimed: Récupéré
       rewardTip: 'Récompense : {n} × {tier}'
+  notification:
+    Panel:
+      title: Notifications
+      search: Rechercher…
+      newest: Récentes
+      oldest: Anciennes
+      sortNewest: Les plus récentes d'abord
+      sortOldest: Les plus anciennes d'abord
+      levelGroup: Filtrer par importance
+      categoryGroup: Filtrer par catégorie
+      levels:
+        '0': Peu important
+        '1': Moyen
+        '2': Important
+      categories:
+        shlagemon: Shlagémons
+        breeding: Élevage & œufs
+        market: Bourse
+        money: Argent & objets
+        achievement: Succès
+        combat: Arène & combat
+        system: Système
+      popups: Fenêtres surgissantes
+      popupsHint: Décoche une catégorie pour ne plus voir ses fenêtres. Le journal garde tout.
+      mutedShort: sans fenêtre
+      clear: Vider
+      markAllRead: Tout marquer comme lu
+      empty: Rien pour l'instant. Les événements du jeu apparaîtront ici.
+      emptyFiltered: Aucune notification ne correspond.
+      today: Aujourd'hui
+      yesterday: Hier
+      yesterdayAt: hier {time}
+      pinnedTitle: Épinglées
+      pinned: Épinglée
+      pin: Épingler
+      unpin: Désépingler
+      remove: Supprimer
+      bell: Notifications
+      bellUnread: Notifications, {count} non lue | Notifications, {count} non lues
+    Toasts:
+      label: Nouvelles notifications
+      dismiss: Ranger la notification
+      more: +{count}
+      fold: Replier
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -6474,6 +6521,15 @@ stores:
     emptyMany: 'Plus de potions ({list}) : en attente de stock.'
   laboratoryExpedition:
     ready: '{count} expédition(s) du laboratoire de retour !'
+  notifications:
+    travelBlocked: Impossible de voyager pour l'instant.
+    action:
+      travel: Aller à {zone}
+      open:
+        inventory: Ouvrir l'inventaire
+        achievements: Voir les succès
+        dex: Voir dans le Shlagédex
+        map: Ouvrir la carte
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

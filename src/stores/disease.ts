@@ -10,13 +10,13 @@ export const useDiseaseStore = defineStore('disease', () => {
   function start() {
     active.value = true
     remaining.value = Math.round(Math.random() * 10)
-    toast(`Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné ${remaining.value} combats.`)
+    toast(`Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné ${remaining.value} combats.`, { category: 'shlagemon', level: 1 })
   }
 
   function clear() {
     active.value = false
     remaining.value = 0
-    toast(`Votre Shlagémon n'est plus malade !`)
+    toast(`Votre Shlagémon n'est plus malade !`, { category: 'shlagemon', level: 1 })
   }
 
   function reset() {

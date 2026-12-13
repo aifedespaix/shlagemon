@@ -64,7 +64,7 @@ function rewardComplete() {
   if (lootBox.grant(tier, 'village', `village:${v.id}`)) {
     toast.success(t('components.village.Progress.boxToast', {
       tier: t(`components.lootbox.tier.${tier}`),
-    }))
+    }), { category: 'money', level: 1 })
   }
 }
 watch([

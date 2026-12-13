@@ -8,6 +8,7 @@ import { useEggPityStore } from '~/stores/eggPity'
 import { generateRarity } from '~/utils/dexFactory'
 import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
 import { eggSerializer } from '~/utils/egg-serialize'
+import { travelAction } from '~/utils/notificationActions'
 import { pickRandom } from '~/utils/spawn'
 
 export type EggType = TypeName
@@ -171,7 +172,11 @@ export const useEggStore = defineStore('egg', () => {
     const key = readyEggs.length === 1
       ? 'stores.egg.toast.ready'
       : 'stores.egg.toast.readyMultiple'
-    toast.success(i18n.global.t(key, { count: readyEggs.length }))
+    toast.success(i18n.global.t(key, { count: readyEggs.length }), {
+      category: 'breeding',
+      level: 2,
+      action: travelAction('poulailler'),
+    })
   }
 
   useIntervalFn(() => {

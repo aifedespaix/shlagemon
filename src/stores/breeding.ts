@@ -6,6 +6,7 @@ import { computed, reactive, ref } from 'vue'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
+import { travelAction } from '~/utils/notificationActions'
 import { findRootAncestorId } from '~/utils/shlagemon-ancestor'
 import { useEggBoxStore } from './eggBox'
 import { useGameStore } from './game'
@@ -191,7 +192,7 @@ export const useBreedingStore = defineStore('breeding', () => {
     }
     dex.setBusy(mon.id, true)
     setSelected(null) // le formulaire est prêt pour un autre élevage
-    toast.success(t('components.panel.Breeding.toast.started'))
+    toast.success(t('components.panel.Breeding.toast.started'), { category: 'breeding', level: 0, pop: true })
     return true
   }
 
@@ -228,7 +229,7 @@ export const useBreedingStore = defineStore('breeding', () => {
       state.selectedMonId = null
     }
 
-    toast.success(t('components.panel.Breeding.toast.collected'))
+    toast.success(t('components.panel.Breeding.toast.collected'), { category: 'breeding', level: 0, pop: true })
     return true
   }
 
@@ -265,10 +266,20 @@ export const useBreedingStore = defineStore('breeding', () => {
         const name = mon
           ? i18n.global.t(mon.base.name)
           : undefined
-        if (name)
-          toast.success(i18n.global.t('components.panel.Breeding.toast.finished', { name }))
-        else
-          toast.success(i18n.global.t('components.panel.Breeding.toast.finished'))
+        if (name) {
+          toast.success(i18n.global.t('components.panel.Breeding.toast.finished', { name }), {
+            category: 'breeding',
+            level: 2,
+            action: travelAction('breeding'),
+          })
+        }
+        else {
+          toast.success(i18n.global.t('components.panel.Breeding.toast.finished'), {
+            category: 'breeding',
+            level: 2,
+            action: travelAction('breeding'),
+          })
+        }
       }
     }
   }

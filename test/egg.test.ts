@@ -40,7 +40,7 @@ describe('egg workflow', () => {
     expect(duration).toBe(hatchDurationForRarity(egg.rarity))
     expect(egg.startedAt).toBeLessThanOrEqual(Date.now())
     vi.advanceTimersByTime(duration + 1000)
-    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.ready')
+    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.ready', expect.objectContaining({ category: 'breeding', level: 2 }))
     expect(eggs.isReady(egg)).toBe(true)
     const mon = eggs.hatchEgg(egg.id)!
     expect(mon).not.toBeNull()
@@ -65,7 +65,7 @@ describe('egg workflow', () => {
     const duration = egg.hatchesAt - egg.startedAt
     expect(duration).toBe(hatchDurationForRarity(100))
     vi.advanceTimersByTime(duration + 1000)
-    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.ready')
+    expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.ready', expect.objectContaining({ category: 'breeding', level: 2 }))
     const mon = eggs.hatchEgg(egg.id)!
     expect(mon.base.id).toBe('salamiches')
     expect(mon.rarity).toBe(100)

@@ -82,7 +82,7 @@ function step(direction: 'prev' | 'next'): void {
     : next.value
   if (!target) {
     if (direction === 'next')
-      toast.info(t('components.zone.Stepper.noNext'))
+      toast.info(t('components.zone.Stepper.noNext'), { category: 'system', level: 0, pop: true })
     return
   }
   if (busy.value)

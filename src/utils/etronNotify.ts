@@ -21,7 +21,7 @@ export function notifyEtron(signal: EtronSignal): void {
         ? '▲'
         : '▼',
       news: translateEtron(event.key, event.params),
-    }), { position: toast.POSITION.BOTTOM_RIGHT, autoClose: 3500 })
+    }), { category: 'market', level: 1 })
   }
   catch {
     // The market is a side show.

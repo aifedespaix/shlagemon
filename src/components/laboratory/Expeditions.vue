@@ -35,7 +35,7 @@ function onPick(mon: DexShlagemon) {
 function onCollect(id: string) {
   const loot = store.collect(id)
   if (loot)
-    toast.success(t('components.laboratory.Expeditions.collected', { shlagpur: loot.shlagpur }))
+    toast.success(t('components.laboratory.Expeditions.collected', { shlagpur: loot.shlagpur }), { category: 'money', level: 0, pop: true })
 }
 </script>
 

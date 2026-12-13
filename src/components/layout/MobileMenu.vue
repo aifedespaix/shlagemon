@@ -113,18 +113,19 @@ function onGame() {
   }
   if (zoneBlocked.value) {
     vibrate(HAPTIC.tick)
-    toast.info(t('components.layout.MobileMenu.mapBlocked'), { toastId: 'map-blocked' })
+    toast.info(t('components.layout.MobileMenu.mapBlocked'), { category: 'system', level: 0, pop: true })
     return
   }
   layout.openMap()
 }
 
-const showSettings = ref(false)
+const notifications = useNotificationsStore()
+const ui = useUIStore()
 
 type NavItem = {
   id: 'mode'
 } | {
-  id: 'achievements' | 'dex' | 'inventory' | 'settings'
+  id: 'achievements' | 'dex' | 'inventory' | 'notifications'
   tab?: 'achievements' | 'dex' | 'inventory'
   label: string
   short: string
@@ -179,16 +180,16 @@ const items = computed<NavItem[]>(() => [
     onClick: toggleInventory,
   },
   {
-    id: 'settings',
-    label: t('components.layout.MobileMenu.settings'),
-    short: t('components.layout.MobileMenu.short.settings'),
-    icon: 'i-carbon-settings',
+    id: 'notifications',
+    label: t('components.layout.MobileMenu.notifications'),
+    short: t('components.layout.MobileMenu.short.notifications'),
+    icon: '',
     disabled: false,
-    count: 0,
+    count: notifications.unreadCount,
     dot: false,
     badgeColor: 'primary',
-    markSeen: () => {},
-    onClick: () => { showSettings.value = true },
+    markSeen: notifications.markAllRead,
+    onClick: () => notifications.toggleSheet(),
   },
 ])
 </script>
@@ -245,7 +246,7 @@ const items = computed<NavItem[]>(() => [
         v-else
         type="button"
         :aria-label="item.label"
-        :aria-pressed="item.tab ? mobile.current === item.tab : undefined"
+        :aria-pressed="item.tab ? mobile.current === item.tab : item.id === 'notifications' ? notifications.sheetOpen : undefined"
         :tabindex="item.disabled ? -1 : 0"
         :disabled="item.disabled"
         class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors"
@@ -270,6 +271,7 @@ const items = computed<NavItem[]>(() => [
             : 'text-gray-500 dark:text-gray-400 group-active:bg-gray-200/70 dark:group-active:bg-gray-700/60'"
         >
           <IconShlagedex v-if="item.id === 'dex'" class="h-5 w-5" aria-hidden="true" />
+          <NotificationBell v-else-if="item.id === 'notifications'" class="text-xl" />
           <div v-else :class="item.icon" class="text-xl" aria-hidden="true" />
           <UiBadge
             v-if="item.count > 0 || item.dot"
@@ -285,7 +287,7 @@ const items = computed<NavItem[]>(() => [
         >{{ item.short }}</span>
       </button>
     </template>
-    <SettingsSettingsModal v-model="showSettings" />
+    <NotificationSheet v-if="ui.isMobile" />
   </nav>
 </template>
 

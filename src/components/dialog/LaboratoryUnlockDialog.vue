@@ -127,7 +127,7 @@ const dialogTree = computed<DialogNode[]>(() => [
           toast.success(t('components.dialog.LaboratoryUnlockDialog.reward.toast', {
             badge: t(spaceBadge.name),
             level: spaceBadge.levelCap,
-          }))
+          }), { category: 'money', level: 1 })
           emit('done', 'laboratoryUnlock')
         },
       },

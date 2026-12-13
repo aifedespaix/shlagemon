@@ -250,7 +250,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       return
     // The first slot is announced by the unlock dialog.
     if (announcedSlots.value > 0) {
-      toast.success(i18n.global.t('stores.multiExp.newSlot', { slots: value }))
+      toast.success(i18n.global.t('stores.multiExp.newSlot', { slots: value }), { category: 'shlagemon', level: 1 })
     }
     announcedSlots.value = value
   }, { immediate: true })

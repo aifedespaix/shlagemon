@@ -7,7 +7,7 @@
  * - Mémorise "Plus tard" dans localStorage (cooldown configurable).
  */
 import { useEventListener, useLocalStorage, useMediaQuery } from '@vueuse/core'
-import { toast } from 'vue3-toastify'
+import { toast } from '~/modules/toast'
 
 interface Props {
   dismissCooldownDays?: number
@@ -78,7 +78,7 @@ function dismissBanner() {
 }
 
 function showIOSHelp() {
-  toast(t('components.pwa.InstallBanner.ios_instructions'))
+  toast(t('components.pwa.InstallBanner.ios_instructions'), { category: 'system', level: 1 })
 }
 
 if (typeof window !== 'undefined') {

@@ -103,7 +103,7 @@ onMounted(() => {
       onLocked: z => toast.info(t('components.leaflet.map.toastLocked', {
         zone: t(z.name),
         why: lockText(z),
-      })),
+      }), { category: 'system', level: 0, pop: true }),
       lockText,
     }, !canAccess(zone))
   })

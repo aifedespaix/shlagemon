@@ -1,0 +1,261 @@
+import type { NotificationCategory, NotificationEntry, NotificationInput, NotificationLevel } from '~/type/notification'
+import { defineStore } from 'pinia'
+import { i18n } from '~/modules/i18n'
+import { addEntry, toastDuration } from '~/utils/notifications'
+
+/** A pop-up on screen, the text and counter come from its journal line. */
+export interface ToastState {
+  /** Id of the journal line. */
+  id: number
+  shownAt: number
+  /** Display time, in milliseconds. */
+  duration: number
+}
+
+const MAX_TOASTS = 3
+/** A level 0 message popped on purpose (feedback of a button) stays this long. */
+const FEEDBACK_MS = 3000
+
+/**
+ * Journal of the notifications and the pop-ups that announce them.
+ *
+ * A message goes to the journal first. It pops up bottom right only while the
+ * panel is out of sight (folded, or closed on mobile); when the panel is open,
+ * the new line just plays a short "pop" in the list.
+ */
+export const useNotificationsStore = defineStore('notifications', () => {
+  /** Same breakpoint as the layout (`stores/ui.ts`). */
+  const isMobile = useMediaQuery('(max-width: 767px)')
+
+  /** Journal, oldest first. */
+  const entries = ref<NotificationEntry[]>([])
+  const nextId = ref(1)
+  /** Categories whose pop-ups are turned off (the journal keeps everything). */
+  const muted = ref<Partial<Record<NotificationCategory, boolean>>>({})
+  const sortAscending = ref(false)
+  /** Desktop panel folded to its title bar. */
+  const panelFolded = ref(false)
+
+  /** Pop-ups on screen. */
+  const toasts = ref<ToastState[]>([])
+  /** Line that has just arrived while the panel is open (plays the "pop"). */
+  const freshId = ref<number | null>(null)
+  /** Goes up at each arrival: the bell shakes. */
+  const bellTick = ref(0)
+  /** Desktop: the panel is on screen (the grid has a place for it). */
+  const desktopPanelShown = ref(false)
+  /** Mobile: the sheet is open. */
+  const sheetOpen = ref(false)
+
+  const panelVisible = computed(() => isMobile.value
+    ? sheetOpen.value
+    : desktopPanelShown.value && !panelFolded.value)
+  const unreadCount = computed(() => entries.value.filter(e => !e.read).length)
+
+  let freshTimer: ReturnType<typeof setTimeout> | null = null
+
+  function markAllRead() {
+    if (entries.value.some(e => !e.read)) {
+      entries.value = entries.value.map(e => e.read
+        ? e
+        : { ...e, read: true })
+    }
+  }
+
+  function replace(entry: NotificationEntry) {
+    entries.value = entries.value.map(e => e.id === entry.id
+      ? entry
+      : e)
+  }
+
+  function playSound(achievement: boolean) {
+    try {
+      useAudioStore().playSfx(achievement ? 'toast-achievement' : 'toast-default')
+    }
+    catch {
+      // Sound is a bonus: never let it break a notification.
+    }
+  }
+
+  function showToast(entry: NotificationEntry, input: NotificationInput) {
+    const duration = toastDuration(entry.level) ?? FEEDBACK_MS
+    const next = toasts.value.filter(t => t.id !== entry.id)
+    next.push({
+      id: entry.id,
+      shownAt: Date.now(),
+      duration,
+    })
+    while (next.length > MAX_TOASTS)
+      next.shift()
+    toasts.value = next
+    playSound(!!input.achievement)
+  }
+
+  /**
+   * Records a notification. Returns the journal line.
+   *
+   * @param input - Message, category, importance and optional shortcut.
+   */
+  function push(input: NotificationInput): NotificationEntry {
+    const result = addEntry(entries.value, input, Date.now(), nextId.value)
+    if (!result.merged)
+      nextId.value++
+    entries.value = result.list
+    let entry = result.entry
+    if (panelVisible.value) {
+      entry = { ...entry, read: true }
+      replace(entry)
+      freshId.value = entry.id
+      if (freshTimer)
+        clearTimeout(freshTimer)
+      freshTimer = setTimeout(() => {
+        freshId.value = null
+      }, 2300)
+    }
+    else if (!muted.value[entry.category] && (entry.level >= 1 || input.pop)) {
+      showToast(entry, input)
+    }
+    bellTick.value++
+    return entry
+  }
+
+  function dismissToast(id: number) {
+    toasts.value = toasts.value.filter(t => t.id !== id)
+  }
+
+  function clearToasts() {
+    toasts.value = []
+  }
+
+  function setMuted(category: NotificationCategory, value: boolean) {
+    muted.value = { ...muted.value, [category]: value }
+    if (value)
+      toasts.value = toasts.value.filter(t => entries.value.find(e => e.id === t.id)?.category !== category)
+  }
+
+  function togglePinned(id: number) {
+    const entry = entries.value.find(e => e.id === id)
+    if (entry)
+      replace({ ...entry, pinned: !entry.pinned })
+  }
+
+  function remove(id: number) {
+    entries.value = entries.value.filter(e => e.id !== id)
+    dismissToast(id)
+  }
+
+  /** Empties the journal, pinned lines stay. */
+  function clear() {
+    entries.value = entries.value.filter(e => e.pinned)
+    toasts.value = []
+  }
+
+  function setLevelOf(id: number, level: NotificationLevel) {
+    const entry = entries.value.find(e => e.id === id)
+    if (entry)
+      replace({ ...entry, level })
+  }
+
+  function toggleSheet(value = !sheetOpen.value) {
+    sheetOpen.value = value
+    if (value) {
+      clearToasts()
+      markAllRead()
+    }
+  }
+
+  function toggleFold() {
+    panelFolded.value = !panelFolded.value
+    if (!panelFolded.value) {
+      clearToasts()
+      markAllRead()
+    }
+  }
+
+  /**
+   * Runs the shortcut of a line. Returns whether it could be done; a refusal
+   * (fight, trip in progress…) is explained with a short message.
+   */
+  function runAction(entry: NotificationEntry): boolean {
+    const action = entry.action
+    if (!action)
+      return false
+    replace({ ...entry, read: true })
+    clearToasts()
+    if (action.kind === 'open')
+      return openPanel(action.target)
+    const ok = useKingShortcutStore().goTo(action.zoneId)
+    if (!ok) {
+      push({
+        category: 'system',
+        level: 0,
+        pop: true,
+        text: i18n.global.t('stores.notifications.travelBlocked'),
+      })
+    }
+    else if (isMobile.value) {
+      toggleSheet(false)
+    }
+    return ok
+  }
+
+  function openPanel(target: 'inventory' | 'achievements' | 'dex' | 'map'): boolean {
+    const layout = useLayoutStore()
+    if (isMobile.value) {
+      toggleSheet(false)
+      if (target === 'map')
+        return layout.openMap()
+      useMobileTabStore().set(target)
+      return true
+    }
+    if (target === 'map')
+      return layout.openMap()
+    if (target === 'dex')
+      return true
+    if (layout.railed) {
+      if (layout.flyout !== target)
+        layout.toggleFlyout(target)
+    }
+    else if (layout.sidebar.folded[target]) {
+      layout.foldSidebarTool(target)
+    }
+    return true
+  }
+
+  return {
+    entries,
+    nextId,
+    muted,
+    sortAscending,
+    panelFolded,
+    toasts,
+    freshId,
+    bellTick,
+    desktopPanelShown,
+    sheetOpen,
+    panelVisible,
+    unreadCount,
+    push,
+    markAllRead,
+    dismissToast,
+    clearToasts,
+    setMuted,
+    togglePinned,
+    remove,
+    clear,
+    setLevelOf,
+    toggleSheet,
+    toggleFold,
+    runAction,
+  }
+}, {
+  persist: {
+    pick: [
+      'entries',
+      'nextId',
+      'muted',
+      'sortAscending',
+      'panelFolded',
+    ],
+  },
+})

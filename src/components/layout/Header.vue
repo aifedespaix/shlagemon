@@ -116,19 +116,17 @@ const pwaEnv = usePwaEnvironmentStore()
       </span>
       <AudioSettingsModal v-model="showAudio" />
 
-      <!-- Sur mobile, les paramètres sont dans la barre du bas. -->
-      <span class="hidden sm:contents">
-        <UiButton
-          v-tooltip.bottom="t('components.layout.Header.settings')"
-          type="icon"
-          :aria-label="t('components.layout.Header.settings')"
-          :tabindex="0"
-          size="xs"
-          @click="showSettings = true"
-        >
-          <div class="i-carbon-settings" />
-        </UiButton>
-      </span>
+      <!-- Les paramètres restent en haut, sur mobile aussi (la cloche des notifications est dans la barre du bas). -->
+      <UiButton
+        v-tooltip.bottom="t('components.layout.Header.settings')"
+        type="icon"
+        :aria-label="t('components.layout.Header.settings')"
+        :tabindex="0"
+        size="xs"
+        @click="showSettings = true"
+      >
+        <div class="i-carbon-settings" />
+      </UiButton>
       <SettingsSettingsModal v-model="showSettings" />
 
       <span class="hidden sm:contents">

@@ -116,7 +116,7 @@ function grantFirstWinBox(arenaId: string): string | null {
 /** Défi réussi : palier mémorisé, une boîte à chaque victoire (rejouable). */
 function earnChallenge(): string | null {
   progress.clearChallenge(zone.current.id, arena.challenge)
-  toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }))
+  toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }), { category: 'combat', level: 1 })
   return lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))
 }
 
@@ -130,7 +130,7 @@ function earnBadge(): string | null {
   progress.completeArena(zone.current.id)
   toast.success(t('components.arena.ResultView.winTitle', {
     name: t(arena.arenaData.badge.name),
-  }))
+  }), { category: 'combat', level: 1 })
   return grantFirstWinBox(arena.arenaData.id)
 }
 
@@ -177,7 +177,7 @@ async function rewardDuelXp() {
   const xp = dex.xpGainForLevel(defeated.lvl)
   const healed = await dex.gainXpPartialHeal(real, multiExp.keptXp(xp), budget, defeated.lvl)
   if (healed > 0)
-    toast.info(t('components.arena.Panel.levelHeal', { n: healed }))
+    toast.info(t('components.arena.Panel.levelHeal', { n: healed }), { category: 'combat', level: 0 })
   await multiExp.distribute(xp, defeated.lvl, true)
 }
 

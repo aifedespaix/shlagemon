@@ -4,6 +4,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { canSend, EXPEDITION_SLOTS, expeditionShlagpur, expeditionTiers } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
+import { travelAction } from '~/utils/notificationActions'
 
 export interface Expedition {
   id: string
@@ -86,7 +87,11 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     if (!ready.length)
       return
     ready.forEach(e => notified.add(e.id))
-    toast.success(i18n.global.t('stores.laboratoryExpedition.ready', { count: ready.length }))
+    toast.success(i18n.global.t('stores.laboratoryExpedition.ready', { count: ready.length }), {
+      category: 'shlagemon',
+      level: 2,
+      action: travelAction('laboratory'),
+    })
   }
 
   function reset() {

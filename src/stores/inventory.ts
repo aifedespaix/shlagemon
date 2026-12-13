@@ -14,6 +14,7 @@ import { hyperShlageball, masterShlageball, shlageball, superShlageball } from '
 import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { openAction } from '~/utils/notificationActions'
 import { useAudioStore } from './audio'
 import { useChromaticPotionStore } from './chromaticPotion'
 import { useOdorElixirStore } from './odorElixir'
@@ -73,7 +74,11 @@ export const useInventoryStore = defineStore('inventory', () => {
           qty,
           item: i18n.global.t(item.name),
           category: i18n.global.t(categoryKey),
-        }))
+        }), {
+          category: 'money',
+          level: 1,
+          action: openAction('inventory'),
+        })
       }
     }
   }
@@ -188,7 +193,7 @@ export const useInventoryStore = defineStore('inventory', () => {
 
     /** En arène, une potion de stat n'a aucun effet : on la garde dans le sac. */
     const pausedPotion = () => {
-      toast.info(i18n.global.t('stores.inventory.potionPausedArena'))
+      toast.info(i18n.global.t('stores.inventory.potionPausedArena'), { category: 'combat', level: 1 })
       return false
     }
 

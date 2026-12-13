@@ -39,7 +39,7 @@ export const useChromaticPotionStore = defineStore('chromaticPotion', () => {
     const key = newState
       ? 'stores.chromaticPotion.toast.shiny'
       : 'stores.chromaticPotion.toast.normal'
-    toast.success(i18n.global.t(key, { name }))
+    toast.success(i18n.global.t(key, { name }), { category: 'shlagemon', level: 1 })
     close()
     return true
   }

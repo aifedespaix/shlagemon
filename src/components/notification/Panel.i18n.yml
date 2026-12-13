@@ -1,0 +1,76 @@
+fr:
+  title: Notifications
+  search: Rechercher…
+  newest: Récentes
+  oldest: Anciennes
+  sortNewest: Les plus récentes d'abord
+  sortOldest: Les plus anciennes d'abord
+  levelGroup: Filtrer par importance
+  categoryGroup: Filtrer par catégorie
+  levels:
+    '2': Important
+    '1': Moyen
+    '0': Peu important
+  categories:
+    shlagemon: Shlagémons
+    breeding: Élevage & œufs
+    market: Bourse
+    money: Argent & objets
+    achievement: Succès
+    combat: Arène & combat
+    system: Système
+  popups: Fenêtres surgissantes
+  popupsHint: Décoche une catégorie pour ne plus voir ses fenêtres. Le journal garde tout.
+  mutedShort: sans fenêtre
+  clear: Vider
+  markAllRead: Tout marquer comme lu
+  empty: Rien pour l'instant. Les événements du jeu apparaîtront ici.
+  emptyFiltered: Aucune notification ne correspond.
+  today: Aujourd'hui
+  yesterday: Hier
+  yesterdayAt: hier {time}
+  pinnedTitle: Épinglées
+  pinned: Épinglée
+  pin: Épingler
+  unpin: Désépingler
+  remove: Supprimer
+  bell: Notifications
+  bellUnread: 'Notifications, {count} non lue | Notifications, {count} non lues'
+en:
+  title: Notifications
+  search: Search…
+  newest: Newest
+  oldest: Oldest
+  sortNewest: Newest first
+  sortOldest: Oldest first
+  levelGroup: Filter by importance
+  categoryGroup: Filter by category
+  levels:
+    '2': Important
+    '1': Medium
+    '0': Minor
+  categories:
+    shlagemon: Shlagémons
+    breeding: Breeding & eggs
+    market: Market
+    money: Money & items
+    achievement: Achievements
+    combat: Arena & combat
+    system: System
+  popups: Pop-ups
+  popupsHint: Untick a category to stop its pop-ups. The journal keeps everything.
+  mutedShort: no pop-up
+  clear: Clear
+  markAllRead: Mark all as read
+  empty: Nothing yet. Game events will show up here.
+  emptyFiltered: No notification matches.
+  today: Today
+  yesterday: Yesterday
+  yesterdayAt: yesterday {time}
+  pinnedTitle: Pinned
+  pinned: Pinned
+  pin: Pin
+  unpin: Unpin
+  remove: Delete
+  bell: Notifications
+  bellUnread: 'Notifications, {count} unread | Notifications, {count} unread'

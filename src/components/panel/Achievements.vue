@@ -166,7 +166,7 @@ function toggleItem(id: string) {
 
 function notify(n: number) {
   if (n > 0)
-    toast.success(t('components.panel.Achievements.claimed', { n }, n), { autoClose: 2500 })
+    toast.success(t('components.panel.Achievements.claimed', { n }, n), { category: 'achievement', level: 0, pop: true })
 }
 function claimOne(id: string) {
   notify(store.claim(id))

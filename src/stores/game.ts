@@ -14,19 +14,19 @@ export const useGameStore = defineStore('game', () => {
   function addShlagidolar(amount: number, options: CurrencyOptions = {}) {
     shlagidolar.value = Math.ceil(shlagidolar.value + amount)
     if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagidolar', { amount }))
+      toast.success(i18n.global.t('stores.game.toast.shlagidolar', { amount }), { category: 'money', level: 0 })
   }
 
   function addShlagidiamond(amount: number, options: CurrencyOptions = {}) {
     shlagidiamond.value += amount
     if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagidiamond', { amount }))
+      toast.success(i18n.global.t('stores.game.toast.shlagidiamond', { amount }), { category: 'money', level: 0 })
   }
 
   function addShlagpur(amount: number, options: CurrencyOptions = {}) {
     shlagpur.value += amount
     if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagpur', { amount }))
+      toast.success(i18n.global.t('stores.game.toast.shlagpur', { amount }), { category: 'money', level: 0 })
   }
 
   function reset() {

@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { allItems } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { openAction } from '~/utils/notificationActions'
 
 /** Stats dont la potion dure 10 minutes. */
 export const AUTO_POTION_STATS = [
@@ -161,13 +162,13 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
         stat: statLabel(r.stat),
         percent: r.percent,
         left: r.left,
-      }))
+      }), { category: 'money', level: 0 })
       return
     }
     toast.info(i18n.global.t('stores.autoPotion.renewedMany', {
       n: list.length,
       list: list.map(r => `${statLabel(r.stat)} +${r.percent} %`).join(', '),
-    }, list.length))
+    }, list.length), { category: 'money', level: 0 })
   }
 
   function notifyEmpty(list: Empty[]) {
@@ -177,12 +178,20 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
       toast.warning(i18n.global.t('stores.autoPotion.empty', {
         stat: statLabel(list[0].stat),
         percent: list[0].percent,
-      }))
+      }), {
+        category: 'money',
+        level: 2,
+        action: openAction('inventory'),
+      })
       return
     }
     toast.warning(i18n.global.t('stores.autoPotion.emptyMany', {
       list: list.map(r => statLabel(r.stat)).join(', '),
-    }))
+    }), {
+      category: 'money',
+      level: 2,
+      action: openAction('inventory'),
+    })
   }
 
   /**

@@ -35,7 +35,7 @@ function swapWith(outId: string) {
         ? t(out.base.name)
         : '',
       name: name.value,
-    }))
+    }), { category: 'shlagemon', level: 0, pop: true })
   }
 }
 

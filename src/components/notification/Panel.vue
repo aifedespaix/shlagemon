@@ -1,0 +1,237 @@
+<script setup lang="ts">
+import type { NotificationCategory, NotificationEntry, NotificationLevel } from '~/type/notification'
+import { NOTIFICATION_CATEGORIES, NOTIFICATION_LEVELS } from '~/type/notification'
+import { CATEGORY_META, filterEntries, groupByDay } from '~/utils/notifications'
+
+/**
+ * Content of the notification journal (desktop panel and mobile sheet):
+ * search, sort, importance filter (stars), category filter (round icons),
+ * switches for the pop-ups, then the lines grouped by day.
+ */
+const { t } = useI18n()
+const store = useNotificationsStore()
+const { dayTitle } = useNotificationTime()
+
+const query = ref('')
+const level = ref<NotificationLevel | null>(null)
+const category = ref<NotificationCategory | null>(null)
+const showSettings = ref(false)
+
+const filtered = computed(() => filterEntries(store.entries, {
+  level: level.value,
+  category: category.value,
+  query: query.value,
+}))
+const groups = computed(() => groupByDay(filtered.value, store.sortAscending))
+
+function toggleLevel(value: NotificationLevel) {
+  level.value = level.value === value
+    ? null
+    : value
+}
+function toggleCategory(value: NotificationCategory) {
+  category.value = category.value === value
+    ? null
+    : value
+}
+
+const levelNames = computed(() => ({
+  2: t('components.notification.Panel.levels.2'),
+  1: t('components.notification.Panel.levels.1'),
+  0: t('components.notification.Panel.levels.0'),
+}))
+function categoryName(c: NotificationCategory) {
+  return t(`components.notification.Panel.categories.${c}`)
+}
+function hasUnread(c: NotificationCategory) {
+  return store.entries.some(e => e.category === c && !e.read)
+}
+function run(entry: NotificationEntry) {
+  store.runAction(entry)
+}
+
+const isFiltering = computed(() => level.value !== null || category.value !== null || !!query.value.trim())
+
+// While the panel is open, what arrives is already seen.
+watch(() => store.entries, () => {
+  if (store.panelVisible)
+    store.markAllRead()
+}, { deep: false })
+</script>
+
+<template>
+  <div class="min-h-0 w-full flex flex-1 flex-col text-gray-900 dark:text-gray-100">
+    <div class="flex flex-col gap-2 px-2 pb-2">
+      <div class="flex items-center gap-1.5">
+        <label class="min-w-0 flex flex-1 items-center gap-1.5 border border-gray-200 rounded-lg bg-gray-50 px-2 dark:border-gray-700 dark:bg-gray-800 focus-within:ring-2 focus-within:ring-brand-400">
+          <span class="i-carbon-search shrink-0 text-gray-400" aria-hidden="true" />
+          <input
+            v-model="query"
+            type="search"
+            class="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none"
+            :placeholder="t('components.notification.Panel.search')"
+            :aria-label="t('components.notification.Panel.search')"
+          >
+        </label>
+        <button
+          v-tooltip="store.sortAscending ? t('components.notification.Panel.sortOldest') : t('components.notification.Panel.sortNewest')"
+          type="button"
+          class="h-8 flex shrink-0 items-center gap-1 border border-gray-200 rounded-lg px-2 text-xs text-gray-600 dark:border-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+          :aria-label="store.sortAscending ? t('components.notification.Panel.sortOldest') : t('components.notification.Panel.sortNewest')"
+          @click="store.sortAscending = !store.sortAscending"
+        >
+          <span :class="store.sortAscending ? 'i-carbon-sort-ascending' : 'i-carbon-sort-descending'" aria-hidden="true" />
+          {{ store.sortAscending ? t('components.notification.Panel.oldest') : t('components.notification.Panel.newest') }}
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 md:gap-1">
+        <!-- Importance: joined squares with a star each. -->
+        <div class="inline-flex shrink-0 overflow-hidden border border-gray-200 rounded-md dark:border-gray-700" role="group" :aria-label="t('components.notification.Panel.levelGroup')">
+          <button
+            v-for="l in [...NOTIFICATION_LEVELS].reverse()"
+            :key="l"
+            v-tooltip="levelNames[l]"
+            type="button"
+            class="h-8 w-8 flex items-center justify-center border-r border-gray-200 transition-colors md:h-7 md:w-7 last:border-r-0 dark:border-gray-700"
+            :class="level === l
+              ? (l === 2 ? 'bg-rose-600 text-white' : 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900')
+              : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'"
+            :aria-label="levelNames[l]"
+            :aria-pressed="level === l"
+            @click="toggleLevel(l)"
+          >
+            <NotificationLevelStar :level="l" />
+          </button>
+        </div>
+
+        <!-- Categories: round colored icons. -->
+        <div class="flex items-center gap-1 md:gap-0.5" role="group" :aria-label="t('components.notification.Panel.categoryGroup')">
+          <button
+            v-for="c in NOTIFICATION_CATEGORIES"
+            :key="c"
+            v-tooltip="categoryName(c) + (store.muted[c] ? ` · ${t('components.notification.Panel.mutedShort')}` : '')"
+            type="button"
+            class="n-cat-btn relative h-8 w-8 flex items-center justify-center rounded-full text-base transition-colors md:h-6 md:w-6 md:text-sm"
+            :class="{ 'is-on': category === c, 'is-muted': store.muted[c] }"
+            :style="{ '--c': CATEGORY_META[c].color }"
+            :aria-label="categoryName(c)"
+            :aria-pressed="category === c"
+            @click="toggleCategory(c)"
+          >
+            <span :class="CATEGORY_META[c].icon" aria-hidden="true" />
+            <span v-if="hasUnread(c) && category !== c" class="absolute h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white -right-0.5 -top-0.5 dark:ring-gray-900" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+          :aria-expanded="showSettings"
+          @click="showSettings = !showSettings"
+        >
+          <span class="i-carbon-notification-off" aria-hidden="true" />
+          {{ t('components.notification.Panel.popups') }}
+        </button>
+        <button
+          v-if="store.entries.length"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+          @click="store.clear()"
+        >
+          <span class="i-carbon-trash-can" aria-hidden="true" />
+          {{ t('components.notification.Panel.clear') }}
+        </button>
+      </div>
+
+      <div v-if="showSettings" class="border border-gray-200 rounded-lg bg-gray-50 p-2 dark:border-gray-700 dark:bg-gray-800/60">
+        <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+          {{ t('components.notification.Panel.popupsHint') }}
+        </p>
+        <label
+          v-for="c in NOTIFICATION_CATEGORIES"
+          :key="c"
+          class="min-h-8 flex cursor-pointer items-center gap-2 rounded px-1 text-sm hover:bg-gray-100 dark:hover:bg-gray-700/60"
+        >
+          <input
+            type="checkbox"
+            class="h-4 w-4"
+            :checked="!store.muted[c]"
+            @change="store.setMuted(c, !($event.target as HTMLInputElement).checked)"
+          >
+          <span class="h-2 w-2 rounded-full" :style="{ background: CATEGORY_META[c].color }" aria-hidden="true" />
+          {{ categoryName(c) }}
+        </label>
+      </div>
+    </div>
+
+    <div class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto px-1 pb-2" role="log" :aria-label="t('components.notification.Panel.title')">
+      <p v-if="!filtered.length" class="px-3 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+        {{ isFiltering ? t('components.notification.Panel.emptyFiltered') : t('components.notification.Panel.empty') }}
+      </p>
+      <template v-else>
+        <section v-if="groups.pinned.length">
+          <h3 class="px-2 pb-0.5 pt-2 text-[11px] text-gray-500 tracking-wide uppercase dark:text-gray-400">
+            {{ t('components.notification.Panel.pinnedTitle') }}
+          </h3>
+          <ul class="flex flex-col gap-0.5">
+            <NotificationRow
+              v-for="e in groups.pinned"
+              :key="e.id"
+              :entry="e"
+              :fresh="store.freshId === e.id"
+              @action="run(e)"
+              @pin="store.togglePinned(e.id)"
+              @remove="store.remove(e.id)"
+            />
+          </ul>
+        </section>
+        <section v-for="g in groups.days" :key="g.day">
+          <h3 class="px-2 pb-0.5 pt-2 text-[11px] text-gray-500 tracking-wide uppercase dark:text-gray-400">
+            {{ dayTitle(g.day) }}
+          </h3>
+          <ul class="flex flex-col gap-0.5">
+            <NotificationRow
+              v-for="e in g.entries"
+              :key="e.id"
+              :entry="e"
+              :fresh="store.freshId === e.id"
+              @action="run(e)"
+              @pin="store.togglePinned(e.id)"
+              @remove="store.remove(e.id)"
+            />
+          </ul>
+        </section>
+      </template>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.n-cat-btn {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+
+.n-cat-btn:hover {
+  background: color-mix(in srgb, var(--c) 28%, transparent);
+}
+
+.n-cat-btn.is-on {
+  color: #fff;
+  background: var(--c);
+}
+
+/* A category without pop-up: the icon is struck through. */
+.n-cat-btn.is-muted::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  border-top: 2px solid currentColor;
+  transform: rotate(-40deg);
+}
+</style>

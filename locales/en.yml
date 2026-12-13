@@ -191,6 +191,7 @@ components:
         playerKo: Your mon fainted
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
+      notification: 'Capture impossible: you need the badge of the village arena to catch a level {level} Shlagemon.'
     CaptureMenu:
       captured: You captured {name}!
       fail: Missed!
@@ -1082,6 +1083,7 @@ components:
         inventory: Bag
         zones: Map
         settings: Settings
+        notifications: Alerts
       mode:
         aria:
           game: Reopen the last tool over the game
@@ -1104,6 +1106,7 @@ components:
         village: Village
       mapBlocked: Map closed during a trainer fight, finish it first
       settings: Settings
+      notifications: Notifications
     TitledPanel:
       exit: Leave
     FightStrip:
@@ -3128,6 +3131,50 @@ components:
       claim: +{n}
       claimed: Claimed
       rewardTip: 'Reward: {n} × {tier}'
+  notification:
+    Panel:
+      title: Notifications
+      search: Search…
+      newest: Newest
+      oldest: Oldest
+      sortNewest: Newest first
+      sortOldest: Oldest first
+      levelGroup: Filter by importance
+      categoryGroup: Filter by category
+      levels:
+        '0': Minor
+        '1': Medium
+        '2': Important
+      categories:
+        shlagemon: Shlagémons
+        breeding: Breeding & eggs
+        market: Market
+        money: Money & items
+        achievement: Achievements
+        combat: Arena & combat
+        system: System
+      popups: Pop-ups
+      popupsHint: Untick a category to stop its pop-ups. The journal keeps everything.
+      mutedShort: no pop-up
+      clear: Clear
+      markAllRead: Mark all as read
+      empty: Nothing yet. Game events will show up here.
+      emptyFiltered: No notification matches.
+      today: Today
+      yesterday: Yesterday
+      yesterdayAt: yesterday {time}
+      pinnedTitle: Pinned
+      pinned: Pinned
+      pin: Pin
+      unpin: Unpin
+      remove: Delete
+      bell: Notifications
+      bellUnread: Notifications, {count} unread | Notifications, {count} unread
+    Toasts:
+      label: New notifications
+      dismiss: Put the notification away
+      more: +{count}
+      fold: Fold
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -6474,6 +6521,15 @@ stores:
     emptyMany: 'Out of potions ({list}): waiting for stock.'
   laboratoryExpedition:
     ready: '{count} laboratory expedition(s) back!'
+  notifications:
+    travelBlocked: Can't travel right now.
+    action:
+      travel: Go to {zone}
+      open:
+        inventory: Open the inventory
+        achievements: See achievements
+        dex: See in the Shlagédex
+        map: Open the map
 common:
   loading: Loading…
   pleaseWait: Please wait

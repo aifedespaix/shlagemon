@@ -6,6 +6,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { achievementReward } from '~/utils/achievementMeta'
 import { notifyEtron } from '~/utils/etronNotify'
+import { openAction } from '~/utils/notificationActions'
 
 export interface Achievement {
   id: string
@@ -747,6 +748,10 @@ export async function notifyAchievement(event: AchievementEvent) {
   unlocked.forEach((def) => {
     const title = translate(def.title, def.titleParams)
     const message = i18n.global.t('stores.achievements.unlocked', { title })
-    toast.success(message, { position: toast.POSITION.TOP_CENTER, autoClose: 3000 })
+    toast.success(message, {
+      category: 'achievement',
+      level: 1,
+      action: openAction('achievements'),
+    })
   })
 }

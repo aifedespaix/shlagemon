@@ -52,7 +52,7 @@ describe('breeding persistence', () => {
     const breeding = useBreedingStore()
     const box = useEggBoxStore()
     expect(breeding.getJob('feu')?.status).toBe('completed')
-    expect(toast.success).toHaveBeenCalledWith('components.panel.Breeding.toast.finished')
+    expect(toast.success).toHaveBeenCalledWith('components.panel.Breeding.toast.finished', expect.objectContaining({ category: 'breeding', level: 2 }))
     expect(breeding.collectEgg('feu')).toBe(true)
     expect(box.breeding.length).toBe(1)
   })
