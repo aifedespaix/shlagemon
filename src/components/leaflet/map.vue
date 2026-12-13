@@ -339,8 +339,28 @@ onMounted(() => {
   display: none;
 }
 
+/* Dark theme: the terrain art is dimmed so the white road and the markers stay readable. */
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.6) saturate(0.9);
+}
+html.dark .leaflet-container {
+  background: #243a5c !important;
+}
+
 /* --- Zone markers (HTML injected by Leaflet, so global styles) --- */
 .zm {
+  --zm-disc: rgb(255 255 255 / 0.5);
+  --zm-track: rgb(20 20 35 / 0.35);
+  --zm-chip-bg: #fff;
+  --zm-chip-edge: rgb(0 0 0 / 0.18);
+  --zm-chip-ink: #1c1b22;
+  --zm-full: #15803d;
+  --zm-zero: #8a8797;
+  --zm-star-none: #c4c1cf;
+  --zm-h-edge: #c4c1cf;
+  --zm-h-ink: #a09dae;
+  --zm-lock-bg: #2a2838;
+  --zm-lock-edge: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,7 +384,24 @@ onMounted(() => {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.5);
+  background: var(--zm-disc);
+}
+html.dark .zm {
+  --zm-disc: rgb(15 18 30 / 0.55);
+  --zm-track: rgb(255 255 255 / 0.22);
+  --zm-chip-bg: #1b1d2b;
+  --zm-chip-edge: rgb(255 255 255 / 0.2);
+  --zm-chip-ink: #f1f0f7;
+  --zm-full: #4ade80;
+  --zm-zero: #a3a1b3;
+  --zm-star-none: #5d5b6e;
+  --zm-h-edge: #5d5b6e;
+  --zm-h-ink: #a3a1b3;
+  --zm-lock-bg: #f1f0f7;
+  --zm-lock-edge: #1b1d2b;
+}
+html.dark .zm .zm-lock {
+  color: #1b1d2b;
 }
 .zm-ring {
   position: absolute;
@@ -374,7 +411,7 @@ onMounted(() => {
   height: 58px;
   border-radius: 50%;
   --zm-c: #9a97a8;
-  background: conic-gradient(var(--zm-c) calc(var(--zm-f, 0) * 1turn), rgb(20 20 35 / 0.35) 0);
+  background: conic-gradient(var(--zm-c) calc(var(--zm-f, 0) * 1turn), var(--zm-track) 0);
   -webkit-mask: radial-gradient(circle, transparent 24px, #000 25px, #000 29px, transparent 30px);
   mask: radial-gradient(circle, transparent 24px, #000 25px, #000 29px, transparent 30px);
 }
@@ -394,26 +431,26 @@ onMounted(() => {
   margin-top: 2px;
   padding: 1px 7px;
   border-radius: 9999px;
-  background: #fff;
-  border: 1px solid rgb(0 0 0 / 0.18);
+  background: var(--zm-chip-bg);
+  border: 1px solid var(--zm-chip-edge);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
-  color: #1c1b22;
+  color: var(--zm-chip-ink);
   font-size: 11px;
   font-weight: 800;
   line-height: 17px;
   white-space: nowrap;
 }
 .zm-n.full {
-  color: #15803d;
+  color: var(--zm-full);
 }
 .zm-n.zero {
-  color: #8a8797;
+  color: var(--zm-zero);
 }
 .zm-st {
   font-size: 10px;
 }
 .zm-st.none {
-  color: #c4c1cf;
+  color: var(--zm-star-none);
 }
 .zm-st.some {
   color: rgb(var(--brand-solid));
@@ -423,9 +460,9 @@ onMounted(() => {
 }
 .zm-h {
   padding: 0 3px;
-  border: 1px solid #c4c1cf;
+  border: 1px solid var(--zm-h-edge);
   border-radius: 4px;
-  color: #a09dae;
+  color: var(--zm-h-ink);
   font-size: 9.5px;
   line-height: 13px;
 }
@@ -454,9 +491,9 @@ onMounted(() => {
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 2px solid #fff;
+  border: 2px solid var(--zm-lock-edge);
   border-radius: 50%;
-  background: #2a2838;
+  background: var(--zm-lock-bg);
   color: #fff;
   font-size: 11px;
 }
