@@ -1,6 +1,6 @@
 import type { Zone } from '~/type/zone'
 import type { PathPoint } from '~/utils/mapPaths'
-import { buildVillagePath, buildZigzagPath } from '~/utils/mapPaths'
+import { buildShortestWildPath, buildVillagePath } from '~/utils/mapPaths'
 
 /** A stretch of a trip: the yellow path between wild zones or the green path of a village. */
 export interface TravelPart {
@@ -43,17 +43,10 @@ export function travelParts(from: Zone, to: Zone, savages: Zone[]): TravelPart[]
   const a = anchorOf(from, savages)
   const b = anchorOf(to, savages)
   if (a && b && a.id !== b.id) {
-    const full = buildZigzagPath(savages)
-    const ia = savages.indexOf(a)
-    const ib = savages.indexOf(b)
-    const lo = Math.min(ia, ib)
-    const hi = Math.max(ia, ib)
-    const slice = full.slice(lo * 2, hi * 2 + 1)
+    // Shortest road over the drawn paths, not the zones one by one.
     parts.push({
       kind: 'wild',
-      points: ia <= ib
-        ? slice
-        : slice.reverse(),
+      points: buildShortestWildPath(savages, savages.indexOf(a), savages.indexOf(b)),
     })
   }
   if (to.type === 'village') {
