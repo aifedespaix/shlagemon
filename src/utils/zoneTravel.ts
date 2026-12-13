@@ -13,7 +13,7 @@ const MS_PER_UNIT = 12.8
 const MIN_STEP_MS = 520
 const MAX_STEP_MS = 900
 /** Longest walk of a trip started from the open map (several zones at once). */
-export const MAP_TRIP_MAX_MS = 1800
+export const MAP_TRIP_MAX_MS = 1300
 
 /** Wild zone a zone hangs from: itself, or the wild zone of a village. */
 function anchorOf(zone: Zone, savages: Zone[]): Zone | undefined {

@@ -8,6 +8,10 @@ type Phase = 'wait' | 'slide' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 /** Longest wait for the real map to be on screen before the trip starts anyway. */
 const MAP_WAIT_MS = 900
 
+/** Under this on-screen distance (px) the camera jumps instead of gliding. */
+const SLIDE_MIN_PX = 90
+const SLIDE_MAX_MS = 420
+
 /** Delay between two footsteps of the trip. */
 const STEP_MS = 260
 
@@ -37,7 +41,9 @@ export function useZoneTravelDirector(): void {
     const fast = accessibility.zoneTravelMode === 'fast'
     const reduced = reducedMotion.value
     const scale = fast ? 0.5 : 1
-    const focusMs = reduced
+    const fromMap = travel.fromMap
+    // Started from the open map: nothing to introduce, the trace leaves at once.
+    const focusMs = reduced || fromMap
       ? 0
       : fast ? 120 : 300
     const inMs = reduced
@@ -45,8 +51,7 @@ export function useZoneTravelDirector(): void {
       : 250 * scale
     const outMs = reduced
       ? 200
-      : 380 * scale
-    const fromMap = travel.fromMap
+      : (fromMap ? 200 : 380) * scale
     const openedHere = !layout.mapOpen
     if (openedHere && !layout.openMap()) {
       travel.reset()
@@ -125,7 +130,7 @@ export function useZoneTravelDirector(): void {
 
       switch (phase) {
         case 'wait': {
-          if (api && layout.mapOpen)
+          if (api && layout.mapOpen && !fromMap)
             api.map.invalidateSize()
           const ready = !!api && layout.mapOpen && api.map.getSize().x > 0
           if (ready || t > MAP_WAIT_MS) {
@@ -136,12 +141,15 @@ export function useZoneTravelDirector(): void {
             if (fromMap && !reduced && api && start && here) {
               // The map was panned by hand: glide to the departure zone.
               slideFrom = [here.lat, here.lng]
-              const dist = Math.hypot(start[0] - slideFrom[0], start[1] - slideFrom[1])
-              slideMs = dist < 1e-4
-                ? 0
-                : Math.min(600, 220 + dist * 900) * scale
-              go('slide', now)
-              break
+              // Distance on screen: close enough (or already centred) means no glide at all.
+              const a = api.map.latLngToContainerPoint(here)
+              const b = api.map.latLngToContainerPoint([start[0], start[1]])
+              const px = Math.hypot(a.x - b.x, a.y - b.y)
+              if (px >= SLIDE_MIN_PX) {
+                slideMs = Math.min(SLIDE_MAX_MS, 120 + px * 0.5) * scale
+                go('slide', now)
+                break
+              }
             }
             if (start)
               api?.center(start)
@@ -233,7 +241,7 @@ export function useZoneTravelDirector(): void {
           api?.focus(travel.route[travel.route.length - 1], focusMs
             ? Math.min(1, t / focusMs)
             : 1)
-          if (t >= focusMs + (reduced ? 120 : 0))
+          if (t >= focusMs + (reduced ? 120 : 0) + (fromMap ? 80 : 0))
             go('out', now)
           break
         case 'out':
