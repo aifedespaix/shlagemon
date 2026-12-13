@@ -611,7 +611,7 @@ useEventListener('keydown', (event) => {
 
     <LayoutFightStrip
       v-if="placementOf('strip')"
-      class="layout-panel"
+      class="layout-panel layout-strip"
       :style="panelStyle('strip')"
     />
 
@@ -644,6 +644,13 @@ useEventListener('keydown', (event) => {
     filter 300ms ease,
     opacity 300ms ease,
     height 220ms ease;
+}
+
+.layout-panel.layout-strip {
+  /* The round « back to the scene » button sticks out of the strip. */
+  position: relative;
+  z-index: 6;
+  overflow: visible;
 }
 
 .layout-dragging .layout-panel {

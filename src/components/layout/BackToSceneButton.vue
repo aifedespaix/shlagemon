@@ -2,9 +2,9 @@
 /**
  * Desktop, map open: round button in the middle of the strip that closes the
  * map and brings the scene back (swords for the fight, a house for the
- * village). It is a little bigger than the strip so it stands out. On hover or
- * focus it opens into a pill with its label, drawn over the HP bars so that
- * nothing around it moves.
+ * village). It is a little bigger than the strip so it stands out and sticks
+ * out of it a bit. On hover or focus it only does a small pop; the label
+ * lives in the tooltip.
  */
 const props = defineProps<{ village?: boolean }>()
 const { t } = useI18n()
@@ -28,13 +28,12 @@ const aria = computed(() => props.village
       @click="layout.backToGame()"
     >
       <span :class="village ? 'i-carbon:home' : 'i-mdi:sword-cross'" class="back-icon" aria-hidden="true" />
-      <span class="back-label" aria-hidden="true">{{ label }}</span>
     </button>
   </span>
 </template>
 
 <style scoped>
-/* Fixed footprint: the pill grows over its neighbours without pushing them. */
+/* Fixed footprint; the round button is taller than the strip and sticks out of it. */
 .back-slot {
   position: relative;
   z-index: 5;
@@ -46,11 +45,10 @@ const aria = computed(() => props.village
   position: absolute;
   top: 50%;
   left: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
   height: 3.25rem;
-  min-width: 3.25rem;
   padding: 0;
   border-radius: 9999px;
   transform: translate(-50%, -50%);
@@ -60,45 +58,42 @@ const aria = computed(() => props.village
     0 0 0 4px var(--back-ring, #f9fafb),
     0 4px 12px rgb(0 0 0 / 0.3);
   transition:
-    padding 0.2s ease,
-    transform 0.12s ease;
+    transform 0.18s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.18s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .back-icon {
-  flex: none;
   width: 1.5rem;
   height: 1.5rem;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.back-label {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  transition:
-    max-width 0.2s ease,
-    margin 0.2s ease;
+@media (hover: hover) {
+  .back-pill:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow:
+      0 0 0 4px var(--back-ring, #f9fafb),
+      0 6px 16px rgb(0 0 0 / 0.35);
+  }
+  .back-pill:hover .back-icon {
+    transform: rotate(-12deg) scale(1.08);
+  }
 }
-.back-pill:hover,
 .back-pill:focus-visible {
-  padding: 0 1rem;
-}
-.back-pill:hover .back-label,
-.back-pill:focus-visible .back-label {
-  max-width: 11rem;
-  margin-left: 0.5rem;
+  transform: translate(-50%, -50%) scale(1.1);
+  outline: 2px solid rgb(var(--brand-solid));
+  outline-offset: 6px;
 }
 .back-pill:active {
   transform: translate(-50%, -50%) scale(0.95);
 }
-.back-pill:focus-visible {
-  outline: 2px solid rgb(var(--brand-solid));
-  outline-offset: 6px;
-}
 @media (prefers-reduced-motion: reduce) {
   .back-pill,
-  .back-label {
+  .back-icon {
     transition: none;
+    transform: translate(-50%, -50%);
+  }
+  .back-icon {
+    transform: none;
   }
 }
 </style>
@@ -108,7 +103,14 @@ const aria = computed(() => props.village
   --back-ring: #1f2937;
 }
 html.reduce-motion .back-pill,
-html.reduce-motion .back-label {
+html.reduce-motion .back-icon {
   transition: none;
+}
+html.reduce-motion .back-pill:hover,
+html.reduce-motion .back-pill:focus-visible {
+  transform: translate(-50%, -50%);
+}
+html.reduce-motion .back-pill:hover .back-icon {
+  transform: none;
 }
 </style>
