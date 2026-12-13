@@ -1,0 +1,4 @@
+fr:
+  ready: '{count} expédition(s) du laboratoire de retour !'
+en:
+  ready: '{count} laboratory expedition(s) back!'

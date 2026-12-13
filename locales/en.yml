@@ -2887,6 +2887,29 @@ components:
     StatsCompare:
       title: What you gain
       hint: Base stats, before level. The bar goes up to the rarity 100 value.
+  laboratory:
+    Expeditions:
+      title: Expeditions and records
+      bestCombo: Best combo
+      wavesWon: Waves repelled
+      weekly: 'Type of the week: {type}. An active Shlagémon of this type earns +50% ShlagPur per shot and +50% on expeditions.'
+      running: 'Running: {count}/{max}'
+      none: 'No expedition. Send a Shlagémon: it comes back with ShlagPur and a box.'
+      collect: Collect
+      send: New expedition
+      choose: Pick a Shlagémon
+      minLevel: lvl {level}+
+      boost: Each repelled wave shortens every expedition by {minutes} min.
+      collected: 'Expedition done: +{shlagpur} ShlagPur and a box to open.'
+      button: Expeditions
+      tiers:
+        short: Short
+        medium: Medium
+        long: Long
+      box:
+        normal: normal box
+        rare: rare box
+        epic: epic box
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -6218,6 +6241,8 @@ stores:
     empty: 'No more {stat} +{percent}% potions: waiting for stock.'
     renewedMany: '{n} automatic potion taken ({list}) | {n} automatic potions taken ({list})'
     emptyMany: 'Out of potions ({list}): waiting for stock.'
+  laboratoryExpedition:
+    ready: '{count} laboratory expedition(s) back!'
 common:
   loading: Loading…
   pleaseWait: Please wait

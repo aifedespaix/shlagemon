@@ -13,9 +13,12 @@ import sulfusouris from '~/data/shlagemons/sulfusouris'
 import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
+import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { recallFinaleHp, resetFinaleHpMemory, storeFinaleHp } from '~/utils/finaleHpMemory'
+import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 
 interface HudHandle {
   updateAim: (position: { x: number, y: number }) => void
@@ -92,6 +95,10 @@ let sceneHandle: ReturnType<typeof createLaboratoryScene> | null = null
 watch(isResearchReady, (ready) => {
   sceneHandle?.setRelicBoost(ready)
 })
+
+const expeditions = useLaboratoryExpeditionStore()
+const showExpeditions = ref(false)
+const weeklyBonusActive = computed(() => !!activeDexShlagemon.value?.base.types.some(ty => ty.id === weeklyType()))
 
 const combo = useLaboratoryCombo()
 const wave = useLaboratoryWave()
@@ -620,7 +627,11 @@ function onPointerDown(event: PointerEvent) {
   for (const kill of kills) {
     const multiplier = combo.registerKill()
     const base = laboratory.calculateShlagpurReward(kill.rewardMultiplier)
-    game.addShlagpur(asteroidReward(base, kill.type, multiplier))
+    laboratory.recordCombo(combo.combo.value)
+    const reward = asteroidReward(base, kill.type, multiplier)
+    game.addShlagpur(weeklyBonusActive.value
+      ? Math.round(reward * WEEKLY_TYPE_BONUS)
+      : reward)
     laboratory.registerHit(kill.type === 'relic')
     if (kill.type === 'relic') {
       relicHit = true
@@ -654,6 +665,8 @@ function resolveWave(outcome: 'success' | 'failed') {
   if (outcome === 'success') {
     toast.success(t('components.panel.Laboratory.wave.success'))
     laboratory.recordLegendaryEncounter()
+    laboratory.recordWaveWon()
+    expeditions.accelerate(WAVE_EXPEDITION_BOOST_MS)
     laboratory.resetScore()
     beginLegendaryEncounter()
     return
@@ -1035,6 +1048,18 @@ const ui = useUIStore()
           ref="rendererHost"
           class="absolute inset-0"
         />
+
+        <div
+          v-if="isInteractive"
+          class="absolute right-3 top-3 z-20"
+          @pointerdown.stop
+        >
+          <UiButton size="sm" type="default" variant="outline" @click="showExpeditions = true">
+            {{ t('components.laboratory.Expeditions.button') }}
+            <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
+          </UiButton>
+        </div>
+        <LaboratoryExpeditions v-model="showExpeditions" />
 
         <LaboratoryHud
           v-if="isInteractive"

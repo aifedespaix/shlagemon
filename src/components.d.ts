@@ -115,6 +115,7 @@ declare module 'vue' {
     InventoryOdorElixirModal: typeof import('./components/inventory/OdorElixirModal.vue')['default']
     InventoryWearableItemIcon: typeof import('./components/inventory/WearableItemIcon.vue')['default']
     InventoryWearableItemModal: typeof import('./components/inventory/WearableItemModal.vue')['default']
+    LaboratoryExpeditions: typeof import('./components/laboratory/Expeditions.vue')['default']
     LaboratoryHud: typeof import('./components/laboratory/Hud.vue')['default']
     LanguageSelector: typeof import('./components/LanguageSelector.vue')['default']
     LayoutDrunkOverlay: typeof import('./components/layout/DrunkOverlay.vue')['default']

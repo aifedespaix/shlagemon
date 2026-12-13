@@ -2894,6 +2894,29 @@ components:
     StatsCompare:
       title: Ce que tu gagnes
       hint: Statistiques de base, avant le niveau. La barre va jusqu'à la valeur de la rareté 100.
+  laboratory:
+    Expeditions:
+      title: Expéditions et records
+      bestCombo: Meilleur combo
+      wavesWon: Vagues repoussées
+      weekly: 'Type de la semaine : {type}. Un Shlagémon de ce type actif gagne +50 % de ShlagPur au tir, et rapporte +50 % en expédition.'
+      running: 'En cours : {count}/{max}'
+      none: 'Aucune expédition. Envoie un Shlagémon : il revient avec des ShlagPur et une boîte.'
+      collect: Récupérer
+      send: Nouvelle expédition
+      choose: Choisir un Shlagémon
+      minLevel: niv. {level}+
+      boost: Chaque vague repoussée raccourcit toutes les expéditions de {minutes} min.
+      collected: 'Expédition terminée : +{shlagpur} ShlagPur et une boîte à ouvrir.'
+      button: Expéditions
+      tiers:
+        short: Courte
+        medium: Moyenne
+        long: Longue
+      box:
+        normal: boîte normale
+        rare: boîte rare
+        epic: boîte épique
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -6218,6 +6241,8 @@ stores:
     empty: 'Plus de potion de {stat} +{percent} % : en attente de stock.'
     renewedMany: '{n} potion automatique prise ({list}) | {n} potions automatiques prises ({list})'
     emptyMany: 'Plus de potions ({list}) : en attente de stock.'
+  laboratoryExpedition:
+    ready: '{count} expédition(s) du laboratoire de retour !'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

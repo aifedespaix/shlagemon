@@ -1,0 +1,44 @@
+fr:
+  title: Expéditions et records
+  bestCombo: Meilleur combo
+  wavesWon: Vagues repoussées
+  weekly: 'Type de la semaine : {type}. Un Shlagémon de ce type actif gagne +50 % de ShlagPur au tir, et rapporte +50 % en expédition.'
+  running: 'En cours : {count}/{max}'
+  none: 'Aucune expédition. Envoie un Shlagémon : il revient avec des ShlagPur et une boîte.'
+  collect: Récupérer
+  send: Nouvelle expédition
+  choose: Choisir un Shlagémon
+  minLevel: niv. {level}+
+  boost: 'Chaque vague repoussée raccourcit toutes les expéditions de {minutes} min.'
+  collected: 'Expédition terminée : +{shlagpur} ShlagPur et une boîte à ouvrir.'
+  button: Expéditions
+  tiers:
+    short: Courte
+    medium: Moyenne
+    long: Longue
+  box:
+    normal: boîte normale
+    rare: boîte rare
+    epic: boîte épique
+en:
+  title: Expeditions and records
+  bestCombo: Best combo
+  wavesWon: Waves repelled
+  weekly: 'Type of the week: {type}. An active Shlagémon of this type earns +50% ShlagPur per shot and +50% on expeditions.'
+  running: 'Running: {count}/{max}'
+  none: 'No expedition. Send a Shlagémon: it comes back with ShlagPur and a box.'
+  collect: Collect
+  send: New expedition
+  choose: Pick a Shlagémon
+  minLevel: lvl {level}+
+  boost: 'Each repelled wave shortens every expedition by {minutes} min.'
+  collected: 'Expedition done: +{shlagpur} ShlagPur and a box to open.'
+  button: Expeditions
+  tiers:
+    short: Short
+    medium: Medium
+    long: Long
+  box:
+    normal: normal box
+    rare: rare box
+    epic: epic box

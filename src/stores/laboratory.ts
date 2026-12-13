@@ -21,6 +21,9 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
   const hitsSinceLegendary = ref(0)
   const legendaryEncounters = ref(0)
   const legendaryBattleActive = ref(false)
+  /** Records locaux. */
+  const bestCombo = ref(0)
+  const wavesWon = ref(0)
 
   /** True when running inside the Trusted Web Activity mobile build. */
   const isMobileApp = computed(() => pwaEnvironment.isTwa.value)
@@ -107,6 +110,15 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     legendaryEncounters.value = 0
   }
 
+  function recordCombo(value: number) {
+    if (value > bestCombo.value)
+      bestCombo.value = value
+  }
+
+  function recordWaveWon() {
+    wavesWon.value += 1
+  }
+
   function unlockFinale() {
     finaleUnlocked.value = true
   }
@@ -122,6 +134,8 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     hitsSinceLegendary.value = 0
     legendaryEncounters.value = 0
     finaleUnlocked.value = false
+    bestCombo.value = 0
+    wavesWon.value = 0
   }
 
   watch(legendaryBattleThreshold, (threshold) => {
@@ -148,6 +162,10 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     legendaryEncounters,
     legendaryBattleActive,
     finaleUnlocked,
+    bestCombo,
+    wavesWon,
+    recordCombo,
+    recordWaveWon,
     isMobileApp,
     shlagpurRewardPerAsteroid,
     legendaryBattleThreshold,
@@ -176,6 +194,8 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
       'hitsSinceLegendary',
       'legendaryEncounters',
       'finaleUnlocked',
+      'bestCombo',
+      'wavesWon',
     ],
   },
 })
