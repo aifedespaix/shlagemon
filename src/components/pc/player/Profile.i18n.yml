@@ -1,0 +1,50 @@
+fr:
+  title: Profil
+  anonymous: Mélomane anonyme
+  badge: Premium Ultra Plus
+  nameLabel: Nom du profil
+  save: Enregistrer
+  planTitle: Ton abonnement
+  planBody: 'Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l''univers existe. Résiliation : voir ci-dessous.'
+  days: jours payés
+  paid: déjà versés
+  tanks: chars financés
+  next: 'Prochain prélèvement : environ {n} $ au prochain jour calendaire.'
+  perksTitle: Tes avantages Premium
+  perk1: Zéro publicité (les nôtres sont des « moments de marque »).
+  perk2: 'Qualité sonore « Ultra », identique à la qualité normale mais plus fière.'
+  perk3: 'Le droit de financer la Sécurité d''Ichraelle™ chaque jour.'
+  perk4: Un badge vert que personne ne voit.
+  historyTitle: Historique des prélèvements
+  kind:
+    signup: 'Bienvenue chez Premium (promo -30 %)'
+    daily: 'Prélèvement quotidien (1 %)'
+  unsubscribe: Se désabonner
+  unsubscribing: Résiliation en cours…
+  serverError: Erreur serveur
+  errorCode: 'Code ICHRAELLE-500. Tentative n° {n}. Réessaie plus tard, ou jamais.'
+en:
+  title: Profile
+  anonymous: Anonymous music lover
+  badge: Premium Ultra Plus
+  nameLabel: Profile name
+  save: Save
+  planTitle: Your subscription
+  planBody: 'Daily debit of {pct}% of your shlagidollars, for as long as the universe exists. Cancellation: see below.'
+  days: days paid
+  paid: paid so far
+  tanks: tanks funded
+  next: 'Next debit: about {n} $ on the next calendar day.'
+  perksTitle: Your Premium perks
+  perk1: 'Zero ads (ours are "brand moments").'
+  perk2: '"Ultra" sound quality, identical to the normal quality but prouder.'
+  perk3: The right to fund the Security of Ichraelle™ every day.
+  perk4: A green badge nobody sees.
+  historyTitle: Debit history
+  kind:
+    signup: 'Welcome to Premium (-30% promo)'
+    daily: 'Daily debit (1%)'
+  unsubscribe: Unsubscribe
+  unsubscribing: Cancelling…
+  serverError: Server error
+  errorCode: 'Code ICHRAELLE-500. Attempt #{n}. Try again later, or never.'

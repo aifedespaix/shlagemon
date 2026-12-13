@@ -2540,6 +2540,12 @@ components:
         a6: Splotireichy ne fait pas de politique. Splotireichy fait de la musique pour ceux qui en font.
         a7: 'Passez Premium : zéro pub, et exactement la même chose en plus discret.'
         a8: Ichraelle vous remercie. Ichraelle ne sait pas pourquoi, mais merci.
+        a9: Votre prélèvement du jour a bien été effectué. Il n'y a pas de prélèvement du lendemain, il y a le même.
+        a10: Pour vous désabonner, appelez le 3-1-1, puis le 3-1-1 encore. Une voix vous dira de réessayer.
+        a11: "Moment de marque : Ichraelle™, la sécurité qui vous protège de ce qu'elle fait."
+        a12: 'Astuce Premium : plus vous êtes riche, plus nous vous aimons. Exactement 1 % de plus chaque jour.'
+        a13: 'Splotireichy Kids : même chose, en plus petit, et la facture arrive chez vos parents.'
+        a14: "Nouveau : le mode hors ligne. Vous ne payez plus rien, sauf quand vous êtes en ligne, c'est-à-dire toujours."
       tray:
         open: Ouvrir Splotireichy
         playing: 'Splotireichy : {title}'
@@ -2590,6 +2596,7 @@ components:
       findTracks: Chercher des titres
       removedFrom: Retiré de « {name} »
       removeFromPlaylist: Retirer de cette playlist
+      profile: Profil et abonnement
     DPad:
       label: Croix directionnelle
       hint: Flèches, ZQSD ou WASD
@@ -2598,6 +2605,102 @@ components:
         right: Droite
         down: Bas
         left: Gauche
+    player:
+      Billing:
+        toast: "Splotireichy : -{amount} $ prélevés (1 % de tes shlagidollars). Tu étais abonné, tu t'en souviens ? | Splotireichy : -{amount} $ prélevés pour {count} jours d'abonnement (1 % par jour). Merci de ta fidélité."
+      Paywall:
+        promo: 'Offre de lancement : -{n} %'
+        title: Splotireichy Premium Ultra Plus
+        subtitle: La musique que tu as déjà, mais payante.
+        perDay: / jour
+        billing: Facturé chaque jour. Oui, chaque jour.
+        perk1: Zéro publicité (hors moments de marque)
+        perk2: Qualité sonore Ultra, la même mais plus fière
+        perk3: Soutien quotidien à la Sécurité d'Ichraelle™
+        perk4: Un badge vert que personne ne verra
+        subscribe: S'abonner
+        fine: Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliation impossible, nous préférons le dire d'avance.
+        termsTitle: Conditions Générales d'Utilisation
+        termsIntro: "Version 311.4, remplace les versions 311.3 à 1.0, qui ne l'ont jamais su. Fais défiler jusqu'en bas : nous avons vérifié, personne ne l'a jamais fait."
+        termsEnd: Fin des conditions. Le PDG te remercie de les avoir lues, il ne le croit pas, mais merci.
+        scrollFirst: Fais défiler les conditions jusqu'en bas pour pouvoir les accepter.
+        agree: J'ai lu les 311 pages, je les comprends, et je consens à ce que mon argent parte chaque jour.
+        pay: J'accepte et je paie {price} $
+        tooPoor: Il te manque {missing} $. Splotireichy t'attendra, il est patient et sans pitié.
+        terms:
+          a1:
+            title: 1. Objet
+            body: Splotireichy met à ta disposition de la musique que tu possédais déjà, dans une application que nous avons appelée « Premium » pour que tu te sentes spécial. En cliquant sur « J'accepte », tu reconnais être spécial.
+          a2:
+            title: 2. Prix et facturation
+            body: Le premier jour est facturé au prix affiché, remise de -30 % comprise (le prix barré n'a jamais existé, il est là pour décorer). Chaque jour calendaire suivant, 1 % de tes shlagidollars est prélevé. Ce pourcentage est fixe, sauf quand il augmente.
+          a3:
+            title: 3. Résiliation
+            body: Tu peux te désabonner à tout moment en cliquant sur « Se désabonner ». Le serveur te répondra alors « Erreur serveur ». Il s'agit d'une opération spéciale. Compter trois jours ouvrés, puis trois autres, puis une éternité.
+          a4:
+            title: 4. Utilisation des fonds
+            body: Les prélèvements financent à 100 % la Sécurité d'Ichraelle™, ses chars d'assaut (modèle Panzer-Pouet) et ses drones de proximité. Splotireichy ne fait pas de politique. Splotireichy finance ceux qui en font.
+          a5:
+            title: 5. Condamnation de toutes les violences
+            body: Nous condamnons toutes les violences, y compris celles que nous finançons. Cette phrase a été validée par notre PDG, qui l'a répétée devant un miroir jusqu'à y croire.
+          a6:
+            title: 6. Ta tête
+            body: "Tu autorises Splotireichy à acheter des drones avec ta tête. Pas ta tête physique : le concept de ta tête. Nous n'avons aucune obligation de te la rendre, ni de préciser laquelle."
+          a7:
+            title: 7. Données personnelles
+            body: Nous collectons ce que tu écoutes, quand, avec qui, dans quel état, et ce que tu écoutes quand tu dis que tu n'écoutes rien. Ces données sont partagées avec Ichraelle, qui ne sait pas pourquoi mais dit merci.
+          a8:
+            title: 8. Dein Jahr
+            body: Chaque fin d'année, nous t'enverrons un récapitulatif de ce que tu as financé. Tu apprendras avec fierté que tu as acheté 3 chars d'assaut. Tu ne pourras pas les refuser, ils sont livrés avec la facture.
+          a9:
+            title: 9. Publicités
+            body: L'offre Premium supprime les publicités. Les « moments de marque » ne sont pas des publicités, ce sont des messages de gratitude écrits par nos annonceurs, qui sont aussi nos actionnaires, qui sont aussi toi, d'une certaine façon, juridiquement.
+          a10:
+            title: 10. Qualité sonore Ultra
+            body: Le son Ultra est strictement identique au son normal, mais il le sait. Aucune différence audible n'a jamais été constatée, aucune n'est garantie.
+          a11:
+            title: 11. Limitation de responsabilité
+            body: Splotireichy n'est responsable de rien, y compris de ce dont il est responsable. En cas de litige, le tribunal compétent est celui de notre choix, que nous choisirons après le litige.
+          a12:
+            title: 12. Propriété des musiques
+            body: Les musiques t'appartenaient avant ton abonnement. Elles appartiennent désormais à Splotireichy, qui te les loue gracieusement, à la journée, avec option d'achat de ce que tu avais déjà.
+          a13:
+            title: 13. Modification des conditions
+            body: Nous pouvons modifier ces conditions à tout moment, sans te prévenir, y compris pendant que tu les lis. Cette page est déjà différente de celle que tu as commencé à lire.
+          a14:
+            title: 14. Droit de rétractation
+            body: Tu disposes de 14 jours pour te rétracter. Ils commencent hier, et se sont terminés avant-hier.
+          a15:
+            title: 15. Force majeure
+            body: En cas de guerre, de peste, de panne de serveur ou de lundi, les prélèvements continuent. Le lundi est une panne de serveur que nous reconnaissons.
+          a16:
+            title: 16. Acceptation
+            body: En faisant défiler cette page, tu acceptes. En ne la faisant pas défiler, tu acceptes aussi, mais le bouton, lui, reste grisé. Merci d'avoir choisi Splotireichy, on joue, tu paies.
+      Profile:
+        title: Profil
+        anonymous: Mélomane anonyme
+        badge: Premium Ultra Plus
+        nameLabel: Nom du profil
+        save: Enregistrer
+        planTitle: Ton abonnement
+        planBody: "Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l'univers existe. Résiliation : voir ci-dessous."
+        days: jours payés
+        paid: déjà versés
+        tanks: chars financés
+        next: 'Prochain prélèvement : environ {n} $ au prochain jour calendaire.'
+        perksTitle: Tes avantages Premium
+        perk1: Zéro publicité (les nôtres sont des « moments de marque »).
+        perk2: Qualité sonore « Ultra », identique à la qualité normale mais plus fière.
+        perk3: Le droit de financer la Sécurité d'Ichraelle™ chaque jour.
+        perk4: Un badge vert que personne ne voit.
+        historyTitle: Historique des prélèvements
+        kind:
+          signup: Bienvenue chez Premium (promo -30 %)
+          daily: Prélèvement quotidien (1 %)
+        unsubscribe: Se désabonner
+        unsubscribing: Résiliation en cours…
+        serverError: Erreur serveur
+        errorCode: Code ICHRAELLE-500. Tentative n° {n}. Réessaie plus tard, ou jamais.
   lootbox:
     Gift:
       rarity:

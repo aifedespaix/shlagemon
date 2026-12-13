@@ -1,0 +1,4 @@
+fr:
+  toast: 'Splotireichy : -{amount} $ prélevés (1 % de tes shlagidollars). Tu étais abonné, tu t''en souviens ? | Splotireichy : -{amount} $ prélevés pour {count} jours d''abonnement (1 % par jour). Merci de ta fidélité.'
+en:
+  toast: 'Splotireichy: -{amount} $ taken (1% of your shlagidollars). You are subscribed, remember? | Splotireichy: -{amount} $ taken for {count} days of subscription (1% a day). Thanks for your loyalty.'

@@ -620,6 +620,7 @@ useEventListener('keydown', (event) => {
     <MultiExpModal />
     <LootboxOpenModal />
     <LoginCalendarModal />
+    <PcPlayerBilling />
     <ShlagemonEvolutionModal />
     <ShlagemonTypeChartModal />
     <ShlagemonTypeInfoModal />

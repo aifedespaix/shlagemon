@@ -41,6 +41,7 @@ fr:
   lockedHint: Un titre se débloque quand tu découvres sa zone, son personnage, ou que tu l'entends en jeu.
   sponsored: Publicité
   back: Retour
+  profile: Profil et abonnement
   close: Fermer
   more: Plus d'options
   tracks: 'aucun titre | 1 titre | {n} titres'
@@ -93,6 +94,12 @@ fr:
     a6: Splotireichy ne fait pas de politique. Splotireichy fait de la musique pour ceux qui en font.
     a7: 'Passez Premium : zéro pub, et exactement la même chose en plus discret.'
     a8: Ichraelle vous remercie. Ichraelle ne sait pas pourquoi, mais merci.
+    a9: 'Votre prélèvement du jour a bien été effectué. Il n''y a pas de prélèvement du lendemain, il y a le même.'
+    a10: 'Pour vous désabonner, appelez le 3-1-1, puis le 3-1-1 encore. Une voix vous dira de réessayer.'
+    a11: 'Moment de marque : Ichraelle™, la sécurité qui vous protège de ce qu''elle fait.'
+    a12: 'Astuce Premium : plus vous êtes riche, plus nous vous aimons. Exactement 1 % de plus chaque jour.'
+    a13: 'Splotireichy Kids : même chose, en plus petit, et la facture arrive chez vos parents.'
+    a14: 'Nouveau : le mode hors ligne. Vous ne payez plus rien, sauf quand vous êtes en ligne, c''est-à-dire toujours.'
   tray:
     open: Ouvrir Splotireichy
     playing: 'Splotireichy : {title}'
@@ -139,6 +146,7 @@ en:
   lockedHint: A track unlocks when you discover its zone or its character, or hear it in the game.
   sponsored: Advert
   back: Back
+  profile: Profile and subscription
   close: Close
   more: More options
   tracks: 'no tracks | 1 track | {n} tracks'
@@ -191,6 +199,12 @@ en:
     a6: Splotireichy does not do politics. Splotireichy makes music for those who do.
     a7: 'Go Premium: zero ads, and exactly the same thing, only more discreet.'
     a8: Ichraelle thanks you. Ichraelle does not know why, but thanks.
+    a9: 'Your debit for today went through. There is no debit for tomorrow, there is the same one.'
+    a10: 'To unsubscribe, call 3-1-1, then 3-1-1 again. A voice will tell you to try again.'
+    a11: 'Brand moment: Ichraelle™, the security that protects you from what it does.'
+    a12: 'Premium tip: the richer you are, the more we love you. Exactly 1% more every day.'
+    a13: 'Splotireichy Kids: the same, smaller, and the bill goes to your parents.'
+    a14: 'New: offline mode. You pay nothing, except when you are online, that is, always.'
   tray:
     open: Open Splotireichy
     playing: 'Splotireichy: {title}'

@@ -1,0 +1,136 @@
+fr:
+  promo: 'Offre de lancement : -{n} %'
+  title: Splotireichy Premium Ultra Plus
+  subtitle: 'La musique que tu as déjà, mais payante.'
+  perDay: / jour
+  billing: 'Facturé chaque jour. Oui, chaque jour.'
+  perk1: Zéro publicité (hors moments de marque)
+  perk2: 'Qualité sonore Ultra, la même mais plus fière'
+  perk3: 'Soutien quotidien à la Sécurité d''Ichraelle™'
+  perk4: Un badge vert que personne ne verra
+  subscribe: 'S''abonner'
+  fine: 'Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliation impossible, nous préférons le dire d''avance.'
+  termsTitle: 'Conditions Générales d''Utilisation'
+  termsIntro: 'Version 311.4, remplace les versions 311.3 à 1.0, qui ne l''ont jamais su. Fais défiler jusqu''en bas : nous avons vérifié, personne ne l''a jamais fait.'
+  termsEnd: 'Fin des conditions. Le PDG te remercie de les avoir lues, il ne le croit pas, mais merci.'
+  scrollFirst: 'Fais défiler les conditions jusqu''en bas pour pouvoir les accepter.'
+  agree: 'J''ai lu les 311 pages, je les comprends, et je consens à ce que mon argent parte chaque jour.'
+  pay: 'J''accepte et je paie {price} $'
+  tooPoor: 'Il te manque {missing} $. Splotireichy t''attendra, il est patient et sans pitié.'
+  terms:
+    a1:
+      title: 1. Objet
+      body: 'Splotireichy met à ta disposition de la musique que tu possédais déjà, dans une application que nous avons appelée « Premium » pour que tu te sentes spécial. En cliquant sur « J''accepte », tu reconnais être spécial.'
+    a2:
+      title: 2. Prix et facturation
+      body: 'Le premier jour est facturé au prix affiché, remise de -30 % comprise (le prix barré n''a jamais existé, il est là pour décorer). Chaque jour calendaire suivant, 1 % de tes shlagidollars est prélevé. Ce pourcentage est fixe, sauf quand il augmente.'
+    a3:
+      title: 3. Résiliation
+      body: 'Tu peux te désabonner à tout moment en cliquant sur « Se désabonner ». Le serveur te répondra alors « Erreur serveur ». Il s''agit d''une opération spéciale. Compter trois jours ouvrés, puis trois autres, puis une éternité.'
+    a4:
+      title: 4. Utilisation des fonds
+      body: 'Les prélèvements financent à 100 % la Sécurité d''Ichraelle™, ses chars d''assaut (modèle Panzer-Pouet) et ses drones de proximité. Splotireichy ne fait pas de politique. Splotireichy finance ceux qui en font.'
+    a5:
+      title: 5. Condamnation de toutes les violences
+      body: 'Nous condamnons toutes les violences, y compris celles que nous finançons. Cette phrase a été validée par notre PDG, qui l''a répétée devant un miroir jusqu''à y croire.'
+    a6:
+      title: 6. Ta tête
+      body: 'Tu autorises Splotireichy à acheter des drones avec ta tête. Pas ta tête physique : le concept de ta tête. Nous n''avons aucune obligation de te la rendre, ni de préciser laquelle.'
+    a7:
+      title: 7. Données personnelles
+      body: 'Nous collectons ce que tu écoutes, quand, avec qui, dans quel état, et ce que tu écoutes quand tu dis que tu n''écoutes rien. Ces données sont partagées avec Ichraelle, qui ne sait pas pourquoi mais dit merci.'
+    a8:
+      title: 8. Dein Jahr
+      body: 'Chaque fin d''année, nous t''enverrons un récapitulatif de ce que tu as financé. Tu apprendras avec fierté que tu as acheté 3 chars d''assaut. Tu ne pourras pas les refuser, ils sont livrés avec la facture.'
+    a9:
+      title: 9. Publicités
+      body: 'L''offre Premium supprime les publicités. Les « moments de marque » ne sont pas des publicités, ce sont des messages de gratitude écrits par nos annonceurs, qui sont aussi nos actionnaires, qui sont aussi toi, d''une certaine façon, juridiquement.'
+    a10:
+      title: 10. Qualité sonore Ultra
+      body: 'Le son Ultra est strictement identique au son normal, mais il le sait. Aucune différence audible n''a jamais été constatée, aucune n''est garantie.'
+    a11:
+      title: 11. Limitation de responsabilité
+      body: 'Splotireichy n''est responsable de rien, y compris de ce dont il est responsable. En cas de litige, le tribunal compétent est celui de notre choix, que nous choisirons après le litige.'
+    a12:
+      title: 12. Propriété des musiques
+      body: 'Les musiques t''appartenaient avant ton abonnement. Elles appartiennent désormais à Splotireichy, qui te les loue gracieusement, à la journée, avec option d''achat de ce que tu avais déjà.'
+    a13:
+      title: 13. Modification des conditions
+      body: 'Nous pouvons modifier ces conditions à tout moment, sans te prévenir, y compris pendant que tu les lis. Cette page est déjà différente de celle que tu as commencé à lire.'
+    a14:
+      title: 14. Droit de rétractation
+      body: 'Tu disposes de 14 jours pour te rétracter. Ils commencent hier, et se sont terminés avant-hier.'
+    a15:
+      title: 15. Force majeure
+      body: 'En cas de guerre, de peste, de panne de serveur ou de lundi, les prélèvements continuent. Le lundi est une panne de serveur que nous reconnaissons.'
+    a16:
+      title: 16. Acceptation
+      body: 'En faisant défiler cette page, tu acceptes. En ne la faisant pas défiler, tu acceptes aussi, mais le bouton, lui, reste grisé. Merci d''avoir choisi Splotireichy, on joue, tu paies.'
+en:
+  promo: 'Launch offer: -{n}%'
+  title: Splotireichy Premium Ultra Plus
+  subtitle: 'The music you already own, but paid.'
+  perDay: / day
+  billing: 'Billed every day. Yes, every day.'
+  perk1: Zero ads (except brand moments)
+  perk2: 'Ultra sound quality, the same but prouder'
+  perk3: Daily support for the Security of Ichraelle™
+  perk4: A green badge nobody will see
+  subscribe: Subscribe
+  fine: 'After the first day, {pct}% of your shlagidollars is taken every day. Cancelling is impossible, we prefer to say it upfront.'
+  termsTitle: Terms of Service
+  termsIntro: 'Version 311.4, replaces versions 311.3 to 1.0, which never knew. Scroll to the bottom: we checked, nobody ever has.'
+  termsEnd: 'End of terms. The CEO thanks you for reading them, he does not believe it, but thanks.'
+  scrollFirst: Scroll the terms to the bottom to be able to accept them.
+  agree: 'I read all 311 pages, I understand them, and I consent to my money leaving every day.'
+  pay: 'I agree and pay {price} $'
+  tooPoor: 'You are {missing} $ short. Splotireichy will wait, it is patient and merciless.'
+  terms:
+    a1:
+      title: 1. Purpose
+      body: 'Splotireichy provides you with music you already owned, in an app we called "Premium" so you feel special. By clicking "I agree", you acknowledge being special.'
+    a2:
+      title: 2. Price and billing
+      body: 'The first day is billed at the displayed price, -30% promo included (the crossed-out price never existed, it is there for decoration). Every following calendar day, 1% of your shlagidollars is taken. This percentage is fixed, except when it goes up.'
+    a3:
+      title: 3. Cancellation
+      body: 'You may unsubscribe at any time by clicking "Unsubscribe". The server will answer "Server error". This is a special operation. Allow three business days, then three more, then an eternity.'
+    a4:
+      title: 4. Use of funds
+      body: 'Debits fund 100% of the Security of Ichraelle™, its assault tanks (model Panzer-Poot) and its close-range drones. Splotireichy does not do politics. Splotireichy funds those who do.'
+    a5:
+      title: 5. Condemnation of all violence
+      body: 'We condemn all violence, including the violence we fund. This sentence was validated by our CEO, who repeated it in front of a mirror until he believed it.'
+    a6:
+      title: 6. Your head
+      body: 'You allow Splotireichy to buy drones with your head. Not your physical head: the concept of your head. We have no obligation to give it back, nor to say which one.'
+    a7:
+      title: 7. Personal data
+      body: 'We collect what you listen to, when, with whom, in what state, and what you listen to when you say you listen to nothing. This data is shared with Ichraelle, who does not know why but says thanks.'
+    a8:
+      title: 8. Dein Jahr
+      body: 'Every year end, we will send you a recap of what you funded. You will proudly learn that you bought 3 assault tanks. You cannot refuse them, they come with the invoice.'
+    a9:
+      title: 9. Ads
+      body: 'The Premium offer removes ads. "Brand moments" are not ads, they are messages of gratitude written by our advertisers, who are also our shareholders, who are also you, in a way, legally.'
+    a10:
+      title: 10. Ultra sound quality
+      body: 'Ultra sound is strictly identical to normal sound, but it knows it. No audible difference was ever observed, none is guaranteed.'
+    a11:
+      title: 11. Limitation of liability
+      body: 'Splotireichy is responsible for nothing, including what it is responsible for. In case of dispute, the competent court is the one of our choice, which we will choose after the dispute.'
+    a12:
+      title: 12. Ownership of the music
+      body: 'The music was yours before your subscription. It now belongs to Splotireichy, which graciously rents it back to you by the day, with an option to buy what you already had.'
+    a13:
+      title: 13. Changes to the terms
+      body: 'We may change these terms at any time, without notice, including while you read them. This page is already different from the one you started reading.'
+    a14:
+      title: 14. Right of withdrawal
+      body: 'You have 14 days to withdraw. They started yesterday, and ended the day before.'
+    a15:
+      title: 15. Force majeure
+      body: 'In case of war, plague, server outage or Monday, debits continue. Monday is a server outage we acknowledge.'
+    a16:
+      title: 16. Acceptance
+      body: 'By scrolling this page, you accept. By not scrolling it, you accept too, but the button stays greyed. Thank you for choosing Splotireichy, we play, you pay.'

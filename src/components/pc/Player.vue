@@ -16,6 +16,7 @@ const library = useMusicLibraryStore()
 const player = useMusicPlayerStore()
 const audio = useAudioStore()
 const sfx = usePcSfx()
+const subscription = useSplotireichyStore()
 
 type Tab = 'home' | 'search' | 'library'
 type LibraryView = 'playlists' | 'artists' | 'albums' | 'history'
@@ -34,6 +35,7 @@ const libraryView = ref<LibraryView>('playlists')
 const stack = ref<Page[]>([])
 const page = computed(() => stack.value[stack.value.length - 1])
 const sheet = ref<SheetState | null>(null)
+const showProfile = ref(false)
 const query = ref('')
 const nameInput = ref('')
 const notice = ref('')
@@ -327,11 +329,13 @@ onBeforeUnmount(() => {
 })
 
 /** Advert shown on the home page, a new one for each track played. */
-const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index, 0) % 8) + 1}`))
+const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index, 0) % 14) + 1}`))
 </script>
 
 <template>
   <div class="relative h-full min-h-0 flex flex-col bg-[#0e100f] text-[#f3f6f4]">
+    <PcPlayerPaywall v-if="!subscription.subscribed" />
+    <PcPlayerProfile v-else-if="showProfile" @close="showProfile = false" />
     <!-- Top bar -->
     <header class="flex items-center gap-2 px-3 py-2">
       <button
@@ -344,6 +348,9 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         <span class="i-carbon:chevron-left h-5 w-5" aria-hidden="true" />
       </button>
       <PcPlayerLogo :size="28" wordmark class="min-w-0 flex-1" />
+      <button type="button" class="h-9 w-9 flex shrink-0 items-center justify-center rounded-full bg-black/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" :aria-label="t('components.pc.Player.profile')" @click="sfx.play('pcClick'); showProfile = true">
+        <span class="i-carbon:user-avatar-filled h-5 w-5" aria-hidden="true" />
+      </button>
       <p v-tooltip="t('components.pc.Player.unlockedTitle')" class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums">
         {{ t('components.pc.Player.unlocked', { n: ready, total: musicTracks.length }) }}
       </p>
