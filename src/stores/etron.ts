@@ -97,6 +97,8 @@ export const useEtronStore = defineStore('etron', () => {
   const shares = ref(0)
   const average = ref(0)
   const decisions = ref<DecisionEntry[]>([])
+  /** Choices already tried: their market impact is shown from then on. */
+  const knownChoices = ref<string[]>([])
   /** What the player did lately, for the triggers. */
   const activity = ref<ActivityState>(emptyActivity())
 
@@ -323,6 +325,8 @@ export const useEtronStore = defineStore('etron', () => {
       inject({ ...outcome.event, key: outcome.result })
     entry.choice = choice
     entry.outcome = index
+    if (!knownChoices.value.includes(option.label))
+      knownChoices.value.push(option.label)
     return { outcome: index, money, shares: outcome.shares ?? 0 }
   }
 
@@ -340,6 +344,7 @@ export const useEtronStore = defineStore('etron', () => {
     shares.value = 0
     average.value = 0
     decisions.value = []
+    knownChoices.value = []
     activity.value = emptyActivity()
   }
 
@@ -353,6 +358,7 @@ export const useEtronStore = defineStore('etron', () => {
     shares,
     average,
     decisions,
+    knownChoices,
     activity,
     quiet,
     value,
@@ -381,6 +387,7 @@ export const useEtronStore = defineStore('etron', () => {
       'shares',
       'average',
       'decisions',
+      'knownChoices',
       'activity',
     ],
   },

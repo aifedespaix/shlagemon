@@ -2566,6 +2566,10 @@ components:
         marketUp: The price will rise
         marketDown: The price will fall
         shares: '{n} share given | {n} shares given'
+        hintUnknown: Market effect unknown, try it to find out
+        hintUp: Tends to push the price up
+        hintDown: Tends to push the price down
+        hintFlat: No effect on the price
       Events:
         legend: ▲ expected rise, ▼ expected drop. More arrows means a stronger effect. Tap an event to see it on the chart.
         empty: Nothing to report on the market right now.

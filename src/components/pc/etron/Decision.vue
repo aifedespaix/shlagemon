@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { DecisionChoice } from '~/data/etronDecisions'
 import type { DecisionEntry } from '~/stores/etron'
-import { etronDecision } from '~/data/etronDecisions'
+import { choiceTrend, etronDecision } from '~/data/etronDecisions'
 import { roundPrice } from '~/utils/barRound'
 
 /**
@@ -56,6 +57,44 @@ const effects = computed(() => {
   return list
 })
 
+/**
+ * What a choice announces before the click: a question mark until it has been
+ * tried, then the market's direction. The colour says what it means for the
+ * player's position: good with shares in a rise, bad in a fall, neutral
+ * without shares.
+ */
+function hint(option: DecisionChoice) {
+  if (!market.knownChoices.includes(option.label)) {
+    return {
+      glyph: '?',
+      label: t('components.pc.etron.Decision.hintUnknown'),
+      cls: 'text-gray-500 dark:text-gray-400',
+    }
+  }
+  const trend = choiceTrend(option)
+  if (trend === 0) {
+    return {
+      glyph: '—',
+      label: t('components.pc.etron.Decision.hintFlat'),
+      cls: 'text-gray-500 dark:text-gray-400',
+    }
+  }
+  const good = market.shares > 0
+    ? trend > 0
+    : null
+  return {
+    glyph: trend > 0
+      ? '▲'
+      : '▼',
+    label: t(trend > 0
+      ? 'components.pc.etron.Decision.hintUp'
+      : 'components.pc.etron.Decision.hintDown'),
+    cls: good === null
+      ? 'text-gray-600 dark:text-gray-300'
+      : good ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400',
+  }
+}
+
 function answer(index: number) {
   market.answer(props.entry.id, index)
 }
@@ -72,7 +111,8 @@ function answer(index: number) {
         class="justify-start text-left"
         @click="answer(index)"
       >
-        {{ t(option.label) }}
+        <span class="flex-1">{{ t(option.label) }}</span>
+        <span v-tooltip="hint(option).label" class="ml-2 shrink-0 text-sm font-bold font-mono" :class="hint(option).cls" :aria-label="hint(option).label">{{ hint(option).glyph }}</span>
       </UiButton>
     </div>
     <template v-else>

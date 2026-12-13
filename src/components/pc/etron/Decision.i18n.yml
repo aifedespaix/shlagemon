@@ -1,10 +1,18 @@
 fr:
   choices: Ta réponse
+  hintUnknown: Effet sur le cours inconnu, essaie pour le découvrir
+  hintUp: Tend à faire monter le cours
+  hintDown: Tend à faire baisser le cours
+  hintFlat: Sans effet sur le cours
   marketUp: Le cours va monter
   marketDown: Le cours va baisser
   shares: '{n} action offerte | {n} actions offertes'
 en:
   choices: Your answer
+  hintUnknown: Market effect unknown, try it to find out
+  hintUp: Tends to push the price up
+  hintDown: Tends to push the price down
+  hintFlat: No effect on the price
   marketUp: The price will rise
   marketDown: The price will fall
   shares: '{n} share given | {n} shares given'

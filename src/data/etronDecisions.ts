@@ -980,3 +980,21 @@ export const ETRON_DECISIONS: readonly EtronDecision[] = [
 export function etronDecision(id: string): EtronDecision | undefined {
   return ETRON_DECISIONS.find(d => d.id === id)
 }
+
+/**
+ * Where a choice pushes the market on average: 1 up, -1 down, 0 when it does
+ * not touch the market (or cancels out). Outcomes are weighted by their
+ * strength, so a likely small rise beats a rare small fall.
+ */
+export function choiceTrend(choice: DecisionChoice): -1 | 0 | 1 {
+  let net = 0
+  for (const o of choice.outcomes) {
+    if (o.event)
+      net += o.weight * o.event.sign * o.event.tier
+  }
+  return net > 0
+    ? 1
+    : net < 0
+      ? -1
+      : 0
+}

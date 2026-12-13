@@ -2573,6 +2573,10 @@ components:
         marketUp: Le cours va monter
         marketDown: Le cours va baisser
         shares: '{n} action offerte | {n} actions offertes'
+        hintUnknown: Effet sur le cours inconnu, essaie pour le découvrir
+        hintUp: Tend à faire monter le cours
+        hintDown: Tend à faire baisser le cours
+        hintFlat: Sans effet sur le cours
       Events:
         legend: ▲ hausse attendue, ▼ baisse attendue. Plus il y a de flèches, plus l'effet est fort. Touche un événement pour le voir sur le graphique.
         empty: Rien à signaler sur le marché pour l'instant.
