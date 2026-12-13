@@ -132,7 +132,6 @@ declare module 'vue' {
     LayoutTitledPanel: typeof import('./components/layout/TitledPanel.vue')['default']
     LeafletCenterMapButton: typeof import('./components/leaflet/CenterMapButton.vue')['default']
     LeafletMap: typeof import('./components/leaflet/map.vue')['default']
-    LeafletMarkerIcon: typeof import('./components/leaflet/MarkerIcon.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
     LoginCalendarModal: typeof import('./components/loginCalendar/Modal.vue')['default']
     LootboxBox: typeof import('./components/lootbox/Box.vue')['default']

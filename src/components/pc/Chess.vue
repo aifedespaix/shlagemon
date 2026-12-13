@@ -130,7 +130,7 @@ const names: Record<string, string> = {
 }
 
 function glyph(piece: Piece): string {
-  return glyphs[piece.toLowerCase()]
+  return `${glyphs[piece.toLowerCase()]}\uFE0E`
 }
 
 function label(square: number): string {
@@ -168,7 +168,7 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
         role="gridcell"
         class="relative size-full min-h-0 min-w-0 flex items-center justify-center overflow-hidden p-0 text-[clamp(18px,6.2vw,34px)] leading-none focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
         :class="[
-          (Math.floor(i / 8) + i) % 2 ? 'bg-emerald-700 dark:bg-emerald-900' : 'bg-amber-100 dark:bg-amber-200',
+          (Math.floor(i / 8) + i) % 2 ? 'bg-emerald-600 dark:bg-emerald-800' : 'bg-amber-100 dark:bg-amber-200',
           selected === i ? 'ring-4 ring-inset ring-blue-500' : '',
           kingInCheck === i ? 'bg-red-400! dark:bg-red-500!' : '',
         ]"
@@ -178,10 +178,12 @@ onBeforeUnmount(() => clearTimeout(replyTimer))
       >
         <span
           v-if="piece"
-          :class="colorOf(piece) === 'w' ? 'text-white' : 'text-gray-900'"
-          :style="{ WebkitTextStroke: colorOf(piece) === 'w' ? '1px #111827' : '0.5px #f3f4f6' }"
+          class="size-[84%] flex items-center justify-center border-2 rounded-full"
+          :class="colorOf(piece) === 'w'
+            ? 'border-gray-900 bg-white text-gray-900'
+            : 'border-white bg-gray-900 text-white'"
           aria-hidden="true"
-        >{{ glyph(piece) }}</span>
+        ><span class="text-[0.82em] leading-none -mt-[4%]">{{ glyph(piece) }}</span></span>
         <span
           v-if="targets.includes(i)"
           class="pointer-events-none absolute rounded-full bg-blue-600/70"
