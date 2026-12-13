@@ -1,0 +1,28 @@
+fr:
+  board: Grille de puissance 4
+  you: Toi
+  opponent: Adversaire
+  yourTurn: À toi de jouer
+  thinking: L'adversaire réfléchit…
+  won: Victoire !
+  lost: Perdu !
+  draw: Égalité
+  column: 'Colonne {n}'
+  columnFull: 'Colonne {n}, pleine'
+  played: 'Tu as joué colonne {n}.'
+  aiPlayed: 'L''adversaire a joué colonne {n}.'
+  playedOther: Tu as joué.
+en:
+  board: Connect Four board
+  you: You
+  opponent: Opponent
+  yourTurn: Your turn
+  thinking: The opponent is thinking…
+  won: Victory!
+  lost: Lost!
+  draw: Draw
+  column: 'Column {n}'
+  columnFull: 'Column {n}, full'
+  played: 'You played column {n}.'
+  aiPlayed: 'The opponent played column {n}.'
+  playedOther: You played.

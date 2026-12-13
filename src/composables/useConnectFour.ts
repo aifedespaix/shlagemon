@@ -236,8 +236,11 @@ export function useConnectFour() {
   const winningCells = ref<number[]>([])
   const lastMove = ref<number | null>(null)
   const audio = useAudioStore()
+  let aiTimer: ReturnType<typeof setTimeout> | undefined
+  tryOnScopeDispose(() => clearTimeout(aiTimer))
 
   function reset() {
+    clearTimeout(aiTimer)
     board.value = createConnectFourBoard()
     turn.value = 'player'
     finished.value = false
@@ -282,7 +285,7 @@ export function useConnectFour() {
       return end(false, null)
     turn.value = 'ai'
     const delay = 800 + Math.random() * 400
-    setTimeout(aiMove, delay)
+    aiTimer = setTimeout(aiMove, delay)
   }
 
   function checkAndSetWinner(player: 'player' | 'ai') {

@@ -1,0 +1,30 @@
+fr:
+  board: Grille de morpion
+  you: Toi
+  opponent: Adversaire
+  yourTurn: À toi de jouer
+  thinking: L'adversaire réfléchit…
+  won: Victoire !
+  lost: Perdu !
+  draw: Égalité
+  empty: vide
+  mine: ton cercle
+  theirs: sa croix
+  cell: 'Ligne {row}, colonne {col}, {state}'
+  played: Tu as joué.
+  aiPlayed: 'L''adversaire a joué ligne {row}, colonne {col}.'
+en:
+  board: Tic tac toe board
+  you: You
+  opponent: Opponent
+  yourTurn: Your turn
+  thinking: The opponent is thinking…
+  won: Victory!
+  lost: Lost!
+  draw: Draw
+  empty: empty
+  mine: your circle
+  theirs: their cross
+  cell: 'Row {row}, column {col}, {state}'
+  played: You played.
+  aiPlayed: 'The opponent played row {row}, column {col}.'

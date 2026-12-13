@@ -1146,6 +1146,35 @@ components:
     masterMind:
       SelectionModal:
         title: Choose a Shlagemon
+    ConnectFour:
+      board: Connect Four board
+      you: You
+      opponent: Opponent
+      yourTurn: Your turn
+      thinking: The opponent is thinking…
+      won: Victory!
+      lost: Lost!
+      draw: Draw
+      column: Column {n}
+      columnFull: Column {n}, full
+      played: You played column {n}.
+      aiPlayed: The opponent played column {n}.
+      playedOther: You played.
+    TicTacToe:
+      board: Tic tac toe board
+      you: You
+      opponent: Opponent
+      yourTurn: Your turn
+      thinking: The opponent is thinking…
+      won: Victory!
+      lost: Lost!
+      draw: Draw
+      empty: empty
+      mine: your circle
+      theirs: their cross
+      cell: Row {row}, column {col}, {state}
+      played: You played.
+      aiPlayed: The opponent played row {row}, column {col}.
   panel:
     Achievements:
       all: All

@@ -1153,6 +1153,35 @@ components:
     masterMind:
       SelectionModal:
         title: Choisis un Shlagémon
+    ConnectFour:
+      board: Grille de puissance 4
+      you: Toi
+      opponent: Adversaire
+      yourTurn: À toi de jouer
+      thinking: L'adversaire réfléchit…
+      won: Victoire !
+      lost: Perdu !
+      draw: Égalité
+      column: Colonne {n}
+      columnFull: Colonne {n}, pleine
+      played: Tu as joué colonne {n}.
+      aiPlayed: L'adversaire a joué colonne {n}.
+      playedOther: Tu as joué.
+    TicTacToe:
+      board: Grille de morpion
+      you: Toi
+      opponent: Adversaire
+      yourTurn: À toi de jouer
+      thinking: L'adversaire réfléchit…
+      won: Victoire !
+      lost: Perdu !
+      draw: Égalité
+      empty: vide
+      mine: ton cercle
+      theirs: sa croix
+      cell: Ligne {row}, colonne {col}, {state}
+      played: Tu as joué.
+      aiPlayed: L'adversaire a joué ligne {row}, colonne {col}.
   panel:
     Achievements:
       all: Tous
