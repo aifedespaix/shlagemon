@@ -1,0 +1,98 @@
+/*
+ * Curseur partagé (UiRange). Plat : piste fine, remplissage couleur de marque,
+ * poignée pleine cerclée de la couleur du fond pour rester lisible en clair
+ * comme en sombre. Variables surchargeables :
+ *   --range-accent (couleur du remplissage), --range-track, --range-ring.
+ */
+.ui-range {
+  --range-accent: rgb(var(--brand-solid));
+  --range-track: rgb(156 163 175 / 0.35);
+  --range-ring: #fff;
+  --range-h: 8px;
+  --range-thumb: 24px;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.dark .ui-range {
+  --range-track: rgb(156 163 175 / 0.28);
+  --range-ring: rgb(24 24 27);
+}
+@media (pointer: coarse) {
+  .ui-range {
+    --range-thumb: 28px;
+  }
+}
+.ui-range::-webkit-slider-runnable-track {
+  height: var(--range-h);
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--range-accent) var(--fill, 0%), var(--range-track) var(--fill, 0%));
+}
+.ui-range::-moz-range-track {
+  height: var(--range-h);
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--range-accent) var(--fill, 0%), var(--range-track) var(--fill, 0%));
+}
+.ui-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  margin-top: calc((var(--range-h) - var(--range-thumb)) / 2);
+  border-radius: 9999px;
+  background: var(--range-accent);
+  border: 3px solid var(--range-ring);
+  box-shadow: 0 0 0 1px var(--range-accent);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+.ui-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--range-thumb);
+  height: var(--range-thumb);
+  border-radius: 9999px;
+  background: var(--range-accent);
+  border: 3px solid var(--range-ring);
+  box-shadow: 0 0 0 1px var(--range-accent);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+.ui-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ui-range:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+.ui-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--range-accent),
+    0 0 0 5px rgb(var(--brand-solid) / 0.35);
+}
+.ui-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px var(--range-accent),
+    0 0 0 5px rgb(var(--brand-solid) / 0.35);
+}
+.ui-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-range::-webkit-slider-thumb {
+    transition: none;
+  }
+  .ui-range::-moz-range-thumb {
+    transition: none;
+  }
+}

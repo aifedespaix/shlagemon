@@ -308,8 +308,8 @@ function tick() {
   length.value = howl.duration() || 0
 }
 
-function seek(event: Event) {
-  const ratio = Number((event.target as HTMLInputElement).value) / 1000
+function seekTo(value: number) {
+  const ratio = value / 1000
   audio.currentMusic?.seek(ratio * length.value)
   tick()
 }
@@ -784,17 +784,18 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
       <div class="mt-1 flex items-center gap-2 text-[11px] text-[#9aa39d] tabular-nums">
         <span class="w-8 text-right">{{ clock(elapsed) }}</span>
-        <input
-          type="range"
-          min="0"
-          max="1000"
-          class="h-4 min-w-0 flex-1"
-          style="accent-color: #2be06a"
-          :value="length ? Math.round((elapsed / length) * 1000) : 0"
+        <UiRange
+          :model-value="length ? Math.round((elapsed / length) * 1000) : 0"
+          :min="0"
+          :max="1000"
+          accent="#2be06a"
+          ring="#0e100f"
+          track="rgb(255 255 255 / 0.18)"
+          :format="() => clock(elapsed)"
           :disabled="!player.active"
           :aria-label="t('components.pc.Player.progress')"
-          @input="seek"
-        >
+          @update:model-value="seekTo"
+        />
         <span class="w-8">{{ clock(length) }}</span>
       </div>
 
@@ -818,15 +819,18 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         </div>
         <div class="flex items-center gap-1 text-[#9aa39d]">
           <span :class="audio.musicVolume === 0 ? 'i-carbon:volume-mute' : 'i-carbon:volume-up'" class="h-5 w-5 shrink-0" aria-hidden="true" />
-          <input
-            v-model.number="audio.musicVolume"
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            class="h-4 w-16 sm:w-24"
-            style="accent-color: #2be06a"
+          <UiRange
+            v-model="audio.musicVolume"
+            :min="0"
+            :max="1"
+            :step="0.05"
+            accent="#2be06a"
+            ring="#0e100f"
+            track="rgb(255 255 255 / 0.18)"
+            class="w-20 sm:w-28"
+            :format="v => `${Math.round(v * 100)} %`"
             :aria-label="t('components.pc.Player.volume')"
+          />
           >
         </div>
       </div>

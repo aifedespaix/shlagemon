@@ -160,16 +160,16 @@ const chip = 'min-h-10 min-w-0 flex-1 border border-gray-200 rounded-md px-1 tex
         +
       </button>
     </div>
-    <input
-      v-model.number="slider"
-      type="range"
+    <UiRange
+      v-model="slider"
       :min="min"
       :max="hi"
-      step="1"
-      class="w-full accent-teal-600"
+      :step="1"
+      bubble
+      :format="v => nf.format(v)"
       :disabled="hi <= min"
       :aria-label="t('components.ui.QuantityPicker.slider')"
-    >
+    />
     <div v-if="chipSteps.length || hi > min" class="flex gap-1.5">
       <button
         v-for="s in [...chipSteps].reverse()"
