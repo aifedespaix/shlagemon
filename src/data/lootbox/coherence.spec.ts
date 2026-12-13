@@ -1,18 +1,12 @@
-import type { LootEntry, LootRarity, LootTierId } from '~/type/lootbox'
+import type { LootRarity, LootTierId } from '~/type/lootbox'
 import { describe, expect, it } from 'vitest'
-import { applyLootFloor, floorIndexes } from '~/utils/lootFloor'
-import { lootPools } from './pools'
-import { lootTiers } from './tiers'
+import { lootFamilies } from '~/utils/lootFloor'
+import { currencies, treasures } from './pools'
+import { kingBoxTiers, lootTiers, tierRank } from './tiers'
 
 /** Valeur relative d'un cadeau selon sa rareté (ordre de grandeur du prix). */
 const VALUE: Record<LootRarity, number> = { 0: 1, 1: 6, 2: 40, 3: 300 }
 const order: LootTierId[] = ['normal', 'rare', 'epic', 'legendary']
-
-function idsOf(entry: LootEntry): string[] {
-  return entry.kind === 'item'
-    ? [...entry.ids]
-    : []
-}
 
 /** Valeur espérée d'une boîte (garantie `minBest` comprise, approximation prudente). */
 function expectedValue(id: LootTierId): number {
@@ -25,15 +19,63 @@ function expectedValue(id: LootTierId): number {
 }
 
 describe('cohérence des niveaux de boîte', () => {
-  it('chaque objet exact n\'appartient qu\'à une seule rareté', () => {
+  it('un objet rare n\'appartient qu\'à une seule rareté, et jamais à une famille à paliers', () => {
     const seen = new Map<string, number>()
+    const laddered = new Set(Object.values(lootFamilies).flat())
     for (const r of [0, 1, 2, 3] as const) {
-      for (const e of lootPools[r]) {
-        for (const id of idsOf(e)) {
+      for (const slot of treasures[r]) {
+        for (const id of slot.ids) {
           expect(seen.has(id), `${id} est dans les raretés ${seen.get(id)} et ${r}`).toBe(false)
+          expect(laddered.has(id), `${id} est un palier : il suit la progression, pas la rareté`).toBe(false)
           seen.set(id, r)
         }
       }
+    }
+  })
+
+  it('les monnaies montent avec la rareté', () => {
+    const top = (r: LootRarity, c: string) => Math.max(0, ...currencies[r].filter(s => s.currency === c).map(s => s.range[1]))
+    expect(top(1, 'shlagidolar')).toBeGreaterThan(top(0, 'shlagidolar'))
+    expect(top(2, 'shlagidolar')).toBeGreaterThan(top(1, 'shlagidolar'))
+    expect(top(2, 'shlagpur')).toBeGreaterThan(top(1, 'shlagpur'))
+    expect(top(3, 'shlagpur')).toBeGreaterThan(top(2, 'shlagpur'))
+    expect(top(3, 'shlagidiamond')).toBeGreaterThan(top(2, 'shlagidiamond'))
+  })
+
+  it('les rois donnent plus de boîtes, et de meilleures, en avançant', () => {
+    let prevCount = 0
+    let prevRank = 0
+    for (const level of [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+    ]) {
+      const boxes = kingBoxTiers(level)
+      const best = Math.max(...boxes.map(tierRank))
+      expect(boxes.length).toBeGreaterThanOrEqual(1)
+      expect(boxes.length).toBeLessThanOrEqual(3)
+      expect(best).toBeGreaterThanOrEqual(prevRank)
+      if (best === prevRank)
+        expect(boxes.length).toBeGreaterThanOrEqual(prevCount)
+      prevRank = best
+      prevCount = boxes.length
     }
   })
 
@@ -64,17 +106,6 @@ describe('cohérence des niveaux de boîte', () => {
       return (w[2] + w[3]) / w.reduce((a, b) => a + b, 0)
     }
     expect(share('epic')).toBeGreaterThanOrEqual(share('rare') * 3)
-  })
-
-  it('le plancher ne transforme jamais un cadeau normal en objet hyper', () => {
-    const floors = floorIndexes(['hyper-xp-potion', 'hyper-potion'])
-    const g = {
-      kind: 'item',
-      id: 'xp-potion',
-      qty: 1,
-      rarity: 0,
-    } as const
-    expect((applyLootFloor(g, floors) as { id: string }).id).toBe('super-xp-potion')
   })
 })
 

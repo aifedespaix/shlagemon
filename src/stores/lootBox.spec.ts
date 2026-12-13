@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { freshLootContext } from '~/utils/lootEconomy'
 import { floorIndexes } from '~/utils/lootFloor'
 import { useLootBoxStore } from './lootBox'
 
@@ -65,11 +66,22 @@ describe('lootBox store', () => {
     expect(store.openAll()).toBeNull()
   })
 
-  it('open applique le plancher de palier', () => {
+  it('open donne le palier connu du joueur, même dans une boîte normale', () => {
     const store = useLootBoxStore()
-    store.open(store.grant('normal', 'debug')!, () => 0, floorIndexes(['hyper-potion']))
-    // Le plancher d'un cadeau normal s'arrête à « super » : « hyper » est réservé à l'épique.
-    expect(add.mock.calls[0][0]).toBe('super-potion')
+    const ctx = {
+      ...freshLootContext,
+      floors: floorIndexes(['hyper-potion']),
+    }
+    store.open(store.grant('normal', 'debug')!, () => 0, ctx)
+    expect(add.mock.calls[0][0]).toBe('hyper-potion')
+  })
+
+  it('grantKing donne les boîtes du roi une seule fois', () => {
+    const store = useLootBoxStore()
+    expect(store.grantKing('bois-de-bouffon', 5).map(b => b.tier)).toEqual(['normal'])
+    expect(store.grantKing('bois-de-bouffon', 5)).toEqual([])
+    expect(store.grantKing('cratere-des-legends', 99)).toHaveLength(3)
+    expect(store.count).toBe(4)
   })
 
   it('open met à jour la pitié', () => {

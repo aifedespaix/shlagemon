@@ -13,7 +13,7 @@ useLootBoxStore().grant('rare', 'arena', 'arena40:first')
 `grant(tier, source, key?)` renvoie l'identifiant de la boîte, ou `null` si `key` a déjà donné une boîte (les clés sont gardées dans la sauvegarde). Sans `key`, la boîte est toujours donnée.
 
 - `tier` : `'normal' | 'rare' | 'epic' | 'legendary'`
-- `source` : `'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'debug'`
+- `source` : `'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'login' | 'debug'`
 - Pour proposer l'ouverture immédiate : `useLootBoxModalStore().openBox(id)`.
 
 ### Ajouter une source
@@ -24,32 +24,59 @@ useLootBoxStore().grant('rare', 'arena', 'arena40:first')
 
 ## Niveaux et probabilités (`src/data/lootbox/tiers.ts`)
 
-| Boîte      | Cadeaux | Normal | Rare | Épique | Légendaire | Meilleur ≥ | Quantités courantes | Source type                    |
-| ---------- | ------- | ------ | ---- | ------ | ---------- | ---------- | ------------------- | ------------------------------ |
-| Normale    | 2       | 85 %   | 15 % | 0 %    | 0 %        | -          | ×1                  | 1re victoire arène 20          |
-| Rare       | 3       | 50 %   | 40 % | 10 %   | 0 %        | Rare       | ×1                  | arènes 40 et 60, Défi niveau 1 |
-| Épique     | 4       | 10 %   | 35 % | 45 %   | 10 %       | Épique     | ×1,5                | arène 80, Défi niveau 2        |
-| Légendaire | 4       | 0 %    | 10 % | 55 %   | 35 %       | Épique     | ×2                  | Défi niveau 3                  |
+Chaque cadeau d'une boîte a sa propre rareté, tirée selon les poids du niveau de la boîte :
 
-Hiérarchie : un même objet exact n'existe que dans une seule rareté (potion → super → hyper : normal, rare, épique). « Quantités courantes » multiplie les cadeaux normaux/rares et les monnaies ; les objets épiques et légendaires gardent leur quantité. Le plancher de palier (`lootFloor.ts`) ne remonte un cadeau normal que jusqu'à « super », jamais « hyper » : on ne peut plus trouver une hyper potion d'expérience dans une boîte normale. `src/data/lootbox/coherence.spec.ts` impose : objets uniques par rareté, valeur espérée ×1,5 minimum d'un niveau au suivant, cadeaux/garanties/quantités jamais décroissants.
+| Boîte      | Cadeaux | Normal | Rare | Épique | Légendaire | Meilleur ≥ | Qté monnaies et courants | Sources                                           |
+| ---------- | ------- | ------ | ---- | ------ | ---------- | ---------- | ------------------------ | ------------------------------------------------- |
+| Normale    | 2       | 85 %   | 15 % | 0 %    | 0 %        | -          | ×1                       | arène 20, rois 1 à 30, calendrier                 |
+| Rare       | 3       | 50 %   | 40 % | 10 %   | 0 %        | Rare       | ×1                       | arènes 40/60, Défi 1, rois 35 à 60, jours 5/15/25 |
+| Épique     | 4       | 10 %   | 35 % | 45 %   | 10 %       | Épique     | ×1,5                     | arène 80, Défi 2, rois 65 à 95, jours 10/20       |
+| Légendaire | 4       | 0 %    | 10 % | 55 %   | 35 %       | Épique     | ×2                       | Défi 3, roi 95, jour 30                           |
 
-Chaque cadeau est tiré indépendamment. Garanties (`src/utils/lootRoll.ts`) :
+Garanties (`src/utils/lootRoll.ts`) : le premier cadeau est un objet ; `minBest` (meilleur cadeau au moins de cette rareté) ; pitié (sauf boîte normale) : après 10 ouvertures sans épique, un cadeau est relevé à épique ; après 40 sans légendaire, à légendaire.
 
-- le premier cadeau tiré est un objet (jamais seulement de l'argent) ;
-- **garantie du niveau** (`minBest`) : le meilleur cadeau est au moins de la rareté indiquée ;
-- **pitié** (sauf boîte normale) : après 10 ouvertures sans cadeau épique ou mieux, un cadeau est relevé à épique ; après 40 sans légendaire, à légendaire. Le compteur est global et retombe à zéro quand la rareté tombe.
+## Contenus : calculés pour chaque joueur
 
-## Contenus (`src/data/lootbox/pools.ts`)
+Le contenu n'est plus une liste figée. `src/data/lootbox/pools.ts` est un **catalogue de règles** ; `src/utils/lootPools.ts` (`buildLootPool(rarité, contexte)`) le résout à l'ouverture avec ce que le joueur a débloqué (`LootContext`, construit par `lootBox.buildContext()`).
 
-Une entrée est un objet (`ids` : un seul tiré au hasard, ex. les œufs) ou une monnaie, avec une quantité `[min, max]`. Les poids sont par rareté, pas par entrée : chaque entrée d'une rareté a la même chance.
+**La rareté ne choisit jamais « potion / super / hyper ».** Ces paliers dépendent de la progression : si le joueur possède ou peut acheter des hyper potions, toutes les boîtes donnent des hyper potions ; sinon des super ; sinon des normales. La rareté du cadeau joue sur la quantité et sur la présence d'objets rares.
+
+1. **Objets courants** (potion, balls, potions de défense / attaque / vitalité / XP / capture) : palier = le plus haut connu par famille (inventaire + boutiques des villages accessibles, `lootFloor.ts`). Soin et balls toujours présents ; les autres familles dès qu'elles ont été vues. Quantité = base × rareté (×1, ×2, ×3) × palier (×1, ×0,7, ×0,5 : les objets forts en moins grand nombre).
+2. **Objets rares**, fixes, répartis par rareté (un même objet n'est que dans une rareté) :
+   - Rare : œufs (5 types), pierre foutre.
+   - Épique : stéroïdes, briquet, bouteille de pisse, défibrillateur, potion Shlag, anneaux d'attaque / défense / vitalité / XP.
+   - Légendaire : Master Shlag, potion chromatique, potion Shlag pure, ultra-stéroïde, anneaux avancés et amulettes.
+   - Les objets uniques déjà possédés ou portés ne sortent plus, et jamais deux fois dans la même boîte.
+3. **Monnaies indexées sur l'économie du joueur** (`src/utils/lootEconomy.ts`) :
+   - Shlagidollars = nombre de victoires de la zone sauvage la plus haute accessible (`2^(niveau max / 5)` par victoire, comme `zone.rewardMultiplier`) : normal 10-20 victoires, rare 40-80, épique 150-300 (planchers 20 / 100 / 400).
+   - Shlagédiamonds = multiple de la récompense du dernier roi vaincu (le niveau max de sa zone) : épique 40-80 %, légendaire 150-250 % (plancher 2 / 5).
+   - Shlagpurs = minutes de laboratoire à ~60 par minute (×3 sur l'appli mobile), seulement si le labo est débloqué : rare 2-4 min, épique 6-12, légendaire 20-30.
+   - La boîte multiplie ensuite les monnaies par sa quantité (×1, ×1,5, ×2).
+
+Poids dans une rareté : chaque ligne a un poids (`weight`). Objets courants 2 / 1,5 / 0,6 selon la rareté (ils s'effacent), objets rares 0,6 à 2,5, monnaies 1,5 à 3.
+
+Exemple, joueur de fin de partie (tous paliers hyper, zone 90, labo) : un cadeau normal est une hyper potion ×1-2, une hyper ball ×2-4, une hyper potion de stat ×1 ou 2,6 à 5,2 millions de Shlagidollars ; un cadeau épique, un anneau, des stéroïdes, 36-72 Shlagédiamonds ou 360-720 Shlagpurs.
+
+`src/data/lootbox/coherence.spec.ts` et `src/utils/lootPools.spec.ts` imposent : un objet rare dans une seule rareté et jamais un palier, monnaies croissantes, rois croissants, palier suivant le joueur, monnaies proportionnelles à l'économie, shlagpur seulement avec le labo, uniques écartés, valeur espérée ×1,5 minimum d'un niveau au suivant.
+
+## Où l'on gagne des boîtes
+
+- **Arènes** : première victoire (arènes 20 normale, 40 et 60 rare, 80 épique) ; Défi d'arène : une boîte à chaque victoire (rare / épique / légendaire).
+- **Rois de zone** (`lootBox.grantKing(zoneId, niveauMax)`, `kingBoxTiers`) : niveau max ≤ 15 : 1 normale ; ≤ 30 : 2 normales ; ≤ 45 : 1 rare ; ≤ 60 : 2 rares ; ≤ 75 : 1 épique ; ≤ 90 : 2 épiques ; 95 : 2 épiques + 1 légendaire. Le dialogue de fin annonce les boîtes (« Ouvrir les boîtes » ou au revoir). Une clé par boîte (`king:<zone>:<i>`) : un roi rejoué ne redonne rien.
+- **Jeux des PC** du cybercafé : 1 à 5 boîtes par jeu, une fois par jour et par niveau (`docs/pc-games.md`).
+- **Calendrier de connexion** (`stores/loginCalendar.ts`, `components/loginCalendar/Modal.vue`, `data/loginCalendar/rewards.ts`) : modale à la première ouverture du jour. 30 jours : une boîte normale par jour, rare tous les 5 jours, épique aux jours 10 et 20, légendaire au jour 30, puis le calendrier recommence. Un jour manqué ne fait rien perdre.
+- Les dresseurs ordinaires n'existent pas dans le jeu (seul Bob, le tutoriel, et les rois) : les rois en tiennent lieu.
 
 ## Architecture
 
 ```
 src/type/lootbox.ts            types
 src/data/lootbox/tiers.ts      niveaux, poids, pitié, boîte par arène
-src/data/lootbox/pools.ts      contenus par rareté
-src/utils/lootRoll.ts          rollBox(tier, rng, pity) : pure, rng injectable
+src/data/lootbox/pools.ts      catalogue de règles (familles, objets rares, monnaies)
+src/data/lootbox/dailyLogin.ts calendrier de connexion
+src/utils/lootPools.ts         buildLootPool(rarité, contexte) : contenu résolu pour le joueur
+src/utils/lootEconomy.ts       gains de référence (victoire, roi, minute de labo)
+src/utils/lootRoll.ts          rollBox(tier, rng, pity, ctx) : pure, rng injectable
 src/stores/lootBox.ts          pending, pity, granted, lastOpening ; grant(), open()
 src/stores/lootBoxModal.ts     fenêtre d'ouverture (openBox, replay)
 src/components/lootbox/        Box, Gift, OpenView, OpenModal, Inbox

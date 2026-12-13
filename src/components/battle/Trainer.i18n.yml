@@ -13,6 +13,8 @@ fr:
   zoneKingChallenge: 'Défi : {label} de la zone'
   reward: '+{amount} Shlagédiamonds'
   levelHeal: 'Niveau gagné : +{n} PV'
+  lootWon: 'Tu gagnes une loot box : {boxes}. | Tu gagnes des loot boxes : {boxes}.'
+  lootOpen: 'Ouvrir la boîte | Ouvrir les boîtes'
 en:
   startBattle: Start battle
   quit: Surrender
@@ -28,3 +30,5 @@ en:
   zoneKingChallenge: 'Challenge: zone {label}'
   reward: '+{amount} Shlagidiamonds'
   levelHeal: 'Level up: +{n} HP'
+  lootWon: 'You win a loot box: {boxes}. | You win loot boxes: {boxes}.'
+  lootOpen: 'Open the box | Open the boxes'

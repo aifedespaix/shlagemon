@@ -1,8 +1,10 @@
-import type { LootBoxEntry, LootGift, LootOpening, LootPity, LootSource, LootTierId } from '~/type/lootbox'
+import type { LootBoxEntry, LootContext, LootGift, LootOpening, LootPity, LootSource, LootTierId } from '~/type/lootbox'
 import { defineStore } from 'pinia'
-import { lootTiers } from '~/data/lootbox/tiers'
+import { kingBoxTiers, lootTiers } from '~/data/lootbox/tiers'
+import { savageZones } from '~/data/zones/savages'
 import { villageZones } from '~/data/zones/villages'
-import { applyLootFloor, floorIndexes } from '~/utils/lootFloor'
+import { diamondsPerKing, dollarsPerWin, SHLAGPUR_PER_MINUTE } from '~/utils/lootEconomy'
+import { floorIndexes } from '~/utils/lootFloor'
 import { rollBox } from '~/utils/lootRoll'
 
 /**
@@ -49,6 +51,21 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     return id
   }
 
+  /**
+   * Boîtes d'un roi de zone vaincu. Chaque boîte a sa clé : un roi qu'on
+   * rejoue ne redonne rien.
+   * @returns Les boîtes réellement ajoutées (vide si déjà données).
+   */
+  function grantKing(zoneId: string, maxLevel: number): { id: string, tier: LootTierId }[] {
+    const given: { id: string, tier: LootTierId }[] = []
+    kingBoxTiers(maxLevel).forEach((tier, i) => {
+      const id = grant(tier, 'king', `king:${zoneId}:${i}`)
+      if (id)
+        given.push({ id, tier })
+    })
+    return given
+  }
+
   /** Applique un cadeau via les stores existants (inventaire, œufs, monnaies). */
   function apply(gift: LootGift) {
     if (gift.kind === 'item') {
@@ -84,17 +101,46 @@ export const useLootBoxStore = defineStore('lootBox', () => {
   }
 
   /**
+   * Ce que le jeu sait du joueur à cet instant : paliers d'objets, économie
+   * (zone sauvage la plus haute accessible, dernier roi vaincu, laboratoire),
+   * objets uniques déjà possédés ou portés.
+   */
+  function buildContext(): LootContext {
+    const dex = useShlagedexStore()
+    const progress = useZoneProgressStore()
+    const lab = useLaboratoryStore()
+    const { accessibleXpZones } = useZoneAccess(toRef(dex, 'highestLevel'))
+    const reachable = accessibleXpZones.value.map(z => z.maxLevel)
+    const beaten = savageZones.flatMap(z => z.type === 'sauvage' && progress.isKingDefeated(z.id)
+      ? [z.maxLevel]
+      : [])
+    const owned = new Set<string>(useInventoryStore().list.map(e => e.item.id))
+    dex.shlagemons.forEach((m) => {
+      if (m.heldItemId)
+        owned.add(m.heldItemId)
+    })
+    return {
+      floors: floorIndexes(knownItemIds()),
+      dollarsPerWin: dollarsPerWin(Math.max(1, ...reachable)),
+      diamondsPerKing: diamondsPerKing(Math.max(1, ...beaten)),
+      shlagpurPerMinute: lab.unlocked
+        ? SHLAGPUR_PER_MINUTE * lab.shlagpurRewardPerAsteroid
+        : 0,
+      owned,
+    }
+  }
+
+  /**
    * Ouvre une boîte : tire, applique les gains, la retire de la file.
+   * Le contenu est calculé pour le joueur (`buildContext`), jamais figé.
    * @returns Les cadeaux, ou `null` si la boîte n'existe pas (ou plus).
    */
-  function open(id: string, rng: () => number = Math.random, floors = floorIndexes(knownItemIds())): LootGift[] | null {
+  function open(id: string, rng: () => number = Math.random, ctx: LootContext = buildContext()): LootGift[] | null {
     const index = pending.value.findIndex(b => b.id === id)
     if (index === -1)
       return null
     const box = pending.value[index]
-    const result = rollBox(lootTiers[box.tier], rng, pity.value)
-    // Plancher de palier : jamais de petite potion/ball si on a déjà mieux.
-    result.gifts = result.gifts.map(g => applyLootFloor(g, floors))
+    const result = rollBox(lootTiers[box.tier], rng, pity.value, ctx)
     result.gifts.forEach(apply)
     pending.value.splice(index, 1)
     pity.value = result.pity
@@ -107,10 +153,10 @@ export const useLootBoxStore = defineStore('lootBox', () => {
    * @returns Le détail par boîte, ou `null` s'il n'y en avait aucune.
    */
   function openAll(rng: () => number = Math.random): LootOpening[] | null {
-    const floors = floorIndexes(knownItemIds())
     const done: LootOpening[] = []
     for (const box of [...pending.value]) {
-      const gifts = open(box.id, rng, floors)
+      // Contexte recalculé à chaque boîte : un anneau tiré ne peut pas ressortir.
+      const gifts = open(box.id, rng, buildContext())
       if (gifts)
         done.push({ tier: box.tier, gifts })
     }
@@ -136,6 +182,8 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     lastBatch,
     count,
     grant,
+    grantKing,
+    buildContext,
     open,
     openAll,
     reset,

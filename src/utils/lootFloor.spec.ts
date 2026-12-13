@@ -1,52 +1,25 @@
-import type { LootGift } from '~/type/lootbox'
 import { describe, expect, it } from 'vitest'
-import { applyLootFloor, floorIndexes } from './lootFloor'
-
-function gift(id: string): LootGift {
-  return {
-    kind: 'item',
-    id: id as never,
-    qty: 2,
-    rarity: 0,
-  }
-}
+import { floorIndexes, lootFamilies } from './lootFloor'
 
 describe('lootFloor', () => {
-  it('ne change rien sans palier connu', () => {
+  it('donne -1 sans palier connu', () => {
     const floors = floorIndexes([])
-    expect(applyLootFloor(gift('potion'), floors)).toEqual(gift('potion'))
+    for (const family of Object.keys(lootFamilies))
+      expect(floors[family]).toBe(-1)
   })
 
-  it('remonte une petite potion au palier possédé ou vendu', () => {
-    const floors = floorIndexes(['potion', 'super-potion'])
-    expect(applyLootFloor(gift('potion'), floors).kind === 'item' && (applyLootFloor(gift('potion'), floors) as { id: string }).id).toBe('super-potion')
-    expect(applyLootFloor(gift('hyper-potion'), floors)).toEqual(gift('hyper-potion'))
-  })
-
-  it('garde la quantité et la rareté', () => {
-    const out = applyLootFloor(gift('shlageball'), floorIndexes(['hyper-shlageball']))
-    expect(out).toEqual({
-      kind: 'item',
-      id: 'super-shlageball',
-      qty: 2,
-      rarity: 0,
-    })
+  it('retient le plus haut palier possédé ou vendu', () => {
+    expect(floorIndexes(['potion', 'super-potion']).heal).toBe(1)
+    expect(floorIndexes(['potion', 'hyper-potion']).heal).toBe(2)
   })
 
   it('les familles sont indépendantes', () => {
     const floors = floorIndexes(['hyper-potion'])
-    expect((applyLootFloor(gift('defense-potion'), floors) as { id: string }).id).toBe('defense-potion')
+    expect(floors.heal).toBe(2)
+    expect(floors.defense).toBe(-1)
   })
 
-  it('ignore l\'argent et les objets hors famille', () => {
-    const floors = floorIndexes(['hyper-potion', 'hyper-shlageball'])
-    const money: LootGift = {
-      kind: 'currency',
-      currency: 'shlagidolar',
-      qty: 5,
-      rarity: 0,
-    }
-    expect(applyLootFloor(money, floors)).toBe(money)
-    expect(applyLootFloor(gift('steroides'), floors)).toEqual(gift('steroides'))
+  it('ignore les objets hors famille', () => {
+    expect(floorIndexes(['steroides']).heal).toBe(-1)
   })
 })

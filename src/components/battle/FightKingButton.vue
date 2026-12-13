@@ -82,6 +82,8 @@ function instantDefeatKing() {
   notifyAchievement({ type: 'king-defeated' })
   if (trainer.reward)
     game.addShlagidiamond(trainer.reward)
+  if (zone.current.type === 'sauvage')
+    useLootBoxStore().grantKing(zone.current.id, zone.current.maxLevel)
   zone.setZone(zone.current.id)
   panel.showBattle()
   layout.openMap()

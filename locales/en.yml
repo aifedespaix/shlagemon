@@ -241,6 +241,8 @@ components:
       zoneKingChallenge: 'Challenge: zone {label}'
       reward: +{amount} Shlagidiamonds
       levelHeal: 'Level up: +{n} HP'
+      lootWon: 'You win a loot box: {boxes}. | You win loot boxes: {boxes}.'
+      lootOpen: Open the box | Open the boxes
       bye:
         win: Thanks, see you.
         lose: I'll be back.

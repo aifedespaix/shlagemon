@@ -26,10 +26,30 @@ export interface LootTier {
   readonly qtyMul: number
 }
 
-/** Une ligne d'un contenu possible. `ids` : un seul est tiré au hasard. */
+/**
+ * Une ligne d'un contenu possible, déjà résolue pour le joueur.
+ * `ids` : un seul est tiré au hasard. `weight` : poids dans sa rareté (1 par défaut).
+ */
 export type LootEntry
-  = | { readonly kind: 'item', readonly ids: readonly ItemId[], readonly qty: readonly [number, number] }
-    | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: readonly [number, number] }
+  = | { readonly kind: 'item', readonly ids: readonly ItemId[], readonly qty: readonly [number, number], readonly weight?: number }
+    | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: readonly [number, number], readonly weight?: number }
+
+/**
+ * Ce que le jeu sait du joueur au moment d'ouvrir une boîte : ses paliers
+ * d'objets, son économie, ses objets uniques. Les contenus en sont déduits.
+ */
+export interface LootContext {
+  /** Palier connu par famille d'objets (-1 : aucun). Voir `lootFloor.ts`. */
+  readonly floors: Readonly<Record<string, number>>
+  /** Gain moyen d'une victoire dans la zone sauvage la plus haute accessible. */
+  readonly dollarsPerWin: number
+  /** Récompense du dernier roi vaincu, en Shlagédiamonds. */
+  readonly diamondsPerKing: number
+  /** Shlagpurs gagnés par minute au laboratoire ; 0 tant qu'il est verrouillé. */
+  readonly shlagpurPerMinute: number
+  /** Objets uniques déjà possédés ou portés : jamais redonnés. */
+  readonly owned: ReadonlySet<string>
+}
 
 /** Un cadeau tiré. */
 export type LootGift

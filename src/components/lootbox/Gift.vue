@@ -5,6 +5,7 @@ import IconShlagidolar from '~/components/icon/Shlagidolar.vue'
 import IconShlagpur from '~/components/icon/Shlagpur.vue'
 import { allItems } from '~/data/items'
 import { itemFilter } from '~/utils/itemVisual'
+import { formatCompact } from '~/utils/formatCompact'
 
 /**
  * Un cadeau tiré : icône, nom, quantité, rareté écrite en toutes lettres
@@ -15,7 +16,7 @@ const props = defineProps<{
   row?: boolean
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const item = computed(() => props.gift.kind === 'item'
   ? allItems.find(i => i.id === (props.gift as Extract<LootGift, { kind: 'item' }>).id)
@@ -42,7 +43,7 @@ const currencyIcon = computed(() => {
       <img v-else-if="item?.image" :src="item.image" alt="" class="size-full object-contain" :style="itemFilter(item)">
     </span>
     <span class="name">{{ name }}</span>
-    <span class="qty">×{{ props.gift.qty.toLocaleString() }}</span>
+    <span class="qty">×{{ formatCompact(props.gift.qty, locale) }}</span>
     <span class="rarity">{{ t(`components.lootbox.Gift.rarity.${props.gift.rarity}`) }}</span>
   </li>
 </template>

@@ -61,3 +61,23 @@ export const arenaChallengeTier: Record<number, LootTierId> = {
   2: 'epic',
   3: 'legendary',
 }
+
+/**
+ * Boîtes données en battant le roi d'une zone sauvage, selon le niveau max de
+ * la zone : une seule au début, jusqu'à trois à la fin.
+ */
+export function kingBoxTiers(maxLevel: number): LootTierId[] {
+  if (maxLevel <= 15)
+    return ['normal']
+  if (maxLevel <= 30)
+    return ['normal', 'normal']
+  if (maxLevel <= 45)
+    return ['rare']
+  if (maxLevel <= 60)
+    return ['rare', 'rare']
+  if (maxLevel <= 75)
+    return ['epic']
+  if (maxLevel <= 90)
+    return ['epic', 'epic']
+  return ['epic', 'epic', 'legendary']
+}

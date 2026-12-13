@@ -1,6 +1,7 @@
-import type { LootEntry, LootGift, LootPity, LootRarity, LootTier } from '~/type/lootbox'
-import { lootPools } from '~/data/lootbox/pools'
+import type { LootContext, LootEntry, LootGift, LootPity, LootRarity, LootTier } from '~/type/lootbox'
 import { LOOT_PITY } from '~/data/lootbox/tiers'
+import { freshLootContext } from '~/utils/lootEconomy'
+import { buildLootPool, isUniqueItem } from '~/utils/lootPools'
 
 /** Générateur de nombres dans [0, 1). Injectable pour les tests. */
 export type Rng = () => number
@@ -25,12 +26,19 @@ function intBetween([min, max]: readonly [number, number], rng: Rng): number {
   return min + Math.floor(rng() * (max - min + 1))
 }
 
-function pickEntry(rarity: LootRarity, rng: Rng, itemOnly: boolean): LootEntry {
-  const all = lootPools[rarity]
+function pickEntry(rarity: LootRarity, rng: Rng, itemOnly: boolean, ctx: LootContext, taken: ReadonlySet<string>): LootEntry {
+  const all = buildLootPool(rarity, ctx, taken)
   const pool = itemOnly
     ? all.filter(e => e.kind === 'item')
     : all
-  return pool[Math.floor(rng() * pool.length)]
+  const total = pool.reduce((sum, e) => sum + (e.weight ?? 1), 0)
+  let r = rng() * total
+  for (const entry of pool) {
+    r -= entry.weight ?? 1
+    if (r < 0)
+      return entry
+  }
+  return pool[pool.length - 1]
 }
 
 /** Les cadeaux courants gagnent en quantité dans les boîtes hautes ; pas les trophées rares. */
@@ -40,8 +48,8 @@ function scale(qty: number, rarity: LootRarity, kind: LootEntry['kind'], mul: nu
     : qty
 }
 
-function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false, mul = 1): LootGift {
-  const entry = pickEntry(rarity, rng, itemOnly)
+function makeGift(rarity: LootRarity, rng: Rng, itemOnly: boolean, mul: number, ctx: LootContext, taken: Set<string>): LootGift {
+  const entry = pickEntry(rarity, rng, itemOnly, ctx, taken)
   if (entry.kind === 'currency') {
     return {
       kind: 'currency',
@@ -51,6 +59,9 @@ function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false, mul = 1): Loot
     }
   }
   const id = entry.ids[Math.floor(rng() * entry.ids.length)]
+  // Un objet unique n'est donné qu'une fois, même dans une boîte à plusieurs cadeaux.
+  if (isUniqueItem(id))
+    taken.add(id)
   return {
     kind: 'item',
     id,
@@ -63,12 +74,13 @@ function makeGift(rarity: LootRarity, rng: Rng, itemOnly = false, mul = 1): Loot
  * Tire le contenu d'une boîte. Fonction pure : le même `rng` et la même
  * pitié donnent le même résultat.
  *
+ * - le contenu dépend du joueur (`ctx`) : paliers d'objets, économie, uniques possédés ;
  * - le premier cadeau tiré est toujours un objet (jamais seulement de l'argent) ;
  * - pitié : après `LOOT_PITY.epic` boîtes sans épique, un cadeau est relevé à
  *   épique ; idem pour le légendaire après `LOOT_PITY.legendary` ;
  * - les cadeaux sont rendus du moins rare au plus rare.
  */
-export function rollBox(tier: LootTier, rng: Rng, pity: LootPity): RollResult {
+export function rollBox(tier: LootTier, rng: Rng, pity: LootPity, ctx: LootContext = freshLootContext): RollResult {
   const rarities: LootRarity[] = Array.from({ length: tier.gifts }, () => pickRarity(tier.weights, rng))
 
   const raise = (to: LootRarity) => {
@@ -84,7 +96,8 @@ export function rollBox(tier: LootTier, rng: Rng, pity: LootPity): RollResult {
   if (Math.max(...rarities) < tier.minBest)
     raise(tier.minBest)
 
-  const gifts = rarities.map((r, i) => makeGift(r, rng, i === 0, tier.qtyMul))
+  const taken = new Set<string>()
+  const gifts = rarities.map((r, i) => makeGift(r, rng, i === 0, tier.qtyMul, ctx, taken))
   gifts.sort((a, b) => a.rarity - b.rarity)
 
   const best = Math.max(...gifts.map(g => g.rarity))

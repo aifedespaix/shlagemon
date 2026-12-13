@@ -1,7 +1,8 @@
 import type { LootTier } from '~/type/lootbox'
 import { describe, expect, it } from 'vitest'
-import { lootPools } from '~/data/lootbox/pools'
 import { lootTiers } from '~/data/lootbox/tiers'
+import { freshLootContext } from './lootEconomy'
+import { buildLootPool } from './lootPools'
 import { rollBox } from './lootRoll'
 
 /** Générateur déterministe (mulberry32). */
@@ -54,7 +55,7 @@ describe('rollBox', () => {
     const rng = seeded(5)
     for (let i = 0; i < 300; i++) {
       for (const g of rollBox(lootTiers.legendary, rng, noPity).gifts) {
-        const entry = lootPools[g.rarity].find(e => e.kind === 'item'
+        const entry = buildLootPool(g.rarity, freshLootContext).find(e => e.kind === 'item'
           ? g.kind === 'item' && e.ids.includes(g.id)
           : g.kind === 'currency' && e.currency === g.currency)!
         expect(g.qty).toBeGreaterThanOrEqual(entry.qty[0])

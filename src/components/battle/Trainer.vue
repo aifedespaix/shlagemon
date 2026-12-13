@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import type { DialogNode } from '~/type/dialog'
+import type { LootTierId } from '~/type/lootbox'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
@@ -21,6 +22,8 @@ const game = useGameStore()
 const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
 const kingPotion = useKingPotionStore()
+const lootBox = useLootBoxStore()
+const lootBoxModal = useLootBoxModalStore()
 const duo = useDuoPartnerStore()
 const battleCooldown = useBattleItemCooldownStore()
 const { t, te } = useI18n()
@@ -37,6 +40,15 @@ const stage = ref<'before' | 'battle' | 'after'>('before')
 const result = ref<'none' | 'win' | 'lose'>('none')
 const enemyIndex = ref(0)
 const enemy = ref(null as DexShlagemon | null)
+/** Boîtes gagnées en battant ce roi (vide si déjà données lors d'une victoire précédente). */
+const wonBoxes = ref<{ id: string, tier: LootTierId }[]>([])
+
+/** « 2× boîte rare, 1× boîte épique » : ce que le roi laisse derrière lui. */
+const wonBoxesText = computed(() => {
+  const counts = new Map<LootTierId, number>()
+  wonBoxes.value.forEach(b => counts.set(b.tier, (counts.get(b.tier) ?? 0) + 1))
+  return [...counts].map(([tier, n]) => `${n}× ${t(`components.lootbox.tier.${tier}`).toLowerCase()}`).join(', ')
+})
 
 const beforeDialogTree = computed<DialogNode[]>(() => {
   if (!trainer.value)
@@ -104,14 +116,42 @@ const afterDialogTree = computed<DialogNode[]>(() => {
       {
         id: 'reward',
         text: t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
-        responses: [
-          {
-            label: byeLabel('win'),
-            type: 'valid',
-            action: finish,
-          },
-        ],
+        responses: wonBoxes.value.length
+          ? [
+              {
+                label: t('components.battle.Trainer.continue'),
+                nextId: 'loot',
+                type: 'primary',
+              },
+            ]
+          : [
+              {
+                label: byeLabel('win'),
+                type: 'valid',
+                action: finish,
+              },
+            ],
       },
+      ...(wonBoxes.value.length
+        ? [
+            {
+              id: 'loot',
+              text: t('components.battle.Trainer.lootWon', { boxes: wonBoxesText.value }, wonBoxes.value.length),
+              responses: [
+                {
+                  label: t('components.battle.Trainer.lootOpen', wonBoxes.value.length),
+                  type: 'primary' as const,
+                  action: () => finish(true),
+                },
+                {
+                  label: byeLabel('win'),
+                  type: 'valid' as const,
+                  action: () => finish(),
+                },
+              ],
+            },
+          ]
+        : []),
     ]
   }
   else {
@@ -203,6 +243,7 @@ watch(trainer, (t) => {
     stage.value = 'before'
     enemyIndex.value = 0
     result.value = 'none'
+    wonBoxes.value = []
     kingPotion.reset()
   }
 })
@@ -254,6 +295,8 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     if (finished) {
       if (trainer.value)
         progress.defeatKing(zone.current.id)
+      if (isZoneKing.value && zone.current.type === 'sauvage')
+        wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
       result.value = 'win'
       stage.value = 'after'
       return
@@ -280,7 +323,8 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
   enemy.value = createEnemy()
 }
 
-function finish() {
+function finish(openBoxes = false) {
+  const boxIds = wonBoxes.value.map(b => b.id)
   if (result.value === 'win') {
     if (trainer.value?.reward)
       game.addShlagidiamond(trainer.value.reward)
@@ -293,6 +337,12 @@ function finish() {
     panel.showBattle()
     if (trainer.value?.id.startsWith('king-'))
       layout.openMap()
+    if (openBoxes && boxIds.length) {
+      if (boxIds.length === 1)
+        lootBoxModal.openBox(boxIds[0])
+      else
+        lootBoxModal.openAll()
+    }
   }
 }
 
