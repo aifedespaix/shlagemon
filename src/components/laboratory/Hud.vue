@@ -4,6 +4,14 @@ interface LaboratoryHudProps {
   threshold?: number
   ready?: boolean
   reward?: number
+  combo?: number
+  comboMultiplier?: number
+  /** Part de la fenêtre de combo restante, de 0 à 1. */
+  comboRatio?: number
+  waveActive?: boolean
+  waveKills?: number
+  waveTarget?: number
+  waveSeconds?: number
 }
 
 const props = withDefaults(defineProps<LaboratoryHudProps>(), {
@@ -11,7 +19,18 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   threshold: 0,
   ready: false,
   reward: 0,
+  combo: 0,
+  comboMultiplier: 1,
+  comboRatio: 0,
+  waveActive: false,
+  waveKills: 0,
+  waveTarget: 0,
+  waveSeconds: 0,
 })
+
+const wavePercentage = computed(() => props.waveTarget > 0
+  ? Math.min(100, (props.waveKills / props.waveTarget) * 100)
+  : 0)
 
 const { t, n } = useI18n()
 
@@ -99,20 +118,54 @@ defineExpose({ updateAim })
       </div>
     </div>
 
-    <div class="absolute inset-x-0 bottom-0 flex justify-center opacity-25">
-      <div
-        class="relative h-2 w-full overflow-hidden rounded-full bg-cyan-300/10"
-        role="progressbar"
-        :aria-label="t('components.panel.Laboratory.researchBar.title')"
-        aria-valuemin="0"
-        :aria-valuemax="safeThreshold"
-        :aria-valuenow="roundedProgress"
-        :aria-valuetext="statusLabel"
-      >
+    <div class="absolute inset-x-0 top-3 flex flex-col items-center gap-2 px-4">
+      <div class="max-w-md w-full">
+        <div class="mb-1 flex items-center justify-between text-[11px] text-cyan-100/90 tracking-wider uppercase">
+          <span>{{ t('components.panel.Laboratory.researchBar.title') }}</span>
+          <span>{{ ready ? t('components.panel.Laboratory.researchBar.ready') : t('components.panel.Laboratory.researchBar.progress', { current: roundedProgress, total: safeThreshold }) }}</span>
+        </div>
         <div
-          class="h-full rounded-full from-cyan-400 via-cyan-300 to-emerald-300 bg-gradient-to-r transition-[width] duration-500 ease-out"
-          :style="{ width: barWidthStyle }"
-        />
+          class="relative h-2 w-full overflow-hidden rounded-full bg-cyan-300/15"
+          role="progressbar"
+          :aria-label="t('components.panel.Laboratory.researchBar.title')"
+          aria-valuemin="0"
+          :aria-valuemax="safeThreshold"
+          :aria-valuenow="roundedProgress"
+          :aria-valuetext="statusLabel"
+        >
+          <div
+            class="h-full rounded-full transition-[width] duration-300 ease-out"
+            :class="ready ? 'bg-amber-300' : 'bg-cyan-300'"
+            :style="{ width: barWidthStyle }"
+          />
+        </div>
+      </div>
+
+      <div
+        v-if="waveActive"
+        class="max-w-md w-full border border-amber-300/60 rounded bg-slate-950/70 px-3 py-2 text-amber-100"
+        role="status"
+      >
+        <div class="flex items-center justify-between text-sm font-semibold">
+          <span>{{ t('components.panel.Laboratory.wave.title') }}</span>
+          <span>{{ t('components.panel.Laboratory.wave.progress', { kills: waveKills, target: waveTarget }) }}</span>
+          <span>{{ t('components.panel.Laboratory.wave.seconds', { seconds: waveSeconds }) }}</span>
+        </div>
+        <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-amber-200/20">
+          <div class="h-full rounded-full bg-amber-300 transition-[width] duration-150" :style="{ width: `${wavePercentage}%` }" />
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="combo >= 2"
+      class="absolute bottom-6 left-1/2 flex flex-col items-center gap-1 text-cyan-50 -translate-x-1/2"
+      aria-live="off"
+    >
+      <span class="text-2xl font-bold tabular-nums">{{ t('components.panel.Laboratory.combo.label', { count: combo }) }}</span>
+      <span class="text-xs text-cyan-200 tracking-widest uppercase">{{ t('components.panel.Laboratory.combo.bonus', { multiplier: comboMultiplier }) }}</span>
+      <div class="h-1 w-32 overflow-hidden rounded-full bg-cyan-300/20">
+        <div class="h-full rounded-full bg-cyan-300" :style="{ width: `${comboRatio * 100}%` }" />
       </div>
     </div>
   </div>

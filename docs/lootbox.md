@@ -13,7 +13,7 @@ useLootBoxStore().grant('rare', 'arena', 'arena40:first')
 `grant(tier, source, key?)` renvoie l'identifiant de la boîte, ou `null` si `key` a déjà donné une boîte (les clés sont gardées dans la sauvegarde). Sans `key`, la boîte est toujours donnée.
 
 - `tier` : `'normal' | 'rare' | 'epic' | 'legendary'`
-- `source` : `'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'login' | 'debug'`
+- `source` : `'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'login' | 'laboratory' | 'debug'`
 - Pour proposer l'ouverture immédiate : `useLootBoxModalStore().openBox(id)`.
 
 ### Ajouter une source

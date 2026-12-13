@@ -1477,8 +1477,20 @@ components:
         title: Recherche légendaire
         progress: 'Progression : {current}/{total}'
         remaining: 'Points restants : {remaining}'
-        ready: 'Taurus suivant : Combat légendaire'
+        ready: 'Prochain Taurus : la vague !'
         reward: +{amount} ShlagPur par point de recherche
+      wave:
+        title: Vague d'astéroïdes
+        progress: '{kills}/{target}'
+        seconds: '{seconds} s'
+        start: 'Vague en approche : détruis {target} astéroïdes avant la fin du temps !'
+        success: Vague repoussée ! Un signal légendaire se précise…
+        failed: Vague ratée. Une partie de la recherche est perdue.
+      combo:
+        label: ×{count}
+        bonus: Combo · Shlagpur ×{multiplier}
+      shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
+      finaleReward: "Duel final remporté : une boîte légendaire t'attend !"
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé
@@ -2624,6 +2636,7 @@ components:
       event: Évènement
       debug: Mode développeur
       login: Calendrier de connexion
+      laboratory: Laboratoire
     tier:
       normal: Boîte normale
       rare: Boîte rare

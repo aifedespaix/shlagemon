@@ -25,6 +25,18 @@ const RELIC_SCALE_MAX = 9.5
 const ASTEROID_SCALE_MIN = ROCK_SCALE_MIN
 const ASTEROID_SCALE_MAX = RELIC_SCALE_MAX
 const ASTEROID_REWARD_MAX_MULTIPLIER = 5
+/** Probabilité qu'un astéroïde réapparaisse en relique (Taurus). */
+const RELIC_CHANCE = 0.06
+/** Idem quand la jauge de recherche est pleine : la relique attendue se laisse désirer moins longtemps. */
+const RELIC_CHANCE_READY = 0.22
+const GOLDEN_CHANCE = 0.035
+const VOLATILE_CHANCE = 0.05
+const GOLDEN_SCALE_MIN = 1.5
+const GOLDEN_SCALE_MAX = 2.3
+const GOLDEN_SPEED_BONUS = 22
+/** Rayon (unités de scène) dans lequel un astéroïde volatil entraîne ses voisins. */
+const VOLATILE_CHAIN_RADIUS = 38
+const VOLATILE_CHAIN_MAX = 3
 const EXPLOSION_DURATION = 0.25
 const EXPLOSION_MIN_SCALE = 1.6
 const EXPLOSION_MAX_SCALE = 3.4
@@ -35,13 +47,17 @@ const EXPLOSION_ROTATION_SPEED_MAX = 2.8
 interface LaboratorySceneHandle {
   cleanup: () => void
   shoot: (ndcX: number, ndcY: number) => LaboratoryShotResult | null
+  /** Rend les reliques plus fréquentes tant que la jauge de recherche est pleine. */
+  setRelicBoost: (enabled: boolean) => void
 }
 
-type AsteroidType = 'rock' | 'relic'
+export type AsteroidType = 'rock' | 'relic' | 'golden' | 'volatile'
 
-interface LaboratoryShotResult {
+export interface LaboratoryShotResult {
   type: AsteroidType
   rewardMultiplier: number
+  /** Astéroïdes entraînés par une explosion volatile. */
+  chain: Array<{ type: AsteroidType, rewardMultiplier: number }>
 }
 
 interface PlanetBody {
@@ -84,6 +100,10 @@ function randomSpread(range: number) {
 }
 
 function randomPlanetColour(type: AsteroidType) {
+  if (type === 'golden')
+    return new THREE.Color(0xFFC619)
+  if (type === 'volatile')
+    return new THREE.Color(0xE5342B)
   if (type === 'relic') {
     const color = new THREE.Color()
     color.setHSL(0.12 + Math.random() * 0.04, 0.72, 0.65)
@@ -240,18 +260,35 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     })
   }
 
+  let relicBoost = false
+
   function randomizePlanet(body: PlanetBody, initial: boolean) {
-    const isRelic = Math.random() < 0.06
-    body.type = isRelic ? 'relic' : 'rock'
+    const roll = Math.random()
+    const relicChance = relicBoost ? RELIC_CHANCE_READY : RELIC_CHANCE
+    let type: AsteroidType = 'rock'
+    if (roll < relicChance)
+      type = 'relic'
+    else if (roll < relicChance + GOLDEN_CHANCE)
+      type = 'golden'
+    else if (roll < relicChance + GOLDEN_CHANCE + VOLATILE_CHANCE)
+      type = 'volatile'
+    const isRelic = type === 'relic'
+    body.type = type
 
     const coreMaterial = body.core.material as THREE.MeshStandardMaterial
-    coreMaterial.color.copy(randomPlanetColour(body.type))
-    coreMaterial.emissive.setHex(body.type === 'relic'
+    coreMaterial.color.copy(randomPlanetColour(type))
+    coreMaterial.emissive.setHex(isRelic
       ? 0x2768FF
-      : 0x050505)
-    coreMaterial.emissiveIntensity = body.type === 'relic'
+      : type === 'golden'
+        ? 0xFFB000
+        : type === 'volatile'
+          ? 0xFF2200
+          : 0x050505)
+    coreMaterial.emissiveIntensity = isRelic
       ? 0.4
-      : 0.1
+      : type === 'golden' || type === 'volatile'
+        ? 0.75
+        : 0.1
 
     if (body.ring) {
       body.ring.visible = isRelic
@@ -274,7 +311,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
     const scale = isRelic
       ? THREE.MathUtils.randFloat(RELIC_SCALE_MIN, RELIC_SCALE_MAX)
-      : THREE.MathUtils.randFloat(ROCK_SCALE_MIN, ROCK_SCALE_MAX)
+      : type === 'golden'
+        ? THREE.MathUtils.randFloat(GOLDEN_SCALE_MIN, GOLDEN_SCALE_MAX)
+        : THREE.MathUtils.randFloat(ROCK_SCALE_MIN, ROCK_SCALE_MAX)
 
     body.scale = scale
     body.rewardMultiplier = computeRewardMultiplier(scale)
@@ -291,7 +330,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       -(Math.random() * PLANET_DEPTH + (initial ? 260 : 220)),
     )
 
-    body.speed = THREE.MathUtils.randFloat(28, 56)
+    body.speed = THREE.MathUtils.randFloat(28, 56) + (type === 'golden'
+      ? GOLDEN_SPEED_BONUS
+      : 0)
     body.rotation.set(
       THREE.MathUtils.randFloat(0.05, 0.2),
       THREE.MathUtils.randFloat(0.04, 0.18),
@@ -555,8 +596,33 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const rewardMultiplier = body.rewardMultiplier
     const explosionPosition = targetPoint.clone()
     spawnExplosion(explosionPosition, destroyedType, body.scale)
+
+    const chain: LaboratoryShotResult['chain'] = []
+    if (destroyedType === 'volatile') {
+      // L'explosion emporte les astéroïdes visibles les plus proches.
+      const origin = body.group.position
+      const neighbours = planets
+        .filter(other => other !== body && other.group.position.z < 0 && other.group.position.z > -260)
+        .map(other => ({
+          other,
+          d: other.group.position.distanceTo(origin),
+        }))
+        .filter(entry => entry.d <= VOLATILE_CHAIN_RADIUS)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, VOLATILE_CHAIN_MAX)
+      for (const { other } of neighbours) {
+        chain.push({ type: other.type, rewardMultiplier: other.rewardMultiplier })
+        spawnExplosion(other.group.position.clone(), other.type, other.scale)
+        randomizePlanet(other, false)
+      }
+    }
+
     randomizePlanet(body, false)
-    return { type: destroyedType, rewardMultiplier }
+    return { type: destroyedType, rewardMultiplier, chain }
+  }
+
+  function setRelicBoost(enabled: boolean) {
+    relicBoost = enabled
   }
 
   function cleanup() {
@@ -585,5 +651,5 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       container.removeChild(renderer.domElement)
   }
 
-  return { cleanup, shoot }
+  return { cleanup, shoot, setRelicBoost }
 }

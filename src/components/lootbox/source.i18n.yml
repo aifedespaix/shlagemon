@@ -6,6 +6,7 @@ fr:
   login: Calendrier de connexion
   achievement: Succès
   event: Évènement
+  laboratory: Laboratoire
   debug: Mode développeur
 en:
   arena: Arena victory
@@ -15,4 +16,5 @@ en:
   login: Login calendar
   achievement: Achievement
   event: Event
+  laboratory: Laboratory
   debug: Developer mode

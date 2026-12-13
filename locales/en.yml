@@ -1470,8 +1470,20 @@ components:
         title: Legendary research
         progress: 'Progress: {current}/{total}'
         remaining: '{remaining} points remaining'
-        ready: 'Next Taurus: Legendary battle'
+        ready: 'Next Taurus: the wave!'
         reward: +{amount} ShlagPur per research point
+      wave:
+        title: Asteroid wave
+        progress: '{kills}/{target}'
+        seconds: '{seconds} s'
+        start: 'Wave incoming: destroy {target} asteroids before time runs out!'
+        success: Wave repelled! A legendary signal is sharpening…
+        failed: Wave failed. Part of the research is lost.
+      combo:
+        label: ×{count}
+        bonus: Combo · ShlagPur ×{multiplier}
+      shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
+      finaleReward: 'Final duel won: a legendary box awaits!'
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé
@@ -2617,6 +2629,7 @@ components:
       event: Event
       debug: Developer mode
       login: Login calendar
+      laboratory: Laboratory
     tier:
       normal: Normal box
       rare: Rare box

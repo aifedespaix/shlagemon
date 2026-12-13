@@ -2,6 +2,7 @@
 import type { DialogNode } from '~/type/dialog'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import { storeToRefs } from 'pinia'
+import { useLaboratoryCombo, useLaboratoryWave } from '~/composables/useLaboratoryRun'
 import { profMerdant } from '~/data/characters/prof-merdant'
 import { allShlagemons } from '~/data/shlagemons'
 import artichaud from '~/data/shlagemons/artichaud'
@@ -11,8 +12,10 @@ import mewteub from '~/data/shlagemons/mewteub'
 import sulfusouris from '~/data/shlagemons/sulfusouris'
 import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
+import { toast } from '~/modules/toast'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { recallFinaleHp, resetFinaleHpMemory, storeFinaleHp } from '~/utils/finaleHpMemory'
+import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 
 interface HudHandle {
   updateAim: (position: { x: number, y: number }) => void
@@ -69,27 +72,42 @@ watch(researchThreshold, (threshold) => {
   laboratory.clampScore(threshold)
 })
 
-function tryAdvanceResearchProgress(): boolean {
+/**
+ * Fait avancer la jauge de recherche. Le bonus de Shlagpur n'est versé que pour
+ * les points « pleins » (relique ou recherche passive), pas pour les fractions
+ * gagnées sur les astéroïdes ordinaires.
+ */
+function tryAdvanceResearchProgress(points = 1, withReward = true): boolean {
   const threshold = researchThreshold.value
   if (threshold <= 0)
     return false
-  const progressed = laboratory.addScore(1, threshold)
-  if (progressed)
+  const progressed = laboratory.addScore(points, threshold)
+  if (progressed && withReward)
     game.addShlagpur(RESEARCH_POINT_REWARD)
   return progressed
 }
+
+let sceneHandle: ReturnType<typeof createLaboratoryScene> | null = null
+
+watch(isResearchReady, (ready) => {
+  sceneHandle?.setRelicBoost(ready)
+})
+
+const combo = useLaboratoryCombo()
+const wave = useLaboratoryWave()
 
 const isUnlocked = computed(() => unlocked.value)
 const rendererHost = ref<HTMLElement | null>(null)
 const hasStarted = ref(false)
 const hudRef = shallowRef<HudHandle | null>(null)
-let sceneHandle: ReturnType<typeof createLaboratoryScene> | null = null
 let sceneCleanup: (() => void) | null = null
 
 const legendaryState = ref<'idle' | 'intro' | 'battle' | 'victory' | 'defeat' | 'capture'>('idle')
 const legendaryEnemy = ref<DexShlagemon | null>(null)
 const legendaryBase = ref<BaseShlagemon | null>(null)
 const legendaryLevel = ref(150)
+/** Rencontre chromatique : capturer l'ennemi rend la fiche du dex chromatique. */
+const legendaryShiny = ref(false)
 
 const finaleState = ref<'idle' | 'intro' | 'battle' | 'victory' | 'defeat'>('idle')
 const finaleTeam = ref<BaseShlagemon[]>([])
@@ -114,6 +132,8 @@ const isFinaleActive = computed(() => finaleState.value !== 'idle')
 const shouldShowIntro = computed(() => isUnlocked.value && !hasStarted.value)
 const isInteractive = computed(() => isUnlocked.value && hasStarted.value && !shouldShowIntro.value && !isLegendaryActive.value && !isFinaleActive.value)
 
+const isInteractiveTicker = computed(() => isUnlocked.value && hasStarted.value && !isLegendaryActive.value && !isFinaleActive.value)
+
 const shouldRunResearchTimer = computed(() => isUnlocked.value && hasStarted.value && !isLegendaryActive.value && !isFinaleActive.value)
 
 const { pause: pauseResearchTimer, resume: resumeResearchTimer } = useIntervalFn(() => {
@@ -122,7 +142,22 @@ const { pause: pauseResearchTimer, resume: resumeResearchTimer } = useIntervalFn
   if (isResearchReady.value)
     return
   tryAdvanceResearchProgress()
-}, 10_000, { immediate: false })
+}, PASSIVE_RESEARCH_INTERVAL_MS, { immediate: false })
+
+const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
+  const at = Date.now()
+  combo.tick(at)
+  const outcome = wave.tick(at)
+  if (outcome)
+    resolveWave(outcome)
+}, 200, { immediate: false })
+
+watch(isInteractiveTicker, (active) => {
+  if (active)
+    resumeRunTicker()
+  else
+    pauseRunTicker()
+}, { immediate: true })
 
 watch(shouldRunResearchTimer, (active) => {
   if (active)
@@ -456,6 +491,7 @@ function mountScene() {
   if (!rendererHost.value || sceneCleanup || !hasStarted.value)
     return
   const handle = createLaboratoryScene(rendererHost.value)
+  handle.setRelicBoost(isResearchReady.value)
   sceneHandle = handle
   sceneCleanup = () => {
     handle.cleanup()
@@ -523,6 +559,7 @@ watch(() => finaleState.value, (state) => {
 
 onUnmounted(() => {
   pauseResearchTimer()
+  pauseRunTicker()
   disposeScene()
   audio.fadeToMusic(defaultMusic)
   finaleSessionTriggered.value = false
@@ -568,28 +605,63 @@ function onPointerDown(event: PointerEvent) {
     rate: randomPitch(1, 0.05),
   })
   const result = sceneHandle.shoot(ndcX, ndcY)
-  if (result) {
-    const reward = laboratory.calculateShlagpurReward(result.rewardMultiplier)
-    game.addShlagpur(reward)
-    audio.playSfx('laboratory-explose-a', {
-      rate: randomPitch(1, 0.08),
-    })
-    const isTaurus = result.type === 'relic'
-    laboratory.registerHit(isTaurus)
-    if (isTaurus) {
-      const progressBeforeHit = researchProgress.value
-      tryAdvanceResearchProgress()
-      const threshold = researchThreshold.value
-      const shouldTriggerLegendary = threshold > 0
-        && legendaryState.value === 'idle'
-        && (progressBeforeHit >= threshold || researchProgress.value >= threshold)
-      if (shouldTriggerLegendary) {
-        laboratory.recordLegendaryEncounter()
-        laboratory.resetScore()
-        beginLegendaryEncounter()
-      }
+  if (!result) {
+    combo.registerMiss()
+    return
+  }
+  audio.playSfx('laboratory-explose-a', {
+    rate: randomPitch(1, 0.08),
+  })
+  const kills = [
+    { type: result.type, rewardMultiplier: result.rewardMultiplier },
+    ...result.chain,
+  ]
+  let relicHit = false
+  for (const kill of kills) {
+    const multiplier = combo.registerKill()
+    const base = laboratory.calculateShlagpurReward(kill.rewardMultiplier)
+    game.addShlagpur(asteroidReward(base, kill.type, multiplier))
+    laboratory.registerHit(kill.type === 'relic')
+    if (kill.type === 'relic') {
+      relicHit = true
+      tryAdvanceResearchProgress(researchGain('relic', multiplier), true)
+    }
+    else if (!isResearchReady.value) {
+      tryAdvanceResearchProgress(researchGain(kill.type, multiplier), false)
     }
   }
+  wave.addKills(kills.length)
+  const outcome = wave.tick()
+  if (outcome) {
+    resolveWave(outcome)
+    return
+  }
+  if (relicHit && !wave.active.value && legendaryState.value === 'idle' && isResearchReady.value)
+    beginWave()
+}
+
+/** Jauge pleine et relique touchée : une vague d'astéroïdes précède le légendaire. */
+function beginWave() {
+  const target = debug.value
+    ? 3
+    : waveTarget(laboratory.legendaryEncounters)
+  wave.start(target)
+  toast.info(t('components.panel.Laboratory.wave.start', { target }))
+}
+
+function resolveWave(outcome: 'success' | 'failed') {
+  wave.stop()
+  if (outcome === 'success') {
+    toast.success(t('components.panel.Laboratory.wave.success'))
+    laboratory.recordLegendaryEncounter()
+    laboratory.resetScore()
+    beginLegendaryEncounter()
+    return
+  }
+  const threshold = researchThreshold.value
+  laboratory.resetScore()
+  laboratory.addScore(threshold * WAVE_FAIL_KEEP_RATIO, threshold)
+  toast.warning(t('components.panel.Laboratory.wave.failed'))
 }
 
 const LEGENDARY_SEQUENCE: Array<{ id: string, level: number }> = [
@@ -632,6 +704,9 @@ function beginLegendaryEncounter() {
   }
   legendaryBase.value = encounter.base
   legendaryLevel.value = encounter.level
+  legendaryShiny.value = encounter.shiny
+  if (encounter.shiny)
+    toast.info(t('components.panel.Laboratory.shinySignal'))
   legendaryEnemy.value = null
   legendaryState.value = 'intro'
   if (debug.value)
@@ -645,12 +720,13 @@ function finishLegendaryEncounter() {
   legendaryEnemy.value = null
   legendaryBase.value = null
   legendaryLevel.value = 150
+  legendaryShiny.value = false
   audio.fadeToMusic(defaultMusic)
   resetAim()
   laboratory.setLegendaryBattleActive(false)
 }
 
-function selectLegendaryEncounter(): { base: BaseShlagemon, level: number } | null {
+function selectLegendaryEncounter(): { base: BaseShlagemon, level: number, shiny: boolean } | null {
   if (hasCompletedDex.value)
     return selectEliteEncounter()
   const captured = capturedBaseIds.value
@@ -659,17 +735,23 @@ function selectLegendaryEncounter(): { base: BaseShlagemon, level: number } | nu
       continue
     const base = legendaryBaseMap[entry.id]
     if (base)
-      return { base, level: entry.level }
+      return { base, level: entry.level, shiny: false }
   }
   return null
 }
 
-function selectEliteEncounter(): { base: BaseShlagemon, level: number } | null {
+/**
+ * Dex complet : chaque rencontre vise une espèce pas encore chromatique (c'est
+ * l'objectif de fin de jeu) ; une fois les 170 chromatiques, retour au hasard.
+ */
+function selectEliteEncounter(): { base: BaseShlagemon, level: number, shiny: boolean } | null {
   const pool = buildResearchEncounterPool()
   if (!pool.length)
     return null
-  const base = pool[Math.floor(Math.random() * pool.length)]
-  return { base, level: 200 }
+  const notShiny = pool.filter(base => !dex.shlagemons.some(mon => mon.base.id === base.id && mon.isShiny))
+  const candidates = notShiny.length ? notShiny : pool
+  const base = candidates[Math.floor(Math.random() * candidates.length)]
+  return { base, level: 200, shiny: notShiny.length > 0 }
 }
 
 function generateFinaleTeam(): BaseShlagemon[] {
@@ -731,11 +813,19 @@ function startFinaleBattle() {
   audio.fadeToMusic(battleMusic)
 }
 
+/** Première victoire du duel final : une boîte légendaire, une seule fois. */
+function rewardFinaleVictory() {
+  const id = useLootBoxStore().grant('legendary', 'laboratory', 'laboratory:finale')
+  if (id)
+    toast.success(t('components.panel.Laboratory.finaleReward'))
+}
+
 function advanceFinaleEnemy() {
   finaleEnemyIndex.value += 1
   if (finaleEnemyIndex.value >= finaleTeam.value.length) {
     finaleState.value = 'victory'
     finaleEnemy.value = null
+    rewardFinaleVictory()
     audio.fadeToMusic(defaultMusic)
     resetFinaleHpMemory(finaleHpMemory)
     return
@@ -781,7 +871,7 @@ function startLegendaryBattle() {
     return
   }
   player.hpCurrent = dex.maxHp(player)
-  const enemy = createDexShlagemon(legendaryBase.value, false, legendaryLevel.value, wildLevel.highestWildLevel)
+  const enemy = createDexShlagemon(legendaryBase.value, legendaryShiny.value, legendaryLevel.value, wildLevel.highestWildLevel)
   if (isLegendaryBase.value)
     enemy.rarity = Math.max(enemy.rarity, 100)
   enemy.hpCurrent = enemy.hp
@@ -954,6 +1044,13 @@ const ui = useUIStore()
           :threshold="researchThreshold"
           :ready="isResearchReady"
           :reward="RESEARCH_POINT_REWARD"
+          :combo="combo.combo.value"
+          :combo-multiplier="combo.multiplier.value"
+          :combo-ratio="combo.remainingRatio.value"
+          :wave-active="wave.active.value"
+          :wave-kills="wave.kills.value"
+          :wave-target="wave.target.value"
+          :wave-seconds="wave.remainingSeconds.value"
         />
       </template>
 
