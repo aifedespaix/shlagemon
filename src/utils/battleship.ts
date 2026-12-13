@@ -215,7 +215,7 @@ export function createBattleshipAI(
       const hits = unresolvedHits()
       if (!hits.length && rng() < slip)
         return open[Math.floor(rng() * open.length)]
-      const score = Array.from({ length: CELL_COUNT }).fill(0)
+      const score = Array.from({ length: CELL_COUNT }).fill(0) as number[]
       for (const length of remaining) {
         for (const vertical of [false, true]) {
           for (let row = 0; row < BOARD_SIZE; row++) {
