@@ -10,6 +10,7 @@ fr:
   mapAria: 'Ouvrir la carte. {zone}, {sub}. Raccourci M'
   progress: '{done} objectifs sur {total} accomplis'
   village: Village
+  enterVillage: 'Entrer dans {village}'
 en:
   prev: 'Previous zone: {zone}'
   next: 'Next zone: {zone}'
@@ -22,3 +23,4 @@ en:
   mapAria: 'Open the map. {zone}, {sub}. Shortcut M'
   progress: '{done} of {total} objectives done'
   village: Village
+  enterVillage: 'Enter {village}'

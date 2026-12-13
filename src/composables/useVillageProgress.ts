@@ -16,11 +16,11 @@ export interface VillageObjective {
 }
 
 /**
- * Progress of the player in the current village and its wild zone: king,
+ * Progress of the player in a village (the current one by default) and its wild zone: king,
  * captures, arena and its challenge, mini-game and the cybercafé games. Only
  * the objectives the village offers are listed.
  */
-export function useVillageProgress() {
+export function useVillageProgress(target?: MaybeRefOrGetter<VillageZone | null>) {
   const zone = useZoneStore()
   const progress = useZoneProgressStore()
   const dex = useShlagedexStore()
@@ -29,9 +29,12 @@ export function useVillageProgress() {
   const { t } = useI18n()
   const k = (key: string) => `composables.useVillageProgress.${key}`
 
-  const village = computed(() => zone.current.type === 'village'
-    ? zone.current as VillageZone
-    : null)
+  /** The village given, or the one the player is in. */
+  const village = computed(() => target !== undefined
+    ? toValue(target)
+    : zone.current.type === 'village'
+      ? zone.current as VillageZone
+      : null)
   const wild = computed(() => {
     const id = village.value?.attachedTo
     return id

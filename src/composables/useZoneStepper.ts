@@ -1,9 +1,11 @@
-import type { Zone } from '~/type/zone'
+import type { VillageZone, Zone } from '~/type/zone'
 
 /**
- * Zone by zone travel: the previous and next open zones in the order of the
- * world (each wild zone, then the village attached to it), and the moves to
- * reach them. The map stays for long trips.
+ * Zone by zone travel: the previous and next open WILD zones, and the moves
+ * to reach them. Villages are not steps: a village hangs off its wild zone and
+ * is entered with `enterVillage` (from the zone) and left with `leaveVillage`.
+ * Inside a village, the arrows lead to the wild zones around its own zone.
+ * The map stays for long trips and reaches everything, labs included.
  */
 export function useZoneStepper() {
   const zone = useZoneStore()
@@ -14,13 +16,26 @@ export function useZoneStepper() {
   const accessibility = useAccessibilityStore()
   const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
-  const index = computed(() => accessibleZones.value.findIndex(z => z.id === zone.currentId))
+  const wildZones = computed(() => accessibleZones.value.filter(z => z.type === 'sauvage'))
+  /** Wild zone the player stands in, or the one the current village hangs off. */
+  const anchorId = computed(() => zone.current.type === 'village'
+    ? zone.current.attachedTo
+    : zone.current.id)
+  const index = computed(() => wildZones.value.findIndex(z => z.id === anchorId.value))
   const prev = computed<Zone | null>(() => index.value > 0
-    ? accessibleZones.value[index.value - 1]
+    ? wildZones.value[index.value - 1]
     : null)
-  const next = computed<Zone | null>(() => index.value >= 0 && index.value < accessibleZones.value.length - 1
-    ? accessibleZones.value[index.value + 1]
+  const next = computed<Zone | null>(() => index.value >= 0 && index.value < wildZones.value.length - 1
+    ? wildZones.value[index.value + 1]
     : null)
+  /** Open village of the current wild zone (the laboratory is only reached from the map). */
+  const village = computed<VillageZone | null>(() => {
+    if (zone.current.type !== 'sauvage')
+      return null
+    const found = accessibleZones.value.find((z): z is VillageZone =>
+      z.type === 'village' && z.attachedTo === zone.current.id && !z.requiresLaboratoryUnlock)
+    return found ?? null
+  })
   /**
    * Moves are refused during an arena fight and for a short while after entering a wild zone.
    * The wait is skipped while a trip plays: steps then chain on the same map.
@@ -38,7 +53,15 @@ export function useZoneStepper() {
       travel.step(from, target.id)
   }
 
+  function leaveVillage(): void {
+    if (zone.current.type === 'village' && zone.current.attachedTo)
+      go(zone.zones.find(z => z.id === (zone.current as VillageZone).attachedTo) ?? null)
+  }
+
   return {
+    village,
+    enterVillage: () => go(village.value),
+    leaveVillage,
     prev,
     next,
     busy,

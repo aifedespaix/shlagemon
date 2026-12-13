@@ -19,7 +19,24 @@ const ui = useUIStore()
 const layout = useLayoutStore()
 const visit = useZoneVisitStore()
 const info = useZoneInfoStore()
-const { prev, next, busy, goPrev, goNext } = useZoneStepper()
+const { prev, next, busy, goPrev, goNext, village, enterVillage } = useZoneStepper()
+const { objectives: villageGoals, doneCount: villageDone } = useVillageProgress(village)
+/** Entering a village from its wild zone: a small button next to the zone button. */
+const villageProgress = computed(() => villageGoals.value.length
+  ? `${villageDone.value}/${villageGoals.value.length}`
+  : '')
+const villageLabel = computed(() => village.value
+  ? t('components.zone.Stepper.enterVillage', {
+      village: t(village.value.name),
+    })
+  : '')
+
+function goVillage(): void {
+  if (busy.value)
+    return
+  vibrate(HAPTIC.tick)
+  enterVillage()
+}
 
 /** The arrows only show once a second zone is open. */
 const travelling = computed(() => info.hasMultipleZones)
@@ -149,6 +166,20 @@ function openMap(): void {
     </component>
 
     <div class="zs-side zs-right">
+      <button
+        v-if="village"
+        v-tooltip="villageLabel"
+        type="button"
+        class="zs-village"
+        :class="{ 'zs-off': busy }"
+        :aria-label="villageLabel"
+        :aria-disabled="busy"
+        @click="goVillage"
+      >
+        <span class="i-carbon:home block text-sm" aria-hidden="true" />
+        <span>{{ t('components.zone.Stepper.village') }}</span>
+        <span v-if="villageProgress" class="tabular-nums opacity-80">{{ villageProgress }}</span>
+      </button>
       <slot name="right" />
     </div>
 
@@ -169,6 +200,27 @@ function openMap(): void {
 </template>
 
 <style scoped>
+.zs-village {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-brand-ink, inherit);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  transition: background-color 0.15s;
+}
+.zs-village:hover {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.zs-village.zs-off {
+  opacity: 0.45;
+  cursor: default;
+}
 .zs-step {
   position: relative;
   flex: none;

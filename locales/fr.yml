@@ -1998,6 +1998,7 @@ components:
       openMapShort: Ouvrir la carte
       mapAria: Ouvrir la carte. {zone}, {sub}. Raccourci M
       progress: '{done} objectifs sur {total} accomplis'
+      enterVillage: Entrer dans {village}
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage
