@@ -3,8 +3,10 @@ import type { ActivityContent } from '~/type/layout'
 import ArenaPanel from './Arena.vue'
 import BarPanel from './Bar.vue'
 import BreedingPanel from './Breeding.vue'
+import CasinoPanel from './Casino.vue'
 import DialogPanel from './Dialog.vue'
 import DojoPanel from './Dojo.vue'
+import EmmosucePanel from './Emmosuce.vue'
 import FactoryPanel from './Factory.vue'
 import MiniGamePanel from './MiniGame.vue'
 import PoulaillerPanel from './Poulailler.vue'
@@ -27,6 +29,8 @@ const components = {
   breeding: BreedingPanel,
   bar: BarPanel,
   factory: FactoryPanel,
+  casino: CasinoPanel,
+  emmosuce: EmmosucePanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

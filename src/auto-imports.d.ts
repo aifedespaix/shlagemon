@@ -212,6 +212,7 @@ declare global {
   const useCached: typeof import('@vueuse/core').useCached
   const useCaptureLimitModalStore: typeof import('./stores/captureLimitModal').useCaptureLimitModalStore
   const useCaptureStatus: typeof import('./composables/useCaptureStatus').useCaptureStatus
+  const useCasinoStore: typeof import('./stores/casino').useCasinoStore
   const useChatTime: typeof import('./composables/useChatTime').useChatTime
   const useChromaticPotionStore: typeof import('./stores/chromaticPotion').useChromaticPotionStore
   const useClipboard: typeof import('@vueuse/core').useClipboard
@@ -264,6 +265,7 @@ declare global {
   const useElementOverflow: typeof import('@vueuse/core').useElementOverflow
   const useElementSize: typeof import('@vueuse/core').useElementSize
   const useElementVisibility: typeof import('@vueuse/core').useElementVisibility
+  const useEmmosuceStore: typeof import('./stores/emmosuce').useEmmosuceStore
   const useEquipmentStore: typeof import('./stores/equipment').useEquipmentStore
   const useEtronStore: typeof import('./stores/etron').useEtronStore
   const useEventBus: typeof import('@vueuse/core').useEventBus
@@ -581,6 +583,9 @@ declare global {
   export type { BreedingJob, BreedingState } from './stores/breeding'
   import('./stores/breeding')
   // @ts-ignore
+  export type { BlackjackHand, RouletteResult, SlotResult } from './stores/casino'
+  import('./stores/casino')
+  // @ts-ignore
   export type { DeckSort } from './stores/deckFilter'
   import('./stores/deckFilter')
   // @ts-ignore
@@ -862,6 +867,7 @@ declare module 'vue' {
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
     readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>
+    readonly useCasinoStore: UnwrapRef<typeof import('./stores/casino')['useCasinoStore']>
     readonly useChatTime: UnwrapRef<typeof import('./composables/useChatTime')['useChatTime']>
     readonly useChromaticPotionStore: UnwrapRef<typeof import('./stores/chromaticPotion')['useChromaticPotionStore']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
@@ -914,6 +920,7 @@ declare module 'vue' {
     readonly useElementOverflow: UnwrapRef<typeof import('@vueuse/core')['useElementOverflow']>
     readonly useElementSize: UnwrapRef<typeof import('@vueuse/core')['useElementSize']>
     readonly useElementVisibility: UnwrapRef<typeof import('@vueuse/core')['useElementVisibility']>
+    readonly useEmmosuceStore: UnwrapRef<typeof import('./stores/emmosuce')['useEmmosuceStore']>
     readonly useEquipmentStore: UnwrapRef<typeof import('./stores/equipment')['useEquipmentStore']>
     readonly useEtronStore: UnwrapRef<typeof import('./stores/etron')['useEtronStore']>
     readonly useEventBus: UnwrapRef<typeof import('@vueuse/core')['useEventBus']>

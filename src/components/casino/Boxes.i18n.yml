@@ -1,0 +1,34 @@
+fr:
+  intro: "Les boîtes du guichet : {used} sur {max} achetées aujourd'hui. Pas de boîte légendaire ici."
+  tier:
+    normal: Boîte normale
+    rare: Boîte rare
+    epic: Boîte épique
+  contents:
+    normal: 2 cadeaux, surtout communs. Le prix de la tranquillité.
+    rare: 3 cadeaux dont au moins un rare, parfois un épique.
+    epic: 4 cadeaux dont au moins un épique, une chance de légendaire.
+  chips: jetons
+  left: "Encore {n} sur {max} aujourd'hui"
+  buy: Acheter
+  soldOut: Épuisée pour aujourd'hui
+  missing: 'Il te manque {n} jetons : aller au guichet'
+  bought: "{tier} achetée. Elle t'attend dans ton sac à boîtes."
+  note: Les boîtes achetées s'ouvrent comme les autres. Leur prix en jetons est calculé pour ne jamais valoir plus que ce qu'elles contiennent en moyenne.
+en:
+  intro: 'Counter boxes: {used} of {max} bought today. No legendary box here.'
+  tier:
+    normal: Normal box
+    rare: Rare box
+    epic: Epic box
+  contents:
+    normal: 2 gifts, mostly common. The price of peace of mind.
+    rare: 3 gifts with at least one rare, sometimes an epic.
+    epic: 4 gifts with at least one epic, a chance at a legendary.
+  chips: chips
+  left: '{n} of {max} left today'
+  buy: Buy
+  soldOut: Sold out for today
+  missing: 'You are {n} chips short: go to the counter'
+  bought: '{tier} bought. It is waiting in your box bag.'
+  note: Bought boxes open like any other. Their chip price is set so they never cost less than what they hold on average.

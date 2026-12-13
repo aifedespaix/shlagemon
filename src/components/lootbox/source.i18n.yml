@@ -8,6 +8,7 @@ fr:
   event: Évènement
   laboratory: Laboratoire
   village: Village terminé
+  casino: Casino de Paume
   debug: Mode développeur
 en:
   arena: Arena victory
@@ -19,4 +20,5 @@ en:
   event: Event
   laboratory: Laboratory
   village: Village completed
+  casino: Paume Casino
   debug: Developer mode

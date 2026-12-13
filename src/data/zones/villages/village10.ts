@@ -26,6 +26,12 @@ export const village10: Zone = {
   attachedTo: savage05.id as SavageZoneId,
   minLevel: 10,
   pois: {
+    emmosuce: {
+      id: 'emmosuce',
+      type: 'emmosuce',
+      label: 'Émmosüce',
+      position: { lat: -170, lng: 100 },
+    },
     shop: {
       id: 'shop',
       type: 'shop',

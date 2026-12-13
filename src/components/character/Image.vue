@@ -12,9 +12,11 @@ const props = defineProps<{
   alt: string
   /** UnoCSS icon class used when the character has no portrait. */
   icon?: string
+  /** Variant image of the character (`<pose>.webp` in the same folder), e.g. a mood. */
+  pose?: string
 }>()
 
-const src = computed(() => `/characters/${props.id}/${props.id}.webp`)
+const src = computed(() => `/characters/${props.id}/${props.pose ?? props.id}.webp`)
 </script>
 
 <template>

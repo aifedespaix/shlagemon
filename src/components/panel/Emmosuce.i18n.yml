@@ -1,0 +1,133 @@
+fr:
+  title: Émmosüce
+  exit: Quitter la casse
+  signAria: Enseigne de la ressourcerie Émmosüce
+  intro:
+    first: >-
+      Mes amis, bienvenue à Émmosüce, la ressourcerie de la paroisse. Donnez-nous
+      ce qui dort dans votre sac, nous le donnerons à ceux qui en ont besoin.
+      Plus vous donnez, plus nos rayons s'ouvrent et plus nos prix fondent.
+      C'est écrit dans l'Évangile selon saint Carburant.
+    again: Re, mon enfant. Qu'as-tu d'inutile à offrir à la communauté ?
+    cta: Entrer dans la casse
+  outro: Allez en paix, et revenez à l'heure du réassort.
+  quips:
+    welcome:
+      1: Mes amis, au rabais !
+      2: Les affaires du Seigneur sont à prix cassés.
+      3: Entre, ne sois pas timide. Les pneus ne mordent pas.
+    donate:
+      1: 'Que le Seigneur te le rende, ou à défaut la monnaie. (+{pts} points)'
+      2: 'Béni sois-tu. Et ton sac aussi, il respire mieux. (+{pts} points)'
+      3: "Merci pour ce don. Je le revends tout de suite, c'est la charité. (+{pts} points)"
+    buy:
+      1: Une bonne affaire, une ! Ne dis pas où tu l'as eue.
+      2: Emporte-le vite, avant que ma conscience se réveille.
+      3: Vendu. Les pauvres te remercient, ma caisse aussi.
+    nothing:
+      1: Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
+  donate:
+    title: Bac à dons
+    ready: '{n} objets inutiles ou en surplus : {pts} points de don.'
+    none: Rien d'inutile pour l'instant. Garde ton sac, ou choisis toi-même.
+    useless: Tout donner l'inutile
+    choose: Choisir moi-même
+  pot:
+    title: Cagnotte
+    next: '{pts} points. Prochain palier : {next} points ({name}).'
+    max: '{pts} points. Palier maximum atteint.'
+    perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
+  level:
+    0: Passant
+    1: Habitué
+    2: Bienfaiteur
+    3: Pilier de la casse
+    4: Saint patron des pneus
+  shelf:
+    title: Rayons de l'heure
+    restock: 'Réassort dans {t}'
+    locked: 'Réservé : {name}'
+    left: '{n} en rayon'
+    buy: Acheter 1
+    all: 'Tout ({n})'
+    soldOut: Épuisé
+  rarity:
+    0: Commun
+    1: Rare
+    2: Épique
+    3: Légendaire
+  details:
+    title: Comment ça marche
+    body: >-
+      Chaque heure, l'étal est tiré au sort (le même pour tout le monde, recharger
+      ne change rien). Les remises dépendent de ta cagnotte : jusqu'à 15 % au
+      début, jusqu'à 60 % au sommet. Un objet donné ne vaut que 30 % de son prix
+      en points : acheter pour redonner ne rapporte jamais. Les objets uniques et
+      équipements ne se donnent pas.
+  footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
+en:
+  title: Émmosüce
+  exit: Leave the scrapyard
+  signAria: Sign of the Émmosüce thrift shop
+  intro:
+    first: >-
+      My friends, welcome to Émmosüce, the parish thrift shop. Give us what
+      sleeps in your bag and we will give it to those in need. The more you
+      give, the more our shelves open and the lower our prices fall. It is
+      written in the Gospel according to Saint Fuel.
+    again: Hello again, my child. What useless thing do you bring the community?
+    cta: Enter the scrapyard
+  outro: Go in peace, and come back at restock time.
+  quips:
+    welcome:
+      1: My friends, at a discount!
+      2: The Lord's goods are at smashed prices.
+      3: Come in, do not be shy. The tyres do not bite.
+    donate:
+      1: 'May the Lord repay you, or at least give change. (+{pts} points)'
+      2: 'Blessed be you. And your bag, it breathes better. (+{pts} points)'
+      3: 'Thanks for the gift. I resell it at once, that is charity. (+{pts} points)'
+    buy:
+      1: A bargain, that! Do not say where you got it.
+      2: Take it quick, before my conscience wakes up.
+      3: Sold. The poor thank you, and so does my till.
+    nothing:
+      1: Nothing useless? Come back when your bag overflows.
+  donate:
+    title: Donation bin
+    ready: '{n} useless or surplus items: {pts} donation points.'
+    none: Nothing useless right now. Keep your bag, or pick yourself.
+    useless: Give all the useless
+    choose: Choose myself
+  pot:
+    title: Pot
+    next: '{pts} points. Next tier: {next} points ({name}).'
+    max: '{pts} points. Top tier reached.'
+    perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
+  level:
+    0: Passer-by
+    1: Regular
+    2: Benefactor
+    3: Pillar of the scrapyard
+    4: Patron saint of tyres
+  shelf:
+    title: This hour's shelves
+    restock: 'Restock in {t}'
+    locked: 'Reserved: {name}'
+    left: '{n} on the shelf'
+    buy: Buy 1
+    all: 'All ({n})'
+    soldOut: Sold out
+  rarity:
+    0: Common
+    1: Rare
+    2: Epic
+    3: Legendary
+  details:
+    title: How it works
+    body: >-
+      Every hour the shelf is drawn at random (the same for everyone, reloading
+      changes nothing). Discounts depend on your pot: up to 15% at the start, up
+      to 60% at the top. A donated item is worth only 30% of its price in points:
+      buying to give back never pays. Unique items and equipment cannot be donated.
+  footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.

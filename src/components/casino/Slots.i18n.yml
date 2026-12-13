@@ -1,0 +1,32 @@
+fr:
+  pull: Tirer le levier
+  spinning: Les rouleaux tournent…
+  won: 'GAGNÉ : {n} JETONS'
+  lost: PERDU. REJOUEZ.
+  insert: INSÉREZ VOTRE MISE
+  stake: Mise
+  spin: 'Lancer ({n})'
+  balance: 'Solde : {n} jetons'
+  noChips: 'Plus de jetons : aller au guichet'
+  paytable: Table des gains (ligne du milieu)
+  symbol: Combinaison
+  pays: Gain
+  refund: mise rendue
+  oddsTitle: Probabilités et gains
+  odds: 'Trois rouleaux indépendants, les pourcentages sont la chance de chaque symbole. Retour moyen : {rtp} % de la mise. Mise de {min} à {max} jetons.'
+en:
+  pull: Pull the lever
+  spinning: The reels are spinning…
+  won: 'WON: {n} CHIPS'
+  lost: LOST. PLAY AGAIN.
+  insert: INSERT YOUR STAKE
+  stake: Stake
+  spin: 'Spin ({n})'
+  balance: 'Balance: {n} chips'
+  noChips: 'Out of chips: go to the counter'
+  paytable: Paytable (middle line)
+  symbol: Combination
+  pays: Payout
+  refund: stake back
+  oddsTitle: Odds and payouts
+  odds: "Three independent reels, the percentages are each symbol's chance. Average return: {rtp}% of the stake. Stakes from {min} to {max} chips."

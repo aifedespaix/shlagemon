@@ -1,0 +1,119 @@
+<script setup lang="ts">
+import type { DonationGroup } from '~/utils/emmosuce'
+import { allItems } from '~/data/items'
+import { donationGroup, donationPoints, isTradable } from '~/utils/emmosuce'
+
+const emit = defineEmits<{ (e: 'donated', points: number): void }>()
+/** Choisir soi-même ce qu'on donne : groupes inutile / surplus / utile, quantité par objet. */
+const open = defineModel<boolean>({ required: true })
+const inventory = useInventoryStore()
+const evolution = useEvolutionItemStore()
+const emmosuce = useEmmosuceStore()
+const { t } = useI18n()
+
+interface Row { id: string, name: string, have: number, group: DonationGroup, suggested: number, points: number }
+
+const rows = computed<Row[]>(() => {
+  const out: Row[] = []
+  for (const { item, qty } of inventory.list) {
+    if (!isTradable(item) || qty <= 0)
+      continue
+    const { group, donatable } = donationGroup(item, qty, item.type === 'evolution'
+      ? evolution.canUse(item)
+      : true)
+    out.push({
+      id: item.id,
+      name: item.name,
+      have: qty,
+      group,
+      suggested: donatable,
+      points: donationPoints(item),
+    })
+  }
+  return out
+})
+const GROUPS: DonationGroup[] = ['useless', 'surplus', 'useful']
+const picks = ref<Record<string, number>>({})
+
+watch(open, (v) => {
+  if (v)
+    picks.value = {}
+})
+
+const total = computed(() => rows.value.reduce((s, r) => s + (picks.value[r.id] ?? 0) * r.points, 0))
+const count = computed(() => Object.values(picks.value).reduce((s, n) => s + n, 0))
+
+function set(r: Row, n: number) {
+  picks.value[r.id] = Math.max(0, Math.min(r.have, n))
+}
+function addSurplus() {
+  for (const r of rows.value) {
+    if (r.group !== 'useful')
+      picks.value[r.id] = r.suggested
+  }
+}
+function donate() {
+  const gained = emmosuce.donate(Object.entries(picks.value).map(([id, qty]) => ({ id, qty })))
+  open.value = false
+  emit('donated', gained)
+}
+const itemOf = (id: string) => allItems.find(i => i.id === id)!
+</script>
+
+<template>
+  <UiModal v-model="open" :title="t('components.emmosuce.DonationModal.title')" size="md">
+    <p v-if="!rows.length" class="text-sm">
+      {{ t('components.emmosuce.DonationModal.empty') }}
+    </p>
+    <div v-else class="flex flex-col gap-3">
+      <div class="flex flex-wrap gap-2">
+        <UiButton size="sm" variant="tonal" @click="addSurplus">
+          {{ t('components.emmosuce.DonationModal.addSurplus') }}
+        </UiButton>
+        <UiButton size="sm" variant="outline" :disabled="!count" @click="picks = {}">
+          {{ t('components.emmosuce.DonationModal.clear') }}
+        </UiButton>
+      </div>
+      <template v-for="g in GROUPS" :key="g">
+        <section v-if="rows.some(r => r.group === g)">
+          <h3 class="mb-1 text-sm font-bold">
+            {{ t(`components.emmosuce.DonationModal.group.${g}`) }}
+          </h3>
+          <ul class="flex flex-col gap-1">
+            <li
+              v-for="r in rows.filter(x => x.group === g)"
+              :key="r.id"
+              class="min-h-14 flex items-center gap-2 border border-gray-200 rounded-xl px-2 py-1 dark:border-gray-700"
+            >
+              <EmmosuceItemIcon :item="itemOf(r.id)" />
+              <span class="min-w-0 flex flex-1 flex-col">
+                <span class="truncate text-sm font-semibold">{{ t(r.name) }}</span>
+                <span class="text-xs text-gray-500">{{ t('components.emmosuce.DonationModal.have', { n: r.have, pts: r.points }) }}</span>
+              </span>
+              <div class="flex items-center gap-1">
+                <UiButton size="sm" variant="outline" :aria-label="t('components.emmosuce.DonationModal.less')" :disabled="!(picks[r.id] ?? 0)" @click="set(r, (picks[r.id] ?? 0) - 1)">
+                  −
+                </UiButton>
+                <span class="min-w-8 text-center text-sm font-bold tabular-nums">{{ picks[r.id] ?? 0 }}</span>
+                <UiButton size="sm" variant="outline" :aria-label="t('components.emmosuce.DonationModal.more')" :disabled="(picks[r.id] ?? 0) >= r.have" @click="set(r, (picks[r.id] ?? 0) + 1)">
+                  +
+                </UiButton>
+                <UiButton size="sm" variant="tonal" @click="set(r, r.have)">
+                  {{ t('components.emmosuce.DonationModal.all') }}
+                </UiButton>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </template>
+    </div>
+    <template #footer>
+      <div class="w-full flex items-center justify-between gap-2">
+        <span class="text-sm">{{ t('components.emmosuce.DonationModal.total', { n: count, pts: total }) }}</span>
+        <UiButton type="primary" :disabled="!count" @click="donate">
+          {{ t('components.emmosuce.DonationModal.donate') }}
+        </UiButton>
+      </div>
+    </template>
+  </UiModal>
+</template>

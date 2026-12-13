@@ -1,0 +1,92 @@
+fr:
+  title: Casino de Paume
+  exit: Quitter le casino
+  intro:
+    first: >-
+      Approchez, approchez. Ici, c'est le bureau de change le plus honnête de
+      Paume : on vous prend 5 % à l'entrée, 15 % à la sortie, et on vous le dit.
+      Le reste, c'est du hasard. Bernard Tapi-Vert, patron, flambeur, et
+      accessoirement bienfaiteur de votre portefeuille.
+    again: Re-bonjour. Les jetons n'ont pas d'odeur, mais les vôtres sentent la chance.
+    cta: Voir le guichet
+  outro: Revenez quand vous aurez de nouveau des Shlagédiamants à ne plus savoir qu'en faire.
+  chips: jetons
+  chipsAria: '{n} jetons'
+  rooms: Salles du casino
+  room:
+    counter: Guichet
+    boxes: Boîtes
+    roulette: Roulette
+    slots: Machines
+    blackjack: Blackjack
+  disclaimer: "Jetons fictifs, aucun argent réel. La maison gagne en moyenne : ici, on vous le dit. Jouez avec modération, c'est un jeu de Shlagémons."
+  quips:
+    welcome:
+      1: Le guichet est à gauche, la malchance est partout.
+      2: Entrez, c'est chauffé par les pertes des clients précédents.
+      3: Un petit change ? Je ne prends que 5 %, c'est presque gratuit.
+    win:
+      1: Beau coup. Je note votre visage pour la prochaine fois.
+      2: Gagné ! Ne le dites à personne, ça fait fuir la chance.
+      3: La maison salue l'artiste. Et reprend sa mise plus tard.
+    lose:
+      1: Perdu. C'est le but, mais je compatis.
+      2: La roue a tourné. Pas dans votre sens.
+      3: Ça arrive. Surtout ici.
+      4: Un jeton de moins pour vous, un sourire de plus pour moi.
+    big:
+      1: Jackpot ! Je vais devoir rouvrir le coffre, ça me fait mal au dos.
+      2: "Bravo. Je ne vous offre pas de verre : il faut bien que quelqu'un perde."
+    broke:
+      1: Plus de jetons ? Le guichet fait aussi crédit. Non, je plaisante.
+      2: Fauché ? Allez voir l'abbé, il prend les dons.
+    exchange:
+      1: Change effectué. Les frais sont pour la lumière des machines.
+      2: Voilà vos jetons. Ils sont tièdes, ils viennent de la machine à laver.
+      3: Un plaisir de faire affaire. Même à 5 %.
+en:
+  title: Paume Casino
+  exit: Leave the casino
+  intro:
+    first: >-
+      Step right up. This is the most honest currency exchange in Paume: we take
+      5% on the way in, 15% on the way out, and we tell you so. The rest is
+      luck. Bernard Tapi-Vert, owner, high roller, and generous benefactor of
+      your wallet.
+    again: Hello again. Chips have no smell, but yours reek of luck.
+    cta: See the counter
+  outro: Come back when you have more Shlagiamonds than you know what to do with.
+  chips: chips
+  chipsAria: '{n} chips'
+  rooms: Casino rooms
+  room:
+    counter: Counter
+    boxes: Boxes
+    roulette: Roulette
+    slots: Slots
+    blackjack: Blackjack
+  disclaimer: 'Play chips, no real money. The house wins on average: here, we tell you. Play in moderation, it is a Shlagémon game.'
+  quips:
+    welcome:
+      1: The counter is on the left, bad luck is everywhere.
+      2: Come in, it is heated by previous customers' losses.
+      3: A little exchange? I only take 5%, it is almost free.
+    win:
+      1: Nice one. I will remember your face for next time.
+      2: You won! Do not tell anyone, it scares the luck away.
+      3: The house salutes the artist. And takes its stake back later.
+    lose:
+      1: Lost. That is the point, but I sympathise.
+      2: The wheel turned. Not your way.
+      3: It happens. Especially here.
+      4: One chip less for you, one more smile for me.
+    big:
+      1: Jackpot! I will have to reopen the safe, it hurts my back.
+      2: 'Congratulations. I will not buy you a drink: someone has to lose.'
+    broke:
+      1: Out of chips? The counter also gives credit. No, I am kidding.
+      2: Broke? Go and see the abbot, he takes donations.
+    exchange:
+      1: Exchange done. The fees pay for the machine lights.
+      2: Here are your chips. They are warm, they come from the washing machine.
+      3: A pleasure doing business. Even at 5%.

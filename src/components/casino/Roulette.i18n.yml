@@ -1,0 +1,60 @@
+fr:
+  wheelAria: Roue de roulette américaine à 38 cases
+  spinning: Rien ne va plus…
+  landed: La bille s'arrête sur
+  won: 'Tu récupères {n} jetons (gain net : {net}).'
+  lost: 'Perdu : {n} jetons de mise.'
+  place: Pose des jetons sur le tapis, puis lance la roue.
+  balance: 'Solde : {n} jetons'
+  betOn: 'Miser sur {v}'
+  dozen1: 1re douzaine
+  dozen2: 2e douzaine
+  dozen3: 3e douzaine
+  out:
+    low: 1-18
+    even: pair
+    red: rouge
+    black: noir
+    odd: impair
+    high: 19-36
+  chipLabel: Jeton de mise
+  spin: 'Lancer la roue ({n})'
+  undo: Annuler
+  clear: Vider
+  again: Même mise
+  limit: '{bet} / {max} jetons par tour'
+  noChips: 'Plus de jetons : aller au guichet'
+  oddsTitle: Probabilités et gains
+  odds1: 38 cases (1 à 36, 0 et 00). La maison garde 2 cases sur 38.
+  odds2: 'Plein ×{m1}, douzaine ×{m2}, couleur, pair/impair, passe/manque ×{m3} (mise comprise).'
+  odds3: 'Retour moyen : 94,7 % de la mise. Le 0 et le 00 font perdre les chances simples.'
+en:
+  wheelAria: American roulette wheel with 38 pockets
+  spinning: No more bets…
+  landed: The ball lands on
+  won: 'You get {n} chips back (net win: {net}).'
+  lost: 'Lost: {n} chips staked.'
+  place: Put chips on the felt, then spin the wheel.
+  balance: 'Balance: {n} chips'
+  betOn: 'Bet on {v}'
+  dozen1: 1st dozen
+  dozen2: 2nd dozen
+  dozen3: 3rd dozen
+  out:
+    low: 1-18
+    even: even
+    red: red
+    black: black
+    odd: odd
+    high: 19-36
+  chipLabel: Stake chip
+  spin: 'Spin ({n})'
+  undo: Undo
+  clear: Clear
+  again: Same bets
+  limit: '{bet} / {max} chips per round'
+  noChips: 'Out of chips: go to the counter'
+  oddsTitle: Odds and payouts
+  odds1: 38 pockets (1 to 36, 0 and 00). The house keeps 2 pockets out of 38.
+  odds2: 'Straight ×{m1}, dozen ×{m2}, colour, even/odd, low/high ×{m3} (stake included).'
+  odds3: 'Average return: 94.7% of the stake. 0 and 00 lose the even-money bets.'

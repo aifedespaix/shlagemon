@@ -1,0 +1,48 @@
+fr:
+  dealer: Croupier
+  you: Toi
+  soft: souple
+  bet: 'Mise {n}'
+  empty: Choisis une mise et distribue.
+  hit: Tirer
+  stand: Rester
+  double: Doubler
+  deal: 'Distribuer ({n})'
+  again: 'Rejouer ({n})'
+  stake: Mise
+  noChips: 'Plus de jetons : aller au guichet'
+  outcome:
+    blackjack: 'Blackjack ! Tu reçois {n} jetons.'
+    win: 'Gagné ! Tu reçois {n} jetons.'
+    push: 'Égalité : ta mise te revient ({n}).'
+    lose: Perdu. Le croupier l'emporte.
+    bust: 'Tu dépasses 21 : perdu.'
+  rules: Règles de la maison
+  rule1: Le croupier tire jusqu'à 17. Si le croupier fait 22 pile, c'est une égalité.
+  rule2: 'Blackjack naturel payé 6 pour 5 (×{x} la mise). Gain normal : ×2.'
+  rule3: Doubler possible sur les deux premières cartes, une seule carte ensuite. Ni split ni assurance.
+  rule4: "Mise de {min} à {max} jetons. Retour moyen d'environ 91 % de la mise avec la bonne stratégie."
+en:
+  dealer: Dealer
+  you: You
+  soft: soft
+  bet: 'Bet {n}'
+  empty: Pick a stake and deal.
+  hit: Hit
+  stand: Stand
+  double: Double
+  deal: 'Deal ({n})'
+  again: 'Play again ({n})'
+  stake: Stake
+  noChips: 'Out of chips: go to the counter'
+  outcome:
+    blackjack: 'Blackjack! You get {n} chips.'
+    win: 'You win! You get {n} chips.'
+    push: 'Push: your stake comes back ({n}).'
+    lose: Lost. The dealer wins.
+    bust: 'Over 21: lost.'
+  rules: House rules
+  rule1: The dealer draws to 17. If the dealer makes exactly 22, it is a push.
+  rule2: 'Natural blackjack pays 6 to 5 (×{x} the stake). Normal win: ×2.'
+  rule3: Double down on the first two cards, one card only. No split, no insurance.
+  rule4: 'Stakes from {min} to {max} chips. Average return about 91% of the stake with good strategy.'

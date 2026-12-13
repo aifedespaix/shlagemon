@@ -137,6 +137,7 @@ const DEFS: readonly ArtistDef[] = [
           a('patrick-balkanaille', 'Patrick Balkanaille'),
           c('gerard-despoivrieu', 'Gérard Despoivrieu'),
           c('francois-filou', 'François Filou'),
+          h('bernard-tapi-vert', 'Bernard Tapi-Vert'),
         ],
       ],
       [

@@ -1,0 +1,66 @@
+fr:
+  step1: Ce que je donne
+  step2: Combien
+  step3: Ce que je reçois
+  side:
+    shlagidiamond: Shlagédiamant
+    shlagpur: ShlagPur
+    shlagidolar: Shlagédollar
+    chips: Jeton
+  give:
+    shlagidiamond: Shlagédiamants contre jetons
+    shlagpur: ShlagPurs contre jetons
+    shlagidolar: Shlagédollars contre jetons
+    chips: Jetons contre Shlagédollars
+  rateIn: '1 {unit} = {v} jetons'
+  rateInSmall: '{n} {unit}s = 1 jeton'
+  rateOut: '1 jeton = {v} Shlagédollars'
+  trend:
+    up: cours en hausse
+    down: cours en baisse
+    flat: cours stable
+  cap: 'Plafond du jour : {left} jetons sur {max} encore échangeables.'
+  valueIn: Valeur au cours du jour
+  valueOut: Valeur des jetons
+  dollars: Shlagédollars
+  chipsUnit: jetons
+  feeIn: 'Frais de change ({pct} %)'
+  feeOut: 'Commission de la maison ({pct} %)'
+  youGet: Tu reçois
+  confirm: Échanger
+  wallet: Ce que j'ai
+  worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
+  toBoxes: Acheter une boîte
+en:
+  step1: What I give
+  step2: How much
+  step3: What I get
+  side:
+    shlagidiamond: Shlagiamond
+    shlagpur: ShlagPur
+    shlagidolar: Shlagidollar
+    chips: Chip
+  give:
+    shlagidiamond: Shlagiamonds for chips
+    shlagpur: ShlagPurs for chips
+    shlagidolar: Shlagidollars for chips
+    chips: Chips for Shlagidollars
+  rateIn: '1 {unit} = {v} chips'
+  rateInSmall: '{n} {unit}s = 1 chip'
+  rateOut: '1 chip = {v} Shlagidollars'
+  trend:
+    up: rate up
+    down: rate down
+    flat: rate steady
+  cap: 'Daily cap: {left} of {max} chips can still be cashed out.'
+  valueIn: Value at today's rate
+  valueOut: Value of the chips
+  dollars: Shlagidollars
+  chipsUnit: chips
+  feeIn: 'Exchange fee ({pct}%)'
+  feeOut: 'House commission ({pct}%)'
+  youGet: You get
+  confirm: Exchange
+  wallet: What I have
+  worth: "Total value at today's rate: {v} Shlagidollars"
+  toBoxes: Buy a box

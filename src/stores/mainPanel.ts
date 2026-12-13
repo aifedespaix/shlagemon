@@ -79,6 +79,8 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     breeding: { enter: 'mini-game-enter', leave: 'mini-game-leave' },
     bar: { enter: 'shop-enter', leave: 'shop-leave' },
     factory: { enter: 'mini-game-enter', leave: 'mini-game-leave' },
+    casino: { enter: 'shop-enter', leave: 'shop-leave' },
+    emmosuce: { enter: 'shop-enter', leave: 'shop-leave' },
   } as const satisfies Partial<Record<MainPanel, { enter: SfxId, leave: SfxId }>>
 
   watch(current, (value, oldValue) => {
@@ -154,6 +156,18 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     current.value = 'factory'
   }
 
+  function showCasino() {
+    if (arena.inBattle)
+      return
+    current.value = 'casino'
+  }
+
+  function showEmmosuce() {
+    if (arena.inBattle)
+      return
+    current.value = 'emmosuce'
+  }
+
   function showArena() {
     if (arena.inBattle)
       return
@@ -187,6 +201,8 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     showBreeding,
     showBar,
     showFactory,
+    showCasino,
+    showEmmosuce,
     showArena,
     showVillage,
     showLaboratory,
@@ -213,6 +229,8 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
         || store.current === 'breeding'
         || store.current === 'bar'
         || store.current === 'factory'
+        || store.current === 'casino'
+        || store.current === 'emmosuce'
       ) {
         store.reset()
       }

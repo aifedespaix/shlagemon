@@ -1705,6 +1705,106 @@ components:
       paused: Combat en pause
       skip: Toucher pour passer
       skipLabel: Passer le voyage
+    Casino:
+      title: Casino de Paume
+      exit: Quitter le casino
+      intro:
+        first: "Approchez, approchez. Ici, c'est le bureau de change le plus honnête de Paume : on vous prend 5 % à l'entrée, 15 % à la sortie, et on vous le dit. Le reste, c'est du hasard. Bernard Tapi-Vert, patron, flambeur, et accessoirement bienfaiteur de votre portefeuille."
+        again: Re-bonjour. Les jetons n'ont pas d'odeur, mais les vôtres sentent la chance.
+        cta: Voir le guichet
+      outro: Revenez quand vous aurez de nouveau des Shlagédiamants à ne plus savoir qu'en faire.
+      chips: jetons
+      chipsAria: '{n} jetons'
+      rooms: Salles du casino
+      room:
+        counter: Guichet
+        boxes: Boîtes
+        roulette: Roulette
+        slots: Machines
+        blackjack: Blackjack
+      disclaimer: "Jetons fictifs, aucun argent réel. La maison gagne en moyenne : ici, on vous le dit. Jouez avec modération, c'est un jeu de Shlagémons."
+      quips:
+        welcome:
+          '1': Le guichet est à gauche, la malchance est partout.
+          '2': Entrez, c'est chauffé par les pertes des clients précédents.
+          '3': Un petit change ? Je ne prends que 5 %, c'est presque gratuit.
+        win:
+          '1': Beau coup. Je note votre visage pour la prochaine fois.
+          '2': Gagné ! Ne le dites à personne, ça fait fuir la chance.
+          '3': La maison salue l'artiste. Et reprend sa mise plus tard.
+        lose:
+          '1': Perdu. C'est le but, mais je compatis.
+          '2': La roue a tourné. Pas dans votre sens.
+          '3': Ça arrive. Surtout ici.
+          '4': Un jeton de moins pour vous, un sourire de plus pour moi.
+        big:
+          '1': Jackpot ! Je vais devoir rouvrir le coffre, ça me fait mal au dos.
+          '2': "Bravo. Je ne vous offre pas de verre : il faut bien que quelqu'un perde."
+        broke:
+          '1': Plus de jetons ? Le guichet fait aussi crédit. Non, je plaisante.
+          '2': Fauché ? Allez voir l'abbé, il prend les dons.
+        exchange:
+          '1': Change effectué. Les frais sont pour la lumière des machines.
+          '2': Voilà vos jetons. Ils sont tièdes, ils viennent de la machine à laver.
+          '3': Un plaisir de faire affaire. Même à 5 %.
+    Emmosuce:
+      title: Émmosüce
+      exit: Quitter la casse
+      signAria: Enseigne de la ressourcerie Émmosüce
+      intro:
+        first: Mes amis, bienvenue à Émmosüce, la ressourcerie de la paroisse. Donnez-nous ce qui dort dans votre sac, nous le donnerons à ceux qui en ont besoin. Plus vous donnez, plus nos rayons s'ouvrent et plus nos prix fondent. C'est écrit dans l'Évangile selon saint Carburant.
+        again: Re, mon enfant. Qu'as-tu d'inutile à offrir à la communauté ?
+        cta: Entrer dans la casse
+      outro: Allez en paix, et revenez à l'heure du réassort.
+      quips:
+        welcome:
+          '1': Mes amis, au rabais !
+          '2': Les affaires du Seigneur sont à prix cassés.
+          '3': Entre, ne sois pas timide. Les pneus ne mordent pas.
+        donate:
+          '1': Que le Seigneur te le rende, ou à défaut la monnaie. (+{pts} points)
+          '2': Béni sois-tu. Et ton sac aussi, il respire mieux. (+{pts} points)
+          '3': Merci pour ce don. Je le revends tout de suite, c'est la charité. (+{pts} points)
+        buy:
+          '1': Une bonne affaire, une ! Ne dis pas où tu l'as eue.
+          '2': Emporte-le vite, avant que ma conscience se réveille.
+          '3': Vendu. Les pauvres te remercient, ma caisse aussi.
+        nothing:
+          '1': Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
+      donate:
+        title: Bac à dons
+        ready: '{n} objets inutiles ou en surplus : {pts} points de don.'
+        none: Rien d'inutile pour l'instant. Garde ton sac, ou choisis toi-même.
+        useless: Tout donner l'inutile
+        choose: Choisir moi-même
+      pot:
+        title: Cagnotte
+        next: '{pts} points. Prochain palier : {next} points ({name}).'
+        max: '{pts} points. Palier maximum atteint.'
+        perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
+      level:
+        '0': Passant
+        '1': Habitué
+        '2': Bienfaiteur
+        '3': Pilier de la casse
+        '4': Saint patron des pneus
+      shelf:
+        title: Rayons de l'heure
+        restock: Réassort dans {t}
+        locked: 'Réservé : {name}'
+        left: '{n} en rayon'
+        buy: Acheter 1
+        all: Tout ({n})
+        soldOut: Épuisé
+      rarity:
+        '0': Commun
+        '1': Rare
+        '2': Épique
+        '3': Légendaire
+      details:
+        title: Comment ça marche
+        body: "Chaque heure, l'étal est tiré au sort (le même pour tout le monde, recharger ne change rien). Les remises dépendent de ta cagnotte : jusqu'à 15 % au début, jusqu'à 60 % au sommet. Un objet donné ne vaut que 30 % de son prix en points : acheter pour redonner ne rapporte jamais. Les objets uniques et équipements ne se donnent pas."
+      footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
   settings:
     AccessibilityTab:
       autoHide:
@@ -2137,6 +2237,10 @@ components:
       challengeHint: Adversaires renforcés, boîtes à gagner ({n}/3)
       factory: Giga-Usine
       factoryHint: Greffer des implants à tes Shlagémon
+      casino: Casino de Paume
+      casinoHint: Change, boîtes, roulette, machines et blackjack
+      emmosuce: Émmosüce
+      emmosuceHint: Donner l'inutile, acheter au rabais
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -2967,6 +3071,7 @@ components:
       login: Calendrier de connexion
       laboratory: Laboratoire
       village: Village terminé
+      casino: Casino de Paume
     tier:
       normal: Boîte normale
       rare: Boîte rare
@@ -3193,6 +3298,143 @@ components:
       dismiss: Ranger la notification
       more: +{count}
       fold: Replier
+  casino:
+    Blackjack:
+      dealer: Croupier
+      you: Toi
+      soft: souple
+      bet: Mise {n}
+      empty: Choisis une mise et distribue.
+      hit: Tirer
+      stand: Rester
+      double: Doubler
+      deal: Distribuer ({n})
+      again: Rejouer ({n})
+      stake: Mise
+      noChips: 'Plus de jetons : aller au guichet'
+      outcome:
+        blackjack: Blackjack ! Tu reçois {n} jetons.
+        win: Gagné ! Tu reçois {n} jetons.
+        push: 'Égalité : ta mise te revient ({n}).'
+        lose: Perdu. Le croupier l'emporte.
+        bust: 'Tu dépasses 21 : perdu.'
+      rules: Règles de la maison
+      rule1: Le croupier tire jusqu'à 17. Si le croupier fait 22 pile, c'est une égalité.
+      rule2: 'Blackjack naturel payé 6 pour 5 (×{x} la mise). Gain normal : ×2.'
+      rule3: Doubler possible sur les deux premières cartes, une seule carte ensuite. Ni split ni assurance.
+      rule4: Mise de {min} à {max} jetons. Retour moyen d'environ 91 % de la mise avec la bonne stratégie.
+    Boxes:
+      intro: "Les boîtes du guichet : {used} sur {max} achetées aujourd'hui. Pas de boîte légendaire ici."
+      tier:
+        normal: Boîte normale
+        rare: Boîte rare
+        epic: Boîte épique
+      contents:
+        normal: 2 cadeaux, surtout communs. Le prix de la tranquillité.
+        rare: 3 cadeaux dont au moins un rare, parfois un épique.
+        epic: 4 cadeaux dont au moins un épique, une chance de légendaire.
+      chips: jetons
+      left: Encore {n} sur {max} aujourd'hui
+      buy: Acheter
+      soldOut: Épuisée pour aujourd'hui
+      missing: 'Il te manque {n} jetons : aller au guichet'
+      bought: "{tier} achetée. Elle t'attend dans ton sac à boîtes."
+      note: Les boîtes achetées s'ouvrent comme les autres. Leur prix en jetons est calculé pour ne jamais valoir plus que ce qu'elles contiennent en moyenne.
+    Exchange:
+      step1: Ce que je donne
+      step2: Combien
+      step3: Ce que je reçois
+      side:
+        shlagidiamond: Shlagédiamant
+        shlagpur: ShlagPur
+        shlagidolar: Shlagédollar
+        chips: Jeton
+      give:
+        shlagidiamond: Shlagédiamants contre jetons
+        shlagpur: ShlagPurs contre jetons
+        shlagidolar: Shlagédollars contre jetons
+        chips: Jetons contre Shlagédollars
+      rateIn: 1 {unit} = {v} jetons
+      rateInSmall: '{n} {unit}s = 1 jeton'
+      rateOut: 1 jeton = {v} Shlagédollars
+      trend:
+        up: cours en hausse
+        down: cours en baisse
+        flat: cours stable
+      cap: 'Plafond du jour : {left} jetons sur {max} encore échangeables.'
+      valueIn: Valeur au cours du jour
+      valueOut: Valeur des jetons
+      dollars: Shlagédollars
+      chipsUnit: jetons
+      feeIn: Frais de change ({pct} %)
+      feeOut: Commission de la maison ({pct} %)
+      youGet: Tu reçois
+      confirm: Échanger
+      wallet: Ce que j'ai
+      worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
+      toBoxes: Acheter une boîte
+    Roulette:
+      wheelAria: Roue de roulette américaine à 38 cases
+      spinning: Rien ne va plus…
+      landed: La bille s'arrête sur
+      won: 'Tu récupères {n} jetons (gain net : {net}).'
+      lost: 'Perdu : {n} jetons de mise.'
+      place: Pose des jetons sur le tapis, puis lance la roue.
+      balance: 'Solde : {n} jetons'
+      betOn: Miser sur {v}
+      dozen1: 1re douzaine
+      dozen2: 2e douzaine
+      dozen3: 3e douzaine
+      out:
+        low: 1-18
+        even: pair
+        red: rouge
+        black: noir
+        odd: impair
+        high: 19-36
+      chipLabel: Jeton de mise
+      spin: Lancer la roue ({n})
+      undo: Annuler
+      clear: Vider
+      again: Même mise
+      limit: '{bet} / {max} jetons par tour'
+      noChips: 'Plus de jetons : aller au guichet'
+      oddsTitle: Probabilités et gains
+      odds1: 38 cases (1 à 36, 0 et 00). La maison garde 2 cases sur 38.
+      odds2: Plein ×{m1}, douzaine ×{m2}, couleur, pair/impair, passe/manque ×{m3} (mise comprise).
+      odds3: 'Retour moyen : 94,7 % de la mise. Le 0 et le 00 font perdre les chances simples.'
+    Slots:
+      pull: Tirer le levier
+      spinning: Les rouleaux tournent…
+      won: 'GAGNÉ : {n} JETONS'
+      lost: PERDU. REJOUEZ.
+      insert: INSÉREZ VOTRE MISE
+      stake: Mise
+      spin: Lancer ({n})
+      balance: 'Solde : {n} jetons'
+      noChips: 'Plus de jetons : aller au guichet'
+      paytable: Table des gains (ligne du milieu)
+      symbol: Combinaison
+      pays: Gain
+      refund: mise rendue
+      oddsTitle: Probabilités et gains
+      odds: 'Trois rouleaux indépendants, les pourcentages sont la chance de chaque symbole. Retour moyen : {rtp} % de la mise. Mise de {min} à {max} jetons.'
+  emmosuce:
+    DonationModal:
+      title: Choisir mes dons
+      empty: Ton sac n'a rien à donner. Les objets uniques et les équipements restent à toi.
+      addSurplus: Ajouter les surplus
+      clear: Vider
+      group:
+        useless: Inutile
+        surplus: Surplus
+        useful: Utile
+      have: Tu en as {n} · {pts} points chacun
+      less: Un de moins
+      more: Un de plus
+      all: Tout
+      total: '{n} objets, {pts} points'
+      donate: Donner
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

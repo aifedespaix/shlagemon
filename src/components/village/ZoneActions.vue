@@ -42,6 +42,12 @@ const hasDojo = computed(() => !!dojoPoi.value)
 const hasFactory = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.factory,
 )
+const hasCasino = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.casino,
+)
+const hasEmmosuce = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.emmosuce,
+)
 
 const breedingPoi = computed(() =>
   zone.current.type === 'village'
@@ -139,6 +145,18 @@ function openFactory() {
   panel.showFactory()
 }
 
+function openCasino() {
+  if (arena.inBattle)
+    return
+  panel.showCasino()
+}
+
+function openEmmosuce() {
+  if (arena.inBattle)
+    return
+  panel.showEmmosuce()
+}
+
 function openBreeding() {
   if (arena.inBattle)
     return
@@ -223,6 +241,24 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.factoryHint')"
         :disabled="arena.inBattle"
         @click="openFactory"
+      />
+      <VillagePlaceCard
+        v-if="hasCasino"
+        tone="amber"
+        icon="i-mdi:slot-machine"
+        :label="t('components.village.ZoneActions.casino')"
+        :hint="t('components.village.ZoneActions.casinoHint')"
+        :disabled="arena.inBattle"
+        @click="openCasino"
+      />
+      <VillagePlaceCard
+        v-if="hasEmmosuce"
+        tone="amber"
+        icon="i-mdi:recycle"
+        :label="t('components.village.ZoneActions.emmosuce')"
+        :hint="t('components.village.ZoneActions.emmosuceHint')"
+        :disabled="arena.inBattle"
+        @click="openEmmosuce"
       />
       <VillagePlaceCard
         v-if="hasPoulailler"

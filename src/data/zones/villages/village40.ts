@@ -35,6 +35,12 @@ export const village40: Zone = {
   attachedTo: savage35.id as SavageZoneId,
   minLevel: 40,
   pois: {
+    casino: {
+      id: 'casino',
+      type: 'casino',
+      label: 'Casino de Paume',
+      position: { lat: -100, lng: 100 },
+    },
     shop: {
       id: 'shop',
       type: 'shop',

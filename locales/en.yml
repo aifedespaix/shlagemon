@@ -1698,6 +1698,106 @@ components:
       paused: Fight paused
       skip: Tap to skip
       skipLabel: Skip the trip
+    Casino:
+      title: Paume Casino
+      exit: Leave the casino
+      intro:
+        first: 'Step right up. This is the most honest currency exchange in Paume: we take 5% on the way in, 15% on the way out, and we tell you so. The rest is luck. Bernard Tapi-Vert, owner, high roller, and generous benefactor of your wallet.'
+        again: Hello again. Chips have no smell, but yours reek of luck.
+        cta: See the counter
+      outro: Come back when you have more Shlagiamonds than you know what to do with.
+      chips: chips
+      chipsAria: '{n} chips'
+      rooms: Casino rooms
+      room:
+        counter: Counter
+        boxes: Boxes
+        roulette: Roulette
+        slots: Slots
+        blackjack: Blackjack
+      disclaimer: 'Play chips, no real money. The house wins on average: here, we tell you. Play in moderation, it is a Shlagémon game.'
+      quips:
+        welcome:
+          '1': The counter is on the left, bad luck is everywhere.
+          '2': Come in, it is heated by previous customers' losses.
+          '3': A little exchange? I only take 5%, it is almost free.
+        win:
+          '1': Nice one. I will remember your face for next time.
+          '2': You won! Do not tell anyone, it scares the luck away.
+          '3': The house salutes the artist. And takes its stake back later.
+        lose:
+          '1': Lost. That is the point, but I sympathise.
+          '2': The wheel turned. Not your way.
+          '3': It happens. Especially here.
+          '4': One chip less for you, one more smile for me.
+        big:
+          '1': Jackpot! I will have to reopen the safe, it hurts my back.
+          '2': 'Congratulations. I will not buy you a drink: someone has to lose.'
+        broke:
+          '1': Out of chips? The counter also gives credit. No, I am kidding.
+          '2': Broke? Go and see the abbot, he takes donations.
+        exchange:
+          '1': Exchange done. The fees pay for the machine lights.
+          '2': Here are your chips. They are warm, they come from the washing machine.
+          '3': A pleasure doing business. Even at 5%.
+    Emmosuce:
+      title: Émmosüce
+      exit: Leave the scrapyard
+      signAria: Sign of the Émmosüce thrift shop
+      intro:
+        first: My friends, welcome to Émmosüce, the parish thrift shop. Give us what sleeps in your bag and we will give it to those in need. The more you give, the more our shelves open and the lower our prices fall. It is written in the Gospel according to Saint Fuel.
+        again: Hello again, my child. What useless thing do you bring the community?
+        cta: Enter the scrapyard
+      outro: Go in peace, and come back at restock time.
+      quips:
+        welcome:
+          '1': My friends, at a discount!
+          '2': The Lord's goods are at smashed prices.
+          '3': Come in, do not be shy. The tyres do not bite.
+        donate:
+          '1': May the Lord repay you, or at least give change. (+{pts} points)
+          '2': Blessed be you. And your bag, it breathes better. (+{pts} points)
+          '3': Thanks for the gift. I resell it at once, that is charity. (+{pts} points)
+        buy:
+          '1': A bargain, that! Do not say where you got it.
+          '2': Take it quick, before my conscience wakes up.
+          '3': Sold. The poor thank you, and so does my till.
+        nothing:
+          '1': Nothing useless? Come back when your bag overflows.
+      donate:
+        title: Donation bin
+        ready: '{n} useless or surplus items: {pts} donation points.'
+        none: Nothing useless right now. Keep your bag, or pick yourself.
+        useless: Give all the useless
+        choose: Choose myself
+      pot:
+        title: Pot
+        next: '{pts} points. Next tier: {next} points ({name}).'
+        max: '{pts} points. Top tier reached.'
+        perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
+      level:
+        '0': Passer-by
+        '1': Regular
+        '2': Benefactor
+        '3': Pillar of the scrapyard
+        '4': Patron saint of tyres
+      shelf:
+        title: This hour's shelves
+        restock: Restock in {t}
+        locked: 'Reserved: {name}'
+        left: '{n} on the shelf'
+        buy: Buy 1
+        all: All ({n})
+        soldOut: Sold out
+      rarity:
+        '0': Common
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      details:
+        title: How it works
+        body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
+      footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
   settings:
     AccessibilityTab:
       autoHide:
@@ -2130,6 +2230,10 @@ components:
       challengeHint: Stronger opponents, loot boxes to win ({n}/3)
       factory: Gigafactory
       factoryHint: Fit your Shlagémon with implants
+      casino: Paume Casino
+      casinoHint: Exchange, boxes, roulette, slots and blackjack
+      emmosuce: Émmosüce
+      emmosuceHint: Donate the useless, buy at a discount
     Map:
       ariaLabel: Village map
     Progress:
@@ -2960,6 +3064,7 @@ components:
       login: Login calendar
       laboratory: Laboratory
       village: Village completed
+      casino: Paume Casino
     tier:
       normal: Normal box
       rare: Rare box
@@ -3186,6 +3291,143 @@ components:
       dismiss: Put the notification away
       more: +{count}
       fold: Fold
+  casino:
+    Blackjack:
+      dealer: Dealer
+      you: You
+      soft: soft
+      bet: Bet {n}
+      empty: Pick a stake and deal.
+      hit: Hit
+      stand: Stand
+      double: Double
+      deal: Deal ({n})
+      again: Play again ({n})
+      stake: Stake
+      noChips: 'Out of chips: go to the counter'
+      outcome:
+        blackjack: Blackjack! You get {n} chips.
+        win: You win! You get {n} chips.
+        push: 'Push: your stake comes back ({n}).'
+        lose: Lost. The dealer wins.
+        bust: 'Over 21: lost.'
+      rules: House rules
+      rule1: The dealer draws to 17. If the dealer makes exactly 22, it is a push.
+      rule2: 'Natural blackjack pays 6 to 5 (×{x} the stake). Normal win: ×2.'
+      rule3: Double down on the first two cards, one card only. No split, no insurance.
+      rule4: Stakes from {min} to {max} chips. Average return about 91% of the stake with good strategy.
+    Boxes:
+      intro: 'Counter boxes: {used} of {max} bought today. No legendary box here.'
+      tier:
+        normal: Normal box
+        rare: Rare box
+        epic: Epic box
+      contents:
+        normal: 2 gifts, mostly common. The price of peace of mind.
+        rare: 3 gifts with at least one rare, sometimes an epic.
+        epic: 4 gifts with at least one epic, a chance at a legendary.
+      chips: chips
+      left: '{n} of {max} left today'
+      buy: Buy
+      soldOut: Sold out for today
+      missing: 'You are {n} chips short: go to the counter'
+      bought: '{tier} bought. It is waiting in your box bag.'
+      note: Bought boxes open like any other. Their chip price is set so they never cost less than what they hold on average.
+    Exchange:
+      step1: What I give
+      step2: How much
+      step3: What I get
+      side:
+        shlagidiamond: Shlagiamond
+        shlagpur: ShlagPur
+        shlagidolar: Shlagidollar
+        chips: Chip
+      give:
+        shlagidiamond: Shlagiamonds for chips
+        shlagpur: ShlagPurs for chips
+        shlagidolar: Shlagidollars for chips
+        chips: Chips for Shlagidollars
+      rateIn: 1 {unit} = {v} chips
+      rateInSmall: '{n} {unit}s = 1 chip'
+      rateOut: 1 chip = {v} Shlagidollars
+      trend:
+        up: rate up
+        down: rate down
+        flat: rate steady
+      cap: 'Daily cap: {left} of {max} chips can still be cashed out.'
+      valueIn: Value at today's rate
+      valueOut: Value of the chips
+      dollars: Shlagidollars
+      chipsUnit: chips
+      feeIn: Exchange fee ({pct}%)
+      feeOut: House commission ({pct}%)
+      youGet: You get
+      confirm: Exchange
+      wallet: What I have
+      worth: "Total value at today's rate: {v} Shlagidollars"
+      toBoxes: Buy a box
+    Roulette:
+      wheelAria: American roulette wheel with 38 pockets
+      spinning: No more bets…
+      landed: The ball lands on
+      won: 'You get {n} chips back (net win: {net}).'
+      lost: 'Lost: {n} chips staked.'
+      place: Put chips on the felt, then spin the wheel.
+      balance: 'Balance: {n} chips'
+      betOn: Bet on {v}
+      dozen1: 1st dozen
+      dozen2: 2nd dozen
+      dozen3: 3rd dozen
+      out:
+        low: 1-18
+        even: even
+        red: red
+        black: black
+        odd: odd
+        high: 19-36
+      chipLabel: Stake chip
+      spin: Spin ({n})
+      undo: Undo
+      clear: Clear
+      again: Same bets
+      limit: '{bet} / {max} chips per round'
+      noChips: 'Out of chips: go to the counter'
+      oddsTitle: Odds and payouts
+      odds1: 38 pockets (1 to 36, 0 and 00). The house keeps 2 pockets out of 38.
+      odds2: Straight ×{m1}, dozen ×{m2}, colour, even/odd, low/high ×{m3} (stake included).
+      odds3: 'Average return: 94.7% of the stake. 0 and 00 lose the even-money bets.'
+    Slots:
+      pull: Pull the lever
+      spinning: The reels are spinning…
+      won: 'WON: {n} CHIPS'
+      lost: LOST. PLAY AGAIN.
+      insert: INSERT YOUR STAKE
+      stake: Stake
+      spin: Spin ({n})
+      balance: 'Balance: {n} chips'
+      noChips: 'Out of chips: go to the counter'
+      paytable: Paytable (middle line)
+      symbol: Combination
+      pays: Payout
+      refund: stake back
+      oddsTitle: Odds and payouts
+      odds: "Three independent reels, the percentages are each symbol's chance. Average return: {rtp}% of the stake. Stakes from {min} to {max} chips."
+  emmosuce:
+    DonationModal:
+      title: Choose my donations
+      empty: Your bag has nothing to give. Unique items and equipment stay yours.
+      addSurplus: Add surplus
+      clear: Clear
+      group:
+        useless: Useless
+        surplus: Surplus
+        useful: Useful
+      have: You have {n} · {pts} points each
+      less: One less
+      more: One more
+      all: All
+      total: '{n} items, {pts} points'
+      donate: Give
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

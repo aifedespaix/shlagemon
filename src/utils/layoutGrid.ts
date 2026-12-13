@@ -44,6 +44,8 @@ const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, Lay
   poulailler: ['left', 'center'],
   bar: ['center', 'right'],
   factory: ['left', 'center'],
+  casino: ['left', 'center'],
+  emmosuce: ['left', 'center'],
   miniGame: ['left', 'right'],
   dialog: ['center', 'center'],
 }

@@ -1,0 +1,30 @@
+fr:
+  title: Choisir mes dons
+  empty: Ton sac n'a rien à donner. Les objets uniques et les équipements restent à toi.
+  addSurplus: Ajouter les surplus
+  clear: Vider
+  group:
+    useless: Inutile
+    surplus: Surplus
+    useful: Utile
+  have: 'Tu en as {n} · {pts} points chacun'
+  less: Un de moins
+  more: Un de plus
+  all: Tout
+  total: '{n} objets, {pts} points'
+  donate: Donner
+en:
+  title: Choose my donations
+  empty: Your bag has nothing to give. Unique items and equipment stay yours.
+  addSurplus: Add surplus
+  clear: Clear
+  group:
+    useless: Useless
+    surplus: Surplus
+    useful: Useful
+  have: 'You have {n} · {pts} points each'
+  less: One less
+  more: One more
+  all: All
+  total: '{n} items, {pts} points'
+  donate: Give
