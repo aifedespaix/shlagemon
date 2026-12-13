@@ -402,6 +402,7 @@ declare global {
   const useSessionStorage: typeof import('@vueuse/core').useSessionStorage
   const useShare: typeof import('@vueuse/core').useShare
   const useShlagedexStore: typeof import('./stores/shlagedex').useShlagedexStore
+  const useShlagemonActivity: typeof import('./composables/useShlagemonActivity').useShlagemonActivity
   const useShopFilterStore: typeof import('./stores/shopFilter').useShopFilterStore
   const useShopPurchase: typeof import('./composables/useShopPurchase').useShopPurchase
   const useShopTabs: typeof import('./composables/useShopTabs').useShopTabs
@@ -1045,6 +1046,7 @@ declare module 'vue' {
     readonly useSessionStorage: UnwrapRef<typeof import('@vueuse/core')['useSessionStorage']>
     readonly useShare: UnwrapRef<typeof import('@vueuse/core')['useShare']>
     readonly useShlagedexStore: UnwrapRef<typeof import('./stores/shlagedex')['useShlagedexStore']>
+    readonly useShlagemonActivity: UnwrapRef<typeof import('./composables/useShlagemonActivity')['useShlagemonActivity']>
     readonly useShopFilterStore: UnwrapRef<typeof import('./stores/shopFilter')['useShopFilterStore']>
     readonly useShopPurchase: UnwrapRef<typeof import('./composables/useShopPurchase')['useShopPurchase']>
     readonly useShopTabs: UnwrapRef<typeof import('./composables/useShopTabs')['useShopTabs']>

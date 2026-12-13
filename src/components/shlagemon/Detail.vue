@@ -15,6 +15,10 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { describe: describeActivity } = useShlagemonActivity()
+const activity = computed(() => (props.mon
+  ? describeActivity(props.mon)
+  : null))
 const developer = useDeveloperStore()
 const store = useShlagedexStore()
 const disease = useDiseaseStore()
@@ -78,7 +82,7 @@ function confirmRelease() {
             <span i-carbon-warning /> {{ t('components.shlagemon.Detail.sick') }}
           </ShlagemonDetailChip>
           <ShlagemonDetailChip v-if="mon.busy" tone="bg-amber-500/15 text-amber-700 dark:text-amber-300">
-            <span i-carbon-time /> {{ t('components.shlagemon.Detail.busy') }}
+            <span i-carbon-time /> {{ activity?.text ?? t('components.shlagemon.Detail.busy') }}
           </ShlagemonDetailChip>
         </ShlagemonDetailVisual>
         <MultiExpDetailAction :mon="mon" class="order-1 sm:order-none" />

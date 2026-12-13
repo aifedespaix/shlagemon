@@ -1,0 +1,56 @@
+import type { DexShlagemon } from '~/type/shlagemon'
+import { resolveShlagemonActivity } from '~/utils/shlagemonActivity'
+
+/**
+ * Libellé d'occupation d'un Shlagémon (où il est, ce qu'il fait, temps restant).
+ * Source unique pour l'infobulle du Shlagédex et la fiche détail.
+ */
+export function useShlagemonActivity() {
+  const { t } = useI18n()
+  const { formatDuration } = useFormatDuration()
+  const expeditions = useLaboratoryExpeditionStore()
+  const dojo = useDojoStore()
+  const breeding = useBreedingStore()
+
+  function describe(mon: Pick<DexShlagemon, 'id' | 'busy'>): { kind: string, title: string, detail: string, text: string } | null {
+    const a = resolveShlagemonActivity(mon.id, mon.busy, {
+      expeditions: expeditions.expeditions,
+      dojoJobs: dojo.byMonId,
+      breedingJobs: breeding.byType,
+      now: Date.now(),
+    })
+    if (!a)
+      return null
+    const k = 'composables.useShlagemonActivity'
+    let title = t(`${k}.unknown`)
+    if (a.kind === 'expedition') {
+      title = t(`${k}.expedition`, {
+        tier: t(`${k}.tiers.${a.tier}`),
+      })
+    }
+    else if (a.kind === 'dojo') {
+      title = t(`${k}.dojo`, { rarity: a.targetRarity })
+    }
+    else if (a.kind === 'breeding') {
+      title = t(`${k}.breeding`)
+    }
+    let detail = ''
+    if (a.kind !== 'unknown') {
+      detail = a.ready
+        ? t(`${k}.ready`)
+        : t(`${k}.remaining`, {
+            time: formatDuration(Math.ceil(a.remainingMs / 1000)),
+          })
+    }
+    return {
+      kind: a.kind,
+      title,
+      detail,
+      text: detail
+        ? `${title}. ${detail}`
+        : title,
+    }
+  }
+
+  return { describe }
+}

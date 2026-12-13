@@ -2948,6 +2948,18 @@ composables:
     miniGameNever: Never won
     cybercafe: Cybercafé games
     cybercafeLevels: '{n}/{max} levels'
+  useShlagemonActivity:
+    expedition: On a {tier} expedition at the Laboratory
+    dojo: 'Training at the Dojo (target rarity: {rarity})'
+    breeding: Breeding at the Chicken Coop
+    unknown: Busy
+    remaining: '{time} left'
+    ready: 'Done: ready to collect'
+    tiers:
+      short: short
+      medium: medium
+      long: long
+    busyShort: Busy
 data:
   badges:
     space:

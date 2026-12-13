@@ -19,6 +19,8 @@ const _props = defineProps({
 const emit = defineEmits(['click', 'activate'])
 const MAX_LEVEL = 100
 const { t } = useI18n()
+const { describe: describeActivity } = useShlagemonActivity()
+const activityTip = computed(() => describeActivity(_props.mon)?.text ?? '')
 const multiExpStore = useMultiExpStore()
 /** Le Shlagémon partage l'XP via le Multi-EXP : affiché comme un objet équipé. */
 const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMember(_props.mon.id))
@@ -53,6 +55,7 @@ const itemClass = computed(() => {
 
 <template>
   <UiListItem
+    v-tooltip="activityTip"
     class="dex-list-item relative gap-1"
     :class="itemClass"
     :active="isActive"

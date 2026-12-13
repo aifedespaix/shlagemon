@@ -2955,6 +2955,18 @@ composables:
     miniGameNever: Jamais gagné
     cybercafe: Jeux du cybercafé
     cybercafeLevels: '{n}/{max} niveaux'
+  useShlagemonActivity:
+    expedition: En expédition {tier} au Laboratoire
+    dojo: "À l'entraînement au Dojo (rareté visée : {rarity})"
+    breeding: En élevage au Poulailler
+    unknown: Occupé
+    remaining: Reste {time}
+    ready: 'Terminé : à récupérer'
+    tiers:
+      short: courte
+      medium: moyenne
+      long: longue
+    busyShort: Occupé
 data:
   badges:
     space:
