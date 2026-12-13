@@ -15,7 +15,7 @@ fr:
   rarity: 'Rareté {value}'
   breedingTag: Élevage
   emptySlot: Emplacement libre
-  emptySlotHint: Choisis un œuf dans ta boîte.
+  emptySlotHint: Touche un emplacement libre pour y poser un œuf.
   emptySlotNoEgg: Aucun œuf à incuber pour l'instant.
   box: Boîte à œufs
   incubate: Incuber
@@ -33,6 +33,26 @@ fr:
     incubateEgg: Incuber {name}
     hatchEgg: Faire éclore {name}
     progress: Progression de l'incubation
+    freeSlot: Emplacement {n} libre
+  readyShort: Prêt
+  close: Fermer
+  free: Libre
+  hintEmpty: Incubateur vide. Pose un œuf pour lancer la chauffe.
+  hintHeat: Les lampes chauffent plus fort à mesure que l’œuf avance.
+  minutes: '{minutes} min'
+  range: '{min} à {max} min'
+  tier:
+    1: Commun
+    2: Inhabituel
+    3: Rare
+    4: Épique
+    5: Légendaire
+  stage:
+    cold: Froid, rien ne bouge
+    warming: Ça se réchauffe
+    moving: Ça remue
+    cracking: Ça craque !
+    ready: Prêt à éclore !
 en:
   title: Henhouse
   exit: Exit
@@ -50,7 +70,7 @@ en:
   rarity: 'Rarity {value}'
   breedingTag: Breeding
   emptySlot: Free slot
-  emptySlotHint: Pick an egg from your box.
+  emptySlotHint: Tap a free slot to place an egg.
   emptySlotNoEgg: No egg to incubate right now.
   box: Egg box
   incubate: Incubate
@@ -68,3 +88,23 @@ en:
     incubateEgg: Incubate {name}
     hatchEgg: Hatch {name}
     progress: Incubation progress
+    freeSlot: Free slot {n}
+  readyShort: Ready
+  close: Close
+  free: Free
+  hintEmpty: Incubator empty. Place an egg to start warming it.
+  hintHeat: The lamps glow stronger as the egg progresses.
+  minutes: '{minutes} min'
+  range: '{min} to {max} min'
+  tier:
+    1: Common
+    2: Uncommon
+    3: Rare
+    4: Epic
+    5: Legendary
+  stage:
+    cold: Cold, nothing moves
+    warming: Warming up
+    moving: Something stirs
+    cracking: It's cracking!
+    ready: Ready to hatch!
