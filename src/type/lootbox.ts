@@ -9,7 +9,7 @@ export type LootRarity = 0 | 1 | 2 | 3
 export type LootCurrency = 'shlagidolar' | 'shlagidiamond' | 'shlagpur'
 
 /** D'où vient une boîte. Une nouvelle fonctionnalité ajoute sa valeur ici. */
-export type LootSource = 'arena' | 'arena-challenge' | 'king' | 'bar' | 'achievement' | 'event' | 'debug'
+export type LootSource = 'arena' | 'arena-challenge' | 'king' | 'bar' | 'login' | 'achievement' | 'event' | 'debug'
 
 /** Description d'un niveau de boîte. */
 export interface LootTier {

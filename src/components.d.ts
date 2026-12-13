@@ -131,6 +131,7 @@ declare module 'vue' {
     LeafletMap: typeof import('./components/leaflet/map.vue')['default']
     LeafletMarkerIcon: typeof import('./components/leaflet/MarkerIcon.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
+    LoginCalendarModal: typeof import('./components/loginCalendar/Modal.vue')['default']
     LootboxBox: typeof import('./components/lootbox/Box.vue')['default']
     LootboxGift: typeof import('./components/lootbox/Gift.vue')['default']
     LootboxInbox: typeof import('./components/lootbox/Inbox.vue')['default']

@@ -3,6 +3,7 @@ fr:
   arena-challenge: Défi d'arène
   king: Roi de zone
   bar: Cybercafé
+  login: Calendrier de connexion
   achievement: Succès
   event: Évènement
   debug: Mode développeur
@@ -11,6 +12,7 @@ en:
   arena-challenge: Arena challenge
   king: Zone king
   bar: Cybercafé
+  login: Login calendar
   achievement: Achievement
   event: Event
   debug: Developer mode

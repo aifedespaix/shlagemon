@@ -1,0 +1,40 @@
+fr:
+  title: Calendrier de connexion
+  intro: 'Reviens chaque jour pour cocher une case. Un jour manqué ne fait rien perdre : la grille garde ta progression.'
+  streak: Série
+  streakDays: '{n} j'
+  best: Record
+  day: 'Jour {n}'
+  today: "Aujourd'hui"
+  claim: Récupérer ma récompense
+  gained: 'Jour {day} : boîte {tier} obtenue'
+  open: Ouvrir la boîte
+  later: Plus tard
+  next: Prochaine récompense demain
+  done: 'Jour {n}, récupéré'
+  special: 'Jour {n}, boîte {tier}'
+  tiers:
+    normal: normale
+    rare: rare
+    epic: épique
+    legendary: légendaire
+en:
+  title: Login calendar
+  intro: 'Come back every day to tick a box. A missed day costs nothing, the grid keeps your progress.'
+  streak: Streak
+  streakDays: '{n} d'
+  best: Best
+  day: 'Day {n}'
+  today: Today
+  claim: Claim my reward
+  gained: 'Day {day}: {tier} box received'
+  open: Open the box
+  later: Later
+  next: Next reward tomorrow
+  done: 'Day {n}, claimed'
+  special: 'Day {n}, {tier} box'
+  tiers:
+    normal: normal
+    rare: rare
+    epic: epic
+    legendary: legendary

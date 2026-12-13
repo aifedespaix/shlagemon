@@ -2556,6 +2556,7 @@ components:
       achievement: Achievement
       event: Event
       debug: Developer mode
+      login: Login calendar
     tier:
       normal: Normal box
       rare: Rare box
@@ -2631,6 +2632,27 @@ components:
       manual: manual
       none: None
       waiting: Waiting for stock +{percent}%
+  loginCalendar:
+    Modal:
+      title: Login calendar
+      intro: Come back every day to tick a box. A missed day costs nothing, the grid keeps your progress.
+      streak: Streak
+      streakDays: '{n} d'
+      best: Best
+      day: Day {n}
+      today: Today
+      claim: Claim my reward
+      gained: 'Day {day}: {tier} box received'
+      open: Open the box
+      later: Later
+      next: Next reward tomorrow
+      done: Day {n}, claimed
+      special: Day {n}, {tier} box
+      tiers:
+        normal: normal
+        rare: rare
+        epic: epic
+        legendary: legendary
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

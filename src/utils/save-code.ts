@@ -30,6 +30,7 @@ export const PERSISTED_STORE_KEYS = [
   'itemUsage',
   'kingPotion',
   'lootBox',
+  'loginCalendar',
   'mainPanel',
   'miniGame',
   'multiExp',

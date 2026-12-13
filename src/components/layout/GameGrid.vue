@@ -619,6 +619,7 @@ useEventListener('keydown', (event) => {
     <InventoryWearableItemModal />
     <MultiExpModal />
     <LootboxOpenModal />
+    <LoginCalendarModal />
     <ShlagemonEvolutionModal />
     <ShlagemonTypeChartModal />
     <ShlagemonTypeInfoModal />

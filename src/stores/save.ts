@@ -36,6 +36,7 @@ const PERSISTED_STORE_GETTERS = {
   itemUsage: useItemUsageStore,
   kingPotion: useKingPotionStore,
   lootBox: useLootBoxStore,
+  loginCalendar: useLoginCalendarStore,
   mainPanel: useMainPanelStore,
   miniGame: useMiniGameStore,
   multiExp: useMultiExpStore,
