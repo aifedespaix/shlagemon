@@ -24,6 +24,7 @@ import PreyAmuletDialog from '~/components/dialog/PreyAmuletDialog.vue'
 import RainbowPotionDialog from '~/components/dialog/RainbowPotionDialog.vue'
 import DialogStarter from '~/components/dialog/Starter.vue'
 import WearableItemDialog from '~/components/dialog/WearableItemDialog.vue'
+import WemHintDialog from '~/components/dialog/WemHintDialog.vue'
 import {
   advancedAttackRing,
   attackAmulet,
@@ -116,6 +117,16 @@ export const useDialogStore = defineStore('dialog', () => {
       id: 'halfDex',
       component: markRaw(HalfDexDialog),
       condition: () => dex.completionPercent >= 50,
+    },
+    {
+      id: 'wemHint',
+      component: markRaw(WemHintDialog),
+      // Il ne manque que Wem (seul classique qui ne sort que d'un œuf psy).
+      condition: () => !laboratory.isUnlocked
+        && dex.shlagemons.length >= 163
+        && !dex.shlagemons.some(m => m.base.id === 'wem')
+        && panel.current !== 'miniGame'
+        && panel.current !== 'arena',
     },
     {
       id: 'laboratoryUnlock',

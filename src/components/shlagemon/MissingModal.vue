@@ -37,8 +37,14 @@ const legendaries = computed(() => unknown.value.filter(b => b.speciality === 'l
           <div class="h-10 w-10 shrink-0">
             <ShlagemonImage :id="mon.id" :alt="t(mon.name)" class="object-contain" />
           </div>
-          <div class="truncate text-sm font-medium">
-            {{ t(mon.name) }}
+          <div class="min-w-0">
+            <div class="truncate text-sm font-medium">
+              {{ t(mon.name) }}
+            </div>
+            <div v-if="mon.id === 'wem'" class="flex items-center gap-1 text-xs text-pink-500 dark:text-pink-400" data-test="missing-wem-hint">
+              <div class="i-game-icons:egg-eye shrink-0" />
+              {{ t('components.shlagemon.MissingModal.wemHint') }}
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,34 @@
+fr:
+  steps:
+    step1:
+      text: "Tu as presque tout le Shlagedex : il ne te manque plus que Wem. Et lui, personne ne l'a jamais croisé dans la nature."
+      responses:
+        next: Comment ça ?
+    step2:
+      text: "Wem ne sort que d'un œuf psy. Chaque œuf psy a une chance sur neuf d'en contenir un. Les autres Shlagémons psy peuvent aussi sortir, mais ils t'appartiennent déjà."
+      responses:
+        back: Retour
+        next: Où trouver des œufs ?
+    step3:
+      text: 'Gagne au jeu des paires de la Citadelle Giga-Schlag ou à ShlagMind de Clito Land : chaque victoire donne un œuf psy, autant de fois que tu veux. Mets-les à couver au poulailler. Et rassure-toi : au {count}ᵉ œuf psy sans Wem, le suivant sera le bon.'
+      responses:
+        back: Retour
+        map: Ouvrir la carte
+        valid: Compris
+en:
+  steps:
+    step1:
+      text: 'You have almost the whole Shlagedex: only Wem is missing. And nobody has ever met one in the wild.'
+      responses:
+        next: How come?
+    step2:
+      text: 'Wem only comes out of a Psy egg. Each Psy egg has a one in nine chance of holding one. Other Psy Shlagémon can hatch too, but you already own them.'
+      responses:
+        back: Back
+        next: Where do I find eggs?
+    step3:
+      text: "Win the pairs game in Citadelle Giga-Schlag or ShlagMind in Clito Land: each win gives a Psy egg, as often as you like. Incubate them in the henhouse. And don't worry: after {count} Psy eggs without Wem, the next one is guaranteed."
+      responses:
+        back: Back
+        map: Open the map
+        valid: Got it

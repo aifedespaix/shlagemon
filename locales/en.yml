@@ -961,6 +961,23 @@ components:
           text: You have {slots} slot(s) out of {max}. Each objective you complete (captures, kings, badges, rarity, shinies) adds one and grows the pool.
         step4:
           text: 'My tip: keep a tough Shlagémon fighting in a hard zone. The ones in the list will level up in no time.'
+    WemHintDialog:
+      steps:
+        step1:
+          text: 'You have almost the whole Shlagedex: only Wem is missing. And nobody has ever met one in the wild.'
+          responses:
+            next: How come?
+        step2:
+          text: Wem only comes out of a Psy egg. Each Psy egg has a one in nine chance of holding one. Other Psy Shlagémon can hatch too, but you already own them.
+          responses:
+            back: Back
+            next: Where do I find eggs?
+        step3:
+          text: "Win the pairs game in Citadelle Giga-Schlag or ShlagMind in Clito Land: each win gives a Psy egg, as often as you like. Incubate them in the henhouse. And don't worry: after {count} Psy eggs without Wem, the next one is guaranteed."
+          responses:
+            back: Back
+            map: Open the map
+            valid: Got it
   egg:
     BoxModal:
       title: Egg box
@@ -1753,6 +1770,7 @@ components:
       none: You have already captured all accessible Shlagemons.
       legendaries: '{count} unknown legendary(ies)'
       legendariesHint: Their names stay secret, only their types are revealed.
+      wemHint: Psy egg (pairs game, ShlagMind)
     ListItem:
       shiny: Shiny
       legendary: Legendary
@@ -2956,7 +2974,7 @@ data:
       description: An egg that smells like grass.
     psyEgg:
       name: Psy Egg
-      description: An egg that stares intensely at you.
+      description: An egg that stares intensely at you. Only source of Wem.
     thunderEgg:
       name: Thunder Egg
       description: An egg crackling with sparks.

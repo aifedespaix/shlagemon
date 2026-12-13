@@ -968,6 +968,23 @@ components:
           text: Tu as {slots} emplacement(s) sur {max}. Chaque objectif rempli (captures, rois, badges, rareté, shiny) en ajoute un et grossit la réserve.
         step4:
           text: 'Mon astuce : garde un Shlagémon costaud en combat dans une zone difficile. Ceux de la liste vont grimper à toute vitesse.'
+    WemHintDialog:
+      steps:
+        step1:
+          text: "Tu as presque tout le Shlagedex : il ne te manque plus que Wem. Et lui, personne ne l'a jamais croisé dans la nature."
+          responses:
+            next: Comment ça ?
+        step2:
+          text: Wem ne sort que d'un œuf psy. Chaque œuf psy a une chance sur neuf d'en contenir un. Les autres Shlagémons psy peuvent aussi sortir, mais ils t'appartiennent déjà.
+          responses:
+            back: Retour
+            next: Où trouver des œufs ?
+        step3:
+          text: 'Gagne au jeu des paires de la Citadelle Giga-Schlag ou à ShlagMind de Clito Land : chaque victoire donne un œuf psy, autant de fois que tu veux. Mets-les à couver au poulailler. Et rassure-toi : au {count}ᵉ œuf psy sans Wem, le suivant sera le bon.'
+          responses:
+            back: Retour
+            map: Ouvrir la carte
+            valid: Compris
   egg:
     BoxModal:
       title: Boîte à œufs
@@ -1760,6 +1777,7 @@ components:
       none: Tu as déjà capturé tous les Shlagémons accessibles.
       legendaries: '{count} légendaire(s) inconnu(s)'
       legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
+      wemHint: Œuf psy (jeu des paires, ShlagMind)
     ListItem:
       shiny: Shiny
       legendary: Légendaire
@@ -2963,7 +2981,7 @@ data:
       description: Un œuf qui sent la pelouse.
     psyEgg:
       name: Œuf Psy
-      description: Un œuf qui te fixe intensément.
+      description: Un œuf qui te fixe intensément. Seule source de Wem.
     thunderEgg:
       name: Œuf Foudre
       description: Un œuf parcouru d'étincelles.

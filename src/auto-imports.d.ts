@@ -25,6 +25,8 @@ declare global {
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
+  const PSY_PITY_SPECIES_ID: typeof import('./stores/egg').PSY_PITY_SPECIES_ID
+  const PSY_PITY_THRESHOLD: typeof import('./stores/egg').PSY_PITY_THRESHOLD
   const ROWS: typeof import('./composables/useConnectFour').ROWS
   const SHOP_SEARCH_MIN_ITEMS: typeof import('./composables/useShopTabs').SHOP_SEARCH_MIN_ITEMS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
@@ -254,6 +256,7 @@ declare global {
   const useEggBoxStore: typeof import('./stores/eggBox').useEggBoxStore
   const useEggHatchModalStore: typeof import('./stores/eggHatchModal').useEggHatchModalStore
   const useEggMonsModalStore: typeof import('./stores/eggMonsModal').useEggMonsModalStore
+  const useEggPityStore: typeof import('./stores/eggPity').useEggPityStore
   const useEggStore: typeof import('./stores/egg').useEggStore
   const useElementBounding: typeof import('@vueuse/core').useElementBounding
   const useElementByPoint: typeof import('@vueuse/core').useElementByPoint
@@ -656,6 +659,8 @@ declare module 'vue' {
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
+    readonly PSY_PITY_SPECIES_ID: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_SPECIES_ID']>
+    readonly PSY_PITY_THRESHOLD: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_THRESHOLD']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
     readonly SHOP_SEARCH_MIN_ITEMS: UnwrapRef<typeof import('./composables/useShopTabs')['SHOP_SEARCH_MIN_ITEMS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
@@ -884,6 +889,7 @@ declare module 'vue' {
     readonly useEggBoxStore: UnwrapRef<typeof import('./stores/eggBox')['useEggBoxStore']>
     readonly useEggHatchModalStore: UnwrapRef<typeof import('./stores/eggHatchModal')['useEggHatchModalStore']>
     readonly useEggMonsModalStore: UnwrapRef<typeof import('./stores/eggMonsModal')['useEggMonsModalStore']>
+    readonly useEggPityStore: UnwrapRef<typeof import('./stores/eggPity')['useEggPityStore']>
     readonly useEggStore: UnwrapRef<typeof import('./stores/egg')['useEggStore']>
     readonly useElementBounding: UnwrapRef<typeof import('@vueuse/core')['useElementBounding']>
     readonly useElementByPoint: UnwrapRef<typeof import('@vueuse/core')['useElementByPoint']>

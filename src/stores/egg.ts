@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { baseShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { useEggPityStore } from '~/stores/eggPity'
 import { generateRarity } from '~/utils/dexFactory'
 import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
 import { eggSerializer } from '~/utils/egg-serialize'
@@ -34,10 +35,17 @@ export interface Egg {
 
 const notifiedReady = new Set<number>()
 
+/** Espèce qui ne sort que d'un œuf psy. */
+export const PSY_PITY_SPECIES_ID = 'wem'
+/** Nombre d'œufs psy sans Wem après lequel le suivant est garanti Wem. */
+export const PSY_PITY_THRESHOLD = 8
+
 export const useEggStore = defineStore('egg', () => {
   const incubator = ref<Egg[]>([])
   const dex = useShlagedexStore()
   const now = ref(Date.now())
+  const pity = useEggPityStore()
+  const psyEggsWithoutWem = toRef(pity, 'psyEggsWithoutWem')
 
   interface IncubationConfig {
     isBreeding?: boolean
@@ -47,6 +55,25 @@ export const useEggStore = defineStore('egg', () => {
 
   function clampRarity(value: number) {
     return Math.min(100, Math.max(1, value))
+  }
+
+  /**
+   * Pitié des œufs psy : le 8ᵉ œuf sans Wem en donne un. Le compteur repart à
+   * zéro dès que Wem est tiré (ou déjà au dex, plus rien à garantir).
+   */
+  function applyPsyPity(picked: BaseShlagemon): BaseShlagemon {
+    const wem = baseShlagemons.find(b => b.id === PSY_PITY_SPECIES_ID)
+    const owned = dex.shlagemons.some(m => m.base.id === PSY_PITY_SPECIES_ID)
+    if (!wem || owned || picked.id === PSY_PITY_SPECIES_ID) {
+      psyEggsWithoutWem.value = 0
+      return picked
+    }
+    if (psyEggsWithoutWem.value + 1 >= PSY_PITY_THRESHOLD) {
+      psyEggsWithoutWem.value = 0
+      return wem
+    }
+    psyEggsWithoutWem.value += 1
+    return picked
   }
 
   function startIncubation(type: EggType, config: IncubationConfig = {}) {
@@ -66,6 +93,8 @@ export const useEggStore = defineStore('egg', () => {
         .filter(b => b.types.some(t => t.id === type))
         .filter(b => b.speciality !== 'legendary')
       base = pickRandom(candidates)
+      if (type === 'psy' && !isBreeding)
+        base = applyPsyPity(base)
     }
 
     const rarity = clampRarity(forcedRarity ?? generateRarity(100))
@@ -151,6 +180,7 @@ export const useEggStore = defineStore('egg', () => {
 
   return {
     incubator,
+    psyEggsWithoutWem,
     startIncubation,
     hatchEgg,
     cancelIncubation,

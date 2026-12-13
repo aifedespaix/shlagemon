@@ -3,8 +3,10 @@ fr:
   none: Tu as déjà capturé tous les Shlagémons accessibles.
   legendaries: '{count} légendaire(s) inconnu(s)'
   legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
+  wemHint: Œuf psy (jeu des paires, ShlagMind)
 en:
   title: Missing Shlagemons
   none: You have already captured all accessible Shlagemons.
   legendaries: '{count} unknown legendary(ies)'
   legendariesHint: Their names stay secret, only their types are revealed.
+  wemHint: Psy egg (pairs game, ShlagMind)

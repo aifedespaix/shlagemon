@@ -125,7 +125,7 @@ en:
     description: An egg that smells like grass.
   psyEgg:
     name: Psy Egg
-    description: An egg that stares intensely at you.
+    description: An egg that stares intensely at you. Only source of Wem.
   thunderEgg:
     name: Thunder Egg
     description: An egg crackling with sparks.
@@ -280,7 +280,7 @@ fr:
     description: Un œuf qui sent la pelouse.
   psyEgg:
     name: Œuf Psy
-    description: Un œuf qui te fixe intensément.
+    description: Un œuf qui te fixe intensément. Seule source de Wem.
   thunderEgg:
     name: Œuf Foudre
     description: Un œuf parcouru d'étincelles.
