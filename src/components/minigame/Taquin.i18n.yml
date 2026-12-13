@@ -1,0 +1,24 @@
+fr:
+  moves: Coups
+  time: Temps
+  preview: Voir l'image à reconstituer
+  numbers: Afficher les numéros
+  hint: Un coup d'aide
+  shuffling: On mélange…
+  board: Taquin, {n} par {n}
+  tile: Tuile {n}
+  solved: Bravo !
+  summary: '{moves} coups en {time}'
+  keys: Touche une tuile, glisse le doigt ou utilise les flèches.
+en:
+  moves: Moves
+  time: Time
+  preview: Show the target picture
+  numbers: Show tile numbers
+  hint: Give me a hint
+  shuffling: Shuffling…
+  board: Sliding puzzle, {n} by {n}
+  tile: Tile {n}
+  solved: Well done!
+  summary: '{moves} moves in {time}'
+  keys: Tap a tile, swipe, or use the arrow keys.
