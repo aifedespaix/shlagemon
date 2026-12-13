@@ -5,6 +5,7 @@ import type { BadgeColor } from '~/type/badge'
 import type { LayoutPanelId, LayoutScene, PanelPlacement, ToolPanelId } from '~/type/layout'
 import type { SidebarTool } from '~/utils/sidebarLayout'
 import SidebarRail from '~/components/layout/SidebarRail.vue'
+import NotificationPanel from '~/components/notification/Panel.vue'
 import PanelAchievements from '~/components/panel/Achievements.vue'
 import PanelInventory from '~/components/panel/Inventory.vue'
 import PanelMap from '~/components/panel/Map.vue'
@@ -115,6 +116,16 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     badge: shlagedex.newCount,
     badgeColor: 'primary',
     badgeClick: shlagedex.markAllSeen,
+  },
+  // Mobile only: on desktop the journal has its own panel in the right column.
+  notifications: {
+    title: t('components.notification.Panel.title'),
+    component: NotificationPanel,
+    locked: false,
+    badge: notifications.unreadCount,
+    badgeColor: 'primary',
+    badgeClick: notifications.markAllRead,
+    icon: 'i-carbon-notification',
   },
 }))
 
@@ -610,6 +621,7 @@ useEventListener('keydown', (event) => {
       >
         <template #icon>
           <IconShlagedex v-if="tool === 'dex'" class="h-4 w-4" />
+          <NotificationBell v-else-if="tool === 'notifications'" class="text-base" />
           <div v-else :class="toolMeta[tool].icon" />
         </template>
         <template #actions>

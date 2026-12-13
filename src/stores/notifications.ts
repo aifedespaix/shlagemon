@@ -52,8 +52,9 @@ export const useNotificationsStore = defineStore('notifications', () => {
   const bellTick = ref(0)
   /** Desktop: the panel is on screen (the grid has a place for it). */
   const desktopPanelShown = ref(false)
-  /** Mobile: the sheet is open. */
-  const sheetOpen = ref(false)
+  /** Mobile: the journal is the open bottom panel (a tool of the navigation bar, like the others). */
+  const mobileTab = useMobileTabStore()
+  const sheetOpen = computed(() => mobileTab.current === 'notifications')
 
   const panelVisible = computed(() => isMobile.value
     ? sheetOpen.value
@@ -165,12 +166,19 @@ export const useNotificationsStore = defineStore('notifications', () => {
   }
 
   function toggleSheet(value = !sheetOpen.value) {
-    sheetOpen.value = value
-    if (value) {
+    if (value)
+      mobileTab.set('notifications')
+    else if (sheetOpen.value)
+      mobileTab.set('game')
+  }
+
+  // Whoever opens the panel (bar, link, restored tab): the pop-ups give way and the lines are read.
+  watch(sheetOpen, (open) => {
+    if (open && isMobile.value) {
       clearToasts()
       markAllRead()
     }
-  }
+  })
 
   function toggleFold() {
     panelFolded.value = !panelFolded.value

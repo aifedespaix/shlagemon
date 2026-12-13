@@ -170,7 +170,6 @@ declare module 'vue' {
     NotificationLevelStar: typeof import('./components/notification/LevelStar.vue')['default']
     NotificationPanel: typeof import('./components/notification/Panel.vue')['default']
     NotificationRow: typeof import('./components/notification/Row.vue')['default']
-    NotificationSheet: typeof import('./components/notification/Sheet.vue')['default']
     NotificationTile: typeof import('./components/notification/Tile.vue')['default']
     NotificationToasts: typeof import('./components/notification/Toasts.vue')['default']
     PanelAchievements: typeof import('./components/panel/Achievements.vue')['default']

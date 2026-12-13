@@ -45,6 +45,7 @@ export const TOOL_PANELS = [
   'achievements',
   'map',
   'dex',
+  'notifications',
 ] as const
 export type ToolPanelId = typeof TOOL_PANELS[number]
 

@@ -120,13 +120,12 @@ function onGame() {
 }
 
 const notifications = useNotificationsStore()
-const ui = useUIStore()
 
 type NavItem = {
   id: 'mode'
 } | {
   id: 'achievements' | 'dex' | 'inventory' | 'notifications'
-  tab?: 'achievements' | 'dex' | 'inventory'
+  tab: 'achievements' | 'dex' | 'inventory' | 'notifications'
   label: string
   short: string
   icon: string
@@ -181,6 +180,7 @@ const items = computed<NavItem[]>(() => [
   },
   {
     id: 'notifications',
+    tab: 'notifications',
     label: t('components.layout.MobileMenu.notifications'),
     short: t('components.layout.MobileMenu.short.notifications'),
     icon: '',
@@ -189,7 +189,7 @@ const items = computed<NavItem[]>(() => [
     dot: false,
     badgeColor: 'primary',
     markSeen: notifications.markAllRead,
-    onClick: () => notifications.toggleSheet(),
+    onClick: () => mobile.toggle('notifications'),
   },
 ])
 </script>
@@ -246,7 +246,7 @@ const items = computed<NavItem[]>(() => [
         v-else
         type="button"
         :aria-label="item.label"
-        :aria-pressed="item.tab ? mobile.current === item.tab : item.id === 'notifications' ? notifications.sheetOpen : undefined"
+        :aria-pressed="mobile.current === item.tab"
         :tabindex="item.disabled ? -1 : 0"
         :disabled="item.disabled"
         class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors"
@@ -287,7 +287,6 @@ const items = computed<NavItem[]>(() => [
         >{{ item.short }}</span>
       </button>
     </template>
-    <NotificationSheet v-if="ui.isMobile" />
   </nav>
 </template>
 

@@ -56,6 +56,7 @@ const DESKTOP_EXPANDED_SPAN: Record<ToolPanelId, readonly [LayoutColumn, LayoutC
   achievements: ['left', 'center'],
   map: ['center', 'right'],
   dex: ['center', 'right'],
+  notifications: ['center', 'right'],
 }
 
 const LAYER_RANK: Record<LayoutLayer, number> = { base: 0, activity: 1, expanded: 2 }

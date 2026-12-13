@@ -55,6 +55,8 @@ export const useLayoutStore = defineStore('layout', () => {
         return shlagedex.shlagemons.length ? 'dex' : null
       case 'achievements':
         return 'achievements'
+      case 'notifications':
+        return 'notifications'
       default:
         return null
     }

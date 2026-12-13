@@ -6,6 +6,7 @@ export type MobileTab
     | 'zones'
     | 'dex'
     | 'inventory'
+    | 'notifications'
 
 export const useMobileTabStore = defineStore('mobileTab', () => {
   const current = ref<MobileTab>('game')
