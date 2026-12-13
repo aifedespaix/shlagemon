@@ -184,13 +184,10 @@ function onActivate() {
       </div>
       <div v-else class="min-w-0 flex items-center gap-1 overflow-hidden">
         <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
-        <ShlagemonType
+        <ShlagemonTypeIcon
           v-for="type in mon.base.types"
           :key="type.id"
           :value="type"
-          size="xs"
-          class="shrink-0"
-          open-on-click
         />
         <!-- Équipement, Multi-EXP, implants : à la suite des types -->
         <span
@@ -318,12 +315,10 @@ function onActivate() {
     </div>
     <MultiExpHints v-if="showLineage" :mon="mon" class="justify-center" />
     <div class="flex flex-wrap items-center justify-center gap-1">
-      <ShlagemonType
+      <ShlagemonTypeIcon
         v-for="type in mon.base.types"
         :key="type.id"
         :value="type"
-        size="xs"
-        open-on-click
       />
     </div>
     <div v-if="item || isMultiExp || implants" class="flex items-center justify-center gap-1.5">
