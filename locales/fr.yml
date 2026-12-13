@@ -3294,6 +3294,11 @@ components:
       remove: Supprimer
       bell: Notifications
       bellUnread: Notifications, {count} non lue | Notifications, {count} non lues
+      searchTool: Rechercher
+      filtersTool: Filtres
+      results: '{count} résultat | {count} résultats'
+      removeFilter: Retirer ce filtre
+      reset: Réinitialiser
     Toasts:
       label: Nouvelles notifications
       dismiss: Ranger la notification

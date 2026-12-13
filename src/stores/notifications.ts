@@ -33,6 +33,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
   /** Categories whose pop-ups are turned off (the journal keeps everything). */
   const muted = ref<Partial<Record<NotificationCategory, boolean>>>({})
   const sortAscending = ref(false)
+  /** Journal tools opened under the toolbar (search or filters); null = folded. */
+  const toolsSection = ref<'search' | 'filters' | null>(null)
   /** Desktop panel folded to its title bar. */
   const panelFolded = ref(false)
   /** Desktop: Shlagédex (same column) folded to its title bar. Never folded together with the journal. */
@@ -286,6 +288,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
     nextId,
     muted,
     sortAscending,
+    toolsSection,
     panelFolded,
     dexFolded,
     dexRatio,
@@ -322,6 +325,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
       'nextId',
       'muted',
       'sortAscending',
+      'toolsSection',
       'panelFolded',
       'dexFolded',
       'dexRatio',

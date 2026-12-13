@@ -36,6 +36,11 @@ fr:
   remove: Supprimer
   bell: Notifications
   bellUnread: 'Notifications, {count} non lue | Notifications, {count} non lues'
+  searchTool: Rechercher
+  filtersTool: Filtres
+  results: '{count} résultat | {count} résultats'
+  removeFilter: Retirer ce filtre
+  reset: Réinitialiser
 en:
   title: Notifications
   search: Search…
@@ -74,3 +79,8 @@ en:
   remove: Delete
   bell: Notifications
   bellUnread: 'Notifications, {count} unread | Notifications, {count} unread'
+  searchTool: Search
+  filtersTool: Filters
+  results: '{count} result | {count} results'
+  removeFilter: Remove this filter
+  reset: Reset
