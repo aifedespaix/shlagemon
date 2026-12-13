@@ -3,7 +3,7 @@ import type { TravelPart } from '~/utils/zoneTravel'
 import { zonesData } from '~/data/zones'
 import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
 
-type Phase = 'wait' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
+type Phase = 'wait' | 'slide' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 
 /** Longest wait for the real map to be on screen before the trip starts anyway. */
 const MAP_WAIT_MS = 900
@@ -54,6 +54,9 @@ export function useZoneTravelDirector(): void {
     }
 
     let phase: Phase = 'wait'
+    /** Camera position when the slide to the departure zone starts. */
+    let slideFrom: PathPoint | null = null
+    let slideMs = 0
     let phaseAt = performance.now()
     /** Steps already walked. */
     let done = 0
@@ -129,10 +132,35 @@ export function useZoneTravelDirector(): void {
             api?.dim(!reduced)
             api?.active(travel.route[0])
             const start = reduced ? last : first
+            const here = api?.map.getCenter()
+            if (fromMap && !reduced && api && start && here) {
+              // The map was panned by hand: glide to the departure zone.
+              slideFrom = [here.lat, here.lng]
+              const dist = Math.hypot(start[0] - slideFrom[0], start[1] - slideFrom[1])
+              slideMs = dist < 1e-4
+                ? 0
+                : Math.min(600, 220 + dist * 900) * scale
+              go('slide', now)
+              break
+            }
             if (start)
               api?.center(start)
             go('in', now)
           }
+          break
+        }
+        case 'slide': {
+          if (!slideFrom || !first || t >= slideMs) {
+            if (first)
+              api?.center(first)
+            go('in', now)
+            break
+          }
+          const f = easeInOut(t / slideMs)
+          api?.center([
+            slideFrom[0] + (first[0] - slideFrom[0]) * f,
+            slideFrom[1] + (first[1] - slideFrom[1]) * f,
+          ])
           break
         }
         case 'in':

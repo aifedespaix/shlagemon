@@ -42,7 +42,9 @@ function centerOn(id: ZoneId) {
 
 function selectZone(id: ZoneId) {
   emit('select', id)
-  centerOn(id)
+  // A trip starts from where the map is now: the director glides the camera.
+  if (!useZoneTravelStore().active)
+    centerOn(id)
 }
 
 defineExpose({
