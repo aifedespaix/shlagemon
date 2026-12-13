@@ -1,229 +1,286 @@
+import type { PlacedShip, ShotResult, ShotState } from '~/utils/battleship'
 import { useTimeoutFn } from '@vueuse/core'
 import { useAudioStore } from '~/stores/audio'
+import {
+  allSunk,
+  anchorFor,
+  canPlace,
+  CELL_COUNT,
+  cellIndex,
+  createBattleshipAI,
+  FLEET_LENGTHS,
+  randomFleet,
+  resolveShot,
+  shipCells,
+} from '~/utils/battleship'
+import { HAPTIC, vibrate } from '~/utils/haptics'
 
-export interface Cell {
-  ship: boolean
-  hit: boolean
-  shipId?: number
-  sunk?: boolean
-  sinking?: boolean
+export { BOARD_SIZE, createBattleshipAI } from '~/utils/battleship'
+
+/** Phase de la partie. */
+export type BattleshipPhase = 'placing' | 'battle' | 'over'
+
+/** Un tir du journal. */
+export interface BattleshipLog {
+  /** Numéro croissant (clé de liste). */
+  id: number
+  side: 'player' | 'ai'
+  idx: number
+  result: ShotResult
+  /** Longueur du bateau touché ou coulé. */
+  length?: number
 }
 
-export const BOARD_SIZE = 5
-const SHIPS = [3, 2, 2]
+/** Délai de « réflexion » de l'adversaire avant son tir. */
+const AI_DELAY_MS = 750
+/** Délai entre la dernière animation et la fin de partie. */
+const END_DELAY_MS = 1500
 
-function createBoard(): Cell[] {
-  return Array.from({ length: BOARD_SIZE * BOARD_SIZE }).map(() => ({
-    ship: false,
-    hit: false,
-    shipId: undefined,
-    sunk: false,
-    sinking: false,
-  }))
-}
+const emptyShots = (): ShotState[] => Array.from({ length: CELL_COUNT }, () => 'none' as ShotState)
 
-function index(row: number, col: number) {
-  return row * BOARD_SIZE + col
-}
-
-function placeShip(board: Cell[], length: number, id: number) {
-  while (true) {
-    const vertical = Math.random() > 0.5
-    const maxRow = vertical
-      ? BOARD_SIZE - length
-      : BOARD_SIZE - 1
-    const maxCol = vertical
-      ? BOARD_SIZE - 1
-      : BOARD_SIZE - length
-    const r = Math.floor(Math.random() * (maxRow + 1))
-    const c = Math.floor(Math.random() * (maxCol + 1))
-    let valid = true
-    for (let i = 0; i < length; i++) {
-      const idx = vertical
-        ? index(r + i, c)
-        : index(r, c + i)
-      if (board[idx].ship) {
-        valid = false
-        break
-      }
-    }
-    if (!valid)
-      continue
-    for (let i = 0; i < length; i++) {
-      const idx = vertical
-        ? index(r + i, c)
-        : index(r, c + i)
-      board[idx].ship = true
-      board[idx].shipId = id
-    }
-    break
-  }
-}
-
-function placeShips(board: Cell[]) {
-  SHIPS.forEach((s, i) => placeShip(board, s, i))
-}
-
-function neighbors(idx: number): number[] {
-  const res: number[] = []
-  const r = Math.floor(idx / BOARD_SIZE)
-  const c = idx % BOARD_SIZE
-  if (r > 0)
-    res.push(index(r - 1, c))
-  if (r < BOARD_SIZE - 1)
-    res.push(index(r + 1, c))
-  if (c > 0)
-    res.push(index(r, c - 1))
-  if (c < BOARD_SIZE - 1)
-    res.push(index(r, c + 1))
-  return res
-}
-
-function shipSunk(board: Cell[], id: number | undefined) {
-  if (id === undefined)
-    return false
-  return board.every(c => c.shipId !== id || c.hit)
-}
-
-function markSunk(board: Cell[], id: number | undefined) {
-  if (id === undefined)
-    return
-  board.forEach((c) => {
-    if (c.shipId === id) {
-      c.sunk = true
-      c.sinking = true
-    }
-  })
-  useTimeoutFn(() => {
-    board.forEach((c) => {
-      if (c.shipId === id)
-        c.sinking = false
-    })
-  }, 600)
-}
-
-export function createBattleshipAI() {
-  const queue: number[] = []
-  const attacked = new Set<number>()
-  return {
-    nextMove(): number {
-      if (queue.length)
-        return queue.shift()!
-      let idx
-      do {
-        idx = Math.floor(Math.random() * BOARD_SIZE * BOARD_SIZE)
-      } while (attacked.has(idx))
-      return idx
-    },
-    record(idx: number, hit: boolean) {
-      attacked.add(idx)
-      if (hit)
-        queue.push(...neighbors(idx).filter(i => !attacked.has(i) && !queue.includes(i)))
-    },
-  }
-}
-
+/**
+ * État complet d'une partie de bataille navale : placement de la flotte du
+ * joueur, puis tirs alternés contre une IA, jusqu'à ce qu'une flotte coule.
+ * `onEnd(true)` = victoire du joueur.
+ */
 export function useBattleship(onEnd: (win: boolean) => void) {
-  const playerBoard = ref<Cell[]>(createBoard())
-  const aiBoard = ref<Cell[]>(createBoard())
-  const turn = ref<'player' | 'ai'>('player')
-  const finished = ref(false)
-  let playerShips = 0
-  let aiShips = 0
   const audio = useAudioStore()
-  const ai = createBattleshipAI()
+  const lengths = FLEET_LENGTHS
 
-  function reset() {
-    playerBoard.value = createBoard()
-    aiBoard.value = createBoard()
-    placeShips(playerBoard.value)
-    placeShips(aiBoard.value)
-    playerShips = playerBoard.value.filter(c => c.ship).length
-    aiShips = aiBoard.value.filter(c => c.ship).length
-    turn.value = 'player'
-    finished.value = false
+  const phase = ref<BattleshipPhase>('placing')
+  const turn = ref<'player' | 'ai'>('player')
+  /** Flotte du joueur : seuls les bateaux déjà posés y figurent. */
+  const playerShips = ref<PlacedShip[]>([])
+  const enemyShips = ref<PlacedShip[]>([])
+  /** Tirs reçus par le joueur (donnés par l'IA). */
+  const playerShots = ref<ShotState[]>(emptyShots())
+  /** Tirs reçus par l'ennemi (donnés par le joueur). */
+  const enemyShots = ref<ShotState[]>(emptyShots())
+  const orientation = ref<Record<number, boolean>>({})
+  const selectedId = ref<number | null>(0)
+  const log = ref<BattleshipLog[]>([])
+  const lastShot = ref<{ side: 'player' | 'ai', idx: number } | null>(null)
+  const won = ref<boolean | null>(null)
+  let logId = 0
+  let ai = createBattleshipAI()
+
+  /** Identifiants des bateaux pas encore posés. */
+  const unplacedIds = computed(() => lengths
+    .map((_, id) => id)
+    .filter(id => !playerShips.value.some(s => s.id === id)))
+  const ready = computed(() => unplacedIds.value.length === 0)
+  const shotsFired = computed(() => enemyShots.value.filter(s => s !== 'none').length)
+  const shotsHit = computed(() => enemyShots.value.filter(s => s === 'hit').length)
+
+  function isVertical(id: number) {
+    return orientation.value[id] ?? false
   }
 
-  function attack(i: number) {
-    if (finished.value || turn.value !== 'player' || aiBoard.value[i].hit)
+  function nextUnplaced(after?: number) {
+    const ids = unplacedIds.value.filter(id => id !== after)
+    selectedId.value = ids[0] ?? null
+  }
+
+  function sfxPlace() {
+    audio.playSfx('mini-game-connectfour-player')
+    vibrate(HAPTIC.tick)
+  }
+
+  /** Pose (ou déplace) un bateau visant la case `idx` ; faux si impossible. */
+  function placeAt(id: number, idx: number, vertical = isVertical(id), grab = 0): boolean {
+    if (phase.value !== 'placing')
+      return false
+    const length = lengths[id]
+    const { row, col } = anchorFor(idx, length, vertical, grab)
+    const ship: PlacedShip = { id, length, row, col, vertical }
+    if (!canPlace(playerShips.value, ship, id))
+      return false
+    playerShips.value = [
+      ...playerShips.value.filter(s => s.id !== id),
+      ship,
+    ]
+    orientation.value[id] = vertical
+    sfxPlace()
+    nextUnplaced(id)
+    return true
+  }
+
+  /** Retourne un bateau (posé ou en attente) ; faux s'il ne tourne pas. */
+  function rotate(id: number): boolean {
+    if (phase.value !== 'placing')
+      return false
+    const ship = playerShips.value.find(s => s.id === id)
+    if (!ship) {
+      orientation.value[id] = !isVertical(id)
+      audio.playSfx('mini-game-connectfour-player')
+      return true
+    }
+    const vertical = !ship.vertical
+    const { row, col } = anchorFor(cellIndex(ship.row, ship.col), ship.length, vertical)
+    const turned: PlacedShip = { ...ship, vertical, row, col }
+    if (!canPlace(playerShips.value, turned, id))
+      return false
+    playerShips.value = playerShips.value.map(s => (s.id === id
+      ? turned
+      : s))
+    orientation.value[id] = vertical
+    sfxPlace()
+    return true
+  }
+
+  /** Remet un bateau posé dans le dock. */
+  function unplace(id: number) {
+    if (phase.value !== 'placing')
       return
-    const cell = aiBoard.value[i]
-    cell.hit = true
-    if (cell.ship) {
-      aiShips--
-      if (shipSunk(aiBoard.value, cell.shipId)) {
-        markSunk(aiBoard.value, cell.shipId)
-        audio.playSfx('mini-game-battleship-touche-coule')
-      }
-      else {
-        audio.playSfx('mini-game-battleship-touche')
-      }
+    playerShips.value = playerShips.value.filter(s => s.id !== id)
+    selectedId.value = id
+  }
+
+  /** Dispose toute la flotte au hasard. */
+  function randomize() {
+    if (phase.value !== 'placing')
+      return
+    playerShips.value = randomFleet(lengths)
+    playerShips.value.forEach((s) => {
+      orientation.value[s.id] = s.vertical
+    })
+    selectedId.value = null
+    sfxPlace()
+  }
+
+  /** Vide la grille de placement. */
+  function clear() {
+    if (phase.value !== 'placing')
+      return
+    playerShips.value = []
+    selectedId.value = 0
+  }
+
+  /** Lance la bataille (la flotte doit être posée). */
+  function start() {
+    if (phase.value !== 'placing' || !ready.value)
+      return
+    enemyShips.value = randomFleet(lengths)
+    ai = createBattleshipAI()
+    playerShots.value = emptyShots()
+    enemyShots.value = emptyShots()
+    log.value = []
+    lastShot.value = null
+    turn.value = 'player'
+    phase.value = 'battle'
+    audio.playSfx('confirm')
+  }
+
+  /** Nouvelle partie depuis le placement (sert aux tests et au bouton rejouer). */
+  function reset() {
+    phase.value = 'placing'
+    turn.value = 'player'
+    won.value = null
+    playerShips.value = []
+    enemyShips.value = []
+    playerShots.value = emptyShots()
+    enemyShots.value = emptyShots()
+    log.value = []
+    lastShot.value = null
+    selectedId.value = 0
+  }
+
+  function sfxFor(result: ShotResult) {
+    audio.playSfx(result === 'miss'
+      ? 'mini-game-battleship-rate'
+      : result === 'sunk'
+        ? 'mini-game-battleship-touche-coule'
+        : 'mini-game-battleship-touche')
+    if (result !== 'miss') {
+      vibrate(result === 'sunk'
+        ? HAPTIC.commit
+        : HAPTIC.tick)
     }
-    else {
-      audio.playSfx('mini-game-battleship-rate')
-    }
-    if (aiShips <= 0)
-      return end(true)
+  }
+
+  function pushLog(entry: Omit<BattleshipLog, 'id'>) {
+    log.value = [
+      { id: ++logId, ...entry },
+      ...log.value,
+    ].slice(0, 8)
+    lastShot.value = { side: entry.side, idx: entry.idx }
+  }
+
+  function finish(win: boolean) {
+    phase.value = 'over'
+    won.value = win
+    useTimeoutFn(() => onEnd(win), END_DELAY_MS)
+  }
+
+  /** Tir du joueur sur la case `idx` de la grille ennemie. */
+  function fire(idx: number) {
+    if (phase.value !== 'battle' || turn.value !== 'player' || enemyShots.value[idx] !== 'none')
+      return
+    const { result, ship } = resolveShot(enemyShips.value, enemyShots.value, idx)
+    enemyShots.value[idx] = result === 'miss'
+      ? 'miss'
+      : 'hit'
+    sfxFor(result)
+    pushLog({
+      side: 'player',
+      idx,
+      result,
+      length: ship?.length,
+    })
+    if (allSunk(enemyShips.value, enemyShots.value))
+      return finish(true)
     turn.value = 'ai'
-    useTimeoutFn(aiMove, 300)
+    useTimeoutFn(aiMove, AI_DELAY_MS)
   }
 
   function aiMove() {
-    if (finished.value)
+    if (phase.value !== 'battle')
       return
-    let idx = ai.nextMove()
-    while (playerBoard.value[idx].hit)
-      idx = ai.nextMove()
-    const cell = playerBoard.value[idx]
-    cell.hit = true
-    ai.record(idx, cell.ship)
-    if (cell.ship) {
-      playerShips--
-      if (shipSunk(playerBoard.value, cell.shipId)) {
-        markSunk(playerBoard.value, cell.shipId)
-        audio.playSfx('mini-game-battleship-touche-coule')
-      }
-      else {
-        audio.playSfx('mini-game-battleship-touche')
-      }
-    }
-    else {
-      audio.playSfx('mini-game-battleship-rate')
-    }
-    if (playerShips <= 0)
-      return end(false)
-    useTimeoutFn(() => {
-      turn.value = 'player'
-    }, 300)
-  }
-
-  function end(win: boolean) {
-    finished.value = true
-    const board = win ? aiBoard.value : playerBoard.value
-    board.forEach((c) => {
-      if (c.ship) {
-        c.hit = true
-        c.sunk = true
-        c.sinking = true
-      }
+    const idx = ai.nextMove()
+    const { result, ship } = resolveShot(playerShips.value, playerShots.value, idx)
+    playerShots.value[idx] = result === 'miss'
+      ? 'miss'
+      : 'hit'
+    ai.record(idx, result, result === 'sunk' && ship
+      ? shipCells(ship)
+      : undefined)
+    sfxFor(result)
+    pushLog({
+      side: 'ai',
+      idx,
+      result,
+      length: ship?.length,
     })
-    useTimeoutFn(() => {
-      board.forEach((c) => {
-        if (c.ship)
-          c.sinking = false
-      })
-      onEnd(win)
-    }, 800)
+    if (allSunk(playerShips.value, playerShots.value))
+      return finish(false)
+    turn.value = 'player'
   }
-
-  reset()
 
   return {
-    playerBoard,
-    aiBoard,
+    lengths,
+    phase,
     turn,
-    finished,
-    attack,
+    won,
+    playerShips,
+    enemyShips,
+    playerShots,
+    enemyShots,
+    orientation,
+    selectedId,
+    unplacedIds,
+    ready,
+    log,
+    lastShot,
+    shotsFired,
+    shotsHit,
+    isVertical,
+    placeAt,
+    rotate,
+    unplace,
+    randomize,
+    clear,
+    start,
     reset,
+    fire,
   }
 }

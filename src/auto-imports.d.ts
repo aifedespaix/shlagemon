@@ -506,7 +506,7 @@ declare global {
   export type { BattleCoreOptions } from './composables/useBattleCore'
   import('./composables/useBattleCore')
   // @ts-ignore
-  export type { Cell } from './composables/useBattleship'
+  export type { BattleshipPhase, BattleshipLog } from './composables/useBattleship'
   import('./composables/useBattleship')
   // @ts-ignore
   export type { BreedingEntry } from './composables/useBreedingEggs'

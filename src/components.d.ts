@@ -144,6 +144,8 @@ declare module 'vue' {
     LootboxSparkles: typeof import('./components/lootbox/Sparkles.vue')['default']
     MapArrowButton: typeof import('./components/map/ArrowButton.vue')['default']
     MinigameBattleship: typeof import('./components/minigame/Battleship.vue')['default']
+    MinigameBattleshipBoard: typeof import('./components/minigame/battleship/Board.vue')['default']
+    MinigameBattleshipFleet: typeof import('./components/minigame/battleship/Fleet.vue')['default']
     MinigameConnectFour: typeof import('./components/minigame/ConnectFour.vue')['default']
     MinigameMasterMind: typeof import('./components/minigame/MasterMind.vue')['default']
     MinigamePairs: typeof import('./components/minigame/Pairs.vue')['default']

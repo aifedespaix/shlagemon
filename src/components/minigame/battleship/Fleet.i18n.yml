@@ -1,0 +1,8 @@
+fr:
+  ship: Bateau de {n} cases
+  sunk: coulé
+  alive: '{n} bateaux à flot'
+en:
+  ship: Ship of {n} cells
+  sunk: sunk
+  alive: '{n} ships afloat'

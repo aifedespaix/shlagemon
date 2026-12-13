@@ -1134,6 +1134,32 @@ components:
   minigame:
     Battleship:
       player: Ton plateau
+      you: Toi
+      placeTitle: Place ta flotte
+      placeHintDesktop: Glisse un bateau sur la grille. Clique un bateau posé (ou touche R) pour le pivoter.
+      placeHintTouch: Glisse un bateau sur la grille, ou choisis-le puis touche une case. Touche un bateau posé pour le pivoter.
+      dock: Bateaux à poser
+      dockEmpty: Flotte prête. À l'attaque !
+      rotate: Pivoter
+      random: Aléatoire
+      clear: Vider
+      launch: Lancer la bataille
+      launchNeeded: Pose tous tes bateaux pour commencer.
+      yourTurn: À toi de tirer
+      enemyTurn: L'adversaire vise
+      victory: Flotte ennemie coulée !
+      defeat: Ta flotte a coulé…
+      shots: "{n} tirs · {hit} touchés"
+      enemyBoard: Grille de {name}
+      ownBoard: Ta grille
+      logPlayer: Toi
+      logEnemy: Lui
+      miss: à l'eau
+      hit: touché
+      sunk: coulé
+      sunkLen: coulé ({n})
+      shipChip: Bateau de {n} cases
+      shipSelected: sélectionné
     MasterMind:
       messages:
         - Tu te rapproches… ou pas.
@@ -1212,6 +1238,15 @@ components:
       solved: Bravo !
       summary: "{moves} coups en {time}"
       keys: Touche une tuile, glisse le doigt ou utilise les flèches.
+    battleship:
+      Board:
+        free: pas encore visée
+        miss: à l'eau
+        hit: touché
+      Fleet:
+        ship: Bateau de {n} cases
+        sunk: coulé
+        alive: "{n} bateaux à flot"
   panel:
     Achievements:
       all: Tous

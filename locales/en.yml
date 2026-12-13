@@ -1127,6 +1127,32 @@ components:
   minigame:
     Battleship:
       player: Your board
+      you: You
+      placeTitle: Place your fleet
+      placeHintDesktop: Drag a ship onto the grid. Click a placed ship (or press R) to rotate it.
+      placeHintTouch: Drag a ship onto the grid, or pick it then tap a cell. Tap a placed ship to rotate it.
+      dock: Ships to place
+      dockEmpty: Fleet ready. Attack!
+      rotate: Rotate
+      random: Random
+      clear: Clear
+      launch: Start the battle
+      launchNeeded: Place all your ships to begin.
+      yourTurn: Your turn to fire
+      enemyTurn: The enemy is aiming
+      victory: Enemy fleet sunk!
+      defeat: Your fleet is sunk…
+      shots: "{n} shots · {hit} hits"
+      enemyBoard: "{name}'s board"
+      ownBoard: Your board
+      logPlayer: You
+      logEnemy: Them
+      miss: miss
+      hit: hit
+      sunk: sunk
+      sunkLen: sunk ({n})
+      shipChip: Ship of {n} cells
+      shipSelected: selected
     MasterMind:
       messages:
         - You're getting closer… or not.
@@ -1205,6 +1231,15 @@ components:
       solved: Well done!
       summary: "{moves} moves in {time}"
       keys: Tap a tile, swipe, or use the arrow keys.
+    battleship:
+      Board:
+        free: not targeted yet
+        miss: miss
+        hit: hit
+      Fleet:
+        ship: Ship of {n} cells
+        sunk: sunk
+        alive: "{n} ships afloat"
   panel:
     Achievements:
       all: All

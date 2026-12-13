@@ -1,0 +1,8 @@
+fr:
+  free: pas encore visée
+  miss: à l'eau
+  hit: touché
+en:
+  free: not targeted yet
+  miss: miss
+  hit: hit
