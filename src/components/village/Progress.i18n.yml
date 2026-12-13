@@ -1,14 +1,30 @@
 fr:
   title: Ton avancement ici
   summary: '{done} objectif sur {total} terminé | {done} objectifs sur {total} terminés'
+  complete: Village complété
+  completeSub: Tous les objectifs sont terminés
   showDetail: Voir le détail de l'avancement
   hideDetail: Masquer le détail de l'avancement
   done: Terminé
   todo: À faire
+  doing: En cours
+  locked: Verrouillé
+  lockedHint: Badge d'arène requis
+  next: Prochain
+  globalAlt: 'Avancement global : {percent} %'
+  itemAlt: '{label} : {value}, {state}'
 en:
   title: Your progress here
   summary: '{done} of {total} goal done | {done} of {total} goals done'
+  complete: Village complete
+  completeSub: Every goal is done
   showDetail: Show progress details
   hideDetail: Hide progress details
   done: Done
   todo: To do
+  doing: In progress
+  locked: Locked
+  lockedHint: Arena badge required
+  next: Next
+  globalAlt: 'Overall progress: {percent}%'
+  itemAlt: '{label}: {value}, {state}'

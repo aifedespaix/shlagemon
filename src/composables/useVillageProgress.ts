@@ -13,6 +13,8 @@ export interface VillageObjective {
   done: boolean
   /** Progress from 0 to 1. */
   ratio: number
+  /** Not reachable yet (the arena challenge needs the badge first). */
+  locked?: boolean
 }
 
 /**
@@ -99,6 +101,7 @@ export function useVillageProgress(target?: MaybeRefOrGetter<VillageZone | null>
         value: t(k('challengeTier'), { n: tier, max: 3 }),
         done: tier >= 3,
         ratio: tier / 3,
+        locked: !badge,
       })
     }
     if (v.pois.minigame) {

@@ -2090,6 +2090,14 @@ components:
       hideDetail: Hide progress details
       done: Done
       todo: To do
+      complete: Village complete
+      completeSub: Every goal is done
+      doing: In progress
+      locked: Locked
+      lockedHint: Arena badge required
+      next: Next
+      globalAlt: 'Overall progress: {percent}%'
+      itemAlt: '{label}: {value}, {state}'
   zone:
     MonsModal:
       title: '{zone} Shlagemons'

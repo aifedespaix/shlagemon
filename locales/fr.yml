@@ -2097,6 +2097,14 @@ components:
       hideDetail: Masquer le détail de l'avancement
       done: Terminé
       todo: À faire
+      complete: Village complété
+      completeSub: Tous les objectifs sont terminés
+      doing: En cours
+      locked: Verrouillé
+      lockedHint: Badge d'arène requis
+      next: Prochain
+      globalAlt: 'Avancement global : {percent} %'
+      itemAlt: '{label} : {value}, {state}'
   zone:
     MonsModal:
       title: Shlagémons de {zone}
