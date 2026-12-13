@@ -86,12 +86,18 @@ const actionIcon = computed(() => props.entry.action?.kind === 'travel'
   color: var(--c);
 }
 
+.dark .n-cat,
+.dark .n-action {
+  color: color-mix(in srgb, var(--c) 65%, white);
+}
+
 .n-action {
   color: var(--c);
   border-color: color-mix(in srgb, var(--c) 55%, transparent);
 }
 
-.n-action:hover {
+.n-action:hover,
+.dark .n-action:hover {
   color: #fff;
   background: var(--c);
 }
@@ -167,7 +173,7 @@ const actionIcon = computed(() => props.entry.action?.kind === 'travel'
   }
 }
 
-:global(html.reduce-motion) .n-row.is-fresh {
+html.reduce-motion .n-row.is-fresh {
   animation: none;
 }
 </style>

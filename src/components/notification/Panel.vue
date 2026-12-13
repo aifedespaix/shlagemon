@@ -76,12 +76,32 @@ watch(() => store.entries, () => {
         <button
           v-tooltip="store.sortAscending ? t('components.notification.Panel.sortOldest') : t('components.notification.Panel.sortNewest')"
           type="button"
-          class="h-8 flex shrink-0 items-center gap-1 border border-gray-200 rounded-lg px-2 text-xs text-gray-600 dark:border-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+          class="n-icon-btn"
           :aria-label="store.sortAscending ? t('components.notification.Panel.sortOldest') : t('components.notification.Panel.sortNewest')"
           @click="store.sortAscending = !store.sortAscending"
         >
           <span :class="store.sortAscending ? 'i-carbon-sort-ascending' : 'i-carbon-sort-descending'" aria-hidden="true" />
-          {{ store.sortAscending ? t('components.notification.Panel.oldest') : t('components.notification.Panel.newest') }}
+        </button>
+        <button
+          v-tooltip="t('components.notification.Panel.popups')"
+          type="button"
+          class="n-icon-btn"
+          :class="{ 'is-on': showSettings }"
+          :aria-label="t('components.notification.Panel.popups')"
+          :aria-expanded="showSettings"
+          @click="showSettings = !showSettings"
+        >
+          <span class="i-carbon-notification-off" aria-hidden="true" />
+        </button>
+        <button
+          v-if="store.entries.length"
+          v-tooltip="t('components.notification.Panel.clear')"
+          type="button"
+          class="n-icon-btn hover:!text-rose-500"
+          :aria-label="t('components.notification.Panel.clear')"
+          @click="store.clear()"
+        >
+          <span class="i-carbon-trash-can" aria-hidden="true" />
         </button>
       </div>
 
@@ -123,27 +143,6 @@ watch(() => store.entries, () => {
             <span v-if="hasUnread(c) && category !== c" class="absolute h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white -right-0.5 -top-0.5 dark:ring-gray-900" aria-hidden="true" />
           </button>
         </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <button
-          type="button"
-          class="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-          :aria-expanded="showSettings"
-          @click="showSettings = !showSettings"
-        >
-          <span class="i-carbon-notification-off" aria-hidden="true" />
-          {{ t('components.notification.Panel.popups') }}
-        </button>
-        <button
-          v-if="store.entries.length"
-          type="button"
-          class="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
-          @click="store.clear()"
-        >
-          <span class="i-carbon-trash-can" aria-hidden="true" />
-          {{ t('components.notification.Panel.clear') }}
-        </button>
       </div>
 
       <div v-if="showSettings" class="border border-gray-200 rounded-lg bg-gray-50 p-2 dark:border-gray-700 dark:bg-gray-800/60">
@@ -210,6 +209,34 @@ watch(() => store.entries, () => {
 </template>
 
 <style scoped>
+.n-icon-btn {
+  display: flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 0.5rem;
+  color: rgb(75 85 99);
+  transition: background-color 0.15s;
+}
+
+.n-icon-btn:hover,
+.n-icon-btn.is-on {
+  background: rgb(243 244 246);
+}
+
+.dark .n-icon-btn {
+  border-color: rgb(55 65 81);
+  color: rgb(209 213 219);
+}
+
+.dark .n-icon-btn:hover,
+.dark .n-icon-btn.is-on {
+  background: rgb(31 41 55);
+}
+
 .n-cat-btn {
   color: var(--c);
   background: color-mix(in srgb, var(--c) 15%, transparent);

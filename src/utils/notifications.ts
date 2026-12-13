@@ -150,3 +150,41 @@ export function daysAgo(at: number, now: number): number {
 export function orderToasts<T extends { level: NotificationLevel, at: number }>(toasts: readonly T[]): T[] {
   return [...toasts].sort((a, b) => b.level - a.level || b.at - a.at)
 }
+
+/** Split of the right column between the Shlagédex and the journal. */
+export const RIGHT_DEFAULT_RATIO = 0.58
+export const RIGHT_MIN_RATIO = 0.2
+export const RIGHT_MAX_RATIO = 0.8
+
+export interface ColumnBox {
+  height: string
+  alignSelf: 'start' | 'end'
+}
+
+/**
+ * Vertical boxes of the Shlagédex and the journal, which share the right
+ * column. A folded panel keeps its title bar and the other one takes the rest.
+ *
+ * @param folded - Panel reduced to its title bar, if any.
+ * @param ratio - Share of the height of the Shlagédex when both are open.
+ * @param bar - Height of a folded panel.
+ * @param gap - Space between the two panels.
+ */
+export function rightColumnBoxes(folded: 'dex' | 'notifications' | null, ratio: number, bar: string, gap: string): { dex: ColumnBox, notifications: ColumnBox } {
+  if (folded === 'notifications') {
+    return {
+      dex: { height: `calc(100% - ${bar} - ${gap})`, alignSelf: 'start' },
+      notifications: { height: bar, alignSelf: 'end' },
+    }
+  }
+  if (folded === 'dex') {
+    return {
+      dex: { height: bar, alignSelf: 'start' },
+      notifications: { height: `calc(100% - ${bar} - ${gap})`, alignSelf: 'end' },
+    }
+  }
+  return {
+    dex: { height: `calc(${ratio * 100}% - ${gap} / 2)`, alignSelf: 'start' },
+    notifications: { height: `calc(${(1 - ratio) * 100}% - ${gap} / 2)`, alignSelf: 'end' },
+  }
+}

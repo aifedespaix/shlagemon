@@ -1,7 +1,7 @@
 import type { NotificationCategory, NotificationEntry, NotificationInput, NotificationLevel } from '~/type/notification'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
-import { addEntry, toastDuration } from '~/utils/notifications'
+import { addEntry, RIGHT_DEFAULT_RATIO, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO, toastDuration } from '~/utils/notifications'
 
 /** A pop-up on screen, the text and counter come from its journal line. */
 export interface ToastState {
@@ -35,6 +35,12 @@ export const useNotificationsStore = defineStore('notifications', () => {
   const sortAscending = ref(false)
   /** Desktop panel folded to its title bar. */
   const panelFolded = ref(false)
+  /** Desktop: Shlagédex (same column) folded to its title bar. Never folded together with the journal. */
+  const dexFolded = ref(false)
+  /** Share of the column height given to the Shlagédex when both are open. */
+  const dexRatio = ref(RIGHT_DEFAULT_RATIO)
+  /** Panel to blink (the player asked for it while it was already open); `tick` replays the animation. */
+  const flash = ref<{ tool: string, tick: number } | null>(null)
 
   /** Pop-ups on screen. */
   const toasts = ref<ToastState[]>([])
@@ -166,10 +172,48 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
   function toggleFold() {
     panelFolded.value = !panelFolded.value
+    if (panelFolded.value && dexFolded.value)
+      dexFolded.value = false
     if (!panelFolded.value) {
       clearToasts()
       markAllRead()
     }
+  }
+
+  /** Folds the Shlagédex: the journal takes the column (the last open panel never folds). */
+  function toggleDexFold() {
+    dexFolded.value = !dexFolded.value
+    if (dexFolded.value && panelFolded.value)
+      panelFolded.value = false
+    if (dexFolded.value) {
+      clearToasts()
+      markAllRead()
+    }
+  }
+  function setDexRatio(ratio: number) {
+    dexRatio.value = Math.min(RIGHT_MAX_RATIO, Math.max(RIGHT_MIN_RATIO, ratio))
+  }
+  /** Ends a drag of the splitter: near an edge the nearest panel folds. */
+  function commitDexRatio(ratio: number) {
+    if (ratio < RIGHT_MIN_RATIO) {
+      dexRatio.value = RIGHT_DEFAULT_RATIO
+      toggleDexFold()
+    }
+    else if (ratio > RIGHT_MAX_RATIO) {
+      dexRatio.value = RIGHT_DEFAULT_RATIO
+      toggleFold()
+    }
+    else {
+      setDexRatio(ratio)
+    }
+  }
+  function resetDexRatio() {
+    dexRatio.value = RIGHT_DEFAULT_RATIO
+    dexFolded.value = false
+    panelFolded.value = false
+  }
+  function flashPanel(tool: string) {
+    flash.value = { tool, tick: (flash.value?.tick ?? 0) + 1 }
   }
 
   /**
@@ -208,16 +252,31 @@ export const useNotificationsStore = defineStore('notifications', () => {
       useMobileTabStore().set(target)
       return true
     }
-    if (target === 'map')
-      return layout.openMap()
-    if (target === 'dex')
+    if (target === 'map') {
+      const already = layout.mapOpen
+      const ok = layout.openMap()
+      if (ok && already)
+        flashPanel('map')
+      return ok
+    }
+    if (target === 'dex') {
+      if (dexFolded.value)
+        toggleDexFold()
+      else
+        flashPanel('dex')
       return true
+    }
     if (layout.railed) {
       if (layout.flyout !== target)
         layout.toggleFlyout(target)
+      else
+        flashPanel(target)
     }
     else if (layout.sidebar.folded[target]) {
       layout.foldSidebarTool(target)
+    }
+    else {
+      flashPanel(target)
     }
     return true
   }
@@ -228,6 +287,9 @@ export const useNotificationsStore = defineStore('notifications', () => {
     muted,
     sortAscending,
     panelFolded,
+    dexFolded,
+    dexRatio,
+    flash,
     toasts,
     freshId,
     bellTick,
@@ -246,6 +308,11 @@ export const useNotificationsStore = defineStore('notifications', () => {
     setLevelOf,
     toggleSheet,
     toggleFold,
+    toggleDexFold,
+    setDexRatio,
+    commitDexRatio,
+    resetDexRatio,
+    flashPanel,
     runAction,
   }
 }, {
@@ -256,6 +323,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
       'muted',
       'sortAscending',
       'panelFolded',
+      'dexFolded',
+      'dexRatio',
     ],
   },
 })

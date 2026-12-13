@@ -205,7 +205,7 @@ function cardStyle(view: View) {
         </template>
         <article
           :ref="el => setElement(view.id, el)"
-          class="n-toast pointer-events-auto relative w-full flex cursor-pointer select-none gap-2.5 overflow-hidden border rounded-xl bg-white p-2.5 shadow-lg dark:bg-gray-900"
+          class="n-toast pointer-events-auto relative w-full flex cursor-pointer select-none gap-2.5 overflow-hidden border rounded-xl bg-white p-2.5 text-gray-900 shadow-lg dark:bg-gray-900 dark:text-gray-100"
           :class="{ 'is-important': view.level === 2 }"
           :style="{ '--c': CATEGORY_META[view.entry.category].color, ...cardStyle(view) }"
           role="status"
@@ -283,12 +283,17 @@ function cardStyle(view: View) {
   border-color: color-mix(in srgb, var(--c) 55%, transparent);
 }
 
-:global(.dark) .n-toast.is-important {
+.dark .n-toast.is-important {
   background: color-mix(in srgb, var(--c) 16%, rgb(17 24 39));
 }
 
 .n-toast-cat {
   color: var(--c);
+}
+
+.dark .n-toast-cat,
+.dark .n-toast-action {
+  color: color-mix(in srgb, var(--c) 65%, white);
 }
 
 .n-toast-bar {
@@ -319,7 +324,7 @@ function cardStyle(view: View) {
   }
 }
 
-:global(html.reduce-motion) .n-toast {
+html.reduce-motion .n-toast {
   animation: none;
 }
 </style>

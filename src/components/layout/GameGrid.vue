@@ -15,6 +15,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { TOOL_PANELS } from '~/type/layout'
 import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
+import { rightColumnBoxes as computeRightBoxes, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO } from '~/utils/notifications'
 import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
 
 /**
@@ -325,15 +326,36 @@ watch(showNotifications, (shown) => {
 
 const NOTIFICATIONS_GAP = '0.25rem'
 /** Heights of the dex and the journal, which share the right column. */
-const rightColumnBoxes = computed(() => notifications.panelFolded
-  ? {
-      dex: { height: `calc(100% - ${FOLDED_HEIGHT} - ${NOTIFICATIONS_GAP})`, alignSelf: 'start' },
-      notifications: { height: FOLDED_HEIGHT, alignSelf: 'end' },
-    }
-  : {
-      dex: { height: `calc(58% - ${NOTIFICATIONS_GAP} / 2)`, alignSelf: 'start' },
-      notifications: { height: `calc(42% - ${NOTIFICATIONS_GAP} / 2)`, alignSelf: 'end' },
-    })
+const rightColumnBoxes = computed(() => computeRightBoxes(
+  notifications.panelFolded
+    ? 'notifications'
+    : notifications.dexFolded
+      ? 'dex'
+      : null,
+  notifications.dexRatio,
+  FOLDED_HEIGHT,
+  NOTIFICATIONS_GAP,
+))
+
+/** The Shlagédex and the journal share the column: a splitter sits between them when both are open. */
+const showRightSplitter = computed(() => showNotifications.value && !notifications.panelFolded && !notifications.dexFolded)
+const dexFoldable = computed(() => showNotifications.value)
+
+const dexFoldLabel = computed(() => t(notifications.dexFolded ? 'components.layout.GameGrid.unfold' : 'components.layout.GameGrid.fold', { panel: toolMeta.value.dex.title }))
+
+/** Blinks the panel the player has just asked for while it was already open. */
+const flashing = ref<string | null>(null)
+let flashTimer: ReturnType<typeof setTimeout> | undefined
+watch(() => notifications.flash, (flash) => {
+  if (!flash)
+    return
+  flashing.value = null
+  nextTick(() => {
+    flashing.value = flash.tool
+    clearTimeout(flashTimer)
+    flashTimer = setTimeout(() => flashing.value = null, 1300)
+  })
+})
 
 /** Panel style, following the finger while its title bar is dragged. */
 function toolStyle(tool: ToolPanelId): CSSProperties {
@@ -409,6 +431,10 @@ const sheetScrim = computed(() => {
 
 /** Title bar click: folds a panel of the deployed sidebar. */
 function onTitleClick(tool: ToolPanelId): void {
+  if (tool === 'dex' && dexFoldable.value) {
+    notifications.toggleDexFold()
+    return
+  }
   if (inDeployedSidebar(tool) && sidebarPanels.value.length === 2)
     layout.foldSidebarTool(tool)
 }
@@ -435,6 +461,39 @@ function onSplitPointerDown(event: PointerEvent): void {
   handle.addEventListener('pointermove', move)
   handle.addEventListener('pointerup', up)
   handle.addEventListener('pointercancel', up)
+}
+function onRightSplitPointerDown(event: PointerEvent): void {
+  const handle = event.currentTarget as HTMLElement
+  const area = handle.parentElement
+  if (!area)
+    return
+  event.preventDefault()
+  handle.setPointerCapture(event.pointerId)
+  draggingSplit.value = true
+  const rect = area.getBoundingClientRect()
+  const ratioAt = (y: number) => Math.min(0.96, Math.max(0.04, (y - rect.top) / rect.height))
+  const move = (e: PointerEvent) => notifications.setDexRatio(ratioAt(e.clientY))
+  const up = (e: PointerEvent) => {
+    handle.removeEventListener('pointermove', move)
+    handle.removeEventListener('pointerup', up)
+    handle.removeEventListener('pointercancel', up)
+    draggingSplit.value = false
+    notifications.commitDexRatio(ratioAt(e.clientY))
+  }
+  handle.addEventListener('pointermove', move)
+  handle.addEventListener('pointerup', up)
+  handle.addEventListener('pointercancel', up)
+}
+function onRightSplitKeydown(event: KeyboardEvent): void {
+  const step = event.key === 'ArrowUp'
+    ? -0.05
+    : event.key === 'ArrowDown'
+      ? 0.05
+      : 0
+  if (!step)
+    return
+  event.preventDefault()
+  notifications.setDexRatio(notifications.dexRatio + step)
 }
 function onSplitKeydown(event: KeyboardEvent): void {
   const step = event.key === 'ArrowUp'
@@ -525,7 +584,7 @@ useEventListener('keydown', (event) => {
       <UiPanelWrapper
         v-if="mountedTools.includes(tool)"
         v-show="isToolVisible(tool)"
-        :title-clickable="inDeployedSidebar(tool) && sidebarPanels.length === 2"
+        :title-clickable="(inDeployedSidebar(tool) && sidebarPanels.length === 2) || (tool === 'dex' && dexFoldable)"
         :data-sidebar-flyout="isFlyout(tool) || undefined"
         :title="toolMeta[tool].title"
         :collapsible="false"
@@ -536,7 +595,8 @@ useEventListener('keydown', (event) => {
         class="layout-panel"
         :class="{
           'layout-covered': isCovered(tool),
-          'layout-folded': inDeployedSidebar(tool) && sidebarPanels.length === 2 && layout.sidebar.folded[tool as SidebarTool],
+          'layout-folded': (inDeployedSidebar(tool) && sidebarPanels.length === 2 && layout.sidebar.folded[tool as SidebarTool]) || (tool === 'dex' && dexFoldable && notifications.dexFolded),
+          'layout-flash': flashing === tool,
           'layout-raised': placementOf(tool)?.layer === 'expanded',
           'layout-sheet': isMobile && tool !== 'map' && committed.expanded !== tool,
         }"
@@ -574,6 +634,18 @@ useEventListener('keydown', (event) => {
             @click.stop="layout.toggleExpanded(tool)"
           >
             <div :class="toolAction(tool).icon" aria-hidden="true" />
+          </button>
+          <button
+            v-if="tool === 'dex' && dexFoldable"
+            v-tooltip="dexFoldLabel"
+            type="button"
+            class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            :aria-label="dexFoldLabel"
+            :aria-expanded="!notifications.dexFolded"
+            @pointerdown.stop
+            @click.stop="notifications.toggleDexFold()"
+          >
+            <div :class="notifications.dexFolded ? 'i-carbon-chevron-down' : 'i-carbon-chevron-up'" aria-hidden="true" />
           </button>
           <button
             v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2"
@@ -640,6 +712,28 @@ useEventListener('keydown', (event) => {
       </template>
       <NotificationPanel />
     </UiPanelWrapper>
+
+    <div
+      v-if="showRightSplitter"
+      class="layout-split pointer-events-none relative"
+      :style="{ ...panelStyle('dex'), zIndex: 5 }"
+    >
+      <div
+        class="layout-split-handle pointer-events-auto absolute left-0 right-0 h-3 cursor-row-resize touch-none"
+        :class="{ 'is-dragging': draggingSplit }"
+        :style="{ top: `calc(${notifications.dexRatio * 100}% - 0.375rem)` }"
+        role="separator"
+        aria-orientation="horizontal"
+        tabindex="0"
+        :aria-label="t('components.layout.GameGrid.resizeHandle')"
+        :aria-valuenow="Math.round(notifications.dexRatio * 100)"
+        :aria-valuemin="RIGHT_MIN_RATIO * 100"
+        :aria-valuemax="RIGHT_MAX_RATIO * 100"
+        @pointerdown="onRightSplitPointerDown"
+        @dblclick="notifications.resetDexRatio()"
+        @keydown="onRightSplitKeydown"
+      />
+    </div>
 
     <div
       v-if="showSplitter"
@@ -785,6 +879,34 @@ useEventListener('keydown', (event) => {
   box-shadow:
     0 -12px 32px -12px rgb(15 23 42 / 0.5),
     0 -1px 0 rgb(100 116 139 / 0.25);
+}
+
+/* The panel the player asked for is already open: it blinks to show where it is. */
+.layout-flash {
+  animation: layout-flash 1.2s ease-out;
+}
+
+@keyframes layout-flash {
+  0%,
+  45% {
+    box-shadow:
+      0 0 0 3px rgb(45 212 191 / 0.95),
+      0 0 22px 4px rgb(45 212 191 / 0.55);
+  }
+
+  22%,
+  67% {
+    box-shadow: 0 0 0 0 rgb(45 212 191 / 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgb(45 212 191 / 0);
+  }
+}
+
+html.reduce-motion .layout-flash {
+  animation: none;
+  box-shadow: 0 0 0 3px rgb(45 212 191 / 0.95);
 }
 
 .layout-covered {
