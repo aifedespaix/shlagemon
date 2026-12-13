@@ -8,12 +8,14 @@ export interface TravelPart {
   points: PathPoint[]
 }
 
-/** Time (ms) of a trip at the default length, scaled by the path length. */
+/** Uniform walking pace: the duration of a trip is proportional to its length. */
 const MS_PER_UNIT = 12.8
+/** Short trips (one zone) stay brisk. */
 const MIN_STEP_MS = 520
-const MAX_STEP_MS = 900
-/** Longest walk of a trip started from the open map (several zones at once). */
-export const MAP_TRIP_MAX_MS = 1300
+/** Longest walk, so a very long trip never holds the player. */
+const MAX_STEP_MS = 4000
+/** Same cap for a trip started from the open map (several zones at once). */
+export const MAP_TRIP_MAX_MS = MAX_STEP_MS
 
 /** Wild zone a zone hangs from: itself, or the wild zone of a village. */
 function anchorOf(zone: Zone, savages: Zone[]): Zone | undefined {
@@ -106,6 +108,21 @@ export function stepDuration(parts: TravelPart[], scale: number, chained: boolea
   const length = parts.reduce((sum, p) => sum + pathLength(p.points), 0)
   const base = Math.min(maxMs, Math.max(MIN_STEP_MS, length * MS_PER_UNIT))
   return base * scale * (chained ? 0.72 : 1)
+}
+
+/**
+ * Progress (0 to 1) of a walk at constant speed, with a short ramp up and down
+ * (`rampIn` / `rampOut`, fractions of the walk) so it neither jerks nor drags.
+ * A chained step passes 0 for the ramps so the pace stays uniform across zones.
+ */
+export function walkProgress(x: number, rampIn = 0.12, rampOut = 0.12): number {
+  const t = Math.min(1, Math.max(0, x))
+  const v = 1 / (1 - (rampIn + rampOut) / 2)
+  if (rampIn > 0 && t < rampIn)
+    return v * t * t / (2 * rampIn)
+  if (rampOut > 0 && t > 1 - rampOut)
+    return 1 - v * (1 - t) ** 2 / (2 * rampOut)
+  return v * (t - rampIn / 2)
 }
 
 export function easeInOut(x: number): number {

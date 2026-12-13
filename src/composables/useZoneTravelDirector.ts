@@ -1,7 +1,7 @@
 import type { PathPoint } from '~/utils/mapPaths'
 import type { TravelPart } from '~/utils/zoneTravel'
 import { zonesData } from '~/data/zones'
-import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
+import { easeInOut, MAP_TRIP_MAX_MS, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
 type Phase = 'wait' | 'slide' | 'in' | 'focusFrom' | 'step' | 'focusTo' | 'out'
 
@@ -196,7 +196,12 @@ export function useZoneTravelDirector(): void {
           }
           break
         case 'step': {
-          const f = easeInOut(Math.min(1, t / (currentDur || 1)))
+          // Constant pace; ramps only at the very start and end of the trip, not between chained steps.
+          const f = walkProgress(t / (currentDur || 1), done === 0
+            ? 0.12
+            : 0, done < travel.route.length - 2
+            ? 0
+            : 0.12)
           // Footsteps while the trace walks (not for the last stretch of the ease).
           const stepMs = fast
             ? STEP_MS * 0.7

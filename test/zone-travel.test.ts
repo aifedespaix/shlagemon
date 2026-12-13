@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { zonesData } from '~/data/zones'
 import { useZoneTravelStore } from '~/stores/zoneTravel'
 import { buildZigzagPath } from '~/utils/mapPaths'
-import { easeInOut, MAP_TRIP_MAX_MS, partialPath, pathLength, pointAt, stepDuration, travelParts } from '~/utils/zoneTravel'
+import { easeInOut, MAP_TRIP_MAX_MS, partialPath, pathLength, pointAt, stepDuration, travelParts, walkProgress } from '~/utils/zoneTravel'
 
 const savages = zonesData.filter(z => z.type === 'sauvage' && z.position)
 const zone = (id: string) => zonesData.find(z => z.id === id)!
@@ -58,20 +58,38 @@ describe('path helpers', () => {
     const parts = travelParts(zone('plaine-kekette'), zone('bois-de-bouffon'), savages)
     const single = stepDuration(parts, 1, false)
     expect(single).toBeGreaterThanOrEqual(520)
-    expect(single).toBeLessThanOrEqual(900)
+    expect(single).toBeLessThanOrEqual(4000)
     expect(stepDuration(parts, 1, true)).toBeLessThan(single)
     expect(stepDuration(parts, 0.5, false)).toBeCloseTo(single / 2)
   })
 
-  it('lets a trip from the map last longer, but not forever', () => {
-    const far = travelParts(zone('plaine-kekette'), zone('village-veaux-du-gland'), savages)
-    const long = travelParts(zone(savages[savages.length - 1].id), zone('plaine-kekette'), savages)
-    const arrows = stepDuration(long, 1, false)
-    const map = stepDuration(long, 1, false, MAP_TRIP_MAX_MS)
-    expect(arrows).toBe(900)
-    expect(map).toBeGreaterThan(arrows)
-    expect(map).toBeLessThanOrEqual(MAP_TRIP_MAX_MS)
-    expect(stepDuration(far, 1, false, MAP_TRIP_MAX_MS)).toBeGreaterThanOrEqual(520)
+  it('walks at a uniform pace, bounded', () => {
+    const one = travelParts(savages[0], savages[1], savages)
+    const three = travelParts(savages[0], savages[3], savages)
+    const six = travelParts(savages[0], savages[6], savages)
+    const all = travelParts(savages[0], savages[savages.length - 1], savages)
+    const len = (p: typeof one) => p.reduce((s, x) => s + pathLength(x.points), 0)
+    const d1 = stepDuration(one, 1, false)
+    const d3 = stepDuration(three, 1, false)
+    const d6 = stepDuration(six, 1, false)
+    expect(d3 / len(three)).toBeCloseTo(d6 / len(six), 5)
+    expect(d3).toBeGreaterThan(d1 * 2)
+    expect(d6).toBeGreaterThan(d3)
+    expect(stepDuration(all, 1, false)).toBe(4000)
+    expect(stepDuration(all, 1, false, MAP_TRIP_MAX_MS)).toBe(MAP_TRIP_MAX_MS)
+  })
+
+  it('walkProgress goes 0 to 1, monotonic, constant in the middle', () => {
+    expect(walkProgress(0)).toBe(0)
+    expect(walkProgress(1)).toBeCloseTo(1)
+    let prev = 0
+    for (let i = 1; i <= 20; i++) {
+      const v = walkProgress(i / 20)
+      expect(v).toBeGreaterThanOrEqual(prev)
+      prev = v
+    }
+    expect(walkProgress(0.5) - walkProgress(0.4)).toBeCloseTo(walkProgress(0.6) - walkProgress(0.5))
+    expect(walkProgress(0.3, 0, 0)).toBeCloseTo(0.3)
   })
 
   it('eases from 0 to 1', () => {
