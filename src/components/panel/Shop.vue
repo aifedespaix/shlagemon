@@ -106,14 +106,13 @@ function closeShop() {
           <UiSearchInput
             v-model="filter.search"
             class="min-w-0 flex-1"
-            :is-compact="false"
+            size="md"
             :placeholder="t('components.panel.Shop.search')"
           />
           <div class="w-36 shrink-0 sm:w-44">
             <UiSelectOption
               v-model="filter.sort"
-              :is-compact="false"
-              dense
+              size="md"
               :options="sortOptions"
               :aria-label="t('components.panel.Shop.sortLabel')"
             />

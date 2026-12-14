@@ -9,7 +9,7 @@ import UiModal from '~/components/ui/Modal.vue'
 import { badgeBox, eggBox, fabulousPotion, mysteriousPotion, specialPotion } from '~/data/items'
 import { itemFilter } from '~/utils/itemVisual'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** Item to display. */
   item: Item
   /** Quantity owned for this item. */
@@ -18,7 +18,9 @@ const props = defineProps<{
   disabled?: boolean
   /** Whether the action button is disabled. */
   actionDisabled?: boolean
-}>()
+  /** Présentation : ligne ou tuile (comme le Shlagédex). */
+  layout?: 'list' | 'grid'
+}>(), { layout: 'list' })
 const emit = defineEmits<{
   (e: 'use'): void
   (e: 'sell'): void
@@ -47,6 +49,11 @@ const showCooldown = computed(() => isBattleItem.value && battleCooldown.isActiv
 
 // Effet visuel si ball (teinte)
 const ballFilter = computed(() => itemFilter(props.item))
+
+// Description courte sous le nom (ligne de la liste)
+const blurb = computed(() =>
+  t(props.item.description, props.item.descriptionParams),
+)
 
 // Infos pour la modale détaillée
 const details = computed(() =>
@@ -101,7 +108,10 @@ watch(showInfo, (val) => {
 </script>
 
 <template>
+  <!-- LISTE : une ligne par objet (mêmes proportions que le Shlagédex) -->
   <UiListItem
+    v-if="props.layout === 'list'"
+    class="inv-item gap-1 border-gray-300 dark:border-gray-700 !px-2.5 !py-2"
     :active="showInfo"
     :highlight="isUnused"
     role="button"
@@ -111,7 +121,7 @@ watch(showInfo, (val) => {
     @click="onCardClick"
   >
     <template #left>
-      <div class="h-7 w-7 flex items-center justify-center" sm="h-8 w-8">
+      <div class="mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-1.5 dark:bg-white/5">
         <div
           v-if="props.item.icon"
           class="h-full w-full"
@@ -127,18 +137,18 @@ watch(showInfo, (val) => {
       </div>
     </template>
 
-    <!-- Contenu principal (nom, desc courte) -->
-    <span class="block text-base font-semibold leading-snug" md="text-xs" lg="text-base">
-      {{ t(props.item.name) }}
-    </span>
+    <div class="min-w-0 flex flex-col gap-0.5 leading-tight">
+      <span class="truncate text-[15px] font-semibold">{{ t(props.item.name) }}</span>
+      <span class="line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{{ blurb }}</span>
+    </div>
 
     <template #right>
-      <div class="min-w-8 w-20 flex flex-col items-end justify-center gap-1">
+      <div class="ml-1 min-w-8 w-20 flex flex-col items-end justify-center gap-1">
         <div v-if="qty > 1 || !isMobile" class="w-full flex items-center justify-end gap-1">
           <span
             v-if="qty > 1"
-            class="flex-1 rounded bg-gray-100 px-1 py-0.5 text-center text-xs text-gray-700 font-bold dark:bg-gray-700 dark:text-gray-100"
-          >x {{ qty }}</span>
+            class="flex-1 text-right text-[17px] font-extrabold leading-none tabular-nums"
+          ><span class="mr-0.5 text-[10px] text-gray-500 font-bold dark:text-gray-400">×</span>{{ qty }}</span>
           <UiKbd
             v-if="!isMobile"
             v-tooltip="t('components.inventory.ItemCard.shortcutTooltip')"
@@ -162,40 +172,6 @@ watch(showInfo, (val) => {
       </div>
     </template>
 
-    <UiModal v-model="showInfo">
-      <div class="flex flex-col items-center gap-2">
-        <div
-          v-if="props.item.icon"
-          class="h-16 w-16"
-          :class="[props.item.iconClass, props.item.icon]"
-        />
-        <img
-          v-else-if="props.item.image"
-          loading="lazy"
-          decoding="async"
-          :src="props.item.image"
-          :alt="t(props.item.name)"
-          class="h-16 w-16 object-contain"
-          :style="ballFilter"
-        >
-        <h3 class="text-lg font-bold">
-          {{ t(props.item.name) }}
-        </h3>
-        <p class="text-center text-sm">
-          {{ details }}
-        </p>
-        <UiButton
-          v-if="!isEgg"
-          class="flex items-center gap-1 text-xs"
-          :disabled="props.actionDisabled || showCooldown"
-          size="sm"
-          @click.stop="useFromModal"
-        >
-          <div i-carbon-play inline-block />
-          {{ actionLabel }}
-        </UiButton>
-      </div>
-    </UiModal>
     <div
       v-if="showCooldown"
       class="absolute inset-0 flex items-center justify-center text-lg font-bold"
@@ -204,4 +180,94 @@ watch(showInfo, (val) => {
       {{ battleCooldown.remaining }}s
     </div>
   </UiListItem>
+
+  <!-- GRILLE : une tuile par objet -->
+  <div
+    v-else
+    role="button"
+    :aria-label="t(props.item.name)"
+    :aria-disabled="props.disabled || showCooldown || undefined"
+    :tabindex="props.disabled || showCooldown ? -1 : 0"
+    class="inv-item relative min-w-0 flex flex-col items-stretch gap-1 border border-gray-300 rounded-lg bg-white px-2 py-2 text-center shadow-sm outline-none transition-all duration-150 active:scale-100 hover:scale-[1.02] dark:border-gray-700 dark:bg-gray-900/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-brand-400"
+    :class="[
+      props.disabled || showCooldown ? 'pointer-events-none opacity-50 saturate-0' : '',
+      showInfo ? 'border-brand-400 bg-brand-100 ring-2 ring-brand-300 dark:border-brand-500 dark:bg-brand-900/50 dark:ring-brand-700' : '',
+      isUnused ? 'animate-highlight' : '',
+    ]"
+    @click="onCardClick"
+    @keydown.enter.space.prevent="onCardClick"
+  >
+    <div class="relative aspect-square w-full flex items-center justify-center rounded-lg bg-slate-100 p-3 dark:bg-white/5">
+      <div
+        v-if="props.item.icon"
+        class="h-full w-full"
+        :class="[props.item.iconClass, props.item.icon]"
+      />
+      <UiImageByBackground
+        v-else-if="props.item.image"
+        :src="props.item.image"
+        :alt="t(props.item.name)"
+        class="h-full w-full"
+        :style="ballFilter"
+      />
+      <span
+        v-if="qty > 1"
+        class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 tabular-nums dark:border-gray-700 dark:bg-gray-900"
+      >×{{ qty }}</span>
+    </div>
+    <span class="truncate text-sm font-semibold leading-tight">{{ t(props.item.name) }}</span>
+    <UiButton
+      v-if="!isEgg"
+      :disabled="props.actionDisabled || showCooldown"
+      size="xs"
+      class="flex items-center justify-center gap-1 !w-full"
+      :aria-label="actionLabel"
+      @click.stop="emit('use')"
+    >
+      <div i-carbon-play />
+      <span class="text-xs font-medium">{{ actionLabel }}</span>
+    </UiButton>
+    <div
+      v-if="showCooldown"
+      class="absolute inset-0 flex items-center justify-center text-lg font-bold"
+      aria-live="polite"
+    >
+      {{ battleCooldown.remaining }}s
+    </div>
+  </div>
+
+  <UiModal v-model="showInfo">
+    <div class="flex flex-col items-center gap-2">
+      <div
+        v-if="props.item.icon"
+        class="h-16 w-16"
+        :class="[props.item.iconClass, props.item.icon]"
+      />
+      <img
+        v-else-if="props.item.image"
+        loading="lazy"
+        decoding="async"
+        :src="props.item.image"
+        :alt="t(props.item.name)"
+        class="h-16 w-16 object-contain"
+        :style="ballFilter"
+      >
+      <h3 class="text-lg font-bold">
+        {{ t(props.item.name) }}
+      </h3>
+      <p class="text-center text-sm">
+        {{ details }}
+      </p>
+      <UiButton
+        v-if="!isEgg"
+        class="flex items-center gap-1 text-xs"
+        :disabled="props.actionDisabled || showCooldown"
+        size="sm"
+        @click.stop="useFromModal"
+      >
+        <div i-carbon-play inline-block />
+        {{ actionLabel }}
+      </UiButton>
+    </div>
+  </UiModal>
 </template>

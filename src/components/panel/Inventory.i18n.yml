@@ -2,6 +2,8 @@ fr:
   search: Rechercher
   noResults: Aucun résultat
   clearSearch: Effacer la recherche
+  dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
+  dimOff: Objets inutilisables non grisés (cliquer pour les griser)
   sort:
     type: Type
     name: Nom
@@ -18,6 +20,8 @@ en:
   search: Search
   noResults: No results
   clearSearch: Clear search
+  dimOn: Unusable items greyed out (click to stop greying them)
+  dimOff: Unusable items not greyed out (click to grey them)
   sort:
     type: Type
     name: Name

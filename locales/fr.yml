@@ -1323,6 +1323,8 @@ components:
       equip: Vous avez équipé la {item}
       noResults: Aucun résultat
       clearSearch: Effacer la recherche
+      dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
+      dimOff: Objets inutilisables non grisés (cliquer pour les griser)
     MiniGame:
       exit: Quitter
     PlayerInfos:
@@ -2235,6 +2237,10 @@ components:
       max: Max
       decrease: Retirer {n}
       increase: Ajouter {n}
+    ListToolbar:
+      sortBy: Trier par
+      viewList: Afficher en liste
+      viewGrid: Afficher en grille
   village:
     ZoneActions:
       shop: Magasin

@@ -348,44 +348,28 @@ watch(
             {{ dex.shlagemons.length }} / {{ allShlagemons.length }}
           </span>
         </div>
-        <div class="min-w-0 flex flex-wrap items-center gap-1" :class="{ 'sm:flex-nowrap': !props.externalControls }">
-          <!-- Recherche seule sur sa ligne ; les autres contrôles passent dessous (Shlagédex) -->
-          <div class="min-w-0 w-full" :class="{ 'sm:w-auto sm:flex-1': !props.externalControls }">
+        <UiListToolbar
+          v-if="props.externalControls"
+          v-model:search="filter.search"
+          v-model:sort-by="filter.sortBy"
+          v-model:sort-asc="filter.sortAsc"
+          v-model:view="filter.view"
+          :options="sortOptions"
+          :search-placeholder="t('components.shlagemon.ListGeneric.search')"
+          class="pb-1"
+        >
+          <template #actions>
+            <slot name="header-extra" />
+          </template>
+        </UiListToolbar>
+        <div v-else class="min-w-0 flex flex-wrap items-center gap-1 sm:flex-nowrap">
+          <div class="min-w-0 w-full sm:w-auto sm:flex-1">
             <UiSearchInput
               v-model="filter.search"
-              :is-compact="!props.externalControls"
+              is-compact
               :placeholder="t('components.shlagemon.ListGeneric.search')"
             />
           </div>
-          <template v-if="props.externalControls">
-            <div class="min-w-0 flex-1">
-              <UiSelectOption
-                v-model="filter.sortBy"
-                :is-compact="false"
-                dense
-                :options="sortOptions"
-                :aria-label="t('components.shlagemon.ListGeneric.sortBy')"
-              />
-            </div>
-            <button
-              v-tooltip="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
-              type="button"
-              class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
-              :aria-label="filter.sortAsc ? t('components.ui.SortControls.ascending') : t('components.ui.SortControls.descending')"
-              @click="filter.sortAsc = !filter.sortAsc"
-            >
-              <div :class="filter.sortAsc ? 'i-carbon-sort-ascending' : 'i-carbon-sort-descending'" aria-hidden="true" />
-            </button>
-            <button
-              v-tooltip="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
-              type="button"
-              class="h-11 w-11 flex shrink-0 items-center justify-center border-2 border-slate-400 rounded-lg bg-white text-lg text-slate-700 transition-colors dark:border-slate-600 dark:bg-slate-800 hover:bg-slate-100 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-700"
-              :aria-label="filter.view === 'grid' ? t('components.shlagemon.ListGeneric.viewList') : t('components.shlagemon.ListGeneric.viewGrid')"
-              @click="filter.view = filter.view === 'grid' ? 'list' : 'grid'"
-            >
-              <div :class="filter.view === 'grid' ? 'i-carbon-list' : 'i-carbon-grid'" aria-hidden="true" />
-            </button>
-          </template>
           <slot name="header-extra" />
         </div>
       </div>

@@ -309,6 +309,7 @@ declare module 'vue' {
     UiKeyCapture: typeof import('./components/ui/KeyCapture.vue')['default']
     UiLanguageToggle: typeof import('./components/ui/LanguageToggle.vue')['default']
     UiListItem: typeof import('./components/ui/ListItem.vue')['default']
+    UiListToolbar: typeof import('./components/ui/ListToolbar.vue')['default']
     UiLoader: typeof import('./components/ui/Loader.vue')['default']
     UiModal: typeof import('./components/ui/Modal.vue')['default']
     UiNavigationButton: typeof import('./components/ui/NavigationButton.vue')['default']

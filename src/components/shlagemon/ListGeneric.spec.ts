@@ -105,14 +105,14 @@ describe('listGeneric', () => {
     expect(wrapper.emitted('activate')?.[0]).toEqual([mon])
   })
 
-  it('puts search and sort on one row when controls are external', () => {
+  it('shows the shared toolbar (search, sort, direction, view) when controls are external', () => {
     shlagemons.value = []
     const wrapper = mount(ListGeneric, {
       props: { externalControls: true },
       global: { stubs },
     })
-    const row = wrapper.find('input[name="search"]').element.closest('div.flex.items-center')!
-    expect(row.querySelector('[aria-label="components.shlagemon.ListGeneric.sortBy"]')).not.toBeNull()
+    const row = wrapper.find('input[name="search"]').element.closest('div.flex.flex-col')!
+    expect(row.querySelector('[aria-label="components.ui.ListToolbar.sortBy"]')).not.toBeNull()
     expect(row.querySelector('[aria-label="components.ui.SortControls.descending"], [aria-label="components.ui.SortControls.ascending"]')).not.toBeNull()
     expect(wrapper.text()).not.toContain('/')
   })

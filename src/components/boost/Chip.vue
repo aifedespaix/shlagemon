@@ -3,8 +3,9 @@ import type { ItemId } from '~/data/items'
 import { STAT_POTION_IDS } from '~/stores/autoPotion'
 
 /**
- * Entrée « Potions actives » en tête de l'inventaire : bouton plat pleine
- * largeur, résumé (effets en cours, Auto armés). Ouvre BoostModal.
+ * Bouton « Potions actives » de la barre de l'inventaire : petit bouton
+ * carré, comme le Multi-EXP du Shlagédex. Pastille = effets en cours,
+ * point ambré = nouveauté non vue. Ouvre BoostModal.
  * Visible dès que le joueur a (ou a eu) une potion de stat.
  */
 const { t } = useI18n()
@@ -28,28 +29,33 @@ const summary = computed(() => {
     ? parts.join(' · ')
     : t('components.boost.Chip.none')
 })
+const label = computed(() => `${t('components.boost.Chip.title')} : ${summary.value}`)
 </script>
 
 <template>
   <template v-if="visible">
-    <button
-      type="button"
-      class="mx-2 min-h-11 flex items-center gap-2 border border-gray-200 rounded-lg bg-white px-3 text-left transition-colors dark:border-white/10 dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10"
+    <UiButton
+      v-tooltip="label"
+      :aria-label="label"
+      :class="{ 'saturate-0': activeCount === 0 && auto.activeCount === 0 }"
+      size="sm"
+      variant="outline"
+      type="primary"
       aria-haspopup="dialog"
       @click="open = true"
     >
-      <span class="i-carbon-flash shrink-0 text-lg text-brand-ink" aria-hidden="true" />
-      <span class="min-w-0 flex-1">
-        <span class="block text-sm font-semibold leading-tight">{{ t('components.boost.Chip.title') }}</span>
-        <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{ summary }}</span>
-      </span>
+      <span class="i-carbon-flash" aria-hidden="true" />
+      <span
+        v-if="activeCount > 0"
+        class="pointer-events-none absolute right-0.5 top-0.5 h-3 min-w-3 inline-flex items-center justify-center rounded-full bg-[rgb(var(--brand-600))] px-0.5 text-[8px] text-white font-semibold leading-3 tabular-nums"
+        aria-hidden="true"
+      >{{ activeCount }}</span>
       <span
         v-if="!auto.seen"
-        class="h-2 w-2 shrink-0 rounded-full bg-amber-500"
+        class="pointer-events-none absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-amber-500"
         aria-hidden="true"
       />
-      <span class="i-carbon-chevron-right shrink-0 text-gray-400" aria-hidden="true" />
-    </button>
+    </UiButton>
     <BoostModal v-model="open" />
   </template>
 </template>

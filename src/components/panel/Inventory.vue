@@ -120,6 +120,11 @@ const newItemCountByCategory = computed(() => {
   return counts
 })
 
+/** Même grille que le Shlagédex : une colonne en liste, tuiles auto-ajustées en grille. */
+const listClass = computed(() => filter.view === 'grid'
+  ? 'grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5 content-start'
+  : 'flex flex-col gap-1')
+
 const tabComponents = new Map<ItemCategory | 'all' | 'boites', Component>()
 function getTabComponent(category: ItemCategory | 'all' | 'boites') {
   if (category === 'boites')
@@ -131,11 +136,13 @@ function getTabComponent(category: ItemCategory | 'all' | 'boites') {
     setup() {
       const list = getList(category)
       return () => h('div', {
-        class: 'tiny-scrollbar flex flex-col gap-2 overflow-x-hidden overflow-y-auto p-1',
+        class: [listClass.value, 'tiny-scrollbar overflow-x-hidden overflow-y-auto p-1'],
       }, list.value.map(entry =>
         h(InventoryItemCard, {
+          key: entry.item.id,
           item: entry.item,
           qty: entry.qty,
+          layout: filter.view,
           disabled: isCardDisabled(entry.item),
           actionDisabled: isActionDisabled(entry.item),
           onUse: () => onUse(entry.item),
@@ -265,7 +272,8 @@ function clearSearch() {
   filter.search = ''
 }
 
-function isCardDisabled(item: Item) {
+/** Objet inutilisable (verrou, combat de dresseur, recharge, évolution impossible). */
+function isUnusable(item: Item) {
   if (featureLock.isInventoryLocked)
     return true
   if (isTrainerBattle.value && item.category !== 'battle')
@@ -277,8 +285,13 @@ function isCardDisabled(item: Item) {
   return false
 }
 
+/** Carte grisée et inerte : seulement si le réglage « griser » est actif. */
+function isCardDisabled(item: Item) {
+  return filter.dimUnusable && isUnusable(item)
+}
+
 function isActionDisabled(item: Item) {
-  if (isCardDisabled(item))
+  if (isUnusable(item))
     return true
   if ('catchBonus' in item)
     return ballStore.current === item.id
@@ -330,24 +343,34 @@ function onUse(item: Item) {
 
 <template>
   <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
-    <BoostChip />
     <!-- Recherche + tri au-dessus des catégories ; la recherche outrepasse la catégorie -->
-    <div class="flex items-center gap-1 px-2 pt-1">
-      <UiSearchInput
-        v-model="filter.search"
-        class="min-w-0 flex-1"
-        :placeholder="t('components.panel.Inventory.search')"
-      />
-      <UiSortControls
-        v-model:sort-by="filter.sortBy"
-        v-model:sort-asc="filter.sortAsc"
-        class="shrink-0"
-        :options="sortOptions"
-      />
-    </div>
+    <UiListToolbar
+      v-model:search="filter.search"
+      v-model:sort-by="filter.sortBy"
+      v-model:sort-asc="filter.sortAsc"
+      v-model:view="filter.view"
+      class="px-2 pt-1"
+      :options="sortOptions"
+      :search-placeholder="t('components.panel.Inventory.search')"
+    >
+      <template #actions>
+        <button
+          v-tooltip="filter.dimUnusable ? t('components.panel.Inventory.dimOn') : t('components.panel.Inventory.dimOff')"
+          type="button"
+          class="list-toolbar-btn"
+          :aria-pressed="filter.dimUnusable"
+          :aria-label="filter.dimUnusable ? t('components.panel.Inventory.dimOn') : t('components.panel.Inventory.dimOff')"
+          @click="filter.dimUnusable = !filter.dimUnusable"
+        >
+          <div :class="filter.dimUnusable ? 'i-carbon-view-off' : 'i-carbon-view'" aria-hidden="true" />
+        </button>
+        <BoostChip />
+      </template>
+    </UiListToolbar>
     <div
       v-if="searching"
-      class="tiny-scrollbar mt-1 min-h-0 flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto p-1"
+      class="tiny-scrollbar mt-1 min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-1"
+      :class="listClass"
       data-testid="inventory-search-results"
     >
       <InventoryItemCard
@@ -355,6 +378,7 @@ function onUse(item: Item) {
         :key="entry.item.id"
         :item="entry.item"
         :qty="entry.qty"
+        :layout="filter.view"
         :disabled="isCardDisabled(entry.item)"
         :action-disabled="isActionDisabled(entry.item)"
         @use="onUse(entry.item)"
@@ -377,13 +401,15 @@ function onUse(item: Item) {
     />
     <div
       v-else
-      class="tiny-scrollbar flex flex-col gap-2 overflow-x-hidden overflow-y-auto py-1"
+      class="tiny-scrollbar overflow-x-hidden overflow-y-auto p-1"
+      :class="listClass"
     >
       <InventoryItemCard
         v-for="entry in filteredList"
         :key="entry.item.id"
         :item="entry.item"
         :qty="entry.qty"
+        :layout="filter.view"
         :disabled="isCardDisabled(entry.item)"
         :action-disabled="isActionDisabled(entry.item)"
         @use="onUse(entry.item)"

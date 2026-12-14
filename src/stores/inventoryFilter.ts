@@ -8,6 +8,10 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
   const sortBy = ref<InventorySort>('name')
   const sortAsc = ref(true)
   const category = ref<ItemCategory | 'all' | 'boites'>('all')
+  /** Présentation : lignes ou tuiles (comme le Shlagédex, mais réglage propre). */
+  const view = useLocalStorage<'list' | 'grid'>('inventoryView', 'list')
+  /** Griser les objets inutilisables (sinon ils restent cliquables, seule l'action est bloquée). */
+  const dimUnusable = useLocalStorage('inventoryDimUnusable', true)
 
   const ascendingSorts: InventorySort[] = ['name', 'type']
   const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
@@ -24,6 +28,8 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
     sortBy,
     sortAsc,
     category,
+    view,
+    dimUnusable,
     reset,
     setHydrating,
   }

@@ -14,16 +14,20 @@ const props = withDefaults(defineProps<{
   placeholder?: string
   disabled?: boolean
   isCompact?: boolean
+  /** Hauteur : sm (2 rem), md (2,25 rem), lg (2,75 rem). Prime sur `isCompact`. */
+  size?: 'sm' | 'md' | 'lg'
   /** Bouton plus étroit (marges réduites), à hauteur normale. */
   dense?: boolean
   ariaLabel?: string
 }>(), {
   isCompact: true,
+  size: undefined,
 })
-
 const emit = defineEmits<{
   (e: 'update:modelValue', value: OptionValue): void
 }>()
+
+const dims = computed(() => props.size ?? (props.isCompact ? 'sm' : 'lg'))
 
 const selectedOption = computed(() =>
   props.options.find(opt => opt.value === props.modelValue) ?? null,
@@ -43,12 +47,10 @@ const { t } = useI18n()
     <div class="relative w-full">
       <ListboxButton
         :aria-label="props.ariaLabel"
-        class="relative w-full flex items-center justify-between gap-2 border-2 rounded-lg text-slate-800 shadow-sm transition-all dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
+        class="relative w-full flex items-center justify-between gap-2 border-2 border-slate-400 rounded-lg bg-white text-slate-800 shadow-sm transition-all dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500"
         :class="[
-          props.isCompact
-            ? 'px-2 py-1 h-8 text-xs border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800'
-            : 'py-2 h-11 text-sm border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800',
-          !props.isCompact ? (props.dense ? 'px-2' : 'px-4') : '',
+          { sm: 'px-2 py-1 h-8 text-xs', md: 'px-2.5 py-1 h-9 text-sm', lg: 'py-2 h-11 text-sm' }[dims],
+          dims === 'lg' ? (props.dense ? 'px-2' : 'px-4') : '',
           { 'ring-2 ring-brand-500': open },
         ]"
       >
@@ -60,7 +62,7 @@ const { t } = useI18n()
         <span
           class="i-carbon:chevron-left transition-transform duration-150 ease-in-out"
           :class="[
-            props.isCompact ? 'text-base' : 'text-xl',
+            dims === 'lg' ? 'text-xl' : 'text-base',
             open ? '-rotate-90' : '',
           ]"
           aria-hidden="true"

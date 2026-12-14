@@ -37,8 +37,7 @@ function open(mon: DexShlagemon | null) {
         v-tooltip="t(multiExpItem.name)"
         :aria-label="`${t(multiExpItem.name)} (${multiExp.members.length}/${multiExp.slots})`"
         :class="{ 'saturate-0': !multiExp.members.length }"
-        icon
-        size="md"
+        size="sm"
         variant="outline"
         type="primary"
         @click="multiExpModal.open()"

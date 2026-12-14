@@ -1316,6 +1316,8 @@ components:
       equip: You equipped the {item}
       noResults: No results
       clearSearch: Clear search
+      dimOn: Unusable items greyed out (click to stop greying them)
+      dimOff: Unusable items not greyed out (click to grey them)
     MiniGame:
       exit: Exit
     PlayerInfos:
@@ -2228,6 +2230,10 @@ components:
       max: Max
       decrease: Remove {n}
       increase: Add {n}
+    ListToolbar:
+      sortBy: Sort by
+      viewList: Show as list
+      viewGrid: Show as grid
   village:
     ZoneActions:
       shop: Shop
