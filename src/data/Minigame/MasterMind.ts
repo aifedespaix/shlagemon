@@ -8,6 +8,7 @@ import { psyEgg } from '../items'
 export const shlagMindMiniGame: MiniGameDefinition = {
   id: 'shlagmind',
   label: 'Mastermind Shlagémon',
+  name: 'data.Minigame.MasterMind.name',
   character: emilieLouise,
   component: () => import('~/components/minigame/MasterMind.vue'),
   reward: { type: 'item', itemId: psyEgg.id },

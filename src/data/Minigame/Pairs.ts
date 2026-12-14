@@ -8,6 +8,7 @@ import { psyEgg } from '../items'
 export const shlagPairsMiniGame: MiniGameDefinition = {
   id: 'shlagpairs',
   label: 'Shlag Pairs',
+  name: 'data.Minigame.Pairs.name',
   character: profMerdant,
   component: () => import('~/components/minigame/Pairs.vue'),
   reward: { type: 'item', itemId: psyEgg.id },

@@ -8,6 +8,7 @@ import { fireEgg } from '../items'
 export const connectFourMiniGame: MiniGameDefinition = {
   id: 'connectfour',
   label: 'Puissance 4',
+  name: 'data.Minigame.ConnectFour.name',
   character: magalieBredouille,
   component: () => import('~/components/minigame/ConnectFour.vue'),
   reward: { type: 'item', itemId: fireEgg.id },

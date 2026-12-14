@@ -69,7 +69,7 @@ function createOutro(result: string | undefined, exit: () => void): DialogNode[]
   <PanelPoiDialogFlow
     v-if="gameDef"
     ref="flow"
-    :title="gameDef.label"
+    :title="t(gameDef.name)"
     :exit-text="t('components.panel.MiniGame.exit')"
     :character="gameDef.character"
     :create-intro="createIntro"

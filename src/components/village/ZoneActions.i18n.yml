@@ -3,6 +3,8 @@ fr:
   shopHint: Acheter balls, potions et objets
   minigame: Mini-jeu
   minigameHint: Tenter ta chance
+  minigameEggHint: 'À gagner : {egg}'
+  eggSpecies: 'Voir les Shlagémons possibles dans {egg}'
   arena: Arène
   arenaHint: Affronter le champion pour un badge
   challenge: Défi d'arène
@@ -32,6 +34,8 @@ en:
   shopHint: Buy balls, potions and items
   minigame: Minigame
   minigameHint: Try your luck
+  minigameEggHint: 'To win: {egg}'
+  eggSpecies: 'See the Shlagemons that can hatch from {egg}'
   arena: Arena
   arenaHint: Face the champion for a badge
   challenge: Arena challenge

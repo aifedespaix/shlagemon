@@ -25,5 +25,12 @@ export const useEggMonsModalStore = defineStore('eggMonsModal', () => {
     openModal()
   }
 
-  return { isVisible, mons, item, open, close }
+  return {
+    isVisible,
+    mons,
+    item,
+    type,
+    open,
+    close,
+  }
 })

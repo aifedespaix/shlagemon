@@ -24,3 +24,12 @@ export const eggColorMap: Record<EggType, string> = {
 export function eggColorClass(type: EggType): string {
   return eggColorMap[type] ?? ''
 }
+
+/** Flat hex color of each egg type (egg illustration, tinted panels). */
+export const eggHexMap: Record<EggType, string> = {
+  feu: '#f97316',
+  eau: '#3b82f6',
+  plante: '#22c55e',
+  electrique: '#eab308',
+  psy: '#ec4899',
+}

@@ -1,4 +1,10 @@
 fr:
   title: Shlagémons de {name}
+  count: '{n} Shlagémon possible | {n} Shlagémons possibles'
+  discovered: '{n} découverts sur {total}'
+  note: Les légendaires ne sortent pas des œufs.
 en:
   title: Shlagemons from {name}
+  count: '{n} possible Shlagemon | {n} possible Shlagemons'
+  discovered: '{n} discovered out of {total}'
+  note: Legendaries never hatch from eggs.

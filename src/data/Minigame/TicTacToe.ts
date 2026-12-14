@@ -8,6 +8,7 @@ import { grassEgg } from '../items'
 export const ticTacToeMiniGame: MiniGameDefinition = {
   id: 'tictactoe',
   label: 'Tic Tac Toe',
+  name: 'data.Minigame.TicTacToe.name',
   character: sachatte,
   component: () => import('~/components/minigame/TicTacToe.vue'),
   reward: { type: 'item', itemId: grassEgg.id },

@@ -8,6 +8,7 @@ import { waterEgg } from '../items'
 export const battleshipMiniGame: MiniGameDefinition = {
   id: 'battleship',
   label: 'Bataille Navale',
+  name: 'data.Minigame.Battleship.name',
   character: afidaTourments,
   component: () => import('~/components/minigame/Battleship.vue'),
   reward: { type: 'item', itemId: waterEgg.id },

@@ -590,6 +590,30 @@ html.dark .zm .zm-lock {
   border-top: 1px solid rgb(128 128 150 / 0.3);
   font-size: 11.5px;
 }
+.zt-places {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid rgb(128 128 150 / 0.3);
+  list-style: none;
+  font-size: 12px;
+}
+.zt-places li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.zt-places li > span:first-child {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+.zt-places em {
+  font-style: normal;
+  opacity: 0.7;
+}
 .zt-lock {
   font-weight: 600;
 }

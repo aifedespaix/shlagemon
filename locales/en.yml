@@ -997,6 +997,9 @@ components:
       ok: Great
     MonsModal:
       title: Shlagemons from {name}
+      count: '{n} possible Shlagemon | {n} possible Shlagemons'
+      discovered: '{n} discovered out of {total}'
+      note: Legendaries never hatch from eggs.
   inventory:
     EvolutionItemModal:
       title: Use {name}
@@ -2255,6 +2258,8 @@ components:
       casinoHint: Exchange, boxes, roulette, slots and blackjack
       emmosuce: Émmosüce
       emmosuceHint: Donate the useless, buy at a discount
+      minigameEggHint: 'To win: {egg}'
+      eggSpecies: See the Shlagemons that can hatch from {egg}
     Map:
       ariaLabel: Village map
     Progress:
@@ -3528,6 +3533,7 @@ data:
       loseText: Lost! Try again whenever you like.
       restart: Restart
       back: Back
+      name: Battleship
     ConnectFour:
       startText: Fancy a game of Connect Four?
       yes: Yes
@@ -3538,6 +3544,7 @@ data:
       drawText: Draw! Try again whenever you like.
       restart: Restart
       back: Back
+      name: Connect Four
     MasterMind:
       startText: Fancy a game of ShlagMind?
       yes: Yes
@@ -3547,6 +3554,7 @@ data:
       loseText: Lost! Try again whenever you like.
       restart: Restart
       back: Back
+      name: ShlagMind
     Pairs:
       startText: Fancy a game of pairs?
       yes: Yes
@@ -3556,6 +3564,7 @@ data:
       loseText: Too bad!
       restart: Restart
       back: Back
+      name: Shlag Pairs
     Taquin:
       startText: Fancy a sliding puzzle game?
       yes: Yes
@@ -3565,6 +3574,7 @@ data:
       loseText: Lost! Try again whenever you like.
       restart: Restart
       back: Back
+      name: Sliding puzzle
     TicTacToe:
       startText: Fancy a game of tic tac toe?
       yes: Yes
@@ -3574,6 +3584,7 @@ data:
       loseText: Lost! Try again whenever you like.
       restart: Restart
       back: Back
+      name: Tic-tac-toe
   arenas:
     arena20:
       badge:

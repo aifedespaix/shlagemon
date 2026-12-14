@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { SavageZoneId } from '~/type'
 import { getArenaByZoneId } from '~/data/arenas'
+import { getMiniGame } from '~/data/minigames'
+import { miniGameEgg } from '~/utils/villagePlaces'
 
 const zone = useZoneStore()
 const panel = useMainPanelStore()
@@ -33,6 +35,13 @@ const miniGamePoi = computed(() =>
     ? zone.current.pois.minigame
     : undefined,
 )
+const miniGameDef = computed(() =>
+  miniGamePoi.value?.miniGame
+    ? getMiniGame(miniGamePoi.value.miniGame)
+    : undefined,
+)
+const miniGameEggInfo = computed(() => miniGameEgg(miniGamePoi.value?.miniGame))
+const eggMonsModal = useEggMonsModalStore()
 const dojoPoi = computed(() =>
   zone.current.type === 'village'
     ? zone.current.pois.dojo
@@ -219,11 +228,23 @@ function openLaboratory() {
         v-if="miniGamePoi"
         tone="violet"
         icon="i-carbon:game-console"
-        :label="t('components.village.ZoneActions.minigame')"
-        :hint="t('components.village.ZoneActions.minigameHint')"
+        :label="miniGameDef ? t(miniGameDef.name) : t('components.village.ZoneActions.minigame')"
+        :hint="miniGameEggInfo ? t('components.village.ZoneActions.minigameEggHint', { egg: t(miniGameEggInfo.item.name) }) : t('components.village.ZoneActions.minigameHint')"
         :disabled="arena.inBattle"
         @click="openMinigame"
-      />
+      >
+        <template v-if="miniGameEggInfo" #aside>
+          <button
+            v-tooltip="t(miniGameEggInfo.item.name)"
+            type="button"
+            class="egg-btn"
+            :aria-label="t('components.village.ZoneActions.eggSpecies', { egg: t(miniGameEggInfo.item.name) })"
+            @click="eggMonsModal.open(miniGameEggInfo.itemId, miniGameEggInfo.item)"
+          >
+            <PoulaillerEggArt :type="miniGameEggInfo.type" idle class="h-9" />
+          </button>
+        </template>
+      </VillagePlaceCard>
       <VillagePlaceCard
         v-if="hasDojo"
         tone="sky"
@@ -298,5 +319,29 @@ function openLaboratory() {
         @click="openLaboratory"
       />
     </div>
+    <EggMonsModal />
   </div>
 </template>
+
+<style scoped>
+.egg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.egg-btn:hover {
+  background: rgb(128 128 150 / 0.15);
+  transform: translateY(-1px);
+}
+.egg-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+</style>

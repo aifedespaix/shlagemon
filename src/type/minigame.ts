@@ -18,6 +18,8 @@ export type MiniGameReward = MoneyReward | ItemReward
 export interface MiniGameDefinition {
   id: MiniGameId
   label: string
+  /** i18n key of the displayed game name. */
+  name: string
   character: Character
   component: () => Promise<{ default: Component }>
   reward: MiniGameReward

@@ -1,4 +1,5 @@
 fr:
+  name: Shlag Pairs
   startText: Une partie du jeu des paires ?
   yes: Oui
   no: Non
@@ -8,6 +9,7 @@ fr:
   restart: Recommencer
   back: Retour
 en:
+  name: Shlag Pairs
   startText: Fancy a game of pairs?
   yes: Yes
   no: No

@@ -7,6 +7,7 @@ import { i18n } from '~/modules/i18n'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
 import { setTooltip } from '~/utils/tooltip'
+import { getVillagePlaces } from '~/utils/villagePlaces'
 import { useLeafletMarker } from './useLeafletMarker'
 
 export interface MarkerOptions {
@@ -142,6 +143,17 @@ export function useMapMarkers(map: LeafletMap) {
   </div>`
     }
 
+    /** Every place of the village: shop, arena, mini-game (with its name and egg), dojo... */
+    function placesHtml(): string {
+      const places = getVillagePlaces(zone)
+      if (!places.length)
+        return ''
+      const rows = places.map(p => `<li><span class="${p.icon}" aria-hidden="true"></span><span>${escapeHtml(p.label)}${p.detail
+        ? ` <em>· ${escapeHtml(p.detail)}</em>`
+        : ''}</span></li>`).join('')
+      return `<ul class="zt-places">${rows}</ul>`
+    }
+
     /** Rich tooltip (hover on desktop, long press on touch): level, progress, king, or why it is closed. */
     function tipHtml(): string {
       const name = escapeHtml(t(zone.name))
@@ -154,6 +166,8 @@ export function useMapMarkers(map: LeafletMap) {
           })
         : t('components.leaflet.map.tipVillage', { min: zone.minLevel })
       let html = `<div class="zt"><b>${name}</b><span class="zt-sub">${escapeHtml(sub)}</span>`
+      if (zone.type === 'village')
+        html += placesHtml()
       if (locked) {
         const why = options.lockText?.(zone) ?? ''
         html += `<div class="zt-note zt-lock">${escapeHtml(t('components.leaflet.map.locked'))}${why

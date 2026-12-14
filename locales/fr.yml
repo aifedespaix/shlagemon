@@ -1004,6 +1004,9 @@ components:
       ok: Super
     MonsModal:
       title: Shlagémons de {name}
+      count: '{n} Shlagémon possible | {n} Shlagémons possibles'
+      discovered: '{n} découverts sur {total}'
+      note: Les légendaires ne sortent pas des œufs.
   inventory:
     EvolutionItemModal:
       title: Utiliser {name}
@@ -2262,6 +2265,8 @@ components:
       casinoHint: Change, boîtes, roulette, machines et blackjack
       emmosuce: Émmosüce
       emmosuceHint: Donner l'inutile, acheter au rabais
+      minigameEggHint: 'À gagner : {egg}'
+      eggSpecies: Voir les Shlagémons possibles dans {egg}
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -3535,6 +3540,7 @@ data:
       loseText: Perdu ! Recommence quand tu veux.
       restart: Recommencer
       back: Retour
+      name: Bataille navale
     ConnectFour:
       startText: Une partie de Puissance 4 ?
       yes: Oui
@@ -3545,6 +3551,7 @@ data:
       drawText: Match nul ! Recommence quand tu veux.
       restart: Recommencer
       back: Retour
+      name: Puissance 4
     MasterMind:
       startText: Une partie de ShlagMind ?
       yes: Oui
@@ -3554,6 +3561,7 @@ data:
       loseText: Perdu ! Recommence quand tu veux.
       restart: Recommencer
       back: Retour
+      name: ShlagMind
     Pairs:
       startText: Une partie du jeu des paires ?
       yes: Oui
@@ -3563,6 +3571,7 @@ data:
       loseText: Dommage !
       restart: Recommencer
       back: Retour
+      name: Shlag Pairs
     Taquin:
       startText: Une partie de taquin ?
       yes: Oui
@@ -3572,6 +3581,7 @@ data:
       loseText: Perdu ! Recommence quand tu veux.
       restart: Recommencer
       back: Retour
+      name: Taquin
     TicTacToe:
       startText: Envie d'une partie de morpion ?
       yes: Oui
@@ -3581,6 +3591,7 @@ data:
       loseText: Perdu ! Recommence quand tu veux.
       restart: Recommencer
       back: Retour
+      name: Morpion
   arenas:
     arena20:
       badge:

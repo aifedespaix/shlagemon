@@ -8,6 +8,7 @@ import { thunderEgg } from '../items'
 export const shlagTaquinMiniGame: MiniGameDefinition = {
   id: 'taquin',
   label: 'Taquin',
+  name: 'data.Minigame.Taquin.name',
   character: norman,
   component: () => import('~/components/minigame/Taquin.vue'),
   reward: { type: 'item', itemId: thunderEgg.id },

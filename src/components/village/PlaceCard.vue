@@ -33,32 +33,38 @@ const tones: Record<'green' | 'violet' | 'red' | 'sky' | 'amber' | 'pink' | 'gra
 </script>
 
 <template>
-  <button
-    type="button"
-    class="group w-full flex items-center gap-3 border border-gray-200 rounded-2xl bg-white p-2 text-left shadow-sm transition active:scale-[0.98] dark:border-gray-700 dark:bg-gray-800"
-    :class="[
-      hero ? 'min-h-20 border-amber-400 bg-amber-50 dark:border-amber-500 dark:bg-amber-950/40' : 'min-h-16',
-      disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-sky-400 hover:shadow-md',
-    ]"
-    :disabled="disabled"
-    @click="emit('click')"
-  >
-    <span
-      class="h-12 w-12 flex shrink-0 items-center justify-center rounded-xl"
-      :class="tones[tone]"
+  <div class="relative">
+    <button
+      type="button"
+      class="group w-full flex items-center gap-3 border border-gray-200 rounded-2xl bg-white p-2 text-left shadow-sm transition active:scale-[0.98] dark:border-gray-700 dark:bg-gray-800"
+      :class="[
+        $slots.aside ? 'pr-20' : '',
+        hero ? 'min-h-20 border-amber-400 bg-amber-50 dark:border-amber-500 dark:bg-amber-950/40' : 'min-h-16',
+        disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-sky-400 hover:shadow-md',
+      ]"
+      :disabled="disabled"
+      @click="emit('click')"
     >
-      <span class="h-7 w-7" :class="icon" aria-hidden="true" />
-    </span>
-    <span class="min-w-0 flex flex-1 flex-col">
-      <span class="flex items-center gap-2">
-        <span class="truncate text-base font-bold leading-tight">{{ label }}</span>
-        <span
-          v-if="badge"
-          class="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 font-semibold dark:bg-sky-900/60 dark:text-sky-200"
-        >{{ badge }}</span>
+      <span
+        class="h-12 w-12 flex shrink-0 items-center justify-center rounded-xl"
+        :class="tones[tone]"
+      >
+        <span class="h-7 w-7" :class="icon" aria-hidden="true" />
       </span>
-      <span v-if="hint" class="text-xs text-gray-500 leading-snug dark:text-gray-400">{{ hint }}</span>
-    </span>
-    <span class="i-carbon:chevron-right h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-0.5" aria-hidden="true" />
-  </button>
+      <span class="min-w-0 flex flex-1 flex-col">
+        <span class="flex items-center gap-2">
+          <span class="truncate text-base font-bold leading-tight">{{ label }}</span>
+          <span
+            v-if="badge"
+            class="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 font-semibold dark:bg-sky-900/60 dark:text-sky-200"
+          >{{ badge }}</span>
+        </span>
+        <span v-if="hint" class="text-xs text-gray-500 leading-snug dark:text-gray-400">{{ hint }}</span>
+      </span>
+      <span class="i-carbon:chevron-right h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-0.5" aria-hidden="true" />
+    </button>
+    <div v-if="$slots.aside" class="absolute right-8 top-1/2 -translate-y-1/2">
+      <slot name="aside" />
+    </div>
+  </div>
 </template>
