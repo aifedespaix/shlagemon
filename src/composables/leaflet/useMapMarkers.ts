@@ -15,6 +15,11 @@ export interface MarkerOptions {
   onSelect?: (id: ZoneId) => void
   /** Closed zone tapped: tells why it is closed. */
   onLocked?: (zone: Zone) => void
+  /**
+   * Touch screens: the first tap only shows the zone (info card with a « go » button).
+   * Without it (or on a mouse), a tap travels at once.
+   */
+  onPreview?: (preview: { id: ZoneId, html: string, locked: boolean }) => void
   /** Why the zone is closed, shown in its tooltip (empty when open). */
   lockText?: (zone: Zone) => string
 }
@@ -282,6 +287,16 @@ export function useMapMarkers(map: LeafletMap) {
     }
 
     marker.on('click', () => {
+      const touch = typeof window !== 'undefined'
+        && window.matchMedia('(hover: none) and (pointer: coarse)').matches
+      if (touch && options.onPreview) {
+        options.onPreview({
+          id: zone.id,
+          html: tipHtml(),
+          locked,
+        })
+        return
+      }
       if (locked)
         options.onLocked?.(zone)
       else if (!busy)

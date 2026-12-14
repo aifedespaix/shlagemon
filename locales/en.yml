@@ -1707,6 +1707,8 @@ components:
       paused: Fight paused
       skip: Tap to skip
       skipLabel: Skip the trip
+      go: Go there
+      zoneInfo: Zone info
     Casino:
       title: Paume Casino
       exit: Leave the casino

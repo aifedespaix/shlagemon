@@ -1714,6 +1714,8 @@ components:
       paused: Combat en pause
       skip: Toucher pour passer
       skipLabel: Passer le voyage
+      go: Y aller
+      zoneInfo: Infos de la zone
     Casino:
       title: Casino de Paume
       exit: Quitter le casino

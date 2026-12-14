@@ -3,8 +3,12 @@ fr:
   paused: Combat en pause
   skip: Toucher pour passer
   skipLabel: Passer le voyage
+  go: Y aller
+  zoneInfo: Infos de la zone
 en:
   travelling: 'Trip: {from} to {to}'
   paused: Fight paused
   skip: Tap to skip
   skipLabel: Skip the trip
+  go: Go there
+  zoneInfo: Zone info

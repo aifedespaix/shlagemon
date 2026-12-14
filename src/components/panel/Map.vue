@@ -19,9 +19,13 @@ const { currentZoneId } = storeToRefs(zone)
 const ui = useUIStore()
 const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 
+/** Touch screens: the zone tapped once, waiting for the « go » button. */
+const preview = ref<{ id: ZoneId, html: string, locked: boolean } | null>(null)
+
 function onSelect(id: ZoneId) {
   if (!layout.mapOpen)
     return
+  preview.value = null
   const from = currentZoneId.value
   if (id !== from)
     zone.setZone(id)
@@ -44,6 +48,11 @@ const focusId = computed(() => (travel.active ? travel.fromId : null) ?? current
 
 onMounted(() => {
   mapRef.value?.centerOn(focusId.value)
+})
+
+watch(() => travel.active, (active) => {
+  if (active)
+    preview.value = null
 })
 
 watch(currentZoneId, (id) => {
@@ -85,7 +94,20 @@ useResizeObserver(root, ([entry]) => {
       class="relative w-full flex-1 overflow-hidden"
       :style="travel.active ? { opacity: travel.fade } : undefined"
     >
-      <LeafletMap ref="mapRef" @select="onSelect" />
+      <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event" />
+      <!-- Touch only (the preview is never set with a mouse): the first tap shows the zone, this button goes there. -->
+      <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
+        <div class="zone-card__info" v-html="preview.html" />
+        <button
+          v-if="!preview.locked"
+          type="button"
+          class="zone-card__go"
+          @click="onSelect(preview.id)"
+        >
+          <span class="i-carbon:arrow-right" aria-hidden="true" />
+          {{ t('components.panel.Map.go') }}
+        </button>
+      </div>
       <template v-if="travel.active">
         <!-- A tap anywhere (or Escape) ends the trip at once. -->
         <button
@@ -112,6 +134,44 @@ useResizeObserver(root, ([entry]) => {
 </template>
 
 <style scoped>
+.zone-card {
+  position: absolute;
+  z-index: 1000;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(128 128 150 / 0.3);
+  background: rgb(255 255 255);
+  color: rgb(var(--brand-950));
+}
+:global(.dark .zone-card) {
+  background: rgb(24 24 32);
+  color: rgb(var(--brand-50));
+}
+.zone-card__info {
+  flex: 1;
+  min-width: 0;
+}
+.zone-card__go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 .travel-skip {
   position: absolute;
   inset: 0;

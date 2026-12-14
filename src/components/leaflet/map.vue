@@ -24,6 +24,8 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<{ zones?: Zone[] }>()
 const emit = defineEmits<{
   (e: 'select', id: ZoneId): void
+  /** Touch: a zone was tapped once (info to show), or `null` when the player taps elsewhere. */
+  (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
 }>()
 
 const { t } = useI18n()
@@ -100,6 +102,7 @@ onMounted(() => {
       return
     markers.addMarker(zone, {
       onSelect: selectZone,
+      onPreview: p => emit('preview', p),
       onLocked: z => toast.info(t('components.leaflet.map.toastLocked', {
         zone: t(z.name),
         why: lockText(z),
@@ -109,6 +112,7 @@ onMounted(() => {
   })
 
   markers.highlightActive(currentId.value)
+  map.on('click', () => emit('preview', null))
   // During a trip the highlight follows the walk, not the zone already changed.
   const travel = useZoneTravelStore()
   watch(currentId, (id) => {
