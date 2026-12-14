@@ -361,7 +361,7 @@ export const shlagPurePotion: BattlePotion = {
   details: 'data.items.shlagPurePotion.details',
   type: 'heal',
   power: 100,
-  price: 1500,
+  price: 150,
   currency: 'shlagpur',
   category: 'battle',
   battleCooldown: 100,
