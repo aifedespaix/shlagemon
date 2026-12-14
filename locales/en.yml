@@ -1647,6 +1647,7 @@ components:
         bonus: Combo · ShlagPur ×{multiplier}
       shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
       finaleReward: 'Final duel won: a legendary box awaits!'
+      hub: Lab home
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé
@@ -3305,9 +3306,9 @@ components:
       none: 'No expedition. Send a Shlagémon: it comes back with ShlagPur and a box.'
       collect: Collect
       send: New expedition
-      choose: Pick a Shlagémon
+      choose: Pick
       minLevel: lvl {level}+
-      boost: Each repelled wave shortens every expedition by {minutes} min.
+      boost: Each wave repelled in the ship shortens every expedition by {minutes} min.
       collected: 'Expedition done: +{shlagpur} ShlagPur and a box to open.'
       button: Expeditions
       tiers:
@@ -3315,9 +3316,63 @@ components:
         medium: Medium
         long: Long
       box:
-        normal: normal box
-        rare: rare box
-        epic: epic box
+        normal: Normal box
+        rare: Rare box
+        epic: Epic box
+        legendary: Legendary box
+      pickMission: Pick a mission
+      rotation: Missions refresh in {time}
+      nobody: Nobody eligible
+      team: Required team
+      auto: Auto team
+      post: Slot {n}
+      toFill: To fill
+      change: Change
+      or: or
+      shiny: Shiny
+      legendary: Legendary
+      minRarity: rarity {rarity}+
+      lvl: lvl {level}
+      rarity: rarity {rarity}
+      weeklyHint: 'Type of the week: {type}. A Shlagémon of this type in the team gives +50% ShlagPur.'
+      noneEligible: No free Shlagémon fits this slot.
+      moreHidden: + {count} more Shlagémons fit (the least advanced are shown).
+      busyNote: Shlagémons on a mission are unavailable (battles, Multi-EXP) until they return.
+      back: Back
+      launch: Start the expedition
+      complete: Complete the team ({done}/{total})
+      missions:
+        recon:
+          name: Reconnaissance
+        marsh:
+          name: Toxic marshes
+        forge:
+          name: Volcanic forge
+        altitude:
+          name: High-altitude breeze
+        cryo:
+          name: Cryo-digs
+        psychic:
+          name: Psychic session
+        shiny:
+          name: Shiny hunt
+        legendary:
+          name: Legendary signal
+    Hub:
+      ship: Go hunting
+      shipHint: Ship · asteroids, waves, legendary signals
+      finale: Final trial
+      expeditions: Expeditions · {count}/{max}
+      legendaries: '{count} legendary · {slots} slots'
+      ready: Ready
+      collect: Collect · {shlagpur} ShlagPur
+      returns: Back with {shlagpur} ShlagPur + {box}
+      free: Free
+      start: Start an expedition
+      slot: Slot {n}
+      unlock: Get {count} legendary to unlock
+      hint: Each legendary you own unlocks one more slot.
+      weekly: 'Type of the week: {type} (+50% ShlagPur on shots and expeditions).'
   achievement:
     Item:
       claim: +{n}
@@ -3554,7 +3609,7 @@ composables:
     cybercafe: Cybercafé games
     cybercafeLevels: '{n}/{max} levels'
   useShlagemonActivity:
-    expedition: On a {tier} expedition at the Laboratory
+    expedition: On the “{mission}” expedition at the Laboratory
     dojo: 'Training at the Dojo (target rarity: {rarity})'
     breeding: Breeding at the Chicken Coop
     unknown: Busy

@@ -1,0 +1,139 @@
+<script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { shlagemonTypes } from '~/data/shlagemons-type'
+import { toast } from '~/modules/toast'
+import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
+import { formatCountdown } from '~/utils/egg'
+import { expeditionMissions, MAX_EXPEDITION_SLOTS } from '~/utils/laboratoryExpedition'
+import { weeklyType } from '~/utils/laboratoryWeekly'
+
+/** Accueil du laboratoire : le vaisseau, l'épreuve finale et les emplacements d'expédition. */
+const props = defineProps<{ finaleUnlocked: boolean }>()
+const emit = defineEmits<{ ship: [], finale: [] }>()
+const { t } = useI18n()
+const dex = useShlagedexStore()
+const store = useLaboratoryExpeditionStore()
+const { expeditions, slots, freeSlots, legendaryCount, now } = storeToRefs(store)
+const k = 'components.laboratory.Hub'
+const ek = 'components.laboratory.Expeditions'
+
+const sheet = ref(false)
+const weekName = computed(() => t(shlagemonTypes[weeklyType()].name))
+/** Emplacements verrouillés montrés (les deux prochains). */
+const locked = computed(() => Array.from({
+  length: Math.min(2, MAX_EXPEDITION_SLOTS - slots.value),
+}, (_, i) => slots.value + i + 1))
+
+function monsOf(ids: string[]) {
+  return ids.map(id => dex.shlagemons.find(m => m.id === id)).filter(m => !!m)
+}
+
+function progress(e: { startedAt: number, endsAt: number }) {
+  return Math.min(100, Math.max(0, Math.round((now.value - e.startedAt) / (e.endsAt - e.startedAt) * 100)))
+}
+
+function collect(id: string) {
+  const loot = store.collect(id)
+  if (loot)
+    toast.success(t(`${ek}.collected`, { shlagpur: loot.shlagpur }), { category: 'money', level: 0, pop: true })
+}
+</script>
+
+<template>
+  <div class="h-full w-full overflow-auto p-3 sm:p-4" @pointerdown.stop>
+    <div class="mx-auto max-w-5xl flex flex-col gap-4">
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <button
+          type="button"
+          class="min-h-20 flex flex-1 items-center gap-3 rounded-xl bg-brand p-4 text-left text-brand-on transition hover:brightness-110"
+          @click="emit('ship')"
+        >
+          <span class="i-carbon-rocket text-3xl" />
+          <span class="flex flex-col">
+            <b class="text-lg">{{ t(`${k}.ship`) }}</b>
+            <span class="text-sm opacity-90">{{ t(`${k}.shipHint`) }}</span>
+          </span>
+          <span class="i-carbon-chevron-right ml-auto text-xl opacity-80" />
+        </button>
+        <button
+          v-if="props.finaleUnlocked"
+          type="button"
+          class="min-h-20 flex items-center gap-3 border rounded-xl bg-white p-4 text-left transition hover:border-brand dark:bg-slate-900"
+          @click="emit('finale')"
+        >
+          <span class="i-carbon-trophy text-2xl" />
+          <b>{{ t(`${k}.finale`) }}</b>
+        </button>
+      </div>
+
+      <section class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-xs font-bold tracking-wider uppercase opacity-70">
+            {{ t(`${k}.expeditions`, { count: expeditions.length, max: slots }) }}
+          </h2>
+          <span class="rounded bg-violet-100 px-2 py-0.5 text-xs text-violet-700 font-semibold dark:bg-violet-500/20 dark:text-violet-300">
+            {{ t(`${k}.legendaries`, { count: legendaryCount, slots }) }}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 lg:grid-cols-4 sm:grid-cols-2">
+          <div
+            v-for="e in expeditions"
+            :key="e.id"
+            class="min-h-28 flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900"
+            :class="store.isReady(e) ? 'border-green-600 ring-1 ring-green-600' : ''"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <b class="truncate">{{ t(`${ek}.missions.${e.mission}.name`) }}</b>
+              <span v-if="store.isReady(e)" class="rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800 font-semibold dark:bg-green-500/20 dark:text-green-300">{{ t(`${k}.ready`) }}</span>
+              <span v-else class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold tabular-nums dark:bg-white/10">{{ formatCountdown(store.remainingMs(e) / 1000) }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                <span v-for="m in monsOf(e.monIds)" :key="m.id" class="h-8 w-8 flex items-center justify-center overflow-hidden border-2 border-white rounded-full bg-slate-100 dark:border-slate-900 dark:bg-slate-700">
+                  <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :alt="t(m.base.name)" class="h-full w-full object-contain" />
+                </span>
+              </div>
+              <span class="min-w-0 flex-1 truncate text-xs opacity-70">{{ monsOf(e.monIds).map(m => t(m.base.name)).join(', ') }}</span>
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+              <div class="h-full" :class="store.isReady(e) ? 'bg-green-600' : 'bg-brand'" :style="{ width: `${store.isReady(e) ? 100 : progress(e)}%` }" />
+            </div>
+            <UiButton v-if="store.isReady(e)" size="sm" type="valid" @click="collect(e.id)">
+              {{ t(`${k}.collect`, { shlagpur: expeditionMissions[e.mission].shlagpur }) }}
+            </UiButton>
+            <span v-else class="text-xs opacity-70">{{ t(`${k}.returns`, { shlagpur: expeditionMissions[e.mission].shlagpur, box: t(`${ek}.box.${expeditionMissions[e.mission].box}`) }) }}</span>
+          </div>
+
+          <button
+            v-for="n in freeSlots"
+            :key="`free-${n}`"
+            type="button"
+            class="min-h-28 flex flex-col items-center justify-center gap-1 border-2 border-slate-300 rounded-xl border-dashed p-3 text-center font-semibold opacity-80 transition dark:border-white/20 hover:border-brand hover:opacity-100"
+            @click="sheet = true"
+          >
+            <span class="i-carbon-add text-xl" />
+            {{ t(`${k}.free`) }}
+            <span class="text-xs font-normal opacity-70">{{ t(`${k}.start`) }}</span>
+          </button>
+
+          <div
+            v-for="n in locked"
+            :key="`lock-${n}`"
+            class="min-h-28 flex flex-col items-center justify-center gap-1 border-2 border-slate-300 rounded-xl border-dashed p-3 text-center text-xs opacity-60 dark:border-white/20"
+          >
+            <span class="i-carbon-locked text-lg" />
+            <b>{{ t(`${k}.slot`, { n }) }}</b>
+            {{ t(`${k}.unlock`, { count: n - 2 }) }}
+          </div>
+        </div>
+
+        <p class="text-xs opacity-70">
+          {{ t(`${k}.hint`) }} {{ t(`${k}.weekly`, { type: weekName }) }}
+        </p>
+      </section>
+    </div>
+
+    <LaboratoryExpeditions v-model="sheet" />
+  </div>
+</template>

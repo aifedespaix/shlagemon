@@ -1,55 +1,196 @@
 import type { LootTierId } from '~/type/lootbox'
+import type { DexShlagemon } from '~/type/shlagemon'
+import type { TypeName } from '~/type/shlagemonType'
 
-export type ExpeditionTierId = 'short' | 'medium' | 'long'
+export type ExpeditionMissionId = 'recon' | 'marsh' | 'forge' | 'altitude' | 'cryo' | 'psychic' | 'shiny' | 'legendary'
 
-export interface ExpeditionTier {
-  readonly id: ExpeditionTierId
-  readonly durationMs: number
-  /** Niveau minimum du Shlagémon envoyé. */
+/** Condition à remplir par un Shlagémon pour occuper un poste. */
+export interface ExpeditionPost {
+  /** Au moins un de ces types. */
+  readonly types?: readonly TypeName[]
   readonly minLevel: number
+  readonly minRarity?: number
+  readonly shiny?: boolean
+  readonly legendary?: boolean
+}
+
+export interface ExpeditionMission {
+  readonly id: ExpeditionMissionId
+  readonly durationMs: number
+  readonly posts: readonly ExpeditionPost[]
   readonly shlagpur: number
   readonly box: LootTierId
+  /** Toujours proposée, jamais retirée de la rotation. */
+  readonly fixed?: boolean
 }
 
 const MINUTE = 60_000
 
-export const expeditionTiers: Record<ExpeditionTierId, ExpeditionTier> = {
-  short: {
-    id: 'short',
+export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> = {
+  recon: {
+    id: 'recon',
     durationMs: 10 * MINUTE,
-    minLevel: 1,
+    posts: [
+      { minLevel: 1 },
+    ],
     shlagpur: 60,
     box: 'normal',
+    fixed: true,
   },
-  medium: {
-    id: 'medium',
+  marsh: {
+    id: 'marsh',
+    durationMs: 30 * MINUTE,
+    posts: [
+      {
+        types: ['poison', 'plante'],
+        minLevel: 30,
+      },
+    ],
+    shlagpur: 150,
+    box: 'normal',
+  },
+  forge: {
+    id: 'forge',
     durationMs: 45 * MINUTE,
-    minLevel: 50,
+    posts: [
+      {
+        types: ['feu', 'roche'],
+        minLevel: 50,
+      },
+    ],
     shlagpur: 250,
     box: 'rare',
   },
-  long: {
-    id: 'long',
-    durationMs: 180 * MINUTE,
-    minLevel: 100,
-    shlagpur: 900,
+  altitude: {
+    id: 'altitude',
+    durationMs: 45 * MINUTE,
+    posts: [
+      {
+        types: ['vol', 'electrique'],
+        minLevel: 40,
+        minRarity: 20,
+      },
+    ],
+    shlagpur: 250,
+    box: 'rare',
+  },
+  cryo: {
+    id: 'cryo',
+    durationMs: 90 * MINUTE,
+    posts: [
+      {
+        types: ['glace', 'eau'],
+        minLevel: 60,
+      },
+      { minLevel: 60 },
+    ],
+    shlagpur: 480,
+    box: 'rare',
+  },
+  psychic: {
+    id: 'psychic',
+    durationMs: 120 * MINUTE,
+    posts: [
+      {
+        types: ['psy'],
+        minLevel: 80,
+        minRarity: 40,
+      },
+    ],
+    shlagpur: 700,
     box: 'epic',
+  },
+  shiny: {
+    id: 'shiny',
+    durationMs: 180 * MINUTE,
+    posts: [
+      { shiny: true, minLevel: 80 },
+      {
+        types: ['spectre', 'metal'],
+        minLevel: 80,
+      },
+    ],
+    shlagpur: 1200,
+    box: 'epic',
+  },
+  legendary: {
+    id: 'legendary',
+    durationMs: 240 * MINUTE,
+    posts: [
+      { legendary: true, minLevel: 1 },
+    ],
+    shlagpur: 2000,
+    box: 'legendary',
   },
 }
 
-export const expeditionTierIds = Object.keys(expeditionTiers) as ExpeditionTierId[]
+export const expeditionMissionIds = Object.keys(expeditionMissions) as ExpeditionMissionId[]
 
-/** Expéditions en parallèle. */
-export const EXPEDITION_SLOTS = 2
+/** Emplacements de base. */
+export const BASE_EXPEDITION_SLOTS = 2
+/** Plafond d'emplacements. */
+export const MAX_EXPEDITION_SLOTS = 8
+/** Durée d'une rotation des missions proposées. */
+export const OFFER_ROTATION_MS = 4 * 60 * MINUTE
+/** Nombre de missions tournantes proposées (en plus de la mission fixe). */
+const ROTATING_OFFERS = 4
 
 /** Temps retiré à toutes les expéditions en cours à chaque vague repoussée. */
 export const WAVE_EXPEDITION_BOOST_MS = 2 * MINUTE
 
-export function canSend(tier: ExpeditionTier, level: number): boolean {
-  return level >= tier.minLevel
+/** Emplacements d'expédition : 2 + 1 par Shlagémon légendaire possédé. */
+export function expeditionSlots(legendaryCount: number): number {
+  return Math.min(MAX_EXPEDITION_SLOTS, BASE_EXPEDITION_SLOTS + Math.max(0, legendaryCount))
 }
 
-/** Butin en Shlagpur : ×1,5 si le Shlagémon envoyé est du type de la semaine. */
-export function expeditionShlagpur(tier: ExpeditionTier, weeklyMatch: boolean): number {
-  return Math.round(tier.shlagpur * (weeklyMatch ? 1.5 : 1))
+/** Raison pour laquelle un Shlagémon ne peut pas occuper ce poste, ou `null` s'il convient. */
+export type PostMismatch = 'legendary' | 'shiny' | 'type' | 'level' | 'rarity'
+
+export function postMismatch(post: ExpeditionPost, mon: Pick<DexShlagemon, 'lvl' | 'rarity' | 'isShiny' | 'base'>): PostMismatch | null {
+  if (post.legendary && mon.base.speciality !== 'legendary')
+    return 'legendary'
+  if (post.shiny && !mon.isShiny)
+    return 'shiny'
+  if (post.types && !mon.base.types.some(t => post.types!.includes(t.id as TypeName)))
+    return 'type'
+  if (mon.lvl < post.minLevel)
+    return 'level'
+  if (post.minRarity && mon.rarity < post.minRarity)
+    return 'rarity'
+  return null
+}
+
+function seeded(seed: number) {
+  let s = seed >>> 0
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0
+    return s / 2 ** 32
+  }
+}
+
+/** Missions proposées à cet instant : la fixe + 4 tournantes (mêmes pour toute la rotation). */
+export function expeditionOffers(at: number): ExpeditionMissionId[] {
+  const bucket = Math.floor(at / OFFER_ROTATION_MS)
+  const rnd = seeded(bucket * 2654435761)
+  const rotating = expeditionMissionIds.filter(id => !expeditionMissions[id].fixed)
+  for (let i = rotating.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [rotating[i], rotating[j]] = [rotating[j], rotating[i]]
+  }
+  const fixed = expeditionMissionIds.filter(id => expeditionMissions[id].fixed)
+  const picked = rotating.slice(0, ROTATING_OFFERS)
+  return [
+    ...fixed,
+    ...expeditionMissionIds.filter(id => picked.includes(id)),
+  ]
+}
+
+/** Temps restant avant la prochaine rotation. */
+export function nextOfferRotationMs(at: number): number {
+  return OFFER_ROTATION_MS - (at % OFFER_ROTATION_MS)
+}
+
+/** Butin en Shlagpur : ×1,5 si un Shlagémon envoyé est du type de la semaine. */
+export function expeditionShlagpur(mission: ExpeditionMission, weeklyMatch: boolean): number {
+  return Math.round(mission.shlagpur * (weeklyMatch ? 1.5 : 1))
 }

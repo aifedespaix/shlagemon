@@ -18,12 +18,16 @@ describe('resolveShlagemonActivity', () => {
     const r = resolveShlagemonActivity('a', true, {
       ...base,
       expeditions: [
-        { monId: 'a', tier: 'long', endsAt: 5000 },
+        {
+          monIds: ['a'],
+          mission: 'shiny',
+          endsAt: 5000,
+        },
       ],
     })
     expect(r).toEqual({
       kind: 'expedition',
-      tier: 'long',
+      mission: 'shiny',
       ready: false,
       remainingMs: 4000,
     })
@@ -33,7 +37,11 @@ describe('resolveShlagemonActivity', () => {
     const r = resolveShlagemonActivity('a', true, {
       ...base,
       expeditions: [
-        { monId: 'a', tier: 'short', endsAt: 500 },
+        {
+          monIds: ['a'],
+          mission: 'recon',
+          endsAt: 500,
+        },
       ],
     })
     expect(r?.ready).toBe(true)

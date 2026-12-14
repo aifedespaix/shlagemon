@@ -25,7 +25,7 @@ export function useShlagemonActivity() {
     let title = t(`${k}.unknown`)
     if (a.kind === 'expedition') {
       title = t(`${k}.expedition`, {
-        tier: t(`${k}.tiers.${a.tier}`),
+        mission: t(`components.laboratory.Expeditions.missions.${a.mission}.name`),
       })
     }
     else if (a.kind === 'dojo') {

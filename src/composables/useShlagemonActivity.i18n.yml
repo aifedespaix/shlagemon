@@ -1,24 +1,16 @@
 fr:
-  expedition: 'En expédition {tier} au Laboratoire'
+  expedition: 'En expédition « {mission} » au Laboratoire'
   dojo: "À l'entraînement au Dojo (rareté visée : {rarity})"
   breeding: En élevage au Poulailler
   unknown: Occupé
   remaining: 'Reste {time}'
   ready: 'Terminé : à récupérer'
-  tiers:
-    short: courte
-    medium: moyenne
-    long: longue
   busyShort: Occupé
 en:
-  expedition: 'On a {tier} expedition at the Laboratory'
+  expedition: 'On the “{mission}” expedition at the Laboratory'
   dojo: 'Training at the Dojo (target rarity: {rarity})'
   breeding: Breeding at the Chicken Coop
   unknown: Busy
   remaining: '{time} left'
   ready: 'Done: ready to collect'
-  tiers:
-    short: short
-    medium: medium
-    long: long
   busyShort: Busy

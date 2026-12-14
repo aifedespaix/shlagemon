@@ -1654,6 +1654,7 @@ components:
         bonus: Combo · Shlagpur ×{multiplier}
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
       finaleReward: "Duel final remporté : une boîte légendaire t'attend !"
+      hub: Accueil du labo
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé
@@ -3312,9 +3313,9 @@ components:
       none: 'Aucune expédition. Envoie un Shlagémon : il revient avec des ShlagPur et une boîte.'
       collect: Récupérer
       send: Nouvelle expédition
-      choose: Choisir un Shlagémon
+      choose: Choisir
       minLevel: niv. {level}+
-      boost: Chaque vague repoussée raccourcit toutes les expéditions de {minutes} min.
+      boost: Chaque vague repoussée dans le vaisseau raccourcit toutes les expéditions de {minutes} min.
       collected: 'Expédition terminée : +{shlagpur} ShlagPur et une boîte à ouvrir.'
       button: Expéditions
       tiers:
@@ -3322,9 +3323,63 @@ components:
         medium: Moyenne
         long: Longue
       box:
-        normal: boîte normale
-        rare: boîte rare
-        epic: boîte épique
+        normal: Boîte normale
+        rare: Boîte rare
+        epic: Boîte épique
+        legendary: Boîte légendaire
+      pickMission: Choisir une mission
+      rotation: Missions renouvelées dans {time}
+      nobody: Personne d’éligible
+      team: Équipe requise
+      auto: Équipe auto
+      post: Poste {n}
+      toFill: À pourvoir
+      change: Changer
+      or: ou
+      shiny: Chromatique
+      legendary: Légendaire
+      minRarity: rareté {rarity}+
+      lvl: niv. {level}
+      rarity: rareté {rarity}
+      weeklyHint: 'Type de la semaine : {type}. Un Shlagémon de ce type dans l’équipe donne +50 % de ShlagPur.'
+      noneEligible: Aucun Shlagémon libre ne convient à ce poste.
+      moreHidden: + {count} autres Shlagémons conviennent (les moins avancés sont affichés).
+      busyNote: Les Shlagémons partis sont indisponibles (combat, Multi-EXP) jusqu’au retour.
+      back: Retour
+      launch: Lancer l’expédition
+      complete: Complète l’équipe ({done}/{total})
+      missions:
+        recon:
+          name: Reconnaissance
+        marsh:
+          name: Marais toxiques
+        forge:
+          name: Forge volcanique
+        altitude:
+          name: Brise d’altitude
+        cryo:
+          name: Cryo-fouilles
+        psychic:
+          name: Séance psychique
+        shiny:
+          name: Traque chromatique
+        legendary:
+          name: Signal légendaire
+    Hub:
+      ship: Partir chasser
+      shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
+      finale: Épreuve finale
+      expeditions: Expéditions · {count}/{max}
+      legendaries: '{count} légendaire(s) · {slots} emplacements'
+      ready: Prête
+      collect: Récupérer · {shlagpur} ShlagPur
+      returns: Retour avec {shlagpur} ShlagPur + {box}
+      free: Libre
+      start: Lancer une expédition
+      slot: Emplacement {n}
+      unlock: Obtiens {count} légendaire(s) pour l’ouvrir
+      hint: Chaque légendaire obtenu ouvre un emplacement de plus.
+      weekly: 'Type de la semaine : {type} (+50 % de ShlagPur au tir et en expédition).'
   achievement:
     Item:
       claim: +{n}
@@ -3561,7 +3616,7 @@ composables:
     cybercafe: Jeux du cybercafé
     cybercafeLevels: '{n}/{max} niveaux'
   useShlagemonActivity:
-    expedition: En expédition {tier} au Laboratoire
+    expedition: En expédition « {mission} » au Laboratoire
     dojo: "À l'entraînement au Dojo (rareté visée : {rarity})"
     breeding: En élevage au Poulailler
     unknown: Occupé

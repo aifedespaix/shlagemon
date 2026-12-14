@@ -1,0 +1,30 @@
+fr:
+  ship: Partir chasser
+  shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
+  finale: Épreuve finale
+  expeditions: 'Expéditions · {count}/{max}'
+  legendaries: '{count} légendaire(s) · {slots} emplacements'
+  ready: Prête
+  collect: 'Récupérer · {shlagpur} ShlagPur'
+  returns: 'Retour avec {shlagpur} ShlagPur + {box}'
+  free: Libre
+  start: Lancer une expédition
+  slot: 'Emplacement {n}'
+  unlock: 'Obtiens {count} légendaire(s) pour l’ouvrir'
+  hint: Chaque légendaire obtenu ouvre un emplacement de plus.
+  weekly: 'Type de la semaine : {type} (+50 % de ShlagPur au tir et en expédition).'
+en:
+  ship: Go hunting
+  shipHint: Ship · asteroids, waves, legendary signals
+  finale: Final trial
+  expeditions: 'Expeditions · {count}/{max}'
+  legendaries: '{count} legendary · {slots} slots'
+  ready: Ready
+  collect: 'Collect · {shlagpur} ShlagPur'
+  returns: 'Back with {shlagpur} ShlagPur + {box}'
+  free: Free
+  start: Start an expedition
+  slot: 'Slot {n}'
+  unlock: 'Get {count} legendary to unlock'
+  hint: Each legendary you own unlocks one more slot.
+  weekly: 'Type of the week: {type} (+50% ShlagPur on shots and expeditions).'

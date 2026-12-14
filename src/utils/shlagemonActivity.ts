@@ -1,4 +1,4 @@
-import type { ExpeditionTierId } from './laboratoryExpedition'
+import type { ExpeditionMissionId } from './laboratoryExpedition'
 
 /** Ce qu'un Shlagémon occupé est en train de faire. */
 export type ShlagemonActivityKind = 'expedition' | 'dojo' | 'breeding' | 'unknown'
@@ -9,8 +9,8 @@ export interface ShlagemonActivity {
   ready: boolean
   /** Temps restant en ms (0 si terminé ou inconnu). */
   remainingMs: number
-  /** Expédition : palier choisi. */
-  tier?: ExpeditionTierId
+  /** Expédition : mission choisie. */
+  mission?: ExpeditionMissionId
   /** Dojo : points de rareté visés. */
   targetRarity?: number
 }
@@ -18,7 +18,7 @@ export interface ShlagemonActivity {
 interface TimedJob { endsAt: number, status?: 'running' | 'completed' }
 
 export interface ActivitySources {
-  expeditions: readonly (TimedJob & { monId: string, tier: ExpeditionTierId })[]
+  expeditions: readonly (TimedJob & { monIds: string[], mission: ExpeditionMissionId })[]
   dojoJobs: Readonly<Record<string, (TimedJob & { targetRarity: number }) | undefined>>
   breedingJobs: Readonly<Record<string, (TimedJob & { monId: string }) | undefined>>
   now: number
@@ -40,11 +40,11 @@ function timing(job: TimedJob, now: number) {
 export function resolveShlagemonActivity(monId: string, busy: boolean | undefined, src: ActivitySources): ShlagemonActivity | null {
   if (!busy)
     return null
-  const exp = src.expeditions.find(e => e.monId === monId)
+  const exp = src.expeditions.find(e => e.monIds.includes(monId))
   if (exp) {
     return {
       kind: 'expedition',
-      tier: exp.tier,
+      mission: exp.mission,
       ...timing(exp, src.now),
     }
   }

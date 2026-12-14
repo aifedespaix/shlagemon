@@ -1,18 +1,19 @@
-import type { ExpeditionTierId } from '~/utils/laboratoryExpedition'
+import type { ExpeditionMissionId } from '~/utils/laboratoryExpedition'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
-import { canSend, EXPEDITION_SLOTS, expeditionShlagpur, expeditionTiers } from '~/utils/laboratoryExpedition'
+import { expeditionMissions, expeditionShlagpur, expeditionSlots, postMismatch } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 import { travelAction } from '~/utils/notificationActions'
 
 export interface Expedition {
   id: string
-  monId: string
-  tier: ExpeditionTierId
+  /** Un Shlagémon par poste, dans l'ordre des postes de la mission. */
+  monIds: string[]
+  mission: ExpeditionMissionId
   startedAt: number
   endsAt: number
-  /** Le Shlagémon envoyé était du type de la semaine au départ. */
+  /** Un Shlagémon envoyé était du type de la semaine au départ. */
   weeklyMatch: boolean
 }
 
@@ -26,7 +27,9 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   const now = ref(Date.now())
   const notified = new Set<string>()
 
-  const freeSlots = computed(() => EXPEDITION_SLOTS - expeditions.value.length)
+  const legendaryCount = computed(() => new Set(dex.shlagemons.filter(m => m.base.speciality === 'legendary').map(m => m.base.id)).size)
+  const slots = computed(() => expeditionSlots(legendaryCount.value))
+  const freeSlots = computed(() => Math.max(0, slots.value - expeditions.value.length))
   const readyCount = computed(() => expeditions.value.filter(e => e.endsAt <= now.value).length)
 
   function isReady(e: Expedition) {
@@ -37,21 +40,30 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     return Math.max(0, e.endsAt - now.value)
   }
 
-  function start(tierId: ExpeditionTierId, monId: string): boolean {
-    const tier = expeditionTiers[tierId]
+  /** Le Shlagémon peut-il occuper ce poste (libre et conforme) ? */
+  function canFill(missionId: ExpeditionMissionId, postIndex: number, monId: string): boolean {
+    const post = expeditionMissions[missionId].posts[postIndex]
     const mon = dex.shlagemons.find(m => m.id === monId)
-    if (!mon || mon.busy || freeSlots.value <= 0 || !canSend(tier, mon.lvl))
+    return !!post && !!mon && !mon.busy && postMismatch(post, mon) === null
+  }
+
+  function start(missionId: ExpeditionMissionId, monIds: string[]): boolean {
+    const mission = expeditionMissions[missionId]
+    if (!mission || freeSlots.value <= 0 || monIds.length !== mission.posts.length || new Set(monIds).size !== monIds.length)
+      return false
+    if (!monIds.every((id, i) => canFill(missionId, i, id)))
       return false
     const at = Date.now()
+    const week = weeklyType()
     expeditions.value.push({
       id: `${at.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
-      monId,
-      tier: tierId,
+      monIds: [...monIds],
+      mission: missionId,
       startedAt: at,
-      endsAt: at + tier.durationMs,
-      weeklyMatch: mon.base.types.some(t => t.id === weeklyType()),
+      endsAt: at + mission.durationMs,
+      weeklyMatch: monIds.some(id => dex.shlagemons.find(m => m.id === id)?.base.types.some(t => t.id === week)),
     })
-    dex.setBusy(monId, true)
+    monIds.forEach(id => dex.setBusy(id, true))
     now.value = at
     return true
   }
@@ -66,12 +78,12 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       return null
     expeditions.value.splice(idx, 1)
     notified.delete(exp.id)
-    const tier = expeditionTiers[exp.tier]
-    const shlagpur = expeditionShlagpur(tier, exp.weeklyMatch)
+    const mission = expeditionMissions[exp.mission]
+    const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch)
     useGameStore().addShlagpur(shlagpur)
-    useLootBoxStore().grant(tier.box, 'laboratory')
-    dex.setBusy(exp.monId, false)
-    return { shlagpur, box: tier.box }
+    useLootBoxStore().grant(mission.box, 'laboratory')
+    exp.monIds.forEach(id => dex.setBusy(id, false))
+    return { shlagpur, box: mission.box }
   }
 
   /** Raccourcit toutes les expéditions en cours (vague repoussée). */
@@ -104,7 +116,10 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   return {
     expeditions,
     now,
+    slots,
+    legendaryCount,
     freeSlots,
+    canFill,
     readyCount,
     isReady,
     remainingMs,
@@ -117,5 +132,18 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
 }, {
   persist: {
     pick: ['expeditions'],
+    afterHydrate(ctx) {
+      // Anciennes sauvegardes : { tier, monId } → { mission, monIds }.
+      const legacy: Record<string, ExpeditionMissionId> = { short: 'recon', medium: 'forge', long: 'shiny' }
+      ctx.store.expeditions = (ctx.store.expeditions as any[]).map((e) => {
+        if (e.monIds && e.mission)
+          return e
+        return {
+          ...e,
+          mission: legacy[e.tier] ?? 'recon',
+          monIds: [e.monId],
+        }
+      })
+    },
   },
 })

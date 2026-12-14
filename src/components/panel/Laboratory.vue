@@ -100,7 +100,6 @@ watch(isResearchReady, (ready) => {
 })
 
 const expeditions = useLaboratoryExpeditionStore()
-const showExpeditions = ref(false)
 const weeklyBonusActive = computed(() => !!activeDexShlagemon.value?.base.types.some(ty => ty.id === weeklyType()))
 
 const combo = useLaboratoryCombo()
@@ -240,51 +239,14 @@ function legendaryDialogKey(
   return `components.panel.Laboratory.legendaryDialog.post.${section}.${field}`
 }
 
-const dialogTree = computed<DialogNode[]>(() => {
-  if (laboratory.finaleUnlocked && finaleState.value === 'idle' && !finaleSessionTriggered.value) {
-    return [
-      {
-        id: 'intro',
-        text: t('components.panel.Laboratory.introDialog.finalChoice'),
-        responses: [
-          {
-            label: t('components.panel.Laboratory.introDialog.fight'),
-            type: 'primary',
-            action: () => {
-              shouldLaunchFinale.value = true
-              hasStarted.value = true
-            },
-          },
-          {
-            label: t('components.panel.Laboratory.introDialog.research'),
-            type: 'default',
-            action: () => {
-              shouldLaunchFinale.value = false
-              hasStarted.value = true
-            },
-          },
-        ],
-      },
-    ]
-  }
+function enterHub(finale: boolean) {
+  shouldLaunchFinale.value = finale
+  hasStarted.value = true
+}
 
-  return [
-    {
-      id: 'intro',
-      text: t('components.panel.Laboratory.introDialog.text'),
-      responses: [
-        {
-          label: t('components.panel.Laboratory.introDialog.embark'),
-          type: 'primary',
-          action: () => {
-            shouldLaunchFinale.value = false
-            hasStarted.value = true
-          },
-        },
-      ],
-    },
-  ]
-})
+function backToHub() {
+  hasStarted.value = false
+}
 
 const legendaryDialogTree = computed<DialogNode[] | null>(() => {
   if (isFinaleActive.value)
@@ -1007,17 +969,13 @@ const ui = useUIStore()
           </div>
         </div>
 
-        <div
+        <LaboratoryHub
           v-if="shouldShowIntro"
-          class="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/80 p-4"
-        >
-          <DialogBox
-            :character="profMerdant"
-            :dialog-tree="dialogTree"
-            :play-character-track="false"
-            :keep-music-on-exit="true"
-          />
-        </div>
+          class="absolute inset-0 z-30 bg-slate-50 dark:bg-slate-950"
+          :finale-unlocked="laboratory.finaleUnlocked"
+          @ship="enterHub(false)"
+          @finale="enterHub(true)"
+        />
 
         <div
           v-if="legendaryDialogTree"
@@ -1076,12 +1034,11 @@ const ui = useUIStore()
           class="absolute right-3 top-3 z-20"
           @pointerdown.stop
         >
-          <UiButton size="sm" type="default" variant="outline" @click="showExpeditions = true">
-            {{ t('components.laboratory.Expeditions.button') }}
+          <UiButton size="sm" type="default" variant="outline" @click="backToHub">
+            {{ t('components.panel.Laboratory.hub') }}
             <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
           </UiButton>
         </div>
-        <LaboratoryExpeditions v-model="showExpeditions" />
 
         <LaboratoryHud
           v-if="isInteractive"
