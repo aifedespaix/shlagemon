@@ -20,6 +20,14 @@ const lineage = useLineageStore()
 const sortByEvolution = ref(false)
 const legendOpen = ref(false)
 
+/** Objectifs repliables ; sans choix mémorisé, repliés dès que tous sont atteints. */
+const objectivesPref = useLocalStorage<boolean | null>('multiExp.objectivesOpen', null)
+const allObjectivesDone = computed(() => store.objectives.every(o => o.done))
+const objectivesOpen = computed({
+  get: () => objectivesPref.value ?? !allObjectivesDone.value,
+  set: (v: boolean) => { objectivesPref.value = v },
+})
+
 const rows = computed(() => {
   const list = store.members.map(mon => ({
     mon,
@@ -91,17 +99,17 @@ function onPick(mon: DexShlagemon) {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible">
+  <UiModal v-model="modal.isVisible" fill>
     <template #title>
       <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-2xl" aria-hidden="true" />
       {{ t(multiExpItem.name) }}
     </template>
-    <div class="flex flex-col gap-4">
+    <div class="min-h-full flex flex-col gap-4">
       <p v-if="!store.unlocked" class="text-sm">
         {{ t('components.multiExp.Modal.locked') }}
       </p>
 
-      <section v-else class="flex flex-col gap-2" :aria-label="t('components.multiExp.Modal.listTitle')">
+      <section v-else class="min-h-0 flex flex-1 flex-col gap-2" :aria-label="t('components.multiExp.Modal.listTitle')">
         <MultiExpBadges />
         <p class="text-sm">
           {{ t('components.multiExp.Modal.summary', { count: store.members.length, slots: store.slots, pool: store.poolPercent }) }}
@@ -141,7 +149,7 @@ function onPick(mon: DexShlagemon) {
         </ul>
         <ul
           v-if="store.members.length"
-          class="max-h-72 flex flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
+          class="tiny-scrollbar min-h-24 flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
           :aria-label="t('components.multiExp.Modal.listTitle')"
         >
           <li
@@ -194,11 +202,20 @@ function onPick(mon: DexShlagemon) {
         </p>
       </section>
 
-      <section class="flex flex-col gap-2" :aria-label="t('components.multiExp.Modal.objectivesTitle')">
-        <h4 class="font-bold">
-          {{ t('components.multiExp.Modal.objectivesTitle') }}
-        </h4>
-        <ul class="flex flex-col gap-2">
+      <section class="flex shrink-0 flex-col gap-2" :aria-label="t('components.multiExp.Modal.objectivesTitle')">
+        <button
+          type="button"
+          class="flex items-center justify-between gap-2 rounded text-left font-bold"
+          :aria-expanded="objectivesOpen"
+          @click="objectivesOpen = !objectivesOpen"
+        >
+          <span>{{ t('components.multiExp.Modal.objectivesTitle') }}</span>
+          <span class="flex shrink-0 items-center gap-1 text-sm font-normal opacity-75">
+            <span class="tabular-nums">{{ store.objectives.filter(o => o.done).length }} / {{ store.objectives.length }}</span>
+            <span :class="objectivesOpen ? 'i-carbon:chevron-up' : 'i-carbon:chevron-down'" aria-hidden="true" />
+          </span>
+        </button>
+        <ul v-show="objectivesOpen" class="flex flex-col gap-2">
           <li v-for="objective in store.objectives" :key="objective.id" class="flex flex-col gap-1">
             <div class="flex items-center gap-2 text-sm">
               <span
