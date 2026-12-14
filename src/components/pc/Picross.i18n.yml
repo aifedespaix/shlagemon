@@ -12,9 +12,12 @@ fr:
   fill: Remplir
   cross: Barrer
   count: '{n} / {total} cases'
-  clear: Effacer
+  clear: Réinitialiser
+  clearConfirm: Confirmer ?
+  mode: 'Mode : {mode}'
+  toggleLabel: 'Mode {mode}, appuyer pour changer'
   next: Autre grille
-  hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou outil Barrer pour noter une case vide.
+  hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou mode Barrer (touche T) pour noter une case vide.
   won: Grille résolue !
 en:
   levels:
@@ -30,7 +33,10 @@ en:
   fill: Fill
   cross: Cross
   count: '{n} / {total} cells'
-  clear: Clear
+  clear: Reset
+  clearConfirm: Confirm?
+  mode: 'Mode: {mode}'
+  toggleLabel: 'Mode {mode}, press to switch'
   next: Another grid
-  hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or the Cross tool to note an empty cell.
+  hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or Cross mode (T key) to note an empty cell.
   won: Grid solved!

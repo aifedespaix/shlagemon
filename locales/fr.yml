@@ -2749,10 +2749,13 @@ components:
       fill: Remplir
       cross: Barrer
       count: '{n} / {total} cases'
-      clear: Effacer
+      clear: Réinitialiser
       next: Autre grille
-      hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou outil Barrer pour noter une case vide.
+      hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou mode Barrer (touche T) pour noter une case vide.
       won: Grille résolue !
+      clearConfirm: Confirmer ?
+      mode: 'Mode : {mode}'
+      toggleLabel: Mode {mode}, appuyer pour changer
     LightsOut:
       levels:
         '1': 4×4

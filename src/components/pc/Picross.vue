@@ -20,8 +20,10 @@ const marks = ref<PicrossMark[]>(Array.from({ length: puzzle.value.size ** 2 }).
 const tool = ref<1 | 2>(1)
 const boxes = ref<string[] | null>(null)
 const cursor = ref(0)
+const confirming = ref(false)
 
 const size = computed(() => puzzle.value.size)
+const filledCount = computed(() => marks.value.filter(m => m === 1).length)
 const won = computed(() => boxes.value !== null)
 const levelLabels = computed(() => ({
   1: t('components.pc.Picross.levels.1'),
@@ -35,13 +37,36 @@ function start(next: PcGameLevel = level.value) {
   marks.value = Array.from({ length: puzzle.value.size ** 2 }).fill(0)
   boxes.value = null
   cursor.value = 0
+  confirming.value = false
 }
 
-function clear() {
-  if (won.value)
+const toolLabel = computed(() => t(tool.value === 1
+  ? 'components.pc.Picross.fill'
+  : 'components.pc.Picross.cross'))
+
+function toggleTool() {
+  tool.value = tool.value === 1
+    ? 2
+    : 1
+}
+
+/** Two-step reset: the first press arms the button, the second wipes the grid. */
+let confirmTimer: ReturnType<typeof setTimeout> | undefined
+
+function onClear() {
+  if (won.value || !filledCount.value)
     return
+  if (!confirming.value) {
+    confirming.value = true
+    confirmTimer = setTimeout(() => (confirming.value = false), 3000)
+    return
+  }
+  clearTimeout(confirmTimer)
+  confirming.value = false
   marks.value = marks.value.map(() => 0)
 }
+
+onBeforeUnmount(() => clearTimeout(confirmTimer))
 
 /* ---------- Sizes ---------- */
 
@@ -145,6 +170,11 @@ function onKeydown(event: KeyboardEvent) {
     cursor.value = Math.min(n - 1, Math.max(0, y + move[1])) * n + Math.min(n - 1, Math.max(0, x + move[0]))
     return
   }
+  if (event.key.toLowerCase() === 't') {
+    event.preventDefault()
+    toggleTool()
+    return
+  }
   if (won.value)
     return
   const wanted: PicrossMark | null = event.key === ' ' || event.key === 'Enter'
@@ -165,7 +195,6 @@ function onKeydown(event: KeyboardEvent) {
 
 const rowDone = computed(() => puzzle.value.rows.map((clues, y) => lineDone(clues, marks.value.slice(y * size.value, (y + 1) * size.value))))
 const colDone = computed(() => puzzle.value.cols.map((clues, x) => lineDone(clues, Array.from({ length: size.value }, (_, y) => marks.value[y * size.value + x]))))
-const filledCount = computed(() => marks.value.filter(m => m === 1).length)
 const total = computed(() => puzzle.value.solution.filter(Boolean).length)
 
 function cellLabel(index: number): string {
@@ -246,42 +275,23 @@ function cellEdge(index: number): string {
       </div>
     </div>
 
-    <div class="max-w-md w-full flex flex-wrap items-center justify-between gap-2">
-      <div class="flex gap-1" role="radiogroup" :aria-label="t('components.pc.Picross.tool')">
-        <UiButton
-          variant="tonal"
-          :tone="tool === 1 ? 'brand' : 'neutral'"
-          size="sm"
-          native-type="button"
-          role="radio"
-          :aria-checked="tool === 1"
-          @click="tool = 1"
-        >
-          <span class="i-mdi:square h-4 w-4" aria-hidden="true" />
-          {{ t('components.pc.Picross.fill') }}
-        </UiButton>
-        <UiButton
-          variant="tonal"
-          :tone="tool === 2 ? 'brand' : 'neutral'"
-          size="sm"
-          native-type="button"
-          role="radio"
-          :aria-checked="tool === 2"
-          @click="tool = 2"
-        >
-          <span class="i-carbon:close h-4 w-4" aria-hidden="true" />
-          {{ t('components.pc.Picross.cross') }}
-        </UiButton>
-      </div>
-      <span class="text-xs text-gray-600 tabular-nums dark:text-gray-300">{{ t('components.pc.Picross.count', { n: filledCount, total }) }}</span>
-      <div class="flex gap-1">
-        <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="won || !filledCount" @click="clear">
-          {{ t('components.pc.Picross.clear') }}
-        </UiButton>
-        <UiButton variant="outline" tone="brand" size="sm" native-type="button" @click="start()">
-          {{ t('components.pc.Picross.next') }}
-        </UiButton>
-      </div>
+    <div class="max-w-md w-full flex items-center gap-3">
+      <UiButton
+        class="min-w-0 flex-1"
+        variant="tonal"
+        tone="brand"
+        native-type="button"
+        role="switch"
+        aria-keyshortcuts="T"
+        :aria-checked="tool === 2"
+        :aria-label="t('components.pc.Picross.toggleLabel', { mode: toolLabel })"
+        @click="toggleTool"
+      >
+        <span :class="tool === 1 ? 'i-mdi:square' : 'i-carbon:close'" class="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span class="truncate">{{ t('components.pc.Picross.mode', { mode: toolLabel }) }}</span>
+        <kbd class="hidden rounded bg-white/60 px-1 text-xs font-mono sm:inline dark:bg-black/30">T</kbd>
+      </UiButton>
+      <span class="shrink-0 text-xs text-gray-600 tabular-nums dark:text-gray-300">{{ t('components.pc.Picross.count', { n: filledCount, total }) }}</span>
     </div>
 
     <div class="min-h-6 text-center text-sm" role="status">
@@ -294,6 +304,16 @@ function cellEdge(index: number): string {
       <p v-else-if="!filledCount" class="m-0 text-gray-600 dark:text-gray-300">
         {{ t('components.pc.Picross.hint') }}
       </p>
+    </div>
+
+    <div class="mt-auto max-w-md w-full flex items-center justify-between gap-2 border-t border-gray-300 pt-2 dark:border-gray-600">
+      <UiButton variant="ghost" tone="danger" native-type="button" :disabled="won || !filledCount" @click="onClear">
+        <span class="i-carbon:trash-can h-4 w-4" aria-hidden="true" />
+        {{ confirming ? t('components.pc.Picross.clearConfirm') : t('components.pc.Picross.clear') }}
+      </UiButton>
+      <UiButton variant="outline" tone="brand" native-type="button" @click="start()">
+        {{ t('components.pc.Picross.next') }}
+      </UiButton>
     </div>
   </div>
 </template>

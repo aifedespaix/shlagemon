@@ -2742,10 +2742,13 @@ components:
       fill: Fill
       cross: Cross
       count: '{n} / {total} cells'
-      clear: Clear
+      clear: Reset
       next: Another grid
-      hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or the Cross tool to note an empty cell.
+      hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or Cross mode (T key) to note an empty cell.
       won: Grid solved!
+      clearConfirm: Confirm?
+      mode: 'Mode: {mode}'
+      toggleLabel: Mode {mode}, press to switch
     LightsOut:
       levels:
         '1': 4×4
