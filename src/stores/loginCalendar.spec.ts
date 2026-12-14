@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { loginRewardTier } from '~/data/loginCalendar/rewards'
+import { LOGIN_MIN_GAP_MS, loginRewardTier } from '~/data/loginCalendar/rewards'
 import { useLoginCalendarStore } from '~/stores/loginCalendar'
 import { useLootBoxStore } from '~/stores/lootBox'
 
@@ -46,5 +46,16 @@ describe('loginCalendar', () => {
     expect(loginRewardTier(5)).toBe('rare')
     expect(loginRewardTier(10)).toBe('epic')
     expect(loginRewardTier(30)).toBe('legendary')
+  })
+
+  it('gives the next availability: midnight, or the 12 h gap after a late claim', () => {
+    const c = useLoginCalendarStore()
+    expect(c.nextAvailableAt(1000)).toBe(1000)
+    const morning = new Date(2026, 0, 10, 8).getTime()
+    c.claim(morning)
+    expect(c.nextAvailableAt(morning + 1000)).toBe(new Date(2026, 0, 11).getTime())
+    const late = new Date(2026, 0, 11, 23).getTime()
+    c.claim(late)
+    expect(c.nextAvailableAt(late + 1000)).toBe(late + LOGIN_MIN_GAP_MS)
   })
 })

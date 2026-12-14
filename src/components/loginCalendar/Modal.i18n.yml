@@ -1,38 +1,60 @@
 fr:
-  title: Calendrier de connexion
-  intro: 'Reviens chaque jour pour cocher une case. Un jour manqué ne fait rien perdre : la grille garde ta progression.'
-  streak: Série
-  streakDays: '{n} j'
-  best: Record
+  title: Récompense du jour
+  pathLabel: Calendrier de 30 jours
+  streakDays: '{n} jour de suite | {n} jours de suite'
+  best: 'Record {n}'
+  msgBroken: "Ta série est retombée, rien n'est perdu : le calendrier garde ta place. Récupère ta boîte pour relancer la flamme."
+  msgFirst: 'Bienvenue ! Reviens chaque jour : la boîte grossit tous les 5 jours.'
+  msgHot: '{n} jours de suite, tu es en feu.'
+  msgStreak: 'Série de {n} jours, ne la coupe pas.'
+  msgStarted: Série lancée.
+  msgToday: "Aujourd'hui, boîte {tier} !"
+  msgLeftOne: 'Encore {n} jour avant la boîte {tier} (jour {day}).'
+  msgLeftMany: 'Encore {n} jours avant la boîte {tier} (jour {day}).'
+  msgCycleEnd: 'Calendrier terminé, un nouveau commence demain.'
   day: 'Jour {n}'
-  today: "Aujourd'hui"
-  claim: Récupérer ma récompense
-  gained: 'Jour {day} : boîte {tier} obtenue'
+  boxOf: 'boîte {tier}'
+  claimedShort: récupéré
+  today: 'Jour {day} · Boîte {tier}'
+  ready: Prête à être récupérée.
+  gained: 'Boîte {tier} obtenue'
+  alreadyDone: 'Jour {day} récupéré'
+  nextIn: Prochaine boîte dans
+  claim: Récupérer ma boîte
   open: Ouvrir la boîte
   later: Plus tard
-  next: Prochaine récompense demain
-  done: 'Jour {n}, récupéré'
-  special: 'Jour {n}, boîte {tier}'
+  close: Fermer
   tiers:
     normal: normale
     rare: rare
     epic: épique
     legendary: légendaire
 en:
-  title: Login calendar
-  intro: 'Come back every day to tick a box. A missed day costs nothing, the grid keeps your progress.'
-  streak: Streak
-  streakDays: '{n} d'
-  best: Best
+  title: Daily reward
+  pathLabel: 30-day calendar
+  streakDays: '{n} day in a row | {n} days in a row'
+  best: 'Best {n}'
+  msgBroken: 'Your streak dropped, but nothing is lost: the calendar keeps your place. Claim your box to relight the flame.'
+  msgFirst: 'Welcome! Come back every day: the box gets bigger every 5 days.'
+  msgHot: '{n} days in a row, you are on fire.'
+  msgStreak: "{n}-day streak, don't break it."
+  msgStarted: Streak started.
+  msgToday: 'Today: {tier} box!'
+  msgLeftOne: '{n} more day until the {tier} box (day {day}).'
+  msgLeftMany: '{n} more days until the {tier} box (day {day}).'
+  msgCycleEnd: 'Calendar complete, a new one starts tomorrow.'
   day: 'Day {n}'
-  today: Today
-  claim: Claim my reward
-  gained: 'Day {day}: {tier} box received'
+  boxOf: '{tier} box'
+  claimedShort: claimed
+  today: 'Day {day} · {tier} box'
+  ready: Ready to claim.
+  gained: '{tier} box received'
+  alreadyDone: 'Day {day} claimed'
+  nextIn: Next box in
+  claim: Claim my box
   open: Open the box
   later: Later
-  next: Next reward tomorrow
-  done: 'Day {n}, claimed'
-  special: 'Day {n}, {tier} box'
+  close: Close
   tiers:
     normal: normal
     rare: rare

@@ -19,6 +19,8 @@ export const useLoginCalendarStore = defineStore('loginCalendar', () => {
   /** Dernier jour récompensé (`YYYY-MM-DD`) et son horodatage. */
   const lastDay = ref<string | null>(null)
   const lastAt = ref(0)
+  /** Panneau ouvert (ouverture automatique ou depuis les paramètres). Non persisté. */
+  const panelOpen = ref(false)
 
   /** Jours déjà cochés dans le calendrier affiché (0 à 30). */
   const done = computed(() => {
@@ -72,6 +74,15 @@ export const useLoginCalendarStore = defineStore('loginCalendar', () => {
     return { day, tier, boxId }
   }
 
+  /** Moment (ms) où la prochaine récompense sera disponible. */
+  function nextAvailableAt(now = Date.now()): number {
+    if (lastDay.value === null)
+      return now
+    const midnight = new Date(now)
+    midnight.setHours(24, 0, 0, 0)
+    return Math.max(midnight.getTime(), lastAt.value + LOGIN_MIN_GAP_MS)
+  }
+
   function reset() {
     total.value = 0
     streak.value = 0
@@ -86,11 +97,13 @@ export const useLoginCalendarStore = defineStore('loginCalendar', () => {
     bestStreak,
     lastDay,
     lastAt,
+    panelOpen,
     done,
     nextDay,
     canClaim,
     currentStreak,
     claim,
+    nextAvailableAt,
     reset,
   }
 }, {

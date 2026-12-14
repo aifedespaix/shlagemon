@@ -11,6 +11,7 @@ const { t, locale } = useI18n()
 const router = useRouter()
 const { switchLang } = useLangSwitch()
 const { showVillagesOnMap } = storeToRefs(useInterfaceStore())
+const calendar = useLoginCalendarStore()
 
 const options = computed(() => availableLocales.map(l => ({
   label: t(`components.LanguageSelector.${l}`),
@@ -45,6 +46,19 @@ async function changeLanguage(value: string) {
         :label="t('components.settings.GeneralSection.villagesOnMap')"
         :description="t('components.settings.GeneralSection.villagesOnMapDescription')"
       />
+      <div class="min-h-14 flex items-center gap-4 px-3 py-2">
+        <div class="min-w-0 flex-1">
+          <div class="text-sm font-medium">
+            {{ t('components.settings.GeneralSection.daily') }}
+          </div>
+          <p class="m-0 text-xs text-gray-500 dark:text-gray-400">
+            {{ t('components.settings.GeneralSection.dailyDescription') }}
+          </p>
+        </div>
+        <UiButton variant="tonal" tone="neutral" @click="calendar.panelOpen = true">
+          {{ t('components.settings.GeneralSection.dailyOpen') }}
+        </UiButton>
+      </div>
     </SettingsGroup>
     <SettingsGroup :title="t('components.settings.UpdateRow.label')">
       <UpdateRow />

@@ -1950,6 +1950,9 @@ components:
       game: Game
       villagesOnMap: Villages on the map
       villagesOnMapDescription: Shows villages on an interactive map instead of a list of buttons.
+      daily: Daily reward
+      dailyDescription: See the login calendar and the countdown to the next box.
+      dailyOpen: Open
     ShortcutsSection:
       title: Keyboard shortcuts
       description: Bind a key to an item to use it in one move. Click the key, then press the new one.
@@ -3199,15 +3202,15 @@ components:
       waiting: Waiting for stock +{percent}%
   loginCalendar:
     Modal:
-      title: Login calendar
+      title: Daily reward
       intro: Come back every day to tick a box. A missed day costs nothing, the grid keeps your progress.
       streak: Streak
-      streakDays: '{n} d'
-      best: Best
+      streakDays: '{n} day in a row | {n} days in a row'
+      best: Best {n}
       day: Day {n}
-      today: Today
-      claim: Claim my reward
-      gained: 'Day {day}: {tier} box received'
+      today: Day {day} · {tier} box
+      claim: Claim my box
+      gained: '{tier} box received'
       open: Open the box
       later: Later
       next: Next reward tomorrow
@@ -3218,6 +3221,22 @@ components:
         rare: rare
         epic: epic
         legendary: legendary
+      pathLabel: 30-day calendar
+      msgBroken: 'Your streak dropped, but nothing is lost: the calendar keeps your place. Claim your box to relight the flame.'
+      msgFirst: 'Welcome! Come back every day: the box gets bigger every 5 days.'
+      msgHot: '{n} days in a row, you are on fire.'
+      msgStreak: "{n}-day streak, don't break it."
+      msgStarted: Streak started.
+      msgToday: 'Today: {tier} box!'
+      msgLeftOne: '{n} more day until the {tier} box (day {day}).'
+      msgLeftMany: '{n} more days until the {tier} box (day {day}).'
+      msgCycleEnd: Calendar complete, a new one starts tomorrow.
+      boxOf: '{tier} box'
+      claimedShort: claimed
+      ready: Ready to claim.
+      alreadyDone: Day {day} claimed
+      nextIn: Next box in
+      close: Close
   breeding:
     Composer:
       title: New breeding

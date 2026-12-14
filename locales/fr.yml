@@ -1957,6 +1957,9 @@ components:
       game: Jeu
       villagesOnMap: Villages sur la carte
       villagesOnMapDescription: Affiche les villages sur une carte interactive plutôt que sous forme de boutons.
+      daily: Récompense quotidienne
+      dailyDescription: Revoir le calendrier de connexion et le compte à rebours de la prochaine boîte.
+      dailyOpen: Voir
     ShortcutsSection:
       title: Raccourcis clavier
       description: Associez une touche à un objet pour l'utiliser en un geste. Cliquez sur la touche, puis appuyez sur la nouvelle.
@@ -3206,15 +3209,15 @@ components:
       waiting: En attente de stock +{percent} %
   loginCalendar:
     Modal:
-      title: Calendrier de connexion
+      title: Récompense du jour
       intro: 'Reviens chaque jour pour cocher une case. Un jour manqué ne fait rien perdre : la grille garde ta progression.'
       streak: Série
-      streakDays: '{n} j'
-      best: Record
+      streakDays: '{n} jour de suite | {n} jours de suite'
+      best: Record {n}
       day: Jour {n}
-      today: Aujourd'hui
-      claim: Récupérer ma récompense
-      gained: 'Jour {day} : boîte {tier} obtenue'
+      today: Jour {day} · Boîte {tier}
+      claim: Récupérer ma boîte
+      gained: Boîte {tier} obtenue
       open: Ouvrir la boîte
       later: Plus tard
       next: Prochaine récompense demain
@@ -3225,6 +3228,22 @@ components:
         rare: rare
         epic: épique
         legendary: légendaire
+      pathLabel: Calendrier de 30 jours
+      msgBroken: "Ta série est retombée, rien n'est perdu : le calendrier garde ta place. Récupère ta boîte pour relancer la flamme."
+      msgFirst: 'Bienvenue ! Reviens chaque jour : la boîte grossit tous les 5 jours.'
+      msgHot: '{n} jours de suite, tu es en feu.'
+      msgStreak: Série de {n} jours, ne la coupe pas.
+      msgStarted: Série lancée.
+      msgToday: Aujourd'hui, boîte {tier} !
+      msgLeftOne: Encore {n} jour avant la boîte {tier} (jour {day}).
+      msgLeftMany: Encore {n} jours avant la boîte {tier} (jour {day}).
+      msgCycleEnd: Calendrier terminé, un nouveau commence demain.
+      boxOf: boîte {tier}
+      claimedShort: récupéré
+      ready: Prête à être récupérée.
+      alreadyDone: Jour {day} récupéré
+      nextIn: Prochaine boîte dans
+      close: Fermer
   breeding:
     Composer:
       title: Nouvel élevage
