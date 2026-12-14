@@ -2294,6 +2294,25 @@ components:
   zone:
     MonsModal:
       title: '{zone} Shlagemons'
+      complete: Zone 100% complete
+      filters: Filters
+      empty: Nothing to show with this filter.
+      stat:
+        captured: Caught
+        shiny: Shiny
+        max: Rarity 100
+      filter:
+        all: All
+        missing: Missing
+        notShiny: Not shiny
+        notMax: Not rarity 100
+      badge:
+        captured: Caught
+        missing: Not caught yet
+        shiny: Owned in shiny
+        notShiny: Not owned in shiny
+        max: Rarity 100 reached
+        notMax: Rarity 100 not reached
     Stepper:
       prev: 'Previous zone: {zone}'
       next: 'Next zone: {zone}'
