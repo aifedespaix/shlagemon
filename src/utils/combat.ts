@@ -3,6 +3,9 @@ import { shlagemonTypes } from '~/data/shlagemons-type'
 import { baseStats, levelBoost } from '~/utils/dexFactory'
 import { BASE_CRIT_CHANCE } from '~/utils/implants'
 
+/** Niveau au-delà duquel le tempo de combat ne grandit plus. */
+export const TEMPO_MAX_LEVEL = 100
+
 /**
  * Tempo des combats selon le niveau de l'ennemi.
  *
@@ -18,12 +21,53 @@ import { BASE_CRIT_CHANCE } from '~/utils/implants'
  * perdue et le poids de la rareté, des types et des bonus ne changent pas :
  * seule la durée raccourcit.
  *
+ * Le tempo est plafonné au niveau 100 : au-delà, la formule croît en 1,04^niveau
+ * (×32 au niveau 150) et transformerait chaque coup en one-shot. Le plafond
+ * garde les durées de combat raisonnables pour les ennemis de niveau > 100.
+ *
  * @param level - Niveau de l'ennemi (le niveau « de la zone »).
  */
 export function combatTempo(level: number): number {
   const ref = baseStats.defense
-  const defenseAt = (lvl: number) => ref * levelBoost(Math.max(1, lvl))
+  const defenseAt = (lvl: number) => ref * levelBoost(Math.min(TEMPO_MAX_LEVEL, Math.max(1, lvl)))
   return (100 + defenseAt(level)) / (100 + defenseAt(1))
+}
+
+/** Plafond du multiplicateur « boss » (ancienne constante fixe du labo). */
+export const BOSS_MULTIPLIER_MAX = 22
+/** Nombre de coups visé pour que le joueur vienne à bout du boss. */
+export const BOSS_TARGET_HITS_TO_KILL = 10
+/** Le boss ne doit jamais tuer le joueur en moins de coups que ça. */
+export const BOSS_MIN_HITS_TO_DIE = 3
+
+/**
+ * Multiplicateur de dégâts d'un combat de boss (légendaire du labo), appliqué
+ * aux deux camps, dérivé de la puissance relative des deux Shlagémon.
+ *
+ * Il est choisi pour que le joueur ait besoin d'environ `BOSS_TARGET_HITS_TO_KILL`
+ * coups, sans que le boss puisse tuer en moins de `BOSS_MIN_HITS_TO_DIE` coups
+ * (jamais de one-shot, dans un sens comme dans l'autre). Un boss bien plus
+ * fort que le joueur fait donc mal sans le tuer d'un coup, un boss plus faible
+ * reste un combat un peu plus long. Borné entre 1 et `BOSS_MULTIPLIER_MAX`.
+ *
+ * @param playerHit - Dégâts moyens d'un coup du joueur (tempo compris).
+ * @param enemyHit - Dégâts moyens d'un coup du boss (tempo compris).
+ * @param playerMaxHp - PV max du joueur.
+ * @param enemyMaxHp - PV max du boss.
+ */
+export function bossDamageMultiplier(
+  playerHit: number,
+  enemyHit: number,
+  playerMaxHp: number,
+  enemyMaxHp: number,
+): number {
+  const toKill = playerHit > 0
+    ? enemyMaxHp / (playerHit * BOSS_TARGET_HITS_TO_KILL)
+    : BOSS_MULTIPLIER_MAX
+  const toSurvive = enemyHit > 0
+    ? playerMaxHp / (enemyHit * BOSS_MIN_HITS_TO_DIE)
+    : BOSS_MULTIPLIER_MAX
+  return Math.min(BOSS_MULTIPLIER_MAX, Math.max(1, Math.min(toKill, toSurvive)))
 }
 
 /**

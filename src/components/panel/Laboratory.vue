@@ -14,8 +14,11 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
+import { duelHits } from '~/utils/battleDifficulty'
+import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { recallFinaleHp, resetFinaleHpMemory, storeFinaleHp } from '~/utils/finaleHpMemory'
+import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
@@ -125,9 +128,9 @@ const finaleHpMemory = reactive<Record<string, number>>({})
 const shouldLaunchFinale = ref(false)
 /**
  * Legendary and elite laboratory encounters hit significantly harder to reinforce their boss status.
- * The damage multiplier mirrors the finale's bespoke scaling but with its own tuning.
+ * The damage multiplier is derived from the relative power of both Shlagémon (see `bossDamageMultiplier`).
  */
-const laboratoryLegendaryDamageMultiplier = 22
+const legendaryDamageMultiplier = ref(1)
 const finaleDamageMultiplier = 123
 const finaleEnemyLevel = 200
 const finaleEnemyRarity = 666
@@ -889,6 +892,25 @@ function startLegendaryBattle() {
     enemy.rarity = Math.max(enemy.rarity, 100)
   enemy.hpCurrent = enemy.hp
   enemy.captureProfile = 'legendary'
+  const { playerHit, enemyHit } = duelHits({
+    player: {
+      attack: dex.effectiveAttack(player),
+      defense: dex.effectiveDefense(player),
+      types: player.base.types.map(type => type.id),
+      shiny: player.isShiny,
+      critChance: implantCritChance(player.implants?.crit),
+    },
+    enemy: {
+      attack: enemy.attack,
+      defense: enemy.defense,
+      types: enemy.base.types.map(type => type.id),
+      shiny: enemy.isShiny,
+    },
+    globalBonus: 1 + dex.bonusPercent / 100,
+    musicBonus: 1,
+    tempo: combatTempo(enemy.lvl),
+  })
+  legendaryDamageMultiplier.value = bossDamageMultiplier(playerHit, enemyHit, dex.maxHp(player), enemy.hp)
   legendaryEnemy.value = enemy
   legendaryState.value = 'battle'
   laboratory.setLegendaryBattleActive(true)
@@ -1018,7 +1040,7 @@ const ui = useUIStore()
               :player="activePlayer"
               :enemy="legendaryEnemy"
               :force-show-owned-ball="true"
-              :damage-multiplier="laboratoryLegendaryDamageMultiplier"
+              :damage-multiplier="legendaryDamageMultiplier"
               @end="onLegendaryBattleEnd"
               @capture="onLegendaryCapture"
             >
