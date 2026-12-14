@@ -4,6 +4,7 @@ import { BOX_CAPS, BOX_DAY_CAP, BOX_PRICES, BOX_TIERS } from '~/utils/casino/eco
 
 /** Boîtes vendues au guichet : prix en jetons, quotas du jour affichés. */
 defineEmits<{ (e: 'goCounter'): void }>()
+const sfx = usePcSfx()
 const casino = useCasinoStore()
 const { t } = useI18n()
 casino.rollDay()
@@ -16,8 +17,13 @@ const TONES: Record<CasinoBoxTier, string> = {
 const last = ref<CasinoBoxTier | null>(null)
 
 function buy(tier: CasinoBoxTier) {
-  if (casino.buyBox(tier))
+  if (casino.buyBox(tier)) {
     last.value = tier
+    sfx.play('czBuy')
+  }
+  else {
+    sfx.play('czDeny')
+  }
 }
 </script>
 
@@ -56,7 +62,7 @@ function buy(tier: CasinoBoxTier) {
         >
           {{ casino.boxLeft(tier) === 0 ? t('components.casino.Boxes.soldOut') : t('components.casino.Boxes.buy') }}
         </UiButton>
-        <UiButton v-else variant="outline" @click="$emit('goCounter')">
+        <UiButton v-else variant="outline" @click="sfx.play('czDeny'); $emit('goCounter')">
           {{ t('components.casino.Boxes.missing', { n: BOX_PRICES[tier] - casino.chips }) }}
         </UiButton>
       </article>

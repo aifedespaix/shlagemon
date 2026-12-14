@@ -31,7 +31,8 @@ const stopped = ref([true, true, true])
 const result = ref<{ bet: number, payout: number } | null>(null)
 const held = ref(0)
 const strips = ref<HTMLElement[]>([])
-const lever = ref<HTMLElement | null>(null)
+const leverBall = ref<HTMLElement | null>(null)
+const leverRod = ref<HTMLElement | null>(null)
 const lights = ref(0)
 
 const shown = computed(() => casino.chips - held.value)
@@ -127,11 +128,18 @@ async function spin() {
   stopped.value = [false, false, false]
   sfx.play('slotLever')
   startLights()
-  void animateTo(lever.value, [
-    { transform: 'rotate(0deg)' },
-    { transform: 'rotate(70deg)', offset: 0.25 },
-    { transform: 'rotate(0deg)' },
-  ], { duration: 520 })
+  void animateTo(leverBall.value, [
+    { transform: 'translateY(0)' },
+    { transform: 'translateY(2.6rem)', offset: 0.3 },
+    { transform: 'translateY(2.6rem)', offset: 0.4 },
+    { transform: 'translateY(0)' },
+  ], { duration: 620, easing: 'ease-in-out' })
+  void animateTo(leverRod.value, [
+    { transform: 'scaleY(1)' },
+    { transform: 'scaleY(0.2)', offset: 0.3 },
+    { transform: 'scaleY(0.2)', offset: 0.4 },
+    { transform: 'scaleY(1)' },
+  ], { duration: 620, easing: 'ease-in-out' })
   await wait(220)
   if (!isMotionReduced()) {
     clearInterval(ticker)
@@ -164,7 +172,7 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
 <template>
   <div class="grid gap-3" lg="grid-cols-[23rem_1fr]">
     <!-- La machine -->
-    <div class="cabinet mx-auto max-w-sm w-full flex flex-col items-center gap-3 rounded-3xl p-3">
+    <div class="cabinet mx-auto max-w-sm w-full flex flex-col items-center self-start gap-3 rounded-3xl p-3">
       <div class="marquee w-full flex items-center justify-between gap-1 rounded-xl px-3 py-2">
         <span
           v-for="b in 5"
@@ -201,17 +209,18 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
           <div class="payline pointer-events-none" aria-hidden="true" />
         </div>
         <button
+          v-tooltip.left="canSpin ? t('components.casino.Slots.leverTip', { n: stake }) : ''"
           type="button"
-          class="lever-btn h-24 w-11 flex shrink-0 flex-col items-center justify-start disabled:opacity-50"
+          class="lever-btn h-28 w-14 flex shrink-0 flex-col items-center justify-end"
+          :class="{ 'lever-ready': canSpin }"
           :disabled="!canSpin"
-          :aria-label="t('components.casino.Slots.pull')"
+          :aria-label="t('components.casino.Slots.leverLabel', { n: stake })"
           @click="spin"
         >
-          <span ref="lever" class="lever block" style="transform-origin: 50% 100%">
-            <span class="lever-ball" />
-            <span class="lever-rod" />
-          </span>
-          <span class="lever-base" />
+          <span class="lever-slot" aria-hidden="true" />
+          <span ref="leverRod" class="lever-rod" aria-hidden="true" />
+          <span ref="leverBall" class="lever-ball" aria-hidden="true" />
+          <span class="lever-base" aria-hidden="true" />
         </button>
       </div>
 
@@ -234,6 +243,7 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
           {{ t('components.casino.Slots.insert') }}
         </template>
       </div>
+      <div class="tray" aria-hidden="true" />
     </div>
 
     <div class="flex flex-col gap-3">
@@ -257,9 +267,7 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <UiButton type="primary" class="min-h-12 px-6 text-base" :disabled="!canSpin" @click="spin">
-          {{ t('components.casino.Slots.spin', { n: stake }) }}
-        </UiButton>
+        <span class="text-sm font-semibold">{{ t('components.casino.Slots.pullHint', { n: stake }) }}</span>
         <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.casino.Slots.balance', { n: shown }) }}</span>
         <UiButton v-if="shown < stake && !spinning" size="sm" variant="tonal" @click="emit('goCounter')">
           {{ t('components.casino.Slots.noChips') }}
@@ -304,11 +312,18 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
 
 <style scoped>
 .cabinet {
-  background: #8f1d3f;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 22%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.14), transparent 12%, transparent 88%, rgb(0 0 0 / 0.14)), #8f1d3f;
   border: 4px solid #e8b23a;
+  box-shadow:
+    inset 0 0 0 2px #5e1029,
+    inset 0 0 0 4px rgb(232 178 58 / 0.35);
 }
 .marquee {
-  background: #5e1029;
+  background: linear-gradient(#6d1431, #5e1029);
+  border: 1px solid rgb(232 178 58 / 0.5);
 }
 .bulb {
   width: 0.6rem;
@@ -316,15 +331,38 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
   flex-shrink: 0;
   border-radius: 9999px;
   background: #7a2a43;
-  transition: background 0.1s;
+  box-shadow: 0 0 0 2px #4a0d20;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s;
 }
 .bulb-on {
   background: #ffd34d;
+  box-shadow:
+    0 0 0 2px #4a0d20,
+    0 0 8px 1px rgb(255 211 77 / 0.7);
 }
 .window {
   position: relative;
   background: #2a0a17;
   border: 3px solid #e8b23a;
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 0.6),
+    0 0 0 2px #5e1029;
+}
+.window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.09) 38%,
+    rgb(255 255 255 / 0.09) 52%,
+    transparent 52%
+  );
 }
 .window-win {
   border-color: #fff3b0;
@@ -333,7 +371,7 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
   background: #fdf6e3;
 }
 .reel-shade {
-  background: linear-gradient(#0000001f, #0000 28%, #0000 72%, #0000001f);
+  background: linear-gradient(#00000033, #0000 30%, #0000 70%, #00000033);
 }
 .strip-blur {
   filter: blur(1.4px);
@@ -347,35 +385,101 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
   background: #e5334a;
   opacity: 0.55;
 }
+/* La manivelle est le bouton de jeu : une vraie zone de 56 × 112 px à presser. */
 .lever-btn {
   position: relative;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.18);
+  border: 2px solid rgb(232 178 58 / 0.55);
+  padding-bottom: 0.25rem;
 }
-.lever {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.lever-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.lever-btn:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 2px;
+}
+.lever-slot {
+  position: absolute;
+  top: 0.4rem;
+  bottom: 1.4rem;
+  width: 0.9rem;
+  border-radius: 9999px;
+  background: #2a0a17;
+  box-shadow: inset 0 1px 3px #000;
 }
 .lever-ball {
-  width: 1.5rem;
-  height: 1.5rem;
+  position: absolute;
+  top: 0.35rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 9999px;
-  background: #e5334a;
+  background: radial-gradient(circle at 35% 30%, #ff7a8c 0 18%, #e5334a 19% 100%);
+  border: 2px solid #8f1d3f;
 }
 .lever-rod {
+  position: absolute;
+  top: 1.9rem;
+  bottom: 1.7rem;
   width: 0.5rem;
-  height: 3.2rem;
-  background: #d8dce2;
   border-radius: 0.25rem;
+  background: linear-gradient(90deg, #f1f3f6, #b6bcc6);
+  transform-origin: 50% 100%;
 }
 .lever-base {
-  width: 1.6rem;
-  height: 0.8rem;
-  border-radius: 0.4rem;
-  background: #e8b23a;
+  position: relative;
+  width: 2rem;
+  height: 0.9rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(#f3c75a, #c8932a);
+  border: 1px solid #8a5f10;
+}
+.lever-ready:hover .lever-ball {
+  background: radial-gradient(circle at 35% 30%, #ff9aa8 0 18%, #f0445b 19% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lever-ready .lever-ball {
+    animation: lever-halo 1.8s ease-in-out infinite;
+  }
+  .lever-ready .lever-rod {
+    animation: lever-nudge 1.8s ease-in-out infinite;
+  }
+}
+@keyframes lever-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 211 77 / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(255 211 77 / 0);
+  }
+}
+@keyframes lever-nudge {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.94);
+  }
+}
+.tray {
+  width: 70%;
+  height: 1.1rem;
+  border-radius: 0.4rem 0.4rem 0.9rem 0.9rem;
+  background: linear-gradient(#1a0610, #3a0d1f);
+  border: 2px solid #e8b23a;
+  box-shadow: inset 0 3px 5px rgb(0 0 0 / 0.7);
 }
 .lcd {
   background: #0c1a12;
   color: #5eea8a;
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.6),
+    0 0 0 2px #5e1029;
 }
 .lcd-jackpot {
   background: #ffd34d;

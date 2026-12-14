@@ -20,7 +20,13 @@ const ROOMS: { id: Room, icon: string }[] = [
   { id: 'slots', icon: 'i-mdi:slot-machine' },
   { id: 'blackjack', icon: 'i-mdi:cards-playing-spade' },
 ]
+const sfx = usePcSfx()
 const room = ref<Room>('counter')
+function go(r: Room) {
+  if (r !== room.value)
+    sfx.play('czTab')
+  room.value = r
+}
 const quip = ref('')
 const mood = ref<BernardPose>('welcome')
 const MOODS: Record<string, BernardPose> = {
@@ -161,7 +167,7 @@ onMounted(() => {
             :class="room === r.id
               ? 'border-amber-500 bg-emerald-800 text-amber-100'
               : 'border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 hover:border-amber-400'"
-            @click="room = r.id"
+            @click="go(r.id)"
           >
             <span :class="r.icon" class="h-5 w-5" aria-hidden="true" />
             {{ t(`components.panel.Casino.room.${r.id}`) }}
@@ -175,11 +181,11 @@ onMounted(() => {
             :aria-labelledby="`casino-tab-${room}`"
             class="shrink-0"
           >
-            <CasinoExchange v-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="room = 'boxes'" />
-            <CasinoBoxes v-else-if="room === 'boxes'" @go-counter="room = 'counter'" />
-            <CasinoRoulette v-else-if="room === 'roulette'" @result="onResult" @go-counter="room = 'counter'" />
-            <CasinoSlots v-else-if="room === 'slots'" @result="onResult" @go-counter="room = 'counter'" />
-            <CasinoBlackjack v-else @result="onResult" @go-counter="room = 'counter'" />
+            <CasinoExchange v-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="go('boxes')" />
+            <CasinoBoxes v-else-if="room === 'boxes'" @go-counter="go('counter')" />
+            <CasinoRoulette v-else-if="room === 'roulette'" @result="onResult" @go-counter="go('counter')" />
+            <CasinoSlots v-else-if="room === 'slots'" @result="onResult" @go-counter="go('counter')" />
+            <CasinoBlackjack v-else @result="onResult" @go-counter="go('counter')" />
           </section>
 
           <p class="text-center text-[11px] text-gray-500 leading-snug dark:text-gray-400">

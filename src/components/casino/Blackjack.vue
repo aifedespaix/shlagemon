@@ -177,6 +177,7 @@ async function stand() {
   if (busy.value || !playing.value)
     return
   busy.value = true
+  sfx.play('czTab')
   casino.bjStand()
   await reveal()
 }

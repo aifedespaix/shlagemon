@@ -1,5 +1,8 @@
 fr:
   pull: Tirer le levier
+  leverLabel: 'Tirer la manivelle (mise : {n} jetons)'
+  leverTip: 'Tire la manivelle : {n} jetons'
+  pullHint: 'Tire la manivelle pour miser {n} jetons'
   spinning: Les rouleaux tournent…
   won: 'GAGNÉ : {n} JETONS'
   lost: PERDU. REJOUEZ.
@@ -17,6 +20,9 @@ fr:
   odds: 'Trois rouleaux indépendants, les pourcentages sont la chance de chaque symbole. Retour moyen : {rtp} % de la mise. Mise de {min} à {max} jetons.'
 en:
   pull: Pull the lever
+  leverLabel: 'Pull the lever (stake: {n} chips)'
+  leverTip: 'Pull the lever: {n} chips'
+  pullHint: 'Pull the lever to stake {n} chips'
   spinning: The reels are spinning…
   won: 'WON: {n} CHIPS'
   lost: LOST. PLAY AGAIN.

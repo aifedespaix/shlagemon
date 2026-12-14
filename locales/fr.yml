@@ -3337,7 +3337,7 @@ components:
       double: Doubler
       deal: Distribuer ({n})
       again: Rejouer ({n})
-      againDouble: 'Mise ×2 ({n})'
+      againDouble: Mise ×2 ({n})
       stake: Mise
       noChips: 'Plus de jetons : aller au guichet'
       outcome:
@@ -3401,6 +3401,11 @@ components:
       wallet: Ce que j'ai
       worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
       toBoxes: Acheter une boîte
+      confirmDetail: '{n} {from} → {to} {unit}'
+      nothing: Rien à échanger pour l'instant
+      pickQty: Choisis une quantité
+      capReached: Plafond du jour atteint, reviens demain
+      all: 'Tout changer : +{n} jetons'
     Roulette:
       wheelAria: Roue de roulette américaine à 38 cases
       spinning: Rien ne va plus…
@@ -3436,7 +3441,7 @@ components:
       spinning: Les rouleaux tournent…
       won: 'GAGNÉ : {n} JETONS'
       lost: PERDU. REJOUEZ.
-      jackpot: 'JACKPOT ! {n} JETONS'
+      jackpot: JACKPOT ! {n} JETONS
       insert: INSÉREZ VOTRE MISE
       stake: Mise
       spin: Lancer ({n})
@@ -3448,6 +3453,9 @@ components:
       refund: mise rendue
       oddsTitle: Probabilités et gains
       odds: 'Trois rouleaux indépendants, les pourcentages sont la chance de chaque symbole. Retour moyen : {rtp} % de la mise. Mise de {min} à {max} jetons.'
+      leverLabel: 'Tirer la manivelle (mise : {n} jetons)'
+      leverTip: 'Tire la manivelle : {n} jetons'
+      pullHint: Tire la manivelle pour miser {n} jetons
   emmosuce:
     DonationModal:
       title: Choisir mes dons

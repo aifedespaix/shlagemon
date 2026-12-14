@@ -15,6 +15,8 @@ export type PcSfxKind
     | 'gChessMove' | 'gChessTake' | 'gCoin'
     | 'barClink'
     | 'slotLever' | 'slotTick' | 'slotStop' | 'slotWin' | 'slotJackpot' | 'slotLose'
+    | 'czTab' | 'czPick' | 'czStep' | 'czExchange' | 'czCashOut' | 'czBuy' | 'czDeny'
+    | 'rouSpin' | 'rouBall' | 'rouDrop' | 'rouSweep'
     | 'bjDeal' | 'bjFlip' | 'bjChip' | 'bjWin' | 'bjNatural' | 'bjPush' | 'bjLose'
     | 'stepA' | 'stepB'
 
@@ -449,6 +451,223 @@ const PLAYERS: Record<PcSfxKind, Player> = {
       d: 0.35,
       wave: 'triangle',
       g: 0.2,
+    })
+  },
+  // --- Casino : guichet, salles, roulette ---
+  // Changement d'onglet : petit « tic » de bois.
+  czTab: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.2)
+    note(ctx, o, {
+      at: 0,
+      f: hz(10),
+      to: hz(4),
+      d: 0.05,
+      wave: 'triangle',
+      g: 0.2,
+    })
+    sweep(ctx, o, 0, 0.03, 3500, 2000, 0.1)
+  },
+  // Choix d'une monnaie : deux jetons qui s'entrechoquent.
+  czPick: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.3)
+    note(ctx, o, {
+      at: 0,
+      f: hz(26),
+      d: 0.06,
+      wave: 'triangle',
+      g: 0.2,
+    })
+    note(ctx, o, {
+      at: 0.05,
+      f: hz(33),
+      d: 0.14,
+      wave: 'sine',
+      g: 0.18,
+    })
+    sweep(ctx, o, 0, 0.03, 5500, 3000, 0.1)
+  },
+  // Quantité qui change : cliquetis très discret, un peu aléatoire.
+  czStep: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.1)
+    note(ctx, o, {
+      at: 0,
+      f: hz(22 + Math.floor(Math.random() * 3)),
+      d: 0.03,
+      wave: 'triangle',
+      g: 0.1,
+    })
+    sweep(ctx, o, 0, 0.02, 4500, 3000, 0.06)
+  },
+  // Échange validé : tiroir-caisse (« ka-ching ») puis quelques pièces.
+  czExchange: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.4)
+    sweep(ctx, o, 0, 0.06, 2500, 900, 0.25)
+    note(ctx, o, {
+      at: 0.05,
+      f: 2093,
+      d: 0.09,
+      wave: 'triangle',
+      g: 0.22,
+    })
+    note(ctx, o, {
+      at: 0.12,
+      f: 3136,
+      d: 0.7,
+      wave: 'sine',
+      g: 0.22,
+    })
+    note(ctx, o, {
+      at: 0.12,
+      f: 4186,
+      d: 0.5,
+      wave: 'sine',
+      g: 0.08,
+    })
+    for (let i = 0; i < 5; i++) {
+      note(ctx, o, {
+        at: 0.35 + i * 0.065,
+        f: hz(29 + (i % 3) * 2),
+        d: 0.09,
+        wave: 'triangle',
+        g: 0.13,
+      })
+    }
+  },
+  // Encaissement des jetons : caisse plus pleine, pluie de pièces qui tombent dans un plateau.
+  czCashOut: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 2.2)
+    sweep(ctx, o, 0, 0.07, 2200, 800, 0.3)
+    note(ctx, o, {
+      at: 0.06,
+      f: 1568,
+      d: 0.1,
+      wave: 'triangle',
+      g: 0.24,
+    })
+    note(ctx, o, {
+      at: 0.14,
+      f: 2349,
+      d: 0.9,
+      wave: 'sine',
+      g: 0.24,
+    })
+    note(ctx, o, {
+      at: 0.14,
+      f: 3136,
+      d: 0.7,
+      wave: 'sine',
+      g: 0.1,
+    })
+    for (let i = 0; i < 14; i++) {
+      note(ctx, o, {
+        at: 0.4 + i * 0.07 + Math.random() * 0.03,
+        f: hz(27 + Math.floor(Math.random() * 9)),
+        d: 0.1,
+        wave: 'triangle',
+        g: 0.12,
+      })
+      sweep(ctx, o, 0.4 + i * 0.07, 0.03, 5000, 3000, 0.05)
+    }
+  },
+  // Boîte achetée : froissement de papier cadeau et « ding ».
+  czBuy: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1)
+    sweep(ctx, o, 0, 0.18, 1500, 5000, 0.22, 0.6)
+    note(ctx, o, {
+      at: 0.2,
+      f: hz(15),
+      d: 0.35,
+      wave: 'sine',
+      g: 0.25,
+    })
+    note(ctx, o, {
+      at: 0.3,
+      f: hz(22),
+      d: 0.45,
+      wave: 'sine',
+      g: 0.2,
+    })
+  },
+  // Refus (pas assez, plafond atteint) : « bonk » sourd à deux temps.
+  czDeny: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.5)
+    note(ctx, o, {
+      at: 0,
+      f: hz(-8),
+      to: hz(-14),
+      d: 0.12,
+      wave: 'square',
+      g: 0.12,
+    })
+    note(ctx, o, {
+      at: 0.11,
+      f: hz(-8),
+      to: hz(-16),
+      d: 0.18,
+      wave: 'square',
+      g: 0.12,
+    })
+  },
+  // Lancement de la roue : ventilateur de roue qui s'élance, bille lancée.
+  rouSpin: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.4)
+    sweep(ctx, o, 0, 1.2, 300, 1800, 0.14, 2.5)
+    note(ctx, o, {
+      at: 0,
+      f: 140,
+      to: 220,
+      d: 0.4,
+      wave: 'sine',
+      g: 0.12,
+    })
+  },
+  // Bille qui saute sur les cases : clac sec.
+  rouBall: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.15)
+    note(ctx, o, {
+      at: 0,
+      f: 1700 * (0.9 + Math.random() * 0.2),
+      to: 1100,
+      d: 0.03,
+      wave: 'square',
+      g: 0.07,
+    })
+    sweep(ctx, o, 0, 0.025, 6000, 3500, 0.08)
+  },
+  // Bille qui tombe dans sa case : trois rebonds qui s'espacent.
+  rouDrop: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.8)
+    ;[0, 0.09, 0.22].forEach((at, i) => {
+      note(ctx, o, {
+        at,
+        f: 1400 - i * 250,
+        to: 800,
+        d: 0.05,
+        wave: 'square',
+        g: 0.12 - i * 0.03,
+      })
+      sweep(ctx, o, at, 0.03, 5000, 2500, 0.12 - i * 0.03)
+    })
+    note(ctx, o, {
+      at: 0.3,
+      f: 130,
+      to: 80,
+      d: 0.12,
+      wave: 'sine',
+      g: 0.25,
+    })
+  },
+  // Jetons balayés (effacer / annuler tout).
+  rouSweep: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.4)
+    sweep(ctx, o, 0, 0.18, 4500, 1500, 0.2, 0.8)
+    note(ctx, o, {
+      at: 0.05,
+      f: hz(20),
+      to: hz(14),
+      d: 0.1,
+      wave: 'triangle',
+      g: 0.1,
     })
   },
   // --- Casino : blackjack ---

@@ -59,6 +59,8 @@ export const useCasinoStore = defineStore('casino', () => {
   const bj = ref<BlackjackHand | null>(null)
   const totalWagered = ref(0)
   const totalWon = ref(0)
+  /** Dernier échange fait au guichet : la salle s'ouvre dessus la fois suivante. */
+  const lastExchange = ref<{ side: string, qty: number } | null>(null)
 
   const level = computed(() => wild.highestWildLevel)
 
@@ -107,6 +109,7 @@ export const useCasinoStore = defineStore('casino', () => {
       return 0
     spend(currency, amount)
     chips.value += got
+    lastExchange.value = { side: currency, qty: amount }
     return got
   }
 
@@ -120,6 +123,7 @@ export const useCasinoStore = defineStore('casino', () => {
     chips.value -= count
     chipsToDollarsUsed.value += count
     game.addShlagidolar(dollars)
+    lastExchange.value = { side: 'chips', qty: count }
     return { chips: count, dollars }
   }
 
@@ -249,6 +253,7 @@ export const useCasinoStore = defineStore('casino', () => {
     bj.value = null
     totalWagered.value = 0
     totalWon.value = 0
+    lastExchange.value = null
   }
 
   return {
@@ -260,6 +265,7 @@ export const useCasinoStore = defineStore('casino', () => {
     bj,
     totalWagered,
     totalWon,
+    lastExchange,
     level,
     boxesToday,
     dollarCapLeft,
@@ -290,6 +296,7 @@ export const useCasinoStore = defineStore('casino', () => {
       'bj',
       'totalWagered',
       'totalWon',
+      'lastExchange',
     ],
   },
 })

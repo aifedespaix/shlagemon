@@ -3330,7 +3330,7 @@ components:
       double: Double
       deal: Deal ({n})
       again: Play again ({n})
-      againDouble: 'Double stake ({n})'
+      againDouble: Double stake ({n})
       stake: Stake
       noChips: 'Out of chips: go to the counter'
       outcome:
@@ -3394,6 +3394,11 @@ components:
       wallet: What I have
       worth: "Total value at today's rate: {v} Shlagidollars"
       toBoxes: Buy a box
+      confirmDetail: '{n} {from} → {to} {unit}'
+      nothing: Nothing to exchange yet
+      pickQty: Pick an amount
+      capReached: Daily cap reached, come back tomorrow
+      all: 'Change everything: +{n} chips'
     Roulette:
       wheelAria: American roulette wheel with 38 pockets
       spinning: No more bets…
@@ -3429,7 +3434,7 @@ components:
       spinning: The reels are spinning…
       won: 'WON: {n} CHIPS'
       lost: LOST. PLAY AGAIN.
-      jackpot: 'JACKPOT! {n} CHIPS'
+      jackpot: JACKPOT! {n} CHIPS
       insert: INSERT YOUR STAKE
       stake: Stake
       spin: Spin ({n})
@@ -3441,6 +3446,9 @@ components:
       refund: stake back
       oddsTitle: Odds and payouts
       odds: "Three independent reels, the percentages are each symbol's chance. Average return: {rtp}% of the stake. Stakes from {min} to {max} chips."
+      leverLabel: 'Pull the lever (stake: {n} chips)'
+      leverTip: 'Pull the lever: {n} chips'
+      pullHint: Pull the lever to stake {n} chips
   emmosuce:
     DonationModal:
       title: Choose my donations

@@ -31,6 +31,11 @@ fr:
   wallet: Ce que j'ai
   worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
   toBoxes: Acheter une boîte
+  confirmDetail: '{n} {from} → {to} {unit}'
+  nothing: Rien à échanger pour l'instant
+  pickQty: Choisis une quantité
+  capReached: Plafond du jour atteint, reviens demain
+  all: 'Tout changer : +{n} jetons'
 en:
   step1: What I give
   step2: How much
@@ -64,3 +69,8 @@ en:
   wallet: What I have
   worth: "Total value at today's rate: {v} Shlagidollars"
   toBoxes: Buy a box
+  confirmDetail: '{n} {from} → {to} {unit}'
+  nothing: Nothing to exchange yet
+  pickQty: Pick an amount
+  capReached: Daily cap reached, come back tomorrow
+  all: 'Change everything: +{n} chips'

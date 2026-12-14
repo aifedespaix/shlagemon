@@ -9,10 +9,12 @@ import {
   totalBet,
   WHEEL_ORDER,
 } from '~/utils/casino/roulette'
+import { isMotionReduced } from '~/utils/motion'
 
 /** Roulette américaine : vraie roue SVG qui tourne, table de paris multiples. */
 const emit = defineEmits<{ (e: 'result', payload: { bet: number, payout: number }): void, (e: 'goCounter'): void }>()
 const casino = useCasinoStore()
+const sfx = usePcSfx()
 const { t } = useI18n()
 
 const STEP = 360 / WHEEL_ORDER.length
@@ -40,8 +42,11 @@ function place(key: BetKey) {
   if (spinning.value)
     return
   const add = Math.min(chip.value, room.value, shown.value - bet.value)
-  if (add <= 0)
+  if (add <= 0) {
+    sfx.play('czDeny')
     return
+  }
+  sfx.play('bjChip')
   bets.value[key] = (bets.value[key] ?? 0) + add
   history.value.push(key)
   // on mémorise le montant réellement posé pour pouvoir l'annuler
@@ -52,6 +57,7 @@ function undo() {
   const amount = placed.value.pop()
   if (!key || !amount)
     return
+  sfx.play('czStep')
   const left = (bets.value[key] ?? 0) - amount
   if (left > 0)
     bets.value[key] = left
@@ -60,6 +66,8 @@ function undo() {
 }
 
 function clear() {
+  if (history.value.length)
+    sfx.play('rouSweep')
   bets.value = {}
   history.value = []
   placed.value = []
@@ -76,6 +84,7 @@ function again() {
     next[k] = v
     total += v
   }
+  sfx.play('bjChip')
   bets.value = next
   history.value = Object.keys(next) as BetKey[]
   placed.value = Object.values(next) as number[]
@@ -89,6 +98,8 @@ async function spin() {
   if (!res)
     return
   spinning.value = true
+  sfx.play('rouSpin')
+  const clacks = startBallClacks()
   lastPocket.value = null
   lastPayout.value = null
   // le solde affiché reste celui d'avant le tour moins la mise
@@ -125,12 +136,40 @@ async function spin() {
       easing: 'ease-in',
     }),
   ])
+  clacks()
+  sfx.play('rouDrop')
   wheel.value?.setAttribute('style', `transform: rotate(${to}deg); transform-origin: 0 0`)
   held.value = 0
   lastPocket.value = res.pocket
   lastPayout.value = { bet: res.bet, payout: res.payout }
   spinning.value = false
+  window.setTimeout(() => sfx.play(res.payout > res.bet
+    ? 'slotWin'
+    : res.payout > 0
+      ? 'bjPush'
+      : 'slotLose'), 450)
   emit('result', { bet: res.bet, payout: res.payout })
+}
+
+/** Cliquetis de la bille : de plus en plus espacés, comme la bille qui ralentit. Renvoie l'arrêt. */
+function startBallClacks() {
+  if (isMotionReduced())
+    return () => {}
+  let stopped = false
+  let timer = 0
+  const t0 = Date.now()
+  const loop = () => {
+    if (stopped)
+      return
+    const k = Math.min(1, (Date.now() - t0) / 5000)
+    sfx.play('rouBall')
+    timer = window.setTimeout(loop, 55 + k * k * 380)
+  }
+  timer = window.setTimeout(loop, 250)
+  return () => {
+    stopped = true
+    clearTimeout(timer)
+  }
 }
 
 const COLORS = { green: '#15803d', red: '#b91c1c', black: '#1f2937' } as const
@@ -165,10 +204,10 @@ function numCls(n: string) {
 </script>
 
 <template>
-  <div class="grid gap-3" lg="grid-cols-[18rem_1fr]">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[18rem_1fr]">
     <!-- La roue -->
-    <div class="flex flex-col items-center gap-2 rounded-2xl bg-emerald-900 p-3 text-amber-100">
-      <svg viewBox="-100 -100 200 200" class="max-w-72 w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
+    <div class="grid grid-cols-[5.5rem_1fr] min-w-0 items-center gap-x-3 gap-y-1 rounded-2xl bg-emerald-900 p-2 text-amber-100" lg="flex flex-col p-3 gap-2">
+      <svg viewBox="-100 -100 200 200" class="row-span-2 w-22 lg:max-w-72 lg:w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
         <circle r="98" fill="#3a2a1a" />
         <circle r="94" fill="#7f1d1d" />
         <g ref="wheel" style="transform-origin: 0 0">
@@ -201,14 +240,14 @@ function numCls(n: string) {
           <circle ref="ballDot" cx="0" cy="-84" r="3" fill="#f8fafc" stroke="#9ca3af" stroke-width="0.5" />
         </g>
       </svg>
-      <div class="min-h-14 w-full text-center" role="status" aria-live="polite">
+      <div class="min-h-10 w-full text-left lg:min-h-14 lg:text-center" role="status" aria-live="polite">
         <template v-if="spinning">
           <p class="text-sm">
             {{ t('components.casino.Roulette.spinning') }}
           </p>
         </template>
         <template v-else-if="lastPocket && lastPayout">
-          <p class="text-lg font-bold">
+          <p class="text-base font-bold lg:text-lg">
             {{ t('components.casino.Roulette.landed', { n: lastPocket }) }}
             <span class="ml-1 inline-block rounded px-2 text-white" :style="{ background: COLORS[pocketColor(lastPocket)] }">{{ lastPocket }}</span>
           </p>
@@ -222,52 +261,54 @@ function numCls(n: string) {
           {{ t('components.casino.Roulette.place') }}
         </p>
       </div>
-      <p class="text-xs opacity-80">
+      <p class="self-start text-xs opacity-80 lg:self-auto">
         {{ t('components.casino.Roulette.balance', { n: shown.toLocaleString() }) }}
       </p>
     </div>
 
     <!-- Le tapis -->
-    <div class="flex flex-col gap-2">
+    <div class="min-w-0 flex flex-col gap-2">
       <div class="overflow-x-auto rounded-2xl bg-emerald-800 p-2">
-        <div class="min-w-[34rem] flex flex-col gap-1 text-white">
-          <div class="flex gap-1">
-            <button
-              type="button"
-              class="cell bg-emerald-700"
-              style="width: 2.75rem"
-              :class="{ 'cell-on': stakeOn('n0') }"
-              :aria-label="t('components.casino.Roulette.betOn', { v: '0' })"
-              @click="place('n0')"
-            >
-              0
-              <i v-if="stakeOn('n0')" class="stake">{{ stakeOn('n0') }}</i>
-            </button>
-            <button
-              type="button"
-              class="cell bg-emerald-700"
-              style="width: 2.75rem"
-              :class="{ 'cell-on': stakeOn('n00') }"
-              :aria-label="t('components.casino.Roulette.betOn', { v: '00' })"
-              @click="place('n00')"
-            >
-              00
-              <i v-if="stakeOn('n00')" class="stake">{{ stakeOn('n00') }}</i>
-            </button>
-          </div>
-          <div v-for="(row, ri) in ROWS" :key="ri" class="flex gap-1">
-            <button
-              v-for="num in row"
-              :key="num"
-              type="button"
-              class="cell flex-1"
-              :class="[numCls(num), { 'cell-on': stakeOn(`n${num}`) }]"
-              :aria-label="t('components.casino.Roulette.betOn', { v: num })"
-              @click="place(`n${num}`)"
-            >
-              {{ num }}
-              <i v-if="stakeOn(`n${num}`)" class="stake">{{ stakeOn(`n${num}`) }}</i>
-            </button>
+        <div class="min-w-[21rem] flex flex-col gap-1 text-white" lg="min-w-[34rem]">
+          <div class="flex gap-1 lg:flex-col">
+            <div class="w-9 flex flex-col gap-1 lg:w-auto lg:flex-row">
+              <button
+                type="button"
+                class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
+                :class="{ 'cell-on': stakeOn('n0') }"
+                :aria-label="t('components.casino.Roulette.betOn', { v: '0' })"
+                @click="place('n0')"
+              >
+                0
+                <i v-if="stakeOn('n0')" class="stake">{{ stakeOn('n0') }}</i>
+              </button>
+              <button
+                type="button"
+                class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
+                :class="{ 'cell-on': stakeOn('n00') }"
+                :aria-label="t('components.casino.Roulette.betOn', { v: '00' })"
+                @click="place('n00')"
+              >
+                00
+                <i v-if="stakeOn('n00')" class="stake">{{ stakeOn('n00') }}</i>
+              </button>
+            </div>
+            <div class="min-w-0 flex flex-1 flex-col gap-1">
+              <div v-for="(row, ri) in ROWS" :key="ri" class="flex gap-1">
+                <button
+                  v-for="num in row"
+                  :key="num"
+                  type="button"
+                  class="cell flex-1"
+                  :class="[numCls(num), { 'cell-on': stakeOn(`n${num}`) }]"
+                  :aria-label="t('components.casino.Roulette.betOn', { v: num })"
+                  @click="place(`n${num}`)"
+                >
+                  {{ num }}
+                  <i v-if="stakeOn(`n${num}`)" class="stake">{{ stakeOn(`n${num}`) }}</i>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="flex gap-1">
             <button
@@ -300,37 +341,39 @@ function numCls(n: string) {
         </div>
       </div>
 
-      <!-- Jetons de mise -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-sm font-semibold">{{ t('components.casino.Roulette.chipLabel') }}</span>
-        <button
-          v-for="c in ROULETTE_CHIPS"
-          :key="c"
-          type="button"
-          class="min-h-11 min-w-11 border-2 rounded-full px-2 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-amber-500"
-          :class="chip === c ? 'border-amber-500 bg-emerald-800 text-amber-100' : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800'"
-          :aria-pressed="chip === c"
-          @click="chip = c"
-        >
-          {{ c }}
-        </button>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <UiButton type="primary" :disabled="spinning || bet < 1" @click="spin">
-          {{ t('components.casino.Roulette.spin', { n: bet }) }}
-        </UiButton>
-        <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="undo">
-          {{ t('components.casino.Roulette.undo') }}
-        </UiButton>
-        <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="clear">
-          {{ t('components.casino.Roulette.clear') }}
-        </UiButton>
-        <UiButton size="sm" variant="outline" :disabled="spinning || !Object.keys(lastBets).length" @click="again">
-          {{ t('components.casino.Roulette.again') }}
-        </UiButton>
-        <span class="ml-auto text-xs text-gray-600 dark:text-gray-300">
-          {{ t('components.casino.Roulette.limit', { bet, max: ROULETTE_MAX_ROUND }) }}
-        </span>
+      <div class="dock-r sticky bottom-0 z-10 flex flex-col gap-1.5 pb-1 pt-1.5" lg="static p-0 bg-transparent">
+        <!-- Jetons de mise -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="sr-only text-sm font-semibold lg:not-sr-only">{{ t('components.casino.Roulette.chipLabel') }}</span>
+          <button
+            v-for="c in ROULETTE_CHIPS"
+            :key="c"
+            type="button"
+            class="min-h-10 min-w-10 border-2 rounded-full px-2 text-sm font-bold transition lg:min-h-11 lg:min-w-11 focus-visible:outline-2 focus-visible:outline-amber-500"
+            :class="chip === c ? 'border-amber-500 bg-emerald-800 text-amber-100' : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800'"
+            :aria-pressed="chip === c"
+            @click="chip = c"
+          >
+            {{ c }}
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <UiButton type="primary" :disabled="spinning || bet < 1" @click="spin">
+            {{ t('components.casino.Roulette.spin', { n: bet }) }}
+          </UiButton>
+          <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="undo">
+            {{ t('components.casino.Roulette.undo') }}
+          </UiButton>
+          <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="clear">
+            {{ t('components.casino.Roulette.clear') }}
+          </UiButton>
+          <UiButton size="sm" variant="outline" :disabled="spinning || !Object.keys(lastBets).length" @click="again">
+            {{ t('components.casino.Roulette.again') }}
+          </UiButton>
+          <span class="ml-auto text-xs text-gray-600 dark:text-gray-300">
+            {{ t('components.casino.Roulette.limit', { bet, max: ROULETTE_MAX_ROUND }) }}
+          </span>
+        </div>
       </div>
       <p v-if="casino.chips < 1 && !spinning" class="text-sm">
         <UiButton size="sm" variant="tonal" @click="emit('goCounter')">
@@ -352,18 +395,41 @@ function numCls(n: string) {
 </template>
 
 <style scoped>
+.dock-r {
+  background: rgb(255 255 255 / 0.97);
+  border-top: 1px solid rgb(156 163 175 / 0.4);
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+:global(.dark) .dock-r {
+  background: rgb(17 24 39 / 0.97);
+}
+@media (min-width: 1024px) {
+  .dock-r {
+    background: none;
+    border-top: 0;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
 .cell {
   position: relative;
   display: flex;
-  min-height: 2.75rem;
+  min-height: 2.1rem;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
   border: 1px solid rgb(232 178 58 / 0.55);
   border-radius: 0.375rem;
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
+}
+@media (min-width: 1024px) {
+  .cell {
+    min-height: 2.75rem;
+    font-size: 0.8rem;
+  }
 }
 .cell:focus-visible {
   outline: 2px solid #e8b23a;
