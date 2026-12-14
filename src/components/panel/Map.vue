@@ -16,6 +16,7 @@ const travel = useZoneTravelStore()
 const accessibility = useAccessibilityStore()
 const reducedMotion = useReducedMotion()
 const { currentZoneId } = storeToRefs(zone)
+const ui = useUIStore()
 const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 
 function onSelect(id: ZoneId) {
@@ -76,33 +77,37 @@ useResizeObserver(root, ([entry]) => {
 </script>
 
 <template>
-  <div
-    ref="root"
-    class="relative w-full flex-1 overflow-hidden"
-    :style="travel.active ? { opacity: travel.fade } : undefined"
-  >
-    <LeafletMap ref="mapRef" @select="onSelect" />
-    <template v-if="travel.active">
-      <!-- A tap anywhere (or Escape) ends the trip at once. -->
-      <button
-        type="button"
-        class="travel-skip"
-        :aria-label="t('components.panel.Map.skipLabel')"
-        @click="travel.skip()"
-      />
-      <div class="travel-chip" role="status">
-        <span class="min-w-0 truncate opacity-60">{{ fromName }}</span>
-        <span class="i-carbon:arrow-right flex-none" aria-hidden="true" />
-        <span class="min-w-0 truncate">{{ toName }}</span>
-        <span v-if="stops > 1" class="travel-count">{{ stops }}</span>
-        <span class="sr-only">{{ t('components.panel.Map.travelling', { from: fromName, to: toName }) }}</span>
-      </div>
-      <span class="travel-note travel-paused">
-        <span class="i-carbon:pause-filled" aria-hidden="true" />
-        {{ t('components.panel.Map.paused') }}
-      </span>
-      <span class="travel-note travel-tap">{{ t('components.panel.Map.skip') }}</span>
-    </template>
+  <div class="min-h-0 w-full flex flex-1 flex-col">
+    <!-- Desktop: the same zone bar as in the scene stays at the top (no panel title), its map button lit. -->
+    <ZoneHeader v-if="!ui.isMobile" />
+    <div
+      ref="root"
+      class="relative w-full flex-1 overflow-hidden"
+      :style="travel.active ? { opacity: travel.fade } : undefined"
+    >
+      <LeafletMap ref="mapRef" @select="onSelect" />
+      <template v-if="travel.active">
+        <!-- A tap anywhere (or Escape) ends the trip at once. -->
+        <button
+          type="button"
+          class="travel-skip"
+          :aria-label="t('components.panel.Map.skipLabel')"
+          @click="travel.skip()"
+        />
+        <div class="travel-chip" role="status">
+          <span class="min-w-0 truncate opacity-60">{{ fromName }}</span>
+          <span class="i-carbon:arrow-right flex-none" aria-hidden="true" />
+          <span class="min-w-0 truncate">{{ toName }}</span>
+          <span v-if="stops > 1" class="travel-count">{{ stops }}</span>
+          <span class="sr-only">{{ t('components.panel.Map.travelling', { from: fromName, to: toName }) }}</span>
+        </div>
+        <span class="travel-note travel-paused">
+          <span class="i-carbon:pause-filled" aria-hidden="true" />
+          {{ t('components.panel.Map.paused') }}
+        </span>
+        <span class="travel-note travel-tap">{{ t('components.panel.Map.skip') }}</span>
+      </template>
+    </div>
   </div>
 </template>
 

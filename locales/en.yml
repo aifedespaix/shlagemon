@@ -2296,6 +2296,9 @@ components:
       mapAria: Open the map. {zone}, {sub}. Shortcut M
       progress: '{done} of {total} objectives done'
       enterVillage: Enter {village}
+      leaveVillage: Back to {zone}
+      closeMap: Close the map
+      escape: Esc
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map

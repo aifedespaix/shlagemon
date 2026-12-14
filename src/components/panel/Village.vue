@@ -15,7 +15,6 @@ const player = usePlayerStore()
 const interfaceStore = useInterfaceStore()
 const { t } = useI18n()
 const ui = useUIStore()
-const { doneCount, objectives } = useVillageProgress()
 const { showVillagesOnMap } = storeToRefs(interfaceStore)
 
 const mapRef = ref<InstanceType<typeof VillageMap> | null>(null)
@@ -146,7 +145,7 @@ function leaveVillage() {
     @exit="leaveVillage"
   >
     <!-- Desktop: same header as the fight. Mobile: the zone bar at the bottom, like in the fight. -->
-    <ZoneHeader v-if="!ui.isMobile" :progress="objectives.length ? { done: doneCount, total: objectives.length } : undefined" />
+    <ZoneHeader v-if="!ui.isMobile" />
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"

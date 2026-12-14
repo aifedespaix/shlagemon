@@ -17,8 +17,6 @@ const mainPanel = useMainPanelStore()
 const zoneStore = useZoneStore()
 /** Village recap: its name and the progress of the player there. */
 const isVillage = computed(() => !mainPanel.isBattle)
-/** Village or laboratory alone on screen: same zone bar as a fight, progress on the right. */
-const atVillage = computed(() => isVillage.value && layout.tools.length === 0)
 const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
 /** Game alone in a wild fight: the strip is the zone bar (travel only; captures and wins live in the scene's info band). */
@@ -128,16 +126,7 @@ const dragStyle = computed(() => swipe.dragging.value
   >
     <template v-if="isZone">
       <!-- Same bar in a fight, a village and a lab: back arrow far left, forward far right, name in the middle. -->
-      <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]">
-        <template #right>
-          <span v-if="atVillage && objectives.length" class="flex flex-none items-center gap-1.5 text-[11px]">
-            <span class="font-bold tabular-nums">{{ doneCount }}/{{ objectives.length }}</span>
-            <span class="h-1 w-8 flex-none overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-              <span class="block h-full rounded-full bg-emerald-500" :style="{ width: `${villagePercent}%` }" />
-            </span>
-          </span>
-        </template>
-      </ZoneStepper>
+      <ZoneStepper class="zone-stepper-bar min-w-0 text-[12px]" />
     </template>
     <template v-else-if="isVillage">
       <div class="side min-w-0 flex items-center gap-1.5 text-[12px]">

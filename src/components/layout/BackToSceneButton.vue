@@ -3,8 +3,8 @@
  * Desktop, map open: round button in the middle of the strip that closes the
  * map and brings the scene back (swords for the fight, a house for the
  * village). It is a little bigger than the strip so it stands out and sticks
- * out of it a bit. On hover or focus it only does a small pop; the label
- * lives in the tooltip.
+ * out of it a bit. On hover or focus it zooms in softly (no rotation); the
+ * label lives in the tooltip.
  */
 const props = defineProps<{ village?: boolean }>()
 const { t } = useI18n()
@@ -69,13 +69,13 @@ const aria = computed(() => props.village
 }
 @media (hover: hover) {
   .back-pill:hover {
-    transform: translate(-50%, -50%) scale(1.1);
+    transform: translate(-50%, -50%) scale(1.14);
     box-shadow:
       0 0 0 4px var(--back-ring, #f9fafb),
       0 6px 16px rgb(0 0 0 / 0.35);
   }
   .back-pill:hover .back-icon {
-    transform: rotate(-12deg) scale(1.08);
+    transform: scale(1.12);
   }
 }
 .back-pill:focus-visible {

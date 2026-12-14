@@ -544,6 +544,11 @@ useEventListener('keydown', (event) => {
   }
   if (event.ctrlKey || event.altKey)
     return
+  // Escape closes the map wherever the focus is (the panel's own keydown only hears it from inside).
+  if (event.key === 'Escape' && layout.mapOpen && !document.querySelector('[role="dialog"], dialog[open]')) {
+    layout.closeMap()
+    return
+  }
   const key = event.key.toLowerCase()
   if (key === 'm' && (layout.mapOpen || ui.displayZonePanel))
     layout.toggleMap()
@@ -597,7 +602,7 @@ useEventListener('keydown', (event) => {
         v-show="isToolVisible(tool)"
         :title-clickable="(inDeployedSidebar(tool) && sidebarPanels.length === 2) || (tool === 'dex' && dexFoldable)"
         :data-sidebar-flyout="isFlyout(tool) || undefined"
-        :title="toolMeta[tool].title"
+        :title="tool === 'map' && !isMobile ? undefined : toolMeta[tool].title"
         :collapsible="false"
         :is-locked="toolMeta[tool].locked"
         :badge="toolMeta[tool].badge"

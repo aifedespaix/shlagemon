@@ -10,8 +10,6 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
 const props = defineProps<{
   /** Hides the map button (when the host already offers one). */
   compact?: boolean
-  /** Village objectives done, shown in the button (second line + thin bar). */
-  progress?: { done: number, total: number }
 }>()
 const { t } = useI18n()
 const zone = useZoneStore()
@@ -19,51 +17,64 @@ const ui = useUIStore()
 const layout = useLayoutStore()
 const visit = useZoneVisitStore()
 const info = useZoneInfoStore()
-const { prev, next, busy, goPrev, goNext, village, enterVillage } = useZoneStepper()
-const { objectives: villageGoals, doneCount: villageDone } = useVillageProgress(village)
-/** Entering a village from its wild zone: a small button next to the zone button. */
-const villageProgress = computed(() => villageGoals.value.length
-  ? `${villageDone.value}/${villageGoals.value.length}`
-  : '')
-const villageLabel = computed(() => village.value
-  ? t('components.zone.Stepper.enterVillage', {
-      village: t(village.value.name),
+const { prev, next, busy, goPrev, goNext, village, enterVillage, leaveVillage } = useZoneStepper()
+const mapOpen = computed(() => layout.mapOpen)
+const inVillage = computed(() => zone.current.type === 'village')
+/**
+ * Village button, icon only: enters the village from its wild zone, and (on
+ * desktop) stays lit inside it to walk back out. Dimmed while the map is open.
+ */
+const showVillage = computed(() => !!village.value || (inVillage.value && !ui.isMobile))
+const villageLabel = computed(() => {
+  if (inVillage.value && zone.current.type === 'village') {
+    const home = zone.zones.find(z => z.id === (zone.current as { attachedTo?: string }).attachedTo)
+    return t('components.zone.Stepper.leaveVillage', {
+      zone: home
+        ? t(home.name)
+        : '',
     })
-  : '')
+  }
+  return village.value
+    ? t('components.zone.Stepper.enterVillage', {
+        village: t(village.value.name),
+      })
+    : ''
+})
 
 function goVillage(): void {
-  if (busy.value)
+  if (busy.value || mapOpen.value)
     return
   vibrate(HAPTIC.tick)
-  enterVillage()
+  if (inVillage.value)
+    leaveVillage()
+  else
+    enterVillage()
 }
 
 /** The arrows only show once a second zone is open. */
 const travelling = computed(() => info.hasMultipleZones)
 const newZones = computed(() => visit.newZoneCount)
-const hasProgress = computed(() => zone.current.type !== 'sauvage' && !!props.progress && props.progress.total > 0)
-const progressPercent = computed(() => hasProgress.value && props.progress
-  ? Math.min(100, Math.round((props.progress.done / props.progress.total) * 100))
-  : 0)
 /** Second line, always present so the stepper keeps the same height in a fight and in a village. */
 const levels = computed(() => zone.current.type === 'sauvage'
   ? `${zone.current.minLevel} - ${zone.current.maxLevel}`
-  : hasProgress.value && props.progress
-    ? `${t('components.zone.Stepper.village')} · ${props.progress.done}/${props.progress.total}`
-    : t('components.zone.Stepper.village'))
+  : t('components.zone.Stepper.village'))
 const mapTip = computed(() => {
+  if (mapOpen.value)
+    return `${t('components.zone.Stepper.closeMap')} (${t('components.zone.Stepper.escape')})`
   const base = `${t('components.zone.Stepper.openMapShort')} (M)`
   return newZones.value > 0
     ? `${base} · ${t('components.zone.Stepper.newZones', newZones.value)}`
     : base
 })
-const mapAria = computed(() => t('components.zone.Stepper.mapAria', {
-  zone: t(zone.current.name),
-  sub: levels.value,
-}))
+const mapAria = computed(() => mapOpen.value
+  ? t('components.zone.Stepper.closeMap')
+  : t('components.zone.Stepper.mapAria', {
+      zone: t(zone.current.name),
+      sub: levels.value,
+    }))
 const canMap = computed(() => ui.displayZonePanel && layout.canOpenMap)
 /** Desktop only: mobile keeps its own bar button. */
-const showMapButton = computed(() => canMap.value && !ui.isMobile && !props.compact)
+const showMapButton = computed(() => (canMap.value || mapOpen.value) && !ui.isMobile && !props.compact)
 
 const prevLabel = computed(() => prev.value
   ? t('components.zone.Stepper.prev', {
@@ -94,16 +105,17 @@ function step(direction: 'prev' | 'next'): void {
     goNext()
 }
 
-function openMap(): void {
-  if (!canMap.value)
+/** Same button opens and closes the map: the bar never changes while it is open. */
+function toggleMap(): void {
+  if (!canMap.value && !mapOpen.value)
     return
   vibrate(HAPTIC.tick)
-  layout.openMap()
+  layout.toggleMap()
 }
 </script>
 
 <template>
-  <div class="zone-stepper zs-bar min-w-0">
+  <div class="zone-stepper zs-bar min-w-0" :class="{ 'zs-small': ui.isMobile }">
     <!-- Far left: back. Far right: forward. The name sits in the middle, the little icons balance on each side of it. -->
     <button
       v-if="travelling"
@@ -123,62 +135,47 @@ function openMap(): void {
       <slot name="left" />
     </div>
 
-    <!-- Desktop: one button for the map and the zone name: icon, name + detail, shortcut. -->
+    <!-- Desktop: one button for the map and the zone name. While the map is open it stays in place, lit, with a cross. -->
     <button
       v-if="showMapButton"
       v-tooltip="mapTip"
       type="button"
       class="zs-merged"
+      :class="{ 'zs-on': mapOpen }"
       :aria-label="mapAria"
-      @click="openMap"
+      :aria-pressed="mapOpen"
+      @click="toggleMap"
     >
       <span class="relative flex-none">
-        <span class="i-carbon:map block text-base text-brand-ink" aria-hidden="true" />
-        <span v-if="newZones > 0" class="zs-dot" aria-hidden="true" />
+        <span :class="mapOpen ? 'i-carbon:close' : 'i-carbon:map'" class="zs-merged-icon block text-base" aria-hidden="true" />
+        <span v-if="newZones > 0 && !mapOpen" class="zs-dot" aria-hidden="true" />
       </span>
       <span class="min-w-0 flex flex-1 flex-col items-center leading-tight">
         <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
         <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
       </span>
-      <kbd class="zs-key" aria-hidden="true">M</kbd>
-      <span v-if="hasProgress" class="zs-progress" role="progressbar" :aria-valuenow="progress?.done" aria-valuemin="0" :aria-valuemax="progress?.total" :aria-label="t('components.zone.Stepper.progress', { done: progress?.done, total: progress?.total })">
-        <span class="block h-full bg-emerald-500" :style="{ width: `${progressPercent}%` }" />
-      </span>
+      <kbd class="zs-key" aria-hidden="true">{{ mapOpen ? t('components.zone.Stepper.escape') : 'M' }}</kbd>
     </button>
-    <component
-      :is="canMap ? 'button' : 'div'"
-      v-else
-      v-tooltip="canMap ? t('components.zone.Stepper.openMap') : undefined"
-      :type="canMap ? 'button' : undefined"
-      class="zs-where min-w-0 flex items-center justify-center gap-1.5 rounded-lg px-1.5"
-      :class="{ 'zs-link': canMap }"
-      :aria-label="canMap ? `${t(zone.current.name)}. ${t('components.zone.Stepper.openMap')}` : undefined"
-      @click="openMap"
-    >
-      <span v-if="canMap" class="relative flex-none">
-        <span class="i-carbon:map block text-sm opacity-70" aria-hidden="true" />
-        <span v-if="newZones > 0" v-tooltip="t('components.zone.Stepper.newZones', newZones)" class="zs-dot" :aria-label="t('components.zone.Stepper.newZones', newZones)" />
-      </span>
+    <!-- Mobile: the map lives on the bottom bar, so the name is just a centered label. -->
+    <div v-else class="zs-where min-w-0 flex items-center justify-center rounded-lg px-1.5">
       <span class="min-w-0 flex flex-col items-center leading-tight">
         <span class="max-w-full truncate font-bold">{{ t(zone.current.name) }}</span>
         <span v-if="levels" class="text-[0.85em] font-semibold tabular-nums opacity-75">{{ levels }}</span>
       </span>
-    </component>
+    </div>
 
     <div class="zs-side zs-right">
       <button
-        v-if="village"
+        v-if="showVillage"
         v-tooltip="villageLabel"
         type="button"
         class="zs-village"
-        :class="{ 'zs-off': busy }"
+        :class="{ 'zs-on': inVillage, 'zs-off': busy || mapOpen }"
         :aria-label="villageLabel"
-        :aria-disabled="busy"
+        :aria-disabled="busy || mapOpen"
         @click="goVillage"
       >
-        <span class="i-carbon:home block text-sm" aria-hidden="true" />
-        <span>{{ t('components.zone.Stepper.village') }}</span>
-        <span v-if="villageProgress" class="tabular-nums opacity-80">{{ villageProgress }}</span>
+        <span class="i-carbon:home block text-base" aria-hidden="true" />
       </button>
       <slot name="right" />
     </div>
@@ -201,25 +198,50 @@ function openMap(): void {
 
 <style scoped>
 .zs-village {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  display: grid;
+  place-items: center;
   flex: none;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--color-brand-ink, inherit);
-  background: color-mix(in srgb, currentColor 12%, transparent);
-  transition: background-color 0.15s;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: rgb(5 150 105);
+  background: rgb(5 150 105 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(5 150 105 / 0.4);
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 .zs-village:hover {
-  background: color-mix(in srgb, currentColor 22%, transparent);
+  background: rgb(5 150 105 / 0.28);
+}
+.zs-village:active {
+  transform: scale(0.92);
+}
+.zs-village.zs-on {
+  color: #fff;
+  background: rgb(5 150 105);
+  box-shadow: none;
 }
 .zs-village.zs-off {
-  opacity: 0.45;
+  opacity: 0.35;
   cursor: default;
+  pointer-events: none;
+}
+.zs-small .zs-village {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+:global(.dark .zs-village) {
+  color: rgb(52 211 153);
+  background: rgb(52 211 153 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(52 211 153 / 0.4);
+}
+:global(.dark .zs-village.zs-on) {
+  color: rgb(6 78 59);
+  background: rgb(52 211 153);
+  box-shadow: none;
 }
 .zs-step {
   position: relative;
@@ -248,9 +270,6 @@ function openMap(): void {
   .zs-step:not(.zs-off):hover {
     background: rgb(var(--brand-500) / 0.24);
   }
-  .zs-where.zs-link:hover {
-    background: rgb(var(--brand-500) / 0.1);
-  }
 }
 .zs-step:not(.zs-off):active {
   transform: scale(0.9);
@@ -259,8 +278,7 @@ function openMap(): void {
   opacity: 0.3;
   cursor: default;
 }
-.zs-step:focus-visible,
-.zs-where.zs-link:focus-visible {
+.zs-step:focus-visible {
   outline: 2px solid rgb(var(--brand-500));
   outline-offset: 1px;
 }
@@ -269,13 +287,10 @@ function openMap(): void {
   color: inherit;
   transition: background-color 0.15s ease;
 }
-.zs-where.zs-link {
-  cursor: pointer;
-}
 /* Arrows at the edges, name in the exact middle (both side columns share the leftover), icons balanced around it. */
 .zs-bar {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr) 2rem;
+  grid-template-columns: 2rem minmax(2rem, 1fr) minmax(0, max-content) minmax(2rem, 1fr) 2rem;
   align-items: center;
   column-gap: 0.375rem;
   width: 100%;
@@ -318,17 +333,21 @@ function openMap(): void {
     background: rgb(var(--brand-500) / 0.32);
   }
 }
+.zs-merged.zs-on {
+  color: #fff;
+  background: rgb(var(--brand-solid));
+  box-shadow: none;
+}
+.zs-merged.zs-on .zs-merged-icon,
+.zs-merged.zs-on .zs-key {
+  color: #fff;
+}
+.zs-merged.zs-on .zs-key {
+  background: rgb(255 255 255 / 0.25);
+}
 .zs-merged:focus-visible {
   outline: 2px solid rgb(var(--brand-500));
   outline-offset: 2px;
-}
-.zs-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgb(var(--brand-500) / 0.25);
 }
 .zs-key {
   padding: 0 0.3rem;

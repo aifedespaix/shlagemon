@@ -11,6 +11,9 @@ fr:
   progress: '{done} objectifs sur {total} accomplis'
   village: Village
   enterVillage: 'Entrer dans {village}'
+  leaveVillage: 'Retour à {zone}'
+  closeMap: Fermer la carte
+  escape: Échap
 en:
   prev: 'Previous zone: {zone}'
   next: 'Next zone: {zone}'
@@ -24,3 +27,6 @@ en:
   progress: '{done} of {total} objectives done'
   village: Village
   enterVillage: 'Enter {village}'
+  leaveVillage: 'Back to {zone}'
+  closeMap: Close the map
+  escape: Esc

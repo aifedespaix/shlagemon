@@ -123,16 +123,16 @@ describe('computeLayoutGrid — desktop', () => {
     expect(grid.placements.dex?.covered).toBe(false)
   })
 
-  it('keeps the HP in sight above the map during a wild fight', () => {
+  it('keeps the HP in sight under the map during a wild fight', () => {
     const grid = computeLayoutGrid(scene({
       breakpoint: 'desktop',
       scene: 'battle',
       tools: allTools,
       fightStrip: true,
     }))
-    expect(grid.rows).toBe('auto auto minmax(0, 1fr)')
-    expect(grid.placements.strip?.area).toBe('2 / 2 / 3 / 3')
-    expect(grid.placements.map?.area).toBe('3 / 2 / 4 / 3')
+    expect(grid.rows).toBe('auto minmax(0, 1fr) auto')
+    expect(grid.placements.strip?.area).toBe('3 / 2 / 4 / 3')
+    expect(grid.placements.map?.area).toBe('2 / 2 / 3 / 3')
     expect(grid.placements.inventory?.area).toBe('2 / 1 / 4 / 2')
   })
 

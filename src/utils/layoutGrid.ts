@@ -204,14 +204,15 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
   if (scene.showInfos)
     rows.push('auto')
   const top = rows.length + 1
-  // Fight running behind the map: a strip above the map keeps the HP in sight.
+  // The map starts right under the zone bar, exactly where the scene starts.
+  const bodyTop = top
+  rows.push(FULL_ROW)
+  // Fight running behind the map: a strip under the map keeps the HP in sight.
   const stripRow = scene.fightStrip && has('map')
-    ? top
+    ? rows.length + 1
     : null
   if (stripRow)
     rows.push('auto')
-  const bodyTop = rows.length + 1
-  rows.push(FULL_ROW)
   const end = rows.length + 1
 
   const raw: Partial<Record<LayoutPanelId, RawPlacement>> = {}
@@ -259,7 +260,7 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     raw.map = {
       rect: {
         rowStart: bodyTop,
-        rowEnd: end,
+        rowEnd: stripRow ?? end,
         ...span('center', 'center'),
       },
       layer: 'activity',
