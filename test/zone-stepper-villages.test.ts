@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { useZoneStepper } from '../src/composables/useZoneStepper'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useAccessibilityStore } from '../src/stores/accessibility'
+import { useLaboratoryStore } from '../src/stores/laboratory'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 import { useZoneStore } from '../src/stores/zone'
 import { useZoneProgressStore } from '../src/stores/zoneProgress'
@@ -42,5 +43,23 @@ describe('zone stepper and villages', () => {
     zone.setZone('village-veaux-du-gland')
     expect(stepper.village.value).toBeNull()
     expect(stepper.prev.value?.id).toBe('plaine-kekette')
+  })
+})
+
+describe('crater villages', () => {
+  it('lists the citadel, and the laboratory only once unlocked', () => {
+    const { zone, stepper } = setup()
+    const dex = useShlagedexStore()
+    dex.highestLevel = 100
+    zone.zones.filter(z => z.type === 'sauvage').forEach(z => useZoneProgressStore().defeatKing(z.id))
+    zone.setZone('cratere-des-legends')
+    const ids = () => stepper.villages.value.map(v => v.id)
+    expect(ids()).toContain('village-giga-schlag')
+    expect(ids()).not.toContain('laboratory')
+    useLaboratoryStore().unlock()
+    expect(ids()).toContain('laboratory')
+    zone.setZone('laboratory')
+    // sibling reachable straight from the laboratory
+    expect(ids()).toContain('village-giga-schlag')
   })
 })

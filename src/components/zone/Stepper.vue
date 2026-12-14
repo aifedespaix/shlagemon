@@ -17,38 +17,50 @@ const ui = useUIStore()
 const layout = useLayoutStore()
 const visit = useZoneVisitStore()
 const info = useZoneInfoStore()
-const { prev, next, busy, goPrev, goNext, village, enterVillage, leaveVillage } = useZoneStepper()
+const { prev, next, busy, goPrev, goNext, villages, goVillage, leaveVillage } = useZoneStepper()
 const mapOpen = computed(() => layout.mapOpen)
-const inVillage = computed(() => zone.current.type === 'village')
 /**
- * Village button, icon only: enters the village from its wild zone, and (on
- * desktop) stays lit inside it to walk back out. Dimmed while the map is open.
+ * Village buttons, icon only. From the wild zone: one square per open village
+ * (citadel on the right, laboratory on the left, so the bar stays balanced).
+ * Inside a village the current one stays lit to walk back out (desktop), and
+ * its sibling jumps straight over. Dimmed while the map is open.
  */
-const showVillage = computed(() => !!village.value || (inVillage.value && !ui.isMobile))
-const villageLabel = computed(() => {
-  if (inVillage.value && zone.current.type === 'village') {
-    const home = zone.zones.find(z => z.id === (zone.current as { attachedTo?: string }).attachedTo)
-    return t('components.zone.Stepper.leaveVillage', {
-      zone: home
-        ? t(home.name)
-        : '',
+interface VillageButton { id: string, icon: string, label: string, on: boolean, side: 'left' | 'right' }
+const villageButtons = computed<VillageButton[]>(() => {
+  const home = zone.zones.find(z => z.id === (zone.current as { attachedTo?: string }).attachedTo)
+  return villages.value
+    .filter(v => !(ui.isMobile && v.id === zone.current.id))
+    .map((v) => {
+      const on = v.id === zone.current.id
+      const lab = !!v.requiresLaboratoryUnlock
+      return {
+        id: v.id,
+        icon: lab ? 'i-carbon:chemistry' : 'i-carbon:home',
+        label: on
+          ? t('components.zone.Stepper.leaveVillage', {
+              zone: home
+                ? t(home.name)
+                : '',
+            })
+          : t('components.zone.Stepper.enterVillage', {
+              village: t(v.name),
+            }),
+        on,
+        side: lab ? 'left' : 'right',
+      }
     })
-  }
-  return village.value
-    ? t('components.zone.Stepper.enterVillage', {
-        village: t(village.value.name),
-      })
-    : ''
 })
+const leftVillages = computed(() => villageButtons.value.filter(b => b.side === 'left'))
+const rightVillages = computed(() => villageButtons.value.filter(b => b.side === 'right'))
 
-function goVillage(): void {
+function pickVillage(b: VillageButton): void {
   if (busy.value || mapOpen.value)
     return
   vibrate(HAPTIC.tick)
-  if (inVillage.value)
+  if (b.on)
     leaveVillage()
   else
-    enterVillage()
+    goVillage(b.id)
 }
 
 /** The arrows only show once a second zone is open. */
@@ -132,6 +144,19 @@ function toggleMap(): void {
     <span v-else class="zs-prev" aria-hidden="true" />
 
     <div class="zs-side zs-left">
+      <button
+        v-for="b in leftVillages"
+        :key="b.id"
+        v-tooltip="b.label"
+        type="button"
+        class="zs-village"
+        :class="{ 'zs-on': b.on, 'zs-off': busy || mapOpen }"
+        :aria-label="b.label"
+        :aria-disabled="busy || mapOpen"
+        @click="pickVillage(b)"
+      >
+        <span :class="b.icon" class="block text-base" aria-hidden="true" />
+      </button>
       <slot name="left" />
     </div>
 
@@ -166,16 +191,17 @@ function toggleMap(): void {
 
     <div class="zs-side zs-right">
       <button
-        v-if="showVillage"
-        v-tooltip="villageLabel"
+        v-for="b in rightVillages"
+        :key="b.id"
+        v-tooltip="b.label"
         type="button"
         class="zs-village"
-        :class="{ 'zs-on': inVillage, 'zs-off': busy || mapOpen }"
-        :aria-label="villageLabel"
+        :class="{ 'zs-on': b.on, 'zs-off': busy || mapOpen }"
+        :aria-label="b.label"
         :aria-disabled="busy || mapOpen"
-        @click="goVillage"
+        @click="pickVillage(b)"
       >
-        <span class="i-carbon:home block text-base" aria-hidden="true" />
+        <span :class="b.icon" class="block text-base" aria-hidden="true" />
       </button>
       <slot name="right" />
     </div>

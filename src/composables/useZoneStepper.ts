@@ -5,7 +5,8 @@ import type { VillageZone, Zone } from '~/type/zone'
  * to reach them. Villages are not steps: a village hangs off its wild zone and
  * is entered with `enterVillage` (from the zone) and left with `leaveVillage`.
  * Inside a village, the arrows lead to the wild zones around its own zone.
- * The map stays for long trips and reaches everything, labs included.
+ * Sibling villages (citadel, laboratory) are reached from each other directly.
+ * The map stays for long trips.
  */
 export function useZoneStepper() {
   const zone = useZoneStore()
@@ -28,14 +29,16 @@ export function useZoneStepper() {
   const next = computed<Zone | null>(() => index.value >= 0 && index.value < wildZones.value.length - 1
     ? wildZones.value[index.value + 1]
     : null)
-  /** Open village of the current wild zone (the laboratory is only reached from the map). */
-  const village = computed<VillageZone | null>(() => {
-    if (zone.current.type !== 'sauvage')
-      return null
-    const found = accessibleZones.value.find((z): z is VillageZone =>
-      z.type === 'village' && z.attachedTo === zone.current.id && !z.requiresLaboratoryUnlock)
-    return found ?? null
-  })
+  /**
+   * Open villages hanging off the current wild zone (or off the one the player
+   * left from inside a village): the citadel, and the laboratory once unlocked.
+   */
+  const villages = computed<VillageZone[]>(() => accessibleZones.value.filter((z): z is VillageZone =>
+    z.type === 'village' && z.attachedTo === anchorId.value))
+  /** The main open village of the current wild zone (laboratory excluded). */
+  const village = computed<VillageZone | null>(() => zone.current.type !== 'sauvage'
+    ? null
+    : villages.value.find(z => !z.requiresLaboratoryUnlock) ?? null)
   /**
    * Moves are refused during an arena fight and for a short while after entering a wild zone.
    * The wait is skipped while a trip plays: steps then chain on the same map.
@@ -60,7 +63,10 @@ export function useZoneStepper() {
 
   return {
     village,
+    villages,
     enterVillage: () => go(village.value),
+    /** Goes straight to a village of the same wild zone (from the zone or from a sibling village). */
+    goVillage: (id: string) => go(villages.value.find(z => z.id === id) ?? null),
     leaveVillage,
     prev,
     next,
