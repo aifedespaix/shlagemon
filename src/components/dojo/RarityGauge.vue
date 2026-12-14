@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { rarityBoost } from '~/utils/dexFactory'
-import { MAX_RARITY } from '~/utils/dojo'
 
 /**
  * Jauge de rareté de 1 à 100, qui sert aussi de réglage : la partie pleine est
@@ -19,23 +18,26 @@ const props = defineProps<{
 
 const emit = defineEmits<{ (e: 'update:target', value: number): void }>()
 const { t, n } = useI18n()
+const MAX_RARITY = computed(() => useAnomalyStore().maxRarity)
 
 /** Largeur de la poignée en px : sert à aligner les remplissages sur son centre. */
 const THUMB = 24
 
 function pos(rarity: number): string {
-  const p = (Math.min(MAX_RARITY, Math.max(1, rarity)) - 1) / (MAX_RARITY - 1)
+  const p = (Math.min(MAX_RARITY.value, Math.max(1, rarity)) - 1) / (MAX_RARITY.value - 1)
   return `calc(${p * 100}% + ${(0.5 - p) * THUMB}px)`
 }
 
-const TICKS = [1, 50, 75, 90, 100] as const
+const TICKS = computed(() => MAX_RARITY.value > 100
+  ? [1, 50, 100, 150, 200]
+  : [1, 50, 75, 90, 100])
 
 const gain = computed(() => Math.max(0, props.target - props.current))
 
 function onInput(e: Event) {
   const el = e.target as HTMLInputElement
-  const floor = Math.min(MAX_RARITY, props.current + 1)
-  const next = Math.min(MAX_RARITY, Math.max(floor, Number(el.value)))
+  const floor = Math.min(MAX_RARITY.value, props.current + 1)
+  const next = Math.min(MAX_RARITY.value, Math.max(floor, Number(el.value)))
   el.value = String(next)
   emit('update:target', next)
 }

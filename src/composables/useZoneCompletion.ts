@@ -26,7 +26,7 @@ export function useZoneCompletion(zone: Zone) {
       return false
     return list.every((base) => {
       const mon = dex.shlagemons.find(m => m.base.id === base.id)
-      return mon?.rarity === 100
+      return (mon?.rarity ?? 0) >= 100
     })
   })
 
@@ -55,7 +55,7 @@ export function useZoneCompletion(zone: Zone) {
 
   /** Species of the zone owned at rarity 100. */
   const maxRarityCount = computed(() => (zone.shlagemons ?? [])
-    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.rarity === 100))
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.rarity >= 100))
     .length)
 
   const hasKing = computed(() => (zone.type === 'sauvage'

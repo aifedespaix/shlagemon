@@ -146,7 +146,7 @@ const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() 
       kind: 'new',
     }
   }
-  if (getCaptureInterest(mon, dex.shlagemons) === 'rarity') {
+  if (getCaptureInterest(mon, dex.shlagemons, useAnomalyStore().maxRarity) === 'rarity') {
     return {
       label: t('components.battle.Round.status.rarity'),
       kind: 'gold',
@@ -181,7 +181,7 @@ const {
 } = useBattleCore({
   createEnemy: () => props.enemy,
   tickDelay: () => props.tickDelay,
-  damageMultiplier: props.damageMultiplier,
+  damageMultiplier: () => props.damageMultiplier,
 })
 
 /** Time of the last fight start, used to hide the automatic full heal. */
@@ -191,7 +191,7 @@ const playerBar = computed<{ kind: InfoCardBarKind, value: number, label: string
   const mon = displayedPlayer.value
   if (!props.showXpBar)
     return { kind: 'none', value: 0, label: '' }
-  const value = mon.lvl >= 100
+  const value = mon.lvl >= useAnomalyStore().maxLevel
     ? 100
     : Math.min(100, mon.xp / xpForLevel(mon.lvl) * 100)
   return {

@@ -1,10 +1,11 @@
 import type { TypeName } from '~/type'
+import { ANOMALY_MAX_LEVEL } from '~/constants/progression'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { baseStats, levelBoost } from '~/utils/dexFactory'
 import { BASE_CRIT_CHANCE } from '~/utils/implants'
 
 /** Niveau au-delà duquel le tempo de combat ne grandit plus. */
-export const TEMPO_MAX_LEVEL = 100
+export const TEMPO_MAX_LEVEL = ANOMALY_MAX_LEVEL
 
 /**
  * Tempo des combats selon le niveau de l'ennemi.
@@ -21,9 +22,10 @@ export const TEMPO_MAX_LEVEL = 100
  * perdue et le poids de la rareté, des types et des bonus ne changent pas :
  * seule la durée raccourcit.
  *
- * Le tempo est plafonné au niveau 100 : au-delà, la formule croît en 1,04^niveau
- * (×32 au niveau 150) et transformerait chaque coup en one-shot. Le plafond
- * garde les durées de combat raisonnables pour les ennemis de niveau > 100.
+ * Le tempo suit le niveau jusqu'à 200 (×224) : sans lui, un combat 200 contre 200
+ * durerait des dizaines de minutes. Au-dessus du niveau 100, un ennemi plus
+ * fort que ton Shlagémon ne peut jamais le tuer en moins de 3 coups
+ * (`minHitsToDie`, voir `useBattleCore`).
  *
  * @param level - Niveau de l'ennemi (le niveau « de la zone »).
  */
@@ -33,6 +35,8 @@ export function combatTempo(level: number): number {
   return (100 + defenseAt(level)) / (100 + defenseAt(1))
 }
 
+/** Plancher du multiplicateur « boss » : sous 1 quand le tempo du niveau est déjà trop violent pour le joueur. */
+export const BOSS_MULTIPLIER_MIN = 0.05
 /** Plafond du multiplicateur « boss » (ancienne constante fixe du labo). */
 export const BOSS_MULTIPLIER_MAX = 22
 /** Nombre de coups visé pour que le joueur vienne à bout du boss. */
@@ -48,7 +52,7 @@ export const BOSS_MIN_HITS_TO_DIE = 3
  * coups, sans que le boss puisse tuer en moins de `BOSS_MIN_HITS_TO_DIE` coups
  * (jamais de one-shot, dans un sens comme dans l'autre). Un boss bien plus
  * fort que le joueur fait donc mal sans le tuer d'un coup, un boss plus faible
- * reste un combat un peu plus long. Borné entre 1 et `BOSS_MULTIPLIER_MAX`.
+ * reste un combat un peu plus long. Borné entre `BOSS_MULTIPLIER_MIN` et `BOSS_MULTIPLIER_MAX`.
  *
  * @param playerHit - Dégâts moyens d'un coup du joueur (tempo compris).
  * @param enemyHit - Dégâts moyens d'un coup du boss (tempo compris).
@@ -67,7 +71,7 @@ export function bossDamageMultiplier(
   const toSurvive = enemyHit > 0
     ? playerMaxHp / (enemyHit * BOSS_MIN_HITS_TO_DIE)
     : BOSS_MULTIPLIER_MAX
-  return Math.min(BOSS_MULTIPLIER_MAX, Math.max(1, Math.min(toKill, toSurvive)))
+  return Math.min(BOSS_MULTIPLIER_MAX, Math.max(BOSS_MULTIPLIER_MIN, Math.min(toKill, toSurvive)))
 }
 
 /**

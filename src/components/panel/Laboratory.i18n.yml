@@ -17,7 +17,7 @@ fr:
     progress: 'Anomalies analysées : {current}/{total}'
     active: Signature légendaire localisée !
   shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
-  finaleReward: "Duel final remporté : une boîte légendaire t'attend !"
+  finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
   wave:
     title: Vague d'astéroïdes
     progress: '{kills}/{target}'
@@ -90,7 +90,7 @@ en:
     progress: 'Analyzed anomalies: {current}/{total}'
     active: Legendary signature detected!
   shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
-  finaleReward: 'Final duel won: a legendary box awaits!'
+  finaleReward: 'Final boss defeated: a legendary box awaits!'
   wave:
     title: Asteroid wave
     progress: '{kills}/{target}'

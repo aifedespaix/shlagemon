@@ -61,7 +61,7 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
 
   const interest = computed<CaptureInterest | null>(() =>
     enemy.value
-      ? getCaptureInterest(enemy.value, dex.shlagemons)
+      ? getCaptureInterest(enemy.value, dex.shlagemons, useAnomalyStore().maxRarity)
       : null,
   )
 

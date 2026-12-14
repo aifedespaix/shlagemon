@@ -22,7 +22,7 @@ const store = useShlagedexStore()
 const disease = useDiseaseStore()
 const multiExp = useMultiExpStore()
 
-const MAX_LEVEL = 100
+const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 
 const hp = computed(() => props.live
   ? props.live().hp
@@ -31,7 +31,7 @@ const hpMax = computed(() => props.live
   ? props.live().maxHp
   : props.mon.hp)
 const xpMax = computed(() => xpForLevel(props.mon.lvl))
-const isMaxLevel = computed(() => props.mon.lvl >= MAX_LEVEL)
+const isMaxLevel = computed(() => props.mon.lvl >= MAX_LEVEL.value)
 
 const isActive = computed(() => !!props.own && props.mon.id === store.activeShlagemon?.id)
 const isSick = computed(() => !!props.own && disease.active && isActive.value)

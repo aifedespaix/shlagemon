@@ -1,4 +1,5 @@
 import type { Ball, DexShlagemon } from '~/type'
+import { ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
 
 /**
  * Computes the capture chance for a given enemy and ball without applying randomness.
@@ -161,7 +162,11 @@ function ballLevelMultiplier(ball: Ball, level: number): number {
 }
 
 function rarityModifier(rarity: number): number {
-  const r = Math.min(100, Math.max(1, rarity))
+  const r = Math.min(ANOMALY_MAX_RARITY, Math.max(1, rarity))
+  if (r > BASE_MAX_RARITY) {
+    // Rareté d'anomalie : la chance continue de baisser, de ×0,25 (100) à ×0,10 (200).
+    return 0.25 - (r - BASE_MAX_RARITY) * 0.15 / (ANOMALY_MAX_RARITY - BASE_MAX_RARITY)
+  }
   return 1 - (r - 1) * 0.75 / 99
 }
 

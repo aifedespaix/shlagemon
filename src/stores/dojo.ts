@@ -42,11 +42,12 @@ export const useDojoStore = defineStore('dojo', () => {
   const byMonId = ref<Record<string, DojoTrainingJob | undefined>>({})
   const game = useGameStore()
   const dex = useShlagedexStore()
+  const anomaly = useAnomalyStore()
   const wildLevel = useWildLevelStore()
 
   /** Prix d'un entraînement, selon la meilleure zone débloquée. */
   function costFor(rarity: number, points: number): number {
-    return dojoCost(rarity, points, wildLevel.highestWildLevel)
+    return dojoCost(rarity, points, wildLevel.highestWildLevel, anomaly.maxRarity)
   }
   /** Current timestamp used to compute progress for running jobs. */
   const now = ref<number>(Date.now())
@@ -94,11 +95,11 @@ export const useDojoStore = defineStore('dojo', () => {
   }
 
   function startTraining(monId: string, fromRarity: number, points: number) {
-    if (points < 1 || fromRarity >= 100)
+    if (points < 1 || fromRarity >= anomaly.maxRarity)
       return { ok: false as const, reason: 'invalid_points' as const }
     if (isTraining(monId))
       return { ok: false as const, reason: 'already_training' as const }
-    const capped = Math.min(points, 100 - fromRarity)
+    const capped = Math.min(points, anomaly.maxRarity - fromRarity)
     if (capped < 1)
       return { ok: false as const, reason: 'invalid_points' as const }
     const cost = costFor(fromRarity, capped)
@@ -113,7 +114,7 @@ export const useDojoStore = defineStore('dojo', () => {
       endsAt: startedAt + capped * DOJO_POINT_DURATION_MS,
       fromRarity,
       points: capped,
-      targetRarity: Math.min(100, fromRarity + capped),
+      targetRarity: Math.min(anomaly.maxRarity, fromRarity + capped),
       paid: cost,
       status: 'running',
     }
@@ -138,7 +139,7 @@ export const useDojoStore = defineStore('dojo', () => {
       return false
     const mon = dex.shlagemons.find(m => m.id === monId)
     if (mon) {
-      mon.rarity = Math.min(100, job.targetRarity)
+      mon.rarity = Math.min(anomaly.maxRarity, job.targetRarity)
       applyStats(mon)
       applyCurrentStats(mon)
       mon.hpCurrent = dex.maxHp(mon)

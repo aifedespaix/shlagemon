@@ -22,7 +22,7 @@ const _props = defineProps({
   sortBy: { type: String as PropType<DexSort>, default: 'level' },
 })
 const emit = defineEmits(['click', 'activate'])
-const MAX_LEVEL = 100
+const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 const { t, locale } = useI18n()
 const { describe: describeActivity } = useShlagemonActivity()
 const activity = computed(() => _props.mon.busy
@@ -36,12 +36,12 @@ const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMemb
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
 /** Implant levels bought at the Giga-Usine, shown as a small cog badge. */
 const implants = computed(() => implantTotal(_props.mon.implants))
-const isLegendary = computed(() => _props.mon.rarity === 100)
+const isLegendary = computed(() => _props.mon.rarity >= 100)
 
 /** Progression d'XP vers le niveau suivant, 0–100 (barre pleine au niveau max, comme ailleurs). */
 const xpPercent = computed(() => {
   const { lvl, xp } = _props.mon
-  if (lvl >= MAX_LEVEL)
+  if (lvl >= MAX_LEVEL.value)
     return 100
   const max = xpForLevel(lvl)
   return max > 0

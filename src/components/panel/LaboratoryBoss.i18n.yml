@@ -1,0 +1,52 @@
+fr:
+  battle:
+    title: Boss final – Shlagédex chromatique
+    titleFinal: Boss final – Professeur Merdant
+    progress: 'Adversaire {current}/{total} · sauvegarde à {saved}'
+    speedOff: Vitesse ×1
+    speedOn: Vitesse ×2
+    standing: '{n} debout'
+  dialog:
+    intro:
+      step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
+      step2: 'Regarde-moi, je brille. J''ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file.'
+      step3: "Ils viendront un par un. Tu peux changer de Shlagémon quand tu veux, ton équipe prend le relais quand l'un tombe, et les potions sont permises des deux côtés. Je te soigne tous les vingt-cinq. Montre-moi que tu tiens."
+      start: Lancer le combat
+      next: Suivant
+    victory:
+      step1: "Je… je ne brille plus. Ça a lâché. La maladie reflue vers l'espace."
+      step2: "Mais le monde garde la marque : niveaux de 1 à 200, raretés jusqu'à 200. L'anomalie ne s'en ira pas."
+      step3: 'Les défis de complétion sont à toi, champion. Moi, je retourne à mes cultures. Sans brillant, cette fois.'
+      next: Continuer
+      end: Quitter l'arène
+    defeat:
+      step1: "Ils t'ont terrassé. Rien n'est perdu : je te remets au dernier point de sauvegarde et ton équipe est soignée."
+      step2: Monte tes raretés, charge tes potions, change de Shlagémon au bon moment, et reviens.
+      next: Continuer
+      retry: Je reviendrai
+en:
+  battle:
+    title: Final boss – Shiny Shlagedex
+    titleFinal: Final boss – Professor Merdant
+    progress: 'Opponent {current}/{total} · saved at {saved}'
+    speedOff: Speed ×1
+    speedOn: Speed ×2
+    standing: '{n} standing'
+  dialog:
+    intro:
+      step1: 'You finished the climb, so I can tell you: shiny was never a gift. That sparkle is a disease from space. And it caught me this morning.'
+      step2: "Look at me, I'm glowing. I infected the whole Shlagedex in my vats: every species, shiny, level 200, rarity 200. And me, at the end of the line."
+      step3: 'They come one at a time. Switch Shlagemon whenever you like, your team steps in when one falls, and potions are allowed on both sides. I heal you every twenty-five. Show me you can hold.'
+      start: Start the fight
+      next: Next
+    victory:
+      step1: "I… I'm not glowing anymore. It let go. The disease is flowing back to space."
+      step2: 'But the world keeps the mark: levels from 1 to 200, rarities up to 200. The anomaly will not leave.'
+      step3: "The completion challenges are yours, champion. I'm going back to my cultures. Without the sparkle, this time."
+      next: Continue
+      end: Leave the arena
+    defeat:
+      step1: "They took you down. Nothing is lost: I'm putting you back at the last save point and your team is healed."
+      step2: Raise your rarities, stock your potions, switch Shlagemon at the right time, and come back.
+      next: Continue
+      retry: I'll be back

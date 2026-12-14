@@ -61,6 +61,7 @@ const inventory = useInventoryStore()
 const ballStore = useBallStore()
 const audio = useAudioStore()
 const dex = useShlagedexStore()
+const anomaly = useAnomalyStore()
 const zoneStore = useZoneStore()
 const { t } = useI18n()
 
@@ -70,15 +71,19 @@ const { ball, ballCount, chance, needsBadge, tooWeak, neededBall, interest, satu
 
 /** Effet d'une capture sur l'exemplaire déjà possédé (doublon), sinon null. */
 const duplicate = computed(() => props.enemy
-  ? getDuplicateOutcome(props.enemy, dex.shlagemons)
+  ? getDuplicateOutcome(props.enemy, dex.shlagemons, anomaly.maxRarity)
   : null)
 /** Rappel discret dans l'infobulle : ce que coûte ou rapporte un doublon. */
 const duplicateHint = computed(() => {
   const outcome = duplicate.value
   if (!outcome)
     return ''
-  if (outcome.kind === 'rarity')
-    return t('components.battle.Capture.duplicate.rarity', { n: outcome.gain })
+  if (outcome.kind === 'rarity') {
+    const loss = Math.floor(outcome.gain * anomaly.levelLossPerRarity)
+    return loss > 0
+      ? t('components.battle.Capture.duplicate.rarity', { n: outcome.gain, loss })
+      : t('components.battle.Capture.duplicate.rarityFree', { n: outcome.gain })
+  }
   return t(`components.battle.Capture.duplicate.${outcome.kind}`)
 })
 

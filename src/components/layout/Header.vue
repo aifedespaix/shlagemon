@@ -14,6 +14,7 @@ const toggleDark = useToggle(isDark)
 const layout = useLayoutStore()
 const clickTimer = ref<Stoppable<[]> | null>(null)
 const audio = useAudioStore()
+const anomaly = useAnomalyStore()
 const { t } = useI18n()
 
 const headerId = 'main-header'
@@ -84,6 +85,13 @@ const pwaEnv = usePwaEnvironmentStore()
     <!-- Argent, niveau moyen, bonus et balles : lisibles d'un coup d'œil -->
     <PanelPlayerInfos v-if="layout.showInfos" compact />
     <div v-else class="flex-1" />
+
+    <span
+      v-if="anomaly.active"
+      class="text-2xs hidden shrink-0 border border-fuchsia-500 rounded-full px-2 text-fuchsia-500 font-bold tracking-wider uppercase sm:inline"
+    >
+      {{ t('components.layout.Header.anomaly') }}
+    </span>
 
     <nav class="flex shrink-0 items-center gap-0.5" :aria-label="t('components.layout.Header.actionsLabel')">
       <!-- Actions secondaires : en ligne dès `sm`, dans le menu « ⋯ » en dessous -->

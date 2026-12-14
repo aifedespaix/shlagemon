@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { duelHits } from './battleDifficulty'
-import { BOSS_MIN_HITS_TO_DIE, BOSS_MULTIPLIER_MAX, bossDamageMultiplier, combatTempo } from './combat'
+import { BOSS_MIN_HITS_TO_DIE, BOSS_MULTIPLIER_MAX, BOSS_MULTIPLIER_MIN, bossDamageMultiplier, combatTempo } from './combat'
 import { baseStats, levelBoost, statWithRarity } from './dexFactory'
 
 /** Coups nécessaires pour vaincre un ennemi de même niveau et même rareté. */
@@ -37,10 +37,14 @@ describe('combatTempo', () => {
   })
 })
 
-describe('combatTempo plafonné', () => {
-  it('ne grandit plus au-delà du niveau 100', () => {
-    expect(combatTempo(150)).toBe(combatTempo(100))
-    expect(combatTempo(200)).toBe(combatTempo(100))
+describe('combatTempo jusqu\'au niveau 200', () => {
+  it('continue de grandir au-delà du niveau 100', () => {
+    expect(combatTempo(150)).toBeGreaterThan(combatTempo(100))
+    expect(combatTempo(200)).toBeCloseTo(224, -1)
+  })
+
+  it('ne grandit plus au-delà du niveau 200', () => {
+    expect(combatTempo(300)).toBe(combatTempo(200))
   })
 })
 
@@ -82,7 +86,7 @@ function bossFight(playerLevel: number, bossLevel: number, playerAttackBonus = 1
 describe('bossDamageMultiplier', () => {
   it('niveau 100 contre 100 : combat de boss sans one-shot', () => {
     const { m, hitsToKill, hitsToDie } = bossFight(100, 100)
-    expect(m).toBeGreaterThanOrEqual(1)
+    expect(m).toBeGreaterThanOrEqual(BOSS_MULTIPLIER_MIN)
     expect(m).toBeLessThanOrEqual(BOSS_MULTIPLIER_MAX)
     expect(hitsToKill).toBeGreaterThan(2)
     expect(hitsToDie).toBeGreaterThanOrEqual(BOSS_MIN_HITS_TO_DIE - 1e-9)
@@ -101,9 +105,9 @@ describe('bossDamageMultiplier', () => {
     expect(hitsToDie).toBeGreaterThanOrEqual(BOSS_MIN_HITS_TO_DIE - 1e-9)
   })
 
-  it('reste dans [1, plafond] même avec des valeurs extrêmes', () => {
-    expect(bossDamageMultiplier(1, 1e9, 100, 1e9)).toBe(1)
-    expect(bossDamageMultiplier(1e9, 0, 100, 10)).toBe(1)
+  it('reste dans [plancher, plafond] même avec des valeurs extrêmes', () => {
+    expect(bossDamageMultiplier(1, 1e9, 100, 1e9)).toBe(BOSS_MULTIPLIER_MIN)
+    expect(bossDamageMultiplier(1e9, 0, 100, 10)).toBe(BOSS_MULTIPLIER_MIN)
     expect(bossDamageMultiplier(1, 1, 1e9, 1e9)).toBe(BOSS_MULTIPLIER_MAX)
     expect(bossDamageMultiplier(0, 0, 100, 100)).toBe(BOSS_MULTIPLIER_MAX)
   })

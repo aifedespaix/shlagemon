@@ -169,6 +169,8 @@ declare global {
   const useAchievementsStore: typeof import('./stores/achievements').useAchievementsStore
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
   const useAnimate: typeof import('@vueuse/core').useAnimate
+  const useAnomalySfx: typeof import('./composables/useAnomalySfx').useAnomalySfx
+  const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useAppStore: typeof import('./stores/app').useAppStore
   const useArenaStore: typeof import('./stores/arena').useArenaStore
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
@@ -285,6 +287,7 @@ declare global {
   const useFetch: typeof import('@vueuse/core').useFetch
   const useFileDialog: typeof import('@vueuse/core').useFileDialog
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
+  const useFinalBossStore: typeof import('./stores/finalBoss').useFinalBossStore
   const useFloatingNumbers: typeof import('./composables/useFloatingNumbers').useFloatingNumbers
   const useFocus: typeof import('@vueuse/core').useFocus
   const useFocusWithin: typeof import('@vueuse/core').useFocusWithin
@@ -831,6 +834,8 @@ declare module 'vue' {
     readonly useAchievementsStore: UnwrapRef<typeof import('./stores/achievements')['useAchievementsStore']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
+    readonly useAnomalySfx: UnwrapRef<typeof import('./composables/useAnomalySfx')['useAnomalySfx']>
+    readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
     readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>
@@ -947,6 +952,7 @@ declare module 'vue' {
     readonly useFetch: UnwrapRef<typeof import('@vueuse/core')['useFetch']>
     readonly useFileDialog: UnwrapRef<typeof import('@vueuse/core')['useFileDialog']>
     readonly useFileSystemAccess: UnwrapRef<typeof import('@vueuse/core')['useFileSystemAccess']>
+    readonly useFinalBossStore: UnwrapRef<typeof import('./stores/finalBoss')['useFinalBossStore']>
     readonly useFloatingNumbers: UnwrapRef<typeof import('./composables/useFloatingNumbers')['useFloatingNumbers']>
     readonly useFocus: UnwrapRef<typeof import('@vueuse/core')['useFocus']>
     readonly useFocusWithin: UnwrapRef<typeof import('@vueuse/core')['useFocusWithin']>

@@ -25,8 +25,12 @@ const classes = computed(() => {
   else if (props.rarity < 100) {
     unocss.push('bg-yellow-300 dark:bg-yellow-800')
   }
-  else {
+  else if (props.rarity === 100) {
     unocss.push('bg-yellow-300 dark:bg-yellow-800 rarity-max')
+  }
+  else {
+    // Au-delà de 100 : rareté d'anomalie, violette.
+    unocss.push('bg-fuchsia-300 dark:bg-fuchsia-800 rarity-max')
   }
   return unocss.join(' ')
 })

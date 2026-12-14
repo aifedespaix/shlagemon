@@ -1,0 +1,48 @@
+fr:
+  aria: Annonce de l'anomalie
+  captureLabel: Capture
+  last: Dernier Shlagémon du Shlagédex.
+  complete: Collection complète.
+  whoRadio: Professeur Merdant, par radio
+  whoMerdant: Professeur Merdant
+  whoSpread: Propagation
+  whoSprite: Pré de départ
+  radio: Bravo. Vraiment. Tu as bouché tous les trous de la région. Je… attends. Pourquoi est-ce que le scellé du labo clignote ?
+  lock: "Mairiousse. C'était le dernier verrou. Tant qu'il courait libre, la maladie restait là-haut. Le chromatique, ce n'est pas un cadeau : c'est une maladie de l'espace."
+  disease: Et elle vient de tomber sur la région.
+  spread: En quelques secondes, chaque zone est touchée.
+  change: Même le plus banal des Shlagémons n'est plus le même.
+  level: Niv. {n}
+  rarity: Rareté {n}
+  title: L'ANOMALIE
+  rule1: Niveaux de 1 à 200, dans toutes les zones
+  rule2: Rareté de 100 à 200
+  rule3: "Objectif : toute l'équipe niveau 200, rareté 200"
+  merdant: "Je… brille ? Moi aussi, alors. Monte-les tous à 200 et viens me voir au laboratoire quand tu seras prêt : tout le Shlagédex t'y attendra."
+  go: Compris
+  skip: Passer
+  badge: ANOMALIE ACTIVE
+en:
+  aria: Anomaly announcement
+  captureLabel: Capture
+  last: Last Shlagemon of the Shlagedex.
+  complete: Collection complete.
+  whoRadio: Professor Merdant, on the radio
+  whoMerdant: Professor Merdant
+  whoSpread: Spread
+  whoSprite: Starting meadow
+  radio: Well done. Truly. You plugged every hole in the region. I… wait. Why is the lab seal blinking?
+  lock: 'Mairiousse. It was the last lock. As long as it ran free, the disease stayed up there. Shiny is not a gift: it is a disease from space.'
+  disease: And it just fell on the region.
+  spread: Within seconds, every zone is touched.
+  change: Even the most ordinary Shlagemon is no longer the same.
+  level: Lv. {n}
+  rarity: Rarity {n}
+  title: THE ANOMALY
+  rule1: Levels from 1 to 200, in every zone
+  rule2: Rarity from 100 to 200
+  rule3: 'Goal: the whole team at level 200, rarity 200'
+  merdant: "I'm… glowing? Me too, then. Raise them all to 200 and come see me at the laboratory when you're ready: the whole Shlagedex will be waiting."
+  go: Got it
+  skip: Skip
+  badge: ANOMALY ACTIVE

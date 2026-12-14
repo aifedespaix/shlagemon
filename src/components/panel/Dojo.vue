@@ -2,12 +2,13 @@
 import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { glandhi } from '~/data/characters/glandhi'
-import { dojoDurationMs, dojoTrainingWins, MAX_RARITY } from '~/utils/dojo'
+import { dojoDurationMs, dojoTrainingWins } from '~/utils/dojo'
 
 const panel = useMainPanelStore()
 const dojo = useDojoStore()
 const game = useGameStore()
 const dex = useShlagedexStore()
+const MAX_RARITY = computed(() => useAnomalyStore().maxRarity)
 const busyIds = useBusyShlagemonIds()
 const { t, tm, locale } = useI18n()
 
@@ -18,13 +19,13 @@ const howOpen = ref(false)
 const target = ref(1)
 
 const current = computed(() => selected.value?.rarity ?? 1)
-const maxed = computed(() => current.value >= MAX_RARITY)
-const safeMax = computed(() => Math.max(0, MAX_RARITY - current.value))
+const maxed = computed(() => current.value >= MAX_RARITY.value)
+const safeMax = computed(() => Math.max(0, MAX_RARITY.value - current.value))
 const points = computed(() => maxed.value
   ? 0
   : Math.min(safeMax.value, Math.max(1, target.value - current.value)))
 const cost = computed(() => dojo.costFor(current.value, points.value))
-const wins = computed(() => dojoTrainingWins(current.value, points.value))
+const wins = computed(() => dojoTrainingWins(current.value, points.value, MAX_RARITY.value))
 const durationMin = computed(() => Math.round(dojoDurationMs(points.value) / 60_000))
 const endsAt = computed(() => new Date(dojo.now + dojoDurationMs(points.value)))
 const canStart = computed(() => Boolean(selected.value) && points.value >= 1 && cost.value <= game.shlagidolar)
@@ -124,12 +125,12 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
 
 function selectMon(mon: DexShlagemon) {
   selected.value = mon
-  target.value = Math.min(MAX_RARITY, mon.rarity + 1)
+  target.value = Math.min(MAX_RARITY.value, mon.rarity + 1)
   selectorOpen.value = false
 }
 
 function addPoints(n: number) {
-  target.value = Math.min(MAX_RARITY, current.value + n)
+  target.value = Math.min(MAX_RARITY.value, current.value + n)
 }
 
 function start() {

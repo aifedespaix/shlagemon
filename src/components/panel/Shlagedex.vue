@@ -62,7 +62,7 @@ function open(mon: DexShlagemon | null) {
   <UiModal
     v-model="showDetail"
     content-padding="none"
-    :golden-border="detailMon?.rarity === 100"
+    :golden-border="(detailMon?.rarity ?? 0) >= 100"
     @close="showDetail = false"
   >
     <ShlagemonDetail

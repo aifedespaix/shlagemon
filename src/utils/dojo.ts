@@ -1,4 +1,3 @@
-import { winValue } from './breeding'
 /**
  * Utilitaires du dojo de Glandhi : prix et effet de l'entraînement.
  *
@@ -8,10 +7,16 @@ import { winValue } from './breeding'
  * débloquée : monter un Shlagémon de 1 à 100 représente toujours le même
  * effort, quel que soit le moment où on le fait.
  */
+import { ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
+import { winValue } from './breeding'
 import { baseStats, rarityBoost, statWithRarity } from './dexFactory'
 
-/** Rareté maximale. */
-export const MAX_RARITY = 100
+/** Rareté maximale absolue (pendant l'anomalie) ; avant, le plafond du joueur est 100. */
+export const MAX_RARITY = ANOMALY_MAX_RARITY
+
+/** Victoires par point de 100 à 101, puis de plus en plus jusqu'à 200 (rareté d'anomalie). */
+export const DOJO_ANOMALY_WINS_FROM = 30
+export const DOJO_ANOMALY_WINS_TO = 60
 
 /** Durée d'un point d'entraînement, en millisecondes. */
 export const DOJO_POINT_DURATION_MS = 60_000
@@ -35,9 +40,14 @@ export const DOJO_REFERENCE_WILD_LEVEL = 85
  * @param rarity - Rareté avant le point.
  */
 export function dojoWinsForPoint(rarity: number): number {
-  const r = Math.min(MAX_RARITY - 1, Math.max(1, rarity))
+  if (rarity >= BASE_MAX_RARITY) {
+    // Rareté d'anomalie : montée linéaire, plus douce que la fin de la courbe classique.
+    const t = Math.min(1, (rarity - BASE_MAX_RARITY) / (ANOMALY_MAX_RARITY - BASE_MAX_RARITY))
+    return DOJO_ANOMALY_WINS_FROM + t * (DOJO_ANOMALY_WINS_TO - DOJO_ANOMALY_WINS_FROM)
+  }
+  const r = Math.min(BASE_MAX_RARITY - 1, Math.max(1, rarity))
   const ratio = DOJO_MAX_WINS_PER_POINT / DOJO_MIN_WINS_PER_POINT
-  return DOJO_MIN_WINS_PER_POINT * ratio ** ((r - 1) / (MAX_RARITY - 2))
+  return DOJO_MIN_WINS_PER_POINT * ratio ** ((r - 1) / (BASE_MAX_RARITY - 2))
 }
 
 /**
@@ -46,8 +56,8 @@ export function dojoWinsForPoint(rarity: number): number {
  * @param rarity - Rareté de départ.
  * @param points - Nombre de points visés.
  */
-export function dojoTrainingWins(rarity: number, points: number): number {
-  const k = Math.max(0, Math.min(Math.round(points), MAX_RARITY - rarity))
+export function dojoTrainingWins(rarity: number, points: number, maxRarity: number = BASE_MAX_RARITY): number {
+  const k = Math.max(0, Math.min(Math.round(points), maxRarity - rarity))
   let total = 0
   for (let i = 0; i < k; i++)
     total += dojoWinsForPoint(rarity + i)
@@ -65,8 +75,9 @@ export function dojoCost(
   rarity: number,
   points: number,
   highestWildLevel: number = DOJO_REFERENCE_WILD_LEVEL,
+  maxRarity: number = BASE_MAX_RARITY,
 ): number {
-  return Math.ceil(dojoTrainingWins(rarity, points) * winValue(highestWildLevel))
+  return Math.ceil(dojoTrainingWins(rarity, points, maxRarity) * winValue(highestWildLevel))
 }
 
 /** Durée d'un entraînement de `points` points, en millisecondes. */

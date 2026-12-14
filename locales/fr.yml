@@ -180,9 +180,10 @@ components:
       tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
       tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
       duplicate:
-        rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {n} niv.'
+        rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {loss} niv.'
         shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
         max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
+        rarityFree: 'Déjà possédé : rareté +{n}, sans perte de niveau'
       tip:
         capture: capture
         rarity: rareté
@@ -1071,6 +1072,7 @@ components:
       ariaLabel: En-tête
       actionsLabel: Actions de l'en-tête
       more: Plus d'actions
+      anomaly: Anomalie
     HomeFooter:
       rights: Sûrement quelques droits réservés.
       imageDisclaimer: La plupart des images sont générés par des IA qui volent le travail des artistes, désolé c'est parce-que je ne sais pas dessiner et que j'ai pas les moyen d'acheter des dessins.
@@ -1659,7 +1661,7 @@ components:
         label: ×{count}
         bonus: Combo · Shlagpur ×{multiplier}
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
-      finaleReward: "Duel final remporté : une boîte légendaire t'attend !"
+      finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
     Bar:
       title: Cybercafé
@@ -1840,6 +1842,32 @@ components:
         have: Tu en as {n} · +{bonus} points de bonus
         give: Donner
         done: Honoré
+    LaboratoryBoss:
+      battle:
+        title: Boss final – Shlagédex chromatique
+        titleFinal: Boss final – Professeur Merdant
+        progress: Adversaire {current}/{total} · sauvegarde à {saved}
+        speedOff: Vitesse ×1
+        speedOn: Vitesse ×2
+        standing: '{n} debout'
+      dialog:
+        intro:
+          step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
+          step2: "Regarde-moi, je brille. J'ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file."
+          step3: Ils viendront un par un. Tu peux changer de Shlagémon quand tu veux, ton équipe prend le relais quand l'un tombe, et les potions sont permises des deux côtés. Je te soigne tous les vingt-cinq. Montre-moi que tu tiens.
+          start: Lancer le combat
+          next: Suivant
+        victory:
+          step1: Je… je ne brille plus. Ça a lâché. La maladie reflue vers l'espace.
+          step2: "Mais le monde garde la marque : niveaux de 1 à 200, raretés jusqu'à 200. L'anomalie ne s'en ira pas."
+          step3: Les défis de complétion sont à toi, champion. Moi, je retourne à mes cultures. Sans brillant, cette fois.
+          next: Continuer
+          end: Quitter l'arène
+        defeat:
+          step1: "Ils t'ont terrassé. Rien n'est perdu : je te remets au dernier point de sauvegarde et ton équipe est soignée."
+          step2: Monte tes raretés, charge tes potions, change de Shlagémon au bon moment, et reviens.
+          next: Continuer
+          retry: Je reviendrai
   settings:
     AccessibilityTab:
       autoHide:
@@ -3593,6 +3621,31 @@ components:
         surplus: Au-delà de {n} exemplaires.
         wanted: 'Recherché : {qty} exemplaires = +{bonus} points de bonus.'
       capped: 'Plafond horaire : {n} points perdus.'
+  anomaly:
+    Reveal:
+      aria: Annonce de l'anomalie
+      captureLabel: Capture
+      last: Dernier Shlagémon du Shlagédex.
+      complete: Collection complète.
+      whoRadio: Professeur Merdant, par radio
+      whoMerdant: Professeur Merdant
+      whoSpread: Propagation
+      whoSprite: Pré de départ
+      radio: Bravo. Vraiment. Tu as bouché tous les trous de la région. Je… attends. Pourquoi est-ce que le scellé du labo clignote ?
+      lock: "Mairiousse. C'était le dernier verrou. Tant qu'il courait libre, la maladie restait là-haut. Le chromatique, ce n'est pas un cadeau : c'est une maladie de l'espace."
+      disease: Et elle vient de tomber sur la région.
+      spread: En quelques secondes, chaque zone est touchée.
+      change: Même le plus banal des Shlagémons n'est plus le même.
+      level: Niv. {n}
+      rarity: Rareté {n}
+      title: L'ANOMALIE
+      rule1: Niveaux de 1 à 200, dans toutes les zones
+      rule2: Rareté de 100 à 200
+      rule3: "Objectif : toute l'équipe niveau 200, rareté 200"
+      merdant: "Je… brille ? Moi aussi, alors. Monte-les tous à 200 et viens me voir au laboratoire quand tu seras prêt : tout le Shlagédex t'y attendra."
+      go: Compris
+      skip: Passer
+      badge: ANOMALIE ACTIVE
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -6741,6 +6794,10 @@ data:
       happy: "Happy hour au Bar : tournée d'ÉTRC pour tout le monde"
       news: 'Journal de 20 h : un reportage jette le doute sur la crypto'
       hangover: "22 h : la gueule de bois des investisseurs de l'apéro"
+  finalBoss:
+    merdant:
+      name: Professeur Merdant
+      description: Le savant du labo, contaminé par la maladie de l'espace. Il se bat comme un Shlagémon chromatique.
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -6911,6 +6968,7 @@ stores:
     released: '{name} a été relâché !'
     legendarySwitchLocked: Impossible de changer de Shlagémon pendant un combat légendaire.
     statsMerged: '{name} fusionne ses stats : seules les meilleures valeurs sont conservées !'
+    rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
   egg:
     toast:
       ready: Un œuf est prêt à éclore !

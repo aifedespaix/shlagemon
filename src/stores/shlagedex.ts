@@ -41,6 +41,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   const disease = useDiseaseStore()
   const equipment = useEquipmentStore()
   const laboratory = useLaboratoryStore()
+  const anomaly = useAnomalyStore()
   const baseMap = Object.fromEntries(allShlagemons.map(b => [b.id, b]))
   const newCount = computed(() => shlagemons.value.filter(m => m.isNew).length)
   cleanupEffects()
@@ -48,7 +49,19 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   // Vérifie chaque seconde si les effets ont expiré pour retirer icône et bonus
   useIntervalFn(cleanupEffects, 1000)
 
+  /** Niveaux perdus quand la rareté monte de `gain` points (plus doux pendant l'anomalie). */
+  function rarityLevelLoss(gain: number) {
+    return Math.floor(gain * anomaly.levelLossPerRarity)
+  }
+
   function rarityToastMessage(name: I18nKey, rarityGain: number, levelLoss: number) {
+    if (levelLoss <= 0) {
+      return i18n.global.t('stores.shlagedex.rarityGained', {
+        name: i18n.global.t(name),
+        rarityGain,
+        point: i18n.global.t('stores.shlagedex.point', rarityGain),
+      })
+    }
     const point = i18n.global.t('stores.shlagedex.point', rarityGain)
     const level = i18n.global.t('stores.shlagedex.level', levelLoss)
     return i18n.global.t('stores.shlagedex.rarityChanged', {
@@ -680,7 +693,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   async function gainXp(
     mon: DexShlagemon,
     amount: number,
-    maxLevel = 100,
+    maxLevel = anomaly.maxLevel,
     healPercent = 100,
     enemyLevel?: number,
   ): Promise<number> {
@@ -782,7 +795,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   ) {
     const existing = shlagemons.value.find(mon => mon.base.id === base.id)
     if (existing) {
-      if (existing.rarity >= 100) {
+      if (existing.rarity >= anomaly.maxRarity) {
         if (shiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
@@ -809,16 +822,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       )
       existing.captureCount += 1
       let rarityGain = 1
-      let levelLoss = 1
+      let levelLoss = rarityLevelLoss(1)
       if (incoming.rarity > existing.rarity) {
         rarityGain = incoming.rarity - existing.rarity
-        levelLoss = rarityGain
+        levelLoss = rarityLevelLoss(rarityGain)
         existing.rarity = incoming.rarity
       }
-      else if (existing.rarity < 100) {
+      else if (existing.rarity < anomaly.maxRarity) {
         existing.rarity += 1
       }
-      existing.rarity = Math.min(existing.rarity, 100)
+      existing.rarity = Math.min(existing.rarity, anomaly.maxRarity)
       maybePlayRaritySfx(existing, before)
       if (incoming.isShiny)
         existing.isShiny = true
@@ -884,7 +897,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         mergeLegendaryProfile(existing, enemy)
         return existing
       }
-      if (existing.rarity >= 100) {
+      if (existing.rarity >= anomaly.maxRarity) {
         if (enemy.isShiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
@@ -904,16 +917,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       const before = existing.rarity
       existing.captureCount += 1
       let rarityGain = 1
-      let levelLoss = 1
+      let levelLoss = rarityLevelLoss(1)
       if (enemy.rarity > existing.rarity) {
         rarityGain = enemy.rarity - existing.rarity
-        levelLoss = rarityGain
+        levelLoss = rarityLevelLoss(rarityGain)
         existing.rarity = enemy.rarity
       }
-      else if (existing.rarity < 100) {
+      else if (existing.rarity < anomaly.maxRarity) {
         existing.rarity += 1
       }
-      existing.rarity = Math.min(existing.rarity, 100)
+      existing.rarity = Math.min(existing.rarity, anomaly.maxRarity)
       maybePlayRaritySfx(existing, before)
       existing.isShiny ||= enemy.isShiny
       existing.lvl = Math.max(1, existing.lvl - levelLoss)

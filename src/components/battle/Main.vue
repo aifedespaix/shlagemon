@@ -3,7 +3,8 @@ import type { DexShlagemon } from '~/type'
 import { storeToRefs } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
-import { createDexShlagemon } from '~/utils/dexFactory'
+import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
+import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { pickByAlphabet } from '~/utils/spawn'
 
 const ui = useUIStore()
@@ -41,8 +42,18 @@ function createEnemy(): DexShlagemon | null {
   const min = Number(zone.current.minLevel ?? 1)
   const zoneMax = zoneMaxLevel.value ?? (min + 1)
   const max = Math.max(zoneMax - 1, min)
-  const lvl = Math.floor(Math.random() * (max - min + 1)) + min
+  const anomaly = useAnomalyStore()
+  // Anomalie : niveau 1-200 et rareté 100-200 dans n'importe quelle zone.
+  const lvl = anomaly.active
+    ? rollAnomalyLevel(dex.highestLevel)
+    : Math.floor(Math.random() * (max - min + 1)) + min
   const created = createDexShlagemon(base, false, lvl, wildLevel.highestWildLevel)
+  if (anomaly.active && created.base.id !== 'wem') {
+    created.rarity = rollAnomalyRarity()
+    created.rarityFollowsLevel = false
+    applyStats(created)
+    applyCurrentStats(created)
+  }
   if (created.isShiny)
     audio.playSfx('shiny')
   return created

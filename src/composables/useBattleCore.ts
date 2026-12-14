@@ -1,5 +1,6 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { GUARD_MIN_LEVEL, MIN_HITS_TO_DIE } from '~/constants/progression'
 import { combatTempo } from '~/utils/combat'
 import { drinkEnemyHeal, shouldEnemyHeal } from '~/utils/enemyKit'
 
@@ -7,7 +8,8 @@ export interface BattleCoreOptions {
   createEnemy: () => DexShlagemon | null
   /** Délai entre deux coups d'un même combattant ; peut changer en cours de combat (vitesse ×2). */
   tickDelay?: MaybeRefOrGetter<number>
-  damageMultiplier?: number
+  /** Multiplicateur des dégâts du combat ; peut changer d'un ennemi à l'autre (boss final). */
+  damageMultiplier?: MaybeRefOrGetter<number | undefined>
 }
 
 export function useBattleCore(options: BattleCoreOptions) {
@@ -16,13 +18,21 @@ export function useBattleCore(options: BattleCoreOptions) {
   const dex = useShlagedexStore()
   const audio = useAudioStore()
   const manualAttack = useManualAttackStatsStore()
-  const baseMultiplier = options.damageMultiplier ?? 1
-  const clickModifiers = options.damageMultiplier === undefined
+  const baseMultiplier = () => toValue(options.damageMultiplier) ?? 1
+  const clickModifiers = () => options.damageMultiplier === undefined
     ? undefined
-    : { damageMultiplier: options.damageMultiplier }
+    : {
+        damageMultiplier: baseMultiplier(),
+      }
   /** Coups automatiques : multiplicateur du combat × tempo du niveau ennemi. */
   function autoModifiers(foe: DexShlagemon) {
-    return { damageMultiplier: baseMultiplier * combatTempo(foe.lvl) }
+    return {
+      damageMultiplier: baseMultiplier() * combatTempo(foe.lvl),
+      // Au-dessus du niveau 100 le tempo grandit vite : jamais de one-shot sur ton Shlagémon.
+      minHitsToDie: foe.lvl > GUARD_MIN_LEVEL
+        ? MIN_HITS_TO_DIE
+        : undefined,
+    }
   }
   const {
     playerEffect,
@@ -101,7 +111,7 @@ export function useBattleCore(options: BattleCoreOptions) {
     if (travel.active || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     // Manual click attacks intentionally bypass effectiveness toasts.
-    battle.clickAttack(dex.activeShlagemon, enemy.value, clickModifiers)
+    battle.clickAttack(dex.activeShlagemon, enemy.value, clickModifiers())
     enemyHp.value = enemy.value.hpCurrent
     flashEnemy.value = true
     hideFlashEnemy()

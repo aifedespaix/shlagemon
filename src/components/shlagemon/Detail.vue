@@ -24,11 +24,11 @@ const store = useShlagedexStore()
 const disease = useDiseaseStore()
 const showConfirm = ref(false)
 
-const MAX_LEVEL = 100
+const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 
 const isActive = computed(() => !!props.mon && props.mon.id === store.activeShlagemon?.id)
 const isSick = computed(() => disease.active && isActive.value)
-const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL)
+const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL.value)
 const xpMax = computed(() => xpForLevel(props.mon?.lvl ?? 1))
 
 const shinyOverride = computed({

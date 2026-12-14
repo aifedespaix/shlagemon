@@ -1,5 +1,6 @@
 import type { WearableItem } from '~/type/item'
 import { defineStore } from 'pinia'
+import AnomalyReveal from '~/components/anomaly/Reveal.vue'
 import AnotherShlagemonDialog from '~/components/dialog/AnotherShlagemonDialog.vue'
 import AttackPotionDialog from '~/components/dialog/AttackPotionDialog.vue'
 import BadgeBoxDialog from '~/components/dialog/BadgeBoxDialog.vue'
@@ -76,6 +77,7 @@ export const useDialogStore = defineStore('dialog', () => {
   const badgeBox = useBadgeBoxStore()
   const player = usePlayerStore()
   const laboratory = useLaboratoryStore()
+  const anomaly = useAnomalyStore()
   const ui: ReturnType<typeof useUIStore> = useUIStore()
   const mobile = useMobileTabStore()
   const potionInfo = usePotionInfoStore()
@@ -134,9 +136,16 @@ export const useDialogStore = defineStore('dialog', () => {
       condition: () => dex.shlagemons.length >= 164 && !laboratory.isUnlocked,
     },
     {
+      // Shlagédex complet : la maladie de l'espace frappe (voir stores/anomaly.ts).
+      id: 'anomalyReveal',
+      component: markRaw(AnomalyReveal),
+      condition: () => dex.capturedBaseIds.size === allShlagemons.length && !anomaly.active,
+    },
+    {
+      // Remplacée par la séquence de l'anomalie ; l'entrée reste pour les sauvegardes qui l'ont déjà vue.
       id: 'laboratoryFinaleInvitation',
       component: markRaw(LaboratoryFinaleInvitationDialog),
-      condition: () => dex.capturedBaseIds.size === allShlagemons.length && !laboratory.finaleUnlocked,
+      condition: () => false,
     },
     {
       id: 'attackPotion',

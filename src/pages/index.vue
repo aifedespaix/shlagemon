@@ -49,6 +49,7 @@ onMounted(() => {
     :style="drunk.rootStyle.value"
   >
     <LayoutDrunkOverlay v-bind="drunk.overlay.value" />
+    <AnomalyAmbient />
     <LayoutHeader />
     <LayoutGameGrid class="flex-1" />
     <LayoutMobileMenu />

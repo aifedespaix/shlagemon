@@ -18,7 +18,7 @@ const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
     base,
     owned: !!mon,
     shiny: mon?.isShiny === true,
-    max: mon?.rarity === 100,
+    max: (mon?.rarity ?? 0) >= 100,
   }
 }))
 

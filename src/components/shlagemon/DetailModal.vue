@@ -8,7 +8,7 @@ const modal = useDexDetailModalStore()
   <UiModal
     v-model="modal.isVisible"
     content-padding="none"
-    :golden-border="modal.mon?.rarity === 100"
+    :golden-border="modal.mon?.rarity >= 100"
     @close="modal.close()"
   >
     <ShlagemonDetail

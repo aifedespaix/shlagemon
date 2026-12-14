@@ -17,7 +17,7 @@ import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
-import { recallFinaleHp, resetFinaleHpMemory, storeFinaleHp } from '~/utils/finaleHpMemory'
+import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
@@ -119,20 +119,19 @@ const legendaryLevel = ref(150)
 const legendaryShiny = ref(false)
 
 const finaleState = ref<'idle' | 'intro' | 'battle' | 'victory' | 'defeat'>('idle')
-const finaleTeam = ref<BaseShlagemon[]>([])
+const boss = useFinalBossStore()
+const anomaly = useAnomalyStore()
 const finaleEnemy = ref<DexShlagemon | null>(null)
-const finaleEnemyIndex = ref(0)
 const finaleSessionTriggered = ref(false)
-const finaleHpMemory = reactive<Record<string, number>>({})
 const shouldLaunchFinale = ref(false)
 /**
  * Legendary and elite laboratory encounters hit significantly harder to reinforce their boss status.
  * The damage multiplier is derived from the relative power of both Shlagémon (see `bossDamageMultiplier`).
  */
 const legendaryDamageMultiplier = ref(1)
-const finaleDamageMultiplier = 123
-const finaleEnemyLevel = 200
-const finaleEnemyRarity = 666
+/** Boss final : calé sur un duel miroir 200/200, identique pour tous les adversaires. */
+const finaleDamageMultiplier = finalBossDamageMultiplier()
+const finaleTickDelay = computed(() => boss.fast ? 500 : 1000)
 
 const isLegendaryActive = computed(() => legendaryState.value !== 'idle')
 const isBattleActive = computed(() => legendaryState.value === 'battle' && !!legendaryEnemy.value)
@@ -177,39 +176,25 @@ watch(shouldRunResearchTimer, (active) => {
 
 const activePlayer = computed(() => activeDexShlagemon.value ?? ownedShlagemons.value[0] ?? null)
 
-// Préparation éventuelle pour un switch en finale (features branch)
 const _showFinaleSwitchModal = ref(false)
+/** Shlagémons encore en état de se battre : ni K.O. depuis le dernier point de sauvegarde, ni occupés. */
+function isBossCandidate(mon: DexShlagemon) {
+  return !mon.busy && !boss.isKnockedOut(mon.id) && mon.hpCurrent > 0
+}
 const _finaleSwitchCandidates = computed(() => {
   if (finaleState.value !== 'battle')
     return []
   const currentId = activePlayer.value?.id
-  return dex.shlagemons.filter((mon) => {
-    if (mon.id === currentId)
-      return false
-    if (mon.busy)
-      return false
-    const stored = finaleHpMemory[mon.id]
-    const hp = stored ?? dex.maxHp(mon)
-    return hp > 0
-  })
+  return dex.shlagemons.filter(mon => mon.id !== currentId && isBossCandidate(mon))
 })
 const _canSwitchFinale = computed(() => finaleState.value === 'battle' && _finaleSwitchCandidates.value.length > 0)
 const _finaleSwitchDisabledIds = computed(() => {
   if (finaleState.value !== 'battle')
     return dex.shlagemons.map(mon => mon.id)
   const currentId = activePlayer.value?.id
-  const disabled: string[] = []
-  for (const mon of dex.shlagemons) {
-    if (mon.id === currentId || mon.busy) {
-      disabled.push(mon.id)
-      continue
-    }
-    const stored = finaleHpMemory[mon.id]
-    const hp = stored ?? dex.maxHp(mon)
-    if (hp <= 0)
-      disabled.push(mon.id)
-  }
-  return disabled
+  return dex.shlagemons
+    .filter(mon => mon.id === currentId || !isBossCandidate(mon))
+    .map(mon => mon.id)
 })
 
 const _finaleSelectedIds = computed(() =>
@@ -326,10 +311,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
     return [
       {
         id: 'finale-intro-1',
-        text: t('components.panel.Laboratory.finaleDialog.intro.step1'),
+        text: t('components.panel.LaboratoryBoss.dialog.intro.step1'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.intro.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.intro.next'),
             nextId: 'finale-intro-2',
             type: 'primary',
           },
@@ -337,10 +322,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
       {
         id: 'finale-intro-2',
-        text: t('components.panel.Laboratory.finaleDialog.intro.step2'),
+        text: t('components.panel.LaboratoryBoss.dialog.intro.step2'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.intro.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.intro.next'),
             nextId: 'finale-intro-3',
             type: 'primary',
           },
@@ -348,10 +333,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
       {
         id: 'finale-intro-3',
-        text: t('components.panel.Laboratory.finaleDialog.intro.step3'),
+        text: t('components.panel.LaboratoryBoss.dialog.intro.step3'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.intro.start'),
+            label: t('components.panel.LaboratoryBoss.dialog.intro.start'),
             type: 'valid',
             action: startFinaleBattle,
           },
@@ -363,10 +348,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
     return [
       {
         id: 'finale-victory-1',
-        text: t('components.panel.Laboratory.finaleDialog.victory.step1'),
+        text: t('components.panel.LaboratoryBoss.dialog.victory.step1'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.victory.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.victory.next'),
             nextId: 'finale-victory-2',
             type: 'primary',
           },
@@ -374,10 +359,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
       {
         id: 'finale-victory-2',
-        text: t('components.panel.Laboratory.finaleDialog.victory.step2'),
+        text: t('components.panel.LaboratoryBoss.dialog.victory.step2'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.victory.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.victory.next'),
             nextId: 'finale-victory-3',
             type: 'primary',
           },
@@ -385,10 +370,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
       {
         id: 'finale-victory-3',
-        text: t('components.panel.Laboratory.finaleDialog.victory.step3'),
+        text: t('components.panel.LaboratoryBoss.dialog.victory.step3'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.victory.end'),
+            label: t('components.panel.LaboratoryBoss.dialog.victory.end'),
             type: 'valid',
             action: finishFinaleEncounter,
           },
@@ -400,10 +385,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
     return [
       {
         id: 'finale-defeat-1',
-        text: t('components.panel.Laboratory.finaleDialog.defeat.step1'),
+        text: t('components.panel.LaboratoryBoss.dialog.defeat.step1'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.defeat.next'),
+            label: t('components.panel.LaboratoryBoss.dialog.defeat.next'),
             nextId: 'finale-defeat-2',
             type: 'primary',
           },
@@ -411,10 +396,10 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
       },
       {
         id: 'finale-defeat-2',
-        text: t('components.panel.Laboratory.finaleDialog.defeat.step2'),
+        text: t('components.panel.LaboratoryBoss.dialog.defeat.step2'),
         responses: [
           {
-            label: t('components.panel.Laboratory.finaleDialog.defeat.retry'),
+            label: t('components.panel.LaboratoryBoss.dialog.defeat.retry'),
             type: 'valid',
             action: finishFinaleEncounter,
           },
@@ -437,22 +422,9 @@ function openFinaleSwitchModal() {
 function handleFinaleSwitchSelect(mon: DexShlagemon) {
   if (finaleState.value !== 'battle')
     return
-  const current = activeDexShlagemon.value
-  if (current?.id === mon.id)
+  if (activeDexShlagemon.value?.id === mon.id || !isBossCandidate(mon))
     return
-  const stored = finaleHpMemory[mon.id]
-  if (stored !== undefined && stored <= 0)
-    return
-  if (current)
-    storeFinaleHp(finaleHpMemory, current, dex.maxHp(current))
   dex.setActiveShlagemon(mon)
-  const nextHp = recallFinaleHp(finaleHpMemory, mon, dex.maxHp(mon))
-  if (nextHp <= 0) {
-    if (current)
-      dex.setActiveShlagemon(current)
-    return
-  }
-  mon.hpCurrent = nextHp
 }
 
 function randomPitch(base = 1, variation = 0.05) {
@@ -661,13 +633,6 @@ function buildResearchEncounterPool(): readonly BaseShlagemon[] {
   return allShlagemons
 }
 
-/**
- * Finale battles deliberately exclude legendaries to preserve the curated difficulty ramp.
- */
-function buildFinaleEncounterPool(): readonly BaseShlagemon[] {
-  return allShlagemons.filter(base => base.speciality !== 'legendary')
-}
-
 function beginLegendaryEncounter() {
   if (isFinaleActive.value) {
     if (debug.value)
@@ -732,88 +697,86 @@ function selectEliteEncounter(): { base: BaseShlagemon, level: number, shiny: bo
   return { base, level: 200, shiny: notShiny.length > 0 }
 }
 
-function generateFinaleTeam(): BaseShlagemon[] {
-  const pool = buildFinaleEncounterPool()
-  if (pool.length <= 6)
-    return pool.slice(0, 6)
-  const selection: BaseShlagemon[] = []
-  const used = new Set<string>()
-  while (selection.length < 6 && used.size < pool.length) {
-    const pick = pool[Math.floor(Math.random() * pool.length)]
-    if (used.has(pick.id))
-      continue
-    used.add(pick.id)
-    selection.push(pick)
-  }
-  return selection
-}
-
-/**
- * Create the enemy instance for Professor Merdant's finale battle.
- * Ensures every Shlagémon has the intended level and the 666 rarity requirement.
- */
-function createFinaleEnemy(base: BaseShlagemon): DexShlagemon {
-  const enemy = createDexShlagemon(base, false, finaleEnemyLevel, finaleEnemyRarity, finaleEnemyRarity)
-  enemy.hpCurrent = enemy.hp
-  return enemy
+/** Choisit le meilleur Shlagémon encore debout contre l'adversaire (types puis puissance). */
+function pickBossPlayer(exceptId?: string): DexShlagemon | null {
+  const enemy = finaleEnemy.value
+  const candidates = dex.shlagemons.filter(mon => mon.id !== exceptId && isBossCandidate(mon))
+  if (!candidates.length)
+    return null
+  const id = pickBossReplacement(
+    candidates.map(mon => ({
+      id: mon.id,
+      types: mon.base.types.map(type => type.id),
+      power: dex.effectiveAttack(mon) * dex.maxHp(mon),
+    })),
+    enemy
+      ? enemy.base.types.map(type => type.id)
+      : [],
+  )
+  return candidates.find(mon => mon.id === id) ?? candidates[0]
 }
 
 function resetFinaleBattle() {
   finaleEnemy.value = null
-  finaleEnemyIndex.value = 0
-  finaleTeam.value = []
-  resetFinaleHpMemory(finaleHpMemory)
 }
 
 function beginFinaleEncounter() {
   resetFinaleBattle()
-  finaleTeam.value = generateFinaleTeam()
+  boss.begin()
   finaleState.value = 'intro'
   resetAim()
 }
 
 function startFinaleBattle() {
-  ensureActiveShlagemon()
-  const player = activePlayer.value
-  if (!player || !finaleTeam.value.length) {
+  const base = boss.currentBase
+  if (!base || !dex.shlagemons.length) {
     finishFinaleEncounter()
     return
   }
-  resetFinaleHpMemory(finaleHpMemory)
-  player.hpCurrent = dex.maxHp(player)
-  const base = finaleTeam.value[finaleEnemyIndex.value]
-  if (!base) {
+  finaleEnemy.value = createFinalBossEnemy(base)
+  const current = activeDexShlagemon.value
+  const player = current && isBossCandidate(current)
+    ? current
+    : pickBossPlayer()
+  if (!player) {
     finishFinaleEncounter()
     return
   }
-  finaleEnemy.value = createFinaleEnemy(base)
+  dex.setActiveShlagemon(player)
   finaleState.value = 'battle'
   audio.fadeToMusic(battleMusic)
 }
 
-/** Première victoire du duel final : une boîte légendaire, une seule fois. */
+/** Première victoire sur le boss final : une boîte légendaire, une seule fois. */
 function rewardFinaleVictory() {
-  const id = useLootBoxStore().grant('legendary', 'laboratory', 'laboratory:finale')
+  anomaly.markBossDefeated()
+  const id = useLootBoxStore().grant('legendary', 'laboratory', 'laboratory:boss')
   if (id)
     toast.success(t('components.panel.Laboratory.finaleReward'), { category: 'shlagemon', level: 1 })
 }
 
 function advanceFinaleEnemy() {
-  finaleEnemyIndex.value += 1
-  if (finaleEnemyIndex.value >= finaleTeam.value.length) {
+  const cleared = boss.advance()
+  if (cleared) {
     finaleState.value = 'victory'
     finaleEnemy.value = null
     rewardFinaleVictory()
     audio.fadeToMusic(defaultMusic)
-    resetFinaleHpMemory(finaleHpMemory)
     return
   }
-  const nextBase = finaleTeam.value[finaleEnemyIndex.value]
+  const nextBase = boss.currentBase
   if (!nextBase) {
     finishFinaleEncounter()
     return
   }
-  finaleEnemy.value = createFinaleEnemy(nextBase)
+  finaleEnemy.value = createFinalBossEnemy(nextBase)
+  // Le Shlagémon en jeu garde ses PV ; s'il vient d'être soigné ou est mal placé, on garde le meilleur choix.
+  const current = activeDexShlagemon.value
+  if (!current || !isBossCandidate(current)) {
+    const next = pickBossPlayer()
+    if (next)
+      dex.setActiveShlagemon(next)
+  }
 }
 
 function onFinaleBattleEnd(result: 'win' | 'lose' | 'draw') {
@@ -821,10 +784,21 @@ function onFinaleBattleEnd(result: 'win' | 'lose' | 'draw') {
     advanceFinaleEnemy()
     return
   }
+  const fallen = activeDexShlagemon.value
+  if (fallen) {
+    boss.markKnockedOut(fallen.id)
+    fallen.hpCurrent = 0
+  }
+  // Relève automatique : le meilleur Shlagémon encore debout prend la suite sur le même adversaire.
+  const relief = pickBossPlayer(fallen?.id)
+  if (relief) {
+    dex.setActiveShlagemon(relief)
+    return
+  }
   finaleState.value = 'defeat'
   finaleEnemy.value = null
+  boss.defeat()
   audio.fadeToMusic(defaultMusic)
-  resetFinaleHpMemory(finaleHpMemory)
 }
 
 function finishFinaleEncounter() {
@@ -933,18 +907,19 @@ const ui = useUIStore()
               :capture-enabled="false"
               :force-show-owned-ball="true"
               :damage-multiplier="finaleDamageMultiplier"
+              :tick-delay="finaleTickDelay"
               @end="onFinaleBattleEnd"
             >
               <template #header>
-                <div class="flex flex-col items-center justify-center gap-1 pb-2 text-center text-slate-100">
+                <div class="mb-2 flex flex-col items-center justify-center gap-1 rounded-lg bg-slate-950/75 px-4 py-2 text-center text-slate-100">
                   <span class="text-xl font-bold tracking-[0.3em] uppercase">
-                    {{ t('components.panel.Laboratory.finaleBattle.title') }}
+                    {{ t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title') }}
                   </span>
-                  <span class="text-xs text-slate-300/80">{{ t('components.panel.Laboratory.finaleBattle.progress', { current: finaleEnemyIndex + 1, total: finaleTeam.length || 6 }) }}</span>
+                  <span class="text-xs text-slate-300/80">{{ t('components.panel.LaboratoryBoss.battle.progress', { current: boss.index + 1, total: boss.total, saved: boss.checkpoint }) }}</span>
                 </div>
               </template>
               <template #default>
-                <div class="mt-3 flex justify-center">
+                <div class="mt-3 flex items-center justify-center gap-2">
                   <UiButton
                     size="sm"
                     type="default"
@@ -954,6 +929,18 @@ const ui = useUIStore()
                   >
                     {{ t('components.panel.Laboratory.finaleBattle.switch') }}
                   </UiButton>
+                  <UiButton
+                    size="sm"
+                    type="default"
+                    variant="outline"
+                    :aria-pressed="boss.fast"
+                    @click="boss.fast = !boss.fast"
+                  >
+                    {{ t(boss.fast ? 'components.panel.LaboratoryBoss.battle.speedOn' : 'components.panel.LaboratoryBoss.battle.speedOff') }}
+                  </UiButton>
+                  <span class="rounded bg-slate-950/75 px-2 py-0.5 text-xs text-slate-100">
+                    {{ t('components.panel.LaboratoryBoss.battle.standing', { n: _finaleSwitchCandidates.length + 1 }) }}
+                  </span>
                 </div>
               </template>
             </BattleRound>

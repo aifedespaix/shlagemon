@@ -1,0 +1,51 @@
+import { defineStore } from 'pinia'
+import {
+  ANOMALY_MAX_LEVEL,
+  ANOMALY_MAX_RARITY,
+  BASE_MAX_LEVEL,
+  BASE_MAX_RARITY,
+  RARITY_LEVEL_LOSS_ANOMALY,
+  RARITY_LEVEL_LOSS_BASE,
+} from '~/constants/progression'
+
+/**
+ * L'anomalie : après la capture du dernier Shlagémon, la maladie de l'espace
+ * frappe. Les plafonds de niveau et de rareté passent à 200, les sauvages
+ * peuvent être de niveau 1 à 200 et de rareté 100 à 200. Elle reste active
+ * pour toujours (défis de complétion).
+ */
+export const useAnomalyStore = defineStore('anomaly', () => {
+  const active = ref(false)
+  /** Le boss final (Merdant et tout le Shlagédex chromatique) a été vaincu. */
+  const bossDefeated = ref(false)
+
+  const maxLevel = computed(() => active.value ? ANOMALY_MAX_LEVEL : BASE_MAX_LEVEL)
+  const maxRarity = computed(() => active.value ? ANOMALY_MAX_RARITY : BASE_MAX_RARITY)
+  const levelLossPerRarity = computed(() => active.value ? RARITY_LEVEL_LOSS_ANOMALY : RARITY_LEVEL_LOSS_BASE)
+
+  function activate() {
+    active.value = true
+  }
+
+  function markBossDefeated() {
+    bossDefeated.value = true
+  }
+
+  function reset() {
+    active.value = false
+    bossDefeated.value = false
+  }
+
+  return {
+    active,
+    bossDefeated,
+    maxLevel,
+    maxRarity,
+    levelLossPerRarity,
+    activate,
+    markBossDefeated,
+    reset,
+  }
+}, {
+  persist: true,
+})

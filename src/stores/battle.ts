@@ -16,6 +16,11 @@ export interface AttackResult {
 
 interface AttackModifiers {
   damageMultiplier?: number
+  /**
+   * Garde-fou des ennemis très hauts : un coup porté à ton Shlagémon ne retire
+   * jamais plus de `1 / minHitsToDie` de ses PV max (jamais de one-shot).
+   */
+  minHitsToDie?: number
 }
 
 export const useBattleStore = defineStore('battle', () => {
@@ -108,6 +113,8 @@ export const useBattleStore = defineStore('battle', () => {
     const damageMultiplier = modifiers.damageMultiplier ?? 1
     if (damageMultiplier !== 1)
       finalDamage = Math.max(0, Math.round(finalDamage * damageMultiplier))
+    if (isPlayerDefender && modifiers.minHitsToDie)
+      finalDamage = Math.min(finalDamage, Math.ceil(dex.maxHp(defender) / modifiers.minHitsToDie))
 
     if (attacker.heldItemId === preyAmulet.id) {
       if (defender.hpCurrent <= 1)
