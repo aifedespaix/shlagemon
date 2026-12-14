@@ -8,6 +8,10 @@ const emit = defineEmits<{ (e: 'giveUp'): void }>()
 const arena = useArenaStore()
 const { t } = useI18n()
 const confirming = ref(false)
+// « Back » during a duel asks to give up, like the button does.
+useBackLayer(() => {
+  confirming.value = true
+})
 
 function state(i: number): 'win' | 'lose' | 'current' | 'next' {
   const result = arena.duelResults[i]

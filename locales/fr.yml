@@ -1139,6 +1139,12 @@ components:
       ariaFight: Fermer la carte et retourner au combat
       ariaVillage: Fermer la carte et retourner au village
       key: Échap
+    QuitConfirm:
+      title: Revenir au menu principal ?
+      text: Ta partie est sauvegardée automatiquement. Tu pourras la reprendre depuis le menu.
+      stay: Rester
+      leave: Quitter
+      fightRunning: 'Combat en cours : impossible de quitter maintenant.'
   map:
     ArrowButton:
       prev: Précédent

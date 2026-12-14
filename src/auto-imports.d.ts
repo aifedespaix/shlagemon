@@ -189,6 +189,9 @@ declare global {
   const useAudioStore: typeof import('./stores/audio').useAudioStore
   const useAutoEquip: typeof import('./stores/helpers').useAutoEquip
   const useAutoPotionStore: typeof import('./stores/autoPotion').useAutoPotionStore
+  const useBackLayer: typeof import('./composables/useBackLayer').useBackLayer
+  const useBackNavigation: typeof import('./composables/useBackNavigation').useBackNavigation
+  const useBackNavigationStore: typeof import('./stores/backNavigation').useBackNavigationStore
   const useBadgeBoxStore: typeof import('./stores/badgeBox').useBadgeBoxStore
   const useBallStore: typeof import('./stores/ball').useBallStore
   const useBarStore: typeof import('./stores/bar').useBarStore
@@ -569,6 +572,9 @@ declare global {
   export type { AutoPotionStat, AutoPotionTiers, AutoPotionTier } from './stores/autoPotion'
   import('./stores/autoPotion')
   // @ts-ignore
+  export type { BackLayer } from './stores/backNavigation'
+  import('./stores/backNavigation')
+  // @ts-ignore
   export type { PcContact, BarRoundResult } from './stores/bar'
   import('./stores/bar')
   // @ts-ignore
@@ -845,6 +851,9 @@ declare module 'vue' {
     readonly useAudioStore: UnwrapRef<typeof import('./stores/audio')['useAudioStore']>
     readonly useAutoEquip: UnwrapRef<typeof import('./stores/helpers')['useAutoEquip']>
     readonly useAutoPotionStore: UnwrapRef<typeof import('./stores/autoPotion')['useAutoPotionStore']>
+    readonly useBackLayer: UnwrapRef<typeof import('./composables/useBackLayer')['useBackLayer']>
+    readonly useBackNavigation: UnwrapRef<typeof import('./composables/useBackNavigation')['useBackNavigation']>
+    readonly useBackNavigationStore: UnwrapRef<typeof import('./stores/backNavigation')['useBackNavigationStore']>
     readonly useBadgeBoxStore: UnwrapRef<typeof import('./stores/badgeBox')['useBadgeBoxStore']>
     readonly useBallStore: UnwrapRef<typeof import('./stores/ball')['useBallStore']>
     readonly useBarStore: UnwrapRef<typeof import('./stores/bar')['useBarStore']>

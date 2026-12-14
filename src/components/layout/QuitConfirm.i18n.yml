@@ -1,0 +1,12 @@
+fr:
+  title: Revenir au menu principal ?
+  text: Ta partie est sauvegardée automatiquement. Tu pourras la reprendre depuis le menu.
+  stay: Rester
+  leave: Quitter
+  fightRunning: 'Combat en cours : impossible de quitter maintenant.'
+en:
+  title: Back to the main menu?
+  text: Your game is saved automatically. You can resume it from the menu.
+  stay: Stay
+  leave: Leave
+  fightRunning: 'Fight in progress: you cannot leave right now.'

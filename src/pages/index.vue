@@ -11,6 +11,7 @@ useEggStore()
 useDojoStore()
 useBreedingStore()
 const drunk = useDrunkEffect()
+const backNavigation = useBackNavigation()
 
 /**
  * Starts playing the current zone's music if music is enabled and nothing is playing.
@@ -52,6 +53,7 @@ onMounted(() => {
     <LayoutGameGrid class="flex-1" />
     <LayoutMobileMenu />
     <UpdateSnackbar />
+    <LayoutQuitConfirm @confirm="backNavigation.leave" />
     <Loader v-if="!app.isReady" />
   </div>
 </template>

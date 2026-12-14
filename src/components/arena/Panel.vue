@@ -39,6 +39,17 @@ const stage = ref<'hub' | 'build'>('hub')
 const busyIds = useBusyShlagemonIds()
 let nextTimer: Stoppable<[]> | undefined
 
+// « Back »: team building returns to the hub, the hub and a defeat leave the arena.
+// A won fight stays until the badge is collected, and a duel has its own layer (BattleHeader).
+useBackLayer(() => {
+  if (showDuel.value || arena.result === 'win')
+    return
+  if (arena.result === 'none' && stage.value === 'build')
+    stage.value = 'hub'
+  else
+    quit()
+})
+
 /** Équipe automatique : niveaux, stats et surtout avantages de types contre l'arène. */
 async function autoSelect() {
   const busy = new Set(busyIds.value)
