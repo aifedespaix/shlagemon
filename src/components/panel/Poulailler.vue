@@ -3,7 +3,9 @@ import type { DialogNode } from '~/type/dialog'
 import { eggTypeMap } from '~/constants/egg'
 import { magalieBredouille } from '~/data/characters/magalie-bredouille'
 import { allItems } from '~/data/items'
+import { useAudioStore } from '~/stores/audio'
 import { formatCountdown, INCUBATOR_SLOTS } from '~/utils/egg'
+import { vibrate } from '~/utils/haptics'
 
 /** === Stores ============================================================ */
 const eggs = useEggStore()
@@ -182,6 +184,50 @@ function hatch(id: number): void {
     hatchModal.open(mon)
 }
 
+/** === Éclosion par tapotements ========================================== */
+const audio = useAudioStore()
+const reducedMotion = useReducedMotion()
+const taps = reactive<Record<number, number>>({})
+const shakes = reactive<Record<number, number>>({})
+const bursting = ref<number | null>(null)
+
+/** 3 tapes pour un œuf ordinaire, jusqu'à 5 pour les plus rares. */
+function tapsNeeded(rarity: number): number {
+  return rarity > 80
+    ? 5
+    : rarity > 40
+      ? 4
+      : 3
+}
+
+function tapEgg(slot: NonNullable<(typeof slots.value)[number]>): void {
+  const id = slot.egg.id
+  if (bursting.value !== null)
+    return
+  taps[id] = (taps[id] ?? 0) + 1
+  shakes[id] = (shakes[id] ?? 0) + 1
+  const needed = tapsNeeded(slot.egg.rarity)
+  if (taps[id] < needed) {
+    vibrate(taps[id] >= needed - 1
+      ? [18, 24, 18]
+      : 12 + taps[id] * 4)
+    audio.playSynthSfx('click')
+    return
+  }
+  vibrate([40, 30, 60, 30, 120])
+  audio.playSynthSfx('lootBurst')
+  delete taps[id]
+  if (reducedMotion.value) {
+    hatch(id)
+    return
+  }
+  bursting.value = id
+  setTimeout(() => {
+    bursting.value = null
+    hatch(id)
+  }, 420)
+}
+
 function hatchAll(): void {
   const mons = readySlots.value
     .map(s => eggs.hatchEgg(s!.egg.id))
@@ -247,8 +293,8 @@ function hatchAll(): void {
                     :class="slot && slot.egg.id === selected?.egg.id ? 'shelf__slot--sel' : ''"
                     :disabled="!slot && wide"
                     :aria-pressed="slot ? slot.egg.id === selected?.egg.id : undefined"
-                    :aria-label="slot ? slot.name : t('components.panel.Poulailler.a11y.freeSlot', { n: i + 1 })"
-                    @click="onSlotClick(i)"
+                    :aria-label="slot ? (slot.ready ? t('components.panel.Poulailler.a11y.tapEgg', { name: slot.name, n: taps[slot.egg.id] ?? 0, total: tapsNeeded(slot.egg.rarity) }) : slot.name) : t('components.panel.Poulailler.a11y.freeSlot', { n: i + 1 })"
+                    @click="slot?.ready ? (selectedId = slot.egg.id, tapEgg(slot)) : onSlotClick(i)"
                   >
                     <template v-if="slot">
                       <span
@@ -256,7 +302,16 @@ function hatchAll(): void {
                         :style="{ background: `linear-gradient(${eggColor(slot.egg.type)}66, transparent)`, opacity: 0.2 + slot.progress * 0.8 }"
                       />
                       <span class="shelf__lamp" :style="{ background: eggColor(slot.egg.type), opacity: 0.35 + slot.progress * 0.65 }" />
-                      <PoulaillerEggArt :type="slot.egg.type" :progress="slot.progress" :ready="slot.ready" class="shelf__egg" />
+                      <PoulaillerEggArt
+                        :type="slot.egg.type"
+                        :progress="slot.progress"
+                        :ready="slot.ready"
+                        :taps="taps[slot.egg.id] ?? 0"
+                        :needed="tapsNeeded(slot.egg.rarity)"
+                        :shake="shakes[slot.egg.id] ?? 0"
+                        :bursting="bursting === slot.egg.id"
+                        class="shelf__egg"
+                      />
                     </template>
                     <template v-else>
                       <span class="shelf__lamp shelf__lamp--off" />
@@ -285,7 +340,7 @@ function hatchAll(): void {
             <!-- Détail de l'œuf sélectionné -->
             <div class="detail" aria-live="polite">
               <template v-if="selected">
-                <PoulaillerEggArt :type="selected.egg.type" :progress="selected.progress" :ready="selected.ready" class="h-11 shrink-0" />
+                <PoulaillerEggArt :type="selected.egg.type" :progress="selected.progress" :ready="selected.ready" :taps="taps[selected.egg.id] ?? 0" :needed="tapsNeeded(selected.egg.rarity)" class="h-11 shrink-0" />
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5">
                     <span class="truncate text-sm font-bold">{{ selected.name }}</span>
@@ -301,17 +356,9 @@ function hatchAll(): void {
                   </div>
                   <PoulaillerRarityPips :rarity="selected.egg.rarity" label class="mt-0.5 text-xs text-gray-600 dark:text-gray-300" />
                 </div>
-                <UiButton
-                  v-if="selected.ready"
-                  variant="plain"
-                  tone="brand"
-                  size="md"
-                  native-type="button"
-                  :aria-label="t('components.panel.Poulailler.a11y.hatchEgg', { name: selected.name })"
-                  @click="hatch(selected.egg.id)"
-                >
-                  {{ t('components.panel.Poulailler.hatch') }}
-                </UiButton>
+                <span v-if="selected.ready" class="tap-hint">
+                  {{ t('components.panel.Poulailler.tapHint', { n: taps[selected.egg.id] ?? 0, total: tapsNeeded(selected.egg.rarity) }) }}
+                </span>
               </template>
               <p v-else class="w-full text-center text-xs text-gray-600 dark:text-gray-300">
                 {{ boxCount > 0 ? t('components.panel.Poulailler.emptySlotHint') : t('components.panel.Poulailler.emptySlotNoEgg') }}
@@ -517,6 +564,30 @@ function hatchAll(): void {
 .dark .shelf__plank {
   border-color: rgb(55 65 81);
   background: rgb(31 41 55);
+}
+.tap-hint {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgb(180 83 9);
+  animation: tap-hint 1.6s ease-in-out infinite;
+}
+.dark .tap-hint {
+  color: rgb(252 211 77);
+}
+@keyframes tap-hint {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-hint {
+    animation: none;
+  }
 }
 .detail {
   display: flex;

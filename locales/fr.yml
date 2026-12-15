@@ -1365,6 +1365,7 @@ components:
         hatchEgg: Faire éclore {name}
         progress: Progression de l'incubation
         freeSlot: Emplacement {n} libre
+        tapEgg: Taper sur {name} pour le faire éclore ({n}/{total})
       intro: Bienvenue au poulailler. Ici, tu peux surveiller tes œufs.
       outro:
         running: Je m'occupe de tes œufs, t'inquiètes j'en volerai pas un seul, reviens vite pour les voir éclore !
@@ -1409,6 +1410,7 @@ components:
         cracking: Ça craque !
         ready: Prêt à éclore !
       close: Fermer
+      tapHint: Tapote l'œuf ({n}/{total})
     Shop:
       title: Boutique
       details: Détails

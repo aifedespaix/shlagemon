@@ -1358,6 +1358,7 @@ components:
         hatchEgg: Hatch {name}
         progress: Incubation progress
         freeSlot: Free slot {n}
+        tapEgg: Tap {name} to hatch it ({n}/{total})
       intro: Welcome to the henhouse. Keep an eye on your eggs.
       outro:
         running: I'll take care of your eggs, don't worry I won't steal a single one, come back soon to see them hatch!
@@ -1402,6 +1403,7 @@ components:
         cracking: It's cracking!
         ready: Ready to hatch!
       close: Close
+      tapHint: Tap the egg ({n}/{total})
     Shop:
       title: Shop
       details: Details

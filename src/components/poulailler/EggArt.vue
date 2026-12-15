@@ -12,7 +12,22 @@ const props = withDefaults(defineProps<{
   ready?: boolean
   /** Œuf de la boîte : pas d'avancement, pas de halo. */
   idle?: boolean
-}>(), { progress: 0, ready: false, idle: false })
+  /** Tapes déjà données sur l'œuf prêt, et nombre requis pour l'éclosion. */
+  taps?: number
+  needed?: number
+  /** Incrémenté à chaque tape : relance le tremblement. */
+  shake?: number
+  /** Dernière tape : l'œuf éclate dans un éclat. */
+  bursting?: boolean
+}>(), {
+  progress: 0,
+  ready: false,
+  idle: false,
+  taps: 0,
+  needed: 3,
+  shake: 0,
+  bursting: false,
+})
 
 const COLORS: Partial<Record<string, string>> = {
   feu: '#f97316',
@@ -22,6 +37,12 @@ const COLORS: Partial<Record<string, string>> = {
   psy: '#ec4899',
 }
 
+const CRACKS = [
+  'M52 10 L47 24 L56 34 L48 46',
+  'M70 44 L60 50 L66 62 L56 68',
+  'M22 56 L34 62 L28 74 L40 80 L34 94',
+  'M48 46 L38 52 L46 62 L36 72',
+]
 const color = computed(() => COLORS[props.type] ?? '#9ca3af')
 /** 0 froid · 1 tiède · 2 chaud · 3 fissuré · 4 prêt. */
 const stage = computed(() => {
@@ -38,18 +59,14 @@ const stage = computed(() => {
         ? 1
         : 0
 })
-const cracks = computed(() => Math.min(4, stage.value))
+const cracks = computed(() => props.ready && props.taps > 0
+  ? Math.min(CRACKS.length, Math.max(stage.value, 1 + Math.ceil(props.taps / props.needed * 3)))
+  : Math.min(4, stage.value))
 const fill = computed(() => props.idle
   ? 0.18
   : 0.2 + Math.min(1, props.progress) * 0.3)
 const haloAlpha = ['00', '22', '44', '77', '99'] as const
 
-const CRACKS = [
-  'M52 10 L47 24 L56 34 L48 46',
-  'M70 44 L60 50 L66 62 L56 68',
-  'M22 56 L34 62 L28 74 L40 80 L34 94',
-  'M48 46 L38 52 L46 62 L36 72',
-]
 const SPOTS: ReadonlyArray<readonly [number, number, number]> = [
   [34, 48, 5],
   [62, 40, 4],
@@ -60,7 +77,16 @@ const SPOTS: ReadonlyArray<readonly [number, number, number]> = [
 </script>
 
 <template>
-  <span class="egg-art" :class="{ 'egg-art--wobble': stage >= 3 }" aria-hidden="true">
+  <span
+    :key="shake"
+    class="egg-art"
+    :class="{
+      'egg-art--wobble': stage >= 3 && !taps && !bursting,
+      'egg-art--tap': shake > 0 && !bursting,
+      'egg-art--burst': bursting,
+    }"
+    aria-hidden="true"
+  >
     <span
       v-if="stage > 0"
       class="egg-art__halo"
@@ -107,6 +133,60 @@ const SPOTS: ReadonlyArray<readonly [number, number, number]> = [
 .egg-art--wobble {
   animation: egg-wobble 1.4s ease-in-out infinite;
 }
+.egg-art--tap {
+  animation: egg-tap 0.32s ease-out;
+}
+.egg-art--burst {
+  animation: egg-burst 0.45s ease-in forwards;
+}
+.egg-art--burst .egg-art__halo {
+  animation: egg-flash 0.45s ease-out forwards;
+}
+@keyframes egg-tap {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(0.93, 1.05) rotate(-6deg);
+  }
+  45% {
+    transform: scale(1.04, 0.97) rotate(5deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes egg-burst {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.12) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes egg-flash {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
 @keyframes egg-halo {
   0%,
   100% {
@@ -136,7 +216,10 @@ const SPOTS: ReadonlyArray<readonly [number, number, number]> = [
 }
 @media (prefers-reduced-motion: reduce) {
   .egg-art__halo,
-  .egg-art--wobble {
+  .egg-art--wobble,
+  .egg-art--tap,
+  .egg-art--burst,
+  .egg-art--burst .egg-art__halo {
     animation: none;
   }
 }

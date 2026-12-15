@@ -34,6 +34,8 @@ fr:
     hatchEgg: Faire éclore {name}
     progress: Progression de l'incubation
     freeSlot: Emplacement {n} libre
+    tapEgg: 'Taper sur {name} pour le faire éclore ({n}/{total})'
+  tapHint: 'Tapote l''œuf ({n}/{total})'
   readyShort: Prêt
   close: Fermer
   free: Libre
@@ -89,6 +91,8 @@ en:
     hatchEgg: Hatch {name}
     progress: Incubation progress
     freeSlot: Free slot {n}
+    tapEgg: 'Tap {name} to hatch it ({n}/{total})'
+  tapHint: 'Tap the egg ({n}/{total})'
   readyShort: Ready
   close: Close
   free: Free
