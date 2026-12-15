@@ -286,10 +286,19 @@ export function useMapMarkers(map: LeafletMap) {
         decorate()
     }
 
+    let lastTap = 0
     marker.on('click', () => {
       const touch = typeof window !== 'undefined'
         && window.matchMedia('(hover: none) and (pointer: coarse)').matches
       if (touch && options.onPreview) {
+        // Double tap on an open zone: shortcut, travels without the « go » button.
+        const now = Date.now()
+        const double = now - lastTap < 400
+        lastTap = double ? 0 : now
+        if (double && !locked && !busy) {
+          options.onSelect?.(zone.id)
+          return
+        }
         options.onPreview({
           id: zone.id,
           html: tipHtml(),
