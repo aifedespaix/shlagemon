@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
 
 /**
@@ -78,8 +79,8 @@ function confirmRelease() {
           <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
             <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
           </ShlagemonDetailChip>
-          <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-            <span i-carbon-chemistry /> {{ t('components.shlagemon.Detail.odorElixir') }}
+          <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
+            <span :class="[odorElixir.icon, odorElixir.iconClass]" /> {{ t('components.shlagemon.Detail.odorElixir') }}
           </ShlagemonDetailChip>
           <ShlagemonDetailChip v-if="isSick" tone="bg-red-500/15 text-red-700 dark:text-red-300">
             <span i-carbon-warning /> {{ t('components.shlagemon.Detail.sick') }}

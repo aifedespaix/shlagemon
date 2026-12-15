@@ -2,7 +2,7 @@
 import type { DexSort } from '~/stores/dexFilter'
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
-import { multiExp as multiExpItem } from '~/data/items'
+import { multiExp as multiExpItem, odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
 import { implantTotal } from '~/utils/implants'
 
@@ -175,10 +175,10 @@ function onActivate() {
         <span
           v-if="mon.rarityFollowsLevel"
           v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
-          class="shrink-0 text-emerald-600 dark:text-emerald-400"
+          class="shrink-0"
           :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
         >
-          <div class="i-carbon-chemistry inline-block align-middle text-base" />
+          <div class="inline-block align-middle text-base" :class="[odorElixir.icon, odorElixir.iconClass]" />
         </span>
       </div>
       <!-- Occupé : une ligne de statut à la place des types (le détail reste lisible) -->
@@ -300,10 +300,10 @@ function onActivate() {
         <span
           v-if="mon.rarityFollowsLevel"
           v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
-          class="rounded-md bg-white px-0.5 text-sm text-emerald-600 leading-4 dark:bg-gray-900 dark:text-emerald-400"
+          class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
           :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
         >
-          <div class="i-carbon-chemistry" />
+          <div :class="[odorElixir.icon, odorElixir.iconClass]" />
         </span>
       </span>
       <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute bottom-1 right-1" />
