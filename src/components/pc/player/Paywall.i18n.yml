@@ -9,7 +9,7 @@ fr:
   perk3: 'Soutien quotidien à la Sécurité d''Ichraelle™'
   perk4: Un badge vert que personne ne verra
   subscribe: 'S''abonner'
-  fine: 'Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliation impossible, nous préférons le dire d''avance.'
+  fine: 'Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliable à tout moment depuis ton profil.'
   termsTitle: 'Conditions Générales d''Utilisation'
   termsIntro: 'Version 311.4, remplace les versions 311.3 à 1.0, qui ne l''ont jamais su. Fais défiler jusqu''en bas : nous avons vérifié, personne ne l''a jamais fait.'
   termsEnd: 'Fin des conditions. Le PDG te remercie de les avoir lues, il ne le croit pas, mais merci.'
@@ -26,7 +26,7 @@ fr:
       body: 'Le premier jour est facturé au prix affiché, remise de -30 % comprise (le prix barré n''a jamais existé, il est là pour décorer). Chaque jour calendaire suivant, 1 % de tes shlagidollars est prélevé. Ce pourcentage est fixe, sauf quand il augmente.'
     a3:
       title: 3. Résiliation
-      body: 'Tu peux te désabonner à tout moment en cliquant sur « Se désabonner ». Le serveur te répondra alors « Erreur serveur ». Il s''agit d''une opération spéciale. Compter trois jours ouvrés, puis trois autres, puis une éternité.'
+      body: 'L''abonnement est résiliable à tout moment depuis ton profil, en cliquant sur « Se désabonner ».'
     a4:
       title: 4. Utilisation des fonds
       body: 'Les prélèvements financent à 100 % la Sécurité d''Ichraelle™, ses chars d''assaut (modèle Panzer-Pouet) et ses drones de proximité. Splotireichy ne fait pas de politique. Splotireichy finance ceux qui en font.'
@@ -62,7 +62,7 @@ fr:
       body: 'Tu disposes de 14 jours pour te rétracter. Ils commencent hier, et se sont terminés avant-hier.'
     a15:
       title: 15. Force majeure
-      body: 'En cas de guerre, de peste, de panne de serveur ou de lundi, les prélèvements continuent. Le lundi est une panne de serveur que nous reconnaissons.'
+      body: 'En cas de guerre, de peste, ou de lundi, les prélèvements continuent.'
     a16:
       title: 16. Acceptation
       body: 'En faisant défiler cette page, tu acceptes. En ne la faisant pas défiler, tu acceptes aussi, mais le bouton, lui, reste grisé. Merci d''avoir choisi Splotireichy, on joue, tu paies.'
@@ -77,7 +77,7 @@ en:
   perk3: Daily support for the Security of Ichraelle™
   perk4: A green badge nobody will see
   subscribe: Subscribe
-  fine: 'After the first day, {pct}% of your shlagidollars is taken every day. Cancelling is impossible, we prefer to say it upfront.'
+  fine: 'After the first day, {pct}% of your shlagidollars is taken every day. You can cancel at any time from your profile.'
   termsTitle: Terms of Service
   termsIntro: 'Version 311.4, replaces versions 311.3 to 1.0, which never knew. Scroll to the bottom: we checked, nobody ever has.'
   termsEnd: 'End of terms. The CEO thanks you for reading them, he does not believe it, but thanks.'
@@ -94,7 +94,7 @@ en:
       body: 'The first day is billed at the displayed price, -30% promo included (the crossed-out price never existed, it is there for decoration). Every following calendar day, 1% of your shlagidollars is taken. This percentage is fixed, except when it goes up.'
     a3:
       title: 3. Cancellation
-      body: 'You may unsubscribe at any time by clicking "Unsubscribe". The server will answer "Server error". This is a special operation. Allow three business days, then three more, then an eternity.'
+      body: 'The subscription can be cancelled at any time from your profile by clicking "Unsubscribe".'
     a4:
       title: 4. Use of funds
       body: 'Debits fund 100% of the Security of Ichraelle™, its assault tanks (model Panzer-Poot) and its close-range drones. Splotireichy does not do politics. Splotireichy funds those who do.'
@@ -130,7 +130,7 @@ en:
       body: 'You have 14 days to withdraw. They started yesterday, and ended the day before.'
     a15:
       title: 15. Force majeure
-      body: 'In case of war, plague, server outage or Monday, debits continue. Monday is a server outage we acknowledge.'
+      body: 'In case of war, plague or Monday, debits continue.'
     a16:
       title: 16. Acceptance
       body: 'By scrolling this page, you accept. By not scrolling it, you accept too, but the button stays greyed. Thank you for choosing Splotireichy, we play, you pay.'

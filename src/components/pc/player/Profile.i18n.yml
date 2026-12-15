@@ -5,7 +5,7 @@ fr:
   nameLabel: Nom du profil
   save: Enregistrer
   planTitle: Ton abonnement
-  planBody: 'Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l''univers existe. Résiliation : voir ci-dessous.'
+  planBody: 'Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l''univers existe. Résiliable à tout moment.'
   days: jours payés
   paid: déjà versés
   tanks: chars financés
@@ -30,7 +30,7 @@ en:
   nameLabel: Profile name
   save: Save
   planTitle: Your subscription
-  planBody: 'Daily debit of {pct}% of your shlagidollars, for as long as the universe exists. Cancellation: see below.'
+  planBody: 'Daily debit of {pct}% of your shlagidollars, for as long as the universe exists. Cancel at any time.'
   days: days paid
   paid: paid so far
   tanks: tanks funded

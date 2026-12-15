@@ -3040,7 +3040,7 @@ components:
         perk3: Daily support for the Security of Ichraelle™
         perk4: A green badge nobody will see
         subscribe: Subscribe
-        fine: After the first day, {pct}% of your shlagidollars is taken every day. Cancelling is impossible, we prefer to say it upfront.
+        fine: After the first day, {pct}% of your shlagidollars is taken every day. You can cancel at any time from your profile.
         termsTitle: Terms of Service
         termsIntro: 'Version 311.4, replaces versions 311.3 to 1.0, which never knew. Scroll to the bottom: we checked, nobody ever has.'
         termsEnd: End of terms. The CEO thanks you for reading them, he does not believe it, but thanks.
@@ -3057,7 +3057,7 @@ components:
             body: The first day is billed at the displayed price, -30% promo included (the crossed-out price never existed, it is there for decoration). Every following calendar day, 1% of your shlagidollars is taken. This percentage is fixed, except when it goes up.
           a3:
             title: 3. Cancellation
-            body: You may unsubscribe at any time by clicking "Unsubscribe". The server will answer "Server error". This is a special operation. Allow three business days, then three more, then an eternity.
+            body: The subscription can be cancelled at any time from your profile by clicking "Unsubscribe".
           a4:
             title: 4. Use of funds
             body: Debits fund 100% of the Security of Ichraelle™, its assault tanks (model Panzer-Poot) and its close-range drones. Splotireichy does not do politics. Splotireichy funds those who do.
@@ -3093,7 +3093,7 @@ components:
             body: You have 14 days to withdraw. They started yesterday, and ended the day before.
           a15:
             title: 15. Force majeure
-            body: In case of war, plague, server outage or Monday, debits continue. Monday is a server outage we acknowledge.
+            body: In case of war, plague or Monday, debits continue.
           a16:
             title: 16. Acceptance
             body: By scrolling this page, you accept. By not scrolling it, you accept too, but the button stays greyed. Thank you for choosing Splotireichy, we play, you pay.
@@ -3104,7 +3104,7 @@ components:
         nameLabel: Profile name
         save: Save
         planTitle: Your subscription
-        planBody: 'Daily debit of {pct}% of your shlagidollars, for as long as the universe exists. Cancellation: see below.'
+        planBody: Daily debit of {pct}% of your shlagidollars, for as long as the universe exists. Cancel at any time.
         days: days paid
         paid: paid so far
         tanks: tanks funded

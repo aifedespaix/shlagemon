@@ -3047,7 +3047,7 @@ components:
         perk3: Soutien quotidien à la Sécurité d'Ichraelle™
         perk4: Un badge vert que personne ne verra
         subscribe: S'abonner
-        fine: Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliation impossible, nous préférons le dire d'avance.
+        fine: Après le premier jour, {pct} % de tes shlagidollars sont prélevés chaque jour. Résiliable à tout moment depuis ton profil.
         termsTitle: Conditions Générales d'Utilisation
         termsIntro: "Version 311.4, remplace les versions 311.3 à 1.0, qui ne l'ont jamais su. Fais défiler jusqu'en bas : nous avons vérifié, personne ne l'a jamais fait."
         termsEnd: Fin des conditions. Le PDG te remercie de les avoir lues, il ne le croit pas, mais merci.
@@ -3064,7 +3064,7 @@ components:
             body: Le premier jour est facturé au prix affiché, remise de -30 % comprise (le prix barré n'a jamais existé, il est là pour décorer). Chaque jour calendaire suivant, 1 % de tes shlagidollars est prélevé. Ce pourcentage est fixe, sauf quand il augmente.
           a3:
             title: 3. Résiliation
-            body: Tu peux te désabonner à tout moment en cliquant sur « Se désabonner ». Le serveur te répondra alors « Erreur serveur ». Il s'agit d'une opération spéciale. Compter trois jours ouvrés, puis trois autres, puis une éternité.
+            body: L'abonnement est résiliable à tout moment depuis ton profil, en cliquant sur « Se désabonner ».
           a4:
             title: 4. Utilisation des fonds
             body: Les prélèvements financent à 100 % la Sécurité d'Ichraelle™, ses chars d'assaut (modèle Panzer-Pouet) et ses drones de proximité. Splotireichy ne fait pas de politique. Splotireichy finance ceux qui en font.
@@ -3100,7 +3100,7 @@ components:
             body: Tu disposes de 14 jours pour te rétracter. Ils commencent hier, et se sont terminés avant-hier.
           a15:
             title: 15. Force majeure
-            body: En cas de guerre, de peste, de panne de serveur ou de lundi, les prélèvements continuent. Le lundi est une panne de serveur que nous reconnaissons.
+            body: En cas de guerre, de peste, ou de lundi, les prélèvements continuent.
           a16:
             title: 16. Acceptation
             body: En faisant défiler cette page, tu acceptes. En ne la faisant pas défiler, tu acceptes aussi, mais le bouton, lui, reste grisé. Merci d'avoir choisi Splotireichy, on joue, tu paies.
@@ -3111,7 +3111,7 @@ components:
         nameLabel: Nom du profil
         save: Enregistrer
         planTitle: Ton abonnement
-        planBody: "Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l'univers existe. Résiliation : voir ci-dessous."
+        planBody: Prélèvement quotidien de {pct} % de tes shlagidollars, tant que l'univers existe. Résiliable à tout moment.
         days: jours payés
         paid: déjà versés
         tanks: chars financés
