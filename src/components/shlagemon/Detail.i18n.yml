@@ -50,6 +50,8 @@ fr:
     item: Obtenu grâce à un objet
   obtainedLabel: Obtenu
   setMain: Définir comme principal
+  odorElixir: 'Élixir d''odeur'
+  odorElixirTip: Sa rareté suit son niveau
 en:
   equipItemTitle: Equip an item
   allowEvolution: Allow this Shlagemon to evolve?
@@ -102,3 +104,5 @@ en:
     item: Obtained with an item
   obtainedLabel: Obtained
   setMain: Set as main
+  odorElixir: Odor Elixir
+  odorElixirTip: Its rarity follows its level

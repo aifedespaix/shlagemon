@@ -172,6 +172,14 @@ function onActivate() {
         >
           <div class="i-carbon-crown inline-block align-middle text-base" />
         </span>
+        <span
+          v-if="mon.rarityFollowsLevel"
+          v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
+          class="shrink-0 text-emerald-600 dark:text-emerald-400"
+          :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
+        >
+          <div class="i-carbon-chemistry inline-block align-middle text-base" />
+        </span>
       </div>
       <!-- Occupé : une ligne de statut à la place des types (le détail reste lisible) -->
       <div
@@ -288,6 +296,14 @@ function onActivate() {
         </span>
         <span v-if="isLegendary" class="rounded-md bg-white px-0.5 text-sm text-amber-500 leading-4 dark:bg-gray-900" :aria-label="t('components.shlagemon.ListItem.legendary')">
           <div class="i-carbon-crown" />
+        </span>
+        <span
+          v-if="mon.rarityFollowsLevel"
+          v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
+          class="rounded-md bg-white px-0.5 text-sm text-emerald-600 leading-4 dark:bg-gray-900 dark:text-emerald-400"
+          :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
+        >
+          <div class="i-carbon-chemistry" />
         </span>
       </span>
       <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute bottom-1 right-1" />

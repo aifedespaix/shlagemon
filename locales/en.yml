@@ -2075,6 +2075,8 @@ components:
         egg: Hatched at the hen house
         gift: Gift
         item: Obtained with an item
+      odorElixir: Odor Elixir
+      odorElixirTip: Its rarity follows its level
     DexInfo:
       hp: HP
       attack: Attack
@@ -2154,6 +2156,8 @@ components:
       attack: ATK
       defense: DEF
       busy: Busy
+      odorElixir: 'Odor Elixir: its rarity follows its level'
+      odorElixirLabel: Odor Elixir
     Stats:
       view: View statistic
     XpBar:

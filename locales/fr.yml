@@ -2082,6 +2082,8 @@ components:
         egg: Éclos au poulailler
         gift: Cadeau
         item: Obtenu grâce à un objet
+      odorElixir: Élixir d'odeur
+      odorElixirTip: Sa rareté suit son niveau
     DexInfo:
       hp: PV
       attack: Attaque
@@ -2161,6 +2163,8 @@ components:
       attack: ATQ
       defense: DÉF
       busy: Occupé
+      odorElixir: "Élixir d'odeur : sa rareté suit son niveau"
+      odorElixirLabel: Élixir d'odeur
     Stats:
       view: Voir la statistique
     XpBar:

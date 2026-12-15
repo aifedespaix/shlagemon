@@ -59,6 +59,9 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
         <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
           <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
         </ShlagemonDetailChip>
+        <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+          <span i-carbon-chemistry /> {{ t('components.shlagemon.Detail.odorElixir') }}
+        </ShlagemonDetailChip>
         <ShlagemonDetailChip v-if="inMultiExp" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">
           <span i-carbon-growth /> {{ t('components.shlagemon.Detail.multiExp') }}
         </ShlagemonDetailChip>

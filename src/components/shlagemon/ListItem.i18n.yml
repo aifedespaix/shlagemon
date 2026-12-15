@@ -9,6 +9,8 @@ fr:
   shiny: Shiny
   legendary: Légendaire
   implants: '{n} niveaux d''implants (Giga-Usine)'
+  odorElixir: 'Élixir d''odeur : sa rareté suit son niveau'
+  odorElixirLabel: 'Élixir d''odeur'
 en:
   new: New
   levelShort: Lv
@@ -20,3 +22,5 @@ en:
   shiny: Shiny
   legendary: Legendary
   implants: '{n} implant levels (Gigafactory)'
+  odorElixir: 'Odor Elixir: its rarity follows its level'
+  odorElixirLabel: Odor Elixir
