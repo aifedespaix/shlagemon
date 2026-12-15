@@ -554,6 +554,55 @@ html.dark .zm .zm-lock {
   display: grid;
   gap: 3px;
 }
+.zt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.zt-title {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.zt-mons {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 26px);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zt-mon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--zt-c, #a8a878);
+  font-size: 10px;
+  font-weight: 700;
+}
+.zt-mon > span {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.zt-mon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.zt-mon--unknown {
+  background: rgb(128 128 150 / 0.3);
+}
+.zt-mon--more {
+  background: rgb(128 128 150 / 0.3);
+  font-variant-numeric: tabular-nums;
+}
 .zt b {
   font-size: 13px;
 }

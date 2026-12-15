@@ -4,6 +4,7 @@ import { DivIcon } from 'leaflet'
 import { computed, watch } from 'vue'
 import { useZoneCompletion } from '~/composables/useZoneCompletion'
 import { i18n } from '~/modules/i18n'
+import { useShlagedexStore } from '~/stores/shlagedex'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
 import { setTooltip } from '~/utils/tooltip'
@@ -53,6 +54,9 @@ function segments(count: number, total: number, kind: 'c' | 's' | 'g'): string {
   }
   return `${html}</span>`
 }
+
+/** Round badges shown at most per zone: 3 columns × 2 rows, the last one becomes « +N » when there are more. */
+const MAX_BUBBLES = 6
 
 export function useMapMarkers(map: LeafletMap) {
   const markers = new Map<ZoneId, {
@@ -159,6 +163,38 @@ export function useMapMarkers(map: LeafletMap) {
       return `<ul class="zt-places">${rows}</ul>`
     }
 
+    /**
+     * Species of the zone as small round badges (type color behind the sprite).
+     * Never seen: neutral grey silhouette, so neither the type nor the look is spoiled.
+     * Same classes as ShlagemonImage / ShlagemonSilhouette (HTML string, no component here).
+     */
+    function monsHtml(): string {
+      const list = zone.shlagemons ?? []
+      if (!list.length)
+        return ''
+      const dex = useShlagedexStore()
+      const extra = list.length > MAX_BUBBLES
+        ? list.length - (MAX_BUBBLES - 1)
+        : 0
+      const shown = extra
+        ? list.slice(0, MAX_BUBBLES - 1)
+        : list
+      const items = shown.map((base) => {
+        const mon = dex.shlagemons.find(m => m.base.id === base.id)
+        const src = `/shlagemons/${base.id}/${base.id}-w512.webp`
+        if (!mon)
+          return `<li class="zt-mon zt-mon--unknown"><span class="shlagemon-silhouette"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" /></span></li>`
+        const color = escapeHtml(base.types[0]?.color ?? '#A8A878')
+        const name = escapeHtml(t(base.name))
+        return `<li class="zt-mon" style="--zt-c:${color}" title="${name}"><span class="${mon.isShiny
+          ? 'shlagemon-image--shiny'
+          : ''}"><img src="${src}" alt="${name}" loading="lazy" decoding="async" draggable="false" /></span></li>`
+      })
+      if (extra)
+        items.push(`<li class="zt-mon zt-mon--more" aria-label="+${extra}">+${extra}</li>`)
+      return `<ul class="zt-mons" aria-label="${escapeHtml(t('components.leaflet.map.zoneMons'))}">${items.join('')}</ul>`
+    }
+
     /** Rich tooltip (hover on desktop, long press on touch): level, progress, king, or why it is closed. */
     function tipHtml(): string {
       const name = escapeHtml(t(zone.name))
@@ -170,7 +206,10 @@ export function useMapMarkers(map: LeafletMap) {
               : 0,
           })
         : t('components.leaflet.map.tipVillage', { min: zone.minLevel })
-      let html = `<div class="zt"><b>${name}</b><span class="zt-sub">${escapeHtml(sub)}</span>`
+      const mons = wild && !locked
+        ? monsHtml()
+        : ''
+      let html = `<div class="zt"><div class="zt-head"><div class="zt-title"><b>${name}</b><span class="zt-sub">${escapeHtml(sub)}</span></div>${mons}</div>`
       if (zone.type === 'village')
         html += placesHtml()
       if (locked) {

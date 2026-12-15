@@ -2423,6 +2423,7 @@ components:
         rarity: Rarity 100, empty / partial / full
         locked: Locked zone
         next: Next step
+      zoneMons: Shlagémons of the zone
   shop:
     ItemDetail:
       unitPrice: Unit price

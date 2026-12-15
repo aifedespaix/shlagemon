@@ -2430,6 +2430,7 @@ components:
         rarity: Rareté 100, vide / partiel / plein
         locked: Zone verrouillée
         next: Prochaine étape
+      zoneMons: Shlagémons de la zone
   shop:
     ItemDetail:
       unitPrice: Prix unitaire

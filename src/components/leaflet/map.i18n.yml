@@ -2,6 +2,7 @@ fr:
   tipWild: Zone sauvage · niveaux {min} à {max}
   tipVillage: Village · niveau {min}
   captured: Capturés
+  zoneMons: Shlagémons de la zone
   shiny: Shiny
   rarity: Rareté 100
   kingDone: Roi battu
@@ -31,6 +32,7 @@ en:
   tipWild: Wild zone · levels {min} to {max}
   tipVillage: Village · level {min}
   captured: Captured
+  zoneMons: Shlagémons of the zone
   shiny: Shiny
   rarity: Rarity 100
   kingDone: King defeated
