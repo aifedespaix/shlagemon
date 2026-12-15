@@ -35,6 +35,35 @@ describe('trainerMonLevel', () => {
   })
 })
 
+describe('createTrainerRoster duo kings', () => {
+  it('fields near-max rarity from zone 60, even a bit above the wild max', () => {
+    for (let i = 0; i < 20; i++) {
+      const roster = createTrainerRoster(king, { zoneMaxLevel: 60, highestWildLevel: 60, isKing: true })
+      for (const mon of roster) {
+        expect(mon.rarity).toBeGreaterThanOrEqual(55)
+        expect(mon.rarity).toBeLessThanOrEqual(70)
+      }
+    }
+  })
+
+  it('reaches 195-200 once the anomaly is active', () => {
+    const roster = createTrainerRoster(king, {
+      zoneMaxLevel: 90,
+      highestWildLevel: 90,
+      isKing: true,
+      anomalyActive: true,
+    })
+    for (const mon of roster)
+      expect(mon.rarity).toBeGreaterThanOrEqual(195)
+  })
+
+  it('leaves kings below zone 60 on the old range', () => {
+    const roster = createTrainerRoster(king, { zoneMaxLevel: 59, highestWildLevel: 59, isKing: true })
+    for (const mon of roster)
+      expect(mon.rarity).toBeLessThanOrEqual(59)
+  })
+})
+
 describe('createTrainerRoster', () => {
   it('rolls the whole team within the king rarity range', () => {
     for (let i = 0; i < 20; i++) {

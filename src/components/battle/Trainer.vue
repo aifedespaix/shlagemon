@@ -21,6 +21,7 @@ const featureLock = useFeatureLockStore()
 const game = useGameStore()
 const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
+const anomaly = useAnomalyStore()
 const kingPotion = useKingPotionStore()
 const lootBox = useLootBoxStore()
 const lootBoxModal = useLootBoxModalStore()
@@ -190,6 +191,7 @@ function rollRoster() {
         highestWildLevel: wildLevel.highestWildLevel,
         isKing: Boolean(isZoneKing.value),
         playerLevel: dex.highestLevel,
+        anomalyActive: anomaly.active,
       })
     : []
 }
