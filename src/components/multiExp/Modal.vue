@@ -21,7 +21,19 @@ const sortByEvolution = ref(false)
 const legendOpen = ref(false)
 
 /** Objectifs repliables ; sans choix mémorisé, repliés dès que tous sont atteints. */
-const objectivesPref = useLocalStorage<boolean | null>('multiExp.objectivesOpen', null)
+const objectivesPref = useLocalStorage<boolean | null>('multiExp.objectivesOpen', null, {
+  // Sérialiseur explicite : sans lui, « false » relu serait une chaîne truthy et le repli ne serait jamais mémorisé.
+  serializer: {
+    read: (raw: string) => (raw === 'true'
+      ? true
+      : raw === 'false'
+        ? false
+        : null),
+    write: (v: boolean | null) => (v === null
+      ? ''
+      : String(v)),
+  },
+})
 const allObjectivesDone = computed(() => store.objectives.every(o => o.done))
 const objectivesOpen = computed({
   get: () => objectivesPref.value ?? !allObjectivesDone.value,
@@ -202,7 +214,7 @@ function onPick(mon: DexShlagemon) {
         </p>
       </section>
 
-      <section class="flex shrink-0 flex-col gap-2" :aria-label="t('components.multiExp.Modal.objectivesTitle')">
+      <section class="flex shrink-0 flex-col gap-2 border-t border-gray-200 pt-2 dark:border-gray-700" :aria-label="t('components.multiExp.Modal.objectivesTitle')">
         <button
           type="button"
           class="flex items-center justify-between gap-2 rounded text-left font-bold"
@@ -215,7 +227,7 @@ function onPick(mon: DexShlagemon) {
             <span :class="objectivesOpen ? 'i-carbon:chevron-up' : 'i-carbon:chevron-down'" aria-hidden="true" />
           </span>
         </button>
-        <ul v-show="objectivesOpen" class="flex flex-col gap-2">
+        <ul v-show="objectivesOpen" class="tiny-scrollbar max-h-[28dvh] flex flex-col gap-2 overflow-y-auto overscroll-contain pr-1">
           <li v-for="objective in store.objectives" :key="objective.id" class="flex flex-col gap-1">
             <div class="flex items-center gap-2 text-sm">
               <span
