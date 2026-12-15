@@ -1,7 +1,7 @@
 import type { Trainer } from '~/type/trainer'
 import { describe, expect, it } from 'vitest'
 import { kings } from '~/data/kings'
-import { adaptiveKingLevel, cloneForBattle, createTrainerRoster, KING_RARITY_GAP, trainerMonLevel, trainerRarityRange } from './trainerRoster'
+import { adaptiveKingLevel, cloneForBattle, createTrainerRoster, KING_RARITY_GAP, trainerBossIndex, trainerMonLevel, trainerRarityRange } from './trainerRoster'
 
 const king: Trainer = kings['route-du-nawak']
 
@@ -45,6 +45,25 @@ describe('createTrainerRoster', () => {
         expect(mon.rarity).toBeLessThanOrEqual(40)
       }
     }
+  })
+
+  it('gives ordinary trainers a boss whose rarity equals its level', () => {
+    const trainer: Trainer = {
+      ...king,
+      id: 'dresseur-test',
+      shlagemons: ['roux-pas-cool', 'roux-pas-cool', 'roux-pas-cool'],
+    }
+    for (let i = 0; i < 20; i++) {
+      const roster = createTrainerRoster(trainer, { zoneMaxLevel: 40, highestWildLevel: 40, isKing: false })
+      const last = roster[roster.length - 1]
+      expect(last.rarity).toBe(last.lvl)
+    }
+  })
+
+  it('leaves kings and lone trainers without a boss', () => {
+    expect(trainerBossIndex(1, false)).toBe(-1)
+    expect(trainerBossIndex(4, true)).toBe(-1)
+    expect(trainerBossIndex(3, false)).toBe(2)
   })
 
   it('skips unknown Shlagémons', () => {

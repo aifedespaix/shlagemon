@@ -75,6 +75,20 @@ export function trainerMonLevel(trainer: Trainer, index: number, zoneMaxLevel: n
   return zoneMaxLevel + 1 - (trainer.shlagemons.length - 1 - index)
 }
 
+/** Rareté maximale d'un boss de dresseur (rareté alignée sur le niveau). */
+export const TRAINER_BOSS_MAX_RARITY = 100
+
+/**
+ * Indice du « boss » d'une équipe de dresseur ordinaire : son dernier
+ * Shlagémon, dont la rareté vaut son niveau. Pas de boss pour un dresseur
+ * seul (un seul Shlagémon) ni pour les rois, déjà tous de haute rareté.
+ */
+export function trainerBossIndex(teamSize: number, isKing: boolean): number {
+  return !isKing && teamSize >= 2
+    ? teamSize - 1
+    : -1
+}
+
 function findBase(id: string): BaseShlagemon | undefined {
   return allShlagemons.find(b => b.id === id)
 }
@@ -87,6 +101,7 @@ function findBase(id: string): BaseShlagemon | undefined {
  */
 export function createTrainerRoster(trainer: Trainer, context: TrainerRosterContext): DexShlagemon[] {
   const { min, max } = trainerRarityRange(context.highestWildLevel, context.isKing)
+  const bossIndex = trainerBossIndex(trainer.shlagemons.length, context.isKing)
   return trainer.shlagemons.flatMap((spec, index) => {
     const base = findBase(typeof spec === 'string'
       ? spec
@@ -97,7 +112,9 @@ export function createTrainerRoster(trainer: Trainer, context: TrainerRosterCont
     const level = context.isKing && typeof spec === 'string'
       ? adaptiveKingLevel(baseLevel, trainer.shlagemons.length - 1 - index, context.playerLevel)
       : baseLevel
-    const mon = createDexShlagemon(base, false, level, max, min)
+    const mon = index === bossIndex
+      ? createDexShlagemon(base, false, level, Math.min(TRAINER_BOSS_MAX_RARITY, level), Math.min(TRAINER_BOSS_MAX_RARITY, level))
+      : createDexShlagemon(base, false, level, max, min)
     applyEnemyKit(mon, rollEnemyKit(level, context.isKing))
     return [mon]
   })
