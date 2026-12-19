@@ -389,35 +389,37 @@ function onActivate() {
         :shiny="mon.isShiny" :ultra="mon.isUltra"
         class="h-full w-full object-contain transition-opacity"
       />
-      <span class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
-        {{ t('components.shlagemon.ListItem.levelShort') }} {{ mon.lvl }}
-      </span>
-      <span class="absolute right-1 top-1 flex items-center gap-1">
-        <UiCheckBox
-          v-if="showCheckbox"
-          class="scale-90"
-          :model-value="isActive"
-          :disabled="locked || disabled"
-          @update:model-value="onActivate"
-          @click.stop
-        />
-        <span
-          v-if="mon.isShiny"
-          class="rounded-md bg-white px-0.5 text-sm text-yellow-500 leading-4 dark:bg-gray-900"
-          :aria-label="t('components.shlagemon.ListItem.shiny')"
-        >
-          <div class="i-carbon-star-filled" />
+      <div class="pointer-events-none absolute inset-x-1 top-1 flex items-start justify-between gap-1">
+        <span class="shrink-0 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
+          {{ t('components.shlagemon.ListItem.levelShort') }} {{ mon.lvl }}
         </span>
-        <ShlagemonStateChips :chips="chips" />
-        <span
-          v-if="mon.rarityFollowsLevel"
-          v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
-          class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
-          :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
-        >
-          <div :class="[odorElixir.icon, odorElixir.iconClass]" />
+        <span class="pointer-events-auto min-w-0 flex flex-wrap items-center justify-end gap-1">
+          <UiCheckBox
+            v-if="showCheckbox"
+            class="scale-90"
+            :model-value="isActive"
+            :disabled="locked || disabled"
+            @update:model-value="onActivate"
+            @click.stop
+          />
+          <span
+            v-if="mon.isShiny"
+            class="rounded-md bg-white px-0.5 text-sm text-yellow-500 leading-4 dark:bg-gray-900"
+            :aria-label="t('components.shlagemon.ListItem.shiny')"
+          >
+            <div class="i-carbon-star-filled" />
+          </span>
+          <ShlagemonStateChips :chips="chips" class="flex-wrap justify-end" />
+          <span
+            v-if="mon.rarityFollowsLevel"
+            v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
+            class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
+            :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
+          >
+            <div :class="[odorElixir.icon, odorElixir.iconClass]" />
+          </span>
         </span>
-      </span>
+      </div>
       <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute bottom-1 right-1" />
       <span
         v-if="metric.kind === 'rarity'"
