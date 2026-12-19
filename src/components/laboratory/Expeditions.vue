@@ -106,7 +106,7 @@ function auto() {
   const used: string[] = []
   squad.value = mission.value.posts.map((post) => {
     const found = dex.shlagemons
-      .filter(m => !m.busy && !used.includes(m.id) && postMismatch(post, m) === null)
+      .filter(m => !m.busy && m.id !== dex.activeShlagemon?.id && !used.includes(m.id) && postMismatch(post, m) === null)
       .sort((a, b) => a.lvl - b.lvl)[0]
     if (found)
       used.push(found.id)

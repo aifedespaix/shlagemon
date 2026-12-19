@@ -2090,6 +2090,8 @@ components:
       shiny: Shiny
       multiExp: Multi-EXP
       busy: Busy
+      mainBusy: "Busy, can't be set as main right now"
+      mainSick: "Can't change main while the current one is sick"
       xp: Experience
       maxLevel: Max level
       stats: Stats

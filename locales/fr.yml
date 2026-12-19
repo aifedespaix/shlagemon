@@ -2097,6 +2097,8 @@ components:
       shiny: Shiny
       multiExp: Multi-EXP
       busy: Occupé
+      mainBusy: Occupé, impossible de le choisir comme principal
+      mainSick: "Pas de changement de principal tant que le malade n'est pas soigné"
       xp: Expérience
       maxLevel: Niveau max
       stats: Statistiques

@@ -35,6 +35,15 @@ const showConfirm = ref(false)
 const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 
 const isActive = computed(() => !!props.mon && props.mon.id === store.activeShlagemon?.id)
+const mainBlocked = computed(() => {
+  if (isActive.value)
+    return ''
+  if (props.mon?.busy)
+    return 'mainBusy'
+  if (disease.active)
+    return 'mainSick'
+  return ''
+})
 const isSick = computed(() => disease.active && isActive.value)
 const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL.value)
 const hpNow = computed(() => props.live
@@ -139,7 +148,7 @@ function toggleUltra() {
     </p>
 
     <!-- Actions : toujours visibles en bas de la fiche -->
-    <footer v-if="!fight" class="detail-actions sticky bottom-0 mt-auto flex items-center gap-2 bg-white px-4 py-3 dark:bg-gray-900">
+    <footer v-if="!fight" class="detail-actions sticky bottom-0 mt-auto flex flex-wrap items-center gap-2 bg-white px-4 py-3 dark:bg-gray-900">
       <UiButton type="danger" variant="outline" class="flex items-center gap-1" @click="showConfirm = true">
         <div i-carbon-trash-can />
         {{ t('components.shlagemon.Detail.release') }}
@@ -147,12 +156,16 @@ function toggleUltra() {
       <UiButton
         type="primary"
         class="flex flex-1 items-center justify-center gap-1"
-        :disabled="isActive"
+        :disabled="isActive || !!mainBlocked"
+        :title="mainBlocked ? t(`components.shlagemon.Detail.${mainBlocked}`) : undefined"
         @click="setActive"
       >
         <div :class="isActive ? 'i-carbon-checkmark' : 'i-carbon-star-filled'" />
         {{ isActive ? t('components.shlagemon.Detail.main') : t('components.shlagemon.Detail.setMain') }}
       </UiButton>
+      <p v-if="mainBlocked" class="basis-full text-center text-xs opacity-70">
+        {{ t(`components.shlagemon.Detail.${mainBlocked}`) }}
+      </p>
     </footer>
 
     <UiModal v-model="showConfirm" size="sm" :title="t('components.shlagemon.Detail.confirmTitle')" :close-on-outside-click="false">
