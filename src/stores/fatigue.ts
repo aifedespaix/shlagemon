@@ -5,6 +5,9 @@ import { toast } from '~/modules/toast'
 import {
   addFatigue,
   exhaustionRemainingMs,
+  FATIGUE_FIGHT_MAX_STEP_MS,
+  FATIGUE_FIGHT_PER_MIN,
+  FATIGUE_PASSIVE_PER_MIN,
   FATIGUE_PER_TRAINER_WIN,
   FATIGUE_PER_WILD_WIN,
   FATIGUE_RECEIVER_RATIO,
@@ -102,8 +105,27 @@ export const useFatigueStore = defineStore('fatigue', () => {
     return true
   }
 
+  let lastTick = Date.now()
+  /** Le principal est en plein combat (sauvage, dresseur, roi ou arène). */
+  function isFighting(): boolean {
+    return useMainPanelStore().isBattle || useArenaStore().inBattle
+  }
+
+  /** Temps de combat : pas de récupération et fatigue continue, même si les combats sont lents. */
+  function accrueFightTime(t: number) {
+    const dt = Math.min(Math.max(0, t - lastTick), FATIGUE_FIGHT_MAX_STEP_MS)
+    const principal = dex.activeShlagemon
+    if (dt <= 0 || !principal || principal.resting || !isFighting())
+      return
+    const perMin = FATIGUE_PASSIVE_PER_MIN + FATIGUE_FIGHT_PER_MIN
+    if (addFatigue(principal, perMin * dt / 60_000, t))
+      warnExhausted(principal)
+  }
+
   function tick() {
     const t = Date.now()
+    accrueFightTime(t)
+    lastTick = t
     now.value = t
     for (const mon of resting.value) {
       if (isRested(mon, t)) {

@@ -13,7 +13,15 @@ export const REST_SPEEDUP = 60
 /** Récupération à l'auberge d'un Shlagémon fatigué mais pas épuisé (points/min). */
 export const FATIGUE_REST_PER_MIN = FATIGUE_MAX / (EXHAUSTION_MS / REST_SPEEDUP / 60_000)
 /** Fatigue gagnée par le principal pour une victoire contre un sauvage. */
-export const FATIGUE_PER_WILD_WIN = 0.3
+export const FATIGUE_PER_WILD_WIN = 0.15
+/**
+ * Fatigue nette du temps de combat (points par minute) : le principal qui se bat ne
+ * récupère pas du tout (la récupération passive est annulée) et prend ce rythme en plus
+ * des victoires, y compris en AFK sur une zone où les combats sont lents.
+ */
+export const FATIGUE_FIGHT_PER_MIN = 1.5
+/** Plus long intervalle compté d'un coup (veille, onglet gelé) pour le temps de combat. */
+export const FATIGUE_FIGHT_MAX_STEP_MS = 120_000
 /**
  * Fatigue gagnée par le principal pour chaque Shlagémon battu d'un dresseur, d'un roi
  * ou à l'arène : un dresseur (2-3 Shlagémons) coûte 12-18 %, donc 6 à 8 dresseurs
