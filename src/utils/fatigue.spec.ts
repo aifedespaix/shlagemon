@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { addFatigue, EXHAUSTION_MS, fatigueOf, isExhausted, multiExpBlock, startRest, stopRest } from './fatigue'
+import { addFatigue, EXHAUSTION_MS, FATIGUE_PER_TRAINER_WIN, fatigueOf, isExhausted, multiExpBlock, startRest, stopRest } from './fatigue'
 
 const MIN = 60_000
 
 describe('fatigue', () => {
+  it('épuise après 6 à 8 dresseurs de 2-3 Shlagémons d\'affilée', () => {
+    const m: any = {}
+    let trainers = 0
+    for (let t = 0; !m.exhaustedUntil && t < 20; t++) {
+      for (let k = 0; k < 2 + (t % 2); k++)
+        addFatigue(m, FATIGUE_PER_TRAINER_WIN, t * 30_000 + k * 5_000)
+      trainers++
+    }
+    expect(trainers).toBeGreaterThanOrEqual(5)
+    expect(trainers).toBeLessThanOrEqual(8)
+  })
+
   it('récupère 1 % par minute', () => {
     const m = { fatigue: 50, fatigueAt: 0 }
     expect(fatigueOf(m, 10 * MIN)).toBeCloseTo(40)

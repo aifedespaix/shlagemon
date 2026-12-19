@@ -14,8 +14,12 @@ export const REST_SPEEDUP = 60
 export const FATIGUE_REST_PER_MIN = FATIGUE_MAX / (EXHAUSTION_MS / REST_SPEEDUP / 60_000)
 /** Fatigue gagnée par le principal pour une victoire contre un sauvage. */
 export const FATIGUE_PER_WILD_WIN = 0.3
-/** Fatigue gagnée par le principal pour une victoire contre un dresseur, un roi ou à l'arène. */
-export const FATIGUE_PER_TRAINER_WIN = 1
+/**
+ * Fatigue gagnée par le principal pour chaque Shlagémon battu d'un dresseur, d'un roi
+ * ou à l'arène : un dresseur (2-3 Shlagémons) coûte 12-18 %, donc 6 à 8 dresseurs
+ * d'affilée épuisent le même Shlagémon.
+ */
+export const FATIGUE_PER_TRAINER_WIN = 6
 /** Part de ce gain que reçoivent les Shlagémons du multi-EXP. */
 export const FATIGUE_RECEIVER_RATIO = 0.5
 /** Nombre de places à l'auberge. */
