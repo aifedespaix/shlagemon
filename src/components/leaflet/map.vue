@@ -585,7 +585,7 @@ html.dark .zm .zm-lock {
   font-size: 10px;
   font-weight: 700;
 }
-.zt-mon > span {
+.zt-mon > .zt-img {
   display: block;
   width: 22px;
   height: 22px;
@@ -595,6 +595,12 @@ html.dark .zm .zm-lock {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* Names, badges and the species beyond the 6th only exist in the zone card (panel/Map.vue). */
+.zt-nm,
+.zt-bd,
+.zt-x {
+  display: none;
 }
 .zt-mon--unknown {
   background: rgb(128 128 150 / 0.3);

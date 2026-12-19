@@ -172,25 +172,32 @@ export function useMapMarkers(map: LeafletMap) {
       if (!list.length)
         return ''
       const dex = useShlagedexStore()
+      // The tooltip keeps 6 round badges at most (the last one is « +N »); the zone card shows every species, so
+      // the extra ones carry `zt-x` (hidden in the tooltip) and the « +N » carries `zt-more` (hidden in the card).
       const extra = list.length > MAX_BUBBLES
         ? list.length - (MAX_BUBBLES - 1)
         : 0
-      const shown = extra
-        ? list.slice(0, MAX_BUBBLES - 1)
-        : list
-      const items = shown.map((base) => {
+      const items = list.map((base, i) => {
+        const hide = extra && i >= MAX_BUBBLES - 1
+          ? ' zt-x'
+          : ''
         const mon = dex.shlagemons.find(m => m.base.id === base.id)
         const src = `/shlagemons/${base.id}/${base.id}-w512.webp`
         if (!mon)
-          return `<li class="zt-mon zt-mon--unknown"><span class="shlagemon-silhouette"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" /></span></li>`
+          return `<li class="zt-mon zt-mon--unknown${hide}"><span class="zt-img shlagemon-silhouette"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="zt-nm">???</span></li>`
         const color = escapeHtml(base.types[0]?.color ?? '#A8A878')
         const name = escapeHtml(t(base.name))
-        return `<li class="zt-mon" style="--zt-c:${color}" title="${name}"><span class="${mon.isShiny
+        const badges = `<span class="zt-bd"><i>✓</i>${mon.isShiny
+          ? '<i class="s">★</i>'
+          : ''}${mon.rarity >= 100
+          ? '<i>100</i>'
+          : ''}</span>`
+        return `<li class="zt-mon${hide}" style="--zt-c:${color}" title="${name}"><span class="zt-img ${mon.isShiny
           ? 'shlagemon-image--shiny'
-          : ''}"><img src="${src}" alt="${name}" loading="lazy" decoding="async" draggable="false" /></span></li>`
+          : ''}"><img src="${src}" alt="${name}" loading="lazy" decoding="async" draggable="false" /></span>${badges}<span class="zt-nm">${name}</span></li>`
       })
       if (extra)
-        items.push(`<li class="zt-mon zt-mon--more" aria-label="+${extra}">+${extra}</li>`)
+        items.splice(MAX_BUBBLES - 1, 0, `<li class="zt-mon zt-mon--more zt-more" aria-label="+${extra}">+${extra}</li>`)
       return `<ul class="zt-mons" aria-label="${escapeHtml(t('components.leaflet.map.zoneMons'))}">${items.join('')}</ul>`
     }
 

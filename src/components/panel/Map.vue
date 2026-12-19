@@ -103,16 +103,17 @@ useResizeObserver(root, ([entry]) => {
       <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
         <div class="zone-card__info" v-html="preview.html" />
-        <button
-          v-if="!preview.locked"
-          type="button"
-          class="zone-card__go"
-          @click="onSelect(preview.id)"
-        >
-          <span class="i-carbon:arrow-right" aria-hidden="true" />
-          {{ t('components.panel.Map.go') }}
-        </button>
-        <span v-if="!preview.locked" class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
+        <div v-if="!preview.locked" class="zone-card__foot">
+          <span class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
+          <button
+            type="button"
+            class="zone-card__go"
+            @click="onSelect(preview.id)"
+          >
+            <span class="i-carbon:arrow-right" aria-hidden="true" />
+            {{ t('components.panel.Map.go') }}
+          </button>
+        </div>
       </div>
       <template v-if="travel.active">
         <!-- A tap anywhere (or Escape) ends the trip at once. -->
@@ -143,14 +144,14 @@ useResizeObserver(root, ([entry]) => {
 .zone-card {
   position: absolute;
   z-index: 1000;
-  left: 0.5rem;
-  right: 0.5rem;
+  /* Never wider than its content needs: centred, 560 px at most, whatever the screen. */
+  left: 50%;
+  translate: -50% 0;
+  width: min(35rem, calc(100% - 1rem));
   bottom: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  display: grid;
   gap: 0.75rem;
-  padding: 0.75rem;
+  padding: 0.875rem 1rem 1rem;
   border-radius: 0.75rem;
   border: 1px solid rgb(128 128 150 / 0.3);
   background: rgb(255 255 255);
@@ -161,13 +162,119 @@ useResizeObserver(root, ([entry]) => {
   color: rgb(var(--brand-50));
 }
 .zone-card__info {
-  flex: 1;
   min-width: 0;
 }
+.zone-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
 .zone-card__hint {
-  flex-basis: 100%;
   font-size: 0.6875rem;
   opacity: 0.6;
+}
+/* Species: big tiles with name and badges, instead of the 26 px bubbles of the tooltip. */
+.zone-card__info :deep(.zt-head) {
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.zone-card__info :deep(.zt-mons) {
+  --sz: 4.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.zone-card__info :deep(.zt-mon) {
+  position: relative;
+  display: block;
+  width: var(--sz);
+  height: auto;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+}
+.zone-card__info :deep(.zt-more) {
+  display: none;
+}
+.zone-card__info :deep(.zt-x) {
+  display: block;
+}
+.zone-card__info :deep(.zt-mon > .zt-img) {
+  display: grid;
+  place-items: center;
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--zt-c, #a8a878) 28%, transparent);
+}
+.zone-card__info :deep(.zt-mon--unknown > .zt-img) {
+  background: rgb(128 128 150 / 0.22);
+}
+.zone-card__info :deep(.zt-mon img) {
+  width: 84%;
+  height: 84%;
+}
+.zone-card__info :deep(.zt-nm) {
+  display: block;
+  margin-top: 0.1875rem;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zone-card__info :deep(.zt-bd) {
+  position: absolute;
+  top: calc(var(--sz) - 1.125rem);
+  right: 0.1875rem;
+  display: flex;
+  gap: 0.125rem;
+}
+.zone-card__info :deep(.zt-bd i) {
+  padding: 0.125rem 0.1875rem;
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.9);
+  color: rgb(var(--brand-950));
+  font-size: 0.5625rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.zone-card__info :deep(.zt-bd i.s) {
+  color: #b07800;
+}
+:global(.dark) .zone-card__info :deep(.zt-bd i) {
+  background: rgb(24 24 32 / 0.9);
+  color: rgb(var(--brand-50));
+}
+@media (max-width: 639px) {
+  /* Bottom sheet: full width, the species scroll sideways. */
+  .zone-card {
+    left: 0;
+    translate: none;
+    width: 100%;
+    bottom: 0;
+    border-radius: 1rem 1rem 0 0;
+    border-width: 1px 0 0;
+  }
+  .zone-card__info :deep(.zt-mons) {
+    --sz: 3.5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.125rem;
+  }
+  .zone-card__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .zone-card__go {
+    justify-content: center;
+  }
+  .zone-card__hint {
+    display: none;
+  }
 }
 .zone-card__go {
   flex: none;
