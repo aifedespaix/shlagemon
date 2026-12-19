@@ -1,9 +1,9 @@
-import type { ExpeditionMissionId } from '~/utils/laboratoryExpedition'
+import type { ExpeditionMission, ExpeditionMissionId } from '~/utils/laboratoryExpedition'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
-import { expeditionMissions, expeditionShlagpur, expeditionSlots, postMismatch } from '~/utils/laboratoryExpedition'
+import { expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 import { travelAction } from '~/utils/notificationActions'
 
@@ -71,22 +71,26 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   }
 
   /** Récupère le butin d'une expédition terminée. */
-  /** XP et chance de rareté pour chacun des Shlagémons revenus. */
-  function applyGrowth(monIds: string[], growth: { levels: number, rarityChance: number }) {
+  /** XP (missions d'anomalie) et rareté garantie pour chacun des Shlagémons revenus. */
+  function applyGrowth(monIds: string[], mission: ExpeditionMission) {
     let rarity = 0
+    let mons = 0
     for (const id of monIds) {
       const mon = dex.shlagemons.find(m => m.id === id)
       if (!mon)
         continue
-      void dex.gainXp(mon, Math.round(xpForLevel(mon.lvl) * growth.levels))
-      if (!mon.rarityFollowsLevel && mon.rarity < anomaly.maxRarity && Math.random() < growth.rarityChance) {
-        mon.rarity += 1
+      if (mission.growth)
+        void dex.gainXp(mon, Math.round(xpForLevel(mon.lvl) * mission.growth.levels))
+      const gain = monRarityGain(mission, mon, anomaly.maxRarity)
+      if (gain > 0) {
+        mon.rarity += gain
         applyStats(mon)
         applyCurrentStats(mon)
-        rarity++
+        rarity += gain
+        mons++
       }
     }
-    return { rarity }
+    return { rarity, mons }
   }
 
   function collect(id: string) {
@@ -103,9 +107,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     useGameStore().addShlagpur(shlagpur)
     useLootBoxStore().grant(mission.box, 'laboratory')
     exp.monIds.forEach(id => dex.setBusy(id, false))
-    const growth = mission.growth
-      ? applyGrowth(exp.monIds, mission.growth)
-      : null
+    const growth = applyGrowth(exp.monIds, mission)
     return { shlagpur, box: mission.box, growth }
   }
 

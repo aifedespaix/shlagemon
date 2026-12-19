@@ -28,8 +28,6 @@ export interface ExpeditionMission {
   readonly growth?: {
     /** XP donnée à chacun, en fraction du niveau en cours. */
     readonly levels: number
-    /** Chance (0 à 1) que chacun gagne un point de rareté, sans perdre de niveau. */
-    readonly rarityChance: number
   }
 }
 
@@ -142,7 +140,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 900,
     box: 'epic',
     anomalyOnly: true,
-    growth: { levels: 0.5, rarityChance: 0.2 },
+    growth: { levels: 0.5 },
   },
   foyer: {
     id: 'foyer',
@@ -155,7 +153,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 2200,
     box: 'legendary',
     anomalyOnly: true,
-    growth: { levels: 1, rarityChance: 0.4 },
+    growth: { levels: 1 },
   },
   noyau: {
     id: 'noyau',
@@ -168,7 +166,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 4500,
     box: 'legendary',
     anomalyOnly: true,
-    growth: { levels: 2, rarityChance: 0.6 },
+    growth: { levels: 2 },
   },
 }
 
@@ -182,6 +180,21 @@ export const MAX_EXPEDITION_SLOTS = 8
 export const OFFER_ROTATION_MS = 4 * 60 * MINUTE
 /** Nombre de missions tournantes proposées (en plus de la mission fixe). */
 const ROTATING_OFFERS = 4
+
+/** Rareté garantie par Shlagémon envoyé : durée en minutes ÷ 6 (mini +3), ×2 en anomalie. */
+export function expeditionRarityGain(mission: Pick<ExpeditionMission, 'durationMs' | 'anomalyOnly'>): number {
+  const base = Math.max(3, Math.round(mission.durationMs / MINUTE / 6))
+  return mission.anomalyOnly
+    ? base * 2
+    : base
+}
+
+/** Rareté réellement gagnée par un Shlagémon : rognée au plafond, nulle si la rareté suit son niveau. */
+export function monRarityGain(mission: Pick<ExpeditionMission, 'durationMs' | 'anomalyOnly'>, mon: Pick<DexShlagemon, 'rarity' | 'rarityFollowsLevel'>, maxRarity: number): number {
+  if (mon.rarityFollowsLevel)
+    return 0
+  return Math.max(0, Math.min(expeditionRarityGain(mission), maxRarity - mon.rarity))
+}
 
 /** Temps retiré à toutes les expéditions en cours à chaque vague repoussée. */
 export const WAVE_EXPEDITION_BOOST_MS = 2 * MINUTE

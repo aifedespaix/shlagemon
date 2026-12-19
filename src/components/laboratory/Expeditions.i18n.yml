@@ -1,4 +1,15 @@
 fr:
+  title: Missions du labo
+  rarityWord: rareté
+  postCount: '{n} poste(s)'
+  returnIn: 'Retour dans {time}'
+  gainTitle: 'Gain garanti : +{n} rareté par Shlagémon envoyé'
+  gainHint: La barre rose montre la rareté avant/après de chaque Shlagémon de l'équipe.
+  rarityFromTo: 'Rareté {from} → {to}'
+  capped: plafonné
+  atMax: 'Rareté {rarity} : rien à gagner ici'
+  max: max
+  launchGain: 'Lancer · +{n} rareté au total'
   pickMission: Choisir une mission
   rotation: 'Missions renouvelées dans {time}'
   nobody: Personne d’éligible
@@ -24,7 +35,7 @@ fr:
   launch: Lancer l’expédition
   complete: 'Complète l’équipe ({done}/{total})'
   collected: 'Expédition terminée : +{shlagpur} ShlagPur et une boîte à ouvrir.'
-  grown: '{n} Shlagémon(s) gagne(nt) un point de rareté au retour.'
+  grown: '+{n} de rareté répartis sur {count} Shlagémon(s) au retour.'
   box:
     normal: Boîte normale
     rare: Boîte rare
@@ -54,6 +65,17 @@ fr:
     legendary:
       name: Signal légendaire
 en:
+  title: Lab missions
+  rarityWord: rarity
+  postCount: '{n} slot(s)'
+  returnIn: 'Back in {time}'
+  gainTitle: 'Guaranteed gain: +{n} rarity per Shlagemon sent'
+  gainHint: The pink bar shows each team member's rarity before and after.
+  rarityFromTo: 'Rarity {from} → {to}'
+  capped: capped
+  atMax: 'Rarity {rarity}: nothing to gain here'
+  max: max
+  launchGain: 'Launch · +{n} rarity total'
   pickMission: Pick a mission
   rotation: 'Missions refresh in {time}'
   nobody: Nobody eligible
@@ -79,7 +101,7 @@ en:
   launch: Start the expedition
   complete: 'Complete the team ({done}/{total})'
   collected: 'Expedition done: +{shlagpur} ShlagPur and a box to open.'
-  grown: '{n} Shlagemon(s) gain a rarity point on return.'
+  grown: '+{n} rarity spread over {count} Shlagemon on return.'
   box:
     normal: Normal box
     rare: Rare box

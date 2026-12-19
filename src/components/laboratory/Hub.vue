@@ -47,7 +47,7 @@ function collect(id: string) {
     }), { category: 'money', level: 0, pop: true })
   }
   if (loot?.growth?.rarity)
-    toast.success(t(`${ek}.grown`, { n: loot.growth.rarity }), { category: 'shlagemon', level: 1 })
+    toast.success(t(`${ek}.grown`, { n: loot.growth.rarity, count: loot.growth.mons }), { category: 'shlagemon', level: 1 })
 }
 </script>
 

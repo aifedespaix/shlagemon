@@ -3678,7 +3678,7 @@ components:
       hint: Base stats, before level. The bar goes up to the rarity 100 value.
   laboratory:
     Expeditions:
-      title: Expeditions and records
+      title: Lab missions
       bestCombo: Best combo
       wavesWon: Waves repelled
       weekly: 'Type of the week: {type}. An active Shlagémon of this type earns +50% ShlagPur per shot and +50% on expeditions.'
@@ -3744,7 +3744,17 @@ components:
           name: Raid on a hotspot
         noyau:
           name: Descent to the core
-      grown: '{n} Shlagemon(s) gain a rarity point on return.'
+      grown: +{n} rarity spread over {count} Shlagemon on return.
+      rarityWord: rarity
+      postCount: '{n} slot(s)'
+      returnIn: Back in {time}
+      gainTitle: 'Guaranteed gain: +{n} rarity per Shlagemon sent'
+      gainHint: The pink bar shows each team member's rarity before and after.
+      rarityFromTo: Rarity {from} → {to}
+      capped: capped
+      atMax: 'Rarity {rarity}: nothing to gain here'
+      max: max
+      launchGain: Launch · +{n} rarity total
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals
