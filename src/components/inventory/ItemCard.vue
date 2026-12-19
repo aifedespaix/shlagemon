@@ -2,12 +2,10 @@
 import type { Item } from '~/type/item'
 import { storeToRefs } from 'pinia'
 import UiButton from '~/components/ui/Button.vue'
-import UiImageByBackground from '~/components/ui/ImageByBackground.vue'
 import UiKbd from '~/components/ui/Kbd.vue'
 import UiListItem from '~/components/ui/ListItem.vue'
 import UiModal from '~/components/ui/Modal.vue'
 import { badgeBox, eggBox, fabulousPotion, mysteriousPotion, specialPotion } from '~/data/items'
-import { itemFilter } from '~/utils/itemVisual'
 
 const props = withDefaults(defineProps<{
   /** Item to display. */
@@ -48,7 +46,6 @@ const isBattleItem = computed(() => props.item.category === 'battle')
 const showCooldown = computed(() => isBattleItem.value && battleCooldown.isActive)
 
 // Effet visuel si ball (teinte)
-const ballFilter = computed(() => itemFilter(props.item))
 
 // Description courte sous le nom (ligne de la liste)
 const blurb = computed(() =>
@@ -122,18 +119,7 @@ watch(showInfo, (val) => {
   >
     <template #left>
       <div class="mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-1.5 dark:bg-white/5">
-        <div
-          v-if="props.item.icon"
-          class="h-full w-full"
-          :class="[props.item.iconClass, props.item.icon]"
-        />
-        <UiImageByBackground
-          v-else-if="props.item.image"
-          :src="props.item.image"
-          :alt="t(props.item.name)"
-          class="h-full w-full"
-          :style="ballFilter"
-        />
+        <ItemVisual :item="props.item" :alt="t(props.item.name)" class="h-full w-full" />
       </div>
     </template>
 
@@ -198,18 +184,7 @@ watch(showInfo, (val) => {
     @keydown.enter.space.prevent="onCardClick"
   >
     <div class="relative aspect-square w-full flex items-center justify-center rounded-lg bg-slate-100 p-3 dark:bg-white/5">
-      <div
-        v-if="props.item.icon"
-        class="h-full w-full"
-        :class="[props.item.iconClass, props.item.icon]"
-      />
-      <UiImageByBackground
-        v-else-if="props.item.image"
-        :src="props.item.image"
-        :alt="t(props.item.name)"
-        class="h-full w-full"
-        :style="ballFilter"
-      />
+      <ItemVisual :item="props.item" :alt="t(props.item.name)" class="h-full w-full" />
       <span
         v-if="qty > 1"
         class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 tabular-nums dark:border-gray-700 dark:bg-gray-900"
@@ -238,20 +213,7 @@ watch(showInfo, (val) => {
 
   <UiModal v-model="showInfo">
     <div class="flex flex-col items-center gap-2">
-      <div
-        v-if="props.item.icon"
-        class="h-16 w-16"
-        :class="[props.item.iconClass, props.item.icon]"
-      />
-      <img
-        v-else-if="props.item.image"
-        loading="lazy"
-        decoding="async"
-        :src="props.item.image"
-        :alt="t(props.item.name)"
-        class="h-16 w-16 object-contain"
-        :style="ballFilter"
-      >
+      <ItemVisual :item="props.item" :alt="t(props.item.name)" class="h-16 w-16" />
       <h3 class="text-lg font-bold">
         {{ t(props.item.name) }}
       </h3>

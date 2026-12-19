@@ -80,8 +80,6 @@ const style = computed(() => ({
 <style scoped>
 .ball-icon {
   display: block;
-  width: 1em;
-  height: 1em;
   flex: none;
   overflow: visible;
   transition: filter 0.4s ease;
@@ -185,5 +183,16 @@ const style = computed(() => ({
 html.reduce-motion .glint-halo,
 html.reduce-motion .glint-star {
   display: none;
+}
+</style>
+
+<!--
+  Taille par défaut sans spécificité (`:where`) : les classes de taille du parent
+  (`h-11 w-11`…) l'emportent. Un style scoped aurait toujours gagné contre elles.
+-->
+<style>
+:where(svg.ball-icon) {
+  width: 1em;
+  height: 1em;
 }
 </style>

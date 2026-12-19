@@ -42,21 +42,4 @@ const src = computed(() => `/shlagemons/${props.id}/${props.id}.webp`)
 .shlagemon-image--shiny img {
   filter: hue-rotate(180deg);
 }
-/* Ultra shiny : même principe, mais la teinte tourne en continu et le sprite est un peu plus grand. */
-.shlagemon-image--ultra img {
-  filter: hue-rotate(90deg) saturate(1.5);
-  transform: scale(1.14);
-  transform-origin: 50% 90%;
-  animation: shlagemon-ultra-hue 7s linear infinite;
-}
-@keyframes shlagemon-ultra-hue {
-  to {
-    filter: hue-rotate(450deg) saturate(1.5);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shlagemon-image--ultra img {
-    animation: none;
-  }
-}
 </style>

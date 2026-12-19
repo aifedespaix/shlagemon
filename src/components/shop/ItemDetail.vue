@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Item } from '~/type/item'
-import { itemFilter } from '~/utils/itemVisual'
 
 const props = withDefaults(defineProps<{ item: Item, qty?: number }>(), { qty: 1 })
 
@@ -12,7 +11,6 @@ const game = useGameStore()
 const qty = ref(props.qty)
 
 // Visual effect if item is a capture ball
-const ballFilter = computed(() => itemFilter(props.item))
 
 const unitPrice = computed(() => props.item.price ?? 0)
 
@@ -55,20 +53,7 @@ const details = computed(() =>
   <div class="flex flex-col gap-3">
     <div class="flex items-center gap-3">
       <div class="h-16 w-16 flex shrink-0 items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800">
-        <div
-          v-if="props.item.icon"
-          class="h-12 w-12"
-          :class="[props.item.iconClass, props.item.icon]"
-        />
-        <img
-          v-else-if="props.item.image"
-          loading="lazy"
-          decoding="async"
-          :src="props.item.image"
-          :alt="t(props.item.name)"
-          class="h-12 w-12 object-contain"
-          :style="ballFilter"
-        >
+        <ItemVisual :item="props.item" :alt="t(props.item.name)" class="h-12 w-12" />
       </div>
       <div class="min-w-0 flex flex-col">
         <h3 class="text-lg font-bold leading-tight">

@@ -4,7 +4,6 @@ import { balls } from '~/data/items/shlageball'
 import { ballMaxLevel, isBallTooWeak } from '~/utils/capture'
 import { safeFocus } from '~/utils/focus'
 import { formatCompact, formatExact } from '~/utils/formatCompact'
-import { itemFilter } from '~/utils/itemVisual'
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
@@ -76,14 +75,7 @@ watch(() => ballStore.isVisible, async (visible) => {
           :style="ball.qty <= 0 ? { opacity: 0.45 } : undefined"
           @click="choose(ball.id)"
         >
-          <img
-            loading="lazy"
-            decoding="async"
-            :src="ball.image"
-            alt=""
-            class="h-11 w-11 shrink-0"
-            :style="itemFilter(ball)"
-          >
+          <ItemVisual :item="ball" class="h-11 w-11 shrink-0" />
           <span class="min-w-0 flex flex-1 flex-col">
             <span class="truncate font-semibold">{{ t(ball.name) }}</span>
             <span class="truncate text-xs text-gray-600 dark:text-gray-300">

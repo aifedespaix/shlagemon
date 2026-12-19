@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type UiKeyCapture from '~/components/ui/KeyCapture.vue'
 import type { ItemId } from '~/data/items'
-import { itemFilter } from '~/utils/itemVisual'
 
 const modal = useItemShortcutModalStore()
 const shortcuts = useShortcutsStore()
@@ -29,20 +28,7 @@ function assign(key: string) {
   <UiModal v-model="modal.isVisible" :title="t('components.inventory.ItemShortcutModal.title')" :close-on-outside-click="false" @close="capture?.stopCapture()">
     <div class="flex flex-col items-center gap-4">
       <div class="flex flex-col items-center gap-2">
-        <div
-          v-if="modal.current?.icon"
-          class="h-10 w-10"
-          :class="[modal.current.iconClass, modal.current.icon]"
-        />
-        <img
-          v-else-if="modal.current?.image"
-          loading="lazy"
-          decoding="async"
-          :src="modal.current.image"
-          :alt="itemName"
-          class="h-10 w-10 object-contain"
-          :style="itemFilter(modal.current)"
-        >
+        <ItemVisual v-if="modal.current" :item="modal.current" :alt="itemName" class="h-10 w-10" />
         <span class="text-center font-semibold">{{ itemName }}</span>
       </div>
       <div class="w-full flex flex-col items-center gap-2 border rounded p-2">

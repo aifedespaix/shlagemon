@@ -1,0 +1,20 @@
+/*
+ * Forme ultra shiny (classe posée par ShlagemonImage). Volontairement hors du
+ * composant : le filtre shiny de l'image reste statique, sans animation.
+ */
+.shlagemon-image--ultra img {
+  filter: hue-rotate(90deg) saturate(1.5);
+  transform: scale(1.14);
+  transform-origin: 50% 90%;
+  animation: shlagemon-ultra-hue 7s linear infinite;
+}
+@keyframes shlagemon-ultra-hue {
+  to {
+    filter: hue-rotate(450deg) saturate(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shlagemon-image--ultra img {
+    animation: none;
+  }
+}

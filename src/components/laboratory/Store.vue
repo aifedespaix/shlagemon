@@ -56,7 +56,7 @@ function upgrade() {
 
       <section class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900">
         <div class="flex items-center gap-3">
-          <img :src="masterShlageball.image" alt="" class="h-10 w-10 object-contain">
+          <ItemVisual :item="masterShlageball" class="h-10 w-10" />
           <div class="min-w-0 flex-1">
             <b>{{ t(masterShlageball.name) }}</b>
             <p class="text-xs opacity-70">

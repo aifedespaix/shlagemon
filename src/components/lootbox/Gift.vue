@@ -5,7 +5,6 @@ import IconShlagidolar from '~/components/icon/Shlagidolar.vue'
 import IconShlagpur from '~/components/icon/Shlagpur.vue'
 import { allItems } from '~/data/items'
 import { formatCompact } from '~/utils/formatCompact'
-import { itemFilter } from '~/utils/itemVisual'
 
 /**
  * Un cadeau tiré : icône, nom, quantité, rareté écrite en toutes lettres
@@ -39,8 +38,7 @@ const currencyIcon = computed(() => {
   <li class="gift" :class="[`loot-r${props.gift.rarity}`, { 'is-row': props.row }]">
     <span class="icon" aria-hidden="true">
       <component :is="currencyIcon" v-if="currencyIcon" class="size-full" />
-      <span v-else-if="item?.icon" :class="[item.icon, item.iconClass]" class="block size-full" />
-      <img v-else-if="item?.image" :src="item.image" alt="" class="size-full object-contain" :style="itemFilter(item)">
+      <ItemVisual v-else-if="item" :item="item" class="block size-full" />
     </span>
     <span class="name">{{ name }}</span>
     <span class="qty">×{{ formatCompact(props.gift.qty, locale) }}</span>

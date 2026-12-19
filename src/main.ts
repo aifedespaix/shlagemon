@@ -10,6 +10,7 @@ import './styles/ui-range.css'
 import './styles/battle.css'
 import './styles/lootbox.css'
 import './styles/achievements.css'
+import './styles/ultra-shiny.css'
 import 'uno.css'
 
 // https://github.com/antfu/vite-ssg
