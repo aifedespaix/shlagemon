@@ -17,7 +17,10 @@ fr:
   undo: Annuler
   restart: Recommencer
   next: Autre entrepôt
-  hint: Pousse chaque caisse sur un rond vert. Tu ne peux que pousser, jamais tirer. Touche à côté de toi pour avancer.
+  help:
+    '1': Pousse chaque caisse sur un rond vert.
+    '2': 'Tu ne peux que pousser, jamais tirer : évite de coincer une caisse contre un mur.'
+    '3': 'Avance avec les flèches ou en glissant le doigt. « Annuler » est gratuit, utilise-le sans limite.'
   won: 'Entrepôt rangé en {n} pas.'
 en:
   levels:
@@ -38,5 +41,8 @@ en:
   undo: Undo
   restart: Restart
   next: Another warehouse
-  hint: Push each crate onto a green circle. You can only push, never pull. Tap next to yourself to walk.
+  help:
+    '1': Push every crate onto a green ring.
+    '2': "You can only push, never pull: don't jam a crate against a wall."
+    '3': 'Walk with the arrows or by swiping. Undo is free, use it as much as you like.'
   won: 'Warehouse tidied in {n} steps.'

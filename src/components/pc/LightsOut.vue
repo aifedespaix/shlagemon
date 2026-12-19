@@ -17,6 +17,8 @@ const puzzle = shallowRef<LightsPuzzle>(generateLights(1, freshSeed('lights')))
 const lights = ref<boolean[]>([...puzzle.value.lights])
 const moves = ref(0)
 const boxes = ref<string[] | null>(null)
+const helpOpen = ref(false)
+const help = computed(() => [1, 2, 3].map(n => t(`components.pc.LightsOut.help.${n}`)))
 
 const size = computed(() => puzzle.value.size)
 const won = computed(() => boxes.value !== null)
@@ -63,52 +65,47 @@ function label(index: number): string {
 </script>
 
 <template>
-  <div class="tiny-scrollbar h-full min-h-0 flex flex-col items-center gap-2 overflow-auto bg-gray-100 p-2 dark:bg-gray-800">
-    <PcGameLevelPicker game="lights" :model-value="level" :labels="levelLabels" class="max-w-md shrink-0" @update:model-value="start" />
+  <PcGameShell
+    v-model:help-open="helpOpen"
+    game="lights"
+    :title="t('components.pc.Screen.apps.lights')"
+    :level="level"
+    :labels="levelLabels"
+    :help="help"
+    :dirty="moves > 0 && !won"
+    :outcome="won ? 'won' : null"
+    :outcome-text="t('components.pc.LightsOut.won', { n: moves })"
+    :boxes="boxes"
+    @update:level="start"
+    @restart="won ? start() : restart()"
+  >
+    <template #default="{ width, height }">
+      <div
+        class="grid gap-1.5 rounded-lg bg-gray-900 p-2"
+        :style="{ width: `${Math.min(width, height)}px`, height: `${Math.min(width, height)}px`, gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size}, minmax(0, 1fr))` }"
+        role="group"
+        :aria-label="t('components.pc.LightsOut.board')"
+      >
+        <button
+          v-for="(on, i) in lights"
+          :key="i"
+          type="button"
+          class="min-h-0 min-w-0 flex items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white"
+          :class="on ? 'bg-amber-300 text-gray-900' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'"
+          :style="{ touchAction: 'manipulation' }"
+          :aria-label="label(i)"
+          :aria-pressed="on"
+          :disabled="won"
+          @click="toggle(i)"
+        >
+          <span :class="on ? 'i-mdi:lightbulb-on' : 'i-mdi:lightbulb-outline'" class="h-1/2 w-1/2" aria-hidden="true" />
+        </button>
+      </div>
+    </template>
 
-    <div class="max-w-[19rem] w-full flex items-center justify-between text-sm">
-      <span class="font-bold tabular-nums">{{ t('components.pc.LightsOut.moves', { n: moves }) }}</span>
-      <span class="text-gray-600 dark:text-gray-300">{{ t('components.pc.LightsOut.lit', { n: lit }, lit) }}</span>
-    </div>
-
-    <div
-      class="grid aspect-square max-w-[19rem] w-full shrink-0 gap-1.5 rounded-lg bg-gray-900 p-2"
-      :style="{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${size}, minmax(0, 1fr))` }"
-      role="group"
-      :aria-label="t('components.pc.LightsOut.board')"
-    >
-      <button
-        v-for="(on, i) in lights"
-        :key="i"
-        type="button"
-        class="min-h-0 min-w-0 rounded-md transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white"
-        :class="on ? 'bg-amber-300 shadow-[0_0_10px_rgb(252_211_77/0.8)]' : 'bg-gray-700 hover:bg-gray-600'"
-        :aria-label="label(i)"
-        :aria-pressed="on"
-        :disabled="won"
-        @click="toggle(i)"
-      />
-    </div>
-
-    <div class="max-w-[19rem] w-full flex justify-between gap-2">
-      <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="!moves || won" @click="restart">
-        {{ t('components.pc.LightsOut.restart') }}
-      </UiButton>
-      <UiButton variant="outline" tone="brand" size="sm" native-type="button" @click="start()">
-        {{ t('components.pc.LightsOut.next') }}
-      </UiButton>
-    </div>
-
-    <div class="min-h-6 text-center text-sm" role="status">
-      <template v-if="boxes">
-        <p class="m-0 font-semibold">
-          {{ t('components.pc.LightsOut.won', { n: moves }) }}
-        </p>
-        <PcGameReward game="lights" :boxes="boxes" />
-      </template>
-      <p v-else-if="!moves" class="m-0 text-gray-600 dark:text-gray-300">
-        {{ t('components.pc.LightsOut.hint') }}
-      </p>
-    </div>
-  </div>
+    <template #actions>
+      <span class="text-sm font-bold tabular-nums">{{ t('components.pc.LightsOut.moves', { n: moves }) }}</span>
+      <span class="text-sm text-gray-700 tabular-nums dark:text-gray-200">{{ t('components.pc.LightsOut.lit', { n: lit }, lit) }}</span>
+    </template>
+  </PcGameShell>
 </template>

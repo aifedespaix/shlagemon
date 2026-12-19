@@ -20,6 +20,7 @@ const puzzle = shallowRef<SokobanPuzzle>(generateSokoban(1, freshSeed('sokoban')
 const state = ref<SokobanState>(puzzle.value.start)
 const history = ref<SokobanState[]>([])
 const boxes = ref<string[] | null>(null)
+const helpOpen = ref(false)
 
 const room = computed(() => puzzle.value.room)
 const won = computed(() => boxes.value !== null)
@@ -85,85 +86,103 @@ function onCell(cell: number) {
 }
 
 useDirectionKeys(dir => walk(DIRECTIONS.indexOf(dir) as Dir), {
-  enabled: () => !won.value,
+  enabled: () => !won.value && !helpOpen.value,
   repeat: true,
 })
-function onKeydown(event: KeyboardEvent) {
+const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Sokoban.help.${n}`)))
+const active = computed(() => !won.value && !helpOpen.value)
+
+/* Swipe on the room walks. */
+const roomEl = ref<HTMLElement | null>(null)
+useSwipe(roomEl, {
+  threshold: 24,
+  onSwipeEnd: (_e, dir) => {
+    if (dir !== 'none')
+      walk(DIRECTIONS.indexOf(dir as 'up') as Dir)
+  },
+})
+
+useEventListener('keydown', (event: KeyboardEvent) => {
   if (event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)) {
     event.preventDefault()
     undo()
   }
+  else if (event.key.toLowerCase() === 'u' && active.value && !event.ctrlKey && !event.metaKey) {
+    undo()
+  }
+})
+
+/** Square cells filling the play area. */
+function cell(width: number, height: number) {
+  return Math.max(16, Math.floor(Math.min(width / room.value.width, height / room.value.height)))
 }
 </script>
 
 <template>
-  <div class="tiny-scrollbar h-full min-h-0 flex flex-col items-center gap-2 overflow-auto bg-gray-100 p-2 dark:bg-gray-800" @keydown="onKeydown">
-    <PcGameLevelPicker game="sokoban" :model-value="level" :labels="levelLabels" class="max-w-md shrink-0" @update:model-value="start" />
-
-    <div class="max-w-[19rem] w-full flex items-center justify-between text-sm">
-      <span class="font-bold tabular-nums">{{ t('components.pc.Sokoban.moves', { n: history.length }) }}</span>
-      <span class="text-gray-600 tabular-nums dark:text-gray-300">{{ t('components.pc.Sokoban.placed', { n: placed, total: room.goals.length }) }}</span>
-    </div>
-
-    <div
-      class="grid aspect-square max-w-[19rem] w-full shrink-0 select-none overflow-hidden rounded-lg bg-stone-300 dark:bg-stone-700"
-      :style="{ gridTemplateColumns: `repeat(${room.width}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${room.height}, minmax(0, 1fr))` }"
-      role="group"
-      :aria-label="t('components.pc.Sokoban.board')"
-    >
+  <PcGameShell
+    v-model:help-open="helpOpen"
+    game="sokoban"
+    :title="t('components.pc.Screen.apps.sokoban')"
+    :level="level"
+    :labels="levelLabels"
+    :help="help"
+    :dirty="history.length > 0 && !won"
+    :outcome="won ? 'won' : null"
+    :outcome-text="t('components.pc.Sokoban.won', { n: history.length })"
+    :boxes="boxes"
+    @update:level="start"
+    @restart="won ? start() : restart()"
+  >
+    <template #default="{ width, height }">
       <div
-        v-for="(wall, i) in room.walls"
-        :key="i"
-        class="relative min-h-0 min-w-0 flex items-center justify-center"
-        :class="wall ? 'bg-stone-700 dark:bg-stone-950' : 'border border-stone-400/50 dark:border-stone-600/60'"
-        @click="onCell(i)"
+        ref="roomEl"
+        class="grid select-none overflow-hidden rounded-lg bg-stone-300 dark:bg-stone-700"
+        :style="{ width: `${cell(width, height) * room.width}px`, height: `${cell(width, height) * room.height}px`, gridTemplateColumns: `repeat(${room.width}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${room.height}, minmax(0, 1fr))`, touchAction: 'none' }"
+        role="group"
+        :aria-label="t('components.pc.Sokoban.board')"
       >
-        <span v-if="room.goals.includes(i)" class="absolute inset-[30%] border-2 border-emerald-600 rounded-full dark:border-emerald-400" aria-hidden="true" />
-        <span
-          v-if="state.crates.includes(i)"
-          class="absolute inset-[10%] flex items-center justify-center rounded-sm"
-          :class="room.goals.includes(i) ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'"
-          role="img"
-          :aria-label="room.goals.includes(i) ? t('components.pc.Sokoban.crateDone') : t('components.pc.Sokoban.crate')"
+        <div
+          v-for="(wall, i) in room.walls"
+          :key="i"
+          class="relative min-h-0 min-w-0 flex items-center justify-center"
+          :class="wall ? 'bg-stone-700 dark:bg-stone-950' : 'border border-stone-400/50 dark:border-stone-600/60'"
+          @click="onCell(i)"
         >
-          <span class="i-mdi:package-variant-closed h-4/5 w-4/5" aria-hidden="true" />
-        </span>
-        <span
-          v-if="state.player === i"
-          class="absolute inset-[8%] flex items-center justify-center rounded-full bg-sky-500 text-white ring-2 ring-sky-900"
-          role="img"
-          :aria-label="t('components.pc.Sokoban.player')"
-        >
-          <span class="i-mdi:emoticon-poop h-4/5 w-4/5" aria-hidden="true" />
-        </span>
+          <span v-if="room.goals.includes(i)" class="absolute inset-[28%] border-[3px] border-emerald-700 rounded-full dark:border-emerald-400" aria-hidden="true" />
+          <span
+            v-if="state.crates.includes(i)"
+            class="absolute inset-[8%] flex items-center justify-center rounded-sm"
+            :class="room.goals.includes(i) ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'"
+            role="img"
+            :aria-label="room.goals.includes(i) ? t('components.pc.Sokoban.crateDone') : t('components.pc.Sokoban.crate')"
+          >
+            <span :class="room.goals.includes(i) ? 'i-carbon:checkmark-filled' : 'i-mdi:package-variant-closed'" class="h-4/5 w-4/5" aria-hidden="true" />
+          </span>
+          <span
+            v-if="state.player === i"
+            class="absolute inset-[6%] flex items-center justify-center rounded-full bg-sky-600 text-white ring-2 ring-sky-950"
+            role="img"
+            :aria-label="t('components.pc.Sokoban.player')"
+          >
+            <span class="i-mdi:emoticon-poop h-4/5 w-4/5" aria-hidden="true" />
+          </span>
+        </div>
       </div>
-    </div>
+    </template>
 
-    <div class="max-w-[19rem] w-full flex flex-col gap-1.5">
-      <PcDPad class="self-center" :disabled="won" repeat @move="walk(DIRECTIONS.indexOf($event) as Dir)" />
-      <div class="flex items-center justify-between gap-1.5">
-        <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="!history.length || won" @click="undo">
-          {{ t('components.pc.Sokoban.undo') }}
-        </UiButton>
-        <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="!history.length || won" @click="restart">
-          {{ t('components.pc.Sokoban.restart') }}
-        </UiButton>
-        <UiButton variant="outline" tone="brand" size="sm" native-type="button" @click="start()">
-          {{ t('components.pc.Sokoban.next') }}
-        </UiButton>
-      </div>
-    </div>
+    <template #controls>
+      <PcDPad row repeat :hint="false" :disabled="!active" @move="walk(DIRECTIONS.indexOf($event) as Dir)" />
+    </template>
 
-    <div class="min-h-6 text-center text-sm" role="status">
-      <template v-if="boxes">
-        <p class="m-0 font-semibold">
-          {{ t('components.pc.Sokoban.won', { n: history.length }) }}
-        </p>
-        <PcGameReward game="sokoban" :boxes="boxes" />
-      </template>
-      <p v-else-if="!history.length" class="m-0 text-gray-600 dark:text-gray-300">
-        {{ t('components.pc.Sokoban.hint') }}
-      </p>
-    </div>
-  </div>
+    <template #actions>
+      <UiButton variant="outline" tone="neutral" size="md" native-type="button" class="h-11" :disabled="!history.length || won" @click="undo">
+        <span class="i-carbon:undo mr-1 h-5 w-5" aria-hidden="true" />
+        {{ t('components.pc.Sokoban.undo') }}
+      </UiButton>
+      <span class="min-w-0 flex flex-col text-xs font-bold leading-tight tabular-nums">
+        <span>{{ t('components.pc.Sokoban.placed', { n: placed, total: room.goals.length }) }}</span>
+        <span class="text-gray-700 font-normal dark:text-gray-300">{{ t('components.pc.Sokoban.moves', { n: history.length }) }}</span>
+      </span>
+    </template>
+  </PcGameShell>
 </template>

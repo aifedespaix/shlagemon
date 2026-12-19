@@ -11,7 +11,10 @@ fr:
   off: éteinte
   restart: Recommencer
   next: Autre tableau
-  hint: Toucher une lampe la bascule, ainsi que ses quatre voisines. Éteins tout le tableau.
+  help:
+    '1': 'Toucher une lampe la bascule, ainsi que ses quatre voisines (haut, bas, gauche, droite).'
+    '2': 'Le but : éteindre toutes les lampes du tableau.'
+    '3': 'Pas de piège : tu peux toujours recommencer ce tableau, ou en tirer un autre.'
   won: 'Tout est éteint en {n} coups.'
 en:
   levels:
@@ -26,5 +29,8 @@ en:
   off: off
   restart: Restart
   next: Another board
-  hint: Tapping a lamp flips it and its four neighbours. Switch the whole board off.
+  help:
+    '1': 'Tapping a lamp flips it and its four neighbours (up, down, left, right).'
+    '2': 'The goal: switch every lamp off.'
+    '3': 'No trap: you can always restart this board, or deal another one.'
   won: 'Everything is off in {n} moves.'

@@ -227,6 +227,7 @@ declare module 'vue' {
     PcEtronWhy: typeof import('./components/pc/etron/Why.vue')['default']
     PcGameLevelPicker: typeof import('./components/pc/game/LevelPicker.vue')['default']
     PcGameReward: typeof import('./components/pc/game/Reward.vue')['default']
+    PcGameShell: typeof import('./components/pc/game/Shell.vue')['default']
     PcLightsOut: typeof import('./components/pc/LightsOut.vue')['default']
     PcMail: typeof import('./components/pc/Mail.vue')['default']
     PcMessenger: typeof import('./components/pc/Messenger.vue')['default']

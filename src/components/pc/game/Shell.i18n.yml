@@ -1,0 +1,22 @@
+fr:
+  back: Retour
+  help: Règles du jeu
+  rules: Règles
+  gotIt: C'est compris
+  rewardRule: Chaque niveau donne ses boîtes une fois par jour.
+  restart: Recommencer
+  confirm: Confirmer ?
+  replay: Rejouer
+  retry: Réessayer
+  hideResult: Voir le plateau
+en:
+  back: Back
+  help: Game rules
+  rules: Rules
+  gotIt: Got it
+  rewardRule: Each level gives its boxes once a day.
+  restart: Restart
+  confirm: Sure?
+  replay: Play again
+  retry: Try again
+  hideResult: Show the board

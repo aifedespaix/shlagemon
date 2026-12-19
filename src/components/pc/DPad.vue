@@ -7,6 +7,8 @@ const props = withDefaults(defineProps<{
   repeat?: boolean
   /** Affiche l'indication des touches du clavier. */
   hint?: boolean
+  /** Four wide buttons on one line (left, up, down, right): short and easy for thumbs. */
+  row?: boolean
 }>(), { hint: true })
 const emit = defineEmits<{ (e: 'move', dir: Direction4): void }>()
 const { t } = useI18n()
@@ -25,6 +27,7 @@ const cells: (Direction4 | null)[] = [
   'down',
   null,
 ]
+const rowCells: Direction4[] = ['left', 'up', 'down', 'right']
 const icons: Record<Direction4, string> = {
   up: 'i-carbon:caret-up',
   right: 'i-carbon:caret-right',
@@ -69,7 +72,28 @@ onBeforeUnmount(stop)
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-1">
+  <div v-if="row" class="w-full" role="group" :aria-label="t('components.pc.DPad.label')">
+    <div class="grid grid-cols-4 gap-1.5">
+      <button
+        v-for="dir in rowCells"
+        :key="dir"
+        type="button"
+        class="dpad-btn h-12 flex items-center justify-center rounded-lg bg-gray-300 text-gray-900 transition-colors active:bg-gray-400 dark:bg-gray-600 hover:bg-gray-200 dark:text-gray-100 dark:active:bg-gray-500 dark:hover:bg-gray-500"
+        :class="{ 'opacity-50 pointer-events-none': disabled }"
+        :aria-label="t(`components.pc.DPad.dir.${dir}`)"
+        :disabled="disabled"
+        @pointerdown="press(dir, $event)"
+        @pointerup="stop"
+        @pointerleave="stop"
+        @pointercancel="stop"
+        @contextmenu.prevent
+        @click="onClick(dir, $event)"
+      >
+        <span class="h-8 w-8" :class="icons[dir]" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div v-else class="flex flex-col items-center gap-1">
     <div class="grid grid-cols-3 gap-1" role="group" :aria-label="t('components.pc.DPad.label')">
       <template v-for="(dir, i) in cells" :key="i">
         <button

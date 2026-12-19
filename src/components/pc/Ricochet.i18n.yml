@@ -4,7 +4,15 @@ fr:
     '2': 10×10
     '3': 12×12
   moves: '{n} coup | {n} coups'
-  goal: 'Objectif : {n} coups ou moins'
+  counter: '{n} / {par} coups'
+  chosen: Robot choisi
+  pick: Choisir le robot à déplacer
+  star: Étoile
+  helper: Aide
+  help:
+    '1': "Les robots glissent tout droit, jusqu'à un mur ou un autre robot."
+    '2': Touche un robot (ou son numéro en bas) pour le choisir. Tu peux en changer quand tu veux.
+    '3': "Envoie-le avec les flèches ou en glissant le doigt sur le plateau. Amène l'étoile sur la cible, en un minimum de coups."
   board: Plateau de jeu
   robot: 'Robot {n} {target}'
   main: (à amener sur la cible)
@@ -16,7 +24,6 @@ fr:
   undo: Annuler
   reset: Recommencer
   next: Autre plateau
-  hint: Touche un robot, puis touche le plateau ou une flèche. Il glisse jusqu'à un mur ou un autre robot. Amène l'étoile sur la cible.
   tooLong: 'Cible atteinte en {n} coups, il en faut {par} ou moins. Annule des coups ou recommence.'
   perfect: 'Parfait ! {n} coups, le minimum.'
   won: 'Gagné en {n} coups. Le minimum était {best}.'
@@ -26,7 +33,15 @@ en:
     '2': 10×10
     '3': 12×12
   moves: '{n} move | {n} moves'
-  goal: 'Goal: {n} moves or fewer'
+  counter: '{n} / {par} moves'
+  chosen: Selected robot
+  pick: Pick the robot to move
+  star: Star
+  helper: Helper
+  help:
+    '1': Robots slide in a straight line until a wall or another robot stops them.
+    '2': Tap a robot (or its number below) to pick it. You can switch whenever you like.
+    '3': Send it with the arrows or by swiping on the board. Bring the star onto the target in as few moves as possible.
   board: Game board
   robot: 'Robot {n} {target}'
   main: (bring it onto the target)
@@ -38,7 +53,6 @@ en:
   undo: Undo
   reset: Restart
   next: Another board
-  hint: Tap a robot, then tap the board or an arrow. It slides until a wall or another robot stops it. Bring the star onto the target.
   tooLong: 'Target reached in {n} moves, you need {par} or fewer. Undo some moves or restart.'
   perfect: 'Perfect! {n} moves, the minimum.'
   won: 'Won in {n} moves. The minimum was {best}.'

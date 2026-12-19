@@ -17,7 +17,10 @@ fr:
     pawn: pion
   restart: Recommencer
   next: Autre problème
-  hint: Touche une pièce blanche, puis une case en surbrillance. Les noirs répondent au mieux. Pas de roque ni de prise en passant ; un pion qui arrive au bout devient dame.
+  help:
+    '1': 'Tu joues les blancs. Fais échec et mat aux noirs dans le nombre de coups indiqué, quoi que les noirs répondent.'
+    '2': 'Touche une de tes pièces, puis une case en surbrillance. Les noirs jouent ensuite leur meilleure défense.'
+    '3': 'Raté ? « Recommencer » remet la position de départ, autant de fois que tu veux. Pas de roque ni de prise en passant.'
   check: Ton roi est en échec.
   noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
   stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
@@ -41,7 +44,10 @@ en:
     pawn: pawn
   restart: Restart
   next: Another problem
-  hint: Tap a white piece, then a highlighted square. Black answers as best it can. No castling and no en passant; a pawn reaching the end becomes a queen.
+  help:
+    '1': 'You play White. Checkmate Black in the number of moves shown, whatever Black replies.'
+    '2': 'Tap one of your pieces, then a highlighted square. Black then plays its best defence.'
+    '3': 'Missed? "Restart" resets the starting position, as often as you like. No castling or en passant.'
   check: Your king is in check.
   noMate: Not mate in time. Restart the position and look for another move.
   stalemate: Stalemate! The black king cannot move but is not in check. That does not count.

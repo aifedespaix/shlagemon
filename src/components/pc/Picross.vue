@@ -20,7 +20,8 @@ const marks = ref<PicrossMark[]>(Array.from({ length: puzzle.value.size ** 2 }).
 const tool = ref<1 | 2>(1)
 const boxes = ref<string[] | null>(null)
 const cursor = ref(0)
-const confirming = ref(false)
+const helpOpen = ref(false)
+const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Picross.help.${n}`)))
 
 const size = computed(() => puzzle.value.size)
 const filledCount = computed(() => marks.value.filter(m => m === 1).length)
@@ -37,12 +38,7 @@ function start(next: PcGameLevel = level.value) {
   marks.value = Array.from({ length: puzzle.value.size ** 2 }).fill(0)
   boxes.value = null
   cursor.value = 0
-  confirming.value = false
 }
-
-const toolLabel = computed(() => t(tool.value === 1
-  ? 'components.pc.Picross.fill'
-  : 'components.pc.Picross.cross'))
 
 function toggleTool() {
   tool.value = tool.value === 1
@@ -50,46 +46,39 @@ function toggleTool() {
     : 1
 }
 
-/** Two-step reset: the first press arms the button, the second wipes the grid. */
-let confirmTimer: ReturnType<typeof setTimeout> | undefined
-
-function onClear() {
-  if (won.value || !filledCount.value)
-    return
-  if (!confirming.value) {
-    confirming.value = true
-    confirmTimer = setTimeout(() => (confirming.value = false), 3000)
+/** Footer button: wipe the grid, or deal a new one after a win. */
+function onRestart() {
+  if (won.value) {
+    start()
     return
   }
-  clearTimeout(confirmTimer)
-  confirming.value = false
   marks.value = marks.value.map(() => 0)
 }
 
-onBeforeUnmount(() => clearTimeout(confirmTimer))
-
 /* ---------- Sizes ---------- */
 
-const wrap = ref<HTMLElement | null>(null)
-const { width } = useElementSize(wrap)
 const rowDepth = computed(() => Math.max(...puzzle.value.rows.map(r => r.length)))
 const colDepth = computed(() => Math.max(...puzzle.value.cols.map(c => c.length)))
-const cell = computed(() => {
-  let c = size.value <= 5
-    ? 48
-    : 32
-  for (let i = 0; i < 3; i++) {
+/** Cell size so that clues and grid fill the play area, never more. */
+function fit(width: number, height: number) {
+  const max = size.value <= 5
+    ? 56
+    : 36
+  let c = max
+  for (let i = 0; i < 4; i++) {
     const font = Math.max(9, c * 0.45)
-    const clueWidth = rowDepth.value * font * 1.2 + 8
-    c = Math.max(14, Math.min(size.value <= 5
-      ? 48
-      : 32, Math.floor((width.value - clueWidth - 12) / size.value)))
+    const clueW = rowDepth.value * font * 1.2 + 8
+    const clueH = colDepth.value * font * 1.2 + 6
+    c = Math.max(14, Math.min(max, Math.floor((width - clueW - 4) / size.value), Math.floor((height - clueH - 4) / size.value)))
   }
-  return c
-})
-const font = computed(() => Math.max(9, Math.round(cell.value * 0.45)))
-const clueWidth = computed(() => Math.round(rowDepth.value * font.value * 1.2 + 8))
-const clueHeight = computed(() => Math.round(colDepth.value * font.value * 1.2 + 6))
+  const f = Math.max(9, Math.round(c * 0.45))
+  return {
+    cell: c,
+    font: f,
+    clueWidth: Math.round(rowDepth.value * f * 1.2 + 8),
+    clueHeight: Math.round(colDepth.value * f * 1.2 + 6),
+  }
+}
 
 /* ---------- Painting ---------- */
 
@@ -226,13 +215,25 @@ function cellEdge(index: number): string {
 </script>
 
 <template>
-  <div class="tiny-scrollbar h-full min-h-0 flex flex-col items-center gap-2 overflow-auto bg-gray-100 p-2 dark:bg-gray-800">
-    <PcGameLevelPicker game="picross" :model-value="level" :labels="levelLabels" class="max-w-md shrink-0" @update:model-value="start" />
-
-    <div ref="wrap" class="w-full flex flex-col items-center">
+  <PcGameShell
+    v-model:help-open="helpOpen"
+    game="picross"
+    :title="t('components.pc.Screen.apps.picross')"
+    :level="level"
+    :labels="levelLabels"
+    :help="help"
+    :dirty="filledCount > 0 && !won"
+    :outcome="won ? 'won' : null"
+    :outcome-text="t('components.pc.Picross.won')"
+    :boxes="boxes"
+    :restart-label="t('components.pc.Picross.clear')"
+    @update:level="start"
+    @restart="onRestart"
+  >
+    <template #default="{ width, height }">
       <div
         class="grid touch-none select-none"
-        :style="{ gridTemplateColumns: `${clueWidth}px repeat(${size}, ${cell}px)`, gridTemplateRows: `${clueHeight}px repeat(${size}, ${cell}px)`, fontSize: `${font}px` }"
+        :style="(() => { const f = fit(width, height); return { gridTemplateColumns: `${f.clueWidth}px repeat(${size}, ${f.cell}px)`, gridTemplateRows: `${f.clueHeight}px repeat(${size}, ${f.cell}px)`, fontSize: `${f.font}px` } })()"
         role="grid"
         tabindex="0"
         :aria-label="t('components.pc.Picross.grid')"
@@ -268,52 +269,35 @@ function cellEdge(index: number): string {
             role="gridcell"
             :aria-label="cellLabel(y * size + x - 1)"
           >
-            <span v-if="marks[y * size + x - 1] === 1" class="h-full w-full bg-indigo-600 dark:bg-indigo-400" aria-hidden="true" />
-            <span v-else-if="marks[y * size + x - 1] === 2" class="i-carbon:close h-3/5 w-3/5 text-gray-400" aria-hidden="true" />
+            <span v-if="marks[y * size + x - 1] === 1" class="h-full w-full bg-indigo-700 dark:bg-indigo-300" aria-hidden="true" />
+            <span v-else-if="marks[y * size + x - 1] === 2" class="i-carbon:close h-3/5 w-3/5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
           </div>
         </template>
       </div>
-    </div>
+    </template>
 
-    <div class="max-w-md w-full flex items-center gap-3">
-      <UiButton
-        class="min-w-0 flex-1"
-        variant="tonal"
-        tone="brand"
-        native-type="button"
-        role="switch"
-        aria-keyshortcuts="T"
-        :aria-checked="tool === 2"
-        :aria-label="t('components.pc.Picross.toggleLabel', { mode: toolLabel })"
-        @click="toggleTool"
-      >
-        <span :class="tool === 1 ? 'i-mdi:square' : 'i-carbon:close'" class="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span class="truncate">{{ t('components.pc.Picross.mode', { mode: toolLabel }) }}</span>
-        <kbd class="hidden rounded bg-white/60 px-1 text-xs font-mono sm:inline dark:bg-black/30">T</kbd>
-      </UiButton>
-      <span class="shrink-0 text-xs text-gray-600 tabular-nums dark:text-gray-300">{{ t('components.pc.Picross.count', { n: filledCount, total }) }}</span>
-    </div>
+    <template #controls>
+      <div class="grid grid-cols-2 gap-1.5" role="radiogroup" :aria-label="t('components.pc.Picross.tool')" aria-keyshortcuts="T">
+        <button
+          v-for="m in [1, 2]"
+          :key="m"
+          type="button"
+          role="radio"
+          :aria-checked="tool === m"
+          class="h-12 flex items-center justify-center gap-2 border-2 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
+          :class="tool === m
+            ? 'border-blue-700 bg-blue-700 text-white'
+            : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100'"
+          @click="tool = m as 1 | 2"
+        >
+          <span :class="m === 1 ? 'i-mdi:square' : 'i-carbon:close'" class="h-5 w-5" aria-hidden="true" />
+          {{ t(m === 1 ? 'components.pc.Picross.fill' : 'components.pc.Picross.cross') }}
+        </button>
+      </div>
+    </template>
 
-    <div class="min-h-6 text-center text-sm" role="status">
-      <template v-if="boxes">
-        <p class="m-0 font-semibold">
-          {{ t('components.pc.Picross.won') }}
-        </p>
-        <PcGameReward game="picross" :boxes="boxes" />
-      </template>
-      <p v-else-if="!filledCount" class="m-0 text-gray-600 dark:text-gray-300">
-        {{ t('components.pc.Picross.hint') }}
-      </p>
-    </div>
-
-    <div class="mt-auto max-w-md w-full flex items-center justify-between gap-2 border-t border-gray-300 pt-2 dark:border-gray-600">
-      <UiButton variant="ghost" tone="danger" native-type="button" :disabled="won || !filledCount" @click="onClear">
-        <span class="i-carbon:trash-can h-4 w-4" aria-hidden="true" />
-        {{ confirming ? t('components.pc.Picross.clearConfirm') : t('components.pc.Picross.clear') }}
-      </UiButton>
-      <UiButton variant="outline" tone="brand" native-type="button" @click="start()">
-        {{ t('components.pc.Picross.next') }}
-      </UiButton>
-    </div>
-  </div>
+    <template #actions>
+      <span class="text-sm font-bold tabular-nums">{{ t('components.pc.Picross.count', { n: filledCount, total }) }}</span>
+    </template>
+  </PcGameShell>
 </template>

@@ -17,6 +17,9 @@ const title = computed(() => hasBar(villageId.value)
     })
   : t('components.panel.Bar.title'))
 
+/** A game fills the screen: no panel title or Leave button around it. */
+const immersive = ref(false)
+
 function onExit() {
   panel.showVillage()
 }
@@ -24,12 +27,12 @@ function onExit() {
 
 <template>
   <LayoutTitledPanel
-    :title="title"
-    :exit-text="t('components.panel.Bar.exit')"
+    :title="immersive ? '' : title"
+    :exit-text="immersive ? '' : t('components.panel.Bar.exit')"
     @exit="onExit"
   >
     <div class="min-h-0 flex flex-1 flex-col p-1" md="p-2">
-      <PcScreen :key="villageId" :village-id="villageId" class="flex-1" @logged-out="onExit" />
+      <PcScreen :key="villageId" :village-id="villageId" class="flex-1" @logged-out="onExit" @immersive="immersive = $event" />
     </div>
   </LayoutTitledPanel>
 </template>

@@ -16,6 +16,8 @@ const props = defineProps<{
   height: number
   z: number
   active: boolean
+  /** No title bar: the app draws its own (full-screen games on a narrow screen). */
+  bare?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -26,6 +28,11 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+
+/** Lets the app inside close its own window (back button of the games). */
+provide('pcWindow', {
+  close: () => emit('close'),
+})
 
 /** Pointer offset inside the window while it is dragged. */
 let grab: { dx: number, dy: number, id: number } | null = null
@@ -74,6 +81,7 @@ const style = computed(() => props.fill
     @pointerdown.capture="emit('focus')"
   >
     <header
+      v-if="!bare"
       class="flex shrink-0 select-none items-center gap-2 py-1 pl-2 pr-1 text-white"
       :class="[
         active ? 'bg-gradient-to-r from-blue-700 to-sky-500' : 'bg-gradient-to-r from-gray-500 to-gray-400 dark:from-gray-700 dark:to-gray-600',

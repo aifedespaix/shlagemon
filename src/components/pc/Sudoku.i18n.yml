@@ -11,7 +11,10 @@ fr:
   pencil: Notes
   erase: Effacer
   next: Autre grille
-  hint: Choisis une case, puis un chiffre. Chaque ligne, colonne et carré de 3×3 doit contenir 1 à 9 une seule fois. Les notes servent de brouillon.
+  help:
+    '1': 'Chaque ligne, chaque colonne et chaque carré de 3×3 doit contenir les chiffres de 1 à 9, une seule fois.'
+    '2': 'Touche une case, puis un chiffre. Un chiffre en double devient rouge.'
+    '3': « Notes » écrit de petits chiffres de brouillon. La gomme efface la case.
   clash: Un chiffre est en double dans une ligne, une colonne ou un carré.
   won: Grille complète !
 en:
@@ -27,6 +30,9 @@ en:
   pencil: Notes
   erase: Erase
   next: Another grid
-  hint: Pick a cell, then a digit. Every row, column and 3×3 box must hold 1 to 9 once. Notes are for scratch work.
+  help:
+    '1': 'Every row, column and 3×3 box must hold the digits 1 to 9, once each.'
+    '2': 'Tap a cell, then a digit. A duplicated digit turns red.'
+    '3': '"Notes" writes small scratch digits. The eraser clears the cell.'
   clash: A digit appears twice in a row, column or box.
   won: Grid complete!

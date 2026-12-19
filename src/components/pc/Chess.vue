@@ -24,6 +24,8 @@ const thinking = ref(false)
 const status = ref<'play' | 'won' | 'failed'>('play')
 const failReason = ref<'noMate' | 'stalemate'>('noMate')
 const boxes = ref<string[] | null>(null)
+const helpOpen = ref(false)
+const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Chess.help.${n}`)))
 let replyTimer: ReturnType<typeof setTimeout> | undefined
 
 const left = computed(() => level.value - used.value)
@@ -143,81 +145,90 @@ function label(square: number): string {
     : 'black'}`)} ${t(`components.pc.Chess.pieces.${names[piece.toLowerCase()]}`)}`
 }
 
+const outcome = computed(() => status.value === 'won'
+  ? 'won'
+  : status.value === 'failed'
+    ? 'lost'
+    : null)
+const outcomeText = computed(() => status.value === 'won'
+  ? t('components.pc.Chess.won')
+  : t(failReason.value === 'stalemate'
+      ? 'components.pc.Chess.stalemate'
+      : 'components.pc.Chess.noMate'))
+/** Footer button: same position again, or another problem after a win. */
+function onRestart() {
+  if (status.value === 'won')
+    nextPuzzle()
+  else
+    reset()
+}
+
 onBeforeUnmount(() => clearTimeout(replyTimer))
 </script>
 
 <template>
-  <div class="tiny-scrollbar h-full min-h-0 flex flex-col items-center gap-2 overflow-auto bg-gray-100 p-2 dark:bg-gray-800">
-    <PcGameLevelPicker game="chess" :model-value="level" :labels="levelLabels" class="max-w-md shrink-0" @update:model-value="nextPuzzle" />
+  <PcGameShell
+    v-model:help-open="helpOpen"
+    game="chess"
+    :title="t('components.pc.Screen.apps.chess')"
+    :level="level"
+    :labels="levelLabels"
+    :help="help"
+    :dirty="used > 0 && status === 'play'"
+    :outcome="outcome"
+    :outcome-text="outcomeText"
+    :boxes="boxes"
+    @update:level="nextPuzzle"
+    @restart="onRestart"
+  >
+    <template #stats>
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold">{{ t('components.pc.Chess.goal', { n: level }, level) }}</span>
+        <span class="tabular-nums" :class="check ? 'text-red-700 font-bold dark:text-red-300' : 'text-gray-700 dark:text-gray-200'">
+          {{ check ? t('components.pc.Chess.check') : t('components.pc.Chess.left', { n: left }, left) }}
+        </span>
+      </div>
+    </template>
 
-    <div class="max-w-[22rem] w-full flex items-center justify-between text-sm">
-      <span class="font-bold">{{ t('components.pc.Chess.goal', { n: level }, level) }}</span>
-      <span class="text-gray-600 tabular-nums dark:text-gray-300">{{ t('components.pc.Chess.left', { n: left }, left) }}</span>
-    </div>
-
-    <div
-      class="grid aspect-square max-w-[22rem] w-full shrink-0 select-none overflow-hidden border-2 border-gray-700 dark:border-gray-300"
-      style="grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr))"
-      role="grid"
-      :aria-label="t('components.pc.Chess.board')"
-    >
-      <button
-        v-for="(piece, i) in position.board"
-        :key="i"
-        type="button"
-        role="gridcell"
-        class="relative size-full min-h-0 min-w-0 flex items-center justify-center overflow-hidden p-0 text-[clamp(18px,6.2vw,34px)] leading-none focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
-        :class="[
-          (Math.floor(i / 8) + i) % 2 ? 'bg-emerald-600 dark:bg-emerald-800' : 'bg-amber-100 dark:bg-amber-200',
-          selected === i ? 'ring-4 ring-inset ring-blue-500' : '',
-          kingInCheck === i ? 'bg-red-400! dark:bg-red-500!' : '',
-        ]"
-        :aria-label="label(i)"
-        :aria-selected="selected === i"
-        @click="onSquare(i)"
+    <template #default="{ width, height }">
+      <div
+        class="grid select-none overflow-hidden border-2 border-gray-700 dark:border-gray-300"
+        :style="{ width: `${Math.min(width, height)}px`, height: `${Math.min(width, height)}px`, gridTemplateColumns: 'repeat(8, minmax(0, 1fr))', gridTemplateRows: 'repeat(8, minmax(0, 1fr))', fontSize: `${Math.max(16, Math.min(width, height) / 8 * 0.7)}px` }"
+        role="grid"
+        :aria-label="t('components.pc.Chess.board')"
       >
-        <span
-          v-if="piece"
-          class="size-[84%] flex items-center justify-center border-2 rounded-full"
-          :class="colorOf(piece) === 'w'
-            ? 'border-gray-900 bg-white text-gray-900'
-            : 'border-white bg-gray-900 text-white'"
-          aria-hidden="true"
-        ><span class="text-[0.82em] leading-none -mt-[4%]">{{ glyph(piece) }}</span></span>
-        <span
-          v-if="targets.includes(i)"
-          class="pointer-events-none absolute rounded-full bg-blue-600/70"
-          :class="piece ? 'inset-[6%] bg-transparent ring-4 ring-blue-600/80' : 'inset-[36%]'"
-          aria-hidden="true"
-        />
-      </button>
-    </div>
-
-    <div class="max-w-[22rem] w-full flex justify-between gap-2">
-      <UiButton variant="outline" tone="neutral" size="sm" native-type="button" :disabled="status === 'won' || (!used && !thinking)" @click="reset()">
-        {{ t('components.pc.Chess.restart') }}
-      </UiButton>
-      <UiButton variant="outline" tone="brand" size="sm" native-type="button" @click="nextPuzzle()">
-        {{ t('components.pc.Chess.next') }}
-      </UiButton>
-    </div>
-
-    <div class="min-h-6 text-center text-sm" role="status">
-      <template v-if="status === 'won' && boxes">
-        <p class="m-0 font-semibold">
-          {{ t('components.pc.Chess.won') }}
-        </p>
-        <PcGameReward game="chess" :boxes="boxes" />
-      </template>
-      <p v-else-if="status === 'failed'" class="m-0 text-amber-700 font-semibold dark:text-amber-300">
-        {{ t(failReason === 'stalemate' ? 'components.pc.Chess.stalemate' : 'components.pc.Chess.noMate') }}
-      </p>
-      <p v-else-if="check" class="m-0 text-red-600 font-semibold dark:text-red-400">
-        {{ t('components.pc.Chess.check') }}
-      </p>
-      <p v-else-if="!used" class="m-0 text-gray-600 dark:text-gray-300">
-        {{ t('components.pc.Chess.hint') }}
-      </p>
-    </div>
-  </div>
+        <button
+          v-for="(piece, i) in position.board"
+          :key="i"
+          type="button"
+          role="gridcell"
+          class="relative size-full min-h-0 min-w-0 flex items-center justify-center overflow-hidden p-0 leading-none focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:-outline-offset-2"
+          :class="[
+            (Math.floor(i / 8) + i) % 2 ? 'bg-emerald-700 dark:bg-emerald-800' : 'bg-amber-100 dark:bg-amber-200',
+            selected === i ? 'ring-4 ring-inset ring-blue-500' : '',
+            kingInCheck === i ? 'bg-red-400! dark:bg-red-500!' : '',
+          ]"
+          :style="{ touchAction: 'manipulation' }"
+          :aria-label="label(i)"
+          :aria-selected="selected === i"
+          @click="onSquare(i)"
+        >
+          <span
+            v-if="piece"
+            class="size-[84%] flex items-center justify-center border-2 rounded-full"
+            :class="colorOf(piece) === 'w'
+              ? 'border-gray-900 bg-white text-gray-900'
+              : 'border-white bg-gray-900 text-white'"
+            aria-hidden="true"
+          ><span class="text-[0.82em] leading-none -mt-[4%]">{{ glyph(piece) }}</span></span>
+          <span
+            v-if="targets.includes(i)"
+            class="pointer-events-none absolute rounded-full bg-blue-600/70"
+            :class="piece ? 'inset-[6%] bg-transparent ring-4 ring-blue-600/80' : 'inset-[36%]'"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+    </template>
+  </PcGameShell>
 </template>

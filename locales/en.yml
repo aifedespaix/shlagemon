@@ -2798,8 +2798,15 @@ components:
       won: Meadow cleared in {n} s!
       paid: 'Bonus:'
       record: New record!
-      lost: Splat. You stepped in it. Click the cow pat to start over.
+      lost: Splat! You stepped in a cow pat.
       hint: Open a cell. Right-click, long press or flag mode to plant a flag.
+      mode: What does a tap do?
+      mode_open: Open
+      mode_flag: Flag
+      help:
+        '1': Open cells without hitting a cow pat. A number is how many pats touch that cell.
+        '2': Plant a flag where you think a pat hides. Tap "Flag" below, or long-press. Right-click or F on PC.
+        '3': Tap an opened number to open its neighbours once its flags are all placed. Open the whole meadow to win.
     Wiki:
       name: Shlagipedia
       tagline: The free encyclopedia anyone can edit. Especially Étron Muscle. The game's hidden rules, checked, then disputed.
@@ -2832,10 +2839,22 @@ components:
         available: '{n} boxes to win today'
         taken: Today's boxes already won
         rule: Each level gives its boxes once a day. Play the three in any order.
+        confirm: Sure?
       Reward:
         won: '{n} box added to the inventory | {n} boxes added to the inventory'
         open: Open
         taken: Today's boxes already won for this level. Come back tomorrow, or play for fun.
+      Shell:
+        back: Back
+        help: Game rules
+        rules: Rules
+        gotIt: Got it
+        rewardRule: Each level gives its boxes once a day.
+        restart: Restart
+        confirm: Sure?
+        replay: Play again
+        retry: Try again
+        hideResult: Show the board
     Ricochet:
       levels:
         '1': 8×8
@@ -2858,6 +2877,15 @@ components:
       tooLong: Target reached in {n} moves, you need {par} or fewer. Undo some moves or restart.
       perfect: Perfect! {n} moves, the minimum.
       won: Won in {n} moves. The minimum was {best}.
+      counter: '{n} / {par} moves'
+      chosen: Selected robot
+      pick: Pick the robot to move
+      star: Star
+      helper: Helper
+      help:
+        '1': Robots slide in a straight line until a wall or another robot stops them.
+        '2': Tap a robot (or its number below) to pick it. You can switch whenever you like.
+        '3': Send it with the arrows or by swiping on the board. Bring the star onto the target in as few moves as possible.
     Picross:
       levels:
         '1': 5×5
@@ -2872,13 +2900,17 @@ components:
       fill: Fill
       cross: Cross
       count: '{n} / {total} cells'
-      clear: Reset
+      clear: Clear
       next: Another grid
       hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or Cross mode (T key) to note an empty cell.
       won: Grid solved!
       clearConfirm: Confirm?
       mode: 'Mode: {mode}'
       toggleLabel: Mode {mode}, press to switch
+      help:
+        '1': The numbers on the edge give the lengths of the runs of filled cells in that row or column, in order.
+        '2': Tap or drag to fill. With "Cross", mark the cells you know are empty.
+        '3': A greyed number means that line is done. Fill in the right picture to win.
     LightsOut:
       levels:
         '1': 4×4
@@ -2894,6 +2926,10 @@ components:
       next: Another board
       hint: Tapping a lamp flips it and its four neighbours. Switch the whole board off.
       won: Everything is off in {n} moves.
+      help:
+        '1': Tapping a lamp flips it and its four neighbours (up, down, left, right).
+        '2': 'The goal: switch every lamp off.'
+        '3': 'No trap: you can always restart this board, or deal another one.'
     etron:
       Chart:
         now: now
@@ -2995,6 +3031,10 @@ components:
       next: Another warehouse
       hint: Push each crate onto a green circle. You can only push, never pull. Tap next to yourself to walk.
       won: Warehouse tidied in {n} steps.
+      help:
+        '1': Push every crate onto a green ring.
+        '2': "You can only push, never pull: don't jam a crate against a wall."
+        '3': Walk with the arrows or by swiping. Undo is free, use it as much as you like.
     Sudoku:
       levels:
         '1': Easy
@@ -3011,6 +3051,10 @@ components:
       hint: Pick a cell, then a digit. Every row, column and 3×3 box must hold 1 to 9 once. Notes are for scratch work.
       clash: A digit appears twice in a row, column or box.
       won: Grid complete!
+      help:
+        '1': Every row, column and 3×3 box must hold the digits 1 to 9, once each.
+        '2': Tap a cell, then a digit. A duplicated digit turns red.
+        '3': '"Notes" writes small scratch digits. The eraser clears the cell.'
     Chess:
       levels:
         '1': Mate in 1
@@ -3035,6 +3079,10 @@ components:
       noMate: Not mate in time. Restart the position and look for another move.
       stalemate: Stalemate! The black king cannot move but is not in check. That does not count.
       won: Checkmate!
+      help:
+        '1': You play White. Checkmate Black in the number of moves shown, whatever Black replies.
+        '2': Tap one of your pieces, then a highlighted square. Black then plays its best defence.
+        '3': Missed? "Restart" resets the starting position, as often as you like. No castling or en passant.
     Player:
       name: Splotireichy
       tagline: We play. You pay.

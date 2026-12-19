@@ -2805,8 +2805,15 @@ components:
       won: Pré nettoyé en {n} s !
       paid: 'Prime :'
       record: Nouveau record !
-      lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
+      lost: Splotch ! Tu as marché dans une bouse.
       hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
+      mode: Que fait un toucher ?
+      mode_open: Ouvrir
+      mode_flag: Drapeau
+      help:
+        '1': Ouvre les cases sans tomber sur une bouse. Un chiffre = le nombre de bouses autour de la case.
+        '2': Pose un drapeau sur les cases que tu penses piégées. Touche « Drapeau » en bas, ou fais un appui long. Clic droit ou F sur PC.
+        '3': Touche un chiffre déjà ouvert pour ouvrir ses voisines quand tous ses drapeaux sont posés. Ouvre tout le pré pour gagner.
     Wiki:
       name: Shlagipédia
       tagline: L'encyclopédie libre que tout le monde peut modifier. Surtout Étron Muscle. Les règles cachées du jeu, vérifiées, puis contestées.
@@ -2839,10 +2846,22 @@ components:
         available: "{n} boîtes à gagner aujourd'hui"
         taken: Boîtes du jour déjà gagnées
         rule: Chaque niveau donne ses boîtes une fois par jour. Les trois se jouent dans l'ordre que tu veux.
+        confirm: Confirmer ?
       Reward:
         won: "{n} boîte ajoutée à l'inventaire | {n} boîtes ajoutées à l'inventaire"
         open: Ouvrir
         taken: Boîtes du jour déjà gagnées pour ce niveau. Reviens demain, ou joue pour le plaisir.
+      Shell:
+        back: Retour
+        help: Règles du jeu
+        rules: Règles
+        gotIt: C'est compris
+        rewardRule: Chaque niveau donne ses boîtes une fois par jour.
+        restart: Recommencer
+        confirm: Confirmer ?
+        replay: Rejouer
+        retry: Réessayer
+        hideResult: Voir le plateau
     Ricochet:
       levels:
         '1': 8×8
@@ -2865,6 +2884,15 @@ components:
       tooLong: Cible atteinte en {n} coups, il en faut {par} ou moins. Annule des coups ou recommence.
       perfect: Parfait ! {n} coups, le minimum.
       won: Gagné en {n} coups. Le minimum était {best}.
+      counter: '{n} / {par} coups'
+      chosen: Robot choisi
+      pick: Choisir le robot à déplacer
+      star: Étoile
+      helper: Aide
+      help:
+        '1': Les robots glissent tout droit, jusqu'à un mur ou un autre robot.
+        '2': Touche un robot (ou son numéro en bas) pour le choisir. Tu peux en changer quand tu veux.
+        '3': Envoie-le avec les flèches ou en glissant le doigt sur le plateau. Amène l'étoile sur la cible, en un minimum de coups.
     Picross:
       levels:
         '1': 5×5
@@ -2879,13 +2907,17 @@ components:
       fill: Remplir
       cross: Barrer
       count: '{n} / {total} cases'
-      clear: Réinitialiser
+      clear: Effacer
       next: Autre grille
       hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou mode Barrer (touche T) pour noter une case vide.
       won: Grille résolue !
       clearConfirm: Confirmer ?
       mode: 'Mode : {mode}'
       toggleLabel: Mode {mode}, appuyer pour changer
+      help:
+        '1': Les nombres au bord donnent la longueur des blocs de cases pleines de la ligne ou de la colonne, dans l'ordre.
+        '2': Touche ou glisse le doigt pour remplir. Avec « Barrer », note les cases que tu sais vides.
+        '3': Un nombre grisé = ligne ou colonne terminée. Remplis la bonne image pour gagner.
     LightsOut:
       levels:
         '1': 4×4
@@ -2901,6 +2933,10 @@ components:
       next: Autre tableau
       hint: Toucher une lampe la bascule, ainsi que ses quatre voisines. Éteins tout le tableau.
       won: Tout est éteint en {n} coups.
+      help:
+        '1': Toucher une lampe la bascule, ainsi que ses quatre voisines (haut, bas, gauche, droite).
+        '2': 'Le but : éteindre toutes les lampes du tableau.'
+        '3': 'Pas de piège : tu peux toujours recommencer ce tableau, ou en tirer un autre.'
     etron:
       Chart:
         now: maintenant
@@ -3002,6 +3038,10 @@ components:
       next: Autre entrepôt
       hint: Pousse chaque caisse sur un rond vert. Tu ne peux que pousser, jamais tirer. Touche à côté de toi pour avancer.
       won: Entrepôt rangé en {n} pas.
+      help:
+        '1': Pousse chaque caisse sur un rond vert.
+        '2': 'Tu ne peux que pousser, jamais tirer : évite de coincer une caisse contre un mur.'
+        '3': Avance avec les flèches ou en glissant le doigt. « Annuler » est gratuit, utilise-le sans limite.
     Sudoku:
       levels:
         '1': Facile
@@ -3018,6 +3058,10 @@ components:
       hint: Choisis une case, puis un chiffre. Chaque ligne, colonne et carré de 3×3 doit contenir 1 à 9 une seule fois. Les notes servent de brouillon.
       clash: Un chiffre est en double dans une ligne, une colonne ou un carré.
       won: Grille complète !
+      help:
+        '1': Chaque ligne, chaque colonne et chaque carré de 3×3 doit contenir les chiffres de 1 à 9, une seule fois.
+        '2': Touche une case, puis un chiffre. Un chiffre en double devient rouge.
+        '3': « Notes » écrit de petits chiffres de brouillon. La gomme efface la case.
     Chess:
       levels:
         '1': Mat en 1
@@ -3042,6 +3086,10 @@ components:
       noMate: Pas mat dans le temps imparti. Recommence la position et cherche un autre coup.
       stalemate: Pat ! Le roi noir ne peut plus bouger mais il n'est pas en échec. Ça ne compte pas.
       won: Échec et mat !
+      help:
+        '1': Tu joues les blancs. Fais échec et mat aux noirs dans le nombre de coups indiqué, quoi que les noirs répondent.
+        '2': Touche une de tes pièces, puis une case en surbrillance. Les noirs jouent ensuite leur meilleure défense.
+        '3': Raté ? « Recommencer » remet la position de départ, autant de fois que tu veux. Pas de roque ni de prise en passant.
     Player:
       name: Splotireichy
       tagline: On joue. Tu paies.

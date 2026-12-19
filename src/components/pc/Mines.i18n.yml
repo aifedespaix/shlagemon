@@ -17,7 +17,14 @@ fr:
   best: 'Record : {n} s'
   won: 'Pré nettoyé en {n} s !'
   record: Nouveau record !
-  lost: Splotch. T'as marché dedans. Clique sur la bouse pour recommencer.
+  lost: Splotch ! Tu as marché dans une bouse.
+  mode: Que fait un toucher ?
+  mode_open: Ouvrir
+  mode_flag: Drapeau
+  help:
+    '1': Ouvre les cases sans tomber sur une bouse. Un chiffre = le nombre de bouses autour de la case.
+    '2': 'Pose un drapeau sur les cases que tu penses piégées. Touche « Drapeau » en bas, ou fais un appui long. Clic droit ou F sur PC.'
+    '3': Touche un chiffre déjà ouvert pour ouvrir ses voisines quand tous ses drapeaux sont posés. Ouvre tout le pré pour gagner.
   hint: Ouvre une case. Clic droit, appui long ou mode drapeau pour planter un drapeau.
 en:
   level: Difficulty
@@ -38,5 +45,12 @@ en:
   best: 'Best: {n} s'
   won: 'Meadow cleared in {n} s!'
   record: New record!
-  lost: Splat. You stepped in it. Click the cow pat to start over.
+  lost: Splat! You stepped in a cow pat.
+  mode: What does a tap do?
+  mode_open: Open
+  mode_flag: Flag
+  help:
+    '1': Open cells without hitting a cow pat. A number is how many pats touch that cell.
+    '2': 'Plant a flag where you think a pat hides. Tap "Flag" below, or long-press. Right-click or F on PC.'
+    '3': Tap an opened number to open its neighbours once its flags are all placed. Open the whole meadow to win.
   hint: Open a cell. Right-click, long press or flag mode to plant a flag.

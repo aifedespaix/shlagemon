@@ -12,12 +12,15 @@ fr:
   fill: Remplir
   cross: Barrer
   count: '{n} / {total} cases'
-  clear: Réinitialiser
+  clear: Effacer
   clearConfirm: Confirmer ?
   mode: 'Mode : {mode}'
   toggleLabel: 'Mode {mode}, appuyer pour changer'
   next: Autre grille
-  hint: Les nombres donnent la longueur des blocs de cases pleines, dans l'ordre. Touche ou glisse pour remplir. Clic droit ou mode Barrer (touche T) pour noter une case vide.
+  help:
+    '1': "Les nombres au bord donnent la longueur des blocs de cases pleines de la ligne ou de la colonne, dans l'ordre."
+    '2': 'Touche ou glisse le doigt pour remplir. Avec « Barrer », note les cases que tu sais vides.'
+    '3': Un nombre grisé = ligne ou colonne terminée. Remplis la bonne image pour gagner.
   won: Grille résolue !
 en:
   levels:
@@ -33,10 +36,13 @@ en:
   fill: Fill
   cross: Cross
   count: '{n} / {total} cells'
-  clear: Reset
+  clear: Clear
   clearConfirm: Confirm?
   mode: 'Mode: {mode}'
   toggleLabel: 'Mode {mode}, press to switch'
   next: Another grid
-  hint: Numbers give the lengths of the runs of filled cells, in order. Tap or drag to fill. Right-click or Cross mode (T key) to note an empty cell.
+  help:
+    '1': 'The numbers on the edge give the lengths of the runs of filled cells in that row or column, in order.'
+    '2': 'Tap or drag to fill. With "Cross", mark the cells you know are empty.'
+    '3': A greyed number means that line is done. Fill in the right picture to win.
   won: Grid solved!

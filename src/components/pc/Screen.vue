@@ -3,7 +3,7 @@ import type { PcGameId } from '~/data/pc/games'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
 import { etronDecision } from '~/data/etronDecisions'
-import { pcGameLooks, pcGameSizes, villageGames } from '~/data/pc/games'
+import { pcGameLooks, pcGames, pcGameSizes, villageGames } from '~/data/pc/games'
 import { usePlayerStore } from '~/stores/player'
 
 /**
@@ -19,6 +19,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** The player logged out and the shutdown screen is over. */
   loggedOut: []
+  /** A game fills the screen: the panel around can drop its own bars. */
+  immersive: [on: boolean]
 }>()
 
 const { t, locale } = useI18n()
@@ -246,6 +248,14 @@ function launch(id: AppId | 'counter') {
   else
     openApp(id)
 }
+
+/** A game window in front on a narrow screen takes the whole screen, taskbar included. */
+const immersive = computed(() => fill.value
+  && !!focused.value
+  && !focused.value.minimized
+  && focused.value.app in pcGames)
+watch(immersive, on => emit('immersive', on), { immediate: true })
+onBeforeUnmount(() => emit('immersive', false))
 
 function close(win: PcWindow) {
   sfx.play('pcClose')
@@ -603,6 +613,7 @@ function launchOignon() {
           v-bind="size(win.app)"
           :z="win.z"
           :active="focused === win"
+          :bare="immersive && focused === win"
           @focus="focus(win)"
           @minimize="win.minimized = true"
           @close="close(win)"
@@ -683,7 +694,7 @@ function launchOignon() {
       </div>
 
       <!-- Taskbar -->
-      <footer class="relative z-[1001] h-11 flex shrink-0 items-center gap-1 border-t border-white/10 bg-gray-900/85 px-1 text-white backdrop-blur">
+      <footer v-if="!immersive" class="relative z-[1001] h-11 flex shrink-0 items-center gap-1 border-t border-white/10 bg-gray-900/85 px-1 text-white backdrop-blur">
         <div ref="startRef" class="relative">
           <button
             type="button"
