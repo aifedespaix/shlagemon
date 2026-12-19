@@ -846,6 +846,27 @@ components:
           responses:
             back: Back
             valid: Thanks, Professor!
+    SpaceCroaDialog:
+      steps:
+        step1:
+          text: I had lost hope. A level 200, rarity 200 Shlagemon... You just proved the Resistance stands a chance.
+          responses:
+            next: Continue
+        step2:
+          text: Space is sick, but this one won't be infected. It reminds me of an old prototype I had hidden away.
+          responses:
+            back: Back
+            next: Continue
+        step3:
+          text: This is the Space Croak. Worn by your active Shlagemon, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
+          responses:
+            back: Back
+            next: Continue
+        step4:
+          text: You can tune its filters in the laboratory, under Shlag Resistance. Above level 150, it only uses the Master ball.
+          responses:
+            back: Back
+            valid: Thanks Professor!
     Starter:
       steps:
         start:
@@ -3765,7 +3786,7 @@ components:
         shlagpur: +{pct}% Pure Schlags from fights
         beltCap: 'Belt: one more level'
         masterDiscount: Master {pct}% cheaper
-        croa: Unlocks the Space Croak
+        masterBalls: '{qty} Master Shlagéballs given'
         ultra: Ultra shinies appear more often
         box: Box only
       croa:

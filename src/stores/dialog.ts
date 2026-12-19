@@ -23,6 +23,7 @@ import OdorElixirDialog from '~/components/dialog/OdorElixirDialog.vue'
 import PotionInfoDialog from '~/components/dialog/PotionInfoDialog.vue'
 import PreyAmuletDialog from '~/components/dialog/PreyAmuletDialog.vue'
 import RainbowPotionDialog from '~/components/dialog/RainbowPotionDialog.vue'
+import SpaceCroaDialog from '~/components/dialog/SpaceCroaDialog.vue'
 import DialogStarter from '~/components/dialog/Starter.vue'
 import WearableItemDialog from '~/components/dialog/WearableItemDialog.vue'
 import WemHintDialog from '~/components/dialog/WemHintDialog.vue'
@@ -276,6 +277,12 @@ export const useDialogStore = defineStore('dialog', () => {
       id: 'croakKing',
       component: markRaw(CroakKingDialog),
       condition: () => dex.highestLevel >= 100,
+    },
+    {
+      // Premier Shlagémon niveau 200 / rareté 200 : le Professeur remet le Croa de l'espace.
+      id: 'spaceCroa',
+      component: markRaw(SpaceCroaDialog),
+      condition: () => anomaly.active && dex.shlagemons.some(m => m.lvl >= 200 && m.rarity >= 200),
     },
     {
       id: 'potionInfo',

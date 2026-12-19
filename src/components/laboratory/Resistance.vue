@@ -19,6 +19,8 @@ function perkLabel(m: (typeof resistanceMilestones)[number]) {
       return t(`${k}.perk.shlagpur`, { pct: p.pct })
     case 'masterDiscount':
       return t(`${k}.perk.masterDiscount`, { pct: p.pct })
+    case 'masterBalls':
+      return t(`${k}.perk.masterBalls`, { qty: p.qty })
     default:
       return t(`${k}.perk.${p.kind}`)
   }

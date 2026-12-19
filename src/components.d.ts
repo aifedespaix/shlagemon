@@ -100,6 +100,7 @@ declare module 'vue' {
     DialogPotionInfoDialog: typeof import('./components/dialog/PotionInfoDialog.vue')['default']
     DialogPreyAmuletDialog: typeof import('./components/dialog/PreyAmuletDialog.vue')['default']
     DialogRainbowPotionDialog: typeof import('./components/dialog/RainbowPotionDialog.vue')['default']
+    DialogSpaceCroaDialog: typeof import('./components/dialog/SpaceCroaDialog.vue')['default']
     DialogStarter: typeof import('./components/dialog/Starter.vue')['default']
     DialogWearableItemDialog: typeof import('./components/dialog/WearableItemDialog.vue')['default']
     DialogWemHintDialog: typeof import('./components/dialog/WemHintDialog.vue')['default']

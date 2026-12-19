@@ -1,0 +1,42 @@
+fr:
+  steps:
+    step1:
+      text: Je n'y croyais plus. Un Shlagémon niveau 200, rareté 200… Tu viens de prouver que la Résistance a une chance.
+      responses:
+        next: Continuer
+    step2:
+      text: L'espace est malade, mais lui ne se laisse pas contaminer. Cet exemplaire me rappelle un vieux prototype que j'avais caché.
+      responses:
+        back: Retour
+        next: Continuer
+    step3:
+      text: C'est le Croa de l'espace. Porté par ton Shlagémon actif, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
+      responses:
+        back: Retour
+        next: Continuer
+    step4:
+      text: Tu pourras régler ses filtres dans le laboratoire, rubrique Résistance Shlag. Au-dessus du niveau 150, il n'utilise que la Master.
+      responses:
+        back: Retour
+        valid: Merci Professeur !
+en:
+  steps:
+    step1:
+      text: I had lost hope. A level 200, rarity 200 Shlagemon... You just proved the Resistance stands a chance.
+      responses:
+        next: Continue
+    step2:
+      text: Space is sick, but this one won't be infected. It reminds me of an old prototype I had hidden away.
+      responses:
+        back: Back
+        next: Continue
+    step3:
+      text: This is the Space Croak. Worn by your active Shlagemon, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
+      responses:
+        back: Back
+        next: Continue
+    step4:
+      text: You can tune its filters in the laboratory, under Shlag Resistance. Above level 150, it only uses the Master ball.
+      responses:
+        back: Back
+        valid: Thanks Professor!

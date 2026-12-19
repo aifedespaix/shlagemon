@@ -850,6 +850,27 @@ components:
           responses:
             back: Retour
             valid: Merci Professeur !
+    SpaceCroaDialog:
+      steps:
+        step1:
+          text: Je n'y croyais plus. Un Shlagémon niveau 200, rareté 200… Tu viens de prouver que la Résistance a une chance.
+          responses:
+            next: Continuer
+        step2:
+          text: L'espace est malade, mais lui ne se laisse pas contaminer. Cet exemplaire me rappelle un vieux prototype que j'avais caché.
+          responses:
+            back: Retour
+            next: Continuer
+        step3:
+          text: C'est le Croa de l'espace. Porté par ton Shlagémon actif, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
+          responses:
+            back: Retour
+            next: Continuer
+        step4:
+          text: Tu pourras régler ses filtres dans le laboratoire, rubrique Résistance Shlag. Au-dessus du niveau 150, il n'utilise que la Master.
+          responses:
+            back: Retour
+            valid: Merci Professeur !
     Starter:
       steps:
         start:
@@ -3772,7 +3793,7 @@ components:
         shlagpur: +{pct} % de Schlags purs au combat
         beltCap: 'Ceinture : un niveau de plus'
         masterDiscount: Master moins chère de {pct} %
-        croa: Débloque le Croa de l'espace
+        masterBalls: '{qty} Master Shlagéballs offertes'
         ultra: Les ultra shiny apparaissent plus souvent
         box: Boîte seule
       croa:

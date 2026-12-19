@@ -27,7 +27,7 @@ fr:
     shlagpur: '+{pct} % de Schlags purs au combat'
     beltCap: 'Ceinture : un niveau de plus'
     masterDiscount: 'Master moins chère de {pct} %'
-    croa: Débloque le Croa de l'espace
+    masterBalls: '{qty} Master Shlagéballs offertes'
     ultra: Les ultra shiny apparaissent plus souvent
     box: Boîte seule
 en:
@@ -59,6 +59,6 @@ en:
     shlagpur: '+{pct}% Pure Schlags from fights'
     beltCap: 'Belt: one more level'
     masterDiscount: 'Master {pct}% cheaper'
-    croa: Unlocks the Space Croak
+    masterBalls: '{qty} Master Shlagéballs given'
     ultra: Ultra shinies appear more often
     box: Box only

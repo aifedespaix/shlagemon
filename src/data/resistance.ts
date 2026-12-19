@@ -5,7 +5,7 @@ export type ResistancePerk
   = | { kind: 'shlagpur', pct: number }
     | { kind: 'beltCap' }
     | { kind: 'masterDiscount', pct: number }
-    | { kind: 'croa' }
+    | { kind: 'masterBalls', qty: number }
     | { kind: 'ultra' }
     | { kind: 'box' }
 
@@ -43,7 +43,7 @@ export const resistanceMilestones: readonly ResistanceMilestone[] = [
   },
   {
     count: 30,
-    perk: { kind: 'croa' },
+    perk: { kind: 'masterBalls', qty: 3 },
     box: 'epic',
   },
   {

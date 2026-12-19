@@ -24,6 +24,8 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   /** Niveau de la ceinture de capture (1 à 10). */
   const beltLevel = ref(1)
+  /** Paliers dont les Master Shlagéballs ont déjà été remises. */
+  const masterBallsGiven = ref<number[]>([])
 
   /** Nombre de Shlagémons possédés au niveau et à la rareté maximaux de l'anomalie. */
   const maxedCount = computed(() => dex.shlagemons.filter(m => m.lvl >= 200 && m.rarity >= 200).length)
@@ -40,7 +42,8 @@ export const useResistanceStore = defineStore('resistance', () => {
   const shlagpurPct = computed(() => perks('shlagpur').reduce((s, p) => s + p.pct, 0))
   /** Remise sur le Master Shlagéball au magasin du laboratoire, en %. */
   const masterDiscountPct = computed(() => perks('masterDiscount').reduce((s, p) => s + p.pct, 0))
-  const croaUnlocked = computed(() => perks('croa').length > 0)
+  /** Le Croa de l'espace se débloque au premier Shlagémon 200/200 (dialogue 'spaceCroa'). */
+  const croaUnlocked = computed(() => maxedCount.value > 0 || inventoryHas(spaceCroa.id))
   /** Nombre de paliers « ultra shiny » atteints (chaque palier rend l'apparition plus fréquente). */
   const ultraSteps = computed(() => perks('ultra').length)
   const beltCap = computed(() => Math.min(BELT_MAX_LEVEL, BELT_BASE_CAP + perks('beltCap').length))
@@ -82,9 +85,11 @@ export const useResistanceStore = defineStore('resistance', () => {
       const id = useLootBoxStore().grant(m.box, 'event', `resistance:${m.count}`)
       if (id)
         given.push(m)
-      // Le Croa de l'espace est offert une fois, au palier qui le débloque.
-      if (m.perk.kind === 'croa' && !inventoryHas(spaceCroa.id))
-        useInventoryStore().add(spaceCroa.id, 1, { toast: true })
+      // Master Shlagéballs offertes une seule fois par palier.
+      if (m.perk.kind === 'masterBalls' && !masterBallsGiven.value.includes(m.count)) {
+        masterBallsGiven.value.push(m.count)
+        useInventoryStore().add('master-shlag', m.perk.qty, { toast: true })
+      }
     }
     return given
   }
@@ -96,10 +101,12 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   function reset() {
     beltLevel.value = 1
+    masterBallsGiven.value = []
   }
 
   return {
     beltLevel,
+    masterBallsGiven,
     maxedCount,
     reached,
     next,
