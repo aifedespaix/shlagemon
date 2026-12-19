@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { multiExp as multiExpItem } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
-import { multiExpBlock } from '~/utils/fatigue'
+import { isExhausted, multiExpBlock } from '~/utils/fatigue'
 
 /** Badge (arena id) whose victory unlocks the Multi-EXP. */
 export const MULTI_EXP_UNLOCK_ARENA = 'arena40'
@@ -168,8 +168,14 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     return !!dex.shlagemons.find(m => m.id === id)?.busy
   }
 
+  /** Un épuisé (fatigue 100 %) ne peut pas non plus rejoindre la liste. */
+  function isTired(id: string) {
+    const mon = dex.shlagemons.find(m => m.id === id)
+    return !!mon && isExhausted(mon, Date.now())
+  }
+
   function add(id: string) {
-    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id))
+    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id) || isTired(id))
       return false
     if (!dex.shlagemons.some(m => m.id === id))
       return false
@@ -186,7 +192,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
   function replace(outId: string, inId: string) {
-    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId))
+    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId) || isTired(inId))
       return false
     if (!dex.shlagemons.some(m => m.id === inId))
       return false
@@ -285,6 +291,23 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     { immediate: true },
   )
 
+  /**
+   * Un Shlagémon qui s'épuise (fatigue 100 %) quitte la liste : il ne gagnerait
+   * plus d'XP de toute façon. Il peut y revenir à la main une fois rétabli.
+   */
+  watch(
+    () => dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now())).map(m => m.id).join(','),
+    (key) => {
+      if (!key)
+        return
+      const gone = dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now()))
+      memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
+      const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
+      toast.warning(i18n.global.t('stores.multiExp.exhaustedRemoved', { names, count: gone.length }), { category: 'shlagemon', level: 1 })
+    },
+    { immediate: true },
+  )
+
   watch(slots, (value) => {
     if (value <= announcedSlots.value)
       return
@@ -317,6 +340,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     isFull,
     isMember,
     isBusy,
+    isTired,
     add,
     remove,
     replace,

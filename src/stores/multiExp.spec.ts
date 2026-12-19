@@ -19,7 +19,7 @@ vi.mock('~/modules/toast', () => ({
   },
 }))
 
-interface FakeMon { id: string, busy?: boolean, base: { name: string }, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
+interface FakeMon { id: string, busy?: boolean, exhaustedUntil?: number, base: { name: string }, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
 
 const gainXp = vi.fn()
 const dex = reactive({
@@ -236,6 +236,43 @@ describe('multi exp store', () => {
     dex.shlagemons.push(mon('extra'))
     await nextTick()
     expect(toastSuccess).toHaveBeenCalledTimes(1)
+  })
+
+  describe('exhausted Shlagémons', () => {
+    it('removes a member that becomes exhausted and notifies', async () => {
+      badges.arena40 = true
+      populate(3)
+      const store = useMultiExpStore()
+      store.add('m0')
+      toastWarning.mockClear()
+      dex.shlagemons[0].exhaustedUntil = Date.now() + 60_000
+      await nextTick()
+      expect(store.memberIds).toEqual([])
+      expect(toastWarning).toHaveBeenCalledTimes(1)
+    })
+
+    it('refuses to add an exhausted one, accepts it once recovered', async () => {
+      badges.arena40 = true
+      populate(2)
+      dex.shlagemons[0].exhaustedUntil = Date.now() + 60_000
+      const store = useMultiExpStore()
+      expect(store.add('m0')).toBe(false)
+      dex.shlagemons[0].exhaustedUntil = Date.now() - 1
+      expect(store.add('m0')).toBe(true)
+      await nextTick()
+      expect(store.memberIds).toEqual(['m0'])
+    })
+
+    it('cleans an exhausted member found in a loaded save', async () => {
+      badges.arena40 = true
+      populate(2)
+      dex.shlagemons[0].exhaustedUntil = Date.now() + 60_000
+      const store = useMultiExpStore()
+      store.memberIds = ['m0']
+      dex.shlagemons = [...dex.shlagemons]
+      await nextTick()
+      expect(store.memberIds).toEqual([])
+    })
   })
 
   describe('busy Shlagémons', () => {

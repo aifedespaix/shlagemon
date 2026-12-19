@@ -14,6 +14,7 @@ fr:
   swapped: '{name} remplace {out} dans le Multi-EXP'
   manage: Gérer la liste
   busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
+  exhausted: 'Épuisé : ne peut pas rejoindre le Multi-EXP'
 en:
   member: In the Multi-EXP
   remove: 'Remove {name} from the Multi-EXP'
@@ -30,3 +31,4 @@ en:
   swapped: '{name} replaces {out} in the Multi-EXP'
   manage: Manage the list
   busy: 'Busy: cannot join the Multi-EXP'
+  exhausted: 'Exhausted: cannot join the Multi-EXP'

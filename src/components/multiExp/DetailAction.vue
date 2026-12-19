@@ -68,6 +68,10 @@ function openManage() {
       <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
       <span class="text-sm">{{ t('components.multiExp.DetailAction.busy') }}</span>
     </div>
+    <div v-else-if="store.isTired(mon.id)" class="flex items-center gap-2 opacity-70">
+      <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
+      <span class="text-sm">{{ t('components.multiExp.DetailAction.exhausted') }}</span>
+    </div>
     <button
       v-else
       type="button"
