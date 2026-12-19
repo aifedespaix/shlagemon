@@ -1,0 +1,12 @@
+fr:
+  label: Fatigue
+  level: 'Fatigue {n} %'
+  resting: 'Au repos · fatigue {n} %'
+  exhausted: 'Épuisé · encore {time}'
+  restingExhausted: 'Au repos · épuisé, encore {time}'
+en:
+  label: Fatigue
+  level: 'Fatigue {n}%'
+  resting: 'Resting · fatigue {n}%'
+  exhausted: 'Exhausted · {time} left'
+  restingExhausted: 'Resting · exhausted, {time} left'

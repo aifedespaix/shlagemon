@@ -17,6 +17,7 @@ import {
   xpForLevel,
   xpRewardForLevel,
 } from '~/utils/dexFactory'
+import { EXHAUSTED_DAMAGE_DIVISOR, isExhausted } from '~/utils/fatigue'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { levelUpHeal } from '~/utils/levelUpHeal'
 import { openAction } from '~/utils/notificationActions'
@@ -188,7 +189,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const bonus = attackBonusPercent.value
       + wearableBonus(mon.heldItemId, 'attack')
       + implantStatPercent(mon.implants?.attack)
-    return Math.round(mon.attack * (1 + bonus / 100) * speciesBonusMultiplier(mon))
+    // Épuisé (fatigue au maximum) : il ne tape presque plus, voir utils/fatigue.
+    const tired = isExhausted(mon, Date.now())
+      ? 1 / EXHAUSTED_DAMAGE_DIVISOR
+      : 1
+    return Math.round(mon.attack * (1 + bonus / 100) * speciesBonusMultiplier(mon) * tired)
   }
 
   /**

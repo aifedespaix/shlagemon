@@ -1,0 +1,6 @@
+fr:
+  exhausted: '{name} est épuisé : il frappe trois fois rien et ne reçoit plus d''XP. Mamie Roupille l''attend « Au Veau Couché ».'
+  rested: '{name} a bien dormi et reprend du service.'
+en:
+  exhausted: '{name} is exhausted: it barely hits and no longer gets XP. Granny Roupille is waiting at "Au Veau Couché".'
+  rested: '{name} slept well and is ready again.'

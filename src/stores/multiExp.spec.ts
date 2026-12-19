@@ -169,6 +169,25 @@ describe('multi exp store', () => {
     expect(gainXp).toHaveBeenCalledWith(dex.shlagemons[0], 500, undefined, undefined, 20)
   })
 
+  it('ne donne rien aux épuisés ni à ceux qui ont plus de 30 niveaux de moins', async () => {
+    badges.arena40 = true
+    populate(60)
+    const store = useMultiExpStore()
+    store.add('m0')
+    store.add('m1')
+    store.add('m2')
+    const [tired, weak, main] = dex.shlagemons as Array<FakeMon & { exhaustedUntil?: number }>
+    tired.exhaustedUntil = Date.now() + 60_000
+    weak.lvl = 10
+    main.lvl = 50
+    dex.activeShlagemon = main
+    expect(store.status(tired)).toBe('exhausted')
+    expect(store.status(weak)).toBe('tooLow')
+    expect(store.status(main)).toBe('principal')
+    await store.distribute(1000, 20)
+    expect(gainXp).not.toHaveBeenCalled()
+  })
+
   it('makes the active Shlagémon give up half of what goes to the list', async () => {
     populate(2)
     badges.arena40 = true

@@ -1872,6 +1872,37 @@ components:
           step2: Monte tes raretés, charge tes potions, change de Shlagémon au bon moment, et reviens.
           next: Continuer
           retry: Je reviendrai
+    RestHome:
+      title: Au Veau Couché
+      exit: Quitter l'auberge
+      intro: Entre, mon petit, entre. Ici, on dort comme un veau, et ça repose son Shlagémon en {minutes} minutes au lieu d'une journée. J'ai {slots} lits. Un Shlagémon qui ronfle est un Shlagémon qui progresse.
+      cta: Voir les chambres
+      outro: Reviens vite. Les draps sont chauds et le tricot n'attend pas.
+      quips:
+        welcome:
+          - Chut, ça ronfle. Mais entre, entre.
+          - Un Shlagémon qui ronfle est un Shlagémon qui progresse.
+          - Je tricote un pull pour ton principal. Il fait déjà trois mètres.
+        rest:
+          - Au lit ! Je lui borde les couvertures et lui chante la berceuse du Veau.
+          - Un petit coin tranquille pour lui. Ne le réveille pas avant l'heure.
+          - Il dort déjà ? Quel talent !
+        release:
+          - Il n'a pas fini son rêve, mais bon, tu es le patron.
+          - Tiens, il est tout rond. Retour au turbin !
+        full:
+          - J'ai plus un lit de libre ! Réveille quelqu'un d'abord.
+      sleepers: À l'auberge
+      places: '{used} / {slots} lits'
+      empty: Personne dans les lits. Un Shlagémon épuisé qui dort ici repart en {minutes} minutes.
+      level: Niv. {lvl}
+      wake: Réveiller
+      tired: Fatigués
+      noneTired: Aucun de tes Shlagémons n'est fatigué pour l'instant. Reviens quand tu auras farmé.
+      lay: Coucher
+      full: "Plus de lit libre : réveille quelqu'un pour en coucher un autre."
+      rulesTitle: Comment ça marche
+      rules: "La fatigue monte avec les victoires (un peu pour le principal, moitié moins pour la liste du Multi-EXP). Elle redescend de 1 % par minute. À 100 %, le Shlagémon est épuisé 24 h : plus d'XP Multi-EXP, dégâts divisés par 10. À l'auberge, ces 24 h passent en {minutes} minutes. Un Shlagémon à l'auberge est occupé : il ne combat pas et quitte le Multi-EXP."
   settings:
     AccessibilityTab:
       autoHide:
@@ -2170,6 +2201,7 @@ components:
       busy: Occupé
       odorElixir: "Élixir d'odeur : sa rareté suit son niveau"
       odorElixirLabel: Élixir d'odeur
+      exhausted: Épuisé (attaque ÷10, plus d'XP multi-EXP)
     Stats:
       view: Voir la statistique
     XpBar:
@@ -2250,6 +2282,12 @@ components:
         missing: Tu n'as pas l'objet {item}
         disabled: L'évolution est désactivée pour ce Shlagémon
         locked: Impossible d'utiliser un objet pour le moment
+    FatigueBar:
+      label: Fatigue
+      level: Fatigue {n} %
+      resting: Au repos · fatigue {n} %
+      exhausted: Épuisé · encore {time}
+      restingExhausted: Au repos · épuisé, encore {time}
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -2322,6 +2360,8 @@ components:
       emmosuceHint: Donner l'inutile, acheter au rabais
       minigameEggHint: 'À gagner : {egg}'
       eggSpecies: Voir les Shlagémons possibles dans {egg}
+      restHome: Au Veau Couché
+      restHomeHint: Recoucher les Shlagémons fatigués
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -2475,6 +2515,11 @@ components:
         new: "Va évoluer en une espèce que tu n'as pas : à garder"
         owned: 'Son évolution est déjà possédée (pointillés) : tu peux le retirer'
         item: Évolue avec un objet (éclair)
+      status:
+        gains: Gagne de l'XP
+        principal: Principal, a sa propre XP
+        exhausted: Épuisé, ne gagne rien
+        tooLow: Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)
     Badges:
       active: '{n} Shlagémon(s) avec le Multi-EXP actif'
       free: '{n} place(s) disponible(s)'
@@ -7112,6 +7157,9 @@ stores:
         achievements: Voir les succès
         dex: Voir dans le Shlagédex
         map: Ouvrir la carte
+  fatigue:
+    exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Mamie Roupille l'attend « Au Veau Couché »."
+    rested: '{name} a bien dormi et reprend du service.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

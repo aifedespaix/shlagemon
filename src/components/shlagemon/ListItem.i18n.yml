@@ -6,6 +6,7 @@ fr:
   attack: ATQ
   defense: DÉF
   busy: Occupé
+  exhausted: Épuisé (attaque ÷10, plus d'XP multi-EXP)
   xp: Expérience
   shiny: Shiny
   legendary: Légendaire
@@ -20,6 +21,7 @@ en:
   attack: ATK
   defense: DEF
   busy: Busy
+  exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
   xp: Experience
   shiny: Shiny
   legendary: Legendary

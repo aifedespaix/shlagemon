@@ -1865,6 +1865,37 @@ components:
           step2: Raise your rarities, stock your potions, switch Shlagemon at the right time, and come back.
           next: Continue
           retry: I'll be back
+    RestHome:
+      title: Au Veau Couché
+      exit: Leave the inn
+      intro: Come in, dear, come in. Here we sleep like a calf, and a Shlagémon is rested in {minutes} minutes instead of a whole day. I have {slots} beds. A snoring Shlagémon is a growing Shlagémon.
+      cta: See the rooms
+      outro: Come back soon. The sheets are warm and the knitting won't wait.
+      quips:
+        welcome:
+          - Shh, they're snoring. But come in.
+          - A snoring Shlagémon is a growing Shlagémon.
+          - I'm knitting a sweater for your main. It's already three meters long.
+        rest:
+          - Off to bed! I tuck it in and sing the Calf lullaby.
+          - A quiet corner for it. Don't wake it early.
+          - Already asleep? What a talent!
+        release:
+          - It hadn't finished its dream, but you're the boss.
+          - Look at it, all round. Back to work!
+        full:
+          - No free bed left! Wake someone up first.
+      sleepers: At the inn
+      places: '{used} / {slots} beds'
+      empty: Nobody in the beds. An exhausted Shlagémon sleeping here is back in {minutes} minutes.
+      level: Lv. {lvl}
+      wake: Wake up
+      tired: Tired
+      noneTired: None of your Shlagémons is tired right now. Come back after some farming.
+      lay: Put to bed
+      full: 'No free bed: wake someone up to lay down another.'
+      rulesTitle: How it works
+      rules: "Fatigue rises with victories (a bit for the main, half as much for the Multi-EXP list). It drops 1% per minute. At 100% the Shlagémon is exhausted for 24 h: no more Multi-EXP XP, damage divided by 10. At the inn, those 24 h take {minutes} minutes. A Shlagémon at the inn is busy: it doesn't fight and leaves the Multi-EXP."
   settings:
     AccessibilityTab:
       autoHide:
@@ -2163,6 +2194,7 @@ components:
       busy: Busy
       odorElixir: 'Odor Elixir: its rarity follows its level'
       odorElixirLabel: Odor Elixir
+      exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
     Stats:
       view: View statistic
     XpBar:
@@ -2243,6 +2275,12 @@ components:
         missing: You don't have the {item}
         disabled: Evolution is disabled for this Shlagémon
         locked: Items can't be used right now
+    FatigueBar:
+      label: Fatigue
+      level: Fatigue {n}%
+      resting: Resting · fatigue {n}%
+      exhausted: Exhausted · {time} left
+      restingExhausted: Resting · exhausted, {time} left
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -2315,6 +2353,8 @@ components:
       emmosuceHint: Donate the useless, buy at a discount
       minigameEggHint: 'To win: {egg}'
       eggSpecies: See the Shlagemons that can hatch from {egg}
+      restHome: Au Veau Couché
+      restHomeHint: Put tired Shlagémons to bed
     Map:
       ariaLabel: Village map
     Progress:
@@ -2468,6 +2508,11 @@ components:
         new: "Will evolve into a species you don't own: keep it"
         owned: 'Its evolution is already owned (dashed): you can remove it'
         item: Evolves with an item (bolt)
+      status:
+        gains: Gains XP
+        principal: Main, has its own XP
+        exhausted: Exhausted, gains nothing
+        tooLow: Too weak, gains nothing (over {gap} levels below the main)
     Badges:
       active: '{n} Shlagémon(s) with Multi-EXP active'
       free: '{n} free slot(s)'
@@ -7112,6 +7157,9 @@ stores:
         achievements: See achievements
         dex: See in the Shlagédex
         map: Open the map
+  fatigue:
+    exhausted: '{name} is exhausted: it barely hits and no longer gets XP. Granny Roupille is waiting at "Au Veau Couché".'
+    rested: '{name} slept well and is ready again.'
 common:
   loading: Loading…
   pleaseWait: Please wait

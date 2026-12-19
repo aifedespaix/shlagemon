@@ -54,6 +54,9 @@ const hasFactory = computed(() =>
 const hasCasino = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.casino,
 )
+const hasRestHome = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.restHome,
+)
 const hasEmmosuce = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.emmosuce,
 )
@@ -158,6 +161,12 @@ function openCasino() {
   if (arena.inBattle)
     return
   panel.showCasino()
+}
+
+function openRestHome() {
+  if (arena.inBattle)
+    return
+  panel.showRestHome()
 }
 
 function openEmmosuce() {
@@ -271,6 +280,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.casinoHint')"
         :disabled="arena.inBattle"
         @click="openCasino"
+      />
+      <VillagePlaceCard
+        v-if="hasRestHome"
+        tone="sky"
+        icon="i-mdi:bed"
+        :label="t('components.village.ZoneActions.restHome')"
+        :hint="t('components.village.ZoneActions.restHomeHint')"
+        :disabled="arena.inBattle"
+        @click="openRestHome"
       />
       <VillagePlaceCard
         v-if="hasEmmosuce"

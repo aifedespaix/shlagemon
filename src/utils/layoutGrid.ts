@@ -46,6 +46,7 @@ const DESKTOP_ACTIVITY_SPAN: Record<ActivityContent, readonly [LayoutColumn, Lay
   factory: ['left', 'center'],
   casino: ['left', 'center'],
   emmosuce: ['left', 'center'],
+  restHome: ['left', 'center'],
   miniGame: ['left', 'right'],
   dialog: ['center', 'center'],
 }

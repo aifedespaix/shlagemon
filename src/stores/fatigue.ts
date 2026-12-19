@@ -1,0 +1,134 @@
+import type { DexShlagemon } from '~/type/shlagemon'
+import { defineStore } from 'pinia'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+import {
+  addFatigue,
+  exhaustionRemainingMs,
+  FATIGUE_PER_TRAINER_WIN,
+  FATIGUE_PER_WILD_WIN,
+  FATIGUE_RECEIVER_RATIO,
+  fatigueOf,
+  isExhausted,
+  isRested,
+  REST_SLOTS,
+  settleFatigue,
+  startRest,
+  stopRest,
+} from '~/utils/fatigue'
+import { travelAction } from '~/utils/notificationActions'
+
+/**
+ * Fatigue des Shlagémons : elle monte avec les victoires, redescend de 1 %/min,
+ * et épuise au maximum pour 24 h (24 min à l'auberge « Au Veau Couché »).
+ * L'état vit sur chaque Shlagémon (donc dans la sauvegarde) ; ce store ne
+ * garde qu'une horloge réactive et les gestes du joueur.
+ */
+export const useFatigueStore = defineStore('fatigue', () => {
+  const dex = useShlagedexStore()
+  const now = ref(Date.now())
+
+  const resting = computed(() => dex.shlagemons.filter(m => m.resting))
+  const freeSlots = computed(() => Math.max(0, REST_SLOTS - resting.value.length))
+
+  function levelOf(mon: DexShlagemon): number {
+    return fatigueOf(mon, now.value)
+  }
+  function exhausted(mon: DexShlagemon): boolean {
+    return isExhausted(mon, now.value)
+  }
+  function remainingMs(mon: DexShlagemon): number {
+    return exhaustionRemainingMs(mon, now.value)
+  }
+
+  function warnExhausted(mon: DexShlagemon) {
+    toast.warning(i18n.global.t('stores.fatigue.exhausted', {
+      name: i18n.global.t(mon.base.name),
+    }), {
+      category: 'shlagemon',
+      level: 2,
+    })
+  }
+
+  /**
+   * Une victoire : le principal prend la fatigue pleine, les receveurs du
+   * multi-EXP la moitié.
+   *
+   * @param principal - Shlagémon principal.
+   * @param receivers - Shlagémons qui touchent de l'XP via le multi-EXP.
+   * @param trainer - Dresseur, roi ou arène (plus fatigant qu'un sauvage).
+   */
+  function recordWin(principal: DexShlagemon | null | undefined, receivers: readonly DexShlagemon[], trainer: boolean) {
+    const t = Date.now()
+    const gain = trainer ? FATIGUE_PER_TRAINER_WIN : FATIGUE_PER_WILD_WIN
+    if (principal && !principal.resting && addFatigue(principal, gain, t))
+      warnExhausted(principal)
+    for (const mon of receivers) {
+      if (!mon.resting && addFatigue(mon, gain * FATIGUE_RECEIVER_RATIO, t))
+        warnExhausted(mon)
+    }
+    now.value = t
+  }
+
+  function canRest(mon: DexShlagemon): boolean {
+    return !mon.resting && !mon.busy && freeSlots.value > 0
+  }
+
+  /** Dépose le Shlagémon à l'auberge (il devient occupé). */
+  function rest(id: string): boolean {
+    const mon = dex.shlagemons.find(m => m.id === id)
+    if (!mon || !canRest(mon))
+      return false
+    startRest(mon, Date.now())
+    dex.setBusy(id, true)
+    now.value = Date.now()
+    return true
+  }
+
+  /** Le reprend, reposé ou pas. */
+  function release(id: string): boolean {
+    const mon = dex.shlagemons.find(m => m.id === id)
+    if (!mon || !mon.resting)
+      return false
+    stopRest(mon, Date.now())
+    dex.setBusy(id, false)
+    now.value = Date.now()
+    return true
+  }
+
+  function tick() {
+    const t = Date.now()
+    now.value = t
+    for (const mon of resting.value) {
+      if (isRested(mon, t)) {
+        settleFatigue(mon, t)
+        stopRest(mon, t)
+        dex.setBusy(mon.id, false)
+        toast.success(i18n.global.t('stores.fatigue.rested', {
+          name: i18n.global.t(mon.base.name),
+        }), {
+          category: 'shlagemon',
+          level: 2,
+          action: travelAction('restHome'),
+        })
+      }
+    }
+  }
+
+  if (!import.meta.env.SSR)
+    useIntervalFn(tick, 5000)
+
+  return {
+    now,
+    resting,
+    freeSlots,
+    levelOf,
+    exhausted,
+    remainingMs,
+    recordWin,
+    canRest,
+    rest,
+    release,
+    tick,
+  }
+})

@@ -32,6 +32,7 @@ const activity = computed(() => _props.mon.busy
 const activityTip = computed(() => activity.value?.text ?? '')
 const multiExpStore = useMultiExpStore()
 /** Le Shlagémon partage l'XP via le Multi-EXP : affiché comme un objet équipé. */
+const fatigueStore = useFatigueStore()
 const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMember(_props.mon.id))
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
@@ -161,6 +162,13 @@ const chips = computed<StateChip[]>(() => {
       state: 'legend',
       label: t(`${k}.legendary`),
       icon: 'i-mdi:crown',
+    })
+  }
+  if (fatigueStore.exhausted(_props.mon)) {
+    out.push({
+      state: 'tired',
+      label: t(`${k}.exhausted`),
+      icon: 'i-mdi:sleep-off',
     })
   }
   if (_props.mon.busy && _props.layout === 'grid') {

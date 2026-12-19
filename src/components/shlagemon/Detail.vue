@@ -97,6 +97,7 @@ function confirmRelease() {
       <!-- Colonne droite (PC) : état, stats, évolution -->
       <div class="contents sm:min-w-0 sm:flex sm:flex-col sm:gap-4">
         <ShlagemonDetailVitals :hp="mon.hpCurrent" :hp-max="mon.hp" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" class="order-2 sm:order-none" />
+        <ShlagemonFatigueBar :mon="mon" always class="order-2 sm:order-none" />
         <ShlagemonDetailStatBars :mon="mon" show-implants class="order-3 sm:order-none" />
         <ShlagemonDetailEvolution :mon="mon" editable class="order-4 sm:order-none" />
         <ShlagemonDetailLineage :mon="mon" class="order-4 sm:order-none" />

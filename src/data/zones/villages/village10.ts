@@ -32,6 +32,12 @@ export const village10: Zone = {
       label: 'Émmosüce',
       position: { lat: -170, lng: 100 },
     },
+    restHome: {
+      id: 'restHome',
+      type: 'restHome',
+      label: 'Au Veau Couché',
+      position: { lat: -150, lng: 175 },
+    },
     shop: {
       id: 'shop',
       type: 'shop',

@@ -113,6 +113,9 @@ function onPoi(poi: VillagePOI) {
     case 'emmosuce':
       panel.showEmmosuce()
       break
+    case 'restHome':
+      panel.showRestHome()
+      break
     case 'king': {
       const trainer = currentKing.value
       if (!trainer)

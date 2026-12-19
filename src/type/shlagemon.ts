@@ -117,4 +117,16 @@ export interface DexShlagemon extends Stats {
    * voir utils/speciesBonus). Absent sur les anciennes sauvegardes.
    */
   defeatedSpecies?: string[]
+
+  /**
+   * Fatigue (0-100) mesurée à `fatigueAt` ; elle redescend toute seule avec le
+   * temps (voir utils/fatigue). Absent = reposé.
+   */
+  fatigue?: number
+  /** Horodatage (ms) auquel `fatigue` a été mesurée. */
+  fatigueAt?: number
+  /** Épuisé jusqu'à cet horodatage (ms) : plus d'XP multi-EXP, dégâts divisés. */
+  exhaustedUntil?: number
+  /** Au repos à l'auberge « Au Veau Couché » (récupération accélérée). */
+  resting?: boolean
 }

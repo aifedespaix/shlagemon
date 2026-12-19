@@ -10,6 +10,7 @@ import EmmosucePanel from './Emmosuce.vue'
 import FactoryPanel from './Factory.vue'
 import MiniGamePanel from './MiniGame.vue'
 import PoulaillerPanel from './Poulailler.vue'
+import RestHomePanel from './RestHome.vue'
 import ShopPanel from './Shop.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -31,6 +32,7 @@ const components = {
   factory: FactoryPanel,
   casino: CasinoPanel,
   emmosuce: EmmosucePanel,
+  restHome: RestHomePanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

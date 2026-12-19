@@ -3,7 +3,8 @@
 export type CardState = 'principal' | 'new' | 'multi' | 'legend' | 'busy'
 
 export interface StateChip {
-  state: CardState
+  /** `tired` : épuisé (fatigue au maximum), sans cadre propre. */
+  state: CardState | 'tired'
   /** Texte lu par les lecteurs d'écran et affiché en infobulle. */
   label: string
   /** Icône UnoCSS ; absente pour la pastille textuelle « NEW ». */
@@ -15,12 +16,13 @@ export interface StateChip {
 /** Une pastille par état cumulé : la couleur n'est jamais le seul signal. */
 defineProps<{ chips: StateChip[] }>()
 
-const COLORS: Record<CardState, string> = {
+const COLORS: Record<CardState | 'tired', string> = {
   principal: 'bg-sky-600 dark:bg-sky-400',
   new: 'bg-emerald-600 dark:bg-emerald-400',
   multi: 'bg-pink-600 dark:bg-pink-400',
   legend: 'bg-yellow-600 dark:bg-amber-400',
   busy: 'bg-slate-500 dark:bg-slate-400',
+  tired: 'bg-red-600 dark:bg-red-400',
 }
 </script>
 

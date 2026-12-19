@@ -283,6 +283,7 @@ declare global {
   const useEyeDropper: typeof import('@vueuse/core').useEyeDropper
   const useFactoryStore: typeof import('./stores/factory').useFactoryStore
   const useFaintAutoEmit: typeof import('./composables/useFaintAutoEmit').useFaintAutoEmit
+  const useFatigueStore: typeof import('./stores/fatigue').useFatigueStore
   const useFavicon: typeof import('@vueuse/core').useFavicon
   const useFeatureLockStore: typeof import('./stores/featureLock').useFeatureLockStore
   const useFetch: typeof import('@vueuse/core').useFetch
@@ -951,6 +952,7 @@ declare module 'vue' {
     readonly useEyeDropper: UnwrapRef<typeof import('@vueuse/core')['useEyeDropper']>
     readonly useFactoryStore: UnwrapRef<typeof import('./stores/factory')['useFactoryStore']>
     readonly useFaintAutoEmit: UnwrapRef<typeof import('./composables/useFaintAutoEmit')['useFaintAutoEmit']>
+    readonly useFatigueStore: UnwrapRef<typeof import('./stores/fatigue')['useFatigueStore']>
     readonly useFavicon: UnwrapRef<typeof import('@vueuse/core')['useFavicon']>
     readonly useFeatureLockStore: UnwrapRef<typeof import('./stores/featureLock')['useFeatureLockStore']>
     readonly useFetch: UnwrapRef<typeof import('@vueuse/core')['useFetch']>

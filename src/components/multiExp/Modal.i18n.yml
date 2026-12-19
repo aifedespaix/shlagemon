@@ -5,6 +5,11 @@ fr:
   share: 'Chacun reçoit {share} % de l''XP.'
   level: 'Niv. {lvl}'
   active: (actif, garde son XP normale)
+  status:
+    gains: Gagne de l'XP
+    principal: Principal, a sa propre XP
+    exhausted: Épuisé, ne gagne rien
+    tooLow: 'Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)'
   openDetail: 'Voir la fiche de {name}'
   remove: 'Retirer {name} du Multi-EXP'
   freeSlots: '{n} emplacement(s) libre(s)'
@@ -35,6 +40,11 @@ en:
   share: 'Each one gets {share}% of the XP.'
   level: 'Lv. {lvl}'
   active: (active, keeps its normal XP)
+  status:
+    gains: Gains XP
+    principal: Main, has its own XP
+    exhausted: Exhausted, gains nothing
+    tooLow: 'Too weak, gains nothing (over {gap} levels below the main)'
   openDetail: 'Open {name} details'
   remove: 'Remove {name} from the Multi-EXP'
   freeSlots: '{n} free slot(s)'

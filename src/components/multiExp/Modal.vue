@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { getArena } from '~/data/arenas'
 import { multiExp as multiExpItem } from '~/data/items'
+import { MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
 import { getMultiExpHint, multiExpHintRank } from '~/utils/multiExpHint'
 
 /**
@@ -49,6 +50,13 @@ const rows = computed(() => {
     ? [...list].sort((a, b) => a.rank - b.rank)
     : list
 })
+
+const STATUS_ICON = {
+  gains: 'i-carbon:checkmark-filled',
+  principal: 'i-carbon:star-filled',
+  exhausted: 'i-mdi:sleep-off',
+  tooLow: 'i-carbon:arrow-down',
+} as const
 
 const memberIds = computed(() => store.members.map(m => m.id))
 const freeSlots = computed(() => Math.max(0, store.slots - store.members.length))
@@ -184,6 +192,11 @@ function onPick(mon: DexShlagemon) {
                   {{ t('components.multiExp.Modal.active') }}
                 </span>
                 <MultiExpHints :mon="mon" class="mt-0.5" />
+                <span class="status mt-0.5 inline-flex items-center gap-1 text-xs font-semibold" :class="`status-${store.status(mon)}`">
+                  <span :class="STATUS_ICON[store.status(mon)]" aria-hidden="true" />
+                  {{ t(`components.multiExp.Modal.status.${store.status(mon)}`, { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}
+                </span>
+                <ShlagemonFatigueBar :mon="mon" class="mt-1" />
               </span>
               <span class="shrink-0 whitespace-nowrap text-sm tabular-nums">{{ t('components.multiExp.Modal.level', { lvl: mon.lvl }) }}</span>
             </button>
@@ -256,6 +269,30 @@ function onPick(mon: DexShlagemon) {
 </template>
 
 <style scoped>
+.status-gains {
+  color: rgb(4 120 87);
+}
+.status-principal {
+  color: rgb(2 132 199);
+}
+.status-exhausted {
+  color: rgb(185 28 28);
+}
+.status-tooLow {
+  color: rgb(180 83 9);
+}
+.dark .status-gains {
+  color: rgb(110 231 183);
+}
+.dark .status-principal {
+  color: rgb(125 211 252);
+}
+.dark .status-exhausted {
+  color: rgb(252 165 165);
+}
+.dark .status-tooLow {
+  color: rgb(252 211 77);
+}
 .legend-pill {
   display: inline-flex;
   min-width: 3.25rem;

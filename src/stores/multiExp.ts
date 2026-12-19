@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { multiExp as multiExpItem } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { multiExpBlock } from '~/utils/fatigue'
 
 /** Badge (arena id) whose victory unlocks the Multi-EXP. */
 export const MULTI_EXP_UNLOCK_ARENA = 'arena40'
@@ -120,8 +121,22 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     .filter((m): m is DexShlagemon => !!m)
     .slice(0, slots.value))
 
+  const fatigue = useFatigueStore()
+
+  /**
+   * Pourquoi un membre ne reçoit pas d'XP : le principal a la sienne, un épuisé
+   * ne reçoit plus rien, et un Shlagémon à plus de 30 niveaux sous le principal
+   * est trop faible pour profiter de ce que l'autre apprend.
+   */
+  function status(mon: DexShlagemon): 'gains' | 'principal' | 'exhausted' | 'tooLow' {
+    const principal = dex.activeShlagemon
+    if (principal?.id === mon.id)
+      return 'principal'
+    return multiExpBlock(mon, principal?.lvl ?? 0, fatigue.now) ?? 'gains'
+  }
+
   /** Members that receive XP: the active Shlagémon already gets its own. */
-  const receivers = computed(() => members.value.filter(m => m.id !== dex.activeShlagemon?.id))
+  const receivers = computed(() => members.value.filter(m => status(m) === 'gains'))
   const sharePercent = computed(() => multiExpSharePercent(slots.value, receivers.value.length))
   const poolPercent = computed(() => slots.value
     ? MULTI_EXP_BASE_POOL + MULTI_EXP_POOL_PER_SLOT * (slots.value - 1)
@@ -197,6 +212,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    * @param partialHeal - Dresseur / arène : soin partiel au niveau gagné au lieu du soin complet.
    */
   async function distribute(xp: number, enemyLevel?: number, partialHeal = false) {
+    // Chaque victoire fatigue le principal et ceux qui profitent de l'XP.
+    fatigue.recordWin(dex.activeShlagemon, receivers.value, partialHeal)
     const percent = sharePercent.value
     if (!percent)
       return
@@ -305,6 +322,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     replace,
     toggle,
     distribute,
+    status,
     activeKeepRatio,
     keptXp,
     migrateLegacy,
