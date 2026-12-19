@@ -149,3 +149,43 @@ describe('shlagedex capture ultra shiny', () => {
     expect(mon.ultraUnlocked).toBe(true)
   })
 })
+
+describe('shlagedex capture d\'un doublon : niveau et rareté', () => {
+  const base = {
+    id: 'dup-x',
+    name: 'x',
+    description: 'x',
+    types: [],
+    speciality: 'evolution0',
+  } as unknown as BaseShlagemon
+
+  function setup(myLvl: number, myRarity: number) {
+    setActivePinia(createPinia())
+    useAnomalyStore().activate()
+    const dex = useShlagedexStore()
+    const mine = dex.captureEnemy(createDexShlagemon(base, false, myLvl, myRarity, myRarity))
+    return { dex, mine }
+  }
+
+  it('pas plus rare : +1 de rareté, aucune perte de niveau', () => {
+    const { dex, mine } = setup(80, 120)
+    dex.captureEnemy(createDexShlagemon(base, false, 30, 100, 100))
+    expect(mine.rarity).toBe(121)
+    expect(mine.lvl).toBe(80)
+  })
+
+  it('plus rare et plus haut niveau : il garde le niveau du capturé', () => {
+    const { dex, mine } = setup(50, 100)
+    dex.captureEnemy(createDexShlagemon(base, false, 120, 140, 140))
+    expect(mine.rarity).toBe(140)
+    expect(mine.lvl).toBe(120)
+  })
+
+  it('plus rare mais notre niveau est plus haut : malus, plancher au niveau du capturé', () => {
+    const { dex, mine } = setup(150, 100)
+    dex.captureEnemy(createDexShlagemon(base, false, 140, 200, 200))
+    expect(mine.rarity).toBe(200)
+    expect(mine.lvl).toBeGreaterThanOrEqual(140)
+    expect(mine.lvl).toBeLessThan(150)
+  })
+})

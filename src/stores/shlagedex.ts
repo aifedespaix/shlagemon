@@ -939,11 +939,22 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       const before = existing.rarity
       existing.captureCount += 1
       let rarityGain = 1
-      let levelLoss = rarityLevelLoss(1)
+      // Doublon pas plus rare que le nôtre : +1 de rareté, aucune perte de niveau (farm vers la rareté max).
+      let levelLoss = 0
+      let newLevel = existing.lvl
       if (enemy.rarity > existing.rarity) {
         rarityGain = enemy.rarity - existing.rarity
-        levelLoss = rarityLevelLoss(rarityGain)
         existing.rarity = enemy.rarity
+        if (enemy.lvl >= existing.lvl) {
+          // Le capturé est au moins aussi haut : il garde son niveau.
+          newLevel = enemy.lvl
+        }
+        else {
+          // Le nôtre est plus haut mais le capturé est plus rare : malus de niveau, plancher = niveau du capturé.
+          levelLoss = rarityLevelLoss(rarityGain)
+          newLevel = Math.max(enemy.lvl, existing.lvl - levelLoss)
+          levelLoss = existing.lvl - newLevel
+        }
       }
       else if (existing.rarity < anomaly.maxRarity) {
         existing.rarity += 1
@@ -951,7 +962,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       existing.rarity = Math.min(existing.rarity, anomaly.maxRarity)
       maybePlayRaritySfx(existing, before)
       existing.isShiny ||= enemy.isShiny
-      existing.lvl = Math.max(1, existing.lvl - levelLoss)
+      existing.lvl = Math.max(1, newLevel)
       existing.xp = 0
       applyStats(existing)
       applyCurrentStats(existing)
