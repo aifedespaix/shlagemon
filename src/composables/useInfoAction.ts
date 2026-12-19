@@ -1,6 +1,7 @@
 import type { Ref } from 'vue'
 import type { DexInfoLive } from '~/stores/dexInfoModal'
 import type { DexShlagemon } from '~/type/shlagemon'
+import { useDexDetailModalStore } from '~/stores/dexDetailModal'
 import { useDexInfoModalStore } from '~/stores/dexInfoModal'
 
 /**
@@ -14,5 +15,8 @@ export function useInfoAction(
   live?: () => DexInfoLive,
 ) {
   const info = useDexInfoModalStore()
-  return () => info.open(mon.value, { own: belongsToPlayer.value, live })
+  const detail = useDexDetailModalStore()
+  return () => belongsToPlayer.value
+    ? detail.open(mon.value, { fight: true, live })
+    : info.open(mon.value, { own: false, live })
 }

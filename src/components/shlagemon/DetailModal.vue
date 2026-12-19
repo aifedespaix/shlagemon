@@ -13,6 +13,8 @@ const modal = useDexDetailModalStore()
   >
     <ShlagemonDetail
       :mon="modal.mon"
+      :fight="modal.inFight"
+      :live="modal.live"
       @release="modal.close()"
       @active="modal.close()"
     />

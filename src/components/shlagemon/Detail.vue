@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DexInfoLive } from '~/stores/dexInfoModal'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
@@ -9,7 +10,13 @@ import { xpForLevel } from '~/utils/dexFactory'
  * l'objet tenu et l'historique, à droite l'état, les stats et l'évolution. Les actions restent collées en bas. Les sections sont
  * des sous-composants partagés avec la fiche de combat (`FightInfo`).
  */
-const props = defineProps<{ mon: DexShlagemon | null }>()
+const props = defineProps<{
+  mon: DexShlagemon | null
+  /** Ouverte depuis un combat : lecture seule (ni relâcher, ni changer de principal, ni équiper). */
+  fight?: boolean
+  /** PV en direct, le combat les suit hors de l'objet. */
+  live?: (() => DexInfoLive) | null
+}>()
 const emit = defineEmits<{
   (e: 'release'): void
   (e: 'active'): void
@@ -30,6 +37,12 @@ const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 const isActive = computed(() => !!props.mon && props.mon.id === store.activeShlagemon?.id)
 const isSick = computed(() => disease.active && isActive.value)
 const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL.value)
+const hpNow = computed(() => props.live
+  ? props.live().hp
+  : props.mon?.hpCurrent ?? 0)
+const hpMaxNow = computed(() => props.live
+  ? props.live().maxHp
+  : props.mon?.hp ?? 0)
 const xpMax = computed(() => xpForLevel(props.mon?.lvl ?? 1))
 
 const shinyOverride = computed({
@@ -106,17 +119,17 @@ function toggleUltra() {
             <span i-carbon-time /> {{ activity?.text ?? t('components.shlagemon.Detail.busy') }}
           </ShlagemonDetailChip>
         </ShlagemonDetailVisual>
-        <MultiExpDetailAction :mon="mon" class="order-1 sm:order-none" />
-        <ShlagemonDetailHeldItem :mon="mon" editable class="order-5 sm:order-none" />
+        <MultiExpDetailAction v-if="!fight" :mon="mon" class="order-1 sm:order-none" />
+        <ShlagemonDetailHeldItem :mon="mon" :editable="!fight" class="order-5 sm:order-none" />
         <ShlagemonDetailHistory :mon="mon" class="order-6 sm:order-none" />
       </div>
 
       <!-- Colonne droite (PC) : état, stats, évolution -->
       <div class="contents sm:min-w-0 sm:flex sm:flex-col sm:gap-4">
-        <ShlagemonDetailVitals :hp="mon.hpCurrent" :hp-max="mon.hp" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" class="order-2 sm:order-none" />
+        <ShlagemonDetailVitals :hp="hpNow" :hp-max="hpMaxNow" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" class="order-2 sm:order-none" />
         <ShlagemonFatigueBar :mon="mon" always class="order-2 sm:order-none" />
         <ShlagemonDetailStatBars :mon="mon" show-implants class="order-3 sm:order-none" />
-        <ShlagemonDetailEvolution :mon="mon" editable class="order-4 sm:order-none" />
+        <ShlagemonDetailEvolution :mon="mon" :editable="!fight" class="order-4 sm:order-none" />
         <ShlagemonDetailLineage :mon="mon" class="order-4 sm:order-none" />
       </div>
     </div>
@@ -126,7 +139,7 @@ function toggleUltra() {
     </p>
 
     <!-- Actions : toujours visibles en bas de la fiche -->
-    <footer class="detail-actions sticky bottom-0 mt-auto flex items-center gap-2 bg-white px-4 py-3 dark:bg-gray-900">
+    <footer v-if="!fight" class="detail-actions sticky bottom-0 mt-auto flex items-center gap-2 bg-white px-4 py-3 dark:bg-gray-900">
       <UiButton type="danger" variant="outline" class="flex items-center gap-1" @click="showConfirm = true">
         <div i-carbon-trash-can />
         {{ t('components.shlagemon.Detail.release') }}
