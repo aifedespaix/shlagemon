@@ -10,6 +10,8 @@ const props = defineProps<{
   mon: DexShlagemon
   /** Montre la barre même à zéro. */
   always?: boolean
+  /** Texte court (« 48 % » ou temps restant), pour les petits emplacements. */
+  compact?: boolean
 }>()
 
 const fatigue = useFatigueStore()
@@ -26,6 +28,11 @@ const tone = computed(() => exhausted.value
     : 'bg-emerald-600')
 const text = computed(() => {
   const time = formatRemaining(fatigue.remainingMs(props.mon))
+  if (props.compact) {
+    return exhausted.value
+      ? time
+      : `${percent.value} %`
+  }
   if (exhausted.value) {
     return props.mon.resting
       ? t('components.shlagemon.FatigueBar.restingExhausted', { time })

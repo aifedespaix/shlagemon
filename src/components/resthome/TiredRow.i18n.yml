@@ -1,0 +1,8 @@
+fr:
+  level: 'Niv. {lvl}'
+  lay: Coucher
+  full: Complet
+en:
+  level: 'Lv. {lvl}'
+  lay: Put to bed
+  full: Full

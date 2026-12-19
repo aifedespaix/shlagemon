@@ -27,9 +27,6 @@ fr:
     nothing:
       1: Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
   donate:
-    title: Bac à dons
-    ready: '{n} objets inutiles à coup sûr : {pts} points de don.'
-    none: Rien d'inutile à coup sûr pour l'instant. Garde ton sac, ou choisis toi-même.
     hint: "Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés."
     useless: Tout donner l'inutile
     choose: Choisir moi-même
@@ -37,12 +34,9 @@ fr:
     evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
     tier: 'Tu as mieux : {better}.'
   recap:
-    title: Donner l'inutile ?
-    intro: Voici ce qui part. Rien d'autre ne sera touché.
-    total: '{n} objets, {pts} points de don'
-    confirm: Tout donner
     capped: 'Plafond horaire atteint : {n} points seraient perdus. Reviens plus tard pour le reste.'
   wanted:
+    label: Recherché
     title: Objets recherchés
     intro: 'Le magasin cherche ces objets. Donne la quantité demandée : gros bonus de points, hors plafond. La liste change toute seule.'
     left: 'Renouvelés dans {time}'
@@ -51,9 +45,6 @@ fr:
     done: Honoré
   pot:
     title: Cagnotte
-    next: '{pts} points. Prochain palier : {next} points ({name}).'
-    max: '{pts} points. Palier maximum atteint.'
-    perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
   level:
     0: Passant
     1: Habitué
@@ -61,9 +52,14 @@ fr:
     3: Pilier de la casse
     4: Saint patron des pneus
   shelf:
+    rack: 'Rayon {n}'
+    opensAt: 'S''ouvre au palier « {name} »'
+    discountAria: 'Remise de {n} pour cent'
+    tooExpensive: Trop cher
+    emptyTitle: Tout est parti
+    emptyText: 'Les rayons sont vides. Prochain réassort dans {t}, le même étal pour tout le monde.'
     title: Rayons de l'heure
     restock: 'Réassort dans {t}'
-    locked: 'Réservé : {name}'
     left: '{n} en rayon'
     buy: Acheter 1
     all: 'Tout ({n})'
@@ -82,6 +78,24 @@ fr:
       en points : acheter pour redonner ne rapporte jamais. Les objets uniques et
       équipements ne se donnent pas.
   footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
+  signSub: Ressourcerie de la paroisse
+  loyalty:
+    title: Carte de fidélité
+    points: '{pts} points'
+    perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
+    more: 'Plus que {n} points pour « {name} ».'
+    max: Palier maximum.
+  ticket:
+    title: Mon don
+    sub: Ressourcerie Émmosüce · paroisse
+    total: Total
+    empty: Rien d'inutile à donner. Le ticket se remplit tout seul quand ton sac déborde.
+  sticky:
+    view: Voir le don
+    none: Rien à donner
+    points: '+{pts} points'
+    count: '{n} objet inutile | {n} objets inutiles'
+
 en:
   title: Émmosüce
   exit: Leave the scrapyard
@@ -111,9 +125,6 @@ en:
     nothing:
       1: Nothing useless? Come back when your bag overflows.
   donate:
-    title: Donation bin
-    ready: '{n} surely useless items: {pts} donation points.'
-    none: Nothing surely useless right now. Keep your bag, or pick yourself.
     hint: 'Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.'
     useless: Give all the useless
     choose: Choose myself
@@ -121,12 +132,9 @@ en:
     evolution: All the linked evolutions are already in your Shlagedex.
     tier: 'You own better: {better}.'
   recap:
-    title: Give away the useless?
-    intro: This is what leaves. Nothing else is touched.
-    total: '{n} items, {pts} donation points'
-    confirm: Give all
     capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
   wanted:
+    label: Wanted
     title: Wanted items
     intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
     left: 'Renewed in {time}'
@@ -135,9 +143,6 @@ en:
     done: Done
   pot:
     title: Pot
-    next: '{pts} points. Next tier: {next} points ({name}).'
-    max: '{pts} points. Top tier reached.'
-    perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
   level:
     0: Passer-by
     1: Regular
@@ -145,9 +150,14 @@ en:
     3: Pillar of the scrapyard
     4: Patron saint of tyres
   shelf:
+    rack: 'Shelf {n}'
+    opensAt: 'Opens at tier "{name}"'
+    discountAria: '{n} percent off'
+    tooExpensive: Too expensive
+    emptyTitle: All gone
+    emptyText: 'The shelves are empty. Next restock in {t}, the same stock for everyone.'
     title: This hour's shelves
     restock: 'Restock in {t}'
-    locked: 'Reserved: {name}'
     left: '{n} on the shelf'
     buy: Buy 1
     all: 'All ({n})'
@@ -165,3 +175,20 @@ en:
       to 60% at the top. A donated item is worth only 30% of its price in points:
       buying to give back never pays. Unique items and equipment cannot be donated.
   footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
+  signSub: The parish thrift shop
+  loyalty:
+    title: Loyalty card
+    points: '{pts} points'
+    perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
+    more: '{n} more points to reach "{name}".'
+    max: Top tier.
+  ticket:
+    title: My donation
+    sub: Émmosüce thrift shop · parish
+    total: Total
+    empty: Nothing useless to give. The ticket fills itself when your bag overflows.
+  sticky:
+    view: See donation
+    none: Nothing to give
+    points: '+{pts} points'
+    count: '{n} useless item | {n} useless items'

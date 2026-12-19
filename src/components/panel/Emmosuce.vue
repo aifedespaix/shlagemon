@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import type { TicketLine } from '~/components/emmosuce/Ticket.vue'
 import type { DialogNode } from '~/type/dialog'
 import type { ShelfSlot, UselessReason } from '~/utils/emmosuce'
 import { labbeBiere } from '~/data/characters/labbe-biere'
 import { allItems } from '~/data/items'
 import {
-  EMM_DISCOUNTS,
-  EMM_SLOTS,
-  EMM_THRESHOLDS,
   isTradable,
   secondsToRestock,
   secondsToWantedChange,
@@ -53,17 +51,13 @@ const shelf = computed<ShelfSlot[]>(() => {
   void now.value
   return emmosuce.shelf(now.value)
 })
-const nextAt = computed(() => EMM_THRESHOLDS[level.value + 1])
-const progress = computed(() => {
-  if (nextAt.value === undefined)
-    return 100
-  const lo = EMM_THRESHOLDS[level.value]
-  return Math.min(100, Math.round(100 * (emmosuce.points - lo) / (nextAt.value - lo)))
-})
 const countdown = computed(() => {
   const s = secondsToRestock(now.value)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 })
+
+/** Tous les rayons ouverts sont vides. */
+const allSoldOut = computed(() => shelf.value.filter(s => s.lockedUntil === null).every(s => emmosuce.remaining(s, now.value) < 1))
 
 const itemOf = (id: string) => allItems.find(i => i.id === id)
 
@@ -95,7 +89,6 @@ const quickList = computed(() => {
   }
 })
 
-const recap = ref(false)
 function reasonText(r: UselessReason) {
   return r.kind === 'evolution'
     ? t('components.panel.Emmosuce.reason.evolution')
@@ -116,16 +109,26 @@ function giveWanted(w: { itemId: string, qty: number }) {
   say('donate', { pts: gained })
 }
 
+/** Mobile : le ticket s'ouvre en feuille depuis la barre du bas. */
+const recapOpen = ref(false)
 function giveUseless() {
   if (!quickList.value.count) {
     say('nothing')
     return
   }
   const gained = emmosuce.donate(quickList.value.list.map(e => ({ id: e.id, qty: e.qty })))
-  recap.value = false
+  recapOpen.value = false
   say('donate', { pts: gained })
 }
 const modal = ref(false)
+const ticketLines = computed<TicketLine[]>(() => quickList.value.list.map(e => ({
+  id: e.id,
+  qty: e.qty,
+  name: e.name,
+  reason: e.reason,
+  reasonText: reasonText(e.reason),
+  points: e.points,
+})))
 function onDonated(pts: number) {
   if (pts > 0)
     say('donate', { pts })
@@ -180,13 +183,6 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
     },
   ]
 }
-
-const RARITY_CLS = [
-  'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100',
-  'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100',
-  'bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-100',
-  'bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
-]
 </script>
 
 <template>
@@ -199,157 +195,85 @@ const RARITY_CLS = [
     @exit="panel.showVillage()"
   >
     <template #default>
-      <div class="min-h-0 w-full flex flex-1 flex-col gap-3 overflow-y-auto p-1 [&>*]:shrink-0" md="p-2">
+      <div class="emm min-h-0 w-full flex flex-1 flex-col gap-3 overflow-y-auto p-1 [&>*]:shrink-0" md="p-2">
         <!-- Enseigne et abbé -->
-        <div class="overflow-hidden border-2 border-amber-600 rounded-2xl bg-amber-50 dark:bg-amber-950/30">
-          <svg viewBox="0 0 600 70" class="block h-14 w-full" role="img" :aria-label="t('components.panel.Emmosuce.signAria')" preserveAspectRatio="xMidYMid meet">
-            <rect width="600" height="70" fill="#3a2a1a" />
-            <rect y="58" width="600" height="12" fill="#6b7280" />
-            <g fill="#9ca3af">
-              <rect v-for="i in 12" :key="i" :x="i * 50 - 40" y="58" width="2" height="12" />
-            </g>
-            <rect x="110" y="8" width="380" height="42" rx="4" fill="#f4e4b8" stroke="#7f1d1d" stroke-width="3" />
-            <text x="300" y="38" text-anchor="middle" fill="#7f1d1d" style="font-size: 26px; font-weight: 800; letter-spacing: 3px">ÉMMOSÜCE</text>
-          </svg>
-          <div class="flex items-start gap-2 p-2">
-            <div class="h-16 w-16 shrink-0 overflow-hidden border-2 border-amber-600 rounded-full bg-white">
+        <header class="banner flex flex-col items-center gap-3 rounded-2xl px-3.5 pb-3.5 pt-4 text-white">
+          <div class="esign" role="img" :aria-label="t('components.panel.Emmosuce.signAria')">
+            <b>ÉMMOSÜCE</b>
+            <small>{{ t('components.panel.Emmosuce.signSub') }}</small>
+            <i />
+          </div>
+          <div class="w-full flex items-end gap-2.5">
+            <div class="h-14 w-14 shrink-0 overflow-hidden border-2 border-[#ffd23f] rounded-full bg-white">
               <CharacterImage :id="labbeBiere.id" :alt="labbeBiere.name" class="object-cover object-top" />
             </div>
-            <p class="flex-1 rounded-2xl rounded-tl-none bg-white px-3 py-2 text-sm dark:bg-gray-800" role="status" aria-live="polite">
-              <span class="sr-only">{{ labbeBiere.name }} :</span>
+            <p class="m-0 flex-1 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-[#1a211d]" role="status" aria-live="polite">
+              <span class="block text-xs text-[#14573f] font-extrabold">{{ labbeBiere.name }}</span>
               {{ quip }}
             </p>
           </div>
-        </div>
+        </header>
 
-        <div class="grid gap-3" md="grid-cols-2">
-          <!-- Bac à dons -->
-          <section class="flex flex-col gap-2 border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
-            <h3 class="font-bold">
-              {{ t('components.panel.Emmosuce.donate.title') }}
-            </h3>
-            <p class="text-xs text-gray-600 dark:text-gray-300">
-              {{ quickList.count
-                ? t('components.panel.Emmosuce.donate.ready', { n: quickList.count, pts: quickList.points })
-                : t('components.panel.Emmosuce.donate.none') }}
-            </p>
-            <p class="text-[11px] text-gray-500 dark:text-gray-400">
-              {{ t('components.panel.Emmosuce.donate.hint') }}
-            </p>
-            <UiButton type="primary" :disabled="!quickList.count" @click="recap = true">
-              {{ t('components.panel.Emmosuce.donate.useless') }}
-            </UiButton>
-            <UiButton variant="outline" @click="modal = true">
-              {{ t('components.panel.Emmosuce.donate.choose') }}
-            </UiButton>
-          </section>
-
-          <!-- Objets recherchés -->
-          <section class="flex flex-col gap-2 border border-amber-300 rounded-2xl bg-amber-50 p-3 dark:border-amber-700 dark:bg-gray-800" md="col-span-2">
-            <h3 class="flex items-center justify-between font-bold">
-              {{ t('components.panel.Emmosuce.wanted.title') }}
-              <span class="text-xs text-gray-600 font-normal dark:text-gray-300">{{ t('components.panel.Emmosuce.wanted.left', { time: wantedLeft }) }}</span>
-            </h3>
-            <p class="text-xs text-gray-600 dark:text-gray-300">
-              {{ t('components.panel.Emmosuce.wanted.intro') }}
-            </p>
-            <ul class="flex flex-col gap-1">
-              <li v-for="w in wanted" :key="w.index" class="min-h-14 flex items-center gap-2 border border-amber-200 rounded-xl bg-white px-2 py-1 dark:border-gray-700 dark:bg-gray-900">
-                <EmmosuceItemIcon v-if="itemOf(w.itemId)" :item="itemOf(w.itemId)!" />
-                <span class="min-w-0 flex flex-1 flex-col">
-                  <span class="truncate text-sm font-semibold">{{ w.qty }} × {{ t(itemOf(w.itemId)?.name ?? w.itemId) }}</span>
-                  <span class="text-xs text-gray-500">{{ t('components.panel.Emmosuce.wanted.have', { n: haveOf(w.itemId), bonus: w.bonus }) }}</span>
-                </span>
-                <span v-if="w.claimed" class="text-xs text-green-700 font-bold dark:text-green-400">{{ t('components.panel.Emmosuce.wanted.done') }}</span>
-                <UiButton v-else size="sm" type="primary" :disabled="haveOf(w.itemId) < w.qty" @click="giveWanted(w)">
-                  {{ t('components.panel.Emmosuce.wanted.give') }}
-                </UiButton>
-              </li>
-            </ul>
-          </section>
-
-          <!-- Cagnotte -->
-          <section class="flex flex-col gap-2 border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
-            <h3 class="font-bold">
-              {{ t('components.panel.Emmosuce.pot.title') }}
-              <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">{{ t(`components.panel.Emmosuce.level.${level}`) }}</span>
-            </h3>
-            <div
-              class="h-3 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
-              role="progressbar"
-              :aria-valuenow="progress"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              :aria-label="t('components.panel.Emmosuce.pot.title')"
-            >
-              <div class="h-full bg-red-700 transition-all" :style="{ width: `${progress}%` }" />
+        <div class="split">
+          <!-- Carte de fidélité et ticket de don -->
+          <aside class="flex flex-col gap-3">
+            <EmmosuceLoyaltyCard :points="emmosuce.points" :level="level" />
+            <div class="ticket-col">
+              <EmmosuceTicket :lines="ticketLines" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="modal = true" />
             </div>
-            <p class="text-xs text-gray-600 dark:text-gray-300">
-              {{ nextAt === undefined
-                ? t('components.panel.Emmosuce.pot.max', { pts: emmosuce.points })
-                : t('components.panel.Emmosuce.pot.next', { pts: emmosuce.points, next: nextAt, name: t(`components.panel.Emmosuce.level.${level + 1}`) }) }}
-            </p>
-            <p class="text-xs">
-              {{ t('components.panel.Emmosuce.pot.perks', { slots: EMM_SLOTS[level], lo: EMM_DISCOUNTS[level][0], hi: EMM_DISCOUNTS[level][1] }) }}
-            </p>
-          </section>
-        </div>
+          </aside>
 
-        <!-- Rayons -->
-        <section>
-          <div class="mb-2 flex items-center justify-between">
-            <h3 class="font-bold">
-              {{ t('components.panel.Emmosuce.shelf.title') }}
-            </h3>
-            <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.shelf.restock', { t: countdown }) }}</span>
+          <div class="min-w-0 flex flex-col gap-4">
+            <!-- Recherchés -->
+            <section>
+              <div class="mb-2 flex items-baseline justify-between gap-2">
+                <h3 class="font-bold">
+                  {{ t('components.panel.Emmosuce.wanted.title') }}
+                </h3>
+                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.wanted.left', { time: wantedLeft }) }}</span>
+              </div>
+              <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
+                {{ t('components.panel.Emmosuce.wanted.intro') }}
+              </p>
+              <ul class="wanted grid m-0 gap-2.5 p-0">
+                <EmmosuceWantedNote
+                  v-for="w in wanted"
+                  :key="w.index"
+                  :wanted="w"
+                  :item="itemOf(w.itemId)"
+                  :have="haveOf(w.itemId)"
+                  @give="giveWanted(w)"
+                />
+              </ul>
+            </section>
+
+            <!-- Rayons -->
+            <section>
+              <div class="mb-2 flex items-baseline justify-between gap-2">
+                <h3 class="font-bold">
+                  {{ t('components.panel.Emmosuce.shelf.title') }}
+                </h3>
+                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.shelf.restock', { t: countdown }) }}</span>
+              </div>
+              <div v-if="allSoldOut" class="mb-2.5 border border-gray-300 rounded-xl border-dashed p-4 text-center text-sm text-gray-600 dark:border-gray-600 dark:text-gray-300">
+                <b class="block text-gray-900 dark:text-gray-100">{{ t('components.panel.Emmosuce.shelf.emptyTitle') }}</b>
+                {{ t('components.panel.Emmosuce.shelf.emptyText', { t: countdown }) }}
+              </div>
+              <ul class="shelf grid m-0 gap-2.5 p-0">
+                <EmmosuceShelfItem
+                  v-for="slot in shelf"
+                  :key="slot.index"
+                  :shelf-slot="slot"
+                  :item="itemOf(slot.itemId)"
+                  :remaining="slot.lockedUntil === null ? emmosuce.remaining(slot, now) : 0"
+                  :afford-one="canAfford(slot, 1)"
+                  :afford-all="canAfford(slot, Math.max(1, emmosuce.remaining(slot, now)))"
+                  @buy="qty => buy(slot, qty)"
+                />
+              </ul>
+            </section>
           </div>
-          <ul class="grid gap-2" sm="grid-cols-2" lg="grid-cols-4">
-            <li
-              v-for="slot in shelf"
-              :key="slot.index"
-              class="flex flex-col gap-1 border rounded-xl p-2"
-              :class="slot.lockedUntil !== null
-                ? 'border-dashed border-gray-300 bg-gray-50 dark:border-gray-600 dark:bg-gray-800/50'
-                : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800'"
-            >
-              <template v-if="slot.lockedUntil !== null">
-                <div class="min-h-24 flex flex-col items-center justify-center gap-1 text-center text-gray-500">
-                  <span class="i-mdi:lock h-6 w-6" aria-hidden="true" />
-                  <span class="text-xs">{{ t('components.panel.Emmosuce.shelf.locked', { name: t(`components.panel.Emmosuce.level.${slot.lockedUntil}`) }) }}</span>
-                </div>
-              </template>
-              <template v-else-if="itemOf(slot.itemId)">
-                <div class="flex items-center gap-2">
-                  <EmmosuceItemIcon :item="itemOf(slot.itemId)!" />
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ t(itemOf(slot.itemId)!.name) }}</span>
-                </div>
-                <div class="flex items-center justify-between text-xs">
-                  <span class="rounded-full px-2 py-0.5" :class="RARITY_CLS[slot.rarity]">{{ t(`components.panel.Emmosuce.rarity.${slot.rarity}`) }}</span>
-                  <span>{{ t('components.panel.Emmosuce.shelf.left', { n: emmosuce.remaining(slot, now) }) }}</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm">
-                  <UiCurrencyAmount :amount="slot.price" :currency="itemOf(slot.itemId)!.currency ?? 'shlagidolar'" compact />
-                  <s class="text-xs text-gray-500"><UiCurrencyAmount :amount="itemOf(slot.itemId)!.price ?? 0" :currency="itemOf(slot.itemId)!.currency ?? 'shlagidolar'" compact no-tooltip /></s>
-                  <span class="ml-auto rounded bg-red-700 px-1.5 text-xs text-white font-bold">−{{ slot.discount }} %</span>
-                </div>
-                <div class="flex gap-1">
-                  <UiButton size="sm" type="primary" class="flex-1" :disabled="emmosuce.remaining(slot, now) < 1 || !canAfford(slot, 1)" @click="buy(slot, 1)">
-                    {{ emmosuce.remaining(slot, now) < 1 ? t('components.panel.Emmosuce.shelf.soldOut') : t('components.panel.Emmosuce.shelf.buy') }}
-                  </UiButton>
-                  <UiButton
-                    v-if="emmosuce.remaining(slot, now) > 1"
-                    size="sm"
-                    variant="tonal"
-                    :disabled="!canAfford(slot, emmosuce.remaining(slot, now))"
-                    @click="buy(slot, emmosuce.remaining(slot, now))"
-                  >
-                    {{ t('components.panel.Emmosuce.shelf.all', { n: emmosuce.remaining(slot, now) }) }}
-                  </UiButton>
-                </div>
-              </template>
-            </li>
-          </ul>
-        </section>
+        </div>
 
         <details class="text-xs text-gray-600 dark:text-gray-300">
           <summary class="min-h-11 flex cursor-pointer items-center">
@@ -360,34 +284,108 @@ const RARITY_CLS = [
         <p class="text-center text-[11px] text-gray-500 dark:text-gray-400">
           {{ t('components.panel.Emmosuce.footer') }}
         </p>
+
+        <!-- Mobile : le don du moment, collé en bas -->
+        <div class="sticky-bar items-center gap-2.5 border border-gray-200 rounded-2xl bg-white py-2 pl-3.5 pr-2 shadow-lg dark:border-gray-700 dark:bg-gray-800">
+          <div class="min-w-0 flex-1 text-sm">
+            <b class="block text-base">{{ quickList.count ? t('components.panel.Emmosuce.sticky.points', { pts: quickList.points }) : t('components.panel.Emmosuce.sticky.none') }}</b>
+            {{ t('components.panel.Emmosuce.sticky.count', { n: quickList.count }, quickList.count) }}
+          </div>
+          <UiButton size="lg" variant="plain" :disabled="!quickList.count" @click="recapOpen = true">
+            {{ t('components.panel.Emmosuce.sticky.view') }}
+          </UiButton>
+        </div>
       </div>
       <EmmosuceDonationModal v-model="modal" @donated="onDonated" />
-      <UiModal v-model="recap" :title="t('components.panel.Emmosuce.recap.title')" size="md">
-        <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
-          {{ t('components.panel.Emmosuce.recap.intro') }}
-        </p>
-        <ul class="flex flex-col gap-1">
-          <li v-for="e in quickList.list" :key="e.id" class="flex items-center gap-2 border border-gray-200 rounded-xl px-2 py-1 dark:border-gray-700">
-            <EmmosuceItemIcon v-if="itemOf(e.id)" :item="itemOf(e.id)!" />
-            <span class="min-w-0 flex flex-1 flex-col">
-              <span class="truncate text-sm font-semibold">{{ e.qty }} × {{ t(e.name) }}</span>
-              <span class="text-xs text-gray-500">{{ reasonText(e.reason) }}</span>
-            </span>
-            <span class="text-sm font-bold tabular-nums">+{{ e.points }}</span>
-          </li>
-        </ul>
-        <p v-if="quickList.lost" class="mt-2 text-xs text-amber-700 dark:text-amber-300">
-          {{ t('components.panel.Emmosuce.recap.capped', { n: quickList.lost }) }}
-        </p>
-        <template #footer>
-          <div class="w-full flex items-center justify-between gap-2">
-            <span class="text-sm">{{ t('components.panel.Emmosuce.recap.total', { n: quickList.count, pts: quickList.points }) }}</span>
-            <UiButton type="primary" @click="giveUseless">
-              {{ t('components.panel.Emmosuce.recap.confirm') }}
-            </UiButton>
-          </div>
-        </template>
+      <UiModal v-model="recapOpen" :title="t('components.panel.Emmosuce.ticket.title')" size="md">
+        <EmmosuceTicket :lines="ticketLines" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="recapOpen = false; modal = true" />
       </UiModal>
     </template>
   </PanelPoiDialogFlow>
 </template>
+
+<style scoped>
+.emm {
+  container-type: inline-size;
+}
+.banner {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, transparent 0 14px, rgb(255 255 255 / 0.045) 14px 28px), #14573f;
+}
+.banner > * {
+  position: relative;
+}
+.esign {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 1.4rem 0.7rem;
+  border-radius: 10px;
+  background: #14573f;
+  border: 3px solid #fff;
+  outline: 3px solid #14573f;
+  text-align: center;
+}
+.esign b {
+  font-size: clamp(1.4rem, 6cqw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.esign small {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+.esign i {
+  display: block;
+  height: 4px;
+  width: 70%;
+  margin-top: 0.3rem;
+  border-radius: 9px;
+  background: #ff6a1a;
+}
+.split {
+  display: grid;
+  grid-template-columns: 21rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.wanted {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shelf {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sticky-bar {
+  display: none;
+}
+@container (max-width: 1050px) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .ticket-col {
+    display: none;
+  }
+  .wanted {
+    grid-template-columns: 1fr;
+  }
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .sticky-bar {
+    display: flex;
+    position: sticky;
+    bottom: 0.5rem;
+    z-index: 10;
+  }
+}
+</style>

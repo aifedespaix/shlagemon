@@ -38,6 +38,16 @@ fr:
     d'XP Multi-EXP, et des dégâts divisés par 10. Dans un lit, il récupère
     beaucoup plus vite qu'en se baladant. Il est occupé tant qu'il dort : il
     ne combat pas et quitte le Multi-EXP.
+  signSmall: Chambres d'hôtes
+  bedN: 'Lit {n}'
+  free: Libre
+  addAria: 'Coucher quelqu''un dans le lit {n}'
+  pickTitle: Coucher qui ?
+  pickBtn: 'À coucher · {n} fatigué | À coucher · {n} fatigués'
+  noneBtn: Personne de fatigué
+  freeBeds: '{n} lit libre | {n} lits libres'
+  noBeds: Aucun lit libre
+  emptyTitle: Personne ne pique du nez
 en:
   title: Au Veau Couché
   exit: Leave the guesthouse
@@ -78,3 +88,13 @@ en:
     Multi-EXP XP and damage divided by 10. In a bed it recovers much faster
     than wandering around. It is busy while it sleeps: it doesn't fight and
     leaves the Multi-EXP.
+  signSmall: Guesthouse
+  bedN: 'Bed {n}'
+  free: Free
+  addAria: 'Put someone in bed {n}'
+  pickTitle: Put whom to bed?
+  pickBtn: 'To put to bed · {n} tired | To put to bed · {n} tired'
+  noneBtn: Nobody is tired
+  freeBeds: '{n} free bed | {n} free beds'
+  noBeds: No free bed
+  emptyTitle: Nobody is nodding off
