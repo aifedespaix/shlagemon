@@ -815,6 +815,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
             action: openAction('dex'),
           })
         }
+        else if (enemy.isUltra) {
+          existing.captureCount += 1
+        }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
         }
@@ -898,9 +901,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
 
   function captureEnemy(enemy: DexShlagemon, origin?: CaptureOrigin) {
     const existing = shlagemons.value.find(mon => mon.base.id === enemy.base.id)
-    // Ultra shiny : il ne change ni le niveau ni la rareté, il débloque la forme.
+    // Ultra shiny : il débloque la forme ET suit la capture normale (la rareté 200 est héritée).
     if (existing && enemy.isUltra) {
-      existing.captureCount += 1
       existing.ultraUnlocked = true
       toast(i18n.global.t('stores.shlagedex.ultraUnlocked', {
         name: i18n.global.t(existing.base.name),
@@ -909,7 +911,6 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         level: 2,
         action: openAction('dex'),
       })
-      return existing
     }
     if (existing) {
       const mergeLegendary = enemy.captureProfile === 'legendary' && enemy.base.speciality !== 'legendary'
@@ -966,6 +967,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       captureDate: new Date().toISOString(),
       captureCount: 1,
       isNew: true,
+      ...(enemy.isUltra
+        ? { ultraUnlocked: true }
+        : {}),
       captureOrigin: origin
         ? { ...origin, baseId: enemy.base.id }
         : undefined,

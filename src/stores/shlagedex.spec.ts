@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
+import { useAnomalyStore } from '~/stores/anomaly'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { useShlagedexStore } from './shlagedex'
 
@@ -113,5 +114,38 @@ describe('shlagedex capture origin', () => {
     const evo = { ...base, id: 'orig-y' } as BaseShlagemon
     mon.base = evo
     expect(mon.captureOrigin?.baseId).toBe('orig-x')
+  })
+})
+
+describe('shlagedex capture ultra shiny', () => {
+  const base = {
+    id: 'ultra-x',
+    name: 'x',
+    description: 'x',
+    types: [],
+    speciality: 'evolution0',
+  } as unknown as BaseShlagemon
+
+  it('hérite de la rareté de l\'ultra et débloque la forme', () => {
+    setActivePinia(createPinia())
+    useAnomalyStore().activate()
+    const dex = useShlagedexStore()
+    const mine = dex.captureEnemy(createDexShlagemon(base, false, 50, 100, 100))
+    const ultra = createDexShlagemon(base, true, 200, 200, 200)
+    ultra.isUltra = true
+    const merged = dex.captureEnemy(ultra)
+    expect(merged.id).toBe(mine.id)
+    expect(merged.ultraUnlocked).toBe(true)
+    expect(merged.rarity).toBe(200)
+  })
+
+  it('un ultra capturé sans doublon est déjà débloqué', () => {
+    setActivePinia(createPinia())
+    const dex = useShlagedexStore()
+    const ultra = createDexShlagemon(base, true, 200, 200, 200)
+    ultra.isUltra = true
+    const mon = dex.captureEnemy(ultra)
+    expect(mon.rarity).toBe(200)
+    expect(mon.ultraUnlocked).toBe(true)
   })
 })
