@@ -118,7 +118,7 @@ const allowEvolution = computed({
             <span class="i-carbon-flash" aria-hidden="true" />
             {{ t('components.shlagemon.detail.Evolution.useItem', { item: t(opt.item.name) }) }}
           </span>
-          <span class="text-xs font-mono">×{{ opt.stock }}</span>
+          <span class="text-xs font-mono">×<UiNum :value="opt.stock" /></span>
         </UiButton>
         <p v-if="opt.reason" class="px-1 text-xs text-gray-500 dark:text-gray-400">
           {{ opt.reason }}

@@ -2,6 +2,7 @@
 const panel = useMainPanelStore()
 const game = useGameStore()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 
 const {
   selectedItem,
@@ -191,7 +192,7 @@ function closeShop() {
               class="w-full flex flex-wrap items-center gap-2"
               @click="buy"
             >
-              {{ t('components.panel.Shop.buy', { qty: selectedQty }) }}
+              {{ t('components.panel.Shop.buy', { qty: fmt(selectedQty) }) }}
               <UiCurrencyAmount :amount="total" :currency="selectedItem.currency ?? 'shlagidolar'" />
             </UiButton>
             <p v-if="!canBuy" class="text-center text-xs text-red-600 dark:text-red-400">

@@ -32,6 +32,7 @@ const lootBoxModal = useLootBoxModalStore()
 const duo = useDuoPartnerStore()
 const battleCooldown = useBattleItemCooldownStore()
 const { t, te } = useI18n()
+const { fmt } = useNumberFormat()
 
 const trainer = computed(() => trainerStore.current)
 const isZoneKing = computed(() => trainer.value?.id.startsWith('king-'))
@@ -139,7 +140,9 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         id: 'reward',
         text: isAmbush.value
           ? t('components.battle.Trainer.ambushReward', { n: ambushPur.value })
-          : t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
+          : t('components.battle.Trainer.reward', {
+              amount: fmt(trainer.value.reward),
+            }),
         responses: wonBoxes.value.length
           ? [
               {

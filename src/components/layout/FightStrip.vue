@@ -10,6 +10,7 @@ import { useSwipeHandle } from '~/composables/useSwipeHandle'
  */
 
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const layout = useLayoutStore()
 const ui = useUIStore()
 const hud = useBattleHudStore()
@@ -53,7 +54,7 @@ function percent(side: { hp: number, maxHp: number } | null): number {
 const playerText = computed(() => kind.value === 'defeat'
   ? t('components.layout.FightStrip.ko')
   : player.value
-    ? `${Math.max(0, Math.ceil(player.value.hp))}/${player.value.maxHp}`
+    ? `${fmt(Math.max(0, Math.ceil(player.value.hp)))}/${fmt(player.value.maxHp)}`
     : '')
 const enemyText = computed(() => {
   if (kind.value === 'capture')
@@ -61,7 +62,7 @@ const enemyText = computed(() => {
   if (kind.value === 'victory')
     return t('components.layout.FightStrip.defeated')
   return enemy.value
-    ? `${Math.max(0, Math.ceil(enemy.value.hp))}/${enemy.value.maxHp}`
+    ? `${fmt(Math.max(0, Math.ceil(enemy.value.hp)))}/${fmt(enemy.value.maxHp)}`
     : ''
 })
 
@@ -72,15 +73,15 @@ const label = computed(() => {
   if (p) {
     parts.push(t('components.layout.FightStrip.hp', {
       name: t(p.mon.base.name),
-      hp: Math.max(0, Math.ceil(p.hp)),
-      max: p.maxHp,
+      hp: fmt(Math.max(0, Math.ceil(p.hp))),
+      max: fmt(p.maxHp),
     }))
   }
   if (e) {
     parts.push(t('components.layout.FightStrip.hp', {
       name: t(e.mon.base.name),
-      hp: Math.max(0, Math.ceil(e.hp)),
-      max: e.maxHp,
+      hp: fmt(Math.max(0, Math.ceil(e.hp))),
+      max: fmt(e.maxHp),
     }))
   }
   else {

@@ -249,7 +249,7 @@ function onPick(mon: DexShlagemon) {
                 role="img"
               />
               <span class="flex-1">{{ objectiveLabel(objective) }}</span>
-              <span class="tabular-nums opacity-75">{{ objective.current }} / {{ objective.target }}</span>
+              <span class="tabular-nums opacity-75"><UiNum :value="objective.current" /> / <UiNum :value="objective.target" /></span>
             </div>
             <UiProgressBar v-if="!objective.done && objective.target > 1" :value="objective.current" :max="objective.target" thin />
           </li>

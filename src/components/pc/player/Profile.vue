@@ -7,6 +7,7 @@ import { SPLOT_DAILY_RATE, SPLOT_MAX_NAME_LENGTH } from '~/utils/splotireichy'
  */
 defineEmits<{ close: [] }>()
 const { t, locale } = useI18n()
+const { fmt } = useNumberFormat()
 const sub = useSplotireichyStore()
 const player = usePlayerStore()
 const game = useGameStore()
@@ -119,7 +120,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           </div>
         </dl>
         <p class="m-0 mt-2 text-xs text-[#9aa39d]">
-          {{ t('components.pc.player.Profile.next', { n: Math.max(1, Math.floor(game.shlagidolar * SPLOT_DAILY_RATE)) }) }}
+          {{ t('components.pc.player.Profile.next', { n: fmt(Math.max(1, Math.floor(game.shlagidolar * SPLOT_DAILY_RATE))) }) }}
         </p>
       </section>
 

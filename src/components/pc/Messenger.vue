@@ -20,6 +20,7 @@ const selected = ref<string | null>(null)
 
 const GROUP = 'group'
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const bar = useBarStore()
 const audio = useAudioStore()
 const game = useGameStore()
@@ -286,7 +287,7 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
               id="pc-round-poor"
               class="w-full text-right text-xs text-red-600 dark:text-red-400"
             >
-              {{ t('components.pc.Messenger.tooPoor', { missing: Math.ceil(bar.roundPrice - game.shlagidolar) }) }}
+              {{ t('components.pc.Messenger.tooPoor', { missing: fmt(Math.ceil(bar.roundPrice - game.shlagidolar)) }) }}
             </p>
           </div>
         </template>

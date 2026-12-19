@@ -1,5 +1,6 @@
 import type { DuplicateOutcome } from '~/utils/captureInterest'
 import { formatChance } from '~/utils/captureDisplay'
+import { formatCompact } from '~/utils/formatCompact'
 
 /** Textes courts de la tuile (déjà traduits). */
 export interface CaptureTipLabels {
@@ -58,7 +59,7 @@ export function buildCaptureTip(input: CaptureTipInput): string {
   return `<div class="ct"><div class="ct-main"><b>${chance}</b><small>${esc(l.capture)}</small></div>`
     + `<div class="ct-two"><div class="ct-r${rarityNil ? ' nil' : ''}"><b>${rarity}</b><small>${esc(l.rarity)}</small></div>`
     + `<div class="ct-l${levelNil ? ' nil' : ''}"><b>${level}</b><small>${esc(l.level)}</small></div></div>`
-    + `<div class="ct-b">${BALL}× ${input.balls.toLocaleString()}</div></div>`
+    + `<div class="ct-b">${BALL}× ${formatCompact(input.balls)}</div></div>`
 }
 
 /** Variante verrouillée (badge, plus de ball, balle trop faible…) : un cadenas et quelques mots. */

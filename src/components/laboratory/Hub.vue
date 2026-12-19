@@ -13,6 +13,7 @@ import { weeklyType } from '~/utils/laboratoryWeekly'
 const props = defineProps<{ finaleUnlocked: boolean }>()
 const emit = defineEmits<{ ship: [], finale: [] }>()
 const { t, locale } = useI18n()
+const { fmt } = useNumberFormat()
 const dex = useShlagedexStore()
 const store = useLaboratoryExpeditionStore()
 const resistance = useResistanceStore()
@@ -136,7 +137,7 @@ function collect(id: string) {
               <div class="h-full" :class="store.isReady(e) ? 'bg-green-600' : 'bg-brand'" :style="{ width: `${store.isReady(e) ? 100 : progress(e)}%` }" />
             </div>
             <UiButton v-if="store.isReady(e)" size="sm" type="valid" @click="collect(e.id)">
-              {{ t(`${k}.collect`, { shlagpur: expeditionMissions[e.mission].shlagpur }) }}
+              {{ t(`${k}.collect`, { shlagpur: fmt(expeditionMissions[e.mission].shlagpur) }) }}
             </UiButton>
             <span v-else class="text-xs opacity-70">{{ t(`${k}.returns`, { shlagpur: expeditionMissions[e.mission].shlagpur, box: t(`${ek}.box.${expeditionMissions[e.mission].box}`) }) }}</span>
           </div>

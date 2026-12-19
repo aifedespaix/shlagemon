@@ -9,6 +9,7 @@ const props = defineProps<{ enemy: DexShlagemon | null }>()
 const HOLD_MS = 1000
 
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const potion = useKingPotionStore()
 const { power, used, lastResult } = storeToRefs(potion)
 const audio = useAudioStore()
@@ -73,7 +74,9 @@ watch(lastResult, (r) => {
 onBeforeUnmount(cancelHold)
 
 const popText = computed(() => lastResult.value
-  ? t(`components.battle.KingPotionButton.${lastResult.value.kind}`, { amount: lastResult.value.amount })
+  ? t(`components.battle.KingPotionButton.${lastResult.value.kind}`, {
+      amount: fmt(lastResult.value.amount),
+    })
   : '')
 </script>
 

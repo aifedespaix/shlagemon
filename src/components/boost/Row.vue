@@ -11,6 +11,7 @@ import { formatDuration } from '~/utils/formatDuration'
 const props = defineProps<{ stat: AutoPotionStat, now: number }>()
 
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const auto = useAutoPotionStore()
 
 const tiers = computed(() => potionTiersFor(props.stat))
@@ -92,7 +93,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
       >
         <span class="seg-main">+{{ o.percent }}&nbsp;%</span>
         <span class="seg-sub" :class="o.stock === 1 && !o.on ? 'seg-warn' : ''">
-          {{ o.stock > 0 ? `×${o.stock}` : t('components.boost.Row.none') }}
+          {{ o.stock > 0 ? `×${fmt(o.stock)}` : t('components.boost.Row.none') }}
         </span>
       </button>
     </div>

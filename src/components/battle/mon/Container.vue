@@ -33,6 +33,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{ (e: 'faintEnd'): void }>()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 
 const documentVisibility = useDocumentVisibility()
 const visible = computed(() => documentVisibility.value === 'visible')
@@ -53,8 +54,12 @@ const openInfo = useInfoAction(toRef(props, 'mon'), toRef(props, 'belongsToPlaye
 
 const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
   f.kind === 'damage'
-    ? t('components.battle.damageTaken', { amount: f.amount })
-    : t('components.battle.healedFor', { amount: f.amount }),
+    ? t('components.battle.damageTaken', {
+        amount: fmt(f.amount),
+      })
+    : t('components.battle.healedFor', {
+        amount: fmt(f.amount),
+      }),
 ))
 </script>
 

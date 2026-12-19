@@ -2,7 +2,9 @@
  * Composable handling purchase logic in the shop panel.
  */
 import type { Item } from '~/type/item'
+import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { formatCompact } from '~/utils/formatCompact'
 
 export function useShopPurchase() {
   const game = useGameStore()
@@ -84,7 +86,7 @@ export function useShopPurchase() {
       toast.success(t('components.panel.Shop.bought', {
         qty: selectedQty.value,
         item: t(selectedItem.value.name),
-        cost: cost.toLocaleString(),
+        cost: formatCompact(cost, String(i18n.global.locale.value)),
         currency: currencyName,
       }), { category: 'money', level: 0, pop: true })
       selectedItem.value = null

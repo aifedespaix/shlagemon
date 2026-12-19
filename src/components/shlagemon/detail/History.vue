@@ -5,6 +5,7 @@ import { describeCaptureOrigin } from '~/utils/captureOrigin'
 /** Première capture et nombre d'exemplaires obtenus. */
 const props = defineProps<{ mon: DexShlagemon }>()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const zones = useZoneStore()
 const origin = computed(() => describeCaptureOrigin(props.mon, zones.zones))
 const captureDate = computed(() => new Date(props.mon.captureDate).toLocaleDateString())
@@ -26,7 +27,7 @@ const captureDate = computed(() => new Date(props.mon.captureDate).toLocaleDateS
           {{ t('components.shlagemon.Detail.obtainedLabel') }}
         </dt>
         <dd class="font-semibold tabular-nums">
-          {{ t('components.shlagemon.Detail.obtainedTimes', { count: mon.captureCount }) }}
+          {{ t('components.shlagemon.Detail.obtainedTimes', { count: fmt(mon.captureCount) }) }}
         </dd>
       </div>
       <div class="col-span-2" data-test="capture-origin">

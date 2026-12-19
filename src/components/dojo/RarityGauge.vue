@@ -59,7 +59,7 @@ function boost(rarity: number): string {
         class="absolute top-0 rounded-full bg-brand-600 px-1.5 text-xs text-brand-on font-bold tabular-nums -translate-x-1/2"
         :style="{ left: pos(target) }"
       >
-        +{{ gain }}
+        +<UiNum :value="gain" />
       </span>
     </div>
 

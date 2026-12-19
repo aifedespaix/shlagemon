@@ -34,6 +34,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const audio = useAudioStore()
 const reduced = useReducedMotion()
 
@@ -68,7 +69,7 @@ const charge = computed(() => CHARGE_MS[best.value])
 const visible = computed(() => gifts.value.slice(0, shown.value))
 const announcement = computed(() => phase.value === 'done'
   ? t('components.lootbox.OpenView.announce', {
-      list: gifts.value.map(g => `${g.qty} ${giftLabel(g)}`).join(', '),
+      list: gifts.value.map(g => `${fmt(g.qty)} ${giftLabel(g)}`).join(', '),
     })
   : '')
 

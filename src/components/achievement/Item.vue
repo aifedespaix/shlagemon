@@ -75,7 +75,7 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
     </div>
     <div
       v-else-if="reward"
-      v-tooltip="t('components.achievement.Item.rewardTip', { n: reward.count, tier: t(`components.lootbox.tier.${reward.tier}`) })"
+      v-tooltip="t('components.achievement.Item.rewardTip', { n: fmt(reward.count), tier: t(`components.lootbox.tier.${reward.tier}`) })"
       class="flex flex-none items-center gap-0.5 border border-slate-300 rounded-md border-dashed px-1.5 py-0.5 text-[11px] text-slate-500 dark:border-slate-600 dark:text-slate-400"
     >
       <div class="i-carbon-gift" :style="{ color: achievementBoxColor(reward.tier) }" />

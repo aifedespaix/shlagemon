@@ -193,7 +193,7 @@ function toggleUltra() {
       </ul>
       <div class="grid grid-cols-3 shrink-0 gap-3 px-4 pb-2 text-[0.65rem] text-gray-500 font-bold tracking-wide uppercase dark:text-gray-400">
         <div class="flex flex-col gap-1">
-          <span class="flex justify-between"><span>{{ t('components.shlagemon.Detail.hp') }}</span><span class="text-gray-900 tabular-nums dark:text-gray-100">{{ hpNow }}</span></span>
+          <span class="flex justify-between"><span>{{ t('components.shlagemon.Detail.hp') }}</span><span class="text-gray-900 tabular-nums dark:text-gray-100"><UiNum :value="hpNow" /></span></span>
           <ShlagemonDetailBar small :ratio="hpRatio" :color="hpTone" :now="hpNow" :max="hpMaxNow" :label="t('components.shlagemon.Detail.hp')" />
         </div>
         <div class="flex flex-col gap-1">

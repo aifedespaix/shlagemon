@@ -49,7 +49,9 @@ function buyMaster() {
     return
   game.addShlagpur(-total.value)
   inventory.add(masterShlageball.id, qty.value)
-  toast.success(t(`${k}.bought`, { n: qty.value }), { category: 'money', level: 0 })
+  toast.success(t(`${k}.bought`, {
+    n: fmt(qty.value),
+  }), { category: 'money', level: 0 })
 }
 
 function buyBelt() {
@@ -115,7 +117,7 @@ function upgrade() {
         </div>
 
         <UiButton v-if="!beltOwned" type="valid" :disabled="game.shlagpur < (captureBelt.price ?? 0)" @click="buyBelt">
-          {{ t(`${k}.buy`, { price: captureBelt.price }) }}
+          {{ t(`${k}.buy`, { price: fmt(captureBelt.price) }) }}
         </UiButton>
         <template v-else>
           <div class="flex items-center justify-between gap-2">
