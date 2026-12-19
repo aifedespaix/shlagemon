@@ -3634,7 +3634,7 @@ components:
       capped: 'Plafond horaire : {n} points perdus.'
   anomaly:
     Reveal:
-      aria: Annonce de l'anomalie
+      aria: Cinématique de l'anomalie
       captureLabel: Capture
       last: Dernier Shlagémon du Shlagédex.
       complete: Collection complète.
@@ -3649,14 +3649,41 @@ components:
       change: Même le plus banal des Shlagémons n'est plus le même.
       level: Niv. {n}
       rarity: Rareté {n}
-      title: L'ANOMALIE
+      title: LE FÂCHISME
       rule1: Niveaux de 1 à 200, dans toutes les zones
       rule2: Rareté de 100 à 200
-      rule3: "Objectif : toute l'équipe niveau 200, rareté 200"
-      merdant: "Je… brille ? Moi aussi, alors. Monte-les tous à 200 et viens me voir au laboratoire quand tu seras prêt : tout le Shlagédex t'y attendra."
+      rule3: Un noyau à détruire, au laboratoire
+      merdant: 'Je… brille ? Moi aussi, alors. Écoute : ça a un cœur, au laboratoire. On ne le casse pas avec une équipe moyenne : monte-les tous à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Va. Je tiens le scellé.'
       go: Compris
       skip: Passer
       badge: ANOMALIE ACTIVE
+      whoFeed: Shlag Messenger · tendances
+      whoResistance: La Résistance Shlag
+      feedSay: 'Elle ne rend pas fort : elle rend fâché. Et ça se partage plus vite que ça ne se soigne.'
+      angry: fâchés en dix secondes
+      post:
+        marine:
+          name: Marine Lahaine
+          text: Je ne suis pas fâchée. Je suis ferme. (Je ne suis pas ça.)
+        eric:
+          name: Éric Zemmerde
+          text: C'était mieux avant. Surtout moi, avant.
+        jordan:
+          name: Jordan Bavardella
+          text: Je suis d'accord avec elle. Je précise que je n'ai rien dit.
+        donald:
+          name: Donald Trompe
+          text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE. GRAND SUCCÈS.
+        vladimir:
+          name: Vladimir Putain
+          text: Maladie de l'espace ? Simple opération spéciale.
+        pascal:
+          name: Pascal Proute
+          text: On n'a plus le droit d'être fâché ! (en direct, 24 h sur 24)
+      resistance: 'Mais tout le monde ne se fâche pas. Dresseurs, pêcheurs, gens du bar de Boule : un mouvement se lève, sans chef. Et tous te regardent, toi, le plus fort de la région. Ils ne savent pas si tu es le remède ou le symptôme.'
+      fists: poings levés
+      kicker: Le nom que lui donne la rue
+      subtitle: L'anomalie
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

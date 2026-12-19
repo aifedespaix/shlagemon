@@ -78,6 +78,7 @@ export const useDialogStore = defineStore('dialog', () => {
   const player = usePlayerStore()
   const laboratory = useLaboratoryStore()
   const anomaly = useAnomalyStore()
+  const loginCalendar = useLoginCalendarStore()
   const ui: ReturnType<typeof useUIStore> = useUIStore()
   const mobile = useMobileTabStore()
   const potionInfo = usePotionInfoStore()
@@ -139,7 +140,11 @@ export const useDialogStore = defineStore('dialog', () => {
       // Shlagédex complet : la maladie de l'espace frappe (voir stores/anomaly.ts).
       id: 'anomalyReveal',
       component: markRaw(AnomalyReveal),
-      condition: () => dex.capturedBaseIds.size === allShlagemons.length && !anomaly.active,
+      // Le choix de récompense quotidienne passe avant : la cinématique attend qu'il soit fait.
+      condition: () => dex.capturedBaseIds.size === allShlagemons.length
+        && !anomaly.active
+        && !loginCalendar.canClaim()
+        && !loginCalendar.panelOpen,
     },
     {
       // Remplacée par la séquence de l'anomalie ; l'entrée reste pour les sauvegardes qui l'ont déjà vue.

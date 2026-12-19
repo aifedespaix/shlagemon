@@ -169,6 +169,7 @@ declare global {
   const useAchievementsStore: typeof import('./stores/achievements').useAchievementsStore
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
   const useAnimate: typeof import('@vueuse/core').useAnimate
+  const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
   const useAnomalySfx: typeof import('./composables/useAnomalySfx').useAnomalySfx
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useAppStore: typeof import('./stores/app').useAppStore
@@ -834,6 +835,7 @@ declare module 'vue' {
     readonly useAchievementsStore: UnwrapRef<typeof import('./stores/achievements')['useAchievementsStore']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
+    readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
     readonly useAnomalySfx: UnwrapRef<typeof import('./composables/useAnomalySfx')['useAnomalySfx']>
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>

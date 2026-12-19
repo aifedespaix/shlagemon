@@ -1,48 +1,100 @@
 fr:
-  aria: Annonce de l'anomalie
+  aria: Cinématique de l'anomalie
   captureLabel: Capture
   last: Dernier Shlagémon du Shlagédex.
   complete: Collection complète.
   whoRadio: Professeur Merdant, par radio
   whoMerdant: Professeur Merdant
   whoSpread: Propagation
+  whoFeed: Shlag Messenger · tendances
   whoSprite: Pré de départ
+  whoResistance: La Résistance Shlag
   radio: Bravo. Vraiment. Tu as bouché tous les trous de la région. Je… attends. Pourquoi est-ce que le scellé du labo clignote ?
   lock: "Mairiousse. C'était le dernier verrou. Tant qu'il courait libre, la maladie restait là-haut. Le chromatique, ce n'est pas un cadeau : c'est une maladie de l'espace."
   disease: Et elle vient de tomber sur la région.
   spread: En quelques secondes, chaque zone est touchée.
+  feedSay: 'Elle ne rend pas fort : elle rend fâché. Et ça se partage plus vite que ça ne se soigne.'
+  angry: fâchés en dix secondes
+  post:
+    marine:
+      name: Marine Lahaine
+      text: Je ne suis pas fâchée. Je suis ferme. (Je ne suis pas ça.)
+    eric:
+      name: Éric Zemmerde
+      text: C'était mieux avant. Surtout moi, avant.
+    jordan:
+      name: Jordan Bavardella
+      text: Je suis d'accord avec elle. Je précise que je n'ai rien dit.
+    donald:
+      name: Donald Trompe
+      text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE. GRAND SUCCÈS.
+    vladimir:
+      name: Vladimir Putain
+      text: Maladie de l'espace ? Simple opération spéciale.
+    pascal:
+      name: Pascal Proute
+      text: On n'a plus le droit d'être fâché ! (en direct, 24 h sur 24)
   change: Même le plus banal des Shlagémons n'est plus le même.
   level: Niv. {n}
   rarity: Rareté {n}
-  title: L'ANOMALIE
+  resistance: 'Mais tout le monde ne se fâche pas. Dresseurs, pêcheurs, gens du bar de Boule : un mouvement se lève, sans chef. Et tous te regardent, toi, le plus fort de la région. Ils ne savent pas si tu es le remède ou le symptôme.'
+  fists: poings levés
+  kicker: Le nom que lui donne la rue
+  title: LE FÂCHISME
+  subtitle: L'anomalie
   rule1: Niveaux de 1 à 200, dans toutes les zones
   rule2: Rareté de 100 à 200
-  rule3: "Objectif : toute l'équipe niveau 200, rareté 200"
-  merdant: "Je… brille ? Moi aussi, alors. Monte-les tous à 200 et viens me voir au laboratoire quand tu seras prêt : tout le Shlagédex t'y attendra."
+  rule3: Un noyau à détruire, au laboratoire
+  merdant: 'Je… brille ? Moi aussi, alors. Écoute : ça a un cœur, au laboratoire. On ne le casse pas avec une équipe moyenne : monte-les tous à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Va. Je tiens le scellé.'
   go: Compris
-  skip: Passer
   badge: ANOMALIE ACTIVE
 en:
-  aria: Anomaly announcement
+  aria: Anomaly cinematic
   captureLabel: Capture
   last: Last Shlagemon of the Shlagedex.
   complete: Collection complete.
   whoRadio: Professor Merdant, on the radio
   whoMerdant: Professor Merdant
   whoSpread: Spread
+  whoFeed: Shlag Messenger · trending
   whoSprite: Starting meadow
+  whoResistance: The Shlag Resistance
   radio: Well done. Truly. You plugged every hole in the region. I… wait. Why is the lab seal blinking?
   lock: 'Mairiousse. It was the last lock. As long as it ran free, the disease stayed up there. Shiny is not a gift: it is a disease from space.'
   disease: And it just fell on the region.
   spread: Within seconds, every zone is touched.
+  feedSay: "It doesn't make you strong: it makes you angry. And it spreads faster than it heals."
+  angry: angry in ten seconds
+  post:
+    marine:
+      name: Marine Lahaine
+      text: I'm not angry. I'm firm. (I'm not one of those.)
+    eric:
+      name: Éric Zemmerde
+      text: Things were better before. Me especially, before.
+    jordan:
+      name: Jordan Bavardella
+      text: I agree with her. For the record, I said nothing.
+    donald:
+      name: Donald Trompe
+      text: THE DISEASE IS FAKE AND I INVENTED IT. GREAT SUCCESS.
+    vladimir:
+      name: Vladimir Putain
+      text: Space disease? Just a special operation.
+    pascal:
+      name: Pascal Proute
+      text: You're not allowed to be angry anymore! (live, 24/7)
   change: Even the most ordinary Shlagemon is no longer the same.
   level: Lv. {n}
   rarity: Rarity {n}
-  title: THE ANOMALY
+  resistance: "But not everyone gets angry. Trainers, fishermen, the regulars of Boule's bar: a movement rises, with no leader. And they all look at you, the strongest in the region. They don't know if you are the cure or the symptom."
+  fists: raised fists
+  kicker: What the street calls it
+  title: FASHISM
+  subtitle: The anomaly
   rule1: Levels from 1 to 200, in every zone
   rule2: Rarity from 100 to 200
-  rule3: 'Goal: the whole team at level 200, rarity 200'
-  merdant: "I'm… glowing? Me too, then. Raise them all to 200 and come see me at the laboratory when you're ready: the whole Shlagedex will be waiting."
+  rule3: A core to destroy, at the laboratory
+  merdant: "I'm… glowing? Me too, then. Listen: it has a heart, at the laboratory. You don't break it with an average team: raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. Go. I'll hold the seal."
   go: Got it
-  skip: Skip
   badge: ANOMALY ACTIVE

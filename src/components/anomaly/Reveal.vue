@@ -1,11 +1,17 @@
 <script setup lang="ts">
+import type { ScoreSection } from '~/utils/anomalyScore'
 import { allShlagemons } from '~/data/shlagemons'
 
 /**
- * Séquence d'annonce de l'anomalie, jouée une seule fois quand le Shlagédex
- * est complet : sept temps (collection complète, silence, révélation, propagation
- * sur la carte, un Shlagémon qui change, titre et règles, mot de Merdant).
- * Toucher l'écran passe au temps suivant, « Passer » saute à la fin.
+ * Cinématique d'annonce de l'anomalie (le Fâchisme), jouée une seule fois quand
+ * le Shlagédex est complet : neuf temps (collection complète, silence,
+ * révélation, propagation sur la carte, tempête sur Shlag Messenger, un
+ * Shlagémon qui change, naissance de la Résistance, titre, mot de Merdant).
+ *
+ * Elle ne se passe pas : ni toucher, ni clavier, ni bouton « Passer ». Seul le
+ * bouton final, qui n'apparaît qu'à la dernière scène, la referme. Elle n'est
+ * validée qu'à la fin, donc un rechargement la rejoue depuis le début.
+ * La musique épique est synthétisée (utils/anomalyScore.ts).
  */
 const emit = defineEmits<{ (e: 'done', id: string): void }>()
 
@@ -14,8 +20,19 @@ const anomaly = useAnomalyStore()
 const laboratory = useLaboratoryStore()
 const reduced = useReducedMotion()
 const sfx = useAnomalySfx()
+const score = useAnomalyScore()
 
-const STEP_MS = [6500, 7000, 9500, 7500, 8000, 8500, 0] as const
+const STEP_MS = [
+  7000,
+  7500,
+  9500,
+  8000,
+  9500,
+  9500,
+  10500,
+  11000,
+  0,
+] as const
 const LAST = STEP_MS.length - 1
 
 const step = ref(0)
@@ -32,8 +49,32 @@ const rarity = ref(12)
 const titleChars = ref('')
 const rulesShown = ref(0)
 const badge = ref(false)
+const postsShown = ref(0)
+const angry = ref(0)
+const fists = ref(0)
+const ring = ref(0)
+const subtitle = ref(false)
+/** Le bouton final n'apparaît qu'au dernier temps, une fois le texte lu. */
+const canFinish = ref(false)
 const confetti = ref<Array<{ id: number, x: number, d: number, c: number }>>([])
 const sprite = allShlagemons[0]
+
+/** Messages de Shlag Messenger qui s'emballent pendant la tempête. */
+const POSTS = [
+  'marine',
+  'eric',
+  'jordan',
+  'donald',
+  'vladimir',
+  'pascal',
+] as const
+const stars = Array.from({ length: 36 }, (_, k) => ({
+  id: k,
+  x: (k * 37) % 100,
+  y: (k * 53) % 100,
+  s: 1 + (k % 3),
+  d: (k % 9) * 0.7,
+}))
 
 const NODES = [
   [40, 110],
@@ -95,6 +136,99 @@ function shake() {
   })
 }
 
+const SECTIONS: ScoreSection[] = [
+  {
+    pad: 0.5,
+    bass: 0,
+    arp: 1,
+    drums: 0,
+    lead: false,
+    choir: false,
+    prog: 'epic',
+  },
+  {
+    pad: 0,
+    bass: 0,
+    arp: 0,
+    drums: 1,
+    lead: false,
+    choir: false,
+    prog: 'dark',
+  },
+  {
+    pad: 0.6,
+    bass: 1,
+    arp: 0,
+    drums: 1,
+    lead: false,
+    choir: false,
+    prog: 'dark',
+  },
+  {
+    pad: 0.6,
+    bass: 1,
+    arp: 2,
+    drums: 2,
+    lead: false,
+    choir: false,
+    prog: 'dark',
+  },
+  {
+    pad: 0.5,
+    bass: 2,
+    arp: 2,
+    drums: 2,
+    lead: false,
+    choir: false,
+    prog: 'dark',
+  },
+  {
+    pad: 0.8,
+    bass: 2,
+    arp: 2,
+    drums: 3,
+    lead: false,
+    choir: false,
+    prog: 'dark',
+  },
+  {
+    pad: 0.9,
+    bass: 1,
+    arp: 1,
+    drums: 2,
+    lead: true,
+    choir: true,
+    prog: 'epic',
+  },
+  {
+    pad: 1,
+    bass: 2,
+    arp: 2,
+    drums: 3,
+    lead: true,
+    choir: true,
+    prog: 'epic',
+  },
+  {
+    pad: 0.7,
+    bass: 1,
+    arp: 1,
+    drums: 1,
+    lead: true,
+    choir: false,
+    prog: 'epic',
+  },
+]
+
+/** Impact : onde de choc, secousse et coup de timbale. */
+function boom(power = 1) {
+  score.hit(power)
+  if (reduced.value)
+    return
+  ring.value++
+  shake()
+}
+
 function enter(i: number) {
   clearAll()
   sfx.stopDrone()
@@ -102,6 +236,7 @@ function enter(i: number) {
   typed.value = ''
   typedSecond.value = ''
   step.value = i
+  score.section(SECTIONS[i])
   if (i === 0) {
     tint.value = 0
     counter.value = total - 1
@@ -121,6 +256,7 @@ function enter(i: number) {
         shake()
       }
     }, 1800)
+    later(() => score.riser(3.2), 3400)
   }
   else if (i === 1) {
     glitch.value = !reduced.value
@@ -136,7 +272,7 @@ function enter(i: number) {
       sfx.noise(0.5, 0.25, 3000)
       sfx.tone(70, 0.9, 'sine', 0.4, 0.15, 35)
       tint.value = 0.8
-      shake()
+      boom(1.1)
     }, 6200)
     later(() => (tint.value = 0.3), 7400)
   }
@@ -150,8 +286,29 @@ function enter(i: number) {
       infected.value = [...infected.value, n]
       sfx.tone(520 + k * 60, 0.12, 'square', 0.07)
     }, 500 + k * 380))
+    later(() => score.riser(3.5), 4200)
   }
   else if (i === 4) {
+    glitch.value = !reduced.value
+    postsShown.value = 0
+    angry.value = 0
+    sfx.startDrone(55)
+    typeInto(typed, t('components.anomaly.Reveal.feedSay'), 30)
+    POSTS.forEach((_, k) => later(() => {
+      postsShown.value = k + 1
+      sfx.tone(380 + k * 70, 0.08, 'square', 0.06)
+    }, 1200 + k * 1100))
+    const t0 = performance.now()
+    const iv = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / 8000)
+      angry.value = Math.round(4_812_906 * p * p)
+      if (p >= 1)
+        clearInterval(iv)
+    }, 80)
+    intervals.push(iv)
+    later(() => score.riser(2.5), 6800)
+  }
+  else if (i === 5) {
     glitch.value = !reduced.value
     level.value = 3
     rarity.value = 12
@@ -168,26 +325,47 @@ function enter(i: number) {
         if (p >= 1) {
           clearInterval(iv)
           sfx.tone(880, 0.8, 'sawtooth', 0.2, 0, 1760)
-          shake()
+          boom(1.2)
         }
       }, 60)
       intervals.push(iv)
     }, 1200)
   }
-  else if (i === 5) {
+  else if (i === 6) {
     glitch.value = false
+    tint.value = 0.2
+    fists.value = 0
+    typeInto(typed, t('components.anomaly.Reveal.resistance'), 30)
+    const t0 = performance.now()
+    const iv = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / 9000)
+      fists.value = Math.round(2_400_000 * p ** 1.6)
+      if (p >= 1)
+        clearInterval(iv)
+    }, 80)
+    intervals.push(iv)
+  }
+  else if (i === 7) {
+    glitch.value = false
+    tint.value = 0.4
     titleChars.value = ''
     rulesShown.value = 0
     const word = t('components.anomaly.Reveal.title')
     ;[...word].forEach((ch, k) => later(() => {
       titleChars.value += ch
       sfx.tone(90, 0.25, 'sine', 0.35, 0, 45)
-    }, 500 + k * 220))
+      if (k === 0 || k === word.length - 1) {
+        boom(k === 0
+          ? 0.8
+          : 1.4)
+      }
+    }, 600 + k * 240))
+    later(() => (subtitle.value = true), 600 + word.length * 240 + 300)
     for (let k = 1; k <= 3; k++) {
       later(() => {
         rulesShown.value = k
         sfx.tone(660 + k * 110, 0.2, 'triangle', 0.12)
-      }, 3200 + (k - 1) * 700)
+      }, 4800 + (k - 1) * 1000)
     }
   }
   else if (i === LAST) {
@@ -197,42 +375,41 @@ function enter(i: number) {
       badge.value = true
       sfx.tone(440, 0.6, 'triangle', 0.12)
     }, 3500)
+    later(() => (canFinish.value = true), 6500)
   }
   if (STEP_MS[i] > 0)
     advanceTimer = setTimeout(enter, STEP_MS[i], i + 1)
 }
 
-function next() {
-  if (step.value < LAST)
-    enter(step.value + 1)
-}
-
 function finish() {
+  if (!canFinish.value)
+    return
   clearAll()
   sfx.stopDrone()
+  score.stop(2.5)
   anomaly.activate()
   laboratory.unlockFinale()
   emit('done', 'anomalyReveal')
 }
 
+/** La cinématique ne se passe pas : on avale les touches, sauf le bouton final. */
 function onKey(e: KeyboardEvent) {
-  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+  if (e.target instanceof HTMLButtonElement)
+    return
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')
     e.preventDefault()
-    if (step.value === LAST)
-      finish()
-    else
-      next()
-  }
 }
 
 onMounted(() => {
-  window.addEventListener('keydown', onKey)
+  window.addEventListener('keydown', onKey, true)
+  score.start()
   enter(0)
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('keydown', onKey, true)
   clearAll()
   sfx.stopDrone()
+  score.stop(0.5)
 })
 </script>
 
@@ -244,14 +421,18 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       :aria-label="t('components.anomaly.Reveal.aria')"
-      @click="step < LAST ? next() : undefined"
     >
+      <div class="stars" aria-hidden="true">
+        <i v-for="st in stars" :key="st.id" :style="{ left: `${st.x}%`, top: `${st.y}%`, width: `${st.s}px`, height: `${st.s}px`, animationDelay: `${st.d}s` }" />
+      </div>
       <div class="tint" :style="{ opacity: tint }" />
       <div class="scan" :class="{ on: glitch }" />
+      <div class="vignette" />
+      <i v-if="ring" :key="ring" class="ring" />
 
       <div v-for="c in confetti" :key="c.id" class="confetti" :class="`c${c.c}`" :style="{ left: `${c.x}%`, animationDelay: `${c.d}s` }" />
 
-      <section class="scene" :class="{ glitch }" aria-live="polite">
+      <section :key="step" class="scene" :class="{ glitch }" aria-live="polite">
         <template v-if="step === 0">
           <p class="who">
             {{ t('components.anomaly.Reveal.captureLabel') }}
@@ -309,6 +490,27 @@ onBeforeUnmount(() => {
 
         <template v-else-if="step === 4">
           <p class="who">
+            {{ t('components.anomaly.Reveal.whoFeed') }}
+          </p>
+          <ul class="feed">
+            <li v-for="(k, i) in POSTS" :key="k" :class="{ in: postsShown > i }">
+              <b>{{ t(`components.anomaly.Reveal.post.${k}.name`) }}</b>
+              <span>{{ t(`components.anomaly.Reveal.post.${k}.text`) }}</span>
+            </li>
+          </ul>
+          <p class="big angry">
+            {{ angry.toLocaleString() }}
+          </p>
+          <p class="who">
+            {{ t('components.anomaly.Reveal.angry') }}
+          </p>
+          <p class="say">
+            {{ typed }}
+          </p>
+        </template>
+
+        <template v-else-if="step === 5">
+          <p class="who">
             {{ t('components.anomaly.Reveal.whoSprite') }}
           </p>
           <div class="sprite" :class="{ sick: rarity > 100 }">
@@ -328,9 +530,30 @@ onBeforeUnmount(() => {
           </p>
         </template>
 
-        <template v-else-if="step === 5">
-          <p class="big title">
+        <template v-else-if="step === 6">
+          <p class="who hope">
+            {{ t('components.anomaly.Reveal.whoResistance') }}
+          </p>
+          <p class="big hope">
+            {{ fists.toLocaleString() }}
+          </p>
+          <p class="who hope">
+            {{ t('components.anomaly.Reveal.fists') }}
+          </p>
+          <p class="say">
+            {{ typed }}
+          </p>
+        </template>
+
+        <template v-else-if="step === 7">
+          <p class="who">
+            {{ t('components.anomaly.Reveal.kicker') }}
+          </p>
+          <p class="big title" :data-text="titleChars">
             {{ titleChars }}
+          </p>
+          <p class="who sub" :class="{ in: subtitle }">
+            {{ t('components.anomaly.Reveal.subtitle') }}
           </p>
           <ul class="rules">
             <li v-for="k in 3" :key="k" :class="{ in: rulesShown >= k }">
@@ -346,7 +569,7 @@ onBeforeUnmount(() => {
           <p class="say">
             {{ typed }}
           </p>
-          <UiButton type="valid" class="go" @click.stop="finish">
+          <UiButton v-if="canFinish" type="valid" class="go" @click="finish">
             {{ t('components.anomaly.Reveal.go') }}
           </UiButton>
         </template>
@@ -356,13 +579,12 @@ onBeforeUnmount(() => {
         {{ t('components.anomaly.Reveal.badge') }}
       </div>
 
-      <div class="controls" @click.stop>
+      <div class="bar top" />
+      <div class="bar bottom" />
+      <div class="controls">
         <span class="dots" aria-hidden="true">
           <i v-for="k in STEP_MS.length" :key="k" :class="{ on: k - 1 <= step }" />
         </span>
-        <button v-if="step < LAST" type="button" class="skip" @click="finish">
-          {{ t('components.anomaly.Reveal.skip') }}
-        </button>
       </div>
     </div>
   </Teleport>
@@ -379,7 +601,6 @@ onBeforeUnmount(() => {
   background: #07080c;
   color: #e7e9ee;
   font-family: ui-monospace, Menlo, monospace;
-  cursor: pointer;
   overflow: hidden;
 }
 .reveal.shaking {
@@ -525,21 +746,6 @@ onBeforeUnmount(() => {
 .dots i.on {
   background: #c04dff;
 }
-.skip {
-  background: none;
-  border: 1px solid #2a2f3d;
-  color: #9aa1b2;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-.skip:hover,
-.skip:focus-visible {
-  color: #fff;
-  border-color: #c04dff;
-}
 .confetti {
   position: absolute;
   top: 55%;
@@ -593,6 +799,166 @@ onBeforeUnmount(() => {
   }
   100% {
     transform: translate(3px, -1px);
+  }
+}
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9vh;
+  background: #000;
+  z-index: 3;
+  animation: bar 1.4s ease-out both;
+}
+.bar.top {
+  top: 0;
+}
+.bar.bottom {
+  bottom: 0;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.75) 130%);
+  pointer-events: none;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stars i {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: star 5s ease-in-out infinite;
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border: 2px solid #c04dff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ring 1.3s ease-out forwards;
+}
+.scene {
+  animation: pushin 12s linear both;
+}
+.scene > * {
+  animation: rise 0.9s ease-out both;
+}
+.feed {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(440px, 88vw);
+  text-align: left;
+}
+.feed li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-left: 2px solid #ff4d8d;
+  background: rgb(255 255 255 / 0.04);
+  padding: 5px 10px;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11px, 1.8vw, 13px);
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: 0.4s;
+}
+.feed li.in {
+  opacity: 1;
+  transform: none;
+}
+.feed b {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff4d8d;
+}
+.angry {
+  font-size: clamp(26px, 6vw, 44px);
+  color: #ff4d8d;
+  font-variant-numeric: tabular-nums;
+}
+.sub {
+  opacity: 0;
+  transition: opacity 1s;
+}
+.sub.in {
+  opacity: 1;
+}
+.hope {
+  color: #4cd6a0;
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  position: relative;
+  text-shadow:
+    -3px 0 rgb(255 77 141 / 0.7),
+    3px 0 rgb(76 214 160 / 0.7);
+  animation: titleglow 2.6s ease-in-out infinite alternate;
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+}
+@keyframes star {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes ring {
+  to {
+    transform: scale(60);
+    opacity: 0;
+  }
+}
+@keyframes pushin {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes titleglow {
+  to {
+    text-shadow:
+      -5px 0 rgb(255 77 141 / 0.8),
+      5px 0 rgb(76 214 160 / 0.8),
+      0 0 40px rgb(192 77 255 / 0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars i,
+  .scene,
+  .scene > *,
+  .title,
+  .bar,
+  .ring {
+    animation: none;
   }
 }
 </style>

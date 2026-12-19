@@ -3627,7 +3627,7 @@ components:
       capped: 'Hourly cap: {n} points lost.'
   anomaly:
     Reveal:
-      aria: Anomaly announcement
+      aria: Anomaly cinematic
       captureLabel: Capture
       last: Last Shlagemon of the Shlagedex.
       complete: Collection complete.
@@ -3642,14 +3642,41 @@ components:
       change: Even the most ordinary Shlagemon is no longer the same.
       level: Lv. {n}
       rarity: Rarity {n}
-      title: THE ANOMALY
+      title: FASHISM
       rule1: Levels from 1 to 200, in every zone
       rule2: Rarity from 100 to 200
-      rule3: 'Goal: the whole team at level 200, rarity 200'
-      merdant: "I'm… glowing? Me too, then. Raise them all to 200 and come see me at the laboratory when you're ready: the whole Shlagedex will be waiting."
+      rule3: A core to destroy, at the laboratory
+      merdant: "I'm… glowing? Me too, then. Listen: it has a heart, at the laboratory. You don't break it with an average team: raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. Go. I'll hold the seal."
       go: Got it
       skip: Skip
       badge: ANOMALY ACTIVE
+      whoFeed: Shlag Messenger · trending
+      whoResistance: The Shlag Resistance
+      feedSay: "It doesn't make you strong: it makes you angry. And it spreads faster than it heals."
+      angry: angry in ten seconds
+      post:
+        marine:
+          name: Marine Lahaine
+          text: I'm not angry. I'm firm. (I'm not one of those.)
+        eric:
+          name: Éric Zemmerde
+          text: Things were better before. Me especially, before.
+        jordan:
+          name: Jordan Bavardella
+          text: I agree with her. For the record, I said nothing.
+        donald:
+          name: Donald Trompe
+          text: THE DISEASE IS FAKE AND I INVENTED IT. GREAT SUCCESS.
+        vladimir:
+          name: Vladimir Putain
+          text: Space disease? Just a special operation.
+        pascal:
+          name: Pascal Proute
+          text: You're not allowed to be angry anymore! (live, 24/7)
+      resistance: "But not everyone gets angry. Trainers, fishermen, the regulars of Boule's bar: a movement rises, with no leader. And they all look at you, the strongest in the region. They don't know if you are the cure or the symptom."
+      fists: raised fists
+      kicker: What the street calls it
+      subtitle: The anomaly
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
