@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { allShlagemons } from '~/data/shlagemons'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
@@ -92,7 +93,7 @@ function collect(id: string) {
           <span class="i-carbon-fire text-2xl" />
           <span class="flex flex-col">
             <b>{{ t(`${k}.resistance`) }}</b>
-            <span class="text-xs opacity-70">{{ t(`${k}.resistanceHint`, { n: resistance.maxedCount }) }}</span>
+            <span class="text-xs opacity-70">{{ t(`${k}.resistanceHint`, { n: resistance.maxedCount, total: allShlagemons.length }) }}</span>
           </span>
         </button>
       </div>

@@ -3491,12 +3491,12 @@ components:
       store: Full Schlag Pur
       storeHint: Master Shlagéball, ceinture de capture
       resistance: La Résistance
-      resistanceHint: '{n} Shlagémon(s) 200/200 · paliers'
+      resistanceHint: '{n}/{total} Shlagémons maxés'
     Resistance:
       title: La Résistance Shlag
-      count: '{n} Shlagémon(s) niveau 200 · rareté 200'
+      count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
       next: 'Prochain palier : {n}'
-      intro: Un palier tous les dix Shlagémons au niveau 200 et à la rareté 200. Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
+      intro: Un palier tous les dix Shlagémons « maxés » (niveau 200 et rareté 200). Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
       rank:
         r0: Sympathisant
         r1: Camarade

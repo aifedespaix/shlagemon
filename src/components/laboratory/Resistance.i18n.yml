@@ -1,8 +1,8 @@
 fr:
   title: La Résistance Shlag
-  count: '{n} Shlagémon(s) niveau 200 · rareté 200'
+  count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
   next: 'Prochain palier : {n}'
-  intro: Un palier tous les dix Shlagémons au niveau 200 et à la rareté 200. Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
+  intro: Un palier tous les dix Shlagémons « maxés » (niveau 200 et rareté 200). Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
   rank:
     r0: Sympathisant
     r1: Camarade
@@ -32,9 +32,9 @@ fr:
     box: Boîte seule
 en:
   title: The Shlag Resistance
-  count: '{n} Shlagemon(s) at level 200 · rarity 200'
+  count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
   next: 'Next milestone: {n}'
-  intro: One milestone for every ten Shlagemons at level 200 and rarity 200. Each gives a box and a small edge toward completing the Shlagedex.
+  intro: One milestone for every ten "maxed" Shlagemons (level 200 and rarity 200). Each gives a box and a small edge toward completing the Shlagedex.
   rank:
     r0: Sympathizer
     r1: Comrade

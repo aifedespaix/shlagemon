@@ -3484,12 +3484,12 @@ components:
       store: Full Pure Schlag
       storeHint: Master Shlageball, capture belt
       resistance: The Resistance
-      resistanceHint: '{n} Shlagemon(s) 200/200 · milestones'
+      resistanceHint: '{n}/{total} Shlagemons maxed'
     Resistance:
       title: The Shlag Resistance
-      count: '{n} Shlagemon(s) at level 200 · rarity 200'
+      count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
       next: 'Next milestone: {n}'
-      intro: One milestone for every ten Shlagemons at level 200 and rarity 200. Each gives a box and a small edge toward completing the Shlagedex.
+      intro: One milestone for every ten "maxed" Shlagemons (level 200 and rarity 200). Each gives a box and a small edge toward completing the Shlagedex.
       rank:
         r0: Sympathizer
         r1: Comrade

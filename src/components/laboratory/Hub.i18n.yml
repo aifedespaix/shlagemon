@@ -16,7 +16,7 @@ fr:
   store: Full Schlag Pur
   storeHint: Master Shlagéball, ceinture de capture
   resistance: La Résistance
-  resistanceHint: '{n} Shlagémon(s) 200/200 · paliers'
+  resistanceHint: '{n}/{total} Shlagémons maxés'
 en:
   ship: Go hunting
   shipHint: Ship · asteroids, waves, legendary signals
@@ -35,4 +35,4 @@ en:
   store: Full Pure Schlag
   storeHint: Master Shlageball, capture belt
   resistance: The Resistance
-  resistanceHint: '{n} Shlagemon(s) 200/200 · milestones'
+  resistanceHint: '{n}/{total} Shlagemons maxed'
