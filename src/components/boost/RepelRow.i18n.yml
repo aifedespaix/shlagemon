@@ -1,0 +1,14 @@
+fr:
+  title: Répulsif Fâchiste
+  inactive: Inactif
+  empty: En attente de stock
+  stock: '{n} en stock'
+  off: Off
+  auto: Auto (10 min)
+en:
+  title: Fach Repellent
+  inactive: Inactive
+  empty: Waiting for stock
+  stock: '{n} in stock'
+  off: Off
+  auto: Auto (10 min)

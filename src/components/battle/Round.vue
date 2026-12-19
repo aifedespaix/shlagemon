@@ -29,6 +29,8 @@ const props = withDefaults(defineProps<{
   captureLock?: 'trainer'
   /** Dresseur adverse affiché dans la scène (combat de dresseur). */
   trainer?: Character
+  /** Le dresseur est contaminé par l'anomalie (attaque surprise) : halo violet. */
+  trainerCorrupted?: boolean
   /** Dernier Shlagémon de l'équipe adverse : sa chute fait réagir le dresseur par une défaite. */
   lastEnemy?: boolean
 }>(), {
@@ -732,7 +734,7 @@ function onClick(e: MouseEvent) {
         </Transition>
       </div>
 
-      <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :event="trainerEvent" />
+      <BattleTrainerActor v-if="props.trainer" :character="props.trainer" :corrupted="props.trainerCorrupted" :event="trainerEvent" />
 
       <BattleInfoCard
         class="card-enemy"

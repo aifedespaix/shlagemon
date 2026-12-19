@@ -1,4 +1,7 @@
 fr:
+  ambushFight: Se battre
+  ambushFlee: Fuir
+  ambushReward: '+{n} Schlags purs arrachés au noyau.'
   startBattle: Démarrer le combat
   quit: Abandonner
   duoMissing: 'Duo imposé : choisis un partenaire de niveau {lvl} ou plus dans le rapport d''espionnage.'
@@ -16,6 +19,9 @@ fr:
   lootWon: 'Tu gagnes une loot box : {boxes}. | Tu gagnes des loot boxes : {boxes}.'
   lootOpen: 'Ouvrir la boîte | Ouvrir les boîtes'
 en:
+  ambushFight: Fight
+  ambushFlee: Run away
+  ambushReward: '+{n} Pure Schlags torn from the core.'
   startBattle: Start battle
   quit: Surrender
   duoMissing: 'Duo required: pick a partner of level {lvl} or more in the scouting report.'

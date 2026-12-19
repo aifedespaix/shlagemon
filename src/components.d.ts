@@ -61,6 +61,7 @@ declare module 'vue' {
     BattleTrainerActor: typeof import('./components/battle/TrainerActor.vue')['default']
     BoostChip: typeof import('./components/boost/Chip.vue')['default']
     BoostModal: typeof import('./components/boost/Modal.vue')['default']
+    BoostRepelRow: typeof import('./components/boost/RepelRow.vue')['default']
     BoostRow: typeof import('./components/boost/Row.vue')['default']
     BreedingComposer: typeof import('./components/breeding/Composer.vue')['default']
     BreedingJobRow: typeof import('./components/breeding/JobRow.vue')['default']

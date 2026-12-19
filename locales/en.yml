@@ -260,6 +260,9 @@ components:
         lose: I'll be back.
       duoMissing: 'Duo required: pick a partner of level {lvl} or more in the scouting report.'
       duoRelay: '{name} takes over!'
+      ambushFight: Fight
+      ambushFlee: Run away
+      ambushReward: +{n} Pure Schlags torn from the core.
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -3327,6 +3330,13 @@ components:
       manual: manual
       none: None
       waiting: Waiting for stock +{percent}%
+    RepelRow:
+      title: Fach Repellent
+      inactive: Inactive
+      empty: Waiting for stock
+      stock: '{n} in stock'
+      off: Off
+      auto: Auto (10 min)
   loginCalendar:
     Modal:
       title: Daily reward
@@ -3562,6 +3572,8 @@ components:
       notWorn: Not worn by the active Shlagemon.
       perLevel: +{n} point per level
       rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
+      repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
+      repelBought: '{n} Fach Repellent(s) added'
   achievement:
     Item:
       claim: +{n}
@@ -4186,6 +4198,10 @@ data:
       name: Shlag Pure Potion
       description: Restores {percent}% of your active Shlagémon's HP in a single chug.
       details: An ultra-distilled shlag brew swirling with rainbow foam that refills every drop of your active Shlagémon's HP bar instantly.
+    fachRepel:
+      name: Fach Repellent
+      description: Keeps the contaminated kings and queens away for 10 minutes.
+      details: The anomaly sends the kings and queens of the game after you from time to time. This repellent keeps them away for 10 minutes. Durations stack, and the automatic potions can renew it for you.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
@@ -6988,6 +7004,87 @@ data:
     merdant:
       name: Professor Merdant
       description: The lab scientist, infected by the space disease. He fights like a shiny Shlagemon.
+  ambush:
+    pascal-proute:
+      before: "We're live on Fash TV! You, did the Resistance send you? I don't have one opinion about them, I have four, all against. And you're way too strong: that's suspicious."
+      after: "You beat me, so you're the system. Back to the studio: we'll say it was an edit."
+      defeat: I said so! The strong must be watched. Especially when they lose on my show. Cut, we're going to commercials!
+    androu-tarte:
+      before: 'Top Shlag! The Anomaly opened my eyes: no more levels, no more limits. My "Alpha Hegemony" course is 49.99 a month. You already have the hegemony: you pirated it from me.'
+      after: "Impossible. The Anomaly promised me everything. No refunds: it's in my terms of sale."
+      defeat: You lost! Even hegemonic, you're not an alpha. An alpha doesn't get reported by the Resistance.
+    norman:
+      before: "Hey everybody! Today I'm testing Fashism live. Spoiler: it subscribed me by force. And don't forget to like, it avoids the brawl."
+      after: My video "I Get Beaten by the Resistance" is going to hit twelve million views. Thanks for the content.
+      defeat: "You lost! I'll cut it in three minutes: \"He was too strong, he lost anyway\". Smash that like on your way out."
+    marine-lahaine:
+      before: I'm not a fashist. I'm de-demonized. Fashism is a party like any other, with one extra anomaly. Papers, please, and the Resistance's too.
+      after: "This isn't a defeat: it's a misappropriated victory. The funds will be found. Maybe. It wasn't me."
+      defeat: "Thanks for stopping by. My security detail will see you out. Not to the border: to Fashism. It's closer."
+    marcon:
+      before: I'm neither fashist nor resistant, quite the opposite. I'm both, and at the same time. It's a complexity you won't understand.
+      after: "I acknowledge your victory. And at the same time, I'm reforming it. I listened to you, you know: four minutes. I spoke for forty."
+      defeat: Losing to me is a milestone. Fashism is the solution. And at the same time, the problem. Cross the street.
+    siphanus:
+      before: "BREAKING: Fashism is watching you, I've said so for three videos. But the best thing is you losing, for the suspense. It boosts retention."
+      after: "You beat me live, so it's a bug. I'll apologize in a story. Promo code SIPHANUS: 5% off the Resistance."
+      defeat: 'EXCLUSIVE: you lost! 45-minute video tonight, red thumbnail, yellow arrow. Subscribe, or Fashism will come for you.'
+    charles-manoir:
+      before: Hear that little voice? It comes from the core. It says "everything is connected"... I understood everything, and now nothing. Welcome to my fash trip!
+      after: "Even my twisted speeches didn't weigh in: the Resistance floats higher than me. Pass me the core, let me look."
+      defeat: "Wow... you reek of failure! The real hallucinations start now: you'll see Fashed everywhere. That's the point."
+    alice-cordonbleu:
+      before: I fight for the safety of all women. Including in the Anomaly. By the way, your purple Shlagemon, where's it from?
+      after: I won't comment on this defeat. The culprit is too strong, it doesn't fit my speech.
+      defeat: "You lost! I'm organizing a march to celebrate: four women, thirty masked guys. Fashism, but for your protection."
+    picassos:
+      before: "I'm taking you into my purple period: the core gave me a single color and I found it beautiful. I'll paint you: an eye here, the nose over there."
+      after: "You beat me. I'll still paint you as a loser. In pieces, and signed: Fashism sells."
+      defeat: "That's no black eye: it's my Anomaly period. It's signed, it's worth a fortune. The core has already bid."
+    monique-cerisier:
+      before: Dear child, help me carry this bag down. It's heavy, it's the core. No, not the core. A bag, just a bag. And you won't tell anyone about the Resistance, will you?
+      after: You won. Want a slice of cake before you go? It's purple, like the cellar. No? You're right.
+      defeat: Oh, you lost, little one. Hurry back up. And don't tell anyone what was in the bag.
+    labbe-biere:
+      before: "Fashism is a charity, my child: we take everything. Your furniture, your Shlagemons, your anger. We only look at what wasn't given to us."
+      after: My halo... It's purple now. Nobody knew. Well, everybody knew. But nobody knew.
+      defeat: Go in peace, my child. And above all, tell no one what happened on this road. It would ruin so many good works.
+    jk-ralwing:
+      before: "Hello, are you with the Resistance? Answer quickly: I'm writing my 400th message on the subject today, and Fashism is the only one listening. A good sign."
+      after: "Beaten by the Resistance? I believe in dragons and flying brooms, not in that. I'll tell my 14 million followers: they want to silence me!"
+      defeat: "Expelliarmus! It's what I say to those who contradict me. In the Anomaly, it works: you lost."
+    donald-trompe:
+      before: Welcome to my hole, now with no limits. I built a wall around Fashism, and the Resistance will pay for it. You, too strong? That hides something. An investigation, maybe.
+      after: I didn't lose. The fight was rigged, by the Resistance. Big strong guys came to me crying. A lot of people, really a lot.
+      defeat: Boom! You lost, it's huge. I'm taxing your defeat at 200%. Paid by you, your hegemony and Mexico.
+    glandhi:
+      before: 'I am peace, I am love, I am purple. The core told me: "nonviolence is for others". So I fight my own nature. Help me.'
+      after: I am peace... I HATE YOU! Sorry, it's the Anomaly. I'll fast until you apologize for being so strong.
+      defeat: Nonviolence is for good people. You lost, and I slapped you. With love. And with the core.
+    thais-descufion:
+      before: "Girls, the Resistance isn't a career. Fashism is: \"Alpha Shlag\" course, 97 € a month, already sold to your Shlagemon. It misread it."
+      after: "Beaten... It's a sign: I must stay at home. The Fashism home, I mean. I'll tell my followers tomorrow."
+      defeat: 'You lost! Back to your stove. Not me: I have three shoots this week, all sponsored by the core.'
+    vladimir-putain:
+      before: Это не нападение. Это специальная операция против Сопротивления. На три дня.
+      after: Я не проиграл. Это был жест доброй воли. Ядро одобрило.
+      defeat: Ты проиграл. Не подходи к окнам. Ядро наблюдает.
+    elizabeth-homeless:
+      before: Welcome to Canyon-a-la-derp™, where a drop of sweat proves your greatness. Our latest technology detects Fashism in 0.1 seconds. It doesn't work yet, but it makes a great PowerPoint.
+      after: "Incredible, you survived my 100% ineffective core. I'm raising 80 million: \"he beat the Anomaly\"."
+      defeat: "Critical failure detected. Don't worry: with a good PowerPoint, the Resistance can make people think you won."
+    bouba:
+      before: Wesh. Bouba's talking to you from Los Angeles, and from the core. One defeat and I tweet about you. A hundred times a day. My fashed fans will do the rest.
+      after: Bouba lost? I'm retiring. I'll just tweet that it was a test. For years.
+      defeat: Bouba won. Bouba is a vigilante. Bouba opens an investigation on you, with six million fashed investigators.
+    etron-muscle:
+      before: Welcome to X, renamed Fashism. TOTAL free speech, except for the Resistance, which I mute. It's not censorship, it's optimization.
+      after: "It wasn't a defeat: it was a load test. I salute your victory. What do you mean, \"not like this\"?"
+      defeat: "Your Shlagemon wasn't KO'd: it was working remotely. Fired. To come back, it's 8 € a month. The core takes 30%."
+    elisabeth-borgne:
+      before: I take note of your hegemony. For this fight, your defeat is necessary. Fashism is a reform like any other. There will be no debate.
+      after: 'You beat me. I take note. But I have a 49.3 in reserve: the fight is deemed null and void.'
+      defeat: Your defeat is recorded. You'll farm two more years. Without a vote. 49.3.
 layouts:
   NotFound:
     not-found: Page not found
@@ -7201,6 +7298,10 @@ stores:
   fatigue:
     exhausted: '{name} is exhausted: it barely hits and no longer gets XP. A stay at "Au Veau Couché" would help.'
     rested: '{name} slept well and is ready again.'
+  ambush:
+    used: Fach Repellent active, 10 quiet minutes.
+    renewed: Fach Repellent renewed ({left} left).
+    empty: Out of Fach Repellent. Automatic renewal is off.
 common:
   loading: Loading…
   pleaseWait: Please wait

@@ -30,6 +30,9 @@ const wildLevel = useWildLevelStore()
 const feedback = useBattleFeedbackStore()
 const anomaly = useAnomalyStore()
 const resistance = useResistanceStore()
+const ambush = useAmbushStore()
+const trainerBattle = useTrainerBattleStore()
+const panel = useMainPanelStore()
 
 const enemy = ref(null as DexShlagemon | null)
 
@@ -149,6 +152,14 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       const xp = dex.xpGainForLevel(defeated.lvl)
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
+    }
+    // Anomalie : de temps en temps, un roi ou une reine contaminé t'attaque (voir stores/ambush.ts).
+    const attacker = ambush.afterWin()
+    if (attacker) {
+      enemy.value = null
+      trainerBattle.setQueue([attacker])
+      panel.showTrainerBattle()
+      return
     }
   }
   else if (result === 'lose') {

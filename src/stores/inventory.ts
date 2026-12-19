@@ -10,6 +10,7 @@ import {
   shlagPotion,
   shlagPurePotion,
 } from '~/data/items'
+import { fachRepel } from '~/data/items/fachRepel'
 import { hyperShlageball, masterShlageball, shlageball, superShlageball } from '~/data/items/shlageball'
 import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
@@ -171,6 +172,13 @@ export const useInventoryStore = defineStore('inventory', () => {
       [superShlageball.id]: capture,
       [hyperShlageball.id]: capture,
       [masterShlageball.id]: capture,
+      [fachRepel.id]: () => {
+        // Le magasin est chargé à la demande : il lit l'inventaire à sa création.
+        useAmbushStore().activate()
+        remove(id)
+        toast.success(i18n.global.t('stores.ambush.used'), { category: 'combat', level: 0 })
+        return true
+      },
       [chromaticPotion.id]: () => {
         chromaticPotionStore.open(item)
         return true

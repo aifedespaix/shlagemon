@@ -13,5 +13,7 @@ export interface Trainer {
   dialogAfter: I18nKey
   dialogDefeat?: I18nKey
   reward: number
+  /** Attaque surprise d'anomalie : un roi ou une reine contaminé, sans récompense de roi. */
+  ambush?: boolean
   shlagemons: (TrainerShlagemon | string)[]
 }

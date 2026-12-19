@@ -5,7 +5,9 @@ import type { LootTierId } from '~/type/lootbox'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
+import { AMBUSH_FIRST_BOX_TIER, ambushShlagpur, createAmbushRoster } from '~/utils/ambush'
 import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
+import { isFachHour } from '~/utils/fachHour'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
@@ -22,6 +24,8 @@ const game = useGameStore()
 const layout = useLayoutStore()
 const wildLevel = useWildLevelStore()
 const anomaly = useAnomalyStore()
+const ambush = useAmbushStore()
+const resistance = useResistanceStore()
 const kingPotion = useKingPotionStore()
 const lootBox = useLootBoxStore()
 const lootBoxModal = useLootBoxModalStore()
@@ -31,6 +35,10 @@ const { t, te } = useI18n()
 
 const trainer = computed(() => trainerStore.current)
 const isZoneKing = computed(() => trainer.value?.id.startsWith('king-'))
+/** Attaque surprise d'un roi contaminé (anomalie) : dialogues propres, pas de récompense de roi. */
+const isAmbush = computed(() => Boolean(trainer.value?.ambush))
+/** Schlags purs gagnés par cette attaque (annoncés dans le dialogue de fin). */
+const ambushPur = ref(0)
 const kingLabel = computed(() =>
   trainer.value?.character.gender === 'female'
     ? t('components.battle.Trainer.queen')
@@ -58,31 +66,44 @@ const beforeDialogTree = computed<DialogNode[]>(() => {
     {
       id: 'start',
       text: t(trainer.value.dialogBefore),
-      responses: isZoneKing.value
+      responses: isAmbush.value
         ? [
             {
-              label: t('components.battle.Trainer.quit'),
-              type: 'danger',
-              action: cancelFight,
-            },
-            {
-              label: t('components.battle.Trainer.startBattle'),
+              label: t('components.battle.Trainer.ambushFight'),
               type: 'primary',
               action: startFight,
+            },
+            {
+              label: t('components.battle.Trainer.ambushFlee'),
+              type: 'danger',
+              action: fleeAmbush,
             },
           ]
-        : [
-            {
-              label: t('components.battle.Trainer.startBattle'),
-              type: 'primary',
-              action: startFight,
-            },
-            {
-              label: t('components.battle.Trainer.quit'),
-              type: 'danger',
-              action: cancelFight,
-            },
-          ],
+        : isZoneKing.value
+          ? [
+              {
+                label: t('components.battle.Trainer.quit'),
+                type: 'danger',
+                action: cancelFight,
+              },
+              {
+                label: t('components.battle.Trainer.startBattle'),
+                type: 'primary',
+                action: startFight,
+              },
+            ]
+          : [
+              {
+                label: t('components.battle.Trainer.startBattle'),
+                type: 'primary',
+                action: startFight,
+              },
+              {
+                label: t('components.battle.Trainer.quit'),
+                type: 'danger',
+                action: cancelFight,
+              },
+            ],
     },
   ]
 })
@@ -116,7 +137,9 @@ const afterDialogTree = computed<DialogNode[]>(() => {
       },
       {
         id: 'reward',
-        text: t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
+        text: isAmbush.value
+          ? t('components.battle.Trainer.ambushReward', { n: ambushPur.value })
+          : t('components.battle.Trainer.reward', { amount: trainer.value.reward }),
         responses: wonBoxes.value.length
           ? [
               {
@@ -183,17 +206,19 @@ const roster = ref<DexShlagemon[]>([])
 
 function rollRoster() {
   const t = trainer.value
-  roster.value = t
-    ? createTrainerRoster(t, {
-        zoneMaxLevel: zone.current.type === 'sauvage'
-          ? zone.current.maxLevel
-          : 1,
-        highestWildLevel: wildLevel.highestWildLevel,
-        isKing: Boolean(isZoneKing.value),
-        playerLevel: dex.highestLevel,
-        anomalyActive: anomaly.active,
-      })
-    : []
+  roster.value = t?.ambush
+    ? createAmbushRoster(t, dex.highestLevel)
+    : t
+      ? createTrainerRoster(t, {
+          zoneMaxLevel: zone.current.type === 'sauvage'
+            ? zone.current.maxLevel
+            : 1,
+          highestWildLevel: wildLevel.highestWildLevel,
+          isKing: Boolean(isZoneKing.value),
+          playerLevel: dex.highestLevel,
+          anomalyActive: anomaly.active,
+        })
+      : []
 }
 
 function createEnemy(): DexShlagemon | null {
@@ -232,7 +257,7 @@ function startFight() {
   duo.begin()
   // A king fight always starts at full health: entering the zone only healed
   // the Shlagémon active at that time, not one picked in the scouting report.
-  if (isZoneKing.value || dex.activeShlagemon.hpCurrent <= 0)
+  if (isZoneKing.value || isAmbush.value || dex.activeShlagemon.hpCurrent <= 0)
     dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
   kingPotion.reset()
   result.value = 'none'
@@ -246,6 +271,7 @@ watch(trainer, (t) => {
     enemyIndex.value = 0
     result.value = 'none'
     wonBoxes.value = []
+    ambushPur.value = 0
     kingPotion.reset()
   }
 })
@@ -295,7 +321,9 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     }
     const finished = nextBattle()
     if (finished) {
-      if (trainer.value)
+      if (isAmbush.value)
+        settleAmbush()
+      else if (trainer.value)
         progress.defeatKing(zone.current.id)
       if (isZoneKing.value && zone.current.type === 'sauvage')
         wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
@@ -313,16 +341,44 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
       enemy.value = defeated
       return
     }
-    if (isZoneKing.value)
-      battleStats.addKingLoss()
-    else
-      battleStats.addLoss()
-    notifyAchievement({ type: 'battle-loss' })
+    if (isAmbush.value) {
+      // Aucune pénalité : pas de défaite comptée, juste un peu de répit avant la prochaine attaque.
+      ambush.grantRelief()
+    }
+    else {
+      if (isZoneKing.value)
+        battleStats.addKingLoss()
+      else
+        battleStats.addLoss()
+      notifyAchievement({ type: 'battle-loss' })
+    }
     result.value = 'lose'
     stage.value = 'after'
     return
   }
   enemy.value = createEnemy()
+}
+
+/** Victoire sur une attaque : Schlags purs, et une loot box à la première victoire sur ce dresseur. */
+function settleAmbush() {
+  const gain = ambushShlagpur(roster.value, resistance.shlagpurPct, mon => isFachHour(mon))
+  ambushPur.value = gain
+  if (gain > 0)
+    game.addShlagpur(gain)
+  const key = `ambush:${trainer.value?.character.id}`
+  const boxId = lootBox.grant(AMBUSH_FIRST_BOX_TIER, 'event', key)
+  wonBoxes.value = boxId
+    ? [
+        { id: boxId, tier: AMBUSH_FIRST_BOX_TIER },
+      ]
+    : []
+}
+
+/** Fuir l'attaque : le dresseur repart, un peu de répit avant la suivante. */
+function fleeAmbush() {
+  ambush.grantRelief()
+  trainerStore.next()
+  panel.showBattle()
 }
 
 function finish(openBoxes = false) {
@@ -375,6 +431,7 @@ onUnmounted(() => {
         <BattleKingScouting class="max-w-xl" :team="roster" :trainer-name="trainer.character.name" />
       </template>
       <DialogBox
+        :class="{ 'ambush-aura': isAmbush }"
         :character="trainer.character"
         :dialog-tree="beforeDialogTree"
         :keep-music-on-exit="isZoneKing"
@@ -388,6 +445,7 @@ onUnmounted(() => {
         :capture-enabled="false"
         capture-lock="trainer"
         :trainer="trainer?.character"
+        :trainer-corrupted="isAmbush"
         :last-enemy="enemyIndex >= roster.length - 1"
         @end="onEnd"
       >
@@ -401,7 +459,8 @@ onUnmounted(() => {
       </BattleRound>
     </template>
 
-    <div v-else class="h-full flex flex-col items-center gap-2 text-center">
+    <!-- Pendant le temps mort entre deux Shlagémons (enemy nul), on ne monte pas le dialogue de fin : il figerait le mauvais texte. -->
+    <div v-else-if="stage === 'after'" class="h-full flex flex-col items-center gap-2 text-center">
       <BattleKingScouting
         v-if="isZoneKing && result === 'lose'"
         class="max-w-xl"
@@ -409,6 +468,7 @@ onUnmounted(() => {
         :trainer-name="trainer.character.name"
       />
       <DialogBox
+        :class="{ 'ambush-aura': isAmbush }"
         :character="trainer.character"
         :dialog-tree="afterDialogTree"
         :keep-music-on-exit="isZoneKing"
@@ -416,3 +476,11 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Aura d'anomalie du dresseur qui attaque : halo violet statique sur le portrait. */
+.ambush-aura :deep(img),
+.ambush-aura :deep(svg) {
+  filter: drop-shadow(0 0 6px rgb(192 77 255 / 0.9)) drop-shadow(0 0 18px rgb(192 77 255 / 0.5));
+}
+</style>

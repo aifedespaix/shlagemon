@@ -11,6 +11,8 @@ type Anim = 'talk' | 'hype' | 'rage' | 'cry' | ''
 
 const props = defineProps<{
   character: Character
+  /** Aura d'anomalie : halo violet autour du portrait. */
+  corrupted?: boolean
   /** Dernier événement du combat ; la clé change à chaque événement. */
   event?: { kind: Kind, key: number }
 }>()
@@ -118,7 +120,7 @@ onMounted(() => {
   <div class="trainer-actor" aria-hidden="true">
     <div class="actor-body">
       <div class="actor-shadow" />
-      <div :key="animKey" class="actor-sprite" :class="anim">
+      <div :key="animKey" class="actor-sprite" :class="[anim, { corrupted: props.corrupted }]">
         <CharacterImage
           :id="props.character.id"
           :alt="props.character.name"
@@ -163,6 +165,9 @@ onMounted(() => {
   height: 100%;
   transform-origin: 50% 100%;
   animation: actor-idle 3.2s ease-in-out infinite;
+}
+.actor-sprite.corrupted {
+  filter: drop-shadow(0 0 5px rgb(192 77 255 / 0.9)) drop-shadow(0 0 16px rgb(192 77 255 / 0.5));
 }
 .actor-sprite.talk {
   animation: actor-talk 0.5s ease-in-out 2;

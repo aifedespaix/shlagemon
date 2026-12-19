@@ -15,6 +15,7 @@ const show = computed<boolean>({
 })
 
 const auto = useAutoPotionStore()
+const ambush = useAmbushStore()
 const bulkTiers = potionTiersFor(AUTO_POTION_STATS[0]).map(x => x.percent)
 
 const now = ref(Date.now())
@@ -70,6 +71,8 @@ onUnmounted(pause)
         </div>
       </div>
       <BoostRow v-for="stat in AUTO_POTION_STATS" :key="stat" :stat="stat" :now="now" />
+      <!-- Répulsif Fâchiste : caché tant que le joueur n'en a jamais eu (pas de spoil). -->
+      <BoostRepelRow v-if="ambush.visible" :now="now" />
     </div>
   </UiModal>
 </template>

@@ -1,4 +1,5 @@
 import type { Item, ItemBattle } from '~/type/item'
+import { fachRepel } from './items/fachRepel'
 import { hyperShlageball, masterShlageball, shlageball, superShlageball } from './items/shlageball'
 import {
   advancedAttackRing,
@@ -637,6 +638,7 @@ export const allItems = [
   croakKing,
   captureBelt,
   spaceCroa,
+  fachRepel,
   preyAmulet,
   attackRing,
   advancedAttackRing,

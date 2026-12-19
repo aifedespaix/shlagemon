@@ -5,6 +5,8 @@
  */
 const anomaly = useAnomalyStore()
 const resistance = useResistanceStore()
+// Instancié ici pour que le renouvellement automatique du répulsif tourne dès le chargement.
+useAmbushStore()
 
 // Sauvegarde déjà au-delà d'un palier : on rattrape les boîtes et le Croa dus.
 onMounted(() => {

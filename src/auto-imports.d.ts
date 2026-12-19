@@ -168,6 +168,7 @@ declare global {
   const useAchievementsFilterStore: typeof import('./stores/achievementsFilter').useAchievementsFilterStore
   const useAchievementsStore: typeof import('./stores/achievements').useAchievementsStore
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
+  const useAmbushStore: typeof import('./stores/ambush').useAmbushStore
   const useAnimate: typeof import('@vueuse/core').useAnimate
   const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
   const useAnomalySfx: typeof import('./composables/useAnomalySfx').useAnomalySfx
@@ -838,6 +839,7 @@ declare module 'vue' {
     readonly useAchievementsFilterStore: UnwrapRef<typeof import('./stores/achievementsFilter')['useAchievementsFilterStore']>
     readonly useAchievementsStore: UnwrapRef<typeof import('./stores/achievements')['useAchievementsStore']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
+    readonly useAmbushStore: UnwrapRef<typeof import('./stores/ambush')['useAmbushStore']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
     readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
     readonly useAnomalySfx: UnwrapRef<typeof import('./composables/useAnomalySfx')['useAnomalySfx']>

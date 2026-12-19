@@ -264,6 +264,9 @@ components:
         lose: Je reviendrai.
       duoMissing: "Duo imposé : choisis un partenaire de niveau {lvl} ou plus dans le rapport d'espionnage."
       duoRelay: '{name} prend le relais !'
+      ambushFight: Se battre
+      ambushFlee: Fuir
+      ambushReward: +{n} Schlags purs arrachés au noyau.
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -3334,6 +3337,13 @@ components:
       manual: manuel
       none: Aucune
       waiting: En attente de stock +{percent} %
+    RepelRow:
+      title: Répulsif Fâchiste
+      inactive: Inactif
+      empty: En attente de stock
+      stock: '{n} en stock'
+      off: Off
+      auto: Auto (10 min)
   loginCalendar:
     Modal:
       title: Récompense du jour
@@ -3569,6 +3579,8 @@ components:
       notWorn: Pas portée par le Shlagémon actif.
       perLevel: +{n} point par niveau
       rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
+      repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
+      repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
   achievement:
     Item:
       claim: +{n}
@@ -4193,6 +4205,10 @@ data:
       name: Potion chromatique
       description: Inverse l'état shiny de n'importe quel Shlagémon.
       details: 'Choisis un Shlagémon pour basculer sa chroma : shiny devient terne, terne devient shiny.'
+    fachRepel:
+      name: Répulsif Fâchiste
+      description: Tient à distance les rois et reines contaminés pendant 10 minutes.
+      details: L'anomalie lance de temps en temps les rois et reines du jeu à tes trousses. Ce répulsif les tient à distance pendant 10 minutes. Les durées s'additionnent, et les potions automatiques peuvent le renouveler pour toi.
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.
@@ -6988,6 +7004,87 @@ data:
     merdant:
       name: Professeur Merdant
       description: Le savant du labo, contaminé par la maladie de l'espace. Il se bat comme un Shlagémon chromatique.
+  ambush:
+    pascal-proute:
+      before: "On est en direct sur Fâchisme TV ! Toi, la Résistance t'a envoyé ? Je n'ai pas un avis sur eux, j'en ai quatre, tous contre. Et t'es trop fort : c'est louche."
+      after: "Tu m'as battu, donc tu es le système. Je retourne sur le plateau : on dira que c'était un montage."
+      defeat: Je l'avais dit ! Les forts, il faut les surveiller. Surtout quand ils perdent chez moi. Coupez, on passe à la pub !
+    androu-tarte:
+      before: "Top Shlag ! L'Anomalie m'a ouvert les yeux : plus de niveaux, plus de limites. Ma formation « Hégémonie Alpha » est à 49,99 par mois. Toi, tu l'as déjà, l'hégémonie : tu me l'as piratée."
+      after: "Impossible. L'Anomalie m'avait tout promis. Je ne rembourse personne : c'est écrit dans mes conditions générales de vente."
+      defeat: Perdu ! Même hégémonique, tu n'es pas un alpha. Un alpha ne se fait pas dénoncer par la Résistance.
+    norman:
+      before: "Salut tout le monde ! Aujourd'hui, je teste le Fâchisme en direct. Spoiler : il m'a abonné de force. Et n'oublie pas de liker, ça évite la baston."
+      after: Ma vidéo « Je me fais battre par la Résistance » va faire douze millions de vues. Merci pour le contenu.
+      defeat: 'Perdu ! Je monte ça en trois minutes : « Il était trop fort, il a perdu quand même ». Lâche un pouce en partant.'
+    marine-lahaine:
+      before: Je ne suis pas fâchiste. Je suis dédiabolisée. Le Fâchisme est un parti comme les autres, avec une anomalie en plus. Vos papiers, et ceux de la Résistance.
+      after: "Ce n'est pas une défaite : c'est une victoire détournée. Les fonds, eux, on les retrouvera. Peut-être. Ce n'était pas moi."
+      defeat: "Merci d'être passé. Mon service d'ordre va vous raccompagner. Pas à la frontière : au Fâchisme. C'est plus près."
+    marcon:
+      before: Je ne suis ni fâchiste, ni résistant, bien au contraire. Je suis les deux, et en même temps. C'est une complexité que tu ne comprendras pas.
+      after: "Je prends acte de ta victoire. Et en même temps, je la réforme. Je t'ai écouté, hein : quatre minutes. J'en ai parlé quarante."
+      defeat: Perdre contre moi, c'est un cap. Le Fâchisme est la solution. Et en même temps, le problème. Traverse la rue.
+    siphanus:
+      before: "INFO : le Fâchisme te surveille, je le dis depuis trois vidéos. Mais le mieux, c'est que tu perdes, pour le suspense. Ça fait de la rétention."
+      after: "Tu m'as battu en direct, donc c'est un bug. Je m'excuse en story. Code promo SIPHANUS : -5 % sur la Résistance."
+      defeat: 'EXCLU : tu as perdu ! Vidéo de 45 minutes ce soir, miniature rouge, flèche jaune. Abonne-toi, ou le Fâchisme viendra.'
+    charles-manoir:
+      before: Tu entends la petite voix ? Elle vient du noyau. Elle dit « tout est connecté »... J'ai tout compris, et plus rien. Bienvenue dans mon trip fâché !
+      after: "Même mes discours tordus n'ont pas pesé : la Résistance plane plus haut que moi. Passe-moi le noyau, que je regarde."
+      defeat: "Wow... tu pues la loose ! Les vraies hallucinations, c'est maintenant : tu vas voir des Fâchés partout. C'est le but."
+    alice-cordonbleu:
+      before: Je me bats pour la sécurité de toutes les femmes. Y compris dans l'Anomalie. D'ailleurs, ton Shlagémon violet, il vient d'où ?
+      after: Je ne commenterai pas cette défaite. Le coupable est trop fort, ça ne colle pas avec mon discours.
+      defeat: 'Perdu ! Je lance une marche pour fêter ça : quatre femmes, trente types cagoulés. Du Fâchisme, mais pour votre protection.'
+    picassos:
+      before: "Je te prends dans ma période violette : le noyau m'a offert une seule couleur et je l'ai trouvée belle. Je te peins : un œil ici, le nez là-bas."
+      after: "Tu m'as vaincu. Je te peindrai tout de même perdant. En morceaux, et signé : le Fâchisme fait la cote."
+      defeat: "Ce n'est pas un œil au beurre noir : c'est ma période Anomalie. Elle est signée, ça vaut une fortune. Le noyau a déjà enchéri."
+    monique-cerisier:
+      before: Mon enfant, aide-moi à descendre ce sac. C'est lourd, c'est le noyau. Non, pas le noyau. Un sac, juste un sac. Et tu ne parles de la Résistance à personne, hein ?
+      after: Tu as gagné. Tu veux une part de gâteau avant de partir ? Il est violet, comme la cave. Non ? Tu as bien raison.
+      defeat: Oh, tu as perdu, mon petit. Remonte vite. Et ne dis à personne ce qu'il y avait dans le sac.
+    labbe-biere:
+      before: "Le Fâchisme est une œuvre charitable, mon enfant : on récupère tout. Tes meubles, tes Shlagémons, ta colère. On ne regarde que ce qu'on ne nous a pas donné."
+      after: Mon auréole... Elle est violette, maintenant. Personne ne savait. Enfin, tout le monde savait. Mais personne ne savait.
+      defeat: Va en paix, mon enfant. Et surtout, ne dis à personne ce qui s'est passé sur cette route. Ça gâcherait tant de bonnes œuvres.
+    jk-ralwing:
+      before: "Bonjour, tu es de la Résistance ? Réponds vite : j'écris mon 400e message sur le sujet aujourd'hui, et le Fâchisme est le seul à m'écouter. C'est bon signe."
+      after: "Battue par la Résistance ? Je crois aux dragons et aux balais volants, pas à ça. Je le dirai à mes 14 millions d'abonnés : on veut me faire taire !"
+      defeat: "Expelliarmus ! C'est ce que je dis à ceux qui me contredisent. Dans l'Anomalie, ça marche : tu as perdu."
+    donald-trompe:
+      before: Bienvenue dans mon trou, maintenant sans limites. J'ai bâti un mur autour du Fâchisme, et c'est la Résistance qui va le payer. Toi, trop fort ? Ça cache quelque chose. Une enquête, peut-être.
+      after: Je n'ai pas perdu. Le combat a été truqué, par la Résistance. Des grands gaillards sont venus me voir en pleurant. Beaucoup de gens, vraiment beaucoup.
+      defeat: Boum ! Tu as perdu, c'est énorme. Je taxe ta défaite à 200 %. Payée par toi, par ton hégémonie et par le Mexique.
+    glandhi:
+      before: "Je suis paix, je suis amour, je suis violet. Le noyau m'a dit : « la non-violence, c'est pour les autres ». Alors je me bats contre ma nature. Aide-moi."
+      after: Je suis paix... JE TE HAIS ! Pardon, c'est l'Anomalie. Je vais jeûner jusqu'à ce que tu t'excuses d'être si fort.
+      defeat: La non-violence, c'est pour les gens bien. Toi, tu as perdu, et je t'ai mis une baffe. Avec amour. Et avec le noyau.
+    thais-descufion:
+      before: "Les filles, la Résistance, ce n'est pas une carrière. Le Fâchisme, si : formation « Alpha Shlag », 97 € par mois, déjà vendue à ton Shlagémon. Il l'a mal lue."
+      after: "Battue... C'est un signe : je dois rester au foyer. Le foyer de Fâchisme, je veux dire. J'en parle à mes abonnés demain."
+      defeat: "Perdu ! Retourne à tes fourneaux. Pas moi : j'ai trois tournages cette semaine, tous sponsorisés par le noyau."
+    vladimir-putain:
+      before: Это не нападение. Это специальная операция против Сопротивления. На три дня.
+      after: Я не проиграл. Это был жест доброй воли. Ядро одобрило.
+      defeat: Ты проиграл. Не подходи к окнам. Ядро наблюдает.
+    elizabeth-homeless:
+      before: Bienvenue au Canyon-a-la-derp™, où une goutte de sueur prouve ta grandeur. Notre dernière technologie détecte le Fâchisme en 0,1 seconde. Elle ne marche pas encore, mais ça fait un super PowerPoint.
+      after: "Incroyable, tu as survécu à mon noyau 100 % inefficace. Je lève 80 millions : « il a battu l'Anomalie »."
+      defeat: 'Échec critique détecté. Rassure-toi : avec un bon PowerPoint, la Résistance peut faire croire que tu as gagné.'
+    bouba:
+      before: Wesh. Bouba te parle depuis Los Angeles, et depuis le noyau. Une seule défaite et je tweete sur toi. Cent fois par jour. Mes fans fâchés feront le reste.
+      after: Bouba a perdu ? Je me retire. Je tweete juste que c'était un test. Pendant des années.
+      defeat: Bouba a gagné. Bouba est un justicier. Bouba ouvre une enquête sur toi, avec six millions de fâchés.
+    etron-muscle:
+      before: Bienvenue sur X, rebaptisé Fâchisme. Liberté d'expression TOTALE, sauf pour la Résistance, que je masque. Ce n'est pas de la censure, c'est de l'optimisation.
+      after: "Ce n'était pas une défaite : c'était un test de charge. Je salue ta victoire. Comment ça, « pas comme ça » ?"
+      defeat: "Ton Shlagémon n'était pas KO : il était en télétravail. Viré. Pour revenir, c'est 8 € par mois. Le noyau prend 30 %."
+    elisabeth-borgne:
+      before: Je prends note de votre hégémonie. Dans le cadre de ce combat, votre défaite est nécessaire. Le Fâchisme est une réforme comme une autre. Il n'y aura pas de débat.
+      after: "Vous m'avez battue. Je prends note. Mais j'ai un 49.3 en réserve : le combat est réputé nul et non avenu."
+      defeat: Votre défaite est actée. Vous farmerez deux ans de plus. Sans vote. 49.3.
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -7201,6 +7298,10 @@ stores:
   fatigue:
     exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Un tour « Au Veau Couché » lui ferait du bien."
     rested: '{name} a bien dormi et reprend du service.'
+  ambush:
+    used: Répulsif Fâchiste actif, 10 minutes de tranquillité.
+    renewed: Répulsif Fâchiste renouvelé ({left} en stock).
+    empty: 'Plus de Répulsif Fâchiste en stock : le renouvellement automatique est coupé.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

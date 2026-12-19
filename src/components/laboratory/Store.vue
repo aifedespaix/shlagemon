@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { fachRepel } from '~/data/items/fachRepel'
 import { masterShlageball } from '~/data/items/shlageball'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
@@ -22,6 +23,21 @@ const k = 'components.laboratory.Store'
 
 const QUANTITIES = [1, 5, 10, 25] as const
 const qty = ref<(typeof QUANTITIES)[number]>(1)
+
+const ambush = useAmbushStore()
+const repelQty = ref<(typeof QUANTITIES)[number]>(1)
+const repelOwned = computed(() => inventory.items[fachRepel.id] ?? 0)
+const repelTotal = computed(() => (fachRepel.price ?? 0) * repelQty.value)
+
+function buyRepel() {
+  if (game.shlagpur < repelTotal.value)
+    return
+  game.addShlagpur(-repelTotal.value)
+  inventory.add(fachRepel.id, repelQty.value)
+  // Premier achat : l'entrée « auto » apparaît dans les potions actives.
+  ambush.unlock()
+  toast.success(t(`${k}.repelBought`, { n: repelQty.value }), { category: 'money', level: 0 })
+}
 
 const owned = computed(() => inventory.items[masterShlageball.id] ?? 0)
 const total = computed(() => masterPrice.value * qty.value)
@@ -120,6 +136,35 @@ function upgrade() {
             · {{ t(`${k}.perLevel`, { n: BELT_POINTS_PER_LEVEL }) }}
           </p>
         </template>
+      </section>
+
+      <section class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900">
+        <div class="flex items-center gap-3">
+          <ItemVisual :item="fachRepel" class="h-10 w-10" />
+          <div class="min-w-0 flex-1">
+            <b>{{ t(fachRepel.name) }}</b>
+            <p class="text-xs opacity-70">
+              {{ t(`${k}.repelHint`) }}
+            </p>
+          </div>
+          <span class="text-xs opacity-70">{{ t(`${k}.owned`, { n: repelOwned }) }}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            v-for="n in QUANTITIES"
+            :key="n"
+            type="button"
+            class="min-h-9 min-w-12 border rounded-lg px-3 text-sm font-semibold transition"
+            :class="repelQty === n ? 'border-brand bg-brand text-brand-on' : 'border-slate-300 dark:border-white/20 hover:border-brand'"
+            :aria-pressed="repelQty === n"
+            @click="repelQty = n"
+          >
+            ×{{ n }}
+          </button>
+          <UiButton class="ml-auto" type="valid" :disabled="game.shlagpur < repelTotal" @click="buyRepel">
+            {{ t(`${k}.buy`, { price: fmt(repelTotal) }) }}
+          </UiButton>
+        </div>
       </section>
 
       <p class="text-xs opacity-70">
