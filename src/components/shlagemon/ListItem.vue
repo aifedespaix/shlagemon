@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CardState, StateChip } from './StateChips.vue'
 import type { DexSort } from '~/stores/dexFilter'
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
@@ -94,16 +95,82 @@ const metric = computed<{ kind: 'rarity' | 'text', text: string }>(() => {
   }
 })
 
+/**
+ * Un seul cadre par carte : le plus fort des états cumulés l'emporte
+ * (principal > nouveau > multi-EXP > légendaire > occupé). Les autres restent
+ * visibles par leurs pastilles, jamais par la couleur seule.
+ */
+const frame = computed<CardState | null>(() => {
+  if (_props.isActive)
+    return 'principal'
+  if (_props.isHighlighted || shouldHighlight.value)
+    return 'new'
+  if (isMultiExp.value)
+    return 'multi'
+  if (isLegendary.value)
+    return 'legend'
+  return _props.mon.busy ? 'busy' : null
+})
+
+/** Liseré épais en haut de la carte (pseudo-élément, pour survivre à l'animation « nouveau »). */
+const STRIP = 'before:pointer-events-none before:absolute before:-left-0.5 before:-right-0.5 before:-top-0.5 before:h-1.5 before:rounded-t-lg before:content-[\'\']'
+
+const FRAMES: Record<CardState, string> = {
+  principal: `!border-sky-600 dark:!border-sky-400 !ring-[3px] !ring-sky-600/30 dark:!ring-sky-400/30 !bg-sky-500/5 ${STRIP} before:bg-sky-600 dark:before:bg-sky-400`,
+  new: `!border-emerald-600/60 dark:!border-emerald-400/60 !ring-0 !bg-emerald-500/5 ${STRIP} before:bg-emerald-600 dark:before:bg-emerald-400`,
+  multi: `!border-pink-600/60 dark:!border-pink-400/60 !ring-0 ${STRIP} before:bg-pink-600 dark:before:bg-pink-400`,
+  legend: '!border-yellow-600 dark:!border-amber-400 !ring-0 bg-gradient-to-r from-yellow-600/15 dark:from-amber-400/15 to-transparent',
+  busy: `!border-slate-500/60 dark:!border-slate-400/60 !ring-0 ${STRIP} before:bg-slate-500 dark:before:bg-slate-400 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgb(100_116_139/0.12)_6px_7px)]`,
+}
+
 const itemClass = computed(() => {
-  const { isActive, isHighlighted } = _props
+  // Bordure de 2 px en toute circonstance : le cadre ne décale jamais le contenu.
+  const base = '!border-2'
+  return frame.value
+    ? `${base} ${FRAMES[frame.value]}`
+    : `${base} border-gray-300 dark:border-gray-700`
+})
 
-  const conditions: [boolean, string][] = [
-    [isActive, 'bg-sky-500/10 border-sky-500 ring-2 ring-sky-400'],
-    [isHighlighted, 'bg-sky-400/10 border-sky-400 ring-2 ring-sky-300'],
-    [isLegendary.value, 'border-amber-500 bg-gradient-to-r from-amber-500/15 to-transparent'],
-  ]
-
-  return conditions.find(([cond]) => cond)?.[1] ?? 'border-gray-300 dark:border-gray-700'
+/** Pastilles : un signal par état cumulé, dans l'ordre de priorité du cadre. */
+const chips = computed<StateChip[]>(() => {
+  const k = 'components.shlagemon.ListItem'
+  const out: StateChip[] = []
+  if (_props.isActive) {
+    out.push({
+      state: 'principal',
+      label: t(`${k}.principal`),
+      icon: 'i-carbon-checkmark',
+    })
+  }
+  if (shouldHighlight.value) {
+    out.push({
+      state: 'new',
+      label: t(`${k}.new`),
+      text: t(`${k}.new`),
+    })
+  }
+  if (isMultiExp.value) {
+    out.push({
+      state: 'multi',
+      label: t(multiExpItem.name),
+      icon: multiExpItem.icon,
+    })
+  }
+  if (isLegendary.value) {
+    out.push({
+      state: 'legend',
+      label: t(`${k}.legendary`),
+      icon: 'i-mdi:crown',
+    })
+  }
+  if (_props.mon.busy && _props.layout === 'grid') {
+    out.push({
+      state: 'busy',
+      label: t(`${k}.busy`),
+      icon: 'i-carbon-hourglass',
+    })
+  }
+  return out
 })
 
 function onActivate() {
@@ -161,17 +228,7 @@ function onActivate() {
     <div class="min-w-0 flex flex-1 flex-col gap-1 leading-tight">
       <div class="flex items-center gap-1 text-[15px] font-semibold">
         <span class="truncate">{{ t(mon.base.name) }}</span>
-        <span
-          v-if="mon.isNew"
-          class="shrink-0 rounded bg-brand px-1 text-[9px] text-brand-on font-extrabold leading-4 tracking-wide uppercase"
-        >{{ t('components.shlagemon.ListItem.new') }}</span>
-        <span
-          v-if="isLegendary"
-          class="text-amber-500 dark:text-amber-400"
-          :aria-label="t('components.shlagemon.ListItem.legendary')"
-        >
-          <div class="i-carbon-crown inline-block align-middle text-base" />
-        </span>
+        <ShlagemonStateChips :chips="chips" />
         <span
           v-if="mon.rarityFollowsLevel"
           v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
@@ -199,18 +256,10 @@ function onActivate() {
         />
         <!-- Équipement, Multi-EXP, implants : à la suite des types -->
         <span
-          v-if="item || isMultiExp || implants"
+          v-if="item || implants"
           class="ml-0.5 flex shrink-0 items-center gap-1"
         >
           <InventoryWearableItemIcon v-if="item" :item="item!" class="h-4 w-4" />
-          <span
-            v-if="isMultiExp"
-            v-tooltip="t(multiExpItem.name)"
-            :class="[multiExpItem.icon, multiExpItem.iconClass]"
-            class="h-4 w-4"
-            role="img"
-            :aria-label="t(multiExpItem.name)"
-          />
           <span
             v-if="implants"
             v-tooltip="t('components.shlagemon.ListItem.implants', { n: implants })"
@@ -294,9 +343,7 @@ function onActivate() {
         >
           <div class="i-carbon-star-filled" />
         </span>
-        <span v-if="isLegendary" class="rounded-md bg-white px-0.5 text-sm text-amber-500 leading-4 dark:bg-gray-900" :aria-label="t('components.shlagemon.ListItem.legendary')">
-          <div class="i-carbon-crown" />
-        </span>
+        <ShlagemonStateChips :chips="chips" />
         <span
           v-if="mon.rarityFollowsLevel"
           v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
@@ -324,10 +371,6 @@ function onActivate() {
     </div>
     <div class="flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
       <span class="truncate">{{ t(mon.base.name) }}</span>
-      <span
-        v-if="mon.isNew"
-        class="shrink-0 rounded bg-brand px-1 text-[9px] text-brand-on font-extrabold leading-4 tracking-wide uppercase"
-      >{{ t('components.shlagemon.ListItem.new') }}</span>
     </div>
     <MultiExpHints v-if="showLineage" :mon="mon" class="justify-center" />
     <div class="flex flex-wrap items-center justify-center gap-1">
@@ -337,16 +380,8 @@ function onActivate() {
         :value="type"
       />
     </div>
-    <div v-if="item || isMultiExp || implants" class="flex items-center justify-center gap-1.5">
+    <div v-if="item || implants" class="flex items-center justify-center gap-1.5">
       <InventoryWearableItemIcon v-if="item" :item="item!" class="h-4 w-4" />
-      <span
-        v-if="isMultiExp"
-        v-tooltip="t(multiExpItem.name)"
-        :class="[multiExpItem.icon, multiExpItem.iconClass]"
-        class="h-4 w-4"
-        role="img"
-        :aria-label="t(multiExpItem.name)"
-      />
       <span
         v-if="implants"
         v-tooltip="t('components.shlagemon.ListItem.implants', { n: implants })"

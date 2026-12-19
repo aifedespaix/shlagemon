@@ -49,7 +49,7 @@ function openManage() {
   <div v-if="store.unlocked" class="action">
     <template v-if="isMember">
       <span class="flex items-center gap-2">
-        <span :class="[multiExpItem.icon]" class="text-xl text-brand" aria-hidden="true" />
+        <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-xl" aria-hidden="true" />
         <span class="font-semibold">{{ t('components.multiExp.DetailAction.member') }}</span>
       </span>
       <UiButton
@@ -76,7 +76,7 @@ function openManage() {
       @click="onAdd"
     >
       <span class="relative inline-flex">
-        <span :class="[multiExpItem.icon]" class="text-2xl text-brand" aria-hidden="true" />
+        <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-2xl" aria-hidden="true" />
         <span class="plus" aria-hidden="true"><span class="i-carbon:add" /></span>
       </span>
       <span class="flex flex-1 flex-col text-left leading-tight">

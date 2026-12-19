@@ -22,8 +22,8 @@ const free = computed(() => Math.max(0, store.slots - store.members.length))
       v-tooltip="t('components.multiExp.Badges.active', { n: active })"
       class="inline-flex items-center rounded-full"
       :class="corner
-        ? 'pointer-events-none absolute right-0.5 top-0.5 h-3 min-w-3 justify-center bg-[rgb(var(--brand-600))] px-0.5 text-[8px] leading-3 text-white'
-        : 'gap-0.5 bg-[rgb(var(--brand-600)/0.15)] px-1.5 py-0.5 text-[rgb(var(--brand-700))] dark:bg-[rgb(var(--brand-400)/0.25)] dark:text-[rgb(var(--brand-200))]'"
+        ? 'pointer-events-none absolute right-0.5 top-0.5 h-3 min-w-3 justify-center bg-pink-600 px-0.5 text-[8px] leading-3 text-white dark:bg-pink-400 dark:text-slate-900'
+        : 'gap-0.5 bg-pink-600/15 px-1.5 py-0.5 text-pink-700 dark:bg-pink-400/25 dark:text-pink-200'"
       :aria-label="t('components.multiExp.Badges.active', { n: active })"
       role="img"
     >

@@ -1,5 +1,6 @@
 fr:
   new: Nouveau
+  principal: Principal
   levelShort: Nv
   rarity: Rareté
   attack: ATQ
@@ -13,6 +14,7 @@ fr:
   odorElixirLabel: 'Élixir d''odeur'
 en:
   new: New
+  principal: Active
   levelShort: Lv
   rarity: Rarity
   attack: ATK

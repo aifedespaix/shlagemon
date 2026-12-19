@@ -2159,6 +2159,7 @@ components:
       legendary: Légendaire
       implants: "{n} niveaux d'implants (Giga-Usine)"
       xp: Expérience
+      principal: Principal
       new: Nouveau
       levelShort: Nv
       rarity: Rareté

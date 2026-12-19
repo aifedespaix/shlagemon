@@ -2152,6 +2152,7 @@ components:
       legendary: Legendary
       implants: '{n} implant levels (Gigafactory)'
       xp: Experience
+      principal: Active
       new: New
       levelShort: Lv
       rarity: Rarity

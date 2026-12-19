@@ -381,7 +381,7 @@ export const multiExp: Item = {
   currency: 'shlagidiamond',
   category: 'utilitaire',
   icon: 'i-game-icons:three-friends',
-  iconClass: 'text-orange-500 dark:text-orange-300',
+  iconClass: 'text-pink-600 dark:text-pink-400',
   unique: true,
   detailsParams: { percent: 50 },
 }
