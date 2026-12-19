@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { AwayKind } from './AwayOverlay.vue'
 import type { CardState, StateChip } from './StateChips.vue'
 import type { DexSort } from '~/stores/dexFilter'
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp as multiExpItem, odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
+import { EXHAUSTION_MS, exhaustionRemainingMs, FATIGUE_MAX, FATIGUE_REST_PER_MIN, fatigueOf, formatRemaining, REST_SPEEDUP } from '~/utils/fatigue'
 import { implantTotal } from '~/utils/implants'
 
 const _props = defineProps({
@@ -26,13 +28,81 @@ const emit = defineEmits(['click', 'activate'])
 const MAX_LEVEL = computed(() => useAnomalyStore().maxLevel)
 const { t, locale } = useI18n()
 const { describe: describeActivity } = useShlagemonActivity()
-const activity = computed(() => _props.mon.busy
-  ? describeActivity(_props.mon)
-  : null)
+const fatigueStore = useFatigueStore()
+const activity = computed(() => {
+  // Lire l'horloge réactive : le temps restant se met à jour sans recharger.
+  void fatigueStore.now
+  return _props.mon.busy && !_props.mon.resting
+    ? describeActivity(_props.mon)
+    : null
+})
 const activityTip = computed(() => activity.value?.text ?? '')
 const multiExpStore = useMultiExpStore()
 /** Le Shlagémon partage l'XP via le Multi-EXP : affiché comme un objet équipé. */
-const fatigueStore = useFatigueStore()
+
+/**
+ * Carte « absente » : au repos, épuisée ou occupée. Elle est grisée, la progression
+ * remplit son fond et un message centré dit où en est le Shlagémon.
+ */
+const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string, progress: number } | null>(() => {
+  const k = 'components.shlagemon.ListItem.away'
+  const mon = _props.mon
+  const now = fatigueStore.now
+  const remaining = (ms: number) => t(`${k}.remaining`, {
+    time: formatRemaining(ms),
+  })
+  if (mon.resting) {
+    const fatigue = fatigueOf(mon, now)
+    const ms = mon.exhaustedUntil
+      ? exhaustionRemainingMs(mon, now)
+      : (fatigue / FATIGUE_REST_PER_MIN) * 60_000
+    const progress = mon.exhaustedUntil
+      ? 1 - ms / (EXHAUSTION_MS / REST_SPEEDUP)
+      : 1 - fatigue / FATIGUE_MAX
+    return {
+      kind: 'rest',
+      icon: 'i-mdi:bed',
+      title: t(`${k}.rest`),
+      sub: remaining(ms),
+      progress,
+    }
+  }
+  if (activity.value) {
+    const a = activity.value
+    const kind = ['expedition', 'dojo', 'breeding'].includes(a.kind)
+      ? a.kind
+      : 'unknown'
+    return {
+      kind: 'activity',
+      icon: 'i-carbon-hourglass',
+      title: t(`${k}.${kind}`),
+      sub: a.ready
+        ? t(`${k}.ready`)
+        : a.remainingMs > 0
+          ? remaining(a.remainingMs)
+          : '',
+      progress: a.progress,
+    }
+  }
+  if (fatigueStore.exhausted(mon)) {
+    const ms = exhaustionRemainingMs(mon, now)
+    return {
+      kind: 'exhausted',
+      icon: 'i-mdi:sleep',
+      title: t(`${k}.exhausted`),
+      sub: remaining(ms),
+      progress: 1 - ms / EXHAUSTION_MS,
+    }
+  }
+  return null
+})
+
+const AWAY_BORDERS: Record<AwayKind, string> = {
+  activity: '!border-sky-600 dark:!border-sky-400',
+  rest: '!border-pink-600 dark:!border-pink-400',
+  exhausted: '!border-red-600 dark:!border-red-400',
+}
+
 const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMember(_props.mon.id))
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
@@ -127,6 +197,9 @@ const FRAMES: Record<CardState, string> = {
 const itemClass = computed(() => {
   // Bordure de 2 px en toute circonstance : le cadre ne décale jamais le contenu.
   const base = '!border-2'
+  // Absente : la couleur de l'absence prime sur le cadre (le voile grise le reste).
+  if (away.value)
+    return `${base} ${AWAY_BORDERS[away.value.kind]} !opacity-100 !saturate-100`
   return frame.value
     ? `${base} ${FRAMES[frame.value]}`
     : `${base} border-gray-300 dark:border-gray-700`
@@ -171,13 +244,6 @@ const chips = computed<StateChip[]>(() => {
       icon: 'i-mdi:sleep-off',
     })
   }
-  if (_props.mon.busy && _props.layout === 'grid') {
-    out.push({
-      state: 'busy',
-      label: t(`${k}.busy`),
-      icon: 'i-carbon-hourglass',
-    })
-  }
   return out
 })
 
@@ -203,6 +269,7 @@ function onActivate() {
     @contextmenu.stop.prevent="onActivate"
     @keydown.enter.space.prevent="() => emit('click')"
   >
+    <ShlagemonAwayOverlay v-if="away" v-bind="away" />
     <!-- Barre d'XP plate, en retrait des bordures pour ne pas se confondre avec elles -->
     <div
       class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 h-1 overflow-hidden rounded-full bg-violet-500/20 dark:bg-white/15"
@@ -221,7 +288,6 @@ function onActivate() {
           :alt="t(mon.base.name)"
           :shiny="mon.isShiny"
           class="h-full w-full rounded object-contain transition-opacity"
-          :class="{ 'opacity-50': mon.busy }"
         />
         <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute -bottom-0.5 -left-0.5" />
         <span
@@ -246,16 +312,7 @@ function onActivate() {
           <div class="inline-block align-middle text-base" :class="[odorElixir.icon, odorElixir.iconClass]" />
         </span>
       </div>
-      <!-- Occupé : une ligne de statut à la place des types (le détail reste lisible) -->
-      <div
-        v-if="mon.busy"
-        class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300"
-      >
-        <UiHourglass :animated="true" class="h-3.5 w-3.5 shrink-0" />
-        <span class="truncate">{{ activity?.title ?? t('components.shlagemon.ListItem.busy') }}</span>
-        <b v-if="activity?.detail" class="shrink-0 text-brand-ink">{{ activity.detail }}</b>
-      </div>
-      <div v-else class="min-w-0 flex items-center gap-1 overflow-hidden">
+      <div class="min-w-0 flex items-center gap-1 overflow-hidden">
         <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
         <ShlagemonTypeIcon
           v-for="type in mon.base.types"
@@ -316,7 +373,7 @@ function onActivate() {
     :tabindex="locked || disabled ? -1 : 0"
     class="dex-grid-item relative min-w-0 flex flex-col items-stretch gap-1 border rounded-lg bg-white px-2 pb-3.5 pt-2 text-center shadow-sm outline-none transition-all duration-150 active:scale-100 hover:scale-[1.02] dark:bg-gray-900/70 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-brand-400"
     :class="[
-      locked || disabled ? `${mon.busy ? '' : 'pointer-events-none'} opacity-50 saturate-0` : '',
+      locked || disabled ? `${mon.busy || away ? '' : 'pointer-events-none'} opacity-50 saturate-0` : '',
       itemClass,
       shouldHighlight ? 'animate-highlight' : '',
     ]"
@@ -330,7 +387,6 @@ function onActivate() {
         :alt="t(mon.base.name)"
         :shiny="mon.isShiny"
         class="h-full w-full object-contain transition-opacity"
-        :class="{ 'opacity-50': mon.busy }"
       />
       <span class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
         {{ t('components.shlagemon.ListItem.levelShort') }} {{ mon.lvl }}
@@ -369,13 +425,6 @@ function onActivate() {
         :aria-label="`${t('components.shlagemon.ListItem.rarity')} ${mon.rarity}`"
       >{{ mon.rarity }}</span>
       <span v-else class="pointer-events-none absolute bottom-1 left-1 rounded-full bg-white px-1.5 text-[11px] font-bold leading-4 tabular-nums dark:bg-gray-900">{{ metric.text }}</span>
-      <!-- Occupé : pastille de statut sur le sprite estompé -->
-      <div v-if="mon.busy" class="pointer-events-none absolute inset-x-1 bottom-1 flex justify-center">
-        <span class="max-w-full flex items-center gap-1 border border-gray-300 rounded-full bg-white px-2 text-[11px] font-bold leading-5 dark:border-gray-700 dark:bg-gray-900">
-          <UiHourglass :animated="true" class="h-3 w-3 shrink-0" />
-          <span class="truncate">{{ activity?.detail || t('components.shlagemon.ListItem.busy') }}</span>
-        </span>
-      </div>
     </div>
     <div class="flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
       <span class="truncate">{{ t(mon.base.name) }}</span>
@@ -409,6 +458,7 @@ function onActivate() {
     >
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
+    <ShlagemonAwayOverlay v-if="away" v-bind="away" />
   </button>
 </template>
 

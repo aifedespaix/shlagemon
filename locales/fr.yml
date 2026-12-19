@@ -2208,6 +2208,15 @@ components:
       odorElixir: "Élixir d'odeur : sa rareté suit son niveau"
       odorElixirLabel: Élixir d'odeur
       exhausted: Épuisé (attaque ÷10, plus d'XP multi-EXP)
+      away:
+        expedition: En expédition
+        dojo: Au dojo
+        breeding: Au poulailler
+        unknown: Occupé
+        rest: À l'auberge
+        exhausted: Épuisé
+        remaining: Reste {time}
+        ready: Terminé, à récupérer
     Stats:
       view: Voir la statistique
     XpBar:

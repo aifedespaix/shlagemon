@@ -2201,6 +2201,15 @@ components:
       odorElixir: 'Odor Elixir: its rarity follows its level'
       odorElixirLabel: Odor Elixir
       exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
+      away:
+        expedition: On expedition
+        dojo: At the dojo
+        breeding: At the coop
+        unknown: Busy
+        rest: At the inn
+        exhausted: Exhausted
+        remaining: '{time} left'
+        ready: Done, ready to collect
     Stats:
       view: View statistic
     XpBar:

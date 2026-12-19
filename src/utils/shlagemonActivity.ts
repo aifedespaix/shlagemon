@@ -9,13 +9,15 @@ export interface ShlagemonActivity {
   ready: boolean
   /** Temps restant en ms (0 si terminé ou inconnu). */
   remainingMs: number
+  /** Avancement de 0 à 1 (1 si terminé ; 0 si le début est inconnu). */
+  progress: number
   /** Expédition : mission choisie. */
   mission?: ExpeditionMissionId
   /** Dojo : points de rareté visés. */
   targetRarity?: number
 }
 
-interface TimedJob { endsAt: number, status?: 'running' | 'completed' }
+interface TimedJob { endsAt: number, startedAt?: number, status?: 'running' | 'completed' }
 
 export interface ActivitySources {
   expeditions: readonly (TimedJob & { monIds: string[], mission: ExpeditionMissionId })[]
@@ -26,7 +28,16 @@ export interface ActivitySources {
 
 function timing(job: TimedJob, now: number) {
   const remainingMs = Math.max(0, job.endsAt - now)
-  return { ready: job.status === 'completed' || remainingMs === 0, remainingMs }
+  const ready = job.status === 'completed' || remainingMs === 0
+  const total = job.startedAt === undefined
+    ? 0
+    : job.endsAt - job.startedAt
+  const progress = ready
+    ? 1
+    : total > 0
+      ? Math.min(1, Math.max(0, 1 - remainingMs / total))
+      : 0
+  return { ready, remainingMs, progress }
 }
 
 /**
@@ -63,5 +74,10 @@ export function resolveShlagemonActivity(monId: string, busy: boolean | undefine
       ...timing(breeding, src.now),
     }
   }
-  return { kind: 'unknown', ready: false, remainingMs: 0 }
+  return {
+    kind: 'unknown',
+    ready: false,
+    remainingMs: 0,
+    progress: 0,
+  }
 }

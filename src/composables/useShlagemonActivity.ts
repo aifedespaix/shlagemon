@@ -12,7 +12,7 @@ export function useShlagemonActivity() {
   const dojo = useDojoStore()
   const breeding = useBreedingStore()
 
-  function describe(mon: Pick<DexShlagemon, 'id' | 'busy'>): { kind: string, title: string, detail: string, text: string } | null {
+  function describe(mon: Pick<DexShlagemon, 'id' | 'busy'>): { kind: string, title: string, detail: string, text: string, ready: boolean, remainingMs: number, progress: number } | null {
     const a = resolveShlagemonActivity(mon.id, mon.busy, {
       expeditions: expeditions.expeditions,
       dojoJobs: dojo.byMonId,
@@ -46,6 +46,9 @@ export function useShlagemonActivity() {
       kind: a.kind,
       title,
       detail,
+      ready: a.ready,
+      remainingMs: a.remainingMs,
+      progress: a.progress,
       text: detail
         ? `${title}. ${detail}`
         : title,
