@@ -7,6 +7,7 @@ import type { BattleRewardEvent } from '~/stores/battleFeedback'
  */
 const feedback = useBattleFeedbackStore()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const { entries, push } = useTimedEntries<Omit<BattleRewardEvent, 'id'>>(1300, 3)
 
 const dex = useShlagedexStore()
@@ -32,15 +33,15 @@ watch(() => feedback.lastReward, (reward) => {
       class="reward-pop absolute flex flex-col items-center gap-0.5 text-base font-black"
     >
       <span v-if="reward.coins > 0" class="reward-line flex items-center gap-1 text-amber-400">
-        +{{ reward.coins.toLocaleString() }}
+        +<UiNum :value="reward.coins" />
         <IconShlagidolar class="h-5 w-5" />
       </span>
       <span v-if="reward.shlagpur > 0" class="reward-line flex items-center gap-1 text-fuchsia-300">
-        +{{ reward.shlagpur.toLocaleString() }}
+        +<UiNum :value="reward.shlagpur" />
         <IconShlagpur class="h-5 w-5" />
       </span>
       <span v-if="reward.xp > 0" class="reward-line text-sm text-brand-ink">
-        {{ t('components.battle.RewardPops.xp', { n: reward.xp.toLocaleString() }) }}
+        {{ t('components.battle.RewardPops.xp', { n: fmt(reward.xp) }) }}
       </span>
     </div>
     <div

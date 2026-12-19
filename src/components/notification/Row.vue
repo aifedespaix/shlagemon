@@ -34,7 +34,7 @@ const actionIcon = computed(() => props.entry.action?.kind === 'travel'
     <div class="min-w-0 flex-1">
       <div class="flex items-baseline gap-1.5">
         <span class="n-cat truncate text-[11px] font-bold">{{ category }}</span>
-        <span v-if="entry.count > 1" class="rounded-full bg-gray-100 px-1.5 text-[11px] text-gray-600 tabular-nums dark:bg-gray-800 dark:text-gray-300">×{{ entry.count }}</span>
+        <span v-if="entry.count > 1" class="rounded-full bg-gray-100 px-1.5 text-[11px] text-gray-600 tabular-nums dark:bg-gray-800 dark:text-gray-300">×<UiNum :value="entry.count" /></span>
         <span v-if="entry.pinned" class="i-carbon-pin-filled text-xs text-gray-500" :aria-label="t('components.notification.Panel.pinned')" />
         <time class="ml-auto shrink-0 text-[11px] text-gray-500 tabular-nums dark:text-gray-400" :datetime="new Date(entry.at).toISOString()">{{ when(entry.at) }}</time>
       </div>

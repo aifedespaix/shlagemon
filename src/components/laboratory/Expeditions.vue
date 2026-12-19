@@ -153,7 +153,7 @@ function launch() {
         </span>
         <span class="flex flex-wrap items-center justify-between gap-2">
           <span class="flex gap-1.5 text-xs font-semibold">
-            <span class="rounded bg-violet-100 px-1.5 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ expeditionMissions[id].shlagpur }} ShlagPur</span>
+            <span class="rounded bg-violet-100 px-1.5 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300"><UiNum :value="expeditionMissions[id].shlagpur" /> ShlagPur</span>
             <span class="rounded bg-violet-100 px-1.5 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ t(`${k}.box.${expeditionMissions[id].box}`) }}</span>
           </span>
           <span v-if="!canStaff(id)" class="text-xs text-red-600 font-semibold dark:text-red-400">{{ t(`${k}.nobody`) }}</span>
@@ -165,7 +165,7 @@ function launch() {
       <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
         <span class="rounded bg-slate-100 px-2 py-0.5 dark:bg-white/10">{{ durationLabel(mission.durationMs) }}</span>
         <span class="rounded bg-violet-100 px-2 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
-          {{ shlagpur }} ShlagPur<template v-if="weekly"> (+50 %)</template>
+          <UiNum :value="shlagpur" /> ShlagPur<template v-if="weekly"> (+50 %)</template>
         </span>
         <span class="rounded bg-violet-100 px-2 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ t(`${k}.box.${mission.box}`) }}</span>
       </div>

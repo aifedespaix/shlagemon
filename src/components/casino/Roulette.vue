@@ -16,6 +16,7 @@ const emit = defineEmits<{ (e: 'result', payload: { bet: number, payout: number 
 const casino = useCasinoStore()
 const sfx = usePcSfx()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 
 const STEP = 360 / WHEEL_ORDER.length
 const bets = ref<Bets>({})
@@ -262,7 +263,7 @@ function numCls(n: string) {
         </p>
       </div>
       <p class="self-start text-xs opacity-80 lg:self-auto">
-        {{ t('components.casino.Roulette.balance', { n: shown.toLocaleString() }) }}
+        {{ t('components.casino.Roulette.balance', { n: fmt(shown) }) }}
       </p>
     </div>
 

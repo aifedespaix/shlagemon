@@ -324,6 +324,7 @@ declare module 'vue' {
     UiLoader: typeof import('./components/ui/Loader.vue')['default']
     UiModal: typeof import('./components/ui/Modal.vue')['default']
     UiNavigationButton: typeof import('./components/ui/NavigationButton.vue')['default']
+    UiNum: typeof import('./components/ui/Num.vue')['default']
     UiNumberInput: typeof import('./components/ui/NumberInput.vue')['default']
     UiPanelWrapper: typeof import('./components/ui/PanelWrapper.vue')['default']
     UiPictureImage: typeof import('./components/ui/PictureImage.vue')['default']

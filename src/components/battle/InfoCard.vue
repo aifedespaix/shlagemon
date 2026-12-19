@@ -166,7 +166,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
         <div v-if="!capture" class="body">
           <span class="hp">
             <small>{{ t('components.battle.InfoCard.hp') }}</small>
-            <b><UiAnimatedNumber :value="hp" />/{{ maxHp.toLocaleString() }}</b>
+            <b><UiAnimatedNumber :value="hp" />/<UiNum :value="maxHp" /></b>
           </span>
           <div class="row chips">
             <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />

@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
       @animationend="onAnimEnd(f.id)"
       @animationcancel="onAnimEnd(f.id)"
     >
-      {{ f.kind === 'damage' ? '-' : '+' }}{{ f.amount.toLocaleString() }}
+      {{ f.kind === 'damage' ? '-' : '+' }}<UiNum :value="f.amount" />
     </div>
   </TransitionGroup>
 </template>

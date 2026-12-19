@@ -9,8 +9,8 @@ type FormatterOptions = Intl.NumberFormatOptions & { roundingMode?: string }
 
 const cache = new Map<string, Intl.NumberFormat>()
 
-function getFormatter(locale: string | undefined, compact: boolean) {
-  const key = `${locale ?? ''}|${compact}`
+function getFormatter(locale: string | undefined, compact: boolean, digits = 0) {
+  const key = `${locale ?? ''}|${compact}|${digits}`
   let fmt = cache.get(key)
   if (!fmt) {
     const options: FormatterOptions = compact
@@ -20,18 +20,19 @@ function getFormatter(locale: string | undefined, compact: boolean) {
           maximumFractionDigits: 1,
           roundingMode: 'trunc',
         }
-      : { maximumFractionDigits: 0 }
+      : { minimumFractionDigits: digits, maximumFractionDigits: digits }
     fmt = new Intl.NumberFormat(locale, options)
     cache.set(key, fmt)
   }
   return fmt
 }
 
-export function formatCompact(value: number, locale?: string): string {
+/** `fractionDigits` ne s'applique qu'aux nombres sous le seuil de compaction. */
+export function formatCompact(value: number, locale?: string, fractionDigits = 0): string {
   if (!Number.isFinite(value))
     return String(value)
   const compact = Math.abs(value) >= COMPACT_FROM
-  return getFormatter(locale, compact).format(value)
+  return getFormatter(locale, compact, fractionDigits).format(value)
 }
 
 /** Valeur exacte, avec séparateurs de milliers de la locale. */
@@ -40,4 +41,9 @@ export function formatExact(value: number, locale?: string, fractionDigits = 0):
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
   }).format(value)
+}
+
+/** Vrai si `formatCompact` abrège ce nombre (donc qu'une infobulle exacte est utile). */
+export function isCompacted(value: number): boolean {
+  return Number.isFinite(value) && Math.abs(value) >= COMPACT_FROM
 }

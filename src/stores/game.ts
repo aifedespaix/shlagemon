@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { formatCompact } from '~/utils/formatCompact'
+
+const fmtAmount = (n: number) => formatCompact(n, i18n.global.locale.value)
 
 export const useGameStore = defineStore('game', () => {
   const shlagidolar = ref(0)
@@ -13,20 +16,29 @@ export const useGameStore = defineStore('game', () => {
 
   function addShlagidolar(amount: number, options: CurrencyOptions = {}) {
     shlagidolar.value = Math.ceil(shlagidolar.value + amount)
-    if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagidolar', { amount }), { category: 'money', level: 0 })
+    if (amount > 0 && options.toast) {
+      toast.success(i18n.global.t('stores.game.toast.shlagidolar', {
+        amount: fmtAmount(amount),
+      }), { category: 'money', level: 0 })
+    }
   }
 
   function addShlagidiamond(amount: number, options: CurrencyOptions = {}) {
     shlagidiamond.value += amount
-    if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagidiamond', { amount }), { category: 'money', level: 0 })
+    if (amount > 0 && options.toast) {
+      toast.success(i18n.global.t('stores.game.toast.shlagidiamond', {
+        amount: fmtAmount(amount),
+      }), { category: 'money', level: 0 })
+    }
   }
 
   function addShlagpur(amount: number, options: CurrencyOptions = {}) {
     shlagpur.value += amount
-    if (amount > 0 && options.toast)
-      toast.success(i18n.global.t('stores.game.toast.shlagpur', { amount }), { category: 'money', level: 0 })
+    if (amount > 0 && options.toast) {
+      toast.success(i18n.global.t('stores.game.toast.shlagpur', {
+        amount: fmtAmount(amount),
+      }), { category: 'money', level: 0 })
+    }
   }
 
   function reset() {

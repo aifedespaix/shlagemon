@@ -64,7 +64,7 @@ function perkLabel(m: (typeof resistanceMilestones)[number]) {
           class="flex items-center gap-3 border rounded-lg px-3 py-2"
           :class="resistance.maxedCount >= m.count ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-300 opacity-70 dark:border-white/15'"
         >
-          <b class="w-10 tabular-nums">{{ m.count }}</b>
+          <b class="w-10 tabular-nums"><UiNum :value="m.count" /></b>
           <span class="min-w-0 flex-1">{{ perkLabel(m) }}</span>
           <span class="text-xs opacity-70">{{ t(`${k}.box.${m.box}`) }}</span>
           <span :class="resistance.maxedCount >= m.count ? 'i-carbon-checkmark-filled text-emerald-500' : 'i-carbon-locked'" />

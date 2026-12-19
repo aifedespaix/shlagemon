@@ -23,7 +23,7 @@ const { t } = useI18n()
             </div>
           </template>
           <template #right>
-            <span class="text-xs font-bold">x{{ o.qty }}</span>
+            <span class="text-xs font-bold">x<UiNum :value="o.qty" /></span>
           </template>
         </UiListItem>
       </div>

@@ -126,7 +126,7 @@ function showSpecies(id: EggItemId): void {
             <span class="egg-tile__name">{{ t(entry.item.name) }}</span>
             <span class="egg-tile__sub">{{ t('components.panel.Poulailler.range', { min: minMinutes, max: maxMinutes }) }}</span>
           </button>
-          <span class="egg-qty" aria-hidden="true">×{{ entry.qty }}</span>
+          <span class="egg-qty" aria-hidden="true">×<UiNum :value="entry.qty" /></span>
           <button
             type="button"
             class="egg-info"

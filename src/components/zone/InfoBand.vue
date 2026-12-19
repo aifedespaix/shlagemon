@@ -9,6 +9,7 @@ import { fachHourRemainingMs, fachHourType } from '~/utils/fachHour'
  * zone's Shlagemon list for the details.
  */
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const zone = useZoneStore()
 const dex = useShlagedexStore()
 const progress = useZoneProgressStore()
@@ -25,7 +26,7 @@ const captured = computed(() => (zone.current.shlagemons ?? []).filter(base => d
 const complete = computed(() => captured.value >= total.value)
 const wins = computed(() => progress.getWins(zone.current.id))
 const label = computed(() => `${t('components.zone.InfoBand.captured', { n: captured.value, max: total.value })}. ${t('components.zone.InfoBand.wins', {
-  n: wins.value.toLocaleString(),
+  n: fmt(wins.value),
 })}`)
 </script>
 
@@ -45,7 +46,7 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
     </span>
     <span class="zi-item">
       <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
-      <span class="tabular-nums">{{ wins.toLocaleString() }}</span>
+      <span class="tabular-nums"><UiNum :value="wins" /></span>
       <span class="zi-label">{{ t('components.zone.InfoBand.winsLabel') }}</span>
     </span>
     <span v-if="anomaly.active" class="zi-item fach" :title="t('components.zone.InfoBand.fachTitle')">

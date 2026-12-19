@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { i18n } from '~/modules/i18n'
 import { formatCompact } from '~/utils/formatCompact'
 
 type EasingName = 'linear' | 'easeInOutCubic' | 'easeOutCubic' | 'easeInCubic'
@@ -11,7 +12,7 @@ interface Props {
   useGrouping?: boolean // <-- manquait !
   easing?: EasingName
   autoplay?: boolean
-  /** Notation compacte à partir de 10 000 (12,3 k, 56 M, 81 Md…) */
+  /** Notation compacte à partir de 10 000 (12,3 k, 56 M, 81 Md…), active par défaut */
   compact?: boolean
 }
 
@@ -22,7 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
   useGrouping: true,
   easing: 'linear',
   autoplay: true,
-  compact: false,
+  compact: true,
 })
 
 const emit = defineEmits<{ (e: 'finished', finalValue: number): void }>()
@@ -58,7 +59,7 @@ function formatFn(n: number) {
   return props.compact
     ? formatCompact(n, props.locale
         ? String(props.locale)
-        : i18nLocale.value)
+        : String(i18n.global.locale.value), precision.value)
     : numberFmt.value.format(n)
 }
 

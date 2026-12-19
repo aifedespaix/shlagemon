@@ -31,7 +31,7 @@ const xpRatio = computed(() => props.maxLevel
       <h3 class="vlabel">
         {{ t('components.shlagemon.Detail.hp') }}
       </h3>
-      <span class="font-bold tabular-nums">{{ current.toLocaleString() }} <span class="text-gray-500 font-normal dark:text-gray-400">/ {{ max.toLocaleString() }}</span></span>
+      <span class="font-bold tabular-nums"><UiNum :value="current" /> <span class="text-gray-500 font-normal dark:text-gray-400">/ <UiNum :value="max" /></span></span>
     </div>
     <ShlagemonDetailBar :ratio="ratio" :color="color" :now="current" :max="max" :label="t('components.shlagemon.Detail.hp')" />
     <template v-if="showXp">
@@ -40,7 +40,7 @@ const xpRatio = computed(() => props.maxLevel
           {{ t('components.shlagemon.Detail.xp') }}
         </h3>
         <span v-if="maxLevel" class="font-bold">{{ t('components.shlagemon.Detail.maxLevel') }}</span>
-        <span v-else class="font-bold tabular-nums">{{ (xp ?? 0).toLocaleString() }} <span class="text-gray-500 font-normal dark:text-gray-400">/ {{ (xpMax ?? 0).toLocaleString() }}</span></span>
+        <span v-else class="font-bold tabular-nums"><UiNum :value="xp ?? 0" /> <span class="text-gray-500 font-normal dark:text-gray-400">/ <UiNum :value="xpMax ?? 0" /></span></span>
       </div>
       <ShlagemonDetailBar :ratio="xpRatio" color="bg-violet-500" :label="t('components.shlagemon.Detail.xp')" />
     </template>

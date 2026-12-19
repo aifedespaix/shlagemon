@@ -6,6 +6,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { achievementReward } from '~/utils/achievementMeta'
 import { notifyEtron } from '~/utils/etronNotify'
+import { formatCompact } from '~/utils/formatCompact'
 import { openAction } from '~/utils/notificationActions'
 
 export interface Achievement {
@@ -95,8 +96,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
   moneyThresholds.forEach((n) => {
     const def = {
       id: `money-${n}`,
-      title: `${n.toLocaleString()} Shlagédollars`,
-      description: `Accumuler au moins ${n.toLocaleString()} Shlagédollars pour montrer votre richesse.`,
+      title: `${formatCompact(n)} Shlagédollars`,
+      description: `Accumuler au moins ${formatCompact(n)} Shlagédollars pour montrer votre richesse.`,
       icon: 'carbon:money',
     }
     defs.push(def)
@@ -108,10 +109,10 @@ export const useAchievementsStore = defineStore('achievements', () => {
       id: `capture-${n}`,
       title: n === 1
         ? 'Première capture'
-        : `${n.toLocaleString()} captures`,
+        : `${formatCompact(n)} captures`,
       description: n === 1
         ? 'Attraper votre premier Shlagémon.'
-        : `Attraper ${n.toLocaleString()} Shlagémon différents durant vos aventures.`,
+        : `Attraper ${formatCompact(n)} Shlagémon différents durant vos aventures.`,
       icon: 'mdi:pokeball',
     }
     defs.push(def)
@@ -134,10 +135,10 @@ export const useAchievementsStore = defineStore('achievements', () => {
       id: `win-${n}`,
       title: n === 1
         ? 'Première victoire'
-        : `${n.toLocaleString()} victoires`,
+        : `${formatCompact(n)} victoires`,
       description: n === 1
         ? 'Remporter votre premier combat.'
-        : `Remporter ${n.toLocaleString()} combats contre vos adversaires.`,
+        : `Remporter ${formatCompact(n)} combats contre vos adversaires.`,
       icon: 'carbon:trophy',
     }
     defs.push(defWin)
@@ -146,10 +147,10 @@ export const useAchievementsStore = defineStore('achievements', () => {
       id: `stronger-${n}`,
       title: n === 1
         ? 'Première victoire difficile'
-        : `${n.toLocaleString()} victoires difficiles`,
+        : `${formatCompact(n)} victoires difficiles`,
       description: n === 1
         ? 'Vaincre un adversaire plus puissant que vous.'
-        : `Vaincre ${n.toLocaleString()} adversaires plus puissants que vous.`,
+        : `Vaincre ${formatCompact(n)} adversaires plus puissants que vous.`,
       icon: 'carbon:fire',
     }
     defs.push(defStrong)
@@ -187,7 +188,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
       title: `stores.achievements.shinyTitles.${n}`,
       description: 'stores.achievements.shinyDescription',
       descriptionParams: {
-        n: n.toLocaleString(),
+        n: formatCompact(n),
       },
       icon: 'carbon:star',
     }
@@ -209,7 +210,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
       title: `stores.achievements.itemTitles.${itemTitleKeys[n]}`,
       description: 'stores.achievements.itemDescription',
       descriptionParams: {
-        n: n.toLocaleString(),
+        n: formatCompact(n),
         s: n > 1
           ? 's'
           : '',
@@ -311,7 +312,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
       defs.push(rarityDef)
       defMap[rarityDef.id] = rarityDef
       zoneWinThresholds.forEach((n) => {
-        const count = n.toLocaleString()
+        const count = formatCompact(n)
         const def = {
           id: `zone-${z.id}-win-${n}`,
           title: 'stores.achievements.zoneWinTitle',

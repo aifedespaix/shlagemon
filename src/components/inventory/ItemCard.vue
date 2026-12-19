@@ -134,7 +134,7 @@ watch(showInfo, (val) => {
           <span
             v-if="qty > 1"
             class="flex-1 text-right text-[17px] font-extrabold leading-none tabular-nums"
-          ><span class="mr-0.5 text-[10px] text-gray-500 font-bold dark:text-gray-400">×</span>{{ qty }}</span>
+          ><span class="mr-0.5 text-[10px] text-gray-500 font-bold dark:text-gray-400">×</span><UiNum :value="qty" /></span>
           <UiKbd
             v-if="!isMobile"
             v-tooltip="t('components.inventory.ItemCard.shortcutTooltip')"
@@ -188,7 +188,7 @@ watch(showInfo, (val) => {
       <span
         v-if="qty > 1"
         class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 tabular-nums dark:border-gray-700 dark:bg-gray-900"
-      >×{{ qty }}</span>
+      >×<UiNum :value="qty" /></span>
     </div>
     <span class="truncate text-sm font-semibold leading-tight">{{ t(props.item.name) }}</span>
     <UiButton

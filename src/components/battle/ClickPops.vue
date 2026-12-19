@@ -34,7 +34,7 @@ const props = defineProps<{
       <span
         class="click-num select-none text-lg text-yellow-300 font-black"
         :style="{ '--dx': `${(pop.id % 5 - 2) * 6}px` }"
-      >-{{ pop.amount.toLocaleString() }}</span>
+      >-<UiNum :value="pop.amount" /></span>
     </div>
   </div>
 </template>

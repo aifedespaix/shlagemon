@@ -365,6 +365,7 @@ declare global {
   const useNotificationTime: typeof import('./composables/useNotificationTime').useNotificationTime
   const useNotificationsStore: typeof import('./stores/notifications').useNotificationsStore
   const useNow: typeof import('@vueuse/core').useNow
+  const useNumberFormat: typeof import('./composables/useNumberFormat').useNumberFormat
   const useObjectUrl: typeof import('@vueuse/core').useObjectUrl
   const useOdorElixirStore: typeof import('./stores/odorElixir').useOdorElixirStore
   const useOffsetPagination: typeof import('@vueuse/core').useOffsetPagination
@@ -1034,6 +1035,7 @@ declare module 'vue' {
     readonly useNotificationTime: UnwrapRef<typeof import('./composables/useNotificationTime')['useNotificationTime']>
     readonly useNotificationsStore: UnwrapRef<typeof import('./stores/notifications')['useNotificationsStore']>
     readonly useNow: UnwrapRef<typeof import('@vueuse/core')['useNow']>
+    readonly useNumberFormat: UnwrapRef<typeof import('./composables/useNumberFormat')['useNumberFormat']>
     readonly useObjectUrl: UnwrapRef<typeof import('@vueuse/core')['useObjectUrl']>
     readonly useOdorElixirStore: UnwrapRef<typeof import('./stores/odorElixir')['useOdorElixirStore']>
     readonly useOffsetPagination: UnwrapRef<typeof import('@vueuse/core')['useOffsetPagination']>

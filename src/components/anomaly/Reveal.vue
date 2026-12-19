@@ -15,7 +15,7 @@ import { allShlagemons } from '~/data/shlagemons'
  */
 const emit = defineEmits<{ (e: 'done', id: string): void }>()
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const anomaly = useAnomalyStore()
 const laboratory = useLaboratoryStore()
 const reduced = useReducedMotion()
@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
             </li>
           </ul>
           <p class="big angry">
-            {{ angry.toLocaleString(locale) }}
+            <UiNum :value="angry" />
           </p>
           <p class="who">
             {{ t('components.anomaly.Reveal.angry') }}
@@ -535,7 +535,7 @@ onBeforeUnmount(() => {
             {{ t('components.anomaly.Reveal.whoResistance') }}
           </p>
           <p class="big hope">
-            {{ fists.toLocaleString(locale) }}
+            <UiNum :value="fists" />
           </p>
           <p class="who hope">
             {{ t('components.anomaly.Reveal.fists') }}

@@ -375,7 +375,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
                 {{ t('pages.save.ImportPage.summary.shlagidolarLabel') /* add key */ }}
               </p>
               <p class="text-xl font-800">
-                {{ summary.shlagidolar }}
+                <UiNum :value="summary.shlagidolar" />
               </p>
             </div>
             <div class="border border-gray-200 rounded-md p-3 dark:border-gray-700">
@@ -383,7 +383,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
                 {{ t('pages.save.ImportPage.summary.shlagidiamondLabel') /* add key */ }}
               </p>
               <p class="text-xl font-800">
-                {{ summary.shlagidiamond }}
+                <UiNum :value="summary.shlagidiamond" />
               </p>
             </div>
             <div class="border border-gray-200 rounded-md p-3 dark:border-gray-700">
@@ -391,7 +391,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
                 {{ t('pages.save.ImportPage.summary.shlagpurLabel') /* add key */ }}
               </p>
               <p class="text-xl font-800">
-                {{ summary.shlagpur }}
+                <UiNum :value="summary.shlagpur" />
               </p>
             </div>
             <div class="border border-gray-200 rounded-md p-3 dark:border-gray-700">
@@ -442,7 +442,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
             {{ t('pages.save.ImportPage.summary.shlagidolarLabel') }}
           </dt>
           <dd class="font-700">
-            {{ summary.shlagidolar }}
+            <UiNum :value="summary.shlagidolar" />
           </dd>
         </div>
         <div>
@@ -450,7 +450,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
             {{ t('pages.save.ImportPage.summary.shlagidiamondLabel') }}
           </dt>
           <dd class="font-700">
-            {{ summary.shlagidiamond }}
+            <UiNum :value="summary.shlagidiamond" />
           </dd>
         </div>
         <div>
@@ -458,7 +458,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
             {{ t('pages.save.ImportPage.summary.shlagpurLabel') }}
           </dt>
           <dd class="font-700">
-            {{ summary.shlagpur }}
+            <UiNum :value="summary.shlagpur" />
           </dd>
         </div>
       </dl>

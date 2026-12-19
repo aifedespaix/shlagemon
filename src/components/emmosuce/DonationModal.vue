@@ -10,6 +10,7 @@ const inventory = useInventoryStore()
 const { reasonOf } = useUselessItems()
 const emmosuce = useEmmosuceStore()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 
 interface Row { id: string, name: string, have: number, group: DonationGroup, suggested: number, points: number, reason: UselessReason | null }
 
@@ -105,7 +106,7 @@ function why(r: Row) {
               <EmmosuceItemIcon :item="itemOf(r.id)" />
               <span class="min-w-0 flex flex-1 flex-col">
                 <span class="truncate text-sm font-semibold">{{ t(r.name) }}</span>
-                <span class="text-xs text-gray-500">{{ t('components.emmosuce.DonationModal.have', { n: r.have, pts: r.points }) }}</span>
+                <span class="text-xs text-gray-500">{{ t('components.emmosuce.DonationModal.have', { n: fmt(r.have), pts: fmt(r.points) }) }}</span>
                 <span v-if="why(r)" class="text-xs text-gray-500">{{ why(r) }}</span>
               </span>
               <div class="flex items-center gap-1">
@@ -128,7 +129,7 @@ function why(r: Row) {
     <template #footer>
       <div class="w-full flex items-center justify-between gap-2">
         <span class="text-sm">
-          {{ t('components.emmosuce.DonationModal.total', { n: count, pts: total }) }}
+          {{ t('components.emmosuce.DonationModal.total', { n: fmt(count), pts: fmt(total) }) }}
           <span v-if="quote.lost" class="block text-xs text-amber-700 dark:text-amber-300">{{ t('components.emmosuce.DonationModal.capped', { n: quote.lost }) }}</span>
         </span>
         <UiButton type="primary" :disabled="!count" @click="donate">

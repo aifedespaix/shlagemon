@@ -12,6 +12,7 @@ import { toast } from '~/modules/toast'
  */
 const open = defineModel<boolean>({ required: true })
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const game = useGameStore()
 const inventory = useInventoryStore()
 const dex = useShlagedexStore()
@@ -78,7 +79,7 @@ function upgrade() {
             ×{{ n }}
           </button>
           <UiButton class="ml-auto" type="valid" :disabled="game.shlagpur < total" @click="buyMaster">
-            {{ t(`${k}.buy`, { price: total.toLocaleString() }) }}
+            {{ t(`${k}.buy`, { price: fmt(total) }) }}
           </UiButton>
         </div>
         <p v-if="masterDiscountPct > 0" class="text-xs text-emerald-600 dark:text-emerald-400">
@@ -109,7 +110,7 @@ function upgrade() {
             <div class="h-full bg-fuchsia-500" :style="{ width: `${beltLevel / BELT_MAX_LEVEL * 100}%` }" />
           </div>
           <UiButton v-if="beltUpgradeCost !== null" type="valid" :disabled="game.shlagpur < beltUpgradeCost" @click="upgrade">
-            {{ t(`${k}.upgrade`, { price: beltUpgradeCost.toLocaleString(), n: beltLevel + 1 }) }}
+            {{ t(`${k}.upgrade`, { price: fmt(beltUpgradeCost), n: beltLevel + 1 }) }}
           </UiButton>
           <p v-else class="text-xs opacity-70">
             {{ beltLevel >= BELT_MAX_LEVEL ? t(`${k}.maxed`) : t(`${k}.capped`, { cap: beltCap }) }}

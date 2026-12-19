@@ -36,7 +36,7 @@ const { t } = useI18n()
       :aria-label="t('components.shlagemon.Stats.view')"
     >
       <span class="flex-1 truncate text-left">{{ stat.label }}</span>
-      <span class="ml-2 font-bold tabular-nums">{{ stat.value.toLocaleString() }}</span>
+      <span class="ml-2 font-bold tabular-nums"><UiNum :value="stat.value" /></span>
     </div>
   </div>
 </template>

@@ -36,7 +36,7 @@ const sign = computed(() => props.kind === 'heal'
     >
       {{ kind === 'heal' ? '+' : '' }}
     </span>
-    <span class="amount">{{ sign }}{{ amount.toLocaleString() }}</span>
+    <span class="amount">{{ sign }}<UiNum :value="amount" /></span>
     <span class="caption">{{ t(`components.battle.PotionFx.${kind}`) }}</span>
   </div>
 </template>

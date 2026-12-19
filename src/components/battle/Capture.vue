@@ -64,6 +64,7 @@ const dex = useShlagedexStore()
 const anomaly = useAnomalyStore()
 const zoneStore = useZoneStore()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 
 const enemyRef = toRef(props, 'enemy')
 const enemyHpRef = toRef(props, 'enemyHp')
@@ -413,7 +414,7 @@ defineExpose({ open })
         :saturation="ballSaturation"
         :sparkle="phase === 'caught'"
       />
-      <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+      <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ fmt(ballCount) }}</span>
     </span>
     <span class="cap-mid">
       <span class="cap-row">
@@ -465,7 +466,7 @@ defineExpose({ open })
           :size="44"
           :saturation="ballSaturation"
         />
-        <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ ballCount.toLocaleString() }}</span>
+        <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ fmt(ballCount) }}</span>
         <span v-if="locked" class="quick-lock i-carbon-locked" aria-hidden="true" />
       </span>
     </UiButton>

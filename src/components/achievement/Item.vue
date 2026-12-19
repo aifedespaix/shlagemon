@@ -11,6 +11,7 @@ const emit = defineEmits<{ (e: 'toggle'): void, (e: 'claim'): void }>()
 
 const store = useAchievementsStore()
 const { t } = useI18n()
+const { fmt } = useNumberFormat()
 const { translate } = useTranslate()
 
 const meta = computed(() => achievementMeta(props.achievement.id) ?? { category: 'misc' as const, difficulty: 1 as const })
@@ -42,7 +43,7 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
       </div>
       <div class="text-[11px] text-slate-500 leading-tight dark:text-slate-400" :class="props.opened ? '' : 'truncate'">
         <template v-if="showProgress && !props.opened">
-          {{ progress!.value.toLocaleString() }} / {{ progress!.max.toLocaleString() }}
+          <UiNum :value="progress!.value" /> / <UiNum :value="progress!.max" />
         </template>
         <template v-else>
           {{ description }}
@@ -51,7 +52,7 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
       <div v-if="props.opened && showProgress" class="mt-1">
         <UiProgressBar :value="progress!.value" :max="progress!.max" class="h-1" />
         <div class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-          {{ progress!.value.toLocaleString() }} / {{ progress!.max.toLocaleString() }}
+          <UiNum :value="progress!.value" /> / <UiNum :value="progress!.max" />
         </div>
       </div>
     </div>
@@ -63,7 +64,7 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
       @click.stop="emit('claim')"
     >
       <div class="i-carbon-gift" />
-      {{ t('components.achievement.Item.claim', { n: reward.count }) }}
+      {{ t('components.achievement.Item.claim', { n: fmt(reward.count) }) }}
     </button>
     <div
       v-else-if="reward && claimed"
@@ -78,7 +79,7 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
       class="flex flex-none items-center gap-0.5 border border-slate-300 rounded-md border-dashed px-1.5 py-0.5 text-[11px] text-slate-500 dark:border-slate-600 dark:text-slate-400"
     >
       <div class="i-carbon-gift" :style="{ color: achievementBoxColor(reward.tier) }" />
-      ×{{ reward.count }}
+      ×<UiNum :value="reward.count" />
     </div>
   </div>
 </template>

@@ -194,7 +194,7 @@ function buy(id: ImplantId, count: 1 | 'max') {
             class="flex shrink-0 items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs text-sky-800 font-bold dark:bg-sky-900/60 dark:text-sky-200"
           >
             <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />
-            {{ total }}
+            <UiNum :value="total" />
           </span>
           <span class="flex shrink-0 items-center gap-1 text-xs text-sky-700 font-semibold dark:text-sky-300">
             {{ t('components.panel.Factory.changeShort') }}

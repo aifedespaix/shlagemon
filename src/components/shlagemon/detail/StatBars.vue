@@ -49,7 +49,7 @@ const implants = computed(() => props.showImplants
         <span :class="s.icon" class="text-gray-500 dark:text-gray-400" aria-hidden="true" />
         <span class="truncate">{{ s.label }}</span>
         <ShlagemonDetailBar small :ratio="s.ratio" :label="s.label" />
-        <span class="min-w-10 text-right font-bold tabular-nums">{{ s.value.toLocaleString() }}</span>
+        <span class="min-w-10 text-right font-bold tabular-nums"><UiNum :value="s.value" /></span>
       </li>
     </ul>
     <ul v-if="implants.length" class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">

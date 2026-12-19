@@ -5,13 +5,14 @@ import { shlagemonTypes } from '~/data/shlagemons-type'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
 import { formatCountdown } from '~/utils/egg'
+import { formatCompact } from '~/utils/formatCompact'
 import { expeditionMissions, MAX_EXPEDITION_SLOTS } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 
 /** Accueil du laboratoire : le vaisseau, l'épreuve finale et les emplacements d'expédition. */
 const props = defineProps<{ finaleUnlocked: boolean }>()
 const emit = defineEmits<{ ship: [], finale: [] }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const dex = useShlagedexStore()
 const store = useLaboratoryExpeditionStore()
 const resistance = useResistanceStore()
@@ -39,8 +40,11 @@ function progress(e: { startedAt: number, endsAt: number }) {
 
 function collect(id: string) {
   const loot = store.collect(id)
-  if (loot)
-    toast.success(t(`${ek}.collected`, { shlagpur: loot.shlagpur }), { category: 'money', level: 0, pop: true })
+  if (loot) {
+    toast.success(t(`${ek}.collected`, {
+      shlagpur: formatCompact(loot.shlagpur, locale.value),
+    }), { category: 'money', level: 0, pop: true })
+  }
   if (loot?.growth?.rarity)
     toast.success(t(`${ek}.grown`, { n: loot.growth.rarity }), { category: 'shlagemon', level: 1 })
 }

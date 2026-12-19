@@ -219,7 +219,7 @@ function cardStyle(view: View) {
           <div class="min-w-0 flex-1">
             <div class="flex items-baseline gap-1.5">
               <span class="n-toast-cat truncate text-[11px] font-bold">{{ t(`components.notification.Panel.categories.${view.entry.category}`) }}</span>
-              <span v-if="view.entry.count > 1" class="rounded-full bg-gray-100 px-1.5 text-[11px] text-gray-600 tabular-nums dark:bg-gray-800 dark:text-gray-300">×{{ view.entry.count }}</span>
+              <span v-if="view.entry.count > 1" class="rounded-full bg-gray-100 px-1.5 text-[11px] text-gray-600 tabular-nums dark:bg-gray-800 dark:text-gray-300">×<UiNum :value="view.entry.count" /></span>
             </div>
             <p class="line-clamp-3 break-words text-sm leading-snug" :class="{ 'font-semibold': view.level === 2 }">
               {{ view.entry.text }}
