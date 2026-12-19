@@ -20,4 +20,8 @@ describe('anomalyReward', () => {
   it('double pendant la Fach\'Hour', () => {
     expect(shlagpurForKill(200, 200, 0, true)).toBe(16)
   })
+
+  it('un ultra shiny rapporte cinq fois plus', () => {
+    expect(shlagpurForKill(200, 200, 0, false, true)).toBe(40)
+  })
 })

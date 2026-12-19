@@ -4,6 +4,7 @@ fr:
   challengeTitle: Défi
   challengeHint: 'Adversaires renforcés (niveau en plus), pas de nouveau badge. Chaque palier donne une loot box par jour.'
   boxTomorrow: Boîte demain
+  anomalyTier: Anomalie
   tier:
     normal: Boîte normale
     rare: Boîte rare
@@ -31,6 +32,7 @@ en:
   challengeTitle: Challenge
   challengeHint: 'Stronger opponents (extra levels), no new badge. Each tier gives one loot box a day.'
   boxTomorrow: Box tomorrow
+  anomalyTier: Anomaly
   tier:
     normal: Normal box
     rare: Rare box

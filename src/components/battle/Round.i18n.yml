@@ -1,5 +1,6 @@
 fr:
   status:
+    ultra: ULTRA SHINY
     shiny: SHINY
     new: NOUVEAU
     rarity: RARETÉ
@@ -8,6 +9,7 @@ fr:
     empty: "Croa de l'espace : plus de balle adaptée, il lâche prise."
 en:
   status:
+    ultra: ULTRA SHINY
     shiny: SHINY
     new: NEW
     rarity: RARITY

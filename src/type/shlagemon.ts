@@ -71,6 +71,13 @@ export interface DexShlagemon extends Stats {
   rarity: number
   sex: Sex
   isShiny: boolean
+  /**
+   * Ultra shiny : forme rarissime de l'anomalie (affichée plus grande, teinte animée).
+   * Sur un ennemi, il s'agit d'un mini-boss ; sur un Shlagémon possédé, c'est la forme affichée.
+   */
+  isUltra?: boolean
+  /** La forme ultra shiny a été capturée : on peut la montrer ou la cacher. */
+  ultraUnlocked?: boolean
   hpCurrent: number
   allowEvolution: boolean
   /**

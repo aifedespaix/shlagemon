@@ -25,13 +25,17 @@ const progress = useZoneProgressStore()
 const zone = useZoneStore()
 const isChallenge = computed(() => !!data.value && progress.isArenaCompleted(zone.current.id))
 const cleared = computed(() => progress.getChallengeCleared(zone.current.id))
-const tiers = [1, 2, 3] as const
+const anomaly = useAnomalyStore()
+/** Le palier « Anomalie » (200/200) s'ajoute aux trois paliers de Défi une fois l'anomalie ouverte. */
+const tiers = computed(() => anomaly.active
+  ? [1, 2, 3, 4] as const
+  : [1, 2, 3] as const)
 const lootBox = useLootBoxStore()
 /** Le palier peut-il encore donner sa boîte aujourd'hui ? */
 function boxReady(n: number) {
   return !!data.value && lootBox.dailyAvailable(arenaChallengeKey(data.value.id, n))
 }
-function pickTier(n: 1 | 2 | 3) {
+function pickTier(n: 1 | 2 | 3 | 4) {
   if (data.value)
     arena.setArena(data.value, n)
 }
@@ -95,7 +99,7 @@ function start() {
               :aria-checked="arena.challenge === n"
               @click="pickTier(n)"
             >
-              <strong>+{{ n * 10 }} %</strong>
+              <strong>{{ n === 4 ? t('components.arena.Hub.anomalyTier') : `+${n * 10} %` }}</strong>
               <small>{{ boxReady(n) ? t(`components.arena.Hub.tier.${arenaChallengeTier[n]}`) : t('components.arena.Hub.boxTomorrow') }}</small>
               <span v-if="cleared >= n" class="i-carbon-checkmark tier-done" aria-hidden="true" />
             </button>

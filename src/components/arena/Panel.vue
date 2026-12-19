@@ -128,7 +128,11 @@ function grantFirstWinBox(arenaId: string): string | null {
 function earnChallenge(): string | null {
   progress.clearChallenge(zone.current.id, arena.challenge)
   toast.success(t('components.arena.ResultView.challengeTitle', { n: arena.challenge }), { category: 'combat', level: 1 })
-  return lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))
+  const boxId = lootBox.grantDaily(arenaChallengeTier[arena.challenge], 'arena-challenge', challengeKey(arena.arenaData?.id ?? zone.current.id, arena.challenge))
+  // Défi Anomalie : la première victoire du jour rapporte aussi des Schlags purs.
+  if (boxId && arena.challenge === 4)
+    useGameStore().addShlagpur(300, { toast: true })
+  return boxId
 }
 
 function earnBadge(): string | null {

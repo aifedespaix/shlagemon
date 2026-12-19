@@ -13,6 +13,7 @@ const { t } = useI18n()
         :id="mon.base.id"
         :alt="t(mon.base.name)"
         :shiny="mon.isShiny"
+        :ultra="mon.isUltra"
         class="h-full object-contain"
       />
     </div>

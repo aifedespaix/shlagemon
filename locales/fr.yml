@@ -118,6 +118,7 @@ components:
         rare: Boîte rare
         epic: Boîte épique
         legendary: Boîte légendaire
+      anomalyTier: Anomalie
     PotionsPaused:
       label: Potions en pause
       tooltip: En arène, les potions n'ont aucun effet et leur durée est gelée. Elles reprennent à la sortie.
@@ -232,6 +233,7 @@ components:
         new: NOUVEAU
         owned: POSSÉDÉ
         rarity: RARETÉ
+        ultra: ULTRA SHINY
       xp: Expérience {n} %
       capture: Chance de capture {n} %
       lock:
@@ -2119,6 +2121,10 @@ components:
         item: Obtenu grâce à un objet
       odorElixir: Élixir d'odeur
       odorElixirTip: Sa rareté suit son niveau
+      ultraChip: Ultra shiny
+      ultraForm: Forme ultra shiny
+      ultraOn: Affichée
+      ultraOff: Afficher
     DexInfo:
       hp: PV
       attack: Attaque
@@ -2434,8 +2440,9 @@ components:
       details: Voir les Shlagémons de la zone
       capturedLabel: capturés
       winsLabel: vaincus
-      fach: Fach'Hour · {n} min
+      fach: Fach'Hour
       fachTitle: "La Fach'Hour : les Shlagémons de ce type rapportent le double de Schlags purs et apparaissent plus souvent. Elle change chaque heure."
+      fachMin: '{n} min'
   pwa:
     InstallBanner:
       title: Installer l’application ?
@@ -3459,6 +3466,13 @@ components:
           name: Traque chromatique
         legendary:
           name: Signal légendaire
+        patrol:
+          name: Patrouille anti-Fâchisme
+        foyer:
+          name: Assaut d'un foyer
+        noyau:
+          name: Descente au noyau
+      grown: '{n} Shlagémon(s) gagne(nt) un point de rareté au retour.'
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
@@ -7120,6 +7134,7 @@ stores:
     legendarySwitchLocked: Impossible de changer de Shlagémon pendant un combat légendaire.
     statsMerged: '{name} fusionne ses stats : seules les meilleures valeurs sont conservées !'
     rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
+    ultraUnlocked: '{name} : forme ultra shiny débloquée !'
   egg:
     toast:
       ready: Un œuf est prêt à éclore !

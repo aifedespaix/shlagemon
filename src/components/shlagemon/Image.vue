@@ -7,6 +7,8 @@ const props = withDefaults(defineProps<{
   id: string
   alt?: string
   shiny?: boolean
+  /** Forme ultra shiny : teinte animée et sprite plus grand (prime sur `shiny`). */
+  ultra?: boolean
   widths?: number[]
   formats?: Array<'avif' | 'webp' | 'png'>
 }>(), {
@@ -26,7 +28,7 @@ const src = computed(() => `/shlagemons/${props.id}/${props.id}.webp`)
     :formats="props.formats"
     sizes="(max-width:640px) 100vw, 384px"
     class="block h-full max-h-full max-w-sm min-h-0 w-full"
-    :class="{ 'shlagemon-image--shiny': props.shiny }"
+    :class="{ 'shlagemon-image--shiny': props.shiny && !props.ultra, 'shlagemon-image--ultra': props.ultra }"
   />
 </template>
 
@@ -39,5 +41,22 @@ const src = computed(() => `/shlagemons/${props.id}/${props.id}.webp`)
 <style>
 .shlagemon-image--shiny img {
   filter: hue-rotate(180deg);
+}
+/* Ultra shiny : même principe, mais la teinte tourne en continu et le sprite est un peu plus grand. */
+.shlagemon-image--ultra img {
+  filter: hue-rotate(90deg) saturate(1.5);
+  transform: scale(1.14);
+  transform-origin: 50% 90%;
+  animation: shlagemon-ultra-hue 7s linear infinite;
+}
+@keyframes shlagemon-ultra-hue {
+  to {
+    filter: hue-rotate(450deg) saturate(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shlagemon-image--ultra img {
+    animation: none;
+  }
 }
 </style>

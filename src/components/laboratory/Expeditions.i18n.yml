@@ -24,12 +24,19 @@ fr:
   launch: Lancer l’expédition
   complete: 'Complète l’équipe ({done}/{total})'
   collected: 'Expédition terminée : +{shlagpur} ShlagPur et une boîte à ouvrir.'
+  grown: '{n} Shlagémon(s) gagne(nt) un point de rareté au retour.'
   box:
     normal: Boîte normale
     rare: Boîte rare
     epic: Boîte épique
     legendary: Boîte légendaire
   missions:
+    patrol:
+      name: Patrouille anti-Fâchisme
+    foyer:
+      name: Assaut d'un foyer
+    noyau:
+      name: Descente au noyau
     recon:
       name: Reconnaissance
     marsh:
@@ -72,12 +79,19 @@ en:
   launch: Start the expedition
   complete: 'Complete the team ({done}/{total})'
   collected: 'Expedition done: +{shlagpur} ShlagPur and a box to open.'
+  grown: '{n} Shlagemon(s) gain a rarity point on return.'
   box:
     normal: Normal box
     rare: Rare box
     epic: Epic box
     legendary: Legendary box
   missions:
+    patrol:
+      name: Anti-Fashism patrol
+    foyer:
+      name: Raid on a hotspot
+    noyau:
+      name: Descent to the core
     recon:
       name: Reconnaissance
     marsh:

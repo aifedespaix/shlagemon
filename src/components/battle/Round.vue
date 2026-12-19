@@ -142,6 +142,12 @@ const enemyOwnership = computed<InfoCardOwnership | null>(() => {
 })
 
 const enemyStatus = computed<{ label: string, kind: 'new' | 'gold' } | null>(() => {
+  if (displayedEnemy.value.isUltra) {
+    return {
+      label: t('components.battle.Round.status.ultra'),
+      kind: 'gold',
+    }
+  }
   if (!enemyOwnership.value)
     return null
   const mon = displayedEnemy.value
@@ -500,7 +506,7 @@ async function onCaptureEnd(success: boolean) {
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
       const shlagpur = useAnomalyStore().active
-        ? shlagpurForCapture(props.enemy.lvl, props.enemy.rarity, useResistanceStore().shlagpurPct, isFachHour(props.enemy))
+        ? shlagpurForCapture(props.enemy.lvl, props.enemy.rarity, useResistanceStore().shlagpurPct, isFachHour(props.enemy), !!props.enemy.isUltra)
         : 0
       if (shlagpur > 0)
         game.addShlagpur(shlagpur)

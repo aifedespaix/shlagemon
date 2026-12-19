@@ -4,7 +4,8 @@ fr:
   details: Voir les Shlagémons de la zone
   capturedLabel: capturés
   winsLabel: vaincus
-  fach: "Fach'Hour · {n} min"
+  fach: "Fach'Hour"
+  fachMin: '{n} min'
   fachTitle: "La Fach'Hour : les Shlagémons de ce type rapportent le double de Schlags purs et apparaissent plus souvent. Elle change chaque heure."
 en:
   captured: '{n} of {max} zone Shlagemon captured'
@@ -12,5 +13,6 @@ en:
   details: See the zone Shlagemon
   capturedLabel: captured
   winsLabel: defeated
-  fach: "Fach'Hour · {n} min"
+  fach: "Fach'Hour"
+  fachMin: '{n} min'
   fachTitle: "The Fach'Hour: Shlagemons of this type give double Pure Schlags and appear more often. It changes every hour."

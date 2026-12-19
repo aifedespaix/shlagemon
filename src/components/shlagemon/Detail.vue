@@ -55,6 +55,13 @@ function confirmRelease() {
   emit('release')
   showConfirm.value = false
 }
+
+/** Affiche ou cache la forme ultra shiny (débloquée par sa capture). */
+function toggleUltra() {
+  if (props.mon)
+    // eslint-disable-next-line vue/no-mutating-props
+    props.mon.isUltra = !props.mon.isUltra
+}
 </script>
 
 <template>
@@ -69,6 +76,13 @@ function confirmRelease() {
       </UiCheckBox>
     </ShlagemonDetailHeader>
 
+    <div v-if="mon.ultraUnlocked" class="mx-4 flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
+      <span class="font-semibold">{{ t('components.shlagemon.Detail.ultraForm') }}</span>
+      <UiButton size="sm" :type="mon.isUltra ? 'valid' : 'default'" :variant="mon.isUltra ? 'solid' : 'outline'" :aria-pressed="!!mon.isUltra" @click="toggleUltra">
+        {{ mon.isUltra ? t('components.shlagemon.Detail.ultraOn') : t('components.shlagemon.Detail.ultraOff') }}
+      </UiButton>
+    </div>
+
     <div class="grid flex-1 gap-4 px-4 pb-4 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:items-start">
       <!-- Colonne gauche (PC) : visuel, objet tenu, historique. Sur mobile le wrapper disparaît (contents) -->
       <div class="contents sm:flex sm:flex-col sm:gap-4">
@@ -78,6 +92,9 @@ function confirmRelease() {
           </ShlagemonDetailChip>
           <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
             <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
+          </ShlagemonDetailChip>
+          <ShlagemonDetailChip v-if="mon.ultraUnlocked" tone="bg-violet-500/15 text-violet-700 dark:text-violet-300">
+            <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.ultraChip') }}
           </ShlagemonDetailChip>
           <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
             <span :class="[odorElixir.icon, odorElixir.iconClass]" /> {{ t('components.shlagemon.Detail.odorElixir') }}

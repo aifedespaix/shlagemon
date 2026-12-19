@@ -54,7 +54,7 @@ const style = computed(() => ({
   inset: -40%;
   /* Anomalie : un vortex lent de couleurs saturées sous la scène (transform + filter seulement). */
   background: conic-gradient(from 0deg at 50% 50%, #c04dff, #4cd6a0, #ffd34d, #ff4d8d, #4dc0ff, #c04dff);
-  opacity: 0.22;
+  opacity: 0.38;
   mix-blend-mode: soft-light;
   filter: blur(36px) saturate(1.4);
   animation: psy-spin 48s linear infinite;

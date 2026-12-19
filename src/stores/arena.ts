@@ -1,5 +1,6 @@
 import type { Arena, BaseShlagemon, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { cloneDexShlagemon } from '~/utils/clone'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
@@ -23,8 +24,8 @@ export const useArenaStore = defineStore('arena', () => {
   const inBattle = ref(false)
   /** Résultat de chaque duel déjà joué (index = rang). */
   const duelResults = ref<DuelResult[]>([])
-  /** Palier de Défi : 0 = arène normale, 1 à 3 = adversaires +10 / +20 / +30 % de niveau. */
-  const challenge = ref<0 | 1 | 2 | 3>(0)
+  /** Palier de Défi : 0 = arène normale, 1 à 3 = adversaires +10 / +20 / +30 % de niveau, 4 = Anomalie (200/200). */
+  const challenge = ref<0 | 1 | 2 | 3 | 4>(0)
   /** Vitesse du combat automatique. */
   const speed = ref<ArenaSpeed>(1)
   /**
@@ -58,21 +59,31 @@ export const useArenaStore = defineStore('arena', () => {
       dex.activeShlagemon = mon
   }
 
-  function setLineup(enemies: BaseShlagemon[], level: number) {
+  function setLineup(enemies: BaseShlagemon[], level: number, rarity?: number) {
     lineup.value = enemies
-    lineupDex.value = enemies.map(m =>
-      createDexShlagemon(m, false, level, wildLevel.highestWildLevel),
-    )
+    lineupDex.value = enemies.map((m) => {
+      const mon = createDexShlagemon(m, false, level, wildLevel.highestWildLevel)
+      if (rarity) {
+        mon.rarity = rarity
+        mon.rarityFollowsLevel = false
+        applyStats(mon)
+        applyCurrentStats(mon)
+      }
+      return mon
+    })
     selections.value = Array.from({ length: enemies.length }).fill(null) as (string | null)[]
   }
 
-  function setArena(arena: Arena, tier: 0 | 1 | 2 | 3 = 0) {
+  function setArena(arena: Arena, tier: 0 | 1 | 2 | 3 | 4 = 0) {
     arenaData.value = arena
     challenge.value = tier
     const data = typeof arena.lineup === 'function'
       ? arena.lineup()
       : arena.lineup
-    setLineup(data, Math.round(arena.level * (1 + tier * 0.1)))
+    if (tier === 4)
+      setLineup(data, ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY)
+    else
+      setLineup(data, Math.round(arena.level * (1 + tier * 0.1)))
   }
 
   /** Ouvre l'arène : normale, ou Défi au premier palier non réussi si elle est terminée. */

@@ -895,6 +895,19 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
 
   function captureEnemy(enemy: DexShlagemon, origin?: CaptureOrigin) {
     const existing = shlagemons.value.find(mon => mon.base.id === enemy.base.id)
+    // Ultra shiny : il ne change ni le niveau ni la rareté, il débloque la forme.
+    if (existing && enemy.isUltra) {
+      existing.captureCount += 1
+      existing.ultraUnlocked = true
+      toast(i18n.global.t('stores.shlagedex.ultraUnlocked', {
+        name: i18n.global.t(existing.base.name),
+      }), {
+        category: 'shlagemon',
+        level: 2,
+        action: openAction('dex'),
+      })
+      return existing
+    }
     if (existing) {
       const mergeLegendary = enemy.captureProfile === 'legendary' && enemy.base.speciality !== 'legendary'
       if (mergeLegendary) {

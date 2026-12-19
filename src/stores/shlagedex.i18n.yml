@@ -3,6 +3,7 @@ fr:
   evolved: '{name} a évolué !'
   obtained: 'Tu as obtenu {name} !'
   alreadyMax: Vous avez déjà ce Shlagémon au maximum de sa rareté
+  ultraUnlocked: '{name} : forme ultra shiny débloquée !'
   point: 'point | points'
   level: 'niveau | niveaux'
   rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
@@ -15,6 +16,7 @@ en:
   evolved: '{name} evolved!'
   obtained: 'You obtained {name}!'
   alreadyMax: You already have this Shlagemon at max rarity
+  ultraUnlocked: '{name}: ultra shiny form unlocked!'
   point: 'point | points'
   level: 'level | levels'
   rarityGained: '{name} gains {rarityGain} {point} of rarity!'

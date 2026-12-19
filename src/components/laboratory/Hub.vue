@@ -40,6 +40,8 @@ function collect(id: string) {
   const loot = store.collect(id)
   if (loot)
     toast.success(t(`${ek}.collected`, { shlagpur: loot.shlagpur }), { category: 'money', level: 0, pop: true })
+  if (loot?.growth?.rarity)
+    toast.success(t(`${ek}.grown`, { n: loot.growth.rarity }), { category: 'shlagemon', level: 1 })
 }
 </script>
 

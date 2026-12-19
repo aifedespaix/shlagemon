@@ -60,6 +60,8 @@ export const arenaChallengeTier: Record<number, LootTierId> = {
   1: 'rare',
   2: 'epic',
   3: 'legendary',
+  /** Défi « Anomalie » : adversaires niveau 200 / rareté 200. */
+  4: 'legendary',
 }
 
 /** Clé quotidienne d'un palier de Défi : une boîte par jour, par arène et par palier. */

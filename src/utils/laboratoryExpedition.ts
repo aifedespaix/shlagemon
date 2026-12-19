@@ -2,7 +2,7 @@ import type { LootTierId } from '~/type/lootbox'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { TypeName } from '~/type/shlagemonType'
 
-export type ExpeditionMissionId = 'recon' | 'marsh' | 'forge' | 'altitude' | 'cryo' | 'psychic' | 'shiny' | 'legendary'
+export type ExpeditionMissionId = 'recon' | 'marsh' | 'forge' | 'altitude' | 'cryo' | 'psychic' | 'shiny' | 'legendary' | 'patrol' | 'foyer' | 'noyau'
 
 /** Condition à remplir par un Shlagémon pour occuper un poste. */
 export interface ExpeditionPost {
@@ -22,6 +22,15 @@ export interface ExpeditionMission {
   readonly box: LootTierId
   /** Toujours proposée, jamais retirée de la rotation. */
   readonly fixed?: boolean
+  /** Proposée seulement pendant l'anomalie (toujours présente, hors rotation). */
+  readonly anomalyOnly?: boolean
+  /** Ce que la mission apporte aux Shlagémons envoyés. */
+  readonly growth?: {
+    /** XP donnée à chacun, en fraction du niveau en cours. */
+    readonly levels: number
+    /** Chance (0 à 1) que chacun gagne un point de rareté, sans perdre de niveau. */
+    readonly rarityChance: number
+  }
 }
 
 const MINUTE = 60_000
@@ -122,6 +131,45 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 2000,
     box: 'legendary',
   },
+  patrol: {
+    id: 'patrol',
+    durationMs: 90 * MINUTE,
+    posts: [
+      { minLevel: 100, minRarity: 100 },
+      { minLevel: 100, minRarity: 100 },
+      { minLevel: 100, minRarity: 100 },
+    ],
+    shlagpur: 900,
+    box: 'epic',
+    anomalyOnly: true,
+    growth: { levels: 0.5, rarityChance: 0.2 },
+  },
+  foyer: {
+    id: 'foyer',
+    durationMs: 180 * MINUTE,
+    posts: [
+      { minLevel: 150, minRarity: 150 },
+      { minLevel: 150, minRarity: 150 },
+      { minLevel: 150, minRarity: 150, shiny: true },
+    ],
+    shlagpur: 2200,
+    box: 'legendary',
+    anomalyOnly: true,
+    growth: { levels: 1, rarityChance: 0.4 },
+  },
+  noyau: {
+    id: 'noyau',
+    durationMs: 300 * MINUTE,
+    posts: [
+      { minLevel: 190, minRarity: 190 },
+      { minLevel: 190, minRarity: 190 },
+      { minLevel: 190, minRarity: 190 },
+    ],
+    shlagpur: 4500,
+    box: 'legendary',
+    anomalyOnly: true,
+    growth: { levels: 2, rarityChance: 0.6 },
+  },
 }
 
 export const expeditionMissionIds = Object.keys(expeditionMissions) as ExpeditionMissionId[]
@@ -169,10 +217,10 @@ function seeded(seed: number) {
 }
 
 /** Missions proposées à cet instant : la fixe + 4 tournantes (mêmes pour toute la rotation). */
-export function expeditionOffers(at: number): ExpeditionMissionId[] {
+export function expeditionOffers(at: number, anomaly = false): ExpeditionMissionId[] {
   const bucket = Math.floor(at / OFFER_ROTATION_MS)
   const rnd = seeded(bucket * 2654435761)
-  const rotating = expeditionMissionIds.filter(id => !expeditionMissions[id].fixed)
+  const rotating = expeditionMissionIds.filter(id => !expeditionMissions[id].fixed && !expeditionMissions[id].anomalyOnly)
   for (let i = rotating.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
     [rotating[i], rotating[j]] = [rotating[j], rotating[i]]
@@ -182,6 +230,9 @@ export function expeditionOffers(at: number): ExpeditionMissionId[] {
   return [
     ...fixed,
     ...expeditionMissionIds.filter(id => picked.includes(id)),
+    ...(anomaly
+      ? expeditionMissionIds.filter(id => expeditionMissions[id].anomalyOnly)
+      : []),
   ]
 }
 

@@ -73,6 +73,7 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
       :alt="t(props.mon.base.name)"
       :shiny="props.mon.isShiny"
       :corrupted="corrupted"
+      :ultra="props.mon.isUltra"
       :flipped="props.flipped"
       :fainted="props.fainted"
       :flash="props.flash"

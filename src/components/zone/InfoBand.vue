@@ -51,7 +51,8 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
     <span v-if="anomaly.active" class="zi-item fach" :title="t('components.zone.InfoBand.fachTitle')">
       <span class="i-carbon-fire" aria-hidden="true" />
       <span>{{ t(shlagemonTypes[fachType].name) }}</span>
-      <span class="zi-label">{{ t('components.zone.InfoBand.fach', { n: fachMinutes }) }}</span>
+      <span class="zi-label fach-name">{{ t('components.zone.InfoBand.fach') }}</span>
+      <span class="zi-label tabular-nums">{{ t('components.zone.InfoBand.fachMin', { n: fachMinutes }) }}</span>
     </span>
   </button>
 </template>
@@ -101,5 +102,11 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
 }
 .fach {
   color: #c04dff;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .fach-name {
+    display: none;
+  }
 }
 </style>

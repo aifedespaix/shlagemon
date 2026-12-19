@@ -21,7 +21,8 @@ const openPost = ref<number | null>(null)
 const MAX_LISTED = 40
 
 const mission = computed(() => missionId.value ? expeditionMissions[missionId.value] : null)
-const offers = computed(() => expeditionOffers(now.value))
+const anomaly = useAnomalyStore()
+const offers = computed(() => expeditionOffers(now.value, anomaly.active))
 const rotation = computed(() => {
   const min = Math.ceil(nextOfferRotationMs(now.value) / 60000)
   return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`

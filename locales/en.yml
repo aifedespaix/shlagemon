@@ -114,6 +114,7 @@ components:
         rare: Rare box
         epic: Epic box
         legendary: Legendary box
+      anomalyTier: Anomaly
     PotionsPaused:
       label: Potions paused
       tooltip: In the arena, potions have no effect and their timers are frozen. They resume when you leave.
@@ -228,6 +229,7 @@ components:
         new: NEW
         owned: OWNED
         rarity: RARITY
+        ultra: ULTRA SHINY
       xp: Experience {n} %
       capture: Capture chance {n} %
       lock:
@@ -2112,6 +2114,10 @@ components:
         item: Obtained with an item
       odorElixir: Odor Elixir
       odorElixirTip: Its rarity follows its level
+      ultraChip: Ultra shiny
+      ultraForm: Ultra shiny form
+      ultraOn: Shown
+      ultraOff: Show
     DexInfo:
       hp: HP
       attack: Attack
@@ -2427,8 +2433,9 @@ components:
       details: See the zone Shlagemon
       capturedLabel: captured
       winsLabel: defeated
-      fach: Fach'Hour · {n} min
+      fach: Fach'Hour
       fachTitle: "The Fach'Hour: Shlagemons of this type give double Pure Schlags and appear more often. It changes every hour."
+      fachMin: '{n} min'
   pwa:
     InstallBanner:
       title: Install the app?
@@ -3452,6 +3459,13 @@ components:
           name: Shiny hunt
         legendary:
           name: Legendary signal
+        patrol:
+          name: Anti-Fashism patrol
+        foyer:
+          name: Raid on a hotspot
+        noyau:
+          name: Descent to the core
+      grown: '{n} Shlagemon(s) gain a rarity point on return.'
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals
@@ -7120,6 +7134,7 @@ stores:
     legendarySwitchLocked: You cannot switch Shlagemon during a legendary battle.
     statsMerged: '{name} merges stats with the newcomer—only the strongest values remain!'
     rarityGained: '{name} gains {rarityGain} {point} of rarity!'
+    ultraUnlocked: '{name}: ultra shiny form unlocked!'
   egg:
     toast:
       ready: An egg is ready to hatch!

@@ -9,6 +9,8 @@ interface Props {
   shiny?: boolean
   /** Contaminé par l'anomalie : halo violet pulsé et décrochage. */
   corrupted?: boolean
+  /** Forme ultra shiny. */
+  ultra?: boolean
   /** Mirror the sprite horizontally (player side). */
   flipped?: boolean
   /** Play the knock-out animation. */
@@ -27,6 +29,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   shiny: false,
   corrupted: false,
+  ultra: false,
   flipped: false,
   fainted: false,
   flash: false,
@@ -135,6 +138,7 @@ function onAnimationEnd() {
         :id="props.id"
         :alt="props.alt"
         :shiny="props.shiny"
+        :ultra="props.ultra"
         class="max-h-full"
         :class="{ faint: props.fainted }"
         @animationend="onAnimationEnd"

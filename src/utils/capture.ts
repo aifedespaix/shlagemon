@@ -80,7 +80,8 @@ function perAttemptFromTotal(total: number): number {
 export function masterTotalChance(enemy: DexShlagemon, beltPoints = 0): number {
   const lf = Math.min(1, Math.max(0, (enemy.lvl - BALL_TIER_3_MAX_LEVEL) / (ANOMALY_MAX_LEVEL - BALL_TIER_3_MAX_LEVEL)))
   const rf = Math.min(1, Math.max(0, (enemy.rarity - BASE_MAX_RARITY) / (ANOMALY_MAX_RARITY - BASE_MAX_RARITY)))
-  const base = 16 - 6 * lf * rf
+  // Un ultra shiny est un mini-boss : deux fois plus dur à capturer.
+  const base = (16 - 6 * lf * rf) * (enemy.isUltra ? 0.5 : 1)
   const hp = Math.min(1, Math.max(0, enemy.hpCurrent / enemy.hp))
   return Math.min(25, base * (1 + 0.25 * (1 - hp)) + beltPoints)
 }

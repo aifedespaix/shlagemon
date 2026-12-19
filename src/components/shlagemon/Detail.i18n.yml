@@ -24,6 +24,10 @@ fr:
     male: Mâle
     female: Femelle
   shiny: Shiny
+  ultraChip: Ultra shiny
+  ultraForm: Forme ultra shiny
+  ultraOn: Affichée
+  ultraOff: Afficher
   multiExp: Multi-EXP
   busy: Occupé
   xp: Expérience
@@ -78,6 +82,10 @@ en:
     male: Male
     female: Female
   shiny: Shiny
+  ultraChip: Ultra shiny
+  ultraForm: Ultra shiny form
+  ultraOn: Shown
+  ultraOff: Show
   multiExp: Multi-EXP
   busy: Busy
   xp: Experience

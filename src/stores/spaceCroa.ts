@@ -25,6 +25,9 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
 
   /** L'ennemi passe-t-il les filtres ? */
   function accepts(enemy: DexShlagemon): boolean {
+    // Un ultra shiny est toujours retenu : c'est la prise la plus rare.
+    if (enemy.isUltra)
+      return true
     if (shinyOnly.value && !enemy.isShiny)
       return false
     if (enemy.rarity < minRarity.value)

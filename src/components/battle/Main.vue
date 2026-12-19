@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import { storeToRefs } from 'pinia'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
@@ -8,6 +9,7 @@ import { shlagpurForKill } from '~/utils/anomalyReward'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SPAWN_SHARE, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
+import { ULTRA_STAT_MULTIPLIER, ultraChance } from '~/utils/ultra'
 
 const ui = useUIStore()
 const dex = useShlagedexStore()
@@ -64,6 +66,21 @@ function createEnemy(): DexShlagemon | null {
     applyStats(created)
     applyCurrentStats(created)
   }
+  if (anomaly.active && Math.random() < ultraChance(resistance.ultraSteps)) {
+    // Ultra shiny : mini-boss 200/200, un tiers plus costaud, capturable à la Master seulement.
+    created.isUltra = true
+    created.lvl = ANOMALY_MAX_LEVEL
+    created.rarity = ANOMALY_MAX_RARITY
+    created.rarityFollowsLevel = false
+    applyStats(created)
+    applyCurrentStats(created)
+    created.hp = Math.round(created.hp * ULTRA_STAT_MULTIPLIER)
+    created.attack = Math.round(created.attack * ULTRA_STAT_MULTIPLIER)
+    created.defense = Math.round(created.defense * ULTRA_STAT_MULTIPLIER)
+    created.hpCurrent = created.hp
+    audio.playSfx('shiny')
+    return created
+  }
   if (created.isShiny)
     audio.playSfx('shiny')
   return created
@@ -117,7 +134,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     game.addShlagidolar(zone.rewardMultiplier)
     notifyAchievement({ type: 'battle-win', stronger, species: defeated.base.id })
     const shlagpur = anomaly.active
-      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated))
+      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra)
       : 0
     if (shlagpur > 0)
       game.addShlagpur(shlagpur)

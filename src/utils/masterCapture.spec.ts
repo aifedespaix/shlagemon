@@ -36,4 +36,10 @@ describe('master Shlagéball au-dessus du niveau 150', () => {
     expect(getTotalCaptureChance(foe(200, 200), masterShlageball)).toBeCloseTo(10, 4)
     expect(getTotalCaptureChance(foe(120, 150), masterShlageball)).toBe(100)
   })
+
+  it('un ultra shiny est deux fois plus dur', () => {
+    const mon = foe(200, 200)
+    mon.isUltra = true
+    expect(masterTotalChance(mon)).toBeCloseTo(5, 5)
+  })
 })
