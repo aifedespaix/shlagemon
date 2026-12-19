@@ -398,6 +398,7 @@ declare global {
   const useReducedMotion: typeof import('./composables/useReducedMotion').useReducedMotion
   const useReducedMotionClass: typeof import('./composables/useReducedMotion').useReducedMotionClass
   const useRefHistory: typeof import('@vueuse/core').useRefHistory
+  const useResistanceStore: typeof import('./stores/resistance').useResistanceStore
   const useResizeObserver: typeof import('@vueuse/core').useResizeObserver
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
@@ -424,6 +425,7 @@ declare global {
   const useSlots: typeof import('vue').useSlots
   const useSortDirectionDefault: typeof import('./composables/useSortDirectionDefault').useSortDirectionDefault
   const useSorted: typeof import('@vueuse/core').useSorted
+  const useSpaceCroaStore: typeof import('./stores/spaceCroa').useSpaceCroaStore
   const useSpeechRecognition: typeof import('@vueuse/core').useSpeechRecognition
   const useSpeechSynthesis: typeof import('@vueuse/core').useSpeechSynthesis
   const useSplotireichyStore: typeof import('./stores/splotireichy').useSplotireichyStore
@@ -1064,6 +1066,7 @@ declare module 'vue' {
     readonly useReducedMotion: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotion']>
     readonly useReducedMotionClass: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotionClass']>
     readonly useRefHistory: UnwrapRef<typeof import('@vueuse/core')['useRefHistory']>
+    readonly useResistanceStore: UnwrapRef<typeof import('./stores/resistance')['useResistanceStore']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
     readonly useRoute: UnwrapRef<typeof import('vue-router')['useRoute']>
     readonly useRouter: UnwrapRef<typeof import('vue-router')['useRouter']>
@@ -1090,6 +1093,7 @@ declare module 'vue' {
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useSortDirectionDefault: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['useSortDirectionDefault']>
     readonly useSorted: UnwrapRef<typeof import('@vueuse/core')['useSorted']>
+    readonly useSpaceCroaStore: UnwrapRef<typeof import('./stores/spaceCroa')['useSpaceCroaStore']>
     readonly useSpeechRecognition: UnwrapRef<typeof import('@vueuse/core')['useSpeechRecognition']>
     readonly useSpeechSynthesis: UnwrapRef<typeof import('@vueuse/core')['useSpeechSynthesis']>
     readonly useSplotireichyStore: UnwrapRef<typeof import('./stores/splotireichy')['useSplotireichyStore']>

@@ -1,0 +1,129 @@
+<script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { masterShlageball } from '~/data/items/shlageball'
+import { captureBelt } from '~/data/items/wearables/captureBelt'
+import { BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
+import { toast } from '~/modules/toast'
+
+/**
+ * Magasin « Full Schlag Pur » du laboratoire : Master Shlagéball (la seule balle
+ * qui capture au-dessus du niveau 150) et ceinture de capture améliorable.
+ * Tout se paie en Schlags purs.
+ */
+const open = defineModel<boolean>({ required: true })
+const { t } = useI18n()
+const game = useGameStore()
+const inventory = useInventoryStore()
+const dex = useShlagedexStore()
+const resistance = useResistanceStore()
+const { beltLevel, beltCap, beltUpgradeCost, masterPrice, masterDiscountPct, beltPoints } = storeToRefs(resistance)
+const k = 'components.laboratory.Store'
+
+const QUANTITIES = [1, 5, 10, 25] as const
+const qty = ref<(typeof QUANTITIES)[number]>(1)
+
+const owned = computed(() => inventory.items[masterShlageball.id] ?? 0)
+const total = computed(() => masterPrice.value * qty.value)
+const beltOwned = computed(() => !!inventory.items[captureBelt.id] || dex.shlagemons.some(m => m.heldItemId === captureBelt.id))
+const beltWorn = computed(() => dex.activeShlagemon?.heldItemId === captureBelt.id)
+
+function buyMaster() {
+  if (game.shlagpur < total.value)
+    return
+  game.addShlagpur(-total.value)
+  inventory.add(masterShlageball.id, qty.value)
+  toast.success(t(`${k}.bought`, { n: qty.value }), { category: 'money', level: 0 })
+}
+
+function buyBelt() {
+  if (inventory.buy(captureBelt.id))
+    toast.success(t(`${k}.beltBought`), { category: 'money', level: 0 })
+}
+
+function upgrade() {
+  if (resistance.upgradeBelt())
+    toast.success(t(`${k}.upgraded`, { n: beltLevel.value }), { category: 'money', level: 0 })
+}
+</script>
+
+<template>
+  <UiModal v-model="open" :title="t(`${k}.title`)" size="md">
+    <div class="flex flex-col gap-3 text-sm">
+      <p class="flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2 dark:bg-white/10">
+        <span class="opacity-70">{{ t(`${k}.balance`) }}</span>
+        <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" />
+      </p>
+
+      <section class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900">
+        <div class="flex items-center gap-3">
+          <img :src="masterShlageball.image" alt="" class="h-10 w-10 object-contain">
+          <div class="min-w-0 flex-1">
+            <b>{{ t(masterShlageball.name) }}</b>
+            <p class="text-xs opacity-70">
+              {{ t(`${k}.masterHint`) }}
+            </p>
+          </div>
+          <span class="text-xs opacity-70">{{ t(`${k}.owned`, { n: owned }) }}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            v-for="n in QUANTITIES"
+            :key="n"
+            type="button"
+            class="min-h-9 min-w-12 border rounded-lg px-3 text-sm font-semibold transition"
+            :class="qty === n ? 'border-brand bg-brand text-brand-on' : 'border-slate-300 dark:border-white/20 hover:border-brand'"
+            :aria-pressed="qty === n"
+            @click="qty = n"
+          >
+            ×{{ n }}
+          </button>
+          <UiButton class="ml-auto" type="valid" :disabled="game.shlagpur < total" @click="buyMaster">
+            {{ t(`${k}.buy`, { price: total.toLocaleString() }) }}
+          </UiButton>
+        </div>
+        <p v-if="masterDiscountPct > 0" class="text-xs text-emerald-600 dark:text-emerald-400">
+          {{ t(`${k}.discount`, { pct: masterDiscountPct }) }}
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900">
+        <div class="flex items-center gap-3">
+          <span :class="captureBelt.icon" class="text-3xl text-fuchsia-600 dark:text-fuchsia-400" />
+          <div class="min-w-0 flex-1">
+            <b>{{ t(captureBelt.name) }}</b>
+            <p class="text-xs opacity-70">
+              {{ t(`${k}.beltHint`) }}
+            </p>
+          </div>
+        </div>
+
+        <UiButton v-if="!beltOwned" type="valid" :disabled="game.shlagpur < (captureBelt.price ?? 0)" @click="buyBelt">
+          {{ t(`${k}.buy`, { price: captureBelt.price }) }}
+        </UiButton>
+        <template v-else>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">{{ t(`${k}.level`, { n: beltLevel, max: BELT_MAX_LEVEL }) }}</span>
+            <span class="text-xs opacity-70">{{ t(`${k}.bonus`, { n: beltPoints.toFixed(2) }) }}</span>
+          </div>
+          <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+            <div class="h-full bg-fuchsia-500" :style="{ width: `${beltLevel / BELT_MAX_LEVEL * 100}%` }" />
+          </div>
+          <UiButton v-if="beltUpgradeCost !== null" type="valid" :disabled="game.shlagpur < beltUpgradeCost" @click="upgrade">
+            {{ t(`${k}.upgrade`, { price: beltUpgradeCost.toLocaleString(), n: beltLevel + 1 }) }}
+          </UiButton>
+          <p v-else class="text-xs opacity-70">
+            {{ beltLevel >= BELT_MAX_LEVEL ? t(`${k}.maxed`) : t(`${k}.capped`, { cap: beltCap }) }}
+          </p>
+          <p class="text-xs opacity-70">
+            {{ beltWorn ? t(`${k}.worn`) : t(`${k}.notWorn`) }}
+            · {{ t(`${k}.perLevel`, { n: BELT_POINTS_PER_LEVEL }) }}
+          </p>
+        </template>
+      </section>
+
+      <p class="text-xs opacity-70">
+        {{ t(`${k}.rule`) }}
+      </p>
+    </div>
+  </UiModal>
+</template>

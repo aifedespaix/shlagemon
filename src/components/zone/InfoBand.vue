@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { shlagemonTypes } from '~/data/shlagemons-type'
+import { fachHourRemainingMs, fachHourType } from '~/utils/fachHour'
+
 /**
  * Slim informational band at the top of the wild fight scene: how far the zone
  * is completed (captured species) and how many Shlagemon were defeated there.
@@ -10,6 +13,12 @@ const zone = useZoneStore()
 const dex = useShlagedexStore()
 const progress = useZoneProgressStore()
 const modal = useZoneMonsModalStore()
+const anomaly = useAnomalyStore()
+/** Fach'Hour : le type fâché change chaque heure (voir utils/fachHour.ts). */
+const now = ref(Date.now())
+useIntervalFn(() => (now.value = Date.now()), 30_000)
+const fachType = computed(() => fachHourType(now.value))
+const fachMinutes = computed(() => Math.ceil(fachHourRemainingMs(now.value) / 60_000))
 
 const total = computed(() => zone.current.shlagemons?.length ?? 0)
 const captured = computed(() => (zone.current.shlagemons ?? []).filter(base => dex.shlagemons.some(m => m.base.id === base.id)).length)
@@ -38,6 +47,11 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
       <span class="i-carbon-trophy sc-crown" aria-hidden="true" />
       <span class="tabular-nums">{{ wins.toLocaleString() }}</span>
       <span class="zi-label">{{ t('components.zone.InfoBand.winsLabel') }}</span>
+    </span>
+    <span v-if="anomaly.active" class="zi-item fach" :title="t('components.zone.InfoBand.fachTitle')">
+      <span class="i-carbon-fire" aria-hidden="true" />
+      <span>{{ t(shlagemonTypes[fachType].name) }}</span>
+      <span class="zi-label">{{ t('components.zone.InfoBand.fach', { n: fachMinutes }) }}</span>
     </span>
   </button>
 </template>
@@ -84,5 +98,8 @@ const label = computed(() => `${t('components.zone.InfoBand.captured', { n: capt
 }
 .zone-info:focus-visible {
   outline: 3px solid var(--sc-focus);
+}
+.fach {
+  color: #c04dff;
 }
 </style>

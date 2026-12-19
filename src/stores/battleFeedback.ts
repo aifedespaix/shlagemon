@@ -5,6 +5,8 @@ export interface BattleRewardEvent {
   readonly id: number
   readonly coins: number
   readonly xp: number
+  /** Schlags purs (anomalie), 0 sinon. */
+  readonly shlagpur: number
 }
 
 /** Number of manual hits after which the "tap" hint is no longer shown. */
@@ -28,10 +30,10 @@ export const useBattleFeedbackStore = defineStore('battleFeedback', () => {
       totalClicks.value += 1
   }
 
-  function pushReward(coins: number, xp: number) {
-    if (coins <= 0 && xp <= 0)
+  function pushReward(coins: number, xp: number, shlagpur = 0) {
+    if (coins <= 0 && xp <= 0 && shlagpur <= 0)
       return
-    lastReward.value = { id: ++rewardId, coins, xp }
+    lastReward.value = { id: ++rewardId, coins, xp, shlagpur }
   }
 
   return {

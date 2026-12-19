@@ -1,0 +1,40 @@
+fr:
+  title: Full Schlag Pur
+  balance: Solde
+  masterHint: La seule balle qui capture au-dessus du niveau 150.
+  owned: '{n} en stock'
+  buy: 'Acheter · {price}'
+  discount: 'Remise de Résistance : -{pct} %'
+  bought: '{n} Master Shlagéball ajoutée(s)'
+  beltHint: S'équipe sur le Shlagémon actif et ajoute des points de chance à la Master.
+  beltBought: Ceinture de capture achetée
+  level: 'Niveau {n} / {max}'
+  bonus: '+{n} points de chance'
+  upgrade: 'Niveau {n} · {price}'
+  upgraded: 'Ceinture niveau {n}'
+  maxed: Niveau maximal.
+  capped: 'Niveau {cap} atteint. Les paliers de Résistance relèvent le plafond.'
+  worn: Portée par le Shlagémon actif.
+  notWorn: Pas portée par le Shlagémon actif.
+  perLevel: '+{n} point par niveau'
+  rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
+en:
+  title: Full Pure Schlag
+  balance: Balance
+  masterHint: The only ball that captures above level 150.
+  owned: '{n} in stock'
+  buy: 'Buy · {price}'
+  discount: 'Resistance discount: -{pct}%'
+  bought: '{n} Master Shlageball(s) added'
+  beltHint: Worn by the active Shlagemon, it adds capture chance points to the Master.
+  beltBought: Capture belt bought
+  level: 'Level {n} / {max}'
+  bonus: '+{n} chance points'
+  upgrade: 'Level {n} · {price}'
+  upgraded: 'Belt level {n}'
+  maxed: Maximum level.
+  capped: 'Level {cap} reached. Resistance milestones raise the cap.'
+  worn: Worn by the active Shlagemon.
+  notWorn: Not worn by the active Shlagemon.
+  perLevel: '+{n} point per level'
+  rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.

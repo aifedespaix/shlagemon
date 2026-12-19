@@ -13,11 +13,15 @@ const emit = defineEmits<{ ship: [], finale: [] }>()
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const store = useLaboratoryExpeditionStore()
+const resistance = useResistanceStore()
 const { expeditions, slots, freeSlots, legendaryCount, now } = storeToRefs(store)
 const k = 'components.laboratory.Hub'
 const ek = 'components.laboratory.Expeditions'
 
 const sheet = ref(false)
+const anomaly = useAnomalyStore()
+const storeOpen = ref(false)
+const resistanceOpen = ref(false)
 const weekName = computed(() => t(shlagemonTypes[weeklyType()].name))
 /** Emplacements verrouillés montrés (les deux prochains). */
 const locked = computed(() => Array.from({
@@ -63,6 +67,31 @@ function collect(id: string) {
         >
           <span class="i-carbon-trophy text-2xl" />
           <b>{{ t(`${k}.finale`) }}</b>
+        </button>
+      </div>
+
+      <div v-if="anomaly.active" class="flex flex-col gap-3 sm:flex-row">
+        <button
+          type="button"
+          class="min-h-16 flex flex-1 items-center gap-3 border rounded-xl bg-white p-3 text-left transition hover:border-brand dark:bg-slate-900"
+          @click="storeOpen = true"
+        >
+          <span class="i-carbon-shopping-cart text-2xl" />
+          <span class="flex flex-col">
+            <b>{{ t(`${k}.store`) }}</b>
+            <span class="text-xs opacity-70">{{ t(`${k}.storeHint`) }}</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="min-h-16 flex flex-1 items-center gap-3 border rounded-xl bg-white p-3 text-left transition hover:border-brand dark:bg-slate-900"
+          @click="resistanceOpen = true"
+        >
+          <span class="i-carbon-fire text-2xl" />
+          <span class="flex flex-col">
+            <b>{{ t(`${k}.resistance`) }}</b>
+            <span class="text-xs opacity-70">{{ t(`${k}.resistanceHint`, { n: resistance.maxedCount }) }}</span>
+          </span>
         </button>
       </div>
 
@@ -135,5 +164,7 @@ function collect(id: string) {
     </div>
 
     <LaboratoryExpeditions v-model="sheet" />
+    <LaboratoryStore v-model="storeOpen" />
+    <LaboratoryResistance v-model="resistanceOpen" />
   </div>
 </template>

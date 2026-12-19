@@ -20,7 +20,7 @@ watch(() => dex.activeShlagemon?.lvl, (lvl, old) => {
 
 watch(() => feedback.lastReward, (reward) => {
   if (reward)
-    push({ coins: reward.coins, xp: reward.xp })
+    push({ coins: reward.coins, xp: reward.xp, shlagpur: reward.shlagpur })
 })
 </script>
 
@@ -34,6 +34,10 @@ watch(() => feedback.lastReward, (reward) => {
       <span v-if="reward.coins > 0" class="reward-line flex items-center gap-1 text-amber-400">
         +{{ reward.coins.toLocaleString() }}
         <IconShlagidolar class="h-5 w-5" />
+      </span>
+      <span v-if="reward.shlagpur > 0" class="reward-line flex items-center gap-1 text-fuchsia-300">
+        +{{ reward.shlagpur.toLocaleString() }}
+        <IconShlagpur class="h-5 w-5" />
       </span>
       <span v-if="reward.xp > 0" class="reward-line text-sm text-brand-ink">
         {{ t('components.battle.RewardPops.xp', { n: reward.xp.toLocaleString() }) }}

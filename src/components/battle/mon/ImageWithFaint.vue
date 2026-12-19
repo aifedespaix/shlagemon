@@ -7,6 +7,8 @@ interface Props {
   /** Accessible name of the image. */
   alt: string
   shiny?: boolean
+  /** Contaminé par l'anomalie : halo violet pulsé et décrochage. */
+  corrupted?: boolean
   /** Mirror the sprite horizontally (player side). */
   flipped?: boolean
   /** Play the knock-out animation. */
@@ -24,6 +26,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   shiny: false,
+  corrupted: false,
   flipped: false,
   fainted: false,
   flash: false,
@@ -127,7 +130,7 @@ function onAnimationEnd() {
         <ShlagemonImage :id="props.id" class="max-h-full" />
       </div>
     </div>
-    <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash }">
+    <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash, 'corrupted': props.corrupted }">
       <ShlagemonImage
         :id="props.id"
         :alt="props.alt"
@@ -192,6 +195,12 @@ function onAnimationEnd() {
   opacity: 0;
   transition-duration: 0.2s;
 }
+.corrupted {
+  filter: drop-shadow(0 0 5px rgb(192 77 255 / 0.9)) drop-shadow(0 0 16px rgb(192 77 255 / 0.5));
+  animation:
+    corrupt-glow 2.4s ease-in-out infinite alternate,
+    corrupt-glitch 5.5s steps(1) infinite;
+}
 .hit-flash {
   animation: hit-flash 0.12s ease-out;
 }
@@ -206,6 +215,33 @@ function onAnimationEnd() {
 }
 .dust.active {
   animation: dust 0.6s forwards;
+}
+@keyframes corrupt-glow {
+  to {
+    filter: drop-shadow(0 0 8px rgb(192 77 255 / 1)) drop-shadow(0 0 28px rgb(192 77 255 / 0.7));
+  }
+}
+/* Un décrochage bref de temps en temps : le sprite saute d'un cran et vire au magenta. */
+@keyframes corrupt-glitch {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  93% {
+    transform: translate(-3px, 1px) skewX(-4deg);
+  }
+  95% {
+    transform: translate(3px, -1px) skewX(3deg);
+  }
+  97% {
+    transform: translate(-1px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corrupted {
+    animation: none;
+  }
 }
 @keyframes hit-flash {
   from {

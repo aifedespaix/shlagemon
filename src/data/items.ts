@@ -5,6 +5,7 @@ import {
   attackAmulet,
   attackRing,
 } from './items/wearables/attackRing'
+import { captureBelt } from './items/wearables/captureBelt'
 import { croakKing } from './items/wearables/croakKing'
 import { cuckRing } from './items/wearables/cuckRing'
 import {
@@ -13,6 +14,7 @@ import {
   defenseRing,
 } from './items/wearables/defenseRing'
 import { preyAmulet } from './items/wearables/preyAmulet'
+import { spaceCroa } from './items/wearables/spaceCroa'
 import {
   advancedVitalityRing,
   vitalityAmulet,
@@ -633,6 +635,8 @@ export const allItems = [
   xpAmulet,
   cuckRing,
   croakKing,
+  captureBelt,
+  spaceCroa,
   preyAmulet,
   attackRing,
   advancedAttackRing,

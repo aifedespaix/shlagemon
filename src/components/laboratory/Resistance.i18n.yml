@@ -1,0 +1,64 @@
+fr:
+  title: La Résistance Shlag
+  count: '{n} Shlagémon(s) niveau 200 · rareté 200'
+  next: 'Prochain palier : {n}'
+  intro: Un palier tous les dix Shlagémons au niveau 200 et à la rareté 200. Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
+  rank:
+    r0: Sympathisant
+    r1: Camarade
+    r2: Militant
+    r3: Organisateur
+    r4: Coordinateur
+    r5: Pilier
+    r6: Résistance totale
+  box:
+    normal: Boîte normale
+    rare: Boîte rare
+    epic: Boîte épique
+    legendary: Boîte légendaire
+  croa:
+    title: Croa de l'espace
+    hint: "Équipe-le sur ton Shlagémon actif : il laisse l'ennemi retenu à 1 PV et lance seul les balles du sac. Au-dessus du niveau 150, il n'utilise que la Master."
+    enabled: Actif
+    shinyOnly: Seulement les shiny
+    upgradeOnly: Seulement ceux qui améliorent ma collection (nouveau, ou rareté plus haute que la mienne)
+    minRarity: 'Rareté minimale : {n}'
+  perk:
+    shlagpur: '+{pct} % de Schlags purs au combat'
+    beltCap: 'Ceinture : un niveau de plus'
+    masterDiscount: 'Master moins chère de {pct} %'
+    croa: Débloque le Croa de l'espace
+    ultra: Les ultra shiny apparaissent plus souvent
+    box: Boîte seule
+en:
+  title: The Shlag Resistance
+  count: '{n} Shlagemon(s) at level 200 · rarity 200'
+  next: 'Next milestone: {n}'
+  intro: One milestone for every ten Shlagemons at level 200 and rarity 200. Each gives a box and a small edge toward completing the Shlagedex.
+  rank:
+    r0: Sympathizer
+    r1: Comrade
+    r2: Militant
+    r3: Organizer
+    r4: Coordinator
+    r5: Pillar
+    r6: Total Resistance
+  box:
+    normal: Normal box
+    rare: Rare box
+    epic: Epic box
+    legendary: Legendary box
+  croa:
+    title: Space Croak
+    hint: 'Equip it on your active Shlagemon: it leaves the chosen foe at 1 HP and throws balls from the bag on its own. Above level 150 it only uses the Master.'
+    enabled: Active
+    shinyOnly: Shiny only
+    upgradeOnly: Only those that improve my collection (new, or higher rarity than mine)
+    minRarity: 'Minimum rarity: {n}'
+  perk:
+    shlagpur: '+{pct}% Pure Schlags from fights'
+    beltCap: 'Belt: one more level'
+    masterDiscount: 'Master {pct}% cheaper'
+    croa: Unlocks the Space Croak
+    ultra: Ultra shinies appear more often
+    box: Box only

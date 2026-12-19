@@ -37,6 +37,10 @@ const { t } = useI18n()
 const documentVisibility = useDocumentVisibility()
 const visible = computed(() => documentVisibility.value === 'visible')
 
+const anomaly = useAnomalyStore()
+/** Ennemi touché par le Fâchisme : halo violet et décrochage de l'image (anomalie seulement). */
+const corrupted = computed(() => !props.belongsToPlayer && anomaly.active && (props.mon.rarity > 100 || props.mon.lvl > 100))
+
 const hp = toRef(props, 'hp')
 const { entries, remove } = useFloatingNumbers(hp, visible, {
   skip: delta => props.skipFloating?.(delta) ?? false,
@@ -68,6 +72,7 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
       :id="props.mon.base.id"
       :alt="t(props.mon.base.name)"
       :shiny="props.mon.isShiny"
+      :corrupted="corrupted"
       :flipped="props.flipped"
       :fainted="props.fainted"
       :flash="props.flash"

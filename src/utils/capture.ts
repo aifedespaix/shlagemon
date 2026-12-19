@@ -1,5 +1,20 @@
 import type { Ball, DexShlagemon } from '~/type'
-import { ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
+
+/**
+ * Paliers des balles, alignés sur les plafonds des badges d'arène : la
+ * Shlagéball couvre tout ce que permet le badge du village 20 (niv. 39), la
+ * Super tout ce que permettent ceux des villages 40 et 60 (niv. 79), et la
+ * Hyper, vendue au village 80, le reste. Chaque niveau autorisé par un badge
+ * a ainsi une balle achetable dans un village déjà atteint.
+ */
+export const BALL_TIER_1_MAX_LEVEL = 39
+export const BALL_TIER_2_MAX_LEVEL = 79
+/** Au-dessus de ce niveau (anomalie), seule la Master Shlagéball capture. */
+export const BALL_TIER_3_MAX_LEVEL = 150
+
+/** Nombre de secousses de la balle : la chance totale est celle de ces tentatives cumulées. */
+export const CAPTURE_ATTEMPTS = 3
 
 /**
  * Computes the capture chance for a given enemy and ball without applying randomness.
@@ -29,11 +44,15 @@ export function getCaptureChance(enemy: DexShlagemon, ball: Ball): number {
 }
 
 function masterShlagChance(enemy: DexShlagemon): number {
+  const dev = useDeveloperStore()
+  if (enemy.lvl > BALL_TIER_3_MAX_LEVEL) {
+    const total = masterTotalChance(enemy, useResistanceStore().activeBeltBonus)
+    return perAttemptFromTotal(total)
+  }
   const treatAsLegendary = enemy.base.speciality === 'legendary'
     || enemy.captureProfile === 'legendary'
   if (!treatAsLegendary)
     return 100
-  const dev = useDeveloperStore()
   const ratio = Math.min(1, Math.max(0, enemy.hpCurrent / enemy.hp))
   const finalChance = 1 + (1 - ratio) * 9
   const perAttempt = 1 - (1 - finalChance / 100) ** (1 / 2)
@@ -42,8 +61,29 @@ function masterShlagChance(enemy: DexShlagemon): number {
   return perAttempt * 100
 }
 
-/** Nombre de secousses de la balle : la chance totale est celle de ces tentatives cumulées. */
-export const CAPTURE_ATTEMPTS = 3
+/** Chance par secousse (en %) qui donne `total` % sur l'ensemble des secousses. */
+function perAttemptFromTotal(total: number): number {
+  const t = Math.min(1, Math.max(0, total / 100))
+  return (1 - (1 - t) ** (1 / CAPTURE_ATTEMPTS)) * 100
+}
+
+/**
+ * Chance totale (en %) de la Master Shlagéball sur un Shlagémon d'anomalie
+ * (niveau au-dessus de 150) : de 16 % à 10 % selon le niveau et la rareté,
+ * jusqu'à +25 % relatifs quand il est presque K.O., plus le bonus de ceinture
+ * (points). À 200/200 : 10 % à PV pleins, 12,5 % à 1 PV, 20 % avec une ceinture
+ * au maximum. Plafonné à 25 %.
+ *
+ * @param enemy - Cible.
+ * @param beltPoints - Points de capture apportés par la ceinture équipée.
+ */
+export function masterTotalChance(enemy: DexShlagemon, beltPoints = 0): number {
+  const lf = Math.min(1, Math.max(0, (enemy.lvl - BALL_TIER_3_MAX_LEVEL) / (ANOMALY_MAX_LEVEL - BALL_TIER_3_MAX_LEVEL)))
+  const rf = Math.min(1, Math.max(0, (enemy.rarity - BASE_MAX_RARITY) / (ANOMALY_MAX_RARITY - BASE_MAX_RARITY)))
+  const base = 16 - 6 * lf * rf
+  const hp = Math.min(1, Math.max(0, enemy.hpCurrent / enemy.hp))
+  return Math.min(25, base * (1 + 0.25 * (1 - hp)) + beltPoints)
+}
 
 /**
  * Chance totale de capture (0 à 100) affichée au joueur : celle d'une balle lancée,
@@ -101,16 +141,6 @@ function captureBonusMultiplier(): number {
 }
 
 /**
- * Paliers des balles, alignés sur les plafonds des badges d'arène : la
- * Shlagéball couvre tout ce que permet le badge du village 20 (niv. 39), la
- * Super tout ce que permettent ceux des villages 40 et 60 (niv. 79), et la
- * Hyper, vendue au village 80, le reste. Chaque niveau autorisé par un badge
- * a ainsi une balle achetable dans un village déjà atteint.
- */
-export const BALL_TIER_1_MAX_LEVEL = 39
-export const BALL_TIER_2_MAX_LEVEL = 79
-
-/**
  * Niveau maximal qu'une balle peut capturer, ou `null` si elle n'a pas de limite.
  *
  * @param ball - Balle (ou son identifiant).
@@ -124,6 +154,8 @@ export function ballMaxLevel(ball: Pick<Ball, 'id'> | string): number | null {
       return BALL_TIER_1_MAX_LEVEL
     case 'super-shlageball':
       return BALL_TIER_2_MAX_LEVEL
+    case 'hyper-shlageball':
+      return BALL_TIER_3_MAX_LEVEL
     default:
       return null
   }

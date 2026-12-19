@@ -132,6 +132,8 @@ declare module 'vue' {
     LaboratoryExpeditions: typeof import('./components/laboratory/Expeditions.vue')['default']
     LaboratoryHub: typeof import('./components/laboratory/Hub.vue')['default']
     LaboratoryHud: typeof import('./components/laboratory/Hud.vue')['default']
+    LaboratoryResistance: typeof import('./components/laboratory/Resistance.vue')['default']
+    LaboratoryStore: typeof import('./components/laboratory/Store.vue')['default']
     LanguageSelector: typeof import('./components/LanguageSelector.vue')['default']
     LayoutBackToSceneButton: typeof import('./components/layout/BackToSceneButton.vue')['default']
     LayoutDrunkOverlay: typeof import('./components/layout/DrunkOverlay.vue')['default']

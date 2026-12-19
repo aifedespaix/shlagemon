@@ -1,0 +1,8 @@
+fr:
+  name: Croa de l'espace
+  description: Capture seul les Shlagémons que tu choisis.
+  details: Porté par le Shlagémon actif, il laisse l'ennemi qui correspond à ses filtres à 1 PV puis lance les balles du sac jusqu'à la capture. Les filtres se règlent au laboratoire, dans la Résistance.
+en:
+  name: Space Croak
+  description: Captures the Shlagemons you choose on its own.
+  details: Worn by the active Shlagemon, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set the filters at the laboratory, in the Resistance.

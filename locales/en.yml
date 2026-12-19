@@ -233,6 +233,8 @@ components:
       lock:
         trainer: Trainer
         badge: Badge needed
+      croa:
+        empty: 'Space Croak: no suitable ball left, it lets go.'
     Shlagemon:
       ownedTooltip: You already own this Shlagemon
       ownedRarity100Tooltip: You own this Shlagemon at rarity 100
@@ -2385,6 +2387,8 @@ components:
       details: See the zone Shlagemon
       capturedLabel: captured
       winsLabel: defeated
+      fach: Fach'Hour · {n} min
+      fachTitle: "The Fach'Hour: Shlagemons of this type give double Pure Schlags and appear more often. It changes every hour."
   pwa:
     InstallBanner:
       title: Install the app?
@@ -3418,6 +3422,62 @@ components:
       unlock: Get {count} legendary to unlock
       hint: Each legendary you own unlocks one more slot.
       weekly: 'Type of the week: {type} (+50% ShlagPur on shots and expeditions).'
+      store: Full Pure Schlag
+      storeHint: Master Shlageball, capture belt
+      resistance: The Resistance
+      resistanceHint: '{n} Shlagemon(s) 200/200 · milestones'
+    Resistance:
+      title: The Shlag Resistance
+      count: '{n} Shlagemon(s) at level 200 · rarity 200'
+      next: 'Next milestone: {n}'
+      intro: One milestone for every ten Shlagemons at level 200 and rarity 200. Each gives a box and a small edge toward completing the Shlagedex.
+      rank:
+        r0: Sympathizer
+        r1: Comrade
+        r2: Militant
+        r3: Organizer
+        r4: Coordinator
+        r5: Pillar
+        r6: Total Resistance
+      box:
+        normal: Normal box
+        rare: Rare box
+        epic: Epic box
+        legendary: Legendary box
+      perk:
+        shlagpur: +{pct}% Pure Schlags from fights
+        beltCap: 'Belt: one more level'
+        masterDiscount: Master {pct}% cheaper
+        croa: Unlocks the Space Croak
+        ultra: Ultra shinies appear more often
+        box: Box only
+      croa:
+        title: Space Croak
+        hint: 'Equip it on your active Shlagemon: it leaves the chosen foe at 1 HP and throws balls from the bag on its own. Above level 150 it only uses the Master.'
+        enabled: Active
+        shinyOnly: Shiny only
+        upgradeOnly: Only those that improve my collection (new, or higher rarity than mine)
+        minRarity: 'Minimum rarity: {n}'
+    Store:
+      title: Full Pure Schlag
+      balance: Balance
+      masterHint: The only ball that captures above level 150.
+      owned: '{n} in stock'
+      buy: Buy · {price}
+      discount: 'Resistance discount: -{pct}%'
+      bought: '{n} Master Shlageball(s) added'
+      beltHint: Worn by the active Shlagemon, it adds capture chance points to the Master.
+      beltBought: Capture belt bought
+      level: Level {n} / {max}
+      bonus: +{n} chance points
+      upgrade: Level {n} · {price}
+      upgraded: Belt level {n}
+      maxed: Maximum level.
+      capped: Level {cap} reached. Resistance milestones raise the cap.
+      worn: Worn by the active Shlagemon.
+      notWorn: Not worn by the active Shlagemon.
+      perLevel: +{n} point per level
+      rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
   achievement:
     Item:
       claim: +{n}
@@ -3881,6 +3941,14 @@ data:
           name: Experience Amulet
           description: Greatly increases the wearer's XP.
           details: When worn, increases experience gained in battle by 33%. Can stack with XP potions.
+      captureBelt:
+        name: Capture belt
+        description: Raises the Master Shlageball's chance.
+        details: Worn by the active Shlagemon, it adds capture chance points to the Master Shlageball against anomaly Shlagemons. Upgrade it at the Full Pure Schlag shop in the laboratory.
+      spaceCroa:
+        name: Space Croak
+        description: Captures the Shlagemons you choose on its own.
+        details: Worn by the active Shlagemon, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set the filters at the laboratory, in the Resistance.
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.

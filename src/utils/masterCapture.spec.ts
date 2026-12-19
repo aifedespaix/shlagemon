@@ -1,0 +1,39 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { balls, hyperShlageball, masterShlageball } from '~/data/items/shlageball'
+import carapouffe from '~/data/shlagemons/carapouffe'
+import { getTotalCaptureChance, isBallTooWeak, masterTotalChance } from './capture'
+import { createDexShlagemon } from './dexFactory'
+
+function foe(lvl: number, rarity: number, hpRatio = 1) {
+  const mon = createDexShlagemon(carapouffe, false, lvl)
+  mon.rarity = rarity
+  mon.hp = 1000
+  mon.hpCurrent = 1000 * hpRatio
+  return mon
+}
+
+describe('master Shlagéball au-dessus du niveau 150', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('la Hyper ne capture plus au-delà de 150', () => {
+    expect(isBallTooWeak(hyperShlageball, 150)).toBe(false)
+    expect(isBallTooWeak(hyperShlageball, 151)).toBe(true)
+    expect(isBallTooWeak(balls[3], 200)).toBe(false)
+  })
+
+  it('tourne autour de 10 % à 200/200, 12,5 % à 1 PV', () => {
+    expect(masterTotalChance(foe(200, 200))).toBeCloseTo(10, 5)
+    expect(masterTotalChance(foe(200, 200, 0))).toBeCloseTo(12.5, 5)
+  })
+
+  it('la ceinture au maximum monte à 20 % sans dépasser le plafond', () => {
+    expect(masterTotalChance(foe(200, 200, 0), 7.5)).toBeCloseTo(20, 5)
+    expect(masterTotalChance(foe(151, 100, 0), 20)).toBe(25)
+  })
+
+  it('le total affiché suit la formule, et la Master reste à 100 % sous 151', () => {
+    expect(getTotalCaptureChance(foe(200, 200), masterShlageball)).toBeCloseTo(10, 4)
+    expect(getTotalCaptureChance(foe(120, 150), masterShlageball)).toBe(100)
+  })
+})

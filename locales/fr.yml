@@ -237,6 +237,8 @@ components:
       lock:
         trainer: Dresseur
         badge: Badge requis
+      croa:
+        empty: "Croa de l'espace : plus de balle adaptée, il lâche prise."
     Shlagemon:
       ownedTooltip: Vous possédez déjà ce Shlagémon
       ownedRarity100Tooltip: Vous possédez ce Shlagémon en rareté 100
@@ -2392,6 +2394,8 @@ components:
       details: Voir les Shlagémons de la zone
       capturedLabel: capturés
       winsLabel: vaincus
+      fach: Fach'Hour · {n} min
+      fachTitle: "La Fach'Hour : les Shlagémons de ce type rapportent le double de Schlags purs et apparaissent plus souvent. Elle change chaque heure."
   pwa:
     InstallBanner:
       title: Installer l’application ?
@@ -3425,6 +3429,62 @@ components:
       unlock: Obtiens {count} légendaire(s) pour l’ouvrir
       hint: Chaque légendaire obtenu ouvre un emplacement de plus.
       weekly: 'Type de la semaine : {type} (+50 % de ShlagPur au tir et en expédition).'
+      store: Full Schlag Pur
+      storeHint: Master Shlagéball, ceinture de capture
+      resistance: La Résistance
+      resistanceHint: '{n} Shlagémon(s) 200/200 · paliers'
+    Resistance:
+      title: La Résistance Shlag
+      count: '{n} Shlagémon(s) niveau 200 · rareté 200'
+      next: 'Prochain palier : {n}'
+      intro: Un palier tous les dix Shlagémons au niveau 200 et à la rareté 200. Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
+      rank:
+        r0: Sympathisant
+        r1: Camarade
+        r2: Militant
+        r3: Organisateur
+        r4: Coordinateur
+        r5: Pilier
+        r6: Résistance totale
+      box:
+        normal: Boîte normale
+        rare: Boîte rare
+        epic: Boîte épique
+        legendary: Boîte légendaire
+      perk:
+        shlagpur: +{pct} % de Schlags purs au combat
+        beltCap: 'Ceinture : un niveau de plus'
+        masterDiscount: Master moins chère de {pct} %
+        croa: Débloque le Croa de l'espace
+        ultra: Les ultra shiny apparaissent plus souvent
+        box: Boîte seule
+      croa:
+        title: Croa de l'espace
+        hint: "Équipe-le sur ton Shlagémon actif : il laisse l'ennemi retenu à 1 PV et lance seul les balles du sac. Au-dessus du niveau 150, il n'utilise que la Master."
+        enabled: Actif
+        shinyOnly: Seulement les shiny
+        upgradeOnly: Seulement ceux qui améliorent ma collection (nouveau, ou rareté plus haute que la mienne)
+        minRarity: 'Rareté minimale : {n}'
+    Store:
+      title: Full Schlag Pur
+      balance: Solde
+      masterHint: La seule balle qui capture au-dessus du niveau 150.
+      owned: '{n} en stock'
+      buy: Acheter · {price}
+      discount: 'Remise de Résistance : -{pct} %'
+      bought: '{n} Master Shlagéball ajoutée(s)'
+      beltHint: S'équipe sur le Shlagémon actif et ajoute des points de chance à la Master.
+      beltBought: Ceinture de capture achetée
+      level: Niveau {n} / {max}
+      bonus: +{n} points de chance
+      upgrade: Niveau {n} · {price}
+      upgraded: Ceinture niveau {n}
+      maxed: Niveau maximal.
+      capped: Niveau {cap} atteint. Les paliers de Résistance relèvent le plafond.
+      worn: Portée par le Shlagémon actif.
+      notWorn: Pas portée par le Shlagémon actif.
+      perLevel: +{n} point par niveau
+      rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
   achievement:
     Item:
       claim: +{n}
@@ -3888,6 +3948,14 @@ data:
           name: Amulette d'expérience
           description: Augmente grandement l'XP du porteur.
           details: Portée par un Shlagémon, elle augmente l'expérience gagnée en combat de 33%. Effet cumulable avec les potions d'expérience.
+      captureBelt:
+        name: Ceinture de capture
+        description: Augmente la chance de la Master Shlagéball.
+        details: Équipée sur le Shlagémon actif, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore au magasin Full Schlag Pur du laboratoire.
+      spaceCroa:
+        name: Croa de l'espace
+        description: Capture seul les Shlagémons que tu choisis.
+        details: Porté par le Shlagémon actif, il laisse l'ennemi qui correspond à ses filtres à 1 PV puis lance les balles du sac jusqu'à la capture. Les filtres se règlent au laboratoire, dans la Résistance.
     defensePotion:
       name: Potion de Défense
       description: Augmente temporairement la défense.

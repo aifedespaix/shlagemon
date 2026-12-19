@@ -1,0 +1,81 @@
+import type { Ball, DexShlagemon } from '~/type'
+import { defineStore } from 'pinia'
+import { balls } from '~/data/items/shlageball'
+import { spaceCroa } from '~/data/items/wearables/spaceCroa'
+import { getTotalCaptureChance, isBallTooWeak } from '~/utils/capture'
+
+/**
+ * Réglages du Croa de l'espace (capture automatique) et choix de la balle à
+ * lancer. L'objet agit quand il est porté par le Shlagémon actif, que le palier
+ * de Résistance l'a débloqué et que l'ennemi passe tous les filtres.
+ */
+export const useSpaceCroaStore = defineStore('spaceCroa', () => {
+  const dex = useShlagedexStore()
+  const inventory = useInventoryStore()
+  const resistance = useResistanceStore()
+
+  /** Interrupteur général. */
+  const enabled = ref(true)
+  /** Seulement les shiny. */
+  const shinyOnly = ref(false)
+  /** Rareté minimale de l'ennemi (1 = tout). */
+  const minRarity = ref(1)
+  /** Seulement ceux qui améliorent la collection : espèce absente, ou rareté plus haute que la mienne. */
+  const upgradeOnly = ref(false)
+
+  /** L'ennemi passe-t-il les filtres ? */
+  function accepts(enemy: DexShlagemon): boolean {
+    if (shinyOnly.value && !enemy.isShiny)
+      return false
+    if (enemy.rarity < minRarity.value)
+      return false
+    if (upgradeOnly.value) {
+      const mine = dex.shlagemons.find(m => m.base.id === enemy.base.id)
+      if (mine && enemy.rarity <= mine.rarity && !(enemy.isShiny && !mine.isShiny))
+        return false
+    }
+    return true
+  }
+
+  /** Le Croa doit-il prendre ce combat en charge ? */
+  function matches(enemy: DexShlagemon, player: DexShlagemon): boolean {
+    return enabled.value
+      && resistance.croaUnlocked
+      && player.heldItemId === spaceCroa.id
+      && accepts(enemy)
+  }
+
+  /**
+   * Balle à lancer : la Master au-dessus du niveau 150 (seule valable), sinon la
+   * meilleure balle ordinaire en stock qui n'est pas trop faible. La Master
+   * n'est jamais gaspillée sous le niveau 151.
+   */
+  function pickBall(enemy: DexShlagemon): Ball | null {
+    const stock = (b: Ball) => (inventory.items[b.id] ?? 0) > 0
+    const usable = balls.filter(b => stock(b) && !isBallTooWeak(b, enemy.lvl))
+    if (enemy.lvl > 150)
+      return usable.find(b => b.id === 'master-shlag') ?? null
+    const ordinary = usable.filter(b => b.id !== 'master-shlag')
+    return ordinary.sort((a, b) => getTotalCaptureChance(enemy, b) - getTotalCaptureChance(enemy, a))[0] ?? null
+  }
+
+  function reset() {
+    enabled.value = true
+    shinyOnly.value = false
+    minRarity.value = 1
+    upgradeOnly.value = false
+  }
+
+  return {
+    enabled,
+    shinyOnly,
+    minRarity,
+    upgradeOnly,
+    accepts,
+    matches,
+    pickBall,
+    reset,
+  }
+}, {
+  persist: true,
+})

@@ -4,7 +4,9 @@ import { storeToRefs } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
+import { shlagpurForKill } from '~/utils/anomalyReward'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
+import { FACH_HOUR_SPAWN_SHARE, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
 
 const ui = useUIStore()
@@ -24,15 +26,24 @@ const audio = useAudioStore()
 const battleStats = useBattleStatsStore()
 const wildLevel = useWildLevelStore()
 const feedback = useBattleFeedbackStore()
+const anomaly = useAnomalyStore()
+const resistance = useResistanceStore()
 
 const enemy = ref(null as DexShlagemon | null)
 
 function createEnemy(): DexShlagemon | null {
   const available = zone.current.shlagemons?.length ? zone.current.shlagemons : allShlagemons
   let pool = available
+  // Fach'Hour : une rencontre d'anomalie sur trois vise le type fâché de l'heure.
+  if (anomaly.active && Math.random() < FACH_HOUR_SPAWN_SHARE) {
+    const hour = fachHourType()
+    const fached = available.filter(b => b.types.some(ty => ty.id === hour))
+    if (fached.length)
+      pool = fached
+  }
   const last = progress.lastEncounters[zone.current.id]
   if (last?.length >= 3 && last.every(id => id === last[0])) {
-    const filtered = available.filter(b => b.id !== last[0])
+    const filtered = pool.filter(b => b.id !== last[0])
     if (filtered.length)
       pool = filtered
   }
@@ -42,7 +53,6 @@ function createEnemy(): DexShlagemon | null {
   const min = Number(zone.current.minLevel ?? 1)
   const zoneMax = zoneMaxLevel.value ?? (min + 1)
   const max = Math.max(zoneMax - 1, min)
-  const anomaly = useAnomalyStore()
   // Anomalie : niveau 1-200 et rareté 100-200 dans n'importe quelle zone.
   const lvl = anomaly.active
     ? rollAnomalyLevel(dex.highestLevel)
@@ -106,11 +116,17 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     const coinsBefore = game.shlagidolar
     game.addShlagidolar(zone.rewardMultiplier)
     notifyAchievement({ type: 'battle-win', stronger, species: defeated.base.id })
+    const shlagpur = anomaly.active
+      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated))
+      : 0
+    if (shlagpur > 0)
+      game.addShlagpur(shlagpur)
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
         ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(dex.xpGainForLevel(defeated.lvl)), defeated.lvl)
         : 0,
+      shlagpur,
     )
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(defeated.lvl)

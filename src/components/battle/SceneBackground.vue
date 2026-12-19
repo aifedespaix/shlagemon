@@ -12,6 +12,8 @@ const props = defineProps<{
   tint?: string
 }>()
 
+const anomaly = useAnomalyStore()
+
 const theme = computed(() => getZoneTheme(props.zoneId))
 const style = computed(() => ({
   '--scene-top': theme.value.top,
@@ -24,6 +26,7 @@ const style = computed(() => ({
 <template>
   <div class="scene-bg pointer-events-none absolute inset-0 overflow-hidden" :class="{ 'scene-dark': theme.dark }" :style="style" aria-hidden="true">
     <div class="scene-glow" />
+    <div v-if="anomaly.active" class="scene-psy" />
     <div class="scene-night" />
   </div>
 </template>
@@ -45,6 +48,27 @@ const style = computed(() => ({
     transparent 70%
   );
   transition: background 0.6s ease;
+}
+.scene-psy {
+  position: absolute;
+  inset: -40%;
+  /* Anomalie : un vortex lent de couleurs saturées sous la scène (transform + filter seulement). */
+  background: conic-gradient(from 0deg at 50% 50%, #c04dff, #4cd6a0, #ffd34d, #ff4d8d, #4dc0ff, #c04dff);
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  filter: blur(36px) saturate(1.4);
+  animation: psy-spin 48s linear infinite;
+  will-change: transform;
+}
+@keyframes psy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-psy {
+    animation: none;
+  }
 }
 .scene-night {
   position: absolute;

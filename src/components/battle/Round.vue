@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardOwnership, InfoCardReaction } from '~/components/battle/InfoCard.vue'
+import type { BallId } from '~/data/items/shlageball'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { CaptureState } from '~/utils/captureProgress'
+import { toast } from '~/modules/toast'
+import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 import { enemyKitEffects } from '~/utils/enemyKit'
+import { isFachHour } from '~/utils/fachHour'
 import { implantCritChance } from '~/utils/implants'
 
 const props = withDefaults(defineProps<{
@@ -53,6 +57,7 @@ const zone = useZoneStore()
 const multiExp = useMultiExpStore()
 const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
+const game = useGameStore()
 const kingPotion = useKingPotionStore()
 const travel = useZoneTravelStore()
 const reducedMotion = useReducedMotion()
@@ -104,6 +109,12 @@ const playerMaxHp = computed(() => dex.maxHp(displayedPlayer.value))
 const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
+const captureRef = ref<{ open: () => void } | null>(null)
+const croa = useSpaceCroaStore()
+const ballStore = useBallStore()
+/** Croa de l'espace : vrai tant qu'il lance seul les balles sur l'ennemi affiché. */
+let croaActive = false
+let croaTimer: ReturnType<typeof setTimeout> | undefined
 /** Étape de la tentative de capture, affichée sur la carte de l'ennemi. */
 const captureState = ref<CaptureState | null>(null)
 
@@ -402,6 +413,59 @@ function stopBattleForCapture() {
   stopBattle()
 }
 
+function stopCroa() {
+  croaActive = false
+  if (croaTimer)
+    clearTimeout(croaTimer)
+  croaTimer = undefined
+}
+onBeforeUnmount(stopCroa)
+
+/** Le Croa renonce (plus de balle adaptée) : le combat normal reprend. */
+function croaGiveUp() {
+  stopCroa()
+  toast.info(t('components.battle.Round.croa.empty'), { category: 'combat', level: 1 })
+  startBattle()
+}
+
+/** Une tentative du Croa : choisit la balle, la lance, et vérifie qu'elle est partie. */
+function croaStep() {
+  croaTimer = undefined
+  if (!croaActive || !showCapture.value)
+    return
+  const enemy = displayedEnemy.value
+  const ball = croa.pickBall(enemy)
+  if (!ball) {
+    croaGiveUp()
+    return
+  }
+  ballStore.equip(ball.id as BallId)
+  nextTick(() => {
+    captureRef.value?.open()
+    // Rien n'est parti (badge manquant, ennemi K.O.) : on ne boucle pas.
+    nextTick(() => {
+      if (croaActive && !captureState.value)
+        croaGiveUp()
+    })
+  })
+}
+
+/** À l'arrivée d'un ennemi : si le Croa le retient, il le laisse à 1 PV et commence à lancer. */
+function engageCroa() {
+  stopCroa()
+  if (!showCapture.value || !croa.matches(displayedEnemy.value, displayedPlayer.value))
+    return
+  croaActive = true
+  croaTimer = setTimeout(() => {
+    if (!croaActive)
+      return
+    stopBattle()
+    displayedEnemy.value.hpCurrent = 1
+    syncEnemyHp()
+    croaStep()
+  }, 700)
+}
+
 function startBattle() {
   clearResumeTimer()
   lastBattleStart = Date.now()
@@ -435,17 +499,27 @@ async function onCaptureEnd(success: boolean) {
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny })
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
-      feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(xp), props.enemy.lvl))
+      const shlagpur = useAnomalyStore().active
+        ? shlagpurForCapture(props.enemy.lvl, props.enemy.rarity, useResistanceStore().shlagpurPct, isFachHour(props.enemy))
+        : 0
+      if (shlagpur > 0)
+        game.addShlagpur(shlagpur)
+      feedback.pushReward(0, dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(xp), props.enemy.lvl), shlagpur)
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, props.enemy.lvl)
       await multiExp.distribute(xp, props.enemy.lvl)
     }
+    stopCroa()
     emit('capture')
     showConfetti.value = true
     useTimeoutFn(() => (showConfetti.value = false), 800)
   }
   else {
-    // Capture ratée : les attaques automatiques reprennent après une courte pause.
+    // Capture ratée : le Croa relance seul, sinon les attaques reprennent après une courte pause.
     clearResumeTimer()
+    if (croaActive) {
+      croaTimer = setTimeout(croaStep, CAPTURE_FAIL_PAUSE_MS)
+      return
+    }
     resumeTimer = setTimeout(() => {
       resumeTimer = undefined
       startBattle()
@@ -462,6 +536,7 @@ watch(
     stopBattle()
     displayedEnemy.value = val
     startBattle()
+    engageCroa()
   },
   { immediate: true },
 )
@@ -672,6 +747,7 @@ function onClick(e: MouseEvent) {
         <!-- Extension de capture : seulement face à un sauvage, jamais face à un dresseur. -->
         <template v-if="showCapture" #extension>
           <BattleCapture
+            ref="captureRef"
             :enemy="props.enemy"
             :enemy-hp="enemyHp"
             :player-hp="playerHp"

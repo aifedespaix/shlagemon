@@ -4,6 +4,13 @@
  * sans effet sur les clics. Visible seulement quand l'anomalie est active.
  */
 const anomaly = useAnomalyStore()
+const resistance = useResistanceStore()
+
+// Sauvegarde déjà au-delà d'un palier : on rattrape les boîtes et le Croa dus.
+onMounted(() => {
+  if (anomaly.active)
+    resistance.claimMilestones()
+})
 </script>
 
 <template>

@@ -4,9 +4,13 @@ fr:
     new: NOUVEAU
     rarity: RARETÉ
   xp: 'Expérience {n} %'
+  croa:
+    empty: "Croa de l'espace : plus de balle adaptée, il lâche prise."
 en:
   status:
     shiny: SHINY
     new: NEW
     rarity: RARITY
   xp: 'Experience {n} %'
+  croa:
+    empty: 'Space Croak: no suitable ball left, it lets go.'
