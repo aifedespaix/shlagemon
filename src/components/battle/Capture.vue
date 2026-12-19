@@ -271,11 +271,9 @@ const tooltipContent = computed(() => ({
   popperClass: 'capture-tip',
   // Sous la languette : au-dessus, elle masquerait le nom et la jauge de la carte.
   placement: 'bottom',
-  // Pas d'infobulle pendant la tentative : la carte raconte déjà ce qui se passe.
-  // On coupe les déclencheurs ; la bulle ouverte se ferme d'elle-même.
-  triggers: busy.value
-    ? []
-    : ['hover', 'focus', 'touch'],
+  // Toujours active, quel que soit l'état (repos, tentative, verrou, délai) : jamais de `disabled`
+  // ni de triggers vides, sinon floating/disabled coupent le survol.
+  triggers: ['hover', 'focus', 'touch'],
 }))
 
 /** Publie l'étape en cours à la carte de l'ennemi. */
@@ -401,7 +399,6 @@ defineExpose({ open })
     :tone="tone"
     native-type="button"
     :aria-label="tooltip"
-    :disabled="ballDisabled && !locked && !busy && ballCount > 0"
     :aria-disabled="ballDisabled"
     @click="open"
   >
@@ -454,7 +451,6 @@ defineExpose({ open })
       :tone="tone"
       native-type="button"
       :aria-label="tooltip"
-      :disabled="ballDisabled && !locked && !busy && ballCount > 0"
       :aria-disabled="ballDisabled"
       data-test="capture-shortcut"
       @click="open"
@@ -711,7 +707,9 @@ defineExpose({ open })
 }
 /* Plus de ball : reste cliquable (clic sec) mais garde l'allure d'un bouton désactivé. */
 .cap-ext.nobal:not(.busy),
-.cap-quick.nobal:not(.busy) {
+.cap-quick.nobal:not(.busy),
+.cap-ext.off:not(.busy):not(.locked),
+.cap-quick.off:not(.busy):not(.locked) {
   border-color: var(--btn-disabled-line);
   background: var(--btn-disabled-bg);
   color: var(--btn-disabled-ink);
