@@ -36,6 +36,8 @@ déjeuner. Jamais de grands discours.
 - Avant le combat : pari sur un petit déj.
 - Après sa défaite : promet le petit déj, ne le paie jamais.
 
+- Depuis le 19 décembre 2026 : tient la chambre d'hôtes « Au Veau Couché » (village des Veaux du Gland), où les Shlagémons fatigués dorment ; elle y parle toujours de petit déj.
+
 ## 6. Relations
 
 - Caillou : collègue de la première heure, ils se disputent les croissants.

@@ -1,78 +1,80 @@
 fr:
   title: Au Veau Couché
-  exit: Quitter l'auberge
+  exit: Quitter la chambre d'hôtes
+  roomLabel: Les lits de la chambre d'hôtes
+  signAria: Enseigne de la chambre d'hôtes Au Veau Couché, sous la lune
   intro: >-
-    Entre, mon petit, entre. Ici, on dort comme un veau, et ça repose son
-    Shlagémon en {minutes} minutes au lieu d'une journée. J'ai {slots} lits.
-    Un Shlagémon qui ronfle est un Shlagémon qui progresse.
-  cta: Voir les chambres
-  outro: Reviens vite. Les draps sont chauds et le tricot n'attend pas.
+    Ouais, c'est chez moi, maintenant. Les rois, ça va, ça vient. Y a {slots}
+    lits, un par Shlagémon, et ça dort grave bien. Si ton Shlagémon est crevé,
+    pose-le là, il se remettra de ouf. Et demain, y a le petit déj. Peut-être.
+  cta: Voir les lits
+  outro: Passe quand tu veux. Pas trop tôt le matin, par contre.
   quips:
     welcome:
-      - Chut, ça ronfle. Mais entre, entre.
-      - Un Shlagémon qui ronfle est un Shlagémon qui progresse.
-      - Je tricote un pull pour ton principal. Il fait déjà trois mètres.
+      - Chut. Ça ronfle, là-haut.
+      - Pose-le dans un lit, je m'occupe du reste. Enfin, des draps.
+      - Caillou est passé hier. Il a dormi avec son bonnet, ça lui tient chaud.
     rest:
-      - Au lit ! Je lui borde les couvertures et lui chante la berceuse du Veau.
-      - Un petit coin tranquille pour lui. Ne le réveille pas avant l'heure.
-      - Il dort déjà ? Quel talent !
+      - Voilà, bordé. Faut pas le réveiller avant qu'il soit prêt, hein.
+      - Un lit, des draps, un petit déj en vue. Il va bien.
+      - Tu vois, il dort déjà. Il avait besoin de ça.
     release:
-      - Il n'a pas fini son rêve, mais bon, tu es le patron.
-      - Tiens, il est tout rond. Retour au turbin !
+      - Il a pas fini sa nuit. Mais c'est toi le boss, grave.
+      - Allez, debout. Le petit déj attendra.
+    ready:
+      - Regarde-le, il est tout frais. Bon, c'est le petit déj ou on y va ?
     full:
-      - J'ai plus un lit de libre ! Réveille quelqu'un d'abord.
-  sleepers: À l'auberge
-  places: '{used} / {slots} lits'
-  empty: 'Personne dans les lits. Un Shlagémon épuisé qui dort ici repart en {minutes} minutes.'
+      - Plus un lit de libre. Réveille quelqu'un d'abord.
+  freeBed: Lit libre
   level: 'Niv. {lvl}'
   wake: Réveiller
-  tired: Fatigués
-  noneTired: Aucun de tes Shlagémons n'est fatigué pour l'instant. Reviens quand tu auras farmé.
+  tired: Ceux qui piquent du nez
+  noneTired: Personne n'a l'air fatigué pour l'instant. Reviens quand tu auras bien farmé.
   lay: Coucher
-  full: "Plus de lit libre : réveille quelqu'un pour en coucher un autre."
+  full: Plus de lit libre. Réveille quelqu'un pour en coucher un autre.
   rulesTitle: Comment ça marche
   rules: >-
-    La fatigue monte avec les victoires (un peu pour le principal, moitié moins
-    pour la liste du Multi-EXP). Elle redescend de 1 % par minute. À 100 %, le
-    Shlagémon est épuisé 24 h : plus d'XP Multi-EXP, dégâts divisés par 10. À
-    l'auberge, ces 24 h passent en {minutes} minutes. Un Shlagémon à l'auberge
-    est occupé : il ne combat pas et quitte le Multi-EXP.
+    Chaque victoire fatigue un peu. À 100 %, le Shlagémon est épuisé : plus
+    d'XP Multi-EXP, et des dégâts divisés par 10. Dans un lit, il récupère
+    beaucoup plus vite qu'en se baladant. Il est occupé tant qu'il dort : il
+    ne combat pas et quitte le Multi-EXP.
 en:
   title: Au Veau Couché
-  exit: Leave the inn
+  exit: Leave the guesthouse
+  roomLabel: The guesthouse beds
+  signAria: Sign of the Au Veau Couché guesthouse, under the moon
   intro: >-
-    Come in, dear, come in. Here we sleep like a calf, and a Shlagémon is
-    rested in {minutes} minutes instead of a whole day. I have {slots} beds.
-    A snoring Shlagémon is a growing Shlagémon.
-  cta: See the rooms
-  outro: Come back soon. The sheets are warm and the knitting won't wait.
+    Yeah, it's mine now. Kings come and go. There are {slots} beds, one per
+    Shlagémon, and they sleep really well. If yours is wrecked, drop it here,
+    it'll be fine. And tomorrow there's breakfast. Maybe.
+  cta: See the beds
+  outro: Drop by whenever. Not too early in the morning, though.
   quips:
     welcome:
-      - Shh, they're snoring. But come in.
-      - A snoring Shlagémon is a growing Shlagémon.
-      - I'm knitting a sweater for your main. It's already three meters long.
+      - Shh. Someone's snoring up there.
+      - Put it in a bed, I'll handle the rest. Well, the sheets.
+      - Caillou stopped by yesterday. Slept in his beanie, keeps him warm.
     rest:
-      - Off to bed! I tuck it in and sing the Calf lullaby.
-      - A quiet corner for it. Don't wake it early.
-      - Already asleep? What a talent!
+      - There, tucked in. Don't wake it before it's ready, okay.
+      - A bed, sheets, breakfast in sight. It'll be fine.
+      - See, it's already asleep. It needed that.
     release:
-      - It hadn't finished its dream, but you're the boss.
-      - Look at it, all round. Back to work!
+      - It hasn't finished its night. But you're the boss, whatever.
+      - Come on, up. Breakfast can wait.
+    ready:
+      - Look at it, all fresh. So, breakfast or are we going?
     full:
-      - No free bed left! Wake someone up first.
-  sleepers: At the inn
-  places: '{used} / {slots} beds'
-  empty: 'Nobody in the beds. An exhausted Shlagémon sleeping here is back in {minutes} minutes.'
+      - Not one free bed. Wake someone up first.
+  freeBed: Free bed
   level: 'Lv. {lvl}'
   wake: Wake up
-  tired: Tired
-  noneTired: None of your Shlagémons is tired right now. Come back after some farming.
+  tired: The sleepy ones
+  noneTired: Nobody looks tired right now. Come back after some farming.
   lay: Put to bed
-  full: 'No free bed: wake someone up to lay down another.'
+  full: No free bed. Wake someone up to lay down another.
   rulesTitle: How it works
   rules: >-
-    Fatigue rises with victories (a bit for the main, half as much for the
-    Multi-EXP list). It drops 1% per minute. At 100% the Shlagémon is
-    exhausted for 24 h: no more Multi-EXP XP, damage divided by 10. At the
-    inn, those 24 h take {minutes} minutes. A Shlagémon at the inn is busy:
-    it doesn't fight and leaves the Multi-EXP.
+    Every victory tires a bit. At 100%, the Shlagémon is exhausted: no more
+    Multi-EXP XP and damage divided by 10. In a bed it recovers much faster
+    than wandering around. It is busy while it sleeps: it doesn't fight and
+    leaves the Multi-EXP.

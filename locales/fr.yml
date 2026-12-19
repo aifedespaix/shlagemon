@@ -1876,35 +1876,37 @@ components:
           retry: Je reviendrai
     RestHome:
       title: Au Veau Couché
-      exit: Quitter l'auberge
-      intro: Entre, mon petit, entre. Ici, on dort comme un veau, et ça repose son Shlagémon en {minutes} minutes au lieu d'une journée. J'ai {slots} lits. Un Shlagémon qui ronfle est un Shlagémon qui progresse.
-      cta: Voir les chambres
-      outro: Reviens vite. Les draps sont chauds et le tricot n'attend pas.
+      exit: Quitter la chambre d'hôtes
+      intro: Ouais, c'est chez moi, maintenant. Les rois, ça va, ça vient. Y a {slots} lits, un par Shlagémon, et ça dort grave bien. Si ton Shlagémon est crevé, pose-le là, il se remettra de ouf. Et demain, y a le petit déj. Peut-être.
+      cta: Voir les lits
+      outro: Passe quand tu veux. Pas trop tôt le matin, par contre.
       quips:
         welcome:
-          - Chut, ça ronfle. Mais entre, entre.
-          - Un Shlagémon qui ronfle est un Shlagémon qui progresse.
-          - Je tricote un pull pour ton principal. Il fait déjà trois mètres.
+          - Chut. Ça ronfle, là-haut.
+          - Pose-le dans un lit, je m'occupe du reste. Enfin, des draps.
+          - Caillou est passé hier. Il a dormi avec son bonnet, ça lui tient chaud.
         rest:
-          - Au lit ! Je lui borde les couvertures et lui chante la berceuse du Veau.
-          - Un petit coin tranquille pour lui. Ne le réveille pas avant l'heure.
-          - Il dort déjà ? Quel talent !
+          - Voilà, bordé. Faut pas le réveiller avant qu'il soit prêt, hein.
+          - Un lit, des draps, un petit déj en vue. Il va bien.
+          - Tu vois, il dort déjà. Il avait besoin de ça.
         release:
-          - Il n'a pas fini son rêve, mais bon, tu es le patron.
-          - Tiens, il est tout rond. Retour au turbin !
+          - Il a pas fini sa nuit. Mais c'est toi le boss, grave.
+          - Allez, debout. Le petit déj attendra.
         full:
-          - J'ai plus un lit de libre ! Réveille quelqu'un d'abord.
-      sleepers: À l'auberge
-      places: '{used} / {slots} lits'
-      empty: Personne dans les lits. Un Shlagémon épuisé qui dort ici repart en {minutes} minutes.
+          - Plus un lit de libre. Réveille quelqu'un d'abord.
+        ready:
+          - Regarde-le, il est tout frais. Bon, c'est le petit déj ou on y va ?
       level: Niv. {lvl}
       wake: Réveiller
-      tired: Fatigués
-      noneTired: Aucun de tes Shlagémons n'est fatigué pour l'instant. Reviens quand tu auras farmé.
+      tired: Ceux qui piquent du nez
+      noneTired: Personne n'a l'air fatigué pour l'instant. Reviens quand tu auras bien farmé.
       lay: Coucher
-      full: "Plus de lit libre : réveille quelqu'un pour en coucher un autre."
+      full: Plus de lit libre. Réveille quelqu'un pour en coucher un autre.
       rulesTitle: Comment ça marche
-      rules: "La fatigue monte avec les victoires (un peu pour le principal, moitié moins pour la liste du Multi-EXP). Elle redescend de 1 % par minute. À 100 %, le Shlagémon est épuisé 24 h : plus d'XP Multi-EXP, dégâts divisés par 10. À l'auberge, ces 24 h passent en {minutes} minutes. Un Shlagémon à l'auberge est occupé : il ne combat pas et quitte le Multi-EXP."
+      rules: "Chaque victoire fatigue un peu. À 100 %, le Shlagémon est épuisé : plus d'XP Multi-EXP, et des dégâts divisés par 10. Dans un lit, il récupère beaucoup plus vite qu'en se baladant. Il est occupé tant qu'il dort : il ne combat pas et quitte le Multi-EXP."
+      roomLabel: Les lits de la chambre d'hôtes
+      signAria: Enseigne de la chambre d'hôtes Au Veau Couché, sous la lune
+      freeBed: Lit libre
   settings:
     AccessibilityTab:
       autoHide:
@@ -7182,7 +7184,7 @@ stores:
         dex: Voir dans le Shlagédex
         map: Ouvrir la carte
   fatigue:
-    exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Mamie Roupille l'attend « Au Veau Couché »."
+    exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Un tour « Au Veau Couché » lui ferait du bien."
     rested: '{name} a bien dormi et reprend du service.'
 common:
   loading: Chargement…
