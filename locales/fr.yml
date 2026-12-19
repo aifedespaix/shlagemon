@@ -3746,7 +3746,7 @@ components:
       unlock: Obtiens {count} légendaire(s) pour l’ouvrir
       hint: Chaque légendaire obtenu ouvre un emplacement de plus.
       weekly: 'Type de la semaine : {type} (+50 % de ShlagPur au tir et en expédition).'
-      store: Full Schlag Pur
+      store: Boutique
       storeHint: Master Shlagéball, ceinture de capture
       resistance: La Résistance
       resistanceHint: '{n}/{total} Shlagémons maxés'
@@ -3783,7 +3783,7 @@ components:
         upgradeOnly: Seulement ceux qui améliorent ma collection (nouveau, ou rareté plus haute que la mienne)
         minRarity: 'Rareté minimale : {n}'
     Store:
-      title: Full Schlag Pur
+      title: Boutique
       balance: Solde
       masterHint: La seule balle qui capture au-dessus du niveau 150.
       owned: '{n} en stock'
@@ -4275,7 +4275,7 @@ data:
       captureBelt:
         name: Ceinture de capture
         description: Augmente la chance de la Master Shlagéball.
-        details: Équipée sur le Shlagémon actif, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore au magasin Full Schlag Pur du laboratoire.
+        details: Équipée sur le Shlagémon actif, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore à la boutique du laboratoire.
       spaceCroa:
         name: Croa de l'espace
         description: Capture seul les Shlagémons que tu choisis.

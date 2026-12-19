@@ -13,7 +13,7 @@ fr:
   unlock: 'Obtiens {count} légendaire(s) pour l’ouvrir'
   hint: Chaque légendaire obtenu ouvre un emplacement de plus.
   weekly: 'Type de la semaine : {type} (+50 % de ShlagPur au tir et en expédition).'
-  store: Full Schlag Pur
+  store: Boutique
   storeHint: Master Shlagéball, ceinture de capture
   resistance: La Résistance
   resistanceHint: '{n}/{total} Shlagémons maxés'
@@ -32,7 +32,7 @@ en:
   unlock: 'Get {count} legendary to unlock'
   hint: Each legendary you own unlocks one more slot.
   weekly: 'Type of the week: {type} (+50% ShlagPur on shots and expeditions).'
-  store: Full Pure Schlag
+  store: Shop
   storeHint: Master Shlageball, capture belt
   resistance: The Resistance
   resistanceHint: '{n}/{total} Shlagemons maxed'

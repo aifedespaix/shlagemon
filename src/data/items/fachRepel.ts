@@ -1,7 +1,7 @@
 import type { Item } from '~/type/item'
 
 /**
- * Répulsif Fâchiste : vendu au labo (Full Schlag Pur). Pendant 10 minutes, aucun
+ * Répulsif Fâchiste : vendu au labo (boutique). Pendant 10 minutes, aucun
  * roi ni reine contaminé n'attaque. Les durées s'additionnent ; la potion
  * automatique peut le renouveler (voir stores/ambush.ts).
  */

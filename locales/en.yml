@@ -3739,7 +3739,7 @@ components:
       unlock: Get {count} legendary to unlock
       hint: Each legendary you own unlocks one more slot.
       weekly: 'Type of the week: {type} (+50% ShlagPur on shots and expeditions).'
-      store: Full Pure Schlag
+      store: Shop
       storeHint: Master Shlageball, capture belt
       resistance: The Resistance
       resistanceHint: '{n}/{total} Shlagemons maxed'
@@ -3776,7 +3776,7 @@ components:
         upgradeOnly: Only those that improve my collection (new, or higher rarity than mine)
         minRarity: 'Minimum rarity: {n}'
     Store:
-      title: Full Pure Schlag
+      title: Shop
       balance: Balance
       masterHint: The only ball that captures above level 150.
       owned: '{n} in stock'
@@ -4268,7 +4268,7 @@ data:
       captureBelt:
         name: Capture belt
         description: Raises the Master Shlageball's chance.
-        details: Worn by the active Shlagemon, it adds capture chance points to the Master Shlageball against anomaly Shlagemons. Upgrade it at the Full Pure Schlag shop in the laboratory.
+        details: Worn by the active Shlagemon, it adds capture chance points to the Master Shlageball against anomaly Shlagemons. Upgrade it at the shop in the laboratory.
       spaceCroa:
         name: Space Croak
         description: Captures the Shlagemons you choose on its own.

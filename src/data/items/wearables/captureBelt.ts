@@ -1,7 +1,7 @@
 import type { Item } from '~/type/item'
 
 /**
- * Ceinture de capture : objet unique vendu au magasin Full Schlag Pur du
+ * Ceinture de capture : objet unique vendu à la boutique du
  * laboratoire. Équipée sur le Shlagémon actif, elle ajoute des points de
  * chance à la Master Shlagéball ; son niveau (stores/resistance.ts) s'améliore
  * avec des Schlags purs.

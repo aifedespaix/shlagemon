@@ -7,7 +7,7 @@ import { BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
 import { toast } from '~/modules/toast'
 
 /**
- * Magasin « Full Schlag Pur » du laboratoire : Master Shlagéball (la seule balle
+ * Magasin « Boutique » du laboratoire : Master Shlagéball (la seule balle
  * qui capture au-dessus du niveau 150) et ceinture de capture améliorable.
  * Tout se paie en Schlags purs.
  */
