@@ -6,6 +6,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
 import { shlagpurForKill } from '~/utils/anomalyReward'
+import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SPAWN_SHARE, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
@@ -13,6 +14,7 @@ import { ULTRA_STAT_MULTIPLIER, ultraChance } from '~/utils/ultra'
 
 const ui = useUIStore()
 const dex = useShlagedexStore()
+const bar = useBarStore()
 const zone = useZoneStore()
 const zoneMaxLevel = computed(() =>
   zone.current.type === 'sauvage'
@@ -134,7 +136,11 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
     progress.addWin(zone.current.id)
     const coinsBefore = game.shlagidolar
-    game.addShlagidolar(zone.rewardMultiplier)
+    game.addShlagidolar(cuckMoneyReward(
+      zone.rewardMultiplier,
+      dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
+      bar.drunkLevel,
+    ))
     notifyAchievement({ type: 'battle-win', stronger, species: defeated.base.id })
     const shlagpur = anomaly.active
       ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra)

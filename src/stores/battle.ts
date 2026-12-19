@@ -5,6 +5,7 @@ import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
 import { computeDamage } from '~/utils/combat'
+import { isCuckDrunk, nextCuckCrit } from '~/utils/cuckRing'
 import { kitStatPercent } from '~/utils/enemyKit'
 import { implantCritChance } from '~/utils/implants'
 
@@ -28,6 +29,7 @@ export const useBattleStore = defineStore('battle', () => {
   const audio = useAudioStore()
   const disease = useDiseaseStore()
   const manualAttack = useManualAttackStatsStore()
+  const cuckCounters = new WeakMap<object, number>()
 
   /**
    * Tracks the next elemental type index to use for each attacking Shlagémon.
@@ -96,9 +98,14 @@ export const useBattleStore = defineStore('battle', () => {
       ? dex.effectiveDefense(defender)
       : Math.round(defender.defense * (1 + kitStatPercent(defender, 'defense') / 100))
     const baseAttack = Math.round(attackStat * atkBonus * musicBonus * shinyBonus)
-    const critChance = isPlayerAttacker
-      ? implantCritChance(attacker.implants?.crit)
-      : undefined
+    // Easter egg : anneau du cocu + joueur bourré = un critique sur deux.
+    const cuckDrunk = isPlayerAttacker && attacker.heldItemId === cuckRing.id && isCuckDrunk(useBarStore().drunkLevel)
+    const forcedCrit = cuckDrunk && nextCuckCrit(cuckCounters, attacker)
+    const critChance = forcedCrit
+      ? 1
+      : isPlayerAttacker
+        ? implantCritChance(attacker.implants?.crit)
+        : undefined
     const result = computeDamage(baseAttack, atkType, defTypes, critChance)
     // Application des bonus/malus d'attaque et de défense (potions et bonus global)
     const defenseFactor = 100 / (100 + defenseStat)
@@ -130,7 +137,7 @@ export const useBattleStore = defineStore('battle', () => {
         finalDamage = Math.min(finalDamage, defender.hpCurrent - 1)
     }
 
-    if (attacker.heldItemId === cuckRing.id) {
+    if (attacker.heldItemId === cuckRing.id && !cuckDrunk) {
       if (Math.random() < 0.5) {
         finalDamage *= 2
       }
