@@ -55,12 +55,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <TransitionGroup
-    name="float"
-    tag="div"
-    class="pointer-events-none relative"
-    :css="true"
-  >
+  <!-- Pas de TransitionGroup : il mesure (getBoundingClientRect) tous les chips à chaque
+       ajout, un reflow forcé par clic. L'animation CSS suffit, la suppression est instantanée. -->
+  <div class="pointer-events-none relative">
     <div
       v-for="f in props.entries"
       :key="f.id"
@@ -79,7 +76,7 @@ onBeforeUnmount(() => {
     >
       {{ f.kind === 'damage' ? '-' : '+' }}<UiNum :value="f.amount" />
     </div>
-  </TransitionGroup>
+  </div>
 </template>
 
 <style scoped>
@@ -98,8 +95,8 @@ onBeforeUnmount(() => {
   --dur: 2000ms;
 }
 
-/* ====== Enter only, on utilise TransitionGroup juste pour la séquence ====== */
-.float-enter-active {
+/* ====== Animation d'apparition, jouée dès l'insertion du chip ====== */
+.float-chip {
   animation: floatDamage var(--dur) cubic-bezier(0.22, 0.8, 0.22, 0.99) both;
 }
 .float-chip.damage {
@@ -107,21 +104,6 @@ onBeforeUnmount(() => {
 }
 .float-chip.heal {
   color: var(--sc-float-heal, #15803d);
-}
-.float-chip.heal.float-enter-active {
-  animation-name: floatHeal ease-in-out;
-}
-
-/* On ne fait rien sur leave : suppression instant côté parent */
-.float-leave-active,
-.float-leave-from,
-.float-leave-to {
-  animation: none !important;
-  transition: none !important;
-  opacity: 0 !important;
-}
-.float-enter-from {
-  opacity: 0;
 }
 
 @keyframes floatDamage {
@@ -155,7 +137,7 @@ onBeforeUnmount(() => {
 }
 /*
 @media (prefers-reduced-motion: reduce) {
-  .float-enter-active { animation-duration: 400ms; }
+  .float-chip { animation-duration: 400ms; }
   @keyframes floatDamage {
     0% { opacity: 0; transform: translate3d(0,0,0) scale(1) rotate(0deg); }
     100% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1) rotate(0deg); }

@@ -31,14 +31,20 @@ export const useFatigueStore = defineStore('fatigue', () => {
   const resting = computed(() => dex.shlagemons.filter(m => m.resting))
   const freeSlots = computed(() => Math.max(0, REST_SLOTS - resting.value.length))
 
+  // L'horloge n'est lue que si le résultat en dépend : un Shlagémon reposé ne
+  // doit pas se réabonner à `now` (170 cartes se redessinaient à chaque victoire).
   function levelOf(mon: DexShlagemon): number {
+    if (!mon.exhaustedUntil && !(mon.fatigue && mon.fatigue > 0))
+      return 0
     return fatigueOf(mon, now.value)
   }
   function exhausted(mon: DexShlagemon): boolean {
-    return isExhausted(mon, now.value)
+    return !!mon.exhaustedUntil && isExhausted(mon, now.value)
   }
   function remainingMs(mon: DexShlagemon): number {
-    return exhaustionRemainingMs(mon, now.value)
+    return mon.exhaustedUntil
+      ? exhaustionRemainingMs(mon, now.value)
+      : 0
   }
 
   function warnExhausted(mon: DexShlagemon) {

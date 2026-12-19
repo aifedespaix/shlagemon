@@ -30,11 +30,11 @@ const { t, locale } = useI18n()
 const { describe: describeActivity } = useShlagemonActivity()
 const fatigueStore = useFatigueStore()
 const activity = computed(() => {
+  if (!_props.mon.busy || _props.mon.resting)
+    return null
   // Lire l'horloge réactive : le temps restant se met à jour sans recharger.
   void fatigueStore.now
-  return _props.mon.busy && !_props.mon.resting
-    ? describeActivity(_props.mon)
-    : null
+  return describeActivity(_props.mon)
 })
 const activityTip = computed(() => activity.value?.text ?? '')
 const multiExpStore = useMultiExpStore()
@@ -47,11 +47,11 @@ const multiExpStore = useMultiExpStore()
 const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string, progress: number } | null>(() => {
   const k = 'components.shlagemon.ListItem.away'
   const mon = _props.mon
-  const now = fatigueStore.now
   const remaining = (ms: number) => t(`${k}.remaining`, {
     time: formatRemaining(ms),
   })
   if (mon.resting) {
+    const now = fatigueStore.now
     const fatigue = fatigueOf(mon, now)
     const ms = mon.exhaustedUntil
       ? exhaustionRemainingMs(mon, now)
@@ -85,7 +85,7 @@ const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string
     }
   }
   if (fatigueStore.exhausted(mon)) {
-    const ms = exhaustionRemainingMs(mon, now)
+    const ms = fatigueStore.remainingMs(mon)
     return {
       kind: 'exhausted',
       icon: 'i-mdi:sleep',

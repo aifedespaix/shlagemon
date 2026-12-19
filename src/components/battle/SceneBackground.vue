@@ -52,11 +52,14 @@ const style = computed(() => ({
 .scene-psy {
   position: absolute;
   inset: -40%;
-  /* Anomalie : un vortex lent de couleurs saturées sous la scène (transform + filter seulement). */
+  /*
+   * Anomalie : un vortex lent de couleurs saturées sous la scène. Aucun filtre ni
+   * mode de fusion : un blur(36px) + soft-light sur une couche 1,8× la scène qui
+   * tourne obligeait le GPU à reflouter et refusionner toute la scène à chaque image.
+   * Le dégradé conique est déjà doux, la transformation reste seule sur sa couche.
+   */
   background: conic-gradient(from 0deg at 50% 50%, #c04dff, #4cd6a0, #ffd34d, #ff4d8d, #4dc0ff, #c04dff);
-  opacity: 0.38;
-  mix-blend-mode: soft-light;
-  filter: blur(36px) saturate(1.4);
+  opacity: 0.2;
   animation: psy-spin 48s linear infinite;
   will-change: transform;
 }

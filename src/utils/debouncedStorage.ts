@@ -3,6 +3,19 @@ import type { StorageLike } from 'pinia-plugin-persistedstate'
 /** Délai par défaut (ms) avant l'écriture effective dans le stockage. */
 export const DEFAULT_PERSIST_DELAY = 1000
 
+/**
+ * Valeur dont la sérialisation est reportée jusqu'à l'écriture effective (voir
+ * `lazySerializer`). Sérialiser les 170 Shlagémons coûte plusieurs ms : on ne le
+ * fait qu'une fois par fenêtre, pas à chaque modification du store.
+ */
+export type LazyValue = () => string
+
+function resolveValue(value: string | LazyValue): string {
+  return typeof value === 'function'
+    ? value()
+    : value
+}
+
 /** Stockage avec écritures différées, exposant un `flush` explicite. */
 export interface DebouncedStorage extends StorageLike {
   /** Écrit immédiatement toutes les valeurs en attente. */
@@ -22,7 +35,7 @@ export interface DebouncedStorage extends StorageLike {
  * @param delay - Fenêtre de regroupement en millisecondes.
  */
 export function createDebouncedStorage(storage: StorageLike, delay = DEFAULT_PERSIST_DELAY): DebouncedStorage {
-  const pending = new Map<string, string>()
+  const pending = new Map<string, string | LazyValue>()
   let timer: ReturnType<typeof setTimeout> | null = null
 
   function flush(): void {
@@ -30,14 +43,18 @@ export function createDebouncedStorage(storage: StorageLike, delay = DEFAULT_PER
       clearTimeout(timer)
       timer = null
     }
-    for (const [key, value] of pending)
-      storage.setItem(key, value)
+    const entries = [...pending]
     pending.clear()
+    for (const [key, value] of entries)
+      storage.setItem(key, resolveValue(value))
   }
 
   return {
     getItem(key) {
-      return pending.get(key) ?? storage.getItem(key)
+      const value = pending.get(key)
+      return value === undefined
+        ? storage.getItem(key)
+        : resolveValue(value)
     },
     setItem(key, value) {
       pending.set(key, value)
@@ -45,5 +62,17 @@ export function createDebouncedStorage(storage: StorageLike, delay = DEFAULT_PER
         timer = setTimeout(flush, delay)
     },
     flush,
+  }
+}
+
+/**
+ * Enveloppe un sérialiseur pour que `serialize` ne produise pas la chaîne tout
+ * de suite mais une fonction que `createDebouncedStorage` appellera à l'écriture.
+ * À n'utiliser qu'avec ce stockage (un autre recevrait une fonction).
+ */
+export function lazySerializer<T extends { serialize: (data: any) => string }>(serializer: T): T {
+  return {
+    ...serializer,
+    serialize: (data: unknown) => (() => serializer.serialize(data)) as unknown as string,
   }
 }

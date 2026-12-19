@@ -200,10 +200,19 @@ function onAnimationEnd() {
   transition-duration: 0.2s;
 }
 .corrupted {
+  /* Halo statique (rastérisé une fois) ; seule la pulsation, en opacité, est animée. */
   filter: drop-shadow(0 0 5px rgb(192 77 255 / 0.9)) drop-shadow(0 0 16px rgb(192 77 255 / 0.5));
-  animation:
-    corrupt-glow 2.4s ease-in-out infinite alternate,
-    corrupt-glitch 5.5s steps(1) infinite;
+  animation: corrupt-glitch 5.5s steps(1) infinite;
+}
+.corrupted::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(192 77 255 / 0.45), rgb(192 77 255 / 0) 100%);
+  animation: corrupt-glow 2.4s ease-in-out infinite alternate;
 }
 .hit-flash {
   animation: hit-flash 0.12s ease-out;
@@ -221,8 +230,11 @@ function onAnimationEnd() {
   animation: dust 0.6s forwards;
 }
 @keyframes corrupt-glow {
+  from {
+    opacity: 0.35;
+  }
   to {
-    filter: drop-shadow(0 0 8px rgb(192 77 255 / 1)) drop-shadow(0 0 28px rgb(192 77 255 / 0.7));
+    opacity: 1;
   }
 }
 /* Un décrochage bref de temps en temps : le sprite saute d'un cran et vire au magenta. */
@@ -243,7 +255,8 @@ function onAnimationEnd() {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .corrupted {
+  .corrupted,
+  .corrupted::after {
     animation: none;
   }
 }

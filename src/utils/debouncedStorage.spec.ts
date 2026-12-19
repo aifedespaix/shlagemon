@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createDebouncedStorage } from './debouncedStorage'
+import { createDebouncedStorage, lazySerializer } from './debouncedStorage'
 
 function memoryStorage() {
   const data = new Map<string, string>()
@@ -42,5 +42,26 @@ describe('createDebouncedStorage', () => {
     expect(base.data.get('a')).toBe('x')
     expect(base.data.get('b')).toBe('y')
     expect(vi.getTimerCount()).toBe(0)
+  })
+})
+
+describe('lazySerializer', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => vi.useRealTimers())
+
+  it('serializes once, at write time, with the latest state', () => {
+    const base = memoryStorage()
+    const storage = createDebouncedStorage(base, 500)
+    const serialize = vi.fn((d: { n: number }) => JSON.stringify(d))
+    const serializer = lazySerializer({ serialize, deserialize: JSON.parse })
+    const state = { n: 1 }
+    storage.setItem('k', serializer.serialize(state))
+    state.n = 2
+    storage.setItem('k', serializer.serialize(state))
+    state.n = 3
+    expect(serialize).not.toHaveBeenCalled()
+    expect(storage.getItem('k')).toBe('{"n":3}')
+    vi.advanceTimersByTime(500)
+    expect(base.data.get('k')).toBe('{"n":3}')
   })
 })
