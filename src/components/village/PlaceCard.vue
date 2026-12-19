@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Grande carte tactile pour un lieu du village (boutique, arène, etc.).
- * Cible d'au moins 64 px de haut, icône à gauche, texte au centre, chevron à droite.
+ * Cible d'au moins 64 px de haut, icône à gauche, texte au centre, chevron toujours tout à droite (accessoire éventuel juste à sa gauche).
  */
 withDefaults(defineProps<{
   icon: string
@@ -38,7 +38,6 @@ const tones: Record<'green' | 'violet' | 'red' | 'sky' | 'amber' | 'pink' | 'gra
       type="button"
       class="group w-full flex items-center gap-3 border border-gray-200 rounded-2xl bg-white p-2 text-left shadow-sm transition active:scale-[0.98] dark:border-gray-700 dark:bg-gray-800"
       :class="[
-        $slots.aside ? 'pr-20' : '',
         hero ? 'min-h-20 border-amber-400 bg-amber-50 dark:border-amber-500 dark:bg-amber-950/40' : 'min-h-16',
         disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-sky-400 hover:shadow-md',
       ]"
@@ -61,9 +60,11 @@ const tones: Record<'green' | 'violet' | 'red' | 'sky' | 'amber' | 'pink' | 'gra
         </span>
         <span v-if="hint" class="text-xs text-gray-500 leading-snug dark:text-gray-400">{{ hint }}</span>
       </span>
+      <!-- Place réservée à l'accessoire (œuf) : il reste à gauche de la flèche, qui est toujours tout à droite. -->
+      <span v-if="$slots.aside" class="w-11 shrink-0" aria-hidden="true" />
       <span class="i-carbon:chevron-right h-5 w-5 shrink-0 text-gray-400 transition group-hover:translate-x-0.5" aria-hidden="true" />
     </button>
-    <div v-if="$slots.aside" class="absolute right-8 top-1/2 -translate-y-1/2">
+    <div v-if="$slots.aside" class="absolute right-10 top-1/2 -translate-y-1/2">
       <slot name="aside" />
     </div>
   </div>
