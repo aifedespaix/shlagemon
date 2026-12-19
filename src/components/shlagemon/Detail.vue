@@ -13,7 +13,7 @@ import { xpForLevel } from '~/utils/dexFactory'
  */
 const props = defineProps<{
   mon: DexShlagemon | null
-  /** Ouverte depuis un combat : lecture seule (ni relâcher, ni changer de principal, ni équiper). */
+  /** Ouverte depuis un combat : même fiche, seul le relâchement est refusé. */
   fight?: boolean
   /** PV en direct, le combat les suit hors de l'objet. */
   live?: (() => DexInfoLive) | null
@@ -44,6 +44,8 @@ const mainBlocked = computed(() => {
     return 'mainSick'
   return ''
 })
+/** Ouverte depuis un combat : le Shlagémon engagé ne peut pas être relâché en plein combat. */
+const releaseBlocked = computed(() => !!props.fight)
 const isSick = computed(() => disease.active && isActive.value)
 const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL.value)
 const hpNow = computed(() => props.live
@@ -165,9 +167,9 @@ function toggleUltra() {
         <h3 class="col-title -mt-10">
           {{ t('components.shlagemon.Detail.colProgress') }}
         </h3>
-        <ShlagemonDetailEvolution :mon="mon" :editable="!fight" />
-        <ShlagemonDetailHeldItem :mon="mon" :editable="!fight" />
-        <MultiExpDetailAction v-if="!fight" :mon="mon" />
+        <ShlagemonDetailEvolution :mon="mon" editable />
+        <ShlagemonDetailHeldItem :mon="mon" editable />
+        <MultiExpDetailAction :mon="mon" />
         <ShlagemonDetailHistory :mon="mon" />
       </div>
     </div>
@@ -219,7 +221,7 @@ function toggleUltra() {
       <div ref="pager" class="pager min-h-0 flex flex-1" @scroll.passive="onPagerScroll">
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-essential">
           <ShlagemonDetailStatBars :mon="mon" show-implants />
-          <ShlagemonDetailEvolution :mon="mon" :editable="!fight" />
+          <ShlagemonDetailEvolution :mon="mon" editable />
           <div v-if="mon.ultraUnlocked" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
             <span class="font-semibold">{{ t('components.shlagemon.Detail.ultraForm') }}</span>
             <UiButton size="sm" :type="mon.isUltra ? 'valid' : 'default'" :variant="mon.isUltra ? 'solid' : 'outline'" :aria-pressed="!!mon.isUltra" @click="toggleUltra">
@@ -228,8 +230,8 @@ function toggleUltra() {
           </div>
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-equipment">
-          <ShlagemonDetailHeldItem :mon="mon" :editable="!fight" />
-          <MultiExpDetailAction v-if="!fight" :mon="mon" />
+          <ShlagemonDetailHeldItem :mon="mon" editable />
+          <MultiExpDetailAction :mon="mon" />
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-story">
           <ShlagemonDetailHistory :mon="mon" />
@@ -245,8 +247,15 @@ function toggleUltra() {
     </template>
 
     <!-- Actions : toujours visibles en bas de la fiche -->
-    <footer v-if="!fight" class="flex shrink-0 flex-wrap items-center gap-2 border-t border-gray-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-gray-900">
-      <UiButton type="danger" variant="outline" class="flex items-center gap-1" @click="showConfirm = true">
+    <footer class="flex shrink-0 flex-wrap items-center gap-2 border-t border-gray-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-gray-900">
+      <UiButton
+        type="danger"
+        variant="outline"
+        class="flex items-center gap-1"
+        :disabled="releaseBlocked"
+        :title="releaseBlocked ? t('components.shlagemon.Detail.releaseFight') : undefined"
+        @click="showConfirm = true"
+      >
         <div i-carbon-trash-can />
         {{ t('components.shlagemon.Detail.release') }}
       </UiButton>
@@ -260,6 +269,9 @@ function toggleUltra() {
         <div :class="isActive ? 'i-carbon-checkmark' : 'i-carbon-star-filled'" />
         {{ isActive ? t('components.shlagemon.Detail.main') : t('components.shlagemon.Detail.setMain') }}
       </UiButton>
+      <p v-if="releaseBlocked" class="basis-full text-center text-xs opacity-70">
+        {{ t('components.shlagemon.Detail.releaseFight') }}
+      </p>
       <p v-if="mainBlocked" class="basis-full text-center text-xs opacity-70">
         {{ t(`components.shlagemon.Detail.${mainBlocked}`) }}
       </p>

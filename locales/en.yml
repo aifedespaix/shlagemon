@@ -2100,8 +2100,8 @@ components:
         essential: Essentials
         equipment: Gear
         story: Story
-      mainBusy: "Busy, can't be set as main right now"
-      mainSick: "Can't change main while the current one is sick"
+      mainBusy: Busy, can't be set as main right now
+      mainSick: Can't change main while the current one is sick
       xp: Experience
       maxLevel: Max level
       stats: Stats
@@ -2132,6 +2132,7 @@ components:
       ultraForm: Ultra shiny form
       ultraOn: Shown
       ultraOff: Show
+      releaseFight: Can't release a Shlagémon in the middle of a fight
     DexInfo:
       hp: HP
       attack: Attack

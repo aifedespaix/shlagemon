@@ -39,6 +39,7 @@ fr:
     equipment: Équipement
     story: Histoire
   mainBusy: Occupé, impossible de le choisir comme principal
+  releaseFight: Impossible de relâcher un Shlagémon en plein combat
   mainSick: Pas de changement de principal tant que le malade n'est pas soigné
   xp: Expérience
   maxLevel: Niveau max
@@ -107,6 +108,7 @@ en:
     equipment: Gear
     story: Story
   mainBusy: Busy, can't be set as main right now
+  releaseFight: Can't release a Shlagémon in the middle of a fight
   mainSick: Can't change main while the current one is sick
   xp: Experience
   maxLevel: Max level

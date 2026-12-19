@@ -2108,7 +2108,7 @@ components:
         equipment: Équipement
         story: Histoire
       mainBusy: Occupé, impossible de le choisir comme principal
-      mainSick: "Pas de changement de principal tant que le malade n'est pas soigné"
+      mainSick: Pas de changement de principal tant que le malade n'est pas soigné
       xp: Expérience
       maxLevel: Niveau max
       stats: Statistiques
@@ -2139,6 +2139,7 @@ components:
       ultraForm: Forme ultra shiny
       ultraOn: Affichée
       ultraOff: Afficher
+      releaseFight: Impossible de relâcher un Shlagémon en plein combat
     DexInfo:
       hp: PV
       attack: Attaque
