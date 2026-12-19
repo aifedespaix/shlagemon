@@ -2099,6 +2099,14 @@ components:
       shiny: Shiny
       multiExp: Multi-EXP
       busy: Occupé
+      colCombat: Combat
+      colProgress: Progression
+      xpShort: XP
+      fatigueShort: Fatigue
+      tab:
+        essential: Essentiel
+        equipment: Équipement
+        story: Histoire
       mainBusy: Occupé, impossible de le choisir comme principal
       mainSick: "Pas de changement de principal tant que le malade n'est pas soigné"
       xp: Expérience

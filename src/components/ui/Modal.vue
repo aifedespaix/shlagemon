@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<{
   /** Titre affiché dans l'en-tête standard (et utilisé pour `aria-labelledby`). */
   title?: string
   /** Largeur sur PC. */
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
   /** Occupe toute la hauteur disponible (modales à navigation latérale). */
   fill?: boolean
   closeOnOutsideClick?: boolean
@@ -322,6 +322,9 @@ function resetDrag() {
   }
   .modal[data-size='xl'] {
     max-width: 64rem;
+  }
+  .modal[data-size='2xl'] {
+    max-width: 74rem;
   }
   .modal--fill {
     height: min(40rem, 90dvh);

@@ -271,6 +271,7 @@ declare module 'vue' {
     ShlagemonDetailLineage: typeof import('./components/shlagemon/detail/Lineage.vue')['default']
     ShlagemonDetailModal: typeof import('./components/shlagemon/DetailModal.vue')['default']
     ShlagemonDetailStatBars: typeof import('./components/shlagemon/detail/StatBars.vue')['default']
+    ShlagemonDetailStatus: typeof import('./components/shlagemon/detail/Status.vue')['default']
     ShlagemonDetailVisual: typeof import('./components/shlagemon/detail/Visual.vue')['default']
     ShlagemonDetailVitals: typeof import('./components/shlagemon/detail/Vitals.vue')['default']
     ShlagemonDexInfoModal: typeof import('./components/shlagemon/DexInfoModal.vue')['default']

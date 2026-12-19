@@ -8,6 +8,8 @@ const modal = useDexDetailModalStore()
   <UiModal
     v-model="modal.isVisible"
     content-padding="none"
+    size="2xl"
+    fill
     :golden-border="modal.mon?.rarity >= 100"
     @close="modal.close()"
   >

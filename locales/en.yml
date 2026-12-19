@@ -2092,6 +2092,14 @@ components:
       shiny: Shiny
       multiExp: Multi-EXP
       busy: Busy
+      colCombat: Combat
+      colProgress: Progress
+      xpShort: XP
+      fatigueShort: Fatigue
+      tab:
+        essential: Essentials
+        equipment: Gear
+        story: Story
       mainBusy: "Busy, can't be set as main right now"
       mainSick: "Can't change main while the current one is sick"
       xp: Experience
