@@ -50,12 +50,31 @@ export const useFatigueStore = defineStore('fatigue', () => {
       : 0
   }
 
+  /**
+   * Un Shlagémon vient de s'épuiser : s'il est le principal, le meilleur Shlagémon
+   * disponible (niveau le plus haut, ni épuisé, ni occupé) prend le relais. Sans
+   * remplaçant il reste « à bout de souffle » (dégâts ÷10), sans blocage.
+   */
   function warnExhausted(mon: DexShlagemon) {
-    toast.warning(i18n.global.t('stores.fatigue.exhausted', {
-      name: i18n.global.t(mon.base.name),
-    }), {
+    const t = Date.now()
+    const relief = dex.activeShlagemon?.id === mon.id
+      ? dex.shlagemons
+        .filter(m => m.id !== mon.id && !m.busy && !m.resting && !isExhausted(m, t))
+        .sort((a, b) => b.lvl - a.lvl)[0]
+      : undefined
+    if (relief)
+      dex.setActiveShlagemon(relief)
+    const swapped = relief && dex.activeShlagemon?.id === relief.id
+    const name = i18n.global.t(mon.base.name)
+    toast.warning(swapped
+      ? i18n.global.t('stores.fatigue.exhaustedSwapped', {
+          name,
+          next: i18n.global.t(relief.base.name),
+        })
+      : i18n.global.t('stores.fatigue.exhausted', { name }), {
       category: 'shlagemon',
       level: 2,
+      action: travelAction('restHome'),
     })
   }
 

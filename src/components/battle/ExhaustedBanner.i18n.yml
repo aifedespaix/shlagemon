@@ -1,0 +1,6 @@
+fr:
+  text: '{name} est à bout de souffle : dégâts ÷10. Un lit « Au Veau Couché » le remettrait sur pied.'
+  inn: À l'auberge
+en:
+  text: '{name} is out of breath: damage ÷10. A bed at "Au Veau Couché" would fix it.'
+  inn: To the inn

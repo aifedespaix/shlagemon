@@ -322,6 +322,28 @@ export const useDialogStore = defineStore('dialog', () => {
     return done.value[id] === true
   }
 
+  /**
+   * Sauvegarde sans aucun Shlagémon alors que le jeu croit en avoir un (vieille
+   * sauvegarde où le dernier a été relâché) : le Professeur repropose un starter.
+   * Le contrôle attend un peu, le temps que les stores finissent de se charger.
+   */
+  if (!import.meta.env.SSR) {
+    watch(
+      () => gameState.hasPokemon && dex.shlagemons.length === 0,
+      (empty) => {
+        if (!empty)
+          return
+        setTimeout(() => {
+          if (gameState.hasPokemon && dex.shlagemons.length === 0) {
+            gameState.setHasPokemon(false)
+            delete done.value.starter
+          }
+        }, 2000)
+      },
+      { immediate: true },
+    )
+  }
+
   function markDone(id: string) {
     done.value[id] = true
   }

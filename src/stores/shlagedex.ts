@@ -984,6 +984,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const index = shlagemons.value.findIndex(m => m.id === mon.id)
     if (index === -1)
       return
+    // Relâcher le dernier Shlagémon laisserait un écran de combat vide sans issue.
+    if (shlagemons.value.length <= 1) {
+      toast(i18n.global.t('stores.shlagedex.lastOne'), { category: 'shlagemon', level: 0, pop: true })
+      return
+    }
     equipment.unequip(mon.id)
     shlagemons.value.splice(index, 1)
     if (activeShlagemon.value?.id === mon.id)

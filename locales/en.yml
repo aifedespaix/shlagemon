@@ -417,6 +417,9 @@ components:
       defenseFixed: Defense potion +{percent}%
       vitalityFixed: Vitality potion +{percent}% HP
       healFixed: 'Healing potions: {count} (restores {percent}% HP, used when badly hurt)'
+    ExhaustedBanner:
+      text: '{name} is out of breath: damage ÷10. A bed at "Au Veau Couché" would fix it.'
+      inn: To the inn
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -2136,6 +2139,7 @@ components:
       ultraOn: Shown
       ultraOff: Show
       releaseFight: Can't release a Shlagémon in the middle of a fight
+      lastOne: This is your last Shlagémon, it can't be released.
     DexInfo:
       hp: HP
       attack: Attack
@@ -7257,6 +7261,7 @@ stores:
     statsMerged: '{name} merges stats with the newcomer—only the strongest values remain!'
     rarityGained: '{name} gains {rarityGain} {point} of rarity!'
     ultraUnlocked: '{name}: ultra shiny form unlocked!'
+    lastOne: This is your last Shlagémon, it can't leave.
   egg:
     toast:
       ready: An egg is ready to hatch!
@@ -7298,6 +7303,7 @@ stores:
   fatigue:
     exhausted: '{name} is exhausted: it barely hits and no longer gets XP. A stay at "Au Veau Couché" would help.'
     rested: '{name} slept well and is ready again.'
+    exhaustedSwapped: '{name} is exhausted and hands over to {next}.'
   ambush:
     used: Fach Repellent active, 10 quiet minutes.
     renewed: Fach Repellent renewed ({left} left).

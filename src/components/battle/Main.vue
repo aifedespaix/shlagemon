@@ -178,6 +178,7 @@ function onCapture() {
 
 <template>
   <div class="relative w-full flex flex-1 flex-col overflow-hidden p-1">
+    <BattleExhaustedBanner />
     <BattleRound
       v-if="dex.activeShlagemon && enemy"
       :player="dex.activeShlagemon"

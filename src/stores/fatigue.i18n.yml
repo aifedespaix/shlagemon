@@ -1,6 +1,8 @@
 fr:
   exhausted: '{name} est épuisé : il frappe trois fois rien et ne reçoit plus d''XP. Un tour « Au Veau Couché » lui ferait du bien.'
+  exhaustedSwapped: '{name} est épuisé et laisse sa place à {next}.'
   rested: '{name} a bien dormi et reprend du service.'
 en:
   exhausted: '{name} is exhausted: it barely hits and no longer gets XP. A stay at "Au Veau Couché" would help.'
+  exhaustedSwapped: '{name} is exhausted and hands over to {next}.'
   rested: '{name} slept well and is ready again.'

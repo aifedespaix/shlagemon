@@ -46,6 +46,8 @@ const mainBlocked = computed(() => {
 })
 /** Ouverte depuis un combat : le Shlagémon engagé ne peut pas être relâché en plein combat. */
 const releaseBlocked = computed(() => !!props.fight)
+/** Le dernier Shlagémon ne peut pas être relâché (plus aucun combat possible). */
+const isLastOne = computed(() => store.shlagemons.length <= 1)
 const isSick = computed(() => disease.active && isActive.value)
 const isMaxLevel = computed(() => (props.mon?.lvl ?? 0) >= MAX_LEVEL.value)
 const hpNow = computed(() => props.live
@@ -252,8 +254,8 @@ function toggleUltra() {
         type="danger"
         variant="outline"
         class="flex items-center gap-1"
-        :disabled="releaseBlocked"
-        :title="releaseBlocked ? t('components.shlagemon.Detail.releaseFight') : undefined"
+        :disabled="releaseBlocked || isLastOne"
+        :title="releaseBlocked ? t('components.shlagemon.Detail.releaseFight') : isLastOne ? t('components.shlagemon.Detail.lastOne') : undefined"
         @click="showConfirm = true"
       >
         <div i-carbon-trash-can />
@@ -271,6 +273,9 @@ function toggleUltra() {
       </UiButton>
       <p v-if="releaseBlocked" class="basis-full text-center text-xs opacity-70">
         {{ t('components.shlagemon.Detail.releaseFight') }}
+      </p>
+      <p v-if="isLastOne" class="basis-full text-center text-xs opacity-70">
+        {{ t('components.shlagemon.Detail.lastOne') }}
       </p>
       <p v-if="mainBlocked" class="basis-full text-center text-xs opacity-70">
         {{ t(`components.shlagemon.Detail.${mainBlocked}`) }}

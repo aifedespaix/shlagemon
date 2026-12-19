@@ -421,6 +421,9 @@ components:
       defenseFixed: Potion de défense +{percent} %
       vitalityFixed: Potion de vitalité +{percent} % PV
       healFixed: 'Potions de soin : {count} (rend {percent} % des PV, utilisée quand il est bien entamé)'
+    ExhaustedBanner:
+      text: '{name} est à bout de souffle : dégâts ÷10. Un lit « Au Veau Couché » le remettrait sur pied.'
+      inn: À l'auberge
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -2143,6 +2146,7 @@ components:
       ultraOn: Affichée
       ultraOff: Afficher
       releaseFight: Impossible de relâcher un Shlagémon en plein combat
+      lastOne: C'est ton dernier Shlagémon, il ne peut pas être relâché.
     DexInfo:
       hp: PV
       attack: Attaque
@@ -7257,6 +7261,7 @@ stores:
     statsMerged: '{name} fusionne ses stats : seules les meilleures valeurs sont conservées !'
     rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
     ultraUnlocked: '{name} : forme ultra shiny débloquée !'
+    lastOne: C'est ton dernier Shlagémon, il ne peut pas partir.
   egg:
     toast:
       ready: Un œuf est prêt à éclore !
@@ -7298,6 +7303,7 @@ stores:
   fatigue:
     exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Un tour « Au Veau Couché » lui ferait du bien."
     rested: '{name} a bien dormi et reprend du service.'
+    exhaustedSwapped: '{name} est épuisé et laisse sa place à {next}.'
   ambush:
     used: Répulsif Fâchiste actif, 10 minutes de tranquillité.
     renewed: Répulsif Fâchiste renouvelé ({left} en stock).
