@@ -97,6 +97,76 @@ describe('shlagedex evolution merging', () => {
   })
 })
 
+describe('shlagedex évolution : ultra shiny conservé', () => {
+  const stone: Item = { id: 'stone', name: 'stone', description: 'stone' }
+  const targetBase: BaseShlagemon = {
+    id: 'u-target',
+    name: 'target',
+    description: 'target',
+    types: [],
+    speciality: 'unique',
+  }
+  const sourceBase: BaseShlagemon = {
+    id: 'u-source',
+    name: 'source',
+    description: 'source',
+    types: [],
+    speciality: 'unique',
+    evolutions: [
+      {
+        base: targetBase,
+        condition: { type: 'item', value: stone },
+      },
+    ],
+  }
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('garde shiny, ultra, état activé et rareté sans doublon', async () => {
+    const store = useShlagedexStore()
+    const mon = createDexShlagemon(sourceBase, true, 5, 200, 200)
+    mon.isUltra = true
+    mon.ultraUnlocked = true
+    store.shlagemons.push(mon)
+    await store.evolveWithItem(mon, stone)
+    const evolved = store.shlagemons[0]
+    expect(evolved.base.id).toBe('u-target')
+    expect(evolved.isShiny).toBe(true)
+    expect(evolved.ultraUnlocked).toBe(true)
+    expect(evolved.isUltra).toBe(true)
+    expect(evolved.rarity).toBe(200)
+  })
+
+  it('garde l\'ultra désactivé tel quel', async () => {
+    const store = useShlagedexStore()
+    const mon = createDexShlagemon(sourceBase, true, 5, 200, 200)
+    mon.isUltra = false
+    mon.ultraUnlocked = true
+    store.shlagemons.push(mon)
+    await store.evolveWithItem(mon, stone)
+    expect(store.shlagemons[0].ultraUnlocked).toBe(true)
+    expect(store.shlagemons[0].isUltra).toBe(false)
+  })
+
+  it('transmet l\'ultra à la forme déjà possédée lors d\'une fusion', async () => {
+    const store = useShlagedexStore()
+    const existing = createDexShlagemon(targetBase, false, 5, 30, 30)
+    store.shlagemons.push(existing)
+    const mon = createDexShlagemon(sourceBase, true, 5, 200, 200)
+    mon.isUltra = true
+    mon.ultraUnlocked = true
+    store.shlagemons.push(mon)
+    await store.evolveWithItem(mon, stone)
+    expect(store.shlagemons).toHaveLength(1)
+    const merged = store.shlagemons[0]
+    expect(merged.isShiny).toBe(true)
+    expect(merged.ultraUnlocked).toBe(true)
+    expect(merged.isUltra).toBe(true)
+  })
+})
+
 describe('shlagedex capture origin', () => {
   it('stocke la zone à la capture et la garde à l\'évolution', () => {
     setActivePinia(createPinia())
