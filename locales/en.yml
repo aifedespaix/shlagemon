@@ -1730,6 +1730,7 @@ components:
       skipLabel: Skip the trip
       go: Go there
       zoneInfo: Zone info
+      goHint: Double click, right click or long press to go straight there
     Casino:
       title: Paume Casino
       exit: Leave the casino

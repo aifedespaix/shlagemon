@@ -7,7 +7,6 @@ import { i18n } from '~/modules/i18n'
 import { useShlagedexStore } from '~/stores/shlagedex'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
-import { setTooltip } from '~/utils/tooltip'
 import { getVillagePlaces } from '~/utils/villagePlaces'
 import { useLeafletMarker } from './useLeafletMarker'
 
@@ -17,8 +16,8 @@ export interface MarkerOptions {
   /** Closed zone tapped: tells why it is closed. */
   onLocked?: (zone: Zone) => void
   /**
-   * Touch screens: the first tap only shows the zone (info card with a « go » button).
-   * Without it (or on a mouse), a tap travels at once.
+   * A click only shows the zone (info card with a « go » button); double click / right click / long press travel at once.
+   * Without it, a click travels at once.
    */
   onPreview?: (preview: { id: ZoneId, html: string, locked: boolean }) => void
   /** Why the zone is closed, shown in its tooltip (empty when open). */
@@ -195,7 +194,7 @@ export function useMapMarkers(map: LeafletMap) {
       return `<ul class="zt-mons" aria-label="${escapeHtml(t('components.leaflet.map.zoneMons'))}">${items.join('')}</ul>`
     }
 
-    /** Rich tooltip (hover on desktop, long press on touch): level, progress, king, or why it is closed. */
+    /** Zone card content: level, progress, king, or why it is closed. */
     function tipHtml(): string {
       const name = escapeHtml(t(zone.name))
       const sub = wild
@@ -279,12 +278,6 @@ export function useMapMarkers(map: LeafletMap) {
         return
       el.setAttribute('aria-label', ariaLabel())
       el.setAttribute('aria-disabled', String(locked))
-      setTooltip(el, {
-        content: tipHtml(),
-        html: true,
-        popperClass: 'zone-tip',
-        placement: 'top',
-      })
     }
 
     function rebuild() {
@@ -325,19 +318,22 @@ export function useMapMarkers(map: LeafletMap) {
         decorate()
     }
 
-    let lastTap = 0
+    /** Direct trip (double click, right click, long press): no tooltip, no « go » button. */
+    let lastGo = 0
+    function goDirect() {
+      const now = Date.now()
+      if (now - lastGo < 600)
+        return
+      lastGo = now
+      if (locked)
+        options.onLocked?.(zone)
+      else if (!busy)
+        options.onSelect?.(zone.id)
+    }
+
+    // One click (or Enter on the focused marker, or a tap): shows the zone card, the same on mouse and touch.
     marker.on('click', () => {
-      const touch = typeof window !== 'undefined'
-        && window.matchMedia('(hover: none) and (pointer: coarse)').matches
-      if (touch && options.onPreview) {
-        // Double tap on an open zone: shortcut, travels without the « go » button.
-        const now = Date.now()
-        const double = now - lastTap < 400
-        lastTap = double ? 0 : now
-        if (double && !locked && !busy) {
-          options.onSelect?.(zone.id)
-          return
-        }
+      if (options.onPreview) {
         options.onPreview({
           id: zone.id,
           html: tipHtml(),
@@ -345,10 +341,16 @@ export function useMapMarkers(map: LeafletMap) {
         })
         return
       }
-      if (locked)
-        options.onLocked?.(zone)
-      else if (!busy)
-        options.onSelect?.(zone.id)
+      goDirect()
+    })
+    marker.on('dblclick', (e) => {
+      e.originalEvent.preventDefault()
+      goDirect()
+    })
+    // Right click; a long press on touch screens raises the same event.
+    marker.on('contextmenu', (e) => {
+      e.originalEvent.preventDefault()
+      goDirect()
     })
 
     markers.set(zone.id, { marker, setState })

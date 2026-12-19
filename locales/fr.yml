@@ -1737,6 +1737,7 @@ components:
       skipLabel: Passer le voyage
       go: Y aller
       zoneInfo: Infos de la zone
+      goHint: 'Double clic, clic droit ou appui long : y aller direct'
     Casino:
       title: Casino de Paume
       exit: Quitter le casino

@@ -4,6 +4,7 @@ fr:
   skip: Toucher pour passer
   skipLabel: Passer le voyage
   go: Y aller
+  goHint: 'Double clic, clic droit ou appui long : y aller direct'
   zoneInfo: Infos de la zone
 en:
   travelling: 'Trip: {from} to {to}'
@@ -11,4 +12,5 @@ en:
   skip: Tap to skip
   skipLabel: Skip the trip
   go: Go there
+  goHint: Double click, right click or long press to go straight there
   zoneInfo: Zone info

@@ -19,8 +19,13 @@ const { currentZoneId } = storeToRefs(zone)
 const ui = useUIStore()
 const mapRef = ref<InstanceType<typeof LeafletMap> | null>(null)
 
-/** Touch screens: the zone tapped once, waiting for the « go » button. */
+/** The zone clicked once, waiting for the « go » button (same on mouse and touch). */
 const preview = ref<{ id: ZoneId, html: string, locked: boolean } | null>(null)
+
+// « Back » (mobile gesture, Escape) closes the zone card first, then the map.
+useBackLayer(() => {
+  preview.value = null
+}, () => !!preview.value)
 
 function onSelect(id: ZoneId) {
   if (!layout.mapOpen)
@@ -95,7 +100,7 @@ useResizeObserver(root, ([entry]) => {
       :style="travel.active ? { opacity: travel.fade } : undefined"
     >
       <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event" />
-      <!-- Touch only (the preview is never set with a mouse): the first tap shows the zone, this button goes there. -->
+      <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
         <div class="zone-card__info" v-html="preview.html" />
         <button
@@ -107,6 +112,7 @@ useResizeObserver(root, ([entry]) => {
           <span class="i-carbon:arrow-right" aria-hidden="true" />
           {{ t('components.panel.Map.go') }}
         </button>
+        <span v-if="!preview.locked" class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
       </div>
       <template v-if="travel.active">
         <!-- A tap anywhere (or Escape) ends the trip at once. -->
@@ -141,6 +147,7 @@ useResizeObserver(root, ([entry]) => {
   right: 0.5rem;
   bottom: 0.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 0.75rem;
   padding: 0.75rem;
@@ -156,6 +163,11 @@ useResizeObserver(root, ([entry]) => {
 .zone-card__info {
   flex: 1;
   min-width: 0;
+}
+.zone-card__hint {
+  flex-basis: 100%;
+  font-size: 0.6875rem;
+  opacity: 0.6;
 }
 .zone-card__go {
   flex: none;
