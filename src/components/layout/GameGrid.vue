@@ -803,6 +803,7 @@ useEventListener('keydown', (event) => {
     <BallSelectionModal />
     <InventoryWearableItemModal />
     <MultiExpModal />
+    <MultiExpPrincipalChangeModal />
     <LootboxOpenModal />
     <InventoryOdorElixirEffect />
     <LoginCalendarModal />

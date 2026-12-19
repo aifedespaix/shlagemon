@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp as multiExpItem } from '~/data/items'
 import { toast } from '~/modules/toast'
+import { MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
 
 /**
  * Multi-EXP depuis la fiche d'un Shlagémon : ajout en un clic s'il reste de la
@@ -71,6 +72,13 @@ function openManage() {
     <div v-else-if="store.isTired(mon.id)" class="flex items-center gap-2 opacity-70">
       <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
       <span class="text-sm">{{ t('components.multiExp.DetailAction.exhausted') }}</span>
+    </div>
+    <div v-else-if="store.isTooLow(mon.id)" class="flex flex-col gap-1 opacity-90">
+      <span class="flex items-center gap-2">
+        <span :class="[multiExpItem.icon]" class="text-xl opacity-60" aria-hidden="true" />
+        <span class="text-sm opacity-70">{{ t('components.multiExp.DetailAction.tooLow', { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}</span>
+      </span>
+      <MultiExpLevelGap :mon="mon" />
     </div>
     <button
       v-else

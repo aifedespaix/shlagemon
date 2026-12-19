@@ -10,6 +10,8 @@ fr:
     principal: Principal, a sa propre XP
     exhausted: Épuisé, ne gagne rien
     tooLow: 'Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)'
+  rule: 'XP seulement à moins de {gap} niveaux sous le principal.'
+  ruleNow: '(niv. {lvl} → min. niv. {min})'
   openDetail: 'Voir la fiche de {name}'
   remove: 'Retirer {name} du Multi-EXP'
   freeSlots: '{n} emplacement(s) libre(s)'
@@ -45,6 +47,8 @@ en:
     principal: Main, has its own XP
     exhausted: Exhausted, gains nothing
     tooLow: 'Too weak, gains nothing (over {gap} levels below the main)'
+  rule: 'XP only within {gap} levels below the main.'
+  ruleNow: '(lvl {lvl} → min. lvl {min})'
   openDetail: 'Open {name} details'
   remove: 'Remove {name} from the Multi-EXP'
   freeSlots: '{n} free slot(s)'

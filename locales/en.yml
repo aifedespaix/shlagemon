@@ -2601,6 +2601,8 @@ components:
         principal: Main, has its own XP
         exhausted: Exhausted, gains nothing
         tooLow: Too weak, gains nothing (over {gap} levels below the main)
+      rule: XP only within {gap} levels below the main.
+      ruleNow: (lvl {lvl} → min. lvl {min})
     Badges:
       active: '{n} Shlagémon(s) with Multi-EXP active'
       free: '{n} free slot(s)'
@@ -2621,6 +2623,7 @@ components:
       manage: Manage the list
       busy: 'Busy: cannot join the Multi-EXP'
       exhausted: 'Exhausted: cannot join the Multi-EXP'
+      tooLow: 'Over {gap} levels below your main: cannot join the Multi-EXP'
     Hints:
       group: Line and evolution
       missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
@@ -2634,6 +2637,19 @@ components:
       itemShort: Item
       readyShort: Ready
       levelShort: Lv. {n}
+    LevelGap:
+      label: +{n} lvl to be eligible
+      title: '{n} more level(s) needed to receive Multi-EXP with your current main'
+    PrincipalChangeModal:
+      title: Change your main Shlagémon?
+      becomes: Will become your main (lvl {lvl})
+      rule: The Multi-EXP only gives XP to Shlagémons within {gap} levels below your main.
+      loses: Loses the shared XP | Lose the shared XP
+      gains: Gets the shared XP back | Get the shared XP back
+      cancel: Cancel
+      confirm: Confirm
+      ruleMin: With this one, you need to be lvl {min} or higher.
+      ruleAll: With this one, every Shlagémon is eligible.
   bar:
     PatronCard:
       tip: Tip for you

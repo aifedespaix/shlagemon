@@ -188,6 +188,37 @@ describe('multi exp store', () => {
     expect(gainXp).not.toHaveBeenCalled()
   })
 
+  it('refuse d\'ajouter un trop faible et chiffre les niveaux manquants', () => {
+    badges.arena40 = true
+    populate(3)
+    const store = useMultiExpStore()
+    const [weak, ok, main] = dex.shlagemons
+    main.lvl = 80
+    weak.lvl = 38
+    ok.lvl = 50
+    dex.activeShlagemon = main
+    expect(store.levelsToEligible(weak)).toBe(12)
+    expect(store.levelsToEligible(ok)).toBe(0)
+    expect(store.add(weak.id)).toBe(false)
+    expect(store.add(ok.id)).toBe(true)
+  })
+
+  it('liste qui perd et qui retrouve l\'XP quand le principal change', () => {
+    badges.arena40 = true
+    populate(3)
+    const store = useMultiExpStore()
+    const [a, lowMain, highMain] = dex.shlagemons
+    a.lvl = 40
+    lowMain.lvl = 60
+    highMain.lvl = 90
+    dex.activeShlagemon = lowMain
+    store.memberIds = [a.id]
+    expect(store.principalImpact(highMain).loses.map(m => m.id)).toEqual([a.id])
+    expect(store.principalImpact(highMain).gains).toEqual([])
+    dex.activeShlagemon = highMain
+    expect(store.principalImpact(lowMain).gains.map(m => m.id)).toEqual([a.id])
+  })
+
   it('makes the active Shlagémon give up half of what goes to the list', async () => {
     populate(2)
     badges.arena40 = true

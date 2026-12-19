@@ -2608,6 +2608,8 @@ components:
         principal: Principal, a sa propre XP
         exhausted: Épuisé, ne gagne rien
         tooLow: Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)
+      rule: XP seulement à moins de {gap} niveaux sous le principal.
+      ruleNow: (niv. {lvl} → min. niv. {min})
     Badges:
       active: '{n} Shlagémon(s) avec le Multi-EXP actif'
       free: '{n} place(s) disponible(s)'
@@ -2628,6 +2630,7 @@ components:
       manage: Gérer la liste
       busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
       exhausted: 'Épuisé : ne peut pas rejoindre le Multi-EXP'
+      tooLow: 'Plus de {gap} niveaux sous ton principal : ne peut pas rejoindre le Multi-EXP'
     Hints:
       group: Lignée et évolution
       missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
@@ -2641,6 +2644,19 @@ components:
       itemShort: Objet
       readyShort: Prêt
       levelShort: Niv. {n}
+    LevelGap:
+      label: +{n} niv. pour être éligible
+      title: Il manque {n} niveau(x) pour recevoir de l'XP du Multi-EXP avec ton principal actuel
+    PrincipalChangeModal:
+      title: Changer de Shlagémon principal ?
+      becomes: Deviendra ton principal (niv. {lvl})
+      rule: Le Multi-EXP ne donne de l'XP qu'aux Shlagémons à {gap} niveaux ou moins sous ton principal.
+      loses: Perd l'XP partagée | Perdent l'XP partagée
+      gains: Retrouve l'XP partagée | Retrouvent l'XP partagée
+      cancel: Annuler
+      confirm: Confirmer
+      ruleMin: Avec lui, il faut être niv. {min} ou plus.
+      ruleAll: Avec lui, tous les Shlagémons sont éligibles.
   bar:
     PatronCard:
       tip: Conseil pour toi

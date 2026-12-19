@@ -312,6 +312,7 @@ function onActivate() {
           <div class="inline-block align-middle text-base" :class="[odorElixir.icon, odorElixir.iconClass]" />
         </span>
       </div>
+      <MultiExpLevelGap v-if="showLineage" :mon="mon" />
       <div class="min-w-0 flex items-center gap-1 overflow-hidden">
         <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
         <ShlagemonTypeIcon
@@ -429,6 +430,7 @@ function onActivate() {
     <div class="flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
       <span class="truncate">{{ t(mon.base.name) }}</span>
     </div>
+    <MultiExpLevelGap v-if="showLineage" :mon="mon" class="self-center" />
     <MultiExpHints v-if="showLineage" :mon="mon" class="justify-center" />
     <div class="flex flex-wrap items-center justify-center gap-1">
       <ShlagemonTypeIcon

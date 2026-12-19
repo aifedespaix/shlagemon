@@ -1,0 +1,20 @@
+fr:
+  title: Changer de Shlagémon principal ?
+  becomes: 'Deviendra ton principal (niv. {lvl})'
+  rule: 'Le Multi-EXP ne donne de l''XP qu''aux Shlagémons à {gap} niveaux ou moins sous ton principal.'
+  ruleMin: 'Avec lui, il faut être niv. {min} ou plus.'
+  ruleAll: 'Avec lui, tous les Shlagémons sont éligibles.'
+  loses: 'Perd l''XP partagée | Perdent l''XP partagée'
+  gains: 'Retrouve l''XP partagée | Retrouvent l''XP partagée'
+  cancel: Annuler
+  confirm: Confirmer
+en:
+  title: Change your main Shlagémon?
+  becomes: 'Will become your main (lvl {lvl})'
+  rule: 'The Multi-EXP only gives XP to Shlagémons within {gap} levels below your main.'
+  ruleMin: 'With this one, you need to be lvl {min} or higher.'
+  ruleAll: 'With this one, every Shlagémon is eligible.'
+  loses: 'Loses the shared XP | Lose the shared XP'
+  gains: 'Gets the shared XP back | Get the shared XP back'
+  cancel: Cancel
+  confirm: Confirm

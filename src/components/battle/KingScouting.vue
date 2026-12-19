@@ -100,7 +100,7 @@ function kitText(mon: DexShlagemon): string {
 
 function sendCandidate() {
   if (candidate.value)
-    dex.setActiveShlagemon(candidate.value)
+    usePrincipalChangeStore().request(candidate.value)
 }
 </script>
 

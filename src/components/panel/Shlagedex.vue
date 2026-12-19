@@ -4,6 +4,7 @@ import { multiExp as multiExpItem } from '~/data/items'
 
 const { t } = useI18n()
 const dex = useShlagedexStore()
+const principalChange = usePrincipalChangeStore()
 const multiExp = useMultiExpStore()
 const multiExpModal = useMultiExpModalStore()
 
@@ -29,7 +30,7 @@ function open(mon: DexShlagemon | null) {
     external-controls
     :active-id="dex.activeShlagemon?.id"
     @select="open"
-    @activate="dex.setActiveShlagemon"
+    @activate="principalChange.request"
   >
     <template #header-extra>
       <UiButton

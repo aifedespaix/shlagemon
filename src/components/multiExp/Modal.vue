@@ -65,7 +65,7 @@ const share = computed(() => Math.round(store.sharePercent * 10) / 10)
 
 /** Once the list is full, only current members can be picked (to remove them). */
 const disabledIds = computed(() => dex.shlagemons
-  .filter(m => m.busy || (store.isFull && !store.isMember(m.id)))
+  .filter(m => m.busy || (store.isFull && !store.isMember(m.id)) || (!store.isMember(m.id) && store.isTooLow(m.id)))
   .map(m => m.id))
 
 function objectiveLabel(objective: typeof store.objectives[number]) {
@@ -137,6 +137,13 @@ function onPick(mon: DexShlagemon) {
             {{ t('components.multiExp.Modal.share', { share }) }}
           </template>
         </p>
+        <p class="rule flex items-start gap-2 text-xs">
+          <span class="i-carbon:information mt-0.5 shrink-0 text-base" aria-hidden="true" />
+          <span>
+            {{ t('components.multiExp.Modal.rule', { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}
+            <strong v-if="dex.activeShlagemon">{{ t('components.multiExp.Modal.ruleNow', { lvl: dex.activeShlagemon.lvl, min: Math.max(1, dex.activeShlagemon.lvl - MULTI_EXP_MAX_LEVEL_GAP) }) }}</strong>
+          </span>
+        </p>
         <div v-if="store.members.length > 1" class="flex items-center justify-between gap-2">
           <UiButton
             size="xs"
@@ -176,6 +183,7 @@ function onPick(mon: DexShlagemon) {
             v-for="{ mon } in rows"
             :key="mon.id"
             class="flex items-center gap-2 border border-gray-200 rounded-lg px-2 py-1 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
+            :class="{ 'row-low': store.status(mon) === 'tooLow' }"
           >
             <button
               type="button"
@@ -192,7 +200,8 @@ function onPick(mon: DexShlagemon) {
                   {{ t('components.multiExp.Modal.active') }}
                 </span>
                 <MultiExpHints :mon="mon" class="mt-0.5" />
-                <span class="status mt-0.5 inline-flex items-center gap-1 text-xs font-semibold" :class="`status-${store.status(mon)}`">
+                <MultiExpLevelGap :mon="mon" class="mt-0.5" />
+                <span v-if="store.status(mon) !== 'tooLow'" class="status mt-0.5 inline-flex items-center gap-1 text-xs font-semibold" :class="`status-${store.status(mon)}`">
                   <span :class="STATUS_ICON[store.status(mon)]" aria-hidden="true" />
                   {{ t(`components.multiExp.Modal.status.${store.status(mon)}`, { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}
                 </span>
@@ -240,7 +249,7 @@ function onPick(mon: DexShlagemon) {
             <span :class="objectivesOpen ? 'i-carbon:chevron-up' : 'i-carbon:chevron-down'" aria-hidden="true" />
           </span>
         </button>
-        <ul v-show="objectivesOpen" class="tiny-scrollbar max-h-[28dvh] flex flex-col gap-2 overflow-y-auto overscroll-contain pr-1">
+        <ul v-show="objectivesOpen" class="tiny-scrollbar max-h-[18dvh] flex flex-col gap-2 overflow-y-auto overscroll-contain pr-1">
           <li v-for="objective in store.objectives" :key="objective.id" class="flex flex-col gap-1">
             <div class="flex items-center gap-2 text-sm">
               <span
@@ -269,6 +278,15 @@ function onPick(mon: DexShlagemon) {
 </template>
 
 <style scoped>
+.rule {
+  border-left: 3px solid rgb(14 165 233);
+  padding-left: 0.5rem;
+}
+.row-low > button > span:nth-child(1),
+.row-low > button > span:nth-child(3) {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
 .status-gains {
   color: rgb(4 120 87);
 }

@@ -111,8 +111,7 @@ const shinyOverride = computed({
 
 function setActive() {
   if (props.mon) {
-    store.setActiveShlagemon(props.mon)
-    emit('active')
+    usePrincipalChangeStore().request(props.mon, () => emit('active'))
   }
 }
 

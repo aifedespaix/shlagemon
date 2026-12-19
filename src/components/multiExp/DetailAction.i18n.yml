@@ -15,6 +15,7 @@ fr:
   manage: Gérer la liste
   busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
   exhausted: 'Épuisé : ne peut pas rejoindre le Multi-EXP'
+  tooLow: 'Plus de {gap} niveaux sous ton principal : ne peut pas rejoindre le Multi-EXP'
 en:
   member: In the Multi-EXP
   remove: 'Remove {name} from the Multi-EXP'
@@ -32,3 +33,4 @@ en:
   manage: Manage the list
   busy: 'Busy: cannot join the Multi-EXP'
   exhausted: 'Exhausted: cannot join the Multi-EXP'
+  tooLow: 'Over {gap} levels below your main: cannot join the Multi-EXP'

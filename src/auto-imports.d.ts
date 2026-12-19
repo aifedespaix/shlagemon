@@ -394,6 +394,7 @@ declare global {
   const usePreferredReducedMotion: typeof import('@vueuse/core').usePreferredReducedMotion
   const usePreferredReducedTransparency: typeof import('@vueuse/core').usePreferredReducedTransparency
   const usePrevious: typeof import('@vueuse/core').usePrevious
+  const usePrincipalChangeStore: typeof import('./stores/principalChange').usePrincipalChangeStore
   const usePwaEnvironment: typeof import('./composables/usePwaEnvironment').usePwaEnvironment
   const usePwaEnvironmentStore: typeof import('./stores/pwaEnvironment').usePwaEnvironmentStore
   const usePwaUpdateStore: typeof import('./stores/pwaUpdate').usePwaUpdateStore
@@ -1071,6 +1072,7 @@ declare module 'vue' {
     readonly usePreferredReducedMotion: UnwrapRef<typeof import('@vueuse/core')['usePreferredReducedMotion']>
     readonly usePreferredReducedTransparency: UnwrapRef<typeof import('@vueuse/core')['usePreferredReducedTransparency']>
     readonly usePrevious: UnwrapRef<typeof import('@vueuse/core')['usePrevious']>
+    readonly usePrincipalChangeStore: UnwrapRef<typeof import('./stores/principalChange')['usePrincipalChangeStore']>
     readonly usePwaEnvironment: UnwrapRef<typeof import('./composables/usePwaEnvironment')['usePwaEnvironment']>
     readonly usePwaEnvironmentStore: UnwrapRef<typeof import('./stores/pwaEnvironment')['usePwaEnvironmentStore']>
     readonly usePwaUpdateStore: UnwrapRef<typeof import('./stores/pwaUpdate')['usePwaUpdateStore']>

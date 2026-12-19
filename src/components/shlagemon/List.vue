@@ -198,7 +198,7 @@ function isHighlighted(mon: DexShlagemon) {
 function changeActive(mon: DexShlagemon) {
   if (isSelectionLocked.value)
     return
-  dex.setActiveShlagemon(mon)
+  usePrincipalChangeStore().request(mon)
 }
 
 watch(

@@ -1,0 +1,6 @@
+fr:
+  label: '+{n} niv. pour être éligible'
+  title: 'Il manque {n} niveau(x) pour recevoir de l''XP du Multi-EXP avec ton principal actuel'
+en:
+  label: '+{n} lvl to be eligible'
+  title: '{n} more level(s) needed to receive Multi-EXP with your current main'

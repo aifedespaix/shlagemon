@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { multiExp as multiExpItem } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
-import { isExhausted, multiExpBlock } from '~/utils/fatigue'
+import { isExhausted, MULTI_EXP_MAX_LEVEL_GAP, multiExpBlock } from '~/utils/fatigue'
 
 /** Badge (arena id) whose victory unlocks the Multi-EXP. */
 export const MULTI_EXP_UNLOCK_ARENA = 'arena40'
@@ -174,8 +174,48 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     return !!mon && isExhausted(mon, Date.now())
   }
 
+  /**
+   * Niveaux qu'il manque à ce Shlagémon pour profiter du Multi-EXP avec le
+   * principal actuel (0 s'il est éligible, ou s'il est le principal).
+   */
+  function levelsToEligible(mon: DexShlagemon): number {
+    const principal = dex.activeShlagemon
+    if (!principal || principal.id === mon.id)
+      return 0
+    return Math.max(0, principal.lvl - MULTI_EXP_MAX_LEVEL_GAP - mon.lvl)
+  }
+
+  /** Trop faible pour rejoindre la liste avec le principal actuel. */
+  function isTooLow(id: string) {
+    const mon = dex.shlagemons.find(m => m.id === id)
+    return !!mon && levelsToEligible(mon) > 0
+  }
+
+  /**
+   * Ce que changerait un nouveau principal pour la liste : ceux qui cessent de
+   * recevoir de l'XP (devenus trop faibles) et ceux qui la retrouvent.
+   * L'ancien principal compte parmi ces derniers s'il est dans la liste.
+   */
+  function principalImpact(next: DexShlagemon): { loses: DexShlagemon[], gains: DexShlagemon[] } {
+    const loses: DexShlagemon[] = []
+    const gains: DexShlagemon[] = []
+    if (!unlocked.value || dex.activeShlagemon?.id === next.id)
+      return { loses, gains }
+    for (const mon of members.value) {
+      if (mon.id === next.id)
+        continue
+      const was = status(mon) === 'gains'
+      const will = multiExpBlock(mon, next.lvl, fatigue.now) === null
+      if (was && !will)
+        loses.push(mon)
+      else if (!was && will)
+        gains.push(mon)
+    }
+    return { loses, gains }
+  }
+
   function add(id: string) {
-    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id) || isTired(id))
+    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id) || isTired(id) || isTooLow(id))
       return false
     if (!dex.shlagemons.some(m => m.id === id))
       return false
@@ -192,7 +232,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
   function replace(outId: string, inId: string) {
-    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId) || isTired(inId))
+    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId) || isTired(inId) || isTooLow(inId))
       return false
     if (!dex.shlagemons.some(m => m.id === inId))
       return false
@@ -341,6 +381,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     isMember,
     isBusy,
     isTired,
+    isTooLow,
+    levelsToEligible,
+    principalImpact,
     add,
     remove,
     replace,

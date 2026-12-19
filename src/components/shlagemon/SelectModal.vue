@@ -47,17 +47,25 @@ const open = useVModel(props, 'modelValue', emit)
 const dex = useShlagedexStore()
 const { t } = useI18n()
 
-function handleSelect(mon: DexShlagemon) {
-  if (props.selectsActive)
-    dex.setActiveShlagemon(mon)
+const principalChange = usePrincipalChangeStore()
+
+function finishSelect(mon: DexShlagemon) {
   emit('select', mon)
   if (props.closeOnSelect)
     open.value = false
 }
 
+function handleSelect(mon: DexShlagemon) {
+  // Si le changement de principal demande confirmation, le choix attend la réponse.
+  if (props.selectsActive)
+    principalChange.request(mon, () => finishSelect(mon))
+  else
+    finishSelect(mon)
+}
+
 function handleActivate(mon: DexShlagemon) {
   if (props.selectsActive)
-    dex.setActiveShlagemon(mon)
+    principalChange.request(mon)
 }
 </script>
 
