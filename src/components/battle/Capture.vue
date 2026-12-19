@@ -472,13 +472,14 @@ defineExpose({ open })
     <div v-if="busy && enemy" class="capture-overlay" :style="pathStyle" aria-live="polite">
       <!-- Z-order, du fond vers l'avant : sprite aspiré, balle, mon qui ressort, anneau, résultat. -->
       <span v-if="phase === 'land'" class="absorb" aria-hidden="true">
-        <ShlagemonImage
-          :id="enemy.base.id"
-          :alt="t(enemy.base.name)"
-          :shiny="enemy.isShiny"
-          class="to-ball"
-          no-animation
-        />
+        <span class="to-ball">
+          <BattleMonImageWithFaint
+            :id="enemy.base.id"
+            :alt="t(enemy.base.name)"
+            :shiny="enemy.isShiny"
+            :ultra="enemy.isUltra"
+          />
+        </span>
       </span>
       <!-- Trajectoire : x en linéaire, y en parabole, la balle tourne sur elle-même. -->
       <div class="fly-x" :class="{ landed: phase !== 'throw' }">
@@ -491,13 +492,14 @@ defineExpose({ open })
         </div>
       </div>
       <span v-if="phase === 'escape'" class="absorb emerge" aria-hidden="true">
-        <ShlagemonImage
-          :id="enemy.base.id"
-          :alt="t(enemy.base.name)"
-          :shiny="enemy.isShiny"
-          class="from-ball"
-          no-animation
-        />
+        <span class="from-ball">
+          <BattleMonImageWithFaint
+            :id="enemy.base.id"
+            :alt="t(enemy.base.name)"
+            :shiny="enemy.isShiny"
+            :ultra="enemy.isUltra"
+          />
+        </span>
       </span>
       <span v-if="phase === 'caught' || phase === 'escape'" class="burst" :class="`burst-${phase}`" aria-hidden="true" />
       <span v-if="phase === 'escape'" class="result result-fail">{{ t('components.battle.Capture.escaped') }}</span>
@@ -820,17 +822,18 @@ defineExpose({ open })
   height: var(--eh);
   pointer-events: none;
 }
+/* Sprite ET ombre rétrécissent ensemble, vers le centre de la balle (origine = point d'arrivée de la balle). */
 .to-ball {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   transform-origin: 50% 55%;
-  animation: to-ball 0.46s cubic-bezier(0.4, 0, 0.8, 0.6) 0.04s both;
+  animation: to-ball 0.5s cubic-bezier(0.5, 0, 0.75, 0.5) both;
 }
 .from-ball {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   transform-origin: 50% 55%;
   animation: from-ball 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
@@ -926,19 +929,20 @@ defineExpose({ open })
     opacity: 1;
     filter: none;
   }
-  25% {
-    transform: scale(0.85) rotate(-4deg);
-    filter: brightness(2.4) saturate(0.2) drop-shadow(0 0 10px var(--tint));
+  30% {
+    transform: scale(0.8) rotate(-4deg);
+    opacity: 1;
+    filter: brightness(2.2) saturate(0.2) drop-shadow(0 0 10px var(--tint));
   }
-  70% {
-    transform: scale(0.3) rotate(-12deg);
-    opacity: 0.9;
-    filter: brightness(1.6) saturate(0.3) drop-shadow(0 0 14px var(--tint));
+  85% {
+    transform: scale(0.1) rotate(-14deg);
+    opacity: 1;
+    filter: brightness(1.8) saturate(0.3) drop-shadow(0 0 12px var(--tint));
   }
   100% {
     transform: scale(0.02) rotate(-18deg);
     opacity: 0;
-    filter: brightness(2) saturate(0) drop-shadow(0 0 14px var(--tint));
+    filter: brightness(2) saturate(0) drop-shadow(0 0 12px var(--tint));
   }
 }
 /* Le mon jaillit de la balle : petit, blanc, il grossit avec un léger dépassement. */

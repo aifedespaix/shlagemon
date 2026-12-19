@@ -904,6 +904,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     // Ultra shiny : il débloque la forme ET suit la capture normale (la rareté 200 est héritée).
     if (existing && enemy.isUltra) {
       existing.ultraUnlocked = true
+      existing.isUltra = true
       toast(i18n.global.t('stores.shlagedex.ultraUnlocked', {
         name: i18n.global.t(existing.base.name),
       }), {
@@ -979,7 +980,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       captureCount: 1,
       isNew: true,
       ...(enemy.isUltra
-        ? { ultraUnlocked: true }
+        ? { ultraUnlocked: true, isUltra: true }
         : {}),
       captureOrigin: origin
         ? { ...origin, baseId: enemy.base.id }

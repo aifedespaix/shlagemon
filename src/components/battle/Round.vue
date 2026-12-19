@@ -837,8 +837,9 @@ function onClick(e: MouseEvent) {
 .shortcut-slot {
   display: flex;
 }
+/* Sans fondu : la copie animée (sprite + ombre) prend la place au même instant. */
 .enemy-wrap {
-  transition: opacity 0.2s ease;
+  transition: none;
 }
 .enemy-wrap.is-capturing {
   opacity: 0;
