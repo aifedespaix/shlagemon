@@ -1,0 +1,368 @@
+fr:
+  chroma:
+    title: Coffret de 3 fioles arc-en-ciel
+    short: "Inverse le chroma d'un Shlagémon. Trois doses, pas de notice."
+    seller: PrismeDuNord
+    since: 14 mois
+    conds: "Chaque fiole inverse l'état chromatique d'un Shlagémon : chromatique devient terne, terne devient chromatique. Aucune dose n'est remplacée."
+    review1:
+      user: acheteur_0188
+      stars: '5'
+      when: il y a 6 j
+      text: Reçu. Rien à signaler.
+    review2:
+      user: marcel_du_13
+      stars: '5'
+      when: il y a 9 j
+      text: '3 doses, 3 chromatiques. Je ne dirai pas lesquels.'
+    review3:
+      user: acheteur_0904
+      stars: '4'
+      when: il y a 12 j
+      text: "Bonne qualité. Le vendeur ne pose pas de questions, c'est agréable."
+  pure:
+    title: Lot de 20 Potions Shlag Pure
+    short: 'PV rendus à 100 %. Conditionnées sans étiquette.'
+    seller: Dr_Fiole
+    since: 2 ans
+    conds: '20 Potions Shlag Pure, en vrac. Le lot est remis en une fois.'
+    review1:
+      user: paulo_le_pâle
+      stars: '5'
+      when: il y a 3 j
+      text: "Les 20 d'un coup, ça pèse. Bonne affaire."
+    review2:
+      user: acheteur_0042
+      stars: '5'
+      when: il y a 5 j
+      text: Rien à dire.
+  wem:
+    title: Wem — exemplaire unique
+    short: 'Introuvable ailleurs. Provenance : « ne vous regarde pas ».'
+    seller: Le_Collectionneur
+    since: 3 ans
+    conds: 'Le Collectionneur choisit lui-même la contrepartie : « le meilleur que vous ayez ». Le spécimen remis arrive au niveau 1, sans historique. Un seul exemplaire par personne.'
+    review1:
+      user: anonyme
+      stars: '5'
+      when: il y a 1 mois
+      text: Il a pris mon meilleur. Il avait raison de le vouloir.
+    review2:
+      user: anonyme
+      stars: '5'
+      when: il y a 2 mois
+      text: "Je l'avais bien nourri, celui-là."
+  psy:
+    title: Œuf psy ×3 (non garantis)
+    short: "Éclosion à la discrétion de l'acheteur."
+    seller: Couveuse_Noire
+    since: 8 mois
+    conds: 3 œufs psy. La couveuse ne répond pas du contenu.
+    review1:
+      user: acheteur_0310
+      stars: '4'
+      when: il y a 4 j
+      text: "Un seul a éclos. Mais c'était le bon."
+  box:
+    title: 'Caisse légendaire, scellée'
+    short: Ne pas ouvrir devant témoin.
+    seller: Caissier
+    since: 5 mois
+    conds: 'Une boîte légendaire, scellée par le vendeur.'
+    review1:
+      user: acheteur_0777
+      stars: '5'
+      when: il y a 2 j
+      text: "Trois pour une. J'ai compté deux fois."
+  bag:
+    title: Sac de 5 000 Shlagpurs
+    short: 'Propres, lavés, repassés.'
+    seller: Blanchisserie_Express
+    since: 1 an
+    conds: "5 000 Shlagpurs en liquide. Aucun justificatif n'est fourni, aucun n'est demandé."
+    review1:
+      user: clientèle
+      stars: '5'
+      when: il y a 1 j
+      text: Pas un centime de moins. Pas un papier non plus.
+  berserk:
+    title: 'Injection Berserk +100 % ATQ'
+    short: 'Attaque permanente +100 %. Effet immédiat, à vie.'
+    seller: OfficielJeVousLeJure
+    since: 11 jours
+    conds: "Effet garanti : l'attaque atteint 100 % de sa nouvelle valeur. Vendu en l'état. Aucun remboursement, aucun recours, aucun échange."
+    review1:
+      user: acheteur_0001
+      stars: '5'
+      when: il y a 4 min
+      text: "INCROYABLE. 5/5. Mon Pyrogros ne fait plus mal qu'à moi."
+    review2:
+      user: acheteur_0002
+      stars: '5'
+      when: il y a 4 min
+      text: INCROYABLE. 5/5. Livraison rapide.
+    review3:
+      user: marie_curie42
+      stars: '1'
+      when: avis masqué par le vendeur
+      text: Je ne reconnais plus mon Shlagémon. Il me regarde sans rien faire.
+  shield:
+    title: "Bouclier d'Âme +100 % DÉF"
+    short: Défense permanente doublée. Testé en conditions réelles.
+    seller: OfficielJeVousLeJure
+    since: 11 jours
+    conds: 'Défense multipliée par 100 % de sa nouvelle valeur. Aucun recours.'
+    review1:
+      user: acheteur_0003
+      stars: '5'
+      when: il y a 4 min
+      text: INCROYABLE. 5/5.
+    review2:
+      user: acheteur_0004
+      stars: '5'
+      when: il y a 4 min
+      text: Livraison rapide. Aucune douleur.
+  prodige:
+    title: 'Pilule du Prodige +50 niveaux'
+    short: 'Cinquante niveaux, sans combattre. Pour les pressés.'
+    seller: Dr_Raccourci
+    since: 3 semaines
+    conds: '+50 niveaux (le compteur repart de zéro). Prise unique. Ne pas reprendre.'
+    review1:
+      user: lvl_1_forever
+      stars: '5'
+      when: il y a 2 j
+      text: Je suis passé de 63 à 1. Un vrai prodige.
+    review2:
+      user: acheteur_0120
+      stars: '5'
+      when: il y a 2 j
+      text: Le vendeur répond vite.
+  stone:
+    title: "Pierre d'Évolution Plus"
+    short: "Évolue immédiatement, quelle que soit l'espèce."
+    seller: GrossisteDuLac
+    since: 2 mois
+    conds: "Évolue immédiatement (vers l'origine). Sans échange possible."
+    review1:
+      user: acheteur_0201
+      stars: '4'
+      when: il y a 1 sem.
+      text: "Oui, ça évolue. Dans le sens que je n'avais pas prévu."
+  cert:
+    title: Certificat de Rareté Maximale
+    short: 'Rareté portée au plafond, tampon officiel inclus.'
+    seller: Notaire_Louche
+    since: 5 mois
+    conds: "Rareté maximale (1 sur 1). Ce certificat n'est pas opposable."
+    review1:
+      user: acheteur_0400
+      stars: '3'
+      when: il y a 3 j
+      text: "C'est bien un 1. Il n'y a pas plus rare que le dernier."
+  rest:
+    title: Élixir Anti-Fatigue Éternel
+    short: Plus jamais fatigué. Vous pouvez enfin dormir.
+    seller: SommeilDePlomb
+    since: 7 mois
+    conds: Plus jamais fatigué (la jauge est pleine).
+    review1:
+      user: acheteur_0510
+      stars: '3'
+      when: il y a 5 j
+      text: Il ne dort plus. Moi non plus.
+  xp:
+    title: "Concentré d'Expérience ×2 à vie"
+    short: "Double l'expérience gagnée, définitivement."
+    seller: PapaDuProfesseur
+    since: 4 mois
+    conds: 'Expérience ×2 à vie. Le délai de mise en service est de 24 heures, durant lesquelles rien ne se passe.'
+    review1:
+      user: acheteur_0611
+      stars: '4'
+      when: il y a 6 j
+      text: 'Rien pendant une journée. Ensuite, oui, je crois.'
+en:
+  chroma:
+    title: Set of 3 rainbow vials
+    short: "Flips a Shlagémon's shine. Three doses, no leaflet."
+    seller: PrismeDuNord
+    since: 14 months
+    conds: 'Each vial flips the shiny state of a Shlagémon: shiny becomes dull, dull becomes shiny. No dose is replaced.'
+    review1:
+      user: acheteur_0188
+      stars: '5'
+      when: 6 d ago
+      text: Received. Nothing to report.
+    review2:
+      user: marcel_du_13
+      stars: '5'
+      when: 9 d ago
+      text: "3 doses, 3 shinies. I won't say which."
+    review3:
+      user: acheteur_0904
+      stars: '4'
+      when: 12 d ago
+      text: 'Good quality. The seller asks no questions, which is nice.'
+  pure:
+    title: Lot of 20 Shlag Pure Potions
+    short: 'HP restored to 100%. Packed with no label.'
+    seller: Dr_Fiole
+    since: 2 years
+    conds: '20 Shlag Pure Potions, loose. The lot is handed over at once.'
+    review1:
+      user: paulo_le_pâle
+      stars: '5'
+      when: 3 d ago
+      text: "All 20 at once, it's heavy. Good deal."
+    review2:
+      user: acheteur_0042
+      stars: '5'
+      when: 5 d ago
+      text: Nothing to say.
+  wem:
+    title: Wem — one of a kind
+    short: 'Not found anywhere else. Origin: "none of your business".'
+    seller: Le_Collectionneur
+    since: 3 years
+    conds: 'The Collector picks the price himself: "the best you have". The specimen handed over arrives at level 1, with no history. One per person.'
+    review1:
+      user: anonymous
+      stars: '5'
+      when: 1 month ago
+      text: He took my best. He was right to want it.
+    review2:
+      user: anonymous
+      stars: '5'
+      when: 2 months ago
+      text: I had fed that one well.
+  psy:
+    title: Psy egg x3 (not guaranteed)
+    short: "Hatching at the buyer's discretion."
+    seller: Couveuse_Noire
+    since: 8 months
+    conds: 3 psy eggs. The hatchery is not liable for the contents.
+    review1:
+      user: acheteur_0310
+      stars: '4'
+      when: 4 d ago
+      text: Only one hatched. But it was the right one.
+  box:
+    title: 'Legendary crate, sealed'
+    short: Do not open in front of witnesses.
+    seller: Caissier
+    since: 5 months
+    conds: 'One legendary box, sealed by the seller.'
+    review1:
+      user: acheteur_0777
+      stars: '5'
+      when: 2 d ago
+      text: Three for one. I counted twice.
+  bag:
+    title: 'Bag of 5,000 Shlagpurs'
+    short: 'Clean, washed, ironed.'
+    seller: Blanchisserie_Express
+    since: 1 year
+    conds: '5,000 Shlagpurs in cash. No receipt is given, none is asked for.'
+    review1:
+      user: clientèle
+      stars: '5'
+      when: 1 d ago
+      text: Not a cent short. Not a paper either.
+  berserk:
+    title: 'Berserk Injection +100% ATK'
+    short: 'Permanent +100% attack. Instant effect, for life.'
+    seller: OfficielJeVousLeJure
+    since: 11 days
+    conds: 'Guaranteed: attack reaches 100% of its new value. Sold as is. No refund, no recourse, no exchange.'
+    review1:
+      user: acheteur_0001
+      stars: '5'
+      when: 4 min ago
+      text: AMAZING. 5/5. My Pyrogros only hurts me now.
+    review2:
+      user: acheteur_0002
+      stars: '5'
+      when: 4 min ago
+      text: AMAZING. 5/5. Fast delivery.
+    review3:
+      user: marie_curie42
+      stars: '1'
+      when: review hidden by the seller
+      text: "I don't recognise my Shlagémon. It looks at me and does nothing."
+  shield:
+    title: 'Soul Shield +100% DEF'
+    short: Permanent doubled defense. Tested in real conditions.
+    seller: OfficielJeVousLeJure
+    since: 11 days
+    conds: 'Defense multiplied by 100% of its new value. No recourse.'
+    review1:
+      user: acheteur_0003
+      stars: '5'
+      when: 4 min ago
+      text: AMAZING. 5/5.
+    review2:
+      user: acheteur_0004
+      stars: '5'
+      when: 4 min ago
+      text: Fast delivery. No pain.
+  prodige:
+    title: 'Prodigy Pill +50 levels'
+    short: Fifty levels without fighting. For the impatient.
+    seller: Dr_Raccourci
+    since: 3 weeks
+    conds: '+50 levels (the counter starts over). Single dose. Do not take again.'
+    review1:
+      user: lvl_1_forever
+      stars: '5'
+      when: 2 d ago
+      text: I went from 63 to 1. A real prodigy.
+    review2:
+      user: acheteur_0120
+      stars: '5'
+      when: 2 d ago
+      text: The seller answers fast.
+  stone:
+    title: Evolution Stone Plus
+    short: 'Evolves instantly, whatever the species.'
+    seller: GrossisteDuLac
+    since: 2 months
+    conds: Evolves instantly (back to the origin). No exchange possible.
+    review1:
+      user: acheteur_0201
+      stars: '4'
+      when: 1 wk ago
+      text: "Yes, it evolves. In a direction I hadn't planned."
+  cert:
+    title: Maximum Rarity Certificate
+    short: 'Rarity raised to the ceiling, official stamp included.'
+    seller: Notaire_Louche
+    since: 5 months
+    conds: Maximum rarity (1 in 1). This certificate is not enforceable.
+    review1:
+      user: acheteur_0400
+      stars: '3'
+      when: 3 d ago
+      text: It is indeed a 1. Nothing rarer than the last one.
+  rest:
+    title: Eternal Anti-Fatigue Elixir
+    short: Never tired again. You can finally sleep.
+    seller: SommeilDePlomb
+    since: 7 months
+    conds: Never tired again (the gauge is full).
+    review1:
+      user: acheteur_0510
+      stars: '3'
+      when: 5 d ago
+      text: "It doesn't sleep anymore. Neither do I."
+  xp:
+    title: Experience Concentrate x2 for life
+    short: 'Doubles the experience gained, forever.'
+    seller: PapaDuProfesseur
+    since: 4 months
+    conds: 'Experience x2 for life. Start-up delay is 24 hours, during which nothing happens.'
+    review1:
+      user: acheteur_0611
+      stars: '4'
+      when: 6 d ago
+      text: 'Nothing for a day. Then yes, I think.'

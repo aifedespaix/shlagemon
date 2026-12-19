@@ -1,0 +1,10 @@
+fr:
+  title: '{name} : sur qui ?'
+  level: Niveau {lvl}
+  back: Pas lui
+  use: Utiliser
+en:
+  title: '{name}: on whom?'
+  level: Level {lvl}
+  back: Not this one
+  use: Use

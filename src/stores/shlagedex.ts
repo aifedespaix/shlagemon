@@ -686,6 +686,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
    * @returns The effective XP amount.
    */
   function effectiveXpGain(mon: DexShlagemon, amount: number, enemyLevel?: number): number {
+    // Concentré d'expérience de Slip Road : rien ne rentre pendant 24 h.
+    if (mon.xpFrozenUntil && Date.now() < mon.xpFrozenUntil)
+      return 0
     const bonus = wearableBonus(mon.heldItemId, 'xp')
     if (bonus)
       amount = Math.round(amount * (1 + bonus / 100))
@@ -980,7 +983,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     return captured
   }
 
-  function releaseShlagemon(mon: DexShlagemon) {
+  function releaseShlagemon(mon: DexShlagemon, options: { silent?: boolean } = {}) {
     const index = shlagemons.value.findIndex(m => m.id === mon.id)
     if (index === -1)
       return
@@ -994,6 +997,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (activeShlagemon.value?.id === mon.id)
       activeShlagemon.value = shlagemons.value[0] || null
     recomputeHighestLevel()
+    if (options.silent)
+      return
     toast(i18n.global.t('stores.shlagedex.released', {
       name: i18n.global.t(mon.base.name),
     }), { category: 'shlagemon', level: 0, pop: true })

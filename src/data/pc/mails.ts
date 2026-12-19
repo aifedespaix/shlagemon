@@ -87,6 +87,12 @@ export const pcMails: readonly PcMail[] = [
     paragraphs: 2,
     isUnlocked: ctx => ctx.highestLevel >= 20,
   }),
+  mail('filou-oignon', {
+    from: filou,
+    address: 'francois@cabinet-filou.fr',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.villageId === 'village-clitoland',
+  }),
   mail('prince-heritage', {
     from: balkanaille,
     fromName: true,

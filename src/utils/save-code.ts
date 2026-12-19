@@ -46,6 +46,7 @@ export const PERSISTED_STORE_KEYS = [
   'shlagedex',
   'shopFilter',
   'shortcuts',
+  'slipRoad',
   'spaceCroa',
   'splotireichy',
   'zone',

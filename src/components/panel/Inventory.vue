@@ -9,6 +9,7 @@ import {
   fabulousPotion,
   mysteriousPotion,
   odorElixir,
+  slipItems,
   specialPotion,
 } from '~/data/items'
 import { toast } from '~/modules/toast'
@@ -27,6 +28,7 @@ const wearableStore = useWearableItemStore()
 const kingPotion = useKingPotionStore()
 const kingPotionIds = [fabulousPotion.id, mysteriousPotion.id, specialPotion.id]
 const odorElixirStore = useOdorElixirStore()
+const slipItemStore = useSlipItemStore()
 const filter = useInventoryFilterStore()
 const featureLock = useFeatureLockStore()
 const usage = useItemUsageStore()
@@ -326,6 +328,9 @@ function onUse(item: Item) {
   else if (item.id === odorElixir.id) {
     odorElixirStore.open(item)
   }
+  else if (slipItems.some(slip => slip.id === item.id)) {
+    slipItemStore.open(item)
+  }
   else if (item.id === eggBoxItem.id) {
     eggBox.open()
     usage.markUsed(item.id)
@@ -420,6 +425,7 @@ function onUse(item: Item) {
   <InventoryEvolutionItemModal />
   <InventoryChromaticPotionModal />
   <InventoryOdorElixirModal />
+  <InventorySlipItemModal />
   <InventoryItemShortcutModal />
   <EggBoxModal />
   <BadgeBoxModal />

@@ -9,6 +9,7 @@ fr:
   laboratory: Laboratoire
   village: Village terminé
   casino: Casino de Paume
+  slip-road: Colis anonyme
   debug: Mode développeur
 en:
   arena: Arena victory
@@ -21,4 +22,5 @@ en:
   laboratory: Laboratory
   village: Village completed
   casino: Paume Casino
+  slip-road: Anonymous parcel
   debug: Developer mode

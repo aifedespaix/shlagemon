@@ -33,7 +33,12 @@ fr:
     chess: Mat en N coups
     etron: Étron Coin
     trash: Corbeille
+    oignon: Oignon
   trash:
+    oignon:
+      name: oignon-portable.exe
+      note: « Ne pas ouvrir. » Écrit au feutre, par quelqu'un qui savait.
+    launch: Lancer
     program:
       name: programme_economique_v12_FINAL_vraiment.docx
       note: 0 Ko. Comme d'habitude.
@@ -83,7 +88,12 @@ en:
     chess: Mate in N
     etron: Étron Coin
     trash: Recycle Bin
+    oignon: Onion
   trash:
+    oignon:
+      name: oignon-portable.exe
+      note: '"Do not open." Written in marker, by someone who knew.'
+    launch: Run
     program:
       name: economic_program_v12_FINAL_really.docx
       note: 0 KB. As usual.

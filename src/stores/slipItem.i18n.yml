@@ -1,0 +1,20 @@
+fr:
+  result:
+    attack: "{name} n'a plus que 1 d'attaque."
+    defense: "{name} n'a plus que 1 de défense."
+    level: '{name} est repassé au niveau 1.'
+    devolved: '{name} est revenu à sa forme précédente.'
+    nothing: Rien ne se passe. Il était déjà à l'origine.
+    rarity: 'La rareté de {name} est tombée à 1.'
+    exhausted: '{name} est épuisé pour 24 heures.'
+    xp: "{name} ne gagnera plus d'expérience pendant 24 heures."
+en:
+  result:
+    attack: '{name} only has 1 attack left.'
+    defense: '{name} only has 1 defense left.'
+    level: '{name} is back to level 1.'
+    devolved: '{name} went back to its previous form.'
+    nothing: Nothing happens. It was already at the origin.
+    rarity: "{name}'s rarity dropped to 1."
+    exhausted: '{name} is exhausted for 24 hours.'
+    xp: "{name} won't gain experience for 24 hours."

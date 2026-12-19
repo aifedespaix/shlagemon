@@ -153,6 +153,35 @@ en:
     name: Odor Elixir
     description: A rare scent to bond forever with a Shlagemon.
     details: Use it on a beloved Shlagemon so its rarity matches its level from now on.
+  slipBerserk:
+    name: 'Berserk Injection +100% ATK'
+    description: 'Permanent +100% attack. Instant effect, for life.'
+    details: 'Guaranteed: attack reaches 100% of its new value. Sold as is. Real value: the chosen Shlagémon''s attack becomes 1, for good.'
+  slipShield:
+    name: 'Soul Shield +100% DEF'
+    description: Permanent doubled defense. Tested in real conditions.
+    details: 'Defense multiplied by 100% of its new value. Real value: the chosen Shlagémon''s defense becomes 1, for good.'
+  slipProdige:
+    name: 'Prodigy Pill +50 levels'
+    description: Fifty levels without fighting. For the impatient.
+    details: '+50 levels (the counter starts over). Real value: the chosen Shlagémon goes back to level 1.'
+  slipStone:
+    name: Evolution Stone Plus
+    description: 'Evolves instantly, whatever the species.'
+    details: 'Evolves instantly (back to the origin). Real value: the chosen Shlagémon regresses to its previous form.'
+  slipCert:
+    name: Maximum Rarity Certificate
+    description: 'Rarity raised to the ceiling, official stamp included.'
+    details: 'Maximum rarity (1 in 1). Real value: the chosen Shlagémon''s rarity drops to 1.'
+  slipRest:
+    name: Eternal Anti-Fatigue Elixir
+    description: Never tired again. You can finally sleep.
+    details: 'Never tired again (the gauge is full). Real value: the chosen Shlagémon is exhausted for 24 hours, the inn can help.'
+  slipXp:
+    name: Experience Concentrate x2 for life
+    description: 'Doubles the experience gained, forever.'
+    details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
+
 fr:
   defensePotion:
     name: Potion de Défense
@@ -308,3 +337,31 @@ fr:
     name: Élixir d'Odeur
     description: Un élixir très rare à offrir à un Shlagémon qu'on adore.
     details: Utilisé sur un Shlagémon, sa rareté suivra désormais son niveau.
+  slipBerserk:
+    name: 'Injection Berserk +100 % ATQ'
+    description: 'Attaque permanente +100 %. Effet immédiat, à vie.'
+    details: 'Effet garanti : l''attaque atteint 100 % de sa nouvelle valeur. Vendu en l''état. Valeur réelle : l''attaque du Shlagémon choisi passe à 1, définitivement.'
+  slipShield:
+    name: 'Bouclier d''Âme +100 % DÉF'
+    description: Défense permanente doublée. Testé en conditions réelles.
+    details: 'Défense multipliée par 100 % de sa nouvelle valeur. Valeur réelle : la défense du Shlagémon choisi passe à 1, définitivement.'
+  slipProdige:
+    name: 'Pilule du Prodige +50 niveaux'
+    description: 'Cinquante niveaux, sans combattre. Pour les pressés.'
+    details: '+50 niveaux (le compteur repart de zéro). Valeur réelle : le Shlagémon choisi repasse au niveau 1.'
+  slipStone:
+    name: 'Pierre d''Évolution Plus'
+    description: 'Évolue immédiatement, quelle que soit l''espèce.'
+    details: 'Évolue immédiatement (vers l''origine). Valeur réelle : le Shlagémon choisi régresse à sa forme précédente.'
+  slipCert:
+    name: Certificat de Rareté Maximale
+    description: 'Rareté portée au plafond, tampon officiel inclus.'
+    details: 'Rareté maximale (1 sur 1). Valeur réelle : la rareté du Shlagémon choisi tombe à 1.'
+  slipRest:
+    name: Élixir Anti-Fatigue Éternel
+    description: Plus jamais fatigué. Vous pouvez enfin dormir.
+    details: 'Plus jamais fatigué (la jauge est pleine). Valeur réelle : le Shlagémon choisi est épuisé pendant 24 heures, l''auberge peut l''aider.'
+  slipXp:
+    name: 'Concentré d''Expérience ×2 à vie'
+    description: 'Double l''expérience gagnée, définitivement.'
+    details: 'Expérience ×2 à vie. Le délai de mise en service est de 24 heures. Valeur réelle : aucune expérience gagnée pendant 24 heures.'

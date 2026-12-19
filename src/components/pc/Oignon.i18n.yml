@@ -1,0 +1,272 @@
+fr:
+  tabConnecting: Connexion…
+  circuit: Circuit à 3 relais
+  who: anonyme_4481 · réputation 0
+  circuitNight: circuit 3/3 · nuit
+  categories: Catégories
+  account: COMPTE
+  boot:
+    title: Oignon
+    subtitle: Navigation privée à plusieurs couches
+    node:
+      you: Vous
+      nl: Pays-Bas
+      bg: Bulgarie
+      vdg: Veaux-du-Gland
+      site: Slip Road
+    line0: Vérification que personne ne regarde… (la caméra du bar est cassée)
+    line1: 'Ouverture du circuit : 3 relais, aucun ne sait qui vous êtes.'
+    line2: Les relais sont tenus par des gens qui préfèrent ne pas être cités.
+    line3: Négociation avec le service caché…
+    line4: Connecté.
+  motto:
+    0: Aucun nom. Aucune trace. Aucun retour.
+    1: Les colis vivants voyagent de nuit.
+    2: 'Le séquestre garde votre confiance, pas vos questions.'
+    3: "On ne dit pas d'où ça vient. On ne dit pas où ça va."
+  rules1: 1. On ne pose pas de questions.
+  rules2: 2. On ne rend pas.
+  rules3: 3. On ne dit pas où.
+  category:
+    all: Tout le marché
+    fioles: Fioles
+    specimens: Spécimens
+    divers: Divers
+    unique: Exclus de Clito Land
+  welcome:
+    title: 'Bienvenue, anonyme_4481.'
+    text: 'Ici, on ne paie pas en argent. La contrepartie est un Shlagémon que vous avez élevé vous-même. Le séquestre se charge du reste.'
+  against: 'Contre :'
+  stock:
+    gone: ÉPUISÉ
+    unique: EXEMPLAIRE UNIQUE
+    left: 'PLUS QUE {n}'
+  rule:
+    any: '1 Shlagémon, au choix'
+    lvl20: 1 Shlagémon niveau 20 ou plus
+    lvl70: 1 Shlagémon niveau 70 ou plus
+    rar30: 1 Shlagémon de rareté 30 ou plus
+    rar40: 1 Shlagémon de rareté 40 ou plus
+    rar100: 1 Shlagémon de rareté 100
+    shiny: 1 Shlagémon chromatique
+    three50: 3 Shlagémons de rareté 50 ou plus
+    strongest: Votre Shlagémon le plus fort en attaque
+  backToMarket: Retour au marché
+  tab:
+    desc: Description
+    reviews: 'Avis ({n})'
+    terms: Conditions
+  desc:
+    unique: 'Exemplaire unique, mis de côté pour un acheteur sérieux.'
+    normal: Disponible immédiatement. Remise discrète au point de dépôt.
+  terms:
+    lead: "Ce qui figure ici engage l'acheteur, pas le vendeur."
+    tail: "Remise de la contrepartie : définitive. Le séquestre ne tient aucun registre accessible. Le vendeur n'est pas tenu de répondre après la vente."
+  seller: VENDEUR
+  sellerMeta: '{n} ventes · membre depuis {since}'
+  price: CONTREPARTIE
+  trade: Troquer
+  escrow: Séquestre inclus.
+  unavailable:
+    hasWem: Vous avez déjà ce spécimen.
+    soldOut: Plus rien en stock. Revenez demain.
+    needMore: Il vous faudrait en garder au moins un.
+  pick:
+    title: 'Déposer un spécimen | Déposer {n} spécimens'
+    careful: 'Choisissez avec soin : on ne rend pas.'
+    next: 'Continuer ({n}/{total})'
+  badge:
+    main: PRINCIPAL
+    shiny: CHROMA
+  stats: 'Niv. {lvl} · Rar. {rar} · ATQ {atk}'
+  reason:
+    busy: Occupé ailleurs
+    lvl20: Niveau 20 requis
+    lvl70: Niveau 70 requis
+    rar30: Rareté 30 requise
+    rar40: Rareté 40 requise
+    rar50: Rareté 50 requise
+    rar100: Rareté 100 requise
+    shiny: Pas chromatique
+    strongest: Pas le plus fort
+  confirm:
+    change: Changer de spécimen
+    slip: 'BON DE REMISE N° SR-{n}'
+    terms: 'Remise : en main propre, sans contrôle. Suivi après dépôt : aucun. Retour : non prévu. Frais : aucun, le séquestre se rémunère sur la suite.'
+    mainLine: Ce spécimen est celui qui vous suit partout.
+    signed: 'Signature : anonyme_4481'
+    warnMain: "C'est votre Shlagémon principal. Il quittera votre équipe."
+    warnBest: Ce spécimen compte parmi vos meilleurs.
+    warnTail: 'Une fois déposé, vous ne le reverrez pas.'
+    ack: "J'ai lu les conditions de la vente."
+    reread: Les relire
+    typeName: 'Pour confirmer, recopiez le nom :'
+    hold: Maintenir pour déposer
+    holdStrong: Maintenir 3 s pour déposer
+    cancel: 'Finalement, non'
+  tradeError:
+    unknown: "Cette annonce n'existe plus."
+    soldOut: Plus rien en stock.
+    hasWem: Vous avez déjà ce spécimen.
+    needMore: Il vous en faut au moins un autre.
+    count: Mauvais nombre de spécimens.
+    rule: Un des spécimens ne convient plus.
+  exchange:
+    aria: Remise du spécimen
+    contact: 'Mise en relation avec {seller}…'
+    bin: 'Spécimen attendu au point de dépôt : benne n° 3, derrière le bar.'
+    confused: "{name} n'a pas l'air de comprendre."
+    closed: Fermé. Étiquette posée.
+    over: Remise terminée. Aucun reçu.
+    reply: '{seller} : « ok merci. on ne se connaît pas. »'
+    tag: 'LOT {id}'
+    received: "ajouté à l'inventaire"
+    close: "Fermer l'onglet"
+  deposits:
+    nav: Mes dépôts
+    title: MES DÉPÔTS
+    subtitle: Historique des remises.
+    empty: Aucun dépôt pour le moment.
+    lot: 'Lot n° {id}'
+    status: 'Statut :'
+    transferred: 'transféré · dernière localisation : inconnue'
+    resold: 'transféré · dernière localisation : inconnue · revendu une fois | transféré · dernière localisation : inconnue · revendu {n} fois'
+  wanted:
+    author: Mamie_Roupille
+    text: "Quelqu'un a vu {name} ? Il ne répond plus quand je l'appelle. Il était si sage."
+en:
+  tabConnecting: Connecting…
+  circuit: 3-relay circuit
+  who: anonymous_4481 · reputation 0
+  circuitNight: circuit 3/3 · night
+  categories: Categories
+  account: ACCOUNT
+  boot:
+    title: Onion
+    subtitle: Layered private browsing
+    node:
+      you: You
+      nl: Netherlands
+      bg: Bulgaria
+      vdg: Veaux-du-Gland
+      site: Slip Road
+    line0: Checking nobody is watching… (the bar camera is broken)
+    line1: 'Opening the circuit: 3 relays, none knows who you are.'
+    line2: The relays are run by people who would rather not be named.
+    line3: Negotiating with the hidden service…
+    line4: Connected.
+  motto:
+    0: No name. No trace. No return.
+    1: Live parcels travel at night.
+    2: 'Escrow keeps your trust, not your questions.'
+    3: "We don't say where it comes from. We don't say where it goes."
+  rules1: 1. We ask no questions.
+  rules2: 2. We take nothing back.
+  rules3: "3. We don't say where."
+  category:
+    all: The whole market
+    fioles: Vials
+    specimens: Specimens
+    divers: Miscellaneous
+    unique: Clito Land exclusives
+  welcome:
+    title: 'Welcome, anonymous_4481.'
+    text: Here nobody pays in money. The price is a Shlagémon you raised yourself. Escrow takes care of the rest.
+  against: 'Against:'
+  stock:
+    gone: SOLD OUT
+    unique: ONE OF A KIND
+    left: 'ONLY {n} LEFT'
+  rule:
+    any: '1 Shlagémon, your choice'
+    lvl20: 1 Shlagémon of level 20 or more
+    lvl70: 1 Shlagémon of level 70 or more
+    rar30: 1 Shlagémon of rarity 30 or more
+    rar40: 1 Shlagémon of rarity 40 or more
+    rar100: 1 Shlagémon of rarity 100
+    shiny: 1 shiny Shlagémon
+    three50: 3 Shlagémons of rarity 50 or more
+    strongest: Your Shlagémon with the highest attack
+  backToMarket: Back to the market
+  tab:
+    desc: Description
+    reviews: 'Reviews ({n})'
+    terms: Terms
+  desc:
+    unique: 'One of a kind, set aside for a serious buyer.'
+    normal: Available at once. Discreet handover at the drop point.
+  terms:
+    lead: 'What is written here binds the buyer, not the seller.'
+    tail: Handover of the price is final. Escrow keeps no accessible record. The seller need not answer after the sale.
+  seller: SELLER
+  sellerMeta: '{n} sales · member for {since}'
+  price: PRICE
+  trade: Trade
+  escrow: Escrow included.
+  unavailable:
+    hasWem: You already own this specimen.
+    soldOut: Out of stock. Come back tomorrow.
+    needMore: You would have to keep at least one.
+  pick:
+    title: 'Drop off one specimen | Drop off {n} specimens'
+    careful: 'Choose carefully: nothing is taken back.'
+    next: 'Continue ({n}/{total})'
+  badge:
+    main: MAIN
+    shiny: SHINY
+  stats: 'Lv. {lvl} · Rar. {rar} · ATK {atk}'
+  reason:
+    busy: Busy elsewhere
+    lvl20: Level 20 required
+    lvl70: Level 70 required
+    rar30: Rarity 30 required
+    rar40: Rarity 40 required
+    rar50: Rarity 50 required
+    rar100: Rarity 100 required
+    shiny: Not shiny
+    strongest: Not the strongest
+  confirm:
+    change: Change specimen
+    slip: 'HANDOVER SLIP NO. SR-{n}'
+    terms: 'Handover: by hand, unchecked. Tracking after drop-off: none. Returns: not planned. Fees: none, escrow is paid on what follows.'
+    mainLine: This specimen follows you everywhere.
+    signed: 'Signature: anonymous_4481'
+    warnMain: This is your main Shlagémon. It will leave your team.
+    warnBest: This specimen is among your best.
+    warnTail: 'Once dropped off, you will not see it again.'
+    ack: I have read the terms of sale.
+    reread: Read again
+    typeName: 'To confirm, type the name:'
+    hold: Hold to drop off
+    holdStrong: Hold 3 s to drop off
+    cancel: 'Actually, no'
+  tradeError:
+    unknown: This listing no longer exists.
+    soldOut: Out of stock.
+    hasWem: You already own this specimen.
+    needMore: You need at least one other.
+    count: Wrong number of specimens.
+    rule: One of the specimens no longer fits.
+  exchange:
+    aria: Specimen handover
+    contact: 'Getting in touch with {seller}…'
+    bin: 'Specimen expected at the drop point: bin no. 3, behind the bar.'
+    confused: "{name} doesn't seem to understand."
+    closed: Closed. Tag attached.
+    over: Handover complete. No receipt.
+    reply: "{seller}: \"ok thanks. we don't know each other.\""
+    tag: 'LOT {id}'
+    received: added to your inventory
+    close: Close the tab
+  deposits:
+    nav: My drop-offs
+    title: MY DROP-OFFS
+    subtitle: Handover history.
+    empty: No drop-offs yet.
+    lot: 'Lot no. {id}'
+    status: 'Status:'
+    transferred: 'transferred · last known location: unknown'
+    resold: 'transferred · last known location: unknown · resold once | transferred · last known location: unknown · resold {n} times'
+  wanted:
+    author: Granny_Roupille
+    text: "Has anyone seen {name}? It doesn't answer when I call. It was so well-behaved."

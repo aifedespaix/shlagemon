@@ -48,6 +48,11 @@ export function applyCurrentStats(mon: DexShlagemon) {
 
   if (mon.base.id === marginal.id)
     mon.attack = 0
+  // Arnaques de Slip Road : écrase la stat quels que soient niveau et rareté.
+  if (mon.sabotage?.attack)
+    mon.attack = 1
+  if (mon.sabotage?.defense)
+    mon.defense = 1
 }
 
 export function createDexShlagemon(

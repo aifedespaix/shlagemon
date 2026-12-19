@@ -136,4 +136,11 @@ export interface DexShlagemon extends Stats {
   exhaustedUntil?: number
   /** Au repos à l'auberge « Au Veau Couché » (récupération accélérée). */
   resting?: boolean
+  /**
+   * Stats écrasées par une arnaque de Slip Road : à 1 pour toujours, quels que
+   * soient le niveau et la rareté (voir `applyCurrentStats`).
+   */
+  sabotage?: { attack?: boolean, defense?: boolean }
+  /** Ne gagne aucune expérience jusqu'à cet horodatage (ms), arnaque de Slip Road. */
+  xpFrozenUntil?: number
 }

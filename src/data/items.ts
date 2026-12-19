@@ -601,6 +601,69 @@ export const chromaticPotion: Item = {
   iconClass: 'mask-rainbow',
 }
 
+export const slipBerserk: Item = {
+  id: 'slip-berserk',
+  name: 'data.items.slipBerserk.name',
+  description: 'data.items.slipBerserk.description',
+  details: 'data.items.slipBerserk.details',
+  category: 'actif',
+  icon: 'i-mdi:needle',
+}
+
+export const slipShield: Item = {
+  id: 'slip-shield',
+  name: 'data.items.slipShield.name',
+  description: 'data.items.slipShield.description',
+  details: 'data.items.slipShield.details',
+  category: 'actif',
+  icon: 'i-mdi:shield-star',
+}
+
+export const slipProdige: Item = {
+  id: 'slip-prodige',
+  name: 'data.items.slipProdige.name',
+  description: 'data.items.slipProdige.description',
+  details: 'data.items.slipProdige.details',
+  category: 'actif',
+  icon: 'i-mdi:pill',
+}
+
+export const slipStone: Item = {
+  id: 'slip-stone',
+  name: 'data.items.slipStone.name',
+  description: 'data.items.slipStone.description',
+  details: 'data.items.slipStone.details',
+  category: 'actif',
+  icon: 'i-mdi:diamond-stone',
+}
+
+export const slipCert: Item = {
+  id: 'slip-cert',
+  name: 'data.items.slipCert.name',
+  description: 'data.items.slipCert.description',
+  details: 'data.items.slipCert.details',
+  category: 'actif',
+  icon: 'i-mdi:certificate',
+}
+
+export const slipRest: Item = {
+  id: 'slip-rest',
+  name: 'data.items.slipRest.name',
+  description: 'data.items.slipRest.description',
+  details: 'data.items.slipRest.details',
+  category: 'actif',
+  icon: 'i-mdi:sleep-off',
+}
+
+export const slipXp: Item = {
+  id: 'slip-xp',
+  name: 'data.items.slipXp.name',
+  description: 'data.items.slipXp.description',
+  details: 'data.items.slipXp.details',
+  category: 'actif',
+  icon: 'i-mdi:school',
+}
+
 export const allItems = [
   shlageball,
   superShlageball,
@@ -663,6 +726,24 @@ export const allItems = [
   mysteriousPotion,
   fabulousPotion,
   chromaticPotion,
+  slipBerserk,
+  slipShield,
+  slipProdige,
+  slipStone,
+  slipCert,
+  slipRest,
+  slipXp,
+] as const satisfies Item[]
+
+/** Objets vendus uniquement sur Slip Road (arnaques) : ils ont tous une cible à choisir. */
+export const slipItems = [
+  slipBerserk,
+  slipShield,
+  slipProdige,
+  slipStone,
+  slipCert,
+  slipRest,
+  slipXp,
 ] as const satisfies Item[]
 
 export type ItemId = typeof allItems[number]['id']

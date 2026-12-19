@@ -52,6 +52,7 @@ const PERSISTED_STORE_GETTERS = {
   shlagedex: useShlagedexStore,
   shopFilter: useShopFilterStore,
   shortcuts: useShortcutsStore,
+  slipRoad: useSlipRoadStore,
   spaceCroa: useSpaceCroaStore,
   splotireichy: useSplotireichyStore,
   zone: useZoneStore,

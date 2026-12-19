@@ -25,6 +25,11 @@ fr:
     subject: Merci pour le costume
     body1: Cher ami, je tenais à vous remercier pour le costume que vous m'avez offert. Je ne me souviens pas que vous me l'ayez offert, mais je l'ai sur le dos, donc c'est que c'est vrai.
     body2: Si un juge vous pose la question, c'était un cadeau, entre amis. Mon épouse vous enverra un mot de remerciement. Elle est très occupée, elle travaille énormément pour moi.
+  filou-oignon:
+    subject: (sans objet)
+    body1: Cher ami, vous cherchez ce que la boutique ne vend pas. Je ne vous dirai pas ce que c'est, parce que je ne vous ai jamais écrit.
+    body2: Regardez dans la corbeille de cet ordinateur, avec les choses dont personne ne veut. Ne prenez pas le chemin habituel. Ne dites à personne que vous êtes venu.
+    body3: Effacez ce message. Je l'ai déjà fait de mon côté.
   prince-heritage:
     from: Prince Patrick de Levallois
     subject: URGENT – héritage de 12 millions de Shlagidolars
@@ -67,6 +72,11 @@ en:
     subject: Thank you for the suit
     body1: Dear friend, I wanted to thank you for the suit you gave me. I don't remember you giving it to me, but I'm wearing it, so it must be true.
     body2: If a judge asks, it was a gift, between friends. My wife will send you a thank-you note. She's very busy, she works a great deal for me.
+  filou-oignon:
+    subject: (no subject)
+    body1: Dear friend, you are looking for what the shop doesn't sell. I won't tell you what it is, because I never wrote to you.
+    body2: Look in this computer's recycle bin, with the things nobody wants. Don't take the usual road. Don't tell anyone you were here.
+    body3: Delete this message. I already deleted mine.
   prince-heritage:
     from: Prince Patrick of Levallois
     subject: URGENT – inheritance of 12 million Shlagidolars

@@ -9,6 +9,7 @@ import {
   odorElixir,
   shlagPotion,
   shlagPurePotion,
+  slipItems,
 } from '~/data/items'
 import { fachRepel } from '~/data/items/fachRepel'
 import { hyperShlageball, masterShlageball, shlageball, superShlageball } from '~/data/items/shlageball'
@@ -32,6 +33,7 @@ export const useInventoryStore = defineStore('inventory', () => {
   const badgeBox = useBadgeBoxStore()
   const chromaticPotionStore = useChromaticPotionStore()
   const odorElixirStore = useOdorElixirStore()
+  const slipItemStore = useSlipItemStore()
   const audio = useAudioStore()
   const battleCooldown = useBattleItemCooldownStore()
 
@@ -187,6 +189,13 @@ export const useInventoryStore = defineStore('inventory', () => {
         odorElixirStore.open(item)
         return true
       },
+      ...Object.fromEntries(slipItems.map(slip => [
+        slip.id,
+        () => {
+          slipItemStore.open(item)
+          return true
+        },
+      ])),
       [shlagPotion.id]: () => {
         dex.healActivePercent(shlagPotion.power)
         remove(id)

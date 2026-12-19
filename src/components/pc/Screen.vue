@@ -30,13 +30,14 @@ const reducedMotion = useReducedMotion()
 const { loggedIn: sessionOpen } = usePcSession()
 const sfx = usePcSfx()
 const music = useMusicPlayerStore()
+const slipRoad = useSlipRoadStore()
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | PcGameId
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | 'oignon' | PcGameId
 interface PcWindow {
   app: AppId
   x: number
@@ -112,6 +113,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   player: { width: 560, height: 620 },
   etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
+  oignon: { width: 940, height: 640 },
 }
 
 /** Look of each app, on the desktop, in the start menu and on its window. */
@@ -125,6 +127,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   player: { icon: '/pc/splotireichy.svg', tile: 'bg-[#0e100f]' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
+  oignon: { icon: 'i-game-icons:garlic', tile: 'bg-[#5c3373]' },
 }
 
 /** Badge of unread items of each app. */
@@ -145,6 +148,9 @@ const apps = computed(() => ([
   'player',
   ...(villageGames[props.villageId as keyof typeof villageGames] ?? []),
   'etron',
+  ...(slipRoad.discovered && props.villageId === 'village-clitoland'
+    ? ['oignon' as const]
+    : []),
   'trash',
 ] as const).map(id => ({
   id,
@@ -301,7 +307,26 @@ function dismiss(id: number) {
   notices.value = notices.value.filter(n => n.id !== id)
 }
 
+/** Le lendemain d'un dépôt à Slip Road, quelqu'un cherche le Shlagémon. Une seule fois par dépôt. */
+function wantedNotices() {
+  for (const d of slipRoad.dueWanted()) {
+    slipRoad.markWantedShown(d.id)
+    notify({
+      title: t('components.pc.Oignon.wanted.author'),
+      text: t('components.pc.Oignon.wanted.text', {
+        name: t(d.name),
+      }),
+      icon: '/pc/touitere.svg',
+      open: () => {
+        slipRoad.wantDeposits = true
+        openApp('oignon')
+      },
+    })
+  }
+}
+
 function welcome() {
+  wantedNotices()
   const count = bar.unreadChats + bar.unreadMails + market.pendingMail.length + market.pendingMessages.length
   if (!count)
     return
@@ -406,6 +431,11 @@ watch(asideIds, (ids, before) => {
   }
 })
 
+onMounted(() => {
+  if (sessionOpen.value)
+    wantedNotices()
+})
+
 /* ---------- Logout ---------- */
 
 /** Whether the shutdown screen is showing (the logout is under way). */
@@ -449,13 +479,22 @@ const drunkLabel = computed(() => t(`components.bar.DrunkChip.levels.${bar.drunk
 
 /* ---------- Trash ---------- */
 
-const trashFiles = [
+const trashFiles = computed(() => [
   'program',
   'apology',
   'tab',
   'holidays',
-] as const
+  ...(props.villageId === 'village-clitoland'
+    ? ['oignon' as const]
+    : []),
+] as const)
 const trashRefused = ref(false)
+
+/** Le fichier de la corbeille de Clito Land : il ouvre Oignon et reste sur le bureau. */
+function launchOignon() {
+  slipRoad.discovered = true
+  openApp('oignon')
+}
 </script>
 
 <template>
@@ -587,6 +626,7 @@ const trashRefused = ref(false)
           <PcChess v-else-if="win.app === 'chess'" />
           <PcPicross v-else-if="win.app === 'picross'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
+          <PcOignon v-else-if="win.app === 'oignon'" />
           <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
             <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">
               <li v-for="file in trashFiles" :key="file" class="flex items-center gap-2 py-1.5">
@@ -595,6 +635,9 @@ const trashRefused = ref(false)
                   <span class="truncate text-xs font-mono">{{ t(`components.pc.Screen.trash.${file}.name`) }}</span>
                   <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t(`components.pc.Screen.trash.${file}.note`) }}</span>
                 </span>
+                <UiButton v-if="file === 'oignon'" size="sm" variant="outline" tone="neutral" native-type="button" @click="launchOignon">
+                  {{ t('components.pc.Screen.trash.launch') }}
+                </UiButton>
               </li>
             </ul>
             <div class="mt-auto flex flex-col items-end gap-1">

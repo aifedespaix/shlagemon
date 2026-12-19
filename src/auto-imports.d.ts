@@ -425,6 +425,9 @@ declare global {
   const useShortcutsStore: typeof import('./stores/shortcuts').useShortcutsStore
   const useSingleInterval: typeof import('./composables/battleEngine').useSingleInterval
   const useSlidingPuzzle: typeof import('./composables/useSlidingPuzzle').useSlidingPuzzle
+  const useSlipItemStore: typeof import('./stores/slipItem').useSlipItemStore
+  const useSlipRoadScore: typeof import('./composables/useSlipRoadScore').useSlipRoadScore
+  const useSlipRoadStore: typeof import('./stores/slipRoad').useSlipRoadStore
   const useSlots: typeof import('vue').useSlots
   const useSortDirectionDefault: typeof import('./composables/useSortDirectionDefault').useSortDirectionDefault
   const useSorted: typeof import('@vueuse/core').useSorted
@@ -664,6 +667,9 @@ declare global {
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
+  // @ts-ignore
+  export type { SlipDeposit, SlipTradeResult } from './stores/slipRoad'
+  import('./stores/slipRoad')
   // @ts-ignore
   export type { SplotLedgerEntry, SplotSettlement } from './stores/splotireichy'
   import('./stores/splotireichy')
@@ -1096,6 +1102,9 @@ declare module 'vue' {
     readonly useShortcutsStore: UnwrapRef<typeof import('./stores/shortcuts')['useShortcutsStore']>
     readonly useSingleInterval: UnwrapRef<typeof import('./composables/battleEngine')['useSingleInterval']>
     readonly useSlidingPuzzle: UnwrapRef<typeof import('./composables/useSlidingPuzzle')['useSlidingPuzzle']>
+    readonly useSlipItemStore: UnwrapRef<typeof import('./stores/slipItem')['useSlipItemStore']>
+    readonly useSlipRoadScore: UnwrapRef<typeof import('./composables/useSlipRoadScore')['useSlipRoadScore']>
+    readonly useSlipRoadStore: UnwrapRef<typeof import('./stores/slipRoad')['useSlipRoadStore']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useSortDirectionDefault: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['useSortDirectionDefault']>
     readonly useSorted: UnwrapRef<typeof import('@vueuse/core')['useSorted']>
