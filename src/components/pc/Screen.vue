@@ -148,7 +148,7 @@ const apps = computed(() => ([
   'player',
   ...(villageGames[props.villageId as keyof typeof villageGames] ?? []),
   'etron',
-  ...(slipRoad.discovered && props.villageId === 'village-clitoland'
+  ...(slipRoad.discovered
     ? ['oignon' as const]
     : []),
   'trash',
