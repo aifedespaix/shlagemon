@@ -184,7 +184,7 @@ function onPick(mon: DexShlagemon) {
               @click="detailModal.open(mon)"
             >
               <span class="h-9 w-9 flex shrink-0 items-center justify-center overflow-hidden">
-                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="max-h-9 max-w-9 object-contain" />
+                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="max-h-9 max-w-9 object-contain" />
               </span>
               <span class="min-w-0 flex flex-1 flex-col leading-tight">
                 <span class="truncate text-base font-semibold">{{ t(mon.base.name) }}</span>

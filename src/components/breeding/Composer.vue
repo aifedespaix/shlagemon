@@ -83,7 +83,7 @@ const canStart = computed(() => Boolean(props.mon) && !props.typeBusy && props.b
         @click="emit('select')"
       >
         <template v-if="mon">
-          <span class="h-16 w-16 flex shrink-0"><ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" /></span>
+          <span class="h-16 w-16 flex shrink-0"><ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="h-full w-full object-contain" /></span>
           <span class="max-w-full text-sm font-semibold leading-tight">{{ t(mon.base.name) }}</span>
           <span class="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-300">
             <ShlagemonRarity :rarity="mon.rarity" small />

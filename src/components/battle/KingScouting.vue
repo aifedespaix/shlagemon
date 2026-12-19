@@ -144,7 +144,7 @@ function sendCandidate() {
                 :style="{ '--i': i }"
                 @click="showTypes(mon)"
               >
-                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="h-full w-full object-contain" />
+                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="h-full w-full object-contain" />
                 <ShlagemonRarity :rarity="mon.rarity" small class="mon-rarity" />
                 <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: mon.lvl }) }}</span>
                 <span v-if="mon.kit" class="mon-kit i-game-icons:magic-potion" aria-hidden="true" />
@@ -169,7 +169,7 @@ function sendCandidate() {
             :aria-label="`${monLabel(player)} · ${t('components.battle.KingScouting.change')}`"
             @click="pickerOpen = true"
           >
-            <ShlagemonImage :id="player.base.id" :alt="t(player.base.name)" :shiny="player.isShiny" class="h-full w-full object-contain" />
+            <ShlagemonImage :id="player.base.id" :alt="t(player.base.name)" :shiny="player.isShiny" :ultra="player.isUltra" class="h-full w-full object-contain" />
             <ShlagemonRarity :rarity="player.rarity" small class="mon-rarity" />
             <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: player.lvl }) }}</span>
             <span class="mon-swap i-carbon-reset" aria-hidden="true" />
@@ -186,7 +186,7 @@ function sendCandidate() {
           :aria-label="`${monLabel(duo.partner)} · ${t('components.battle.KingScouting.duoChange')}`"
           @click="duoPickerOpen = true"
         >
-          <ShlagemonImage :id="duo.partner.base.id" :alt="t(duo.partner.base.name)" :shiny="duo.partner.isShiny" class="h-full w-full object-contain" />
+          <ShlagemonImage :id="duo.partner.base.id" :alt="t(duo.partner.base.name)" :shiny="duo.partner.isShiny" :ultra="duo.partner.isUltra" class="h-full w-full object-contain" />
           <ShlagemonRarity :rarity="duo.partner.rarity" small class="mon-rarity" />
           <span class="mon-level">{{ t('components.battle.KingScouting.level', { lvl: duo.partner.lvl }) }}</span>
           <span class="mon-swap i-carbon-reset" aria-hidden="true" />
@@ -224,7 +224,7 @@ function sendCandidate() {
 
       <div v-if="candidate" class="flex items-center gap-2 text-xs">
         <div class="h-7 w-7 shrink-0">
-          <ShlagemonImage :id="candidate.base.id" :alt="t(candidate.base.name)" :shiny="candidate.isShiny" class="h-full w-full object-contain" />
+          <ShlagemonImage :id="candidate.base.id" :alt="t(candidate.base.name)" :shiny="candidate.isShiny" :ultra="candidate.isUltra" class="h-full w-full object-contain" />
         </div>
         <span class="min-w-0 flex-1">
           {{ t('components.battle.KingScouting.candidate', { name: t(candidate.base.name), lvl: candidate.lvl, rarity: candidate.rarity, verdict: candidateVerdict }) }}

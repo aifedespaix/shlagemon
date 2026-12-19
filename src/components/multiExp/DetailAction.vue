@@ -102,7 +102,7 @@ function openManage() {
         <li v-for="m in store.members" :key="m.id">
           <button type="button" class="swap-row" :aria-label="t('components.multiExp.DetailAction.swapOut', { out: t(m.base.name), name })" @click="swapWith(m.id)">
             <span class="h-9 w-9 flex shrink-0 items-center justify-center overflow-hidden">
-              <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" class="max-h-9 max-w-9 object-contain" />
+              <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="max-h-9 max-w-9 object-contain" />
             </span>
             <span class="min-w-0 flex flex-1 flex-col leading-tight">
               <span class="flex items-baseline justify-between gap-2">

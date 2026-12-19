@@ -587,6 +587,10 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       existing.captureCount += 1
       const previousRarity = existing.rarity
       existing.isShiny ||= mon.isShiny
+      if (mon.ultraUnlocked || mon.isUltra) {
+        existing.ultraUnlocked = true
+        existing.isUltra ||= mon.isUltra
+      }
       existing.implants = mergeImplants(existing.implants, mon.implants)
       if (mon.defeatedSpecies?.length) {
         existing.defeatedSpecies = [
@@ -846,6 +850,10 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       maybePlayRaritySfx(existing, before)
       if (incoming.isShiny)
         existing.isShiny = true
+      if (incoming.ultraUnlocked || incoming.isUltra) {
+        existing.ultraUnlocked = true
+        existing.isUltra ||= incoming.isUltra
+      }
       existing.lvl = Math.max(1, existing.lvl - levelLoss)
       existing.xp = 0
       applyStats(existing)

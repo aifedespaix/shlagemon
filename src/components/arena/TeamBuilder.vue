@@ -123,7 +123,7 @@ function choose(i: number) {
       <ul class="roster is-foe">
         <li v-for="(foe, i) in foes" :key="foe.id">
           <button type="button" class="token is-foe" :class="{ 'is-focus': focus === i }" :aria-label="t(foe.base.name)" @click="focus = i">
-            <ShlagemonImage :id="foe.base.id" :alt="t(foe.base.name)" :shiny="foe.isShiny" class="token-img" />
+            <ShlagemonImage :id="foe.base.id" :alt="t(foe.base.name)" :shiny="foe.isShiny" :ultra="foe.isUltra" class="token-img" />
             <span class="token-rank">{{ i + 1 }}</span>
           </button>
         </li>
@@ -161,7 +161,7 @@ function choose(i: number) {
               v-if="allies[i]"
               :id="allies[i]!.base.id"
               :alt="t(allies[i]!.base.name)"
-              :shiny="allies[i]!.isShiny"
+              :shiny="allies[i]!.isShiny" :ultra="allies[i]!.isUltra"
               class="token-img"
             />
             <span v-else class="i-carbon-add-large token-plus" aria-hidden="true" />

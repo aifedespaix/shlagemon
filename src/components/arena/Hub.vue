@@ -121,7 +121,7 @@ function start() {
             <li v-for="(foe, i) in arena.lineupDex" :key="foe.id" class="foe">
               <span class="foe-rank">{{ i + 1 }}</span>
               <span class="foe-img">
-                <ShlagemonImage :id="foe.base.id" :alt="t(foe.base.name)" :shiny="foe.isShiny" class="h-full w-full object-contain" />
+                <ShlagemonImage :id="foe.base.id" :alt="t(foe.base.name)" :shiny="foe.isShiny" :ultra="foe.isUltra" class="h-full w-full object-contain" />
               </span>
               <span class="foe-lvl">{{ t('components.arena.Hub.level', { n: foe.lvl }) }}</span>
               <span class="foe-types">

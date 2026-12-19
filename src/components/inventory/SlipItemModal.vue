@@ -44,7 +44,7 @@ function select(mon: DexShlagemon) {
   <UiModal v-model="confirming" size="sm" :title="itemName">
     <div v-if="store.current && store.target" class="flex flex-col gap-3 text-sm">
       <div class="flex items-center gap-3">
-        <ShlagemonImage :id="store.target.base.id" :alt="t(store.target.base.name)" :shiny="store.target.isShiny" class="aspect-1 shrink-0 max-w-16!" />
+        <ShlagemonImage :id="store.target.base.id" :alt="t(store.target.base.name)" :shiny="store.target.isShiny" :ultra="store.target.isUltra" class="aspect-1 shrink-0 max-w-16!" />
         <div class="min-w-0">
           <div class="truncate font-bold">
             {{ t(store.target.base.name) }}

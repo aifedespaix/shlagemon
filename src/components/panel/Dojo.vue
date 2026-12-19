@@ -197,7 +197,7 @@ defineExpose({ selected })
                 @click="selectorOpen = true"
               >
                 <template v-if="selected">
-                  <span class="h-16 w-16 flex shrink-0"><ShlagemonImage :id="selected.base.id" :alt="t(selected.base.name)" :shiny="selected.isShiny" class="h-full w-full object-contain" /></span>
+                  <span class="h-16 w-16 flex shrink-0"><ShlagemonImage :id="selected.base.id" :alt="t(selected.base.name)" :shiny="selected.isShiny" :ultra="selected.isUltra" class="h-full w-full object-contain" /></span>
                   <span class="min-w-0 flex flex-1 flex-col">
                     <span class="truncate font-bold">{{ t(selected.base.name) }}</span>
                     <span class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">

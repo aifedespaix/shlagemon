@@ -38,7 +38,7 @@ const itemName = computed(() => store.current
         >
           <template #left>
             <div class="flex items-center gap-2">
-              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="aspect-1 max-w-24!" />
+              <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="aspect-1 max-w-24!" />
               <div class="flex flex-col">
                 <span>{{ t(mon.base.name) }} (lvl {{ mon.lvl }})</span>
                 <span v-if="mergeTarget(mon)" class="text-xs text-amber-600 dark:text-amber-400">

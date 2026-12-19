@@ -101,7 +101,7 @@ function done() {
           >
             <span v-if="m.id === dex.activeShlagemon?.id" class="absolute left-1.5 top-1.5 border border-[#6d5a25] rounded px-1 text-[10px] text-[#c9922e]">{{ t('components.pc.Oignon.badge.main') }}</span>
             <span v-else-if="m.isShiny" class="absolute left-1.5 top-1.5 border border-[#6d5a25] rounded px-1 text-[10px] text-[#c9922e]">{{ t('components.pc.Oignon.badge.shiny') }}</span>
-            <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" class="mx-auto aspect-1 max-w-20!" />
+            <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="mx-auto aspect-1 max-w-20!" />
             <span class="block truncate text-sm font-semibold">{{ t(m.base.name) }}</span>
             <span class="block text-[11px] text-[#8d8696]">{{ t('components.pc.Oignon.stats', { lvl: m.lvl, rar: m.rarity, atk: m.attack }) }}</span>
             <span v-if="reason(m)" class="block text-[10px] text-[#c98d92]">{{ t(`components.pc.Oignon.reason.${reason(m)}`) }}</span>
@@ -126,7 +126,7 @@ function done() {
         <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
           <div>
             <div class="flex justify-center">
-              <ShlagemonImage v-for="m in chosen" :id="m.base.id" :key="m.id" :alt="t(m.base.name)" :shiny="m.isShiny" class="aspect-1 grayscale-60 max-w-16!" />
+              <ShlagemonImage v-for="m in chosen" :id="m.base.id" :key="m.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="aspect-1 grayscale-60 max-w-16!" />
             </div>
             {{ expected }}
           </div>

@@ -22,6 +22,15 @@ describe('shlagemonImage', () => {
     expect(off.html()).not.toContain('shlagemon-image--shiny')
   })
 
+  it('applique la classe ultra (et pas shiny) si ultra', () => {
+    const w = mount(ShlagemonImage, {
+      props: { id: 'a', shiny: true, ultra: true },
+      global: { stubs },
+    })
+    expect(w.html()).toContain('shlagemon-image--ultra')
+    expect(w.html()).not.toContain('shlagemon-image--shiny')
+  })
+
   it('le style shiny est non scoped, statique (sans animation) et ne vise que les img de l\'image', () => {
     const src = readFileSync(join(__dirname, 'Image.vue'), 'utf8')
     const style = src.slice(src.indexOf('<style'))
@@ -48,7 +57,7 @@ describe('shlagemonImage', () => {
       for (const m of src.matchAll(/<ShlagemonImage[\s\S]*?\/?>/g)) {
         const tag = m[0]
         const instance = /:id="[^"]*(?:\.base\.id|props\.id)"/.test(tag)
-        if (instance && !/:shiny=/.test(tag))
+        if (instance && (!/:shiny=/.test(tag) || !/:ultra=/.test(tag)))
           missing.push(f.replace(`${join(__dirname, '..')}/`, ''))
       }
     }

@@ -286,7 +286,7 @@ function onActivate() {
         <ShlagemonImage
           :id="mon.base.id"
           :alt="t(mon.base.name)"
-          :shiny="mon.isShiny"
+          :shiny="mon.isShiny" :ultra="mon.isUltra"
           class="h-full w-full rounded object-contain transition-opacity"
         />
         <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute -bottom-0.5 -left-0.5" />
@@ -385,7 +385,7 @@ function onActivate() {
       <ShlagemonImage
         :id="mon.base.id"
         :alt="t(mon.base.name)"
-        :shiny="mon.isShiny"
+        :shiny="mon.isShiny" :ultra="mon.isUltra"
         class="h-full w-full object-contain transition-opacity"
       />
       <span class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">

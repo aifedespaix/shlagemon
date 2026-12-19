@@ -130,7 +130,7 @@ function onAnimationEnd() {
     <div class="ground-shadow" :class="{ out: props.fainted }" aria-hidden="true" />
     <div ref="shadowEl" class="shadow-motion" aria-hidden="true">
       <div class="sprite-shadow" :class="{ 'out': props.fainted, 'to-left': props.flipped }">
-        <ShlagemonImage :id="props.id" class="max-h-full" />
+        <ShlagemonImage :id="props.id" :shiny="props.shiny" :ultra="props.ultra" class="max-h-full" />
       </div>
     </div>
     <div ref="hitEl" class="relative h-full min-h-0 w-full" :class="{ 'hit-flash': props.flash, 'corrupted': props.corrupted }">

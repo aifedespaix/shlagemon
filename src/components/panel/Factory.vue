@@ -175,7 +175,7 @@ function buy(id: ImplantId, count: 1 | 'max') {
             <ShlagemonImage
               :id="selected.base.id"
               :alt="t(selected.base.name)"
-              :shiny="selected.isShiny"
+              :shiny="selected.isShiny" :ultra="selected.isUltra"
               class="h-full w-full object-contain"
             />
           </div>

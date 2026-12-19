@@ -46,7 +46,7 @@ function confirmGiveUp() {
         <ShlagemonImage
           :id="mon.base.id"
           :alt="t(mon.base.name)"
-          :shiny="mon.isShiny"
+          :shiny="mon.isShiny" :ultra="mon.isUltra"
           class="h-full w-full object-contain"
         />
         <span v-if="state(i) === 'win'" class="mark i-carbon-checkmark" aria-hidden="true" />

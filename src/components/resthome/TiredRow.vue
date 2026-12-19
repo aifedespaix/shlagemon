@@ -12,7 +12,7 @@ const exhausted = computed(() => fatigue.exhausted(props.mon))
 <template>
   <li class="tired-row flex items-center gap-3 border rounded-xl px-2.5 py-2" :class="exhausted ? 'border-red-400/70 dark:border-red-500/60' : 'border-gray-200 dark:border-gray-700'" bg="white dark:gray-800">
     <div class="h-12 w-12 shrink-0">
-      <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" />
+      <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" />
     </div>
     <div class="min-w-0 flex flex-1 flex-col gap-0.5">
       <span class="flex items-baseline gap-1.5 truncate font-bold">

@@ -80,7 +80,7 @@ async function toggleLanguage() {
 
     <main class="mx-auto max-w-sm w-full flex flex-1 flex-col items-center justify-center gap-2 px-6 py-6 sm:max-w-md">
       <div class="h-28 flex items-end justify-center sm:h-32">
-        <ShlagemonImage v-if="hasSave && mascot" :id="mascot.base.id" :shiny="mascot.isShiny" :alt="t(mascot.base.name)" class="h-full w-auto" />
+        <ShlagemonImage v-if="hasSave && mascot" :id="mascot.base.id" :shiny="mascot.isShiny" :ultra="mascot.isUltra" :alt="t(mascot.base.name)" class="h-full w-auto" />
         <template v-else>
           <img
             v-for="id in starters"

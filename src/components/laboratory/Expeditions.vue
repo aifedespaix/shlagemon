@@ -220,7 +220,7 @@ function launch() {
         <div v-for="(post, i) in mission.posts" :key="i" class="border rounded-xl bg-white dark:bg-slate-900">
           <div class="flex items-center gap-3 p-2.5">
             <div class="h-11 w-11 flex flex-none items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-white/10">
-              <ShlagemonImage v-if="chosenMons[i]" :id="chosenMons[i]!.base.id" :shiny="chosenMons[i]!.isShiny" :alt="monName(chosenMons[i]!)" class="h-full w-full object-contain" />
+              <ShlagemonImage v-if="chosenMons[i]" :id="chosenMons[i]!.base.id" :shiny="chosenMons[i]!.isShiny" :ultra="chosenMons[i]!.isUltra" :alt="monName(chosenMons[i]!)" class="h-full w-full object-contain" />
               <span v-else class="opacity-50">?</span>
             </div>
             <div class="min-w-0 flex-1">
@@ -276,7 +276,7 @@ function launch() {
               @click="setPost(i, m)"
             >
               <span class="h-9 w-9 flex flex-none items-center justify-center overflow-hidden rounded bg-slate-100 dark:bg-white/10">
-                <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :alt="monName(m)" class="h-full w-full object-contain" />
+                <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :ultra="m.isUltra" :alt="monName(m)" class="h-full w-full object-contain" />
               </span>
               <span class="min-w-0 flex-1 truncate">
                 <b>{{ monName(m) }}</b>

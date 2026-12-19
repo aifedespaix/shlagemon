@@ -128,7 +128,7 @@ function collect(id: string) {
             <div class="flex items-center gap-2">
               <div class="flex -space-x-2">
                 <span v-for="m in monsOf(e.monIds)" :key="m.id" class="h-8 w-8 flex items-center justify-center overflow-hidden border-2 border-white rounded-full bg-slate-100 dark:border-slate-900 dark:bg-slate-700">
-                  <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :alt="t(m.base.name)" class="h-full w-full object-contain" />
+                  <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :ultra="m.isUltra" :alt="t(m.base.name)" class="h-full w-full object-contain" />
                 </span>
               </div>
               <span class="min-w-0 flex-1 truncate text-xs opacity-70">{{ monsOf(e.monIds).map(m => t(m.base.name)).join(', ') }}</span>

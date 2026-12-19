@@ -128,7 +128,7 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
                   <i class="head" /><i class="mat" /><i class="pil" />
                   <template v-if="mon">
                     <div class="sl">
-                      <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" class="object-contain" />
+                      <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="object-contain" />
                     </div>
                     <span class="zz" aria-hidden="true">z</span>
                     <span class="zz zz-2" aria-hidden="true">z</span>

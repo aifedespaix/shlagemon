@@ -12,7 +12,7 @@ const { t } = useI18n()
       <ShlagemonImage
         :id="dex.activeShlagemon.base.id"
         :alt="t(dex.activeShlagemon.base.name)"
-        :shiny="dex.activeShlagemon.isShiny"
+        :shiny="dex.activeShlagemon.isShiny" :ultra="dex.activeShlagemon.isUltra"
         class="aspect-square h-full max-h-20"
         md="w-8"
       />

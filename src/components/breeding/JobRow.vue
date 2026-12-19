@@ -37,7 +37,7 @@ const typeLabel = computed(() => props.mon
       : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800'"
   >
     <span class="h-12 w-12 flex shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-900" aria-hidden="true">
-      <ShlagemonImage v-if="mon" :id="mon.base.id" :alt="name" :shiny="mon.isShiny" class="h-10 w-10 object-contain" />
+      <ShlagemonImage v-if="mon" :id="mon.base.id" :alt="name" :shiny="mon.isShiny" :ultra="mon.isUltra" class="h-10 w-10 object-contain" />
       <span v-else class="i-game-icons:cosmic-egg h-7 w-7" :class="eggColorClass(job.type)" />
     </span>
     <div class="min-w-0 flex-1">

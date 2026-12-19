@@ -18,6 +18,7 @@ const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
     base,
     owned: !!mon,
     shiny: mon?.isShiny === true,
+    ultra: mon?.isUltra === true,
     max: (mon?.rarity ?? 0) >= 100,
   }
 }))
@@ -109,6 +110,8 @@ watch(() => modal.isVisible, (v) => {
             v-if="r.owned"
             :id="r.base.id"
             :alt="t(r.base.name)"
+            :shiny="r.shiny"
+            :ultra="r.ultra"
             class="h-16 w-16 object-contain"
           />
           <ShlagemonSilhouette

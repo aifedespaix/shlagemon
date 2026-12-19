@@ -17,7 +17,7 @@ const many = computed(() => modal.mons.length > 1)
             v-if="modal.mon"
             :id="modal.mon.base.id"
             :alt="t(modal.mon.base.name)"
-            :shiny="modal.mon.isShiny"
+            :shiny="modal.mon.isShiny" :ultra="modal.mon.isUltra"
           />
         </div>
       </template>
@@ -28,7 +28,7 @@ const many = computed(() => modal.mons.length > 1)
           class="flex flex-col items-center gap-1 border border-gray-200 rounded-xl p-2 dark:border-gray-700"
         >
           <div class="h-16 w-16">
-            <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" />
+            <ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" />
           </div>
           <span class="text-center text-xs font-semibold">{{ t(m.base.name) }}</span>
         </li>

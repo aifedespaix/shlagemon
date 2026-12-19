@@ -7,7 +7,7 @@ const dex = useShlagedexStore()
     <ShlagemonImage
       :id="dex.activeShlagemon.base.id"
       :alt="t(dex.activeShlagemon.base.name)"
-      :shiny="dex.activeShlagemon.isShiny"
+      :shiny="dex.activeShlagemon.isShiny" :ultra="dex.activeShlagemon.isUltra"
       class="max-h-40 object-contain"
     />
   </div>

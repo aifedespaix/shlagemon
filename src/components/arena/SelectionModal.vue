@@ -103,7 +103,7 @@ function pick(mon: DexShlagemon) {
             @click="pick(row.mon)"
           >
             <span class="h-12 w-12 flex-none">
-              <ShlagemonImage :id="row.mon.base.id" :alt="t(row.mon.base.name)" :shiny="row.mon.isShiny" class="h-full w-full object-contain" />
+              <ShlagemonImage :id="row.mon.base.id" :alt="t(row.mon.base.name)" :shiny="row.mon.isShiny" :ultra="row.mon.isUltra" class="h-full w-full object-contain" />
             </span>
             <span class="min-w-0 flex-1 text-left">
               <span class="flex items-center gap-2">

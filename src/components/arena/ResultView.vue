@@ -138,11 +138,11 @@ const cause = computed(() => {
           <li v-for="(row, i) in rows" :key="row.foe.id" class="recap-row" :class="{ 'is-skipped': !row.result }">
             <span class="rank">{{ i + 1 }}</span>
             <span class="mini">
-              <ShlagemonImage :id="row.ally.base.id" :alt="t(row.ally.base.name)" :shiny="row.ally.isShiny" class="h-full w-full object-contain" />
+              <ShlagemonImage :id="row.ally.base.id" :alt="t(row.ally.base.name)" :shiny="row.ally.isShiny" :ultra="row.ally.isUltra" class="h-full w-full object-contain" />
             </span>
             <span class="vs">VS</span>
             <span class="mini">
-              <ShlagemonImage :id="row.foe.base.id" :alt="t(row.foe.base.name)" :shiny="row.foe.isShiny" class="h-full w-full object-contain" />
+              <ShlagemonImage :id="row.foe.base.id" :alt="t(row.foe.base.name)" :shiny="row.foe.isShiny" :ultra="row.foe.isUltra" class="h-full w-full object-contain" />
             </span>
             <span class="names">{{ t(row.ally.base.name) }} · {{ t(row.foe.base.name) }}</span>
             <span
