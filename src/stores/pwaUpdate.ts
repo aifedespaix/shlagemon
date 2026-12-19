@@ -1,6 +1,14 @@
 import { defineStore } from 'pinia'
 
-export type UpdateCheckStatus = 'idle' | 'checking' | 'upToDate' | 'available' | 'offline' | 'error'
+export type UpdateCheckStatus = 'idle' | 'checking' | 'downloading' | 'upToDate' | 'available' | 'offline' | 'error'
+
+/** Sans nouveau fichier reçu pendant ce délai, le téléchargement est considéré en échec. */
+const STALL_TIMEOUT_MS = 60_000
+
+export interface UpdateProgress {
+  done: number
+  total: number
+}
 
 export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   const needRefresh = ref(false)
@@ -18,6 +26,15 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   function registerRegistration(reg: ServiceWorkerRegistration | null) {
     registration = reg
     supported.value = !!reg
+    if (!reg || typeof navigator === 'undefined')
+      return
+    // Un téléchargement peut démarrer tout seul (vérification automatique) : on le suit aussi.
+    const follow = () => {
+      if (reg.installing && navigator.serviceWorker?.controller)
+        void followInstall(reg.installing)
+    }
+    reg.addEventListener?.('updatefound', follow)
+    follow()
   }
 
   function showUpdate() {
@@ -30,36 +47,126 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
       await updateFn(true)
   }
 
-  /** Attend que le nouveau service worker soit installé (ou qu'il échoue). */
-  function waitForInstall(worker: ServiceWorker, timeoutMs = 30000) {
-    return new Promise<boolean>((resolve) => {
-      let timer: ReturnType<typeof setTimeout> | undefined
-      function done(ok: boolean) {
-        clearTimeout(timer)
-        worker.removeEventListener('statechange', onChange)
-        resolve(ok)
+  /** Fichiers à télécharger pour la nouvelle version (précache du service worker). */
+  const progress = ref<UpdateProgress | null>(null)
+  let following: Promise<void> | null = null
+
+  /** Liste les URL du précache d'un service worker en lisant son manifeste (clés de cache Workbox). */
+  async function readManifestKeys(scriptURL: string) {
+    const res = await fetch(scriptURL, { cache: 'no-store' })
+    const text = await res.text()
+    const keys = new Set<string>()
+    for (const m of text.matchAll(/\{url:"([^"]+)",revision:(?:"([^"]+)"|null)\}/g)) {
+      const url = new URL(m[1], scriptURL)
+      if (m[2])
+        url.searchParams.set('__WB_REVISION__', m[2])
+      keys.add(url.href)
+    }
+    return keys
+  }
+
+  async function readCachedKeys() {
+    const cached = new Set<string>()
+    if (typeof caches === 'undefined')
+      return cached
+    for (const name of await caches.keys()) {
+      if (!name.startsWith('workbox-precache'))
+        continue
+      for (const req of await (await caches.open(name)).keys())
+        cached.add(req.url)
+    }
+    return cached
+  }
+
+  /**
+   * Suit l'installation d'un nouveau service worker. Workbox télécharge les fichiers un à un dans
+   * le cache de précache : on compte ceux qui sont déjà arrivés pour une vraie progression (x/N).
+   * Le poids des fichiers n'est pas connu à l'avance, donc la progression est en nombre de fichiers.
+   * @returns vrai si l'installation a abouti.
+   */
+  async function trackInstall(worker: ServiceWorker) {
+    let todo: string[] = []
+    try {
+      const [manifest, already] = await Promise.all([
+        readManifestKeys(worker.scriptURL),
+        readCachedKeys(),
+      ])
+      todo = [...manifest].filter(k => !already.has(k))
+    }
+    catch {
+      todo = []
+    }
+    progress.value = todo.length
+      ? { done: 0, total: todo.length }
+      : null
+    let lastDone = 0
+    let lastChange = Date.now()
+    while (true) {
+      if (worker.state === 'installed' || worker.state === 'activating' || worker.state === 'activated')
+        return true
+      if (worker.state === 'redundant')
+        return false
+      if (Date.now() - lastChange > STALL_TIMEOUT_MS)
+        return false
+      if (todo.length) {
+        try {
+          const cached = await readCachedKeys()
+          const done = todo.reduce((n, k) => n + (cached.has(k)
+            ? 1
+            : 0), 0)
+          if (done !== lastDone) {
+            lastDone = done
+            lastChange = Date.now()
+          }
+          progress.value = { done, total: todo.length }
+        }
+        catch {}
       }
-      function onChange() {
-        if (worker.state === 'installed' || worker.state === 'activated')
-          done(true)
-        else if (worker.state === 'redundant')
-          done(false)
-      }
-      timer = setTimeout(done, timeoutMs, false)
-      worker.addEventListener('statechange', onChange)
-      onChange()
-    })
+      await new Promise(r => setTimeout(r, 250))
+    }
+  }
+
+  /** Télécharge la mise à jour (état « downloading ») puis fixe l'état final. */
+  function followInstall(worker: ServiceWorker) {
+    if (following)
+      return following
+    checkStatus.value = 'downloading'
+    following = trackInstall(worker)
+      .then((ok) => {
+        if (ok && (needRefresh.value || registration?.waiting)) {
+          showUpdate()
+        }
+        else {
+          checkStatus.value = ok
+            ? 'upToDate'
+            : (isOffline()
+                ? 'offline'
+                : 'error')
+        }
+      })
+      .catch(() => {
+        checkStatus.value = 'error'
+      })
+      .finally(() => {
+        progress.value = null
+        following = null
+      })
+    return following
+  }
+
+  function isOffline() {
+    return typeof navigator !== 'undefined' && navigator.onLine === false
   }
 
   /** Cherche une nouvelle version (le service worker est comparé octet par octet au serveur). */
   async function checkForUpdate() {
-    if (checkStatus.value === 'checking')
+    if (checkStatus.value === 'checking' || checkStatus.value === 'downloading')
       return
-    if (needRefresh.value) {
-      checkStatus.value = 'available'
+    if (needRefresh.value || registration?.waiting) {
+      showUpdate()
       return
     }
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (isOffline()) {
       checkStatus.value = 'offline'
       return
     }
@@ -71,14 +178,14 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     try {
       await registration.update()
       if (registration.installing)
-        await waitForInstall(registration.installing)
-      if (needRefresh.value || registration.waiting)
+        await followInstall(registration.installing)
+      else if (needRefresh.value || registration.waiting)
         showUpdate()
       else
         checkStatus.value = 'upToDate'
     }
     catch {
-      checkStatus.value = typeof navigator !== 'undefined' && navigator.onLine === false
+      checkStatus.value = isOffline()
         ? 'offline'
         : 'error'
     }
@@ -87,6 +194,7 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   return {
     needRefresh,
     checkStatus,
+    progress,
     supported,
     registerUpdate,
     registerRegistration,

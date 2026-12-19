@@ -2045,17 +2045,19 @@ components:
       label: Updates
       idle: Checks whether a new version of the game is available.
       checking: Checking…
-      upToDate: You have the latest version.
-      available: A new version is ready.
-      offline: No connection, can't check.
-      error: The check failed. Try again in a moment.
+      upToDate: You're up to date.
+      available: Update ready, reload to install it.
+      offline: Offline, can't check or download.
+      error: The update failed. Try again in a moment.
       unsupported: Automatic updates are not active here.
       applying: Updating, the game will restart…
       applyFailed: The update failed.
       build: 'Installed version: {date}'
       check: Check
-      apply: Update and restart
+      apply: Reload
       retry: Retry
+      downloading: Downloading the update…
+      files: '{done} / {total} files'
     CharacterThemes:
       play: Play
       stop: Stop

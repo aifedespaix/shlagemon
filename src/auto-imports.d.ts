@@ -657,7 +657,7 @@ declare global {
   export type { ToastState } from './stores/notifications'
   import('./stores/notifications')
   // @ts-ignore
-  export type { UpdateCheckStatus } from './stores/pwaUpdate'
+  export type { UpdateCheckStatus, UpdateProgress } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'

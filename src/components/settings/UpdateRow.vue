@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 
 const { t, locale } = useI18n()
 const store = usePwaUpdateStore()
-const { checkStatus, supported } = storeToRefs(store)
+const { checkStatus, supported, progress } = storeToRefs(store)
 
 const applying = ref(false)
 const failed = ref(false)
@@ -17,7 +17,15 @@ const buildDate = computed(() => {
     : new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
 })
 
-const busy = computed(() => checkStatus.value === 'checking' || applying.value)
+const busy = computed(() => checkStatus.value === 'checking' || checkStatus.value === 'downloading' || applying.value)
+
+const downloading = computed(() => checkStatus.value === 'downloading' && !applying.value)
+const percent = computed(() => progress.value
+  ? Math.min(100, Math.round((progress.value.done / progress.value.total) * 100))
+  : null)
+const progressText = computed(() => progress.value
+  ? t('components.settings.UpdateRow.files', { done: progress.value.done, total: progress.value.total })
+  : t('components.settings.UpdateRow.downloading'))
 
 const status = computed(() => {
   if (failed.value)
@@ -27,6 +35,7 @@ const status = computed(() => {
   if (!supported.value && checkStatus.value === 'idle')
     return t('components.settings.UpdateRow.unsupported')
   switch (checkStatus.value) {
+    case 'downloading': return t('components.settings.UpdateRow.downloading')
     case 'checking': return t('components.settings.UpdateRow.checking')
     case 'upToDate': return t('components.settings.UpdateRow.upToDate')
     case 'available': return t('components.settings.UpdateRow.available')
@@ -66,6 +75,27 @@ async function apply() {
             : 'text-gray-500 dark:text-gray-400'"
       >
         {{ status }}
+      </p>
+      <div
+        v-if="downloading"
+        class="mt-2 h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
+        role="progressbar"
+        :aria-label="t('components.settings.UpdateRow.downloading')"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="percent ?? undefined"
+        :aria-valuetext="progressText"
+      >
+        <div
+          class="h-full rounded-full bg-brand-600 dark:bg-brand-400"
+          :class="percent === null ? 'w-1/3 animate-pulse' : 'transition-[width] duration-200'"
+          :style="percent === null ? undefined : { width: `${percent}%` }"
+        />
+      </div>
+      <p v-if="downloading" class="mt-1 text-xs text-gray-500 tabular-nums dark:text-gray-400">
+        {{ progressText }}<template v-if="percent !== null">
+          · {{ percent }} %
+        </template>
       </p>
       <p v-if="buildDate" class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
         {{ t('components.settings.UpdateRow.build', { date: buildDate }) }}
