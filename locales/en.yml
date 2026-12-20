@@ -1809,6 +1809,7 @@ components:
       exits: Casino exits
       forfeitTarot: Give up
       forfeitPoker: Stand up
+      quit: Leave the casino
     Emmosuce:
       title: Émmosüce
       exit: Leave the scrapyard

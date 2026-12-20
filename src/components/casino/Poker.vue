@@ -427,6 +427,9 @@ const quickRaises = computed(() => {
             {{ s.folded[0] ? t('components.casino.Poker.folded') : handName }}
           </p>
         </div>
+        <button v-if="myTurn" type="button" class="tip-btn" :class="{ on: adviceOn }" :aria-pressed="adviceOn" :aria-label="t('components.casino.Poker.adviceBtn')" @click="toggleAdvice">
+          <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
       <p v-if="advice" class="advice" role="status">
         {{ advice.text }}
@@ -446,12 +449,8 @@ const quickRaises = computed(() => {
         <button type="button" class="act-btn allin" :class="{ advised: advice?.kind === 'allin' }" @click="tapAllIn">
           <span class="leading-tight">{{ confirmAllIn ? t('components.casino.Poker.allInConfirm', { n: legal.maxTo - s.bets[0] }) : t('components.casino.Poker.allIn') }}</span>
         </button>
-        <button v-if="!legal.canCheck" type="button" class="act-btn fold col-span-2" :class="{ advised: advice?.kind === 'fold' }" @click="play('fold')">
+        <button v-if="!legal.canCheck" type="button" class="act-btn fold col-span-3" :class="{ advised: advice?.kind === 'fold' }" @click="play('fold')">
           {{ t('components.casino.Poker.fold') }}
-        </button>
-        <button type="button" class="act-btn tip" :class="{ 'col-span-3': legal.canCheck, 'on': adviceOn }" :aria-pressed="adviceOn" @click="toggleAdvice">
-          <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
-          {{ t('components.casino.Poker.adviceBtn') }}
         </button>
       </div>
       <div v-else-if="myTurn && legal && raising" class="flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2">
@@ -681,14 +680,24 @@ const quickRaises = computed(() => {
   font-weight: 700;
   color: #fff;
 }
-.act-btn.advised,
-.act-btn.tip.on {
-  border-color: #ffe27a;
+.tip-btn {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffe27a99;
+  border-radius: 9999px;
+  color: #ffe27a;
+}
+.tip-btn.on {
+  background: #ffe27a33;
   box-shadow: 0 0 0 3px #ffe27a66;
 }
-.act-btn.tip {
-  border-color: #ffffff55;
-  color: #ffe27a;
+.act-btn.advised {
+  border-color: #ffe27a;
+  box-shadow: 0 0 0 3px #ffe27a66;
 }
 .advice {
   border-radius: 0.75rem;

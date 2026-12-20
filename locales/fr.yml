@@ -1816,6 +1816,7 @@ components:
       exits: Sorties du casino
       forfeitTarot: Abandonner
       forfeitPoker: Se lever
+      quit: Quitter le casino
     Emmosuce:
       title: Émmosüce
       exit: Quitter la casse

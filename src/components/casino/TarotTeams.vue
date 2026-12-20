@@ -29,7 +29,12 @@ const open = defineModel<boolean>('open', { default: true })
 const { t } = useI18n()
 
 const made = computed(() => props.attackPts >= props.needed)
-const fill = computed(() => Math.min(100, Math.round(props.attackPts / props.needed * 100)))
+/** Barre scindée : points de l'attaque à gauche, de la défense à droite, repère = points à atteindre. */
+const aW = computed(() => Math.min(100, props.attackPts / 91 * 100))
+const dW = computed(() => props.hidden
+  ? 0
+  : Math.min(100 - aW.value, props.defensePts / 91 * 100))
+const mark = computed(() => props.needed / 91 * 100)
 function fmt(n: number) {
   return Number.isInteger(n)
     ? String(n)
@@ -46,7 +51,9 @@ function fmt(n: number) {
       <span class="chev" :class="open ? 'i-mdi:chevron-up' : 'i-mdi:chevron-down'" aria-hidden="true" />
     </button>
     <div class="bar" role="img" :aria-label="t('components.casino.TarotTeams.barAria', { a: fmt(attackPts), need: needed })">
-      <span class="fill" :class="done && !made ? 'bad' : ''" :style="{ width: `${fill}%` }" />
+      <span class="fill" :class="done && !made ? 'bad' : ''" :style="{ width: `${aW}%` }" />
+      <span class="fill-d" :style="{ width: `${dW}%` }" />
+      <span class="mark" :style="{ left: `${mark}%` }" />
     </div>
     <div v-if="open" class="cols">
       <div class="team">
@@ -110,7 +117,9 @@ function fmt(n: number) {
   width: 1.25rem;
 }
 .bar {
-  height: 0.4rem;
+  position: relative;
+  display: flex;
+  height: 0.5rem;
   overflow: hidden;
   border-radius: 9999px;
   background: #ffffff22;
@@ -120,6 +129,19 @@ function fmt(n: number) {
   height: 100%;
   background: #ffe27a;
   transition: width 0.4s;
+}
+.fill-d {
+  height: 100%;
+  margin-left: auto;
+  background: #7ab8ff;
+  transition: width 0.4s;
+}
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
 }
 .fill.bad {
   background: #ff7a7a;
@@ -177,7 +199,8 @@ function fmt(n: number) {
   background: #0f6b45;
 }
 @media (prefers-reduced-motion: reduce) {
-  .fill {
+  .fill,
+  .fill-d {
     transition: none;
   }
 }

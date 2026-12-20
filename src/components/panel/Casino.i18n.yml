@@ -14,6 +14,7 @@ fr:
   chipsAria: '{n} jetons'
   hall: Retour au hall
   exits: Sorties du casino
+  quit: Quitter le casino
   forfeitTarot: Abandonner
   forfeitPoker: Se lever
   live:
@@ -69,6 +70,7 @@ en:
   chipsAria: '{n} chips'
   hall: Back to the hall
   exits: Casino exits
+  quit: Leave the casino
   forfeitTarot: Give up
   forfeitPoker: Stand up
   live:

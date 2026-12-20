@@ -650,6 +650,7 @@ const phaseHint = computed(() => {
 
     <!-- Table de jeu -->
     <div v-else class="felt flex flex-col gap-2 rounded-2xl p-2 text-white">
+      <CasinoTarotTeams v-if="teams" v-model:open="teamsOpen" v-bind="teams" class="teams-float" />
       <div class="flex items-center justify-between gap-2">
         <span class="text-sm font-bold">
           <template v-if="s.phase === 'play' || s.phase === 'done'">{{ t('components.casino.Tarot.trick', { n: Math.min(s.trickNo + 1, 15) }) }}</template>
@@ -684,8 +685,6 @@ const phaseHint = computed(() => {
 
       <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
 
-      <CasinoTarotTeams v-if="teams" v-model:open="teamsOpen" v-bind="teams" />
-
       <!-- Pli en cours (ou chien montré) -->
       <div v-if="s.phase === 'play' || s.phase === 'done' || dogShown" ref="trickRow" class="trick flex items-center justify-around">
         <template v-if="dogShown">
@@ -708,7 +707,12 @@ const phaseHint = computed(() => {
       <!-- Ma main -->
       <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
         <span class="font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
-        <span v-if="seatTag(0)" class="shrink-0 rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
+        <span class="flex shrink-0 items-center gap-1.5">
+          <span v-if="seatTag(0)" class="rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
+          <button v-if="myTurn" type="button" class="advice-btn" :aria-pressed="adviceOn" :aria-label="t('components.casino.Tarot.adviceBtn')" @click="toggleAdvice">
+            <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
+          </button>
+        </span>
       </div>
       <div v-if="s.phase !== 'done'" class="fan" :style="{ '--cols': Math.ceil(hand.length / 2) }">
         <div v-for="(row, ri) in handRows" :key="ri" class="fan-row">
@@ -733,16 +737,9 @@ const phaseHint = computed(() => {
         </div>
       </div>
 
-      <!-- Conseil : suggestion courte, jamais appliquée seule -->
-      <div v-if="myTurn && s.phase !== 'done'" class="flex flex-col gap-1">
-        <button type="button" class="advice-btn" :aria-pressed="adviceOn" @click="toggleAdvice">
-          <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
-          {{ t('components.casino.Tarot.adviceBtn') }}
-        </button>
-        <p v-if="advice" class="advice-text" role="status">
-          {{ advice.text }}
-        </p>
-      </div>
+      <p v-if="advice && myTurn && s.phase !== 'done'" class="advice-text" role="status">
+        {{ advice.text }}
+      </p>
 
       <!-- Une seule zone d'action par phase -->
       <div v-if="s.phase === 'bid'" class="flex flex-col gap-1.5">
@@ -930,7 +927,7 @@ const phaseHint = computed(() => {
   line-height: 1.25;
 }
 .fan {
-  --step: calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28));
+  --step: min(3.4rem, calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28)));
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -1023,15 +1020,19 @@ const phaseHint = computed(() => {
 }
 .advice-btn {
   display: flex;
-  min-height: 2.25rem;
+  height: 2.25rem;
+  width: 2.25rem;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  border: 1px dashed #7dffb099;
-  border-radius: 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #bfffd8;
+  border: 1px solid #ffe27a99;
+  border-radius: 9999px;
+  color: #ffe27a;
+}
+.teams-float {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 4px 10px #0006;
 }
 .advice-btn[aria-pressed='true'] {
   background: #7dffb022;
