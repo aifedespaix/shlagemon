@@ -1538,6 +1538,7 @@ components:
       jobs: Ongoing trainings
       emptyJobs: No training in progress
       emptyJobsHint: One rarity point takes one minute. You can train several Shlagémons at once.
+      allMaxed: All your Shlagémons are maxed out.
     Breeding:
       name: Breeding
       introDialog: Welcome to the breeding center. Pick the parent to breed.
@@ -2647,13 +2648,13 @@ components:
       openDetail: Open {name} details
       sortByEvolution: Closest evolution first
       cleaned: '{count} Shlagémon(s) removed from the Multi-EXP.'
-      clean: 'Remove the {count} ineligible'
+      clean: Remove the {count} ineligible
       cleanHint: '{count} Shlagémon(s) in the list gain no XP.'
-      cleanConfirm: 'Remove {count} Shlagémon(s) from the list?'
+      cleanConfirm: Remove {count} Shlagémon(s) from the list?
       cleanCancel: Cancel
       cleanOk: Remove
       cleanReason:
-        tooLow: 'too weak (over {gap} levels below the main)'
+        tooLow: too weak (over {gap} levels below the main)
         exhausted: exhausted
         busy: busy
       legend: Legend
@@ -4479,30 +4480,30 @@ components:
           - It got up by itself. It feels... light.
   belt:
     Button:
-      label: 'Space belt (level {n})'
+      label: Space belt (level {n})
     StatsModal:
-      level: 'Level {n} / {max}'
-      global: 'Global, always active. No holder.'
+      level: Level {n} / {max}
+      global: Global, always active. No holder.
       points: chance points
       levels: Levels
-      perLevel: '+{n} chance point per level.'
+      perLevel: +{n} chance point per level.
       maxed: Maximum level reached.
       capped: 'Current cap: level {cap} (base {base}). Resistance milestones raise it.'
       effect: Effect on the Master Shlageball
       without: Without
       with: With
       rows:
-        full: '200/200, full HP'
-        low: '200/200, 1 HP'
-        ultra: 'Ultra shiny, 1 HP'
-      rule: 'Total chance of one Master throw against a 200/200 anomaly, capped at 25%.'
+        full: 200/200, full HP
+        low: 200/200, 1 HP
+        ultra: Ultra shiny, 1 HP
+      rule: Total chance of one Master throw against a 200/200 anomaly, capped at 25%.
       rank: Resistance
       nextMilestone: 'Next milestone: {have}/{n} maxed'
       allMilestones: All milestones reached.
       stock: Master in stock
       stockText: The only ball that captures above level 150.
-      upgrade: 'Level {n} · {price} pure Schlags'
-      upgradeGain: 'Goes from +{from} to +{to} chance points.'
+      upgrade: Level {n} · {price} pure Schlags
+      upgradeGain: Goes from +{from} to +{to} chance points.
   croa:
     Button:
       label: Space Croak
@@ -8148,33 +8149,33 @@ pages:
 stores:
   achievements:
     resistanceTitle: 'Resistance: rank {n}'
-    resistanceDescription: 'Reach rank {n} of the Shlag Resistance.'
+    resistanceDescription: Reach rank {n} of the Shlag Resistance.
     purTitle: '{n} pure Schlags'
-    purDescription: 'Earn {n} pure Schlags in total.'
+    purDescription: Earn {n} pure Schlags in total.
     arenaanoTitle: '{n} Anomaly Challenge(s)'
-    arenaanoDescription: 'Clear the Anomaly arena Challenge {n} time(s).'
+    arenaanoDescription: Clear the Anomaly arena Challenge {n} time(s).
     arenastreakTitle: '{n} Challenge days in a row'
-    arenastreakDescription: 'Clear the Anomaly arena Challenge {n} days in a row.'
+    arenastreakDescription: Clear the Anomaly arena Challenge {n} days in a row.
     loginTitle: '{n} login days in a row'
-    loginDescription: 'Claim the daily reward {n} days in a row.'
+    loginDescription: Claim the daily reward {n} days in a row.
     ultraMasterTitle: Cosmic Master
     ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
-    fachTitle: '{n} Fach''Hour wins'
-    fachDescription: 'Defeat {n} Shlagémon of the Fach''Hour type during its hour.'
+    fachTitle: "{n} Fach'Hour wins"
+    fachDescription: Defeat {n} Shlagémon of the Fach'Hour type during its hour.
     ambushTitle: '{n} ambushes beaten'
-    ambushDescription: 'Beat {n} contaminated king(s) or queen(s) who ambush you.'
+    ambushDescription: Beat {n} contaminated king(s) or queen(s) who ambush you.
     rarity100Title: '{n} at rarity 100'
-    rarity100Description: 'Raise {n} different Shlagémon to rarity 100.'
+    rarity100Description: Raise {n} different Shlagémon to rarity 100.
     ultraTitle: '{n} ultra shiny'
-    ultraDescription: 'Own {n} different Shlagémon in ultra shiny form.'
+    ultraDescription: Own {n} different Shlagémon in ultra shiny form.
     rarity200Title: '{n} at rarity 200'
-    rarity200Description: 'Raise {n} different Shlagémon to rarity 200.'
+    rarity200Description: Raise {n} different Shlagémon to rarity 200.
     lvl200Title: '{n} at level 200'
-    lvl200Description: 'Have {n} Shlagémon at level 200 in your Shlagédex.'
+    lvl200Description: Have {n} Shlagémon at level 200 in your Shlagédex.
     zoneUltraTitle: '{zone}: Ultra Hunter'
-    zoneUltraDescription: 'Own every Shlagémon of {zone} in ultra shiny form.'
+    zoneUltraDescription: Own every Shlagémon of {zone} in ultra shiny form.
     zoneRarity200Title: '{zone}: Absolute Perfection'
-    zoneRarity200Description: 'Raise every Shlagémon of {zone} to rarity 200.'
+    zoneRarity200Description: Raise every Shlagémon of {zone} to rarity 200.
     dexUltraAllTitle: Ultra Constellation
     dexUltraAllDescription: Own the whole Shlagédex in ultra shiny form.
     dexRarity200AllTitle: Cosmic Perfection

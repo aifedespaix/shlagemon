@@ -8,6 +8,8 @@ interface Props {
   showCheckbox?: boolean
   /** Disable items whose ids are in this list. */
   disabledIds?: readonly string[]
+  /** Masque complètement les Shlagémons dont l'id est dans cette liste (ni grisés, ni comptés). */
+  hiddenIds?: readonly string[]
   /** Highlight the given ids regardless of search results. */
   highlightIds?: readonly string[]
   /** Mark this id as active. */
@@ -26,6 +28,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   showCheckbox: false,
   disabledIds: () => [],
+  hiddenIds: () => [],
   highlightIds: () => [],
   activeId: null,
   locked: undefined,
@@ -158,7 +161,10 @@ const query = computed(() => rawQuery.value ? delayedQuery.value : '')
  */
 const sortedMons = computed(() => {
   void locale?.value
-  const sorted: DexShlagemon[] = [...dex.shlagemons]
+  const hidden = new Set(props.hiddenIds)
+  const sorted: DexShlagemon[] = hidden.size
+    ? dex.shlagemons.filter(m => !hidden.has(m.id))
+    : [...dex.shlagemons]
   switch (filter.sortBy) {
     case 'level':
       sorted.sort((a, b) => a.lvl - b.lvl)

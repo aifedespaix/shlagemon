@@ -12,6 +12,9 @@ const MAX_RARITY = computed(() => useAnomalyStore().maxRarity)
 const busyIds = useBusyShlagemonIds()
 const { t, tm, locale } = useI18n()
 
+/** Shlagémons déjà à la rareté maximale : le dojo ne peut plus rien pour eux. */
+const maxedIds = computed(() => dex.shlagemons.filter(m => m.rarity >= MAX_RARITY.value).map(m => m.id))
+
 const selected = ref<DexShlagemon | null>(null)
 const selectorOpen = ref(false)
 const howOpen = ref(false)
@@ -360,6 +363,8 @@ defineExpose({ selected })
           v-model="selectorOpen"
           :title="t('components.panel.Dojo.selectMon')"
           :disabled-ids="busyIds"
+          :hidden-ids="maxedIds"
+          :all-hidden-message="t('components.panel.Dojo.allMaxed')"
           @select="selectMon"
         />
         <UiModal v-model="howOpen" :title="t('components.panel.Dojo.how')" size="md">

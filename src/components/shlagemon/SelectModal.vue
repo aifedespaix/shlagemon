@@ -14,6 +14,10 @@ interface Props {
   selectedIds?: string[]
   /** IDs of disabled Shlagémons. */
   disabledIds?: string[]
+  /** IDs masqués de la liste (ex. déjà au maximum de ce que l'action améliore). */
+  hiddenIds?: string[]
+  /** Message affiché quand tous les Shlagémons sont masqués. */
+  allHiddenMessage?: string
   /** Disable selection interactions. */
   locked?: boolean
   /** Whether selecting also sets the active combatant. */
@@ -32,6 +36,8 @@ defineOptions({ name: 'ShlagemonSelectModal' })
 const props = withDefaults(defineProps<Props>(), {
   selectedIds: () => [],
   disabledIds: () => [],
+  hiddenIds: () => [],
+  allHiddenMessage: undefined,
   locked: false,
   selectsActive: false,
   closeOnSelect: true,
@@ -46,6 +52,10 @@ const emit = defineEmits<{
 const open = useVModel(props, 'modelValue', emit)
 const dex = useShlagedexStore()
 const { t } = useI18n()
+
+const visibleCount = computed(() => props.hiddenIds.length
+  ? dex.shlagemons.filter(m => !props.hiddenIds.includes(m.id)).length
+  : dex.shlagemons.length)
 
 const principalChange = usePrincipalChangeStore()
 
@@ -79,10 +89,11 @@ function handleActivate(mon: DexShlagemon) {
         {{ t('components.shlagemon.SelectModal.locked') }}
       </p>
       <ShlagemonListGeneric
-        v-if="dex.shlagemons.length"
+        v-if="visibleCount"
         class="min-h-0 flex-1"
         :highlight-ids="selectedIds"
         :disabled-ids="disabledIds"
+        :hidden-ids="hiddenIds"
         :locked="locked"
         :show-lineage="showLineage"
         :active-id="dex.activeShlagemon?.id"
@@ -90,7 +101,7 @@ function handleActivate(mon: DexShlagemon) {
         @activate="handleActivate"
       />
       <p v-else class="m-auto text-center text-sm">
-        {{ t('components.shlagemon.SelectModal.noAvailable') }}
+        {{ allHiddenMessage && dex.shlagemons.length ? allHiddenMessage : t('components.shlagemon.SelectModal.noAvailable') }}
       </p>
       <slot />
     </div>

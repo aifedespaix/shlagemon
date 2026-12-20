@@ -1545,6 +1545,7 @@ components:
       jobs: Entraînements en cours
       emptyJobs: Aucun entraînement en cours
       emptyJobsHint: Un point de rareté prend une minute. Tu peux entraîner plusieurs Shlagémons en même temps.
+      allMaxed: Tous tes Shlagémons sont au maximum.
     Breeding:
       name: Élevage
       introDialog: Bienvenue au centre d'élevage. Choisis le Shlagémon à reproduire.
@@ -2654,13 +2655,13 @@ components:
       openDetail: Voir la fiche de {name}
       sortByEvolution: Évolution proche d'abord
       cleaned: '{count} Shlagémon(s) retiré(s) du Multi-EXP.'
-      clean: 'Retirer les {count} non éligibles'
-      cleanHint: '{count} Shlagémon(s) de la liste ne gagnent pas d''XP.'
-      cleanConfirm: 'Retirer {count} Shlagémon(s) de la liste ?'
+      clean: Retirer les {count} non éligibles
+      cleanHint: "{count} Shlagémon(s) de la liste ne gagnent pas d'XP."
+      cleanConfirm: Retirer {count} Shlagémon(s) de la liste ?
       cleanCancel: Annuler
       cleanOk: Retirer
       cleanReason:
-        tooLow: 'trop faible (plus de {gap} niveaux sous le principal)'
+        tooLow: trop faible (plus de {gap} niveaux sous le principal)
         exhausted: épuisé
         busy: occupé
       legend: Légende
@@ -4486,30 +4487,30 @@ components:
           - Il s'est levé tout seul. Il est tout... léger.
   belt:
     Button:
-      label: 'Ceinture de l''espace (niveau {n})'
+      label: Ceinture de l'espace (niveau {n})
     StatsModal:
-      level: 'Niveau {n} / {max}'
-      global: 'Globale, active en permanence. Aucun porteur.'
+      level: Niveau {n} / {max}
+      global: Globale, active en permanence. Aucun porteur.
       points: points de chance
       levels: Niveaux
-      perLevel: '+{n} point de chance par niveau.'
+      perLevel: +{n} point de chance par niveau.
       maxed: Niveau maximal atteint.
       capped: 'Plafond actuel : niveau {cap} (de base {base}). Les paliers de Résistance relèvent ce plafond.'
       effect: Effet sur la Master Shlagéball
       without: Sans
       with: Avec
       rows:
-        full: '200/200, PV pleins'
-        low: '200/200, 1 PV'
-        ultra: 'Ultra shiny, 1 PV'
-      rule: 'Chance totale d''un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.'
+        full: 200/200, PV pleins
+        low: 200/200, 1 PV
+        ultra: Ultra shiny, 1 PV
+      rule: Chance totale d'un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.
       rank: Résistance
       nextMilestone: 'Prochain palier : {have}/{n} maxés'
       allMilestones: Tous les paliers atteints.
       stock: Master en stock
       stockText: Seule balle qui capture au-dessus du niveau 150.
-      upgrade: 'Niveau {n} · {price} Schlags purs'
-      upgradeGain: 'Passe de +{from} à +{to} points de chance.'
+      upgrade: Niveau {n} · {price} Schlags purs
+      upgradeGain: Passe de +{from} à +{to} points de chance.
   croa:
     Button:
       label: Croa de l'espace
@@ -8148,33 +8149,33 @@ pages:
 stores:
   achievements:
     resistanceTitle: 'Résistance : palier {n}'
-    resistanceDescription: 'Atteindre le palier {n} de la Résistance Shlag.'
+    resistanceDescription: Atteindre le palier {n} de la Résistance Shlag.
     purTitle: '{n} Schlags purs'
-    purDescription: 'Gagner {n} Schlags purs au total.'
+    purDescription: Gagner {n} Schlags purs au total.
     arenaanoTitle: '{n} Défi(s) Anomalie'
-    arenaanoDescription: 'Réussir {n} fois le Défi d''arène Anomalie.'
-    arenastreakTitle: '{n} jours de Défi d''affilée'
-    arenastreakDescription: 'Réussir le Défi d''arène Anomalie {n} jours d''affilée.'
-    loginTitle: '{n} jours de connexion d''affilée'
-    loginDescription: 'Récupérer la récompense quotidienne {n} jours d''affilée.'
+    arenaanoDescription: Réussir {n} fois le Défi d'arène Anomalie.
+    arenastreakTitle: "{n} jours de Défi d'affilée"
+    arenastreakDescription: Réussir le Défi d'arène Anomalie {n} jours d'affilée.
+    loginTitle: "{n} jours de connexion d'affilée"
+    loginDescription: Récupérer la récompense quotidienne {n} jours d'affilée.
     ultraMasterTitle: Master du Cosmos
     ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
-    fachTitle: '{n} victoires à la Fach''Hour'
-    fachDescription: 'Vaincre {n} Shlagémon du type de la Fach''Hour pendant son heure.'
+    fachTitle: "{n} victoires à la Fach'Hour"
+    fachDescription: Vaincre {n} Shlagémon du type de la Fach'Hour pendant son heure.
     ambushTitle: '{n} attaques surprises repoussées'
-    ambushDescription: 'Battre {n} roi(s) ou reine(s) contaminé(s) qui vous tendent une embuscade.'
+    ambushDescription: Battre {n} roi(s) ou reine(s) contaminé(s) qui vous tendent une embuscade.
     rarity100Title: '{n} à la rareté 100'
-    rarity100Description: 'Amener {n} Shlagémon différent(s) à la rareté 100.'
+    rarity100Description: Amener {n} Shlagémon différent(s) à la rareté 100.
     ultraTitle: '{n} ultra shiny'
-    ultraDescription: 'Posséder {n} Shlagémon différent(s) en ultra shiny.'
+    ultraDescription: Posséder {n} Shlagémon différent(s) en ultra shiny.
     rarity200Title: '{n} à la rareté 200'
-    rarity200Description: 'Amener {n} Shlagémon différent(s) à la rareté 200.'
+    rarity200Description: Amener {n} Shlagémon différent(s) à la rareté 200.
     lvl200Title: '{n} au niveau 200'
-    lvl200Description: 'Avoir {n} Shlagémon au niveau 200 dans votre Shlagédex.'
+    lvl200Description: Avoir {n} Shlagémon au niveau 200 dans votre Shlagédex.
     zoneUltraTitle: '{zone} : Ultra chasseur'
-    zoneUltraDescription: 'Posséder tous les Shlagémon de {zone} en ultra shiny.'
+    zoneUltraDescription: Posséder tous les Shlagémon de {zone} en ultra shiny.
     zoneRarity200Title: '{zone} : Perfection absolue'
-    zoneRarity200Description: 'Amener tous les Shlagémon de {zone} à la rareté 200.'
+    zoneRarity200Description: Amener tous les Shlagémon de {zone} à la rareté 200.
     dexUltraAllTitle: Constellation ultra
     dexUltraAllDescription: Posséder tout le Shlagédex en ultra shiny.
     dexRarity200AllTitle: Perfection cosmique
