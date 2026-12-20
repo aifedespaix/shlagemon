@@ -562,19 +562,23 @@ components:
     DuplicateRarityDialog:
       steps:
         step1:
-          text: Tiens, tu as capturé un Shlagémon que tu possèdes déjà.
+          text: Tiens, un doublon ! Capturer un Shlagémon que tu possèdes déjà fait monter sa rareté, la vraie force d'un Shlagémon. Côté niveau, ça dépend de l'adversaire.
           responses:
-            next: Continuer
+            next: Voir les cas
         step2:
-          text: Sache que la rareté définit le véritable potentiel d'un Shlagémon.
+          text: |-
+            ① Pas plus rare que le tien : +1 de rareté, niveau intact.
+            ② Plus rare et plus haut niveau : tu prends sa rareté et son niveau. Ex. rareté 10 niv. 30 face à rareté 25 niv. 40 : tu passes rareté 25, niv. 40.
+            ③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point gagné, sans descendre sous le sien. Ex. rareté 10 niv. 30 face à rareté 15 niv. 10 : rareté 15, niv. 25.
           responses:
             back: Retour
             next: Suite
         step3:
-          text: Plus tu avanceras, plus tu rencontreras de Shlagémons rares.
+          text: La rareté plafonne à 100 (200 pendant l'anomalie, avec une perte de niveaux divisée par 5). Au maximum, un doublon ne rapporte plus rien, sauf un shiny qui te manque. L'infobulle du bouton de capture te rappelle tout ça avant de lancer. Certains Shlagémons, comme ton {starter}, relient leur rareté à leur niveau. Prends cette Super Shlagéball !
           responses:
             back: Retour
             next: Suite
+            valid: Merci Professeur !
         step4:
           text: "Capturer un doublon fait monter la rareté de ton Shlagémon. Côté niveau, ça dépend de l'adversaire : trois cas."
           responses:
@@ -2388,6 +2392,7 @@ components:
       level: 'Ton exemplaire : niv. {n}'
       notOwned: Jamais capturé
       notOwnedHint: Nouvelle espèce pour ton Shlagédex
+      after: 'Si tu le captures : rareté {r0} → {r1}, niv. {l0} → {l1}'
     TypeIcon:
       weakTo: Faible contre
       resists: Résiste à
@@ -4635,7 +4640,7 @@ components:
   couch:
     Room:
       sceneLabel: Le canapé devant la télé
-      zap: 'Changer de chaîne (actuellement {channel})'
+      zap: Changer de chaîne (actuellement {channel})
       channels:
         reality: Cassos Académie
         weird: Canal 13½

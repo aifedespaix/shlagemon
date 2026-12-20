@@ -51,11 +51,6 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
   // Vérifie chaque seconde si les effets ont expiré pour retirer icône et bonus
   useIntervalFn(cleanupEffects, 1000)
 
-  /** Niveaux perdus quand la rareté monte de `gain` points (plus doux pendant l'anomalie). */
-  function rarityLevelLoss(gain: number) {
-    return Math.floor(gain * anomaly.levelLossPerRarity)
-  }
-
   function rarityToastMessage(name: I18nKey, rarityGain: number, levelLoss: number, levelGain = 0) {
     if (levelLoss <= 0 && levelGain > 0) {
       return i18n.global.t('stores.shlagedex.rarityAndLevelGained', {
@@ -838,9 +833,6 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
             action: openAction('dex'),
           })
         }
-        else if (enemy.isUltra) {
-          existing.captureCount += 1
-        }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
         }
@@ -856,10 +848,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       )
       existing.captureCount += 1
       let rarityGain = 1
-      let levelLoss = rarityLevelLoss(1)
+      // Même règle que captureEnemy : pas plus rare = niveau intact, plus rare = perte (le niveau 1 des œufs ne reprend rien).
+      let levelLoss = 0
       if (incoming.rarity > existing.rarity) {
         rarityGain = incoming.rarity - existing.rarity
-        levelLoss = rarityLevelLoss(rarityGain)
+        levelLoss = -duplicateLevelChange(existing.lvl, incoming.lvl, true, rarityGain, anomaly.levelLossPerRarity)
         existing.rarity = incoming.rarity
       }
       else if (existing.rarity < anomaly.maxRarity) {

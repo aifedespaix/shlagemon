@@ -20,12 +20,15 @@ const props = withDefaults(defineProps<{
   level?: number
   /** Nombre de captures cumulées de l'espèce (affiché si supérieur à 1). */
   count?: number
+  /** Résultat d'une capture de cet ennemi sur l'exemplaire possédé (doublon qui rapporte quelque chose). */
+  after?: { rarity: number, level: number }
 }>(), {
   owned: true,
   shiny: false,
   rarity: 1,
   level: undefined,
   count: undefined,
+  after: undefined,
 })
 
 const { t } = useI18n()
@@ -49,6 +52,14 @@ const summary = computed(() => {
     t(maxed.value ? 'components.shlagemon.OwnedBall.rarityMax' : 'components.shlagemon.OwnedBall.rarity', { n: props.rarity }),
     t(props.shiny ? 'components.shlagemon.OwnedBall.shinyYes' : 'components.shlagemon.OwnedBall.shinyNo'),
   )
+  if (props.after) {
+    lines.push(t('components.shlagemon.OwnedBall.after', {
+      r0: props.rarity,
+      r1: props.after.rarity,
+      l0: props.level ?? props.after.level,
+      l1: props.after.level,
+    }))
+  }
   return lines
 })
 </script>

@@ -8,7 +8,7 @@ import type { CaptureState } from '~/utils/captureProgress'
 import { toast } from '~/modules/toast'
 import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
-import { getCaptureInterest } from '~/utils/captureInterest'
+import { getCaptureInterest, getDuplicateOutcome } from '~/utils/captureInterest'
 import { ultraShinySfx } from '~/utils/celebrationSound'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
@@ -136,12 +136,18 @@ const enemyOwnership = computed<InfoCardOwnership | null>(() => {
   const same = dex.shlagemons.filter(m => m.base.id === enemy.base.id)
   if (!same.length)
     return { owned: false }
+  const anomaly = useAnomalyStore()
+  const outcome = getDuplicateOutcome(enemy, dex.shlagemons, anomaly.maxRarity, anomaly.levelLossPerRarity)
+  const mine = same[0]
   return {
     owned: true,
     shiny: same.some(m => hasShiny(m)),
     rarity: Math.max(...same.map(m => m.rarity)),
     level: Math.max(...same.map(m => m.lvl)),
     count: same.reduce((sum, m) => sum + (m.captureCount ?? 1), 0),
+    after: outcome?.kind === 'rarity'
+      ? { rarity: mine.rarity + outcome.gain, level: mine.lvl + outcome.levelDelta }
+      : undefined,
   }
 })
 

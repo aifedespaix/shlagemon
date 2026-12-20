@@ -1,82 +1,32 @@
 fr:
   steps:
     step1:
-      text: Tiens, tu as capturé un Shlagémon que tu possèdes déjà.
+      text: "Tiens, un doublon ! Capturer un Shlagémon que tu possèdes déjà fait monter sa rareté, la vraie force d'un Shlagémon. Côté niveau, ça dépend de l'adversaire."
       responses:
-        next: Continuer
+        next: Voir les cas
     step2:
-      text: Sache que la rareté définit le véritable potentiel d'un Shlagémon.
+      text: "① Pas plus rare que le tien : +1 de rareté, niveau intact.\n② Plus rare et plus haut niveau : tu prends sa rareté et son niveau. Ex. rareté 10 niv. 30 face à rareté 25 niv. 40 : tu passes rareté 25, niv. 40.\n③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point gagné, sans descendre sous le sien. Ex. rareté 10 niv. 30 face à rareté 15 niv. 10 : rareté 15, niv. 25."
       responses:
         back: Retour
         next: Suite
     step3:
-      text: Plus tu avanceras, plus tu rencontreras de Shlagémons rares.
-      responses:
-        back: Retour
-        next: Suite
-    step4:
-      text: "Capturer un doublon fait monter la rareté de ton Shlagémon. Côté niveau, ça dépend de l'adversaire : trois cas."
-      responses:
-        back: Retour
-        next: Voir les cas
-    step5:
-      text: '① Pas plus rare que le tien : +1 de rareté, ton niveau ne bouge pas. ② Plus rare ET plus haut niveau : tu prends sa rareté ET son niveau. Exemple : le tien est rareté 10 niveau 30, lui rareté 25 niveau 40. Résultat : rareté 25, niveau 40.'
-      responses:
-        back: Retour
-        next: Et le dernier cas ?
-    step6:
-      text: '③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point de rareté gagné, sans descendre sous son niveau. Exemple : le tien est rareté 10 niveau 30, lui rareté 15 niveau 10. Résultat : rareté 15, niveau 25.'
-      responses:
-        back: Retour
-        next: Suite
-    step7:
-      text: "La rareté plafonne à 100 : une fois au maximum, un doublon ne rapporte plus rien (sauf un shiny qui te manque). Pendant l'anomalie, le plafond monte à 200 et la perte de niveaux est divisée par 5. Tout ça est rappelé dans l'infobulle du bouton de capture !"
-      responses:
-        back: Retour
-        next: Suite
-    step8:
-      text: Certains Shlagémons ont la faculté de relier leur rareté à leur niveau. C'est une capacité rare que peuvent avoir certains Shlagémons comme ton {starter} ! En attendant, prends donc cette Super Shlagéball !
+      text: "La rareté plafonne à 100 (200 pendant l'anomalie, avec une perte de niveaux divisée par 5). Au maximum, un doublon ne rapporte plus rien, sauf un shiny qui te manque. L'infobulle du bouton de capture te rappelle tout ça avant de lancer. Certains Shlagémons, comme ton {starter}, relient leur rareté à leur niveau. Prends cette Super Shlagéball !"
       responses:
         back: Retour
         valid: Merci Professeur !
 en:
   steps:
     step1:
-      text: Looks like you’ve captured a Shlagémon you already own.
+      text: 'Looks like a duplicate! Capturing a Shlagémon you already own raises its rarity, the true strength of a Shlagémon. Levels depend on the opponent.'
       responses:
-        next: Continue
+        next: Show me
     step2:
-      text: Keep in mind that rarity defines the true potential of a Shlagémon.
+      text: "① Not rarer than yours: +1 rarity, level untouched.\n② Rarer and higher level: you take its rarity and its level. E.g. rarity 10 lvl 30 vs rarity 25 lvl 40: you become rarity 25, lvl 40.\n③ Rarer but lower level: you take its rarity and lose 1 level per point gained, never below its level. E.g. rarity 10 lvl 30 vs rarity 15 lvl 10: rarity 15, lvl 25."
       responses:
         back: Back
         next: Next
     step3:
-      text: The further you progress, the more rare Shlagémons you’ll encounter.
-      responses:
-        back: Back
-        next: Next
-    step4:
-      text: "Capturing a duplicate raises your Shlagémon's rarity. Levels depend on the opponent: three cases."
-      responses:
-        back: Back
-        next: Show me
-    step5:
-      text: '① Not rarer than yours: +1 rarity, your level stays. ② Rarer AND higher level: you take its rarity AND its level. Example: yours is rarity 10 level 30, it is rarity 25 level 40. Result: rarity 25, level 40.'
-      responses:
-        back: Back
-        next: And the last one?
-    step6:
-      text: '③ Rarer but lower level: you take its rarity and lose 1 level per rarity point gained, never dropping below its level. Example: yours is rarity 10 level 30, it is rarity 15 level 10. Result: rarity 15, level 25.'
-      responses:
-        back: Back
-        next: Next
-    step7:
-      text: "Rarity caps at 100: once maxed, a duplicate gives nothing (except a shiny you lack). During the anomaly the cap rises to 200 and the level loss is divided by 5. The capture button's tooltip reminds you of all this!"
-      responses:
-        back: Back
-        next: Next
-    step8:
-      text: Some Shlagémons can link their rarity to their level. That’s a rare ability found in a few Shlagémons—like your {starter}! In the meantime, take this Super Shlagéball!
+      text: "Rarity caps at 100 (200 during the anomaly, with level loss divided by 5). Once maxed, a duplicate gives nothing, except a shiny you lack. The capture button's tooltip reminds you of all this before you throw. Some Shlagémons, like your {starter}, link their rarity to their level. Take this Super Shlagéball!"
       responses:
         back: Back
         valid: Thanks, Professor!

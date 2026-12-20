@@ -6,6 +6,7 @@ fr:
   shinyNo: 'Shiny : non'
   rarity: 'Rareté {n}'
   rarityMax: 'Rareté {n} (maximale)'
+  after: 'Si tu le captures : rareté {r0} → {r1}, niv. {l0} → {l1}'
   notOwned: Jamais capturé
   notOwnedHint: Nouvelle espèce pour ton Shlagédex
 en:
@@ -16,5 +17,6 @@ en:
   shinyNo: 'Shiny: no'
   rarity: 'Rarity {n}'
   rarityMax: 'Rarity {n} (max)'
+  after: 'If you catch it: rarity {r0} → {r1}, lvl {l0} → {l1}'
   notOwned: Never caught
   notOwnedHint: New species for your Shlagedex

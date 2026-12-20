@@ -75,5 +75,5 @@ onUnmounted(cancel)
 </script>
 
 <template>
-  <span>{{ display }}</span>
+  <span class="whitespace-pre-line">{{ display }}</span>
 </template>

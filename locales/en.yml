@@ -558,19 +558,23 @@ components:
     DuplicateRarityDialog:
       steps:
         step1:
-          text: Looks like you’ve captured a Shlagémon you already own.
+          text: Looks like a duplicate! Capturing a Shlagémon you already own raises its rarity, the true strength of a Shlagémon. Levels depend on the opponent.
           responses:
-            next: Continue
+            next: Show me
         step2:
-          text: Keep in mind that rarity defines the true potential of a Shlagémon.
+          text: |-
+            ① Not rarer than yours: +1 rarity, level untouched.
+            ② Rarer and higher level: you take its rarity and its level. E.g. rarity 10 lvl 30 vs rarity 25 lvl 40: you become rarity 25, lvl 40.
+            ③ Rarer but lower level: you take its rarity and lose 1 level per point gained, never below its level. E.g. rarity 10 lvl 30 vs rarity 15 lvl 10: rarity 15, lvl 25.
           responses:
             back: Back
             next: Next
         step3:
-          text: The further you progress, the more rare Shlagémons you’ll encounter.
+          text: Rarity caps at 100 (200 during the anomaly, with level loss divided by 5). Once maxed, a duplicate gives nothing, except a shiny you lack. The capture button's tooltip reminds you of all this before you throw. Some Shlagémons, like your {starter}, link their rarity to their level. Take this Super Shlagéball!
           responses:
             back: Back
             next: Next
+            valid: Thanks, Professor!
         step4:
           text: "Capturing a duplicate raises your Shlagémon's rarity. Levels depend on the opponent: three cases."
           responses:
@@ -2381,6 +2385,7 @@ components:
       level: 'Yours: lvl {n}'
       notOwned: Never caught
       notOwnedHint: New species for your Shlagedex
+      after: 'If you catch it: rarity {r0} → {r1}, lvl {l0} → {l1}'
     TypeIcon:
       weakTo: Weak to
       resists: Resists
@@ -4628,7 +4633,7 @@ components:
   couch:
     Room:
       sceneLabel: The couch in front of the TV
-      zap: 'Change channel (currently {channel})'
+      zap: Change channel (currently {channel})
       channels:
         reality: Cassos Academy
         weird: Channel 13½

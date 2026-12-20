@@ -19,7 +19,7 @@ const starterName = computed(() => {
     : ''
 })
 
-const LAST = 8
+const LAST = 3
 const dialogTree = computed<DialogNode[]>(() => Array.from({ length: LAST }, (_, i) => {
   const n = i + 1
   const key = `components.dialog.DuplicateRarityDialog.steps.step${n}`

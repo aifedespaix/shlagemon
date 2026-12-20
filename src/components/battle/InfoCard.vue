@@ -13,7 +13,7 @@ export type InfoCardBarKind = 'xp' | 'none'
 /** Possession de l'espèce affichée : meilleur exemplaire du Shlagédex, ou jamais capturée. */
 export type InfoCardOwnership
   = | { owned: false }
-    | { owned: true, shiny: boolean, rarity: number, level: number, count: number }
+    | { owned: true, shiny: boolean, rarity: number, level: number, count: number, after?: { rarity: number, level: number } }
 
 const props = withDefaults(defineProps<{
   /** Côté de la carte : couleur de jauge et alignement. */
