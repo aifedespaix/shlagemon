@@ -4,6 +4,7 @@ import { DivIcon } from 'leaflet'
 import { computed, watch } from 'vue'
 import { useZoneCompletion } from '~/composables/useZoneCompletion'
 import { i18n } from '~/modules/i18n'
+import { useAnomalyStore } from '~/stores/anomaly'
 import { useShlagedexStore } from '~/stores/shlagedex'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
@@ -44,7 +45,7 @@ function escapeHtml(value: string): string {
 }
 
 /** One thin segment per species of the zone, filled up to `count`. */
-function segments(count: number, total: number, kind: 'c' | 's' | 'g'): string {
+function segments(count: number, total: number, kind: 'c' | 's' | 'g' | 'u' | 'x'): string {
   let html = '<span class="zt-segs">'
   for (let i = 0; i < total; i++) {
     html += `<i class="${i < count
@@ -89,7 +90,8 @@ export function useMapMarkers(map: LeafletMap) {
   ) {
     const t = (key: string, params?: Record<string, unknown>) => i18n.global.t(key, params ?? {})
     const completion = useZoneCompletion(zone)
-    const { total, capturedCount, shinyCount, maxRarityCount, hasKing, kingDefeated, arenaCompleted } = completion
+    const { total, capturedCount, shinyCount, maxRarityCount, ultraCount, rarity200Count, hasKing, kingDefeated, arenaCompleted } = completion
+    const anomaly = useAnomalyStore()
     const visit = useZoneVisitStore()
     const visited = computed(() => !!visit.visited[zone.id])
     const wild = zone.type === 'sauvage'
@@ -133,7 +135,12 @@ export function useMapMarkers(map: LeafletMap) {
             : ''
         below = `<div class="zm-chip"><span class="zm-n ${num}">${capturedCount.value}/${total.value}</span>`
           + `<span class="zm-st ${levelOf(shinyCount.value, total.value)}">&#9733;</span>`
-          + `<span class="zm-h ${levelOf(maxRarityCount.value, total.value)}">100</span></div>`
+          + `<span class="zm-h ${levelOf(maxRarityCount.value, total.value)}">100</span>${
+            anomaly.active
+              ? `<span class="zm-u ${levelOf(ultraCount.value, total.value)}">&#10022;</span>`
+              + `<span class="zm-h ${levelOf(rarity200Count.value, total.value)}">200</span>`
+              : ''
+          }</div>`
       }
       else if (zone.type === 'village' && zone.pois.arena) {
         const style = arenaCompleted.value
@@ -191,6 +198,10 @@ export function useMapMarkers(map: LeafletMap) {
           ? '<i class="s">★</i>'
           : ''}${mon.rarity >= 100
           ? '<i>100</i>'
+          : ''}${anomaly.active && mon.ultraUnlocked
+          ? '<i class="u">✦</i>'
+          : ''}${anomaly.active && mon.rarity >= 200
+          ? '<i class="r">200</i>'
           : ''}</span>`
         return `<li class="zt-mon${hide}" style="--zt-c:${color}" title="${name}"><span class="zt-img ${mon.isShiny
           ? 'shlagemon-image--shiny'
@@ -226,7 +237,7 @@ export function useMapMarkers(map: LeafletMap) {
         return html
       }
       if (wild && total.value > 0) {
-        const rows: [string, number, 'c' | 's' | 'g'][] = [
+        const rows: [string, number, 'c' | 's' | 'g' | 'u' | 'x'][] = [
           [
             t('components.leaflet.map.captured'),
             capturedCount.value,
@@ -243,6 +254,20 @@ export function useMapMarkers(map: LeafletMap) {
             'g',
           ],
         ]
+        if (anomaly.active) {
+          rows.push(
+            [
+              t('components.leaflet.map.ultra'),
+              ultraCount.value,
+              'u',
+            ],
+            [
+              t('components.leaflet.map.rarity200'),
+              rarity200Count.value,
+              'x',
+            ],
+          )
+        }
         rows.forEach(([label, count, kind]) => {
           html += `<div class="zt-row"><span>${escapeHtml(label)}</span><span>${count}/${total.value}</span></div>${segments(count, total.value, kind)}`
         })
@@ -300,6 +325,9 @@ export function useMapMarkers(map: LeafletMap) {
       capturedCount,
       shinyCount,
       maxRarityCount,
+      ultraCount,
+      rarity200Count,
+      () => anomaly.active,
       kingDefeated,
       arenaCompleted,
       visited,

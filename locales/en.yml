@@ -1759,6 +1759,7 @@ components:
       skipLabel: Skip the trip
       go: Go there
       zoneInfo: Zone info
+      closeCard: Close zone card
       goHint: Double click, right click or long press to go straight there
     Casino:
       title: Paume Casino
@@ -2587,6 +2588,8 @@ components:
       captured: Captured
       shiny: Shiny
       rarity: Rarity 100
+      ultra: Ultra shiny
+      rarity200: Rarity 200
       kingDone: King defeated
       kingTodo: King to beat
       arenaDone: Arena cleared
@@ -2608,6 +2611,8 @@ components:
         perfect: All at rarity 100
         shiny: Shiny, empty / partial / full
         rarity: Rarity 100, empty / partial / full
+        ultra: Ultra shiny, empty / partial / full
+        rarity200: Rarity 200, empty / partial / full
         locked: Locked zone
         next: Next step
       zoneMons: Shlagémons of the zone

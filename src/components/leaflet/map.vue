@@ -28,6 +28,7 @@ const emit = defineEmits<{
   (e: 'preview', preview: { id: ZoneId, html: string, locked: boolean } | null): void
 }>()
 
+const anomaly = useAnomalyStore()
 const { t } = useI18n()
 const legendOpen = ref(false)
 const { mapRef, map: leafletMap } = useLeafletMap()
@@ -308,6 +309,8 @@ onMounted(() => {
         <span class="map-legend__row"><i class="map-legend__ring" style="--c: #e8a800" />{{ t('components.leaflet.map.legend.perfect') }}</span>
         <span class="map-legend__row"><span class="map-legend__star">&#9733;</span>{{ t('components.leaflet.map.legend.shiny') }}</span>
         <span class="map-legend__row"><span class="map-legend__h">100</span>{{ t('components.leaflet.map.legend.rarity') }}</span>
+        <span v-if="anomaly.active" class="map-legend__row"><span class="map-legend__star" style="color: #d946ef">&#10022;</span>{{ t('components.leaflet.map.legend.ultra') }}</span>
+        <span v-if="anomaly.active" class="map-legend__row"><span class="map-legend__h">200</span>{{ t('components.leaflet.map.legend.rarity200') }}</span>
         <span class="map-legend__row"><span class="i-carbon:locked text-sm" aria-hidden="true" />{{ t('components.leaflet.map.legend.locked') }}</span>
         <span class="map-legend__row"><span class="map-legend__dots" aria-hidden="true" />{{ t('components.leaflet.map.legend.next') }}</span>
       </div>
@@ -461,6 +464,18 @@ html.dark .zm .zm-lock {
 }
 .zm-st.all {
   color: #e8a800;
+}
+.zm-u {
+  font-size: 10px;
+}
+.zm-u.none {
+  color: var(--zm-star-none);
+}
+.zm-u.some {
+  color: #a855f7;
+}
+.zm-u.all {
+  color: #d946ef;
 }
 .zm-h {
   padding: 0 3px;
@@ -639,6 +654,12 @@ html.dark .zm .zm-lock {
 }
 .zt-segs i.on.s {
   background: linear-gradient(90deg, #f472b6, #fbbf24, #34d399, #60a5fa);
+}
+.zt-segs i.on.u {
+  background: #d946ef;
+}
+.zt-segs i.on.x {
+  background: #ec4899;
 }
 .zt-segs i.on.g {
   background: #e8a800;

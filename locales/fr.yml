@@ -1766,6 +1766,7 @@ components:
       skipLabel: Passer le voyage
       go: Y aller
       zoneInfo: Infos de la zone
+      closeCard: Fermer la fiche de zone
       goHint: 'Double clic, clic droit ou appui long : y aller direct'
     Casino:
       title: Casino de Paume
@@ -2594,6 +2595,8 @@ components:
       captured: Capturés
       shiny: Shiny
       rarity: Rareté 100
+      ultra: Ultra shiny
+      rarity200: Rareté 200
       kingDone: Roi battu
       kingTodo: Roi à affronter
       arenaDone: Arène terminée
@@ -2615,6 +2618,8 @@ components:
         perfect: Tout en rareté 100
         shiny: Shiny, vide / partiel / plein
         rarity: Rareté 100, vide / partiel / plein
+        ultra: Ultra shiny, vide / partiel / plein
+        rarity200: Rareté 200, vide / partiel / plein
         locked: Zone verrouillée
         next: Prochaine étape
       zoneMons: Shlagémons de la zone

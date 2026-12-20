@@ -103,6 +103,7 @@ useResizeObserver(root, ([entry]) => {
       <LeafletMap ref="mapRef" @select="onSelect" @preview="preview = $event" />
       <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
+        <UiCloseButton class="zone-card__close" :label="t('components.panel.Map.closeCard')" @click="preview = null" />
         <div class="zone-card__info" v-html="preview.html" />
         <ZoneFavoritePicker v-if="!preview.locked && zoneFavorites.supportsFavorite(preview.id)" :zone-id="preview.id" />
         <div v-if="!preview.locked" class="zone-card__foot">
@@ -143,6 +144,16 @@ useResizeObserver(root, ([entry]) => {
 </template>
 
 <style scoped>
+.zone-card__close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 1;
+  margin: 0 !important;
+}
+.zone-card :deep(.zt-head) {
+  padding-right: 2.5rem;
+}
 .zone-card {
   position: absolute;
   z-index: 1000;
@@ -243,6 +254,12 @@ useResizeObserver(root, ([entry]) => {
   font-style: normal;
   font-weight: 800;
   line-height: 1;
+}
+.zone-card__info :deep(.zt-bd i.u) {
+  color: #c026d3;
+}
+.zone-card__info :deep(.zt-bd i.r) {
+  color: #db2777;
 }
 .zone-card__info :deep(.zt-bd i.s) {
   color: #b07800;

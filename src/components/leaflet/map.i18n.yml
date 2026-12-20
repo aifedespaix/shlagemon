@@ -5,6 +5,8 @@ fr:
   zoneMons: Shlagémons de la zone
   shiny: Shiny
   rarity: Rareté 100
+  ultra: Ultra shiny
+  rarity200: Rareté 200
   kingDone: Roi battu
   kingTodo: Roi à affronter
   arenaDone: Arène terminée
@@ -26,6 +28,8 @@ fr:
     perfect: Tout en rareté 100
     shiny: Shiny, vide / partiel / plein
     rarity: Rareté 100, vide / partiel / plein
+    ultra: Ultra shiny, vide / partiel / plein
+    rarity200: Rareté 200, vide / partiel / plein
     locked: Zone verrouillée
     next: Prochaine étape
 en:
@@ -35,6 +39,8 @@ en:
   zoneMons: Shlagémons of the zone
   shiny: Shiny
   rarity: Rarity 100
+  ultra: Ultra shiny
+  rarity200: Rarity 200
   kingDone: King defeated
   kingTodo: King to beat
   arenaDone: Arena cleared
@@ -56,5 +62,7 @@ en:
     perfect: All at rarity 100
     shiny: Shiny, empty / partial / full
     rarity: Rarity 100, empty / partial / full
+    ultra: Ultra shiny, empty / partial / full
+    rarity200: Rarity 200, empty / partial / full
     locked: Locked zone
     next: Next step

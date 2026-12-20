@@ -6,6 +6,7 @@ fr:
   go: Y aller
   goHint: 'Double clic, clic droit ou appui long : y aller direct'
   zoneInfo: Infos de la zone
+  closeCard: Fermer la fiche de zone
 en:
   travelling: 'Trip: {from} to {to}'
   paused: Fight paused
@@ -14,3 +15,4 @@ en:
   go: Go there
   goHint: Double click, right click or long press to go straight there
   zoneInfo: Zone info
+  closeCard: Close zone card

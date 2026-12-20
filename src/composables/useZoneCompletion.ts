@@ -58,6 +58,16 @@ export function useZoneCompletion(zone: Zone) {
     .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.rarity >= 100))
     .length)
 
+  /** Species of the zone owned in ultra shiny form (anomaly only). */
+  const ultraCount = computed(() => (zone.shlagemons ?? [])
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.ultraUnlocked === true))
+    .length)
+
+  /** Species of the zone owned at rarity 200 (anomaly only). */
+  const rarity200Count = computed(() => (zone.shlagemons ?? [])
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.rarity >= 200))
+    .length)
+
   const hasKing = computed(() => (zone.type === 'sauvage'
     ? zone.hasKing !== false
     : !!zone.pois.king))
@@ -71,6 +81,8 @@ export function useZoneCompletion(zone: Zone) {
     capturedCount,
     shinyCount,
     maxRarityCount,
+    ultraCount,
+    rarity200Count,
     allCaptured,
     perfectZone,
     allShiny,
