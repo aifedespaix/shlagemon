@@ -392,7 +392,7 @@ const totalDollars = computed(() => {
 .dock {
   background: linear-gradient(to top, var(--sc-panel-bg, rgb(255 255 255 / 0.95)) 65%, transparent);
 }
-:global(.dark) .dock {
+:global(.dark .dock) {
   background: linear-gradient(to top, rgb(17 24 39 / 0.95) 65%, transparent);
 }
 .swap-on {

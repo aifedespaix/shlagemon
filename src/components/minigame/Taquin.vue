@@ -234,7 +234,7 @@ function faceStyle(id: number) {
   font-size: 1.125rem;
   font-weight: 800;
 }
-:global(.dark) .stat {
+:global(.dark .stat) {
   color: rgb(156 163 175);
 }
 .tool {
@@ -258,10 +258,10 @@ function faceStyle(id: number) {
 .tool:disabled {
   opacity: 0.4;
 }
-:global(.dark) .tool {
+:global(.dark .tool) {
   background: rgb(255 255 255 / 0.1);
 }
-:global(.dark) .tool:hover:not(:disabled) {
+:global(.dark .tool:hover:not(:disabled)) {
   background: rgb(255 255 255 / 0.18);
 }
 .tool:focus-visible,
@@ -303,7 +303,7 @@ function faceStyle(id: number) {
     box-shadow 0.2s,
     filter 0.2s;
 }
-:global(.dark) .face {
+:global(.dark .face) {
   background-color: #3a4150;
 }
 .tile:active .face {

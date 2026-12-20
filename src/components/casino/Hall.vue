@@ -257,7 +257,7 @@ const short = (room: CasinoRoom, chips: number) => (ROOM_MIN_CHIPS[room] ?? 0) >
   text-transform: uppercase;
   color: #8a6a00;
 }
-:global(.dark) .section {
+:global(.dark .section) {
   color: #e6c86a;
 }
 .resume {
@@ -329,7 +329,7 @@ const short = (room: CasinoRoom, chips: number) => (ROOM_MIN_CHIPS[room] ?? 0) >
   color: #1b1f27;
   transition: transform 0.12s;
 }
-:global(.dark) .svc {
+:global(.dark .svc) {
   background: #1f2937;
   border-color: #374151;
   color: #e5e7eb;

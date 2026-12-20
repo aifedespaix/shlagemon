@@ -220,10 +220,10 @@ watch(() => modal.isVisible, (v) => {
   background: rgb(236 72 153 / 0.2);
   color: rgb(190 24 93);
 }
-:global(.dark) .badge--on.badge--ultra {
+:global(.dark .badge--on.badge--ultra) {
   color: rgb(240 171 252);
 }
-:global(.dark) .badge--on.badge--max200 {
+:global(.dark .badge--on.badge--max200) {
   color: rgb(249 168 212);
 }
 .summary {
@@ -247,7 +247,7 @@ watch(() => modal.isVisible, (v) => {
   text-align: center;
   color: rgb(21 128 61);
 }
-:global(.dark) .done {
+:global(.dark .done) {
   color: rgb(134 239 172);
 }
 .stat {
@@ -366,13 +366,13 @@ watch(() => modal.isVisible, (v) => {
   background: rgb(139 92 246 / 0.2);
   color: rgb(109 40 217);
 }
-:global(.dark) .badge--on.badge--captured {
+:global(.dark .badge--on.badge--captured) {
   color: rgb(134 239 172);
 }
-:global(.dark) .badge--on.badge--shiny {
+:global(.dark .badge--on.badge--shiny) {
   color: rgb(252 211 77);
 }
-:global(.dark) .badge--on.badge--max {
+:global(.dark .badge--on.badge--max) {
   color: rgb(196 181 253);
 }
 .empty {

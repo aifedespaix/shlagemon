@@ -111,7 +111,7 @@ const puffs = Array.from({ length: 9 }, (_, i) => ({
   border-left-width: 8px;
   animation: card 3.2s ease both;
 }
-:global(.dark) .odor-card {
+:global(.dark .odor-card) {
   --color-bg: #1f2937;
   --color-text: #f9fafb;
 }
@@ -137,7 +137,7 @@ const puffs = Array.from({ length: 9 }, (_, i) => ({
     opacity: 0;
   }
 }
-:global(.reduce-motion) .odor-card {
+:global(.reduce-motion .odor-card) {
   animation: card-fade 2.8s ease both;
 }
 @keyframes card-fade {

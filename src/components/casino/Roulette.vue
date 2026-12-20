@@ -402,7 +402,7 @@ function numCls(n: string) {
   margin-inline: -0.25rem;
   padding-inline: 0.25rem;
 }
-:global(.dark) .dock-r {
+:global(.dark .dock-r) {
   background: rgb(17 24 39 / 0.97);
 }
 @media (min-width: 1024px) {

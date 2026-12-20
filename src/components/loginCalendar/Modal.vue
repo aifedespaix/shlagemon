@@ -332,7 +332,7 @@ onBeforeUnmount(() => timers.splice(0).forEach(clearTimeout))
 .lc-flame {
   color: #ea580c;
 }
-:global(.dark) .lc-flame {
+:global(.dark .lc-flame) {
   color: #fb923c;
 }
 
