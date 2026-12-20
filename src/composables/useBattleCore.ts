@@ -15,6 +15,9 @@ export interface BattleCoreOptions {
 export function useBattleCore(options: BattleCoreOptions) {
   const battle = useBattleStore()
   const travel = useZoneTravelStore()
+  const evolution = useEvolutionStore()
+  /** Un seul démarrage différé à la fois (le dernier demandé gagne). */
+  let startToken = 0
   const dex = useShlagedexStore()
   const audio = useAudioStore()
   const manualAttack = useManualAttackStatsStore()
@@ -91,6 +94,16 @@ export function useBattleCore(options: BattleCoreOptions) {
   }
 
   function startBattle(existing?: DexShlagemon | null) {
+    // Évolution ou scène à l'écran : le prochain combat attend la fin.
+    const token = ++startToken
+    if (evolution.blocking) {
+      stopInterval()
+      void evolution.waitCalm().then(() => {
+        if (token === startToken)
+          startBattle(existing)
+      })
+      return
+    }
     const active = dex.activeShlagemon
     enemy.value = existing || options.createEnemy()
     if (!enemy.value || !active)
@@ -108,7 +121,7 @@ export function useBattleCore(options: BattleCoreOptions) {
   }
 
   function attack() {
-    if (travel.active || !battleActive.value || !enemy.value || !dex.activeShlagemon)
+    if (travel.active || evolution.blocking || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     // Manual click attacks intentionally bypass effectiveness toasts.
     battle.clickAttack(dex.activeShlagemon, enemy.value, clickModifiers())
@@ -131,7 +144,7 @@ export function useBattleCore(options: BattleCoreOptions) {
   /** One half-period of the loop: the current attacker strikes, then the turn passes. */
   function tick() {
     // The fight waits while the trip between zones is on screen.
-    if (travel.active || !battleActive.value || !enemy.value || !dex.activeShlagemon)
+    if (travel.active || evolution.blocking || !battleActive.value || !enemy.value || !dex.activeShlagemon)
       return false
     const attacker = nextAttacker
     nextAttacker = attacker === 'player'

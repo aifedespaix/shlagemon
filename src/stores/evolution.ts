@@ -37,6 +37,29 @@ export const useEvolutionStore = defineStore('evolution', () => {
   const heldCount = computed(() => held.value.length)
 
   /**
+   * Une évolution (question ou scène) ou une scène d'ultra shiny est à l'écran :
+   * le jeu se met en pause (pas de nouveau combat, pas d'attaque) pour ne rien
+   * rater, un shiny par exemple.
+   */
+  const blocking = computed(() => isVisible.value
+    || scene.value !== null
+    || useUltraSceneStore().current !== null)
+
+  /** Se résout quand plus rien ne bloque (tout de suite si c'est déjà le cas). */
+  function waitCalm(): Promise<void> {
+    if (!blocking.value)
+      return Promise.resolve()
+    return new Promise((resolve) => {
+      const stop = watch(blocking, (b) => {
+        if (!b) {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+
+  /**
    * Un moment où l'on n'interrompt pas le joueur : combat de dresseur, arène,
    * mini-jeu, dialogue. Le panneau « battle » (zone sauvage) reste affiché en
    * permanence pendant l'enchaînement des combats : il ne compte pas, sinon
@@ -172,6 +195,8 @@ export const useEvolutionStore = defineStore('evolution', () => {
     scene,
     endScene,
     heldCount,
+    blocking,
+    waitCalm,
     holdIfBusy,
     accept,
     reject,

@@ -272,7 +272,7 @@ onBeforeUnmount(() => clearParticles())
 .evolution-scene {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: 100dvh;
   max-height: none;
@@ -303,7 +303,7 @@ onBeforeUnmount(() => clearParticles())
 .evolution-scene__ring {
   position: absolute;
   left: 50%;
-  top: 42%;
+  top: 46%;
   width: min(60vw, 40dvh, 320px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -335,7 +335,8 @@ onBeforeUnmount(() => clearParticles())
   position: absolute;
   left: 0;
   right: 0;
-  top: 30%;
+  top: 46%;
+  translate: 0 -50%;
   height: 160px;
   background: #1c2140;
   display: flex;

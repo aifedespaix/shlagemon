@@ -103,6 +103,10 @@ function healShlagemon() {
 
 async function startBattle() {
   healShlagemon()
+  // Pas de nouvelle rencontre (ni de cri de shiny) tant qu'une évolution est à l'écran.
+  const evolution = useEvolutionStore()
+  if (evolution.blocking)
+    await evolution.waitCalm()
   enemy.value = createEnemy()
 }
 

@@ -322,7 +322,7 @@ onBeforeUnmount(() => clearExtras())
 .ultra-scene {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: 100dvh;
   max-height: none;
