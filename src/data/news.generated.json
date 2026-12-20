@@ -1,5 +1,49 @@
 [
   {
+    "hash": "98876445",
+    "date": "2026-12-20",
+    "kind": "fix",
+    "fr": {
+      "title": "Ferme la fiche de l'adversaire quand il meurt",
+      "text": "Est capturé ou remplacé."
+    }
+  },
+  {
+    "hash": "0ae8d54e",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Bruitage dédié à l'ultra shiny",
+      "text": "L'ultra compte aussi comme shiny (zones, succès, dex, filtres, Croa)."
+    }
+  },
+  {
+    "hash": "8e46e099",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Nouveautés générées automatiquement depuis les commits (feat/fix, trailer News:)"
+    }
+  },
+  {
+    "hash": "f99afce0",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Récap du village sur sa fiche",
+      "text": "Porte carrée sans nom à côté de « Y aller », conseil de types et prédilection sur une ligne."
+    }
+  },
+  {
+    "hash": "f52b5e19",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "5 musiques d'accueil tirées au hasard sur la home",
+      "text": "Coupées au lancement de la partie."
+    }
+  },
+  {
     "hash": "680d0613",
     "date": "2026-12-20",
     "kind": "feat",
