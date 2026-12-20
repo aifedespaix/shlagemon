@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { shlagpurForCapture, shlagpurForKill } from './anomalyReward'
+import { shlagpurForCapture, shlagpurForKill, shlagpurForTrainer } from './anomalyReward'
 
 describe('anomalyReward', () => {
   it('ne donne rien sous le niveau 100', () => {
@@ -23,5 +23,12 @@ describe('anomalyReward', () => {
 
   it('un ultra shiny rapporte cinq fois plus', () => {
     expect(shlagpurForKill(200, 200, 0, false, true)).toBe(40)
+  })
+
+  it('un dresseur vaut au moins 100 combats sauvages, un roi au moins 300', () => {
+    expect(shlagpurForTrainer(2, false)).toBe(300)
+    expect(shlagpurForTrainer(5, false)).toBe(600)
+    expect(shlagpurForTrainer(3, true)).toBe(900)
+    expect(shlagpurForTrainer(2, false, 50)).toBe(450)
   })
 })

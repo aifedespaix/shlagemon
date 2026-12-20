@@ -268,6 +268,7 @@ components:
       ambushFight: Se battre
       ambushFlee: Fuir
       ambushReward: +{n} Schlags purs arrachés au noyau.
+      trainerPur: +{n} Schlags purs
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -4494,10 +4495,6 @@ components:
       balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
       reset: Réinitialiser
       done: Terminé
-    Button:
-      label: Croa de l'espace
-      on: actif
-      off: éteint
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

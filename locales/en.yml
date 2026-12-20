@@ -264,6 +264,7 @@ components:
       ambushFight: Fight
       ambushFlee: Run away
       ambushReward: +{n} Pure Schlags torn from the core.
+      trainerPur: +{n} Pure Schlags
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -4487,10 +4488,6 @@ components:
       balls: Above level 150 it only uses the Master Shlagéball.
       reset: Reset
       done: Done
-    Button:
-      label: Space Croak
-      on: active
-      off: off
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

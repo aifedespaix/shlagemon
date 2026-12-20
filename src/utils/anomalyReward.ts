@@ -31,3 +31,31 @@ export function shlagpurForCapture(lvl: number, rarity: number, bonusPct = 0, fa
     ? 0
     : kill * SHLAGPUR_CAPTURE_FACTOR
 }
+
+/**
+ * Schlags purs moyens d'un combat sauvage d'anomalie (niveaux 1-200, moitié
+ * ciblés sur le joueur, 0 sous le niveau 100) : environ 3, Fach'Hour et
+ * embuscades comprises. Sert d'étalon aux dresseurs.
+ */
+export const WILD_AVG_SHLAGPUR = 3
+/** Combats sauvages valus par Shlagémon d'un dresseur ordinaire (100 au minimum). */
+export const TRAINER_FIGHTS_PER_MON = 40
+export const TRAINER_MIN_FIGHTS = 100
+/** Idem pour un roi de zone (300 au minimum). */
+export const KING_FIGHTS_PER_MON = 100
+export const KING_MIN_FIGHTS = 300
+
+/**
+ * Schlags purs offerts par un dresseur battu en anomalie : l'équivalent de
+ * 100 combats sauvages et plus (ordinaire), 300 et plus (roi).
+ *
+ * @param teamSize - Nombre de Shlagémons de l'équipe adverse.
+ * @param isKing - Roi de zone.
+ * @param bonusPct - Bonus de Résistance, en %.
+ */
+export function shlagpurForTrainer(teamSize: number, isKing: boolean, bonusPct = 0): number {
+  const fights = isKing
+    ? Math.max(KING_MIN_FIGHTS, teamSize * KING_FIGHTS_PER_MON)
+    : Math.max(TRAINER_MIN_FIGHTS, teamSize * TRAINER_FIGHTS_PER_MON)
+  return Math.round(fights * WILD_AVG_SHLAGPUR * (1 + bonusPct / 100))
+}

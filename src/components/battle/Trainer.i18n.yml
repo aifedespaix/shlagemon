@@ -2,6 +2,7 @@ fr:
   ambushFight: Se battre
   ambushFlee: Fuir
   ambushReward: '+{n} Schlags purs arrachés au noyau.'
+  trainerPur: '+{n} Schlags purs'
   startBattle: Démarrer le combat
   quit: Abandonner
   duoMissing: 'Duo imposé : choisis un partenaire de niveau {lvl} ou plus dans le rapport d''espionnage.'
@@ -22,6 +23,7 @@ en:
   ambushFight: Fight
   ambushFlee: Run away
   ambushReward: '+{n} Pure Schlags torn from the core.'
+  trainerPur: '+{n} Pure Schlags'
   startBattle: Start battle
   quit: Surrender
   duoMissing: 'Duo required: pick a partner of level {lvl} or more in the scouting report.'

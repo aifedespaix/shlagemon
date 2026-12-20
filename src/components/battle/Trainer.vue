@@ -6,8 +6,10 @@ import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { AMBUSH_FIRST_BOX_TIER, ambushShlagpur, createAmbushRoster } from '~/utils/ambush'
+import { shlagpurForTrainer } from '~/utils/anomalyReward'
 import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
 import { isFachHour } from '~/utils/fachHour'
+import { formatCompact } from '~/utils/formatCompact'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
@@ -40,6 +42,8 @@ const isZoneKing = computed(() => trainer.value?.id.startsWith('king-'))
 const isAmbush = computed(() => Boolean(trainer.value?.ambush))
 /** Schlags purs gagnés par cette attaque (annoncés dans le dialogue de fin). */
 const ambushPur = ref(0)
+/** Schlags purs offerts par un dresseur ordinaire ou un roi battu en anomalie. */
+const trainerPur = ref(0)
 const kingLabel = computed(() =>
   trainer.value?.character.gender === 'female'
     ? t('components.battle.Trainer.queen')
@@ -141,8 +145,12 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         text: isAmbush.value
           ? t('components.battle.Trainer.ambushReward', { n: ambushPur.value })
           : t('components.battle.Trainer.reward', {
-              amount: fmt(trainer.value.reward),
-            }),
+            amount: fmt(trainer.value.reward),
+          }) + (trainerPur.value > 0
+            ? ` ${t('components.battle.Trainer.trainerPur', {
+              n: formatCompact(trainerPur.value),
+            })}`
+            : ''),
         responses: wonBoxes.value.length
           ? [
               {
@@ -275,6 +283,7 @@ watch(trainer, (t) => {
     result.value = 'none'
     wonBoxes.value = []
     ambushPur.value = 0
+    trainerPur.value = 0
     kingPotion.reset()
   }
 })
@@ -324,10 +333,17 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
     }
     const finished = nextBattle()
     if (finished) {
-      if (isAmbush.value)
+      if (isAmbush.value) {
         settleAmbush()
-      else if (trainer.value)
+      }
+      else if (trainer.value) {
         progress.defeatKing(zone.current.id)
+        if (anomaly.active) {
+          const gain = shlagpurForTrainer(roster.value.length, Boolean(isZoneKing.value), resistance.shlagpurPct)
+          trainerPur.value = gain
+          game.addShlagpur(gain)
+        }
+      }
       if (isZoneKing.value && zone.current.type === 'sauvage')
         wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
       result.value = 'win'
