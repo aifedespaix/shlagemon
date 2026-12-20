@@ -10,6 +10,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { useWildLevelStore } from '~/stores/wildLevel'
+import { duplicateLevelChange } from '~/utils/captureInterest'
 import {
   applyCurrentStats,
   applyStats,
@@ -55,7 +56,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     return Math.floor(gain * anomaly.levelLossPerRarity)
   }
 
-  function rarityToastMessage(name: I18nKey, rarityGain: number, levelLoss: number) {
+  function rarityToastMessage(name: I18nKey, rarityGain: number, levelLoss: number, levelGain = 0) {
+    if (levelLoss <= 0 && levelGain > 0) {
+      return i18n.global.t('stores.shlagedex.rarityAndLevelGained', {
+        name: i18n.global.t(name),
+        rarityGain,
+        levelGain,
+        point: i18n.global.t('stores.shlagedex.point', rarityGain),
+        level: i18n.global.t('stores.shlagedex.level', levelGain),
+      })
+    }
     if (levelLoss <= 0) {
       return i18n.global.t('stores.shlagedex.rarityGained', {
         name: i18n.global.t(name),
@@ -955,6 +965,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         return existing
       }
       const before = existing.rarity
+      const levelBefore = existing.lvl
       existing.captureCount += 1
       let rarityGain = 1
       // Doublon pas plus rare que le nôtre : +1 de rareté, aucune perte de niveau (farm vers la rareté max).
@@ -969,8 +980,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         }
         else {
           // Le nôtre est plus haut mais le capturé est plus rare : malus de niveau, plancher = niveau du capturé.
-          levelLoss = rarityLevelLoss(rarityGain)
-          newLevel = Math.max(enemy.lvl, existing.lvl - levelLoss)
+          newLevel = existing.lvl + duplicateLevelChange(existing.lvl, enemy.lvl, true, rarityGain, anomaly.levelLossPerRarity)
           levelLoss = existing.lvl - newLevel
         }
       }
@@ -986,7 +996,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       applyCurrentStats(existing)
       existing.hpCurrent = maxHp(existing)
       updateHighestLevel(existing)
-      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss), { category: 'shlagemon', level: 1 })
+      toast(rarityToastMessage(existing.base.name, rarityGain, levelLoss, Math.max(0, existing.lvl - levelBefore)), { category: 'shlagemon', level: 1 })
       return existing
     }
     const captured: DexShlagemon = {

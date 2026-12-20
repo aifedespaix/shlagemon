@@ -1,5 +1,5 @@
 import type { DexShlagemon } from '~/type/shlagemon'
-import { BASE_MAX_RARITY } from '~/constants/progression'
+import { BASE_MAX_RARITY, RARITY_LEVEL_LOSS_BASE } from '~/constants/progression'
 
 /** Pourquoi capturer cet ennemi vaut le coup, du plus précieux au moins précieux. */
 export type CaptureInterest = 'shiny' | 'new' | 'rarity'
@@ -28,12 +28,13 @@ export function getCaptureInterest(enemy: DexShlagemon, owned: readonly DexShlag
 
 /**
  * Ce qu'apporte la capture d'un doublon, selon les règles de `captureEnemy` :
- * - `rarity` : la rareté monte de `gain` et l'exemplaire possédé perd autant de niveaux ;
+ * - `rarity` : la rareté monte de `gain` ; `levelDelta` est la variation de niveau de l'exemplaire
+ *   possédé (positive s'il reprend le niveau d'un ennemi plus haut, négative sinon, nulle pour un doublon pas plus rare) ;
  * - `shiny` : rareté déjà maximale, mais la capture ajoute le shiny ;
  * - `max` : rareté déjà maximale, la capture n'apporte rien.
  */
 export type DuplicateOutcome
-  = | { kind: 'rarity', gain: number }
+  = | { kind: 'rarity', gain: number, levelDelta: number }
     | { kind: 'shiny' }
     | { kind: 'max' }
 
@@ -42,7 +43,7 @@ export type DuplicateOutcome
  * l'espèce n'est pas possédée (première capture) ou si l'ennemi est un
  * légendaire fusionné à part.
  */
-export function getDuplicateOutcome(enemy: DexShlagemon, owned: readonly DexShlagemon[], maxRarity = BASE_MAX_RARITY): DuplicateOutcome | null {
+export function getDuplicateOutcome(enemy: DexShlagemon, owned: readonly DexShlagemon[], maxRarity = BASE_MAX_RARITY, lossPerRarity = RARITY_LEVEL_LOSS_BASE): DuplicateOutcome | null {
   const existing = owned.find(mon => mon.base.id === enemy.base.id)
   if (!existing)
     return null
@@ -54,5 +55,25 @@ export function getDuplicateOutcome(enemy: DexShlagemon, owned: readonly DexShla
       : { kind: 'max' }
   }
   const gain = Math.min(maxRarity - existing.rarity, Math.max(1, enemy.rarity - existing.rarity))
-  return { kind: 'rarity', gain }
+  const rarer = enemy.rarity > existing.rarity
+  return {
+    kind: 'rarity',
+    gain,
+    levelDelta: duplicateLevelChange(existing.lvl, enemy.lvl, rarer, gain, lossPerRarity),
+  }
+}
+
+/**
+ * Variation de niveau de l'exemplaire possédé quand on capture un doublon.
+ * - doublon pas plus rare : le niveau ne bouge pas ;
+ * - plus rare et plus haut niveau que le nôtre : on reprend son niveau (gain) ;
+ * - plus rare mais plus bas niveau : on perd `floor(gain × lossPerRarity)` niveaux, sans descendre sous le sien.
+ */
+export function duplicateLevelChange(ownLvl: number, enemyLvl: number, rarer: boolean, gain: number, lossPerRarity: number): number {
+  if (!rarer)
+    return 0
+  if (enemyLvl >= ownLvl)
+    return enemyLvl - ownLvl
+  const newLevel = Math.max(enemyLvl, ownLvl - Math.floor(gain * lossPerRarity))
+  return newLevel - ownLvl
 }

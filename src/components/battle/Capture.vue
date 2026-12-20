@@ -72,7 +72,7 @@ const { ball, ballCount, chance, needsBadge, tooWeak, neededBall, interest, satu
 
 /** Effet d'une capture sur l'exemplaire déjà possédé (doublon), sinon null. */
 const duplicate = computed(() => props.enemy
-  ? getDuplicateOutcome(props.enemy, dex.shlagemons, anomaly.maxRarity)
+  ? getDuplicateOutcome(props.enemy, dex.shlagemons, anomaly.maxRarity, anomaly.levelLossPerRarity)
   : null)
 /** Rappel discret dans l'infobulle : ce que coûte ou rapporte un doublon. */
 const duplicateHint = computed(() => {
@@ -80,9 +80,10 @@ const duplicateHint = computed(() => {
   if (!outcome)
     return ''
   if (outcome.kind === 'rarity') {
-    const loss = Math.floor(outcome.gain * anomaly.levelLossPerRarity)
-    return loss > 0
-      ? t('components.battle.Capture.duplicate.rarity', { n: outcome.gain, loss })
+    if (outcome.levelDelta > 0)
+      return t('components.battle.Capture.duplicate.rarityUp', { n: outcome.gain, lvl: outcome.levelDelta })
+    return outcome.levelDelta < 0
+      ? t('components.battle.Capture.duplicate.rarity', { n: outcome.gain, loss: -outcome.levelDelta })
       : t('components.battle.Capture.duplicate.rarityFree', { n: outcome.gain })
   }
   return t(`components.battle.Capture.duplicate.${outcome.kind}`)

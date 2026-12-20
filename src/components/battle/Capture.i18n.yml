@@ -18,8 +18,9 @@ fr:
     wait: Patiente…
     owned: Déjà possédé
   duplicate:
-    rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {loss} niv.'
-    rarityFree: 'Déjà possédé : rareté +{n}, sans perte de niveau'
+    rarity: 'Déjà possédé : rareté +{n}, tu perds {loss} niv. (il est moins haut que toi)'
+    rarityUp: 'Déjà possédé : rareté +{n}, niveau +{lvl} (il est plus haut que toi)'
+    rarityFree: 'Déjà possédé : rareté +{n}, niveau inchangé'
     shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
     max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
   tip:
@@ -56,8 +57,9 @@ en:
     wait: Hold on…
     owned: Already owned
   duplicate:
-    rarity: 'Already owned: rarity +{n}, yours loses {loss} lvl'
-    rarityFree: 'Already owned: rarity +{n}, no level lost'
+    rarity: 'Already owned: rarity +{n}, you lose {loss} lvl (it is lower than you)'
+    rarityUp: 'Already owned: rarity +{n}, level +{lvl} (it is higher than you)'
+    rarityFree: 'Already owned: rarity +{n}, level unchanged'
     shiny: 'Already owned, max rarity: catching adds the shiny'
     max: 'Already owned, max rarity: catching gives nothing'
   tip:

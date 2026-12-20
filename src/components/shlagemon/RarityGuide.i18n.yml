@@ -10,7 +10,7 @@ fr:
     text: "Avec ta progression actuelle, les Shlagémons des rois ont une rareté entre {min} et {max}. Dans la nature, la rareté tombe au hasard jusqu'à {max}… et le plus souvent bien en dessous. Le plancher des rois, c'est le plafond de ta chance."
   farm:
     title: Comment gonfler la tienne
-    duplicates: 'Capture des doublons. Si le nouveau est plus rare, ton Shlagémon hérite de sa rareté (et perd autant de niveaux). Sinon il gagne quand même +1 de rareté, contre 1 niveau.'
+    duplicates: "Capture des doublons. Si le nouveau est plus rare, tu prends sa rareté, et son niveau s'il est plus haut que le tien ; s'il est plus bas, tu perds 1 niveau par point de rareté gagné (sans descendre sous le sien). S'il n'est pas plus rare : +1 de rareté, niveau intact."
     lowZones: "La rareté sauvage dépend de ta meilleure zone débloquée (jusqu'à {max}), pas de celle où tu traînes. Retourne dans une zone facile où ton costaud tue tout en un coup : même rareté possible, captures à la chaîne."
     multiExp: Mets tes Shlagémons fraîchement raréfiés dans le Multi-EXP, ils récupèrent leurs niveaux pendant qu'un autre fait le sale boulot.
     multiExpLocked: Les niveaux perdus se rattrapent vite. Et plus tard, le Multi-EXP les fera remonter sans même qu'ils combattent.
@@ -26,7 +26,7 @@ en:
     text: 'At your current progress, kings field Shlagémons with rarity between {min} and {max}. In the wild, rarity rolls randomly up to {max}… and usually lands far below. The kings'' floor is the ceiling of your luck.'
   farm:
     title: How to pump yours up
-    duplicates: 'Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.'
+    duplicates: 'Catch duplicates. If the new one is rarer, you take its rarity, plus its level if it is higher than yours; if it is lower, you lose 1 level per rarity point gained (never below its level). If it is not rarer: +1 rarity, level untouched.'
     lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
     multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
     multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.

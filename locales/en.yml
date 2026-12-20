@@ -178,10 +178,11 @@ components:
       tooWeak: 'Ball too weak for a lvl {level}: equip a {ball}'
       tooWeakGeneric: Ball too weak for this level, equip a stronger ball
       duplicate:
-        rarity: 'Already owned: rarity +{n}, yours loses {loss} lvl'
+        rarity: 'Already owned: rarity +{n}, you lose {loss} lvl (it is lower than you)'
         shiny: 'Already owned, max rarity: catching adds the shiny'
         max: 'Already owned, max rarity: catching gives nothing'
-        rarityFree: 'Already owned: rarity +{n}, no level lost'
+        rarityFree: 'Already owned: rarity +{n}, level unchanged'
+        rarityUp: 'Already owned: rarity +{n}, level +{lvl} (it is higher than you)'
       tip:
         capture: capture
         rarity: rarity
@@ -571,16 +572,27 @@ components:
             back: Back
             next: Next
         step4:
-          text: Capturing a duplicate lets you trade levels for rarity.
+          text: "Capturing a duplicate raises your Shlagémon's rarity. Levels depend on the opponent: three cases."
           responses:
             back: Back
-            next: Next
+            next: Show me
         step5:
-          text: If the one you catch is very rare, your Shlagémon will inherit its rarity. Otherwise, it’ll gain just one rarity point and lose a level.
+          text: '① Not rarer than yours: +1 rarity, your level stays. ② Rarer AND higher level: you take its rarity AND its level. Example: yours is rarity 10 level 30, it is rarity 25 level 40. Result: rarity 25, level 40.'
+          responses:
+            back: Back
+            next: And the last one?
+        step6:
+          text: '③ Rarer but lower level: you take its rarity and lose 1 level per rarity point gained, never dropping below its level. Example: yours is rarity 10 level 30, it is rarity 15 level 10. Result: rarity 15, level 25.'
+          responses:
+            back: Back
+            valid: Thanks, Professor!
+            next: Next
+        step7:
+          text: "Rarity caps at 100: once maxed, a duplicate gives nothing (except a shiny you lack). During the anomaly the cap rises to 200 and the level loss is divided by 5. The capture button's tooltip reminds you of all this!"
           responses:
             back: Back
             next: Next
-        step6:
+        step8:
           text: Some Shlagémons can link their rarity to their level. That’s a rare ability found in a few Shlagémons—like your {starter}! In the meantime, take this Super Shlagéball!
           responses:
             back: Back
@@ -2385,7 +2397,7 @@ components:
         text: At your current progress, kings field Shlagémons with rarity between {min} and {max}. In the wild, rarity rolls randomly up to {max}… and usually lands far below. The kings' floor is the ceiling of your luck.
       farm:
         title: How to pump yours up
-        duplicates: Catch duplicates. If the new one is rarer, your Shlagémon inherits its rarity (and loses as many levels). Otherwise it still gains +1 rarity for 1 level.
+        duplicates: 'Catch duplicates. If the new one is rarer, you take its rarity, plus its level if it is higher than yours; if it is lower, you lose 1 level per rarity point gained (never below its level). If it is not rarer: +1 rarity, level untouched.'
         lowZones: 'Wild rarity depends on your best unlocked zone (up to {max}), not the one you are in. Go back to an easy zone where your heavy hitter one-shots everything: same possible rarity, captures by the dozen.'
         multiExp: Put your freshly rarified Shlagémons in the Multi-EXP, they win their levels back while someone else does the dirty work.
         multiExpLocked: Lost levels come back fast. And later, the Multi-EXP will level them up without them even fighting.
@@ -4729,10 +4741,10 @@ components:
       finish:
         title: Finishing
         toggle: Finish almost-maxed rarities
-        text: Ignores the minimum rarity. Every duplicate of an already high species is caught, up to max rarity.
+        text: Ignores the minimum rarity. Every duplicate of an already high species is caught, up to max rarity. A duplicate that is not rarer gives +1 rarity and leaves your level alone.
         from: Once your Shlagémon reaches rarity
         preview: At most {n} catch, from {from} to {max}. | At most {n} catches, from {from} to {max}.
-        loss: No level lost. | At most 1 level lost per species. | At most {l} levels lost per species.
+        loss: 'No level lost. | Worst case: 1 level lost per species, if a rarer foe is lower level than you. | Worst case: {l} levels lost per species, if rarer foes are lower level than you.'
         now: '{n} species being finished. | {n} species being finished.'
       sum:
         lead: It will catch
@@ -8618,6 +8630,7 @@ stores:
     rarityGained: '{name} gains {rarityGain} {point} of rarity!'
     ultraUnlocked: '{name}: ultra shiny form unlocked!'
     lastOne: This is your last Shlagémon, it can't leave.
+    rarityAndLevelGained: '{name} gains {rarityGain} {point} of rarity and {levelGain} {level}!'
   egg:
     toast:
       ready: An egg is ready to hatch!

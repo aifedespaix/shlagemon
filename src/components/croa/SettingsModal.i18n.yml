@@ -31,10 +31,10 @@ fr:
   finish:
     title: Finition
     toggle: Finir les raretés presque max
-    text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max.
+    text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max. Un doublon pas plus rare donne +1 de rareté et ne touche pas au niveau.
     from: Dès la rareté de ton Shlagémon
     preview: Au plus {n} capture, de {from} à {max}. | Au plus {n} captures, de {from} à {max}.
-    loss: Aucun niveau perdu. | Au plus 1 niveau perdu par espèce. | Au plus {l} niveaux perdus par espèce.
+    loss: 'Aucun niveau perdu. | Pire cas : 1 niveau perdu par espèce, si un ennemi plus rare est moins haut que toi. | Pire cas : {l} niveaux perdus par espèce, si des ennemis plus rares sont moins hauts que toi.'
     now: '{n} espèce en finition. | {n} espèces en finition.'
   sum:
     lead: Il capturera
@@ -81,10 +81,10 @@ en:
   finish:
     title: Finishing
     toggle: Finish almost-maxed rarities
-    text: Ignores the minimum rarity. Every duplicate of an already high species is caught, up to max rarity.
+    text: Ignores the minimum rarity. Every duplicate of an already high species is caught, up to max rarity. A duplicate that is not rarer gives +1 rarity and leaves your level alone.
     from: Once your Shlagémon reaches rarity
     preview: At most {n} catch, from {from} to {max}. | At most {n} catches, from {from} to {max}.
-    loss: No level lost. | At most 1 level lost per species. | At most {l} levels lost per species.
+    loss: 'No level lost. | Worst case: 1 level lost per species, if a rarer foe is lower level than you. | Worst case: {l} levels lost per species, if rarer foes are lower level than you.'
     now: '{n} species being finished. | {n} species being finished.'
   sum:
     lead: It will catch

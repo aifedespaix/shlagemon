@@ -7,6 +7,7 @@ fr:
   point: 'point | points'
   level: 'niveau | niveaux'
   rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
+  rarityAndLevelGained: '{name} gagne {rarityGain} {point} de rareté et {levelGain} {level} !'
   rarityChanged: '{name} gagne {rarityGain} {point} de rareté et perd {levelLoss} {level} !'
   released: '{name} a été relâché !'
   lastOne: C'est ton dernier Shlagémon, il ne peut pas partir.
@@ -21,6 +22,7 @@ en:
   point: 'point | points'
   level: 'level | levels'
   rarityGained: '{name} gains {rarityGain} {point} of rarity!'
+  rarityAndLevelGained: '{name} gains {rarityGain} {point} of rarity and {levelGain} {level}!'
   rarityChanged: '{name} gains {rarityGain} {point} of rarity and loses {levelLoss} {level}!'
   released: '{name} was released!'
   lastOne: This is your last Shlagémon, it can't leave.

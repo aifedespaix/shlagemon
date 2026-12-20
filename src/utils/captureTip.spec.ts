@@ -14,7 +14,7 @@ describe('buildCaptureTip', () => {
   it('doublon : gain de rareté et niveau perdu', () => {
     const html = buildCaptureTip({
       chance: 34.2,
-      duplicate: { kind: 'rarity', gain: 2 },
+      duplicate: { kind: 'rarity', gain: 2, levelDelta: -2 },
       balls: 12,
       labels,
     })
@@ -22,6 +22,16 @@ describe('buildCaptureTip', () => {
     expect(html).toContain('+2')
     expect(html).toContain('−2')
     expect(html).toContain('× 12')
+  })
+  it('doublon plus rare et plus haut : niveau gagné', () => {
+    const html = buildCaptureTip({
+      chance: 34,
+      duplicate: { kind: 'rarity', gain: 5, levelDelta: 8 },
+      balls: 3,
+      labels,
+    })
+    expect(html).toContain('+8')
+    expect(html).toContain('ct-l up')
   })
   it('espèce nouvelle : « Nouveau » et aucune perte', () => {
     const html = buildCaptureTip({

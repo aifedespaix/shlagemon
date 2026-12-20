@@ -159,6 +159,8 @@ html {
   --ct-amber-bg: #fef3c7;
   --ct-red: #b91c1c;
   --ct-red-bg: #fee2e2;
+  --ct-green: #15803d;
+  --ct-green-bg: #dcfce7;
   --ct-blue: #1d4ed8;
   --ct-blue-bg: #dbeafe;
   --ct-slate: #475569;
@@ -169,6 +171,8 @@ html.dark {
   --ct-amber-bg: #78350f;
   --ct-red: #fca5a5;
   --ct-red-bg: #7f1d1d;
+  --ct-green: #86efac;
+  --ct-green-bg: #14532d;
   --ct-blue: #93c5fd;
   --ct-blue-bg: #1e3a8a;
   --ct-slate: #94a3b8;
@@ -242,6 +246,10 @@ html.dark {
 .ct-l {
   background: var(--ct-red-bg);
   color: var(--ct-red);
+}
+.ct-l.up {
+  background: var(--ct-green-bg);
+  color: var(--ct-green);
 }
 .ct-two .nil {
   background: var(--ct-slate-bg);

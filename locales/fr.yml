@@ -182,10 +182,11 @@ components:
       tooWeak: 'Balle trop faible pour un niv. {level} : équipe une {ball}'
       tooWeakGeneric: Balle trop faible pour ce niveau, équipe une balle plus forte
       duplicate:
-        rarity: 'Déjà possédé : rareté +{n}, ton exemplaire perd {loss} niv.'
+        rarity: 'Déjà possédé : rareté +{n}, tu perds {loss} niv. (il est moins haut que toi)'
         shiny: 'Déjà possédé, rareté max : la capture ajoute le shiny'
         max: 'Déjà possédé, rareté max : la capture ne rapporte rien'
-        rarityFree: 'Déjà possédé : rareté +{n}, sans perte de niveau'
+        rarityFree: 'Déjà possédé : rareté +{n}, niveau inchangé'
+        rarityUp: 'Déjà possédé : rareté +{n}, niveau +{lvl} (il est plus haut que toi)'
       tip:
         capture: capture
         rarity: rareté
@@ -575,16 +576,27 @@ components:
             back: Retour
             next: Suite
         step4:
-          text: Capturer un doublon permet d'échanger des niveaux contre de la rareté.
+          text: "Capturer un doublon fait monter la rareté de ton Shlagémon. Côté niveau, ça dépend de l'adversaire : trois cas."
           responses:
             back: Retour
-            next: Suite
+            next: Voir les cas
         step5:
-          text: Si celui que tu attrapes est très rare, ton Shlagémon en héritera. Sinon il ne gagnera qu'un point de rareté et perdra un niveau.
+          text: '① Pas plus rare que le tien : +1 de rareté, ton niveau ne bouge pas. ② Plus rare ET plus haut niveau : tu prends sa rareté ET son niveau. Exemple : le tien est rareté 10 niveau 30, lui rareté 25 niveau 40. Résultat : rareté 25, niveau 40.'
+          responses:
+            back: Retour
+            next: Et le dernier cas ?
+        step6:
+          text: '③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point de rareté gagné, sans descendre sous son niveau. Exemple : le tien est rareté 10 niveau 30, lui rareté 15 niveau 10. Résultat : rareté 15, niveau 25.'
+          responses:
+            back: Retour
+            valid: Merci Professeur !
+            next: Suite
+        step7:
+          text: "La rareté plafonne à 100 : une fois au maximum, un doublon ne rapporte plus rien (sauf un shiny qui te manque). Pendant l'anomalie, le plafond monte à 200 et la perte de niveaux est divisée par 5. Tout ça est rappelé dans l'infobulle du bouton de capture !"
           responses:
             back: Retour
             next: Suite
-        step6:
+        step8:
           text: Certains Shlagémons ont la faculté de relier leur rareté à leur niveau. C'est une capacité rare que peuvent avoir certains Shlagémons comme ton {starter} ! En attendant, prends donc cette Super Shlagéball !
           responses:
             back: Retour
@@ -2392,7 +2404,7 @@ components:
         text: Avec ta progression actuelle, les Shlagémons des rois ont une rareté entre {min} et {max}. Dans la nature, la rareté tombe au hasard jusqu'à {max}… et le plus souvent bien en dessous. Le plancher des rois, c'est le plafond de ta chance.
       farm:
         title: Comment gonfler la tienne
-        duplicates: Capture des doublons. Si le nouveau est plus rare, ton Shlagémon hérite de sa rareté (et perd autant de niveaux). Sinon il gagne quand même +1 de rareté, contre 1 niveau.
+        duplicates: "Capture des doublons. Si le nouveau est plus rare, tu prends sa rareté, et son niveau s'il est plus haut que le tien ; s'il est plus bas, tu perds 1 niveau par point de rareté gagné (sans descendre sous le sien). S'il n'est pas plus rare : +1 de rareté, niveau intact."
         lowZones: "La rareté sauvage dépend de ta meilleure zone débloquée (jusqu'à {max}), pas de celle où tu traînes. Retourne dans une zone facile où ton costaud tue tout en un coup : même rareté possible, captures à la chaîne."
         multiExp: Mets tes Shlagémons fraîchement raréfiés dans le Multi-EXP, ils récupèrent leurs niveaux pendant qu'un autre fait le sale boulot.
         multiExpLocked: Les niveaux perdus se rattrapent vite. Et plus tard, le Multi-EXP les fera remonter sans même qu'ils combattent.
@@ -4736,10 +4748,10 @@ components:
       finish:
         title: Finition
         toggle: Finir les raretés presque max
-        text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max.
+        text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max. Un doublon pas plus rare donne +1 de rareté et ne touche pas au niveau.
         from: Dès la rareté de ton Shlagémon
         preview: Au plus {n} capture, de {from} à {max}. | Au plus {n} captures, de {from} à {max}.
-        loss: Aucun niveau perdu. | Au plus 1 niveau perdu par espèce. | Au plus {l} niveaux perdus par espèce.
+        loss: 'Aucun niveau perdu. | Pire cas : 1 niveau perdu par espèce, si un ennemi plus rare est moins haut que toi. | Pire cas : {l} niveaux perdus par espèce, si des ennemis plus rares sont moins hauts que toi.'
         now: '{n} espèce en finition. | {n} espèces en finition.'
       sum:
         lead: Il capturera
@@ -8618,6 +8630,7 @@ stores:
     rarityGained: '{name} gagne {rarityGain} {point} de rareté !'
     ultraUnlocked: '{name} : forme ultra shiny débloquée !'
     lastOne: C'est ton dernier Shlagémon, il ne peut pas partir.
+    rarityAndLevelGained: '{name} gagne {rarityGain} {point} de rareté et {levelGain} {level} !'
   egg:
     toast:
       ready: Un œuf est prêt à éclore !
