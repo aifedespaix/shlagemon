@@ -8,6 +8,7 @@ import { multiExp as multiExpItem, odorElixir } from '~/data/items'
 import { toast } from '~/modules/toast'
 import { xpForLevel } from '~/utils/dexFactory'
 import { EXHAUSTION_MS, exhaustionRemainingMs, FATIGUE_MAX, FATIGUE_REST_PER_MIN, fatigueOf, formatRemaining, REST_SPEEDUP } from '~/utils/fatigue'
+import { formatCompact, formatExact } from '~/utils/formatCompact'
 import { implantTotal } from '~/utils/implants'
 import { travelAction } from '~/utils/notificationActions'
 
@@ -160,16 +161,28 @@ const rarityClass = computed(() => {
 })
 
 /** Valeur secondaire : suit le tri actif, sinon la rareté. */
-const metric = computed<{ kind: 'rarity' | 'text', text: string }>(() => {
+const metric = computed<{ kind: 'rarity' | 'text', text: string, exact?: string }>(() => {
   const { mon } = _props
   const k = 'components.shlagemon.ListItem'
   switch (_props.sortBy) {
     case 'attack':
-      return { kind: 'text', text: `${t(`${k}.attack`)} ${mon.attack}` }
+      return {
+        kind: 'text',
+        text: `${t(`${k}.attack`)} ${formatCompact(mon.attack, locale.value)}`,
+        exact: formatExact(mon.attack, locale.value),
+      }
     case 'defense':
-      return { kind: 'text', text: `${t(`${k}.defense`)} ${mon.defense}` }
+      return {
+        kind: 'text',
+        text: `${t(`${k}.defense`)} ${formatCompact(mon.defense, locale.value)}`,
+        exact: formatExact(mon.defense, locale.value),
+      }
     case 'count':
-      return { kind: 'text', text: `×${mon.captureCount}` }
+      return {
+        kind: 'text',
+        text: `×${formatCompact(mon.captureCount, locale.value)}`,
+        exact: formatExact(mon.captureCount, locale.value),
+      }
     case 'date': {
       const d = new Date(mon.captureDate)
       return Number.isNaN(d.getTime())
@@ -356,7 +369,7 @@ function onActivate() {
             class="flex items-center text-[11px] text-sky-600 font-bold leading-none dark:text-sky-300"
             :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
           >
-            <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ implants }}
+            <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ formatCompact(implants, locale) }}
           </span>
         </span>
       </div>
@@ -373,7 +386,7 @@ function onActivate() {
         />
         <div class="flex flex-col items-end gap-1">
           <div class="text-[17px] font-extrabold leading-none">
-            <span class="mr-0.5 text-[10px] text-gray-500 font-bold uppercase dark:text-gray-400">{{ t('components.shlagemon.ListItem.levelShort') }}</span>{{ mon.lvl }}
+            <span class="mr-0.5 text-[10px] text-gray-500 font-bold uppercase dark:text-gray-400">{{ t('components.shlagemon.ListItem.levelShort') }}</span>{{ formatCompact(mon.lvl, locale) }}
           </div>
           <span
             v-if="metric.kind === 'rarity'"
@@ -381,7 +394,7 @@ function onActivate() {
             :class="rarityClass"
             :aria-label="`${t('components.shlagemon.ListItem.rarity')} ${mon.rarity}`"
           >{{ mon.rarity }}</span>
-          <span v-else class="text-[11px] text-gray-500 font-semibold leading-4 tabular-nums dark:text-gray-400">{{ metric.text }}</span>
+          <span v-else v-tooltip="metric.exact ?? ''" class="max-w-full truncate text-[11px] text-gray-500 font-semibold leading-4 tabular-nums dark:text-gray-400">{{ metric.text }}</span>
         </div>
       </div>
     </template>
@@ -415,7 +428,7 @@ function onActivate() {
       />
       <div class="pointer-events-none absolute inset-x-1 top-1 flex items-start justify-between gap-1">
         <span class="shrink-0 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
-          {{ t('components.shlagemon.ListItem.levelShort') }} {{ mon.lvl }}
+          {{ t('components.shlagemon.ListItem.levelShort') }} {{ formatCompact(mon.lvl, locale) }}
         </span>
         <span class="pointer-events-auto min-w-0 flex flex-wrap items-center justify-end gap-1">
           <UiCheckBox
@@ -451,7 +464,7 @@ function onActivate() {
         :class="rarityClass"
         :aria-label="`${t('components.shlagemon.ListItem.rarity')} ${mon.rarity}`"
       >{{ mon.rarity }}</span>
-      <span v-else class="pointer-events-none absolute bottom-1 left-1 rounded-full bg-white px-1.5 text-[11px] font-bold leading-4 tabular-nums dark:bg-gray-900">{{ metric.text }}</span>
+      <span v-else v-tooltip="metric.exact ?? ''" class="absolute bottom-1 left-1 max-w-[calc(100%-2.25rem)] truncate rounded-full bg-white px-1.5 text-[11px] font-bold leading-4 tabular-nums dark:bg-gray-900">{{ metric.text }}</span>
     </div>
     <div class="flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
       <span class="truncate">{{ t(mon.base.name) }}</span>
@@ -473,7 +486,7 @@ function onActivate() {
         class="flex items-center text-[11px] text-sky-600 font-bold leading-none dark:text-sky-300"
         :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
       >
-        <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ implants }}
+        <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ formatCompact(implants, locale) }}
       </span>
     </div>
     <div
