@@ -1783,6 +1783,8 @@ components:
       goHint: Double click, right click or long press to go straight there
       villageProgress: Village progress
       villageComplete: Village complete
+      openVillage: 'Open the card of village {village}'
+      backToZone: Back to the zone
     Casino:
       title: Paume Casino
       exit: Leave the casino
@@ -2636,7 +2638,7 @@ components:
       hint: It becomes your main as soon as you enter here.
       modalHint: The chosen Shlagemon automatically becomes your main as soon as you enter this zone. When you leave, you can switch back to your previous main.
     TypeAdvice:
-      title: Types to favour for farming
+      title: Aim for
       weak: '{n} of {max} Shlagemon are weak to it'
   pwa:
     InstallBanner:

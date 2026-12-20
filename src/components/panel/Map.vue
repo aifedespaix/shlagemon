@@ -74,6 +74,8 @@ async function browse(target: Zone | null, direction: 'next' | 'prev') {
     offsetY: (cardRef.value?.offsetHeight ?? 0) / 2,
   })
 }
+/** Jumps to the card of a zone of the same cluster: a village from its zone, and back. */
+const showCard = (id: ZoneId) => browse(zonesData.find(z => z.id === id) ?? null, 'next')
 const goPrev = () => browse(prevZone.value, 'prev')
 const goNext = () => browse(nextZone.value, 'next')
 
@@ -239,10 +241,28 @@ useResizeObserver(root, ([entry]) => {
             <span v-if="isHere" class="zone-card__here">{{ t('components.panel.Map.here') }}</span>
           </div>
           <div class="zone-card__info" v-html="preview.html" />
+          <PanelMapVillageProgress v-if="!preview.locked && previewZone?.type === 'village'" :village="previewZone as VillageZone" />
           <ZoneTypeAdvice v-if="!preview.locked && isWild(preview.id)" :zone-id="preview.id" />
           <ZoneFavoritePicker v-if="!preview.locked && zoneFavorites.supportsFavorite(preview.id)" :zone-id="preview.id" />
           <div v-if="!preview.locked" class="zone-card__foot">
             <span class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
+            <!-- The villages of the zone: same row as « Go », so the card never shifts. -->
+            <PanelMapVillageDoor
+              v-for="village in villages"
+              :key="village.id"
+              :village="village"
+              @open="showCard(village.id)"
+            />
+            <button
+              v-if="previewZone?.type === 'village' && anchorId"
+              v-tooltip="t('components.panel.Map.backToZone')"
+              type="button"
+              class="zone-card__back"
+              :aria-label="t('components.panel.Map.backToZone')"
+              @click="showCard(anchorId)"
+            >
+              <span class="i-carbon:undo" aria-hidden="true" />
+            </button>
             <button
               type="button"
               class="zone-card__go"
@@ -252,14 +272,6 @@ useResizeObserver(root, ([entry]) => {
               {{ t('components.panel.Map.go') }}
             </button>
           </div>
-          <!-- The village hangs off this zone: its own door, apart from the zone arrows. -->
-          <PanelMapVillageDoor
-            v-for="village in villages"
-            :key="village.id"
-            class="zone-card__door"
-            :village="village"
-            @enter="onSelect(village.id)"
-          />
         </div>
         <!-- Narrow map: the two neighbours side by side, under the content. -->
         <div v-if="prevZone || nextZone" class="zone-card__nav">
@@ -459,20 +471,6 @@ useResizeObserver(root, ([entry]) => {
   .zone-card__count {
     display: none;
   }
-  .zone-card__door:last-child {
-    margin-bottom: 0;
-    border-radius: 0;
-  }
-}
-/* Village: a door across the foot of the card. */
-.zone-card__door {
-  margin: 0 -1rem;
-  border-top: 1px solid rgb(214 161 74 / 0.5);
-  background: rgb(230 162 60 / 0.14);
-}
-.zone-card__door:last-child {
-  margin-bottom: -1rem;
-  border-radius: 0 0 0.6875rem 0.6875rem;
 }
 .zone-card__arrow:focus-visible {
   outline: 2px solid rgb(var(--brand-solid));
@@ -519,6 +517,7 @@ useResizeObserver(root, ([entry]) => {
   gap: 0.75rem;
 }
 .zone-card__hint {
+  flex: 1;
   font-size: 0.6875rem;
   opacity: 0.6;
 }
@@ -666,16 +665,28 @@ useResizeObserver(root, ([entry]) => {
     overflow-x: auto;
     padding-bottom: 0.125rem;
   }
-  .zone-card__foot {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
   .zone-card__go {
+    flex: 1;
     justify-content: center;
   }
   .zone-card__hint {
     display: none;
   }
+}
+.zone-card__back {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(128 128 150 / 0.4);
+  border-radius: 0.625rem;
+  background: rgb(128 128 150 / 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+.zone-card__back:hover {
+  background: rgb(128 128 150 / 0.25);
 }
 .zone-card__go {
   flex: none;

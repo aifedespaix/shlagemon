@@ -19,12 +19,14 @@ const advice = computed(() => zoneTypeAdvice(mons.value))
   <section v-if="advice.length" class="advice" :aria-label="t('components.zone.TypeAdvice.title')">
     <span class="advice__title">{{ t('components.zone.TypeAdvice.title') }}</span>
     <ul class="advice__list">
-      <li v-for="a in advice" :key="a.type" class="advice__item">
+      <li
+        v-for="a in advice"
+        :key="a.type"
+        v-tooltip="`${t(shlagemonTypes[a.type].name)} : ${t('components.zone.TypeAdvice.weak', { n: a.superCount, max: mons.length })}`"
+        class="advice__item"
+      >
         <ShlagemonTypeIcon :value="shlagemonTypes[a.type]" />
-        <span class="min-w-0 flex flex-col leading-tight">
-          <span class="truncate text-sm font-semibold">{{ t(shlagemonTypes[a.type].name) }}</span>
-          <span class="text-[0.6875rem] opacity-65">{{ t('components.zone.TypeAdvice.weak', { n: a.superCount, max: mons.length }) }}</span>
-        </span>
+        <span class="text-xs font-bold tabular-nums">{{ a.superCount }}/{{ mons.length }}</span>
       </li>
     </ul>
   </section>
@@ -33,13 +35,14 @@ const advice = computed(() => zoneTypeAdvice(mons.value))
 <style scoped>
 .advice {
   display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  padding: 0.375rem 0.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 0.625rem;
   background: rgb(128 128 150 / 0.12);
 }
 .advice__title {
+  flex: none;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -48,8 +51,9 @@ const advice = computed(() => zoneTypeAdvice(mons.value))
 }
 .advice__list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1rem;
+  flex-wrap: nowrap;
+  gap: 0.25rem 0.875rem;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -57,7 +61,6 @@ const advice = computed(() => zoneTypeAdvice(mons.value))
 .advice__item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
+  gap: 0.3rem;
 }
 </style>
