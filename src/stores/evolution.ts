@@ -36,10 +36,15 @@ export const useEvolutionStore = defineStore('evolution', () => {
   const held = ref<Array<{ monId: string, run: () => Promise<void> }>>([])
   const heldCount = computed(() => held.value.length)
 
-  /** Un moment où l'on n'interrompt pas le joueur : combat, arène, mini-jeu, dialogue. */
+  /**
+   * Un moment où l'on n'interrompt pas le joueur : combat de dresseur, arène,
+   * mini-jeu, dialogue. Le panneau « battle » (zone sauvage) reste affiché en
+   * permanence pendant l'enchaînement des combats : il ne compte pas, sinon
+   * l'évolution resterait en attente tant que le joueur ne quitte pas la zone.
+   */
   const busy = computed(() => {
     try {
-      return useMainPanelStore().isBattle
+      return useMainPanelStore().current === 'trainerBattle'
         || useArenaStore().inBattle
         || useMiniGameStore().currentId !== null
         || useDialogStore().isDialogVisible

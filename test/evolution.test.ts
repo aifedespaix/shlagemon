@@ -10,6 +10,10 @@ import { useShlagedexStore } from '../src/stores/shlagedex'
 import { useZoneStore } from '../src/stores/zone'
 import { xpForLevel } from '../src/utils/dexFactory'
 
+vi.mock('~/stores/dialog', () => ({
+  useDialogStore: () => ({ isDialogVisible: false }),
+}))
+
 describe('evolution', () => {
   it('prompts before evolution when allowed', async () => {
     setActivePinia(createPinia())
