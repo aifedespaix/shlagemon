@@ -2503,11 +2503,15 @@ components:
         captured: Caught
         shiny: Shiny
         max: Rarity 100
+        ultra: Ultra shiny
+        max200: Rarity 200
       filter:
         all: All
         missing: Missing
         notShiny: Not shiny
         notMax: Not rarity 100
+        notUltra: Not ultra shiny
+        notMax200: Not rarity 200
       badge:
         captured: Caught
         missing: Not caught yet
@@ -2515,6 +2519,10 @@ components:
         notShiny: Not owned in shiny
         max: Rarity 100 reached
         notMax: Rarity 100 not reached
+        ultra: Owned in ultra shiny
+        notUltra: Not owned in ultra shiny
+        max200: Rarity 200 reached
+        notMax200: Rarity 200 not reached
     Stepper:
       prev: 'Previous zone: {zone}'
       next: 'Next zone: {zone}'
@@ -8094,6 +8102,24 @@ pages:
     theme: Toggle theme
 stores:
   achievements:
+    rarity100Title: '{n} at rarity 100'
+    rarity100Description: 'Raise {n} different Shlagémon to rarity 100.'
+    ultraTitle: '{n} ultra shiny'
+    ultraDescription: 'Own {n} different Shlagémon in ultra shiny form.'
+    rarity200Title: '{n} at rarity 200'
+    rarity200Description: 'Raise {n} different Shlagémon to rarity 200.'
+    lvl200Title: '{n} at level 200'
+    lvl200Description: 'Have {n} Shlagémon at level 200 in your Shlagédex.'
+    zoneUltraTitle: '{zone}: Ultra Hunter'
+    zoneUltraDescription: 'Own every Shlagémon of {zone} in ultra shiny form.'
+    zoneRarity200Title: '{zone}: Absolute Perfection'
+    zoneRarity200Description: 'Raise every Shlagémon of {zone} to rarity 200.'
+    dexUltraAllTitle: Ultra Constellation
+    dexUltraAllDescription: Own the whole Shlagédex in ultra shiny form.
+    dexRarity200AllTitle: Cosmic Perfection
+    dexRarity200AllDescription: Raise the whole Shlagédex to rarity 200.
+    bossFinalTitle: End of the Space Sickness
+    bossFinalDescription: Defeat the final boss and all of its chromatic Shlagémon.
     unlocked: 'Achievement unlocked: {title}'
     zoneShinyTitle: '{zone}: Rainbow Hunter'
     zoneShinyDescription: Capture every Shlagémon in {zone} in shiny form.

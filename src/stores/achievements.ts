@@ -1,10 +1,11 @@
+import type { DexShlagemon } from '~/type/shlagemon'
 import type { EtronSignal } from '~/utils/etronTriggers'
 import { defineStore } from 'pinia'
 import { nextTick } from 'vue'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
-import { achievementReward } from '~/utils/achievementMeta'
+import { achievementReward, isAnomalyAchievement } from '~/utils/achievementMeta'
 import { notifyEtron } from '~/utils/etronNotify'
 import { formatCompact } from '~/utils/formatCompact'
 import { openAction } from '~/utils/notificationActions'
@@ -196,6 +197,76 @@ export const useAchievementsStore = defineStore('achievements', () => {
     defMap[def.id] = def
   })
 
+  const rarity100Thresholds = [1, 10, 50, 100]
+  rarity100Thresholds.forEach((n) => {
+    const def = {
+      id: `rarity100-${n}`,
+      title: 'stores.achievements.rarity100Title',
+      titleParams: { n },
+      description: 'stores.achievements.rarity100Description',
+      descriptionParams: { n },
+      icon: 'mdi:diamond',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+
+  // Anomalie : ultra shiny, rareté 200, niveau 200 (cachés avant l'anomalie).
+  const ultraThresholds = [1, 10, 50, 100]
+  ultraThresholds.forEach((n) => {
+    const def = {
+      id: `ultra-${n}`,
+      title: 'stores.achievements.ultraTitle',
+      titleParams: { n },
+      description: 'stores.achievements.ultraDescription',
+      descriptionParams: { n },
+      icon: 'mdi:star-four-points',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const rarity200Thresholds = [1, 10, 50, 100]
+  rarity200Thresholds.forEach((n) => {
+    const def = {
+      id: `rarity200-${n}`,
+      title: 'stores.achievements.rarity200Title',
+      titleParams: { n },
+      description: 'stores.achievements.rarity200Description',
+      descriptionParams: { n },
+      icon: 'mdi:diamond-stone',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const lvl200Thresholds = [1, 10, 100]
+  lvl200Thresholds.forEach((n) => {
+    const def = {
+      id: `lvl200-${n}`,
+      title: 'stores.achievements.lvl200Title',
+      titleParams: { n },
+      description: 'stores.achievements.lvl200Description',
+      descriptionParams: { n },
+      icon: 'carbon:skill-level-expert',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const anomalySummitDefs = [
+    { id: 'dex-ultra-all', key: 'dexUltraAll', icon: 'mdi:star-shooting' },
+    { id: 'dex-rarity200-all', key: 'dexRarity200All', icon: 'mdi:crown-circle' },
+    { id: 'boss-final', key: 'bossFinal', icon: 'mdi:skull-crossbones-outline' },
+  ]
+  anomalySummitDefs.forEach((s) => {
+    const def = {
+      id: s.id,
+      title: `stores.achievements.${s.key}Title`,
+      description: `stores.achievements.${s.key}Description`,
+      icon: s.icon,
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+
   const itemThresholds = [1, 10, 100, 1000, 10000]
   const itemTitleKeys: Record<number, string> = {
     1: 'firstPurchase',
@@ -311,6 +382,27 @@ export const useAchievementsStore = defineStore('achievements', () => {
       }
       defs.push(rarityDef)
       defMap[rarityDef.id] = rarityDef
+      const ultraDef = {
+        id: `zone-${z.id}-ultra`,
+        title: 'stores.achievements.zoneUltraTitle',
+        titleParams: { zone: z.name },
+        description: 'stores.achievements.zoneUltraDescription',
+        descriptionParams: { zone: z.name },
+        icon: 'mdi:star-four-points-outline',
+      }
+      defs.push(ultraDef)
+      defMap[ultraDef.id] = ultraDef
+
+      const rarity200Def = {
+        id: `zone-${z.id}-rarity-200`,
+        title: 'stores.achievements.zoneRarity200Title',
+        titleParams: { zone: z.name },
+        description: 'stores.achievements.zoneRarity200Description',
+        descriptionParams: { zone: z.name },
+        icon: 'mdi:diamond-outline',
+      }
+      defs.push(rarity200Def)
+      defMap[rarity200Def.id] = rarity200Def
       zoneWinThresholds.forEach((n) => {
         const count = formatCompact(n)
         const def = {
@@ -385,8 +477,14 @@ export const useAchievementsStore = defineStore('achievements', () => {
   defs.push(fullDexDef)
   defMap[fullDexDef.id] = fullDexDef
 
+  const anomaly = useAnomalyStore()
+  /** Les succès de l'anomalie restent cachés tant qu'elle n'est pas active. */
+  const visibleDefs = computed(() => anomaly.active
+    ? defs
+    : defs.filter(d => !isAnomalyAchievement(d.id) || !!unlocked.value[d.id]))
+
   const list = computed(() =>
-    defs.map(d => ({
+    visibleDefs.value.map(d => ({
       ...d,
       achieved: !!unlocked.value[d.id],
       unlockedAt: typeof unlocked.value[d.id] === 'number'
@@ -495,7 +593,16 @@ export const useAchievementsStore = defineStore('achievements', () => {
     'shiny': shinyThresholds,
     'minigame': minigameThresholds,
     'bar-round': barRoundThresholds,
+    'rarity100': rarity100Thresholds,
+    'ultra': ultraThresholds,
+    'rarity200': rarity200Thresholds,
+    'lvl200': lvl200Thresholds,
   } as const
+
+  const rarity100Count = computed(() => dex.shlagemons.filter(m => m.rarity >= 100).length)
+  const ultraCount = computed(() => dex.shlagemons.filter(m => m.ultraUnlocked).length)
+  const rarity200Count = computed(() => dex.shlagemons.filter(m => m.rarity >= 200).length)
+  const level200Count = computed(() => dex.shlagemons.filter(m => m.lvl >= 200).length)
 
   const thresholdCounters = computed(() => ({
     'money': game.shlagidolar,
@@ -509,6 +616,10 @@ export const useAchievementsStore = defineStore('achievements', () => {
     'shiny': counters.shiny,
     'minigame': counters.minigameWins,
     'bar-round': counters.barRounds,
+    'rarity100': rarity100Count.value,
+    'ultra': ultraCount.value,
+    'rarity200': rarity200Count.value,
+    'lvl200': level200Count.value,
   }))
 
   watch(thresholdCounters, (vals) => {
@@ -543,6 +654,18 @@ export const useAchievementsStore = defineStore('achievements', () => {
         )
         if (rarityAll)
           unlock(`zone-${z.id}-rarity-100`)
+
+        const ultraAll = z.shlagemons.every(base =>
+          dex.shlagemons.some(m => m.base.id === base.id && m.ultraUnlocked),
+        )
+        if (ultraAll)
+          unlock(`zone-${z.id}-ultra`)
+
+        const rarity200All = z.shlagemons.every(base =>
+          dex.shlagemons.some(m => m.base.id === base.id && m.rarity >= 200),
+        )
+        if (rarity200All)
+          unlock(`zone-${z.id}-rarity-200`)
       }
     })
   }
@@ -560,6 +683,14 @@ export const useAchievementsStore = defineStore('achievements', () => {
     dex.shlagemons.filter(m => m.rarity >= 100).map(m => m.base.id).sort().join(','),
   )
 
+  const ultraIds = computed(() =>
+    dex.shlagemons.filter(m => m.ultraUnlocked).map(m => m.base.id).sort().join(','),
+  )
+  const rarity200Ids = computed(() =>
+    dex.shlagemons.filter(m => m.rarity >= 200).map(m => m.base.id).sort().join(','),
+  )
+  watch(ultraIds, () => checkZoneAchievements(), { immediate: true })
+  watch(rarity200Ids, () => checkZoneAchievements(), { immediate: true })
   watch(capturedIds, () => checkZoneAchievements(), { immediate: true })
   watch(shinyIds, () => checkZoneAchievements(), { immediate: true })
   watch(rarityIds, () => checkZoneAchievements(), { immediate: true })
@@ -599,6 +730,36 @@ export const useAchievementsStore = defineStore('achievements', () => {
     { immediate: true },
   )
 
+  /** Toutes les espèces accessibles du Shlagédex remplissent `ok`. */
+  function everySpecies(ok: (m: DexShlagemon) => boolean): boolean {
+    const ids = dex.accessibleBaseIds
+    if (!ids.size)
+      return false
+    for (const id of ids) {
+      const mon = dex.shlagemons.find(m => m.base.id === id)
+      if (!mon || !ok(mon))
+        return false
+    }
+    return true
+  }
+  watch(
+    [
+      ultraIds,
+      rarity200Ids,
+      () => dex.shlagemons.length,
+      () => anomaly.bossDefeated,
+    ],
+    () => {
+      if (everySpecies(m => !!m.ultraUnlocked))
+        unlock('dex-ultra-all')
+      if (everySpecies(m => m.rarity >= 200))
+        unlock('dex-rarity200-all')
+      if (anomaly.bossDefeated)
+        unlock('boss-final')
+    },
+    { immediate: true },
+  )
+
   watch(() => dex.shlagemons.length, (v) => {
     if (v >= 6)
       unlock('team-6')
@@ -634,6 +795,14 @@ export const useAchievementsStore = defineStore('achievements', () => {
           return { value: dex.potentialCompletionPercent, max }
         case 'lvl100':
           return { value: level100Count.value, max }
+        case 'rarity100':
+          return { value: rarity100Count.value, max }
+        case 'ultra':
+          return { value: ultraCount.value, max }
+        case 'rarity200':
+          return { value: rarity200Count.value, max }
+        case 'lvl200':
+          return { value: level200Count.value, max }
         case 'team':
           return { value: dex.shlagemons.length, max }
       }
@@ -652,6 +821,28 @@ export const useAchievementsStore = defineStore('achievements', () => {
           dex.shlagemons.some(m => m.base.id === base.id && m.isShiny),
         ).length
         return { value: shiny, max: zone.shlagemons.length }
+      }
+    }
+
+    const zoneUltra = id.match(/^zone-(.*)-ultra$/)
+    if (zoneUltra) {
+      const zone = zonesData.find(z => z.id === zoneUltra[1])
+      if (zone && zone.shlagemons?.length) {
+        const n = zone.shlagemons.filter(base =>
+          dex.shlagemons.some(m => m.base.id === base.id && m.ultraUnlocked),
+        ).length
+        return { value: n, max: zone.shlagemons.length }
+      }
+    }
+
+    const zoneRarity200 = id.match(/^zone-(.*)-rarity-200$/)
+    if (zoneRarity200) {
+      const zone = zonesData.find(z => z.id === zoneRarity200[1])
+      if (zone && zone.shlagemons?.length) {
+        const n = zone.shlagemons.filter(base =>
+          dex.shlagemons.some(m => m.base.id === base.id && m.rarity >= 200),
+        ).length
+        return { value: n, max: zone.shlagemons.length }
       }
     }
 

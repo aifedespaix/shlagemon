@@ -2510,11 +2510,15 @@ components:
         captured: Capturés
         shiny: Shiny
         max: Rareté 100
+        ultra: Ultra shiny
+        max200: Rareté 200
       filter:
         all: Tous
         missing: Manquants
         notShiny: Pas shiny
         notMax: Pas rareté 100
+        notUltra: Pas ultra shiny
+        notMax200: Pas rareté 200
       badge:
         captured: Capturé
         missing: Pas encore capturé
@@ -2522,6 +2526,10 @@ components:
         notShiny: Pas en shiny
         max: Rareté 100 atteinte
         notMax: Rareté 100 pas atteinte
+        ultra: Possédé en ultra shiny
+        notUltra: Pas en ultra shiny
+        max200: Rareté 200 atteinte
+        notMax200: Rareté 200 pas atteinte
     Stepper:
       prev: 'Zone précédente : {zone}'
       next: 'Zone suivante : {zone}'
@@ -8094,6 +8102,24 @@ pages:
     theme: Changer de thème
 stores:
   achievements:
+    rarity100Title: '{n} à la rareté 100'
+    rarity100Description: 'Amener {n} Shlagémon différent(s) à la rareté 100.'
+    ultraTitle: '{n} ultra shiny'
+    ultraDescription: 'Posséder {n} Shlagémon différent(s) en ultra shiny.'
+    rarity200Title: '{n} à la rareté 200'
+    rarity200Description: 'Amener {n} Shlagémon différent(s) à la rareté 200.'
+    lvl200Title: '{n} au niveau 200'
+    lvl200Description: 'Avoir {n} Shlagémon au niveau 200 dans votre Shlagédex.'
+    zoneUltraTitle: '{zone} : Ultra chasseur'
+    zoneUltraDescription: 'Posséder tous les Shlagémon de {zone} en ultra shiny.'
+    zoneRarity200Title: '{zone} : Perfection absolue'
+    zoneRarity200Description: 'Amener tous les Shlagémon de {zone} à la rareté 200.'
+    dexUltraAllTitle: Constellation ultra
+    dexUltraAllDescription: Posséder tout le Shlagédex en ultra shiny.
+    dexRarity200AllTitle: Perfection cosmique
+    dexRarity200AllDescription: Amener tout le Shlagédex à la rareté 200.
+    bossFinalTitle: Fin de la maladie de l'espace
+    bossFinalDescription: Vaincre le boss final et tous ses Shlagémon chromatiques.
     unlocked: 'Succès déverrouillé : {title}'
     zoneShinyTitle: "{zone} : Chasseur d'arc-en-ciel"
     zoneShinyDescription: Capturer tous les Shlagémon de {zone} en version shiny.

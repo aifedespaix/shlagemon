@@ -7,11 +7,15 @@ fr:
     captured: Capturés
     shiny: Shiny
     max: Rareté 100
+    ultra: Ultra shiny
+    max200: Rareté 200
   filter:
     all: Tous
     missing: Manquants
     notShiny: Pas shiny
     notMax: Pas rareté 100
+    notUltra: Pas ultra shiny
+    notMax200: Pas rareté 200
   badge:
     captured: Capturé
     missing: Pas encore capturé
@@ -19,6 +23,10 @@ fr:
     notShiny: Pas en shiny
     max: Rareté 100 atteinte
     notMax: Rareté 100 pas atteinte
+    ultra: Possédé en ultra shiny
+    notUltra: Pas en ultra shiny
+    max200: Rareté 200 atteinte
+    notMax200: Rareté 200 pas atteinte
 en:
   title: '{zone} Shlagemons'
   complete: Zone 100% complete
@@ -28,11 +36,15 @@ en:
     captured: Caught
     shiny: Shiny
     max: Rarity 100
+    ultra: Ultra shiny
+    max200: Rarity 200
   filter:
     all: All
     missing: Missing
     notShiny: Not shiny
     notMax: Not rarity 100
+    notUltra: Not ultra shiny
+    notMax200: Not rarity 200
   badge:
     captured: Caught
     missing: Not caught yet
@@ -40,3 +52,7 @@ en:
     notShiny: Not owned in shiny
     max: Rarity 100 reached
     notMax: Rarity 100 not reached
+    ultra: Owned in ultra shiny
+    notUltra: Not owned in ultra shiny
+    max200: Rarity 200 reached
+    notMax200: Rarity 200 not reached

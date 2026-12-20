@@ -3,10 +3,11 @@
  * Shlagémons of the current zone: overview (captured / shiny / rarity 100),
  * quick filters, then one tile per species with its own status badges.
  */
-type Filter = 'all' | 'missing' | 'notShiny' | 'notMax'
+type Filter = 'all' | 'missing' | 'notShiny' | 'notMax' | 'notUltra' | 'notMax200'
 
 const modal = useZoneMonsModalStore()
 const zone = useZoneStore()
+const anomaly = useAnomalyStore()
 const dex = useShlagedexStore()
 const { t } = useI18n()
 
@@ -19,24 +20,44 @@ const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
     owned: !!mon,
     shiny: mon?.isShiny === true,
     ultra: mon?.isUltra === true,
+    ultraOwned: mon?.ultraUnlocked === true,
     max: (mon?.rarity ?? 0) >= 100,
+    max200: (mon?.rarity ?? 0) >= 200,
   }
 }))
 
 const total = computed(() => rows.value.length)
+/** Ultra shiny et rareté 200 n'apparaissent qu'une fois l'anomalie déclenchée. */
 const stats = computed(() => [
   { key: 'captured', n: rows.value.filter(r => r.owned).length, icon: 'i-carbon-checkmark-filled' },
   { key: 'shiny', n: rows.value.filter(r => r.shiny).length, icon: 'i-carbon-star-filled' },
   { key: 'max', n: rows.value.filter(r => r.max).length, icon: 'i-carbon-trophy-filled' },
+  ...(anomaly.active
+    ? [
+        { key: 'ultra', n: rows.value.filter(r => r.ultraOwned).length, icon: 'i-mdi-star-four-points' },
+        { key: 'max200', n: rows.value.filter(r => r.max200).length, icon: 'i-mdi-diamond-stone' },
+      ]
+    : []),
 ])
 const complete = computed(() => total.value > 0 && stats.value.every(s => s.n === total.value))
 
-const filters: Filter[] = ['all', 'missing', 'notShiny', 'notMax']
+const filters = computed<Filter[]>(() => anomaly.active
+  ? [
+      'all',
+      'missing',
+      'notShiny',
+      'notMax',
+      'notUltra',
+      'notMax200',
+    ]
+  : ['all', 'missing', 'notShiny', 'notMax'])
 const counts = computed<Record<Filter, number>>(() => ({
   all: total.value,
   missing: rows.value.filter(r => !r.owned).length,
   notShiny: rows.value.filter(r => !r.shiny).length,
   notMax: rows.value.filter(r => !r.max).length,
+  notUltra: rows.value.filter(r => !r.ultraOwned).length,
+  notMax200: rows.value.filter(r => !r.max200).length,
 }))
 const shown = computed(() => rows.value.filter((r) => {
   if (filter.value === 'missing')
@@ -45,6 +66,10 @@ const shown = computed(() => rows.value.filter((r) => {
     return !r.shiny
   if (filter.value === 'notMax')
     return !r.max
+  if (filter.value === 'notUltra')
+    return !r.ultraOwned
+  if (filter.value === 'notMax200')
+    return !r.max200
   return true
 }))
 
@@ -61,7 +86,7 @@ watch(() => modal.isVisible, (v) => {
       {{ t('components.zone.MonsModal.title', { zone: t(zone.current.name) }) }}
     </template>
     <div class="flex flex-col gap-3 p-1">
-      <div class="summary" :class="complete && 'summary--done'">
+      <div class="summary" :class="[complete && 'summary--done', anomaly.active && 'summary--wide']">
         <div v-for="s in stats" :key="s.key" class="stat" :class="`stat--${s.key}`">
           <div class="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold sm:gap-1.5 sm:text-xs">
             <span :class="s.icon" class="icon" aria-hidden="true" />
@@ -145,6 +170,24 @@ watch(() => modal.isVisible, (v) => {
               100
               <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`) }}</span>
             </span>
+            <template v-if="anomaly.active">
+              <span
+                class="badge badge--ultra"
+                :class="r.ultraOwned && 'badge--on'"
+                :title="t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`)"
+              >
+                <span class="i-mdi-star-four-points" aria-hidden="true" />
+                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`) }}</span>
+              </span>
+              <span
+                class="badge badge--max200"
+                :class="r.max200 && 'badge--on'"
+                :title="t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`)"
+              >
+                200
+                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`) }}</span>
+              </span>
+            </template>
           </div>
         </li>
       </ul>
@@ -156,6 +199,33 @@ watch(() => modal.isVisible, (v) => {
 </template>
 
 <style scoped>
+.summary--wide {
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+}
+.stat--ultra {
+  --c: rgb(217 70 239);
+}
+.stat--max200 {
+  --c: rgb(236 72 153);
+}
+.badges {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.badge--on.badge--ultra {
+  background: rgb(217 70 239 / 0.2);
+  color: rgb(162 28 175);
+}
+.badge--on.badge--max200 {
+  background: rgb(236 72 153 / 0.2);
+  color: rgb(190 24 93);
+}
+:global(.dark) .badge--on.badge--ultra {
+  color: rgb(240 171 252);
+}
+:global(.dark) .badge--on.badge--max200 {
+  color: rgb(249 168 212);
+}
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

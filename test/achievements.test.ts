@@ -6,6 +6,7 @@ import { jeunebelette } from '../src/data/shlagemons/01-05/jeunebelette'
 import { rouxPasCool } from '../src/data/shlagemons/01-05/rouxPasCool'
 import { sacdepates } from '../src/data/shlagemons/01-05/sacdepates'
 import { notifyAchievement, useAchievementsStore } from '../src/stores/achievements'
+import { useAnomalyStore } from '../src/stores/anomaly'
 import { useGameStore } from '../src/stores/game'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 import { useZoneProgressStore } from '../src/stores/zoneProgress'
@@ -58,5 +59,24 @@ describe('achievements', () => {
 
     expect(achievements.unlockedList.some(a => a.id === 'zone-plaine-kekette-shiny')).toBe(true)
     expect(achievements.unlockedList.some(a => a.id === 'zone-plaine-kekette-rarity-100')).toBe(true)
+  })
+
+  it('cache les succès ultra shiny et rareté 200 avant l\'anomalie', async () => {
+    setActivePinia(createPinia())
+    const achievements = useAchievementsStore()
+    const anomaly = useAnomalyStore()
+    const dex = useShlagedexStore()
+    const mon = dex.createShlagemon(sacdepates)
+    mon.ultraUnlocked = true
+    mon.rarity = 200
+    await nextTick()
+    expect(achievements.list.some(a => a.id === 'ultra-1')).toBe(true)
+    anomaly.reset()
+    const visibleBefore = achievements.list.filter(a => !a.achieved && a.id.startsWith('ultra')).length
+    expect(visibleBefore).toBe(0)
+    expect(achievements.list.some(a => a.id === 'zone-plaine-kekette-ultra')).toBe(false)
+    anomaly.activate()
+    expect(achievements.list.some(a => a.id === 'zone-plaine-kekette-ultra')).toBe(true)
+    expect(achievements.list.some(a => a.id === 'rarity200-10')).toBe(true)
   })
 })

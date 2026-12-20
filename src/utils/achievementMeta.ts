@@ -40,7 +40,29 @@ export const rewardByDifficulty: Record<AchievementDifficulty, AchievementReward
 }
 
 /** Succès au sommet du jeu : trois boîtes légendaires. */
-export const summitAchievements: readonly string[] = ['dex-full-100']
+export const summitAchievements: readonly string[] = [
+  'dex-full-100',
+  'dex-ultra-all',
+  'dex-rarity200-all',
+  'boss-final',
+]
+
+/** Séries réservées à l'anomalie (invisibles tant qu'elle n'a pas frappé). */
+const anomalySeries: readonly string[] = ['ultra', 'rarity200', 'lvl200']
+const anomalySummits: readonly string[] = ['dex-ultra-all', 'dex-rarity200-all', 'boss-final']
+
+/**
+ * Succès cachés tant que l'anomalie n'est pas déclenchée : ultra shiny,
+ * rareté 200, niveau 200, boss final.
+ */
+export function isAnomalyAchievement(id: string): boolean {
+  if (anomalySummits.includes(id))
+    return true
+  if (/^zone-.+-(?:ultra|rarity-200)$/.test(id))
+    return true
+  const prefix = id.replace(/-\d+$/, '')
+  return prefix !== id && anomalySeries.includes(prefix)
+}
 
 interface Series { category: AchievementCategory, thresholds: number[], difficulties: AchievementDifficulty[] }
 
@@ -101,6 +123,26 @@ const series: Record<string, Series> = {
     thresholds: [1, 10, 100, 1000],
     difficulties: [2, 2, 3, 4],
   },
+  'rarity100': {
+    category: 'collection',
+    thresholds: [1, 10, 50, 100],
+    difficulties: [2, 2, 3, 3],
+  },
+  'ultra': {
+    category: 'collection',
+    thresholds: [1, 10, 50, 100],
+    difficulties: [3, 3, 4, 4],
+  },
+  'rarity200': {
+    category: 'collection',
+    thresholds: [1, 10, 50, 100],
+    difficulties: [3, 3, 4, 4],
+  },
+  'lvl200': {
+    category: 'progress',
+    thresholds: [1, 10, 100],
+    difficulties: [3, 4, 4],
+  },
   'dex': {
     category: 'collection',
     thresholds: [10, 50, 75, 99, 100],
@@ -134,7 +176,12 @@ export function achievementMeta(id: string): AchievementMeta | null {
   if (id === 'dex-full-100')
     return { category: 'collection', difficulty: 4 }
 
-  const zone = id.match(/^zone-.+-(complete|shiny|rarity-100|win-(\d+))$/)
+  if (id === 'dex-ultra-all' || id === 'dex-rarity200-all')
+    return { category: 'collection', difficulty: 4 }
+  if (id === 'boss-final')
+    return { category: 'progress', difficulty: 4 }
+
+  const zone = id.match(/^zone-.+-(complete|shiny|rarity-100|ultra|rarity-200|win-(\d+))$/)
   if (zone) {
     if (zone[2])
       return { category: 'zone', difficulty: zoneWinDifficulty[Number(zone[2])] ?? 1 }
