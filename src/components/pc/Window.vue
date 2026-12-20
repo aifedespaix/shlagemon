@@ -30,6 +30,11 @@ const emit = defineEmits<{
   /** The player dragged an edge: new corner and size. */
   resize: [rect: { x: number, y: number, width: number, height: number }]
   maximize: []
+  /** The app inside names its window (the open file). */
+  title: [title: string]
+  dirty: [dirty: boolean]
+  /** The app inside asks to be consulted before the window closes. */
+  guard: [check: () => boolean | Promise<boolean>]
 }>()
 
 const { t } = useI18n()
@@ -37,6 +42,9 @@ const { t } = useI18n()
 /** Lets the app inside close its own window (back button of the games). */
 provide('pcWindow', {
   close: () => emit('close'),
+  setTitle: (title: string) => emit('title', title),
+  setDirty: (dirty: boolean) => emit('dirty', dirty),
+  beforeClose: (check: () => boolean | Promise<boolean>) => emit('guard', check),
 })
 
 /** Smallest size the player can give a window. */

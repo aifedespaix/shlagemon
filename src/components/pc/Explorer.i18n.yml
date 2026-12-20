@@ -1,0 +1,34 @@
+fr:
+  root: Ce PC
+  up: Dossier parent
+  path: Chemin
+  new: Nouveau
+  empty: Vider
+  emptyFolder: Dossier vide. Clic droit (ou appui long) pour créer un fichier.
+  emptyTrash: La corbeille est vide.
+  actions: 'Actions pour {name}'
+  count: '{n} élément | {n} éléments'
+  disk: 'Disque {used} / {limit} Ko'
+  places:
+    label: Emplacements
+    desktop: Bureau
+    documents: Documents
+    images: Images
+    trash: Corbeille
+en:
+  root: This PC
+  up: Parent folder
+  path: Path
+  new: New
+  empty: Empty
+  emptyFolder: Empty folder. Right click (or long press) to create a file.
+  emptyTrash: The trash is empty.
+  actions: 'Actions for {name}'
+  count: '{n} item | {n} items'
+  disk: 'Disk {used} / {limit} KB'
+  places:
+    label: Places
+    desktop: Desktop
+    documents: Documents
+    images: Images
+    trash: Trash

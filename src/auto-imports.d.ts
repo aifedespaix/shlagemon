@@ -57,6 +57,7 @@ declare global {
   const createGlobalState: typeof import('@vueuse/core').createGlobalState
   const createInjectionState: typeof import('@vueuse/core').createInjectionState
   const createModalStore: typeof import('./stores/helpers').createModalStore
+  const createPcFileActions: typeof import('./composables/usePcFileActions').createPcFileActions
   const createReactiveFn: typeof import('@vueuse/core').createReactiveFn
   const createRef: typeof import('@vueuse/core').createRef
   const createReusableTemplate: typeof import('@vueuse/core').createReusableTemplate
@@ -125,11 +126,15 @@ declare global {
   const onUpdated: typeof import('vue').onUpdated
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
   const pausableWatch: typeof import('@vueuse/core').pausableWatch
+  const pcActionsKey: typeof import('./composables/usePcShell').pcActionsKey
+  const pcDialogsKey: typeof import('./composables/usePcShell').pcDialogsKey
+  const pcShellKey: typeof import('./composables/usePcShell').pcShellKey
   const potionTiersFor: typeof import('./stores/autoPotion').potionTiersFor
   const preferredDark: typeof import('./composables/dark').preferredDark
   const provide: typeof import('vue').provide
   const provideLocal: typeof import('@vueuse/core').provideLocal
   const providePcContextMenu: typeof import('./composables/usePcContextMenu').providePcContextMenu
+  const providePcDialogs: typeof import('./composables/usePcDialogsHost').providePcDialogs
   const randomColumn: typeof import('./composables/useConnectFour').randomColumn
   const reactify: typeof import('@vueuse/core').reactify
   const reactifyObject: typeof import('@vueuse/core').reactifyObject
@@ -386,12 +391,16 @@ declare global {
   const usePaletteStore: typeof import('./stores/palette').usePaletteStore
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
+  const usePcActions: typeof import('./composables/usePcShell').usePcActions
   const usePcContextMenu: typeof import('./composables/usePcContextMenu').usePcContextMenu
   const usePcContextMenuHost: typeof import('./composables/usePcContextMenu').usePcContextMenuHost
+  const usePcDialogs: typeof import('./composables/usePcShell').usePcDialogs
   const usePcFilesStore: typeof import('./stores/pcFiles').usePcFilesStore
   const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePcSfx: typeof import('./composables/usePcSfx').usePcSfx
+  const usePcShell: typeof import('./composables/usePcShell').usePcShell
+  const usePcWindow: typeof import('./composables/usePcShell').usePcWindow
   const usePerformanceObserver: typeof import('@vueuse/core').usePerformanceObserver
   const usePermission: typeof import('@vueuse/core').usePermission
   const usePlayerStore: typeof import('./stores/player').usePlayerStore
@@ -570,6 +579,12 @@ declare global {
   // @ts-ignore
   export type { PcMenuItem, PcMenuEntry, PcMenuState } from './composables/usePcContextMenu'
   import('./composables/usePcContextMenu')
+  // @ts-ignore
+  export type { PcPendingDialog } from './composables/usePcDialogsHost'
+  import('./composables/usePcDialogsHost')
+  // @ts-ignore
+  export type { PcShell, PcDialogs, PcFileActions, PcWindowControl } from './composables/usePcShell'
+  import('./composables/usePcShell')
   // @ts-ignore
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
@@ -766,6 +781,7 @@ declare module 'vue' {
     readonly createGlobalState: UnwrapRef<typeof import('@vueuse/core')['createGlobalState']>
     readonly createInjectionState: UnwrapRef<typeof import('@vueuse/core')['createInjectionState']>
     readonly createModalStore: UnwrapRef<typeof import('./stores/helpers')['createModalStore']>
+    readonly createPcFileActions: UnwrapRef<typeof import('./composables/usePcFileActions')['createPcFileActions']>
     readonly createReactiveFn: UnwrapRef<typeof import('@vueuse/core')['createReactiveFn']>
     readonly createRef: UnwrapRef<typeof import('@vueuse/core')['createRef']>
     readonly createReusableTemplate: UnwrapRef<typeof import('@vueuse/core')['createReusableTemplate']>
@@ -834,11 +850,15 @@ declare module 'vue' {
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
+    readonly pcActionsKey: UnwrapRef<typeof import('./composables/usePcShell')['pcActionsKey']>
+    readonly pcDialogsKey: UnwrapRef<typeof import('./composables/usePcShell')['pcDialogsKey']>
+    readonly pcShellKey: UnwrapRef<typeof import('./composables/usePcShell')['pcShellKey']>
     readonly potionTiersFor: UnwrapRef<typeof import('./stores/autoPotion')['potionTiersFor']>
     readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly providePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['providePcContextMenu']>
+    readonly providePcDialogs: UnwrapRef<typeof import('./composables/usePcDialogsHost')['providePcDialogs']>
     readonly randomColumn: UnwrapRef<typeof import('./composables/useConnectFour')['randomColumn']>
     readonly reactify: UnwrapRef<typeof import('@vueuse/core')['reactify']>
     readonly reactifyObject: UnwrapRef<typeof import('@vueuse/core')['reactifyObject']>
@@ -1095,12 +1115,16 @@ declare module 'vue' {
     readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcActions: UnwrapRef<typeof import('./composables/usePcShell')['usePcActions']>
     readonly usePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenu']>
     readonly usePcContextMenuHost: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenuHost']>
+    readonly usePcDialogs: UnwrapRef<typeof import('./composables/usePcShell')['usePcDialogs']>
     readonly usePcFilesStore: UnwrapRef<typeof import('./stores/pcFiles')['usePcFilesStore']>
     readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>
+    readonly usePcShell: UnwrapRef<typeof import('./composables/usePcShell')['usePcShell']>
+    readonly usePcWindow: UnwrapRef<typeof import('./composables/usePcShell')['usePcWindow']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>
     readonly usePlayerStore: UnwrapRef<typeof import('./stores/player')['usePlayerStore']>

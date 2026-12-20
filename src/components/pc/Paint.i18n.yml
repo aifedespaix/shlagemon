@@ -1,0 +1,40 @@
+fr:
+  untitled: Sans titre.png
+  defaultName: Mon dessin.png
+  save: Enregistrer
+  saveAs: Enregistrer le dessin
+  saved: Enregistré dans Images.
+  clear: Effacer
+  undo: Annuler le dernier trait
+  size: 'Taille {n}'
+  color: 'Couleur {n}'
+  canvas: Zone de dessin
+  weight: '≈ {n} octets dans la sauvegarde'
+  tools:
+    brush: Pinceau
+    eraser: Gomme
+    fill: Pot de peinture
+  unsaved:
+    title: Fermer sans enregistrer ?
+    text: '« {name} » a des modifications non enregistrées.'
+    confirm: Fermer quand même
+en:
+  untitled: Untitled.png
+  defaultName: My drawing.png
+  save: Save
+  saveAs: Save the drawing
+  saved: Saved in Images.
+  clear: Clear
+  undo: Undo the last stroke
+  size: 'Size {n}'
+  color: 'Colour {n}'
+  canvas: Drawing area
+  weight: '≈ {n} bytes in the save'
+  tools:
+    brush: Brush
+    eraser: Eraser
+    fill: Paint bucket
+  unsaved:
+    title: Close without saving?
+    text: '"{name}" has unsaved changes.'
+    confirm: Close anyway

@@ -1,6 +1,8 @@
 fr:
   menu:
     arrange: Réorganiser les icônes
+    wallpaper: Changer le fond d'écran…
+    villageWallpaper: Fond du village
   guest: Invité
   password: Mot de passe
   login: Se connecter
@@ -36,6 +38,10 @@ fr:
     etron: Étron Coin
     trash: Corbeille
     oignon: Oignon
+    explorer: Explorateur
+    notepad: Bloc-notes
+    paint: Paint
+    viewer: Visionneuse
   trash:
     oignon:
       name: oignon-portable.exe
@@ -58,6 +64,8 @@ fr:
 en:
   menu:
     arrange: Arrange icons
+    wallpaper: Change the wallpaper…
+    villageWallpaper: Village wallpaper
   guest: Guest
   password: Password
   login: Log in
@@ -93,6 +101,10 @@ en:
     etron: Étron Coin
     trash: Recycle Bin
     oignon: Onion
+    explorer: Explorer
+    notepad: Notepad
+    paint: Paint
+    viewer: Image viewer
   trash:
     oignon:
       name: oignon-portable.exe

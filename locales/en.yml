@@ -2870,6 +2870,10 @@ components:
         chess: Mate in N
         player: Splotireichy
         oignon: Onion
+        explorer: Explorer
+        notepad: Notepad
+        paint: Paint
+        viewer: Image viewer
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -2894,6 +2898,8 @@ components:
       loggingOutHint: Thanks for using the cyber café. See you soon.
       menu:
         arrange: Arrange icons
+        wallpaper: Change the wallpaper…
+        villageWallpaper: Village wallpaper
     Window:
       minimize: Minimize
       close: Close
@@ -3633,6 +3639,62 @@ components:
         sold: Lot taken. +{n} Shlagpurs.
     ContextMenu:
       label: Context menu
+    DialogHost:
+      cancel: Cancel
+      noText: No text file yet.
+    Explorer:
+      root: This PC
+      up: Parent folder
+      path: Path
+      new: New
+      empty: Empty
+      emptyFolder: Empty folder. Right click (or long press) to create a file.
+      emptyTrash: The trash is empty.
+      actions: Actions for {name}
+      count: '{n} item | {n} items'
+      disk: Disk {used} / {limit} KB
+      places:
+        label: Places
+        desktop: Desktop
+        documents: Documents
+        images: Images
+        trash: Trash
+    Notepad:
+      untitled: Untitled.txt
+      save: Save
+      saveAs: Save as…
+      new: New
+      open: Open…
+      saved: Saved.
+      modified: Modified
+      count: '{n} / {max} characters'
+      placeholder: Write here…
+      unsaved:
+        title: Close without saving?
+        text: '"{name}" has unsaved changes.'
+        confirm: Close anyway
+    Paint:
+      untitled: Untitled.png
+      defaultName: My drawing.png
+      save: Save
+      saveAs: Save the drawing
+      saved: Saved in Images.
+      clear: Clear
+      undo: Undo the last stroke
+      size: Size {n}
+      color: Colour {n}
+      canvas: Drawing area
+      weight: ≈ {n} bytes in the save
+      tools:
+        brush: Brush
+        eraser: Eraser
+        fill: Paint bucket
+      unsaved:
+        title: Close without saving?
+        text: '"{name}" has unsaved changes.'
+        confirm: Close anyway
+    Viewer:
+      current: This is the current wallpaper
   lootbox:
     Gift:
       rarity:
@@ -4727,6 +4789,47 @@ composables:
       medium: medium
       long: long
     busyShort: Busy
+  usePcFileActions:
+    create: Create
+    new: New
+    newFolder:
+      title: Folder name
+      name: New folder
+      menu: Folder
+    newText:
+      title: Document name
+      name: New document.txt
+      menu: Text document
+    newDrawing: Paint drawing
+    open: Open
+    wallpaper: Set as wallpaper
+    wallpaperSet: Wallpaper changed.
+    editPaint: Edit in Paint
+    rename:
+      title: Rename
+      confirm: Rename
+      menu: Rename
+    move:
+      title: Move to…
+      menu: Move to…
+    duplicate: Duplicate
+    toTrash: Move to the trash
+    trashed: Moved to the trash.
+    moved: Moved to "{folder}".
+    restore: Restore
+    purge: Delete for good
+    empty:
+      menu: Empty the trash
+      title: Empty the trash?
+      text: '{n} item(s) will be deleted for good.'
+      confirm: Empty
+    refusedOnly: Nothing to empty, and the remaining files refuse to leave.
+    refusedSome: Trash emptied. A few files refuse to leave.
+    fail:
+      full: Disk full or 200 files reached. Delete some files.
+      depth: Too many sub-folders (6 levels at most).
+      missing: Not possible here.
+      move: Cannot move there.
 data:
   badges:
     space:

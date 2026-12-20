@@ -1,0 +1,28 @@
+fr:
+  untitled: Sans titre.txt
+  save: Enregistrer
+  saveAs: Enregistrer sous…
+  new: Nouveau
+  open: Ouvrir…
+  saved: Enregistré.
+  modified: Modifié
+  count: '{n} / {max} caractères'
+  placeholder: Écris ici…
+  unsaved:
+    title: Fermer sans enregistrer ?
+    text: '« {name} » a des modifications non enregistrées.'
+    confirm: Fermer quand même
+en:
+  untitled: Untitled.txt
+  save: Save
+  saveAs: Save as…
+  new: New
+  open: Open…
+  saved: Saved.
+  modified: Modified
+  count: '{n} / {max} characters'
+  placeholder: Write here…
+  unsaved:
+    title: Close without saving?
+    text: '"{name}" has unsaved changes.'
+    confirm: Close anyway

@@ -2877,6 +2877,10 @@ components:
         chess: Mat en N coups
         player: Splotireichy
         oignon: Oignon
+        explorer: Explorateur
+        notepad: Bloc-notes
+        paint: Paint
+        viewer: Visionneuse
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -2901,6 +2905,8 @@ components:
       loggingOutHint: Merci d'avoir utilisé le cyber. À bientôt.
       menu:
         arrange: Réorganiser les icônes
+        wallpaper: Changer le fond d'écran…
+        villageWallpaper: Fond du village
     Window:
       minimize: Réduire
       close: Fermer
@@ -3640,6 +3646,62 @@ components:
         sold: Lot repris. +{n} Shlagpurs.
     ContextMenu:
       label: Menu contextuel
+    DialogHost:
+      cancel: Annuler
+      noText: Aucun fichier texte pour le moment.
+    Explorer:
+      root: Ce PC
+      up: Dossier parent
+      path: Chemin
+      new: Nouveau
+      empty: Vider
+      emptyFolder: Dossier vide. Clic droit (ou appui long) pour créer un fichier.
+      emptyTrash: La corbeille est vide.
+      actions: Actions pour {name}
+      count: '{n} élément | {n} éléments'
+      disk: Disque {used} / {limit} Ko
+      places:
+        label: Emplacements
+        desktop: Bureau
+        documents: Documents
+        images: Images
+        trash: Corbeille
+    Notepad:
+      untitled: Sans titre.txt
+      save: Enregistrer
+      saveAs: Enregistrer sous…
+      new: Nouveau
+      open: Ouvrir…
+      saved: Enregistré.
+      modified: Modifié
+      count: '{n} / {max} caractères'
+      placeholder: Écris ici…
+      unsaved:
+        title: Fermer sans enregistrer ?
+        text: « {name} » a des modifications non enregistrées.
+        confirm: Fermer quand même
+    Paint:
+      untitled: Sans titre.png
+      defaultName: Mon dessin.png
+      save: Enregistrer
+      saveAs: Enregistrer le dessin
+      saved: Enregistré dans Images.
+      clear: Effacer
+      undo: Annuler le dernier trait
+      size: Taille {n}
+      color: Couleur {n}
+      canvas: Zone de dessin
+      weight: ≈ {n} octets dans la sauvegarde
+      tools:
+        brush: Pinceau
+        eraser: Gomme
+        fill: Pot de peinture
+      unsaved:
+        title: Fermer sans enregistrer ?
+        text: « {name} » a des modifications non enregistrées.
+        confirm: Fermer quand même
+    Viewer:
+      current: C'est le fond d'écran actuel
   lootbox:
     Gift:
       rarity:
@@ -4734,6 +4796,47 @@ composables:
       medium: moyenne
       long: longue
     busyShort: Occupé
+  usePcFileActions:
+    create: Créer
+    new: Nouveau
+    newFolder:
+      title: Nom du dossier
+      name: Nouveau dossier
+      menu: Dossier
+    newText:
+      title: Nom du document
+      name: Nouveau document.txt
+      menu: Document texte
+    newDrawing: Dessin Paint
+    open: Ouvrir
+    wallpaper: Définir comme fond d'écran
+    wallpaperSet: Fond d'écran changé.
+    editPaint: Modifier dans Paint
+    rename:
+      title: Renommer
+      confirm: Renommer
+      menu: Renommer
+    move:
+      title: Déplacer vers…
+      menu: Déplacer vers…
+    duplicate: Dupliquer
+    toTrash: Mettre à la corbeille
+    trashed: Mis à la corbeille.
+    moved: Déplacé dans « {folder} ».
+    restore: Restaurer
+    purge: Supprimer définitivement
+    empty:
+      menu: Vider la corbeille
+      title: Vider la corbeille ?
+      text: '{n} élément(s) seront supprimés pour de bon.'
+      confirm: Vider
+    refusedOnly: Rien à vider, et les fichiers qui restent refusent de partir.
+    refusedSome: Corbeille vidée. Quelques fichiers refusent de partir.
+    fail:
+      full: Disque plein ou 200 fichiers atteints. Supprime des fichiers.
+      depth: Trop de sous-dossiers (6 niveaux maximum).
+      missing: Impossible ici.
+      move: Impossible de déplacer ici.
 data:
   badges:
     space:

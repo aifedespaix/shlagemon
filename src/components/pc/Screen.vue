@@ -4,9 +4,14 @@ import type { PcGameId } from '~/data/pc/games'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
 import { providePcContextMenu, usePcContextMenu } from '~/composables/usePcContextMenu'
+import { providePcDialogs } from '~/composables/usePcDialogsHost'
+import { createPcFileActions } from '~/composables/usePcFileActions'
+import { pcActionsKey, pcShellKey } from '~/composables/usePcShell'
 import { etronDecision } from '~/data/etronDecisions'
 import { pcGameLooks, pcGames, pcGameSizes, villageGames } from '~/data/pc/games'
+import { PC_TRASH, usePcFilesStore } from '~/stores/pcFiles'
 import { usePlayerStore } from '~/stores/player'
+import { pixelsToDataUrl } from '~/utils/pcImage'
 
 /**
  * The cybercafé computer: a login screen, then a desktop with its apps
@@ -39,11 +44,25 @@ const contextMenu = providePcContextMenu()
 const desktopIcons = ref<{ resetLayout: () => void } | null>(null)
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
-const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
+const files = usePcFilesStore()
+/** Wallpaper chosen by the player (a picture of the game or a drawing), else the village's. */
+const chosenWallpaper = computed(() => {
+  const id = files.wallpaper
+  const node = id
+    ? files.get(id)
+    : undefined
+  if (!id || !node || node.kind !== 'image' || node.parent === PC_TRASH)
+    return null
+  const src = files.assetSrc(id) ?? pixelsToDataUrl(node.pixels ?? '')
+  return src
+    ? { src, pixelated: !files.isAsset(id) }
+    : null
+})
+const wallpaper = computed(() => `url(${chosenWallpaper.value?.src ?? `/pc/wallpapers/${props.villageId}.svg`})`)
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | 'oignon' | PcGameId
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | 'oignon' | 'explorer' | 'notepad' | 'paint' | 'viewer' | PcGameId
 interface PcWindow {
   /** Identifies the window: the app, or the app and its document. */
   key: string
@@ -57,12 +76,70 @@ interface PcWindow {
   maximized: boolean
   z: number
   minimized: boolean
+  /** Name given by the app inside (the open file). */
+  label?: string
+  /** The document has changes that are not saved. */
+  dirty?: boolean
+  /** Asks the app inside whether the window may close. */
+  guard?: () => boolean | Promise<boolean>
+  /** Folder the explorer shows. */
+  start?: string
+  /** File of the editor or viewer, and folder of a new document. */
+  file?: string
+  parent?: string
 }
 
 /** Open windows, in opening order. */
 const windows = ref<PcWindow[]>([])
 /** Whether the start menu is open. */
 const startMenu = ref(false)
+
+/* ---------- Files: what the apps can ask of the desktop ---------- */
+
+let documentSeq = 0
+const { dialogs, pending: pendingDialog, toastText } = providePcDialogs()
+
+const shell = {
+  openExplorer(folder?: string) {
+    const existing = windows.value.find(w => w.key === 'explorer')
+    if (existing) {
+      // Reset first, so asking for the same folder twice navigates again.
+      existing.start = undefined
+      nextTick(() => {
+        existing.start = folder
+      })
+    }
+    openApp('explorer', undefined, { start: folder })
+  },
+  openNotepad(target: { file?: string, parent?: string } = {}) {
+    openApp('notepad', undefined, {
+      ...target,
+      key: target.file
+        ? `notepad:${target.file}`
+        : `notepad:new${++documentSeq}`,
+    })
+  },
+  openPaint(target: { file?: string, parent?: string } = {}) {
+    openApp('paint', undefined, {
+      ...target,
+      key: target.file
+        ? `paint:${target.file}`
+        : `paint:new${++documentSeq}`,
+    })
+  },
+  openViewer(file: string) {
+    openApp('viewer', undefined, { file, key: `viewer:${file}` })
+  },
+  closeFor(file: string) {
+    for (const win of windows.value.filter(w => w.file === file))
+      close(win, true)
+  },
+  launchOignon,
+  hasOignon: () => bar.context(props.villageId).clitolandUnlocked,
+}
+const actions = createPcFileActions(shell, dialogs, (key, named) => t(key, named ?? {}))
+provide(pcShellKey, shell)
+provide(pcActionsKey, actions)
 
 /* ---------- Login ---------- */
 
@@ -126,6 +203,10 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   player: { width: 560, height: 620 },
   etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
+  explorer: { width: 700, height: 460 },
+  notepad: { width: 560, height: 420 },
+  paint: { width: 640, height: 500 },
+  viewer: { width: 560, height: 420 },
   oignon: { width: 940, height: 640 },
 }
 
@@ -140,6 +221,10 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   player: { icon: '/pc/splotireichy.svg', tile: 'bg-[#0e100f]' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
+  explorer: { icon: 'i-carbon:folder-open', tile: 'bg-amber-500' },
+  notepad: { icon: 'i-carbon:document', tile: 'bg-teal-600' },
+  paint: { icon: 'i-carbon:paint-brush', tile: 'bg-pink-600' },
+  viewer: { icon: 'i-carbon:image', tile: 'bg-sky-600' },
   oignon: { icon: 'i-game-icons:garlic', tile: 'bg-[#5c3373]' },
 }
 
@@ -164,6 +249,9 @@ const apps = computed(() => ([
   ...(slipRoad.discovered
     ? ['oignon' as const]
     : []),
+  'explorer',
+  'notepad',
+  'paint',
   'trash',
 ] as const).map(id => ({
   id,
@@ -172,21 +260,53 @@ const apps = computed(() => ([
   badge: badges.value[id] ?? 0,
 })))
 
-/** Icons of the desktop grid: the apps for now. */
-const desktopEntries = computed<DesktopEntry[]>(() => apps.value.map(app => ({
-  id: app.id,
-  label: app.label,
-  aria: app.badge
-    ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}`
-    : app.label,
-  icon: app.icon,
-  tile: app.tile,
-  badge: app.badge,
-})))
+/** Icons of the desktop grid: the apps, then the files of the Desktop folder. */
+const desktopEntries = computed<DesktopEntry[]>(() => [
+  ...apps.value.map(app => ({
+    id: app.id,
+    label: app.label,
+    aria: app.badge
+      ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}`
+      : app.label,
+    icon: app.icon,
+    tile: app.tile,
+    badge: app.badge,
+  })),
+  ...files.children('desktop').map((node): DesktopEntry => ({
+    id: node.id,
+    label: node.name,
+    icon: node.kind === 'folder'
+      ? 'i-carbon:folder-open'
+      : node.kind === 'text'
+        ? 'i-carbon:document'
+        : pixelsToDataUrl(node.pixels ?? '') || 'i-carbon:image',
+    tile: node.kind === 'folder'
+      ? 'bg-amber-500'
+      : node.kind === 'text'
+        ? 'bg-teal-600'
+        : 'bg-white',
+    menu: () => actions.nodeMenu(node.id),
+  })),
+])
 
 /** Menu of the bare desktop. */
 const { handlers: desktopMenuHandlers } = usePcContextMenu(contextMenu)
 const desktopMenu = computed(() => desktopMenuHandlers(() => [
+  ...actions.folderMenu('desktop'),
+  'separator',
+  {
+    id: 'wallpaper',
+    label: t('components.pc.Screen.menu.wallpaper'),
+    icon: 'i-carbon:image',
+    run: () => shell.openExplorer('images'),
+  },
+  {
+    id: 'village-wallpaper',
+    label: t('components.pc.Screen.menu.villageWallpaper'),
+    icon: 'i-carbon:reset',
+    disabled: !files.wallpaper,
+    run: () => files.setWallpaper(null),
+  },
   {
     id: 'arrange',
     label: t('components.pc.Screen.menu.arrange'),
@@ -195,11 +315,33 @@ const desktopMenu = computed(() => desktopMenuHandlers(() => [
   },
 ]))
 
+function openEntry(id: string) {
+  if (files.get(id))
+    actions.open(id)
+  else
+    launch(id as AppId | 'counter')
+}
+
+function onDesktopDrop(event: DragEvent) {
+  const id = event.dataTransfer?.getData('application/x-pc-node')
+  if (id) {
+    event.preventDefault()
+    actions.drop(id, 'desktop')
+  }
+}
+function onDesktopDragOver(event: DragEvent) {
+  if (event.dataTransfer?.types.includes('application/x-pc-node'))
+    event.preventDefault()
+}
+
 /** Title and icon of an app's window. */
-function titleOf(app: AppId) {
+function titleOf(win: PcWindow) {
+  const name = win.label ?? t(`components.pc.Screen.apps.${win.app}`)
   return {
-    title: t(`components.pc.Screen.apps.${app}`),
-    icon: appLook[app].icon,
+    title: win.dirty
+      ? `● ${name}`
+      : name,
+    icon: appLook[win.app].icon,
   }
 }
 
@@ -248,9 +390,10 @@ function setMessenger(el: unknown) {
   messenger = el as typeof messenger
 }
 
-function openApp(app: AppId, chat?: string) {
+function openApp(app: AppId, chat?: string, extra: Partial<Pick<PcWindow, 'start' | 'file' | 'parent'>> & { key?: string } = {}) {
   startMenu.value = false
-  const existing = windows.value.find(w => w.key === app)
+  const key = extra.key ?? app
+  const existing = windows.value.find(w => w.key === key)
   if (existing) {
     focus(existing)
   }
@@ -259,8 +402,11 @@ function openApp(app: AppId, chat?: string) {
     const { width, height } = size(app)
     const offset = windows.value.length * 28
     windows.value.push({
-      key: app,
+      key,
       app,
+      start: extra.start,
+      file: extra.file,
+      parent: extra.parent,
       width,
       height,
       maximized: false,
@@ -292,6 +438,14 @@ function openArticle(id: PcArticleId) {
 function launch(id: AppId | 'counter') {
   if (id === 'counter')
     openApp('messenger', 'group')
+  else if (id === 'trash')
+    shell.openExplorer(PC_TRASH)
+  else if (id === 'explorer')
+    shell.openExplorer()
+  else if (id === 'notepad')
+    shell.openNotepad()
+  else if (id === 'paint')
+    shell.openPaint()
   else
     openApp(id)
 }
@@ -304,7 +458,9 @@ const immersive = computed(() => fill.value
 watch(immersive, on => emit('immersive', on), { immediate: true })
 onBeforeUnmount(() => emit('immersive', false))
 
-function close(win: PcWindow) {
+async function close(win: PcWindow, force = false) {
+  if (!force && win.guard && !(await win.guard()))
+    return
   sfx.play('pcClose')
   windows.value = windows.value.filter(w => w !== win)
   if (win.app === 'messenger')
@@ -556,17 +712,6 @@ const drunkLabel = computed(() => t(`components.bar.DrunkChip.levels.${bar.drunk
 
 /* ---------- Trash ---------- */
 
-const trashFiles = computed(() => [
-  'program',
-  'apology',
-  'tab',
-  'holidays',
-  ...(bar.context(props.villageId).clitolandUnlocked
-    ? ['oignon' as const]
-    : []),
-] as const)
-const trashRefused = ref(false)
-
 /** Le fichier de la corbeille de Clito Land : il ouvre Oignon et reste sur le bureau. */
 function launchOignon() {
   slipRoad.discovered = true
@@ -577,10 +722,11 @@ function launchOignon() {
 <template>
   <div
     class="relative h-full min-h-0 w-full flex flex-col overflow-hidden rounded-xl bg-gray-900 bg-cover bg-center text-gray-900 dark:text-gray-100"
-    :style="{ backgroundImage: wallpaper }"
+    :style="{ backgroundImage: wallpaper, imageRendering: chosenWallpaper?.pixelated ? 'pixelated' : undefined }"
     @keydown="onKeydown"
   >
     <PcContextMenu :sheet="fill" />
+    <PcDialogHost :pending="pendingDialog" :toast="toastText" />
 
     <!-- Logout -->
     <div
@@ -649,15 +795,17 @@ function launchOignon() {
           :height="deskHeight"
           :aria-label="t('components.pc.Screen.desktop')"
           v-bind="desktopMenu"
-          @open="launch($event as AppId | 'counter')"
+          @open="openEntry"
+          @dragover="onDesktopDragOver"
+          @drop="onDesktopDrop"
         />
 
         <PcWindow
           v-for="win in windows"
           v-show="!win.minimized"
           :key="win.key"
-          :title="titleOf(win.app).title"
-          :icon="titleOf(win.app).icon"
+          :title="titleOf(win).title"
+          :icon="titleOf(win).icon"
           :fill="fill"
           :maximized="win.maximized"
           :x="win.x"
@@ -672,6 +820,9 @@ function launchOignon() {
           @move="(x: number, y: number) => move(win, x, y)"
           @resize="rect => resize(win, rect)"
           @maximize="toggleMaximize(win)"
+          @title="label => win.label = label"
+          @dirty="dirty => win.dirty = dirty"
+          @guard="check => win.guard = check"
         >
           <PcMessenger
             v-if="win.app === 'messenger'"
@@ -692,29 +843,10 @@ function launchOignon() {
           <PcPicross v-else-if="win.app === 'picross'" />
           <PcEtronCoin v-else-if="win.app === 'etron'" />
           <PcOignon v-else-if="win.app === 'oignon'" />
-          <div v-else class="flex flex-1 flex-col gap-2 bg-white p-3 text-sm dark:bg-gray-800">
-            <ul class="flex flex-col divide-y divide-gray-200 dark:divide-gray-700">
-              <li v-for="file in trashFiles" :key="file" class="flex items-center gap-2 py-1.5">
-                <span class="i-carbon:document h-5 w-5 shrink-0 text-gray-500" aria-hidden="true" />
-                <span class="min-w-0 flex flex-1 flex-col">
-                  <span class="truncate text-xs font-mono">{{ t(`components.pc.Screen.trash.${file}.name`) }}</span>
-                  <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t(`components.pc.Screen.trash.${file}.note`) }}</span>
-                </span>
-                <UiButton v-if="file === 'oignon'" size="sm" variant="outline" tone="neutral" native-type="button" @click="launchOignon">
-                  {{ t('components.pc.Screen.trash.launch') }}
-                </UiButton>
-              </li>
-            </ul>
-            <div class="mt-auto flex flex-col items-end gap-1">
-              <UiButton size="sm" variant="outline" tone="neutral" native-type="button" @click="trashRefused = true">
-                <span class="i-carbon:trash-can" aria-hidden="true" />
-                {{ t('components.pc.Screen.trash.empty') }}
-              </UiButton>
-              <p v-if="trashRefused" class="text-right text-xs text-gray-600 dark:text-gray-300" role="status">
-                {{ t('components.pc.Screen.trash.refused') }}
-              </p>
-            </div>
-          </div>
+          <PcExplorer v-else-if="win.app === 'explorer'" :start="win.start" />
+          <PcNotepad v-else-if="win.app === 'notepad'" :file="win.file" :parent="win.parent" />
+          <PcPaint v-else-if="win.app === 'paint'" :file="win.file" :parent="win.parent" />
+          <PcViewer v-else-if="win.app === 'viewer' && win.file" :file="win.file" />
         </PcWindow>
 
         <!-- Notifications -->
@@ -796,7 +928,7 @@ function launchOignon() {
         </div>
 
         <ul class="min-w-0 flex flex-1 items-center gap-1 overflow-x-auto" :aria-label="t('components.pc.Screen.openApps')">
-          <li v-for="win in windows" :key="win.app" class="min-w-0">
+          <li v-for="win in windows" :key="win.key" class="min-w-0">
             <button
               type="button"
               class="h-9 max-w-40 min-w-0 flex items-center gap-1.5 rounded-md px-2 text-sm hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
@@ -804,9 +936,9 @@ function launchOignon() {
               :aria-pressed="focused === win"
               @click="toggle(win)"
             >
-              <PcAppIcon :icon="titleOf(win.app).icon" class="h-4 w-4 shrink-0" />
-              <span class="hidden truncate sm:inline">{{ titleOf(win.app).title }}</span>
-              <span class="sr-only sm:hidden">{{ titleOf(win.app).title }}</span>
+              <PcAppIcon :icon="titleOf(win).icon" class="h-4 w-4 shrink-0" />
+              <span class="hidden truncate sm:inline">{{ titleOf(win).title }}</span>
+              <span class="sr-only sm:hidden">{{ titleOf(win).title }}</span>
             </button>
           </li>
         </ul>

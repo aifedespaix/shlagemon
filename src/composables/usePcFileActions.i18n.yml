@@ -1,0 +1,82 @@
+fr:
+  create: Créer
+  new: Nouveau
+  newFolder:
+    title: Nom du dossier
+    name: Nouveau dossier
+    menu: Dossier
+  newText:
+    title: Nom du document
+    name: Nouveau document.txt
+    menu: Document texte
+  newDrawing: Dessin Paint
+  open: Ouvrir
+  wallpaper: Définir comme fond d'écran
+  wallpaperSet: Fond d'écran changé.
+  editPaint: Modifier dans Paint
+  rename:
+    title: Renommer
+    confirm: Renommer
+    menu: Renommer
+  move:
+    title: Déplacer vers…
+    menu: Déplacer vers…
+  duplicate: Dupliquer
+  toTrash: Mettre à la corbeille
+  trashed: Mis à la corbeille.
+  moved: Déplacé dans « {folder} ».
+  restore: Restaurer
+  purge: Supprimer définitivement
+  empty:
+    menu: Vider la corbeille
+    title: Vider la corbeille ?
+    text: '{n} élément(s) seront supprimés pour de bon.'
+    confirm: Vider
+  refusedOnly: Rien à vider, et les fichiers qui restent refusent de partir.
+  refusedSome: Corbeille vidée. Quelques fichiers refusent de partir.
+  fail:
+    full: Disque plein ou 200 fichiers atteints. Supprime des fichiers.
+    depth: Trop de sous-dossiers (6 niveaux maximum).
+    missing: Impossible ici.
+    move: Impossible de déplacer ici.
+en:
+  create: Create
+  new: New
+  newFolder:
+    title: Folder name
+    name: New folder
+    menu: Folder
+  newText:
+    title: Document name
+    name: New document.txt
+    menu: Text document
+  newDrawing: Paint drawing
+  open: Open
+  wallpaper: Set as wallpaper
+  wallpaperSet: Wallpaper changed.
+  editPaint: Edit in Paint
+  rename:
+    title: Rename
+    confirm: Rename
+    menu: Rename
+  move:
+    title: Move to…
+    menu: Move to…
+  duplicate: Duplicate
+  toTrash: Move to the trash
+  trashed: Moved to the trash.
+  moved: Moved to "{folder}".
+  restore: Restore
+  purge: Delete for good
+  empty:
+    menu: Empty the trash
+    title: Empty the trash?
+    text: '{n} item(s) will be deleted for good.'
+    confirm: Empty
+  refusedOnly: Nothing to empty, and the remaining files refuse to leave.
+  refusedSome: Trash emptied. A few files refuse to leave.
+  fail:
+    full: Disk full or 200 files reached. Delete some files.
+    depth: Too many sub-folders (6 levels at most).
+    missing: Not possible here.
+    move: Cannot move there.
