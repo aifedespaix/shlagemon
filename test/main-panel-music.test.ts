@@ -4,6 +4,8 @@ import { nextTick } from 'vue'
 import { useAudioStore } from '../src/stores/audio'
 import { useMainPanelStore } from '../src/stores/mainPanel'
 import { useUIStore } from '../src/stores/ui'
+import { useZoneStore } from '../src/stores/zone'
+import { useZoneTravelStore } from '../src/stores/zoneTravel'
 
 /** Ensure POI panels trigger their dedicated background music. */
 describe('main panel music', () => {
@@ -36,5 +38,26 @@ describe('main panel music', () => {
     await nextTick()
     const last = spy.mock.calls.at(-1)![0]
     expect(last).not.toContain('laboratory')
+  })
+})
+
+describe('zone music during travel', () => {
+  it('waits for the arrival before playing the new zone music', async () => {
+    setActivePinia(createPinia())
+    const travel = useZoneTravelStore()
+    const zone = useZoneStore()
+    useUIStore()
+    const audio = useAudioStore()
+    const fade = vi.spyOn(audio, 'fadeToMusic')
+    const out = vi.spyOn(audio, 'fadeOutMusic')
+    await nextTick()
+    fade.mockClear()
+    travel.step(zone.currentId, zone.currentId)
+    await nextTick()
+    expect(out).toHaveBeenCalled()
+    expect(fade).not.toHaveBeenCalled()
+    travel.reset()
+    await nextTick()
+    expect(fade).toHaveBeenCalled()
   })
 })

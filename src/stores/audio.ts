@@ -193,6 +193,24 @@ export const useAudioStore = defineStore('audio', () => {
     currentMusic.value = next
   }
 
+  /** Fades the current music out and drops it, so the next `fadeToMusic` starts a fresh one. */
+  function fadeOutMusic() {
+    if (isServer || !currentMusic.value)
+      return
+    const old = currentMusic.value
+    currentMusic.value = null
+    if (import.meta.env.VITEST || !isMusicEnabled.value) {
+      old.stop()
+      old.unload()
+      return
+    }
+    old.fade(old.volume(), 0, 600)
+    setTimeout(() => {
+      old.stop()
+      old.unload()
+    }, 600)
+  }
+
   function playRandomMusic(category: keyof typeof tracks) {
     if (isServer)
       return
@@ -333,6 +351,7 @@ export const useAudioStore = defineStore('audio', () => {
       : currentMusic,
     playMusic,
     fadeToMusic,
+    fadeOutMusic,
     playRandomMusic,
     fadeToRandomMusic,
     stopMusic,

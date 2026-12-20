@@ -9,6 +9,8 @@ export const useUIStore = defineStore('ui', () => {
   const trainerBattle = useTrainerBattleStore()
   const arena = useArenaStore()
   const audio = useAudioStore()
+  const travel = useZoneTravelStore()
+  const router = useRouter()
   const dialogStore = useDialogStore()
   const gameState = useGameStateStore()
   const inventory = useInventoryStore()
@@ -43,16 +45,28 @@ export const useUIStore = defineStore('ui', () => {
     breeding: '/audio/musics/breeding.ogg',
     laboratory: '/audio/musics/laboratory/space.ogg',
   }
+  /** The home / main menu is showing: the saved zone's music must not play there. */
+  const onMenu = () => {
+    const name = router?.currentRoute.value.name
+    return typeof name === 'string' && name.endsWith('-home')
+  }
   // Explicit tuple typing keeps arguments in sync when adding new sources
-  watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean], true>(
+  watch<[MainPanel, ZoneId, string | undefined, ZoneType, boolean, boolean, boolean], true>(
     () => [
       mainPanel.current,
       zone.current.id,
       trainerBattle.current?.character.id,
       zone.current.type,
       arena.inBattle,
+      travel.active,
+      onMenu(),
     ],
-    ([panel, zoneId, trainerCharId, zoneType, inArenaBattle]) => {
+    ([panel, zoneId, trainerCharId, zoneType, inArenaBattle, travelling, menu]) => {
+      // Menu or trip in progress: the zone is not "entered" yet, so its music waits.
+      if (menu || travelling) {
+        audio.fadeOutMusic()
+        return
+      }
       const directTrack = panelMusics[panel]
       if (directTrack) {
         audio.fadeToMusic(directTrack)
