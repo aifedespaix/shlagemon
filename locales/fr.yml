@@ -8142,6 +8142,22 @@ pages:
     theme: Changer de thème
 stores:
   achievements:
+    resistanceTitle: 'Résistance : palier {n}'
+    resistanceDescription: 'Atteindre le palier {n} de la Résistance Shlag.'
+    purTitle: '{n} Schlags purs'
+    purDescription: 'Gagner {n} Schlags purs au total.'
+    arenaanoTitle: '{n} Défi(s) Anomalie'
+    arenaanoDescription: 'Réussir {n} fois le Défi d''arène Anomalie.'
+    arenastreakTitle: '{n} jours de Défi d''affilée'
+    arenastreakDescription: 'Réussir le Défi d''arène Anomalie {n} jours d''affilée.'
+    loginTitle: '{n} jours de connexion d''affilée'
+    loginDescription: 'Récupérer la récompense quotidienne {n} jours d''affilée.'
+    ultraMasterTitle: Master du Cosmos
+    ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
+    fachTitle: '{n} victoires à la Fach''Hour'
+    fachDescription: 'Vaincre {n} Shlagémon du type de la Fach''Hour pendant son heure.'
+    ambushTitle: '{n} attaques surprises repoussées'
+    ambushDescription: 'Battre {n} roi(s) ou reine(s) contaminé(s) qui vous tendent une embuscade.'
     rarity100Title: '{n} à la rareté 100'
     rarity100Description: 'Amener {n} Shlagémon différent(s) à la rareté 100.'
     ultraTitle: '{n} ultra shiny'

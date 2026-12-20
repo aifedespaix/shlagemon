@@ -48,8 +48,23 @@ export const summitAchievements: readonly string[] = [
 ]
 
 /** Séries réservées à l'anomalie (invisibles tant qu'elle n'a pas frappé). */
-const anomalySeries: readonly string[] = ['ultra', 'rarity200', 'lvl200']
-const anomalySummits: readonly string[] = ['dex-ultra-all', 'dex-rarity200-all', 'boss-final']
+const anomalySeries: readonly string[] = [
+  'ultra',
+  'rarity200',
+  'lvl200',
+  'fach',
+  'ambush',
+  'resistance',
+  'pur',
+  'arenaano',
+  'arenastreak',
+]
+const anomalySummits: readonly string[] = [
+  'dex-ultra-all',
+  'dex-rarity200-all',
+  'boss-final',
+  'ultra-master',
+]
 
 /**
  * Succès cachés tant que l'anomalie n'est pas déclenchée : ultra shiny,
@@ -143,6 +158,41 @@ const series: Record<string, Series> = {
     thresholds: [1, 10, 100],
     difficulties: [3, 4, 4],
   },
+  'fach': {
+    category: 'combat',
+    thresholds: [10, 50, 200, 1000],
+    difficulties: [2, 3, 3, 4],
+  },
+  'ambush': {
+    category: 'combat',
+    thresholds: [1, 10, 50],
+    difficulties: [3, 3, 4],
+  },
+  'resistance': {
+    category: 'progress',
+    thresholds: [5, 10, 17],
+    difficulties: [3, 3, 4],
+  },
+  'pur': {
+    category: 'economy',
+    thresholds: [1000, 10000, 100000],
+    difficulties: [2, 3, 4],
+  },
+  'arenaano': {
+    category: 'combat',
+    thresholds: [1, 10, 50],
+    difficulties: [3, 3, 4],
+  },
+  'arenastreak': {
+    category: 'combat',
+    thresholds: [3, 7],
+    difficulties: [3, 4],
+  },
+  'login': {
+    category: 'misc',
+    thresholds: [7, 30],
+    difficulties: [2, 3],
+  },
   'dex': {
     category: 'collection',
     thresholds: [10, 50, 75, 99, 100],
@@ -178,6 +228,8 @@ export function achievementMeta(id: string): AchievementMeta | null {
 
   if (id === 'dex-ultra-all' || id === 'dex-rarity200-all')
     return { category: 'collection', difficulty: 4 }
+  if (id === 'ultra-master')
+    return { category: 'capture', difficulty: 4 }
   if (id === 'boss-final')
     return { category: 'progress', difficulty: 4 }
 

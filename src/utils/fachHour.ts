@@ -7,6 +7,12 @@ export const FACH_HOUR_MULTIPLIER = 2
 /** Part des rencontres d'anomalie tirées parmi le type de la Fach'Hour. */
 export const FACH_HOUR_SPAWN_SHARE = 0.3
 
+/** Chance de shiny d'un sauvage du type de la Fach'Hour (1 % le reste du temps). */
+export const FACH_HOUR_SHINY_CHANCE = 0.03
+
+/** Facteur sur la chance d'ultra shiny d'un sauvage du type de la Fach'Hour. */
+export const FACH_HOUR_ULTRA_FACTOR = 2
+
 const HOUR = 3_600_000
 
 /**

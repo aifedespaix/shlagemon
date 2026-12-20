@@ -380,6 +380,7 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
 
 /** Victoire sur une attaque : Schlags purs, et une loot box à la première victoire sur ce dresseur. */
 function settleAmbush() {
+  notifyAchievement({ type: 'ambush-win' })
   const gain = ambushShlagpur(roster.value, resistance.shlagpurPct, mon => isFachHour(mon))
   ambushPur.value = gain
   if (gain > 0)

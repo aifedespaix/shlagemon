@@ -45,6 +45,22 @@ fr:
   dexRarity200AllDescription: Amener tout le Shlagédex à la rareté 200.
   bossFinalTitle: Fin de la maladie de l'espace
   bossFinalDescription: Vaincre le boss final et tous ses Shlagémon chromatiques.
+  fachTitle: '{n} victoires à la Fach''Hour'
+  fachDescription: 'Vaincre {n} Shlagémon du type de la Fach''Hour pendant son heure.'
+  ambushTitle: '{n} attaques surprises repoussées'
+  ambushDescription: 'Battre {n} roi(s) ou reine(s) contaminé(s) qui vous tendent une embuscade.'
+  resistanceTitle: 'Résistance : palier {n}'
+  resistanceDescription: 'Atteindre le palier {n} de la Résistance Shlag.'
+  purTitle: '{n} Schlags purs'
+  purDescription: 'Gagner {n} Schlags purs au total.'
+  arenaanoTitle: '{n} Défi(s) Anomalie'
+  arenaanoDescription: 'Réussir {n} fois le Défi d''arène Anomalie.'
+  arenastreakTitle: '{n} jours de Défi d''affilée'
+  arenastreakDescription: 'Réussir le Défi d''arène Anomalie {n} jours d''affilée.'
+  loginTitle: '{n} jours de connexion d''affilée'
+  loginDescription: 'Récupérer la récompense quotidienne {n} jours d''affilée.'
+  ultraMasterTitle: Master du Cosmos
+  ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
 en:
   barRoundTitles:
     1: My round!
@@ -92,3 +108,19 @@ en:
   dexRarity200AllDescription: Raise the whole Shlagédex to rarity 200.
   bossFinalTitle: End of the Space Sickness
   bossFinalDescription: Defeat the final boss and all of its chromatic Shlagémon.
+  fachTitle: '{n} Fach''Hour wins'
+  fachDescription: 'Defeat {n} Shlagémon of the Fach''Hour type during its hour.'
+  ambushTitle: '{n} ambushes beaten'
+  ambushDescription: 'Beat {n} contaminated king(s) or queen(s) who ambush you.'
+  resistanceTitle: 'Resistance: rank {n}'
+  resistanceDescription: 'Reach rank {n} of the Shlag Resistance.'
+  purTitle: '{n} pure Schlags'
+  purDescription: 'Earn {n} pure Schlags in total.'
+  arenaanoTitle: '{n} Anomaly Challenge(s)'
+  arenaanoDescription: 'Clear the Anomaly arena Challenge {n} time(s).'
+  arenastreakTitle: '{n} Challenge days in a row'
+  arenastreakDescription: 'Clear the Anomaly arena Challenge {n} days in a row.'
+  loginTitle: '{n} login days in a row'
+  loginDescription: 'Claim the daily reward {n} days in a row.'
+  ultraMasterTitle: Cosmic Master
+  ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.

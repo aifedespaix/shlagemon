@@ -504,7 +504,7 @@ function handleEnd() {
 
 async function onCaptureEnd(success: boolean) {
   if (success && props.enemy) {
-    notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny })
+    notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
       const shlagpur = useAnomalyStore().active

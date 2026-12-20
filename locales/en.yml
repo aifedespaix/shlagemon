@@ -8142,6 +8142,22 @@ pages:
     theme: Toggle theme
 stores:
   achievements:
+    resistanceTitle: 'Resistance: rank {n}'
+    resistanceDescription: 'Reach rank {n} of the Shlag Resistance.'
+    purTitle: '{n} pure Schlags'
+    purDescription: 'Earn {n} pure Schlags in total.'
+    arenaanoTitle: '{n} Anomaly Challenge(s)'
+    arenaanoDescription: 'Clear the Anomaly arena Challenge {n} time(s).'
+    arenastreakTitle: '{n} Challenge days in a row'
+    arenastreakDescription: 'Clear the Anomaly arena Challenge {n} days in a row.'
+    loginTitle: '{n} login days in a row'
+    loginDescription: 'Claim the daily reward {n} days in a row.'
+    ultraMasterTitle: Cosmic Master
+    ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
+    fachTitle: '{n} Fach''Hour wins'
+    fachDescription: 'Defeat {n} Shlagémon of the Fach''Hour type during its hour.'
+    ambushTitle: '{n} ambushes beaten'
+    ambushDescription: 'Beat {n} contaminated king(s) or queen(s) who ambush you.'
     rarity100Title: '{n} at rarity 100'
     rarity100Description: 'Raise {n} different Shlagémon to rarity 100.'
     ultraTitle: '{n} ultra shiny'

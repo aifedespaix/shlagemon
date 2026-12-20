@@ -132,6 +132,8 @@ function earnChallenge(): string | null {
   // Défi Anomalie : la première victoire du jour rapporte aussi des Schlags purs.
   if (boxId && arena.challenge === 4)
     useGameStore().addShlagpur(300, { toast: true })
+  if (arena.challenge === 4)
+    notifyAchievement({ type: 'arena-anomaly' })
   return boxId
 }
 

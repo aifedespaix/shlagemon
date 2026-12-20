@@ -8,7 +8,7 @@ import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
 import { shlagpurForKill } from '~/utils/anomalyReward'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
-import { FACH_HOUR_SPAWN_SHARE, fachHourType, isFachHour } from '~/utils/fachHour'
+import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
 import { ULTRA_STAT_MULTIPLIER, ultraChance } from '~/utils/ultra'
 
@@ -71,7 +71,12 @@ function createEnemy(): DexShlagemon | null {
     applyStats(created)
     applyCurrentStats(created)
   }
-  if (anomaly.active && Math.random() < ultraChance(resistance.ultraSteps)) {
+  // Fach'Hour : les sauvages du type fâché sont plus souvent shiny (3 % au lieu de 1 %) et ultra shiny (×2).
+  const fached = anomaly.active && isFachHour(created)
+  if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
+    created.isShiny = true
+  const ultraRoll = ultraChance(resistance.ultraSteps) * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
+  if (anomaly.active && Math.random() < ultraRoll) {
     // Ultra shiny : mini-boss 200/200, un tiers plus costaud, capturable à la Master seulement.
     created.isUltra = true
     created.lvl = ANOMALY_MAX_LEVEL
@@ -141,7 +146,12 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
     ))
-    notifyAchievement({ type: 'battle-win', stronger, species: defeated.base.id })
+    notifyAchievement({
+      type: 'battle-win',
+      stronger,
+      species: defeated.base.id,
+      fachHour: anomaly.active && isFachHour(defeated),
+    })
     const shlagpur = anomaly.active
       ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra)
       : 0

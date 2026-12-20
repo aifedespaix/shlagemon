@@ -6,6 +6,7 @@ import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { achievementReward, isAnomalyAchievement } from '~/utils/achievementMeta'
+import { dayKey } from '~/utils/dayKey'
 import { notifyEtron } from '~/utils/etronNotify'
 import { formatCompact } from '~/utils/formatCompact'
 import { openAction } from '~/utils/notificationActions'
@@ -20,8 +21,10 @@ export interface Achievement {
 }
 
 export type AchievementEvent
-  = | { type: 'capture', shiny?: boolean }
-    | { type: 'battle-win', stronger: boolean, species?: string }
+  = | { type: 'capture', shiny?: boolean, ultra?: boolean }
+    | { type: 'battle-win', stronger: boolean, species?: string, fachHour?: boolean }
+    | { type: 'ambush-win' }
+    | { type: 'arena-anomaly' }
     | { type: 'battle-loss' }
     | { type: 'item-used' }
     | { type: 'king-defeated' }
@@ -47,6 +50,11 @@ export const useAchievementsStore = defineStore('achievements', () => {
     shiny: 0,
     minigameWins: 0,
     barRounds: 0,
+    fachKills: 0,
+    ambushWins: 0,
+    arenaAnomalyWins: 0,
+    arenaStreak: 0,
+    arenaLastDay: '',
   })
 
   const unlocked = useLocalStorage<Record<string, number>>(
@@ -73,6 +81,11 @@ export const useAchievementsStore = defineStore('achievements', () => {
     counters.shiny = 0
     counters.minigameWins = 0
     counters.barRounds = 0
+    counters.fachKills = 0
+    counters.ambushWins = 0
+    counters.arenaAnomalyWins = 0
+    counters.arenaStreak = 0
+    counters.arenaLastDay = ''
     unlocked.value = {}
     lastSeenCount.value = 0
   }
@@ -251,6 +264,115 @@ export const useAchievementsStore = defineStore('achievements', () => {
     defs.push(def)
     defMap[def.id] = def
   })
+  const fachThresholds = [10, 50, 200, 1000]
+  fachThresholds.forEach((n) => {
+    const def = {
+      id: `fach-${n}`,
+      title: 'stores.achievements.fachTitle',
+      titleParams: {
+        n: formatCompact(n),
+      },
+      description: 'stores.achievements.fachDescription',
+      descriptionParams: {
+        n: formatCompact(n),
+      },
+      icon: 'mdi:clock-alert-outline',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const ambushThresholds = [1, 10, 50]
+  ambushThresholds.forEach((n) => {
+    const def = {
+      id: `ambush-${n}`,
+      title: 'stores.achievements.ambushTitle',
+      titleParams: { n },
+      description: 'stores.achievements.ambushDescription',
+      descriptionParams: { n },
+      icon: 'mdi:crown-outline',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const resistance = useResistanceStore()
+  const login = useLoginCalendarStore()
+  const resistanceThresholds = [5, 10, 17]
+  resistanceThresholds.forEach((n) => {
+    const def = {
+      id: `resistance-${n}`,
+      title: 'stores.achievements.resistanceTitle',
+      titleParams: { n },
+      description: 'stores.achievements.resistanceDescription',
+      descriptionParams: { n },
+      icon: 'mdi:shield-star-outline',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const purThresholds = [1000, 10000, 100000]
+  purThresholds.forEach((n) => {
+    const def = {
+      id: `pur-${n}`,
+      title: 'stores.achievements.purTitle',
+      titleParams: {
+        n: formatCompact(n),
+      },
+      description: 'stores.achievements.purDescription',
+      descriptionParams: {
+        n: formatCompact(n),
+      },
+      icon: 'mdi:flask-outline',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const arenaAnoThresholds = [1, 10, 50]
+  arenaAnoThresholds.forEach((n) => {
+    const def = {
+      id: `arenaano-${n}`,
+      title: 'stores.achievements.arenaanoTitle',
+      titleParams: { n },
+      description: 'stores.achievements.arenaanoDescription',
+      descriptionParams: { n },
+      icon: 'mdi:sword-cross',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const arenaStreakThresholds = [3, 7]
+  arenaStreakThresholds.forEach((n) => {
+    const def = {
+      id: `arenastreak-${n}`,
+      title: 'stores.achievements.arenastreakTitle',
+      titleParams: { n },
+      description: 'stores.achievements.arenastreakDescription',
+      descriptionParams: { n },
+      icon: 'mdi:calendar-star',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const loginThresholds = [7, 30]
+  loginThresholds.forEach((n) => {
+    const def = {
+      id: `login-${n}`,
+      title: 'stores.achievements.loginTitle',
+      titleParams: { n },
+      description: 'stores.achievements.loginDescription',
+      descriptionParams: { n },
+      icon: 'mdi:calendar-check',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  })
+  const ultraMasterDef = {
+    id: 'ultra-master',
+    title: 'stores.achievements.ultraMasterTitle',
+    description: 'stores.achievements.ultraMasterDescription',
+    icon: 'mdi:pokeball',
+  }
+  defs.push(ultraMasterDef)
+  defMap[ultraMasterDef.id] = ultraMasterDef
   const anomalySummitDefs = [
     { id: 'dex-ultra-all', key: 'dexUltraAll', icon: 'mdi:star-shooting' },
     { id: 'dex-rarity200-all', key: 'dexRarity200All', icon: 'mdi:crown-circle' },
@@ -543,6 +665,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
         counters.captures += 1
         if (e.shiny)
           counters.shiny += 1
+        if (e.ultra)
+          unlock('ultra-master')
         // Ensure zone-related achievements are evaluated for each capture
         // to immediately unlock completion rewards when the last required
         // Shlagémon of a zone is obtained.
@@ -552,6 +676,22 @@ export const useAchievementsStore = defineStore('achievements', () => {
         counters.wins += 1
         if (e.stronger)
           counters.winsStronger += 1
+        if (e.fachHour)
+          counters.fachKills += 1
+        break
+      case 'arena-anomaly': {
+        counters.arenaAnomalyWins += 1
+        const today = dayKey(Date.now())
+        if (counters.arenaLastDay !== today) {
+          counters.arenaStreak = counters.arenaLastDay === dayKey(Date.now() - 86_400_000)
+            ? counters.arenaStreak + 1
+            : 1
+          counters.arenaLastDay = today
+        }
+        break
+      }
+      case 'ambush-win':
+        counters.ambushWins += 1
         break
       case 'battle-loss':
         counters.losses += 1
@@ -597,6 +737,13 @@ export const useAchievementsStore = defineStore('achievements', () => {
     'ultra': ultraThresholds,
     'rarity200': rarity200Thresholds,
     'lvl200': lvl200Thresholds,
+    'fach': fachThresholds,
+    'ambush': ambushThresholds,
+    'resistance': resistanceThresholds,
+    'pur': purThresholds,
+    'arenaano': arenaAnoThresholds,
+    'arenastreak': arenaStreakThresholds,
+    'login': loginThresholds,
   } as const
 
   const rarity100Count = computed(() => dex.shlagemons.filter(m => m.rarity >= 100).length)
@@ -620,6 +767,13 @@ export const useAchievementsStore = defineStore('achievements', () => {
     'ultra': ultraCount.value,
     'rarity200': rarity200Count.value,
     'lvl200': level200Count.value,
+    'fach': counters.fachKills,
+    'ambush': counters.ambushWins,
+    'resistance': resistance.reached.length,
+    'pur': game.shlagpurEarned,
+    'arenaano': counters.arenaAnomalyWins,
+    'arenastreak': counters.arenaStreak,
+    'login': login.bestStreak,
   }))
 
   watch(thresholdCounters, (vals) => {
@@ -803,6 +957,20 @@ export const useAchievementsStore = defineStore('achievements', () => {
           return { value: rarity200Count.value, max }
         case 'lvl200':
           return { value: level200Count.value, max }
+        case 'fach':
+          return { value: counters.fachKills, max }
+        case 'ambush':
+          return { value: counters.ambushWins, max }
+        case 'resistance':
+          return { value: resistance.reached.length, max }
+        case 'pur':
+          return { value: game.shlagpurEarned, max }
+        case 'arenaano':
+          return { value: counters.arenaAnomalyWins, max }
+        case 'arenastreak':
+          return { value: counters.arenaStreak, max }
+        case 'login':
+          return { value: login.bestStreak, max }
         case 'team':
           return { value: dex.shlagemons.length, max }
       }

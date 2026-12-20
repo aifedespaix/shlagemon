@@ -9,6 +9,8 @@ export const useGameStore = defineStore('game', () => {
   const shlagidolar = ref(0)
   const shlagidiamond = ref(0)
   const shlagpur = ref(0)
+  /** Total de Schlags purs gagnés depuis le début (jamais dépensé). */
+  const shlagpurEarned = ref(0)
 
   interface CurrencyOptions {
     toast?: boolean
@@ -34,6 +36,8 @@ export const useGameStore = defineStore('game', () => {
 
   function addShlagpur(amount: number, options: CurrencyOptions = {}) {
     shlagpur.value += amount
+    if (amount > 0)
+      shlagpurEarned.value += amount
     if (amount > 0 && options.toast) {
       toast.success(i18n.global.t('stores.game.toast.shlagpur', {
         amount: fmtAmount(amount),
@@ -45,12 +49,14 @@ export const useGameStore = defineStore('game', () => {
     shlagidolar.value = 0
     shlagidiamond.value = 0
     shlagpur.value = 0
+    shlagpurEarned.value = 0
   }
 
   return {
     shlagidolar,
     shlagidiamond,
     shlagpur,
+    shlagpurEarned,
     addShlagidolar,
     addShlagidiamond,
     addShlagpur,
