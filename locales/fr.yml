@@ -1769,6 +1769,12 @@ components:
       go: Y aller
       zoneInfo: Infos de la zone
       closeCard: Fermer la fiche de zone
+      prevZone: 'Zone précédente : {zone}'
+      nextZone: 'Zone suivante : {zone}'
+      zoneCount: 'Zone {n}/{total}'
+      here: Vous êtes ici
+      village: Village
+      enter: Entrer
       goHint: 'Double clic, clic droit ou appui long : y aller direct'
     Casino:
       title: Casino de Paume

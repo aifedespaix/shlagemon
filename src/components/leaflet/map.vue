@@ -38,16 +38,31 @@ const { currentId } = storeToRefs(zoneStore)
 
 const getTarget = () => zoneStore.current.position
 
-/** Centers the map on a zone, without selecting it. */
-function centerOn(id: ZoneId) {
+/**
+ * Centers the map on a zone, without selecting it. `offsetY` lifts the zone above the middle
+ * (pixels): the zone card covers the bottom of the map. `animate` glides instead of jumping.
+ */
+function centerOn(id: ZoneId, opts: { animate?: boolean, offsetY?: number } = {}) {
   const zone = zones.find(z => z.id === id)
   const pos = zone?.position
-  if (!pos || !leafletMap.value)
+  const map = leafletMap.value
+  if (!pos || !map)
     return
   // The map may have just been shown: measure it again before panning.
-  leafletMap.value.invalidateSize()
-  leafletMap.value.panTo([pos.lat, pos.lng], { animate: false })
+  map.invalidateSize()
+  let target: [number, number] = [pos.lat, pos.lng]
+  if (opts.offsetY) {
+    const point = map.project(target, map.getZoom()).add([0, opts.offsetY])
+    const moved = map.unproject(point, map.getZoom())
+    target = [moved.lat, moved.lng]
+  }
+  map.panTo(target, opts.animate
+    ? { animate: true, duration: 0.55, easeLinearity: 0.2 }
+    : { animate: false })
 }
+
+/** Card content of a zone (filled once the markers exist). */
+let previewOf: (id: ZoneId) => { id: ZoneId, html: string, locked: boolean } | null = () => null
 
 function selectZone(id: ZoneId) {
   emit('select', id)
@@ -59,11 +74,13 @@ function selectZone(id: ZoneId) {
 defineExpose({
   selectZone,
   centerOn,
+  previewOf: (id: ZoneId) => previewOf(id),
 })
 
 onMounted(() => {
   const map = leafletMap.value!
   const markers = useMapMarkers(map)
+  previewOf = markers.previewOf
   const { drawRoute } = useMapPaths(map)
 
   const dex = useShlagedexStore()

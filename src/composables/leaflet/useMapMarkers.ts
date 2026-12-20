@@ -62,6 +62,8 @@ export function useMapMarkers(map: LeafletMap) {
   const markers = new Map<ZoneId, {
     marker: Marker
     setState: (locked: boolean, busy: boolean) => void
+    /** What the zone card shows for this zone, as if its marker had been clicked. */
+    preview: () => { id: ZoneId, html: string, locked: boolean }
   }>()
   let active: ZoneId | undefined
 
@@ -372,14 +374,18 @@ export function useMapMarkers(map: LeafletMap) {
         options.onSelect?.(zone.id)
     }
 
+    function preview() {
+      return {
+        id: zone.id,
+        html: tipHtml(),
+        locked,
+      }
+    }
+
     // One click (or Enter on the focused marker, or a tap): shows the zone card, the same on mouse and touch.
     marker.on('click', () => {
       if (options.onPreview) {
-        options.onPreview({
-          id: zone.id,
-          html: tipHtml(),
-          locked,
-        })
+        options.onPreview(preview())
         return
       }
       goDirect()
@@ -394,7 +400,7 @@ export function useMapMarkers(map: LeafletMap) {
       goDirect()
     })
 
-    markers.set(zone.id, { marker, setState })
+    markers.set(zone.id, { marker, setState, preview })
     highlightActive()
     return marker
   }
@@ -404,5 +410,15 @@ export function useMapMarkers(map: LeafletMap) {
     markers.get(id)?.setState(locked, busy)
   }
 
-  return { addMarker, highlightActive, setState }
+  /** The zone card content of any zone, to browse from one card to the next. */
+  function previewOf(id: ZoneId) {
+    return markers.get(id)?.preview() ?? null
+  }
+
+  return {
+    addMarker,
+    highlightActive,
+    setState,
+    previewOf,
+  }
 }
