@@ -21,6 +21,25 @@ fr:
   stockText: Seule balle qui capture au-dessus du niveau 150.
   upgrade: 'Niveau {n} · {price} Schlags purs'
   upgradeGain: 'Passe de +{from} à +{to} points de chance.'
+  tenacity: Ténacité
+  tenacityText: 'Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu''à +{max} points. Remis à zéro à la capture ou au changement d''ennemi.'
+  specs: Spécialisation
+  specLocked: 'Se débloque au niveau {n} de la ceinture : choisis une branche.'
+  specRank: 'Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.'
+  specRankMax: Rang maximal.
+  specFree: Premier choix gratuit.
+  specChange: 'Changer de branche : {price} Schlags purs.'
+  specActive: Active
+  specChoose: Choisir
+  specPrice: '{price} Schlags purs'
+  hunter: Chasseur
+  hunterText: 'Les ultra shiny apparaissent {f} fois plus souvent (rang 1 : ×1,25, rang 2 : ×1,5).'
+  thrifty: Économe
+  thriftyText: 'Une Master ratée est rendue avec {p} % de chance (rang 1 : 15 %, rang 2 : 30 %).'
+  tracker: Pisteur
+  trackerText: 'La Master coûte {p} % de moins au magasin du labo (rang 1 : 10 %, rang 2 : 20 %, en plus des paliers).'
+  specChosen: 'Spécialisation : {name}'
+
 en:
   level: 'Level {n} / {max}'
   global: Global, always active. No holder.
@@ -44,3 +63,21 @@ en:
   stockText: The only ball that captures above level 150.
   upgrade: 'Level {n} · {price} pure Schlags'
   upgradeGain: 'Goes from +{from} to +{to} chance points.'
+  tenacity: Tenacity
+  tenacityText: 'Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.'
+  specs: Specialization
+  specLocked: 'Unlocks at belt level {n}: pick a branch.'
+  specRank: 'Rank {rank} of 2. Rank 2 comes at level {n}.'
+  specRankMax: Maximum rank.
+  specFree: First choice is free.
+  specChange: 'Switching branch: {price} pure Schlags.'
+  specActive: Active
+  specChoose: Choose
+  specPrice: '{price} pure Schlags'
+  hunter: Hunter
+  hunterText: 'Ultra shiny appear {f} times more often (rank 1: x1.25, rank 2: x1.5).'
+  thrifty: Thrifty
+  thriftyText: 'A missed Master is returned with a {p}% chance (rank 1: 15%, rank 2: 30%).'
+  tracker: Tracker
+  trackerText: 'The Master costs {p}% less in the lab shop (rank 1: 10%, rank 2: 20%, on top of milestones).'
+  specChosen: 'Specialization: {name}'

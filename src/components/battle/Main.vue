@@ -75,7 +75,7 @@ function createEnemy(): DexShlagemon | null {
   const fached = anomaly.active && isFachHour(created)
   if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
     created.isShiny = true
-  const ultraRoll = ultraChance(resistance.ultraSteps) * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
+  const ultraRoll = ultraChance(resistance.ultraSteps) * resistance.ultraFactor * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
   if (anomaly.active && Math.random() < ultraRoll) {
     // Ultra shiny : mini-boss 200/200, un tiers plus costaud, capturable à la Master seulement.
     created.isUltra = true

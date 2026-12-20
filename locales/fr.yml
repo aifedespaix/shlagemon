@@ -196,6 +196,7 @@ components:
         cooldown: Patiente…
         ko: Ennemi K.O.
         playerKo: Ton mon est K.O.
+      refund: "Économe : ta Master ratée t'est rendue"
     CaptureLimitModal:
       text: Pour pouvoir attraper ce Shlagémon de niveau {level}, il vous faut un badge. Rendez-vous dans le village pour défier l'arène et remporter ce droit.
       notification: "Capture impossible : il te faut le badge de l'arène du village pour attraper un Shlagémon de niveau {level}."
@@ -4577,6 +4578,24 @@ components:
       stockText: Seule balle qui capture au-dessus du niveau 150.
       upgrade: Niveau {n} · {price} Schlags purs
       upgradeGain: Passe de +{from} à +{to} points de chance.
+      tenacity: Ténacité
+      tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi.
+      specs: Spécialisation
+      specLocked: 'Se débloque au niveau {n} de la ceinture : choisis une branche.'
+      specRank: Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.
+      specRankMax: Rang maximal.
+      specFree: Premier choix gratuit.
+      specChange: 'Changer de branche : {price} Schlags purs.'
+      specActive: Active
+      specChoose: Choisir
+      specPrice: '{price} Schlags purs'
+      hunter: Chasseur
+      hunterText: 'Les ultra shiny apparaissent {f} fois plus souvent (rang 1 : ×1,25, rang 2 : ×1,5).'
+      thrifty: Économe
+      thriftyText: 'Une Master ratée est rendue avec {p} % de chance (rang 1 : 15 %, rang 2 : 30 %).'
+      tracker: Pisteur
+      trackerText: 'La Master coûte {p} % de moins au magasin du labo (rang 1 : 10 %, rang 2 : 20 %, en plus des paliers).'
+      specChosen: 'Spécialisation : {name}'
   croa:
     Button:
       label: Croa de l'espace

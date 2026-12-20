@@ -1,5 +1,7 @@
+import type { BeltSpecId } from '~/data/beltSpecs'
 import type { ResistancePerk } from '~/data/resistance'
 import { defineStore } from 'pinia'
+import { BELT_RESPEC_COST, beltSpecRank, beltSpecValue, tenacityPoints } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { spaceCroa } from '~/data/items/wearables/spaceCroa'
 import {
@@ -26,6 +28,11 @@ export const useResistanceStore = defineStore('resistance', () => {
   const beltLevel = ref(1)
   /** Ceinture achetée : objet global, sans porteur (les anciennes sauvegardes sont migrées). */
   const beltBought = ref(false)
+  /** Branche de spécialisation choisie (débloquée au niveau 5). */
+  const beltSpec = ref<BeltSpecId | null>(null)
+  /** Ténacité : ennemi visé par les derniers lancers de Master et nombre d'échecs. */
+  const tenacityTarget = ref<string | null>(null)
+  const tenacityFails = ref(0)
   /** Paliers dont les Master Shlagéballs ont déjà été remises. */
   const masterBallsGiven = ref<number[]>([])
 
@@ -40,10 +47,38 @@ export const useResistanceStore = defineStore('resistance', () => {
     return reached.value.map(m => m.perk).filter((p): p is Extract<ResistancePerk, { kind: K }> => p.kind === kind)
   }
 
+  /** Points de chance Master de la ceinture, qu'elle soit portée ou non. */
+  const beltPoints = computed(() => beltLevel.value * BELT_POINTS_PER_LEVEL)
+  /** Possédée : achetée, ou encore dans le sac / sur un Shlagémon d'une ancienne sauvegarde. */
+  const beltOwned = computed(() => beltBought.value || inventoryHas(captureBelt.id))
+  /** Points effectivement appliqués : plus besoin de la porter, elle agit dès qu'on la possède. */
+  const activeBeltBonus = computed(() => beltOwned.value ? beltPoints.value : 0)
+
+  /** Rang de spécialisation (0 : verrouillée, 1 : niveau 5, 2 : niveau 10). */
+  const specRank = computed(() => beltOwned.value
+    ? beltSpecRank(beltLevel.value)
+    : 0)
+  /** Branche réellement active (il faut posséder la ceinture et avoir le rang 1). */
+  const activeSpec = computed<BeltSpecId | null>(() => specRank.value > 0
+    ? beltSpec.value
+    : null)
+  const specValue = computed(() => beltSpecValue(activeSpec.value, specRank.value))
+  /** Multiplicateur de la chance d'ultra shiny (Chasseur). */
+  const ultraFactor = computed(() => activeSpec.value === 'hunter'
+    ? specValue.value
+    : 1)
+  /** Chance (%) de récupérer une Master ratée (Économe). */
+  const refundPct = computed(() => activeSpec.value === 'thrifty'
+    ? specValue.value
+    : 0)
+
   /** Bonus de Schlags purs gagnés au combat, en %. */
   const shlagpurPct = computed(() => perks('shlagpur').reduce((s, p) => s + p.pct, 0))
   /** Remise sur le Master Shlagéball au magasin du laboratoire, en %. */
-  const masterDiscountPct = computed(() => perks('masterDiscount').reduce((s, p) => s + p.pct, 0))
+  const masterDiscountPct = computed(() =>
+    perks('masterDiscount').reduce((s, p) => s + p.pct, 0) + (activeSpec.value === 'tracker'
+      ? specValue.value
+      : 0))
   /** Le Croa de l'espace se débloque au premier Shlagémon 200/200 (dialogue 'spaceCroa'). */
   const croaUnlocked = computed(() => maxedCount.value > 0 || inventoryHas(spaceCroa.id))
   /** Nombre de paliers « ultra shiny » atteints (chaque palier rend l'apparition plus fréquente). */
@@ -52,12 +87,44 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   const masterPrice = computed(() => Math.max(1, Math.round(LAB_MASTER_PRICE * (1 - masterDiscountPct.value / 100))))
 
-  /** Points de chance Master de la ceinture, qu'elle soit portée ou non. */
-  const beltPoints = computed(() => beltLevel.value * BELT_POINTS_PER_LEVEL)
-  /** Possédée : achetée, ou encore dans le sac / sur un Shlagémon d'une ancienne sauvegarde. */
-  const beltOwned = computed(() => beltBought.value || inventoryHas(captureBelt.id))
-  /** Points effectivement appliqués : plus besoin de la porter, elle agit dès qu'on la possède. */
-  const activeBeltBonus = computed(() => beltOwned.value ? beltPoints.value : 0)
+  /** Points de ténacité courants contre l'ennemi donné (0 si c'en est un autre). */
+  function tenacityFor(enemyId: string | null | undefined): number {
+    if (!beltOwned.value || !enemyId || tenacityTarget.value !== enemyId)
+      return 0
+    return tenacityPoints(tenacityFails.value)
+  }
+
+  /** Enregistre un lancer de Master raté sur cet ennemi. */
+  function recordMasterFail(enemyId: string) {
+    if (tenacityTarget.value !== enemyId) {
+      tenacityTarget.value = enemyId
+      tenacityFails.value = 0
+    }
+    tenacityFails.value++
+  }
+
+  /** Oublie la ténacité (ennemi capturé ou parti). */
+  function resetTenacity() {
+    tenacityTarget.value = null
+    tenacityFails.value = 0
+  }
+
+  /** Coût du changement de branche : gratuit au premier choix. */
+  const specChangeCost = computed(() => beltSpec.value === null
+    ? 0
+    : BELT_RESPEC_COST)
+
+  /** Choisit ou change la branche (Schlags purs au changement). */
+  function chooseSpec(id: BeltSpecId): boolean {
+    if (specRank.value < 1 || beltSpec.value === id)
+      return false
+    const cost = specChangeCost.value
+    if (game.shlagpur < cost)
+      return false
+    game.shlagpur -= cost
+    beltSpec.value = id
+    return true
+  }
 
   /** Coût en Schlags purs du prochain niveau de ceinture, ou `null` au maximum atteignable. */
   const beltUpgradeCost = computed(() => beltLevel.value >= beltCap.value
@@ -133,6 +200,8 @@ export const useResistanceStore = defineStore('resistance', () => {
   function reset() {
     beltLevel.value = 1
     beltBought.value = false
+    beltSpec.value = null
+    resetTenacity()
     masterBallsGiven.value = []
   }
 
@@ -140,6 +209,19 @@ export const useResistanceStore = defineStore('resistance', () => {
     beltLevel,
     beltBought,
     beltOwned,
+    beltSpec,
+    specRank,
+    activeSpec,
+    specValue,
+    ultraFactor,
+    refundPct,
+    specChangeCost,
+    chooseSpec,
+    tenacityFails,
+    tenacityTarget,
+    tenacityFor,
+    recordMasterFail,
+    resetTenacity,
     nextBeltPoints,
     buyBelt,
     releaseBelt,

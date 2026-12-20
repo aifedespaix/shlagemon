@@ -34,6 +34,8 @@ fr:
     playerKo: Ton mon est K.O.
   escaped: Échappé…
   caught: Capturé !
+  refund: "Économe : ta Master ratée t'est rendue"
+
 en:
   cooldown: Wait before capturing again
   noBall: No Shlageball, capture impossible
@@ -70,3 +72,4 @@ en:
     playerKo: Your mon fainted
   escaped: Escaped…
   caught: Caught!
+  refund: 'Thrifty: your missed Master is returned'

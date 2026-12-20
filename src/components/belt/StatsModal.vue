@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { BELT_RESPEC_COST, BELT_SPEC_EFFECTS, BELT_SPEC_IDS, BELT_SPEC_LEVELS, BELT_TENACITY_MAX_FAILS, BELT_TENACITY_STEP } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { BELT_BASE_CAP, BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
+import { toast } from '~/modules/toast'
 import { masterTotalChance } from '~/utils/capture'
 
 /**
@@ -79,6 +81,36 @@ const capReason = computed(() => level.value >= BELT_MAX_LEVEL
   ? t(`${k}.maxed`)
   : t(`${k}.capped`, { cap: resistance.beltCap, base: BELT_BASE_CAP }))
 
+const rank = computed(() => resistance.specRank)
+const specs = computed(() => BELT_SPEC_IDS.map((id) => {
+  const e = BELT_SPEC_EFFECTS[id]
+  const value = e[Math.max(0, Math.min(2, rank.value) - 1)]
+  return {
+    id,
+    active: resistance.beltSpec === id,
+    text: t(`${k}.${id}Text`, { f: value, p: value }),
+  }
+}))
+const specHint = computed(() => rank.value < 1
+  ? t(`${k}.specLocked`, { n: BELT_SPEC_LEVELS[0] })
+  : [
+      rank.value >= 2
+        ? t(`${k}.specRankMax`)
+        : t(`${k}.specRank`, { rank: rank.value, n: BELT_SPEC_LEVELS[1] }),
+      resistance.beltSpec === null
+        ? t(`${k}.specFree`)
+        : t(`${k}.specChange`, {
+            price: fmt(BELT_RESPEC_COST),
+          }),
+    ].join(' '))
+function choose(id: (typeof BELT_SPEC_IDS)[number]) {
+  if (resistance.chooseSpec(id)) {
+    toast.success(t(`${k}.specChosen`, {
+      name: t(`${k}.${id}`),
+    }), { category: 'money', level: 0 })
+  }
+}
+
 function upgrade() {
   resistance.upgradeBelt()
 }
@@ -132,6 +164,43 @@ function upgrade() {
         </div>
         <p class="text-xs opacity-70">
           {{ t(`${k}.rule`) }}
+        </p>
+      </section>
+
+      <!-- Spécialisation -->
+      <section class="flex flex-col gap-2">
+        <h3 class="eyebrow">
+          {{ t(`${k}.specs`) }}
+        </h3>
+        <ul class="flex flex-col gap-1.5">
+          <li v-for="s in specs" :key="s.id" class="spec" :class="{ 'is-active': s.active, 'is-off': rank < 1 }">
+            <div class="min-w-0 flex-1">
+              <b class="block text-sm">{{ t(`${k}.${s.id}`) }}</b>
+              <span class="block text-xs opacity-75">{{ s.text }}</span>
+            </div>
+            <span v-if="s.active" class="text-xs text-fuchsia-600 font-bold dark:text-fuchsia-400">{{ t(`${k}.specActive`) }}</span>
+            <UiButton
+              v-else
+              size="sm"
+              :disabled="rank < 1 || game.shlagpur < resistance.specChangeCost"
+              @click="choose(s.id)"
+            >
+              {{ resistance.specChangeCost > 0 ? t(`${k}.specPrice`, { price: fmt(resistance.specChangeCost) }) : t(`${k}.specChoose`) }}
+            </UiButton>
+          </li>
+        </ul>
+        <p class="text-xs opacity-70">
+          {{ specHint }}
+        </p>
+      </section>
+
+      <!-- Ténacité -->
+      <section class="flex flex-col gap-1">
+        <h3 class="eyebrow">
+          {{ t(`${k}.tenacity`) }}
+        </h3>
+        <p class="text-xs opacity-80">
+          {{ t(`${k}.tenacityText`, { step: BELT_TENACITY_STEP, max: BELT_TENACITY_STEP * BELT_TENACITY_MAX_FAILS }) }}
         </p>
       </section>
 
@@ -219,6 +288,21 @@ function upgrade() {
 .pip.is-locked {
   background: rgb(148 163 184 / 0.18);
   opacity: 0.5;
+}
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(148 163 184 / 0.35);
+}
+.spec.is-active {
+  border-color: rgb(192 38 211);
+  background: rgb(192 38 211 / 0.08);
+}
+.spec.is-off {
+  opacity: 0.55;
 }
 .stat {
   display: flex;

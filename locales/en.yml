@@ -192,6 +192,7 @@ components:
         cooldown: Hold on…
         ko: Enemy fainted
         playerKo: Your mon fainted
+      refund: 'Thrifty: your missed Master is returned'
     CaptureLimitModal:
       text: To capture this level {level} Shlagemon, you need a badge. Visit the village to challenge the arena and earn this right.
       notification: 'Capture impossible: you need the badge of the village arena to catch a level {level} Shlagemon.'
@@ -4570,6 +4571,24 @@ components:
       stockText: The only ball that captures above level 150.
       upgrade: Level {n} · {price} pure Schlags
       upgradeGain: Goes from +{from} to +{to} chance points.
+      tenacity: Tenacity
+      tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.
+      specs: Specialization
+      specLocked: 'Unlocks at belt level {n}: pick a branch.'
+      specRank: Rank {rank} of 2. Rank 2 comes at level {n}.
+      specRankMax: Maximum rank.
+      specFree: First choice is free.
+      specChange: 'Switching branch: {price} pure Schlags.'
+      specActive: Active
+      specChoose: Choose
+      specPrice: '{price} pure Schlags'
+      hunter: Hunter
+      hunterText: 'Ultra shiny appear {f} times more often (rank 1: x1.25, rank 2: x1.5).'
+      thrifty: Thrifty
+      thriftyText: 'A missed Master is returned with a {p}% chance (rank 1: 15%, rank 2: 30%).'
+      tracker: Tracker
+      trackerText: 'The Master costs {p}% less in the lab shop (rank 1: 10%, rank 2: 20%, on top of milestones).'
+      specChosen: 'Specialization: {name}'
   croa:
     Button:
       label: Space Croak

@@ -46,7 +46,8 @@ export function getCaptureChance(enemy: DexShlagemon, ball: Ball): number {
 function masterShlagChance(enemy: DexShlagemon): number {
   const dev = useDeveloperStore()
   if (enemy.lvl > BALL_TIER_3_MAX_LEVEL) {
-    const total = masterTotalChance(enemy, useResistanceStore().activeBeltBonus)
+    const resistance = useResistanceStore()
+    const total = masterTotalChance(enemy, resistance.activeBeltBonus + resistance.tenacityFor(enemy.id))
     return perAttemptFromTotal(total)
   }
   const treatAsLegendary = enemy.base.speciality === 'legendary'
@@ -101,7 +102,16 @@ export function rollCapture(enemy: DexShlagemon, ball: Ball): boolean {
   const dev = useDeveloperStore()
   if (dev.debug && ball.id === 'master-shlag')
     return true
-  return Math.random() * 100 < getTotalCaptureChance(enemy, ball)
+  const success = Math.random() * 100 < getTotalCaptureChance(enemy, ball)
+  if (ball.id === 'master-shlag' && enemy.lvl > BALL_TIER_3_MAX_LEVEL) {
+    // Ténacité : chaque échec contre le même ennemi aide le lancer suivant.
+    const resistance = useResistanceStore()
+    if (success)
+      resistance.resetTenacity()
+    else
+      resistance.recordMasterFail(enemy.id)
+  }
+  return success
 }
 
 export function tryCapture(enemy: DexShlagemon, ball: Ball): boolean {

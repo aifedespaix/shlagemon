@@ -366,6 +366,12 @@ function open() {
 }
 
 function finish(success: boolean) {
+  // Économe : une Master ratée contre une anomalie peut être rendue.
+  const spent = usedBall.value
+  if (!success && spent?.id === 'master-shlag' && Math.random() * 100 < useResistanceStore().refundPct) {
+    inventory.add('master-shlag', 1, { toast: true })
+    toast.info(t('components.battle.Capture.refund'), { category: 'combat', level: 0 })
+  }
   if (success && capturedEnemy.value)
     dex.captureEnemy(capturedEnemy.value, { zoneId: zoneStore.currentId })
   capturedEnemy.value = null
