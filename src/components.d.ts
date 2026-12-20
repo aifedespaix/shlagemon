@@ -395,5 +395,6 @@ declare module 'vue' {
     ZoneInfoBand: typeof import('./components/zone/InfoBand.vue')['default']
     ZoneMonsModal: typeof import('./components/zone/MonsModal.vue')['default']
     ZoneStepper: typeof import('./components/zone/Stepper.vue')['default']
+    ZoneTypeAdvice: typeof import('./components/zone/TypeAdvice.vue')['default']
   }
 }

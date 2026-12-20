@@ -28,6 +28,10 @@ useBackLayer(() => {
   preview.value = null
 }, () => !!preview.value)
 
+function isWild(id: ZoneId) {
+  return zonesData.find(z => z.id === id)?.type === 'sauvage'
+}
+
 function onSelect(id: ZoneId) {
   if (!layout.mapOpen)
     return
@@ -105,6 +109,7 @@ useResizeObserver(root, ([entry]) => {
       <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
         <UiCloseButton class="zone-card__close" :label="t('components.panel.Map.closeCard')" @click="preview = null" />
         <div class="zone-card__info" v-html="preview.html" />
+        <ZoneTypeAdvice v-if="!preview.locked && isWild(preview.id)" :zone-id="preview.id" />
         <ZoneFavoritePicker v-if="!preview.locked && zoneFavorites.supportsFavorite(preview.id)" :zone-id="preview.id" />
         <div v-if="!preview.locked" class="zone-card__foot">
           <span class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>

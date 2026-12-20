@@ -2614,6 +2614,9 @@ components:
       modalTitle: Shlagémon de prédilection de cette zone
       hint: Il devient ton principal dès que tu entres ici.
       modalHint: Le Shlagémon choisi devient automatiquement ton principal dès que tu entres dans cette zone. À la sortie, tu pourras reprendre ton ancien principal.
+    TypeAdvice:
+      title: Types à privilégier pour farmer
+      weak: '{n} sur {max} Shlagémons y sont faibles'
   pwa:
     InstallBanner:
       title: Installer l’application ?
