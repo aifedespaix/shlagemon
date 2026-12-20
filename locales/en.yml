@@ -2322,6 +2322,7 @@ components:
       blocked: Not possible during an arena or trainer fight
     ListItem:
       shiny: Shiny
+      ultra: Ultra shiny
       legendary: Legendary
       implants: '{n} implant levels (Gigafactory)'
       xp: Experience

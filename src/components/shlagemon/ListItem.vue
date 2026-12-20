@@ -231,15 +231,25 @@ const FRAMES: Record<CardState, string> = {
   busy: `!border-slate-500/60 dark:!border-slate-400/60 !ring-0 ${STRIP} before:bg-slate-500 dark:before:bg-slate-400 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgb(100_116_139/0.12)_6px_7px)]`,
 }
 
+/**
+ * Ultra shiny : liseré arc-en-ciel fin posé PAR-DESSUS le cadre d'état (pseudo-élément
+ * `after:`, voir le style en bas). Il ne remplace jamais le cadre : le liseré épais
+ * du haut et la couleur d'état restent lisibles, seul le contour devient arc-en-ciel.
+ */
+const ULTRA = 'ultra-frame'
+
 const itemClass = computed(() => {
   // Bordure de 2 px en toute circonstance : le cadre ne décale jamais le contenu.
   const base = '!border-2'
   // Absente : la couleur de l'absence prime sur le cadre (le voile grise le reste).
+  const ultra = _props.mon.isUltra
+    ? ` ${ULTRA}`
+    : ''
   if (away.value)
-    return `${base} ${AWAY_BORDERS[away.value.kind]} !opacity-100 !saturate-100`
-  return frame.value
+    return `${base} ${AWAY_BORDERS[away.value.kind]} !opacity-100 !saturate-100${ultra}`
+  return (frame.value
     ? `${base} ${FRAMES[frame.value]}`
-    : `${base} border-gray-300 dark:border-gray-700`
+    : `${base} border-gray-300 dark:border-gray-700`) + ultra
 })
 
 /** Pastilles : un signal par état cumulé, dans l'ordre de priorité du cadre. */
@@ -265,6 +275,13 @@ const chips = computed<StateChip[]>(() => {
       state: 'multi',
       label: t(multiExpItem.name),
       icon: multiExpItem.icon,
+    })
+  }
+  if (_props.mon.isUltra) {
+    out.push({
+      state: 'ultra',
+      label: t(`${k}.ultra`),
+      icon: 'i-carbon-star-filled',
     })
   }
   if (isLegendary.value) {
@@ -502,6 +519,62 @@ function onActivate() {
     <ShlagemonAwayOverlay v-if="away" v-bind="away" :travel-label="travel?.label" @travel="onTravel" />
   </button>
 </template>
+
+<style>
+/*
+ * Cadre ultra shiny : anneau de 2 px en dégradé conique doux, découpé par un masque
+ * (aucun blur ni filtre). Il tourne très lentement ; figé avec « réduire les animations ».
+ * Non scopé : l'élément porteur est le composant racine d'UiListItem.
+ */
+@property --ultra-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+/* `content-visibility: auto` (liste) coupe tout ce qui dépasse de la carte : le
+   cadre déborde sur la bordure, donc les cartes ultra shiny (rares) restent rendues. */
+.ultra-frame,
+.ultra-frame.dex-list-item,
+.ultra-frame.dex-grid-item {
+  position: relative;
+  content-visibility: visible !important;
+}
+.ultra-frame::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--ultra-angle),
+    #f87171,
+    #fbbf24,
+    #a3e635,
+    #34d399,
+    #38bdf8,
+    #818cf8,
+    #e879f9,
+    #f87171
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: ultra-spin 24s linear infinite;
+}
+@keyframes ultra-spin {
+  to {
+    --ultra-angle: 360deg;
+  }
+}
+html.reduce-motion .ultra-frame::after {
+  animation: none;
+}
+</style>
 
 <style scoped>
 /*

@@ -2329,6 +2329,7 @@ components:
       blocked: Impossible pendant un combat d'arène ou de dresseur
     ListItem:
       shiny: Shiny
+      ultra: Ultra shiny
       legendary: Légendaire
       implants: "{n} niveaux d'implants (Giga-Usine)"
       xp: Expérience
