@@ -11,7 +11,7 @@ import { marineLahaine } from '~/data/characters/marine-lahaine'
 import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { barVillageOfKing } from './patrons'
-import { balkanaille, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
+import { balkanusse, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
 
 const KEY_ROOT = 'data.bar.gossips'
 
@@ -46,26 +46,26 @@ function kingGossip(id: string, zoneId: SavageZoneId, speakers: readonly Charact
 /** Every gossip of every bar. */
 export const barGossips: readonly BarGossip[] = [
   // Heard in every bar: half jokes, half hidden mechanics.
-  gossip('resale', [balkanaille], 'all'),
+  gossip('resale', [balkanusse], 'all'),
   gossip('rewards', [filou], 'all'),
   gossip('max-rarity', [moranus], 'all'),
-  gossip('king-wins', [bavardella, balkanaille], 'all'),
+  gossip('king-wins', [bavardella, balkanusse], 'all'),
   gossip('dojo', [filou], 'all'),
-  gossip('voters', [balkanaille], 'all'),
+  gossip('voters', [balkanusse], 'all'),
   // One pair per village.
   gossip('gland-cameras', [zemmerde], ['village-veaux-du-gland']),
-  gossip('gland-sign', [balkanaille], ['village-veaux-du-gland']),
+  gossip('gland-sign', [balkanusse], ['village-veaux-du-gland']),
   gossip('boule-pressure', [zemmerde], ['village-boule']),
-  gossip('boule-name', [balkanaille], ['village-boule']),
+  gossip('boule-name', [balkanusse], ['village-boule']),
   gossip('paume-trickle', [filou], ['village-paume']),
-  gossip('paume-round', [balkanaille], ['village-paume']),
+  gossip('paume-round', [balkanusse], ['village-paume']),
   gossip('fiente-seagulls', [despoivrieu], ['village-caca-boudin']),
   gossip('fiente-beach', [moranus], ['village-caca-boudin']),
   gossip('cassos-hlm', [bavardella], ['village-cassos-land']),
-  gossip('cassos-grants', [balkanaille], ['village-cassos-land']),
+  gossip('cassos-grants', [balkanusse], ['village-cassos-land']),
   gossip('clito-wall', [despoivrieu], ['village-clitoland']),
   gossip('clito-side', [bavardella], ['village-clitoland']),
-  gossip('giga-last', [balkanaille], ['village-giga-schlag']),
+  gossip('giga-last', [balkanusse], ['village-giga-schlag']),
   gossip('giga-coin', [zemmerde], ['village-giga-schlag']),
   // Beaten kings.
   kingGossip('lahaine-jukebox', 'ravin-fesse-molle', [marineLahaine]),

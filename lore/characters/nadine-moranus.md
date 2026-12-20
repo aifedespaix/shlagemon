@@ -40,7 +40,7 @@ Ne dit jamais « je retire » : elle supprime, puis reposte.
 ## 5. Dans le jeu
 
 - Messenger : ne capture que les espèces « de chez nous » et s'étonne de son
-  bonus ridicule ; Balkanaille explique que chaque espèce atteignable compte.
+  bonus ridicule ; Balkanusse explique que chaque espèce atteignable compte.
 - Groupe du comptoir : ragots sur ses tweets.
 
 ## 6. Relations

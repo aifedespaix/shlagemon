@@ -42,7 +42,7 @@ trompé » : il dit « on m'a mal lu ».
 ## 5. Dans le jeu
 
 - Messenger : voit la recapture (plus rare, moins de niveaux) comme un grand
-  remplacement ; Balkanaille explique que c'est la clé pour battre les rois.
+  remplacement ; Balkanusse explique que c'est la clé pour battre les rois.
 - Groupe du comptoir : ragots sur la réécriture de l'histoire.
 
 ## 6. Relations

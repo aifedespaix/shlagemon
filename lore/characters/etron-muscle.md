@@ -51,7 +51,7 @@ il dit « c'était un test ».
 ## 6. Relations
 
 - Donald Trompe : meilleur ami, puis pire ennemi, puis meilleur ami.
-- Patrick Balkanaille : lui a vendu le même bar trois fois.
+- Patrick Balkanusse : lui a vendu le même bar trois fois.
 - Vladimir Putain : admiration qu'il nie.
 
 ## 7. Répliques de référence

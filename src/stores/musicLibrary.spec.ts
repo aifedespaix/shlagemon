@@ -17,7 +17,7 @@ describe('musicLibrary store', () => {
 
   it('unlocks the musics met from the start', () => {
     const library = useMusicLibraryStore()
-    expect(library.isUnlocked('character/patrick-balkanaille')).toBe(true)
+    expect(library.isUnlocked('character/patrick-balkanusse')).toBe(true)
     expect(library.isUnlocked('character/caillou')).toBe(true)
   })
 

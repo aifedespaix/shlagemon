@@ -2,6 +2,7 @@ import type { MusicTrack } from '~/data/musicCatalog'
 import { defineStore } from 'pinia'
 import { kings } from '~/data/kings'
 import { findMusicByUrl, getMusicTrack, musicTracks } from '~/data/musicCatalog'
+import { RENAMED_IDS, renameLegacyKeys } from '~/utils/legacyKeys'
 
 export interface MusicPlaylist {
   readonly id: string
@@ -154,5 +155,9 @@ export const useMusicLibraryStore = defineStore('musicLibrary', () => {
 }, {
   persist: {
     pick: ['heard', 'history', 'playlists'],
+    afterHydrate(ctx) {
+      const store = ctx.store as ReturnType<typeof useMusicLibraryStore>
+      store.heard = renameLegacyKeys(store.heard, RENAMED_IDS)
+    },
   },
 })

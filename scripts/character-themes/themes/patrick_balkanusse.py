@@ -1,4 +1,4 @@
-"""Patrick Balkanaille, patron du bar : valse musette de guinguette.
+"""Patrick Balkanusse, patron du bar : valse musette de guinguette.
 
 Accordéon, contrebasse, guitare pompe. Une musique « de standing » de
 notable de province : propre sur elle, sûre d'elle… et l'accordéoniste
@@ -6,7 +6,7 @@ glisse quelques notes à côté, comme les comptes du patron.
 """
 from engine import Song, chord, midi
 
-ID = 'patrick-balkanaille'
+ID = 'patrick-balkanusse'
 
 
 def waltz(song, bar, i, sym, bass, guitar, wrong_chords=()):

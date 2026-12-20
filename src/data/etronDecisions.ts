@@ -1,6 +1,6 @@
 import type { EtronTier } from '~/data/etronEvents'
 import type { Character } from '~/type/character'
-import { balkanaille, despoivrieu, filou, zemmerde } from '~/data/bar/regulars'
+import { balkanusse, despoivrieu, filou, zemmerde } from '~/data/bar/regulars'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { etronMuscle } from '~/data/characters/etron-muscle'
@@ -316,7 +316,7 @@ export const ETRON_DECISIONS: readonly EtronDecision[] = [
   {
     id: 'bar-menu',
     channel: 'message',
-    from: balkanaille,
+    from: balkanusse,
     body: `${KEY}.bar-menu.body`,
     choices: [
       {
@@ -539,7 +539,7 @@ export const ETRON_DECISIONS: readonly EtronDecision[] = [
   {
     id: 'fomo',
     channel: 'message',
-    from: balkanaille,
+    from: balkanusse,
     body: `${KEY}.fomo.body`,
     choices: [
       {
@@ -673,7 +673,7 @@ export const ETRON_DECISIONS: readonly EtronDecision[] = [
   {
     id: 'password',
     channel: 'message',
-    from: balkanaille,
+    from: balkanusse,
     body: `${KEY}.password.body`,
     choices: [
       {
@@ -846,7 +846,7 @@ export const ETRON_DECISIONS: readonly EtronDecision[] = [
   {
     id: 'dividend',
     channel: 'message',
-    from: balkanaille,
+    from: balkanusse,
     body: `${KEY}.dividend.body`,
     choices: [
       {

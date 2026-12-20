@@ -5078,17 +5078,17 @@ data:
       dialogAfter: Fine, I lost. It's immigration's fault. And the heatwave's. Which doesn't exist, by the way.
       dialogDefeat: I said so! Nobody listens to me but I was right! Cut the mic, we're going to commercials!
     bois-de-bouffon:
-      dialogBefore: "I'm Androu Tarte. Top Shlag. Real men are bald, and you've got way too much hair: you're stuck in the Matrix. My course to escape it is 49.99 a month."
-      dialogAfter: Impossible. A guy with hair beat me. The Matrix is attacking me. I'm going back to Romania, my lawyer is waiting.
-      dialogDefeat: You lost! Shave your head, buy my course and come back when you're a man. A man as defined in my terms of sale.
+      dialogBefore: "I'm Androu Tarte. Top Shlag. A real man is free to move. Me, a bit less: I can't leave the country, so I can't be beaten anywhere else."
+      dialogAfter: This defeat will go in my file, with the others. My lawyer says it makes a nice volume.
+      dialogDefeat: 'You lost! A man loses with dignity, in front of a court, in a branded tracksuit. Presumed innocent, presumed expensive: 49.99 a month.'
     chemin-du-slip:
-      dialogBefore: Hey everybody! Come into my cave if you dare. And don't forget to subscribe.
-      dialogAfter: Your victory is only temporary. Me? My case got dropped.
-      dialogDefeat: You stink of losing! Go wash up. And leave a like on your way out.
+      dialogBefore: "Hey everybody! Special video today: I'm fighting a stranger. First reflex, I ask their age. It's new, I'm in training."
+      dialogAfter: 'I lost. No apology video this time, I already made one. It did great: everyone forgot, except the file.'
+      dialogDefeat: "You lost! Get home safe. Tell your parents I'm very reliable: case dismissed, it's in writing."
     ravin-fesse-molle:
-      dialogBefore: "Welcome to the Ravine. Papers, please. And your Shlagemons' too: I count at least three different coat colors there."
-      dialogAfter: "This isn't a defeat. It's misappropriated victory. Like the funds: it wasn't me, it was the system."
-      dialogDefeat: Thank you for stopping by. My Shlagemons will see you out. All the way to the border.
+      dialogBefore: "Hello. Here is my programme. Page 1: immigration. Page 2: immigration. Page 3: see page 1. The costing is with a consultancy. It's been under evaluation since 2012."
+      dialogAfter: Beaten? By a trainer from elsewhere, surely. I want your Shlagémon's papers, its birth certificate and a costing. No, not the costing, we don't go there.
+      dialogDefeat: Thanks for stopping by. If you can't find the exit, it's closed due to immigration.
     precipice-nanard:
       dialogBefore: Let me explain, very patiently, why you're going to lose. There are people who succeed, and people who are nothing. Can you guess which one you are?
       dialogAfter: "Your victory is adopted. And at the same time, I'm reforming it. I listened to you, you know: three hours. I was the one talking."
@@ -5098,9 +5098,9 @@ data:
       dialogAfter: You crawl out of the swamp victorious, so you'll never learn the release date...
       dialogDefeat: 'EXCLUSIVE: you lost! 45-minute video on it tonight. Smash that like, and use code SIPHANUS for 5% off your next defeat.'
     forteresse-petmoalfiak:
-      dialogBefore: Hear that little voice in your head telling you to lose? That's me. Welcome to my trip—you're not coming out unscathed!
-      dialogAfter: What?! Even my twisted speeches didn't faze you? You must be pretty high too...
-      dialogDefeat: Wow... you reek of failure! Real hallucinations start next full moon.
+      dialogBefore: 'Join the Family. Here we share everything: food, thoughts, criminal liability. The door is always open. It only opens one way.'
+      dialogAfter: You beat me? My Family will adore you. It adores everyone, once it's finished convincing them.
+      dialogDefeat: You lost! No worries, I'll take you in. The living room is big, the lemonade is cold, and nobody ever left disappointed. Nobody ever left.
     route-du-nawak:
       dialogBefore: "I fight for the safety of all women. All of them. But first, your Shlagemon: where's it from, exactly?"
       dialogAfter: No comment on this defeat. The culprit doesn't fit my talking points.
@@ -5114,9 +5114,9 @@ data:
       dialogAfter: You won. Would you like a slice of cake before you go? No? You're quite right.
       dialogDefeat: Oh, you lost, sweetie. It's nothing. Run along upstairs, and don't tell anyone you came down here.
     route-aguicheuse:
-      dialogBefore: 'Come, my child. My charity takes everything: your old furniture, your Shlagemons, your trust. Even what nobody gave it.'
-      dialogAfter: My halo... Nobody knew. Well, everybody knew. But nobody knew.
-      dialogDefeat: Go in peace, my child. And above all, tell no one what happened on this road. It would spoil so many good works.
+      dialogBefore: Come, my child. My cassock is wide, and so is my kindness. The diocese says I'm a saint. It says other things too, but always in private.
+      dialogAfter: Transfer. With us, a priest who strays changes parish, not profession. It's called career mobility.
+      dialogDefeat: Go in peace, my child. And if anyone hurt you here, talk to your parish. They're very good at hearing nothing.
     vallee-des-chieurs:
       dialogBefore: Hello, are you a boy or a girl? Quickly, please, I'm writing my 400th post on the subject today. And they're trying to silence me!
       dialogAfter: "Beaten? I believe in dragons and flying broomsticks, but not in this. I'll tell my 14 million followers: they're trying to silence me!"
@@ -5130,9 +5130,9 @@ data:
       dialogAfter: I am peace... I am love... I HATE YOU! Sorry. I'll fast until you apologize.
       dialogDefeat: Non-violence is for good people. You get a slap. With love.
     route-so-dom:
-      dialogBefore: "Girls, a real woman doesn't fight: she stays at home. My Shlagemon gets paid to fight. So do I, actually: my course is 97 a month."
-      dialogAfter: "Beaten... It's a sign: I should stay at home. I'll announce it tomorrow, at a conference abroad."
-      dialogDefeat: "You lost! Back to the kitchen with you. Not me, though: I've got three video shoots this week."
+      dialogBefore: Girls, I defend women. I defend them a lot when it happens next door, a bit less when it happens at home. My course is 97 € a month.
+      dialogAfter: 'My followers are 92% men. They want to know how to be right. I sell them the argument from authority: the only feminism that pays.'
+      dialogDefeat: You lost! Go home, darling. Me too, with the camera, the ring light and my followers' credit card.
     lac-aux-relous:
       dialogBefore: This is not an attack. It is a special military operation. Three days, tops.
       dialogAfter: I did not lose. It was a goodwill gesture.
@@ -6420,7 +6420,7 @@ data:
           line1: They let me go. After everything I did. I pushed back the retirement age, and mine came at sixty-one.
           line2: It's unfair. I so wanted to work until 64. Like all of you.
           line3: She spends her days here. She calls it "staying mobilised".
-      patrick-balkanaille:
+      patrick-balkanusse:
         teaser: The owner. He cashes in. Preferably in cash.
         welcome:
           line1: Welcome to my place. Well, my wife's place. Officially, I own nothing. Not this bar, not the mill, not the villa in the Caribbean.
@@ -6492,8 +6492,8 @@ data:
         teaser: The haircut is perfect. The programme, still loading.
         intro:
           line1: Hey team! Wait, I'm filming. There. I'm Jordan, and I'm going to tell you what I really think.
-          line2: ... I think that's a very good question. And I think people are waiting for answers. There. Subscribe.
-          line3: He's been doing this for years. Nobody has ever heard the end of the sentence.
+          line2: ... I think that's a very good question. And that people are waiting for answers. I don't have any, but I'm waiting with them.
+          line3: He dropped out of university to do politics. He also dropped reading to do politics.
           choices:
             plan: Ask him for his plan
             planReply1: My plan is to have a plan. It will be revealed in due time. By Marine.
@@ -6510,6 +6510,18 @@ data:
           line1: I'm a member of the European Parliament. I went once. The Wi-Fi was bad, I couldn't film.
           line2: I'm against Europe, but in favour of Europe's salary. It's called a nuanced position.
           line3: He holds several jobs at once. I respect that.
+        history:
+          line1: My party changed its name, logo, colour, tone. It kept the family. You don't choose your family, especially when it's the founding one.
+          line2: "The founder used to say the gas chambers were a detail of history. Me, I say nothing: I haven't read the detail. Or the rest."
+          line3: With him, a detail is anything that takes more than three seconds to read. So he has a lot of details.
+          choices:
+            devil: Ask if he's de-demonised
+            devilSay: So, are you de-demonised?
+            devilReply1: Completely. We removed the devil. The little helpers remain. They don't know either.
+        culture:
+          line1: A student asked what I thought about the economy. I said it was complex, then I talked about immigration. He said it had nothing to do with it. I said it had everything to do with it. There, that's my economic programme.
+          line2: "I'm not racist, okay. I just say everyone is welcome at my place: by appointment, with a criminal record extract, and a name pronounced like mine."
+          line3: He doesn't read. He recites. It's not the same, but it takes up less room on the podium.
       francois-filou:
         teaser: He denounces handouts. With conviction and a gifted suit.
         intro:
@@ -6587,6 +6599,71 @@ data:
           line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
           line2: The enemy takes nothing extra. It's rigged. Like shampoos.
           line3: Clicking the enemy during a fight adds hits, a fifth of a normal hit each. But the game counts five clicks per second at most. Beyond that, you're hitting air.
+      king-chemin-du-slip:
+        teaser: He broods everyone's eggs. The courts brood his file.
+        defeat:
+          line1: I'm not saying I've changed. I'm saying I've learned to read ages. It's written on ID cards, apparently.
+          line2: 'They held me two days. I found that short. The judge found it was enough: case dismissed. I had the paper framed.'
+          line3: He has the cleanest record at the counter. Someone cleaned it for him, by hand.
+          choices:
+            age: Ask how old he thinks I am
+            ageSay: How old do you think I am?
+            ageReply1: I don't guess anymore. I ask for the birth certificate. Then I show it to my lawyer. Then we laugh.
+            eggs: Ask about my eggs
+            eggsSay: Are you brooding my eggs properly?
+            eggsReply1: "Like my own! With warmth, with care. And my lawyer in the room. He's very discreet: he says nothing and he bills."
+        later:
+          line1: 'New video: "My truth". Fourteen minutes. Comments off, likes off, memory off.'
+          line2: My strategy is to apologise without saying why. Everyone keeps their version, and I keep my subscribers.
+          line3: 'His apologies are a literary genre: confession without admission.'
+      king-route-aguicheuse:
+        teaser: He sells your kindness by the kilo. His own conduct he keeps under seal.
+        defeat:
+          line1: "I'm not hiding, my child: I'm in front of everyone. It's the best spot. Nobody looks at a saint."
+          line2: They wrote a report. Dozens of testimonies. The diocese replied that it prays for the victims. It prays a lot. It never did anything else.
+          line3: 'His golden rule: say nothing about the good Lord, or his employees.'
+          choices:
+            bless: Ask for his blessing
+            blessSay: Father, could you bless me?
+            blessReply1: I bless you from afar, my child. As a precaution. Mine, first.
+            donate: Make a donation
+            donateSay: I'd like to make a donation.
+            donateReply1: Thank you! A 66% tax receipt. For the rest of my conscience, there is no receipt.
+        later:
+          line1: They removed my name from foundations, streets and stamps. I find it unfair. It's the first time silence turns against me.
+          line2: "People say \"we didn't know\". False: everybody knew. The file sits on top of the cupboard, in the \"miracles\" section."
+          line3: The Church had sent him to "rest" in Switzerland, long before anyone got upset. It calls that prevention.
+      king-bois-de-bouffon:
+        teaser: He teaches you to be a man. From house arrest.
+        defeat:
+          line1: I'm a free man. Within ten kilometres of my ankle monitor.
+          line2: 'The authorities accuse me of horrible things. I always answer: presumed innocent. And above all, presumed still available for classes: 49.99 a month.'
+          line3: "His course teaches freedom. He's the best example: he teaches from a ten-kilometre zone."
+          choices:
+            matrix: Ask about the Matrix
+            matrixSay: What is the Matrix, exactly?
+            matrixReply1: A judge with a Romanian name. I'm fighting it. My lawyer says it helps.
+        later:
+          line1: 'They accuse me of making women work fourteen hours a day. False: I call it fulfilment. So do they, according to my lawyer.'
+          line2: I'm innocent, but I won't say of what. It's a method that has proven itself live.
+          line3: His students are all convinced they're wolves. Mostly they're subscribers.
+      king-forteresse-petmoalfiak:
+        teaser: He invites you to join his family. It is already very large.
+        defeat:
+          line1: 'With me, everything is free: love, lodging, food. I only ask for one thing: your trust. And your bank account. But mostly your trust.'
+          line2: My Family is large, my child. There's a place for you. There's no place for your phone.
+          line3: 'His cult has three levels: believers, penitents, and believers who struggle to leave.'
+          choices:
+            join: Say it tempts you
+            joinSay: Joining the Family does tempt me.
+            joinReply1: "Excellent decision. Sign here, there, and there. Here's the lemonade. Drink it all, my child: there isn't enough for everyone."
+            leave: Ask how people leave
+            leaveSay: And if I want to leave?
+            leaveReply1: One doesn't leave. One "continues one's path elsewhere". Addresses are confidential.
+        later:
+          line1: I only wanted a community. They wanted a framework. Then a cellar. I don't know what that says about us.
+          line2: A former member left the Family. Apparently he's doing very well. We call him every day to make sure. Sixty-two calls aren't threats, they're news.
+          line3: 'With him, "do what you want" means: do what he wants.'
     gossips:
       resale:
         line1: Sell an item back to the merchant and you only get half the price. I also only declare half. To the taxman. He gets called a shopkeeper. I got called an inmate.
@@ -6652,7 +6729,7 @@ data:
   pc:
     mails:
       welcome:
-        subject: Welcome to Cyber Balkanaille
+        subject: Welcome to Cyber Balkanusse
         body1: Your account is ready. Login, your name. Password, password123, like everyone. It makes tax audits easier.
         body2: "House rules: 1. The cyber café is in my wife's name. 2. Drinks are paid at the counter, cash preferred. 3. If an inspector asks, you've never seen me."
         body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
@@ -6697,6 +6774,36 @@ data:
         body1: Dear friend, you are looking for what the shop doesn't sell. I won't tell you what it is, because I never wrote to you.
         body2: Look in this computer's recycle bin, with the things nobody wants. Don't take the usual road. Don't tell anyone you were here.
         body3: Delete this message. I already deleted mine.
+      norman-oeuf:
+        subject: Reassuring message (do not reply)
+        body1: 'Hello! You hand me an egg, I hand it back: an exchange of trust. Trust is my job. The courts even wrote it down: case dismissed.'
+        body2: "If a parent asks a question, I always give the same answer: \"I ask for the age now.\" Then I stop answering. It's my communication method."
+        body3: Your Shlagémons are asleep. They're eating. They asked no questions. Neither did I. Come pick them up when my lawyer is in.
+      emmosuce-communication:
+        subject: Clarifications from our communications office
+        body1: Our founder did a lot of good, to a lot of people, some of whom would have preferred a little less.
+        body2: We firmly condemn everything that didn't happen, and everything that happened before it happened. We pray for the victims. We pray a lot. We did nothing else.
+        body3: Tax receipt at 66% attached. The plenary indulgence, however, is not deductible.
+      androu-collaboratrices:
+        subject: My collaborators (sorry, my students)
+        body1: "I'm accused of making women work fourteen hours a day. False: I call it fulfilment. So do they, according to my lawyer."
+        body2: I'm presumed innocent. Presumed very present. Presumed very keen to sell you the 49.99 course before my next court date.
+        body3: 'PS: the ankle monitor is the only subscription nobody cancels. Learn the lesson.'
+      manoir-adhesion:
+        subject: Your place is waiting
+        body1: 'Brother, I read your history: alone, no team, nobody waiting for you. My community is looking for exactly that.'
+        body2: Reply before midnight, places are limited. It's not a cult. It's a subscription.
+        body3: "Bring your savings. Not for me: for the lemonade. It's free, but the glass is billed."
+      lahaine-programme:
+        subject: Our programme (full version)
+        body1: 'As promised, here is our programme. Page 1: immigration. Page 2: immigration. Page 3: see page 1.'
+        body2: The costing is with a consultancy. It's been under evaluation since 2012. It hasn't found immigration in the accounts yet, but it's looking.
+        body3: Please don't ask questions about the funds. It wasn't me, it was an assistant. He no longer exists. He never existed.
+      trompe-grace:
+        subject: Presidential pardon (attached)
+        body1: I'm sending you a pardon by mistake. It's valid for the crime you just committed, and the next one.
+        body2: I'm pardoning everybody right now, it's an open-door operation. You did nothing? You'll be pardoned anyway, it's called anticipation.
+        body3: 'PS: the processing fee is 200%. Paid by you, obviously.'
     wiki:
       capture:
         title: Capture
@@ -6769,7 +6876,7 @@ data:
         king-mont-kouillasse: I didn't lose. I tested losing, 420% more efficient than expected. By the way, I bought Mont Kouillasse. It's called X now.
         king-paturage-crado: I take note of my defeat. It won't change anything. The result of the fight is adopted without a vote.
         king-cratere-des-legends: The Duke didn't lose, the Duke let you win. Classy. Anyone who says otherwise, I'll tweet about you till 4 a.m.
-        balkanaille-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
+        balkanusse-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
         bavardella-announce: Big announcement tomorrow about my vision for Shlagémons. Turn on notifications. (Announcement postponed to a later date.)
         moranus-water: Water Shlagémons don't belong here. [Deleted] [Reposted] [Deleted] [Reposted]
         zemmerde-book: My thirteenth volume is out. 1,400 pages proving the Shlagédex was prettier before. Nobody read the first twelve, proof they're censored.
@@ -6787,7 +6894,7 @@ data:
     touitere:
       posts:
         king-plaine-kekette: I just lost to a trainer of a ridiculous level. Are we still allowed to say he cheated? I'M JUST ASKING. We'll discuss it tonight, right after the ads.
-        king-bois-de-bouffon: "Did I lose? No. The Matrix lost. A Top G doesn't lose, he pivots. \"Lose like an alpha male\" course: 49.99 a month, link in bio."
+        king-bois-de-bouffon: "Did I lose? No. The Matrix lost. A Top G doesn't lose, he pivots, within a ten-kilometre radius. \"Lose like an alpha male\" course: 49.99 a month, link in bio."
         king-ravin-fesse-molle: Defeat at Ravin Fesse-Molle. I demand an HP recount. Native Shlagémons first, including at knockout time.
         king-precipice-nanard: I listened to this trainer. I heard his victory. I therefore decided, alone and responsibly, that this fight never happened.
         king-marais-moudugenou: "🚨 EXCLUSIVE: I lost ON PURPOSE (it's CONFIRMED, or not). The real reason in my 47-minute video. Code SIPHA10 on the 89 € booster."
@@ -6799,11 +6906,13 @@ data:
         king-mont-kouillasse: I didn't lose. I tested losing, 420% more efficient than expected. By the way, I bought Mont Kouillasse. It's called X now.
         king-paturage-crado: I take note of my defeat. It won't change anything. The result of the fight is adopted without a vote.
         king-cratere-des-legends: The Duke didn't lose, the Duke let you win. Classy. Anyone who says otherwise, I'll tweet about you till 4 a.m.
-        balkanaille-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
+        balkanusse-hiring: The cybercafé is hiring! Waiter or waitress, paid in cash, contract in my wife's name. No questions, no payslip.
         bavardella-announce: Big announcement tomorrow about my vision for Shlagémons. Turn on notifications. (Announcement postponed to a later date.)
         moranus-water: Water Shlagémons don't belong here. [Deleted] [Reposted] [Deleted] [Reposted]
         zemmerde-book: My thirteenth volume is out. 1,400 pages proving the Shlagédex was prettier before. Nobody read the first twelve, proof they're censored.
         despoivrieu-moscow: Hello from Moscow! 🍷 Vladimir lent me a dacha. It has lots of windows. I'm staying on the ground floor.
+        king-chemin-du-slip: 'New video: "My truth" (14 min). Comments off. Likes off. Memory off.'
+        king-forteresse-petmoalfiak: A former member says the Family is a cult. We replied with eighty warm messages. He blocked our number. So he needs help.
       trends:
         capture: At full HP, no ball works. Weaken first.
         balls: Shlageball up to level {shlageballMax}, Super up to {superMax}, then Hyper.
@@ -8711,7 +8820,7 @@ utils:
             '1': Contract fulfilled. A miracle. I say that out of modesty.
           lose:
             '1': Contract failed. I'll pray for my cards. And for my alibi.
-      patrickBalkanaille:
+      patrickBalkanusse:
         poker:
           raise:
             '1': I raise, kiddo. Between us, my wife is paying.

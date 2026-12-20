@@ -1,6 +1,6 @@
 import type { Character } from '~/type/character'
 import type { PcArticle, PcArticleId } from '~/type/pc'
-import { balkanaille, bavardella, despoivrieu, filou, moranus, zemmerde } from '~/data/bar/regulars'
+import { balkanusse, bavardella, despoivrieu, filou, moranus, zemmerde } from '~/data/bar/regulars'
 import { etronMuscle } from '~/data/characters/etron-muscle'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { FIGHTS_BEFORE_KING } from '~/stores/zoneProgress'
@@ -55,7 +55,7 @@ export const pcArticles: readonly PcArticle[] = [
     wins50: breedingWins(50),
     wins100: breedingWins(100),
   }),
-  article('cybercafe', balkanaille, 3, {
+  article('cybercafe', balkanusse, 3, {
     minutes: DRINK_DURATION_MS / 60_000,
     levels: MAX_DRUNK_LEVEL,
   }),

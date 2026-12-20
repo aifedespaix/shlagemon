@@ -43,12 +43,12 @@ Phrases sèches, vocabulaire de rapport budgétaire (« redressement »,
 ## 5. Dans le jeu
 
 - Messenger : le Multi-EXP est « de l'assistanat », mais ses Shlagémons sont
-  tous dedans ; Balkanaille explique comment l'obtenir puis l'agrandir.
+  tous dedans ; Balkanusse explique comment l'obtenir puis l'agrandir.
 - Mail : remercie pour le costume qu'il n'a pas acheté.
 
 ## 6. Relations
 
-- Patrick Balkanaille : même avocat.
+- Patrick Balkanusse : même avocat.
 - Marcon : l'a remplacé, il ne s'en remet pas.
 
 ## 7. Répliques de référence

@@ -6,11 +6,12 @@ import { defineStore } from 'pinia'
 import { getArenaByZoneId } from '~/data/arenas'
 import { barGossips } from '~/data/bar/gossips'
 import { barPatrons } from '~/data/bar/patrons'
-import { balkanaille } from '~/data/bar/regulars'
+import { balkanusse } from '~/data/bar/regulars'
 import { pcMails } from '~/data/pc/mails'
 import { pcPosts, pcTrends, TOUITERE_TRENDS_SHOWN } from '~/data/pc/touitere'
 import { notifyAchievement } from '~/stores/achievements'
 import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
+import { RENAMED_IDS, renameLegacyKeys } from '~/utils/legacyKeys'
 import {
   asideMessages,
   groupMessages as buildGroupMessages,
@@ -321,7 +322,7 @@ export const useBarStore = defineStore('bar', () => {
   const groupMessages = computed(() => buildGroupMessages(
     rounds.value,
     barGossips,
-    balkanaille,
+    balkanusse,
     'stores.bar.allHeard',
     'stores.bar.round',
   ))
@@ -516,5 +517,13 @@ export const useBarStore = defineStore('bar', () => {
       'touitereSeenAt',
       'drunkUntil',
     ],
+    afterHydrate(ctx) {
+      const store = ctx.store as ReturnType<typeof useBarStore>
+      store.heard = renameLegacyKeys(store.heard, RENAMED_IDS)
+      store.delivered = renameLegacyKeys(store.delivered, RENAMED_IDS)
+      store.answers = renameLegacyKeys(store.answers, RENAMED_IDS)
+      store.asides = renameLegacyKeys(store.asides, RENAMED_IDS)
+      store.asidesReadAt = renameLegacyKeys(store.asidesReadAt, RENAMED_IDS)
+    },
   },
 })

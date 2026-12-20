@@ -1,5 +1,5 @@
 fr:
-  patrick-balkanaille:
+  patrick-balkanusse:
     teaser: Le patron. Il encaisse. En liquide, de préférence.
     welcome:
       line1: Bienvenue chez moi. Enfin, chez ma femme. Officiellement, je ne possède rien. Ni ce bar, ni le moulin, ni la villa aux Antilles.
@@ -10,14 +10,14 @@ fr:
         cardSay: Je peux payer par carte ?
         cardReply1: Par carte ? Ça laisse des traces, ça. Ici, on paie en liquide. Ou en lingots. Ou en appartement.
         prison: Lui demander comment était la prison
-        prisonSay: "Alors, c'était comment, la prison ?"
+        prisonSay: Alors, c'était comment, la prison ?
         prisonReply1: Une épreuve terrible. Cinq mois. Ensuite le médecin a dit que j'étais trop malade pour la prison. Depuis, je vais beaucoup mieux. Le grand air du moulin.
     taxes:
       line1: Tu sais pourquoi la tournée coûte plus cher quand tu progresses ? Parce que t'as plus d'argent. C'est ça, la justice fiscale.
       line2: Moi, je paie zéro impôt. Les petits paient pour les gros, c'est comme ça que la société tient debout. Toi, par contre, tu paies plein tarif.
       choices:
         unfair: Trouver ça injuste
-        unfairSay: 'Franchement, je trouve ça injuste.'
+        unfairSay: Franchement, je trouve ça injuste.
         unfairReply1: Injuste ? Porte plainte. Le procès durera dix ans, et à la fin je serai trop malade pour être jugé.
   gerard-despoivrieu:
     teaser: Pilier de comptoir. Le comptoir aimerait qu'il le lâche.
@@ -27,7 +27,7 @@ fr:
       line3: Le tribunal a appelé ça autrement.
       choices:
         step: Reculer d'un pas
-        stepSay: "Je recule d'un pas, merci."
+        stepSay: Je recule d'un pas, merci.
         stepReply1: Tout le monde recule. Même mon pays. Alors j'ai pris un passeport russe. Là-bas, au moins, on respecte les grands hommes.
         cheers: Trinquer avec lui
         cheersSay: Tchin ! À votre santé.
@@ -52,7 +52,7 @@ fr:
       line3: Condamné pour provocation à la haine. Plusieurs fois. Il appelle ça ses diplômes.
       choices:
         name: Lui demander son prénom
-        nameSay: "Et vous, c'est quoi votre prénom ?"
+        nameSay: Et vous, c'est quoi votre prénom ?
         nameReply1: Éric. Un prénom bien de chez nous. Si tu t'appelles autrement, change. C'est une suggestion. Pour l'instant.
     rarity:
       line1: Tu as vu ce qui se passe ? Tu recaptures un Shlagémon que tu as déjà, et hop, il remplace l'ancien. En plus rare. C'est le grand remplacement !
@@ -61,7 +61,7 @@ fr:
       line4: Et la rareté des sauvages dépend de la zone la plus haute que t'as débloquée, pas de celle où tu chasses. Va recapturer dans les petites zones. C'est plus facile, et c'est aussi rare.
       choices:
         thanks: Remercier Éric pour l'astuce
-        thanksSay: "Merci pour l'astuce, Éric."
+        thanksSay: Merci pour l'astuce, Éric.
         thanksReply1: Je n'ai rien dit d'utile ! Je refuse d'être utile ! C'est de la récupération !
     books:
       line1: J'ai écrit un nouveau livre, « La France n'a pas dit son dernier Shlagémon ». Douze tomes. Personne ne les a lus, tout le monde en parle.
@@ -71,11 +71,11 @@ fr:
     teaser: Le brushing est parfait. Le programme, en cours de chargement.
     intro:
       line1: Salut la team ! Attends, je filme. Voilà. Moi c'est Jordan, et je vais te dire ce que je pense vraiment.
-      line2: ... Je pense que c'est une très bonne question. Et je pense que les Français attendent des réponses. Voilà. Abonne-toi.
-      line3: Il fait ça depuis des années. Personne n'a jamais entendu la fin de la phrase.
+      line2: ... Je pense que c'est une très bonne question. Et que les Français attendent des réponses. Je n'en ai pas, mais je les attends avec eux.
+      line3: Il a arrêté ses études pour faire de la politique. Il a aussi arrêté de lire pour faire de la politique.
       choices:
         plan: Lui demander son plan
-        planSay: "Et c'est quoi, votre plan ?"
+        planSay: Et c'est quoi, votre plan ?
         planReply1: Mon plan, c'est d'avoir un plan. Il sera dévoilé en temps voulu. Par Marine.
     types:
       line1: Pour l'arène, j'ai pris six fois le même Shlagémon. Même type. C'est lui qui a la meilleure coupe. Mes vidéos font des millions de vues.
@@ -83,12 +83,24 @@ fr:
       line3: Il a tout faux. En arène, il faut des types variés. Regarde la table des types pour savoir qui tape fort sur qui, et compose ton équipe contre celle d'en face. La coiffure ne donne aucun bonus.
       choices:
         chart: Lui montrer la table des types
-        chartSay: 'Tenez, regardez la table des types.'
+        chartSay: Tenez, regardez la table des types.
         chartReply1: Trop d'infos. Mes abonnés décrochent au bout de trois secondes. Tu peux me la faire en danse ?
+    history:
+      line1: Mon parti a changé de nom, de logo, de couleur, de ton. Il a gardé la famille. On ne choisit pas sa famille, surtout quand elle est fondatrice.
+      line2: "Le fondateur disait que les chambres à gaz étaient un détail de l'histoire. Moi, je ne dis rien : je n'ai pas lu le détail. Ni le reste."
+      line3: Chez lui, un détail, c'est tout ce qui demande plus de trois secondes de lecture. Il a donc beaucoup de détails.
+      choices:
+        devil: Lui demander s'il est dédiabolisé
+        devilSay: Alors, vous êtes dédiabolisé ?
+        devilReply1: Complètement. On a retiré le diable. Il reste les petites mains. Elles ne savent pas, elles non plus.
     europe:
       line1: Je suis député européen. J'y suis allé une fois. Le Wi-Fi était nul, j'ai pas pu filmer.
       line2: Je suis contre l'Europe, mais pour le salaire de l'Europe. C'est ce qu'on appelle une position nuancée.
       line3: Il cumule. Je respecte.
+    culture:
+      line1: Un étudiant m'a demandé ce que je pensais de l'économie. J'ai dit que c'était complexe, puis j'ai parlé d'immigration. Il a dit que ça n'avait rien à voir. J'ai dit que ça avait tout à voir. Voilà, c'est mon programme économique.
+      line2: 'Je ne suis pas raciste, hein. Je dis juste que chez moi, tout le monde est bienvenu : sur rendez-vous, avec un extrait de casier, et un nom qui se prononce comme le mien.'
+      line3: Il ne lit pas. Il récite. Ce n'est pas la même chose, mais ça tient moins de place sur l'estrade.
   francois-filou:
     teaser: Il dénonce l'assistanat. Avec conviction et un costume offert.
     intro:
@@ -97,7 +109,7 @@ fr:
       line3: S'il te propose un costume, refuse. Il touche à tout ce qui n'est pas à lui.
       choices:
         wife: Demander des nouvelles de Pénélope
-        wifeSay: 'Et Pénélope, elle va bien ?'
+        wifeSay: Et Pénélope, elle va bien ?
         wifeReply1: Pénélope travaillait énormément. Personne ne l'a jamais vue travailler, c'est dire si elle était discrète. Une collaboratrice exemplaire.
     multiexp:
       line1: Le Multi-EXP, c'est de l'assistanat. Des Shlagémons qui touchent de l'XP sans combattre ! Scandaleux.
@@ -110,7 +122,7 @@ fr:
         tip2: Mets-y les Shlagémons que tu viens de recapturer. Ils ont perdu des niveaux, ils les reprennent pendant que ton champion bosse. Comme Pénélope, mais légal.
       choices:
         job: Lui demander s'il a un poste pour toi
-        jobSay: "Vous n'auriez pas un poste pour moi ?"
+        jobSay: Vous n'auriez pas un poste pour moi ?
         jobReply1: Bien sûr ! Assistant parlementaire de mon Shlagémon. Tu ne fais rien, et tu touches. Signe ici.
     trial:
       line1: On m'a condamné. Moi ! Un homme qui voulait supprimer cinq cent mille fonctionnaires. J'avais commencé par embaucher ma famille, pour avoir quelqu'un à licencier.
@@ -124,7 +136,7 @@ fr:
       line3: Toutes les listes électorales du coin l'ont virée. Sauf la mienne. Je fais payer l'inscription.
       choices:
         friend: Lui demander le nom de son ami
-        friendSay: "Comment il s'appelle, votre ami ?"
+        friendSay: Comment il s'appelle, votre ami ?
         friendReply1: Je ne sais plus. Ils se ressemblent tous un peu, non ?
     dex:
       line1: Je complète mon Shlagédex. Mais seulement avec les espèces de chez nous. Les autres, je fais comme si elles n'existaient pas.
@@ -146,7 +158,7 @@ fr:
       line3: "Elle a tort : à PV pleins, la chance de capture est nulle. Tape d'abord. Moins il lui reste de PV, plus la ball prend. Et plus il est rare, plus c'est dur."
       choices:
         breakfast: Lui rappeler le petit déj promis
-        breakfastSay: "Et le petit déj que vous m'aviez promis ?"
+        breakfastSay: Et le petit déj que vous m'aviez promis ?
         breakfastReply1: Demain. Promis. Comme hier.
     eggs:
       line1: Tu savais qu'on fait des œufs à l'élevage du Village Cassos-Land ? Moi j'y vais pour l'omelette.
@@ -160,7 +172,7 @@ fr:
       line3: Aujourd'hui, un roi n'accepte le combat qu'après dix victoires dans sa zone. Et Caillou bloquait surtout la porte des toilettes.
       choices:
         hair: Remettre ta mèche en place
-        hairSay: 'Attendez, je remets ma mèche en place.'
+        hairSay: Attendez, je remets ma mèche en place.
         hairReply1: Arrête ça. Tout de suite. Je vais me faire un shampoing. Pour rien. Par principe.
     click:
       line1: Tu sais ce que je fais quand je m'énerve ? Je tape. Je tape sur l'écran. Mille fois par seconde.
@@ -174,10 +186,10 @@ fr:
       line3: Elle a aussi fait reconduire les cacahuètes à la frontière. Elles venaient du Sénégal.
       choices:
         beer: Lui offrir une bière belge
-        beerSay: 'Tenez, je vous offre une bière belge.'
+        beerSay: Tenez, je vous offre une bière belge.
         beerReply1: ... Mets-en deux. C'est pour surveiller.
         defeat: Lui demander comment s'est passée sa défaite
-        defeatSay: "Alors, comment s'est passée votre défaite ?"
+        defeatSay: Alors, comment s'est passée votre défaite ?
         defeatReply1: Je n'ai pas perdu. On m'a remplacée. C'est un grand remplacement de victoire.
     later:
       line1: On m'a condamnée pour avoir détourné l'argent de l'Europe. Moi ! Je déteste l'Europe, je n'allais pas laisser son argent traîner.
@@ -191,7 +203,7 @@ fr:
       line3: Ici aussi, c'est toujours les mêmes qui paient. Moi, jamais. On s'entend bien.
       choices:
         job: Lui demander du travail
-        jobSay: "Vous n'auriez pas du travail pour moi ?"
+        jobSay: Vous n'auriez pas du travail pour moi ?
         jobReply1: Traversez la rue ! ... Non, pas celle-là, c'est la terrasse d'un concurrent.
         drink: Lui commander un verre
         drinkSay: Je vous commande un verre ?
@@ -208,7 +220,7 @@ fr:
       line3: Elle a fait une manif contre le harcèlement de rue. Elle a harcelé trois passants.
       choices:
         patrick: Lui demander si elle défend Patrick
-        patrickSay: 'Vous défendez Patrick, alors ?'
+        patrickSay: Vous défendez Patrick, alors ?
         patrickReply1: Un homme blanc, riche, persécuté par la justice ? C'est notre cœur de cible.
         patrickReply2: Je l'adore, cette petite.
     later:
@@ -252,10 +264,10 @@ fr:
       line3: La dernière fois, il a annexé les toilettes. Trois heures de négociation pour récupérer le PQ.
       choices:
         keep: Garder ton tabouret
-        keepSay: 'Je garde mon tabouret, merci.'
+        keepSay: Je garde mon tabouret, merci.
         keepReply1: Intéressant. Tu tombes rarement par la fenêtre, toi ? Non ? Pas encore.
         give: Lui laisser le tabouret
-        giveSay: 'Allez, prenez le tabouret.'
+        giveSay: Allez, prenez le tabouret.
         giveReply1: Sage décision. Demain, je prends la table. Mais ce sera par référendum.
     later:
       line1: Je suis venu pour une opération de trois jours. Ça fait trois ans.
@@ -269,7 +281,7 @@ fr:
       line3: Elle est venue avec son micro, son caméraman et sa propre lumière. La tradition, ça demande du matériel.
       choices:
         cleaning: Lui demander qui fait le ménage chez elle
-        cleaningSay: "Et chez vous, c'est qui qui fait le ménage ?"
+        cleaningSay: Et chez vous, c'est qui qui fait le ménage ?
         cleaningReply1: Une femme de ménage. Étrangère. Mais c'est différent, elle, elle travaille.
     later:
       line1: J'explique aux femmes qu'il ne faut pas travailler. C'est un travail à plein temps. Huit heures de vidéo par jour.
@@ -283,10 +295,10 @@ fr:
       line3: Il a voulu racheter mon bar. Je le lui ai vendu. Trois fois. Il n'a pas remarqué.
       choices:
         mars: Lui demander quand il part sur Mars
-        marsSay: 'Alors, il part quand sur Mars ?'
+        marsSay: Alors, il part quand sur Mars ?
         marsReply1: L'année prochaine. Comme l'année dernière. Et l'année d'avant.
         hand: Lui tendre la main
-        handSay: 'Tenez, serrons-nous la main.'
+        handSay: Tenez, serrons-nous la main.
         handReply1: Attention, quand je tends le bras, les gens le prennent mal. Je ne sais vraiment pas pourquoi.
     later:
       line1: J'ai créé un département de l'efficacité au comptoir. J'ai viré la moitié des verres.
@@ -300,14 +312,79 @@ fr:
       line3: Elle n'a pas souri depuis des années. On a fait venir un clown, il a démissionné.
       choices:
         fun: Lui demander si elle s'amuse
-        funSay: 'Alors, vous vous amusez ?'
+        funSay: Alors, vous vous amusez ?
         funReply1: L'amusement n'est pas dans le programme. Mais je prends note de votre remarque. Elle ne changera rien.
     later:
       line1: On m'a remerciée. Après tout ce que j'ai fait. J'ai repoussé l'âge de la retraite, et la mienne est arrivée à soixante et un ans.
       line2: C'est injuste. J'aurais tellement voulu travailler jusqu'à 64 ans. Comme vous tous.
       line3: Elle passe ses journées ici. Elle appelle ça « rester mobilisée ».
+  king-chemin-du-slip:
+    teaser: Il couve les œufs de tout le monde. La justice, elle, couve son dossier.
+    defeat:
+      line1: Je ne dis pas que j'ai changé. Je dis que j'ai appris à lire les âges. C'est écrit sur les cartes d'identité, apparemment.
+      line2: "On m'a gardé à vue deux jours. J'ai trouvé ça court. Le juge, lui, a trouvé que ça suffisait : classé sans suite. J'ai fait encadrer le papier."
+      line3: Il a le casier le plus propre du comptoir. On l'a nettoyé pour lui, à la main.
+      choices:
+        age: Lui demander quel âge il me donne
+        ageSay: Vous me donnez quel âge ?
+        ageReply1: Je ne devine plus. Je demande l'extrait de naissance. Ensuite je le montre à mon avocat. Ensuite on rigole.
+        eggs: Lui parler de mes œufs
+        eggsSay: Vous couvez bien mes œufs ?
+        eggsReply1: 'Comme les miens ! Avec chaleur, avec attention. Et mon avocat dans la pièce. Il est très discret : il ne dit rien et il facture.'
+    later:
+      line1: 'Nouvelle vidéo : « Ma vérité ». Quatorze minutes. Commentaires désactivés, likes désactivés, mémoire désactivée.'
+      line2: Ma stratégie, c'est de présenter mes excuses sans dire pourquoi. Chacun garde sa version, et moi mes abonnés.
+      line3: 'Ses excuses sont un genre littéraire : la confession sans aveu.'
+  king-route-aguicheuse:
+    teaser: Il vend ta bonté au kilo. Sa propre conduite, il la garde sous scellés.
+    defeat:
+      line1: "Je ne me cache pas, mon enfant : je suis devant tout le monde. C'est le meilleur endroit. Personne ne regarde un saint."
+      line2: Ils ont écrit un rapport. Des dizaines de témoignages. Le diocèse a répondu qu'il priait pour les victimes. Il prie beaucoup. Il n'a jamais rien fait d'autre.
+      line3: "Sa règle d'or : on ne dit rien du bon Dieu, ni de ses employés."
+      choices:
+        bless: Lui demander sa bénédiction
+        blessSay: Mon père, vous pourriez me bénir ?
+        blessReply1: Je te bénis de loin, mon enfant. Par précaution. La mienne, d'abord.
+        donate: Lui faire un don
+        donateSay: Je voudrais faire un don.
+        donateReply1: Merci ! Un reçu fiscal à 66 %. Pour le reste de ma conscience, il n'y a pas de reçu.
+    later:
+      line1: On a retiré mon nom des fondations, des rues et des timbres. Je trouve ça injuste. C'est la première fois que le silence se retourne contre moi.
+      line2: "Les gens disent « on ne savait pas ». C'est faux : tout le monde savait. Le dossier est rangé en haut de l'armoire, au rayon « miracles »."
+      line3: L'Église l'avait envoyé « se reposer » en Suisse, bien avant que quiconque s'en émeuve. Elle appelle ça de la prévention.
+  king-bois-de-bouffon:
+    teaser: Il t'apprend à être un homme. Depuis une résidence surveillée.
+    defeat:
+      line1: Je suis un homme libre. Dans un rayon de dix kilomètres autour de mon bracelet.
+      line2: "Les autorités m'accusent de choses horribles. Je réponds toujours : présumé innocent. Et surtout, présumé encore disponible pour les cours : 49,99 par mois."
+      line3: 'Sa formation enseigne la liberté. Lui en est le meilleur exemple : il enseigne depuis une zone de dix kilomètres.'
+      choices:
+        matrix: Lui parler de la Matrice
+        matrixSay: C'est quoi, la Matrice, au juste ?
+        matrixReply1: Un juge avec un nom roumain. Je me bats contre. Mon avocat dit que ça aide.
+    later:
+      line1: "On m'accuse de faire travailler des femmes quatorze heures par jour. C'est faux : j'appelle ça de l'épanouissement. Elles aussi, d'après mon avocat."
+      line2: Je suis innocent, mais je ne dis pas de quoi. C'est une méthode qui a fait ses preuves en direct.
+      line3: Ses élèves sont tous persuadés d'être des loups. Ils sont surtout abonnés.
+  king-forteresse-petmoalfiak:
+    teaser: Il te propose de rejoindre sa famille. Elle est déjà très nombreuse.
+    defeat:
+      line1: "Chez moi, tout est gratuit : l'amour, le logement, la nourriture. On ne demande qu'une chose : ta confiance. Et ton compte en banque. Mais surtout ta confiance."
+      line2: Ma Famille est grande, mon enfant. Il y a une place pour toi. Il n'y a pas de place pour ton téléphone.
+      line3: 'Sa secte a trois niveaux : les croyants, les repentis, et les croyants qui ont du mal à partir.'
+      choices:
+        join: Lui dire que ça te tente
+        joinSay: Ça me tenterait, de rejoindre la Famille.
+        joinReply1: "Excellente décision. Signe ici, là, et là. Voici la limonade. Bois tout, mon enfant : il n'y en a pas pour tout le monde."
+        leave: Lui demander comment on part
+        leaveSay: Et si je veux partir ?
+        leaveReply1: On ne part pas. On « poursuit son chemin ailleurs ». Les adresses sont confidentielles.
+    later:
+      line1: Je voulais juste une communauté. Ils ont voulu un cadre. Puis une cave. Je ne sais pas ce que ça dit de nous.
+      line2: Un ancien membre a quitté la Famille. Il paraît qu'il va très bien. Nous l'appelons tous les jours pour nous en assurer. Soixante-deux appels, ce ne sont pas des menaces, ce sont des nouvelles.
+      line3: "Chez lui, « fais ce que tu veux » veut dire : fais ce qu'il veut."
 en:
-  patrick-balkanaille:
+  patrick-balkanusse:
     teaser: The owner. He cashes in. Preferably in cash.
     welcome:
       line1: Welcome to my place. Well, my wife's place. Officially, I own nothing. Not this bar, not the mill, not the villa in the Caribbean.
@@ -318,14 +395,14 @@ en:
         cardSay: Can I pay by card?
         cardReply1: By card? That leaves traces. Here we pay in cash. Or gold bars. Or apartments.
         prison: Ask him how prison was
-        prisonSay: 'So, how was prison?'
+        prisonSay: So, how was prison?
         prisonReply1: A terrible ordeal. Five months. Then the doctor said I was too sick for prison. I've felt much better since. The fresh air of the mill.
     taxes:
       line1: Know why a round costs more as you progress? Because you have more money. That's tax justice.
       line2: I pay zero tax. The little people pay for the big ones, that's what keeps society standing. You, however, pay full price.
       choices:
         unfair: Find it unfair
-        unfairSay: 'Honestly, I find that unfair.'
+        unfairSay: Honestly, I find that unfair.
         unfairReply1: Unfair? Sue me. The trial will last ten years, and in the end I'll be too sick to stand trial.
   gerard-despoivrieu:
     teaser: A pillar of the bar. The bar wishes he'd let go.
@@ -335,7 +412,7 @@ en:
       line3: The court called it something else.
       choices:
         step: Take a step back
-        stepSay: "I'll take a step back, thanks."
+        stepSay: I'll take a step back, thanks.
         stepReply1: Everyone steps back. Even my country. So I got a Russian passport. Over there, at least, they respect great men.
         cheers: Clink glasses with him
         cheersSay: Cheers! To your health.
@@ -360,7 +437,7 @@ en:
       line3: Convicted of inciting hatred. Several times. He calls them his diplomas.
       choices:
         name: Ask for his first name
-        nameSay: "And what's your first name?"
+        nameSay: And what's your first name?
         nameReply1: Éric. A proper local name. If yours is different, change it. It's a suggestion. For now.
     rarity:
       line1: Do you see what's happening? You recapture a Shlagémon you already have, and boom, it replaces the old one. Rarer. It's the great replacement!
@@ -369,7 +446,7 @@ en:
       line4: And wild rarity depends on the highest zone you unlocked, not the one you hunt in. Go recapture in the low zones. It's easier, and just as rare.
       choices:
         thanks: Thank Éric for the tip
-        thanksSay: 'Thanks for the tip, Éric.'
+        thanksSay: Thanks for the tip, Éric.
         thanksReply1: I said nothing useful! I refuse to be useful! This is misappropriation!
     books:
       line1: I wrote a new book, "France Hasn't Said Its Last Shlagémon". Twelve volumes. Nobody read them, everybody talks about them.
@@ -379,11 +456,11 @@ en:
     teaser: The haircut is perfect. The programme, still loading.
     intro:
       line1: Hey team! Wait, I'm filming. There. I'm Jordan, and I'm going to tell you what I really think.
-      line2: ... I think that's a very good question. And I think people are waiting for answers. There. Subscribe.
-      line3: He's been doing this for years. Nobody has ever heard the end of the sentence.
+      line2: ... I think that's a very good question. And that people are waiting for answers. I don't have any, but I'm waiting with them.
+      line3: He dropped out of university to do politics. He also dropped reading to do politics.
       choices:
         plan: Ask him for his plan
-        planSay: "So what's your plan?"
+        planSay: So what's your plan?
         planReply1: My plan is to have a plan. It will be revealed in due time. By Marine.
     types:
       line1: For the arena I took the same Shlagémon six times. Same type. He's got the best haircut. My videos get millions of views.
@@ -391,12 +468,24 @@ en:
       line3: He's got it all wrong. An arena needs mixed types. Check the type chart to see who hits hard on whom, and build your team against theirs. Haircuts give no bonus.
       choices:
         chart: Show him the type chart
-        chartSay: 'Here, look at the type chart.'
+        chartSay: Here, look at the type chart.
         chartReply1: Too much info. My followers drop off after three seconds. Can you do it as a dance?
+    history:
+      line1: My party changed its name, logo, colour, tone. It kept the family. You don't choose your family, especially when it's the founding one.
+      line2: "The founder used to say the gas chambers were a detail of history. Me, I say nothing: I haven't read the detail. Or the rest."
+      line3: With him, a detail is anything that takes more than three seconds to read. So he has a lot of details.
+      choices:
+        devil: Ask if he's de-demonised
+        devilSay: So, are you de-demonised?
+        devilReply1: Completely. We removed the devil. The little helpers remain. They don't know either.
     europe:
       line1: I'm a member of the European Parliament. I went once. The Wi-Fi was bad, I couldn't film.
       line2: I'm against Europe, but in favour of Europe's salary. It's called a nuanced position.
       line3: He holds several jobs at once. I respect that.
+    culture:
+      line1: A student asked what I thought about the economy. I said it was complex, then I talked about immigration. He said it had nothing to do with it. I said it had everything to do with it. There, that's my economic programme.
+      line2: "I'm not racist, okay. I just say everyone is welcome at my place: by appointment, with a criminal record extract, and a name pronounced like mine."
+      line3: He doesn't read. He recites. It's not the same, but it takes up less room on the podium.
   francois-filou:
     teaser: He denounces handouts. With conviction and a gifted suit.
     intro:
@@ -418,7 +507,7 @@ en:
         tip2: Put the Shlagémons you just recaptured on it. They lost levels, they get them back while your champion works. Like Pénélope, but legal.
       choices:
         job: Ask him if he has a job for you
-        jobSay: "Wouldn't you have a job for me?"
+        jobSay: Wouldn't you have a job for me?
         jobReply1: Of course! Parliamentary assistant to my Shlagémon. You do nothing and you get paid. Sign here.
     trial:
       line1: They convicted me. Me! A man who wanted to cut half a million civil servants. I started by hiring my family, so I'd have someone to fire.
@@ -432,7 +521,7 @@ en:
       line3: Every electoral list around here dropped her. Except mine. I charge for registration.
       choices:
         friend: Ask for her friend's name
-        friendSay: "What's your friend's name?"
+        friendSay: What's your friend's name?
         friendReply1: I don't remember. They all look a bit alike, don't they?
     dex:
       line1: I'm completing my Shlagédex. But only with species from here. The others, I pretend they don't exist.
@@ -468,7 +557,7 @@ en:
       line3: Nowadays, a king only accepts a fight after ten wins in their zone. And Caillou mostly blocked the toilet door.
       choices:
         hair: Fix your hair
-        hairSay: 'Wait, let me fix my hair.'
+        hairSay: Wait, let me fix my hair.
         hairReply1: Stop that. Right now. I'm going to shampoo. For nothing. On principle.
     click:
       line1: You know what I do when I get mad? I hit. I hit the screen. A thousand times a second.
@@ -482,10 +571,10 @@ en:
       line3: She also had the peanuts deported. They came from Senegal.
       choices:
         beer: Offer her a Belgian beer
-        beerSay: "Here, I'm buying you a Belgian beer."
+        beerSay: Here, I'm buying you a Belgian beer.
         beerReply1: ... Make it two. It's for surveillance.
         defeat: Ask her how her defeat went
-        defeatSay: 'So, how did your defeat go?'
+        defeatSay: So, how did your defeat go?
         defeatReply1: I didn't lose. I was replaced. It's a great replacement of victory.
     later:
       line1: They convicted me of embezzling European money. Me! I hate Europe, I wasn't going to leave its money lying around.
@@ -499,7 +588,7 @@ en:
       line3: Here too it's always the same people who pay. Never me. We get along well.
       choices:
         job: Ask him for a job
-        jobSay: "Wouldn't you have some work for me?"
+        jobSay: Wouldn't you have some work for me?
         jobReply1: Cross the street! ... No, not that one, that's a competitor's terrace.
         drink: Order him a drink
         drinkSay: Can I get you a drink?
@@ -516,7 +605,7 @@ en:
       line3: She organised a march against street harassment. She harassed three passers-by.
       choices:
         patrick: Ask her if she defends Patrick
-        patrickSay: 'So you defend Patrick, then?'
+        patrickSay: So you defend Patrick, then?
         patrickReply1: A rich white man persecuted by the courts? He's our core audience.
         patrickReply2: I love this girl.
     later:
@@ -560,10 +649,10 @@ en:
       line3: Last time, he annexed the toilets. Three hours of negotiation to get the toilet paper back.
       choices:
         keep: Keep your stool
-        keepSay: "I'm keeping my stool, thanks."
+        keepSay: I'm keeping my stool, thanks.
         keepReply1: Interesting. You don't often fall out of windows, do you? No? Not yet.
         give: Let him have the stool
-        giveSay: 'Go on, take the stool.'
+        giveSay: Go on, take the stool.
         giveReply1: Wise decision. Tomorrow I take the table. But it will be by referendum.
     later:
       line1: I came for a three-day operation. It's been three years.
@@ -594,7 +683,7 @@ en:
         marsSay: So when is he leaving for Mars?
         marsReply1: Next year. Like last year. And the year before.
         hand: Hold out your hand
-        handSay: "Here, let's shake hands."
+        handSay: Here, let's shake hands.
         handReply1: Careful, when I raise my arm people take it badly. I really don't know why.
     later:
       line1: I created a department of counter efficiency. I fired half the glasses.
@@ -608,9 +697,74 @@ en:
       line3: She hasn't smiled in years. We brought in a clown, he resigned.
       choices:
         fun: Ask her if she's having fun
-        funSay: 'So, are you having fun?'
+        funSay: So, are you having fun?
         funReply1: Fun is not in the manifesto. But I take note of your remark. It will change nothing.
     later:
       line1: They let me go. After everything I did. I pushed back the retirement age, and mine came at sixty-one.
       line2: It's unfair. I so wanted to work until 64. Like all of you.
       line3: She spends her days here. She calls it "staying mobilised".
+  king-chemin-du-slip:
+    teaser: He broods everyone's eggs. The courts brood his file.
+    defeat:
+      line1: I'm not saying I've changed. I'm saying I've learned to read ages. It's written on ID cards, apparently.
+      line2: 'They held me two days. I found that short. The judge found it was enough: case dismissed. I had the paper framed.'
+      line3: He has the cleanest record at the counter. Someone cleaned it for him, by hand.
+      choices:
+        age: Ask how old he thinks I am
+        ageSay: How old do you think I am?
+        ageReply1: I don't guess anymore. I ask for the birth certificate. Then I show it to my lawyer. Then we laugh.
+        eggs: Ask about my eggs
+        eggsSay: Are you brooding my eggs properly?
+        eggsReply1: "Like my own! With warmth, with care. And my lawyer in the room. He's very discreet: he says nothing and he bills."
+    later:
+      line1: 'New video: "My truth". Fourteen minutes. Comments off, likes off, memory off.'
+      line2: My strategy is to apologise without saying why. Everyone keeps their version, and I keep my subscribers.
+      line3: 'His apologies are a literary genre: confession without admission.'
+  king-route-aguicheuse:
+    teaser: He sells your kindness by the kilo. His own conduct he keeps under seal.
+    defeat:
+      line1: "I'm not hiding, my child: I'm in front of everyone. It's the best spot. Nobody looks at a saint."
+      line2: They wrote a report. Dozens of testimonies. The diocese replied that it prays for the victims. It prays a lot. It never did anything else.
+      line3: 'His golden rule: say nothing about the good Lord, or his employees.'
+      choices:
+        bless: Ask for his blessing
+        blessSay: Father, could you bless me?
+        blessReply1: I bless you from afar, my child. As a precaution. Mine, first.
+        donate: Make a donation
+        donateSay: I'd like to make a donation.
+        donateReply1: Thank you! A 66% tax receipt. For the rest of my conscience, there is no receipt.
+    later:
+      line1: They removed my name from foundations, streets and stamps. I find it unfair. It's the first time silence turns against me.
+      line2: "People say \"we didn't know\". False: everybody knew. The file sits on top of the cupboard, in the \"miracles\" section."
+      line3: The Church had sent him to "rest" in Switzerland, long before anyone got upset. It calls that prevention.
+  king-bois-de-bouffon:
+    teaser: He teaches you to be a man. From house arrest.
+    defeat:
+      line1: I'm a free man. Within ten kilometres of my ankle monitor.
+      line2: 'The authorities accuse me of horrible things. I always answer: presumed innocent. And above all, presumed still available for classes: 49.99 a month.'
+      line3: "His course teaches freedom. He's the best example: he teaches from a ten-kilometre zone."
+      choices:
+        matrix: Ask about the Matrix
+        matrixSay: What is the Matrix, exactly?
+        matrixReply1: A judge with a Romanian name. I'm fighting it. My lawyer says it helps.
+    later:
+      line1: 'They accuse me of making women work fourteen hours a day. False: I call it fulfilment. So do they, according to my lawyer.'
+      line2: I'm innocent, but I won't say of what. It's a method that has proven itself live.
+      line3: His students are all convinced they're wolves. Mostly they're subscribers.
+  king-forteresse-petmoalfiak:
+    teaser: He invites you to join his family. It is already very large.
+    defeat:
+      line1: 'With me, everything is free: love, lodging, food. I only ask for one thing: your trust. And your bank account. But mostly your trust.'
+      line2: My Family is large, my child. There's a place for you. There's no place for your phone.
+      line3: 'His cult has three levels: believers, penitents, and believers who struggle to leave.'
+      choices:
+        join: Say it tempts you
+        joinSay: Joining the Family does tempt me.
+        joinReply1: "Excellent decision. Sign here, there, and there. Here's the lemonade. Drink it all, my child: there isn't enough for everyone."
+        leave: Ask how people leave
+        leaveSay: And if I want to leave?
+        leaveReply1: One doesn't leave. One "continues one's path elsewhere". Addresses are confidential.
+    later:
+      line1: I only wanted a community. They wanted a framework. Then a cellar. I don't know what that says about us.
+      line2: A former member left the Family. Apparently he's doing very well. We call him every day to make sure. Sixty-two calls aren't threats, they're news.
+      line3: 'With him, "do what you want" means: do what he wants.'

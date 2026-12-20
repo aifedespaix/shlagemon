@@ -2,16 +2,18 @@ import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcPost, PcTrend } from '~/type/pc'
 import type { SavageZoneId } from '~/type/zone'
-import { balkanaille, bavardella, despoivrieu, moranus, zemmerde } from '~/data/bar/regulars'
+import { balkanusse, bavardella, despoivrieu, moranus, zemmerde } from '~/data/bar/regulars'
 import { aliceCordonbleu } from '~/data/characters/alice-cordonbleu'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { bouba } from '~/data/characters/bouba'
+import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { elisabethBorgne } from '~/data/characters/elisabeth-borgne'
 import { etronMuscle } from '~/data/characters/etron-muscle'
 import { jkRalwing } from '~/data/characters/jk-ralwing'
 import { marcon } from '~/data/characters/marcon'
 import { marineLahaine } from '~/data/characters/marine-lahaine'
+import { norman } from '~/data/characters/norman'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { siphanus } from '~/data/characters/siphanus'
 import { thaisDescufion } from '~/data/characters/thais-descufion'
@@ -49,6 +51,8 @@ function kingPost(zoneId: SavageZoneId, author: Character, handle: string, likes
 export const pcPosts: readonly PcPost[] = [
   kingPost('plaine-kekette', pascalProute, 'PascalProute_HDP', 12_400, 3_100),
   kingPost('bois-de-bouffon', androuTarte, 'TopG_Tarte', 48_000, 9_900),
+  kingPost('chemin-du-slip', norman, 'NormanOfficiel', 36_000, 1_800),
+  kingPost('forteresse-petmoalfiak', charlesManoir, 'LaGrandeFamille', 140, 12),
   kingPost('ravin-fesse-molle', marineLahaine, 'MLahaine', 21_000, 7_400),
   kingPost('precipice-nanard', marcon, 'EMarcon', 8_700, 15_200),
   kingPost('marais-moudugenou', siphanus, 'SiphanusEXCLU', 3_200, 140),
@@ -60,7 +64,7 @@ export const pcPosts: readonly PcPost[] = [
   kingPost('mont-kouillasse', etronMuscle, 'etronmuscle', 2_400_000, 690_000),
   kingPost('paturage-crado', elisabethBorgne, 'E_Borgne', 49, 3),
   kingPost('cratere-des-legends', bouba, 'LeDuc_92i', 77_000, 12_000),
-  post('balkanaille-hiring', balkanaille, 'CyberBalkanaille', 320, 12, ctx => ctx.highestLevel >= 15),
+  post('balkanusse-hiring', balkanusse, 'CyberBalkanusse', 320, 12, ctx => ctx.highestLevel >= 15),
   post('bavardella-announce', bavardella, 'J_Bavardella', 210_000, 18_000, ctx => ctx.highestLevel >= 10),
   post('moranus-water', moranus, 'nadine__moranus', 41_000, 900, ctx => ctx.highestLevel >= 25),
   post('zemmerde-book', zemmerde, 'ZemmerdeOfficiel', 9_800, 2_100, ctx => ctx.highestLevel >= 35),

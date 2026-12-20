@@ -8,9 +8,9 @@ import type { Character } from '~/type/character'
  */
 
 /** Owner of every bar. Convicted of fraud, freed on health grounds, cashes in. */
-export const balkanaille: Character = {
-  id: 'patrick-balkanaille',
-  name: 'Patrick Balkanaille',
+export const balkanusse: Character = {
+  id: 'patrick-balkanusse',
+  name: 'Patrick Balkanusse',
   gender: 'male',
 }
 

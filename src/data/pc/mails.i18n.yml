@@ -1,6 +1,6 @@
 fr:
   welcome:
-    subject: Bienvenue au Cyber Balkanaille
+    subject: Bienvenue au Cyber Balkanusse
     body1: Ton compte est créé. Identifiant, ton nom. Mot de passe, motdepasse123, comme tout le monde. C'est plus simple pour les contrôles fiscaux.
     body2: "Règlement du cyber : 1. Le cyber est au nom de ma femme. 2. Les verres se paient au comptoir, en liquide de préférence. 3. Si un inspecteur demande, tu ne m'as jamais vu."
     body3: Mes habitués vont t'écrire sur Shlag Messenger. Ils racontent n'importe quoi, mais je corrige derrière, gratuitement. C'est mon côté social. Ci-joint un bon pour ta première tournée.
@@ -40,14 +40,44 @@ fr:
     subject: 'Fwd: Convocation au tribunal (TRÈS FAUSSE)'
     body1: Je t'envoie ça par erreur. Ou pas. C'est une fausse convocation, la plus fausse de toutes, tout le monde le dit.
     body2: Si tu y vas à ma place, je te gracie. Tu n'as rien fait ? Je te gracie quand même. J'adore gracier.
-    body3: "--- Message transféré --- M. D. Trompe est convoqué pour la quatre-vingt-douzième fois. Merci de venir cette fois avec un avocat qui n'est pas lui-même en prison."
+    body3: --- Message transféré --- M. D. Trompe est convoqué pour la quatre-vingt-douzième fois. Merci de venir cette fois avec un avocat qui n'est pas lui-même en prison.
   muscle-x:
     subject: Ton compte X est suspendu
     body1: Ton compte a été suspendu pour avoir battu le propriétaire de la plateforme. C'est de la liberté d'expression. La mienne.
     body2: Pour le réactiver, passe à X Premium. La coche bleue, 8 Shlagidolars par mois, et le droit de me répondre (en sourdine).
+  norman-oeuf:
+    subject: Message rassurant (ne pas répondre)
+    body1: "Bonjour ! Tu me confies un œuf, je te le rends : c'est un échange de confiance. La confiance, c'est mon métier. La justice l'a même écrit : classé sans suite."
+    body2: "Si un parent pose une question, je réponds toujours la même chose : « Je demande l'âge, maintenant. » Ensuite je ne réponds plus. C'est ma méthode de communication."
+    body3: Tes Shlagémons dorment. Ils mangent. Ils n'ont posé aucune question. Moi non plus. Passe les chercher quand mon avocat est là.
+  emmosuce-communication:
+    subject: Précisions de notre communication
+    body1: Notre fondateur a fait beaucoup de bien, à beaucoup de gens, dont certains auraient préféré qu'il en fasse un peu moins.
+    body2: Nous condamnons fermement tout ce qui n'est pas arrivé, et tout ce qui est arrivé avant que ça arrive. Nous prions pour les victimes. Nous prions beaucoup. Nous n'avons rien fait d'autre.
+    body3: Reçu fiscal à 66 % ci-joint. L'indulgence plénière, elle, n'est pas déductible.
+  androu-collaboratrices:
+    subject: Mes collaboratrices (pardon, mes élèves)
+    body1: "On m'accuse de faire travailler des femmes quatorze heures par jour. C'est faux : j'appelle ça de l'épanouissement. Elles aussi, d'après mon avocat."
+    body2: Je suis présumé innocent. Présumé très présent. Présumé très pressé de te vendre la formation à 49,99, avant mon prochain rendez-vous au tribunal.
+    body3: 'PS : le bracelet électronique est le seul abonnement dont personne ne se désinscrit. Retiens la leçon.'
+  manoir-adhesion:
+    subject: Ta place t'attend
+    body1: "Frère, j'ai lu ton historique : seul, sans équipe, personne pour t'attendre. Ma communauté cherche exactement ça."
+    body2: Réponds avant minuit, les places sont limitées. Ce n'est pas une secte. C'est un abonnement.
+    body3: 'Apporte tes économies. Pas pour moi : pour la limonade. Elle est gratuite, mais le verre est facturé.'
+  lahaine-programme:
+    subject: Notre programme (version intégrale)
+    body1: "Comme promis, voici notre programme. Page 1 : l'immigration. Page 2 : l'immigration. Page 3 : voir page 1."
+    body2: Le chiffrage est confié à un cabinet. Il est en cours d'évaluation depuis 2012. Il n'a pas encore trouvé l'immigration dans les comptes, mais il cherche.
+    body3: Merci de ne pas poser de questions sur les fonds. Ce n'était pas moi, c'était un assistant. Il n'existe plus. Il n'a jamais existé.
+  trompe-grace:
+    subject: Grâce présidentielle (pièce jointe)
+    body1: Je t'envoie une grâce par erreur. Elle est valable pour le crime que tu viens de commettre, et pour le suivant.
+    body2: Je gracie tout le monde en ce moment, c'est une opération portes ouvertes. Tu n'as rien fait ? Tu seras gracié quand même, ça s'appelle l'anticipation.
+    body3: 'PS : les frais de dossier sont de 200 %. Payés par toi, évidemment.'
 en:
   welcome:
-    subject: Welcome to Cyber Balkanaille
+    subject: Welcome to Cyber Balkanusse
     body1: Your account is ready. Login, your name. Password, password123, like everyone. It makes tax audits easier.
     body2: "House rules: 1. The cyber café is in my wife's name. 2. Drinks are paid at the counter, cash preferred. 3. If an inspector asks, you've never seen me."
     body3: My regulars will write to you on Shlag Messenger. They talk nonsense, but I correct them afterwards, for free. That's my social side. Attached is a voucher for your first round.
@@ -87,8 +117,38 @@ en:
     subject: 'Fwd: Court summons (VERY FAKE)'
     body1: I'm sending you this by mistake. Or not. It's a fake summons, the fakest of all, everybody says so.
     body2: If you go in my place, I'll pardon you. You did nothing? I'll pardon you anyway. I love pardoning.
-    body3: '--- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.'
+    body3: --- Forwarded message --- Mr D. Trompe is summoned for the ninety-second time. Please come this time with a lawyer who is not in prison himself.
   muscle-x:
     subject: Your X account is suspended
     body1: Your account was suspended for beating the owner of the platform. That's free speech. Mine.
     body2: To restore it, get X Premium. The blue check, 8 Shlagidolars a month, and the right to reply to me (muted).
+  norman-oeuf:
+    subject: Reassuring message (do not reply)
+    body1: 'Hello! You hand me an egg, I hand it back: an exchange of trust. Trust is my job. The courts even wrote it down: case dismissed.'
+    body2: "If a parent asks a question, I always give the same answer: \"I ask for the age now.\" Then I stop answering. It's my communication method."
+    body3: Your Shlagémons are asleep. They're eating. They asked no questions. Neither did I. Come pick them up when my lawyer is in.
+  emmosuce-communication:
+    subject: Clarifications from our communications office
+    body1: Our founder did a lot of good, to a lot of people, some of whom would have preferred a little less.
+    body2: We firmly condemn everything that didn't happen, and everything that happened before it happened. We pray for the victims. We pray a lot. We did nothing else.
+    body3: Tax receipt at 66% attached. The plenary indulgence, however, is not deductible.
+  androu-collaboratrices:
+    subject: My collaborators (sorry, my students)
+    body1: "I'm accused of making women work fourteen hours a day. False: I call it fulfilment. So do they, according to my lawyer."
+    body2: I'm presumed innocent. Presumed very present. Presumed very keen to sell you the 49.99 course before my next court date.
+    body3: 'PS: the ankle monitor is the only subscription nobody cancels. Learn the lesson.'
+  manoir-adhesion:
+    subject: Your place is waiting
+    body1: 'Brother, I read your history: alone, no team, nobody waiting for you. My community is looking for exactly that.'
+    body2: Reply before midnight, places are limited. It's not a cult. It's a subscription.
+    body3: "Bring your savings. Not for me: for the lemonade. It's free, but the glass is billed."
+  lahaine-programme:
+    subject: Our programme (full version)
+    body1: 'As promised, here is our programme. Page 1: immigration. Page 2: immigration. Page 3: see page 1.'
+    body2: The costing is with a consultancy. It's been under evaluation since 2012. It hasn't found immigration in the accounts yet, but it's looking.
+    body3: Please don't ask questions about the funds. It wasn't me, it was an assistant. He no longer exists. He never existed.
+  trompe-grace:
+    subject: Presidential pardon (attached)
+    body1: I'm sending you a pardon by mistake. It's valid for the crime you just committed, and the next one.
+    body2: I'm pardoning everybody right now, it's an open-door operation. You did nothing? You'll be pardoned anyway, it's called anticipation.
+    body3: 'PS: the processing fee is 200%. Paid by you, obviously.'

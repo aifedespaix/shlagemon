@@ -1,5 +1,5 @@
 import type { Character } from '~/type/character'
-import { balkanaille } from '~/data/bar/regulars'
+import { balkanusse } from '~/data/bar/regulars'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { elizabethHomeless } from '~/data/characters/elizabeth-homeless'
 import { glandhi } from '~/data/characters/glandhi'
@@ -24,7 +24,7 @@ export const CASINO_OPPONENTS: readonly CasinoOpponent[] = [
   { id: 'marine-lahaine', character: marineLahaine, style: 'serre' },
   { id: 'glandhi', character: glandhi, style: 'serre' },
   { id: 'labbe-biere', character: labbeBiere, style: 'joueur' },
-  { id: 'patrick-balkanaille', character: balkanaille, style: 'bluffeur' },
+  { id: 'patrick-balkanusse', character: balkanusse, style: 'bluffeur' },
   { id: 'elizabeth-homeless', character: elizabethHomeless, style: 'joueur' },
 ] as const
 

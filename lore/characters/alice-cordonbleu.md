@@ -38,7 +38,7 @@ sur la restriction.
 
 - Avant le combat : te juge sur tes origines supposées.
 - Après sa défaite : « obligée de quitter le territoire », elle reviendra.
-- Au bar : défend Patrick Balkanaille, « cœur de cible ».
+- Au bar : défend Patrick Balkanusse, « cœur de cible ».
 
 ## 6. Relations
 

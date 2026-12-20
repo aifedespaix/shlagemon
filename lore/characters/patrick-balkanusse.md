@@ -1,6 +1,6 @@
 ---
-id: patrick-balkanaille
-nom: Patrick Balkanaille
+id: patrick-balkanusse
+nom: Patrick Balkanusse
 reference: Patrick Balkany, ancien maire de Levallois-Perret
 jeu-de-mot: « Balkany » + « racaille » : le notable qui se comporte en voyou
 role: patron de tous les cybercafés (au nom de sa femme), contact Shlag Messenger qui corrige les astuces des autres, expéditeur de mails et de spams (« Prince Patrick de Levallois »)
@@ -46,7 +46,7 @@ jamais « je possède » : il dit « ma femme ».
 - Cybercafé : accueille le joueur, crée son compte, tient le groupe « Les
   Patriotes du Comptoir » et sert les verres.
 - Messenger : complète la réplique fausse d'un habitué par la vraie mécanique
-  (le schéma « un facho déforme, Balkanaille corrige »).
+  (le schéma « un facho déforme, Balkanusse corrige »).
 - Mails : bienvenue avec une tournée offerte, spam du « Prince Patrick de
   Levallois ».
 

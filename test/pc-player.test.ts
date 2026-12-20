@@ -53,13 +53,13 @@ describe('splotireichy player', () => {
     const wrapper = await mountPlayer()
     await click(wrapper, 'Rechercher')
     const input = wrapper.find('input[type="search"]')
-    await input.setValue('Balkanaille')
-    // Balkanaille is met at the cybercafé from the start
-    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanaille'))!
+    await input.setValue('Balkanusse')
+    // Balkanusse is met at the cybercafé from the start
+    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await row.trigger('click')
     const player = useMusicPlayerStore()
     expect(player.status).toBe('playing')
-    expect(player.currentId).toBe('character/patrick-balkanaille')
+    expect(player.currentId).toBe('character/patrick-balkanusse')
     wrapper.unmount()
   })
 
@@ -79,20 +79,20 @@ describe('splotireichy player', () => {
   it('creates a playlist from the add menu of a title, then finds the title in it', async () => {
     const wrapper = await mountPlayer()
     await click(wrapper, 'Rechercher')
-    await wrapper.find('input[type="search"]').setValue('Balkanaille')
-    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanaille'))!
+    await wrapper.find('input[type="search"]').setValue('Balkanusse')
+    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await row.find('button[aria-label="Ajouter à une playlist"]').trigger('click')
     await click(wrapper, 'Nouvelle playlist')
     await wrapper.find('#sp-name').setValue('Mes bangers')
     await wrapper.find('form').trigger('submit')
     const library = useMusicLibraryStore()
     expect(library.playlists).toHaveLength(1)
-    expect(library.playlists[0].tracks).toEqual(['character/patrick-balkanaille'])
+    expect(library.playlists[0].tracks).toEqual(['character/patrick-balkanusse'])
     expect(wrapper.text()).toContain('Ajouté à « Mes bangers »')
 
     await click(wrapper, 'Bibliothèque')
     await wrapper.findAll('button').find(b => b.text().includes('Mes bangers'))!.trigger('click')
-    expect(wrapper.text()).toContain('Patrick Balkanaille')
+    expect(wrapper.text()).toContain('Patrick Balkanusse')
     wrapper.unmount()
   })
 
@@ -101,8 +101,8 @@ describe('splotireichy player', () => {
     const library = useMusicLibraryStore()
     const list = library.createPlaylist('Ancien nom')!
     await click(wrapper, 'Rechercher')
-    await wrapper.find('input[type="search"]').setValue('Balkanaille')
-    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanaille'))!
+    await wrapper.find('input[type="search"]').setValue('Balkanusse')
+    const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await row.find('button[aria-label="Ajouter à une playlist"]').trigger('click')
     await wrapper.findAll('button').find(b => b.text().includes('Ancien nom'))!.trigger('click')
     expect(library.playlists[0].tracks).toHaveLength(1)
@@ -115,7 +115,7 @@ describe('splotireichy player', () => {
     await wrapper.find('form').trigger('submit')
     expect(library.playlists[0].name).toBe('Nouveau nom')
 
-    const track = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanaille'))!
+    const track = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await track.find('button[aria-label="Plus d\'options"]').trigger('click')
     await click(wrapper, 'Retirer de cette playlist')
     expect(library.playlists[0].tracks).toHaveLength(0)
@@ -132,10 +132,10 @@ describe('splotireichy player', () => {
     const wrapper = await mountPlayer()
     const player = useMusicPlayerStore()
     expect(player.enqueue('dojo')).toBe(false)
-    expect(player.enqueue('character/patrick-balkanaille')).toBe(true)
+    expect(player.enqueue('character/patrick-balkanusse')).toBe(true)
     expect(player.active).toBe(true)
     expect(player.enqueue('character/caillou')).toBe(true)
-    expect(player.queue).toEqual(['character/patrick-balkanaille', 'character/caillou'])
+    expect(player.queue).toEqual(['character/patrick-balkanusse', 'character/caillou'])
     wrapper.unmount()
   })
 })

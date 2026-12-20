@@ -34,7 +34,7 @@ dit « c'est affectueux ».
 
 ## 4. Gags récurrents
 
-- « Quand c'est non, c'est non » : Balkanaille le lui rappelle, même pour
+- « Quand c'est non, c'est non » : Balkanusse le lui rappelle, même pour
   une ball.
 - Il finit le verre des autres.
 - Le passeport russe et « Vladimir, un homme charmant ».
@@ -43,12 +43,12 @@ dit « c'est affectueux ».
 ## 5. Dans le jeu
 
 - Messenger : déforme la règle des balls (il lance la Shlageball au-dessus de
-  sa limite « parce qu'il insiste »), Balkanaille donne les vrais plafonds.
+  sa limite « parce qu'il insiste »), Balkanusse donne les vrais plafonds.
 - Groupe du comptoir : ragots sur ses verres et sur Moscou.
 
 ## 6. Relations
 
-- Patrick Balkanaille : son banquier de fait (l'ardoise).
+- Patrick Balkanusse : son banquier de fait (l'ardoise).
 - Vladimir Putain : « un homme charmant ».
 - Éric Zemmerde : partenaire de nostalgie.
 
@@ -63,5 +63,5 @@ Modèles :
 ## 8. Lignes rouges
 
 Jamais de blague qui rende l'agression drôle ou excuse l'agresseur : la
-chute est toujours sur lui (le tribunal, Balkanaille, le refus). Les victimes
+chute est toujours sur lui (le tribunal, Balkanusse, le refus). Les victimes
 ne sont ni nommées ni moquées. Pas de blague sur son fils décédé.

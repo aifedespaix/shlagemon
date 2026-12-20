@@ -1,10 +1,14 @@
 import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcMail, PcMailAttachment } from '~/type/pc'
-import { balkanaille, filou } from '~/data/bar/regulars'
+import { balkanusse, filou } from '~/data/bar/regulars'
 import { androuTarte } from '~/data/characters/androu-tarte'
+import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { etronMuscle } from '~/data/characters/etron-muscle'
+import { labbeBiere } from '~/data/characters/labbe-biere'
+import { marineLahaine } from '~/data/characters/marine-lahaine'
+import { norman } from '~/data/characters/norman'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { siphanus } from '~/data/characters/siphanus'
 import { roundPrice } from '~/utils/barRound'
@@ -54,8 +58,8 @@ function mail(id: string, spec: MailSpec): PcMail {
 /** Every mail of the mailbox, in the order they can arrive. */
 export const pcMails: readonly PcMail[] = [
   mail('welcome', {
-    from: balkanaille,
-    address: 'patrick@cyber-balkanaille.li',
+    from: balkanusse,
+    address: 'patrick@cyber-balkanusse.li',
     paragraphs: 3,
     isUnlocked: () => true,
     rounds: 1,
@@ -94,7 +98,7 @@ export const pcMails: readonly PcMail[] = [
     isUnlocked: ctx => ctx.clitolandUnlocked,
   }),
   mail('prince-heritage', {
-    from: balkanaille,
+    from: balkanusse,
     fromName: true,
     address: 'prince.patrick@levallois-royal.li',
     paragraphs: 3,
@@ -112,5 +116,42 @@ export const pcMails: readonly PcMail[] = [
     address: 'noreply@x.x',
     paragraphs: 2,
     isUnlocked: ctx => ctx.isKingDefeated('mont-kouillasse'),
+  }),
+  mail('norman-oeuf', {
+    from: norman,
+    address: 'norman@ma-chaine-officielle.tv',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.isKingDefeated('chemin-du-slip'),
+  }),
+  mail('lahaine-programme', {
+    from: marineLahaine,
+    address: 'programme@ralliement-national.fr',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.isKingDefeated('ravin-fesse-molle'),
+  }),
+  mail('androu-collaboratrices', {
+    from: androuTarte,
+    address: 'legal@matrice-exit.ro',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.isKingDefeated('bois-de-bouffon') && ctx.highestLevel >= 40,
+  }),
+  mail('manoir-adhesion', {
+    from: charlesManoir,
+    address: 'famille@la-grande-famille.org',
+    paragraphs: 3,
+    spam: true,
+    isUnlocked: ctx => ctx.isKingDefeated('forteresse-petmoalfiak'),
+  }),
+  mail('emmosuce-communication', {
+    from: labbeBiere,
+    address: 'communication@emmosuce.fr',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.isKingDefeated('route-aguicheuse'),
+  }),
+  mail('trompe-grace', {
+    from: donaldTrompe,
+    address: 'donald@trompe-tower.us',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.highestLevel >= 80,
   }),
 ]

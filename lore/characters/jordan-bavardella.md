@@ -38,7 +38,7 @@ chiffre exact.
 
 ## 5. Dans le jeu
 
-- Messenger : équipe monotype choisie pour la coiffure ; Balkanaille explique
+- Messenger : équipe monotype choisie pour la coiffure ; Balkanusse explique
   les types et la composition contre l'arène.
 - Groupe du comptoir : ragots sur ses vidéos et son absence à Bruxelles.
 

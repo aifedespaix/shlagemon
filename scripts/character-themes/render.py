@@ -1,7 +1,7 @@
 """Render character themes to public/audio/musics/character/<id>.ogg.
 
     python scripts/character-themes/render.py                # every theme
-    python scripts/character-themes/render.py patrick_balkanaille --out /tmp
+    python scripts/character-themes/render.py patrick_balkanusse --out /tmp
 
 Needs: fluidsynth, the FluidR3 GM soundfont (apt: fluidsynth fluid-soundfont-gm),
 ffmpeg, and the Python packages mido and numpy.

@@ -28,7 +28,7 @@ racisme, condamnations, crimes. Le texte ironise sur ces méfaits.
 - **Une voix par personnage.** Relire la rubrique Voix : on doit reconnaître le
   personnage sans voir son nom.
 - **Au bar, une astuce vraie.** Un personnage déforme une mécanique du jeu, un
-  autre (souvent Balkanaille) donne la vraie information. Vérifier la mécanique
+  autre (souvent Balkanusse) donne la vraie information. Vérifier la mécanique
   dans le code avant de l'écrire.
 - **FR d'abord, EN adapté.** L'anglais adapte la blague, il ne traduit pas mot
   à mot une référence que personne ne comprendrait.

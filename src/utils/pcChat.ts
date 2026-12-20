@@ -157,7 +157,7 @@ export function conversationMessages(
 }
 
 /**
- * Lines of a conversation said by someone other than the contact (Balkanaille
+ * Lines of a conversation said by someone other than the contact (Balkanusse
  * correcting a regular): they reach the player in that person's own chat,
  * once the conversation is over.
  */

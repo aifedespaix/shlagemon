@@ -2,19 +2,23 @@ import type { BarChoice, BarContext, BarConversation, BarLine, BarPatron, BarTal
 import type { Character } from '~/type/character'
 import type { SavageZoneId, VillageZoneId } from '~/type/zone'
 import { aliceCordonbleu } from '~/data/characters/alice-cordonbleu'
+import { androuTarte } from '~/data/characters/androu-tarte'
 import { caillou } from '~/data/characters/caillou'
+import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
 import { elisabethBorgne } from '~/data/characters/elisabeth-borgne'
 import { etronMuscle } from '~/data/characters/etron-muscle'
 import { jkRalwing } from '~/data/characters/jk-ralwing'
+import { labbeBiere } from '~/data/characters/labbe-biere'
 import { marcon } from '~/data/characters/marcon'
 import { marineLahaine } from '~/data/characters/marine-lahaine'
+import { norman } from '~/data/characters/norman'
 import { ondejeune } from '~/data/characters/ondejeune'
 import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { zonesData } from '~/data/zones'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
-import { balkanaille, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
+import { balkanusse, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
 
 const KEY_ROOT = 'data.bar.patrons'
 
@@ -152,8 +156,8 @@ function multiExpTalk(): BarTalk {
     id: `francois-filou-multiexp-${variant}`,
     lines: [
       ...lines(base, [undefined, undefined]),
-      { text: `${base}.${variant}.tip1`, speaker: balkanaille },
-      { text: `${base}.${variant}.tip2`, speaker: balkanaille },
+      { text: `${base}.${variant}.tip1`, speaker: balkanusse },
+      { text: `${base}.${variant}.tip2`, speaker: balkanusse },
     ],
     choices: [
       choice(base, 'job', [undefined]),
@@ -169,19 +173,19 @@ function multiExpTalk(): BarTalk {
 /** Every patron of every bar, in the order they stand at the counter. */
 export const barPatrons: readonly BarPatron[] = [
   {
-    id: 'patrick-balkanaille',
-    character: balkanaille,
-    teaser: key('patrick-balkanaille', 'teaser'),
+    id: 'patrick-balkanusse',
+    character: balkanusse,
+    teaser: key('patrick-balkanusse', 'teaser'),
     villages: 'all',
     talks: [
-      talk('patrick-balkanaille', 'welcome', {
+      talk('patrick-balkanusse', 'welcome', {
         speakers: [undefined, undefined, undefined],
         choices: {
           card: [undefined],
           prison: [undefined],
         },
       }),
-      talk('patrick-balkanaille', 'taxes', {
+      talk('patrick-balkanusse', 'taxes', {
         speakers: [undefined, undefined],
         choices: {
           unfair: [undefined],
@@ -197,21 +201,21 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('gerard-despoivrieu', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           step: [undefined],
           cheers: [undefined],
         },
       }),
       talk('gerard-despoivrieu', 'balls', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           shop: [undefined],
         },
         isRelevant: nearBallCap,
       }),
       talk('gerard-despoivrieu', 'russia', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 60,
       }),
     ],
@@ -223,7 +227,7 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('eric-zemmerde', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           name: [undefined],
         },
@@ -232,8 +236,8 @@ export const barPatrons: readonly BarPatron[] = [
         speakers: [
           undefined,
           undefined,
-          balkanaille,
-          balkanaille,
+          balkanusse,
+          balkanusse,
         ],
         choices: {
           thanks: [undefined],
@@ -241,7 +245,7 @@ export const barPatrons: readonly BarPatron[] = [
         isRelevant: ctx => ctx.pendingKing,
       }),
       talk('eric-zemmerde', 'books', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 50,
       }),
     ],
@@ -253,21 +257,32 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('jordan-bavardella', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           plan: [undefined],
         },
       }),
       talk('jordan-bavardella', 'types', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           chart: [undefined],
         },
         isRelevant: ctx => ctx.arenaAvailableHere,
       }),
+      talk('jordan-bavardella', 'history', {
+        speakers: [undefined, undefined, balkanusse],
+        choices: {
+          devil: [undefined],
+        },
+        isUnlocked: ctx => ctx.highestLevel >= 30,
+      }),
       talk('jordan-bavardella', 'europe', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.hasBadge('arena40'),
+      }),
+      talk('jordan-bavardella', 'culture', {
+        speakers: [undefined, undefined, balkanusse],
+        isUnlocked: ctx => ctx.highestLevel >= 60,
       }),
     ],
   },
@@ -279,14 +294,14 @@ export const barPatrons: readonly BarPatron[] = [
     isPresent: ctx => ctx.highestLevel >= 20,
     talks: [
       talk('francois-filou', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           wife: [undefined],
         },
       }),
       multiExpTalk(),
       talk('francois-filou', 'trial', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 70,
       }),
     ],
@@ -298,20 +313,20 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('nadine-moranus', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           friend: [undefined],
         },
       }),
       talk('nadine-moranus', 'dex', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           show: [undefined],
         },
         isRelevant: ctx => ctx.reachableDexPercent < 70,
       }),
       talk('nadine-moranus', 'tweet', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 45,
       }),
     ],
@@ -323,14 +338,14 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('ondejeune', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           breakfast: [undefined],
         },
         isRelevant: ctx => ctx.highestLevel < 15,
       }),
       talk('ondejeune', 'eggs', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 60,
       }),
     ],
@@ -342,51 +357,86 @@ export const barPatrons: readonly BarPatron[] = [
     villages: 'all',
     talks: [
       talk('caillou', 'intro', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         choices: {
           hair: [undefined],
         },
         isRelevant: ctx => ctx.highestLevel < 15,
       }),
       talk('caillou', 'click', {
-        speakers: [undefined, undefined, balkanaille],
+        speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 8,
       }),
     ],
   },
+  king('bois-de-bouffon', androuTarte, {
+    speakers: [undefined, undefined, balkanusse],
+    choices: {
+      matrix: [undefined],
+    },
+  }, {
+    speakers: [undefined, undefined, balkanusse],
+  }),
+  king('chemin-du-slip', norman, {
+    speakers: [undefined, undefined, balkanusse],
+    choices: {
+      age: [undefined],
+      eggs: [undefined],
+    },
+  }, {
+    speakers: [undefined, undefined, balkanusse],
+  }),
+  king('forteresse-petmoalfiak', charlesManoir, {
+    speakers: [undefined, undefined, balkanusse],
+    choices: {
+      join: [undefined],
+      leave: [undefined],
+    },
+  }, {
+    speakers: [undefined, undefined, balkanusse],
+  }),
+  king('route-aguicheuse', labbeBiere, {
+    speakers: [undefined, undefined, balkanusse],
+    choices: {
+      bless: [undefined],
+      donate: [undefined],
+    },
+  }, {
+    speakers: [undefined, undefined, balkanusse],
+  }),
   king('ravin-fesse-molle', marineLahaine, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       beer: [undefined],
       defeat: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('precipice-nanard', marcon, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       job: [undefined],
       drink: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('route-du-nawak', aliceCordonbleu, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
-      patrick: [undefined, balkanaille],
+      patrick: [undefined, balkanusse],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('vallee-des-chieurs', jkRalwing, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       biography: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('trou-du-bide', donaldTrompe, {
     speakers: [
@@ -402,37 +452,37 @@ export const barPatrons: readonly BarPatron[] = [
     speakers: [undefined, despoivrieu, undefined],
   }, { isRelevant: nearBallCap }),
   king('lac-aux-relous', vladimirPutain, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       keep: [undefined],
       give: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('route-so-dom', thaisDescufion, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       cleaning: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('mont-kouillasse', etronMuscle, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       mars: [undefined],
       hand: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
   king('paturage-crado', elisabethBorgne, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
     choices: {
       fun: [undefined],
     },
   }, {
-    speakers: [undefined, undefined, balkanaille],
+    speakers: [undefined, undefined, balkanusse],
   }),
 ]
