@@ -46,6 +46,7 @@ function open(mon: DexShlagemon | null) {
         <span :class="[multiExpItem.icon, multiExpItem.iconClass]" />
         <MultiExpBadges corner />
       </UiButton>
+      <CroaButton />
     </template>
     <template #content-top>
       <div v-if="newCount > 0" class="col-span-full mb-1">

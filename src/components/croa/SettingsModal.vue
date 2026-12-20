@@ -19,7 +19,7 @@ const open = computed({
 
 /** Rareté minimale : paliers rapides. */
 const presets = [1, 50, 100, 150, 200]
-const isDefault = computed(() => croa.enabled && !croa.shinyOnly && !croa.upgradeOnly && croa.minRarity === 1)
+const isDefault = computed(() => croa.enabled && !croa.shinyOnly && !croa.skipOwnedShiny && !croa.upgradeOnly && croa.minRarity === 1)
 
 const status = computed<'off' | 'on'>(() => croa.enabled ? 'on' : 'off')
 
@@ -33,7 +33,10 @@ const summary = computed(() => {
     parts.push(t(`${k}.sum.rarity`, { n: croa.minRarity }))
   if (croa.upgradeOnly)
     parts.push(t(`${k}.sum.upgrade`))
-  return `${parts.join(' ')}.`
+  const sentence = `${parts.join(' ')}.`
+  return croa.skipOwnedShiny
+    ? `${sentence} ${t(`${k}.sum.skipOwned`)}`
+    : sentence
 })
 </script>
 
@@ -82,6 +85,22 @@ const summary = computed(() => {
             <span class="min-w-0 flex-1 text-left">
               <b class="block text-sm">{{ t(`${k}.shinyOnly.title`) }}</b>
               <span class="block text-xs opacity-70">{{ t(`${k}.shinyOnly.text`) }}</span>
+            </span>
+            <span class="tick" aria-hidden="true"><span class="i-carbon-checkmark" /></span>
+          </button>
+          <button
+            type="button"
+            role="switch"
+            class="opt"
+            :class="{ 'is-on': croa.skipOwnedShiny }"
+            :aria-checked="croa.skipOwnedShiny"
+            :disabled="!croa.enabled"
+            @click="croa.skipOwnedShiny = !croa.skipOwnedShiny"
+          >
+            <span class="opt-ico i-carbon-star-review text-amber-500" aria-hidden="true" />
+            <span class="min-w-0 flex-1 text-left">
+              <b class="block text-sm">{{ t(`${k}.skipOwned.title`) }}</b>
+              <span class="block text-xs opacity-70">{{ t(`${k}.skipOwned.text`) }}</span>
             </span>
             <span class="tick" aria-hidden="true"><span class="i-carbon-checkmark" /></span>
           </button>

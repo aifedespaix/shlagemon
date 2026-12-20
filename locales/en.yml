@@ -4461,6 +4461,9 @@ components:
       shinyOnly:
         title: Shiny only
         text: Ignores every foe that does not shine.
+      skipOwned:
+        title: No shiny duplicates
+        text: Ignores a shiny (or ultra shiny) when you already own the shiny version of that species.
       upgradeOnly:
         title: Only what improves my collection
         text: A species you lack, or a higher rarity than yours.
@@ -4475,6 +4478,7 @@ components:
         shiny: shiny foes only
         rarity: of rarity {n} or more
         upgrade: that improve your collection
+        skipOwned: It will skip shinies you already own.
       ultra: An ultra shiny is always kept, whatever the filters.
       balls: Above level 150 it only uses the Master Shlagéball.
       reset: Reset

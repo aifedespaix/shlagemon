@@ -1,0 +1,8 @@
+fr:
+  label: Croa de l'espace
+  on: actif
+  off: éteint
+en:
+  label: Space Croak
+  on: active
+  off: off

@@ -246,6 +246,7 @@ watch(
             <span :class="[multiExp.icon, multiExp.iconClass]" />
             <MultiExpBadges corner />
           </UiButton>
+          <CroaButton v-if="isMainShlagedex" size="xs" />
         </div>
       </div>
     </template>

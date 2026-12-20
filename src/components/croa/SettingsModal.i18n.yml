@@ -12,6 +12,9 @@ fr:
   shinyOnly:
     title: Seulement les shiny
     text: Ignore tous les ennemis qui ne brillent pas.
+  skipOwned:
+    title: Pas de doublon shiny
+    text: Ignore un shiny (ou un ultra shiny) si tu as déjà la version brillante de cette espèce.
   upgradeOnly:
     title: Seulement ce qui améliore ma collection
     text: Une espèce que tu n'as pas, ou une rareté plus haute que la tienne.
@@ -26,6 +29,7 @@ fr:
     shiny: uniquement les shiny
     rarity: de rareté {n} ou plus
     upgrade: qui améliorent ta collection
+    skipOwned: Il ignorera les shiny que tu possèdes déjà.
   ultra: Un ultra shiny est toujours retenu, quels que soient les filtres.
   balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
   reset: Réinitialiser
@@ -44,6 +48,9 @@ en:
   shinyOnly:
     title: Shiny only
     text: Ignores every foe that does not shine.
+  skipOwned:
+    title: No shiny duplicates
+    text: Ignores a shiny (or ultra shiny) when you already own the shiny version of that species.
   upgradeOnly:
     title: Only what improves my collection
     text: A species you lack, or a higher rarity than yours.
@@ -58,6 +65,7 @@ en:
     shiny: shiny foes only
     rarity: of rarity {n} or more
     upgrade: that improve your collection
+    skipOwned: It will skip shinies you already own.
   ultra: An ultra shiny is always kept, whatever the filters.
   balls: Above level 150 it only uses the Master Shlagéball.
   reset: Reset

@@ -31,6 +31,8 @@ const lockStore = useFeatureLockStore()
 const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
+const resistance = useResistanceStore()
+const croaModal = useCroaModal()
 const visit = useZoneVisitStore()
 const zoneStore = useZoneStore()
 const ui = useUIStore()
@@ -803,6 +805,7 @@ useEventListener('keydown', (event) => {
     <BallSelectionModal />
     <InventoryWearableItemModal />
     <MultiExpModal />
+    <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="croaModal.open.value" />
     <MultiExpPrincipalChangeModal />
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />

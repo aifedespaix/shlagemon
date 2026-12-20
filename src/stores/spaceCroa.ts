@@ -20,20 +20,24 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
   const shinyOnly = ref(false)
   /** Rareté minimale de l'ennemi (1 = tout). */
   const minRarity = ref(1)
+  /** Ignore les shiny (et ultra shiny) dont j'ai déjà la version brillante. */
+  const skipOwnedShiny = ref(false)
   /** Seulement ceux qui améliorent la collection : espèce absente, ou rareté plus haute que la mienne. */
   const upgradeOnly = ref(false)
 
   /** L'ennemi passe-t-il les filtres ? */
   function accepts(enemy: DexShlagemon): boolean {
-    // Un ultra shiny est toujours retenu : c'est la prise la plus rare.
+    const mine = dex.shlagemons.find(m => m.base.id === enemy.base.id)
+    // Un ultra shiny est toujours retenu (même avec « seulement les shiny »), sauf si je l'ai déjà et que je le demande.
     if (enemy.isUltra)
-      return true
+      return !(skipOwnedShiny.value && mine?.ultraUnlocked)
+    if (skipOwnedShiny.value && enemy.isShiny && mine?.isShiny)
+      return false
     if (shinyOnly.value && !enemy.isShiny)
       return false
     if (enemy.rarity < minRarity.value)
       return false
     if (upgradeOnly.value) {
-      const mine = dex.shlagemons.find(m => m.base.id === enemy.base.id)
       if (mine && enemy.rarity <= mine.rarity && !(enemy.isShiny && !mine.isShiny))
         return false
     }
@@ -73,6 +77,7 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
   function reset() {
     enabled.value = true
     shinyOnly.value = false
+    skipOwnedShiny.value = false
     minRarity.value = 1
     upgradeOnly.value = false
   }
@@ -80,6 +85,7 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
   return {
     enabled,
     shinyOnly,
+    skipOwnedShiny,
     minRarity,
     upgradeOnly,
     accepts,
