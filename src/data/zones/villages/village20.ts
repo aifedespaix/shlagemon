@@ -56,6 +56,12 @@ export const village20: Zone = {
       position: { lat: -113.82454584408723, lng: 69.16446745959803 },
       miniGame: 'tictactoe',
     },
+    couch: {
+      id: 'couch',
+      type: 'couch',
+      label: 'Chez Caillou',
+      position: { lat: -142, lng: 168 },
+    },
     bar: {
       id: 'bar',
       type: 'bar',

@@ -1,0 +1,82 @@
+fr:
+  sceneLabel: Le canapé devant la télé
+  tvLabel: Une télé allumée
+  live: En direct
+  seatN: Place {n}
+  free: Libre
+  addAria: Installer un Shlagémon à la place {n}
+  pickTitle: Qui s'installe ?
+  pickBtn: Installer quelqu'un
+  full: Le canapé est plein
+  level: Niv. {lvl}
+  until: Jusqu'au niveau {lvl}
+  left: Encore {time}
+  getUp: Se lever
+  sitTitle: Jusqu'à quand ?
+  stayUntil: Reste jusqu'au niveau
+  minus: Retirer {n} niveaux
+  plus: Ajouter {n} niveaux
+  lowest: Niveau 1
+  summary: 'Niv. {from} → {to}, environ {time}'
+  mainNote: 'C''est ton principal : un autre prendra le relais.'
+  sit: L'installer
+  cancel: Annuler
+  emptyTitle: Personne devant la télé
+  emptyText: Les places sont libres. La télé tourne quand même.
+  quips:
+    welcome:
+      - Chut, ça commence.
+      - Y a de la place. Y en a toujours.
+      - Je sais pas ce que c'est, mais on regarde depuis hier.
+    sit:
+      - Voilà, ils sont bien. Regarde leurs yeux.
+      - Il bouge plus. C'est bon signe.
+      - Prends ton temps. Ils ont pas de rendez-vous.
+    leave:
+      - Il avait pas fini l'épisode.
+      - Allez, retourne vivre.
+    full:
+      - Y a plus de place. Pousse quelqu'un.
+    done:
+      - Il s'est levé tout seul. Il est tout... léger.
+en:
+  sceneLabel: The couch in front of the TV
+  tvLabel: A TV that is on
+  live: Live
+  seatN: Seat {n}
+  free: Free
+  addAria: Seat a Shlagémon in seat {n}
+  pickTitle: Who sits down?
+  pickBtn: Seat someone
+  full: The couch is full
+  level: Lv. {lvl}
+  until: Until level {lvl}
+  left: '{time} left'
+  getUp: Get up
+  sitTitle: Until when?
+  stayUntil: Stays until level
+  minus: Remove {n} levels
+  plus: Add {n} levels
+  lowest: Level 1
+  summary: 'Lv. {from} → {to}, about {time}'
+  mainNote: 'It''s your main one: another will take over.'
+  sit: Seat it
+  cancel: Cancel
+  emptyTitle: Nobody in front of the TV
+  emptyText: The seats are free. The TV is on anyway.
+  quips:
+    welcome:
+      - Shh, it's starting.
+      - There's room. There's always room.
+      - No idea what it is, but we've been watching since yesterday.
+    sit:
+      - There, they're comfy. Look at their eyes.
+      - It's not moving. Good sign.
+      - Take your time. They've got no appointments.
+    leave:
+      - It hadn't finished the episode.
+      - Go on, go back to living.
+    full:
+      - No room left. Push someone.
+    done:
+      - It got up by itself. It feels... light.

@@ -116,6 +116,9 @@ function onPoi(poi: VillagePOI) {
     case 'restHome':
       panel.showRestHome()
       break
+    case 'couch':
+      panel.showCouch()
+      break
     case 'king': {
       const trainer = currentKing.value
       if (!trainer)

@@ -1,0 +1,4 @@
+fr:
+  done: '{name} se lève du canapé (niveau {lvl}). Il a l''air d''avoir passé un bon moment.'
+en:
+  done: '{name} gets up from the couch (level {lvl}). It looks like it had a great time.'

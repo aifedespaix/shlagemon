@@ -1967,6 +1967,12 @@ components:
       freeBeds: '{n} free bed | {n} free beds'
       noBeds: No free bed
       emptyTitle: Nobody is nodding off
+    Couch:
+      title: Caillou's place
+      exit: Leave the living room
+      intro: Oh, you're here. Yeah, this is my place. The TV's been on since... I don't know. There are {seats} seats on the couch. Park your Shlagémon there, tell me how long they stay, and go live your life. They're fine.
+      cta: Come in
+      outro: Come back any time. The TV will be here. It's always here.
   settings:
     AccessibilityTab:
       autoHide:
@@ -2457,6 +2463,8 @@ components:
       eggSpecies: See the Shlagemons that can hatch from {egg}
       restHome: Au Veau Couché
       restHomeHint: Put tired Shlagémons to bed
+      couch: Caillou's place
+      couchHint: There's still room on the couch
     Map:
       ariaLabel: Village map
     Progress:
@@ -4388,6 +4396,48 @@ components:
       level: Lv. {lvl}
       lay: Put to bed
       full: Full
+  couch:
+    Room:
+      sceneLabel: The couch in front of the TV
+      tvLabel: A TV that is on
+      live: Live
+      seatN: Seat {n}
+      free: Free
+      addAria: Seat a Shlagémon in seat {n}
+      pickTitle: Who sits down?
+      pickBtn: Seat someone
+      full: The couch is full
+      level: Lv. {lvl}
+      until: Until level {lvl}
+      left: '{time} left'
+      getUp: Get up
+      sitTitle: Until when?
+      stayUntil: Stays until level
+      minus: Remove {n} levels
+      plus: Add {n} levels
+      lowest: Level 1
+      summary: Lv. {from} → {to}, about {time}
+      mainNote: "It's your main one: another will take over."
+      sit: Seat it
+      cancel: Cancel
+      emptyTitle: Nobody in front of the TV
+      emptyText: The seats are free. The TV is on anyway.
+      quips:
+        welcome:
+          - Shh, it's starting.
+          - There's room. There's always room.
+          - No idea what it is, but we've been watching since yesterday.
+        sit:
+          - There, they're comfy. Look at their eyes.
+          - It's not moving. Good sign.
+          - Take your time. They've got no appointments.
+        leave:
+          - It hadn't finished the episode.
+          - Go on, go back to living.
+        full:
+          - No room left. Push someone.
+        done:
+          - It got up by itself. It feels... light.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -8086,6 +8136,8 @@ stores:
       rarity: "{name}'s rarity dropped to 1."
       exhausted: '{name} is exhausted for 24 hours.'
       xp: "{name} won't gain experience for 24 hours."
+  couch:
+    done: '{name} gets up from the couch (level {lvl}). It looks like it had a great time.'
 common:
   loading: Loading…
   pleaseWait: Please wait

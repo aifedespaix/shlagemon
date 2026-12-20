@@ -1,0 +1,18 @@
+fr:
+  title: Chez Caillou
+  exit: Quitter le salon
+  intro: >-
+    Ah, t'es là. Ouais, c'est chez moi. La télé, elle est allumée depuis...
+    je sais plus. Y a {seats} places sur le canapé. Pose-y tes Shlagémons,
+    dis-moi jusqu'à quand ils restent, et va faire ta vie. Ils vont bien.
+  cta: Entrer
+  outro: Reviens quand tu veux. La télé sera là. Elle est toujours là.
+en:
+  title: Caillou's place
+  exit: Leave the living room
+  intro: >-
+    Oh, you're here. Yeah, this is my place. The TV's been on since... I don't
+    know. There are {seats} seats on the couch. Park your Shlagémon there, tell
+    me how long they stay, and go live your life. They're fine.
+  cta: Come in
+  outro: Come back any time. The TV will be here. It's always here.

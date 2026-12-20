@@ -4,6 +4,7 @@ import ArenaPanel from './Arena.vue'
 import BarPanel from './Bar.vue'
 import BreedingPanel from './Breeding.vue'
 import CasinoPanel from './Casino.vue'
+import CouchPanel from './Couch.vue'
 import DialogPanel from './Dialog.vue'
 import DojoPanel from './Dojo.vue'
 import EmmosucePanel from './Emmosuce.vue'
@@ -33,6 +34,7 @@ const components = {
   casino: CasinoPanel,
   emmosuce: EmmosucePanel,
   restHome: RestHomePanel,
+  couch: CouchPanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

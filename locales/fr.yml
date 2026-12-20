@@ -1974,6 +1974,12 @@ components:
       freeBeds: '{n} lit libre | {n} lits libres'
       noBeds: Aucun lit libre
       emptyTitle: Personne ne pique du nez
+    Couch:
+      title: Chez Caillou
+      exit: Quitter le salon
+      intro: Ah, t'es là. Ouais, c'est chez moi. La télé, elle est allumée depuis... je sais plus. Y a {seats} places sur le canapé. Pose-y tes Shlagémons, dis-moi jusqu'à quand ils restent, et va faire ta vie. Ils vont bien.
+      cta: Entrer
+      outro: Reviens quand tu veux. La télé sera là. Elle est toujours là.
   settings:
     AccessibilityTab:
       autoHide:
@@ -2464,6 +2470,8 @@ components:
       eggSpecies: Voir les Shlagémons possibles dans {egg}
       restHome: Au Veau Couché
       restHomeHint: Recoucher les Shlagémons fatigués
+      couch: Chez Caillou
+      couchHint: Il reste de la place sur le canapé
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -4395,6 +4403,48 @@ components:
       level: Niv. {lvl}
       lay: Coucher
       full: Complet
+  couch:
+    Room:
+      sceneLabel: Le canapé devant la télé
+      tvLabel: Une télé allumée
+      live: En direct
+      seatN: Place {n}
+      free: Libre
+      addAria: Installer un Shlagémon à la place {n}
+      pickTitle: Qui s'installe ?
+      pickBtn: Installer quelqu'un
+      full: Le canapé est plein
+      level: Niv. {lvl}
+      until: Jusqu'au niveau {lvl}
+      left: Encore {time}
+      getUp: Se lever
+      sitTitle: Jusqu'à quand ?
+      stayUntil: Reste jusqu'au niveau
+      minus: Retirer {n} niveaux
+      plus: Ajouter {n} niveaux
+      lowest: Niveau 1
+      summary: Niv. {from} → {to}, environ {time}
+      mainNote: "C'est ton principal : un autre prendra le relais."
+      sit: L'installer
+      cancel: Annuler
+      emptyTitle: Personne devant la télé
+      emptyText: Les places sont libres. La télé tourne quand même.
+      quips:
+        welcome:
+          - Chut, ça commence.
+          - Y a de la place. Y en a toujours.
+          - Je sais pas ce que c'est, mais on regarde depuis hier.
+        sit:
+          - Voilà, ils sont bien. Regarde leurs yeux.
+          - Il bouge plus. C'est bon signe.
+          - Prends ton temps. Ils ont pas de rendez-vous.
+        leave:
+          - Il avait pas fini l'épisode.
+          - Allez, retourne vivre.
+        full:
+          - Y a plus de place. Pousse quelqu'un.
+        done:
+          - Il s'est levé tout seul. Il est tout... léger.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -8086,6 +8136,8 @@ stores:
       rarity: La rareté de {name} est tombée à 1.
       exhausted: '{name} est épuisé pour 24 heures.'
       xp: "{name} ne gagnera plus d'expérience pendant 24 heures."
+  couch:
+    done: "{name} se lève du canapé (niveau {lvl}). Il a l'air d'avoir passé un bon moment."
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter
