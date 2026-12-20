@@ -21,3 +21,13 @@ describe('musicCatalog', () => {
     }
   })
 })
+
+describe('findMusicByUrl', () => {
+  it('finds a music played by its plain public path', async () => {
+    const { findMusicByUrl } = await import('./musicCatalog')
+    expect(findMusicByUrl('/audio/musics/shop.ogg')?.id).toBe('shop')
+    expect(findMusicByUrl('/audio/musics/laboratory/battle.ogg')?.id).toBe('laboratory/battle')
+    expect(findMusicByUrl('/audio/musics/games/mini-game.ogg')?.id).toBe('games/mini-game')
+    expect(findMusicByUrl('/audio/musics/dojo.ogg')?.id).toBe('dojo')
+  })
+})

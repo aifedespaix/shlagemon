@@ -13,7 +13,8 @@
  * - `king`: the zone king can be fought, or was beaten;
  * - `contact`: the character is a Shlag Messenger contact;
  * - `always`: met at the cybercafé from the start;
- * - a number: the player's highest wild level reached it (arenas);
+ * - a number: the player's highest wild level reached it (arenas, and the
+ *   unreachable village F at the end of the game);
  * - none: only the game playing it unlocks it.
  */
 
@@ -273,7 +274,7 @@ const DEFS: readonly ArtistDef[] = [
           v('cassos-land', 'Cassos Land'),
           v('clitoland', 'Clitoland'),
           v('giga-schlag', 'Giga Schlag'),
-          ['villages/village-f', 'Village F (introuvable)'],
+          ['villages/village-f', 'Village F (introuvable)', 200],
         ],
       ],
     ],
@@ -350,7 +351,15 @@ export function getMusicTrack(id: string): MusicTrack | undefined {
 
 /** Track of a played url (the game passes the url given by `data/music.ts`). */
 export function findMusicByUrl(url: string): MusicTrack | undefined {
-  return byUrl.get(clean(url))
+  const known = byUrl.get(clean(url))
+  if (known)
+    return known
+  // Some panels play a plain `/audio/musics/<id>.ogg` path (shop, dojo, labo…),
+  // while the catalog urls are hashed by the build: match on the id instead.
+  const id = clean(url).split('/audio/musics/')[1]?.replace(/\.ogg$/, '')
+  return id
+    ? byId.get(id)
+    : undefined
 }
 
 export function getMusicAlbum(id: string): MusicAlbum | undefined {
