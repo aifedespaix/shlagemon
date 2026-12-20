@@ -300,6 +300,21 @@ const DEFS: readonly ArtistDef[] = [
       ],
     ],
   ],
+  [
+    'Les Têtes de Menu',
+    [
+      [
+        'Écran d\'accueil',
+        [
+          ['home/techno-kekette', 'Techno Kekette'],
+          ['home/street-slip', 'Street Slip'],
+          ['home/post-punk-slip', 'Post-punk de Slip'],
+          ['home/synthwave-nawak', 'Synthwave Nawak'],
+          ['home/eurodance-camping', 'Eurodance de camping'],
+        ],
+      ],
+    ],
+  ],
 ]
 
 const slug = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

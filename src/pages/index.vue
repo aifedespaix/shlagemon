@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getZoneTrack } from '~/data/music'
+import { getZoneTrack, isHomeTrack } from '~/data/music'
 
 const { t } = useI18n()
 usePageHead({
@@ -19,7 +19,7 @@ const backNavigation = useBackNavigation()
 function initializeAudio(): void {
   const audio = useAudioStore()
   const zone = useZoneStore()
-  if (!audio.isMusicEnabled || audio.currentMusic)
+  if (!audio.isMusicEnabled || (audio.currentMusic && !isHomeTrack(audio.currentTrack())))
     return
 
   const track = getZoneTrack(zone.current.id, zone.current.type)

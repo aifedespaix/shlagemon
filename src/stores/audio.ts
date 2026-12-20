@@ -193,6 +193,13 @@ export const useAudioStore = defineStore('audio', () => {
     currentMusic.value = next
   }
 
+  /** Source of the music being played, if any. */
+  function currentTrack(): string | undefined {
+    return currentMusic.value
+      ? getTrackSrc(currentMusic.value)
+      : undefined
+  }
+
   /** Fades the current music out and drops it, so the next `fadeToMusic` starts a fresh one. */
   function fadeOutMusic() {
     if (isServer || !currentMusic.value)
@@ -352,6 +359,7 @@ export const useAudioStore = defineStore('audio', () => {
     playMusic,
     fadeToMusic,
     fadeOutMusic,
+    currentTrack,
     playRandomMusic,
     fadeToRandomMusic,
     stopMusic,

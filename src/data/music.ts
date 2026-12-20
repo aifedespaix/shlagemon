@@ -32,6 +32,12 @@ const arenaFiles = import.meta.glob('../../public/audio/musics/arenas/*.ogg', {
   import: 'default',
 }) as Record<string, string>
 
+const homeFiles = import.meta.glob('../../public/audio/musics/home/*.ogg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>
+
 const villageTracks = createTrackMap(villageFiles)
 const battleTracks = createTrackMap(battleFiles)
 const characterTracks = createTrackMap(characterFiles)
@@ -67,4 +73,18 @@ export function getZoneTrack(id: ZoneId, type: ZoneType): string | undefined {
   return type === 'village'
     ? getVillageTrack(id)
     : getZoneBattleTrack(id)
+}
+
+const homeTracks = Object.values(createTrackMap(homeFiles))
+
+/** Picks one of the main menu musics at random. */
+export function getRandomHomeTrack(): string | undefined {
+  if (!homeTracks.length)
+    return undefined
+  return homeTracks[Math.floor(Math.random() * homeTracks.length)]
+}
+
+/** True when the url is one of the main menu musics. */
+export function isHomeTrack(url?: string): boolean {
+  return !!url && homeTracks.includes(url)
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useDark, useMounted, useToggle } from '@vueuse/core'
+import { getRandomHomeTrack, isHomeTrack } from '~/data/music'
 import { localizedPath } from '~/utils/localized-path'
 
 const { t, locale } = useI18n()
@@ -40,6 +41,21 @@ const summary = computed(() => {
     level: mon.lvl,
     count: dex.shlagemons.length,
   })
+})
+
+const audio = useAudioStore()
+
+onMounted(() => {
+  // Le menu a sa propre musique, jamais celle de la zone de la partie.
+  const track = getRandomHomeTrack()
+  if (audio.isMusicEnabled && track)
+    audio.fadeToMusic(track)
+})
+
+onBeforeUnmount(() => {
+  // Si la musique d'accueil joue encore, on la coupe pour laisser la place à celle de la zone.
+  if (isHomeTrack(audio.currentTrack()))
+    audio.fadeOutMusic()
 })
 
 function play() {
