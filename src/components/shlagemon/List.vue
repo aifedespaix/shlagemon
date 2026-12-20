@@ -245,6 +245,7 @@ watch(
             </template>
           </UiBadgeButton>
           <CroaButton v-if="isMainShlagedex" size="xs" />
+          <BeltButton v-if="isMainShlagedex" />
         </div>
       </div>
     </template>

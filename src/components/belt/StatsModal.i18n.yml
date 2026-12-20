@@ -1,0 +1,46 @@
+fr:
+  level: 'Niveau {n} / {max}'
+  global: Globale, active en permanence. Aucun porteur.
+  points: points de chance
+  levels: Niveaux
+  perLevel: '+{n} point de chance par niveau.'
+  maxed: Niveau maximal atteint.
+  capped: 'Plafond actuel : niveau {cap} (de base {base}). Les paliers de Résistance relèvent ce plafond.'
+  effect: Effet sur la Master Shlagéball
+  without: Sans
+  with: Avec
+  rows:
+    full: 200/200, PV pleins
+    low: 200/200, 1 PV
+    ultra: Ultra shiny, 1 PV
+  rule: Chance totale d'un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.
+  rank: Résistance
+  nextMilestone: 'Prochain palier : {have}/{n} maxés'
+  allMilestones: Tous les paliers atteints.
+  stock: Master en stock
+  stockText: Seule balle qui capture au-dessus du niveau 150.
+  upgrade: 'Niveau {n} · {price} Schlags purs'
+  upgradeGain: 'Passe de +{from} à +{to} points de chance.'
+en:
+  level: 'Level {n} / {max}'
+  global: Global, always active. No holder.
+  points: chance points
+  levels: Levels
+  perLevel: '+{n} chance point per level.'
+  maxed: Maximum level reached.
+  capped: 'Current cap: level {cap} (base {base}). Resistance milestones raise it.'
+  effect: Effect on the Master Shlageball
+  without: Without
+  with: With
+  rows:
+    full: 200/200, full HP
+    low: 200/200, 1 HP
+    ultra: Ultra shiny, 1 HP
+  rule: Total chance of one Master throw against a 200/200 anomaly, capped at 25%.
+  rank: Resistance
+  nextMilestone: 'Next milestone: {have}/{n} maxed'
+  allMilestones: All milestones reached.
+  stock: Master in stock
+  stockText: The only ball that captures above level 150.
+  upgrade: 'Level {n} · {price} pure Schlags'
+  upgradeGain: 'Goes from +{from} to +{to} chance points.'

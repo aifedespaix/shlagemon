@@ -47,6 +47,7 @@ function open(mon: DexShlagemon | null) {
         <MultiExpBadges corner />
       </UiButton>
       <CroaButton />
+      <BeltButton />
     </template>
     <template #content-top>
       <div v-if="newCount > 0" class="col-span-full mb-1">

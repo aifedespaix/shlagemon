@@ -16,7 +16,6 @@ const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const inventory = useInventoryStore()
-const dex = useShlagedexStore()
 const resistance = useResistanceStore()
 const { beltLevel, beltCap, beltUpgradeCost, masterPrice, masterDiscountPct, beltPoints } = storeToRefs(resistance)
 const k = 'components.laboratory.Store'
@@ -41,8 +40,8 @@ function buyRepel() {
 
 const owned = computed(() => inventory.items[masterShlageball.id] ?? 0)
 const total = computed(() => masterPrice.value * qty.value)
-const beltOwned = computed(() => !!inventory.items[captureBelt.id] || dex.shlagemons.some(m => m.heldItemId === captureBelt.id))
-const beltWorn = computed(() => dex.activeShlagemon?.heldItemId === captureBelt.id)
+const { beltOwned } = storeToRefs(resistance)
+const beltModal = useBeltModal()
 
 function buyMaster() {
   if (game.shlagpur < total.value)
@@ -55,7 +54,7 @@ function buyMaster() {
 }
 
 function buyBelt() {
-  if (inventory.buy(captureBelt.id))
+  if (resistance.buyBelt())
     toast.success(t(`${k}.beltBought`), { category: 'money', level: 0 })
 }
 
@@ -134,9 +133,12 @@ function upgrade() {
             {{ beltLevel >= BELT_MAX_LEVEL ? t(`${k}.maxed`) : t(`${k}.capped`, { cap: beltCap }) }}
           </p>
           <p class="text-xs opacity-70">
-            {{ beltWorn ? t(`${k}.worn`) : t(`${k}.notWorn`) }}
+            {{ t(`${k}.global`) }}
             · {{ t(`${k}.perLevel`, { n: BELT_POINTS_PER_LEVEL }) }}
           </p>
+          <UiButton size="sm" variant="outline" @click="beltModal.show()">
+            {{ t(`${k}.details`) }}
+          </UiButton>
         </template>
       </section>
 

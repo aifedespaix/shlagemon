@@ -1,8 +1,8 @@
 fr:
   name: Ceinture de capture
   description: Augmente la chance de la Master Shlagéball.
-  details: Équipée sur le Shlagémon actif, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore à la boutique du laboratoire.
+  details: Objet global, sans porteur, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore à la boutique du laboratoire.
 en:
   name: Capture belt
   description: Raises the Master Shlageball's chance.
-  details: Worn by the active Shlagemon, it adds capture chance points to the Master Shlageball against anomaly Shlagemons. Upgrade it at the shop in the laboratory.
+  details: Global item, no holder needed, it adds capture chance points to the Master Shlageball against anomaly Shlagemons. Upgrade it at the shop in the laboratory.

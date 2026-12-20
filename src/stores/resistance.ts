@@ -24,6 +24,8 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   /** Niveau de la ceinture de capture (1 à 10). */
   const beltLevel = ref(1)
+  /** Ceinture achetée : objet global, sans porteur (les anciennes sauvegardes sont migrées). */
+  const beltBought = ref(false)
   /** Paliers dont les Master Shlagéballs ont déjà été remises. */
   const masterBallsGiven = ref<number[]>([])
 
@@ -52,15 +54,44 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   /** Points de chance Master de la ceinture, qu'elle soit portée ou non. */
   const beltPoints = computed(() => beltLevel.value * BELT_POINTS_PER_LEVEL)
-  /** Points effectivement appliqués : la ceinture doit être sur le Shlagémon actif. */
-  const activeBeltBonus = computed(() => dex.activeShlagemon?.heldItemId === captureBelt.id
-    ? beltPoints.value
-    : 0)
+  /** Possédée : achetée, ou encore dans le sac / sur un Shlagémon d'une ancienne sauvegarde. */
+  const beltOwned = computed(() => beltBought.value || inventoryHas(captureBelt.id))
+  /** Points effectivement appliqués : plus besoin de la porter, elle agit dès qu'on la possède. */
+  const activeBeltBonus = computed(() => beltOwned.value ? beltPoints.value : 0)
 
   /** Coût en Schlags purs du prochain niveau de ceinture, ou `null` au maximum atteignable. */
   const beltUpgradeCost = computed(() => beltLevel.value >= beltCap.value
     ? null
     : Math.round(120 * 1.55 ** (beltLevel.value - 1)))
+
+  /** Points de chance du prochain niveau de ceinture, ou `null` au maximum atteignable. */
+  const nextBeltPoints = computed(() => beltUpgradeCost.value === null
+    ? null
+    : (beltLevel.value + 1) * BELT_POINTS_PER_LEVEL)
+
+  /** Achète la ceinture (Schlags purs) : elle est globale, sans porteur. */
+  function buyBelt(): boolean {
+    const price = captureBelt.price ?? 0
+    if (beltOwned.value || game.shlagpur < price)
+      return false
+    game.shlagpur -= price
+    beltBought.value = true
+    return true
+  }
+
+  /** Migration : l'ancienne ceinture portée ou en sac devient globale (niveau et déblocage conservés). */
+  function releaseBelt() {
+    if (!beltOwned.value)
+      return
+    beltBought.value = true
+    const inv = useInventoryStore()
+    for (const mon of dex.shlagemons) {
+      if (mon.heldItemId === captureBelt.id)
+        mon.heldItemId = null
+    }
+    if (inv.items[captureBelt.id])
+      inv.remove(captureBelt.id, inv.items[captureBelt.id])
+  }
 
   function upgradeBelt(): boolean {
     const cost = beltUpgradeCost.value
@@ -101,11 +132,17 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   function reset() {
     beltLevel.value = 1
+    beltBought.value = false
     masterBallsGiven.value = []
   }
 
   return {
     beltLevel,
+    beltBought,
+    beltOwned,
+    nextBeltPoints,
+    buyBelt,
+    releaseBelt,
     masterBallsGiven,
     maxedCount,
     reached,

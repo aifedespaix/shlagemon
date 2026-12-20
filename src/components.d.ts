@@ -60,6 +60,8 @@ declare module 'vue' {
     BattleToast: typeof import('./components/battle/Toast.vue')['default']
     BattleTrainer: typeof import('./components/battle/Trainer.vue')['default']
     BattleTrainerActor: typeof import('./components/battle/TrainerActor.vue')['default']
+    BeltButton: typeof import('./components/belt/Button.vue')['default']
+    BeltStatsModal: typeof import('./components/belt/StatsModal.vue')['default']
     BoostChip: typeof import('./components/boost/Chip.vue')['default']
     BoostModal: typeof import('./components/boost/Modal.vue')['default']
     BoostRepelRow: typeof import('./components/boost/RepelRow.vue')['default']

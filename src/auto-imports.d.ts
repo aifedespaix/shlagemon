@@ -209,6 +209,7 @@ declare global {
   const useBattleStatsStore: typeof import('./stores/battleStats').useBattleStatsStore
   const useBattleStore: typeof import('./stores/battle').useBattleStore
   const useBattleship: typeof import('./composables/useBattleship').useBattleship
+  const useBeltModal: typeof import('./composables/useBeltModal').useBeltModal
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
   const useBreakpoints: typeof import('@vueuse/core').useBreakpoints
   const useBreedingEggs: typeof import('./composables/useBreedingEggs').useBreedingEggs
@@ -896,6 +897,7 @@ declare module 'vue' {
     readonly useBattleStatsStore: UnwrapRef<typeof import('./stores/battleStats')['useBattleStatsStore']>
     readonly useBattleStore: UnwrapRef<typeof import('./stores/battle')['useBattleStore']>
     readonly useBattleship: UnwrapRef<typeof import('./composables/useBattleship')['useBattleship']>
+    readonly useBeltModal: UnwrapRef<typeof import('./composables/useBeltModal')['useBeltModal']>
     readonly useBluetooth: UnwrapRef<typeof import('@vueuse/core')['useBluetooth']>
     readonly useBreakpoints: UnwrapRef<typeof import('@vueuse/core')['useBreakpoints']>
     readonly useBreedingEggs: UnwrapRef<typeof import('./composables/useBreedingEggs')['useBreedingEggs']>

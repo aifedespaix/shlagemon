@@ -9,6 +9,7 @@ const showSettings = ref(false)
 const showAudio = ref(false)
 const croa = useSpaceCroaStore()
 croa.releaseHolders()
+useResistanceStore().releaseBelt()
 const showDeveloper = ref(false)
 const showDevButton = import.meta.env.VITE_DEV_TOOLS === 'true'
 const isDark = useDark()

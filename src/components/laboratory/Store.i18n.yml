@@ -6,7 +6,7 @@ fr:
   buy: 'Acheter · {price}'
   discount: 'Remise de Résistance : -{pct} %'
   bought: '{n} Master Shlagéball ajoutée(s)'
-  beltHint: S'équipe sur le Shlagémon actif et ajoute des points de chance à la Master.
+  beltHint: Globale et sans porteur, elle ajoute des points de chance à la Master.
   beltBought: Ceinture de capture achetée
   level: 'Niveau {n} / {max}'
   bonus: '+{n} points de chance'
@@ -14,8 +14,8 @@ fr:
   upgraded: 'Ceinture niveau {n}'
   maxed: Niveau maximal.
   capped: 'Niveau {cap} atteint. Les paliers de Résistance relèvent le plafond.'
-  worn: Portée par le Shlagémon actif.
-  notWorn: Pas portée par le Shlagémon actif.
+  global: Active en permanence, aucun porteur.
+  details: Voir ses statistiques
   perLevel: '+{n} point par niveau'
   repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
   repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
@@ -28,7 +28,7 @@ en:
   buy: 'Buy · {price}'
   discount: 'Resistance discount: -{pct}%'
   bought: '{n} Master Shlageball(s) added'
-  beltHint: Worn by the active Shlagemon, it adds capture chance points to the Master.
+  beltHint: Global with no holder needed, it adds capture chance points to the Master.
   beltBought: Capture belt bought
   level: 'Level {n} / {max}'
   bonus: '+{n} chance points'
@@ -36,8 +36,8 @@ en:
   upgraded: 'Belt level {n}'
   maxed: Maximum level.
   capped: 'Level {cap} reached. Resistance milestones raise the cap.'
-  worn: Worn by the active Shlagemon.
-  notWorn: Not worn by the active Shlagemon.
+  global: Always active, no holder.
+  details: See its stats
   perLevel: '+{n} point per level'
   repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
   repelBought: '{n} Fach Repellent(s) added'

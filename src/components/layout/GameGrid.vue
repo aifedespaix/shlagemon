@@ -33,6 +33,7 @@ const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
 const resistance = useResistanceStore()
 const croaModal = useCroaModal()
+const beltModal = useBeltModal()
 const visit = useZoneVisitStore()
 const zoneStore = useZoneStore()
 const ui = useUIStore()
@@ -806,6 +807,7 @@ useEventListener('keydown', (event) => {
     <InventoryWearableItemModal />
     <MultiExpModal />
     <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="croaModal.open.value" />
+    <BeltStatsModal v-if="resistance.beltOwned" v-model="beltModal.open.value" />
     <MultiExpPrincipalChangeModal />
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />

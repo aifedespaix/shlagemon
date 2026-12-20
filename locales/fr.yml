@@ -3903,7 +3903,7 @@ components:
       buy: Acheter · {price}
       discount: 'Remise de Résistance : -{pct} %'
       bought: '{n} Master Shlagéball ajoutée(s)'
-      beltHint: S'équipe sur le Shlagémon actif et ajoute des points de chance à la Master.
+      beltHint: Globale et sans porteur, elle ajoute des points de chance à la Master.
       beltBought: Ceinture de capture achetée
       level: Niveau {n} / {max}
       bonus: +{n} points de chance
@@ -3911,8 +3911,8 @@ components:
       upgraded: Ceinture niveau {n}
       maxed: Niveau maximal.
       capped: Niveau {cap} atteint. Les paliers de Résistance relèvent le plafond.
-      worn: Portée par le Shlagémon actif.
-      notWorn: Pas portée par le Shlagémon actif.
+      global: Active en permanence, aucun porteur.
+      details: Voir ses statistiques
       perLevel: +{n} point par niveau
       rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
       repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
@@ -4475,6 +4475,32 @@ components:
           - Y a plus de place. Pousse quelqu'un.
         done:
           - Il s'est levé tout seul. Il est tout... léger.
+  belt:
+    Button:
+      label: 'Ceinture de l''espace (niveau {n})'
+    StatsModal:
+      level: 'Niveau {n} / {max}'
+      global: 'Globale, active en permanence. Aucun porteur.'
+      points: points de chance
+      levels: Niveaux
+      perLevel: '+{n} point de chance par niveau.'
+      maxed: Niveau maximal atteint.
+      capped: 'Plafond actuel : niveau {cap} (de base {base}). Les paliers de Résistance relèvent ce plafond.'
+      effect: Effet sur la Master Shlagéball
+      without: Sans
+      with: Avec
+      rows:
+        full: '200/200, PV pleins'
+        low: '200/200, 1 PV'
+        ultra: 'Ultra shiny, 1 PV'
+      rule: 'Chance totale d''un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.'
+      rank: Résistance
+      nextMilestone: 'Prochain palier : {have}/{n} maxés'
+      allMilestones: Tous les paliers atteints.
+      stock: Master en stock
+      stockText: Seule balle qui capture au-dessus du niveau 150.
+      upgrade: 'Niveau {n} · {price} Schlags purs'
+      upgradeGain: 'Passe de +{from} à +{to} points de chance.'
   croa:
     Button:
       label: Croa de l'espace
@@ -4729,7 +4755,7 @@ data:
       captureBelt:
         name: Ceinture de capture
         description: Augmente la chance de la Master Shlagéball.
-        details: Équipée sur le Shlagémon actif, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore à la boutique du laboratoire.
+        details: Objet global, sans porteur, elle ajoute des points de chance de capture à la Master Shlagéball contre les Shlagémons d'anomalie. Elle s'améliore à la boutique du laboratoire.
       spaceCroa:
         name: Croa de l'espace
         description: Capture seul les Shlagémons que tu choisis.
