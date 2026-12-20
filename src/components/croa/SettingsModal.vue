@@ -5,6 +5,8 @@
  * l'état du Croa (interrupteur + équipé ou non), le tri des ennemis (deux
  * filtres, une rareté minimale) et une phrase qui résume ce qui sera capturé.
  */
+import { DEFAULT_FINISH_THRESHOLD } from '~/constants/progression'
+
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 
@@ -27,7 +29,20 @@ function goShop() {
 
 /** Rareté minimale : paliers rapides. */
 const presets = [1, 50, 100, 150, 200]
-const isDefault = computed(() => croa.enabled && !croa.shinyOnly && !croa.skipOwnedShiny && !croa.upgradeOnly && croa.minRarity === 1)
+const isDefault = computed(() => croa.enabled && !croa.shinyOnly && !croa.skipOwnedShiny && !croa.upgradeOnly && croa.minRarity === 1
+  && croa.finishEnabled && croa.finishThreshold === DEFAULT_FINISH_THRESHOLD)
+
+const anomalyMax = computed(() => useAnomalyStore().maxRarity)
+
+/** Finition : seuil en curseur, de 100 à 199 (200 = rien à finir). */
+const finishPresets = [150, 180, 190, 195, 199]
+const finishCost = computed(() => croa.finishCost(croa.finishThreshold))
+/** Aperçu en une phrase : « 10 captures au plus, 2 niveaux perdus au plus ». */
+const finishPreview = computed(() => t(`${k}.finish.preview`, {
+  n: finishCost.value.captures,
+  from: croa.finishThreshold,
+  max: anomalyMax.value,
+}, finishCost.value.captures))
 
 const status = computed<'off' | 'on'>(() => croa.enabled ? 'on' : 'off')
 
@@ -42,9 +57,12 @@ const summary = computed(() => {
   if (croa.upgradeOnly)
     parts.push(t(`${k}.sum.upgrade`))
   const sentence = `${parts.join(' ')}.`
+  const finish = croa.finishEnabled
+    ? ` ${t(`${k}.sum.finish`, { n: croa.finishThreshold })}`
+    : ''
   return croa.skipOwnedShiny
-    ? `${sentence} ${t(`${k}.sum.skipOwned`)}`
-    : sentence
+    ? `${sentence}${finish} ${t(`${k}.sum.skipOwned`)}`
+    : `${sentence}${finish}`
 })
 </script>
 
@@ -175,6 +193,64 @@ const summary = computed(() => {
               {{ p === 1 ? t(`${k}.rarity.all`) : p }}
             </button>
           </div>
+        </section>
+
+        <!-- Finition : boucler la rareté max sans rareté minimale -->
+        <section class="flex flex-col gap-2">
+          <h3 class="eyebrow">
+            {{ t(`${k}.finish.title`) }}
+          </h3>
+          <button
+            type="button"
+            role="switch"
+            class="opt"
+            :class="{ 'is-on': croa.finishEnabled }"
+            :aria-checked="croa.finishEnabled"
+            :disabled="!croa.enabled"
+            @click="croa.finishEnabled = !croa.finishEnabled"
+          >
+            <span class="opt-ico i-carbon-flag-filled text-brand-ink" aria-hidden="true" />
+            <span class="min-w-0 flex-1 text-left">
+              <b class="block text-sm">{{ t(`${k}.finish.toggle`) }}</b>
+              <span class="block text-xs opacity-70">{{ t(`${k}.finish.text`) }}</span>
+            </span>
+            <span class="tick" aria-hidden="true"><span class="i-carbon-checkmark" /></span>
+          </button>
+          <template v-if="croa.finishEnabled">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs opacity-70">{{ t(`${k}.finish.from`) }}</span>
+              <span class="text-sm font-bold tabular-nums">{{ t(`${k}.rarity.value`, { n: croa.finishThreshold }) }}</span>
+            </div>
+            <UiRange
+              v-model="croa.finishThreshold"
+              :min="100"
+              :max="anomalyMax - 1"
+              :step="1"
+              :disabled="!croa.enabled"
+              :aria-label="t(`${k}.finish.title`)"
+            />
+            <div class="flex flex-wrap gap-1.5" role="group" :aria-label="t(`${k}.rarity.presets`)">
+              <button
+                v-for="p in finishPresets"
+                :key="p"
+                type="button"
+                class="chip"
+                :class="{ 'is-on': croa.finishThreshold === p }"
+                :disabled="!croa.enabled"
+                @click="croa.finishThreshold = p"
+              >
+                {{ p }}
+              </button>
+            </div>
+            <p class="finish-cost text-xs">
+              <span class="i-carbon-time flex-none" aria-hidden="true" />
+              <span>
+                {{ finishPreview }}
+                {{ t(`${k}.finish.loss`, { l: finishCost.levelLoss }, finishCost.levelLoss) }}
+                <b v-if="croa.finishingCount > 0">{{ t(`${k}.finish.now`, { n: croa.finishingCount }, croa.finishingCount) }}</b>
+              </span>
+            </p>
+          </template>
         </section>
 
         <!-- Ce que le Croa va réellement faire -->
@@ -367,6 +443,12 @@ const summary = computed(() => {
   padding: 0.75rem;
   border-radius: 0.75rem;
   background: rgb(148 163 184 / 0.12);
+}
+.finish-cost {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  opacity: 0.8;
 }
 .note {
   display: flex;

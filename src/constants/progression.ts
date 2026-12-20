@@ -8,6 +8,9 @@ export const ANOMALY_MAX_LEVEL = 200
 export const BASE_MAX_RARITY = 100
 export const ANOMALY_MAX_RARITY = 200
 
+/** Rareté de départ par défaut de la « finition » du Croa de l'espace (capture tout doublon jusqu'à la rareté max). */
+export const DEFAULT_FINISH_THRESHOLD = 190
+
 /** Niveaux perdus par point de rareté gagné, hors anomalie (règle historique). */
 export const RARITY_LEVEL_LOSS_BASE = 1
 /**

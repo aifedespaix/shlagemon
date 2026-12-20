@@ -2285,6 +2285,10 @@ components:
       legendaries: '{count} légendaire(s) inconnu(s)'
       legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
       wemHint: Œuf psy (jeu des paires, ShlagMind)
+    InnButton:
+      label: Aller à l'auberge
+      tip: Aller se reposer à l'auberge
+      blocked: Impossible pendant un combat d'arène ou de dresseur
     ListItem:
       shiny: Shiny
       legendary: Légendaire
@@ -4532,12 +4536,21 @@ components:
         presets: Raretés rapides
         all: Toutes
         value: '{n} ou plus'
+      finish:
+        title: Finition
+        toggle: Finir les raretés presque max
+        text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max.
+        from: Dès la rareté de ton Shlagémon
+        preview: Au plus {n} capture, de {from} à {max}. | Au plus {n} captures, de {from} à {max}.
+        loss: Aucun niveau perdu. | Au plus 1 niveau perdu par espèce. | Au plus {l} niveaux perdus par espèce.
+        now: '{n} espèce en finition. | {n} espèces en finition.'
       sum:
         lead: Il capturera
         any: tous les ennemis
         shiny: uniquement les shiny
         rarity: de rareté {n} ou plus
         upgrade: qui améliorent ta collection
+        finish: Dès la rareté {n} chez toi, il prend aussi tous les doublons de l'espèce.
         skipOwned: Il ignorera les shiny que tu possèdes déjà.
       ultra: Un ultra shiny est toujours retenu, quels que soient les filtres.
       balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.

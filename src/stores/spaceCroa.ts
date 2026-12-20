@@ -1,5 +1,6 @@
 import type { Ball, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
+import { DEFAULT_FINISH_THRESHOLD } from '~/constants/progression'
 import { balls } from '~/data/items/shlageball'
 import { spaceCroa } from '~/data/items/wearables/spaceCroa'
 import { getTotalCaptureChance, isBallTooWeak } from '~/utils/capture'
@@ -25,6 +26,31 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
   /** Seulement ceux qui améliorent la collection : espèce absente, ou rareté plus haute que la mienne. */
   const upgradeOnly = ref(false)
 
+  /** Seuil de finition activé : au-delà d'une rareté, il capture tout doublon pour boucler la rareté max. */
+  const finishEnabled = ref(true)
+  /** Rareté (de l'espèce que je possède) à partir de laquelle commence la finition. */
+  const finishThreshold = ref(DEFAULT_FINISH_THRESHOLD)
+
+  const anomaly = useAnomalyStore()
+
+  /** Captures restantes au plus (+1 de rareté minimum chacune) et niveaux perdus au plus pour finir à partir de `rarity`. */
+  function finishCost(rarity: number) {
+    const captures = Math.max(0, anomaly.maxRarity - rarity)
+    return {
+      captures,
+      levelLoss: Math.floor(captures * anomaly.levelLossPerRarity),
+    }
+  }
+
+  /** Espèce que je possède, déjà dans la zone de finition (seuil atteint, rareté max pas encore). */
+  function isFinishing(mine: DexShlagemon | undefined): boolean {
+    return !!mine && finishEnabled.value
+      && mine.rarity >= finishThreshold.value && mine.rarity < anomaly.maxRarity
+  }
+
+  /** Combien d'espèces possédées sont en finition en ce moment. */
+  const finishingCount = computed(() => dex.shlagemons.filter(m => isFinishing(m)).length)
+
   /** L'ennemi passe-t-il les filtres ? */
   function accepts(enemy: DexShlagemon): boolean {
     const mine = dex.shlagemons.find(m => m.base.id === enemy.base.id)
@@ -35,6 +61,9 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
       return false
     if (shinyOnly.value && !enemy.isShiny)
       return false
+    // Finition : tout doublon d'une espèce proche de la rareté max est pris, sans rareté minimale ni « améliore ma collection ».
+    if (isFinishing(mine))
+      return true
     if (enemy.rarity < minRarity.value)
       return false
     if (upgradeOnly.value) {
@@ -104,6 +133,8 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     skipOwnedShiny.value = false
     minRarity.value = 1
     upgradeOnly.value = false
+    finishEnabled.value = true
+    finishThreshold.value = DEFAULT_FINISH_THRESHOLD
   }
 
   return {
@@ -112,6 +143,11 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     skipOwnedShiny,
     minRarity,
     upgradeOnly,
+    finishEnabled,
+    finishThreshold,
+    finishCost,
+    isFinishing,
+    finishingCount,
     accepts,
     matches,
     releaseHolders,

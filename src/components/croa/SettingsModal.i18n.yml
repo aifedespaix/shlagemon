@@ -28,12 +28,21 @@ fr:
     presets: Raretés rapides
     all: Toutes
     value: '{n} ou plus'
+  finish:
+    title: Finition
+    toggle: Finir les raretés presque max
+    text: Ignore la rareté minimale. Tout doublon d'une espèce déjà haute est capturé, jusqu'à la rareté max.
+    from: Dès la rareté de ton Shlagémon
+    preview: Au plus {n} capture, de {from} à {max}. | Au plus {n} captures, de {from} à {max}.
+    loss: Aucun niveau perdu. | Au plus 1 niveau perdu par espèce. | Au plus {l} niveaux perdus par espèce.
+    now: '{n} espèce en finition. | {n} espèces en finition.'
   sum:
     lead: Il capturera
     any: tous les ennemis
     shiny: uniquement les shiny
     rarity: de rareté {n} ou plus
     upgrade: qui améliorent ta collection
+    finish: Dès la rareté {n} chez toi, il prend aussi tous les doublons de l'espèce.
     skipOwned: Il ignorera les shiny que tu possèdes déjà.
   ultra: Un ultra shiny est toujours retenu, quels que soient les filtres.
   balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
@@ -69,12 +78,21 @@ en:
     presets: Quick rarities
     all: All
     value: '{n} or more'
+  finish:
+    title: Finishing
+    toggle: Finish almost-maxed rarities
+    text: Ignores the minimum rarity. Every duplicate of an already high species is caught, up to max rarity.
+    from: Once your Shlagémon reaches rarity
+    preview: At most {n} catch, from {from} to {max}. | At most {n} catches, from {from} to {max}.
+    loss: No level lost. | At most 1 level lost per species. | At most {l} levels lost per species.
+    now: '{n} species being finished. | {n} species being finished.'
   sum:
     lead: It will catch
     any: every foe
     shiny: shiny foes only
     rarity: of rarity {n} or more
     upgrade: that improve your collection
+    finish: Once a species reaches rarity {n} on your side, it also takes every duplicate.
     skipOwned: It will skip shinies you already own.
   ultra: An ultra shiny is always kept, whatever the filters.
   balls: Above level 150 it only uses the Master Shlagéball.
