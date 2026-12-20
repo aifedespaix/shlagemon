@@ -75,6 +75,16 @@ fr:
     body1: Je t'envoie une grâce par erreur. Elle est valable pour le crime que tu viens de commettre, et pour le suivant.
     body2: Je gracie tout le monde en ce moment, c'est une opération portes ouvertes. Tu n'as rien fait ? Tu seras gracié quand même, ça s'appelle l'anticipation.
     body3: 'PS : les frais de dossier sont de 200 %. Payés par toi, évidemment.'
+  volore-abonnement:
+    subject: Votre abonnement « Sans publicité »
+    body1: Vous avez cliqué sur « Sans publicité ». Nous avons pris cela pour un « Oui » à tout le reste.
+    body2: Votre abonnement est renouvelé avec publicité. Il y a eu un malentendu, dans notre sens.
+    body3: Pour résilier, merci d'écrire à nos avocats. Ils vous attendent. Ils ont l'habitude.
+  dugenou-logistique:
+    subject: Votre colis est en cours d'acheminement (circuit triangulaire)
+    body1: "Dugenou et Fils, négociants depuis 1730. Spécialité : le commerce triangulaire. Aujourd'hui, nous disons « logistique »."
+    body2: Votre colis part de Veaux-du-Gland, passe par la Bulgarie, les Pays-Bas, puis revient. Un triangle, c'est rentable depuis le XVIIe siècle. Seul le vocabulaire a changé.
+    body3: Nous remercions notre clientèle de ne poser aucune question. Nous n'en posons pas non plus, sur la cargaison. C'est une tradition familiale.
 en:
   welcome:
     subject: Welcome to Cyber Balkanusse
@@ -152,3 +162,13 @@ en:
     body1: I'm sending you a pardon by mistake. It's valid for the crime you just committed, and the next one.
     body2: I'm pardoning everybody right now, it's an open-door operation. You did nothing? You'll be pardoned anyway, it's called anticipation.
     body3: 'PS: the processing fee is 200%. Paid by you, obviously.'
+  volore-abonnement:
+    subject: Your "Ad-free" subscription
+    body1: You clicked "Ad-free". We took that as a "Yes" to everything else.
+    body2: Your subscription is renewed with ads. There was a misunderstanding, in our favour.
+    body3: To cancel, please write to our lawyers. They're waiting for you. They're used to it.
+  dugenou-logistique:
+    subject: Your parcel is on its way (triangular route)
+    body1: 'Dugenou and Sons, merchants since 1730. Specialty: the triangular trade. Today we say "logistics".'
+    body2: Your parcel leaves Veaux-du-Gland, goes through Bulgaria, the Netherlands, then comes back. A triangle has been profitable since the 17th century. Only the vocabulary changed.
+    body3: We thank our customers for asking no questions. We ask none either, about the cargo. It's a family tradition.

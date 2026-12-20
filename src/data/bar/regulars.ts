@@ -48,3 +48,19 @@ export const moranus: Character = {
   name: 'Nadine Moranus',
   gender: 'female',
 }
+
+/** Media and ports tycoon, tried for corruption in Africa. Sues whoever says he sues. No portrait yet. */
+export const volore: Character = {
+  id: 'vincent-volore',
+  name: 'Vincent Volloré',
+  gender: 'male',
+  icon: 'i-carbon-money',
+}
+
+/** Family firm of the triangular trade, "logistics" today. Sends mails, never shows up. */
+export const dugenou: Character = {
+  id: 'dugenou-et-fils',
+  name: 'Dugenou et Fils',
+  gender: 'unknown',
+  icon: 'i-carbon-delivery',
+}

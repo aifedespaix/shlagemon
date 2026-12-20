@@ -391,6 +391,24 @@ fr:
       line1: Je voulais juste une communauté. Ils ont voulu un cadre. Puis une cave. Je ne sais pas ce que ça dit de nous.
       line2: Un ancien membre a quitté la Famille. Il paraît qu'il va très bien. Nous l'appelons tous les jours pour nous en assurer. Soixante-deux appels, ce ne sont pas des menaces, ce sont des nouvelles.
       line3: "Chez lui, « fais ce que tu veux » veut dire : fais ce qu'il veut."
+  vincent-volore:
+    teaser: Dix ports, trois chaînes. Il possède l'information, et ce dont elle parle.
+    intro:
+      line1: Vincent Volloré. Dix ports, trois chaînes, un journal que je ne lis pas, une radio que je n'écoute pas. Je possède l'information. Je possède aussi ce dont elle parle.
+      line2: Un journaliste a écrit sur moi. J'ai racheté son journal. Puis lui. Puis ses sources.
+      line3: Il poursuit tous ceux qui disent qu'il poursuit. Il gagne souvent. On appelle ça un État de droit privé.
+      choices:
+        ports: Lui parler de ses ports en Afrique
+        portsSay: Parlez-moi de vos ports en Afrique.
+        portsReply1: Mes ports ? Un cadeau. Ça arrive. Il suffit d'embaucher le frère du président au bon moment. Un hasard.
+    trial:
+      line1: "On m'a convoqué au tribunal. J'ai fait un reportage sur la justice, à la télé. Il était très sympathique. Le procureur ne l'a pas vu : il ne regarde pas mes chaînes."
+      line2: Le parquet a demandé du sursis. Sursis, c'est le mot des gens qui ont de l'avenir. Moi, mon avenir, je l'ai déjà racheté.
+      line3: Il est jugé pour corruption. Il répond que c'est de la générosité. Il est très généreux avec ceux qui peuvent l'être avec lui.
+      choices:
+        guilty: Lui demander s'il est coupable
+        guiltySay: Alors, vous êtes coupable ?
+        guiltyReply1: Coupable ? Je suis propriétaire. Le tribunal, c'est un locataire.
 en:
   patrick-balkanusse:
     teaser: The owner. He cashes in. Preferably in cash.
@@ -784,3 +802,21 @@ en:
       line1: I only wanted a community. They wanted a framework. Then a cellar. I don't know what that says about us.
       line2: A former member left the Family. Apparently he's doing very well. We call him every day to make sure. Sixty-two calls aren't threats, they're news.
       line3: 'With him, "do what you want" means: do what he wants.'
+  vincent-volore:
+    teaser: Ten ports, three channels. He owns the news, and what it talks about.
+    intro:
+      line1: Vincent Volloré. Ten ports, three channels, a paper I don't read, a radio I don't listen to. I own the news. I also own what it's about.
+      line2: A journalist wrote about me. I bought his paper. Then him. Then his sources.
+      line3: He sues everyone who says he sues. He often wins. It's called private rule of law.
+      choices:
+        ports: Ask about his ports in Africa
+        portsSay: Tell me about your ports in Africa.
+        portsReply1: My ports? A gift. It happens. You just hire the president's brother at the right time. A coincidence.
+    trial:
+      line1: "I was summoned to court. I made a report on justice, on TV. It was very friendly. The prosecutor didn't see it: he doesn't watch my channels."
+      line2: The prosecution asked for a suspended sentence. Suspended is the word for people with a future. Mine, I've already bought back.
+      line3: He's on trial for corruption. He says it was generosity. He's very generous with those who can be generous with him.
+      choices:
+        guilty: Ask if he's guilty
+        guiltySay: So, are you guilty?
+        guiltyReply1: Guilty? I'm the owner. The court is a tenant.

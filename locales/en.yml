@@ -1783,7 +1783,7 @@ components:
       goHint: Double click, right click or long press to go straight there
       villageProgress: Village progress
       villageComplete: Village complete
-      openVillage: 'Open the card of village {village}'
+      openVillage: Open the card of village {village}
       backToZone: Back to the zone
     Casino:
       title: Paume Casino
@@ -6805,6 +6805,24 @@ data:
           line1: I only wanted a community. They wanted a framework. Then a cellar. I don't know what that says about us.
           line2: A former member left the Family. Apparently he's doing very well. We call him every day to make sure. Sixty-two calls aren't threats, they're news.
           line3: 'With him, "do what you want" means: do what he wants.'
+      vincent-volore:
+        teaser: Ten ports, three channels. He owns the news, and what it talks about.
+        intro:
+          line1: Vincent Volloré. Ten ports, three channels, a paper I don't read, a radio I don't listen to. I own the news. I also own what it's about.
+          line2: A journalist wrote about me. I bought his paper. Then him. Then his sources.
+          line3: He sues everyone who says he sues. He often wins. It's called private rule of law.
+          choices:
+            ports: Ask about his ports in Africa
+            portsSay: Tell me about your ports in Africa.
+            portsReply1: My ports? A gift. It happens. You just hire the president's brother at the right time. A coincidence.
+        trial:
+          line1: "I was summoned to court. I made a report on justice, on TV. It was very friendly. The prosecutor didn't see it: he doesn't watch my channels."
+          line2: The prosecution asked for a suspended sentence. Suspended is the word for people with a future. Mine, I've already bought back.
+          line3: He's on trial for corruption. He says it was generosity. He's very generous with those who can be generous with him.
+          choices:
+            guilty: Ask if he's guilty
+            guiltySay: So, are you guilty?
+            guiltyReply1: Guilty? I'm the owner. The court is a tenant.
     gossips:
       resale:
         line1: Sell an item back to the merchant and you only get half the price. I also only declare half. To the taxman. He gets called a shopkeeper. I got called an inmate.
@@ -6945,6 +6963,16 @@ data:
         body1: I'm sending you a pardon by mistake. It's valid for the crime you just committed, and the next one.
         body2: I'm pardoning everybody right now, it's an open-door operation. You did nothing? You'll be pardoned anyway, it's called anticipation.
         body3: 'PS: the processing fee is 200%. Paid by you, obviously.'
+      volore-abonnement:
+        subject: Your "Ad-free" subscription
+        body1: You clicked "Ad-free". We took that as a "Yes" to everything else.
+        body2: Your subscription is renewed with ads. There was a misunderstanding, in our favour.
+        body3: To cancel, please write to our lawyers. They're waiting for you. They're used to it.
+      dugenou-logistique:
+        subject: Your parcel is on its way (triangular route)
+        body1: 'Dugenou and Sons, merchants since 1730. Specialty: the triangular trade. Today we say "logistics".'
+        body2: Your parcel leaves Veaux-du-Gland, goes through Bulgaria, the Netherlands, then comes back. A triangle has been profitable since the 17th century. Only the vocabulary changed.
+        body3: We thank our customers for asking no questions. We ask none either, about the cargo. It's a family tradition.
     wiki:
       capture:
         title: Capture
@@ -7054,6 +7082,7 @@ data:
         despoivrieu-moscow: Hello from Moscow! 🍷 Vladimir lent me a dacha. It has lots of windows. I'm staying on the ground floor.
         king-chemin-du-slip: 'New video: "My truth" (14 min). Comments off. Likes off. Memory off.'
         king-forteresse-petmoalfiak: A former member says the Family is a cult. We replied with eighty warm messages. He blocked our number. So he needs help.
+        volore-presse: 'Journalists: we defend your freedom to inform. Within the limits of our interests. And of our lawyers.'
       trends:
         capture: At full HP, no ball works. Weaken first.
         balls: Shlageball up to level {shlageballMax}, Super up to {superMax}, then Hyper.

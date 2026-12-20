@@ -1790,7 +1790,7 @@ components:
       goHint: 'Double clic, clic droit ou appui long : y aller direct'
       villageProgress: Avancement du village
       villageComplete: Village complété
-      openVillage: 'Ouvrir la fiche du village {village}'
+      openVillage: Ouvrir la fiche du village {village}
       backToZone: Retour à la zone
     Casino:
       title: Casino de Paume
@@ -6805,6 +6805,24 @@ data:
           line1: Je voulais juste une communauté. Ils ont voulu un cadre. Puis une cave. Je ne sais pas ce que ça dit de nous.
           line2: Un ancien membre a quitté la Famille. Il paraît qu'il va très bien. Nous l'appelons tous les jours pour nous en assurer. Soixante-deux appels, ce ne sont pas des menaces, ce sont des nouvelles.
           line3: "Chez lui, « fais ce que tu veux » veut dire : fais ce qu'il veut."
+      vincent-volore:
+        teaser: Dix ports, trois chaînes. Il possède l'information, et ce dont elle parle.
+        intro:
+          line1: Vincent Volloré. Dix ports, trois chaînes, un journal que je ne lis pas, une radio que je n'écoute pas. Je possède l'information. Je possède aussi ce dont elle parle.
+          line2: Un journaliste a écrit sur moi. J'ai racheté son journal. Puis lui. Puis ses sources.
+          line3: Il poursuit tous ceux qui disent qu'il poursuit. Il gagne souvent. On appelle ça un État de droit privé.
+          choices:
+            ports: Lui parler de ses ports en Afrique
+            portsSay: Parlez-moi de vos ports en Afrique.
+            portsReply1: Mes ports ? Un cadeau. Ça arrive. Il suffit d'embaucher le frère du président au bon moment. Un hasard.
+        trial:
+          line1: "On m'a convoqué au tribunal. J'ai fait un reportage sur la justice, à la télé. Il était très sympathique. Le procureur ne l'a pas vu : il ne regarde pas mes chaînes."
+          line2: Le parquet a demandé du sursis. Sursis, c'est le mot des gens qui ont de l'avenir. Moi, mon avenir, je l'ai déjà racheté.
+          line3: Il est jugé pour corruption. Il répond que c'est de la générosité. Il est très généreux avec ceux qui peuvent l'être avec lui.
+          choices:
+            guilty: Lui demander s'il est coupable
+            guiltySay: Alors, vous êtes coupable ?
+            guiltyReply1: Coupable ? Je suis propriétaire. Le tribunal, c'est un locataire.
     gossips:
       resale:
         line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Moi aussi je déclare que la moitié. Au fisc. Lui, on l'appelle commerçant. Moi, on m'a appelé détenu.
@@ -6945,6 +6963,16 @@ data:
         body1: Je t'envoie une grâce par erreur. Elle est valable pour le crime que tu viens de commettre, et pour le suivant.
         body2: Je gracie tout le monde en ce moment, c'est une opération portes ouvertes. Tu n'as rien fait ? Tu seras gracié quand même, ça s'appelle l'anticipation.
         body3: 'PS : les frais de dossier sont de 200 %. Payés par toi, évidemment.'
+      volore-abonnement:
+        subject: Votre abonnement « Sans publicité »
+        body1: Vous avez cliqué sur « Sans publicité ». Nous avons pris cela pour un « Oui » à tout le reste.
+        body2: Votre abonnement est renouvelé avec publicité. Il y a eu un malentendu, dans notre sens.
+        body3: Pour résilier, merci d'écrire à nos avocats. Ils vous attendent. Ils ont l'habitude.
+      dugenou-logistique:
+        subject: Votre colis est en cours d'acheminement (circuit triangulaire)
+        body1: "Dugenou et Fils, négociants depuis 1730. Spécialité : le commerce triangulaire. Aujourd'hui, nous disons « logistique »."
+        body2: Votre colis part de Veaux-du-Gland, passe par la Bulgarie, les Pays-Bas, puis revient. Un triangle, c'est rentable depuis le XVIIe siècle. Seul le vocabulaire a changé.
+        body3: Nous remercions notre clientèle de ne poser aucune question. Nous n'en posons pas non plus, sur la cargaison. C'est une tradition familiale.
     wiki:
       capture:
         title: Capture
@@ -7054,6 +7082,7 @@ data:
         despoivrieu-moscow: Coucou de Moscou ! 🍷 Vladimir m'a prêté une datcha. Elle a beaucoup de fenêtres. Je reste au rez-de-chaussée.
         king-chemin-du-slip: 'Nouvelle vidéo : « Ma vérité » (14 min). Commentaires désactivés. Likes désactivés. Mémoire désactivée.'
         king-forteresse-petmoalfiak: Un ancien membre dit que la Famille est une secte. Nous lui avons répondu par quatre-vingts messages chaleureux. Il a bloqué notre numéro. Il a donc besoin d'aide.
+        volore-presse: "Journalistes : nous défendons votre liberté d'informer. Dans la limite de nos intérêts. Et de nos avocats."
       trends:
         capture: À PV pleins, aucune ball ne prend. Affaiblis d'abord.
         balls: Shlageball jusqu'au niveau {shlageballMax}, Super jusqu'au {superMax}, puis Hyper.

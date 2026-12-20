@@ -2,7 +2,7 @@ import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcPost, PcTrend } from '~/type/pc'
 import type { SavageZoneId } from '~/type/zone'
-import { balkanusse, bavardella, despoivrieu, moranus, zemmerde } from '~/data/bar/regulars'
+import { balkanusse, bavardella, despoivrieu, moranus, volore, zemmerde } from '~/data/bar/regulars'
 import { aliceCordonbleu } from '~/data/characters/alice-cordonbleu'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { bouba } from '~/data/characters/bouba'
@@ -68,6 +68,7 @@ export const pcPosts: readonly PcPost[] = [
   post('bavardella-announce', bavardella, 'J_Bavardella', 210_000, 18_000, ctx => ctx.highestLevel >= 10),
   post('moranus-water', moranus, 'nadine__moranus', 41_000, 900, ctx => ctx.highestLevel >= 25),
   post('zemmerde-book', zemmerde, 'ZemmerdeOfficiel', 9_800, 2_100, ctx => ctx.highestLevel >= 35),
+  post('volore-presse', volore, 'VolloreOfficiel', 5_100, 1_900, ctx => ctx.highestLevel >= 80),
   post('despoivrieu-moscow', despoivrieu, 'GerardDespoivrieu', 1_200, 300, ctx => ctx.highestLevel >= 50),
 ]
 

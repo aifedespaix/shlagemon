@@ -1,7 +1,7 @@
 import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcMail, PcMailAttachment } from '~/type/pc'
-import { balkanusse, filou } from '~/data/bar/regulars'
+import { balkanusse, dugenou, filou, volore } from '~/data/bar/regulars'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
@@ -153,5 +153,18 @@ export const pcMails: readonly PcMail[] = [
     address: 'donald@trompe-tower.us',
     paragraphs: 3,
     isUnlocked: ctx => ctx.highestLevel >= 80,
+  }),
+  mail('volore-abonnement', {
+    from: volore,
+    address: 'abonnes@volore-media.fr',
+    paragraphs: 3,
+    spam: true,
+    isUnlocked: ctx => ctx.highestLevel >= 80,
+  }),
+  mail('dugenou-logistique', {
+    from: dugenou,
+    address: 'logistique@dugenou-et-fils.biz',
+    paragraphs: 3,
+    isUnlocked: ctx => ctx.clitolandUnlocked,
   }),
 ]

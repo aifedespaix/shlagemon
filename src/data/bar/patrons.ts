@@ -18,7 +18,7 @@ import { thaisDescufion } from '~/data/characters/thais-descufion'
 import { vladimirPutain } from '~/data/characters/vladimir-putain'
 import { zonesData } from '~/data/zones'
 import { BALL_TIER_1_MAX_LEVEL, BALL_TIER_2_MAX_LEVEL } from '~/utils/capture'
-import { balkanusse, bavardella, despoivrieu, filou, moranus, zemmerde } from './regulars'
+import { balkanusse, bavardella, despoivrieu, filou, moranus, volore, zemmerde } from './regulars'
 
 const KEY_ROOT = 'data.bar.patrons'
 
@@ -378,6 +378,28 @@ export const barPatrons: readonly BarPatron[] = [
       talk('caillou', 'click', {
         speakers: [undefined, undefined, balkanusse],
         isUnlocked: ctx => ctx.highestLevel >= 8,
+      }),
+    ],
+  },
+  {
+    id: 'vincent-volore',
+    character: volore,
+    teaser: key('vincent-volore', 'teaser'),
+    villages: 'all',
+    isPresent: ctx => ctx.highestLevel >= 80,
+    talks: [
+      talk('vincent-volore', 'intro', {
+        speakers: [undefined, undefined, balkanusse],
+        choices: {
+          ports: [undefined],
+        },
+      }),
+      talk('vincent-volore', 'trial', {
+        speakers: [undefined, undefined, balkanusse],
+        choices: {
+          guilty: [undefined],
+        },
+        isUnlocked: ctx => ctx.highestLevel >= 90,
       }),
     ],
   },
