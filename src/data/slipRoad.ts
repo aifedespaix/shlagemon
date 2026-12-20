@@ -9,9 +9,9 @@ import { chromaticPotion, psyEgg, shlagPurePotion } from '~/data/items'
  */
 
 /** Ce que demande un vendeur en échange. */
-export type PriceRuleId = 'any' | 'lvl20' | 'lvl70' | 'rar30' | 'rar40' | 'rar100' | 'shiny' | 'three50' | 'strongest'
+export type PriceRuleId = 'any' | 'lvl20' | 'lvl70' | 'rar30' | 'rar40' | 'rar100' | 'shiny' | 'three50' | 'strongest' | 'eggs8' | 'eggs12' | 'eggs25'
 
-export type SlipCategory = 'fioles' | 'specimens' | 'divers' | 'unique'
+export type SlipCategory = 'fioles' | 'specimens' | 'divers' | 'oeufs' | 'unique'
 
 export type SlipReward
   = | { kind: 'item', id: ItemId, qty: number }
@@ -106,6 +106,39 @@ export const slipListings: readonly SlipListing[] = [
     stock: 4,
     rating: 4.4,
     sales: 128,
+    reviews: 1,
+  },
+  {
+    id: 'eggcrate',
+    category: 'oeufs',
+    icon: 'i-mdi:package-variant',
+    rule: 'eggs8',
+    reward: { kind: 'box', tier: 'rare' },
+    stock: 2,
+    rating: 4.3,
+    sales: 87,
+    reviews: 1,
+  },
+  {
+    id: 'eggpure',
+    category: 'oeufs',
+    icon: 'i-mdi:flask',
+    rule: 'eggs12',
+    reward: { kind: 'item', id: shlagPurePotion.id, qty: 2 },
+    stock: 2,
+    rating: 4.6,
+    sales: 29,
+    reviews: 1,
+  },
+  {
+    id: 'eggbig',
+    category: 'oeufs',
+    icon: 'i-mdi:treasure-chest',
+    rule: 'eggs25',
+    reward: { kind: 'box', tier: 'epic' },
+    stock: 1,
+    rating: 4.8,
+    sales: 11,
     reviews: 1,
   },
   {
@@ -209,7 +242,51 @@ export const priceCount: Record<PriceRuleId, number> = {
   shiny: 1,
   three50: 3,
   strongest: 1,
+  eggs8: 0,
+  eggs12: 0,
+  eggs25: 0,
 }
+
+/** Œufs demandés par une règle payée en œufs (les autres règles demandent des Shlagémons). */
+export const priceEggs: Partial<Record<PriceRuleId, number>> = {
+  eggs8: 8,
+  eggs12: 12,
+  eggs25: 25,
+}
+
+/**
+ * Rachat d'œufs : lots vendus contre des Shlagpurs, quotas par jour.
+ * Un œuf rapporte moins (6 à 9 Shlagpurs) qu'il ne coûte à Émmosüce, donc
+ * acheter pour revendre ne rapporte jamais.
+ */
+export interface SlipEggLot {
+  readonly id: string
+  readonly eggs: number
+  readonly shlagpur: number
+  /** Lots rachetés par jour. */
+  readonly daily: number
+}
+
+export const slipEggLots: readonly SlipEggLot[] = [
+  {
+    id: 'sell5',
+    eggs: 5,
+    shlagpur: 30,
+    daily: 4,
+  },
+  {
+    id: 'sell12',
+    eggs: 12,
+    shlagpur: 90,
+    daily: 2,
+  },
+  {
+    id: 'sell30',
+    eggs: 30,
+    shlagpur: 270,
+    daily: 1,
+  },
+]
 
 /** Catégories affichées dans la colonne de gauche, dans l'ordre. */
 export const slipCategories: readonly ('all' | SlipCategory)[] = [
@@ -217,5 +294,6 @@ export const slipCategories: readonly ('all' | SlipCategory)[] = [
   'fioles',
   'specimens',
   'divers',
+  'oeufs',
   'unique',
 ]

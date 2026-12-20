@@ -64,6 +64,41 @@ fr:
     buy: Acheter 1
     all: 'Tout ({n})'
     soldOut: Épuisé
+  specials:
+    title: Arrivages
+    daily: Quantités limitées chaque jour
+    intro: 'Les articles rares du dépôt s''ouvrent un à un avec ta cagnotte, du palier « Habitué » au sommet. Prix fixes : pas de remise, mais de quoi acheter ce qu''on ne trouve nulle part ailleurs.'
+    locked: Arrivage verrouillé
+    soldOut: Plus rien aujourd'hui
+    left: '{n} restant aujourd''hui | {n} restants aujourd''hui'
+    items:
+      pur100:
+        name: Pack de 100 Schlags purs
+        text: 'Un petit sachet de la monnaie du labo, pesé devant toi.'
+      eggs3:
+        name: Pack de 3 œufs
+        text: 'Feu, eau, herbe ou foudre, tirés au hasard. Pas de psy.'
+      pur500:
+        name: Pack de 500 Schlags purs
+        text: Le grand sachet. La balance triche à peine.
+      eggs8:
+        name: Pack de 8 œufs
+        text: 'Dont un œuf psy garanti, le reste au hasard.'
+      shares100:
+        name: 100 actions Étron Coin
+        text: 'Au cours du marché, moins 2 %. Elles se revendent au PC du cyber.'
+      elixir1:
+        name: Élixir d'odeur
+        text: 'Pour un Shlagémon qu''on adore : sa rareté suivra son niveau. Parfum de sacristie.'
+      shares1000:
+        name: 1 000 actions Étron Coin
+        text: 'Au cours du marché, moins 2 %. Pour ceux qui croient au rebond.'
+      elixir3:
+        name: 3 élixirs d'odeur
+        text: Le coffret de la messe de minuit.
+      eggs20:
+        name: Pack de 20 œufs
+        text: 'Dont 2 œufs psy garantis, le reste au hasard.'
   rarity:
     0: Commun
     1: Rare
@@ -162,6 +197,41 @@ en:
     buy: Buy 1
     all: 'All ({n})'
     soldOut: Sold out
+  specials:
+    title: New arrivals
+    daily: Limited quantities every day
+    intro: 'The rare items of the depot open one by one with your pot, from "Regular" to the top. Fixed prices: no discount, but you can buy what you won''t find anywhere else.'
+    locked: Locked arrival
+    soldOut: Nothing left today
+    left: '{n} left today | {n} left today'
+    items:
+      pur100:
+        name: Pack of 100 Pure Shlags
+        text: 'A small bag of the lab currency, weighed in front of you.'
+      eggs3:
+        name: Pack of 3 eggs
+        text: 'Fire, water, grass or lightning, drawn at random. No psy.'
+      pur500:
+        name: Pack of 500 Pure Shlags
+        text: The big bag. The scale barely cheats.
+      eggs8:
+        name: Pack of 8 eggs
+        text: 'One psy egg guaranteed, the rest at random.'
+      shares100:
+        name: 100 Étron Coin shares
+        text: 'At the market price, minus 2%. Sell them back on the cybercafé PC.'
+      elixir1:
+        name: Odor elixir
+        text: 'For a Shlagémon you adore: its rarity will follow its level. Scent of the sacristy.'
+      shares1000:
+        name: 1,000 Étron Coin shares
+        text: 'At the market price, minus 2%. For those who believe in the rebound.'
+      elixir3:
+        name: 3 odor elixirs
+        text: The midnight mass set.
+      eggs20:
+        name: Pack of 20 eggs
+        text: 'Two psy eggs guaranteed, the rest at random.'
   rarity:
     0: Common
     1: Rare

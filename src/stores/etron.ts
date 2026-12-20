@@ -231,6 +231,15 @@ export const useEtronStore = defineStore('etron', () => {
     return true
   }
 
+  /** Shares bought elsewhere (Émmosüce): already paid `paid` Shlagidollars in total, which sets their average price. */
+  function grantShares(count: number, paid: number) {
+    if (count < 1)
+      return
+    sync()
+    average.value = averageAfter(shares.value, average.value, count, paid / count)
+    shares.value += count
+  }
+
   /** Sell shares. @returns Shlagidolars received. */
   function sell(count: number): number {
     const sold = Math.min(count, shares.value)
@@ -368,6 +377,7 @@ export const useEtronStore = defineStore('etron', () => {
     pendingMessages,
     sync,
     buy,
+    grantShares,
     sell,
     inject,
     notify,

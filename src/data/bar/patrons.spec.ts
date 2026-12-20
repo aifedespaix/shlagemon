@@ -30,6 +30,7 @@ function context(overrides: Partial<BarContext> = {}): BarContext {
     pendingKing: false,
     multiExpUnlocked: false,
     reachableDexPercent: 100,
+    clitolandUnlocked: false,
     ...overrides,
   }
 }

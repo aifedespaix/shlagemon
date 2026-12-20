@@ -3,6 +3,7 @@ import type { TicketLine } from '~/components/emmosuce/Ticket.vue'
 import type { DialogNode } from '~/type/dialog'
 import type { ShelfSlot, UselessReason } from '~/utils/emmosuce'
 import { labbeBiere } from '~/data/characters/labbe-biere'
+import { emmosuceSpecials } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import {
   isTradable,
@@ -17,6 +18,7 @@ import {
 const panel = useMainPanelStore()
 const emmosuce = useEmmosuceStore()
 const inventory = useInventoryStore()
+const game = useGameStore()
 const { reasonOf } = useUselessItems()
 const { t } = useI18n()
 
@@ -144,6 +146,20 @@ function canAfford(slot: ShelfSlot, qty: number) {
     return game.shlagpur >= cost
   return game.shlagidolar >= cost
 }
+/** Arrivages (niveaux 1 à 4) : prix du moment, ouverture et exemplaires du jour. */
+const specials = computed(() => {
+  void now.value
+  const offers = emmosuce.specials(now.value)
+  return emmosuceSpecials.map(def => ({
+    def,
+    offer: offers.find(o => o.id === def.id)!,
+  }))
+})
+function buySpecial(id: string) {
+  if (emmosuce.buySpecial(id, now.value))
+    say('buy')
+}
+
 function buy(slot: ShelfSlot, qty: number) {
   if (emmosuce.buy(slot, qty, now.value))
     say('buy')
@@ -269,6 +285,31 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
                   :afford-one="canAfford(slot, 1)"
                   :afford-all="canAfford(slot, Math.max(1, emmosuce.remaining(slot, now)))"
                   @buy="qty => buy(slot, qty)"
+                />
+              </ul>
+            </section>
+
+            <!-- Arrivages -->
+            <section>
+              <div class="mb-2 flex items-baseline justify-between gap-2">
+                <h3 class="font-bold">
+                  {{ t('components.panel.Emmosuce.specials.title') }}
+                </h3>
+                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.specials.daily') }}</span>
+              </div>
+              <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
+                {{ t('components.panel.Emmosuce.specials.intro') }}
+              </p>
+              <ul class="shelf grid m-0 gap-2.5 p-0">
+                <EmmosuceSpecialItem
+                  v-for="s in specials"
+                  :key="s.def.id"
+                  :def="s.def"
+                  :open="s.offer.open"
+                  :price="s.offer.price"
+                  :left="s.offer.left"
+                  :afford="game.shlagidolar >= s.offer.price"
+                  @buy="buySpecial(s.def.id)"
                 />
               </ul>
             </section>

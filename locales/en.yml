@@ -1903,6 +1903,41 @@ components:
         none: Nothing to give
         points: +{pts} points
         count: '{n} useless item | {n} useless items'
+      specials:
+        title: New arrivals
+        daily: Limited quantities every day
+        intro: "The rare items of the depot open one by one with your pot, from \"Regular\" to the top. Fixed prices: no discount, but you can buy what you won't find anywhere else."
+        locked: Locked arrival
+        soldOut: Nothing left today
+        left: '{n} left today | {n} left today'
+        items:
+          pur100:
+            name: Pack of 100 Pure Shlags
+            text: A small bag of the lab currency, weighed in front of you.
+          eggs3:
+            name: Pack of 3 eggs
+            text: Fire, water, grass or lightning, drawn at random. No psy.
+          pur500:
+            name: Pack of 500 Pure Shlags
+            text: The big bag. The scale barely cheats.
+          eggs8:
+            name: Pack of 8 eggs
+            text: One psy egg guaranteed, the rest at random.
+          shares100:
+            name: 100 Étron Coin shares
+            text: At the market price, minus 2%. Sell them back on the cybercafé PC.
+          elixir1:
+            name: Odor elixir
+            text: 'For a Shlagémon you adore: its rarity will follow its level. Scent of the sacristy.'
+          shares1000:
+            name: 1,000 Étron Coin shares
+            text: At the market price, minus 2%. For those who believe in the rebound.
+          elixir3:
+            name: 3 odor elixirs
+            text: The midnight mass set.
+          eggs20:
+            name: Pack of 20 eggs
+            text: Two psy eggs guaranteed, the rest at random.
     LaboratoryBoss:
       battle:
         title: Final boss – Shiny Shlagedex
@@ -3442,9 +3477,10 @@ components:
         specimens: Specimens
         divers: Miscellaneous
         unique: Clito Land exclusives
+        oeufs: Eggs
       welcome:
         title: Welcome, anonymous_4481.
-        text: Here nobody pays in money. The price is a Shlagémon you raised yourself. Escrow takes care of the rest.
+        text: Here nobody pays in money. The price is a Shlagémon you raised yourself, or eggs, no questions asked. Escrow takes care of the rest.
       against: 'Against:'
       stock:
         gone: SOLD OUT
@@ -3460,6 +3496,9 @@ components:
         shiny: 1 shiny Shlagémon
         three50: 3 Shlagémons of rarity 50 or more
         strongest: Your Shlagémon with the highest attack
+        eggs8: 8 eggs, any type
+        eggs12: 12 eggs, any type
+        eggs25: 25 eggs, any type
       backToMarket: Back to the market
       tab:
         desc: Description
@@ -3480,6 +3519,7 @@ components:
         hasWem: You already own this specimen.
         soldOut: Out of stock. Come back tomorrow.
         needMore: You would have to keep at least one.
+        needEggs: You are short of eggs.
       pick:
         title: Drop off one specimen | Drop off {n} specimens
         careful: 'Choose carefully: nothing is taken back.'
@@ -3520,6 +3560,7 @@ components:
         needMore: You need at least one other.
         count: Wrong number of specimens.
         rule: One of the specimens no longer fits.
+        needEggs: You are short of eggs.
       exchange:
         aria: Specimen handover
         contact: Getting in touch with {seller}…
@@ -3543,6 +3584,31 @@ components:
       wanted:
         author: Granny_Roupille
         text: Has anyone seen {name}? It doesn't answer when I call. It was so well-behaved.
+      eggs:
+        slip: DELIVERY SLIP No. {n}
+        count: '{n} egg | {n} eggs'
+        terms: Eggs are taken from your bag, the most numerous first and psy eggs last. They are not returned and nobody will ask where they come from.
+        stock: 'Eggs in your possession: {n}.'
+        ack: I have read the terms and hand over these eggs of my own free will.
+        type:
+          oeuf-feu: fire
+          oeuf-eau: water
+          oeuf-herbe: grass
+          oeuf-psy: psy
+          oeuf-foudre: lightning
+        doneTitle: Parcel delivered
+        doneText: '"{item}" is in your bag. The eggs are gone, as agreed.'
+        back: Back to the market
+        sellTitle: Egg buyback
+        sellText: We buy your eggs in lots, for Shlagpurs. No questions about the clutch. Psy eggs are taken last.
+        lot:
+          sell5: Small lot
+          sell12: Dozen lot
+          sell30: Big lot
+        lotLine: '{eggs} eggs for {pur} Shlagpurs'
+        lotLeft: '{n} left today'
+        sell: Sell (hold)
+        sold: Lot taken. +{n} Shlagpurs.
   lootbox:
     Gift:
       rarity:
@@ -8029,6 +8095,39 @@ data:
         stars: '4'
         when: 6 d ago
         text: Nothing for a day. Then yes, I think.
+    eggcrate:
+      title: Neighbourhood crate
+      short: A sealed crate for a few eggs. Don't ask where they go.
+      seller: Mme_Omelette
+      since: 8 months
+      conds: A rare loot box, handed over at once, for 8 eggs from your bag. Eggs are not returned.
+      review1:
+        user: couvée_77
+        stars: '4'
+        when: 4 d ago
+        text: She asks no questions about where the eggs come from. Neither do I.
+    eggpure:
+      title: Pair of Shlag Pure Potions
+      short: Two full-health vials, paid in eggs. Discreet payment.
+      seller: Dr_Fiole
+      since: 2 years
+      conds: 2 Shlag Pure Potions for 12 eggs from your bag. Eggs are not returned.
+      review1:
+        user: poule_mouillée
+        stars: '5'
+        when: 2 d ago
+        text: Twelve eggs for two vials, a dozen beats a ten.
+    eggbig:
+      title: Big henhouse chest
+      short: For large volumes. Night delivery, no receipt.
+      seller: Le_Grossiste
+      since: 1 year
+      conds: An epic loot box for 25 eggs from your bag. One chest per day.
+      review1:
+        user: anonyme_9910
+        stars: '5'
+        when: 1 d ago
+        text: Twenty-five eggs, one chest. The henhouse cried.
 layouts:
   NotFound:
     not-found: Page not found

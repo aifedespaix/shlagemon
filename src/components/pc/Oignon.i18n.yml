@@ -32,10 +32,11 @@ fr:
     fioles: Fioles
     specimens: Spécimens
     divers: Divers
+    oeufs: Œufs
     unique: Exclus de Clito Land
   welcome:
     title: 'Bienvenue, anonyme_4481.'
-    text: 'Ici, on ne paie pas en argent. La contrepartie est un Shlagémon que vous avez élevé vous-même. Le séquestre se charge du reste.'
+    text: 'Ici, on ne paie pas en argent. La contrepartie est un Shlagémon que vous avez élevé vous-même, ou des œufs, sans question. Le séquestre se charge du reste.'
   against: 'Contre :'
   stock:
     gone: ÉPUISÉ
@@ -51,6 +52,34 @@ fr:
     shiny: 1 Shlagémon chromatique
     three50: 3 Shlagémons de rareté 50 ou plus
     strongest: Votre Shlagémon le plus fort en attaque
+    eggs8: 8 œufs, tous types
+    eggs12: 12 œufs, tous types
+    eggs25: 25 œufs, tous types
+  eggs:
+    slip: 'BON DE REMISE N° {n}'
+    count: '{n} œuf | {n} œufs'
+    terms: 'Les œufs sont prélevés dans votre sac, les plus nombreux d''abord, les œufs psy en dernier. Ils ne sont pas rendus et personne ne demandera d''où ils viennent.'
+    stock: 'Œufs en votre possession : {n}.'
+    ack: 'J''ai lu les conditions et je remets ces œufs de mon plein gré.'
+    type:
+      oeuf-feu: feu
+      oeuf-eau: eau
+      oeuf-herbe: herbe
+      oeuf-psy: psy
+      oeuf-foudre: foudre
+    doneTitle: Colis remis
+    doneText: '« {item} » est dans votre sac. Les œufs sont partis, comme prévu.'
+    back: Retour au marché
+    sellTitle: Rachat d'œufs
+    sellText: 'On rachète vos œufs, par lots, contre des Shlagpurs. Pas de question sur la couvée. Les œufs psy sont pris en dernier.'
+    lot:
+      sell5: Petit lot
+      sell12: Lot de la douzaine
+      sell30: Gros lot
+    lotLine: '{eggs} œufs contre {pur} Shlagpurs'
+    lotLeft: 'Encore {n} aujourd''hui'
+    sell: Vendre (maintenir)
+    sold: 'Lot repris. +{n} Shlagpurs.'
   backToMarket: Retour au marché
   tab:
     desc: Description
@@ -71,6 +100,7 @@ fr:
     hasWem: Vous avez déjà ce spécimen.
     soldOut: Plus rien en stock. Revenez demain.
     needMore: Il vous faudrait en garder au moins un.
+    needEggs: Il vous manque des œufs.
   pick:
     title: 'Déposer un spécimen | Déposer {n} spécimens'
     careful: 'Choisissez avec soin : on ne rend pas.'
@@ -109,6 +139,7 @@ fr:
     soldOut: Plus rien en stock.
     hasWem: Vous avez déjà ce spécimen.
     needMore: Il vous en faut au moins un autre.
+    needEggs: Il vous manque des œufs.
     count: Mauvais nombre de spécimens.
     rule: Un des spécimens ne convient plus.
   exchange:
@@ -168,10 +199,11 @@ en:
     fioles: Vials
     specimens: Specimens
     divers: Miscellaneous
+    oeufs: Eggs
     unique: Clito Land exclusives
   welcome:
     title: 'Welcome, anonymous_4481.'
-    text: Here nobody pays in money. The price is a Shlagémon you raised yourself. Escrow takes care of the rest.
+    text: Here nobody pays in money. The price is a Shlagémon you raised yourself, or eggs, no questions asked. Escrow takes care of the rest.
   against: 'Against:'
   stock:
     gone: SOLD OUT
@@ -187,6 +219,34 @@ en:
     shiny: 1 shiny Shlagémon
     three50: 3 Shlagémons of rarity 50 or more
     strongest: Your Shlagémon with the highest attack
+    eggs8: 8 eggs, any type
+    eggs12: 12 eggs, any type
+    eggs25: 25 eggs, any type
+  eggs:
+    slip: 'DELIVERY SLIP No. {n}'
+    count: '{n} egg | {n} eggs'
+    terms: 'Eggs are taken from your bag, the most numerous first and psy eggs last. They are not returned and nobody will ask where they come from.'
+    stock: 'Eggs in your possession: {n}.'
+    ack: I have read the terms and hand over these eggs of my own free will.
+    type:
+      oeuf-feu: fire
+      oeuf-eau: water
+      oeuf-herbe: grass
+      oeuf-psy: psy
+      oeuf-foudre: lightning
+    doneTitle: Parcel delivered
+    doneText: '"{item}" is in your bag. The eggs are gone, as agreed.'
+    back: Back to the market
+    sellTitle: Egg buyback
+    sellText: 'We buy your eggs in lots, for Shlagpurs. No questions about the clutch. Psy eggs are taken last.'
+    lot:
+      sell5: Small lot
+      sell12: Dozen lot
+      sell30: Big lot
+    lotLine: '{eggs} eggs for {pur} Shlagpurs'
+    lotLeft: '{n} left today'
+    sell: Sell (hold)
+    sold: 'Lot taken. +{n} Shlagpurs.'
   backToMarket: Back to the market
   tab:
     desc: Description
@@ -207,6 +267,7 @@ en:
     hasWem: You already own this specimen.
     soldOut: Out of stock. Come back tomorrow.
     needMore: You would have to keep at least one.
+    needEggs: You are short of eggs.
   pick:
     title: 'Drop off one specimen | Drop off {n} specimens'
     careful: 'Choose carefully: nothing is taken back.'
@@ -245,6 +306,7 @@ en:
     soldOut: Out of stock.
     hasWem: You already own this specimen.
     needMore: You need at least one other.
+    needEggs: You are short of eggs.
     count: Wrong number of specimens.
     rule: One of the specimens no longer fits.
   exchange:

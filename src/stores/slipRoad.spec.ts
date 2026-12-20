@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { allShlagemons } from '~/data/shlagemons'
 import { slipListings } from '~/data/slipRoad'
 import { applySlipEffect } from '~/utils/slipEffects'
+import { useGameStore } from './game'
+import { useInventoryStore } from './inventory'
 import { useShlagedexStore } from './shlagedex'
 import { useSlipRoadStore } from './slipRoad'
 
@@ -100,5 +102,61 @@ describe('slip road scams', () => {
     expect(mon.exhaustedUntil).toBe(now + 86_400_000)
     applySlipEffect('slip-xp', mon, now)
     expect(mon.xpFrozenUntil).toBe(now + 86_400_000)
+  })
+
+  describe('eggs', () => {
+    // Les stores persistés gardent leur état d'un test à l'autre : on repart de zéro.
+    beforeEach(() => {
+      useInventoryStore().reset()
+      useSlipRoadStore().reset()
+      useGameStore().shlagpur = 0
+    })
+
+    it('sells a lot for Shlagpurs, psy eggs last, with a daily quota', () => {
+      const inventory = useInventoryStore()
+      const game = useGameStore()
+      inventory.add('oeuf-feu', 3)
+      inventory.add('oeuf-psy', 4)
+      const slip = useSlipRoadStore()
+      expect(slip.sellEggs('sell5')).toEqual({ ok: true, shlagpur: 30 })
+      expect(game.shlagpur).toBe(30)
+      expect(inventory.items['oeuf-feu']).toBeUndefined()
+      expect(inventory.items['oeuf-psy']).toBe(2)
+      expect(slip.sellEggs('sell5')).toEqual({ ok: false, reason: 'needEggs' })
+    })
+
+    it('refuses a lot once the daily quota is spent, and resets the next day', () => {
+      useInventoryStore().add('oeuf-eau', 100)
+      const slip = useSlipRoadStore()
+      const now = Date.now()
+      expect(slip.sellEggs('sell30', now).ok).toBe(true)
+      expect(slip.sellEggs('sell30', now)).toEqual({ ok: false, reason: 'soldOut' })
+      expect(slip.sellEggs('sell30', now + 86_400_000).ok).toBe(true)
+    })
+
+    it('buys with eggs and gives the reward', () => {
+      const inventory = useInventoryStore()
+      inventory.add('oeuf-feu', 5)
+      inventory.add('oeuf-herbe', 6)
+      const slip = useSlipRoadStore()
+      expect(slip.tradeEggs('eggpure')).toEqual({ ok: false, reason: 'needEggs' })
+      inventory.add('oeuf-feu', 3)
+      expect(slip.tradeEggs('eggpure').ok).toBe(true)
+      expect(inventory.items['shlag-pure-potion']).toBe(2)
+      expect(slip.eggTotal).toBe(2)
+    })
+
+    it('does not accept Shlagémons for an egg price', () => {
+      const dex = useShlagedexStore()
+      const a = dex.createShlagemon(bases[0])
+      dex.createShlagemon(bases[1])
+      useInventoryStore().add('oeuf-feu', 8)
+      expect(useSlipRoadStore().trade('eggcrate', [a.id])).toEqual({ ok: false, reason: 'count' })
+    })
+
+    it('keeps traps in the exclusive category only', () => {
+      for (const l of slipListings)
+        expect(!!l.trap).toBe(l.category === 'unique')
+    })
   })
 })

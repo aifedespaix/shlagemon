@@ -1,4 +1,7 @@
+import type { SpecialDef } from '~/data/emmosuceSpecials'
 import type { Item } from '~/type/item'
+import { SHARES_DISCOUNT } from '~/data/emmosuceSpecials'
+import { lootFamilies } from './lootFloor'
 import { itemFamily } from './shopList'
 
 /** Niveaux de la cagnotte : points de don cumulés requis. */
@@ -393,4 +396,61 @@ export function secondsToWantedChange(now: number): number {
   const d = new Date(now)
   const hoursLeft = WANTED_HOURS - 1 - (hourKey(now) % WANTED_HOURS)
   return hoursLeft * 3600 + 3600 - (d.getMinutes() * 60 + d.getSeconds())
+}
+
+/* ───────────── Paliers calés sur le joueur ───────────── */
+
+/**
+ * Ne garde, dans chaque famille à paliers (potions, balls), que le palier que
+ * le joueur possède ou peut acheter au mieux : normal, super ou hyper, jamais
+ * les autres. Même règle que le plancher des loot boxes (`floorIndexes`).
+ * Une famille sans palier connu reste au palier normal.
+ */
+export function tierCatalog(catalog: readonly Item[], floors: Readonly<Record<string, number>>): Item[] {
+  const keep = new Set<string>()
+  const drop = new Set<string>()
+  for (const [family, ladder] of Object.entries(lootFamilies)) {
+    const best = Math.max(0, floors[family] ?? -1)
+    ladder.forEach((id, i) => {
+      if (i === best)
+        keep.add(id)
+      else
+        drop.add(id)
+    })
+  }
+  return catalog.filter(i => !drop.has(i.id) || keep.has(i.id))
+}
+
+/* ───────────── Arrivages (articles rares des niveaux 1 à 4) ───────────── */
+
+/** Prix en Shlagidollars d'un arrivage, `winValue` étant ce que vaut une victoire. */
+export function specialPrice(def: SpecialDef, winValue: number, sharePrice: number): number {
+  if (def.reward.kind === 'shares')
+    return Math.ceil(def.reward.count * sharePrice * (1 - SHARES_DISCOUNT))
+  return Math.max(def.floor, Math.round(def.victories * winValue))
+}
+
+/** Un arrivage est-il ouvert au niveau de cagnotte donné ? */
+export function specialOpen(def: SpecialDef, level: number): boolean {
+  return level >= def.level
+}
+
+/** Types d'œufs d'un pack (hors psy), tirés au hasard. */
+export const PACK_EGGS = [
+  'oeuf-feu',
+  'oeuf-eau',
+  'oeuf-herbe',
+  'oeuf-foudre',
+] as const
+
+/** Contenu d'un pack d'œufs : `psy` œufs psy puis le reste au hasard parmi les quatre autres types. */
+export function rollEggPack(count: number, psy: number, rng: () => number = Math.random): Record<string, number> {
+  const out: Record<string, number> = {}
+  if (psy > 0)
+    out['oeuf-psy'] = psy
+  for (let i = psy; i < count; i++) {
+    const id = PACK_EGGS[Math.floor(rng() * PACK_EGGS.length)]
+    out[id] = (out[id] ?? 0) + 1
+  }
+  return out
 }

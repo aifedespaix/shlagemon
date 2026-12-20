@@ -140,6 +140,7 @@ export const useBarStore = defineStore('bar', () => {
         && (!arena.requiredBadgeId || player.hasBadge(arena.requiredBadgeId)),
       pendingKing: pendingKing.value,
       multiExpUnlocked: multiExp.unlocked,
+      clitolandUnlocked: accessibleZones.value.some(z => z.id === 'village-clitoland'),
       reachableDexPercent: dex.potentialCompletionPercent,
     }
   }

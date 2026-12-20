@@ -1,6 +1,7 @@
 import type { Item } from '~/type/item'
 import { describe, expect, it } from 'vitest'
-import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, uselessReason } from './emmosuce'
+import { emmosuceSpecials } from '~/data/emmosuceSpecials'
+import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
 
 const items: Item[] = [
   {
@@ -280,5 +281,59 @@ describe('barème des dons', () => {
     expect(quoteDonation([
       { item, qty: w1[0].qty },
     ], full, w1.map(w => ({ ...w, claimed: true })), 10).bonus).toBe(0)
+  })
+})
+
+describe('paliers calés sur le joueur', () => {
+  const mk = (id: string, price: number): Item => ({
+    id,
+    name: id as any,
+    description: id as any,
+    price,
+  })
+  const catalog = [
+    mk('potion', 100),
+    mk('super-potion', 1000),
+    mk('hyper-potion', 10000),
+    mk('attack-potion', 60),
+    mk('super-attack-potion', 600),
+    mk('hyper-attack-potion', 65000),
+    mk('briquet', 25),
+  ]
+
+  it('ne garde que le palier débloqué de chaque famille', () => {
+    const ids = tierCatalog(catalog, { heal: 1, attack: 2 }).map(i => i.id)
+    expect(ids).toEqual(['super-potion', 'hyper-attack-potion', 'briquet'])
+  })
+
+  it('reste au palier normal sans rien de débloqué', () => {
+    const ids = tierCatalog(catalog, { heal: -1 }).map(i => i.id)
+    expect(ids).toContain('potion')
+    expect(ids).not.toContain('super-potion')
+    expect(ids).toContain('attack-potion')
+  })
+})
+
+describe('arrivages', () => {
+  it('ouvrent un par un avec les niveaux 1 à 4, jamais au niveau 0', () => {
+    expect(emmosuceSpecials.some(s => specialOpen(s, 0))).toBe(false)
+    for (const lvl of [1, 2, 3, 4])
+      expect(emmosuceSpecials.some(s => s.level === lvl)).toBe(true)
+    expect(emmosuceSpecials.filter(s => specialOpen(s, 2)).every(s => s.level <= 2)).toBe(true)
+  })
+
+  it('prix : victoires avec plancher, actions au cours moins 2 %', () => {
+    const pur = emmosuceSpecials.find(s => s.id === 'pur100')!
+    expect(specialPrice(pur, 1, 100)).toBe(3000)
+    expect(specialPrice(pur, 65536, 100)).toBe(60 * 65536)
+    const shares = emmosuceSpecials.find(s => s.id === 'shares100')!
+    expect(specialPrice(shares, 1, 100)).toBe(9800)
+  })
+
+  it('pack d\'œufs : psy garantis, total exact, pas de psy en plus', () => {
+    const pack = rollEggPack(20, 2, () => 0.5)
+    expect(Object.values(pack).reduce((a, b) => a + b, 0)).toBe(20)
+    expect(pack['oeuf-psy']).toBe(2)
+    expect(Object.keys(rollEggPack(3, 0))).not.toContain('oeuf-psy')
   })
 })

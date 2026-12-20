@@ -51,6 +51,8 @@ export interface BarContext {
   /** A king the player can challenge right now but has not beaten yet. */
   readonly pendingKing: boolean
   readonly multiExpUnlocked: boolean
+  /** Clito Land est débloqué : le fichier Oignon dort alors dans la corbeille de tous les PC. */
+  readonly clitolandUnlocked: boolean
   /** Share of the reachable species already captured, in percent. */
   readonly reachableDexPercent: number
 }

@@ -85,6 +85,39 @@ fr:
       stars: '5'
       when: il y a 1 j
       text: Pas un centime de moins. Pas un papier non plus.
+  eggcrate:
+    title: Caisse de quartier
+    short: Une caisse scellée contre quelques œufs. Ne demandez pas où ils vont.
+    seller: Mme_Omelette
+    since: 8 mois
+    conds: 'Une loot box rare, remise en une fois, contre 8 œufs de votre sac. Les œufs ne sont pas rendus.'
+    review1:
+      user: couvée_77
+      stars: '4'
+      when: il y a 4 j
+      text: Elle ne pose pas de questions sur la provenance des œufs. Moi non plus.
+  eggpure:
+    title: Duo de Potions Shlag Pure
+    short: 'Deux fioles pleine vie, réglées en œufs. Paiement discret.'
+    seller: Dr_Fiole
+    since: 2 ans
+    conds: 2 Potions Shlag Pure contre 12 œufs de votre sac. Les œufs ne sont pas rendus.
+    review1:
+      user: poule_mouillée
+      stars: '5'
+      when: il y a 2 j
+      text: 'Douze œufs pour deux fioles, la douzaine vaut mieux que la dizaine.'
+  eggbig:
+    title: Grand coffre du poulailler
+    short: 'Pour les gros volumes. Livraison de nuit, sans reçu.'
+    seller: Le_Grossiste
+    since: 1 an
+    conds: Une loot box épique contre 25 œufs de votre sac. Un seul coffre par jour.
+    review1:
+      user: anonyme_9910
+      stars: '5'
+      when: il y a 1 j
+      text: 'Vingt-cinq œufs, un coffre. Le poulailler en a pleuré.'
   berserk:
     title: 'Injection Berserk +100 % ATQ'
     short: 'Attaque permanente +100 %. Effet immédiat, à vie.'
@@ -269,6 +302,39 @@ en:
       stars: '5'
       when: 1 d ago
       text: Not a cent short. Not a paper either.
+  eggcrate:
+    title: Neighbourhood crate
+    short: 'A sealed crate for a few eggs. Don''t ask where they go.'
+    seller: Mme_Omelette
+    since: 8 months
+    conds: 'A rare loot box, handed over at once, for 8 eggs from your bag. Eggs are not returned.'
+    review1:
+      user: couvée_77
+      stars: '4'
+      when: 4 d ago
+      text: She asks no questions about where the eggs come from. Neither do I.
+  eggpure:
+    title: Pair of Shlag Pure Potions
+    short: 'Two full-health vials, paid in eggs. Discreet payment.'
+    seller: Dr_Fiole
+    since: 2 years
+    conds: 2 Shlag Pure Potions for 12 eggs from your bag. Eggs are not returned.
+    review1:
+      user: poule_mouillée
+      stars: '5'
+      when: 2 d ago
+      text: 'Twelve eggs for two vials, a dozen beats a ten.'
+  eggbig:
+    title: Big henhouse chest
+    short: 'For large volumes. Night delivery, no receipt.'
+    seller: Le_Grossiste
+    since: 1 year
+    conds: An epic loot box for 25 eggs from your bag. One chest per day.
+    review1:
+      user: anonyme_9910
+      stars: '5'
+      when: 1 d ago
+      text: 'Twenty-five eggs, one chest. The henhouse cried.'
   berserk:
     title: 'Berserk Injection +100% ATK'
     short: 'Permanent +100% attack. Instant effect, for life.'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SlipCategory } from '~/data/slipRoad'
 import type { SlipDeposit } from '~/stores/slipRoad'
-import { slipCategories } from '~/data/slipRoad'
+import { priceEggs, slipCategories, slipListing } from '~/data/slipRoad'
 
 /**
  * Oignon : le navigateur du cybercafé de Clito Land (parodie de Tor) et Slip
@@ -19,6 +19,11 @@ const category = ref<'all' | SlipCategory>('all')
 const listingId = ref('')
 const exchange = ref<{ listingId: string, deposits: SlipDeposit[] } | null>(null)
 const page = ref<HTMLElement | null>(null)
+/** L'annonce ouverte se paie en œufs, pas en Shlagémons. */
+const paidInEggs = computed(() => {
+  const l = slipListing(listingId.value)
+  return !!l && !!priceEggs[l.rule]
+})
 
 const mottos = [0, 1, 2, 3]
 const motto = ref(0)
@@ -139,6 +144,7 @@ defineExpose({
           <main class="min-w-0 flex-1 p-4 pb-10">
             <PcOignonMarket v-if="view === 'market'" :category="category" @open="openListing" />
             <PcOignonProduct v-else-if="view === 'product'" :id="listingId" @back="go('market')" @trade="go('trade')" />
+            <PcOignonEggTrade v-else-if="view === 'trade' && paidInEggs" :id="listingId" @back="go('product')" @terms="go('product')" @done="go('market')" />
             <PcOignonTrade v-else-if="view === 'trade'" :id="listingId" @back="go('product')" @terms="go('product')" @traded="onTraded" />
             <PcOignonDeposits v-else />
           </main>

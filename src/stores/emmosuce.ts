@@ -2,9 +2,12 @@ import type { ItemId } from '~/data/items'
 import type { Item } from '~/type/item'
 import type { DonationQuote, DonationState, ShelfSlot, WantedSlot } from '~/utils/emmosuce'
 import { defineStore } from 'pinia'
+import { emmosuceSpecials, specialDef } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import { villageZones } from '~/data/zones/villages'
-import { buildShelf, buildWanted, dayOf, hourKey, isTradable, levelFor, quoteDonation, wantedWindowOf } from '~/utils/emmosuce'
+import { buildShelf, buildWanted, dayOf, hourKey, isTradable, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, wantedWindowOf } from '~/utils/emmosuce'
+import { dollarsPerWin } from '~/utils/lootEconomy'
+import { floorIndexes } from '~/utils/lootFloor'
 
 /**
  * Émmosüce, la ressourcerie de l'abbé Bière : on donne l'inutile, la cagnotte monte,
@@ -25,8 +28,91 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
 
   const level = computed(() => levelFor(points.value))
 
+  /** Objets possédés et objets vendus dans les villages accessibles : de quoi caler les paliers. */
+  function knownItemIds(): string[] {
+    const ids = new Set<string>(inventory.list.map(e => e.item.id))
+    const { canAccess } = useZoneAccess(toRef(useShlagedexStore(), 'highestLevel'))
+    for (const village of villageZones) {
+      if (village.type !== 'village' || !canAccess(village))
+        continue
+      for (const poi of Object.values(village.pois)) {
+        if (poi.type === 'shop')
+          poi.items?.forEach(i => ids.add(i.id))
+      }
+    }
+    return [...ids]
+  }
+
+  /** Étal de l'heure : potions et balls au palier que le joueur a débloqué, pas en dessous ni au-dessus. */
   function shelf(now = Date.now()): ShelfSlot[] {
-    return buildShelf(hourKey(now), level.value, allItems.filter(isTradable))
+    const catalog = tierCatalog(allItems.filter(isTradable), floorIndexes(knownItemIds()))
+    return buildShelf(hourKey(now), level.value, catalog)
+  }
+
+  /* ───────────── Arrivages ───────────── */
+
+  /** Jour de `specialBought` et exemplaires déjà achetés par arrivage ce jour-là. */
+  const specialDay = ref(0)
+  const specialBought = ref<Record<string, number>>({})
+
+  /** Exemplaires déjà achetés aujourd'hui (sans rien modifier : sûr dans un `computed`). */
+  function boughtToday(id: string, now = Date.now()): number {
+    return specialDay.value === dayOf(hourKey(now))
+      ? specialBought.value[id] ?? 0
+      : 0
+  }
+
+  /** Valeur d'une victoire dans la plus haute zone sauvage accessible. */
+  function winValue(): number {
+    const { accessibleXpZones } = useZoneAccess(toRef(useShlagedexStore(), 'highestLevel'))
+    return dollarsPerWin(Math.max(1, ...accessibleXpZones.value.map(z => z.maxLevel)))
+  }
+
+  interface SpecialOffer {
+    id: string
+    level: number
+    open: boolean
+    price: number
+    left: number
+  }
+
+  /** Arrivages avec prix du moment, ouverture et exemplaires restants aujourd'hui. */
+  function specials(now = Date.now()): SpecialOffer[] {
+    const etron = useEtronStore()
+    const win = winValue()
+    return emmosuceSpecials.map(def => ({
+      id: def.id,
+      level: def.level,
+      open: specialOpen(def, level.value),
+      price: specialPrice(def, win, etron.price),
+      left: Math.max(0, def.daily - boughtToday(def.id, now)),
+    }))
+  }
+
+  /** Achète un exemplaire d'un arrivage ouvert, payé en Shlagidollars. */
+  function buySpecial(id: string, now = Date.now(), rng: () => number = Math.random): boolean {
+    const def = specialDef(id)
+    useEtronStore().sync(now)
+    const offer = specials(now).find(o => o.id === id)
+    if (!def || !offer || !offer.open || offer.left < 1 || game.shlagidolar < offer.price)
+      return false
+    game.addShlagidolar(-offer.price)
+    const day = dayOf(hourKey(now))
+    if (specialDay.value !== day) {
+      specialDay.value = day
+      specialBought.value = {}
+    }
+    specialBought.value[id] = (specialBought.value[id] ?? 0) + 1
+    const r = def.reward
+    if (r.kind === 'shlagpur')
+      game.addShlagpur(r.amount)
+    else if (r.kind === 'shares')
+      useEtronStore().grantShares(r.count, offer.price)
+    else if (r.kind === 'item')
+      inventory.add(r.id, r.qty)
+    else
+      Object.entries(rollEggPack(r.count, r.psy, rng)).forEach(([egg, qty]) => inventory.add(egg as ItemId, qty))
+    return true
   }
 
   function syncHour(now = Date.now()) {
@@ -172,6 +258,8 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     introSeen.value = false
     boughtHour.value = 0
     bought.value = {}
+    specialDay.value = 0
+    specialBought.value = {}
     capHour.value = 0
     capPoints.value = 0
     countsDay.value = 0
@@ -188,6 +276,10 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     boughtHour,
     bought,
     shelf,
+    specials,
+    buySpecial,
+    specialDay,
+    specialBought,
     remaining,
     donate,
     quote,
@@ -210,6 +302,8 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       'introSeen',
       'boughtHour',
       'bought',
+      'specialDay',
+      'specialBought',
       'capHour',
       'capPoints',
       'countsDay',

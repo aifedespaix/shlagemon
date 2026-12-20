@@ -494,7 +494,7 @@ const trashFiles = computed(() => [
   'apology',
   'tab',
   'holidays',
-  ...(props.villageId === 'village-clitoland'
+  ...(bar.context(props.villageId).clitolandUnlocked
     ? ['oignon' as const]
     : []),
 ] as const)

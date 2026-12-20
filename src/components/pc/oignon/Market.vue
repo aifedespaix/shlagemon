@@ -26,6 +26,7 @@ const slip = useSlipRoadStore()
     <h2 class="m-0 text-base tracking-wide uppercase">
       {{ t(`components.pc.Oignon.category.${category}`) }}
     </h2>
+    <PcOignonEggSell v-if="category === 'oeufs'" class="mt-3" />
     <ul class="grid grid-cols-2 mt-2 gap-3 lg:grid-cols-3">
       <li v-for="l in slipListings.filter(x => category === 'all' || x.category === category)" :key="l.id" class="min-w-0">
         <button

@@ -1910,6 +1910,41 @@ components:
         none: Rien à donner
         points: +{pts} points
         count: '{n} objet inutile | {n} objets inutiles'
+      specials:
+        title: Arrivages
+        daily: Quantités limitées chaque jour
+        intro: "Les articles rares du dépôt s'ouvrent un à un avec ta cagnotte, du palier « Habitué » au sommet. Prix fixes : pas de remise, mais de quoi acheter ce qu'on ne trouve nulle part ailleurs."
+        locked: Arrivage verrouillé
+        soldOut: Plus rien aujourd'hui
+        left: "{n} restant aujourd'hui | {n} restants aujourd'hui"
+        items:
+          pur100:
+            name: Pack de 100 Schlags purs
+            text: Un petit sachet de la monnaie du labo, pesé devant toi.
+          eggs3:
+            name: Pack de 3 œufs
+            text: Feu, eau, herbe ou foudre, tirés au hasard. Pas de psy.
+          pur500:
+            name: Pack de 500 Schlags purs
+            text: Le grand sachet. La balance triche à peine.
+          eggs8:
+            name: Pack de 8 œufs
+            text: Dont un œuf psy garanti, le reste au hasard.
+          shares100:
+            name: 100 actions Étron Coin
+            text: Au cours du marché, moins 2 %. Elles se revendent au PC du cyber.
+          elixir1:
+            name: Élixir d'odeur
+            text: "Pour un Shlagémon qu'on adore : sa rareté suivra son niveau. Parfum de sacristie."
+          shares1000:
+            name: 1 000 actions Étron Coin
+            text: Au cours du marché, moins 2 %. Pour ceux qui croient au rebond.
+          elixir3:
+            name: 3 élixirs d'odeur
+            text: Le coffret de la messe de minuit.
+          eggs20:
+            name: Pack de 20 œufs
+            text: Dont 2 œufs psy garantis, le reste au hasard.
     LaboratoryBoss:
       battle:
         title: Boss final – Shlagédex chromatique
@@ -3449,9 +3484,10 @@ components:
         specimens: Spécimens
         divers: Divers
         unique: Exclus de Clito Land
+        oeufs: Œufs
       welcome:
         title: Bienvenue, anonyme_4481.
-        text: Ici, on ne paie pas en argent. La contrepartie est un Shlagémon que vous avez élevé vous-même. Le séquestre se charge du reste.
+        text: Ici, on ne paie pas en argent. La contrepartie est un Shlagémon que vous avez élevé vous-même, ou des œufs, sans question. Le séquestre se charge du reste.
       against: 'Contre :'
       stock:
         gone: ÉPUISÉ
@@ -3467,6 +3503,9 @@ components:
         shiny: 1 Shlagémon chromatique
         three50: 3 Shlagémons de rareté 50 ou plus
         strongest: Votre Shlagémon le plus fort en attaque
+        eggs8: 8 œufs, tous types
+        eggs12: 12 œufs, tous types
+        eggs25: 25 œufs, tous types
       backToMarket: Retour au marché
       tab:
         desc: Description
@@ -3487,6 +3526,7 @@ components:
         hasWem: Vous avez déjà ce spécimen.
         soldOut: Plus rien en stock. Revenez demain.
         needMore: Il vous faudrait en garder au moins un.
+        needEggs: Il vous manque des œufs.
       pick:
         title: Déposer un spécimen | Déposer {n} spécimens
         careful: 'Choisissez avec soin : on ne rend pas.'
@@ -3527,6 +3567,7 @@ components:
         needMore: Il vous en faut au moins un autre.
         count: Mauvais nombre de spécimens.
         rule: Un des spécimens ne convient plus.
+        needEggs: Il vous manque des œufs.
       exchange:
         aria: Remise du spécimen
         contact: Mise en relation avec {seller}…
@@ -3550,6 +3591,31 @@ components:
       wanted:
         author: Mamie_Roupille
         text: Quelqu'un a vu {name} ? Il ne répond plus quand je l'appelle. Il était si sage.
+      eggs:
+        slip: BON DE REMISE N° {n}
+        count: '{n} œuf | {n} œufs'
+        terms: Les œufs sont prélevés dans votre sac, les plus nombreux d'abord, les œufs psy en dernier. Ils ne sont pas rendus et personne ne demandera d'où ils viennent.
+        stock: 'Œufs en votre possession : {n}.'
+        ack: J'ai lu les conditions et je remets ces œufs de mon plein gré.
+        type:
+          oeuf-feu: feu
+          oeuf-eau: eau
+          oeuf-herbe: herbe
+          oeuf-psy: psy
+          oeuf-foudre: foudre
+        doneTitle: Colis remis
+        doneText: « {item} » est dans votre sac. Les œufs sont partis, comme prévu.
+        back: Retour au marché
+        sellTitle: Rachat d'œufs
+        sellText: On rachète vos œufs, par lots, contre des Shlagpurs. Pas de question sur la couvée. Les œufs psy sont pris en dernier.
+        lot:
+          sell5: Petit lot
+          sell12: Lot de la douzaine
+          sell30: Gros lot
+        lotLine: '{eggs} œufs contre {pur} Shlagpurs'
+        lotLeft: Encore {n} aujourd'hui
+        sell: Vendre (maintenir)
+        sold: Lot repris. +{n} Shlagpurs.
   lootbox:
     Gift:
       rarity:
@@ -8029,6 +8095,39 @@ data:
         stars: '4'
         when: il y a 6 j
         text: Rien pendant une journée. Ensuite, oui, je crois.
+    eggcrate:
+      title: Caisse de quartier
+      short: Une caisse scellée contre quelques œufs. Ne demandez pas où ils vont.
+      seller: Mme_Omelette
+      since: 8 mois
+      conds: Une loot box rare, remise en une fois, contre 8 œufs de votre sac. Les œufs ne sont pas rendus.
+      review1:
+        user: couvée_77
+        stars: '4'
+        when: il y a 4 j
+        text: Elle ne pose pas de questions sur la provenance des œufs. Moi non plus.
+    eggpure:
+      title: Duo de Potions Shlag Pure
+      short: Deux fioles pleine vie, réglées en œufs. Paiement discret.
+      seller: Dr_Fiole
+      since: 2 ans
+      conds: 2 Potions Shlag Pure contre 12 œufs de votre sac. Les œufs ne sont pas rendus.
+      review1:
+        user: poule_mouillée
+        stars: '5'
+        when: il y a 2 j
+        text: Douze œufs pour deux fioles, la douzaine vaut mieux que la dizaine.
+    eggbig:
+      title: Grand coffre du poulailler
+      short: Pour les gros volumes. Livraison de nuit, sans reçu.
+      seller: Le_Grossiste
+      since: 1 an
+      conds: Une loot box épique contre 25 œufs de votre sac. Un seul coffre par jour.
+      review1:
+        user: anonyme_9910
+        stars: '5'
+        when: il y a 1 j
+        text: Vingt-cinq œufs, un coffre. Le poulailler en a pleuré.
 layouts:
   NotFound:
     not-found: Page introuvable
