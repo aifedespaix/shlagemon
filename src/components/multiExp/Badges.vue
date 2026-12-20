@@ -22,7 +22,7 @@ const free = computed(() => Math.max(0, store.slots - store.members.length))
       v-tooltip="t('components.multiExp.Badges.active', { n: active })"
       class="inline-flex items-center rounded-full"
       :class="corner
-        ? 'pointer-events-none absolute right-0.5 top-0.5 h-3 min-w-3 justify-center bg-pink-600 px-0.5 text-[8px] leading-3 text-white dark:bg-pink-400 dark:text-slate-900'
+        ? 'ui-corner-badge ui-corner-badge--tr bg-pink-600 text-white dark:bg-pink-400 dark:text-slate-900'
         : 'gap-0.5 bg-pink-600/15 px-1.5 py-0.5 text-pink-700 dark:bg-pink-400/25 dark:text-pink-200'"
       :aria-label="t('components.multiExp.Badges.active', { n: active })"
       role="img"
@@ -34,7 +34,7 @@ const free = computed(() => Math.max(0, store.slots - store.members.length))
       v-tooltip="t('components.multiExp.Badges.free', { n: free })"
       class="inline-flex items-center rounded-full bg-gray-200 dark:bg-gray-700"
       :class="[free === 0 ? 'opacity-60' : '', corner
-        ? 'pointer-events-none absolute bottom-0.5 right-0.5 h-3 min-w-3 justify-center px-0.5 text-[8px] leading-3 text-gray-800 dark:text-gray-100'
+        ? 'ui-corner-badge ui-corner-badge--br ui-corner-badge--soft'
         : 'gap-0.5 px-1.5 py-0.5']"
       :aria-label="t('components.multiExp.Badges.free', { n: free })"
       role="img"

@@ -232,20 +232,18 @@ watch(
             v-model="filter.search"
             :placeholder="t('components.shlagemon.List.search')"
           />
-          <UiButton
+          <UiBadgeButton
             v-if="isMainShlagedex && multiExpStore.unlocked"
             v-tooltip="t(multiExp.name)"
             :aria-label="`${t(multiExp.name)} (${multiExpStore.members.length}/${multiExpStore.slots})`"
-            :class="{ 'saturate-0': !multiExpStore.members.length }"
-            icon
-            size="xs"
-            variant="outline"
-            type="primary"
+            :dim="!multiExpStore.members.length"
             @click="multiExpModal.open()"
           >
             <span :class="[multiExp.icon, multiExp.iconClass]" />
-            <MultiExpBadges corner />
-          </UiButton>
+            <template #badges>
+              <MultiExpBadges corner />
+            </template>
+          </UiBadgeButton>
           <CroaButton v-if="isMainShlagedex" size="xs" />
         </div>
       </div>

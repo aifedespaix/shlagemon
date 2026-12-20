@@ -341,6 +341,7 @@ declare module 'vue' {
     UiAdaptiveDisplayer: typeof import('./components/ui/AdaptiveDisplayer.vue')['default']
     UiAnimatedNumber: typeof import('./components/ui/AnimatedNumber.vue')['default']
     UiBadge: typeof import('./components/ui/Badge.vue')['default']
+    UiBadgeButton: typeof import('./components/ui/BadgeButton.vue')['default']
     UiButton: typeof import('./components/ui/Button.vue')['default']
     UiCharacterQuip: typeof import('./components/ui/CharacterQuip.vue')['default']
     UiCheckBox: typeof import('./components/ui/CheckBox.vue')['default']

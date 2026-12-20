@@ -3,8 +3,9 @@ import { tierRank } from '~/data/lootbox/tiers'
 
 /**
  * Bouton de la barre de l'inventaire qui ouvre le gestionnaire de loot boxes.
- * Dès qu'il y a une boîte à ouvrir il prend la couleur de la plus rare et
- * affiche le nombre ; sans boîte il reste neutre (rejeu de la dernière ouverture).
+ * Même gabarit que le Multi-EXP et les potions actives (`UiBadgeButton`) ; la
+ * pastille et l'icône prennent la couleur de la boîte la plus rare. Sans boîte
+ * il est grisé (il sert alors à revoir la dernière ouverture).
  */
 const loot = useLootBoxStore()
 const manager = useLootBoxManagerStore()
@@ -17,64 +18,25 @@ const label = computed(() => loot.count
 </script>
 
 <template>
-  <button
+  <UiBadgeButton
     v-tooltip="label"
-    type="button"
-    class="list-toolbar-btn loot-btn"
-    :class="loot.count ? [`loot-r${best}`, 'is-full'] : ''"
     :aria-label="label"
+    :class="loot.count ? `loot-r${best} loot-btn` : ''"
+    :count="loot.count"
+    :dim="!loot.count"
     data-testid="lootbox-button"
     @click="manager.open()"
   >
     <span class="i-carbon-gift" aria-hidden="true" />
-    <span v-if="loot.count" class="loot-btn-count" aria-hidden="true">{{ loot.count }}</span>
-  </button>
+  </UiBadgeButton>
 </template>
 
 <style>
 .loot-btn {
-  position: relative;
+  --cb-bg: var(--lc);
+  --cb-fg: var(--loot-on);
 }
-.list-toolbar-btn.loot-btn.is-full {
-  border-color: var(--lc);
-  background: var(--ls);
+.loot-btn .i-carbon-gift {
   color: var(--lc);
-}
-.loot-btn-count {
-  position: absolute;
-  top: -0.4rem;
-  right: -0.4rem;
-  min-width: 1.1rem;
-  padding: 0 0.2rem;
-  background: var(--lc);
-  color: var(--loot-on);
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1.1rem;
-  text-align: center;
-}
-.loot-btn.is-full > span:first-child {
-  animation: loot-btn-bob 2.4s ease-in-out infinite;
-}
-@keyframes loot-btn-bob {
-  0%,
-  70%,
-  100% {
-    transform: rotate(0);
-  }
-  76% {
-    transform: rotate(-12deg);
-  }
-  84% {
-    transform: rotate(10deg);
-  }
-  92% {
-    transform: rotate(-6deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loot-btn.is-full > span:first-child {
-    animation: none;
-  }
 }
 </style>
