@@ -207,35 +207,35 @@ useResizeObserver(root, ([entry]) => {
         @touchstart.passive="swipeStart"
         @touchend.passive="swipeEnd"
       >
-        <!-- Wide map: a tab on each side, named after the neighbour. -->
+        <!-- Wide map: a round arrow on each side, the neighbour's name on hover. -->
         <button
           v-if="prevZone"
+          v-tooltip="t(prevZone.name)"
           type="button"
-          class="zone-card__tab zone-card__tab--prev"
+          class="zone-card__arrow zone-card__arrow--side zone-card__arrow--prev"
           :class="{ 'is-locked': !canAccess(prevZone) }"
           :aria-label="t('components.panel.Map.prevZone', { zone: t(prevZone.name) })"
           @click="goPrev"
         >
           <span class="i-carbon:chevron-left" aria-hidden="true" />
-          <span class="zone-card__tab-name">{{ t(prevZone.name) }}</span>
-          <span v-if="!canAccess(prevZone)" class="i-carbon:locked zone-card__tab-lock" aria-hidden="true" />
+          <span v-if="!canAccess(prevZone)" class="zone-card__arrow-lock i-carbon:locked" aria-hidden="true" />
         </button>
         <button
           v-if="nextZone"
+          v-tooltip="t(nextZone.name)"
           type="button"
-          class="zone-card__tab zone-card__tab--next"
+          class="zone-card__arrow zone-card__arrow--side zone-card__arrow--next"
           :class="{ 'is-locked': !canAccess(nextZone) }"
           :aria-label="t('components.panel.Map.nextZone', { zone: t(nextZone.name) })"
           @click="goNext"
         >
           <span class="i-carbon:chevron-right" aria-hidden="true" />
-          <span class="zone-card__tab-name">{{ t(nextZone.name) }}</span>
-          <span v-if="!canAccess(nextZone)" class="i-carbon:locked zone-card__tab-lock" aria-hidden="true" />
+          <span v-if="!canAccess(nextZone)" class="zone-card__arrow-lock i-carbon:locked" aria-hidden="true" />
         </button>
         <UiCloseButton class="zone-card__close" :label="t('components.panel.Map.closeCard')" @click="preview = null" />
         <div :key="preview.id" class="zone-card__page" :class="slide && `is-${slide}`">
           <div v-if="index >= 0" class="zone-card__meta">
-            <span>{{ t('components.panel.Map.zoneCount', { n: index + 1, total: wildZones.length }) }}</span>
+            <span class="zone-card__count">{{ t('components.panel.Map.zoneCount', { n: index + 1, total: wildZones.length }) }}</span>
             <span v-if="isHere" class="zone-card__here">{{ t('components.panel.Map.here') }}</span>
           </div>
           <div class="zone-card__info" v-html="preview.html" />
@@ -270,27 +270,28 @@ useResizeObserver(root, ([entry]) => {
           <button
             v-if="prevZone"
             type="button"
+            class="zone-card__arrow"
             :class="{ 'is-locked': !canAccess(prevZone) }"
             :aria-label="t('components.panel.Map.prevZone', { zone: t(prevZone.name) })"
             @click="goPrev"
           >
-            <span class="i-carbon:chevron-left flex-none" aria-hidden="true" />
-            <span class="zone-card__nav-name">{{ t(prevZone.name) }}</span>
-            <span v-if="!canAccess(prevZone)" class="i-carbon:locked flex-none" aria-hidden="true" />
+            <span class="i-carbon:chevron-left" aria-hidden="true" />
+            <span v-if="!canAccess(prevZone)" class="zone-card__arrow-lock i-carbon:locked" aria-hidden="true" />
           </button>
-          <span v-else />
+          <span v-else class="zone-card__arrow-gap" />
+          <span class="zone-card__nav-count">{{ t('components.panel.Map.zoneCount', { n: index + 1, total: wildZones.length }) }}</span>
           <button
             v-if="nextZone"
             type="button"
-            class="is-next"
+            class="zone-card__arrow"
             :class="{ 'is-locked': !canAccess(nextZone) }"
             :aria-label="t('components.panel.Map.nextZone', { zone: t(nextZone.name) })"
             @click="goNext"
           >
-            <span v-if="!canAccess(nextZone)" class="i-carbon:locked flex-none" aria-hidden="true" />
-            <span class="zone-card__nav-name">{{ t(nextZone.name) }}</span>
-            <span class="i-carbon:chevron-right flex-none" aria-hidden="true" />
+            <span class="i-carbon:chevron-right" aria-hidden="true" />
+            <span v-if="!canAccess(nextZone)" class="zone-card__arrow-lock i-carbon:locked" aria-hidden="true" />
           </button>
+          <span v-else class="zone-card__arrow-gap" />
         </div>
       </div>
       <template v-if="travel.active">
@@ -366,116 +367,102 @@ useResizeObserver(root, ([entry]) => {
   color: rgb(var(--brand-ink));
   font-weight: 700;
 }
-/* Tabs: only when the map is wide enough to hold them beside the card. */
-.zone-card__tab {
-  display: none;
-  position: absolute;
-  /* Same place and size whatever the height of the card: it is anchored to its bottom. */
-  bottom: 0;
+/* Round arrows: beside the card on a wide map (name on hover), in a row at its foot on a narrow one. */
+.zone-card__arrow {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
   width: 2.75rem;
-  height: 8rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0;
-  border: 1.5px solid rgb(var(--brand-solid) / 0.5);
-  border-radius: 0.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid rgb(var(--brand-solid) / 0.55);
+  border-radius: 50%;
   background: color-mix(in srgb, rgb(var(--brand-solid)) 14%, rgb(255 255 255));
   color: rgb(var(--brand-ink));
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 1.375rem;
   cursor: pointer;
 }
-.zone-card__tab--prev {
-  left: -3.25rem;
-}
-.zone-card__tab--next {
-  right: -3.25rem;
-}
-.zone-card__tab:hover {
+.zone-card__arrow:hover {
   background: rgb(var(--brand-solid));
   color: rgb(var(--brand-on));
 }
-.zone-card__tab > span:first-child {
-  font-size: 1.375rem;
+.zone-card__arrow:active {
+  scale: 0.94;
 }
-.zone-card__tab-name {
-  min-height: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-}
-.zone-card__tab--prev .zone-card__tab-name {
-  rotate: 180deg;
-}
-.zone-card__tab-lock {
-  font-size: 0.875rem;
-}
-.zone-card__tab.is-locked,
-.zone-card__nav .is-locked {
-  border-color: rgb(128 128 150 / 0.35);
+.zone-card__arrow.is-locked {
+  border-color: rgb(128 128 150 / 0.4);
   background: color-mix(in srgb, rgb(128 128 150) 14%, rgb(255 255 255));
   color: rgb(110 110 130);
 }
-.zone-card__tab.is-locked:hover {
+.zone-card__arrow.is-locked:hover {
   background: color-mix(in srgb, rgb(128 128 150) 30%, rgb(255 255 255));
   color: rgb(60 60 80);
 }
-.dark .zone-card__tab,
-.dark .zone-card__nav button {
+.dark .zone-card__arrow {
   background: color-mix(in srgb, rgb(var(--brand-solid)) 22%, rgb(24 24 32));
 }
-.dark .zone-card__tab.is-locked,
-.dark .zone-card__nav .is-locked {
+.dark .zone-card__arrow:hover {
+  background: rgb(var(--brand-solid));
+}
+.dark .zone-card__arrow.is-locked {
   background: color-mix(in srgb, rgb(128 128 150) 18%, rgb(24 24 32));
   color: rgb(150 150 170);
 }
-.dark .zone-card__tab:hover {
-  background: rgb(var(--brand-solid));
+.zone-card__arrow-lock {
+  position: absolute;
+  right: -0.1875rem;
+  bottom: -0.1875rem;
+  box-sizing: content-box;
+  padding: 0.1875rem;
+  border: 1px solid rgb(128 128 150 / 0.4);
+  border-radius: 50%;
+  background: rgb(255 255 255);
+  color: rgb(90 90 110);
+  font-size: 0.5625rem;
+}
+.dark .zone-card__arrow-lock {
+  background: rgb(24 24 32);
+  color: rgb(170 170 190);
+}
+/* Beside the card, anchored to its bottom: same spot whatever the card's height. */
+.zone-card__arrow--side {
+  display: none;
+  position: absolute;
+  bottom: 1rem;
+}
+.zone-card__arrow--prev {
+  left: -3.5rem;
+}
+.zone-card__arrow--next {
+  right: -3.5rem;
 }
 .zone-card__nav {
   /* Last row of the card: always at the same spot above the bottom edge. */
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
   padding: 0.5rem 1rem 1rem;
   border-top: 1px solid rgb(128 128 150 / 0.2);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
 }
-.zone-card__nav button {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-width: 0;
-  min-height: 2.5rem;
-  padding: 0 0.625rem;
-  border: 1.5px solid rgb(var(--brand-solid) / 0.5);
-  border-radius: 0.625rem;
-  background: color-mix(in srgb, rgb(var(--brand-solid)) 14%, rgb(255 255 255));
-  color: rgb(var(--brand-ink));
+.zone-card__nav-count {
   font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.zone-card__nav .is-next {
-  text-align: right;
-}
-.zone-card__nav-name {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.7;
 }
 @container zmap (min-width: 42rem) {
-  .zone-card__tab {
-    display: flex;
+  .zone-card__arrow--side {
+    display: grid;
   }
   .zone-card__nav {
     display: none;
   }
 }
 @container zmap (max-width: 41.99rem) {
+  .zone-card__count {
+    display: none;
+  }
   .zone-card__door:last-child {
     margin-bottom: 0;
     border-radius: 0;
@@ -515,8 +502,7 @@ useResizeObserver(root, ([entry]) => {
 .zone-card__door:hover {
   background: rgb(230 162 60 / 0.26);
 }
-.zone-card__tab:focus-visible,
-.zone-card__nav button:focus-visible,
+.zone-card__arrow:focus-visible,
 .zone-card__door:focus-visible {
   outline: 2px solid rgb(var(--brand-solid));
   outline-offset: 2px;
@@ -568,6 +554,7 @@ useResizeObserver(root, ([entry]) => {
 /* Species: big tiles with name and badges, instead of the 26 px bubbles of the tooltip. */
 .zone-card__info :deep(.zt-head) {
   flex-direction: column;
+  align-items: stretch;
   gap: 0.75rem;
 }
 .zone-card__info :deep(.zt-mons) {
@@ -575,6 +562,7 @@ useResizeObserver(root, ([entry]) => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  justify-content: center;
 }
 .zone-card__info :deep(.zt-mon) {
   position: relative;
@@ -702,6 +690,8 @@ useResizeObserver(root, ([entry]) => {
   .zone-card__info :deep(.zt-mons) {
     --sz: 3.5rem;
     flex-wrap: nowrap;
+    /* Centred while it fits, scrolls from the left edge when it does not. */
+    justify-content: safe center;
     overflow-x: auto;
     padding-bottom: 0.125rem;
   }
