@@ -112,4 +112,54 @@ describe('croa de l\'espace : seuil de finition', () => {
     expect(mine.rarity).toBe(196)
     expect(mine.lvl).toBe(120)
   })
+
+  describe('« seulement ce qui améliore ma collection »', () => {
+    function setup(myRarity: number, myShiny = false) {
+      const dex = useShlagedexStore()
+      const croa = useSpaceCroaStore()
+      const mine = dex.captureEnemy(createDexShlagemon(base, myShiny, 50, myRarity, myRarity))
+      croa.upgradeOnly = true
+      return { dex, croa, mine }
+    }
+
+    it('retient un shiny quand le mien n\'est pas shiny, même moins rare', () => {
+      const { croa, mine } = setup(80)
+      expect(mine.isShiny).toBe(false)
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(true)
+    })
+
+    it('refuse un shiny moins rare quand le mien est déjà shiny', () => {
+      const { croa } = setup(80, true)
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(false)
+    })
+
+    it('refuse un non shiny moins rare ou égal, retient un non shiny plus rare', () => {
+      const { croa } = setup(80)
+      expect(croa.accepts(createDexShlagemon(base, false, 50, 80, 80))).toBe(false)
+      expect(croa.accepts(createDexShlagemon(base, false, 50, 81, 81))).toBe(true)
+    })
+
+    it('retient une espèce absente', () => {
+      const croa = useSpaceCroaStore()
+      croa.upgradeOnly = true
+      expect(croa.accepts(createDexShlagemon(base, false, 50, 1, 1))).toBe(true)
+    })
+
+    it('retient un ultra shiny si le mien n\'est pas débloqué, pas sinon avec « pas de doublon »', () => {
+      const { croa, mine } = setup(80)
+      const ultra = createDexShlagemon(base, true, 50, 10, 10)
+      ultra.isUltra = true
+      expect(croa.accepts(ultra)).toBe(true)
+      croa.skipOwnedShiny = true
+      mine.ultraUnlocked = true
+      expect(croa.accepts(ultra)).toBe(false)
+    })
+
+    it('un shiny plus rare que mon shiny est retenu, avec la rareté minimale respectée', () => {
+      const { croa } = setup(80, true)
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 90, 90))).toBe(true)
+      croa.minRarity = 95
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 90, 90))).toBe(false)
+    })
+  })
 })
