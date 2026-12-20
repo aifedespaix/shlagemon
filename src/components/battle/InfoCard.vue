@@ -117,6 +117,7 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             :level="mon.lvl"
             :side="side"
             :difficulty="difficulty"
+            :rarity="mon.rarity"
           />
           <span class="name" :class="{ 'shiny-text': mon.isShiny }">{{ t(mon.base.name) }}</span>
           <ShlagemonOwnedBall

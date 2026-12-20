@@ -15,6 +15,7 @@ fr:
     hard: il faudra taper un peu
     dangerous: il faudra taper à fond
     deadly: potions et tapotage ne suffiront peut-être pas
+  rarity: Rareté
   win: Victoire estimée
   lose: Tu tiens
   clicks: Clics nécessaires
@@ -40,6 +41,7 @@ en:
     hard: you will need to tap a bit
     dangerous: you will need to tap hard
     deadly: potions and tapping may not be enough
+  rarity: Rarity
   win: Estimated win
   lose: You hold for
   clicks: Taps needed

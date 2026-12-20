@@ -304,6 +304,7 @@ components:
       clicksCannot: même à fond, ça ne suffit pas
       seconds: '{n} s'
       never: jamais
+      rarity: Rareté
     KingScouting:
       title: Rapport d'espionnage
       why: La rareté, ça sert à quoi ?

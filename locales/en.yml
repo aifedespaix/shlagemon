@@ -300,6 +300,7 @@ components:
       clicksCannot: not even full speed is enough
       seconds: '{n} s'
       never: never
+      rarity: Rarity
     KingScouting:
       title: Scouting report
       why: What's rarity for?
