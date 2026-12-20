@@ -806,6 +806,7 @@ useEventListener('keydown', (event) => {
     <MultiExpPrincipalChangeModal />
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />
+    <LootboxManager />
     <InventoryOdorElixirEffect />
     <LoginCalendarModal />
     <PcPlayerBilling />

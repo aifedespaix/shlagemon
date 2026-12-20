@@ -174,6 +174,8 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
   function notifyEmpty(list: Empty[]) {
     if (list.length === 0)
       return
+    // The potions of a stat share their tab: open it (several stats = the first one's tab).
+    const tab = potionTiersFor(list[0].stat)[0]?.item.category
     if (list.length === 1) {
       toast.warning(i18n.global.t('stores.autoPotion.empty', {
         stat: statLabel(list[0].stat),
@@ -181,7 +183,7 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
       }), {
         category: 'money',
         level: 2,
-        action: openAction('inventory'),
+        action: openAction('inventory', tab),
       })
       return
     }
@@ -190,7 +192,7 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
     }), {
       category: 'money',
       level: 2,
-      action: openAction('inventory'),
+      action: openAction('inventory', tab),
     })
   }
 

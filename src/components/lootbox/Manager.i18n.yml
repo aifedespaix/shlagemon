@@ -1,0 +1,16 @@
+fr:
+  title: Mes loot boxes
+  summary: '{n} boîte(s) à ouvrir, les plus rares en premier.'
+  open: Ouvrir
+  openGroup: Ouvrir les {n}
+  openAll: Tout ouvrir ({n})
+  replay: Revoir la dernière ouverture
+  empty: Aucune boîte à ouvrir pour l'instant.
+en:
+  title: My loot boxes
+  summary: '{n} box(es) to open, rarest first.'
+  open: Open
+  openGroup: Open all {n}
+  openAll: Open all ({n})
+  replay: Replay the last opening
+  empty: No box to open right now.

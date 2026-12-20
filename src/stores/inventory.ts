@@ -80,7 +80,7 @@ export const useInventoryStore = defineStore('inventory', () => {
         }), {
           category: 'money',
           level: 1,
-          action: openAction('inventory'),
+          action: openAction('inventory', item.category),
         })
       }
     }

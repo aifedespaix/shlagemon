@@ -1356,7 +1356,6 @@ components:
         utility: Utility
         activable: Activable
         battle: Battle
-        boxes: Boxes
       equip: You equipped the {item}
       noResults: No results
       clearSearch: Clear search
@@ -3520,13 +3519,17 @@ components:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamonds
         shlagpur: Shlagpurs
-    Inbox:
-      title: Boxes to open
-      box: '{tier}'
+    Button:
+      some: '{n} loot box to open'
+      none: My loot boxes
+    Manager:
+      title: My loot boxes
+      summary: '{n} box(es) to open, rarest first.'
       open: Open
-      replay: Replay the last opening
+      openGroup: Open all {n}
       openAll: Open all ({n})
-      empty: No box to open
+      replay: Replay the last opening
+      empty: No box to open right now.
     OpenModal:
       rank: Level {n} of 4
       next: Open the next one ({n})
@@ -8109,6 +8112,8 @@ stores:
     emptyMany: 'Out of potions ({list}): waiting for stock.'
   laboratoryExpedition:
     ready: '{count} laboratory expedition(s) back!'
+  lootBox:
+    granted: 'Loot box to open: {tier}'
   notifications:
     travelBlocked: Can't travel right now.
     action:
@@ -8118,6 +8123,7 @@ stores:
         achievements: See achievements
         dex: See in the Shlagédex
         map: Open the map
+        lootbox: Open my loot boxes
   fatigue:
     exhausted: '{name} is exhausted: it barely hits and no longer gets XP. A stay at "Au Veau Couché" would help.'
     rested: '{name} slept well and is ready again.'

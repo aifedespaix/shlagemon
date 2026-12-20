@@ -9,7 +9,10 @@ const props = defineProps<{
   sub: string
   /** Avancement de 0 à 1. */
   progress: number
+  /** Raccourci de voyage vers le village où récupérer le Shlagémon (bouton rond à droite). */
+  travelLabel?: string
 }>()
+const emit = defineEmits<{ travel: [] }>()
 
 const COLORS: Record<AwayKind, { fill: string, plate: string }> = {
   activity: {
@@ -60,6 +63,21 @@ const percent = computed(() => Math.round(Math.min(1, Math.max(0, props.progress
         <span class="block text-xs text-gray-800 font-semibold dark:text-gray-100">{{ sub }}</span>
       </div>
     </div>
+    <!-- Pas de <button> imbriqué dans la carte : un span à rôle bouton, clavier compris. -->
+    <span
+      v-if="travelLabel"
+      v-tooltip="travelLabel"
+      role="button"
+      tabindex="0"
+      class="away-travel pointer-events-auto absolute right-1.5 top-1/2 size-9 flex cursor-pointer items-center justify-center border-2 rounded-full bg-white shadow -translate-y-1/2 dark:bg-gray-900"
+      :class="colors.plate"
+      :aria-label="travelLabel"
+      data-testid="away-travel"
+      @click.stop="emit('travel')"
+      @keydown.enter.space.stop.prevent="emit('travel')"
+    >
+      <span class="i-mdi:map-marker-right h-5 w-5" aria-hidden="true" />
+    </span>
   </div>
 </template>
 

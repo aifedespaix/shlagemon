@@ -3,10 +3,13 @@ import { defineStore } from 'pinia'
 import { kingBoxTiers, lootTiers } from '~/data/lootbox/tiers'
 import { savageZones } from '~/data/zones/savages'
 import { villageZones } from '~/data/zones/villages'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
 import { dayKey } from '~/utils/dayKey'
 import { diamondsPerKing, dollarsPerWin, SHLAGPUR_PER_MINUTE } from '~/utils/lootEconomy'
 import { floorIndexes } from '~/utils/lootFloor'
 import { rollBox } from '~/utils/lootRoll'
+import { openAction } from '~/utils/notificationActions'
 
 /**
  * Boîtes de récompense (loot boxes). Voir `docs/lootbox.md`.
@@ -51,6 +54,18 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       key,
       at: Date.now(),
     })
+    // Journal line only (level 0): the feature that gives the box already shows it.
+    // The shortcut opens the loot box manager.
+    if (source !== 'debug') {
+      const { t } = i18n.global
+      toast(t('stores.lootBox.granted', {
+        tier: t(`components.lootbox.tier.${tier}`),
+      }), {
+        category: 'money',
+        level: 0,
+        action: openAction('lootbox'),
+      })
+    }
     return id
   }
 
@@ -169,11 +184,12 @@ export const useLootBoxStore = defineStore('lootBox', () => {
 
   /**
    * Ouvre toutes les boîtes en attente d'un coup, sans animation individuelle.
+   * @param ids Limite l'ouverture à ces boîtes (par défaut : toutes).
    * @returns Le détail par boîte, ou `null` s'il n'y en avait aucune.
    */
-  function openAll(rng: () => number = Math.random): LootOpening[] | null {
+  function openAll(rng: () => number = Math.random, ids?: string[]): LootOpening[] | null {
     const done: LootOpening[] = []
-    for (const box of [...pending.value]) {
+    for (const box of pending.value.filter(b => !ids || ids.includes(b.id))) {
       // Contexte recalculé à chaque boîte : un anneau tiré ne peut pas ressortir.
       const gifts = open(box.id, rng, buildContext())
       if (gifts)

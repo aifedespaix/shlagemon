@@ -1,4 +1,5 @@
-import type { NotificationCategory, NotificationEntry, NotificationInput, NotificationLevel } from '~/type/notification'
+import type { ItemCategory } from '~/type/item'
+import type { NotificationCategory, NotificationEntry, NotificationInput, NotificationLevel, NotificationPanelTarget } from '~/type/notification'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { addEntry, RIGHT_DEFAULT_RATIO, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO, toastDuration } from '~/utils/notifications'
@@ -237,7 +238,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
     replace({ ...entry, read: true })
     clearToasts()
     if (action.kind === 'open')
-      return openPanel(action.target)
+      return openPanel(action.target, action.tab)
     const ok = useKingShortcutStore().goTo(action.zoneId)
     if (!ok) {
       push({
@@ -253,8 +254,20 @@ export const useNotificationsStore = defineStore('notifications', () => {
     return ok
   }
 
-  function openPanel(target: 'inventory' | 'achievements' | 'dex' | 'map'): boolean {
+  function openPanel(target: NotificationPanelTarget, tab?: string): boolean {
+    if (target === 'lootbox') {
+      if (isMobile.value)
+        toggleSheet(false)
+      useLootBoxManagerStore().open()
+      return true
+    }
     const layout = useLayoutStore()
+    if (target === 'inventory' && tab) {
+      // Show the right tab: the search would hide it, so it is cleared.
+      const filter = useInventoryFilterStore()
+      filter.search = ''
+      filter.category = tab as ItemCategory
+    }
     if (isMobile.value) {
       toggleSheet(false)
       if (target === 'map')

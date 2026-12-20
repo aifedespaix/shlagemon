@@ -1363,7 +1363,6 @@ components:
         utility: Utilitaire
         activable: Activable
         battle: Combat
-        boxes: Boîtes
       equip: Vous avez équipé la {item}
       noResults: Aucun résultat
       clearSearch: Effacer la recherche
@@ -3527,13 +3526,17 @@ components:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamants
         shlagpur: Shlagpurs
-    Inbox:
-      title: Boîtes à ouvrir
-      box: '{tier}'
+    Button:
+      some: '{n} loot box à ouvrir'
+      none: Mes loot boxes
+    Manager:
+      title: Mes loot boxes
+      summary: '{n} boîte(s) à ouvrir, les plus rares en premier.'
       open: Ouvrir
-      replay: Revoir la dernière ouverture
+      openGroup: Ouvrir les {n}
       openAll: Tout ouvrir ({n})
-      empty: Aucune boîte à ouvrir
+      replay: Revoir la dernière ouverture
+      empty: Aucune boîte à ouvrir pour l'instant.
     OpenModal:
       rank: Niveau {n} sur 4
       next: Ouvrir la suivante ({n})
@@ -8109,6 +8112,8 @@ stores:
     emptyMany: 'Plus de potions ({list}) : en attente de stock.'
   laboratoryExpedition:
     ready: '{count} expédition(s) du laboratoire de retour !'
+  lootBox:
+    granted: 'Loot box à ouvrir : {tier}'
   notifications:
     travelBlocked: Impossible de voyager pour l'instant.
     action:
@@ -8118,6 +8123,7 @@ stores:
         achievements: Voir les succès
         dex: Voir dans le Shlagédex
         map: Ouvrir la carte
+        lootbox: Ouvrir mes loot boxes
   fatigue:
     exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Un tour « Au Veau Couché » lui ferait du bien."
     rested: '{name} a bien dormi et reprend du service.'

@@ -21,7 +21,7 @@ export type NotificationLevel = 0 | 1 | 2
 export const NOTIFICATION_LEVELS = [0, 1, 2] as const satisfies readonly NotificationLevel[]
 
 /** Panels a shortcut can open. */
-export type NotificationPanelTarget = 'inventory' | 'achievements' | 'dex' | 'map'
+export type NotificationPanelTarget = 'inventory' | 'achievements' | 'dex' | 'map' | 'lootbox'
 
 /** Shortcut attached to a notification. */
 export type NotificationAction
@@ -34,6 +34,8 @@ export type NotificationAction
   | {
     kind: 'open'
     target: NotificationPanelTarget
+    /** Inventory only: item category tab to show (the search is cleared). */
+    tab?: string
     label: string
   }
 

@@ -56,11 +56,14 @@ export function travelToZoneAction(zoneId: string): NotificationAction | undefin
   }
 }
 
-/** Shortcut that opens a panel (inventory, achievements, dex or map). */
-export function openAction(target: NotificationPanelTarget): NotificationAction {
+/** Shortcut that opens a panel (inventory, achievements, dex, map or the loot box manager), on a given inventory tab if any. */
+export function openAction(target: NotificationPanelTarget, tab?: string): NotificationAction {
   return {
     kind: 'open',
     target,
+    ...(tab
+      ? { tab }
+      : {}),
     label: i18n.global.t(`stores.notifications.action.open.${target}`),
   }
 }

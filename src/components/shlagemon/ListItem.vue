@@ -5,9 +5,11 @@ import type { DexSort } from '~/stores/dexFilter'
 import type { WearableItem } from '~/type/item'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp as multiExpItem, odorElixir } from '~/data/items'
+import { toast } from '~/modules/toast'
 import { xpForLevel } from '~/utils/dexFactory'
 import { EXHAUSTION_MS, exhaustionRemainingMs, FATIGUE_MAX, FATIGUE_REST_PER_MIN, fatigueOf, formatRemaining, REST_SPEEDUP } from '~/utils/fatigue'
 import { implantTotal } from '~/utils/implants'
+import { travelAction } from '~/utils/notificationActions'
 
 const _props = defineProps({
   mon: { type: Object as PropType<DexShlagemon>, required: true },
@@ -96,6 +98,28 @@ const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string
   }
   return null
 })
+
+/**
+ * Voyage vers le village où récupérer le Shlagémon : activité terminée (labo, dojo,
+ * élevage) ou repos à l'auberge. Absent tant qu'il travaille.
+ */
+const POI_BY_ACTIVITY = { expedition: 'laboratory', dojo: 'dojo', breeding: 'breeding' } as const
+const travel = computed(() => {
+  const mon = _props.mon
+  if (mon.resting)
+    return travelAction('restHome') ?? null
+  const a = activity.value
+  if (!a?.ready || !(a.kind in POI_BY_ACTIVITY))
+    return null
+  return travelAction(POI_BY_ACTIVITY[a.kind as keyof typeof POI_BY_ACTIVITY]) ?? null
+})
+function onTravel() {
+  const target = travel.value
+  if (!target || target.kind !== 'travel')
+    return
+  if (!useKingShortcutStore().goTo(target.zoneId))
+    toast(t('stores.notifications.travelBlocked'), { category: 'system', level: 0, pop: true })
+}
 
 const AWAY_BORDERS: Record<AwayKind, string> = {
   activity: '!border-sky-600 dark:!border-sky-400',
@@ -269,7 +293,7 @@ function onActivate() {
     @contextmenu.stop.prevent="onActivate"
     @keydown.enter.space.prevent="() => emit('click')"
   >
-    <ShlagemonAwayOverlay v-if="away" v-bind="away" />
+    <ShlagemonAwayOverlay v-if="away" v-bind="away" :travel-label="travel?.label" @travel="onTravel" />
     <!-- Barre d'XP plate, en retrait des bordures pour ne pas se confondre avec elles -->
     <div
       class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 h-1 overflow-hidden rounded-full bg-violet-500/20 dark:bg-white/15"
@@ -462,7 +486,7 @@ function onActivate() {
     >
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
-    <ShlagemonAwayOverlay v-if="away" v-bind="away" />
+    <ShlagemonAwayOverlay v-if="away" v-bind="away" :travel-label="travel?.label" @travel="onTravel" />
   </button>
 </template>
 

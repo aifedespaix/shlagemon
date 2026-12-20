@@ -7,6 +7,7 @@ fr:
       achievements: Voir les succès
       dex: Voir dans le Shlagédex
       map: Ouvrir la carte
+      lootbox: Ouvrir mes loot boxes
 en:
   travelBlocked: Can't travel right now.
   action:
@@ -16,3 +17,4 @@ en:
       achievements: See achievements
       dex: See in the Shlagédex
       map: Open the map
+      lootbox: Open my loot boxes

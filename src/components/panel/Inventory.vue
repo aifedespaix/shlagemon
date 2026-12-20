@@ -16,7 +16,6 @@ import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
-import LootboxInbox from '../lootbox/Inbox.vue'
 
 const inventory = useInventoryStore()
 const lootBox = useLootBoxStore()
@@ -79,23 +78,11 @@ const categoryOptions = [
 
 const isTrainerBattle = computed(() => panel.current === 'trainerBattle')
 
-/** Catégorie à part : les loot boxes en attente (pas des objets d'inventaire). */
-const boxesOption = {
-  label: t('components.panel.Inventory.category.boxes'),
-  value: 'boites',
-  icon: 'i-carbon-gift',
-} as const
-
 const availableCategories = computed(() =>
   [
-    ...(lootBox.count || lootBox.lastOpening
-      ? [boxesOption]
-      : []),
     ...categoryOptions,
   ]
     .filter((opt) => {
-      if (opt.value === 'boites')
-        return true
       if (isTrainerBattle.value && opt.value === 'battle')
         return true
       return inventory.list.some(entry => entry.item.category === opt.value)
@@ -106,7 +93,7 @@ const availableCategories = computed(() =>
         icon: opt.icon,
       },
       value: opt.value,
-      disabled: isTrainerBattle.value && opt.value !== 'battle' && opt.value !== 'boites',
+      disabled: isTrainerBattle.value && opt.value !== 'battle',
     })),
 )
 
@@ -114,7 +101,7 @@ const activeTab = ref(0)
 const categories = computed(() => availableCategories.value)
 
 const newItemCountByCategory = computed(() => {
-  const counts: Partial<Record<ItemCategory | 'boites', number>> = { boites: lootBox.count }
+  const counts: Partial<Record<ItemCategory, number>> = {}
   for (const { item } of inventory.list) {
     if (!usage.used[item.id] && item.category)
       counts[item.category] = (counts[item.category] || 0) + 1
@@ -127,10 +114,8 @@ const listClass = computed(() => filter.view === 'grid'
   ? 'grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5 content-start'
   : 'flex flex-col gap-1')
 
-const tabComponents = new Map<ItemCategory | 'all' | 'boites', Component>()
-function getTabComponent(category: ItemCategory | 'all' | 'boites') {
-  if (category === 'boites')
-    return LootboxInbox
+const tabComponents = new Map<ItemCategory | 'all', Component>()
+function getTabComponent(category: ItemCategory | 'all') {
   if (tabComponents.has(category))
     return tabComponents.get(category)!
   const comp = defineComponent({
@@ -177,8 +162,7 @@ const tabs = computed(() =>
       highlight: count > 0,
       badge: count,
       markAllSeen: () => {
-        if (cat.value !== 'boites')
-          markCategoryUsed(cat.value)
+        markCategoryUsed(cat.value)
       },
       disabled: cat.disabled,
       tooltip: cat.label.text,
@@ -214,7 +198,7 @@ watch(isTrainerBattle, (val) => {
     filter.category = 'battle'
 }, { immediate: true })
 
-function getList(category: ItemCategory | 'all' | 'boites') {
+function getList(category: ItemCategory | 'all') {
   return computed(() => {
     let list = inventory.list.slice()
     if (category !== 'all')
@@ -369,6 +353,7 @@ function onUse(item: Item) {
         >
           <div :class="filter.dimUnusable ? 'i-carbon-view-off' : 'i-carbon-view'" aria-hidden="true" />
         </button>
+        <LootboxButton v-if="lootBox.count || lootBox.lastOpening" />
         <BoostChip />
       </template>
     </UiListToolbar>

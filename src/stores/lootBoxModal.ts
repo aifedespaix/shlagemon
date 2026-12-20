@@ -23,9 +23,9 @@ export const useLootBoxModalStore = defineStore('lootBoxModal', () => {
     return true
   }
 
-  /** Ouvre toutes les boîtes en attente d'un coup et montre le récapitulatif. */
-  function openAll() {
-    if (!useLootBoxStore().openAll())
+  /** Ouvre toutes les boîtes en attente (ou celles de `ids`) d'un coup et montre le récapitulatif. */
+  function openAll(ids?: string[]) {
+    if (!useLootBoxStore().openAll(Math.random, ids))
       return
     batch.value = true
     boxId.value = null

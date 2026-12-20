@@ -14,7 +14,6 @@ fr:
     utility: Utilitaire
     activable: Activable
     battle: Combat
-    boxes: Boîtes
   equip: 'Vous avez équipé la {item}'
 en:
   search: Search
@@ -32,5 +31,4 @@ en:
     utility: Utility
     activable: Activable
     battle: Battle
-    boxes: Boxes
   equip: 'You equipped the {item}'

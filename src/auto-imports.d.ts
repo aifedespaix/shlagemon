@@ -341,6 +341,7 @@ declare global {
   const useLocaleRedirect: typeof import('./composables/useLocaleRedirect').useLocaleRedirect
   const useLocaleStore: typeof import('./stores/locale').useLocaleStore
   const useLoginCalendarStore: typeof import('./stores/loginCalendar').useLoginCalendarStore
+  const useLootBoxManagerStore: typeof import('./stores/lootBoxManager').useLootBoxManagerStore
   const useLootBoxModalStore: typeof import('./stores/lootBoxModal').useLootBoxModalStore
   const useLootBoxStore: typeof import('./stores/lootBox').useLootBoxStore
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
@@ -1026,6 +1027,7 @@ declare module 'vue' {
     readonly useLocaleRedirect: UnwrapRef<typeof import('./composables/useLocaleRedirect')['useLocaleRedirect']>
     readonly useLocaleStore: UnwrapRef<typeof import('./stores/locale')['useLocaleStore']>
     readonly useLoginCalendarStore: UnwrapRef<typeof import('./stores/loginCalendar')['useLoginCalendarStore']>
+    readonly useLootBoxManagerStore: UnwrapRef<typeof import('./stores/lootBoxManager')['useLootBoxManagerStore']>
     readonly useLootBoxModalStore: UnwrapRef<typeof import('./stores/lootBoxModal')['useLootBoxModalStore']>
     readonly useLootBoxStore: UnwrapRef<typeof import('./stores/lootBox')['useLootBoxStore']>
     readonly useMagicKeys: UnwrapRef<typeof import('@vueuse/core')['useMagicKeys']>

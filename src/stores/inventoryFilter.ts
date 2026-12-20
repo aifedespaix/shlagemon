@@ -7,7 +7,7 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
   const search = ref('')
   const sortBy = ref<InventorySort>('name')
   const sortAsc = ref(true)
-  const category = ref<ItemCategory | 'all' | 'boites'>('all')
+  const category = ref<ItemCategory | 'all'>('all')
   /** Présentation : lignes ou tuiles (comme le Shlagédex, mais réglage propre). */
   const view = useLocalStorage<'list' | 'grid'>('inventoryView', 'list')
   /** Griser les objets inutilisables (sinon ils restent cliquables, seule l'action est bloquée). */
