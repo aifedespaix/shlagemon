@@ -46,6 +46,7 @@ export function useBackNavigation() {
       storyDialog: dialog.isDialogVisible,
       flyout: !!layout.flyout,
       mapOpen: layout.mapOpen,
+      mapCard: !!back.topOverMap,
       sheetOpen: layout.sheetOpen,
       expandedTool: !!layout.expanded,
       layer: !!back.top,
@@ -94,7 +95,10 @@ export function useBackNavigation() {
         layout.collapse()
         break
       case 'layer':
-        back.top?.onBack()
+        // Over the map, the card answers; otherwise the top registered layer.
+        ;(layout.mapOpen && back.topOverMap
+          ? back.topOverMap
+          : back.top)?.onBack()
         break
       case 'leave-activity':
         leaveActivity()

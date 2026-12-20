@@ -11,13 +11,14 @@ import type { MaybeRefOrGetter } from 'vue'
  *
  * @param onBack - What « back » does for this screen.
  * @param active - Whether the layer answers (default: as long as the component lives).
+ * @param options - `overMap`: the layer sits over the map and is closed before it.
  */
-export function useBackLayer(onBack: () => void, active: MaybeRefOrGetter<boolean> = true): void {
+export function useBackLayer(onBack: () => void, active: MaybeRefOrGetter<boolean> = true, options: { overMap?: boolean } = {}): void {
   const back = useBackNavigationStore()
   const id = Symbol('back-layer')
   watch(() => toValue(active), (on) => {
     if (on)
-      back.register({ id, onBack })
+      back.register({ id, onBack, overMap: options.overMap })
     else
       back.unregister(id)
   }, { immediate: true })

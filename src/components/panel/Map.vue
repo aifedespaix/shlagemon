@@ -26,7 +26,7 @@ const preview = ref<{ id: ZoneId, html: string, locked: boolean } | null>(null)
 // « Back » (mobile gesture, Escape) closes the zone card first, then the map.
 useBackLayer(() => {
   preview.value = null
-}, () => !!preview.value)
+}, () => !!preview.value, { overMap: true })
 
 // --- Browsing from card to card (arrows, ← →, swipe) : the wild zones in level order.
 const dex = useShlagedexStore()

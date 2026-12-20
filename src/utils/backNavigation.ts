@@ -15,6 +15,8 @@ export interface BackContext {
   flyout: boolean
   /** The map replaces the scene. */
   mapOpen: boolean
+  /** A card over the map (zone or village sheet) is open: closed before the map. */
+  mapCard: boolean
   /** Mobile: a tool floats over the scene as a bottom sheet. */
   sheetOpen: boolean
   /** A tool panel is enlarged. */
@@ -59,7 +61,7 @@ export function resolveBack(ctx: BackContext): BackAction {
   if (ctx.flyout)
     return 'close-flyout'
   if (ctx.mapOpen)
-    return 'close-map'
+    return ctx.mapCard ? 'layer' : 'close-map'
   if (ctx.sheetOpen)
     return 'close-sheet'
   if (ctx.expandedTool)

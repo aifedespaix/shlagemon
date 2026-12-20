@@ -27,6 +27,7 @@ import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDE_WIDTH, 
 
 const { t } = useI18n()
 const layout = useLayoutStore()
+const back = useBackNavigationStore()
 const lockStore = useFeatureLockStore()
 const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
@@ -400,6 +401,11 @@ function toolStyle(tool: ToolPanelId): CSSProperties {
 function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
   if (event.key === 'Escape' && (tool === 'map' || (isMobile.value && layout.sheetOpen))) {
     event.stopPropagation()
+    // A card over the map closes first.
+    if (tool === 'map' && back.topOverMap) {
+      back.topOverMap.onBack()
+      return
+    }
     closeAction(tool)?.()
     return
   }
@@ -549,6 +555,10 @@ useEventListener('keydown', (event) => {
     return
   // Escape closes the map wherever the focus is (the panel's own keydown only hears it from inside).
   if (event.key === 'Escape' && layout.mapOpen && !document.querySelector('[role="dialog"], dialog[open]')) {
+    if (back.topOverMap) {
+      back.topOverMap.onBack()
+      return
+    }
     layout.closeMap()
     return
   }

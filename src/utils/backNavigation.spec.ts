@@ -8,6 +8,7 @@ function ctx(overrides: Partial<BackContext> = {}): BackContext {
     storyDialog: false,
     flyout: false,
     mapOpen: false,
+    mapCard: false,
     sheetOpen: false,
     expandedTool: false,
     layer: false,
@@ -21,6 +22,11 @@ function ctx(overrides: Partial<BackContext> = {}): BackContext {
 }
 
 describe('resolveBack', () => {
+  it('closes the card over the map before the map', () => {
+    expect(resolveBack(ctx({ mapOpen: true, mapCard: true }))).toBe('layer')
+    expect(resolveBack(ctx({ mapOpen: true }))).toBe('close-map')
+  })
+
   it('asks for confirmation only in a wild zone with nothing open', () => {
     expect(resolveBack(ctx())).toBe('confirm-quit')
   })

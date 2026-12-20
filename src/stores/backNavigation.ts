@@ -5,6 +5,8 @@ export interface BackLayer {
   id: symbol
   /** Runs when « back » reaches this layer: close, step back, or ask for confirmation. */
   onBack: () => void
+  /** Lives on top of the map (a card over it): « back » closes it before the map itself. */
+  overMap?: boolean
 }
 
 /** State of the « back » handling: the layers that answer it, and the quit confirmation. */
@@ -28,7 +30,11 @@ export const useBackNavigationStore = defineStore('backNavigation', () => {
   /** Top-most registered layer, `null` when none. */
   const top = computed<BackLayer | null>(() => layers.value[layers.value.length - 1] ?? null)
 
+  /** Top-most layer sitting over the map, `null` when none. */
+  const topOverMap = computed<BackLayer | null>(() => [...layers.value].reverse().find(l => l.overMap) ?? null)
+
   return {
+    topOverMap,
     confirmOpen,
     layers,
     top,
