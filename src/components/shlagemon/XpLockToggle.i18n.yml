@@ -1,0 +1,8 @@
+fr:
+  label: Bloquer l'expérience
+  on: Niveau figé, ne gagne plus d'XP
+  off: Gagne de l'XP normalement
+en:
+  label: Lock experience
+  on: Level frozen, gains no XP
+  off: Gains XP as usual

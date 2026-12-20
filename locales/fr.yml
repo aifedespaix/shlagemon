@@ -2382,6 +2382,10 @@ components:
       resting: Au repos · fatigue {n} %
       exhausted: Épuisé · encore {time}
       restingExhausted: Au repos · épuisé, encore {time}
+    XpLockToggle:
+      label: Bloquer l'expérience
+      on: Niveau figé, ne gagne plus d'XP
+      off: Gagne de l'XP normalement
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -2531,6 +2535,18 @@ components:
       fach: Fach'Hour
       fachTitle: "La Fach'Hour : les Shlagémons de ce type rapportent le double de Schlags purs et apparaissent plus souvent. Elle change chaque heure."
       fachMin: '{n} min'
+    FavoriteLeaveModal:
+      title: Quel principal garder ?
+      text: "{current} était imposé dans la zone que tu quittes. Reprendre {origin}, ton principal d'avant, ou garder {current} ?"
+      keep: Garder {name}
+      restore: Reprendre {name}
+    FavoritePicker:
+      title: Prédilection
+      none: Principal par défaut
+      pick: Choisir
+      change: Changer
+      clear: Retirer la prédilection
+      modalTitle: Shlagémon de prédilection de cette zone
   pwa:
     InstallBanner:
       title: Installer l’application ?
@@ -2615,6 +2631,7 @@ components:
         principal: Principal, a sa propre XP
         exhausted: Épuisé, ne gagne rien
         tooLow: Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)
+        locked: XP bloquée, ne gagne rien
       rule: XP seulement à moins de {gap} niveaux sous le principal.
       ruleNow: (niv. {lvl} → min. niv. {min})
     Badges:

@@ -1,0 +1,10 @@
+fr:
+  title: Quel principal garder ?
+  text: '{current} était imposé dans la zone que tu quittes. Reprendre {origin}, ton principal d''avant, ou garder {current} ?'
+  keep: Garder {name}
+  restore: Reprendre {name}
+en:
+  title: Which main to keep?
+  text: '{current} was set for the zone you are leaving. Take back {origin}, your previous main, or keep {current}?'
+  keep: Keep {name}
+  restore: Take back {name}

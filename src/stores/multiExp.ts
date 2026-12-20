@@ -128,10 +128,12 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    * ne reçoit plus rien, et un Shlagémon à plus de 30 niveaux sous le principal
    * est trop faible pour profiter de ce que l'autre apprend.
    */
-  function status(mon: DexShlagemon): 'gains' | 'principal' | 'exhausted' | 'tooLow' {
+  function status(mon: DexShlagemon): 'gains' | 'principal' | 'exhausted' | 'tooLow' | 'locked' {
     const principal = dex.activeShlagemon
     if (principal?.id === mon.id)
       return 'principal'
+    if (mon.xpLocked)
+      return 'locked'
     return multiExpBlock(mon, principal?.lvl ?? 0, fatigue.now) ?? 'gains'
   }
 
@@ -202,7 +204,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     if (!unlocked.value || dex.activeShlagemon?.id === next.id)
       return { loses, gains }
     for (const mon of members.value) {
-      if (mon.id === next.id)
+      if (mon.id === next.id || mon.xpLocked)
         continue
       const was = status(mon) === 'gains'
       const will = multiExpBlock(mon, next.lvl, fatigue.now) === null

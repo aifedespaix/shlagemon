@@ -1,0 +1,14 @@
+fr:
+  title: Prédilection
+  none: Principal par défaut
+  pick: Choisir
+  change: Changer
+  clear: Retirer la prédilection
+  modalTitle: Shlagémon de prédilection de cette zone
+en:
+  title: Favourite
+  none: Default main
+  pick: Choose
+  change: Change
+  clear: Remove the favourite
+  modalTitle: Favourite Shlagemon for this zone

@@ -2375,6 +2375,10 @@ components:
       resting: Resting · fatigue {n}%
       exhausted: Exhausted · {time} left
       restingExhausted: Resting · exhausted, {time} left
+    XpLockToggle:
+      label: Lock experience
+      on: Level frozen, gains no XP
+      off: Gains XP as usual
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -2524,6 +2528,18 @@ components:
       fach: Fach'Hour
       fachTitle: "The Fach'Hour: Shlagemons of this type give double Pure Schlags and appear more often. It changes every hour."
       fachMin: '{n} min'
+    FavoriteLeaveModal:
+      title: Which main to keep?
+      text: '{current} was set for the zone you are leaving. Take back {origin}, your previous main, or keep {current}?'
+      keep: Keep {name}
+      restore: Take back {name}
+    FavoritePicker:
+      title: Favourite
+      none: Default main
+      pick: Choose
+      change: Change
+      clear: Remove the favourite
+      modalTitle: Favourite Shlagemon for this zone
   pwa:
     InstallBanner:
       title: Install the app?
@@ -2608,6 +2624,7 @@ components:
         principal: Main, has its own XP
         exhausted: Exhausted, gains nothing
         tooLow: Too weak, gains nothing (over {gap} levels below the main)
+        locked: XP locked, gains nothing
       rule: XP only within {gap} levels below the main.
       ruleNow: (lvl {lvl} → min. lvl {min})
     Badges:

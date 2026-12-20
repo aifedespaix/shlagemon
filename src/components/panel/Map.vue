@@ -103,6 +103,7 @@ useResizeObserver(root, ([entry]) => {
       <!-- One click shows the zone; this button goes there (double click / right click / long press skip it). -->
       <div v-if="preview && !travel.active" class="zone-card" role="dialog" :aria-label="t('components.panel.Map.zoneInfo')">
         <div class="zone-card__info" v-html="preview.html" />
+        <ZoneFavoritePicker v-if="!preview.locked" :zone-id="preview.id" />
         <div v-if="!preview.locked" class="zone-card__foot">
           <span class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
           <button

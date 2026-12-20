@@ -693,6 +693,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     // Concentré d'expérience de Slip Road : rien ne rentre pendant 24 h.
     if (mon.xpFrozenUntil && Date.now() < mon.xpFrozenUntil)
       return 0
+    // XP bloquée par le joueur (case de la fiche) : aucun gain, d'où que vienne l'XP.
+    if (mon.xpLocked)
+      return 0
     const bonus = wearableBonus(mon.heldItemId, 'xp')
     if (bonus)
       amount = Math.round(amount * (1 + bonus / 100))

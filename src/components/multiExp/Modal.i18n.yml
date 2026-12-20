@@ -9,6 +9,7 @@ fr:
     gains: Gagne de l'XP
     principal: Principal, a sa propre XP
     exhausted: Épuisé, ne gagne rien
+    locked: XP bloquée, ne gagne rien
     tooLow: 'Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)'
   rule: 'XP seulement à moins de {gap} niveaux sous le principal.'
   ruleNow: '(niv. {lvl} → min. niv. {min})'
@@ -46,6 +47,7 @@ en:
     gains: Gains XP
     principal: Main, has its own XP
     exhausted: Exhausted, gains nothing
+    locked: XP locked, gains nothing
     tooLow: 'Too weak, gains nothing (over {gap} levels below the main)'
   rule: 'XP only within {gap} levels below the main.'
   ruleNow: '(lvl {lvl} → min. lvl {min})'

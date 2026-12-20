@@ -804,6 +804,7 @@ useEventListener('keydown', (event) => {
     <InventoryWearableItemModal />
     <MultiExpModal />
     <MultiExpPrincipalChangeModal />
+    <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />
     <InventoryOdorElixirEffect />
     <LoginCalendarModal />

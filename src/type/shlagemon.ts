@@ -143,4 +143,6 @@ export interface DexShlagemon extends Stats {
   sabotage?: { attack?: boolean, defense?: boolean }
   /** Ne gagne aucune expérience jusqu'à cet horodatage (ms), arnaque de Slip Road. */
   xpFrozenUntil?: number
+  /** XP bloquée par le joueur : le niveau ne bouge plus (utile comme principal d'une zone). */
+  xpLocked?: boolean
 }

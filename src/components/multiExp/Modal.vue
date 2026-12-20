@@ -56,6 +56,7 @@ const STATUS_ICON = {
   principal: 'i-carbon:star-filled',
   exhausted: 'i-mdi:sleep-off',
   tooLow: 'i-carbon:arrow-down',
+  locked: 'i-carbon:locked',
 } as const
 
 const memberIds = computed(() => store.members.map(m => m.id))
@@ -298,6 +299,9 @@ function onPick(mon: DexShlagemon) {
 }
 .status-tooLow {
   color: rgb(180 83 9);
+}
+.status-locked {
+  color: rgb(107 114 128);
 }
 .dark .status-gains {
   color: rgb(110 231 183);
