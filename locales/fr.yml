@@ -1770,7 +1770,7 @@ components:
       intro:
         first: "Approchez, approchez. Ici, c'est le bureau de change le plus honnête de Paume : on vous prend 5 % à l'entrée, 15 % à la sortie, et on vous le dit. Le reste, c'est du hasard. Bernard Tapi-Vert, patron, flambeur, et accessoirement bienfaiteur de votre portefeuille."
         again: Re-bonjour. Les jetons n'ont pas d'odeur, mais les vôtres sentent la chance.
-        cta: Voir le guichet
+        cta: Entrer dans le hall
       outro: Revenez quand vous aurez de nouveau des Shlagédiamants à ne plus savoir qu'en faire.
       chips: jetons
       chipsAria: '{n} jetons'
@@ -1781,6 +1781,8 @@ components:
         roulette: Roulette
         slots: Machines
         blackjack: Blackjack
+        tarot: Tarot
+        poker: Poker
       disclaimer: "Jetons fictifs, aucun argent réel. La maison gagne en moyenne : ici, on vous le dit. Jouez avec modération, c'est un jeu de Shlagémons."
       quips:
         welcome:
@@ -1806,6 +1808,11 @@ components:
           '1': Change effectué. Les frais sont pour la lumière des machines.
           '2': Voilà vos jetons. Ils sont tièdes, ils viennent de la machine à laver.
           '3': Un plaisir de faire affaire. Même à 5 %.
+      hall: Hall
+      live:
+        tarot: Tarot en cours, dépôt {n}
+        poker: Poker en cours, tapis {n}
+        blackjack: Blackjack en cours, mise {n}
     Emmosuce:
       title: Émmosüce
       exit: Quitter la casse
@@ -4036,6 +4043,206 @@ components:
       leverLabel: 'Tirer la manivelle (mise : {n} jetons)'
       leverTip: 'Tire la manivelle : {n} jetons'
       pullHint: Tire la manivelle pour miser {n} jetons
+    Tarot:
+      you: Toi
+      youTag: Le héros
+      hiddenCard: Carte cachée
+      excuse: Excuse
+      trumpName: Atout {n}
+      cardName: '{rank} de {suit}'
+      rank:
+        '11': V
+        '12': C
+        '13': D
+        '14': R
+      rankLong:
+        '11': Valet
+        '12': Cavalier
+        '13': Dame
+        '14': Roi
+      suit:
+        h: cœur
+        d: carreau
+        s: pique
+        c: trèfle
+      bidName:
+        '0': Passe
+        '1': Petite
+        '2': Garde
+        '3': Garde sans
+        '4': Garde contre
+      taker: Preneur
+      ally: Allié
+      allySecret: Allié secret
+      redeal: Tout le monde passe. On redistribue.
+      contract: '{who} prend : {bid}.'
+      contractYou: 'Tu prends : {bid}.'
+      calledYou: Tu appelles le roi de {suit}.
+      called: '{who} appelle le roi de {suit}.'
+      allyRevealed: "{who} était l'allié du preneur !"
+      pitch: "Tarot à cinq avec appel du roi, contre quatre personnages tirés au sort. Le preneur appelle un roi : son détenteur devient son allié, sans que personne le sache avant qu'il le joue."
+      reroll: Changer d'adversaires
+      stake: Enjeu
+      depositInfo: Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat, jamais plus de ±{cap}.
+      deal: Distribuer (−{n} jetons)
+      noChips: 'Il faut {n} jetons : aller au guichet'
+      noChipsShort: Aller au guichet
+      rulesLink: Règles du tarot
+      rulesTitle: Règles du tarot à cinq
+      rule1: "78 cartes : 4 couleurs de 14, 21 atouts et l'excuse. Chacun reçoit 15 cartes, 3 vont au chien."
+      rule2: 'Enchères : Passe, Petite (×1), Garde (×2), Garde sans le chien (×4), Garde contre le chien (×6). Chaque enchère doit dépasser la précédente. Si tout le monde passe, on redistribue.'
+      rule3: Le preneur voit le chien, le prend, puis écarte 3 cartes (ni roi, ni bout, ni atout tant qu'il peut faire autrement). Sans le chien, il ne le voit pas.
+      rule4: Le preneur appelle un roi. Son détenteur est son allié, révélé seulement quand il joue ce roi. Si le preneur a le roi lui-même, il joue seul.
+      rule5: Il faut fournir la couleur demandée, sinon couper à l'atout (et surmonter si possible), sinon jeter ce qu'on veut. L'excuse se joue quand on veut et ne gagne jamais le pli.
+      rule6: 'Les 3 bouts (petit, 21, excuse) font baisser les points à atteindre : 56, 51, 41 ou 36. Rois 4,5, dames 3,5, cavaliers 2,5, valets 1,5.'
+      rule7: Le contrat vaut (25 + points d'écart ± 10 si petit au bout) × le multiplicateur, payé par chaque adversaire. Seul, le preneur touche quatre fois.
+      rule8: "Pas de poignée ni de chelem ici. Le dépôt est de 4 × l'enjeu : tu ne perds ni ne gagnes jamais plus. Quitter en cours de donne fait perdre le dépôt."
+      trick: Levée {n}/15
+      deal0: Enchères
+      lastTrick: Dernier pli
+      dog: Chien
+      strength: "Ta main : force {n}, {pts} points d'honneur."
+      discardGo: Écarter ces 3 cartes ({n}/3)
+      kingOf: Roi de {suit}
+      kingMine: tu l'as (jeu seul)
+      kingNot: tu ne l'as pas
+      pickOne: Touche une carte
+      playIt: Jouer cette carte
+      won: 'Gagné : +{n} jetons'
+      lost: 'Perdu : −{n} jetons'
+      even: Égalité
+      res:
+        contract: '{who} avait pris : {bid}.'
+        ally: 'Allié du preneur : {who}.'
+        solo: Le preneur jouait seul.
+        points: Le camp du preneur fait {pts} points avec {oudlers} bout(s) ; il en fallait {needed}.
+        made: Contrat rempli de {n} points.
+        failed: Contrat chuté de {n} points.
+        petitFor: Petit au bout pour le preneur.
+        petitAgainst: Petit au bout pour la défense.
+        back: Tu récupères {n} jetons (dépôt {deposit}).
+      abandon: Abandonner
+      abandonTitle: Abandonner la donne ?
+      abandonText: "Tu perds ton dépôt de {n} jetons. Pour faire une pause sans rien perdre, reviens simplement au hall : la donne t'attend."
+      stay: Rester
+      abandonGo: Abandonner
+      leaveTable: Quitter la table
+      again: Rejouer
+      hint:
+        bidYou: À toi d'annoncer.
+        bidOther: '{who} réfléchit…'
+        discard: Choisis 3 cartes à écarter ({n}/3). Les cartes bleues viennent du chien.
+        callYou: 'Appelle un roi : son détenteur sera ton allié.'
+        callOther: '{who} choisit son allié…'
+        playYou: À toi de jouer. Touche une carte, puis touche-la encore pour la poser.
+        playOther: Au tour de {who}…
+      style:
+        serre: Prudent
+        agressif: Agressif
+        bluffeur: Bluffeur
+        joueur: Joueur
+    Poker:
+      you: Toi
+      youTag: Le héros
+      hiddenCard: Carte cachée
+      cardName: '{rank} de {suit}'
+      out: Éliminé
+      folded: Couché
+      act:
+        fold: Couché
+        check: Parole
+        call: Suit
+        raise: Relance
+        allin: Tapis
+      cat:
+        highCard: Carte haute
+        pair: Paire
+        twoPair: Double paire
+        trips: Brelan
+        straight: Suite
+        flush: Couleur
+        fullHouse: Full
+        quads: Carré
+        straightFlush: Quinte flush
+      pitch: "Texas hold'em à cinq contre quatre personnages tirés au sort. Ils bluffent, relancent et commentent : à toi de lire leurs phrases… ou de ne pas t'y fier."
+      buyIn: Tapis de départ
+      buyInInfo: Blinds {small}/{big}. La partie s'arrête quand ton tapis est vide ou atteint {cap}.
+      sit: S'asseoir (−{n} jetons)
+      noChips: 'Il faut {n} jetons : aller au guichet'
+      noChipsShort: Aller au guichet
+      rulesLink: Règles du poker
+      rulesTitle: Règles du poker
+      rule1: 'Chacun reçoit 2 cartes privées. Cinq cartes communes sont posées en trois temps : flop (3), turn (1), river (1).'
+      rule2: "À chaque tour de mise : Parole (si personne n'a misé), Suivre, Relancer, Tapis ou Se coucher. Se coucher quand on peut parler gratuitement n'est pas proposé."
+      rule3: "La meilleure main de 5 cartes parmi 7 gagne : quinte flush, carré, full, couleur, suite, brelan, double paire, paire, carte haute. L'as compte aussi comme 1 dans A-2-3-4-5."
+      rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
+      rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
+      rule6: La maison prélève {pct} % de chaque pot gagné.
+      rule7: Le tapis de départ est retiré quand tu t'assois. Tu repars avec ton tapis, plafonné à {cap} fois la mise de départ.
+      rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
+      handNo: Main {n} · blinds {small}/{big}
+      standUp: Se lever
+      pot: 'Pot : {n}'
+      potRaise: Pot
+      check: Parole
+      call: Suivre {n}
+      raise: Relancer
+      fold: Se coucher
+      allIn: Tapis
+      allInConfirm: Sûr ? ({n})
+      back: Retour
+      raiseTo: Relancer à {n}
+      waiting: Au tour de {who}…
+      handWon: 'Main gagnée : +{n}'
+      handLost: 'Main perdue : −{n}'
+      handEven: Main nulle
+      everyoneFolded: "{who} remporte le pot : tout le monde s'est couché."
+      rake: 'Commission du patron : {n} ({pct} %).'
+      nextHand: Main suivante
+      over:
+        bust: Tu n'as plus de jetons à la table.
+        cap: Tu as triplé ton tapis, la maison arrête la partie.
+        alone: Plus personne à la table, tu as tout raflé.
+        quit: Tu t'es levé de table.
+      overBack: Tu repars avec {n} jetons (tapis de départ {buyIn}).
+      leaveTable: Quitter la table
+      again: Rejouer
+      leaveTitle: Se lever de table ?
+      leaveText: Tu repars avec ton tapis de {n} jetons. La main en cours est perdue.
+      stay: Rester
+      standUpConfirm: Me lever
+    Hall:
+      sign: Casino de Paume
+      tagline: Ici, la chance a du mal à sortir
+      resume: Reprendre la partie
+      skill: Jeux d'adresse
+      luck: Jeux de hasard
+      services: Services
+      new: Nouveau
+      needs: '{n} jetons minimum'
+      tarot:
+        name: Tarot
+        line: À cinq, avec appel du roi. Trouve ton allié.
+        stakes: Enjeu 5 à 50
+      poker:
+        name: Poker
+        line: Texas hold'em. Bluffe, relance, lis leurs phrases.
+        stakes: Tapis 20 à 250
+      roulette:
+        name: Roulette
+        stakes: Jusqu'à 200
+      slots:
+        name: Machines
+        stakes: Dès 5
+      blackjack:
+        name: Blackjack
+        stakes: 5 à 250
+      counter:
+        name: Guichet
+        line: Change tes monnaies en jetons
+      boxes:
+        name: Boîtes
+        line: 3 par jour, contre jetons
   emmosuce:
     DonationModal:
       title: Choisir mes dons
@@ -7815,3 +8022,342 @@ common:
   max: Max
   eggOf: Œuf de {name}
   eggUnknown: Œuf mystère
+utils:
+  casino:
+    lines:
+      marcon:
+        poker:
+          raise:
+            '1': Je relance. En même temps, vous pouvez traverser la rue pour trouver un autre jeton.
+            '2': 'Je suis un premier de cordée : je monte la mise, vous suivrez ou pas.'
+            '3': Relance disruptive. Je vous laisse digérer.
+          call:
+            '1': Je suis. Par pur esprit de dialogue.
+            '2': Je vois votre mise, et je la trouve un peu timide.
+            '3': Je suis, parce qu'il faut savoir investir.
+          check:
+            '1': Parole. Je réfléchis à une réforme.
+            '2': Je checke. Le moment n'est pas aux annonces.
+          fold:
+            '1': Je me couche. C'est une décision courageuse, vous verrez.
+            '2': Je passe. Je referai ça en mieux au prochain tour.
+            '3': Je jette. Les résultats sont là, ils arrivent plus tard.
+          allin:
+            '1': Tout sur la table. Je prends mes responsabilités. Vous, vous prenez la caisse.
+            '2': Tapis. En marche, comme on dit.
+          win:
+            '1': Vous voyez, ça marche. Il suffit d'y croire et d'avoir de meilleures cartes.
+            '2': Le pot est à moi. Ruissellement garanti, un jour.
+            '3': Victoire. Je ne méprise personne, je constate.
+          lose:
+            '1': Les cartes ont mal communiqué. Je ferai de la pédagogie.
+            '2': Perdu. Mais je suis un modèle de résilience.
+            '3': Je salue votre main. Elle ne durera pas.
+          tell:
+            '1': Ça va être très clair, très simple, très fluide.
+            '2': Je ne bluffe jamais, je pose un cadre.
+        tarot:
+          pass:
+            '1': Je passe. Ce n'est pas le bon moment pour une grande réforme.
+            '2': Pas pour moi. En même temps, pas pour vous non plus.
+          take:
+            '1': Je prends. Il fallait quelqu'un pour porter le pays.
+            '2': Garde. Je prends la responsabilité, vous prenez les points.
+          win:
+            '1': Contrat rempli. Je n'en attendais pas moins de moi.
+          lose:
+            '1': Chute du contrat. Ça s'appelle une pause dans la réforme.
+      donaldTrompe:
+        poker:
+          raise:
+            '1': Je relance, et c'est énorme, Sir. Le plus énorme que vous verrez.
+            '2': Cette mise, personne n'en a jamais fait une aussi belle. Les gens pleurent.
+            '3': Je relance, et c'est le Mexique qui paye.
+          call:
+            '1': Je suis. Très bon suivi, le meilleur suivi, tout le monde le dit.
+            '2': Je vois. C'est une mise triste, mais je la vois.
+            '3': Je suis. Fake news, ces cartes que vous avez.
+          check:
+            '1': Parole. Je garde mon énergie, je suis très en forme.
+            '2': Je checke. Ce n'est pas de la faiblesse, c'est du génie.
+          fold:
+            '1': Je me couche, mais c'est truqué, ce tirage. Truqué !
+            '2': Je passe. Personne n'a jamais mieux passé que moi.
+            '3': Je jette ma main. Les cartes sont corrompues, je vérifierai.
+          allin:
+            '1': Tapis ! Un tapis magnifique, le plus beau, avec un mur autour.
+            '2': Tout ! Je mise tout, et le Mexique payera la différence.
+          win:
+            '1': Je gagne, évidemment. Je gagne tellement que vous allez en avoir marre de gagner. Enfin, de me regarder gagner.
+            '2': Le pot, c'est moi. Un pot énorme, on a beaucoup de pot.
+            '3': Victoire historique. Les médias n'en parleront pas, fake news.
+          lose:
+            '1': Perdu ? Non. Volé. Je demande un recomptage des cartes.
+            '2': Cette main, personne n'aurait pu la gagner. Sauf vous, ce qui est suspect.
+            '3': Je perds, mais en vrai j'ai gagné. Faites vos recherches.
+          tell:
+            '1': Croyez-moi, j'ai une main énorme. Énorme.
+            '2': Je n'ai jamais bluffé de ma vie, demandez à mes avocats.
+        tarot:
+          pass:
+            '1': Je passe. Les enchères sont truquées, de toute façon.
+            '2': Pas de contrat. Je garde mes forces pour le meilleur contrat.
+          take:
+            '1': Je prends. Ça va être un contrat énorme, le plus gros.
+            '2': Garde ! Et ce sont vos points qui payeront.
+          win:
+            '1': Contrat rempli, évidemment. Un score historique, tout le monde le dit.
+          lose:
+            '1': Contrat chuté ? Fake news. Je demande un recomptage des levées.
+      vladimirPutain:
+        poker:
+          raise:
+            '1': Je relance. C'est une opération spéciale, rien de plus.
+            '2': Je monte la mise. Un rapprochement de jetons, disons.
+            '3': Relance. Votre mise a l'air fragile, comme certaines fenêtres.
+          call:
+            '1': Je suis. Pour l'instant, je ne vois aucune raison de m'étendre.
+            '2': Je suis. Un référendum a eu lieu, il dit que je suis.
+            '3': Je vois votre mise. Elle est maintenant sous ma protection.
+          check:
+            '1': Parole. Je regarde par la fenêtre, tranquillement.
+            '2': Je checke. Vous n'avez rien entendu de moi.
+          fold:
+            '1': Je me couche. Un repli stratégique, jamais une défaite.
+            '2': Je passe. Mes cartes se sont retirées par elles-mêmes.
+            '3': Je jette. Les cartes sont revenues à leur position initiale.
+          allin:
+            '1': Tapis. Je ne fais que sécuriser mes frontières.
+            '2': Tout. C'est une opération spéciale, elle sera brève.
+          win:
+            '1': 'Le pot revient à ses habitants naturels : moi.'
+            '2': Je gagne. Je n'envahis personne, je libère votre tapis.
+            '3': Victoire. Vous pouvez parler de pot, mais pas de guerre.
+          lose:
+            '1': Perdu. Je n'ai jamais perdu, c'était une pause tactique.
+            '2': Je donne le pot. Pour cette fois. Prenez garde aux balcons.
+            '3': Vous avez gagné. Je vous souhaite un bon hiver.
+          tell:
+            '1': Aucun mouvement de troupes, croyez-moi.
+            '2': Je suis très calme. Très, très calme.
+        tarot:
+          pass:
+            '1': Je passe. Pas d'annexion ce soir.
+            '2': Pas de contrat. J'observe, comme toujours.
+          take:
+            '1': Je prends. Opération spéciale en cours, ne faites pas de bruit.
+            '2': Garde. Le chien rejoint son territoire historique.
+          win:
+            '1': Contrat rempli. Le référendum est favorable.
+          lose:
+            '1': Contrat chuté. Un repli stratégique, rien d'autre.
+      marineLahaine:
+        poker:
+          raise:
+            '1': Je relance. C'est une question de priorité nationale.
+            '2': Je monte la mise, par bon sens, comme tout le monde.
+            '3': Relance. Je raccompagne simplement votre mise vers la sortie.
+          call:
+            '1': Je suis. Dans un esprit tout à fait apaisé.
+            '2': Je suis, mais seulement les jetons de souche.
+            '3': Je vois. Je ne suis pas contre les mises, je suis pour les bonnes.
+          check:
+            '1': Parole. Je préfère le dialogue, calmement.
+            '2': Je checke. Il n'y a aucun sujet.
+          fold:
+            '1': Je me couche. Ce n'est pas un recul, c'est une dédiabolisation.
+            '2': Je passe. Je ne dirai rien de plus sur ce tirage.
+            '3': Je jette ma main. Ça n'a jamais été mon programme.
+          allin:
+            '1': Tapis. Un tapis ferme, mais humain, bien sûr.
+            '2': Tout. Je protège mon capital des mises étrangères.
+          win:
+            '1': Je gagne. Les Français attendaient un pot de bon sens.
+            '2': Le pot m'est revenu. Il n'y avait pas d'autre option raisonnable.
+            '3': Victoire. Mon chat est ravi, lui aussi.
+          lose:
+            '1': Perdu. Je ne vois pas le problème, je souris.
+            '2': Vous gagnez ce pot. Je ne le contesterai pas, je ne conteste jamais.
+            '3': Je perds. Mais mon parti, lui, ne change pas de nom.
+          tell:
+            '1': Je suis très sereine. Très, très sereine.
+            '2': Je ne bluffe pas, je clarifie.
+        tarot:
+          pass:
+            '1': Je passe. Cette enchère n'est pas de priorité.
+            '2': Pas de contrat. Je ne suis pas sectaire, pourtant.
+          take:
+            '1': Je prends. Pour les Français de ma table.
+            '2': Garde. J'appellerai un roi de souche, évidemment.
+          win:
+            '1': Contrat rempli. C'était évident, c'était du bon sens.
+          lose:
+            '1': Contrat chuté. Je n'en fais pas un drame, j'en fais un communiqué.
+      glandhi:
+        poker:
+          raise:
+            '1': Je suis paix, je suis amour. Je relance de vingt jetons.
+            '2': Le vrai pouvoir est dans la douceur. Je relance doucement. Très doucement.
+            '3': Je relance. La non-violence n'interdit pas d'être très, très ferme.
+          call:
+            '1': Je suis, dans la sérénité la plus parfaite.
+            '2': Je suis. Rien ne me trouble, rien, RIEN.
+            '3': Je vois. Soyez le changement que vous voulez voir au tapis.
+          check:
+            '1': Parole. Je médite sur le pot.
+            '2': Je checke. Respirez avec moi. Inspirez. Expirez.
+          fold:
+            '1': Je me couche. La paix avant tout. Surtout avant vous.
+            '2': Je passe, sans haine. Un peu de haine, mais sans.
+            '3': Je jette ma main. Je pardonne ces cartes. Elles ne le méritent pas.
+          allin:
+            '1': Tapis. Même un sage peut miser tout, et il le fait en souriant. En souriant.
+            '2': Tout. Je ne ressens aucun attachement. Rendez-moi mes jetons.
+          win:
+            '1': La non-violence a gagné. Vous, c'est votre faute.
+            '2': Je gagne ce pot avec humilité. Une humilité exemplaire, vous noterez.
+            '3': Victoire. Je suis tellement en paix que je pourrais gifler quelqu'un.
+          lose:
+            '1': Je perds avec sérénité. Je vais juste frapper cette chaise, doucement.
+            '2': Perdu. Tout est illusion. Surtout votre main.
+            '3': Vous gagnez. Je vous bénis. Je vous BÉNIS, j'ai dit.
+          tell:
+            '1': Je suis calme. Je suis calme. Je suis calme.
+            '2': Les jetons ne sont que des cailloux. Des cailloux que je veux.
+        tarot:
+          pass:
+            '1': Je passe. La paix passe avant les contrats.
+            '2': Pas de contrat. L'attachement est la source de la souffrance.
+          take:
+            '1': Je prends. Dans la paix. Dans la paix. DANS LA PAIX.
+            '2': Garde. Chaque point que je prends est une leçon.
+          win:
+            '1': Contrat rempli. La sagesse a fini par triompher de votre agressivité.
+          lose:
+            '1': Contrat chuté. Je suis en paix. Je suis en paix. Passez-moi le sel, que je le jette.
+      labbeBiere:
+        poker:
+          raise:
+            '1': Mon enfant, je relance. Que le Seigneur bénisse vos jetons, et que je les récupère.
+            '2': Je relance, mes frères. La charité commence par la caisse des autres.
+            '3': Relance. Dieu voit tout, sauf ce que je fais en ce moment.
+          call:
+            '1': Je suis, mon enfant. Allez en paix, mais pas avant que j'aie vu votre main.
+            '2': Je suis. Les voies du pot sont impénétrables.
+            '3': Je vois. Donnez à César ce qui est à César, et le reste à moi.
+          check:
+            '1': Parole. Prions un instant, c'est mieux pour mes cartes.
+            '2': Je checke. Que cette table soit un lieu de partage. Surtout de votre argent.
+          fold:
+            '1': 'Je me couche, mon enfant. Offrez cela aux plus démunis : moi.'
+            '2': Je passe. Il y a plus de joie à donner qu'à recevoir, paraît-il.
+            '3': Je jette ma main. Pardonnez-lui, car elle ne sait pas ce qu'elle vaut.
+          allin:
+            '1': Tapis, mes frères. Il faut avoir la foi, et un bon crédit.
+            '2': Tout. Je donne tout aux pauvres. Et je suis le pauvre.
+          win:
+            '1': Le pot est béni. Et il est à moi, c'est la même chose.
+            '2': Je gagne, mon enfant. Le Seigneur donne, et il donne surtout à ceux qui trichent un peu.
+            '3': Victoire. Je distribuerai ces jetons aux plus démunis, dès que j'en trouverai.
+          lose:
+            '1': Je perds, mon enfant. C'est une épreuve. Surtout pour ma caisse.
+            '2': Perdu. Que le Seigneur vous pardonne cette main. Moi je ne la pardonne pas.
+            '3': Vous gagnez. Je vous bénis. Je vous bénis très fort. Trop fort.
+          tell:
+            '1': Mon enfant, ma conscience est très, très tranquille.
+            '2': Que la paix soit avec vous, et avec mon esprit, qui a une très bonne main.
+        tarot:
+          pass:
+            '1': Je passe, mon enfant. Il faut savoir s'effacer devant plus pauvre que soi.
+            '2': Pas de contrat. Je vous le dis, ceux qui passent seront récompensés. En théorie.
+          take:
+            '1': Je prends, mes frères. Le chien me sera confié, comme un orphelin.
+            '2': Garde. Que le Seigneur éclaire mon écart, et pas celui des autres.
+          win:
+            '1': Contrat rempli. C'est un miracle. Je dis ça par modestie.
+          lose:
+            '1': Contrat chuté. Je prierai pour mes cartes. Et pour mon alibi.
+      patrickBalkanaille:
+        poker:
+          raise:
+            '1': Je relance, mon petit. Entre nous, c'est ma femme qui paie.
+            '2': Relance. Chez moi, on appelle ça une façon d'écouter.
+            '3': Je monte. Pas de papiers, pas de souci, tout est au nom de ma femme.
+          call:
+            '1': Je suis, mon petit. C'est cadeau, la mise des autres.
+            '2': Je vois. Ma femme dit que je vois toujours trop tard.
+            '3': Je suis. Une petite mise de plus ou de moins, ça ne se voit pas dans la déclaration.
+          check:
+            '1': Parole. Je fume mon cigare, vous réfléchissez.
+            '2': Je checke, mon petit. Rien à déclarer.
+          fold:
+            '1': Je me couche. De toute façon j'ai une villa à Marrakech pour ça.
+            '2': Je passe. Ma comptabilité me dit que c'est mieux.
+            '3': Je jette. Je ne laisse jamais de traces, vous noterez.
+          allin:
+            '1': Tapis ! Sur le compte de ma femme, comme toujours.
+            '2': Tout, mon petit. Les jetons sont à Monaco, de toute façon.
+          win:
+            '1': "Je gagne. Comme dit ma femme : je n'ai jamais rien su."
+            '2': Le pot est à moi. Je le déclare, et je l'oublie aussitôt.
+            '3': Victoire, mon petit. On fête ça, c'est vous qui payez.
+          lose:
+            '1': "Je perds. Qu'on se rassure : tout est au nom de ma femme."
+            '2': Perdu. J'envoie quelqu'un compter ça pour moi.
+            '3': Vous gagnez. Je ne vous déteste pas, je vous inscris juste au registre.
+          tell:
+            '1': Entre nous, j'ai un très bon jeu. Entre nous.
+            '2': Je suis un homme honnête, mon petit. Ça se voit à la chemise.
+        tarot:
+          pass:
+            '1': Je passe, mon petit. Je préfère jouer en famille, au nom de ma femme.
+            '2': Pas de contrat. Je garde mes liquidités à l'étranger.
+          take:
+            '1': Je prends. Entre nous, le chien, je l'ai déjà vu.
+            '2': Garde, mon petit. Et j'appelle un roi, il est en Suisse.
+          win:
+            '1': Contrat rempli. Je n'ai rien fait de mal, c'est ma femme qui jouait.
+          lose:
+            '1': Contrat chuté. Je me suis perdu dans la paperasse.
+      elizabethHomeless:
+        poker:
+          raise:
+            '1': Je relance. Une seule goutte de mise suffit à tout révolutionner.
+            '2': Relance disruptive™. Vous n'avez jamais vu un pot grossir aussi vite.
+            '3': Je monte la mise. C'est exponentiel, croyez-moi, j'ai un PowerPoint.
+          call:
+            '1': Je suis. Les tests sont prometteurs, enfin ils le seront.
+            '2': Je vois. C'est un excellent MVP, votre mise.
+            '3': Je suis. Je pivote vers le call, c'est un nouveau marché.
+          check:
+            '1': Parole. Je lève des fonds, vous pouvez attendre.
+            '2': Je checke. Mon laboratoire est confidentiel.
+          fold:
+            '1': Je me couche. Le produit n'est pas encore prêt pour ce marché.
+            '2': Je passe. Une seule goutte de malchance, et tout s'effondre.
+            '3': Je jette ma main. Je la réinventerai au prochain trimestre.
+          allin:
+            '1': Tapis. Tout est en jeu, y compris des fonds que je n'ai pas.
+            '2': Tout ! C'est mon tour de série A, mon pari de la décennie.
+          win:
+            '1': Je gagne. C'est validé, c'est scalable, c'est mon futur.
+            '2': Le pot ! Vous voyez, ça marche. Du moins, sur cet appareil.
+            '3': Victoire. Je vais lever vingt millions là-dessus.
+          lose:
+            '1': Perdu. Ce sont des résultats préliminaires, ne les partagez pas.
+            '2': Je perds. Mon équipe d'ingénieurs aura une explication.
+            '3': Vous gagnez. Veuillez signer ce NDA concernant ma défaite.
+          tell:
+            '1': C'est une technologie complètement nouvelle. Complètement.
+            '2': Je suis très transparente. Dans l'ensemble.
+        tarot:
+          pass:
+            '1': Je passe. Mon produit n'est pas assez mûr pour un contrat.
+            '2': Pas de contrat. Je préfère rester en phase de recherche.
+          take:
+            '1': Je prends. C'est une rupture technologique, vous verrez.
+            '2': Garde. J'ai levé des fonds pour cet écart.
+          win:
+            '1': Contrat rempli. Une validation clinique, enfin presque.
+          lose:
+            '1': Contrat chuté. Une dérive de calibration, rien de grave.

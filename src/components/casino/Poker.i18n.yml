@@ -1,0 +1,140 @@
+fr:
+  you: Toi
+  youTag: Le héros
+  hiddenCard: Carte cachée
+  cardName: '{rank} de {suit}'
+  out: Éliminé
+  folded: Couché
+  act:
+    fold: Couché
+    check: Parole
+    call: Suit
+    raise: Relance
+    allin: Tapis
+  cat:
+    highCard: Carte haute
+    pair: Paire
+    twoPair: Double paire
+    trips: Brelan
+    straight: Suite
+    flush: Couleur
+    fullHouse: Full
+    quads: Carré
+    straightFlush: Quinte flush
+  pitch: "Texas hold'em à cinq contre quatre personnages tirés au sort. Ils bluffent, relancent et commentent : à toi de lire leurs phrases… ou de ne pas t'y fier."
+  buyIn: Tapis de départ
+  buyInInfo: 'Blinds {small}/{big}. La partie s''arrête quand ton tapis est vide ou atteint {cap}.'
+  sit: 'S''asseoir (−{n} jetons)'
+  noChips: 'Il faut {n} jetons : aller au guichet'
+  noChipsShort: Aller au guichet
+  rulesLink: Règles du poker
+  rulesTitle: Règles du poker
+  rule1: 'Chacun reçoit 2 cartes privées. Cinq cartes communes sont posées en trois temps : flop (3), turn (1), river (1).'
+  rule2: 'À chaque tour de mise : Parole (si personne n''a misé), Suivre, Relancer, Tapis ou Se coucher. Se coucher quand on peut parler gratuitement n''est pas proposé.'
+  rule3: 'La meilleure main de 5 cartes parmi 7 gagne : quinte flush, carré, full, couleur, suite, brelan, double paire, paire, carte haute. L''as compte aussi comme 1 dans A-2-3-4-5.'
+  rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
+  rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
+  rule6: 'La maison prélève {pct} % de chaque pot gagné.'
+  rule7: 'Le tapis de départ est retiré quand tu t''assois. Tu repars avec ton tapis, plafonné à {cap} fois la mise de départ.'
+  rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
+  handNo: 'Main {n} · blinds {small}/{big}'
+  standUp: Se lever
+  pot: 'Pot : {n}'
+  potRaise: Pot
+  check: Parole
+  call: 'Suivre {n}'
+  raise: Relancer
+  fold: Se coucher
+  allIn: Tapis
+  allInConfirm: 'Sûr ? ({n})'
+  back: Retour
+  raiseTo: 'Relancer à {n}'
+  waiting: 'Au tour de {who}…'
+  handWon: 'Main gagnée : +{n}'
+  handLost: 'Main perdue : −{n}'
+  handEven: Main nulle
+  everyoneFolded: '{who} remporte le pot : tout le monde s''est couché.'
+  rake: 'Commission du patron : {n} ({pct} %).'
+  nextHand: Main suivante
+  over:
+    bust: "Tu n'as plus de jetons à la table."
+    cap: 'Tu as triplé ton tapis, la maison arrête la partie.'
+    alone: 'Plus personne à la table, tu as tout raflé.'
+    quit: "Tu t'es levé de table."
+  overBack: 'Tu repars avec {n} jetons (tapis de départ {buyIn}).'
+  leaveTable: Quitter la table
+  again: Rejouer
+  leaveTitle: Se lever de table ?
+  leaveText: 'Tu repars avec ton tapis de {n} jetons. La main en cours est perdue.'
+  stay: Rester
+  standUpConfirm: Me lever
+en:
+  you: You
+  youTag: The hero
+  hiddenCard: Hidden card
+  cardName: '{rank} of {suit}'
+  out: Out
+  folded: Folded
+  act:
+    fold: Folded
+    check: Check
+    call: Call
+    raise: Raise
+    allin: All in
+  cat:
+    highCard: High card
+    pair: Pair
+    twoPair: Two pair
+    trips: Three of a kind
+    straight: Straight
+    flush: Flush
+    fullHouse: Full house
+    quads: Four of a kind
+    straightFlush: Straight flush
+  pitch: "Five-player Texas hold'em against four randomly drawn characters. They bluff, raise and comment: read their lines… or don't trust them."
+  buyIn: Starting stack
+  buyInInfo: 'Blinds {small}/{big}. The game stops when your stack is empty or reaches {cap}.'
+  sit: 'Sit down (−{n} chips)'
+  noChips: 'You need {n} chips: go to the counter'
+  noChipsShort: Go to the counter
+  rulesLink: Poker rules
+  rulesTitle: Poker rules
+  rule1: 'Everyone gets 2 private cards. Five community cards are dealt in three steps: flop (3), turn (1), river (1).'
+  rule2: 'Each betting round: Check (if nobody bet), Call, Raise, All in or Fold. Folding when you can check for free is not offered.'
+  rule3: 'The best 5-card hand out of 7 wins: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The ace also counts as 1 in A-2-3-4-5.'
+  rule4: Blinds (small and big) are posted automatically and rotate with the D button.
+  rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
+  rule6: 'The house takes {pct}% of each pot won.'
+  rule7: 'Your starting stack is taken when you sit down. You leave with your stack, capped at {cap} times the starting stack.'
+  rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
+  handNo: 'Hand {n} · blinds {small}/{big}'
+  standUp: Stand up
+  pot: 'Pot: {n}'
+  potRaise: Pot
+  check: Check
+  call: 'Call {n}'
+  raise: Raise
+  fold: Fold
+  allIn: All in
+  allInConfirm: 'Sure? ({n})'
+  back: Back
+  raiseTo: 'Raise to {n}'
+  waiting: '{who} to act…'
+  handWon: 'Hand won: +{n}'
+  handLost: 'Hand lost: −{n}'
+  handEven: Split pot
+  everyoneFolded: '{who} takes the pot: everyone folded.'
+  rake: 'House commission: {n} ({pct}%).'
+  nextHand: Next hand
+  over:
+    bust: You have no chips left at the table.
+    cap: 'You tripled your stack, the house stops the game.'
+    alone: 'Nobody left at the table, you cleaned them out.'
+    quit: You stood up from the table.
+  overBack: 'You leave with {n} chips (starting stack {buyIn}).'
+  leaveTable: Leave the table
+  again: Play again
+  leaveTitle: Stand up from the table?
+  leaveText: 'You leave with your stack of {n} chips. The current hand is lost.'
+  stay: Stay
+  standUpConfirm: Stand up

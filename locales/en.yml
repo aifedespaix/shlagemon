@@ -1763,7 +1763,7 @@ components:
       intro:
         first: 'Step right up. This is the most honest currency exchange in Paume: we take 5% on the way in, 15% on the way out, and we tell you so. The rest is luck. Bernard Tapi-Vert, owner, high roller, and generous benefactor of your wallet.'
         again: Hello again. Chips have no smell, but yours reek of luck.
-        cta: See the counter
+        cta: Enter the hall
       outro: Come back when you have more Shlagiamonds than you know what to do with.
       chips: chips
       chipsAria: '{n} chips'
@@ -1774,6 +1774,8 @@ components:
         roulette: Roulette
         slots: Slots
         blackjack: Blackjack
+        tarot: Tarot
+        poker: Poker
       disclaimer: 'Play chips, no real money. The house wins on average: here, we tell you. Play in moderation, it is a Shlagémon game.'
       quips:
         welcome:
@@ -1799,6 +1801,11 @@ components:
           '1': Exchange done. The fees pay for the machine lights.
           '2': Here are your chips. They are warm, they come from the washing machine.
           '3': A pleasure doing business. Even at 5%.
+      hall: Hall
+      live:
+        tarot: Tarot in progress, deposit {n}
+        poker: Poker in progress, stack {n}
+        blackjack: Blackjack in progress, bet {n}
     Emmosuce:
       title: Émmosüce
       exit: Leave the scrapyard
@@ -4029,6 +4036,206 @@ components:
       leverLabel: 'Pull the lever (stake: {n} chips)'
       leverTip: 'Pull the lever: {n} chips'
       pullHint: Pull the lever to stake {n} chips
+    Tarot:
+      you: You
+      youTag: The hero
+      hiddenCard: Hidden card
+      excuse: Excuse
+      trumpName: Trump {n}
+      cardName: '{rank} of {suit}'
+      rank:
+        '11': J
+        '12': Kn
+        '13': Q
+        '14': K
+      rankLong:
+        '11': Jack
+        '12': Knight
+        '13': Queen
+        '14': King
+      suit:
+        h: hearts
+        d: diamonds
+        s: spades
+        c: clubs
+      bidName:
+        '0': Pass
+        '1': Small
+        '2': Guard
+        '3': Guard without
+        '4': Guard against
+      taker: Taker
+      ally: Ally
+      allySecret: Secret ally
+      redeal: Everybody passes. Redealing.
+      contract: '{who} takes it: {bid}.'
+      contractYou: 'You take it: {bid}.'
+      calledYou: You call the king of {suit}.
+      called: '{who} calls the king of {suit}.'
+      allyRevealed: "{who} was the taker's ally!"
+      pitch: 'Five-player French tarot with a called king, against four randomly drawn characters. The taker calls a king: its holder becomes the ally, and nobody knows until it is played.'
+      reroll: Change opponents
+      stake: Stake
+      depositInfo: A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result, never more than ±{cap}.
+      deal: Deal (−{n} chips)
+      noChips: 'You need {n} chips: go to the counter'
+      noChipsShort: Go to the counter
+      rulesLink: Tarot rules
+      rulesTitle: Five-player tarot rules
+      rule1: '78 cards: 4 suits of 14, 21 trumps and the excuse. Everyone gets 15 cards, 3 go to the dog.'
+      rule2: 'Bids: Pass, Small (×1), Guard (×2), Guard without the dog (×4), Guard against the dog (×6). Each bid must beat the previous one. If everybody passes, the cards are redealt.'
+      rule3: The taker sees the dog, takes it, then discards 3 cards (no king, oudler or trump unless there is no other choice). Without the dog, they never see it.
+      rule4: The taker calls a king. Its holder is the ally, revealed only when that king is played. If the taker holds the king, they play alone.
+      rule5: You must follow suit, otherwise trump (and overtrump if you can), otherwise discard anything. The excuse can be played any time and never wins the trick.
+      rule6: 'The 3 oudlers (1 of trumps, 21, excuse) lower the points needed: 56, 51, 41 or 36. Kings 4.5, queens 3.5, knights 2.5, jacks 1.5.'
+      rule7: The contract is worth (25 + point difference ± 10 for the last-trick 1) × the multiplier, paid by each opponent. Playing alone, the taker is paid four times.
+      rule8: 'No handfuls or slams here. The deposit is 4 × the stake: you never win or lose more. Leaving mid-deal forfeits the deposit.'
+      trick: Trick {n}/15
+      deal0: Bidding
+      lastTrick: Last trick
+      dog: Dog
+      strength: 'Your hand: strength {n}, {pts} honor points.'
+      discardGo: Discard these 3 cards ({n}/3)
+      kingOf: King of {suit}
+      kingMine: you hold it (solo)
+      kingNot: you don't hold it
+      pickOne: Tap a card
+      playIt: Play this card
+      won: 'Won: +{n} chips'
+      lost: 'Lost: −{n} chips'
+      even: Even
+      res:
+        contract: '{who} had taken: {bid}.'
+        ally: "The taker's ally: {who}."
+        solo: The taker played alone.
+        points: The taker's side makes {pts} points with {oudlers} oudler(s); {needed} were needed.
+        made: Contract made by {n} points.
+        failed: Contract failed by {n} points.
+        petitFor: Last-trick 1 for the taker.
+        petitAgainst: Last-trick 1 for the defence.
+        back: You get {n} chips back (deposit {deposit}).
+      abandon: Give up
+      abandonTitle: Give up this deal?
+      abandonText: 'You lose your deposit of {n} chips. To take a break without losing anything, just go back to the hall: the deal will wait.'
+      stay: Stay
+      abandonGo: Give up
+      leaveTable: Leave the table
+      again: Play again
+      hint:
+        bidYou: Your turn to bid.
+        bidOther: '{who} is thinking…'
+        discard: Pick 3 cards to discard ({n}/3). Blue cards come from the dog.
+        callYou: 'Call a king: its holder will be your ally.'
+        callOther: '{who} is choosing an ally…'
+        playYou: Your turn. Tap a card, then tap it again to play it.
+        playOther: '{who} to play…'
+      style:
+        serre: Cautious
+        agressif: Aggressive
+        bluffeur: Bluffer
+        joueur: Loose
+    Poker:
+      you: You
+      youTag: The hero
+      hiddenCard: Hidden card
+      cardName: '{rank} of {suit}'
+      out: Out
+      folded: Folded
+      act:
+        fold: Folded
+        check: Check
+        call: Call
+        raise: Raise
+        allin: All in
+      cat:
+        highCard: High card
+        pair: Pair
+        twoPair: Two pair
+        trips: Three of a kind
+        straight: Straight
+        flush: Flush
+        fullHouse: Full house
+        quads: Four of a kind
+        straightFlush: Straight flush
+      pitch: "Five-player Texas hold'em against four randomly drawn characters. They bluff, raise and comment: read their lines… or don't trust them."
+      buyIn: Starting stack
+      buyInInfo: Blinds {small}/{big}. The game stops when your stack is empty or reaches {cap}.
+      sit: Sit down (−{n} chips)
+      noChips: 'You need {n} chips: go to the counter'
+      noChipsShort: Go to the counter
+      rulesLink: Poker rules
+      rulesTitle: Poker rules
+      rule1: 'Everyone gets 2 private cards. Five community cards are dealt in three steps: flop (3), turn (1), river (1).'
+      rule2: 'Each betting round: Check (if nobody bet), Call, Raise, All in or Fold. Folding when you can check for free is not offered.'
+      rule3: 'The best 5-card hand out of 7 wins: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The ace also counts as 1 in A-2-3-4-5.'
+      rule4: Blinds (small and big) are posted automatically and rotate with the D button.
+      rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
+      rule6: The house takes {pct}% of each pot won.
+      rule7: Your starting stack is taken when you sit down. You leave with your stack, capped at {cap} times the starting stack.
+      rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
+      handNo: Hand {n} · blinds {small}/{big}
+      standUp: Stand up
+      pot: 'Pot: {n}'
+      potRaise: Pot
+      check: Check
+      call: Call {n}
+      raise: Raise
+      fold: Fold
+      allIn: All in
+      allInConfirm: Sure? ({n})
+      back: Back
+      raiseTo: Raise to {n}
+      waiting: '{who} to act…'
+      handWon: 'Hand won: +{n}'
+      handLost: 'Hand lost: −{n}'
+      handEven: Split pot
+      everyoneFolded: '{who} takes the pot: everyone folded.'
+      rake: 'House commission: {n} ({pct}%).'
+      nextHand: Next hand
+      over:
+        bust: You have no chips left at the table.
+        cap: You tripled your stack, the house stops the game.
+        alone: Nobody left at the table, you cleaned them out.
+        quit: You stood up from the table.
+      overBack: You leave with {n} chips (starting stack {buyIn}).
+      leaveTable: Leave the table
+      again: Play again
+      leaveTitle: Stand up from the table?
+      leaveText: You leave with your stack of {n} chips. The current hand is lost.
+      stay: Stay
+      standUpConfirm: Stand up
+    Hall:
+      sign: Paume Casino
+      tagline: Where luck struggles to get out
+      resume: Resume the game
+      skill: Games of skill
+      luck: Games of chance
+      services: Services
+      new: New
+      needs: '{n} chips minimum'
+      tarot:
+        name: Tarot
+        line: Five players, called king. Find your ally.
+        stakes: Stake 5 to 50
+      poker:
+        name: Poker
+        line: Texas hold'em. Bluff, raise, read their lines.
+        stakes: Stack 20 to 250
+      roulette:
+        name: Roulette
+        stakes: Up to 200
+      slots:
+        name: Slots
+        stakes: From 5
+      blackjack:
+        name: Blackjack
+        stakes: 5 to 250
+      counter:
+        name: Counter
+        line: Exchange your currencies for chips
+      boxes:
+        name: Boxes
+        line: 3 a day, for chips
   emmosuce:
     DonationModal:
       title: Choose my donations
@@ -7815,3 +8022,342 @@ common:
   max: Max
   eggOf: Egg of {name}
   eggUnknown: Mystery egg
+utils:
+  casino:
+    lines:
+      marcon:
+        poker:
+          raise:
+            '1': I'm raising. Meanwhile, you could just cross the street and find another chip.
+            '2': "I'm a first-of-the-rope: I raise, you follow or you don't."
+            '3': A disruptive raise. I'll let you digest it.
+          call:
+            '1': I call. Out of pure dialogue.
+            '2': I see your bet and I find it a bit shy.
+            '3': I call, because one must learn to invest.
+          check:
+            '1': Check. I'm thinking about a reform.
+            '2': I check. This is not the time for announcements.
+          fold:
+            '1': I fold. It's a courageous decision, you'll see.
+            '2': I pass. I'll do better next round.
+            '3': I toss it. Results are there, they just arrive later.
+          allin:
+            '1': Everything on the table. I take my responsibilities. You take the cash register.
+            '2': All in. En marche, as they say.
+          win:
+            '1': See, it works. You only have to believe, and hold better cards.
+            '2': The pot is mine. Trickle-down guaranteed, someday.
+            '3': Victory. I look down on nobody, I merely observe.
+          lose:
+            '1': The cards communicated badly. I'll do some teaching.
+            '2': Lost. But I'm a model of resilience.
+            '3': I salute your hand. It won't last.
+          tell:
+            '1': This will be very clear, very simple, very smooth.
+            '2': I never bluff, I set a framework.
+        tarot:
+          pass:
+            '1': I pass. It's not the moment for a great reform.
+            '2': Not for me. Meanwhile, not for you either.
+          take:
+            '1': I take it. Someone had to carry the country.
+            '2': Guard. I take the responsibility, you take the points.
+          win:
+            '1': Contract fulfilled. I expected no less from myself.
+          lose:
+            '1': Contract failed. It's called a pause in the reform.
+      donaldTrompe:
+        poker:
+          raise:
+            '1': I raise, and it's huge, Sir. The hugest you'll ever see.
+            '2': Nobody ever made a raise this beautiful. People are crying.
+            '3': I raise, and Mexico is paying for it.
+          call:
+            '1': I call. Great calling, the best calling, everybody says so.
+            '2': I see it. A sad bet, but I see it.
+            '3': I call. Fake news, those cards you have.
+          check:
+            '1': Check. I'm saving my energy, I'm in great shape.
+            '2': I check. That's not weakness, that's genius.
+          fold:
+            '1': I fold, but this deal is rigged. Rigged!
+            '2': I pass. Nobody has ever passed better than me.
+            '3': I toss my hand. The cards are corrupt, I'll look into it.
+          allin:
+            '1': All in! A magnificent all in, the most beautiful, with a wall around it.
+            '2': Everything! I bet it all, and Mexico will pay the difference.
+          win:
+            '1': I win, obviously. I win so much you'll get tired of winning. Well, of watching me win.
+            '2': The pot is me. A huge pot, we have a lot of pot.
+            '3': Historic victory. The media won't talk about it, fake news.
+          lose:
+            '1': Lost? No. Stolen. I demand a recount of the cards.
+            '2': Nobody could have won that hand. Except you, which is suspicious.
+            '3': I lose, but really I won. Do your research.
+          tell:
+            '1': Believe me, I have a huge hand. Huge.
+            '2': I've never bluffed in my life, ask my lawyers.
+        tarot:
+          pass:
+            '1': I pass. The bidding is rigged anyway.
+            '2': No contract. I'm saving myself for the best contract.
+          take:
+            '1': I take it. It's going to be a huge contract, the biggest.
+            '2': Guard! And your points will pay for it.
+          win:
+            '1': Contract fulfilled, obviously. A historic score, everybody says so.
+          lose:
+            '1': Contract failed? Fake news. I demand a recount of the tricks.
+      vladimirPutain:
+        poker:
+          raise:
+            '1': I raise. It's a special operation, nothing more.
+            '2': I raise the stakes. A rapprochement of chips, let's say.
+            '3': Raise. Your bet looks fragile, like certain windows.
+          call:
+            '1': I call. For now, I see no reason to expand.
+            '2': I call. A referendum was held, it says I call.
+            '3': I see your bet. It is now under my protection.
+          check:
+            '1': Check. I look out the window, calmly.
+            '2': I check. You heard nothing from me.
+          fold:
+            '1': I fold. A strategic withdrawal, never a defeat.
+            '2': I pass. My cards withdrew by themselves.
+            '3': I toss it. The cards returned to their initial position.
+          allin:
+            '1': All in. I'm only securing my borders.
+            '2': Everything. A special operation, it will be brief.
+          win:
+            '1': 'The pot returns to its natural inhabitants: me.'
+            '2': I win. I invade nobody, I liberate your stack.
+            '3': Victory. You may talk about pots, but not about war.
+          lose:
+            '1': Lost. I've never lost, it was a tactical pause.
+            '2': I give up the pot. This time. Mind your balconies.
+            '3': You won. I wish you a good winter.
+          tell:
+            '1': No troop movements, believe me.
+            '2': I am very calm. Very, very calm.
+        tarot:
+          pass:
+            '1': I pass. No annexation tonight.
+            '2': No contract. I observe, as always.
+          take:
+            '1': I take it. Special operation underway, keep quiet.
+            '2': Guard. The dog rejoins its historic territory.
+          win:
+            '1': Contract fulfilled. The referendum is favorable.
+          lose:
+            '1': Contract failed. A strategic withdrawal, nothing else.
+      marineLahaine:
+        poker:
+          raise:
+            '1': I raise. It's a matter of national priority.
+            '2': I raise the stakes, out of common sense, like everybody.
+            '3': Raise. I'm simply escorting your bet to the exit.
+          call:
+            '1': I call. In a perfectly calm spirit.
+            '2': I call, but only the native-born chips.
+            '3': I see. I'm not against bets, I'm for the good ones.
+          check:
+            '1': Check. I prefer dialogue, calmly.
+            '2': I check. There is no issue.
+          fold:
+            '1': I fold. It's not a retreat, it's a detoxification.
+            '2': I pass. I won't say more about this deal.
+            '3': I toss my hand. It was never my program.
+          allin:
+            '1': All in. A firm all in, but humane, of course.
+            '2': Everything. I protect my capital from foreign bets.
+          win:
+            '1': I win. The French were waiting for a common-sense pot.
+            '2': The pot came back to me. There was no other reasonable option.
+            '3': Victory. My cat is delighted, too.
+          lose:
+            '1': Lost. I don't see the problem, I'm smiling.
+            '2': You win this pot. I won't contest it, I never contest.
+            '3': I lose. But my party doesn't change its name.
+          tell:
+            '1': I am very serene. Very, very serene.
+            '2': I don't bluff, I clarify.
+        tarot:
+          pass:
+            '1': I pass. This bid is not a priority.
+            '2': No contract. I'm not sectarian, though.
+          take:
+            '1': I take it. For the French at my table.
+            '2': Guard. I'll call a native king, obviously.
+          win:
+            '1': Contract fulfilled. It was obvious, it was common sense.
+          lose:
+            '1': Contract failed. I'm not making a drama of it, I'm making a press release.
+      glandhi:
+        poker:
+          raise:
+            '1': I am peace, I am love. I raise by twenty chips.
+            '2': True power lies in gentleness. I raise gently. Very gently.
+            '3': I raise. Non-violence doesn't forbid being very, very firm.
+          call:
+            '1': I call, in perfect serenity.
+            '2': I call. Nothing disturbs me, nothing, NOTHING.
+            '3': I see. Be the change you want to see on the table.
+          check:
+            '1': Check. I meditate on the pot.
+            '2': I check. Breathe with me. In. Out.
+          fold:
+            '1': I fold. Peace above all. Especially before you.
+            '2': I pass, without hatred. A little hatred, but without.
+            '3': I toss my hand. I forgive these cards. They don't deserve it.
+          allin:
+            '1': All in. Even a sage can bet it all, and does it smiling. Smiling.
+            '2': Everything. I feel no attachment. Give me back my chips.
+          win:
+            '1': Non-violence won. As for you, it's your fault.
+            '2': I win this pot with humility. Exemplary humility, you'll note.
+            '3': Victory. I'm so at peace I could slap someone.
+          lose:
+            '1': I lose with serenity. I'm just going to hit this chair, gently.
+            '2': Lost. All is illusion. Especially your hand.
+            '3': You win. I bless you. I BLESS you, I said.
+          tell:
+            '1': I am calm. I am calm. I am calm.
+            '2': Chips are only pebbles. Pebbles that I want.
+        tarot:
+          pass:
+            '1': I pass. Peace comes before contracts.
+            '2': No contract. Attachment is the source of suffering.
+          take:
+            '1': I take it. In peace. In peace. IN PEACE.
+            '2': Guard. Every point I take is a lesson.
+          win:
+            '1': Contract fulfilled. Wisdom finally triumphed over your aggressiveness.
+          lose:
+            '1': Contract failed. I am at peace. I am at peace. Pass me the salt, so I can throw it.
+      labbeBiere:
+        poker:
+          raise:
+            '1': My child, I raise. May the Lord bless your chips, and may I collect them.
+            '2': I raise, brothers. Charity begins with other people's cashbox.
+            '3': Raise. God sees everything, except what I'm doing right now.
+          call:
+            '1': I call, my child. Go in peace, but not before I've seen your hand.
+            '2': I call. The ways of the pot are impenetrable.
+            '3': I see. Render unto Caesar what is Caesar's, and the rest to me.
+          check:
+            '1': Check. Let us pray a moment, it's better for my cards.
+            '2': I check. May this table be a place of sharing. Especially of your money.
+          fold:
+            '1': 'I fold, my child. Offer it to the poorest: me.'
+            '2': I pass. There is more joy in giving than receiving, they say.
+            '3': I toss my hand. Forgive it, for it knows not what it is worth.
+          allin:
+            '1': All in, brothers. One must have faith, and good credit.
+            '2': Everything. I give it all to the poor. And I am the poor.
+          win:
+            '1': The pot is blessed. And it's mine, it's the same thing.
+            '2': I win, my child. The Lord gives, and especially to those who cheat a little.
+            '3': Victory. I'll hand these chips to the neediest, as soon as I find one.
+          lose:
+            '1': I lose, my child. It's a trial. Especially for my cashbox.
+            '2': Lost. May the Lord forgive you this hand. I won't.
+            '3': You win. I bless you. I bless you very hard. Too hard.
+          tell:
+            '1': My child, my conscience is very, very quiet.
+            '2': Peace be with you, and with my spirit, which holds a very good hand.
+        tarot:
+          pass:
+            '1': I pass, my child. One must step aside for someone poorer than oneself.
+            '2': No contract. I tell you, those who pass will be rewarded. In theory.
+          take:
+            '1': I take it, brothers. The dog will be entrusted to me, like an orphan.
+            '2': Guard. May the Lord enlighten my discard, and not the others'.
+          win:
+            '1': Contract fulfilled. A miracle. I say that out of modesty.
+          lose:
+            '1': Contract failed. I'll pray for my cards. And for my alibi.
+      patrickBalkanaille:
+        poker:
+          raise:
+            '1': I raise, kiddo. Between us, my wife is paying.
+            '2': Raise. Where I come from, we call it a way of listening.
+            '3': I go up. No papers, no worries, everything's in my wife's name.
+          call:
+            '1': I call, kiddo. Other people's bets are a gift.
+            '2': I see. My wife says I always see too late.
+            '3': I call. A little bet more or less doesn't show on the tax return.
+          check:
+            '1': Check. I smoke my cigar, you think.
+            '2': I check, kiddo. Nothing to declare.
+          fold:
+            '1': I fold. Anyway I have a villa in Marrakech for that.
+            '2': I pass. My accounting says it's better.
+            '3': I toss it. I never leave traces, you'll notice.
+          allin:
+            '1': All in! On my wife's account, as always.
+            '2': Everything, kiddo. The chips are in Monaco anyway.
+          win:
+            '1': 'I win. As my wife says: I never knew anything.'
+            '2': The pot is mine. I declare it, and forget it right away.
+            '3': Victory, kiddo. We celebrate, you pay.
+          lose:
+            '1': "I lose. Rest assured: everything is in my wife's name."
+            '2': Lost. I'm sending someone to count that for me.
+            '3': You win. I don't hate you, I just add you to the register.
+          tell:
+            '1': Between us, I have a very good hand. Between us.
+            '2': I'm an honest man, kiddo. You can tell by the shirt.
+        tarot:
+          pass:
+            '1': I pass, kiddo. I prefer playing family, in my wife's name.
+            '2': No contract. I keep my cash abroad.
+          take:
+            '1': I take it. Between us, I've already seen the dog.
+            '2': Guard, kiddo. And I call a king, he's in Switzerland.
+          win:
+            '1': Contract fulfilled. I did nothing wrong, my wife was playing.
+          lose:
+            '1': Contract failed. I got lost in the paperwork.
+      elizabethHomeless:
+        poker:
+          raise:
+            '1': I raise. A single drop of bet is enough to revolutionize everything.
+            '2': A disruptive™ raise. You've never seen a pot grow this fast.
+            '3': I raise. It's exponential, trust me, I have a PowerPoint.
+          call:
+            '1': I call. Tests are promising, well, they will be.
+            '2': I see. Your bet is an excellent MVP.
+            '3': I call. I'm pivoting to calling, it's a new market.
+          check:
+            '1': Check. I'm raising funds, you can wait.
+            '2': I check. My laboratory is confidential.
+          fold:
+            '1': I fold. The product isn't ready for this market yet.
+            '2': I pass. One drop of bad luck and everything collapses.
+            '3': I toss my hand. I'll reinvent it next quarter.
+          allin:
+            '1': All in. Everything is at stake, including funds I don't have.
+            '2': Everything! It's my Series A, my bet of the decade.
+          win:
+            '1': I win. It's validated, it's scalable, it's my future.
+            '2': The pot! See, it works. At least, on this device.
+            '3': Victory. I'm going to raise twenty million on this.
+          lose:
+            '1': Lost. These are preliminary results, don't share them.
+            '2': I lose. My engineering team will have an explanation.
+            '3': You win. Please sign this NDA regarding my defeat.
+          tell:
+            '1': It's a completely new technology. Completely.
+            '2': I'm very transparent. Overall.
+        tarot:
+          pass:
+            '1': I pass. My product isn't mature enough for a contract.
+            '2': No contract. I prefer to stay in the research phase.
+          take:
+            '1': I take it. It's a technological breakthrough, you'll see.
+            '2': Guard. I raised funds for this discard.
+          win:
+            '1': Contract fulfilled. A clinical validation, well almost.
+          lose:
+            '1': Contract failed. A calibration drift, nothing serious.

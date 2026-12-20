@@ -55,3 +55,8 @@ Modèles :
 
 Aucune blague sur les victimes ni sur les actes eux-mêmes : on vise
 l'idolâtrie et l'omerta qui l'ont protégé.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : ton de sermon qui tourne mal en fin de phrase ; joueur large.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.

@@ -54,3 +54,8 @@ Modèles :
 
 Les jeunes femmes impliquées ne sont jamais la blague. On vise
 l'hypocrisie du saint.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : aphorismes de paix qui se fissurent d'un coup ; joueur serré.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.

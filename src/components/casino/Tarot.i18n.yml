@@ -1,0 +1,196 @@
+fr:
+  you: Toi
+  youTag: Le héros
+  hiddenCard: Carte cachée
+  excuse: Excuse
+  trumpName: 'Atout {n}'
+  cardName: '{rank} de {suit}'
+  rank:
+    '11': V
+    '12': C
+    '13': D
+    '14': R
+  rankLong:
+    '11': Valet
+    '12': Cavalier
+    '13': Dame
+    '14': Roi
+  suit:
+    h: cœur
+    d: carreau
+    s: pique
+    c: trèfle
+  bidName:
+    '0': Passe
+    '1': Petite
+    '2': Garde
+    '3': Garde sans
+    '4': Garde contre
+  taker: Preneur
+  ally: Allié
+  allySecret: Allié secret
+  redeal: Tout le monde passe. On redistribue.
+  contract: '{who} prend : {bid}.'
+  contractYou: 'Tu prends : {bid}.'
+  calledYou: 'Tu appelles le roi de {suit}.'
+  called: '{who} appelle le roi de {suit}.'
+  allyRevealed: '{who} était l''allié du preneur !'
+  pitch: "Tarot à cinq avec appel du roi, contre quatre personnages tirés au sort. Le preneur appelle un roi : son détenteur devient son allié, sans que personne le sache avant qu'il le joue."
+  reroll: "Changer d'adversaires"
+  stake: Enjeu
+  depositInfo: 'Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat, jamais plus de ±{cap}.'
+  deal: 'Distribuer (−{n} jetons)'
+  noChips: 'Il faut {n} jetons : aller au guichet'
+  noChipsShort: Aller au guichet
+  rulesLink: Règles du tarot
+  rulesTitle: Règles du tarot à cinq
+  rule1: '78 cartes : 4 couleurs de 14, 21 atouts et l''excuse. Chacun reçoit 15 cartes, 3 vont au chien.'
+  rule2: 'Enchères : Passe, Petite (×1), Garde (×2), Garde sans le chien (×4), Garde contre le chien (×6). Chaque enchère doit dépasser la précédente. Si tout le monde passe, on redistribue.'
+  rule3: 'Le preneur voit le chien, le prend, puis écarte 3 cartes (ni roi, ni bout, ni atout tant qu''il peut faire autrement). Sans le chien, il ne le voit pas.'
+  rule4: 'Le preneur appelle un roi. Son détenteur est son allié, révélé seulement quand il joue ce roi. Si le preneur a le roi lui-même, il joue seul.'
+  rule5: 'Il faut fournir la couleur demandée, sinon couper à l''atout (et surmonter si possible), sinon jeter ce qu''on veut. L''excuse se joue quand on veut et ne gagne jamais le pli.'
+  rule6: 'Les 3 bouts (petit, 21, excuse) font baisser les points à atteindre : 56, 51, 41 ou 36. Rois 4,5, dames 3,5, cavaliers 2,5, valets 1,5.'
+  rule7: 'Le contrat vaut (25 + points d''écart ± 10 si petit au bout) × le multiplicateur, payé par chaque adversaire. Seul, le preneur touche quatre fois.'
+  rule8: 'Pas de poignée ni de chelem ici. Le dépôt est de 4 × l''enjeu : tu ne perds ni ne gagnes jamais plus. Quitter en cours de donne fait perdre le dépôt.'
+  trick: 'Levée {n}/15'
+  deal0: Enchères
+  lastTrick: Dernier pli
+  dog: Chien
+  strength: 'Ta main : force {n}, {pts} points d''honneur.'
+  discardGo: 'Écarter ces 3 cartes ({n}/3)'
+  kingOf: 'Roi de {suit}'
+  kingMine: "tu l'as (jeu seul)"
+  kingNot: "tu ne l'as pas"
+  pickOne: Touche une carte
+  playIt: Jouer cette carte
+  won: 'Gagné : +{n} jetons'
+  lost: 'Perdu : −{n} jetons'
+  even: Égalité
+  res:
+    contract: '{who} avait pris : {bid}.'
+    ally: 'Allié du preneur : {who}.'
+    solo: Le preneur jouait seul.
+    points: 'Le camp du preneur fait {pts} points avec {oudlers} bout(s) ; il en fallait {needed}.'
+    made: 'Contrat rempli de {n} points.'
+    failed: 'Contrat chuté de {n} points.'
+    petitFor: Petit au bout pour le preneur.
+    petitAgainst: Petit au bout pour la défense.
+    back: 'Tu récupères {n} jetons (dépôt {deposit}).'
+  abandon: Abandonner
+  abandonTitle: Abandonner la donne ?
+  abandonText: "Tu perds ton dépôt de {n} jetons. Pour faire une pause sans rien perdre, reviens simplement au hall : la donne t'attend."
+  stay: Rester
+  abandonGo: Abandonner
+  leaveTable: Quitter la table
+  again: Rejouer
+  hint:
+    bidYou: "À toi d'annoncer."
+    bidOther: '{who} réfléchit…'
+    discard: 'Choisis 3 cartes à écarter ({n}/3). Les cartes bleues viennent du chien.'
+    callYou: 'Appelle un roi : son détenteur sera ton allié.'
+    callOther: '{who} choisit son allié…'
+    playYou: 'À toi de jouer. Touche une carte, puis touche-la encore pour la poser.'
+    playOther: 'Au tour de {who}…'
+  style:
+    serre: Prudent
+    agressif: Agressif
+    bluffeur: Bluffeur
+    joueur: Joueur
+en:
+  you: You
+  youTag: The hero
+  hiddenCard: Hidden card
+  excuse: Excuse
+  trumpName: 'Trump {n}'
+  cardName: '{rank} of {suit}'
+  rank:
+    '11': J
+    '12': Kn
+    '13': Q
+    '14': K
+  rankLong:
+    '11': Jack
+    '12': Knight
+    '13': Queen
+    '14': King
+  suit:
+    h: hearts
+    d: diamonds
+    s: spades
+    c: clubs
+  bidName:
+    '0': Pass
+    '1': Small
+    '2': Guard
+    '3': Guard without
+    '4': Guard against
+  taker: Taker
+  ally: Ally
+  allySecret: Secret ally
+  redeal: Everybody passes. Redealing.
+  contract: '{who} takes it: {bid}.'
+  contractYou: 'You take it: {bid}.'
+  calledYou: 'You call the king of {suit}.'
+  called: '{who} calls the king of {suit}.'
+  allyRevealed: '{who} was the taker''s ally!'
+  pitch: 'Five-player French tarot with a called king, against four randomly drawn characters. The taker calls a king: its holder becomes the ally, and nobody knows until it is played.'
+  reroll: Change opponents
+  stake: Stake
+  depositInfo: 'A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result, never more than ±{cap}.'
+  deal: 'Deal (−{n} chips)'
+  noChips: 'You need {n} chips: go to the counter'
+  noChipsShort: Go to the counter
+  rulesLink: Tarot rules
+  rulesTitle: Five-player tarot rules
+  rule1: '78 cards: 4 suits of 14, 21 trumps and the excuse. Everyone gets 15 cards, 3 go to the dog.'
+  rule2: 'Bids: Pass, Small (×1), Guard (×2), Guard without the dog (×4), Guard against the dog (×6). Each bid must beat the previous one. If everybody passes, the cards are redealt.'
+  rule3: 'The taker sees the dog, takes it, then discards 3 cards (no king, oudler or trump unless there is no other choice). Without the dog, they never see it.'
+  rule4: 'The taker calls a king. Its holder is the ally, revealed only when that king is played. If the taker holds the king, they play alone.'
+  rule5: 'You must follow suit, otherwise trump (and overtrump if you can), otherwise discard anything. The excuse can be played any time and never wins the trick.'
+  rule6: 'The 3 oudlers (1 of trumps, 21, excuse) lower the points needed: 56, 51, 41 or 36. Kings 4.5, queens 3.5, knights 2.5, jacks 1.5.'
+  rule7: 'The contract is worth (25 + point difference ± 10 for the last-trick 1) × the multiplier, paid by each opponent. Playing alone, the taker is paid four times.'
+  rule8: 'No handfuls or slams here. The deposit is 4 × the stake: you never win or lose more. Leaving mid-deal forfeits the deposit.'
+  trick: 'Trick {n}/15'
+  deal0: Bidding
+  lastTrick: Last trick
+  dog: Dog
+  strength: 'Your hand: strength {n}, {pts} honor points.'
+  discardGo: 'Discard these 3 cards ({n}/3)'
+  kingOf: 'King of {suit}'
+  kingMine: you hold it (solo)
+  kingNot: "you don't hold it"
+  pickOne: Tap a card
+  playIt: Play this card
+  won: 'Won: +{n} chips'
+  lost: 'Lost: −{n} chips'
+  even: Even
+  res:
+    contract: '{who} had taken: {bid}.'
+    ally: 'The taker''s ally: {who}.'
+    solo: The taker played alone.
+    points: 'The taker''s side makes {pts} points with {oudlers} oudler(s); {needed} were needed.'
+    made: 'Contract made by {n} points.'
+    failed: 'Contract failed by {n} points.'
+    petitFor: Last-trick 1 for the taker.
+    petitAgainst: Last-trick 1 for the defence.
+    back: 'You get {n} chips back (deposit {deposit}).'
+  abandon: Give up
+  abandonTitle: Give up this deal?
+  abandonText: 'You lose your deposit of {n} chips. To take a break without losing anything, just go back to the hall: the deal will wait.'
+  stay: Stay
+  abandonGo: Give up
+  leaveTable: Leave the table
+  again: Play again
+  hint:
+    bidYou: Your turn to bid.
+    bidOther: '{who} is thinking…'
+    discard: 'Pick 3 cards to discard ({n}/3). Blue cards come from the dog.'
+    callYou: 'Call a king: its holder will be your ally.'
+    callOther: '{who} is choosing an ally…'
+    playYou: 'Your turn. Tap a card, then tap it again to play it.'
+    playOther: '{who} to play…'
+  style:
+    serre: Cautious
+    agressif: Aggressive
+    bluffeur: Bluffer
+    joueur: Loose

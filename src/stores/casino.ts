@@ -1,7 +1,9 @@
 import type { BjOutcome, Card } from '~/utils/casino/blackjack'
 import type { CasinoBoxTier, CasinoCurrency } from '~/utils/casino/economy'
+import type { PokerState } from '~/utils/casino/pokerGame'
 import type { Bets, Pocket } from '~/utils/casino/roulette'
 import type { SlotSymbol } from '~/utils/casino/slots'
+import type { TarotState } from '~/utils/casino/tarotGame'
 import { defineStore } from 'pinia'
 import {
   BJ_MAX_STAKE,
@@ -22,8 +24,13 @@ import {
   chipsToDollarsLeft,
   dollarsForChips,
 } from '~/utils/casino/economy'
+import { drawOpponents } from '~/utils/casino/opponents'
+import { POKER_CAP_MULT } from '~/utils/casino/poker'
+import { newPokerGame } from '~/utils/casino/pokerGame'
 import { ROULETTE_MAX_ROUND, roulettePayout, spinPocket, totalBet } from '~/utils/casino/roulette'
 import { SLOT_MAX_STAKE, SLOT_MIN_STAKE, slotPayout, spinReels } from '~/utils/casino/slots'
+import { TAROT_DEPOSIT_MULT } from '~/utils/casino/tarot'
+import { newTarotGame } from '~/utils/casino/tarotGame'
 import { dayKey } from '~/utils/dayKey'
 
 export interface BlackjackHand {
@@ -61,6 +68,12 @@ export const useCasinoStore = defineStore('casino', () => {
   const totalWon = ref(0)
   /** Dernier échange fait au guichet : la salle s'ouvre dessus la fois suivante. */
   const lastExchange = ref<{ side: string, qty: number } | null>(null)
+
+  /** Tarot et poker : le dépôt est retiré au départ, l'état survit à un rechargement. */
+  const tarot = ref<TarotState | null>(null)
+  const tarotPaid = ref(false)
+  const poker = ref<PokerState | null>(null)
+  const pokerPaid = ref(false)
 
   const level = computed(() => wild.highestWildLevel)
 
@@ -240,6 +253,70 @@ export const useCasinoStore = defineStore('casino', () => {
     return true
   }
 
+  /** Une partie de tarot ou de poker est en cours (non terminée). */
+  const tarotLive = computed(() => !!tarot.value && !tarotPaid.value)
+  const pokerLive = computed(() => !!poker.value && !pokerPaid.value)
+
+  function tarotStart(stake: number, opponents?: string[], rng?: () => number): boolean {
+    if (tarotLive.value || chips.value < stake * TAROT_DEPOSIT_MULT)
+      return false
+    chips.value -= stake * TAROT_DEPOSIT_MULT
+    totalWagered.value += stake * TAROT_DEPOSIT_MULT
+    tarot.value = newTarotGame(stake, opponents ?? drawOpponents(4, rng), rng)
+    tarotPaid.value = false
+    return true
+  }
+
+  /** Exécute une action sur la partie ; à la fin de la donne, rend le dépôt plus le résultat. */
+  function tarotRun<T>(fn: (s: TarotState) => T): T | undefined {
+    const s = tarot.value
+    if (!s || tarotPaid.value)
+      return undefined
+    const out = fn(s)
+    if (s.phase === 'done' && s.result) {
+      const back = Math.max(0, s.deposit + s.result.chips)
+      chips.value += back
+      totalWon.value += back
+      tarotPaid.value = true
+    }
+    return out
+  }
+
+  /** Ferme la table (donne finie) ou abandonne en perdant le dépôt. */
+  function tarotLeave() {
+    tarot.value = null
+    tarotPaid.value = false
+  }
+
+  function pokerStart(buyIn: number, opponents?: string[], rng?: () => number): boolean {
+    if (pokerLive.value || chips.value < buyIn)
+      return false
+    chips.value -= buyIn
+    totalWagered.value += buyIn
+    poker.value = newPokerGame(buyIn, opponents ?? drawOpponents(4, rng), rng)
+    pokerPaid.value = false
+    return true
+  }
+
+  function pokerRun<T>(fn: (s: PokerState) => T): T | undefined {
+    const s = poker.value
+    if (!s || pokerPaid.value)
+      return undefined
+    const out = fn(s)
+    if (s.over) {
+      const back = Math.min(s.stacks[0], s.buyIn * POKER_CAP_MULT)
+      chips.value += back
+      totalWon.value += back
+      pokerPaid.value = true
+    }
+    return out
+  }
+
+  function pokerLeave() {
+    poker.value = null
+    pokerPaid.value = false
+  }
+
   function markIntroSeen() {
     introSeen.value = true
   }
@@ -251,6 +328,10 @@ export const useCasinoStore = defineStore('casino', () => {
     chipsToDollarsUsed.value = 0
     boxesBought.value = { normal: 0, rare: 0, epic: 0 }
     bj.value = null
+    tarot.value = null
+    tarotPaid.value = false
+    poker.value = null
+    pokerPaid.value = false
     totalWagered.value = 0
     totalWon.value = 0
     lastExchange.value = null
@@ -263,6 +344,18 @@ export const useCasinoStore = defineStore('casino', () => {
     chipsToDollarsUsed,
     boxesBought,
     bj,
+    tarot,
+    tarotPaid,
+    poker,
+    pokerPaid,
+    tarotLive,
+    pokerLive,
+    tarotStart,
+    tarotRun,
+    tarotLeave,
+    pokerStart,
+    pokerRun,
+    pokerLeave,
     totalWagered,
     totalWon,
     lastExchange,
@@ -294,6 +387,10 @@ export const useCasinoStore = defineStore('casino', () => {
       'chipsToDollarsUsed',
       'boxesBought',
       'bj',
+      'tarot',
+      'tarotPaid',
+      'poker',
+      'pokerPaid',
       'totalWagered',
       'totalWon',
       'lastExchange',

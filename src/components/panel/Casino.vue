@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { BernardPose } from '~/data/characters/bernard-tapi-vert'
 import type { DialogNode } from '~/type/dialog'
+import type { CasinoRoom } from '~/utils/casino/rooms'
 import { BERNARD_POSES, bernardTapiVert } from '~/data/characters/bernard-tapi-vert'
 import { formatCompact } from '~/utils/formatCompact'
 
@@ -12,21 +13,52 @@ const panel = useMainPanelStore()
 const casino = useCasinoStore()
 const { t, locale } = useI18n()
 
-type Room = 'counter' | 'boxes' | 'roulette' | 'slots' | 'blackjack'
-const ROOMS: { id: Room, icon: string }[] = [
-  { id: 'counter', icon: 'i-mdi:swap-horizontal-bold' },
-  { id: 'boxes', icon: 'i-mdi:gift' },
-  { id: 'roulette', icon: 'i-mdi:circle-slice-8' },
-  { id: 'slots', icon: 'i-mdi:slot-machine' },
-  { id: 'blackjack', icon: 'i-mdi:cards-playing-spade' },
-]
 const sfx = usePcSfx()
-const room = ref<Room>('counter')
-function go(r: Room) {
-  if (r !== room.value)
-    sfx.play('czTab')
+const room = ref<CasinoRoom>('hall')
+function go(r: CasinoRoom) {
+  if (r === room.value)
+    return
+  sfx.play(r === 'hall'
+    ? 'czTab'
+    : 'czStep')
   room.value = r
+  if (r === 'hall')
+    say('welcome')
 }
+
+/** Parties laissées en cours : le hall propose de les reprendre. */
+const live = computed(() => {
+  const out: { room: CasinoRoom, label: string }[] = []
+  if (casino.tarotLive) {
+    out.push({
+      room: 'tarot',
+      label: t('components.panel.Casino.live.tarot', { n: casino.tarot?.deposit ?? 0 }),
+    })
+  }
+  if (casino.pokerLive) {
+    out.push({
+      room: 'poker',
+      label: t('components.panel.Casino.live.poker', { n: casino.poker?.stacks[0] ?? 0 }),
+    })
+  }
+  if (casino.bj?.phase === 'player') {
+    out.push({
+      room: 'blackjack',
+      label: t('components.panel.Casino.live.blackjack', { n: casino.bj.stake }),
+    })
+  }
+  return out
+})
+
+/** Glisser vers la droite depuis le bord gauche ramène au hall (retour mobile). */
+const stage = ref<HTMLElement | null>(null)
+const { direction, lengthX, coordsStart } = useSwipe(stage, {
+  passive: true,
+  onSwipeEnd() {
+    if (room.value !== 'hall' && direction.value === 'right' && Math.abs(lengthX.value) > 90 && coordsStart.x < 40)
+      go('hall')
+  },
+})
 const quip = ref('')
 const mood = ref<BernardPose>('welcome')
 const MOODS: Record<string, BernardPose> = {
@@ -79,6 +111,7 @@ function createIntro(next: () => void): DialogNode[] {
           action: () => {
             casino.markIntroSeen()
             say('welcome')
+            sfx.play('czEnter')
             next()
           },
         },
@@ -153,38 +186,30 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Les salles -->
-        <div class="flex shrink-0 gap-1 overflow-x-auto" role="tablist" :aria-label="t('components.panel.Casino.rooms')">
+        <!-- Retour au hall -->
+        <div v-if="room !== 'hall'" class="flex shrink-0 items-center gap-2">
           <button
-            v-for="r in ROOMS"
-            :id="`casino-tab-${r.id}`"
-            :key="r.id"
             type="button"
-            role="tab"
-            :aria-selected="room === r.id"
-            :aria-controls="`casino-room-${r.id}`"
-            class="min-h-11 flex flex-1 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border rounded-xl px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-amber-500"
-            :class="room === r.id
-              ? 'border-amber-500 bg-emerald-800 text-amber-100'
-              : 'border-gray-200 bg-white text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 hover:border-amber-400'"
-            @click="go(r.id)"
+            class="min-h-11 flex items-center gap-1.5 border border-amber-400 rounded-xl bg-emerald-900 px-3 text-sm text-amber-100 font-semibold transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-amber-500"
+            @click="go('hall')"
           >
-            <span :class="r.icon" class="h-5 w-5" aria-hidden="true" />
-            {{ t(`components.panel.Casino.room.${r.id}`) }}
+            <span class="i-mdi:arrow-left h-5 w-5" aria-hidden="true" />
+            {{ t('components.panel.Casino.hall') }}
           </button>
+          <h2 class="min-w-0 flex-1 truncate text-base font-bold">
+            {{ t(`components.panel.Casino.room.${room}`) }}
+          </h2>
         </div>
 
         <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
-          <section
-            :id="`casino-room-${room}`"
-            role="tabpanel"
-            :aria-labelledby="`casino-tab-${room}`"
-            class="shrink-0"
-          >
-            <CasinoExchange v-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="go('boxes')" />
+          <section :id="`casino-room-${room}`" ref="stage" class="shrink-0">
+            <CasinoHall v-if="room === 'hall'" :chips="casino.chips" :live="live" @enter="go" />
+            <CasinoExchange v-else-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="go('boxes')" />
             <CasinoBoxes v-else-if="room === 'boxes'" @go-counter="go('counter')" />
             <CasinoRoulette v-else-if="room === 'roulette'" @result="onResult" @go-counter="go('counter')" />
             <CasinoSlots v-else-if="room === 'slots'" @result="onResult" @go-counter="go('counter')" />
+            <CasinoTarot v-else-if="room === 'tarot'" @result="onResult" @go-counter="go('counter')" />
+            <CasinoPoker v-else-if="room === 'poker'" @result="onResult" @go-counter="go('counter')" />
             <CasinoBlackjack v-else @result="onResult" @go-counter="go('counter')" />
           </section>
 

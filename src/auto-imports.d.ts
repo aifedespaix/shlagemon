@@ -219,6 +219,7 @@ declare global {
   const useCached: typeof import('@vueuse/core').useCached
   const useCaptureLimitModalStore: typeof import('./stores/captureLimitModal').useCaptureLimitModalStore
   const useCaptureStatus: typeof import('./composables/useCaptureStatus').useCaptureStatus
+  const useCasinoLines: typeof import('./composables/useCasinoLines').useCasinoLines
   const useCasinoStore: typeof import('./stores/casino').useCasinoStore
   const useChatTime: typeof import('./composables/useChatTime').useChatTime
   const useChromaticPotionStore: typeof import('./stores/chromaticPotion').useChromaticPotionStore
@@ -897,6 +898,7 @@ declare module 'vue' {
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
     readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
     readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>
+    readonly useCasinoLines: UnwrapRef<typeof import('./composables/useCasinoLines')['useCasinoLines']>
     readonly useCasinoStore: UnwrapRef<typeof import('./stores/casino')['useCasinoStore']>
     readonly useChatTime: UnwrapRef<typeof import('./composables/useChatTime')['useChatTime']>
     readonly useChromaticPotionStore: UnwrapRef<typeof import('./stores/chromaticPotion')['useChromaticPotionStore']>

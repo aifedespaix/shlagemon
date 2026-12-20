@@ -1,0 +1,64 @@
+fr:
+  sign: Casino de Paume
+  tagline: 'Ici, la chance a du mal à sortir'
+  resume: Reprendre la partie
+  skill: "Jeux d'adresse"
+  luck: Jeux de hasard
+  services: Services
+  new: Nouveau
+  needs: '{n} jetons minimum'
+  tarot:
+    name: Tarot
+    line: 'À cinq, avec appel du roi. Trouve ton allié.'
+    stakes: Enjeu 5 à 50
+  poker:
+    name: Poker
+    line: "Texas hold'em. Bluffe, relance, lis leurs phrases."
+    stakes: Tapis 20 à 250
+  roulette:
+    name: Roulette
+    stakes: 'Jusqu''à 200'
+  slots:
+    name: Machines
+    stakes: Dès 5
+  blackjack:
+    name: Blackjack
+    stakes: 5 à 250
+  counter:
+    name: Guichet
+    line: Change tes monnaies en jetons
+  boxes:
+    name: Boîtes
+    line: '3 par jour, contre jetons'
+en:
+  sign: Paume Casino
+  tagline: Where luck struggles to get out
+  resume: Resume the game
+  skill: Games of skill
+  luck: Games of chance
+  services: Services
+  new: New
+  needs: '{n} chips minimum'
+  tarot:
+    name: Tarot
+    line: 'Five players, called king. Find your ally.'
+    stakes: Stake 5 to 50
+  poker:
+    name: Poker
+    line: "Texas hold'em. Bluff, raise, read their lines."
+    stakes: Stack 20 to 250
+  roulette:
+    name: Roulette
+    stakes: Up to 200
+  slots:
+    name: Slots
+    stakes: From 5
+  blackjack:
+    name: Blackjack
+    stakes: 5 to 250
+  counter:
+    name: Counter
+    line: Exchange your currencies for chips
+  boxes:
+    name: Boxes
+    line: '3 a day, for chips'

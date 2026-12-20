@@ -62,3 +62,8 @@ Modèles :
 ## 8. Lignes rouges
 
 Faits judiciaires exacts. Pas de blague sur son physique sans idée derrière.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : superlatifs, « truqué », « fake news », « Sir » ; bluffeur, il jure ne jamais bluffer.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.

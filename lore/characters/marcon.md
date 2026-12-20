@@ -66,3 +66,8 @@ Modèles :
 ## 8. Lignes rouges
 
 Pas de blague sur son couple ni sur l'âge de sa femme.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : jargon de réforme (« en même temps », « premier de cordée »), condescendance polie ; joueur agressif.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.

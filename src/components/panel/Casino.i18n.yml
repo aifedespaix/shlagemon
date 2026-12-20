@@ -8,12 +8,19 @@ fr:
       Le reste, c'est du hasard. Bernard Tapi-Vert, patron, flambeur, et
       accessoirement bienfaiteur de votre portefeuille.
     again: Re-bonjour. Les jetons n'ont pas d'odeur, mais les vôtres sentent la chance.
-    cta: Voir le guichet
+    cta: Entrer dans le hall
   outro: Revenez quand vous aurez de nouveau des Shlagédiamants à ne plus savoir qu'en faire.
   chips: jetons
   chipsAria: '{n} jetons'
+  hall: Hall
+  live:
+    tarot: Tarot en cours, dépôt {n}
+    poker: Poker en cours, tapis {n}
+    blackjack: Blackjack en cours, mise {n}
   rooms: Salles du casino
   room:
+    tarot: Tarot
+    poker: Poker
     counter: Guichet
     boxes: Boîtes
     roulette: Roulette
@@ -54,12 +61,19 @@ en:
       luck. Bernard Tapi-Vert, owner, high roller, and generous benefactor of
       your wallet.
     again: Hello again. Chips have no smell, but yours reek of luck.
-    cta: See the counter
+    cta: Enter the hall
   outro: Come back when you have more Shlagiamonds than you know what to do with.
   chips: chips
   chipsAria: '{n} chips'
+  hall: Hall
+  live:
+    tarot: Tarot in progress, deposit {n}
+    poker: Poker in progress, stack {n}
+    blackjack: Blackjack in progress, bet {n}
   rooms: Casino rooms
   room:
+    tarot: Tarot
+    poker: Poker
     counter: Counter
     boxes: Boxes
     roulette: Roulette

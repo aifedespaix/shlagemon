@@ -51,3 +51,8 @@ Modèles :
 ## 8. Lignes rouges
 
 On vise la fraude, pas les patients trompés.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : jargon de start-up, ™, « une seule goutte », NDA ; joueuse large.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.

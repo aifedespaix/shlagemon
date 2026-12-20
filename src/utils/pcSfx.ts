@@ -17,6 +17,7 @@ export type PcSfxKind
     | 'slotLever' | 'slotTick' | 'slotStop' | 'slotWin' | 'slotJackpot' | 'slotLose'
     | 'czTab' | 'czPick' | 'czStep' | 'czExchange' | 'czCashOut' | 'czBuy' | 'czDeny'
     | 'rouSpin' | 'rouBall' | 'rouDrop' | 'rouSweep'
+    | 'czEnter' | 'trTrump' | 'trKing' | 'trTrick' | 'pkKnock' | 'pkAllIn' | 'pkFold' | 'pkPot'
     | 'bjDeal' | 'bjFlip' | 'bjChip' | 'bjWin' | 'bjNatural' | 'bjPush' | 'bjLose'
     | 'stepA' | 'stepB'
 
@@ -669,6 +670,119 @@ const PLAYERS: Record<PcSfxKind, Player> = {
       wave: 'triangle',
       g: 0.1,
     })
+  },
+  // --- Casino : entrée, tarot, poker ---
+  // Porte du casino : carillon d'entrée suivi d'un scintillement.
+  czEnter: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.6)
+    jingle(ctx, o, [0, 7, 12, 19], 0.11, 'triangle', 0.16, 0.7)
+    for (let i = 0; i < 6; i++) {
+      note(ctx, o, {
+        at: 0.5 + i * 0.07,
+        f: hz(36 + (i % 3) * 4),
+        d: 0.1,
+        wave: 'sine',
+        g: 0.08,
+      })
+    }
+  },
+  // Coupe à l'atout : coup sourd et grave.
+  trTrump: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.6)
+    note(ctx, o, {
+      at: 0,
+      f: hz(-12),
+      to: hz(-24),
+      d: 0.22,
+      wave: 'sine',
+      g: 0.4,
+    })
+    sweep(ctx, o, 0, 0.06, 2500, 800, 0.2, 0.8)
+  },
+  // Roi appelé qui se révèle : petite fanfare de cuivres.
+  trKing: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.2)
+    jingle(ctx, o, [0, 5, 9], 0.12, 'square', 0.1, 0.5)
+    note(ctx, o, {
+      at: 0.4,
+      f: hz(12),
+      d: 0.45,
+      wave: 'triangle',
+      g: 0.18,
+    })
+  },
+  // Pli ramassé : balayage de cartes.
+  trTrick: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.5)
+    sweep(ctx, o, 0, 0.16, 1500, 4500, 0.28, 0.7)
+    note(ctx, o, {
+      at: 0.12,
+      f: hz(8),
+      to: hz(2),
+      d: 0.08,
+      wave: 'triangle',
+      g: 0.14,
+    })
+  },
+  // Parole : deux coups de phalange sur le bois.
+  pkKnock: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.4)
+    note(ctx, o, {
+      at: 0,
+      f: hz(-5),
+      to: hz(-12),
+      d: 0.07,
+      wave: 'triangle',
+      g: 0.4,
+    })
+    note(ctx, o, {
+      at: 0.13,
+      f: hz(-5),
+      to: hz(-12),
+      d: 0.07,
+      wave: 'triangle',
+      g: 0.35,
+    })
+  },
+  // Tapis : avalanche de jetons.
+  pkAllIn: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.6)
+    for (let i = 0; i < 14; i++) {
+      note(ctx, o, {
+        at: i * 0.05,
+        f: hz(24 + (i * 7) % 12),
+        d: 0.08,
+        wave: 'triangle',
+        g: 0.14,
+      })
+      sweep(ctx, o, i * 0.05, 0.03, 5000, 3000, 0.08)
+    }
+    note(ctx, o, {
+      at: 0.8,
+      f: hz(-5),
+      d: 0.5,
+      wave: 'sine',
+      g: 0.22,
+    })
+  },
+  // Coucher : les cartes glissent vers le croupier.
+  pkFold: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.4)
+    sweep(ctx, o, 0, 0.2, 5000, 900, 0.22, 0.6)
+  },
+  // Pot ramassé : jetons qui tombent et petit carillon.
+  pkPot: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 1.6)
+    for (let i = 0; i < 6; i++) {
+      note(ctx, o, {
+        at: i * 0.06,
+        f: hz(28 + (i % 3) * 3),
+        d: 0.1,
+        wave: 'triangle',
+        g: 0.15,
+      })
+    }
+    jingle(ctx, o, [0, 4, 7, 12], 0.1, 'triangle', 0.14, 0.6)
   },
   // --- Casino : blackjack ---
   // Carte qui glisse sur le tapis : souffle bref.

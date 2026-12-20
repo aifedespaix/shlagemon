@@ -73,3 +73,8 @@ Modèles :
 
 Pas d'attaque sur son physique ni sur sa vie de famille. Faits judiciaires
 dans l'état exact de la procédure.
+
+## Casino (tarot et poker)
+
+Adversaire tiré au sort à la table de Bernard Tapi-Vert. Voix : vocabulaire administratif et euphémismes (« raccompagner », « bon sens »), chat sous le bras ; joueuse serrée.
+Répliques (relance, suivi, coucher, tapis, victoire, défaite, « tic » de bluff, enchères du tarot) dans `src/utils/casino/lines.i18n.yml`. À garder en phase avec la fiche.
