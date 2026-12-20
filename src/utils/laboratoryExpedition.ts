@@ -196,6 +196,24 @@ export function monRarityGain(mission: Pick<ExpeditionMission, 'durationMs' | 'a
   return Math.max(0, Math.min(expeditionRarityGain(mission), maxRarity - mon.rarity))
 }
 
+/** Mode d'une sortie : progression (rareté, niveaux, chance d'ultra) ou ressources (gros gains, rareté 200 requise). */
+export type ExpeditionMode = 'progress' | 'resources'
+
+/** Rareté que chaque Shlagémon doit avoir pour une sortie « ressources ». */
+export const RESOURCE_MIN_RARITY = 200
+/** Multiplicateur de ShlagPur d'une sortie « ressources » (en plus d'une seconde boîte). */
+export const RESOURCE_MULTIPLIER = 3
+
+/** XP donnée au retour d'une sortie de progression, en fraction du niveau en cours. */
+export function progressLevels(mission: Pick<ExpeditionMission, 'durationMs' | 'growth'>): number {
+  return mission.growth?.levels ?? Math.round(mission.durationMs / MINUTE / 600 * 1000) / 1000
+}
+
+/** Le Shlagémon a-t-il la rareté pour une sortie « ressources » ? */
+export function canDoResources(mon: Pick<DexShlagemon, 'rarity'>): boolean {
+  return mon.rarity >= RESOURCE_MIN_RARITY
+}
+
 /** Temps retiré à toutes les expéditions en cours à chaque vague repoussée. */
 export const WAVE_EXPEDITION_BOOST_MS = 2 * MINUTE
 

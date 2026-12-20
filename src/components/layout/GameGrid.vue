@@ -816,6 +816,8 @@ useEventListener('keydown', (event) => {
     <LoginCalendarModal />
     <PcPlayerBilling />
     <ShlagemonEvolutionModal />
+    <ShlagemonEvolutionScene />
+    <LaboratoryUltraScene />
     <ShlagemonTypeChartModal />
     <ShlagemonTypeInfoModal />
     <ShlagemonWearableEquipModal />

@@ -1,9 +1,11 @@
-import type { ExpeditionMission, ExpeditionMissionId } from '~/utils/laboratoryExpedition'
+import type { DexShlagemon } from '~/type/shlagemon'
+import type { ExpeditionMission, ExpeditionMissionId, ExpeditionMode } from '~/utils/laboratoryExpedition'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
-import { expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch } from '~/utils/laboratoryExpedition'
+import { ultraChancePercent } from '~/utils/evolutionVariants'
+import { canDoResources, expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch, progressLevels, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 import { travelAction } from '~/utils/notificationActions'
 
@@ -16,6 +18,8 @@ export interface Expedition {
   endsAt: number
   /** Un Shlagémon envoyé était du type de la semaine au départ. */
   weeklyMatch: boolean
+  /** Absent dans les anciennes sauvegardes : progression. */
+  mode?: ExpeditionMode
 }
 
 /**
@@ -49,11 +53,13 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     return !!post && !!mon && !mon.busy && postMismatch(post, mon) === null
   }
 
-  function start(missionId: ExpeditionMissionId, monIds: string[]): boolean {
+  function start(missionId: ExpeditionMissionId, monIds: string[], mode: ExpeditionMode = 'progress'): boolean {
     const mission = expeditionMissions[missionId]
     if (!mission || freeSlots.value <= 0 || monIds.length !== mission.posts.length || new Set(monIds).size !== monIds.length)
       return false
     if (!monIds.every((id, i) => canFill(missionId, i, id)))
+      return false
+    if (mode === 'resources' && !monIds.every(id => canDoResources(dex.shlagemons.find(m => m.id === id)!)))
       return false
     const at = Date.now()
     const week = weeklyType()
@@ -63,6 +69,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       mission: missionId,
       startedAt: at,
       endsAt: at + mission.durationMs,
+      mode,
       weeklyMatch: monIds.some(id => dex.shlagemons.find(m => m.id === id)?.base.types.some(t => t.id === week)),
     })
     monIds.forEach(id => dex.setBusy(id, true))
@@ -75,12 +82,23 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   function applyGrowth(monIds: string[], mission: ExpeditionMission) {
     let rarity = 0
     let mons = 0
+    const ultra: DexShlagemon[] = []
+    const chance = anomaly.active
+      ? ultraChancePercent(mission.durationMs)
+      : 0
     for (const id of monIds) {
       const mon = dex.shlagemons.find(m => m.id === id)
       if (!mon)
         continue
-      if (mission.growth)
-        void dex.gainXp(mon, Math.round(xpForLevel(mon.lvl) * mission.growth.levels))
+      const levels = progressLevels(mission)
+      if (levels > 0)
+        void dex.gainXp(mon, Math.round(xpForLevel(mon.lvl) * levels))
+      // Coup critique : le Shlagémon revient ultra shiny.
+      if (chance > 0 && !mon.isUltra && !mon.ultraUnlocked && Math.random() * 100 < chance) {
+        mon.ultraUnlocked = true
+        mon.isUltra = true
+        ultra.push(mon)
+      }
       const gain = monRarityGain(mission, mon, anomaly.maxRarity)
       if (gain > 0) {
         mon.rarity += gain
@@ -90,7 +108,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
         mons++
       }
     }
-    return { rarity, mons }
+    return { rarity, mons, ultra }
   }
 
   function collect(id: string) {
@@ -103,12 +121,24 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     expeditions.value.splice(idx, 1)
     notified.delete(exp.id)
     const mission = expeditionMissions[exp.mission]
-    const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch)
+    const mode: ExpeditionMode = exp.mode ?? 'progress'
+    const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch) * (mode === 'resources'
+      ? RESOURCE_MULTIPLIER
+      : 1)
     useGameStore().addShlagpur(shlagpur)
     useLootBoxStore().grant(mission.box, 'laboratory')
+    if (mode === 'resources')
+      useLootBoxStore().grant(mission.box, 'laboratory')
     exp.monIds.forEach(id => dex.setBusy(id, false))
-    const growth = applyGrowth(exp.monIds, mission)
-    return { shlagpur, box: mission.box, growth }
+    const growth = mode === 'resources'
+      ? { rarity: 0, mons: 0, ultra: [] as DexShlagemon[] }
+      : applyGrowth(exp.monIds, mission)
+    return {
+      shlagpur,
+      box: mission.box,
+      growth,
+      mode,
+    }
   }
 
   /** Raccourcit toutes les expéditions en cours (vague repoussée). */

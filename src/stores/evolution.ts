@@ -1,5 +1,17 @@
 import type { BaseShlagemon, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+
+/** Scène plein écran jouée après l'acceptation d'une évolution. */
+export interface EvolutionScene {
+  from: BaseShlagemon
+  to: BaseShlagemon
+  shiny: boolean
+  ultra: boolean
+  /** Version courte (bandeau) pour les évolutions suivantes d'une série. */
+  express: boolean
+}
 
 interface EvolutionRequest {
   mon: DexShlagemon
@@ -18,6 +30,25 @@ export const useEvolutionStore = defineStore('evolution', () => {
   /** Taille de la série en cours : traitées + en attente. */
   const total = computed(() => handled.value + queue.value.length)
   const audio = useAudioStore()
+  /** Scène en cours (écran à part), `null` quand rien ne se joue. */
+  const scene = ref<EvolutionScene | null>(null)
+  /** Évolutions mises en attente pendant un combat, une arène ou un mini-jeu. */
+  const held = ref<Array<{ monId: string, run: () => Promise<void> }>>([])
+  const heldCount = computed(() => held.value.length)
+
+  /** Un moment où l'on n'interrompt pas le joueur : combat, arène, mini-jeu, dialogue. */
+  const busy = computed(() => {
+    try {
+      return useMainPanelStore().isBattle
+        || useArenaStore().inBattle
+        || useMiniGameStore().currentId !== null
+        || useDialogStore().isDialogVisible
+    }
+    catch {
+      return false
+    }
+  })
+  let flushing = false
 
   /**
    * Queue an evolution request for the given Shlagémon.
@@ -41,6 +72,59 @@ export const useEvolutionStore = defineStore('evolution', () => {
     })
   }
 
+  /**
+   * Met une évolution en attente si le joueur est occupé. `run` reprend la
+   * demande normalement (question, scène, application) quand le calme revient.
+   *
+   * @returns `true` quand l'évolution a été mise en attente.
+   */
+  function holdIfBusy(mon: DexShlagemon, run: () => Promise<void>): boolean {
+    if (!busy.value)
+      return false
+    if (!held.value.some(h => h.monId === mon.id)) {
+      held.value.push({ monId: mon.id, run })
+      watchBusy()
+      toast(i18n.global.t('stores.evolution.held', {
+        name: i18n.global.t(mon.base.name),
+      }), { category: 'shlagemon', level: 1 })
+    }
+    return true
+  }
+
+  async function flush() {
+    if (flushing)
+      return
+    flushing = true
+    try {
+      // Laisse finir les messages de fin de combat avant d'ouvrir l'écran.
+      await new Promise(r => setTimeout(r, 1200))
+      while (held.value.length && !busy.value) {
+        const item = held.value.shift()!
+        await item.run()
+      }
+    }
+    finally {
+      flushing = false
+    }
+  }
+
+  // Surveillé à la première mise en attente seulement : évaluer `busy` à la
+  // création du store lirait d'autres stores encore en cours d'initialisation.
+  let watching = false
+  function watchBusy() {
+    if (watching)
+      return
+    watching = true
+    watch(busy, (b) => {
+      if (!b && held.value.length)
+        void flush()
+    })
+  }
+
+  function endScene() {
+    scene.value = null
+  }
+
   function next() {
     queue.value.shift()
     handled.value += 1
@@ -52,6 +136,14 @@ export const useEvolutionStore = defineStore('evolution', () => {
 
   function accept() {
     if (pending.value) {
+      const mon = pending.value.mon
+      scene.value = {
+        from: mon.base,
+        to: pending.value.to,
+        shiny: mon.isShiny,
+        ultra: !!mon.isUltra,
+        express: position.value > 1,
+      }
       audio.playSfx('evolued')
       pending.value.resolve(true)
       next()
@@ -72,6 +164,10 @@ export const useEvolutionStore = defineStore('evolution', () => {
     position,
     total,
     requestEvolution,
+    scene,
+    endScene,
+    heldCount,
+    holdIfBusy,
     accept,
     reject,
   }

@@ -2435,6 +2435,13 @@ components:
       label: Lock experience
       on: Level frozen, gains no XP
       off: Gains XP as usual
+    EvolutionScene:
+      reacts: What? {name} is reacting…
+      becomes: '{from} becomes {to}!'
+      counter: Evolution {current} of {total}
+      continue: Continue
+      skip: Skip
+      reduced: Reduced motion
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -3916,6 +3923,14 @@ components:
       atMax: 'Rarity {rarity}: nothing to gain here'
       max: max
       launchGain: Launch · +{n} rarity total
+      modeProgress: Progress
+      modeProgressHint: Rarity and levels, plus a chance to return ultra shiny.
+      modeResources: Resources
+      modeResourcesHint: ShlagPur ×{n} and a 2nd box. Every Shlagémon must be rarity {rarity}.
+      modeResourcesLocked: Available with rarity {rarity} Shlagémons (after the anomaly).
+      ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
+      needRarity: Every Shlagémon sent must have rarity {rarity}.
+      launchResources: Launch · {n} ShlagPur and 2 boxes
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals
@@ -3991,6 +4006,17 @@ components:
       rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
       repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
       repelBought: '{n} Fach Repellent(s) added'
+    UltraScene:
+      back: Expedition over…
+      alarm: ⚠ Anomaly detected
+      scanning: Scanning…
+      mutation: Mutation detected!
+      critical: Critical hit
+      result: '{name} came back ULTRA SHINY!'
+      hint: It mutated during the mission.
+      continue: Continue
+      skip: Skip
+      reduced: Reduced motion
   achievement:
     Item:
       claim: +{n}
@@ -8419,6 +8445,8 @@ stores:
       xp: "{name} won't gain experience for 24 hours."
   couch:
     done: '{name} gets up from the couch (level {lvl}). It looks like it had a great time.'
+  evolution:
+    held: '{name} can evolve! The evolution screen will open once the current action ends.'
 common:
   loading: Loading…
   pleaseWait: Please wait

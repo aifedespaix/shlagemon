@@ -64,6 +64,14 @@ fr:
       name: Traque chromatique
     legendary:
       name: Signal légendaire
+  modeProgress: Progression
+  modeProgressHint: Rareté et niveaux, et une chance de revenir ultra shiny.
+  modeResources: Ressources
+  modeResourcesHint: 'ShlagPur ×{n} et une 2ᵉ boîte. Chaque Shlagémon doit être de rareté {rarity}.'
+  modeResourcesLocked: 'Disponible avec des Shlagémons de rareté {rarity} (après l’anomalie).'
+  ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
+  needRarity: 'Chaque Shlagémon envoyé doit avoir la rareté {rarity}.'
+  launchResources: 'Lancer · {n} ShlagPur et 2 boîtes'
 en:
   title: Lab missions
   rarityWord: rarity
@@ -130,3 +138,11 @@ en:
       name: Shiny hunt
     legendary:
       name: Legendary signal
+  modeProgress: Progress
+  modeProgressHint: Rarity and levels, plus a chance to return ultra shiny.
+  modeResources: Resources
+  modeResourcesHint: 'ShlagPur ×{n} and a 2nd box. Every Shlagémon must be rarity {rarity}.'
+  modeResourcesLocked: 'Available with rarity {rarity} Shlagémons (after the anomaly).'
+  ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
+  needRarity: 'Every Shlagémon sent must have rarity {rarity}.'
+  launchResources: 'Launch · {n} ShlagPur and 2 boxes'

@@ -2442,6 +2442,13 @@ components:
       label: Bloquer l'expérience
       on: Niveau figé, ne gagne plus d'XP
       off: Gagne de l'XP normalement
+    EvolutionScene:
+      reacts: Quoi ? {name} réagit…
+      becomes: '{from} devient {to} !'
+      counter: Évolution {current} sur {total}
+      continue: Continuer
+      skip: Passer
+      reduced: Animations réduites
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -3923,6 +3930,14 @@ components:
       atMax: 'Rareté {rarity} : rien à gagner ici'
       max: max
       launchGain: Lancer · +{n} rareté au total
+      modeProgress: Progression
+      modeProgressHint: Rareté et niveaux, et une chance de revenir ultra shiny.
+      modeResources: Ressources
+      modeResourcesHint: ShlagPur ×{n} et une 2ᵉ boîte. Chaque Shlagémon doit être de rareté {rarity}.
+      modeResourcesLocked: Disponible avec des Shlagémons de rareté {rarity} (après l’anomalie).
+      ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
+      needRarity: Chaque Shlagémon envoyé doit avoir la rareté {rarity}.
+      launchResources: Lancer · {n} ShlagPur et 2 boîtes
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
@@ -3998,6 +4013,17 @@ components:
       rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
       repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
       repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
+    UltraScene:
+      back: Expédition terminée…
+      alarm: ⚠ Anomalie détectée
+      scanning: Analyse…
+      mutation: Mutation détectée !
+      critical: Coup critique
+      result: '{name} est revenu ULTRA SHINY !'
+      hint: Il a muté pendant la mission.
+      continue: Continuer
+      skip: Passer
+      reduced: Animations réduites
   achievement:
     Item:
       claim: +{n}
@@ -8419,6 +8445,8 @@ stores:
       xp: "{name} ne gagnera plus d'expérience pendant 24 heures."
   couch:
     done: "{name} se lève du canapé (niveau {lvl}). Il a l'air d'avoir passé un bon moment."
+  evolution:
+    held: '{name} peut évoluer ! L’écran d’évolution s’ouvrira après l’action en cours.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

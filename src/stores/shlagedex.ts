@@ -658,10 +658,16 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const evo = evolutions.find(e => e.condition.type === 'lvl' && mon.lvl >= e.condition.value)
     if (!evo || !mon.allowEvolution)
       return false
-    const accepted = await evolutionStore.requestEvolution(mon, evo.base)
-    // Le Shlagémon a pu fusionner / disparaître pendant l'attente de la file.
-    if (accepted && shlagemons.value.some(m => m.id === mon.id))
-      applyEvolution(mon, evo.base)
+    const run = async () => {
+      const accepted = await evolutionStore.requestEvolution(mon, evo.base)
+      // Le Shlagémon a pu fusionner / disparaître pendant l'attente de la file.
+      if (accepted && shlagemons.value.some(m => m.id === mon.id))
+        applyEvolution(mon, evo.base)
+    }
+    // En combat, en arène ou en mini-jeu : on ne coupe pas le joueur, la file attend.
+    if (evolutionStore.holdIfBusy(mon, run))
+      return true
+    await run()
     return true
   }
 

@@ -4,7 +4,8 @@ import type { ExpeditionMissionId, ExpeditionPost } from '~/utils/laboratoryExpe
 import { storeToRefs } from 'pinia'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
-import { expeditionMissions, expeditionOffers, expeditionRarityGain, expeditionShlagpur, monRarityGain, nextOfferRotationMs, postMismatch, WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
+import { ultraChancePercent } from '~/utils/evolutionVariants'
+import { canDoResources, expeditionMissions, expeditionOffers, expeditionRarityGain, expeditionShlagpur, monRarityGain, nextOfferRotationMs, postMismatch, RESOURCE_MIN_RARITY, RESOURCE_MULTIPLIER, WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 
 /** Feuille « nouvelle expédition » : choix de la mission, puis des Shlagémons de chaque poste. */
@@ -31,10 +32,17 @@ const weekName = computed(() => t(shlagemonTypes[weeklyType()].name))
 const chosenMons = computed(() => squad.value.map(id => id
   ? dex.shlagemons.find(m => m.id === id)
   : undefined))
+const mode = ref<'progress' | 'resources'>('progress')
+const resourcesOk = computed(() => chosenMons.value.length > 0 && chosenMons.value.every(m => !!m && canDoResources(m)))
+const ultraChance = computed(() => mission.value && anomaly.active
+  ? ultraChancePercent(mission.value.durationMs)
+  : 0)
 const complete = computed(() => !!mission.value && squad.value.length === mission.value.posts.length && squad.value.every(Boolean))
 const weekly = computed(() => chosenMons.value.some(m => m?.base.types.some(ty => ty.id === weeklyType())))
 const shlagpur = computed(() => mission.value
-  ? expeditionShlagpur(mission.value, weekly.value)
+  ? expeditionShlagpur(mission.value, weekly.value) * (mode.value === 'resources'
+    ? RESOURCE_MULTIPLIER
+    : 1)
   : 0)
 
 const maxRarity = computed(() => anomaly.maxRarity)
@@ -47,7 +55,7 @@ const totalGain = computed(() => chosenMons.value.reduce((sum, m) => sum + (m
   : 0), 0))
 
 function monGain(m: DexShlagemon) {
-  return mission.value
+  return mission.value && mode.value === 'progress'
     ? monRarityGain(mission.value, m, maxRarity.value)
     : 0
 }
@@ -64,6 +72,7 @@ watch(open, (v) => {
 })
 
 function reset() {
+  mode.value = 'progress'
   missionId.value = null
   squad.value = []
   openPost.value = null
@@ -100,7 +109,7 @@ function monName(m: DexShlagemon) {
 function eligibleFor(index: number) {
   const post = mission.value!.posts[index]
   const taken = squad.value.filter((id, i) => id && i !== index)
-  const all = dex.shlagemons.filter(m => !m.busy && !taken.includes(m.id))
+  const all = dex.shlagemons.filter(m => !m.busy && !taken.includes(m.id) && (mode.value !== 'resources' || canDoResources(m)))
   const ok = all.filter(m => postMismatch(post, m) === null).sort((a, b) => a.lvl - b.lvl)
   return {
     list: ok.slice(0, MAX_LISTED),
@@ -127,7 +136,7 @@ function auto() {
   const used: string[] = []
   squad.value = mission.value.posts.map((post) => {
     const found = dex.shlagemons
-      .filter(m => !m.busy && m.id !== dex.activeShlagemon?.id && !used.includes(m.id) && postMismatch(post, m) === null)
+      .filter(m => !m.busy && m.id !== dex.activeShlagemon?.id && !used.includes(m.id) && postMismatch(post, m) === null && (mode.value !== 'resources' || canDoResources(m)))
       .sort((a, b) => a.lvl - b.lvl)[0]
     if (found)
       used.push(found.id)
@@ -141,9 +150,9 @@ function canStaff(id: ExpeditionMissionId) {
 }
 
 function launch() {
-  if (!mission.value || !complete.value)
+  if (!mission.value || !complete.value || (mode.value === 'resources' && !resourcesOk.value))
     return
-  if (store.start(mission.value.id, squad.value as string[]))
+  if (store.start(mission.value.id, squad.value as string[], mode.value))
     open.value = false
 }
 </script>
@@ -189,7 +198,37 @@ function launch() {
           </p>
         </div>
 
-        <div class="border border-fuchsia-500 rounded-xl bg-fuchsia-50 p-3 dark:bg-fuchsia-500/10">
+        <div class="grid grid-cols-2 gap-2" role="group">
+          <button
+            type="button"
+            class="min-h-11 border rounded-xl px-3 py-2 text-left"
+            :class="mode === 'progress' ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/30 dark:bg-emerald-500/10' : 'bg-white dark:bg-slate-900'"
+            :aria-pressed="mode === 'progress'"
+            @click="mode = 'progress'"
+          >
+            <b class="block text-emerald-700 dark:text-emerald-300">{{ t(`${k}.modeProgress`) }}</b>
+            <span class="text-xs opacity-80">{{ t(`${k}.modeProgressHint`) }}</span>
+          </button>
+          <button
+            type="button"
+            class="min-h-11 border rounded-xl px-3 py-2 text-left disabled:opacity-50"
+            :class="mode === 'resources' ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-500/30 dark:bg-amber-500/10' : 'bg-white dark:bg-slate-900'"
+            :aria-pressed="mode === 'resources'"
+            :disabled="!anomaly.active"
+            @click="mode = 'resources'"
+          >
+            <b class="block text-amber-700 dark:text-amber-300">{{ t(`${k}.modeResources`) }}</b>
+            <span class="text-xs opacity-80">{{ anomaly.active ? t(`${k}.modeResourcesHint`, { n: RESOURCE_MULTIPLIER, rarity: RESOURCE_MIN_RARITY }) : t(`${k}.modeResourcesLocked`, { rarity: RESOURCE_MIN_RARITY }) }}</span>
+          </button>
+        </div>
+        <p v-if="mode === 'progress' && ultraChance > 0" class="rounded bg-amber-50 px-2 py-1 text-xs text-amber-800 font-semibold dark:bg-amber-500/10 dark:text-amber-300">
+          {{ t(`${k}.ultraChance`, { n: ultraChance }) }}
+        </p>
+        <p v-if="mode === 'resources' && !resourcesOk && complete" class="rounded bg-red-50 px-2 py-1 text-xs text-red-700 font-semibold dark:bg-red-500/10 dark:text-red-300">
+          {{ t(`${k}.needRarity`, { rarity: RESOURCE_MIN_RARITY }) }}
+        </p>
+
+        <div v-if="mode === 'progress'" class="border border-fuchsia-500 rounded-xl bg-fuchsia-50 p-3 dark:bg-fuchsia-500/10">
           <div class="text-fuchsia-700 font-bold dark:text-fuchsia-300">
             {{ t(`${k}.gainTitle`, { n: rarityGain }) }}
           </div>
@@ -306,8 +345,8 @@ function launch() {
         <UiButton class="md:hidden" type="default" @click="missionId = null">
           {{ t(`${k}.back`) }}
         </UiButton>
-        <UiButton class="flex-1" type="primary" :disabled="!complete" @click="launch">
-          {{ complete ? t(`${k}.launchGain`, { n: totalGain }) : t(`${k}.complete`, { done: squad.filter(Boolean).length, total: mission.posts.length }) }}
+        <UiButton class="flex-1" type="primary" :disabled="!complete || (mode === 'resources' && !resourcesOk)" @click="launch">
+          {{ complete ? (mode === 'resources' ? t(`${k}.launchResources`, { n: shlagpur }) : t(`${k}.launchGain`, { n: totalGain })) : t(`${k}.complete`, { done: squad.filter(Boolean).length, total: mission.posts.length }) }}
         </UiButton>
       </div>
     </template>

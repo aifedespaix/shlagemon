@@ -1,0 +1,14 @@
+fr:
+  reacts: 'Quoi ? {name} réagit…'
+  becomes: '{from} devient {to} !'
+  counter: 'Évolution {current} sur {total}'
+  continue: Continuer
+  skip: Passer
+  reduced: Animations réduites
+en:
+  reacts: 'What? {name} is reacting…'
+  becomes: '{from} becomes {to}!'
+  counter: 'Evolution {current} of {total}'
+  continue: Continue
+  skip: Skip
+  reduced: Reduced motion

@@ -477,6 +477,7 @@ declare global {
   const useTypeChartModalStore: typeof import('./stores/typeChartModal').useTypeChartModalStore
   const useTypeInfoModalStore: typeof import('./stores/typeInfoModal').useTypeInfoModalStore
   const useUIStore: typeof import('./stores/ui').useUIStore
+  const useUltraSceneStore: typeof import('./stores/ultraScene').useUltraSceneStore
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
   const useUselessItems: typeof import('./composables/useUselessItems').useUselessItems
   const useUserMedia: typeof import('@vueuse/core').useUserMedia
@@ -643,6 +644,9 @@ declare global {
   export type { EventMap, EventCallback } from './stores/event'
   import('./stores/event')
   // @ts-ignore
+  export type { EvolutionScene } from './stores/evolution'
+  import('./stores/evolution')
+  // @ts-ignore
   export type { ImplantPurchase } from './stores/factory'
   import('./stores/factory')
   // @ts-ignore
@@ -687,6 +691,9 @@ declare global {
   // @ts-ignore
   export type { TrainerBattleSpeed } from './stores/trainerBattle'
   import('./stores/trainerBattle')
+  // @ts-ignore
+  export type { UltraSceneItem } from './stores/ultraScene'
+  import('./stores/ultraScene')
   // @ts-ignore
   export type { TravelMapApi } from './stores/zoneTravel'
   import('./stores/zoneTravel')
@@ -1165,6 +1172,7 @@ declare module 'vue' {
     readonly useTypeChartModalStore: UnwrapRef<typeof import('./stores/typeChartModal')['useTypeChartModalStore']>
     readonly useTypeInfoModalStore: UnwrapRef<typeof import('./stores/typeInfoModal')['useTypeInfoModalStore']>
     readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
+    readonly useUltraSceneStore: UnwrapRef<typeof import('./stores/ultraScene')['useUltraSceneStore']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
     readonly useUselessItems: UnwrapRef<typeof import('./composables/useUselessItems')['useUselessItems']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>

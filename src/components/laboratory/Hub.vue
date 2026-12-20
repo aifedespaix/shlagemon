@@ -47,6 +47,7 @@ function collect(id: string) {
       shlagpur: formatCompact(loot.shlagpur, locale.value),
     }), { category: 'money', level: 0, pop: true })
   }
+  loot?.growth?.ultra?.forEach(mon => useUltraSceneStore().push(mon))
   if (loot?.growth?.rarity)
     toast.success(t(`${ek}.grown`, { n: loot.growth.rarity, count: loot.growth.mons }), { category: 'shlagemon', level: 1 })
 }
