@@ -108,6 +108,13 @@ function zoneMaxLevel(zoneId: SavageZoneId): number {
     : 0
 }
 
+/** A further talk of a defeated king, heard once the player went `gap` levels past their zone. */
+interface KingExtra {
+  readonly name: string
+  readonly gap: number
+  readonly spec: TalkSpec
+}
+
 /**
  * A defeated king, at the bar once beaten: the defeat talk first, then a
  * second talk once the player went fifteen levels further.
@@ -118,6 +125,7 @@ function king(
   defeat: TalkSpec,
   later: TalkSpec,
   overrides: Partial<Pick<TalkSpec, 'isRelevant'>> = {},
+  extras: readonly KingExtra[] = [],
 ): BarPatron {
   const id = `king-${zoneId}`
   const village = barVillageOfKing(zoneId)
@@ -139,6 +147,10 @@ function king(
         ...later,
         isUnlocked: ctx => ctx.highestLevel >= zoneMaxLevel(zoneId) + 15,
       }),
+      ...extras.map(extra => talk(id, extra.name, {
+        ...extra.spec,
+        isUnlocked: ctx => ctx.highestLevel >= zoneMaxLevel(zoneId) + extra.gap,
+      })),
     ],
   }
 }
@@ -429,7 +441,15 @@ export const barPatrons: readonly BarPatron[] = [
     },
   }, {
     speakers: [undefined, undefined, balkanusse],
-  }),
+  }, {}, [
+    {
+      name: 'dossier',
+      gap: 30,
+      spec: {
+        speakers: [undefined, undefined, balkanusse],
+      },
+    },
+  ]),
   king('vallee-des-chieurs', jkRalwing, {
     speakers: [undefined, undefined, balkanusse],
     choices: {
@@ -467,7 +487,15 @@ export const barPatrons: readonly BarPatron[] = [
     },
   }, {
     speakers: [undefined, undefined, balkanusse],
-  }),
+  }, {}, [
+    {
+      name: 'abonne',
+      gap: 30,
+      spec: {
+        speakers: [undefined, undefined, balkanusse],
+      },
+    },
+  ]),
   king('mont-kouillasse', etronMuscle, {
     speakers: [undefined, undefined, balkanusse],
     choices: {

@@ -6288,6 +6288,10 @@ data:
           line1: They invited me on TV to talk about violence against women. I talked about immigration for an hour.
           line2: When the attacker is a local, I change the subject. That's my method. Very rigorous.
           line3: She got a whole show to herself. The violence didn't get a single minute.
+        dossier:
+          line1: I keep a tally of assaults. When the attacker is called Mohamed, I post it within the hour. When he's called Gérard, I launch an in-depth investigation. It always takes longer.
+          line2: One woman in three suffers violence. In most cases I don't have the attacker's address, so I can't talk about it. It's my only point in common with the police.
+          line3: She has an app to report assaults. It only works in certain neighbourhoods. The ones she was told about.
       king-vallee-des-chieurs:
         teaser: She's writing a book about you. Without asking.
         line1: I invented a world with dragons, elves, magic and flying broomsticks.
@@ -6375,6 +6379,10 @@ data:
           line1: I teach women not to work. It's a full-time job. Eight hours of video a day.
           line2: A husband? I don't have time. I'm too busy explaining how to be a good wife.
           line3: She sells a course called "Becoming a Homemaker". It's taken online. From a bar.
+        abonne:
+          line1: My number-one subscriber paid €2,400 to learn I was right. He wasn't refunded. It's a masterclass.
+          line2: I defend the housewife, provided she stays inside my subscription. To get out, it's the higher tier.
+          line3: Her audience is men who wanted a perfect wife and settled for a subscription. It works better, and it's cheaper to maintain.
       king-mont-kouillasse:
         teaser: He bought the bar. He renamed it X.
         line1: I bought the bar. I renamed it X. I fired the waiters, the chairs and the house rules.

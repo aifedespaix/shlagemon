@@ -227,6 +227,10 @@ fr:
       line1: On m'a invitée à la télé pour parler des violences faites aux femmes. J'ai parlé d'immigration pendant une heure.
       line2: Quand l'agresseur est bien de chez nous, je change de sujet. C'est ma méthode. Très rigoureuse.
       line3: Elle a eu une émission rien qu'à elle. Les violences, elles, n'ont pas eu une minute.
+    dossier:
+      line1: Je tiens un décompte des agressions. Quand l'agresseur s'appelle Mohamed, je le publie dans l'heure. Quand il s'appelle Gérard, je lance une enquête de fond. Elle dure toujours plus longtemps.
+      line2: Une femme sur trois subit des violences. Dans la plupart des cas, je n'ai pas l'adresse de l'agresseur, donc je ne peux pas en parler. C'est mon seul point commun avec la police.
+      line3: Elle a une application pour signaler les agressions. Elle ne marche que dans certains quartiers. Ceux qu'on lui a indiqués.
   king-vallee-des-chieurs:
     teaser: Elle écrit un livre sur toi. Sans te demander.
     defeat:
@@ -287,6 +291,10 @@ fr:
       line1: J'explique aux femmes qu'il ne faut pas travailler. C'est un travail à plein temps. Huit heures de vidéo par jour.
       line2: Un mari ? Je n'ai pas le temps. Je suis trop occupée à expliquer comment être une bonne épouse.
       line3: Elle vend une formation « Devenir une femme d'intérieur ». Elle se suit en ligne. Depuis un bar.
+    abonne:
+      line1: Mon abonné numéro un a payé 2 400 € pour savoir que j'avais raison. Il n'a pas été remboursé. C'est une masterclass.
+      line2: Je défends la femme d'intérieur, à condition qu'elle reste à l'intérieur de mon abonnement. Pour sortir, c'est le palier supérieur.
+      line3: Son public est composé d'hommes qui voulaient une épouse parfaite et qui ont préféré un abonnement. Ça marche mieux, c'est moins cher à entretenir.
   king-mont-kouillasse:
     teaser: Il a racheté le bar. Il l'a renommé X.
     defeat:
@@ -612,6 +620,10 @@ en:
       line1: They invited me on TV to talk about violence against women. I talked about immigration for an hour.
       line2: When the attacker is a local, I change the subject. That's my method. Very rigorous.
       line3: She got a whole show to herself. The violence didn't get a single minute.
+    dossier:
+      line1: I keep a tally of assaults. When the attacker is called Mohamed, I post it within the hour. When he's called Gérard, I launch an in-depth investigation. It always takes longer.
+      line2: One woman in three suffers violence. In most cases I don't have the attacker's address, so I can't talk about it. It's my only point in common with the police.
+      line3: She has an app to report assaults. It only works in certain neighbourhoods. The ones she was told about.
   king-vallee-des-chieurs:
     teaser: She's writing a book about you. Without asking.
     defeat:
@@ -672,6 +684,10 @@ en:
       line1: I teach women not to work. It's a full-time job. Eight hours of video a day.
       line2: A husband? I don't have time. I'm too busy explaining how to be a good wife.
       line3: She sells a course called "Becoming a Homemaker". It's taken online. From a bar.
+    abonne:
+      line1: My number-one subscriber paid €2,400 to learn I was right. He wasn't refunded. It's a masterclass.
+      line2: I defend the housewife, provided she stays inside my subscription. To get out, it's the higher tier.
+      line3: Her audience is men who wanted a perfect wife and settled for a subscription. It works better, and it's cheaper to maintain.
   king-mont-kouillasse:
     teaser: He bought the bar. He renamed it X.
     defeat:
