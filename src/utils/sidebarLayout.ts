@@ -19,6 +19,14 @@ export interface SidebarState {
 export const RAIL_WIDTH = '3rem'
 /** Space between the rail and the panels (grid gap). */
 export const RAIL_OFFSET = '3.25rem'
+
+/**
+ * Width of each side column on desktop, the same on both sides so that the
+ * center stays centered: 22rem at 1280 px, 20 vw in between, 32rem on very
+ * wide screens, never more than a quarter of the screen. The left column
+ * holds the rail inside it, so its panels are RAIL_OFFSET narrower.
+ */
+export const SIDE_WIDTH = 'min(clamp(22rem, 20vw, 32rem), 25%)'
 /** Height of a folded panel: its title bar. */
 export const FOLDED_HEIGHT = 'calc(2rem + 2px)'
 export const DEFAULT_RATIO = 0.6

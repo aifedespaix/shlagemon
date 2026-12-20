@@ -17,7 +17,7 @@ import { TOOL_PANELS } from '~/type/layout'
 import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
 import { rightColumnBoxes as computeRightBoxes, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO } from '~/utils/notifications'
-import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
+import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDE_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
 
 /**
  * Game screen in three layers: the scene and the tool panels at the base, the
@@ -310,7 +310,7 @@ function sidebarStyle(tool: ToolPanelId, style: CSSProperties): CSSProperties {
       zIndex: 25,
       justifySelf: 'start',
       marginLeft: RAIL_OFFSET,
-      width: '20rem',
+      width: `calc(${SIDE_WIDTH} - ${RAIL_OFFSET})`,
       maxWidth: 'calc(100vw - 4rem)',
       height: '100%',
       boxShadow: '0 14px 40px -8px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(100 116 139 / 0.4)',

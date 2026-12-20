@@ -1,5 +1,6 @@
 import type { LayoutScene } from '~/type/layout'
 import { describe, expect, it } from 'vitest'
+import { SIDE_WIDTH } from '~/utils/sidebarLayout'
 import { computeLayoutGrid } from './layoutGrid'
 
 function scene(overrides: Partial<LayoutScene>): LayoutScene {
@@ -14,6 +15,8 @@ function scene(overrides: Partial<LayoutScene>): LayoutScene {
     ...overrides,
   }
 }
+
+const side = `minmax(0, ${SIDE_WIDTH})`
 
 describe('computeLayoutGrid — mobile', () => {
   it('gives the whole height to the scene when no tool is open', () => {
@@ -106,7 +109,7 @@ describe('computeLayoutGrid — desktop', () => {
 
   it('places the panels on three columns', () => {
     const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools }))
-    expect(grid.columns).toBe('minmax(0, calc(min(20rem, 25%) + 3.25rem)) minmax(0, 1fr) minmax(0, min(20rem, 25%))')
+    expect(grid.columns).toBe(`${side} minmax(0, 1fr) ${side}`)
     expect(grid.placements.infos?.area).toBe('1 / 1 / 2 / 4')
     expect(grid.placements.inventory?.area).toBe('2 / 1 / 3 / 2')
     expect(grid.placements.achievements?.area).toBe('2 / 1 / 3 / 2')
@@ -138,7 +141,7 @@ describe('computeLayoutGrid — desktop', () => {
 
   it('reduces the left column to the rail width', () => {
     const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools, railed: true }))
-    expect(grid.columns).toBe('3rem minmax(0, 1fr) minmax(0, min(20rem, 25%))')
+    expect(grid.columns).toBe(`3rem minmax(0, 1fr) ${side}`)
     expect(grid.placements.rail?.area).toBe('2 / 1 / 3 / 2')
   })
 

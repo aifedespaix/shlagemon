@@ -8,7 +8,7 @@ import type {
   PanelPlacement,
   ToolPanelId,
 } from '~/type/layout'
-import { RAIL_OFFSET, RAIL_WIDTH } from '~/utils/sidebarLayout'
+import { RAIL_WIDTH, SIDE_WIDTH } from '~/utils/sidebarLayout'
 
 /** A rectangle of the grid, expressed with grid line numbers (end excluded). */
 interface GridRect {
@@ -25,9 +25,9 @@ interface RawPlacement {
 
 const COLUMN_ORDER: readonly LayoutColumn[] = ['left', 'center', 'right']
 
-const SIDE_COLUMN = 'minmax(0, min(20rem, 25%))'
-/** Left column: the icon rail, then the panels. */
-const LEFT_COLUMN = `minmax(0, calc(min(20rem, 25%) + ${RAIL_OFFSET}))`
+const SIDE_COLUMN = `minmax(0, ${SIDE_WIDTH})`
+/** Left column: the icon rail, then the panels, as wide as the right column. */
+const LEFT_COLUMN = SIDE_COLUMN
 const RAIL_COLUMN = RAIL_WIDTH
 const CENTER_COLUMN = 'minmax(0, 1fr)'
 const FULL_ROW = 'minmax(0, 1fr)'
