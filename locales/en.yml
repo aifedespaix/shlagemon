@@ -2555,6 +2555,8 @@ components:
       change: Change
       clear: Remove the favourite
       modalTitle: Favourite Shlagemon for this zone
+      hint: It becomes your main as soon as you enter here.
+      modalHint: The chosen Shlagemon automatically becomes your main as soon as you enter this zone. When you leave, you can switch back to your previous main.
   pwa:
     InstallBanner:
       title: Install the app?

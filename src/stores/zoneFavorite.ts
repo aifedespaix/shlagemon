@@ -31,8 +31,16 @@ export const useZoneFavoriteStore = defineStore('zoneFavorite', () => {
       : undefined
   }
 
+  /** Zones sauvages et laboratoire (légendaires) : les villages n'ont pas de combat. */
+  function supportsFavorite(zoneId: ZoneId): boolean {
+    const z = zone.zones.find(x => x.id === zoneId)
+    return !!z && (z.type === 'sauvage' || z.id === 'laboratory')
+  }
+
   function favoriteOf(zoneId: ZoneId): DexShlagemon | undefined {
-    return find(favorites.value[zoneId])
+    return supportsFavorite(zoneId)
+      ? find(favorites.value[zoneId])
+      : undefined
   }
 
   function set(zoneId: ZoneId, mon: DexShlagemon | null) {
@@ -108,6 +116,7 @@ export const useZoneFavoriteStore = defineStore('zoneFavorite', () => {
     forcedId,
     leave,
     favoriteOf,
+    supportsFavorite,
     set,
     resolve,
   }
