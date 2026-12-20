@@ -4,7 +4,7 @@ export type CardState = 'principal' | 'new' | 'multi' | 'legend' | 'busy'
 
 export interface StateChip {
   /** `tired` : épuisé (fatigue au maximum), sans cadre propre. */
-  state: CardState | 'tired' | 'ultra'
+  state: CardState | 'tired'
   /** Texte lu par les lecteurs d'écran et affiché en infobulle. */
   label: string
   /** Icône UnoCSS ; absente pour la pastille textuelle « NEW ». */
@@ -16,14 +16,13 @@ export interface StateChip {
 /** Une pastille par état cumulé : la couleur n'est jamais le seul signal. */
 defineProps<{ chips: StateChip[] }>()
 
-const COLORS: Record<CardState | 'tired' | 'ultra', string> = {
+const COLORS: Record<CardState | 'tired', string> = {
   principal: 'bg-sky-600 dark:bg-sky-400',
   new: 'bg-emerald-600 dark:bg-emerald-400',
   multi: 'bg-pink-600 dark:bg-pink-400',
   legend: 'bg-yellow-600 dark:bg-amber-400',
   busy: 'bg-slate-500 dark:bg-slate-400',
   tired: 'bg-red-600 dark:bg-red-400',
-  ultra: 'ultra-chip',
 }
 </script>
 
@@ -43,12 +42,3 @@ const COLORS: Record<CardState | 'tired' | 'ultra', string> = {
     </span>
   </span>
 </template>
-
-<style>
-/* Pastille ultra shiny : dégradé conique plat, même teinte que le cadre arc-en-ciel. */
-.ultra-chip {
-  background: conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #6366f1, #d946ef, #ef4444);
-  color: #fff;
-  text-shadow: 0 0 2px rgb(0 0 0 / 0.6);
-}
-</style>
