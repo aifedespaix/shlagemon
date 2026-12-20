@@ -4494,6 +4494,10 @@ components:
       balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
       reset: Réinitialiser
       done: Terminé
+    Button:
+      label: Croa de l'espace
+      on: actif
+      off: éteint
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
