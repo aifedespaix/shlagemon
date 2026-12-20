@@ -232,6 +232,7 @@ declare global {
   const useCouchStore: typeof import('./stores/couch').useCouchStore
   const useCountdown: typeof import('@vueuse/core').useCountdown
   const useCounter: typeof import('@vueuse/core').useCounter
+  const useCroaModal: typeof import('./composables/useCroaModal').useCroaModal
   const useCssModule: typeof import('vue').useCssModule
   const useCssSupports: typeof import('@vueuse/core').useCssSupports
   const useCssVar: typeof import('@vueuse/core').useCssVar
@@ -918,6 +919,7 @@ declare module 'vue' {
     readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
     readonly useCountdown: UnwrapRef<typeof import('@vueuse/core')['useCountdown']>
     readonly useCounter: UnwrapRef<typeof import('@vueuse/core')['useCounter']>
+    readonly useCroaModal: UnwrapRef<typeof import('./composables/useCroaModal')['useCroaModal']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssSupports: UnwrapRef<typeof import('@vueuse/core')['useCssSupports']>
     readonly useCssVar: UnwrapRef<typeof import('@vueuse/core')['useCssVar']>

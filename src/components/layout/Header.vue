@@ -7,7 +7,7 @@ import { useAudioStore } from '~/stores/audio'
 
 const showSettings = ref(false)
 const showAudio = ref(false)
-const showCroa = ref(false)
+const { open: showCroa } = useCroaModal()
 const resistance = useResistanceStore()
 const croa = useSpaceCroaStore()
 croa.releaseHolders()

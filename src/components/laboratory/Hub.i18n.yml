@@ -17,6 +17,8 @@ fr:
   storeHint: Master Shlagéball, ceinture de capture
   resistance: La Résistance
   resistanceHint: '{n}/{total} Shlagémons maxés'
+  croa: Croa de l'espace
+  croaHint: Capture automatique
 en:
   ship: Go hunting
   shipHint: Ship · asteroids, waves, legendary signals
@@ -36,3 +38,5 @@ en:
   storeHint: Master Shlageball, capture belt
   resistance: The Resistance
   resistanceHint: '{n}/{total} Shlagemons maxed'
+  croa: Space Croak
+  croaHint: Automatic capture

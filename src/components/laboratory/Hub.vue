@@ -25,6 +25,7 @@ const sheet = ref(false)
 const anomaly = useAnomalyStore()
 const storeOpen = ref(false)
 const resistanceOpen = ref(false)
+const croaModal = useCroaModal()
 const weekName = computed(() => t(shlagemonTypes[weeklyType()].name))
 /** Emplacements verrouillés montrés (les deux prochains). */
 const locked = computed(() => Array.from({
@@ -99,6 +100,18 @@ function collect(id: string) {
           <span class="flex flex-col">
             <b>{{ t(`${k}.resistance`) }}</b>
             <span class="text-xs opacity-70">{{ t(`${k}.resistanceHint`, { n: resistance.maxedCount, total: allShlagemons.length }) }}</span>
+          </span>
+        </button>
+        <button
+          v-if="resistance.croaUnlocked"
+          type="button"
+          class="min-h-16 flex flex-1 items-center gap-3 border rounded-xl bg-white p-3 text-left transition hover:border-brand dark:bg-slate-900"
+          @click="croaModal.show()"
+        >
+          <span class="i-game-icons:galaxy text-2xl text-violet-500" />
+          <span class="flex flex-col">
+            <b>{{ t(`${k}.croa`) }}</b>
+            <span class="text-xs opacity-70">{{ t(`${k}.croaHint`) }}</span>
           </span>
         </button>
       </div>

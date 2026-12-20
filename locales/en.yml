@@ -3830,6 +3830,8 @@ components:
       storeHint: Master Shlageball, capture belt
       resistance: The Resistance
       resistanceHint: '{n}/{total} Shlagemons maxed'
+      croa: Space Croak
+      croaHint: Automatic capture
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'

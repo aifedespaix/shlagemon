@@ -3837,6 +3837,8 @@ components:
       storeHint: Master Shlagéball, ceinture de capture
       resistance: La Résistance
       resistanceHint: '{n}/{total} Shlagémons maxés'
+      croa: Croa de l'espace
+      croaHint: Capture automatique
     Resistance:
       title: La Résistance Shlag
       count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'

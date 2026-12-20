@@ -306,6 +306,10 @@ function onUse(item: Item) {
   else if (item.type === 'evolution') {
     evoItemStore.open(item)
   }
+  else if (item.id === 'space-croa') {
+    useCroaModal().show()
+    usage.markUsed(item.id)
+  }
   else if (item.wearable) {
     wearableStore.open(item)
   }
