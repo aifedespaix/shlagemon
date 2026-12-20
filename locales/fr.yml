@@ -2893,9 +2893,13 @@ components:
       newPost: A posté sur Touitère.
       loggingOut: Fermeture de session…
       loggingOutHint: Merci d'avoir utilisé le cyber. À bientôt.
+      menu:
+        arrange: Réorganiser les icônes
     Window:
       minimize: Réduire
       close: Fermer
+      maximize: Agrandir
+      restore: Réduire la taille
     EtronCoin:
       pair: ÉTRC · Étron Coin
       live: Cours en direct, mis à jour toutes les 10 s, même quand tu n'es pas là.
@@ -3628,6 +3632,8 @@ components:
         lotLeft: Encore {n} aujourd'hui
         sell: Vendre (maintenir)
         sold: Lot repris. +{n} Shlagpurs.
+    ContextMenu:
+      label: Menu contextuel
   lootbox:
     Gift:
       rarity:

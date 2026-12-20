@@ -1,4 +1,6 @@
 fr:
+  menu:
+    arrange: Réorganiser les icônes
   guest: Invité
   password: Mot de passe
   login: Se connecter
@@ -54,6 +56,8 @@ fr:
     empty: Vider la corbeille
     refused: La corbeille refuse de se vider. Elle aussi tient à ses vieilles idées.
 en:
+  menu:
+    arrange: Arrange icons
   guest: Guest
   password: Password
   login: Log in

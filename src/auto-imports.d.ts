@@ -19,12 +19,15 @@ declare global {
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
   const MULTI_EXP_MAX_ACTIVE_COST: typeof import('./stores/multiExp').MULTI_EXP_MAX_ACTIVE_COST
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
+  const PC_SYSTEM_FOLDERS: typeof import('./stores/pcFiles').PC_SYSTEM_FOLDERS
+  const PC_TRASH: typeof import('./stores/pcFiles').PC_TRASH
   const PSY_PITY_SPECIES_ID: typeof import('./stores/egg').PSY_PITY_SPECIES_ID
   const PSY_PITY_THRESHOLD: typeof import('./stores/egg').PSY_PITY_THRESHOLD
   const ROWS: typeof import('./composables/useConnectFour').ROWS
@@ -92,6 +95,7 @@ declare global {
   const isReadonly: typeof import('vue').isReadonly
   const isRef: typeof import('vue').isRef
   const isShallow: typeof import('vue').isShallow
+  const isSystemFolder: typeof import('./stores/pcFiles').isSystemFolder
   const isTypingTarget: typeof import('./composables/useDirectionKeys').isTypingTarget
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const markRaw: typeof import('vue').markRaw
@@ -125,6 +129,7 @@ declare global {
   const preferredDark: typeof import('./composables/dark').preferredDark
   const provide: typeof import('vue').provide
   const provideLocal: typeof import('@vueuse/core').provideLocal
+  const providePcContextMenu: typeof import('./composables/usePcContextMenu').providePcContextMenu
   const randomColumn: typeof import('./composables/useConnectFour').randomColumn
   const reactify: typeof import('@vueuse/core').reactify
   const reactifyObject: typeof import('@vueuse/core').reactifyObject
@@ -381,6 +386,9 @@ declare global {
   const usePaletteStore: typeof import('./stores/palette').usePaletteStore
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
+  const usePcContextMenu: typeof import('./composables/usePcContextMenu').usePcContextMenu
+  const usePcContextMenuHost: typeof import('./composables/usePcContextMenu').usePcContextMenuHost
+  const usePcFilesStore: typeof import('./stores/pcFiles').usePcFilesStore
   const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePcSfx: typeof import('./composables/usePcSfx').usePcSfx
@@ -560,6 +568,9 @@ declare global {
   export type { PageHeadOptions } from './composables/usePageHead'
   import('./composables/usePageHead')
   // @ts-ignore
+  export type { PcMenuItem, PcMenuEntry, PcMenuState } from './composables/usePcContextMenu'
+  import('./composables/usePcContextMenu')
+  // @ts-ignore
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
   // @ts-ignore
@@ -677,6 +688,9 @@ declare global {
   export type { ToastState } from './stores/notifications'
   import('./stores/notifications')
   // @ts-ignore
+  export type { PcNodeKind, PcNode, PcSlot, PcSystemFolder } from './stores/pcFiles'
+  import('./stores/pcFiles')
+  // @ts-ignore
   export type { UpdateCheckStatus, UpdateProgress } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
   // @ts-ignore
@@ -715,12 +729,15 @@ declare module 'vue' {
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
     readonly MULTI_EXP_MAX_ACTIVE_COST: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_ACTIVE_COST']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
+    readonly PC_SYSTEM_FOLDERS: UnwrapRef<typeof import('./stores/pcFiles')['PC_SYSTEM_FOLDERS']>
+    readonly PC_TRASH: UnwrapRef<typeof import('./stores/pcFiles')['PC_TRASH']>
     readonly PSY_PITY_SPECIES_ID: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_SPECIES_ID']>
     readonly PSY_PITY_THRESHOLD: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_THRESHOLD']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
@@ -787,6 +804,7 @@ declare module 'vue' {
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
+    readonly isSystemFolder: UnwrapRef<typeof import('./stores/pcFiles')['isSystemFolder']>
     readonly isTypingTarget: UnwrapRef<typeof import('./composables/useDirectionKeys')['isTypingTarget']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
@@ -820,6 +838,7 @@ declare module 'vue' {
     readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
+    readonly providePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['providePcContextMenu']>
     readonly randomColumn: UnwrapRef<typeof import('./composables/useConnectFour')['randomColumn']>
     readonly reactify: UnwrapRef<typeof import('@vueuse/core')['reactify']>
     readonly reactifyObject: UnwrapRef<typeof import('@vueuse/core')['reactifyObject']>
@@ -1076,6 +1095,9 @@ declare module 'vue' {
     readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenu']>
+    readonly usePcContextMenuHost: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenuHost']>
+    readonly usePcFilesStore: UnwrapRef<typeof import('./stores/pcFiles')['usePcFilesStore']>
     readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>

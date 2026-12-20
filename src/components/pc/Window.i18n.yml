@@ -1,6 +1,10 @@
 fr:
   minimize: Réduire
+  maximize: Agrandir
+  restore: Réduire la taille
   close: Fermer
 en:
   minimize: Minimize
+  maximize: Maximize
+  restore: Restore size
   close: Close

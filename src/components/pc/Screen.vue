@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { DesktopEntry } from './DesktopIcons.vue'
 import type { PcGameId } from '~/data/pc/games'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
+import { providePcContextMenu, usePcContextMenu } from '~/composables/usePcContextMenu'
 import { etronDecision } from '~/data/etronDecisions'
 import { pcGameLooks, pcGames, pcGameSizes, villageGames } from '~/data/pc/games'
 import { usePlayerStore } from '~/stores/player'
@@ -33,6 +35,8 @@ const { loggedIn: sessionOpen } = usePcSession()
 const sfx = usePcSfx()
 const music = useMusicPlayerStore()
 const slipRoad = useSlipRoadStore()
+const contextMenu = providePcContextMenu()
+const desktopIcons = ref<{ resetLayout: () => void } | null>(null)
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
@@ -41,9 +45,16 @@ const wallpaper = computed(() => `url(/pc/wallpapers/${props.villageId}.svg)`)
 
 type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | 'oignon' | PcGameId
 interface PcWindow {
+  /** Identifies the window: the app, or the app and its document. */
+  key: string
   app: AppId
   x: number
   y: number
+  /** Size of the window: the default one until the player drags an edge. */
+  width: number
+  height: number
+  /** Fills the desktop. Going back to normal restores the default size. */
+  maximized: boolean
   z: number
   minimized: boolean
 }
@@ -161,6 +172,29 @@ const apps = computed(() => ([
   badge: badges.value[id] ?? 0,
 })))
 
+/** Icons of the desktop grid: the apps for now. */
+const desktopEntries = computed<DesktopEntry[]>(() => apps.value.map(app => ({
+  id: app.id,
+  label: app.label,
+  aria: app.badge
+    ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}`
+    : app.label,
+  icon: app.icon,
+  tile: app.tile,
+  badge: app.badge,
+})))
+
+/** Menu of the bare desktop. */
+const { handlers: desktopMenuHandlers } = usePcContextMenu(contextMenu)
+const desktopMenu = computed(() => desktopMenuHandlers(() => [
+  {
+    id: 'arrange',
+    label: t('components.pc.Screen.menu.arrange'),
+    icon: 'i-carbon:grid',
+    run: () => desktopIcons.value?.resetLayout(),
+  },
+]))
+
 /** Title and icon of an app's window. */
 function titleOf(app: AppId) {
   return {
@@ -176,6 +210,7 @@ const focused = computed(() => windows.value
     ? w
     : top, undefined))
 
+/** Default size of an app's window, kept inside the desktop. */
 function size(app: AppId) {
   const base = sizes[app]
   return {
@@ -184,8 +219,16 @@ function size(app: AppId) {
   }
 }
 
-function clamp(app: AppId, x: number, y: number) {
-  const { width } = size(app)
+/** Size a window is drawn with: its own, kept inside the desktop. */
+function dims(win: PcWindow) {
+  return {
+    width: Math.min(win.width, Math.max(280, deskWidth.value - 8)),
+    height: Math.min(win.height, Math.max(200, deskHeight.value - 8)),
+  }
+}
+
+function clamp(win: Pick<PcWindow, 'width'>, x: number, y: number) {
+  const { width } = win
   return {
     x: Math.round(Math.min(Math.max(x, 96 - width), deskWidth.value - 96)),
     y: Math.round(Math.min(Math.max(y, 0), deskHeight.value - 36)),
@@ -207,7 +250,7 @@ function setMessenger(el: unknown) {
 
 function openApp(app: AppId, chat?: string) {
   startMenu.value = false
-  const existing = windows.value.find(w => w.app === app)
+  const existing = windows.value.find(w => w.key === app)
   if (existing) {
     focus(existing)
   }
@@ -216,8 +259,12 @@ function openApp(app: AppId, chat?: string) {
     const { width, height } = size(app)
     const offset = windows.value.length * 28
     windows.value.push({
+      key: app,
       app,
-      ...clamp(app, (deskWidth.value - width) / 2 + offset, Math.max(8, (deskHeight.value - height) / 2 - 16) + offset),
+      width,
+      height,
+      maximized: false,
+      ...clamp({ width }, (deskWidth.value - width) / 2 + offset, Math.max(8, (deskHeight.value - height) / 2 - 16) + offset),
       z: ++topZ,
       minimized: false,
     })
@@ -265,7 +312,27 @@ function close(win: PcWindow) {
 }
 
 function move(win: PcWindow, x: number, y: number) {
-  Object.assign(win, clamp(win.app, x, y))
+  Object.assign(win, clamp(dims(win), x, y))
+}
+
+function resize(win: PcWindow, rect: { x: number, y: number, width: number, height: number }) {
+  win.width = Math.min(rect.width, deskWidth.value)
+  win.height = Math.min(rect.height, deskHeight.value)
+  Object.assign(win, clamp(win, rect.x, rect.y))
+}
+
+/** Big button / double click: fills the desktop, then goes back to the default size, centered. */
+function toggleMaximize(win: PcWindow) {
+  focus(win)
+  if (!win.maximized) {
+    win.maximized = true
+    return
+  }
+  win.maximized = false
+  const { width, height } = size(win.app)
+  win.width = width
+  win.height = height
+  Object.assign(win, clamp(win, (deskWidth.value - width) / 2, Math.max(8, (deskHeight.value - height) / 2 - 16)))
 }
 
 /** Taskbar button: brings the window up, or hides it when it is on top. */
@@ -513,6 +580,8 @@ function launchOignon() {
     :style="{ backgroundImage: wallpaper }"
     @keydown="onKeydown"
   >
+    <PcContextMenu :sheet="fill" />
+
     <!-- Logout -->
     <div
       v-if="loggingOut"
@@ -573,44 +642,27 @@ function launchOignon() {
     <!-- Desktop -->
     <template v-else>
       <div ref="desktop" class="relative min-h-0 flex-1">
-        <ul
-          class="absolute left-2 top-2 grid grid-flow-col grid-rows-[repeat(auto-fill,6rem)] gap-1"
-          style="max-height: calc(100% - 1rem)"
+        <PcDesktopIcons
+          ref="desktopIcons"
+          :entries="desktopEntries"
+          :width="deskWidth"
+          :height="deskHeight"
           :aria-label="t('components.pc.Screen.desktop')"
-        >
-          <li v-for="app in apps" :key="app.id">
-            <button
-              type="button"
-              :aria-label="app.badge ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}` : app.label"
-              class="group h-24 w-20 flex flex-col items-center gap-1 rounded-lg p-1 text-white focus-visible:bg-white/25 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
-              @click="launch(app.id)"
-            >
-              <span class="relative h-12 w-12 flex items-center justify-center rounded-xl shadow-lg ring-2 ring-white/40" :class="app.tile">
-                <PcAppIcon :icon="app.icon" class="h-8 w-8" />
-                <span
-                  v-if="app.badge"
-                  class="absolute min-w-5 rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-5 ring-2 ring-white -right-2 -top-2"
-                >
-                  {{ app.badge }}
-                </span>
-              </span>
-              <span class="[text-shadow:0_1px_2px_rgb(0_0_0/0.9)] line-clamp-2 text-center text-xs font-semibold leading-tight">
-                {{ app.label }}
-              </span>
-            </button>
-          </li>
-        </ul>
+          v-bind="desktopMenu"
+          @open="launch($event as AppId | 'counter')"
+        />
 
         <PcWindow
           v-for="win in windows"
           v-show="!win.minimized"
-          :key="win.app"
+          :key="win.key"
           :title="titleOf(win.app).title"
           :icon="titleOf(win.app).icon"
           :fill="fill"
+          :maximized="win.maximized"
           :x="win.x"
           :y="win.y"
-          v-bind="size(win.app)"
+          v-bind="dims(win)"
           :z="win.z"
           :active="focused === win"
           :bare="immersive && focused === win"
@@ -618,6 +670,8 @@ function launchOignon() {
           @minimize="win.minimized = true"
           @close="close(win)"
           @move="(x: number, y: number) => move(win, x, y)"
+          @resize="rect => resize(win, rect)"
+          @maximize="toggleMaximize(win)"
         >
           <PcMessenger
             v-if="win.app === 'messenger'"

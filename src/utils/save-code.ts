@@ -38,6 +38,7 @@ export const PERSISTED_STORE_KEYS = [
   'mainPanel',
   'miniGame',
   'multiExp',
+  'pcFiles',
   'pcGames',
   'player',
   'playtime',

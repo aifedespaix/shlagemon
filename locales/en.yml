@@ -2886,9 +2886,13 @@ components:
       newPost: Posted on Touitère.
       loggingOut: Closing session…
       loggingOutHint: Thanks for using the cyber café. See you soon.
+      menu:
+        arrange: Arrange icons
     Window:
       minimize: Minimize
       close: Close
+      maximize: Maximize
+      restore: Restore size
     EtronCoin:
       pair: ETRC · Étron Coin
       live: Live price, updated every 10 s, even while you're away.
@@ -3621,6 +3625,8 @@ components:
         lotLeft: '{n} left today'
         sell: Sell (hold)
         sold: Lot taken. +{n} Shlagpurs.
+    ContextMenu:
+      label: Context menu
   lootbox:
     Gift:
       rarity:
