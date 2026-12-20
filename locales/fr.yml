@@ -2634,6 +2634,16 @@ components:
       freeSlots: '{n} emplacement(s) libre(s)'
       openDetail: Voir la fiche de {name}
       sortByEvolution: Évolution proche d'abord
+      cleaned: '{count} Shlagémon(s) retiré(s) du Multi-EXP.'
+      clean: 'Retirer les {count} non éligibles'
+      cleanHint: '{count} Shlagémon(s) de la liste ne gagnent pas d''XP.'
+      cleanConfirm: 'Retirer {count} Shlagémon(s) de la liste ?'
+      cleanCancel: Annuler
+      cleanOk: Retirer
+      cleanReason:
+        tooLow: 'trop faible (plus de {gap} niveaux sous le principal)'
+        exhausted: épuisé
+        busy: occupé
       legend: Légende
       legends:
         missing: Nombre de formes de la lignée pas encore possédées

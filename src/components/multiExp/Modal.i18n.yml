@@ -36,6 +36,16 @@ fr:
     badge: 'Gagner le badge {name}'
     rarity: Avoir un Shlagémon de rareté 100
     shiny: 'Posséder {n} Shlagémons shiny'
+  cleaned: '{count} Shlagémon(s) retiré(s) du Multi-EXP.'
+  clean: 'Retirer les {count} non éligibles'
+  cleanHint: '{count} Shlagémon(s) de la liste ne gagnent pas d''XP.'
+  cleanConfirm: 'Retirer {count} Shlagémon(s) de la liste ?'
+  cleanCancel: Annuler
+  cleanOk: Retirer
+  cleanReason:
+    tooLow: 'trop faible (plus de {gap} niveaux sous le principal)'
+    exhausted: épuisé
+    busy: occupé
 en:
   locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
   listTitle: Shlagémons sharing the XP
@@ -74,3 +84,13 @@ en:
     badge: 'Win the {name} badge'
     rarity: Own a rarity 100 Shlagémon
     shiny: 'Own {n} shiny Shlagémons'
+  cleaned: '{count} Shlagémon(s) removed from the Multi-EXP.'
+  clean: 'Remove the {count} ineligible'
+  cleanHint: '{count} Shlagémon(s) in the list gain no XP.'
+  cleanConfirm: 'Remove {count} Shlagémon(s) from the list?'
+  cleanCancel: Cancel
+  cleanOk: Remove
+  cleanReason:
+    tooLow: 'too weak (over {gap} levels below the main)'
+    exhausted: exhausted
+    busy: busy

@@ -188,6 +188,30 @@ describe('multi exp store', () => {
     expect(gainXp).not.toHaveBeenCalled()
   })
 
+  it('retire d\'un coup les non éligibles et garde le principal et les autres', () => {
+    badges.arena40 = true
+    populate(125)
+    const store = useMultiExpStore()
+    store.add('m0')
+    store.add('m1')
+    store.add('m2')
+    store.add('m3')
+    const [tired, weak, main, ok] = dex.shlagemons as Array<FakeMon & { exhaustedUntil?: number }>
+    tired.exhaustedUntil = Date.now() + 60_000
+    weak.lvl = 10
+    main.lvl = 50
+    ok.lvl = 45
+    dex.activeShlagemon = main
+    expect(store.ineligible.map(i => [i.mon.id, i.reason])).toEqual([
+      [tired.id, 'exhausted'],
+      [weak.id, 'tooLow'],
+    ])
+    const gone = store.removeIneligible()
+    expect(gone.map(m => m.id)).toEqual([tired.id, weak.id])
+    expect(store.members.map(m => m.id)).toEqual([main.id, ok.id])
+    expect(store.ineligible).toHaveLength(0)
+  })
+
   it('refuse d\'ajouter un trop faible et chiffre les niveaux manquants', () => {
     badges.arena40 = true
     populate(3)

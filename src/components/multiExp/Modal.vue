@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { getArena } from '~/data/arenas'
 import { multiExp as multiExpItem } from '~/data/items'
+import { toast } from '~/modules/toast'
 import { MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
 import { getMultiExpHint, multiExpHintRank } from '~/utils/multiExpHint'
 
@@ -114,6 +115,17 @@ const legendItems = computed(() => [
   },
 ])
 
+const confirmClean = ref(false)
+watch(() => store.ineligible.length, (n) => {
+  if (!n)
+    confirmClean.value = false
+})
+function cleanIneligible() {
+  const gone = store.removeIneligible()
+  confirmClean.value = false
+  toast.success(t('components.multiExp.Modal.cleaned', { count: gone.length }), { category: 'shlagemon', level: 1 })
+}
+
 function onPick(mon: DexShlagemon) {
   store.toggle(mon.id)
 }
@@ -222,6 +234,33 @@ function onPick(mon: DexShlagemon) {
             </UiButton>
           </li>
         </ul>
+        <div v-if="store.ineligible.length" class="clean flex flex-col gap-2 rounded-lg p-2 text-sm">
+          <template v-if="!confirmClean">
+            <p>{{ t('components.multiExp.Modal.cleanHint', { count: store.ineligible.length }) }}</p>
+            <UiButton size="sm" variant="tonal" tone="danger" @click="confirmClean = true">
+              <span class="i-carbon:trash-can" aria-hidden="true" />
+              {{ t('components.multiExp.Modal.clean', { count: store.ineligible.length }) }}
+            </UiButton>
+          </template>
+          <template v-else>
+            <p class="font-semibold">
+              {{ t('components.multiExp.Modal.cleanConfirm', { count: store.ineligible.length }) }}
+            </p>
+            <ul class="flex flex-col gap-0.5 text-xs">
+              <li v-for="item in store.ineligible" :key="item.mon.id">
+                <strong>{{ t(item.mon.base.name) }}</strong> ({{ t('components.multiExp.Modal.level', { lvl: item.mon.lvl }) }}) : {{ t(`components.multiExp.Modal.cleanReason.${item.reason}`, { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}
+              </li>
+            </ul>
+            <div class="flex gap-2">
+              <UiButton size="sm" variant="ghost" class="flex-1" @click="confirmClean = false">
+                {{ t('components.multiExp.Modal.cleanCancel') }}
+              </UiButton>
+              <UiButton size="sm" tone="danger" class="flex-1" @click="cleanIneligible">
+                {{ t('components.multiExp.Modal.cleanOk') }}
+              </UiButton>
+            </div>
+          </template>
+        </div>
         <p v-if="freeSlots > 0" class="border border-gray-300 rounded-lg border-dashed px-2 py-1 text-center text-sm opacity-75 dark:border-gray-600">
           {{ t('components.multiExp.Modal.freeSlots', { n: freeSlots }) }}
         </p>
@@ -279,6 +318,10 @@ function onPick(mon: DexShlagemon) {
 </template>
 
 <style scoped>
+.clean {
+  border: 1px solid rgb(180 83 9 / 0.4);
+  background: rgb(217 119 6 / 0.1);
+}
 .rule {
   border-left: 3px solid rgb(14 165 233);
   padding-left: 0.5rem;

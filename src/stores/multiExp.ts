@@ -139,6 +139,26 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Members that receive XP: the active Shlagémon already gets its own. */
   const receivers = computed(() => members.value.filter(m => status(m) === 'gains'))
+  /**
+   * Membres qui ne gagnent pas d'XP pour une raison qui se règle en les retirant :
+   * trop faibles, épuisés ou occupés. Le principal et les XP bloquées (choix du
+   * joueur) ne comptent pas.
+   */
+  interface Ineligible { mon: DexShlagemon, reason: 'tooLow' | 'exhausted' | 'busy' }
+  const ineligible = computed<Ineligible[]>(() => {
+    const list: Ineligible[] = []
+    for (const mon of members.value) {
+      const st = status(mon)
+      if (st === 'principal' || st === 'locked')
+        continue
+      if (mon.busy)
+        list.push({ mon, reason: 'busy' })
+      else if (st === 'tooLow' || st === 'exhausted')
+        list.push({ mon, reason: st })
+    }
+    return list
+  })
+
   const sharePercent = computed(() => multiExpSharePercent(slots.value, receivers.value.length))
   const poolPercent = computed(() => slots.value
     ? MULTI_EXP_BASE_POOL + MULTI_EXP_POOL_PER_SLOT * (slots.value - 1)
@@ -230,6 +250,14 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   function remove(id: string) {
     memberIds.value = memberIds.value.filter(m => m !== id)
+  }
+
+  /** Retire d'un coup tous les membres non éligibles ; renvoie ceux retirés. */
+  function removeIneligible(): DexShlagemon[] {
+    const gone = ineligible.value.map(i => i.mon)
+    const ids = new Set(gone.map(m => m.id))
+    memberIds.value = memberIds.value.filter(id => !ids.has(id))
+    return gone
   }
 
   /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
@@ -377,6 +405,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     slots,
     members,
     receivers,
+    ineligible,
+    removeIneligible,
     sharePercent,
     poolPercent,
     isFull,

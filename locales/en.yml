@@ -2627,6 +2627,16 @@ components:
       freeSlots: '{n} free slot(s)'
       openDetail: Open {name} details
       sortByEvolution: Closest evolution first
+      cleaned: '{count} Shlagémon(s) removed from the Multi-EXP.'
+      clean: 'Remove the {count} ineligible'
+      cleanHint: '{count} Shlagémon(s) in the list gain no XP.'
+      cleanConfirm: 'Remove {count} Shlagémon(s) from the list?'
+      cleanCancel: Cancel
+      cleanOk: Remove
+      cleanReason:
+        tooLow: 'too weak (over {gap} levels below the main)'
+        exhausted: exhausted
+        busy: busy
       legend: Legend
       legends:
         missing: Forms of the line you don't own yet
