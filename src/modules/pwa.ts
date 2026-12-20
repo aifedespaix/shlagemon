@@ -19,6 +19,7 @@ export const install: UserModule = ({ isClient, router }) => {
         },
       })
       store.registerUpdate(updateSW)
+      store.startAutoCheck()
     })
     .catch(() => {})
 }

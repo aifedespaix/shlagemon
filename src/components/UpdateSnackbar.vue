@@ -1,17 +1,48 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { isActivityPanel } from '~/stores/mainPanel'
 import { safeFocus } from '~/utils/focus'
 
 interface PwaUpdateStore {
   needRefresh: boolean
+  snoozedUntil: number
+  snooze: () => void
   reload: () => Promise<void>
 }
 
 const store = usePwaUpdateStore() as unknown as PwaUpdateStore
 const { t } = useI18n()
+const panel = useMainPanelStore()
+const arena = useArenaStore()
+const dialog = useDialogStore()
+const travel = useZoneTravelStore()
+
+const isUpdating = ref(false)
+
+/** Horloge grossière pour lever le « plus tard » sans rechargement de la page. */
+const now = ref(Date.now())
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => (now.value = Date.now()), 15_000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+
+/**
+ * Moment sûr pour proposer le redémarrage : jamais pendant un combat de dresseur, une arène,
+ * une activité plein écran (minijeu, boutique…), un dialogue ou un voyage.
+ */
+const safeMoment = computed(() =>
+  !arena.inBattle
+  && panel.current !== 'trainerBattle'
+  && !isActivityPanel(panel.current)
+  && !dialog.isDialogVisible
+  && !travel.active,
+)
+
+/** La proposition est visible quand une version est prête, que le moment est sûr et qu'elle n'est pas reportée. */
+const visible = computed(() => store.needRefresh && (isUpdating.value || (safeMoment.value && now.value >= store.snoozedUntil)))
 
 /** === UI State ========================================================= */
-const isUpdating = ref(false)
 const hasError = ref<Error | null>(null)
 
 /** Focus sur l’action principale dès l’apparition */
@@ -79,7 +110,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 <template>
   <Transition name="snack-slide">
     <div
-      v-if="store.needRefresh"
+      v-if="visible"
       class="pointer-events-none fixed inset-x-0 bottom-0 z-20000 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom,0)+1rem)]"
       md="pb-[calc(env(safe-area-inset-bottom,0)+1.25rem)]"
     >
@@ -105,7 +136,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             </p>
 
             <p v-if="!isUpdating && !hasError" class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
-              {{ t('components.UpdateSnackbar.explain', 'Clique sur “Recharger” pour appliquer la nouvelle version.') }}
+              {{ t('components.UpdateSnackbar.explain', 'La nouvelle version est prête. Redémarre pour en profiter.') }}
             </p>
 
             <p v-else-if="isUpdating" class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
@@ -115,6 +146,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
           <!-- Actions -->
           <div class="flex items-center gap-2">
+            <UiButton
+              v-if="!isUpdating && !hasError"
+              variant="plain"
+              tone="neutral"
+              @click="store.snooze()"
+            >
+              {{ t('components.UpdateSnackbar.later', 'Plus tard') }}
+            </UiButton>
+
             <UiButton
               v-if="hasError"
               type="default"
@@ -140,7 +180,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                 {{ t('components.UpdateSnackbar.reloading', 'Rechargement…') }}
               </template>
               <template v-else>
-                {{ t('components.UpdateSnackbar.reload', 'Recharger') }}
+                {{ t('components.UpdateSnackbar.reload', 'Redémarrer maintenant') }}
               </template>
             </UiButton>
           </div>

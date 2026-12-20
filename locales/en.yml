@@ -11,13 +11,14 @@ components:
     toggle: Switch theme
   UpdateSnackbar:
     updateAvailable: An update is available.
-    explain: Click “Reload” to apply the new version.
-    reload: Reload
+    explain: The new version is ready. Restart to enjoy it.
+    reload: Restart now
     updating: Updating… this may take a few seconds.
     explainUpdating: Do not close the application during the update.
     reloading: Loading…
     error: The update failed. Please try again.
     retry: Retry
+    later: Later
   arena:
     Panel:
       debug:

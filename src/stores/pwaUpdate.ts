@@ -191,7 +191,52 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
     }
   }
 
+  /** Intervalle entre deux vérifications automatiques. */
+  const AUTO_CHECK_INTERVAL_MS = 30 * 60_000
+  /** Délai minimal entre deux vérifications, quel qu'en soit le déclencheur. */
+  const AUTO_CHECK_MIN_GAP_MS = 10 * 60_000
+  /** Délai avant la première vérification, pour ne pas ralentir le chargement. */
+  const AUTO_CHECK_FIRST_DELAY_MS = 15_000
+  /** Durée du « plus tard » avant de reproposer le redémarrage. */
+  const SNOOZE_MS = 30 * 60_000
+
+  let lastAutoCheck = 0
+  let autoStarted = false
+
+  /** Vérification silencieuse : télécharge et installe en arrière-plan, sans rien proposer avant la fin. */
+  function autoCheck(force = false) {
+    if (needRefresh.value || !registration || isOffline())
+      return
+    if (!force && Date.now() - lastAutoCheck < AUTO_CHECK_MIN_GAP_MS)
+      return
+    lastAutoCheck = Date.now()
+    void checkForUpdate()
+  }
+
+  /** Lance les vérifications automatiques : au démarrage, périodiquement, au retour sur l'onglet. */
+  function startAutoCheck() {
+    if (autoStarted || typeof window === 'undefined')
+      return
+    autoStarted = true
+    setTimeout(autoCheck, AUTO_CHECK_FIRST_DELAY_MS, true)
+    setInterval(autoCheck, AUTO_CHECK_INTERVAL_MS, true)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible')
+        autoCheck()
+    })
+    window.addEventListener('online', () => autoCheck())
+  }
+
+  /** Jusqu'à quand le redémarrage est reporté (« Plus tard »). */
+  const snoozedUntil = ref(0)
+  function snooze() {
+    snoozedUntil.value = Date.now() + SNOOZE_MS
+  }
+
   return {
+    startAutoCheck,
+    snoozedUntil,
+    snooze,
     needRefresh,
     checkStatus,
     progress,
