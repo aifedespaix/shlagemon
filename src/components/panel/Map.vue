@@ -206,7 +206,7 @@ useResizeObserver(root, ([entry]) => {
 .zone-card__info :deep(.zt-mon) {
   position: relative;
   display: block;
-  width: var(--sz);
+  width: max(var(--sz), 4.5rem);
   height: auto;
   overflow: visible;
   border-radius: 0;
@@ -224,6 +224,7 @@ useResizeObserver(root, ([entry]) => {
   place-items: center;
   width: var(--sz);
   height: var(--sz);
+  margin-inline: auto;
   border-radius: 0.625rem;
   background: color-mix(in srgb, var(--zt-c, #a8a878) 28%, transparent);
 }
@@ -244,14 +245,19 @@ useResizeObserver(root, ([entry]) => {
   white-space: nowrap;
 }
 .zone-card__info :deep(.zt-bd) {
-  position: absolute;
-  top: calc(var(--sz) - 1.125rem);
-  right: 0.1875rem;
   display: flex;
   gap: 0.125rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
 }
 .zone-card__info :deep(.zt-bd i) {
-  padding: 0.125rem 0.1875rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border: 1px solid rgb(128 128 150 / 0.35);
   border-radius: 0.25rem;
   background: rgb(255 255 255 / 0.9);
   color: rgb(var(--brand-950));
@@ -260,18 +266,54 @@ useResizeObserver(root, ([entry]) => {
   font-weight: 800;
   line-height: 1;
 }
+.zone-card__info :deep(.zt-bd i.ok) {
+  color: #16a34a;
+}
+.zone-card__info :deep(.zt-bd i.s) {
+  border-color: #e4b72e;
+  color: #b07800;
+}
 .zone-card__info :deep(.zt-bd i.u) {
+  border-color: #d946ef;
   color: #c026d3;
 }
 .zone-card__info :deep(.zt-bd i.r) {
-  color: #db2777;
+  width: auto;
+  min-width: 1.375rem;
+  padding: 0 0.1875rem;
 }
-.zone-card__info :deep(.zt-bd i.s) {
-  color: #b07800;
+.zone-card__info :deep(.zt-bd i.r2) {
+  border-color: #db2777;
+  background: #db2777;
+  color: #fff;
 }
-:global(.dark) .zone-card__info :deep(.zt-bd i) {
+/* Not obtained yet: empty dashed slot, so the missing criteria stay readable. */
+.zone-card__info :deep(.zt-bd i.off) {
+  border-style: dashed;
+  background: transparent;
+  color: rgb(128 128 150);
+  opacity: 0.45;
+}
+.dark .zone-card__info :deep(.zt-bd i) {
   background: rgb(24 24 32 / 0.9);
   color: rgb(var(--brand-50));
+}
+.dark .zone-card__info :deep(.zt-bd i.ok) {
+  color: #4ade80;
+}
+.dark .zone-card__info :deep(.zt-bd i.s) {
+  color: #e4b72e;
+}
+.dark .zone-card__info :deep(.zt-bd i.u) {
+  color: #e879f9;
+}
+.dark .zone-card__info :deep(.zt-bd i.r2) {
+  background: #db2777;
+  color: #fff;
+}
+.dark .zone-card__info :deep(.zt-bd i.off) {
+  background: transparent;
+  color: rgb(128 128 150);
 }
 @media (max-width: 639px) {
   /* Bottom sheet: full width, the species scroll sideways. */

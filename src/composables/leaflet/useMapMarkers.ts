@@ -194,15 +194,21 @@ export function useMapMarkers(map: LeafletMap) {
           return `<li class="zt-mon zt-mon--unknown${hide}"><span class="zt-img shlagemon-silhouette"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="zt-nm">???</span></li>`
         const color = escapeHtml(base.types[0]?.color ?? '#A8A878')
         const name = escapeHtml(t(base.name))
-        const badges = `<span class="zt-bd"><i>✓</i>${mon.isShiny
-          ? '<i class="s">★</i>'
-          : ''}${mon.rarity >= 100
-          ? '<i>100</i>'
-          : ''}${anomaly.active && mon.ultraUnlocked
-          ? '<i class="u">✦</i>'
-          : ''}${anomaly.active && mon.rarity >= 200
-          ? '<i class="r">200</i>'
-          : ''}</span>`
+        // Fixed slots (✓ ★ ✦ + one rarity pill): same place on every tile, missing = dashed. The 200 replaces the 100.
+        const ultra = anomaly.active
+        const rarity = ultra && mon.rarity >= 200
+          ? 200
+          : 100
+        const rarityOn = mon.rarity >= (ultra && mon.rarity >= 200
+          ? 200
+          : 100)
+        const badges = `<span class="zt-bd"><i class="ok">✓</i><i class="s${mon.isShiny
+          ? ''
+          : ' off'}">★</i>${ultra
+          ? `<i class="u${mon.ultraUnlocked ? '' : ' off'}">✦</i>`
+          : ''}<i class="r${rarity === 200
+          ? ' r2'
+          : ''}${rarityOn ? '' : ' off'}">${rarity}</i></span>`
         return `<li class="zt-mon${hide}" style="--zt-c:${color}" title="${name}"><span class="zt-img ${mon.isShiny
           ? 'shlagemon-image--shiny'
           : ''}"><img src="${src}" alt="${name}" loading="lazy" decoding="async" draggable="false" /></span>${badges}<span class="zt-nm">${name}</span></li>`
