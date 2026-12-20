@@ -505,7 +505,8 @@ onUnmounted(() => {
   pauseResearchTimer()
   pauseRunTicker()
   disposeScene()
-  audio.fadeToMusic(defaultMusic)
+  // Ne pas relancer la musique du labo ici : la sortie passe par un changement de panneau, et
+  // le store ui a déjà lancé la musique de la zone d'arrivée (la relancer la couvrait).
   finaleSessionTriggered.value = false
 })
 

@@ -22,4 +22,19 @@ describe('main panel music', () => {
     await nextTick()
     expect(spy).toHaveBeenCalledWith(track)
   })
+
+  it('leaving the laboratory ends on the zone track, not the lab one', async () => {
+    setActivePinia(createPinia())
+    const panel = useMainPanelStore()
+    useUIStore()
+    const audio = useAudioStore()
+    const spy = vi.spyOn(audio, 'fadeToMusic')
+    panel.showLaboratory()
+    await nextTick()
+    expect(spy).toHaveBeenLastCalledWith('/audio/musics/laboratory/space.ogg')
+    panel.showBattle()
+    await nextTick()
+    const last = spy.mock.calls.at(-1)![0]
+    expect(last).not.toContain('laboratory')
+  })
 })
