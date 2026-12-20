@@ -26,6 +26,7 @@ const starters = ['carapouffe', 'salamiches', 'bulgrosboule']
 
 const playPath = computed(() => localizedPath('play', locale.value))
 const importPath = computed(() => localizedPath('save-import', locale.value))
+const dexPath = computed(() => localizedPath('shlagedex', locale.value))
 const privacyPath = computed(() => localizedPath('privacy-policy', locale.value))
 
 /** Une partie existe : le starter a été choisi ou des Shlagémons sont déjà dans le dex. */
@@ -143,6 +144,40 @@ async function toggleLanguage() {
         </div>
       </div>
     </main>
+
+    <section class="mx-auto max-w-2xl w-full px-6 pb-6 text-sm text-gray-600 dark:text-gray-300" aria-labelledby="home-about-title">
+      <h2 id="home-about-title" class="mb-2 text-lg text-gray-800 font-bold dark:text-gray-100">
+        {{ t('pages.home.about.title') }}
+      </h2>
+      <p class="mb-4">
+        {{ t('pages.home.about.intro') }}
+      </p>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <h3 class="mb-1 text-gray-800 font-semibold dark:text-gray-100">
+            {{ t('pages.home.about.catchTitle') }}
+          </h3>
+          <p>{{ t('pages.home.about.catch') }}</p>
+        </div>
+        <div>
+          <h3 class="mb-1 text-gray-800 font-semibold dark:text-gray-100">
+            {{ t('pages.home.about.battleTitle') }}
+          </h3>
+          <p>{{ t('pages.home.about.battle') }}</p>
+        </div>
+        <div>
+          <h3 class="mb-1 text-gray-800 font-semibold dark:text-gray-100">
+            {{ t('pages.home.about.freeTitle') }}
+          </h3>
+          <p>{{ t('pages.home.about.free') }}</p>
+        </div>
+      </div>
+      <p class="mt-4">
+        <RouterLink :to="dexPath" class="underline">
+          {{ t('pages.home.about.dexLink') }}
+        </RouterLink>
+      </p>
+    </section>
 
     <footer class="flex shrink-0 justify-center gap-4 p-3 text-xs text-gray-500 dark:text-gray-400">
       <RouterLink :to="privacyPath" class="underline">

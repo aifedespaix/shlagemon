@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { SITE_URL } from '~/constants/site'
 
 useLocaleRedirect('/')
 
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://shlagemon.aife.io/en' },
-    { rel: 'alternate', hreflang: 'en', href: 'https://shlagemon.aife.io/en' },
-    { rel: 'alternate', hreflang: 'fr', href: 'https://shlagemon.aife.io/fr' },
+    { rel: 'canonical', href: `${SITE_URL}/en` },
+    { rel: 'alternate', hreflang: 'en', href: `${SITE_URL}/en` },
+    { rel: 'alternate', hreflang: 'fr', href: `${SITE_URL}/fr` },
   ],
 })
 </script>

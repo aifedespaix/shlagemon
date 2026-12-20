@@ -1,7 +1,9 @@
-# robots.txt for Shlagemon web application
-# This file tells search engine crawlers to index the entire site.
-
+# robots.txt de Shlagémon
 User-agent: *
 Allow: /
+# Pages techniques sans intérêt pour la recherche
+Disallow: /fr/sauvegarde/
+Disallow: /en/save/
+Disallow: /save/
 
-Sitemap: https://shlagemon.com/sitemap.xml
+Sitemap: https://shlagemon.aife.io/sitemap.xml

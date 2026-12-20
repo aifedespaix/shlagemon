@@ -18,6 +18,7 @@ import generateSitemap from './scripts/generate-sitemap/generate-sitemap.ts'
 import { SITE_URL } from './src/constants/site.ts'
 import { manifest } from './src/pwa/manifest.ts'
 import { localizedRoutes } from './src/router/localizedRoutes.ts'
+import { buildGameJsonLd } from './src/utils/seo-jsonld.ts'
 import 'vitest/config'
 
 function getAllLocalizedPaths(): string[] {
@@ -228,7 +229,21 @@ export default defineConfig({
     beastiesOptions: {
       reduceInlineStyles: false,
     },
+    // Séquentiel : l'instance i18n est partagée (singleton), un rendu concurrent mélangerait fr/en.
+    concurrency: 1,
     includedRoutes: getAllLocalizedPaths,
+    // JSON-LD (VideoGame) sur l'accueil et la page de jeu, à partir des balises déjà rendues.
+    onPageRendered(route, html) {
+      const isGame = /^\/(?:fr|en)(?:\/(?:jouer|play))?$/.test(route) || route === '/'
+      if (!isGame)
+        return html
+      const content = (re: RegExp) => re.exec(html)?.[1] ?? ''
+      const description = content(/<meta name="description" content="([^"]*)"/)
+      const canonical = content(/<link rel="canonical" href="([^"]*)"/)
+      const json = JSON.stringify(buildGameJsonLd(SITE_URL, 'Shlagémon', description.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, '\''), canonical))
+        .replace(/</g, '\\u003c')
+      return html.replace('</head>', `<script type="application/ld+json">${json}</script></head>`)
+    },
     onFinished() {
       generateSitemap({
         outDir: 'dist',

@@ -8441,8 +8441,8 @@ pages:
     report: Report a broken link
     hint: 'Tip: press H to go home, B to go back.'
   index:
-    title: Shlagemon - It smells very strong
-    description: Shlagemons don't smell very good.
+    title: Play Shlagemon, the online parody monster-catching game
+    description: Start playing Shlagemon in your browser, for free and with no account. Catch absurd monsters, battle trainers and evolve your team.
     welcome: Welcome to Shlagemon
   privacy-policy:
     title: Privacy Policy – Shlagémon
@@ -8501,8 +8501,8 @@ pages:
       acknowledge: I understand this action replaces ALL my local data.
       description: Import a Shlagémon save from a .shlag file.
   shlagedex:
-    title: Shlagedex
-    description: Browse the full compendium of Shlagemons.
+    title: Shlagedex, the complete list of Shlagemons
+    description: 'Browse the full compendium of Shlagemons you can catch in the game: types, evolutions and names of every monster.'
   breeding:
     title: Breeding
     name: Breeding
@@ -8529,8 +8529,8 @@ pages:
       startBreeding: Start breeding
       goToEgg: Go to egg
   home:
-    title: Shlagemon - It smells very strong
-    description: Shlagemons don't smell very good. Catch them, evolve them and become the best trainer around.
+    title: Shlagemon, the free parody monster-catching game that smells very strong
+    description: Shlagemon is a free browser game parodying Pokémon. Catch absurd monsters, evolve them, battle trainers and become the ultimate Shlagitrainer.
     tagline: Shlagemons don't smell very good.
     logoAlt: Shlagemon
     continue: Continue
@@ -8543,6 +8543,16 @@ pages:
     summary: '{name} · Lv. {level} · {count} Shlagemons'
     language: Change language
     theme: Toggle theme
+    about:
+      title: A thoroughly smelly monster-catching and battling game
+      intro: Shlagemon is a free game you play right in your browser, on desktop or mobile, with nothing to install. It is a Pokémon parody where the monsters are ugly, they stink and the world is about to rot.
+      catchTitle: Catch and collect
+      catch: Over 200 Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.
+      battleTitle: Battles and progression
+      battle: Fight trainers, gym champions and village kings, upgrade your team and explore ever more outrageous zones.
+      freeTitle: Free, no account needed
+      free: Your game is saved on your device, you can export it, and it works offline once installed as an app.
+      dexLink: Browse the Shlagedex
 stores:
   achievements:
     resistanceTitle: 'Resistance: rank {n}'

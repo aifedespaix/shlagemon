@@ -52,9 +52,10 @@ describe('oG locale metadata', () => {
     for (const route of routes) {
       const head = await renderHead(route.path, routes)
       const current = route.meta?.locale as string
-      expect(head).toContain(`<meta property="og:locale" content="${current}"`)
+      const og = (l: string) => ({ fr: 'fr_FR', en: 'en_US' })[l]
+      expect(head).toContain(`<meta property="og:locale" content="${og(current)}"`)
       for (const alt of availableLocales.filter(l => l !== current))
-        expect(head).toContain(`<meta property="og:locale:alternate" content="${alt}"`)
+        expect(head).toContain(`<meta property="og:locale:alternate" content="${og(alt)}"`)
     }
   })
 })

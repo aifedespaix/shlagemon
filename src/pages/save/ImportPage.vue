@@ -20,6 +20,7 @@ const { copy } = useClipboard() // optional; used for small UX touch (copy error
 usePageHead({
   title: () => t('pages.save.ImportPage.title'),
   description: () => t('pages.save.ImportPage.description'),
+  noindex: true,
 })
 
 /** === Types ============================================================ */

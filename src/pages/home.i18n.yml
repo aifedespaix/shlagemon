@@ -1,6 +1,6 @@
 fr:
-  title: Shlagémon - Ça sent très fort
-  description: Les Shlagémons ne sentent pas très bon. Capture-les, fais-les évoluer et deviens le meilleur dresseur de la zone.
+  title: 'Shlagémon, le jeu de capture parodique gratuit qui sent très fort'
+  description: 'Shlagémon est un jeu gratuit dans le navigateur, parodie de Pokémon. Capture des monstres absurdes, fais-les évoluer, combats des dresseurs et deviens le meilleur shlagidresseur.'
   tagline: Les Shlagémons ne sentent pas très bon.
   logoAlt: Shlagémon
   continue: Continuer
@@ -10,12 +10,22 @@ fr:
   news: Nouveautés
   settings: Paramètres
   privacy: Politique de confidentialité
+  about:
+    title: Un jeu de capture et de combat complètement shlag
+    intro: "Shlagémon est un jeu gratuit qui se joue directement dans le navigateur, sur ordinateur comme sur mobile, sans rien installer. C'est une parodie de Pokémon : les monstres sont moches, ils sentent mauvais et le monde est sur le point de pourrir."
+    catchTitle: Capture et collectionne
+    catch: 'Plus de 200 Shlagémons à attraper, avec leurs types, leurs évolutions et leurs versions chromatiques, à ranger dans ton Shlagédex.'
+    battleTitle: Combats et progression
+    battle: "Affronte des dresseurs, des champions d'arène et des rois de village, améliore ton équipe et explore des zones de plus en plus délirantes."
+    freeTitle: Gratuit et sans compte
+    free: "Ta partie est sauvegardée sur ton appareil, tu peux l'exporter, et le jeu fonctionne aussi hors ligne une fois installé comme application."
+    dexLink: Parcourir le Shlagédex
   summary: '{name} · Niv. {level} · {count} Shlagémons'
   language: Changer de langue
   theme: Changer de thème
 en:
-  title: Shlagemon - It smells very strong
-  description: Shlagemons don't smell very good. Catch them, evolve them and become the best trainer around.
+  title: 'Shlagemon, the free parody monster-catching game that smells very strong'
+  description: 'Shlagemon is a free browser game parodying Pokémon. Catch absurd monsters, evolve them, battle trainers and become the ultimate Shlagitrainer.'
   tagline: Shlagemons don't smell very good.
   logoAlt: Shlagemon
   continue: Continue
@@ -25,6 +35,16 @@ en:
   news: What's new
   settings: Settings
   privacy: Privacy policy
+  about:
+    title: A thoroughly smelly monster-catching and battling game
+    intro: 'Shlagemon is a free game you play right in your browser, on desktop or mobile, with nothing to install. It is a Pokémon parody where the monsters are ugly, they stink and the world is about to rot.'
+    catchTitle: Catch and collect
+    catch: 'Over 200 Shlagemons to catch, with their types, evolutions and shiny versions, all stored in your Shlagedex.'
+    battleTitle: Battles and progression
+    battle: 'Fight trainers, gym champions and village kings, upgrade your team and explore ever more outrageous zones.'
+    freeTitle: 'Free, no account needed'
+    free: 'Your game is saved on your device, you can export it, and it works offline once installed as an app.'
+    dexLink: Browse the Shlagedex
   summary: '{name} · Lv. {level} · {count} Shlagemons'
   language: Change language
   theme: Toggle theme

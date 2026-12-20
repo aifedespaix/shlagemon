@@ -26,6 +26,10 @@ export interface LocalizedRoute {
    * Optional layout name to use for this route.
    */
   layout?: string
+  /**
+   * Page technique à exclure du sitemap et des moteurs de recherche.
+   */
+  noindex?: boolean
 }
 
 /**
@@ -80,6 +84,7 @@ export const localizedRoutes: LocalizedRoute[] = [
       en: '/en/save/import',
     },
     layout: 'empty',
+    noindex: true,
   },
 ]
 export default localizedRoutes

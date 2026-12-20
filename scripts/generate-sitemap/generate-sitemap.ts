@@ -63,6 +63,8 @@ export function generateSitemap(options: SitemapOptions): void {
 
   // Ajoute toutes les variantes localisées de chaque route
   for (const route of localizedRoutes) {
+    if (route.noindex)
+      continue
     const group = route.paths as LocalizedPaths
     for (const locale of locales) {
       const p = group[locale]
