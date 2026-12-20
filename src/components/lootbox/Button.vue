@@ -26,7 +26,7 @@ const label = computed(() => loot.count
     data-testid="lootbox-button"
     @click="manager.open()"
   >
-    <span :class="loot.count ? 'i-carbon-gift-filled' : 'i-carbon-gift'" aria-hidden="true" />
+    <span class="i-carbon-gift" aria-hidden="true" />
     <span v-if="loot.count" class="loot-btn-count" aria-hidden="true">{{ loot.count }}</span>
   </button>
 </template>
