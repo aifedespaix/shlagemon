@@ -244,33 +244,38 @@ useResizeObserver(root, ([entry]) => {
           <PanelMapVillageProgress v-if="!preview.locked && previewZone?.type === 'village'" :village="previewZone as VillageZone" />
           <ZoneTypeAdvice v-if="!preview.locked && isWild(preview.id)" :zone-id="preview.id" />
           <ZoneFavoritePicker v-if="!preview.locked && zoneFavorites.supportsFavorite(preview.id)" :zone-id="preview.id" />
+          <!-- Two halves: village(s) on the left (empty when the zone has none), « Go » on the right. -->
           <div v-if="!preview.locked" class="zone-card__foot">
-            <span class="zone-card__hint">{{ t('components.panel.Map.goHint') }}</span>
-            <!-- The villages of the zone: same row as « Go », so the card never shifts. -->
-            <PanelMapVillageDoor
-              v-for="village in villages"
-              :key="village.id"
-              :village="village"
-              @open="showCard(village.id)"
-            />
-            <button
-              v-if="previewZone?.type === 'village' && anchorId"
-              v-tooltip="t('components.panel.Map.backToZone')"
-              type="button"
-              class="zone-card__back"
-              :aria-label="t('components.panel.Map.backToZone')"
-              @click="showCard(anchorId)"
-            >
-              <span class="i-carbon:undo" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              class="zone-card__go"
-              @click="onSelect(preview.id)"
-            >
-              <span class="i-carbon:arrow-right" aria-hidden="true" />
-              {{ t('components.panel.Map.go') }}
-            </button>
+            <div class="zone-card__half">
+              <button
+                v-if="previewZone?.type === 'village' && anchorId"
+                type="button"
+                class="zone-card__back"
+                @click="showCard(anchorId)"
+              >
+                <span class="i-carbon:undo" aria-hidden="true" />
+                {{ t('components.panel.Map.backToZone') }}
+              </button>
+              <PanelMapVillageDoor
+                v-for="village in villages"
+                v-else
+                :key="village.id"
+                :village="village"
+                :named="villages.length > 1"
+                @open="showCard(village.id)"
+              />
+            </div>
+            <div class="zone-card__half">
+              <button
+                v-tooltip="t('components.panel.Map.goHint')"
+                type="button"
+                class="zone-card__go"
+                @click="onSelect(preview.id)"
+              >
+                <span class="i-carbon:arrow-right" aria-hidden="true" />
+                {{ t('components.panel.Map.go') }}
+              </button>
+            </div>
           </div>
         </div>
         <!-- Narrow map: the two neighbours side by side, under the content. -->
@@ -511,15 +516,14 @@ useResizeObserver(root, ([entry]) => {
   min-width: 0;
 }
 .zone-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
 }
-.zone-card__hint {
-  flex: 1;
-  font-size: 0.6875rem;
-  opacity: 0.6;
+.zone-card__half {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
 }
 /* Species: big tiles with name and badges, instead of the 26 px bubbles of the tooltip. */
 .zone-card__info :deep(.zt-head) {
@@ -665,33 +669,33 @@ useResizeObserver(root, ([entry]) => {
     overflow-x: auto;
     padding-bottom: 0.125rem;
   }
-  .zone-card__go {
-    flex: 1;
-    justify-content: center;
-  }
-  .zone-card__hint {
-    display: none;
-  }
 }
 .zone-card__back {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
   border: 1px solid rgb(128 128 150 / 0.4);
   border-radius: 0.625rem;
   background: rgb(128 128 150 / 0.12);
   color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
   cursor: pointer;
 }
 .zone-card__back:hover {
   background: rgb(128 128 150 / 0.25);
 }
 .zone-card__go {
-  flex: none;
+  flex: 1;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.375rem;
   min-height: 2.75rem;
   padding: 0 1rem;

@@ -2,11 +2,11 @@
 import type { VillageZone } from '~/type/zone'
 
 /**
- * Door of a village on the map's zone card: a square button with no name (like
- * the zone arrows), the name shows on the village card it opens. A dot says
+ * Door of a village on the map's zone card: fills the left half of the footer
+ * (« Village » label, or the village name when the zone has several). A dot says
  * where the village stands: green tick when everything is done, n/total else.
  */
-const props = defineProps<{ village: VillageZone }>()
+const props = defineProps<{ village: VillageZone, named?: boolean }>()
 defineEmits<{ open: [] }>()
 const { t } = useI18n()
 const { objectives, doneCount } = useVillageProgress(() => props.village)
@@ -23,6 +23,7 @@ const allDone = computed(() => objectives.value.length > 0 && doneCount.value ==
     @click="$emit('open')"
   >
     <span class="i-carbon:home vdoor__ico" aria-hidden="true" />
+    <span class="vdoor__name">{{ named ? t(village.name) : t('components.panel.Map.village') }}</span>
     <span v-if="objectives.length" class="vdoor__tag tabular-nums" aria-hidden="true">
       <span v-if="allDone" class="i-carbon:checkmark" />
       <template v-else>{{ doneCount }}/{{ objectives.length }}</template>
@@ -32,12 +33,16 @@ const allDone = computed(() => objectives.value.length > 0 && doneCount.value ==
 
 <style scoped>
 .vdoor {
-  position: relative;
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   border: 1px solid rgb(214 161 74 / 0.6);
   border-radius: 0.625rem;
   background: rgb(230 162 60 / 0.16);
@@ -58,21 +63,24 @@ const allDone = computed(() => objectives.value.length > 0 && doneCount.value ==
   width: 1.4rem;
   height: 1.4rem;
 }
+.vdoor__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .vdoor__tag {
-  position: absolute;
-  right: -0.35rem;
-  bottom: -0.4rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-width: 1.1rem;
   padding: 0 0.3rem;
   border-radius: 9999px;
   background: #d9902a;
   color: #fff;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.1rem;
-  justify-content: center;
 }
 .vdoor.is-complete {
   border-color: rgb(16 185 129 / 0.6);
@@ -82,7 +90,23 @@ const allDone = computed(() => objectives.value.length > 0 && doneCount.value ==
 .dark .vdoor.is-complete {
   color: rgb(52 211 153);
 }
-.vdoor.is-complete .vdoor__tag {
-  background: rgb(16 185 129);
+.vdoor.is-complete .vdoor__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vdoor__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  background: #d9902a;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.1rem;
 }
 </style>
