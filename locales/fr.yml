@@ -4635,6 +4635,12 @@ components:
   couch:
     Room:
       sceneLabel: Le canapé devant la télé
+      zap: 'Changer de chaîne (actuellement {channel})'
+      channels:
+        reality: Cassos Académie
+        weird: Canal 13½
+        shop: Télé-Achat Max
+        drama: Les Déchirés
       tvLabel: Une télé allumée
       live: En direct
       seatN: Place {n}

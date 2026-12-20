@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COUCH_MS_PER_LEVEL, couchDurationMs, couchPosition, couchProgress, couchRemainingMs, couchStart, couchState } from './couch'
+import { COUCH_CHANNELS, COUCH_MS_PER_LEVEL, couchDurationMs, couchPosition, couchProgress, couchRemainingMs, couchStart, couchState, nextChannel, pickChannel } from './couch'
 import { xpForLevel } from './dexFactory'
 
 describe('couch', () => {
@@ -43,5 +43,16 @@ describe('couch', () => {
 
   it('ne remonte jamais en arrière si l\'horloge recule', () => {
     expect(couchPosition(seat, 0)).toBeCloseTo(42.5)
+  })
+
+  it('change de chaîne à chaque visite et en zappant', () => {
+    let prev = pickChannel(() => 0)
+    for (let i = 0; i < 20; i++) {
+      const c = pickChannel(() => (i % 10) / 10)
+      expect(c).not.toBe(prev)
+      expect(COUCH_CHANNELS).toContain(c)
+      prev = c
+    }
+    expect(nextChannel('drama')).toBe('reality')
   })
 })

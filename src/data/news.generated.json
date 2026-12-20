@@ -390,5 +390,297 @@
       "title": "Canapé de Caillou",
       "text": "Places passives devant la télé (village 20)."
     }
+  },
+  {
+    "hash": "3f9366c4",
+    "date": "2026-12-20",
+    "kind": "fix",
+    "fr": {
+      "title": "Même ouverture au toucher de la boîte et au bouton Ouvrir",
+      "text": "Un nouvel appui saute l'animation."
+    }
+  },
+  {
+    "hash": "f7fa6037",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Shlagémon de prédilection par zone et XP bloquée"
+    }
+  },
+  {
+    "hash": "851abfe6",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Plus de plafond de gain au tarot et au poker"
+    }
+  },
+  {
+    "hash": "23177772",
+    "date": "2026-12-20",
+    "kind": "feat",
+    "fr": {
+      "title": "Hall d'accueil néon",
+      "text": "Tarot à cinq et poker hold'em."
+    }
+  },
+  {
+    "hash": "b54732e7",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Le niveau des cartes en grille reste lisible",
+      "text": "Les pastilles passent à la ligne."
+    }
+  },
+  {
+    "hash": "6578c150",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Limite de 30 niveaux visible (pastille, ajout bloqué, règle) et confirmation au changement de principal"
+    }
+  },
+  {
+    "hash": "f35ce5fd",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Fiche de zone centrée (560 px max) avec grandes tuiles de Shlagémons",
+      "text": "Noms et badges."
+    }
+  },
+  {
+    "hash": "acfe527b",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Ultra shiny affiché partout (listes, cartes, modales, ombres) et conservé à la fusion d'évolution"
+    }
+  },
+  {
+    "hash": "f692f38c",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Missions en liste + fiche équipage",
+      "text": "Rareté garantie (durée ÷ 6) affichée avant le lancement."
+    }
+  },
+  {
+    "hash": "eb6f1005",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Le Croa de l'espace est remis par dialogue au premier Shlagémon 200/200",
+      "text": "Palier 30 de la Résistance donne 3 Master."
+    }
+  },
+  {
+    "hash": "ea9aa7fe",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Ombre et ultra shiny conservés pendant l'aspiration",
+      "text": "Rétrécissement vers la balle, ultra activé à la capture."
+    }
+  },
+  {
+    "hash": "91aea0d5",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Refonte UX des mini-jeux des PC (coque commune, mode immersif mobile, zéro scroll, recommencer sécurisé, règles, Ricochet avec sélecteur de robot)"
+    }
+  },
+  {
+    "hash": "a1bda6e6",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Refonte de zéro des deux écrans (chambre en coupe, carte de fidélité, ticket de don, post-it, rayons)"
+    }
+  },
+  {
+    "hash": "ce29dc39",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Doublon sans perte de niveau (+1 rareté)",
+      "text": "Niveau du capturé conservé s'il est plus haut, malus plafonné au niveau du capturé."
+    }
+  },
+  {
+    "hash": "2a54ed76",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Un ultra shiny capturé hérite de sa rareté (capture normale + déblocage de la forme)"
+    }
+  },
+  {
+    "hash": "f868c31f",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Un clic affiche la fiche de zone (PC et mobile)",
+      "text": "Double clic / clic droit / appui long voyagent direct, retour ferme la fiche."
+    }
+  },
+  {
+    "hash": "9f71c0c8",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Infobulle de capture toujours disponible au survol (tentative, délai, K.O.)"
+    }
+  },
+  {
+    "hash": "472579cb",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Bascule auto du principal épuisé",
+      "text": "Bandeau à bout de souffle, dernier Shlagémon non relâchable, starter rejoué si sauvegarde vide."
+    }
+  },
+  {
+    "hash": "65989363",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Le temps de combat fatigue le principal (plus de récupération en combat)",
+      "text": "Gain sauvage 0, 15 %."
+    }
+  },
+  {
+    "hash": "46b281b1",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Attaques surprises des rois contaminés",
+      "text": "Répulsif Fâchiste au labo."
+    }
+  },
+  {
+    "hash": "bf8975fa",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "+6 % par Shlagémon de dresseur battu (6 à 8 dresseurs épuisent)"
+    }
+  },
+  {
+    "hash": "9c6ab90c",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Fiche Shlagémon en 3 colonnes sur PC",
+      "text": "En-tête fixe + onglets balayables sur mobile, modale élargie."
+    }
+  },
+  {
+    "hash": "3f210569",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Un Shlagémon épuisé quitte le multi-XP (toast) et ne peut plus y être ajouté tant qu'il l'est"
+    }
+  },
+  {
+    "hash": "e3f1fc1c",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Abrège tous les grands nombres (K, M, Md) avec le formateur unique",
+      "text": "Infobulle exacte."
+    }
+  },
+  {
+    "hash": "2a047c75",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Mises à jour avec états clairs et vraie progression du téléchargement (x/N fichiers)"
+    }
+  },
+  {
+    "hash": "d2612f6f",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "« définir comme principal » grisé si occupé ; labo : équipe auto sans le principal"
+    }
+  },
+  {
+    "hash": "079ce72b",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Auberge Au Veau Couché refaite (lits, nuit, Ondéjeune)",
+      "text": "Texte sans durée."
+    }
+  },
+  {
+    "hash": "f5f08250",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Carte absente grisée",
+      "text": "Progression en fond et message centré (repos, épuisé, activité)."
+    }
+  },
+  {
+    "hash": "3c21fb52",
+    "date": "2026-12-19",
+    "kind": "fix",
+    "fr": {
+      "title": "Carte Résistance",
+      "text": "Libellé « x/170 Shlagémons maxés »."
+    }
+  },
+  {
+    "hash": "a0f11302",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Ultra shiny",
+      "text": "Missions d'anomalie à 3 postes, arène Anomalie 200/200, fixes mobile Fach'Hour."
+    }
+  },
+  {
+    "hash": "39af9d26",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Barre de fatigue par Shlagémon",
+      "text": "Épuisement 24 h, auberge « Au Veau Couché », statut multi-EXP."
+    }
+  },
+  {
+    "hash": "b2c74d3e",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Late game (Schlags purs, Master au-dessus de 150, magasin Full Schlag Pur, ceinture, Résistance, Croa de l'espace, Fach'Hour, halo de corruption, fond psychédélique)"
+    }
+  },
+  {
+    "hash": "86670890",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Cinématique non skippable (Fâchisme, musique épique)",
+      "text": "Après le choix de récompense quotidienne."
+    }
+  },
+  {
+    "hash": "6197ee0a",
+    "date": "2026-12-19",
+    "kind": "feat",
+    "fr": {
+      "title": "Un cadre par état de carte (principal, nouveau, multi-EXP, légendaire, occupé)"
+    }
   }
 ]

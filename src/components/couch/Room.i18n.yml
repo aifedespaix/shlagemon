@@ -1,4 +1,10 @@
 fr:
+  zap: 'Changer de chaîne (actuellement {channel})'
+  channels:
+    reality: Cassos Académie
+    weird: Canal 13½
+    shop: Télé-Achat Max
+    drama: Les Déchirés
   sceneLabel: Le canapé devant la télé
   tvLabel: Une télé allumée
   live: En direct
@@ -40,6 +46,12 @@ fr:
     done:
       - Il s'est levé tout seul. Il est tout... léger.
 en:
+  zap: 'Change channel (currently {channel})'
+  channels:
+    reality: Cassos Academy
+    weird: Channel 13½
+    shop: Shop-TV Max
+    drama: The Torn Apart
   sceneLabel: The couch in front of the TV
   tvLabel: A TV that is on
   live: Live

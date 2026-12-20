@@ -4628,6 +4628,12 @@ components:
   couch:
     Room:
       sceneLabel: The couch in front of the TV
+      zap: 'Change channel (currently {channel})'
+      channels:
+        reality: Cassos Academy
+        weird: Channel 13½
+        shop: Shop-TV Max
+        drama: The Torn Apart
       tvLabel: A TV that is on
       live: Live
       seatN: Seat {n}

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import type { CouchChannel } from '~/utils/couch'
 import { caillou } from '~/data/characters/caillou'
-import { COUCH_SEATS, couchDurationMs, couchStart, xpRatio } from '~/utils/couch'
+import { COUCH_SEATS, couchDurationMs, couchStart, nextChannel, pickChannel, xpRatio } from '~/utils/couch'
 
 /**
  * Le salon de Caillou : une télé qui diffuse de la bouillie en boucle, un
@@ -107,21 +108,45 @@ watch(() => couch.seats.length, (n, o) => {
     say('done')
 })
 
+// --- Chaînes : une différente à chaque visite, et on peut zapper en touchant la télé.
+const channel = ref<CouchChannel>(pickChannel())
+const zapping = ref(false)
+
 // --- Ambiance : la musique se tait, la télé prend le relais.
 let soundId: number | undefined
+let current: CouchChannel | null = null
+function startSound() {
+  current = channel.value
+  soundId = audio.playSfx(`couch-tv-${channel.value}`, { loop: true })
+}
+function stopSound() {
+  if (current)
+    audio.stopSfx(`couch-tv-${current}`, soundId)
+  current = null
+}
+function zap() {
+  stopSound()
+  channel.value = nextChannel(channel.value)
+  zapping.value = true
+  audio.playSynthSfx('click')
+  setTimeout(() => {
+    zapping.value = false
+  }, 260)
+  startSound()
+}
 onMounted(() => {
   audio.pauseMusic()
-  soundId = audio.playSfx('couch-tv-loop', { loop: true })
+  startSound()
 })
 onBeforeUnmount(() => {
-  audio.stopSfx('couch-tv-loop', soundId)
+  stopSound()
   audio.resumeMusic()
 })
 </script>
 
 <template>
   <div class="couch min-h-0 w-full flex flex-1 flex-col gap-3 overflow-y-auto p-1" md="p-2">
-    <section class="room" :class="{ lit: taken.length }" :aria-label="t('components.couch.Room.sceneLabel')">
+    <section class="room" :class="[{ lit: taken.length }, `ch-${channel}`]" :aria-label="t('components.couch.Room.sceneLabel')">
       <i class="halo" aria-hidden="true" />
       <div class="host">
         <div class="avatar">
@@ -133,14 +158,23 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <div class="tv" role="img" :aria-label="t('components.couch.Room.tvLabel')">
+      <div
+        class="tv"
+        :class="[`ch-${channel}`, { zapping }]"
+        role="button"
+        tabindex="0"
+        :aria-label="t('components.couch.Room.zap', { channel: t(`components.couch.Room.channels.${channel}`) })"
+        @click="zap"
+        @keydown.enter.prevent="zap"
+        @keydown.space.prevent="zap"
+      >
         <div class="screen">
           <i class="pic" />
           <i class="blob" />
           <i class="subs"><b /><b /></i>
           <i class="scan" />
           <i class="glare" />
-          <span class="live"><u />{{ t('components.couch.Room.live') }}</span>
+          <span class="live"><u />{{ t(`components.couch.Room.channels.${channel}`) }}</span>
         </div>
         <i class="stand" />
       </div>
@@ -300,14 +334,16 @@ onBeforeUnmount(() => {
   inset: -10% -10% 0;
   z-index: -1;
   pointer-events: none;
-  background:
+  background: var(
+    --halo,
     radial-gradient(55% 50% at 50% 30%, rgb(70 200 255 / 0.55), transparent 70%),
     radial-gradient(40% 40% at 28% 38%, rgb(255 70 190 / 0.4), transparent 70%),
-    radial-gradient(40% 40% at 74% 36%, rgb(255 210 70 / 0.32), transparent 70%);
+    radial-gradient(40% 40% at 74% 36%, rgb(255 210 70 / 0.32), transparent 70%)
+  );
   mix-blend-mode: screen;
   opacity: 0.55;
   animation:
-    hue 18s linear infinite,
+    hue var(--hue-dur, 18s) linear infinite,
     flicker 5.3s steps(1, end) infinite;
   transition: opacity 1s;
 }
@@ -393,7 +429,7 @@ onBeforeUnmount(() => {
   box-shadow:
     0 0 2.5rem 0.4rem rgb(120 200 255 / 0.35),
     0 0 0 2px #24222c;
-  animation: glow 18s linear infinite;
+  animation: glow var(--hue-dur, 18s) linear infinite;
 }
 @keyframes glow {
   to {
@@ -549,7 +585,7 @@ onBeforeUnmount(() => {
   opacity: 0.2;
   pointer-events: none;
   animation:
-    hue 18s linear infinite,
+    hue var(--hue-dur, 18s) linear infinite,
     flicker 5.3s steps(1, end) infinite;
 }
 /* --- Le canapé --- */
@@ -646,7 +682,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
   opacity: 0.5;
   animation:
-    hue 18s linear infinite,
+    hue var(--hue-dur, 18s) linear infinite,
     flicker 5.3s steps(1, end) infinite;
 }
 .badge {
@@ -684,6 +720,99 @@ onBeforeUnmount(() => {
 .plus:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* --- Chaînes --- */
+.tv {
+  cursor: pointer;
+}
+.tv.zapping .screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.6) 0 2px, rgb(0 0 0 / 0.7) 2px 4px), #888;
+  animation: snow 0.12s steps(2, end) infinite;
+}
+@keyframes snow {
+  50% {
+    transform: translate(3px, -2px);
+  }
+}
+/* Canal 13½ : acide, ça tourne dans tous les sens */
+.room.ch-weird {
+  --halo:
+    radial-gradient(55% 50% at 50% 30%, rgb(120 255 60 / 0.5), transparent 70%),
+    radial-gradient(40% 40% at 28% 38%, rgb(150 40 255 / 0.5), transparent 70%),
+    radial-gradient(40% 40% at 74% 36%, rgb(255 40 160 / 0.4), transparent 70%);
+  --hue-dur: 7s;
+}
+.ch-weird .pic {
+  inset: -60%;
+  background: conic-gradient(#7bff3a, #6a00ff, #ff00aa, #00e5ff, #7bff3a);
+  background-size: 100% 100%;
+  animation:
+    spin 9s linear infinite,
+    cut 5s steps(1, end) infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ch-weird .blob {
+  border-radius: 20% 80% 30% 70%;
+  background: rgb(0 0 0 / 0.55);
+  animation: bounce 1.9s ease-in-out infinite alternate;
+}
+/* Télé-Achat Max : rayures rouges et jaunes, prix qui bondit */
+.room.ch-shop {
+  --halo:
+    radial-gradient(55% 50% at 50% 30%, rgb(255 60 70 / 0.5), transparent 70%),
+    radial-gradient(40% 40% at 28% 38%, rgb(255 220 60 / 0.45), transparent 70%),
+    radial-gradient(40% 40% at 74% 36%, rgb(255 120 40 / 0.4), transparent 70%);
+  --hue-dur: 30s;
+}
+.ch-shop .pic {
+  background: repeating-linear-gradient(135deg, #e11d48 0 14px, #fde047 14px 28px);
+  background-size: 40px 40px;
+  animation: stripes 0.9s linear infinite;
+}
+@keyframes stripes {
+  to {
+    background-position: 40px 0;
+  }
+}
+.ch-shop .blob {
+  width: 36%;
+  aspect-ratio: 2.4;
+  border-radius: 6px;
+  background: #fff;
+  border: 3px solid #e11d48;
+  animation: bounce 1.3s ease-in-out infinite alternate;
+}
+/* Les Déchirés : bleu délavé, tout lentement */
+.room.ch-drama {
+  --halo:
+    radial-gradient(55% 50% at 50% 30%, rgb(110 150 230 / 0.5), transparent 70%),
+    radial-gradient(40% 40% at 28% 38%, rgb(160 130 200 / 0.3), transparent 70%),
+    radial-gradient(40% 40% at 74% 36%, rgb(220 190 150 / 0.22), transparent 70%);
+  --hue-dur: 60s;
+}
+.ch-drama .pic {
+  background: linear-gradient(160deg, #1d3557, #457b9d 55%, #a8a29e);
+  background-size: 200% 200%;
+  animation: drift 14s ease-in-out infinite alternate;
+  filter: saturate(0.7);
+}
+@keyframes drift {
+  to {
+    background-position: 100% 100%;
+  }
+}
+.ch-drama .blob {
+  opacity: 0.22;
+  animation-duration: 16s;
 }
 /* --- Liste des places occupées --- */
 .rows {

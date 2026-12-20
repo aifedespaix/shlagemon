@@ -82,3 +82,24 @@ export function couchProgress(seat: CouchSeat, now: number): number {
     return 1
   return Math.min(1, Math.max(0, (seat.from - couchPosition(seat, now)) / total))
 }
+
+/** Chaînes de la télé : chacune a son ambiance sonore et son habillage. */
+export const COUCH_CHANNELS = ['reality', 'weird', 'shop', 'drama'] as const
+export type CouchChannel = typeof COUCH_CHANNELS[number]
+
+let lastChannel: CouchChannel | null = null
+
+/** Chaîne au hasard, jamais la même deux visites de suite. */
+export function pickChannel(random: () => number = Math.random): CouchChannel {
+  const pool = COUCH_CHANNELS.filter(c => c !== lastChannel)
+  const channel = pool[Math.floor(random() * pool.length)]
+  lastChannel = channel
+  return channel
+}
+
+/** Chaîne suivante quand on zappe. */
+export function nextChannel(channel: CouchChannel): CouchChannel {
+  const next = COUCH_CHANNELS[(COUCH_CHANNELS.indexOf(channel) + 1) % COUCH_CHANNELS.length]
+  lastChannel = next
+  return next
+}
