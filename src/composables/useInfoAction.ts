@@ -16,6 +16,30 @@ export function useInfoAction(
 ) {
   const info = useDexInfoModalStore()
   const detail = useDexDetailModalStore()
+
+  // La fiche d'un adversaire se ferme (animation du gabarit) quand il meurt, est
+  // capturé, remplacé ou quand le combat disparaît (fuite, changement de zone).
+  const closeIfShown = () => {
+    if (info.isVisible && info.mon === mon.value && !info.own)
+      info.close()
+  }
+  if (!belongsToPlayer.value || live) {
+    watch(
+      () => !belongsToPlayer.value && live && live().hp <= 0,
+      (dead) => {
+        if (dead)
+          closeIfShown()
+      },
+    )
+    watch(mon, (_next, prev) => {
+      if (!belongsToPlayer.value && info.isVisible && info.mon === prev && !info.own)
+        info.close()
+    })
+    onBeforeUnmount(() => {
+      if (!belongsToPlayer.value)
+        closeIfShown()
+    })
+  }
   return () => belongsToPlayer.value
     ? detail.open(mon.value, { fight: true, live })
     : info.open(mon.value, { own: false, live })
