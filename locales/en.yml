@@ -2667,6 +2667,7 @@ components:
       free: '{n} free slot(s)'
     DetailAction:
       member: In the Multi-EXP
+      lineage: Lineage
       remove: Remove {name} from the Multi-EXP
       removeShort: Remove
       add: Add {name} to the Multi-EXP

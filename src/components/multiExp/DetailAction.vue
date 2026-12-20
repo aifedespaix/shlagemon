@@ -3,6 +3,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import { multiExp as multiExpItem } from '~/data/items'
 import { toast } from '~/modules/toast'
 import { MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
+import { getMultiExpHint } from '~/utils/multiExpHint'
 
 /**
  * Multi-EXP depuis la fiche d'un Shlagémon : ajout en un clic s'il reste de la
@@ -16,6 +17,13 @@ const { t } = useI18n()
 const store = useMultiExpStore()
 const manage = useMultiExpModalStore()
 const showSwap = ref(false)
+const lineageStore = useLineageStore()
+
+/** La ligne « Lignée » n'apparaît que s'il y a une pastille à montrer. */
+const hasHints = computed(() => {
+  const h = getMultiExpHint(props.mon, lineageStore.ownedIds, lineageStore.statusOf(props.mon.base.id))
+  return h.missing > 0 || h.complete || !!h.evolution
+})
 
 const isMember = computed(() => store.isMember(props.mon.id))
 const name = computed(() => t(props.mon.base.name))
@@ -48,7 +56,7 @@ function openManage() {
 
 <template>
   <div v-if="store.unlocked" class="action">
-    <template v-if="isMember">
+    <div v-if="isMember" class="row">
       <span class="flex items-center gap-2">
         <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-xl" aria-hidden="true" />
         <span class="font-semibold">{{ t('components.multiExp.DetailAction.member') }}</span>
@@ -64,7 +72,7 @@ function openManage() {
         <span class="i-carbon:close" aria-hidden="true" />
         {{ t('components.multiExp.DetailAction.removeShort') }}
       </UiButton>
-    </template>
+    </div>
     <div v-else-if="mon.busy" class="flex items-center gap-2 opacity-70">
       <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
       <span class="text-sm">{{ t('components.multiExp.DetailAction.busy') }}</span>
@@ -97,7 +105,10 @@ function openManage() {
       </span>
       <span v-if="store.isFull" class="i-carbon:arrows-horizontal" aria-hidden="true" />
     </button>
-    <MultiExpHints v-if="isMember" :mon="mon" class="w-full" />
+    <div v-if="isMember && hasHints" class="lineage">
+      <span class="lineage-label">{{ t('components.multiExp.DetailAction.lineage') }}</span>
+      <MultiExpHints :mon="mon" />
+    </div>
   </div>
 
   <UiModal v-model="showSwap" size="sm" :title="t('components.multiExp.DetailAction.swapTitle')">
@@ -132,15 +143,40 @@ function openManage() {
 
 <style scoped>
 .action {
+  /* Colonne à défilement : sans ça, la boîte se compresse et ses lignes débordent. */
+  flex-shrink: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem 0.5rem;
+  flex-direction: column;
+  gap: 0.375rem;
   min-height: 2.75rem;
+  justify-content: center;
   border-radius: 0.75rem;
   padding: 0.375rem 0.75rem;
   font-size: 0.875rem;
   background: rgb(0 0 0 / 0.05);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lineage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+  padding-top: 0.375rem;
+}
+.dark .lineage {
+  border-top-color: rgb(255 255 255 / 0.1);
+}
+.lineage-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
 }
 .dark .action {
   background: rgb(255 255 255 / 0.07);

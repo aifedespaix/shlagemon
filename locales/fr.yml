@@ -2674,6 +2674,7 @@ components:
       free: '{n} place(s) disponible(s)'
     DetailAction:
       member: Dans le Multi-EXP
+      lineage: Lignée
       remove: Retirer {name} du Multi-EXP
       removeShort: Retirer
       add: Ajouter {name} au Multi-EXP
