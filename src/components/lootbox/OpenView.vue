@@ -3,6 +3,7 @@ import type { LootGift, LootRarity, LootTierId } from '~/type/lootbox'
 import type { SynthSfxKind } from '~/utils/synthSfx'
 import { allItems } from '~/data/items'
 import { tierRank } from '~/data/lootbox/tiers'
+import { lootOpenAction } from '~/utils/lootOpenFlow'
 
 /**
  * Animation d'ouverture d'une boîte. Plus la meilleure rareté est haute, plus
@@ -222,9 +223,13 @@ function play(list: LootGift[]) {
   }, wait)
 }
 
+/** Posé dès le premier appui : un double appui ne peut pas rouvrir (ni débiter) deux fois. */
+let started = false
+
 function start() {
-  if (phase.value !== 'closed' || !props.roll)
+  if (!props.roll)
     return
+  started = true
   sfx('lootGrab')
   const list = props.roll()
   if (list)
@@ -233,9 +238,15 @@ function start() {
     missing.value = true
 }
 
-/** Toucher la scène pendant l'animation la saute. */
-function tapStage() {
-  if (phase.value === 'opening' || phase.value === 'reveal')
+/**
+ * Un seul geste pour la boîte, le bouton « Ouvrir » et la scène : fermée elle
+ * s'ouvre avec l'animation, pendant l'animation un nouvel appui l'écourte.
+ */
+function activate() {
+  const action = lootOpenAction(phase.value, started, missing.value)
+  if (action === 'start')
+    start()
+  else if (action === 'skip')
     finish()
 }
 
@@ -250,7 +261,7 @@ onMounted(() => {
     <div
       class="stage"
       :class="[`loot-r${rank}`, { 'is-dim': phase === 'opening' && !reduced, 'is-hit': hit && !hit.strong, 'is-hit-strong': hit?.strong }]"
-      @click="tapStage"
+      @click="activate"
     >
       <div v-if="!reduced" class="fx" aria-hidden="true">
         <span v-if="phase === 'opening'" class="halo" :style="{ '--charge': `${charge}ms` }" />
@@ -298,9 +309,8 @@ onMounted(() => {
           'is-popped': phase === 'reveal' && !reduced,
         }"
         :style="{ '--charge': `${charge}ms` }"
-        :disabled="phase !== 'closed' || missing"
+        :disabled="missing"
         :aria-label="t('components.lootbox.OpenView.openAria')"
-        @click="start"
       >
         <LootboxBox :tier="props.tier" :open="lidOpen" />
       </button>
@@ -319,7 +329,7 @@ onMounted(() => {
         tone="brand"
         size="lg"
         class="grow"
-        @click="start"
+        @click.stop="activate"
       >
         {{ t('components.lootbox.OpenView.open') }}
       </UiButton>
