@@ -502,7 +502,7 @@ function onActivate() {
     >
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
-    <ShlagemonAwayOverlay v-if="away" v-bind="away" :travel-label="travel?.label" @travel="onTravel" />
+    <ShlagemonAwayOverlay v-if="away" v-bind="away" grid :travel-label="travel?.label" @travel="onTravel" />
   </button>
 </template>
 

@@ -11,6 +11,8 @@ const props = defineProps<{
   progress: number
   /** Raccourci de voyage vers le village où récupérer le Shlagémon (bouton rond à droite). */
   travelLabel?: string
+  /** En grille, la carte est étroite : le bouton de voyage passe en bas à droite. */
+  grid?: boolean
 }>()
 const emit = defineEmits<{ travel: [] }>()
 
@@ -69,8 +71,8 @@ const percent = computed(() => Math.round(Math.min(1, Math.max(0, props.progress
       v-tooltip="travelLabel"
       role="button"
       tabindex="0"
-      class="away-travel pointer-events-auto absolute right-1.5 top-1/2 size-9 flex cursor-pointer items-center justify-center border-2 rounded-full bg-white shadow -translate-y-1/2 dark:bg-gray-900"
-      :class="colors.plate"
+      class="away-travel pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 rounded-full bg-white shadow dark:bg-gray-900"
+      :class="[colors.plate, grid ? 'bottom-1.5 right-1.5 size-8' : 'right-1.5 top-1/2 size-9 -translate-y-1/2']"
       :aria-label="travelLabel"
       data-testid="away-travel"
       @click.stop="emit('travel')"
