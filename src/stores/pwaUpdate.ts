@@ -192,7 +192,7 @@ export const usePwaUpdateStore = defineStore('pwaUpdate', () => {
   }
 
   /** Intervalle entre deux vérifications automatiques. */
-  const AUTO_CHECK_INTERVAL_MS = 30 * 60_000
+  const AUTO_CHECK_INTERVAL_MS = 10 * 60_000
   /** Délai minimal entre deux vérifications, quel qu'en soit le déclencheur. */
   const AUTO_CHECK_MIN_GAP_MS = 10 * 60_000
   /** Délai avant la première vérification, pour ne pas ralentir le chargement. */
