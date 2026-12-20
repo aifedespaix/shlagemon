@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import type { Locale } from '~/constants/locales'
-import { defaultLocale } from '~/constants/locales'
-import { news } from '~/data/news'
+import { getNewsFeed } from '~/data/newsFeed'
 
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 
 const { t, locale } = useI18n()
-const lang = computed(() => (locale.value in news[0].title
-  ? locale.value
-  : defaultLocale) as Locale)
+const feed = computed(() => getNewsFeed(locale.value))
 
 function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString(lang.value, { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(locale.value, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 </script>
 
@@ -24,10 +20,12 @@ function formatDate(iso: string): string {
   >
     <div class="flex flex-col gap-4">
       <ul class="flex flex-col gap-3">
-        <li v-for="entry in news" :key="entry.date + entry.title.fr" class="flex flex-col gap-0.5 border-t border-gray-200 pt-3 first:border-0 dark:border-gray-700 first:pt-0">
+        <li v-for="entry in feed" :key="entry.key" class="flex flex-col gap-0.5 border-t border-gray-200 pt-3 first:border-0 dark:border-gray-700 first:pt-0">
           <time class="text-xs text-gray-500 dark:text-gray-400" :datetime="entry.date">{{ formatDate(entry.date) }}</time>
-          <span class="font-semibold">{{ entry.title[lang] }}</span>
-          <span class="text-sm text-gray-600 dark:text-gray-300">{{ entry.text[lang] }}</span>
+          <span class="font-semibold">
+            <span v-if="entry.kind === 'fix'" class="mr-1 rounded bg-gray-200 px-1 text-xs font-normal dark:bg-gray-700">{{ t('components.home.NewsModal.fix') }}</span>{{ entry.title }}
+          </span>
+          <span v-if="entry.text" class="text-sm text-gray-600 dark:text-gray-300">{{ entry.text }}</span>
         </li>
       </ul>
     </div>

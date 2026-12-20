@@ -2817,6 +2817,7 @@ components:
       cancel: Cancel
     NewsModal:
       title: What's new
+      fix: Fix
   pc:
     Chat:
       you: 'You:'

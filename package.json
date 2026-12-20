@@ -3,7 +3,8 @@
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "build": "vite-ssg build",
+    "news": "node scripts/generate-news/generate-news.mjs",
+    "build": "node scripts/generate-news/generate-news.mjs && vite-ssg build",
     "i18n": "node scripts/merge-i18n/merge-i18n.cjs",
     "dev": "vite --port 3333 --open --host",
     "lint": "eslint .",
