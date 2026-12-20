@@ -308,19 +308,24 @@ const sizes = [1, 2, 4]
       />
     </div>
 
-    <div class="flex flex-wrap items-center gap-1 border-t border-gray-200 p-1.5 dark:border-gray-700">
-      <button
-        v-for="(c, i) in PAINT_COLORS"
-        :key="c"
-        type="button"
-        class="h-7 w-7 border-2 rounded-md ring-1 ring-gray-300 sm:h-6 sm:w-6 dark:ring-gray-600"
-        :class="color === i && tool !== 'eraser' ? 'border-fuchsia-600 scale-110' : 'border-transparent'"
-        :style="{ backgroundColor: c }"
-        :aria-label="t('components.pc.Paint.color', { n: i + 1 })"
-        :aria-pressed="color === i"
-        @click="color = i; if (tool === 'eraser') tool = 'brush'"
-      />
-      <span class="ml-auto text-xs text-gray-500 dark:text-gray-400">
+    <div class="flex items-center gap-2 border-t border-gray-200 p-1.5 dark:border-gray-700">
+      <div class="min-w-0 flex flex-1 flex-wrap items-center gap-1">
+        <button
+          v-for="(c, i) in PAINT_COLORS"
+          :key="c"
+          type="button"
+          class="h-7 w-7 border-2 rounded-md ring-1 ring-gray-300 sm:h-6 sm:w-6 dark:ring-gray-600"
+          :class="color === i && tool !== 'eraser' ? 'border-fuchsia-600 scale-110' : 'border-transparent'"
+          :style="{ backgroundColor: c }"
+          :aria-label="t('components.pc.Paint.color', { n: i + 1 })"
+          :aria-pressed="color === i"
+          @click="color = i; if (tool === 'eraser') tool = 'brush'"
+        />
+      </div>
+      <span
+        class="w-16 shrink-0 whitespace-nowrap text-right text-xs text-gray-500 tabular-nums dark:text-gray-400"
+        :title="t('components.pc.Paint.weightHint')"
+      >
         {{ t('components.pc.Paint.weight', { n: pixelsWeight(code) }) }}
       </span>
     </div>

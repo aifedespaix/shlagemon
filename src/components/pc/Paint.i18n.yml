@@ -9,7 +9,8 @@ fr:
   size: 'Taille {n}'
   color: 'Couleur {n}'
   canvas: Zone de dessin
-  weight: '≈ {n} octets dans la sauvegarde'
+  weight: '{n} o'
+  weightHint: Poids du dessin dans la sauvegarde
   tools:
     brush: Pinceau
     eraser: Gomme
@@ -29,7 +30,8 @@ en:
   size: 'Size {n}'
   color: 'Colour {n}'
   canvas: Drawing area
-  weight: '≈ {n} bytes in the save'
+  weight: '{n} B'
+  weightHint: Weight of the drawing in the save
   tools:
     brush: Brush
     eraser: Eraser

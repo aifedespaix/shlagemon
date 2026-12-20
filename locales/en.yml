@@ -3701,7 +3701,7 @@ components:
       size: Size {n}
       color: Colour {n}
       canvas: Drawing area
-      weight: ≈ {n} bytes in the save
+      weight: '{n} B'
       tools:
         brush: Brush
         eraser: Eraser
@@ -3710,6 +3710,7 @@ components:
         title: Close without saving?
         text: '"{name}" has unsaved changes.'
         confirm: Close anyway
+      weightHint: Weight of the drawing in the save
     Viewer:
       current: This is the current wallpaper
   lootbox:
