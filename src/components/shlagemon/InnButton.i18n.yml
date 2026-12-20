@@ -1,0 +1,8 @@
+fr:
+  label: Aller à l'auberge
+  tip: Aller se reposer à l'auberge
+  blocked: Impossible pendant un combat d'arène ou de dresseur
+en:
+  label: Go to the inn
+  tip: Go rest at the inn
+  blocked: Not possible during an arena or trainer fight

@@ -107,7 +107,7 @@ const away = computed<{ kind: AwayKind, icon: string, title: string, sub: string
 const POI_BY_ACTIVITY = { expedition: 'laboratory', dojo: 'dojo', breeding: 'breeding' } as const
 const travel = computed(() => {
   const mon = _props.mon
-  if (mon.resting)
+  if (mon.resting || fatigueStore.exhausted(mon))
     return travelAction('restHome') ?? null
   const a = activity.value
   if (!a?.ready || !(a.kind in POI_BY_ACTIVITY))

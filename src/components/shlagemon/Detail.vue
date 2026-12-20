@@ -162,6 +162,7 @@ function toggleUltra() {
         </h3>
         <ShlagemonDetailVitals :hp="hpNow" :hp-max="hpMaxNow" :xp="mon.xp" :xp-max="xpMax" :max-level="isMaxLevel" />
         <ShlagemonFatigueBar :mon="mon" always />
+        <ShlagemonInnButton v-if="fatigue.exhausted(mon)" />
         <ShlagemonDetailStatBars :mon="mon" show-implants />
       </div>
       <div class="tiny-scrollbar flex flex-col gap-3 overflow-y-auto p-4 pt-14">

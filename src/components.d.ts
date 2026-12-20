@@ -316,6 +316,7 @@ declare module 'vue' {
     ShlagemonFatigueBar: typeof import('./components/shlagemon/FatigueBar.vue')['default']
     ShlagemonFightInfo: typeof import('./components/shlagemon/FightInfo.vue')['default']
     ShlagemonImage: typeof import('./components/shlagemon/Image.vue')['default']
+    ShlagemonInnButton: typeof import('./components/shlagemon/InnButton.vue')['default']
     ShlagemonLineageDot: typeof import('./components/shlagemon/LineageDot.vue')['default']
     ShlagemonList: typeof import('./components/shlagemon/List.vue')['default']
     ShlagemonListGeneric: typeof import('./components/shlagemon/ListGeneric.vue')['default']
