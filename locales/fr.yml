@@ -4454,6 +4454,10 @@ components:
         done:
           - Il s'est levé tout seul. Il est tout... léger.
   croa:
+    Button:
+      label: Croa de l'espace
+      on: actif
+      off: éteint
     SettingsModal:
       title: Croa de l'espace
       enabled: Activer le Croa de l'espace

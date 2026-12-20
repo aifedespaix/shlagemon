@@ -4447,6 +4447,10 @@ components:
         done:
           - It got up by itself. It feels... light.
   croa:
+    Button:
+      label: Space Croak
+      on: active
+      off: off
     SettingsModal:
       title: Space Croak
       enabled: Turn the Space Croak on
