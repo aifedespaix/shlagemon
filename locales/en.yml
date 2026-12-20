@@ -1801,11 +1801,14 @@ components:
           '1': Exchange done. The fees pay for the machine lights.
           '2': Here are your chips. They are warm, they come from the washing machine.
           '3': A pleasure doing business. Even at 5%.
-      hall: Hall
+      hall: Back to the hall
       live:
         tarot: Tarot in progress, deposit {n}
         poker: Poker in progress, stack {n}
         blackjack: Blackjack in progress, bet {n}
+      exits: Casino exits
+      forfeitTarot: Give up
+      forfeitPoker: Stand up
     Emmosuce:
       title: Émmosüce
       exit: Leave the scrapyard
@@ -4151,6 +4154,31 @@ components:
         agressif: Aggressive
         bluffeur: Bluffer
         joueur: Loose
+      menu: Table menu
+      history: Table history
+      help: Bidding help
+      youWinTrick: You win the trick (+{n})
+      winTrick: '{who} wins the trick (+{n})'
+      adviceBtn: Advice
+      advice:
+        bid:
+          '0': 'Strength {n}: hand too weak to take. Pass.'
+          '1': 'Strength {n}: a Small is reasonable, the dog will help.'
+          '2': 'Strength {n}: nice hand, bid a Guard.'
+          '3': 'Strength {n}: very strong hand, you can do without the dog.'
+          '4': 'Strength {n}: huge hand, Guard against is playable.'
+        discard: 'Discard your small cards in your shortest suits: you will be able to trump earlier.'
+        call: "Call the king of {suit}: you don't hold it, and you are long in that suit."
+        card:
+          forced: Only one card is playable.
+          leadTrump: 'You have many trumps: lead the highest to draw out the others.'
+          leadKing: 'Your king is backed by a long suit: play it before it gets trumped.'
+          leadAny: Lead your weakest card without wasting an oudler.
+          leadLong: Lead a small card from your longest suit.
+          giveFriend: 'Your side wins this trick: load it with points.'
+          winCheap: You can take this trick with the smallest winning card.
+          excuse: 'The trick is lost: play the excuse to keep your cards.'
+          dump: 'The trick is lost: discard your least useful card.'
     Poker:
       you: You
       youTag: The hero
@@ -4187,7 +4215,7 @@ components:
       rule3: 'The best 5-card hand out of 7 wins: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The ace also counts as 1 in A-2-3-4-5.'
       rule4: Blinds (small and big) are posted automatically and rotate with the D button.
       rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
-      rule6: The house takes {pct}% of each pot won.
+      rule6: 'No commission: the whole pot goes to the winners, the house takes nothing.'
       rule7: Your starting stack is taken when you sit down. You leave with your stack, with no cap on winnings.
       rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
       handNo: Hand {n} · blinds {small}/{big}
@@ -4221,6 +4249,16 @@ components:
       leaveText: You leave with your stack of {n} chips. The current hand is lost.
       stay: Stay
       standUpConfirm: Stand up
+      menu: Table menu
+      history: Table history
+      adviceBtn: Advice
+      advice:
+        strongRaise: 'Strong hand ({strength}%): raise and make them pay.'
+        checkFree: 'Free action: nothing to lose, see what comes.'
+        bluffFree: 'Weak hand ({strength}%) but nobody bet: a raise might take it all.'
+        callOdds: 'Decent hand ({strength}%) at {odds}% pot odds: calling is worth it.'
+        callCheap: 'Small bet ({odds}% of the pot): call and see more.'
+        foldWeak: 'Weak hand ({strength}%) against {odds}% odds: better fold.'
     Hall:
       sign: Paume Casino
       tagline: Where luck struggles to get out
@@ -4253,6 +4291,23 @@ components:
       boxes:
         name: Boxes
         line: 3 a day, for chips
+    Speech:
+      skip: Continue
+      empty: The table is ready.
+    TarotTeams:
+      title: Teams for this deal
+      sum: Attack {a} / {need} · Defense {d}
+      barAria: 'Attack: {a} points out of {need} needed'
+      attack: Attack
+      defense: Defense
+      goal: Needs {need} pts ({n} oudler(s))
+      defGoal: Holds with {n} pts or more
+      defHidden: Camp unknown
+      allyHidden: Secret ally…
+      taker: Taker
+      ally: Ally
+    TableLog:
+      empty: Nothing said yet.
   emmosuce:
     DonationModal:
       title: Choose my donations

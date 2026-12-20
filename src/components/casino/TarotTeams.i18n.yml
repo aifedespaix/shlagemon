@@ -1,0 +1,24 @@
+fr:
+  title: Équipes de la donne
+  sum: 'Attaque {a} / {need} · Défense {d}'
+  barAria: 'Attaque : {a} points sur {need} nécessaires'
+  attack: Attaque
+  defense: Défense
+  goal: 'Il lui faut {need} pts ({n} bout(s))'
+  defGoal: 'Elle tient avec {n} pts ou plus'
+  defHidden: Camp inconnu
+  allyHidden: Allié secret…
+  taker: Preneur
+  ally: Allié
+en:
+  title: Teams for this deal
+  sum: 'Attack {a} / {need} · Defense {d}'
+  barAria: 'Attack: {a} points out of {need} needed'
+  attack: Attack
+  defense: Defense
+  goal: 'Needs {need} pts ({n} oudler(s))'
+  defGoal: 'Holds with {n} pts or more'
+  defHidden: Camp unknown
+  allyHidden: Secret ally…
+  taker: Taker
+  ally: Ally

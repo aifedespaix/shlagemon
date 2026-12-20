@@ -1808,11 +1808,14 @@ components:
           '1': Change effectué. Les frais sont pour la lumière des machines.
           '2': Voilà vos jetons. Ils sont tièdes, ils viennent de la machine à laver.
           '3': Un plaisir de faire affaire. Même à 5 %.
-      hall: Hall
+      hall: Retour au hall
       live:
         tarot: Tarot en cours, dépôt {n}
         poker: Poker en cours, tapis {n}
         blackjack: Blackjack en cours, mise {n}
+      exits: Sorties du casino
+      forfeitTarot: Abandonner
+      forfeitPoker: Se lever
     Emmosuce:
       title: Émmosüce
       exit: Quitter la casse
@@ -4158,6 +4161,31 @@ components:
         agressif: Agressif
         bluffeur: Bluffeur
         joueur: Joueur
+      menu: Menu de la table
+      history: Historique de la table
+      help: Aide à l'enchère
+      youWinTrick: Tu remportes le pli (+{n})
+      winTrick: '{who} remporte le pli (+{n})'
+      adviceBtn: Conseil
+      advice:
+        bid:
+          '0': 'Force {n} : main trop faible pour prendre. Passe.'
+          '1': "Force {n} : une Petite est raisonnable, le chien t'aidera."
+          '2': 'Force {n} : belle main, annonce une Garde.'
+          '3': 'Force {n} : main très forte, tu peux te passer du chien.'
+          '4': 'Force {n} : main énorme, la Garde contre est jouable.'
+        discard: 'Écarte tes petites cartes dans tes couleurs les plus courtes : tu pourras couper plus tôt.'
+        call: "Appelle le roi de {suit} : tu ne l'as pas, et tu es long dans cette couleur."
+        card:
+          forced: Une seule carte est jouable.
+          leadTrump: "Tu as beaucoup d'atouts : joue le plus gros pour faire tomber ceux des autres."
+          leadKing: "Ton roi est protégé par sa couleur longue : joue-le avant qu'on le coupe."
+          leadLong: Ouvre par une petite carte de ta couleur la plus longue.
+          leadAny: Ouvre par ta carte la plus faible, sans gaspiller de bout.
+          giveFriend: 'Ton camp gagne ce pli : charge-le de points.'
+          winCheap: Tu peux prendre ce pli avec la plus petite carte gagnante.
+          excuse: "Le pli est perdu : joue l'excuse pour garder tes cartes."
+          dump: 'Le pli est perdu : défausse ta carte la moins utile.'
     Poker:
       you: Toi
       youTag: Le héros
@@ -4194,7 +4222,7 @@ components:
       rule3: "La meilleure main de 5 cartes parmi 7 gagne : quinte flush, carré, full, couleur, suite, brelan, double paire, paire, carte haute. L'as compte aussi comme 1 dans A-2-3-4-5."
       rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
       rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
-      rule6: La maison prélève {pct} % de chaque pot gagné.
+      rule6: 'Aucune commission : le pot revient en entier aux gagnants, la maison ne prélève rien.'
       rule7: Le tapis de départ est retiré quand tu t'assois. Tu repars avec ton tapis, sans aucun plafond de gain.
       rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
       handNo: Main {n} · blinds {small}/{big}
@@ -4228,6 +4256,16 @@ components:
       leaveText: Tu repars avec ton tapis de {n} jetons. La main en cours est perdue.
       stay: Rester
       standUpConfirm: Me lever
+      menu: Menu de la table
+      history: Historique de la table
+      adviceBtn: Conseil
+      advice:
+        strongRaise: "Ta main est forte ({strength} %) : relance, c'est le moment de faire payer."
+        checkFree: 'Parole gratuite : rien à perdre, regarde la suite.'
+        bluffFree: "Main faible ({strength} %) mais personne n'a misé : une relance peut tout rafler."
+        callOdds: 'Main correcte ({strength} %) pour une cote de {odds} % : suivre vaut le coup.'
+        callCheap: 'Mise modeste ({odds} % du pot) : suis pour voir la suite.'
+        foldWeak: 'Main faible ({strength} %) face à une cote de {odds} % : mieux vaut te coucher.'
     Hall:
       sign: Casino de Paume
       tagline: Ici, la chance a du mal à sortir
@@ -4260,6 +4298,23 @@ components:
       boxes:
         name: Boîtes
         line: 3 par jour, contre jetons
+    Speech:
+      skip: Passer à la suite
+      empty: La table est prête.
+    TarotTeams:
+      title: Équipes de la donne
+      sum: Attaque {a} / {need} · Défense {d}
+      barAria: 'Attaque : {a} points sur {need} nécessaires'
+      attack: Attaque
+      defense: Défense
+      goal: Il lui faut {need} pts ({n} bout(s))
+      defGoal: Elle tient avec {n} pts ou plus
+      defHidden: Camp inconnu
+      allyHidden: Allié secret…
+      taker: Preneur
+      ally: Allié
+    TableLog:
+      empty: Rien de dit pour l'instant.
   emmosuce:
     DonationModal:
       title: Choisir mes dons

@@ -7,8 +7,6 @@
 export type PokerCard = number
 
 export const POKER_BUY_INS = [20, 50, 100, 250] as const
-/** Commission du patron sur chaque pot gagné, en pour cent. */
-export const POKER_RAKE_PCT = 5
 
 export const rankOf = (c: PokerCard): number => (c % 13) + 2
 export const suitOf = (c: PokerCard): number => Math.floor(c / 13)
@@ -169,8 +167,4 @@ export function buildPots(totals: readonly number[], folded: readonly boolean[])
 export function blindsFor(buyIn: number): { small: number, big: number } {
   const small = Math.max(1, Math.round(buyIn / 40))
   return { small, big: small * 2 }
-}
-
-export function rake(amount: number): number {
-  return Math.floor(amount * POKER_RAKE_PCT / 100)
 }

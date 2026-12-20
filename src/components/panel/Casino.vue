@@ -50,15 +50,17 @@ const live = computed(() => {
   return out
 })
 
-/** Glisser vers la droite depuis le bord gauche ramène au hall (retour mobile). */
-const stage = ref<HTMLElement | null>(null)
-const { direction, lengthX, coordsStart } = useSwipe(stage, {
-  passive: true,
-  onSwipeEnd() {
-    if (room.value !== 'hall' && direction.value === 'right' && Math.abs(lengthX.value) > 90 && coordsStart.x < 40)
-      go('hall')
-  },
-})
+/** Retour (geste mobile, bouton, Échap) : d'une salle vers le hall, puis du hall hors du casino. */
+const tarotRef = ref<{ canForfeit: boolean, requestLeave: () => void } | null>(null)
+const pokerRef = ref<{ canForfeit: boolean, requestLeave: () => void } | null>(null)
+/** Une partie à abandonner (tarot, poker) change le bouton de sortie : confirmation, pas de sortie sèche. */
+const forfeitRef = computed(() => room.value === 'tarot'
+  ? tarotRef.value
+  : room.value === 'poker'
+    ? pokerRef.value
+    : null)
+const forfeit = computed(() => !!forfeitRef.value?.canForfeit)
+useBackLayer(() => go('hall'), () => room.value !== 'hall')
 const quip = ref('')
 const mood = ref<BernardPose>('welcome')
 const MOODS: Record<string, BernardPose> = {
@@ -160,7 +162,7 @@ onMounted(() => {
     <template #default>
       <div class="casino min-h-0 w-full flex flex-1 flex-col gap-2 p-1" md="p-2 gap-3">
         <!-- Le patron et le solde de jetons -->
-        <div class="flex shrink-0 items-center gap-2">
+        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2">
           <div class="h-12 w-12 shrink-0 overflow-hidden border-2 border-amber-400 rounded-full bg-emerald-900">
             <CharacterImage
               :id="bernardTapiVert.id"
@@ -186,37 +188,39 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Retour au hall -->
-        <div v-if="room !== 'hall'" class="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            class="min-h-11 flex items-center gap-1.5 border border-amber-400 rounded-xl bg-emerald-900 px-3 text-sm text-amber-100 font-semibold transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-amber-500"
-            @click="go('hall')"
-          >
-            <span class="i-mdi:arrow-left h-5 w-5" aria-hidden="true" />
-            {{ t('components.panel.Casino.hall') }}
-          </button>
-          <h2 class="min-w-0 flex-1 truncate text-base font-bold">
-            {{ t(`components.panel.Casino.room.${room}`) }}
-          </h2>
-        </div>
-
         <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
-          <section :id="`casino-room-${room}`" ref="stage" class="shrink-0">
+          <section :id="`casino-room-${room}`" class="shrink-0">
             <CasinoHall v-if="room === 'hall'" :chips="casino.chips" :live="live" @enter="go" />
             <CasinoExchange v-else-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="go('boxes')" />
             <CasinoBoxes v-else-if="room === 'boxes'" @go-counter="go('counter')" />
             <CasinoRoulette v-else-if="room === 'roulette'" @result="onResult" @go-counter="go('counter')" />
             <CasinoSlots v-else-if="room === 'slots'" @result="onResult" @go-counter="go('counter')" />
-            <CasinoTarot v-else-if="room === 'tarot'" @result="onResult" @go-counter="go('counter')" />
-            <CasinoPoker v-else-if="room === 'poker'" @result="onResult" @go-counter="go('counter')" />
+            <CasinoTarot v-else-if="room === 'tarot'" ref="tarotRef" @result="onResult" @go-counter="go('counter')" />
+            <CasinoPoker v-else-if="room === 'poker'" ref="pokerRef" @result="onResult" @go-counter="go('counter')" />
             <CasinoBlackjack v-else @result="onResult" @go-counter="go('counter')" />
           </section>
-
-          <p class="text-center text-[11px] text-gray-500 leading-snug dark:text-gray-400">
-            {{ t('components.panel.Casino.disclaimer') }}
-          </p>
         </div>
+
+        <!-- Sorties : toutes au même endroit, à portée de pouce -->
+        <nav v-if="room !== 'hall'" class="grid shrink-0 gap-2" :class="forfeit ? 'grid-cols-2' : 'grid-cols-1'" :aria-label="t('components.panel.Casino.exits')">
+          <button
+            type="button"
+            class="min-h-12 flex items-center justify-center gap-1.5 border border-amber-400 rounded-xl bg-emerald-900 px-3 text-sm text-amber-100 font-semibold transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-amber-500"
+            @click="go('hall')"
+          >
+            <span class="i-mdi:arrow-left h-5 w-5" aria-hidden="true" />
+            {{ t('components.panel.Casino.hall') }}
+          </button>
+          <button
+            v-if="forfeit"
+            type="button"
+            class="min-h-12 flex items-center justify-center gap-1.5 border border-red-500 rounded-xl bg-red-700 px-3 text-sm text-white font-semibold transition hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-red-500"
+            @click="forfeitRef?.requestLeave()"
+          >
+            <span class="i-mdi:flag-outline h-5 w-5" aria-hidden="true" />
+            {{ t(`components.panel.Casino.forfeit${room === 'tarot' ? 'Tarot' : 'Poker'}`) }}
+          </button>
+        </nav>
       </div>
     </template>
   </PanelPoiDialogFlow>

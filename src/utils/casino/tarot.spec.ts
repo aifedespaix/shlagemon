@@ -14,7 +14,7 @@ import {
   trickWinner,
   trumpCard,
 } from './tarot'
-import { aiStep, callKing, doDiscard, legalCards, newTarotGame, placeBid, playCard } from './tarotGame'
+import { adviseBid, adviseCall, adviseDiscard, aiStep, callKing, chooseCard, doDiscard, legalCards, newTarotGame, placeBid, playCard } from './tarotGame'
 
 function seeded(seed: number) {
   let s = seed
@@ -369,5 +369,63 @@ describe('tarot : une partie entière jouée par l\'IA', () => {
       expect(g.result!.deltas.reduce((a, b) => a + b, 0)).toBe(0)
       expect(g.result!.chips).toBeGreaterThanOrEqual(-40)
     }
+  })
+})
+
+describe('tarot : conseils', () => {
+  it('conseille une enchère valide, un écart légal et un roi à appeler', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const g = newTarotGame(10, [
+        'marcon',
+        'glandhi',
+        'labbe-biere',
+        'donald-trompe',
+      ], seeded(seed))
+      const a = adviseBid(g)
+      expect(a.bid === 0 || a.bid > 0).toBe(true)
+      const d = adviseDiscard({
+        ...g,
+        hands: [
+          [
+            ...g.hands[0],
+            ...g.dog,
+          ],
+          ...g.hands.slice(1),
+        ],
+      })
+      expect(d).toHaveLength(3)
+      expect(['h', 'd', 's', 'c']).toContain(adviseCall(g))
+    }
+  })
+
+  it('la carte conseillée est toujours jouable', () => {
+    const rng = seeded(4)
+    const g = newTarotGame(10, [
+      'marcon',
+      'glandhi',
+      'labbe-biere',
+      'donald-trompe',
+    ], rng)
+    let guard = 0
+    while (g.phase !== 'done' && guard++ < 2000) {
+      if (g.turn === 0 && g.phase === 'play') {
+        const adv = chooseCard(g, 0, () => 0.5)
+        expect(legalCards(g, 0)).toContain(adv.card)
+        playCard(g, adv.card)
+      }
+      else if (g.turn === 0 && g.phase === 'bid') {
+        placeBid(g, 0, rng)
+      }
+      else if (g.turn === 0 && g.phase === 'discard') {
+        doDiscard(g, discardable(g.hands[0]).slice(0, 3))
+      }
+      else if (g.turn === 0 && g.phase === 'call') {
+        callKing(g, 'h')
+      }
+      else {
+        aiStep(g, rng)
+      }
+    }
+    expect(g.phase).toBe('done')
   })
 })

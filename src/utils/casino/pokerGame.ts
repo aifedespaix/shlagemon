@@ -5,7 +5,6 @@ import {
   bestHand,
   blindsFor,
   buildPots,
-  rake,
   rankOf,
   shuffleDeck,
   suitOf,
@@ -32,7 +31,6 @@ export interface PokerHandResult {
   /** Gain net de chaque joueur sur la main (mise retirée). */
   net: number[]
   showdown: PokerShowdownRow[] | null
-  rake: number
   /** Vainqueur(s), même sans abattage. */
   winners: number[]
 }
@@ -160,6 +158,14 @@ export function startHand(state: PokerState, rng: Rng = Math.random): boolean {
   state.turn = nextSeat(state, bb, i => alive[i] && !state.allIn[i])
   if (headsUp)
     state.turn = sb
+  if (!canAct(state, state.turn))
+    state.turn = nextSeat(state, state.turn, i => canAct(state, i))
+  // Blinds posted by short stacks can leave nobody (or nobody facing a bet) to act: run the board out.
+  const actors = state.inHand.map((_, i) => i).filter(i => canAct(state, i))
+  if (actors.length === 0 || (actors.length === 1 && state.bets[actors[0]] >= state.currentBet)) {
+    while (!state.between)
+      nextStreet(state)
+  }
   return true
 }
 
@@ -235,11 +241,10 @@ function nextStreet(state: PokerState) {
   state.turn = first
 }
 
-function endHand(state: PokerState, net: number[], rows: PokerShowdownRow[] | null, raked: number, winners: number[]) {
+function endHand(state: PokerState, net: number[], rows: PokerShowdownRow[] | null, winners: number[]) {
   state.result = {
     net,
     showdown: rows,
-    rake: raked,
     winners,
   }
   state.between = true
@@ -250,11 +255,9 @@ function endHand(state: PokerState, net: number[], rows: PokerShowdownRow[] | nu
     state.over = 'alone'
 }
 
-function award(state: PokerState, pot: Pot, winners: number[], raked: { v: number }, gained: number[]) {
-  const r = rake(pot.amount)
-  raked.v += r
-  const share = Math.floor((pot.amount - r) / winners.length)
-  let extra = (pot.amount - r) - share * winners.length
+function award(state: PokerState, pot: Pot, winners: number[], gained: number[]) {
+  const share = Math.floor(pot.amount / winners.length)
+  let extra = pot.amount - share * winners.length
   const ordered = [...winners].sort((a, b) => ((a - state.dealer + POKER_SEATS - 1) % POKER_SEATS) - ((b - state.dealer + POKER_SEATS - 1) % POKER_SEATS))
   for (const w of ordered) {
     const bonus = extra > 0
@@ -270,12 +273,11 @@ function foldWin(state: PokerState) {
   const winner = state.folded.findIndex(f => !f)
   const pot = totalPot(state)
   const gained = Array.from<number>({ length: POKER_SEATS }).fill(0)
-  const raked = { v: 0 }
   award(state, {
     amount: pot,
     eligible: [winner],
-  }, [winner], raked, gained)
-  endHand(state, gained.map((g, i) => g - state.totals[i]), null, raked.v, [winner])
+  }, [winner], gained)
+  endHand(state, gained.map((g, i) => g - state.totals[i]), null, [winner])
 }
 
 function showdown(state: PokerState) {
@@ -288,13 +290,12 @@ function showdown(state: PokerState) {
       ])
     : null)
   const gained = Array.from<number>({ length: POKER_SEATS }).fill(0)
-  const raked = { v: 0 }
   const allWinners = new Set<number>()
   for (const pot of pots) {
     const best = Math.max(...pot.eligible.map(i => ranks[i]!.score))
     const winners = pot.eligible.filter(i => ranks[i]!.score === best)
     winners.forEach(w => allWinners.add(w))
-    award(state, pot, winners, raked, gained)
+    award(state, pot, winners, gained)
   }
   const rows: PokerShowdownRow[] = []
   ranks.forEach((r, i) => {
@@ -307,7 +308,7 @@ function showdown(state: PokerState) {
       })
     }
   })
-  endHand(state, gained.map((g, i) => g - state.totals[i]), rows, raked.v, [...allWinners])
+  endHand(state, gained.map((g, i) => g - state.totals[i]), rows, [...allWinners])
 }
 
 /** Applique l'action du joueur dont c'est le tour. */
@@ -554,5 +555,72 @@ export function aiDecide(state: PokerState, p: number, rng: Rng = Math.random): 
     action: { kind: 'fold' },
     bluff: false,
     strength,
+  }
+}
+
+export type PokerAdviceReason = 'strongRaise' | 'checkFree' | 'bluffFree' | 'callOdds' | 'callCheap' | 'foldWeak'
+
+export interface PokerAdvice {
+  action: PokerAction
+  reason: PokerAdviceReason
+  /** Force estimée de la main, en pour cent. */
+  strength: number
+  /** Part du pot à payer pour suivre, en pour cent (cote). */
+  odds: number
+}
+
+/** Conseil sans hasard : jouer fort, checker gratuitement, suivre si la cote le permet, sinon se coucher. */
+export function advisePoker(state: PokerState, p = 0): PokerAdvice {
+  const legal = legalActions(state, p)
+  const pot = totalPot(state)
+  const strength = state.board.length
+    ? postflopStrength(state.hole[p], state.board)
+    : preflopStrength(state.hole[p])
+  const odds = legal.call / (pot + legal.call || 1)
+  const pct = {
+    strength: Math.round(strength * 100),
+    odds: Math.round(odds * 100),
+  }
+  const raiseTo = Math.min(legal.maxTo, Math.max(legal.minRaiseTo, state.currentBet + Math.round(pot * 0.6)))
+  const canRaise = legal.minRaiseTo > 0
+  if (legal.canCheck) {
+    if (canRaise && strength > 0.62) {
+      return {
+        action: { kind: 'raise', to: raiseTo },
+        reason: 'strongRaise',
+        ...pct,
+      }
+    }
+    return {
+      action: { kind: 'check' },
+      reason: 'checkFree',
+      ...pct,
+    }
+  }
+  if (canRaise && strength > 0.78) {
+    return {
+      action: { kind: 'raise', to: raiseTo },
+      reason: 'strongRaise',
+      ...pct,
+    }
+  }
+  if (strength > odds + 0.12) {
+    return {
+      action: { kind: 'call' },
+      reason: 'callOdds',
+      ...pct,
+    }
+  }
+  if (legal.call <= state.buyIn / 40 && strength > 0.2) {
+    return {
+      action: { kind: 'call' },
+      reason: 'callCheap',
+      ...pct,
+    }
+  }
+  return {
+    action: { kind: 'fold' },
+    reason: 'foldWeak',
+    ...pct,
   }
 }

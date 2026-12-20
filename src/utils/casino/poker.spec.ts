@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { bestHand, blindsFor, buildPots, evaluate5, rake } from './poker'
-import { act, aiDecide, legalActions, newPokerGame, startHand, totalPot } from './pokerGame'
+import { bestHand, blindsFor, buildPots, evaluate5 } from './poker'
+import { act, advisePoker, aiDecide, legalActions, newPokerGame, startHand, totalPot } from './pokerGame'
 
 // carte : couleur × 13 + (rang - 2)
 const c = (rank: number, suit: number) => suit * 13 + rank - 2
@@ -94,10 +94,8 @@ describe('poker : pots', () => {
     expect(pots.every(p => !p.eligible.includes(0))).toBe(true)
   })
 
-  it('blinds et commission', () => {
+  it('blinds proportionnelles au tapis', () => {
     expect(blindsFor(100)).toEqual({ small: 3, big: 6 })
-    expect(rake(200)).toBe(10)
-    expect(rake(10)).toBe(0)
   })
 })
 
@@ -111,15 +109,13 @@ describe('poker : parties', () => {
         'glandhi',
         'labbe-biere',
       ], rng)
-      let rakeTotal = 0
       let guard = 0
       while (!g.over && guard++ < 4000) {
         if (g.between) {
-          if (g.result)
-            rakeTotal += g.result.rake
           if (!startHand(g, rng))
             break
-          expect(g.stacks.reduce((s, x) => s + x, 0) + totalPot(g) + rakeTotal).toBe(500)
+          if (!g.between)
+            expect(g.stacks.reduce((s, x) => s + x, 0) + totalPot(g)).toBe(500)
         }
         else if (g.turn === 0) {
           // le joueur suit ou checke
@@ -132,9 +128,7 @@ describe('poker : parties', () => {
           act(g, aiDecide(g, g.turn, rng).action)
         }
       }
-      if (g.result)
-        rakeTotal += g.result.rake
-      expect(g.stacks.reduce((s, x) => s + x, 0) + rakeTotal).toBe(500)
+      expect(g.stacks.reduce((s, x) => s + x, 0)).toBe(500)
       expect(g.stacks.every(s => s >= 0)).toBe(true)
     }
   })
@@ -164,5 +158,35 @@ describe('poker : parties', () => {
     act(g, { kind: 'allin' })
     expect(g.stacks[p]).toBe(0)
     expect(g.allIn[p]).toBe(true)
+  })
+})
+
+describe('poker : conseil', () => {
+  it('conseille toujours une action légale', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const rng = seeded(seed)
+      const g = newPokerGame(100, [
+        'marcon',
+        'donald-trompe',
+        'glandhi',
+        'labbe-biere',
+      ], rng)
+      startHand(g, rng)
+      let guard = 0
+      while (!g.between && guard++ < 200) {
+        if (g.turn === 0) {
+          const adv = advisePoker(g)
+          const l = legalActions(g, 0)
+          if (adv.action.kind === 'check')
+            expect(l.canCheck).toBe(true)
+          if (adv.action.kind === 'raise')
+            expect(adv.action.to!).toBeGreaterThanOrEqual(l.minRaiseTo)
+          expect(act(g, adv.action)).toBe(true)
+        }
+        else {
+          act(g, aiDecide(g, g.turn, rng).action)
+        }
+      }
+    }
   })
 })

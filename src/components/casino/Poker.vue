@@ -2,9 +2,10 @@
 import type { PokerActionKind, PokerState } from '~/utils/casino/pokerGame'
 import { wait } from '~/utils/casino/anim'
 import { drawOpponents, opponentById } from '~/utils/casino/opponents'
-import { bestHand, blindsFor, POKER_BUY_INS, POKER_RAKE_PCT } from '~/utils/casino/poker'
+import { bestHand, blindsFor, POKER_BUY_INS } from '~/utils/casino/poker'
 import {
   act,
+  advisePoker,
   aiDecide,
   legalActions,
   quitTable,
@@ -33,7 +34,11 @@ const leaving = ref(false)
 const raising = ref(false)
 const raiseTo = ref(0)
 const confirmAllIn = ref(false)
-const speech = ref<{ id: string, text: string } | null>(null)
+const talk = useTableTalk()
+const menuOpen = ref(false)
+const logOpen = ref(false)
+const adviceOn = ref(false)
+const potFly = ref(false)
 const life = { alive: true }
 let driving = false
 onBeforeUnmount(() => {
@@ -51,6 +56,13 @@ const pot = computed(() => s.value
   ? totalPot(s.value)
   : 0)
 const over = computed(() => s.value?.over ?? null)
+/** Sortie par la barre du bas du casino : se lever avec confirmation tant que la partie dure. */
+defineExpose({
+  canForfeit: computed(() => !!s.value && !s.value.over),
+  requestLeave: () => {
+    leaving.value = true
+  },
+})
 
 function seatName(p: number) {
   return p === 0
@@ -100,11 +112,28 @@ const handName = computed(() => {
 const boardSlots = computed(() => Array.from({ length: 5 }, (_, i) => s.value?.board[i]))
 
 function speak(id: string, kind: string) {
-  speech.value = {
-    id,
-    text: say(id, 'poker', kind),
-  }
+  talk.say(id, opponentById(id).character.name, say(id, 'poker', kind))
 }
+
+/** Conseil du moment : l'action suggérée et son explication courte. Jamais appliqué seul. */
+const advice = computed(() => {
+  const st = s.value
+  if (!adviceOn.value || !st || !myTurn.value)
+    return null
+  const a = advisePoker(st, 0)
+  return {
+    kind: a.action.kind,
+    to: a.action.to,
+    text: t(`components.casino.Poker.advice.${a.reason}`, { strength: a.strength, odds: a.odds }),
+  }
+})
+function toggleAdvice() {
+  adviceOn.value = !adviceOn.value
+  sfx.play('czTab')
+}
+const winners = computed(() => (s.value?.between && s.value.result
+  ? s.value.result.winners
+  : []))
 
 /** Réaction sonore et verbale à une action. */
 function react(p: number, kind: PokerActionKind, bluff: boolean) {
@@ -144,6 +173,8 @@ function afterHand() {
   if (!st?.result)
     return
   const r = st.result
+  potFly.value = true
+  setTimeout(() => (potFly.value = false), 1200)
   if (r.net[0] > 0)
     sfx.play('pkPot')
   else if (r.net[0] < 0)
@@ -173,7 +204,8 @@ async function drive() {
   driving = true
   try {
     while (life.alive && casino.poker && !casino.poker.between && casino.poker.turn !== 0 && !casino.poker.over) {
-      await wait(900)
+      await talk.settle()
+      await wait(450)
       const st = casino.poker
       if (!life.alive || !st || st.between)
         return
@@ -193,12 +225,17 @@ async function drive() {
 async function nextHand() {
   if (!casino.poker)
     return
-  speech.value = null
+  talk.clear()
+  adviceOn.value = false
   raising.value = false
   confirmAllIn.value = false
   if (!casino.pokerRun(x => startHand(x)))
     return
   sfx.play('bjDeal')
+  if (casino.poker?.between) {
+    afterHand()
+    return
+  }
   await wait(450)
   drive()
 }
@@ -217,6 +254,7 @@ function play(kind: PokerActionKind, to?: number) {
   react(0, kind, false)
   raising.value = false
   confirmAllIn.value = false
+  adviceOn.value = false
   if (casino.poker?.between)
     afterHand()
   else
@@ -228,7 +266,9 @@ function openRaise() {
   if (!l || !l.minRaiseTo)
     return
   sfx.play('czTab')
-  raiseTo.value = l.minRaiseTo
+  raiseTo.value = advice.value?.kind === 'raise' && advice.value.to
+    ? Math.max(l.minRaiseTo, Math.min(l.maxTo, advice.value.to))
+    : l.minRaiseTo
   raising.value = true
 }
 
@@ -244,6 +284,7 @@ function tapAllIn() {
 
 function quit() {
   leaving.value = false
+  menuOpen.value = false
   casino.pokerRun(x => quitTable(x))
   emit('result', {
     bet: s.value!.buyIn,
@@ -254,7 +295,7 @@ function quit() {
 function again() {
   casino.pokerLeave()
   table.value = drawOpponents(4)
-  speech.value = null
+  talk.clear()
 }
 
 onMounted(() => {
@@ -330,28 +371,35 @@ const quickRaises = computed(() => {
       <div class="flex items-center justify-between gap-2 text-xs">
         <span class="font-semibold">{{ t('components.casino.Poker.handNo', { n: s.handNo, small: blinds.small, big: blinds.big }) }}</span>
         <span class="flex gap-1">
-          <button v-if="!over" type="button" class="mini-btn" @click="leaving = true">
-            {{ t('components.casino.Poker.standUp') }}
+          <button type="button" class="mini-btn" :aria-label="t('components.casino.Poker.history')" @click="logOpen = true">
+            <span class="i-mdi:message-text-outline h-5 w-5" aria-hidden="true" />
           </button>
           <button type="button" class="mini-btn" :aria-label="t('components.casino.Poker.rulesLink')" @click="rules = true">
-            ?
+            <span class="i-mdi:book-open-variant h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="mini-btn" :aria-label="t('components.casino.Poker.menu')" @click="menuOpen = true">
+            <span class="i-mdi:dots-horizontal h-5 w-5" aria-hidden="true" />
           </button>
         </span>
       </div>
 
-      <div class="flex items-start gap-0.5">
+      <div class="flex items-start gap-1">
         <CasinoSeat
-          v-for="p in 5"
-          :id="p === 1 ? undefined : s.opponents[p - 2]"
+          v-for="p in 4"
+          :id="s.opponents[p - 1]"
           :key="p"
-          :name="seatName(p - 1)"
-          :tag="seatTag(p - 1)"
-          :sub="String(s.stacks[p - 1])"
-          :active="s.turn === p - 1 && !s.between && !s.over"
-          :dim="!s.inHand[p - 1] || s.folded[p - 1]"
-          :dealer="s.dealer === p - 1"
+          :name="seatName(p)"
+          :tag="seatTag(p)"
+          :sub="String(s.stacks[p])"
+          :active="s.turn === p && !s.between && !s.over"
+          :dim="!s.inHand[p] || s.folded[p]"
+          :dealer="s.dealer === p"
+          :winner="winners.includes(p)"
+          :win="winners.includes(p) && s.result && s.result.net[p] > 0 ? `+${s.result.net[p]}` : undefined"
         />
       </div>
+
+      <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
 
       <div class="board">
         <div class="flex justify-center gap-1">
@@ -360,41 +408,50 @@ const quickRaises = computed(() => {
             <span v-else class="slot-empty" />
           </template>
         </div>
-        <p class="pot">
+        <p class="pot" :class="{ 'pot-fly': potFly && winners.length }">
           {{ t('components.casino.Poker.pot', { n: pot }) }}
         </p>
       </div>
 
-      <p v-if="speech" class="bubble" role="status" aria-live="polite">
-        <b>{{ opponentById(speech.id).character.name }} :</b> {{ speech.text }}
-      </p>
-
       <!-- Mes cartes -->
-      <div v-if="s.hole[0]?.length && !over" class="flex items-center justify-center gap-3">
+      <div v-if="s.hole[0]?.length && !over" class="mine flex items-center justify-center gap-3" :class="{ 'mine-win': winners.includes(0) }">
         <div class="flex gap-1.5" :class="{ 'opacity-50': s.folded[0] }">
-          <CasinoFaceCard v-for="c in s.hole[0]" :key="c" :card="c" style="--fw: 2.9rem" />
+          <CasinoFaceCard v-for="c in s.hole[0]" :key="c" :card="c" style="--fw: 3.6rem" :glow="winners.includes(0)" />
         </div>
-        <p class="text-sm text-amber-100 font-semibold">
-          {{ s.folded[0] ? t('components.casino.Poker.folded') : handName }}
-        </p>
+        <div class="min-w-0">
+          <p class="text-xs text-emerald-100">
+            {{ t('components.casino.Poker.you') }} · {{ s.stacks[0] }}
+            <b v-if="winners.includes(0) && s.result" class="text-amber-200">+{{ s.result.net[0] }}</b>
+          </p>
+          <p class="text-sm text-amber-100 font-semibold">
+            {{ s.folded[0] ? t('components.casino.Poker.folded') : handName }}
+          </p>
+        </div>
       </div>
+      <p v-if="advice" class="advice" role="status">
+        {{ advice.text }}
+      </p>
 
       <!-- Actions -->
       <div v-if="myTurn && legal && !raising" class="grid grid-cols-3 gap-1.5">
-        <button v-if="legal.canCheck" type="button" class="act-btn" @click="play('check')">
+        <button v-if="legal.canCheck" type="button" class="act-btn" :class="{ advised: advice?.kind === 'check' }" @click="play('check')">
           {{ t('components.casino.Poker.check') }}
         </button>
-        <button v-else type="button" class="act-btn" @click="play('call')">
+        <button v-else type="button" class="act-btn" :class="{ advised: advice?.kind === 'call' }" @click="play('call')">
           {{ t('components.casino.Poker.call', { n: legal.call }) }}
         </button>
-        <button type="button" class="act-btn" :disabled="!legal.minRaiseTo" @click="openRaise">
+        <button type="button" class="act-btn" :class="{ advised: advice?.kind === 'raise' }" :disabled="!legal.minRaiseTo" @click="openRaise">
           {{ t('components.casino.Poker.raise') }}
         </button>
-        <button type="button" class="act-btn allin" @click="tapAllIn">
+        <button type="button" class="act-btn allin" :class="{ advised: advice?.kind === 'allin' }" @click="tapAllIn">
           <span class="leading-tight">{{ confirmAllIn ? t('components.casino.Poker.allInConfirm', { n: legal.maxTo - s.bets[0] }) : t('components.casino.Poker.allIn') }}</span>
         </button>
-        <button v-if="!legal.canCheck" type="button" class="act-btn fold col-span-3" @click="play('fold')">
+        <button v-if="!legal.canCheck" type="button" class="act-btn fold col-span-2" :class="{ advised: advice?.kind === 'fold' }" @click="play('fold')">
           {{ t('components.casino.Poker.fold') }}
+        </button>
+        <button type="button" class="act-btn tip" :class="{ 'col-span-3': legal.canCheck, 'on': adviceOn }" :aria-pressed="adviceOn" @click="toggleAdvice">
+          <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Poker.adviceBtn') }}
         </button>
       </div>
       <div v-else-if="myTurn && legal && raising" class="flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2">
@@ -433,9 +490,6 @@ const quickRaises = computed(() => {
         <p v-else class="text-center text-xs">
           {{ t('components.casino.Poker.everyoneFolded', { who: seatName(s.result.winners[0]) }) }}
         </p>
-        <p v-if="s.result.rake > 0" class="text-center text-[11px] text-emerald-100">
-          {{ t('components.casino.Poker.rake', { n: s.result.rake, pct: POKER_RAKE_PCT }) }}
-        </p>
         <UiButton variant="plain" size="lg" class="w-full" @click="nextHand">
           {{ t('components.casino.Poker.nextHand') }}
         </UiButton>
@@ -466,9 +520,24 @@ const quickRaises = computed(() => {
     <UiModal v-model="rules" :title="t('components.casino.Poker.rulesTitle')" size="md">
       <ul class="list-disc pl-5 text-sm leading-relaxed">
         <li v-for="n in 8" :key="n">
-          {{ t(`components.casino.Poker.rule${n}`, { pct: POKER_RAKE_PCT }) }}
+          {{ t(`components.casino.Poker.rule${n}`) }}
         </li>
       </ul>
+    </UiModal>
+
+    <UiModal v-model="menuOpen" :title="t('components.casino.Poker.menu')" size="sm">
+      <div class="flex flex-col gap-2">
+        <UiButton variant="tonal" size="lg" @click="menuOpen = false; rules = true">
+          {{ t('components.casino.Poker.rulesLink') }}
+        </UiButton>
+        <UiButton v-if="!over" variant="plain" tone="danger" size="lg" @click="menuOpen = false; leaving = true">
+          {{ t('components.casino.Poker.standUp') }}
+        </UiButton>
+      </div>
+    </UiModal>
+
+    <UiModal v-model="logOpen" :title="t('components.casino.Poker.history')" size="sm">
+      <CasinoTableLog :log="talk.log.value" />
     </UiModal>
 
     <UiModal v-model="leaving" :title="t('components.casino.Poker.leaveTitle')" size="sm">
@@ -601,6 +670,9 @@ const quickRaises = computed(() => {
   font-weight: 500;
 }
 .mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2rem;
   min-width: 2rem;
   border: 1px solid #ffffff55;
@@ -608,6 +680,47 @@ const quickRaises = computed(() => {
   padding: 0 0.5rem;
   font-weight: 700;
   color: #fff;
+}
+.act-btn.advised,
+.act-btn.tip.on {
+  border-color: #ffe27a;
+  box-shadow: 0 0 0 3px #ffe27a66;
+}
+.act-btn.tip {
+  border-color: #ffffff55;
+  color: #ffe27a;
+}
+.advice {
+  border-radius: 0.75rem;
+  background: #0b4a31;
+  border: 1px solid #ffe27a88;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #fff7d6;
+}
+.mine-win {
+  animation: win-pulse 0.9s ease-in-out 2;
+}
+.pot-fly {
+  animation: pot-fly 1s ease-in forwards;
+}
+@keyframes win-pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}
+@keyframes pot-fly {
+  to {
+    transform: translateY(-3.5rem) scale(1.3);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mine-win,
+  .pot-fly {
+    animation: none;
+  }
 }
 .result {
   border-top: 1px solid #ffffff33;

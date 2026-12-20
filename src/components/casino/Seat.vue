@@ -15,15 +15,20 @@ defineProps<{
   dim?: boolean
   /** Pastille « D » du donneur. */
   dealer?: boolean
+  /** Vainqueur du pli ou de la main : halo doré animé. */
+  winner?: boolean
+  /** Texte flottant au-dessus du portrait (gain, points). */
+  win?: string
 }>()
 </script>
 
 <template>
-  <div class="seat" :class="{ 'seat-active': active, 'seat-dim': dim }">
+  <div class="seat" :class="{ 'seat-active': active, 'seat-dim': dim, 'seat-winner': winner }">
     <div class="ring">
       <CharacterImage v-if="id" :id="id" :alt="name" class="object-cover object-top" />
       <span v-else class="i-mdi:account h-7 w-7 text-amber-200" aria-hidden="true" />
       <span v-if="dealer" class="dealer" aria-hidden="true">D</span>
+      <span v-if="win" class="win-pop">{{ win }}</span>
     </div>
     <span class="name">{{ name }}</span>
     <span class="tag">{{ tag || '\u00A0' }}</span>
@@ -47,8 +52,8 @@ defineProps<{
 .ring {
   position: relative;
   display: flex;
-  height: 2.6rem;
-  width: 2.6rem;
+  height: var(--ring, 3.8rem);
+  width: var(--ring, 3.8rem);
   align-items: center;
   justify-content: center;
   overflow: visible;
@@ -83,8 +88,8 @@ defineProps<{
   right: -0.3rem;
   bottom: -0.2rem;
   display: flex;
-  height: 1rem;
-  width: 1rem;
+  height: 1.2rem;
+  width: 1.2rem;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
@@ -104,17 +109,68 @@ defineProps<{
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.15;
 }
 .tag {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   line-height: 1.1;
   color: #e6c86a;
+}
+.seat-winner .ring {
+  border-color: #fff3a0;
+  box-shadow:
+    0 0 0 4px #ffe27acc,
+    0 0 22px 6px #ffd34d;
+}
+.seat-winner {
+  opacity: 1;
+}
+.win-pop {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: #ffe27a;
+  padding: 0 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #2b2100;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seat-winner .ring {
+    animation: winner-pop 0.7s ease-out;
+  }
+  .win-pop {
+    animation: win-rise 1.4s ease-out;
+  }
+}
+@keyframes winner-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes win-rise {
+  from {
+    transform: translate(-50%, 0.8rem);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
 }
 </style>

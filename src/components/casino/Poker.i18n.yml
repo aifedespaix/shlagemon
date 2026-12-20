@@ -34,11 +34,21 @@ fr:
   rule3: 'La meilleure main de 5 cartes parmi 7 gagne : quinte flush, carré, full, couleur, suite, brelan, double paire, paire, carte haute. L''as compte aussi comme 1 dans A-2-3-4-5.'
   rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
   rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
-  rule6: 'La maison prélève {pct} % de chaque pot gagné.'
+  rule6: 'Aucune commission : le pot revient en entier aux gagnants, la maison ne prélève rien.'
   rule7: 'Le tapis de départ est retiré quand tu t''assois. Tu repars avec ton tapis, sans aucun plafond de gain.'
   rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
   handNo: 'Main {n} · blinds {small}/{big}'
   standUp: Se lever
+  menu: Menu de la table
+  history: Historique de la table
+  adviceBtn: Conseil
+  advice:
+    strongRaise: "Ta main est forte ({strength} %) : relance, c'est le moment de faire payer."
+    checkFree: 'Parole gratuite : rien à perdre, regarde la suite.'
+    bluffFree: "Main faible ({strength} %) mais personne n'a misé : une relance peut tout rafler."
+    callOdds: 'Main correcte ({strength} %) pour une cote de {odds} % : suivre vaut le coup.'
+    callCheap: 'Mise modeste ({odds} % du pot) : suis pour voir la suite.'
+    foldWeak: 'Main faible ({strength} %) face à une cote de {odds} % : mieux vaut te coucher.'
   pot: 'Pot : {n}'
   potRaise: Pot
   check: Parole
@@ -54,7 +64,6 @@ fr:
   handLost: 'Main perdue : −{n}'
   handEven: Main nulle
   everyoneFolded: '{who} remporte le pot : tout le monde s''est couché.'
-  rake: 'Commission du patron : {n} ({pct} %).'
   nextHand: Main suivante
   over:
     bust: "Tu n'as plus de jetons à la table."
@@ -103,11 +112,21 @@ en:
   rule3: 'The best 5-card hand out of 7 wins: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The ace also counts as 1 in A-2-3-4-5.'
   rule4: Blinds (small and big) are posted automatically and rotate with the D button.
   rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
-  rule6: 'The house takes {pct}% of each pot won.'
+  rule6: 'No commission: the whole pot goes to the winners, the house takes nothing.'
   rule7: 'Your starting stack is taken when you sit down. You leave with your stack, with no cap on winnings.'
   rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
   handNo: 'Hand {n} · blinds {small}/{big}'
   standUp: Stand up
+  menu: Table menu
+  history: Table history
+  adviceBtn: Advice
+  advice:
+    strongRaise: 'Strong hand ({strength}%): raise and make them pay.'
+    checkFree: 'Free action: nothing to lose, see what comes.'
+    bluffFree: 'Weak hand ({strength}%) but nobody bet: a raise might take it all.'
+    callOdds: 'Decent hand ({strength}%) at {odds}% pot odds: calling is worth it.'
+    callCheap: 'Small bet ({odds}% of the pot): call and see more.'
+    foldWeak: 'Weak hand ({strength}%) against {odds}% odds: better fold.'
   pot: 'Pot: {n}'
   potRaise: Pot
   check: Check
@@ -123,7 +142,6 @@ en:
   handLost: 'Hand lost: −{n}'
   handEven: Split pot
   everyoneFolded: '{who} takes the pot: everyone folded.'
-  rake: 'House commission: {n} ({pct}%).'
   nextHand: Next hand
   over:
     bust: You have no chips left at the table.

@@ -332,11 +332,14 @@ function isFriend(state: TarotState, me: number, other: number): boolean {
     : false
 }
 
-export function aiCard(state: TarotState, player: number, rng: Rng = Math.random): TarotCard {
+export type CardReason = 'forced' | 'leadTrump' | 'leadKing' | 'leadLong' | 'leadAny' | 'giveFriend' | 'winCheap' | 'excuse' | 'dump'
+
+/** Choix d'une carte et raison courte (sert aussi au bouton « Conseil »). */
+export function chooseCard(state: TarotState, player: number, rng: Rng = Math.random): { card: TarotCard, reason: CardReason } {
   const hand = state.hands[player]
   const legal = legalCards(state, player)
   if (legal.length === 1)
-    return legal[0]
+    return { card: legal[0], reason: 'forced' }
   const plain = legal.filter(c => c !== TAROT_EXCUSE)
   const lowest = (cs: TarotCard[]) => [...cs].sort((a, b) => cardStrength(a) - cardStrength(b))[0]
   const pool = plain.length ? plain : legal
@@ -347,19 +350,30 @@ export function aiCard(state: TarotState, player: number, rng: Rng = Math.random
     const mine = isTakerCamp(state, player) && (player === state.taker || state.allyRevealed || player === state.ally)
     const trumps = hand.filter(c => isTrump(c) && !isOudler(c))
     if (mine && trumps.length >= 4 && rng() < 0.7)
-      return [...trumps].sort((a, b) => b - a)[0]
+      return { card: [...trumps].sort((a, b) => b - a)[0], reason: 'leadTrump' }
     const kings = legal.filter(c => isKing(c) && suitCount(hand, decode(c).suit as TarotSuit) >= 3)
     if (kings.length && rng() < 0.5)
-      return kings[0]
+      return { card: kings[0], reason: 'leadKing' }
     const suited = safe.filter(c => decode(c).kind === 'suit')
     if (suited.length) {
       const longest = TAROT_SUITS.reduce((a, b) => suitCount(hand, b) > suitCount(hand, a)
         ? b
         : a)
       const inLongest = suited.filter(c => decode(c).suit === longest)
-      return lowest(inLongest.length ? inLongest : suited)
+      return inLongest.length
+        ? {
+            card: lowest(inLongest),
+            reason: 'leadLong',
+          }
+        : {
+            card: lowest(suited),
+            reason: 'leadAny',
+          }
     }
-    return lowest(safe)
+    return {
+      card: lowest(safe),
+      reason: 'leadAny',
+    }
   }
 
   const winner = trickWinner(state.trick)
@@ -370,17 +384,61 @@ export function aiCard(state: TarotState, player: number, rng: Rng = Math.random
   if (isFriend(state, player, winner)) {
     const givable = plain.filter(c => !isOudler(c)).sort((a, b) => cardPoints(b) - cardPoints(a))
     return givable.length
-      ? givable[0]
-      : lowest(pool)
+      ? { card: givable[0], reason: 'giveFriend' }
+      : {
+          card: lowest(pool),
+          reason: 'dump',
+        }
   }
   const winning = safe.filter(beats)
-  if (winning.length)
-    return lowest(winning)
+  if (winning.length) {
+    return {
+      card: lowest(winning),
+      reason: 'winCheap',
+    }
+  }
   if (legal.includes(TAROT_EXCUSE) && rng() < 0.35)
-    return TAROT_EXCUSE
-  return lowest(safe.some(c => !isOudler(c))
-    ? safe.filter(c => !isOudler(c))
-    : safe)
+    return { card: TAROT_EXCUSE, reason: 'excuse' }
+  return {
+    card: lowest(safe.some(c => !isOudler(c))
+      ? safe.filter(c => !isOudler(c))
+      : safe),
+    reason: 'dump',
+  }
+}
+
+export function aiCard(state: TarotState, player: number, rng: Rng = Math.random): TarotCard {
+  return chooseCard(state, player, rng).card
+}
+
+/** Enchère conseillée au joueur (sans hasard, sans style) et sa force estimée. */
+export function adviseBid(state: TarotState, player = 0): { bid: TarotBid, strength: number } {
+  const strength = handStrength(state.hands[player])
+  const wanted: TarotBid = strength >= 28
+    ? 4
+    : strength >= 22
+      ? 3
+      : strength >= 17
+        ? 2
+        : strength >= 13
+          ? 1
+          : 0
+  return {
+    bid: wanted > highestBid(state)
+      ? wanted
+      : 0,
+    strength: Math.round(strength),
+  }
+}
+
+/** Les trois cartes à écarter conseillées (couleurs courtes, petites cartes). */
+export function adviseDiscard(state: TarotState, player = 0): TarotCard[] {
+  return aiDiscard(state.hands[player])
+}
+
+/** Roi à appeler conseillé : celui qu'on n'a pas, dans la couleur où l'on est le plus long. */
+export function adviseCall(state: TarotState, player = 0): TarotSuit {
+  return aiCallSuit(state.hands[player])
 }
 
 /** Fait agir le joueur courant s'il n'est pas humain. Renvoie une courte description de l'action. */

@@ -12,7 +12,10 @@ fr:
   outro: Revenez quand vous aurez de nouveau des Shlagédiamants à ne plus savoir qu'en faire.
   chips: jetons
   chipsAria: '{n} jetons'
-  hall: Hall
+  hall: Retour au hall
+  exits: Sorties du casino
+  forfeitTarot: Abandonner
+  forfeitPoker: Se lever
   live:
     tarot: Tarot en cours, dépôt {n}
     poker: Poker en cours, tapis {n}
@@ -26,7 +29,6 @@ fr:
     roulette: Roulette
     slots: Machines
     blackjack: Blackjack
-  disclaimer: "Jetons fictifs, aucun argent réel. La maison gagne en moyenne : ici, on vous le dit. Jouez avec modération, c'est un jeu de Shlagémons."
   quips:
     welcome:
       1: Le guichet est à gauche, la malchance est partout.
@@ -65,7 +67,10 @@ en:
   outro: Come back when you have more Shlagiamonds than you know what to do with.
   chips: chips
   chipsAria: '{n} chips'
-  hall: Hall
+  hall: Back to the hall
+  exits: Casino exits
+  forfeitTarot: Give up
+  forfeitPoker: Stand up
   live:
     tarot: Tarot in progress, deposit {n}
     poker: Poker in progress, stack {n}
@@ -79,7 +84,6 @@ en:
     roulette: Roulette
     slots: Slots
     blackjack: Blackjack
-  disclaimer: 'Play chips, no real money. The house wins on average: here, we tell you. Play in moderation, it is a Shlagémon game.'
   quips:
     welcome:
       1: The counter is on the left, bad luck is everywhere.

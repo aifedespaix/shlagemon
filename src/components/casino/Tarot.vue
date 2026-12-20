@@ -4,25 +4,32 @@ import type { TarotState } from '~/utils/casino/tarotGame'
 import { wait } from '~/utils/casino/anim'
 import { drawOpponents, opponentById } from '~/utils/casino/opponents'
 import {
+  countOudlers,
   discardable,
   isTrump,
   suitCard,
   sumPoints,
   TAROT_BID_MULT,
   TAROT_DEPOSIT_MULT,
+  TAROT_NEEDED,
   TAROT_STAKES,
   TAROT_SUITS,
 } from '~/utils/casino/tarot'
 import {
+  adviseBid,
+  adviseCall,
+  adviseDiscard,
   aiStep,
   callKing,
   canBid,
+  chooseCard,
   doDiscard,
   handStrength,
   legalCards,
   placeBid,
   playCard,
 } from '~/utils/casino/tarotGame'
+import { isMotionReduced } from '~/utils/motion'
 
 /**
  * Tarot à cinq avec appel du roi, contre quatre personnages tirés au sort. Le joueur
@@ -46,12 +53,19 @@ const lastTrickOpen = ref(false)
 const abandoning = ref(false)
 const picked = ref<TarotCard | null>(null)
 const discardSel = ref<TarotCard[]>([])
-const speech = ref<{ id: string | null, text: string } | null>(null)
+const talk = useTableTalk()
+const menuOpen = ref(false)
+const logOpen = ref(false)
+const helpOpen = ref(false)
+const adviceOn = ref(false)
+const sweeping = ref(false)
+const trickRow = ref<HTMLElement | null>(null)
 const showLast = ref(false)
-const notice = ref('')
 const shake = ref<TarotCard | null>(null)
 const life = { alive: true }
 let driving = false
+/** Pause réelle (pas une animation) : le vainqueur reste visible même avec « réduire les animations ». */
+const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
 onBeforeUnmount(() => {
   life.alive = false
 })
@@ -61,6 +75,63 @@ const deposit = computed(() => stake.value * TAROT_DEPOSIT_MULT)
 const canStart = computed(() => casino.chips >= deposit.value)
 const myTurn = computed(() => !!s.value && s.value.turn === 0 && s.value.phase !== 'done')
 const finished = computed(() => s.value?.phase === 'done')
+/** Sortie par la barre du bas du casino : abandon avec confirmation tant qu'une donne est en cours. */
+defineExpose({
+  canForfeit: computed(() => !!s.value && !finished.value),
+  requestLeave: () => {
+    abandoning.value = true
+  },
+})
+const teamsOpen = ref(false)
+/** Replié en jeu (une ligne + barre) ; déplié quand les équipes se dévoilent et au décompte. */
+watch(() => [s.value?.allyRevealed, s.value?.phase], ([rev, ph]) => {
+  if (rev || ph === 'done')
+    teamsOpen.value = true
+})
+
+/** Équipes et points de la donne : l'allié n'apparaît qu'une fois connu du joueur. */
+const teams = computed(() => {
+  const st = s.value
+  if (!st || st.taker === null || (st.phase !== 'play' && st.phase !== 'done'))
+    return null
+  const done = st.phase === 'done' && !!st.result
+  const known = done || st.allyRevealed || st.ally === 0
+  const attackIds = [st.taker]
+  if (known && st.ally !== null && st.ally !== st.taker)
+    attackIds.push(st.ally)
+  const member = (p: number) => ({
+    p,
+    name: seatName(p),
+    id: p === 0
+      ? undefined
+      : st.opponents[p - 1],
+    role: p === st.taker
+      ? 'taker' as const
+      : p === st.ally
+        ? 'ally' as const
+        : undefined,
+    delta: done ? st.result!.deltas[p] : undefined,
+  })
+  const cards = attackIds.flatMap(p => st.piles[p])
+  const attackPts = done
+    ? st.result!.score.points
+    : sumPoints(cards)
+  const oudlers = done
+    ? st.result!.score.oudlers
+    : countOudlers(cards)
+  return {
+    attack: attackIds.map(member),
+    defense: known
+      ? [0, 1, 2, 3, 4].filter(p => !attackIds.includes(p)).map(member)
+      : [],
+    attackPts,
+    defensePts: 91 - attackPts,
+    needed: TAROT_NEEDED[oudlers],
+    oudlers,
+    hidden: !known,
+    done,
+  }
+})
 
 function opp(p: number) {
   return opponentById((s.value?.opponents ?? table.value)[p - 1])
@@ -110,8 +181,46 @@ const dogShown = computed(() => {
   return !!st && st.bid === 1 && st.phase === 'play' && st.trickNo === 0 && !st.trick.length
 })
 
+const winnerSeat = computed(() => showLast.value && s.value
+  ? s.value.lastWinner
+  : null)
+const winnerPoints = computed(() => sumPoints((s.value?.lastTrick ?? []).map(p => p.card).filter(c => c !== 77)))
+const winnerCaption = computed(() => {
+  const w = winnerSeat.value
+  if (w === null)
+    return ''
+  return w === 0
+    ? t('components.casino.Tarot.youWinTrick', { n: winnerPoints.value })
+    : t('components.casino.Tarot.winTrick', {
+        who: seatName(w),
+        n: winnerPoints.value,
+      })
+})
+
+/** Décalage d'une carte du pli vers le portrait du vainqueur (glissement). */
+function sweepStyle(p: number): Record<string, string> {
+  const w = winnerSeat.value
+  if (!sweeping.value || w === null || isMotionReduced())
+    return {}
+  const width = trickRow.value?.offsetWidth ?? 300
+  const dx = w === 0
+    ? 0
+    : ((w - 0.5) / 4 - (p + 0.5) / 5) * width
+  const dy = w === 0
+    ? 150
+    : -170
+  return { '--dx': `${dx}px`, '--dy': `${dy}px` }
+}
+
 const hand = computed(() => s.value?.hands[0] ?? [])
-const cols = computed(() => Math.max(1, Math.ceil(hand.value.length / 2)))
+const handRows = computed(() => {
+  const h = hand.value
+  const half = Math.ceil(h.length / 2)
+  return [
+    h.slice(0, half),
+    h.slice(half),
+  ]
+})
 const legal = computed(() => {
   const st = s.value
   return st && st.phase === 'play' && st.turn === 0 && !showLast.value
@@ -129,6 +238,62 @@ function kingsOwned(suit: TarotSuit) {
     : 0
 }
 const bids: TarotBid[] = [0, 1, 2, 3, 4]
+
+/** Conseil du moment, jamais appliqué tout seul. */
+const advice = computed(() => {
+  const st = s.value
+  if (!adviceOn.value || !st || !myTurn.value)
+    return null
+  if (st.phase === 'bid') {
+    const a = adviseBid(st)
+    return {
+      kind: 'bid' as const,
+      bid: a.bid,
+      cards: [] as TarotCard[],
+      suit: null,
+      text: t(`components.casino.Tarot.advice.bid.${a.bid}`, { n: a.strength }),
+    }
+  }
+  if (st.phase === 'discard') {
+    return {
+      kind: 'discard' as const,
+      bid: null,
+      cards: adviseDiscard(st),
+      suit: null,
+      text: t('components.casino.Tarot.advice.discard'),
+    }
+  }
+  if (st.phase === 'call') {
+    const suit = adviseCall(st)
+    return {
+      kind: 'call' as const,
+      bid: null,
+      cards: [] as TarotCard[],
+      suit,
+      text: t('components.casino.Tarot.advice.call', {
+        suit: t(`components.casino.Tarot.suit.${suit}`),
+      }),
+    }
+  }
+  if (st.phase === 'play' && !showLast.value) {
+    const c = chooseCard(st, 0, () => 0.5)
+    return {
+      kind: 'card' as const,
+      bid: null,
+      cards: [c.card],
+      suit: null,
+      text: t(`components.casino.Tarot.advice.card.${c.reason}`),
+    }
+  }
+  return null
+})
+watch(() => [s.value?.phase, s.value?.turn, s.value?.trickNo], () => {
+  adviceOn.value = false
+})
+function toggleAdvice() {
+  adviceOn.value = !adviceOn.value
+  sfx.play('czPick')
+}
 
 function isDogCard(c: TarotCard) {
   return s.value?.phase === 'discard' && s.value.dog.includes(c)
@@ -150,10 +315,7 @@ function cardState(c: TarotCard): 'ok' | 'off' {
 
 function speak(p: number, kind: string) {
   const o = opponentById((s.value?.opponents ?? [])[p - 1])
-  speech.value = {
-    id: o.id,
-    text: say(o.id, 'tarot', kind),
-  }
+  talk.say(o.id, o.character.name, say(o.id, 'tarot', kind))
 }
 
 interface Snap { trickNo: number, ally: boolean, phase: string, redeals: number, bid: number }
@@ -180,15 +342,17 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
         : 'take')
     }
     if (st.redeals > before.redeals) {
-      notice.value = t('components.casino.Tarot.redeal')
+      talk.say(null, '', t('components.casino.Tarot.redeal'))
       sfx.play('bjDeal')
     }
     else if (st.phase !== 'bid' && before.phase === 'bid') {
       sfx.play('trKing')
-      notice.value = t('components.casino.Tarot.contract', {
+      talk.say(null, '', t(st.taker === 0
+        ? 'components.casino.Tarot.contractYou'
+        : 'components.casino.Tarot.contract', {
         who: seatName(st.taker as number),
         bid: bidLabel(st.bid),
-      })
+      }))
     }
   }
   else if (kind === 'discard') {
@@ -197,10 +361,12 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
   else if (kind === 'call') {
     sfx.play('czStep')
     if (st.calledSuit) {
-      notice.value = t('components.casino.Tarot.called', {
+      talk.say(null, '', t(st.taker === 0
+        ? 'components.casino.Tarot.calledYou'
+        : 'components.casino.Tarot.called', {
         who: seatName(st.taker as number),
-        suit: SYMBOLS[st.calledSuit],
-      })
+        suit: t(`components.casino.Tarot.suit.${st.calledSuit}`),
+      }))
     }
   }
   else {
@@ -213,14 +379,18 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
     if (st.allyRevealed && !before.ally && st.ally !== st.taker) {
       await wait(250)
       sfx.play('trKing')
-      notice.value = t('components.casino.Tarot.allyRevealed', {
+      talk.say(null, '', t('components.casino.Tarot.allyRevealed', {
         who: seatName(st.ally as number),
-      })
+      }))
     }
     if (st.trickNo > before.trickNo) {
       showLast.value = true
-      await wait(1000)
+      sfx.play('czPick')
+      await sleep(1000)
+      sweeping.value = true
       sfx.play('trTrick')
+      await wait(450)
+      sweeping.value = false
       showLast.value = false
     }
   }
@@ -235,10 +405,7 @@ async function react(before: Snap, who: number, kind: 'bid' | 'discard' | 'call'
     const t0 = st.taker as number
     if (t0 !== 0) {
       const o = opp(t0)
-      speech.value = {
-        id: o.id,
-        text: say(o.id, 'tarot', takerWon ? 'win' : 'lose'),
-      }
+      talk.say(o.id, o.character.name, say(o.id, 'tarot', takerWon ? 'win' : 'lose'))
     }
     emit('result', {
       bet: st.deposit,
@@ -254,9 +421,8 @@ async function drive() {
   driving = true
   try {
     while (life.alive && casino.tarot && casino.tarot.turn !== 0 && casino.tarot.phase !== 'done') {
-      await wait(casino.tarot.phase === 'play'
-        ? 700
-        : 850)
+      await talk.settle()
+      await wait(350)
       if (!life.alive || !casino.tarot)
         return
       const before = snap(casino.tarot)
@@ -283,8 +449,7 @@ async function start() {
   if (!canStart.value || !casino.tarotStart(stake.value, table.value))
     return
   sfx.play('bjDeal')
-  notice.value = ''
-  speech.value = null
+  talk.clear()
   picked.value = null
   discardSel.value = []
   await wait(500)
@@ -372,8 +537,7 @@ function play() {
 function again() {
   casino.tarotLeave()
   table.value = drawOpponents(4)
-  notice.value = ''
-  speech.value = null
+  talk.clear()
 }
 
 function close() {
@@ -486,89 +650,103 @@ const phaseHint = computed(() => {
 
     <!-- Table de jeu -->
     <div v-else class="felt flex flex-col gap-2 rounded-2xl p-2 text-white">
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <span class="font-semibold">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm font-bold">
           <template v-if="s.phase === 'play' || s.phase === 'done'">{{ t('components.casino.Tarot.trick', { n: Math.min(s.trickNo + 1, 15) }) }}</template>
           <template v-else>{{ t('components.casino.Tarot.deal0') }}</template>
         </span>
-        <span class="flex gap-1">
-          <button v-if="s.lastTrick.length" type="button" class="mini-btn" @click="lastTrickOpen = true">
-            {{ t('components.casino.Tarot.lastTrick') }}
-          </button>
-          <button v-if="!finished" type="button" class="mini-btn" @click="abandoning = true">
-            {{ t('components.casino.Tarot.abandon') }}
+        <span class="flex gap-1.5">
+          <button type="button" class="mini-btn" :aria-label="t('components.casino.Tarot.history')" @click="logOpen = true">
+            <span class="i-mdi:message-text-outline h-5 w-5" aria-hidden="true" />
           </button>
           <button type="button" class="mini-btn" :aria-label="t('components.casino.Tarot.rulesLink')" @click="rules = true">
-            ?
+            <span class="i-mdi:book-open-variant h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" class="mini-btn" :aria-label="t('components.casino.Tarot.menu')" @click="menuOpen = true">
+            <span class="i-mdi:dots-horizontal h-5 w-5" aria-hidden="true" />
           </button>
         </span>
       </div>
 
-      <div class="flex items-start gap-0.5">
+      <div class="flex items-start gap-1">
         <CasinoSeat
-          v-for="p in 5"
-          :id="p === 1 ? undefined : s.opponents[p - 2]"
+          v-for="p in 4"
+          :id="s.opponents[p - 1]"
           :key="p"
-          :name="seatName(p - 1)"
-          :tag="seatTag(p - 1)"
-          :active="s.turn === p - 1 && s.phase !== 'done'"
-          :dealer="s.dealer === p - 1"
+          :name="seatName(p)"
+          :tag="seatTag(p)"
+          :active="s.turn === p && s.phase !== 'done'"
+          :dealer="s.dealer === p"
+          :winner="winnerSeat === p"
+          :win="winnerSeat === p ? `+${winnerPoints}` : undefined"
         />
       </div>
 
+      <CasinoSpeech :talk="talk.current.value" @skip="talk.skip()" />
+
+      <CasinoTarotTeams v-if="teams" v-model:open="teamsOpen" v-bind="teams" />
+
       <!-- Pli en cours (ou chien montré) -->
-      <div v-if="s.phase === 'play' || s.phase === 'done' || dogShown" class="trick flex items-center justify-around">
+      <div v-if="s.phase === 'play' || s.phase === 'done' || dogShown" ref="trickRow" class="trick flex items-center justify-around">
         <template v-if="dogShown">
           <span class="trick-label">{{ t('components.casino.Tarot.dog') }}</span>
-          <CasinoTarotCard v-for="c in s.dog" :key="c" :card="c" style="--tw: 2.4rem" />
+          <CasinoTarotCard v-for="c in s.dog" :key="c" :card="c" style="--tw: 2.6rem" />
         </template>
         <template v-else>
           <div v-for="p in 5" :key="p" class="slot">
-            <CasinoTarotCard v-if="trickCardOf(p - 1) !== undefined" :key="`${p}-${trickCardOf(p - 1)}`" :card="trickCardOf(p - 1) as number" class="drop-in" style="--tw: 2.5rem" />
+            <CasinoTarotCard v-if="trickCardOf(p - 1) !== undefined" :key="`${p}-${trickCardOf(p - 1)}`" :card="trickCardOf(p - 1) as number" class="drop-in" :class="{ sweep: sweeping }" :style="{ '--tw': '2.6rem', ...sweepStyle(p - 1) }" />
             <span v-else class="slot-empty" />
+            <small class="slot-name">{{ p === 1 ? t('components.casino.Tarot.you') : seatName(p - 1).split(' ')[0] }}</small>
           </div>
         </template>
       </div>
 
-      <p v-if="speech || notice" class="bubble" role="status" aria-live="polite">
-        <template v-if="notice">
-          {{ notice }}
-        </template>
-        <template v-else-if="speech">
-          <b>{{ opponentById(speech.id as string).character.name }} :</b> {{ speech.text }}
-        </template>
-      </p>
-      <p class="text-center text-xs text-amber-100">
-        {{ phaseHint }}
+      <p v-if="winnerCaption" class="winner-caption" role="status">
+        {{ winnerCaption }}
       </p>
 
-      <!-- Main du joueur -->
-      <div v-if="s.phase !== 'done'" class="hand" :style="{ '--cols': cols }">
-        <button
-          v-for="c in hand"
-          :key="c"
-          type="button"
-          class="hand-card"
-          :class="{
-            'is-off': cardState(c) === 'off',
-            'is-picked': picked === c || discardSel.includes(c),
-            'is-dog': isDogCard(c),
-            'is-shake': shake === c,
-          }"
-          :aria-pressed="picked === c || discardSel.includes(c)"
-          :disabled="s.phase === 'bid' || s.phase === 'call'"
-          @click="tapCard(c)"
-        >
-          <CasinoTarotCard :card="c" />
-        </button>
+      <!-- Ma main -->
+      <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
+        <span class="font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <span v-if="seatTag(0)" class="shrink-0 rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
+      </div>
+      <div v-if="s.phase !== 'done'" class="fan" :style="{ '--cols': Math.ceil(hand.length / 2) }">
+        <div v-for="(row, ri) in handRows" :key="ri" class="fan-row">
+          <button
+            v-for="c in row"
+            :key="c"
+            type="button"
+            class="hand-card"
+            :class="{
+              'is-off': cardState(c) === 'off',
+              'is-picked': picked === c || discardSel.includes(c),
+              'is-dog': isDogCard(c),
+              'is-advice': advice?.cards.includes(c),
+              'is-shake': shake === c,
+            }"
+            :aria-pressed="picked === c || discardSel.includes(c)"
+            :disabled="s.phase === 'bid' || s.phase === 'call'"
+            @click="tapCard(c)"
+          >
+            <CasinoTarotCard :card="c" />
+          </button>
+        </div>
       </div>
 
-      <!-- Actions selon la phase -->
-      <div v-if="s.phase === 'bid'" class="flex flex-col gap-1.5">
-        <p class="text-center text-xs text-emerald-100">
-          {{ t('components.casino.Tarot.strength', { n: strength, pts: honorPoints }) }}
+      <!-- Conseil : suggestion courte, jamais appliquée seule -->
+      <div v-if="myTurn && s.phase !== 'done'" class="flex flex-col gap-1">
+        <button type="button" class="advice-btn" :aria-pressed="adviceOn" @click="toggleAdvice">
+          <span class="i-mdi:lightbulb-on-outline h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Tarot.adviceBtn') }}
+        </button>
+        <p v-if="advice" class="advice-text" role="status">
+          {{ advice.text }}
         </p>
-        <button type="button" class="act-btn w-full" :disabled="!myTurn" @click="doBid(0)">
+      </div>
+
+      <!-- Une seule zone d'action par phase -->
+      <div v-if="s.phase === 'bid'" class="flex flex-col gap-1.5">
+        <button type="button" class="act-btn w-full" :class="{ advised: advice?.bid === 0 }" :disabled="!myTurn" @click="doBid(0)">
           {{ bidLabel(0) }}
         </button>
         <div class="grid grid-cols-4 gap-1.5">
@@ -577,6 +755,7 @@ const phaseHint = computed(() => {
             :key="b"
             type="button"
             class="act-btn bid"
+            :class="{ advised: advice?.bid === b }"
             :disabled="!myTurn || !canBid(s, b)"
             @click="doBid(b)"
           >
@@ -584,16 +763,20 @@ const phaseHint = computed(() => {
             <small>×{{ TAROT_BID_MULT[b] }}</small>
           </button>
         </div>
+        <button type="button" class="help-toggle" :aria-expanded="helpOpen" @click="helpOpen = !helpOpen">
+          {{ t('components.casino.Tarot.help') }}
+        </button>
+        <p v-if="helpOpen" class="text-center text-xs text-emerald-100">
+          {{ t('components.casino.Tarot.strength', { n: strength, pts: honorPoints }) }}
+        </p>
       </div>
 
-      <div v-else-if="s.phase === 'discard'" class="flex flex-col gap-1.5">
-        <UiButton variant="plain" size="lg" class="w-full" :disabled="discardSel.length !== 3" @click="confirmDiscard">
-          {{ t('components.casino.Tarot.discardGo', { n: discardSel.length }) }}
-        </UiButton>
-      </div>
+      <UiButton v-else-if="s.phase === 'discard'" variant="plain" size="lg" class="w-full" :disabled="discardSel.length !== 3" @click="confirmDiscard">
+        {{ t('components.casino.Tarot.discardGo', { n: discardSel.length }) }}
+      </UiButton>
 
       <div v-else-if="s.phase === 'call' && s.taker === 0" class="grid grid-cols-2 gap-1.5">
-        <button v-for="suit in TAROT_SUITS" :key="suit" type="button" class="act-btn king" @click="chooseKing(suit)">
+        <button v-for="suit in TAROT_SUITS" :key="suit" type="button" class="act-btn king" :class="{ advised: advice?.suit === suit }" @click="chooseKing(suit)">
           <span :class="suit === 'h' || suit === 'd' ? 'text-red-300' : 'text-white'" class="text-xl">{{ SYMBOLS[suit] }}</span>
           {{ t('components.casino.Tarot.kingOf', { suit: t(`components.casino.Tarot.suit.${suit}`) }) }}
           <small>{{ kingsOwned(suit) ? t('components.casino.Tarot.kingMine') : t('components.casino.Tarot.kingNot') }}</small>
@@ -640,6 +823,25 @@ const phaseHint = computed(() => {
       </div>
     </div>
 
+    <!-- Menu de la table : tout ce qui est secondaire -->
+    <UiModal v-model="menuOpen" :title="t('components.casino.Tarot.menu')" size="sm">
+      <div class="flex flex-col gap-2">
+        <UiButton variant="tonal" size="lg" @click="menuOpen = false; rules = true">
+          {{ t('components.casino.Tarot.rulesLink') }}
+        </UiButton>
+        <UiButton variant="tonal" size="lg" :disabled="!s?.lastTrick.length" @click="menuOpen = false; lastTrickOpen = true">
+          {{ t('components.casino.Tarot.lastTrick') }}
+        </UiButton>
+        <UiButton v-if="s && !finished" variant="outline" tone="danger" size="lg" @click="menuOpen = false; abandoning = true">
+          {{ t('components.casino.Tarot.abandon') }}
+        </UiButton>
+      </div>
+    </UiModal>
+
+    <UiModal v-model="logOpen" :title="t('components.casino.Tarot.history')" size="sm">
+      <CasinoTableLog :log="talk.log.value" />
+    </UiModal>
+
     <UiModal v-model="rules" :title="t('components.casino.Tarot.rulesTitle')" size="md">
       <ul class="list-disc pl-5 text-sm leading-relaxed">
         <li v-for="n in 8" :key="n">
@@ -681,7 +883,7 @@ const phaseHint = computed(() => {
   border: 3px solid #0a4a30;
 }
 .trick {
-  min-height: 3.9rem;
+  min-height: 4.6rem;
   border-radius: 0.75rem;
   background: #0b5a3a;
   padding: 0.25rem;
@@ -694,12 +896,14 @@ const phaseHint = computed(() => {
 .slot {
   display: flex;
   flex: 1;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
 }
 .slot-empty {
   display: block;
-  width: 2.5rem;
-  height: 3.75rem;
+  width: 2.6rem;
+  height: 3.9rem;
   border: 2px dashed #ffffff33;
   border-radius: 0.4rem;
 }
@@ -725,17 +929,25 @@ const phaseHint = computed(() => {
   font-size: 0.8rem;
   line-height: 1.25;
 }
-.hand {
-  --tw: min(3.5rem, calc((100cqw - (var(--cols) - 1) * 0.2rem) / var(--cols)));
+.fan {
+  --step: calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28));
   container-type: inline-size;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: 0.35rem 0.2rem;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.fan-row {
+  display: flex;
+  justify-content: center;
+}
+.fan-row + .fan-row {
+  margin-top: calc(var(--step) * -0.5);
 }
 .hand-card {
+  --tw: var(--step);
   display: block;
   min-height: 0;
+  flex-shrink: 0;
   border-radius: 0.4rem;
   padding: 0;
   transition:
@@ -743,17 +955,22 @@ const phaseHint = computed(() => {
     opacity 0.12s,
     box-shadow 0.12s;
 }
+.hand-card + .hand-card {
+  margin-left: calc(var(--step) * -0.28);
+}
 .hand-card:focus-visible {
   outline: 3px solid #ffe27a;
   outline-offset: 2px;
+  z-index: 3;
 }
 .hand-card.is-off {
-  opacity: 0.4;
-  filter: grayscale(0.6);
+  filter: grayscale(0.7) brightness(0.6);
 }
 .hand-card.is-picked {
-  transform: translateY(-0.5rem);
+  transform: translateY(-0.6rem);
   box-shadow: 0 0 0 3px #ffe27a;
+  z-index: 2;
+  position: relative;
 }
 .hand-card.is-dog {
   box-shadow: 0 0 0 2px #7ad0ff;
@@ -773,6 +990,75 @@ const phaseHint = computed(() => {
   .hand-card.is-shake {
     animation: none;
   }
+}
+.sweep {
+  transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.45);
+  opacity: 0;
+  transition:
+    transform 0.45s ease-in,
+    opacity 0.45s ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    transition: opacity 0.2s;
+    transform: none;
+  }
+}
+.winner-caption {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffe27a;
+}
+.hand-card.is-advice {
+  box-shadow:
+    0 0 0 3px #7dffb0,
+    0 0 12px 2px #7dffb0aa;
+  position: relative;
+  z-index: 2;
+}
+.act-btn.advised {
+  border-color: #7dffb0;
+  box-shadow: 0 0 0 2px #7dffb0aa;
+}
+.advice-btn {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px dashed #7dffb099;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #bfffd8;
+}
+.advice-btn[aria-pressed='true'] {
+  background: #7dffb022;
+}
+.advice-text {
+  border-radius: 0.6rem;
+  background: #0b3a27;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #d6ffe6;
+}
+.help-toggle {
+  min-height: 2rem;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  color: #d1fae5;
+}
+.slot-name {
+  display: block;
+  max-width: 3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  color: #e6c86a;
+  text-align: center;
 }
 .act-btn {
   display: flex;
@@ -848,6 +1134,9 @@ const phaseHint = computed(() => {
   font-weight: 500;
 }
 .mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2rem;
   min-width: 2rem;
   border: 1px solid #ffffff55;

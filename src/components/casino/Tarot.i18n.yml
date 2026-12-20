@@ -77,6 +77,9 @@ fr:
     petitAgainst: Petit au bout pour la défense.
     back: 'Tu récupères {n} jetons (dépôt {deposit}).'
   abandon: Abandonner
+  menu: Menu de la table
+  history: Historique de la table
+  help: "Aide à l'enchère"
   abandonTitle: Abandonner la donne ?
   abandonText: "Tu perds ton dépôt de {n} jetons. Pour faire une pause sans rien perdre, reviens simplement au hall : la donne t'attend."
   stay: Rester
@@ -96,6 +99,28 @@ fr:
     agressif: Agressif
     bluffeur: Bluffeur
     joueur: Joueur
+  youWinTrick: 'Tu remportes le pli (+{n})'
+  winTrick: '{who} remporte le pli (+{n})'
+  adviceBtn: Conseil
+  advice:
+    bid:
+      '0': 'Force {n} : main trop faible pour prendre. Passe.'
+      '1': "Force {n} : une Petite est raisonnable, le chien t'aidera."
+      '2': 'Force {n} : belle main, annonce une Garde.'
+      '3': 'Force {n} : main très forte, tu peux te passer du chien.'
+      '4': 'Force {n} : main énorme, la Garde contre est jouable.'
+    discard: 'Écarte tes petites cartes dans tes couleurs les plus courtes : tu pourras couper plus tôt.'
+    call: "Appelle le roi de {suit} : tu ne l'as pas, et tu es long dans cette couleur."
+    card:
+      forced: Une seule carte est jouable.
+      leadTrump: "Tu as beaucoup d'atouts : joue le plus gros pour faire tomber ceux des autres."
+      leadKing: "Ton roi est protégé par sa couleur longue : joue-le avant qu'on le coupe."
+      leadLong: Ouvre par une petite carte de ta couleur la plus longue.
+      leadAny: 'Ouvre par ta carte la plus faible, sans gaspiller de bout.'
+      giveFriend: 'Ton camp gagne ce pli : charge-le de points.'
+      winCheap: Tu peux prendre ce pli avec la plus petite carte gagnante.
+      excuse: "Le pli est perdu : joue l'excuse pour garder tes cartes."
+      dump: 'Le pli est perdu : défausse ta carte la moins utile.'
 en:
   you: You
   youTag: The hero
@@ -175,6 +200,9 @@ en:
     petitAgainst: Last-trick 1 for the defence.
     back: 'You get {n} chips back (deposit {deposit}).'
   abandon: Give up
+  menu: Table menu
+  history: Table history
+  help: Bidding help
   abandonTitle: Give up this deal?
   abandonText: 'You lose your deposit of {n} chips. To take a break without losing anything, just go back to the hall: the deal will wait.'
   stay: Stay
@@ -194,3 +222,25 @@ en:
     agressif: Aggressive
     bluffeur: Bluffer
     joueur: Loose
+  youWinTrick: 'You win the trick (+{n})'
+  winTrick: '{who} wins the trick (+{n})'
+  adviceBtn: Advice
+  advice:
+    bid:
+      '0': 'Strength {n}: hand too weak to take. Pass.'
+      '1': 'Strength {n}: a Small is reasonable, the dog will help.'
+      '2': 'Strength {n}: nice hand, bid a Guard.'
+      '3': 'Strength {n}: very strong hand, you can do without the dog.'
+      '4': 'Strength {n}: huge hand, Guard against is playable.'
+    discard: 'Discard your small cards in your shortest suits: you will be able to trump earlier.'
+    call: "Call the king of {suit}: you don't hold it, and you are long in that suit."
+    card:
+      forced: Only one card is playable.
+      leadTrump: 'You have many trumps: lead the highest to draw out the others.'
+      leadKing: 'Your king is backed by a long suit: play it before it gets trumped.'
+      leadAny: Lead your weakest card without wasting an oudler.
+      leadLong: Lead a small card from your longest suit.
+      giveFriend: 'Your side wins this trick: load it with points.'
+      winCheap: You can take this trick with the smallest winning card.
+      excuse: 'The trick is lost: play the excuse to keep your cards.'
+      dump: 'The trick is lost: discard your least useful card.'
