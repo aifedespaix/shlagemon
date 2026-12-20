@@ -2,7 +2,9 @@ fr:
   label: Croa de l'espace
   on: actif
   off: éteint
+  noBalls: plus de balles
 en:
   label: Space Croak
   on: active
   off: off
+  noBalls: out of balls

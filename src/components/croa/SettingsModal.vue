@@ -11,11 +11,19 @@ const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 const { t } = useI18n()
 const croa = useSpaceCroaStore()
 const k = 'components.croa.SettingsModal'
+const panel = useMainPanelStore()
 
 const open = computed({
   get: () => props.modelValue,
   set: v => emit('update:modelValue', v),
 })
+
+/** Noms des balles à racheter, séparés par « , ». */
+const needed = computed(() => croa.adaptedBalls.map(b => t(b.name)).join(', '))
+function goShop() {
+  open.value = false
+  panel.showShop()
+}
 
 /** Rareté minimale : paliers rapides. */
 const presets = [1, 50, 100, 150, 200]
@@ -43,6 +51,20 @@ const summary = computed(() => {
 <template>
   <UiModal v-model="open" :title="t(`${k}.title`)" size="md">
     <div class="croa flex flex-col gap-4">
+      <!-- Alerte : plus de balle utilisable -->
+      <section v-if="croa.needsBalls" class="alert" role="alert">
+        <span class="i-carbon-warning-filled mt-0.5 flex-none text-xl text-orange-500" aria-hidden="true" />
+        <div class="min-w-0 flex-1">
+          <b class="block text-sm">{{ t(`${k}.alert.title`) }}</b>
+          <p class="mt-0.5 text-xs">
+            {{ t(croa.refLevel > 150 ? `${k}.alert.textMaster` : `${k}.alert.text`, { lvl: croa.refLevel, balls: needed }) }}
+          </p>
+          <UiButton class="mt-2" size="sm" variant="outline" @click="goShop">
+            {{ t(`${k}.alert.shop`) }}
+          </UiButton>
+        </div>
+      </section>
+
       <!-- Carte d'état : l'interrupteur général et ce que fait le Croa en ce moment -->
       <section class="hero" :class="`is-${status}`">
         <span class="hero-orb" aria-hidden="true">
@@ -188,6 +210,14 @@ const summary = computed(() => {
 </template>
 
 <style scoped>
+.alert {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(249 115 22 / 0.7);
+  background: rgb(249 115 22 / 0.12);
+}
 .eyebrow {
   font-size: 11px;
   font-weight: 700;

@@ -74,6 +74,30 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     return ordinary.sort((a, b) => getTotalCaptureChance(enemy, b) - getTotalCaptureChance(enemy, a))[0] ?? null
   }
 
+  /** Niveau de référence : plafond de la zone sauvage actuelle, sinon niveau du Shlagémon actif. */
+  const refLevel = computed(() => {
+    const zone = useZoneStore().current
+    if (zone.type === 'sauvage' && zone.maxLevel > 0)
+      return zone.maxLevel
+    return dex.activeShlagemon?.lvl ?? 1
+  })
+
+  /** Balles qui conviennent à ce niveau (la Master seule au-delà de 150). */
+  const adaptedBalls = computed<Ball[]>(() => {
+    const lvl = refLevel.value
+    if (lvl > 150)
+      return balls.filter(b => b.id === 'master-shlag')
+    return balls.filter(b => b.id !== 'master-shlag' && !isBallTooWeak(b, lvl))
+  })
+
+  /** Plus aucune balle utilisable au niveau de référence : le Croa ne pourra rien lancer. */
+  const outOfBalls = computed(() =>
+    !adaptedBalls.value.some(b => (inventory.items[b.id] ?? 0) > 0),
+  )
+
+  /** Alerte à afficher : Croa débloqué, allumé et à sec. */
+  const needsBalls = computed(() => resistance.croaUnlocked && enabled.value && outOfBalls.value)
+
   function reset() {
     enabled.value = true
     shinyOnly.value = false
@@ -92,6 +116,10 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     matches,
     releaseHolders,
     pickBall,
+    refLevel,
+    adaptedBalls,
+    outOfBalls,
+    needsBalls,
     reset,
   }
 }, {

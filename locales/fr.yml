@@ -4469,6 +4469,7 @@ components:
       label: Croa de l'espace
       on: actif
       off: éteint
+      noBalls: plus de balles
     SettingsModal:
       title: Croa de l'espace
       enabled: Activer le Croa de l'espace
@@ -4505,6 +4506,11 @@ components:
       balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
       reset: Réinitialiser
       done: Terminé
+      alert:
+        title: Plus de Shlagéballs utilisables
+        text: "Ton sac n'a plus de balle adaptée au niveau {lvl}. Rachète : {balls}."
+        textMaster: Au niveau {lvl}, seule la {balls} fonctionne, et ton sac n'en a plus. Rachètes-en.
+        shop: Aller à la boutique
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

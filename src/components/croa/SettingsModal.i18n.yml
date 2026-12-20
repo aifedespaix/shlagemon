@@ -8,6 +8,11 @@ fr:
     off:
       title: Éteint
       text: Aucune capture automatique, les combats restent à ta main.
+  alert:
+    title: Plus de Shlagéballs utilisables
+    text: 'Ton sac n''a plus de balle adaptée au niveau {lvl}. Rachète : {balls}.'
+    textMaster: 'Au niveau {lvl}, seule la {balls} fonctionne, et ton sac n''en a plus. Rachètes-en.'
+    shop: Aller à la boutique
   filters: Qui capturer ?
   shinyOnly:
     title: Seulement les shiny
@@ -44,6 +49,11 @@ en:
     off:
       title: Off
       text: No automatic captures, fights stay in your hands.
+  alert:
+    title: No usable Shlagéballs left
+    text: 'Your bag has no ball suited to level {lvl}. Buy more: {balls}.'
+    textMaster: 'At level {lvl} only the {balls} works, and your bag has none. Buy more.'
+    shop: Go to the shop
   filters: Who to catch?
   shinyOnly:
     title: Shiny only

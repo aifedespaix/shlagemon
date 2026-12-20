@@ -4462,6 +4462,7 @@ components:
       label: Space Croak
       on: active
       off: off
+      noBalls: out of balls
     SettingsModal:
       title: Space Croak
       enabled: Turn the Space Croak on
@@ -4498,6 +4499,11 @@ components:
       balls: Above level 150 it only uses the Master Shlagéball.
       reset: Reset
       done: Done
+      alert:
+        title: No usable Shlagéballs left
+        text: 'Your bag has no ball suited to level {lvl}. Buy more: {balls}.'
+        textMaster: At level {lvl} only the {balls} works, and your bag has none. Buy more.
+        shop: Go to the shop
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
