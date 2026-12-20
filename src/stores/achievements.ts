@@ -10,6 +10,7 @@ import { dayKey } from '~/utils/dayKey'
 import { notifyEtron } from '~/utils/etronNotify'
 import { formatCompact } from '~/utils/formatCompact'
 import { openAction } from '~/utils/notificationActions'
+import { hasShiny } from '~/utils/shiny'
 
 export interface Achievement {
   id: string
@@ -663,7 +664,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
     switch (e.type) {
       case 'capture':
         counters.captures += 1
-        if (e.shiny)
+        if (e.shiny || e.ultra)
           counters.shiny += 1
         if (e.ultra)
           unlock('ultra-master')
@@ -798,7 +799,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
 
       if (z.type === 'sauvage') {
         const shinyAll = z.shlagemons.every(base =>
-          dex.shlagemons.some(m => m.base.id === base.id && m.isShiny),
+          dex.shlagemons.some(m => m.base.id === base.id && hasShiny(m)),
         )
         if (shinyAll)
           unlock(`zone-${z.id}-shiny`)
@@ -831,7 +832,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
     dex.shlagemons.map(m => m.base.id).sort().join(','),
   )
   const shinyIds = computed(() =>
-    dex.shlagemons.filter(m => m.isShiny).map(m => m.base.id).sort().join(','),
+    dex.shlagemons.filter(m => hasShiny(m)).map(m => m.base.id).sort().join(','),
   )
   const rarityIds = computed(() =>
     dex.shlagemons.filter(m => m.rarity >= 100).map(m => m.base.id).sort().join(','),
@@ -986,7 +987,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
       const zone = zonesData.find(z => z.id === zoneId)
       if (zone && zone.shlagemons?.length) {
         const shiny = zone.shlagemons.filter(base =>
-          dex.shlagemons.some(m => m.base.id === base.id && m.isShiny),
+          dex.shlagemons.some(m => m.base.id === base.id && hasShiny(m)),
         ).length
         return { value: shiny, max: zone.shlagemons.length }
       }

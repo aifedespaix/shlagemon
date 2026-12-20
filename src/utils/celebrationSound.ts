@@ -97,3 +97,19 @@ export function bells(at = 0, n = 8) {
 export function ultraChord() {
   ;[72, 76, 79, 84].forEach(n => tone(midi(n), 0, 1.8, 'sine', 0.08))
 }
+
+/**
+ * Bruitage de l'ultra shiny (rencontre ou capture) : un glissando qui monte,
+ * puis un arpège arc-en-ciel en pentatonique et une note aiguë qui scintille.
+ * Distinct du cri du shiny classique.
+ */
+export function ultraShinySfx() {
+  tone(midi(60), 0, 0.5, 'sawtooth', 0.05, midi(84))
+  tone(midi(67), 0.05, 0.45, 'triangle', 0.05, midi(91))
+  ;[72, 76, 79, 83, 86, 91, 95, 98].forEach((n, i) => {
+    tone(midi(n), 0.3 + i * 0.07, 0.35, 'sine', 0.07)
+    tone(midi(n + 12), 0.3 + i * 0.07 + 0.03, 0.2, 'triangle', 0.025)
+  })
+  tone(midi(103), 0.9, 1.1, 'sine', 0.06)
+  tone(midi(84), 0.9, 1.1, 'sine', 0.05)
+}

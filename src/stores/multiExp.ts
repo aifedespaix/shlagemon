@@ -4,6 +4,7 @@ import { multiExp as multiExpItem } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { isExhausted, MULTI_EXP_MAX_LEVEL_GAP, multiExpBlock } from '~/utils/fatigue'
+import { hasShiny } from '~/utils/shiny'
 
 /** Badge (arena id) whose victory unlocks the Multi-EXP. */
 export const MULTI_EXP_UNLOCK_ARENA = 'arena40'
@@ -96,7 +97,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
           ? 1
           : 0
       case 'shiny':
-        return dex.shlagemons.filter(m => m.isShiny).length
+        return dex.shlagemons.filter(m => hasShiny(m)).length
     }
   }
 

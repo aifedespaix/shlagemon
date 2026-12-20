@@ -9,11 +9,13 @@ import { toast } from '~/modules/toast'
 import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest } from '~/utils/captureInterest'
+import { ultraShinySfx } from '~/utils/celebrationSound'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 import { enemyKitEffects } from '~/utils/enemyKit'
 import { isFachHour } from '~/utils/fachHour'
 import { implantCritChance } from '~/utils/implants'
+import { hasShiny } from '~/utils/shiny'
 
 const props = withDefaults(defineProps<{
   player: DexShlagemon
@@ -103,7 +105,7 @@ const enemyCaptured = computed<boolean>(() =>
 const enemyShinyOwned = computed<boolean>(() => {
   const enemy = displayedEnemy.value
   return enemy
-    ? dex.shlagemons.some(m => m.base.id === enemy.base.id && m.isShiny)
+    ? dex.shlagemons.some(m => m.base.id === enemy.base.id && hasShiny(m))
     : false
 })
 
@@ -136,7 +138,7 @@ const enemyOwnership = computed<InfoCardOwnership | null>(() => {
     return { owned: false }
   return {
     owned: true,
-    shiny: same.some(m => m.isShiny),
+    shiny: same.some(m => hasShiny(m)),
     rarity: Math.max(...same.map(m => m.rarity)),
     level: Math.max(...same.map(m => m.lvl)),
     count: same.reduce((sum, m) => sum + (m.captureCount ?? 1), 0),
@@ -505,6 +507,8 @@ function handleEnd() {
 async function onCaptureEnd(success: boolean) {
   if (success && props.enemy) {
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
+    if (props.enemy.isUltra)
+      ultraShinySfx()
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
       const shlagpur = useAnomalyStore().active

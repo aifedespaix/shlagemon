@@ -1,5 +1,6 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { BASE_MAX_RARITY, RARITY_LEVEL_LOSS_BASE } from '~/constants/progression'
+import { hasShiny } from '~/utils/shiny'
 
 /** Pourquoi capturer cet ennemi vaut le coup, du plus précieux au moins précieux. */
 export type CaptureInterest = 'shiny' | 'new' | 'rarity'
@@ -16,7 +17,7 @@ export const RARITY_INTEREST_GAP = 2
  */
 export function getCaptureInterest(enemy: DexShlagemon, owned: readonly DexShlagemon[], maxRarity = BASE_MAX_RARITY): CaptureInterest | null {
   const same = owned.filter(mon => mon.base.id === enemy.base.id)
-  if (enemy.isShiny && !same.some(mon => mon.isShiny))
+  if (enemy.isShiny && !same.some(mon => hasShiny(mon)))
     return 'shiny'
   if (!same.length)
     return 'new'
@@ -50,7 +51,7 @@ export function getDuplicateOutcome(enemy: DexShlagemon, owned: readonly DexShla
   if (enemy.captureProfile === 'legendary' && enemy.base.speciality !== 'legendary')
     return null
   if (existing.rarity >= maxRarity) {
-    return enemy.isShiny && !existing.isShiny
+    return enemy.isShiny && !hasShiny(existing)
       ? { kind: 'shiny' }
       : { kind: 'max' }
   }

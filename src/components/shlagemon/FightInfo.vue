@@ -3,6 +3,7 @@ import type { DexInfoLive } from '~/stores/dexInfoModal'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { odorElixir } from '~/data/items'
 import { xpForLevel } from '~/utils/dexFactory'
+import { hasShiny } from '~/utils/shiny'
 
 /**
  * Fiche ouverte en touchant un Shlagémon pendant un combat, même structure que
@@ -42,7 +43,7 @@ const inMultiExp = computed(() => !!props.own && multiExp.isMember(props.mon.id)
 const sameSpecies = computed(() => store.shlagemons.filter(m => m.base.id === props.mon.base.id))
 const speciesOwned = computed(() => sameSpecies.value.length > 0)
 const bestLevel = computed(() => Math.max(0, ...sameSpecies.value.map(m => m.lvl)))
-const shinyOwned = computed(() => sameSpecies.value.some(m => m.isShiny))
+const shinyOwned = computed(() => sameSpecies.value.some(m => hasShiny(m)))
 const newShiny = computed(() => !props.own && props.mon.isShiny && !shinyOwned.value)
 /** La description n'est lisible qu'une fois l'espèce possédée. */
 const showDescription = computed(() => !!props.own || speciesOwned.value)

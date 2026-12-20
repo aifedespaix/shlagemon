@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hasShiny } from '~/utils/shiny'
 /**
  * Shlagémons of the current zone: overview (captured / shiny / rarity 100),
  * quick filters, then one tile per species with its own status badges.
@@ -18,7 +19,7 @@ const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
   return {
     base,
     owned: !!mon,
-    shiny: mon?.isShiny === true,
+    shiny: hasShiny(mon),
     ultra: mon?.isUltra === true,
     ultraOwned: mon?.ultraUnlocked === true,
     max: (mon?.rarity ?? 0) >= 100,

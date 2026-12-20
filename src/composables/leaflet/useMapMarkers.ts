@@ -8,6 +8,7 @@ import { useAnomalyStore } from '~/stores/anomaly'
 import { useShlagedexStore } from '~/stores/shlagedex'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
+import { hasShiny } from '~/utils/shiny'
 import { getVillagePlaces } from '~/utils/villagePlaces'
 import { useLeafletMarker } from './useLeafletMarker'
 
@@ -204,14 +205,14 @@ export function useMapMarkers(map: LeafletMap) {
         const rarityOn = mon.rarity >= (ultra && mon.rarity >= 200
           ? 200
           : 100)
-        const badges = `<span class="zt-bd"><i class="ok">✓</i><i class="s${mon.isShiny
+        const badges = `<span class="zt-bd"><i class="ok">✓</i><i class="s${hasShiny(mon)
           ? ''
           : ' off'}">★</i>${ultra
           ? `<i class="u${mon.ultraUnlocked ? '' : ' off'}">✦</i>`
           : ''}<i class="r${rarity === 200
           ? ' r2'
           : ''}${rarityOn ? '' : ' off'}">${rarity}</i></span>`
-        return `<li class="zt-mon${hide}" style="--zt-c:${color}" title="${name}"><span class="zt-img ${mon.isShiny
+        return `<li class="zt-mon${hide}" style="--zt-c:${color}" title="${name}"><span class="zt-img ${hasShiny(mon)
           ? 'shlagemon-image--shiny'
           : ''}"><img src="${src}" alt="${name}" loading="lazy" decoding="async" draggable="false" /></span>${badges}<span class="zt-nm">${name}</span></li>`
       })

@@ -6,6 +6,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
 import { shlagpurForKill } from '~/utils/anomalyReward'
+import { ultraShinySfx } from '~/utils/celebrationSound'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
@@ -88,7 +89,7 @@ function createEnemy(): DexShlagemon | null {
     created.attack = Math.round(created.attack * ULTRA_STAT_MULTIPLIER)
     created.defense = Math.round(created.defense * ULTRA_STAT_MULTIPLIER)
     created.hpCurrent = created.hp
-    audio.playSfx('shiny')
+    ultraShinySfx()
     return created
   }
   if (created.isShiny)

@@ -4,6 +4,7 @@ import { DEFAULT_FINISH_THRESHOLD } from '~/constants/progression'
 import { balls } from '~/data/items/shlageball'
 import { spaceCroa } from '~/data/items/wearables/spaceCroa'
 import { getTotalCaptureChance, isBallTooWeak } from '~/utils/capture'
+import { hasShiny } from '~/utils/shiny'
 
 /**
  * Réglages du Croa de l'espace (capture automatique) et choix de la balle à
@@ -57,7 +58,7 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     // Un ultra shiny est toujours retenu (même avec « seulement les shiny »), sauf si je l'ai déjà et que je le demande.
     if (enemy.isUltra)
       return !(skipOwnedShiny.value && mine?.ultraUnlocked)
-    if (skipOwnedShiny.value && enemy.isShiny && mine?.isShiny)
+    if (skipOwnedShiny.value && enemy.isShiny && hasShiny(mine))
       return false
     if (shinyOnly.value && !enemy.isShiny)
       return false

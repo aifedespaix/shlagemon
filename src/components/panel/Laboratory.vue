@@ -22,6 +22,7 @@ import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
+import { hasShiny } from '~/utils/shiny'
 
 interface HudHandle {
   updateAim: (position: { x: number, y: number }) => void
@@ -692,7 +693,7 @@ function selectEliteEncounter(): { base: BaseShlagemon, level: number, shiny: bo
   const pool = buildResearchEncounterPool()
   if (!pool.length)
     return null
-  const notShiny = pool.filter(base => !dex.shlagemons.some(mon => mon.base.id === base.id && mon.isShiny))
+  const notShiny = pool.filter(base => !dex.shlagemons.some(mon => mon.base.id === base.id && hasShiny(mon)))
   const candidates = notShiny.length ? notShiny : pool
   const base = candidates[Math.floor(Math.random() * candidates.length)]
   return { base, level: 200, shiny: notShiny.length > 0 }

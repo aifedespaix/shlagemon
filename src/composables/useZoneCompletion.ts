@@ -2,6 +2,7 @@ import type { Zone } from '~/type'
 import { computed } from 'vue'
 import { useShlagedexStore } from '~/stores/shlagedex'
 import { useZoneProgressStore } from '~/stores/zoneProgress'
+import { hasShiny } from '~/utils/shiny'
 
 /**
  * Compute completion indicators for a given zone.
@@ -50,7 +51,7 @@ export function useZoneCompletion(zone: Zone) {
 
   /** Species of the zone owned in shiny version. */
   const shinyCount = computed(() => (zone.shlagemons ?? [])
-    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && mon.isShiny === true))
+    .filter(base => dex.shlagemons.some(mon => mon.base.id === base.id && hasShiny(mon)))
     .length)
 
   /** Species of the zone owned at rarity 100. */
