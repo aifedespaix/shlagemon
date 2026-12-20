@@ -862,12 +862,12 @@ components:
             back: Retour
             next: Continuer
         step3:
-          text: C'est le Croa de l'espace. Porté par ton Shlagémon actif, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
+          text: C'est le Croa de l'espace. Pas besoin de le porter, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
           responses:
             back: Retour
             next: Continuer
         step4:
-          text: Tu pourras régler ses filtres dans le laboratoire, rubrique Résistance Shlag. Au-dessus du niveau 150, il n'utilise que la Master.
+          text: Tu règles ses filtres avec le bouton en haut de l'écran. Au-dessus du niveau 150, il n'utilise que la Master.
           responses:
             back: Retour
             valid: Merci Professeur !
@@ -1103,6 +1103,7 @@ components:
       locale: Locale
       audio: Audio
       settings: Paramètres
+      croa: Croa de l'espace
       developer: Développeur
       logoAlt: Logo Shlagémon
       ariaLabel: En-tête
@@ -4448,6 +4449,39 @@ components:
           - Y a plus de place. Pousse quelqu'un.
         done:
           - Il s'est levé tout seul. Il est tout... léger.
+  croa:
+    SettingsModal:
+      title: Croa de l'espace
+      enabled: Activer le Croa de l'espace
+      status:
+        on:
+          title: En service
+          text: Il garde les ennemis retenus à 1 PV et lance seul les balles du sac.
+        off:
+          title: Éteint
+          text: Aucune capture automatique, les combats restent à ta main.
+      filters: Qui capturer ?
+      shinyOnly:
+        title: Seulement les shiny
+        text: Ignore tous les ennemis qui ne brillent pas.
+      upgradeOnly:
+        title: Seulement ce qui améliore ma collection
+        text: Une espèce que tu n'as pas, ou une rareté plus haute que la tienne.
+      rarity:
+        title: Rareté minimale
+        presets: Raretés rapides
+        all: Toutes
+        value: '{n} ou plus'
+      sum:
+        lead: Il capturera
+        any: tous les ennemis
+        shiny: uniquement les shiny
+        rarity: de rareté {n} ou plus
+        upgrade: qui améliorent ta collection
+      ultra: Un ultra shiny est toujours retenu, quels que soient les filtres.
+      balls: Au-dessus du niveau 150, il n'utilise que la Master Shlagéball.
+      reset: Réinitialiser
+      done: Terminé
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -4659,7 +4693,7 @@ data:
       spaceCroa:
         name: Croa de l'espace
         description: Capture seul les Shlagémons que tu choisis.
-        details: Porté par le Shlagémon actif, il laisse l'ennemi qui correspond à ses filtres à 1 PV puis lance les balles du sac jusqu'à la capture. Les filtres se règlent au laboratoire, dans la Résistance.
+        details: "Objet clé : il n'a pas besoin d'être porté. Tant qu'il est actif, il laisse l'ennemi qui correspond à ses filtres à 1 PV puis lance les balles du sac jusqu'à la capture. Se règle avec le bouton en haut de l'écran."
     defensePotion:
       name: Potion de Défense
       description: Augmente temporairement la défense.

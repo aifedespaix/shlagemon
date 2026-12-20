@@ -41,11 +41,19 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
   }
 
   /** Le Croa doit-il prendre ce combat en charge ? */
-  function matches(enemy: DexShlagemon, player: DexShlagemon): boolean {
-    return enabled.value
-      && resistance.croaUnlocked
-      && player.heldItemId === spaceCroa.id
-      && accepts(enemy)
+  function matches(enemy: DexShlagemon): boolean {
+    return enabled.value && resistance.croaUnlocked && accepts(enemy)
+  }
+
+  /** Migration : l'ancien Croa porté par un Shlagémon retourne au sac (le déblocage est conservé). */
+  function releaseHolders() {
+    for (const mon of dex.shlagemons) {
+      if (mon.heldItemId === spaceCroa.id) {
+        mon.heldItemId = null
+        if (!inventory.items[spaceCroa.id])
+          inventory.add(spaceCroa.id)
+      }
+    }
   }
 
   /**
@@ -76,6 +84,7 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     upgradeOnly,
     accepts,
     matches,
+    releaseHolders,
     pickBall,
     reset,
   }

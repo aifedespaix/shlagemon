@@ -7,6 +7,11 @@ import { useAudioStore } from '~/stores/audio'
 
 const showSettings = ref(false)
 const showAudio = ref(false)
+const showCroa = ref(false)
+const resistance = useResistanceStore()
+const croa = useSpaceCroaStore()
+croa.releaseHolders()
+const croaState = computed(() => croa.enabled ? 'on' : 'off')
 const showDeveloper = ref(false)
 const showDevButton = import.meta.env.VITE_DEV_TOOLS === 'true'
 const isDark = useDark()
@@ -123,6 +128,25 @@ const pwaEnv = usePwaEnvironmentStore()
         </UiButton>
       </span>
       <AudioSettingsModal v-model="showAudio" />
+
+      <!-- Croa de l'espace : réglages de la capture automatique, une fois débloqué -->
+      <UiButton
+        v-if="resistance.croaUnlocked"
+        v-tooltip.bottom="t('components.layout.Header.croa')"
+        type="icon"
+        :aria-label="t('components.layout.Header.croa')"
+        size="xs"
+        class="relative"
+        @click="showCroa = true"
+      >
+        <div class="i-game-icons:galaxy" :class="croaState === 'off' ? 'text-gray-400' : 'text-violet-500 dark:text-violet-400'" />
+        <span
+          class="absolute right-0.5 top-0.5 h-1.5 w-1.5 rounded-full"
+          :class="croaState === 'on' ? 'bg-emerald-500' : 'bg-gray-400'"
+          aria-hidden="true"
+        />
+      </UiButton>
+      <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="showCroa" />
 
       <!-- Les paramètres restent en haut, sur mobile aussi (la cloche des notifications est dans la barre du bas). -->
       <UiButton

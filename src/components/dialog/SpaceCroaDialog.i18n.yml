@@ -10,12 +10,12 @@ fr:
         back: Retour
         next: Continuer
     step3:
-      text: C'est le Croa de l'espace. Porté par ton Shlagémon actif, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
+      text: C'est le Croa de l'espace. Pas besoin de le porter, il laisse l'ennemi à 1 PV et lance seul les balles de ton sac jusqu'à la capture.
       responses:
         back: Retour
         next: Continuer
     step4:
-      text: Tu pourras régler ses filtres dans le laboratoire, rubrique Résistance Shlag. Au-dessus du niveau 150, il n'utilise que la Master.
+      text: Tu règles ses filtres avec le bouton en haut de l'écran. Au-dessus du niveau 150, il n'utilise que la Master.
       responses:
         back: Retour
         valid: Merci Professeur !
@@ -31,12 +31,12 @@ en:
         back: Back
         next: Continue
     step3:
-      text: This is the Space Croak. Worn by your active Shlagemon, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
+      text: This is the Space Croak. No need to wear it, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
       responses:
         back: Back
         next: Continue
     step4:
-      text: You can tune its filters in the laboratory, under Shlag Resistance. Above level 150, it only uses the Master ball.
+      text: Tune its filters with the button at the top of the screen. Above level 150, it only uses the Master ball.
       responses:
         back: Back
         valid: Thanks Professor!

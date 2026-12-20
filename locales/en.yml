@@ -858,12 +858,12 @@ components:
             back: Back
             next: Continue
         step3:
-          text: This is the Space Croak. Worn by your active Shlagemon, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
+          text: This is the Space Croak. No need to wear it, it leaves the foe at 1 HP and throws the balls from your bag by itself until captured.
           responses:
             back: Back
             next: Continue
         step4:
-          text: You can tune its filters in the laboratory, under Shlag Resistance. Above level 150, it only uses the Master ball.
+          text: Tune its filters with the button at the top of the screen. Above level 150, it only uses the Master ball.
           responses:
             back: Back
             valid: Thanks Professor!
@@ -1096,6 +1096,7 @@ components:
       locale: Locale
       audio: Audio
       settings: Settings
+      croa: Space Croak
       developer: Developer
       logoAlt: Shlagemon logo
       ariaLabel: Header
@@ -4441,6 +4442,39 @@ components:
           - No room left. Push someone.
         done:
           - It got up by itself. It feels... light.
+  croa:
+    SettingsModal:
+      title: Space Croak
+      enabled: Turn the Space Croak on
+      status:
+        on:
+          title: In service
+          text: It keeps chosen foes at 1 HP and throws balls from the bag on its own.
+        off:
+          title: Off
+          text: No automatic captures, fights stay in your hands.
+      filters: Who to catch?
+      shinyOnly:
+        title: Shiny only
+        text: Ignores every foe that does not shine.
+      upgradeOnly:
+        title: Only what improves my collection
+        text: A species you lack, or a higher rarity than yours.
+      rarity:
+        title: Minimum rarity
+        presets: Quick rarities
+        all: All
+        value: '{n} or more'
+      sum:
+        lead: It will catch
+        any: every foe
+        shiny: shiny foes only
+        rarity: of rarity {n} or more
+        upgrade: that improve your collection
+      ultra: An ultra shiny is always kept, whatever the filters.
+      balls: Above level 150 it only uses the Master Shlagéball.
+      reset: Reset
+      done: Done
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -4652,7 +4686,7 @@ data:
       spaceCroa:
         name: Space Croak
         description: Captures the Shlagemons you choose on its own.
-        details: Worn by the active Shlagemon, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set the filters at the laboratory, in the Resistance.
+        details: 'Key item: it does not need to be worn. While active, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set it with the button at the top of the screen.'
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.

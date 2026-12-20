@@ -461,7 +461,7 @@ function croaStep() {
 /** À l'arrivée d'un ennemi : si le Croa le retient, il le laisse à 1 PV et commence à lancer. */
 function engageCroa() {
   stopCroa()
-  if (!showCapture.value || !croa.matches(displayedEnemy.value, displayedPlayer.value))
+  if (!showCapture.value || !croa.matches(displayedEnemy.value))
     return
   croaActive = true
   croaTimer = setTimeout(() => {

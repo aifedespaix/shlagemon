@@ -5,6 +5,7 @@ fr:
   locale: Locale
   audio: Audio
   settings: Paramètres
+  croa: "Croa de l'espace"
   developer: Développeur
   logoAlt: Logo Shlagémon
   ariaLabel: En-tête
@@ -17,6 +18,7 @@ en:
   locale: Locale
   audio: Audio
   settings: Settings
+  croa: Space Croak
   developer: Developer
   logoAlt: Shlagemon logo
   ariaLabel: Header
