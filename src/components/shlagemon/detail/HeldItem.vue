@@ -12,23 +12,38 @@ const equipModal = useWearableEquipModalStore()
 const heldItem = computed(() => props.mon.heldItemId
   ? allItems.find(i => i.id === props.mon.heldItemId) || null
   : null)
+
+/** Effet lisible : `details` (valeurs chiffrées) sinon `description`. */
+const effect = computed(() => {
+  const i = heldItem.value
+  if (!i)
+    return ''
+  return i.details
+    ? t(i.details, i.detailsParams ?? {})
+    : t(i.description, i.descriptionParams ?? {})
+})
 </script>
 
 <template>
   <ShlagemonDetailBlock v-if="editable || heldItem" :title="t('components.shlagemon.Detail.heldItem')">
-    <div v-if="heldItem" class="flex items-center gap-2 text-sm">
-      <WearableItemIcon :item="heldItem" class="h-8 w-8 shrink-0" />
-      <span class="min-w-0 flex-1 truncate font-semibold">{{ t(heldItem.name) }}</span>
-      <UiButton
-        v-if="editable"
-        v-tooltip="t('components.shlagemon.Detail.unequipItemTooltip')"
-        type="icon"
-        size="sm"
-        :aria-label="t('components.shlagemon.Detail.unequipItemTooltip')"
-        @click="wearableItemStore.removeHolder(heldItem.id)"
-      >
-        <div i-carbon-trash-can />
-      </UiButton>
+    <div v-if="heldItem" class="flex flex-col gap-1.5">
+      <div class="flex items-center gap-2 text-sm">
+        <WearableItemIcon :item="heldItem" class="h-8 w-8 shrink-0" />
+        <span class="min-w-0 flex-1 truncate font-semibold">{{ t(heldItem.name) }}</span>
+        <UiButton
+          v-if="editable"
+          v-tooltip="t('components.shlagemon.Detail.unequipItemTooltip')"
+          type="icon"
+          size="sm"
+          :aria-label="t('components.shlagemon.Detail.unequipItemTooltip')"
+          @click="wearableItemStore.removeHolder(heldItem.id)"
+        >
+          <div i-carbon-trash-can />
+        </UiButton>
+      </div>
+      <p class="text-xs text-gray-600 leading-snug dark:text-gray-300">
+        {{ effect }}
+      </p>
     </div>
     <div v-else class="flex items-center justify-between gap-2 text-sm">
       <span class="text-gray-500 dark:text-gray-400">{{ t('components.shlagemon.Detail.noItem') }}</span>
