@@ -253,17 +253,13 @@ useResizeObserver(root, ([entry]) => {
             </button>
           </div>
           <!-- The village hangs off this zone: its own door, apart from the zone arrows. -->
-          <button
+          <PanelMapVillageDoor
             v-for="village in villages"
             :key="village.id"
-            type="button"
             class="zone-card__door"
-            @click="onSelect(village.id)"
-          >
-            <span class="i-carbon:home flex-none" aria-hidden="true" />
-            <span class="min-w-0 flex-1 truncate">{{ t('components.panel.Map.village') }} <b>{{ t(village.name) }}</b></span>
-            <span class="zone-card__door-go">{{ t('components.panel.Map.enter') }} <span class="i-carbon:chevron-right" aria-hidden="true" /></span>
-          </button>
+            :village="village"
+            @enter="onSelect(village.id)"
+          />
         </div>
         <!-- Narrow map: the two neighbours side by side, under the content. -->
         <div v-if="prevZone || nextZone" class="zone-card__nav">
@@ -470,40 +466,15 @@ useResizeObserver(root, ([entry]) => {
 }
 /* Village: a door across the foot of the card. */
 .zone-card__door {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   margin: 0 -1rem;
-  padding: 0.625rem 1rem;
-  border: 0;
   border-top: 1px solid rgb(214 161 74 / 0.5);
   background: rgb(230 162 60 / 0.14);
-  color: inherit;
-  font-size: 0.8125rem;
-  text-align: left;
-  cursor: pointer;
 }
 .zone-card__door:last-child {
   margin-bottom: -1rem;
   border-radius: 0 0 0.6875rem 0.6875rem;
 }
-.zone-card__door b {
-  color: #a76a0c;
-}
-.dark .zone-card__door b {
-  color: #f0c27a;
-}
-.zone-card__door-go {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  font-weight: 700;
-}
-.zone-card__door:hover {
-  background: rgb(230 162 60 / 0.26);
-}
-.zone-card__arrow:focus-visible,
-.zone-card__door:focus-visible {
+.zone-card__arrow:focus-visible {
   outline: 2px solid rgb(var(--brand-solid));
   outline-offset: 2px;
 }

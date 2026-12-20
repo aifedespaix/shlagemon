@@ -1764,11 +1764,13 @@ components:
       closeCard: Close zone card
       prevZone: 'Previous zone: {zone}'
       nextZone: 'Next zone: {zone}'
-      zoneCount: 'Zone {n}/{total}'
+      zoneCount: Zone {n}/{total}
       here: You are here
       village: Village
       enter: Enter
       goHint: Double click, right click or long press to go straight there
+      villageProgress: Village progress
+      villageComplete: Village complete
     Casino:
       title: Paume Casino
       exit: Leave the casino

@@ -222,6 +222,7 @@ declare module 'vue' {
     PanelInventory: typeof import('./components/panel/Inventory.vue')['default']
     PanelLaboratory: typeof import('./components/panel/Laboratory.vue')['default']
     PanelMap: typeof import('./components/panel/Map.vue')['default']
+    PanelMapVillageDoor: typeof import('./components/panel/MapVillageDoor.vue')['default']
     PanelMiniGame: typeof import('./components/panel/MiniGame.vue')['default']
     PanelPlayerInfos: typeof import('./components/panel/PlayerInfos.vue')['default']
     PanelPoiDialogFlow: typeof import('./components/panel/PoiDialogFlow.vue')['default']

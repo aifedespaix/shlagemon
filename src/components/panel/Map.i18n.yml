@@ -13,6 +13,8 @@ fr:
   here: Vous êtes ici
   village: Village
   enter: Entrer
+  villageProgress: Avancement du village
+  villageComplete: Village complété
 en:
   travelling: 'Trip: {from} to {to}'
   paused: Fight paused
@@ -28,3 +30,5 @@ en:
   here: You are here
   village: Village
   enter: Enter
+  villageProgress: Village progress
+  villageComplete: Village complete
