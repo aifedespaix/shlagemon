@@ -4083,7 +4083,7 @@ components:
       pitch: "Tarot à cinq avec appel du roi, contre quatre personnages tirés au sort. Le preneur appelle un roi : son détenteur devient son allié, sans que personne le sache avant qu'il le joue."
       reroll: Changer d'adversaires
       stake: Enjeu
-      depositInfo: Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat, jamais plus de ±{cap}.
+      depositInfo: "Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat : tu ne peux pas perdre plus que le dépôt, mais ton gain n'a pas de limite."
       deal: Distribuer (−{n} jetons)
       noChips: 'Il faut {n} jetons : aller au guichet'
       noChipsShort: Aller au guichet
@@ -4096,7 +4096,7 @@ components:
       rule5: Il faut fournir la couleur demandée, sinon couper à l'atout (et surmonter si possible), sinon jeter ce qu'on veut. L'excuse se joue quand on veut et ne gagne jamais le pli.
       rule6: 'Les 3 bouts (petit, 21, excuse) font baisser les points à atteindre : 56, 51, 41 ou 36. Rois 4,5, dames 3,5, cavaliers 2,5, valets 1,5.'
       rule7: Le contrat vaut (25 + points d'écart ± 10 si petit au bout) × le multiplicateur, payé par chaque adversaire. Seul, le preneur touche quatre fois.
-      rule8: "Pas de poignée ni de chelem ici. Le dépôt est de 4 × l'enjeu : tu ne perds ni ne gagnes jamais plus. Quitter en cours de donne fait perdre le dépôt."
+      rule8: "Pas de poignée ni de chelem ici. Le dépôt est de 4 × l'enjeu : tu ne peux pas perdre plus, mais ton gain n'a aucune limite. Quitter en cours de donne fait perdre le dépôt."
       trick: Levée {n}/15
       deal0: Enchères
       lastTrick: Dernier pli
@@ -4166,7 +4166,7 @@ components:
         straightFlush: Quinte flush
       pitch: "Texas hold'em à cinq contre quatre personnages tirés au sort. Ils bluffent, relancent et commentent : à toi de lire leurs phrases… ou de ne pas t'y fier."
       buyIn: Tapis de départ
-      buyInInfo: Blinds {small}/{big}. La partie s'arrête quand ton tapis est vide ou atteint {cap}.
+      buyInInfo: 'Blinds {small}/{big}. Aucun plafond : tu peux gagner autant que tu sais.'
       sit: S'asseoir (−{n} jetons)
       noChips: 'Il faut {n} jetons : aller au guichet'
       noChipsShort: Aller au guichet
@@ -4178,7 +4178,7 @@ components:
       rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
       rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
       rule6: La maison prélève {pct} % de chaque pot gagné.
-      rule7: Le tapis de départ est retiré quand tu t'assois. Tu repars avec ton tapis, plafonné à {cap} fois la mise de départ.
+      rule7: Le tapis de départ est retiré quand tu t'assois. Tu repars avec ton tapis, sans aucun plafond de gain.
       rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
       handNo: Main {n} · blinds {small}/{big}
       standUp: Se lever

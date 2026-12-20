@@ -25,7 +25,6 @@ import {
   dollarsForChips,
 } from '~/utils/casino/economy'
 import { drawOpponents } from '~/utils/casino/opponents'
-import { POKER_CAP_MULT } from '~/utils/casino/poker'
 import { newPokerGame } from '~/utils/casino/pokerGame'
 import { ROULETTE_MAX_ROUND, roulettePayout, spinPocket, totalBet } from '~/utils/casino/roulette'
 import { SLOT_MAX_STAKE, SLOT_MIN_STAKE, slotPayout, spinReels } from '~/utils/casino/slots'
@@ -304,7 +303,7 @@ export const useCasinoStore = defineStore('casino', () => {
       return undefined
     const out = fn(s)
     if (s.over) {
-      const back = Math.min(s.stacks[0], s.buyIn * POKER_CAP_MULT)
+      const back = s.stacks[0]
       chips.value += back
       totalWon.value += back
       pokerPaid.value = true

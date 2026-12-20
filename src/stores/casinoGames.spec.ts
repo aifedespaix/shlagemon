@@ -104,6 +104,6 @@ describe('casino store : tarot et poker', () => {
     }
     expect(casino.pokerPaid).toBe(true)
     const stack = casino.poker!.stacks[0]
-    expect(casino.chips).toBe(400 + Math.min(stack, 300))
+    expect(casino.chips).toBe(400 + stack)
   })
 })

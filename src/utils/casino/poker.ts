@@ -7,8 +7,6 @@
 export type PokerCard = number
 
 export const POKER_BUY_INS = [20, 50, 100, 250] as const
-/** La partie s'arrête quand le tapis atteint ce multiple du tapis de départ. */
-export const POKER_CAP_MULT = 3
 /** Commission du patron sur chaque pot gagné, en pour cent. */
 export const POKER_RAKE_PCT = 5
 

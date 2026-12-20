@@ -12,7 +12,7 @@ export const TAROT_HAND = 15
 export const TAROT_DOG = 3
 export const TAROT_EXCUSE: TarotCard = 77
 export const TAROT_STAKES = [5, 10, 25, 50] as const
-/** Le dépôt est de 4 × l'enjeu, et la perte comme le gain sont plafonnés à ce même montant. */
+/** Le dépôt est de 4 × l'enjeu : c'est la perte maximale. Le gain, lui, n'a pas de plafond. */
 export const TAROT_DEPOSIT_MULT = 4
 
 /** Enchères : 0 passe, 1 petite, 2 garde, 3 garde sans le chien, 4 garde contre le chien. */
@@ -252,8 +252,8 @@ export function distribute(contract: number, taker: number, ally: number | null)
   return out
 }
 
-/** Points de tarot → jetons : 100 points valent un enjeu, avec un plafond de 4 enjeux dans les deux sens. */
+/** Points de tarot → jetons : 100 points valent un enjeu. La perte est bornée au dépôt, le gain ne l'est pas. */
 export function pointsToChips(points: number, stake: number): number {
   const cap = stake * TAROT_DEPOSIT_MULT
-  return Math.max(-cap, Math.min(cap, Math.round(points * stake / 100)))
+  return Math.max(-cap, Math.round(points * stake / 100))
 }

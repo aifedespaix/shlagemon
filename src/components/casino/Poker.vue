@@ -2,7 +2,7 @@
 import type { PokerActionKind, PokerState } from '~/utils/casino/pokerGame'
 import { wait } from '~/utils/casino/anim'
 import { drawOpponents, opponentById } from '~/utils/casino/opponents'
-import { bestHand, blindsFor, POKER_BUY_INS, POKER_CAP_MULT, POKER_RAKE_PCT } from '~/utils/casino/poker'
+import { bestHand, blindsFor, POKER_BUY_INS, POKER_RAKE_PCT } from '~/utils/casino/poker'
 import {
   act,
   aiDecide,
@@ -162,7 +162,7 @@ function afterHand() {
   if (st.over) {
     emit('result', {
       bet: st.buyIn,
-      payout: Math.min(st.stacks[0], st.buyIn * POKER_CAP_MULT),
+      payout: st.stacks[0],
     })
   }
 }
@@ -247,7 +247,7 @@ function quit() {
   casino.pokerRun(x => quitTable(x))
   emit('result', {
     bet: s.value!.buyIn,
-    payout: Math.min(s.value!.stacks[0], s.value!.buyIn * POKER_CAP_MULT),
+    payout: s.value!.stacks[0],
   })
 }
 
@@ -312,7 +312,7 @@ const quickRaises = computed(() => {
           </button>
         </div>
         <p class="mt-1.5 text-xs text-emerald-100">
-          {{ t('components.casino.Poker.buyInInfo', { small: blindsFor(buyIn).small, big: blindsFor(buyIn).big, cap: buyIn * POKER_CAP_MULT }) }}
+          {{ t('components.casino.Poker.buyInInfo', { small: blindsFor(buyIn).small, big: blindsFor(buyIn).big }) }}
         </p>
       </div>
       <UiButton v-if="canStart" variant="plain" size="lg" class="w-full" @click="sitDown">
@@ -447,7 +447,7 @@ const quickRaises = computed(() => {
           {{ t(`components.casino.Poker.over.${over}`) }}
         </h3>
         <p class="text-center text-sm">
-          {{ t('components.casino.Poker.overBack', { n: Math.min(s.stacks[0], s.buyIn * POKER_CAP_MULT), buyIn: s.buyIn }) }}
+          {{ t('components.casino.Poker.overBack', { n: s.stacks[0], buyIn: s.buyIn }) }}
         </p>
         <div class="grid grid-cols-2 gap-2">
           <UiButton variant="tonal" size="lg" @click="casino.pokerLeave()">
@@ -466,7 +466,7 @@ const quickRaises = computed(() => {
     <UiModal v-model="rules" :title="t('components.casino.Poker.rulesTitle')" size="md">
       <ul class="list-disc pl-5 text-sm leading-relaxed">
         <li v-for="n in 8" :key="n">
-          {{ t(`components.casino.Poker.rule${n}`, { cap: POKER_CAP_MULT, pct: POKER_RAKE_PCT }) }}
+          {{ t(`components.casino.Poker.rule${n}`, { pct: POKER_RAKE_PCT }) }}
         </li>
       </ul>
     </UiModal>

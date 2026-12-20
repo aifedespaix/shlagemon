@@ -23,7 +23,7 @@ fr:
     straightFlush: Quinte flush
   pitch: "Texas hold'em à cinq contre quatre personnages tirés au sort. Ils bluffent, relancent et commentent : à toi de lire leurs phrases… ou de ne pas t'y fier."
   buyIn: Tapis de départ
-  buyInInfo: 'Blinds {small}/{big}. La partie s''arrête quand ton tapis est vide ou atteint {cap}.'
+  buyInInfo: 'Blinds {small}/{big}. Aucun plafond : tu peux gagner autant que tu sais.'
   sit: 'S''asseoir (−{n} jetons)'
   noChips: 'Il faut {n} jetons : aller au guichet'
   noChipsShort: Aller au guichet
@@ -35,7 +35,7 @@ fr:
   rule4: Les blinds (petite et grosse) sont postées automatiquement et tournent avec le bouton D.
   rule5: "Un tapis plus court crée un pot annexe : il ne peut gagner que ce qu'il a misé de chaque joueur."
   rule6: 'La maison prélève {pct} % de chaque pot gagné.'
-  rule7: 'Le tapis de départ est retiré quand tu t''assois. Tu repars avec ton tapis, plafonné à {cap} fois la mise de départ.'
+  rule7: 'Le tapis de départ est retiré quand tu t''assois. Tu repars avec ton tapis, sans aucun plafond de gain.'
   rule8: 'Les personnages jouent avec leurs vraies cartes, sans tricher. Leurs phrases peuvent être sincères… ou pas : certains tics reviennent quand ils bluffent.'
   handNo: 'Main {n} · blinds {small}/{big}'
   standUp: Se lever
@@ -58,7 +58,6 @@ fr:
   nextHand: Main suivante
   over:
     bust: "Tu n'as plus de jetons à la table."
-    cap: 'Tu as triplé ton tapis, la maison arrête la partie.'
     alone: 'Plus personne à la table, tu as tout raflé.'
     quit: "Tu t'es levé de table."
   overBack: 'Tu repars avec {n} jetons (tapis de départ {buyIn}).'
@@ -93,7 +92,7 @@ en:
     straightFlush: Straight flush
   pitch: "Five-player Texas hold'em against four randomly drawn characters. They bluff, raise and comment: read their lines… or don't trust them."
   buyIn: Starting stack
-  buyInInfo: 'Blinds {small}/{big}. The game stops when your stack is empty or reaches {cap}.'
+  buyInInfo: 'Blinds {small}/{big}. There is no cap: win as much as you can.'
   sit: 'Sit down (−{n} chips)'
   noChips: 'You need {n} chips: go to the counter'
   noChipsShort: Go to the counter
@@ -105,7 +104,7 @@ en:
   rule4: Blinds (small and big) are posted automatically and rotate with the D button.
   rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
   rule6: 'The house takes {pct}% of each pot won.'
-  rule7: 'Your starting stack is taken when you sit down. You leave with your stack, capped at {cap} times the starting stack.'
+  rule7: 'Your starting stack is taken when you sit down. You leave with your stack, with no cap on winnings.'
   rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
   handNo: 'Hand {n} · blinds {small}/{big}'
   standUp: Stand up
@@ -128,7 +127,6 @@ en:
   nextHand: Next hand
   over:
     bust: You have no chips left at the table.
-    cap: 'You tripled your stack, the house stops the game.'
     alone: 'Nobody left at the table, you cleaned them out.'
     quit: You stood up from the table.
   overBack: 'You leave with {n} chips (starting stack {buyIn}).'

@@ -4076,7 +4076,7 @@ components:
       pitch: 'Five-player French tarot with a called king, against four randomly drawn characters. The taker calls a king: its holder becomes the ally, and nobody knows until it is played.'
       reroll: Change opponents
       stake: Stake
-      depositInfo: A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result, never more than ±{cap}.
+      depositInfo: "A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result: you can't lose more than the deposit, but winnings have no limit."
       deal: Deal (−{n} chips)
       noChips: 'You need {n} chips: go to the counter'
       noChipsShort: Go to the counter
@@ -4089,7 +4089,7 @@ components:
       rule5: You must follow suit, otherwise trump (and overtrump if you can), otherwise discard anything. The excuse can be played any time and never wins the trick.
       rule6: 'The 3 oudlers (1 of trumps, 21, excuse) lower the points needed: 56, 51, 41 or 36. Kings 4.5, queens 3.5, knights 2.5, jacks 1.5.'
       rule7: The contract is worth (25 + point difference ± 10 for the last-trick 1) × the multiplier, paid by each opponent. Playing alone, the taker is paid four times.
-      rule8: 'No handfuls or slams here. The deposit is 4 × the stake: you never win or lose more. Leaving mid-deal forfeits the deposit.'
+      rule8: "No handfuls or slams here. The deposit is 4 × the stake: you can't lose more, but winnings are unlimited. Leaving mid-deal forfeits the deposit."
       trick: Trick {n}/15
       deal0: Bidding
       lastTrick: Last trick
@@ -4159,7 +4159,7 @@ components:
         straightFlush: Straight flush
       pitch: "Five-player Texas hold'em against four randomly drawn characters. They bluff, raise and comment: read their lines… or don't trust them."
       buyIn: Starting stack
-      buyInInfo: Blinds {small}/{big}. The game stops when your stack is empty or reaches {cap}.
+      buyInInfo: 'Blinds {small}/{big}. There is no cap: win as much as you can.'
       sit: Sit down (−{n} chips)
       noChips: 'You need {n} chips: go to the counter'
       noChipsShort: Go to the counter
@@ -4171,7 +4171,7 @@ components:
       rule4: Blinds (small and big) are posted automatically and rotate with the D button.
       rule5: 'A shorter stack creates a side pot: it can only win what it put in against each player.'
       rule6: The house takes {pct}% of each pot won.
-      rule7: Your starting stack is taken when you sit down. You leave with your stack, capped at {cap} times the starting stack.
+      rule7: Your starting stack is taken when you sit down. You leave with your stack, with no cap on winnings.
       rule8: 'Characters play with their real cards and never cheat. Their lines can be sincere… or not: some tics come back when they bluff.'
       handNo: Hand {n} · blinds {small}/{big}
       standUp: Stand up

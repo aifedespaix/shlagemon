@@ -323,9 +323,9 @@ describe('tarot : décompte', () => {
     expect(distribute(50, 0, 2)).toEqual([100, -50, 50, -50, -50])
   })
 
-  it('les jetons sont plafonnés à 4 enjeux', () => {
+  it('la perte est bornée au dépôt, pas le gain', () => {
     expect(pointsToChips(100, 10)).toBe(10)
-    expect(pointsToChips(100000, 10)).toBe(40)
+    expect(pointsToChips(100000, 10)).toBe(10000)
     expect(pointsToChips(-100000, 10)).toBe(-40)
   })
 })
@@ -367,7 +367,7 @@ describe('tarot : une partie entière jouée par l\'IA', () => {
         : 0)
       expect(total).toBe(78)
       expect(g.result!.deltas.reduce((a, b) => a + b, 0)).toBe(0)
-      expect(Math.abs(g.result!.chips)).toBeLessThanOrEqual(40)
+      expect(g.result!.chips).toBeGreaterThanOrEqual(-40)
     }
   })
 })

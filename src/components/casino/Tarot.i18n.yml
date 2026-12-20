@@ -38,7 +38,7 @@ fr:
   pitch: "Tarot à cinq avec appel du roi, contre quatre personnages tirés au sort. Le preneur appelle un roi : son détenteur devient son allié, sans que personne le sache avant qu'il le joue."
   reroll: "Changer d'adversaires"
   stake: Enjeu
-  depositInfo: 'Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat, jamais plus de ±{cap}.'
+  depositInfo: 'Dépôt de {deposit} jetons retiré à la donne. Tu récupères le dépôt plus ou moins le résultat : tu ne peux pas perdre plus que le dépôt, mais ton gain n''a pas de limite.'
   deal: 'Distribuer (−{n} jetons)'
   noChips: 'Il faut {n} jetons : aller au guichet'
   noChipsShort: Aller au guichet
@@ -51,7 +51,7 @@ fr:
   rule5: 'Il faut fournir la couleur demandée, sinon couper à l''atout (et surmonter si possible), sinon jeter ce qu''on veut. L''excuse se joue quand on veut et ne gagne jamais le pli.'
   rule6: 'Les 3 bouts (petit, 21, excuse) font baisser les points à atteindre : 56, 51, 41 ou 36. Rois 4,5, dames 3,5, cavaliers 2,5, valets 1,5.'
   rule7: 'Le contrat vaut (25 + points d''écart ± 10 si petit au bout) × le multiplicateur, payé par chaque adversaire. Seul, le preneur touche quatre fois.'
-  rule8: 'Pas de poignée ni de chelem ici. Le dépôt est de 4 × l''enjeu : tu ne perds ni ne gagnes jamais plus. Quitter en cours de donne fait perdre le dépôt.'
+  rule8: 'Pas de poignée ni de chelem ici. Le dépôt est de 4 × l''enjeu : tu ne peux pas perdre plus, mais ton gain n''a aucune limite. Quitter en cours de donne fait perdre le dépôt.'
   trick: 'Levée {n}/15'
   deal0: Enchères
   lastTrick: Dernier pli
@@ -136,7 +136,7 @@ en:
   pitch: 'Five-player French tarot with a called king, against four randomly drawn characters. The taker calls a king: its holder becomes the ally, and nobody knows until it is played.'
   reroll: Change opponents
   stake: Stake
-  depositInfo: 'A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result, never more than ±{cap}.'
+  depositInfo: 'A deposit of {deposit} chips is taken at the deal. You get it back plus or minus the result: you can''t lose more than the deposit, but winnings have no limit.'
   deal: 'Deal (−{n} chips)'
   noChips: 'You need {n} chips: go to the counter'
   noChipsShort: Go to the counter
@@ -149,7 +149,7 @@ en:
   rule5: 'You must follow suit, otherwise trump (and overtrump if you can), otherwise discard anything. The excuse can be played any time and never wins the trick.'
   rule6: 'The 3 oudlers (1 of trumps, 21, excuse) lower the points needed: 56, 51, 41 or 36. Kings 4.5, queens 3.5, knights 2.5, jacks 1.5.'
   rule7: 'The contract is worth (25 + point difference ± 10 for the last-trick 1) × the multiplier, paid by each opponent. Playing alone, the taker is paid four times.'
-  rule8: 'No handfuls or slams here. The deposit is 4 × the stake: you never win or lose more. Leaving mid-deal forfeits the deposit.'
+  rule8: 'No handfuls or slams here. The deposit is 4 × the stake: you can''t lose more, but winnings are unlimited. Leaving mid-deal forfeits the deposit.'
   trick: 'Trick {n}/15'
   deal0: Bidding
   lastTrick: Last trick

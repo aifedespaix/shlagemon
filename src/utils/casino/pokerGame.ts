@@ -5,7 +5,6 @@ import {
   bestHand,
   blindsFor,
   buildPots,
-  POKER_CAP_MULT,
   rake,
   rankOf,
   shuffleDeck,
@@ -64,7 +63,7 @@ export interface PokerState {
   lastAction: ({ kind: PokerActionKind, amount: number, bluff?: boolean } | null)[]
   pots: Pot[]
   result: PokerHandResult | null
-  over: 'bust' | 'cap' | 'alone' | 'quit' | null
+  over: 'bust' | 'alone' | 'quit' | null
   /** Main en attente de la suivante. */
   between: boolean
 }
@@ -245,11 +244,8 @@ function endHand(state: PokerState, net: number[], rows: PokerShowdownRow[] | nu
   }
   state.between = true
   state.street = 'showdown'
-  const cap = state.buyIn * POKER_CAP_MULT
   if (state.stacks[0] <= 0)
     state.over = 'bust'
-  else if (state.stacks[0] >= cap)
-    state.over = 'cap'
   else if (state.stacks.slice(1).every(s => s <= 0))
     state.over = 'alone'
 }

@@ -470,7 +470,7 @@ const phaseHint = computed(() => {
           </button>
         </div>
         <p class="mt-1.5 text-xs text-emerald-100">
-          {{ t('components.casino.Tarot.depositInfo', { deposit, cap: deposit }) }}
+          {{ t('components.casino.Tarot.depositInfo', { deposit }) }}
         </p>
       </div>
       <UiButton v-if="canStart" variant="plain" size="lg" class="w-full" @click="start">
