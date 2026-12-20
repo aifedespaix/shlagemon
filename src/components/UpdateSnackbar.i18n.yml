@@ -1,18 +1,18 @@
 fr:
-  updateAvailable: Une mise à jour est disponible.
+  updateAvailable: Mise à jour prête
   explain: La nouvelle version est prête. Redémarre pour en profiter.
   later: Plus tard
-  reload: Redémarrer maintenant
+  reload: Redémarrer
   updating: Mise à jour en cours… cela peut prendre quelques secondes.
   explainUpdating: Ne ferme pas l’application pendant la mise à jour.
   reloading: Chargement…
   error: La mise à jour a échoué. Réessaie.
   retry: Réessayer
 en:
-  updateAvailable: An update is available.
+  updateAvailable: Update ready
   explain: The new version is ready. Restart to enjoy it.
   later: Later
-  reload: Restart now
+  reload: Restart
   updating: Updating… this may take a few seconds.
   explainUpdating: Do not close the application during the update.
   reloading: Loading…

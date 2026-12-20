@@ -10,9 +10,9 @@ components:
   ThemeToggle:
     toggle: Switch theme
   UpdateSnackbar:
-    updateAvailable: An update is available.
+    updateAvailable: Update ready
     explain: The new version is ready. Restart to enjoy it.
-    reload: Restart now
+    reload: Restart
     updating: Updating… this may take a few seconds.
     explainUpdating: Do not close the application during the update.
     reloading: Loading…

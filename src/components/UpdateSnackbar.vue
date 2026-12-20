@@ -68,7 +68,7 @@ const statusMessage = computed(() => {
     return t('components.UpdateSnackbar.error', 'La mise à jour a échoué. Réessaie.')
   if (isUpdating.value)
     return t('components.UpdateSnackbar.updating', 'Mise à jour en cours… cela peut prendre quelques secondes.')
-  return t('components.UpdateSnackbar.updateAvailable', 'Une mise à jour est disponible.')
+  return t('components.UpdateSnackbar.updateAvailable', 'Mise à jour prête')
 })
 
 /** Reload principal (async) */
@@ -111,17 +111,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <Transition name="snack-slide">
     <div
       v-if="visible"
-      class="pointer-events-none fixed inset-x-0 bottom-0 z-20000 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom,0)+1rem)]"
+      class="pointer-events-none fixed inset-x-0 bottom-0 z-20000 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom,0)+4.75rem)]"
       md="pb-[calc(env(safe-area-inset-bottom,0)+1.25rem)]"
     >
       <section
-        class="pointer-events-auto max-w-xl w-full rounded-2xl bg-white/85 shadow-xl ring-1 ring-black/5 backdrop-blur-md dark:bg-gray-900/80 dark:ring-white/10"
+        class="pointer-events-auto max-w-xl w-full rounded-2xl bg-white shadow-xl ring-1 ring-black/5 backdrop-blur-md dark:bg-gray-900 dark:ring-white/10"
         role="status"
         :aria-busy="isUpdating"
         aria-live="polite"
       >
         <!-- Contenu -->
-        <div class="flex items-center gap-3 px-4 py-3">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3">
           <!-- Icône / Loader -->
           <div class="h-7 w-7 flex items-center justify-center">
             <UiLoader v-if="isUpdating" minimal aria-hidden="true" />
@@ -131,11 +131,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
           <!-- Texte -->
           <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium">
+            <p class="text-sm font-medium leading-snug">
               {{ statusMessage }}
             </p>
 
-            <p v-if="!isUpdating && !hasError" class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
+            <p v-if="!isUpdating && !hasError" class="mt-0.5 hidden text-xs text-gray-600 sm:block dark:text-gray-300">
               {{ t('components.UpdateSnackbar.explain', 'La nouvelle version est prête. Redémarre pour en profiter.') }}
             </p>
 
@@ -145,7 +145,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           </div>
 
           <!-- Actions -->
-          <div class="flex items-center gap-2">
+          <div class="w-full flex items-center gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
             <UiButton
               v-if="!isUpdating && !hasError"
               variant="plain"
@@ -173,14 +173,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               :disabled="isUpdating"
               :aria-disabled="isUpdating"
               :data-state="isUpdating ? 'loading' : 'idle'"
-              class="min-w-28"
+              class="sm:min-w-28"
               @click="handleReload"
             >
               <template v-if="isUpdating">
                 {{ t('components.UpdateSnackbar.reloading', 'Rechargement…') }}
               </template>
               <template v-else>
-                {{ t('components.UpdateSnackbar.reload', 'Redémarrer maintenant') }}
+                {{ t('components.UpdateSnackbar.reload', 'Redémarrer') }}
               </template>
             </UiButton>
           </div>

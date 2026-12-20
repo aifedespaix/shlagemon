@@ -10,9 +10,9 @@ components:
   ThemeToggle:
     toggle: Changer de thème
   UpdateSnackbar:
-    updateAvailable: Une mise à jour est disponible.
+    updateAvailable: Mise à jour prête
     explain: La nouvelle version est prête. Redémarre pour en profiter.
-    reload: Redémarrer maintenant
+    reload: Redémarrer
     updating: Mise à jour en cours… cela peut prendre quelques secondes.
     explainUpdating: Ne ferme pas l’application pendant la mise à jour.
     reloading: Chargement…
