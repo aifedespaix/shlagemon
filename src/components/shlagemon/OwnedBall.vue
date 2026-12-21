@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { buildOwnedBallTip } from '~/utils/ownedBallTip'
+
 /**
  * Indicateur « déjà capturé » : l'icône Shlagéball du jeu.
  *
@@ -34,6 +36,29 @@ const props = withDefaults(defineProps<{
 const { t } = useI18n()
 const maxed = computed(() => props.owned && props.rarity >= 100)
 
+const tip = computed(() => buildOwnedBallTip({
+  owned: props.owned,
+  shiny: props.shiny,
+  rarity: props.rarity,
+  level: props.level,
+  count: props.count,
+  after: props.after,
+  labels: {
+    owned: t('components.shlagemon.OwnedBall.owned'),
+    ownedCount: t('components.shlagemon.OwnedBall.ownedCount', { n: props.count ?? 0 }),
+    notOwned: t('components.shlagemon.OwnedBall.notOwned'),
+    notOwnedHint: t('components.shlagemon.OwnedBall.notOwnedHint'),
+    mine: t('components.shlagemon.OwnedBall.mine'),
+    afterCapture: t('components.shlagemon.OwnedBall.afterCapture'),
+    rarity: t('components.shlagemon.OwnedBall.rarityLabel'),
+    rarityMax: t('components.shlagemon.OwnedBall.max'),
+    level: t('components.shlagemon.OwnedBall.levelLabel'),
+    shiny: t('components.shlagemon.OwnedBall.shinyLabel'),
+    notShiny: t('components.shlagemon.OwnedBall.notShiny'),
+  },
+}))
+
+/** Libellé lu par les lecteurs d'écran (le détail visuel est dans l'infobulle). */
 const summary = computed(() => {
   if (!props.owned) {
     return [
@@ -46,27 +71,18 @@ const summary = computed(() => {
       ? t('components.shlagemon.OwnedBall.ownedCount', { n: props.count })
       : t('components.shlagemon.OwnedBall.owned'),
   ]
+  lines.push(`${t('components.shlagemon.OwnedBall.rarityLabel')} ${props.rarity}`)
   if (props.level !== undefined)
-    lines.push(t('components.shlagemon.OwnedBall.level', { n: props.level }))
-  lines.push(
-    t(maxed.value ? 'components.shlagemon.OwnedBall.rarityMax' : 'components.shlagemon.OwnedBall.rarity', { n: props.rarity }),
-    t(props.shiny ? 'components.shlagemon.OwnedBall.shinyYes' : 'components.shlagemon.OwnedBall.shinyNo'),
-  )
-  if (props.after) {
-    lines.push(t('components.shlagemon.OwnedBall.after', {
-      r0: props.rarity,
-      r1: props.after.rarity,
-      l0: props.level ?? props.after.level,
-      l1: props.after.level,
-    }))
-  }
+    lines.push(`${t('components.shlagemon.OwnedBall.levelLabel')} ${props.level}`)
+  if (props.after)
+    lines.push(`→ ${props.after.rarity} / ${props.after.level}`)
   return lines
 })
 </script>
 
 <template>
   <button
-    v-tooltip="{ content: summary.join('<br>'), html: true }"
+    v-tooltip="{ content: tip, html: true, popperClass: 'capture-tip' }"
     type="button"
     class="owned-ball"
     :class="{ shiny: owned && shiny, maxed, missing: !owned }"

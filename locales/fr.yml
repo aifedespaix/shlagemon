@@ -2516,6 +2516,13 @@ components:
       notOwned: Jamais capturé
       notOwnedHint: Nouvelle espèce pour ton Shlagédex
       after: 'Si tu le captures : rareté {r0} → {r1}, niv. {l0} → {l1}'
+      mine: Ton exemplaire
+      afterCapture: Si tu le captures
+      rarityLabel: Rareté
+      levelLabel: Niveau
+      max: max
+      shinyLabel: Shiny
+      notShiny: Pas shiny
     TypeIcon:
       weakTo: Faible contre
       resists: Résiste à

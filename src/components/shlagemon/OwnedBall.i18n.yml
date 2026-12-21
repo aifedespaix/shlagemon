@@ -1,22 +1,24 @@
 fr:
   owned: Déjà capturé
   ownedCount: 'Déjà capturé ×{n}'
-  level: 'Ton exemplaire : niv. {n}'
-  shinyYes: 'Shiny : oui'
-  shinyNo: 'Shiny : non'
-  rarity: 'Rareté {n}'
-  rarityMax: 'Rareté {n} (maximale)'
-  after: 'Si tu le captures : rareté {r0} → {r1}, niv. {l0} → {l1}'
   notOwned: Jamais capturé
   notOwnedHint: Nouvelle espèce pour ton Shlagédex
+  mine: Ton exemplaire
+  afterCapture: Si tu le captures
+  rarityLabel: Rareté
+  levelLabel: Niveau
+  max: max
+  shinyLabel: Shiny
+  notShiny: Pas shiny
 en:
   owned: Already caught
   ownedCount: 'Already caught ×{n}'
-  level: 'Yours: lvl {n}'
-  shinyYes: 'Shiny: yes'
-  shinyNo: 'Shiny: no'
-  rarity: 'Rarity {n}'
-  rarityMax: 'Rarity {n} (max)'
-  after: 'If you catch it: rarity {r0} → {r1}, lvl {l0} → {l1}'
   notOwned: Never caught
   notOwnedHint: New species for your Shlagedex
+  mine: Your copy
+  afterCapture: If you catch it
+  rarityLabel: Rarity
+  levelLabel: Level
+  max: max
+  shinyLabel: Shiny
+  notShiny: Not shiny

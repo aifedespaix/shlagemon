@@ -2509,6 +2509,13 @@ components:
       notOwned: Never caught
       notOwnedHint: New species for your Shlagedex
       after: 'If you catch it: rarity {r0} → {r1}, lvl {l0} → {l1}'
+      mine: Your copy
+      afterCapture: If you catch it
+      rarityLabel: Rarity
+      levelLabel: Level
+      max: max
+      shinyLabel: Shiny
+      notShiny: Not shiny
     TypeIcon:
       weakTo: Weak to
       resists: Resists
