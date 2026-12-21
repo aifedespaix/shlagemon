@@ -1750,6 +1750,14 @@ components:
         hint: Ton prochain tir le déclenche
         nukeArmed: Bombe nucléaire armée ! Ton prochain tir balaye tout un côté du ciel
         holeArmed: Mini trou noir armé ! Ton prochain tir aspire tout autour
+      events:
+        squadron: Escadrille ennemie ! Abats-les un par un
+        mother: Vaisseau mère en approche ! Vise sa coque
+        storm: Tempête solaire, plus de dorés
+        belt: Ceinture dense, tire sans compter
+        motherDown: Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs
+        motherEscaped: Le vaisseau mère s'est enfui
+        hull: Coque du vaisseau mère
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé

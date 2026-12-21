@@ -1743,6 +1743,14 @@ components:
         hint: Your next shot triggers it
         nukeArmed: Nuclear bomb armed! Your next shot sweeps a whole side of the sky
         holeArmed: Mini black hole armed! Your next shot pulls everything in
+      events:
+        squadron: Enemy squadron! Take them down one by one
+        mother: Mothership incoming! Aim for its hull
+        storm: Solar storm, more golden rocks
+        belt: Dense belt, fire away
+        motherDown: Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags
+        motherEscaped: The mothership got away
+        hull: Mothership hull
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

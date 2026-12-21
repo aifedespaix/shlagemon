@@ -27,6 +27,10 @@ export type LabSfxKind
     | 'labWin'
     | 'labLock'
     | 'labLocked'
+    | 'labRadio'
+    | 'labAlarm'
+    | 'labFlyby'
+    | 'labHum'
 
 export interface LabSfxOptions {
   /** Placement stéréo de -1 (gauche) à 1 (droite). */
@@ -637,6 +641,123 @@ const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => vo
       vol: 0.22,
       attack: 0.08,
       rev: 0.3,
+    })
+  },
+  // Sons « dans le monde » : communications radio, klaxon, passage de moteurs, ronflement d'un vaisseau mère.
+  labRadio: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? rnd(-0.5, 0.5)
+    osc(e, v, t, 0.07, {
+      type: 'square',
+      f0: 1500,
+      vol: 0.025,
+      pan,
+      rev: 0.05,
+      filter: { type: 'bandpass', f0: 1500, q: 4 },
+    })
+    const words = 3 + Math.floor(Math.random() * 4)
+    for (let i = 0; i < words; i++) {
+      const start = t + 0.12 + i * rnd(0.1, 0.18)
+      const formant = rnd(500, 1800)
+      noise(e, v, start, rnd(0.06, 0.13), {
+        type: 'bandpass',
+        f0: formant,
+        f1: formant * rnd(0.7, 1.4),
+        q: 6,
+        vol: 0.12,
+        pan,
+        rev: 0.05,
+        attack: 0.01,
+      })
+      osc(e, v, start, 0.08, {
+        type: 'sawtooth',
+        f0: rnd(110, 180),
+        vol: 0.03,
+        pan,
+        rev: 0.05,
+        filter: { type: 'bandpass', f0: formant, q: 5 },
+      })
+    }
+    const end = t + 0.2 + words * 0.16
+    noise(e, v, t, end - t, {
+      type: 'bandpass',
+      f0: 2400,
+      q: 1,
+      vol: 0.02,
+      pan,
+      rev: 0.05,
+      attack: 0.02,
+    })
+    osc(e, v, end, 0.06, {
+      type: 'square',
+      f0: 1100,
+      vol: 0.02,
+      pan,
+      rev: 0.05,
+      filter: { type: 'bandpass', f0: 1100, q: 4 },
+    })
+  },
+  labAlarm: (e, v) => {
+    const t = e.ctx.currentTime
+    for (let i = 0; i < 3; i++) {
+      osc(e, v, t + i * 0.9, 0.85, {
+        type: 'sawtooth',
+        f0: 420,
+        f1: 700,
+        vol: 0.05,
+        rev: 0.5,
+        attack: 0.15,
+        filter: { f0: 1400, q: 1 },
+      })
+    }
+  },
+  labFlyby: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const dir = o.pan ?? (Math.random() < 0.5
+      ? -1
+      : 1)
+    osc(e, v, t, 1.6, {
+      type: 'sawtooth',
+      f0: 180,
+      f1: 90,
+      vol: 0.06,
+      attack: 0.7,
+      pan: -dir * 0.9,
+      panEnd: dir * 0.9,
+      rev: 0.3,
+      dur: 1.6,
+      filter: { f0: 500, f1: 1400, q: 2, d: 0.8 },
+    })
+    noise(e, v, t, 1.6, {
+      type: 'bandpass',
+      f0: 700,
+      f1: 300,
+      q: 1.2,
+      vol: 0.08,
+      attack: 0.7,
+      pan: -dir * 0.9,
+      panEnd: dir * 0.9,
+      rev: 0.3,
+      dur: 1.6,
+    })
+  },
+  labHum: (e, v) => {
+    const t = e.ctx.currentTime
+    osc(e, v, t, 5, {
+      type: 'sawtooth',
+      f0: 46,
+      f1: 44,
+      vol: 0.07,
+      attack: 1.5,
+      rev: 0.6,
+      filter: { f0: 160, f1: 220, q: 3, d: 5 },
+    })
+    osc(e, v, t, 5, {
+      type: 'sine',
+      f0: 92,
+      vol: 0.05,
+      attack: 1.8,
+      rev: 0.4,
     })
   },
   labLock: (e, v) => osc(e, v, e.ctx.currentTime, 0.06, {

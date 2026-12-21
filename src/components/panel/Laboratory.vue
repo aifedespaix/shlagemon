@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import type { AsteroidType } from '~/modules/three/laboratoryScene'
+import type { AsteroidType, LaboratoryEvent, LaboratoryEventKind, LaboratoryShipHit } from '~/modules/three/laboratoryScene'
 import type { DialogNode } from '~/type/dialog'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
+import type { LabMood } from '~/utils/laboratoryScore'
 import { storeToRefs } from 'pinia'
 import { useLaboratoryCombo, useLaboratoryWave } from '~/composables/useLaboratoryRun'
 import { profMerdant } from '~/data/characters/prof-merdant'
+import { masterShlageball } from '~/data/items/shlageball'
 import { allShlagemons } from '~/data/shlagemons'
 import artichaud from '~/data/shlagemons/artichaud'
 import electhordu from '~/data/shlagemons/electhordu'
@@ -32,6 +34,7 @@ interface HudHandle {
 
 const laboratory = useLaboratoryStore()
 const audio = useAudioStore()
+const inventory = useInventoryStore()
 const game = useGameStore()
 const dex = useShlagedexStore()
 const wildLevel = useWildLevelStore()
@@ -259,6 +262,10 @@ const frenzyCooldown = ref(0)
 /** Bonus armé pour le prochain tir : bombe nucléaire ou mini trou noir (un seul à la fois). */
 const bonus = ref<'nuke' | 'hole' | null>(null)
 const relicMarker = ref<{ x: number, y: number, distance: number } | null>(null)
+/** Annonce d'événement du champ et coque du vaisseau mère en cours. */
+const eventLabel = ref('')
+const motherHull = ref<number | null>(null)
+const fieldEvent = ref<LaboratoryEventKind | null>(null)
 const frenzyHeld = ref(false)
 const holding = ref(false)
 const frenzyActive = computed(() => frenzyLeft.value > 0)
@@ -654,6 +661,9 @@ function handleFinaleSwitchSelect(mon: DexShlagemon) {
   dex.setActiveShlagemon(mon)
 }
 
+/** La bande originale du labo joue pendant la chasse, jamais pendant une vague ou un dialogue. */
+const scoreActive = computed(() => isInteractive.value && !wave.active.value)
+
 function mountScene() {
   if (!rendererHost.value || sceneCleanup || !hasStarted.value)
     return
@@ -662,6 +672,8 @@ function mountScene() {
   handle.setRelicSuppressed(signalClosed.value)
   sceneHandle = handle
   audio.startLabAmbience()
+  handle.onEvent(handleFieldEvent)
+  handle.setEventsEnabled(scoreActive.value)
   handle.onRelicMarker((marker) => {
     const next = marker
       ? { x: Math.round(marker.x * 500) / 500, y: Math.round(marker.y * 500) / 500, distance: marker.distance }
@@ -673,6 +685,9 @@ function mountScene() {
   })
   sceneCleanup = () => {
     audio.stopLabAmbience()
+    audio.stopLabScore()
+    fieldEvent.value = null
+    motherHull.value = null
     handle.cleanup()
     sceneHandle = null
   }
@@ -684,6 +699,24 @@ function disposeScene() {
   sceneCleanup()
   sceneCleanup = null
 }
+
+const labMood = computed<LabMood>(() => {
+  if (frenzyActive.value)
+    return 'frenzy'
+  if (fieldEvent.value)
+    return fieldEvent.value
+  return relicMarker.value
+    ? 'taurus'
+    : 'calm'
+})
+watch(scoreActive, (active) => {
+  sceneHandle?.setEventsEnabled(active)
+  if (active)
+    audio.startLabScore()
+  else
+    audio.stopLabScore()
+}, { immediate: true })
+watch(labMood, mood => audio.setLabMood(mood))
 
 watch([isUnlocked, hasStarted], ([unlockedState, started]) => {
   if (unlockedState && started)
@@ -820,6 +853,63 @@ function onPointerLeave(event?: PointerEvent) {
 }
 
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
+
+let eventLabelTimer: ReturnType<typeof setTimeout> | undefined
+
+function announce(label: string) {
+  eventLabel.value = label
+  clearTimeout(eventLabelTimer)
+  eventLabelTimer = setTimeout(() => {
+    eventLabel.value = ''
+  }, 4200)
+}
+
+function handleFieldEvent(event: LaboratoryEvent) {
+  if (event.phase === 'end') {
+    fieldEvent.value = null
+    motherHull.value = null
+    if (event.kind === 'mother' && !event.destroyed)
+      announce(t('components.panel.Laboratory.events.motherEscaped'))
+    return
+  }
+  fieldEvent.value = event.kind
+  announce(t(`components.panel.Laboratory.events.${event.kind}`))
+  if (event.kind === 'mother') {
+    motherHull.value = 1
+    audio.playLabSfx('labAlert')
+  }
+  else if (event.kind === 'squadron') {
+    audio.playLabSfx('labWhoosh', { pan: -0.8 })
+  }
+  else {
+    audio.playLabSfx('labRiser')
+  }
+}
+
+/** Coup sur un vaisseau : chasseur détruit en un tir, vaisseau mère en plusieurs (Master Balls à la fin). */
+function handleShipHit(ship: LaboratoryShipHit) {
+  if (ship.kind === 'fighter') {
+    audio.playLabSfx('labBoom', { power: 2 })
+    const multiplier = combo.registerKill()
+    const base = laboratory.calculateShlagpurReward(2)
+    laboratory.recordCombo(combo.combo.value)
+    game.addShlagpur(asteroidReward(base, 'golden', multiplier))
+    return
+  }
+  motherHull.value = ship.hullRatio
+  if (!ship.destroyed) {
+    audio.playLabSfx('labBossHit')
+    return
+  }
+  audio.playLabSfx('labBossDie')
+  const masters = ship.variant === 'hive'
+    ? 2
+    : 1
+  const sp = 300
+  inventory.add(masterShlageball.id, masters)
+  game.addShlagpur(sp)
+  toast.success(t('components.panel.Laboratory.events.motherDown', { masters, sp }), { category: 'shlagemon', level: 0 })
+}
 
 function grantBonus() {
   if (bonus.value)
@@ -972,6 +1062,10 @@ function fireManualShot(ndcX: number, ndcY: number) {
   }
   audio.playLabSfx('labShot', { pan: ndcX * 0.6 })
   const result = sceneHandle.shoot(ndcX, ndcY)
+  if (result?.ship) {
+    handleShipHit(result.ship)
+    return
+  }
   if (!result) {
     if (!frenzyActive.value) {
       combo.registerMiss()
@@ -1605,6 +1699,8 @@ const ui = useUIStore()
             :fights-off="laboratory.fightsDisabled"
             :on-target="aimOnTarget"
             :bonus="bonus"
+            :event-label="eventLabel"
+            :hull-ratio="motherHull"
             :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"

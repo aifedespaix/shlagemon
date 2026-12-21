@@ -39,6 +39,14 @@ fr:
   lock:
     release: Relâche pour tirer
   relicMarker: 'TAURUS · {distance}'
+  events:
+    squadron: Escadrille ennemie ! Abats-les un par un
+    mother: Vaisseau mère en approche ! Vise sa coque
+    storm: Tempête solaire, plus de dorés
+    belt: Ceinture dense, tire sans compter
+    motherDown: 'Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs'
+    motherEscaped: Le vaisseau mère s'est enfui
+    hull: Coque du vaisseau mère
   bonus:
     nuke: Bombe nucléaire armée
     hole: Mini trou noir armé
@@ -137,6 +145,14 @@ en:
   lock:
     release: Release to fire
   relicMarker: 'TAURUS · {distance}'
+  events:
+    squadron: Enemy squadron! Take them down one by one
+    mother: Mothership incoming! Aim for its hull
+    storm: Solar storm, more golden rocks
+    belt: Dense belt, fire away
+    motherDown: 'Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags'
+    motherEscaped: The mothership got away
+    hull: Mothership hull
   bonus:
     nuke: Nuclear bomb armed
     hole: Mini black hole armed

@@ -1,8 +1,10 @@
+import type { MotherVariant, ShipKind, ShipModel } from './laboratoryShips'
 import * as THREE from 'three'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
+import { buildShip } from './laboratoryShips'
 
 const STAR_COUNT = 1800
 const STAR_SPREAD = 320
@@ -64,9 +66,35 @@ interface LaboratorySceneHandle {
   /** Reçoit à chaque image la position écran (-1..1) et la distance du Taurus le plus proche, ou null. */
   onRelicMarker: (listener: ((marker: LaboratoryRelicMarker | null) => void) | null) => void
   /** Bombe nucléaire : souffle autour de la visée puis onde vers le côté le plus étoilé du ciel. */
+  /** Reçoit le début et la fin des événements (escadrille, vaisseau mère, tempête, ceinture dense). */
+  onEvent: (listener: ((event: LaboratoryEvent) => void) | null) => void
+  /** Autorise ou suspend le tirage d'événements (suspendu pendant les vagues et dialogues). */
+  setEventsEnabled: (enabled: boolean) => void
+  /** Déclenche un événement tout de suite (tests, réglages). */
+  triggerEvent: (kind: LaboratoryEventKind, variant?: MotherVariant) => void
   nuke: (ndcX: number, ndcY: number) => LaboratoryNukeResult
   /** Mini trou noir à la visée : aspire les astéroïdes puis s'effondre ; `onEnd` reçoit les victimes. */
   blackHole: (ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void) => void
+}
+
+/** Événements du champ : chacun a sa musique et ses sons dans le jeu. */
+export type LaboratoryEventKind = 'squadron' | 'mother' | 'storm' | 'belt'
+
+export interface LaboratoryEvent {
+  kind: LaboratoryEventKind
+  phase: 'start' | 'end'
+  /** Modèle du vaisseau mère. */
+  variant?: MotherVariant
+  /** Fin d'un vaisseau mère : détruit (sinon il s'est enfui). */
+  destroyed?: boolean
+}
+
+export interface LaboratoryShipHit {
+  kind: ShipKind
+  variant?: MotherVariant
+  destroyed: boolean
+  /** Part de coque restante, de 0 à 1. */
+  hullRatio: number
 }
 
 export interface LaboratoryKill {
@@ -93,6 +121,8 @@ export interface LaboratoryShotResult {
   rewardMultiplier: number
   /** Astéroïdes entraînés par une explosion volatile. */
   chain: Array<{ type: AsteroidType, rewardMultiplier: number }>
+  /** Présent quand le tir a touché un vaisseau (le `type` est alors sans objet). */
+  ship?: LaboratoryShipHit
 }
 
 /** Ciel de voie lactée : bande colorée, nébuleuses, poussières et étoiles (équirectangulaire). */
@@ -435,8 +465,296 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     dispose: () => void
   }
   const fxList: SceneFx[] = []
+  interface ShipBody {
+    kind: ShipKind
+    variant?: MotherVariant
+    model: ShipModel
+    hp: number
+    maxHp: number
+    side: -1 | 1
+    age: number
+    life: number
+    delay: number
+    slot: number
+    baseY: number
+    flash: number
+    dying: boolean
+  }
+  const ships: ShipBody[] = []
+  let goldenBoost = 0
+  const shipOfHull = new WeakMap<THREE.Object3D, ShipBody>()
+  let eventListener: ((event: LaboratoryEvent) => void) | null = null
+  let eventsEnabled = false
+  let eventClock = 18
+  let activeEvent: { kind: LaboratoryEventKind, timeLeft: number, variant?: MotherVariant } | null = null
+  let stormLevel = 0
+  let stormTarget = 0
   let relicMarkerListener: ((marker: LaboratoryRelicMarker | null) => void) | null = null
   const markerProjected = new THREE.Vector3()
+
+  const FIGHTER_COUNT = 5
+  const MOTHER_HP = 9
+  const MOTHER_LIFE = 34
+  const MOTHER_VARIANTS: MotherVariant[] = ['cruiser', 'hive', 'saucer']
+  const STORM_DURATION = 16
+  const BELT_DURATION = 12
+  const STORM_FOG = new THREE.Color(0x3A0E08)
+  const CALM_FOG = new THREE.Color(0x0C1124)
+  const STORM_SKY = new THREE.Color(0xA05A44)
+  const CALM_SKY = new THREE.Color(0x6E6E6E)
+
+  function emitEvent(event: LaboratoryEvent) {
+    eventListener?.(event)
+  }
+
+  function addShip(kind: ShipKind, side: -1 | 1, variant: MotherVariant | undefined, delay: number, slot: number): ShipBody {
+    const model = buildShip(kind, variant)
+    model.group.visible = false
+    scene.add(model.group)
+    const body: ShipBody = {
+      kind,
+      variant,
+      model,
+      hp: kind === 'mother'
+        ? MOTHER_HP
+        : 1,
+      maxHp: kind === 'mother'
+        ? MOTHER_HP
+        : 1,
+      side,
+      age: 0,
+      life: kind === 'mother'
+        ? MOTHER_LIFE
+        : 9,
+      delay,
+      slot,
+      baseY: kind === 'mother'
+        ? 4 + Math.random() * 10
+        : -12 + Math.random() * 24,
+      flash: 0,
+      dying: false,
+    }
+    model.hulls.forEach(hull => shipOfHull.set(hull, body))
+    ships.push(body)
+    return body
+  }
+
+  function removeShip(body: ShipBody) {
+    const index = ships.indexOf(body)
+    if (index >= 0)
+      ships.splice(index, 1)
+    scene.remove(body.model.group)
+    body.model.dispose()
+  }
+
+  function moveShip(body: ShipBody, delta: number) {
+    if (body.delay > 0) {
+      body.delay -= delta
+      return
+    }
+    body.age += delta
+    const group = body.model.group
+    group.visible = true
+    const p = Math.min(1, body.age / body.life)
+    const previousX = group.position.x
+    if (body.kind === 'mother') {
+      const u = 1 - 2 * p
+      const x = body.side * 215 * u * (0.35 + 0.65 * Math.abs(u))
+      group.position.set(x, body.baseY + Math.sin(body.age * 0.6) * 1.2, -150 + Math.sin(p * Math.PI) * 14)
+    }
+    else {
+      const x = body.side * (190 - p * 380)
+      const y = body.baseY + Math.sin(body.age * 1.7 + body.slot) * 6 + (body.slot - 2) * 3
+      group.position.set(x, y, -150 + body.slot * 5 - Math.sin(p * Math.PI) * 55)
+    }
+    const dx = group.position.x - previousX
+    if (Math.abs(dx) > 1e-4) {
+      const target = Math.atan2(-Math.sign(dx), 0.15)
+      group.rotation.y += (target - group.rotation.y) * Math.min(1, delta * 4)
+    }
+    if (body.kind === 'fighter')
+      group.rotation.z = Math.sin(body.age * 2.2 + body.slot) * 0.4
+    body.model.spinners.forEach((spinner) => {
+      spinner.rotation.y += delta * 0.5
+    })
+    body.flash = Math.max(0, body.flash - delta * 5)
+    body.model.flashMaterials.forEach((material) => {
+      material.emissiveIntensity = body.flash * 1.6 + (material.userData.base ?? (material.userData.base = material.emissiveIntensity))
+    })
+  }
+
+  function endEvent(destroyed = false) {
+    if (!activeEvent)
+      return
+    const finished = activeEvent
+    activeEvent = null
+    eventClock = 26 + Math.random() * 22
+    if (finished.kind === 'storm')
+      stormTarget = 0
+    emitEvent({
+      kind: finished.kind,
+      phase: 'end',
+      variant: finished.variant,
+      destroyed,
+    })
+  }
+
+  function startEvent(kind: LaboratoryEventKind, forcedVariant?: MotherVariant) {
+    if (activeEvent)
+      return
+    const side: -1 | 1 = Math.random() < 0.5
+      ? -1
+      : 1
+    if (kind === 'squadron') {
+      for (let i = 0; i < FIGHTER_COUNT; i++)
+        addShip('fighter', side, undefined, i * 0.55, i)
+      activeEvent = { kind, timeLeft: 40 }
+    }
+    else if (kind === 'mother') {
+      const variant = forcedVariant ?? MOTHER_VARIANTS[Math.floor(Math.random() * MOTHER_VARIANTS.length)]
+      addShip('mother', side, variant, 0, 0)
+      activeEvent = { kind, timeLeft: MOTHER_LIFE + 4, variant }
+    }
+    else if (kind === 'storm') {
+      stormTarget = 1
+      goldenBoost = 0.14
+      activeEvent = { kind, timeLeft: STORM_DURATION }
+    }
+    else {
+      const rocks = planets.filter(p => p.type !== 'relic').slice(0, 24)
+      for (const body of rocks) {
+        randomizePlanet(body, false)
+        body.group.position.set(randomSpread(150), randomSpread(26), -(90 + Math.random() * 150))
+        body.speed = THREE.MathUtils.randFloat(18, 30)
+      }
+      activeEvent = { kind, timeLeft: BELT_DURATION }
+    }
+    emitEvent({ kind, phase: 'start', variant: activeEvent.variant })
+  }
+
+  function updateEvents(delta: number) {
+    for (let i = ships.length - 1; i >= 0; i--) {
+      const body = ships[i]
+      if (body.dying)
+        continue
+      moveShip(body, delta)
+      if (body.age >= body.life) {
+        removeShip(body)
+        if (body.kind === 'mother')
+          endEvent(false)
+      }
+    }
+    if (stormLevel !== stormTarget) {
+      stormLevel += Math.sign(stormTarget - stormLevel) * Math.min(Math.abs(stormTarget - stormLevel), delta * 0.6)
+      if (stormLevel === 0)
+        goldenBoost = 0
+      ;(scene.fog as THREE.FogExp2).color.copy(CALM_FOG).lerp(STORM_FOG, stormLevel)
+      skyMaterial.color.copy(CALM_SKY).lerp(STORM_SKY, stormLevel)
+    }
+    if (activeEvent) {
+      activeEvent.timeLeft -= delta
+      const squadronOver = activeEvent.kind === 'squadron' && !ships.some(ship => ship.kind === 'fighter')
+      if (squadronOver || (activeEvent.kind !== 'mother' && activeEvent.kind !== 'squadron' && activeEvent.timeLeft <= 0)
+        || (activeEvent.kind === 'squadron' && activeEvent.timeLeft <= 0)) {
+        endEvent()
+      }
+      return
+    }
+    if (!eventsEnabled)
+      return
+    eventClock -= delta
+    if (eventClock <= 0) {
+      const roll = Math.random()
+      startEvent(roll < 0.34
+        ? 'squadron'
+        : roll < 0.6
+          ? 'mother'
+          : roll < 0.82
+            ? 'storm'
+            : 'belt')
+    }
+  }
+
+  function shipHullList(): THREE.Object3D[] {
+    return ships.filter(ship => !ship.dying && ship.model.group.visible).flatMap(ship => ship.model.hulls)
+  }
+
+  function destroyShip(body: ShipBody, point: THREE.Vector3) {
+    body.dying = true
+    const mother = body.kind === 'mother'
+    const group = body.model.group
+    const radius = mother ? 30 : 4
+    const bursts = mother ? 14 : 1
+    let age = 0
+    let fired = 0
+    const wasMother = mother
+    if (wasMother)
+      endEvent(true)
+    spawnExplosion(point.clone(), 'relic', mother ? 14 : 8)
+    fxList.push({
+      update(delta) {
+        age += delta
+        while (fired < bursts && age >= fired * 0.14) {
+          fired++
+          const offset = new THREE.Vector3(randomSpread(radius), randomSpread(radius * 0.4), randomSpread(radius))
+          spawnExplosion(group.position.clone().add(offset), Math.random() < 0.5
+            ? 'relic'
+            : 'rock', mother ? 9 : 5)
+        }
+        group.scale.multiplyScalar(1 - delta * (mother ? 0.25 : 1.2))
+        if (age >= bursts * 0.14 + 0.2) {
+          if (mother)
+            spawnExplosion(group.position.clone(), 'golden', 18)
+          return false
+        }
+        return true
+      },
+      dispose() {
+        removeShip(body)
+      },
+    })
+  }
+
+  function hitShip(hit: THREE.Intersection): LaboratoryShotResult | null {
+    const body = shipOfHull.get(hit.object)
+    if (!body)
+      return null
+    spawnLaser(hit.point)
+    body.hp -= 1
+    body.flash = 1
+    const destroyed = body.hp <= 0
+    if (destroyed) {
+      destroyShip(body, hit.point)
+    }
+    else {
+      spawnExplosion(hit.point.clone(), 'rock', body.kind === 'mother'
+        ? 5
+        : 3)
+    }
+    return {
+      type: 'rock',
+      rewardMultiplier: 1,
+      chain: [],
+      ship: {
+        kind: body.kind,
+        variant: body.variant,
+        destroyed,
+        hullRatio: Math.max(0, body.hp / body.maxHp),
+      },
+    }
+  }
+
+  function onEvent(listener: ((event: LaboratoryEvent) => void) | null) {
+    eventListener = listener
+  }
+
+  function setEventsEnabled(enabled: boolean) {
+    eventsEnabled = enabled
+  }
+
+  function triggerEvent(kind: LaboratoryEventKind, variant?: MotherVariant) {
+    startEvent(kind, variant)
+  }
 
   const prefersReducedMotionQuery = typeof window !== 'undefined' && 'matchMedia' in window
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -504,9 +822,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     let type: AsteroidType = 'rock'
     if (roll < relicChance)
       type = 'relic'
-    else if (roll < relicChance + GOLDEN_CHANCE)
+    else if (roll < relicChance + GOLDEN_CHANCE + goldenBoost)
       type = 'golden'
-    else if (roll < relicChance + GOLDEN_CHANCE + VOLATILE_CHANCE)
+    else if (roll < relicChance + GOLDEN_CHANCE + goldenBoost + VOLATILE_CHANCE)
       type = 'volatile'
     const isRelic = type === 'relic'
     body.type = type
@@ -848,6 +1166,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       }
     }
 
+    updateEvents(delta)
     for (let i = fxList.length - 1; i >= 0; i--) {
       if (!fxList[i].update(delta)) {
         fxList[i].dispose()
@@ -870,6 +1189,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     raycaster.setFromCamera(pointer, camera)
     const objects = planets.map(p => p.core)
     const hits = raycaster.intersectObjects(objects, false)
+    const shipHit = raycaster.intersectObjects(shipHullList(), false)[0]
+    if (shipHit && (!hits.length || shipHit.distance < hits[0].distance))
+      return hitShip(shipHit)
     const targetPoint = hits.length
       ? hits[0].point.clone()
       : camera.position.clone().add(raycaster.ray.direction.clone().multiplyScalar(160))
@@ -921,6 +1243,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     pointer.set(ndcX, ndcY)
     raycaster.setFromCamera(pointer, camera)
     return raycaster.intersectObjects(planets.map(p => p.core), false).length > 0
+      || raycaster.intersectObjects(shipHullList(), false).length > 0
   }
 
   const nearestProjected = new THREE.Vector3()
@@ -1279,6 +1602,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
   function cleanup() {
     relicMarkerListener = null
+    eventListener = null
+    ships.slice().forEach(removeShip)
     fxList.forEach(fx => fx.dispose())
     fxList.length = 0
     cancelAnimationFrame(animationFrame)
@@ -1318,5 +1643,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     onRelicMarker,
     nuke,
     blackHole,
+    onEvent,
+    setEventsEnabled,
+    triggerEvent,
   }
 }

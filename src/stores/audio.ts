@@ -1,11 +1,13 @@
 import type { SfxId } from '~/data/sfx'
 import type { AudioSettings } from '~/type'
+import type { LabMood, LabScore } from '~/utils/laboratoryScore'
 import type { LabSfxKind, LabSfxOptions } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
 import type { SynthSfxKind } from '~/utils/synthSfx'
 import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
+import { startLabScore as startScore } from '~/utils/laboratoryScore'
 import { playLabSfx as playLab, startLabAmbient } from '~/utils/laboratorySfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
 import { isLootSfx, playSynthSfx as playSynth } from '~/utils/synthSfx'
@@ -330,6 +332,42 @@ export const useAudioStore = defineStore('audio', () => {
     stopLabAmbient = null
   }
 
+  let labScore: LabScore | null = null
+
+  /**
+   * Lance la bande originale adaptative du labo à la place de la musique de zone
+   * (sans effet si la musique est coupée).
+   */
+  function startLabScore() {
+    if (isServer || import.meta.env.VITEST || !isMusicEnabled.value || labScore)
+      return
+    const ctx = Howler.ctx
+    const destination = Howler.masterGain
+    if (!ctx || !destination || ctx.state !== 'running')
+      return
+    fadeOutMusic()
+    labScore = startScore(ctx, destination, musicVolume.value * 0.7, destination, sfxVolume.value * 0.8)
+  }
+
+  /** Change l'humeur de la bande originale du labo (effective à la mesure suivante). */
+  function setLabMood(mood: LabMood) {
+    labScore?.setMood(mood)
+  }
+
+  /** Arrête la bande originale du labo. */
+  function stopLabScore() {
+    labScore?.stop()
+    labScore = null
+  }
+
+  watch(musicVolume, (volume) => {
+    labScore?.setVolume(volume * 0.7)
+  })
+  watch(isMusicEnabled, (enabled) => {
+    if (!enabled)
+      stopLabScore()
+  })
+
   function stopSfx(id: SfxId, soundId?: number) {
     if (isServer)
       return
@@ -408,6 +446,9 @@ export const useAudioStore = defineStore('audio', () => {
     playSynthSfx,
     playLabSfx,
     startLabAmbience,
+    startLabScore,
+    setLabMood,
+    stopLabScore,
     stopLabAmbience,
     pauseMusic,
     resumeMusic,

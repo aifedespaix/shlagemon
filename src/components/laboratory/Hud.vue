@@ -7,6 +7,10 @@ interface LaboratoryHudProps {
   onTarget?: boolean
   /** Bonus armé pour le prochain tir. */
   bonus?: 'nuke' | 'hole' | null
+  /** Annonce d'événement affichée un instant. */
+  eventLabel?: string
+  /** Coque du vaisseau mère de 0 à 1 (null : aucun vaisseau mère). */
+  hullRatio?: number | null
   /** Taurus le plus proche : position écran (-1..1) et distance. */
   relicMarker?: { x: number, y: number, distance: number } | null
   /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
@@ -43,6 +47,8 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   ready: false,
   onTarget: false,
   bonus: null,
+  eventLabel: '',
+  hullRatio: null,
   relicMarker: null,
   frenzySeconds: 0,
   frenzyRatio: 0,
@@ -226,6 +232,24 @@ defineExpose({ updateAim })
       <span class="absolute left-1/2 top-full mt-1 whitespace-nowrap rounded bg-fuchsia-950/80 px-1.5 py-0.5 text-[11px] text-fuchsia-200 font-bold tracking-widest uppercase -translate-x-1/2">
         {{ t('components.panel.Laboratory.relicMarker', { distance: relicMarker.distance }) }}
       </span>
+    </div>
+
+    <div
+      v-if="eventLabel"
+      class="pointer-events-none absolute left-1/2 top-24 max-w-[90%] rounded-full bg-slate-950/70 px-4 py-1 text-center text-sm text-white font-bold tracking-widest uppercase -translate-x-1/2 motion-safe:animate-pulse"
+      role="status"
+    >
+      {{ eventLabel }}
+    </div>
+
+    <div
+      v-if="hullRatio !== null"
+      class="pointer-events-none absolute left-1/2 top-[7.5rem] flex flex-col items-center gap-0.5 -translate-x-1/2"
+    >
+      <span class="text-[11px] text-rose-200 font-bold tracking-widest uppercase">{{ t('components.panel.Laboratory.events.hull') }}</span>
+      <div class="h-2 w-48 overflow-hidden rounded-full bg-rose-300/20">
+        <div class="h-full rounded-full bg-rose-400 transition-[width] duration-150" :style="{ width: `${hullRatio * 100}%` }" />
+      </div>
     </div>
 
     <div
