@@ -23,12 +23,37 @@ Plongez dans un univers délirant peuplé de Shlagémons totalement barrés. Cap
   <img src="public/characters/prof-merdant/prof-merdant.png" alt="Prof Merdant" width="160" />
 </p>
 
+## Aperçu
+
+<p align="center">
+  <img src="public/screenshots/wide-combat.jpg" alt="Combat et capture d'un Shlagémon sauvage" width="49%" />
+  <img src="public/screenshots/wide-map.jpg" alt="Carte du monde et zones à explorer" width="49%" />
+</p>
+<p align="center">
+  <img src="public/screenshots/wide-detail.jpg" alt="Fiche détaillée d'un Shlagémon (thème sombre)" width="49%" />
+  <img src="public/screenshots/wide-village.jpg" alt="Un village et ses lieux (thème sombre)" width="49%" />
+</p>
+<p align="center">
+  <img src="public/screenshots/narrow-combat.jpg" alt="Combat sur mobile" width="23%" />
+  <img src="public/screenshots/narrow-map.jpg" alt="Carte sur mobile" width="23%" />
+  <img src="public/screenshots/narrow-dex.jpg" alt="Shlagédex sur mobile (thème sombre)" width="23%" />
+  <img src="public/screenshots/narrow-detail.jpg" alt="Fiche d'un Shlagémon sur mobile" width="23%" />
+</p>
+
 ## Concept
 
-Chaque Shlagémon dispose de statistiques qui lui sont propres et appartient à une poignée de types complètement improbables. Une interface minimaliste vous permet de choisir votre compagnon, de consulter le _Shlagedex_ et de lancer des combats acharnés.
-Un mini-jeu de réflexion « Tic Tac Toe » permet aussi de récolter quelques Shlagidolars.
+Chaque Shlagémon a ses propres statistiques et appartient à une poignée de types complètement improbables. On en croise 170, de zone sauvage en village, et chacun est à capturer, entraîner, faire évoluer et ranger dans le _Shlagédex_. Le jeu se joue autant au doigt sur mobile qu'à la souris sur grand écran, en clair comme en sombre.
 
 ## Fonctionnalités clés
+
+### Dans le jeu
+
+- **Combat et capture** : on tape pour attaquer, on affaiblit l'ennemi puis on lance une ball dont les chances dépendent de sa vie restante et de son niveau.
+- **Carte interactive** (Leaflet) : voyage entre les zones sauvages et les villages, fiche de zone avec progression, types à privilégier et Shlagémons à trouver.
+- **Rois, arènes et boss** pour passer d'une zone à la suivante, **Multi-EXP**, fatigue et auberge, élevage, dojo, poulailler et laboratoire d'expéditions.
+- **Villages** : boutique, auberge, Émmosüce, cybercafé avec ses mini-jeux de PC, casino, bourse, marché noir… et des personnages un peu trop bavards.
+- **Succès**, **loot boxes** et récompenses quotidiennes, **journal de notifications**.
+- **Quatre palettes de couleur** au choix, thèmes **clair** et **sombre**, jeu en **français** et en **anglais**.
 
 ### Stack technique
 
@@ -37,18 +62,8 @@ Un mini-jeu de réflexion « Tic Tac Toe » permet aussi de récolter quelques S
 - **UnoCSS** en mode _attributify_ pour un design mobile first et réactif sans feuilles de style dédiées.
 - **Auto-imports** des composants, stores et composables pour un code concis.
 - Routing **basé sur les fichiers** et génération statique grâce à `vite-ssg`.
-- Prêt pour le **PWA** (service worker, manifest, mode hors-ligne) et l'**internationalisation** via **Vue I18n**.
+- **PWA** installable (service worker, manifest avec captures, mode hors-ligne) et l'**internationalisation** via **Vue I18n**.
 - Tests unitaires (Vitest) et end‑to‑end (Cypress) intégrés.
-
-### Gameplay et interface
-
-- Système de combat et de capture avec gestion du _Shlagedex_ et des _Shlagidolar_.
-- Thèmes **clair** et **sombre** via les classes `dark:` (ex. `dark:bg-gray-800`).
-- **Carte interactive** construite avec **Leaflet** pour explorer le monde.
-- Composants découpés en unités réutilisables pour une interface accessible.
-- Mini-jeux : **Tic Tac Toe** (IA minimax), **Bataille navale**, **Puissance 4**, **Mastermind**, **Memory** et **Taquin**.
-- Chances de capture basées sur la vie restante et le niveau de l'ennemi.
-- Les œufs existent déjà dans le jeu mais ne sont pas encore obtenables.
 
 ## Installation
 
