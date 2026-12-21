@@ -1729,6 +1729,11 @@ components:
       fightsOffOff: 'Fights on: a Taurus can start the wave (click to turn them off)'
       shotBar: Next auto-shooter shot
       pureTotal: Pure Schlags
+      frenzy:
+        start: Frenzy fire! Hold to fire in bursts
+        hold: Hold to fire in bursts
+        active: Frenzy fire · {seconds} s
+        safe: Misses cost nothing
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

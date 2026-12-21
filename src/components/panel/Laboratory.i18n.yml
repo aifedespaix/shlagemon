@@ -36,6 +36,11 @@ fr:
   combo:
     label: '×{count}'
     bonus: 'Combo · Shlagpur ×{multiplier}'
+  frenzy:
+    start: Tir frénétique ! Reste appuyé pour tirer en rafale
+    hold: Reste appuyé pour tirer en rafale
+    active: 'Tir frénétique · {seconds} s'
+    safe: Aucun point perdu sur un raté
   researchBar:
     title: Recherche légendaire
     progress: 'Progression : {current}/{total}'
@@ -120,6 +125,11 @@ en:
   combo:
     label: '×{count}'
     bonus: 'Combo · ShlagPur ×{multiplier}'
+  frenzy:
+    start: Frenzy fire! Hold to fire in bursts
+    hold: Hold to fire in bursts
+    active: 'Frenzy fire · {seconds} s'
+    safe: Misses cost nothing
   researchBar:
     title: Legendary research
     progress: 'Progress: {current}/{total}'

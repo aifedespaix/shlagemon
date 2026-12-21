@@ -4,11 +4,31 @@ import type { AsteroidType } from '~/modules/three/laboratoryScene'
 export const COMBO_WINDOW_MS = 2500
 /** Après la fenêtre, le combo redescend d'un cran toutes les 400 ms au lieu de tomber à zéro. */
 export const COMBO_DECAY_STEP_MS = 400
-/** Un tir dans le vide retire ce nombre de points de combo. */
+/** Un tir dans le vide retire au moins ce nombre de points de combo. */
 export const COMBO_MISS_PENALTY = 10
+/** Part du combo perdue sur un raté quand le combo est haut : plus on monte, plus l'erreur coûte. */
+export const COMBO_MISS_RATIO = 0.25
 
-/** Multiplicateur de Shlagpur selon la longueur du combo : ×1, ×2 (5), ×3 (10), ×4 (20). */
+/** Points de combo perdus sur un tir dans le vide : 10 au minimum, un quart du combo au-delà de 40. */
+export function comboMissPenalty(combo: number): number {
+  return Math.max(COMBO_MISS_PENALTY, Math.ceil(combo * COMBO_MISS_RATIO))
+}
+
+/** Tir frénétique : durée, recharge avant de pouvoir le regagner, cadence de la rafale. */
+export const FRENZY_SECONDS = 6
+export const FRENZY_COOLDOWN_SECONDS = 40
+export const FRENZY_INTERVAL_MS = 90
+
+/** Multiplicateur de Shlagpur selon la longueur du combo : ×1, ×2 (5), ×3 (10), ×4 (20), puis ×5 (35) jusqu'à ×10 (100). */
 export function comboMultiplier(combo: number): number {
+  if (combo >= 100)
+    return 10
+  if (combo >= 75)
+    return 8
+  if (combo >= 50)
+    return 6
+  if (combo >= 35)
+    return 5
   if (combo >= 20)
     return 4
   if (combo >= 10)

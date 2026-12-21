@@ -1,4 +1,4 @@
-import { COMBO_DECAY_STEP_MS, COMBO_MISS_PENALTY, COMBO_WINDOW_MS, comboMultiplier, WAVE_DURATION_MS } from '~/utils/laboratoryRun'
+import { COMBO_DECAY_STEP_MS, COMBO_WINDOW_MS, comboMissPenalty, comboMultiplier, WAVE_DURATION_MS } from '~/utils/laboratoryRun'
 
 /**
  * Combo de tirs du laboratoire : chaque astéroïde détruit en moins de
@@ -41,7 +41,7 @@ export function useLaboratoryCombo() {
   }
 
   function registerMiss() {
-    combo.value = Math.max(0, combo.value - COMBO_MISS_PENALTY)
+    combo.value = Math.max(0, combo.value - comboMissPenalty(combo.value))
   }
 
   function tick(at = Date.now()) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { useLaboratoryCombo } from '~/composables/useLaboratoryRun'
-import { COMBO_DECAY_STEP_MS, COMBO_MISS_PENALTY, COMBO_WINDOW_MS } from '~/utils/laboratoryRun'
+import { COMBO_DECAY_STEP_MS, COMBO_MISS_PENALTY, COMBO_WINDOW_MS, comboMissPenalty, comboMultiplier } from '~/utils/laboratoryRun'
 
 describe('combo du laboratoire pendant un dialogue', () => {
   it('se fige pendant la pause et reprend intact', () => {
@@ -38,6 +38,21 @@ describe('combo du laboratoire pendant un dialogue', () => {
     expect(c.combo.value).toBe(14 - COMBO_MISS_PENALTY)
     c.registerMiss()
     expect(c.combo.value).toBe(0)
+  })
+
+  it('plus le combo est haut, plus un raté coûte', () => {
+    expect(comboMissPenalty(5)).toBe(10)
+    expect(comboMissPenalty(40)).toBe(10)
+    expect(comboMissPenalty(80)).toBe(20)
+    expect(comboMissPenalty(100)).toBe(25)
+    expect(comboMultiplier(34)).toBe(4)
+    expect(comboMultiplier(35)).toBe(5)
+    expect(comboMultiplier(100)).toBe(10)
+    const c = useLaboratoryCombo()
+    for (let i = 0; i < 100; i++)
+      c.registerKill(1_000 + i * 10)
+    c.registerMiss()
+    expect(c.combo.value).toBe(75)
   })
 
   it('sans gel, un très long silence finit à zéro', () => {

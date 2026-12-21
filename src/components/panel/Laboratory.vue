@@ -22,7 +22,7 @@ import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, autoAsteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, FRENZY_COOLDOWN_SECONDS, FRENZY_INTERVAL_MS, FRENZY_SECONDS, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 
@@ -238,10 +238,27 @@ watch(() => laboratory.fightsDisabled, (off) => {
     wave.stop()
 })
 
+/** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
+const frenzyLeft = ref(0)
+const frenzyCooldown = ref(0)
+const frenzyHeld = ref(false)
+const holding = ref(false)
+const frenzyActive = computed(() => frenzyLeft.value > 0)
+/** Dernier point visé (coordonnées normalisées) : le tireur auto l'évite. */
+let lastAimNdc: { x: number, y: number } | null = null
+
 const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   const at = Date.now()
   if (isResearchReady.value && !wave.active.value)
     readyActiveMs.value += 200
+  if (frenzyLeft.value > 0) {
+    frenzyLeft.value = Math.max(0, frenzyLeft.value - 0.2)
+    if (frenzyLeft.value === 0)
+      frenzyCooldown.value = FRENZY_COOLDOWN_SECONDS
+  }
+  else if (frenzyCooldown.value > 0) {
+    frenzyCooldown.value = Math.max(0, frenzyCooldown.value - 0.2)
+  }
   combo.tick(at)
   const outcome = wave.tick(at)
   if (outcome)
@@ -297,7 +314,7 @@ function fireAutoBomb() {
   const bomb = autoShooter.rollBomb()
   if (!bomb.hit)
     return
-  const kills = sceneHandle.autoBomb(bomb.count)
+  const kills = sceneHandle.autoBomb(bomb.count, lastAimNdc)
   if (kills.length)
     payAutoKills(kills, bomb.multiplier * bomb.critPower)
 }
@@ -315,7 +332,7 @@ function fireSurcharge() {
   const multiplier = autoShooter.multiplier
   if (!autoShooter.useSurcharge())
     return
-  const kills = sceneHandle.autoBomb(SURCHARGE_COUNT)
+  const kills = sceneHandle.autoBomb(SURCHARGE_COUNT, lastAimNdc)
   if (kills.length)
     payAutoKills(kills, multiplier * SURCHARGE_POWER)
 }
@@ -720,7 +737,6 @@ function resetAim() {
 
 /** Viseur sur une cible : point rouge. Dernier point visé gardé pour suivre les astéroïdes qui bougent sous un pointeur immobile. */
 const aimOnTarget = ref(false)
-let lastAimNdc: { x: number, y: number } | null = null
 
 function probeAim() {
   if (!sceneHandle || !lastAimNdc || !isInteractive.value) {
@@ -764,6 +780,8 @@ function onPointerMove(event: PointerEvent) {
 
 function onPointerLeave(event?: PointerEvent) {
   cursorHidden.value = false
+  if (!event || event.pointerType !== 'touch')
+    holding.value = false
   if (!event || event.pointerType !== 'touch') {
     lastAimNdc = null
     aimOnTarget.value = false
@@ -771,6 +789,33 @@ function onPointerLeave(event?: PointerEvent) {
   if (!event || event.pointerType !== 'touch')
     resetAim()
 }
+
+/** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
+
+function startFrenzy() {
+  if (frenzyLeft.value > 0 || frenzyCooldown.value > 0)
+    return
+  frenzyLeft.value = FRENZY_SECONDS
+  frenzyHeld.value = holding.value
+  toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
+}
+
+function stopHolding() {
+  holding.value = false
+}
+
+const { pause: pauseFrenzyFire, resume: resumeFrenzyFire } = useIntervalFn(() => {
+  if (!holding.value || !frenzyActive.value || !lastAimNdc || !isInteractive.value) {
+    return
+  }
+  frenzyHeld.value = true
+  fireManualShot(lastAimNdc.x, lastAimNdc.y)
+}, FRENZY_INTERVAL_MS, { immediate: false })
+resumeFrenzyFire()
+onBeforeUnmount(() => {
+  pauseFrenzyFire()
+  holding.value = false
+})
 
 function onPointerDown(event: PointerEvent) {
   if (!isInteractive.value || !sceneHandle || !rendererHost.value)
@@ -781,13 +826,22 @@ function onPointerDown(event: PointerEvent) {
   const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1)
   updatePointerAim(event)
   rememberAim(event)
+  holding.value = true
+  fireManualShot(ndcX, ndcY)
+}
+
+function fireManualShot(ndcX: number, ndcY: number) {
+  if (!isInteractive.value || !sceneHandle)
+    return
   audio.playSfx('laboratory-laser', {
     rate: randomPitch(1, 0.05),
   })
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (!result) {
-    combo.registerMiss()
-    autoShooter.manualMiss()
+    if (!frenzyActive.value) {
+      combo.registerMiss()
+      autoShooter.manualMiss()
+    }
     return
   }
   audio.playSfx('laboratory-explose-a', {
@@ -817,6 +871,8 @@ function onPointerDown(event: PointerEvent) {
       tryAdvanceResearchProgress(researchGain(kill.type, multiplier), false)
     }
   }
+  if (kills.some(kill => kill.type === 'golden'))
+    startFrenzy()
   wave.addKills(kills.length)
   const outcome = wave.tick()
   if (outcome) {
@@ -1129,6 +1185,8 @@ const ui = useUIStore()
         class="relative flex flex-1 overflow-hidden"
         :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'h-full', cursorHidden ? 'cursor-none' : '']"
         @pointerdown="onPointerDown"
+        @pointerup="stopHolding"
+        @pointercancel="stopHolding"
         @pointermove="onPointerMove"
         @pointerleave="onPointerLeave"
       >
@@ -1398,6 +1456,9 @@ const ui = useUIStore()
             :ready="isResearchReady"
             :fights-off="laboratory.fightsDisabled"
             :on-target="aimOnTarget"
+            :frenzy-seconds="Math.ceil(frenzyLeft)"
+            :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"
+            :frenzy-held="frenzyHeld"
             :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
             :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
             :reward="RESEARCH_POINT_REWARD"

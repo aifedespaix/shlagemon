@@ -55,7 +55,8 @@ interface LaboratorySceneHandle {
   probe: (ndcX: number, ndcY: number) => boolean
   /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
   setRelicSuppressed: (suppressed: boolean) => void
-  autoBomb: (count: number) => Array<{ type: AsteroidType, rewardMultiplier: number }>
+  /** `avoid` : point visé (coordonnées normalisées), les astéroïdes proches de ce point sont épargnés. */
+  autoBomb: (count: number, avoid?: { x: number, y: number } | null) => Array<{ type: AsteroidType, rewardMultiplier: number }>
 }
 
 export type AsteroidType = 'rock' | 'relic' | 'golden' | 'volatile'
@@ -656,9 +657,18 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     }
   }
 
-  function autoBomb(count: number): Array<{ type: AsteroidType, rewardMultiplier: number }> {
+  const AUTO_AVOID_RADIUS = 0.22
+  const projected = new THREE.Vector3()
+  function autoBomb(count: number, avoid?: { x: number, y: number } | null): Array<{ type: AsteroidType, rewardMultiplier: number }> {
     const targets = planets
-      .filter(p => isAutoTarget(p.type) && p.group.position.z < 0 && p.group.position.z > -260)
+      .filter((p) => {
+        if (!isAutoTarget(p.type) || p.group.position.z >= 0 || p.group.position.z <= -260)
+          return false
+        if (!avoid)
+          return true
+        projected.copy(p.group.position).project(camera)
+        return Math.hypot(projected.x - avoid.x, projected.y - avoid.y) > AUTO_AVOID_RADIUS
+      })
       .sort((a, b) => b.group.position.z - a.group.position.z)
       .slice(0, Math.max(0, count))
     const kills: Array<{ type: AsteroidType, rewardMultiplier: number }> = []

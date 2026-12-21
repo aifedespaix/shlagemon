@@ -5,6 +5,10 @@ interface LaboratoryHudProps {
   ready?: boolean
   /** Le viseur est sur un astéroïde : le point central devient rouge. */
   onTarget?: boolean
+  /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
+  frenzySeconds?: number
+  frenzyRatio?: number
+  frenzyHeld?: boolean
   /** Combats désactivés : la jauge pleine ne lance rien. */
   fightsOff?: boolean
   /** Secondes restantes du signal ouvert (0 : pas de signal ouvert). */
@@ -27,6 +31,9 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   threshold: 0,
   ready: false,
   onTarget: false,
+  frenzySeconds: 0,
+  frenzyRatio: 0,
+  frenzyHeld: false,
   fightsOff: false,
   signalSeconds: 0,
   signalReturnSeconds: 0,
@@ -174,8 +181,22 @@ defineExpose({ updateAim })
     </div>
 
     <div
+      v-if="frenzySeconds > 0"
+      class="absolute left-1/2 top-[7.5rem] flex flex-col items-center gap-1 text-cyan-100 -translate-x-1/2"
+      aria-live="polite"
+    >
+      <span class="text-sm font-bold tracking-widest uppercase" :class="frenzyHeld ? 'text-cyan-200' : 'text-amber-200 motion-safe:animate-pulse'">
+        {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.active', { seconds: frenzySeconds }) : t('components.panel.Laboratory.frenzy.hold') }}
+      </span>
+      <div class="h-1.5 w-40 overflow-hidden rounded-full bg-cyan-300/20">
+        <div class="h-full rounded-full bg-cyan-300" :style="{ width: `${frenzyRatio * 100}%` }" />
+      </div>
+      <span v-if="frenzyHeld" class="text-[11px] text-cyan-200/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
+    </div>
+
+    <div
       v-if="combo >= 2"
-      class="absolute bottom-6 left-1/2 flex flex-col items-center gap-1 text-cyan-50 -translate-x-1/2"
+      class="absolute bottom-[7.5rem] left-3 flex flex-col items-start gap-1 text-cyan-50 sm:bottom-16"
       aria-live="off"
     >
       <span class="text-2xl font-bold tabular-nums">{{ t('components.panel.Laboratory.combo.label', { count: combo }) }}</span>
