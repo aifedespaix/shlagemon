@@ -1728,6 +1728,7 @@ components:
       fightsOffOn: 'Fights off: no Taurus starts a fight (click to turn them on)'
       fightsOffOff: 'Fights on: a Taurus can start the wave (click to turn them off)'
       shotBar: Next auto-shooter shot
+      pureTotal: Pure Schlags
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

@@ -4,6 +4,7 @@ fr:
   hub: Accueil du labo
   fightsOff: Combats désactivés
   shotBar: Prochain tir du tireur
+  pureTotal: Schlags purs
   fightsOffOn: 'Combats désactivés : aucun Taurus ne lance de combat (cliquer pour les réactiver)'
   fightsOffOff: 'Combats activés : un Taurus peut lancer la vague (cliquer pour les désactiver)'
   fullscreen:
@@ -87,6 +88,7 @@ en:
   hub: Lab home
   fightsOff: Fights off
   shotBar: Next auto-shooter shot
+  pureTotal: Pure Schlags
   fightsOffOn: 'Fights off: no Taurus starts a fight (click to turn them on)'
   fightsOffOff: 'Fights on: a Taurus can start the wave (click to turn them off)'
   fullscreen:

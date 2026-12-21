@@ -1344,6 +1344,20 @@ const ui = useUIStore()
           <LaboratoryAutoShooter v-model="autoPanelOpen" />
 
           <div
+            v-if="isInteractive"
+            class="pointer-events-none absolute bottom-14 left-3 z-[80] flex items-center gap-2 rounded-xl bg-slate-950/80 px-3 py-1.5 text-slate-50 ring-1 ring-white/15 sm:bottom-3"
+            :aria-label="t('components.panel.Laboratory.pureTotal')"
+          >
+            <div class="i-carbon-diamond-outline text-violet-300" />
+            <span class="text-lg font-bold tabular-nums">{{ Math.floor(game.shlagpur).toLocaleString('fr-FR') }}</span>
+            <span
+              v-if="autoShooter.lastGain > 0"
+              :key="autoShotCount"
+              class="chain-pop text-sm text-amber-200 font-semibold tabular-nums"
+            >+{{ autoShooter.lastGain.toLocaleString('fr-FR') }}</span>
+          </div>
+
+          <div
             v-if="isInteractive && autoShooter.enabled && !wave.active.value"
             class="pointer-events-none absolute bottom-3 left-1/2 z-[80] w-[min(70%,24rem)] -translate-x-1/2"
             :aria-label="t('components.panel.Laboratory.shotBar')"
