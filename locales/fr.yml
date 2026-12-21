@@ -244,6 +244,9 @@ components:
         badge: Badge requis
       croa:
         empty: "Croa de l'espace : plus de balle adaptée, il lâche prise."
+      motion:
+        throw: Lancer !
+        hit: Tape !
     Shlagemon:
       ownedTooltip: Vous possédez déjà ce Shlagémon
       ownedRarity100Tooltip: Vous possédez ce Shlagémon en rareté 100
@@ -2210,6 +2213,19 @@ components:
       stop: Arrêter
       missing: Pas de musique
       musicOff: La musique est désactivée, activez-la plus haut pour écouter.
+    MotionSettings:
+      title: Mouvement du téléphone
+      label: Commandes au mouvement
+      description: Un coup de poignet net lance une Shlagéball ; secouer le téléphone fait attaquer, un coup par aller-retour. Actif seulement en combat, jamais pendant une fenêtre ouverte.
+      unsupported: Votre appareil ne fournit pas de capteur de mouvement.
+      denied: L'accès aux capteurs a été refusé. Autorisez-le dans les réglages du navigateur puis réessayez.
+      sensitivity: Sensibilité
+      sensitivityHint: Plus c'est haut, moins il faut bouger fort et plus la cadence des coups est rapide.
+      test: Zone de test
+      none: Bougez le téléphone pour voir l'intensité et le geste reconnu.
+      last:
+        throw: 'Dernier geste : lancer'
+        hit: 'Dernier geste : secousse ({n} coups)'
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

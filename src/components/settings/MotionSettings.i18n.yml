@@ -1,0 +1,26 @@
+fr:
+  title: Mouvement du téléphone
+  label: Commandes au mouvement
+  description: 'Un coup de poignet net lance une Shlagéball ; secouer le téléphone fait attaquer, un coup par aller-retour. Actif seulement en combat, jamais pendant une fenêtre ouverte.'
+  unsupported: Votre appareil ne fournit pas de capteur de mouvement.
+  denied: L'accès aux capteurs a été refusé. Autorisez-le dans les réglages du navigateur puis réessayez.
+  sensitivity: Sensibilité
+  sensitivityHint: Plus c'est haut, moins il faut bouger fort et plus la cadence des coups est rapide.
+  test: Zone de test
+  none: Bougez le téléphone pour voir l'intensité et le geste reconnu.
+  last:
+    throw: 'Dernier geste : lancer'
+    hit: 'Dernier geste : secousse ({n} coups)'
+en:
+  title: Phone motion
+  label: Motion controls
+  description: 'A sharp flick throws a Shlagéball; shaking the phone attacks, one hit per back-and-forth. Only active in fights, never while a window is open.'
+  unsupported: Your device has no motion sensor.
+  denied: Sensor access was refused. Allow it in the browser settings and try again.
+  sensitivity: Sensitivity
+  sensitivityHint: Higher means a lighter motion is enough and hits come faster.
+  test: Test area
+  none: Move the phone to see the intensity and the recognised gesture.
+  last:
+    throw: 'Last gesture: throw'
+    hit: 'Last gesture: shake ({n} hits)'

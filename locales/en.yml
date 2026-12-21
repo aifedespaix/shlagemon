@@ -240,6 +240,9 @@ components:
         badge: Badge needed
       croa:
         empty: 'Space Croak: no suitable ball left, it lets go.'
+      motion:
+        throw: Throw!
+        hit: Hit!
     Shlagemon:
       ownedTooltip: You already own this Shlagemon
       ownedRarity100Tooltip: You own this Shlagemon at rarity 100
@@ -2203,6 +2206,19 @@ components:
       stop: Stop
       missing: No music
       musicOff: Music is off, turn it on above to listen.
+    MotionSettings:
+      title: Phone motion
+      label: Motion controls
+      description: A sharp flick throws a Shlagéball; shaking the phone attacks, one hit per back-and-forth. Only active in fights, never while a window is open.
+      unsupported: Your device has no motion sensor.
+      denied: Sensor access was refused. Allow it in the browser settings and try again.
+      sensitivity: Sensitivity
+      sensitivityHint: Higher means a lighter motion is enough and hits come faster.
+      test: Test area
+      none: Move the phone to see the intensity and the recognised gesture.
+      last:
+        throw: 'Last gesture: throw'
+        hit: 'Last gesture: shake ({n} hits)'
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

@@ -2,6 +2,7 @@
 import type { Locale } from '~/constants/locales'
 import { storeToRefs } from 'pinia'
 import { availableLocales } from '~/constants/locales'
+import MotionSettings from './MotionSettings.vue'
 import SettingsGroup from './SettingsGroup.vue'
 import SettingsSegmented from './SettingsSegmented.vue'
 import SettingsToggle from './SettingsToggle.vue'
@@ -60,6 +61,7 @@ async function changeLanguage(value: string) {
         </UiButton>
       </div>
     </SettingsGroup>
+    <MotionSettings />
     <SettingsGroup :title="t('components.settings.UpdateRow.label')">
       <UpdateRow />
     </SettingsGroup>

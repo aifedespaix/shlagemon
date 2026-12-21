@@ -22,6 +22,11 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
    */
   const zoneTravelMode = ref<'full' | 'fast' | 'off'>('full')
 
+  /** Gestes au mouvement du téléphone (lancer = ball, secousse = attaque). Désactivé par défaut. */
+  const motionControls = ref(false)
+  /** Sensibilité des gestes, de 1 (peu) à 5 (très). */
+  const motionSensitivity = ref(3)
+
   function setAutoHideTooltips(value: boolean) {
     autoHideTooltips.value = value
   }
@@ -34,6 +39,8 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
     autoHideTooltips,
     reduceMotionOverride,
     zoneTravelMode,
+    motionControls,
+    motionSensitivity,
     setAutoHideTooltips,
     setReduceMotionOverride,
   }

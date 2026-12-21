@@ -300,6 +300,7 @@ declare module 'vue' {
     SettingsDataSection: typeof import('./components/settings/DataSection.vue')['default']
     SettingsDisplaySection: typeof import('./components/settings/DisplaySection.vue')['default']
     SettingsGeneralSection: typeof import('./components/settings/GeneralSection.vue')['default']
+    SettingsMotionSettings: typeof import('./components/settings/MotionSettings.vue')['default']
     SettingsSettingsGroup: typeof import('./components/settings/SettingsGroup.vue')['default']
     SettingsSettingsModal: typeof import('./components/settings/SettingsModal.vue')['default']
     SettingsSettingsPalette: typeof import('./components/settings/SettingsPalette.vue')['default']

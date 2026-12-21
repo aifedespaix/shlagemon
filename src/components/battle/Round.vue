@@ -14,6 +14,7 @@ import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 import { enemyKitEffects } from '~/utils/enemyKit'
 import { isFachHour } from '~/utils/fachHour'
+import { HAPTIC, vibrate } from '~/utils/haptics'
 import { implantCritChance } from '~/utils/implants'
 import { hasShiny } from '~/utils/shiny'
 
@@ -640,6 +641,44 @@ function onMouseLeave() {
 const { start: resetCursorClicked } = useTimeoutFn(() => (cursorClicked.value = false), 120, { immediate: false })
 
 const enemyArea = ref<HTMLElement | null>(null)
+
+/**
+ * Gestes au mouvement du téléphone (réglage Paramètres) : un lancer jette la ball,
+ * chaque aller-retour d'une secousse frappe (sans le throttle du doigt : la cadence suit le poignet). Mêmes actions que les boutons : la capture garde ses
+ * verrous et son cooldown, la frappe passe par l'attaque manuelle.
+ */
+const accessibility = useAccessibilityStore()
+const motionFlash = ref<'throw' | 'hit' | null>(null)
+let motionFlashTimer: ReturnType<typeof setTimeout> | undefined
+onBeforeUnmount(() => clearTimeout(motionFlashTimer))
+function flashMotion(kind: 'throw' | 'hit') {
+  motionFlash.value = kind
+  vibrate(kind === 'throw'
+    ? HAPTIC.commit
+    : 12)
+  clearTimeout(motionFlashTimer)
+  motionFlashTimer = setTimeout(() => (motionFlash.value = null), 900)
+}
+function onMotionGesture(kind: 'throw' | 'hit') {
+  if (kind === 'throw') {
+    if (!showCapture.value || capturing.value || playerHp.value <= 0 || enemyHp.value <= 0)
+      return
+    flashMotion('throw')
+    captureRef.value?.open()
+    return
+  }
+  if (!canClickAttack.value || capturing.value || !enemyArea.value)
+    return
+  const rect = enemyArea.value.getBoundingClientRect()
+  flashMotion('hit')
+  performClickAttack(rect.width / 2, rect.height / 2)
+}
+useMotionGestures({
+  enabled: () => accessibility.motionControls,
+  sensitivity: () => accessibility.motionSensitivity,
+  onGesture: onMotionGesture,
+})
+
 const sceneEl = ref<HTMLElement | null>(null)
 /** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
 const shortcutEl = ref<HTMLElement | null>(null)
@@ -795,6 +834,16 @@ function onClick(e: MouseEvent) {
           :reaction="playerReaction"
           :reaction-key="playerReactionKey"
         />
+      </div>
+
+      <div
+        v-if="accessibility.motionControls"
+        class="pointer-events-none absolute left-1/2 top-1 z-30 flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold transition-opacity -translate-x-1/2"
+        :class="motionFlash ? 'bg-brand text-white opacity-100' : 'bg-black/30 text-white/80 opacity-60'"
+        aria-hidden="true"
+      >
+        <div class="i-carbon-mobile" />
+        <span v-if="motionFlash">{{ t(`components.battle.Round.motion.${motionFlash}`) }}</span>
       </div>
 
       <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">

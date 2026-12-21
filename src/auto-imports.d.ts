@@ -91,6 +91,8 @@ declare global {
   const isActivityPanel: typeof import('./stores/mainPanel').isActivityPanel
   const isDark: typeof import('./composables/dark').isDark
   const isDefined: typeof import('@vueuse/core').isDefined
+  const isModalOpen: typeof import('./composables/useMotionGestures').isModalOpen
+  const isMotionSupported: typeof import('./composables/useMotionGestures').isMotionSupported
   const isProxy: typeof import('vue').isProxy
   const isReactive: typeof import('vue').isReactive
   const isReadonly: typeof import('vue').isReadonly
@@ -150,6 +152,7 @@ declare global {
   const refManualReset: typeof import('@vueuse/core').refManualReset
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
+  const requestMotionPermission: typeof import('./composables/useMotionGestures').requestMotionPermission
   const resolveComponent: typeof import('vue').resolveComponent
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
@@ -368,6 +371,7 @@ declare global {
   const useMiniGameStore: typeof import('./stores/miniGame').useMiniGameStore
   const useMobileTabStore: typeof import('./stores/mobileTab').useMobileTabStore
   const useModel: typeof import('vue').useModel
+  const useMotionGestures: typeof import('./composables/useMotionGestures').useMotionGestures
   const useMounted: typeof import('@vueuse/core').useMounted
   const useMouse: typeof import('@vueuse/core').useMouse
   const useMouseInElement: typeof import('@vueuse/core').useMouseInElement
@@ -816,6 +820,8 @@ declare module 'vue' {
     readonly isActivityPanel: UnwrapRef<typeof import('./stores/mainPanel')['isActivityPanel']>
     readonly isDark: UnwrapRef<typeof import('./composables/dark')['isDark']>
     readonly isDefined: UnwrapRef<typeof import('@vueuse/core')['isDefined']>
+    readonly isModalOpen: UnwrapRef<typeof import('./composables/useMotionGestures')['isModalOpen']>
+    readonly isMotionSupported: UnwrapRef<typeof import('./composables/useMotionGestures')['isMotionSupported']>
     readonly isProxy: UnwrapRef<typeof import('vue')['isProxy']>
     readonly isReactive: UnwrapRef<typeof import('vue')['isReactive']>
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
@@ -875,6 +881,7 @@ declare module 'vue' {
     readonly refManualReset: UnwrapRef<typeof import('@vueuse/core')['refManualReset']>
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
+    readonly requestMotionPermission: UnwrapRef<typeof import('./composables/useMotionGestures')['requestMotionPermission']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
@@ -1093,6 +1100,7 @@ declare module 'vue' {
     readonly useMiniGameStore: UnwrapRef<typeof import('./stores/miniGame')['useMiniGameStore']>
     readonly useMobileTabStore: UnwrapRef<typeof import('./stores/mobileTab')['useMobileTabStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
+    readonly useMotionGestures: UnwrapRef<typeof import('./composables/useMotionGestures')['useMotionGestures']>
     readonly useMounted: UnwrapRef<typeof import('@vueuse/core')['useMounted']>
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
     readonly useMouseInElement: UnwrapRef<typeof import('@vueuse/core')['useMouseInElement']>
