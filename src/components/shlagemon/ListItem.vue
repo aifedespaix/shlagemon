@@ -257,7 +257,7 @@ const chips = computed<StateChip[]>(() => {
     out.push({
       state: 'new',
       label: t(`${k}.new`),
-      text: t(`${k}.new`),
+      icon: 'i-mdi:creation',
     })
   }
   if (isMultiExp.value) {
@@ -286,6 +286,13 @@ const chips = computed<StateChip[]>(() => {
       state: 'tired',
       label: t(`${k}.exhausted`),
       icon: 'i-mdi:sleep-off',
+    })
+  }
+  if (_props.mon.rarityFollowsLevel) {
+    out.push({
+      state: 'odor',
+      label: t(`${k}.odorElixir`),
+      icon: odorElixir.icon,
     })
   }
   return out
@@ -325,7 +332,16 @@ function onActivate() {
     >
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
-    <template #left>
+    <div class="flex items-center gap-1">
+      <!-- Case de sélection du principal : colonne à part, toujours au même endroit -->
+      <UiCheckBox
+        v-if="showCheckbox"
+        class="mr-1 shrink-0 scale-90"
+        :model-value="isActive"
+        :disabled="locked || disabled"
+        @update:model-value="onActivate"
+        @click.stop
+      />
       <div class="relative mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-0.5 dark:bg-white/5">
         <ShlagemonImage
           :id="mon.base.id"
@@ -344,55 +360,36 @@ function onActivate() {
           <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
         </span>
       </div>
-    </template>
-    <div class="min-w-0 flex flex-1 flex-col gap-1 leading-tight">
-      <div class="flex items-center gap-1 text-[15px] font-semibold">
-        <span class="truncate">{{ t(mon.base.name) }}</span>
-        <ShlagemonStateChips :chips="chips" />
-        <span
-          v-if="mon.rarityFollowsLevel"
-          v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
-          class="shrink-0"
-          :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
-        >
-          <div class="inline-block align-middle text-base" :class="[odorElixir.icon, odorElixir.iconClass]" />
-        </span>
-      </div>
-      <MultiExpLevelGap v-if="showLineage" :mon="mon" />
-      <div class="min-w-0 flex items-center gap-1 overflow-hidden">
-        <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
-        <ShlagemonTypeIcon
-          v-for="type in mon.base.types"
-          :key="type.id"
-          :value="type"
-        />
-        <!-- Équipement, Multi-EXP, implants : à la suite des types -->
-        <span
-          v-if="item || implants"
-          class="ml-0.5 flex shrink-0 items-center gap-1"
-        >
-          <InventoryWearableItemIcon v-if="item" :item="item!" class="h-4 w-4" />
+      <div class="min-w-0 flex flex-1 flex-col gap-1 leading-tight">
+        <div class="truncate text-left text-[15px] font-semibold">
+          {{ t(mon.base.name) }}
+        </div>
+        <MultiExpLevelGap v-if="showLineage" :mon="mon" />
+        <div class="min-w-0 flex items-center gap-1 overflow-hidden">
+          <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
+          <ShlagemonTypeIcon
+            v-for="type in mon.base.types"
+            :key="type.id"
+            :value="type"
+          />
+          <!-- Équipement, Multi-EXP, implants : à la suite des types -->
           <span
-            v-if="implants"
-            v-tooltip="t('components.shlagemon.ListItem.implants', { n: implants })"
-            class="flex items-center text-[11px] text-sky-600 font-bold leading-none dark:text-sky-300"
-            :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
+            v-if="item || implants"
+            class="ml-0.5 flex shrink-0 items-center gap-1"
           >
-            <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ formatCompact(implants, locale) }}
+            <InventoryWearableItemIcon v-if="item" :item="item!" class="h-4 w-4" />
+            <span
+              v-if="implants"
+              v-tooltip="t('components.shlagemon.ListItem.implants', { n: implants })"
+              class="flex items-center text-[11px] text-sky-600 font-bold leading-none dark:text-sky-300"
+              :aria-label="t('components.shlagemon.ListItem.implants', { n: implants })"
+            >
+              <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ formatCompact(implants, locale) }}
+            </span>
           </span>
-        </span>
+        </div>
       </div>
-    </div>
-    <template #right>
-      <div class="ml-1 flex items-center gap-2">
-        <UiCheckBox
-          v-if="showCheckbox"
-          class="scale-90"
-          :model-value="isActive"
-          :disabled="locked || disabled"
-          @update:model-value="onActivate"
-          @click.stop
-        />
+      <div class="ml-1 flex shrink-0 items-center gap-2">
         <div class="flex flex-col items-end gap-1">
           <div class="text-[17px] font-extrabold leading-none">
             <span class="mr-0.5 text-[10px] text-gray-500 font-bold uppercase dark:text-gray-400">{{ t('components.shlagemon.ListItem.levelShort') }}</span>{{ formatCompact(mon.lvl, locale) }}
@@ -406,7 +403,9 @@ function onActivate() {
           <span v-else v-tooltip="metric.exact ?? ''" class="max-w-full truncate text-[11px] text-gray-500 font-semibold leading-4 tabular-nums dark:text-gray-400">{{ metric.text }}</span>
         </div>
       </div>
-    </template>
+    </div>
+    <!-- Emplacements fixes : chaque état garde sa place, quel que soit le nom -->
+    <ShlagemonStateChips :chips="chips" class="mt-1 w-full justify-end" />
   </UiListItem>
 
   <!-- GRILLE : une tuile par Shlagémon -->
@@ -436,10 +435,10 @@ function onActivate() {
         class="h-full w-full object-contain transition-opacity"
       />
       <div class="pointer-events-none absolute inset-x-1 top-1 flex items-start justify-between gap-1">
-        <span class="shrink-0 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
-          {{ t('components.shlagemon.ListItem.levelShort') }} {{ formatCompact(mon.lvl, locale) }}
-        </span>
-        <span class="pointer-events-auto min-w-0 flex flex-wrap items-center justify-end gap-1">
+        <span class="pointer-events-auto flex items-center gap-1">
+          <span class="shrink-0 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 dark:border-gray-700 dark:bg-gray-900">
+            {{ t('components.shlagemon.ListItem.levelShort') }} {{ formatCompact(mon.lvl, locale) }}
+          </span>
           <UiCheckBox
             v-if="showCheckbox"
             class="scale-90"
@@ -448,23 +447,14 @@ function onActivate() {
             @update:model-value="onActivate"
             @click.stop
           />
-          <span
-            v-if="mon.isShiny"
-            class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
-            :class="mon.isUltra ? '' : 'text-yellow-500'"
-            :aria-label="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
-          >
-            <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
-          </span>
-          <ShlagemonStateChips :chips="chips" class="flex-wrap justify-end" />
-          <span
-            v-if="mon.rarityFollowsLevel"
-            v-tooltip="t('components.shlagemon.ListItem.odorElixir')"
-            class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
-            :aria-label="t('components.shlagemon.ListItem.odorElixirLabel')"
-          >
-            <div :class="[odorElixir.icon, odorElixir.iconClass]" />
-          </span>
+        </span>
+        <span
+          v-if="mon.isShiny"
+          class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
+          :class="mon.isUltra ? '' : 'text-yellow-500'"
+          :aria-label="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
+        >
+          <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
         </span>
       </div>
       <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute bottom-1 right-1" />
@@ -487,8 +477,6 @@ function onActivate() {
         :key="type.id"
         :value="type"
       />
-    </div>
-    <div v-if="item || implants" class="flex items-center justify-center gap-1.5">
       <InventoryWearableItemIcon v-if="item" :item="item!" class="h-4 w-4" />
       <span
         v-if="implants"
@@ -499,6 +487,8 @@ function onActivate() {
         <span class="i-mdi:cog h-3.5 w-3.5" aria-hidden="true" />{{ formatCompact(implants, locale) }}
       </span>
     </div>
+    <!-- Rangée fixe : les emplacements ne bougent ni avec la case cochée ni avec le nombre d'états -->
+    <ShlagemonStateChips :chips="chips" compact />
     <div
       class="pointer-events-none absolute bottom-1.5 left-2 right-2 h-1 overflow-hidden rounded-full bg-violet-500/20 dark:bg-white/15"
       role="progressbar"

@@ -15,7 +15,7 @@ fr:
     exhausted: Épuisé
     remaining: Reste {time}
     ready: Terminé, à récupérer
-  favorite: Favori (jamais rangé en Terminé)
+  favorite: Favori
   exhausted: Épuisé (attaque ÷10, plus d'XP multi-EXP)
   xp: Expérience
   shiny: Shiny
@@ -41,7 +41,7 @@ en:
     exhausted: Exhausted
     remaining: '{time} left'
     ready: Done, ready to collect
-  favorite: Favorite (never put away as Finished)
+  favorite: Favorite
   exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
   xp: Experience
   shiny: Shiny

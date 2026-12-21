@@ -105,10 +105,10 @@ const stubs = {
   TransitionGroup: { template: '<div><slot /></div>' },
 }
 
-/** The header now holds other buttons (sorting…): target the Multi Exp one by its icon. */
+/** The header now holds other buttons (sorting…): target the Multi Exp one by its icon, not the cards (their fixed slots show it too). */
 function findMultiExpButton(wrapper: ReturnType<typeof mount>) {
   const iconClass = String(multiExp.icon).split(' ')[0]
-  return wrapper.findAll('button').find(b => b.find(`span[class~="${iconClass}"]`).exists())
+  return wrapper.findAll('button').find(b => b.attributes('role') !== 'option' && b.find(`span[class~="${iconClass}"]`).exists())
 }
 
 describe('shlagemon List Multi Exp button', () => {

@@ -2515,7 +2515,7 @@ components:
         exhausted: Épuisé
         remaining: Reste {time}
         ready: Terminé, à récupérer
-      favorite: Favori (jamais rangé en Terminé)
+      favorite: Favori
     Stats:
       view: Voir la statistique
     XpBar:

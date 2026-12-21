@@ -2508,7 +2508,7 @@ components:
         exhausted: Exhausted
         remaining: '{time} left'
         ready: Done, ready to collect
-      favorite: Favorite (never put away as Finished)
+      favorite: Favorite
     Stats:
       view: View statistic
     XpBar:
