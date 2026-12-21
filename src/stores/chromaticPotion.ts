@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { useAudioStore } from './audio'
 import { useInventoryStore } from './inventory'
 import { useItemUsageStore } from './itemUsage'
 import { useShlagedexStore } from './shlagedex'
@@ -14,6 +15,7 @@ export const useChromaticPotionStore = defineStore('chromaticPotion', () => {
   const dex = useShlagedexStore()
   const inventory = useInventoryStore()
   const usage = useItemUsageStore()
+  const audio = useAudioStore()
 
   const availableMons = computed(() => dex.shlagemons)
 
@@ -39,6 +41,9 @@ export const useChromaticPotionStore = defineStore('chromaticPotion', () => {
     const key = newState
       ? 'stores.chromaticPotion.toast.shiny'
       : 'stores.chromaticPotion.toast.normal'
+    // Retour audio : le même arpège scintillant qu'une capture de shiny.
+    if (newState)
+      audio.playSynthSfx('capShiny')
     toast.success(i18n.global.t(key, { name }), { category: 'shlagemon', level: 1 })
     close()
     return true
