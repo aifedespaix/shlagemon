@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resistanceMilestones } from '~/data/resistance'
+import { BELT_BASE_CAP, resistanceMilestones } from '~/data/resistance'
 import { allShlagemons } from '~/data/shlagemons'
 
 /**
@@ -20,6 +20,10 @@ function perkLabel(m: (typeof resistanceMilestones)[number]) {
       return t(`${k}.perk.masterDiscount`, { pct: p.pct })
     case 'masterBalls':
       return t(`${k}.perk.masterBalls`, { qty: p.qty })
+    case 'beltCap': {
+      const rank = resistanceMilestones.filter(x => x.perk.kind === 'beltCap' && x.count <= m.count).length
+      return t(`${k}.perk.beltCap`, { n: BELT_BASE_CAP + rank })
+    }
     default:
       return t(`${k}.perk.${p.kind}`)
   }
@@ -34,7 +38,7 @@ function perkLabel(m: (typeof resistanceMilestones)[number]) {
           <b>{{ t(`${k}.rank.r${resistance.rank}`) }}</b>
           <span class="text-xs opacity-70">{{ t(`${k}.count`, { n: resistance.maxedCount, total: allShlagemons.length }) }}</span>
         </div>
-        <span v-if="resistance.next" class="text-xs opacity-70">{{ t(`${k}.next`, { n: resistance.next.count }) }}</span>
+        <span v-if="resistance.next" class="text-xs opacity-70">{{ t(`${k}.next`, { n: resistance.next.count, missing: resistance.next.count - resistance.maxedCount }) }}</span>
       </div>
       <p class="text-xs opacity-70">
         {{ t(`${k}.intro`) }}

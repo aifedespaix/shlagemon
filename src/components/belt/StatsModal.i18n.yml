@@ -5,7 +5,12 @@ fr:
   levels: Niveaux
   perLevel: '+{n} point de chance par niveau.'
   maxed: Niveau maximal atteint.
-  capped: 'Plafond actuel : niveau {cap} (de base {base}). Les paliers de Résistance relèvent ce plafond.'
+  stepTitle: Prochaine étape
+  stepOpen: 'Niveau {n} disponible : {price} Schlags purs.'
+  stepBlocked: 'Ceinture bloquée au niveau {n}'
+  stepBlockedText: 'Pour le niveau {next} : {need} Shlagémons maxés. Il t''en manque {missing}.'
+  maxedHint: '« Maxé » = niveau 200 et rareté 200. Tu en as {have}.'
+  stepMax: Ceinture au maximum
   effect: Effet sur la Master Shlagéball
   without: Sans
   with: Avec
@@ -15,7 +20,7 @@ fr:
     ultra: Ultra shiny, 1 PV
   rule: Chance totale d'un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.
   rank: Résistance
-  nextMilestone: 'Prochain palier : {have}/{n} maxés'
+  nextMilestone: 'Prochain palier : {n} maxés (encore {missing})'
   allMilestones: Tous les paliers atteints.
   stock: Master en stock
   stockText: Seule balle qui capture au-dessus du niveau 150.
@@ -24,7 +29,7 @@ fr:
   tenacity: Ténacité
   tenacityText: 'Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu''à +{max} points. Remis à zéro à la capture ou au changement d''ennemi.'
   specs: Spécialisation
-  specLocked: 'Se débloque au niveau {n} de la ceinture : choisis une branche.'
+  specLocked: 'Il faut la ceinture niveau {n} (elle est au niveau {level}).'
   specRank: 'Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.'
   specRankMax: Rang maximal.
   specFree: Premier choix gratuit.
@@ -47,7 +52,12 @@ en:
   levels: Levels
   perLevel: '+{n} chance point per level.'
   maxed: Maximum level reached.
-  capped: 'Current cap: level {cap} (base {base}). Resistance milestones raise it.'
+  stepTitle: Next step
+  stepOpen: 'Level {n} available: {price} pure Schlags.'
+  stepBlocked: 'Belt blocked at level {n}'
+  stepBlockedText: 'For level {next}: {need} maxed Shlagemons. You are {missing} short.'
+  maxedHint: '"Maxed" = level 200 and rarity 200. You have {have}.'
+  stepMax: Belt at maximum
   effect: Effect on the Master Shlageball
   without: Without
   with: With
@@ -57,7 +67,7 @@ en:
     ultra: Ultra shiny, 1 HP
   rule: Total chance of one Master throw against a 200/200 anomaly, capped at 25%.
   rank: Resistance
-  nextMilestone: 'Next milestone: {have}/{n} maxed'
+  nextMilestone: 'Next milestone: {n} maxed ({missing} to go)'
   allMilestones: All milestones reached.
   stock: Master in stock
   stockText: The only ball that captures above level 150.
@@ -66,7 +76,7 @@ en:
   tenacity: Tenacity
   tenacityText: 'Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.'
   specs: Specialization
-  specLocked: 'Unlocks at belt level {n}: pick a branch.'
+  specLocked: 'Needs belt level {n} (it is level {level}).'
   specRank: 'Rank {rank} of 2. Rank 2 comes at level {n}.'
   specRankMax: Maximum rank.
   specFree: First choice is free.

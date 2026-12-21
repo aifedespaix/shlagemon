@@ -4183,7 +4183,7 @@ components:
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
-      next: 'Next milestone: {n}'
+      next: 'Next milestone: {n} maxed ({missing} to go)'
       intro: One milestone for every ten "maxed" Shlagemons (level 200 and rarity 200). Each gives a box and a small edge toward completing the Shlagedex.
       rank:
         r0: Sympathizer
@@ -4200,7 +4200,7 @@ components:
         legendary: Legendary box
       perk:
         shlagpur: +{pct}% Pure Schlags from fights
-        beltCap: 'Belt: one more level'
+        beltCap: 'Belt: cap level {n}'
         masterDiscount: Master {pct}% cheaper
         masterBalls: '{qty} Master Shlagéballs given'
         ultra: Ultra shinies appear more often
@@ -4819,7 +4819,12 @@ components:
       levels: Levels
       perLevel: +{n} chance point per level.
       maxed: Maximum level reached.
-      capped: 'Current cap: level {cap} (base {base}). Resistance milestones raise it.'
+      stepTitle: Next step
+      stepOpen: 'Level {n} available: {price} pure Schlags.'
+      stepBlocked: 'Belt blocked at level {n}'
+      stepBlockedText: 'For level {next}: {need} maxed Shlagemons. You are {missing} short.'
+      maxedHint: '"Maxed" = level 200 and rarity 200. You have {have}.'
+      stepMax: Belt at maximum
       effect: Effect on the Master Shlageball
       without: Without
       with: With
@@ -4829,7 +4834,7 @@ components:
         ultra: Ultra shiny, 1 HP
       rule: Total chance of one Master throw against a 200/200 anomaly, capped at 25%.
       rank: Resistance
-      nextMilestone: 'Next milestone: {have}/{n} maxed'
+      nextMilestone: 'Next milestone: {n} maxed ({missing} to go)'
       allMilestones: All milestones reached.
       stock: Master in stock
       stockText: The only ball that captures above level 150.
@@ -4838,7 +4843,7 @@ components:
       tenacity: Tenacity
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.
       specs: Specialization
-      specLocked: 'Unlocks at belt level {n}: pick a branch.'
+      specLocked: 'Needs belt level {n} (it is level {level}).'
       specRank: Rank {rank} of 2. Rank 2 comes at level {n}.
       specRankMax: Maximum rank.
       specFree: First choice is free.

@@ -4190,7 +4190,7 @@ components:
     Resistance:
       title: La Résistance Shlag
       count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
-      next: 'Prochain palier : {n}'
+      next: 'Prochain palier : {n} maxés (encore {missing})'
       intro: Un palier tous les dix Shlagémons « maxés » (niveau 200 et rareté 200). Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
       rank:
         r0: Sympathisant
@@ -4207,7 +4207,7 @@ components:
         legendary: Boîte légendaire
       perk:
         shlagpur: +{pct} % de Schlags purs au combat
-        beltCap: 'Ceinture : un niveau de plus'
+        beltCap: 'Ceinture : plafond niveau {n}'
         masterDiscount: Master moins chère de {pct} %
         masterBalls: '{qty} Master Shlagéballs offertes'
         ultra: Les ultra shiny apparaissent plus souvent
@@ -4826,7 +4826,12 @@ components:
       levels: Niveaux
       perLevel: +{n} point de chance par niveau.
       maxed: Niveau maximal atteint.
-      capped: 'Plafond actuel : niveau {cap} (de base {base}). Les paliers de Résistance relèvent ce plafond.'
+      stepTitle: Prochaine étape
+      stepOpen: 'Niveau {n} disponible : {price} Schlags purs.'
+      stepBlocked: 'Ceinture bloquée au niveau {n}'
+      stepBlockedText: 'Pour le niveau {next} : {need} Shlagémons maxés. Il t''en manque {missing}.'
+      maxedHint: '« Maxé » = niveau 200 et rareté 200. Tu en as {have}.'
+      stepMax: Ceinture au maximum
       effect: Effet sur la Master Shlagéball
       without: Sans
       with: Avec
@@ -4836,7 +4841,7 @@ components:
         ultra: Ultra shiny, 1 PV
       rule: Chance totale d'un lancer de Master contre une anomalie 200/200, plafonnée à 25 %.
       rank: Résistance
-      nextMilestone: 'Prochain palier : {have}/{n} maxés'
+      nextMilestone: 'Prochain palier : {n} maxés (encore {missing})'
       allMilestones: Tous les paliers atteints.
       stock: Master en stock
       stockText: Seule balle qui capture au-dessus du niveau 150.
@@ -4845,7 +4850,7 @@ components:
       tenacity: Ténacité
       tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi.
       specs: Spécialisation
-      specLocked: 'Se débloque au niveau {n} de la ceinture : choisis une branche.'
+      specLocked: 'Il faut la ceinture niveau {n} (elle est au niveau {level}).'
       specRank: Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.
       specRankMax: Rang maximal.
       specFree: Premier choix gratuit.

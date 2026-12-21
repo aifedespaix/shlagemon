@@ -1,7 +1,7 @@
 fr:
   title: La Résistance Shlag
   count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
-  next: 'Prochain palier : {n}'
+  next: 'Prochain palier : {n} maxés (encore {missing})'
   intro: Un palier tous les dix Shlagémons « maxés » (niveau 200 et rareté 200). Chacun donne une boîte et un petit avantage pour finir le Shlagédex.
   rank:
     r0: Sympathisant
@@ -25,7 +25,7 @@ fr:
     minRarity: 'Rareté minimale : {n}'
   perk:
     shlagpur: '+{pct} % de Schlags purs au combat'
-    beltCap: 'Ceinture : un niveau de plus'
+    beltCap: 'Ceinture : plafond niveau {n}'
     masterDiscount: 'Master moins chère de {pct} %'
     masterBalls: '{qty} Master Shlagéballs offertes'
     ultra: Les ultra shiny apparaissent plus souvent
@@ -33,7 +33,7 @@ fr:
 en:
   title: The Shlag Resistance
   count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
-  next: 'Next milestone: {n}'
+  next: 'Next milestone: {n} maxed ({missing} to go)'
   intro: One milestone for every ten "maxed" Shlagemons (level 200 and rarity 200). Each gives a box and a small edge toward completing the Shlagedex.
   rank:
     r0: Sympathizer
@@ -57,7 +57,7 @@ en:
     minRarity: 'Minimum rarity: {n}'
   perk:
     shlagpur: '+{pct}% Pure Schlags from fights'
-    beltCap: 'Belt: one more level'
+    beltCap: 'Belt: cap level {n}'
     masterDiscount: 'Master {pct}% cheaper'
     masterBalls: '{qty} Master Shlagéballs given'
     ultra: Ultra shinies appear more often

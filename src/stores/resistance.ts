@@ -84,6 +84,8 @@ export const useResistanceStore = defineStore('resistance', () => {
   /** Nombre de paliers « ultra shiny » atteints (chaque palier rend l'apparition plus fréquente). */
   const ultraSteps = computed(() => perks('ultra').length)
   const beltCap = computed(() => Math.min(BELT_MAX_LEVEL, BELT_BASE_CAP + perks('beltCap').length))
+  /** Prochain palier qui relève le plafond de la ceinture (nombre de maxés requis), ou `null`. */
+  const nextCapAt = computed(() => resistanceMilestones.find(m => m.perk.kind === 'beltCap' && maxedCount.value < m.count)?.count ?? null)
 
   const masterPrice = computed(() => Math.max(1, Math.round(LAB_MASTER_PRICE * (1 - masterDiscountPct.value / 100))))
 
@@ -235,6 +237,7 @@ export const useResistanceStore = defineStore('resistance', () => {
     croaUnlocked,
     ultraSteps,
     beltCap,
+    nextCapAt,
     masterPrice,
     beltPoints,
     activeBeltBonus,

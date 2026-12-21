@@ -2,7 +2,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { BELT_RESPEC_COST, BELT_SPEC_EFFECTS, BELT_SPEC_IDS, BELT_SPEC_LEVELS, BELT_TENACITY_MAX_FAILS, BELT_TENACITY_STEP } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
-import { BELT_BASE_CAP, BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
+import { BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
 import { toast } from '~/modules/toast'
 import { masterTotalChance } from '~/utils/capture'
 
@@ -77,9 +77,40 @@ const pips = computed(() => Array.from({ length: BELT_MAX_LEVEL }, (_, i) => {
 
 const rankName = computed(() => t(`components.laboratory.Resistance.rank.r${resistance.rank}`))
 const nextMilestone = computed(() => resistance.next)
-const capReason = computed(() => level.value >= BELT_MAX_LEVEL
-  ? t(`${k}.maxed`)
-  : t(`${k}.capped`, { cap: resistance.beltCap, base: BELT_BASE_CAP }))
+/** Carte « prochaine étape » : acheter, attendre un palier, ou rien (maximum). */
+const step = computed(() => {
+  if (level.value >= BELT_MAX_LEVEL) {
+    return {
+      kind: 'max' as const,
+      title: t(`${k}.stepMax`),
+      text: '',
+    }
+  }
+  if (cost.value !== null) {
+    return {
+      kind: 'open' as const,
+      title: t(`${k}.stepTitle`),
+      text: t(`${k}.stepOpen`, {
+        n: level.value + 1,
+        price: fmt(cost.value),
+      }),
+    }
+  }
+  const need = resistance.nextCapAt ?? 0
+  return {
+    kind: 'blocked' as const,
+    title: t(`${k}.stepBlocked`, { n: level.value }),
+    text: t(`${k}.stepBlockedText`, {
+      next: level.value + 1,
+      need,
+      missing: Math.max(0, need - resistance.maxedCount),
+    }),
+    progress: need
+      ? Math.min(100, resistance.maxedCount / need * 100)
+      : 100,
+    hint: t(`${k}.maxedHint`, { have: resistance.maxedCount }),
+  }
+})
 
 const rank = computed(() => resistance.specRank)
 const specs = computed(() => BELT_SPEC_IDS.map((id) => {
@@ -92,7 +123,7 @@ const specs = computed(() => BELT_SPEC_IDS.map((id) => {
   }
 }))
 const specHint = computed(() => rank.value < 1
-  ? t(`${k}.specLocked`, { n: BELT_SPEC_LEVELS[0] })
+  ? t(`${k}.specLocked`, { n: BELT_SPEC_LEVELS[0], level: level.value })
   : [
       rank.value >= 2
         ? t(`${k}.specRankMax`)
@@ -132,6 +163,22 @@ function upgrade() {
         </div>
       </section>
 
+      <!-- Prochaine étape -->
+      <section class="step" :class="`is-${step.kind}`" data-testid="belt-step">
+        <b class="block text-sm">{{ step.title }}</b>
+        <p v-if="step.text" class="text-xs">
+          {{ step.text }}
+        </p>
+        <template v-if="step.kind === 'blocked'">
+          <div class="step-bar">
+            <i :style="{ width: `${step.progress}%` }" />
+          </div>
+          <p class="text-xs opacity-70">
+            {{ step.hint }}
+          </p>
+        </template>
+      </section>
+
       <!-- Paliers de niveau -->
       <section class="flex flex-col gap-2">
         <h3 class="eyebrow">
@@ -143,7 +190,7 @@ function upgrade() {
           </li>
         </ol>
         <p class="text-xs opacity-70">
-          {{ capReason }} {{ t(`${k}.perLevel`, { n: BELT_POINTS_PER_LEVEL }) }}
+          {{ t(`${k}.perLevel`, { n: BELT_POINTS_PER_LEVEL }) }}
         </p>
       </section>
 
@@ -211,7 +258,7 @@ function upgrade() {
           <b class="text-sm">{{ rankName }}</b>
           <span class="text-xs opacity-70">
             {{ nextMilestone
-              ? t(`${k}.nextMilestone`, { n: nextMilestone.count, have: resistance.maxedCount })
+              ? t(`${k}.nextMilestone`, { n: nextMilestone.count, missing: nextMilestone.count - resistance.maxedCount })
               : t(`${k}.allMilestones`) }}
           </span>
         </div>
@@ -263,6 +310,26 @@ function upgrade() {
   font-size: 1.75rem;
   color: #f0abfc;
   background: rgb(192 38 211 / 0.2);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(192 38 211 / 0.6);
+  background: rgb(192 38 211 / 0.08);
+}
+.step-bar {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: rgb(148 163 184 / 0.3);
+  overflow: hidden;
+}
+.step-bar i {
+  display: block;
+  height: 100%;
+  background: rgb(192 38 211);
 }
 .pip {
   flex: 1;
