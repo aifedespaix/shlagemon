@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardOwnership, InfoCardReaction } from '~/components/battle/InfoCard.vue'
-import type { MotionBubble } from '~/components/battle/MotionBubbles.vue'
 import type { BallId } from '~/data/items/shlageball'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
@@ -11,10 +10,12 @@ import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
 import { getCaptureInterest, getDuplicateOutcome } from '~/utils/captureInterest'
 import { ultraShinySfx } from '~/utils/celebrationSound'
+import { clickDamageRange, clickPower } from '~/utils/clickDamage'
 import { CAPTURE_FAIL_PAUSE_MS, combatTempo } from '~/utils/combat'
 import { xpForLevel } from '~/utils/dexFactory'
 import { enemyKitEffects } from '~/utils/enemyKit'
 import { isFachHour } from '~/utils/fachHour'
+
 import { HAPTIC, vibrate } from '~/utils/haptics'
 import { implantCritChance } from '~/utils/implants'
 import { hasShiny } from '~/utils/shiny'
@@ -326,7 +327,6 @@ watch(capturing, (val) => {
 
 /** Manual hits shown where the player tapped. */
 const { entries: clickPops, push: pushClickPop, clear: clearClickPops } = useTimedEntries<Omit<ClickPop, 'id'>>(700, 6)
-const { entries: motionBubbles, push: pushMotionBubble, clear: clearMotionBubbles } = useTimedEntries<Omit<MotionBubble, 'id'>>(650, 8)
 /** Incremented on each landed manual hit. */
 const enemyClickHitKey = ref(0)
 /** The enemy recoils on manual hits and on the player's auto-attacks. */
@@ -391,16 +391,34 @@ function skipPlayerFloating(delta: number): boolean {
  * Manual hit at a point of the enemy area (px, relative to it): applies the
  * damage, then plays the hit feedback (number, ring, recoil, sound).
  */
+/** Série de coups manuels (clic ou secousse) : tous les 3 coups rapprochés, un gros coup. */
+let hitStreak = 0
+let lastHitAt = 0
 function performClickAttack(x: number, y: number) {
   const before = enemyHp.value
+  const range = clickDamageRange(dex.averageLevel, dex.maxHp(displayedEnemy.value))
   attack()
   const damage = before - enemyHp.value
   if (damage <= 0)
     return
+  const now = Date.now()
+  hitStreak = now - lastHitAt < 700
+    ? hitStreak + 1
+    : 1
+  lastHitAt = now
+  const big = hitStreak % 3 === 0
+  if (big)
+    vibrate([18, 14, 30])
   clickDamageQueue.push(damage)
   if (clickDamageQueue.length > 3)
     clickDamageQueue.shift()
-  pushClickPop({ x, y, amount: damage })
+  pushClickPop({
+    x,
+    y,
+    amount: damage,
+    power: clickPower(damage, range),
+    big,
+  })
   enemyClickHitKey.value++
   feedback.registerClick()
   audio.playSynthSfx('click')
@@ -495,7 +513,6 @@ function startBattle() {
   lastBattleStart = Date.now()
   clickDamageQueue.length = 0
   clearClickPops()
-  clearMotionBubbles()
   fightHitByGesture = false
   dex.setActiveShlagemon(displayedPlayer.value)
   coreStartBattle(displayedEnemy.value)
@@ -660,22 +677,9 @@ const enemyArea = ref<HTMLElement | null>(null)
  * Gestes au mouvement du téléphone (réglage Paramètres) : un lancer jette la ball,
  * chaque aller-retour d'une secousse frappe (sans le throttle du doigt : la cadence
  * suit le poignet). Mêmes actions que les boutons : la capture garde ses verrous
- * et son cooldown. Chaque coup fait claquer une bulle de BD sur l'ennemi.
+ * et son cooldown. Chaque coup joue la même animation d'impact que le clic.
  */
 const accessibility = useAccessibilityStore()
-/** Série de coups en cours : tous les 3 coups, une grosse bulle. */
-let motionStreak = 0
-let motionLastHitAt = 0
-const MOTION_WORDS = [
-  'TAP !',
-  'POW !',
-  'PAF !',
-  'BAM !',
-  'CLAC !',
-  'WHAM !',
-  'BOUM !',
-  'TCHAC !',
-]
 function onMotionGesture(kind: 'throw' | 'hit') {
   if (kind === 'throw') {
     if (!accessibility.motionThrowEnabled || !showCapture.value || capturing.value || playerHp.value <= 0 || enemyHp.value <= 0)
@@ -687,25 +691,8 @@ function onMotionGesture(kind: 'throw' | 'hit') {
   }
   if (!accessibility.motionHitEnabled || !canClickAttack.value || capturing.value || !enemyArea.value)
     return
-  const now = Date.now()
-  motionStreak = now - motionLastHitAt < 700
-    ? motionStreak + 1
-    : 1
-  motionLastHitAt = now
-  const big = motionStreak % 3 === 0
   fightHitByGesture = true
-  vibrate(big
-    ? [18, 14, 30]
-    : 12)
-  pushMotionBubble({
-    x: 25 + Math.random() * 50,
-    y: 20 + Math.random() * 50,
-    rot: Math.round(-28 + Math.random() * 56),
-    word: big
-      ? 'BOUM !'
-      : MOTION_WORDS[Math.floor(Math.random() * (MOTION_WORDS.length - 1))]!,
-    big,
-  })
+  vibrate(12)
   const rect = enemyArea.value.getBoundingClientRect()
   performClickAttack(rect.width / 2 + (Math.random() - 0.5) * rect.width * 0.4, rect.height / 2 + (Math.random() - 0.5) * rect.height * 0.3)
 }
@@ -782,7 +769,6 @@ function onClick(e: MouseEvent) {
           </div>
         </Transition>
         <BattleClickPops :entries="clickPops" />
-        <BattleMotionBubbles :entries="motionBubbles" />
         <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
         <BattleRewardPops />
         <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />

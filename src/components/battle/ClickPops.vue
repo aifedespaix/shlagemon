@@ -8,6 +8,10 @@ export interface ClickPop {
   readonly y: number
   /** Damage dealt by the hit. */
   readonly amount: number
+  /** Force du coup dans la fourchette possible, de 0 (plancher) à 1 (plafond). */
+  readonly power: number
+  /** Gros coup : un coup sur trois d'une série rapprochée. */
+  readonly big: boolean
 }
 
 /**
@@ -30,9 +34,10 @@ const props = defineProps<{
       class="absolute"
       :style="{ left: `${pop.x}px`, top: `${pop.y}px` }"
     >
-      <span class="click-ring" />
+      <span class="click-ring" :class="{ 'tier-big': pop.big }" />
       <span
-        class="click-num select-none text-lg text-yellow-300 font-black"
+        class="click-num select-none font-black"
+        :class="[pop.big ? 'tier-big' : pop.power >= 0.66 ? 'tier-strong' : 'tier-normal']"
         :style="{ '--dx': `${(pop.id % 5 - 2) * 6}px` }"
       >-<UiNum :value="pop.amount" /></span>
     </div>
@@ -47,18 +52,37 @@ const props = defineProps<{
   width: 36px;
   height: 36px;
   border-radius: 9999px;
-  border: 3px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 6px rgba(250, 204, 21, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.9);
   opacity: 0;
   animation: click-ring 0.3s ease-out forwards;
+}
+.tier-normal {
+  font-size: 1.125rem;
+  color: #fff;
+}
+.tier-strong {
+  font-size: 1.5rem;
+  color: #fbbf24;
+}
+.tier-big {
+  font-size: 2rem;
+  color: #f43f5e;
+}
+.click-ring.tier-big {
+  border-color: #f43f5e;
+  width: 56px;
+  height: 56px;
+  left: -28px;
+  top: -28px;
 }
 .click-num {
   position: absolute;
   left: 0;
   top: 0;
   white-space: nowrap;
-  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.55);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  /* Aplat : contour net autour du chiffre, ni ombre ni relief. */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px rgba(0, 0, 0, 0.6);
   animation: click-num 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 @keyframes click-ring {

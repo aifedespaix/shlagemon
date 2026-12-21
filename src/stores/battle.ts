@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
+import { clickDamageRange, rollClickDamage } from '~/utils/clickDamage'
 import { computeDamage } from '~/utils/combat'
 import { isCuckDrunk, nextCuckCrit } from '~/utils/cuckRing'
 import { kitStatPercent } from '~/utils/enemyKit'
@@ -154,18 +155,19 @@ export const useBattleStore = defineStore('battle', () => {
   /**
    * Executes a manual player click attack.
    *
-   * The attack always inflicts a fixed amount of 10 damage, ignoring
-   * resistances, weaknesses, potions, and held item effects. Damage is capped
-   * by the defender's remaining hit points.
+   * Damage is drawn uniformly between the base 10 and the average level of the
+   * Shlagédex (see `utils/clickDamage`), ignoring resistances, weaknesses, potions
+   * and held item effects. It is capped by the defender's remaining hit points.
    *
    * @param attacker - The player's attacking shlagemon.
    * @param defender - The defending shlagemon.
    * @returns The resulting damage information.
    */
-  function clickAttack(attacker: DexShlagemon, defender: DexShlagemon, modifiers: AttackModifiers = {}): AttackResult {
+  function clickAttack(attacker: DexShlagemon, defender: DexShlagemon, modifiers: AttackModifiers = {}, random: number = Math.random()): AttackResult {
     manualAttack.registerClick()
 
-    const baseDamage = Math.min(10, defender.hpCurrent)
+    const range = clickDamageRange(dex.averageLevel, dex.maxHp(defender))
+    const baseDamage = Math.min(rollClickDamage(range, random), defender.hpCurrent)
     const damageMultiplier = modifiers.damageMultiplier ?? 1
     const scaledDamage = damageMultiplier !== 1
       ? Math.max(0, Math.round(baseDamage * damageMultiplier))
