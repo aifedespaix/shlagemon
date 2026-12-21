@@ -13,6 +13,7 @@ const finished = useDexFinishedStore()
 const query = ref('')
 const unchecked = ref(new Set<string>())
 const confirmAll = ref(false)
+const rulesOpen = useLocalStorage('finishedRulesOpen', true)
 
 const picked = computed(() => finished.suggestions.filter(m => !unchecked.value.has(m.id)))
 const list = computed(() => {
@@ -57,6 +58,8 @@ const ruleRows = computed<{ key: keyof FinishRules, label: string }[]>(() => {
   }
   return rows
 })
+
+const activeCount = computed(() => ruleRows.value.filter(r => finished.rules[r.key]).length)
 
 function toggleCheck(mon: DexShlagemon) {
   const next = new Set(unchecked.value)
@@ -112,19 +115,30 @@ function reopenMons(mons: readonly DexShlagemon[]) {
 
       <!-- Règles -->
       <section class="flex flex-col gap-2">
-        <h3 class="section">
-          {{ t('components.shlagemon.FinishedModal.rules') }}
-        </h3>
-        <p class="text-xs opacity-70">
-          {{ t('components.shlagemon.FinishedModal.rulesHint') }}
-        </p>
-        <label v-for="r in ruleRows" :key="r.key" class="row cursor-pointer">
-          <input v-model="finished.rules[r.key]" type="checkbox" class="h-4 w-4 accent-violet-600">
-          <span class="text-sm">{{ r.label }}</span>
-        </label>
-        <p class="text-xs opacity-70">
-          {{ t('components.shlagemon.FinishedModal.favoritesHint', finished.favorites.length) }}
-        </p>
+        <button
+          type="button"
+          class="section flex items-center gap-2 text-left"
+          :aria-expanded="rulesOpen"
+          @click="rulesOpen = !rulesOpen"
+        >
+          <span class="flex-1">{{ t('components.shlagemon.FinishedModal.rules') }}</span>
+          <span class="font-semibold tracking-normal normal-case opacity-80">{{ t('components.shlagemon.FinishedModal.rulesActive', { n: activeCount, total: ruleRows.length }) }}</span>
+          <div class="i-carbon-chevron-down transition-transform" :class="rulesOpen ? 'rotate-180' : ''" />
+        </button>
+        <template v-if="rulesOpen">
+          <p class="text-xs opacity-70">
+            {{ t('components.shlagemon.FinishedModal.rulesHint') }}
+          </p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label v-for="r in ruleRows" :key="r.key" class="row min-w-0 cursor-pointer">
+              <input v-model="finished.rules[r.key]" type="checkbox" class="h-4 w-4 shrink-0 accent-violet-600">
+              <span class="min-w-0 text-sm leading-tight">{{ r.label }}</span>
+            </label>
+          </div>
+          <p class="text-xs opacity-70">
+            {{ t('components.shlagemon.FinishedModal.favoritesHint', finished.favorites.length) }}
+          </p>
+        </template>
         <p v-if="finished.stale.length" class="text-xs text-amber-700 dark:text-amber-400">
           {{ t('components.shlagemon.FinishedBanner.stale', finished.stale.length) }}
         </p>

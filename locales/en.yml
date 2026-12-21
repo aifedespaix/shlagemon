@@ -2427,12 +2427,13 @@ components:
       noSuggestion: No Shlagémon meets your rules right now.
       accept: Put away the selection ({n})
       rules: Tidy-up rules
+      rulesActive: '{n} of {total} active'
       rulesHint: A Shlagémon is suggested when every checked rule is met.
-      ruleLineage: Line complete (all forms owned)
-      ruleLevel: Maximum level ({n})
-      ruleRarity: Maximum rarity ({n})
-      ruleShiny: Must be shiny
-      ruleUltra: Must be ultra shiny
+      ruleLineage: Line complete
+      ruleLevel: Max level ({n})
+      ruleRarity: Max rarity ({n})
+      ruleShiny: Shiny only
+      ruleUltra: Ultra shiny only
       finished: Finished ({n})
       noneFinished: No finished Shlagémon. Swipe a card right to put one away.
       search: Search a finished one

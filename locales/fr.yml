@@ -2434,12 +2434,13 @@ components:
       noSuggestion: Aucun Shlagémon ne remplit tes règles pour l'instant.
       accept: Ranger la sélection ({n})
       rules: Règles de rangement
+      rulesActive: '{n} sur {total} actives'
       rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
-      ruleLineage: Lignée terminée (toutes les formes possédées)
-      ruleLevel: Niveau maximum ({n})
-      ruleRarity: Rareté maximale ({n})
-      ruleShiny: Doit être shiny
-      ruleUltra: Doit être ultra shiny
+      ruleLineage: Lignée complète
+      ruleLevel: Niveau max ({n})
+      ruleRarity: Rareté max ({n})
+      ruleShiny: Shiny requis
+      ruleUltra: Ultra shiny requis
       finished: Terminés ({n})
       noneFinished: Aucun Shlagémon terminé. Glisse une carte vers la droite pour en ranger un.
       search: Chercher un terminé
