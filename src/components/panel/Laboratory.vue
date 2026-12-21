@@ -1217,52 +1217,81 @@ const ui = useUIStore()
             class="absolute inset-0"
           />
 
+          <!-- Barre du haut : boutons carrés 36 px, groupés à droite, au-dessus de la jauge de recherche. -->
           <div
-            v-if="isInteractive"
-            class="absolute right-3 top-3 z-20 flex flex-col items-end gap-1"
-            :style="{ marginTop: 'env(safe-area-inset-top)', marginRight: 'env(safe-area-inset-right)' }"
-            @pointerdown.stop
+            v-if="isInteractive || immersive"
+            class="pointer-events-none absolute inset-x-0 top-0 z-[90] flex justify-end p-2"
+            :style="{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))', paddingRight: 'max(0.5rem, env(safe-area-inset-right))', paddingLeft: 'max(0.5rem, env(safe-area-inset-left))' }"
           >
-            <div class="flex gap-2">
+            <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/80 p-1" @pointerdown.stop>
+              <template v-if="isInteractive">
+                <UiButton
+                  v-tooltip.bottom="t('components.laboratory.AutoShooter.title')"
+                  size="sm"
+                  type="icon"
+                  class="relative overflow-hidden !bg-white/10 !text-slate-100"
+                  :aria-label="t('components.laboratory.AutoShooter.title')"
+                  @click="autoPanelOpen = true"
+                >
+                  <div class="i-carbon-target" />
+                  <span
+                    v-if="autoShooter.enabled"
+                    class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
+                    :style="{ width: `${autoRatio * 100}%` }"
+                  />
+                </UiButton>
+                <UiButton
+                  v-if="autoShooter.surchargeUnlocked"
+                  v-tooltip.bottom="surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge')"
+                  size="sm"
+                  type="icon"
+                  :variant="surchargeSeconds > 0 || wave.active.value ? undefined : 'plain'"
+                  :class="surchargeSeconds > 0 || wave.active.value ? '!bg-white/10 !text-slate-100' : ''"
+                  tone="brand"
+                  :disabled="surchargeSeconds > 0 || wave.active.value"
+                  :aria-label="t('components.laboratory.AutoShooter.surcharge')"
+                  @click="fireSurcharge"
+                >
+                  <span v-if="surchargeSeconds > 0" class="text-xs font-semibold tabular-nums">{{ surchargeSeconds > 99 ? `${Math.ceil(surchargeSeconds / 60)}m` : surchargeSeconds }}</span>
+                  <div v-else class="i-carbon-flash-filled" />
+                </UiButton>
+                <UiButton
+                  v-tooltip.bottom="laboratory.fightsDisabled ? t('components.panel.Laboratory.fightsOffOn') : t('components.panel.Laboratory.fightsOffOff')"
+                  size="sm"
+                  type="icon"
+                  :variant="laboratory.fightsDisabled ? 'plain' : undefined"
+                  :class="laboratory.fightsDisabled ? '' : '!bg-white/10 !text-slate-100'"
+                  tone="brand"
+                  :aria-pressed="laboratory.fightsDisabled"
+                  :aria-label="t('components.panel.Laboratory.fightsOff')"
+                  @click="laboratory.fightsDisabled = !laboratory.fightsDisabled"
+                >
+                  <div class="i-carbon-security" />
+                </UiButton>
+              </template>
               <UiButton
-                v-if="!immersive"
+                v-tooltip.bottom="immersive ? t('components.panel.Laboratory.fullscreen.exit') : t('components.panel.Laboratory.fullscreen.enter')"
                 size="sm"
-                type="default"
-                variant="outline"
-                :aria-label="t('components.panel.Laboratory.fullscreen.enter')"
+                type="icon"
+                class="!bg-white/10 !text-slate-100"
+                :aria-label="immersive ? t('components.panel.Laboratory.fullscreen.exit') : t('components.panel.Laboratory.fullscreen.enter')"
                 @click="toggleImmersive"
               >
-                <div class="i-carbon-maximize mr-1" />
-                {{ t('components.panel.Laboratory.fullscreen.enter') }}
+                <div :class="immersive ? 'i-carbon-minimize' : 'i-carbon-maximize'" />
               </UiButton>
               <UiButton
-                v-if="autoShooter.surchargeUnlocked"
+                v-if="isInteractive"
+                v-tooltip.bottom="t('components.panel.Laboratory.hub')"
                 size="sm"
-                type="valid"
-                :disabled="surchargeSeconds > 0 || wave.active.value"
-                @click="fireSurcharge"
+                type="icon"
+                class="relative !bg-white/10 !text-slate-100"
+                :aria-label="t('components.panel.Laboratory.hub')"
+                @click="backToHub"
               >
-                {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
-              </UiButton>
-              <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
-                {{ t('components.laboratory.AutoShooter.button') }}
-                <span
-                  v-if="autoShooter.enabled"
-                  class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
-                  :style="{ width: `${autoRatio * 100}%` }"
-                />
-              </UiButton>
-              <UiButton size="sm" type="default" variant="outline" @click="backToHub">
-                {{ t('components.panel.Laboratory.hub') }}
-                <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
+                <div class="i-carbon-home" />
+                <span v-if="expeditions.readyCount > 0" class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-amber-400 px-1 text-center text-[10px] text-slate-900 leading-4">{{ expeditions.readyCount }}</span>
               </UiButton>
             </div>
-            <UiCheckBox
-              v-model="laboratory.fightsDisabled"
-              class="rounded-lg bg-slate-950/60 px-2 py-1 text-xs text-slate-100"
-            >
-              {{ t('components.panel.Laboratory.fightsOff') }}
-            </UiCheckBox>
           </div>
 
           <LaboratoryAutoShooter v-model="autoPanelOpen" />
@@ -1295,18 +1324,6 @@ const ui = useUIStore()
           <UiInfo color="alert" class="max-w-md">
             {{ t('components.panel.Laboratory.locked') }}
           </UiInfo>
-        </div>
-
-        <div
-          v-if="immersive"
-          class="absolute left-3 top-3 z-[90]"
-          :style="{ marginTop: 'env(safe-area-inset-top)', marginLeft: 'env(safe-area-inset-left)' }"
-          @pointerdown.stop
-        >
-          <UiButton size="sm" type="default" variant="outline" @click="leaveImmersive">
-            <div class="i-carbon-minimize mr-1" />
-            {{ t('components.panel.Laboratory.fullscreen.exit') }}
-          </UiButton>
         </div>
       </div>
     </Teleport>

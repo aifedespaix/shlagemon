@@ -127,7 +127,7 @@ defineExpose({ updateAim })
       </div>
     </div>
 
-    <div class="absolute inset-x-0 top-3 flex flex-col items-center gap-2 px-4">
+    <div class="absolute inset-x-0 top-14 flex flex-col items-center gap-2 px-4">
       <div class="max-w-md w-full">
         <div class="mb-1 flex items-center justify-between text-[11px] text-cyan-100/90 tracking-wider uppercase">
           <span>{{ t('components.panel.Laboratory.researchBar.title') }}</span>

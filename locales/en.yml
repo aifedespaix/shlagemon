@@ -1725,6 +1725,8 @@ components:
       fullscreen:
         enter: Full screen
         exit: Exit full screen
+      fightsOffOn: 'Fights off: no Taurus starts a fight (click to turn them on)'
+      fightsOffOff: 'Fights on: a Taurus can start the wave (click to turn them off)'
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé
