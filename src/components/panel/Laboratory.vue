@@ -306,8 +306,8 @@ const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(au
 
 /** Verse le gain d'une bombe (auto ou surcharge) et la recherche passive correspondante. */
 function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: number }>, factor: number) {
-  audio.playSfx('laboratory-explose-a', {
-    rate: randomPitch(0.8, 0.05),
+  audio.playLabSfx('labBoom', {
+    power: Math.min(4, 1 + kills.length * 0.4),
   })
   let gain = 0
   for (const kill of kills)
@@ -649,10 +649,6 @@ function handleFinaleSwitchSelect(mon: DexShlagemon) {
   dex.setActiveShlagemon(mon)
 }
 
-function randomPitch(base = 1, variation = 0.05) {
-  return base + (Math.random() * 2 - 1) * variation
-}
-
 function mountScene() {
   if (!rendererHost.value || sceneCleanup || !hasStarted.value)
     return
@@ -660,7 +656,9 @@ function mountScene() {
   handle.setRelicBoost(isResearchReady.value && !laboratory.fightsDisabled)
   handle.setRelicSuppressed(signalClosed.value)
   sceneHandle = handle
+  audio.startLabAmbience()
   sceneCleanup = () => {
+    audio.stopLabAmbience()
     handle.cleanup()
     sceneHandle = null
   }
@@ -918,9 +916,7 @@ function onPointerDown(event: PointerEvent) {
 function fireManualShot(ndcX: number, ndcY: number) {
   if (!isInteractive.value || !sceneHandle)
     return
-  audio.playSfx('laboratory-laser', {
-    rate: randomPitch(1, 0.05),
-  })
+  audio.playLabSfx('labShot', { pan: ndcX * 0.6 })
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (!result) {
     if (!frenzyActive.value) {
@@ -929,8 +925,14 @@ function fireManualShot(ndcX: number, ndcY: number) {
     }
     return
   }
-  audio.playSfx('laboratory-explose-a', {
-    rate: randomPitch(1, 0.08),
+  audio.playLabSfx(result.type === 'golden'
+    ? 'labGold'
+    : result.type === 'relic'
+      ? 'labRelic'
+      : 'labBoom', {
+    power: result.type === 'volatile'
+      ? 3
+      : 1.5,
   })
   const kills = [
     { type: result.type, rewardMultiplier: result.rewardMultiplier },

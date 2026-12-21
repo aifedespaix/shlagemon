@@ -1,10 +1,12 @@
 import type { SfxId } from '~/data/sfx'
 import type { AudioSettings } from '~/type'
+import type { LabSfxKind, LabSfxOptions } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
 import type { SynthSfxKind } from '~/utils/synthSfx'
 import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
+import { playLabSfx as playLab, startLabAmbient } from '~/utils/laboratorySfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
 import { isLootSfx, playSynthSfx as playSynth } from '~/utils/synthSfx'
 
@@ -289,6 +291,45 @@ export const useAudioStore = defineStore('audio', () => {
       ctx.resume().then(play).catch(() => {})
   }
 
+  /**
+   * Joue un son du labo (synthèse en couches), au volume des effets.
+   *
+   * @param kind - Son à jouer.
+   * @param options - Placement stéréo et puissance.
+   */
+  function playLabSfx(kind: LabSfxKind, options: LabSfxOptions = {}) {
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
+      return
+    const ctx = Howler.ctx
+    const destination = Howler.masterGain
+    if (!ctx || !destination)
+      return
+    const volume = sfxVolume.value * 0.8
+    if (ctx.state === 'running')
+      playLab(ctx, destination, kind, volume, options)
+    else if (ctx.state === 'suspended')
+      ctx.resume().then(() => playLab(ctx, destination, kind, volume, options)).catch(() => {})
+  }
+
+  let stopLabAmbient: (() => void) | null = null
+
+  /** Lance l'ambiance de bataille lointaine du labo (sans effet si déjà lancée ou coupée). */
+  function startLabAmbience() {
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || stopLabAmbient)
+      return
+    const ctx = Howler.ctx
+    const destination = Howler.masterGain
+    if (!ctx || !destination || ctx.state !== 'running')
+      return
+    stopLabAmbient = startLabAmbient(ctx, destination, sfxVolume.value * 0.5)
+  }
+
+  /** Coupe l'ambiance du labo. */
+  function stopLabAmbience() {
+    stopLabAmbient?.()
+    stopLabAmbient = null
+  }
+
   function stopSfx(id: SfxId, soundId?: number) {
     if (isServer)
       return
@@ -365,6 +406,9 @@ export const useAudioStore = defineStore('audio', () => {
     stopMusic,
     playSfx,
     playSynthSfx,
+    playLabSfx,
+    startLabAmbience,
+    stopLabAmbience,
     pauseMusic,
     resumeMusic,
     stopSfx,
