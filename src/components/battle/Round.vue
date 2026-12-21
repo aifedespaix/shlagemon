@@ -663,9 +663,6 @@ const enemyArea = ref<HTMLElement | null>(null)
  * et son cooldown. Chaque coup fait claquer une bulle de BD sur l'ennemi.
  */
 const accessibility = useAccessibilityStore()
-const motionFlash = ref(false)
-let motionFlashTimer: ReturnType<typeof setTimeout> | undefined
-onBeforeUnmount(() => clearTimeout(motionFlashTimer))
 /** Série de coups en cours : tous les 3 coups, une grosse bulle. */
 let motionStreak = 0
 let motionLastHitAt = 0
@@ -679,16 +676,10 @@ const MOTION_WORDS = [
   'BOUM !',
   'TCHAC !',
 ]
-function flashMotion() {
-  motionFlash.value = true
-  clearTimeout(motionFlashTimer)
-  motionFlashTimer = setTimeout(() => (motionFlash.value = false), 500)
-}
 function onMotionGesture(kind: 'throw' | 'hit') {
   if (kind === 'throw') {
     if (!accessibility.motionThrowEnabled || !showCapture.value || capturing.value || playerHp.value <= 0 || enemyHp.value <= 0)
       return
-    flashMotion()
     vibrate(HAPTIC.commit)
     captureByGesture = true
     captureRef.value?.open()
@@ -703,7 +694,6 @@ function onMotionGesture(kind: 'throw' | 'hit') {
   motionLastHitAt = now
   const big = motionStreak % 3 === 0
   fightHitByGesture = true
-  flashMotion()
   vibrate(big
     ? [18, 14, 30]
     : 12)
@@ -881,15 +871,6 @@ function onClick(e: MouseEvent) {
           :reaction="playerReaction"
           :reaction-key="playerReactionKey"
         />
-      </div>
-
-      <div
-        v-if="accessibility.motionControls"
-        class="pointer-events-none absolute left-1/2 top-1 z-30 flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold transition-opacity -translate-x-1/2"
-        :class="motionFlash ? 'bg-brand text-white opacity-100' : 'bg-black/30 text-white/80 opacity-60'"
-        aria-hidden="true"
-      >
-        <div class="i-carbon-mobile" />
       </div>
 
       <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
