@@ -1,12 +1,16 @@
 fr:
-  evolveTitle: '{name} évolue'
-  question: "« {from} » veut évoluer en « {to} », voulez-vous le laisser faire ou l'empêcher de répandre sa shlaguitude ?"
+  title: Quelque chose se prépare…
+  trembles: '{name} tremble de partout'
+  hint: 'Il devient peut-être « {to} ». Ou pire : plus shlag.'
   counter: 'Évolution {current} sur {total}'
-  yes: Oui
-  no: Non
+  yes: Laisser faire
+  no: "L'en empêcher"
+  refuseNote: "« L'en empêcher » : plus de question pour lui, réactivable dans sa fiche."
 en:
-  evolveTitle: '{name} is evolving'
-  question: '"{from}" wants to evolve into "{to}", will you allow it or stop the spread of shlaguitude?'
+  title: Something is brewing…
+  trembles: '{name} is trembling all over'
+  hint: 'It might become "{to}". Or worse: even more shlag.'
   counter: 'Evolution {current} of {total}'
-  yes: Yes
-  no: No
+  yes: Let it happen
+  no: Stop it
+  refuseNote: '"Stop it": it will not ask again, you can turn it back on from its sheet.'

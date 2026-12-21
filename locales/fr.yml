@@ -2291,9 +2291,13 @@ components:
       evolveTitle: '{name} évolue'
       question: « {from} » veut évoluer en « {to} », voulez-vous le laisser faire ou l'empêcher de répandre sa shlaguitude ?
       alreadyOwned: Vous possédez déjà l'évolution de ce Shlagémon
-      yes: Oui
-      no: Non
+      yes: Laisser faire
+      no: L'en empêcher
       counter: Évolution {current} sur {total}
+      title: Quelque chose se prépare…
+      trembles: '{name} tremble de partout'
+      hint: 'Il devient peut-être « {to} ». Ou pire : plus shlag.'
+      refuseNote: "« L'en empêcher » : plus de question pour lui, réactivable dans sa fiche."
     List:
       search: Rechercher
       sort:

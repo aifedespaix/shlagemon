@@ -2284,9 +2284,13 @@ components:
       evolveTitle: '{name} is evolving'
       question: '"{from}" wants to evolve into "{to}", will you allow it or stop the spread of shlaguitude?'
       alreadyOwned: You already own this evolution
-      yes: Yes
-      no: No
+      yes: Let it happen
+      no: Stop it
       counter: Evolution {current} of {total}
+      title: Something is brewing…
+      trembles: '{name} is trembling all over'
+      hint: 'It might become "{to}". Or worse: even more shlag.'
+      refuseNote: '"Stop it": it will not ask again, you can turn it back on from its sheet.'
     List:
       search: Search
       sort:
