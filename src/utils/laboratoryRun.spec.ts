@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { canBeginWave, isAutoTarget, isTaurus } from '~/utils/laboratoryRun'
+
+const ready = { waveActive: false, encounterIdle: true, researchReady: true }
+
+describe('laboratoire : seul un tir direct sur un Taurus lance un combat d\'élite', () => {
+  it('lance la vague sur un Taurus quand la jauge est pleine', () => {
+    expect(canBeginWave({ directType: 'relic', ...ready })).toBe(true)
+  })
+
+  it('ne lance jamais sur un autre astéroïde (donc pas non plus par chaîne volatile)', () => {
+    for (const directType of ['rock', 'golden', 'volatile'] as const)
+      expect(canBeginWave({ directType, ...ready })).toBe(false)
+  })
+
+  it('ne relance pas pendant une vague, un combat ou une jauge incomplète', () => {
+    expect(canBeginWave({ directType: 'relic', ...ready, waveActive: true })).toBe(false)
+    expect(canBeginWave({ directType: 'relic', ...ready, encounterIdle: false })).toBe(false)
+    expect(canBeginWave({ directType: 'relic', ...ready, researchReady: false })).toBe(false)
+  })
+
+  it('le tireur automatique et les chaînes ne visent jamais un Taurus', () => {
+    expect(isTaurus('relic')).toBe(true)
+    expect(isAutoTarget('relic')).toBe(false)
+    expect(isAutoTarget('rock')).toBe(true)
+  })
+})

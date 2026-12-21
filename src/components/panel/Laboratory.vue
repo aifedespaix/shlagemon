@@ -22,7 +22,7 @@ import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 
@@ -662,7 +662,9 @@ function onPointerDown(event: PointerEvent) {
       : reward)
     laboratory.registerHit(kill.type === 'relic')
     if (kill.type === 'relic') {
-      relicHit = true
+      // Seul le tir direct sur le Taurus compte pour lancer la vague (le premier de la liste).
+      if (kill === kills[0])
+        relicHit = true
       tryAdvanceResearchProgress(researchGain('relic', multiplier), true)
     }
     else if (!isResearchReady.value) {
@@ -675,8 +677,14 @@ function onPointerDown(event: PointerEvent) {
     resolveWave(outcome)
     return
   }
-  if (relicHit && !wave.active.value && legendaryState.value === 'idle' && isResearchReady.value)
+  if (relicHit && canBeginWave({
+    directType: result.type,
+    waveActive: wave.active.value,
+    encounterIdle: legendaryState.value === 'idle',
+    researchReady: isResearchReady.value,
+  })) {
     beginWave()
+  }
 }
 
 /** Jauge pleine et relique touchée : une vague d'astéroïdes précède le légendaire. */

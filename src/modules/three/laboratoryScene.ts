@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import { isAutoTarget } from '~/utils/laboratoryRun'
 
 const STAR_COUNT = 1800
 const STAR_SPREAD = 320
@@ -604,7 +605,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       // L'explosion emporte les astéroïdes visibles les plus proches.
       const origin = body.group.position
       const neighbours = planets
-        .filter(other => other !== body && other.group.position.z < 0 && other.group.position.z > -260)
+        .filter(other => other !== body && isAutoTarget(other.type) && other.group.position.z < 0 && other.group.position.z > -260)
         .map(other => ({
           other,
           d: other.group.position.distanceTo(origin),
@@ -629,7 +630,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
   function autoBomb(count: number): Array<{ type: AsteroidType, rewardMultiplier: number }> {
     const targets = planets
-      .filter(p => p.type !== 'relic' && p.group.position.z < 0 && p.group.position.z > -260)
+      .filter(p => isAutoTarget(p.type) && p.group.position.z < 0 && p.group.position.z > -260)
       .sort((a, b) => b.group.position.z - a.group.position.z)
       .slice(0, Math.max(0, count))
     const kills: Array<{ type: AsteroidType, rewardMultiplier: number }> = []

@@ -47,3 +47,21 @@ export function waveTarget(encounters: number): number {
 
 /** Part de la jauge conservée après une vague ratée. */
 export const WAVE_FAIL_KEEP_RATIO = 0.5
+
+/**
+ * Seul un tir direct sur un Taurus (relique) peut lancer la vague, donc le
+ * combat d'élite : ni un astéroïde entraîné par une explosion volatile, ni le
+ * tireur automatique, ni la surcharge, ni la recherche passive.
+ */
+export function isTaurus(type: AsteroidType): boolean {
+  return type === 'relic'
+}
+
+/** Cibles que le tireur et les explosions en chaîne peuvent détruire : jamais un Taurus. */
+export function isAutoTarget(type: AsteroidType): boolean {
+  return !isTaurus(type)
+}
+
+export function canBeginWave(input: { directType: AsteroidType, waveActive: boolean, encounterIdle: boolean, researchReady: boolean }): boolean {
+  return isTaurus(input.directType) && !input.waveActive && input.encounterIdle && input.researchReady
+}
