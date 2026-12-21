@@ -828,6 +828,7 @@ function onPointerDown(event: PointerEvent) {
     waveActive: wave.active.value,
     encounterIdle: legendaryState.value === 'idle',
     researchReady: isResearchReady.value,
+    fightsDisabled: laboratory.fightsDisabled,
   })) {
     beginWave()
   }
