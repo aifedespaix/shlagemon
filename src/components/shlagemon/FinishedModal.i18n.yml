@@ -1,0 +1,48 @@
+fr:
+  title: Terminés et rangement
+  intro: Un Shlagémon terminé est mis de côté dans le dossier Terminés. Il reste possédé, dans l'équipe et jouable. Rien n'est rangé sans ton accord.
+  suggestions: 'Proposition de rangement ({n}) | Propositions de rangement ({n})'
+  noSuggestion: Aucun Shlagémon ne remplit tes règles pour l'instant.
+  accept: 'Ranger la sélection ({n})'
+  rules: Règles de rangement
+  rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
+  ruleFinal: Dernière forme de sa lignée
+  ruleLevel: 'Niveau maximum ({n})'
+  ruleRarity: 'Rareté maximale ({n})'
+  ruleShiny: Doit être shiny
+  ruleUltra: Doit être ultra shiny
+  finished: 'Terminés ({n})'
+  noneFinished: Aucun Shlagémon terminé. Glisse une carte vers la droite pour en ranger un.
+  search: Chercher un terminé
+  reopen: Remettre
+  noMatch: Aucun résultat
+  reopenResults: 'Remettre ces {n} résultats | Remettre ces {n} résultats'
+  reopenAll: 'Tout remettre en cours ({n})'
+  confirmAll: 'Remettre les {n} terminés en cours ?'
+  confirm: Oui, tout remettre
+  cancel: Annuler
+  levelRarity: 'niv. {lvl} · rareté {rarity}'
+en:
+  title: Finished and tidy-up
+  intro: A finished Shlagémon is set aside in the Finished folder. It stays owned, in your team and playable. Nothing is put away without your say.
+  suggestions: 'Tidy-up suggestion ({n}) | Tidy-up suggestions ({n})'
+  noSuggestion: No Shlagémon meets your rules right now.
+  accept: 'Put away the selection ({n})'
+  rules: Tidy-up rules
+  rulesHint: A Shlagémon is suggested when every checked rule is met.
+  ruleFinal: Last form of its line
+  ruleLevel: 'Maximum level ({n})'
+  ruleRarity: 'Maximum rarity ({n})'
+  ruleShiny: Must be shiny
+  ruleUltra: Must be ultra shiny
+  finished: 'Finished ({n})'
+  noneFinished: No finished Shlagémon. Swipe a card right to put one away.
+  search: Search a finished one
+  reopen: Put back
+  noMatch: No result
+  reopenResults: 'Put back these {n} results | Put back these {n} results'
+  reopenAll: 'Put everything back in progress ({n})'
+  confirmAll: 'Put all {n} finished ones back in progress?'
+  confirm: Yes, put all back
+  cancel: Cancel
+  levelRarity: 'lvl {lvl} · rarity {rarity}'

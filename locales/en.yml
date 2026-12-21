@@ -2320,6 +2320,9 @@ components:
       noAvailable: No Shlagemon available.
       locked: Selection locked.
     ListGeneric:
+      allFinished: Everything is finished. Nothing left to work on here.
+      noneFinished: Nothing finished yet. Swipe a card right to put one away.
+      showAll: Show all
       search: Search
       sort:
         level: Level
@@ -2346,6 +2349,66 @@ components:
       legendaries: '{count} unknown legendary(ies)'
       legendariesHint: Their names stay secret, only their types are revealed.
       wemHint: Psy egg (pairs game, ShlagMind)
+    FinishToggle:
+      finish: Mark as finished
+      reopen: Put back in progress
+      finishLineage: 'Also put away the {n} other forms of the line | Also put away the {n} other forms of the line'
+      reopenLineage: 'Also put back the {n} other forms of the line | Also put back the {n} other forms of the line'
+      offHint: 'It stays in your team and in the Shlagédex, in the Finished folder.'
+      onHint: 'It is in the Finished folder, still owned and playable.'
+    FinishedBanner:
+      suggest: '{n} Shlagémon looks finished. Put it away? | {n} Shlagémon look finished. Put them away?'
+      review: Review
+      accept: Put away
+      later: Later
+      done: '{n} Shlagémon moved to Finished | {n} Shlagémon moved to Finished'
+      stale: '{n} finished one has new goals (max level or rarity changed). | {n} finished ones have new goals (max level or rarity changed).'
+      reopen: Put back in progress
+      reopened: '{n} Shlagémon back in progress | {n} Shlagémon back in progress'
+    FinishedFilter:
+      label: Folder shown
+      open: In progress
+      done: Finished
+      all: All
+      manage: Manage finished ones and tidy-up rules
+      attention: New goals to check
+    FinishedModal:
+      title: Finished and tidy-up
+      intro: 'A finished Shlagémon is set aside in the Finished folder. It stays owned, in your team and playable. Nothing is put away without your say.'
+      suggestions: 'Tidy-up suggestion ({n}) | Tidy-up suggestions ({n})'
+      noSuggestion: No Shlagémon meets your rules right now.
+      accept: 'Put away the selection ({n})'
+      rules: Tidy-up rules
+      rulesHint: A Shlagémon is suggested when every checked rule is met.
+      ruleFinal: Last form of its line
+      ruleLevel: 'Maximum level ({n})'
+      ruleRarity: 'Maximum rarity ({n})'
+      ruleShiny: Must be shiny
+      ruleUltra: Must be ultra shiny
+      finished: 'Finished ({n})'
+      noneFinished: No finished Shlagémon. Swipe a card right to put one away.
+      search: Search a finished one
+      reopen: Put back
+      noMatch: No result
+      reopenResults: 'Put back these {n} results | Put back these {n} results'
+      reopenAll: 'Put everything back in progress ({n})'
+      confirmAll: 'Put all {n} finished ones back in progress?'
+      confirm: Yes, put all back
+      cancel: Cancel
+      levelRarity: 'lvl {lvl} · rarity {rarity}'
+    SwipeRow:
+      finish: Finished
+      reopen: Put back in progress
+      multiOn: Multi-EXP
+      multiOff: Remove from Multi-EXP
+      keepGoing: Keep swiping
+      release: Release
+      toastFinished: '{name} moved to Finished'
+      toastReopened: '{name} is back in progress'
+      toastMultiOn: '{name} joined the Multi-EXP'
+      toastMultiOff: '{name} left the Multi-EXP'
+      multiFull: Multi-EXP is full, pick who to replace
+      multiRefused: '{name} cannot join the Multi-EXP (busy, exhausted or too low)'
     InnButton:
       label: Go to the inn
       tip: Go rest at the inn

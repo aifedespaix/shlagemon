@@ -50,6 +50,7 @@ function open(mon: DexShlagemon | null) {
       <BeltButton />
     </template>
     <template #content-top>
+      <ShlagemonFinishedBanner />
       <div v-if="newCount > 0" class="col-span-full mb-1">
         <UiInfo
           color="info"
@@ -77,4 +78,5 @@ function open(mon: DexShlagemon | null) {
     />
   </UiModal>
   <ShlagemonMissingModal />
+  <ShlagemonFinishedModal />
 </template>

@@ -98,6 +98,14 @@ export interface DexShlagemon extends Stats {
   isNew?: boolean
 
   /**
+   * Mis de côté dans le Shlagédex (« Terminé ») : plus d'objectif à poursuivre.
+   * N'enlève rien : le Shlagémon reste possédé, dans l'équipe et jouable.
+   */
+  finished?: boolean
+  /** Rangé sur proposition des règles (donc re-proposable si les objectifs changent). */
+  finishedByRule?: boolean
+
+  /**
    * True when the Shlagémon is temporarily unavailable because it is engaged
    * in dojo training or breeding. Busy monsters cannot be activated in the
    * Shlagédex but remain selectable for other interactions.

@@ -1,0 +1,18 @@
+fr:
+  suggest: '{n} Shlagémon semble terminé. Le ranger ? | {n} Shlagémons semblent terminés. Les ranger ?'
+  review: Voir
+  accept: Ranger
+  later: Plus tard
+  done: '{n} Shlagémon rangé dans Terminés | {n} Shlagémons rangés dans Terminés'
+  stale: '{n} terminé a de nouveaux objectifs (niveau ou rareté max changé). | {n} terminés ont de nouveaux objectifs (niveau ou rareté max changé).'
+  reopen: Les remettre en cours
+  reopened: '{n} Shlagémon remis en cours | {n} Shlagémons remis en cours'
+en:
+  suggest: '{n} Shlagémon looks finished. Put it away? | {n} Shlagémon look finished. Put them away?'
+  review: Review
+  accept: Put away
+  later: Later
+  done: '{n} Shlagémon moved to Finished | {n} Shlagémon moved to Finished'
+  stale: '{n} finished one has new goals (max level or rarity changed). | {n} finished ones have new goals (max level or rarity changed).'
+  reopen: Put back in progress
+  reopened: '{n} Shlagémon back in progress | {n} Shlagémon back in progress'

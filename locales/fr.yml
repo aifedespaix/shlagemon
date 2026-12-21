@@ -2327,6 +2327,9 @@ components:
       noAvailable: Aucun Shlagémon disponible.
       locked: Sélection verrouillée.
     ListGeneric:
+      allFinished: Tout est terminé. Rien à poursuivre ici.
+      noneFinished: 'Aucun terminé pour l''instant. Glisse une carte vers la droite pour en ranger un.'
+      showAll: Tout afficher
       search: Rechercher
       sort:
         level: Niveau
@@ -2353,6 +2356,66 @@ components:
       legendaries: '{count} légendaire(s) inconnu(s)'
       legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
       wemHint: Œuf psy (jeu des paires, ShlagMind)
+    FinishToggle:
+      finish: Marquer terminé
+      reopen: Remettre en cours
+      finishLineage: 'Ranger aussi les {n} autres formes de la lignée | Ranger aussi les {n} autres formes de la lignée'
+      reopenLineage: 'Remettre aussi les {n} autres formes de la lignée | Remettre aussi les {n} autres formes de la lignée'
+      offHint: 'Il reste dans l''équipe et dans le Shlagédex, dans le dossier Terminés.'
+      onHint: 'Il est dans le dossier Terminés, toujours possédé et jouable.'
+    FinishedBanner:
+      suggest: '{n} Shlagémon semble terminé. Le ranger ? | {n} Shlagémons semblent terminés. Les ranger ?'
+      review: Voir
+      accept: Ranger
+      later: Plus tard
+      done: '{n} Shlagémon rangé dans Terminés | {n} Shlagémons rangés dans Terminés'
+      stale: '{n} terminé a de nouveaux objectifs (niveau ou rareté max changé). | {n} terminés ont de nouveaux objectifs (niveau ou rareté max changé).'
+      reopen: Les remettre en cours
+      reopened: '{n} Shlagémon remis en cours | {n} Shlagémons remis en cours'
+    FinishedFilter:
+      label: Dossier affiché
+      open: En cours
+      done: Terminés
+      all: Tout
+      manage: Gérer les terminés et les règles de rangement
+      attention: Nouveaux objectifs à vérifier
+    FinishedModal:
+      title: Terminés et rangement
+      intro: 'Un Shlagémon terminé est mis de côté dans le dossier Terminés. Il reste possédé, dans l''équipe et jouable. Rien n''est rangé sans ton accord.'
+      suggestions: 'Proposition de rangement ({n}) | Propositions de rangement ({n})'
+      noSuggestion: 'Aucun Shlagémon ne remplit tes règles pour l''instant.'
+      accept: 'Ranger la sélection ({n})'
+      rules: Règles de rangement
+      rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
+      ruleFinal: Dernière forme de sa lignée
+      ruleLevel: 'Niveau maximum ({n})'
+      ruleRarity: 'Rareté maximale ({n})'
+      ruleShiny: Doit être shiny
+      ruleUltra: Doit être ultra shiny
+      finished: 'Terminés ({n})'
+      noneFinished: Aucun Shlagémon terminé. Glisse une carte vers la droite pour en ranger un.
+      search: Chercher un terminé
+      reopen: Remettre
+      noMatch: Aucun résultat
+      reopenResults: 'Remettre ces {n} résultats | Remettre ces {n} résultats'
+      reopenAll: 'Tout remettre en cours ({n})'
+      confirmAll: 'Remettre les {n} terminés en cours ?'
+      confirm: Oui, tout remettre
+      cancel: Annuler
+      levelRarity: 'niv. {lvl} · rareté {rarity}'
+    SwipeRow:
+      finish: Terminé
+      reopen: Remettre en cours
+      multiOn: Multi-EXP
+      multiOff: Retirer du Multi-EXP
+      keepGoing: Continue de glisser
+      release: Relâche
+      toastFinished: '{name} est rangé dans Terminés'
+      toastReopened: '{name} est remis en cours'
+      toastMultiOn: '{name} rejoint le Multi-EXP'
+      toastMultiOff: '{name} quitte le Multi-EXP'
+      multiFull: Multi-EXP plein, choisis qui remplacer
+      multiRefused: '{name} ne peut pas rejoindre le Multi-EXP (occupé, épuisé ou trop faible)'
     InnButton:
       label: Aller à l'auberge
       tip: Aller se reposer à l'auberge

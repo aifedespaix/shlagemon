@@ -24,6 +24,7 @@ const PERSISTED_STORE_GETTERS = {
   breeding: useBreedingStore,
   casino: useCasinoStore,
   deckFilter: useDeckFilterStore,
+  dexFinished: useDexFinishedStore,
   dexFilter: useDexFilterStore,
   dialog: useDialogStore,
   disease: useDiseaseStore,

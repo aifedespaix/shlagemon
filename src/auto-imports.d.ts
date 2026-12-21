@@ -263,6 +263,7 @@ declare global {
   const useDevicesList: typeof import('@vueuse/core').useDevicesList
   const useDexDetailModalStore: typeof import('./stores/dexDetailModal').useDexDetailModalStore
   const useDexFilterStore: typeof import('./stores/dexFilter').useDexFilterStore
+  const useDexFinishedStore: typeof import('./stores/dexFinished').useDexFinishedStore
   const useDexInfoModalStore: typeof import('./stores/dexInfoModal').useDexInfoModalStore
   const useDexMissingModalStore: typeof import('./stores/dexMissingModal').useDexMissingModalStore
   const useDialogStore: typeof import('./stores/dialog').useDialogStore
@@ -646,7 +647,7 @@ declare global {
   export type { DeckSort } from './stores/deckFilter'
   import('./stores/deckFilter')
   // @ts-ignore
-  export type { DexSort } from './stores/dexFilter'
+  export type { DexSort, DexStatus } from './stores/dexFilter'
   import('./stores/dexFilter')
   // @ts-ignore
   export type { DexInfoLive } from './stores/dexInfoModal'
@@ -987,6 +988,7 @@ declare module 'vue' {
     readonly useDevicesList: UnwrapRef<typeof import('@vueuse/core')['useDevicesList']>
     readonly useDexDetailModalStore: UnwrapRef<typeof import('./stores/dexDetailModal')['useDexDetailModalStore']>
     readonly useDexFilterStore: UnwrapRef<typeof import('./stores/dexFilter')['useDexFilterStore']>
+    readonly useDexFinishedStore: UnwrapRef<typeof import('./stores/dexFinished')['useDexFinishedStore']>
     readonly useDexInfoModalStore: UnwrapRef<typeof import('./stores/dexInfoModal')['useDexInfoModalStore']>
     readonly useDexMissingModalStore: UnwrapRef<typeof import('./stores/dexMissingModal')['useDexMissingModalStore']>
     readonly useDialogStore: UnwrapRef<typeof import('./stores/dialog')['useDialogStore']>

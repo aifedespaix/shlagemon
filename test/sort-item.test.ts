@@ -37,7 +37,7 @@ describe('shlagedex sort item', () => {
       },
     })
 
-    const items = wrapper.findAll('button.relative')
+    const items = wrapper.findAll('button[role="option"]')
     expect(items.length).toBe(2)
     // Active Shlagemon should remain first regardless of sort
     expect(items[0].text()).toContain(i18n.global.t(withoutItem.base.name))

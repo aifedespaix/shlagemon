@@ -3,6 +3,9 @@ fr:
   viewList: Afficher en liste
   search: Rechercher
   noResult: Aucun Shlagémon ne correspond à la recherche.
+  allFinished: Tout est terminé. Rien à poursuivre ici.
+  noneFinished: Aucun terminé pour l'instant. Glisse une carte vers la droite pour en ranger un.
+  showAll: Tout afficher
   sortBy: Trier par
   missingHint: Clic droit ici pour voir les Shlagémons manquants
   sort:
@@ -24,6 +27,9 @@ en:
   viewList: Show as list
   search: Search
   noResult: No Shlagemon matches your search.
+  allFinished: Everything is finished. Nothing left to work on here.
+  noneFinished: Nothing finished yet. Swipe a card right to put one away.
+  showAll: Show all
   sortBy: Sort by
   missingHint: Right-click here to see missing Shlagemons
   sort:

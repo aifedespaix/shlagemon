@@ -1,0 +1,26 @@
+fr:
+  finish: Terminé
+  reopen: Remettre en cours
+  multiOn: Multi-EXP
+  multiOff: Retirer du Multi-EXP
+  keepGoing: Continue de glisser
+  release: Relâche
+  toastFinished: '{name} est rangé dans Terminés'
+  toastReopened: '{name} est remis en cours'
+  toastMultiOn: '{name} rejoint le Multi-EXP'
+  toastMultiOff: '{name} quitte le Multi-EXP'
+  multiFull: Multi-EXP plein, choisis qui remplacer
+  multiRefused: '{name} ne peut pas rejoindre le Multi-EXP (occupé, épuisé ou trop faible)'
+en:
+  finish: Finished
+  reopen: Put back in progress
+  multiOn: Multi-EXP
+  multiOff: Remove from Multi-EXP
+  keepGoing: Keep swiping
+  release: Release
+  toastFinished: '{name} moved to Finished'
+  toastReopened: '{name} is back in progress'
+  toastMultiOn: '{name} joined the Multi-EXP'
+  toastMultiOff: '{name} left the Multi-EXP'
+  multiFull: Multi-EXP is full, pick who to replace
+  multiRefused: '{name} cannot join the Multi-EXP (busy, exhausted or too low)'

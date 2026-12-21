@@ -162,8 +162,10 @@ const query = computed(() => rawQuery.value ? delayedQuery.value : '')
 const sortedMons = computed(() => {
   void locale?.value
   const hidden = new Set(props.hiddenIds)
-  const sorted: DexShlagemon[] = hidden.size
-    ? dex.shlagemons.filter(m => !hidden.has(m.id))
+  // Dossier Terminés / En cours : seulement dans le Shlagédex (les sélecteurs voient tout).
+  const status = props.externalControls ? filter.status : 'all'
+  const sorted: DexShlagemon[] = (hidden.size || status !== 'all')
+    ? dex.shlagemons.filter(m => !hidden.has(m.id) && (status === 'all' || (status === 'done') === !!m.finished))
     : [...dex.shlagemons]
   switch (filter.sortBy) {
     case 'level':
@@ -368,6 +370,7 @@ watch(
             <slot name="header-extra" />
           </template>
         </UiListToolbar>
+        <ShlagemonFinishedFilter v-if="props.externalControls" />
         <div v-else class="min-w-0 flex flex-wrap items-center gap-1 sm:flex-nowrap">
           <div class="min-w-0 w-full sm:w-auto sm:flex-1">
             <UiSearchInput
@@ -392,32 +395,45 @@ watch(
             </span>
           </UiInfo>
         </div>
-        <ShlagemonListItem
+        <ShlagemonSwipeRow
           v-for="mon in visibleMons"
           :key="mon.id"
           :mon="mon"
-          :is-active="isActive(mon)"
-          :is-highlighted="isHighlighted(mon)"
-          :disabled="props.disabledIds.includes(mon.id)"
-          :locked="isLocked"
-          :item="mon.heldItemId ? items[mon.heldItemId] : null"
-          :show-checkbox="props.showCheckbox"
-          :show-lineage="props.showLineage"
-          :layout="filter.view"
-          :sort-by="filter.sortBy"
-          @click="() => handleSelect(mon)"
-          @activate="() => handleActivate(mon)"
-        />
+          :swipe="props.externalControls && filter.view === 'list' && !isLocked"
+        >
+          <ShlagemonListItem
+            :mon="mon"
+            :is-active="isActive(mon)"
+            :is-highlighted="isHighlighted(mon)"
+            :disabled="props.disabledIds.includes(mon.id)"
+            :locked="isLocked"
+            :item="mon.heldItemId ? items[mon.heldItemId] : null"
+            :show-checkbox="props.showCheckbox"
+            :show-lineage="props.showLineage"
+            :layout="filter.view"
+            :sort-by="filter.sortBy"
+            @click="() => handleSelect(mon)"
+            @activate="() => handleActivate(mon)"
+          />
+        </ShlagemonSwipeRow>
       </div>
       <!-- Sentinelle : déclenche le rendu des cartes suivantes en défilant -->
       <div v-if="hasMore" ref="sentinel" class="h-px shrink-0" aria-hidden="true" />
       <!-- Aucun résultat : centré dans l'espace (la modale garde sa taille) -->
       <p
         v-if="!displayedMons.length"
-        class="my-auto py-8 text-center text-sm opacity-70"
+        class="my-auto flex flex-col items-center gap-2 py-8 text-center text-sm opacity-70"
         role="status"
       >
-        {{ t('components.shlagemon.ListGeneric.noResult') }}
+        <template v-if="props.externalControls && filter.status !== 'all' && !query && dex.shlagemons.length">
+          {{ filter.status === 'open' ? t('components.shlagemon.ListGeneric.allFinished') : t('components.shlagemon.ListGeneric.noneFinished') }}
+          <UiButton size="sm" variant="outline" @click="filter.status = 'all'">
+            {{ t('components.shlagemon.ListGeneric.showAll') }}
+          </UiButton>
+        </template>
+        <template v-else>
+          {{ t('components.shlagemon.ListGeneric.noResult') }}
+        </template>
       </p>
     </template>
   </LayoutScrollablePanel>

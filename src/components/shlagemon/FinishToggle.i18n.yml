@@ -1,0 +1,14 @@
+fr:
+  finish: Marquer terminé
+  reopen: Remettre en cours
+  finishLineage: 'Ranger aussi les {n} autres formes de la lignée | Ranger aussi les {n} autres formes de la lignée'
+  reopenLineage: 'Remettre aussi les {n} autres formes de la lignée | Remettre aussi les {n} autres formes de la lignée'
+  offHint: Il reste dans l'équipe et dans le Shlagédex, dans le dossier Terminés.
+  onHint: Il est dans le dossier Terminés, toujours possédé et jouable.
+en:
+  finish: Mark as finished
+  reopen: Put back in progress
+  finishLineage: 'Also put away the {n} other forms of the line | Also put away the {n} other forms of the line'
+  reopenLineage: 'Also put back the {n} other forms of the line | Also put back the {n} other forms of the line'
+  offHint: It stays in your team and in the Shlagédex, in the Finished folder.
+  onHint: It is in the Finished folder, still owned and playable.
