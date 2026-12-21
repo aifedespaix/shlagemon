@@ -2219,6 +2219,34 @@ components:
       last:
         throw: 'Last gesture: throw'
         hit: 'Last gesture: shake ({n} hits)'
+      modes:
+        off: Off
+        all: All
+        capture: Throw
+        attack: Shake
+    MotionPromptHost:
+      invite:
+        title: Play with motion?
+        text: On a phone, a flick of the wrist can throw a Shlagéball and shaking the device can attack. Want to try? You can change everything in Settings.
+      review:
+        title: Keep the gestures?
+        text: You have played a few fights with gestures. What do you want to do?
+      permission:
+        title: Sensor access lost
+        text: Gestures are on but the phone no longer sends motion. Allow sensor access again.
+        allow: Allow again
+        off: Turn gestures off
+      modes:
+        all: Enable everything (throw and shake)
+        capture: Ball throw only
+        attack: Shake attack only
+      keep:
+        all: Keep everything
+        capture: Keep the throw only
+        attack: Keep the shake only
+        off: Turn gestures off
+      later: Not now
+      never: No thanks
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

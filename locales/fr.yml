@@ -2226,6 +2226,34 @@ components:
       last:
         throw: 'Dernier geste : lancer'
         hit: 'Dernier geste : secousse ({n} coups)'
+      modes:
+        off: Désactivé
+        all: Tout
+        capture: Lancer
+        attack: Secousse
+    MotionPromptHost:
+      invite:
+        title: Jouer avec le mouvement ?
+        text: Sur téléphone, un coup de poignet peut lancer une Shlagéball et secouer l'appareil peut attaquer. Tu veux essayer ? Tu pourras tout changer dans Paramètres.
+      review:
+        title: Tu gardes les gestes ?
+        text: Tu viens de jouer quelques combats avec les gestes. Qu'est-ce que tu en fais ?
+      permission:
+        title: Accès aux capteurs perdu
+        text: Les gestes sont activés mais le téléphone n'envoie plus de mouvement. Il faut autoriser de nouveau l'accès aux capteurs.
+        allow: Autoriser de nouveau
+        off: Désactiver les gestes
+      modes:
+        all: Tout activer (lancer et secousse)
+        capture: Lancer de ball seulement
+        attack: Secousse d'attaque seulement
+      keep:
+        all: Garder tout
+        capture: Garder le lancer seulement
+        attack: Garder la secousse seulement
+        off: Désactiver les gestes
+      later: Pas maintenant
+      never: Non merci
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

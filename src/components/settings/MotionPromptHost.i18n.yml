@@ -1,0 +1,46 @@
+fr:
+  invite:
+    title: Jouer avec le mouvement ?
+    text: "Sur téléphone, un coup de poignet peut lancer une Shlagéball et secouer l'appareil peut attaquer. Tu veux essayer ? Tu pourras tout changer dans Paramètres."
+  review:
+    title: Tu gardes les gestes ?
+    text: Tu viens de jouer quelques combats avec les gestes. Qu'est-ce que tu en fais ?
+  permission:
+    title: Accès aux capteurs perdu
+    text: Les gestes sont activés mais le téléphone n'envoie plus de mouvement. Il faut autoriser de nouveau l'accès aux capteurs.
+    allow: Autoriser de nouveau
+    off: Désactiver les gestes
+  modes:
+    all: Tout activer (lancer et secousse)
+    capture: Lancer de ball seulement
+    attack: Secousse d'attaque seulement
+  keep:
+    all: Garder tout
+    capture: Garder le lancer seulement
+    attack: Garder la secousse seulement
+    off: Désactiver les gestes
+  later: Pas maintenant
+  never: Non merci
+en:
+  invite:
+    title: Play with motion?
+    text: 'On a phone, a flick of the wrist can throw a Shlagéball and shaking the device can attack. Want to try? You can change everything in Settings.'
+  review:
+    title: Keep the gestures?
+    text: You have played a few fights with gestures. What do you want to do?
+  permission:
+    title: Sensor access lost
+    text: Gestures are on but the phone no longer sends motion. Allow sensor access again.
+    allow: Allow again
+    off: Turn gestures off
+  modes:
+    all: Enable everything (throw and shake)
+    capture: Ball throw only
+    attack: Shake attack only
+  keep:
+    all: Keep everything
+    capture: Keep the throw only
+    attack: Keep the shake only
+    off: Turn gestures off
+  later: Not now
+  never: No thanks

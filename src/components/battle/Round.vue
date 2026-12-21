@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ClickPop } from '~/components/battle/ClickPops.vue'
 import type { InfoCardBarKind, InfoCardOwnership, InfoCardReaction } from '~/components/battle/InfoCard.vue'
+import type { MotionBubble } from '~/components/battle/MotionBubbles.vue'
 import type { BallId } from '~/data/items/shlageball'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
@@ -114,6 +115,11 @@ const playerMaxHp = computed(() => dex.maxHp(displayedPlayer.value))
 const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
+/** Parcours de découverte des gestes : compte les victoires et captures. */
+const motionOnboarding = useMotionOnboardingStore()
+/** Le combat ou la capture en cours a été lancé par un geste (pour la question « tu gardes ? »). */
+let fightHitByGesture = false
+let captureByGesture = false
 const captureRef = ref<{ open: () => void } | null>(null)
 const croa = useSpaceCroaStore()
 const ballStore = useBallStore()
@@ -320,6 +326,7 @@ watch(capturing, (val) => {
 
 /** Manual hits shown where the player tapped. */
 const { entries: clickPops, push: pushClickPop, clear: clearClickPops } = useTimedEntries<Omit<ClickPop, 'id'>>(700, 6)
+const { entries: motionBubbles, push: pushMotionBubble, clear: clearMotionBubbles } = useTimedEntries<Omit<MotionBubble, 'id'>>(650, 8)
 /** Incremented on each landed manual hit. */
 const enemyClickHitKey = ref(0)
 /** The enemy recoils on manual hits and on the player's auto-attacks. */
@@ -488,6 +495,8 @@ function startBattle() {
   lastBattleStart = Date.now()
   clickDamageQueue.length = 0
   clearClickPops()
+  clearMotionBubbles()
+  fightHitByGesture = false
   dex.setActiveShlagemon(displayedPlayer.value)
   coreStartBattle(displayedEnemy.value)
 }
@@ -501,6 +510,8 @@ function handleEnd() {
   const lose = playerHp.value <= 0 && enemyHp.value > 0
   if (win) {
     dex.recordDefeat(displayedPlayer.value, displayedEnemy.value)
+    motionOnboarding.registerKill(fightHitByGesture)
+    fightHitByGesture = false
     emitResult('win')
   }
   else if (lose) {
@@ -512,7 +523,10 @@ function handleEnd() {
 }
 
 async function onCaptureEnd(success: boolean) {
+  const viaGesture = captureByGesture
+  captureByGesture = false
   if (success && props.enemy) {
+    motionOnboarding.registerCapture(viaGesture)
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
     if (props.enemy.isUltra)
       ultraShinySfx()
@@ -644,34 +658,66 @@ const enemyArea = ref<HTMLElement | null>(null)
 
 /**
  * Gestes au mouvement du téléphone (réglage Paramètres) : un lancer jette la ball,
- * chaque aller-retour d'une secousse frappe (sans le throttle du doigt : la cadence suit le poignet). Mêmes actions que les boutons : la capture garde ses
- * verrous et son cooldown, la frappe passe par l'attaque manuelle.
+ * chaque aller-retour d'une secousse frappe (sans le throttle du doigt : la cadence
+ * suit le poignet). Mêmes actions que les boutons : la capture garde ses verrous
+ * et son cooldown. Chaque coup fait claquer une bulle de BD sur l'ennemi.
  */
 const accessibility = useAccessibilityStore()
-const motionFlash = ref<'throw' | 'hit' | null>(null)
+const motionFlash = ref(false)
 let motionFlashTimer: ReturnType<typeof setTimeout> | undefined
 onBeforeUnmount(() => clearTimeout(motionFlashTimer))
-function flashMotion(kind: 'throw' | 'hit') {
-  motionFlash.value = kind
-  vibrate(kind === 'throw'
-    ? HAPTIC.commit
-    : 12)
+/** Série de coups en cours : tous les 3 coups, une grosse bulle. */
+let motionStreak = 0
+let motionLastHitAt = 0
+const MOTION_WORDS = [
+  'TAP !',
+  'POW !',
+  'PAF !',
+  'BAM !',
+  'CLAC !',
+  'WHAM !',
+  'BOUM !',
+  'TCHAC !',
+]
+function flashMotion() {
+  motionFlash.value = true
   clearTimeout(motionFlashTimer)
-  motionFlashTimer = setTimeout(() => (motionFlash.value = null), 900)
+  motionFlashTimer = setTimeout(() => (motionFlash.value = false), 500)
 }
 function onMotionGesture(kind: 'throw' | 'hit') {
   if (kind === 'throw') {
-    if (!showCapture.value || capturing.value || playerHp.value <= 0 || enemyHp.value <= 0)
+    if (!accessibility.motionThrowEnabled || !showCapture.value || capturing.value || playerHp.value <= 0 || enemyHp.value <= 0)
       return
-    flashMotion('throw')
+    flashMotion()
+    vibrate(HAPTIC.commit)
+    captureByGesture = true
     captureRef.value?.open()
     return
   }
-  if (!canClickAttack.value || capturing.value || !enemyArea.value)
+  if (!accessibility.motionHitEnabled || !canClickAttack.value || capturing.value || !enemyArea.value)
     return
+  const now = Date.now()
+  motionStreak = now - motionLastHitAt < 700
+    ? motionStreak + 1
+    : 1
+  motionLastHitAt = now
+  const big = motionStreak % 3 === 0
+  fightHitByGesture = true
+  flashMotion()
+  vibrate(big
+    ? [18, 14, 30]
+    : 12)
+  pushMotionBubble({
+    x: 25 + Math.random() * 50,
+    y: 20 + Math.random() * 50,
+    rot: Math.round(-28 + Math.random() * 56),
+    word: big
+      ? 'BOUM !'
+      : MOTION_WORDS[Math.floor(Math.random() * (MOTION_WORDS.length - 1))]!,
+    big,
+  })
   const rect = enemyArea.value.getBoundingClientRect()
-  flashMotion('hit')
-  performClickAttack(rect.width / 2, rect.height / 2)
+  performClickAttack(rect.width / 2 + (Math.random() - 0.5) * rect.width * 0.4, rect.height / 2 + (Math.random() - 0.5) * rect.height * 0.3)
 }
 useMotionGestures({
   enabled: () => accessibility.motionControls,
@@ -746,6 +792,7 @@ function onClick(e: MouseEvent) {
           </div>
         </Transition>
         <BattleClickPops :entries="clickPops" />
+        <BattleMotionBubbles :entries="motionBubbles" />
         <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
         <BattleRewardPops />
         <BattleTapHint v-if="canClickAttack && feedback.showTapHint" />
@@ -843,7 +890,6 @@ function onClick(e: MouseEvent) {
         aria-hidden="true"
       >
         <div class="i-carbon-mobile" />
-        <span v-if="motionFlash">{{ t(`components.battle.Round.motion.${motionFlash}`) }}</span>
       </div>
 
       <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">

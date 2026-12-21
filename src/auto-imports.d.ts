@@ -21,6 +21,9 @@ declare global {
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
+  const MOTION_INVITE_CAPTURES: typeof import('./stores/motionOnboarding').MOTION_INVITE_CAPTURES
+  const MOTION_INVITE_KILLS: typeof import('./stores/motionOnboarding').MOTION_INVITE_KILLS
+  const MOTION_REVIEW_USES: typeof import('./stores/motionOnboarding').MOTION_REVIEW_USES
   const MULTI_EXP_BASE_POOL: typeof import('./stores/multiExp').MULTI_EXP_BASE_POOL
   const MULTI_EXP_MAX_ACTIVE_COST: typeof import('./stores/multiExp').MULTI_EXP_MAX_ACTIVE_COST
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
@@ -372,6 +375,7 @@ declare global {
   const useMobileTabStore: typeof import('./stores/mobileTab').useMobileTabStore
   const useModel: typeof import('vue').useModel
   const useMotionGestures: typeof import('./composables/useMotionGestures').useMotionGestures
+  const useMotionOnboardingStore: typeof import('./stores/motionOnboarding').useMotionOnboardingStore
   const useMounted: typeof import('@vueuse/core').useMounted
   const useMouse: typeof import('@vueuse/core').useMouse
   const useMouseInElement: typeof import('@vueuse/core').useMouseInElement
@@ -696,6 +700,9 @@ declare global {
   export type { MobileTab } from './stores/mobileTab'
   import('./stores/mobileTab')
   // @ts-ignore
+  export type { MotionPrompt } from './stores/motionOnboarding'
+  import('./stores/motionOnboarding')
+  // @ts-ignore
   export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
   import('./stores/multiExp')
   // @ts-ignore
@@ -751,6 +758,9 @@ declare module 'vue' {
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
+    readonly MOTION_INVITE_CAPTURES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_CAPTURES']>
+    readonly MOTION_INVITE_KILLS: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_KILLS']>
+    readonly MOTION_REVIEW_USES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_REVIEW_USES']>
     readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
     readonly MULTI_EXP_MAX_ACTIVE_COST: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_ACTIVE_COST']>
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
@@ -1101,6 +1111,7 @@ declare module 'vue' {
     readonly useMobileTabStore: UnwrapRef<typeof import('./stores/mobileTab')['useMobileTabStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
     readonly useMotionGestures: UnwrapRef<typeof import('./composables/useMotionGestures')['useMotionGestures']>
+    readonly useMotionOnboardingStore: UnwrapRef<typeof import('./stores/motionOnboarding')['useMotionOnboardingStore']>
     readonly useMounted: UnwrapRef<typeof import('@vueuse/core')['useMounted']>
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
     readonly useMouseInElement: UnwrapRef<typeof import('@vueuse/core')['useMouseInElement']>

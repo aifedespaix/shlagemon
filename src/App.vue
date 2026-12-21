@@ -7,4 +7,5 @@ useZoneTravelDirector()
   <RouterView />
   <PwaInstallBanner />
   <NotificationToasts />
+  <SettingsMotionPromptHost />
 </template>

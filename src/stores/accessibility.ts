@@ -23,7 +23,13 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
   const zoneTravelMode = ref<'full' | 'fast' | 'off'>('full')
 
   /** Gestes au mouvement du téléphone (lancer = ball, secousse = attaque). Désactivé par défaut. */
-  const motionControls = ref(false)
+  const motionMode = ref<'off' | 'all' | 'capture' | 'attack'>('off')
+  /** Au moins un geste est actif. */
+  const motionControls = computed(() => motionMode.value !== 'off')
+  /** Le lancer jette la ball. */
+  const motionThrowEnabled = computed(() => motionMode.value === 'all' || motionMode.value === 'capture')
+  /** La secousse frappe. */
+  const motionHitEnabled = computed(() => motionMode.value === 'all' || motionMode.value === 'attack')
   /** Sensibilité des gestes, de 1 (peu) à 5 (très). */
   const motionSensitivity = ref(3)
 
@@ -39,7 +45,10 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
     autoHideTooltips,
     reduceMotionOverride,
     zoneTravelMode,
+    motionMode,
     motionControls,
+    motionThrowEnabled,
+    motionHitEnabled,
     motionSensitivity,
     setAutoHideTooltips,
     setReduceMotionOverride,

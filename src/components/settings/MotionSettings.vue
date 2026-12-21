@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia'
 import { isMotionSupported, requestMotionPermission, useMotionGestures } from '~/composables/useMotionGestures'
 import SettingsGroup from './SettingsGroup.vue'
-import SettingsToggle from './SettingsToggle.vue'
+import SettingsSegmented from './SettingsSegmented.vue'
 
 /**
  * Commandes au mouvement du téléphone : lancer = ball, secousse = attaque.
@@ -11,7 +11,12 @@ import SettingsToggle from './SettingsToggle.vue'
  */
 const { t } = useI18n()
 const accessibility = useAccessibilityStore()
-const { motionControls, motionSensitivity } = storeToRefs(accessibility)
+const { motionMode, motionControls, motionSensitivity } = storeToRefs(accessibility)
+const MODES = ['off', 'all', 'capture', 'attack'] as const
+const modeOptions = computed(() => MODES.map(m => ({
+  value: m as string,
+  label: t(`components.settings.MotionSettings.modes.${m}`),
+})))
 const supported = ref(false)
 const denied = ref(false)
 const intensity = ref(0)
@@ -22,21 +27,20 @@ onMounted(() => {
   supported.value = isMotionSupported()
 })
 
-const enabledModel = computed({
-  get: () => motionControls.value,
-  set: (value: boolean) => {
-    if (!value) {
-      motionControls.value = false
-      return
-    }
-    denied.value = false
-    // Appelé directement dans le clic : iOS exige un geste de l'utilisateur.
-    requestMotionPermission().then((ok) => {
-      motionControls.value = ok
-      denied.value = !ok
-    })
-  },
-})
+function setMode(value: string) {
+  const mode = value as typeof MODES[number]
+  if (mode === 'off') {
+    motionMode.value = 'off'
+    return
+  }
+  denied.value = false
+  // Appelé directement dans le clic : iOS exige un geste de l'utilisateur.
+  requestMotionPermission().then((ok) => {
+    if (ok)
+      motionMode.value = mode
+    denied.value = !ok
+  })
+}
 
 // Zone de test : la modale est ouverte, donc `onGesture` reste muet ; on lit tout via `onAnyGesture`.
 useMotionGestures({
@@ -56,12 +60,17 @@ useMotionGestures({
 
 <template>
   <SettingsGroup :title="t('components.settings.MotionSettings.title')">
-    <SettingsToggle
-      v-model="enabledModel"
-      :label="t('components.settings.MotionSettings.label')"
-      :description="supported ? t('components.settings.MotionSettings.description') : t('components.settings.MotionSettings.unsupported')"
-      :disabled="!supported"
-    />
+    <div class="flex flex-col gap-2 px-3 py-2" :class="{ 'pointer-events-none opacity-50': !supported }">
+      <p class="text-xs text-gray-500 dark:text-gray-400">
+        {{ supported ? t('components.settings.MotionSettings.description') : t('components.settings.MotionSettings.unsupported') }}
+      </p>
+      <SettingsSegmented
+        :model-value="motionMode"
+        :options="modeOptions"
+        :label="t('components.settings.MotionSettings.label')"
+        @update:model-value="setMode"
+      />
+    </div>
     <p v-if="denied" class="px-3 text-xs text-red-600 dark:text-red-400">
       {{ t('components.settings.MotionSettings.denied') }}
     </p>
