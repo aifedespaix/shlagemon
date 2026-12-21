@@ -15,7 +15,7 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
-import { AUTO_AVG_ASTEROID_REWARD, autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
+import { AUTO_AVG_ASTEROID_REWARD, autoChainMax, autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
@@ -255,6 +255,21 @@ onBeforeUnmount(() => {
   autoShooter.labOpen = false
 })
 const autoShooterActive = computed(() => isInteractive.value && autoShooter.enabled && !wave.active.value)
+/** Incrémenté à chaque tir du tireur : relance le flash de la barre du bas. */
+const autoShotCount = ref(0)
+/** Multiplicateur de chaîne affiché en grand, avec une couleur qui chauffe quand il approche du plafond. */
+const chainShown = computed(() => (Math.round(autoShooter.multiplier * 10) / 10).toLocaleString('fr-FR'))
+const chainClass = computed(() => {
+  const max = 1 + autoChainMax(autoShooter.levels.chain)
+  const part = max > 1
+    ? (autoShooter.multiplier - 1) / (max - 1)
+    : 0
+  if (part >= 0.9)
+    return 'text-amber-300'
+  if (part >= 0.5)
+    return 'text-orange-300'
+  return 'text-cyan-200'
+})
 const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
 
 /** Verse le gain d'une bombe (auto ou surcharge) et la recherche passive correspondante. */
@@ -278,6 +293,7 @@ function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: numbe
 function fireAutoBomb() {
   if (!sceneHandle)
     return
+  autoShotCount.value++
   const bomb = autoShooter.rollBomb()
   if (!bomb.hit)
     return
@@ -1327,6 +1343,37 @@ const ui = useUIStore()
 
           <LaboratoryAutoShooter v-model="autoPanelOpen" />
 
+          <div
+            v-if="isInteractive && autoShooter.enabled && !wave.active.value"
+            class="pointer-events-none absolute bottom-3 left-1/2 z-[80] w-[min(70%,24rem)] -translate-x-1/2"
+            :aria-label="t('components.panel.Laboratory.shotBar')"
+            role="progressbar"
+            :aria-valuenow="Math.round(autoRatio * 100)"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="mb-1 flex items-end justify-center">
+              <span
+                :key="chainShown"
+                class="chain-pop rounded-lg bg-slate-950/80 px-3 py-0.5 text-3xl font-bold tabular-nums ring-1 ring-white/15"
+                :class="chainClass"
+              >
+                ×{{ chainShown }}
+              </span>
+            </div>
+            <div class="relative h-2.5 overflow-hidden rounded-full bg-slate-950/70 ring-1 ring-white/15">
+              <div
+                class="h-full rounded-full bg-cyan-300"
+                :style="{ width: `${autoRatio * 100}%`, transition: autoRatio < 0.05 ? 'none' : 'width 260ms linear' }"
+              />
+              <div
+                v-if="autoShotCount > 0"
+                :key="autoShotCount"
+                class="shot-flash absolute inset-0 rounded-full bg-white"
+              />
+            </div>
+          </div>
+
           <LaboratoryHud
             v-if="isInteractive"
             ref="hudRef"
@@ -1361,3 +1408,35 @@ const ui = useUIStore()
     </Teleport>
   </LayoutTitledPanel>
 </template>
+
+<style scoped>
+.chain-pop {
+  display: inline-block;
+  animation: chain-pop 260ms ease-out;
+}
+@keyframes chain-pop {
+  from {
+    transform: scale(1.35);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.shot-flash {
+  opacity: 0;
+  animation: shot-flash 450ms ease-out;
+}
+@keyframes shot-flash {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-flash {
+    animation-duration: 1ms;
+  }
+}
+</style>

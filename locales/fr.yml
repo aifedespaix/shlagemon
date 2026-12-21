@@ -1734,6 +1734,7 @@ components:
         exit: Quitter le plein écran
       fightsOffOn: 'Combats désactivés : aucun Taurus ne lance de combat (cliquer pour les réactiver)'
       fightsOffOff: 'Combats activés : un Taurus peut lancer la vague (cliquer pour les désactiver)'
+      shotBar: Prochain tir du tireur
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé
