@@ -4123,7 +4123,7 @@ components:
       weeklyHint: 'Type de la semaine : {type}. Un Shlagémon de ce type dans l’équipe donne +50 % de ShlagPur.'
       alreadyRunning: Déjà en cours, choisis-en une autre
       autoFail: Pas assez de Shlagémons libres qui puissent encore gagner de la rareté pour tous les postes (ceux au plafond sont écartés).
-      autoFailResources: 'Pas assez de Shlagémons libres de rareté {rarity} pour tous les postes.'
+      autoFailResources: Pas assez de Shlagémons libres de rareté {rarity} pour tous les postes.
       hiddenMaxed: '{count} déjà au plafond de rareté, non proposés pour cette mission.'
       noneEligible: Aucun Shlagémon libre ne convient à ce poste.
       moreHidden: + {count} autres Shlagémons conviennent (les moins avancés sont affichés).
@@ -4249,8 +4249,8 @@ components:
       rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
       repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
       repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
-      farmTitle: 'Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l''espace !'
-      farmHint: 'En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).'
+      farmTitle: Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l'espace !
+      farmHint: En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).
       farmGo: Aller farmer
     UltraScene:
       back: Expédition terminée…
@@ -4263,6 +4263,42 @@ components:
       continue: Continuer
       skip: Passer
       reduced: Animations réduites
+    AutoShooter:
+      title: Tireur automatique
+      button: Tireur
+      intro: Une bombe part toute seule sur le champ d’astéroïdes. Améliore-la avec des Schlags purs pour en gagner beaucoup plus.
+      stats:
+        rate: SP / min
+        chain: Chaîne
+        invested: Investi
+      balance: Solde
+      enabled: Tir automatique actif
+      last: 'Dernière bombe : +{n} Schlags purs'
+      max: Max
+      best: 'Meilleur achat : {track} (rentabilisé en {h} h de tir).'
+      rules: 'Une bombe réussie monte la chaîne, un raté la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
+      fx:
+        cadence: une bombe / {s} s
+        precision: '{p} % de réussite'
+        density: '{n} astéroïdes par bombe'
+        chain: chaîne jusqu’à ×{x}
+        crit: critique {p} % (×{x})
+      tracks:
+        cadence:
+          name: Cadence
+          hint: Plus de bombes par minute.
+        precision:
+          name: Précision
+          hint: Moins de ratés, et une chaîne qui tient.
+        density:
+          name: Densité
+          hint: Plus d’astéroïdes détruits par bombe.
+        chain:
+          name: Chaîne
+          hint: Plafond du multiplicateur de bombes réussies à la suite.
+        crit:
+          name: Critique
+          hint: Chance et puissance d’un coup critique.
   achievement:
     Item:
       claim: +{n}

@@ -18,6 +18,7 @@ const PERSISTED_STORE_GETTERS = {
   ambush: useAmbushStore,
   anomaly: useAnomalyStore,
   autoPotion: useAutoPotionStore,
+  autoShooter: useAutoShooterStore,
   ball: useBallStore,
   bar: useBarStore,
   battleStats: useBattleStatsStore,

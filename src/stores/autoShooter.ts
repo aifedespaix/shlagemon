@@ -1,0 +1,103 @@
+import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
+import { defineStore } from 'pinia'
+import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot } from '~/utils/autoShooter'
+
+export interface AutoBombResult {
+  hit: boolean
+  crit: boolean
+  /** Nombre d'astéroïdes visés (0 si raté). */
+  count: number
+  /** Multiplicateur de chaîne appliqué (chaîne avant la bombe). */
+  multiplier: number
+  /** Puissance du critique (1 sans critique). */
+  critPower: number
+}
+
+/**
+ * Tireur automatique du laboratoire : niveaux achetés en Schlags purs, chaîne
+ * de bombes réussies. Il ne tire que quand le laboratoire est ouvert (le
+ * composant du labo le pilote) et jamais sur les reliques ni pendant une vague.
+ */
+export const useAutoShooterStore = defineStore('autoShooter', () => {
+  const game = useGameStore()
+  const levels = ref<AutoLevels>(emptyLevels())
+  const enabled = ref(true)
+  /** Bonus de chaîne courant (non sauvegardé : repart de zéro à chaque session). */
+  const chain = ref(0)
+  /** Dernier gain d'une bombe, pour l'affichage. */
+  const lastGain = ref(0)
+
+  const invested = computed(() => investedAt(levels.value))
+  const perMinute = computed(() => expectedPerMinute(levels.value))
+  const multiplier = computed(() => chainMultiplier(chain.value, levels.value))
+
+  function costOf(track: AutoTrackId): number | null {
+    return autoCost(track, levels.value[track])
+  }
+
+  function canBuy(track: AutoTrackId): boolean {
+    const c = costOf(track)
+    return c !== null && game.shlagpur >= c
+  }
+
+  function buy(track: AutoTrackId): boolean {
+    const c = costOf(track)
+    if (c === null || game.shlagpur < c)
+      return false
+    game.addShlagpur(-c)
+    levels.value[track] += 1
+    return true
+  }
+
+  /** Lance une bombe : tirage, mise à jour de la chaîne. Le gain réel est calculé par le labo. */
+  function rollBomb(random: () => number = Math.random): AutoBombResult {
+    const roll = rollShot(levels.value, random(), random())
+    const multiplierBefore = chainMultiplier(chain.value, levels.value)
+    chain.value = nextChain(chain.value, roll.hit, levels.value)
+    return {
+      hit: roll.hit,
+      crit: roll.crit,
+      count: roll.hit
+        ? rollDensity(levels.value.density, random())
+        : 0,
+      multiplier: multiplierBefore,
+      critPower: roll.crit
+        ? autoCritPower(levels.value.crit)
+        : 1,
+    }
+  }
+
+  function resetChain() {
+    chain.value = 0
+  }
+
+  function reset() {
+    levels.value = emptyLevels()
+    enabled.value = true
+    chain.value = 0
+    lastGain.value = 0
+  }
+
+  const allMaxed = computed(() => AUTO_TRACK_IDS.every(id => levels.value[id] >= AUTO_MAX_LEVEL))
+
+  return {
+    levels,
+    enabled,
+    chain,
+    lastGain,
+    invested,
+    perMinute,
+    multiplier,
+    allMaxed,
+    costOf,
+    canBuy,
+    buy,
+    rollBomb,
+    resetChain,
+    reset,
+  }
+}, {
+  persist: {
+    pick: ['levels', 'enabled'],
+  },
+})

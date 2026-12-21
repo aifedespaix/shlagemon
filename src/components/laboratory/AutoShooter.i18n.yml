@@ -1,0 +1,72 @@
+fr:
+  title: Tireur automatique
+  button: Tireur
+  intro: Une bombe part toute seule sur le champ d’astéroïdes. Améliore-la avec des Schlags purs pour en gagner beaucoup plus.
+  stats:
+    rate: SP / min
+    chain: Chaîne
+    invested: Investi
+  balance: Solde
+  enabled: Tir automatique actif
+  last: 'Dernière bombe : +{n} Schlags purs'
+  max: Max
+  best: 'Meilleur achat : {track} (rentabilisé en {h} h de tir).'
+  rules: 'Une bombe réussie monte la chaîne, un raté la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
+  fx:
+    cadence: 'une bombe / {s} s'
+    precision: '{p} % de réussite'
+    density: '{n} astéroïdes par bombe'
+    chain: 'chaîne jusqu’à ×{x}'
+    crit: 'critique {p} % (×{x})'
+  tracks:
+    cadence:
+      name: Cadence
+      hint: Plus de bombes par minute.
+    precision:
+      name: Précision
+      hint: Moins de ratés, et une chaîne qui tient.
+    density:
+      name: Densité
+      hint: Plus d’astéroïdes détruits par bombe.
+    chain:
+      name: Chaîne
+      hint: Plafond du multiplicateur de bombes réussies à la suite.
+    crit:
+      name: Critique
+      hint: Chance et puissance d’un coup critique.
+en:
+  title: Auto shooter
+  button: Shooter
+  intro: A bomb flies on its own at the asteroid field. Upgrade it with pure Shlag to earn far more.
+  stats:
+    rate: SP / min
+    chain: Chain
+    invested: Invested
+  balance: Balance
+  enabled: Auto shooting on
+  last: 'Last bomb: +{n} pure Shlag'
+  max: Max
+  best: 'Best buy: {track} (pays for itself in {h} h of shooting).'
+  rules: 'A successful bomb raises the chain, a miss halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
+  fx:
+    cadence: 'one bomb / {s} s'
+    precision: '{p}% success'
+    density: '{n} asteroids per bomb'
+    chain: 'chain up to ×{x}'
+    crit: 'crit {p}% (×{x})'
+  tracks:
+    cadence:
+      name: Rate of fire
+      hint: More bombs per minute.
+    precision:
+      name: Accuracy
+      hint: Fewer misses, and a chain that holds.
+    density:
+      name: Density
+      hint: More asteroids destroyed per bomb.
+    chain:
+      name: Chain
+      hint: Cap of the multiplier for bombs landed in a row.
+    crit:
+      name: Critical
+      hint: Chance and power of a critical hit.

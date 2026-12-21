@@ -153,6 +153,7 @@ declare module 'vue' {
     InventoryWearableItemIcon: typeof import('./components/inventory/WearableItemIcon.vue')['default']
     InventoryWearableItemModal: typeof import('./components/inventory/WearableItemModal.vue')['default']
     ItemVisual: typeof import('./components/item/Visual.vue')['default']
+    LaboratoryAutoShooter: typeof import('./components/laboratory/AutoShooter.vue')['default']
     LaboratoryExpeditions: typeof import('./components/laboratory/Expeditions.vue')['default']
     LaboratoryHub: typeof import('./components/laboratory/Hub.vue')['default']
     LaboratoryHud: typeof import('./components/laboratory/Hud.vue')['default']

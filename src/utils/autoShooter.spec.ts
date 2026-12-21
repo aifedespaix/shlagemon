@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot } from '~/utils/autoShooter'
+
+const maxed = {
+  cadence: 10,
+  precision: 10,
+  density: 10,
+  chain: 10,
+  crit: 10,
+}
+
+describe('autoShooter', () => {
+  it('part lentement et imprécis, finit rapide et précis', () => {
+    expect(autoInterval(0)).toBe(60)
+    expect(Math.round(autoInterval(10))).toBe(10)
+    expect(autoPrecision(0)).toBe(0.5)
+    expect(autoPrecision(10)).toBe(1)
+  })
+
+  it('vise environ 1 500 SP/min au maximum et quelques SP au départ', () => {
+    expect(expectedPerMinute(emptyLevels())).toBeLessThan(5)
+    expect(expectedPerMinute(maxed)).toBeGreaterThan(1400)
+    expect(expectedPerMinute(maxed)).toBeLessThan(1600)
+  })
+
+  it('coûte 594 000 SP environ en tout', () => {
+    expect(investedAt(maxed)).toBeGreaterThan(550_000)
+    expect(investedAt(maxed)).toBeLessThan(650_000)
+    expect(autoCost('cadence', AUTO_MAX_LEVEL)).toBeNull()
+    expect(autoCost('precision', 0)).toBe(60)
+  })
+
+  it('un raté divise la chaîne par deux, une réussite la monte jusqu\'au plafond', () => {
+    const lv = {
+      ...emptyLevels(),
+      chain: 10,
+    }
+    expect(nextChain(2, false, lv)).toBe(1)
+    expect(nextChain(autoChainMax(10), true, lv)).toBe(autoChainMax(10))
+    expect(nextChain(0, true, lv)).toBe(0.5)
+    expect(chainMultiplier(100, lv)).toBeCloseTo(1 + autoChainMax(10))
+  })
+
+  it('tire selon la précision et arrondit la densité par tirage', () => {
+    expect(rollShot(emptyLevels(), 0.49, 0).hit).toBe(true)
+    expect(rollShot(emptyLevels(), 0.51, 0).hit).toBe(false)
+    expect(rollShot(maxed, 0.99, 0.1).crit).toBe(true)
+    expect(rollDensity(0, 0.9)).toBe(2)
+    expect(rollDensity(1, 0.1)).toBe(3)
+    expect(rollDensity(1, 0.9)).toBe(2)
+  })
+})

@@ -14,6 +14,7 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
+import { autoInterval } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
@@ -105,6 +106,11 @@ const weeklyBonusActive = computed(() => !!activeDexShlagemon.value?.base.types.
 
 const combo = useLaboratoryCombo()
 const wave = useLaboratoryWave()
+const autoShooter = useAutoShooterStore()
+const autoPanelOpen = ref(false)
+/** Secondes écoulées depuis la dernière bombe du tireur automatique. */
+const autoElapsed = ref(0)
+let autoLastTick = Date.now()
 
 const isUnlocked = computed(() => unlocked.value)
 const rendererHost = ref<HTMLElement | null>(null)
@@ -165,6 +171,59 @@ const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   if (outcome)
     resolveWave(outcome)
 }, 200, { immediate: false })
+
+/** Le tireur automatique tire quand le champ d'astéroïdes est ouvert, pas pendant une vague. */
+const autoShooterActive = computed(() => isInteractive.value && autoShooter.enabled && !wave.active.value)
+const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
+
+function fireAutoBomb() {
+  if (!sceneHandle)
+    return
+  const bomb = autoShooter.rollBomb()
+  if (!bomb.hit)
+    return
+  const kills = sceneHandle.autoBomb(bomb.count)
+  if (!kills.length)
+    return
+  audio.playSfx('laboratory-explose-a', {
+    rate: randomPitch(0.8, 0.05),
+  })
+  let gain = 0
+  for (const kill of kills) {
+    const base = Math.min(Math.max(Math.round(kill.rewardMultiplier), 1), 5)
+    gain += asteroidReward(base, kill.type, 1)
+  }
+  gain = Math.round(gain * bomb.multiplier * bomb.critPower * (weeklyBonusActive.value
+    ? WEEKLY_TYPE_BONUS
+    : 1))
+  game.addShlagpur(gain)
+  autoShooter.lastGain = gain
+  // Comme un astéroïde ordinaire : un peu de recherche, jamais plus, et jamais de vague.
+  if (!isResearchReady.value)
+    tryAdvanceResearchProgress(researchGain('rock', 1) * kills.length, false)
+}
+
+const { pause: pauseAutoShooter, resume: resumeAutoShooter } = useIntervalFn(() => {
+  const now = Date.now()
+  // Au plus une seconde par pas : un onglet en veille ne rattrape pas son retard.
+  autoElapsed.value += Math.min(1, (now - autoLastTick) / 1000)
+  autoLastTick = now
+  const interval = autoInterval(autoShooter.levels.cadence)
+  if (autoElapsed.value >= interval) {
+    autoElapsed.value = 0
+    fireAutoBomb()
+  }
+}, 250, { immediate: false })
+
+watch(autoShooterActive, (active) => {
+  if (active) {
+    autoLastTick = Date.now()
+    resumeAutoShooter()
+  }
+  else {
+    pauseAutoShooter()
+  }
+}, { immediate: true })
 
 watch(isInteractiveTicker, (active) => {
   if (active)
@@ -1025,14 +1084,24 @@ const ui = useUIStore()
 
         <div
           v-if="isInteractive"
-          class="absolute right-3 top-3 z-20"
+          class="absolute right-3 top-3 z-20 flex gap-2"
           @pointerdown.stop
         >
+          <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
+            {{ t('components.laboratory.AutoShooter.button') }}
+            <span
+              v-if="autoShooter.enabled"
+              class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
+              :style="{ width: `${autoRatio * 100}%` }"
+            />
+          </UiButton>
           <UiButton size="sm" type="default" variant="outline" @click="backToHub">
             {{ t('components.panel.Laboratory.hub') }}
             <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
           </UiButton>
         </div>
+
+        <LaboratoryAutoShooter v-model="autoPanelOpen" />
 
         <LaboratoryHud
           v-if="isInteractive"

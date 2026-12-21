@@ -1,0 +1,152 @@
+/**
+ * Tireur automatique du laboratoire : bombes lancées seules sur le champ
+ * d'astéroïdes, améliorées avec des Schlags purs.
+ *
+ * Gain moyen par minute = (60 / cadence) × précision × astéroïdes × 2,5 × chaîne
+ * × (1 + critique × (puissance − 1)). 2,6 SP/min au départ, ≈ 1 500 au niveau
+ * maximum partout (≈ 10 Master Shlagéballs par minute), chaîne pleine.
+ */
+
+export type AutoTrackId = 'cadence' | 'precision' | 'density' | 'chain' | 'crit'
+
+export const AUTO_TRACK_IDS: readonly AutoTrackId[] = [
+  'cadence',
+  'precision',
+  'density',
+  'chain',
+  'crit',
+]
+
+export const AUTO_MAX_LEVEL = 10
+
+/** Récompense moyenne d'un astéroïde (taille 1 à 5), base du modèle d'équilibrage. */
+export const AUTO_AVG_ASTEROID_REWARD = 2.5
+
+/** Coût du premier niveau et croissance par niveau, par piste. */
+const TRACK_COST: Record<AutoTrackId, { base: number, growth: number }> = {
+  cadence: { base: 80, growth: 1.98 },
+  precision: { base: 60, growth: 1.9 },
+  density: { base: 120, growth: 1.95 },
+  chain: { base: 180, growth: 1.98 },
+  crit: { base: 220, growth: 1.98 },
+}
+
+/** Bonus de chaîne gagné par bombe réussie ; un raté le divise par deux. */
+export const CHAIN_STEP = 0.5
+
+export type AutoLevels = Record<AutoTrackId, number>
+
+export function emptyLevels(): AutoLevels {
+  return {
+    cadence: 0,
+    precision: 0,
+    density: 0,
+    chain: 0,
+    crit: 0,
+  }
+}
+
+function clampLevel(n: number): number {
+  return Math.min(AUTO_MAX_LEVEL, Math.max(0, Math.floor(n)))
+}
+
+/** Prix du niveau suivant (`level` = niveau actuel), `null` au maximum. */
+export function autoCost(track: AutoTrackId, level: number): number | null {
+  const n = clampLevel(level)
+  if (n >= AUTO_MAX_LEVEL)
+    return null
+  const { base, growth } = TRACK_COST[track]
+  const value = base * growth ** n
+  const step = value > 2000
+    ? 50
+    : 10
+  return Math.round(value / step) * step
+}
+
+/** Secondes entre deux bombes : 60 s → 10 s. */
+export function autoInterval(level: number): number {
+  return 60 * (1 / 6) ** (clampLevel(level) / 10)
+}
+
+/** Probabilité de toucher : 50 % → 100 %. */
+export function autoPrecision(level: number): number {
+  return 0.5 + 0.05 * clampLevel(level)
+}
+
+/** Astéroïdes visés par bombe (moyenne) : 2 → 10. */
+export function autoDensity(level: number): number {
+  return 2 + 0.8 * clampLevel(level)
+}
+
+/** Bonus de chaîne maximal (le multiplicateur va de ×1 à ×(1 + ce bonus)) : ×1 → ×5,7. */
+export function autoChainMax(level: number): number {
+  return 0.47 * clampLevel(level)
+}
+
+/** Chance de coup critique : 5 % → 25 %. */
+export function autoCritChance(level: number): number {
+  return 0.05 + 0.02 * clampLevel(level)
+}
+
+/** Multiplicateur d'un critique : ×2 → ×4. */
+export function autoCritPower(level: number): number {
+  return 2 + 0.2 * clampLevel(level)
+}
+
+/** Nombre entier d'astéroïdes pour une bombe (tirage de l'arrondi). */
+export function rollDensity(level: number, random: number = Math.random()): number {
+  const d = autoDensity(level)
+  const base = Math.floor(d)
+  return base + (random < d - base
+    ? 1
+    : 0)
+}
+
+export interface AutoShotRoll {
+  hit: boolean
+  crit: boolean
+}
+
+export function rollShot(levels: AutoLevels, randomHit: number = Math.random(), randomCrit: number = Math.random()): AutoShotRoll {
+  const hit = randomHit < autoPrecision(levels.precision)
+  return { hit, crit: hit && randomCrit < autoCritChance(levels.crit) }
+}
+
+/** Nouveau bonus de chaîne après une bombe. */
+export function nextChain(chain: number, hit: boolean, levels: AutoLevels): number {
+  const cap = autoChainMax(levels.chain)
+  return hit
+    ? Math.min(cap, chain + CHAIN_STEP)
+    : chain / 2
+}
+
+/** Multiplicateur de chaîne appliqué au gain d'une bombe. */
+export function chainMultiplier(chain: number, levels: AutoLevels): number {
+  return 1 + Math.min(Math.max(0, chain), autoChainMax(levels.chain))
+}
+
+/** Bonus de chaîne moyen à l'équilibre : x = p(x + pas) + (1 − p)x/2, plafonné. */
+export function stationaryChain(levels: AutoLevels): number {
+  const p = autoPrecision(levels.precision)
+  const cap = autoChainMax(levels.chain)
+  if (p >= 1)
+    return cap
+  return Math.min(cap, (2 * p * CHAIN_STEP) / (1 - p))
+}
+
+/** Gain moyen théorique en SP/min (chaîne à l'équilibre), pour l'affichage. */
+export function expectedPerMinute(levels: AutoLevels): number {
+  const p = autoPrecision(levels.precision)
+  const crit = 1 + autoCritChance(levels.crit) * (autoCritPower(levels.crit) - 1)
+  return (60 / autoInterval(levels.cadence)) * p * autoDensity(levels.density) * AUTO_AVG_ASTEROID_REWARD * (1 + stationaryChain(levels)) * crit
+}
+
+/** Total des Schlags purs investis dans les niveaux atteints. */
+export function investedAt(levels: AutoLevels): number {
+  let sum = 0
+  for (const id of AUTO_TRACK_IDS) {
+    for (let n = 0; n < clampLevel(levels[id]); n++)
+      sum += autoCost(id, n) ?? 0
+  }
+  return sum
+}

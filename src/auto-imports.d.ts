@@ -210,6 +210,7 @@ declare global {
   const useAudioStore: typeof import('./stores/audio').useAudioStore
   const useAutoEquip: typeof import('./stores/helpers').useAutoEquip
   const useAutoPotionStore: typeof import('./stores/autoPotion').useAutoPotionStore
+  const useAutoShooterStore: typeof import('./stores/autoShooter').useAutoShooterStore
   const useBackLayer: typeof import('./composables/useBackLayer').useBackLayer
   const useBackNavigation: typeof import('./composables/useBackNavigation').useBackNavigation
   const useBackNavigationStore: typeof import('./stores/backNavigation').useBackNavigationStore
@@ -634,6 +635,9 @@ declare global {
   export type { AutoPotionStat, AutoPotionTiers, AutoPotionTier } from './stores/autoPotion'
   import('./stores/autoPotion')
   // @ts-ignore
+  export type { AutoBombResult } from './stores/autoShooter'
+  import('./stores/autoShooter')
+  // @ts-ignore
   export type { BackLayer } from './stores/backNavigation'
   import('./stores/backNavigation')
   // @ts-ignore
@@ -949,6 +953,7 @@ declare module 'vue' {
     readonly useAudioStore: UnwrapRef<typeof import('./stores/audio')['useAudioStore']>
     readonly useAutoEquip: UnwrapRef<typeof import('./stores/helpers')['useAutoEquip']>
     readonly useAutoPotionStore: UnwrapRef<typeof import('./stores/autoPotion')['useAutoPotionStore']>
+    readonly useAutoShooterStore: UnwrapRef<typeof import('./stores/autoShooter')['useAutoShooterStore']>
     readonly useBackLayer: UnwrapRef<typeof import('./composables/useBackLayer')['useBackLayer']>
     readonly useBackNavigation: UnwrapRef<typeof import('./composables/useBackNavigation')['useBackNavigation']>
     readonly useBackNavigationStore: UnwrapRef<typeof import('./stores/backNavigation')['useBackNavigationStore']>

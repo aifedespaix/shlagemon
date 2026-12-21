@@ -12,6 +12,7 @@ export const PERSISTED_STORE_KEYS = [
   'ambush',
   'anomaly',
   'autoPotion',
+  'autoShooter',
   'ball',
   'bar',
   'battleStats',

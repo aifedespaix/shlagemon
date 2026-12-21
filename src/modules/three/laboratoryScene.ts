@@ -49,6 +49,8 @@ interface LaboratorySceneHandle {
   shoot: (ndcX: number, ndcY: number) => LaboratoryShotResult | null
   /** Rend les reliques plus fréquentes tant que la jauge de recherche est pleine. */
   setRelicBoost: (enabled: boolean) => void
+  /** Bombe du tireur auto : détruit jusqu'à `count` astéroïdes visibles, jamais une relique. */
+  autoBomb: (count: number) => Array<{ type: AsteroidType, rewardMultiplier: number }>
 }
 
 export type AsteroidType = 'rock' | 'relic' | 'golden' | 'volatile'
@@ -625,6 +627,22 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     relicBoost = enabled
   }
 
+  function autoBomb(count: number): Array<{ type: AsteroidType, rewardMultiplier: number }> {
+    const targets = planets
+      .filter(p => p.type !== 'relic' && p.group.position.z < 0 && p.group.position.z > -260)
+      .sort((a, b) => b.group.position.z - a.group.position.z)
+      .slice(0, Math.max(0, count))
+    const kills: Array<{ type: AsteroidType, rewardMultiplier: number }> = []
+    for (const body of targets) {
+      kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
+      const position = body.group.position.clone()
+      spawnLaser(position)
+      spawnExplosion(position, body.type, body.scale)
+      randomizePlanet(body, false)
+    }
+    return kills
+  }
+
   function cleanup() {
     cancelAnimationFrame(animationFrame)
     resizeObserver.disconnect()
@@ -651,5 +669,10 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       container.removeChild(renderer.domElement)
   }
 
-  return { cleanup, shoot, setRelicBoost }
+  return {
+    cleanup,
+    shoot,
+    setRelicBoost,
+    autoBomb,
+  }
 }

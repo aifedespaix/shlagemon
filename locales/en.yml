@@ -4116,7 +4116,7 @@ components:
       weeklyHint: 'Type of the week: {type}. A Shlagémon of this type in the team gives +50% ShlagPur.'
       alreadyRunning: Already in progress, pick another one
       autoFail: Not enough free Shlagémons that can still gain rarity for every slot (maxed ones are left out).
-      autoFailResources: 'Not enough free rarity-{rarity} Shlagémons for every slot.'
+      autoFailResources: Not enough free rarity-{rarity} Shlagémons for every slot.
       hiddenMaxed: '{count} already at max rarity, not offered for this mission.'
       noneEligible: No free Shlagémon fits this slot.
       moreHidden: + {count} more Shlagémons fit (the least advanced are shown).
@@ -4242,8 +4242,8 @@ components:
       rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
       repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
       repelBought: '{n} Fach Repellent(s) added'
-      farmTitle: 'You are {missing} Pure Schlags short of a Master. Go farm in space!'
-      farmHint: 'During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).'
+      farmTitle: You are {missing} Pure Schlags short of a Master. Go farm in space!
+      farmHint: During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).
       farmGo: Go farm
     UltraScene:
       back: Expedition over…
@@ -4256,6 +4256,42 @@ components:
       continue: Continue
       skip: Skip
       reduced: Reduced motion
+    AutoShooter:
+      title: Auto shooter
+      button: Shooter
+      intro: A bomb flies on its own at the asteroid field. Upgrade it with pure Shlag to earn far more.
+      stats:
+        rate: SP / min
+        chain: Chain
+        invested: Invested
+      balance: Balance
+      enabled: Auto shooting on
+      last: 'Last bomb: +{n} pure Shlag'
+      max: Max
+      best: 'Best buy: {track} (pays for itself in {h} h of shooting).'
+      rules: 'A successful bomb raises the chain, a miss halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
+      fx:
+        cadence: one bomb / {s} s
+        precision: '{p}% success'
+        density: '{n} asteroids per bomb'
+        chain: chain up to ×{x}
+        crit: crit {p}% (×{x})
+      tracks:
+        cadence:
+          name: Rate of fire
+          hint: More bombs per minute.
+        precision:
+          name: Accuracy
+          hint: Fewer misses, and a chain that holds.
+        density:
+          name: Density
+          hint: More asteroids destroyed per bomb.
+        chain:
+          name: Chain
+          hint: Cap of the multiplier for bombs landed in a row.
+        crit:
+          name: Critical
+          hint: Chance and power of a critical hit.
   achievement:
     Item:
       claim: +{n}
