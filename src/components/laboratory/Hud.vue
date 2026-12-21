@@ -9,6 +9,13 @@ interface LaboratoryHudProps {
   frenzySeconds?: number
   frenzyRatio?: number
   frenzyHeld?: boolean
+  /** Verrouillage tactile : cible, progression, position (coordonnées normalisées). */
+  lockActive?: boolean
+  lockFound?: boolean
+  lockLocked?: boolean
+  lockRatio?: number
+  lockX?: number
+  lockY?: number
   /** Combats désactivés : la jauge pleine ne lance rien. */
   fightsOff?: boolean
   /** Secondes restantes du signal ouvert (0 : pas de signal ouvert). */
@@ -34,6 +41,12 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   frenzySeconds: 0,
   frenzyRatio: 0,
   frenzyHeld: false,
+  lockActive: false,
+  lockFound: false,
+  lockLocked: false,
+  lockRatio: 0,
+  lockX: 0,
+  lockY: 0,
   fightsOff: false,
   signalSeconds: 0,
   signalReturnSeconds: 0,
@@ -178,6 +191,24 @@ defineExpose({ updateAim })
           <div class="h-full rounded-full bg-amber-300 transition-[width] duration-150" :style="{ width: `${wavePercentage}%` }" />
         </div>
       </div>
+    </div>
+
+    <div
+      v-if="lockActive"
+      class="pointer-events-none absolute z-20 flex flex-col items-center -translate-x-1/2 -translate-y-1/2"
+      :style="{ left: `${(lockX + 1) * 50}%`, top: `${(1 - lockY) * 50}%` }"
+    >
+      <svg viewBox="0 0 80 80" class="h-20 w-20" aria-hidden="true">
+        <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3" />
+        <circle
+          cx="40" cy="40" r="32" fill="none" stroke-width="4" stroke-linecap="round"
+          :stroke="lockLocked ? '#4ade80' : lockFound ? '#fcd34d' : '#94a3b8'"
+          :stroke-dasharray="`${lockRatio * 201} 201`"
+          transform="rotate(-90 40 40)"
+        />
+        <circle v-if="lockLocked" cx="40" cy="40" r="5" fill="#4ade80" />
+      </svg>
+      <span v-if="lockLocked" class="rounded-full bg-slate-950/80 px-2 py-0.5 text-xs text-green-300 font-semibold">{{ t('components.panel.Laboratory.lock.release') }}</span>
     </div>
 
     <div

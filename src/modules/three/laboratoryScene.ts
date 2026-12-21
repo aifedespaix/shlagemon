@@ -55,6 +55,8 @@ interface LaboratorySceneHandle {
   probe: (ndcX: number, ndcY: number) => boolean
   /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
   setRelicSuppressed: (suppressed: boolean) => void
+  /** Cible visible la plus proche d'un point (coordonnées normalisées) dans un rayon : assistance au tir tactile. */
+  nearest: (ndcX: number, ndcY: number, radius: number) => { x: number, y: number, type: AsteroidType } | null
   /** `avoid` : point visé (coordonnées normalisées), les astéroïdes proches de ce point sont épargnés. */
   autoBomb: (count: number, avoid?: { x: number, y: number } | null) => Array<{ type: AsteroidType, rewardMultiplier: number }>
 }
@@ -638,6 +640,26 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return raycaster.intersectObjects(planets.map(p => p.core), false).length > 0
   }
 
+  const nearestProjected = new THREE.Vector3()
+  function nearest(ndcX: number, ndcY: number, radius: number): { x: number, y: number, type: AsteroidType } | null {
+    let best: { x: number, y: number, type: AsteroidType } | null = null
+    let bestDistance = radius
+    for (const body of planets) {
+      const z = body.group.position.z
+      if (z >= -5 || z < -420)
+        continue
+      nearestProjected.copy(body.group.position).project(camera)
+      if (Math.abs(nearestProjected.x) > 1 || Math.abs(nearestProjected.y) > 1)
+        continue
+      const distance = Math.hypot((nearestProjected.x - ndcX) * camera.aspect, nearestProjected.y - ndcY)
+      if (distance < bestDistance) {
+        bestDistance = distance
+        best = { x: nearestProjected.x, y: nearestProjected.y, type: body.type }
+      }
+    }
+    return best
+  }
+
   function setRelicBoost(enabled: boolean) {
     relicBoost = enabled
   }
@@ -713,6 +735,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     shoot,
     setRelicBoost,
     probe,
+    nearest,
     setRelicSuppressed,
     autoBomb,
   }

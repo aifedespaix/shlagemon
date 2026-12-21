@@ -238,6 +238,21 @@ watch(() => laboratory.fightsDisabled, (off) => {
     wave.stop()
 })
 
+/** Tactile : rester appuyé verrouille la cible la plus proche, relâcher tire ; un tap est aidé. */
+const LOCK_MS = 450
+const LOCK_RADIUS = 0.34
+const TAP_ASSIST_RADIUS = 0.22
+const lock = reactive({
+  active: false,
+  found: false,
+  locked: false,
+  x: 0,
+  y: 0,
+  ratio: 0,
+})
+let lockStart = 0
+let lastPointerType = 'mouse'
+
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 const frenzyLeft = ref(0)
 const frenzyCooldown = ref(0)
@@ -800,8 +815,15 @@ function startFrenzy() {
   toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
 }
 
-function stopHolding() {
+function stopHolding(event?: PointerEvent) {
   holding.value = false
+  if (event?.pointerType === 'touch')
+    releaseLock()
+}
+
+function cancelHolding() {
+  holding.value = false
+  cancelLock()
 }
 
 const { pause: pauseFrenzyFire, resume: resumeFrenzyFire } = useIntervalFn(() => {
@@ -809,7 +831,10 @@ const { pause: pauseFrenzyFire, resume: resumeFrenzyFire } = useIntervalFn(() =>
     return
   }
   frenzyHeld.value = true
-  fireManualShot(lastAimNdc.x, lastAimNdc.y)
+  const near = lastPointerType === 'touch'
+    ? sceneHandle?.nearest(lastAimNdc.x, lastAimNdc.y, LOCK_RADIUS)
+    : null
+  fireManualShot(near ? near.x : lastAimNdc.x, near ? near.y : lastAimNdc.y)
 }, FRENZY_INTERVAL_MS, { immediate: false })
 resumeFrenzyFire()
 onBeforeUnmount(() => {
@@ -817,9 +842,63 @@ onBeforeUnmount(() => {
   holding.value = false
 })
 
+function refreshLock() {
+  if (!lock.active || !sceneHandle || !lastAimNdc)
+    return
+  const near = sceneHandle.nearest(lastAimNdc.x, lastAimNdc.y, LOCK_RADIUS)
+  lock.found = !!near
+  lock.x = near ? near.x : lastAimNdc.x
+  lock.y = near ? near.y : lastAimNdc.y
+  lock.ratio = Math.min(1, (performance.now() - lockStart) / LOCK_MS)
+  if (!near) {
+    lock.locked = false
+  }
+  else if (lock.ratio >= 1 && !lock.locked) {
+    lock.locked = true
+    navigator.vibrate?.(35)
+  }
+}
+
+const { pause: pauseLock, resume: resumeLock } = useIntervalFn(refreshLock, 50, { immediate: false })
+onBeforeUnmount(pauseLock)
+
+function beginLock() {
+  lockStart = performance.now()
+  lock.active = true
+  lock.locked = false
+  lock.ratio = 0
+  refreshLock()
+  resumeLock()
+}
+
+function cancelLock() {
+  lock.active = false
+  lock.locked = false
+  pauseLock()
+}
+
+/** Relâcher : tire sur la cible verrouillée, ou sur la plus proche pour un simple tap. */
+function releaseLock() {
+  if (!lock.active)
+    return
+  refreshLock()
+  const wasLocked = lock.locked
+  const target = { x: lock.x, y: lock.y }
+  cancelLock()
+  if (wasLocked) {
+    fireManualShot(target.x, target.y)
+    return
+  }
+  if (!lastAimNdc)
+    return
+  const near = sceneHandle?.nearest(lastAimNdc.x, lastAimNdc.y, TAP_ASSIST_RADIUS)
+  fireManualShot(near ? near.x : lastAimNdc.x, near ? near.y : lastAimNdc.y)
+}
+
 function onPointerDown(event: PointerEvent) {
   if (!isInteractive.value || !sceneHandle || !rendererHost.value)
     return
+  lastPointerType = event.pointerType
 
   const rect = rendererHost.value.getBoundingClientRect()
   const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1
@@ -827,6 +906,10 @@ function onPointerDown(event: PointerEvent) {
   updatePointerAim(event)
   rememberAim(event)
   holding.value = true
+  if (event.pointerType === 'touch' && !frenzyActive.value) {
+    beginLock()
+    return
+  }
   fireManualShot(ndcX, ndcY)
 }
 
@@ -1186,7 +1269,7 @@ const ui = useUIStore()
         :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'h-full', cursorHidden ? 'cursor-none' : '']"
         @pointerdown="onPointerDown"
         @pointerup="stopHolding"
-        @pointercancel="stopHolding"
+        @pointercancel="cancelHolding"
         @pointermove="onPointerMove"
         @pointerleave="onPointerLeave"
       >
@@ -1459,6 +1542,12 @@ const ui = useUIStore()
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"
             :frenzy-held="frenzyHeld"
+            :lock-active="lock.active && !frenzyActive"
+            :lock-found="lock.found"
+            :lock-locked="lock.locked"
+            :lock-ratio="lock.ratio"
+            :lock-x="lock.x"
+            :lock-y="lock.y"
             :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
             :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
             :reward="RESEARCH_POINT_REWARD"

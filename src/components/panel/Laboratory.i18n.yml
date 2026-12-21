@@ -36,6 +36,8 @@ fr:
   combo:
     label: '×{count}'
     bonus: 'Combo · Shlagpur ×{multiplier}'
+  lock:
+    release: Relâche pour tirer
   frenzy:
     start: Tir frénétique ! Reste appuyé pour tirer en rafale
     hold: Reste appuyé pour tirer en rafale
@@ -125,6 +127,8 @@ en:
   combo:
     label: '×{count}'
     bonus: 'Combo · ShlagPur ×{multiplier}'
+  lock:
+    release: Release to fire
   frenzy:
     start: Frenzy fire! Hold to fire in bursts
     hold: Hold to fire in bursts

@@ -1734,6 +1734,8 @@ components:
         hold: Hold to fire in bursts
         active: Frenzy fire · {seconds} s
         safe: Misses cost nothing
+      lock:
+        release: Release to fire
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé
