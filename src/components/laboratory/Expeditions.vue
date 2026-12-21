@@ -176,7 +176,7 @@ function launch() {
         >
           <span class="flex items-center justify-between gap-2">
             <span class="font-bold">{{ t(`${k}.missions.${id}.name`) }}</span>
-            <span class="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs text-fuchsia-700 font-semibold dark:bg-fuchsia-500/20 dark:text-fuchsia-300">+{{ expeditionRarityGain(expeditionMissions[id]) }} {{ t(`${k}.rarityWord`) }}</span>
+            <span class="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs text-fuchsia-700 font-semibold dark:bg-fuchsia-500/20 dark:text-fuchsia-300">+{{ expeditionRarityGain(expeditionMissions[id]) }} {{ t(`${k}.rarityWord`) }} · +{{ expeditionRarityGain(expeditionMissions[id]) }} {{ t(`${k}.levelWord`) }}</span>
           </span>
           <span class="flex flex-wrap gap-1.5 text-xs font-semibold">
             <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-white/10">{{ durationLabel(expeditionMissions[id].durationMs) }}</span>

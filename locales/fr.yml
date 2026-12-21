@@ -4150,7 +4150,7 @@ components:
       rarityWord: rareté
       postCount: '{n} poste(s)'
       returnIn: Retour dans {time}
-      gainTitle: 'Gain garanti : +{n} rareté par Shlagémon envoyé'
+      gainTitle: 'Gain garanti : +{n} rareté et +{n} niveaux par Shlagémon envoyé (dans la limite des plafonds)'
       gainHint: La barre rose montre la rareté avant/après de chaque Shlagémon de l'équipe.
       rarityFromTo: Rareté {from} → {to}
       capped: plafonné
@@ -4165,6 +4165,7 @@ components:
       ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
       needRarity: Chaque Shlagémon envoyé doit avoir la rareté {rarity}.
       launchResources: Lancer · {n} ShlagPur et 2 boîtes
+      levelWord: niv.
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires

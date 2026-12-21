@@ -24,11 +24,6 @@ export interface ExpeditionMission {
   readonly fixed?: boolean
   /** Proposée seulement pendant l'anomalie (toujours présente, hors rotation). */
   readonly anomalyOnly?: boolean
-  /** Ce que la mission apporte aux Shlagémons envoyés. */
-  readonly growth?: {
-    /** XP donnée à chacun, en fraction du niveau en cours. */
-    readonly levels: number
-  }
 }
 
 const MINUTE = 60_000
@@ -140,7 +135,6 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 900,
     box: 'epic',
     anomalyOnly: true,
-    growth: { levels: 0.5 },
   },
   foyer: {
     id: 'foyer',
@@ -153,7 +147,6 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 2200,
     box: 'legendary',
     anomalyOnly: true,
-    growth: { levels: 1 },
   },
   noyau: {
     id: 'noyau',
@@ -166,7 +159,6 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     shlagpur: 4500,
     box: 'legendary',
     anomalyOnly: true,
-    growth: { levels: 2 },
   },
 }
 
@@ -181,12 +173,22 @@ export const OFFER_ROTATION_MS = 4 * 60 * MINUTE
 /** Nombre de missions tournantes proposées (en plus de la mission fixe). */
 const ROTATING_OFFERS = 4
 
-/** Rareté garantie par Shlagémon envoyé : durée en minutes ÷ 6 (mini +3), ×2 en anomalie. */
+/** Gain de base : 8 + durée en minutes × 0,2, de +10 (10 min) à +50 (plafond, dès ~3 h). */
+function baseProgressGain(durationMs: number): number {
+  return Math.min(50, Math.max(10, Math.round(8 + durationMs / MINUTE * 0.2)))
+}
+
+/** Rareté garantie par Shlagémon envoyé : +10 à +50 selon la durée, ×1,5 en anomalie. */
 export function expeditionRarityGain(mission: Pick<ExpeditionMission, 'durationMs' | 'anomalyOnly'>): number {
-  const base = Math.max(3, Math.round(mission.durationMs / MINUTE / 6))
+  const base = baseProgressGain(mission.durationMs)
   return mission.anomalyOnly
-    ? base * 2
+    ? Math.round(base * 1.5)
     : base
+}
+
+/** Niveaux garantis par Shlagémon envoyé : le même nombre que la rareté. */
+export function expeditionLevelGain(mission: Pick<ExpeditionMission, 'durationMs' | 'anomalyOnly'>): number {
+  return expeditionRarityGain(mission)
 }
 
 /** Rareté réellement gagnée par un Shlagémon : rognée au plafond, nulle si la rareté suit son niveau. */
@@ -203,11 +205,6 @@ export type ExpeditionMode = 'progress' | 'resources'
 export const RESOURCE_MIN_RARITY = 200
 /** Multiplicateur de ShlagPur d'une sortie « ressources » (en plus d'une seconde boîte). */
 export const RESOURCE_MULTIPLIER = 3
-
-/** XP donnée au retour d'une sortie de progression, en fraction du niveau en cours. */
-export function progressLevels(mission: Pick<ExpeditionMission, 'durationMs' | 'growth'>): number {
-  return mission.growth?.levels ?? Math.round(mission.durationMs / MINUTE / 600 * 1000) / 1000
-}
 
 /** Le Shlagémon a-t-il la rareté pour une sortie « ressources » ? */
 export function canDoResources(mon: Pick<DexShlagemon, 'rarity'>): boolean {

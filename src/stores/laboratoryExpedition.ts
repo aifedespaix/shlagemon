@@ -5,7 +5,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
 import { ultraChancePercent } from '~/utils/evolutionVariants'
-import { canDoResources, expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch, progressLevels, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
+import { canDoResources, expeditionLevelGain, expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 import { travelAction } from '~/utils/notificationActions'
 
@@ -78,6 +78,16 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   }
 
   /** Récupère le butin d'une expédition terminée. */
+  /** Donne `n` niveaux d'un coup (plafond de niveau, XP bloquée et évolutions respectés). */
+  async function gainLevels(mon: DexShlagemon, n: number) {
+    for (let i = 0; i < n; i++) {
+      if (mon.lvl >= anomaly.maxLevel)
+        break
+      if (await dex.gainXp(mon, Math.max(1, xpForLevel(mon.lvl) - mon.xp)) <= 0)
+        break
+    }
+  }
+
   /** XP (missions d'anomalie) et rareté garantie pour chacun des Shlagémons revenus. */
   function applyGrowth(monIds: string[], mission: ExpeditionMission) {
     let rarity = 0
@@ -90,9 +100,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       const mon = dex.shlagemons.find(m => m.id === id)
       if (!mon)
         continue
-      const levels = progressLevels(mission)
-      if (levels > 0)
-        void dex.gainXp(mon, Math.round(xpForLevel(mon.lvl) * levels))
+      void gainLevels(mon, expeditionLevelGain(mission))
       // Coup critique : le Shlagémon revient ultra shiny.
       if (chance > 0 && !mon.isUltra && !mon.ultraUnlocked && Math.random() * 100 < chance) {
         mon.ultraUnlocked = true

@@ -1,9 +1,10 @@
 fr:
   title: Missions du labo
   rarityWord: rareté
+  levelWord: niv.
   postCount: '{n} poste(s)'
   returnIn: 'Retour dans {time}'
-  gainTitle: 'Gain garanti : +{n} rareté par Shlagémon envoyé'
+  gainTitle: 'Gain garanti : +{n} rareté et +{n} niveaux par Shlagémon envoyé (dans la limite des plafonds)'
   gainHint: La barre rose montre la rareté avant/après de chaque Shlagémon de l'équipe.
   rarityFromTo: 'Rareté {from} → {to}'
   capped: plafonné
@@ -75,9 +76,10 @@ fr:
 en:
   title: Lab missions
   rarityWord: rarity
+  levelWord: lvl
   postCount: '{n} slot(s)'
   returnIn: 'Back in {time}'
-  gainTitle: 'Guaranteed gain: +{n} rarity per Shlagemon sent'
+  gainTitle: 'Guaranteed gain: +{n} rarity and +{n} levels per Shlagemon sent (up to the caps)'
   gainHint: The pink bar shows each team member's rarity before and after.
   rarityFromTo: 'Rarity {from} → {to}'
   capped: capped

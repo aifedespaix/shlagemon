@@ -4143,7 +4143,7 @@ components:
       rarityWord: rarity
       postCount: '{n} slot(s)'
       returnIn: Back in {time}
-      gainTitle: 'Guaranteed gain: +{n} rarity per Shlagemon sent'
+      gainTitle: 'Guaranteed gain: +{n} rarity and +{n} levels per Shlagemon sent (up to the caps)'
       gainHint: The pink bar shows each team member's rarity before and after.
       rarityFromTo: Rarity {from} → {to}
       capped: capped
@@ -4158,6 +4158,7 @@ components:
       ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
       needRarity: Every Shlagémon sent must have rarity {rarity}.
       launchResources: Launch · {n} ShlagPur and 2 boxes
+      levelWord: lvl
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals
