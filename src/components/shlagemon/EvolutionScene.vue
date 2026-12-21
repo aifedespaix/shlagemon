@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { burstSweep, expressJingle, gatherArp, pulseTone, revealChord } from '~/utils/celebrationSound'
+import { burstSweep, expressJingle, gatherArp, heartbeat, pulseTone, revealChord, riser } from '~/utils/celebrationSound'
 import { pickEvolutionVariant } from '~/utils/evolutionVariants'
 
 /**
@@ -14,10 +14,13 @@ const reduced = useReducedMotion()
 const { t } = useI18n()
 
 const dlg = ref<HTMLDialogElement | null>(null)
-const stage = ref<HTMLElement | null>(null)
+const arena = ref<HTMLElement | null>(null)
 const sprite = ref<HTMLElement | null>(null)
 const ring = ref<HTMLElement | null>(null)
 const flashEl = ref<HTMLElement | null>(null)
+const glow = ref<HTMLElement | null>(null)
+const wave = ref<HTMLElement | null>(null)
+const glowColor = ref('#e0508a')
 
 const showNew = ref(false)
 const silhouette = ref(false)
@@ -28,6 +31,9 @@ const message = ref('')
 const sc = computed(() => store.scene)
 const isExpress = computed(() => !!sc.value?.express && !reduced.value)
 const isStatic = computed(() => reduced.value)
+
+/** Durée de la montée en tension (ms). */
+const BUILD_MS = 6200
 
 let token = 0
 let skipResolve: (() => void) | null = null
@@ -60,7 +66,7 @@ function clearParticles() {
 function flash(ms = 260) {
   void anim(flashEl.value, [
     { opacity: 0 },
-    { opacity: 0.95, offset: 0.25 },
+    { opacity: 0.95, offset: 0.2 },
     { opacity: 0 },
   ], { duration: ms })
 }
@@ -116,75 +122,105 @@ async function play() {
       return
     }
     message.value = t('components.shlagemon.EvolutionScene.reacts', { name: names.from })
+    glowColor.value = variant.colors[0]
     setTimeout(() => {
       if (id === token)
         canSkip.value = true
     }, 2000)
-    await wait(800)
+    // 1. Calme : le Shlagémon réagit, une nappe grave s'installe.
+    heartbeat(0)
+    await wait(1400)
     check(id)
+
+    // 2. Montée : pulsations de plus en plus rapides et de plus en plus fortes,
+    // la lueur gonfle, un riser monte sous le tout.
     silhouette.value = true
-    let gap = 520
-    for (let i = 0; i < variant.pulses; i++) {
+    riser(BUILD_MS + 400, variant)
+    void anim(glow.value, [
+      { opacity: 0 },
+      { opacity: 1 },
+    ], { duration: BUILD_MS, easing: 'ease-in' })
+    const t0 = performance.now()
+    let gap = 760
+    let i = 0
+    while (performance.now() - t0 < BUILD_MS) {
+      const k = Math.min(1, (performance.now() - t0) / BUILD_MS)
       pulseTone(variant, i)
+      heartbeat(k)
       void anim(sprite.value, [
         { transform: 'scale(1)' },
-        { transform: 'scale(1.18)' },
+        { transform: `scale(${1.1 + k * 0.28})` },
         { transform: 'scale(1)' },
       ], { duration: gap * 0.9 })
       void anim(ring.value, [
-        { opacity: 0.8, transform: 'scale(.9)' },
-        { opacity: 0, transform: 'scale(2.2)' },
-      ], { duration: gap })
+        { opacity: 0.5 + k * 0.5, transform: 'scale(.9)' },
+        { opacity: 0, transform: `scale(${2 + k * 1.2})` },
+      ], {
+        duration: Math.max(gap, 260),
+      })
       await wait(gap)
       check(id)
-      gap = Math.max(150, gap * variant.tempo)
+      gap = Math.max(120, gap * Math.sqrt(variant.tempo) ** 1.15)
+      i++
     }
-    // Éclats : explosion, tourbillon, rassemblement.
+
+    // 3. Explosion d'éclats, tourbillon, rassemblement sur le centre.
     hidden.value = true
     burstSweep(variant)
-    const count = 44
-    for (let i = 0; i < count; i++) {
+    flash(180)
+    const count = 64
+    for (let n = 0; n < count; n++) {
       const q = document.createElement('div')
-      q.style.cssText = `position:absolute;left:50%;top:42%;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;border-radius:${variant.shape};z-index:2`
-      stage.value?.appendChild(q)
+      q.style.cssText = `position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;border-radius:${variant.shape};z-index:2`
+      arena.value?.appendChild(q)
       particles.push(q)
-      const a = i / count * Math.PI * 2
-      const r = 70 + Math.random() * 90
+      const a = n / count * Math.PI * 2
+      const r = 80 + Math.random() * 120
       q.animate([
         { transform: 'translate(0,0)' },
         { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px)` },
-      ], { duration: 450, fill: 'forwards', easing: 'ease-out' })
+      ], { duration: 500, fill: 'forwards', easing: 'ease-out' })
     }
-    await wait(500)
+    await wait(550)
     check(id)
-    particles.forEach((q, i) => {
-      const a = i / count * Math.PI * 2 + Math.PI
-      const r = 100
-      const c = variant.colors[i % 3]
-      const sx = Math.cos(i / count * Math.PI * 2) * 100
-      const sy = Math.sin(i / count * Math.PI * 2) * 100
+    const GATHER_MS = 2600
+    particles.forEach((q, n) => {
+      const a = n / count * Math.PI * 2 + Math.PI
+      const c = variant.colors[n % 3]
+      const sx = Math.cos(n / count * Math.PI * 2) * 110
+      const sy = Math.sin(n / count * Math.PI * 2) * 110
       q.animate([
         { transform: `translate(${sx}px,${sy}px)`, background: '#fff' },
-        { transform: `translate(${Math.cos(a + 3 * variant.spin) * r}px,${Math.sin(a + 3 * variant.spin) * r}px) rotate(${180 * variant.spin}deg)`, offset: 0.5, background: c },
-        { transform: `translate(0,0) rotate(${360 * variant.spin}deg)`, background: '#e0508a' },
-      ], { duration: 1500, fill: 'forwards', easing: 'ease-in' })
+        { transform: `translate(${Math.cos(a + 3 * variant.spin) * 120}px,${Math.sin(a + 3 * variant.spin) * 120}px) rotate(${360 * variant.spin}deg)`, offset: 0.55, background: c },
+        { transform: `translate(0,0) rotate(${720 * variant.spin}deg) scale(.4)`, background: '#fff' },
+      ], { duration: GATHER_MS, fill: 'forwards', easing: 'cubic-bezier(.5,0,.8,.4)' })
     })
-    gatherArp(variant)
-    await wait(1550)
+    gatherArp(variant, GATHER_MS)
+    await wait(GATHER_MS + 50)
     check(id)
+
+    // 4. Révélation : blanc, onde de choc, nouvelle forme, accord final.
     clearParticles()
     showNew.value = true
     silhouette.value = false
     hidden.value = false
-    flash()
+    flash(900)
     revealChord(variant)
+    void anim(glow.value, [
+      { opacity: 1 },
+      { opacity: 0.35 },
+    ], { duration: 1600, easing: 'ease-out' })
+    void anim(wave.value, [
+      { opacity: 0.9, transform: 'scale(.3)' },
+      { opacity: 0, transform: 'scale(4)' },
+    ], { duration: 1300, easing: 'ease-out' })
     void anim(sprite.value, [
-      { transform: 'scale(.8)' },
-      { transform: 'scale(1.12)' },
-      { transform: 'scale(1)' },
-    ], { duration: 450 })
+      { transform: 'scale(.6)', filter: 'brightness(3)' },
+      { transform: 'scale(1.18)', filter: 'brightness(1.4)', offset: 0.55 },
+      { transform: 'scale(1)', filter: 'brightness(1)' },
+    ], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)' })
     message.value = t('components.shlagemon.EvolutionScene.becomes', names)
-    await wait(400)
+    await wait(1300)
     done.value = true
   }
   catch {
@@ -230,7 +266,7 @@ onBeforeUnmount(() => clearParticles())
     data-test="evolution-scene"
     @cancel.prevent="onKey"
   >
-    <div ref="stage" class="evolution-scene__stage">
+    <div class="evolution-scene__stage">
       <div ref="flashEl" class="evolution-scene__flash" />
       <!-- Bandeau express ou carte statique -->
       <div v-if="isExpress || isStatic" class="evolution-scene__band">
@@ -243,9 +279,14 @@ onBeforeUnmount(() => clearParticles())
         </div>
       </div>
       <template v-else>
-        <div ref="ring" class="evolution-scene__ring" />
-        <div ref="sprite" class="evolution-scene__sprite" :class="{ 'is-sil': silhouette }" :style="{ visibility: hidden ? 'hidden' : 'visible' }">
-          <ShlagemonImage :id="showNew ? sc.to.id : sc.from.id" :shiny="sc.shiny" :ultra="sc.ultra" />
+        <!-- Tout est centré par la grille de l'arène (aucun translate à compenser). -->
+        <div ref="arena" class="evolution-scene__arena" :style="{ '--glow': glowColor }">
+          <div ref="glow" class="evolution-scene__glow" />
+          <div ref="wave" class="evolution-scene__ring evolution-scene__ring--wave" />
+          <div ref="ring" class="evolution-scene__ring" />
+          <div ref="sprite" class="evolution-scene__sprite" :class="{ 'is-sil': silhouette }" :style="{ visibility: hidden ? 'hidden' : 'visible' }">
+            <ShlagemonImage :id="showNew ? sc.to.id : sc.from.id" :shiny="sc.shiny" :ultra="sc.ultra" />
+          </div>
         </div>
       </template>
       <div class="evolution-scene__text">
@@ -299,25 +340,37 @@ onBeforeUnmount(() => clearParticles())
   opacity: 0;
   pointer-events: none;
 }
+/* Zone au-dessus du texte ; la grille centre sprite, anneaux et lueur au même point. */
+.evolution-scene__arena {
+  position: absolute;
+  inset: 0 0 150px 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.evolution-scene__arena > * {
+  grid-area: 1 / 1;
+}
 .evolution-scene__sprite,
 .evolution-scene__ring {
-  position: absolute;
-  left: 50%;
-  top: 46%;
   width: min(60vw, 40dvh, 320px);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
-.evolution-scene__sprite {
-  /* `translate` seul : l'animation de pulsation garde `transform`. */
-  transform: none;
-  translate: -50% -50%;
 }
 .evolution-scene__ring {
-  transform: none;
-  translate: -50% -50%;
   border: 3px solid #fff;
   border-radius: 50%;
+  opacity: 0;
+}
+.evolution-scene__ring--wave {
+  border-width: 6px;
+  border-color: var(--glow);
+}
+.evolution-scene__glow {
+  width: 140%;
+  aspect-ratio: 1;
+  max-width: 900px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 55%, transparent), transparent);
   opacity: 0;
 }
 .evolution-scene__sprite.is-sil {
@@ -335,8 +388,7 @@ onBeforeUnmount(() => clearParticles())
   position: absolute;
   left: 0;
   right: 0;
-  top: 46%;
-  translate: 0 -50%;
+  top: calc((100% - 150px) / 2 - 80px);
   height: 160px;
   background: #1c2140;
   display: flex;
