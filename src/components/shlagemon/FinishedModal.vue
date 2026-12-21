@@ -26,8 +26,8 @@ const list = computed(() => {
 const ruleRows = computed<{ key: keyof FinishRules, label: string }[]>(() => {
   const rows: { key: keyof FinishRules, label: string }[] = [
     {
-      key: 'finalForm',
-      label: t('components.shlagemon.FinishedModal.ruleFinal'),
+      key: 'lineageComplete',
+      label: t('components.shlagemon.FinishedModal.ruleLineage'),
     },
     {
       key: 'maxLevel',

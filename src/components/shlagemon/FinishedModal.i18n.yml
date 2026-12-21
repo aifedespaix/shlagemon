@@ -7,7 +7,7 @@ fr:
   rules: Règles de rangement
   rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
   favoritesHint: "Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture. | Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture."
-  ruleFinal: Dernière forme de sa lignée
+  ruleLineage: Lignée terminée (toutes les formes possédées)
   ruleLevel: 'Niveau maximum ({n})'
   ruleRarity: 'Rareté maximale ({n})'
   ruleShiny: Doit être shiny
@@ -32,7 +32,7 @@ en:
   rules: Tidy-up rules
   rulesHint: A Shlagémon is suggested when every checked rule is met.
   favoritesHint: 'Favorites ({n}) are never suggested or put away: they stay for XP or capture. | Favorites ({n}) are never suggested or put away: they stay for XP or capture.'
-  ruleFinal: Last form of its line
+  ruleLineage: Line complete (all forms owned)
   ruleLevel: 'Maximum level ({n})'
   ruleRarity: 'Maximum rarity ({n})'
   ruleShiny: Must be shiny

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_FINISH_RULES, isFinalForm, meetsFinishRules } from '../src/utils/finishRules'
+import { DEFAULT_FINISH_RULES, meetsFinishRules } from '../src/utils/finishRules'
 
 const limits = {
   maxLevel: 100,
@@ -7,6 +7,7 @@ const limits = {
   anomalyMaxLevel: 200,
   anomalyMaxRarity: 200,
   anomaly: false,
+  isLineageComplete: () => true,
 }
 function mon(over: Record<string, unknown> = {}) {
   return {
@@ -23,7 +24,13 @@ describe('finishRules', () => {
   it('propose un Shlagémon final, niveau et rareté max', () => {
     expect(meetsFinishRules(mon(), DEFAULT_FINISH_RULES, limits)).toBe(true)
   })
-  it('refuse une forme évoluable', () => {
+  it('refuse une lignée incomplète, même pour la dernière forme', () => {
+    expect(meetsFinishRules(mon(), DEFAULT_FINISH_RULES, {
+      ...limits,
+      isLineageComplete: () => false,
+    })).toBe(false)
+  })
+  it('propose aussi une forme intermédiaire si la lignée est complète', () => {
     const m = mon({
       base: {
         id: 'x',
@@ -33,8 +40,7 @@ describe('finishRules', () => {
         },
       },
     })
-    expect(isFinalForm(m)).toBe(false)
-    expect(meetsFinishRules(m, DEFAULT_FINISH_RULES, limits)).toBe(false)
+    expect(meetsFinishRules(m, DEFAULT_FINISH_RULES, limits)).toBe(true)
   })
   it('gère les seuils 200 de l\'anomalie', () => {
     const rules = { ...DEFAULT_FINISH_RULES, anomalyLevel: true, anomalyRarity: true }
@@ -50,7 +56,7 @@ describe('finishRules', () => {
   })
   it('ne propose rien sans aucune règle', () => {
     const none = {
-      finalForm: false,
+      lineageComplete: false,
       maxLevel: false,
       maxRarity: false,
       needShiny: false,

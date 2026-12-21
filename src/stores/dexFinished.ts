@@ -25,6 +25,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     anomalyMaxLevel: ANOMALY_MAX_LEVEL,
     anomalyMaxRarity: ANOMALY_MAX_RARITY,
     anomaly: anomaly.active,
+    isLineageComplete: (mon: DexShlagemon) => lineage.statusOf(mon.base.id).complete,
   }))
   const finished = computed(() => dex.shlagemons.filter(m => m.finished))
   /** En cours qui remplissent les règles : à proposer. */
@@ -113,5 +114,14 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
 }, {
   persist: {
     pick: ['rules'],
+    // Ancienne règle « dernière forme » : remplacée par « lignée terminée ».
+    afterHydrate: (ctx: any) => {
+      const r = ctx.store.rules as Record<string, boolean>
+      if ('finalForm' in r) {
+        r.lineageComplete = r.finalForm
+        delete r.finalForm
+      }
+      r.lineageComplete ??= true
+    },
   },
 })

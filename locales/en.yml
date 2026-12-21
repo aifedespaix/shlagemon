@@ -2384,7 +2384,7 @@ components:
       accept: Put away the selection ({n})
       rules: Tidy-up rules
       rulesHint: A Shlagémon is suggested when every checked rule is met.
-      ruleFinal: Last form of its line
+      ruleLineage: Line complete (all forms owned)
       ruleLevel: Maximum level ({n})
       ruleRarity: Maximum rarity ({n})
       ruleShiny: Must be shiny

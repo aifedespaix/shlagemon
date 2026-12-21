@@ -5,8 +5,8 @@ import type { DexShlagemon } from '~/type/shlagemon'
  * conditions cochées sont remplies (plus aucun objectif à poursuivre).
  */
 export interface FinishRules {
-  /** Dernière forme de sa lignée (aucune évolution possible). */
-  finalForm: boolean
+  /** Lignée terminée : le joueur possède toutes les formes de la lignée. */
+  lineageComplete: boolean
   /** Niveau maximum atteint (200 pendant l'anomalie). */
   maxLevel: boolean
   /** Rareté maximale atteinte (200 pendant l'anomalie). */
@@ -30,10 +30,12 @@ export interface FinishLimits {
   anomalyMaxRarity: number
   /** L'anomalie est active : l'ultra shiny devient un objectif. */
   anomaly: boolean
+  /** Le joueur possède toutes les formes de la lignée de ce Shlagémon. */
+  isLineageComplete?: (mon: DexShlagemon) => boolean
 }
 
 export const DEFAULT_FINISH_RULES: Readonly<FinishRules> = {
-  finalForm: true,
+  lineageComplete: true,
   maxLevel: true,
   maxRarity: true,
   needShiny: false,
@@ -52,7 +54,7 @@ export function meetsFinishRules(mon: DexShlagemon, rules: FinishRules, limits: 
     return false
   if (!Object.values(rules).some(Boolean))
     return false
-  if (rules.finalForm && !isFinalForm(mon))
+  if (rules.lineageComplete && !(limits.isLineageComplete?.(mon) ?? false))
     return false
   if (rules.maxLevel && mon.lvl < limits.maxLevel)
     return false

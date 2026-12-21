@@ -2391,7 +2391,7 @@ components:
       accept: Ranger la sélection ({n})
       rules: Règles de rangement
       rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
-      ruleFinal: Dernière forme de sa lignée
+      ruleLineage: Lignée terminée (toutes les formes possédées)
       ruleLevel: Niveau maximum ({n})
       ruleRarity: Rareté maximale ({n})
       ruleShiny: Doit être shiny
