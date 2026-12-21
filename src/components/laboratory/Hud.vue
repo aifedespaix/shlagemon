@@ -3,6 +3,8 @@ interface LaboratoryHudProps {
   progress?: number
   threshold?: number
   ready?: boolean
+  /** Le viseur est sur un astéroïde : le point central devient rouge. */
+  onTarget?: boolean
   /** Combats désactivés : la jauge pleine ne lance rien. */
   fightsOff?: boolean
   /** Secondes restantes du signal ouvert (0 : pas de signal ouvert). */
@@ -24,6 +26,7 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   progress: 0,
   threshold: 0,
   ready: false,
+  onTarget: false,
   fightsOff: false,
   signalSeconds: 0,
   signalReturnSeconds: 0,
@@ -101,7 +104,11 @@ defineExpose({ updateAim })
         <div class="absolute bottom-0 left-1/2 h-8 w-px bg-cyan-200/60 -translate-x-1/2" />
         <div class="absolute left-0 top-1/2 h-px w-8 bg-cyan-200/60 -translate-y-1/2" />
         <div class="absolute right-0 top-1/2 h-px w-8 bg-cyan-200/60 -translate-y-1/2" />
-        <div class="absolute left-1/2 top-1/2 h-2 w-2 rounded-full bg-cyan-100/80 -translate-x-1/2 -translate-y-1/2" />
+        <div
+          class="absolute left-1/2 top-1/2 rounded-full ring-1 -translate-x-1/2 -translate-y-1/2 motion-safe:transition-all motion-safe:duration-75"
+          :class="onTarget ? 'h-3 w-3 bg-red-500 ring-white' : 'h-2 w-2 bg-cyan-100/80 ring-transparent'"
+          data-aim-dot
+        />
       </div>
 
       <div

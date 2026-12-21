@@ -51,6 +51,8 @@ interface LaboratorySceneHandle {
   /** Rend les reliques plus fréquentes tant que la jauge de recherche est pleine. */
   setRelicBoost: (enabled: boolean) => void
   /** Bombe du tireur auto : détruit jusqu'à `count` astéroïdes visibles, jamais une relique. */
+  /** Vrai si le point visé (coordonnées normalisées) est sur un astéroïde : assistance à la visée. */
+  probe: (ndcX: number, ndcY: number) => boolean
   /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
   setRelicSuppressed: (suppressed: boolean) => void
   autoBomb: (count: number) => Array<{ type: AsteroidType, rewardMultiplier: number }>
@@ -629,6 +631,12 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return { type: destroyedType, rewardMultiplier, chain }
   }
 
+  function probe(ndcX: number, ndcY: number): boolean {
+    pointer.set(ndcX, ndcY)
+    raycaster.setFromCamera(pointer, camera)
+    return raycaster.intersectObjects(planets.map(p => p.core), false).length > 0
+  }
+
   function setRelicBoost(enabled: boolean) {
     relicBoost = enabled
   }
@@ -694,6 +702,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     cleanup,
     shoot,
     setRelicBoost,
+    probe,
     setRelicSuppressed,
     autoBomb,
   }

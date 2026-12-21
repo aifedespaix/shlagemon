@@ -702,6 +702,31 @@ function resetAim() {
   hudRef.value?.updateAim({ x: 50, y: 80 })
 }
 
+/** Viseur sur une cible : point rouge. Dernier point visé gardé pour suivre les astéroïdes qui bougent sous un pointeur immobile. */
+const aimOnTarget = ref(false)
+let lastAimNdc: { x: number, y: number } | null = null
+
+function probeAim() {
+  if (!sceneHandle || !lastAimNdc || !isInteractive.value) {
+    aimOnTarget.value = false
+    return
+  }
+  aimOnTarget.value = sceneHandle.probe(lastAimNdc.x, lastAimNdc.y)
+}
+
+function rememberAim(event: PointerEvent) {
+  if (!rendererHost.value)
+    return
+  const rect = rendererHost.value.getBoundingClientRect()
+  lastAimNdc = {
+    x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    y: -(((event.clientY - rect.top) / rect.height) * 2 - 1),
+  }
+  probeAim()
+}
+
+useIntervalFn(probeAim, 150)
+
 /** Souris dans la zone de tir : le viseur remplace le curseur. */
 const cursorHidden = ref(false)
 function updateCursor(event: PointerEvent) {
@@ -715,6 +740,7 @@ function updateCursor(event: PointerEvent) {
 
 function onPointerMove(event: PointerEvent) {
   updateCursor(event)
+  rememberAim(event)
   if (!isInteractive.value)
     return
   updatePointerAim(event)
@@ -722,6 +748,10 @@ function onPointerMove(event: PointerEvent) {
 
 function onPointerLeave(event?: PointerEvent) {
   cursorHidden.value = false
+  if (!event || event.pointerType !== 'touch') {
+    lastAimNdc = null
+    aimOnTarget.value = false
+  }
   if (!event || event.pointerType !== 'touch')
     resetAim()
 }
@@ -734,6 +764,7 @@ function onPointerDown(event: PointerEvent) {
   const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1
   const ndcY = -(((event.clientY - rect.top) / rect.height) * 2 - 1)
   updatePointerAim(event)
+  rememberAim(event)
   audio.playSfx('laboratory-laser', {
     rate: randomPitch(1, 0.05),
   })
@@ -1304,6 +1335,7 @@ const ui = useUIStore()
             :threshold="researchThreshold"
             :ready="isResearchReady"
             :fights-off="laboratory.fightsDisabled"
+            :on-target="aimOnTarget"
             :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
             :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
             :reward="RESEARCH_POINT_REWARD"
