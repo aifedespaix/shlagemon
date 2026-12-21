@@ -395,6 +395,75 @@ html.dark {
   color: #fca5a5;
 }
 
+.ob-lv {
+  width: 184px;
+}
+.ob-lv .ob-row small {
+  white-space: nowrap;
+}
+.ob-h.lv {
+  justify-content: space-between;
+  font-size: 12px;
+}
+.ob-h.lv em {
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.ob-h.lv.own {
+  background: var(--ct-blue-bg);
+  color: var(--ct-blue);
+}
+.ob-h.lv.d-easy {
+  background: var(--ct-green-bg);
+  color: var(--ct-green);
+}
+.ob-h.lv.d-medium {
+  background: var(--ct-blue-bg);
+  color: var(--ct-blue);
+}
+.ob-h.lv.d-hard {
+  background: var(--ct-amber-bg);
+  color: var(--ct-amber);
+}
+.ob-h.lv.d-dangerous {
+  background: var(--ct-red-bg);
+  color: var(--ct-red);
+}
+.ob-h.lv.d-deadly {
+  background: #b91c1c;
+  color: #fff;
+}
+.ob .rar {
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.ob .r1 {
+  background: #d1d5db;
+  color: #111827;
+}
+.ob .r2 {
+  background: #93c5fd;
+  color: #1e3a8a;
+}
+.ob .r3 {
+  background: #d8b4fe;
+  color: #581c87;
+}
+.ob .r4 {
+  background: #6ee7b7;
+  color: #064e3b;
+}
+.ob .r5 {
+  background: #fde047;
+  color: #713f12;
+}
+.ob .r6 {
+  background: #f0abfc;
+  color: #701a75;
+}
+
 /* Conteneur des infobulles (popover dans le top layer, voir utils/tooltipHost.ts). */
 #tooltip-host {
   position: fixed;

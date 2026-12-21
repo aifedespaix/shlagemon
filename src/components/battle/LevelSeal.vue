@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DifficultyEstimate } from '~/utils/battleDifficulty'
+import { buildLevelSealTip } from '~/utils/levelSealTip'
 
 /**
  * Sceau de niveau d'une carte de combat. Fond d'une seule couleur par camp
@@ -30,10 +31,6 @@ const ariaLabel = computed(() => props.difficulty
     })
   : t('components.battle.LevelSeal.hintPlain', { n: props.level }))
 
-function escape(text: string) {
-  return text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
-}
-
 function seconds(value: number) {
   return Number.isFinite(value)
     ? t('components.battle.LevelSeal.seconds', {
@@ -44,49 +41,48 @@ function seconds(value: number) {
     : t('components.battle.LevelSeal.never')
 }
 
-/** Couleurs des paliers : miroir de shlagemon/Rarity.vue. */
-function rarityColors(r: number) {
-  if (r < 10)
-    return ['#d1d5db', '#111827']
-  if (r < 50)
-    return ['#93c5fd', '#1e3a8a']
-  if (r < 75)
-    return ['#d8b4fe', '#581c87']
-  if (r < 90)
-    return ['#6ee7b7', '#064e3b']
-  if (r <= 100)
-    return ['#fde047', '#713f12']
-  return ['#f0abfc', '#701a75']
-}
-
-function rarityRow() {
-  if (props.rarity === undefined)
-    return ''
-  const [bg, fg] = rarityColors(props.rarity)
-  return `<div style="margin-top:4px;display:flex;align-items:center;gap:6px"><b>${escape(t('components.battle.LevelSeal.rarity'))}</b><span style="background:${bg};color:${fg};border-radius:999px;padding:0 8px;font-weight:800">${props.rarity}</span></div>`
-}
-
-function row(name: string, value: string) {
-  return `<div style="margin-top:2px"><b>${escape(name)}</b> ${escape(value)}</div>`
-}
-
 const tooltip = computed(() => {
-  const head = `<div style="font-weight:800">${escape(t('components.battle.LevelSeal.level', { n: props.level }))}</div>`
   const d = props.difficulty
-  if (!d)
-    return { html: true, content: `<div style="text-align:left">${head}${rarityRow()}</div>` }
-  const clicks = d.clicksNeeded === null
-    ? t('components.battle.LevelSeal.clicksCannot')
-    : d.clicksNeeded === 0
-      ? t('components.battle.LevelSeal.clicksNone')
-      : t('components.battle.LevelSeal.clicksValue', { n: d.clicksNeeded })
+  let difficulty
+  if (d) {
+    const clicks = d.clicksNeeded === null
+      ? t('components.battle.LevelSeal.clicksCannot')
+      : d.clicksNeeded === 0
+        ? t('components.battle.LevelSeal.clicksNone')
+        : t('components.battle.LevelSeal.clicksValue', { n: d.clicksNeeded })
+    difficulty = {
+      level: d.level,
+      label: label.value,
+      summary: t(`components.battle.LevelSeal.summary.${d.level}`),
+      rows: [
+        {
+          label: t('components.battle.LevelSeal.win'),
+          value: seconds(d.secondsToWin),
+        },
+        {
+          label: t('components.battle.LevelSeal.lose'),
+          value: seconds(d.secondsToLose),
+        },
+        {
+          label: t('components.battle.LevelSeal.clicks'),
+          value: clicks,
+        },
+      ],
+    }
+  }
   return {
     html: true,
-    content: `<div style="max-width:230px;text-align:left">${head}${rarityRow()}
-      <div style="margin-top:3px"><b>${escape(label.value)}</b> : ${escape(t(`components.battle.LevelSeal.summary.${d.level}`))}</div>
-      ${row(t('components.battle.LevelSeal.win'), seconds(d.secondsToWin))}
-      ${row(t('components.battle.LevelSeal.lose'), seconds(d.secondsToLose))}
-      ${row(t('components.battle.LevelSeal.clicks'), clicks)}</div>`,
+    popperClass: 'capture-tip',
+    content: buildLevelSealTip({
+      title: t('components.battle.LevelSeal.level', { n: props.level }),
+      rarity: props.rarity === undefined
+        ? undefined
+        : {
+            label: t('components.battle.LevelSeal.rarity'),
+            value: props.rarity,
+          },
+      difficulty,
+    }),
   }
 })
 </script>
