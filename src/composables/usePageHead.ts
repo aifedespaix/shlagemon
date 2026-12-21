@@ -1,6 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 import { unref } from 'vue'
 import { SITE_URL } from '~/constants/site'
+import { SURFACE_COLOR } from '~/constants/themeColor'
 
 /** Locale -> valeur Open Graph (`ll_CC`). */
 const OG_LOCALES: Record<string, string> = { fr: 'fr_FR', en: 'en_US' }
@@ -78,7 +79,7 @@ export function usePageHead(options: PageHeadOptions = {}) {
         },
         {
           name: 'theme-color',
-          content: isDark.value ? '#121212' : '#ffffff',
+          content: isDark.value ? SURFACE_COLOR.dark : SURFACE_COLOR.light,
         },
         {
           name: 'robots',

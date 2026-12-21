@@ -6,6 +6,7 @@ import { routes } from './router'
 
 import '@unocss/reset/tailwind.css'
 import './styles/main.css'
+import './styles/app-loader.css'
 import './styles/ui-range.css'
 import './styles/battle.css'
 import './styles/lootbox.css'

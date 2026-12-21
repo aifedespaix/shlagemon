@@ -1,4 +1,5 @@
 import type { ManifestOptions } from 'vite-plugin-pwa'
+import { SURFACE_COLOR } from '../constants/themeColor.ts'
 
 export const manifest = {
   id: '/',
@@ -8,8 +9,8 @@ export const manifest = {
   display_override: ['window-controls-overlay', 'standalone'],
   launch_handler: { client_mode: 'navigate-existing' },
   orientation: 'any',
-  theme_color: '#cb2496',
-  background_color: '#cb2496',
+  theme_color: SURFACE_COLOR.light,
+  background_color: SURFACE_COLOR.light,
   edge_side_panel: { preferred_width: 400 },
 
   name: 'Shlagémon',

@@ -1,6 +1,6 @@
 import type { PaletteId } from '~/constants/palette'
 import { defineStore } from 'pinia'
-import { DEFAULT_PALETTE, isPaletteId, PALETTE_THEME_COLOR } from '~/constants/palette'
+import { DEFAULT_PALETTE, isPaletteId } from '~/constants/palette'
 
 /**
  * Palette de couleur de marque choisie par le joueur. Elle est reportée sur
@@ -24,9 +24,6 @@ export const usePaletteStore = defineStore('palette', () => {
       ? id
       : DEFAULT_PALETTE
     document.documentElement.dataset.palette = safe
-    document
-      .querySelector('meta[name="theme-color"][media*="light"]')
-      ?.setAttribute('content', PALETTE_THEME_COLOR[safe])
   }
 
   watch(palette, apply, { immediate: true })

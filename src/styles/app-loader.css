@@ -1,0 +1,70 @@
+/* Écran de chargement (components/Loader.vue). Global et non scopé : il doit être dans
+   la feuille d'entrée pour s'afficher dès le HTML pré-rendu, et les variables
+   suivent `html.dark`. */
+.app-loader {
+  --loader-bg: #f7f6fb;
+  --loader-track: rgb(0 0 0 / 0.08);
+  --loader-fill: rgb(var(--brand-solid));
+  --loader-text: #5b5868;
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--loader-bg);
+}
+html.dark .app-loader {
+  --loader-bg: #121212;
+  --loader-track: rgb(255 255 255 / 0.12);
+  --loader-fill: rgb(var(--brand-solid));
+  --loader-text: #a9a7b6;
+}
+.app-loader__logo {
+  width: min(22rem, 78%);
+  height: auto;
+}
+.app-loader__bar {
+  position: relative;
+  width: min(14rem, 60%);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--loader-track);
+}
+.app-loader__bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--loader-fill);
+  animation: app-loader-slide 1.3s ease-in-out infinite;
+}
+.app-loader__tip {
+  min-height: 1.25rem;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--loader-text);
+}
+@keyframes app-loader-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.reduce-motion-off) .app-loader__bar i {
+    animation: none;
+    width: 60%;
+  }
+}
+html.reduce-motion .app-loader__bar i {
+  animation: none;
+  width: 60%;
+}
