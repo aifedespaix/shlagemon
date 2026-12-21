@@ -564,7 +564,7 @@ async function onCaptureEnd(success: boolean) {
     if (dex.activeShlagemon) {
       const xp = dex.xpGainForLevel(props.enemy.lvl)
       const shlagpur = useAnomalyStore().active
-        ? shlagpurForCapture(props.enemy.lvl, props.enemy.rarity, useResistanceStore().shlagpurPct, isFachHour(props.enemy), !!props.enemy.isUltra)
+        ? shlagpurForCapture(props.enemy.lvl, props.enemy.rarity, useResistanceStore().shlagpurPct, isFachHour(props.enemy), !!props.enemy.isUltra, useResistanceStore().masteryFactor)
         : 0
       if (shlagpur > 0)
         game.addShlagpur(shlagpur)

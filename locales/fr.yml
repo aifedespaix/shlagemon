@@ -4249,6 +4249,9 @@ components:
       rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
       repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
       repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
+      farmTitle: 'Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l''espace !'
+      farmHint: 'En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).'
+      farmGo: Aller farmer
     UltraScene:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée

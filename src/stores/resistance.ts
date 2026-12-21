@@ -12,7 +12,9 @@ import {
   RESISTANCE_RANKS,
   resistanceMilestones,
 } from '~/data/resistance'
+import { allShlagemons } from '~/data/shlagemons'
 import { useLootBoxStore } from '~/stores/lootBox'
+import { spaceMastery } from '~/utils/anomalyReward'
 
 /**
  * Résistance Shlag : la progression du late game, indexée sur le nombre de
@@ -38,6 +40,8 @@ export const useResistanceStore = defineStore('resistance', () => {
 
   /** Nombre de Shlagémons possédés au niveau et à la rareté maximaux de l'anomalie. */
   const maxedCount = computed(() => dex.shlagemons.filter(m => m.lvl >= 200 && m.rarity >= 200).length)
+  /** Maîtrise de l'espace : multiplicateur des Schlags purs gagnés en anomalie (collection + maxés). */
+  const masteryFactor = computed(() => spaceMastery(dex.shlagemons.length, allShlagemons.length, maxedCount.value))
   const reached = computed(() => resistanceMilestones.filter(m => maxedCount.value >= m.count))
   const next = computed(() => resistanceMilestones.find(m => maxedCount.value < m.count) ?? null)
   /** Rang de 0 à 6 (voir `RESISTANCE_RANKS`). */
@@ -233,6 +237,7 @@ export const useResistanceStore = defineStore('resistance', () => {
     next,
     rank,
     shlagpurPct,
+    masteryFactor,
     masterDiscountPct,
     croaUnlocked,
     ultraSteps,

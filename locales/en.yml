@@ -4242,6 +4242,9 @@ components:
       rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
       repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
       repelBought: '{n} Fach Repellent(s) added'
+      farmTitle: 'You are {missing} Pure Schlags short of a Master. Go farm in space!'
+      farmHint: 'During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).'
+      farmGo: Go farm
     UltraScene:
       back: Expedition over…
       alarm: ⚠ Anomaly detected

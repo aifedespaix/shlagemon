@@ -37,3 +37,26 @@ describe('anomalyReward', () => {
     expect(shlagpurForTrainer(2, false, 50)).toBe(450)
   })
 })
+
+describe('maîtrise de l\'espace', () => {
+  it('monte avec la collection, par paliers, bornée', async () => {
+    const { spaceMastery } = await import('./anomalyReward')
+    expect(spaceMastery(0, 100, 0)).toBe(4)
+    expect(spaceMastery(55, 100, 0)).toBeCloseTo(5.5)
+    expect(spaceMastery(100, 100, 50)).toBeCloseTo(12)
+    expect(spaceMastery(100, 100, 999)).toBeCloseTo(12)
+  })
+
+  it('multiplie la capture, et seulement un quart du bonus sur la victoire', async () => {
+    const { shlagpurForCapture, shlagpurForKill } = await import('./anomalyReward')
+    expect(shlagpurForCapture(200, 200, 0, false, false, 1)).toBe(240)
+    expect(shlagpurForCapture(200, 200, 0, false, false, 6)).toBe(1440)
+    expect(shlagpurForKill(200, 200, 0, false, false, 5)).toBe(80)
+  })
+
+  it('un Croa 200/200 couvre ses Master avec une bonne collection', async () => {
+    const { shlagpurForCapture, spaceMastery } = await import('./anomalyReward')
+    const gain = shlagpurForCapture(200, 200, 0, false, false, spaceMastery(80, 100, 6))
+    expect(gain).toBeGreaterThanOrEqual(1350)
+  })
+})

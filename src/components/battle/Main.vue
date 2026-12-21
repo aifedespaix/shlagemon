@@ -172,7 +172,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       fachHour: anomaly.active && isFachHour(defeated),
     })
     const shlagpur = anomaly.active
-      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra)
+      ? shlagpurForKill(defeated.lvl, defeated.rarity, resistance.shlagpurPct, isFachHour(defeated), !!defeated.isUltra, resistance.masteryFactor)
       : 0
     if (shlagpur > 0)
       game.addShlagpur(shlagpur)

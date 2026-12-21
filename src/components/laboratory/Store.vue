@@ -38,6 +38,17 @@ function buyRepel() {
   toast.success(t(`${k}.repelBought`, { n: repelQty.value }), { category: 'money', level: 0 })
 }
 
+const ballShop = useBallShopStore()
+const anomaly = useAnomalyStore()
+/** Pas de quoi s'offrir ne serait-ce qu'une Master : on renvoie farmer dans l'espace. */
+const needsFarm = computed(() => game.shlagpur < masterPrice.value)
+const { masteryFactor } = storeToRefs(resistance)
+
+function goFarm() {
+  if (ballShop.goFarm())
+    open.value = false
+}
+
 const owned = computed(() => inventory.items[masterShlageball.id] ?? 0)
 const total = computed(() => masterPrice.value * qty.value)
 const { beltOwned } = storeToRefs(resistance)
@@ -71,6 +82,21 @@ function upgrade() {
         <span class="opacity-70">{{ t(`${k}.balance`) }}</span>
         <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" />
       </p>
+
+      <div
+        v-if="needsFarm && anomaly.active"
+        class="flex flex-col gap-2 border border-amber-400 rounded-xl bg-amber-50 p-3 dark:bg-amber-500/10"
+      >
+        <p class="font-semibold">
+          {{ t(`${k}.farmTitle`, { missing: fmt(masterPrice - game.shlagpur) }) }}
+        </p>
+        <p class="text-xs opacity-80">
+          {{ t(`${k}.farmHint`, { x: masteryFactor.toFixed(1) }) }}
+        </p>
+        <UiButton size="sm" type="valid" @click="goFarm">
+          {{ t(`${k}.farmGo`) }}
+        </UiButton>
+      </div>
 
       <section class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900">
         <div class="flex items-center gap-3">

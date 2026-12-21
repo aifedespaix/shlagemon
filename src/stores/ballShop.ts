@@ -1,4 +1,4 @@
-import type { VillageZone } from '~/type/zone'
+import type { SavageZone, VillageZone } from '~/type/zone'
 import { defineStore } from 'pinia'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
@@ -18,6 +18,8 @@ export const useBallShopStore = defineStore('ballShop', () => {
   const laboratory = useLaboratoryStore()
   const shortcut = useKingShortcutStore()
   const croa = useSpaceCroaStore()
+  const dex = useShlagedexStore()
+  const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
   /** Cible en attente de l'arrivée : village à boutique ou labo. */
   const target = ref<'village' | 'laboratory' | null>(null)
@@ -79,5 +81,29 @@ export const useBallShopStore = defineStore('ballShop', () => {
     return true
   }
 
-  return { target, labStoreRequested, goToBallShop }
+  /**
+   * Va farmer des Schlags purs : l'anomalie touche toutes les zones sauvages, donc
+   * on reste dans la zone sauvage actuelle, sinon on file à la dernière accessible.
+   * Renvoie `true` si le joueur est (ou sera) en zone sauvage.
+   */
+  function goFarm(): boolean {
+    if (zone.current.type === 'sauvage')
+      return true
+    const wild = accessibleZones.value.filter((z): z is SavageZone => z.type === 'sauvage')
+    const last = wild[wild.length - 1]
+    if (!last)
+      return false
+    if (!shortcut.goTo(last.id)) {
+      say('blocked')
+      return false
+    }
+    return true
+  }
+
+  return {
+    target,
+    labStoreRequested,
+    goToBallShop,
+    goFarm,
+  }
 })
