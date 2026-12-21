@@ -1,3 +1,5 @@
+import { AUTO_GOLDEN_FACTOR } from '~/utils/laboratoryRun'
+
 /**
  * Tireur automatique du laboratoire : bombes lancées seules sur le champ
  * d'astéroïdes, améliorées avec des Schlags purs.
@@ -21,6 +23,9 @@ export const AUTO_MAX_LEVEL = 10
 
 /** Récompense moyenne d'un astéroïde (taille 1 à 5), base du modèle d'équilibrage. */
 export const AUTO_AVG_ASTEROID_REWARD = 2.5
+
+/** Part des astéroïdes visés qui sont dorés (8 % d'apparition, hors Taurus) et leur facteur de gain au tireur. */
+export const AUTO_GOLDEN_SHARE = 0.085
 
 /** Coût du premier niveau et croissance par niveau, par piste. */
 const TRACK_COST: Record<AutoTrackId, { base: number, growth: number }> = {
@@ -142,7 +147,7 @@ export function stationaryChain(levels: AutoLevels): number {
 export function expectedPerMinute(levels: AutoLevels): number {
   const p = autoPrecision(levels.precision)
   const crit = 1 + autoCritChance(levels.crit) * (autoCritPower(levels.crit) - 1)
-  return (60 / autoInterval(levels.cadence)) * p * autoDensity(levels.density) * AUTO_AVG_ASTEROID_REWARD * (1 + stationaryChain(levels)) * crit
+  return (60 / autoInterval(levels.cadence)) * p * autoDensity(levels.density) * AUTO_AVG_ASTEROID_REWARD * (1 + AUTO_GOLDEN_SHARE * (AUTO_GOLDEN_FACTOR - 1)) * (1 + stationaryChain(levels)) * crit
 }
 
 /** Total des Schlags purs investis dans les niveaux atteints. */

@@ -1707,6 +1707,7 @@ components:
         reward: +{amount} ShlagPur per research point
         readyWindow: 'Next Taurus: the wave! ({s} s)'
         lost: Signal lost, back in {s} s
+        fightsOff: 'Fights off: free farming'
       wave:
         title: Asteroid wave
         progress: '{kills}/{target}'
@@ -1720,6 +1721,7 @@ components:
       shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
       finaleReward: 'Final boss defeated: a legendary box awaits!'
       hub: Lab home
+      fightsOff: Fights off
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

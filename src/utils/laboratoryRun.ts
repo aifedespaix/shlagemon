@@ -31,10 +31,25 @@ export function researchGain(type: AsteroidType, multiplier: number): number {
   }
 }
 
-/** Shlagpur d'un astéroïde : base de taille, × combo, × 4 pour un astéroïde doré. */
+/** Facteurs de Shlagpur au tir manuel : un Taurus vaut 5 fois sa taille, un petit doré 15 fois. */
+export const RELIC_REWARD_FACTOR = 5
+export const GOLDEN_REWARD_FACTOR = 15
+
+/** Shlagpur d'un astéroïde : base de taille, × combo, × 5 pour un Taurus, × 15 pour un doré. */
 export function asteroidReward(base: number, type: AsteroidType, multiplier: number): number {
-  return base * multiplier * (type === 'golden'
-    ? 4
+  const factor = type === 'golden'
+    ? GOLDEN_REWARD_FACTOR
+    : type === 'relic'
+      ? RELIC_REWARD_FACTOR
+      : 1
+  return base * multiplier * factor
+}
+
+/** Le tireur automatique paie à plat : base moyenne par astéroïde, × 4 pour un doré (pas de bonus de taille ni de Taurus). */
+export const AUTO_GOLDEN_FACTOR = 4
+export function autoAsteroidReward(type: AsteroidType, baseReward: number): number {
+  return baseReward * (type === 'golden'
+    ? AUTO_GOLDEN_FACTOR
     : 1)
 }
 
@@ -62,8 +77,8 @@ export function isAutoTarget(type: AsteroidType): boolean {
   return !isTaurus(type)
 }
 
-export function canBeginWave(input: { directType: AsteroidType, waveActive: boolean, encounterIdle: boolean, researchReady: boolean }): boolean {
-  return isTaurus(input.directType) && !input.waveActive && input.encounterIdle && input.researchReady
+export function canBeginWave(input: { directType: AsteroidType, waveActive: boolean, encounterIdle: boolean, researchReady: boolean, fightsDisabled?: boolean }): boolean {
+  return !input.fightsDisabled && isTaurus(input.directType) && !input.waveActive && input.encounterIdle && input.researchReady
 }
 
 /** Le signal du Taurus de la vague reste ouvert ce temps, puis se coupe. */

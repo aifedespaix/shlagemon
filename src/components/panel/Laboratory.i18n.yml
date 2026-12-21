@@ -2,6 +2,7 @@ fr:
   title: Laboratoire
   exit: Retourner au village
   hub: Accueil du labo
+  fightsOff: Combats désactivés
   intro: Ici, personne ne viendra se plaindre de l’odeur. On prépare la traque des six Shlagémons à rareté infinie.
   focus: Chaque capture que tu ramènes nourrit mes scanners maison. À force, leurs signatures finiront par apparaître.
   cta: Inspecte le matériel, renifle les pistes, et reviens me voir dès que tu sens une anomalie. On percera ce mystère ensemble.
@@ -35,6 +36,7 @@ fr:
     ready: 'Prochain Taurus : la vague !'
     readyWindow: 'Prochain Taurus : la vague ! ({s} s)'
     lost: 'Signal perdu, retour dans {s} s'
+    fightsOff: 'Combats désactivés : farm tranquille'
     reward: '+{amount} ShlagPur par point de recherche'
   legendaryDialog:
     intro:
@@ -77,6 +79,7 @@ en:
   title: Laboratory
   exit: Return to the village
   hub: Lab home
+  fightsOff: Fights off
   intro: Nobody complains about the smell here. This is where we prepare the hunt for the six infinitely rare Shlagémons.
   focus: Every capture you bring back feeds my homemade scanners. With time, their signatures will emerge.
   cta: Check the equipment, follow any strange trail, and report to me as soon as you feel an anomaly. We will crack this mystery together.
@@ -110,6 +113,7 @@ en:
     ready: 'Next Taurus: the wave!'
     readyWindow: 'Next Taurus: the wave! ({s} s)'
     lost: 'Signal lost, back in {s} s'
+    fightsOff: 'Fights off: free farming'
     reward: '+{amount} ShlagPur per research point'
   legendaryDialog:
     intro:

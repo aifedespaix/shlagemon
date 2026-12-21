@@ -17,10 +17,10 @@ describe('autoShooter', () => {
     expect(autoPrecision(10)).toBe(1)
   })
 
-  it('vise environ 1 500 SP/min au maximum et quelques SP au départ', () => {
+  it('vise environ 1 900 SP/min (12 Masters/min avec les dorés) au maximum et quelques SP au départ', () => {
     expect(expectedPerMinute(emptyLevels())).toBeLessThan(5)
-    expect(expectedPerMinute(maxed)).toBeGreaterThan(1400)
-    expect(expectedPerMinute(maxed)).toBeLessThan(1600)
+    expect(expectedPerMinute(maxed)).toBeGreaterThan(1800)
+    expect(expectedPerMinute(maxed)).toBeLessThan(1950)
   })
 
   it('coûte 594 000 SP environ en tout', () => {
@@ -65,7 +65,7 @@ describe('autoShooter', () => {
 
   it('verse un gain passif seulement une fois tout maxé', () => {
     expect(passiveGain({ ...maxed, crit: 9 })).toBe(0)
-    expect(passiveGain(maxed)).toBeGreaterThan(100)
-    expect(passiveGain(maxed)).toBeLessThan(140)
+    expect(passiveGain(maxed)).toBeGreaterThan(140)
+    expect(passiveGain(maxed)).toBeLessThan(170)
   })
 })

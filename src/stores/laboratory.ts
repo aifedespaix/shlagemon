@@ -24,6 +24,8 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
   /** Records locaux. */
   const bestCombo = ref(0)
   const wavesWon = ref(0)
+  /** Case cochée dans le champ : aucun Taurus ne lance de vague ni d'élite. */
+  const fightsDisabled = ref(false)
 
   /** True when running inside the Trusted Web Activity mobile build. */
   const isMobileApp = computed(() => pwaEnvironment.isTwa.value)
@@ -164,6 +166,7 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     finaleUnlocked,
     bestCombo,
     wavesWon,
+    fightsDisabled,
     recordCombo,
     recordWaveWon,
     isMobileApp,
@@ -196,6 +199,7 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
       'finaleUnlocked',
       'bestCombo',
       'wavesWon',
+      'fightsDisabled',
     ],
   },
 })

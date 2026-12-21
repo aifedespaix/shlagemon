@@ -15,14 +15,14 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
-import { autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
+import { AUTO_AVG_ASTEROID_REWARD, autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 
@@ -99,7 +99,7 @@ function tryAdvanceResearchProgress(points = 1, withReward = true): boolean {
 let sceneHandle: ReturnType<typeof createLaboratoryScene> | null = null
 
 watch(isResearchReady, (ready) => {
-  sceneHandle?.setRelicBoost(ready)
+  sceneHandle?.setRelicBoost(ready && !laboratory.fightsDisabled)
 })
 
 const expeditions = useLaboratoryExpeditionStore()
@@ -173,7 +173,13 @@ watch(isResearchReady, (ready) => {
   if (!ready)
     readyActiveMs.value = 0
 })
-watch(() => isResearchReady.value && !signal.value.open, closed => sceneHandle?.setRelicSuppressed(closed), { immediate: true })
+const signalClosed = computed(() => isResearchReady.value && !laboratory.fightsDisabled && !signal.value.open)
+watch(signalClosed, closed => sceneHandle?.setRelicSuppressed(closed), { immediate: true })
+watch(() => laboratory.fightsDisabled, (off) => {
+  sceneHandle?.setRelicBoost(isResearchReady.value && !off)
+  if (off && wave.active.value)
+    wave.stop()
+})
 
 const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   const at = Date.now()
@@ -200,10 +206,8 @@ function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: numbe
     rate: randomPitch(0.8, 0.05),
   })
   let gain = 0
-  for (const kill of kills) {
-    const base = Math.min(Math.max(Math.round(kill.rewardMultiplier), 1), 5)
-    gain += asteroidReward(base, kill.type, 1)
-  }
+  for (const kill of kills)
+    gain += autoAsteroidReward(kill.type, AUTO_AVG_ASTEROID_REWARD)
   gain = Math.round(gain * factor * (weeklyBonusActive.value
     ? WEEKLY_TYPE_BONUS
     : 1))
@@ -547,8 +551,8 @@ function mountScene() {
   if (!rendererHost.value || sceneCleanup || !hasStarted.value)
     return
   const handle = createLaboratoryScene(rendererHost.value)
-  handle.setRelicBoost(isResearchReady.value)
-  handle.setRelicSuppressed(isResearchReady.value && !signal.value.open)
+  handle.setRelicBoost(isResearchReady.value && !laboratory.fightsDisabled)
+  handle.setRelicSuppressed(signalClosed.value)
   sceneHandle = handle
   sceneCleanup = () => {
     handle.cleanup()
@@ -1141,30 +1145,38 @@ const ui = useUIStore()
 
         <div
           v-if="isInteractive"
-          class="absolute right-3 top-3 z-20 flex gap-2"
+          class="absolute right-3 top-3 z-20 flex flex-col items-end gap-1"
           @pointerdown.stop
         >
-          <UiButton
-            v-if="autoShooter.surchargeUnlocked"
-            size="sm"
-            type="valid"
-            :disabled="surchargeSeconds > 0 || wave.active.value"
-            @click="fireSurcharge"
+          <div class="flex gap-2">
+            <UiButton
+              v-if="autoShooter.surchargeUnlocked"
+              size="sm"
+              type="valid"
+              :disabled="surchargeSeconds > 0 || wave.active.value"
+              @click="fireSurcharge"
+            >
+              {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
+            </UiButton>
+            <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
+              {{ t('components.laboratory.AutoShooter.button') }}
+              <span
+                v-if="autoShooter.enabled"
+                class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
+                :style="{ width: `${autoRatio * 100}%` }"
+              />
+            </UiButton>
+            <UiButton size="sm" type="default" variant="outline" @click="backToHub">
+              {{ t('components.panel.Laboratory.hub') }}
+              <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
+            </UiButton>
+          </div>
+          <UiCheckBox
+            v-model="laboratory.fightsDisabled"
+            class="rounded-lg bg-slate-950/60 px-2 py-1 text-xs text-slate-100"
           >
-            {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
-          </UiButton>
-          <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
-            {{ t('components.laboratory.AutoShooter.button') }}
-            <span
-              v-if="autoShooter.enabled"
-              class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
-              :style="{ width: `${autoRatio * 100}%` }"
-            />
-          </UiButton>
-          <UiButton size="sm" type="default" variant="outline" @click="backToHub">
-            {{ t('components.panel.Laboratory.hub') }}
-            <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
-          </UiButton>
+            {{ t('components.panel.Laboratory.fightsOff') }}
+          </UiCheckBox>
         </div>
 
         <LaboratoryAutoShooter v-model="autoPanelOpen" />
@@ -1176,8 +1188,9 @@ const ui = useUIStore()
           :progress="researchProgress"
           :threshold="researchThreshold"
           :ready="isResearchReady"
-          :signal-seconds="isResearchReady && signal.open ? signalSeconds : 0"
-          :signal-return-seconds="isResearchReady && !signal.open ? signalSeconds : 0"
+          :fights-off="laboratory.fightsDisabled"
+          :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
+          :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
           :reward="RESEARCH_POINT_REWARD"
           :combo="combo.combo.value"
           :combo-multiplier="combo.multiplier.value"

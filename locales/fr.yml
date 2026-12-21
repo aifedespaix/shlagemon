@@ -1714,6 +1714,7 @@ components:
         reward: +{amount} ShlagPur par point de recherche
         readyWindow: 'Prochain Taurus : la vague ! ({s} s)'
         lost: Signal perdu, retour dans {s} s
+        fightsOff: 'Combats désactivés : farm tranquille'
       wave:
         title: Vague d'astéroïdes
         progress: '{kills}/{target}'
@@ -1727,6 +1728,7 @@ components:
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
       finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
+      fightsOff: Combats désactivés
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé

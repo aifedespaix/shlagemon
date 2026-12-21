@@ -30,7 +30,7 @@ const ASTEROID_REWARD_MAX_MULTIPLIER = 5
 const RELIC_CHANCE = 0.06
 /** Idem quand la jauge de recherche est pleine : la relique attendue se laisse désirer moins longtemps. */
 const RELIC_CHANCE_READY = 0.22
-const GOLDEN_CHANCE = 0.035
+const GOLDEN_CHANCE = 0.08
 const VOLATILE_CHANCE = 0.05
 const GOLDEN_SCALE_MIN = 1.5
 const GOLDEN_SCALE_MAX = 2.3

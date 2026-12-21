@@ -3,6 +3,8 @@ interface LaboratoryHudProps {
   progress?: number
   threshold?: number
   ready?: boolean
+  /** Combats désactivés : la jauge pleine ne lance rien. */
+  fightsOff?: boolean
   /** Secondes restantes du signal ouvert (0 : pas de signal ouvert). */
   signalSeconds?: number
   /** Secondes avant la réouverture du signal (0 : pas de signal coupé). */
@@ -22,6 +24,7 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   progress: 0,
   threshold: 0,
   ready: false,
+  fightsOff: false,
   signalSeconds: 0,
   signalReturnSeconds: 0,
   reward: 0,
@@ -128,7 +131,7 @@ defineExpose({ updateAim })
       <div class="max-w-md w-full">
         <div class="mb-1 flex items-center justify-between text-[11px] text-cyan-100/90 tracking-wider uppercase">
           <span>{{ t('components.panel.Laboratory.researchBar.title') }}</span>
-          <span>{{ ready ? (signalReturnSeconds > 0 ? t('components.panel.Laboratory.researchBar.lost', { s: signalReturnSeconds }) : t('components.panel.Laboratory.researchBar.readyWindow', { s: signalSeconds })) : t('components.panel.Laboratory.researchBar.progress', { current: roundedProgress, total: safeThreshold }) }}</span>
+          <span>{{ ready ? (fightsOff ? t('components.panel.Laboratory.researchBar.fightsOff') : signalReturnSeconds > 0 ? t('components.panel.Laboratory.researchBar.lost', { s: signalReturnSeconds }) : t('components.panel.Laboratory.researchBar.readyWindow', { s: signalSeconds })) : t('components.panel.Laboratory.researchBar.progress', { current: roundedProgress, total: safeThreshold }) }}</span>
         </div>
         <div
           class="relative h-2 w-full overflow-hidden rounded-full bg-cyan-300/15"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow } from '~/utils/laboratoryRun'
 
 const ready = { waveActive: false, encounterIdle: true, researchReady: true }
 
@@ -32,5 +32,24 @@ describe('signal du Taurus de la vague', () => {
     expect(relicWindow(RELIC_WINDOW_OPEN_MS - 1).open).toBe(true)
     expect(relicWindow(RELIC_WINDOW_OPEN_MS)).toEqual({ open: false, remainingMs: RELIC_WINDOW_CLOSED_MS })
     expect(relicWindow(RELIC_WINDOW_OPEN_MS + RELIC_WINDOW_CLOSED_MS).open).toBe(true)
+  })
+})
+
+describe('récompenses du champ d\'astéroïdes', () => {
+  it('un Taurus rapporte 5 fois sa taille, un petit doré 15 fois', () => {
+    expect(asteroidReward(2, 'rock', 1)).toBe(2)
+    expect(asteroidReward(2, 'relic', 1)).toBe(10)
+    expect(asteroidReward(5, 'golden', 1)).toBe(75)
+    expect(asteroidReward(5, 'golden', 4)).toBe(300)
+  })
+
+  it('le tireur paie à plat, un doré ×4', () => {
+    expect(autoAsteroidReward('rock', 2.5)).toBe(2.5)
+    expect(autoAsteroidReward('golden', 2.5)).toBe(10)
+  })
+
+  it('avec les combats désactivés, un tir sur un Taurus ne lance rien', () => {
+    expect(canBeginWave({ directType: 'relic', ...ready, fightsDisabled: true })).toBe(false)
+    expect(canBeginWave({ directType: 'relic', ...ready, fightsDisabled: false })).toBe(true)
   })
 })
