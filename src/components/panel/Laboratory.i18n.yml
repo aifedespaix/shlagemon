@@ -33,6 +33,8 @@ fr:
     progress: 'Progression : {current}/{total}'
     remaining: 'Points restants : {remaining}'
     ready: 'Prochain Taurus : la vague !'
+    readyWindow: 'Prochain Taurus : la vague ! ({s} s)'
+    lost: 'Signal perdu, retour dans {s} s'
     reward: '+{amount} ShlagPur par point de recherche'
   legendaryDialog:
     intro:
@@ -106,6 +108,8 @@ en:
     progress: 'Progress: {current}/{total}'
     remaining: '{remaining} points remaining'
     ready: 'Next Taurus: the wave!'
+    readyWindow: 'Next Taurus: the wave! ({s} s)'
+    lost: 'Signal lost, back in {s} s'
     reward: '+{amount} ShlagPur per research point'
   legendaryDialog:
     intro:

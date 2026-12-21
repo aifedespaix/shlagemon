@@ -22,7 +22,7 @@ import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 
@@ -165,8 +165,20 @@ const { pause: pauseResearchTimer, resume: resumeResearchTimer } = useIntervalFn
   tryAdvanceResearchProgress()
 }, PASSIVE_RESEARCH_INTERVAL_MS, { immediate: false })
 
+/** Temps de jeu actif depuis que la jauge est pleine (ne s'écoule ni pendant un dialogue ni hors du champ). */
+const readyActiveMs = ref(0)
+const signal = computed(() => relicWindow(readyActiveMs.value))
+const signalSeconds = computed(() => Math.ceil(signal.value.remainingMs / 1000))
+watch(isResearchReady, (ready) => {
+  if (!ready)
+    readyActiveMs.value = 0
+})
+watch(() => isResearchReady.value && !signal.value.open, closed => sceneHandle?.setRelicSuppressed(closed), { immediate: true })
+
 const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   const at = Date.now()
+  if (isResearchReady.value && !wave.active.value)
+    readyActiveMs.value += 200
   combo.tick(at)
   const outcome = wave.tick(at)
   if (outcome)
@@ -213,8 +225,11 @@ function fireAutoBomb() {
     payAutoKills(kills, bomb.multiplier * bomb.critPower)
 }
 
-const surchargeNow = useNow({ interval: 1000 })
-const surchargeSeconds = computed(() => Math.ceil(autoShooter.surchargeRemainingMs(surchargeNow.value.getTime()) / 1000))
+const surchargeNow = ref(Date.now())
+useIntervalFn(() => {
+  surchargeNow.value = Date.now()
+}, 1000)
+const surchargeSeconds = computed(() => Math.ceil(autoShooter.surchargeRemainingMs(surchargeNow.value) / 1000))
 
 /** Surcharge : bombe géante à la demande, chaîne courante × 3, jamais sur un Taurus. */
 function fireSurcharge() {
@@ -251,10 +266,17 @@ watch(autoShooterActive, (active) => {
 }, { immediate: true })
 
 watch(isInteractiveTicker, (active) => {
-  if (active)
+  if (active) {
+    // Fin du dialogue : combo, chaîne et surcharge reprennent là où elles s'étaient arrêtées.
+    combo.thaw()
+    autoShooter.resumeClock()
     resumeRunTicker()
-  else
+  }
+  else {
+    combo.freeze()
+    autoShooter.pauseClock()
     pauseRunTicker()
+  }
 }, { immediate: true })
 
 watch(shouldRunResearchTimer, (active) => {
@@ -526,6 +548,7 @@ function mountScene() {
     return
   const handle = createLaboratoryScene(rendererHost.value)
   handle.setRelicBoost(isResearchReady.value)
+  handle.setRelicSuppressed(isResearchReady.value && !signal.value.open)
   sceneHandle = handle
   sceneCleanup = () => {
     handle.cleanup()
@@ -1153,6 +1176,8 @@ const ui = useUIStore()
           :progress="researchProgress"
           :threshold="researchThreshold"
           :ready="isResearchReady"
+          :signal-seconds="isResearchReady && signal.open ? signalSeconds : 0"
+          :signal-return-seconds="isResearchReady && !signal.open ? signalSeconds : 0"
           :reward="RESEARCH_POINT_REWARD"
           :combo="combo.combo.value"
           :combo-multiplier="combo.multiplier.value"

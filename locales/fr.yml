@@ -1712,6 +1712,8 @@ components:
         remaining: 'Points restants : {remaining}'
         ready: 'Prochain Taurus : la vague !'
         reward: +{amount} ShlagPur par point de recherche
+        readyWindow: 'Prochain Taurus : la vague ! ({s} s)'
+        lost: Signal perdu, retour dans {s} s
       wave:
         title: Vague d'astéroïdes
         progress: '{kills}/{target}'

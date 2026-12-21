@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canBeginWave, isAutoTarget, isTaurus } from '~/utils/laboratoryRun'
+import { canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow } from '~/utils/laboratoryRun'
 
 const ready = { waveActive: false, encounterIdle: true, researchReady: true }
 
@@ -23,5 +23,14 @@ describe('laboratoire : seul un tir direct sur un Taurus lance un combat d\'éli
     expect(isTaurus('relic')).toBe(true)
     expect(isAutoTarget('relic')).toBe(false)
     expect(isAutoTarget('rock')).toBe(true)
+  })
+})
+
+describe('signal du Taurus de la vague', () => {
+  it('s\'ouvre 15 s dès que la jauge est pleine puis se coupe 60 s', () => {
+    expect(relicWindow(0)).toEqual({ open: true, remainingMs: RELIC_WINDOW_OPEN_MS })
+    expect(relicWindow(RELIC_WINDOW_OPEN_MS - 1).open).toBe(true)
+    expect(relicWindow(RELIC_WINDOW_OPEN_MS)).toEqual({ open: false, remainingMs: RELIC_WINDOW_CLOSED_MS })
+    expect(relicWindow(RELIC_WINDOW_OPEN_MS + RELIC_WINDOW_CLOSED_MS).open).toBe(true)
   })
 })

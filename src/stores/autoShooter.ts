@@ -105,6 +105,23 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     chain.value = chainAfterManualMiss(chain.value)
   }
 
+  let clockPausedAt: number | null = null
+
+  /** Dialogue : la recharge de la surcharge s'arrête. */
+  function pauseClock(now: number = Date.now()) {
+    if (clockPausedAt === null)
+      clockPausedAt = now
+  }
+
+  /** Fin du dialogue : la recharge reprend où elle s'était arrêtée. */
+  function resumeClock(now: number = Date.now()) {
+    if (clockPausedAt === null)
+      return
+    if (surchargeReadyAt.value > clockPausedAt)
+      surchargeReadyAt.value += now - clockPausedAt
+    clockPausedAt = null
+  }
+
   function resetChain() {
     chain.value = 0
   }
@@ -139,6 +156,8 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     buy,
     rollBomb,
     manualMiss,
+    pauseClock,
+    resumeClock,
     resetChain,
     reset,
   }

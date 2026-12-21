@@ -37,8 +37,26 @@ export function useLaboratoryCombo() {
       combo.value = 0
   }
 
+  let frozenAt: number | null = null
+
+  /** Dialogue ou pause : le temps du combo s'arrête. */
+  function freeze(at = Date.now()) {
+    if (frozenAt === null)
+      frozenAt = at
+  }
+
+  /** Fin de la pause : la fenêtre du combo reprend où elle s'était arrêtée. */
+  function thaw(at = Date.now()) {
+    if (frozenAt === null)
+      return
+    lastKillAt.value += at - frozenAt
+    now.value = at
+    frozenAt = null
+  }
+
   function reset() {
     combo.value = 0
+    frozenAt = null
   }
 
   return {
@@ -48,6 +66,8 @@ export function useLaboratoryCombo() {
     registerKill,
     registerMiss,
     tick,
+    freeze,
+    thaw,
     reset,
   }
 }

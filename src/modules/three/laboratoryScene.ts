@@ -51,6 +51,8 @@ interface LaboratorySceneHandle {
   /** Rend les reliques plus fréquentes tant que la jauge de recherche est pleine. */
   setRelicBoost: (enabled: boolean) => void
   /** Bombe du tireur auto : détruit jusqu'à `count` astéroïdes visibles, jamais une relique. */
+  /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
+  setRelicSuppressed: (suppressed: boolean) => void
   autoBomb: (count: number) => Array<{ type: AsteroidType, rewardMultiplier: number }>
 }
 
@@ -264,10 +266,13 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   }
 
   let relicBoost = false
+  let relicSuppressed = false
 
   function randomizePlanet(body: PlanetBody, initial: boolean) {
     const roll = Math.random()
-    const relicChance = relicBoost ? RELIC_CHANCE_READY : RELIC_CHANCE
+    const relicChance = relicSuppressed
+      ? 0
+      : relicBoost ? RELIC_CHANCE_READY : RELIC_CHANCE
     let type: AsteroidType = 'rock'
     if (roll < relicChance)
       type = 'relic'
@@ -628,6 +633,21 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     relicBoost = enabled
   }
 
+  function setRelicSuppressed(suppressed: boolean) {
+    if (relicSuppressed === suppressed)
+      return
+    relicSuppressed = suppressed
+    if (!suppressed)
+      return
+    for (const body of planets) {
+      if (body.type !== 'relic')
+        continue
+      if (body.group.position.z < 0 && body.group.position.z > -260)
+        spawnExplosion(body.group.position.clone(), body.type, body.scale)
+      randomizePlanet(body, false)
+    }
+  }
+
   function autoBomb(count: number): Array<{ type: AsteroidType, rewardMultiplier: number }> {
     const targets = planets
       .filter(p => isAutoTarget(p.type) && p.group.position.z < 0 && p.group.position.z > -260)
@@ -674,6 +694,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     cleanup,
     shoot,
     setRelicBoost,
+    setRelicSuppressed,
     autoBomb,
   }
 }

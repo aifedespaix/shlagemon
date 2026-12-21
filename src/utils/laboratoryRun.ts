@@ -65,3 +65,30 @@ export function isAutoTarget(type: AsteroidType): boolean {
 export function canBeginWave(input: { directType: AsteroidType, waveActive: boolean, encounterIdle: boolean, researchReady: boolean }): boolean {
   return isTaurus(input.directType) && !input.waveActive && input.encounterIdle && input.researchReady
 }
+
+/** Le signal du Taurus de la vague reste ouvert ce temps, puis se coupe. */
+export const RELIC_WINDOW_OPEN_MS = 15_000
+/** Pause sans Taurus avant la réouverture du signal (le temps ne s'écoule pas pendant un dialogue). */
+export const RELIC_WINDOW_CLOSED_MS = 60_000
+
+export interface RelicWindow {
+  /** Les Taurus peuvent apparaître (jauge pleine, signal ouvert). */
+  open: boolean
+  /** Millisecondes restantes avant le prochain changement d'état. */
+  remainingMs: number
+}
+
+/**
+ * Cycle du signal quand la jauge de recherche est pleine : 15 s de Taurus
+ * fréquents, puis 60 s sans aucun Taurus (pour farmer uniquement des points),
+ * puis de nouveau 15 s, etc.
+ *
+ * @param readyMs - Temps de jeu actif écoulé depuis que la jauge est pleine.
+ */
+export function relicWindow(readyMs: number): RelicWindow {
+  const cycle = RELIC_WINDOW_OPEN_MS + RELIC_WINDOW_CLOSED_MS
+  const t = ((Math.max(0, readyMs) % cycle) + cycle) % cycle
+  return t < RELIC_WINDOW_OPEN_MS
+    ? { open: true, remainingMs: RELIC_WINDOW_OPEN_MS - t }
+    : { open: false, remainingMs: cycle - t }
+}
