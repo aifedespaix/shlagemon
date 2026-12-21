@@ -2,6 +2,10 @@ import type { AsteroidType } from '~/modules/three/laboratoryScene'
 
 /** Délai max entre deux astéroïdes détruits pour garder le combo. */
 export const COMBO_WINDOW_MS = 2500
+/** Après la fenêtre, le combo redescend d'un cran toutes les 400 ms au lieu de tomber à zéro. */
+export const COMBO_DECAY_STEP_MS = 400
+/** Un tir dans le vide retire ce nombre de points de combo. */
+export const COMBO_MISS_PENALTY = 10
 
 /** Multiplicateur de Shlagpur selon la longueur du combo : ×1, ×2 (5), ×3 (10), ×4 (20). */
 export function comboMultiplier(combo: number): number {

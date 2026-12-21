@@ -1,14 +1,17 @@
-import { COMBO_WINDOW_MS, comboMultiplier, WAVE_DURATION_MS } from '~/utils/laboratoryRun'
+import { COMBO_DECAY_STEP_MS, COMBO_MISS_PENALTY, COMBO_WINDOW_MS, comboMultiplier, WAVE_DURATION_MS } from '~/utils/laboratoryRun'
 
 /**
  * Combo de tirs du laboratoire : chaque astéroïde détruit en moins de
- * `COMBO_WINDOW_MS` après le précédent prolonge la série ; un tir dans le vide
- * ou un silence trop long la remet à zéro.
+ * `COMBO_WINDOW_MS` après le précédent prolonge la série ; un silence plus long la
+ * fait redescendre d'un cran toutes les `COMBO_DECAY_STEP_MS`, un tir dans le vide
+ * retire `COMBO_MISS_PENALTY` points.
  */
 export function useLaboratoryCombo() {
   const combo = ref(0)
   const lastKillAt = ref(0)
   const now = ref(Date.now())
+  /** Instant du dernier cran de décroissance. */
+  const decayAt = ref(0)
 
   const multiplier = computed(() => comboMultiplier(combo.value))
   /** Part de la fenêtre restante (1 → 0), pour la jauge de combo. */
@@ -18,9 +21,19 @@ export function useLaboratoryCombo() {
     return Math.max(0, 1 - (now.value - lastKillAt.value) / COMBO_WINDOW_MS)
   })
 
+  function applyDecay(at: number) {
+    if (combo.value <= 0)
+      return
+    const start = Math.max(lastKillAt.value + COMBO_WINDOW_MS, decayAt.value)
+    const steps = Math.floor((at - start) / COMBO_DECAY_STEP_MS)
+    if (steps <= 0)
+      return
+    combo.value = Math.max(0, combo.value - steps)
+    decayAt.value = start + steps * COMBO_DECAY_STEP_MS
+  }
+
   function registerKill(at = Date.now()): number {
-    if (at - lastKillAt.value > COMBO_WINDOW_MS)
-      combo.value = 0
+    applyDecay(at)
     combo.value += 1
     lastKillAt.value = at
     now.value = at
@@ -28,13 +41,12 @@ export function useLaboratoryCombo() {
   }
 
   function registerMiss() {
-    combo.value = 0
+    combo.value = Math.max(0, combo.value - COMBO_MISS_PENALTY)
   }
 
   function tick(at = Date.now()) {
     now.value = at
-    if (combo.value > 0 && at - lastKillAt.value > COMBO_WINDOW_MS)
-      combo.value = 0
+    applyDecay(at)
   }
 
   let frozenAt: number | null = null
@@ -50,12 +62,14 @@ export function useLaboratoryCombo() {
     if (frozenAt === null)
       return
     lastKillAt.value += at - frozenAt
+    decayAt.value += at - frozenAt
     now.value = at
     frozenAt = null
   }
 
   function reset() {
     combo.value = 0
+    decayAt.value = 0
     frozenAt = null
   }
 

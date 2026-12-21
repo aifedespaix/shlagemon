@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { useLaboratoryCombo } from '~/composables/useLaboratoryRun'
-import { COMBO_WINDOW_MS } from '~/utils/laboratoryRun'
+import { COMBO_DECAY_STEP_MS, COMBO_MISS_PENALTY, COMBO_WINDOW_MS } from '~/utils/laboratoryRun'
 
 describe('combo du laboratoire pendant un dialogue', () => {
   it('se fige pendant la pause et reprend intact', () => {
@@ -12,11 +12,35 @@ describe('combo du laboratoire pendant un dialogue', () => {
     c.thaw(62_000)
     c.tick(62_000 + COMBO_WINDOW_MS - 600)
     expect(c.combo.value).toBe(2)
-    c.tick(62_000 + COMBO_WINDOW_MS + 600)
+    c.tick(62_000 + COMBO_WINDOW_MS + COMBO_DECAY_STEP_MS * 2 + 10)
     expect(c.combo.value).toBe(0)
   })
 
-  it('sans gel, un long silence remet le combo à zéro', () => {
+  it('redescend progressivement après la fenêtre au lieu de tomber à zéro', () => {
+    const c = useLaboratoryCombo()
+    for (let i = 0; i < 12; i++)
+      c.registerKill(1_000 + i * 100)
+    const last = 1_000 + 11 * 100
+    c.tick(last + COMBO_WINDOW_MS - 1)
+    expect(c.combo.value).toBe(12)
+    c.tick(last + COMBO_WINDOW_MS + COMBO_DECAY_STEP_MS * 3 + 5)
+    expect(c.combo.value).toBe(9)
+    // Un nouveau kill repart du combo restant.
+    c.registerKill(last + COMBO_WINDOW_MS + COMBO_DECAY_STEP_MS * 3 + 6)
+    expect(c.combo.value).toBe(10)
+  })
+
+  it('un tir dans le vide retire seulement quelques points', () => {
+    const c = useLaboratoryCombo()
+    for (let i = 0; i < 14; i++)
+      c.registerKill(1_000 + i * 50)
+    c.registerMiss()
+    expect(c.combo.value).toBe(14 - COMBO_MISS_PENALTY)
+    c.registerMiss()
+    expect(c.combo.value).toBe(0)
+  })
+
+  it('sans gel, un très long silence finit à zéro', () => {
     const c = useLaboratoryCombo()
     c.registerKill(1_000)
     c.tick(62_000)
