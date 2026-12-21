@@ -769,6 +769,7 @@ function rememberAim(event: PointerEvent) {
     x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
     y: -(((event.clientY - rect.top) / rect.height) * 2 - 1),
   }
+  sceneHandle?.aim(lastAimNdc.x, lastAimNdc.y)
   probeAim()
 }
 
@@ -800,6 +801,7 @@ function onPointerLeave(event?: PointerEvent) {
   if (!event || event.pointerType !== 'touch') {
     lastAimNdc = null
     aimOnTarget.value = false
+    sceneHandle?.aim(0, 0)
   }
   if (!event || event.pointerType !== 'touch')
     resetAim()

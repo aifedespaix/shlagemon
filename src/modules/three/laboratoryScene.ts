@@ -55,6 +55,8 @@ interface LaboratorySceneHandle {
   probe: (ndcX: number, ndcY: number) => boolean
   /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
   setRelicSuppressed: (suppressed: boolean) => void
+  /** Oriente les canons et incline le vaisseau vers le point visé (coordonnées normalisées). */
+  aim: (ndcX: number, ndcY: number) => void
   /** Cible visible la plus proche d'un point (coordonnées normalisées) dans un rayon : assistance au tir tactile. */
   nearest: (ndcX: number, ndcY: number, radius: number) => { x: number, y: number, type: AsteroidType } | null
   /** `avoid` : point visé (coordonnées normalisées), les astéroïdes proches de ce point sont épargnés. */
@@ -68,6 +70,67 @@ export interface LaboratoryShotResult {
   rewardMultiplier: number
   /** Astéroïdes entraînés par une explosion volatile. */
   chain: Array<{ type: AsteroidType, rewardMultiplier: number }>
+}
+
+/** Ciel de voie lactée : bande colorée, nébuleuses, poussières et étoiles (équirectangulaire). */
+function createMilkyWayTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = 2048
+  c.height = 1024
+  const x = c.getContext('2d')!
+  const bg = x.createLinearGradient(0, 0, 0, 1024)
+  bg.addColorStop(0, '#02030a')
+  bg.addColorStop(0.5, '#05071a')
+  bg.addColorStop(1, '#02030a')
+  x.fillStyle = bg
+  x.fillRect(0, 0, 2048, 1024)
+  const phase = Math.random() * 6.28
+  const centreY = (px: number) => 512 + 170 * Math.sin(px / 2048 * 6.2832 + phase)
+  const blob = (px: number, py: number, r: number, col: string, a: number) => {
+    const g = x.createRadialGradient(px, py, 0, px, py, r)
+    g.addColorStop(0, `rgba(${col},${a})`)
+    g.addColorStop(1, `rgba(${col},0)`)
+    x.fillStyle = g
+    x.fillRect(px - r, py - r, r * 2, r * 2)
+  }
+  const palette = [
+    '255,190,120',
+    '255,120,170',
+    '110,170,255',
+    '140,90,255',
+    '90,220,210',
+  ]
+  for (let i = 0; i < 2200; i++) {
+    const px = Math.random() * 2048
+    const spread = (Math.random() + Math.random() - 1) * 120
+    blob(px, centreY(px) + spread, 30 + Math.random() * 90, palette[Math.floor(Math.random() ** 1.6 * palette.length)], 0.05 + Math.random() * 0.05)
+  }
+  for (let i = 0; i < 600; i++) {
+    const px = Math.random() * 2048
+    blob(px, centreY(px) + (Math.random() - 0.5) * 90, 8 + Math.random() * 40, '255,235,210', 0.06)
+  }
+  for (let i = 0; i < 140; i++) {
+    const px = Math.random() * 2048
+    blob(px, centreY(px) + (Math.random() - 0.5) * 70, 15 + Math.random() * 60, '2,3,10', 0.35)
+  }
+  for (let i = 0; i < 5500; i++) {
+    const px = Math.random() * 2048
+    const near = Math.random() < 0.6
+    const py = near
+      ? centreY(px) + (Math.random() + Math.random() - 1) * 220
+      : Math.random() * 1024
+    x.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.75})`
+    const size = Math.random() < 0.03
+      ? 2.4
+      : Math.random() < 0.2
+        ? 1.5
+        : 1
+    x.fillRect(px, py, size, size)
+  }
+  const texture = new THREE.CanvasTexture(c)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  return texture
 }
 
 interface PlanetBody {
@@ -140,11 +203,13 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x03040D)
-  scene.fog = new THREE.FogExp2(0x03040D, 0.012)
+  // Brume bleutée assortie au ciel : les astéroïdes lointains se fondent dedans au lieu de former des taches noires.
+  scene.fog = new THREE.FogExp2(0x0C1124, 0.0062)
 
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1200)
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2600)
   camera.position.set(0, 0, 0)
   camera.lookAt(new THREE.Vector3(0, 0, -10))
+  scene.add(camera)
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.shadowMap.enabled = true
@@ -183,10 +248,10 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
   const starMaterial = new THREE.PointsMaterial({
     color: 0xBBDFFF,
-    size: 0.65,
-    sizeAttenuation: true,
+    size: 2,
+    sizeAttenuation: false,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.6,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   })
@@ -198,6 +263,133 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     starGeometry.dispose()
     starMaterial.dispose()
   })
+
+  // Voie lactée fixe : le ciel suit le vaisseau, comme à l'infini.
+  const skyTexture = createMilkyWayTexture()
+  const skyMaterial = new THREE.MeshBasicMaterial({
+    map: skyTexture,
+    side: THREE.BackSide,
+    fog: false,
+    depthWrite: false,
+    color: 0x6E6E6E,
+  })
+  const skyGeometry = new THREE.SphereGeometry(2100, 48, 32)
+  const skyMesh = new THREE.Mesh(skyGeometry, skyMaterial)
+  skyMesh.rotation.set(0.3, 1.2, 0.1)
+  skyMesh.renderOrder = -10
+  scene.add(skyMesh)
+
+  // Traînées d'étoiles très proches : la sensation d'avancer.
+  const STREAK_COUNT = 520
+  const streakBase: Array<[number, number, number]> = []
+  for (let i = 0; i < STREAK_COUNT; i++) {
+    streakBase.push([
+      randomSpread(340),
+      randomSpread(200),
+      -Math.random() * 440 + 20,
+    ])
+  }
+  const streakPositions = new Float32Array(STREAK_COUNT * 6)
+  const streakGeometry = new THREE.BufferGeometry()
+  streakGeometry.setAttribute('position', new THREE.BufferAttribute(streakPositions, 3))
+  const streakMaterial = new THREE.LineBasicMaterial({
+    color: 0xA9BCFF,
+    transparent: true,
+    opacity: 0.38,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    fog: false,
+  })
+  const streaks = new THREE.LineSegments(streakGeometry, streakMaterial)
+  streaks.frustumCulled = false
+  scene.add(streaks)
+  cleanupCallbacks.push(() => {
+    scene.remove(skyMesh)
+    scene.remove(streaks)
+    skyTexture.dispose()
+    skyMaterial.dispose()
+    skyGeometry.dispose()
+    streakGeometry.dispose()
+    streakMaterial.dispose()
+  })
+
+  // Deux canons doubles fixés au vaisseau, braqués sur la visée.
+  const cannonMetal = new THREE.MeshStandardMaterial({
+    color: 0x8D9AB8,
+    metalness: 0.8,
+    roughness: 0.3,
+    emissive: 0x1A2540,
+    emissiveIntensity: 0.6,
+  })
+  const cannonDark = new THREE.MeshStandardMaterial({
+    color: 0x3A4560,
+    metalness: 0.7,
+    roughness: 0.45,
+    emissive: 0x101830,
+    emissiveIntensity: 0.6,
+  })
+  const housingGeometry = new THREE.BoxGeometry(1.7, 1.3, 3.2)
+  const barrelGeometry = new THREE.CylinderGeometry(0.2, 0.26, 6, 12)
+  const tipGeometry = new THREE.CylinderGeometry(0.3, 0.3, 0.5, 12)
+  const flashTexture = (() => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 64
+    const x = c.getContext('2d')!
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32)
+    g.addColorStop(0, 'rgba(150,240,255,1)')
+    g.addColorStop(0.4, 'rgba(150,240,255,.35)')
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    x.fillStyle = g
+    x.fillRect(0, 0, 64, 64)
+    return new THREE.CanvasTexture(c)
+  })()
+  interface Cannon { group: THREE.Group, flash: THREE.Sprite, side: number, recoil: number, base: THREE.Vector3 }
+  const cannons: Cannon[] = [-1, 1].map((side) => {
+    const group = new THREE.Group()
+    group.add(new THREE.Mesh(housingGeometry, cannonDark))
+    for (const offset of [-0.45, 0.45]) {
+      const barrel = new THREE.Mesh(barrelGeometry, cannonMetal)
+      barrel.rotation.x = Math.PI / 2
+      barrel.position.set(offset, 0, 3.4)
+      group.add(barrel)
+      const tip = new THREE.Mesh(tipGeometry, cannonDark)
+      tip.rotation.x = Math.PI / 2
+      tip.position.set(offset, 0, 6.3)
+      group.add(tip)
+    }
+    const flash = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: flashTexture,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0,
+      fog: false,
+    }))
+    flash.scale.setScalar(4)
+    flash.position.set(0, 0, 6.8)
+    group.add(flash)
+    camera.add(group)
+    return {
+      group,
+      flash,
+      side,
+      recoil: 0,
+      base: new THREE.Vector3(),
+    }
+  })
+  cleanupCallbacks.push(() => {
+    cannons.forEach(cannon => camera.remove(cannon.group))
+    housingGeometry.dispose()
+    barrelGeometry.dispose()
+    tipGeometry.dispose()
+    cannonMetal.dispose()
+    cannonDark.dispose()
+    flashTexture.dispose()
+  })
+  let nextCannon = 0
+  const aimPoint = new THREE.Vector3()
+  const aimNdc = { x: 0, y: 0 }
+  const ship = { x: 0, y: 0 }
 
   const sphereGeometry = new THREE.SphereGeometry(1, 22, 20)
   const torusGeometry = new THREE.TorusGeometry(1, 0.35, 14, 40)
@@ -425,7 +617,6 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const pointer = new THREE.Vector2()
 
   const laserUpAxis = new THREE.Vector3(0, 1, 0)
-  const laserEmitterOffset = new THREE.Vector3(0, -0.75, -0.6)
   const laserMidpoint = new THREE.Vector3()
   const laserTip = new THREE.Vector3()
   const cameraBasePosition = camera.position.clone()
@@ -437,6 +628,13 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
     camera.aspect = clientWidth / clientHeight
     camera.updateProjectionMatrix()
+    const halfHeight = 7 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    const halfWidth = halfHeight * camera.aspect
+    for (const cannon of cannons) {
+      cannon.base.set(cannon.side * Math.min(7.2, halfWidth * 0.66), -halfHeight * 0.86, -7)
+      cannon.group.position.copy(cannon.base)
+      cannon.group.scale.setScalar(Math.min(0.62, 0.3 + camera.aspect * 0.2))
+    }
     renderer.setSize(clientWidth, clientHeight)
     composer.setSize(clientWidth, clientHeight)
     bloomPass.setSize(clientWidth, clientHeight)
@@ -448,7 +646,11 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const clock = new THREE.Clock()
 
   function spawnLaser(target: THREE.Vector3) {
-    const origin = camera.localToWorld(laserEmitterOffset.clone())
+    const cannon = cannons[nextCannon++ % 2]
+    cannon.flash.material.opacity = 1
+    cannon.recoil = 1
+    cannon.group.updateWorldMatrix(true, false)
+    const origin = cannon.group.localToWorld(new THREE.Vector3(0, 0, 6.8))
     const direction = new THREE.Vector3().subVectors(target, origin).normalize()
     const distance = origin.distanceTo(target)
     if (distance <= 0.01)
@@ -490,9 +692,46 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const delta = clock.getDelta()
     const elapsed = clock.elapsedTime
 
-    camera.position.x = cameraBasePosition.x + Math.sin(elapsed * 0.22) * 0.7
-    camera.position.y = cameraBasePosition.y + Math.sin(elapsed * 0.31) * 0.5
-    camera.lookAt(camera.position.x * 0.15, camera.position.y * 0.15, -12)
+    // Pilotage : le vaisseau glisse et s'incline vers la visée (très atténué si les animations sont réduites).
+    const pilot = motionAnimationsEnabled ? 1 : 0.25
+    const follow = Math.min(1, delta * 3)
+    ship.x += (aimNdc.x - ship.x) * follow
+    ship.y += (aimNdc.y - ship.y) * follow
+    camera.position.x = cameraBasePosition.x + Math.sin(elapsed * 0.22) * 0.7 + ship.x * 12 * pilot
+    camera.position.y = cameraBasePosition.y + Math.sin(elapsed * 0.31) * 0.5 + ship.y * 7 * pilot
+    camera.lookAt(camera.position.x * 0.15 - ship.x * 3 * pilot, camera.position.y * 0.15 + ship.y * 2 * pilot, -12)
+    camera.rotateZ((-(aimNdc.x - ship.x) * 0.25 - ship.x * 0.08) * pilot)
+    camera.updateMatrixWorld()
+    raycaster.setFromCamera(pointer.set(aimNdc.x, aimNdc.y), camera)
+    raycaster.ray.at(140, aimPoint)
+    for (const cannon of cannons) {
+      cannon.group.position.copy(cannon.base)
+      cannon.group.lookAt(aimPoint)
+      cannon.recoil = Math.max(0, cannon.recoil - delta * 8)
+      cannon.group.translateZ(-cannon.recoil * 0.6)
+      const flashMaterial = cannon.flash.material as THREE.SpriteMaterial
+      flashMaterial.opacity = Math.max(0, flashMaterial.opacity - delta * 9)
+    }
+    skyMesh.position.copy(camera.position)
+    const streakLength = (STAR_SPEED + FORWARD_SPEED) * 0.03
+    for (let i = 0; i < STREAK_COUNT; i++) {
+      const streak = streakBase[i]
+      streak[2] += (STAR_SPEED + FORWARD_SPEED) * 2 * delta
+      if (streak[2] > 20) {
+        streak[0] = randomSpread(340)
+        streak[1] = randomSpread(200)
+        streak[2] = -420
+      }
+      streakPositions.set([
+        streak[0],
+        streak[1],
+        streak[2],
+        streak[0],
+        streak[1],
+        streak[2] - streakLength * 2,
+      ], i * 6)
+    }
+    streakGeometry.attributes.position.needsUpdate = true
 
     for (let i = 0; i < STAR_COUNT; i++) {
       const idx = i * 3
@@ -634,6 +873,11 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return { type: destroyedType, rewardMultiplier, chain }
   }
 
+  function aim(ndcX: number, ndcY: number) {
+    aimNdc.x = THREE.MathUtils.clamp(ndcX, -1, 1)
+    aimNdc.y = THREE.MathUtils.clamp(ndcY, -1, 1)
+  }
+
   function probe(ndcX: number, ndcY: number): boolean {
     pointer.set(ndcX, ndcY)
     raycaster.setFromCamera(pointer, camera)
@@ -736,6 +980,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     setRelicBoost,
     probe,
     nearest,
+    aim,
     setRelicSuppressed,
     autoBomb,
   }
