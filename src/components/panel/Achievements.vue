@@ -202,7 +202,28 @@ const tierBars = computed(() => [1, 2, 3, 4].map((d) => {
   }
 }))
 
-onMounted(() => store.markAllSeen())
+// Raccourci d'une notification : on dégage les filtres, on déplie la catégorie,
+// on ouvre la ligne puis on y défile (le clair-obscur de la surbrillance est dans Item).
+const focusStore = useAchievementFocusStore()
+async function showFocused() {
+  const id = focusStore.pendingId
+  if (!id)
+    return
+  const row = rows.value.find(a => a.id === id)
+  if (!row)
+    return focusStore.consume()
+  resetFilters()
+  folds.value[row.meta.category] = true
+  openedId.value = id
+  await nextTick()
+  focusStore.consume()
+  document.querySelector(`[data-achievement-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+watch(() => focusStore.pendingId, showFocused)
+onMounted(() => {
+  store.markAllSeen()
+  showFocused()
+})
 watch(() => store.unlockedList.length, store.markAllSeen)
 </script>
 

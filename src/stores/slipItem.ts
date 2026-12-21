@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { openShlagemonAction } from '~/utils/notificationActions'
 import { applySlipEffect, slipTargetReason } from '~/utils/slipEffects'
 import { useInventoryStore } from './inventory'
 import { useItemUsageStore } from './itemUsage'
@@ -55,6 +56,7 @@ export const useSlipItemStore = defineStore('slipItem', () => {
     }), {
       category: 'shlagemon',
       level: 1,
+      action: openShlagemonAction(mon),
     })
     close()
     return true

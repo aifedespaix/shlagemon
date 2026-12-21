@@ -2,6 +2,7 @@ import type { BaseShlagemon, DexShlagemon } from '~/type'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { openShlagemonAction } from '~/utils/notificationActions'
 
 /** Scène plein écran jouée après l'acceptation d'une évolution. */
 export interface EvolutionScene {
@@ -114,7 +115,11 @@ export const useEvolutionStore = defineStore('evolution', () => {
       watchBusy()
       toast(i18n.global.t('stores.evolution.held', {
         name: i18n.global.t(mon.base.name),
-      }), { category: 'shlagemon', level: 1 })
+      }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openShlagemonAction(mon),
+      })
     }
     return true
   }

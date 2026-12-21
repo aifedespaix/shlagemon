@@ -200,6 +200,7 @@ declare module 'vue' {
     MultiExpLevelGap: typeof import('./components/multiExp/LevelGap.vue')['default']
     MultiExpModal: typeof import('./components/multiExp/Modal.vue')['default']
     MultiExpPrincipalChangeModal: typeof import('./components/multiExp/PrincipalChangeModal.vue')['default']
+    NotificationActionButton: typeof import('./components/notification/ActionButton.vue')['default']
     NotificationBell: typeof import('./components/notification/Bell.vue')['default']
     NotificationLevelStar: typeof import('./components/notification/LevelStar.vue')['default']
     NotificationPanel: typeof import('./components/notification/Panel.vue')['default']

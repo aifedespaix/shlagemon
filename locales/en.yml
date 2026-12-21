@@ -8868,6 +8868,15 @@ stores:
         dex: See in the Shlagédex
         map: Open the map
         lootbox: Open my loot boxes
+        shlagemon: See the sheet
+        boost: Set the active potions
+        multiExp: Set the Multi-EXP
+    blocked:
+      fight: Not possible during a trainer or arena fight.
+      travelling: A trip is already in progress.
+      locked: Not available yet.
+      zoneUnreachable: This zone is not unlocked yet.
+      gone: This Shlagémon is no longer here.
   fatigue:
     exhausted: '{name} is exhausted: it barely hits and no longer gets XP. A stay at "Au Veau Couché" would help.'
     rested: '{name} slept well and is ready again.'

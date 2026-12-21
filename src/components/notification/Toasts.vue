@@ -224,15 +224,7 @@ function cardStyle(view: View) {
             <p class="line-clamp-3 break-words text-sm leading-snug" :class="{ 'font-semibold': view.level === 2 }">
               {{ view.entry.text }}
             </p>
-            <button
-              v-if="view.entry.action"
-              type="button"
-              class="n-toast-action mt-1.5 min-h-8 inline-flex items-center gap-1 border rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-              @click.stop="run(view)"
-            >
-              <span :class="view.entry.action.kind === 'travel' ? 'i-carbon-arrow-right' : 'i-carbon-launch'" aria-hidden="true" />
-              {{ view.entry.action.label }}
-            </button>
+            <NotificationActionButton v-if="view.entry.action" :action="view.entry.action" large @run="run(view)" />
           </div>
           <button
             type="button"
@@ -291,8 +283,7 @@ function cardStyle(view: View) {
   color: var(--c);
 }
 
-.dark .n-toast-cat,
-.dark .n-toast-action {
+.dark .n-toast-cat {
   color: color-mix(in srgb, var(--c) 65%, white);
 }
 
@@ -300,16 +291,6 @@ function cardStyle(view: View) {
   background: var(--c);
   transform-origin: left;
   transition: transform 0.12s linear;
-}
-
-.n-toast-action {
-  color: var(--c);
-  border-color: color-mix(in srgb, var(--c) 55%, transparent);
-}
-
-.n-toast-action:hover {
-  color: #fff;
-  background: var(--c);
 }
 
 .n-ghost {

@@ -17,9 +17,6 @@ const { t } = useI18n()
 const { when, full } = useNotificationTime()
 const meta = computed(() => CATEGORY_META[props.entry.category])
 const category = computed(() => t(`components.notification.Panel.categories.${props.entry.category}`))
-const actionIcon = computed(() => props.entry.action?.kind === 'travel'
-  ? 'i-carbon-arrow-right'
-  : 'i-carbon-launch')
 </script>
 
 <template>
@@ -41,15 +38,7 @@ const actionIcon = computed(() => props.entry.action?.kind === 'travel'
       <p class="break-words text-sm leading-snug" :class="{ 'font-semibold': entry.level === 2 }">
         {{ entry.text }}
       </p>
-      <button
-        v-if="entry.action"
-        type="button"
-        class="n-action mt-1.5 min-h-7 inline-flex items-center gap-1 border rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-        @click="emit('action')"
-      >
-        <span :class="actionIcon" aria-hidden="true" />
-        {{ entry.action.label }}
-      </button>
+      <NotificationActionButton v-if="entry.action" :action="entry.action" @run="emit('action')" />
     </div>
     <div class="n-tools absolute right-1 top-5 flex gap-0.5">
       <button
@@ -86,20 +75,8 @@ const actionIcon = computed(() => props.entry.action?.kind === 'travel'
   color: var(--c);
 }
 
-.dark .n-cat,
-.dark .n-action {
+.dark .n-cat {
   color: color-mix(in srgb, var(--c) 65%, white);
-}
-
-.n-action {
-  color: var(--c);
-  border-color: color-mix(in srgb, var(--c) 55%, transparent);
-}
-
-.n-action:hover,
-.dark .n-action:hover {
-  color: #fff;
-  background: var(--c);
 }
 
 .n-row.is-important {

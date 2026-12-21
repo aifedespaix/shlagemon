@@ -8,6 +8,7 @@ import { formatCountdown } from '~/utils/egg'
 import { formatCompact } from '~/utils/formatCompact'
 import { expeditionMissions, MAX_EXPEDITION_SLOTS } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
+import { openAction } from '~/utils/notificationActions'
 
 /** Accueil du laboratoire : le vaisseau, l'épreuve finale et les emplacements d'expédition. */
 const props = defineProps<{ finaleUnlocked: boolean }>()
@@ -48,8 +49,13 @@ function collect(id: string) {
     }), { category: 'money', level: 0, pop: true })
   }
   loot?.growth?.ultra?.forEach(mon => useUltraSceneStore().push(mon))
-  if (loot?.growth?.rarity)
-    toast.success(t(`${ek}.grown`, { n: loot.growth.rarity, count: loot.growth.mons }), { category: 'shlagemon', level: 1 })
+  if (loot?.growth?.rarity) {
+    toast.success(t(`${ek}.grown`, { n: loot.growth.rarity, count: loot.growth.mons }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openAction('dex'),
+    })
+  }
 }
 </script>
 

@@ -10,6 +10,7 @@ import {
   REPEL_DURATION_MS,
   shouldAmbush,
 } from '~/utils/ambush'
+import { openAction } from '~/utils/notificationActions'
 
 /**
  * Attaques surprises d'anomalie : de temps en temps, après une victoire, un roi
@@ -77,12 +78,20 @@ export const useAmbushStore = defineStore('ambush', () => {
     if (!auto.value || !anomaly.active || dex.effectsSuspended || isRepelled())
       return
     if (useOne()) {
-      toast.info(i18n.global.t('stores.ambush.renewed', { left: stock.value }), { category: 'money', level: 0 })
+      toast.info(i18n.global.t('stores.ambush.renewed', { left: stock.value }), {
+        category: 'money',
+        level: 0,
+        action: openAction('boost'),
+      })
     }
     else if (unlocked.value) {
       // Stock vide : on coupe l'auto pour ne pas réessayer en boucle, et on le dit une fois.
       auto.value = false
-      toast.warning(i18n.global.t('stores.ambush.empty'), { category: 'money', level: 2 })
+      toast.warning(i18n.global.t('stores.ambush.empty'), {
+        category: 'money',
+        level: 2,
+        action: openAction('boost'),
+      })
     }
   }
 

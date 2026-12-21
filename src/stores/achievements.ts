@@ -9,7 +9,7 @@ import { achievementReward, isAnomalyAchievement } from '~/utils/achievementMeta
 import { dayKey } from '~/utils/dayKey'
 import { notifyEtron } from '~/utils/etronNotify'
 import { formatCompact } from '~/utils/formatCompact'
-import { openAction } from '~/utils/notificationActions'
+import { openAchievementAction } from '~/utils/notificationActions'
 import { hasShiny } from '~/utils/shiny'
 
 export interface Achievement {
@@ -1112,7 +1112,7 @@ export async function notifyAchievement(event: AchievementEvent) {
     toast.success(message, {
       category: 'achievement',
       level: 1,
-      action: openAction('achievements'),
+      action: openAchievementAction(def.id),
     })
   })
 }

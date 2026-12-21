@@ -2,6 +2,7 @@
 import type { VillageObjective } from '~/composables/useVillageProgress'
 import { villageCompleteTier } from '~/data/lootbox/tiers'
 import { toast } from '~/modules/toast'
+import { openAction } from '~/utils/notificationActions'
 
 /**
  * « Ton avancement ici » : what the player has done in this village and its
@@ -64,7 +65,11 @@ function rewardComplete() {
   if (lootBox.grant(tier, 'village', `village:${v.id}`)) {
     toast.success(t('components.village.Progress.boxToast', {
       tier: t(`components.lootbox.tier.${tier}`),
-    }), { category: 'money', level: 1 })
+    }), {
+      category: 'money',
+      level: 1,
+      action: openAction('lootbox'),
+    })
   }
 }
 watch([

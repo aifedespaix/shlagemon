@@ -29,6 +29,7 @@ const { t } = useI18n()
 const layout = useLayoutStore()
 const back = useBackNavigationStore()
 const lockStore = useFeatureLockStore()
+const boostModal = useBoostModalStore()
 const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
 const usage = useItemUsageStore()
@@ -822,6 +823,7 @@ useEventListener('keydown', (event) => {
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />
     <LootboxManager />
+    <BoostModal v-model="boostModal.isVisible" />
     <InventoryOdorElixirEffect />
     <LoginCalendarModal />
     <PcPlayerBilling />

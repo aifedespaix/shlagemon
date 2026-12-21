@@ -4,6 +4,7 @@ import { multiExp as multiExpItem } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { isExhausted, MULTI_EXP_MAX_LEVEL_GAP, multiExpBlock } from '~/utils/fatigue'
+import { openAction } from '~/utils/notificationActions'
 import { hasShiny } from '~/utils/shiny'
 
 /** Badge (arena id) whose victory unlocks the Multi-EXP. */
@@ -357,7 +358,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       const gone = dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id))
       memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
       const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
-      toast.warning(i18n.global.t('stores.multiExp.busyRemoved', { names, count: gone.length }), { category: 'shlagemon', level: 1 })
+      toast.warning(i18n.global.t('stores.multiExp.busyRemoved', { names, count: gone.length }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openAction('multiExp'),
+      })
     },
     { immediate: true },
   )
@@ -374,7 +379,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       const gone = dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now()))
       memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
       const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
-      toast.warning(i18n.global.t('stores.multiExp.exhaustedRemoved', { names, count: gone.length }), { category: 'shlagemon', level: 1 })
+      toast.warning(i18n.global.t('stores.multiExp.exhaustedRemoved', { names, count: gone.length }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openAction('multiExp'),
+      })
     },
     { immediate: true },
   )
@@ -384,7 +393,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       return
     // The first slot is announced by the unlock dialog.
     if (announcedSlots.value > 0) {
-      toast.success(i18n.global.t('stores.multiExp.newSlot', { slots: value }), { category: 'shlagemon', level: 1 })
+      toast.success(i18n.global.t('stores.multiExp.newSlot', { slots: value }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openAction('multiExp'),
+      })
     }
     announcedSlots.value = value
   }, { immediate: true })

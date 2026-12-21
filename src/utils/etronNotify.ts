@@ -1,6 +1,7 @@
 import type { EtronSignal } from '~/utils/etronTriggers'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { nearestTravelAction } from '~/utils/notificationActions'
 
 /**
  * Tells the Étron Coin market about an action of the player. When it moves
@@ -21,7 +22,11 @@ export function notifyEtron(signal: EtronSignal): void {
         ? '▲'
         : '▼',
       news: translateEtron(event.key, event.params),
-    }), { category: 'market', level: 1 })
+    }), {
+      category: 'market',
+      level: 1,
+      action: nearestTravelAction('bar'),
+    })
   }
   catch {
     // The market is a side show.

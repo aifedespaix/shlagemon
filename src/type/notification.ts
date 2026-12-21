@@ -21,7 +21,18 @@ export type NotificationLevel = 0 | 1 | 2
 export const NOTIFICATION_LEVELS = [0, 1, 2] as const satisfies readonly NotificationLevel[]
 
 /** Panels a shortcut can open. */
-export type NotificationPanelTarget = 'inventory' | 'achievements' | 'dex' | 'map' | 'lootbox'
+export type NotificationPanelTarget
+  = | 'inventory'
+    | 'achievements'
+    | 'dex'
+    | 'map'
+    | 'lootbox'
+    /** Sheet of a Shlagémon (needs `ref` = its id). */
+    | 'shlagemon'
+    /** Active potions modal, where the automatic renewal is set. */
+    | 'boost'
+    /** Multi-EXP modal. */
+    | 'multiExp'
 
 /** Shortcut attached to a notification. */
 export type NotificationAction
@@ -36,6 +47,8 @@ export type NotificationAction
     target: NotificationPanelTarget
     /** Inventory only: item category tab to show (the search is cleared). */
     tab?: string
+    /** Which item to show: a Shlagémon id (`shlagemon`) or an achievement id (`achievements`). */
+    ref?: string
     label: string
   }
 

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { toast } from '~/modules/toast'
+import { openShlagemonAction } from '~/utils/notificationActions'
 
 export const useDiseaseStore = defineStore('disease', () => {
   const active = ref(false)
@@ -10,7 +11,14 @@ export const useDiseaseStore = defineStore('disease', () => {
   function start() {
     active.value = true
     remaining.value = Math.round(Math.random() * 10)
-    toast(`Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné ${remaining.value} combats.`, { category: 'shlagemon', level: 1 })
+    const mon = useShlagedexStore().activeShlagemon
+    toast(`Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné ${remaining.value} combats.`, {
+      category: 'shlagemon',
+      level: 1,
+      action: mon
+        ? openShlagemonAction(mon)
+        : undefined,
+    })
   }
 
   function clear() {

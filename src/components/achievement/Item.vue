@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ (e: 'toggle'): void, (e: 'claim'): void }>()
 
 const store = useAchievementsStore()
+const focus = useAchievementFocusStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const { translate } = useTranslate()
@@ -25,7 +26,9 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
 
 <template>
   <div
-    class="min-w-0 flex cursor-pointer items-center gap-2 rounded-md px-1 py-1.5 hover:bg-black/5 dark:hover:bg-white/5"
+    class="ach-item min-w-0 flex cursor-pointer items-center gap-2 rounded-md px-1 py-1.5 hover:bg-black/5 dark:hover:bg-white/5"
+    :class="{ 'is-focus': focus.highlightId === props.achievement.id }"
+    :data-achievement-id="props.achievement.id"
     role="button"
     :aria-expanded="props.opened"
     :aria-label="translate(props.achievement.title, props.achievement.titleParams)"
@@ -83,3 +86,29 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
     </div>
   </div>
 </template>
+
+<style scoped>
+.ach-item.is-focus {
+  animation: ach-focus 2.2s ease-out;
+}
+
+@keyframes ach-focus {
+  0%,
+  60% {
+    background: color-mix(in srgb, rgb(var(--brand-solid)) 28%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, rgb(var(--brand-solid)) 70%, transparent);
+  }
+
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ach-item.is-focus {
+    animation: none;
+    box-shadow: 0 0 0 2px rgb(var(--brand-solid));
+  }
+}
+</style>

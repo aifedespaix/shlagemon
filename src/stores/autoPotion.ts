@@ -162,13 +162,21 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
         stat: statLabel(r.stat),
         percent: r.percent,
         left: r.left,
-      }), { category: 'money', level: 0 })
+      }), {
+        category: 'money',
+        level: 0,
+        action: openAction('boost'),
+      })
       return
     }
     toast.info(i18n.global.t('stores.autoPotion.renewedMany', {
       n: list.length,
       list: list.map(r => `${statLabel(r.stat)} +${r.percent} %`).join(', '),
-    }, list.length), { category: 'money', level: 0 })
+    }, list.length), {
+      category: 'money',
+      level: 0,
+      action: openAction('boost'),
+    })
   }
 
   function notifyEmpty(list: Empty[]) {

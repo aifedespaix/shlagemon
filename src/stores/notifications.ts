@@ -2,6 +2,7 @@ import type { ItemCategory } from '~/type/item'
 import type { NotificationCategory, NotificationEntry, NotificationInput, NotificationLevel, NotificationPanelTarget } from '~/type/notification'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
+import { actionBlockedReason } from '~/utils/notificationActions'
 import { addEntry, RIGHT_DEFAULT_RATIO, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO, toastDuration } from '~/utils/notifications'
 
 /** A pop-up on screen, the text and counter come from its journal line. */
@@ -235,10 +236,20 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const action = entry.action
     if (!action)
       return false
+    const reason = actionBlockedReason(action)
+    if (reason) {
+      push({
+        category: 'system',
+        level: 0,
+        pop: true,
+        text: reason,
+      })
+      return false
+    }
     replace({ ...entry, read: true })
     clearToasts()
     if (action.kind === 'open')
-      return openPanel(action.target, action.tab)
+      return openPanel(action.target, action.tab, action.ref)
     const ok = useKingShortcutStore().goTo(action.zoneId)
     if (!ok) {
       push({
@@ -254,13 +265,29 @@ export const useNotificationsStore = defineStore('notifications', () => {
     return ok
   }
 
-  function openPanel(target: NotificationPanelTarget, tab?: string): boolean {
-    if (target === 'lootbox') {
+  function openPanel(target: NotificationPanelTarget, tab?: string, itemRef?: string): boolean {
+    if (target === 'lootbox' || target === 'boost' || target === 'multiExp') {
       if (isMobile.value)
         toggleSheet(false)
-      useLootBoxManagerStore().open()
+      if (target === 'lootbox')
+        useLootBoxManagerStore().open()
+      else if (target === 'boost')
+        useBoostModalStore().open()
+      else
+        useMultiExpModalStore().open()
       return true
     }
+    if (target === 'shlagemon') {
+      const mon = useShlagedexStore().shlagemons.find(m => m.id === itemRef)
+      if (!mon)
+        return false
+      if (isMobile.value)
+        toggleSheet(false)
+      useDexDetailModalStore().open(mon)
+      return true
+    }
+    if (target === 'achievements' && itemRef)
+      useAchievementFocusStore().request(itemRef)
     const layout = useLayoutStore()
     if (target === 'inventory' && tab) {
       // Show the right tab: the search would hide it, so it is cleared.

@@ -12,7 +12,7 @@ const { t } = useI18n()
 const dex = useShlagedexStore()
 const auto = useAutoPotionStore()
 const inventory = useInventoryStore()
-const open = ref(false)
+const modal = useBoostModalStore()
 
 const activeCount = computed(() => dex.effects.length)
 const hasStock = computed(() => STAT_POTION_IDS.some(id => (inventory.items[id as ItemId] ?? 0) > 0))
@@ -40,7 +40,7 @@ const label = computed(() => `${t('components.boost.Chip.title')} : ${summary.va
       :count="activeCount"
       :dim="activeCount === 0 && auto.activeCount === 0"
       aria-haspopup="dialog"
-      @click="open = true"
+      @click="modal.open()"
     >
       <span class="i-carbon-flash" aria-hidden="true" />
       <template #badges>
@@ -51,6 +51,5 @@ const label = computed(() => `${t('components.boost.Chip.title')} : ${summary.va
         />
       </template>
     </UiBadgeButton>
-    <BoostModal v-model="open" />
   </template>
 </template>
