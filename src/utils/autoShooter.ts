@@ -150,3 +150,10 @@ export function investedAt(levels: AutoLevels): number {
   }
   return sum
 }
+
+/** Surcharge : bombe à la demande, débloquée à cet investissement. */
+export const SURCHARGE_UNLOCK_INVESTED = 20_000
+export const SURCHARGE_COOLDOWN_MS = 5 * 60_000
+/** Astéroïdes visés (touche toujours) et multiplicateur du gain. */
+export const SURCHARGE_COUNT = 12
+export const SURCHARGE_POWER = 3

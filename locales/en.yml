@@ -4292,6 +4292,10 @@ components:
         crit:
           name: Critical
           hint: Chance and power of a critical hit.
+      surcharge: Overload
+      surchargeWait: Overload {s}s
+      surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'
+      surchargeLocked: 'At {n} SP invested: a giant bomb on demand.'
   achievement:
     Item:
       claim: +{n}

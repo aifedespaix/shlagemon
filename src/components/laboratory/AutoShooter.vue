@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
 import { storeToRefs } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoChainMax, autoCritChance, autoCritPower, autoDensity, autoInterval, autoPrecision, expectedPerMinute } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoChainMax, autoCritChance, autoCritPower, autoDensity, autoInterval, autoPrecision, expectedPerMinute, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 /**
  * Panneau du tireur automatique du laboratoire : cinq pistes achetées en
@@ -157,6 +157,9 @@ const paybackHours = computed(() => {
 
       <p v-if="bestTrack && paybackHours !== null" class="text-xs opacity-70">
         {{ t(`${k}.best`, { track: t(`${k}.tracks.${bestTrack}.name`), h: paybackHours.toFixed(1) }) }}
+      </p>
+      <p class="text-xs opacity-70">
+        {{ shooter.surchargeUnlocked ? t(`${k}.surchargeHint`) : t(`${k}.surchargeLocked`, { n: fmt(SURCHARGE_UNLOCK_INVESTED) }) }}
       </p>
       <p class="text-xs opacity-70">
         {{ t(`${k}.rules`) }}

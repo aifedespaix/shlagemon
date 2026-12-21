@@ -1,6 +1,10 @@
 fr:
   title: Tireur automatique
   button: Tireur
+  surcharge: Surcharge
+  surchargeWait: 'Surcharge {s} s'
+  surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
+  surchargeLocked: 'À {n} SP investis : une bombe géante à la demande.'
   intro: Une bombe part toute seule sur le champ d’astéroïdes. Améliore-la avec des Schlags purs pour en gagner beaucoup plus.
   stats:
     rate: SP / min
@@ -37,6 +41,10 @@ fr:
 en:
   title: Auto shooter
   button: Shooter
+  surcharge: Overload
+  surchargeWait: 'Overload {s}s'
+  surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'
+  surchargeLocked: 'At {n} SP invested: a giant bomb on demand.'
   intro: A bomb flies on its own at the asteroid field. Upgrade it with pure Shlag to earn far more.
   stats:
     rate: SP / min

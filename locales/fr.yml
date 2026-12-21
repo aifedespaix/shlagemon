@@ -4299,6 +4299,10 @@ components:
         crit:
           name: Critique
           hint: Chance et puissance d’un coup critique.
+      surcharge: Surcharge
+      surchargeWait: Surcharge {s} s
+      surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
+      surchargeLocked: 'À {n} SP investis : une bombe géante à la demande.'
   achievement:
     Item:
       claim: +{n}

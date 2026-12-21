@@ -1,6 +1,6 @@
 import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
 import { defineStore } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 export interface AutoBombResult {
   hit: boolean
@@ -26,6 +26,8 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
   const chain = ref(0)
   /** Dernier gain d'une bombe, pour l'affichage. */
   const lastGain = ref(0)
+  /** Instant où la surcharge sera de nouveau prête. */
+  const surchargeReadyAt = ref(0)
 
   const invested = computed(() => investedAt(levels.value))
   const perMinute = computed(() => expectedPerMinute(levels.value))
@@ -67,6 +69,22 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     }
   }
 
+  const surchargeUnlocked = computed(() => invested.value >= SURCHARGE_UNLOCK_INVESTED)
+
+  function surchargeRemainingMs(now: number): number {
+    return Math.max(0, surchargeReadyAt.value - now)
+  }
+
+  /** Arme le temps de recharge : vrai si la surcharge pouvait partir. */
+  function useSurcharge(now: number = Date.now()): boolean {
+    if (!surchargeUnlocked.value || surchargeRemainingMs(now) > 0)
+      return false
+    surchargeReadyAt.value = now + SURCHARGE_COOLDOWN_MS
+    // Une surcharge réussie compte comme une bombe réussie pour la chaîne.
+    chain.value = nextChain(chain.value, true, levels.value)
+    return true
+  }
+
   function resetChain() {
     chain.value = 0
   }
@@ -76,6 +94,7 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     enabled.value = true
     chain.value = 0
     lastGain.value = 0
+    surchargeReadyAt.value = 0
   }
 
   const allMaxed = computed(() => AUTO_TRACK_IDS.every(id => levels.value[id] >= AUTO_MAX_LEVEL))
@@ -85,6 +104,10 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     enabled,
     chain,
     lastGain,
+    surchargeReadyAt,
+    surchargeUnlocked,
+    surchargeRemainingMs,
+    useSurcharge,
     invested,
     perMinute,
     multiplier,
@@ -98,6 +121,6 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
   }
 }, {
   persist: {
-    pick: ['levels', 'enabled'],
+    pick: ['levels', 'enabled', 'surchargeReadyAt'],
   },
 })

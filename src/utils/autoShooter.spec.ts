@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 const maxed = {
   cadence: 10,
@@ -48,5 +48,16 @@ describe('autoShooter', () => {
     expect(rollDensity(0, 0.9)).toBe(2)
     expect(rollDensity(1, 0.1)).toBe(3)
     expect(rollDensity(1, 0.9)).toBe(2)
+  })
+
+  it('débloque la surcharge avant la moitié de l\'arbre', () => {
+    expect(investedAt(emptyLevels())).toBeLessThan(SURCHARGE_UNLOCK_INVESTED)
+    expect(investedAt({
+      cadence: 6,
+      precision: 6,
+      density: 6,
+      chain: 5,
+      crit: 5,
+    })).toBeGreaterThan(SURCHARGE_UNLOCK_INVESTED)
   })
 })

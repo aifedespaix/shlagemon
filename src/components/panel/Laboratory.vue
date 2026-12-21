@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AsteroidType } from '~/modules/three/laboratoryScene'
 import type { DialogNode } from '~/type/dialog'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import { storeToRefs } from 'pinia'
@@ -14,7 +15,7 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
-import { autoInterval } from '~/utils/autoShooter'
+import { autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
@@ -176,15 +177,8 @@ const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
 const autoShooterActive = computed(() => isInteractive.value && autoShooter.enabled && !wave.active.value)
 const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
 
-function fireAutoBomb() {
-  if (!sceneHandle)
-    return
-  const bomb = autoShooter.rollBomb()
-  if (!bomb.hit)
-    return
-  const kills = sceneHandle.autoBomb(bomb.count)
-  if (!kills.length)
-    return
+/** Verse le gain d'une bombe (auto ou surcharge) et la recherche passive correspondante. */
+function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: number }>, factor: number) {
   audio.playSfx('laboratory-explose-a', {
     rate: randomPitch(0.8, 0.05),
   })
@@ -193,7 +187,7 @@ function fireAutoBomb() {
     const base = Math.min(Math.max(Math.round(kill.rewardMultiplier), 1), 5)
     gain += asteroidReward(base, kill.type, 1)
   }
-  gain = Math.round(gain * bomb.multiplier * bomb.critPower * (weeklyBonusActive.value
+  gain = Math.round(gain * factor * (weeklyBonusActive.value
     ? WEEKLY_TYPE_BONUS
     : 1))
   game.addShlagpur(gain)
@@ -201,6 +195,32 @@ function fireAutoBomb() {
   // Comme un astéroïde ordinaire : un peu de recherche, jamais plus, et jamais de vague.
   if (!isResearchReady.value)
     tryAdvanceResearchProgress(researchGain('rock', 1) * kills.length, false)
+}
+
+function fireAutoBomb() {
+  if (!sceneHandle)
+    return
+  const bomb = autoShooter.rollBomb()
+  if (!bomb.hit)
+    return
+  const kills = sceneHandle.autoBomb(bomb.count)
+  if (kills.length)
+    payAutoKills(kills, bomb.multiplier * bomb.critPower)
+}
+
+const surchargeNow = useNow({ interval: 1000 })
+const surchargeSeconds = computed(() => Math.ceil(autoShooter.surchargeRemainingMs(surchargeNow.value.getTime()) / 1000))
+
+/** Surcharge : bombe géante à la demande, chaîne courante × 3, jamais sur un Taurus. */
+function fireSurcharge() {
+  if (!sceneHandle || !isInteractive.value || wave.active.value)
+    return
+  const multiplier = autoShooter.multiplier
+  if (!autoShooter.useSurcharge())
+    return
+  const kills = sceneHandle.autoBomb(SURCHARGE_COUNT)
+  if (kills.length)
+    payAutoKills(kills, multiplier * SURCHARGE_POWER)
 }
 
 const { pause: pauseAutoShooter, resume: resumeAutoShooter } = useIntervalFn(() => {
@@ -1087,6 +1107,15 @@ const ui = useUIStore()
           class="absolute right-3 top-3 z-20 flex gap-2"
           @pointerdown.stop
         >
+          <UiButton
+            v-if="autoShooter.surchargeUnlocked"
+            size="sm"
+            type="valid"
+            :disabled="surchargeSeconds > 0 || wave.active.value"
+            @click="fireSurcharge"
+          >
+            {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
+          </UiButton>
           <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
             {{ t('components.laboratory.AutoShooter.button') }}
             <span
