@@ -46,6 +46,16 @@ const shlagpur = computed(() => mission.value
   : 0)
 
 const maxRarity = computed(() => anomaly.maxRarity)
+/** Missions déjà en cours : on ne peut pas relancer la même en parallèle. */
+const running = computed(() => new Set(store.expeditions.map(e => e.mission)))
+const autoFailed = ref(false)
+
+/** En progression, un Shlagémon sans rareté à gagner (plafond atteint) n'est pas proposé. */
+function usable(m: DexShlagemon) {
+  if (!mission.value || mode.value === 'resources')
+    return true
+  return monRarityGain(mission.value, m, maxRarity.value) > 0
+}
 const isWide = ref(false)
 const rarityGain = computed(() => mission.value
   ? expeditionRarityGain(mission.value)
@@ -66,13 +76,14 @@ watch(open, (v) => {
     return
   }
   isWide.value = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
-  const first = offers.value[0]
+  const first = offers.value.find(id => !running.value.has(id))
   if (isWide.value && first)
     pickMission(first)
 })
 
 function reset() {
   mode.value = 'progress'
+  autoFailed.value = false
   missionId.value = null
   squad.value = []
   openPost.value = null
@@ -110,15 +121,20 @@ function eligibleFor(index: number) {
   const post = mission.value!.posts[index]
   const taken = squad.value.filter((id, i) => id && i !== index)
   const all = dex.shlagemons.filter(m => !m.busy && !taken.includes(m.id) && (mode.value !== 'resources' || canDoResources(m)))
-  const ok = all.filter(m => postMismatch(post, m) === null).sort((a, b) => a.lvl - b.lvl)
+  const fit = all.filter(m => postMismatch(post, m) === null)
+  const ok = fit.filter(usable).sort((a, b) => a.lvl - b.lvl)
   return {
     list: ok.slice(0, MAX_LISTED),
     hidden: Math.max(0, ok.length - MAX_LISTED),
     none: ok.length === 0,
+    maxed: fit.length - ok.length,
   }
 }
 
 function pickMission(id: ExpeditionMissionId) {
+  if (running.value.has(id))
+    return
+  autoFailed.value = false
   missionId.value = id
   squad.value = expeditionMissions[id].posts.map(() => null)
   openPost.value = null
@@ -129,28 +145,29 @@ function setPost(index: number, mon: DexShlagemon) {
   openPost.value = null
 }
 
-/** « Équipe auto » : le moins avancé qui convient à chaque poste, pour garder les meilleurs. */
+/** « Équipe auto » : le moins avancé qui peut encore progresser (ou, en ressources, qui a la rareté requise). */
 function auto() {
   if (!mission.value)
     return
   const used: string[] = []
   squad.value = mission.value.posts.map((post) => {
     const found = dex.shlagemons
-      .filter(m => !m.busy && m.id !== dex.activeShlagemon?.id && !used.includes(m.id) && postMismatch(post, m) === null && (mode.value !== 'resources' || canDoResources(m)))
+      .filter(m => !m.busy && m.id !== dex.activeShlagemon?.id && !used.includes(m.id) && postMismatch(post, m) === null && (mode.value !== 'resources' || canDoResources(m)) && usable(m))
       .sort((a, b) => a.lvl - b.lvl)[0]
     if (found)
       used.push(found.id)
     return found?.id ?? null
   })
+  autoFailed.value = squad.value.some(id => !id)
   openPost.value = null
 }
 
 function canStaff(id: ExpeditionMissionId) {
-  return expeditionMissions[id].posts.every(p => dex.shlagemons.some(m => !m.busy && postMismatch(p, m) === null))
+  return expeditionMissions[id].posts.every(p => dex.shlagemons.some(m => !m.busy && postMismatch(p, m) === null && (mode.value === 'resources' || monRarityGain(expeditionMissions[id], m, maxRarity.value) > 0)))
 }
 
 function launch() {
-  if (!mission.value || !complete.value || (mode.value === 'resources' && !resourcesOk.value))
+  if (!mission.value || running.value.has(mission.value.id) || !complete.value || (mode.value === 'resources' && !resourcesOk.value))
     return
   if (store.start(mission.value.id, squad.value as string[], mode.value))
     open.value = false
@@ -169,8 +186,9 @@ function launch() {
           v-for="id in offers"
           :key="id"
           type="button"
-          class="min-h-11 flex flex-col gap-1.5 border rounded-xl bg-white p-3 text-left transition hover:border-brand dark:bg-slate-900"
+          class="min-h-11 flex flex-col gap-1.5 border rounded-xl bg-white p-3 text-left transition disabled:cursor-not-allowed hover:border-brand dark:bg-slate-900 disabled:opacity-50"
           :class="missionId === id ? 'border-brand ring-2 ring-brand/30' : ''"
+          :disabled="running.has(id)"
           :aria-pressed="missionId === id"
           @click="pickMission(id)"
         >
@@ -183,7 +201,8 @@ function launch() {
             <span class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-white/10">{{ t(`${k}.postCount`, { n: expeditionMissions[id].posts.length }) }}</span>
             <span class="rounded bg-violet-100 px-1.5 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300"><UiNum :value="expeditionMissions[id].shlagpur" /> ShlagPur</span>
           </span>
-          <span v-if="!canStaff(id)" class="text-xs text-red-600 font-semibold dark:text-red-400">{{ t(`${k}.nobody`) }}</span>
+          <span v-if="running.has(id)" class="text-xs font-semibold opacity-80">{{ t(`${k}.alreadyRunning`) }}</span>
+          <span v-else-if="!canStaff(id)" class="text-xs text-red-600 font-semibold dark:text-red-400">{{ t(`${k}.nobody`) }}</span>
         </button>
       </div>
 
@@ -256,6 +275,10 @@ function launch() {
           </UiButton>
         </div>
 
+        <p v-if="autoFailed" class="rounded bg-red-50 px-2 py-1 text-xs text-red-700 font-semibold dark:bg-red-500/10 dark:text-red-300">
+          {{ mode === 'resources' ? t(`${k}.autoFailResources`, { rarity: RESOURCE_MIN_RARITY }) : t(`${k}.autoFail`) }}
+        </p>
+
         <div v-for="(post, i) in mission.posts" :key="i" class="border rounded-xl bg-white dark:bg-slate-900">
           <div class="flex items-center gap-3 p-2.5">
             <div class="h-11 w-11 flex flex-none items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-white/10">
@@ -306,6 +329,9 @@ function launch() {
           <div v-if="openPost === i" class="max-h-64 overflow-auto border-t">
             <p v-if="eligibleFor(i).none" class="p-3 text-xs opacity-70">
               {{ t(`${k}.noneEligible`) }}
+              <template v-if="eligibleFor(i).maxed > 0">
+                {{ t(`${k}.hiddenMaxed`, { count: eligibleFor(i).maxed }) }}
+              </template>
             </p>
             <button
               v-for="m in eligibleFor(i).list"

@@ -4110,6 +4110,10 @@ components:
       lvl: lvl {level}
       rarity: rarity {rarity}
       weeklyHint: 'Type of the week: {type}. A Shlagémon of this type in the team gives +50% ShlagPur.'
+      alreadyRunning: Already in progress, pick another one
+      autoFail: Not enough free Shlagémons that can still gain rarity for every slot (maxed ones are left out).
+      autoFailResources: 'Not enough free rarity-{rarity} Shlagémons for every slot.'
+      hiddenMaxed: '{count} already at max rarity, not offered for this mission.'
       noneEligible: No free Shlagémon fits this slot.
       moreHidden: + {count} more Shlagémons fit (the least advanced are shown).
       busyNote: Shlagémons on a mission are unavailable (battles, Multi-EXP) until they return.

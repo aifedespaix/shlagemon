@@ -55,7 +55,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
 
   function start(missionId: ExpeditionMissionId, monIds: string[], mode: ExpeditionMode = 'progress'): boolean {
     const mission = expeditionMissions[missionId]
-    if (!mission || freeSlots.value <= 0 || monIds.length !== mission.posts.length || new Set(monIds).size !== monIds.length)
+    if (!mission || freeSlots.value <= 0 || expeditions.value.some(e => e.mission === missionId) || monIds.length !== mission.posts.length || new Set(monIds).size !== monIds.length)
       return false
     if (!monIds.every((id, i) => canFill(missionId, i, id)))
       return false

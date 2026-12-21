@@ -4117,6 +4117,10 @@ components:
       lvl: niv. {level}
       rarity: rareté {rarity}
       weeklyHint: 'Type de la semaine : {type}. Un Shlagémon de ce type dans l’équipe donne +50 % de ShlagPur.'
+      alreadyRunning: Déjà en cours, choisis-en une autre
+      autoFail: Pas assez de Shlagémons libres qui puissent encore gagner de la rareté pour tous les postes (ceux au plafond sont écartés).
+      autoFailResources: 'Pas assez de Shlagémons libres de rareté {rarity} pour tous les postes.'
+      hiddenMaxed: '{count} déjà au plafond de rareté, non proposés pour cette mission.'
       noneEligible: Aucun Shlagémon libre ne convient à ce poste.
       moreHidden: + {count} autres Shlagémons conviennent (les moins avancés sont affichés).
       busyNote: Les Shlagémons partis sont indisponibles (combat, Multi-EXP) jusqu’au retour.
