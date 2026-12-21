@@ -283,7 +283,10 @@ html.dark {
 }
 
 .ob {
-  width: 142px;
+  /* S'adapte au bandeau (statut + puce Shiny) : jamais plus étroit que 142 px. */
+  width: max-content;
+  min-width: 142px;
+  max-width: 240px;
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -331,6 +334,7 @@ html.dark {
   opacity: 1;
 }
 .ob-hint {
+  max-width: 170px;
   margin: 0;
   padding: 5px 8px 6px;
   font-size: 10.5px;
@@ -396,7 +400,7 @@ html.dark {
 }
 
 .ob-lv {
-  width: 184px;
+  min-width: 184px;
 }
 .ob-lv .ob-row small {
   white-space: nowrap;
