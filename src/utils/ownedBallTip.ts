@@ -65,13 +65,14 @@ export function buildOwnedBallTip(input: OwnedBallTipInput): string {
     : l.owned
   const shiny = input.shiny
     ? `<span class="ob-chip shiny">${STAR}${esc(l.shiny)}</span>`
-    : `<span class="ob-chip">${esc(l.notShiny)}</span>`
+    : ''
   const showAfter = !!input.after
   const rows: string[] = []
   rows.push(maxed
     ? `<div class="ob-row"><small>${esc(l.rarity)}</small><span class="ob-vals"><b class="max">${STAR}${input.rarity}</b><em>${esc(l.rarityMax)}</em></span></div>`
     : row(l.rarity, input.rarity, input.after?.rarity))
-  if (input.level !== undefined)
+  // Avec un effet de capture, seul ce qui change est listé ; sinon, l'état de l'exemplaire.
+  if (input.level !== undefined && (!input.after || input.after.level !== input.level))
     rows.push(row(l.level, input.level, input.after?.level))
   const sub = showAfter
     ? `<div class="ob-sub">${esc(l.afterCapture)}</div>`
