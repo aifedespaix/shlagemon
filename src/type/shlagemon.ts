@@ -101,6 +101,8 @@ export interface DexShlagemon extends Stats {
    * Mis de côté dans le Shlagédex (« Terminé ») : plus d'objectif à poursuivre.
    * N'enlève rien : le Shlagémon reste possédé, dans l'équipe et jouable.
    */
+  /** Favori : gardé pour l'XP ou la capture, jamais proposé ni rangé en Terminé. */
+  favorite?: boolean
   finished?: boolean
   /** Rangé sur proposition des règles (donc re-proposable si les objectifs changent). */
   finishedByRule?: boolean

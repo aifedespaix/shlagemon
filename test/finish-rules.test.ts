@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_FINISH_RULES, isFinalForm, meetsFinishRules } from '../src/utils/finishRules'
 
-const limits = { maxLevel: 100, maxRarity: 100, anomaly: false }
+const limits = {
+  maxLevel: 100,
+  maxRarity: 100,
+  anomalyMaxLevel: 200,
+  anomalyMaxRarity: 200,
+  anomaly: false,
+}
 function mon(over: Record<string, unknown> = {}) {
   return {
     lvl: 100,
@@ -30,8 +36,13 @@ describe('finishRules', () => {
     expect(isFinalForm(m)).toBe(false)
     expect(meetsFinishRules(m, DEFAULT_FINISH_RULES, limits)).toBe(false)
   })
-  it('suit les plafonds de l\'anomalie', () => {
-    expect(meetsFinishRules(mon(), DEFAULT_FINISH_RULES, { maxLevel: 200, maxRarity: 200, anomaly: true })).toBe(false)
+  it('gère les seuils 200 de l\'anomalie', () => {
+    const rules = { ...DEFAULT_FINISH_RULES, anomalyLevel: true, anomalyRarity: true }
+    expect(meetsFinishRules(mon(), rules, { ...limits, anomaly: true })).toBe(false)
+    expect(meetsFinishRules(mon({ lvl: 200, rarity: 200 }), rules, { ...limits, anomaly: true })).toBe(true)
+  })
+  it('ignore un favori', () => {
+    expect(meetsFinishRules(mon({ favorite: true }), DEFAULT_FINISH_RULES, limits)).toBe(false)
   })
   it('exige le shiny seulement si la règle est cochée', () => {
     expect(meetsFinishRules(mon(), { ...DEFAULT_FINISH_RULES, needShiny: true }, limits)).toBe(false)

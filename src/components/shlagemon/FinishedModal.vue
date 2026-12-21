@@ -43,6 +43,13 @@ const ruleRows = computed<{ key: keyof FinishRules, label: string }[]>(() => {
     },
   ]
   if (finished.limits.anomaly) {
+    rows.splice(3, 0, {
+      key: 'anomalyLevel',
+      label: t('components.shlagemon.FinishedModal.ruleLevel', { n: finished.limits.anomalyMaxLevel }),
+    }, {
+      key: 'anomalyRarity',
+      label: t('components.shlagemon.FinishedModal.ruleRarity', { n: finished.limits.anomalyMaxRarity }),
+    })
     rows.push({
       key: 'needUltra',
       label: t('components.shlagemon.FinishedModal.ruleUltra'),
@@ -115,6 +122,9 @@ function reopenMons(mons: readonly DexShlagemon[]) {
           <input v-model="finished.rules[r.key]" type="checkbox" class="h-4 w-4 accent-violet-600">
           <span class="text-sm">{{ r.label }}</span>
         </label>
+        <p class="text-xs opacity-70">
+          {{ t('components.shlagemon.FinishedModal.favoritesHint', finished.favorites.length) }}
+        </p>
         <p v-if="finished.stale.length" class="text-xs text-amber-700 dark:text-amber-400">
           {{ t('components.shlagemon.FinishedBanner.stale', finished.stale.length) }}
         </p>

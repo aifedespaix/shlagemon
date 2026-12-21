@@ -6,6 +6,7 @@ fr:
   accept: 'Ranger la sélection ({n})'
   rules: Règles de rangement
   rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
+  favoritesHint: "Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture. | Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture."
   ruleFinal: Dernière forme de sa lignée
   ruleLevel: 'Niveau maximum ({n})'
   ruleRarity: 'Rareté maximale ({n})'
@@ -30,6 +31,7 @@ en:
   accept: 'Put away the selection ({n})'
   rules: Tidy-up rules
   rulesHint: A Shlagémon is suggested when every checked rule is met.
+  favoritesHint: 'Favorites ({n}) are never suggested or put away: they stay for XP or capture. | Favorites ({n}) are never suggested or put away: they stay for XP or capture.'
   ruleFinal: Last form of its line
   ruleLevel: 'Maximum level ({n})'
   ruleRarity: 'Maximum rarity ({n})'

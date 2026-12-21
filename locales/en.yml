@@ -2352,10 +2352,13 @@ components:
     FinishToggle:
       finish: Mark as finished
       reopen: Put back in progress
-      finishLineage: 'Also put away the {n} other forms of the line | Also put away the {n} other forms of the line'
-      reopenLineage: 'Also put back the {n} other forms of the line | Also put back the {n} other forms of the line'
-      offHint: 'It stays in your team and in the Shlagédex, in the Finished folder.'
-      onHint: 'It is in the Finished folder, still owned and playable.'
+      finishLineage: Also put away the {n} other forms of the line | Also put away the {n} other forms of the line
+      reopenLineage: Also put back the {n} other forms of the line | Also put back the {n} other forms of the line
+      offHint: It stays in your team and in the Shlagédex, in the Finished folder.
+      onHint: It is in the Finished folder, still owned and playable.
+      favorite: Add to favorites
+      unfavorite: Remove from favorites
+      favHint: 'A favorite stays in progress: kept for XP or capture, it cannot be Finished.'
     FinishedBanner:
       suggest: '{n} Shlagémon looks finished. Put it away? | {n} Shlagémon look finished. Put them away?'
       review: Review
@@ -2372,30 +2375,32 @@ components:
       all: All
       manage: Manage finished ones and tidy-up rules
       attention: New goals to check
+      fav: Favorites
     FinishedModal:
       title: Finished and tidy-up
-      intro: 'A finished Shlagémon is set aside in the Finished folder. It stays owned, in your team and playable. Nothing is put away without your say.'
-      suggestions: 'Tidy-up suggestion ({n}) | Tidy-up suggestions ({n})'
+      intro: A finished Shlagémon is set aside in the Finished folder. It stays owned, in your team and playable. Nothing is put away without your say.
+      suggestions: Tidy-up suggestion ({n}) | Tidy-up suggestions ({n})
       noSuggestion: No Shlagémon meets your rules right now.
-      accept: 'Put away the selection ({n})'
+      accept: Put away the selection ({n})
       rules: Tidy-up rules
       rulesHint: A Shlagémon is suggested when every checked rule is met.
       ruleFinal: Last form of its line
-      ruleLevel: 'Maximum level ({n})'
-      ruleRarity: 'Maximum rarity ({n})'
+      ruleLevel: Maximum level ({n})
+      ruleRarity: Maximum rarity ({n})
       ruleShiny: Must be shiny
       ruleUltra: Must be ultra shiny
-      finished: 'Finished ({n})'
+      finished: Finished ({n})
       noneFinished: No finished Shlagémon. Swipe a card right to put one away.
       search: Search a finished one
       reopen: Put back
       noMatch: No result
-      reopenResults: 'Put back these {n} results | Put back these {n} results'
-      reopenAll: 'Put everything back in progress ({n})'
-      confirmAll: 'Put all {n} finished ones back in progress?'
+      reopenResults: Put back these {n} results | Put back these {n} results
+      reopenAll: Put everything back in progress ({n})
+      confirmAll: Put all {n} finished ones back in progress?
       confirm: Yes, put all back
       cancel: Cancel
-      levelRarity: 'lvl {lvl} · rarity {rarity}'
+      levelRarity: lvl {lvl} · rarity {rarity}
+      favoritesHint: 'Favorites ({n}) are never suggested or put away: they stay for XP or capture. | Favorites ({n}) are never suggested or put away: they stay for XP or capture.'
     SwipeRow:
       finish: Finished
       reopen: Put back in progress
@@ -2409,6 +2414,11 @@ components:
       toastMultiOff: '{name} left the Multi-EXP'
       multiFull: Multi-EXP is full, pick who to replace
       multiRefused: '{name} cannot join the Multi-EXP (busy, exhausted or too low)'
+      fav: Favorite
+      unfav: Remove from favorites
+      favBlocked: Remove it from favorites first
+      toastFav: '{name} is now a favorite'
+      toastUnfav: '{name} is no longer a favorite'
     InnButton:
       label: Go to the inn
       tip: Go rest at the inn
@@ -2438,6 +2448,7 @@ components:
         exhausted: Exhausted
         remaining: '{time} left'
         ready: Done, ready to collect
+      favorite: Favorite (never put away as Finished)
     Stats:
       view: View statistic
     XpBar:

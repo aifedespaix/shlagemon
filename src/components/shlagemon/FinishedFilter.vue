@@ -21,6 +21,11 @@ const options = computed(() => [
     count: doneCount.value,
   },
   {
+    value: 'fav' as const,
+    label: t('components.shlagemon.FinishedFilter.fav'),
+    count: finished.favorites.length,
+  },
+  {
     value: 'all' as const,
     label: t('components.shlagemon.FinishedFilter.all'),
     count: dex.shlagemons.length,
@@ -46,6 +51,7 @@ const options = computed(() => [
         @click="filter.status = o.value"
       >
         <span v-if="o.value === 'done'" class="i-carbon:checkmark-filled shrink-0" aria-hidden="true" />
+        <span v-else-if="o.value === 'fav'" class="i-carbon:star-filled shrink-0 text-amber-500" aria-hidden="true" />
         <span class="truncate">{{ o.label }}</span>
         <span class="tabular-nums opacity-70">{{ o.count }}</span>
         <span

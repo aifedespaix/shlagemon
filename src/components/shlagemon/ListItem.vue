@@ -274,6 +274,13 @@ const chips = computed<StateChip[]>(() => {
       icon: 'i-mdi:crown',
     })
   }
+  if (_props.mon.favorite) {
+    out.push({
+      state: 'fav',
+      label: t(`${k}.favorite`),
+      icon: 'i-carbon:star-filled',
+    })
+  }
   if (fatigueStore.exhausted(_props.mon)) {
     out.push({
       state: 'tired',

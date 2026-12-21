@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { multiExp as multiExpItem } from '~/data/items'
 import { toast } from '~/modules/toast'
 
 /**
  * Glisser une carte du Shlagédex, comme dans une appli de mail :
  * - vers la droite : Terminé (ou « Remettre en cours » dans le dossier Terminés) ;
- * - vers la gauche : Multi-EXP (ajout ou retrait).
+ * - vers la gauche : Favori (jamais proposé ni rangé en Terminé ; ajout ou retrait).
+ * Le Multi-EXP ne se gère plus au glissement (bouton de la fiche et modale).
  * Le fond coloré, l'icône et le libellé disent l'action ; l'icône grossit au
  * seuil (on peut relâcher). Sur PC, deux boutons apparaissent au survol.
  */
 const props = defineProps<{ mon: DexShlagemon, swipe?: boolean }>()
 const { t } = useI18n()
 const finished = useDexFinishedStore()
-const multiExp = useMultiExpStore()
-const multiExpModal = useMultiExpModalStore()
 const name = computed(() => t(props.mon.base.name))
 
 const THRESHOLD = 84
@@ -30,13 +28,12 @@ let swiped = false
 
 const rightArmed = computed(() => dx.value > THRESHOLD)
 const leftArmed = computed(() => dx.value < -THRESHOLD)
-const canMultiExp = computed(() => multiExp.unlocked)
 const rightLabel = computed(() => props.mon.finished
   ? t('components.shlagemon.SwipeRow.reopen')
   : t('components.shlagemon.SwipeRow.finish'))
-const leftLabel = computed(() => multiExp.isMember(props.mon.id)
-  ? t('components.shlagemon.SwipeRow.multiOff')
-  : t('components.shlagemon.SwipeRow.multiOn'))
+const leftLabel = computed(() => props.mon.favorite
+  ? t('components.shlagemon.SwipeRow.unfav')
+  : t('components.shlagemon.SwipeRow.fav'))
 
 function down(e: PointerEvent) {
   if (!props.swipe || (e.pointerType === 'mouse' && e.button !== 0))
@@ -64,10 +61,7 @@ function move(e: PointerEvent) {
     }
   }
   if (locked) {
-    const min = canMultiExp.value
-      ? -MAX
-      : 0
-    dx.value = Math.max(min, Math.min(MAX, mx))
+    dx.value = Math.max(-MAX, Math.min(MAX, mx))
   }
 }
 function up() {
@@ -82,7 +76,7 @@ function up() {
   if (v > THRESHOLD)
     commitFinish()
   else if (v < -THRESHOLD)
-    commitMultiExp()
+    commitFavorite()
   dx.value = 0
 }
 /** Évite que le relâchement d'un glissement soit pris pour un clic sur la carte. */
@@ -95,6 +89,10 @@ function swallowClick(e: MouseEvent) {
 }
 
 function commitFinish() {
+  if (props.mon.favorite && !props.mon.finished) {
+    toast.warning(t('components.shlagemon.SwipeRow.favBlocked'), { category: 'shlagemon', level: 0, pop: true })
+    return
+  }
   const filter = useDexFilterStore()
   const wasFinished = !!props.mon.finished
   const leave = filter.status !== 'all'
@@ -115,23 +113,13 @@ function commitFinish() {
   }
 }
 
-function commitMultiExp() {
-  if (!multiExp.unlocked)
-    return
-  if (multiExp.isMember(props.mon.id)) {
-    multiExp.remove(props.mon.id)
-    toast.success(t('components.shlagemon.SwipeRow.toastMultiOff', { name: name.value }), { category: 'shlagemon', level: 0, pop: true })
-    return
-  }
-  if (multiExp.isFull) {
-    toast.warning(t('components.shlagemon.SwipeRow.multiFull'), { category: 'shlagemon', level: 0, pop: true })
-    multiExpModal.open()
-    return
-  }
-  if (multiExp.add(props.mon.id))
-    toast.success(t('components.shlagemon.SwipeRow.toastMultiOn', { name: name.value }), { category: 'shlagemon', level: 0, pop: true })
-  else
-    toast.warning(t('components.shlagemon.SwipeRow.multiRefused', { name: name.value }), { category: 'shlagemon', level: 0, pop: true })
+function commitFavorite() {
+  const wasFav = !!props.mon.favorite
+  finished.toggleFavorite(props.mon)
+  toast.success(
+    t(wasFav ? 'components.shlagemon.SwipeRow.toastUnfav' : 'components.shlagemon.SwipeRow.toastFav', { name: name.value }),
+    { category: 'shlagemon', level: 0, pop: true },
+  )
 }
 </script>
 
@@ -162,8 +150,7 @@ function commitMultiExp() {
       </span>
     </div>
     <div
-      v-if="canMultiExp"
-      class="absolute inset-0 flex items-center justify-end gap-2 bg-pink-600 px-4 text-white dark:bg-pink-700"
+      class="absolute inset-0 flex items-center justify-end gap-2 bg-amber-500 px-4 text-white dark:bg-amber-600"
       :class="dx < 0 ? 'opacity-100' : 'opacity-0'"
       aria-hidden="true"
     >
@@ -171,7 +158,7 @@ function commitMultiExp() {
         <span class="text-sm font-bold">{{ leftLabel }}</span>
         <span class="text-[11px] opacity-90">{{ leftArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
       </span>
-      <span :class="[multiExpItem.icon, leftArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
+      <span :class="[mon.favorite ? 'i-carbon:star' : 'i-carbon:star-filled', leftArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
     </div>
     <div
       class="swipe-front relative bg-white dark:bg-gray-900"
@@ -183,14 +170,13 @@ function commitMultiExp() {
     <!-- PC : boutons au survol -->
     <div class="absolute right-1.5 top-1/2 z-10 hidden gap-1 group-focus-within:flex group-hover:flex -translate-y-1/2 [@media(hover:none)]:!hidden">
       <button
-        v-if="canMultiExp"
         v-tooltip="leftLabel"
         type="button"
-        class="h-7 w-7 flex items-center justify-center border border-gray-300 rounded-md bg-white text-base dark:border-gray-600 dark:bg-gray-800"
+        class="h-7 w-7 flex items-center justify-center border border-gray-300 rounded-md bg-white text-base text-amber-600 dark:border-gray-600 dark:bg-gray-800 dark:text-amber-400"
         :aria-label="`${leftLabel} : ${name}`"
-        @click.stop="commitMultiExp"
+        @click.stop="commitFavorite"
       >
-        <span :class="[multiExpItem.icon, multiExpItem.iconClass]" aria-hidden="true" />
+        <span :class="mon.favorite ? 'i-carbon:star-filled' : 'i-carbon:star'" aria-hidden="true" />
       </button>
       <button
         v-tooltip="rightLabel"

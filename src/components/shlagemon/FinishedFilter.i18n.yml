@@ -2,6 +2,7 @@ fr:
   label: Dossier affiché
   open: En cours
   done: Terminés
+  fav: Favoris
   all: Tout
   manage: Gérer les terminés et les règles de rangement
   attention: Nouveaux objectifs à vérifier
@@ -9,6 +10,7 @@ en:
   label: Folder shown
   open: In progress
   done: Finished
+  fav: Favorites
   all: All
   manage: Manage finished ones and tidy-up rules
   attention: New goals to check

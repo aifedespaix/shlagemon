@@ -11,6 +11,16 @@ const mates = computed(() => finished.lineageMons(props.mon).filter(m => m.id !=
 <template>
   <div class="flex flex-col gap-1.5">
     <UiButton
+      :type="mon.favorite ? 'primary' : undefined"
+      variant="outline"
+      class="flex items-center justify-center gap-2"
+      @click="finished.toggleFavorite(mon)"
+    >
+      <span :class="mon.favorite ? 'i-carbon:star-filled text-amber-500' : 'i-carbon:star'" aria-hidden="true" />
+      {{ mon.favorite ? t('components.shlagemon.FinishToggle.unfavorite') : t('components.shlagemon.FinishToggle.favorite') }}
+    </UiButton>
+    <UiButton
+      :disabled="!!mon.favorite"
       :type="mon.finished ? undefined : 'primary'"
       variant="outline"
       class="flex items-center justify-center gap-2"
@@ -20,7 +30,7 @@ const mates = computed(() => finished.lineageMons(props.mon).filter(m => m.id !=
       {{ mon.finished ? t('components.shlagemon.FinishToggle.reopen') : t('components.shlagemon.FinishToggle.finish') }}
     </UiButton>
     <button
-      v-if="mates.length"
+      v-if="mates.length && !mon.favorite"
       type="button"
       class="text-left text-xs text-gray-600 underline dark:text-gray-400"
       @click="finished.toggleLineage(mon)"
@@ -28,7 +38,7 @@ const mates = computed(() => finished.lineageMons(props.mon).filter(m => m.id !=
       {{ mon.finished ? t('components.shlagemon.FinishToggle.reopenLineage', mates.length) : t('components.shlagemon.FinishToggle.finishLineage', mates.length) }}
     </button>
     <p class="text-xs opacity-70">
-      {{ mon.finished ? t('components.shlagemon.FinishToggle.onHint') : t('components.shlagemon.FinishToggle.offHint') }}
+      {{ mon.favorite ? t('components.shlagemon.FinishToggle.favHint') : mon.finished ? t('components.shlagemon.FinishToggle.onHint') : t('components.shlagemon.FinishToggle.offHint') }}
     </p>
   </div>
 </template>

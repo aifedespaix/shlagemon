@@ -1,6 +1,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { FinishRules } from '~/utils/finishRules'
 import { defineStore } from 'pinia'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_LEVEL, BASE_MAX_RARITY } from '~/constants/progression'
 import { DEFAULT_FINISH_RULES, meetsFinishRules } from '~/utils/finishRules'
 
 /**
@@ -19,8 +20,10 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
   const snoozed = ref(false)
 
   const limits = computed(() => ({
-    maxLevel: anomaly.maxLevel,
-    maxRarity: anomaly.maxRarity,
+    maxLevel: BASE_MAX_LEVEL,
+    maxRarity: BASE_MAX_RARITY,
+    anomalyMaxLevel: ANOMALY_MAX_LEVEL,
+    anomalyMaxRarity: ANOMALY_MAX_RARITY,
     anomaly: anomaly.active,
   }))
   const finished = computed(() => dex.shlagemons.filter(m => m.finished))
@@ -29,9 +32,13 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
   /** Terminés sur proposition dont les objectifs ont changé (ex. anomalie) : à remettre. */
   const stale = computed(() => dex.shlagemons.filter(m => m.finished && m.finishedByRule && !meetsFinishRules(m, rules.value, limits.value)))
 
+  const favorites = computed(() => dex.shlagemons.filter(m => m.favorite))
+
   function set(mons: readonly DexShlagemon[], value: boolean, byRule = false) {
     for (const mon of mons) {
       if (value) {
+        if (mon.favorite)
+          continue
         mon.finished = true
         if (byRule)
           mon.finishedByRule = true
@@ -56,6 +63,17 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     set([mon], !mon.finished)
   }
 
+  /** Un favori ne peut pas être Terminé : le passer en favori le remet en cours. */
+  function toggleFavorite(mon: DexShlagemon) {
+    if (mon.favorite) {
+      delete mon.favorite
+      return
+    }
+    mon.favorite = true
+    delete mon.finished
+    delete mon.finishedByRule
+  }
+
   function toggleLineage(mon: DexShlagemon) {
     set(lineageMons(mon), !mon.finished)
   }
@@ -78,6 +96,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     snoozed,
     limits,
     finished,
+    favorites,
     suggestions,
     stale,
     isVisible,
@@ -85,6 +104,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     close,
     lineageMons,
     toggle,
+    toggleFavorite,
     toggleLineage,
     acceptSuggestions,
     reopen,

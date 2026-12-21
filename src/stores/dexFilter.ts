@@ -16,7 +16,7 @@ export type DexSort
     | 'lineage'
 
 /** Dossier affiché : en cours (défaut), terminés (la « boîte d'archives »), ou tout. */
-export type DexStatus = 'open' | 'done' | 'all'
+export type DexStatus = 'open' | 'done' | 'fav' | 'all'
 
 export const useDexFilterStore = defineStore('dexFilter', () => {
   const search = ref('')

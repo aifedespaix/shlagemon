@@ -165,7 +165,9 @@ const sortedMons = computed(() => {
   // Dossier Terminés / En cours : seulement dans le Shlagédex (les sélecteurs voient tout).
   const status = props.externalControls ? filter.status : 'all'
   const sorted: DexShlagemon[] = (hidden.size || status !== 'all')
-    ? dex.shlagemons.filter(m => !hidden.has(m.id) && (status === 'all' || (status === 'done') === !!m.finished))
+    ? dex.shlagemons.filter(m => !hidden.has(m.id) && (status === 'all' || (status === 'fav'
+        ? !!m.favorite
+        : (status === 'done') === !!m.finished)))
     : [...dex.shlagemons]
   switch (filter.sortBy) {
     case 'level':

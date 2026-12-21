@@ -11,6 +11,10 @@ export interface FinishRules {
   maxLevel: boolean
   /** Rareté maximale atteinte (200 pendant l'anomalie). */
   maxRarity: boolean
+  /** Après l'anomalie : niveau 200 atteint (en plus ou à la place du niveau 100). */
+  anomalyLevel?: boolean
+  /** Après l'anomalie : rareté 200 atteinte. */
+  anomalyRarity?: boolean
   /** Doit être shiny (sinon c'est encore un objectif). */
   needShiny: boolean
   /** Doit être ultra shiny (n'a de sens que pendant l'anomalie). */
@@ -18,8 +22,12 @@ export interface FinishRules {
 }
 
 export interface FinishLimits {
+  /** Plafonds du jeu de base (100). */
   maxLevel: number
   maxRarity: number
+  /** Plafonds de l'anomalie (200). */
+  anomalyMaxLevel: number
+  anomalyMaxRarity: number
   /** L'anomalie est active : l'ultra shiny devient un objectif. */
   anomaly: boolean
 }
@@ -30,6 +38,8 @@ export const DEFAULT_FINISH_RULES: Readonly<FinishRules> = {
   maxRarity: true,
   needShiny: false,
   needUltra: false,
+  anomalyLevel: false,
+  anomalyRarity: false,
 }
 
 export function isFinalForm(mon: DexShlagemon): boolean {
@@ -38,6 +48,8 @@ export function isFinalForm(mon: DexShlagemon): boolean {
 
 /** Vrai si le Shlagémon remplit toutes les règles cochées (au moins une règle doit être cochée). */
 export function meetsFinishRules(mon: DexShlagemon, rules: FinishRules, limits: FinishLimits): boolean {
+  if (mon.favorite)
+    return false
   if (!Object.values(rules).some(Boolean))
     return false
   if (rules.finalForm && !isFinalForm(mon))
@@ -45,6 +57,10 @@ export function meetsFinishRules(mon: DexShlagemon, rules: FinishRules, limits: 
   if (rules.maxLevel && mon.lvl < limits.maxLevel)
     return false
   if (rules.maxRarity && mon.rarity < limits.maxRarity)
+    return false
+  if (rules.anomalyLevel && mon.lvl < limits.anomalyMaxLevel)
+    return false
+  if (rules.anomalyRarity && mon.rarity < limits.anomalyMaxRarity)
     return false
   if (rules.needShiny && !mon.isShiny)
     return false
