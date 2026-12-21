@@ -8858,6 +8858,10 @@ stores:
     ready: '{count} expédition(s) du laboratoire de retour !'
   lootBox:
     granted: 'Loot box à ouvrir : {tier}'
+  ballShop:
+    labLocked: 'Le laboratoire n''est pas encore accessible, il vend la Master Shlagéball.'
+    noShop: 'Aucune boutique de balls près d''ici.'
+    blocked: 'Impossible d''aller à la boutique pour l''instant (combat, arène ou voyage en cours).'
   notifications:
     travelBlocked: Impossible de voyager pour l'instant.
     action:

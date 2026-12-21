@@ -13,7 +13,6 @@ const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 const { t } = useI18n()
 const croa = useSpaceCroaStore()
 const k = 'components.croa.SettingsModal'
-const panel = useMainPanelStore()
 
 const open = computed({
   get: () => props.modelValue,
@@ -24,7 +23,7 @@ const open = computed({
 const needed = computed(() => croa.adaptedBalls.map(b => t(b.name)).join(', '))
 function goShop() {
   open.value = false
-  panel.showShop()
+  useBallShopStore().goToBallShop()
 }
 
 /** Rareté minimale : paliers rapides. */

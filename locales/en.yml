@@ -8858,6 +8858,10 @@ stores:
     ready: '{count} laboratory expedition(s) back!'
   lootBox:
     granted: 'Loot box to open: {tier}'
+  ballShop:
+    labLocked: 'The laboratory isn''t open yet, it sells the Master Shlagéball.'
+    noShop: No ball shop nearby.
+    blocked: 'Can''t go to the shop right now (fight, arena or trip in progress).'
   notifications:
     travelBlocked: Can't travel right now.
     action:

@@ -25,6 +25,14 @@ const ek = 'components.laboratory.Expeditions'
 const sheet = ref(false)
 const anomaly = useAnomalyStore()
 const storeOpen = ref(false)
+// Demande venue du bouton « racheter des balls » : ouvre la Boutique à l'arrivée.
+const ballShop = useBallShopStore()
+watchEffect(() => {
+  if (ballShop.labStoreRequested) {
+    ballShop.labStoreRequested = false
+    storeOpen.value = true
+  }
+})
 const resistanceOpen = ref(false)
 const croaModal = useCroaModal()
 const weekName = computed(() => t(shlagemonTypes[weeklyType()].name))

@@ -109,6 +109,11 @@ const wave = useLaboratoryWave()
 const isUnlocked = computed(() => unlocked.value)
 const rendererHost = ref<HTMLElement | null>(null)
 const hasStarted = ref(false)
+// « Racheter des balls » : revenir au hub pour y ouvrir la Boutique.
+watch(() => useBallShopStore().labStoreRequested, (on) => {
+  if (on)
+    hasStarted.value = false
+}, { flush: 'sync' })
 const hudRef = shallowRef<HudHandle | null>(null)
 let sceneCleanup: (() => void) | null = null
 

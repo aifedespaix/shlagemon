@@ -1,0 +1,8 @@
+fr:
+  labLocked: Le laboratoire n'est pas encore accessible, il vend la Master Shlagéball.
+  noShop: Aucune boutique de balls près d'ici.
+  blocked: Impossible d'aller à la boutique pour l'instant (combat, arène ou voyage en cours).
+en:
+  labLocked: The laboratory isn't open yet, it sells the Master Shlagéball.
+  noShop: No ball shop nearby.
+  blocked: Can't go to the shop right now (fight, arena or trip in progress).

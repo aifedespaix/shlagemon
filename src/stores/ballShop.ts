@@ -1,0 +1,83 @@
+import type { VillageZone } from '~/type/zone'
+import { defineStore } from 'pinia'
+import { zonesData } from '~/data/zones'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+
+/**
+ * « Racheter des balls » : mène à la bonne boutique. Au-delà du niveau 150 il
+ * n'y a que la Master Shlagéball, vendue dans la Boutique du laboratoire ; en
+ * dessous, les balls se trouvent dans la boutique du village rattaché à la zone.
+ * Voyage par le même chemin que les flèches de zone, puis ouvre la boutique
+ * une fois arrivé (jamais avant la fin du trajet sur la carte).
+ */
+export const useBallShopStore = defineStore('ballShop', () => {
+  const zone = useZoneStore()
+  const panel = useMainPanelStore()
+  const travel = useZoneTravelStore()
+  const laboratory = useLaboratoryStore()
+  const shortcut = useKingShortcutStore()
+  const croa = useSpaceCroaStore()
+
+  /** Cible en attente de l'arrivée : village à boutique ou labo. */
+  const target = ref<'village' | 'laboratory' | null>(null)
+  /** Demande d'ouverture de la modale Boutique du labo, consommée par le Hub. */
+  const labStoreRequested = ref(false)
+
+  function say(key: string) {
+    toast.info(i18n.global.t(`stores.ballShop.${key}`), { category: 'system', level: 0 })
+  }
+
+  function shopVillageFor(zoneId: string): VillageZone | undefined {
+    return zonesData.find((z): z is VillageZone =>
+      z.type === 'village'
+      && !z.requiresLaboratoryUnlock
+      && (z.id === zoneId || z.attachedTo === zoneId)
+      && Object.values(z.pois).some(p => p.type === 'shop'),
+    )
+  }
+
+  function arrive() {
+    const what = target.value
+    target.value = null
+    if (what === 'laboratory') {
+      if (zone.currentId === 'laboratory')
+        labStoreRequested.value = true
+    }
+    else if (what === 'village') {
+      panel.showShop()
+    }
+  }
+
+  watch(() => travel.active, (on) => {
+    if (!on && target.value)
+      nextTick(arrive)
+  })
+
+  /** Va à la boutique qui vend les balls adaptées au niveau de référence du Croa. */
+  function goToBallShop(): boolean {
+    const wantsLab = croa.refLevel > 150
+    if (wantsLab && !laboratory.isUnlocked) {
+      say('labLocked')
+      return false
+    }
+    const village = wantsLab
+      ? undefined
+      : shopVillageFor(zone.currentId)
+    if (!wantsLab && !village) {
+      say('noShop')
+      return false
+    }
+    const destination = wantsLab ? 'laboratory' : village!.id
+    if (zone.currentId !== destination && !shortcut.goTo(destination)) {
+      say('blocked')
+      return false
+    }
+    target.value = wantsLab ? 'laboratory' : 'village'
+    if (!travel.active)
+      nextTick(arrive)
+    return true
+  }
+
+  return { target, labStoreRequested, goToBallShop }
+})
