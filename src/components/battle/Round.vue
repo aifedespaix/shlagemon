@@ -129,6 +129,17 @@ let croaActive = false
 let croaTimer: ReturnType<typeof setTimeout> | undefined
 /** Étape de la tentative de capture, affichée sur la carte de l'ennemi. */
 const captureState = ref<CaptureState | null>(null)
+/**
+ * Verrou global « capture en cours » : de l'envol de la ball au verdict, aucun autre
+ * combat ni ennemi ne démarre (voir Main.vue et useBattleCore).
+ */
+const battleStore = useBattleStore()
+watch(captureState, (state) => {
+  battleStore.captureBusy = state !== null
+}, { flush: 'sync' })
+onBeforeUnmount(() => {
+  battleStore.captureBusy = false
+})
 
 /** L'extension de capture n'existe que face à un sauvage capturable. */
 const showCapture = computed(() => props.captureEnabled && props.captureLock !== 'trainer')
@@ -509,6 +520,9 @@ function engageCroa() {
 }
 
 function startBattle() {
+  // Capture en cours : la reprise est faite par onCaptureEnd (échec) ou par le nouvel ennemi (succès).
+  if (captureState.value)
+    return
   clearResumeTimer()
   lastBattleStart = Date.now()
   clickDamageQueue.length = 0

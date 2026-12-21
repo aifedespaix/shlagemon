@@ -88,6 +88,9 @@ export function useBattleCore(options: BattleCoreOptions) {
   }
 
   function stopBattle() {
+    // Annule aussi un démarrage différé (évolution à l'écran) : sinon il relancerait
+    // un combat plus tard, par exemple en pleine animation de capture.
+    startToken++
     battleActive.value = false
     stopInterval()
     manualAttack.endCombat()
@@ -96,6 +99,15 @@ export function useBattleCore(options: BattleCoreOptions) {
   function startBattle(existing?: DexShlagemon | null) {
     // Évolution ou scène à l'écran : le prochain combat attend la fin.
     const token = ++startToken
+    // Une capture est en cours : pas de combat avant son verdict (la reprise est gérée par l'appelant).
+    if (battle.captureBusy) {
+      stopInterval()
+      void battle.waitCaptureIdle().then(() => {
+        if (token === startToken)
+          startBattle(existing)
+      })
+      return
+    }
     if (evolution.blocking) {
       stopInterval()
       void evolution.waitCalm().then(() => {

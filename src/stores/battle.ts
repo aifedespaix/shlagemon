@@ -42,6 +42,26 @@ export const useBattleStore = defineStore('battle', () => {
 
   let loop: ReturnType<typeof useIntervalFn> | undefined
 
+  /**
+   * Vrai de l'envol de la ball jusqu'au verdict (secousses, évasion ou prise) :
+   * aucun nouveau combat ni nouvel ennemi ne doit démarrer dans cet intervalle.
+   */
+  const captureBusy = ref(false)
+
+  /** Se résout quand aucune capture n'est en cours (tout de suite si c'est déjà le cas). */
+  function waitCaptureIdle(): Promise<void> {
+    if (!captureBusy.value)
+      return Promise.resolve()
+    return new Promise((resolve) => {
+      const stop = watch(captureBusy, (busy) => {
+        if (!busy) {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+
   function startLoop(handler: () => void, delay = 1000) {
     stopLoop()
     loop = useIntervalFn(handler, delay)
@@ -188,5 +208,7 @@ export const useBattleStore = defineStore('battle', () => {
     startLoop,
     stopLoop,
     stopBattle,
+    captureBusy,
+    waitCaptureIdle,
   }
 })

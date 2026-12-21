@@ -102,12 +102,26 @@ function healShlagemon() {
     dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
 }
 
+/** Un seul démarrage en attente : la dernière demande gagne (jamais plusieurs ennemis créés d'affilée). */
+let startToken = 0
+
 async function startBattle() {
-  healShlagemon()
-  // Pas de nouvelle rencontre (ni de cri de shiny) tant qu'une évolution est à l'écran.
+  const token = ++startToken
+  // Pas de nouvelle rencontre (ni de cri de shiny) tant qu'une évolution est à l'écran
+  // ni tant qu'une capture est en cours : l'ennemi lancé ne doit pas changer sous la ball.
   const evolution = useEvolutionStore()
-  if (evolution.blocking)
+  const battleStore = useBattleStore()
+  if (!battleStore.captureBusy)
+    healShlagemon()
+  while (evolution.blocking || battleStore.captureBusy) {
     await evolution.waitCalm()
+    await battleStore.waitCaptureIdle()
+    if (token !== startToken)
+      return
+  }
+  if (token !== startToken)
+    return
+  healShlagemon()
   enemy.value = createEnemy()
 }
 
