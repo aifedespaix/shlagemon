@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import { toast } from '~/modules/toast'
+import { HAPTIC, vibrate } from '~/utils/haptics'
 
 /**
  * Glisser une carte du Shlagédex, comme dans une appli de mail :
@@ -8,9 +9,10 @@ import { toast } from '~/modules/toast'
  * - vers la gauche : Favori (jamais proposé ni rangé en Terminé ; ajout ou retrait).
  * Le Multi-EXP ne se gère plus au glissement (bouton de la fiche et modale).
  * Le fond coloré, l'icône et le libellé disent l'action ; l'icône grossit au
- * seuil (on peut relâcher). Sur PC, deux boutons apparaissent au survol.
+ * seuil (on peut relâcher). Sur PC, deux boutons apparaissent au survol (à droite en liste, en colonne à gauche de la tuile en grille).
+ * En grille, le fond coloré ne montre que l'icône et le libellé, la tuile étant étroite.
  */
-const props = defineProps<{ mon: DexShlagemon, swipe?: boolean }>()
+const props = defineProps<{ mon: DexShlagemon, swipe?: boolean, grid?: boolean }>()
 const { t } = useI18n()
 const finished = useDexFinishedStore()
 const name = computed(() => t(props.mon.base.name))
@@ -28,6 +30,11 @@ let swiped = false
 
 const rightArmed = computed(() => dx.value > THRESHOLD)
 const leftArmed = computed(() => dx.value < -THRESHOLD)
+// Retour haptique en franchissant le seuil (et à l'inverse en revenant).
+watch([rightArmed, leftArmed], ([r, l], [pr, pl]) => {
+  if ((r && !pr) || (l && !pl))
+    vibrate(HAPTIC.tick)
+})
 const rightLabel = computed(() => props.mon.finished
   ? t('components.shlagemon.SwipeRow.reopen')
   : t('components.shlagemon.SwipeRow.finish'))
@@ -73,6 +80,8 @@ function up() {
   swiped = true
   dragging.value = false
   const v = dx.value
+  if (Math.abs(v) > THRESHOLD)
+    vibrate(HAPTIC.commit)
   if (v > THRESHOLD)
     commitFinish()
   else if (v < -THRESHOLD)
@@ -129,8 +138,8 @@ function commitFavorite() {
   </div>
   <div
     v-else
-    class="swipe-row group relative overflow-hidden rounded-lg"
-    :class="{ 'swipe-leaving': leaving }"
+    class="swipe-row group relative rounded-lg"
+    :class="{ 'overflow-hidden': !grid || dragging || dx !== 0 || leaving, 'swipe-leaving': leaving }"
     @pointerdown="down"
     @pointermove="move"
     @pointerup="up"
@@ -139,36 +148,39 @@ function commitFavorite() {
   >
     <!-- Fonds révélés par le glissement -->
     <div
-      class="absolute inset-0 flex items-center justify-start gap-2 bg-green-600 px-4 text-white dark:bg-green-700"
-      :class="dx > 0 ? 'opacity-100' : 'opacity-0'"
+      class="absolute inset-0 flex items-center gap-2 bg-green-600 text-white dark:bg-green-700"
+      :class="[dx > 0 ? 'opacity-100' : 'opacity-0', grid ? 'flex-col justify-center px-1 text-center' : 'justify-start px-4']"
       aria-hidden="true"
     >
       <span :class="[mon.finished ? 'i-carbon:undo' : 'i-carbon:checkmark-filled', rightArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
       <span class="flex flex-col leading-tight">
         <span class="text-sm font-bold">{{ rightLabel }}</span>
-        <span class="text-[11px] opacity-90">{{ rightArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
+        <span v-if="!grid" class="text-[11px] opacity-90">{{ rightArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
       </span>
     </div>
     <div
-      class="absolute inset-0 flex items-center justify-end gap-2 bg-amber-500 px-4 text-white dark:bg-amber-600"
-      :class="dx < 0 ? 'opacity-100' : 'opacity-0'"
+      class="absolute inset-0 flex items-center gap-2 bg-amber-500 text-white dark:bg-amber-600"
+      :class="[dx < 0 ? 'opacity-100' : 'opacity-0', grid ? 'flex-col-reverse justify-center px-1 text-center' : 'justify-end px-4']"
       aria-hidden="true"
     >
-      <span class="flex flex-col items-end leading-tight">
+      <span class="flex flex-col leading-tight" :class="grid ? '' : 'items-end'">
         <span class="text-sm font-bold">{{ leftLabel }}</span>
-        <span class="text-[11px] opacity-90">{{ leftArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
+        <span v-if="!grid" class="text-[11px] opacity-90">{{ leftArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
       </span>
       <span :class="[mon.favorite ? 'i-carbon:star' : 'i-carbon:star-filled', leftArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
     </div>
     <div
-      class="swipe-front relative bg-white dark:bg-gray-900"
-      :class="dragging ? '' : 'transition-transform duration-200'"
+      class="swipe-front relative"
+      :class="[grid ? '' : 'bg-white dark:bg-gray-900', dragging ? '' : 'transition-transform duration-200']"
       :style="{ transform: leaving ? 'translateX(110%)' : `translateX(${dx}px)`, touchAction: 'pan-y' }"
     >
       <slot />
     </div>
     <!-- PC : boutons au survol -->
-    <div class="absolute right-1.5 top-1/2 z-10 hidden gap-1 group-focus-within:flex group-hover:flex -translate-y-1/2 [@media(hover:none)]:!hidden">
+    <div
+      class="absolute z-10 hidden gap-1 group-focus-within:flex group-hover:flex [@media(hover:none)]:!hidden"
+      :class="grid ? 'left-2.5 top-9 flex-col' : 'right-1.5 top-1/2 -translate-y-1/2'"
+    >
       <button
         v-tooltip="leftLabel"
         type="button"

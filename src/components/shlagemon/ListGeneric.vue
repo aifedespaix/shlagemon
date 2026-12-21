@@ -401,7 +401,8 @@ watch(
           v-for="mon in visibleMons"
           :key="mon.id"
           :mon="mon"
-          :swipe="props.externalControls && filter.view === 'list' && !isLocked"
+          :swipe="props.externalControls && !isLocked"
+          :grid="filter.view === 'grid'"
         >
           <ShlagemonListItem
             :mon="mon"

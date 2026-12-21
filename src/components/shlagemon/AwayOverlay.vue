@@ -9,7 +9,7 @@ const props = defineProps<{
   sub: string
   /** Avancement de 0 à 1. */
   progress: number
-  /** Raccourci de voyage vers le village où récupérer le Shlagémon (bouton rond à droite). */
+  /** Raccourci de voyage vers le village où récupérer le Shlagémon (bouton rond à gauche en liste, les actions Favori/Terminé restant à droite). */
   travelLabel?: string
   /** En grille, la carte est étroite : le bouton de voyage passe en bas à droite. */
   grid?: boolean
@@ -54,7 +54,7 @@ const percent = computed(() => Math.round(Math.min(1, Math.max(0, props.progress
         :style="{ width: `${percent}%` }"
       />
     </div>
-    <div class="absolute inset-0 flex items-center justify-center p-1.5">
+    <div :class="travelLabel && !grid ? '!pl-12' : ''" class="absolute inset-0 flex items-center justify-center p-1.5">
       <div
         class="max-w-[94%] border-[1.5px] rounded-lg bg-white px-3 py-1 text-center leading-tight dark:bg-gray-900"
         :class="colors.plate"
@@ -72,7 +72,7 @@ const percent = computed(() => Math.round(Math.min(1, Math.max(0, props.progress
       role="button"
       tabindex="0"
       class="away-travel pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 rounded-full bg-white shadow dark:bg-gray-900"
-      :class="[colors.plate, grid ? 'bottom-1.5 right-1.5 size-8' : 'right-1.5 top-1/2 size-9 -translate-y-1/2']"
+      :class="[colors.plate, grid ? 'bottom-1.5 right-1.5 size-8' : 'left-1.5 top-1/2 size-9 -translate-y-1/2']"
       :aria-label="travelLabel"
       data-testid="away-travel"
       @click.stop="emit('travel')"
