@@ -4280,7 +4280,7 @@ components:
       last: 'Dernière bombe : +{n} Schlags purs'
       max: Max
       best: 'Meilleur achat : {track} (rentabilisé en {h} h de tir).'
-      rules: 'Une bombe réussie monte la chaîne, un raté la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
+      rules: 'Une bombe réussie monte la chaîne et un raté du tireur ne l’abîme jamais : seul un raté de ton tir à la main la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
       fx:
         cadence: une bombe / {s} s
         precision: '{p} % de réussite'
@@ -4293,7 +4293,7 @@ components:
           hint: Plus de bombes par minute.
         precision:
           name: Précision
-          hint: Moins de ratés, et une chaîne qui tient.
+          hint: Moins de bombes perdues.
         density:
           name: Densité
           hint: Plus d’astéroïdes détruits par bombe.

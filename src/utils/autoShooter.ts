@@ -31,7 +31,7 @@ const TRACK_COST: Record<AutoTrackId, { base: number, growth: number }> = {
   crit: { base: 220, growth: 1.98 },
 }
 
-/** Bonus de chaîne gagné par bombe réussie ; un raté le divise par deux. */
+/** Bonus de chaîne gagné par bombe réussie. */
 export const CHAIN_STEP = 0.5
 
 export type AutoLevels = Record<AutoTrackId, number>
@@ -112,12 +112,20 @@ export function rollShot(levels: AutoLevels, randomHit: number = Math.random(), 
   return { hit, crit: hit && randomCrit < autoCritChance(levels.crit) }
 }
 
-/** Nouveau bonus de chaîne après une bombe. */
+/**
+ * Nouveau bonus de chaîne après une bombe du tireur : une réussite la monte,
+ * un raté ne la touche jamais. Seul un raté du tir manuel la divise (voir `chainAfterManualMiss`).
+ */
 export function nextChain(chain: number, hit: boolean, levels: AutoLevels): number {
   const cap = autoChainMax(levels.chain)
   return hit
     ? Math.min(cap, chain + CHAIN_STEP)
-    : chain / 2
+    : chain
+}
+
+/** Un raté du tir manuel divise la chaîne par deux. */
+export function chainAfterManualMiss(chain: number): number {
+  return chain / 2
 }
 
 /** Multiplicateur de chaîne appliqué au gain d'une bombe. */
@@ -125,13 +133,9 @@ export function chainMultiplier(chain: number, levels: AutoLevels): number {
   return 1 + Math.min(Math.max(0, chain), autoChainMax(levels.chain))
 }
 
-/** Bonus de chaîne moyen à l'équilibre : x = p(x + pas) + (1 − p)x/2, plafonné. */
+/** Bonus de chaîne moyen en tir auto : rien ne la fait baisser, elle reste au plafond. */
 export function stationaryChain(levels: AutoLevels): number {
-  const p = autoPrecision(levels.precision)
-  const cap = autoChainMax(levels.chain)
-  if (p >= 1)
-    return cap
-  return Math.min(cap, (2 * p * CHAIN_STEP) / (1 - p))
+  return autoChainMax(levels.chain)
 }
 
 /** Gain moyen théorique en SP/min (chaîne à l'équilibre), pour l'affichage. */

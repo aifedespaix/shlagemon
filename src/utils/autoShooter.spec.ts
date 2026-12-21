@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, passiveGain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, passiveGain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 const maxed = {
   cadence: 10,
@@ -30,12 +30,14 @@ describe('autoShooter', () => {
     expect(autoCost('precision', 0)).toBe(60)
   })
 
-  it('un raté divise la chaîne par deux, une réussite la monte jusqu\'au plafond', () => {
+  it('un raté du tireur n\'abîme jamais la chaîne, un raté manuel la divise par deux', () => {
     const lv = {
       ...emptyLevels(),
       chain: 10,
     }
-    expect(nextChain(2, false, lv)).toBe(1)
+    expect(nextChain(2, false, lv)).toBe(2)
+    expect(nextChain(0, false, lv)).toBe(0)
+    expect(chainAfterManualMiss(2)).toBe(1)
     expect(nextChain(autoChainMax(10), true, lv)).toBe(autoChainMax(10))
     expect(nextChain(0, true, lv)).toBe(0.5)
     expect(chainMultiplier(100, lv)).toBeCloseTo(1 + autoChainMax(10))

@@ -4273,7 +4273,7 @@ components:
       last: 'Last bomb: +{n} pure Shlag'
       max: Max
       best: 'Best buy: {track} (pays for itself in {h} h of shooting).'
-      rules: 'A successful bomb raises the chain, a miss halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
+      rules: 'A successful bomb raises the chain and a shooter miss never hurts it: only a miss of your own manual shot halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
       fx:
         cadence: one bomb / {s} s
         precision: '{p}% success'
@@ -4286,7 +4286,7 @@ components:
           hint: More bombs per minute.
         precision:
           name: Accuracy
-          hint: Fewer misses, and a chain that holds.
+          hint: Fewer lost bombs.
         density:
           name: Density
           hint: More asteroids destroyed per bomb.

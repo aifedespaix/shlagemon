@@ -642,6 +642,7 @@ function onPointerDown(event: PointerEvent) {
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (!result) {
     combo.registerMiss()
+    autoShooter.manualMiss()
     return
   }
   audio.playSfx('laboratory-explose-a', {

@@ -1,6 +1,6 @@
 import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
 import { defineStore } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, PASSIVE_INTERVAL_MS, passiveGain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, PASSIVE_INTERVAL_MS, passiveGain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 export interface AutoBombResult {
   hit: boolean
@@ -100,6 +100,11 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     return true
   }
 
+  /** Raté du tir manuel dans le labo : le seul événement qui abîme la chaîne. */
+  function manualMiss() {
+    chain.value = chainAfterManualMiss(chain.value)
+  }
+
   function resetChain() {
     chain.value = 0
   }
@@ -133,6 +138,7 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     canBuy,
     buy,
     rollBomb,
+    manualMiss,
     resetChain,
     reset,
   }
