@@ -224,6 +224,7 @@ function toggleUltra() {
       <div ref="pager" class="pager min-h-0 flex flex-1" @scroll.passive="onPagerScroll">
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-essential">
           <ShlagemonDetailStatBars :mon="mon" show-implants />
+          <ShlagemonDetailLineage :mon="mon" />
           <ShlagemonDetailEvolution :mon="mon" editable />
           <div v-if="mon.ultraUnlocked" class="flex items-center justify-between gap-3 border border-violet-500/40 rounded-xl bg-violet-500/10 px-3 py-2 text-sm">
             <span class="font-semibold">{{ t('components.shlagemon.Detail.ultraForm') }}</span>
@@ -239,7 +240,6 @@ function toggleUltra() {
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-story">
           <ShlagemonDetailHistory :mon="mon" />
-          <ShlagemonDetailLineage :mon="mon" />
           <p class="rounded-xl bg-gray-100 p-3 text-sm text-gray-600 italic dark:bg-white/5 dark:text-gray-300">
             {{ t(mon.base.description) }}
           </p>
