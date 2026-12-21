@@ -212,7 +212,7 @@ describe('multi exp store', () => {
     expect(store.ineligible).toHaveLength(0)
   })
 
-  it('refuse d\'ajouter un trop faible et chiffre les niveaux manquants', () => {
+  it('accepte un trop faible (inactif) et chiffre les niveaux manquants', () => {
     badges.arena40 = true
     populate(3)
     const store = useMultiExpStore()
@@ -223,8 +223,11 @@ describe('multi exp store', () => {
     dex.activeShlagemon = main
     expect(store.levelsToEligible(weak)).toBe(12)
     expect(store.levelsToEligible(ok)).toBe(0)
-    expect(store.add(weak.id)).toBe(false)
-    expect(store.add(ok.id)).toBe(true)
+    expect(store.add(weak.id)).toBe(true)
+    expect(store.status(weak)).toBe('tooLow')
+    expect(store.receivers).toEqual([])
+    dex.activeShlagemon = ok
+    expect(store.status(weak)).toBe('gains')
   })
 
   it('liste qui perd et qui retrouve l\'XP quand le principal change', () => {

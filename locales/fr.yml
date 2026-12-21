@@ -2883,6 +2883,10 @@ components:
         locked: XP bloquée, ne gagne rien
       rule: XP seulement à moins de {gap} niveaux sous le principal.
       ruleNow: (niv. {lvl} → min. niv. {min})
+      hideMaxLevel: Masquer niv. {n}
+      hideMaxRarity: Masquer rareté {n}
+      hiddenCount: '{count} masqué | {count} masqués'
+      allHidden: 'Tout est masqué : désactive un filtre'
     Badges:
       active: '{n} Shlagémon(s) avec le Multi-EXP actif'
       free: '{n} place(s) disponible(s)'
@@ -2904,7 +2908,7 @@ components:
       manage: Gérer la liste
       busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
       exhausted: 'Épuisé : ne peut pas rejoindre le Multi-EXP'
-      tooLow: 'Plus de {gap} niveaux sous ton principal : ne peut pas rejoindre le Multi-EXP'
+      tooLow: Inactif tant qu'il est à plus de {gap} niveaux sous ton principal, ou change de principal
     Hints:
       group: Lignée et évolution
       missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
@@ -4832,9 +4836,9 @@ components:
       maxed: Niveau maximal atteint.
       stepTitle: Prochaine étape
       stepOpen: 'Niveau {n} disponible : {price} Schlags purs.'
-      stepBlocked: 'Ceinture bloquée au niveau {n}'
-      stepBlockedText: 'Pour le niveau {next} : {need} Shlagémons maxés. Il t''en manque {missing}.'
-      maxedHint: '« Maxé » = niveau 200 et rareté 200. Tu en as {have}.'
+      stepBlocked: Ceinture bloquée au niveau {n}
+      stepBlockedText: "Pour le niveau {next} : {need} Shlagémons maxés. Il t'en manque {missing}."
+      maxedHint: « Maxé » = niveau 200 et rareté 200. Tu en as {have}.
       stepMax: Ceinture au maximum
       effect: Effet sur la Master Shlagéball
       without: Sans
@@ -4854,7 +4858,7 @@ components:
       tenacity: Ténacité
       tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi.
       specs: Spécialisation
-      specLocked: 'Il faut la ceinture niveau {n} (elle est au niveau {level}).'
+      specLocked: Il faut la ceinture niveau {n} (elle est au niveau {level}).
       specRank: Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.
       specRankMax: Rang maximal.
       specFree: Premier choix gratuit.
@@ -8863,9 +8867,9 @@ stores:
   lootBox:
     granted: 'Loot box à ouvrir : {tier}'
   ballShop:
-    labLocked: 'Le laboratoire n''est pas encore accessible, il vend la Master Shlagéball.'
-    noShop: 'Aucune boutique de balls près d''ici.'
-    blocked: 'Impossible d''aller à la boutique pour l''instant (combat, arène ou voyage en cours).'
+    labLocked: Le laboratoire n'est pas encore accessible, il vend la Master Shlagéball.
+    noShop: Aucune boutique de balls près d'ici.
+    blocked: Impossible d'aller à la boutique pour l'instant (combat, arène ou voyage en cours).
   notifications:
     travelBlocked: Impossible de voyager pour l'instant.
     action:
@@ -8880,11 +8884,11 @@ stores:
         boost: Régler les potions actives
         multiExp: Régler le Multi-EXP
     blocked:
-      fight: "Impossible pendant un combat de dresseur ou d'arène."
+      fight: Impossible pendant un combat de dresseur ou d'arène.
       travelling: Un voyage est déjà en cours.
       locked: Pas encore disponible.
-      zoneUnreachable: "Cette zone n'est pas encore débloquée."
-      gone: "Ce Shlagémon n'est plus là."
+      zoneUnreachable: Cette zone n'est pas encore débloquée.
+      gone: Ce Shlagémon n'est plus là.
   fatigue:
     exhausted: "{name} est épuisé : il frappe trois fois rien et ne reçoit plus d'XP. Un tour « Au Veau Couché » lui ferait du bien."
     rested: '{name} a bien dormi et reprend du service.'

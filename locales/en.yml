@@ -2876,6 +2876,10 @@ components:
         locked: XP locked, gains nothing
       rule: XP only within {gap} levels below the main.
       ruleNow: (lvl {lvl} → min. lvl {min})
+      hideMaxLevel: Hide lvl {n}
+      hideMaxRarity: Hide rarity {n}
+      hiddenCount: '{count} hidden | {count} hidden'
+      allHidden: 'Everything is hidden: turn a filter off'
     Badges:
       active: '{n} Shlagémon(s) with Multi-EXP active'
       free: '{n} free slot(s)'
@@ -2897,7 +2901,7 @@ components:
       manage: Manage the list
       busy: 'Busy: cannot join the Multi-EXP'
       exhausted: 'Exhausted: cannot join the Multi-EXP'
-      tooLow: 'Over {gap} levels below your main: cannot join the Multi-EXP'
+      tooLow: Inactive while over {gap} levels below your main, or change your main
     Hints:
       group: Line and evolution
       missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
@@ -4825,7 +4829,7 @@ components:
       maxed: Maximum level reached.
       stepTitle: Next step
       stepOpen: 'Level {n} available: {price} pure Schlags.'
-      stepBlocked: 'Belt blocked at level {n}'
+      stepBlocked: Belt blocked at level {n}
       stepBlockedText: 'For level {next}: {need} maxed Shlagemons. You are {missing} short.'
       maxedHint: '"Maxed" = level 200 and rarity 200. You have {have}.'
       stepMax: Belt at maximum
@@ -4847,7 +4851,7 @@ components:
       tenacity: Tenacity
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.
       specs: Specialization
-      specLocked: 'Needs belt level {n} (it is level {level}).'
+      specLocked: Needs belt level {n} (it is level {level}).
       specRank: Rank {rank} of 2. Rank 2 comes at level {n}.
       specRankMax: Maximum rank.
       specFree: First choice is free.
@@ -8863,9 +8867,9 @@ stores:
   lootBox:
     granted: 'Loot box to open: {tier}'
   ballShop:
-    labLocked: 'The laboratory isn''t open yet, it sells the Master Shlagéball.'
+    labLocked: The laboratory isn't open yet, it sells the Master Shlagéball.
     noShop: No ball shop nearby.
-    blocked: 'Can''t go to the shop right now (fight, arena or trip in progress).'
+    blocked: Can't go to the shop right now (fight, arena or trip in progress).
   notifications:
     travelBlocked: Can't travel right now.
     action:

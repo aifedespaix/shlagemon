@@ -238,8 +238,13 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     return { loses, gains }
   }
 
+  /**
+   * Un trop faible peut être ajouté : il reste inactif (grisé) tant que l'écart
+   * dépasse 30 niveaux, et devient actif en changeant de principal. Occupés et
+   * épuisés restent refusés : des watchers les retireraient aussitôt.
+   */
   function add(id: string) {
-    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id) || isTired(id) || isTooLow(id))
+    if (!unlocked.value || isMember(id) || isFull.value || isBusy(id) || isTired(id))
       return false
     if (!dex.shlagemons.some(m => m.id === id))
       return false
@@ -264,7 +269,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   /** Retire `outId` de la liste et y met `inId` à sa place, en un seul geste. */
   function replace(outId: string, inId: string) {
-    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId) || isTired(inId) || isTooLow(inId))
+    if (!unlocked.value || !isMember(outId) || isMember(inId) || isBusy(inId) || isTired(inId))
       return false
     if (!dex.shlagemons.some(m => m.id === inId))
       return false

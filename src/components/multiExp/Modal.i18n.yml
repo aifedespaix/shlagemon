@@ -46,6 +46,10 @@ fr:
     tooLow: 'trop faible (plus de {gap} niveaux sous le principal)'
     exhausted: épuisé
     busy: occupé
+  hideMaxLevel: 'Masquer niv. {n}'
+  hideMaxRarity: 'Masquer rareté {n}'
+  hiddenCount: '{count} masqué | {count} masqués'
+  allHidden: 'Tout est masqué : désactive un filtre'
 en:
   locked: Beat the Village Paume arena to get the Multi-EXP. It shares your battle XP with a list of Shlagémons that grows with your feats.
   listTitle: Shlagémons sharing the XP
@@ -94,3 +98,7 @@ en:
     tooLow: 'too weak (over {gap} levels below the main)'
     exhausted: exhausted
     busy: busy
+  hideMaxLevel: 'Hide lvl {n}'
+  hideMaxRarity: 'Hide rarity {n}'
+  hiddenCount: '{count} hidden | {count} hidden'
+  allHidden: 'Everything is hidden: turn a filter off'

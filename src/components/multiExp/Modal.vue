@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_LEVEL, BASE_MAX_RARITY } from '~/constants/progression'
 import { getArena } from '~/data/arenas'
 import { multiExp as multiExpItem } from '~/data/items'
 import { toast } from '~/modules/toast'
@@ -67,8 +68,29 @@ const share = computed(() => Math.round(store.sharePercent * 10) / 10)
 
 /** Once the list is full, only current members can be picked (to remove them). */
 const disabledIds = computed(() => dex.shlagemons
-  .filter(m => m.busy || (store.isFull && !store.isMember(m.id)) || (!store.isMember(m.id) && store.isTooLow(m.id)))
+  .filter(m => m.busy || (store.isFull && !store.isMember(m.id)))
   .map(m => m.id))
+
+/** Masquer du sélecteur ceux qui ont déjà atteint le plafond (100, ou 200 après l'anomalie). */
+const anomaly = useAnomalyStore()
+const hideMaxLevel = useLocalStorage('multiExp.hideMaxLevel', false)
+const hideMaxRarity = useLocalStorage('multiExp.hideMaxRarity', false)
+const levelCap = computed(() => anomaly.active ? ANOMALY_MAX_LEVEL : BASE_MAX_LEVEL)
+const rarityCap = computed(() => anomaly.active ? ANOMALY_MAX_RARITY : BASE_MAX_RARITY)
+const candidates = computed(() => dex.shlagemons.filter(m => !store.isMember(m.id)))
+const maxLevelIds = computed(() => candidates.value.filter(m => m.lvl >= levelCap.value).map(m => m.id))
+const maxRarityIds = computed(() => candidates.value.filter(m => m.rarity >= rarityCap.value).map(m => m.id))
+/** Un membre de la liste ne disparaît jamais : on ne masque que les candidats. */
+const hiddenIds = computed(() => [
+  ...new Set([
+    ...(hideMaxLevel.value
+      ? maxLevelIds.value
+      : []),
+    ...(hideMaxRarity.value
+      ? maxRarityIds.value
+      : []),
+  ]),
+])
 
 function objectiveLabel(objective: typeof store.objectives[number]) {
   const arena = objective.arenaId
@@ -311,13 +333,45 @@ function onPick(mon: DexShlagemon) {
     :title="t('components.multiExp.Modal.pickerTitle', { count: store.members.length, slots: store.slots })"
     :selected-ids="memberIds"
     :disabled-ids="disabledIds"
+    :hidden-ids="hiddenIds"
+    :all-hidden-message="t('components.multiExp.Modal.allHidden')"
     :close-on-select="false"
     show-lineage
     @select="onPick"
-  />
+  >
+    <template #header>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" class="hide-chip" :class="{ 'is-on': hideMaxLevel }" :aria-pressed="hideMaxLevel" @click="hideMaxLevel = !hideMaxLevel">
+          <span :class="hideMaxLevel ? 'i-carbon:view-off' : 'i-carbon:view'" aria-hidden="true" />
+          {{ t('components.multiExp.Modal.hideMaxLevel', { n: levelCap }) }}
+          <span class="tabular-nums opacity-70">{{ maxLevelIds.length }}</span>
+        </button>
+        <button type="button" class="hide-chip" :class="{ 'is-on': hideMaxRarity }" :aria-pressed="hideMaxRarity" @click="hideMaxRarity = !hideMaxRarity">
+          <span :class="hideMaxRarity ? 'i-carbon:view-off' : 'i-carbon:view'" aria-hidden="true" />
+          {{ t('components.multiExp.Modal.hideMaxRarity', { n: rarityCap }) }}
+          <span class="tabular-nums opacity-70">{{ maxRarityIds.length }}</span>
+        </button>
+        <span v-if="hiddenIds.length" class="ml-auto opacity-70">{{ t('components.multiExp.Modal.hiddenCount', { count: hiddenIds.length }) }}</span>
+      </div>
+    </template>
+  </ShlagemonSelectModal>
 </template>
 
 <style scoped>
+.hide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid rgb(148 163 184);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-weight: 600;
+  background: transparent;
+}
+.hide-chip.is-on {
+  border-color: rgb(14 165 233);
+  background: rgb(14 165 233 / 0.15);
+}
 .clean {
   border: 1px solid rgb(180 83 9 / 0.4);
   background: rgb(217 119 6 / 0.1);

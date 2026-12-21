@@ -81,13 +81,6 @@ function openManage() {
       <span :class="[multiExpItem.icon]" class="text-xl" aria-hidden="true" />
       <span class="text-sm">{{ t('components.multiExp.DetailAction.exhausted') }}</span>
     </div>
-    <div v-else-if="store.isTooLow(mon.id)" class="flex flex-col gap-1 opacity-90">
-      <span class="flex items-center gap-2">
-        <span :class="[multiExpItem.icon]" class="text-xl opacity-60" aria-hidden="true" />
-        <span class="text-sm opacity-70">{{ t('components.multiExp.DetailAction.tooLow', { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}</span>
-      </span>
-      <MultiExpLevelGap :mon="mon" />
-    </div>
     <button
       v-else
       type="button"
@@ -102,9 +95,11 @@ function openManage() {
       <span class="flex flex-1 flex-col text-left leading-tight">
         <span class="font-semibold">{{ store.isFull ? t('components.multiExp.DetailAction.full') : t('components.multiExp.DetailAction.addShort') }}</span>
         <span class="text-xs opacity-75">{{ store.isFull ? t('components.multiExp.DetailAction.fullHint') : t('components.multiExp.DetailAction.slots', { n: store.slots - store.members.length }) }}</span>
+        <span v-if="store.isTooLow(mon.id)" class="text-xs opacity-75">{{ t('components.multiExp.DetailAction.tooLow', { gap: MULTI_EXP_MAX_LEVEL_GAP }) }}</span>
       </span>
       <span v-if="store.isFull" class="i-carbon:arrows-horizontal" aria-hidden="true" />
     </button>
+    <MultiExpLevelGap v-if="!isMember && !mon.busy && !store.isTired(mon.id)" :mon="mon" />
     <div v-if="isMember && hasHints" class="lineage">
       <span class="lineage-label">{{ t('components.multiExp.DetailAction.lineage') }}</span>
       <MultiExpHints :mon="mon" />

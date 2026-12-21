@@ -181,6 +181,7 @@ declare global {
   const unrefElement: typeof import('@vueuse/core').unrefElement
   const until: typeof import('@vueuse/core').until
   const useAccessibilityStore: typeof import('./stores/accessibility').useAccessibilityStore
+  const useAchievementFocusStore: typeof import('./stores/achievementFocus').useAchievementFocusStore
   const useAchievementsFilterStore: typeof import('./stores/achievementsFilter').useAchievementsFilterStore
   const useAchievementsStore: typeof import('./stores/achievements').useAchievementsStore
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
@@ -228,6 +229,7 @@ declare global {
   const useBattleship: typeof import('./composables/useBattleship').useBattleship
   const useBeltModal: typeof import('./composables/useBeltModal').useBeltModal
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
+  const useBoostModalStore: typeof import('./stores/boostModal').useBoostModalStore
   const useBreakpoints: typeof import('@vueuse/core').useBreakpoints
   const useBreedingEggs: typeof import('./composables/useBreedingEggs').useBreedingEggs
   const useBreedingStore: typeof import('./stores/breeding').useBreedingStore
@@ -918,6 +920,7 @@ declare module 'vue' {
     readonly unrefElement: UnwrapRef<typeof import('@vueuse/core')['unrefElement']>
     readonly until: UnwrapRef<typeof import('@vueuse/core')['until']>
     readonly useAccessibilityStore: UnwrapRef<typeof import('./stores/accessibility')['useAccessibilityStore']>
+    readonly useAchievementFocusStore: UnwrapRef<typeof import('./stores/achievementFocus')['useAchievementFocusStore']>
     readonly useAchievementsFilterStore: UnwrapRef<typeof import('./stores/achievementsFilter')['useAchievementsFilterStore']>
     readonly useAchievementsStore: UnwrapRef<typeof import('./stores/achievements')['useAchievementsStore']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
@@ -965,6 +968,7 @@ declare module 'vue' {
     readonly useBattleship: UnwrapRef<typeof import('./composables/useBattleship')['useBattleship']>
     readonly useBeltModal: UnwrapRef<typeof import('./composables/useBeltModal')['useBeltModal']>
     readonly useBluetooth: UnwrapRef<typeof import('@vueuse/core')['useBluetooth']>
+    readonly useBoostModalStore: UnwrapRef<typeof import('./stores/boostModal')['useBoostModalStore']>
     readonly useBreakpoints: UnwrapRef<typeof import('@vueuse/core')['useBreakpoints']>
     readonly useBreedingEggs: UnwrapRef<typeof import('./composables/useBreedingEggs')['useBreedingEggs']>
     readonly useBreedingStore: UnwrapRef<typeof import('./stores/breeding')['useBreedingStore']>

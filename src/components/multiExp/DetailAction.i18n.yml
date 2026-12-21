@@ -16,7 +16,7 @@ fr:
   manage: Gérer la liste
   busy: 'Occupé : ne peut pas rejoindre le Multi-EXP'
   exhausted: 'Épuisé : ne peut pas rejoindre le Multi-EXP'
-  tooLow: 'Plus de {gap} niveaux sous ton principal : ne peut pas rejoindre le Multi-EXP'
+  tooLow: 'Inactif tant qu''il est à plus de {gap} niveaux sous ton principal, ou change de principal'
 en:
   member: In the Multi-EXP
   lineage: Lineage
@@ -35,4 +35,4 @@ en:
   manage: Manage the list
   busy: 'Busy: cannot join the Multi-EXP'
   exhausted: 'Exhausted: cannot join the Multi-EXP'
-  tooLow: 'Over {gap} levels below your main: cannot join the Multi-EXP'
+  tooLow: 'Inactive while over {gap} levels below your main, or change your main'
