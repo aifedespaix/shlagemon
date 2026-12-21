@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, passiveGain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 const maxed = {
   cadence: 10,
@@ -59,5 +59,11 @@ describe('autoShooter', () => {
       chain: 5,
       crit: 5,
     })).toBeGreaterThan(SURCHARGE_UNLOCK_INVESTED)
+  })
+
+  it('verse un gain passif seulement une fois tout maxé', () => {
+    expect(passiveGain({ ...maxed, crit: 9 })).toBe(0)
+    expect(passiveGain(maxed)).toBeGreaterThan(100)
+    expect(passiveGain(maxed)).toBeLessThan(140)
   })
 })

@@ -4296,6 +4296,8 @@ components:
       surchargeWait: Overload {s}s
       surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'
       surchargeLocked: 'At {n} SP invested: a giant bomb on demand.'
+      passive: 'Maxed shooter: it pays about {n} SP/min even outside the lab (50% of its rate), every 10 seconds, while the game is open.'
+      passiveLocked: Once all five tracks are at level 10, the shooter keeps paying half its rate outside the lab.
   achievement:
     Item:
       claim: +{n}

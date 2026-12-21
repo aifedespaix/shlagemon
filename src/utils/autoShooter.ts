@@ -157,3 +157,15 @@ export const SURCHARGE_COOLDOWN_MS = 5 * 60_000
 /** Astéroïdes visés (touche toujours) et multiplicateur du gain. */
 export const SURCHARGE_COUNT = 12
 export const SURCHARGE_POWER = 3
+
+/** Tireur maxé : il continue hors du labo, sans chaîne à tenir, à cette part du rythme du labo. */
+export const PASSIVE_SHARE = 0.5
+/** Délai entre deux versements passifs. */
+export const PASSIVE_INTERVAL_MS = 10_000
+
+/** Schlags purs versés à chaque échéance passive (0 tant que tout n'est pas maxé). */
+export function passiveGain(levels: AutoLevels): number {
+  if (!AUTO_TRACK_IDS.every(id => levels[id] >= AUTO_MAX_LEVEL))
+    return 0
+  return Math.round(expectedPerMinute(levels) * PASSIVE_SHARE * (PASSIVE_INTERVAL_MS / 60_000))
+}

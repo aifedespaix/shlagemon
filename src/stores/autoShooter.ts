@@ -1,6 +1,6 @@
 import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
 import { defineStore } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, PASSIVE_INTERVAL_MS, passiveGain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
 
 export interface AutoBombResult {
   hit: boolean
@@ -69,6 +69,21 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     }
   }
 
+  /** Le champ d'astéroïdes est ouvert : le tireur tire pour de vrai, pas de versement passif. */
+  const labOpen = ref(false)
+  const passivePerMinute = computed(() => passiveGain(levels.value) * (60_000 / PASSIVE_INTERVAL_MS))
+
+  if (!import.meta.env.SSR) {
+    // Tireur maxé : hors du labo, il verse sa part toutes les 10 s (jeu ouvert seulement).
+    useIntervalFn(() => {
+      if (!enabled.value || labOpen.value)
+        return
+      const gain = passiveGain(levels.value)
+      if (gain > 0)
+        game.addShlagpur(gain)
+    }, PASSIVE_INTERVAL_MS)
+  }
+
   const surchargeUnlocked = computed(() => invested.value >= SURCHARGE_UNLOCK_INVESTED)
 
   function surchargeRemainingMs(now: number): number {
@@ -104,6 +119,8 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     enabled,
     chain,
     lastGain,
+    labOpen,
+    passivePerMinute,
     surchargeReadyAt,
     surchargeUnlocked,
     surchargeRemainingMs,

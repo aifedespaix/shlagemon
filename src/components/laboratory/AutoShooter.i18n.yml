@@ -1,6 +1,8 @@
 fr:
   title: Tireur automatique
   button: Tireur
+  passive: 'Tireur maxé : il verse environ {n} SP/min même hors du labo (50 % du rythme), toutes les 10 secondes, jeu ouvert.'
+  passiveLocked: Une fois les cinq pistes au niveau 10, le tireur continue à verser la moitié de son rythme hors du labo.
   surcharge: Surcharge
   surchargeWait: 'Surcharge {s} s'
   surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
@@ -41,6 +43,8 @@ fr:
 en:
   title: Auto shooter
   button: Shooter
+  passive: 'Maxed shooter: it pays about {n} SP/min even outside the lab (50% of its rate), every 10 seconds, while the game is open.'
+  passiveLocked: Once all five tracks are at level 10, the shooter keeps paying half its rate outside the lab.
   surcharge: Overload
   surchargeWait: 'Overload {s}s'
   surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'

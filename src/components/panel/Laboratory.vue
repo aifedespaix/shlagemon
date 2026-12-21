@@ -174,6 +174,11 @@ const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
 }, 200, { immediate: false })
 
 /** Le tireur automatique tire quand le champ d'astéroïdes est ouvert, pas pendant une vague. */
+const autoShooterLabOpen = computed(() => isUnlocked.value && hasStarted.value)
+watch(autoShooterLabOpen, open => (autoShooter.labOpen = open), { immediate: true })
+onBeforeUnmount(() => {
+  autoShooter.labOpen = false
+})
 const autoShooterActive = computed(() => isInteractive.value && autoShooter.enabled && !wave.active.value)
 const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
 

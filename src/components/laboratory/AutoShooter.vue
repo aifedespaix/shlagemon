@@ -162,6 +162,9 @@ const paybackHours = computed(() => {
         {{ shooter.surchargeUnlocked ? t(`${k}.surchargeHint`) : t(`${k}.surchargeLocked`, { n: fmt(SURCHARGE_UNLOCK_INVESTED) }) }}
       </p>
       <p class="text-xs opacity-70">
+        {{ shooter.passivePerMinute > 0 ? t(`${k}.passive`, { n: fmt(Math.round(shooter.passivePerMinute)) }) : t(`${k}.passiveLocked`) }}
+      </p>
+      <p class="text-xs opacity-70">
         {{ t(`${k}.rules`) }}
       </p>
     </div>

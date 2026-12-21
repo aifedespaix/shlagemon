@@ -4303,6 +4303,8 @@ components:
       surchargeWait: Surcharge {s} s
       surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
       surchargeLocked: 'À {n} SP investis : une bombe géante à la demande.'
+      passive: 'Tireur maxé : il verse environ {n} SP/min même hors du labo (50 % du rythme), toutes les 10 secondes, jeu ouvert.'
+      passiveLocked: Une fois les cinq pistes au niveau 10, le tireur continue à verser la moitié de son rythme hors du labo.
   achievement:
     Item:
       claim: +{n}
