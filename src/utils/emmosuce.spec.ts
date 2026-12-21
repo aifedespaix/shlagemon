@@ -56,6 +56,17 @@ describe('emmosuce', () => {
     expect(c.filter(s => s.lockedUntil === null)).toHaveLength(8)
   })
 
+  it('l\'étal ne plante jamais quand il n\'y a aucun objet commun (paliers sup. possédés) ni aucun objet', () => {
+    const pricey = items.filter(i => (i.price ?? 0) >= 1000)
+    expect(pricey.length).toBeGreaterThan(0)
+    for (let h = 0; h < 200; h++) {
+      const shelf = buildShelf(h, 2, pricey)
+      expect(shelf).toHaveLength(8)
+      expect(shelf.every(s => pricey.some(i => i.id === s.itemId))).toBe(true)
+    }
+    expect(buildShelf(1, 2, [])).toEqual([])
+  })
+
   it('la remise reste dans la fourchette du niveau et sous 60 %', () => {
     for (let lvl = 0; lvl < 5; lvl++) {
       for (let h = 0; h < 40; h++) {

@@ -2043,6 +2043,10 @@ components:
       intro: Oh, you're here. Yeah, this is my place. The TV's been on since... I don't know. There are {seats} seats on the couch. Park your Shlagémon there, tell me how long they stay, and go live your life. They're fine.
       cta: Come in
       outro: Come back any time. The TV will be here. It's always here.
+    Activity:
+      crashTitle: Oops, this place crashed
+      crashText: Something went wrong on this screen. Your game is safe, go back and try again.
+      crashBack: Back
   settings:
     AccessibilityTab:
       autoHide:

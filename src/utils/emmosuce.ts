@@ -209,7 +209,8 @@ function pickRarity(weights: readonly number[], r: number): EmmRarity {
 
 /**
  * Étal de l'heure : même résultat pour une heure donnée, quel que soit le moment du calcul.
- * Si une rareté n'a aucun objet, on descend à la rareté inférieure.
+ * Si une rareté n'a aucun objet, on descend à la rareté inférieure, puis on remonte
+ * si plus rien n'existe en dessous ; sans aucun objet à vendre, l'étal est vide.
  */
 export function buildShelf(hour: number, level: number, catalog: readonly Item[]): ShelfSlot[] {
   const byRarity: Item[][] = [[], [], [], []]
@@ -227,7 +228,12 @@ export function buildShelf(hour: number, level: number, catalog: readonly Item[]
     let rarity = pickRarity(EMM_SLOT_WEIGHTS[k], rr)
     while (rarity > 0 && byRarity[rarity].length === 0)
       rarity = (rarity - 1) as EmmRarity
+    // Plus rien en dessous (le joueur a tous les paliers supérieurs, les communs sont écartés) : on remonte.
+    while (rarity < byRarity.length - 1 && byRarity[rarity].length === 0)
+      rarity = (rarity + 1) as EmmRarity
     const pool = byRarity[rarity]
+    if (pool.length === 0)
+      return []
     const item = pool[Math.floor(pr * pool.length)]
     const qty = 1 + Math.floor(qr * QTY_MAX[rarity])
     const discount = Math.round(lo + u * (hi - lo))

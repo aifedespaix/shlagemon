@@ -1,0 +1,8 @@
+fr:
+  crashTitle: Oups, ce lieu a planté
+  crashText: Quelque chose s'est mal passé dans cet écran. Ta partie est intacte, retourne au village et réessaie.
+  crashBack: Retour
+en:
+  crashTitle: Oops, this place crashed
+  crashText: Something went wrong on this screen. Your game is safe, go back and try again.
+  crashBack: Back
