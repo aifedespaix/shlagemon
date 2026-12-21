@@ -22,7 +22,7 @@ import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, autoAsteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 
