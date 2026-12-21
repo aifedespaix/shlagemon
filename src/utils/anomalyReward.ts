@@ -8,9 +8,25 @@ export const SHLAGPUR_MIN_LEVEL = 100
 /** Multiplicateur de la capture par rapport à la victoire. */
 export const SHLAGPUR_CAPTURE_FACTOR = 6
 
+/** Schlags purs d'une victoire sur un 200/200 (le plafond de la courbe). */
+export const SHLAGPUR_KILL_MAX = 40
+
 /**
- * Schlags purs gagnés en battant un Shlagémon d'anomalie : de 1 (niveau 100)
- * à 8 (200/200), selon le produit niveau × rareté.
+ * Raideur de la courbe : la récompense est divisée par e tous les
+ * `SHLAGPUR_LEVEL_DECAY` niveaux sous le 200. 199 vaut ≈ 93 %, 190 ≈ 49 %,
+ * 180 ≈ 24 %, 170 ≈ 12 %.
+ */
+export const SHLAGPUR_LEVEL_DECAY = 14
+
+/** Part de la récompense maximale due au seul niveau (1 à 200, exponentielle). */
+export function shlagpurLevelFactor(lvl: number): number {
+  return Math.exp(-(ANOMALY_MAX_LEVEL - Math.min(lvl, ANOMALY_MAX_LEVEL)) / SHLAGPUR_LEVEL_DECAY)
+}
+
+/**
+ * Schlags purs gagnés en battant un Shlagémon d'anomalie : de 1 (niveau 100
+ * à 150) jusqu'à 40 (200/200). Le niveau compte de façon exponentielle, la
+ * rareté de façon linéaire, pour obliger à posséder des Shlagémons forts.
  *
  * @param lvl - Niveau de l'ennemi.
  * @param rarity - Rareté de l'ennemi.
@@ -20,7 +36,7 @@ export const SHLAGPUR_CAPTURE_FACTOR = 6
 export function shlagpurForKill(lvl: number, rarity: number, bonusPct = 0, fachHour = false, ultra = false): number {
   if (lvl < SHLAGPUR_MIN_LEVEL)
     return 0
-  const raw = Math.max(1, Math.round(8 * (lvl / ANOMALY_MAX_LEVEL) * (rarity / ANOMALY_MAX_RARITY)))
+  const raw = Math.max(1, Math.round(SHLAGPUR_KILL_MAX * shlagpurLevelFactor(lvl) * (rarity / ANOMALY_MAX_RARITY)))
   return Math.max(1, Math.round(raw * (1 + bonusPct / 100) * (fachHour ? FACH_HOUR_MULTIPLIER : 1) * (ultra ? ULTRA_SHLAGPUR_FACTOR : 1)))
 }
 
@@ -33,9 +49,9 @@ export function shlagpurForCapture(lvl: number, rarity: number, bonusPct = 0, fa
 }
 
 /**
- * Schlags purs moyens d'un combat sauvage d'anomalie (niveaux 1-200, moitié
- * ciblés sur le joueur, 0 sous le niveau 100) : environ 3, Fach'Hour et
- * embuscades comprises. Sert d'étalon aux dresseurs.
+ * Étalon des dresseurs : valeur historique d'un combat sauvage (≈ 3), volontairement
+ * non indexée sur la courbe exponentielle des sauvages pour ne pas gonfler les
+ * récompenses de dresseurs et de rois.
  */
 export const WILD_AVG_SHLAGPUR = 3
 /** Combats sauvages valus par Shlagémon d'un dresseur ordinaire (100 au minimum). */

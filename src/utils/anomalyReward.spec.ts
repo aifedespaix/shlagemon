@@ -7,22 +7,27 @@ describe('anomalyReward', () => {
     expect(shlagpurForCapture(50, 150)).toBe(0)
   })
 
-  it('va de 1 à 8 par victoire jusqu\'à 200/200', () => {
-    expect(shlagpurForKill(100, 100)).toBe(2)
-    expect(shlagpurForKill(200, 200)).toBe(8)
+  it('monte exponentiellement avec le niveau jusqu\'à 40 à 200/200', () => {
+    expect(shlagpurForKill(100, 100)).toBe(1)
+    expect(shlagpurForKill(150, 200)).toBe(1)
+    expect(shlagpurForKill(200, 200)).toBe(40)
+    expect(shlagpurForKill(199, 200)).toBe(37)
+    expect(shlagpurForKill(190, 200)).toBe(20)
+    expect(shlagpurForKill(170, 200)).toBe(5)
+    expect(shlagpurForKill(200, 100)).toBe(20)
   })
 
   it('la capture vaut six victoires et le bonus de Résistance s\'applique', () => {
-    expect(shlagpurForCapture(200, 200)).toBe(48)
-    expect(shlagpurForKill(200, 200, 25)).toBe(10)
+    expect(shlagpurForCapture(200, 200)).toBe(240)
+    expect(shlagpurForKill(200, 200, 25)).toBe(50)
   })
 
   it('double pendant la Fach\'Hour', () => {
-    expect(shlagpurForKill(200, 200, 0, true)).toBe(16)
+    expect(shlagpurForKill(200, 200, 0, true)).toBe(80)
   })
 
   it('un ultra shiny rapporte cinq fois plus', () => {
-    expect(shlagpurForKill(200, 200, 0, false, true)).toBe(40)
+    expect(shlagpurForKill(200, 200, 0, false, true)).toBe(200)
   })
 
   it('un dresseur vaut au moins 100 combats sauvages, un roi au moins 300', () => {

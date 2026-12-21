@@ -108,3 +108,19 @@ describe('buildLootPool', () => {
     }
   })
 })
+
+describe('master Shlagéballs en anomalie', () => {
+  const master = (r: 0 | 1 | 2 | 3, c: LootContext) =>
+    buildLootPool(r, c).filter(e => e.kind === 'item' && e.ids.includes('master-shlag' as never))
+
+  it('n\'en ajoute pas hors anomalie, et en donne plus à chaque rareté ensuite', () => {
+    expect(master(1, ctx())).toHaveLength(0)
+    const qty = ([1, 2, 3] as const).map((r) => {
+      const entries = master(r, ctx({ anomaly: true }))
+      expect(entries).toHaveLength(1)
+      return (entries[0] as { qty: readonly [number, number] }).qty[1]
+    })
+    expect(qty[1]).toBeGreaterThan(qty[0])
+    expect(qty[2]).toBeGreaterThan(qty[1])
+  })
+})

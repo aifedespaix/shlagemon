@@ -113,6 +113,28 @@ export const treasures: Record<LootRarity, readonly TreasureSlot[]> = {
 }
 
 /**
+ * Master Shlagéballs ajoutées aux boîtes une fois l'anomalie ouverte : c'est
+ * la seule balle qui capture au-delà du niveau 150, donc la ressource qui
+ * manque le plus. Elles remplacent l'unique Master du palier légendaire
+ * (`treasures[3]`) et montent avec la rareté du cadeau.
+ */
+export const anomalyMasterBalls: Record<LootRarity, { readonly qty: readonly [number, number], readonly weight: number } | null> = {
+  0: null,
+  1: {
+    qty: [1, 2],
+    weight: 1.5,
+  },
+  2: {
+    qty: [3, 5],
+    weight: 2,
+  },
+  3: {
+    qty: [6, 10],
+    weight: 2.5,
+  },
+}
+
+/**
  * Monnaies : jamais un nombre fixe, toujours un nombre d'« unités de jeu » du
  * joueur (voir `utils/lootEconomy.ts`).
  * - `wins`     : victoires en zone sauvage la plus haute accessible (shlagidolar) ;
