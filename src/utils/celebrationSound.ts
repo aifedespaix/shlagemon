@@ -43,69 +43,31 @@ export function tone(freq: number, at = 0, dur = 0.2, type: OscillatorType = 'si
   o.stop(t0 + dur + 0.05)
 }
 
-export function pulseTone(v: EvolutionVariant, i: number) {
-  tone(midi(v.root + v.scale[i % 5] + (i > 4
-    ? 12
-    : 0)), 0, 0.25, v.wave, v.gain)
+/** « Ton » de la montée : de plus en plus aigu et fort (k de 0 à 1), par paliers de gamme. */
+export function pulseTone(v: EvolutionVariant, i: number, k = 0) {
+  const note = v.root + 12 + v.scale[i % 5]! + Math.floor(i / 5) * 5
+  tone(midi(note), 0, 0.14, v.wave, v.gain * (0.9 + 1.8 * k))
 }
 
 export function burstSweep(v: EvolutionVariant) {
   tone(200, 0, 0.5, v.wave, 0.06, 900)
 }
 
-/** Arpège qui s'accélère et grimpe d'octave pendant le rassemblement des éclats. */
-export function gatherArp(v: EvolutionVariant, ms = 2600) {
-  const n = 18
-  let at = 0
+/** Course ascendante très rapide pendant le rassemblement, qui s'arrête net avant la révélation. */
+export function gatherArp(v: EvolutionVariant, ms = 1300) {
+  const n = 16
   for (let i = 0; i < n; i++) {
     const k = i / (n - 1)
-    const step = (ms / 1000) * (0.12 + 0.88 * (1 - k) ** 1.6) / (n * 0.45)
-    const f = midi(v.root + 12 + v.scale[i % 5] + Math.floor(i / 5) * 12 * 0.5)
-    tone(f, at, 0.22, v.wave, v.gain * (0.6 + 0.6 * k), v.glide
-      ? midi(v.root + 12 + v.scale[(i + 1) % 5])
-      : undefined)
-    at += Math.min(step, 0.3)
+    const at = (ms / 1000) * (1 - (1 - k) ** 1.5) * 0.95
+    const f = midi(v.root + 24 + v.scale[i % 5]! + Math.floor(i / 5) * 12)
+    tone(f, at, 0.12, v.wave, v.gain * (1.4 + 1.4 * k))
   }
-}
-
-/** Nappe qui monte pendant toute la montée en tension (volume et hauteur croissants). */
-export function riser(ms: number, v: EvolutionVariant) {
-  const audio = useAudioStore()
-  if (!audio.isSfxEnabled)
-    return
-  const a = context()
-  if (!a)
-    return
-  const dur = ms / 1000
-  const t0 = a.currentTime
-  const peak = 0.05 * audio.sfxVolume * 1.4
-  ;[
-    [
-      midi(v.root - 12),
-      midi(v.root + 12),
-    ],
-    [
-      midi(v.root - 5),
-      midi(v.root + 19),
-    ],
-  ].forEach(([from, to], i) => {
-    const o = a.createOscillator()
-    const g = a.createGain()
-    o.type = i ? 'triangle' : 'sawtooth'
-    o.frequency.setValueAtTime(from, t0)
-    o.frequency.exponentialRampToValueAtTime(to, t0 + dur)
-    g.gain.setValueAtTime(0.0001, t0)
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t0 + dur * 0.95)
-    g.gain.linearRampToValueAtTime(0.0001, t0 + dur + 0.05)
-    o.connect(g).connect(a.destination)
-    o.start(t0)
-    o.stop(t0 + dur + 0.1)
-  })
+  tone(midi(v.root + 12), 0, ms / 1000, 'sawtooth', 0.04, midi(v.root + 48))
 }
 
 /** Battement grave ; `k` (0 à 1) en augmente la force au fil de la montée. */
 export function heartbeat(k: number) {
-  tone(70, 0, 0.18, 'sine', 0.1 + 0.16 * k, 38)
+  tone(70, 0, 0.14, 'sine', 0.08 + 0.2 * k, 38)
 }
 
 export function revealChord(v: EvolutionVariant) {

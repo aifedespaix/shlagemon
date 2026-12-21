@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { burstSweep, expressJingle, gatherArp, heartbeat, pulseTone, revealChord, riser } from '~/utils/celebrationSound'
+import { burstSweep, expressJingle, gatherArp, heartbeat, pulseTone, revealChord } from '~/utils/celebrationSound'
 import { pickEvolutionVariant } from '~/utils/evolutionVariants'
 
 /**
@@ -33,7 +33,7 @@ const isExpress = computed(() => !!sc.value?.express && !reduced.value)
 const isStatic = computed(() => reduced.value)
 
 /** Durée de la montée en tension (ms). */
-const BUILD_MS = 6200
+const BUILD_MS = 5200
 
 let token = 0
 let skipResolve: (() => void) | null = null
@@ -127,41 +127,41 @@ async function play() {
       if (id === token)
         canSkip.value = true
     }, 2000)
-    // 1. Calme : le Shlagémon réagit, une nappe grave s'installe.
+    // 1. Calme : le Shlagémon réagit.
     heartbeat(0)
-    await wait(1400)
+    await wait(800)
     check(id)
 
-    // 2. Montée : pulsations de plus en plus rapides et de plus en plus fortes,
-    // la lueur gonfle, un riser monte sous le tout.
+    // 2. Montée : « ton ton ton » régulier, de plus en plus rapide, de plus en
+    // plus aigu et fort ; la lueur gonfle au même rythme.
     silhouette.value = true
-    riser(BUILD_MS + 400, variant)
     void anim(glow.value, [
       { opacity: 0 },
       { opacity: 1 },
     ], { duration: BUILD_MS, easing: 'ease-in' })
-    const t0 = performance.now()
-    let gap = 760
-    let i = 0
-    while (performance.now() - t0 < BUILD_MS) {
-      const k = Math.min(1, (performance.now() - t0) / BUILD_MS)
-      pulseTone(variant, i)
+    const gaps: number[] = []
+    for (let g = 520, sum = 0; sum < BUILD_MS; g = Math.max(105, g * 0.9)) {
+      gaps.push(g)
+      sum += g
+    }
+    for (let i = 0; i < gaps.length; i++) {
+      const gap = gaps[i]!
+      const k = i / (gaps.length - 1)
+      pulseTone(variant, i, k)
       heartbeat(k)
       void anim(sprite.value, [
         { transform: 'scale(1)' },
-        { transform: `scale(${1.1 + k * 0.28})` },
+        { transform: `scale(${1.08 + k * 0.22})` },
         { transform: 'scale(1)' },
       ], { duration: gap * 0.9 })
       void anim(ring.value, [
-        { opacity: 0.5 + k * 0.5, transform: 'scale(.9)' },
-        { opacity: 0, transform: `scale(${2 + k * 1.2})` },
+        { opacity: 0.4 + k * 0.6, transform: 'scale(.9)' },
+        { opacity: 0, transform: `scale(${1.8 + k})` },
       ], {
-        duration: Math.max(gap, 260),
+        duration: Math.max(gap * 1.4, 220),
       })
       await wait(gap)
       check(id)
-      gap = Math.max(120, gap * Math.sqrt(variant.tempo) ** 1.15)
-      i++
     }
 
     // 3. Explosion d'éclats, tourbillon, rassemblement sur le centre.
@@ -181,9 +181,9 @@ async function play() {
         { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px)` },
       ], { duration: 500, fill: 'forwards', easing: 'ease-out' })
     }
-    await wait(550)
+    await wait(350)
     check(id)
-    const GATHER_MS = 2600
+    const GATHER_MS = 1300
     particles.forEach((q, n) => {
       const a = n / count * Math.PI * 2 + Math.PI
       const c = variant.colors[n % 3]
@@ -196,7 +196,10 @@ async function play() {
       ], { duration: GATHER_MS, fill: 'forwards', easing: 'cubic-bezier(.5,0,.8,.4)' })
     })
     gatherArp(variant, GATHER_MS)
-    await wait(GATHER_MS + 50)
+    await wait(GATHER_MS)
+    check(id)
+    // Un temps de silence avant la révélation : l'effet waouh en ressort.
+    await wait(160)
     check(id)
 
     // 4. Révélation : blanc, onde de choc, nouvelle forme, accord final.
@@ -220,7 +223,7 @@ async function play() {
       { transform: 'scale(1)', filter: 'brightness(1)' },
     ], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)' })
     message.value = t('components.shlagemon.EvolutionScene.becomes', names)
-    await wait(1300)
+    await wait(900)
     done.value = true
   }
   catch {
