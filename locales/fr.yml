@@ -1743,6 +1743,13 @@ components:
         safe: Aucun point perdu sur un raté
       lock:
         release: Relâche pour tirer
+      relicMarker: TAURUS · {distance}
+      bonus:
+        nuke: Bombe nucléaire armée
+        hole: Mini trou noir armé
+        hint: Ton prochain tir le déclenche
+        nukeArmed: Bombe nucléaire armée ! Ton prochain tir balaye tout un côté du ciel
+        holeArmed: Mini trou noir armé ! Ton prochain tir aspire tout autour
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé

@@ -5,6 +5,10 @@ interface LaboratoryHudProps {
   ready?: boolean
   /** Le viseur est sur un astéroïde : le point central devient rouge. */
   onTarget?: boolean
+  /** Bonus armé pour le prochain tir. */
+  bonus?: 'nuke' | 'hole' | null
+  /** Taurus le plus proche : position écran (-1..1) et distance. */
+  relicMarker?: { x: number, y: number, distance: number } | null
   /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
   frenzySeconds?: number
   frenzyRatio?: number
@@ -38,6 +42,8 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   threshold: 0,
   ready: false,
   onTarget: false,
+  bonus: null,
+  relicMarker: null,
   frenzySeconds: 0,
   frenzyRatio: 0,
   frenzyHeld: false,
@@ -209,6 +215,28 @@ defineExpose({ updateAim })
         <circle v-if="lockLocked" cx="40" cy="40" r="5" fill="#4ade80" />
       </svg>
       <span v-if="lockLocked" class="rounded-full bg-slate-950/80 px-2 py-0.5 text-xs text-green-300 font-semibold">{{ t('components.panel.Laboratory.lock.release') }}</span>
+    </div>
+
+    <div
+      v-if="relicMarker"
+      class="pointer-events-none absolute h-16 w-16 border-2 border-fuchsia-400/90 rounded-md -translate-x-1/2 -translate-y-1/2 motion-safe:animate-pulse"
+      :style="{ left: `${(relicMarker.x + 1) * 50}%`, top: `${(1 - relicMarker.y) * 50}%` }"
+      aria-hidden="true"
+    >
+      <span class="absolute left-1/2 top-full mt-1 whitespace-nowrap rounded bg-fuchsia-950/80 px-1.5 py-0.5 text-[11px] text-fuchsia-200 font-bold tracking-widest uppercase -translate-x-1/2">
+        {{ t('components.panel.Laboratory.relicMarker', { distance: relicMarker.distance }) }}
+      </span>
+    </div>
+
+    <div
+      v-if="bonus"
+      class="absolute left-1/2 top-[11rem] flex flex-col items-center gap-0.5 text-center -translate-x-1/2"
+      aria-live="polite"
+    >
+      <span class="text-sm font-bold tracking-widest uppercase motion-safe:animate-pulse" :class="bonus === 'nuke' ? 'text-orange-300' : 'text-violet-300'">
+        {{ t(`components.panel.Laboratory.bonus.${bonus}`) }}
+      </span>
+      <span class="text-[11px] text-white/80">{{ t('components.panel.Laboratory.bonus.hint') }}</span>
     </div>
 
     <div

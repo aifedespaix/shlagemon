@@ -38,6 +38,13 @@ fr:
     bonus: 'Combo · Shlagpur ×{multiplier}'
   lock:
     release: Relâche pour tirer
+  relicMarker: 'TAURUS · {distance}'
+  bonus:
+    nuke: Bombe nucléaire armée
+    hole: Mini trou noir armé
+    hint: Ton prochain tir le déclenche
+    nukeArmed: Bombe nucléaire armée ! Ton prochain tir balaye tout un côté du ciel
+    holeArmed: Mini trou noir armé ! Ton prochain tir aspire tout autour
   frenzy:
     start: Tir frénétique ! Reste appuyé pour tirer en rafale
     hold: Reste appuyé pour tirer en rafale
@@ -129,6 +136,13 @@ en:
     bonus: 'Combo · ShlagPur ×{multiplier}'
   lock:
     release: Release to fire
+  relicMarker: 'TAURUS · {distance}'
+  bonus:
+    nuke: Nuclear bomb armed
+    hole: Mini black hole armed
+    hint: Your next shot triggers it
+    nukeArmed: Nuclear bomb armed! Your next shot sweeps a whole side of the sky
+    holeArmed: Mini black hole armed! Your next shot pulls everything in
   frenzy:
     start: Frenzy fire! Hold to fire in bursts
     hold: Hold to fire in bursts

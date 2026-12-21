@@ -1736,6 +1736,13 @@ components:
         safe: Misses cost nothing
       lock:
         release: Release to fire
+      relicMarker: TAURUS · {distance}
+      bonus:
+        nuke: Nuclear bomb armed
+        hole: Mini black hole armed
+        hint: Your next shot triggers it
+        nukeArmed: Nuclear bomb armed! Your next shot sweeps a whole side of the sky
+        holeArmed: Mini black hole armed! Your next shot pulls everything in
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

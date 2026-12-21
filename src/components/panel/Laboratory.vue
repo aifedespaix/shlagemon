@@ -256,6 +256,9 @@ let lastPointerType = 'mouse'
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 const frenzyLeft = ref(0)
 const frenzyCooldown = ref(0)
+/** Bonus armé pour le prochain tir : bombe nucléaire ou mini trou noir (un seul à la fois). */
+const bonus = ref<'nuke' | 'hole' | null>(null)
+const relicMarker = ref<{ x: number, y: number, distance: number } | null>(null)
 const frenzyHeld = ref(false)
 const holding = ref(false)
 const frenzyActive = computed(() => frenzyLeft.value > 0)
@@ -305,10 +308,12 @@ const chainClass = computed(() => {
 const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
 
 /** Verse le gain d'une bombe (auto ou surcharge) et la recherche passive correspondante. */
-function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: number }>, factor: number) {
-  audio.playLabSfx('labBoom', {
-    power: Math.min(4, 1 + kills.length * 0.4),
-  })
+function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: number }>, factor: number, quiet = false) {
+  if (!quiet) {
+    audio.playLabSfx('labBoom', {
+      power: Math.min(4, 1 + kills.length * 0.4),
+    })
+  }
   let gain = 0
   for (const kill of kills)
     gain += autoAsteroidReward(kill.type, AUTO_AVG_ASTEROID_REWARD)
@@ -657,6 +662,15 @@ function mountScene() {
   handle.setRelicSuppressed(signalClosed.value)
   sceneHandle = handle
   audio.startLabAmbience()
+  handle.onRelicMarker((marker) => {
+    const next = marker
+      ? { x: Math.round(marker.x * 500) / 500, y: Math.round(marker.y * 500) / 500, distance: marker.distance }
+      : null
+    const current = relicMarker.value
+    if (current && next && current.x === next.x && current.y === next.y && current.distance === next.distance)
+      return
+    relicMarker.value = next
+  })
   sceneCleanup = () => {
     audio.stopLabAmbience()
     handle.cleanup()
@@ -807,6 +821,42 @@ function onPointerLeave(event?: PointerEvent) {
 
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 
+function grantBonus() {
+  if (bonus.value)
+    return
+  bonus.value = Math.random() < 0.5
+    ? 'nuke'
+    : 'hole'
+  audio.playLabSfx('labPower')
+  toast.info(t(`components.panel.Laboratory.bonus.${bonus.value}Armed`), { category: 'shlagemon', level: 0 })
+}
+
+/** Tire le bonus armé à la place d'un tir normal. */
+function fireBonus(ndcX: number, ndcY: number) {
+  const kind = bonus.value
+  if (!kind || !sceneHandle)
+    return
+  bonus.value = null
+  const payBonus = (kills: Array<{ type: AsteroidType, rewardMultiplier: number }>) => {
+    if (kills.length)
+      payAutoKills(kills, 2, true)
+  }
+  if (kind === 'nuke') {
+    audio.playLabSfx('labNukeFire')
+    const { kills, side } = sceneHandle.nuke(ndcX, ndcY)
+    setTimeout(() => audio.playLabSfx('labNuke', { pan: side }), 350)
+    payBonus(kills)
+    return
+  }
+  audio.playLabSfx('labHoleStart')
+  sceneHandle.blackHole(ndcX, ndcY, (kills) => {
+    if (!kills.length)
+      return
+    audio.playLabSfx('labHoleEnd')
+    payBonus(kills)
+  })
+}
+
 function startFrenzy() {
   if (frenzyLeft.value > 0 || frenzyCooldown.value > 0)
     return
@@ -916,6 +966,10 @@ function onPointerDown(event: PointerEvent) {
 function fireManualShot(ndcX: number, ndcY: number) {
   if (!isInteractive.value || !sceneHandle)
     return
+  if (bonus.value) {
+    fireBonus(ndcX, ndcY)
+    return
+  }
   audio.playLabSfx('labShot', { pan: ndcX * 0.6 })
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (!result) {
@@ -958,8 +1012,15 @@ function fireManualShot(ndcX: number, ndcY: number) {
       tryAdvanceResearchProgress(researchGain(kill.type, multiplier), false)
     }
   }
-  if (kills.some(kill => kill.type === 'golden'))
-    startFrenzy()
+  if (kills.some(kill => kill.type === 'golden')) {
+    if (frenzyLeft.value <= 0 && frenzyCooldown.value <= 0)
+      startFrenzy()
+    else if (frenzyLeft.value <= 0)
+      grantBonus()
+  }
+  else if (relicHit && Math.random() < 0.5) {
+    grantBonus()
+  }
   wave.addKills(kills.length)
   const outcome = wave.tick()
   if (outcome) {
@@ -1543,6 +1604,8 @@ const ui = useUIStore()
             :ready="isResearchReady"
             :fights-off="laboratory.fightsDisabled"
             :on-target="aimOnTarget"
+            :bonus="bonus"
+            :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"
             :frenzy-held="frenzyHeld"

@@ -61,6 +61,29 @@ interface LaboratorySceneHandle {
   nearest: (ndcX: number, ndcY: number, radius: number) => { x: number, y: number, type: AsteroidType } | null
   /** `avoid` : point visé (coordonnées normalisées), les astéroïdes proches de ce point sont épargnés. */
   autoBomb: (count: number, avoid?: { x: number, y: number } | null) => Array<{ type: AsteroidType, rewardMultiplier: number }>
+  /** Reçoit à chaque image la position écran (-1..1) et la distance du Taurus le plus proche, ou null. */
+  onRelicMarker: (listener: ((marker: LaboratoryRelicMarker | null) => void) | null) => void
+  /** Bombe nucléaire : souffle autour de la visée puis onde vers le côté le plus étoilé du ciel. */
+  nuke: (ndcX: number, ndcY: number) => LaboratoryNukeResult
+  /** Mini trou noir à la visée : aspire les astéroïdes puis s'effondre ; `onEnd` reçoit les victimes. */
+  blackHole: (ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void) => void
+}
+
+export interface LaboratoryKill {
+  type: AsteroidType
+  rewardMultiplier: number
+}
+
+export interface LaboratoryRelicMarker {
+  x: number
+  y: number
+  distance: number
+}
+
+export interface LaboratoryNukeResult {
+  kills: LaboratoryKill[]
+  /** Côté balayé par l'onde : -1 gauche, 1 droite. */
+  side: -1 | 1
 }
 
 export type AsteroidType = 'rock' | 'relic' | 'golden' | 'volatile'
@@ -406,6 +429,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     explosionGeometry.dispose()
   })
   const explosions: ExplosionEffect[] = []
+  /** Effets de scène propres aux bonus (onde nucléaire, trou noir) : `update` renvoie faux une fois terminé. */
+  interface SceneFx {
+    update: (delta: number) => boolean
+    dispose: () => void
+  }
+  const fxList: SceneFx[] = []
+  let relicMarkerListener: ((marker: LaboratoryRelicMarker | null) => void) | null = null
+  const markerProjected = new THREE.Vector3()
 
   const prefersReducedMotionQuery = typeof window !== 'undefined' && 'matchMedia' in window
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -817,6 +848,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       }
     }
 
+    for (let i = fxList.length - 1; i >= 0; i--) {
+      if (!fxList[i].update(delta)) {
+        fxList[i].dispose()
+        fxList.splice(i, 1)
+      }
+    }
+    publishRelicMarker()
+
     composer.render()
     animationFrame = requestAnimationFrame(animate)
   }
@@ -948,7 +987,300 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return kills
   }
 
+  /** Seul le Taurus le plus proche est repéré, le suivant l'est une fois celui-ci tiré. */
+  function publishRelicMarker() {
+    if (!relicMarkerListener)
+      return
+    let best: PlanetBody | null = null
+    for (const body of planets) {
+      const z = body.group.position.z
+      if (body.type !== 'relic' || z >= -8 || z < -420)
+        continue
+      if (!best || z > best.group.position.z)
+        best = body
+    }
+    if (!best) {
+      relicMarkerListener(null)
+      return
+    }
+    markerProjected.copy(best.group.position).project(camera)
+    relicMarkerListener({
+      x: markerProjected.x,
+      y: markerProjected.y,
+      distance: Math.round(-best.group.position.z),
+    })
+  }
+
+  function onRelicMarker(listener: ((marker: LaboratoryRelicMarker | null) => void) | null) {
+    relicMarkerListener = listener
+    if (!listener)
+      return
+    publishRelicMarker()
+  }
+
+  function makeRaysTexture(): THREE.CanvasTexture {
+    const c = document.createElement('canvas')
+    c.width = 512
+    c.height = 512
+    const g = c.getContext('2d')!
+    const glow = g.createRadialGradient(256, 256, 0, 256, 256, 256)
+    glow.addColorStop(0, 'rgba(255,255,255,1)')
+    glow.addColorStop(0.18, 'rgba(255,220,150,0.8)')
+    glow.addColorStop(0.5, 'rgba(255,120,40,0.18)')
+    glow.addColorStop(1, 'rgba(255,80,0,0)')
+    g.fillStyle = glow
+    g.fillRect(0, 0, 512, 512)
+    g.translate(256, 256)
+    for (let i = 0; i < 36; i++) {
+      g.rotate((Math.PI * 2) / 36)
+      const length = 130 + Math.random() * 126
+      const ray = g.createLinearGradient(0, 0, length, 0)
+      ray.addColorStop(0, 'rgba(255,240,200,0.9)')
+      ray.addColorStop(1, 'rgba(255,140,40,0)')
+      g.fillStyle = ray
+      g.beginPath()
+      g.moveTo(0, -2)
+      g.lineTo(length, 0)
+      g.lineTo(0, 2)
+      g.fill()
+    }
+    return new THREE.CanvasTexture(c)
+  }
+
+  /** Côté (gauche/droite) où la voie lactée est la plus lumineuse dans le champ de vision. */
+  function galacticSide(): -1 | 1 {
+    const canvas = skyTexture.image as HTMLCanvasElement
+    const g = canvas.getContext('2d')
+    if (!g) {
+      return Math.random() < 0.5
+        ? -1
+        : 1
+    }
+    const inverse = new THREE.Quaternion().setFromEuler(skyMesh.rotation).invert()
+    const direction = new THREE.Vector3()
+    const score = { '-1': 0, '1': 0 }
+    for (const side of [-1, 1] as const) {
+      for (let i = 0; i < 16; i++) {
+        for (let j = -1; j <= 1; j++) {
+          const angle = 0.2 + (i / 16) * 0.9
+          direction.set(side * Math.sin(angle), j * 0.25, -Math.cos(angle)).normalize().applyQuaternion(inverse)
+          const u = ((Math.atan2(direction.z, -direction.x) / (Math.PI * 2)) + 1) % 1
+          const v = Math.acos(THREE.MathUtils.clamp(direction.y, -1, 1)) / Math.PI
+          const [r, gr, b] = g.getImageData(Math.floor(u * (canvas.width - 1)), Math.floor(v * (canvas.height - 1)), 1, 1).data
+          score[side] += r + gr + b
+        }
+      }
+    }
+    return score[1] >= score[-1]
+      ? 1
+      : -1
+  }
+
+  function visibleTargets(): PlanetBody[] {
+    return planets.filter(p => isAutoTarget(p.type) && p.group.position.z < -4 && p.group.position.z > -260)
+  }
+
+  function nuke(ndcX: number, ndcY: number): LaboratoryNukeResult {
+    const side = galacticSide()
+    pointer.set(ndcX, ndcY)
+    raycaster.setFromCamera(pointer, camera)
+    spawnLaser(raycaster.ray.at(60, new THREE.Vector3()))
+    const kills: LaboratoryKill[] = []
+    const origin = new THREE.Vector3(ndcX, ndcY, 0)
+    const bodyPoint = new THREE.Vector3()
+    const pending: Array<{ body: PlanetBody, delay: number }> = []
+    for (const body of visibleTargets()) {
+      bodyPoint.copy(body.group.position).project(camera)
+      const dx = (bodyPoint.x - origin.x) * side
+      const inBand = Math.abs(bodyPoint.y - origin.y) < 0.55 && dx > -0.2
+      const inBlast = Math.hypot((bodyPoint.x - origin.x) * camera.aspect, bodyPoint.y - origin.y) < 0.45
+      if (!inBand && !inBlast)
+        continue
+      kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
+      pending.push({ body, delay: Math.max(0, dx) * 0.55 })
+    }
+
+    const group = new THREE.Group()
+    group.position.set(0, 0, -70)
+    camera.add(group)
+    const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 70
+    const halfWidth = halfHeight * camera.aspect
+    group.position.x = ndcX * halfWidth
+    group.position.y = ndcY * halfHeight
+    const raysTexture = makeRaysTexture()
+    const materials: THREE.Material[] = []
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: raysTexture,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+      fog: false,
+    }))
+    sprite.material.toneMapped = false
+    materials.push(sprite.material)
+    group.add(sprite)
+    const ringGeometry = new THREE.RingGeometry(0.92, 1, 64)
+    const rings = [0, 1, 2].map((index) => {
+      const material = new THREE.MeshBasicMaterial({
+        color: index === 0
+          ? 0xFFFFFF
+          : 0xFFAA55,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        fog: false,
+      })
+      material.toneMapped = false
+      materials.push(material)
+      const mesh = new THREE.Mesh(ringGeometry, material)
+      group.add(mesh)
+      return mesh
+    })
+    const waveMaterial = new THREE.MeshBasicMaterial({
+      color: 0xFFC27A,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    })
+    waveMaterial.toneMapped = false
+    materials.push(waveMaterial)
+    const waveGeometry = new THREE.PlaneGeometry(1, 1)
+    const wave = new THREE.Mesh(waveGeometry, waveMaterial)
+    wave.scale.set(halfWidth * 0.06, halfHeight * 1.1, 1)
+    group.add(wave)
+
+    let age = 0
+    const duration = motionAnimationsEnabled ? 1.8 : 0.6
+    fxList.push({
+      update(delta) {
+        age += delta
+        const t = Math.min(1, age / duration)
+        sprite.scale.setScalar(halfHeight * (0.4 + t * 2.4))
+        sprite.material.opacity = Math.max(0, 1 - t * t)
+        rings.forEach((ring, index) => {
+          const local = Math.min(1, Math.max(0, (age - index * 0.18) / duration))
+          ring.scale.setScalar(halfHeight * (0.1 + local * 2.2))
+          ;(ring.material as THREE.MeshBasicMaterial).opacity = (1 - local) * 0.9
+        })
+        const reach = halfWidth * 2.2 * t
+        wave.position.x = side * reach * 0.5
+        wave.scale.x = Math.max(halfWidth * 0.06, reach)
+        waveMaterial.opacity = (1 - t) * 0.45
+        for (let i = pending.length - 1; i >= 0; i--) {
+          pending[i].delay -= delta
+          if (pending[i].delay > 0)
+            continue
+          const { body } = pending[i]
+          spawnExplosion(body.group.position.clone(), body.type, body.scale * 1.6)
+          randomizePlanet(body, false)
+          pending.splice(i, 1)
+        }
+        return age < duration + 0.4
+      },
+      dispose() {
+        pending.forEach(({ body }) => randomizePlanet(body, false))
+        camera.remove(group)
+        materials.forEach(material => material.dispose())
+        ringGeometry.dispose()
+        waveGeometry.dispose()
+        raysTexture.dispose()
+      },
+    })
+    return {
+      kills: kills.slice(0, 40),
+      side,
+    }
+  }
+
+  const HOLE_DURATION = 5
+  const HOLE_DEPTH = 120
+  const HOLE_RADIUS = 70
+  const HOLE_MAX_KILLS = 16
+  function blackHole(ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void) {
+    pointer.set(ndcX, ndcY)
+    raycaster.setFromCamera(pointer, camera)
+    const centre = raycaster.ray.at(HOLE_DEPTH, new THREE.Vector3())
+    const group = new THREE.Group()
+    group.position.copy(centre)
+    scene.add(group)
+    const coreGeometry = new THREE.SphereGeometry(1, 24, 16)
+    const coreMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, fog: false })
+    const diskGeometry = new THREE.RingGeometry(1.4, 3.4, 64)
+    const diskMaterial = new THREE.MeshBasicMaterial({
+      color: 0xFF8A3D,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      fog: false,
+    })
+    diskMaterial.toneMapped = false
+    const core = new THREE.Mesh(coreGeometry, coreMaterial)
+    const disk = new THREE.Mesh(diskGeometry, diskMaterial)
+    disk.rotation.x = Math.PI / 2.6
+    group.add(core, disk)
+    const captured = new Set<PlanetBody>()
+    let age = 0
+    let finished = false
+    fxList.push({
+      update(delta) {
+        age += delta
+        const grow = Math.min(1, age / 0.6)
+        const collapse = age > HOLE_DURATION
+          ? Math.max(0, 1 - (age - HOLE_DURATION) / 0.45)
+          : 1
+        group.scale.setScalar(Math.max(0.01, 5 * grow * collapse))
+        disk.rotation.z += delta * 3
+        diskMaterial.opacity = 0.85 * collapse
+        if (age <= HOLE_DURATION) {
+          for (const body of visibleTargets()) {
+            if (captured.size >= HOLE_MAX_KILLS)
+              break
+            if (body.group.position.distanceTo(centre) < HOLE_RADIUS)
+              captured.add(body)
+          }
+          const pull = 1 - Math.exp(-delta * (0.8 + age * 0.7))
+          for (const body of captured) {
+            body.speed = -FORWARD_SPEED * 0.9
+            body.group.position.lerp(centre, pull)
+            const closeness = 1 - Math.min(1, body.group.position.distanceTo(centre) / HOLE_RADIUS)
+            body.group.scale.setScalar(Math.max(0.15, body.scale * (1 - closeness * 0.75)))
+          }
+        }
+        else if (!finished) {
+          finished = true
+          const kills: LaboratoryKill[] = []
+          for (const body of captured) {
+            kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
+            spawnExplosion(body.group.position.clone(), body.type, body.scale * 1.2)
+            randomizePlanet(body, false)
+          }
+          captured.clear()
+          spawnExplosion(centre.clone(), 'relic', 12)
+          onEnd(kills)
+        }
+        return age < HOLE_DURATION + 0.5
+      },
+      dispose() {
+        captured.forEach(body => randomizePlanet(body, false))
+        if (!finished)
+          onEnd([])
+        scene.remove(group)
+        coreGeometry.dispose()
+        coreMaterial.dispose()
+        diskGeometry.dispose()
+        diskMaterial.dispose()
+      },
+    })
+  }
+
   function cleanup() {
+    relicMarkerListener = null
+    fxList.forEach(fx => fx.dispose())
+    fxList.length = 0
     cancelAnimationFrame(animationFrame)
     resizeObserver.disconnect()
 
@@ -983,5 +1315,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     aim,
     setRelicSuppressed,
     autoBomb,
+    onRelicMarker,
+    nuke,
+    blackHole,
   }
 }
