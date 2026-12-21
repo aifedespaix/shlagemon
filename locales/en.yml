@@ -1722,6 +1722,9 @@ components:
       finaleReward: 'Final boss defeated: a legendary box awaits!'
       hub: Lab home
       fightsOff: Fights off
+      fullscreen:
+        enter: Full screen
+        exit: Exit full screen
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

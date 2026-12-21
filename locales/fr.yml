@@ -1729,6 +1729,9 @@ components:
       finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
       fightsOff: Combats désactivés
+      fullscreen:
+        enter: Plein écran
+        exit: Quitter le plein écran
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé

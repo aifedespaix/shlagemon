@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asteroidReward, autoAsteroidReward, canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow, shouldHideCursor } from '~/utils/laboratoryRun'
 
 const ready = { waveActive: false, encounterIdle: true, researchReady: true }
 
@@ -51,5 +51,14 @@ describe('récompenses du champ d\'astéroïdes', () => {
   it('avec les combats désactivés, un tir sur un Taurus ne lance rien', () => {
     expect(canBeginWave({ directType: 'relic', ...ready, fightsDisabled: true })).toBe(false)
     expect(canBeginWave({ directType: 'relic', ...ready, fightsDisabled: false })).toBe(true)
+  })
+})
+
+describe('curseur dans la zone de tir', () => {
+  it('se cache à la souris dans la zone, pas sur un bouton ni au toucher ni pendant un dialogue', () => {
+    expect(shouldHideCursor({ pointerType: 'mouse', interactive: true, overControl: false })).toBe(true)
+    expect(shouldHideCursor({ pointerType: 'mouse', interactive: true, overControl: true })).toBe(false)
+    expect(shouldHideCursor({ pointerType: 'touch', interactive: true, overControl: false })).toBe(false)
+    expect(shouldHideCursor({ pointerType: 'mouse', interactive: false, overControl: false })).toBe(false)
   })
 })

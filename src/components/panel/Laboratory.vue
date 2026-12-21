@@ -109,6 +109,63 @@ const combo = useLaboratoryCombo()
 const wave = useLaboratoryWave()
 const autoShooter = useAutoShooterStore()
 const autoPanelOpen = ref(false)
+
+/**
+ * Plein écran du champ d'astéroïdes : le conteneur passe au-dessus de toute
+ * l'interface (téléporté dans `body`) et demande l'API Fullscreen quand elle
+ * existe (PC, Android). Sur iOS Safari, seul le mode « au-dessus de tout » joue.
+ */
+const huntRoot = ref<HTMLElement | null>(null)
+const immersive = ref(false)
+const { isSupported: fullscreenSupported, isFullscreen, enter: enterFullscreen, exit: exitFullscreen } = useFullscreen(huntRoot)
+let enteredFullscreen = false
+
+async function enterImmersive() {
+  immersive.value = true
+  if (fullscreenSupported.value) {
+    await nextTick()
+    try {
+      await enterFullscreen()
+      enteredFullscreen = true
+    }
+    catch {
+      // Refus du navigateur : le mode au-dessus de tout suffit.
+    }
+  }
+}
+
+async function leaveImmersive() {
+  immersive.value = false
+  if (isFullscreen.value) {
+    try {
+      await exitFullscreen()
+    }
+    catch {}
+  }
+  enteredFullscreen = false
+}
+
+function toggleImmersive() {
+  if (immersive.value)
+    void leaveImmersive()
+  else
+    void enterImmersive()
+}
+
+// Échap (ou geste du navigateur) a quitté le vrai plein écran : on ferme aussi le mode immersif.
+watch(isFullscreen, (on) => {
+  if (!on && enteredFullscreen && immersive.value) {
+    immersive.value = false
+    enteredFullscreen = false
+  }
+})
+// Retour mobile / Échap sans plein écran natif : le mode immersif se ferme d'abord.
+useBackLayer(() => void leaveImmersive(), immersive)
+onBeforeUnmount(() => {
+  if (isFullscreen.value)
+    void exitFullscreen()
+})
+
 /** Secondes écoulées depuis la dernière bombe du tireur automatique. */
 const autoElapsed = ref(0)
 let autoLastTick = Date.now()
@@ -346,6 +403,7 @@ function enterHub(finale: boolean) {
 }
 
 function backToHub() {
+  void leaveImmersive()
   hasStarted.value = false
 }
 
@@ -644,13 +702,26 @@ function resetAim() {
   hudRef.value?.updateAim({ x: 50, y: 80 })
 }
 
+/** Souris dans la zone de tir : le viseur remplace le curseur. */
+const cursorHidden = ref(false)
+function updateCursor(event: PointerEvent) {
+  const target = event.target as HTMLElement | null
+  cursorHidden.value = shouldHideCursor({
+    pointerType: event.pointerType,
+    interactive: isInteractive.value,
+    overControl: !!target?.closest('button, a, label, input, select, dialog, [role="button"]'),
+  })
+}
+
 function onPointerMove(event: PointerEvent) {
+  updateCursor(event)
   if (!isInteractive.value)
     return
   updatePointerAim(event)
 }
 
 function onPointerLeave(event?: PointerEvent) {
+  cursorHidden.value = false
   if (!event || event.pointerType !== 'touch')
     resetAim()
 }
@@ -1004,212 +1075,240 @@ const ui = useUIStore()
   >
     <!-- Desktop: same header as the fight and the village. Mobile: the zone bar at the bottom. -->
     <ZoneHeader v-if="!ui.isMobile" />
-    <div
-      class="relative h-full flex flex-1 overflow-hidden"
-      @pointerdown="onPointerDown"
-      @pointermove="onPointerMove"
-      @pointerleave="onPointerLeave"
-    >
-      <template v-if="isUnlocked">
-        <div
-          v-if="finaleDialogTree"
-          class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
-        >
-          <DialogBox
-            :character="profMerdant"
-            :dialog-tree="finaleDialogTree"
-            :play-character-track="false"
-            :keep-music-on-exit="true"
-          />
-        </div>
-
-        <div
-          v-if="finaleState === 'battle' && finaleEnemy && activePlayer"
-          class="absolute inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4"
-        >
-          <div class="relative h-full max-w-5xl w-full flex flex-col justify-center">
-            <BattleRound
-              :player="activePlayer"
-              :enemy="finaleEnemy"
-              :capture-enabled="false"
-              :force-show-owned-ball="true"
-              :damage-multiplier="finaleDamageMultiplier"
-              :tick-delay="finaleTickDelay"
-              @end="onFinaleBattleEnd"
-            >
-              <template #header>
-                <div class="mb-2 flex flex-col items-center justify-center gap-1 rounded-lg bg-slate-950/75 px-4 py-2 text-center text-slate-100">
-                  <span class="text-xl font-bold tracking-[0.3em] uppercase">
-                    {{ t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title') }}
-                  </span>
-                  <span class="text-xs text-slate-300/80">{{ t('components.panel.LaboratoryBoss.battle.progress', { current: boss.index + 1, total: boss.total, saved: boss.checkpoint }) }}</span>
-                </div>
-              </template>
-              <template #default>
-                <div class="mt-3 flex items-center justify-center gap-2">
-                  <UiButton
-                    size="sm"
-                    type="default"
-                    variant="outline"
-                    :disabled="!_canSwitchFinale"
-                    @click="openFinaleSwitchModal"
-                  >
-                    {{ t('components.panel.Laboratory.finaleBattle.switch') }}
-                  </UiButton>
-                  <UiButton
-                    size="sm"
-                    type="default"
-                    variant="outline"
-                    :aria-pressed="boss.fast"
-                    @click="boss.fast = !boss.fast"
-                  >
-                    {{ t(boss.fast ? 'components.panel.LaboratoryBoss.battle.speedOn' : 'components.panel.LaboratoryBoss.battle.speedOff') }}
-                  </UiButton>
-                  <span class="rounded bg-slate-950/75 px-2 py-0.5 text-xs text-slate-100">
-                    {{ t('components.panel.LaboratoryBoss.battle.standing', { n: _finaleSwitchCandidates.length + 1 }) }}
-                  </span>
-                </div>
-              </template>
-            </BattleRound>
-            <ShlagemonSelectModal
-              v-model="_showFinaleSwitchModal"
-              :title="t('components.panel.Laboratory.finaleBattle.selectTitle')"
-              :selected-ids="_finaleSelectedIds"
-              :disabled-ids="_finaleSwitchDisabledIds"
-              :locked="!_canSwitchFinale"
-              :close-on-select="true"
-              @select="handleFinaleSwitchSelect"
+    <Teleport to="body" :disabled="!immersive">
+      <div
+        ref="huntRoot"
+        class="relative flex flex-1 overflow-hidden"
+        :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'h-full', cursorHidden ? 'cursor-none' : '']"
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerleave="onPointerLeave"
+      >
+        <template v-if="isUnlocked">
+          <div
+            v-if="finaleDialogTree"
+            class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
+          >
+            <DialogBox
+              :character="profMerdant"
+              :dialog-tree="finaleDialogTree"
+              :play-character-track="false"
+              :keep-music-on-exit="true"
             />
           </div>
-        </div>
 
-        <LaboratoryHub
-          v-if="shouldShowIntro"
-          class="absolute inset-0 z-30 bg-slate-50 dark:bg-slate-950"
-          :finale-unlocked="laboratory.finaleUnlocked"
-          @ship="enterHub(false)"
-          @finale="enterHub(true)"
-        />
-
-        <div
-          v-if="legendaryDialogTree"
-          class="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/80 p-4"
-        >
-          <DialogBox
-            :character="profMerdant"
-            :dialog-tree="legendaryDialogTree"
-            :play-character-track="false"
-            :keep-music-on-exit="true"
-          />
-        </div>
-
-        <div
-          v-if="isBattleActive && legendaryEnemy && activePlayer"
-          class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
-        >
-          <div class="relative h-full max-w-5xl w-full flex flex-col justify-center">
-            <BattleRound
-              :player="activePlayer"
-              :enemy="legendaryEnemy"
-              :force-show-owned-ball="true"
-              :damage-multiplier="legendaryDamageMultiplier"
-              @end="onLegendaryBattleEnd"
-              @capture="onLegendaryCapture"
-            >
-              <template #header>
-                <div class="flex flex-col items-center justify-center gap-1 pb-2 text-center text-slate-100">
-                  <span class="text-xs text-slate-200/80 tracking-[0.2em] uppercase">
-                    {{ legendaryBattleTitle }}
-                  </span>
-                  <span class="text-lg font-semibold">{{ legendaryBaseName }}</span>
-                </div>
-              </template>
-            </BattleRound>
+          <div
+            v-if="finaleState === 'battle' && finaleEnemy && activePlayer"
+            class="absolute inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4"
+          >
+            <div class="relative h-full max-w-5xl w-full flex flex-col justify-center">
+              <BattleRound
+                :player="activePlayer"
+                :enemy="finaleEnemy"
+                :capture-enabled="false"
+                :force-show-owned-ball="true"
+                :damage-multiplier="finaleDamageMultiplier"
+                :tick-delay="finaleTickDelay"
+                @end="onFinaleBattleEnd"
+              >
+                <template #header>
+                  <div class="mb-2 flex flex-col items-center justify-center gap-1 rounded-lg bg-slate-950/75 px-4 py-2 text-center text-slate-100">
+                    <span class="text-xl font-bold tracking-[0.3em] uppercase">
+                      {{ t(boss.isFinal ? 'components.panel.LaboratoryBoss.battle.titleFinal' : 'components.panel.LaboratoryBoss.battle.title') }}
+                    </span>
+                    <span class="text-xs text-slate-300/80">{{ t('components.panel.LaboratoryBoss.battle.progress', { current: boss.index + 1, total: boss.total, saved: boss.checkpoint }) }}</span>
+                  </div>
+                </template>
+                <template #default>
+                  <div class="mt-3 flex items-center justify-center gap-2">
+                    <UiButton
+                      size="sm"
+                      type="default"
+                      variant="outline"
+                      :disabled="!_canSwitchFinale"
+                      @click="openFinaleSwitchModal"
+                    >
+                      {{ t('components.panel.Laboratory.finaleBattle.switch') }}
+                    </UiButton>
+                    <UiButton
+                      size="sm"
+                      type="default"
+                      variant="outline"
+                      :aria-pressed="boss.fast"
+                      @click="boss.fast = !boss.fast"
+                    >
+                      {{ t(boss.fast ? 'components.panel.LaboratoryBoss.battle.speedOn' : 'components.panel.LaboratoryBoss.battle.speedOff') }}
+                    </UiButton>
+                    <span class="rounded bg-slate-950/75 px-2 py-0.5 text-xs text-slate-100">
+                      {{ t('components.panel.LaboratoryBoss.battle.standing', { n: _finaleSwitchCandidates.length + 1 }) }}
+                    </span>
+                  </div>
+                </template>
+              </BattleRound>
+              <ShlagemonSelectModal
+                v-model="_showFinaleSwitchModal"
+                :title="t('components.panel.Laboratory.finaleBattle.selectTitle')"
+                :selected-ids="_finaleSelectedIds"
+                :disabled-ids="_finaleSwitchDisabledIds"
+                :locked="!_canSwitchFinale"
+                :close-on-select="true"
+                @select="handleFinaleSwitchSelect"
+              />
+            </div>
           </div>
-        </div>
+
+          <LaboratoryHub
+            v-if="shouldShowIntro"
+            class="absolute inset-0 z-30 bg-slate-50 dark:bg-slate-950"
+            :finale-unlocked="laboratory.finaleUnlocked"
+            @ship="enterHub(false)"
+            @finale="enterHub(true)"
+          />
+
+          <div
+            v-if="legendaryDialogTree"
+            class="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/80 p-4"
+          >
+            <DialogBox
+              :character="profMerdant"
+              :dialog-tree="legendaryDialogTree"
+              :play-character-track="false"
+              :keep-music-on-exit="true"
+            />
+          </div>
+
+          <div
+            v-if="isBattleActive && legendaryEnemy && activePlayer"
+            class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
+          >
+            <div class="relative h-full max-w-5xl w-full flex flex-col justify-center">
+              <BattleRound
+                :player="activePlayer"
+                :enemy="legendaryEnemy"
+                :force-show-owned-ball="true"
+                :damage-multiplier="legendaryDamageMultiplier"
+                @end="onLegendaryBattleEnd"
+                @capture="onLegendaryCapture"
+              >
+                <template #header>
+                  <div class="flex flex-col items-center justify-center gap-1 pb-2 text-center text-slate-100">
+                    <span class="text-xs text-slate-200/80 tracking-[0.2em] uppercase">
+                      {{ legendaryBattleTitle }}
+                    </span>
+                    <span class="text-lg font-semibold">{{ legendaryBaseName }}</span>
+                  </div>
+                </template>
+              </BattleRound>
+            </div>
+          </div>
+
+          <div
+            v-if="legendaryState === 'battle' && (!legendaryEnemy || !activePlayer)"
+            class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
+          >
+            <UiInfo color="alert" class="max-w-md text-center">
+              {{ t('components.panel.Laboratory.legendaryBattle.missingTeam') }}
+            </UiInfo>
+          </div>
+
+          <div
+            v-if="hasStarted"
+            ref="rendererHost"
+            class="absolute inset-0"
+          />
+
+          <div
+            v-if="isInteractive"
+            class="absolute right-3 top-3 z-20 flex flex-col items-end gap-1"
+            :style="{ marginTop: 'env(safe-area-inset-top)', marginRight: 'env(safe-area-inset-right)' }"
+            @pointerdown.stop
+          >
+            <div class="flex gap-2">
+              <UiButton
+                v-if="!immersive"
+                size="sm"
+                type="default"
+                variant="outline"
+                :aria-label="t('components.panel.Laboratory.fullscreen.enter')"
+                @click="toggleImmersive"
+              >
+                <div class="i-carbon-maximize mr-1" />
+                {{ t('components.panel.Laboratory.fullscreen.enter') }}
+              </UiButton>
+              <UiButton
+                v-if="autoShooter.surchargeUnlocked"
+                size="sm"
+                type="valid"
+                :disabled="surchargeSeconds > 0 || wave.active.value"
+                @click="fireSurcharge"
+              >
+                {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
+              </UiButton>
+              <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
+                {{ t('components.laboratory.AutoShooter.button') }}
+                <span
+                  v-if="autoShooter.enabled"
+                  class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
+                  :style="{ width: `${autoRatio * 100}%` }"
+                />
+              </UiButton>
+              <UiButton size="sm" type="default" variant="outline" @click="backToHub">
+                {{ t('components.panel.Laboratory.hub') }}
+                <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
+              </UiButton>
+            </div>
+            <UiCheckBox
+              v-model="laboratory.fightsDisabled"
+              class="rounded-lg bg-slate-950/60 px-2 py-1 text-xs text-slate-100"
+            >
+              {{ t('components.panel.Laboratory.fightsOff') }}
+            </UiCheckBox>
+          </div>
+
+          <LaboratoryAutoShooter v-model="autoPanelOpen" />
+
+          <LaboratoryHud
+            v-if="isInteractive"
+            ref="hudRef"
+            class="absolute inset-0 z-10"
+            :progress="researchProgress"
+            :threshold="researchThreshold"
+            :ready="isResearchReady"
+            :fights-off="laboratory.fightsDisabled"
+            :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
+            :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
+            :reward="RESEARCH_POINT_REWARD"
+            :combo="combo.combo.value"
+            :combo-multiplier="combo.multiplier.value"
+            :combo-ratio="combo.remainingRatio.value"
+            :wave-active="wave.active.value"
+            :wave-kills="wave.kills.value"
+            :wave-target="wave.target.value"
+            :wave-seconds="wave.remainingSeconds.value"
+          />
+        </template>
 
         <div
-          v-if="legendaryState === 'battle' && (!legendaryEnemy || !activePlayer)"
-          class="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4"
+          v-else
+          class="relative z-10 h-full w-full flex items-center justify-center p-4"
         >
-          <UiInfo color="alert" class="max-w-md text-center">
-            {{ t('components.panel.Laboratory.legendaryBattle.missingTeam') }}
+          <UiInfo color="alert" class="max-w-md">
+            {{ t('components.panel.Laboratory.locked') }}
           </UiInfo>
         </div>
 
         <div
-          v-if="hasStarted"
-          ref="rendererHost"
-          class="absolute inset-0"
-        />
-
-        <div
-          v-if="isInteractive"
-          class="absolute right-3 top-3 z-20 flex flex-col items-end gap-1"
+          v-if="immersive"
+          class="absolute left-3 top-3 z-[90]"
+          :style="{ marginTop: 'env(safe-area-inset-top)', marginLeft: 'env(safe-area-inset-left)' }"
           @pointerdown.stop
         >
-          <div class="flex gap-2">
-            <UiButton
-              v-if="autoShooter.surchargeUnlocked"
-              size="sm"
-              type="valid"
-              :disabled="surchargeSeconds > 0 || wave.active.value"
-              @click="fireSurcharge"
-            >
-              {{ surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge') }}
-            </UiButton>
-            <UiButton size="sm" type="default" variant="outline" class="relative overflow-hidden" @click="autoPanelOpen = true">
-              {{ t('components.laboratory.AutoShooter.button') }}
-              <span
-                v-if="autoShooter.enabled"
-                class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
-                :style="{ width: `${autoRatio * 100}%` }"
-              />
-            </UiButton>
-            <UiButton size="sm" type="default" variant="outline" @click="backToHub">
-              {{ t('components.panel.Laboratory.hub') }}
-              <span v-if="expeditions.readyCount > 0" class="ml-1 rounded-full bg-amber-400 px-1.5 text-xs text-slate-900">{{ expeditions.readyCount }}</span>
-            </UiButton>
-          </div>
-          <UiCheckBox
-            v-model="laboratory.fightsDisabled"
-            class="rounded-lg bg-slate-950/60 px-2 py-1 text-xs text-slate-100"
-          >
-            {{ t('components.panel.Laboratory.fightsOff') }}
-          </UiCheckBox>
+          <UiButton size="sm" type="default" variant="outline" @click="leaveImmersive">
+            <div class="i-carbon-minimize mr-1" />
+            {{ t('components.panel.Laboratory.fullscreen.exit') }}
+          </UiButton>
         </div>
-
-        <LaboratoryAutoShooter v-model="autoPanelOpen" />
-
-        <LaboratoryHud
-          v-if="isInteractive"
-          ref="hudRef"
-          class="absolute inset-0 z-10"
-          :progress="researchProgress"
-          :threshold="researchThreshold"
-          :ready="isResearchReady"
-          :fights-off="laboratory.fightsDisabled"
-          :signal-seconds="isResearchReady && !laboratory.fightsDisabled && signal.open ? signalSeconds : 0"
-          :signal-return-seconds="isResearchReady && !laboratory.fightsDisabled && !signal.open ? signalSeconds : 0"
-          :reward="RESEARCH_POINT_REWARD"
-          :combo="combo.combo.value"
-          :combo-multiplier="combo.multiplier.value"
-          :combo-ratio="combo.remainingRatio.value"
-          :wave-active="wave.active.value"
-          :wave-kills="wave.kills.value"
-          :wave-target="wave.target.value"
-          :wave-seconds="wave.remainingSeconds.value"
-        />
-      </template>
-
-      <div
-        v-else
-        class="relative z-10 h-full w-full flex items-center justify-center p-4"
-      >
-        <UiInfo color="alert" class="max-w-md">
-          {{ t('components.panel.Laboratory.locked') }}
-        </UiInfo>
       </div>
-    </div>
+    </Teleport>
   </LayoutTitledPanel>
 </template>

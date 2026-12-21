@@ -107,3 +107,8 @@ export function relicWindow(readyMs: number): RelicWindow {
     ? { open: true, remainingMs: RELIC_WINDOW_OPEN_MS - t }
     : { open: false, remainingMs: cycle - t }
 }
+
+/** Le curseur de la souris est caché dans la zone de tir (le viseur le remplace), jamais sur un bouton ni au toucher. */
+export function shouldHideCursor(input: { pointerType: string, interactive: boolean, overControl: boolean }): boolean {
+  return input.pointerType === 'mouse' && input.interactive && !input.overControl
+}
