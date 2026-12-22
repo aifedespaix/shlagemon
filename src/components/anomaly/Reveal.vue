@@ -12,7 +12,11 @@ import { allShlagemons } from '~/data/shlagemons'
  * bouton final, qui n'apparaît qu'à la dernière scène, la referme. Elle n'est
  * validée qu'à la fin, donc un rechargement la rejoue depuis le début.
  * La musique épique est synthétisée (utils/anomalyScore.ts).
+ *
+ * Avec `replay` (revue depuis l'aide de l'anomalie), elle se ferme à tout moment
+ * (croix ou Échap) et ne change rien à la partie.
  */
+const props = defineProps<{ replay?: boolean }>()
 const emit = defineEmits<{ (e: 'done', id: string): void }>()
 
 const { t } = useI18n()
@@ -380,18 +384,32 @@ function enter(i: number) {
     advanceTimer = setTimeout(enter, STEP_MS[i], i + 1)
 }
 
-function finish() {
-  if (!canFinish.value)
-    return
+function close() {
   clearAll()
   sfx.stopDrone()
   score.stop(2.5)
-  anomaly.activate()
   emit('done', 'anomalyReveal')
 }
 
+function finish() {
+  if (!canFinish.value)
+    return
+  if (!props.replay)
+    anomaly.activate()
+  close()
+}
+
+// Geste / bouton « retour » : ne ferme que la revue.
+useBackLayer(close, () => !!props.replay)
+
 /** La cinématique ne se passe pas : on avale les touches, sauf le bouton final. */
 function onKey(e: KeyboardEvent) {
+  if (props.replay && e.key === 'Escape') {
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    close()
+    return
+  }
   if (e.target instanceof HTMLButtonElement)
     return
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')
@@ -579,6 +597,11 @@ onBeforeUnmount(() => {
 
       <div class="bar top" />
       <div class="bar bottom" />
+      <button v-if="replay" type="button" class="quit" @click="close">
+        <span class="i-carbon-close" aria-hidden="true" />
+        {{ t('components.anomaly.Reveal.quit') }}
+      </button>
+
       <div class="controls">
         <span class="dots" aria-hidden="true">
           <i v-for="k in STEP_MS.length" :key="k" :class="{ on: k - 1 <= step }" />
@@ -719,6 +742,23 @@ onBeforeUnmount(() => {
   padding: 3px 8px;
   border-radius: 99px;
   background: #07080c;
+}
+.quit {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 13px;
+  border: 1px solid #c04dff;
+  border-radius: 99px;
+  background: #07080c;
+  color: #e7e9ee;
+  cursor: pointer;
 }
 .controls {
   position: absolute;

@@ -30,6 +30,9 @@ export const useAnomalyStore = defineStore('anomaly', () => {
   const maxRarity = computed(() => active.value ? ANOMALY_MAX_RARITY : BASE_MAX_RARITY)
   const levelLossPerRarity = computed(() => active.value ? RARITY_LEVEL_LOSS_ANOMALY : RARITY_LEVEL_LOSS_BASE)
 
+  /** La cinématique est revue depuis l'aide (jamais sauvegardé) : le combat de zone attend. */
+  const replaying = ref(false)
+
   function activate() {
     active.value = true
   }
@@ -50,6 +53,7 @@ export const useAnomalyStore = defineStore('anomaly', () => {
 
   return {
     active,
+    replaying,
     bossDefeated,
     finalRevealed,
     finalAvailable,
@@ -62,5 +66,7 @@ export const useAnomalyStore = defineStore('anomaly', () => {
     reset,
   }
 }, {
-  persist: true,
+  persist: {
+    omit: ['replaying'],
+  },
 })

@@ -16,6 +16,7 @@ export const useLayoutStore = defineStore('layout', () => {
   const mobile = useMobileTabStore()
   const mainPanel = useMainPanelStore()
   const dialog = useDialogStore()
+  const anomaly = useAnomalyStore()
   const shlagedex = useShlagedexStore()
   const arena = useArenaStore()
   const lock = useFeatureLockStore()
@@ -122,8 +123,9 @@ export const useLayoutStore = defineStore('layout', () => {
   const scene = computed<ScenePanel | null>(() => {
     if (!ui.displayGamePanel)
       return null
-    // A battle never runs hidden behind a story dialog: it restarts afterwards.
-    if (dialog.isDialogVisible && mainPanel.isBattle)
+    // A battle never runs hidden behind a story dialog or the replayed cinematic:
+    // it restarts afterwards.
+    if ((dialog.isDialogVisible || anomaly.replaying) && mainPanel.isBattle)
       return null
     return mainPanel.scene
   })
