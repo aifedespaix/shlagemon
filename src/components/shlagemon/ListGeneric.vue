@@ -172,10 +172,7 @@ const SEARCH_DELAY_MS = 150
  */
 const localStatus = ref<DexStatus>('all')
 const statusFilter = computed<DexStatus>({
-  // En mode Multi-EXP, un filtre ne doit pas cacher des membres : on voit tout.
-  get: () => props.multiExpMode
-    ? 'all'
-    : props.externalControls ? filter.status : localStatus.value,
+  get: () => props.externalControls ? filter.status : localStatus.value,
   set: (v) => {
     if (props.externalControls)
       filter.status = v
@@ -185,9 +182,7 @@ const statusFilter = computed<DexStatus>({
 /** Étoile « favoris seulement » : mêmes portées que le dossier. */
 const localFavOnly = ref(false)
 const favOnly = computed<boolean>({
-  get: () => props.multiExpMode
-    ? false
-    : props.externalControls ? filter.favOnly : localFavOnly.value,
+  get: () => props.externalControls ? filter.favOnly : localFavOnly.value,
   set: (v) => {
     if (props.externalControls)
       filter.favOnly = v
@@ -441,10 +436,9 @@ watch(
           <slot name="header-extra" />
         </div>
         <ShlagemonFinishedFilter
-          v-if="!props.multiExpMode"
           v-model="statusFilter"
           v-model:fav-only="favOnly"
-          :manage="props.externalControls"
+          :manage="props.externalControls && !props.multiExpMode"
         />
         <slot name="header-bottom" />
       </div>
@@ -469,7 +463,7 @@ watch(
           <div :class="props.multiExpMode ? 'min-w-0 flex flex-1 flex-col' : 'contents'">
             <ShlagemonSwipeRow
               :mon="mon"
-              :swipe="props.externalControls && !isLocked && !props.multiExpMode"
+              :swipe="props.externalControls && !isLocked"
               :grid="filter.view === 'grid'"
             >
               <ShlagemonListItem
