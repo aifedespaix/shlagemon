@@ -1085,7 +1085,10 @@ components:
         equipped: Équipé
         equip: Équiper
         use: Utiliser
+        transfer: Transférer
+        unequip: Remettre au sac
       shortcutTooltip: Définir un raccourci clavier pour cet objet.
+      wornBy: Porté par {name}
     ItemShortcutModal:
       title: Assigner un raccourci clavier pour cet objet
       pressKey: Appuyez sur une touche pour assigner le raccourci clavier
@@ -1109,6 +1112,12 @@ components:
       level: Niveau {lvl}
       back: Pas lui
       use: Utiliser
+    ItemTransferModal:
+      title: Petit racket entre potes ?
+      text: '{from} porte déjà « {item} ». On le lui arrache pour le refiler à {to} ?'
+      replaced: '{to} rangera « {item} » dans le sac.'
+      confirm: Racketter
+      cancel: Laisse tomber
   layout:
     GameGrid:
       inventory: Inventaire
@@ -1403,6 +1412,9 @@ components:
       clearSearch: Effacer la recherche
       dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
       dimOff: Objets inutilisables non grisés (cliquer pour les griser)
+      bestOnly: La crème de la crasse
+      bestOnlyHint: N'affiche que l'objet le plus costaud de chaque famille
+      showWorn: Matos déjà porté
     MiniGame:
       exit: Quitter
     PlayerInfos:
@@ -2390,6 +2402,7 @@ components:
       lastOne: C'est ton dernier Shlagémon, il ne peut pas être relâché.
       genes: Tirage
       genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
+      changeItem: Changer
     DexInfo:
       hp: PV
       attack: Attaque
@@ -2654,6 +2667,11 @@ components:
         missing: Tu n'as pas l'objet {item}
         disabled: L'évolution est désactivée pour ce Shlagémon
         locked: Impossible d'utiliser un objet pour le moment
+      UseItem:
+        title: Utiliser un objet
+        hint: Potions et bidouilles du sac
+        empty: Rien d'utile dans le sac.
+        open: Fouiller le sac
     FatigueBar:
       label: Fatigue
       level: Fatigue {n} %
@@ -2671,6 +2689,34 @@ components:
       continue: Continuer
       skip: Passer
       reduced: Animations réduites
+    UseItemModal:
+      title: On fait quoi à {name} ?
+      group:
+        heal: Rafistolage
+        boost: Dopage
+        change: Métamorphose
+        shady: Trucs louches
+      action:
+        drink: Faire boire
+        use: Utiliser
+        evolve: Faire évoluer
+      note:
+        team: Profite à toute l'équipe
+        merge: 'Tu as déjà {to} : ils fusionneront'
+      reason:
+        fullHp: Déjà en pleine forme
+        knockedOut: K.O. face au boss final
+        cooldown: Les potions de combat rechargent
+        arena: Sans effet en arène
+        mainOnly: Ne profite qu'au principal
+        noEvolution: Évolution désactivée sur sa fiche
+        elixirDone: Il pue déjà l'élixir
+        slip: Ne marcherait pas sur lui
+        locked: Sac verrouillé pour le moment
+        trainer: Pas pendant un combat de dresseur
+      confirmText: Infliger ça à {name} ?
+      confirm: Allez, hop
+      cancel: Pas maintenant
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant

@@ -45,7 +45,7 @@ export function itemFamily(item: Item): string | null {
 function groupKey(item: Item): string | null {
   const fam = itemFamily(item)
   return fam
-    ? `${fam}|${item.currency ?? 'shlagidolar'}`
+    ? `${fam}|${item.currency ?? 'shlagidolar'}|${item.category ?? ''}`
     : null
 }
 

@@ -21,6 +21,7 @@ declare global {
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
+  const MON_ITEM_GROUPS: typeof import('./composables/useMonItems').MON_ITEM_GROUPS
   const MOTION_INVITE_CAPTURES: typeof import('./stores/motionOnboarding').MOTION_INVITE_CAPTURES
   const MOTION_INVITE_KILLS: typeof import('./stores/motionOnboarding').MOTION_INVITE_KILLS
   const MOTION_REVIEW_USES: typeof import('./stores/motionOnboarding').MOTION_REVIEW_USES
@@ -103,6 +104,7 @@ declare global {
   const isShallow: typeof import('vue').isShallow
   const isSystemFolder: typeof import('./stores/pcFiles').isSystemFolder
   const isTypingTarget: typeof import('./composables/useDirectionKeys').isTypingTarget
+  const keepBestTiers: typeof import('./composables/useWornItems').keepBestTiers
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const markRaw: typeof import('vue').markRaw
   const multiExpObjectives: typeof import('./stores/multiExp').multiExpObjectives
@@ -342,6 +344,7 @@ declare global {
   const useInventoryFilterStore: typeof import('./stores/inventoryFilter').useInventoryFilterStore
   const useInventoryStore: typeof import('./stores/inventory').useInventoryStore
   const useItemShortcutModalStore: typeof import('./stores/itemShortcutModal').useItemShortcutModalStore
+  const useItemTransferStore: typeof import('./stores/itemTransfer').useItemTransferStore
   const useItemUsageStore: typeof import('./stores/itemUsage').useItemUsageStore
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
   const useKeyboardCaptureStore: typeof import('./stores/keyboardCapture').useKeyboardCaptureStore
@@ -378,6 +381,7 @@ declare global {
   const useMiniGameStore: typeof import('./stores/miniGame').useMiniGameStore
   const useMobileTabStore: typeof import('./stores/mobileTab').useMobileTabStore
   const useModel: typeof import('vue').useModel
+  const useMonItems: typeof import('./composables/useMonItems').useMonItems
   const useMotionGestures: typeof import('./composables/useMotionGestures').useMotionGestures
   const useMotionOnboardingStore: typeof import('./stores/motionOnboarding').useMotionOnboardingStore
   const useMounted: typeof import('@vueuse/core').useMounted
@@ -509,6 +513,7 @@ declare global {
   const useUIStore: typeof import('./stores/ui').useUIStore
   const useUltraSceneStore: typeof import('./stores/ultraScene').useUltraSceneStore
   const useUrlSearchParams: typeof import('@vueuse/core').useUrlSearchParams
+  const useUseItemModalStore: typeof import('./stores/useItemModal').useUseItemModalStore
   const useUselessItems: typeof import('./composables/useUselessItems').useUselessItems
   const useUserMedia: typeof import('@vueuse/core').useUserMedia
   const useVModel: typeof import('@vueuse/core').useVModel
@@ -529,6 +534,7 @@ declare global {
   const useWindowFocus: typeof import('@vueuse/core').useWindowFocus
   const useWindowScroll: typeof import('@vueuse/core').useWindowScroll
   const useWindowSize: typeof import('@vueuse/core').useWindowSize
+  const useWornItems: typeof import('./composables/useWornItems').useWornItems
   const useZoneAccess: typeof import('./stores/zoneAccess').useZoneAccess
   const useZoneCompletion: typeof import('./composables/useZoneCompletion').useZoneCompletion
   const useZoneFavoriteStore: typeof import('./stores/zoneFavorite').useZoneFavoriteStore
@@ -587,6 +593,9 @@ declare global {
   export type { KingScoutReport } from './composables/useKingScouting'
   import('./composables/useKingScouting')
   // @ts-ignore
+  export type { MonItemGroup, MonItemKind, MonItem } from './composables/useMonItems'
+  import('./composables/useMonItems')
+  // @ts-ignore
   export type { PageHeadOptions } from './composables/usePageHead'
   import('./composables/usePageHead')
   // @ts-ignore
@@ -622,6 +631,9 @@ declare global {
   // @ts-ignore
   export type { VillageObjective } from './composables/useVillageProgress'
   import('./composables/useVillageProgress')
+  // @ts-ignore
+  export type { OwnedEntry } from './composables/useWornItems'
+  import('./composables/useWornItems')
   // @ts-ignore
   export type { Achievement, AchievementEvent } from './stores/achievements'
   import('./stores/achievements')
@@ -765,6 +777,7 @@ declare module 'vue' {
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
+    readonly MON_ITEM_GROUPS: UnwrapRef<typeof import('./composables/useMonItems')['MON_ITEM_GROUPS']>
     readonly MOTION_INVITE_CAPTURES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_CAPTURES']>
     readonly MOTION_INVITE_KILLS: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_KILLS']>
     readonly MOTION_REVIEW_USES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_REVIEW_USES']>
@@ -846,6 +859,7 @@ declare module 'vue' {
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
     readonly isSystemFolder: UnwrapRef<typeof import('./stores/pcFiles')['isSystemFolder']>
     readonly isTypingTarget: UnwrapRef<typeof import('./composables/useDirectionKeys')['isTypingTarget']>
+    readonly keepBestTiers: UnwrapRef<typeof import('./composables/useWornItems')['keepBestTiers']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
     readonly multiExpObjectives: UnwrapRef<typeof import('./stores/multiExp')['multiExpObjectives']>
@@ -1085,6 +1099,7 @@ declare module 'vue' {
     readonly useInventoryFilterStore: UnwrapRef<typeof import('./stores/inventoryFilter')['useInventoryFilterStore']>
     readonly useInventoryStore: UnwrapRef<typeof import('./stores/inventory')['useInventoryStore']>
     readonly useItemShortcutModalStore: UnwrapRef<typeof import('./stores/itemShortcutModal')['useItemShortcutModalStore']>
+    readonly useItemTransferStore: UnwrapRef<typeof import('./stores/itemTransfer')['useItemTransferStore']>
     readonly useItemUsageStore: UnwrapRef<typeof import('./stores/itemUsage')['useItemUsageStore']>
     readonly useKeyModifier: UnwrapRef<typeof import('@vueuse/core')['useKeyModifier']>
     readonly useKeyboardCaptureStore: UnwrapRef<typeof import('./stores/keyboardCapture')['useKeyboardCaptureStore']>
@@ -1121,6 +1136,7 @@ declare module 'vue' {
     readonly useMiniGameStore: UnwrapRef<typeof import('./stores/miniGame')['useMiniGameStore']>
     readonly useMobileTabStore: UnwrapRef<typeof import('./stores/mobileTab')['useMobileTabStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
+    readonly useMonItems: UnwrapRef<typeof import('./composables/useMonItems')['useMonItems']>
     readonly useMotionGestures: UnwrapRef<typeof import('./composables/useMotionGestures')['useMotionGestures']>
     readonly useMotionOnboardingStore: UnwrapRef<typeof import('./stores/motionOnboarding')['useMotionOnboardingStore']>
     readonly useMounted: UnwrapRef<typeof import('@vueuse/core')['useMounted']>
@@ -1252,6 +1268,7 @@ declare module 'vue' {
     readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
     readonly useUltraSceneStore: UnwrapRef<typeof import('./stores/ultraScene')['useUltraSceneStore']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
+    readonly useUseItemModalStore: UnwrapRef<typeof import('./stores/useItemModal')['useUseItemModalStore']>
     readonly useUselessItems: UnwrapRef<typeof import('./composables/useUselessItems')['useUselessItems']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>
     readonly useVModel: UnwrapRef<typeof import('@vueuse/core')['useVModel']>
@@ -1272,6 +1289,7 @@ declare module 'vue' {
     readonly useWindowFocus: UnwrapRef<typeof import('@vueuse/core')['useWindowFocus']>
     readonly useWindowScroll: UnwrapRef<typeof import('@vueuse/core')['useWindowScroll']>
     readonly useWindowSize: UnwrapRef<typeof import('@vueuse/core')['useWindowSize']>
+    readonly useWornItems: UnwrapRef<typeof import('./composables/useWornItems')['useWornItems']>
     readonly useZoneAccess: UnwrapRef<typeof import('./stores/zoneAccess')['useZoneAccess']>
     readonly useZoneCompletion: UnwrapRef<typeof import('./composables/useZoneCompletion')['useZoneCompletion']>
     readonly useZoneFavoriteStore: UnwrapRef<typeof import('./stores/zoneFavorite')['useZoneFavoriteStore']>

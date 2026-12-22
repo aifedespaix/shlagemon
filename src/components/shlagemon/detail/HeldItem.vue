@@ -6,7 +6,7 @@ import { allItems } from '~/data/items'
 /** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet). */
 const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
 const { t } = useI18n()
-const wearableItemStore = useWearableItemStore()
+const equipment = useEquipmentStore()
 const equipModal = useWearableEquipModalStore()
 
 const heldItem = computed(() => props.mon.heldItemId
@@ -30,13 +30,16 @@ const effect = computed(() => {
       <div class="flex items-center gap-2 text-sm">
         <WearableItemIcon :item="heldItem" class="h-8 w-8 shrink-0" />
         <span class="min-w-0 flex-1 truncate font-semibold">{{ t(heldItem.name) }}</span>
+        <UiButton v-if="editable" size="sm" variant="outline" @click="equipModal.open(mon)">
+          {{ t('components.shlagemon.Detail.changeItem') }}
+        </UiButton>
         <UiButton
           v-if="editable"
           v-tooltip="t('components.shlagemon.Detail.unequipItemTooltip')"
           type="icon"
           size="sm"
           :aria-label="t('components.shlagemon.Detail.unequipItemTooltip')"
-          @click="wearableItemStore.removeHolder(heldItem.id)"
+          @click="equipment.unequip(mon.id)"
         >
           <div i-carbon-trash-can />
         </UiButton>

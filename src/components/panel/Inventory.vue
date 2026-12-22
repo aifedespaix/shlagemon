@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import type { OwnedEntry } from '~/composables/useWornItems'
 import type { BallId } from '~/data/items/shlageball'
 import type { Item, ItemCategory } from '~/type/item'
 import { defineComponent, h } from 'vue'
+import { keepBestTiers, useWornItems } from '~/composables/useWornItems'
 import {
   badgeBox as badgeBoxItem,
   eggBox as eggBoxItem,
@@ -19,6 +21,7 @@ import InventoryItemCard from '../inventory/ItemCard.vue'
 
 const audio = useAudioStore()
 const inventory = useInventoryStore()
+const equipment = useEquipmentStore()
 const lootBox = useLootBoxStore()
 const eggBox = useEggBoxStore()
 const badgeBox = useBadgeBoxStore()
@@ -79,6 +82,19 @@ const categoryOptions = [
 
 const isTrainerBattle = computed(() => panel.current === 'trainerBattle')
 
+const worn = useWornItems()
+/** Tout ce qu'on possède : le sac, et le matos porté si on veut le voir. */
+const ownedEntries = computed<OwnedEntry[]>(() => [
+  ...inventory.list.map(e => ({ key: e.item.id, item: e.item, qty: e.qty })),
+  ...(filter.showWorn
+    ? worn.value
+    : []),
+])
+const bestEntries = computed(() => keepBestTiers(ownedEntries.value))
+const hiddenCount = computed(() => ownedEntries.value.length - bestEntries.value.length)
+/** Entrées affichées dans les onglets (la recherche, elle, fouille tout). */
+const entries = computed(() => filter.bestOnly ? bestEntries.value : ownedEntries.value)
+
 const availableCategories = computed(() =>
   [
     ...categoryOptions,
@@ -86,7 +102,7 @@ const availableCategories = computed(() =>
     .filter((opt) => {
       if (isTrainerBattle.value && opt.value === 'battle')
         return true
-      return inventory.list.some(entry => entry.item.category === opt.value)
+      return entries.value.some(entry => entry.item.category === opt.value)
     })
     .map(opt => ({
       label: {
@@ -134,14 +150,18 @@ function getTabComponent(category: ItemCategory | 'all') {
         class: [listClass.value, 'tiny-scrollbar overflow-x-hidden overflow-y-auto p-1'],
       }, list.value.map(entry =>
         h(InventoryItemCard, {
-          key: entry.item.id,
+          key: entry.key,
           item: entry.item,
           qty: entry.qty,
           layout: filter.view,
-          disabled: isCardDisabled(entry.item),
-          actionDisabled: isActionDisabled(entry.item),
+          disabled: !entry.holder && isCardDisabled(entry.item),
+          actionDisabled: entry.holder
+            ? featureLock.isInventoryLocked
+            : isActionDisabled(entry.item),
+          holder: entry.holder,
           onUse: () => onUse(entry.item),
           onSell: () => sell(entry.item.id),
+          onUnequip: () => entry.holder && equipment.unequip(entry.holder.id),
         })))
     },
   })
@@ -208,7 +228,7 @@ watch(isTrainerBattle, (val) => {
 
 function getList(category: ItemCategory | 'all') {
   return computed(() => {
-    let list = inventory.list.slice()
+    let list = entries.value.slice()
     if (category !== 'all')
       list = list.filter(e => e.item.category === category)
     else if (isTrainerBattle.value)
@@ -246,7 +266,7 @@ function sortEntries<T extends { item: Item }>(entries: T[]): T[] {
 /** Index de noms normalisés, recalculé seulement quand l'inventaire ou la langue change. */
 const searchIndex = computed(() => {
   const index = new Map<string, string>()
-  for (const { item } of inventory.list)
+  for (const { item } of ownedEntries.value)
     index.set(item.id, normalize(t(item.name)))
   return index
 })
@@ -256,7 +276,7 @@ const debouncedSearch = refDebounced(computed(() => filter.search), 120)
 const searching = computed(() => normalizeQuery(filter.search).length > 0)
 /** Résultats : tous les objets, quelle que soit la catégorie (hors combat de dresseur : objets de combat seulement). */
 const searchResults = computed(() => {
-  let list = inventory.list.slice()
+  let list = ownedEntries.value.slice()
   if (isTrainerBattle.value)
     list = list.filter(e => e.item.category === 'battle')
   return sortEntries(filterBySearchIndex(list, debouncedSearch.value, searchIndex.value))
@@ -343,7 +363,7 @@ function onUse(item: Item) {
 </script>
 
 <template>
-  <section v-if="inventory.list.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
+  <section v-if="inventory.list.length || worn.length || lootBox.count" class="h-full w-full flex flex-col gap-1 overflow-hidden">
     <!-- Recherche + tri au-dessus des catégories ; la recherche outrepasse la catégorie -->
     <UiListToolbar
       v-model:search="filter.search"
@@ -369,6 +389,16 @@ function onUse(item: Item) {
         <BoostChip />
       </template>
     </UiListToolbar>
+    <!-- Filtres d'affichage : seulement quand ils changent quelque chose -->
+    <div v-if="worn.length || hiddenCount" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 text-xs">
+      <UiCheckBox v-if="hiddenCount" v-model="filter.bestOnly" v-tooltip="t('components.panel.Inventory.bestOnlyHint')" class="gap-2 text-xs!">
+        {{ t('components.panel.Inventory.bestOnly') }}
+        <span class="text-gray-500 dark:text-gray-400">({{ hiddenCount }})</span>
+      </UiCheckBox>
+      <UiCheckBox v-if="worn.length" v-model="filter.showWorn" class="gap-2 text-xs!">
+        {{ t('components.panel.Inventory.showWorn') }}
+      </UiCheckBox>
+    </div>
     <div
       v-if="searching"
       class="tiny-scrollbar mt-1 min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-1"
@@ -377,14 +407,16 @@ function onUse(item: Item) {
     >
       <InventoryItemCard
         v-for="entry in searchResults"
-        :key="entry.item.id"
+        :key="entry.key"
         :item="entry.item"
         :qty="entry.qty"
         :layout="filter.view"
-        :disabled="isCardDisabled(entry.item)"
-        :action-disabled="isActionDisabled(entry.item)"
+        :holder="entry.holder"
+        :disabled="!entry.holder && isCardDisabled(entry.item)"
+        :action-disabled="entry.holder ? featureLock.isInventoryLocked : isActionDisabled(entry.item)"
         @use="onUse(entry.item)"
         @sell="sell(entry.item.id)"
+        @unequip="entry.holder && equipment.unequip(entry.holder.id)"
       />
       <div v-if="!searchResults.length" class="flex flex-col items-center gap-2 px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
         <p>{{ t('components.panel.Inventory.noResults') }}</p>
@@ -408,14 +440,16 @@ function onUse(item: Item) {
     >
       <InventoryItemCard
         v-for="entry in filteredList"
-        :key="entry.item.id"
+        :key="entry.key"
         :item="entry.item"
         :qty="entry.qty"
         :layout="filter.view"
-        :disabled="isCardDisabled(entry.item)"
-        :action-disabled="isActionDisabled(entry.item)"
+        :holder="entry.holder"
+        :disabled="!entry.holder && isCardDisabled(entry.item)"
+        :action-disabled="entry.holder ? featureLock.isInventoryLocked : isActionDisabled(entry.item)"
         @use="onUse(entry.item)"
         @sell="sell(entry.item.id)"
+        @unequip="entry.holder && equipment.unequip(entry.holder.id)"
       />
     </div>
   </section>

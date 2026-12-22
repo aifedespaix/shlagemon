@@ -834,6 +834,8 @@ useEventListener('keydown', (event) => {
     <ShlagemonTypeInfoModal />
     <ShlagemonWearableEquipModal />
     <ShlagemonDetailModal />
+    <ShlagemonUseItemModal />
+    <InventoryItemTransferModal />
     <ShlagemonDexInfoModal />
   </div>
 </template>

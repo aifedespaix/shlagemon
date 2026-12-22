@@ -12,7 +12,7 @@ export const fachRepel: Item = {
   details: 'data.items.fachRepel.details',
   price: 25,
   currency: 'shlagpur',
-  category: 'actif',
+  category: 'passif',
   icon: 'i-game-icons:shield-echoes',
   iconClass: 'text-fuchsia-500 dark:text-fuchsia-400',
 }

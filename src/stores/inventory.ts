@@ -1,5 +1,6 @@
 import type { ItemId } from '~/data/items'
 import type { Item, ItemCategory } from '~/type/item'
+import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
 import {
   allItems,
@@ -132,7 +133,8 @@ export const useInventoryStore = defineStore('inventory', () => {
     game.addShlagidolar(Math.floor((item.price ?? 0) / 2))
   }
 
-  function useItem(id: ItemId) {
+  /** `target` : Shlagémon soigné, le principal par défaut (la fiche en désigne un autre). */
+  function useItem(id: ItemId, target?: DexShlagemon) {
     if (featureLock.isInventoryLocked || !items.value[id])
       return false
 
@@ -197,12 +199,12 @@ export const useInventoryStore = defineStore('inventory', () => {
         },
       ])),
       [shlagPotion.id]: () => {
-        dex.healActivePercent(shlagPotion.power)
+        dex.healActivePercent(shlagPotion.power, target)
         remove(id)
         return true
       },
       [shlagPurePotion.id]: () => {
-        dex.healActivePercent(shlagPurePotion.power)
+        dex.healActivePercent(shlagPurePotion.power, target)
         remove(id)
         return true
       },
@@ -216,7 +218,7 @@ export const useInventoryStore = defineStore('inventory', () => {
 
     const typeHandlers: Record<string, (power: number) => boolean> = {
       heal: (p: number) => {
-        dex.healActive(p)
+        dex.healActive(p, target)
         remove(id)
         return true
       },

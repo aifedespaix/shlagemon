@@ -171,6 +171,7 @@ function toggleUltra() {
         </h3>
         <ShlagemonDetailEvolution :mon="mon" editable />
         <ShlagemonDetailHeldItem :mon="mon" editable />
+        <ShlagemonDetailUseItem :mon="mon" />
         <MultiExpDetailAction :mon="mon" />
         <ShlagemonXpLockToggle :mon="mon" />
         <ShlagemonFinishToggle :mon="mon" />
@@ -236,6 +237,7 @@ function toggleUltra() {
         </section>
         <section class="page" role="tabpanel" aria-labelledby="detail-tab-equipment">
           <ShlagemonDetailHeldItem :mon="mon" editable />
+          <ShlagemonDetailUseItem :mon="mon" />
           <MultiExpDetailAction :mon="mon" />
           <ShlagemonXpLockToggle :mon="mon" />
           <ShlagemonFinishToggle :mon="mon" />

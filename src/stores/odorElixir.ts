@@ -30,7 +30,10 @@ export const useOdorElixirStore = defineStore('odorElixir', () => {
     current.value = null
   }
 
-  function useOn(mon: DexShlagemon) {
+  /** `item` : utilisé directement depuis la fiche, sans passer par le choix du Shlagémon. */
+  function useOn(mon: DexShlagemon, item?: Item) {
+    if (item)
+      current.value = item
     if (!current.value)
       return false
     const before = mon.rarity

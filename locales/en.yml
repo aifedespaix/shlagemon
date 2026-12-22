@@ -1078,7 +1078,10 @@ components:
         equipped: Equipped
         equip: Equip
         use: Use
+        transfer: Hand over
+        unequip: Back to the bag
       shortcutTooltip: Set a keyboard shortcut for this item.
+      wornBy: Worn by {name}
     ItemShortcutModal:
       title: Assign a keyboard shortcut for this item
       pressKey: Press a key to assign the shortcut
@@ -1102,6 +1105,12 @@ components:
       level: Level {lvl}
       back: Not this one
       use: Use
+    ItemTransferModal:
+      title: A friendly shakedown?
+      text: '{from} is already wearing “{item}”. Rip it off and hand it to {to}?'
+      replaced: '{to} will put “{item}” back in the bag.'
+      confirm: Shake down
+      cancel: Forget it
   layout:
     GameGrid:
       inventory: Inventory
@@ -1396,6 +1405,9 @@ components:
       clearSearch: Clear search
       dimOn: Unusable items greyed out (click to stop greying them)
       dimOff: Unusable items not greyed out (click to grey them)
+      bestOnly: Cream of the crud
+      bestOnlyHint: Only show the beefiest item of each family
+      showWorn: Gear being worn
     MiniGame:
       exit: Exit
     PlayerInfos:
@@ -2383,6 +2395,7 @@ components:
       lastOne: This is your last Shlagémon, it can't be released.
       genes: Roll
       genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
+      changeItem: Swap
     DexInfo:
       hp: HP
       attack: Attack
@@ -2647,6 +2660,11 @@ components:
         missing: You don't have the {item}
         disabled: Evolution is disabled for this Shlagémon
         locked: Items can't be used right now
+      UseItem:
+        title: Use an item
+        hint: Potions and gizmos from the bag
+        empty: Nothing useful in the bag.
+        open: Rummage
     FatigueBar:
       label: Fatigue
       level: Fatigue {n}%
@@ -2664,6 +2682,34 @@ components:
       continue: Continue
       skip: Skip
       reduced: Reduced motion
+    UseItemModal:
+      title: What shall we do to {name}?
+      group:
+        heal: Patching up
+        boost: Doping
+        change: Transformation
+        shady: Shady stuff
+      action:
+        drink: Make them drink
+        use: Use
+        evolve: Evolve
+      note:
+        team: Benefits the whole team
+        merge: 'You already own {to}: they will merge'
+      reason:
+        fullHp: Already in great shape
+        knockedOut: Knocked out by the final boss
+        cooldown: Battle potions are recharging
+        arena: No effect in the arena
+        mainOnly: Only works on your main one
+        noEvolution: Evolution disabled on their sheet
+        elixirDone: Already reeks of elixir
+        slip: Would not work on them
+        locked: Bag locked for now
+        trainer: Not during a trainer battle
+      confirmText: Do this to {name}?
+      confirm: Off we go
+      cancel: Not now
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond

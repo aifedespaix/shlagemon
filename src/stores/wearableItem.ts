@@ -7,7 +7,6 @@ export const useWearableItemStore = defineStore('wearableItem', () => {
   const selectedId = ref<string | null>(null)
   const dex = useShlagedexStore()
   const equipment = useEquipmentStore()
-  const usage = useItemUsageStore()
 
   const holderId = computed(() =>
     current.value
@@ -48,8 +47,9 @@ export const useWearableItemStore = defineStore('wearableItem', () => {
     if (!current.value)
       return
     selectedId.value = monId
-    equipment.equip(monId, current.value.id)
-    usage.markUsed(current.value.id)
+    const itemId = current.value.id
+    // Déjà porté ailleurs et rien dans le sac : on demande avant de racketter.
+    useItemTransferStore().request(itemId, monId)
     close()
   }
 
