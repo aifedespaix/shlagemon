@@ -65,12 +65,14 @@ export const useSpaceCroaStore = defineStore('spaceCroa', () => {
     // Finition : tout doublon d'une espèce proche de la rareté max est pris, sans rareté minimale ni « améliore ma collection ».
     if (isFinishing(mine))
       return true
+    // « Améliore ma collection » : un shiny qui me manque est un gain, quelle que soit sa rareté.
+    const missingShiny = !!mine && enemy.isShiny && !hasShiny(mine)
+    if (upgradeOnly.value && missingShiny)
+      return true
     if (enemy.rarity < minRarity.value)
       return false
-    if (upgradeOnly.value) {
-      if (mine && enemy.rarity <= mine.rarity && !(enemy.isShiny && !mine.isShiny))
-        return false
-    }
+    if (upgradeOnly.value && mine && enemy.rarity <= mine.rarity)
+      return false
     return true
   }
 

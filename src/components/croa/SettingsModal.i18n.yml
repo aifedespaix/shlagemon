@@ -22,7 +22,7 @@ fr:
     text: Ignore un shiny (ou un ultra shiny) si tu as déjà la version brillante de cette espèce.
   upgradeOnly:
     title: Seulement ce qui améliore ma collection
-    text: Une espèce que tu n'as pas, ou une rareté plus haute que la tienne.
+    text: Une espèce que tu n'as pas, un shiny qui te manque (même sous la rareté minimale), ou une rareté plus haute que la tienne.
   rarity:
     title: Rareté minimale
     presets: Raretés rapides
@@ -72,7 +72,7 @@ en:
     text: Ignores a shiny (or ultra shiny) when you already own the shiny version of that species.
   upgradeOnly:
     title: Only what improves my collection
-    text: A species you lack, or a higher rarity than yours.
+    text: A species you lack, a shiny you are missing (even below the minimum rarity), or a higher rarity than yours.
   rarity:
     title: Minimum rarity
     presets: Quick rarities

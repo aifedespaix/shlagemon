@@ -509,10 +509,12 @@ function engageCroa() {
   if (!showCapture.value || !croa.matches(displayedEnemy.value))
     return
   croaActive = true
+  // Le combat s'arrête tout de suite : sinon un coup (auto ou au doigt) peut mettre
+  // l'ennemi K.O. avant le premier lancer, et la capture est perdue.
+  stopBattle()
   croaTimer = setTimeout(() => {
     if (!croaActive)
       return
-    stopBattle()
     displayedEnemy.value.hpCurrent = 1
     syncEnemyHp()
     croaStep()
@@ -521,7 +523,8 @@ function engageCroa() {
 
 function startBattle() {
   // Capture en cours : la reprise est faite par onCaptureEnd (échec) ou par le nouvel ennemi (succès).
-  if (captureState.value)
+  // Croa engagé : aucun combat tant qu'il n'a pas capturé ou renoncé.
+  if (captureState.value || croaActive)
     return
   clearResumeTimer()
   lastBattleStart = Date.now()
@@ -597,6 +600,7 @@ watch(
     if (id === oldId)
       return
     const val = props.enemy
+    stopCroa()
     stopBattle()
     displayedEnemy.value = val
     startBattle()

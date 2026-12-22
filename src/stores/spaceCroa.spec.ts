@@ -128,6 +128,20 @@ describe('croa de l\'espace : seuil de finition', () => {
       expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(true)
     })
 
+    it('retient un shiny manquant même sous la rareté minimale', () => {
+      const { croa } = setup(80)
+      croa.minRarity = 150
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(true)
+      croa.upgradeOnly = false
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(false)
+    })
+
+    it('ne compte pas le shiny comme manquant si j\'ai déjà l\'ultra, affichage désactivé', () => {
+      const { croa, mine } = setup(80)
+      mine.ultraUnlocked = true
+      expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(false)
+    })
+
     it('refuse un shiny moins rare quand le mien est déjà shiny', () => {
       const { croa } = setup(80, true)
       expect(croa.accepts(createDexShlagemon(base, true, 50, 10, 10))).toBe(false)

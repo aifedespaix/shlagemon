@@ -5017,7 +5017,7 @@ components:
         text: Ignores a shiny (or ultra shiny) when you already own the shiny version of that species.
       upgradeOnly:
         title: Only what improves my collection
-        text: A species you lack, or a higher rarity than yours.
+        text: A species you lack, a shiny you are missing (even below the minimum rarity), or a higher rarity than yours.
       rarity:
         title: Minimum rarity
         presets: Quick rarities
