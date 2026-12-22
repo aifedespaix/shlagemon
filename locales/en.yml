@@ -1750,6 +1750,10 @@ components:
         belt: Dense belt, fire away
         motherDown: Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags
         motherEscaped: The mothership got away
+        squadronDown: Squadron wiped out!
+        squadronBonus: Squadron bounty
+        squadronEscaped: 'The squadron got away: {downed}/{total} shot down'
+        lootFighter: 'Fighter {downed}/{total} · +{sp}'
         hull: Mothership hull
         shieldDown: Shield down! Aim for the green core
         motherHint:
@@ -4319,6 +4323,14 @@ components:
       farmTitle: You are {missing} Pure Schlags short of a Master. Go farm in space!
       farmHint: During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).
       farmGo: Go farm
+    Switches:
+      auto: Auto shooter
+      autoShort: Auto
+      autoOn: '+{n} / min'
+      autoOff: Stopped
+      fights: Fights
+      fightsOn: On
+      fightsOff: Off
     UltraScene:
       back: Expedition over…
       alarm: ⚠ Anomaly detected
@@ -4380,20 +4392,16 @@ components:
           name: Critical
           hint: Chance and power of a critical hit.
     Cockpit:
-      purse: Pure Schlags
-      auto: Auto shooter
-      autoOn: '+{n} / min'
-      off: Stopped
+      purse: '{n} pure Schlags'
       upgrade: Upgrade
       upgradeLabel: 'Upgrade the cannon, level {n} of {max}'
+      cannon: Cannon
+      maxed: Maxed
       nextShot: Next auto-shooter shot
       surcharge: Overload
       surchargeReady: Ready
       surchargeLocked: Level 20
       paused: Paused
-      fights: Fights
-      fightsOn: On
-      fightsOff: Off
   achievement:
     Item:
       claim: +{n}

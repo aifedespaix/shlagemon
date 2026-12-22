@@ -118,20 +118,13 @@ defineExpose({ updateAim })
 </script>
 
 <template>
-  <div class="pointer-events-none absolute inset-0 select-none text-cyan-300/70">
+  <div class="hud pointer-events-none absolute inset-0 select-none text-cyan-300/70">
     <div aria-hidden="true" class="absolute inset-0">
       <div class="absolute inset-x-0 top-0 h-24 from-cyan-400/10 via-cyan-300/5 to-transparent bg-gradient-to-b" />
       <div class="absolute inset-x-0 bottom-0 h-28 from-cyan-400/10 via-cyan-300/5 to-transparent bg-gradient-to-t" />
 
       <div class="absolute inset-y-0 left-0 w-20 from-cyan-400/8 via-cyan-300/4 to-transparent bg-gradient-to-r" />
       <div class="absolute inset-y-0 right-0 w-20 from-cyan-400/8 via-cyan-300/4 to-transparent bg-gradient-to-l" />
-
-      <div class="absolute inset-0">
-        <div class="absolute left-8 top-10 h-10 w-24 border-b border-l border-cyan-400/30" />
-        <div class="absolute right-8 top-10 h-10 w-24 border-b border-r border-cyan-400/30" />
-        <div class="absolute bottom-10 left-8 h-10 w-24 border-r border-t border-cyan-400/30" />
-        <div class="absolute bottom-10 right-8 h-10 w-24 border-l border-t border-cyan-400/30" />
-      </div>
 
       <div
         v-show="!aimHidden"
@@ -169,52 +162,6 @@ defineExpose({ updateAim })
         <div class="absolute bottom-0 left-1/2 h-10 w-px from-transparent via-cyan-200/40 to-transparent bg-gradient-to-b -translate-x-1/2" />
         <div class="absolute left-0 top-1/2 h-px w-10 from-transparent via-cyan-200/40 to-transparent bg-gradient-to-r -translate-y-1/2" />
         <div class="absolute right-0 top-1/2 h-px w-10 from-transparent via-cyan-200/40 to-transparent bg-gradient-to-r -translate-y-1/2" />
-      </div>
-
-      <div class="absolute inset-0">
-        <div class="absolute left-1/4 top-12 h-16 w-px from-cyan-200/40 via-cyan-200/10 to-transparent bg-gradient-to-b" />
-        <div class="absolute right-1/4 top-12 h-16 w-px from-cyan-200/40 via-cyan-200/10 to-transparent bg-gradient-to-b" />
-        <div class="absolute bottom-12 left-1/4 h-16 w-px from-transparent via-cyan-200/10 to-cyan-200/40 bg-gradient-to-b" />
-        <div class="absolute bottom-12 right-1/4 h-16 w-px from-transparent via-cyan-200/10 to-cyan-200/40 bg-gradient-to-b" />
-      </div>
-    </div>
-
-    <div class="absolute inset-x-0 top-14 flex flex-col items-center gap-2 px-4">
-      <div class="max-w-md w-full">
-        <div class="mb-1 flex items-center justify-between text-[11px] text-cyan-100/90 tracking-wider uppercase">
-          <span>{{ t('components.panel.Laboratory.researchBar.title') }}</span>
-          <span>{{ ready ? (fightsOff ? t('components.panel.Laboratory.researchBar.fightsOff') : signalReturnSeconds > 0 ? t('components.panel.Laboratory.researchBar.lost', { s: signalReturnSeconds }) : t('components.panel.Laboratory.researchBar.readyWindow', { s: signalSeconds })) : t('components.panel.Laboratory.researchBar.progress', { current: roundedProgress, total: safeThreshold }) }}</span>
-        </div>
-        <div
-          class="relative h-2 w-full overflow-hidden rounded-full bg-cyan-300/15"
-          role="progressbar"
-          :aria-label="t('components.panel.Laboratory.researchBar.title')"
-          aria-valuemin="0"
-          :aria-valuemax="safeThreshold"
-          :aria-valuenow="roundedProgress"
-          :aria-valuetext="statusLabel"
-        >
-          <div
-            class="h-full rounded-full transition-[width] duration-300 ease-out"
-            :class="ready ? 'bg-amber-300' : 'bg-cyan-300'"
-            :style="{ width: barWidthStyle }"
-          />
-        </div>
-      </div>
-
-      <div
-        v-if="waveActive"
-        class="max-w-md w-full border border-amber-300/60 rounded bg-slate-950/70 px-3 py-2 text-amber-100"
-        role="status"
-      >
-        <div class="flex items-center justify-between text-sm font-semibold">
-          <span>{{ t('components.panel.Laboratory.wave.title') }}</span>
-          <span>{{ t('components.panel.Laboratory.wave.progress', { kills: waveKills, target: waveTarget }) }}</span>
-          <span>{{ t('components.panel.Laboratory.wave.seconds', { seconds: waveSeconds }) }}</span>
-        </div>
-        <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-amber-200/20">
-          <div class="h-full rounded-full bg-amber-300 transition-[width] duration-150" :style="{ width: `${wavePercentage}%` }" />
-        </div>
       </div>
     </div>
 
@@ -257,53 +204,92 @@ defineExpose({ updateAim })
       aria-hidden="true"
     />
 
-    <!-- Pile d'annonces au centre : événement, coque, bonus armé, tir frénétique. Rien ne se superpose. -->
-    <div class="pointer-events-none absolute left-1/2 top-24 max-w-[92%] flex flex-col items-center gap-2 -translate-x-1/2">
+    <!-- Une seule colonne centrée : recherche, vague, puis annonces. Rien ne se superpose. -->
+    <div class="hud-top absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-4">
+      <div class="max-w-md w-full">
+        <div class="mb-1 flex items-center justify-between text-[11px] text-cyan-100/90 tracking-wider uppercase">
+          <span>{{ t('components.panel.Laboratory.researchBar.title') }}</span>
+          <span>{{ ready ? (fightsOff ? t('components.panel.Laboratory.researchBar.fightsOff') : signalReturnSeconds > 0 ? t('components.panel.Laboratory.researchBar.lost', { s: signalReturnSeconds }) : t('components.panel.Laboratory.researchBar.readyWindow', { s: signalSeconds })) : t('components.panel.Laboratory.researchBar.progress', { current: roundedProgress, total: safeThreshold }) }}</span>
+        </div>
+        <div
+          class="relative h-2 w-full overflow-hidden rounded-full bg-cyan-300/15"
+          role="progressbar"
+          :aria-label="t('components.panel.Laboratory.researchBar.title')"
+          aria-valuemin="0"
+          :aria-valuemax="safeThreshold"
+          :aria-valuenow="roundedProgress"
+          :aria-valuetext="statusLabel"
+        >
+          <div
+            class="h-full rounded-full transition-[width] duration-300 ease-out"
+            :class="ready ? 'bg-amber-300' : 'bg-cyan-300'"
+            :style="{ width: barWidthStyle }"
+          />
+        </div>
+      </div>
+
       <div
-        v-if="eventLabel"
-        class="rounded-full bg-slate-950/70 px-4 py-1 text-center text-sm text-white font-bold tracking-widest uppercase motion-safe:animate-pulse"
+        v-if="waveActive"
+        class="max-w-md w-full border border-amber-300/60 rounded bg-slate-950/70 px-3 py-2 text-amber-100"
         role="status"
       >
-        {{ eventLabel }}
-      </div>
-
-      <div v-if="hullRatio !== null" class="flex flex-col items-center gap-0.5">
-        <span class="text-[11px] text-rose-200 font-bold tracking-widest uppercase">{{ t('components.panel.Laboratory.events.hull') }}</span>
-        <div class="h-2 w-48 overflow-hidden rounded-full bg-rose-300/20">
-          <div class="h-full rounded-full bg-rose-400 transition-[width] duration-150" :style="{ width: `${hullRatio * 100}%` }" />
+        <div class="flex items-center justify-between text-sm font-semibold">
+          <span>{{ t('components.panel.Laboratory.wave.title') }}</span>
+          <span>{{ t('components.panel.Laboratory.wave.progress', { kills: waveKills, target: waveTarget }) }}</span>
+          <span>{{ t('components.panel.Laboratory.wave.seconds', { seconds: waveSeconds }) }}</span>
+        </div>
+        <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-amber-200/20">
+          <div class="h-full rounded-full bg-amber-300 transition-[width] duration-150" :style="{ width: `${wavePercentage}%` }" />
         </div>
       </div>
 
-      <div v-if="bonus" class="flex flex-col items-center gap-0.5 text-center" aria-live="polite">
-        <span class="text-sm font-bold tracking-widest uppercase motion-safe:animate-pulse" :class="bonus === 'nuke' ? 'text-orange-300' : 'text-violet-300'">
-          {{ t(`components.panel.Laboratory.bonus.${bonus}`) }}
-        </span>
-        <span class="text-[11px] text-white/80">{{ t('components.panel.Laboratory.bonus.hint') }}</span>
-      </div>
-
-      <div v-if="frenzySeconds > 0" class="flex flex-col items-center gap-1" aria-live="polite">
+      <div class="max-w-full flex flex-col items-center gap-2">
         <div
-          class="flex items-center gap-3 rounded-full px-4 py-1.5 shadow-lg ring-2 backdrop-blur"
-          :class="frenzyHeld ? 'bg-orange-950/80 ring-orange-400 text-orange-100' : 'bg-cyan-950/80 ring-cyan-300 text-cyan-100'"
+          v-if="eventLabel"
+          class="rounded-full bg-slate-950/70 px-4 py-1 text-center text-sm text-white font-bold tracking-widest uppercase motion-safe:animate-pulse"
+          role="status"
         >
-          <span class="text-2xl font-black leading-none tabular-nums">{{ frenzySeconds }}</span>
-          <span class="flex flex-col leading-tight">
-            <span class="text-sm font-black tracking-[0.2em] uppercase">{{ t('components.panel.Laboratory.frenzy.title') }}</span>
-            <span class="text-[11px] font-semibold" :class="frenzyHeld ? 'text-orange-200' : 'text-cyan-200 motion-safe:animate-pulse'">
-              {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.firing') : t('components.panel.Laboratory.frenzy.hold') }}
-            </span>
+          {{ eventLabel }}
+        </div>
+
+        <div v-if="hullRatio !== null" class="flex flex-col items-center gap-0.5">
+          <span class="text-[11px] text-rose-200 font-bold tracking-widest uppercase">{{ t('components.panel.Laboratory.events.hull') }}</span>
+          <div class="h-2 w-48 overflow-hidden rounded-full bg-rose-300/20">
+            <div class="h-full rounded-full bg-rose-400 transition-[width] duration-150" :style="{ width: `${hullRatio * 100}%` }" />
+          </div>
+        </div>
+
+        <div v-if="bonus" class="flex flex-col items-center gap-0.5 text-center" aria-live="polite">
+          <span class="text-sm font-bold tracking-widest uppercase motion-safe:animate-pulse" :class="bonus === 'nuke' ? 'text-orange-300' : 'text-violet-300'">
+            {{ t(`components.panel.Laboratory.bonus.${bonus}`) }}
           </span>
+          <span class="text-[11px] text-white/80">{{ t('components.panel.Laboratory.bonus.hint') }}</span>
         </div>
-        <div class="h-1.5 w-56 overflow-hidden rounded-full bg-white/15">
-          <div class="h-full rounded-full transition-[width] duration-200" :class="frenzyHeld ? 'bg-orange-400' : 'bg-cyan-300'" :style="{ width: `${frenzyRatio * 100}%` }" />
+
+        <div v-if="frenzySeconds > 0" class="flex flex-col items-center gap-1" aria-live="polite">
+          <div
+            class="flex items-center gap-3 rounded-full px-4 py-1.5 shadow-lg ring-2 backdrop-blur"
+            :class="frenzyHeld ? 'bg-orange-950/80 ring-orange-400 text-orange-100' : 'bg-cyan-950/80 ring-cyan-300 text-cyan-100'"
+          >
+            <span class="text-2xl font-black leading-none tabular-nums">{{ frenzySeconds }}</span>
+            <span class="flex flex-col leading-tight">
+              <span class="text-sm font-black tracking-[0.2em] uppercase">{{ t('components.panel.Laboratory.frenzy.title') }}</span>
+              <span class="text-[11px] font-semibold" :class="frenzyHeld ? 'text-orange-200' : 'text-cyan-200 motion-safe:animate-pulse'">
+                {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.firing') : t('components.panel.Laboratory.frenzy.hold') }}
+              </span>
+            </span>
+          </div>
+          <div class="h-1.5 w-56 overflow-hidden rounded-full bg-white/15">
+            <div class="h-full rounded-full transition-[width] duration-200" :class="frenzyHeld ? 'bg-orange-400' : 'bg-cyan-300'" :style="{ width: `${frenzyRatio * 100}%` }" />
+          </div>
+          <span class="rounded bg-slate-950/60 px-2 py-0.5 text-[11px] text-white/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
         </div>
-        <span class="rounded bg-slate-950/60 px-2 py-0.5 text-[11px] text-white/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
-      </div>
-      <div v-else-if="frenzyCooldown > 0" class="rounded-full bg-slate-950/60 px-3 py-0.5 text-[11px] text-white/70">
-        {{ t('components.panel.Laboratory.frenzy.cooldown', { seconds: frenzyCooldown }) }}
-      </div>
-      <div v-else class="rounded-full bg-amber-950/60 px-3 py-0.5 text-[11px] text-amber-200">
-        {{ t('components.panel.Laboratory.frenzy.ready') }}
+        <div v-else-if="frenzyCooldown > 0" class="hud-hint text-xs text-slate-200">
+          {{ t('components.panel.Laboratory.frenzy.cooldown', { seconds: frenzyCooldown }) }}
+        </div>
+        <div v-else class="hud-hint text-xs text-amber-200">
+          {{ t('components.panel.Laboratory.frenzy.ready') }}
+        </div>
       </div>
     </div>
 
@@ -312,7 +298,7 @@ defineExpose({ updateAim })
 
     <div
       v-if="combo >= 2"
-      class="absolute bottom-[var(--cockpit-clear,5rem)] left-3 flex flex-col items-start gap-1 text-cyan-50"
+      class="hud-combo absolute left-3 flex flex-col items-start gap-1 text-cyan-50"
       aria-live="off"
     >
       <span class="text-2xl font-bold tabular-nums">{{ t('components.panel.Laboratory.combo.label', { count: combo }) }}</span>
@@ -323,3 +309,31 @@ defineExpose({ updateAim })
     </div>
   </div>
 </template>
+
+<style scoped>
+.hud {
+  container-type: inline-size;
+}
+/* Écran étroit : la recherche passe sous les boutons du haut. Écran large : entre les deux groupes. */
+.hud-top {
+  padding-top: calc(max(0.5rem, env(safe-area-inset-top)) + 3.5rem);
+}
+.hud-combo {
+  bottom: var(--cockpit-clear, 5rem);
+}
+.hud-hint {
+  text-shadow:
+    0 1px 4px rgb(2 6 23),
+    0 0 2px rgb(2 6 23);
+}
+@container (min-width: 68rem) {
+  .hud-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  /* Le tableau de bord n'occupe que le centre : le combo descend dans le coin. */
+  .hud-combo {
+    bottom: 1.25rem;
+    left: 1.25rem;
+  }
+}
+</style>

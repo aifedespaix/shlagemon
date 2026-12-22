@@ -10,6 +10,7 @@ import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
 import { pilotLookTarget } from './laboratoryPiloting'
 import { createPlanetAssets } from './laboratoryPlanets'
 import { buildShip } from './laboratoryShips'
+import { createSquadronPath, SQUADRON_LIFE, SQUADRON_ROUTES, SQUADRON_SIZE, squadronLag, squadronPose } from './laboratorySquadron'
 
 const STAR_COUNT = 1800
 const STAR_SPREAD = 320
@@ -80,6 +81,8 @@ interface LaboratorySceneHandle {
   /** Bombe nucléaire : souffle autour de la visée puis onde vers le côté le plus étoilé du ciel. */
   /** Reçoit le début et la fin des événements (escadrille, vaisseau mère, tempête, ceinture dense). */
   onEvent: (listener: ((event: LaboratoryEvent) => void) | null) => void
+  /** Vaisseaux touchés par une arme spéciale (bombe, trou noir) et non par un tir direct. */
+  onShipHit: (listener: ((hit: LaboratoryShipHit) => void) | null) => void
   /** Autorise ou suspend le tirage d'événements (suspendu pendant les vagues et dialogues). */
   setEventsEnabled: (enabled: boolean) => void
   /** Déclenche un événement tout de suite (tests, réglages). */
@@ -97,8 +100,10 @@ export interface LaboratoryEvent {
   phase: 'start' | 'end'
   /** Modèle du vaisseau mère. */
   variant?: MotherVariant
-  /** Fin d'un vaisseau mère : détruit (sinon il s'est enfui). */
+  /** Fin d'un vaisseau mère ou d'une escadrille : détruit (sinon il s'est enfui). */
   destroyed?: boolean
+  /** Fin d'une escadrille : chasseurs abattus sur le total. */
+  squadron?: { downed: number, total: number }
 }
 
 export interface LaboratoryShipHit {
@@ -113,6 +118,8 @@ export interface LaboratoryShipHit {
   podBroken?: boolean
   /** Le bouclier vient de tomber : le noyau est à découvert. */
   shieldDown?: boolean
+  /** Chasseur abattu : où en est l'escadrille. */
+  squadron?: { downed: number, total: number }
 }
 
 export interface LaboratoryKill {
@@ -549,8 +556,21 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     weak: WeakPoint[]
     lit: Set<WeakPoint>
     weakClock: number
+    hatchClock: number
     hatchOpen: boolean
     shieldDown: boolean
+    squadron?: Squadron
+    /** Relâchement de la formation, suivi en douceur. */
+    looseness: number
+    velocity: THREE.Vector3
+    /** Pris dans un trou noir : c'est lui qui le déplace. */
+    held: boolean
+  }
+  interface Squadron {
+    path: THREE.CatmullRomCurve3
+    width: number
+    total: number
+    downed: number
   }
   const weakOf = new Map<THREE.Object3D, WeakPoint>()
   const ships: ShipBody[] = []
@@ -588,18 +608,23 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   let goldenBoost = 0
   const shipOfHull = new WeakMap<THREE.Object3D, ShipBody>()
   let eventListener: ((event: LaboratoryEvent) => void) | null = null
+  let shipHitListener: ((hit: LaboratoryShipHit) => void) | null = null
   let eventsEnabled = false
   let eventClock = 18
-  let activeEvent: { kind: LaboratoryEventKind, timeLeft: number, variant?: MotherVariant } | null = null
+  let activeEvent: { kind: LaboratoryEventKind, timeLeft: number, variant?: MotherVariant, squadron?: Squadron } | null = null
   let stormLevel = 0
   let stormTarget = 0
   let relicMarkerListener: ((marker: LaboratoryRelicMarker | null) => void) | null = null
   const markerProjected = new THREE.Vector3()
 
-  const FIGHTER_COUNT = 5
+  /** Coups infligés à un vaisseau mère par une arme spéciale. */
+  const NUKE_MOTHER_DAMAGE = 4
+  const HOLE_MOTHER_DAMAGE = 3
   const BELT_ROCKS = 34
   const MOTHER_HP = 9
   const MOTHER_LIFE = 34
+  /** Trappes de la soucoupe : ouvertes 1,6 s par cycle. */
+  const HATCH_CYCLE = 3.6
   const MOTHER_VARIANTS: MotherVariant[] = ['cruiser', 'hive', 'saucer']
   const STORM_DURATION = 16
   const BELT_DURATION = 16
@@ -612,7 +637,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     eventListener?.(event)
   }
 
-  function addShip(kind: ShipKind, side: -1 | 1, variant: MotherVariant | undefined, delay: number, slot: number): ShipBody {
+  function addShip(kind: ShipKind, side: -1 | 1, variant: MotherVariant | undefined, delay: number, slot: number, squadron?: Squadron): ShipBody {
     const model = buildShip(kind, variant)
     model.group.visible = false
     scene.add(model.group)
@@ -630,19 +655,22 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       age: 0,
       life: kind === 'mother'
         ? MOTHER_LIFE
-        : 9,
+        : SQUADRON_LIFE,
       delay,
       slot,
-      baseY: kind === 'mother'
-        ? 4 + Math.random() * 10
-        : -12 + Math.random() * 24,
+      baseY: 4 + Math.random() * 10,
       flash: 0,
       dying: false,
       weak: model.weakPoints,
       lit: new Set(),
       weakClock: 1.2,
+      hatchClock: 0,
       hatchOpen: false,
       shieldDown: false,
+      squadron,
+      looseness: 0,
+      velocity: new THREE.Vector3(),
+      held: false,
     }
     if (kind === 'mother') {
       // Environ dix coups : une lampe, une trappe ou une nacelle (2 coups) + le noyau (4 coups).
@@ -695,8 +723,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         : 1.7
     }
     if (body.variant === 'saucer') {
-      const cycle = body.age % 3.6
-      body.hatchOpen = cycle < 1.6
+      body.hatchClock = (body.hatchClock + delta) % HATCH_CYCLE
+      body.hatchOpen = body.hatchClock < 1.6
     }
     const pulse = 1 + Math.sin(body.age * 10) * 0.12
     for (const weak of body.weak) {
@@ -770,6 +798,23 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     })
   }
 
+  const shipLook = new THREE.Vector3()
+
+  /** Vol en formation : la trajectoire commune donne la place, la direction du nez et l'inclinaison. */
+  function moveFighter(body: ShipBody, squadron: Squadron, delta: number) {
+    if (body.held)
+      return
+    const group = body.model.group
+    body.looseness += (squadron.downed / squadron.total - body.looseness) * Math.min(1, delta * 0.8)
+    const pose = squadronPose(squadron.path, body.slot, body.age, body.looseness, squadron.width)
+    if (body.age > delta && delta > 0)
+      body.velocity.copy(pose.position).sub(group.position).divideScalar(delta)
+    group.position.copy(pose.position)
+    // Le nez pointe vers -Z alors que lookAt oriente +Z : on vise derrière soi.
+    group.lookAt(shipLook.copy(pose.position).sub(pose.heading))
+    group.rotateZ(pose.roll)
+  }
+
   function moveShip(body: ShipBody, delta: number) {
     if (body.delay > 0) {
       body.delay -= delta
@@ -778,25 +823,21 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     body.age += delta
     const group = body.model.group
     group.visible = true
-    const p = Math.min(1, body.age / body.life)
-    const previousX = group.position.x
-    if (body.kind === 'mother') {
+    if (body.squadron) {
+      moveFighter(body, body.squadron, delta)
+    }
+    else {
+      const p = Math.min(1, body.age / body.life)
+      const previousX = group.position.x
       const u = 1 - 2 * p
       const x = body.side * 215 * u * (0.35 + 0.65 * Math.abs(u))
       group.position.set(x, body.baseY + Math.sin(body.age * 0.6) * 1.2, -150 + Math.sin(p * Math.PI) * 14)
+      const dx = group.position.x - previousX
+      if (Math.abs(dx) > 1e-4) {
+        const target = Math.atan2(-Math.sign(dx), 0.15)
+        group.rotation.y += (target - group.rotation.y) * Math.min(1, delta * 4)
+      }
     }
-    else {
-      const x = body.side * (190 - p * 380)
-      const y = body.baseY + Math.sin(body.age * 1.7 + body.slot) * 6 + (body.slot - 2) * 3
-      group.position.set(x, y, -150 + body.slot * 5 - Math.sin(p * Math.PI) * 55)
-    }
-    const dx = group.position.x - previousX
-    if (Math.abs(dx) > 1e-4) {
-      const target = Math.atan2(-Math.sign(dx), 0.15)
-      group.rotation.y += (target - group.rotation.y) * Math.min(1, delta * 4)
-    }
-    if (body.kind === 'fighter')
-      group.rotation.z = Math.sin(body.age * 2.2 + body.slot) * 0.4
     body.model.spinners.forEach((spinner) => {
       spinner.rotation.y += delta * 0.5
     })
@@ -820,6 +861,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       phase: 'end',
       variant: finished.variant,
       destroyed,
+      squadron: finished.squadron && { downed: finished.squadron.downed, total: finished.squadron.total },
     })
   }
 
@@ -830,9 +872,16 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       ? -1
       : 1
     if (kind === 'squadron') {
-      for (let i = 0; i < FIGHTER_COUNT; i++)
-        addShip('fighter', side, undefined, i * 0.55, i)
-      activeEvent = { kind, timeLeft: 40 }
+      const width = THREE.MathUtils.clamp(camera.aspect / 1.6, 0.45, 1)
+      const squadron: Squadron = {
+        path: createSquadronPath(Math.floor(Math.random() * SQUADRON_ROUTES), side, width),
+        width,
+        total: SQUADRON_SIZE,
+        downed: 0,
+      }
+      for (let i = 0; i < SQUADRON_SIZE; i++)
+        addShip('fighter', side, undefined, squadronLag(i), i, squadron)
+      activeEvent = { kind, timeLeft: 40, squadron }
     }
     else if (kind === 'mother') {
       const variant = forcedVariant ?? MOTHER_VARIANTS[Math.floor(Math.random() * MOTHER_VARIANTS.length)]
@@ -862,7 +911,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       if (body.dying)
         continue
       moveShip(body, delta)
-      if (body.age >= body.life) {
+      if (body.age >= body.life && !body.held) {
         removeShip(body)
         if (body.kind === 'mother')
           endEvent(false)
@@ -882,7 +931,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       const squadronOver = activeEvent.kind === 'squadron' && !ships.some(ship => ship.kind === 'fighter')
       if (squadronOver || (activeEvent.kind !== 'mother' && activeEvent.kind !== 'squadron' && activeEvent.timeLeft <= 0)
         || (activeEvent.kind === 'squadron' && activeEvent.timeLeft <= 0)) {
-        endEvent()
+        const squadron = activeEvent.squadron
+        endEvent(!!squadron && squadron.downed === squadron.total)
       }
       return
     }
@@ -905,39 +955,38 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return ships.filter(ship => !ship.dying && ship.model.group.visible).flatMap(ship => ship.model.hulls.filter(hull => hull.visible))
   }
 
-  function destroyShip(body: ShipBody, point: THREE.Vector3) {
+  type ShipDeathCause = 'laser' | 'nuke' | 'hole'
+
+  function destroyShip(body: ShipBody, point: THREE.Vector3, cause: ShipDeathCause = 'laser') {
     body.dying = true
-    const mother = body.kind === 'mother'
+    if (body.kind === 'fighter') {
+      destroyFighter(body, point, cause)
+      return
+    }
     const group = body.model.group
-    const radius = mother ? 30 : 4
-    const bursts = mother ? 14 : 1
+    const bursts = 14
     let age = 0
     let fired = 0
-    const wasMother = mother
-    if (wasMother) {
-      endEvent(true)
-      spawnLootBurst(group.position.clone())
-    }
-    spawnExplosion(point.clone(), 'relic', mother ? 14 : 8)
+    endEvent(true)
+    spawnLootBurst(group.position.clone())
+    spawnExplosion(point.clone(), 'relic', 14)
     fxList.push({
       update(delta) {
         age += delta
         while (fired < bursts && age >= fired * 0.14) {
           fired++
-          const offset = new THREE.Vector3(randomSpread(radius), randomSpread(radius * 0.4), randomSpread(radius))
+          const offset = new THREE.Vector3(randomSpread(30), randomSpread(12), randomSpread(30))
           spawnExplosion(group.position.clone().add(offset), Math.random() < 0.5
             ? 'relic'
-            : 'rock', mother ? 9 : 5)
+            : 'rock', 9)
         }
-        group.scale.multiplyScalar(1 - delta * (mother ? 0.25 : 1.2))
+        group.scale.multiplyScalar(1 - delta * 0.25)
         if (age >= bursts * 0.14 + 0.2) {
-          if (mother) {
-            spawnExplosion(group.position.clone(), 'golden', 34)
-            spawnExplosion(group.position.clone(), 'relic', 24)
-            shakeLeft = 1.4
-            shakePower = 1.6
-            flashLevel = 0.8
-          }
+          spawnExplosion(group.position.clone(), 'golden', 34)
+          spawnExplosion(group.position.clone(), 'relic', 24)
+          shakeLeft = 1.4
+          shakePower = 1.6
+          flashLevel = 0.8
           return false
         }
         return true
@@ -948,14 +997,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     })
   }
 
-  /** Caisses de butin qui jaillissent de l'épave d'un vaisseau mère puis filent vers le vaisseau du joueur. */
-  function spawnLootBurst(origin: THREE.Vector3) {
+  /** Caisses de butin qui jaillissent de l'épave d'un vaisseau puis filent vers le vaisseau du joueur. */
+  function spawnLootBurst(origin: THREE.Vector3, count = 9) {
     const geometry = new THREE.BoxGeometry(2.6, 2.6, 2.6)
     const materials = [0xFFD34D, 0xB07CFF, 0x5AE0FF].map((color) => {
       const material = new THREE.MeshBasicMaterial({ color, toneMapped: false, fog: false })
       return material
     })
-    const crates = Array.from({ length: 9 }, (_, index) => {
+    const crates = Array.from({ length: count }, (_, index) => {
       const mesh = new THREE.Mesh(geometry, materials[index % materials.length])
       mesh.position.copy(origin)
       scene.add(mesh)
@@ -992,7 +1041,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
           else {
             const pull = Math.min(1, (t - 0.9) * 1.6)
             crate.mesh.position.lerp(target, 1 - Math.exp(-delta * (2 + pull * 10)))
-            crate.mesh.scale.setScalar(Math.max(0.2, 1 - pull * 0.5))
+            // Taille à l'écran à peu près constante : sinon la caisse devient un bloc aveuglant en approchant.
+            crate.mesh.scale.setScalar(THREE.MathUtils.clamp(crate.mesh.position.distanceTo(target) / 90, 0.04, 1))
             if (crate.mesh.position.distanceTo(target) < 4) {
               spawnExplosion(crate.mesh.position.clone(), 'golden', 2.4)
               crate.mesh.visible = false
@@ -1034,6 +1084,15 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         },
       }
     }
+    return {
+      ...base,
+      ship: damageShip(body, weak, hit.point),
+    }
+  }
+
+  /** Un coup porté : point faible, bouclier, coque, puis destruction. */
+  function damageShip(body: ShipBody, weak: WeakPoint | undefined, point: THREE.Vector3, cause: ShipDeathCause = 'laser'): LaboratoryShipHit {
+    const mother = body.kind === 'mother'
     body.flash = 1
     let podBroken = false
     let shieldDown = false
@@ -1045,8 +1104,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         body.weakClock = 0.45
       }
       else if (weak.kind === 'hatch') {
+        // Refermées un court instant. Ne pas toucher à `age` : c'est lui qui place le vaisseau.
         body.hatchOpen = false
-        body.age += 3.6 - (body.age % 3.6)
+        body.hatchClock = HATCH_CYCLE - 0.7
       }
       if (weak.hp <= 0 && weak.kind !== 'light' && weak.kind !== 'hatch') {
         weak.alive = false
@@ -1070,25 +1130,51 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       body.hp -= 1
     }
     const destroyed = body.hp <= 0
-    if (destroyed) {
-      destroyShip(body, hit.point)
-    }
-    else {
-      spawnExplosion(hit.point.clone(), 'rock', mother
-        ? 5
-        : 3)
-    }
+    if (destroyed)
+      destroyShip(body, point, cause)
+    else
+      spawnExplosion(point.clone(), 'rock', 5)
     return {
-      ...base,
-      ship: {
-        kind: body.kind,
-        variant: body.variant,
-        destroyed,
-        hullRatio: ratio(),
-        podBroken,
-        shieldDown,
-      },
+      kind: body.kind,
+      variant: body.variant,
+      destroyed,
+      hullRatio: Math.max(0, body.hp / body.maxHp),
+      podBroken,
+      shieldDown,
+      squadron: body.squadron && { downed: body.squadron.downed, total: body.squadron.total },
     }
+  }
+
+  /** Arme spéciale sur un vaisseau mère : plusieurs coups d'affilée, nacelles d'abord, puis noyau ou coque. */
+  function blastMother(body: ShipBody, damage: number) {
+    const total: LaboratoryShipHit = {
+      kind: 'mother',
+      variant: body.variant,
+      destroyed: false,
+      hullRatio: 1,
+    }
+    for (let i = 0; i < damage && !body.dying; i++) {
+      const weak = body.weak.find(item => item.alive && item.kind === 'pod')
+        ?? body.weak.find(item => item.alive && item.kind === 'core')
+      const point = weak
+        ? weak.mesh.getWorldPosition(new THREE.Vector3())
+        : body.model.group.position.clone().add(new THREE.Vector3(randomSpread(30), randomSpread(6), 8))
+      const hit = damageShip(body, weak, point)
+      total.destroyed = hit.destroyed
+      total.hullRatio = hit.hullRatio
+      total.podBroken ||= hit.podBroken
+      total.shieldDown ||= hit.shieldDown
+    }
+    shipHitListener?.(total)
+  }
+
+  /** Vaisseaux en vol et visibles, donc exposés aux armes spéciales. */
+  function shipsInFlight(): ShipBody[] {
+    return ships.filter(body => !body.dying && body.model.group.visible)
+  }
+
+  function onShipHit(listener: ((hit: LaboratoryShipHit) => void) | null) {
+    shipHitListener = listener
   }
 
   function onEvent(listener: ((event: LaboratoryEvent) => void) | null) {
@@ -1290,6 +1376,159 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         materials.forEach(material => material.dispose())
         sparkTrail.dispose()
         sparkMaterial.dispose()
+      },
+    })
+  }
+
+  /** Traînée de feu derrière une pièce qui tombe : quelques lueurs recyclées, qui gonflent puis s'éteignent. */
+  function createFireTrail(count: number) {
+    const puffs = Array.from({ length: count }, () => {
+      const material = new THREE.SpriteMaterial({
+        map: fireTexture,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        transparent: true,
+        opacity: 0,
+        fog: false,
+        rotation: Math.random() * 6.28,
+      })
+      material.toneMapped = false
+      const sprite = new THREE.Sprite(material)
+      sprite.visible = false
+      scene.add(sprite)
+      return { sprite, material, age: 1 }
+    })
+    let next = 0
+    return {
+      drop(position: THREE.Vector3) {
+        const puff = puffs[next]
+        next = (next + 1) % count
+        puff.sprite.position.copy(position)
+        puff.sprite.visible = true
+        puff.age = 0
+      },
+      update(delta: number) {
+        for (const puff of puffs) {
+          puff.age += delta
+          const t = Math.min(1, puff.age / 0.55)
+          puff.sprite.visible = t < 1
+          puff.sprite.scale.setScalar(4 + t * 6)
+          puff.material.opacity = (1 - t) * 0.8
+          puff.material.color.setRGB(1, 1 - t * 0.6, 1 - t * 0.9)
+        }
+      },
+      dispose() {
+        for (const puff of puffs) {
+          scene.remove(puff.sprite)
+          puff.material.dispose()
+        }
+      },
+    }
+  }
+
+  /**
+   * Mort d'un chasseur. Au laser : soit il explose net, soit il part en vrille en feu avant d'exploser.
+   * La bombe le disloque et souffle ses morceaux, le trou noir le broie.
+   */
+  function destroyFighter(body: ShipBody, point: THREE.Vector3, cause: ShipDeathCause) {
+    const squadron = body.squadron
+    if (squadron)
+      squadron.downed++
+    const group = body.model.group
+    if (cause === 'hole') {
+      spawnExplosion(group.position.clone(), 'relic', 5, { debris: 0.4, shock: 0.6 })
+      removeShip(body)
+      return
+    }
+    const cleared = !!squadron && squadron.downed === squadron.total
+    if (!motionAnimationsEnabled) {
+      spawnLootBurst(group.position.clone(), cleared ? 7 : 2)
+      removeShip(body)
+      return
+    }
+    const velocity = body.velocity.clone()
+    if (cause === 'nuke')
+      velocity.multiplyScalar(0.4).add(group.position.clone().sub(point).setZ(-10).normalize().multiplyScalar(46))
+    spawnExplosion(point.clone(), 'golden', cause === 'nuke'
+      ? 5
+      : 3, { debris: 0.4 })
+    const fall = cause === 'laser' && Math.random() < 0.55
+      ? THREE.MathUtils.randFloat(0.7, 1.05)
+      : 0
+    const spin = randomSpread(2) < 0
+      ? -9
+      : 9
+    const trail = createFireTrail(26)
+    const pieces: Array<{ mesh: THREE.Object3D, velocity: THREE.Vector3, spin: THREE.Vector3 }> = []
+    const world = new THREE.Vector3()
+    let age = 0
+    let dropClock = 0
+    let blown = false
+
+    function blow() {
+      blown = true
+      const centre = group.position.clone()
+      spawnExplosion(centre, 'volatile', 8, { shock: 1.2 })
+      spawnExplosion(centre.clone().add(new THREE.Vector3(randomSpread(8), randomSpread(6), 2)), 'golden', 5, { debris: 0.5 })
+      shakeLeft = Math.max(shakeLeft, 0.3)
+      shakePower = Math.max(shakeLeft > 0.3
+        ? shakePower
+        : 0, 0.45)
+      spawnLootBurst(centre, cleared ? 7 : 2)
+      // Nez, fuselage et ailes se détachent et gardent l'élan du chasseur ; feux et tuyères s'éteignent.
+      const parts = new Set<THREE.Object3D>(body.model.hulls)
+      for (const mesh of group.children.slice()) {
+        const material = (mesh as THREE.Mesh).material as THREE.Material
+        if (!parts.has(mesh) || !material.visible) {
+          mesh.visible = false
+          continue
+        }
+        scene.attach(mesh)
+        pieces.push({
+          mesh,
+          velocity: velocity.clone().multiplyScalar(0.55).add(new THREE.Vector3(randomSpread(2), randomSpread(2), randomSpread(2)).normalize().multiplyScalar(THREE.MathUtils.randFloat(12, 26))),
+          spin: new THREE.Vector3(randomSpread(16), randomSpread(16), randomSpread(16)),
+        })
+      }
+    }
+
+    fxList.push({
+      update(delta) {
+        age += delta
+        dropClock -= delta
+        const drop = dropClock <= 0
+        if (drop)
+          dropClock = 0.06
+        trail.update(delta)
+        if (!blown) {
+          velocity.y -= 34 * delta
+          group.position.addScaledVector(velocity, delta)
+          group.rotateZ(spin * delta)
+          group.rotateX(-1.1 * delta)
+          if (drop)
+            trail.drop(group.position)
+          if (age >= fall)
+            blow()
+          return true
+        }
+        const t = age - fall
+        const shrink = Math.max(0.001, 1 - Math.max(0, t - 0.7) / 0.6)
+        pieces.forEach((piece, index) => {
+          piece.mesh.position.addScaledVector(piece.velocity, delta)
+          piece.mesh.rotation.x += piece.spin.x * delta
+          piece.mesh.rotation.y += piece.spin.y * delta
+          piece.mesh.rotation.z += piece.spin.z * delta
+          if (t > 0.7)
+            piece.mesh.scale.setScalar(2.4 * shrink)
+          if (drop && t < 0.8 && index % 2 === 0)
+            trail.drop(piece.mesh.getWorldPosition(world))
+        })
+        return t < 1.3
+      },
+      dispose() {
+        pieces.forEach(({ mesh }) => scene.remove(mesh))
+        trail.dispose()
+        removeShip(body)
       },
     })
   }
@@ -1919,6 +2158,22 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         best = { x: nearestProjected.x, y: nearestProjected.y, type: body.type }
       }
     }
+    // Chasseurs et points faibles allumés : prioritaires sur les astéroïdes voisins, sinon un doigt ne les attrape jamais.
+    for (const body of shipsInFlight()) {
+      const targets = body.kind === 'fighter'
+        ? [body.model.group]
+        : body.weak.filter(weak => isWeakActive(body, weak)).map(weak => weak.mesh)
+      for (const target of targets) {
+        target.getWorldPosition(nearestProjected).project(camera)
+        if (Math.abs(nearestProjected.x) > 1 || Math.abs(nearestProjected.y) > 1)
+          continue
+        const distance = Math.hypot((nearestProjected.x - ndcX) * camera.aspect, nearestProjected.y - ndcY) * 0.6
+        if (distance < bestDistance) {
+          bestDistance = distance
+          best = { x: nearestProjected.x, y: nearestProjected.y, type: 'rock' }
+        }
+      }
+    }
     return best
   }
 
@@ -2319,6 +2574,15 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
       pending.push({ body, delay: Math.max(0, dx) * 0.55 })
     }
+    // Les vaisseaux encaissent un souffle plus large que les astéroïdes : une bombe doit coucher une escadrille.
+    const shipsPending: Array<{ body: ShipBody, delay: number }> = []
+    for (const body of shipsInFlight()) {
+      bodyPoint.copy(body.model.group.position).project(camera)
+      const distance = Math.hypot(bodyPoint.x - origin.x, bodyPoint.y - origin.y)
+      const swept = (bodyPoint.x - origin.x) * side > -0.2 && Math.abs(bodyPoint.y - origin.y) < 0.8
+      if (distance < 1 || (swept && Math.abs(bodyPoint.x) < 1.3))
+        shipsPending.push({ body, delay: 0.12 + distance * 0.5 })
+    }
 
     const group = new THREE.Group()
     group.position.set(0, 0, -70)
@@ -2418,6 +2682,18 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
           killPlanet(body, 'nuke', 1.6)
           pending.splice(i, 1)
         }
+        for (let i = shipsPending.length - 1; i >= 0; i--) {
+          shipsPending[i].delay -= delta
+          if (shipsPending[i].delay > 0)
+            continue
+          const [{ body }] = shipsPending.splice(i, 1)
+          if (body.dying || !ships.includes(body))
+            continue
+          if (body.kind === 'mother')
+            blastMother(body, NUKE_MOTHER_DAMAGE)
+          else
+            shipHitListener?.(damageShip(body, undefined, blastPoint, 'nuke'))
+        }
         return age < duration + 0.4
       },
       dispose() {
@@ -2440,6 +2716,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const HOLE_DEPTH = 235
   const HOLE_SPEED = FORWARD_SPEED * 0.4
   const HOLE_RADIUS = 90
+  const HOLE_SHIP_RADIUS = 190
   const HOLE_MAX_KILLS = 16
   const HOLE_SCALE = 7
   const HOLE_PARTICLES = 240
@@ -2621,6 +2898,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     scene.add(shock)
 
     const captured = new Set<PlanetBody>()
+    const caughtShips = new Map<ShipBody, number>()
     const relative = new THREE.Vector3()
     let age = 0
     let finished = false
@@ -2675,6 +2953,33 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
             body.group.scale.setScalar(Math.max(0.15, body.scale * (1 - closeness * 0.8)))
             body.group.rotation.z += delta * closeness * 6
           }
+          // Chasseurs : ils perdent le contrôle, tournoient en se rapprochant et finissent broyés.
+          for (const body of shipsInFlight()) {
+            if (body.kind === 'fighter' && !caughtShips.has(body) && age > 0.5 && body.model.group.position.distanceTo(centre) < HOLE_SHIP_RADIUS) {
+              caughtShips.set(body, 0)
+              body.held = true
+            }
+          }
+          for (const [body, since] of caughtShips) {
+            const time = since + delta
+            caughtShips.set(body, time)
+            const shipGroup = body.model.group
+            relative.copy(shipGroup.position).sub(centre)
+            const distance = relative.length()
+            const grip = Math.min(1, time / 1.2)
+            relative.applyAxisAngle(worldUp, delta * grip * (0.5 + 40 / Math.max(20, distance)))
+            relative.multiplyScalar(Math.exp(-delta * grip * (0.7 + time * 0.5)))
+            // L'élan du chasseur s'épuise au lieu de s'arrêter net.
+            relative.addScaledVector(body.velocity, delta * (1 - grip))
+            shipGroup.position.copy(centre).add(relative)
+            shipGroup.rotateZ(delta * grip * 7)
+            shipGroup.rotateX(delta * grip * 2)
+            shipGroup.scale.setScalar(2.4 * THREE.MathUtils.clamp(distance / 45, 0.25, 1))
+            if (distance < HOLE_SCALE * 1.6) {
+              caughtShips.delete(body)
+              shipHitListener?.(damageShip(body, undefined, shipGroup.position, 'hole'))
+            }
+          }
         }
         else if (!finished) {
           finished = true
@@ -2684,6 +2989,17 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
             killPlanet(body, 'hole', 1.2)
           }
           captured.clear()
+          for (const body of caughtShips.keys())
+            shipHitListener?.(damageShip(body, undefined, body.model.group.position, 'hole'))
+          caughtShips.clear()
+          for (const body of shipsInFlight()) {
+            if (body.kind !== 'mother')
+              continue
+            relative.copy(body.model.group.position).project(camera)
+            nearestProjected.copy(centre).project(camera)
+            if (Math.hypot(relative.x - nearestProjected.x, relative.y - nearestProjected.y) < 0.8)
+              blastMother(body, HOLE_MOTHER_DAMAGE)
+          }
           spawnExplosion(centre.clone(), 'relic', 14)
           onEnd(kills)
         }
@@ -2712,6 +3028,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   function cleanup() {
     relicMarkerListener = null
     eventListener = null
+    shipHitListener = null
     ships.slice().forEach(removeShip)
     fxList.forEach(fx => fx.dispose())
     fxList.length = 0
@@ -2747,6 +3064,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     nuke,
     blackHole,
     onEvent,
+    onShipHit,
     setEventsEnabled,
     triggerEvent,
   }

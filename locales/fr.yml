@@ -1757,6 +1757,10 @@ components:
         belt: Ceinture dense, tire sans compter
         motherDown: Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs
         motherEscaped: Le vaisseau mère s'est enfui
+        squadronDown: Escadrille anéantie !
+        squadronBonus: 'Prime d''escadrille'
+        squadronEscaped: 'L''escadrille s''est enfuie : {downed}/{total} abattus'
+        lootFighter: 'Chasseur {downed}/{total} · +{sp}'
         hull: Coque du vaisseau mère
         shieldDown: Bouclier tombé ! Vise le noyau vert
         motherHint:
@@ -4326,6 +4330,14 @@ components:
       farmTitle: Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l'espace !
       farmHint: En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).
       farmGo: Aller farmer
+    Switches:
+      auto: Tireur auto
+      autoShort: Auto
+      autoOn: '+{n} / min'
+      autoOff: Arrêté
+      fights: Combats
+      fightsOn: Activés
+      fightsOff: Coupés
     UltraScene:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée
@@ -4387,20 +4399,16 @@ components:
           name: Critique
           hint: Chance et puissance d’un coup critique.
     Cockpit:
-      purse: Schlags purs
-      auto: Tireur auto
-      autoOn: '+{n} / min'
-      off: Arrêté
+      purse: '{n} Schlags purs'
       upgrade: Améliorer
       upgradeLabel: 'Améliorer le canon, niveau {n} sur {max}'
+      cannon: Canon
+      maxed: Max
       nextShot: Prochain tir du tireur
       surcharge: Surcharge
       surchargeReady: Prête
       surchargeLocked: Niveau 20
       paused: En pause
-      fights: Combats
-      fightsOn: Activés
-      fightsOff: Coupés
   achievement:
     Item:
       claim: +{n}

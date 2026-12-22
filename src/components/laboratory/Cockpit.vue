@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { AUTO_MAX_TOTAL, autoChainMax, totalLevels } from '~/utils/autoShooter'
+import { AUTO_MAX_TOTAL, AUTO_TRACK_IDS, autoChainMax, surchargeCooldownMs, totalLevels } from '~/utils/autoShooter'
 
 /**
- * Tableau de bord du champ d'astéroïdes : une seule barre basse et translucide.
- * De gauche à droite : la récolte, le tireur auto, la chaîne, la surcharge et les combats.
- * Sur un écran étroit, elle passe sur deux rangées.
+ * Instrument de bord, centré entre les deux canons : un cadran en arc (chaîne, prochain tir,
+ * récolte) et deux ailes symétriques, l'atelier à gauche et la surcharge à droite.
+ * Tout ce qui n'est pas un bouton laisse passer les tirs.
  */
 const props = defineProps<{
   /** Avancement jusqu'au prochain tir du tireur, de 0 à 1. */
@@ -22,111 +22,124 @@ const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const shooter = useAutoShooterStore()
-const laboratory = useLaboratoryStore()
 const k = 'components.laboratory.Cockpit'
 
 const total = computed(() => totalLevels(shooter.levels))
+const maxed = computed(() => total.value >= AUTO_MAX_TOTAL)
+/** Une amélioration est à portée de bourse : l'aile gauche s'allume. */
+const affordable = computed(() => AUTO_TRACK_IDS.some(id => shooter.canBuy(id)))
 const chainShown = computed(() => (Math.round(shooter.multiplier * 10) / 10).toLocaleString('fr-FR'))
+const running = computed(() => shooter.enabled && !props.paused)
 /** La couleur chauffe quand la chaîne approche de son plafond. */
-const chainClass = computed(() => {
+const heat = computed(() => {
+  if (!running.value)
+    return '#94a3b8'
   const max = autoChainMax(shooter.levels.chain)
   const part = max > 0
     ? (shooter.multiplier - 1) / max
     : 0
   if (part >= 0.9)
-    return 'text-amber-300'
+    return '#fcd34d'
   if (part >= 0.5)
-    return 'text-orange-300'
-  return 'text-cyan-200'
+    return '#fdba74'
+  return '#a5f3fc'
 })
-const surchargeReady = computed(() => props.surchargeSeconds <= 0 && !props.paused)
-const surchargeWait = computed(() => props.surchargeSeconds > 99
-  ? `${Math.ceil(props.surchargeSeconds / 60)} min`
-  : `${props.surchargeSeconds} s`)
-const fightsOn = computed({
-  get: () => !laboratory.fightsDisabled,
-  set: on => (laboratory.fightsDisabled = !on),
+
+const surchargeReady = computed(() => shooter.surchargeUnlocked && props.surchargeSeconds <= 0 && !props.paused)
+/** Part de la recharge déjà faite, de 0 à 1. */
+const surchargeCharge = computed(() => shooter.surchargeUnlocked
+  ? 1 - Math.min(1, (props.surchargeSeconds * 1000) / surchargeCooldownMs(shooter.levels))
+  : 0)
+const surchargeStatus = computed(() => {
+  if (!shooter.surchargeUnlocked)
+    return t(`${k}.surchargeLocked`)
+  if (props.surchargeSeconds > 0)
+    return `${Math.floor(props.surchargeSeconds / 60)}:${String(props.surchargeSeconds % 60).padStart(2, '0')}`
+  return props.paused
+    ? t(`${k}.paused`)
+    : t(`${k}.surchargeReady`)
 })
 </script>
 
 <template>
-  <div class="cockpit" data-cockpit @pointerdown.stop>
-    <div class="cockpit-bar rounded-2xl bg-slate-950/45 p-1.5 text-slate-50 ring-1 ring-white/15">
-      <div class="area-purse flex items-center gap-1.5 px-2" :aria-label="t(`${k}.purse`)">
-        <span class="i-carbon-diamond-outline shrink-0 text-violet-300" aria-hidden="true" />
-        <span class="text-lg font-bold tabular-nums">{{ fmt(Math.floor(game.shlagpur)) }}</span>
-        <span
-          v-if="shooter.lastGain > 0"
-          :key="shotCount"
-          class="chain-pop cockpit-gain text-sm text-amber-200 font-semibold tabular-nums"
-        >+{{ fmt(shooter.lastGain) }}</span>
-      </div>
+  <div class="cockpit pointer-events-none">
+    <div class="cockpit-row">
+      <button
+        type="button"
+        class="wing is-left"
+        :class="affordable ? 'is-lit' : ''"
+        :aria-label="t(`${k}.upgradeLabel`, { n: total, max: AUTO_MAX_TOTAL })"
+        @pointerdown.stop
+        @click="emit('upgrade')"
+      >
+        <span class="wing-plate" aria-hidden="true">
+          <span class="wing-fill" :style="{ transform: `scaleX(${total / AUTO_MAX_TOTAL})` }" />
+        </span>
+        <svg class="wing-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M6 1 H99 L87 99 H1 V28 Z" />
+        </svg>
+        <span class="wing-text">
+          <span class="wing-title">{{ t(`${k}.upgrade`) }}</span>
+          <span class="wing-sub"><span class="wing-word">{{ t(`${k}.cannon`) }}</span>{{ maxed ? t(`${k}.maxed`) : `${total}/${AUTO_MAX_TOTAL}` }}</span>
+        </span>
+        <span class="wing-icon i-carbon-upgrade" aria-hidden="true" />
+      </button>
 
-      <div class="area-auto min-w-0 flex items-center gap-1">
-        <button
-          type="button"
-          role="switch"
-          class="cockpit-control min-w-0"
-          :aria-checked="shooter.enabled"
-          @click="shooter.enabled = !shooter.enabled"
-        >
-          <span class="cockpit-switch" :class="shooter.enabled ? 'is-on' : ''" aria-hidden="true" />
-          <span class="min-w-0 flex flex-col text-left leading-tight">
-            <span class="truncate text-sm font-semibold">{{ t(`${k}.auto`) }}</span>
-            <span class="truncate text-xs text-slate-300">{{ shooter.enabled ? t(`${k}.autoOn`, { n: fmt(Math.round(shooter.perMinute)) }) : t(`${k}.off`) }}</span>
-          </span>
-        </button>
-        <button type="button" class="cockpit-control bg-white/10" :aria-label="t(`${k}.upgradeLabel`, { n: total, max: AUTO_MAX_TOTAL })" @click="emit('upgrade')">
-          <span class="i-carbon-upgrade text-lg text-brand-300" aria-hidden="true" />
-          <span class="cockpit-word text-sm font-semibold">{{ t(`${k}.upgrade`) }}</span>
-          <span class="text-xs text-slate-300 tabular-nums">{{ total }}/{{ AUTO_MAX_TOTAL }}</span>
-        </button>
-      </div>
-
-      <div class="area-chain flex flex-col items-center justify-center gap-1 px-2">
-        <span :key="chainShown" class="chain-pop text-2xl font-bold leading-none tabular-nums" :class="chainClass">×{{ chainShown }}</span>
+      <div class="dial" :style="{ '--heat': heat }">
+        <svg viewBox="0 0 200 104" class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          <path d="M10 100 A90 90 0 0 1 190 100" class="dial-glass" />
+          <path d="M22 100 A78 78 0 0 1 178 100" class="dial-ticks" pathLength="100" />
+          <path d="M10 100 A90 90 0 0 1 190 100" class="dial-track" />
+          <path
+            v-if="running"
+            d="M10 100 A90 90 0 0 1 190 100"
+            class="dial-arc"
+            pathLength="100"
+            :style="{ strokeDashoffset: 100 - shotRatio * 100, transition: shotRatio < 0.05 ? 'none' : 'stroke-dashoffset 260ms linear' }"
+          />
+          <path v-if="shotCount > 0" :key="shotCount" d="M10 100 A90 90 0 0 1 190 100" class="dial-flash" />
+        </svg>
         <span
-          class="relative h-1.5 w-full overflow-hidden rounded-full bg-white/15"
+          class="sr-only"
           role="progressbar"
           :aria-label="t(`${k}.nextShot`)"
           :aria-valuenow="Math.round(shotRatio * 100)"
           aria-valuemin="0"
           aria-valuemax="100"
-        >
-          <span
-            v-if="shooter.enabled && !paused"
-            class="block h-full rounded-full bg-cyan-300"
-            :style="{ width: `${shotRatio * 100}%`, transition: shotRatio < 0.05 ? 'none' : 'width 260ms linear' }"
-          />
-          <span v-if="shotCount > 0" :key="shotCount" class="shot-flash absolute inset-0 bg-white" />
+        />
+        <span
+          v-if="shooter.lastGain > 0 && shotCount > 0"
+          :key="`gain-${shotCount}`"
+          class="dial-gain"
+          aria-hidden="true"
+        >+{{ fmt(shooter.lastGain) }}</span>
+        <span class="dial-chain">
+          <span :key="chainShown" class="chain-pop inline-block">×{{ chainShown }}</span>
+        </span>
+        <span class="dial-purse" :aria-label="t(`${k}.purse`, { n: fmt(Math.floor(game.shlagpur)) })">
+          <span class="i-game-icons:cut-diamond shrink-0 text-violet-300" aria-hidden="true" />
+          {{ fmt(Math.floor(game.shlagpur)) }}
         </span>
       </div>
 
       <button
         type="button"
-        class="area-surcharge cockpit-control justify-center"
-        :class="shooter.surchargeUnlocked && surchargeReady ? 'bg-brand text-brand-on' : 'bg-white/10 text-slate-300'"
-        :disabled="!shooter.surchargeUnlocked || !surchargeReady"
+        class="wing is-right"
+        :class="surchargeReady ? 'is-ready' : ''"
+        :disabled="!surchargeReady"
+        @pointerdown.stop
         @click="emit('surcharge')"
       >
-        <span class="text-lg" :class="shooter.surchargeUnlocked ? 'i-carbon-flash-filled' : 'i-carbon-locked'" aria-hidden="true" />
-        <span class="flex flex-col text-left leading-tight">
-          <span class="text-sm font-semibold">{{ t(`${k}.surcharge`) }}</span>
-          <span class="text-xs tabular-nums opacity-90">{{ !shooter.surchargeUnlocked ? t(`${k}.surchargeLocked`) : surchargeSeconds > 0 ? surchargeWait : paused ? t(`${k}.paused`) : t(`${k}.surchargeReady`) }}</span>
+        <span class="wing-plate" aria-hidden="true">
+          <span class="wing-fill" :style="{ transform: `scaleX(${surchargeCharge})` }" />
         </span>
-      </button>
-
-      <button
-        type="button"
-        role="switch"
-        class="area-fights cockpit-control"
-        :aria-checked="fightsOn"
-        @click="fightsOn = !fightsOn"
-      >
-        <span class="cockpit-switch" :class="fightsOn ? 'is-on' : ''" aria-hidden="true" />
-        <span class="min-w-0 flex flex-col text-left leading-tight">
-          <span class="truncate text-sm font-semibold">{{ t(`${k}.fights`) }}</span>
-          <span class="truncate text-xs text-slate-300">{{ fightsOn ? t(`${k}.fightsOn`) : t(`${k}.fightsOff`) }}</span>
+        <svg class="wing-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M94 1 H1 L13 99 H99 V28 Z" />
+        </svg>
+        <span class="wing-icon" :class="shooter.surchargeUnlocked ? 'i-carbon-flash-filled' : 'i-carbon-locked'" aria-hidden="true" />
+        <span class="wing-text">
+          <span class="wing-title">{{ t(`${k}.surcharge`) }}</span>
+          <span class="wing-sub">{{ surchargeStatus }}</span>
         </span>
       </button>
     </div>
@@ -136,115 +149,290 @@ const fightsOn = computed({
 <style scoped>
 .cockpit {
   container-type: inline-size;
+  color: #f8fafc;
 }
-/* Écran étroit : récolte, chaîne et surcharge en haut, interrupteurs en bas. */
-.cockpit-bar {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas:
-    'purse purse purse purse purse chain chain chain surch surch surch surch'
-    'gun gun gun gun gun gun gun gun fight fight fight fight';
-  align-items: stretch;
-  gap: 0.375rem;
-}
-.area-purse {
-  grid-area: purse;
-}
-.area-auto {
-  grid-area: gun;
-}
-.area-chain {
-  grid-area: chain;
-}
-.area-surcharge {
-  grid-area: surch;
-}
-.area-fights {
-  grid-area: fight;
-}
-.cockpit-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.625rem;
-  border-radius: 0.625rem;
-  transition: background-color 0.14s ease;
-}
-.cockpit-control:disabled {
-  cursor: not-allowed;
-}
-.cockpit-control:focus-visible {
-  outline: 2px solid rgb(var(--brand-300));
-  outline-offset: 1px;
-}
-@media (hover: hover) {
-  .cockpit-control:hover:not(:disabled) {
-    background-color: rgb(255 255 255 / 0.18);
-  }
-  .cockpit-control.bg-brand:hover:not(:disabled) {
-    background-color: rgb(var(--brand-solid));
-    filter: brightness(1.12);
-  }
-}
-.cockpit-switch {
+/* Un cadran central fixe et deux ailes de même largeur : l'ensemble reste centré quoi qu'affichent les textes. */
+.cockpit-row {
+  --dial: 8.25rem;
   position: relative;
-  flex: none;
-  width: 2rem;
-  height: 1.125rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.25);
-  transition: background-color 0.16s ease;
+  display: grid;
+  grid-template-columns: minmax(0, 12.5rem) var(--dial) minmax(0, 12.5rem);
+  align-items: end;
+  justify-content: center;
 }
-.cockpit-switch::after {
+/* Ombre douce sous l'instrument : lisible sur un astéroïde clair, sans dessiner de boîte. */
+.cockpit-row::before {
   content: '';
   position: absolute;
-  top: 0.125rem;
-  left: 0.125rem;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 9999px;
-  background: #fff;
-  transition: transform 0.16s ease;
+  inset: -1.5rem -4rem -1rem;
+  background: radial-gradient(50% 100% at 50% 100%, rgb(2 6 23 / 0.8), rgb(2 6 23 / 0.45) 55%, transparent);
 }
-.cockpit-switch.is-on {
+
+.dial {
+  position: relative;
+  height: calc(var(--dial) * 0.52);
+}
+.dial path {
+  fill: none;
+}
+.dial .dial-glass {
+  fill: rgb(2 6 23 / 0.5);
+}
+.dial-track {
+  stroke: rgb(165 243 252 / 0.22);
+  stroke-width: 5;
+}
+.dial-ticks {
+  stroke: rgb(165 243 252 / 0.4);
+  stroke-width: 5;
+  stroke-dasharray: 0.6 4.37;
+}
+.dial-arc {
+  stroke: var(--heat);
+  stroke-width: 5;
+  stroke-dasharray: 100;
+  filter: drop-shadow(0 0 5px var(--heat));
+}
+.dial-flash {
+  stroke: #fff;
+  stroke-width: 7;
+  opacity: 0;
+  animation: dial-flash 480ms ease-out;
+}
+.dial-chain,
+.dial-purse,
+.dial-gain {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dial-chain {
+  bottom: 1.25rem;
+  color: var(--heat);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.dial-purse {
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+.dial-gain {
+  bottom: 100%;
+  color: #fde68a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0;
+  text-shadow: 0 1px 4px rgb(2 6 23);
+  animation: dial-gain 1300ms ease-out;
+}
+
+.wing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 3rem;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+}
+.wing.is-left {
+  margin-right: -0.375rem;
+  padding: 0 1rem 0 0.375rem;
+  text-align: right;
+}
+.wing.is-right {
+  margin-left: -0.375rem;
+  padding: 0 0.375rem 0 1rem;
+  text-align: left;
+}
+.wing:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.wing:disabled {
+  cursor: not-allowed;
+}
+.wing:focus-visible {
+  outline: 2px solid #a5f3fc;
+  outline-offset: 3px;
+}
+.wing-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(15 23 42 / 0.62);
+  transition: background-color 0.15s ease;
+}
+.is-left .wing-plate {
+  clip-path: polygon(6% 0, 100% 0, 88% 100%, 0 100%, 0 28%);
+}
+.is-right .wing-plate {
+  clip-path: polygon(94% 0, 0 0, 12% 100%, 100% 100%, 100% 28%);
+}
+/* Remplissage : niveaux du canon à gauche, recharge à droite, tous deux en partant du cadran. */
+.wing-fill {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--brand-solid) / 0.42);
+  transition: transform 0.4s linear;
+}
+.is-left .wing-fill {
+  transform-origin: right;
+}
+.is-right .wing-fill {
+  transform-origin: left;
+}
+.wing-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wing-edge path {
+  fill: none;
+  stroke: rgb(165 243 252 / 0.35);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.is-lit .wing-edge path {
+  stroke: #c4b5fd;
+}
+.is-ready .wing-fill {
   background: rgb(var(--brand-solid));
 }
-.cockpit-switch.is-on::after {
-  transform: translateX(0.875rem);
+.is-ready .wing-edge path {
+  stroke: #fff;
 }
-.cockpit-word,
-.cockpit-gain {
+.is-ready {
+  filter: drop-shadow(0 0 10px rgb(var(--brand-solid) / 0.9));
+}
+.wing-icon,
+.wing-text {
+  position: relative;
+}
+.wing-icon {
+  display: none;
+  flex: none;
+  font-size: 1.25rem;
+  color: #a5f3fc;
+}
+.is-ready .wing-icon {
+  color: #fff;
+}
+.wing-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.wing-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.wing-sub {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.wing-title,
+.wing-sub {
+  white-space: nowrap;
+}
+.wing-word {
   display: none;
 }
-@container (min-width: 46rem) {
-  .cockpit-bar {
-    grid-template-columns: minmax(7rem, 1fr) auto minmax(6.5rem, 9rem) auto auto;
-    grid-template-areas: 'purse gun chain surch fight';
+.is-ready .wing-sub {
+  color: #fff;
+}
+@media (hover: hover) {
+  .wing:hover:not(:disabled) .wing-plate {
+    background: rgb(51 65 85 / 0.8);
   }
 }
-@container (min-width: 58rem) {
-  .cockpit-word,
-  .cockpit-gain {
+
+@container (min-width: 23rem) {
+  .wing-icon {
+    display: block;
+  }
+}
+@container (min-width: 40rem) {
+  .wing-word {
     display: inline;
+    margin-right: 0.3em;
+  }
+  .cockpit-row {
+    --dial: 11.5rem;
+  }
+  .wing {
+    height: 3.5rem;
+    gap: 0.75rem;
+  }
+  .wing.is-left {
+    margin-right: -0.625rem;
+    padding: 0 2rem 0 1rem;
+  }
+  .wing.is-right {
+    margin-left: -0.625rem;
+    padding: 0 1rem 0 2rem;
+  }
+  .wing-title {
+    font-size: 1rem;
+  }
+  .wing-sub {
+    font-size: 0.8125rem;
+  }
+  .wing-icon {
+    font-size: 1.5rem;
+  }
+  .dial-chain {
+    bottom: 1.75rem;
+    font-size: 2.25rem;
+  }
+  .dial-purse {
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
   }
 }
+/* Téléphone couché : on garde le petit cadran pour laisser la place au ciel. */
+@media (max-height: 30rem) {
+  .cockpit-row {
+    --dial: 8.25rem;
+  }
+  .wing {
+    height: 3rem;
+  }
+  .dial-chain {
+    bottom: 1.25rem;
+    font-size: 1.625rem;
+  }
+  .dial-purse {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
 .chain-pop {
   animation: chain-pop 260ms ease-out;
 }
 @keyframes chain-pop {
   from {
-    transform: scale(1.3);
+    transform: scale(1.25);
   }
   to {
     transform: scale(1);
   }
 }
-.shot-flash {
-  opacity: 0;
-  animation: shot-flash 450ms ease-out;
-}
-@keyframes shot-flash {
+@keyframes dial-flash {
   from {
     opacity: 0.95;
   }
@@ -252,10 +440,29 @@ const fightsOn = computed({
     opacity: 0;
   }
 }
+@keyframes dial-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  18%,
+  60% {
+    opacity: 1;
+    transform: translateY(-0.125rem);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .chain-pop,
-  .shot-flash {
-    animation-duration: 1ms;
+  .dial-flash {
+    animation: none;
+  }
+  .wing,
+  .wing-fill {
+    transition: none;
   }
 }
 </style>
