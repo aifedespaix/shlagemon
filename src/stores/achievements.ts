@@ -656,7 +656,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   function isVisible(id: string): boolean {
     if (unlocked.value[id])
       return true
-    const hidden = hiddenSeries.get(id)
+    const hidden = hiddenSeries.get(id as `${string}-${number}`)
     if (hidden)
       return hidden === 'slip' && slipRoad.discovered
     // Le boss final reste secret tant qu'il ne s'est pas montré.
