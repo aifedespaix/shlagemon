@@ -150,10 +150,10 @@ function toggleUltra() {
               {{ mon.isUltra ? t('components.shlagemon.Detail.ultraOn') : t('components.shlagemon.Detail.ultraOff') }}
             </UiButton>
           </div>
+          <ShlagemonDetailLineage :mon="mon" />
           <p class="rounded-xl bg-gray-100 p-3 text-sm text-gray-600 italic dark:bg-white/5 dark:text-gray-300">
             {{ t(mon.base.description) }}
           </p>
-          <ShlagemonDetailLineage :mon="mon" />
         </div>
       </div>
       <div class="tiny-scrollbar flex flex-col gap-3 overflow-y-auto p-4">
