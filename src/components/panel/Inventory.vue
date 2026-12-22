@@ -17,6 +17,7 @@ import { useKingPotionStore } from '~/stores/kingPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
 
+const audio = useAudioStore()
 const inventory = useInventoryStore()
 const lootBox = useLootBoxStore()
 const eggBox = useEggBoxStore()
@@ -115,6 +116,13 @@ const listClass = computed(() => filter.view === 'grid'
   : 'flex flex-col gap-1')
 
 const tabComponents = new Map<ItemCategory | 'all', Component>()
+function sell(id: Item['id']) {
+  if (!inventory.items[id])
+    return
+  inventory.sell(id)
+  audio.playSynthSfx('shCoins')
+}
+
 function getTabComponent(category: ItemCategory | 'all') {
   if (tabComponents.has(category))
     return tabComponents.get(category)!
@@ -133,7 +141,7 @@ function getTabComponent(category: ItemCategory | 'all') {
           disabled: isCardDisabled(entry.item),
           actionDisabled: isActionDisabled(entry.item),
           onUse: () => onUse(entry.item),
-          onSell: () => inventory.sell(entry.item.id),
+          onSell: () => sell(entry.item.id),
         })))
     },
   })
@@ -376,7 +384,7 @@ function onUse(item: Item) {
         :disabled="isCardDisabled(entry.item)"
         :action-disabled="isActionDisabled(entry.item)"
         @use="onUse(entry.item)"
-        @sell="inventory.sell(entry.item.id)"
+        @sell="sell(entry.item.id)"
       />
       <div v-if="!searchResults.length" class="flex flex-col items-center gap-2 px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
         <p>{{ t('components.panel.Inventory.noResults') }}</p>
@@ -407,7 +415,7 @@ function onUse(item: Item) {
         :disabled="isCardDisabled(entry.item)"
         :action-disabled="isActionDisabled(entry.item)"
         @use="onUse(entry.item)"
-        @sell="inventory.sell(entry.item.id)"
+        @sell="sell(entry.item.id)"
       />
     </div>
   </section>

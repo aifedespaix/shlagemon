@@ -8,12 +8,18 @@ import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoChainMax, autoCritChance, autoCritP
  * Schlags purs, gain estimé par minute et meilleur achat.
  */
 const open = defineModel<boolean>({ required: true })
+const audio = useAudioStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const shooter = useAutoShooterStore()
 const { levels, enabled, invested, perMinute, multiplier, lastGain } = storeToRefs(shooter)
 const k = 'components.laboratory.AutoShooter'
+
+function upgrade(id: AutoTrackId) {
+  if (shooter.buy(id))
+    audio.playSynthSfx('lbUpgrade')
+}
 
 function effect(id: AutoTrackId, level: number): string {
   switch (id) {
@@ -148,7 +154,7 @@ const paybackHours = computed(() => {
           type="valid"
           size="sm"
           :disabled="!shooter.canBuy(id)"
-          @click="shooter.buy(id)"
+          @click="upgrade(id)"
         >
           {{ fmt(shooter.costOf(id) ?? 0) }}
         </UiButton>

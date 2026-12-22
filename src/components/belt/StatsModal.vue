@@ -14,6 +14,7 @@ import { masterTotalChance } from '~/utils/capture'
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 
+const audio = useAudioStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
@@ -136,6 +137,7 @@ const specHint = computed(() => rank.value < 1
     ].join(' '))
 function choose(id: (typeof BELT_SPEC_IDS)[number]) {
   if (resistance.chooseSpec(id)) {
+    audio.playSynthSfx('lbUpgrade')
     toast.success(t(`${k}.specChosen`, {
       name: t(`${k}.${id}`),
     }), { category: 'money', level: 0 })
@@ -143,7 +145,8 @@ function choose(id: (typeof BELT_SPEC_IDS)[number]) {
 }
 
 function upgrade() {
-  resistance.upgradeBelt()
+  if (resistance.upgradeBelt())
+    audio.playSynthSfx('lbUpgrade')
 }
 </script>
 

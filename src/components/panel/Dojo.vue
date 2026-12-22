@@ -4,6 +4,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import { glandhi } from '~/data/characters/glandhi'
 import { dojoDurationMs, dojoTrainingWins } from '~/utils/dojo'
 
+const audio = useAudioStore()
 const panel = useMainPanelStore()
 const dojo = useDojoStore()
 const game = useGameStore()
@@ -141,17 +142,25 @@ function start() {
   if (!mon || !canStart.value)
     return
   const res = dojo.startTraining(mon.id, mon.rarity, points.value)
-  if (res.ok)
+  if (res.ok) {
+    audio.playSynthSfx('djStart')
     selected.value = null
+  }
+  else {
+    audio.playSynthSfx('shDeny')
+  }
 }
 
 function collect(monId: string) {
-  dojo.collect(monId)
+  if (dojo.collect(monId))
+    audio.playSynthSfx('djDone')
 }
 
 function collectAll() {
-  for (const job of readyJobs.value)
-    dojo.collect(job.monId)
+  // Un seul gong pour toute la fournée.
+  const collected = [...readyJobs.value].filter(job => dojo.collect(job.monId))
+  if (collected.length)
+    audio.playSynthSfx('djDone')
 }
 
 defineExpose({ selected })

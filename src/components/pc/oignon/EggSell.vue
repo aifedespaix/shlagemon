@@ -2,6 +2,7 @@
 import { slipEggLots } from '~/data/slipRoad'
 
 /** Rachat d'œufs : des lots, des Shlagpurs, un quota par jour. Les œufs psy partent en dernier. */
+const audio = useAudioStore()
 const { t } = useI18n()
 const slip = useSlipRoadStore()
 const game = useGameStore()
@@ -10,6 +11,8 @@ const score = inject<ReturnType<typeof useSlipRoadScore> | null>('slipScore', nu
 
 function sell(id: string) {
   const r = slip.sellEggs(id)
+  if (r.ok)
+    audio.playSynthSfx('slCash')
   message.value = r.ok
     ? t('components.pc.Oignon.eggs.sold', { n: r.shlagpur })
     : t(`components.pc.Oignon.tradeError.${r.reason}`)

@@ -12,6 +12,7 @@ import { toast } from '~/modules/toast'
  * Tout se paie en Schlags purs.
  */
 const open = defineModel<boolean>({ required: true })
+const audio = useAudioStore()
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
@@ -33,6 +34,7 @@ function buyRepel() {
     return
   game.addShlagpur(-repelTotal.value)
   inventory.add(fachRepel.id, repelQty.value)
+  audio.playSynthSfx('lbBuy')
   // Premier achat : l'entrée « auto » apparaît dans les potions actives.
   ambush.unlock()
   toast.success(t(`${k}.repelBought`, { n: repelQty.value }), { category: 'money', level: 0 })
@@ -59,19 +61,24 @@ function buyMaster() {
     return
   game.addShlagpur(-total.value)
   inventory.add(masterShlageball.id, qty.value)
+  audio.playSynthSfx('lbBuy')
   toast.success(t(`${k}.bought`, {
     n: fmt(qty.value),
   }), { category: 'money', level: 0 })
 }
 
 function buyBelt() {
-  if (resistance.buyBelt())
+  if (resistance.buyBelt()) {
+    audio.playSynthSfx('lbBuy')
     toast.success(t(`${k}.beltBought`), { category: 'money', level: 0 })
+  }
 }
 
 function upgrade() {
-  if (resistance.upgradeBelt())
+  if (resistance.upgradeBelt()) {
+    audio.playSynthSfx('lbUpgrade')
     toast.success(t(`${k}.upgraded`, { n: beltLevel.value }), { category: 'money', level: 0 })
+  }
 }
 </script>
 

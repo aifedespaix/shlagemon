@@ -4,6 +4,7 @@ import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { norman } from '~/data/characters/norman'
 
+const audio = useAudioStore()
 const { t, tm, locale } = useI18n()
 const breeding = useBreedingStore()
 const dex = useShlagedexStore()
@@ -120,16 +121,20 @@ function selectMon(mon: Readonly<{ id: string }>) {
 }
 
 function start() {
-  breeding.startSelected()
+  audio.playSynthSfx(breeding.startSelected()
+    ? 'brStart'
+    : 'shDeny')
 }
 
 function collect(type: EggType) {
-  breeding.collectEgg(type)
+  if (breeding.collectEgg(type))
+    audio.playSynthSfx('brEgg')
 }
 
 function collectAll() {
-  for (const job of readyJobs.value)
-    breeding.collectEgg(job.type)
+  const collected = [...readyJobs.value].filter(job => breeding.collectEgg(job.type))
+  if (collected.length)
+    audio.playSynthSfx('brEgg')
 }
 </script>
 

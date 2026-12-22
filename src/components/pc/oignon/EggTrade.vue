@@ -9,6 +9,7 @@ import { eggIds } from '~/stores/eggBox'
 const props = defineProps<{ id: string }>()
 const emit = defineEmits<{ back: [], terms: [], done: [] }>()
 
+const audio = useAudioStore()
 const { t } = useI18n()
 const slip = useSlipRoadStore()
 const score = inject<ReturnType<typeof useSlipRoadScore> | null>('slipScore', null)
@@ -33,6 +34,7 @@ function hold() {
     score?.pulse(60)
     return
   }
+  audio.playSynthSfx('slDeal')
   done.value = true
   score?.mode('after')
 }

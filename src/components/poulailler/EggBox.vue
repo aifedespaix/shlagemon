@@ -8,6 +8,7 @@ import { durationMinutes, formatCountdown, hatchDurationForRarity, INCUBATOR_SLO
 /** Contenu de la boîte à œufs : tuiles d'œufs d'élevage puis d'œufs trouvés. */
 const emit = defineEmits<{ started: [] }>()
 
+const audio = useAudioStore()
 const eggs = useEggStore()
 const box = useEggBoxStore()
 const eggMonsModal = useEggMonsModalStore()
@@ -60,6 +61,7 @@ function startCommon(id: EggItemId): void {
     return
   if (eggs.startIncubation(eggTypeMap[id])) {
     box.removeEgg(id)
+    audio.playSynthSfx('egSet')
     emit('started')
   }
 }
@@ -69,6 +71,7 @@ function startBreeding(entry: BreedingEntry): void {
     return
   if (eggs.startIncubation(entry.type, { isBreeding: true, forcedMonId: entry.monId, forcedRarity: entry.rarity })) {
     box.removeBreedingEgg(entry.id)
+    audio.playSynthSfx('egSet')
     emit('started')
   }
 }

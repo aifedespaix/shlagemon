@@ -14,6 +14,7 @@ const emit = defineEmits<{
   traded: [deposits: SlipDeposit[]]
 }>()
 
+const audio = useAudioStore()
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const slip = useSlipRoadStore()
@@ -73,6 +74,7 @@ function done() {
     score?.pulse(60)
     return
   }
+  audio.playSynthSfx('slDeal')
   emit('traded', result.deposits)
 }
 </script>

@@ -10,6 +10,7 @@ import { weeklyType } from '~/utils/laboratoryWeekly'
 
 /** Feuille « nouvelle expédition » : choix de la mission, puis des Shlagémons de chaque poste. */
 const open = defineModel<boolean>({ required: true })
+const audio = useAudioStore()
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const store = useLaboratoryExpeditionStore()
@@ -242,8 +243,10 @@ function auto() {
 function launch() {
   if (!mission.value || running.value.has(mission.value.id) || !complete.value || !worthIt.value || !chosenMons.value.every(m => !!m && inMode([m]).length))
     return
-  if (store.start(mission.value.id, squad.value as string[], mode.value))
+  if (store.start(mission.value.id, squad.value as string[], mode.value)) {
+    audio.playSynthSfx('lbLaunch')
     open.value = false
+  }
 }
 </script>
 

@@ -11,6 +11,7 @@ import { IMPLANT_BASE_COST, IMPLANT_IDS, implantCritChance, implantTotal } from 
  * Pick a Shlagémon, then buy levels of its four implants, without limit.
  * Étron comments every purchase in the speech bubble.
  */
+const audio = useAudioStore()
 const panel = useMainPanelStore()
 const factory = useFactoryStore()
 const game = useGameStore()
@@ -109,11 +110,15 @@ function buy(id: ImplantId, count: 1 | 'max') {
   const before = factory.levelOf(mon, id)
   const result = factory.buy(mon, id, count)
   if (!result.ok) {
+    audio.playSynthSfx('shDeny')
     say('broke')
     return
   }
   const name = t(`components.factory.ImplantCard.implants.${id}.name`)
   const level = result.level
+  audio.playSynthSfx(Math.floor(level / 10) > Math.floor(before / 10) || result.levels > 1
+    ? 'fxUpgrade'
+    : 'fxImplant')
   if (id === 'crit' && implantCritChance(level) >= 0.25 && implantCritChance(before) < 0.25) {
     say('critHigh')
   }

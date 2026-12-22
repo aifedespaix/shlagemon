@@ -15,6 +15,7 @@ import {
  * Émmosüce, la ressourcerie de l'abbé Bière. On donne l'inutile, la cagnotte
  * monte, l'étal de l'heure s'ouvre et les remises grandissent.
  */
+const audio = useAudioStore()
 const panel = useMainPanelStore()
 const emmosuce = useEmmosuceStore()
 const inventory = useInventoryStore()
@@ -108,6 +109,8 @@ function giveWanted(w: { itemId: string, qty: number }) {
   const gained = emmosuce.donate([
     { id: w.itemId, qty: w.qty },
   ], now.value)
+  if (gained > 0)
+    audio.playSynthSfx('emDonate')
   say('donate', { pts: gained })
 }
 
@@ -120,6 +123,8 @@ function giveUseless() {
   }
   const gained = emmosuce.donate(quickList.value.list.map(e => ({ id: e.id, qty: e.qty })))
   recapOpen.value = false
+  if (gained > 0)
+    audio.playSynthSfx('emDonate')
   say('donate', { pts: gained })
 }
 const modal = ref(false)
@@ -132,8 +137,10 @@ const ticketLines = computed<TicketLine[]>(() => quickList.value.list.map(e => (
   points: e.points,
 })))
 function onDonated(pts: number) {
-  if (pts > 0)
+  if (pts > 0) {
+    audio.playSynthSfx('emDonate')
     say('donate', { pts })
+  }
 }
 
 function canAfford(slot: ShelfSlot, qty: number) {
@@ -156,13 +163,23 @@ const specials = computed(() => {
   }))
 })
 function buySpecial(id: string) {
-  if (emmosuce.buySpecial(id, now.value))
+  if (emmosuce.buySpecial(id, now.value)) {
+    audio.playSynthSfx('emRare')
     say('buy')
+  }
+  else {
+    audio.playSynthSfx('shDeny')
+  }
 }
 
 function buy(slot: ShelfSlot, qty: number) {
-  if (emmosuce.buy(slot, qty, now.value))
+  if (emmosuce.buy(slot, qty, now.value)) {
+    audio.playSynthSfx('emBuy')
     say('buy')
+  }
+  else {
+    audio.playSynthSfx('shDeny')
+  }
 }
 
 function createIntro(next: () => void): DialogNode[] {

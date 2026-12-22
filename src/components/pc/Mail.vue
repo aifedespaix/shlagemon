@@ -6,6 +6,7 @@ import { etronDecision } from '~/data/etronDecisions'
  * Shlagmail: the mails received as the player progresses, sorted into the
  * inbox and the spam folder. Some carry Shlagidolars to collect.
  */
+const audio = useAudioStore()
 const { t } = useI18n()
 const bar = useBarStore()
 const chatTime = useChatTime()
@@ -55,6 +56,8 @@ function setFolder(value: Folder) {
 const collected = ref(0)
 function claim(id: string) {
   collected.value = bar.claimAttachment(id)
+  if (collected.value > 0)
+    audio.playSynthSfx('shCoins')
 }
 watch(openId, () => {
   collected.value = 0

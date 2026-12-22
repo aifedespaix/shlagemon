@@ -7,6 +7,7 @@ import { SPLOT_DAILY_RATE, SPLOT_PROMO_PERCENT, splotFullPrice } from '~/utils/s
  * payment. The daily 1 % is written on the offer itself: it is a gag the
  * player signs knowingly.
  */
+const audio = useAudioStore()
 const { t } = useI18n()
 const sub = useSplotireichyStore()
 const game = useGameStore()
@@ -37,7 +38,7 @@ function onScroll() {
 function pay() {
   if (!agreed.value || !sub.subscribe())
     return
-  sfx.play('pcOpen')
+  audio.playSynthSfx('shPay')
 }
 </script>
 

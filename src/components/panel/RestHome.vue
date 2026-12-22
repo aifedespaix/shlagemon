@@ -10,6 +10,7 @@ import { REST_SLOTS } from '~/utils/fatigue'
  * récupèrent bien plus vite. Un lit libre ouvre le choix de qui coucher ; sur PC
  * la liste des fatigués reste à droite.
  */
+const audio = useAudioStore()
 const panel = useMainPanelStore()
 const dex = useShlagedexStore()
 const fatigue = useFatigueStore()
@@ -42,7 +43,10 @@ function openPicker() {
   picking.value = true
 }
 function lay(mon: DexShlagemon) {
-  say(fatigue.rest(mon.id)
+  const resting = fatigue.rest(mon.id)
+  if (resting)
+    audio.playSynthSfx('innBed')
+  say(resting
     ? 'rest'
     : 'full')
   if (!tired.value.length || !freeBeds.value)
@@ -50,6 +54,7 @@ function lay(mon: DexShlagemon) {
 }
 function wake(mon: DexShlagemon) {
   if (fatigue.release(mon.id)) {
+    audio.playSynthSfx('innWake')
     say(fatigue.levelOf(mon) <= 0
       ? 'ready'
       : 'release')

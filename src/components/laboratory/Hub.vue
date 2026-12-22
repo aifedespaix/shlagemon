@@ -13,6 +13,7 @@ import { openAction } from '~/utils/notificationActions'
 /** Accueil du laboratoire : le vaisseau, l'épreuve finale et les emplacements d'expédition. */
 const props = defineProps<{ finaleUnlocked: boolean }>()
 const emit = defineEmits<{ ship: [], finale: [] }>()
+const audio = useAudioStore()
 const { t, locale } = useI18n()
 const { fmt } = useNumberFormat()
 const dex = useShlagedexStore()
@@ -52,6 +53,7 @@ function progress(e: { startedAt: number, endsAt: number }) {
 function collect(id: string) {
   const loot = store.collect(id)
   if (loot) {
+    audio.playSynthSfx('lbReturn')
     toast.success(t(`${ek}.collected`, {
       shlagpur: formatCompact(loot.shlagpur, locale.value),
     }), { category: 'money', level: 0, pop: true })
