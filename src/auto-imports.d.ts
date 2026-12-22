@@ -580,6 +580,201 @@ declare global {
   // @ts-ignore
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
+  // @ts-ignore
+  export type { CrewMember, AnomalyStage } from './composables/useAnomalyStage'
+  import('./composables/useAnomalyStage')
+  // @ts-ignore
+  export type { BattleCoreOptions } from './composables/useBattleCore'
+  import('./composables/useBattleCore')
+  // @ts-ignore
+  export type { BattleshipPhase, BattleshipLog } from './composables/useBattleship'
+  import('./composables/useBattleship')
+  // @ts-ignore
+  export type { BreedingEntry } from './composables/useBreedingEggs'
+  import('./composables/useBreedingEggs')
+  // @ts-ignore
+  export type { Direction4, DirectionKeysOptions } from './composables/useDirectionKeys'
+  import('./composables/useDirectionKeys')
+  // @ts-ignore
+  export type { FaintAutoEmitResult } from './composables/useFaintAutoEmit'
+  import('./composables/useFaintAutoEmit')
+  // @ts-ignore
+  export type { FloatingKind, FloatingEntry, FloatingNumbersOptions } from './composables/useFloatingNumbers'
+  import('./composables/useFloatingNumbers')
+  // @ts-ignore
+  export type { DurationUnit, DurationPart } from './composables/useFormatDuration'
+  import('./composables/useFormatDuration')
+  // @ts-ignore
+  export type { KingScoutReport } from './composables/useKingScouting'
+  import('./composables/useKingScouting')
+  // @ts-ignore
+  export type { MonItemGroup, MonItemKind, MonItem } from './composables/useMonItems'
+  import('./composables/useMonItems')
+  // @ts-ignore
+  export type { PageHeadOptions } from './composables/usePageHead'
+  import('./composables/usePageHead')
+  // @ts-ignore
+  export type { PcMenuItem, PcMenuEntry, PcMenuState } from './composables/usePcContextMenu'
+  import('./composables/usePcContextMenu')
+  // @ts-ignore
+  export type { PcPendingDialog } from './composables/usePcDialogsHost'
+  import('./composables/usePcDialogsHost')
+  // @ts-ignore
+  export type { PcShell, PcDialogs, PcFileActions, PcWindowControl } from './composables/usePcShell'
+  import('./composables/usePcShell')
+  // @ts-ignore
+  export type { PwaEnvironment } from './composables/usePwaEnvironment'
+  import('./composables/usePwaEnvironment')
+  // @ts-ignore
+  export type { ZoneQuest, QuestReward } from './composables/useQuests'
+  import('./composables/useQuests')
+  // @ts-ignore
+  export type { SeoHead } from './composables/useSeoHead'
+  import('./composables/useSeoHead')
+  // @ts-ignore
+  export type { SlidingPuzzle, PuzzleDirection } from './composables/useSlidingPuzzle'
+  import('./composables/useSlidingPuzzle')
+  // @ts-ignore
+  export type { SwipeDirection, SwipeHandleOptions } from './composables/useSwipeHandle'
+  import('./composables/useSwipeHandle')
+  // @ts-ignore
+  export type { TableTalk } from './composables/useTableTalk'
+  import('./composables/useTableTalk')
+  // @ts-ignore
+  export type { TimedEntry } from './composables/useTimedEntries'
+  import('./composables/useTimedEntries')
+  // @ts-ignore
+  export type { TranslateFn } from './composables/useTranslate'
+  import('./composables/useTranslate')
+  // @ts-ignore
+  export type { VillageObjective } from './composables/useVillageProgress'
+  import('./composables/useVillageProgress')
+  // @ts-ignore
+  export type { OwnedEntry } from './composables/useWornItems'
+  import('./composables/useWornItems')
+  // @ts-ignore
+  export type { Achievement, AchievementEvent } from './stores/achievements'
+  import('./stores/achievements')
+  // @ts-ignore
+  export type { AchievementSort, AchievementFilterStatus } from './stores/achievementsFilter'
+  import('./stores/achievementsFilter')
+  // @ts-ignore
+  export type { ArenaResult, ArenaSpeed, DuelResult } from './stores/arena'
+  import('./stores/arena')
+  // @ts-ignore
+  export type { AutoPotionStat, AutoPotionTiers, AutoPotionTier } from './stores/autoPotion'
+  import('./stores/autoPotion')
+  // @ts-ignore
+  export type { AutoBombResult } from './stores/autoShooter'
+  import('./stores/autoShooter')
+  // @ts-ignore
+  export type { BackLayer } from './stores/backNavigation'
+  import('./stores/backNavigation')
+  // @ts-ignore
+  export type { PcContact, BarRoundResult } from './stores/bar'
+  import('./stores/bar')
+  // @ts-ignore
+  export type { AttackResult } from './stores/battle'
+  import('./stores/battle')
+  // @ts-ignore
+  export type { BattleRewardEvent } from './stores/battleFeedback'
+  import('./stores/battleFeedback')
+  // @ts-ignore
+  export type { BattleHudSide, BattleHudState } from './stores/battleHud'
+  import('./stores/battleHud')
+  // @ts-ignore
+  export type { BreedingJob, BreedingState } from './stores/breeding'
+  import('./stores/breeding')
+  // @ts-ignore
+  export type { BlackjackHand, RouletteResult, SlotResult } from './stores/casino'
+  import('./stores/casino')
+  // @ts-ignore
+  export type { DeckSort } from './stores/deckFilter'
+  import('./stores/deckFilter')
+  // @ts-ignore
+  export type { DexSort, DexStatus } from './stores/dexFilter'
+  import('./stores/dexFilter')
+  // @ts-ignore
+  export type { DexInfoLive } from './stores/dexInfoModal'
+  import('./stores/dexInfoModal')
+  // @ts-ignore
+  export type { DialogDone } from './stores/dialog'
+  import('./stores/dialog')
+  // @ts-ignore
+  export type { DojoTrainingJob } from './stores/dojo'
+  import('./stores/dojo')
+  // @ts-ignore
+  export type { EggType, Egg } from './stores/egg'
+  import('./stores/egg')
+  // @ts-ignore
+  export type { EggItemId, BreedingEggItem } from './stores/eggBox'
+  import('./stores/eggBox')
+  // @ts-ignore
+  export type { EtronPoint, DecisionEntry } from './stores/etron'
+  import('./stores/etron')
+  // @ts-ignore
+  export type { EventMap, EventCallback } from './stores/event'
+  import('./stores/event')
+  // @ts-ignore
+  export type { EvolutionScene } from './stores/evolution'
+  import('./stores/evolution')
+  // @ts-ignore
+  export type { ImplantPurchase } from './stores/factory'
+  import('./stores/factory')
+  // @ts-ignore
+  export type { InventorySort } from './stores/inventoryFilter'
+  import('./stores/inventoryFilter')
+  // @ts-ignore
+  export type { Expedition } from './stores/laboratoryExpedition'
+  import('./stores/laboratoryExpedition')
+  // @ts-ignore
+  export type { MainPanel } from './stores/mainPanel'
+  import('./stores/mainPanel')
+  // @ts-ignore
+  export type { CombatClickStats } from './stores/manualAttackStats'
+  import('./stores/manualAttackStats')
+  // @ts-ignore
+  export type { MobileTab } from './stores/mobileTab'
+  import('./stores/mobileTab')
+  // @ts-ignore
+  export type { MotionPrompt } from './stores/motionOnboarding'
+  import('./stores/motionOnboarding')
+  // @ts-ignore
+  export type { MultiExpObjectiveKind, MultiExpObjective } from './stores/multiExp'
+  import('./stores/multiExp')
+  // @ts-ignore
+  export type { MusicPlaylist } from './stores/musicLibrary'
+  import('./stores/musicLibrary')
+  // @ts-ignore
+  export type { RepeatMode } from './stores/musicPlayer'
+  import('./stores/musicPlayer')
+  // @ts-ignore
+  export type { ToastState } from './stores/notifications'
+  import('./stores/notifications')
+  // @ts-ignore
+  export type { PcNodeKind, PcNode, PcSlot, PcSystemFolder } from './stores/pcFiles'
+  import('./stores/pcFiles')
+  // @ts-ignore
+  export type { UpdateCheckStatus, UpdateProgress } from './stores/pwaUpdate'
+  import('./stores/pwaUpdate')
+  // @ts-ignore
+  export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
+  import('./stores/shortcuts')
+  // @ts-ignore
+  export type { SlipDeposit, SlipTradeResult } from './stores/slipRoad'
+  import('./stores/slipRoad')
+  // @ts-ignore
+  export type { SplotLedgerEntry, SplotSettlement } from './stores/splotireichy'
+  import('./stores/splotireichy')
+  // @ts-ignore
+  export type { TrainerBattleSpeed } from './stores/trainerBattle'
+  import('./stores/trainerBattle')
+  // @ts-ignore
+  export type { UltraSceneItem } from './stores/ultraScene'
+  import('./stores/ultraScene')
+  // @ts-ignore
+  export type { TravelMapApi } from './stores/zoneTravel'
+  import('./stores/zoneTravel')
 }
 
 // for vue template auto import
@@ -587,9 +782,46 @@ import { UnwrapRef } from 'vue'
 declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
+    readonly AUTO_POTION_STATS: UnwrapRef<typeof import('./stores/autoPotion')['AUTO_POTION_STATS']>
+    readonly BOARD_SIZE: UnwrapRef<typeof import('./composables/useBattleship')['BOARD_SIZE']>
+    readonly CAPTURE_FULL_COLOR_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_FULL_COLOR_CHANCE']>
+    readonly CAPTURE_INVITE_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_CHANCE']>
+    readonly CAPTURE_INVITE_HP_RATIO: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_HP_RATIO']>
+    readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
+    readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
+    readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
+    readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
+    readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
+    readonly MAX_COMBAT_HISTORY: UnwrapRef<typeof import('./stores/manualAttackStats')['MAX_COMBAT_HISTORY']>
+    readonly MAX_FOLLOWED: UnwrapRef<typeof import('./stores/quests')['MAX_FOLLOWED']>
+    readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
+    readonly MON_ITEM_GROUPS: UnwrapRef<typeof import('./composables/useMonItems')['MON_ITEM_GROUPS']>
+    readonly MOTION_INVITE_CAPTURES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_CAPTURES']>
+    readonly MOTION_INVITE_KILLS: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_KILLS']>
+    readonly MOTION_REVIEW_USES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_REVIEW_USES']>
+    readonly MULTI_EXP_BASE_POOL: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_BASE_POOL']>
+    readonly MULTI_EXP_MAX_ACTIVE_COST: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_ACTIVE_COST']>
+    readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
+    readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
+    readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
+    readonly PC_SYSTEM_FOLDERS: UnwrapRef<typeof import('./stores/pcFiles')['PC_SYSTEM_FOLDERS']>
+    readonly PC_TRASH: UnwrapRef<typeof import('./stores/pcFiles')['PC_TRASH']>
+    readonly PSY_PITY_SPECIES_ID: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_SPECIES_ID']>
+    readonly PSY_PITY_THRESHOLD: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_THRESHOLD']>
+    readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>
+    readonly SHOP_SEARCH_MIN_ITEMS: UnwrapRef<typeof import('./composables/useShopTabs')['SHOP_SEARCH_MIN_ITEMS']>
+    readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
+    readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
+    readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
+    readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
+    readonly bestColumn: UnwrapRef<typeof import('./composables/useConnectFour')['bestColumn']>
+    readonly check: UnwrapRef<typeof import('./composables/useTicTacToe')['check']>
+    readonly checkWin: UnwrapRef<typeof import('./composables/useConnectFour')['checkWin']>
+    readonly combos: UnwrapRef<typeof import('./composables/useTicTacToe')['combos']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly computedAsync: UnwrapRef<typeof import('@vueuse/core')['computedAsync']>
     readonly computedEager: UnwrapRef<typeof import('@vueuse/core')['computedEager']>
@@ -598,10 +830,14 @@ declare module 'vue' {
     readonly controlledComputed: UnwrapRef<typeof import('@vueuse/core')['controlledComputed']>
     readonly controlledRef: UnwrapRef<typeof import('@vueuse/core')['controlledRef']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
+    readonly createBattleshipAI: UnwrapRef<typeof import('./composables/useBattleship')['createBattleshipAI']>
+    readonly createConnectFourBoard: UnwrapRef<typeof import('./composables/useConnectFour')['createConnectFourBoard']>
     readonly createDisposableDirective: UnwrapRef<typeof import('@vueuse/core')['createDisposableDirective']>
     readonly createEventHook: UnwrapRef<typeof import('@vueuse/core')['createEventHook']>
     readonly createGlobalState: UnwrapRef<typeof import('@vueuse/core')['createGlobalState']>
     readonly createInjectionState: UnwrapRef<typeof import('@vueuse/core')['createInjectionState']>
+    readonly createModalStore: UnwrapRef<typeof import('./stores/helpers')['createModalStore']>
+    readonly createPcFileActions: UnwrapRef<typeof import('./composables/usePcFileActions')['createPcFileActions']>
     readonly createReactiveFn: UnwrapRef<typeof import('@vueuse/core')['createReactiveFn']>
     readonly createRef: UnwrapRef<typeof import('@vueuse/core')['createRef']>
     readonly createReusableTemplate: UnwrapRef<typeof import('@vueuse/core')['createReusableTemplate']>
@@ -613,26 +849,44 @@ declare module 'vue' {
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
+    readonly directionFromKey: UnwrapRef<typeof import('./composables/useDirectionKeys')['directionFromKey']>
+    readonly dojoTrainingCost: UnwrapRef<typeof import('./stores/dojo')['dojoTrainingCost']>
+    readonly drop: UnwrapRef<typeof import('./composables/useConnectFour')['drop']>
+    readonly durationParts: UnwrapRef<typeof import('./composables/useFormatDuration')['durationParts']>
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
+    readonly eggIds: UnwrapRef<typeof import('./stores/eggBox')['eggIds']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
+    readonly findBestMove: UnwrapRef<typeof import('./composables/useTicTacToe')['findBestMove']>
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getCurrentWatcher: UnwrapRef<typeof import('vue')['getCurrentWatcher']>
+    readonly getValidColumns: UnwrapRef<typeof import('./composables/useConnectFour')['getValidColumns']>
+    readonly gossipsAt: UnwrapRef<typeof import('./stores/bar')['gossipsAt']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
     readonly injectHead: UnwrapRef<typeof import('@unhead/vue')['injectHead']>
     readonly injectLocal: UnwrapRef<typeof import('@vueuse/core')['injectLocal']>
+    readonly isActivityPanel: UnwrapRef<typeof import('./stores/mainPanel')['isActivityPanel']>
+    readonly isDark: UnwrapRef<typeof import('./composables/dark')['isDark']>
     readonly isDefined: UnwrapRef<typeof import('@vueuse/core')['isDefined']>
+    readonly isModalOpen: UnwrapRef<typeof import('./composables/useMotionGestures')['isModalOpen']>
+    readonly isMotionSupported: UnwrapRef<typeof import('./composables/useMotionGestures')['isMotionSupported']>
     readonly isProxy: UnwrapRef<typeof import('vue')['isProxy']>
     readonly isReactive: UnwrapRef<typeof import('vue')['isReactive']>
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
+    readonly isSystemFolder: UnwrapRef<typeof import('./stores/pcFiles')['isSystemFolder']>
+    readonly isTypingTarget: UnwrapRef<typeof import('./composables/useDirectionKeys')['isTypingTarget']>
+    readonly keepBestTiers: UnwrapRef<typeof import('./composables/useWornItems')['keepBestTiers']>
     readonly makeDestructurable: UnwrapRef<typeof import('@vueuse/core')['makeDestructurable']>
     readonly markRaw: UnwrapRef<typeof import('vue')['markRaw']>
+    readonly multiExpObjectives: UnwrapRef<typeof import('./stores/multiExp')['multiExpObjectives']>
+    readonly multiExpSharePercent: UnwrapRef<typeof import('./stores/multiExp')['multiExpSharePercent']>
     readonly nextTick: UnwrapRef<typeof import('vue')['nextTick']>
+    readonly notifyAchievement: UnwrapRef<typeof import('./stores/achievements')['notifyAchievement']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
     readonly onBeforeMount: UnwrapRef<typeof import('vue')['onBeforeMount']>
     readonly onBeforeRouteLeave: UnwrapRef<typeof import('vue-router')['onBeforeRouteLeave']>
@@ -655,8 +909,17 @@ declare module 'vue' {
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
     readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
+    readonly pcActionsKey: UnwrapRef<typeof import('./composables/usePcShell')['pcActionsKey']>
+    readonly pcDialogsKey: UnwrapRef<typeof import('./composables/usePcShell')['pcDialogsKey']>
+    readonly pcShellKey: UnwrapRef<typeof import('./composables/usePcShell')['pcShellKey']>
+    readonly potionTiersFor: UnwrapRef<typeof import('./stores/autoPotion')['potionTiersFor']>
+    readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
+    readonly provideAnomalyStage: UnwrapRef<typeof import('./composables/useAnomalyStage')['provideAnomalyStage']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
+    readonly providePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['providePcContextMenu']>
+    readonly providePcDialogs: UnwrapRef<typeof import('./composables/usePcDialogsHost')['providePcDialogs']>
+    readonly randomColumn: UnwrapRef<typeof import('./composables/useConnectFour')['randomColumn']>
     readonly reactify: UnwrapRef<typeof import('@vueuse/core')['reactify']>
     readonly reactifyObject: UnwrapRef<typeof import('@vueuse/core')['reactifyObject']>
     readonly reactive: UnwrapRef<typeof import('vue')['reactive']>
@@ -671,10 +934,12 @@ declare module 'vue' {
     readonly refManualReset: UnwrapRef<typeof import('@vueuse/core')['refManualReset']>
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
+    readonly requestMotionPermission: UnwrapRef<typeof import('./composables/useMotionGestures')['requestMotionPermission']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
+    readonly sortDirectionPersistHooks: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['sortDirectionPersistHooks']>
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
     readonly throttledRef: UnwrapRef<typeof import('@vueuse/core')['throttledRef']>
@@ -684,6 +949,7 @@ declare module 'vue' {
     readonly toRef: UnwrapRef<typeof import('vue')['toRef']>
     readonly toRefs: UnwrapRef<typeof import('vue')['toRefs']>
     readonly toValue: UnwrapRef<typeof import('vue')['toValue']>
+    readonly toggleDark: UnwrapRef<typeof import('./composables/dark')['toggleDark']>
     readonly triggerRef: UnwrapRef<typeof import('vue')['triggerRef']>
     readonly tryOnBeforeMount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeMount']>
     readonly tryOnBeforeUnmount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeUnmount']>
@@ -693,8 +959,18 @@ declare module 'vue' {
     readonly unref: UnwrapRef<typeof import('vue')['unref']>
     readonly unrefElement: UnwrapRef<typeof import('@vueuse/core')['unrefElement']>
     readonly until: UnwrapRef<typeof import('@vueuse/core')['until']>
+    readonly useAccessibilityStore: UnwrapRef<typeof import('./stores/accessibility')['useAccessibilityStore']>
+    readonly useAchievementFocusStore: UnwrapRef<typeof import('./stores/achievementFocus')['useAchievementFocusStore']>
+    readonly useAchievementsFilterStore: UnwrapRef<typeof import('./stores/achievementsFilter')['useAchievementsFilterStore']>
+    readonly useAchievementsStore: UnwrapRef<typeof import('./stores/achievements')['useAchievementsStore']>
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
+    readonly useAmbushStore: UnwrapRef<typeof import('./stores/ambush')['useAmbushStore']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
+    readonly useAnomalyScene: UnwrapRef<typeof import('./composables/useAnomalyStage')['useAnomalyScene']>
+    readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
+    readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
+    readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
+    readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>
     readonly useArrayEvery: UnwrapRef<typeof import('@vueuse/core')['useArrayEvery']>
     readonly useArrayFilter: UnwrapRef<typeof import('@vueuse/core')['useArrayFilter']>
@@ -710,20 +986,55 @@ declare module 'vue' {
     readonly useAsyncQueue: UnwrapRef<typeof import('@vueuse/core')['useAsyncQueue']>
     readonly useAsyncState: UnwrapRef<typeof import('@vueuse/core')['useAsyncState']>
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
+    readonly useAudioStore: UnwrapRef<typeof import('./stores/audio')['useAudioStore']>
+    readonly useAutoEquip: UnwrapRef<typeof import('./stores/helpers')['useAutoEquip']>
+    readonly useAutoPotionStore: UnwrapRef<typeof import('./stores/autoPotion')['useAutoPotionStore']>
+    readonly useAutoShooterStore: UnwrapRef<typeof import('./stores/autoShooter')['useAutoShooterStore']>
+    readonly useBackLayer: UnwrapRef<typeof import('./composables/useBackLayer')['useBackLayer']>
+    readonly useBackNavigation: UnwrapRef<typeof import('./composables/useBackNavigation')['useBackNavigation']>
+    readonly useBackNavigationStore: UnwrapRef<typeof import('./stores/backNavigation')['useBackNavigationStore']>
+    readonly useBackdropClick: UnwrapRef<typeof import('./composables/useBackdropClick')['useBackdropClick']>
+    readonly useBadgeBoxStore: UnwrapRef<typeof import('./stores/badgeBox')['useBadgeBoxStore']>
+    readonly useBallShopStore: UnwrapRef<typeof import('./stores/ballShop')['useBallShopStore']>
+    readonly useBallStore: UnwrapRef<typeof import('./stores/ball')['useBallStore']>
+    readonly useBarStore: UnwrapRef<typeof import('./stores/bar')['useBarStore']>
     readonly useBase64: UnwrapRef<typeof import('@vueuse/core')['useBase64']>
     readonly useBattery: UnwrapRef<typeof import('@vueuse/core')['useBattery']>
+    readonly useBattleCore: UnwrapRef<typeof import('./composables/useBattleCore')['useBattleCore']>
+    readonly useBattleEffects: UnwrapRef<typeof import('./composables/battleEngine')['useBattleEffects']>
+    readonly useBattleFeedbackStore: UnwrapRef<typeof import('./stores/battleFeedback')['useBattleFeedbackStore']>
+    readonly useBattleHudStore: UnwrapRef<typeof import('./stores/battleHud')['useBattleHudStore']>
+    readonly useBattleItemCooldownStore: UnwrapRef<typeof import('./stores/battleItemCooldown')['useBattleItemCooldownStore']>
+    readonly useBattleStatsStore: UnwrapRef<typeof import('./stores/battleStats')['useBattleStatsStore']>
+    readonly useBattleStore: UnwrapRef<typeof import('./stores/battle')['useBattleStore']>
+    readonly useBattleship: UnwrapRef<typeof import('./composables/useBattleship')['useBattleship']>
+    readonly useBeltModal: UnwrapRef<typeof import('./composables/useBeltModal')['useBeltModal']>
+    readonly useBestOnlyToggle: UnwrapRef<typeof import('./composables/useBestOnlyToggle')['useBestOnlyToggle']>
     readonly useBluetooth: UnwrapRef<typeof import('@vueuse/core')['useBluetooth']>
+    readonly useBoostModalStore: UnwrapRef<typeof import('./stores/boostModal')['useBoostModalStore']>
     readonly useBreakpoints: UnwrapRef<typeof import('@vueuse/core')['useBreakpoints']>
+    readonly useBreedingEggs: UnwrapRef<typeof import('./composables/useBreedingEggs')['useBreedingEggs']>
+    readonly useBreedingStore: UnwrapRef<typeof import('./stores/breeding')['useBreedingStore']>
     readonly useBroadcastChannel: UnwrapRef<typeof import('@vueuse/core')['useBroadcastChannel']>
     readonly useBrowserLocation: UnwrapRef<typeof import('@vueuse/core')['useBrowserLocation']>
+    readonly useBusyShlagemonIds: UnwrapRef<typeof import('./composables/useBusyShlagemonIds')['useBusyShlagemonIds']>
     readonly useCached: UnwrapRef<typeof import('@vueuse/core')['useCached']>
+    readonly useCaptureLimitModalStore: UnwrapRef<typeof import('./stores/captureLimitModal')['useCaptureLimitModalStore']>
+    readonly useCaptureStatus: UnwrapRef<typeof import('./composables/useCaptureStatus')['useCaptureStatus']>
+    readonly useCasinoLines: UnwrapRef<typeof import('./composables/useCasinoLines')['useCasinoLines']>
+    readonly useCasinoStore: UnwrapRef<typeof import('./stores/casino')['useCasinoStore']>
+    readonly useChatTime: UnwrapRef<typeof import('./composables/useChatTime')['useChatTime']>
+    readonly useChromaticPotionStore: UnwrapRef<typeof import('./stores/chromaticPotion')['useChromaticPotionStore']>
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
+    readonly useConnectFour: UnwrapRef<typeof import('./composables/useConnectFour')['useConnectFour']>
+    readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
     readonly useCountdown: UnwrapRef<typeof import('@vueuse/core')['useCountdown']>
     readonly useCounter: UnwrapRef<typeof import('@vueuse/core')['useCounter']>
+    readonly useCroaModal: UnwrapRef<typeof import('./composables/useCroaModal')['useCroaModal']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssSupports: UnwrapRef<typeof import('@vueuse/core')['useCssSupports']>
     readonly useCssVar: UnwrapRef<typeof import('@vueuse/core')['useCssVar']>
@@ -735,75 +1046,168 @@ declare module 'vue' {
     readonly useDebounce: UnwrapRef<typeof import('@vueuse/core')['useDebounce']>
     readonly useDebounceFn: UnwrapRef<typeof import('@vueuse/core')['useDebounceFn']>
     readonly useDebouncedRefHistory: UnwrapRef<typeof import('@vueuse/core')['useDebouncedRefHistory']>
+    readonly useDeckFilterStore: UnwrapRef<typeof import('./stores/deckFilter')['useDeckFilterStore']>
+    readonly useDeveloperStore: UnwrapRef<typeof import('./stores/developer')['useDeveloperStore']>
     readonly useDeviceMotion: UnwrapRef<typeof import('@vueuse/core')['useDeviceMotion']>
     readonly useDeviceOrientation: UnwrapRef<typeof import('@vueuse/core')['useDeviceOrientation']>
     readonly useDevicePixelRatio: UnwrapRef<typeof import('@vueuse/core')['useDevicePixelRatio']>
     readonly useDevicesList: UnwrapRef<typeof import('@vueuse/core')['useDevicesList']>
+    readonly useDexDetailModalStore: UnwrapRef<typeof import('./stores/dexDetailModal')['useDexDetailModalStore']>
+    readonly useDexFilterStore: UnwrapRef<typeof import('./stores/dexFilter')['useDexFilterStore']>
+    readonly useDexFinishedStore: UnwrapRef<typeof import('./stores/dexFinished')['useDexFinishedStore']>
+    readonly useDexInfoModalStore: UnwrapRef<typeof import('./stores/dexInfoModal')['useDexInfoModalStore']>
+    readonly useDexMissingModalStore: UnwrapRef<typeof import('./stores/dexMissingModal')['useDexMissingModalStore']>
+    readonly useDialogStore: UnwrapRef<typeof import('./stores/dialog')['useDialogStore']>
+    readonly useDirectionKeys: UnwrapRef<typeof import('./composables/useDirectionKeys')['useDirectionKeys']>
+    readonly useDiseaseStore: UnwrapRef<typeof import('./stores/disease')['useDiseaseStore']>
     readonly useDisplayMedia: UnwrapRef<typeof import('@vueuse/core')['useDisplayMedia']>
     readonly useDocumentVisibility: UnwrapRef<typeof import('@vueuse/core')['useDocumentVisibility']>
+    readonly useDojoStore: UnwrapRef<typeof import('./stores/dojo')['useDojoStore']>
     readonly useDraggable: UnwrapRef<typeof import('@vueuse/core')['useDraggable']>
     readonly useDropZone: UnwrapRef<typeof import('@vueuse/core')['useDropZone']>
+    readonly useDrunkEffect: UnwrapRef<typeof import('./composables/useDrunkEffect')['useDrunkEffect']>
+    readonly useDuoPartnerStore: UnwrapRef<typeof import('./stores/duoPartner')['useDuoPartnerStore']>
+    readonly useEggBoxStore: UnwrapRef<typeof import('./stores/eggBox')['useEggBoxStore']>
+    readonly useEggHatchModalStore: UnwrapRef<typeof import('./stores/eggHatchModal')['useEggHatchModalStore']>
+    readonly useEggMonsModalStore: UnwrapRef<typeof import('./stores/eggMonsModal')['useEggMonsModalStore']>
+    readonly useEggPityStore: UnwrapRef<typeof import('./stores/eggPity')['useEggPityStore']>
+    readonly useEggStore: UnwrapRef<typeof import('./stores/egg')['useEggStore']>
     readonly useElementBounding: UnwrapRef<typeof import('@vueuse/core')['useElementBounding']>
     readonly useElementByPoint: UnwrapRef<typeof import('@vueuse/core')['useElementByPoint']>
     readonly useElementHover: UnwrapRef<typeof import('@vueuse/core')['useElementHover']>
     readonly useElementOverflow: UnwrapRef<typeof import('@vueuse/core')['useElementOverflow']>
     readonly useElementSize: UnwrapRef<typeof import('@vueuse/core')['useElementSize']>
     readonly useElementVisibility: UnwrapRef<typeof import('@vueuse/core')['useElementVisibility']>
+    readonly useEmmosuceStore: UnwrapRef<typeof import('./stores/emmosuce')['useEmmosuceStore']>
+    readonly useEquipmentStore: UnwrapRef<typeof import('./stores/equipment')['useEquipmentStore']>
+    readonly useEtronStore: UnwrapRef<typeof import('./stores/etron')['useEtronStore']>
     readonly useEventBus: UnwrapRef<typeof import('@vueuse/core')['useEventBus']>
     readonly useEventListener: UnwrapRef<typeof import('@vueuse/core')['useEventListener']>
     readonly useEventSource: UnwrapRef<typeof import('@vueuse/core')['useEventSource']>
+    readonly useEventStore: UnwrapRef<typeof import('./stores/event')['useEventStore']>
+    readonly useEvolutionItemStore: UnwrapRef<typeof import('./stores/evolutionItem')['useEvolutionItemStore']>
+    readonly useEvolutionStore: UnwrapRef<typeof import('./stores/evolution')['useEvolutionStore']>
     readonly useEyeDropper: UnwrapRef<typeof import('@vueuse/core')['useEyeDropper']>
+    readonly useFactoryStore: UnwrapRef<typeof import('./stores/factory')['useFactoryStore']>
+    readonly useFaintAutoEmit: UnwrapRef<typeof import('./composables/useFaintAutoEmit')['useFaintAutoEmit']>
+    readonly useFatigueStore: UnwrapRef<typeof import('./stores/fatigue')['useFatigueStore']>
     readonly useFavicon: UnwrapRef<typeof import('@vueuse/core')['useFavicon']>
+    readonly useFeatureLockStore: UnwrapRef<typeof import('./stores/featureLock')['useFeatureLockStore']>
     readonly useFetch: UnwrapRef<typeof import('@vueuse/core')['useFetch']>
     readonly useFileDialog: UnwrapRef<typeof import('@vueuse/core')['useFileDialog']>
     readonly useFileSystemAccess: UnwrapRef<typeof import('@vueuse/core')['useFileSystemAccess']>
+    readonly useFinalBossStore: UnwrapRef<typeof import('./stores/finalBoss')['useFinalBossStore']>
+    readonly useFloatingNumbers: UnwrapRef<typeof import('./composables/useFloatingNumbers')['useFloatingNumbers']>
     readonly useFocus: UnwrapRef<typeof import('@vueuse/core')['useFocus']>
     readonly useFocusWithin: UnwrapRef<typeof import('@vueuse/core')['useFocusWithin']>
+    readonly useFormatDuration: UnwrapRef<typeof import('./composables/useFormatDuration')['useFormatDuration']>
     readonly useFps: UnwrapRef<typeof import('@vueuse/core')['useFps']>
     readonly useFullscreen: UnwrapRef<typeof import('@vueuse/core')['useFullscreen']>
+    readonly useGameStateStore: UnwrapRef<typeof import('./stores/gameState')['useGameStateStore']>
+    readonly useGameStore: UnwrapRef<typeof import('./stores/game')['useGameStore']>
     readonly useGamepad: UnwrapRef<typeof import('@vueuse/core')['useGamepad']>
     readonly useGeolocation: UnwrapRef<typeof import('@vueuse/core')['useGeolocation']>
     readonly useHead: UnwrapRef<typeof import('@unhead/vue')['useHead']>
     readonly useHeadSafe: UnwrapRef<typeof import('@unhead/vue')['useHeadSafe']>
+    readonly useHeldItem: UnwrapRef<typeof import('./composables/useHeldItem')['useHeldItem']>
     readonly useI18n: UnwrapRef<typeof import('vue-i18n')['useI18n']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>
     readonly useIdle: UnwrapRef<typeof import('@vueuse/core')['useIdle']>
     readonly useImage: UnwrapRef<typeof import('@vueuse/core')['useImage']>
     readonly useInfiniteScroll: UnwrapRef<typeof import('@vueuse/core')['useInfiniteScroll']>
+    readonly useInfoAction: UnwrapRef<typeof import('./composables/useInfoAction')['useInfoAction']>
+    readonly useInterfaceStore: UnwrapRef<typeof import('./stores/interface')['useInterfaceStore']>
     readonly useIntersectionObserver: UnwrapRef<typeof import('@vueuse/core')['useIntersectionObserver']>
     readonly useInterval: UnwrapRef<typeof import('@vueuse/core')['useInterval']>
     readonly useIntervalFn: UnwrapRef<typeof import('@vueuse/core')['useIntervalFn']>
+    readonly useInventoryFilterStore: UnwrapRef<typeof import('./stores/inventoryFilter')['useInventoryFilterStore']>
+    readonly useInventoryStore: UnwrapRef<typeof import('./stores/inventory')['useInventoryStore']>
+    readonly useItemShortcutModalStore: UnwrapRef<typeof import('./stores/itemShortcutModal')['useItemShortcutModalStore']>
+    readonly useItemTransferStore: UnwrapRef<typeof import('./stores/itemTransfer')['useItemTransferStore']>
+    readonly useItemUsageStore: UnwrapRef<typeof import('./stores/itemUsage')['useItemUsageStore']>
     readonly useKeyModifier: UnwrapRef<typeof import('@vueuse/core')['useKeyModifier']>
+    readonly useKeyboardCaptureStore: UnwrapRef<typeof import('./stores/keyboardCapture')['useKeyboardCaptureStore']>
+    readonly useKingPotionStore: UnwrapRef<typeof import('./stores/kingPotion')['useKingPotionStore']>
+    readonly useKingScouting: UnwrapRef<typeof import('./composables/useKingScouting')['useKingScouting']>
+    readonly useKingShortcutStore: UnwrapRef<typeof import('./stores/kingShortcut')['useKingShortcutStore']>
+    readonly useKnownShlagemon: UnwrapRef<typeof import('./composables/useKnownShlagemon')['useKnownShlagemon']>
+    readonly useLabObjective: UnwrapRef<typeof import('./composables/useLabObjective')['useLabObjective']>
+    readonly useLaboratoryCombo: UnwrapRef<typeof import('./composables/useLaboratoryRun')['useLaboratoryCombo']>
+    readonly useLaboratoryExpeditionStore: UnwrapRef<typeof import('./stores/laboratoryExpedition')['useLaboratoryExpeditionStore']>
+    readonly useLaboratoryStore: UnwrapRef<typeof import('./stores/laboratory')['useLaboratoryStore']>
+    readonly useLaboratoryWave: UnwrapRef<typeof import('./composables/useLaboratoryRun')['useLaboratoryWave']>
+    readonly useLangSwitch: UnwrapRef<typeof import('./composables/useLangSwitch')['useLangSwitch']>
     readonly useLastChanged: UnwrapRef<typeof import('@vueuse/core')['useLastChanged']>
+    readonly useLayoutStore: UnwrapRef<typeof import('./stores/layout')['useLayoutStore']>
+    readonly useLevelUpAnimation: UnwrapRef<typeof import('./composables/useLevelUpAnimation')['useLevelUpAnimation']>
+    readonly useLineageStore: UnwrapRef<typeof import('./stores/lineage')['useLineageStore']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
     readonly useLiveAnnouncer: UnwrapRef<typeof import('@vueuse/core')['useLiveAnnouncer']>
     readonly useLocalStorage: UnwrapRef<typeof import('@vueuse/core')['useLocalStorage']>
+    readonly useLocaleRedirect: UnwrapRef<typeof import('./composables/useLocaleRedirect')['useLocaleRedirect']>
+    readonly useLocaleStore: UnwrapRef<typeof import('./stores/locale')['useLocaleStore']>
+    readonly useLoginCalendarStore: UnwrapRef<typeof import('./stores/loginCalendar')['useLoginCalendarStore']>
+    readonly useLootBoxManagerStore: UnwrapRef<typeof import('./stores/lootBoxManager')['useLootBoxManagerStore']>
+    readonly useLootBoxModalStore: UnwrapRef<typeof import('./stores/lootBoxModal')['useLootBoxModalStore']>
+    readonly useLootBoxStore: UnwrapRef<typeof import('./stores/lootBox')['useLootBoxStore']>
     readonly useMagicKeys: UnwrapRef<typeof import('@vueuse/core')['useMagicKeys']>
+    readonly useMainPanelStore: UnwrapRef<typeof import('./stores/mainPanel')['useMainPanelStore']>
+    readonly useManualAttackStatsStore: UnwrapRef<typeof import('./stores/manualAttackStats')['useManualAttackStatsStore']>
     readonly useManualRefHistory: UnwrapRef<typeof import('@vueuse/core')['useManualRefHistory']>
     readonly useMediaControls: UnwrapRef<typeof import('@vueuse/core')['useMediaControls']>
     readonly useMediaQuery: UnwrapRef<typeof import('@vueuse/core')['useMediaQuery']>
     readonly useMemoize: UnwrapRef<typeof import('@vueuse/core')['useMemoize']>
     readonly useMemory: UnwrapRef<typeof import('@vueuse/core')['useMemory']>
+    readonly useMiniGameStore: UnwrapRef<typeof import('./stores/miniGame')['useMiniGameStore']>
+    readonly useMobileTabStore: UnwrapRef<typeof import('./stores/mobileTab')['useMobileTabStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
+    readonly useMonItems: UnwrapRef<typeof import('./composables/useMonItems')['useMonItems']>
+    readonly useMotionGestures: UnwrapRef<typeof import('./composables/useMotionGestures')['useMotionGestures']>
+    readonly useMotionOnboardingStore: UnwrapRef<typeof import('./stores/motionOnboarding')['useMotionOnboardingStore']>
     readonly useMounted: UnwrapRef<typeof import('@vueuse/core')['useMounted']>
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
     readonly useMouseInElement: UnwrapRef<typeof import('@vueuse/core')['useMouseInElement']>
     readonly useMousePressed: UnwrapRef<typeof import('@vueuse/core')['useMousePressed']>
+    readonly useMultiExpAutoStore: UnwrapRef<typeof import('./stores/multiExpAuto')['useMultiExpAutoStore']>
+    readonly useMultiExpModalStore: UnwrapRef<typeof import('./stores/multiExpModal')['useMultiExpModalStore']>
+    readonly useMultiExpStore: UnwrapRef<typeof import('./stores/multiExp')['useMultiExpStore']>
+    readonly useMultiExpTeam: UnwrapRef<typeof import('./composables/useMultiExpTeam')['useMultiExpTeam']>
+    readonly useMusicLibraryStore: UnwrapRef<typeof import('./stores/musicLibrary')['useMusicLibraryStore']>
+    readonly useMusicPlayerStore: UnwrapRef<typeof import('./stores/musicPlayer')['useMusicPlayerStore']>
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>
+    readonly useNotificationTime: UnwrapRef<typeof import('./composables/useNotificationTime')['useNotificationTime']>
+    readonly useNotificationsStore: UnwrapRef<typeof import('./stores/notifications')['useNotificationsStore']>
     readonly useNow: UnwrapRef<typeof import('@vueuse/core')['useNow']>
+    readonly useNumberFormat: UnwrapRef<typeof import('./composables/useNumberFormat')['useNumberFormat']>
     readonly useObjectUrl: UnwrapRef<typeof import('@vueuse/core')['useObjectUrl']>
+    readonly useOdorElixirStore: UnwrapRef<typeof import('./stores/odorElixir')['useOdorElixirStore']>
     readonly useOffsetPagination: UnwrapRef<typeof import('@vueuse/core')['useOffsetPagination']>
     readonly useOnline: UnwrapRef<typeof import('@vueuse/core')['useOnline']>
+    readonly usePageHead: UnwrapRef<typeof import('./composables/usePageHead')['usePageHead']>
     readonly usePageLeave: UnwrapRef<typeof import('@vueuse/core')['usePageLeave']>
+    readonly usePaletteStore: UnwrapRef<typeof import('./stores/palette')['usePaletteStore']>
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
+    readonly usePcActions: UnwrapRef<typeof import('./composables/usePcShell')['usePcActions']>
+    readonly usePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenu']>
+    readonly usePcContextMenuHost: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenuHost']>
+    readonly usePcDialogs: UnwrapRef<typeof import('./composables/usePcShell')['usePcDialogs']>
+    readonly usePcFilesStore: UnwrapRef<typeof import('./stores/pcFiles')['usePcFilesStore']>
+    readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
+    readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
+    readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>
+    readonly usePcShell: UnwrapRef<typeof import('./composables/usePcShell')['usePcShell']>
+    readonly usePcWindow: UnwrapRef<typeof import('./composables/usePcShell')['usePcWindow']>
     readonly usePerformanceObserver: UnwrapRef<typeof import('@vueuse/core')['usePerformanceObserver']>
     readonly usePermission: UnwrapRef<typeof import('@vueuse/core')['usePermission']>
+    readonly usePlayerStore: UnwrapRef<typeof import('./stores/player')['usePlayerStore']>
+    readonly usePlaytimeStore: UnwrapRef<typeof import('./stores/playtime')['usePlaytimeStore']>
     readonly usePointer: UnwrapRef<typeof import('@vueuse/core')['usePointer']>
     readonly usePointerLock: UnwrapRef<typeof import('@vueuse/core')['usePointerLock']>
     readonly usePointerSwipe: UnwrapRef<typeof import('@vueuse/core')['usePointerSwipe']>
+    readonly usePotionInfoStore: UnwrapRef<typeof import('./stores/potionInfo')['usePotionInfoStore']>
     readonly usePreferredColorScheme: UnwrapRef<typeof import('@vueuse/core')['usePreferredColorScheme']>
     readonly usePreferredContrast: UnwrapRef<typeof import('@vueuse/core')['usePreferredContrast']>
     readonly usePreferredDark: UnwrapRef<typeof import('@vueuse/core')['usePreferredDark']>
@@ -811,30 +1215,59 @@ declare module 'vue' {
     readonly usePreferredReducedMotion: UnwrapRef<typeof import('@vueuse/core')['usePreferredReducedMotion']>
     readonly usePreferredReducedTransparency: UnwrapRef<typeof import('@vueuse/core')['usePreferredReducedTransparency']>
     readonly usePrevious: UnwrapRef<typeof import('@vueuse/core')['usePrevious']>
+    readonly usePrincipalChangeStore: UnwrapRef<typeof import('./stores/principalChange')['usePrincipalChangeStore']>
+    readonly usePwaEnvironment: UnwrapRef<typeof import('./composables/usePwaEnvironment')['usePwaEnvironment']>
+    readonly usePwaEnvironmentStore: UnwrapRef<typeof import('./stores/pwaEnvironment')['usePwaEnvironmentStore']>
+    readonly usePwaUpdateStore: UnwrapRef<typeof import('./stores/pwaUpdate')['usePwaUpdateStore']>
+    readonly useQuestDetailStore: UnwrapRef<typeof import('./stores/questDetail')['useQuestDetailStore']>
+    readonly useQuests: UnwrapRef<typeof import('./composables/useQuests')['useQuests']>
+    readonly useQuestsStore: UnwrapRef<typeof import('./stores/quests')['useQuestsStore']>
     readonly useRafFn: UnwrapRef<typeof import('@vueuse/core')['useRafFn']>
+    readonly useReducedMotion: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotion']>
+    readonly useReducedMotionClass: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotionClass']>
     readonly useRefHistory: UnwrapRef<typeof import('@vueuse/core')['useRefHistory']>
+    readonly useResistanceStore: UnwrapRef<typeof import('./stores/resistance')['useResistanceStore']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
     readonly useRoute: UnwrapRef<typeof import('vue-router')['useRoute']>
     readonly useRouter: UnwrapRef<typeof import('vue-router')['useRouter']>
     readonly useSSRWidth: UnwrapRef<typeof import('@vueuse/core')['useSSRWidth']>
+    readonly useSaveImport: UnwrapRef<typeof import('./composables/useSaveImport')['useSaveImport']>
+    readonly useSaveStore: UnwrapRef<typeof import('./stores/save')['useSaveStore']>
     readonly useScreenOrientation: UnwrapRef<typeof import('@vueuse/core')['useScreenOrientation']>
     readonly useScreenSafeArea: UnwrapRef<typeof import('@vueuse/core')['useScreenSafeArea']>
     readonly useScriptTag: UnwrapRef<typeof import('@vueuse/core')['useScriptTag']>
     readonly useScroll: UnwrapRef<typeof import('@vueuse/core')['useScroll']>
     readonly useScrollLock: UnwrapRef<typeof import('@vueuse/core')['useScrollLock']>
+    readonly useSeoHead: UnwrapRef<typeof import('./composables/useSeoHead')['useSeoHead']>
     readonly useSeoMeta: UnwrapRef<typeof import('@unhead/vue')['useSeoMeta']>
     readonly useSessionStorage: UnwrapRef<typeof import('@vueuse/core')['useSessionStorage']>
     readonly useShare: UnwrapRef<typeof import('@vueuse/core')['useShare']>
+    readonly useShlagedexStore: UnwrapRef<typeof import('./stores/shlagedex')['useShlagedexStore']>
+    readonly useShlagemonActivity: UnwrapRef<typeof import('./composables/useShlagemonActivity')['useShlagemonActivity']>
+    readonly useShopFilterStore: UnwrapRef<typeof import('./stores/shopFilter')['useShopFilterStore']>
+    readonly useShopPurchase: UnwrapRef<typeof import('./composables/useShopPurchase')['useShopPurchase']>
+    readonly useShopTabs: UnwrapRef<typeof import('./composables/useShopTabs')['useShopTabs']>
+    readonly useShortcutsStore: UnwrapRef<typeof import('./stores/shortcuts')['useShortcutsStore']>
+    readonly useSingleInterval: UnwrapRef<typeof import('./composables/battleEngine')['useSingleInterval']>
+    readonly useSlidingPuzzle: UnwrapRef<typeof import('./composables/useSlidingPuzzle')['useSlidingPuzzle']>
+    readonly useSlipItemStore: UnwrapRef<typeof import('./stores/slipItem')['useSlipItemStore']>
+    readonly useSlipRoadScore: UnwrapRef<typeof import('./composables/useSlipRoadScore')['useSlipRoadScore']>
+    readonly useSlipRoadStore: UnwrapRef<typeof import('./stores/slipRoad')['useSlipRoadStore']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
+    readonly useSortDirectionDefault: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['useSortDirectionDefault']>
     readonly useSorted: UnwrapRef<typeof import('@vueuse/core')['useSorted']>
+    readonly useSpaceCroaStore: UnwrapRef<typeof import('./stores/spaceCroa')['useSpaceCroaStore']>
     readonly useSpeechRecognition: UnwrapRef<typeof import('@vueuse/core')['useSpeechRecognition']>
     readonly useSpeechSynthesis: UnwrapRef<typeof import('@vueuse/core')['useSpeechSynthesis']>
+    readonly useSplotireichyStore: UnwrapRef<typeof import('./stores/splotireichy')['useSplotireichyStore']>
     readonly useStepper: UnwrapRef<typeof import('@vueuse/core')['useStepper']>
     readonly useStorage: UnwrapRef<typeof import('@vueuse/core')['useStorage']>
     readonly useStorageAsync: UnwrapRef<typeof import('@vueuse/core')['useStorageAsync']>
     readonly useStyleTag: UnwrapRef<typeof import('@vueuse/core')['useStyleTag']>
     readonly useSupported: UnwrapRef<typeof import('@vueuse/core')['useSupported']>
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>
+    readonly useSwipeHandle: UnwrapRef<typeof import('./composables/useSwipeHandle')['useSwipeHandle']>
+    readonly useTableTalk: UnwrapRef<typeof import('./composables/useTableTalk')['useTableTalk']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
     readonly useTemplateRefsList: UnwrapRef<typeof import('@vueuse/core')['useTemplateRefsList']>
     readonly useTemporalNow: UnwrapRef<typeof import('@vueuse/core')['useTemporalNow']>
@@ -844,8 +1277,10 @@ declare module 'vue' {
     readonly useThrottle: UnwrapRef<typeof import('@vueuse/core')['useThrottle']>
     readonly useThrottleFn: UnwrapRef<typeof import('@vueuse/core')['useThrottleFn']>
     readonly useThrottledRefHistory: UnwrapRef<typeof import('@vueuse/core')['useThrottledRefHistory']>
+    readonly useTicTacToe: UnwrapRef<typeof import('./composables/useTicTacToe')['useTicTacToe']>
     readonly useTimeAgo: UnwrapRef<typeof import('@vueuse/core')['useTimeAgo']>
     readonly useTimeAgoIntl: UnwrapRef<typeof import('@vueuse/core')['useTimeAgoIntl']>
+    readonly useTimedEntries: UnwrapRef<typeof import('./composables/useTimedEntries')['useTimedEntries']>
     readonly useTimeout: UnwrapRef<typeof import('@vueuse/core')['useTimeout']>
     readonly useTimeoutFn: UnwrapRef<typeof import('@vueuse/core')['useTimeoutFn']>
     readonly useTimeoutPoll: UnwrapRef<typeof import('@vueuse/core')['useTimeoutPoll']>
@@ -854,22 +1289,48 @@ declare module 'vue' {
     readonly useToNumber: UnwrapRef<typeof import('@vueuse/core')['useToNumber']>
     readonly useToString: UnwrapRef<typeof import('@vueuse/core')['useToString']>
     readonly useToggle: UnwrapRef<typeof import('@vueuse/core')['useToggle']>
+    readonly useTrainerBattleStore: UnwrapRef<typeof import('./stores/trainerBattle')['useTrainerBattleStore']>
     readonly useTransition: UnwrapRef<typeof import('@vueuse/core')['useTransition']>
+    readonly useTranslate: UnwrapRef<typeof import('./composables/useTranslate')['useTranslate']>
+    readonly useTypeChartAction: UnwrapRef<typeof import('./composables/useTypeChartAction')['useTypeChartAction']>
+    readonly useTypeChartModalStore: UnwrapRef<typeof import('./stores/typeChartModal')['useTypeChartModalStore']>
+    readonly useTypeInfoModalStore: UnwrapRef<typeof import('./stores/typeInfoModal')['useTypeInfoModalStore']>
+    readonly useUIStore: UnwrapRef<typeof import('./stores/ui')['useUIStore']>
+    readonly useUltraSceneStore: UnwrapRef<typeof import('./stores/ultraScene')['useUltraSceneStore']>
     readonly useUrlSearchParams: UnwrapRef<typeof import('@vueuse/core')['useUrlSearchParams']>
+    readonly useUseItemModalStore: UnwrapRef<typeof import('./stores/useItemModal')['useUseItemModalStore']>
+    readonly useUselessItems: UnwrapRef<typeof import('./composables/useUselessItems')['useUselessItems']>
     readonly useUserMedia: UnwrapRef<typeof import('@vueuse/core')['useUserMedia']>
     readonly useVModel: UnwrapRef<typeof import('@vueuse/core')['useVModel']>
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
     readonly useVibrate: UnwrapRef<typeof import('@vueuse/core')['useVibrate']>
+    readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
+    readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>
+    readonly useWearableEquipModalStore: UnwrapRef<typeof import('./stores/wearableEquipModal')['useWearableEquipModalStore']>
+    readonly useWearableItemStore: UnwrapRef<typeof import('./stores/wearableItem')['useWearableItemStore']>
     readonly useWebMCP: UnwrapRef<typeof import('@vueuse/core')['useWebMCP']>
     readonly useWebNotification: UnwrapRef<typeof import('@vueuse/core')['useWebNotification']>
     readonly useWebSocket: UnwrapRef<typeof import('@vueuse/core')['useWebSocket']>
     readonly useWebWorker: UnwrapRef<typeof import('@vueuse/core')['useWebWorker']>
     readonly useWebWorkerFn: UnwrapRef<typeof import('@vueuse/core')['useWebWorkerFn']>
+    readonly useWildLevelStore: UnwrapRef<typeof import('./stores/wildLevel')['useWildLevelStore']>
     readonly useWindowFocus: UnwrapRef<typeof import('@vueuse/core')['useWindowFocus']>
     readonly useWindowScroll: UnwrapRef<typeof import('@vueuse/core')['useWindowScroll']>
     readonly useWindowSize: UnwrapRef<typeof import('@vueuse/core')['useWindowSize']>
+    readonly useWornItems: UnwrapRef<typeof import('./composables/useWornItems')['useWornItems']>
+    readonly useZoneAccess: UnwrapRef<typeof import('./stores/zoneAccess')['useZoneAccess']>
+    readonly useZoneCompletion: UnwrapRef<typeof import('./composables/useZoneCompletion')['useZoneCompletion']>
+    readonly useZoneFavoriteStore: UnwrapRef<typeof import('./stores/zoneFavorite')['useZoneFavoriteStore']>
+    readonly useZoneInfoStore: UnwrapRef<typeof import('./stores/zoneInfo')['useZoneInfoStore']>
+    readonly useZoneMonsModalStore: UnwrapRef<typeof import('./stores/zoneMonsModal')['useZoneMonsModalStore']>
+    readonly useZoneProgressStore: UnwrapRef<typeof import('./stores/zoneProgress')['useZoneProgressStore']>
+    readonly useZoneStepper: UnwrapRef<typeof import('./composables/useZoneStepper')['useZoneStepper']>
+    readonly useZoneStore: UnwrapRef<typeof import('./stores/zone')['useZoneStore']>
+    readonly useZoneTravelDirector: UnwrapRef<typeof import('./composables/useZoneTravelDirector')['useZoneTravelDirector']>
+    readonly useZoneTravelStore: UnwrapRef<typeof import('./stores/zoneTravel')['useZoneTravelStore']>
+    readonly useZoneVisitStore: UnwrapRef<typeof import('./stores/zoneVisit')['useZoneVisitStore']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchArray: UnwrapRef<typeof import('@vueuse/core')['watchArray']>
     readonly watchAtMost: UnwrapRef<typeof import('@vueuse/core')['watchAtMost']>
