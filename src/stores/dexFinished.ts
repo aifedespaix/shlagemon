@@ -25,7 +25,7 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     anomalyMaxLevel: ANOMALY_MAX_LEVEL,
     anomalyMaxRarity: ANOMALY_MAX_RARITY,
     anomaly: anomaly.active,
-    isLineageComplete: (mon: DexShlagemon) => lineage.statusOf(mon.base.id).complete,
+    isLineageDone: (mon: DexShlagemon) => !lineage.statusOf(mon.base.id).missingAfter,
   }))
   const finished = computed(() => dex.shlagemons.filter(m => m.finished))
   /** En cours qui remplissent les règles : à proposer. */
