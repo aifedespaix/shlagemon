@@ -17,7 +17,6 @@ const emit = defineEmits<{ (e: 'done', id: string): void }>()
 
 const { t } = useI18n()
 const anomaly = useAnomalyStore()
-const laboratory = useLaboratoryStore()
 const reduced = useReducedMotion()
 const sfx = useAnomalySfx()
 const score = useAnomalyScore()
@@ -388,7 +387,6 @@ function finish() {
   sfx.stopDrone()
   score.stop(2.5)
   anomaly.activate()
-  laboratory.unlockFinale()
   emit('done', 'anomalyReveal')
 }
 

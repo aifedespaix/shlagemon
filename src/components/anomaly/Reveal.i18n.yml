@@ -44,8 +44,8 @@ fr:
   subtitle: L'anomalie
   rule1: Niveaux de 1 à 200, dans toutes les zones
   rule2: Rareté de 100 à 200
-  rule3: Un noyau à détruire, au laboratoire
-  merdant: 'Je… brille ? Moi aussi, alors. Écoute : ça a un cœur, au laboratoire. On ne le casse pas avec une équipe moyenne : monte-les tous à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Va. Je tiens le scellé.'
+  rule3: Évolutions et légendaires lâchés dans la nature
+  merdant: "Je… brille ? Moi aussi, alors. Écoute : la maladie pousse tes Shlagémons plus loin qu'on ne l'a jamais vu. Monte-les tous jusqu'à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Moi… je vais m'allonger un peu."
   go: Compris
   badge: ANOMALIE ACTIVE
 en:
@@ -94,7 +94,7 @@ en:
   subtitle: The anomaly
   rule1: Levels from 1 to 200, in every zone
   rule2: Rarity from 100 to 200
-  rule3: A core to destroy, at the laboratory
-  merdant: "I'm… glowing? Me too, then. Listen: it has a heart, at the laboratory. You don't break it with an average team: raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. Go. I'll hold the seal."
+  rule3: Evolutions and legendaries loose in the wild
+  merdant: "I'm… glowing? Me too, then. Listen: the disease pushes your Shlagemon further than anyone has ever seen. Raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. As for me… I need to lie down."
   go: Got it
   badge: ANOMALY ACTIVE

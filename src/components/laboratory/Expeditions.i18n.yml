@@ -44,7 +44,7 @@ fr:
     foyer:
       name: Assaut d'un foyer
     noyau:
-      name: Descente au noyau
+      name: Plongée en zone rouge
     recon:
       name: Reconnaissance
     marsh:
@@ -134,7 +134,7 @@ en:
     foyer:
       name: Raid on a hotspot
     noyau:
-      name: Descent to the core
+      name: Dive into the red zone
     recon:
       name: Reconnaissance
     marsh:

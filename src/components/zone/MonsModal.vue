@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { BaseShlagemon } from '~/type'
+import { zoneGuests } from '~/data/anomalyGuests'
 import { hasShiny } from '~/utils/shiny'
 /**
  * Shlagémons of the current zone: overview (captured / shiny / rarity 100),
@@ -14,7 +16,7 @@ const { t } = useI18n()
 
 const filter = ref<Filter>('all')
 
-const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
+function toRow(base: BaseShlagemon) {
   const mon = dex.shlagemons.find(m => m.base.id === base.id)
   return {
     base,
@@ -25,7 +27,23 @@ const rows = computed(() => (zone.current.shlagemons || []).map((base) => {
     max: (mon?.rarity ?? 0) >= 100,
     max200: (mon?.rarity ?? 0) >= 200,
   }
-}))
+}
+
+const rows = computed(() => (zone.current.shlagemons || []).map(toRow))
+/** Évolutions, légendaires et starters que l'anomalie fait sortir ici (hors complétion de zone). */
+const guestRows = computed(() => {
+  const guests = anomaly.active ? zoneGuests[zone.current.id] : undefined
+  return guests
+    ? [
+        ...guests.evolutions,
+        ...guests.rares,
+      ].map(toRow)
+    : []
+})
+const allRows = computed(() => [
+  ...rows.value,
+  ...guestRows.value,
+])
 
 const total = computed(() => rows.value.length)
 /** Ultra shiny et rareté 200 n'apparaissent qu'une fois l'anomalie déclenchée. */
@@ -53,14 +71,14 @@ const filters = computed<Filter[]>(() => anomaly.active
     ]
   : ['all', 'missing', 'notShiny', 'notMax'])
 const counts = computed<Record<Filter, number>>(() => ({
-  all: total.value,
-  missing: rows.value.filter(r => !r.owned).length,
-  notShiny: rows.value.filter(r => !r.shiny).length,
-  notMax: rows.value.filter(r => !r.max).length,
-  notUltra: rows.value.filter(r => !r.ultraOwned).length,
-  notMax200: rows.value.filter(r => !r.max200).length,
+  all: allRows.value.length,
+  missing: allRows.value.filter(r => !r.owned).length,
+  notShiny: allRows.value.filter(r => !r.shiny).length,
+  notMax: allRows.value.filter(r => !r.max).length,
+  notUltra: allRows.value.filter(r => !r.ultraOwned).length,
+  notMax200: allRows.value.filter(r => !r.max200).length,
 }))
-const shown = computed(() => rows.value.filter((r) => {
+function matches(r: ReturnType<typeof toRow>) {
   if (filter.value === 'missing')
     return !r.owned
   if (filter.value === 'notShiny')
@@ -72,7 +90,18 @@ const shown = computed(() => rows.value.filter((r) => {
   if (filter.value === 'notMax200')
     return !r.max200
   return true
-}))
+}
+
+const sections = computed(() => [
+  {
+    key: 'natives',
+    rows: rows.value.filter(matches),
+  },
+  {
+    key: 'guests',
+    rows: guestRows.value.filter(matches),
+  },
+].filter(section => section.rows.length))
 
 watch(() => modal.isVisible, (v) => {
   if (v)
@@ -125,74 +154,79 @@ watch(() => modal.isVisible, (v) => {
         </button>
       </div>
 
-      <ul v-if="shown.length" class="grid">
-        <li
-          v-for="r in shown"
-          :key="r.base.id"
-          class="tile"
-          :class="{ 'tile--unknown': !r.owned, 'tile--shiny': r.shiny }"
-        >
-          <ShlagemonImage
-            v-if="r.owned"
-            :id="r.base.id"
-            :alt="t(r.base.name)"
-            :shiny="r.shiny"
-            :ultra="r.ultra"
-            class="h-16 w-16 object-contain"
-          />
-          <ShlagemonSilhouette
-            v-else
-            :id="r.base.id"
-            class="h-16 w-16 object-contain"
-          />
-          <span class="name">{{ t(r.base.name) }}</span>
-          <div class="badges">
-            <span
-              class="badge badge--captured"
-              :class="r.owned && 'badge--on'"
-              :title="t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`)"
-            >
-              <span class="i-carbon-checkmark-filled" aria-hidden="true" />
-              <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`) }}</span>
-            </span>
-            <span
-              class="badge badge--shiny"
-              :class="r.shiny && 'badge--on'"
-              :title="t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`)"
-            >
-              <span class="i-carbon-star-filled" aria-hidden="true" />
-              <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`) }}</span>
-            </span>
-            <span
-              class="badge badge--max"
-              :class="r.max && 'badge--on'"
-              :title="t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`)"
-            >
-              100
-              <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`) }}</span>
-            </span>
-            <template v-if="anomaly.active">
+      <template v-for="section in sections" :key="section.key">
+        <h3 v-if="section.key === 'guests'" class="m-0 text-xs font-bold opacity-80">
+          {{ t('components.zone.MonsModal.guests') }}
+        </h3>
+        <ul class="grid">
+          <li
+            v-for="r in section.rows"
+            :key="r.base.id"
+            class="tile"
+            :class="{ 'tile--unknown': !r.owned, 'tile--shiny': r.shiny }"
+          >
+            <ShlagemonImage
+              v-if="r.owned"
+              :id="r.base.id"
+              :alt="t(r.base.name)"
+              :shiny="r.shiny"
+              :ultra="r.ultra"
+              class="h-16 w-16 object-contain"
+            />
+            <ShlagemonSilhouette
+              v-else
+              :id="r.base.id"
+              class="h-16 w-16 object-contain"
+            />
+            <span class="name">{{ t(r.base.name) }}</span>
+            <div class="badges">
               <span
-                class="badge badge--ultra"
-                :class="r.ultraOwned && 'badge--on'"
-                :title="t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`)"
+                class="badge badge--captured"
+                :class="r.owned && 'badge--on'"
+                :title="t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`)"
               >
-                <span class="i-mdi-star-four-points" aria-hidden="true" />
-                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`) }}</span>
+                <span class="i-carbon-checkmark-filled" aria-hidden="true" />
+                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`) }}</span>
               </span>
               <span
-                class="badge badge--max200"
-                :class="r.max200 && 'badge--on'"
-                :title="t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`)"
+                class="badge badge--shiny"
+                :class="r.shiny && 'badge--on'"
+                :title="t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`)"
               >
-                200
-                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`) }}</span>
+                <span class="i-carbon-star-filled" aria-hidden="true" />
+                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`) }}</span>
               </span>
-            </template>
-          </div>
-        </li>
-      </ul>
-      <p v-else class="empty">
+              <span
+                class="badge badge--max"
+                :class="r.max && 'badge--on'"
+                :title="t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`)"
+              >
+                100
+                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`) }}</span>
+              </span>
+              <template v-if="anomaly.active">
+                <span
+                  class="badge badge--ultra"
+                  :class="r.ultraOwned && 'badge--on'"
+                  :title="t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`)"
+                >
+                  <span class="i-mdi-star-four-points" aria-hidden="true" />
+                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`) }}</span>
+                </span>
+                <span
+                  class="badge badge--max200"
+                  :class="r.max200 && 'badge--on'"
+                  :title="t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`)"
+                >
+                  200
+                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`) }}</span>
+                </span>
+              </template>
+            </div>
+          </li>
+        </ul>
+      </template>
+      <p v-if="!sections.length" class="empty">
         {{ t('components.zone.MonsModal.empty') }}
       </p>
     </div>
@@ -304,6 +338,7 @@ watch(() => modal.isVisible, (v) => {
   border-color: currentColor;
 }
 .grid {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
   gap: 0.5rem;
@@ -329,6 +364,7 @@ watch(() => modal.isVisible, (v) => {
   border-color: rgb(245 158 11 / 0.6);
 }
 .name {
+  flex-shrink: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

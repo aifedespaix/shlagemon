@@ -17,9 +17,9 @@ fr:
       no: 'Non, je continue'
       yes: 'Oui, depuis le début'
     intro:
-      step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
-      step2: 'Regarde-moi, je brille. J''ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file.'
-      step3: "Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, je soigne les survivants et tu as de nouveau droit à trois potions de soin. Montre-moi que tu tiens."
+      step1: "Te voilà. Tu croyais que la maladie m'avait juste donné des couleurs ? Elle pense à ma place, maintenant. Et elle veut ce monde éteint."
+      step2: "J'ai tout recopié dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Ils vont tout raser, et moi je finirai le travail."
+      step3: "Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, un reste de moi soignera tes survivants et tu auras de nouveau trois potions de soin. Tiens bon."
       start: Lancer le combat
       next: Suivant
     victory:
@@ -52,9 +52,9 @@ en:
       no: 'No, keep going'
       yes: 'Yes, from the start'
     intro:
-      step1: 'You finished the climb, so I can tell you: shiny was never a gift. That sparkle is a disease from space. And it caught me this morning.'
-      step2: "Look at me, I'm glowing. I infected the whole Shlagedex in my vats: every species, shiny, level 200, rarity 200. And me, at the end of the line."
-      step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, I heal the survivors and you may drink three healing potions again. Show me you can hold.'
+      step1: There you are. Did you think the disease only gave me some colour? It thinks for me now. And it wants this world switched off.
+      step2: 'I copied everything into my vats: every species, shiny, level 200, rarity 200. They will flatten it all, and I will finish the job.'
+      step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, what is left of me will heal your survivors and you get three healing potions again. Hold on.'
       start: Start the fight
       next: Next
     victory:

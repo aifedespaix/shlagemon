@@ -970,46 +970,6 @@ components:
             valid: On my way!
       reward:
         toast: '{badge} obtained! Capture limit raised to level {level}.'
-    LaboratoryFinaleInvitationDialog:
-      steps:
-        step1:
-          text: Shlagémon Trainer, you have filled every slot of the Shlagedex. The academy archives already whisper your name.
-          responses:
-            next: Continue
-        step2:
-          text: I reviewed your notes—no glitch, no forged entry. One hundred percent organic captures.
-          responses:
-            back: Back
-            next: I'm listening
-        step3:
-          text: You've bottled every pest of this continent and choked the shlagitude before it seeped into the stratosphere.
-          responses:
-            back: Back
-            next: Go on
-        step4:
-          text: Frankly, I dreamed of this day. Not because I doubted the data, but because I wanted to see the person who would bend reality back into shape.
-          responses:
-            back: Back
-            next: What's next?
-        step5:
-          text: And yet one test remains. Not a hunt, not a scavenger chase—a duel. My duel.
-          responses:
-            back: Back
-            next: A duel?
-        step6:
-          text: Come to my laboratory. I'll deploy the nastiest, non-legendary specimens I ever cultured, all honed to level 200 and unleashed at their full potential.
-          responses:
-            back: Back
-            next: I'm ready
-        step7:
-          text: Win, and I will proclaim you the definitive champion of anti-shlagitude. Lose, and you restart the cleansing until you can withstand my orbit.
-          responses:
-            back: Back
-            next: Understood
-        step8:
-          text: Take a breath, sharpen your team, and meet me in the Laboratory. The final experiment awaits.
-          responses:
-            valid: To the laboratory!
     MultiExpUnlockDialog:
       steps:
         next: Continue
@@ -1042,6 +1002,19 @@ components:
             back: Back
             map: Open the map
             valid: Got it
+    FinalShowdownDialog:
+      step1:
+        text: All of them. You raised every single one to 200. I told you to do it so you could hold on… you did better than expected.
+        reply: Professor? Are you all right?
+      step2:
+        text: The professor is gone. I kept his voice, it comes in handy. The disease from space is me now.
+        reply: What do you want?
+      step3:
+        text: This world. All of it. The meadows, the villages, Boule's bar. I will make it angry until nothing is left.
+        reply: Not while I'm here
+      step4:
+        text: Exactly. You are all that stands between it and me. Come to the laboratory, if you dare. I'm waiting at the end of the line.
+        reply: I'm coming
   egg:
     BoxModal:
       title: Egg box
@@ -2056,9 +2029,9 @@ components:
           no: No, keep going
           yes: Yes, from the start
         intro:
-          step1: 'You finished the climb, so I can tell you: shiny was never a gift. That sparkle is a disease from space. And it caught me this morning.'
-          step2: "Look at me, I'm glowing. I infected the whole Shlagedex in my vats: every species, shiny, level 200, rarity 200. And me, at the end of the line."
-          step3: They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, I heal the survivors and you may drink three healing potions again. Show me you can hold.
+          step1: There you are. Did you think the disease only gave me some colour? It thinks for me now. And it wants this world switched off.
+          step2: 'I copied everything into my vats: every species, shiny, level 200, rarity 200. They will flatten it all, and I will finish the job.'
+          step3: They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, what is left of me will heal your survivors and you get three healing potions again. Hold on.
           start: Start the fight
           next: Next
         victory:
@@ -2851,6 +2824,7 @@ components:
         notUltra: Not owned in ultra shiny
         max200: Rarity 200 reached
         notMax200: Rarity 200 not reached
+      guests: Drawn by the anomaly
     Stepper:
       prev: 'Previous zone: {zone}'
       next: 'Next zone: {zone}'
@@ -4279,7 +4253,7 @@ components:
         foyer:
           name: Raid on a hotspot
         noyau:
-          name: Descent to the core
+          name: Dive into the red zone
       grown: +{n} rarity spread over {count} Shlagemon on return.
       rarityWord: rarity
       postCount: '{n} slot(s)'
@@ -4952,8 +4926,8 @@ components:
       title: FASHISM
       rule1: Levels from 1 to 200, in every zone
       rule2: Rarity from 100 to 200
-      rule3: A core to destroy, at the laboratory
-      merdant: "I'm… glowing? Me too, then. Listen: it has a heart, at the laboratory. You don't break it with an average team: raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. Go. I'll hold the seal."
+      rule3: Evolutions and legendaries loose in the wild
+      merdant: "I'm… glowing? Me too, then. Listen: the disease pushes your Shlagemon further than anyone has ever seen. Raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. As for me… I need to lie down."
       go: Got it
       skip: Skip
       badge: ANOMALY ACTIVE

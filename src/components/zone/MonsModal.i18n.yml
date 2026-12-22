@@ -2,6 +2,7 @@ fr:
   title: 'Shlagémons de {zone}'
   complete: Zone complétée à 100 %
   filters: Filtres
+  guests: Attirés par l'anomalie
   empty: Rien à afficher avec ce filtre.
   stat:
     captured: Capturés
@@ -31,6 +32,7 @@ en:
   title: '{zone} Shlagemons'
   complete: Zone 100% complete
   filters: Filters
+  guests: Drawn by the anomaly
   empty: Nothing to show with this filter.
   stat:
     captured: Caught

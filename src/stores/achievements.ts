@@ -602,9 +602,14 @@ export const useAchievementsStore = defineStore('achievements', () => {
 
   const anomaly = useAnomalyStore()
   /** Les succès de l'anomalie restent cachés tant qu'elle n'est pas active. */
-  const visibleDefs = computed(() => anomaly.active
-    ? defs
-    : defs.filter(d => !isAnomalyAchievement(d.id) || !!unlocked.value[d.id]))
+  const visibleDefs = computed(() => defs.filter((d) => {
+    if (unlocked.value[d.id])
+      return true
+    // Le boss final reste secret tant qu'il ne s'est pas montré.
+    if (d.id === 'boss-final')
+      return anomaly.finalAvailable
+    return anomaly.active || !isAnomalyAchievement(d.id)
+  }))
 
   const list = computed(() =>
     visibleDefs.value.map(d => ({

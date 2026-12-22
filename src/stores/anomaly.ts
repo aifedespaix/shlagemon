@@ -18,6 +18,13 @@ export const useAnomalyStore = defineStore('anomaly', () => {
   const active = ref(false)
   /** Le boss final (Merdant et tout le Shlagédex chromatique) a été vaincu. */
   const bossDefeated = ref(false)
+  /**
+   * Le combat final s'est montré : tout le Shlagédex est monté à 200 / 200.
+   * Acquis pour de bon, même si un niveau redescend ensuite.
+   */
+  const finalRevealed = ref(false)
+  /** Avant cela, rien dans le jeu ne doit laisser deviner qu'il existe. */
+  const finalAvailable = computed(() => finalRevealed.value || bossDefeated.value)
 
   const maxLevel = computed(() => active.value ? ANOMALY_MAX_LEVEL : BASE_MAX_LEVEL)
   const maxRarity = computed(() => active.value ? ANOMALY_MAX_RARITY : BASE_MAX_RARITY)
@@ -27,6 +34,10 @@ export const useAnomalyStore = defineStore('anomaly', () => {
     active.value = true
   }
 
+  function revealFinal() {
+    finalRevealed.value = true
+  }
+
   function markBossDefeated() {
     bossDefeated.value = true
   }
@@ -34,11 +45,15 @@ export const useAnomalyStore = defineStore('anomaly', () => {
   function reset() {
     active.value = false
     bossDefeated.value = false
+    finalRevealed.value = false
   }
 
   return {
     active,
     bossDefeated,
+    finalRevealed,
+    finalAvailable,
+    revealFinal,
     maxLevel,
     maxRarity,
     levelLossPerRarity,

@@ -812,7 +812,7 @@ watch([isUnlocked, hasStarted], ([unlockedState, started]) => {
 
 watch([
   hasStarted,
-  () => laboratory.finaleUnlocked,
+  () => anomaly.finalAvailable,
   shouldLaunchFinale,
 ], ([started, finale, launch]) => {
   if (started && finale && launch && !finaleSessionTriggered.value) {
@@ -1763,7 +1763,7 @@ const ui = useUIStore()
           <LaboratoryHub
             v-if="shouldShowIntro"
             class="absolute inset-0 z-30 bg-slate-50 dark:bg-slate-950"
-            :finale-unlocked="laboratory.finaleUnlocked"
+            :finale-unlocked="anomaly.finalAvailable"
             @ship="enterHub(false)"
             @finale="enterHub(true)"
           />
