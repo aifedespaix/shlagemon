@@ -831,7 +831,6 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
             :format="v => `${Math.round(v * 100)} %`"
             :aria-label="t('components.pc.Player.volume')"
           />
-          >
         </div>
       </div>
     </footer>

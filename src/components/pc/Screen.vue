@@ -986,6 +986,7 @@ function launchOignon() {
             <span class="i-game-icons:beer-stein h-4 w-4 text-amber-400" aria-hidden="true" />
             <span class="hidden sm:inline">{{ drunkLabel }}</span>
           </span>
+          <PcSoundControl :player-open="windows.some(w => w.app === 'player')" />
           <span v-tooltip="t('components.pc.Screen.wifi')" class="i-carbon:wifi h-4 w-4" role="img" :aria-label="t('components.pc.Screen.wifi')" />
           <time v-tooltip="date" class="flex flex-col items-end leading-tight tabular-nums">
             <span>{{ clock }}</span>

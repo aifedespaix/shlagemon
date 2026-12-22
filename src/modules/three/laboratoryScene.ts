@@ -67,6 +67,8 @@ interface LaboratorySceneHandle {
   setRelicSuppressed: (suppressed: boolean) => void
   /** Tir frénétique : canons incandescents, tirs dorés et lueur renforcée tant qu'il est actif. */
   setFrenzy: (active: boolean) => void
+  /** Palier du tireur : lasers dorés en dehors du tir frénétique. */
+  setGoldenLasers: (active: boolean) => void
   /** Oriente les canons et incline le vaisseau vers le point visé (coordonnées normalisées). */
   aim: (ndcX: number, ndcY: number) => void
   /** Cible visible la plus proche d'un point (coordonnées normalisées) dans un rayon : assistance au tir tactile. */
@@ -487,6 +489,12 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     [0.4, 'rgba(139,92,246,0.35)'],
     [1, 'rgba(139,92,246,0)'],
   ])
+  /** Grain de lumière rond des étincelles et particules (sans lui, des carrés). */
+  const sparkTexture = makeHaloTexture([
+    [0, 'rgba(255,255,255,1)'],
+    [0.35, 'rgba(255,255,255,0.8)'],
+    [1, 'rgba(255,255,255,0)'],
+  ])
   // Creux au centre : sinon une boule blanche bouche le trou du Taurus et noie la moitié de l'anneau.
   const taurusHaloTexture = makeHaloTexture([
     [0, 'rgba(160,110,255,0.12)'],
@@ -505,6 +513,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     hitMaterial.dispose()
     haloTexture.dispose()
     taurusHaloTexture.dispose()
+    sparkTexture.dispose()
     environment.dispose()
     pmrem.dispose()
   })
@@ -546,6 +555,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const weakOf = new Map<THREE.Object3D, WeakPoint>()
   const ships: ShipBody[] = []
   let frenzyOn = false
+  let goldenLasers = false
   let shakeLeft = 0
   let shakePower = 0
   let flashLevel = 0
@@ -726,8 +736,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     const material = new THREE.PointsMaterial({
+      map: sparkTexture,
       color: 0xFFE2A0,
-      size: 1.2,
+      size: 1.8,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -1230,8 +1241,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const sparkTrail = new THREE.BufferGeometry()
     sparkTrail.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3))
     const sparkMaterial = new THREE.PointsMaterial({
+      map: sparkTexture,
       color: 0xFFD9A0,
-      size: 1.4,
+      size: 2,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -1616,7 +1628,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       return
 
     const material = new THREE.MeshBasicMaterial({
-      color: frenzyOn ? 0xFFB347 : 0x7DD3FC,
+      color: frenzyOn
+        ? 0xFFB347
+        : goldenLasers ? 0xFFD54A : 0x7DD3FC,
       transparent: true,
       opacity: 0.95,
       blending: THREE.AdditiveBlending,
@@ -1913,6 +1927,10 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     cannons.forEach((cannon) => {
       ;(cannon.flash.material as THREE.SpriteMaterial).color.setHex(active ? 0xFFB347 : 0xFFFFFF)
     })
+  }
+
+  function setGoldenLasers(active: boolean) {
+    goldenLasers = active
   }
 
   function setRelicBoost(enabled: boolean) {
@@ -2563,6 +2581,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const particleGeometry = track(new THREE.BufferGeometry())
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     const particleMaterial = track(new THREE.PointsMaterial({
+      map: sparkTexture,
       color: 0xFFD9A8,
       size: 1.5,
       transparent: true,
@@ -2723,6 +2742,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     setRelicSuppressed,
     autoBomb,
     setFrenzy,
+    setGoldenLasers,
     onRelicMarker,
     nuke,
     blackHole,

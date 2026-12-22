@@ -7,6 +7,8 @@ interface LaboratoryHudProps {
   ready?: boolean
   /** Le viseur est sur un astéroïde : le point central devient rouge. */
   onTarget?: boolean
+  /** Souris sur les commandes : le viseur s'efface. */
+  aimHidden?: boolean
   /** Bonus armé pour le prochain tir. */
   bonus?: 'nuke' | 'hole' | null
   /** Annonce d'événement affichée un instant. */
@@ -52,6 +54,7 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   threshold: 0,
   ready: false,
   onTarget: false,
+  aimHidden: false,
   bonus: null,
   eventLabel: '',
   hullRatio: null,
@@ -131,6 +134,7 @@ defineExpose({ updateAim })
       </div>
 
       <div
+        v-show="!aimHidden"
         class="absolute h-28 w-28"
         :style="{
           left: `${aimPosition.x}%`,
@@ -152,6 +156,7 @@ defineExpose({ updateAim })
       </div>
 
       <div
+        v-show="!aimHidden"
         class="absolute h-44 w-44"
         :style="{
           left: `${aimPosition.x}%`,
@@ -307,7 +312,7 @@ defineExpose({ updateAim })
 
     <div
       v-if="combo >= 2"
-      class="absolute bottom-[7.5rem] left-3 flex flex-col items-start gap-1 text-cyan-50 sm:bottom-16"
+      class="absolute bottom-[var(--cockpit-clear,5rem)] left-3 flex flex-col items-start gap-1 text-cyan-50"
       aria-live="off"
     >
       <span class="text-2xl font-bold tabular-nums">{{ t('components.panel.Laboratory.combo.label', { count: combo }) }}</span>

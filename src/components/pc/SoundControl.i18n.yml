@@ -1,0 +1,34 @@
+fr:
+  title: Gestionnaire de son
+  music: Musique
+  sfx: Effets sonores
+  off: Coupé
+  mute:
+    music: Couper la musique
+    sfx: Couper les effets sonores
+  volume:
+    music: Volume de la musique
+    sfx: Volume des effets sonores
+  warning:
+    title: Attention, votre niveau sonore est faible
+    low: La musique est presque au minimum, vous n'allez rien entendre.
+    muted: La musique est coupée, vous n'allez rien entendre.
+    settings: Réglages
+    raise: Monter le son
+en:
+  title: Sound manager
+  music: Music
+  sfx: Sound effects
+  off: Muted
+  mute:
+    music: Mute the music
+    sfx: Mute the sound effects
+  volume:
+    music: Music volume
+    sfx: Sound effects volume
+  warning:
+    title: Careful, your volume is low
+    low: The music is almost at zero, you won't hear a thing.
+    muted: The music is muted, you won't hear a thing.
+    settings: Settings
+    raise: Turn it up

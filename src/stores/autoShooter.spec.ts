@@ -30,4 +30,24 @@ describe('autoShooter store', () => {
     s.resumeClock(1_000_000 + 360_000)
     expect(s.surchargeReadyAt).toBe(1_000_000 + SURCHARGE_COOLDOWN_MS + 300_000)
   })
+
+  it('donne chaque boîte de palier une seule fois', () => {
+    const s = useAutoShooterStore()
+    const boxes = useLootBoxStore()
+    const before = boxes.pending.length
+    s.levels = {
+      cadence: 10,
+      precision: 10,
+      density: 10,
+      chain: 9,
+      crit: 0,
+    }
+    s.claimBoxes()
+    s.claimBoxes()
+    expect(boxes.pending.length - before).toBe(1)
+    useGameStore().addShlagpur(1_000_000)
+    s.buy('crit')
+    expect(boxes.pending.length - before).toBe(2)
+    expect(s.surchargeUnlocked).toBe(true)
+  })
 })

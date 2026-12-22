@@ -1721,14 +1721,9 @@ components:
       shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
       finaleReward: 'Final boss defeated: a legendary box awaits!'
       hub: Lab home
-      fightsOff: Fights off
       fullscreen:
         enter: Full screen
         exit: Exit full screen
-      fightsOffOn: 'Fights off: no Taurus starts a fight (click to turn them on)'
-      fightsOffOff: 'Fights on: a Taurus can start the wave (click to turn them off)'
-      shotBar: Next auto-shooter shot
-      pureTotal: Pure Schlags
       frenzy:
         renewed: Frenzy renewed
         start: Frenzy fire! Hold to fire in bursts
@@ -3903,6 +3898,23 @@ components:
       weightHint: Weight of the drawing in the save
     Viewer:
       current: This is the current wallpaper
+    SoundControl:
+      title: Sound manager
+      music: Music
+      sfx: Sound effects
+      off: Muted
+      mute:
+        music: Mute the music
+        sfx: Mute the sound effects
+      volume:
+        music: Music volume
+        sfx: Sound effects volume
+      warning:
+        title: Careful, your volume is low
+        low: The music is almost at zero, you won't hear a thing.
+        muted: The music is muted, you won't hear a thing.
+        settings: Settings
+        raise: Turn it up
   lootbox:
     Gift:
       rarity:
@@ -4321,25 +4333,36 @@ components:
       radiation: Something is off…
       banner: Ultra shiny
     AutoShooter:
-      title: Auto shooter
-      button: Shooter
-      intro: A bomb flies on its own at the asteroid field. Upgrade it with pure Shlag to earn far more.
+      title: Cannon workshop
+      progress: Cannon progress
+      levels: '{n} / {max} levels'
+      next: '{n} more until: {bonus}'
+      finished: Everything is bought, the cannon is maxed out.
+      milestoneAt: 'Level {n}'
+      finalAt: 'Final bonus, level {n}'
+      finalHint: 'It keeps firing when you leave space: about {n} SP / min anywhere in the game, while it is open.'
+      obtained: Obtained
+      parts: Cannon parts
+      bestShort: Best buy
+      then: 'then {effect}'
+      price: '{n} SP'
+      missing: '{n} short'
+      max: Maxed
+      milestones:
+        lasers: Golden lasers and a rare box
+        surcharge: Overload, the giant bomb
+        recharge: Overload every 4 min
+        frenzy: 8 s frenzy fire and an epic box
+        passive: Autonomous cannon
       stats:
         rate: SP / min
-        chain: Chain
-        invested: Invested
-      balance: Balance
-      enabled: Auto shooting on
-      last: 'Last bomb: +{n} pure Shlag'
-      max: Max
-      best: 'Best buy: {track} (pays for itself in {h} h of shooting).'
       rules: 'A successful bomb raises the chain and a shooter miss never hurts it: only a miss of your own manual shot halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
       fx:
-        cadence: one bomb / {s} s
+        cadence: 'one bomb / {s} s'
         precision: '{p}% success'
         density: '{n} asteroids per bomb'
-        chain: chain up to ×{x}
-        crit: crit {p}% (×{x})
+        chain: 'chain up to ×{x}'
+        crit: 'crit {p}% (×{x})'
       tracks:
         cadence:
           name: Rate of fire
@@ -4356,12 +4379,21 @@ components:
         crit:
           name: Critical
           hint: Chance and power of a critical hit.
+    Cockpit:
+      purse: Pure Schlags
+      auto: Auto shooter
+      autoOn: '+{n} / min'
+      off: Stopped
+      upgrade: Upgrade
+      upgradeLabel: 'Upgrade the cannon, level {n} of {max}'
+      nextShot: Next auto-shooter shot
       surcharge: Overload
-      surchargeWait: Overload {s}s
-      surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'
-      surchargeLocked: 'At {n} SP invested: a giant bomb on demand.'
-      passive: 'Maxed shooter: it pays about {n} SP/min even outside the lab (50% of its rate), every 10 seconds, while the game is open.'
-      passiveLocked: Once all five tracks are at level 10, the shooter keeps paying half its rate outside the lab.
+      surchargeReady: Ready
+      surchargeLocked: Level 20
+      paused: Paused
+      fights: Fights
+      fightsOn: On
+      fightsOff: Off
   achievement:
     Item:
       claim: +{n}
@@ -5000,7 +5032,7 @@ components:
         text: Ignores a shiny (or ultra shiny) when you already own the shiny version of that species.
       upgradeOnly:
         title: Only what improves my collection
-        text: A species you lack, or a higher rarity than yours.
+        text: A species you lack, a shiny you are missing (even below the minimum rarity), or a higher rarity than yours.
       rarity:
         title: Minimum rarity
         presets: Quick rarities

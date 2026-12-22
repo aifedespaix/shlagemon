@@ -4,16 +4,16 @@ import { asteroidReward, comboMultiplier, researchGain, waveTarget } from '~/uti
 
 describe('laboratoire : combo', () => {
   it('monte par paliers', () => {
-    expect([0, 4, 5, 9, 10, 19, 20, 99].map(comboMultiplier)).toEqual([1, 1, 2, 2, 3, 3, 4, 4])
+    expect([0, 4, 5, 9, 10, 19, 20, 99, 100].map(comboMultiplier)).toEqual([1, 1, 2, 2, 3, 3, 4, 8, 10])
   })
 
-  it('se brise après un silence ou un tir raté', () => {
+  it('redescend d\'un cran après un silence, perd 10 points sur un tir raté', () => {
     const c = useLaboratoryCombo()
     for (let i = 0; i < 5; i++)
       c.registerKill(1000 + i * 100)
     expect(c.multiplier.value).toBe(2)
     c.registerKill(1000 + 500 + 3000)
-    expect(c.combo.value).toBe(1)
+    expect(c.combo.value).toBe(5)
     c.registerMiss()
     expect(c.combo.value).toBe(0)
   })
@@ -25,8 +25,8 @@ describe('laboratoire : récompenses', () => {
     expect(researchGain('relic', 3)).toBe(2)
   })
 
-  it('l\'astéroïde doré vaut ×4 et se cumule avec le combo', () => {
-    expect(asteroidReward(2, 'golden', 3)).toBe(24)
+  it('l\'astéroïde doré vaut ×15 et se cumule avec le combo', () => {
+    expect(asteroidReward(2, 'golden', 3)).toBe(90)
     expect(asteroidReward(2, 'rock', 3)).toBe(6)
   })
 })

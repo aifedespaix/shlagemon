@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AUTO_MAX_LEVEL, autoChainMax, autoCost, autoInterval, autoPrecision, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, passiveGain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_MAX_TOTAL, autoChainMax, autoCost, autoInterval, autoPrecision, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, hasMilestone, investedAt, nextChain, passiveGain, rollDensity, rollShot, SURCHARGE_BOOSTED_COOLDOWN_MS, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED, surchargeCooldownMs, totalLevels } from '~/utils/autoShooter'
 
 const maxed = {
   cadence: 10,
@@ -67,5 +67,23 @@ describe('autoShooter', () => {
     expect(passiveGain({ ...maxed, crit: 9 })).toBe(0)
     expect(passiveGain(maxed)).toBeGreaterThan(140)
     expect(passiveGain(maxed)).toBeLessThan(170)
+  })
+
+  it('débloque un bonus tous les dix niveaux, le dernier quand tout est acheté', () => {
+    const at = (cadence: number, precision: number, density = 0, chain = 0) => ({
+      ...emptyLevels(),
+      cadence,
+      precision,
+      density,
+      chain,
+    })
+    expect(totalLevels(maxed)).toBe(AUTO_MAX_TOTAL)
+    expect(hasMilestone(at(9, 0), 'lasers')).toBe(false)
+    expect(hasMilestone(at(5, 5), 'lasers')).toBe(true)
+    expect(hasMilestone(at(10, 10), 'surcharge')).toBe(true)
+    expect(surchargeCooldownMs(at(10, 10, 9))).toBe(SURCHARGE_COOLDOWN_MS)
+    expect(surchargeCooldownMs(at(10, 10, 10))).toBe(SURCHARGE_BOOSTED_COOLDOWN_MS)
+    expect(hasMilestone({ ...maxed, crit: 9 }, 'passive')).toBe(false)
+    expect(hasMilestone(maxed, 'passive')).toBe(true)
   })
 })

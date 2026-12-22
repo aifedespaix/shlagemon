@@ -160,12 +160,53 @@ export function investedAt(levels: AutoLevels): number {
   return sum
 }
 
-/** Surcharge : bombe à la demande, débloquée à cet investissement. */
+/** Surcharge : bombe à la demande, débloquée au palier 20 ou, pour les anciennes parties, à cet investissement. */
 export const SURCHARGE_UNLOCK_INVESTED = 20_000
 export const SURCHARGE_COOLDOWN_MS = 5 * 60_000
+export const SURCHARGE_BOOSTED_COOLDOWN_MS = 4 * 60_000
 /** Astéroïdes visés (touche toujours) et multiplicateur du gain. */
 export const SURCHARGE_COUNT = 12
 export const SURCHARGE_POWER = 3
+
+/** Total des niveaux des cinq pistes, et son maximum. */
+export const AUTO_MAX_TOTAL = AUTO_TRACK_IDS.length * AUTO_MAX_LEVEL
+export function totalLevels(levels: AutoLevels): number {
+  return AUTO_TRACK_IDS.reduce((sum, id) => sum + clampLevel(levels[id]), 0)
+}
+
+export type AutoMilestoneId = 'lasers' | 'surcharge' | 'recharge' | 'frenzy' | 'passive'
+
+export interface AutoMilestone {
+  id: AutoMilestoneId
+  /** Total de niveaux à atteindre. */
+  at: number
+  /** Boîte offerte une seule fois au passage du palier. */
+  box?: 'rare' | 'epic'
+}
+
+/** Mini bonus tous les dix niveaux, puis le bonus final quand tout est acheté. */
+export const AUTO_MILESTONES: readonly AutoMilestone[] = [
+  { id: 'lasers', at: 10, box: 'rare' },
+  { id: 'surcharge', at: 20 },
+  { id: 'recharge', at: 30 },
+  { id: 'frenzy', at: 40, box: 'epic' },
+  { id: 'passive', at: AUTO_MAX_TOTAL },
+]
+
+export function hasMilestone(levels: AutoLevels, id: AutoMilestoneId): boolean {
+  const milestone = AUTO_MILESTONES.find(m => m.id === id)
+  return !!milestone && totalLevels(levels) >= milestone.at
+}
+
+/** Durée du tir frénétique une fois le palier atteint. */
+export const FRENZY_BOOSTED_SECONDS = 8
+
+/** Recharge de la surcharge : 5 minutes, 4 une fois le palier atteint. */
+export function surchargeCooldownMs(levels: AutoLevels): number {
+  return hasMilestone(levels, 'recharge')
+    ? SURCHARGE_BOOSTED_COOLDOWN_MS
+    : SURCHARGE_COOLDOWN_MS
+}
 
 /** Tireur maxé : il continue hors du labo, sans chaîne à tenir, à cette part du rythme du labo. */
 export const PASSIVE_SHARE = 0.5
