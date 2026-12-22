@@ -3,7 +3,8 @@ import { AUTO_MAX_TOTAL, AUTO_TRACK_IDS, autoChainMax, surchargeCooldownMs, tota
 
 /**
  * Instrument de bord, centré entre les deux canons : un cadran en arc (chaîne, prochain tir,
- * récolte) et deux ailes symétriques, l'atelier à gauche et la surcharge à droite.
+ * récolte), deux ailes symétriques (l'atelier et la surcharge), et un interrupteur de chaque côté
+ * (tireur automatique et combats) : au bout des ailes, ou posé dessus sur un écran étroit.
  * Tout ce qui n'est pas un bouton laisse passer les tirs.
  */
 const props = defineProps<{
@@ -22,6 +23,7 @@ const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const shooter = useAutoShooterStore()
+const laboratory = useLaboratoryStore()
 const k = 'components.laboratory.Cockpit'
 
 const total = computed(() => totalLevels(shooter.levels))
@@ -64,6 +66,15 @@ const surchargeStatus = computed(() => {
 <template>
   <div class="cockpit pointer-events-none">
     <div class="cockpit-row">
+      <LaboratoryToggle
+        class="area-auto"
+        side="left"
+        :on="shooter.enabled"
+        :label="t(`${k}.auto`)"
+        :short="t(`${k}.autoShort`)"
+        :state="shooter.enabled ? t(`${k}.autoOn`, { n: fmt(Math.round(shooter.perMinute)) }) : t(`${k}.autoOff`)"
+        @toggle="shooter.enabled = !shooter.enabled"
+      />
       <button
         type="button"
         class="wing is-left"
@@ -142,6 +153,16 @@ const surchargeStatus = computed(() => {
           <span class="wing-sub">{{ surchargeStatus }}</span>
         </span>
       </button>
+
+      <LaboratoryToggle
+        class="area-fights"
+        side="right"
+        :on="!laboratory.fightsDisabled"
+        :label="t(`${k}.fights`)"
+        :short="t(`${k}.fights`)"
+        :state="laboratory.fightsDisabled ? t(`${k}.fightsOff`) : t(`${k}.fightsOn`)"
+        @toggle="laboratory.fightsDisabled = !laboratory.fightsDisabled"
+      />
     </div>
   </div>
 </template>
@@ -157,6 +178,9 @@ const surchargeStatus = computed(() => {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 12.5rem) var(--dial) minmax(0, 12.5rem);
+  grid-template-areas:
+    'auto-switch dial fights'
+    'upgrade dial overload';
   align-items: end;
   justify-content: center;
 }
@@ -168,8 +192,15 @@ const surchargeStatus = computed(() => {
   background: radial-gradient(50% 100% at 50% 100%, rgb(2 6 23 / 0.8), rgb(2 6 23 / 0.45) 55%, transparent);
 }
 
+.area-auto {
+  grid-area: auto-switch;
+}
+.area-fights {
+  grid-area: fights;
+}
 .dial {
   position: relative;
+  grid-area: dial;
   height: calc(var(--dial) * 0.52);
 }
 .dial path {
@@ -247,11 +278,13 @@ const surchargeStatus = computed(() => {
   transition: transform 0.12s ease;
 }
 .wing.is-left {
+  grid-area: upgrade;
   margin-right: -0.375rem;
   padding: 0 1rem 0 0.375rem;
   text-align: right;
 }
 .wing.is-right {
+  grid-area: overload;
   margin-left: -0.375rem;
   padding: 0 0.375rem 0 1rem;
   text-align: left;
@@ -401,6 +434,19 @@ const surchargeStatus = computed(() => {
   .dial-purse {
     font-size: 1.0625rem;
     line-height: 1.5rem;
+  }
+}
+/* Place suffisante : tout tient sur une ligne, les interrupteurs au bout des ailes. */
+@container (min-width: 56rem) {
+  .cockpit-row {
+    grid-template-columns: 10rem 12.5rem var(--dial) 12.5rem 10rem;
+    grid-template-areas: 'auto-switch upgrade dial overload fights';
+  }
+  .area-auto {
+    margin-right: 1.25rem;
+  }
+  .area-fights {
+    margin-left: 1.25rem;
   }
 }
 /* Téléphone couché : on garde le petit cadran pour laisser la place au ciel. */
