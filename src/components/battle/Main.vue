@@ -39,6 +39,7 @@ const resistance = useResistanceStore()
 const ambush = useAmbushStore()
 const trainerBattle = useTrainerBattleStore()
 const panel = useMainPanelStore()
+const travel = useZoneTravelStore()
 
 const enemy = ref(null as DexShlagemon | null)
 
@@ -116,13 +117,18 @@ let startToken = 0
 
 async function startBattle() {
   const token = ++startToken
-  // Pas de nouvelle rencontre (ni de cri de shiny) tant qu'une évolution est à l'écran
-  // ni tant qu'une capture est en cours : l'ennemi lancé ne doit pas changer sous la ball.
+  // Pas de nouvelle rencontre (ni de cri de shiny) tant que le voyage vers la zone
+  // n'est pas terminé, qu'une évolution est à l'écran ou qu'une capture est en cours :
+  // l'ennemi lancé ne doit pas changer sous la ball.
   const evolution = useEvolutionStore()
   const battleStore = useBattleStore()
   if (!battleStore.captureBusy)
     healShlagemon()
-  while (evolution.blocking || battleStore.captureBusy) {
+  while (travel.active || evolution.blocking || battleStore.captureBusy) {
+    // En route, l'ennemi de la zone quittée ne reste pas à l'écran.
+    if (travel.active && !battleStore.captureBusy)
+      enemy.value = null
+    await travel.waitArrival()
     await evolution.waitCalm()
     await battleStore.waitCaptureIdle()
     if (token !== startToken)
@@ -135,6 +141,11 @@ async function startBattle() {
 }
 
 onMounted(startBattle)
+// La scène peut être démontée pendant l'attente (la carte la remplace sur PC) :
+// l'attente abandonnée ne doit pas créer une rencontre fantôme à l'arrivée.
+onBeforeUnmount(() => {
+  startToken++
+})
 
 watch(
   () => dex.activeShlagemon,
@@ -239,6 +250,17 @@ function onCapture() {
       </template>
       <BattleFightKingButton />
     </BattleRound>
+    <!-- En route : le décor et l'entête de la zone d'arrivée, sans rencontre. -->
+    <div
+      v-else-if="travel.active"
+      class="relative min-h-0 w-full flex flex-1 flex-col overflow-hidden rounded-lg"
+    >
+      <BattleSceneBackground :zone-id="zone.current.id" />
+      <div class="relative z-20 flex-none">
+        <ZoneHeader v-if="!ui.isMobile" />
+        <ZoneInfoBand />
+      </div>
+    </div>
     <ZoneMonsModal />
     <BattleCaptureLimitModal />
   </div>
