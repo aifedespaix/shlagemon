@@ -26,7 +26,8 @@ export interface TravelMapApi {
 /**
  * Full-screen trip between zones. Stepping with the arrows opens the real map
  * (combat paused), walks the colored trace to the next zone, then closes the
- * map. The zone itself changes at the click: only the display waits.
+ * map. The zone itself changes at the click, but its life (encounter, shiny
+ * sound, fight, capture) waits for the arrival: see `waitArrival`.
  */
 export const useZoneTravelStore = defineStore('zoneTravel', () => {
   /** Zones of the trip, from the departure to the latest arrival. */
@@ -71,6 +72,20 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
       skipRequested.value = true
   }
 
+  /** Resolves once the trip is over (at once when there is none): the new zone can then come alive. */
+  function waitArrival(): Promise<void> {
+    if (!active.value)
+      return Promise.resolve()
+    return new Promise((resolve) => {
+      const stop = watch(active, (on) => {
+        if (on)
+          return
+        stop()
+        resolve()
+      })
+    })
+  }
+
   function reset() {
     active.value = false
     skipRequested.value = false
@@ -93,6 +108,7 @@ export const useZoneTravelStore = defineStore('zoneTravel', () => {
     step,
     markArrival,
     skip,
+    waitArrival,
     reset,
   }
 })
