@@ -157,7 +157,7 @@ function commitFavorite() {
       <span :class="[mon.finished ? 'i-carbon:undo' : 'i-carbon:checkmark-filled', rightArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
       <span class="flex flex-col leading-tight">
         <span class="text-sm font-bold">{{ rightLabel }}</span>
-        <span v-if="!grid" class="text-[11px] opacity-90">{{ rightArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
+        <span v-if="!grid" class="text-[11px] opacity-90">{{ rightArmed ? t('components.shlagemon.SwipeRow.armed') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
       </span>
     </div>
     <div
@@ -167,7 +167,7 @@ function commitFavorite() {
     >
       <span class="flex flex-col leading-tight" :class="grid ? '' : 'items-end'">
         <span class="text-sm font-bold">{{ leftLabel }}</span>
-        <span v-if="!grid" class="text-[11px] opacity-90">{{ leftArmed ? t('components.shlagemon.SwipeRow.release') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
+        <span v-if="!grid" class="text-[11px] opacity-90">{{ leftArmed ? t('components.shlagemon.SwipeRow.armed') : t('components.shlagemon.SwipeRow.keepGoing') }}</span>
       </span>
       <span :class="[mon.favorite ? 'i-carbon:star' : 'i-carbon:star-filled', leftArmed ? 'scale-140' : '']" class="text-2xl transition-transform" />
     </div>

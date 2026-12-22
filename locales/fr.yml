@@ -2517,7 +2517,7 @@ components:
       multiOn: Multi-EXP
       multiOff: Retirer du Multi-EXP
       keepGoing: Continue de glisser
-      release: Relâche
+      armed: "Prêt, c'est bon"
       toastFinished: '{name} est rangé dans Terminés'
       toastReopened: '{name} est remis en cours'
       toastMultiOn: '{name} rejoint le Multi-EXP'
