@@ -56,7 +56,6 @@ const label = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: relative;
   min-width: 1.1rem;
   height: 1.1rem;
   border-radius: 999px;
