@@ -3121,6 +3121,7 @@ components:
       cleanReason:
         tooLow: trop faible (plus de {gap} niveaux sous le principal)
         exhausted: épuisé
+        maxed: niveau maximum
         busy: occupé
       legend: Légende
       legends:
@@ -3135,6 +3136,8 @@ components:
         exhausted: Épuisé, ne gagne rien
         tooLow: Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)
         locked: XP bloquée, ne gagne rien
+        maxed: Niveau maximum, ne prend pas de part
+        frozen: XP gelée, ne prend pas de part
       rule: XP seulement à moins de {gap} niveaux sous le principal.
       ruleNow: (niv. {lvl} → min. niv. {min})
       hideMaxLevel: Masquer niv. {n}

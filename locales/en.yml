@@ -3114,6 +3114,7 @@ components:
       cleanReason:
         tooLow: too weak (over {gap} levels below the main)
         exhausted: exhausted
+        maxed: max level
         busy: busy
       legend: Legend
       legends:
@@ -3128,6 +3129,8 @@ components:
         exhausted: Exhausted, gains nothing
         tooLow: Too weak, gains nothing (over {gap} levels below the main)
         locked: XP locked, gains nothing
+        maxed: Max level, takes no share
+        frozen: XP frozen, takes no share
       rule: XP only within {gap} levels below the main.
       ruleNow: (lvl {lvl} → min. lvl {min})
       hideMaxLevel: Hide lvl {n}

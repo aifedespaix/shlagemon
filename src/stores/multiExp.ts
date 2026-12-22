@@ -125,28 +125,44 @@ export const useMultiExpStore = defineStore('multiExp', () => {
 
   const fatigue = useFatigueStore()
 
+  const anomaly = useAnomalyStore()
+
+  /**
+   * XP qui serait perdue : niveau au plafond ou XP gelée (concentré de Slip Road).
+   * Un tel membre ne doit pas compter comme receveur, sinon sa part part à la
+   * poubelle et le principal la cède quand même.
+   */
+  function wasted(mon: DexShlagemon): 'maxed' | 'frozen' | null {
+    if (mon.lvl >= anomaly.maxLevel)
+      return 'maxed'
+    return mon.xpFrozenUntil && fatigue.now < mon.xpFrozenUntil
+      ? 'frozen'
+      : null
+  }
+
   /**
    * Pourquoi un membre ne reçoit pas d'XP : le principal a la sienne, un épuisé
-   * ne reçoit plus rien, et un Shlagémon à plus de 30 niveaux sous le principal
-   * est trop faible pour profiter de ce que l'autre apprend.
+   * ne reçoit plus rien, un Shlagémon à plus de 30 niveaux sous le principal
+   * est trop faible pour profiter de ce que l'autre apprend, et un niveau au
+   * plafond ou une XP gelée ne peut plus rien encaisser.
    */
-  function status(mon: DexShlagemon): 'gains' | 'principal' | 'exhausted' | 'tooLow' | 'locked' {
+  function status(mon: DexShlagemon): 'gains' | 'principal' | 'exhausted' | 'tooLow' | 'locked' | 'maxed' | 'frozen' {
     const principal = dex.activeShlagemon
     if (principal?.id === mon.id)
       return 'principal'
     if (mon.xpLocked)
       return 'locked'
-    return multiExpBlock(mon, principal?.lvl ?? 0, fatigue.now) ?? 'gains'
+    return multiExpBlock(mon, principal?.lvl ?? 0, fatigue.now) ?? wasted(mon) ?? 'gains'
   }
 
   /** Members that receive XP: the active Shlagémon already gets its own. */
   const receivers = computed(() => members.value.filter(m => status(m) === 'gains'))
   /**
    * Membres qui ne gagnent pas d'XP pour une raison qui se règle en les retirant :
-   * trop faibles, épuisés ou occupés. Le principal et les XP bloquées (choix du
+   * trop faibles, épuisés, au niveau maximum ou occupés. Le principal et les XP bloquées (choix du
    * joueur) ne comptent pas.
    */
-  interface Ineligible { mon: DexShlagemon, reason: 'tooLow' | 'exhausted' | 'busy' }
+  interface Ineligible { mon: DexShlagemon, reason: 'tooLow' | 'exhausted' | 'maxed' | 'busy' }
   const ineligible = computed<Ineligible[]>(() => {
     const list: Ineligible[] = []
     for (const mon of members.value) {
@@ -155,7 +171,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
         continue
       if (mon.busy)
         list.push({ mon, reason: 'busy' })
-      else if (st === 'tooLow' || st === 'exhausted')
+      else if (st === 'tooLow' || st === 'exhausted' || st === 'maxed')
         list.push({ mon, reason: st })
     }
     return list
@@ -229,7 +245,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       if (mon.id === next.id || mon.xpLocked)
         continue
       const was = status(mon) === 'gains'
-      const will = multiExpBlock(mon, next.lvl, fatigue.now) === null
+      const will = !wasted(mon) && multiExpBlock(mon, next.lvl, fatigue.now) === null
       if (was && !will)
         loses.push(mon)
       else if (!was && will)

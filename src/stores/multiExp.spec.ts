@@ -19,7 +19,7 @@ vi.mock('~/modules/toast', () => ({
   },
 }))
 
-interface FakeMon { id: string, busy?: boolean, exhaustedUntil?: number, base: { name: string }, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
+interface FakeMon { id: string, busy?: boolean, xpFrozenUntil?: number, exhaustedUntil?: number, base: { name: string }, lvl: number, rarity: number, isShiny: boolean, heldItemId: string | null }
 
 const gainXp = vi.fn()
 const dex = reactive({
@@ -392,5 +392,29 @@ describe('multi exp store', () => {
       dex.shlagemons[0].busy = false
       expect(store.add('m0')).toBe(true)
     })
+  })
+
+  it('does not count a max level or frozen member as a receiver', async () => {
+    const store = useMultiExpStore()
+    badges.arena40 = true
+    dex.shlagemons = [
+      mon('main', { lvl: 90 }),
+      mon('max', { lvl: 100 }),
+      mon('frozen', { lvl: 80 }),
+      mon('ok', { lvl: 80 }),
+    ]
+    dex.shlagemons[2].xpFrozenUntil = Date.now() + 60_000
+    dex.activeShlagemon = dex.shlagemons[0]
+    badges.arena60 = true
+    progress.kingsDefeated = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`z${i}`, true]))
+    for (const id of ['max', 'frozen', 'ok'])
+      expect(store.add(id)).toBe(true)
+
+    expect(store.status(dex.shlagemons[1] as never)).toBe('maxed')
+    expect(store.status(dex.shlagemons[2] as never)).toBe('frozen')
+    expect(store.receivers.map(m => m.id)).toEqual(['ok'])
+    expect(store.ineligible.map(i => [i.mon.id, i.reason])).toEqual([
+      ['max', 'maxed'],
+    ])
   })
 })

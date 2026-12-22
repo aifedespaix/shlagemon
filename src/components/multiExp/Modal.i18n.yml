@@ -10,6 +10,8 @@ fr:
     principal: Principal, a sa propre XP
     exhausted: Épuisé, ne gagne rien
     locked: XP bloquée, ne gagne rien
+    maxed: Niveau maximum, ne prend pas de part
+    frozen: XP gelée, ne prend pas de part
     tooLow: 'Trop faible, ne gagne rien (plus de {gap} niveaux sous le principal)'
   rule: 'XP seulement à moins de {gap} niveaux sous le principal.'
   ruleNow: '(niv. {lvl} → min. niv. {min})'
@@ -45,6 +47,7 @@ fr:
   cleanReason:
     tooLow: 'trop faible (plus de {gap} niveaux sous le principal)'
     exhausted: épuisé
+    maxed: niveau maximum
     busy: occupé
   hideMaxLevel: 'Masquer niv. {n}'
   hideMaxRarity: 'Masquer rareté {n}'
@@ -62,6 +65,8 @@ en:
     principal: Main, has its own XP
     exhausted: Exhausted, gains nothing
     locked: XP locked, gains nothing
+    maxed: Max level, takes no share
+    frozen: XP frozen, takes no share
     tooLow: 'Too weak, gains nothing (over {gap} levels below the main)'
   rule: 'XP only within {gap} levels below the main.'
   ruleNow: '(lvl {lvl} → min. lvl {min})'
@@ -97,6 +102,7 @@ en:
   cleanReason:
     tooLow: 'too weak (over {gap} levels below the main)'
     exhausted: exhausted
+    maxed: max level
     busy: busy
   hideMaxLevel: 'Hide lvl {n}'
   hideMaxRarity: 'Hide rarity {n}'
