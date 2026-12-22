@@ -13,6 +13,8 @@ export interface PlanMon {
   canGain: boolean
   /** Niveaux restants avant une évolution qui apporte une nouvelle espèce, `null` sinon. */
   newEvolutionIn: number | null
+  /** Le joueur a décoché « autoriser l'évolution » sur ce Shlagémon. */
+  evolutionBlocked?: boolean
 }
 
 export interface MultiExpPlan {
@@ -45,7 +47,8 @@ export function planTeam(goal: MultiExpGoal, options: {
     ? m.newEvolutionIn ?? Number.MAX_SAFE_INTEGER
     : 0
   const candidates = mons
-    .filter(m => m.canGain)
+    // Pour faire évoluer, inutile de monter ceux que le joueur refuse de voir évoluer.
+    .filter(m => m.canGain && !(goal === 'evo' && m.evolutionBlocked))
     .sort((a, b) => evolution(a) - evolution(b) || (goal === 'high'
       ? b.lvl - a.lvl
       : a.lvl - b.lvl))

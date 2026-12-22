@@ -34,6 +34,11 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
       : null
   }
 
+  /** Espèce qui peut évoluer, mais le joueur ne le veut pas. */
+  function evolutionBlocked(mon: DexShlagemon): boolean {
+    return !!getMultiExpHint(mon, lineage.ownedIds, lineage.statusOf(mon.base.id)).evolution?.blocked
+  }
+
   function toPlanMon(mon: DexShlagemon): PlanMon {
     const free = !mon.busy && !isExhausted(mon, fatigue.now)
     return {
@@ -42,6 +47,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
       canLead: free,
       canGain: free && !mon.xpLocked && !multiExp.wasted(mon),
       newEvolutionIn: newEvolutionIn(mon),
+      evolutionBlocked: evolutionBlocked(mon),
     }
   }
 
@@ -91,6 +97,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     const waiting = goal.value === 'evo' && evolutionWaiting()
     return multiExp.members.filter(m =>
       multiExp.status(m) === 'maxed'
+      || (goal.value === 'evo' && evolutionBlocked(m))
       || (waiting && newEvolutionIn(m) === null),
     )
   })
