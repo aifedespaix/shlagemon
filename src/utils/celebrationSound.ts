@@ -81,6 +81,22 @@ export function revealChord(v: EvolutionVariant) {
   ;[0, 4, 7, 12, 16, 19, 24].forEach((o, i) => tone(midi(v.root + 36 + o), 0.6 + i * 0.09, 0.6, 'sine', 0.03))
 }
 
+/**
+ * Évolution en série (bandeau) : petite montée qui vibre, puis « ta-ding »
+ * scintillant au moment de la nouvelle forme (`revealMs`).
+ */
+export function expressEvolutionSfx(v: EvolutionVariant, revealMs: number) {
+  const n = 6
+  for (let i = 0; i < n; i++) {
+    const k = i / (n - 1)
+    tone(midi(v.root + 12 + v.scale[i % 5]! + Math.floor(i / 5) * 12), k * (revealMs / 1000) * 0.85, 0.1, v.wave, v.gain * (1 + k))
+  }
+  const at = revealMs / 1000
+  tone(90, at, 0.3, 'sine', 0.14, 40)
+  v.chord.forEach((o, i) => tone(midi(v.root + 24 + o), at + i * 0.05, 0.8, 'triangle', 0.08))
+  ;[0, 7, 12, 19].forEach((o, i) => tone(midi(v.root + 36 + o), at + 0.16 + i * 0.07, 0.35, 'sine', 0.045))
+}
+
 export function expressJingle(category: SoundCategory = 'evolution') {
   tone(midi(76), 0, 0.5, 'triangle', 0.1, undefined, category)
   tone(midi(83), 0.12, 0.7, 'triangle', 0.1, undefined, category)

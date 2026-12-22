@@ -12,6 +12,9 @@ export interface EvolutionScene {
   ultra: boolean
   /** Version courte (bandeau) pour les évolutions suivantes d'une série. */
   express: boolean
+  /** Rang et taille de la série, figés à l'acceptation (la file avance ensuite). */
+  rank: number
+  total: number
 }
 
 interface EvolutionRequest {
@@ -131,10 +134,9 @@ export const useEvolutionStore = defineStore('evolution', () => {
     try {
       // Laisse finir les messages de fin de combat avant d'ouvrir l'écran.
       await new Promise(r => setTimeout(r, 1200))
-      while (held.value.length && !busy.value) {
-        const item = held.value.shift()!
-        await item.run()
-      }
+      // Toutes en file d'un coup : elles forment une série, avec un vrai compteur.
+      while (held.value.length && !busy.value)
+        await Promise.all(held.value.splice(0).map(item => item.run()))
     }
     finally {
       flushing = false
@@ -156,15 +158,18 @@ export const useEvolutionStore = defineStore('evolution', () => {
 
   function endScene() {
     scene.value = null
+    // Son de la question suivante : après la scène, pas par-dessus.
+    if (pending.value)
+      audio.playSfx('evolution')
   }
 
   function next() {
     queue.value.shift()
     handled.value += 1
-    if (pending.value)
-      audio.playSfx('evolution')
-    else
+    if (!pending.value)
       handled.value = 0
+    else if (!scene.value)
+      audio.playSfx('evolution')
   }
 
   function accept() {
@@ -176,6 +181,8 @@ export const useEvolutionStore = defineStore('evolution', () => {
         shiny: mon.isShiny,
         ultra: !!mon.isUltra,
         express: position.value > 1,
+        rank: position.value,
+        total: total.value,
       }
       audio.playSfx('evolued')
       pending.value.resolve(true)
