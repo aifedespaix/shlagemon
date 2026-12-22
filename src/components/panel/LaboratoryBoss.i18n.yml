@@ -1,4 +1,6 @@
 fr:
+  knockedOut: Ce Shlagémon est K.O. pour ce combat.
+  noFighter: 'Aucun survivant disponible : tes Shlagémons encore debout sont occupés.'
   battle:
     title: Boss final – Shlagédex chromatique
     titleFinal: Boss final – Professeur Merdant
@@ -25,6 +27,8 @@ fr:
       next: Continuer
       retry: Je reviendrai
 en:
+  knockedOut: This Shlagemon is knocked out for this fight.
+  noFighter: 'No survivor available: your standing Shlagemon are busy.'
   battle:
     title: Final boss – Shiny Shlagedex
     titleFinal: Final boss – Professor Merdant

@@ -309,6 +309,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     }
     if (disease.active || mon.busy)
       return
+    const finalBoss = useFinalBossStore()
+    if (finalBoss.isFighting && finalBoss.isKnockedOut(mon.id)) {
+      toast.warn(i18n.global.t('components.panel.LaboratoryBoss.knockedOut'))
+      return
+    }
     activeShlagemon.value = mon
     markSeen(mon)
   }
@@ -345,10 +350,13 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (!activeShlagemon.value)
       return
     const max = maxHp(activeShlagemon.value)
+    const before = activeShlagemon.value.hpCurrent
     activeShlagemon.value.hpCurrent = Math.min(
       max,
       activeShlagemon.value.hpCurrent + amount,
     )
+    // Boss final : le soin compte aussi à la reprise (voir stores/finalBoss).
+    useFinalBossStore().recordHeal(activeShlagemon.value.id, activeShlagemon.value.hpCurrent - before)
   }
 
   /**

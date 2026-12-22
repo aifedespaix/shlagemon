@@ -2033,6 +2033,8 @@ components:
             name: Pack de 20 œufs
             text: Dont 2 œufs psy garantis, le reste au hasard.
     LaboratoryBoss:
+      knockedOut: Ce Shlagémon est K.O. pour ce combat.
+      noFighter: 'Aucun survivant disponible : tes Shlagémons encore debout sont occupés.'
       battle:
         title: Boss final – Shlagédex chromatique
         titleFinal: Boss final – Professeur Merdant

@@ -2026,6 +2026,8 @@ components:
             name: Pack of 20 eggs
             text: Two psy eggs guaranteed, the rest at random.
     LaboratoryBoss:
+      knockedOut: This Shlagemon is knocked out for this fight.
+      noFighter: 'No survivor available: your standing Shlagemon are busy.'
       battle:
         title: Final boss – Shiny Shlagedex
         titleFinal: Final boss – Professor Merdant

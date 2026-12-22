@@ -677,6 +677,22 @@ function handleFinaleSwitchSelect(mon: DexShlagemon) {
   dex.setActiveShlagemon(mon)
 }
 
+// PV et K.O. notés au fil du combat : quitter ou recharger ne ressuscite personne.
+watch(() => {
+  const mon = finaleState.value === 'battle'
+    ? activeDexShlagemon.value
+    : null
+  return mon
+    ? `${mon.id}|${mon.hpCurrent}`
+    : null
+}, () => {
+  const mon = activeDexShlagemon.value
+  if (finaleState.value === 'battle' && mon)
+    boss.rememberHp(mon.id, mon.hpCurrent)
+}, { flush: 'sync' })
+watch(finaleState, state => boss.setFighting(state === 'battle'), { flush: 'sync' })
+onBeforeUnmount(() => boss.setFighting(false))
+
 /** La bande originale du labo joue pendant la chasse, jamais pendant une vague ou un dialogue. */
 const scoreActive = computed(() => isInteractive.value && !wave.active.value)
 
@@ -1474,6 +1490,7 @@ function startFinaleBattle() {
     ? current
     : pickBossPlayer()
   if (!player) {
+    toast.warn(t('components.panel.LaboratoryBoss.noFighter'))
     finishFinaleEncounter()
     return
   }
