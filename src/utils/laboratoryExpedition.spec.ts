@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { expeditionLevelGain, expeditionMissions, expeditionRarityGain, monProgress, monRarityGain, planSquad } from './laboratoryExpedition'
+import { expeditionLevelGain, expeditionMissions, expeditionRarityGain, monProgress, monRarityGain, planSquad, sortExpeditions } from './laboratoryExpedition'
 
 describe('récompenses des expéditions', () => {
   it('monte avec la durée, de +10 à +50, ×1,5 en anomalie', () => {
@@ -74,5 +74,17 @@ describe('équipe automatique', () => {
   it('compte les niveaux même à rareté maximale, sauf XP bloquée', () => {
     expect(monProgress(expeditionMissions.recon, mon('a', 40, 100) as any, caps)).toEqual({ rarity: 0, levels: 10 })
     expect(monProgress(expeditionMissions.recon, mon('a', 40, 100, { xpLocked: true }) as any, caps)).toEqual({ rarity: 0, levels: 0 })
+  })
+})
+
+describe('tri des missions', () => {
+  const ids = ['noyau', 'recon', 'cryo'] as const
+
+  it('range par butin, par heure, par difficulté ou par durée', () => {
+    const pur = (m: { shlagpur: number }) => m.shlagpur
+    expect(sortExpeditions(ids, 'gain', pur)).toEqual(['noyau', 'cryo', 'recon'])
+    expect(sortExpeditions(ids, 'rate', expeditionRarityGain)).toEqual(['recon', 'cryo', 'noyau'])
+    expect(sortExpeditions(ids, 'easy', pur)).toEqual(['recon', 'cryo', 'noyau'])
+    expect(sortExpeditions(ids, 'fast', pur)).toEqual(['recon', 'cryo', 'noyau'])
   })
 })

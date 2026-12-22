@@ -69,12 +69,6 @@ fr:
   ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
   launchResources: 'Lancer · {n} ShlagPur et 2 boîtes'
   modeLabel: Type de sortie
-  status:
-    ready: Faisable
-    maxed: Tous au max
-    busy: Tous occupés
-    none: Conditions non remplies
-    running: En cours
   atMax: 'Au maximum : complète l’équipe sans rien gagner'
   gains: '+{rarity} rar. · +{levels} niv.'
   allMaxedTitle: Ceux qui conviennent sont déjà au maximum
@@ -88,6 +82,34 @@ fr:
   maxedSection: Au maximum, ils complètent l’équipe sans rien gagner
   shownOf: '{shown} affichés sur {total} qui conviennent.'
   nothingToGain: Il faut au moins un Shlagémon qui progresse
+  awayLabel: Je reviens dans
+  away:
+    m10: 10 min
+    m60: 1 h
+    m180: 3 h et +
+  sortLabel: Trier les missions prêtes
+  sort:
+    gain: Butin
+    rate: Par heure
+    easy: Facile
+    fast: Rapide
+  section:
+    best: Meilleur choix
+    ready: Prêtes à partir
+    later: Pas encore
+  difficulty:
+    d1: Facile
+    d2: Moyen
+    d3: Difficile
+    d4: Extrême
+  gainUnit: rar. et niv.
+  runningFor: 'En cours, retour dans {time}'
+  toCollect: Terminée, à récupérer
+  blocked:
+    maxed: Ceux qui conviennent sont tous au max
+    busy: Ceux qui conviennent sont occupés
+  missing: 'Il manque : {needs}'
+  missingPosts: 'Il manque {count} poste(s) sur {total} : {needs}'
 en:
   title: Lab missions
   rarityWord: rarity
@@ -159,12 +181,6 @@ en:
   ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
   launchResources: 'Launch · {n} ShlagPur and 2 boxes'
   modeLabel: Mission type
-  status:
-    ready: Ready
-    maxed: All maxed
-    busy: All busy
-    none: Not qualified
-    running: In progress
   atMax: 'Maxed: fills the team, gains nothing'
   gains: '+{rarity} rar. · +{levels} lvl'
   allMaxedTitle: Those who qualify are already maxed
@@ -178,3 +194,31 @@ en:
   maxedSection: Maxed, they fill the team and gain nothing
   shownOf: '{shown} shown of {total} that qualify.'
   nothingToGain: At least one Shlagémon must have something to gain
+  awayLabel: I’ll be back in
+  away:
+    m10: 10 min
+    m60: 1 h
+    m180: 3 h+
+  sortLabel: Sort ready missions
+  sort:
+    gain: Loot
+    rate: Per hour
+    easy: Easy
+    fast: Fast
+  section:
+    best: Best pick
+    ready: Ready to go
+    later: Not yet
+  difficulty:
+    d1: Easy
+    d2: Medium
+    d3: Hard
+    d4: Extreme
+  gainUnit: rar. & lvl
+  runningFor: 'In progress, back in {time}'
+  toCollect: 'Done, ready to collect'
+  blocked:
+    maxed: Those who qualify are all maxed
+    busy: Those who qualify are busy
+  missing: 'Missing: {needs}'
+  missingPosts: 'Missing {count} of {total} slot(s): {needs}'
