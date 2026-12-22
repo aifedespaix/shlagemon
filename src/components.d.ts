@@ -410,6 +410,7 @@ declare module 'vue' {
     UiStatChip: typeof import('./components/ui/StatChip.vue')['default']
     UiTabBar: typeof import('./components/ui/TabBar.vue')['default']
     UiTabs: typeof import('./components/ui/Tabs.vue')['default']
+    UiToggleBar: typeof import('./components/ui/ToggleBar.vue')['default']
     UiTypingText: typeof import('./components/ui/TypingText.vue')['default']
     UpdateSnackbar: typeof import('./components/UpdateSnackbar.vue')['default']
     VillageMap: typeof import('./components/village/Map.vue')['default']

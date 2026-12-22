@@ -19,6 +19,7 @@ import { useKingPotionStore } from '~/stores/kingPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
 
+const { t } = useI18n()
 const audio = useAudioStore()
 const inventory = useInventoryStore()
 const equipment = useEquipmentStore()
@@ -37,7 +38,6 @@ const featureLock = useFeatureLockStore()
 const usage = useItemUsageStore()
 const panel = useMainPanelStore()
 const battleCooldown = useBattleItemCooldownStore()
-const { t } = useI18n()
 const sortOptions = [
   {
     label: t('components.panel.Inventory.sort.type'),
@@ -92,6 +92,30 @@ const ownedEntries = computed<OwnedEntry[]>(() => [
 ])
 const bestEntries = computed(() => keepBestTiers(ownedEntries.value))
 const hiddenCount = computed(() => ownedEntries.value.length - bestEntries.value.length)
+const bestToggle = useBestOnlyToggle(() => bestEntries.value.length)
+const toggles = computed(() => [
+  ...(hiddenCount.value
+    ? [bestToggle.value]
+    : []),
+  ...(worn.value.length
+    ? [
+        {
+          key: 'worn',
+          icon: 'i-mdi:hanger',
+          label: t('components.panel.Inventory.showWorn'),
+          hint: t('components.panel.Inventory.showWornHint'),
+          count: worn.value.length,
+          active: filter.showWorn,
+        },
+      ]
+    : []),
+])
+function onToggle(key: string) {
+  if (key === 'best')
+    filter.bestOnly = !filter.bestOnly
+  else
+    filter.showWorn = !filter.showWorn
+}
 /** Entrées affichées dans les onglets (la recherche, elle, fouille tout). */
 const entries = computed(() => filter.bestOnly ? bestEntries.value : ownedEntries.value)
 
@@ -389,16 +413,8 @@ function onUse(item: Item) {
         <BoostChip />
       </template>
     </UiListToolbar>
-    <!-- Filtres d'affichage : seulement quand ils changent quelque chose -->
-    <div v-if="worn.length || hiddenCount" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 text-xs">
-      <UiCheckBox v-if="hiddenCount" v-model="filter.bestOnly" v-tooltip="t('components.panel.Inventory.bestOnlyHint')" class="gap-2 text-xs!">
-        {{ t('components.panel.Inventory.bestOnly') }}
-        <span class="text-gray-500 dark:text-gray-400">({{ hiddenCount }})</span>
-      </UiCheckBox>
-      <UiCheckBox v-if="worn.length" v-model="filter.showWorn" class="gap-2 text-xs!">
-        {{ t('components.panel.Inventory.showWorn') }}
-      </UiCheckBox>
-    </div>
+    <!-- Filtres d'affichage, sur une ligne comme les dossiers du Shlagédex -->
+    <UiToggleBar v-if="toggles.length" class="mx-2" :options="toggles" @toggle="onToggle" />
     <div
       v-if="searching"
       class="tiny-scrollbar mt-1 min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-1"

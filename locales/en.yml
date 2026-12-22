@@ -1405,9 +1405,10 @@ components:
       clearSearch: Clear search
       dimOn: Unusable items greyed out (click to stop greying them)
       dimOff: Unusable items not greyed out (click to grey them)
-      bestOnly: Cream of the crud
-      bestOnlyHint: Only show the beefiest item of each family
-      showWorn: Gear being worn
+      bestOnly: Cream
+      bestOnlyHint: 'Cream of the crud: only the beefiest item of each family'
+      showWorn: Worn
+      showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
     PlayerInfos:
