@@ -215,15 +215,20 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     return effect?.percent || 0
   })
 
-  function effectiveAttack(mon: DexShlagemon): number {
+  /** Attaque avec tous les bonus, sans le malus d'épuisement. */
+  function restedAttack(mon: DexShlagemon): number {
     const bonus = attackBonusPercent.value
       + wearableBonus(mon.heldItemId, 'attack')
       + implantStatPercent(mon.implants?.attack)
+    return Math.round(mon.attack * (1 + bonus / 100) * speciesBonusMultiplier(mon))
+  }
+
+  function effectiveAttack(mon: DexShlagemon): number {
+    const attack = restedAttack(mon)
     // Épuisé (fatigue au maximum) : il ne tape presque plus, voir utils/fatigue.
-    const tired = isExhausted(mon, Date.now())
-      ? 1 / EXHAUSTED_DAMAGE_DIVISOR
-      : 1
-    return Math.round(mon.attack * (1 + bonus / 100) * speciesBonusMultiplier(mon) * tired)
+    return isExhausted(mon, Date.now())
+      ? Math.round(attack / EXHAUSTED_DAMAGE_DIVISOR)
+      : attack
   }
 
   /**
@@ -1146,6 +1151,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     applyOdorElixir,
     toggleShiny,
     effectiveAttack,
+    restedAttack,
     effectiveDefense,
     maxHp,
     recordDefeat,

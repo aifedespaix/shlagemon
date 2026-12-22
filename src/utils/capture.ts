@@ -47,6 +47,8 @@ function masterShlagChance(enemy: DexShlagemon): number {
   const dev = useDeveloperStore()
   if (enemy.lvl > BALL_TIER_3_MAX_LEVEL) {
     const resistance = useResistanceStore()
+    if (resistance.masterGuaranteed(enemy.id))
+      return 100
     const total = masterTotalChance(enemy, resistance.activeBeltBonus + resistance.tenacityFor(enemy.id))
     return perAttemptFromTotal(total)
   }

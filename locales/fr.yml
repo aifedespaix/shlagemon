@@ -5222,7 +5222,7 @@ components:
       upgrade: Niveau {n} · {price} Schlags purs
       upgradeGain: Passe de +{from} à +{to} points de chance.
       tenacity: Ténacité
-      tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi.
+      tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi. Sans ceinture aussi, le {pity}e lancer sur le même ennemi réussit à coup sûr.
       specs: Spécialisation
       specLocked: Il faut la ceinture niveau {n} (elle est au niveau {level}).
       specRank: Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.
