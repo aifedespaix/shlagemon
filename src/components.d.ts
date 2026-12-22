@@ -124,6 +124,7 @@ declare module 'vue' {
     DojoStatsCompare: typeof import('./components/dojo/StatsCompare.vue')['default']
     EggBoxModal: typeof import('./components/egg/BoxModal.vue')['default']
     EggHatchModal: typeof import('./components/egg/HatchModal.vue')['default']
+    EggMergeModal: typeof import('./components/egg/MergeModal.vue')['default']
     EggMonsModal: typeof import('./components/egg/MonsModal.vue')['default']
     EmmosuceDonationModal: typeof import('./components/emmosuce/DonationModal.vue')['default']
     EmmosuceItemIcon: typeof import('./components/emmosuce/ItemIcon.vue')['default']

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
+import type { DexShlagemon } from '~/type/shlagemon'
 import { eggTypeMap } from '~/constants/egg'
 import { magalieBredouille } from '~/data/characters/magalie-bredouille'
 import { allItems } from '~/data/items'
@@ -178,10 +179,51 @@ function onSlotClick(i: number): void {
     openBox()
 }
 
-function hatch(id: number): void {
+/** === Fusion à confirmer ================================================= */
+/** Œufs prêts dont l'espèce est déjà possédée : on demande avant de fusionner. */
+const mergeQueue = ref<number[]>([])
+const mergeTotal = ref(0)
+/** Éclosions de la série en cours, présentées une fois la file vidée. */
+let hatched: DexShlagemon[] = []
+
+const mergeEgg = computed(() => eggs.incubator.find(e => e.id === mergeQueue.value[0]) ?? null)
+const mergeOwned = computed(() => mergeEgg.value
+  ? eggs.mergeTarget(mergeEgg.value.id)
+  : null)
+
+function collect(id: number): void {
   const mon = eggs.hatchEgg(id)
-  if (mon)
-    hatchModal.open(mon)
+  if (mon && !hatched.some(m => m.id === mon.id))
+    hatched.push(mon)
+}
+
+function showHatched(): void {
+  if (mergeQueue.value.length || !hatched.length)
+    return
+  hatchModal.openMany(hatched)
+  hatched = []
+}
+
+/** Fait éclore les œufs sans doublon, met les autres dans la file de confirmation. */
+function hatch(...ids: number[]): void {
+  for (const id of ids) {
+    if (eggs.mergeTarget(id))
+      mergeQueue.value.push(id)
+    else
+      collect(id)
+  }
+  mergeTotal.value = mergeQueue.value.length
+  showHatched()
+}
+
+function answerMerge(accept: boolean): void {
+  const id = mergeQueue.value[0]
+  if (id === undefined)
+    return
+  if (accept)
+    collect(id)
+  mergeQueue.value.shift()
+  showHatched()
 }
 
 /** === Éclosion par tapotements ========================================== */
@@ -217,7 +259,7 @@ function tapEgg(slot: NonNullable<(typeof slots.value)[number]>): void {
   vibrate([40, 30, 60, 30, 120])
   audio.playSynthSfx('lootBurst')
   delete taps[id]
-  if (reducedMotion.value) {
+  if (reducedMotion.value || eggs.mergeTarget(id)) {
     hatch(id)
     return
   }
@@ -229,11 +271,7 @@ function tapEgg(slot: NonNullable<(typeof slots.value)[number]>): void {
 }
 
 function hatchAll(): void {
-  const mons = readySlots.value
-    .map(s => eggs.hatchEgg(s!.egg.id))
-    .filter((m): m is NonNullable<typeof m> => !!m)
-  if (mons.length)
-    hatchModal.openMany(mons)
+  hatch(...readySlots.value.map(s => s!.egg.id))
 }
 </script>
 
@@ -410,6 +448,14 @@ function hatchAll(): void {
 
       <!-- Modals -->
       <EggHatchModal />
+      <EggMergeModal
+        :egg="mergeEgg"
+        :owned="mergeOwned"
+        :current="mergeTotal - mergeQueue.length + 1"
+        :total="mergeTotal"
+        @accept="answerMerge(true)"
+        @later="answerMerge(false)"
+      />
       <EggMonsModal />
     </template>
   </PanelPoiDialogFlow>
