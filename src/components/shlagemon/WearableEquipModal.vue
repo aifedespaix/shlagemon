@@ -8,16 +8,14 @@ const { t } = useI18n()
 
 const bestOptions = computed(() => keepBestTiers(store.options))
 const hiddenCount = computed(() => store.options.length - bestOptions.value.length)
+const bestToggle = useBestOnlyToggle(() => bestOptions.value.length)
 const visible = computed(() => filter.bestOnly ? bestOptions.value : store.options)
 </script>
 
 <template>
   <UiModal v-model="store.isVisible" :title="t('components.shlagemon.WearableEquipModal.title')">
     <div class="flex flex-col gap-2">
-      <UiCheckBox v-if="hiddenCount" v-model="filter.bestOnly" class="gap-2 text-sm!">
-        {{ t('components.panel.Inventory.bestOnly') }}
-        <span class="text-gray-500 dark:text-gray-400">({{ hiddenCount }})</span>
-      </UiCheckBox>
+      <UiToggleBar v-if="hiddenCount" :options="[bestToggle]" @toggle="filter.bestOnly = !filter.bestOnly" />
       <div v-if="visible.length" class="w-full flex flex-col gap-2 p-1">
         <UiListItem
           v-for="o in visible"

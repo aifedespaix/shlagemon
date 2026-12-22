@@ -231,6 +231,7 @@ declare global {
   const useBattleStore: typeof import('./stores/battle').useBattleStore
   const useBattleship: typeof import('./composables/useBattleship').useBattleship
   const useBeltModal: typeof import('./composables/useBeltModal').useBeltModal
+  const useBestOnlyToggle: typeof import('./composables/useBestOnlyToggle').useBestOnlyToggle
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
   const useBoostModalStore: typeof import('./stores/boostModal').useBoostModalStore
   const useBreakpoints: typeof import('@vueuse/core').useBreakpoints
@@ -986,6 +987,7 @@ declare module 'vue' {
     readonly useBattleStore: UnwrapRef<typeof import('./stores/battle')['useBattleStore']>
     readonly useBattleship: UnwrapRef<typeof import('./composables/useBattleship')['useBattleship']>
     readonly useBeltModal: UnwrapRef<typeof import('./composables/useBeltModal')['useBeltModal']>
+    readonly useBestOnlyToggle: UnwrapRef<typeof import('./composables/useBestOnlyToggle')['useBestOnlyToggle']>
     readonly useBluetooth: UnwrapRef<typeof import('@vueuse/core')['useBluetooth']>
     readonly useBoostModalStore: UnwrapRef<typeof import('./stores/boostModal')['useBoostModalStore']>
     readonly useBreakpoints: UnwrapRef<typeof import('@vueuse/core')['useBreakpoints']>

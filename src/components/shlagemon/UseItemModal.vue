@@ -17,7 +17,8 @@ const slip = useSlipItemStore()
 const usage = useItemUsageStore()
 const { t } = useI18n()
 
-const { list, hiddenCount } = useMonItems(() => store.currentMon, () => filter.bestOnly)
+const { all, list, hiddenCount } = useMonItems(() => store.currentMon, () => filter.bestOnly)
+const bestToggle = useBestOnlyToggle(() => all.value.length - hiddenCount.value)
 const groups = computed(() => MON_ITEM_GROUPS
   .map(id => ({
     id,
@@ -82,10 +83,7 @@ function confirm() {
 <template>
   <UiModal v-model="store.isVisible" :title="t('components.shlagemon.UseItemModal.title', { name: monName })">
     <div class="flex flex-col gap-3">
-      <UiCheckBox v-if="hiddenCount" v-model="filter.bestOnly" class="gap-2 text-sm!">
-        {{ t('components.panel.Inventory.bestOnly') }}
-        <span class="text-gray-500 dark:text-gray-400">({{ hiddenCount }})</span>
-      </UiCheckBox>
+      <UiToggleBar v-if="hiddenCount" :options="[bestToggle]" @toggle="filter.bestOnly = !filter.bestOnly" />
       <p v-if="!groups.length" class="text-center text-sm">
         {{ t('components.shlagemon.detail.UseItem.empty') }}
       </p>

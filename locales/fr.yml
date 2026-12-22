@@ -1385,9 +1385,10 @@ components:
       clearSearch: Effacer la recherche
       dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
       dimOff: Objets inutilisables non grisés (cliquer pour les griser)
-      bestOnly: La crème de la crasse
-      bestOnlyHint: N'affiche que l'objet le plus costaud de chaque famille
-      showWorn: Matos déjà porté
+      bestOnly: La crème
+      bestOnlyHint: 'La crème de la crasse : seulement le plus costaud de chaque famille'
+      showWorn: Porté
+      showWornHint: Montrer le matos déjà porté
     MiniGame:
       exit: Quitter
     PlayerInfos:
