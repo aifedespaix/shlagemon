@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addFatigue, EXHAUSTION_MS, FATIGUE_PER_TRAINER_WIN, fatigueOf, isExhausted, multiExpBlock, startRest, stopRest } from './fatigue'
+import { addFatigue, EXHAUSTION_MS, FATIGUE_PER_TRAINER_WIN, fatigueOf, isExhausted, multiExpBlock, pickRelief, startRest, stopRest } from './fatigue'
 
 const MIN = 60_000
 
@@ -56,5 +56,22 @@ describe('fatigue', () => {
     expect(multiExpBlock({ lvl: 70 }, 100, 0)).toBeNull()
     expect(multiExpBlock({ lvl: 69 }, 100, 0)).toBe('tooLow')
     expect(multiExpBlock({ lvl: 100, exhaustedUntil: 10 }, 100, 0)).toBe('exhausted')
+  })
+})
+
+describe('remplaçant d\'un principal épuisé', () => {
+  const pick = (values: number[], attack = 100) => pickRelief(values, attack, v => v)
+
+  it('prend l\'attaque la plus proche, pas la plus haute', () => {
+    expect(pick([10, 95, 112, 900])).toBe(95)
+  })
+
+  it('sans proche, prend celui juste au-dessus', () => {
+    expect(pick([70, 300, 180])).toBe(180)
+  })
+
+  it('sans rien au-dessus, prend le plus fort en dessous', () => {
+    expect(pick([10, 40, 25])).toBe(40)
+    expect(pick([])).toBeUndefined()
   })
 })

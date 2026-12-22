@@ -15,6 +15,7 @@ import {
   fatigueOf,
   isExhausted,
   isRested,
+  pickRelief,
   REST_SLOTS,
   settleFatigue,
   startRest,
@@ -52,17 +53,20 @@ export const useFatigueStore = defineStore('fatigue', () => {
   }
 
   /**
-   * Un Shlagémon vient de s'épuiser : s'il est le principal, le meilleur Shlagémon
-   * disponible (niveau le plus haut, ni épuisé, ni occupé) prend le relais. Sans
+   * Un Shlagémon vient de s'épuiser : s'il est le principal, le Shlagémon
+   * disponible (ni épuisé, ni occupé) à l'attaque la plus proche de la sienne
+   * prend le relais, voir `pickRelief`. Sans
    * remplaçant il reste « à bout de souffle » (dégâts ÷10), sans blocage.
    */
   function warnExhausted(mon: DexShlagemon) {
     notifyAchievement({ type: 'tally', key: 'burnout' })
     const t = Date.now()
     const relief = dex.activeShlagemon?.id === mon.id
-      ? dex.shlagemons
-        .filter(m => m.id !== mon.id && !m.busy && !m.resting && !isExhausted(m, t))
-        .sort((a, b) => b.lvl - a.lvl)[0]
+      ? pickRelief(
+          dex.shlagemons.filter(m => m.id !== mon.id && !m.busy && !m.resting && !isExhausted(m, t)),
+          dex.restedAttack(mon),
+          dex.restedAttack,
+        )
       : undefined
     if (relief)
       dex.setActiveShlagemon(relief)

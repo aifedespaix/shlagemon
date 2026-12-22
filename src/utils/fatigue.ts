@@ -138,6 +138,32 @@ export function multiExpBlock(mon: FatigueFields & { lvl: number }, principalLev
   return null
 }
 
+/** Écart d'attaque (±20 %) en dessous duquel un remplaçant compte comme « proche ». */
+export const RELIEF_ATTACK_MARGIN = 0.2
+
+/**
+ * Qui remplace un principal épuisé : l'attaque la plus proche de la sienne.
+ * Si personne n'est proche, le moins fort parmi ceux au-dessus, et à défaut
+ * le plus fort parmi ceux en dessous.
+ *
+ * @param candidates - Shlagémons disponibles (ni épuisés ni occupés).
+ * @param attack - Attaque du principal, hors malus d'épuisement.
+ * @param attackOf - Attaque d'un candidat.
+ */
+export function pickRelief<T>(candidates: readonly T[], attack: number, attackOf: (mon: T) => number): T | undefined {
+  const ranked = candidates
+    .map(mon => ({
+      mon,
+      value: attackOf(mon),
+    }))
+    .sort((a, b) => a.value - b.value)
+  const gap = (value: number) => Math.abs(value - attack)
+  const closest = [...ranked].sort((a, b) => gap(a.value) - gap(b.value) || b.value - a.value)[0]
+  if (closest && gap(closest.value) <= attack * RELIEF_ATTACK_MARGIN)
+    return closest.mon
+  return (ranked.find(c => c.value >= attack) ?? closest)?.mon
+}
+
 /** « 23 h 12 » au-dessus d'une heure, « 12 min » en dessous, « < 1 min » tout en bas. */
 export function formatRemaining(ms: number): string {
   const minutes = Math.ceil(ms / 60_000)
