@@ -58,4 +58,47 @@ describe('croa de l\'espace face à un ennemi qui tomberait en un coup', () => {
     expect(dex.shlagemons.some(m => m.base.id === salamiches.id)).toBe(true)
     wrapper.unmount()
   })
+
+  it('laisse le combat normal, PV intacts, sans balle adaptée au niveau', async () => {
+    vi.useFakeTimers()
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const dex = useShlagedexStore()
+    const inventory = useInventoryStore()
+    inventory.add(spaceCroa.id)
+    inventory.add('shlageball', 50)
+    const player = dex.createShlagemon(carapouffe)
+    player.lvl = 1
+    applyStats(player)
+    applyCurrentStats(player)
+    dex.setActiveShlagemon(player)
+    const enemy = createDexShlagemon(salamiches, false, 160, 1, 1)
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    const wrapper = mount(BattleRound, {
+      props: { player, enemy },
+      global: {
+        plugins: [pinia],
+        stubs: {
+          BattleAttackCursor: true,
+          BattleToast: true,
+          ShlagemonXpBar: true,
+          DiseaseBadge: true,
+          InventoryWearableItemIcon: true,
+          ShlagemonImage: true,
+          ShlagemonType: true,
+          UiProgressBar: true,
+          BattleShlagemon: { template: '<div />' },
+        },
+        directives: {
+          tooltip: () => {},
+        },
+      },
+    })
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(800)
+    // Au-dessus du niveau 150 il faut une Master : le Croa n'affaiblit pas un ennemi qu'il ne peut pas viser.
+    expect(enemy.hpCurrent).toBeGreaterThan(1)
+    expect(inventory.items.shlageball).toBe(50)
+    wrapper.unmount()
+  })
 })

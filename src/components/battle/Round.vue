@@ -127,6 +127,8 @@ const ballStore = useBallStore()
 /** Croa de l'espace : vrai tant qu'il lance seul les balles sur l'ennemi affiché. */
 let croaActive = false
 let croaTimer: ReturnType<typeof setTimeout> | undefined
+/** PV de l'ennemi avant que le Croa l'affaiblisse, rendus s'il renonce. */
+let croaHpBefore: number | null = null
 /** Étape de la tentative de capture, affichée sur la carte de l'ennemi. */
 const captureState = ref<CaptureState | null>(null)
 /**
@@ -468,16 +470,24 @@ function stopBattleForCapture() {
 
 function stopCroa() {
   croaActive = false
+  croaHpBefore = null
   if (croaTimer)
     clearTimeout(croaTimer)
   croaTimer = undefined
 }
 onBeforeUnmount(stopCroa)
 
-/** Le Croa renonce (plus de balle adaptée) : le combat normal reprend. */
-function croaGiveUp() {
-  stopCroa()
+function croaNoBallToast() {
   toast.info(t('components.battle.Round.croa.empty'), { category: 'combat', level: 1 })
+}
+
+/** Le Croa renonce (plus de balle adaptée) : l'ennemi retrouve ses PV et le combat normal reprend. */
+function croaGiveUp() {
+  const hp = croaHpBefore
+  stopCroa()
+  if (hp !== null)
+    displayedEnemy.value.hpCurrent = hp
+  croaNoBallToast()
   startBattle()
 }
 
@@ -503,11 +513,19 @@ function croaStep() {
   })
 }
 
-/** À l'arrivée d'un ennemi : si le Croa le retient, il le laisse à 1 PV et commence à lancer. */
+/**
+ * À l'arrivée d'un ennemi : si le Croa le retient et peut vraiment lancer (badge et balle
+ * adaptée), il le laisse à 1 PV et commence à lancer. Sinon le combat reste normal.
+ */
 function engageCroa() {
   stopCroa()
   if (!showCapture.value || !croa.matches(displayedEnemy.value))
     return
+  const enemy = displayedEnemy.value
+  if (enemy.lvl > usePlayerStore().captureLevelCap || !croa.pickBall(enemy)) {
+    croaNoBallToast()
+    return
+  }
   croaActive = true
   // Le combat s'arrête tout de suite : sinon un coup (auto ou au doigt) peut mettre
   // l'ennemi K.O. avant le premier lancer, et la capture est perdue.
@@ -515,6 +533,7 @@ function engageCroa() {
   croaTimer = setTimeout(() => {
     if (!croaActive)
       return
+    croaHpBefore = displayedEnemy.value.hpCurrent
     displayedEnemy.value.hpCurrent = 1
     syncEnemyHp()
     croaStep()
