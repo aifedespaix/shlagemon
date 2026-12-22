@@ -41,6 +41,10 @@ fr:
     belt: Ceinture dense, tire sans compter
     motherDown: 'Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs'
     motherEscaped: Le vaisseau mère s'est enfui
+    squadronDown: Escadrille anéantie !
+    squadronBonus: 'Prime d''escadrille'
+    squadronEscaped: 'L''escadrille s''est enfuie : {downed}/{total} abattus'
+    lootFighter: 'Chasseur {downed}/{total} · +{sp}'
     hull: Coque du vaisseau mère
     shieldDown: Bouclier tombé ! Vise le noyau vert
     motherHint:
@@ -156,6 +160,10 @@ en:
     belt: Dense belt, fire away
     motherDown: 'Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags'
     motherEscaped: The mothership got away
+    squadronDown: Squadron wiped out!
+    squadronBonus: Squadron bounty
+    squadronEscaped: 'The squadron got away: {downed}/{total} shot down'
+    lootFighter: 'Fighter {downed}/{total} · +{sp}'
     hull: Mothership hull
     shieldDown: Shield down! Aim for the green core
     motherHint:

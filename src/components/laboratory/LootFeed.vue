@@ -6,6 +6,8 @@ export interface LaboratoryLootEntry {
   id: number
   kind: 'title' | 'sp' | 'box' | 'master'
   label: string
+  /** Un gain qui porte la même étiquette remplace le précédent au lieu de s'empiler. */
+  group?: string
   tier?: LootTierId
 }
 
@@ -20,7 +22,7 @@ defineProps<{ entries: LaboratoryLootEntry[] }>()
   <TransitionGroup
     name="loot"
     tag="ul"
-    class="pointer-events-none absolute bottom-[var(--cockpit-clear,5rem)] right-0 z-20 flex flex-col items-end gap-1.5 overflow-hidden py-1 pl-8"
+    class="loot-feed pointer-events-none absolute right-0 z-20 flex flex-col items-end gap-1.5 overflow-hidden py-1 pl-8"
     role="status"
   >
     <li
@@ -42,6 +44,15 @@ defineProps<{ entries: LaboratoryLootEntry[] }>()
 </template>
 
 <style scoped>
+.loot-feed {
+  /* Au-dessus du combo, qui occupe le coin gauche sur un écran étroit. */
+  bottom: calc(var(--cockpit-clear, 5rem) + 4rem);
+}
+@container (min-width: 68rem) {
+  .loot-feed {
+    bottom: 1.25rem;
+  }
+}
 .loot-plate {
   --accent: #67e8f9;
   background: rgb(2 6 23 / 0.86);

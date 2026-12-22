@@ -145,6 +145,27 @@ function buildFighter(): ShipModel {
     const tip = addMesh(b, b.group, new THREE.SphereGeometry(0.2, 6, 4), red, false)
     tip.position.set(side * 3.5, 0.1, 3.2)
   }
+  // Flammes des tuyères : elles donnent le sens du vol d'un coup d'œil.
+  const flame = new THREE.MeshBasicMaterial({
+    color: 0xFF7A3A,
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  })
+  b.materials.push(flame)
+  for (const side of [-1, 1]) {
+    const jet = addMesh(b, b.group, new THREE.ConeGeometry(0.36, 4.4, 8, 1, true), flame, false)
+    jet.rotation.x = Math.PI / 2
+    jet.position.set(side * 0.55, 0, 5.4)
+  }
+  // Zone touchable plus large que la carlingue : un chasseur file vite et reste petit à l'écran.
+  const target = new THREE.MeshBasicMaterial({ visible: false })
+  b.materials.push(target)
+  const zone = addMesh(b, b.group, new THREE.SphereGeometry(4.2, 8, 6), target)
+  zone.position.z = 1
   b.group.scale.setScalar(2.4)
   return finish(b)
 }

@@ -288,7 +288,10 @@ let lastAimNdc: { x: number, y: number } | null = null
 
 /** Butin en coin d'écran : durée d'affichage d'un gain isolé et nombre maximal de lignes. */
 const LOOT_STAY_MS = 2200
-const LOOT_MAX_ENTRIES = 5
+const LOOT_MAX_ENTRIES = 6
+/** Escadrille entièrement abattue : prime en Schlags purs et chance que la boîte soit rare. */
+const SQUADRON_BONUS_SP = 200
+const SQUADRON_RARE_CHANCE = 0.3
 
 /** Jusqu'à cet instant (ms), le timer du combo est remis au maximum. */
 let comboHoldUntil = 0
@@ -688,6 +691,7 @@ function mountScene() {
   handle.setGoldenLasers(hasMilestone(autoShooter.levels, 'lasers'))
   audio.startLabAmbience()
   handle.onEvent(handleFieldEvent)
+  handle.onShipHit(handleShipHit)
   handle.setEventsEnabled(scoreActive.value)
   handle.onRelicMarker((marker) => {
     const next = marker
@@ -845,13 +849,13 @@ useIntervalFn(probeAim, 150)
 
 /** Souris dans la zone de tir : le viseur remplace le curseur. */
 const cursorHidden = ref(false)
-/** Souris sur un bouton ou le tableau de bord : la flèche normale suffit, le viseur s'efface. */
+/** Souris sur un bouton : la flèche normale suffit, le viseur s'efface. */
 const overControls = ref(false)
 // Arrivée dans le champ par un bouton de l'accueil : la souris est encore dessus, le viseur doit se voir.
 watch(isInteractive, () => (overControls.value = false))
 function updateCursor(event: PointerEvent) {
   const target = event.target as HTMLElement | null
-  const overControl = !!target?.closest('button, a, label, input, select, dialog, [role="button"], [data-cockpit]')
+  const overControl = !!target?.closest('button, a, label, input, select, dialog, [role="button"]')
   overControls.value = event.pointerType === 'mouse' && overControl
   cursorHidden.value = shouldHideCursor({
     pointerType: event.pointerType,
@@ -897,7 +901,7 @@ function lootLater(delay: number, run: () => void) {
 function popLoot(entry: Omit<LaboratoryLootEntry, 'id'>, stay = LOOT_STAY_MS) {
   const id = ++lootId
   lootEntries.value = [
-    ...lootEntries.value,
+    ...lootEntries.value.filter(item => !entry.group || item.group !== entry.group),
     { ...entry, id },
   ].slice(-LOOT_MAX_ENTRIES)
   lootLater(stay, () => {
@@ -940,6 +944,8 @@ function handleFieldEvent(event: LaboratoryEvent) {
     motherHull.value = null
     if (event.kind === 'mother' && !event.destroyed)
       announce(t('components.panel.Laboratory.events.motherEscaped'))
+    if (event.kind === 'squadron' && event.squadron && !event.destroyed)
+      announce(t('components.panel.Laboratory.events.squadronEscaped', event.squadron))
     return
   }
   fieldEvent.value = event.kind
@@ -958,6 +964,40 @@ function handleFieldEvent(event: LaboratoryEvent) {
   }
 }
 
+/** Escadrille entière abattue : Schlags purs en plus et une boîte. */
+function rewardSquadron() {
+  const tier: LootTierId = Math.random() < SQUADRON_RARE_CHANCE
+    ? 'rare'
+    : 'normal'
+  game.addShlagpur(SQUADRON_BONUS_SP)
+  lootBox.grant(tier, 'laboratory')
+  announce(t('components.panel.Laboratory.events.squadronDown'))
+  const start = 1700
+  popLootAt(start, {
+    kind: 'title',
+    label: t('components.panel.Laboratory.events.squadronBonus'),
+  }, 4600)
+  const entries: Array<Omit<LaboratoryLootEntry, 'id'>> = [
+    {
+      kind: 'sp',
+      label: t('components.panel.Laboratory.events.lootSp', { sp: SQUADRON_BONUS_SP }),
+    },
+    {
+      kind: 'box',
+      tier,
+      label: t('components.panel.Laboratory.events.lootBox', {
+        tier: t(`components.lootbox.tier.${tier}`),
+      }),
+    },
+  ]
+  entries.forEach((entry, index) => {
+    const delay = start + 350 + index * 480
+    popLootAt(delay, entry, 4200)
+    lootLater(delay, () => audio.playLabSfx('labLootItem', { power: index, pan: 0.5 }))
+  })
+  lootLater(start + 1300, () => audio.playLabSfx('labLootFanfare'))
+}
+
 /** Coup sur un vaisseau : chasseur détruit en un tir, vaisseau mère en plusieurs (Master Balls à la fin). */
 function handleShipHit(ship: LaboratoryShipHit) {
   if (ship.kind === 'fighter') {
@@ -969,8 +1009,15 @@ function handleShipHit(ship: LaboratoryShipHit) {
     game.addShlagpur(reward)
     popLoot({
       kind: 'sp',
-      label: t('components.panel.Laboratory.events.lootSp', { sp: reward }),
-    })
+      group: 'fighter',
+      label: ship.squadron
+        ? t('components.panel.Laboratory.events.lootFighter', { sp: reward, ...ship.squadron })
+        : t('components.panel.Laboratory.events.lootSp', { sp: reward }),
+    }, 3200)
+    const rank = ship.squadron?.downed ?? 1
+    lootLater(1500, () => audio.playLabSfx('labLootPing', { power: rank, pan: 0.5 }))
+    if (ship.squadron && ship.squadron.downed === ship.squadron.total)
+      rewardSquadron()
     return
   }
   if (ship.deflected) {
@@ -1568,9 +1615,9 @@ const ui = useUIStore()
     <Teleport to="body" :disabled="!immersive">
       <div
         ref="huntRoot"
-        class="relative flex flex-1 overflow-hidden"
+        class="flex flex-1 overflow-hidden"
         :style="{ '--cockpit-clear': `${cockpitHeight + 20}px` }"
-        :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'h-full', cursorHidden ? 'cursor-none' : '']"
+        :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'relative h-full', cursorHidden ? 'cursor-none' : '']"
         @pointerdown="onPointerDown"
         @pointerup="stopHolding"
         @pointercancel="cancelHolding"
@@ -1710,13 +1757,14 @@ const ui = useUIStore()
             class="absolute inset-0"
           />
 
-          <!-- Barre du haut : boutons carrés 36 px, groupés à droite, au-dessus de la jauge de recherche. -->
+          <!-- Barre du haut : réglages à gauche, navigation à droite. -->
           <div
             v-if="isInteractive || immersive"
-            class="pointer-events-none absolute inset-x-0 top-0 z-[90] flex justify-end p-2"
+            class="top-bar pointer-events-none absolute inset-x-0 top-0 z-[90] flex items-start justify-between p-2"
             :style="{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))', paddingRight: 'max(0.5rem, env(safe-area-inset-right))', paddingLeft: 'max(0.5rem, env(safe-area-inset-left))' }"
           >
-            <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/45 p-1 ring-1 ring-white/15" @pointerdown.stop>
+            <LaboratorySwitches v-if="isInteractive" class="pointer-events-auto" />
+            <div class="pointer-events-auto ml-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/45 p-1 ring-1 ring-white/15" @pointerdown.stop>
               <UiButton
                 v-tooltip.bottom="immersive ? t('components.panel.Laboratory.fullscreen.exit') : t('components.panel.Laboratory.fullscreen.enter')"
                 size="sm"
@@ -1747,7 +1795,7 @@ const ui = useUIStore()
           <div
             v-if="isInteractive"
             ref="cockpitRef"
-            class="absolute inset-x-0 bottom-0 z-[80] mx-auto max-w-6xl px-2"
+            class="pointer-events-none absolute inset-x-0 bottom-0 z-[80] px-2"
             :style="{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }"
           >
             <LaboratoryCockpit
@@ -1810,3 +1858,9 @@ const ui = useUIStore()
     </Teleport>
   </LayoutTitledPanel>
 </template>
+
+<style scoped>
+.top-bar {
+  container-type: inline-size;
+}
+</style>
