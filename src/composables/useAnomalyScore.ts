@@ -1,23 +1,26 @@
-import type { AnomalyScore, ScoreSection } from '~/utils/anomalyScore'
+import type { AnomalyScore } from '~/utils/anomalyScore'
 import { Howler } from 'howler'
 import { createAnomalyScore } from '~/utils/anomalyScore'
 
 /**
- * Musique de la cinématique de l'anomalie, soumise au réglage de la musique.
- * La musique du jeu est mise en pause pendant la séquence. Sans contexte audio
- * (SSR, tests, musique coupée) toutes les méthodes sont des no-op.
+ * Son de la cinématique de l'anomalie : la musique suit le réglage de la
+ * musique, les bruitages celui des effets. La musique du jeu est mise en pause
+ * pendant la séquence. Sans contexte audio (SSR, tests, tout coupé) les
+ * méthodes sont des no-op.
  *
  * Le contexte de Howler n'existe qu'après le premier son chargé : à défaut on
  * en crée un, ce qui évite une cinématique muette.
  */
-export function useAnomalyScore() {
+export function useAnomalyScore(): AnomalyScore & { start: () => void } {
   const audio = useAudioStore()
   let score: AnomalyScore | null = null
   let ownCtx: AudioContext | null = null
   let paused = false
 
   function start() {
-    if (import.meta.env.SSR || import.meta.env.VITEST || !audio.isMusicEnabled)
+    if (import.meta.env.SSR || import.meta.env.VITEST)
+      return
+    if (!audio.isMusicEnabled && !audio.allows('anomaly'))
       return
     const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
     let ctx: AudioContext | null = Howler.ctx ?? null
@@ -32,7 +35,14 @@ export function useAnomalyScore() {
     ctx.resume().catch(() => {})
     audio.pauseMusic()
     paused = true
-    score = createAnomalyScore(ctx, destination, () => audio.musicVolume)
+    score = createAnomalyScore(
+      ctx,
+      destination,
+      () => audio.isMusicEnabled ? audio.musicVolume : 0,
+      () => audio.allows('anomaly')
+        ? audio.sfxVolume
+        : 0,
+    )
   }
 
   function stop(fade = 1.5) {
@@ -52,8 +62,13 @@ export function useAnomalyScore() {
   return {
     start,
     stop,
-    section: (s: ScoreSection) => score?.section(s),
-    hit: (power?: number) => score?.hit(power),
-    riser: (seconds: number) => score?.riser(seconds),
+    cut: () => score?.cut(),
+    music: (...args) => score?.music(...args),
+    boom: () => score?.boom(),
+    riser: beats => score?.riser(beats),
+    tone: (...args) => score?.tone(...args),
+    kick: (vol, at) => score?.kick(vol, at),
+    snare: (vol, at) => score?.snare(vol, at),
+    noise: (...args) => score?.noise(...args),
   }
 }

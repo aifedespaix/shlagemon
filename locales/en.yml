@@ -5071,36 +5071,23 @@ components:
     Reveal:
       aria: Anomaly cinematic
       captureLabel: Capture
-      last: Last Shlagemon of the Shlagedex.
-      complete: Collection complete.
+      last: Just one left.
+      complete: Shlagedex complete. Well done, champion.
+      wait: … wait.
       whoRadio: Professor Merdant, on the radio
       whoMerdant: Professor Merdant
-      whoSpread: Spread
-      whoSprite: Starting meadow
-      radio: Well done. Truly. You plugged every hole in the region. I… wait. Why is the lab seal blinking?
-      lock: 'Mairiousse. It was the last lock. As long as it ran free, the disease stayed up there. Shiny is not a gift: it is a disease from space.'
-      disease: And it just fell on the region.
-      spread: Within seconds, every zone is touched.
-      change: Even the most ordinary Shlagemon is no longer the same.
-      level: Lv. {n}
-      rarity: Rarity {n}
-      title: FASHISM
-      rule1: Levels from 1 to 200, in every zone
-      rule2: Rarity from 100 to 200
-      rule3: Evolutions and legendaries loose in the wild
-      merdant: "I'm… glowing? Me too, then. Listen: the disease pushes your Shlagemon further than anyone has ever seen. Raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. As for me… I need to lie down."
-      go: Got it
-      quit: Close
-      skip: Skip
-      badge: ANOMALY ACTIVE
-      whoFeed: Shlag Messenger · trending
-      whoResistance: The Shlag Resistance
-      feedSay: "It doesn't make you strong: it makes you angry. And it spreads faster than it heals."
-      angry: angry in ten seconds
+      radio: Well done. Truly. You plugged every hole in the region.
+      seal: Wait… why is the lab seal blinking?
+      lock: Mairiousse was the last lock.
+      notGift: Shiny is not a gift.
+      disease: It is a disease from space.
+      angry: '{n} angry'
+      live: SHLAG TV · LIVE
+      ticker: 'ANGER ALERT: Boule''s bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
       post:
         marine:
           name: Marine Lahaine
-          text: I'm not angry. I'm firm. (I'm not one of those.)
+          text: I'm not angry. I'm firm.
         eric:
           name: Éric Zemmerde
           text: Things were better before. Me especially, before.
@@ -5109,17 +5096,40 @@ components:
           text: I agree with her. For the record, I said nothing.
         donald:
           name: Donald Trompe
-          text: THE DISEASE IS FAKE AND I INVENTED IT. GREAT SUCCESS.
+          text: THE DISEASE IS FAKE AND I INVENTED IT.
         vladimir:
           name: Vladimir Putain
-          text: Space disease? Just a special operation.
+          text: Disease? Just a special operation.
         pascal:
           name: Pascal Proute
-          text: You're not allowed to be angry anymore! (live, 24/7)
-      resistance: "But not everyone gets angry. Trainers, fishermen, the regulars of Boule's bar: a movement rises, with no leader. And they all look at you, the strongest in the region. They don't know if you are the cure or the symptom."
-      fists: raised fists
+          text: You're not allowed to be angry anymore! (24/7)
+      even: Even {name}…
+      others: … and the most ordinary ones…
+      changed: … are no longer the same.
+      caps: Lv. {level} · Rarity {rarity}
       kicker: What the street calls it
-      subtitle: The anomaly
+      title: FASHISM
+      rule1: Levels 1 to 200, everywhere
+      rule2: Rarity 100 to 200
+      rule3: Evolutions and legendaries on the loose
+      whoResistance: The Shlag Resistance
+      resistance: Not everyone gets angry. They look at you. Cure or symptom?
+      oneFist: 1 raised fist
+      fists: '{n} raised fists'
+      hold: Hold to raise your fist
+      together: No leader. No scapegoat. With you, if you share.
+      merdant: I'm… glowing? Me too, then. Raise them all to 200. As for me, I need to lie down.
+      firstFight: First fight ▸
+      go: Got it
+      quit: Close
+      badge: ANOMALY ACTIVE
+      skip:
+        s0: Skip ▸▸
+        s1: No.
+        s2: NO.
+        s3: IT'S A CONSPIRACY
+        s4: YOU CAN'T SKIP ANYTHING ANYMORE
+        s5: fine, I'm sulking
   resthome:
     TiredRow:
       level: Lv. {lvl}

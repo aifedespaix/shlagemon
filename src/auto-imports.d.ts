@@ -190,7 +190,6 @@ declare global {
   const useAmbushStore: typeof import('./stores/ambush').useAmbushStore
   const useAnimate: typeof import('@vueuse/core').useAnimate
   const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
-  const useAnomalySfx: typeof import('./composables/useAnomalySfx').useAnomalySfx
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useAppStore: typeof import('./stores/app').useAppStore
   const useArenaStore: typeof import('./stores/arena').useArenaStore
@@ -947,7 +946,6 @@ declare module 'vue' {
     readonly useAmbushStore: UnwrapRef<typeof import('./stores/ambush')['useAmbushStore']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
     readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
-    readonly useAnomalySfx: UnwrapRef<typeof import('./composables/useAnomalySfx')['useAnomalySfx']>
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
     readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>

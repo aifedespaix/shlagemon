@@ -1,75 +1,85 @@
 fr:
   aria: Cinématique de l'anomalie
   captureLabel: Capture
-  last: Dernier Shlagémon du Shlagédex.
-  complete: Collection complète.
+  last: Plus qu'un.
+  complete: Shlagédex complet. Bravo, champion.
+  wait: … attends.
   whoRadio: Professeur Merdant, par radio
   whoMerdant: Professeur Merdant
-  whoSpread: Propagation
-  whoFeed: Shlag Messenger · tendances
-  whoSprite: Pré de départ
-  whoResistance: La Résistance Shlag
-  radio: Bravo. Vraiment. Tu as bouché tous les trous de la région. Je… attends. Pourquoi est-ce que le scellé du labo clignote ?
-  lock: "Mairiousse. C'était le dernier verrou. Tant qu'il courait libre, la maladie restait là-haut. Le chromatique, ce n'est pas un cadeau : c'est une maladie de l'espace."
-  disease: Et elle vient de tomber sur la région.
-  spread: En quelques secondes, chaque zone est touchée.
-  feedSay: 'Elle ne rend pas fort : elle rend fâché. Et ça se partage plus vite que ça ne se soigne.'
-  angry: fâchés en dix secondes
+  radio: Bravo. Vraiment. Tu as bouché tous les trous de la région.
+  seal: Attends… pourquoi le scellé du labo clignote ?
+  lock: Mairiousse était le dernier verrou.
+  notGift: Le chromatique n'est pas un cadeau.
+  disease: C'est une maladie de l'espace.
+  angry: '{n} fâchés'
+  live: SHLAG TV · DIRECT
+  ticker: 'ALERTE FÂCHE : le bar de Boule ferme pour débat houleux · Un retraité exige le retour du Shlagédex en noir et blanc · Pascal Proute : « on ne peut plus rien dire », dit-il pendant onze heures'
   post:
     marine:
       name: Marine Lahaine
-      text: Je ne suis pas fâchée. Je suis ferme. (Je ne suis pas ça.)
+      text: Je ne suis pas fâchée. Je suis ferme.
     eric:
       name: Éric Zemmerde
       text: C'était mieux avant. Surtout moi, avant.
     jordan:
       name: Jordan Bavardella
-      text: Je suis d'accord avec elle. Je précise que je n'ai rien dit.
+      text: D'accord avec elle. Je précise que je n'ai rien dit.
     donald:
       name: Donald Trompe
-      text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE. GRAND SUCCÈS.
+      text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE.
     vladimir:
       name: Vladimir Putain
-      text: Maladie de l'espace ? Simple opération spéciale.
+      text: Maladie ? Simple opération spéciale.
     pascal:
       name: Pascal Proute
-      text: On n'a plus le droit d'être fâché ! (en direct, 24 h sur 24)
-  change: Même le plus banal des Shlagémons n'est plus le même.
-  level: Niv. {n}
-  rarity: Rareté {n}
-  resistance: 'Mais tout le monde ne se fâche pas. Dresseurs, pêcheurs, gens du bar de Boule : un mouvement se lève, sans chef. Et tous te regardent, toi, le plus fort de la région. Ils ne savent pas si tu es le remède ou le symptôme.'
-  fists: poings levés
+      text: On n'a plus le droit d'être fâché ! (24 h sur 24)
+  even: Même {name}…
+  others: … et les plus banals…
+  changed: … ne sont plus les mêmes.
+  caps: Niv. {level} · Rareté {rarity}
   kicker: Le nom que lui donne la rue
   title: LE FÂCHISME
-  subtitle: L'anomalie
-  rule1: Niveaux de 1 à 200, dans toutes les zones
-  rule2: Rareté de 100 à 200
-  rule3: Évolutions et légendaires lâchés dans la nature
-  merdant: "Je… brille ? Moi aussi, alors. Écoute : la maladie pousse tes Shlagémons plus loin qu'on ne l'a jamais vu. Monte-les tous jusqu'à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Moi… je vais m'allonger un peu."
+  rule1: Niveaux 1 à 200, partout
+  rule2: Rareté 100 à 200
+  rule3: Évolutions et légendaires lâchés
+  whoResistance: La Résistance Shlag
+  resistance: Tout le monde ne se fâche pas. Ils te regardent, toi. Remède ou symptôme ?
+  oneFist: 1 poing levé
+  fists: '{n} poings levés'
+  hold: Maintiens pour lever le poing
+  together: Sans chef. Sans bouc émissaire. Avec toi, si tu partages.
+  merdant: Je… brille ? Moi aussi, alors. Monte-les tous jusqu'à 200. Moi, je vais m'allonger un peu.
+  firstFight: Premier combat ▸
   go: Compris
   quit: Fermer
   badge: ANOMALIE ACTIVE
+  skip:
+    s0: Passer ▸▸
+    s1: Non.
+    s2: NON.
+    s3: C'EST UN COMPLOT
+    s4: ON NE PEUT PLUS RIEN PASSER
+    s5: bon, d'accord, je boude
 en:
   aria: Anomaly cinematic
   captureLabel: Capture
-  last: Last Shlagemon of the Shlagedex.
-  complete: Collection complete.
+  last: Just one left.
+  complete: Shlagedex complete. Well done, champion.
+  wait: … wait.
   whoRadio: Professor Merdant, on the radio
   whoMerdant: Professor Merdant
-  whoSpread: Spread
-  whoFeed: Shlag Messenger · trending
-  whoSprite: Starting meadow
-  whoResistance: The Shlag Resistance
-  radio: Well done. Truly. You plugged every hole in the region. I… wait. Why is the lab seal blinking?
-  lock: 'Mairiousse. It was the last lock. As long as it ran free, the disease stayed up there. Shiny is not a gift: it is a disease from space.'
-  disease: And it just fell on the region.
-  spread: Within seconds, every zone is touched.
-  feedSay: "It doesn't make you strong: it makes you angry. And it spreads faster than it heals."
-  angry: angry in ten seconds
+  radio: Well done. Truly. You plugged every hole in the region.
+  seal: Wait… why is the lab seal blinking?
+  lock: Mairiousse was the last lock.
+  notGift: Shiny is not a gift.
+  disease: It is a disease from space.
+  angry: '{n} angry'
+  live: SHLAG TV · LIVE
+  ticker: "ANGER ALERT: Boule's bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
   post:
     marine:
       name: Marine Lahaine
-      text: I'm not angry. I'm firm. (I'm not one of those.)
+      text: I'm not angry. I'm firm.
     eric:
       name: Éric Zemmerde
       text: Things were better before. Me especially, before.
@@ -78,25 +88,37 @@ en:
       text: I agree with her. For the record, I said nothing.
     donald:
       name: Donald Trompe
-      text: THE DISEASE IS FAKE AND I INVENTED IT. GREAT SUCCESS.
+      text: THE DISEASE IS FAKE AND I INVENTED IT.
     vladimir:
       name: Vladimir Putain
-      text: Space disease? Just a special operation.
+      text: Disease? Just a special operation.
     pascal:
       name: Pascal Proute
-      text: You're not allowed to be angry anymore! (live, 24/7)
-  change: Even the most ordinary Shlagemon is no longer the same.
-  level: Lv. {n}
-  rarity: Rarity {n}
-  resistance: "But not everyone gets angry. Trainers, fishermen, the regulars of Boule's bar: a movement rises, with no leader. And they all look at you, the strongest in the region. They don't know if you are the cure or the symptom."
-  fists: raised fists
+      text: You're not allowed to be angry anymore! (24/7)
+  even: Even {name}…
+  others: … and the most ordinary ones…
+  changed: … are no longer the same.
+  caps: Lv. {level} · Rarity {rarity}
   kicker: What the street calls it
   title: FASHISM
-  subtitle: The anomaly
-  rule1: Levels from 1 to 200, in every zone
-  rule2: Rarity from 100 to 200
-  rule3: Evolutions and legendaries loose in the wild
-  merdant: "I'm… glowing? Me too, then. Listen: the disease pushes your Shlagemon further than anyone has ever seen. Raise them all to 200, rarity included. And don't think you're above it: being the strongest isn't enough. As for me… I need to lie down."
+  rule1: Levels 1 to 200, everywhere
+  rule2: Rarity 100 to 200
+  rule3: Evolutions and legendaries on the loose
+  whoResistance: The Shlag Resistance
+  resistance: Not everyone gets angry. They look at you. Cure or symptom?
+  oneFist: 1 raised fist
+  fists: '{n} raised fists'
+  hold: Hold to raise your fist
+  together: No leader. No scapegoat. With you, if you share.
+  merdant: I'm… glowing? Me too, then. Raise them all to 200. As for me, I need to lie down.
+  firstFight: First fight ▸
   go: Got it
   quit: Close
   badge: ANOMALY ACTIVE
+  skip:
+    s0: Skip ▸▸
+    s1: No.
+    s2: NO.
+    s3: IT'S A CONSPIRACY
+    s4: YOU CAN'T SKIP ANYTHING ANYMORE
+    s5: fine, I'm sulking

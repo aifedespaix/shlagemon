@@ -5078,55 +5078,65 @@ components:
     Reveal:
       aria: Cinématique de l'anomalie
       captureLabel: Capture
-      last: Dernier Shlagémon du Shlagédex.
-      complete: Collection complète.
+      last: Plus qu'un.
+      complete: Shlagédex complet. Bravo, champion.
+      wait: … attends.
       whoRadio: Professeur Merdant, par radio
       whoMerdant: Professeur Merdant
-      whoSpread: Propagation
-      whoSprite: Pré de départ
-      radio: Bravo. Vraiment. Tu as bouché tous les trous de la région. Je… attends. Pourquoi est-ce que le scellé du labo clignote ?
-      lock: "Mairiousse. C'était le dernier verrou. Tant qu'il courait libre, la maladie restait là-haut. Le chromatique, ce n'est pas un cadeau : c'est une maladie de l'espace."
-      disease: Et elle vient de tomber sur la région.
-      spread: En quelques secondes, chaque zone est touchée.
-      change: Même le plus banal des Shlagémons n'est plus le même.
-      level: Niv. {n}
-      rarity: Rareté {n}
-      title: LE FÂCHISME
-      rule1: Niveaux de 1 à 200, dans toutes les zones
-      rule2: Rareté de 100 à 200
-      rule3: Évolutions et légendaires lâchés dans la nature
-      merdant: "Je… brille ? Moi aussi, alors. Écoute : la maladie pousse tes Shlagémons plus loin qu'on ne l'a jamais vu. Monte-les tous jusqu'à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Moi… je vais m'allonger un peu."
-      go: Compris
-      quit: Fermer
-      skip: Passer
-      badge: ANOMALIE ACTIVE
-      whoFeed: Shlag Messenger · tendances
-      whoResistance: La Résistance Shlag
-      feedSay: 'Elle ne rend pas fort : elle rend fâché. Et ça se partage plus vite que ça ne se soigne.'
-      angry: fâchés en dix secondes
+      radio: Bravo. Vraiment. Tu as bouché tous les trous de la région.
+      seal: Attends… pourquoi le scellé du labo clignote ?
+      lock: Mairiousse était le dernier verrou.
+      notGift: Le chromatique n'est pas un cadeau.
+      disease: C'est une maladie de l'espace.
+      angry: '{n} fâchés'
+      live: SHLAG TV · DIRECT
+      ticker: 'ALERTE FÂCHE : le bar de Boule ferme pour débat houleux · Un retraité exige le retour du Shlagédex en noir et blanc · Pascal Proute : « on ne peut plus rien dire », dit-il pendant onze heures'
       post:
         marine:
           name: Marine Lahaine
-          text: Je ne suis pas fâchée. Je suis ferme. (Je ne suis pas ça.)
+          text: Je ne suis pas fâchée. Je suis ferme.
         eric:
           name: Éric Zemmerde
           text: C'était mieux avant. Surtout moi, avant.
         jordan:
           name: Jordan Bavardella
-          text: Je suis d'accord avec elle. Je précise que je n'ai rien dit.
+          text: D'accord avec elle. Je précise que je n'ai rien dit.
         donald:
           name: Donald Trompe
-          text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE. GRAND SUCCÈS.
+          text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE.
         vladimir:
           name: Vladimir Putain
-          text: Maladie de l'espace ? Simple opération spéciale.
+          text: Maladie ? Simple opération spéciale.
         pascal:
           name: Pascal Proute
-          text: On n'a plus le droit d'être fâché ! (en direct, 24 h sur 24)
-      resistance: 'Mais tout le monde ne se fâche pas. Dresseurs, pêcheurs, gens du bar de Boule : un mouvement se lève, sans chef. Et tous te regardent, toi, le plus fort de la région. Ils ne savent pas si tu es le remède ou le symptôme.'
-      fists: poings levés
+          text: On n'a plus le droit d'être fâché ! (24 h sur 24)
+      even: Même {name}…
+      others: … et les plus banals…
+      changed: … ne sont plus les mêmes.
+      caps: Niv. {level} · Rareté {rarity}
       kicker: Le nom que lui donne la rue
-      subtitle: L'anomalie
+      title: LE FÂCHISME
+      rule1: Niveaux 1 à 200, partout
+      rule2: Rareté 100 à 200
+      rule3: Évolutions et légendaires lâchés
+      whoResistance: La Résistance Shlag
+      resistance: Tout le monde ne se fâche pas. Ils te regardent, toi. Remède ou symptôme ?
+      oneFist: 1 poing levé
+      fists: '{n} poings levés'
+      hold: Maintiens pour lever le poing
+      together: Sans chef. Sans bouc émissaire. Avec toi, si tu partages.
+      merdant: Je… brille ? Moi aussi, alors. Monte-les tous jusqu'à 200. Moi, je vais m'allonger un peu.
+      firstFight: Premier combat ▸
+      go: Compris
+      quit: Fermer
+      badge: ANOMALIE ACTIVE
+      skip:
+        s0: Passer ▸▸
+        s1: Non.
+        s2: NON.
+        s3: C'EST UN COMPLOT
+        s4: ON NE PEUT PLUS RIEN PASSER
+        s5: bon, d'accord, je boude
   resthome:
     TiredRow:
       level: Niv. {lvl}
