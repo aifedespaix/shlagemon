@@ -14,6 +14,7 @@ declare module 'vue' {
     AchievementItem: typeof import('./components/achievement/Item.vue')['default']
     AchievementMedal: typeof import('./components/achievement/Medal.vue')['default']
     AnomalyAmbient: typeof import('./components/anomaly/Ambient.vue')['default']
+    AnomalyHelp: typeof import('./components/anomaly/Help.vue')['default']
     AnomalyReveal: typeof import('./components/anomaly/Reveal.vue')['default']
     ArenaBattleHeader: typeof import('./components/arena/BattleHeader.vue')['default']
     ArenaCombatant: typeof import('./components/arena/Combatant.vue')['default']

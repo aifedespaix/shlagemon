@@ -89,14 +89,10 @@ const pwaEnv = usePwaEnvironmentStore()
     <PanelPlayerInfos v-if="layout.showInfos" compact />
     <div v-else class="flex-1" />
 
-    <span
-      v-if="anomaly.active"
-      class="text-2xs hidden shrink-0 border border-fuchsia-500 rounded-full px-2 text-fuchsia-500 font-bold tracking-wider uppercase sm:inline"
-    >
-      {{ t('components.layout.Header.anomaly') }}
-    </span>
-
     <nav class="flex shrink-0 items-center gap-0.5" :aria-label="t('components.layout.Header.actionsLabel')">
+      <!-- Aide de l'anomalie : règles, objectif et cinématique -->
+      <AnomalyHelp v-if="anomaly.active" />
+
       <!-- Actions secondaires : en ligne dès `sm`, dans le menu « ⋯ » en dessous -->
       <span class="hidden sm:contents">
         <UiButton
