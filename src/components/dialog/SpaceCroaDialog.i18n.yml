@@ -1,7 +1,7 @@
 fr:
   steps:
     step1:
-      text: Je n'y croyais plus. Un Shlagémon niveau 200, rareté 200… Tu viens de prouver que la Résistance a une chance.
+      text: Je n'y croyais plus. Un Shlagémon à 200 de rareté… Tu viens de prouver que la Résistance a une chance.
       responses:
         next: Continuer
     step2:
@@ -22,7 +22,7 @@ fr:
 en:
   steps:
     step1:
-      text: I had lost hope. A level 200, rarity 200 Shlagemon... You just proved the Resistance stands a chance.
+      text: I had lost hope. A rarity 200 Shlagemon... You just proved the Resistance stands a chance.
       responses:
         next: Continue
     step2:

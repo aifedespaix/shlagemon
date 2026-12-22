@@ -8,6 +8,7 @@ fr:
   bought: '{n} Master Shlagéball ajoutée(s)'
   beltHint: Globale et sans porteur, elle ajoute des points de chance à la Master.
   beltBought: Ceinture de capture achetée
+  beltLocked: Se débloque avec ton premier Shlagémon niveau 200 et rareté 200.
   level: 'Niveau {n} / {max}'
   bonus: '+{n} points de chance'
   upgrade: 'Niveau {n} · {price}'
@@ -33,6 +34,7 @@ en:
   bought: '{n} Master Shlageball(s) added'
   beltHint: Global with no holder needed, it adds capture chance points to the Master.
   beltBought: Capture belt bought
+  beltLocked: Unlocks with your first Shlagemon at level 200 and rarity 200.
   level: 'Level {n} / {max}'
   bonus: '+{n} chance points'
   upgrade: 'Level {n} · {price}'

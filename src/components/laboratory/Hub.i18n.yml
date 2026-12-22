@@ -19,6 +19,7 @@ fr:
   resistanceHint: '{n}/{total} Shlagémons maxés'
   croa: Croa de l'espace
   croaHint: Capture automatique
+  croaLocked: Capture un Shlagémon à 200 de rareté.
 en:
   ship: Go hunting
   shipHint: Ship · asteroids, waves, legendary signals
@@ -40,3 +41,4 @@ en:
   resistanceHint: '{n}/{total} Shlagemons maxed'
   croa: Space Croak
   croaHint: Automatic capture
+  croaLocked: Catch a rarity 200 Shlagemon.

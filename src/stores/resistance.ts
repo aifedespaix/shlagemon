@@ -1,6 +1,7 @@
 import type { BeltSpecId } from '~/data/beltSpecs'
 import type { ResistancePerk } from '~/data/resistance'
 import { defineStore } from 'pinia'
+import { ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { BELT_RESPEC_COST, beltSpecRank, beltSpecValue, MASTER_PITY_THROWS, tenacityPoints } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { spaceCroa } from '~/data/items/wearables/spaceCroa'
@@ -83,8 +84,25 @@ export const useResistanceStore = defineStore('resistance', () => {
     perks('masterDiscount').reduce((s, p) => s + p.pct, 0) + (activeSpec.value === 'tracker'
       ? specValue.value
       : 0))
-  /** Le Croa de l'espace se débloque au premier Shlagémon 200/200 (dialogue 'spaceCroa'). */
-  const croaUnlocked = computed(() => maxedCount.value > 0 || inventoryHas(spaceCroa.id))
+  /**
+   * Croa de l'espace : premier Shlagémon à 200 de rareté, quel que soit son niveau
+   * (dialogue 'spaceCroa'). La ceinture vient après : premier Shlagémon 200/200.
+   */
+  const hasMaxRarity = computed(() => dex.shlagemons.some(m => m.rarity >= ANOMALY_MAX_RARITY))
+  /** Déblocages acquis pour de bon (un troc ou le Canapé de Caillou ne les reprennent pas). */
+  const croaEarned = ref(false)
+  const beltEarned = ref(false)
+  const croaUnlocked = computed(() => croaEarned.value || hasMaxRarity.value || inventoryHas(spaceCroa.id))
+  /** Ceinture en vente au laboratoire (ou déjà possédée). */
+  const beltUnlocked = computed(() => beltEarned.value || maxedCount.value > 0 || beltOwned.value)
+  watch(hasMaxRarity, (value) => {
+    if (value)
+      croaEarned.value = true
+  }, { immediate: true })
+  watch(maxedCount, (count) => {
+    if (count > 0)
+      beltEarned.value = true
+  }, { immediate: true })
   /** Nombre de paliers « ultra shiny » atteints (chaque palier rend l'apparition plus fréquente). */
   const ultraSteps = computed(() => perks('ultra').length)
   const beltCap = computed(() => Math.min(BELT_MAX_LEVEL, BELT_BASE_CAP + perks('beltCap').length))
@@ -150,7 +168,7 @@ export const useResistanceStore = defineStore('resistance', () => {
   /** Achète la ceinture (Schlags purs) : elle est globale, sans porteur. */
   function buyBelt(): boolean {
     const price = captureBelt.price ?? 0
-    if (beltOwned.value || game.shlagpur < price)
+    if (!beltUnlocked.value || beltOwned.value || game.shlagpur < price)
       return false
     game.shlagpur -= price
     beltBought.value = true
@@ -211,6 +229,8 @@ export const useResistanceStore = defineStore('resistance', () => {
   function reset() {
     beltLevel.value = 1
     beltBought.value = false
+    croaEarned.value = false
+    beltEarned.value = false
     beltSpec.value = null
     resetTenacity()
     masterBallsGiven.value = []
@@ -220,6 +240,9 @@ export const useResistanceStore = defineStore('resistance', () => {
     beltLevel,
     beltBought,
     beltOwned,
+    beltUnlocked,
+    croaEarned,
+    beltEarned,
     beltSpec,
     specRank,
     activeSpec,

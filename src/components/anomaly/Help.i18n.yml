@@ -21,6 +21,14 @@ fr:
   resistance:
     title: La Résistance
     text: Tous les dix Shlagémons à 200 / 200, un palier avec une boîte et un avantage. À suivre au Laboratoire.
+  unlocksTitle: À débloquer
+  unlocked: débloqué
+  croa:
+    title: Croa de l'espace
+    text: Capture un Shlagémon à 200 de rareté. Le Professeur te l'offre, il capture ensuite tout seul.
+  belt:
+    title: Ceinture de capture
+    text: Aie un Shlagémon niveau 200 et rareté 200. Elle se vend alors à la boutique du Laboratoire.
   extrasTitle: À surveiller
   fach:
     title: 'La Fach''Hour : {type}'
@@ -57,6 +65,14 @@ en:
   resistance:
     title: The Resistance
     text: Every ten Shlagemon at 200 / 200 is a milestone with a box and a perk. Follow it at the Laboratory.
+  unlocksTitle: To unlock
+  unlocked: unlocked
+  croa:
+    title: Space Croak
+    text: Catch a rarity 200 Shlagemon. The Professor gives it to you, then it captures on its own.
+  belt:
+    title: Capture belt
+    text: Own a Shlagemon at level 200 and rarity 200. It then goes on sale at the Laboratory shop.
   extrasTitle: Watch out for
   fach:
     title: 'Angry Hour: {type}'

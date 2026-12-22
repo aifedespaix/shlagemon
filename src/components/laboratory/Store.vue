@@ -53,7 +53,7 @@ function goFarm() {
 
 const owned = computed(() => inventory.items[masterShlageball.id] ?? 0)
 const total = computed(() => masterPrice.value * qty.value)
-const { beltOwned } = storeToRefs(resistance)
+const { beltOwned, beltUnlocked } = storeToRefs(resistance)
 const beltModal = useBeltModal()
 
 function buyMaster() {
@@ -148,7 +148,11 @@ function upgrade() {
           </div>
         </div>
 
-        <UiButton v-if="!beltOwned" type="valid" :disabled="game.shlagpur < (captureBelt.price ?? 0)" @click="buyBelt">
+        <p v-if="!beltUnlocked" class="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold dark:bg-white/10">
+          <span class="i-carbon-locked shrink-0 text-base" aria-hidden="true" />
+          {{ t(`${k}.beltLocked`) }}
+        </p>
+        <UiButton v-else-if="!beltOwned" type="valid" :disabled="game.shlagpur < (captureBelt.price ?? 0)" @click="buyBelt">
           {{ t(`${k}.buy`, { price: fmt(captureBelt.price) }) }}
         </UiButton>
         <template v-else>

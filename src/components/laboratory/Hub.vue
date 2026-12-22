@@ -131,6 +131,16 @@ function collect(id: string) {
             <span class="text-xs opacity-70">{{ t(`${k}.croaHint`) }}</span>
           </span>
         </button>
+        <div
+          v-else
+          class="min-h-16 flex flex-1 items-center gap-3 border border-slate-300 rounded-xl border-dashed p-3 opacity-80 dark:border-white/20"
+        >
+          <span class="i-carbon-locked shrink-0 text-2xl" aria-hidden="true" />
+          <span class="flex flex-col">
+            <b>{{ t(`${k}.croa`) }}</b>
+            <span class="text-xs">{{ t(`${k}.croaLocked`) }}</span>
+          </span>
+        </div>
       </div>
 
       <section class="flex flex-col gap-2">
