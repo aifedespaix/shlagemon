@@ -333,15 +333,6 @@ function onActivate() {
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
     <div class="flex items-center gap-1">
-      <!-- Case de sélection du principal : colonne à part, toujours au même endroit -->
-      <UiCheckBox
-        v-if="showCheckbox"
-        class="mr-1 shrink-0 scale-90"
-        :model-value="isActive"
-        :disabled="locked || disabled"
-        @update:model-value="onActivate"
-        @click.stop
-      />
       <div class="relative mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-0.5 dark:bg-white/5">
         <ShlagemonImage
           :id="mon.base.id"
@@ -390,7 +381,16 @@ function onActivate() {
         </div>
       </div>
       <div class="ml-1 flex shrink-0 items-center gap-2">
-        <div class="flex flex-col items-end gap-1">
+        <!-- Case de sélection du principal : à gauche du niveau, toujours au même endroit -->
+        <UiCheckBox
+          v-if="showCheckbox"
+          class="shrink-0 scale-110"
+          :model-value="isActive"
+          :disabled="locked || disabled"
+          @update:model-value="onActivate"
+          @click.stop
+        />
+        <div class="min-w-[3.75rem] flex flex-col items-end gap-1">
           <div class="text-[17px] font-extrabold leading-none">
             <span class="mr-0.5 text-[10px] text-gray-500 font-bold uppercase dark:text-gray-400">{{ t('components.shlagemon.ListItem.levelShort') }}</span>{{ formatCompact(mon.lvl, locale) }}
           </div>
