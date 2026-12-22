@@ -554,12 +554,13 @@ html.dark .zm .zm-lock {
   width: 100%;
   height: 100%;
 }
-/* Sprites are full bodies: zoom on the upper part to show the head. */
+/* The whole sprite stays visible inside the circle, so the head is never cut. */
+.zm-fav-img {
+  box-sizing: border-box;
+  padding: 2px;
+}
 .zm-fav-img img {
   object-fit: contain;
-  object-position: top;
-  transform: scale(1.5);
-  transform-origin: 50% 8%;
 }
 .zm-locked .zm-fav {
   display: none;
