@@ -21,6 +21,13 @@ const remaining = computed(() => effect.value
   ? formatDuration(effect.value.expiresAt - props.now)
   : '')
 const waiting = computed(() => auto.isWaiting(props.stat))
+/** En attente alors qu'il reste du stock : tout est gardé pour l'abbé. */
+const kept = computed(() => {
+  const item = armed.value === null
+    ? undefined
+    : auto.itemFor(props.stat, armed.value)
+  return !!item && auto.stockOf(item) > 0
+})
 const progress = computed(() => {
   if (!effect.value)
     return 0
@@ -44,7 +51,11 @@ const colorClass: Record<AutoPotionStat, string> = {
   vitality: 'text-violet-500 dark:text-violet-400',
   capture: 'text-teal-500 dark:text-teal-400',
 }
-const iconItem = computed(() => tiers.value[0]?.item)
+/** L'icône suit le palier choisi, sinon celui qui fait effet, sinon le plus faible. */
+const iconItem = computed(() => {
+  const percent = armed.value ?? effect.value?.percent
+  return (tiers.value.find(x => x.percent === percent) ?? tiers.value[0])?.item
+})
 </script>
 
 <template>
@@ -64,7 +75,7 @@ const iconItem = computed(() => tiers.value[0]?.item)
           <span class="font-mono">+{{ effect.percent }}&nbsp;% · {{ remaining }}</span>
         </template>
         <span v-else-if="!waiting">{{ t('components.boost.Row.inactive') }}</span>
-        <span v-if="waiting" class="seg-warn font-semibold">{{ t('components.boost.Row.waiting', { percent: armed }) }}</span>
+        <span v-if="waiting" class="seg-warn font-semibold">{{ t(kept ? 'components.boost.Row.kept' : 'components.boost.Row.waiting', { percent: armed }) }}</span>
       </span>
     </div>
     <div

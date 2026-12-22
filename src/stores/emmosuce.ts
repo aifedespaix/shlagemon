@@ -217,6 +217,11 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       ...wantedClaimed.value,
       ...q.claimed,
     ]
+    // Demande honorée : les potions gardées pour elle redeviennent buvables.
+    if (q.claimed.length) {
+      const auto = useAutoPotionStore()
+      wanted(now).filter(w => q.claimed.includes(w.index)).forEach(w => auto.release(w.itemId))
+    }
     points.value += q.points
     return q.points
   }

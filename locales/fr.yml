@@ -4098,6 +4098,7 @@ components:
       manual: manuel
       none: Aucune
       waiting: En attente de stock +{percent} %
+      kept: Gardées pour l'abbé +{percent} %
     RepelRow:
       title: Répulsif Fâchiste
       inactive: Inactif
@@ -4918,6 +4919,11 @@ components:
         surplus: Au-delà de {n} exemplaires.
         wanted: 'Recherché : {qty} exemplaires = +{bonus} points de bonus.'
       capped: 'Plafond horaire : {n} points perdus.'
+    WantedNote:
+      drunk: Tes potions auto les boivent au fur et à mesure.
+      held: Mises de côté, tes potions auto n'y touchent pas.
+      hold: Les garder pour l'abbé
+      release: Annuler
   anomaly:
     Help:
       button: 'Anomalie : règles et objectif'

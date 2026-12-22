@@ -4091,6 +4091,7 @@ components:
       manual: manual
       none: None
       waiting: Waiting for stock +{percent}%
+      kept: Kept for the abbot +{percent}%
     RepelRow:
       title: Fach Repellent
       inactive: Inactive
@@ -4911,6 +4912,11 @@ components:
         surplus: Beyond {n} copies.
         wanted: 'Wanted: {qty} copies = +{bonus} bonus points.'
       capped: 'Hourly cap: {n} points lost.'
+    WantedNote:
+      drunk: Your auto potions drink them as they come.
+      held: Set aside, your auto potions leave them alone.
+      hold: Keep them for the abbot
+      release: Undo
   anomaly:
     Help:
       button: 'Anomaly: rules and goal'

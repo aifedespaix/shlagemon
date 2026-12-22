@@ -1,0 +1,10 @@
+fr:
+  drunk: Tes potions auto les boivent au fur et à mesure.
+  held: Mises de côté, tes potions auto n'y touchent pas.
+  hold: Les garder pour l'abbé
+  release: Annuler
+en:
+  drunk: Your auto potions drink them as they come.
+  held: Set aside, your auto potions leave them alone.
+  hold: Keep them for the abbot
+  release: Undo

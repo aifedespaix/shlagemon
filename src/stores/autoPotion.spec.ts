@@ -170,4 +170,33 @@ describe('autoPotion store', () => {
     expect(auto.commonTier).toBeNull()
     expect(auto.activeCount).toBe(0)
   })
+
+  it('leaves potions set aside for the abbot and only drinks the surplus', () => {
+    inventory.items['super-attack-potion'] = 2
+    const auto = useAutoPotionStore()
+    auto.hold('super-attack-potion', 2)
+    auto.setTier('attack', 25)
+    auto.tick()
+    expect(boostAttack).not.toHaveBeenCalled()
+    expect(toastWarning).not.toHaveBeenCalled()
+    inventory.items['super-attack-potion'] = 3
+    auto.tick()
+    expect(inventory.items['super-attack-potion']).toBe(2)
+  })
+
+  it('drinks them again once released or when the wanted list has changed', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 0, 1, 1))
+    inventory.items['super-attack-potion'] = 1
+    const auto = useAutoPotionStore()
+    auto.hold('super-attack-potion', 2)
+    expect(auto.heldQty('super-attack-potion')).toBe(2)
+    vi.setSystemTime(new Date(2026, 0, 1, 13))
+    expect(auto.heldQty('super-attack-potion')).toBe(0)
+    auto.hold('super-attack-potion', 2)
+    auto.release('super-attack-potion')
+    auto.setTier('attack', 25)
+    expect(boostAttack).toHaveBeenCalled()
+    vi.useRealTimers()
+  })
 })

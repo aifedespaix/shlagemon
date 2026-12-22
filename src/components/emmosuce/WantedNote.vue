@@ -1,11 +1,25 @@
 <script setup lang="ts">
 import type { Item } from '~/type/item'
 import type { WantedSlot } from '~/utils/emmosuce'
+import { AUTO_POTION_STATS } from '~/stores/autoPotion'
 
 /** Un objet recherché, en post-it jaune : quantité, bonus, bouton Donner. */
 const props = defineProps<{ wanted: WantedSlot, item?: Item, have: number }>()
 const emit = defineEmits<{ (e: 'give'): void }>()
 const { t } = useI18n()
+const auto = useAutoPotionStore()
+/** Les potions auto boivent justement cet objet. */
+const drunk = computed(() => AUTO_POTION_STATS.some((stat) => {
+  const tier = auto.tiers[stat]
+  return tier !== null && auto.itemFor(stat, tier)?.id === props.wanted.itemId
+}))
+const held = computed(() => auto.heldQty(props.wanted.itemId) > 0)
+function toggleHold() {
+  if (held.value)
+    auto.release(props.wanted.itemId)
+  else
+    auto.hold(props.wanted.itemId, props.wanted.qty)
+}
 const ok = computed(() => props.have >= props.wanted.qty)
 const ratio = computed(() => Math.min(100, Math.round(100 * props.have / props.wanted.qty)))
 </script>
@@ -26,6 +40,15 @@ const ratio = computed(() => Math.min(100, Math.round(100 * props.have / props.w
         <span class="have text-xs font-bold">{{ t('components.panel.Emmosuce.wanted.have', { n: have, bonus: wanted.bonus }) }}</span>
         <button type="button" class="give" :disabled="!ok" @click="emit('give')">
           {{ t('components.panel.Emmosuce.wanted.give') }}
+        </button>
+      </div>
+      <div v-if="drunk" class="auto flex flex-wrap items-center gap-2 pt-1.5">
+        <span class="have flex items-start gap-1 text-xs font-bold">
+          <span :class="held ? 'i-carbon-locked' : 'i-carbon-flash'" class="mt-0.5 shrink-0" aria-hidden="true" />
+          {{ t(held ? 'components.emmosuce.WantedNote.held' : 'components.emmosuce.WantedNote.drunk') }}
+        </span>
+        <button type="button" class="hold" @click="toggleHold">
+          {{ t(held ? 'components.emmosuce.WantedNote.release' : 'components.emmosuce.WantedNote.hold') }}
         </button>
       </div>
     </template>
@@ -77,6 +100,20 @@ const ratio = computed(() => Math.min(100, Math.round(100 * props.have / props.w
   border-radius: 0.6rem;
   background: #1a0d00;
   color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auto {
+  border-top: 1px dashed rgb(0 0 0 / 0.3);
+}
+.hold {
+  margin-left: auto;
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 2px solid #1a0d00;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: inherit;
   font-weight: 700;
   cursor: pointer;
 }

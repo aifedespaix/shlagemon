@@ -11,6 +11,7 @@ fr:
   none: Aucune
   groupLabel: 'Renouvellement automatique : {stat}'
   waiting: 'En attente de stock +{percent} %'
+  kept: 'Gardées pour l''abbé +{percent} %'
 en:
   stat:
     attack: Attack
@@ -24,3 +25,4 @@ en:
   none: None
   groupLabel: 'Auto-renew: {stat}'
   waiting: 'Waiting for stock +{percent}%'
+  kept: 'Kept for the abbot +{percent}%'

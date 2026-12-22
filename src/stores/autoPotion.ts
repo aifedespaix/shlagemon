@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { allItems } from '~/data/items'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { hourKey, wantedWindowOf } from '~/utils/emmosuce'
 import { openAction } from '~/utils/notificationActions'
 
 /** Stats dont la potion dure 10 minutes. */
@@ -69,6 +70,11 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
     vitality: false,
     capture: false,
   })
+  /**
+   * Potions mises de côté pour l'abbé Bière (Émmosüce) : Auto ne descend pas
+   * sous ce stock tant que la liste des objets recherchés n'a pas changé.
+   */
+  const held = ref<Record<string, { qty: number, window: number }>>({})
   const dex = useShlagedexStore()
   const inventory = useInventoryStore()
 
@@ -85,6 +91,29 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
 
   function stockOf(item: Item): number {
     return inventory.items[item.id as ItemId] ?? 0
+  }
+
+  function heldQty(itemId: string): number {
+    const entry = held.value[itemId]
+    return entry && entry.window === wantedWindowOf(hourKey(Date.now()))
+      ? entry.qty
+      : 0
+  }
+
+  function hold(itemId: string, qty: number) {
+    held.value[itemId] = {
+      qty,
+      window: wantedWindowOf(hourKey(Date.now())),
+    }
+  }
+
+  function release(itemId: string) {
+    delete held.value[itemId]
+  }
+
+  /** Stock qu'Auto a le droit de boire (hors potions mises de côté). */
+  function drinkable(item: Item): number {
+    return Math.max(0, stockOf(item) - heldQty(item.id))
   }
 
   function boost(stat: AutoPotionStat, item: Item) {
@@ -111,7 +140,7 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
     if (tier === null)
       return false
     const item = itemFor(stat, tier)
-    if (!item || stockOf(item) > 0)
+    if (!item || drinkable(item) > 0)
       return false
     return effectOf(stat)?.percent !== tier
   }
@@ -122,6 +151,9 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
   function consume(stat: AutoPotionStat, percent: number, batch?: ConsumeBatch): boolean {
     const item = itemFor(stat, percent)
     if (!item)
+      return false
+    // Le reste est gardé pour l'abbé à la demande du joueur : rien à signaler.
+    if (stockOf(item) > 0 && drinkable(item) <= 0)
       return false
     if (stockOf(item) <= 0) {
       if (!warned.value[stat]) {
@@ -270,6 +302,7 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
 
   function reset() {
     tiers.value = emptyTiers()
+    held.value = {}
     seen.value = false
     warned.value = {
       attack: false,
@@ -282,6 +315,10 @@ export const useAutoPotionStore = defineStore('autoPotion', () => {
 
   return {
     tiers,
+    held,
+    heldQty,
+    hold,
+    release,
     seen,
     markSeen,
     activeCount,
