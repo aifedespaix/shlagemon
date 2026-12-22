@@ -1351,6 +1351,8 @@ components:
         zone: Zones
         king: Kings
         misc: Misc
+        village: Village
+        pc: PC
     BonusDetails:
       intro1: The Shlagedex bonus increases the final damage of all your Shlagémons! It represents the maximum bonus you could get by capturing all accessible Shlagémons.
       intro2: It is based on the completion rate of this potential Shlagedex as well as your team's average level.
@@ -9042,6 +9044,389 @@ stores:
     barRoundDescription: Buy {n} round(s) at the cybercafé.
     barRegularTitle: Pillar of the bar
     barRegularDescription: Hear every gossip of every bar.
+    summary: '{n} achievements unlocked'
+    feature:
+      badge:
+        '1':
+          t: First badge
+          d: Earn an arena badge.
+        '2':
+          t: Trinket collector
+          d: Earn 2 arena badges.
+        '4':
+          t: Full breastplate
+          d: Earn all 4 arena badges.
+      challenge:
+        '1':
+          t: Challenge accepted
+          d: Clear an arena Challenge.
+        '4':
+          t: Small-town gladiator
+          d: Clear 4 arena Challenge tiers.
+        '8':
+          t: Terror of the gyms
+          d: Clear 8 arena Challenge tiers.
+        '16':
+          t: Nothing left to prove
+          d: Clear all 16 arena Challenge tiers.
+      arcade:
+        '3':
+          t: Village fair tour
+          d: Win the mini-game of 3 different villages.
+        '5':
+          t: Village fair champion
+          d: Win the mini-game of 5 different villages.
+      villagewin:
+        '10':
+          t: Town hall gamer
+          d: Win 10 village mini-games.
+        '50':
+          t: Suspected cheater
+          d: Win 50 village mini-games.
+      hatch:
+        '1':
+          t: Is it a boy?
+          d: Hatch an egg.
+        '10':
+          t: Failed omelette
+          d: Hatch 10 eggs.
+        '50':
+          t: Mother hen
+          d: Hatch 50 eggs.
+        '200':
+          t: Chick factory
+          d: Hatch 200 eggs.
+      breed:
+        '1':
+          t: Birds and bees
+          d: Collect an egg from breeding.
+        '10':
+          t: Matchmaker
+          d: Collect 10 eggs from breeding.
+        '50':
+          t: Underground stud farm
+          d: Collect 50 eggs from breeding.
+      dojo:
+        '1':
+          t: White belt
+          d: Finish a dojo training.
+        '10':
+          t: Sunday sensei
+          d: Finish 10 dojo trainings.
+        '50':
+          t: Master of dodgy arts
+          d: Finish 50 dojo trainings.
+      couch:
+        '1':
+          t: Couch therapy
+          d: Let a Shlagémon finish a couch session.
+        '10':
+          t: Professional slouching
+          d: Finish 10 couch sessions.
+      rest:
+        '1':
+          t: Lie-in
+          d: Fully rest a tired Shlagémon at the inn.
+        '20':
+          t: Granny Snooze approves
+          d: Fully rest 20 Shlagémon at the inn.
+        '100':
+          t: Inn shareholder
+          d: Fully rest 100 Shlagémon at the inn.
+      burnout:
+        '1':
+          t: Burnout
+          d: Exhaust a Shlagémon.
+        '25':
+          t: Toxic manager
+          d: Exhaust a Shlagémon 25 times.
+      implant:
+        '1':
+          t: First implant
+          d: Buy an implant level at the factory.
+        '50':
+          t: Bolted flesh
+          d: Buy 50 implant levels.
+        '250':
+          t: More metal than meat
+          d: Buy 250 implant levels.
+        '1000':
+          t: RoboShlag
+          d: Buy 1000 implant levels.
+      donate:
+        '10':
+          t: Garage sale
+          d: Donate 10 items to Émmosüce.
+        '100':
+          t: Good samaritan
+          d: Donate 100 items to Émmosüce.
+        '1000':
+          t: Patron saint of junk
+          d: Donate 1000 items to Émmosüce.
+      chips:
+        '1000':
+          t: Just looking
+          d: Wager 1,000 chips at the casino.
+        '25000':
+          t: Tuesday high roller
+          d: Wager 25,000 chips at the casino.
+        '250000':
+          t: Banned by the bank
+          d: Wager 250,000 chips at the casino.
+      jackpot:
+        '1':
+          t: Three of a kind!
+          d: Line up three symbols on the slot machine.
+        '25':
+          t: The one-armed bandit knows you
+          d: Line up three symbols 25 times.
+      blackjack:
+        '1':
+          t: Blackjack!
+          d: Get a natural blackjack.
+        '25':
+          t: Card counter
+          d: Get 25 natural blackjacks.
+      tarot:
+        '1':
+          t: Last trick glory
+          d: Win a tarot deal.
+        '20':
+          t: Tarot king
+          d: Win 20 tarot deals.
+      poker:
+        '1':
+          t: Country bluff
+          d: Leave a poker table with a profit.
+        '10':
+          t: Poker face
+          d: Finish 10 poker tables with a profit.
+      box:
+        '1':
+          t: What’s inside?
+          d: Open a loot box.
+        '50':
+          t: Cardboard addict
+          d: Open 50 loot boxes.
+        '250':
+          t: Professional unboxer
+          d: Open 250 loot boxes.
+        '1000':
+          t: One-person recycling plant
+          d: Open 1,000 loot boxes.
+      legendbox:
+        '1':
+          t: The golden box
+          d: Open a legendary box.
+        '10':
+          t: Luck’s favourite
+          d: Open 10 legendary boxes.
+      expedition:
+        '1':
+          t: Off to work
+          d: Collect a lab expedition.
+        '20':
+          t: Temp agency
+          d: Collect 20 expeditions.
+        '100':
+          t: Colonial empire
+          d: Collect 100 expeditions.
+      wave:
+        '1':
+          t: It fell from the sky
+          d: Beat an asteroid wave.
+        '10':
+          t: Space wiper
+          d: Beat 10 asteroid waves.
+        '50':
+          t: Planetary shield
+          d: Beat 50 asteroid waves.
+      combo:
+        '10':
+          t: Hot hand
+          d: Reach a 10 combo at the lab.
+        '50':
+          t: Finger of steel
+          d: Reach a 50 combo at the lab.
+      pcwin:
+        '1':
+          t: Left click, right click
+          d: Win a PC game.
+        '25':
+          t: On company time
+          d: Win 25 PC games.
+        '100':
+          t: Certified no-life
+          d: Win 100 PC games.
+        '500':
+          t: One with the chair
+          d: Win 500 PC games.
+      pclevels:
+        '7':
+          t: Jack of all trades
+          d: Beat 7 different PC game levels.
+        '14':
+          t: Big brain
+          d: Beat 14 different levels.
+        '21':
+          t: You own the cybercafé
+          d: Beat all 21 PC game levels.
+      pcgame-mines:
+        '3':
+          t: Septic tank sweeper
+          d: Beat all 3 levels of Poop Sweeper.
+      pcgame-lights:
+        '3':
+          t: Who left the lights on?
+          d: Beat all 3 levels of Lights Out.
+      pcgame-ricochet:
+        '3':
+          t: Robot whisperer
+          d: Beat all 3 levels of Ricochet Robots.
+      pcgame-picross:
+        '3':
+          t: Grid artist
+          d: Beat all 3 levels of Picross.
+      pcgame-sokoban:
+        '3':
+          t: Forklift driver of the year
+          d: Beat all 3 levels of Sokoban.
+      pcgame-sudoku:
+        '3':
+          t: Retired early
+          d: Beat all 3 levels of Sudoku.
+      pcgame-chess:
+        '3':
+          t: Pub grandmaster
+          d: Beat all 3 levels of chess.
+      minesfast:
+        '1':
+          t: Good nose
+          d: Finish hard Poop Sweeper in under 3 minutes.
+      note:
+        '1':
+          t: Dear diary
+          d: Create a text file on the PC.
+        '10':
+          t: Cybercafé novelist
+          d: Keep 10 text files on the PC.
+      draw:
+        '1':
+          t: Dauber
+          d: Save a drawing in Paint.
+        '10':
+          t: Brown period
+          d: Keep 10 drawings on the PC.
+      folder:
+        '5':
+          t: Tidier than ever
+          d: Create 5 folders on the PC.
+      wallpaper:
+        '1':
+          t: Make yourself at home
+          d: Change the PC wallpaper.
+      trash:
+        '1':
+          t: No one saw a thing
+          d: Empty the trash.
+        '10':
+          t: Evidence eraser
+          d: Empty the trash 10 times.
+      mail:
+        '5':
+          t: Inbox
+          d: Read 5 emails.
+        '16':
+          t: Inbox zero
+          d: Read all 16 emails.
+      attach:
+        '1':
+          t: Not so shady attachment
+          d: Cash in an email attachment.
+      reply:
+        '1':
+          t: Seen and replied
+          d: Reply to a Shlag Messenger chat.
+        '10':
+          t: Chatterbox
+          d: Reply to 10 conversations.
+        '25':
+          t: Confidant of the county
+          d: Reply to 25 conversations.
+      like:
+        '1':
+          t: First like
+          d: Like a post on Touitère.
+        '15':
+          t: Undiscerning fan
+          d: Have 15 liked posts on Touitère.
+      listen:
+        '1':
+          t: Play
+          d: Listen to a track on Splotireichy.
+        '20':
+          t: Music lover
+          d: Listen to 20 different tracks.
+        '50':
+          t: Perfect pitch
+          d: Listen to 50 different tracks.
+      playlist:
+        '1':
+          t: Cybercafé DJ
+          d: Create a playlist.
+      splotsub:
+        '1':
+          t: Read and accepted (unread)
+          d: Subscribe to Splotireichy Premium.
+      splotquit:
+        '5':
+          t: Subscription hostage
+          d: Try to unsubscribe 5 times.
+      etrc:
+        '1':
+          t: Budding investor
+          d: Own an Étron Coin.
+        '100':
+          t: Smelly portfolio
+          d: Own 100 Étron Coins.
+        '1000':
+          t: Brown whale
+          d: Own 1,000 Étron Coins.
+      etrcwin:
+        '1':
+          t: Wolf of Schlag Street
+          d: Sell Étron Coins at a profit.
+        '25':
+          t: Insider trading
+          d: Make 25 profitable sales.
+      etrcloss:
+        '1':
+          t: Paper hands
+          d: Sell Étron Coins at a loss.
+      slip:
+        '1':
+          t: Behind the onion
+          d: Make a first swap on the Onion market.
+        '10':
+          t: Shlagémon trafficker
+          d: Hand over 10 Shlagémon on Slip Road.
+      playtime:
+        '1':
+          t: It begins
+          d: Play for 1 hour.
+        '10':
+          t: Hooked
+          d: Play for 10 hours.
+        '50':
+          t: Go outside
+          d: Play for 50 hours.
+        '200':
+          t: Touch grass
+          d: Play for 200 hours.
+      plastered:
+        '5':
+          t: Absolutely hammered
+          d: Reach the maximum drunk level.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!

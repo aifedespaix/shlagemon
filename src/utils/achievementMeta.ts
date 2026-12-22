@@ -1,4 +1,5 @@
 import type { LootTierId } from '~/type/lootbox'
+import { featureSeries } from '~/utils/featureAchievements'
 
 /**
  * Rangement et récompense des succès, déduits de l'identifiant (aucune donnée à
@@ -6,7 +7,7 @@ import type { LootTierId } from '~/type/lootbox'
  * et la récompense en loot boxes : à régler dans `rewardByDifficulty`.
  */
 export type AchievementCategory
-  = | 'combat' | 'capture' | 'collection' | 'progress' | 'economy' | 'zone' | 'king' | 'misc'
+  = | 'combat' | 'capture' | 'collection' | 'progress' | 'economy' | 'zone' | 'king' | 'village' | 'pc' | 'misc'
 
 export type AchievementDifficulty = 1 | 2 | 3 | 4
 
@@ -28,6 +29,8 @@ export const achievementCategories: AchievementCategory[] = [
   'economy',
   'zone',
   'king',
+  'village',
+  'pc',
   'misc',
 ]
 
@@ -199,20 +202,21 @@ const series: Record<string, Series> = {
     difficulties: [2, 2, 3, 3, 4],
   },
   'minigame': {
-    category: 'misc',
+    category: 'village',
     thresholds: [1, 5, 10],
     difficulties: [1, 2, 3],
   },
   'bar-round': {
-    category: 'misc',
+    category: 'village',
     thresholds: [1, 10, 50],
     difficulties: [1, 2, 3],
   },
   'king': {
     category: 'king',
-    thresholds: [1, 2, 3, 4, 5, 6, 7],
-    difficulties: [2, 2, 3, 3, 3, 4, 4],
+    thresholds: [1, 2, 3, 4, 5, 6, 7, 10, 15],
+    difficulties: [2, 2, 3, 3, 3, 4, 4, 4, 4],
   },
+  ...Object.fromEntries(featureSeries.map(s => [s.key, s])),
 }
 
 const zoneWinDifficulty: Record<number, AchievementDifficulty> = { 10: 1, 100: 1, 1000: 2 }
@@ -222,7 +226,7 @@ export function achievementMeta(id: string): AchievementMeta | null {
   if (id === 'team-6')
     return { category: 'progress', difficulty: 1 }
   if (id === 'bar-all-gossips')
-    return { category: 'misc', difficulty: 2 }
+    return { category: 'village', difficulty: 2 }
   if (id === 'dex-full-100')
     return { category: 'collection', difficulty: 4 }
 

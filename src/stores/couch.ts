@@ -3,6 +3,7 @@ import type { CouchSeat } from '~/utils/couch'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { COUCH_SEATS, couchProgress, couchRemainingMs, couchStart, couchState } from '~/utils/couch'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 import { travelAction } from '~/utils/notificationActions'
@@ -92,6 +93,7 @@ export const useCouchStore = defineStore('couch', () => {
       }
       if (settle(mon, seat, t)) {
         standUp(seat.monId)
+        notifyAchievement({ type: 'tally', key: 'couch' })
         toast.success(i18n.global.t('stores.couch.done', {
           name: i18n.global.t(mon.base.name),
           lvl: mon.lvl,

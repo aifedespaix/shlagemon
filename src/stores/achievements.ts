@@ -8,6 +8,8 @@ import { toast } from '~/modules/toast'
 import { achievementReward, isAnomalyAchievement } from '~/utils/achievementMeta'
 import { dayKey } from '~/utils/dayKey'
 import { notifyEtron } from '~/utils/etronNotify'
+import { featureSeries } from '~/utils/featureAchievements'
+import { featureAchievementValues } from '~/utils/featureAchievementValues'
 import { formatCompact } from '~/utils/formatCompact'
 import { openAchievementAction } from '~/utils/notificationActions'
 import { hasShiny } from '~/utils/shiny'
@@ -32,6 +34,10 @@ export type AchievementEvent
     | { type: 'minigame-win' }
     | { type: 'bar-round' }
     | { type: 'bar-all-gossips' }
+    /** Geste compté tel quel par une série de `featureSeries`. */
+    | { type: 'tally', key: string, n?: number }
+    | { type: 'rest-start', id: string }
+    | { type: 'rest-end', id: string, rested: boolean }
 
 export const useAchievementsStore = defineStore('achievements', () => {
   const game = useGameStore()
@@ -56,6 +62,9 @@ export const useAchievementsStore = defineStore('achievements', () => {
     arenaAnomalyWins: 0,
     arenaStreak: 0,
     arenaLastDay: '',
+    tallies: {} as Record<string, number>,
+    /** Shlagémon déposés fatigués à l'auberge, pas encore repris. */
+    restPending: {} as Record<string, boolean>,
   })
 
   const unlocked = useLocalStorage<Record<string, number>>(
@@ -87,6 +96,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
     counters.arenaAnomalyWins = 0
     counters.arenaStreak = 0
     counters.arenaLastDay = ''
+    counters.tallies = {}
+    counters.restPending = {}
     unlocked.value = {}
     lastSeenCount.value = 0
   }
@@ -452,7 +463,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   defs.push(barRegular)
   defMap[barRegular.id] = barRegular
 
-  const kingThresholds = [1, 2, 3, 4, 5, 6, 7]
+  const kingThresholds = [1, 2, 3, 4, 5, 6, 7, 10, 15]
   kingThresholds.forEach((n) => {
     const def = {
       id: `king-${n}`,
@@ -600,16 +611,37 @@ export const useAchievementsStore = defineStore('achievements', () => {
   defs.push(fullDexDef)
   defMap[fullDexDef.id] = fullDexDef
 
+  featureSeries.forEach((s) => {
+    s.thresholds.forEach((n) => {
+      const def = {
+        id: `${s.key}-${n}`,
+        title: `stores.achievements.feature.${s.key}.${n}.t`,
+        description: `stores.achievements.feature.${s.key}.${n}.d`,
+        icon: s.icon,
+      }
+      defs.push(def)
+      defMap[def.id] = def
+    })
+  })
+  const hiddenSeries = new Map(featureSeries.flatMap(s => s.hidden
+    ? s.thresholds.map(n => [`${s.key}-${n}`, s.hidden] as const)
+    : []))
+
   const anomaly = useAnomalyStore()
-  /** Les succès de l'anomalie restent cachés tant qu'elle n'est pas active. */
-  const visibleDefs = computed(() => defs.filter((d) => {
-    if (unlocked.value[d.id])
+  const slipRoad = useSlipRoadStore()
+  function isVisible(id: string): boolean {
+    if (unlocked.value[id])
       return true
+    const hidden = hiddenSeries.get(id)
+    if (hidden)
+      return hidden === 'slip' && slipRoad.discovered
     // Le boss final reste secret tant qu'il ne s'est pas montré.
-    if (d.id === 'boss-final')
+    if (id === 'boss-final')
       return anomaly.finalAvailable
-    return anomaly.active || !isAnomalyAchievement(d.id)
-  }))
+    return anomaly.active || !isAnomalyAchievement(id)
+  }
+  /** Anomalie et secrets : cachés tant qu'ils ne sont pas révélés. */
+  const visibleDefs = computed(() => defs.filter(d => isVisible(d.id)))
 
   const list = computed(() =>
     visibleDefs.value.map(d => ({
@@ -665,6 +697,10 @@ export const useAchievementsStore = defineStore('achievements', () => {
     lastSeenCount.value = unlockedCount.value
   }
 
+  function tally(key: string, n = 1) {
+    counters.tallies[key] = (counters.tallies[key] ?? 0) + n
+  }
+
   function handleEvent(e: AchievementEvent) {
     switch (e.type) {
       case 'capture':
@@ -716,6 +752,17 @@ export const useAchievementsStore = defineStore('achievements', () => {
         break
       case 'bar-all-gossips':
         unlock('bar-all-gossips')
+        break
+      case 'tally':
+        tally(e.key, e.n)
+        break
+      case 'rest-start':
+        counters.restPending[e.id] = true
+        break
+      case 'rest-end':
+        if (counters.restPending[e.id] && e.rested)
+          tally('rest')
+        delete counters.restPending[e.id]
         break
     }
   }
@@ -788,6 +835,22 @@ export const useAchievementsStore = defineStore('achievements', () => {
       checkThresholds(v, key, thresholds as number[])
     })
   }, { immediate: true })
+
+  const featureValues = featureAchievementValues(
+    // Lu à travers un proxy : la sauvegarde remplace l'objet après coup.
+    new Proxy({}, {
+      get: (_, key: string) => counters.tallies?.[key],
+    }) as Record<string, number>,
+  )
+  featureSeries.forEach((s) => {
+    watch(featureValues[s.key], (value) => {
+      const before = recentlyUnlocked.length
+      checkThresholds(value, s.key, s.thresholds)
+      // Ces compteurs bougent sans événement de succès : on annonce ici.
+      if (recentlyUnlocked.length > before)
+        nextTick(() => announceUnlocked(consumeUnlocked()))
+    }, { immediate: true })
+  })
 
   function checkZoneAchievements() {
     zonesData.forEach((z) => {
@@ -981,6 +1044,13 @@ export const useAchievementsStore = defineStore('achievements', () => {
           return { value: dex.shlagemons.length, max }
       }
 
+      if (featureValues[prefix]) {
+        return {
+          value: Math.min(featureValues[prefix](), max),
+          max,
+        }
+      }
+
       const zoneWin = prefix.match(/^zone-(.*)-win$/)
       if (zoneWin)
         return { value: progress.wins[zoneWin[1]] || 0, max }
@@ -1101,16 +1171,21 @@ function marketSignal(event: AchievementEvent): EtronSignal | null {
   }
 }
 
-export async function notifyAchievement(event: AchievementEvent) {
-  const store = useAchievementsStore()
-  store.handleEvent(event)
-  const signal = marketSignal(event)
-  if (signal)
-    notifyEtron(signal)
-  await nextTick()
-  const unlocked = store.consumeUnlocked()
-  if (unlocked.length)
-    notifyEtron({ type: 'achievement' })
+/** Au-delà, un seul message résume la salve (vieille sauvegarde rattrapée). */
+const MAX_ACHIEVEMENT_TOASTS = 3
+
+function announceUnlocked(unlocked: Achievement[]) {
+  if (!unlocked.length)
+    return
+  notifyEtron({ type: 'achievement' })
+  if (unlocked.length > MAX_ACHIEVEMENT_TOASTS) {
+    toast.success(i18n.global.t('stores.achievements.summary', { n: unlocked.length }), {
+      category: 'achievement',
+      level: 1,
+      action: openAchievementAction(unlocked[0].id),
+    })
+    return
+  }
   unlocked.forEach((def) => {
     const title = translate(def.title, def.titleParams)
     const message = i18n.global.t('stores.achievements.unlocked', { title })
@@ -1120,4 +1195,14 @@ export async function notifyAchievement(event: AchievementEvent) {
       action: openAchievementAction(def.id),
     })
   })
+}
+
+export async function notifyAchievement(event: AchievementEvent) {
+  const store = useAchievementsStore()
+  store.handleEvent(event)
+  const signal = marketSignal(event)
+  if (signal)
+    notifyEtron(signal)
+  await nextTick()
+  announceUnlocked(store.consumeUnlocked())
 }

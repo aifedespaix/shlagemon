@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { pcAssetImages } from '~/data/pc/images'
+import { notifyAchievement } from '~/stores/achievements'
 import { cleanName, PC_LIMITS, pixelsWeight, uniqueName } from '~/utils/pcFiles'
 
 export type PcNodeKind = 'folder' | 'text' | 'image'
@@ -245,6 +246,8 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   function emptyTrash() {
     const ids = trashed.value.map(n => n.id)
     ids.forEach(purge)
+    if (ids.length)
+      notifyAchievement({ type: 'tally', key: 'trash' })
     return ids.length
   }
 

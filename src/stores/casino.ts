@@ -5,6 +5,7 @@ import type { Bets, Pocket } from '~/utils/casino/roulette'
 import type { SlotSymbol } from '~/utils/casino/slots'
 import type { TarotState } from '~/utils/casino/tarotGame'
 import { defineStore } from 'pinia'
+import { notifyAchievement } from '~/stores/achievements'
 import {
   BJ_MAX_STAKE,
   BJ_MIN_STAKE,
@@ -174,6 +175,8 @@ export const useCasinoStore = defineStore('casino', () => {
       return null
     const reels = spinReels(rng)
     const payout = slotPayout(reels, stake)
+    if (reels.every(r => r === reels[0]))
+      notifyAchievement({ type: 'tally', key: 'jackpot' })
     chips.value += payout - stake
     totalWagered.value += stake
     totalWon.value += payout
@@ -184,6 +187,8 @@ export const useCasinoStore = defineStore('casino', () => {
     hand.outcome = settle(hand.player, hand.dealer)
     hand.payout = bjPayout(hand.outcome, hand.stake)
     hand.phase = 'done'
+    if (hand.outcome === 'blackjack')
+      notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout
     totalWon.value += hand.payout
   }
@@ -277,6 +282,8 @@ export const useCasinoStore = defineStore('casino', () => {
       chips.value += back
       totalWon.value += back
       tarotPaid.value = true
+      if (s.result.chips > 0)
+        notifyAchievement({ type: 'tally', key: 'tarot' })
     }
     return out
   }
@@ -307,6 +314,8 @@ export const useCasinoStore = defineStore('casino', () => {
       chips.value += back
       totalWon.value += back
       pokerPaid.value = true
+      if (back > s.buyIn)
+        notifyAchievement({ type: 'tally', key: 'poker' })
     }
     return out
   }

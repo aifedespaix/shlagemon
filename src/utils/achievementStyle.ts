@@ -12,6 +12,8 @@ export const achievementCategoryStyle: Record<AchievementCategory, { icon: strin
   economy: { icon: 'i-carbon-money', color: 'var(--ach-cat-economy)' },
   zone: { icon: 'i-mdi-map-marker', color: 'var(--ach-cat-zone)' },
   king: { icon: 'i-mdi-crown', color: 'var(--ach-cat-king)' },
+  village: { icon: 'i-mdi-home-group', color: 'var(--ach-cat-village)' },
+  pc: { icon: 'i-mdi-monitor', color: 'var(--ach-cat-pc)' },
   misc: { icon: 'i-carbon-game-console', color: 'var(--ach-cat-misc)' },
 }
 
