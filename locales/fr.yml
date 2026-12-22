@@ -1377,6 +1377,8 @@ components:
         zone: Zones
         king: Rois
         misc: Divers
+        village: Village
+        pc: PC
     BonusDetails:
       intro1: Le bonus du Shlagedex augmente les dégâts finaux de tous vos Shlagémons ! Il représente le bonus maximal que vous pouvez obtenir en capturant tous les Shlagémons accessibles.
       intro2: Il se base sur le pourcentage de complétion de ce Shlagédex potentiel ainsi que sur le niveau moyen de votre équipe.
@@ -8981,6 +8983,389 @@ stores:
     barRoundDescription: Payer {n} tournée(s) au cybercafé.
     barRegularTitle: Pilier de comptoir
     barRegularDescription: Entendre tous les ragots de tous les bars.
+    summary: '{n} succès déverrouillés'
+    feature:
+      badge:
+        '1':
+          t: Premier badge
+          d: Gagner un badge d’arène.
+        '2':
+          t: Collectionneur de breloques
+          d: Gagner 2 badges d’arène.
+        '4':
+          t: Plastron complet
+          d: Gagner les 4 badges d’arène.
+      challenge:
+        '1':
+          t: Défi accepté
+          d: Réussir un Défi d’arène.
+        '4':
+          t: Gladiateur de sous-préfecture
+          d: Réussir 4 paliers de Défi d’arène.
+        '8':
+          t: Terreur des gymnases
+          d: Réussir 8 paliers de Défi d’arène.
+        '16':
+          t: Plus aucun défi
+          d: Réussir les 16 paliers de Défi d’arène.
+      arcade:
+        '3':
+          t: Tournée des kermesses
+          d: Gagner le mini-jeu de 3 villages différents.
+        '5':
+          t: Champion des kermesses
+          d: Gagner le mini-jeu de 5 villages différents.
+      villagewin:
+        '10':
+          t: Joueur de salle des fêtes
+          d: Gagner 10 mini-jeux de village.
+        '50':
+          t: Suspecté de triche
+          d: Gagner 50 mini-jeux de village.
+      hatch:
+        '1':
+          t: C’est un garçon ?
+          d: Faire éclore un œuf.
+        '10':
+          t: Omelette ratée
+          d: Faire éclore 10 œufs.
+        '50':
+          t: Mère poule
+          d: Faire éclore 50 œufs.
+        '200':
+          t: Usine à poussins
+          d: Faire éclore 200 œufs.
+      breed:
+        '1':
+          t: Les choux et les roses
+          d: Récupérer un œuf à l’élevage.
+        '10':
+          t: Entremetteur
+          d: Récupérer 10 œufs à l’élevage.
+        '50':
+          t: Haras clandestin
+          d: Récupérer 50 œufs à l’élevage.
+      dojo:
+        '1':
+          t: Ceinture blanche
+          d: Terminer un entraînement au dojo.
+        '10':
+          t: Sensei du dimanche
+          d: Terminer 10 entraînements au dojo.
+        '50':
+          t: Maître des arts foireux
+          d: Terminer 50 entraînements au dojo.
+      couch:
+        '1':
+          t: Canapé thérapie
+          d: Laisser un Shlagémon finir sa séance au canapé.
+        '10':
+          t: Affalement professionnel
+          d: Terminer 10 séances au canapé.
+      rest:
+        '1':
+          t: Grasse mat
+          d: Reposer à fond un Shlagémon fatigué à l’auberge.
+        '20':
+          t: Mamie Roupille approuve
+          d: Reposer à fond 20 Shlagémon à l’auberge.
+        '100':
+          t: Actionnaire de l’auberge
+          d: Reposer à fond 100 Shlagémon à l’auberge.
+      burnout:
+        '1':
+          t: Burn-out
+          d: Épuiser un Shlagémon.
+        '25':
+          t: Manager toxique
+          d: Épuiser 25 fois un Shlagémon.
+      implant:
+        '1':
+          t: Premier implant
+          d: Acheter un niveau d’implant à l’usine.
+        '50':
+          t: Chair à boulons
+          d: Cumuler 50 niveaux d’implants.
+        '250':
+          t: Plus métal que viande
+          d: Cumuler 250 niveaux d’implants.
+        '1000':
+          t: RoboShlag
+          d: Cumuler 1000 niveaux d’implants.
+      donate:
+        '10':
+          t: Vide-grenier
+          d: Donner 10 objets à Émmosüce.
+        '100':
+          t: Bon samaritain
+          d: Donner 100 objets à Émmosüce.
+        '1000':
+          t: Saint patron du débarras
+          d: Donner 1000 objets à Émmosüce.
+      chips:
+        '1000':
+          t: Juste pour voir
+          d: Miser 1 000 jetons au casino.
+        '25000':
+          t: Flambeur du mardi
+          d: Miser 25 000 jetons au casino.
+        '250000':
+          t: Interdit bancaire
+          d: Miser 250 000 jetons au casino.
+      jackpot:
+        '1':
+          t: Trois pareils !
+          d: Aligner trois symboles à la machine à sous.
+        '25':
+          t: Le bandit manchot te connaît
+          d: Aligner 25 fois trois symboles.
+      blackjack:
+        '1':
+          t: Blackjack !
+          d: Recevoir un blackjack naturel.
+        '25':
+          t: Compteur de cartes
+          d: Recevoir 25 blackjacks naturels.
+      tarot:
+        '1':
+          t: Petit au bout
+          d: Gagner une donne de tarot.
+        '20':
+          t: Roi du tarot
+          d: Gagner 20 donnes de tarot.
+      poker:
+        '1':
+          t: Bluff de campagne
+          d: Quitter une table de poker avec un bénéfice.
+        '10':
+          t: Visage de marbre
+          d: Finir 10 tables de poker avec un bénéfice.
+      box:
+        '1':
+          t: Qu’est-ce que c’est ?
+          d: Ouvrir une boîte.
+        '50':
+          t: Accro au carton
+          d: Ouvrir 50 boîtes.
+        '250':
+          t: Déballeur professionnel
+          d: Ouvrir 250 boîtes.
+        '1000':
+          t: Recyclerie à lui tout seul
+          d: Ouvrir 1000 boîtes.
+      legendbox:
+        '1':
+          t: La boîte dorée
+          d: Ouvrir une boîte légendaire.
+        '10':
+          t: Chouchou du hasard
+          d: Ouvrir 10 boîtes légendaires.
+      expedition:
+        '1':
+          t: Envoyé au charbon
+          d: Récupérer une expédition du labo.
+        '20':
+          t: Agence d’intérim
+          d: Récupérer 20 expéditions.
+        '100':
+          t: Empire colonial
+          d: Récupérer 100 expéditions.
+      wave:
+        '1':
+          t: Ça tombe du ciel
+          d: Repousser une vague d’astéroïdes.
+        '10':
+          t: Essuie-glace spatial
+          d: Repousser 10 vagues d’astéroïdes.
+        '50':
+          t: Bouclier planétaire
+          d: Repousser 50 vagues d’astéroïdes.
+      combo:
+        '10':
+          t: La main chaude
+          d: Atteindre un combo de 10 au labo.
+        '50':
+          t: Index d’acier
+          d: Atteindre un combo de 50 au labo.
+      pcwin:
+        '1':
+          t: Clic droit, clic gauche
+          d: Gagner un jeu du PC.
+        '25':
+          t: Sur les heures de bureau
+          d: Gagner 25 parties aux jeux du PC.
+        '100':
+          t: No-life certifié
+          d: Gagner 100 parties aux jeux du PC.
+        '500':
+          t: Fusionné avec la chaise
+          d: Gagner 500 parties aux jeux du PC.
+      pclevels:
+        '7':
+          t: Touche-à-tout
+          d: Réussir 7 niveaux différents aux jeux du PC.
+        '14':
+          t: Gros cerveau
+          d: Réussir 14 niveaux différents.
+        '21':
+          t: Le cybercafé est à toi
+          d: Réussir les 21 niveaux des jeux du PC.
+      pcgame-mines:
+        '3':
+          t: Démineur de fosses septiques
+          d: Réussir les 3 niveaux sur le Démineur de bouses.
+      pcgame-lights:
+        '3':
+          t: Qui a laissé la lumière ?
+          d: Réussir les 3 niveaux sur Éteins-tout.
+      pcgame-ricochet:
+        '3':
+          t: Robot sous contrôle
+          d: Réussir les 3 niveaux sur Ricochet Robots.
+      pcgame-picross:
+        '3':
+          t: Artiste du quadrillage
+          d: Réussir les 3 niveaux sur le Picross.
+      pcgame-sokoban:
+        '3':
+          t: Cariste de l’année
+          d: Réussir les 3 niveaux sur le Pousse-bouse.
+      pcgame-sudoku:
+        '3':
+          t: Retraité avant l’âge
+          d: Réussir les 3 niveaux sur le Sudoku.
+      pcgame-chess:
+        '3':
+          t: Grand maître du PMU
+          d: Réussir les 3 niveaux sur les échecs.
+      minesfast:
+        '1':
+          t: Nez fin
+          d: Finir le Démineur en difficile en moins de 3 minutes.
+      note:
+        '1':
+          t: Cher journal
+          d: Créer un fichier texte sur le PC.
+        '10':
+          t: Romancier de cybercafé
+          d: Garder 10 fichiers texte sur le PC.
+      draw:
+        '1':
+          t: Barbouilleur
+          d: Enregistrer un dessin dans Paint.
+        '10':
+          t: Période brune
+          d: Garder 10 dessins sur le PC.
+      folder:
+        '5':
+          t: Rangé comme jamais
+          d: Créer 5 dossiers sur le PC.
+      wallpaper:
+        '1':
+          t: Comme à la maison
+          d: Changer le fond d’écran du PC.
+      trash:
+        '1':
+          t: Ni vu ni connu
+          d: Vider la corbeille.
+        '10':
+          t: Effaceur de preuves
+          d: Vider 10 fois la corbeille.
+      mail:
+        '5':
+          t: Boîte de réception
+          d: Lire 5 mails.
+        '16':
+          t: Zéro non-lu
+          d: Lire les 16 mails.
+      attach:
+        '1':
+          t: Pièce jointe pas si louche
+          d: Encaisser une pièce jointe de mail.
+      reply:
+        '1':
+          t: Vu et répondu
+          d: Répondre à un message sur Shlag Messenger.
+        '10':
+          t: Pipelette
+          d: Répondre à 10 conversations.
+        '25':
+          t: Confident du canton
+          d: Répondre à 25 conversations.
+      like:
+        '1':
+          t: Premier pouce
+          d: Aimer un post sur Touitère.
+        '15':
+          t: Fan sans discernement
+          d: Avoir 15 posts aimés sur Touitère.
+      listen:
+        '1':
+          t: Play
+          d: Écouter une musique sur Splotireichy.
+        '20':
+          t: Mélomane
+          d: Écouter 20 musiques différentes.
+        '50':
+          t: Oreille absolue
+          d: Écouter 50 musiques différentes.
+      playlist:
+        '1':
+          t: DJ de cybercafé
+          d: Créer une playlist.
+      splotsub:
+        '1':
+          t: Lu et approuvé (sans lire)
+          d: S’abonner à Splotireichy Premium.
+      splotquit:
+        '5':
+          t: Prisonnier de l’abonnement
+          d: Tenter 5 fois de se désabonner.
+      etrc:
+        '1':
+          t: Investisseur en herbe
+          d: Posséder un Étron Coin.
+        '100':
+          t: Portefeuille odorant
+          d: Posséder 100 Étron Coins.
+        '1000':
+          t: Baleine brune
+          d: Posséder 1000 Étron Coins.
+      etrcwin:
+        '1':
+          t: Loup de Wall Schlag
+          d: Vendre des Étron Coins avec une plus-value.
+        '25':
+          t: Délit d’initié
+          d: Réaliser 25 ventes gagnantes.
+      etrcloss:
+        '1':
+          t: Mains en carton
+          d: Vendre des Étron Coins à perte.
+      slip:
+        '1':
+          t: Derrière l’oignon
+          d: Faire un premier troc sur le marché d’Oignon.
+        '10':
+          t: Trafiquant de Shlagémons
+          d: Déposer 10 Shlagémon sur le Slip Road.
+      playtime:
+        '1':
+          t: Ça commence
+          d: Jouer 1 heure.
+        '10':
+          t: Accroché
+          d: Jouer 10 heures.
+        '50':
+          t: Tu devrais sortir
+          d: Jouer 50 heures.
+        '200':
+          t: L’herbe, tu connais ?
+          d: Jouer 200 heures.
+      plastered:
+        '5':
+          t: Complètement torché
+          d: Atteindre le niveau d’ivresse maximal.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

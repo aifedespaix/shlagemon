@@ -348,7 +348,7 @@ watch(() => store.unlockedList.length, store.markAllSeen)
                 {{ o.label }}
               </button>
             </div>
-            <div class="flex justify-between">
+            <div class="grid grid-cols-5 justify-items-center gap-1">
               <button
                 v-for="c in achievementCategories"
                 :key="c"

@@ -4,6 +4,7 @@ import type { ActivityState, EtronSignal, FiredTrigger } from '~/utils/etronTrig
 import { defineStore } from 'pinia'
 import { ETRON_DECISIONS, etronDecision } from '~/data/etronDecisions'
 import { etronEventKey } from '~/data/etronEvents'
+import { notifyAchievement } from '~/stores/achievements'
 import { roundPrice } from '~/utils/barRound'
 import {
   averageAfter,
@@ -247,6 +248,15 @@ export const useEtronStore = defineStore('etron', () => {
       return 0
     sync()
     const proceeds = proceedsFor(sold, price.value)
+    const paid = average.value * sold
+    if (proceeds !== paid) {
+      notifyAchievement({
+        type: 'tally',
+        key: proceeds > paid
+          ? 'etrcwin'
+          : 'etrcloss',
+      })
+    }
     shares.value -= sold
     if (!shares.value)
       average.value = 0

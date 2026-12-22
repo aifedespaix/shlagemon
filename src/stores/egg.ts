@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { baseShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { useEggPityStore } from '~/stores/eggPity'
 import { generateRarity } from '~/utils/dexFactory'
 import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
@@ -164,6 +165,7 @@ export const useEggStore = defineStore('egg', () => {
     notifiedReady.delete(egg.id)
     const base = hatchBase(egg)
     const rarity = clampRarity(egg.forcedRarity ?? egg.rarity)
+    notifyAchievement({ type: 'tally', key: 'hatch' })
     return dex.captureShlagemon(base, false, rarity, { source: 'egg' })
   }
 

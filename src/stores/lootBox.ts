@@ -5,6 +5,7 @@ import { savageZones } from '~/data/zones/savages'
 import { villageZones } from '~/data/zones/villages'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { dayKey } from '~/utils/dayKey'
 import { diamondsPerKing, dollarsPerWin, SHLAGPUR_PER_MINUTE } from '~/utils/lootEconomy'
 import { floorIndexes } from '~/utils/lootFloor'
@@ -180,6 +181,9 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     pending.value.splice(index, 1)
     pity.value = result.pity
     lastOpening.value = { tier: box.tier, gifts: result.gifts }
+    notifyAchievement({ type: 'tally', key: 'box' })
+    if (box.tier === 'legendary')
+      notifyAchievement({ type: 'tally', key: 'legendbox' })
     return result.gifts
   }
 
