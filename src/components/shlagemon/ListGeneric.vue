@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DexStatus } from '~/stores/dexFilter'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { allItems } from '~/data/items'
 import { allShlagemons } from '~/data/shlagemons'
@@ -151,6 +152,19 @@ function nameOf(mon: DexShlagemon) {
  * filtrage de la liste attend une courte pause de frappe. Effacer est immédiat.
  */
 const SEARCH_DELAY_MS = 150
+/**
+ * Dossier actif. Shlagédex : réglage persistant du store. Sélecteurs/modales :
+ * état local, « Tous » par défaut (on y choisit souvent un Terminé).
+ */
+const localStatus = ref<DexStatus>('all')
+const statusFilter = computed<DexStatus>({
+  get: () => props.externalControls ? filter.status : localStatus.value,
+  set: (v) => {
+    if (props.externalControls)
+      filter.status = v
+    else localStatus.value = v
+  },
+})
 const rawQuery = computed(() => normalize(filter.search.trim()))
 const delayedQuery = refDebounced(rawQuery, SEARCH_DELAY_MS)
 const query = computed(() => rawQuery.value ? delayedQuery.value : '')
@@ -163,7 +177,7 @@ const sortedMons = computed(() => {
   void locale?.value
   const hidden = new Set(props.hiddenIds)
   // Dossier Terminés / En cours : seulement dans le Shlagédex (les sélecteurs voient tout).
-  const status = props.externalControls ? filter.status : 'all'
+  const status = statusFilter.value
   const sorted: DexShlagemon[] = (hidden.size || status !== 'all')
     ? dex.shlagemons.filter(m => !hidden.has(m.id) && (status === 'all' || (status === 'fav'
         ? !!m.favorite
@@ -372,7 +386,6 @@ watch(
             <slot name="header-extra" />
           </template>
         </UiListToolbar>
-        <ShlagemonFinishedFilter v-if="props.externalControls" />
         <div v-else class="min-w-0 flex flex-wrap items-center gap-1 sm:flex-nowrap">
           <div class="min-w-0 w-full sm:w-auto sm:flex-1">
             <UiSearchInput
@@ -383,6 +396,10 @@ watch(
           </div>
           <slot name="header-extra" />
         </div>
+        <ShlagemonFinishedFilter
+          v-model="statusFilter"
+          :manage="props.externalControls"
+        />
       </div>
     </template>
 
@@ -428,9 +445,9 @@ watch(
         class="my-auto flex flex-col items-center gap-2 py-8 text-center text-sm opacity-70"
         role="status"
       >
-        <template v-if="props.externalControls && filter.status !== 'all' && !query && dex.shlagemons.length">
-          {{ filter.status === 'open' ? t('components.shlagemon.ListGeneric.allFinished') : t('components.shlagemon.ListGeneric.noneFinished') }}
-          <UiButton size="sm" variant="outline" @click="filter.status = 'all'">
+        <template v-if="statusFilter !== 'all' && !query && dex.shlagemons.length">
+          {{ statusFilter === 'open' ? t('components.shlagemon.ListGeneric.allFinished') : t('components.shlagemon.ListGeneric.noneFinished') }}
+          <UiButton size="sm" variant="outline" @click="statusFilter = 'all'">
             {{ t('components.shlagemon.ListGeneric.showAll') }}
           </UiButton>
         </template>
