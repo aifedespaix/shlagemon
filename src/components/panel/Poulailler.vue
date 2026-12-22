@@ -258,16 +258,17 @@ function tapEgg(slot: NonNullable<(typeof slots.value)[number]>): void {
   }
   vibrate([40, 30, 60, 30, 120])
   audio.playSynthSfx('lootBurst')
-  delete taps[id]
-  if (reducedMotion.value || eggs.mergeTarget(id)) {
+  if (reducedMotion.value) {
+    delete taps[id]
     hatch(id)
     return
   }
   bursting.value = id
   setTimeout(() => {
     bursting.value = null
+    delete taps[id]
     hatch(id)
-  }, 420)
+  }, 450)
 }
 
 function hatchAll(): void {
