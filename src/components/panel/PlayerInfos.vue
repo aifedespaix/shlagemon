@@ -20,6 +20,7 @@ function exact(currency: 'shlagidolar' | 'shlagidiamond' | 'shlagpur', amount: n
 const currentBallCount = computed(() => ballStore.current
   ? inventory.items[ballStore.current] ?? 0
   : 0)
+const quests = useQuests()
 </script>
 
 <template>
@@ -30,7 +31,10 @@ const currentBallCount = computed(() => ballStore.current
       : 'w-full justify-around gap-3 rounded bg-white p-1 text-xs dark:bg-gray-900 sm:text-sm'"
   >
     <span v-if="player.pseudo" class="min-w-0 items-center gap-1 font-bold" :class="compact ? 'hidden lg:flex' : 'flex'">
-      {{ player.pseudo }}
+      <span class="flex flex-col leading-tight">
+        {{ player.pseudo }}
+        <span v-if="quests.store.activeTitle && !compact" class="text-[10px] font-normal opacity-70">{{ t(`data.quests.titles.${quests.store.activeTitle}`) }}</span>
+      </span>
       <div
         v-if="disease.active"
         v-tooltip="t('components.panel.PlayerInfos.sick', { n: disease.remaining })"

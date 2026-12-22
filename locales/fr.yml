@@ -1094,7 +1094,7 @@ components:
   layout:
     GameGrid:
       inventory: Inventaire
-      achievements: Succès
+      achievements: Quêtes et succès
       zones: Zones
       dex: Shlagédex
       expand: 'Agrandir : {panel}'
@@ -1134,13 +1134,13 @@ components:
       dex: Shlagédex
     MobileMenu:
       nav: Barre de navigation principale
-      achievements: Succès
+      achievements: Quêtes et succès
       dex: Shlagédex
       inventory: Inventaire
       zones: Carte / Zones
       home: Accueil / Jeu
       short:
-        achievements: Succès
+        achievements: Quêtes
         dex: Dex
         inventory: Sac
         zones: Carte
@@ -4176,6 +4176,7 @@ components:
       village: Village terminé
       casino: Casino de Paume
       slip-road: Colis anonyme
+      quest: Quête
     tier:
       normal: Boîte normale
       rare: Boîte rare
@@ -5352,6 +5353,41 @@ components:
       scratch: On gratte les croûtes…
       dust: Dépoussiérage des Ballbriques…
       haggle: Négociation avec Caillou…
+  quest:
+    Panel:
+      tabs:
+        label: Quêtes et succès
+        quests: Quêtes
+        achievements: Succès
+      go: Y aller
+      claim: Récupérer
+      claimAll: Tout récupérer ({n})
+      claimed: '{n} récompense reçue. | {n} récompenses reçues.'
+      toClaim: '{n} récompense à prendre | {n} récompenses à prendre'
+      catchUp: '{n} objectif déjà fait, validé. | {n} objectifs déjà faits, validés.'
+      allDone: Toutes les quêtes sont faites.
+      done: Fait.
+      optional: facultatif
+      balls: balls
+      title: Titre affiché
+      noTitle: Aucun titre
+      main: Quête principale
+      followed: Secondaires
+      followHint: Trois au plus. Choisis-en dans les listes en dessous.
+      follow: Suivre
+      unfollow: Ne plus suivre
+      books: Carnets de zone ({done}/{total})
+      discoveries: Découvertes ({done}/{total})
+      path: Tout le parcours
+      stamps:
+        species: Toutes les espèces ({n}/{total})
+        king: Battre le roi
+        rarity: Une espèce de la zone à 100 de rareté
+      headline: La Une
+      arc:
+        title: Ondéjeune, « Le petit déj »
+        caillou: Croire Caillou
+        ondejeune: Croire Ondéjeune
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -9034,6 +9070,130 @@ data:
         stars: '5'
         when: il y a 1 j
         text: Vingt-cinq œufs, un coffre. Le poulailler en a pleuré.
+  quests:
+    step:
+      king: 'Battre le roi : {zone}'
+      visit: Aller à {zone}
+      arena20: "Gagner le badge : capture jusqu'au niveau 39"
+      arena40: 'Gagner le badge : niveau 59 et Multi-EXP'
+      arena60: "Gagner le badge : capture jusqu'au niveau 79"
+      arena80: "Gagner le badge : capture jusqu'au niveau 99"
+      breed: Lancer un élevage
+      dojo: Entraîner un Shlagémon au dojo
+      implant: Poser un premier implant
+      lab: Ouvrir le laboratoire
+      legends: Capturer les six légendaires
+      fulldex: Compléter le Shlagédex
+      croa: Capturer un Shlagémon de rareté 200 pour le Croa de l'espace
+      belt: 'Monter un premier 200 / 200 : la ceinture'
+      resistance: Atteindre le premier palier de la Résistance
+    chapter:
+      gland:
+        title: Le gland ne tombe jamais loin
+        note: "Ta mission : bats le roi. Lequel ? C'était noté. Sur un sandwich. Très bon, le sandwich."
+      couillasses:
+        title: Avoir les Couillasses
+        note: "J'ai écrit la suite sur ma blouse. La blouse est au sale. Disons : un badge, ça fait sérieux."
+      ruisselle:
+        title: Ça ruisselle à Paumé du cul
+        note: Bon élève. Il me reste une tache de café à la place de ton objectif. Vise le badge, au hasard.
+      maree:
+        title: La mer monte, la fiente aussi
+        note: 'Page trouée. Je lis : « … roi … fiente … ne pas respirer ». Ça me paraît clair.'
+      reproduction:
+        title: Reproduction assistée (sur fonds publics)
+        note: Fais des petits. Enfin, eux. Les subventions sont déjà dépensées, donc dépêche-toi.
+      mur:
+        title: Le Grand Mur, facture jointe
+        note: Avance. On n'arrête pas les gens avec un mur. On les facture. C'est pas moi qui dis ça. Enfin si.
+      dernier-verre:
+        title: Le Dernier Verre et les pièces détachées
+        note: Ils me regardent bizarrement au bar. « Eux ». Peu importe. Continue jusqu'au cratère.
+      six-cases:
+        title: Six cases vides et un prof qui a faim
+        note: Il manque des Shlagémons. Il manque aussi mon déjeuner. L'un des deux est ton problème.
+      fache:
+        title: Ça fâche dans l'espace
+        note: Je ne suis pas fâché. JE NE SUIS PAS FÂCHÉ. Bon. Ramène-moi du solide.
+    discovery:
+      rest:
+        title: Faire dormir un Shlagémon à l'auberge
+        react: 'Ondéjeune : « Il ronfle. Grave. Le petit déj est pas compris. »'
+      emmosuce:
+        title: Donner un objet à Émmosüce
+        react: Un carton de plus dans la file. Personne ne vérifie ce qu'il y a dedans.
+      pcgame:
+        title: Gagner à un jeu du cybercafé
+        react: Le patron note ton score sur un ticket de PMU.
+      mail:
+        title: Lire un mail au cybercafé
+        react: Tu as gagné 4 000 000 €. Envoie juste 50 € de frais.
+      reply:
+        title: Répondre sur Shlag Messenger
+        react: Vu à 14 h 02. Il n'y aura pas de suite.
+      couch:
+        title: Poser un Shlagémon sur le canapé de Caillou
+        react: "Caillou : « S'il perd des poils, je les garde. »"
+      minigame:
+        title: Gagner un mini-jeu de village
+        react: Le village entier applaudit. Ils sont trois.
+      casino:
+        title: Miser au casino
+        react: "Balkanusse : « Ce casino n'est pas à moi. Merci de ta visite chez moi. »"
+      egg:
+        title: Faire éclore un œuf
+        react: C'est un Shlagémon. Les analyses du père sont en cours.
+      multiexp:
+        title: Brancher un Shlagémon au Multi-EXP
+        react: 'Merdant : « Il apprend sans rien faire. Comme un héritier. »'
+      expedition:
+        title: Envoyer une expédition au laboratoire
+        react: Ils sont revenus avec un caillou et une note de frais.
+      etrc:
+        title: Acheter de l'ETRC à la bourse
+        react: "Étron Muscle : « Ça va sur Mars. L'an prochain. »"
+    unes:
+      plaine-kekette: "Le roi de la Plaine nie avoir été battu : « J'étais en pause déjeuner »"
+      bois-de-bouffon: 'Bois des Bouffons : le roi porte plainte contre son propre grelot'
+      chemin-du-slip: 'Chemin du Slip : un élastique lâche, le gouvernement aussi'
+      ravin-fesse-molle: "Ravin : le roi dément toute mollesse et s'enfonce"
+      precipice-nanard: Le Vieux Nanard réclame sa retraite à 45 ans, pour lui seul
+      marais-moudugenou: "Marais : l'assèchement confié au cousin du maire, qui a un seau"
+      forteresse-petmoalfiak: 'Forteresse : la porte blindée était ouverte depuis 1998'
+      route-du-nawak: 'Route du Nawak : un référendum donne 112 % de oui'
+      mont-dracatombe: 'Mont Cul : ascension annulée pour raisons évidentes'
+      catacombes-merdifientes: 'Catacombes : on y retrouve les promesses de campagne'
+      route-aguicheuse: 'Route Aguicheuse : le péage ne tient aucune de ses promesses'
+      vallee-des-chieurs: 'Vallée des Chieurs : pétition contre les pétitions'
+      trou-du-bide: "Trou du Bide : le budget disparu s'y trouvait, il a été mangé"
+      lac-aux-relous: 'Lac aux Relous : un riverain explique les choses depuis mardi'
+      zone-giga-zob: 'Giga Zob : « La taille ne compte pas », assure le ministre, inquiet'
+      route-so-dom: "Route So'Dom : travaux financés deux fois, faits zéro"
+      mont-kouillasse: 'Mont Kouillasse : deux sommets, un seul élu pour les deux'
+      paturage-crado: 'Pâturage Crado : les vaches demandent le changement de préfet'
+      canyon-a-la-derp: "Canyon : l'écho reprend la parole du gouvernement, en moins creux"
+      cratere-des-legends: 'Cratère : les Légends exigent une étoile sur le trottoir'
+    arc:
+      '1':
+        title: Faire dormir un Shlagémon Au Veau Couché
+        line: « Couche tes bêtes chez moi et demain je te paie le petit déj. Grave. Demain. Comme hier. »
+      '2':
+        title: Acheter n'importe quoi en boutique, « en attendant »
+        line: « Avant le petit déj il faut des croissants. Toi tu fais les courses, moi je surveille le lit. »
+      '3':
+        title: 'Les croissants ont disparu : choisir son camp'
+        line: Caillou a des miettes dans les cheveux qu'il n'a pas. Ondéjeune dit qu'il a tout mangé.
+      '4':
+        title: Revenir aux Veaux du Gland un autre jour
+        line: "« Demain je te le paie. Pas aujourd'hui : aujourd'hui c'est pas demain. »"
+      after:
+        caillou: "Caillou : « Merci frérot. J'ai rien mangé. Enfin, pas tout. » Elle paie : une miette."
+        ondejeune: "Ondéjeune : « Enfin quelqu'un de sérieux. » Elle paie : une miette."
+    titles:
+      books3: Fouille-gadoue
+      books10: Huissier de zone
+      books20: Cadastre vivant
+      ondejeune: Invité à demain
 layouts:
   NotFound:
     not-found: Page introuvable

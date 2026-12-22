@@ -27,7 +27,7 @@ export const useUIStore = defineStore('ui', () => {
   )
   const isInventoryVisible = computed(() => inventory.list.length > 0)
   const isShlagedexVisible = computed(() => shlagedex.shlagemons.length > 0)
-  const isAchievementVisible = computed(() => achievements.hasAny)
+  const isAchievementVisible = computed(() => achievements.hasAny || shlagedex.shlagemons.length > 0)
 
   /** Whether travelling is worth it: at least two zones are open. */
   const displayZonePanel = computed(() => isShlagedexVisible.value && accessibleZones.value.length >= 2)

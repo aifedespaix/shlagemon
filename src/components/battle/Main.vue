@@ -232,6 +232,7 @@ function onCapture() {
       <template #header>
         <ZoneHeader v-if="!ui.isMobile" />
         <ZoneInfoBand />
+        <QuestTracker />
       </template>
       <BattleFightKingButton />
     </BattleRound>

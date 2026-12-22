@@ -23,8 +23,9 @@ const newDexCount = computed(() => shlagedex.newCount)
 
 const menuDisabled = computed(() => dialog.isDialogVisible || panel.current === 'arena')
 const dexDisabled = computed(() => menuDisabled.value || shlagedex.shlagemons.length === 0)
-const achievementsDisabled = computed(() => menuDisabled.value || !achievements.hasAny)
-const hasNewAchievements = computed(() => achievements.hasNewUnlocked)
+const achievementsDisabled = computed(() => menuDisabled.value || (!achievements.hasAny && shlagedex.shlagemons.length === 0))
+const quests = useQuests()
+const hasNewAchievements = computed(() => achievements.hasNewUnlocked || quests.claimable.value.length > 0)
 const inventoryDisabled = computed(() =>
   menuDisabled.value || inventory.list.length === 0 || arena.inBattle || lockStore.isInventoryLocked,
 )

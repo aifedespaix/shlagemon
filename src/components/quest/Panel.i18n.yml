@@ -1,0 +1,68 @@
+fr:
+  tabs:
+    label: Quêtes et succès
+    quests: Quêtes
+    achievements: Succès
+  go: Y aller
+  claim: Récupérer
+  claimAll: Tout récupérer ({n})
+  claimed: '{n} récompense reçue. | {n} récompenses reçues.'
+  toClaim: '{n} récompense à prendre | {n} récompenses à prendre'
+  catchUp: '{n} objectif déjà fait, validé. | {n} objectifs déjà faits, validés.'
+  allDone: Toutes les quêtes sont faites.
+  done: Fait.
+  optional: facultatif
+  balls: balls
+  title: Titre affiché
+  noTitle: Aucun titre
+  main: Quête principale
+  followed: Secondaires
+  followHint: Trois au plus. Choisis-en dans les listes en dessous.
+  follow: Suivre
+  unfollow: Ne plus suivre
+  books: Carnets de zone ({done}/{total})
+  discoveries: Découvertes ({done}/{total})
+  path: Tout le parcours
+  stamps:
+    species: Toutes les espèces ({n}/{total})
+    king: Battre le roi
+    rarity: Une espèce de la zone à 100 de rareté
+  headline: La Une
+  arc:
+    title: Ondéjeune, « Le petit déj »
+    caillou: Croire Caillou
+    ondejeune: Croire Ondéjeune
+en:
+  tabs:
+    label: Quests and achievements
+    quests: Quests
+    achievements: Achievements
+  go: Go there
+  claim: Claim
+  claimAll: Claim all ({n})
+  claimed: '{n} reward received. | {n} rewards received.'
+  toClaim: '{n} reward to claim | {n} rewards to claim'
+  catchUp: '{n} goal already done, checked off. | {n} goals already done, checked off.'
+  allDone: Every quest is done.
+  done: Done.
+  optional: optional
+  balls: balls
+  title: Displayed title
+  noTitle: No title
+  main: Main quest
+  followed: Side quests
+  followHint: Three at most. Pick them in the lists below.
+  follow: Follow
+  unfollow: Unfollow
+  books: Zone logbooks ({done}/{total})
+  discoveries: Discoveries ({done}/{total})
+  path: The whole path
+  stamps:
+    species: Every species ({n}/{total})
+    king: Beat the king
+    rarity: One species from the zone at rarity 100
+  headline: Front page
+  arc:
+    title: 'Ondéjeune, "Breakfast"'
+    caillou: Believe Caillou
+    ondejeune: Believe Ondéjeune

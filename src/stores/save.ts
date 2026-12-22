@@ -51,6 +51,7 @@ const PERSISTED_STORE_GETTERS = {
   player: usePlayerStore,
   playtime: usePlaytimeStore,
   potionInfo: usePotionInfoStore,
+  quests: useQuestsStore,
   resistance: useResistanceStore,
   shlagedex: useShlagedexStore,
   shopFilter: useShopFilterStore,

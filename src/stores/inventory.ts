@@ -122,6 +122,7 @@ export const useInventoryStore = defineStore('inventory', () => {
       game.addShlagidolar(-cost)
     }
     add(id, qty)
+    useQuestsStore().note('buy')
     return true
   }
 

@@ -1,6 +1,6 @@
 fr:
   nav: Barre de navigation principale
-  achievements: Succès
+  achievements: Quêtes et succès
   dex: Shlagédex
   inventory: Inventaire
   zones: Carte / Zones
@@ -22,14 +22,14 @@ fr:
     village: Village
     game: Jeu
   short:
-    achievements: Succès
+    achievements: Quêtes
     dex: Dex
     inventory: Sac
     zones: Carte
     notifications: Notifs
 en:
   nav: Main navigation bar
-  achievements: Achievements
+  achievements: Quests and achievements
   dex: Shlagedex
   inventory: Inventory
   zones: Map / Zones
@@ -51,7 +51,7 @@ en:
     village: Village
     game: Game
   short:
-    achievements: Trophies
+    achievements: Quests
     dex: Dex
     inventory: Bag
     zones: Map

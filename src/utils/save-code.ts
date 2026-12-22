@@ -45,6 +45,7 @@ export const PERSISTED_STORE_KEYS = [
   'player',
   'playtime',
   'potionInfo',
+  'quests',
   'resistance',
   'shlagedex',
   'shopFilter',
@@ -140,6 +141,10 @@ export function collectSave(): GameSave {
 }
 
 export function applySave(save: GameSave): void {
+  // Une sauvegarde d'avant les quêtes ne doit pas hériter de celles en cours :
+  // elles seront relues depuis la partie importée.
+  if (!('quests' in save))
+    useStorage<string | null>('quests', null, undefined, { flush: 'sync' }).value = null
   for (const [key, value] of Object.entries(save) as [PersistedStoreId, unknown][]) {
     useStorage<string | null>(key, null, undefined, {
       serializer: StorageSerializers.string,

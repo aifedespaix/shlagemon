@@ -152,6 +152,7 @@ function leaveVillage() {
   >
     <!-- Desktop: same header as the fight. Mobile: the zone bar at the bottom, like in the fight. -->
     <ZoneHeader v-if="!ui.isMobile" />
+    <QuestTracker />
     <div
       v-if="showVillagesOnMap"
       class="relative w-full flex-1 overflow-hidden"

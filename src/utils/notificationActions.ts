@@ -4,7 +4,7 @@ import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 
 /** Point of interest a notification can send the player to. */
-export type NotificationPoi = 'poulailler' | 'breeding' | 'dojo' | 'factory' | 'arena' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch'
+export type NotificationPoi = 'poulailler' | 'breeding' | 'dojo' | 'factory' | 'arena' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch' | 'emmosuce' | 'casino' | 'minigame'
 
 /** First village holding a point of interest of the given type. */
 export function villageWithPoi(poi: NotificationPoi): VillageZone | undefined {

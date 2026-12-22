@@ -1,6 +1,6 @@
 fr:
   inventory: Inventaire
-  achievements: Succès
+  achievements: Quêtes et succès
   zones: Zones
   dex: Shlagédex
   expand: 'Agrandir : {panel}'
@@ -14,7 +14,7 @@ fr:
   dexCountHint: Voir les Shlagémons manquants
 en:
   inventory: Inventory
-  achievements: Achievements
+  achievements: Quests and achievements
   zones: Zones
   dex: Shlagedex
   expand: 'Expand: {panel}'

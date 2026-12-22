@@ -8,6 +8,7 @@ fr:
   event: Évènement
   laboratory: Laboratoire
   village: Village terminé
+  quest: Quête
   casino: Casino de Paume
   slip-road: Colis anonyme
   debug: Mode développeur
@@ -21,6 +22,7 @@ en:
   event: Event
   laboratory: Laboratory
   village: Village completed
+  quest: Quest
   casino: Paume Casino
   slip-road: Anonymous parcel
   debug: Developer mode

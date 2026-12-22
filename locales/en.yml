@@ -1087,7 +1087,7 @@ components:
   layout:
     GameGrid:
       inventory: Inventory
-      achievements: Achievements
+      achievements: Quests and achievements
       zones: Zones
       dex: Shlagedex
       expand: 'Expand: {panel}'
@@ -1127,13 +1127,13 @@ components:
       dex: Shlagedex
     MobileMenu:
       nav: Main navigation bar
-      achievements: Achievements
+      achievements: Quests and achievements
       dex: Shlagedex
       inventory: Inventory
       zones: Map / Zones
       home: Home / Game
       short:
-        achievements: Trophies
+        achievements: Quests
         dex: Dex
         inventory: Bag
         zones: Map
@@ -4169,6 +4169,7 @@ components:
       village: Village completed
       casino: Paume Casino
       slip-road: Anonymous parcel
+      quest: Quest
     tier:
       normal: Normal box
       rare: Rare box
@@ -5345,6 +5346,41 @@ components:
       scratch: Scratching the scabs…
       dust: Dusting off the Ballbricks…
       haggle: Haggling with Caillou…
+  quest:
+    Panel:
+      tabs:
+        label: Quests and achievements
+        quests: Quests
+        achievements: Achievements
+      go: Go there
+      claim: Claim
+      claimAll: Claim all ({n})
+      claimed: '{n} reward received. | {n} rewards received.'
+      toClaim: '{n} reward to claim | {n} rewards to claim'
+      catchUp: '{n} goal already done, checked off. | {n} goals already done, checked off.'
+      allDone: Every quest is done.
+      done: Done.
+      optional: optional
+      balls: balls
+      title: Displayed title
+      noTitle: No title
+      main: Main quest
+      followed: Side quests
+      followHint: Three at most. Pick them in the lists below.
+      follow: Follow
+      unfollow: Unfollow
+      books: Zone logbooks ({done}/{total})
+      discoveries: Discoveries ({done}/{total})
+      path: The whole path
+      stamps:
+        species: Every species ({n}/{total})
+        king: Beat the king
+        rarity: One species from the zone at rarity 100
+      headline: Front page
+      arc:
+        title: Ondéjeune, "Breakfast"
+        caillou: Believe Caillou
+        ondejeune: Believe Ondéjeune
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9034,6 +9070,130 @@ data:
         stars: '5'
         when: 1 d ago
         text: Twenty-five eggs, one chest. The henhouse cried.
+  quests:
+    step:
+      king: 'Beat the king: {zone}'
+      visit: Go to {zone}
+      arena20: 'Win the badge: capture up to level 39'
+      arena40: 'Win the badge: level 59 and Multi-EXP'
+      arena60: 'Win the badge: capture up to level 79'
+      arena80: 'Win the badge: capture up to level 99'
+      breed: Start a breeding
+      dojo: Train a Shlagémon at the dojo
+      implant: Install a first implant
+      lab: Open the laboratory
+      legends: Capture the six legendaries
+      fulldex: Complete the Shlagédex
+      croa: Capture a rarity 200 Shlagémon for the Space Croa
+      belt: 'Raise a first 200 / 200: the belt'
+      resistance: Reach the first Resistance milestone
+    chapter:
+      gland:
+        title: The acorn never falls far
+        note: 'Your mission: beat the king. Which one? I wrote it down. On a sandwich. Great sandwich.'
+      couillasses:
+        title: Grow a pair
+        note: 'I wrote the rest on my lab coat. The coat is in the wash. Say: a badge looks serious.'
+      ruisselle:
+        title: Trickle-down in Butt-end Village
+        note: Good student. There's a coffee stain where your goal was. Go for the badge, at random.
+      maree:
+        title: The tide rises, so does the droppings level
+        note: "Page with a hole. It reads: '… king … droppings … do not breathe'. Seems clear."
+      reproduction:
+        title: Assisted reproduction (publicly funded)
+        note: Make babies. Well, them. The grants are already spent, so hurry up.
+      mur:
+        title: The Great Wall, invoice attached
+        note: Keep going. You don't stop people with a wall. You bill them. Not my words. Well, yes.
+      dernier-verre:
+        title: The Last Drink and spare parts
+        note: They look at me funny at the bar. 'Them'. Never mind. Keep going to the crater.
+      six-cases:
+        title: Six empty slots and a hungry professor
+        note: Shlagémons are missing. So is my lunch. One of the two is your problem.
+      fache:
+        title: Getting mad in space
+        note: I'm not mad. I AM NOT MAD. Right. Bring me something solid.
+    discovery:
+      rest:
+        title: Let a Shlagémon sleep at the inn
+        react: "Ondéjeune: 'It snores. Seriously. Breakfast not included.'"
+      emmosuce:
+        title: Donate an item to Émmosüce
+        react: One more box in the queue. Nobody checks what's inside.
+      pcgame:
+        title: Win a cybercafé game
+        react: The owner writes your score on a betting slip.
+      mail:
+        title: Read a mail at the cybercafé
+        react: You won €4,000,000. Just send €50 in fees.
+      reply:
+        title: Answer on Shlag Messenger
+        react: Seen at 2:02 pm. There will be no follow-up.
+      couch:
+        title: Put a Shlagémon on Caillou's couch
+        react: "Caillou: 'If it sheds, I'm keeping the hair.'"
+      minigame:
+        title: Win a village minigame
+        react: The whole village cheers. All three of them.
+      casino:
+        title: Place a bet at the casino
+        react: "Balkanusse: 'This casino isn't mine. Thanks for visiting my place.'"
+      egg:
+        title: Hatch an egg
+        react: It's a Shlagémon. The paternity test is pending.
+      multiexp:
+        title: Plug a Shlagémon into the Multi-EXP
+        react: "Merdant: 'Learns without doing anything. Like an heir.'"
+      expedition:
+        title: Send an expedition from the laboratory
+        react: They came back with a pebble and an expense claim.
+      etrc:
+        title: Buy some ETRC on the market
+        react: "Étron Muscle: 'It's going to Mars. Next year.'"
+    unes:
+      plaine-kekette: "Plains king denies defeat: 'I was on my lunch break'"
+      bois-de-bouffon: 'Jester Woods: king sues his own bell'
+      chemin-du-slip: 'Underwear Trail: an elastic gives way, so does the government'
+      ravin-fesse-molle: 'Ravine: king denies any softness and sinks'
+      precipice-nanard: Old geezer demands retirement at 45, for himself only
+      marais-moudugenou: Swamp drainage awarded to the mayor's cousin, who owns a bucket
+      forteresse-petmoalfiak: 'Fortress: the armoured door had been open since 1998'
+      route-du-nawak: 'Nonsense Road: referendum returns 112% yes'
+      mont-dracatombe: 'Mount Butt: climb cancelled for obvious reasons'
+      catacombes-merdifientes: 'Catacombs: campaign promises found inside'
+      route-aguicheuse: 'Teasy Road: the toll delivers on none of its promises'
+      vallee-des-chieurs: 'Valley of Whiners: petition against petitions'
+      trou-du-bide: 'Gut Hole: missing budget found there, already eaten'
+      lac-aux-relous: 'Pain Lake: a local has been explaining things since Tuesday'
+      zone-giga-zob: "Giga Zone: 'Size doesn't matter', says worried minister"
+      route-so-dom: "So'Dom Road: works funded twice, done zero times"
+      mont-kouillasse: 'Mount Ballsack: two peaks, one official for both'
+      paturage-crado: 'Filthy Pasture: cows demand a new prefect'
+      canyon-a-la-derp: 'Canyon: echo repeats government line, less hollow'
+      cratere-des-legends: 'Crater: the Legends demand a star on the pavement'
+    arc:
+      '1':
+        title: Let a Shlagémon sleep at the inn
+        line: "'Leave your beasts at mine and tomorrow breakfast's on me. Seriously. Tomorrow. Like yesterday.'"
+      '2':
+        title: Buy anything at a shop, 'while you wait'
+        line: "'Breakfast needs croissants. You shop, I'll watch the bed.'"
+      '3':
+        title: 'The croissants vanished: pick a side'
+        line: Caillou has crumbs in the hair he doesn't have. Ondéjeune says he ate the lot.
+      '4':
+        title: Come back to the village another day
+        line: "'I'll pay tomorrow. Not today: today isn't tomorrow.'"
+      after:
+        caillou: "Caillou: 'Thanks bro. I ate nothing. Well, not everything.' She pays: one crumb."
+        ondejeune: "Ondéjeune: 'Finally someone serious.' She pays: one crumb."
+    titles:
+      books3: Mud rummager
+      books10: Zone bailiff
+      books20: Walking land registry
+      ondejeune: Invited to tomorrow
 layouts:
   NotFound:
     not-found: Page not found

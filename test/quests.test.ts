@@ -1,0 +1,93 @@
+import type { QuestFacts } from '../src/utils/quests'
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { arcSteps, questChapters, savageQuestZones, zoneBooks } from '../src/data/quests'
+import { useQuestsStore } from '../src/stores/quests'
+import { chapterComplete, currentStep, ownsSpecies, satisfiedQuests, speciesFamily, visibleChapters } from '../src/utils/quests'
+import { applySave } from '../src/utils/save-code'
+
+function facts(over: Partial<QuestFacts> = {}): QuestFacts {
+  return {
+    kings: {},
+    badges: {},
+    currentZone: 'plaine-kekette',
+    owned: {},
+    labUnlocked: false,
+    anomaly: false,
+    croa: false,
+    belt: false,
+    resistance: false,
+    tallies: {},
+    implants: 0,
+    donated: 0,
+    wagered: 0,
+    pcWins: 0,
+    minigameWins: 0,
+    mails: 0,
+    replies: 0,
+    expeditions: 0,
+    shares: 0,
+    multiExp: false,
+    ...over,
+  }
+}
+
+describe('quests', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('covers the twenty kings once, in order', () => {
+    const kings = questChapters.flatMap(c => c.steps).filter(s => s.id.startsWith('king:'))
+    expect(kings.map(s => s.id)).toEqual(savageQuestZones.map(z => `king:${z.id}`))
+    expect(kings).toHaveLength(20)
+  })
+
+  it('validates nothing on a new game', () => {
+    expect(satisfiedQuests(facts())).toEqual([])
+  })
+
+  it('keeps a zone species once it has evolved', () => {
+    const species = zoneBooks.flatMap(b => b.species).find(id => speciesFamily(id).length > 1)!
+    const evolved = speciesFamily(species)[1]
+    expect(ownsSpecies({ [evolved]: 1 }, species)).toBe(true)
+  })
+
+  it('hides the anomaly chapter and its steps before the anomaly', () => {
+    expect(visibleChapters(false).some(c => c.anomaly)).toBe(false)
+    expect(satisfiedQuests(facts({ croa: true, belt: true }))).not.toContain('croa')
+  })
+
+  it('does not let an optional step block a chapter', () => {
+    const chapter = questChapters[0]
+    const done = Object.fromEntries(chapter.steps.filter(s => !s.optional).map(s => [s.id, true]))
+    expect(chapterComplete(chapter, done)).toBe(true)
+  })
+
+  it('puts the badge first when the capture cap is reached', () => {
+    const done = Object.fromEntries(savageQuestZones.slice(0, 8).map(z => [`king:${z.id}`, true]))
+    expect(currentStep(done, false, { level: 40, limit: 19 })?.step.id).toBe('badge:arena20')
+    expect(currentStep({}, false, { level: 3, limit: 19 })?.step.id).toBe('king:plaine-kekette')
+  })
+
+  it('records once and runs the arc in order', () => {
+    const store = useQuestsStore()
+    expect(store.record(['lab', 'lab'])).toContain('lab')
+    expect(store.record(['lab'])).toEqual([])
+    store.note('buy')
+    expect(store.done[arcSteps[1]]).toBeUndefined()
+    store.note('rest')
+    store.note('buy')
+    store.chooseArcSide('caillou', '2026-12-22')
+    expect(store.done[arcSteps[2]]).toBe(true)
+    store.reset()
+    expect(store.done).toEqual({})
+    expect(store.initialised).toBe(false)
+  })
+
+  it('drops the current quests when an older save is imported', () => {
+    window.localStorage.setItem('quests', '{"initialised":true}')
+    applySave({ game: {} })
+    expect(window.localStorage.getItem('quests')).toBeNull()
+  })
+})

@@ -4,9 +4,9 @@ import type { BadgeColor } from '~/type/badge'
 import type { LayoutPanelId, LayoutScene, PanelPlacement, ToolPanelId } from '~/type/layout'
 import type { SidebarTool } from '~/utils/sidebarLayout'
 import NotificationPanel from '~/components/notification/Panel.vue'
-import PanelAchievements from '~/components/panel/Achievements.vue'
 import PanelInventory from '~/components/panel/Inventory.vue'
 import PanelMap from '~/components/panel/Map.vue'
+import PanelQuestHub from '~/components/panel/QuestHub.vue'
 import PanelShlagedex from '~/components/panel/Shlagedex.vue'
 import ShlagemonDetailModal from '~/components/shlagemon/DetailModal.vue'
 import { useSwipeHandle } from '~/composables/useSwipeHandle'
@@ -30,6 +30,7 @@ const lockStore = useFeatureLockStore()
 const boostModal = useBoostModalStore()
 const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
+const quests = useQuests()
 const usage = useItemUsageStore()
 const resistance = useResistanceStore()
 const croaModal = useCroaModal()
@@ -172,7 +173,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
   },
   achievements: {
     title: t('components.layout.GameGrid.achievements'),
-    component: PanelAchievements,
+    component: PanelQuestHub,
     locked: lockStore.areAchievementsLocked,
     badge: 0,
     badgeColor: 'primary',
@@ -611,6 +612,8 @@ useEventListener('keydown', (event) => {
   else if (key === 'n' && rightPanels.value.length)
     notifications.toggleFold()
 })
+// Après le montage : toutes les sauvegardes sont relues, rien n'est accordé à tort.
+onMounted(quests.start)
 </script>
 
 <template>

@@ -20,6 +20,7 @@ declare global {
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
+  const MAX_FOLLOWED: typeof import('./stores/quests').MAX_FOLLOWED
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MON_ITEM_GROUPS: typeof import('./composables/useMonItems').MON_ITEM_GROUPS
   const MOTION_INVITE_CAPTURES: typeof import('./stores/motionOnboarding').MOTION_INVITE_CAPTURES
@@ -439,6 +440,8 @@ declare global {
   const usePwaEnvironment: typeof import('./composables/usePwaEnvironment').usePwaEnvironment
   const usePwaEnvironmentStore: typeof import('./stores/pwaEnvironment').usePwaEnvironmentStore
   const usePwaUpdateStore: typeof import('./stores/pwaUpdate').usePwaUpdateStore
+  const useQuests: typeof import('./composables/useQuests').useQuests
+  const useQuestsStore: typeof import('./stores/quests').useQuestsStore
   const useRafFn: typeof import('@vueuse/core').useRafFn
   const useReducedMotion: typeof import('./composables/useReducedMotion').useReducedMotion
   const useReducedMotionClass: typeof import('./composables/useReducedMotion').useReducedMotionClass
@@ -613,6 +616,9 @@ declare global {
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
   // @ts-ignore
+  export type { QuestReward } from './composables/useQuests'
+  import('./composables/useQuests')
+  // @ts-ignore
   export type { SeoHead } from './composables/useSeoHead'
   import('./composables/useSeoHead')
   // @ts-ignore
@@ -778,6 +784,7 @@ declare module 'vue' {
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
+    readonly MAX_FOLLOWED: UnwrapRef<typeof import('./stores/quests')['MAX_FOLLOWED']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MON_ITEM_GROUPS: UnwrapRef<typeof import('./composables/useMonItems')['MON_ITEM_GROUPS']>
     readonly MOTION_INVITE_CAPTURES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_CAPTURES']>
@@ -1196,6 +1203,8 @@ declare module 'vue' {
     readonly usePwaEnvironment: UnwrapRef<typeof import('./composables/usePwaEnvironment')['usePwaEnvironment']>
     readonly usePwaEnvironmentStore: UnwrapRef<typeof import('./stores/pwaEnvironment')['usePwaEnvironmentStore']>
     readonly usePwaUpdateStore: UnwrapRef<typeof import('./stores/pwaUpdate')['usePwaUpdateStore']>
+    readonly useQuests: UnwrapRef<typeof import('./composables/useQuests')['useQuests']>
+    readonly useQuestsStore: UnwrapRef<typeof import('./stores/quests')['useQuestsStore']>
     readonly useRafFn: UnwrapRef<typeof import('@vueuse/core')['useRafFn']>
     readonly useReducedMotion: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotion']>
     readonly useReducedMotionClass: UnwrapRef<typeof import('./composables/useReducedMotion')['useReducedMotionClass']>

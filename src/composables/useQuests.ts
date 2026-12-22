@@ -1,0 +1,278 @@
+import type { LootTierId } from '~/type/lootbox'
+import type { QuestStep, QuestTarget } from '~/type/quest'
+import type { NotificationPoi } from '~/utils/notificationActions'
+import type { QuestFacts } from '~/utils/quests'
+import { createSharedComposable } from '@vueuse/core'
+import { getActivePinia } from 'pinia'
+import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, bookTitles, discoveries, zoneBooks } from '~/data/quests'
+import { zonesData } from '~/data/zones'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+import { useQuestsStore } from '~/stores/quests'
+import { dayKey } from '~/utils/dayKey'
+import { dollarsPerWin } from '~/utils/lootEconomy'
+import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
+import { chapterComplete, currentStep, nextArcStep, satisfiedQuests, visibleChapters } from '~/utils/quests'
+
+export interface QuestReward {
+  dollars?: number
+  shlagpur?: number
+  balls?: { id: 'shlageball' | 'super-shlageball' | 'hyper-shlageball', qty: number }
+  box?: LootTierId
+  title?: string
+}
+
+/** Lecture des quêtes : conditions, récompenses et raccourcis. */
+export const useQuests = createSharedComposable(() => {
+  const store = useQuestsStore()
+  const dex = useShlagedexStore()
+  const zone = useZoneStore()
+  const progress = useZoneProgressStore()
+  const player = usePlayerStore()
+  const anomaly = useAnomalyStore()
+  const resistance = useResistanceStore()
+  const laboratory = useLaboratoryStore()
+  const achievements = useAchievementsStore()
+  const factory = useFactoryStore()
+  const emmosuce = useEmmosuceStore()
+  const casino = useCasinoStore()
+  const pcGames = usePcGamesStore()
+  const miniGame = useMiniGameStore()
+  const etron = useEtronStore()
+  const multiExp = useMultiExpStore()
+
+  const owned = computed(() => {
+    const best: Record<string, number> = {}
+    for (const mon of dex.shlagemons)
+      best[mon.base.id] = Math.max(best[mon.base.id] ?? 0, mon.rarity)
+    return best
+  })
+
+  function facts(): QuestFacts {
+    // Le PC est lu par l'état brut : créer son store ici déclencherait ses livraisons.
+    const bar = (getActivePinia()?.state.value.bar ?? {}) as { mailRead?: Record<string, boolean>, answers?: Record<string, unknown> }
+    return {
+      kings: progress.kingsDefeated,
+      badges: player.arenaBadges,
+      currentZone: zone.currentId,
+      owned: owned.value,
+      labUnlocked: laboratory.isUnlocked,
+      anomaly: anomaly.active,
+      croa: resistance.croaUnlocked,
+      belt: resistance.beltUnlocked,
+      resistance: resistance.reached.length > 0,
+      tallies: achievements.counters.tallies,
+      implants: factory.totalLevels,
+      donated: emmosuce.donatedItems,
+      wagered: casino.totalWagered,
+      pcWins: Object.values(pcGames.wins).reduce<number>((sum, n) => sum + (n ?? 0), 0),
+      minigameWins: miniGame.wins,
+      mails: Object.values(bar.mailRead ?? {}).filter(Boolean).length,
+      replies: Object.keys(bar.answers ?? {}).length,
+      expeditions: achievements.counters.tallies.expedition ?? 0,
+      shares: etron.shares,
+      multiExp: multiExp.unlocked && multiExp.receivers.length > 0,
+    }
+  }
+
+  const satisfied = computed(() => satisfiedQuests(facts()))
+
+  const chapters = computed(() => visibleChapters(anomaly.active))
+  const current = computed(() => currentStep(store.done, anomaly.active, {
+    level: dex.highestLevel,
+    limit: player.captureLevelCap,
+  }))
+
+  const booksDone = computed(() => zoneBooks.filter(b => bookStamps.every(s => store.done[bookStampId(b.zone, s)])))
+  const titles = computed(() => [
+    ...bookTitles.filter(t => booksDone.value.length >= t.books).map(t => t.id as string),
+    ...(store.claimed[arcSteps[3]]
+      ? ['ondejeune']
+      : []),
+  ])
+
+  const arcVisible = computed(() => isZoneReachable({ id: ARC_VILLAGE }) || !!store.done[arcSteps[0]])
+  const arcStep = computed(() => nextArcStep(store.done))
+
+  function rewardOf(id: string): QuestReward | null {
+    if (id.startsWith('chapter:')) {
+      const chapter = chapters.value.find(c => `chapter:${c.id}` === id)
+      return chapter
+        ? { box: chapter.box }
+        : null
+    }
+    if (id === arcSteps[3])
+      return { box: 'rare', title: 'ondejeune' }
+    if (id.startsWith('arc:')) {
+      return {
+        dollars: gold(ARC_LEVEL, 5),
+      }
+    }
+    const discovery = discoveries.find(d => d.id === id)
+    if (discovery) {
+      return {
+        dollars: gold(discovery.level, 5),
+      }
+    }
+    const step = chapters.value.flatMap(c => c.steps).find(s => s.id === id)
+    if (!step)
+      return null
+    if (chapters.value.some(c => c.anomaly && c.steps.includes(step)))
+      return { shlagpur: 100 }
+    return {
+      dollars: gold(step.level, 8),
+      balls: {
+        id: ballFor(step.level),
+        qty: 3,
+      },
+    }
+  }
+
+  function gold(level: number, wins: number) {
+    return Math.max(20, Math.round(dollarsPerWin(level) * wins))
+  }
+
+  function ballFor(level: number) {
+    if (level <= 20)
+      return 'shlageball'
+    return level <= 55
+      ? 'super-shlageball'
+      : 'hyper-shlageball'
+  }
+
+  /** Étapes faites (et chapitres finis) dont la récompense attend. */
+  const claimable = computed(() => {
+    const ids = [
+      ...chapters.value.flatMap(c => c.steps.map(s => s.id)),
+      ...discoveries.map(d => d.id),
+      ...arcSteps,
+    ].filter(id => store.done[id])
+    ids.push(...chapters.value.filter(c => chapterComplete(c, store.done)).map(c => `chapter:${c.id}`))
+    return ids.filter(id => !store.claimed[id])
+  })
+
+  function claim(ids: readonly string[]) {
+    const pending = ids.filter(id => claimable.value.includes(id))
+    if (!pending.length)
+      return
+    const rewards = pending.map(rewardOf)
+    store.markClaimed(pending)
+    const game = useGameStore()
+    const inventory = useInventoryStore()
+    const lootBox = useLootBoxStore()
+    pending.forEach((id, i) => {
+      const reward = rewards[i]
+      if (!reward)
+        return
+      if (reward.dollars)
+        game.addShlagidolar(reward.dollars)
+      if (reward.shlagpur)
+        game.addShlagpur(reward.shlagpur)
+      if (reward.balls)
+        inventory.add(reward.balls.id, reward.balls.qty)
+      if (reward.box)
+        lootBox.grant(reward.box, 'quest', `quest:${id}`)
+    })
+    const { t } = i18n.global
+    toast.success(t('components.quest.Panel.claimed', { n: pending.length }, pending.length), { category: 'achievement', level: 0, pop: true })
+  }
+
+  /** Relit la sauvegarde. La première fois, l'acquis est validé sans récompense. */
+  function scan() {
+    const first = !store.initialised
+    // Le jour d'après le choix, repasser à l'auberge clôt l'arc.
+    const ids = [...satisfied.value]
+    if (store.done[arcSteps[2]] && store.arcChoiceDay !== dayKey(Date.now()) && zone.currentId === ARC_VILLAGE)
+      ids.push(arcSteps[3])
+    const fresh = store.record(ids)
+    if (!first)
+      return
+    store.initialised = true
+    if (!fresh.length)
+      return
+    store.markClaimed(claimable.value)
+    const { t } = i18n.global
+    toast(t('components.quest.Panel.catchUp', { n: fresh.length }, fresh.length), {
+      category: 'achievement',
+      level: 1,
+      action: openAction('achievements'),
+    })
+  }
+
+  function actionFor(target: QuestTarget | undefined) {
+    if (!target)
+      return undefined
+    if (target.kind === 'zone')
+      return travelToZoneAction(target.zone)
+    if (target.kind === 'poi')
+      return nearestTravelAction(target.poi as NotificationPoi)
+    return undefined
+  }
+
+  /** Raison (traduite) pour laquelle « Y aller » est impossible, sinon `undefined`. */
+  function blockedReason(target: QuestTarget | undefined): string | undefined {
+    const action = actionFor(target)
+    return action?.kind === 'travel' && zone.currentId !== action.zoneId
+      ? actionBlockedReason(action)
+      : undefined
+  }
+
+  function go(target: QuestTarget | undefined, king = false) {
+    if (!target || blockedReason(target))
+      return
+    if (target.kind === 'missing') {
+      useDexMissingModalStore().open()
+      return
+    }
+    if (target.kind === 'multiExp') {
+      useMultiExpModalStore().open()
+      return
+    }
+    const action = actionFor(target)
+    if (action?.kind !== 'travel')
+      return
+    useLayoutStore().backToGame()
+    useKingShortcutStore().goTo(action.zoneId, { king })
+  }
+
+  function goStep(step: QuestStep) {
+    go(step.target, step.target?.kind === 'zone' && !!step.target.king)
+  }
+
+  function start() {
+    watch(
+      () => [
+        satisfied.value.join(),
+        zone.currentId,
+      ] as const,
+      scan,
+      { immediate: true },
+    )
+  }
+
+  /** Le bâtiment n'est pas encore à portée du joueur. */
+  function blockedByLevel(poi: string): boolean {
+    const action = nearestTravelAction(poi as NotificationPoi)
+    return !action || action.kind !== 'travel' || !isZoneReachable({ id: action.zoneId })
+  }
+
+  return {
+    blockedByLevel,
+    store,
+    chapters,
+    current,
+    booksDone,
+    titles,
+    arcVisible,
+    arcStep,
+    claimable,
+    zoneName: (id?: string) => zonesData.find(z => z.id === id)?.name,
+    rewardOf,
+    claim,
+    scan,
+    start,
+    go,
+    goStep,
+    blockedReason,
+  }
+})
