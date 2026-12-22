@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { AsteroidType, LaboratoryEvent, LaboratoryEventKind, LaboratoryShipHit } from '~/modules/three/laboratoryScene'
 import type { DialogNode } from '~/type/dialog'
+import type { LootTierId } from '~/type/lootbox'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import type { LabMood } from '~/utils/laboratoryScore'
 import { storeToRefs } from 'pinia'
@@ -35,6 +36,7 @@ interface HudHandle {
 const laboratory = useLaboratoryStore()
 const audio = useAudioStore()
 const inventory = useInventoryStore()
+const lootBox = useLootBoxStore()
 const game = useGameStore()
 const dex = useShlagedexStore()
 const wildLevel = useWildLevelStore()
@@ -266,6 +268,9 @@ const relicMarker = ref<{ x: number, y: number, distance: number } | null>(null)
 const eventLabel = ref('')
 const motherHull = ref<number | null>(null)
 const fieldEvent = ref<LaboratoryEventKind | null>(null)
+let eventLabelTimer: ReturnType<typeof setTimeout> | undefined
+let lootTimer: ReturnType<typeof setTimeout> | undefined
+const lootLines = ref<string[]>([])
 const frenzyHeld = ref(false)
 const holding = ref(false)
 const frenzyActive = computed(() => frenzyLeft.value > 0)
@@ -278,8 +283,10 @@ const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
     readyActiveMs.value += 200
   if (frenzyLeft.value > 0) {
     frenzyLeft.value = Math.max(0, frenzyLeft.value - 0.2)
-    if (frenzyLeft.value === 0)
+    if (frenzyLeft.value === 0) {
       frenzyCooldown.value = FRENZY_COOLDOWN_SECONDS
+      audio.playLabSfx('labFrenzyOff')
+    }
   }
   else if (frenzyCooldown.value > 0) {
     frenzyCooldown.value = Math.max(0, frenzyCooldown.value - 0.2)
@@ -701,8 +708,11 @@ function disposeScene() {
 }
 
 const labMood = computed<LabMood>(() => {
-  if (frenzyActive.value)
-    return 'frenzy'
+  if (frenzyActive.value) {
+    return frenzyHeld.value
+      ? 'frenzyHeld'
+      : 'frenzy'
+  }
   if (fieldEvent.value)
     return fieldEvent.value
   return relicMarker.value
@@ -717,6 +727,7 @@ watch(scoreActive, (active) => {
     audio.stopLabScore()
 }, { immediate: true })
 watch(labMood, mood => audio.setLabMood(mood))
+watch(frenzyActive, active => sceneHandle?.setFrenzy(active))
 
 watch([isUnlocked, hasStarted], ([unlockedState, started]) => {
   if (unlockedState && started)
@@ -770,6 +781,8 @@ watch(() => finaleState.value, (state) => {
 })
 
 onUnmounted(() => {
+  clearTimeout(lootTimer)
+  clearTimeout(eventLabelTimer)
   pauseResearchTimer()
   pauseRunTicker()
   disposeScene()
@@ -786,8 +799,8 @@ function updatePointerAim(event: PointerEvent) {
   if (!rendererHost.value)
     return
   const rect = rendererHost.value.getBoundingClientRect()
-  const x = clampValue(((event.clientX - rect.left) / rect.width) * 100, 6, 94)
-  const y = clampValue(((event.clientY - rect.top) / rect.height) * 100, 10, 90)
+  const x = clampValue(((event.clientX - rect.left) / rect.width) * 100, 0, 100)
+  const y = clampValue(((event.clientY - rect.top) / rect.height) * 100, 0, 100)
   hudRef.value?.updateAim({ x, y })
 }
 
@@ -854,7 +867,13 @@ function onPointerLeave(event?: PointerEvent) {
 
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 
-let eventLabelTimer: ReturnType<typeof setTimeout> | undefined
+function showLoot(lines: string[]) {
+  lootLines.value = lines
+  clearTimeout(lootTimer)
+  lootTimer = setTimeout(() => {
+    lootLines.value = []
+  }, 5200)
+}
 
 function announce(label: string) {
   eventLabel.value = label
@@ -896,18 +915,37 @@ function handleShipHit(ship: LaboratoryShipHit) {
     game.addShlagpur(asteroidReward(base, 'golden', multiplier))
     return
   }
-  motherHull.value = ship.hullRatio
   if (!ship.destroyed) {
+    motherHull.value = ship.hullRatio
     audio.playLabSfx('labBossHit')
     return
   }
+  motherHull.value = null
   audio.playLabSfx('labBossDie')
   const masters = ship.variant === 'hive'
     ? 2
     : 1
-  const sp = 300
+  const sp = ship.variant === 'hive'
+    ? 450
+    : 300
+  const roll = Math.random()
+  const tier: LootTierId = ship.variant === 'hive'
+    ? (roll < 0.25
+        ? 'legendary'
+        : 'epic')
+    : (roll < 0.12
+        ? 'epic'
+        : 'rare')
   inventory.add(masterShlageball.id, masters)
   game.addShlagpur(sp)
+  lootBox.grant(tier, 'laboratory')
+  showLoot([
+    t('components.panel.Laboratory.events.lootMaster', { n: masters }),
+    t('components.panel.Laboratory.events.lootBox', {
+      tier: t(`components.lootbox.tier.${tier}`),
+    }),
+    t('components.panel.Laboratory.events.lootSp', { sp }),
+  ])
   toast.success(t('components.panel.Laboratory.events.motherDown', { masters, sp }), { category: 'shlagemon', level: 0 })
 }
 
@@ -952,6 +990,7 @@ function startFrenzy() {
     return
   frenzyLeft.value = FRENZY_SECONDS
   frenzyHeld.value = holding.value
+  audio.playLabSfx('labFrenzyOn')
   toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
 }
 
@@ -1701,10 +1740,12 @@ const ui = useUIStore()
             :bonus="bonus"
             :event-label="eventLabel"
             :hull-ratio="motherHull"
+            :loot="lootLines"
             :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"
             :frenzy-held="frenzyHeld"
+            :frenzy-cooldown="Math.ceil(frenzyCooldown)"
             :lock-active="lock.active && !frenzyActive"
             :lock-found="lock.found"
             :lock-locked="lock.locked"

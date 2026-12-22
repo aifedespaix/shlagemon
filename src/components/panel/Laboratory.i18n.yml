@@ -47,6 +47,10 @@ fr:
     motherDown: 'Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs'
     motherEscaped: Le vaisseau mère s'est enfui
     hull: Coque du vaisseau mère
+    loot: Butin spatial
+    lootMaster: '{n} Master Ball'
+    lootBox: '{tier}'
+    lootSp: '+{sp} Schlags purs'
   bonus:
     nuke: Bombe nucléaire armée
     hole: Mini trou noir armé
@@ -58,6 +62,10 @@ fr:
     hold: Reste appuyé pour tirer en rafale
     active: 'Tir frénétique · {seconds} s'
     safe: Aucun point perdu sur un raté
+    title: Tir frénétique
+    firing: En rafale !
+    ready: 'Tir frénétique prêt : détruis un astéroïde doré'
+    cooldown: 'Tir frénétique dans {seconds} s'
   researchBar:
     title: Recherche légendaire
     progress: 'Progression : {current}/{total}'
@@ -153,6 +161,10 @@ en:
     motherDown: 'Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags'
     motherEscaped: The mothership got away
     hull: Mothership hull
+    loot: Space loot
+    lootMaster: '{n} Master Ball'
+    lootBox: '{tier}'
+    lootSp: '+{sp} pure Schlags'
   bonus:
     nuke: Nuclear bomb armed
     hole: Mini black hole armed
@@ -164,6 +176,10 @@ en:
     hold: Hold to fire in bursts
     active: 'Frenzy fire · {seconds} s'
     safe: Misses cost nothing
+    title: Frenzy fire
+    firing: Firing!
+    ready: 'Frenzy fire ready: destroy a golden asteroid'
+    cooldown: 'Frenzy fire in {seconds} s'
   researchBar:
     title: Legendary research
     progress: 'Progress: {current}/{total}'

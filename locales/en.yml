@@ -1734,6 +1734,10 @@ components:
         hold: Hold to fire in bursts
         active: Frenzy fire · {seconds} s
         safe: Misses cost nothing
+        title: Frenzy fire
+        firing: Firing!
+        ready: 'Frenzy fire ready: destroy a golden asteroid'
+        cooldown: Frenzy fire in {seconds} s
       lock:
         release: Release to fire
       relicMarker: TAURUS · {distance}
@@ -1751,6 +1755,10 @@ components:
         motherDown: Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags
         motherEscaped: The mothership got away
         hull: Mothership hull
+        loot: Space loot
+        lootMaster: '{n} Master Ball'
+        lootBox: '{tier}'
+        lootSp: +{sp} pure Schlags
     Bar:
       title: Cybercafé
       exit: Leave the cybercafé

@@ -11,12 +11,16 @@ interface LaboratoryHudProps {
   eventLabel?: string
   /** Coque du vaisseau mère de 0 à 1 (null : aucun vaisseau mère). */
   hullRatio?: number | null
+  /** Lignes du butin d'un vaisseau mère détruit. */
+  loot?: string[]
   /** Taurus le plus proche : position écran (-1..1) et distance. */
   relicMarker?: { x: number, y: number, distance: number } | null
   /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
   frenzySeconds?: number
   frenzyRatio?: number
   frenzyHeld?: boolean
+  /** Secondes avant que le tir frénétique puisse revenir (0 : prêt, il suffit de détruire un doré). */
+  frenzyCooldown?: number
   /** Verrouillage tactile : cible, progression, position (coordonnées normalisées). */
   lockActive?: boolean
   lockFound?: boolean
@@ -49,10 +53,12 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   bonus: null,
   eventLabel: '',
   hullRatio: null,
+  loot: () => [],
   relicMarker: null,
   frenzySeconds: 0,
   frenzyRatio: 0,
   frenzyHeld: false,
+  frenzyCooldown: 0,
   lockActive: false,
   lockFound: false,
   lockLocked: false,
@@ -234,47 +240,78 @@ defineExpose({ updateAim })
       </span>
     </div>
 
-    <div
-      v-if="eventLabel"
-      class="pointer-events-none absolute left-1/2 top-24 max-w-[90%] rounded-full bg-slate-950/70 px-4 py-1 text-center text-sm text-white font-bold tracking-widest uppercase -translate-x-1/2 motion-safe:animate-pulse"
-      role="status"
-    >
-      {{ eventLabel }}
-    </div>
-
-    <div
-      v-if="hullRatio !== null"
-      class="pointer-events-none absolute left-1/2 top-[7.5rem] flex flex-col items-center gap-0.5 -translate-x-1/2"
-    >
-      <span class="text-[11px] text-rose-200 font-bold tracking-widest uppercase">{{ t('components.panel.Laboratory.events.hull') }}</span>
-      <div class="h-2 w-48 overflow-hidden rounded-full bg-rose-300/20">
-        <div class="h-full rounded-full bg-rose-400 transition-[width] duration-150" :style="{ width: `${hullRatio * 100}%` }" />
-      </div>
-    </div>
-
-    <div
-      v-if="bonus"
-      class="absolute left-1/2 top-[11rem] flex flex-col items-center gap-0.5 text-center -translate-x-1/2"
-      aria-live="polite"
-    >
-      <span class="text-sm font-bold tracking-widest uppercase motion-safe:animate-pulse" :class="bonus === 'nuke' ? 'text-orange-300' : 'text-violet-300'">
-        {{ t(`components.panel.Laboratory.bonus.${bonus}`) }}
-      </span>
-      <span class="text-[11px] text-white/80">{{ t('components.panel.Laboratory.bonus.hint') }}</span>
-    </div>
-
+    <!-- Tir frénétique : cadre lumineux sur tout l'écran, bien plus fort en rafale. -->
     <div
       v-if="frenzySeconds > 0"
-      class="absolute left-1/2 top-[7.5rem] flex flex-col items-center gap-1 text-cyan-100 -translate-x-1/2"
-      aria-live="polite"
-    >
-      <span class="text-sm font-bold tracking-widest uppercase" :class="frenzyHeld ? 'text-cyan-200' : 'text-amber-200 motion-safe:animate-pulse'">
-        {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.active', { seconds: frenzySeconds }) : t('components.panel.Laboratory.frenzy.hold') }}
-      </span>
-      <div class="h-1.5 w-40 overflow-hidden rounded-full bg-cyan-300/20">
-        <div class="h-full rounded-full bg-cyan-300" :style="{ width: `${frenzyRatio * 100}%` }" />
+      class="pointer-events-none absolute inset-0 transition-shadow duration-300 motion-safe:animate-pulse"
+      :class="[
+        frenzyHeld ? 'shadow-[inset_0_0_110px_26px_rgba(251,146,60,0.62)]' : 'shadow-[inset_0_0_90px_18px_rgba(34,211,238,0.5)]',
+      ]"
+      aria-hidden="true"
+    />
+
+    <!-- Pile d'annonces au centre : événement, coque, bonus armé, tir frénétique. Rien ne se superpose. -->
+    <div class="pointer-events-none absolute left-1/2 top-24 max-w-[92%] flex flex-col items-center gap-2 -translate-x-1/2">
+      <div
+        v-if="eventLabel"
+        class="rounded-full bg-slate-950/70 px-4 py-1 text-center text-sm text-white font-bold tracking-widest uppercase motion-safe:animate-pulse"
+        role="status"
+      >
+        {{ eventLabel }}
       </div>
-      <span v-if="frenzyHeld" class="text-[11px] text-cyan-200/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
+
+      <div v-if="hullRatio !== null" class="flex flex-col items-center gap-0.5">
+        <span class="text-[11px] text-rose-200 font-bold tracking-widest uppercase">{{ t('components.panel.Laboratory.events.hull') }}</span>
+        <div class="h-2 w-48 overflow-hidden rounded-full bg-rose-300/20">
+          <div class="h-full rounded-full bg-rose-400 transition-[width] duration-150" :style="{ width: `${hullRatio * 100}%` }" />
+        </div>
+      </div>
+
+      <div v-if="bonus" class="flex flex-col items-center gap-0.5 text-center" aria-live="polite">
+        <span class="text-sm font-bold tracking-widest uppercase motion-safe:animate-pulse" :class="bonus === 'nuke' ? 'text-orange-300' : 'text-violet-300'">
+          {{ t(`components.panel.Laboratory.bonus.${bonus}`) }}
+        </span>
+        <span class="text-[11px] text-white/80">{{ t('components.panel.Laboratory.bonus.hint') }}</span>
+      </div>
+
+      <div v-if="frenzySeconds > 0" class="flex flex-col items-center gap-1" aria-live="polite">
+        <div
+          class="flex items-center gap-3 rounded-full px-4 py-1.5 shadow-lg ring-2 backdrop-blur"
+          :class="frenzyHeld ? 'bg-orange-950/80 ring-orange-400 text-orange-100' : 'bg-cyan-950/80 ring-cyan-300 text-cyan-100'"
+        >
+          <span class="text-2xl font-black leading-none tabular-nums">{{ frenzySeconds }}</span>
+          <span class="flex flex-col leading-tight">
+            <span class="text-sm font-black tracking-[0.2em] uppercase">{{ t('components.panel.Laboratory.frenzy.title') }}</span>
+            <span class="text-[11px] font-semibold" :class="frenzyHeld ? 'text-orange-200' : 'text-cyan-200 motion-safe:animate-pulse'">
+              {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.firing') : t('components.panel.Laboratory.frenzy.hold') }}
+            </span>
+          </span>
+        </div>
+        <div class="h-1.5 w-56 overflow-hidden rounded-full bg-white/15">
+          <div class="h-full rounded-full transition-[width] duration-200" :class="frenzyHeld ? 'bg-orange-400' : 'bg-cyan-300'" :style="{ width: `${frenzyRatio * 100}%` }" />
+        </div>
+        <span class="rounded bg-slate-950/60 px-2 py-0.5 text-[11px] text-white/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
+      </div>
+      <div v-else-if="frenzyCooldown > 0" class="rounded-full bg-slate-950/60 px-3 py-0.5 text-[11px] text-white/70">
+        {{ t('components.panel.Laboratory.frenzy.cooldown', { seconds: frenzyCooldown }) }}
+      </div>
+      <div v-else class="rounded-full bg-amber-950/60 px-3 py-0.5 text-[11px] text-amber-200">
+        {{ t('components.panel.Laboratory.frenzy.ready') }}
+      </div>
+    </div>
+
+    <!-- Butin d'un vaisseau mère. -->
+    <div
+      v-if="loot.length"
+      class="pointer-events-none absolute left-1/2 top-1/2 min-w-56 flex flex-col items-center gap-2 border-2 border-amber-300 rounded-2xl bg-slate-950/85 px-6 py-4 text-center shadow-2xl backdrop-blur -translate-x-1/2 -translate-y-1/2"
+      role="status"
+    >
+      <span class="text-lg text-amber-200 font-black tracking-[0.25em] uppercase">{{ t('components.panel.Laboratory.events.loot') }}</span>
+      <ul class="flex flex-col gap-1 text-sm text-white font-semibold">
+        <li v-for="entry in loot" :key="entry" class="rounded-full bg-white/10 px-3 py-0.5">
+          {{ entry }}
+        </li>
+      </ul>
     </div>
 
     <div

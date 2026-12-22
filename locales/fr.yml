@@ -1741,6 +1741,10 @@ components:
         hold: Reste appuyé pour tirer en rafale
         active: Tir frénétique · {seconds} s
         safe: Aucun point perdu sur un raté
+        title: Tir frénétique
+        firing: En rafale !
+        ready: 'Tir frénétique prêt : détruis un astéroïde doré'
+        cooldown: Tir frénétique dans {seconds} s
       lock:
         release: Relâche pour tirer
       relicMarker: TAURUS · {distance}
@@ -1758,6 +1762,10 @@ components:
         motherDown: Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs
         motherEscaped: Le vaisseau mère s'est enfui
         hull: Coque du vaisseau mère
+        loot: Butin spatial
+        lootMaster: '{n} Master Ball'
+        lootBox: '{tier}'
+        lootSp: +{sp} Schlags purs
     Bar:
       title: Cybercafé
       exit: Quitter le cybercafé

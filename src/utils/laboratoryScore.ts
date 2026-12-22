@@ -8,7 +8,7 @@
 import type { LabSfxKind } from './laboratorySfx'
 import { playLabSfx } from './laboratorySfx'
 
-export type LabMood = 'calm' | 'taurus' | 'squadron' | 'mother' | 'storm' | 'belt' | 'frenzy'
+export type LabMood = 'calm' | 'taurus' | 'squadron' | 'mother' | 'storm' | 'belt' | 'frenzy' | 'frenzyHeld'
 
 type BassStyle = 'none' | 'sub' | 'pedal' | 'pulse' | 'drive'
 type ArpStyle = 'none' | 'slow' | 'bell' | 'pent' | 'fast'
@@ -27,6 +27,8 @@ interface MoodSpec {
   arp: ArpStyle
   drums: DrumStyle
   stab: boolean
+  /** Mélodie principale (supersaw) et roulements de caisse claire. */
+  lead?: boolean
   /** Sons diégétiques tirés au hasard : type, probabilité par mesure. */
   world: Array<{ kind: LabSfxKind, chance: number }>
 }
@@ -156,19 +158,37 @@ const MOODS: Record<LabMood, MoodSpec> = {
       { kind: 'labRadio', chance: 0.3 },
     ],
   },
+  // Tir frénétique armé : la tension monte, on attend que le joueur reste appuyé.
   frenzy: {
-    bpm: 160,
+    bpm: 150,
     chords: [
       { root: 38, tones: MIN },
       { root: 41, tones: MIN },
       { root: 34, tones: MIN },
       { root: 43, tones: MIN },
     ],
-    pad: 0.3,
+    pad: 0.55,
+    bass: 'pulse',
+    arp: 'fast',
+    drums: 'heart',
+    stab: false,
+    world: [],
+  },
+  // Rafale en cours : le « drop », tout plein, qui donne envie de ne pas relâcher.
+  frenzyHeld: {
+    bpm: 150,
+    chords: [
+      { root: 38, tones: MIN },
+      { root: 41, tones: MIN },
+      { root: 34, tones: MIN },
+      { root: 43, tones: MIN },
+    ],
+    pad: 0.5,
     bass: 'drive',
     arp: 'fast',
     drums: 'four',
     stab: false,
+    lead: true,
     world: [],
   },
 }
@@ -247,6 +267,84 @@ const ARP_PATTERNS: Record<Exclude<ArpStyle, 'none'>, number[]> = {
     5,
   ],
 }
+
+/** Mélodie du « drop » : degrés de ré mineur naturel (0 = ré), deux mesures qui se répondent. */
+const D_MINOR = [0, 2, 3, 5, 7, 8, 10]
+const LEAD_BARS: number[][] = [
+  [
+    14,
+    -1,
+    14,
+    12,
+    -1,
+    10,
+    -1,
+    12,
+    14,
+    -1,
+    17,
+    -1,
+    16,
+    -1,
+    14,
+    -1,
+  ],
+  [
+    12,
+    -1,
+    12,
+    10,
+    -1,
+    9,
+    -1,
+    10,
+    12,
+    -1,
+    14,
+    -1,
+    10,
+    -1,
+    -1,
+    -1,
+  ],
+  [
+    14,
+    -1,
+    14,
+    12,
+    -1,
+    10,
+    -1,
+    12,
+    14,
+    -1,
+    17,
+    -1,
+    19,
+    -1,
+    17,
+    -1,
+  ],
+  [
+    16,
+    -1,
+    14,
+    12,
+    -1,
+    10,
+    -1,
+    9,
+    10,
+    -1,
+    12,
+    14,
+    12,
+    -1,
+    -1,
+    -1,
+  ],
+]
+const degreeToMidi = (degree: number) => 38 + 12 * Math.floor(degree / 7) + D_MINOR[((degree % 7) + 7) % 7]
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
 
@@ -542,13 +640,57 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
       default:
         break
     }
+    if (spec.lead) {
+      const note = LEAD_BARS[bar % LEAD_BARS.length][stepIndex]
+      if (note >= 0) {
+        const midi = degreeToMidi(note) + 12
+        for (const detune of [-12, 0, 12]) {
+          tone(t, stepDur * 1.8, hz(midi), {
+            type: 'sawtooth',
+            vol: 0.032,
+            attack: 0.006,
+            lp: 5200,
+            lpEnd: 1800,
+            detune,
+            send: 0.4,
+          })
+        }
+      }
+      // Hors-temps : la basse pompe et les tuyaux du « drop » claquent.
+      if (stepIndex % 4 === 2) {
+        tone(t, stepDur * 1.5, hz(chord.root), {
+          type: 'sawtooth',
+          vol: 0.085,
+          lp: 900,
+          lpEnd: 300,
+        })
+      }
+      // Roulement de caisse claire toutes les quatre mesures, avec montée de bruit.
+      if (bar % 4 === 3 && stepIndex >= 8) {
+        snare(t, 0.1 + (stepIndex - 8) * 0.025)
+        if (stepIndex === 8) {
+          hit(t, stepDur * 8, {
+            type: 'bandpass',
+            f: 500,
+            fEnd: 8000,
+            vol: 0.14,
+            q: 1.2,
+          })
+        }
+      }
+      if (stepIndex === 0 && bar % 4 === 0)
+        hit(t, 1.1, { type: 'highpass', f: 3000, vol: 0.14 })
+    }
   }
 
   const timer = setInterval(() => {
     if (stopped)
       return
     while (nextTime < ctx.currentTime + 0.45) {
-      if (step === 0 && pending) {
+      const frenzyChange = pending !== null && (pending.startsWith('frenzy') || mood.startsWith('frenzy'))
+      if (pending && (frenzyChange
+        ? step % 4 === 0
+        : step === 0)) {
         const crash = pending
         mood = crash
         pending = null
