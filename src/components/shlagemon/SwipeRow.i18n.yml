@@ -5,7 +5,7 @@ fr:
   unfav: Retirer des favoris
   favBlocked: Retire-le d'abord des favoris
   keepGoing: Continue de glisser
-  release: Relâche
+  armed: "Prêt, c'est bon"
   toastFinished: '{name} est rangé dans Terminés'
   toastReopened: '{name} est remis en cours'
   toastFav: '{name} est en favori'
@@ -17,7 +17,7 @@ en:
   unfav: Remove from favorites
   favBlocked: Remove it from favorites first
   keepGoing: Keep swiping
-  release: Release
+  armed: Ready
   toastFinished: '{name} moved to Finished'
   toastReopened: '{name} is back in progress'
   toastFav: '{name} is now a favorite'
