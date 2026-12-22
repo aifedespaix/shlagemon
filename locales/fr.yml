@@ -1629,6 +1629,7 @@ components:
       collectHint: Les œufs récupérés vont dans la boîte à œufs du poulailler.
     Shlagedex:
       new: Vous avez {n} nouveau Shlagémon | Vous avez {n} nouveaux Shlagémons
+      done: Terminé
     Laboratory:
       title: Laboratoire
       exit: Retourner au village
@@ -3192,6 +3193,60 @@ components:
       confirm: Confirmer
       ruleMin: Avec lui, il faut être niv. {min} ou plus.
       ruleAll: Avec lui, tous les Shlagémons sont éligibles.
+    Bar:
+      title: Équipe Multi-EXP
+      principal: Principal
+      remove: Retirer {name} du Multi-EXP
+      free: Place libre
+      locked: Voir comment débloquer une place
+      nobody: Personne ne gagne
+      keeps: principal {keep} %
+      tooLow: '{n} trop bas pour ton principal.'
+      coach: '{name} (niv. {lvl} au lieu de {now}) les ferait monter.'
+      favorite: La prédilection de cette zone ({name}) pourra le remplacer.
+      noCoach: Aucun principal assez proche, monte-en un d'abord.
+      take: Le prendre
+      queued: '{name} prendra la main après ce combat.'
+      cancel: Annuler
+      idle: 'Sans XP : {n}.'
+      clean: Retirer
+      undo: Annuler
+      settings: Auto, places et infos
+      auto: Auto
+      added: '{name} ajouté ({now} % chacun).'
+      addedLess: '{name} ajouté : chacun passe de {was} % à {now} %.'
+      removed: '{name} retiré.'
+      swapped: '{name} remplace {out}.'
+      cleaned: 'Retiré : {names}.'
+    CardStatus:
+      gains: +{share} % XP
+      exhausted: Épuisé
+      locked: XP bloquée
+      maxed: Niv. max
+      frozen: XP gelée
+      tooLow: Trop bas
+    Settings:
+      title: Réglages du Multi-EXP
+      auto: Remplissage automatique
+      goal:
+        low: Monter les bas
+        evo: Faire évoluer
+      keepPrincipal: Garder mon principal (seulement ceux à moins de {gap} niveaux)
+      autoReplace: Remplacer seul ceux qui ont fini (niveau max, épuisé, plus rien à évoluer)
+      empty: Personne ne peut gagner avec ce réglage.
+      team: 'Équipe :'
+      principalChange: '{name} (niv. {lvl}) devient principal à la place du niv. {now} : tes combats seront plus durs.'
+      apply: Appliquer
+      applied: Nouvelle équipe.
+      filters: Masquer dans la liste
+      rules: Comment ça marche
+      pool: "Réserve de {pool} % de l'XP, pleine dès {full} Shlagémons : au-delà on ne fait que partager. XP totale d'un combat en ce moment : {total} %."
+    Swap:
+      title: Liste pleine
+      text: Qui remplacer par {name} ?
+      out: Remplacer {out} par {name}
+    Toggle:
+      label: 'Multi-EXP : {name}'
   bar:
     PatronCard:
       tip: Conseil pour toi
@@ -9889,6 +9944,9 @@ stores:
     done: "{name} se lève du canapé (niveau {lvl}). Il a l'air d'avoir passé un bon moment."
   evolution:
     held: '{name} peut évoluer ! L’écran d’évolution s’ouvrira après l’action en cours.'
+  multiExpAuto:
+    inFight: Le Multi-EXP se règle après le combat.
+    replaced: 'Multi-EXP : {names} prend une place libre.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

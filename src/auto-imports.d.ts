@@ -391,8 +391,10 @@ declare global {
   const useMouse: typeof import('@vueuse/core').useMouse
   const useMouseInElement: typeof import('@vueuse/core').useMouseInElement
   const useMousePressed: typeof import('@vueuse/core').useMousePressed
+  const useMultiExpAutoStore: typeof import('./stores/multiExpAuto').useMultiExpAutoStore
   const useMultiExpModalStore: typeof import('./stores/multiExpModal').useMultiExpModalStore
   const useMultiExpStore: typeof import('./stores/multiExp').useMultiExpStore
+  const useMultiExpTeam: typeof import('./composables/useMultiExpTeam').useMultiExpTeam
   const useMusicLibraryStore: typeof import('./stores/musicLibrary').useMusicLibraryStore
   const useMusicPlayerStore: typeof import('./stores/musicPlayer').useMusicPlayerStore
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
@@ -1155,8 +1157,10 @@ declare module 'vue' {
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
     readonly useMouseInElement: UnwrapRef<typeof import('@vueuse/core')['useMouseInElement']>
     readonly useMousePressed: UnwrapRef<typeof import('@vueuse/core')['useMousePressed']>
+    readonly useMultiExpAutoStore: UnwrapRef<typeof import('./stores/multiExpAuto')['useMultiExpAutoStore']>
     readonly useMultiExpModalStore: UnwrapRef<typeof import('./stores/multiExpModal')['useMultiExpModalStore']>
     readonly useMultiExpStore: UnwrapRef<typeof import('./stores/multiExp')['useMultiExpStore']>
+    readonly useMultiExpTeam: UnwrapRef<typeof import('./composables/useMultiExpTeam')['useMultiExpTeam']>
     readonly useMusicLibraryStore: UnwrapRef<typeof import('./stores/musicLibrary')['useMusicLibraryStore']>
     readonly useMusicPlayerStore: UnwrapRef<typeof import('./stores/musicPlayer')['useMusicPlayerStore']>
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>

@@ -1,0 +1,6 @@
+fr:
+  inFight: Le Multi-EXP se règle après le combat.
+  replaced: 'Multi-EXP : {names} prend une place libre.'
+en:
+  inFight: Sort out the Multi-EXP after this fight.
+  replaced: 'Multi-EXP: {names} takes a free slot.'

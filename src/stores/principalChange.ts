@@ -16,8 +16,11 @@ export const usePrincipalChangeStore = defineStore('principalChange', () => {
   const loses = ref<DexShlagemon[]>([])
   const gains = ref<DexShlagemon[]>([])
   let onApplied: (() => void) | undefined
+  /** Principal qui prendra la main à la fin du combat en cours. */
+  const queued = ref<DexShlagemon | null>(null)
 
   function apply(mon: DexShlagemon, done?: () => void) {
+    queued.value = null
     dex.setActiveShlagemon(mon)
     done?.()
   }
@@ -35,6 +38,41 @@ export const usePrincipalChangeStore = defineStore('principalChange', () => {
     onApplied = done
     return false
   }
+
+  /**
+   * Change de principal sans couper un combat sauvage : changer relance le
+   * combat et l'ennemi (même shiny) serait perdu. Renvoie `true` si c'est
+   * immédiat, `false` si le changement attend la fin du combat.
+   */
+  function requestAfterFight(mon: DexShlagemon): boolean {
+    if (dex.activeShlagemon?.id === mon.id) {
+      queued.value = null
+      return true
+    }
+    if (useMainPanelStore().current === 'battle') {
+      queued.value = mon
+      return false
+    }
+    dex.setActiveShlagemon(mon)
+    return true
+  }
+
+  /** Applique le changement en attente (fin de combat, capture, départ du combat). */
+  function flushQueued() {
+    const mon = queued.value
+    queued.value = null
+    if (mon && !mon.busy && dex.shlagemons.some(m => m.id === mon.id) && !useFatigueStore().exhausted(mon))
+      dex.setActiveShlagemon(mon)
+  }
+
+  function cancelQueued() {
+    queued.value = null
+  }
+
+  watch(() => useMainPanelStore().current, (panel) => {
+    if (panel !== 'battle')
+      flushQueued()
+  })
 
   function clear() {
     pending.value = null
@@ -59,7 +97,11 @@ export const usePrincipalChangeStore = defineStore('principalChange', () => {
     pending,
     loses,
     gains,
+    queued,
     request,
+    requestAfterFight,
+    flushQueued,
+    cancelQueued,
     confirm,
     cancel,
   }

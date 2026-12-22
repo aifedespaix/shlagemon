@@ -1,0 +1,32 @@
+fr:
+  title: Réglages du Multi-EXP
+  auto: Remplissage automatique
+  goal:
+    low: Monter les bas
+    evo: Faire évoluer
+  keepPrincipal: 'Garder mon principal (seulement ceux à moins de {gap} niveaux)'
+  autoReplace: Remplacer seul ceux qui ont fini (niveau max, épuisé, plus rien à évoluer)
+  empty: Personne ne peut gagner avec ce réglage.
+  team: 'Équipe :'
+  principalChange: '{name} (niv. {lvl}) devient principal à la place du niv. {now} : tes combats seront plus durs.'
+  apply: Appliquer
+  applied: Nouvelle équipe.
+  filters: Masquer dans la liste
+  rules: Comment ça marche
+  pool: 'Réserve de {pool} % de l''XP, pleine dès {full} Shlagémons : au-delà on ne fait que partager. XP totale d''un combat en ce moment : {total} %.'
+en:
+  title: Multi-EXP settings
+  auto: Auto fill
+  goal:
+    low: Level the low ones
+    evo: Evolve
+  keepPrincipal: 'Keep my main (only those within {gap} levels)'
+  autoReplace: Replace on its own those who are done (max level, exhausted, nothing left to evolve)
+  empty: Nobody can gain with this setting.
+  team: 'Team:'
+  principalChange: '{name} (lvl {lvl}) becomes main instead of lvl {now}: your fights get harder.'
+  apply: Apply
+  applied: New team.
+  filters: Hide from the list
+  rules: How it works
+  pool: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. Total XP of a fight right now: {total}%.'

@@ -1,0 +1,50 @@
+fr:
+  title: Équipe Multi-EXP
+  principal: Principal
+  remove: 'Retirer {name} du Multi-EXP'
+  free: Place libre
+  locked: Voir comment débloquer une place
+  nobody: Personne ne gagne
+  keeps: 'principal {keep} %'
+  tooLow: '{n} trop bas pour ton principal.'
+  coach: '{name} (niv. {lvl} au lieu de {now}) les ferait monter.'
+  favorite: 'La prédilection de cette zone ({name}) pourra le remplacer.'
+  noCoach: Aucun principal assez proche, monte-en un d'abord.
+  take: Le prendre
+  queued: '{name} prendra la main après ce combat.'
+  cancel: Annuler
+  idle: 'Sans XP : {n}.'
+  clean: Retirer
+  undo: Annuler
+  settings: Auto, places et infos
+  auto: Auto
+  added: '{name} ajouté ({now} % chacun).'
+  addedLess: '{name} ajouté : chacun passe de {was} % à {now} %.'
+  removed: '{name} retiré.'
+  swapped: '{name} remplace {out}.'
+  cleaned: 'Retiré : {names}.'
+en:
+  title: Multi-EXP team
+  principal: Main
+  remove: 'Remove {name} from the Multi-EXP'
+  free: Free slot
+  locked: See how to unlock a slot
+  nobody: Nobody gains
+  keeps: 'main {keep}%'
+  tooLow: '{n} too low for your main.'
+  coach: '{name} (lvl {lvl} instead of {now}) would level them.'
+  favorite: 'This zone favourite ({name}) may replace it.'
+  noCoach: No main close enough, level one of them first.
+  take: Use it
+  queued: '{name} takes over after this fight.'
+  cancel: Cancel
+  idle: 'No XP: {n}.'
+  clean: Remove
+  undo: Undo
+  settings: Auto, slots and info
+  auto: Auto
+  added: '{name} added ({now}% each).'
+  addedLess: '{name} added: each goes from {was}% to {now}%.'
+  removed: '{name} removed.'
+  swapped: '{name} replaces {out}.'
+  cleaned: 'Removed: {names}.'

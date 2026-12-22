@@ -1622,6 +1622,7 @@ components:
       collectHint: Collected eggs go into the henhouse egg box.
     Shlagedex:
       new: You have {n} new Shlagemon | You have {n} new Shlagemons
+      done: Done
     Laboratory:
       title: Laboratory
       exit: Return to the village
@@ -3185,6 +3186,60 @@ components:
       confirm: Confirm
       ruleMin: With this one, you need to be lvl {min} or higher.
       ruleAll: With this one, every Shlagémon is eligible.
+    Bar:
+      title: Multi-EXP team
+      principal: Main
+      remove: Remove {name} from the Multi-EXP
+      free: Free slot
+      locked: See how to unlock a slot
+      nobody: Nobody gains
+      keeps: main {keep}%
+      tooLow: '{n} too low for your main.'
+      coach: '{name} (lvl {lvl} instead of {now}) would level them.'
+      favorite: This zone favourite ({name}) may replace it.
+      noCoach: No main close enough, level one of them first.
+      take: Use it
+      queued: '{name} takes over after this fight.'
+      cancel: Cancel
+      idle: 'No XP: {n}.'
+      clean: Remove
+      undo: Undo
+      settings: Auto, slots and info
+      auto: Auto
+      added: '{name} added ({now}% each).'
+      addedLess: '{name} added: each goes from {was}% to {now}%.'
+      removed: '{name} removed.'
+      swapped: '{name} replaces {out}.'
+      cleaned: 'Removed: {names}.'
+    CardStatus:
+      gains: +{share}% XP
+      exhausted: Exhausted
+      locked: XP locked
+      maxed: Max level
+      frozen: XP frozen
+      tooLow: Too low
+    Settings:
+      title: Multi-EXP settings
+      auto: Auto fill
+      goal:
+        low: Level the low ones
+        evo: Evolve
+      keepPrincipal: Keep my main (only those within {gap} levels)
+      autoReplace: Replace on its own those who are done (max level, exhausted, nothing left to evolve)
+      empty: Nobody can gain with this setting.
+      team: 'Team:'
+      principalChange: '{name} (lvl {lvl}) becomes main instead of lvl {now}: your fights get harder.'
+      apply: Apply
+      applied: New team.
+      filters: Hide from the list
+      rules: How it works
+      pool: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. Total XP of a fight right now: {total}%.'
+    Swap:
+      title: List full
+      text: Who should {name} replace?
+      out: Replace {out} with {name}
+    Toggle:
+      label: 'Multi-EXP: {name}'
   bar:
     PatronCard:
       tip: Tip for you
@@ -9889,6 +9944,9 @@ stores:
     done: '{name} gets up from the couch (level {lvl}). It looks like it had a great time.'
   evolution:
     held: '{name} can evolve! The evolution screen will open once the current action ends.'
+  multiExpAuto:
+    inFight: Sort out the Multi-EXP after this fight.
+    replaced: 'Multi-EXP: {names} takes a free slot.'
 common:
   loading: Loading…
   pleaseWait: Please wait

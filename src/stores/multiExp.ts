@@ -80,6 +80,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   const legacyUnlocked = ref(false)
   /** Highest slot count already announced, to toast new slots once. */
   const announcedSlots = ref(0)
+  /** Incrémenté quand un membre part tout seul (occupé, épuisé). */
+  const autoRemoved = ref(0)
 
   const unlocked = computed(() => legacyUnlocked.value || player.hasBadge(MULTI_EXP_UNLOCK_ARENA))
 
@@ -276,8 +278,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   }
 
   /** Retire d'un coup tous les membres non éligibles ; renvoie ceux retirés. */
-  function removeIneligible(): DexShlagemon[] {
-    const gone = ineligible.value.map(i => i.mon)
+  function removeIneligible(keepTooLow = false): DexShlagemon[] {
+    const gone = ineligible.value.filter(i => !keepTooLow || i.reason !== 'tooLow').map(i => i.mon)
     const ids = new Set(gone.map(m => m.id))
     memberIds.value = memberIds.value.filter(id => !ids.has(id))
     return gone
@@ -293,6 +295,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       ? inId
       : m.id)
     return true
+  }
+
+  /** Remplace toute la liste (remplissage automatique, annulation). */
+  function setTeam(ids: readonly string[]) {
+    memberIds.value = ids.filter(id => dex.shlagemons.some(m => m.id === id)).slice(0, slots.value)
   }
 
   function toggle(id: string) {
@@ -378,6 +385,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
         return
       const gone = dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id))
       memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
+      autoRemoved.value += 1
       const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
       toast.warning(i18n.global.t('stores.multiExp.busyRemoved', { names, count: gone.length }), {
         category: 'shlagemon',
@@ -399,6 +407,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
         return
       const gone = dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now()))
       memberIds.value = memberIds.value.filter(id => !gone.some(m => m.id === id))
+      autoRemoved.value += 1
       const names = gone.map(m => i18n.global.t(m.base.name)).join(', ')
       toast.warning(i18n.global.t('stores.multiExp.exhaustedRemoved', { names, count: gone.length }), {
         category: 'shlagemon',
@@ -433,6 +442,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     memberIds,
     legacyUnlocked,
     announcedSlots,
+    autoRemoved,
+    wasted,
+    setTeam,
     unlocked,
     objectives,
     completedCount,

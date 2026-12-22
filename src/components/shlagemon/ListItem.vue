@@ -205,7 +205,7 @@ const metric = computed<{ kind: 'rarity' | 'text', text: string, exact?: string 
 
 /**
  * Un seul cadre par carte : le plus fort des états cumulés l'emporte
- * (principal > nouveau > multi-EXP > légendaire > occupé). Les autres restent
+ * (principal > nouveau > légendaire > occupé ; le Multi-EXP n'a pas de cadre, seulement son icône). Les autres restent
  * visibles par leurs pastilles, jamais par la couleur seule.
  */
 const frame = computed<CardState | null>(() => {
@@ -213,8 +213,6 @@ const frame = computed<CardState | null>(() => {
     return 'principal'
   if (_props.isHighlighted || shouldHighlight.value)
     return 'new'
-  if (isMultiExp.value)
-    return 'multi'
   if (isLegendary.value)
     return 'legend'
   return _props.mon.busy ? 'busy' : null
@@ -226,7 +224,6 @@ const STRIP = 'before:pointer-events-none before:absolute before:-left-0.5 befor
 const FRAMES: Record<CardState, string> = {
   principal: `!border-sky-600 dark:!border-sky-400 !ring-[3px] !ring-sky-600/30 dark:!ring-sky-400/30 !bg-sky-500/5 ${STRIP} before:bg-sky-600 dark:before:bg-sky-400`,
   new: `!border-emerald-600/60 dark:!border-emerald-400/60 !ring-0 !bg-emerald-500/5 ${STRIP} before:bg-emerald-600 dark:before:bg-emerald-400`,
-  multi: `!border-pink-600/60 dark:!border-pink-400/60 !ring-0 ${STRIP} before:bg-pink-600 dark:before:bg-pink-400`,
   legend: '!border-yellow-600 dark:!border-amber-400 !ring-0 bg-gradient-to-r from-yellow-600/15 dark:from-amber-400/15 to-transparent',
   busy: `!border-slate-500/60 dark:!border-slate-400/60 !ring-0 ${STRIP} before:bg-slate-500 dark:before:bg-slate-400 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgb(100_116_139/0.12)_6px_7px)]`,
 }
@@ -353,7 +350,7 @@ function onActivate() {
         <div class="truncate text-left text-[15px] font-semibold">
           {{ t(mon.base.name) }}
         </div>
-        <MultiExpLevelGap v-if="showLineage" :mon="mon" />
+        <MultiExpCardStatus v-if="showLineage" :mon="mon" />
         <div class="min-w-0 flex items-center gap-1 overflow-hidden">
           <MultiExpHints v-if="showLineage" :mon="mon" class="shrink-0 !flex-nowrap" />
           <ShlagemonTypeIcon
@@ -460,7 +457,7 @@ function onActivate() {
     <div class="flex items-center justify-center gap-1 text-sm font-semibold leading-tight">
       <span class="truncate">{{ t(mon.base.name) }}</span>
     </div>
-    <MultiExpLevelGap v-if="showLineage" :mon="mon" class="self-center" />
+    <MultiExpCardStatus v-if="showLineage" :mon="mon" class="justify-center" />
     <MultiExpHints v-if="showLineage" :mon="mon" class="justify-center" />
     <div class="flex flex-wrap items-center justify-center gap-1">
       <ShlagemonTypeIcon

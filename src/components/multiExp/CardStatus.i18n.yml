@@ -1,0 +1,14 @@
+fr:
+  gains: '+{share} % XP'
+  exhausted: Épuisé
+  locked: XP bloquée
+  maxed: Niv. max
+  frozen: XP gelée
+  tooLow: Trop bas
+en:
+  gains: '+{share}% XP'
+  exhausted: Exhausted
+  locked: XP locked
+  maxed: Max level
+  frozen: XP frozen
+  tooLow: Too low

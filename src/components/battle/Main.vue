@@ -27,6 +27,7 @@ const zoneMaxLevel = computed(() =>
 const { selectedAt } = storeToRefs(zone)
 const progress = useZoneProgressStore()
 const multiExp = useMultiExpStore()
+const principalChange = usePrincipalChangeStore()
 const events = useEventStore()
 const game = useGameStore()
 const audio = useAudioStore()
@@ -210,11 +211,13 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     notifyAchievement({ type: 'battle-loss' })
   }
   enemy.value = null
+  principalChange.flushQueued()
   startBattle()
 }
 
 function onCapture() {
   enemy.value = null
+  principalChange.flushQueued()
   startBattle()
 }
 </script>

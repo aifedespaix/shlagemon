@@ -24,6 +24,8 @@ interface Props {
   externalControls?: boolean
   /** Pastilles de lignée/évolution sur chaque carte (sélecteur du Multi-EXP). */
   showLineage?: boolean
+  /** Mode Multi-EXP du Shlagédex : une icône par Shlagémon, liste complète. */
+  multiExpMode?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -35,6 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
   locked: undefined,
   externalControls: false,
   showLineage: false,
+  multiExpMode: false,
 })
 
 const emit = defineEmits<{
@@ -158,7 +161,10 @@ const SEARCH_DELAY_MS = 150
  */
 const localStatus = ref<DexStatus>('all')
 const statusFilter = computed<DexStatus>({
-  get: () => props.externalControls ? filter.status : localStatus.value,
+  // En mode Multi-EXP, un filtre ne doit pas cacher des membres : on voit tout.
+  get: () => props.multiExpMode
+    ? 'all'
+    : props.externalControls ? filter.status : localStatus.value,
   set: (v) => {
     if (props.externalControls)
       filter.status = v
@@ -397,6 +403,7 @@ watch(
           <slot name="header-extra" />
         </div>
         <ShlagemonFinishedFilter
+          v-if="!props.multiExpMode"
           v-model="statusFilter"
           :manage="props.externalControls"
         />
@@ -415,28 +422,35 @@ watch(
             </span>
           </UiInfo>
         </div>
-        <ShlagemonSwipeRow
+        <div
           v-for="mon in visibleMons"
           :key="mon.id"
-          :mon="mon"
-          :swipe="props.externalControls && !isLocked"
-          :grid="filter.view === 'grid'"
+          :class="props.multiExpMode ? (filter.view === 'grid' ? 'min-w-0 flex flex-col gap-1' : 'flex items-stretch gap-1') : 'contents'"
         >
-          <ShlagemonListItem
-            :mon="mon"
-            :is-active="isActive(mon)"
-            :is-highlighted="isHighlighted(mon)"
-            :disabled="props.disabledIds.includes(mon.id)"
-            :locked="isLocked"
-            :item="mon.heldItemId ? items[mon.heldItemId] : null"
-            :show-checkbox="props.showCheckbox"
-            :show-lineage="props.showLineage"
-            :layout="filter.view"
-            :sort-by="filter.sortBy"
-            @click="() => handleSelect(mon)"
-            @activate="() => handleActivate(mon)"
-          />
-        </ShlagemonSwipeRow>
+          <div :class="props.multiExpMode ? 'min-w-0 flex flex-1 flex-col' : 'contents'">
+            <ShlagemonSwipeRow
+              :mon="mon"
+              :swipe="props.externalControls && !isLocked && !props.multiExpMode"
+              :grid="filter.view === 'grid'"
+            >
+              <ShlagemonListItem
+                :mon="mon"
+                :is-active="isActive(mon)"
+                :is-highlighted="isHighlighted(mon)"
+                :disabled="props.disabledIds.includes(mon.id)"
+                :locked="isLocked"
+                :item="mon.heldItemId ? items[mon.heldItemId] : null"
+                :show-checkbox="props.showCheckbox"
+                :show-lineage="props.showLineage || props.multiExpMode"
+                :layout="filter.view"
+                :sort-by="filter.sortBy"
+                @click="() => handleSelect(mon)"
+                @activate="() => handleActivate(mon)"
+              />
+            </ShlagemonSwipeRow>
+          </div>
+          <MultiExpToggle v-if="props.multiExpMode" :mon="mon" :grid="filter.view === 'grid'" />
+        </div>
       </div>
       <!-- Sentinelle : déclenche le rendu des cartes suivantes en défilant -->
       <div v-if="hasMore" ref="sentinel" class="h-px shrink-0" aria-hidden="true" />

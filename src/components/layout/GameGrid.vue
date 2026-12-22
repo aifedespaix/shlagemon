@@ -869,7 +869,6 @@ onMounted(quests.start)
 
     <BallSelectionModal />
     <InventoryWearableItemModal />
-    <MultiExpModal />
     <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="croaModal.open.value" />
     <BeltStatsModal v-if="resistance.beltOwned" v-model="beltModal.open.value" />
     <MultiExpPrincipalChangeModal />

@@ -1,4 +1,6 @@
 fr:
+  done: Terminé
   new: 'Vous avez {n} nouveau Shlagémon | Vous avez {n} nouveaux Shlagémons'
 en:
+  done: Done
   new: 'You have {n} new Shlagemon | You have {n} new Shlagemons'

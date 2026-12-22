@@ -1,0 +1,8 @@
+fr:
+  title: Liste pleine
+  text: 'Qui remplacer par {name} ?'
+  out: 'Remplacer {out} par {name}'
+en:
+  title: List full
+  text: 'Who should {name} replace?'
+  out: 'Replace {out} with {name}'

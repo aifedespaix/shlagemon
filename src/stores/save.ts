@@ -46,6 +46,7 @@ const PERSISTED_STORE_GETTERS = {
   mainPanel: useMainPanelStore,
   miniGame: useMiniGameStore,
   multiExp: useMultiExpStore,
+  multiExpAuto: useMultiExpAutoStore,
   pcFiles: usePcFilesStore,
   pcGames: usePcGamesStore,
   player: usePlayerStore,
