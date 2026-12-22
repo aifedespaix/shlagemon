@@ -1,67 +1,79 @@
 import { describe, expect, it } from 'vitest'
 import {
+  columnBoxes,
   defaultSidebarState,
   FOLDED_HEIGHT,
+  isColumnCollapsed,
   isSplit,
   normalizeSidebarState,
-  sidebarBoxes,
   snapRatio,
+  TAB_SIZE,
   toggleFold,
 } from './sidebarLayout'
 
 const open = defaultSidebarState(1920, 1080)
+const both = ['inventory', 'achievements'] as const
 
 describe('sidebar layout', () => {
   it('starts with both panels on a large screen', () => {
     expect(open).toEqual({
-      rail: false,
       folded: { inventory: false, achievements: false },
       ratio: 0.6,
     })
   })
 
-  it('folds the second panel and starts with the rail on a small narrow screen', () => {
-    const state = defaultSidebarState(1280, 720)
-    expect(state.rail).toBe(true)
-    expect(state.folded).toEqual({ inventory: false, achievements: true })
+  it('starts put away on a narrow screen, without achievements on a short one', () => {
+    expect(defaultSidebarState(1280, 720).folded).toEqual({ inventory: true, achievements: true })
+    expect(defaultSidebarState(1600, 720).folded).toEqual({ inventory: false, achievements: true })
   })
 
-  it('never keeps both panels folded', () => {
-    const folded = toggleFold({
-      ...open,
-      folded: { inventory: false, achievements: true },
-    }, 'inventory')
-    expect(folded.folded).toEqual({ inventory: true, achievements: false })
+  it('turns the former icon rail into a put away column', () => {
     expect(normalizeSidebarState({
-      folded: { inventory: true, achievements: true },
-    }, open).folded.achievements).toBe(false)
+      rail: true,
+      folded: { inventory: false, achievements: false },
+    }, open).folded)
+      .toEqual({ inventory: true, achievements: true })
   })
 
-  it('gives a panel the whole height by folding the other one', () => {
-    const full = toggleFold(open, 'achievements')
-    expect(full.folded).toEqual({ inventory: false, achievements: true })
-    expect(toggleFold(full, 'achievements').folded).toEqual({ inventory: false, achievements: false })
-    expect(toggleFold(full, 'inventory').folded).toEqual({ inventory: true, achievements: false })
+  it('never opens or closes the other panel', () => {
+    const one = toggleFold(open, 'inventory')
+    expect(one.folded).toEqual({ inventory: true, achievements: false })
+    const none = toggleFold(one, 'achievements')
+    expect(none.folded).toEqual({ inventory: true, achievements: true })
+    expect(isColumnCollapsed(both, none.folded)).toBe(true)
+    expect(toggleFold(none, 'achievements').folded).toEqual({ inventory: true, achievements: false })
   })
 
   it('shares the height according to the ratio', () => {
-    const boxes = sidebarBoxes(['inventory', 'achievements'], open)
-    expect(boxes.inventory?.height).toBe('calc(60% - calc(0.25rem / 2))')
-    expect(boxes.achievements?.alignSelf).toBe('end')
-    expect(isSplit(['inventory', 'achievements'], open)).toBe(true)
+    const boxes = columnBoxes(both, open.folded, open.ratio)
+    expect(boxes.inventory?.height).toBe('calc(60% - 0.25rem / 2)')
+    expect(boxes.achievements?.top).toBe('calc(60% + 0.25rem / 2)')
+    expect(isSplit(both, open.folded)).toBe(true)
   })
 
-  it('shrinks a folded panel to its title bar', () => {
-    const state = toggleFold(open, 'achievements')
-    const boxes = sidebarBoxes(['inventory', 'achievements'], state)
+  it('shrinks a put away panel to its title bar', () => {
+    const folded = toggleFold(open, 'achievements').folded
+    const boxes = columnBoxes(both, folded, open.ratio)
     expect(boxes.achievements?.height).toBe(FOLDED_HEIGHT)
     expect(boxes.inventory?.height).toBe(`calc(100% - ${FOLDED_HEIGHT} - 0.25rem)`)
-    expect(isSplit(['inventory', 'achievements'], state)).toBe(false)
+    expect(isSplit(both, folded)).toBe(false)
+  })
+
+  it('turns every panel into a square tab when the column is put away', () => {
+    const boxes = columnBoxes(both, { inventory: true, achievements: true }, 0.6)
+    expect(boxes.inventory?.width).toBe(TAB_SIZE)
+    expect(boxes.achievements?.height).toBe(TAB_SIZE)
+    expect(boxes.achievements?.top).not.toBe(boxes.inventory?.top)
   })
 
   it('gives the whole height to a lone panel', () => {
-    expect(sidebarBoxes(['achievements'], open)).toEqual({
-      achievements: { height: '100%', alignSelf: 'start' },
+    expect(columnBoxes(['achievements'], open.folded, 0.6)).toEqual({
+      achievements: {
+        left: '0px',
+        top: '0px',
+        width: '100%',
+        height: '100%',
+      },
     })
   })
 

@@ -11,8 +11,6 @@ export interface BackContext {
   modalOpen: boolean
   /** A story dialog is on screen: it cannot be dismissed with « back ». */
   storyDialog: boolean
-  /** Desktop: a sidebar tool opened as a flyout. */
-  flyout: boolean
   /** The map replaces the scene. */
   mapOpen: boolean
   /** A card over the map (zone or village sheet) is open: closed before the map. */
@@ -38,7 +36,6 @@ export interface BackContext {
 export type BackAction
   = | 'close-modal'
     | 'ignore'
-    | 'close-flyout'
     | 'close-map'
     | 'close-sheet'
     | 'collapse-tool'
@@ -58,8 +55,6 @@ export function resolveBack(ctx: BackContext): BackAction {
     return 'close-modal'
   if (ctx.storyDialog || ctx.traveling)
     return 'ignore'
-  if (ctx.flyout)
-    return 'close-flyout'
   if (ctx.mapOpen)
     return ctx.mapCard ? 'layer' : 'close-map'
   if (ctx.sheetOpen)

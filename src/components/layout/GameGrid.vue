@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import type { Component, CSSProperties } from 'vue'
-import type { RailItem } from '~/components/layout/SidebarRail.vue'
 import type { BadgeColor } from '~/type/badge'
 import type { LayoutPanelId, LayoutScene, PanelPlacement, ToolPanelId } from '~/type/layout'
 import type { SidebarTool } from '~/utils/sidebarLayout'
-import SidebarRail from '~/components/layout/SidebarRail.vue'
 import NotificationPanel from '~/components/notification/Panel.vue'
 import PanelAchievements from '~/components/panel/Achievements.vue'
 import PanelInventory from '~/components/panel/Inventory.vue'
@@ -16,8 +14,8 @@ import { allShlagemons } from '~/data/shlagemons'
 import { TOOL_PANELS } from '~/type/layout'
 import { HAPTIC } from '~/utils/haptics'
 import { computeLayoutGrid } from '~/utils/layoutGrid'
-import { rightColumnBoxes as computeRightBoxes, RIGHT_MAX_RATIO, RIGHT_MIN_RATIO } from '~/utils/notifications'
-import { boxStyle, FOLDED_HEIGHT, isSplit, RAIL_OFFSET, RAIL_WIDTH, SIDE_WIDTH, SIDEBAR_TOOLS, sidebarBoxes } from '~/utils/sidebarLayout'
+import { RIGHT_MAX_RATIO, RIGHT_MIN_RATIO } from '~/utils/notifications'
+import { boxStyle, columnBoxes, FOLD_MS, isColumnCollapsed, isSplit, SIDE_WIDTH, SIDEBAR_TOOLS } from '~/utils/sidebarLayout'
 
 /**
  * Game screen in three layers: the scene and the tool panels at the base, the
@@ -47,12 +45,87 @@ const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, 
   from.breakpoint === to.breakpoint && from.scene === to.scene && from.activity === to.activity
     ? 'resize'
     : 'switch', () => travel.active || Date.now() - travel.arrivalAt < 300)
-const grid = computed(() => computeLayoutGrid(committed.value))
 const isMobile = computed(() => committed.value.breakpoint === 'mobile')
 
+/*
+ * Side columns. Putting a panel away is not a view transition: the panel itself
+ * turns into a title bar or an icon tab, animated by CSS.
+ */
+const sidebarPanels = computed(() => SIDEBAR_TOOLS.filter(tool => committed.value.tools.includes(tool)))
+const rightPanels = computed(() => {
+  if (isMobile.value || !committed.value.tools.includes('dex'))
+    return []
+  return ['dex', 'notifications'] as const
+})
+const rightFolded = computed(() => ({ dex: notifications.dexFolded, notifications: notifications.panelFolded }))
+const collapsed = computed(() => ({
+  left: !isMobile.value && isColumnCollapsed(sidebarPanels.value, layout.sidebar.folded),
+  right: isColumnCollapsed(rightPanels.value, rightFolded.value),
+}))
+const leftBoxes = computed(() => columnBoxes(sidebarPanels.value, layout.sidebar.folded, layout.sidebar.ratio))
+const rightBoxes = computed(() => columnBoxes(rightPanels.value, rightFolded.value, notifications.dexRatio))
+const grid = computed(() => computeLayoutGrid({ ...committed.value, collapsed: collapsed.value }))
+
+/** Panel of a side column, at its place in the column (not enlarged over the others). */
+function isSidePanel(tool: ToolPanelId): boolean {
+  if (isMobile.value || committed.value.expanded === tool)
+    return false
+  return tool === 'dex' || isSidebarTool(tool)
+}
+
+function isPutAway(tool: ToolPanelId | 'notifications'): boolean {
+  if (tool === 'dex' || tool === 'notifications')
+    return rightFolded.value[tool]
+  return isSidebarTool(tool) && layout.sidebar.folded[tool]
+}
+
+/** Whether the panel is an icon tab: its whole column is put away. */
+function isTab(tool: ToolPanelId | 'notifications'): boolean {
+  if (isMobile.value || committed.value.expanded === tool)
+    return false
+  if (tool === 'dex' || tool === 'notifications')
+    return collapsed.value.right
+  return isSidebarTool(tool) && collapsed.value.left
+}
+
+function sideClasses(tool: ToolPanelId | 'notifications') {
+  const side = !isMobile.value && committed.value.expanded !== tool
+    && (tool === 'dex' || tool === 'notifications' || isSidebarTool(tool))
+  return {
+    'layout-side': side,
+    'layout-folded': side && isPutAway(tool),
+    'layout-tab': side && isTab(tool),
+  }
+}
+
+function toggleSidePanel(tool: ToolPanelId | 'notifications'): void {
+  if (tool === 'dex')
+    notifications.toggleDexFold()
+  else if (tool === 'notifications')
+    notifications.toggleFold()
+  else if (isSidebarTool(tool))
+    layout.foldSidebarTool(tool)
+}
+
+/** The fold transitions only run while a column is changing shape, never on a window resize. */
+const folding = ref(false)
+let foldingTimer: ReturnType<typeof setTimeout> | undefined
+watch(() => [
+  layout.sidebar.folded.inventory,
+  layout.sidebar.folded.achievements,
+  notifications.dexFolded,
+  notifications.panelFolded,
+].join(), () => {
+  folding.value = true
+  clearTimeout(foldingTimer)
+  foldingTimer = setTimeout(() => folding.value = false, FOLD_MS + 60)
+})
+
 const gridStyle = computed<CSSProperties>(() => ({
-  gridTemplateColumns: grid.value.columns,
-  gridTemplateRows: grid.value.rows,
+  'gridTemplateColumns': grid.value.columns,
+  'gridTemplateRows': grid.value.rows,
+  '--side-width': SIDE_WIDTH,
+  '--fold-duration': `${FOLD_MS}ms`,
 }))
 
 const LAYER_Z_INDEX = { base: 0, activity: 10, expanded: 20 } as const satisfies Record<PanelPlacement['layer'], number>
@@ -168,16 +241,14 @@ if (typeof window !== 'undefined') {
 
 /**
  * Closing a tool panel. The map gives the center back to the scene. Mobile:
- * back to the game alone (like a swipe down on the sheet). Desktop: only a flyout has a cross. The deployed sidebar
- * has none (the rail button and « [ » reduce the column), and the map and dex columns are permanent.
+ * back to the game alone (like a swipe down on the sheet). Desktop side panels
+ * are not closed but put away (see `foldAction`).
  */
 function closeAction(tool: ToolPanelId): (() => void) | null {
   if (tool === 'map')
     return () => layout.closeMap()
   if (isMobile.value)
     return () => layout.closeTool()
-  if (isSidebarTool(tool) && isFlyout(tool))
-    return () => layout.closeFlyout()
   return null
 }
 
@@ -199,16 +270,58 @@ function toolAction(tool: ToolPanelId) {
   }
 }
 
-/** Fold button of a deployed sidebar panel: a chevron towards where the panel goes. */
-function foldAction(tool: ToolPanelId) {
-  const panel = toolMeta.value[tool].title
-  const folded = !!layout.sidebar.folded[tool as SidebarTool]
+/** Button shown in the title bar of a side panel: the chevron says where the panel goes. */
+function foldAction(tool: ToolPanelId | 'notifications') {
+  const panel = tool === 'notifications'
+    ? t('components.notification.Panel.title')
+    : toolMeta.value[tool].title
+  const right = tool === 'dex' || tool === 'notifications'
+  const present: readonly (ToolPanelId | 'notifications')[] = right ? rightPanels.value : sidebarPanels.value
+  const first = present[0] === tool
+  if (isPutAway(tool)) {
+    return {
+      folded: true,
+      turn: first ? 180 : 0,
+      label: t('components.layout.GameGrid.unfold', { panel }),
+    }
+  }
+  if (present.some(other => other !== tool && !isPutAway(other))) {
+    return {
+      folded: false,
+      turn: first ? 0 : 180,
+      label: t('components.layout.GameGrid.fold', { panel }),
+    }
+  }
   return {
-    folded,
-    icon: folded ? 'i-carbon-chevron-down' : 'i-carbon-chevron-up',
-    label: folded
-      ? t('components.layout.GameGrid.unfold', { panel })
-      : t('components.layout.GameGrid.fold', { panel }),
+    folded: false,
+    turn: right
+      ? 90
+      : -90,
+    label: t('components.layout.GameGrid.foldColumn', { panel }),
+  }
+}
+
+/** Name of a tab, with its keyboard shortcut. */
+function tabLabel(tool: ToolPanelId | 'notifications'): string {
+  const panel = tool === 'notifications'
+    ? t('components.notification.Panel.title')
+    : toolMeta.value[tool].title
+  const keys: Partial<Record<ToolPanelId | 'notifications', string>> = {
+    inventory: 'I',
+    achievements: 'S',
+    dex: 'D',
+    notifications: 'N',
+  }
+  return `${t('components.layout.GameGrid.unfold', { panel })} (${keys[tool]})`
+}
+
+/** Tooltip of a tab, beside the strip so that it hides neither tab. */
+function tabTooltip(tool: ToolPanelId | 'notifications') {
+  return {
+    content: tabLabel(tool),
+    placement: tool === 'dex' || tool === 'notifications'
+      ? 'left' as const
+      : 'right' as const,
   }
 }
 
@@ -279,51 +392,21 @@ function isSidebarTool(tool: ToolPanelId): tool is SidebarTool {
   return (SIDEBAR_TOOLS as readonly ToolPanelId[]).includes(tool)
 }
 
-const sidebarPanels = computed(() => SIDEBAR_TOOLS.filter(tool => committed.value.tools.includes(tool)))
-const boxes = computed(() => sidebarBoxes(sidebarPanels.value, layout.sidebar))
-
-/** Whether a sidebar tool is shown as a flyout over the scene (column reduced to its rail). */
-function isFlyout(tool: ToolPanelId): boolean {
-  return !isMobile.value && isSidebarTool(tool) && committed.value.railed
-    && committed.value.expanded !== tool && layout.flyout === tool
-}
-
 /** Whether a tool is currently on screen. */
 function isToolVisible(tool: ToolPanelId): boolean {
-  if (!placementOf(tool))
-    return false
-  if (!isMobile.value && isSidebarTool(tool) && committed.value.railed && committed.value.expanded !== tool)
-    return layout.flyout === tool
-  return true
+  return !!placementOf(tool)
 }
 
-/** Whether the tool lives in the deployed sidebar (not expanded, not a flyout). */
-function inDeployedSidebar(tool: ToolPanelId): tool is SidebarTool {
-  return !isMobile.value && isSidebarTool(tool) && !committed.value.railed && committed.value.expanded !== tool
-}
-
-/** Sidebar tools get their height from the sidebar state, or float as a flyout. */
-function sidebarStyle(tool: ToolPanelId, style: CSSProperties): CSSProperties {
-  if (isMobile.value || !isSidebarTool(tool) || committed.value.expanded === tool)
+/** Panels of the side columns take their box from the state of their column. */
+function sideStyle(tool: ToolPanelId, style: CSSProperties): CSSProperties {
+  if (!isSidePanel(tool))
     return style
-  if (isFlyout(tool)) {
-    return {
-      ...style,
-      zIndex: 25,
-      justifySelf: 'start',
-      marginLeft: RAIL_OFFSET,
-      width: `calc(${SIDE_WIDTH} - ${RAIL_OFFSET})`,
-      maxWidth: 'calc(100vw - 4rem)',
-      height: '100%',
-      boxShadow: '0 14px 40px -8px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(100 116 139 / 0.4)',
-    }
-  }
-  if (committed.value.railed)
-    return style
+  const box = tool === 'dex'
+    ? rightBoxes.value.dex
+    : leftBoxes.value[tool as SidebarTool]
   return {
     ...style,
-    marginLeft: RAIL_OFFSET,
-    ...boxStyle(boxes.value[tool]),
+    ...boxStyle(box),
   }
 }
 
@@ -340,24 +423,8 @@ watch(showNotifications, (shown) => {
   notifications.desktopPanelShown = shown
 }, { immediate: true })
 
-const NOTIFICATIONS_GAP = '0.25rem'
-/** Heights of the dex and the journal, which share the right column. */
-const rightColumnBoxes = computed(() => computeRightBoxes(
-  notifications.panelFolded
-    ? 'notifications'
-    : notifications.dexFolded
-      ? 'dex'
-      : null,
-  notifications.dexRatio,
-  FOLDED_HEIGHT,
-  NOTIFICATIONS_GAP,
-))
-
 /** The Shlagédex and the journal share the column: a splitter sits between them when both are open. */
-const showRightSplitter = computed(() => showNotifications.value && !notifications.panelFolded && !notifications.dexFolded)
-const dexFoldable = computed(() => showNotifications.value)
-
-const dexFoldLabel = computed(() => t(notifications.dexFolded ? 'components.layout.GameGrid.unfold' : 'components.layout.GameGrid.fold', { panel: toolMeta.value.dex.title }))
+const showRightSplitter = computed(() => showNotifications.value && isSplit(rightPanels.value, rightFolded.value))
 
 /** Blinks the panel the player has just asked for while it was already open. */
 const flashing = ref<string | null>(null)
@@ -376,9 +443,7 @@ watch(() => notifications.flash, (flash) => {
 /** Panel style, following the finger while its title bar is dragged. */
 function toolStyle(tool: ToolPanelId): CSSProperties {
   const swipe = swipes[tool]
-  const style = sidebarStyle(tool, panelStyle(tool))
-  if (tool === 'dex' && showNotifications.value)
-    Object.assign(style, rightColumnBoxes.value.dex)
+  const style = sideStyle(tool, panelStyle(tool))
   if (!swipe.dragging.value)
     return style
   const limit = 90
@@ -398,7 +463,7 @@ function toolStyle(tool: ToolPanelId): CSSProperties {
   }
 }
 
-/** Escape closes the map or the mobile sheet, brings an expanded tool back to its place, or closes a flyout. */
+/** Escape closes the map or the mobile sheet, or brings an expanded tool back to its place. */
 function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
   if (event.key === 'Escape' && (tool === 'map' || (isMobile.value && layout.sheetOpen))) {
     event.stopPropagation()
@@ -410,39 +475,18 @@ function onToolKeydown(tool: ToolPanelId, event: KeyboardEvent): void {
     closeAction(tool)?.()
     return
   }
-  if (event.key === 'Escape' && isFlyout(tool)) {
-    event.stopPropagation()
-    layout.closeFlyout()
-    return
-  }
   if (event.key === 'Escape' && committed.value.expanded === tool) {
     event.stopPropagation()
     layout.toggleExpanded(tool)
   }
 }
 
-const railItems = computed<RailItem[]>(() => sidebarPanels.value.map(tool => ({
-  id: tool,
-  title: toolMeta.value[tool].title,
-  icon: toolMeta.value[tool].icon ?? '',
-  badge: toolMeta.value[tool].badge,
-  badgeColor: toolMeta.value[tool].badgeColor,
-  clearable: !!toolMeta.value[tool].badgeClick,
-  active: committed.value.railed
-    ? layout.flyout === tool
-    : !layout.sidebar.folded[tool],
-  shortcut: tool === 'inventory'
-    ? 'I'
-    : 'S',
-})))
-
 const showSplitter = computed(() =>
   !isMobile.value
-  && !committed.value.railed
   && !committed.value.expanded
   && !!placementOf('inventory')
   && !isCovered('inventory')
-  && isSplit(sidebarPanels.value, layout.sidebar),
+  && isSplit(sidebarPanels.value, layout.sidebar.folded),
 )
 
 /** Mobile: a bottom sheet is open, the game above it closes it on tap. */
@@ -451,14 +495,10 @@ const sheetScrim = computed(() => {
   return isMobile.value && !!tool && tool !== 'map' && committed.value.expanded !== tool
 })
 
-/** Title bar click: folds a panel of the deployed sidebar. */
+/** Title bar click: puts a side panel away, or opens it again. A tab is opened by its own button. */
 function onTitleClick(tool: ToolPanelId): void {
-  if (tool === 'dex' && dexFoldable.value) {
-    notifications.toggleDexFold()
-    return
-  }
-  if (inDeployedSidebar(tool) && sidebarPanels.value.length === 2)
-    layout.foldSidebarTool(tool)
+  if (isSidePanel(tool) && !isTab(tool))
+    toggleSidePanel(tool)
 }
 
 const draggingSplit = ref(false)
@@ -529,17 +569,7 @@ function onSplitKeydown(event: KeyboardEvent): void {
   layout.setSidebarRatio(Math.min(0.8, Math.max(0.2, layout.sidebar.ratio + step)))
 }
 
-// A flyout closes when the player clicks anywhere else.
-useEventListener('pointerdown', (event) => {
-  if (!layout.flyout)
-    return
-  const target = event.target as HTMLElement | null
-  if (target?.closest('[data-sidebar-flyout], [data-sidebar-rail]'))
-    return
-  layout.closeFlyout()
-})
-
-// Shortcuts: I inventory, S achievements, M map, [ reduces or deploys the column.
+// Shortcuts: I inventory, S achievements, D dex, N notifications, M map, [ and ] a whole column.
 const keyboardCapture = useKeyboardCaptureStore()
 useEventListener('keydown', (event) => {
   if (isMobile.value || keyboardCapture.capturing || event.defaultPrevented || event.metaKey || event.repeat)
@@ -548,9 +578,14 @@ useEventListener('keydown', (event) => {
   if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable))
     return
   // "[" needs AltGr on some keyboards, so modifiers are only refused for letters.
-  if (event.key === '[' && layout.sidebarTools.length) {
+  if (event.key === '[' && sidebarPanels.value.length) {
     event.preventDefault()
-    layout.toggleRail()
+    layout.toggleSidebar()
+    return
+  }
+  if (event.key === ']' && rightPanels.value.length) {
+    event.preventDefault()
+    notifications.toggleColumn()
     return
   }
   if (event.ctrlKey || event.altKey)
@@ -571,25 +606,29 @@ useEventListener('keydown', (event) => {
     layout.toggleSidebarTool('inventory')
   else if (key === 's')
     layout.toggleSidebarTool('achievements')
+  else if (key === 'd' && rightPanels.value.length)
+    notifications.toggleDexFold()
+  else if (key === 'n' && rightPanels.value.length)
+    notifications.toggleFold()
 })
 </script>
 
 <template>
-  <div class="layout-stage h-full w-full select-none overflow-hidden p-1" :class="{ 'layout-dragging': draggingSplit }" :style="gridStyle">
-    <SidebarRail
-      v-if="!isMobile && placementOf('rail')"
-      class="layout-panel"
-      :class="{ 'layout-covered': isCovered('rail') }"
-      :style="{ ...panelStyle('rail'), width: RAIL_WIDTH, justifySelf: 'start' }"
-      :inert="isCovered('rail') || undefined"
-      data-sidebar-rail
-      :items="railItems"
-      :railed="committed.railed"
-      :label="t('components.layout.GameGrid.railLabel')"
-      :toggle-label="committed.railed ? t('components.layout.GameGrid.railExpand') : t('components.layout.GameGrid.railCollapse')"
-      @select="layout.toggleSidebarTool($event)"
-      @toggle="layout.toggleRail()"
-      @clear="toolMeta[$event].badgeClick?.()"
+  <div class="layout-stage h-full w-full select-none overflow-hidden p-1" :class="{ 'layout-dragging': draggingSplit, 'layout-folding': folding }" :style="gridStyle">
+    <!-- Background of the strips: fades in when a column is put away. -->
+    <div
+      v-if="!isMobile && sidebarPanels.length && placementOf(sidebarPanels[0])"
+      class="layout-band"
+      :class="{ 'is-shown': collapsed.left, 'layout-covered': isCovered(sidebarPanels[0]) }"
+      :style="{ gridArea: placementOf(sidebarPanels[0])?.area }"
+      aria-hidden="true"
+    />
+    <div
+      v-if="rightPanels.length && placementOf('dex')"
+      class="layout-band"
+      :class="{ 'is-shown': collapsed.right, 'layout-covered': isCovered('dex') }"
+      :style="{ gridArea: placementOf('dex')?.area }"
+      aria-hidden="true"
     />
 
     <UiPanelWrapper
@@ -616,8 +655,7 @@ useEventListener('keydown', (event) => {
       <UiPanelWrapper
         v-if="mountedTools.includes(tool)"
         v-show="isToolVisible(tool)"
-        :title-clickable="(inDeployedSidebar(tool) && sidebarPanels.length === 2) || (tool === 'dex' && dexFoldable)"
-        :data-sidebar-flyout="isFlyout(tool) || undefined"
+        :title-clickable="isSidePanel(tool)"
         :title="tool === 'map' && !isMobile ? undefined : toolMeta[tool].title"
         :collapsible="false"
         :is-locked="toolMeta[tool].locked"
@@ -627,7 +665,7 @@ useEventListener('keydown', (event) => {
         class="layout-panel"
         :class="{
           'layout-covered': isCovered(tool),
-          'layout-folded': (inDeployedSidebar(tool) && sidebarPanels.length === 2 && layout.sidebar.folded[tool as SidebarTool]) || (tool === 'dex' && dexFoldable && notifications.dexFolded),
+          ...sideClasses(tool),
           'layout-flash': flashing === tool,
           'layout-raised': placementOf(tool)?.layer === 'expanded',
           'layout-sheet': isMobile && tool !== 'map' && committed.expanded !== tool,
@@ -669,28 +707,16 @@ useEventListener('keydown', (event) => {
             <div :class="toolAction(tool).icon" aria-hidden="true" />
           </button>
           <button
-            v-if="tool === 'dex' && dexFoldable"
-            v-tooltip="dexFoldLabel"
-            type="button"
-            class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-            :aria-label="dexFoldLabel"
-            :aria-expanded="!notifications.dexFolded"
-            @pointerdown.stop
-            @click.stop="notifications.toggleDexFold()"
-          >
-            <div :class="notifications.dexFolded ? 'i-carbon-chevron-down' : 'i-carbon-chevron-up'" aria-hidden="true" />
-          </button>
-          <button
-            v-if="inDeployedSidebar(tool) && sidebarPanels.length === 2"
+            v-if="isSidePanel(tool)"
             v-tooltip="foldAction(tool).label"
             type="button"
             class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
             :aria-label="foldAction(tool).label"
             :aria-expanded="!foldAction(tool).folded"
             @pointerdown.stop
-            @click.stop="layout.foldSidebarTool(tool)"
+            @click.stop="toggleSidePanel(tool)"
           >
-            <div :class="foldAction(tool).icon" aria-hidden="true" />
+            <div class="layout-chevron i-carbon-chevron-up" :style="{ transform: `rotate(${foldAction(tool).turn}deg)` }" aria-hidden="true" />
           </button>
           <UiCloseButton
             v-if="closeAction(tool)"
@@ -699,6 +725,17 @@ useEventListener('keydown', (event) => {
           />
         </template>
         <component :is="toolMeta[tool].component" v-if="tool !== 'dex' || shlagedex.shlagemons.length" />
+        <template #overlay>
+          <button
+            v-if="isTab(tool)"
+            v-tooltip="tabTooltip(tool)"
+            type="button"
+            class="layout-tab-button"
+            :aria-label="tabLabel(tool)"
+            aria-expanded="false"
+            @click="toggleSidePanel(tool)"
+          />
+        </template>
       </UiPanelWrapper>
     </template>
 
@@ -709,12 +746,12 @@ useEventListener('keydown', (event) => {
       :title="t('components.notification.Panel.title')"
       :badge="notifications.unreadCount"
       class="layout-panel"
-      :class="{ 'layout-covered': isCovered('dex'), 'layout-folded': notifications.panelFolded }"
-      :style="{ ...panelStyle('dex'), ...rightColumnBoxes.notifications }"
+      :class="{ 'layout-covered': isCovered('dex'), ...sideClasses('notifications') }"
+      :style="{ ...panelStyle('dex'), ...boxStyle(rightBoxes.notifications) }"
       :inert="isCovered('dex') || undefined"
       role="region"
       :aria-label="t('components.notification.Panel.title')"
-      @title-click="notifications.toggleFold()"
+      @title-click="!isTab('notifications') && notifications.toggleFold()"
     >
       <template #icon>
         <NotificationBell class="text-base" />
@@ -732,18 +769,29 @@ useEventListener('keydown', (event) => {
           <div class="i-carbon-checkmark" aria-hidden="true" />
         </button>
         <button
-          v-tooltip="notifications.panelFolded ? t('components.layout.GameGrid.unfold', { panel: t('components.notification.Panel.title') }) : t('components.layout.GameGrid.fold', { panel: t('components.notification.Panel.title') })"
+          v-tooltip="foldAction('notifications').label"
           type="button"
           class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
-          :aria-label="notifications.panelFolded ? t('components.layout.GameGrid.unfold', { panel: t('components.notification.Panel.title') }) : t('components.layout.GameGrid.fold', { panel: t('components.notification.Panel.title') })"
+          :aria-label="foldAction('notifications').label"
           :aria-expanded="!notifications.panelFolded"
           @pointerdown.stop
           @click.stop="notifications.toggleFold()"
         >
-          <div :class="notifications.panelFolded ? 'i-carbon-chevron-up' : 'i-carbon-chevron-down'" aria-hidden="true" />
+          <div class="layout-chevron i-carbon-chevron-up" :style="{ transform: `rotate(${foldAction('notifications').turn}deg)` }" aria-hidden="true" />
         </button>
       </template>
       <NotificationPanel />
+      <template #overlay>
+        <button
+          v-if="isTab('notifications')"
+          v-tooltip="tabTooltip('notifications')"
+          type="button"
+          class="layout-tab-button"
+          :aria-label="tabLabel('notifications')"
+          aria-expanded="false"
+          @click="notifications.toggleFold()"
+        />
+      </template>
     </UiPanelWrapper>
 
     <div
@@ -771,7 +819,7 @@ useEventListener('keydown', (event) => {
     <div
       v-if="showSplitter"
       class="layout-split pointer-events-none relative"
-      :style="{ ...panelStyle('inventory'), zIndex: 5, marginLeft: RAIL_OFFSET }"
+      :style="{ ...panelStyle('inventory'), zIndex: 5 }"
     >
       <div
         class="layout-split-handle pointer-events-auto absolute left-0 right-0 h-3 cursor-row-resize touch-none"
@@ -858,10 +906,134 @@ useEventListener('keydown', (event) => {
     height 220ms ease;
 }
 
-/* A folded panel only shows its title bar: the content must not peek out under it. */
-.layout-panel.layout-folded > :deep(:not(:first-child)) {
+/*
+ * Side columns. A panel keeps the same element whether open, put away to its
+ * title bar or reduced to an icon tab: its box, its icon and its badge move,
+ * its content fades. Contents keep the width of the open column, so nothing
+ * reflows while the box moves.
+ */
+.layout-side > :deep(.panel-head),
+.layout-side > :deep(.panel-body) {
+  min-width: calc(var(--side-width) - 2px);
+}
+
+/* A put away panel only shows its title bar: the content must not peek out under it. */
+.layout-panel.layout-folded > :deep(.panel-body) {
   visibility: hidden;
-  transition: visibility 0s 220ms;
+  opacity: 0;
+  transform: translateY(-0.375rem);
+}
+
+.layout-tab {
+  border-color: transparent;
+  border-radius: 0.625rem;
+  background: transparent;
+}
+
+.layout-tab > :deep(.panel-head .panel-title) {
+  grid-template-columns: minmax(0, 0fr);
+  opacity: 0;
+}
+
+.layout-tab > :deep(.panel-head > :last-child) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* The icon goes to the middle of the tab, the badge to its corner. */
+.layout-tab > :deep(.panel-head .panel-icon) {
+  color: rgb(var(--brand-ink, 107 114 128));
+  transform: translate(0.3125rem, 0.3125rem) scale(1.25);
+}
+
+.layout-tab > :deep(.panel-head .panel-badge) {
+  transform: translate(-0.375rem, -0.4375rem);
+}
+
+/* In a tab the enlarged touch area of the badge would swallow the click that opens the panel. */
+.layout-tab > :deep(.panel-head .panel-badge)::after {
+  content: none;
+}
+
+.layout-tab-button {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.layout-tab-button:hover {
+  background: rgb(148 163 184 / 0.18);
+}
+
+.layout-tab-button:focus-visible {
+  outline: 2px solid rgb(45 212 191);
+  outline-offset: -2px;
+}
+
+.layout-band {
+  border: 1px solid rgb(229 231 235);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layout-band.is-shown {
+  opacity: 1;
+}
+
+.dark .layout-band {
+  border-color: rgb(31 41 55);
+  background: rgb(17 24 39);
+}
+
+/* Motion, only while a column changes shape. Sharp start, soft landing, no bounce. */
+.layout-folding {
+  transition: grid-template-columns var(--fold-duration) cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.layout-folding .layout-side {
+  transition-property: left, top, width, height, border-radius, border-color, background-color, filter;
+  transition-duration: var(--fold-duration);
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.layout-folding .layout-side > :deep(.panel-body) {
+  transition:
+    opacity calc(var(--fold-duration) * 0.6) ease calc(var(--fold-duration) * 0.2),
+    transform var(--fold-duration) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s;
+}
+
+.layout-folding .layout-folded > :deep(.panel-body) {
+  transition:
+    opacity calc(var(--fold-duration) * 0.3) ease,
+    transform var(--fold-duration) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s calc(var(--fold-duration) * 0.3);
+}
+
+.layout-folding :deep(.panel-icon),
+.layout-folding :deep(.panel-badge),
+.layout-folding :deep(.layout-chevron) {
+  transition: transform var(--fold-duration) cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.layout-folding :deep(.panel-title) {
+  transition:
+    grid-template-columns var(--fold-duration) cubic-bezier(0.32, 0.72, 0, 1),
+    opacity calc(var(--fold-duration) * 0.45) ease;
+}
+
+.layout-folding :deep(.panel-head > :last-child) {
+  transition:
+    opacity calc(var(--fold-duration) * 0.4) ease,
+    visibility 0s;
+}
+
+.layout-folding .layout-band {
+  transition: opacity calc(var(--fold-duration) * 0.6) ease;
 }
 
 .layout-panel.layout-strip {
@@ -872,7 +1044,7 @@ useEventListener('keydown', (event) => {
 }
 
 .layout-dragging .layout-panel {
-  transition: none;
+  transition: none !important;
 }
 
 .layout-split-handle::after {

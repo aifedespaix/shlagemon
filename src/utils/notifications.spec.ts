@@ -94,21 +94,3 @@ describe('notifications utils', () => {
     expect(toastDuration(2)).toBeGreaterThan(toastDuration(1)!)
   })
 })
-
-describe('rightColumnBoxes', () => {
-  it('shares the column by ratio when both are open', async () => {
-    const { rightColumnBoxes } = await import('./notifications')
-    const boxes = rightColumnBoxes(null, 0.5, '2rem', '0.25rem')
-    expect(boxes.dex.height).toBe('calc(50% - 0.25rem / 2)')
-    expect(boxes.notifications.height).toBe('calc(50% - 0.25rem / 2)')
-  })
-
-  it('gives the rest of the column to the open panel', async () => {
-    const { rightColumnBoxes } = await import('./notifications')
-    const dexFolded = rightColumnBoxes('dex', 0.5, '2rem', '0.25rem')
-    expect(dexFolded.dex.height).toBe('2rem')
-    expect(dexFolded.notifications.height).toBe('calc(100% - 2rem - 0.25rem)')
-    const notifFolded = rightColumnBoxes('notifications', 0.5, '2rem', '0.25rem')
-    expect(notifFolded.notifications.height).toBe('2rem')
-  })
-})

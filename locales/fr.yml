@@ -1100,10 +1100,8 @@ components:
       expand: 'Agrandir : {panel}'
       collapse: 'Réduire : {panel}'
       close: Fermer
-      railLabel: Outils
-      railCollapse: Réduire la colonne
-      railExpand: Déployer la colonne
       fold: 'Plier : {panel}'
+      foldColumn: 'Ranger la colonne : {panel}'
       unfold: 'Déplier : {panel}'
       resizeHandle: Redimensionner les panneaux (double-clic pour réinitialiser)
       swipeExpand: Agrandir

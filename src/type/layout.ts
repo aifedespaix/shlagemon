@@ -52,7 +52,7 @@ export const TOOL_PANELS = [
 export type ToolPanelId = typeof TOOL_PANELS[number]
 
 /** Every panel placed on the layout grid. */
-export type LayoutPanelId = 'infos' | 'scene' | 'activity' | 'rail' | 'strip' | ToolPanelId
+export type LayoutPanelId = 'infos' | 'scene' | 'activity' | 'strip' | ToolPanelId
 
 /** Screen family, each one has its own grid. */
 export type LayoutBreakpoint = 'mobile' | 'desktop'
@@ -76,8 +76,8 @@ export interface LayoutScene {
   tools: readonly ToolPanelId[]
   /** Tool panel enlarged over the others, if any. Must be listed in `tools`. */
   expanded: ToolPanelId | null
-  /** Desktop: whether the left column is reduced to its icon rail. */
-  railed: boolean
+  /** Desktop: side columns whose panels are all put away, reduced to a strip of icons. */
+  collapsed?: { left?: boolean, right?: boolean }
   /**
    * A fight runs hidden behind a tool (mobile) or the map (both): a thin strip
    * above it keeps both HP bars in sight.

@@ -90,7 +90,7 @@ export const useLayoutStore = defineStore('layout', () => {
       : null
   })
 
-  /** Left sidebar state (rail, folded panels, split ratio), remembered between visits. */
+  /** Left column state (put away panels, split ratio), remembered between visits. */
   const storedSidebar = useLocalStorage<Partial<SidebarState>>('shlagemon-sidebar', {})
   const sidebar = computed<SidebarState>({
     get: () => normalizeSidebarState(storedSidebar.value, defaultSidebarState(
@@ -103,16 +103,8 @@ export const useLayoutStore = defineStore('layout', () => {
     )),
     set: (value) => { storedSidebar.value = value },
   })
-  /** Sidebar tool opened as a flyout over the scene while the column is a rail. */
-  const flyout = ref<SidebarTool | null>(null)
   /** Sidebar tools currently available, in display order. */
   const sidebarTools = computed(() => SIDEBAR_TOOLS.filter(tool => tools.value.includes(tool)))
-  const railed = computed(() => !ui.isMobile && sidebarTools.value.length > 0 && sidebar.value.rail)
-  const openFlyout = computed<SidebarTool | null>(() =>
-    railed.value && flyout.value && sidebarTools.value.includes(flyout.value)
-      ? flyout.value
-      : null,
-  )
 
   /** Content of the activity layer. Story dialogs take priority. */
   const activity = computed<ActivityContent | null>(() =>
@@ -146,7 +138,6 @@ export const useLayoutStore = defineStore('layout', () => {
     activity: activity.value,
     tools: tools.value,
     expanded: expanded.value,
-    railed: railed.value,
     // Mobile: one bar at the bottom. Under a sheet or the map it is the recap (fight or
     // village); with the game alone, in a wild fight, it is the zone bar.
     fightStrip: !activity.value && (ui.isMobile
@@ -170,12 +161,7 @@ export const useLayoutStore = defineStore('layout', () => {
   function updateSidebar(next: SidebarState): void {
     sidebar.value = next
   }
-  /** Reduces the left column to its rail, or deploys it again. */
-  function toggleRail(): void {
-    flyout.value = null
-    updateSidebar({ ...sidebar.value, rail: !sidebar.value.rail })
-  }
-  /** Folds a sidebar panel to its title bar, or unfolds it. */
+  /** Puts a sidebar panel away, or opens it again. */
   function foldSidebarTool(tool: SidebarTool): void {
     updateSidebar(toggleFold(sidebar.value, tool))
   }
@@ -197,26 +183,20 @@ export const useLayoutStore = defineStore('layout', () => {
       folded: { inventory: false, achievements: false },
     })
   }
-  /** Rail button: opens the tool as a flyout, or closes it. */
-  function toggleFlyout(tool: SidebarTool): void {
-    flyout.value = flyout.value === tool
-      ? null
-      : tool
-  }
-  function closeFlyout(): void {
-    flyout.value = null
-  }
-  /**
-   * Keyboard shortcut of a sidebar tool: toggles its flyout while the column is a rail,
-   * folds or unfolds it otherwise.
-   */
+  /** Keyboard shortcut of a sidebar tool: puts it away or opens it again. */
   function toggleSidebarTool(tool: SidebarTool): void {
-    if (ui.isMobile || !sidebarTools.value.includes(tool))
-      return
-    if (railed.value)
-      toggleFlyout(tool)
-    else if (sidebarTools.value.length === 2)
+    if (!ui.isMobile && sidebarTools.value.includes(tool))
       foldSidebarTool(tool)
+  }
+  /** Puts the whole left column away, or opens it all again. */
+  function toggleSidebar(): void {
+    if (ui.isMobile || !sidebarTools.value.length)
+      return
+    const away = sidebarTools.value.some(tool => !sidebar.value.folded[tool])
+    const folded = { ...sidebar.value.folded }
+    for (const tool of sidebarTools.value)
+      folded[tool] = away
+    updateSidebar({ ...sidebar.value, folded })
   }
   /**
    * Mobile gamepad button: reopens the last tool over the game, or closes the
@@ -292,7 +272,6 @@ export const useLayoutStore = defineStore('layout', () => {
   })
   watch(breakpoint, () => {
     expandedTool.value = null
-    flyout.value = null
     closeMap()
   })
   // The map closes as soon as it is no longer allowed (trainer fight, dialog…).
@@ -303,10 +282,6 @@ export const useLayoutStore = defineStore('layout', () => {
   // A reload never reopens the map over the game.
   if (mobile.current === 'zones')
     mobile.set('game')
-  watch(expanded, () => {
-    flyout.value = null
-  })
-
   /**
    * On mobile, an activity takes the whole height: the bottom tool is closed
    * when it opens and reopened when it closes, so the player finds the screen
@@ -353,15 +328,11 @@ export const useLayoutStore = defineStore('layout', () => {
     collapse,
     sidebar,
     sidebarTools,
-    railed,
-    flyout: openFlyout,
-    toggleRail,
     foldSidebarTool,
     setSidebarRatio,
     commitSidebarRatio,
     resetSidebarRatio,
-    toggleFlyout,
-    closeFlyout,
     toggleSidebarTool,
+    toggleSidebar,
   }
 })

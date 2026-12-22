@@ -1093,10 +1093,8 @@ components:
       expand: 'Expand: {panel}'
       collapse: 'Collapse: {panel}'
       close: Close
-      railLabel: Tools
-      railCollapse: Collapse the column
-      railExpand: Expand the column
       fold: 'Fold: {panel}'
+      foldColumn: 'Put the column away: {panel}'
       unfold: 'Unfold: {panel}'
       resizeHandle: Resize the panels (double-click to reset)
       swipeExpand: Expand

@@ -7,7 +7,6 @@ const base = {
   scene: 'battle' as const,
   activity: null,
   tools: ['inventory'] as const,
-  railed: false,
 }
 
 describe('layoutGrid: fight strip', () => {
