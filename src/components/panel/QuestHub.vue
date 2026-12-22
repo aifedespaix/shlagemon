@@ -20,7 +20,7 @@ function move(step: number) {
 </script>
 
 <template>
-  <div class="h-full min-h-0 flex flex-col">
+  <div class="h-full min-h-0 min-w-0 w-full flex flex-col">
     <div class="flex flex-none gap-1 p-1" role="tablist" :aria-label="t('components.quest.Panel.tabs.label')">
       <button
         v-for="tab in tabs"
