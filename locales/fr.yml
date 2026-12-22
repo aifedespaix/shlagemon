@@ -2551,6 +2551,7 @@ components:
       showAll: Tout afficher
       search: Rechercher
       sort:
+        availability: Disponibilité
         level: Niveau
         rarity: Rareté
         shiny: Shiny

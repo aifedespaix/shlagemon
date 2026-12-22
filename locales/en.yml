@@ -2544,6 +2544,7 @@ components:
       showAll: Show all
       search: Search
       sort:
+        availability: Availability
         level: Level
         rarity: Rarity
         shiny: Shiny

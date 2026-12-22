@@ -9,6 +9,7 @@ fr:
   sortBy: Trier par
   missingHint: Clic droit ici pour voir les Shlagémons manquants
   sort:
+    availability: Disponibilité
     level: Niveau
     rarity: Rareté
     shiny: Shiny
@@ -33,6 +34,7 @@ en:
   sortBy: Sort by
   missingHint: Right-click here to see missing Shlagemons
   sort:
+    availability: Availability
     level: Level
     rarity: Rarity
     shiny: Shiny

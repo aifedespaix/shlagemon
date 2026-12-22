@@ -14,6 +14,7 @@ export type DexSort
     | 'evolution'
     | 'legendary'
     | 'lineage'
+    | 'availability'
 
 /** Dossier affiché : en cours (défaut), terminés (la « boîte d'archives »), ou tout. */
 export type DexStatus = 'open' | 'done' | 'fav' | 'all'
@@ -27,7 +28,13 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
 
   const status = useLocalStorage<DexStatus>('dexStatus', 'open')
 
-  const ascendingSorts: DexSort[] = ['name', 'type', 'date', 'evolution']
+  const ascendingSorts: DexSort[] = [
+    'name',
+    'type',
+    'date',
+    'evolution',
+    'availability',
+  ]
   const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
 
   function reset() {

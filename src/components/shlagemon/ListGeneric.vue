@@ -68,7 +68,18 @@ const isLocked = computed(() => baseLocked.value || isLegendaryBattle.value)
 const items = Object.fromEntries(allItems.map(i => [i.id, i])) as Record<string, typeof allItems[number]>
 const panelRef = ref<{ scrollToTop: () => void } | null>(null)
 
+const fatigueStore = useFatigueStore()
+
+/** Parti ailleurs (expédition, dojo, élevage, auberge) ou épuisé : la carte est voilée. */
+function isAway(mon: DexShlagemon) {
+  return Boolean(mon.busy || mon.resting) || fatigueStore.exhausted(mon)
+}
+
 const sortOptions = [
+  {
+    label: t('components.shlagemon.ListGeneric.sort.availability'),
+    value: 'availability',
+  },
   {
     label: t('components.shlagemon.ListGeneric.sort.level'),
     value: 'level',
@@ -229,6 +240,15 @@ const sortedMons = computed(() => {
     case 'lineage':
       sorted.sort((a, b) => lineageRank(a) - lineageRank(b))
       break
+    case 'availability': {
+      // Croissant : les présents d'abord. Les hauts niveaux restent en tête
+      // de chaque groupe dans les deux sens (le `reverse` retourne tout).
+      const levelOrder = filter.sortAsc
+        ? -1
+        : 1
+      sorted.sort((a, b) => Number(isAway(a)) - Number(isAway(b)) || (a.lvl - b.lvl) * levelOrder)
+      break
+    }
   }
   if (!filter.sortAsc)
     sorted.reverse()

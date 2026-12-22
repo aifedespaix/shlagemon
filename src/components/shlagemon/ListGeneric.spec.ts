@@ -126,6 +126,37 @@ describe('listGeneric', () => {
     expect(wrapper.text()).toContain('0 / ')
   })
 
+  it('sorts by availability: present first ascending, away first descending', async () => {
+    const mon = (id: string, lvl: number, busy: boolean) => ({
+      ...createMon(id),
+      base: {
+        ...createMon(id).base,
+        id,
+        name: id,
+      },
+      lvl,
+      busy,
+    })
+    shlagemons.value = [
+      mon('away', 50, true),
+      mon('low', 1, false),
+      mon('high', 9, false),
+    ]
+    filterStore.search = ''
+    filterStore.sortBy = 'availability'
+    filterStore.sortAsc = true
+    const wrapper = mount(ListGeneric, {
+      global: { stubs },
+    })
+    const names = () => wrapper.findAll('[role="option"]').map(o => ['away', 'low', 'high'].find(n => o.text().includes(n)))
+    expect(names()).toEqual(['high', 'low', 'away'])
+    filterStore.sortAsc = false
+    await nextTick()
+    expect(names()).toEqual(['away', 'high', 'low'])
+    filterStore.sortBy = 'level'
+    filterStore.sortAsc = true
+  })
+
   it('filters by name ignoring accents after the typing pause', async () => {
     vi.useFakeTimers()
     const a = createMon('a')
