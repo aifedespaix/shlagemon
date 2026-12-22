@@ -876,7 +876,7 @@ components:
     SpaceCroaDialog:
       steps:
         step1:
-          text: Je n'y croyais plus. Un Shlagémon niveau 200, rareté 200… Tu viens de prouver que la Résistance a une chance.
+          text: Je n'y croyais plus. Un Shlagémon à 200 de rareté… Tu viens de prouver que la Résistance a une chance.
           responses:
             next: Continuer
         step2:
@@ -4478,6 +4478,7 @@ components:
       resistanceHint: '{n}/{total} Shlagémons maxés'
       croa: Croa de l'espace
       croaHint: Capture automatique
+      croaLocked: Capture un Shlagémon à 200 de rareté.
     Resistance:
       title: La Résistance Shlag
       count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'
@@ -4535,6 +4536,7 @@ components:
       farmTitle: Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l'espace !
       farmHint: En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).
       farmGo: Aller farmer
+      beltLocked: Se débloque avec ton premier Shlagémon niveau 200 et rareté 200.
     UltraScene:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée
@@ -5116,6 +5118,14 @@ components:
       replay: Revoir la vidéo
       replayBusy: La vidéo se revoit une fois le combat terminé.
       ok: Compris
+      unlocksTitle: À débloquer
+      unlocked: débloqué
+      croa:
+        title: Croa de l'espace
+        text: Capture un Shlagémon à 200 de rareté. Le Professeur te l'offre, il capture ensuite tout seul.
+      belt:
+        title: Ceinture de capture
+        text: Aie un Shlagémon niveau 200 et rareté 200. Elle se vend alors à la boutique du Laboratoire.
     Reveal:
       aria: Cinématique de l'anomalie
       captureLabel: Capture

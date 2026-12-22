@@ -12,6 +12,7 @@ const anomaly = useAnomalyStore()
 const dex = useShlagedexStore()
 const arena = useArenaStore()
 const panel = useMainPanelStore()
+const resistance = useResistanceStore()
 const { t } = useI18n()
 
 const open = ref(false)
@@ -36,6 +37,12 @@ const extras = [
   { id: 'ambush', icon: 'i-carbon-warning-alt' },
   { id: 'ultra', icon: 'i-carbon-star-filled' },
 ] as const
+
+/** Ce qu'il faut faire pour obtenir les deux objets, dans l'ordre. */
+const unlocks = computed(() => [
+  { id: 'croa', done: resistance.croaUnlocked },
+  { id: 'belt', done: resistance.beltUnlocked },
+])
 
 function show() {
   fachType.value = fachHourType()
@@ -97,6 +104,32 @@ onBeforeUnmount(() => (anomaly.replaying = false))
         >
           <div class="h-full bg-fuchsia-500" :style="{ width: `${(maxed / total) * 100}%` }" />
         </div>
+      </section>
+
+      <section>
+        <h3 class="mb-2 text-xs font-bold tracking-wider uppercase opacity-60">
+          {{ t('components.anomaly.Help.unlocksTitle') }}
+        </h3>
+        <ul class="flex flex-col gap-3">
+          <li v-for="item in unlocks" :key="item.id" class="flex gap-3">
+            <span
+              class="h-8 w-8 flex shrink-0 items-center justify-center rounded-lg"
+              :class="item.done ? 'bg-emerald-500/15 text-emerald-500' : 'bg-slate-500/10 opacity-70'"
+              aria-hidden="true"
+            >
+              <span :class="item.done ? 'i-carbon-checkmark' : 'i-carbon-locked'" />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-bold leading-tight">
+                {{ t(`components.anomaly.Help.${item.id}.title`) }}
+                <span v-if="item.done" class="text-xs text-emerald-600 dark:text-emerald-400">· {{ t('components.anomaly.Help.unlocked') }}</span>
+              </span>
+              <span class="mt-0.5 block text-xs leading-snug opacity-80">
+                {{ t(`components.anomaly.Help.${item.id}.text`) }}
+              </span>
+            </span>
+          </li>
+        </ul>
       </section>
 
       <section v-for="group in [{ id: 'rulesTitle', items: rules }, { id: 'extrasTitle', items: extras }]" :key="group.id">

@@ -872,7 +872,7 @@ components:
     SpaceCroaDialog:
       steps:
         step1:
-          text: I had lost hope. A level 200, rarity 200 Shlagemon... You just proved the Resistance stands a chance.
+          text: I had lost hope. A rarity 200 Shlagemon... You just proved the Resistance stands a chance.
           responses:
             next: Continue
         step2:
@@ -4471,6 +4471,7 @@ components:
       resistanceHint: '{n}/{total} Shlagemons maxed'
       croa: Space Croak
       croaHint: Automatic capture
+      croaLocked: Catch a rarity 200 Shlagemon.
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
@@ -4528,6 +4529,7 @@ components:
       farmTitle: You are {missing} Pure Schlags short of a Master. Go farm in space!
       farmHint: During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).
       farmGo: Go farm
+      beltLocked: Unlocks with your first Shlagemon at level 200 and rarity 200.
     UltraScene:
       back: Expedition over…
       alarm: ⚠ Anomaly detected
@@ -5109,6 +5111,14 @@ components:
       replay: Watch the video again
       replayBusy: You can watch the video again once the fight is over.
       ok: Got it
+      unlocksTitle: To unlock
+      unlocked: unlocked
+      croa:
+        title: Space Croak
+        text: Catch a rarity 200 Shlagemon. The Professor gives it to you, then it captures on its own.
+      belt:
+        title: Capture belt
+        text: Own a Shlagemon at level 200 and rarity 200. It then goes on sale at the Laboratory shop.
     Reveal:
       aria: Anomaly cinematic
       captureLabel: Capture

@@ -283,10 +283,10 @@ export const useDialogStore = defineStore('dialog', () => {
       condition: () => dex.highestLevel >= 100,
     },
     {
-      // Premier Shlagémon niveau 200 / rareté 200 : le Professeur remet le Croa de l'espace.
+      // Premier Shlagémon à 200 de rareté : le Professeur remet le Croa de l'espace.
       id: 'spaceCroa',
       component: markRaw(SpaceCroaDialog),
-      condition: () => anomaly.active && dex.shlagemons.some(m => m.lvl >= 200 && m.rarity >= 200),
+      condition: () => anomaly.active && dex.shlagemons.some(m => m.rarity >= ANOMALY_MAX_RARITY),
     },
     {
       id: 'potionInfo',
