@@ -44,7 +44,6 @@ export function useBackNavigation() {
     return {
       modalOpen: !!openDialog(),
       storyDialog: dialog.isDialogVisible,
-      flyout: !!layout.flyout,
       mapOpen: layout.mapOpen,
       mapCard: !!back.topOverMap,
       sheetOpen: layout.sheetOpen,
@@ -81,9 +80,6 @@ export function useBackNavigation() {
     switch (action) {
       case 'close-modal':
         closeTopDialog()
-        break
-      case 'close-flyout':
-        layout.closeFlyout()
         break
       case 'close-map':
         layout.closeMap()
@@ -168,7 +164,7 @@ export function useBackNavigation() {
         pushGuard()
     })
 
-    // Escape closes an activity on desktop (the map, flyouts and tools have their own handlers).
+    // Escape closes an activity on desktop (the map and tools have their own handlers).
     useEventListener(window, 'keydown', (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented || keyboardCapture.capturing)
         return

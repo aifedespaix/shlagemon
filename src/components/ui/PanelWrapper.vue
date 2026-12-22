@@ -32,7 +32,8 @@ const emit = defineEmits<{ (e: 'titleClick'): void }>()
  * Slots:
  * - default: panel content;
  * - icon: icon shown before the title;
- * - actions: buttons shown at the right of the title bar.
+ * - actions: buttons shown at the right of the title bar;
+ * - overlay: laid over the whole panel (icon tab of a put away column).
  */
 const opened = ref(true)
 const { isMobile } = storeToRefs(useUIStore())
@@ -135,7 +136,7 @@ function clickPrevented(e: MouseEvent) {
   <div class="panel-wrapper" v-bind="$attrs" :class="wrapperClasses">
     <div
       v-if="props.title"
-      class="relative h-8 min-h-8 flex shrink-0 items-center justify-between gap-1 px-2"
+      class="panel-head relative h-8 min-h-8 flex shrink-0 items-center justify-between gap-1 px-2"
       :class="[titleClasses, props.handle ? 'touch-none' : '']"
       v-bind="props.handle?.listeners"
       @click="onTitleClick"
@@ -164,13 +165,14 @@ function clickPrevented(e: MouseEvent) {
         </div>
       </Transition>
       <div class="min-w-0 flex items-center gap-1">
-        <slot name="icon" />
-        <span class="min-w-0 truncate text-sm font-bold leading-none">{{ props.title }}</span>
+        <span class="panel-icon flex shrink-0 items-center"><slot name="icon" /></span>
+        <span class="panel-title grid min-w-0"><span class="min-w-0 truncate text-sm font-bold leading-none">{{ props.title }}</span></span>
         <UiBadge
           v-if="showBadge"
           :color="props.badgeColor || 'primary'"
           size="xs"
           inline
+          class="panel-badge"
           :clearable="!!props.badgeClick"
           @clear="props.badgeClick?.()"
         >
@@ -191,10 +193,11 @@ function clickPrevented(e: MouseEvent) {
       @leave="leave"
       @after-leave="afterLeave"
     >
-      <div v-show="opened" class="flex flex-1 flex-col items-center" :class="contentClasses">
+      <div v-show="opened" class="panel-body flex flex-1 flex-col items-center" :class="contentClasses">
         <slot />
       </div>
     </Transition>
+    <slot name="overlay" />
     <div v-if="props.isLocked" class="absolute inset-0 z-99999999 bg-black/20 dark:bg-black/40" @click="clickPrevented" />
   </div>
 </template>
@@ -202,6 +205,10 @@ function clickPrevented(e: MouseEvent) {
 <style scoped>
 .panel-wrapper {
   @apply relative flex flex-col rounded bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800;
+}
+
+.panel-title {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .swipe-hint {

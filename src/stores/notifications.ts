@@ -39,7 +39,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
   const toolsSection = ref<'search' | 'filters' | null>(null)
   /** Desktop panel folded to its title bar. */
   const panelFolded = ref(false)
-  /** Desktop: Shlagédex (same column) folded to its title bar. Never folded together with the journal. */
+  /** Desktop: Shlagédex (same column) folded to its title bar. Both folded: the column is a strip. */
   const dexFolded = ref(false)
   /** Share of the column height given to the Shlagédex when both are open. */
   const dexRatio = ref(RIGHT_DEFAULT_RATIO)
@@ -184,23 +184,26 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
   function toggleFold() {
     panelFolded.value = !panelFolded.value
-    if (panelFolded.value && dexFolded.value)
-      dexFolded.value = false
     if (!panelFolded.value) {
       clearToasts()
       markAllRead()
     }
   }
 
-  /** Folds the Shlagédex: the journal takes the column (the last open panel never folds). */
+  /** Folds the Shlagédex; an open journal then takes the column. */
   function toggleDexFold() {
     dexFolded.value = !dexFolded.value
-    if (dexFolded.value && panelFolded.value)
-      panelFolded.value = false
-    if (dexFolded.value) {
+    if (dexFolded.value && !panelFolded.value) {
       clearToasts()
       markAllRead()
     }
+  }
+  /** Puts the whole right column away, or opens it all again. */
+  function toggleColumn() {
+    const open = dexFolded.value && panelFolded.value
+    dexFolded.value = !open
+    if (panelFolded.value === open)
+      toggleFold()
   }
   function setDexRatio(ratio: number) {
     dexRatio.value = Math.min(RIGHT_MAX_RATIO, Math.max(RIGHT_MIN_RATIO, ratio))
@@ -316,18 +319,10 @@ export const useNotificationsStore = defineStore('notifications', () => {
         flashPanel('dex')
       return true
     }
-    if (layout.railed) {
-      if (layout.flyout !== target)
-        layout.toggleFlyout(target)
-      else
-        flashPanel(target)
-    }
-    else if (layout.sidebar.folded[target]) {
+    if (layout.sidebar.folded[target])
       layout.foldSidebarTool(target)
-    }
-    else {
+    else
       flashPanel(target)
-    }
     return true
   }
 
@@ -360,6 +355,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
     toggleSheet,
     toggleFold,
     toggleDexFold,
+    toggleColumn,
     setDexRatio,
     commitDexRatio,
     resetDexRatio,

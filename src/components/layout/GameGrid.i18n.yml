@@ -8,6 +8,7 @@ fr:
   close: Fermer
   closePanel: 'Fermer : {panel}'
   fold: 'Plier : {panel}'
+  foldColumn: 'Ranger la colonne : {panel}'
   unfold: 'Déplier : {panel}'
   dexCount: '{owned} Shlagémons possédés sur {total}'
   dexCountHint: Voir les Shlagémons manquants
@@ -21,6 +22,7 @@ en:
   close: Close
   closePanel: 'Close: {panel}'
   fold: 'Fold: {panel}'
+  foldColumn: 'Put the column away: {panel}'
   unfold: 'Unfold: {panel}'
   dexCount: '{owned} of {total} Shlagemons owned'
   dexCountHint: See missing Shlagemons

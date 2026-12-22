@@ -8,7 +8,7 @@ import type {
   PanelPlacement,
   ToolPanelId,
 } from '~/type/layout'
-import { RAIL_WIDTH, SIDE_WIDTH } from '~/utils/sidebarLayout'
+import { SIDE_WIDTH, STRIP_WIDTH } from '~/utils/sidebarLayout'
 
 /** A rectangle of the grid, expressed with grid line numbers (end excluded). */
 interface GridRect {
@@ -26,9 +26,8 @@ interface RawPlacement {
 const COLUMN_ORDER: readonly LayoutColumn[] = ['left', 'center', 'right']
 
 const SIDE_COLUMN = `minmax(0, ${SIDE_WIDTH})`
-/** Left column: the icon rail, then the panels, as wide as the right column. */
-const LEFT_COLUMN = SIDE_COLUMN
-const RAIL_COLUMN = RAIL_WIDTH
+/** Side column whose panels are all put away: only their icon tabs. */
+const STRIP_COLUMN = `minmax(0, ${STRIP_WIDTH})`
 const CENTER_COLUMN = 'minmax(0, 1fr)'
 const FULL_ROW = 'minmax(0, 1fr)'
 /** Mobile bottom sheet: a quarter of the height stays on the scene, the sheet takes the rest. */
@@ -227,16 +226,6 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     layer: 'base',
   })
 
-  if (columns.includes('left')) {
-    raw.rail = {
-      rect: {
-        rowStart: top,
-        rowEnd: end,
-        ...span('left', 'left'),
-      },
-      layer: 'base',
-    }
-  }
   if (scene.showInfos) {
     raw.infos = {
       rect: {
@@ -306,9 +295,7 @@ function computeDesktop(scene: LayoutScene): LayoutGrid {
     columns: columns.map((column) => {
       if (column === 'center')
         return CENTER_COLUMN
-      if (column === 'left')
-        return scene.railed ? RAIL_COLUMN : LEFT_COLUMN
-      return SIDE_COLUMN
+      return scene.collapsed?.[column] ? STRIP_COLUMN : SIDE_COLUMN
     }).join(' '),
     rows: rows.join(' '),
     placements: finalize(raw),

@@ -177,7 +177,6 @@ declare module 'vue' {
     LayoutMobileMenu: typeof import('./components/layout/MobileMenu.vue')['default']
     LayoutQuitConfirm: typeof import('./components/layout/QuitConfirm.vue')['default']
     LayoutScrollablePanel: typeof import('./components/layout/ScrollablePanel.vue')['default']
-    LayoutSidebarRail: typeof import('./components/layout/SidebarRail.vue')['default']
     LayoutTitledPanel: typeof import('./components/layout/TitledPanel.vue')['default']
     LeafletCenterMapButton: typeof import('./components/leaflet/CenterMapButton.vue')['default']
     LeafletMap: typeof import('./components/leaflet/map.vue')['default']

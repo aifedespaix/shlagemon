@@ -6,7 +6,6 @@ function ctx(overrides: Partial<BackContext> = {}): BackContext {
   return {
     modalOpen: false,
     storyDialog: false,
-    flyout: false,
     mapOpen: false,
     mapCard: false,
     sheetOpen: false,
@@ -40,8 +39,7 @@ describe('resolveBack', () => {
     expect(resolveBack(ctx({ traveling: true }))).toBe('ignore')
   })
 
-  it('peels tools from the flyout to the expanded panel', () => {
-    expect(resolveBack(ctx({ flyout: true, mapOpen: true }))).toBe('close-flyout')
+  it('peels tools from the map to the expanded panel', () => {
     expect(resolveBack(ctx({ mapOpen: true, sheetOpen: true }))).toBe('close-map')
     expect(resolveBack(ctx({ sheetOpen: true, expandedTool: true }))).toBe('close-sheet')
     expect(resolveBack(ctx({ expandedTool: true }))).toBe('collapse-tool')

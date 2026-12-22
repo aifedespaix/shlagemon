@@ -1,6 +1,6 @@
 import type { LayoutScene } from '~/type/layout'
 import { describe, expect, it } from 'vitest'
-import { SIDE_WIDTH } from '~/utils/sidebarLayout'
+import { SIDE_WIDTH, STRIP_WIDTH } from '~/utils/sidebarLayout'
 import { computeLayoutGrid } from './layoutGrid'
 
 function scene(overrides: Partial<LayoutScene>): LayoutScene {
@@ -11,7 +11,6 @@ function scene(overrides: Partial<LayoutScene>): LayoutScene {
     activity: null,
     tools: [],
     expanded: null,
-    railed: false,
     ...overrides,
   }
 }
@@ -139,10 +138,20 @@ describe('computeLayoutGrid — desktop', () => {
     expect(grid.placements.inventory?.area).toBe('2 / 1 / 4 / 2')
   })
 
-  it('reduces the left column to the rail width', () => {
-    const grid = computeLayoutGrid(scene({ breakpoint: 'desktop', tools: allTools, railed: true }))
-    expect(grid.columns).toBe(`3rem minmax(0, 1fr) ${side}`)
-    expect(grid.placements.rail?.area).toBe('2 / 1 / 3 / 2')
+  it('reduces a put away column to a strip, on either side', () => {
+    const strip = `minmax(0, ${STRIP_WIDTH})`
+    const left = computeLayoutGrid(scene({
+      breakpoint: 'desktop',
+      tools: allTools,
+      collapsed: { left: true },
+    }))
+    expect(left.columns).toBe(`${strip} minmax(0, 1fr) ${side}`)
+    const right = computeLayoutGrid(scene({
+      breakpoint: 'desktop',
+      tools: allTools,
+      collapsed: { right: true },
+    }))
+    expect(right.columns).toBe(`${side} minmax(0, 1fr) ${strip}`)
   })
 
   it('drops the side columns without content', () => {
