@@ -950,6 +950,8 @@ function onClick(e: MouseEvent) {
 /* Vide (donc sans hauteur) quand il n'y a pas de raccourci. */
 .shortcut-slot {
   display: flex;
+  /* Décalé du coin, vers l'arc naturel du pouce droit quand on tient le téléphone. */
+  margin: 0 12px 10px 0;
 }
 /* Sans fondu : la copie animée (sprite + ombre) prend la place au même instant. */
 .enemy-wrap {
