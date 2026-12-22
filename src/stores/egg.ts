@@ -134,6 +134,25 @@ export const useEggStore = defineStore('egg', () => {
     return Math.max(0, Math.ceil((egg.hatchesAt - now.value) / 1000))
   }
 
+  /** Espèce qui sortira de l'œuf. */
+  function hatchBase(egg: Egg): BaseShlagemon {
+    return egg.forcedMonId
+      ? baseShlagemons.find(b => b.id === egg.forcedMonId) ?? egg.base
+      : egg.base
+  }
+
+  /**
+   * Shlagémon déjà possédé avec lequel l'éclosion fusionnerait, ou `null`.
+   * Le joueur doit alors confirmer avant de faire éclore.
+   */
+  function mergeTarget(id: number) {
+    const egg = incubator.value.find(e => e.id === id)
+    if (!egg)
+      return null
+    const baseId = hatchBase(egg).id
+    return dex.shlagemons.find(m => m.base.id === baseId) ?? null
+  }
+
   function hatchEgg(id: number) {
     const idx = incubator.value.findIndex(e => e.id === id)
     if (idx === -1)
@@ -143,9 +162,7 @@ export const useEggStore = defineStore('egg', () => {
       return null
     incubator.value.splice(idx, 1)
     notifiedReady.delete(egg.id)
-    const base = egg.forcedMonId
-      ? baseShlagemons.find(b => b.id === egg.forcedMonId) ?? egg.base
-      : egg.base
+    const base = hatchBase(egg)
     const rarity = clampRarity(egg.forcedRarity ?? egg.rarity)
     return dex.captureShlagemon(base, false, rarity, { source: 'egg' })
   }
@@ -188,6 +205,8 @@ export const useEggStore = defineStore('egg', () => {
     psyEggsWithoutWem,
     startIncubation,
     hatchEgg,
+    hatchBase,
+    mergeTarget,
     cancelIncubation,
     isReady,
     remaining,

@@ -1055,6 +1055,17 @@ components:
       count: '{n} possible Shlagemon | {n} possible Shlagemons'
       discovered: '{n} discovered out of {total}'
       note: Legendaries never hatch from eggs.
+    MergeModal:
+      title: Merge?
+      counter: '{current} of {total}'
+      owned: This egg holds a {name}, which you already have.
+      rarity: Rarity
+      level: Level
+      xpReset: Merging resets the XP of the current level.
+      maxRarity: Your rarity is already maxed. Your level stays put, you can only gain a better roll or a shiny.
+      yes: Merge
+      later: Leave it waiting
+      laterNote: The egg stays ready in the incubator and keeps its slot.
   inventory:
     EvolutionItemModal:
       title: Use {name}
