@@ -48,7 +48,7 @@ defineProps<{ entries: LaboratoryLootEntry[] }>()
   /* Au-dessus du combo, qui occupe le coin gauche sur un écran étroit. */
   bottom: calc(var(--cockpit-clear, 5rem) + 4rem);
 }
-@container (min-width: 68rem) {
+@container (min-width: 92rem) {
   .loot-feed {
     bottom: 1.25rem;
   }

@@ -1820,14 +1820,13 @@ const ui = useUIStore()
             class="absolute inset-0"
           />
 
-          <!-- Barre du haut : réglages à gauche, navigation à droite. -->
+          <!-- Barre du haut : navigation, à droite. -->
           <div
             v-if="isInteractive || immersive"
-            class="top-bar pointer-events-none absolute inset-x-0 top-0 z-[90] flex items-start justify-between p-2"
+            class="pointer-events-none absolute inset-x-0 top-0 z-[90] flex justify-end p-2"
             :style="{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))', paddingRight: 'max(0.5rem, env(safe-area-inset-right))', paddingLeft: 'max(0.5rem, env(safe-area-inset-left))' }"
           >
-            <LaboratorySwitches v-if="isInteractive" class="pointer-events-auto" />
-            <div class="pointer-events-auto ml-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/45 p-1 ring-1 ring-white/15" @pointerdown.stop>
+            <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/45 p-1 ring-1 ring-white/15" @pointerdown.stop>
               <UiButton
                 v-tooltip.bottom="immersive ? t('components.panel.Laboratory.fullscreen.exit') : t('components.panel.Laboratory.fullscreen.enter')"
                 size="sm"
@@ -1921,9 +1920,3 @@ const ui = useUIStore()
     </Teleport>
   </LayoutTitledPanel>
 </template>
-
-<style scoped>
-.top-bar {
-  container-type: inline-size;
-}
-</style>
