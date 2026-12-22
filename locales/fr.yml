@@ -2622,7 +2622,7 @@ components:
       rules: Règles de rangement
       rulesActive: '{n} sur {total} actives'
       rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
-      ruleLineage: Lignée complète
+      ruleLineage: Évolutions obtenues
       ruleLevel: Niveau max ({n})
       ruleRarity: Rareté max ({n})
       ruleShiny: Shiny requis
