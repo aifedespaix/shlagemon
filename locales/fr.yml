@@ -1729,8 +1729,9 @@ components:
         exit: Quitter le plein écran
       frenzy:
         renewed: Frénésie relancée
-        start: Tir frénétique ! Reste appuyé pour tirer en rafale
-        hold: Reste appuyé pour tirer en rafale
+        start: Tir frénétique ! Maintiens appuyé pour tirer en rafale
+        holdMouse: Maintiens le clic !
+        holdTouch: Reste appuyé !
         active: Tir frénétique · {seconds} s
         safe: Aucun point perdu sur un raté
         title: Tir frénétique

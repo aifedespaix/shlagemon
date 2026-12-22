@@ -255,6 +255,8 @@ export const LAB_SFX_CATEGORY: Record<LabSfxKind, SoundCategory> = {
   labDeflect: 'spaceFire',
   labFrenzyOn: 'spaceFire',
   labFrenzyOff: 'spaceFire',
+  labFrenzyRenew: 'spaceFire',
+  labFrenzyTick: 'spaceFire',
   labPower: 'spaceFire',
   labNukeArm: 'spaceFire',
   labNukeFire: 'spaceFire',

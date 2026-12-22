@@ -12,6 +12,8 @@ export type LabSfxKind
     | 'labChain'
     | 'labFrenzyOn'
     | 'labFrenzyOff'
+    | 'labFrenzyRenew'
+    | 'labFrenzyTick'
     | 'labPower'
     | 'labAlert'
     | 'labRiser'
@@ -851,6 +853,53 @@ const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => vo
     rev: 0.5,
     filter: { f0: 3000, f1: 150, d: 0.6 },
   }),
+  // Frénésie relancée par un doré : coup sourd, arpège qui grimpe et pluie de cloches.
+  labFrenzyRenew: (e, v) => {
+    const t = e.ctx.currentTime
+    osc(e, v, t, 0.7, { f0: 160, f1: 34, vol: 0.6, rev: 0.3 })
+    noise(e, v, t, 0.45, {
+      type: 'highpass',
+      f0: 1200,
+      f1: 9000,
+      vol: 0.16,
+      rev: 0.5,
+    })
+    const notes = [523, 659, 784, 1047, 1319, 1568]
+    notes.forEach((f, i) => osc(e, v, t + 0.04 + i * 0.055, 0.22, {
+      type: 'square',
+      f0: f,
+      vol: 0.09,
+      rev: 0.35,
+      pan: i % 2
+        ? 0.35
+        : -0.35,
+      filter: { f0: 5200 },
+    }))
+    bell(e, v, t + 0.38, 2093, [1, 1.26, 1.5, 2.01], 1.5, 0.11, 0, 0.8)
+  },
+  // Décompte des dernières secondes : `power` = secondes restantes, de plus en plus aigu et pressant.
+  labFrenzyTick: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const left = Math.min(3, Math.max(1, o.power ?? 3))
+    const f = [1480, 1175, 988][left - 1]
+    const beeps = left === 1
+      ? [0, 0.16, 0.32, 0.48]
+      : [0, 0.2]
+    for (const at of beeps) {
+      osc(e, v, t + at, 0.11, {
+        type: 'square',
+        f0: f,
+        vol: 0.2,
+        hold: 0.06,
+        rev: 0.12,
+        filter: { f0: 4200 },
+      })
+      osc(e, v, t + at, 0.11, { f0: f * 2, vol: 0.08, rev: 0.12 })
+    }
+    // Battement de cœur sous les bips.
+    osc(e, v, t, 0.16, { f0: 95, f1: 40, vol: 0.55 })
+    osc(e, v, t + 0.18, 0.16, { f0: 80, f1: 36, vol: 0.4 })
+  },
   labPower: (e, v) => {
     const t = e.ctx.currentTime
     riser(e, v, 0.5, 0.7)
