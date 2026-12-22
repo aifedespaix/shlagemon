@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import type { BaseShlagemon } from '~/type'
+import type { DexShlagemon } from '~/type/shlagemon'
 import { zoneGuests } from '~/data/anomalyGuests'
+import { useDexDetailModalStore } from '~/stores/dexDetailModal'
 import { hasShiny } from '~/utils/shiny'
 /**
  * Shlagémons of the current zone: overview (captured / shiny / rarity 100),
  * quick filters, then one tile per species with its own status badges.
+ * Tapping an owned species opens the sheet of the player's Shlagemon on top.
  */
 type Filter = 'all' | 'missing' | 'notShiny' | 'notMax' | 'notUltra' | 'notMax200'
 
@@ -12,6 +15,7 @@ const modal = useZoneMonsModalStore()
 const zone = useZoneStore()
 const anomaly = useAnomalyStore()
 const dex = useShlagedexStore()
+const detail = useDexDetailModalStore()
 const { t } = useI18n()
 
 const filter = ref<Filter>('all')
@@ -20,6 +24,7 @@ function toRow(base: BaseShlagemon) {
   const mon = dex.shlagemons.find(m => m.base.id === base.id)
   return {
     base,
+    mon,
     owned: !!mon,
     shiny: hasShiny(mon),
     ultra: mon?.isUltra === true,
@@ -103,6 +108,11 @@ const sections = computed(() => [
   },
 ].filter(section => section.rows.length))
 
+function openSheet(mon: DexShlagemon | undefined) {
+  if (mon)
+    detail.open(mon)
+}
+
 watch(() => modal.isVisible, (v) => {
   if (v)
     filter.value = 'all'
@@ -159,70 +169,74 @@ watch(() => modal.isVisible, (v) => {
           {{ t('components.zone.MonsModal.guests') }}
         </h3>
         <ul class="grid">
-          <li
-            v-for="r in section.rows"
-            :key="r.base.id"
-            class="tile"
-            :class="{ 'tile--unknown': !r.owned, 'tile--shiny': r.shiny }"
-          >
-            <ShlagemonImage
-              v-if="r.owned"
-              :id="r.base.id"
-              :alt="t(r.base.name)"
-              :shiny="r.shiny"
-              :ultra="r.ultra"
-              class="h-16 w-16 object-contain"
-            />
-            <ShlagemonSilhouette
-              v-else
-              :id="r.base.id"
-              class="h-16 w-16 object-contain"
-            />
-            <span class="name">{{ t(r.base.name) }}</span>
-            <div class="badges">
-              <span
-                class="badge badge--captured"
-                :class="r.owned && 'badge--on'"
-                :title="t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`)"
-              >
-                <span class="i-carbon-checkmark-filled" aria-hidden="true" />
-                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`) }}</span>
-              </span>
-              <span
-                class="badge badge--shiny"
-                :class="r.shiny && 'badge--on'"
-                :title="t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`)"
-              >
-                <span class="i-carbon-star-filled" aria-hidden="true" />
-                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`) }}</span>
-              </span>
-              <span
-                class="badge badge--max"
-                :class="r.max && 'badge--on'"
-                :title="t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`)"
-              >
-                100
-                <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`) }}</span>
-              </span>
-              <template v-if="anomaly.active">
+          <li v-for="r in section.rows" :key="r.base.id">
+            <component
+              :is="r.owned ? 'button' : 'div'"
+              :type="r.owned ? 'button' : undefined"
+              class="tile"
+              :class="{ 'tile--unknown': !r.owned, 'tile--owned': r.owned, 'tile--shiny': r.shiny }"
+              :aria-haspopup="r.owned ? 'dialog' : undefined"
+              @click="openSheet(r.mon)"
+            >
+              <ShlagemonImage
+                v-if="r.owned"
+                :id="r.base.id"
+                :alt="t(r.base.name)"
+                :shiny="r.shiny"
+                :ultra="r.ultra"
+                class="h-16 w-16 object-contain"
+              />
+              <ShlagemonSilhouette
+                v-else
+                :id="r.base.id"
+                class="h-16 w-16 object-contain"
+              />
+              <span class="name">{{ t(r.base.name) }}</span>
+              <div class="badges">
                 <span
-                  class="badge badge--ultra"
-                  :class="r.ultraOwned && 'badge--on'"
-                  :title="t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`)"
+                  class="badge badge--captured"
+                  :class="r.owned && 'badge--on'"
+                  :title="t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`)"
                 >
-                  <span class="i-mdi-star-four-points" aria-hidden="true" />
-                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`) }}</span>
+                  <span class="i-carbon-checkmark-filled" aria-hidden="true" />
+                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.owned ? 'captured' : 'missing'}`) }}</span>
                 </span>
                 <span
-                  class="badge badge--max200"
-                  :class="r.max200 && 'badge--on'"
-                  :title="t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`)"
+                  class="badge badge--shiny"
+                  :class="r.shiny && 'badge--on'"
+                  :title="t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`)"
                 >
-                  200
-                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`) }}</span>
+                  <span class="i-carbon-star-filled" aria-hidden="true" />
+                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`) }}</span>
                 </span>
-              </template>
-            </div>
+                <span
+                  class="badge badge--max"
+                  :class="r.max && 'badge--on'"
+                  :title="t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`)"
+                >
+                  100
+                  <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max ? 'max' : 'notMax'}`) }}</span>
+                </span>
+                <template v-if="anomaly.active">
+                  <span
+                    class="badge badge--ultra"
+                    :class="r.ultraOwned && 'badge--on'"
+                    :title="t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`)"
+                  >
+                    <span class="i-mdi-star-four-points" aria-hidden="true" />
+                    <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.ultraOwned ? 'ultra' : 'notUltra'}`) }}</span>
+                  </span>
+                  <span
+                    class="badge badge--max200"
+                    :class="r.max200 && 'badge--on'"
+                    :title="t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`)"
+                  >
+                    200
+                    <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.max200 ? 'max200' : 'notMax200'}`) }}</span>
+                  </span>
+                </template>
+              </div>
+            </component>
           </li>
         </ul>
       </template>
@@ -340,13 +354,17 @@ watch(() => modal.isVisible, (v) => {
 .grid {
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
   gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .tile {
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -357,6 +375,22 @@ watch(() => modal.isVisible, (v) => {
   background: rgb(128 128 150 / 0.07);
   text-align: center;
 }
+.tile--owned {
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.tile--owned:hover {
+  background: rgb(128 128 150 / 0.18);
+}
+.tile--owned:active {
+  transform: scale(0.97);
+}
+.tile--owned:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
 .tile--unknown {
   opacity: 0.7;
 }
@@ -366,9 +400,8 @@ watch(() => modal.isVisible, (v) => {
 .name {
   flex-shrink: 0;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font-size: 0.75rem;
   line-height: 1.2;
   font-weight: 600;

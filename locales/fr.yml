@@ -4375,14 +4375,6 @@ components:
       farmTitle: Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l'espace !
       farmHint: En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).
       farmGo: Aller farmer
-    Switches:
-      auto: Tireur auto
-      autoShort: Auto
-      autoOn: +{n} / min
-      autoOff: Arrêté
-      fights: Combats
-      fightsOn: Activés
-      fightsOff: Coupés
     UltraScene:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée
@@ -4444,6 +4436,13 @@ components:
           name: Critique
           hint: Chance et puissance d’un coup critique.
     Cockpit:
+      auto: Tireur auto
+      autoShort: Auto
+      autoOn: '+{n} / min'
+      autoOff: Arrêté
+      fights: Combats
+      fightsOn: Activés
+      fightsOff: Coupés
       purse: '{n} Schlags purs'
       upgrade: Améliorer
       upgradeLabel: Améliorer le canon, niveau {n} sur {max}
