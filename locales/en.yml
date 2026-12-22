@@ -3220,21 +3220,30 @@ components:
       frozen: XP frozen
       tooLow: Too low
     Settings:
-      title: Multi-EXP settings
+      title: Fill my team
       auto: Auto fill
       goal:
-        low: Level the low ones
+        low: Catch up the lowest
         evo: Evolve
-      keepPrincipal: Keep my main (only those within {gap} levels)
-      autoReplace: Replace on its own those who are done (max level, exhausted, nothing left to evolve)
+        high: Finish the highest
+      keepPrincipal: Keep my main
+      autoReplace: Keep the team up to date
       empty: Nobody can gain with this setting.
       team: 'Team:'
-      principalChange: '{name} (lvl {lvl}) becomes main instead of lvl {now}: your fights get harder.'
+      principalChange: 'Main: {name}, lvl {lvl} instead of {now}'
       apply: Apply
       applied: New team.
       filters: Hide from the list
-      rules: How it works
+      rules: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. A Shlagémon over {gap} levels below the main gains nothing.'
       pool: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. Total XP of a fight right now: {total}%.'
+      hint:
+        evo: New species first
+        low: Smallest first
+        high: To level {max} as fast as possible
+      current: Active
+      autoReplaceHint: Replaces on its own those who are done
+      keepPrincipalHint: Fewer Shlagémons will be able to level
+      places: '{n} slots out of {max}'
     Swap:
       title: List full
       text: Who should {name} replace?

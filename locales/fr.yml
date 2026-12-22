@@ -3227,21 +3227,30 @@ components:
       frozen: XP gelée
       tooLow: Trop bas
     Settings:
-      title: Réglages du Multi-EXP
+      title: Remplir mon équipe
       auto: Remplissage automatique
       goal:
-        low: Monter les bas
+        low: Rattraper les plus bas
         evo: Faire évoluer
-      keepPrincipal: Garder mon principal (seulement ceux à moins de {gap} niveaux)
-      autoReplace: Remplacer seul ceux qui ont fini (niveau max, épuisé, plus rien à évoluer)
+        high: Finir les plus hauts
+      keepPrincipal: Garder mon principal
+      autoReplace: Garder l'équipe à jour
       empty: Personne ne peut gagner avec ce réglage.
       team: 'Équipe :'
-      principalChange: '{name} (niv. {lvl}) devient principal à la place du niv. {now} : tes combats seront plus durs.'
+      principalChange: 'Principal : {name}, niv. {lvl} au lieu de {now}'
       apply: Appliquer
       applied: Nouvelle équipe.
       filters: Masquer dans la liste
-      rules: Comment ça marche
+      rules: "Réserve de {pool} % de l'XP, pleine dès {full} Shlagémons : au-delà on ne fait que partager. Un Shlagémon à plus de {gap} niveaux sous le principal ne gagne rien."
       pool: "Réserve de {pool} % de l'XP, pleine dès {full} Shlagémons : au-delà on ne fait que partager. XP totale d'un combat en ce moment : {total} %."
+      hint:
+        evo: Les nouvelles espèces d'abord
+        low: Les plus petits d'abord
+        high: Au niveau {max} le plus vite
+      current: En cours
+      autoReplaceHint: Remplace seul ceux qui ont fini
+      keepPrincipalHint: Moins de Shlagémons pourront monter
+      places: '{n} places sur {max}'
     Swap:
       title: Liste pleine
       text: Qui remplacer par {name} ?

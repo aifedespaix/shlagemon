@@ -4,11 +4,13 @@ import type { DexShlagemon } from '~/type/shlagemon'
 export function useMultiExpTeam() {
   const store = useMultiExpStore()
   const mode = useMultiExpModalStore()
+  const auto = useMultiExpAutoStore()
   const { t } = useI18n()
 
   const percent = (n: number) => Math.round(n * 10) / 10
 
   function record(before: string[], text: string) {
+    auto.applied = false
     mode.change = { before, text }
   }
 
@@ -72,6 +74,7 @@ export function useMultiExpTeam() {
   }
 
   function undo() {
+    auto.applied = false
     if (mode.change)
       store.setTeam(mode.change.before)
     mode.change = null

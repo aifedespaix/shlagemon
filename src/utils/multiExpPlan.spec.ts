@@ -72,4 +72,21 @@ describe('multiExpPlan', () => {
       mon('y', 35),
     ], 12, 30, 'a')?.id).toBe('y')
   })
+
+  it('finishes the highest first', () => {
+    expect(planTeam('high', { ...base, keepPrincipal: true }).teamIds).toEqual(['d', 'e'])
+  })
+
+  it('lowers the principal when slots would stay empty', () => {
+    const spread = [
+      mon('main', 96),
+      mon('a', 90),
+      mon('b', 50),
+      mon('c', 70),
+    ]
+    expect(planTeam('high', { ...base, mons: spread, keepPrincipal: false })).toEqual({
+      principalId: 'c',
+      teamIds: ['main', 'a', 'b'],
+    })
+  })
 })

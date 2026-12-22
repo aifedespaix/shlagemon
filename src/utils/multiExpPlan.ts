@@ -2,7 +2,7 @@
  * Remplissage automatique du Multi-EXP : qui mettre dans la liste, et quel
  * principal peut le faire gagner. Fonctions pures.
  */
-export type MultiExpGoal = 'low' | 'evo'
+export type MultiExpGoal = 'evo' | 'low' | 'high'
 
 export interface PlanMon {
   id: string
@@ -29,8 +29,8 @@ export function pickCoach<T extends PlanMon>(mons: readonly T[], floor: number, 
 
 /**
  * Remplit toutes les places avec ceux qui peuvent encore monter, les plus bas
- * niveaux d'abord. Pour faire évoluer, ceux qui ont une nouvelle évolution
- * passent devant et les autres complètent.
+ * niveaux d'abord (`high` : les plus hauts). Pour faire évoluer, ceux qui ont
+ * une nouvelle évolution passent devant et les autres complètent.
  */
 export function planTeam(goal: MultiExpGoal, options: {
   mons: readonly PlanMon[]
@@ -46,7 +46,9 @@ export function planTeam(goal: MultiExpGoal, options: {
     : 0
   const candidates = mons
     .filter(m => m.canGain)
-    .sort((a, b) => evolution(a) - evolution(b) || a.lvl - b.lvl)
+    .sort((a, b) => evolution(a) - evolution(b) || (goal === 'high'
+      ? b.lvl - a.lvl
+      : a.lvl - b.lvl))
   if (!keepPrincipal && principal) {
     // Le premier prioritaire qu'un principal peut faire monter décide du principal.
     for (const target of candidates) {
@@ -61,12 +63,32 @@ export function planTeam(goal: MultiExpGoal, options: {
       }
     }
   }
-  const min = (principal?.lvl ?? 0) - gap
+  const teamFor = (lead: PlanMon | undefined) => {
+    const min = (lead?.lvl ?? 0) - gap
+    return candidates
+      .filter(m => m.id !== lead?.id && m.lvl >= min)
+      .slice(0, slots)
+  }
+  let team = teamFor(principal)
+  // Des places restent vides : un principal un peu plus bas en fait entrer d'autres.
+  if (!keepPrincipal && principal && team.length < slots) {
+    const min = principal.lvl - gap
+    const floors = candidates
+      .filter(m => m.lvl < min)
+      .sort((a, b) => b.lvl - a.lvl)
+      .slice(0, slots - team.length)
+      .reverse()
+    for (const floor of floors) {
+      const coach = pickCoach(mons, floor.lvl, gap, floor.id)
+      if (coach && teamFor(coach).length > team.length) {
+        principal = coach
+        team = teamFor(coach)
+        break
+      }
+    }
+  }
   return {
     principalId: principal?.id ?? null,
-    teamIds: candidates
-      .filter(m => m.id !== principal?.id && m.lvl >= min)
-      .slice(0, slots)
-      .map(m => m.id),
+    teamIds: team.map(m => m.id),
   }
 }

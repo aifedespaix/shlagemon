@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_LEVEL, BASE_MAX_RARITY } from '~/constants/progression'
 import { multiExp as multiExpItem } from '~/data/items'
 
 const { t } = useI18n()
@@ -11,19 +10,6 @@ const multiExpModal = useMultiExpModalStore()
 const { visible: labObjective } = useLabObjective()
 const auto = useMultiExpAutoStore()
 const multiMode = computed(() => multiExp.unlocked && multiExpModal.isVisible)
-const hideMaxLevel = useLocalStorage('multiExp.hideMaxLevel', false)
-const hideMaxRarity = useLocalStorage('multiExp.hideMaxRarity', false)
-const anomaly = useAnomalyStore()
-/** Filtres du mode Multi-EXP : un membre de la liste ne disparaît jamais. */
-const hiddenIds = computed(() => {
-  if (!multiMode.value || (!hideMaxLevel.value && !hideMaxRarity.value))
-    return []
-  const level = anomaly.active ? ANOMALY_MAX_LEVEL : BASE_MAX_LEVEL
-  const rarity = anomaly.active ? ANOMALY_MAX_RARITY : BASE_MAX_RARITY
-  return dex.shlagemons
-    .filter(m => !multiExp.isMember(m.id) && ((hideMaxLevel.value && m.lvl >= level) || (hideMaxRarity.value && m.rarity >= rarity)))
-    .map(m => m.id)
-})
 const sheetTitle = computed(() => t(multiExpModal.sheet === 'swap'
   ? 'components.multiExp.Swap.title'
   : 'components.multiExp.Settings.title'))
@@ -64,7 +50,6 @@ function open(mon: DexShlagemon | null) {
       show-checkbox
       external-controls
       :multi-exp-mode="multiMode"
-      :hidden-ids="hiddenIds"
       :active-id="dex.activeShlagemon?.id"
       @select="open"
       @activate="principalChange.request"

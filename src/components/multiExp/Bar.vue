@@ -103,7 +103,7 @@ function takeCoach(mon: DexShlagemon) {
       </UiButton>
     </div>
 
-    <div v-if="stuck && !(coached && coach?.mon)" class="note note-warn">
+    <div v-if="stuck && !principalChange.queued && !(coached && coach?.mon)" class="note note-warn">
       <span class="flex-1">{{ t('components.multiExp.Bar.idle', { n: stuck }) }}</span>
       <UiButton size="sm" variant="tonal" tone="danger" class="shrink-0" @click="team.removeIneligible(coached)">
         {{ t('components.multiExp.Bar.clean') }}

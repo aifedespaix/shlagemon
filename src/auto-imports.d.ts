@@ -20,6 +20,7 @@ declare global {
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
+  const MAX_COMBAT_HISTORY: typeof import('./stores/manualAttackStats').MAX_COMBAT_HISTORY
   const MAX_FOLLOWED: typeof import('./stores/quests').MAX_FOLLOWED
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MON_ITEM_GROUPS: typeof import('./composables/useMonItems').MON_ITEM_GROUPS
@@ -787,6 +788,7 @@ declare module 'vue' {
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
+    readonly MAX_COMBAT_HISTORY: UnwrapRef<typeof import('./stores/manualAttackStats')['MAX_COMBAT_HISTORY']>
     readonly MAX_FOLLOWED: UnwrapRef<typeof import('./stores/quests')['MAX_FOLLOWED']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MON_ITEM_GROUPS: UnwrapRef<typeof import('./composables/useMonItems')['MON_ITEM_GROUPS']>

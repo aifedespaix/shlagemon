@@ -24,6 +24,8 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   const autoReplace = ref(false)
   /** Dernier objectif appliqué : sert aux remplacements. */
   const goal = ref<MultiExpGoal>('low')
+  /** L'équipe est encore celle de cet objectif, pas retouchée à la main. */
+  const applied = ref(false)
 
   function newEvolutionIn(mon: DexShlagemon): number | null {
     const evo = getMultiExpHint(mon, lineage.ownedIds, lineage.statusOf(mon.base.id)).evolution
@@ -137,12 +139,14 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     keepPrincipal.value = false
     autoReplace.value = false
     goal.value = 'low'
+    applied.value = false
   }
 
   return {
     keepPrincipal,
     autoReplace,
     goal,
+    applied,
     coach,
     finished,
     preview,
@@ -151,6 +155,11 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   }
 }, {
   persist: {
-    pick: ['keepPrincipal', 'autoReplace', 'goal'],
+    pick: [
+      'keepPrincipal',
+      'autoReplace',
+      'goal',
+      'applied',
+    ],
   },
 })
