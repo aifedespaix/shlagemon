@@ -19,6 +19,7 @@ fr:
   toastLocked: '{zone} est verrouillée. {why}'
   ariaZone: '{name}. {n} sur {total} capturés'
   ariaLocked: '{name}. Verrouillée'
+  ariaFavorite: 'Shlagémon de prédilection : {name}'
   legend:
     title: Légende
     toggle: Légende de la carte
@@ -30,6 +31,7 @@ fr:
     rarity: Rareté 100, vide / partiel / plein
     ultra: Ultra shiny, vide / partiel / plein
     rarity200: Rareté 200, vide / partiel / plein
+    favorite: Shlagémon de prédilection
     locked: Zone verrouillée
     next: Prochaine étape
 en:
@@ -53,6 +55,7 @@ en:
   toastLocked: '{zone} is locked. {why}'
   ariaZone: '{name}. {n} of {total} captured'
   ariaLocked: '{name}. Locked'
+  ariaFavorite: 'Favorite Shlagémon: {name}'
   legend:
     title: Legend
     toggle: Map legend
@@ -64,5 +67,6 @@ en:
     rarity: Rarity 100, empty / partial / full
     ultra: Ultra shiny, empty / partial / full
     rarity200: Rarity 200, empty / partial / full
+    favorite: Favorite Shlagémon
     locked: Locked zone
     next: Next step

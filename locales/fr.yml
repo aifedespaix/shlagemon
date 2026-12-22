@@ -2520,7 +2520,7 @@ components:
       multiOn: Multi-EXP
       multiOff: Retirer du Multi-EXP
       keepGoing: Continue de glisser
-      armed: "Prêt, c'est bon"
+      armed: Prêt, c'est bon
       toastFinished: '{name} est rangé dans Terminés'
       toastReopened: '{name} est remis en cours'
       toastMultiOn: '{name} rejoint le Multi-EXP'
@@ -2743,6 +2743,8 @@ components:
       sortBy: Trier par
       viewList: Afficher en liste
       viewGrid: Afficher en grille
+    Badge:
+      markSeen: Tout marquer comme vu
   village:
     ZoneActions:
       shop: Magasin
@@ -2912,6 +2914,7 @@ components:
       toastLocked: '{zone} est verrouillée. {why}'
       ariaZone: '{name}. {n} sur {total} capturés'
       ariaLocked: '{name}. Verrouillée'
+      ariaFavorite: 'Shlagémon de prédilection : {name}'
       legend:
         title: Légende
         toggle: Légende de la carte
@@ -2923,6 +2926,7 @@ components:
         rarity: Rareté 100, vide / partiel / plein
         ultra: Ultra shiny, vide / partiel / plein
         rarity200: Rareté 200, vide / partiel / plein
+        favorite: Shlagémon de prédilection
         locked: Zone verrouillée
         next: Prochaine étape
       zoneMons: Shlagémons de la zone
@@ -4441,7 +4445,7 @@ components:
     Cockpit:
       auto: Tireur auto
       autoShort: Auto
-      autoOn: '+{n} / min'
+      autoOn: +{n} / min
       autoOff: Arrêté
       fights: Combats
       fightsOn: Activés

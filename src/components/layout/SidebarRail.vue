@@ -12,6 +12,8 @@ export interface RailItem {
   icon: string
   badge: number
   badgeColor: BadgeColor
+  /** La pastille peut être vidée d'un clic. */
+  clearable?: boolean
   /** Tool shown in the flyout, or the open panel when the column is deployed. */
   active: boolean
   shortcut: string
@@ -27,6 +29,7 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'select', id: SidebarTool): void
   (e: 'toggle'): void
+  (e: 'clear', id: SidebarTool): void
 }>()
 </script>
 
@@ -45,7 +48,7 @@ const emit = defineEmits<{
     >
       <span v-if="item.active" class="absolute bottom-2 left-0 top-2 w-0.5 rounded bg-brand-400" aria-hidden="true" />
       <div :class="item.icon" class="h-5 w-5" aria-hidden="true" />
-      <UiBadge v-if="item.badge > 0" :color="item.badgeColor" size="xs" class="-right-1 -top-1" inner>
+      <UiBadge v-if="item.badge > 0" :color="item.badgeColor" size="xs" class="-right-1 -top-1" inner :clearable="item.clearable" @clear="emit('clear', item.id)">
         {{ item.badge }}
       </UiBadge>
     </button>

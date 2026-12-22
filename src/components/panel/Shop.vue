@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useBackdropClick } from '~/composables/useBackdropClick'
+
 const panel = useMainPanelStore()
 const game = useGameStore()
 const { t } = useI18n()
@@ -11,6 +13,7 @@ const {
   selectItem,
   buy,
 } = useShopPurchase()
+const backdrop = useBackdropClick(() => (selectedItem.value = null))
 
 const {
   filter,
@@ -175,7 +178,9 @@ function closeShop() {
         <div
           v-if="selectedItem"
           class="absolute inset-0 z-10 flex flex-col justify-end bg-black/40"
-          @click.self="selectedItem = null"
+          @pointerdown="backdrop.pointerdown"
+          @pointerup="backdrop.pointerup"
+          @click="backdrop.click"
         >
           <div
             class="tiny-scrollbar max-h-full flex flex-col gap-3 overflow-y-auto rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-gray-900"

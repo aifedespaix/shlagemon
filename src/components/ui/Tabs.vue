@@ -173,6 +173,8 @@ const { t } = useI18n()
           <UiBadge
             v-if="tab.badge && tab.badge > 0"
             size="xs"
+            :clearable="!!tab.markAllSeen"
+            @clear="onContextMenu(tab)"
           >
             {{ tab.badge }}
           </UiBadge>

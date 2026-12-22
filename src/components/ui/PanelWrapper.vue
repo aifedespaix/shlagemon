@@ -165,16 +165,17 @@ function clickPrevented(e: MouseEvent) {
       </Transition>
       <div class="min-w-0 flex items-center gap-1">
         <slot name="icon" />
-        <span class="relative min-w-0 truncate pr-4 text-sm font-bold leading-none">{{ props.title }}
-          <UiBadge
-            v-if="showBadge"
-            :color="props.badgeColor || 'primary'"
-            size="xs"
-            class="-right-1 -top-1"
-            inner
-          >
-            {{ props.badge }}
-          </UiBadge></span>
+        <span class="min-w-0 truncate text-sm font-bold leading-none">{{ props.title }}</span>
+        <UiBadge
+          v-if="showBadge"
+          :color="props.badgeColor || 'primary'"
+          size="xs"
+          inline
+          :clearable="!!props.badgeClick"
+          @clear="props.badgeClick?.()"
+        >
+          {{ props.badge }}
+        </UiBadge>
       </div>
       <div class="relative flex shrink-0 items-center">
         <slot name="actions" />
