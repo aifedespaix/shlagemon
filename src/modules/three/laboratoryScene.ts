@@ -7,6 +7,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
 import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
+import { pilotLookTarget } from './laboratoryPiloting'
 import { createPlanetAssets } from './laboratoryPlanets'
 import { buildShip } from './laboratoryShips'
 
@@ -470,17 +471,28 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   })
   const hitGeometry = new THREE.SphereGeometry(0.95, 10, 8)
   const hitMaterial = new THREE.MeshBasicMaterial({ visible: false })
-  const haloCanvas = document.createElement('canvas')
-  haloCanvas.width = 128
-  haloCanvas.height = 128
-  const haloContext = haloCanvas.getContext('2d')!
-  const haloGradient = haloContext.createRadialGradient(64, 64, 6, 64, 64, 64)
-  haloGradient.addColorStop(0, 'rgba(200,160,255,0.9)')
-  haloGradient.addColorStop(0.4, 'rgba(139,92,246,0.35)')
-  haloGradient.addColorStop(1, 'rgba(139,92,246,0)')
-  haloContext.fillStyle = haloGradient
-  haloContext.fillRect(0, 0, 128, 128)
-  const haloTexture = new THREE.CanvasTexture(haloCanvas)
+  function makeHaloTexture(stops: Array<[number, string]>): THREE.CanvasTexture {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 128
+    const context = canvas.getContext('2d')!
+    const gradient = context.createRadialGradient(64, 64, 6, 64, 64, 64)
+    stops.forEach(([offset, color]) => gradient.addColorStop(offset, color))
+    context.fillStyle = gradient
+    context.fillRect(0, 0, 128, 128)
+    return new THREE.CanvasTexture(canvas)
+  }
+  const haloTexture = makeHaloTexture([
+    [0, 'rgba(200,160,255,0.9)'],
+    [0.4, 'rgba(139,92,246,0.35)'],
+    [1, 'rgba(139,92,246,0)'],
+  ])
+  // Creux au centre : sinon une boule blanche bouche le trou du Taurus et noie la moitié de l'anneau.
+  const taurusHaloTexture = makeHaloTexture([
+    [0, 'rgba(160,110,255,0.12)'],
+    [0.55, 'rgba(150,100,250,0.5)'],
+    [1, 'rgba(139,92,246,0)'],
+  ])
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromEquirectangular(skyTexture)
   scene.environment = environment.texture
@@ -492,6 +504,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     hitGeometry.dispose()
     hitMaterial.dispose()
     haloTexture.dispose()
+    taurusHaloTexture.dispose()
     environment.dispose()
     pmrem.dispose()
   })
@@ -1460,7 +1473,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     group.add(core)
     group.add(hit)
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: haloTexture,
+      map: taurusHaloTexture,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       transparent: true,
@@ -1675,7 +1688,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     }
     flashLevel = Math.max(0, flashLevel - delta * 1.6)
     ;(flashPlane.material as THREE.MeshBasicMaterial).opacity = flashLevel * (motionAnimationsEnabled ? 0.9 : 0.25)
-    camera.lookAt(camera.position.x * 0.15 - ship.x * 3 * pilot, camera.position.y * 0.15 + ship.y * 2 * pilot, -12)
+    camera.lookAt(...pilotLookTarget(camera.position, ship, pilot))
     camera.rotateZ((-(aimNdc.x - ship.x) * 0.25 - ship.x * 0.08) * pilot)
     camera.updateMatrixWorld()
     raycaster.setFromCamera(pointer.set(aimNdc.x, aimNdc.y), camera)
