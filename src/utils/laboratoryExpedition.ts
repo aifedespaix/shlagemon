@@ -4,6 +4,8 @@ import type { TypeName } from '~/type/shlagemonType'
 
 export type ExpeditionMissionId = 'recon' | 'marsh' | 'forge' | 'altitude' | 'cryo' | 'psychic' | 'shiny' | 'legendary' | 'patrol' | 'foyer' | 'noyau'
 
+export type ExpeditionDifficulty = 1 | 2 | 3 | 4
+
 /** Condition à remplir par un Shlagémon pour occuper un poste. */
 export interface ExpeditionPost {
   /** Au moins un de ces types. */
@@ -20,6 +22,8 @@ export interface ExpeditionMission {
   readonly posts: readonly ExpeditionPost[]
   readonly shlagpur: number
   readonly box: LootTierId
+  /** Difficulté à réunir l'équipe, de 1 (facile) à 4 (extrême). */
+  readonly difficulty: ExpeditionDifficulty
   /** Toujours proposée, jamais retirée de la rotation. */
   readonly fixed?: boolean
   /** Proposée seulement pendant l'anomalie (toujours présente, hors rotation). */
@@ -37,6 +41,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 60,
     box: 'normal',
+    difficulty: 1,
     fixed: true,
   },
   marsh: {
@@ -50,6 +55,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 150,
     box: 'normal',
+    difficulty: 1,
   },
   forge: {
     id: 'forge',
@@ -62,6 +68,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 250,
     box: 'rare',
+    difficulty: 2,
   },
   altitude: {
     id: 'altitude',
@@ -75,6 +82,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 250,
     box: 'rare',
+    difficulty: 2,
   },
   cryo: {
     id: 'cryo',
@@ -88,6 +96,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 480,
     box: 'rare',
+    difficulty: 2,
   },
   psychic: {
     id: 'psychic',
@@ -101,6 +110,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 700,
     box: 'epic',
+    difficulty: 3,
   },
   shiny: {
     id: 'shiny',
@@ -114,6 +124,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 1200,
     box: 'epic',
+    difficulty: 3,
   },
   legendary: {
     id: 'legendary',
@@ -123,6 +134,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 2000,
     box: 'legendary',
+    difficulty: 3,
   },
   patrol: {
     id: 'patrol',
@@ -134,6 +146,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 900,
     box: 'epic',
+    difficulty: 3,
     anomalyOnly: true,
   },
   foyer: {
@@ -146,6 +159,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 2200,
     box: 'legendary',
+    difficulty: 4,
     anomalyOnly: true,
   },
   noyau: {
@@ -158,6 +172,7 @@ export const expeditionMissions: Record<ExpeditionMissionId, ExpeditionMission> 
     ],
     shlagpur: 4500,
     box: 'legendary',
+    difficulty: 4,
     anomalyOnly: true,
   },
 }
@@ -359,4 +374,27 @@ export function planSquad<T extends SquadCandidate>(
 
   visit(0)
   return best
+}
+
+/** Tri de la liste des missions prêtes. */
+export type ExpeditionSort = 'gain' | 'rate' | 'easy' | 'fast'
+
+/**
+ * Range les missions selon le critère choisi ; `gainOf` dépend du mode (rareté
+ * et niveaux, ou ShlagPur). À égalité, le plus de ShlagPur d'abord.
+ */
+export function sortExpeditions(
+  ids: readonly ExpeditionMissionId[],
+  sort: ExpeditionSort,
+  gainOf: (mission: ExpeditionMission) => number,
+): ExpeditionMissionId[] {
+  const compare: Record<ExpeditionSort, (a: ExpeditionMission, b: ExpeditionMission) => number> = {
+    gain: (a, b) => gainOf(b) - gainOf(a),
+    rate: (a, b) => gainOf(b) / b.durationMs - gainOf(a) / a.durationMs,
+    easy: (a, b) => a.difficulty - b.difficulty || a.durationMs - b.durationMs,
+    fast: (a, b) => a.durationMs - b.durationMs,
+  }
+  return [...ids].sort((a, b) =>
+    compare[sort](expeditionMissions[a], expeditionMissions[b])
+    || expeditionMissions[b].shlagpur - expeditionMissions[a].shlagpur)
 }
