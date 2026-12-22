@@ -4293,13 +4293,15 @@ components:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée
       scanning: Analyse…
-      mutation: Mutation détectée !
+      mutation: Il se passe quelque chose !
       critical: Coup critique
       result: '{name} est revenu ULTRA SHINY !'
       hint: Il a muté pendant la mission.
       continue: Continuer
       skip: Passer
       reduced: Animations réduites
+      radiation: Quelque chose cloche…
+      banner: Ultra shiny
     AutoShooter:
       title: Tireur automatique
       button: Tireur

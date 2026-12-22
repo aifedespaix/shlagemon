@@ -1,9 +1,8 @@
 fr:
   back: Expédition terminée…
-  alarm: ⚠ Anomalie détectée
-  scanning: Analyse…
-  mutation: Mutation détectée !
-  critical: Coup critique
+  radiation: Quelque chose cloche…
+  mutation: Il se passe quelque chose !
+  banner: Ultra shiny
   result: '{name} est revenu ULTRA SHINY !'
   hint: Il a muté pendant la mission.
   continue: Continuer
@@ -11,10 +10,9 @@ fr:
   reduced: Animations réduites
 en:
   back: Expedition over…
-  alarm: ⚠ Anomaly detected
-  scanning: Scanning…
-  mutation: Mutation detected!
-  critical: Critical hit
+  radiation: Something is off…
+  mutation: Something is happening!
+  banner: Ultra shiny
   result: '{name} came back ULTRA SHINY!'
   hint: It mutated during the mission.
   continue: Continue

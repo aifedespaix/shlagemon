@@ -6,7 +6,7 @@ import type { EvolutionVariant } from '~/utils/evolutionVariants'
  */
 let ctx: AudioContext | null = null
 
-function context(): AudioContext | null {
+export function audioContext(): AudioContext | null {
   if (typeof window === 'undefined' || import.meta.env.VITEST)
     return null
   const C = window.AudioContext ?? (window as any).webkitAudioContext
@@ -24,7 +24,7 @@ export function tone(freq: number, at = 0, dur = 0.2, type: OscillatorType = 'si
   const audio = useAudioStore()
   if (!audio.isSfxEnabled)
     return
-  const a = context()
+  const a = audioContext()
   if (!a)
     return
   const o = a.createOscillator()

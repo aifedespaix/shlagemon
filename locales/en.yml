@@ -4286,13 +4286,15 @@ components:
       back: Expedition over…
       alarm: ⚠ Anomaly detected
       scanning: Scanning…
-      mutation: Mutation detected!
+      mutation: Something is happening!
       critical: Critical hit
       result: '{name} came back ULTRA SHINY!'
       hint: It mutated during the mission.
       continue: Continue
       skip: Skip
       reduced: Reduced motion
+      radiation: Something is off…
+      banner: Ultra shiny
     AutoShooter:
       title: Auto shooter
       button: Shooter
