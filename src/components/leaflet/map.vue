@@ -328,6 +328,7 @@ onMounted(() => {
         <span class="map-legend__row"><span class="map-legend__h">100</span>{{ t('components.leaflet.map.legend.rarity') }}</span>
         <span v-if="anomaly.active" class="map-legend__row"><span class="map-legend__star" style="color: #d946ef">&#10022;</span>{{ t('components.leaflet.map.legend.ultra') }}</span>
         <span v-if="anomaly.active" class="map-legend__row"><span class="map-legend__h">200</span>{{ t('components.leaflet.map.legend.rarity200') }}</span>
+        <span class="map-legend__row"><span class="map-legend__fav" aria-hidden="true" />{{ t('components.leaflet.map.legend.favorite') }}</span>
         <span class="map-legend__row"><span class="i-carbon:locked text-sm" aria-hidden="true" />{{ t('components.leaflet.map.legend.locked') }}</span>
         <span class="map-legend__row"><span class="map-legend__dots" aria-hidden="true" />{{ t('components.leaflet.map.legend.next') }}</span>
       </div>
@@ -532,6 +533,36 @@ html.dark .zm .zm-lock {
   background: var(--zm-lock-bg);
   color: #fff;
   font-size: 11px;
+}
+/* Favorite Shlagémon of the zone: its head in a bubble, on the top right corner. */
+.zm-fav {
+  position: absolute;
+  z-index: 1;
+  right: -13px;
+  top: -12px;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border: 2px solid rgb(var(--brand-solid));
+  border-radius: 50%;
+  background: var(--zm-chip-bg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.zm-fav-img,
+.zm-fav-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Sprites are full bodies: zoom on the upper part to show the head. */
+.zm-fav-img img {
+  object-fit: contain;
+  object-position: top;
+  transform: scale(1.5);
+  transform-origin: 50% 8%;
+}
+.zm-locked .zm-fav {
+  display: none;
 }
 .zm-locked .zm-lock {
   display: grid;
@@ -797,6 +828,13 @@ html.dark .zm .zm-lock {
   font-size: 9.5px;
   font-weight: 800;
   line-height: 13px;
+}
+.map-legend__fav {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(var(--brand-solid));
+  border-radius: 50%;
 }
 .map-legend__dots {
   flex: none;

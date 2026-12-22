@@ -2905,6 +2905,7 @@ components:
       toastLocked: '{zone} is locked. {why}'
       ariaZone: '{name}. {n} of {total} captured'
       ariaLocked: '{name}. Locked'
+      ariaFavorite: 'Favorite Shlagémon: {name}'
       legend:
         title: Legend
         toggle: Map legend
@@ -2916,6 +2917,7 @@ components:
         rarity: Rarity 100, empty / partial / full
         ultra: Ultra shiny, empty / partial / full
         rarity200: Rarity 200, empty / partial / full
+        favorite: Favorite Shlagémon
         locked: Locked zone
         next: Next step
       zoneMons: Shlagémons of the zone

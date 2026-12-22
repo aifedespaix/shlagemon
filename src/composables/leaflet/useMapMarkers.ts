@@ -6,6 +6,7 @@ import { useZoneCompletion } from '~/composables/useZoneCompletion'
 import { i18n } from '~/modules/i18n'
 import { useAnomalyStore } from '~/stores/anomaly'
 import { useShlagedexStore } from '~/stores/shlagedex'
+import { useZoneFavoriteStore } from '~/stores/zoneFavorite'
 import { useZoneVisitStore } from '~/stores/zoneVisit'
 import { GOLD_FILTER, GREY_FILTER } from '~/utils/iconStyles'
 import { hasShiny } from '~/utils/shiny'
@@ -98,6 +99,8 @@ export function useMapMarkers(map: LeafletMap) {
     const visit = useZoneVisitStore()
     const visited = computed(() => !!visit.visited[zone.id])
     const wild = zone.type === 'sauvage'
+    const favorites = useZoneFavoriteStore()
+    const favorite = computed(() => favorites.favoriteOf(zone.id))
     let locked = inactive
     let busy = false
 
@@ -156,9 +159,22 @@ export function useMapMarkers(map: LeafletMap) {
         ? 'zm-fresh'
         : ''
       return `<div class="${classes.join(' ')}">
-    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span></div>
+    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span>${favoriteHtml()}</div>
     ${below}
   </div>`
+    }
+
+    /** Head of the zone's favorite Shlagémon, in a small bubble on the marker's corner. */
+    function favoriteHtml(): string {
+      const mon = favorite.value
+      if (!mon)
+        return ''
+      const look = mon.isUltra
+        ? ' shlagemon-image--ultra'
+        : hasShiny(mon)
+          ? ' shlagemon-image--shiny'
+          : ''
+      return `<span class="zm-fav" aria-hidden="true"><span class="zm-fav-img${look}"><img src="/shlagemons/${mon.base.id}/${mon.base.id}-w512.webp" alt="" decoding="async" draggable="false" /></span></span>`
     }
 
     /** Every place of the village: shop, arena, mini-game (with its name and egg), dojo... */
@@ -295,6 +311,15 @@ export function useMapMarkers(map: LeafletMap) {
     }
 
     function ariaLabel(): string {
+      const label = zoneLabel()
+      return favorite.value
+        ? `${label}. ${t('components.leaflet.map.ariaFavorite', {
+          name: t(favorite.value.base.name),
+        })}`
+        : label
+    }
+
+    function zoneLabel(): string {
       const name = t(zone.name)
       if (locked)
         return t('components.leaflet.map.ariaLocked', { name })
@@ -340,6 +365,10 @@ export function useMapMarkers(map: LeafletMap) {
       kingDefeated,
       arenaCompleted,
       visited,
+      // A string: the bubble only changes with the favorite's look, not its XP.
+      () => favorite.value
+        ? `${favorite.value.base.id}|${hasShiny(favorite.value)}|${favorite.value.isUltra}`
+        : '',
     ], rebuild)
     decorate()
 
