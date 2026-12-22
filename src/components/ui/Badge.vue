@@ -9,12 +9,35 @@ const props = withDefaults(defineProps<{
   icon?: string
   inner?: boolean
   ariaLabel?: string
+  /** Posé dans le flux (à côté d'un titre) au lieu d'être collé dans un coin. */
+  inline?: boolean
+  /** Toucher la pastille marque tout comme vu, sans activer ce qu'il y a dessous. */
+  clearable?: boolean
 }>(), {
   color: 'primary',
   variant: 'solid',
   size: 'sm',
   inner: false,
+  inline: false,
+  clearable: false,
 })
+
+const emit = defineEmits<{ clear: [] }>()
+const { t } = useI18n()
+
+function onClick(event: Event) {
+  if (!props.clearable)
+    return
+  event.stopPropagation()
+  event.preventDefault()
+  emit('clear')
+}
+
+/** Le bouton ou l'en-tête dessous ne doit pas démarrer un appui long ou un glissement. */
+function hold(event: Event) {
+  if (props.clearable)
+    event.stopPropagation()
+}
 
 const colorClasses = computed(() => {
   const map: Record<BadgeColor, Record<BadgeVariant, string>> = {
@@ -71,15 +94,18 @@ const sizeClasses = computed(() => {
 
 const positionClasses = computed(() => {
   return [
-    'absolute',
-    'top-0',
-    'right-0',
-    'flex',
+    props.inline ? 'relative inline-flex shrink-0' : 'absolute top-0 right-0 flex',
     'items-center',
     'justify-center',
     'pointer-events-auto',
     `z-20`,
-    props.inner ? '' : 'translate-x-1/2 -translate-y-1/2',
+    props.inner || props.inline
+      ? ''
+      : 'translate-x-1/2 -translate-y-1/2',
+    // Zone tactile élargie : la pastille seule est trop petite pour un pouce.
+    props.clearable
+      ? `cursor-pointer after:absolute after:-inset-2 after:content-['']`
+      : '',
   ].filter(Boolean).join(' ')
 })
 </script>
@@ -92,8 +118,12 @@ const positionClasses = computed(() => {
       positionClasses,
     ]"
     :aria-label="props.ariaLabel"
+    :title="props.clearable ? t('components.ui.Badge.markSeen') : undefined"
     role="status"
     :tabindex="-1"
+    @click="onClick"
+    @pointerdown="hold"
+    @touchstart.passive="hold"
   >
     <span v-if="props.icon" class="h-4 w-4 flex items-center justify-center" :class="props.icon" />
     <slot />

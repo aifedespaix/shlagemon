@@ -2761,6 +2761,8 @@ components:
       sortBy: Sort by
       viewList: Show as list
       viewGrid: Show as grid
+    Badge:
+      markSeen: Mark all as seen
   village:
     ZoneActions:
       shop: Shop
@@ -4458,7 +4460,7 @@ components:
     Cockpit:
       auto: Auto shooter
       autoShort: Auto
-      autoOn: '+{n} / min'
+      autoOn: +{n} / min
       autoOff: Stopped
       fights: Fights
       fightsOn: On

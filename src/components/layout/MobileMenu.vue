@@ -233,6 +233,8 @@ const items = computed<NavItem[]>(() => [
             color="primary"
             size="xs"
             class="-right-1 -top-1"
+            clearable
+            @clear="visit.markAllAccessibleVisited()"
           >{{ newZoneCount }}</UiBadge>
         </span>
         <span
@@ -278,6 +280,8 @@ const items = computed<NavItem[]>(() => [
             :color="item.badgeColor"
             size="xs"
             class="-right-0.5 -top-1"
+            :clearable="item.count > 0"
+            @clear="item.markSeen()"
           >{{ item.count > 0 ? item.count : '' }}</UiBadge>
         </span>
         <span

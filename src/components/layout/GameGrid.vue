@@ -427,6 +427,7 @@ const railItems = computed<RailItem[]>(() => sidebarPanels.value.map(tool => ({
   icon: toolMeta.value[tool].icon ?? '',
   badge: toolMeta.value[tool].badge,
   badgeColor: toolMeta.value[tool].badgeColor,
+  clearable: !!toolMeta.value[tool].badgeClick,
   active: committed.value.railed
     ? layout.flyout === tool
     : !layout.sidebar.folded[tool],
@@ -588,6 +589,7 @@ useEventListener('keydown', (event) => {
       :toggle-label="committed.railed ? t('components.layout.GameGrid.railExpand') : t('components.layout.GameGrid.railCollapse')"
       @select="layout.toggleSidebarTool($event)"
       @toggle="layout.toggleRail()"
+      @clear="toolMeta[$event].badgeClick?.()"
     />
 
     <UiPanelWrapper
