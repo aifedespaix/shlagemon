@@ -1,22 +1,27 @@
 fr:
-  title: Tireur automatique
-  button: Tireur
-  passive: 'Tireur maxé : il verse environ {n} SP/min même hors du labo (50 % du rythme), toutes les 10 secondes, jeu ouvert.'
-  passiveLocked: Une fois les cinq pistes au niveau 10, le tireur continue à verser la moitié de son rythme hors du labo.
-  surcharge: Surcharge
-  surchargeWait: 'Surcharge {s} s'
-  surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
-  surchargeLocked: 'À {n} SP investis : une bombe géante à la demande.'
-  intro: Une bombe part toute seule sur le champ d’astéroïdes. Améliore-la avec des Schlags purs pour en gagner beaucoup plus.
+  title: Atelier du canon
+  progress: Progression du canon
+  levels: '{n} / {max} niveaux'
+  next: 'Encore {n} avant : {bonus}'
+  finished: Tout est acheté, le canon est au maximum.
+  milestoneAt: 'Niveau {n}'
+  finalAt: 'Bonus final, niveau {n}'
+  finalHint: 'Il continue de tirer quand tu quittes l’espace : environ {n} SP / min partout dans le jeu, tant qu’il est ouvert.'
+  obtained: Obtenu
+  parts: Pièces du canon
+  bestShort: Meilleur achat
+  then: 'puis {effect}'
+  price: '{n} SP'
+  missing: 'Il manque {n}'
+  max: Au maximum
+  milestones:
+    lasers: Lasers dorés et une boîte rare
+    surcharge: Surcharge, la bombe géante
+    recharge: Surcharge toutes les 4 min
+    frenzy: Tir frénétique de 8 s et une boîte épique
+    passive: Canon autonome
   stats:
     rate: SP / min
-    chain: Chaîne
-    invested: Investi
-  balance: Solde
-  enabled: Tir automatique actif
-  last: 'Dernière bombe : +{n} Schlags purs'
-  max: Max
-  best: 'Meilleur achat : {track} (rentabilisé en {h} h de tir).'
   rules: 'Une bombe réussie monte la chaîne et un raté du tireur ne l’abîme jamais : seul un raté de ton tir à la main la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
   fx:
     cadence: 'une bombe / {s} s'
@@ -41,24 +46,29 @@ fr:
       name: Critique
       hint: Chance et puissance d’un coup critique.
 en:
-  title: Auto shooter
-  button: Shooter
-  passive: 'Maxed shooter: it pays about {n} SP/min even outside the lab (50% of its rate), every 10 seconds, while the game is open.'
-  passiveLocked: Once all five tracks are at level 10, the shooter keeps paying half its rate outside the lab.
-  surcharge: Overload
-  surchargeWait: 'Overload {s}s'
-  surchargeHint: 'Overload unlocked: a giant bomb on demand (12 asteroids, x3 gain), every 5 minutes.'
-  surchargeLocked: 'At {n} SP invested: a giant bomb on demand.'
-  intro: A bomb flies on its own at the asteroid field. Upgrade it with pure Shlag to earn far more.
+  title: Cannon workshop
+  progress: Cannon progress
+  levels: '{n} / {max} levels'
+  next: '{n} more until: {bonus}'
+  finished: Everything is bought, the cannon is maxed out.
+  milestoneAt: 'Level {n}'
+  finalAt: 'Final bonus, level {n}'
+  finalHint: 'It keeps firing when you leave space: about {n} SP / min anywhere in the game, while it is open.'
+  obtained: Obtained
+  parts: Cannon parts
+  bestShort: Best buy
+  then: 'then {effect}'
+  price: '{n} SP'
+  missing: '{n} short'
+  max: Maxed
+  milestones:
+    lasers: Golden lasers and a rare box
+    surcharge: Overload, the giant bomb
+    recharge: Overload every 4 min
+    frenzy: 8 s frenzy fire and an epic box
+    passive: Autonomous cannon
   stats:
     rate: SP / min
-    chain: Chain
-    invested: Invested
-  balance: Balance
-  enabled: Auto shooting on
-  last: 'Last bomb: +{n} pure Shlag'
-  max: Max
-  best: 'Best buy: {track} (pays for itself in {h} h of shooting).'
   rules: 'A successful bomb raises the chain and a shooter miss never hurts it: only a miss of your own manual shot halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
   fx:
     cadence: 'one bomb / {s} s'

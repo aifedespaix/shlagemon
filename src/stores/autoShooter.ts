@@ -1,6 +1,6 @@
-import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
+import type { AutoLevels, AutoMilestone, AutoTrackId } from '~/utils/autoShooter'
 import { defineStore } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoCost, autoCritPower, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, investedAt, nextChain, PASSIVE_INTERVAL_MS, passiveGain, rollDensity, rollShot, SURCHARGE_COOLDOWN_MS, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_MILESTONES, AUTO_TRACK_IDS, autoCost, autoCritPower, chainAfterManualMiss, chainMultiplier, emptyLevels, expectedPerMinute, hasMilestone, investedAt, nextChain, PASSIVE_INTERVAL_MS, passiveGain, rollDensity, rollShot, SURCHARGE_UNLOCK_INVESTED, surchargeCooldownMs, totalLevels } from '~/utils/autoShooter'
 
 export interface AutoBombResult {
   hit: boolean
@@ -48,7 +48,18 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
       return false
     game.addShlagpur(-c)
     levels.value[track] += 1
+    claimBoxes()
     return true
+  }
+
+  /**
+   * Donne les boîtes des paliers atteints, une seule fois chacune (la clé est gardée
+   * par le store des boîtes). Rejouable : une partie déjà avancée les reçoit à l'ouverture du labo.
+   */
+  function claimBoxes(): AutoMilestone[] {
+    const lootBox = useLootBoxStore()
+    const total = totalLevels(levels.value)
+    return AUTO_MILESTONES.filter(m => m.box && total >= m.at && lootBox.grant(m.box, 'laboratory', `autoShooter:${m.id}`))
   }
 
   /** Lance une bombe : tirage, mise à jour de la chaîne. Le gain réel est calculé par le labo. */
@@ -84,7 +95,7 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     }, PASSIVE_INTERVAL_MS)
   }
 
-  const surchargeUnlocked = computed(() => invested.value >= SURCHARGE_UNLOCK_INVESTED)
+  const surchargeUnlocked = computed(() => hasMilestone(levels.value, 'surcharge') || invested.value >= SURCHARGE_UNLOCK_INVESTED)
 
   function surchargeRemainingMs(now: number): number {
     return Math.max(0, surchargeReadyAt.value - now)
@@ -94,7 +105,7 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
   function useSurcharge(now: number = Date.now()): boolean {
     if (!surchargeUnlocked.value || surchargeRemainingMs(now) > 0)
       return false
-    surchargeReadyAt.value = now + SURCHARGE_COOLDOWN_MS
+    surchargeReadyAt.value = now + surchargeCooldownMs(levels.value)
     // Une surcharge réussie compte comme une bombe réussie pour la chaîne.
     chain.value = nextChain(chain.value, true, levels.value)
     return true
@@ -154,6 +165,7 @@ export const useAutoShooterStore = defineStore('autoShooter', () => {
     costOf,
     canBuy,
     buy,
+    claimBoxes,
     rollBomb,
     manualMiss,
     pauseClock,

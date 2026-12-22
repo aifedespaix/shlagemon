@@ -1,0 +1,30 @@
+fr:
+  purse: Schlags purs
+  auto: Tireur auto
+  autoOn: '+{n} / min'
+  off: Arrêté
+  upgrade: Améliorer
+  upgradeLabel: 'Améliorer le canon, niveau {n} sur {max}'
+  nextShot: Prochain tir du tireur
+  surcharge: Surcharge
+  surchargeReady: Prête
+  surchargeLocked: Niveau 20
+  paused: En pause
+  fights: Combats
+  fightsOn: Activés
+  fightsOff: Coupés
+en:
+  purse: Pure Schlags
+  auto: Auto shooter
+  autoOn: '+{n} / min'
+  off: Stopped
+  upgrade: Upgrade
+  upgradeLabel: 'Upgrade the cannon, level {n} of {max}'
+  nextShot: Next auto-shooter shot
+  surcharge: Overload
+  surchargeReady: Ready
+  surchargeLocked: Level 20
+  paused: Paused
+  fights: Fights
+  fightsOn: On
+  fightsOff: Off

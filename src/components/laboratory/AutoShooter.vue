@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import type { AutoLevels, AutoTrackId } from '~/utils/autoShooter'
 import { storeToRefs } from 'pinia'
-import { AUTO_MAX_LEVEL, AUTO_TRACK_IDS, autoChainMax, autoCritChance, autoCritPower, autoDensity, autoInterval, autoPrecision, expectedPerMinute, SURCHARGE_UNLOCK_INVESTED } from '~/utils/autoShooter'
+import { AUTO_MAX_LEVEL, AUTO_MAX_TOTAL, AUTO_MILESTONES, AUTO_TRACK_IDS, autoChainMax, autoCritChance, autoCritPower, autoDensity, autoInterval, autoPrecision, expectedPerMinute, PASSIVE_SHARE, totalLevels } from '~/utils/autoShooter'
 
 /**
- * Panneau du tireur automatique du laboratoire : cinq pistes achetées en
- * Schlags purs, gain estimé par minute et meilleur achat.
+ * Atelier du canon : progression vers le bonus final, paliers tous les dix
+ * niveaux et cinq pièces achetées en Schlags purs.
  */
 const open = defineModel<boolean>({ required: true })
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const shooter = useAutoShooterStore()
-const { levels, enabled, invested, perMinute, multiplier, lastGain } = storeToRefs(shooter)
+const { levels, perMinute } = storeToRefs(shooter)
 const k = 'components.laboratory.AutoShooter'
 
 function effect(id: AutoTrackId, level: number): string {
@@ -64,109 +64,145 @@ const bestTrack = computed<AutoTrackId | null>(() => {
   }
   return best
 })
-const paybackHours = computed(() => {
-  const id = bestTrack.value
-  if (!id)
-    return null
-  return (shooter.costOf(id) ?? 0) / gainOf(id) / 60
+
+const TRACK_ICONS: Record<AutoTrackId, string> = {
+  cadence: 'i-carbon-timer',
+  precision: 'i-carbon-center-circle',
+  density: 'i-carbon-chart-bubble',
+  chain: 'i-carbon-link',
+  crit: 'i-carbon-fire',
+}
+
+const total = computed(() => totalLevels(levels.value))
+const nextMilestone = computed(() => AUTO_MILESTONES.find(m => m.at > total.value) ?? null)
+/** Paliers intermédiaires ; le dernier, le bonus final, a sa propre carte. */
+const milestones = computed(() => AUTO_MILESTONES.slice(0, -1).map(m => ({
+  ...m,
+  done: total.value >= m.at,
+  next: m === nextMilestone.value,
+})))
+const finished = computed(() => total.value >= AUTO_MAX_TOTAL)
+/** Ce que rapporte le bonus final, pièces au maximum. */
+const finalPerMinute = computed(() => {
+  const maxed = Object.fromEntries(AUTO_TRACK_IDS.map(id => [id, AUTO_MAX_LEVEL])) as AutoLevels
+  return Math.round(expectedPerMinute(maxed) * PASSIVE_SHARE / 10) * 10
 })
 </script>
 
 <template>
-  <UiModal v-model="open" :title="t(`${k}.title`)" size="md">
-    <div class="flex flex-col gap-3 text-sm">
-      <p class="text-xs opacity-70">
-        {{ t(`${k}.intro`) }}
-      </p>
-
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="rounded-lg bg-slate-100 px-2 py-2 dark:bg-white/10">
-          <div class="text-xs opacity-70">
-            {{ t(`${k}.stats.rate`) }}
+  <UiModal v-model="open" :title="t(`${k}.title`)" size="xl">
+    <div class="flex flex-col gap-4 text-sm">
+      <section class="flex flex-col gap-3" :aria-label="t(`${k}.progress`)">
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+          <div>
+            <p class="text-2xl font-bold leading-tight tabular-nums">
+              {{ t(`${k}.levels`, { n: total, max: AUTO_MAX_TOTAL }) }}
+            </p>
+            <p class="opacity-80">
+              {{ nextMilestone ? t(`${k}.next`, { n: nextMilestone.at - total, bonus: t(`${k}.milestones.${nextMilestone.id}`) }) : t(`${k}.finished`) }}
+            </p>
           </div>
-          <b>{{ fmt(Math.round(perMinute)) }}</b>
-        </div>
-        <div class="rounded-lg bg-slate-100 px-2 py-2 dark:bg-white/10">
-          <div class="text-xs opacity-70">
-            {{ t(`${k}.stats.chain`) }}
-          </div>
-          <b>×{{ multiplier.toFixed(1) }}</b>
-        </div>
-        <div class="rounded-lg bg-slate-100 px-2 py-2 dark:bg-white/10">
-          <div class="text-xs opacity-70">
-            {{ t(`${k}.stats.invested`) }}
-          </div>
-          <b>{{ fmt(invested) }}</b>
-        </div>
-      </div>
-
-      <p class="flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2 dark:bg-white/10">
-        <span class="opacity-70">{{ t(`${k}.balance`) }}</span>
-        <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" />
-      </p>
-
-      <UiCheckBox v-model="enabled" class="flex items-center justify-between">
-        {{ t(`${k}.enabled`) }}
-      </UiCheckBox>
-
-      <p v-if="lastGain > 0" class="text-xs opacity-70">
-        {{ t(`${k}.last`, { n: fmt(lastGain) }) }}
-      </p>
-
-      <section
-        v-for="id in AUTO_TRACK_IDS"
-        :key="id"
-        class="flex items-center gap-3 border rounded-xl bg-white p-3 dark:bg-slate-900"
-        :class="id === bestTrack ? 'border-fuchsia-400' : ''"
-      >
-        <div class="min-w-0 flex-1">
-          <div class="flex items-baseline justify-between gap-2">
-            <b>{{ t(`${k}.tracks.${id}.name`) }}</b>
-            <span class="text-xs opacity-70">{{ levels[id] }}/{{ AUTO_MAX_LEVEL }}</span>
-          </div>
-          <p class="text-xs opacity-70">
-            {{ t(`${k}.tracks.${id}.hint`) }}
-          </p>
-          <p class="mt-0.5 text-xs">
-            {{ effect(id, levels[id]) }}
-            <template v-if="levels[id] < AUTO_MAX_LEVEL">
-              →
-              <b>{{ effect(id, levels[id] + 1) }}</b>
-            </template>
-          </p>
-          <div class="mt-1 flex gap-0.5">
-            <i
-              v-for="n in AUTO_MAX_LEVEL"
-              :key="n"
-              class="h-1.5 w-3 rounded-sm"
-              :class="n <= levels[id] ? 'bg-fuchsia-500' : 'bg-slate-200 dark:bg-white/15'"
-            />
+          <div class="flex items-center gap-4">
+            <span><b class="text-lg tabular-nums">{{ fmt(Math.round(perMinute)) }}</b> {{ t(`${k}.stats.rate`) }}</span>
+            <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" />
           </div>
         </div>
-        <UiButton
-          v-if="shooter.costOf(id) !== null"
-          type="valid"
-          size="sm"
-          :disabled="!shooter.canBuy(id)"
-          @click="shooter.buy(id)"
+        <div
+          class="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/15"
+          role="progressbar"
+          :aria-label="t(`${k}.progress`)"
+          :aria-valuenow="total"
+          aria-valuemin="0"
+          :aria-valuemax="AUTO_MAX_TOTAL"
         >
-          {{ fmt(shooter.costOf(id) ?? 0) }}
-        </UiButton>
-        <span v-else class="text-xs font-semibold opacity-70">{{ t(`${k}.max`) }}</span>
+          <div class="h-full rounded-full bg-brand transition-[width] duration-300 ease-out" :style="{ width: `${total / AUTO_MAX_TOTAL * 100}%` }" />
+        </div>
+
+        <ol class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <li
+            v-for="milestone in milestones"
+            :key="milestone.id"
+            class="flex flex-col gap-0.5 border rounded-xl p-2.5"
+            :class="milestone.done ? 'border-transparent bg-brand text-brand-on' : milestone.next ? 'border-brand' : 'border-slate-200 dark:border-white/15'"
+          >
+            <span class="flex items-center justify-between text-xs opacity-80">
+              {{ t(`${k}.milestoneAt`, { n: milestone.at }) }}
+              <span v-if="milestone.done" class="i-carbon-checkmark text-base" :aria-label="t(`${k}.obtained`)" />
+            </span>
+            <span class="font-semibold leading-snug">{{ t(`${k}.milestones.${milestone.id}`) }}</span>
+          </li>
+        </ol>
+
+        <div
+          class="flex items-center gap-3 border rounded-xl p-3"
+          :class="finished ? 'border-transparent bg-brand text-brand-on' : 'border-brand bg-brand/10'"
+        >
+          <span class="i-carbon-trophy shrink-0 text-3xl" :class="finished ? '' : 'text-brand-ink'" aria-hidden="true" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs opacity-80">
+              {{ t(`${k}.finalAt`, { n: AUTO_MAX_TOTAL }) }}
+            </p>
+            <p class="text-base font-bold leading-snug">
+              {{ t(`${k}.milestones.passive`) }}
+            </p>
+            <p class="leading-snug opacity-90">
+              {{ t(`${k}.finalHint`, { n: fmt(finalPerMinute) }) }}
+            </p>
+          </div>
+          <span v-if="finished" class="i-carbon-checkmark shrink-0 text-2xl" :aria-label="t(`${k}.obtained`)" />
+        </div>
       </section>
 
-      <p v-if="bestTrack && paybackHours !== null" class="text-xs opacity-70">
-        {{ t(`${k}.best`, { track: t(`${k}.tracks.${bestTrack}.name`), h: paybackHours.toFixed(1) }) }}
-      </p>
-      <p class="text-xs opacity-70">
-        {{ shooter.surchargeUnlocked ? t(`${k}.surchargeHint`) : t(`${k}.surchargeLocked`, { n: fmt(SURCHARGE_UNLOCK_INVESTED) }) }}
-      </p>
-      <p class="text-xs opacity-70">
-        {{ shooter.passivePerMinute > 0 ? t(`${k}.passive`, { n: fmt(Math.round(shooter.passivePerMinute)) }) : t(`${k}.passiveLocked`) }}
-      </p>
-      <p class="text-xs opacity-70">
-        {{ t(`${k}.rules`) }}
-      </p>
+      <section class="grid gap-2 md:grid-cols-2" :aria-label="t(`${k}.parts`)">
+        <article
+          v-for="id in AUTO_TRACK_IDS"
+          :key="id"
+          class="flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900"
+          :class="id === bestTrack ? 'border-brand' : 'border-slate-200 dark:border-white/15'"
+        >
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 shrink-0 text-2xl text-brand-ink" :class="TRACK_ICONS[id]" aria-hidden="true" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-2">
+                <b class="text-base">{{ t(`${k}.tracks.${id}.name`) }}</b>
+                <span v-if="id === bestTrack" class="rounded-full bg-brand px-2 text-xs text-brand-on font-semibold leading-5">{{ t(`${k}.bestShort`) }}</span>
+              </div>
+              <p class="text-xs opacity-75">
+                {{ t(`${k}.tracks.${id}.hint`) }}
+              </p>
+            </div>
+            <span class="shrink-0 text-xs tabular-nums opacity-75">{{ levels[id] }}/{{ AUTO_MAX_LEVEL }}</span>
+          </div>
+          <div class="grid grid-cols-10 gap-0.5" aria-hidden="true">
+            <i v-for="n in AUTO_MAX_LEVEL" :key="n" class="h-1.5 rounded-sm" :class="n <= levels[id] ? 'bg-brand' : 'bg-slate-200 dark:bg-white/15'" />
+          </div>
+          <div class="mt-auto flex items-end justify-between gap-3">
+            <div class="min-w-0 leading-snug">
+              <p class="opacity-75">
+                {{ effect(id, levels[id]) }}
+              </p>
+              <p v-if="levels[id] < AUTO_MAX_LEVEL" class="font-semibold">
+                {{ t(`${k}.then`, { effect: effect(id, levels[id] + 1) }) }}
+                <span class="text-brand-ink">+{{ fmt(Math.max(1, Math.round(gainOf(id)))) }} {{ t(`${k}.stats.rate`) }}</span>
+              </p>
+            </div>
+            <UiButton
+              v-if="shooter.costOf(id) !== null"
+              type="valid"
+              size="sm"
+              class="shrink-0"
+              :disabled="!shooter.canBuy(id)"
+              @click="shooter.buy(id)"
+            >
+              {{ shooter.canBuy(id) ? t(`${k}.price`, { n: fmt(shooter.costOf(id) ?? 0) }) : t(`${k}.missing`, { n: fmt(Math.ceil((shooter.costOf(id) ?? 0) - game.shlagpur)) }) }}
+            </UiButton>
+            <span v-else class="shrink-0 font-semibold">{{ t(`${k}.max`) }}</span>
+          </div>
+        </article>
+        <p class="self-center p-3 text-xs leading-relaxed opacity-75">
+          {{ t(`${k}.rules`) }}
+        </p>
+      </section>
     </div>
   </UiModal>
 </template>

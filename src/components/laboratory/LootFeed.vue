@@ -20,7 +20,7 @@ defineProps<{ entries: LaboratoryLootEntry[] }>()
   <TransitionGroup
     name="loot"
     tag="ul"
-    class="pointer-events-none absolute bottom-[7.5rem] right-0 z-20 flex flex-col items-end gap-1.5 overflow-hidden py-1 pl-8 sm:bottom-16"
+    class="pointer-events-none absolute bottom-[var(--cockpit-clear,5rem)] right-0 z-20 flex flex-col items-end gap-1.5 overflow-hidden py-1 pl-8"
     role="status"
   >
     <li

@@ -1728,14 +1728,9 @@ components:
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
       finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
-      fightsOff: Combats désactivés
       fullscreen:
         enter: Plein écran
         exit: Quitter le plein écran
-      fightsOffOn: 'Combats désactivés : aucun Taurus ne lance de combat (cliquer pour les réactiver)'
-      fightsOffOff: 'Combats activés : un Taurus peut lancer la vague (cliquer pour les désactiver)'
-      shotBar: Prochain tir du tireur
-      pureTotal: Schlags purs
       frenzy:
         renewed: Frénésie relancée
         start: Tir frénétique ! Reste appuyé pour tirer en rafale
@@ -4345,25 +4340,36 @@ components:
       radiation: Quelque chose cloche…
       banner: Ultra shiny
     AutoShooter:
-      title: Tireur automatique
-      button: Tireur
-      intro: Une bombe part toute seule sur le champ d’astéroïdes. Améliore-la avec des Schlags purs pour en gagner beaucoup plus.
+      title: Atelier du canon
+      progress: Progression du canon
+      levels: '{n} / {max} niveaux'
+      next: 'Encore {n} avant : {bonus}'
+      finished: Tout est acheté, le canon est au maximum.
+      milestoneAt: 'Niveau {n}'
+      finalAt: 'Bonus final, niveau {n}'
+      finalHint: 'Il continue de tirer quand tu quittes l’espace : environ {n} SP / min partout dans le jeu, tant qu’il est ouvert.'
+      obtained: Obtenu
+      parts: Pièces du canon
+      bestShort: Meilleur achat
+      then: 'puis {effect}'
+      price: '{n} SP'
+      missing: 'Il manque {n}'
+      max: Au maximum
+      milestones:
+        lasers: Lasers dorés et une boîte rare
+        surcharge: Surcharge, la bombe géante
+        recharge: Surcharge toutes les 4 min
+        frenzy: Tir frénétique de 8 s et une boîte épique
+        passive: Canon autonome
       stats:
         rate: SP / min
-        chain: Chaîne
-        invested: Investi
-      balance: Solde
-      enabled: Tir automatique actif
-      last: 'Dernière bombe : +{n} Schlags purs'
-      max: Max
-      best: 'Meilleur achat : {track} (rentabilisé en {h} h de tir).'
       rules: 'Une bombe réussie monte la chaîne et un raté du tireur ne l’abîme jamais : seul un raté de ton tir à la main la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
       fx:
-        cadence: une bombe / {s} s
+        cadence: 'une bombe / {s} s'
         precision: '{p} % de réussite'
         density: '{n} astéroïdes par bombe'
-        chain: chaîne jusqu’à ×{x}
-        crit: critique {p} % (×{x})
+        chain: 'chaîne jusqu’à ×{x}'
+        crit: 'critique {p} % (×{x})'
       tracks:
         cadence:
           name: Cadence
@@ -4380,12 +4386,21 @@ components:
         crit:
           name: Critique
           hint: Chance et puissance d’un coup critique.
+    Cockpit:
+      purse: Schlags purs
+      auto: Tireur auto
+      autoOn: '+{n} / min'
+      off: Arrêté
+      upgrade: Améliorer
+      upgradeLabel: 'Améliorer le canon, niveau {n} sur {max}'
+      nextShot: Prochain tir du tireur
       surcharge: Surcharge
-      surchargeWait: Surcharge {s} s
-      surchargeHint: 'Surcharge débloquée : une bombe géante à la demande (12 astéroïdes, gain ×3), toutes les 5 minutes.'
-      surchargeLocked: 'À {n} SP investis : une bombe géante à la demande.'
-      passive: 'Tireur maxé : il verse environ {n} SP/min même hors du labo (50 % du rythme), toutes les 10 secondes, jeu ouvert.'
-      passiveLocked: Une fois les cinq pistes au niveau 10, le tireur continue à verser la moitié de son rythme hors du labo.
+      surchargeReady: Prête
+      surchargeLocked: Niveau 20
+      paused: En pause
+      fights: Combats
+      fightsOn: Activés
+      fightsOff: Coupés
   achievement:
     Item:
       claim: +{n}

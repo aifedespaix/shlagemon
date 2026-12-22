@@ -19,7 +19,7 @@ import zebrapoisbleu from '~/data/shlagemons/zebrapoisbleu'
 import { createLaboratoryScene } from '~/modules/three/laboratoryScene'
 import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
-import { AUTO_AVG_ASTEROID_REWARD, autoChainMax, autoInterval, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
+import { AUTO_AVG_ASTEROID_REWARD, autoInterval, FRENZY_BOOSTED_SECONDS, hasMilestone, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
@@ -262,6 +262,13 @@ let lastPointerType = 'mouse'
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 const frenzyLeft = ref(0)
 const frenzyCooldown = ref(0)
+/** Durée d'un tir frénétique, allongée par un palier du tireur. */
+const frenzySeconds = computed(() => hasMilestone(autoShooter.levels, 'frenzy')
+  ? FRENZY_BOOSTED_SECONDS
+  : FRENZY_SECONDS)
+/** Hauteur du tableau de bord : le combo et le butin se posent juste au-dessus. */
+const cockpitRef = ref<HTMLElement | null>(null)
+const { height: cockpitHeight } = useElementSize(cockpitRef)
 /** Bonus armé pour le prochain tir : bombe nucléaire ou mini trou noir (un seul à la fois). */
 const bonus = ref<'nuke' | 'hole' | null>(null)
 const relicMarker = ref<{ x: number, y: number, distance: number } | null>(null)
@@ -318,19 +325,6 @@ onBeforeUnmount(() => {
 const autoShooterActive = computed(() => isInteractive.value && autoShooter.enabled && !wave.active.value)
 /** Incrémenté à chaque tir du tireur : relance le flash de la barre du bas. */
 const autoShotCount = ref(0)
-/** Multiplicateur de chaîne affiché en grand, avec une couleur qui chauffe quand il approche du plafond. */
-const chainShown = computed(() => (Math.round(autoShooter.multiplier * 10) / 10).toLocaleString('fr-FR'))
-const chainClass = computed(() => {
-  const max = 1 + autoChainMax(autoShooter.levels.chain)
-  const part = max > 1
-    ? (autoShooter.multiplier - 1) / (max - 1)
-    : 0
-  if (part >= 0.9)
-    return 'text-amber-300'
-  if (part >= 0.5)
-    return 'text-orange-300'
-  return 'text-cyan-200'
-})
 const autoRatio = computed(() => Math.min(1, autoElapsed.value / autoInterval(autoShooter.levels.cadence)))
 
 /** Verse le gain d'une bombe (auto ou surcharge) et la recherche passive correspondante. */
@@ -690,6 +684,8 @@ function mountScene() {
   handle.setRelicBoost(isResearchReady.value && !laboratory.fightsDisabled)
   handle.setRelicSuppressed(signalClosed.value)
   sceneHandle = handle
+  autoShooter.claimBoxes()
+  handle.setGoldenLasers(hasMilestone(autoShooter.levels, 'lasers'))
   audio.startLabAmbience()
   handle.onEvent(handleFieldEvent)
   handle.setEventsEnabled(scoreActive.value)
@@ -738,6 +734,7 @@ watch(scoreActive, (active) => {
   else
     audio.stopLabScore()
 }, { immediate: true })
+watch(() => hasMilestone(autoShooter.levels, 'lasers'), golden => sceneHandle?.setGoldenLasers(golden))
 watch(labMood, mood => audio.setLabMood(mood))
 watch(frenzyActive, active => sceneHandle?.setFrenzy(active))
 
@@ -848,12 +845,18 @@ useIntervalFn(probeAim, 150)
 
 /** Souris dans la zone de tir : le viseur remplace le curseur. */
 const cursorHidden = ref(false)
+/** Souris sur un bouton ou le tableau de bord : la flèche normale suffit, le viseur s'efface. */
+const overControls = ref(false)
+// Arrivée dans le champ par un bouton de l'accueil : la souris est encore dessus, le viseur doit se voir.
+watch(isInteractive, () => (overControls.value = false))
 function updateCursor(event: PointerEvent) {
   const target = event.target as HTMLElement | null
+  const overControl = !!target?.closest('button, a, label, input, select, dialog, [role="button"], [data-cockpit]')
+  overControls.value = event.pointerType === 'mouse' && overControl
   cursorHidden.value = shouldHideCursor({
     pointerType: event.pointerType,
     interactive: isInteractive.value,
-    overControl: !!target?.closest('button, a, label, input, select, dialog, [role="button"]'),
+    overControl,
   })
 }
 
@@ -867,6 +870,7 @@ function onPointerMove(event: PointerEvent) {
 
 function onPointerLeave(event?: PointerEvent) {
   cursorHidden.value = false
+  overControls.value = false
   if (!event || event.pointerType !== 'touch')
     holding.value = false
   if (!event || event.pointerType !== 'touch') {
@@ -1072,7 +1076,7 @@ function fireBonus(ndcX: number, ndcY: number) {
 function startFrenzy() {
   if (frenzyLeft.value > 0 || frenzyCooldown.value > 0)
     return
-  frenzyLeft.value = FRENZY_SECONDS
+  frenzyLeft.value = frenzySeconds.value
   frenzyHeld.value = holding.value
   audio.playLabSfx('labFrenzyOn')
   toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
@@ -1080,7 +1084,7 @@ function startFrenzy() {
 
 /** Un doré touché en plein tir frénétique remet le compteur au maximum : tant qu'on en trouve, ça ne s'arrête pas. */
 function renewFrenzy() {
-  frenzyLeft.value = FRENZY_SECONDS
+  frenzyLeft.value = frenzySeconds.value
   audio.playLabSfx('labPower')
   popLoot({
     kind: 'title',
@@ -1565,6 +1569,7 @@ const ui = useUIStore()
       <div
         ref="huntRoot"
         class="relative flex flex-1 overflow-hidden"
+        :style="{ '--cockpit-clear': `${cockpitHeight + 20}px` }"
         :class="[immersive ? 'fixed inset-0 z-[80] h-dvh w-dvw bg-slate-950' : 'h-full', cursorHidden ? 'cursor-none' : '']"
         @pointerdown="onPointerDown"
         @pointerup="stopHolding"
@@ -1711,52 +1716,7 @@ const ui = useUIStore()
             class="pointer-events-none absolute inset-x-0 top-0 z-[90] flex justify-end p-2"
             :style="{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))', paddingRight: 'max(0.5rem, env(safe-area-inset-right))', paddingLeft: 'max(0.5rem, env(safe-area-inset-left))' }"
           >
-            <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/80 p-1" @pointerdown.stop>
-              <template v-if="isInteractive">
-                <UiButton
-                  v-tooltip.bottom="t('components.laboratory.AutoShooter.title')"
-                  size="sm"
-                  type="icon"
-                  class="relative overflow-hidden !bg-white/10 !text-slate-100"
-                  :aria-label="t('components.laboratory.AutoShooter.title')"
-                  @click="autoPanelOpen = true"
-                >
-                  <div class="i-carbon-target" />
-                  <span
-                    v-if="autoShooter.enabled"
-                    class="absolute bottom-0 left-0 h-0.5 bg-fuchsia-500"
-                    :style="{ width: `${autoRatio * 100}%` }"
-                  />
-                </UiButton>
-                <UiButton
-                  v-if="autoShooter.surchargeUnlocked"
-                  v-tooltip.bottom="surchargeSeconds > 0 ? t('components.laboratory.AutoShooter.surchargeWait', { s: surchargeSeconds }) : t('components.laboratory.AutoShooter.surcharge')"
-                  size="sm"
-                  type="icon"
-                  :variant="surchargeSeconds > 0 || wave.active.value ? undefined : 'plain'"
-                  :class="surchargeSeconds > 0 || wave.active.value ? '!bg-white/10 !text-slate-100' : ''"
-                  tone="brand"
-                  :disabled="surchargeSeconds > 0 || wave.active.value"
-                  :aria-label="t('components.laboratory.AutoShooter.surcharge')"
-                  @click="fireSurcharge"
-                >
-                  <span v-if="surchargeSeconds > 0" class="text-xs font-semibold tabular-nums">{{ surchargeSeconds > 99 ? `${Math.ceil(surchargeSeconds / 60)}m` : surchargeSeconds }}</span>
-                  <div v-else class="i-carbon-flash-filled" />
-                </UiButton>
-                <UiButton
-                  v-tooltip.bottom="laboratory.fightsDisabled ? t('components.panel.Laboratory.fightsOffOn') : t('components.panel.Laboratory.fightsOffOff')"
-                  size="sm"
-                  type="icon"
-                  :variant="laboratory.fightsDisabled ? 'plain' : undefined"
-                  :class="laboratory.fightsDisabled ? '' : '!bg-white/10 !text-slate-100'"
-                  tone="brand"
-                  :aria-pressed="laboratory.fightsDisabled"
-                  :aria-label="t('components.panel.Laboratory.fightsOff')"
-                  @click="laboratory.fightsDisabled = !laboratory.fightsDisabled"
-                >
-                  <div class="i-carbon-security" />
-                </UiButton>
-              </template>
+            <div class="pointer-events-auto flex flex-wrap justify-end gap-1.5 rounded-xl bg-slate-950/45 p-1 ring-1 ring-white/15" @pointerdown.stop>
               <UiButton
                 v-tooltip.bottom="immersive ? t('components.panel.Laboratory.fullscreen.exit') : t('components.panel.Laboratory.fullscreen.enter')"
                 size="sm"
@@ -1786,47 +1746,18 @@ const ui = useUIStore()
 
           <div
             v-if="isInteractive"
-            class="pointer-events-none absolute bottom-14 left-3 z-[80] flex items-center gap-2 rounded-xl bg-slate-950/80 px-3 py-1.5 text-slate-50 ring-1 ring-white/15 sm:bottom-3"
-            :aria-label="t('components.panel.Laboratory.pureTotal')"
+            ref="cockpitRef"
+            class="absolute inset-x-0 bottom-0 z-[80] mx-auto max-w-6xl px-2"
+            :style="{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }"
           >
-            <div class="i-carbon-diamond-outline text-violet-300" />
-            <span class="text-lg font-bold tabular-nums">{{ Math.floor(game.shlagpur).toLocaleString('fr-FR') }}</span>
-            <span
-              v-if="autoShooter.lastGain > 0"
-              :key="autoShotCount"
-              class="chain-pop text-sm text-amber-200 font-semibold tabular-nums"
-            >+{{ autoShooter.lastGain.toLocaleString('fr-FR') }}</span>
-          </div>
-
-          <div
-            v-if="isInteractive && autoShooter.enabled && !wave.active.value"
-            class="pointer-events-none absolute bottom-3 left-1/2 z-[80] w-[min(70%,24rem)] -translate-x-1/2"
-            :aria-label="t('components.panel.Laboratory.shotBar')"
-            role="progressbar"
-            :aria-valuenow="Math.round(autoRatio * 100)"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div class="mb-1 flex items-end justify-center">
-              <span
-                :key="chainShown"
-                class="chain-pop rounded-lg bg-slate-950/80 px-3 py-0.5 text-3xl font-bold tabular-nums ring-1 ring-white/15"
-                :class="chainClass"
-              >
-                ×{{ chainShown }}
-              </span>
-            </div>
-            <div class="relative h-2.5 overflow-hidden rounded-full bg-slate-950/70 ring-1 ring-white/15">
-              <div
-                class="h-full rounded-full bg-cyan-300"
-                :style="{ width: `${autoRatio * 100}%`, transition: autoRatio < 0.05 ? 'none' : 'width 260ms linear' }"
-              />
-              <div
-                v-if="autoShotCount > 0"
-                :key="autoShotCount"
-                class="shot-flash absolute inset-0 rounded-full bg-white"
-              />
-            </div>
+            <LaboratoryCockpit
+              :shot-ratio="autoRatio"
+              :shot-count="autoShotCount"
+              :surcharge-seconds="surchargeSeconds"
+              :paused="wave.active.value"
+              @upgrade="autoPanelOpen = true"
+              @surcharge="fireSurcharge"
+            />
           </div>
 
           <LaboratoryHud
@@ -1838,13 +1769,14 @@ const ui = useUIStore()
             :ready="isResearchReady"
             :fights-off="laboratory.fightsDisabled"
             :on-target="aimOnTarget"
+            :aim-hidden="overControls"
             :bonus="bonus"
             :event-label="eventLabel"
             :hull-ratio="motherHull"
             :loot="lootEntries"
             :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
-            :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"
+            :frenzy-ratio="frenzyLeft / frenzySeconds"
             :frenzy-held="frenzyHeld"
             :frenzy-cooldown="Math.ceil(frenzyCooldown)"
             :lock-active="lock.active && !frenzyActive"
@@ -1878,35 +1810,3 @@ const ui = useUIStore()
     </Teleport>
   </LayoutTitledPanel>
 </template>
-
-<style scoped>
-.chain-pop {
-  display: inline-block;
-  animation: chain-pop 260ms ease-out;
-}
-@keyframes chain-pop {
-  from {
-    transform: scale(1.35);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-.shot-flash {
-  opacity: 0;
-  animation: shot-flash 450ms ease-out;
-}
-@keyframes shot-flash {
-  from {
-    opacity: 0.95;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shot-flash {
-    animation-duration: 1ms;
-  }
-}
-</style>
