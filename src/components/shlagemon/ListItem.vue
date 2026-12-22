@@ -221,7 +221,7 @@ const frame = computed<CardState | null>(() => {
 })
 
 /** Liseré épais en haut de la carte (pseudo-élément, pour survivre à l'animation « nouveau »). */
-const STRIP = 'before:pointer-events-none before:absolute before:-left-0.5 before:-right-0.5 before:-top-0.5 before:h-1.5 before:rounded-t-lg before:content-[\'\']'
+const STRIP = 'before:pointer-events-none before:absolute before:-left-0.5 before:-right-0.5 before:-top-0.5 before:z-[2] before:h-1.5 before:rounded-t-lg before:content-[\'\']'
 
 const FRAMES: Record<CardState, string> = {
   principal: `!border-sky-600 dark:!border-sky-400 !ring-[3px] !ring-sky-600/30 dark:!ring-sky-400/30 !bg-sky-500/5 ${STRIP} before:bg-sky-600 dark:before:bg-sky-400`,
@@ -309,7 +309,7 @@ function onActivate() {
   <UiListItem
     v-if="layout === 'list'"
     v-tooltip="activityTip"
-    class="dex-list-item relative gap-1 !px-2.5 !pb-3.5 !pt-2"
+    class="dex-list-item relative gap-1 !pb-3.5 !pr-2.5 !pt-2"
     :class="itemClass"
     :active="isActive"
     :highlight="shouldHighlight"
@@ -323,7 +323,7 @@ function onActivate() {
     <ShlagemonAwayOverlay v-if="away" v-bind="away" :travel-label="travel?.label" @travel="onTravel" />
     <!-- Barre d'XP plate, en retrait des bordures pour ne pas se confondre avec elles -->
     <div
-      class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 h-1 overflow-hidden rounded-full bg-violet-500/20 dark:bg-white/15"
+      class="dex-list-xp pointer-events-none absolute bottom-1.5 right-2.5 h-1 overflow-hidden rounded-full bg-violet-500/20 dark:bg-white/15"
       role="progressbar"
       :aria-label="t('components.shlagemon.ListItem.xp')"
       :aria-valuemin="0"
@@ -332,25 +332,33 @@ function onActivate() {
     >
       <div class="h-full rounded-full bg-violet-500 dark:bg-violet-400" :style="{ width: `${xpPercent}%` }" />
     </div>
-    <div class="flex items-center gap-1">
-      <div class="relative mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-0.5 dark:bg-white/5">
-        <ShlagemonImage
-          :id="mon.base.id"
-          :alt="t(mon.base.name)"
-          :shiny="mon.isShiny" :ultra="mon.isUltra"
-          class="h-full w-full rounded object-contain transition-opacity"
-        />
-        <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute -bottom-0.5 -left-0.5" />
+    <!-- Le sprite occupe toute la hauteur à gauche, sur un biseau à la couleur du type -->
+    <div class="dex-list-art absolute inset-y-0 left-0">
+      <div
+        class="dex-list-wedge absolute inset-0 rounded-l-[0.4rem] opacity-50 dark:opacity-45"
+        :style="{ backgroundColor: mon.base.types[0]?.color }"
+        aria-hidden="true"
+      />
+      <ShlagemonImage
+        :id="mon.base.id"
+        :alt="t(mon.base.name)"
+        :shiny="mon.isShiny" :ultra="mon.isUltra"
+        class="inset-y-0.5 left-0 object-contain transition-opacity !absolute !h-[calc(100%-0.25rem)]"
+      />
+      <span class="absolute left-1 top-2 flex items-center gap-1">
+        <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto" />
         <span
           v-if="mon.isShiny"
           v-tooltip="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : ''"
-          class="pointer-events-none absolute left-0 top-0 select-none text-sm drop-shadow"
+          class="pointer-events-none select-none text-sm drop-shadow"
           :class="mon.isUltra ? '' : 'text-yellow-400'"
           :aria-label="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
         >
           <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
         </span>
-      </div>
+      </span>
+    </div>
+    <div class="flex items-center gap-1">
       <div class="min-w-0 flex flex-1 flex-col gap-1 leading-tight">
         <div class="truncate text-left text-[15px] font-semibold">
           {{ t(mon.base.name) }}
@@ -517,8 +525,20 @@ function onActivate() {
  * `auto` mémorise la hauteur réelle une fois la ligne rendue.
  */
 .dex-list-item {
+  --art: clamp(4.5rem, 29%, 7rem);
+  min-height: 6rem;
+  padding-left: calc(var(--art) + 0.25rem);
   content-visibility: auto;
-  contain-intrinsic-size: auto 4.25rem;
+  contain-intrinsic-size: auto 6rem;
+}
+.dex-list-art {
+  width: var(--art);
+}
+.dex-list-wedge {
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+.dex-list-xp {
+  left: var(--art);
 }
 .dex-grid-item {
   content-visibility: auto;
