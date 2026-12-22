@@ -19,10 +19,14 @@ interface LaboratoryHudProps {
   loot?: LaboratoryLootEntry[]
   /** Taurus le plus proche : position écran (-1..1) et distance. */
   relicMarker?: { x: number, y: number, distance: number } | null
-  /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
+  /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale en cours. */
   frenzySeconds?: number
   frenzyRatio?: number
   frenzyHeld?: boolean
+  /** Relances par un doré : à chaque hausse, l'éclat doré se rejoue. */
+  frenzyRenews?: number
+  /** Jeu au doigt plutôt qu'à la souris. */
+  touch?: boolean
   /** Secondes avant que le tir frénétique puisse revenir (0 : prêt, il suffit de détruire un doré). */
   frenzyCooldown?: number
   /** Verrouillage tactile : cible, progression, position (coordonnées normalisées). */
@@ -63,6 +67,8 @@ const props = withDefaults(defineProps<LaboratoryHudProps>(), {
   frenzySeconds: 0,
   frenzyRatio: 0,
   frenzyHeld: false,
+  frenzyRenews: 0,
+  touch: false,
   frenzyCooldown: 0,
   lockActive: false,
   lockFound: false,
@@ -88,6 +94,18 @@ const wavePercentage = computed(() => props.waveTarget > 0
   : 0)
 
 const { t, n } = useI18n()
+
+/** Trois dernières secondes : tout passe au rouge. */
+const frenzyEnding = computed(() => props.frenzySeconds > 0 && props.frenzySeconds <= 3)
+const frenzyTone = computed(() => frenzyEnding.value
+  ? 'ending'
+  : props.frenzyHeld ? 'firing' : 'idle')
+const FRENZY_PILL = {
+  ending: 'bg-red-950/90 ring-red-500 text-red-50',
+  firing: 'bg-orange-950/80 ring-orange-400 text-orange-100',
+  idle: 'bg-amber-950/85 ring-amber-300 text-amber-100',
+}
+const FRENZY_BAR = { ending: 'bg-red-500', firing: 'bg-orange-400', idle: 'bg-amber-300' }
 
 const aimPosition = ref({ x: 50, y: 50 })
 
@@ -194,14 +212,33 @@ defineExpose({ updateAim })
       </span>
     </div>
 
-    <!-- Tir frénétique : cadre lumineux sur tout l'écran, bien plus fort en rafale. -->
+    <!-- Tir frénétique : cadre lumineux sur tout l'écran, bien plus fort en rafale, rouge battant à la fin. -->
     <div
-      v-if="frenzySeconds > 0"
+      v-if="frenzyEnding"
+      :key="`end-${frenzySeconds}`"
+      class="frenzy-beat pointer-events-none absolute inset-0"
+      aria-hidden="true"
+    />
+    <div
+      v-else-if="frenzySeconds > 0"
       class="pointer-events-none absolute inset-0 transition-shadow duration-300 motion-safe:animate-pulse"
       :class="[
         frenzyHeld ? 'shadow-[inset_0_0_110px_26px_rgba(251,146,60,0.62)]' : 'shadow-[inset_0_0_90px_18px_rgba(34,211,238,0.5)]',
       ]"
       aria-hidden="true"
+    />
+
+    <!-- Doré touché en pleine frénésie : éclair et onde dorée. -->
+    <div v-if="frenzySeconds > 0 && frenzyRenews > 0" :key="`renew-${frenzyRenews}`" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" data-frenzy-renew>
+      <div class="renew-flash absolute inset-0" />
+      <div class="renew-wave absolute left-1/2 top-1/2" />
+      <div class="renew-wave renew-wave-late absolute left-1/2 top-1/2" />
+    </div>
+
+    <LaboratoryFrenzyPrompt
+      v-if="frenzySeconds > 0 && !frenzyHeld"
+      :touch="touch"
+      :aim="aimHidden ? null : aimPosition"
     />
 
     <!-- Une seule colonne centrée : recherche, vague, puis annonces. Rien ne se superpose. -->
@@ -268,21 +305,24 @@ defineExpose({ updateAim })
 
         <div v-if="frenzySeconds > 0" class="flex flex-col items-center gap-1" aria-live="polite">
           <div
+            :key="`pill-${frenzyRenews}-${frenzyEnding ? frenzySeconds : ''}`"
             class="flex items-center gap-3 rounded-full px-4 py-1.5 shadow-lg ring-2 backdrop-blur"
-            :class="frenzyHeld ? 'bg-orange-950/80 ring-orange-400 text-orange-100' : 'bg-cyan-950/80 ring-cyan-300 text-cyan-100'"
+            :class="[FRENZY_PILL[frenzyTone], frenzyRenews > 0 || frenzyEnding ? 'frenzy-pop' : '']"
           >
             <span class="text-2xl font-black leading-none tabular-nums">{{ frenzySeconds }}</span>
             <span class="flex flex-col leading-tight">
               <span class="text-sm font-black tracking-[0.2em] uppercase">{{ t('components.panel.Laboratory.frenzy.title') }}</span>
-              <span class="text-[11px] font-semibold" :class="frenzyHeld ? 'text-orange-200' : 'text-cyan-200 motion-safe:animate-pulse'">
-                {{ frenzyHeld ? t('components.panel.Laboratory.frenzy.firing') : t('components.panel.Laboratory.frenzy.hold') }}
+              <span class="text-[11px] font-semibold" :class="frenzyEnding ? 'text-red-200' : frenzyHeld ? 'text-orange-200' : 'text-amber-200'">
+                {{ t(`components.panel.Laboratory.frenzy.${frenzyHeld ? 'firing' : touch ? 'holdTouch' : 'holdMouse'}`) }}
               </span>
             </span>
           </div>
           <div class="h-1.5 w-56 overflow-hidden rounded-full bg-white/15">
-            <div class="h-full rounded-full transition-[width] duration-200" :class="frenzyHeld ? 'bg-orange-400' : 'bg-cyan-300'" :style="{ width: `${frenzyRatio * 100}%` }" />
+            <div class="h-full rounded-full transition-[width] duration-200" :class="FRENZY_BAR[frenzyTone]" :style="{ width: `${frenzyRatio * 100}%` }" />
           </div>
-          <span class="rounded bg-slate-950/60 px-2 py-0.5 text-[11px] text-white/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
+          <span v-if="frenzyEnding" :key="frenzySeconds" class="frenzy-count" data-frenzy-count>{{ frenzySeconds }}</span>
+          <span v-else-if="frenzyRenews > 0" :key="`label-${frenzyRenews}`" class="frenzy-renewed">{{ t('components.panel.Laboratory.frenzy.renewed') }}</span>
+          <span v-else class="rounded bg-slate-950/60 px-2 py-0.5 text-[11px] text-white/80">{{ t('components.panel.Laboratory.frenzy.safe') }}</span>
         </div>
         <div v-else-if="frenzyCooldown > 0" class="hud-hint text-xs text-slate-200">
           {{ t('components.panel.Laboratory.frenzy.cooldown', { seconds: frenzyCooldown }) }}
@@ -325,6 +365,125 @@ defineExpose({ updateAim })
   text-shadow:
     0 1px 4px rgb(2 6 23),
     0 0 2px rgb(2 6 23);
+}
+.frenzy-beat {
+  box-shadow: inset 0 0 90px 28px rgb(239 68 68 / 0.85);
+}
+/* La bannière s'efface d'elle-même : elle a dit ce qu'elle avait à dire. */
+.frenzy-renewed {
+  animation: fade-away 400ms ease-in 1.2s forwards;
+}
+.frenzy-count {
+  color: #fecaca;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 18px #ef4444,
+    0 2px 4px rgb(2 6 23);
+}
+.frenzy-renewed {
+  border-radius: 999px;
+  background: #fde047;
+  padding: 0.375rem 1.25rem;
+  color: #422006;
+  font-size: 1.125rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 28px rgb(250 204 21 / 0.9);
+}
+.renew-flash {
+  background: radial-gradient(circle, rgb(254 240 138 / 0.15), rgb(250 204 21 / 0.65));
+  opacity: 0;
+}
+.renew-wave {
+  width: 12rem;
+  height: 12rem;
+  margin: -6rem 0 0 -6rem;
+  border: 6px solid #fde047;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #facc15;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frenzy-count {
+    animation: count-slam 450ms ease-out;
+  }
+  .frenzy-renewed {
+    animation:
+      count-slam 500ms cubic-bezier(0.2, 1.6, 0.4, 1),
+      fade-away 400ms ease-in 1.2s forwards;
+  }
+  .frenzy-pop {
+    animation: pill-pop 420ms ease-out;
+  }
+  .frenzy-beat {
+    animation: beat 1s ease-out both;
+  }
+  .renew-wave {
+    animation: renew-wave 700ms ease-out;
+  }
+  .renew-wave-late {
+    animation-delay: 130ms;
+  }
+}
+/* L'éclair reste en mouvement réduit : c'est un simple fondu. */
+.renew-flash {
+  animation: renew-flash 600ms ease-out;
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes count-slam {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pill-pop {
+  30% {
+    transform: scale(1.18);
+  }
+}
+@keyframes beat {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  32% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+@keyframes renew-wave {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+@keyframes renew-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 @container (min-width: 44rem) {
   .hud-top {

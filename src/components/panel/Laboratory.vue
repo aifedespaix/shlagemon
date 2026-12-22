@@ -257,7 +257,10 @@ const lock = reactive({
   ratio: 0,
 })
 let lockStart = 0
-let lastPointerType = 'mouse'
+/** Souris ou doigt : change la consigne « maintiens » et l'aide à la visée. */
+const pointerKind = ref(typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+  ? 'touch'
+  : 'mouse')
 
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 const frenzyLeft = ref(0)
@@ -280,9 +283,14 @@ let eventLabelTimer: ReturnType<typeof setTimeout> | undefined
 const lootTimers = new Set<ReturnType<typeof setTimeout>>()
 const lootEntries = ref<LaboratoryLootEntry[]>([])
 let lootId = 0
-const frenzyHeld = ref(false)
+/** Une rafale a déjà été tirée pendant cette frénésie : la musique monte et le reste. */
+const frenzyLaunched = ref(false)
 const holding = ref(false)
 const frenzyActive = computed(() => frenzyLeft.value > 0)
+/** Nombre de relances par un doré pendant cette frénésie : chaque relance rejoue l'éclat doré. */
+const frenzyRenews = ref(0)
+/** En rafale à cet instant : dès qu'on relâche, le HUD redemande de maintenir. */
+const frenzyFiring = computed(() => frenzyActive.value && holding.value)
 /** Dernier point visé (coordonnées normalisées) : le tireur auto l'évite. */
 let lastAimNdc: { x: number, y: number } | null = null
 
@@ -304,7 +312,8 @@ const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   if (at < comboHoldUntil)
     combo.refresh(at)
   if (frenzyLeft.value > 0) {
-    frenzyLeft.value = Math.max(0, frenzyLeft.value - 0.2)
+    // Arrondi au dixième : sans lui le décompte afficherait une seconde de trop.
+    frenzyLeft.value = Math.max(0, Math.round((frenzyLeft.value - 0.2) * 10) / 10)
     if (frenzyLeft.value === 0) {
       frenzyCooldown.value = FRENZY_COOLDOWN_SECONDS
       audio.playLabSfx('labFrenzyOff')
@@ -782,7 +791,7 @@ function disposeScene() {
 
 const labMood = computed<LabMood>(() => {
   if (frenzyActive.value) {
-    return frenzyHeld.value
+    return frenzyLaunched.value
       ? 'frenzyHeld'
       : 'frenzy'
   }
@@ -1185,7 +1194,8 @@ function startFrenzy() {
   if (frenzyLeft.value > 0 || frenzyCooldown.value > 0)
     return
   frenzyLeft.value = frenzySeconds.value
-  frenzyHeld.value = holding.value
+  frenzyRenews.value = 0
+  frenzyLaunched.value = holding.value
   audio.playLabSfx('labFrenzyOn')
   toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
 }
@@ -1193,12 +1203,18 @@ function startFrenzy() {
 /** Un doré touché en plein tir frénétique remet le compteur au maximum : tant qu'on en trouve, ça ne s'arrête pas. */
 function renewFrenzy() {
   frenzyLeft.value = frenzySeconds.value
-  audio.playLabSfx('labPower')
-  popLoot({
-    kind: 'title',
-    label: t('components.panel.Laboratory.frenzy.renewed'),
-  }, 1500)
+  frenzyRenews.value++
+  audio.playLabSfx('labFrenzyRenew')
+  navigator.vibrate?.([30, 40, 70])
 }
+
+// Les trois dernières secondes se comptent à voix haute.
+watch(() => Math.ceil(frenzyLeft.value), (left, before) => {
+  if (left < 1 || left > 3 || left >= before || !isInteractive.value)
+    return
+  audio.playLabSfx('labFrenzyTick', { power: left })
+  navigator.vibrate?.(25)
+})
 
 function stopHolding(event?: PointerEvent) {
   holding.value = false
@@ -1210,13 +1226,15 @@ function cancelHolding() {
   holding.value = false
   cancelLock()
 }
+// Changement d'onglet ou de fenêtre : le relâchement n'arrivera jamais.
+useEventListener('blur', cancelHolding)
 
 const { pause: pauseFrenzyFire, resume: resumeFrenzyFire } = useIntervalFn(() => {
   if (!holding.value || !frenzyActive.value || !lastAimNdc || !isInteractive.value) {
     return
   }
-  frenzyHeld.value = true
-  const near = lastPointerType === 'touch'
+  frenzyLaunched.value = true
+  const near = pointerKind.value === 'touch'
     ? sceneHandle?.nearest(lastAimNdc.x, lastAimNdc.y, LOCK_RADIUS)
     : null
   fireManualShot(near ? near.x : lastAimNdc.x, near ? near.y : lastAimNdc.y)
@@ -1283,7 +1301,7 @@ function releaseLock() {
 function onPointerDown(event: PointerEvent) {
   if (!isInteractive.value || !sceneHandle || !rendererHost.value)
     return
-  lastPointerType = event.pointerType
+  pointerKind.value = event.pointerType
 
   const rect = rendererHost.value.getBoundingClientRect()
   const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1
@@ -1817,7 +1835,8 @@ const ui = useUIStore()
           <div
             v-if="hasStarted"
             ref="rendererHost"
-            class="absolute inset-0"
+            class="[-webkit-touch-callout:none] absolute inset-0 touch-none select-none"
+            @contextmenu.prevent
           />
 
           <!-- Barre du haut : navigation, à droite. -->
@@ -1887,7 +1906,9 @@ const ui = useUIStore()
             :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / frenzySeconds"
-            :frenzy-held="frenzyHeld"
+            :frenzy-held="frenzyFiring"
+            :frenzy-renews="frenzyRenews"
+            :touch="pointerKind === 'touch'"
             :frenzy-cooldown="Math.ceil(frenzyCooldown)"
             :lock-active="lock.active && !frenzyActive"
             :lock-found="lock.found"

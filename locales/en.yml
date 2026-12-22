@@ -1722,8 +1722,9 @@ components:
         exit: Exit full screen
       frenzy:
         renewed: Frenzy renewed
-        start: Frenzy fire! Hold to fire in bursts
-        hold: Hold to fire in bursts
+        start: Frenzy fire! Press and hold to fire in bursts
+        holdMouse: Keep clicking down!
+        holdTouch: Keep your finger down!
         active: Frenzy fire · {seconds} s
         safe: Misses cost nothing
         title: Frenzy fire

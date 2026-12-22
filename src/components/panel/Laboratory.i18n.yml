@@ -63,8 +63,9 @@ fr:
     holeArmed: Mini trou noir armé ! Ton prochain tir aspire tout autour
   frenzy:
     renewed: Frénésie relancée
-    start: Tir frénétique ! Reste appuyé pour tirer en rafale
-    hold: Reste appuyé pour tirer en rafale
+    start: Tir frénétique ! Maintiens appuyé pour tirer en rafale
+    holdMouse: Maintiens le clic !
+    holdTouch: Reste appuyé !
     active: 'Tir frénétique · {seconds} s'
     safe: Aucun point perdu sur un raté
     title: Tir frénétique
@@ -182,8 +183,9 @@ en:
     holeArmed: Mini black hole armed! Your next shot pulls everything in
   frenzy:
     renewed: Frenzy renewed
-    start: Frenzy fire! Hold to fire in bursts
-    hold: Hold to fire in bursts
+    start: Frenzy fire! Press and hold to fire in bursts
+    holdMouse: Keep clicking down!
+    holdTouch: Keep your finger down!
     active: 'Frenzy fire · {seconds} s'
     safe: Misses cost nothing
     title: Frenzy fire
