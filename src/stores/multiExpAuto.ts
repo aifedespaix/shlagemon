@@ -4,8 +4,7 @@ import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { isExhausted, MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
-import { getMultiExpHint } from '~/utils/multiExpHint'
-import { pickCoach, planTeam } from '~/utils/multiExpPlan'
+import { nextLevelEvolution, pickCoach, planTeam } from '~/utils/multiExpPlan'
 import { openAction } from '~/utils/notificationActions'
 
 /**
@@ -28,15 +27,10 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   const applied = ref(false)
 
   function newEvolutionIn(mon: DexShlagemon): number | null {
-    const evo = getMultiExpHint(mon, lineage.ownedIds, lineage.statusOf(mon.base.id)).evolution
-    return evo && evo.state === 'new' && evo.kind === 'lvl' && !evo.blocked
-      ? evo.remaining
+    const next = nextLevelEvolution(mon, lineage.ownedIds)
+    return next?.isNew
+      ? next.remaining
       : null
-  }
-
-  /** Espèce qui peut évoluer, mais le joueur ne le veut pas. */
-  function evolutionBlocked(mon: DexShlagemon): boolean {
-    return !!getMultiExpHint(mon, lineage.ownedIds, lineage.statusOf(mon.base.id)).evolution?.blocked
   }
 
   function toPlanMon(mon: DexShlagemon): PlanMon {
@@ -47,7 +41,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
       canLead: free,
       canGain: free && !mon.xpLocked && !multiExp.wasted(mon),
       newEvolutionIn: newEvolutionIn(mon),
-      evolutionBlocked: evolutionBlocked(mon),
+      wouldMerge: nextLevelEvolution(mon, lineage.ownedIds)?.isNew === false,
     }
   }
 
@@ -81,26 +75,15 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     return { low, mon: byId(picked?.id) ?? null }
   })
 
-  /** Hors liste, quelqu'un a une nouvelle évolution et peut monter avec ce principal. */
-  function evolutionWaiting() {
-    const principal = dex.activeShlagemon
-    const min = (principal?.lvl ?? 0) - MULTI_EXP_MAX_LEVEL_GAP
-    return dex.shlagemons.some(m => m.id !== principal?.id && !multiExp.isMember(m.id)
-      && m.lvl >= min && toPlanMon(m).canGain && newEvolutionIn(m) !== null)
-  }
-
   /**
-   * Membres à remplacer : au plafond, ou, pour faire évoluer, sans évolution
-   * alors qu'un autre en attend une (les places de complément restent sinon).
+   * Membres à remplacer : au plafond, ou, dans une équipe « Faire évoluer »,
+   * ceux dont l'évolution n'ajouterait plus d'espèce (XP inutile, voire une
+   * espèce perdue par fusion).
    */
-  const finished = computed(() => {
-    const waiting = goal.value === 'evo' && evolutionWaiting()
-    return multiExp.members.filter(m =>
-      multiExp.status(m) === 'maxed'
-      || (goal.value === 'evo' && evolutionBlocked(m))
-      || (waiting && newEvolutionIn(m) === null),
-    )
-  })
+  const finished = computed(() => multiExp.members.filter(m =>
+    multiExp.status(m) === 'maxed'
+    || (applied.value && goal.value === 'evo' && newEvolutionIn(m) === null),
+  ))
 
   /** Complète jusqu'à `count` places libres selon l'objectif, avec le principal actuel. */
   function refill(count: number): DexShlagemon[] {
@@ -145,11 +128,11 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   function replan() {
     const { principal, team } = preview(goal.value)
     if (!principal || !team.length)
-      return
+      return false
     const newLead = principal.id !== dex.activeShlagemon?.id
     const added = team.filter(m => !multiExp.isMember(m.id))
     if (!newLead && !added.length && team.length === multiExp.members.length)
-      return
+      return false
     if (newLead)
       usePrincipalChangeStore().requestAfterFight(principal)
     multiExp.setTeam(team.map(m => m.id))
@@ -165,17 +148,17 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     else {
       announce(added)
     }
+    return true
   }
 
   function update() {
-    if (canLeadItself()) {
-      replan()
+    if (canLeadItself() && replan())
       return
-    }
     const gone = finished.value.map(m => m.id)
     for (const id of gone)
       multiExp.remove(id)
-    announce(refill(gone.length).filter(m => !gone.includes(m.id)))
+    // Toutes les places libres : une évolution peut en rendre d'autres utiles.
+    announce(refill(multiExp.slots - multiExp.members.length).filter(m => !gone.includes(m.id)))
   }
 
   // Ce qui demande une adaptation : un membre a fini, ou est devenu trop bas
