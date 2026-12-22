@@ -4159,7 +4159,6 @@ components:
         legendary: Boîte légendaire
       pickMission: Choisir une mission
       rotation: Missions renouvelées dans {time}
-      nobody: Personne d’éligible
       team: Équipe requise
       auto: Équipe auto
       post: Poste {n}
@@ -4172,12 +4171,8 @@ components:
       lvl: niv. {level}
       rarity: rareté {rarity}
       weeklyHint: 'Type de la semaine : {type}. Un Shlagémon de ce type dans l’équipe donne +50 % de ShlagPur.'
-      alreadyRunning: Déjà en cours, choisis-en une autre
-      autoFail: Pas assez de Shlagémons libres qui puissent encore gagner de la rareté pour tous les postes (ceux au plafond sont écartés).
-      autoFailResources: Pas assez de Shlagémons libres de rareté {rarity} pour tous les postes.
-      hiddenMaxed: '{count} déjà au plafond de rareté, non proposés pour cette mission.'
-      noneEligible: Aucun Shlagémon libre ne convient à ce poste.
-      moreHidden: + {count} autres Shlagémons conviennent (les moins avancés sont affichés).
+      autoFail: Pas assez de Shlagémons libres (hors principal) pour tous les postes, complète à la main.
+      noneEligible: Aucun Shlagémon libre ne remplit les conditions de ce poste.
       busyNote: Les Shlagémons partis sont indisponibles (combat, Multi-EXP) jusqu’au retour.
       back: Retour
       launch: Lancer l’expédition
@@ -4212,19 +4207,35 @@ components:
       gainTitle: 'Gain garanti : +{n} rareté et +{n} niveaux par Shlagémon envoyé (dans la limite des plafonds)'
       gainHint: La barre rose montre la rareté avant/après de chaque Shlagémon de l'équipe.
       rarityFromTo: Rareté {from} → {to}
-      capped: plafonné
-      atMax: 'Rareté {rarity} : rien à gagner ici'
+      atMax: 'Au maximum : complète l’équipe sans rien gagner'
       max: max
-      launchGain: Lancer · +{n} rareté au total
-      modeProgress: Progression
-      modeProgressHint: Rareté et niveaux, et une chance de revenir ultra shiny.
-      modeResources: Ressources
-      modeResourcesHint: ShlagPur ×{n} et une 2ᵉ boîte. Chaque Shlagémon doit être de rareté {rarity}.
-      modeResourcesLocked: Disponible avec des Shlagémons de rareté {rarity} (après l’anomalie).
+      launchGain: Lancer · +{rarity} rareté, +{levels} niv.
+      modeProgress: Monter mes Shlagémons
+      modeProgressHint: Rareté et niveaux
+      modeResources: Ramener des ressources
+      modeResourcesHint: ShlagPur ×{n}, 2 boîtes, rareté {rarity}
+      modeResourcesLocked: Après l’anomalie, rareté {rarity}
       ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
-      needRarity: Chaque Shlagémon envoyé doit avoir la rareté {rarity}.
       launchResources: Lancer · {n} ShlagPur et 2 boîtes
       levelWord: niv.
+      modeLabel: Type de sortie
+      status:
+        ready: Faisable
+        maxed: Tous au max
+        busy: Tous occupés
+        none: Conditions non remplies
+        running: En cours
+      gains: +{rarity} rar. · +{levels} niv.
+      allMaxedTitle: Ceux qui conviennent sont déjà au maximum
+      allMaxedResources: Ils n’ont plus rien à monter. En mode ressources, tu peux les envoyer quand même et ramener plus de butin.
+      allMaxedLocked: Ils n’ont plus rien à monter. Capture ou choisis un Shlagémon à faire progresser ; le mode ressources s’ouvre après l’anomalie.
+      toResources: Passer en mode ressources
+      allBusy: Les Shlagémons qui conviennent sont déjà occupés, attends leur retour.
+      noneFits: Aucun de tes Shlagémons ne remplit les conditions de tous les postes.
+      noneResources: Il faut des Shlagémons de rareté {rarity} qui remplissent les conditions de chaque poste.
+      maxedSection: Au maximum, ils complètent l’équipe sans rien gagner
+      shownOf: '{shown} affichés sur {total} qui conviennent.'
+      nothingToGain: Il faut au moins un Shlagémon qui progresse
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires

@@ -4152,7 +4152,6 @@ components:
         legendary: Legendary box
       pickMission: Pick a mission
       rotation: Missions refresh in {time}
-      nobody: Nobody eligible
       team: Required team
       auto: Auto team
       post: Slot {n}
@@ -4165,12 +4164,8 @@ components:
       lvl: lvl {level}
       rarity: rarity {rarity}
       weeklyHint: 'Type of the week: {type}. A Shlagémon of this type in the team gives +50% ShlagPur.'
-      alreadyRunning: Already in progress, pick another one
-      autoFail: Not enough free Shlagémons that can still gain rarity for every slot (maxed ones are left out).
-      autoFailResources: Not enough free rarity-{rarity} Shlagémons for every slot.
-      hiddenMaxed: '{count} already at max rarity, not offered for this mission.'
-      noneEligible: No free Shlagémon fits this slot.
-      moreHidden: + {count} more Shlagémons fit (the least advanced are shown).
+      autoFail: Not enough free Shlagémons (main one excluded) for every slot, fill the rest by hand.
+      noneEligible: No free Shlagémon meets this slot’s requirements.
       busyNote: Shlagémons on a mission are unavailable (battles, Multi-EXP) until they return.
       back: Back
       launch: Start the expedition
@@ -4205,19 +4200,35 @@ components:
       gainTitle: 'Guaranteed gain: +{n} rarity and +{n} levels per Shlagemon sent (up to the caps)'
       gainHint: The pink bar shows each team member's rarity before and after.
       rarityFromTo: Rarity {from} → {to}
-      capped: capped
-      atMax: 'Rarity {rarity}: nothing to gain here'
+      atMax: 'Maxed: fills the team, gains nothing'
       max: max
-      launchGain: Launch · +{n} rarity total
-      modeProgress: Progress
-      modeProgressHint: Rarity and levels, plus a chance to return ultra shiny.
-      modeResources: Resources
-      modeResourcesHint: ShlagPur ×{n} and a 2nd box. Every Shlagémon must be rarity {rarity}.
-      modeResourcesLocked: Available with rarity {rarity} Shlagémons (after the anomaly).
+      launchGain: Launch · +{rarity} rarity, +{levels} lvl
+      modeProgress: Train my Shlagémons
+      modeProgressHint: Rarity and levels
+      modeResources: Bring back resources
+      modeResourcesHint: ShlagPur ×{n}, 2 boxes, rarity {rarity}
+      modeResourcesLocked: After the anomaly, rarity {rarity}
       ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
-      needRarity: Every Shlagémon sent must have rarity {rarity}.
       launchResources: Launch · {n} ShlagPur and 2 boxes
       levelWord: lvl
+      modeLabel: Mission type
+      status:
+        ready: Ready
+        maxed: All maxed
+        busy: All busy
+        none: Not qualified
+        running: In progress
+      gains: +{rarity} rar. · +{levels} lvl
+      allMaxedTitle: Those who qualify are already maxed
+      allMaxedResources: They have nothing left to gain. In resources mode you can still send them and bring back more loot.
+      allMaxedLocked: They have nothing left to gain. Catch or pick a Shlagémon to train; resources mode opens after the anomaly.
+      toResources: Switch to resources mode
+      allBusy: The Shlagémons who qualify are busy, wait for them to return.
+      noneFits: None of your Shlagémons meet the requirements for every slot.
+      noneResources: You need rarity-{rarity} Shlagémons meeting the requirements of every slot.
+      maxedSection: Maxed, they fill the team and gain nothing
+      shownOf: '{shown} shown of {total} that qualify.'
+      nothingToGain: At least one Shlagémon must have something to gain
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals

@@ -273,3 +273,90 @@ export function nextOfferRotationMs(at: number): number {
 export function expeditionShlagpur(mission: ExpeditionMission, weeklyMatch: boolean): number {
   return Math.round(mission.shlagpur * (weeklyMatch ? 1.5 : 1))
 }
+
+/** Ce qu'un Shlagémon gagnerait en revenant d'une sortie « progression ». */
+export interface MonProgress {
+  rarity: number
+  levels: number
+}
+
+/** Rareté et niveaux réellement gagnés, rognés aux plafonds (niveaux nuls si l'XP est bloquée). */
+export function monProgress(
+  mission: Pick<ExpeditionMission, 'durationMs' | 'anomalyOnly'>,
+  mon: Pick<DexShlagemon, 'lvl' | 'rarity' | 'rarityFollowsLevel' | 'xpLocked'>,
+  caps: { maxRarity: number, maxLevel: number },
+): MonProgress {
+  return {
+    rarity: monRarityGain(mission, mon, caps.maxRarity),
+    levels: mon.xpLocked
+      ? 0
+      : Math.max(0, Math.min(expeditionLevelGain(mission), caps.maxLevel - mon.lvl)),
+  }
+}
+
+type SquadCandidate = Pick<DexShlagemon, 'id' | 'lvl' | 'rarity' | 'isShiny' | 'base'>
+
+/**
+ * Compose la meilleure équipe possible : d'abord le plus de postes pourvus, puis
+ * le plus de Shlagémons qui progressent, puis le plus gros gain, puis les moins
+ * avancés. Les Shlagémons au maximum complètent les postes restants.
+ *
+ * @param posts Postes de la mission (3 au plus, la recherche est exhaustive).
+ * @param mons Shlagémons utilisables.
+ * @param gainOf Gain d'un Shlagémon (0 = au maximum, ou sortie « ressources »).
+ */
+export function planSquad<T extends SquadCandidate>(
+  posts: readonly ExpeditionPost[],
+  mons: readonly T[],
+  gainOf: (mon: T) => number = () => 0,
+): (string | null)[] {
+  const gains = new Map(mons.map(m => [
+    m.id,
+    gainOf(m),
+  ]))
+  const sorted = [...mons].sort((a, b) => gains.get(b.id)! - gains.get(a.id)! || a.lvl - b.lvl)
+  // Avec n postes, les n meilleurs « qui progressent » et les n meilleurs « au max » suffisent.
+  const candidates = posts.map((post) => {
+    const fit = sorted.filter(m => postMismatch(post, m) === null)
+    return [
+      ...fit.filter(m => gains.get(m.id)! > 0).slice(0, posts.length),
+      ...fit.filter(m => gains.get(m.id)! <= 0).slice(0, posts.length),
+    ]
+  })
+
+  let best: (string | null)[] = posts.map(() => null)
+  let bestScore = [0, 0, 0, 0]
+  const squad: (T | null)[] = []
+  const used = new Set<string>()
+
+  function visit(i: number) {
+    if (i === posts.length) {
+      const chosen = squad.filter((m): m is T => !!m)
+      const score = [
+        chosen.length,
+        chosen.filter(m => gains.get(m.id)! > 0).length,
+        chosen.reduce((sum, m) => sum + gains.get(m.id)!, 0),
+        -chosen.reduce((sum, m) => sum + m.lvl, 0),
+      ]
+      const diff = score.findIndex((v, j) => v !== bestScore[j])
+      if (diff !== -1 && score[diff] > bestScore[diff]) {
+        bestScore = score
+        best = squad.map(m => m?.id ?? null)
+      }
+      return
+    }
+    for (const mon of candidates[i]) {
+      if (used.has(mon.id))
+        continue
+      used.add(mon.id)
+      squad[i] = mon
+      visit(i + 1)
+      used.delete(mon.id)
+    }
+    squad[i] = null
+    visit(i + 1)
+  }
+
+  visit(0)
+  return best
+}
