@@ -43,8 +43,27 @@ describe('multiExpPlan', () => {
     })
   })
 
-  it('takes the closest new evolutions first', () => {
-    expect(planTeam('evo', { ...base, keepPrincipal: true }).teamIds).toEqual(['e', 'd'])
+  it('takes the closest new evolutions first, then fills with the lowest', () => {
+    const plan = planTeam('evo', { ...base, gap: 60, keepPrincipal: true })
+    expect(plan.teamIds).toEqual(['e', 'd', 'c'])
+  })
+
+  it('fills every slot with anyone who can still gain, lowest first', () => {
+    const plan = planTeam('low', { ...base, slots: 9, keepPrincipal: false })
+    expect(plan.teamIds).toEqual(['a', 'c', 'e', 'd', 'main'])
+  })
+
+  it('looks further up when no coach can reach the lowest', () => {
+    const lonely = [
+      mon('main', 96),
+      mon('a', 1),
+      mon('b', 40),
+      mon('c', 55),
+    ]
+    expect(planTeam('low', { ...base, mons: lonely, keepPrincipal: false })).toEqual({
+      principalId: 'c',
+      teamIds: ['b', 'main'],
+    })
   })
 
   it('never picks a busy or exhausted coach', () => {

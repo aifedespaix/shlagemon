@@ -27,6 +27,11 @@ export function pickCoach<T extends PlanMon>(mons: readonly T[], floor: number, 
     .sort((a, b) => b.lvl - a.lvl)[0]
 }
 
+/**
+ * Remplit toutes les places avec ceux qui peuvent encore monter, les plus bas
+ * niveaux d'abord. Pour faire évoluer, ceux qui ont une nouvelle évolution
+ * passent devant et les autres complètent.
+ */
 export function planTeam(goal: MultiExpGoal, options: {
   mons: readonly PlanMon[]
   principalId: string | null
@@ -36,18 +41,25 @@ export function planTeam(goal: MultiExpGoal, options: {
 }): MultiExpPlan {
   const { mons, slots, gap, keepPrincipal } = options
   let principal = mons.find(m => m.id === options.principalId)
-  let candidates = mons.filter(m => m.canGain && m.canLead && (goal === 'low' || m.newEvolutionIn !== null))
-  candidates = [...candidates].sort(goal === 'low'
-    ? (a, b) => a.lvl - b.lvl
-    : (a, b) => a.newEvolutionIn! - b.newEvolutionIn!)
-  if (keepPrincipal) {
-    const min = (principal?.lvl ?? 0) - gap
-    candidates = candidates.filter(m => m.lvl >= min)
-  }
-  else {
-    const target = candidates.find(m => m.id !== principal?.id)
-    if (target && principal && target.lvl < principal.lvl - gap)
-      principal = pickCoach(mons, target.lvl, gap, target.id) ?? principal
+  const evolution = (m: PlanMon) => goal === 'evo'
+    ? m.newEvolutionIn ?? Number.MAX_SAFE_INTEGER
+    : 0
+  const candidates = mons
+    .filter(m => m.canGain)
+    .sort((a, b) => evolution(a) - evolution(b) || a.lvl - b.lvl)
+  if (!keepPrincipal && principal) {
+    // Le premier prioritaire qu'un principal peut faire monter décide du principal.
+    for (const target of candidates) {
+      if (target.id === principal.id)
+        continue
+      if (target.lvl >= principal.lvl - gap)
+        break
+      const coach = pickCoach(mons, target.lvl, gap, target.id)
+      if (coach) {
+        principal = coach
+        break
+      }
+    }
   }
   const min = (principal?.lvl ?? 0) - gap
   return {

@@ -73,11 +73,25 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     return { low, mon: byId(picked?.id) ?? null }
   })
 
-  /** Membres qui n'ont plus rien à gagner à rester dans la liste. */
-  const finished = computed(() => multiExp.members.filter(m =>
-    multiExp.status(m) === 'maxed'
-    || (goal.value === 'evo' && newEvolutionIn(m) === null),
-  ))
+  /** Hors liste, quelqu'un a une nouvelle évolution et peut monter avec ce principal. */
+  function evolutionWaiting() {
+    const principal = dex.activeShlagemon
+    const min = (principal?.lvl ?? 0) - MULTI_EXP_MAX_LEVEL_GAP
+    return dex.shlagemons.some(m => m.id !== principal?.id && !multiExp.isMember(m.id)
+      && m.lvl >= min && toPlanMon(m).canGain && newEvolutionIn(m) !== null)
+  }
+
+  /**
+   * Membres à remplacer : au plafond, ou, pour faire évoluer, sans évolution
+   * alors qu'un autre en attend une (les places de complément restent sinon).
+   */
+  const finished = computed(() => {
+    const waiting = goal.value === 'evo' && evolutionWaiting()
+    return multiExp.members.filter(m =>
+      multiExp.status(m) === 'maxed'
+      || (waiting && newEvolutionIn(m) === null),
+    )
+  })
 
   /** Complète jusqu'à `count` places libres selon l'objectif, avec le principal actuel. */
   function refill(count: number): DexShlagemon[] {
