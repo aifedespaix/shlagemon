@@ -17,7 +17,7 @@ export type DexSort
     | 'availability'
 
 /** Dossier affiché : en cours (défaut), terminés (la « boîte d'archives »), ou tout. */
-export type DexStatus = 'open' | 'done' | 'fav' | 'all'
+export type DexStatus = 'open' | 'done' | 'all'
 
 export const useDexFilterStore = defineStore('dexFilter', () => {
   const search = ref('')
@@ -27,6 +27,13 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
   const view = useLocalStorage<'list' | 'grid'>('dexView', 'list')
 
   const status = useLocalStorage<DexStatus>('dexStatus', 'open')
+  /** Étoile : ne montrer que les favoris, quel que soit le dossier. */
+  const favOnly = useLocalStorage('dexFavOnly', false)
+  // Ancien dossier « Favoris » : devenu l'étoile.
+  if ((status.value as string) === 'fav') {
+    status.value = 'all'
+    favOnly.value = true
+  }
 
   const ascendingSorts: DexSort[] = [
     'name',
@@ -49,6 +56,7 @@ export const useDexFilterStore = defineStore('dexFilter', () => {
     sortAsc,
     view,
     status,
+    favOnly,
     reset,
     setHydrating,
   }

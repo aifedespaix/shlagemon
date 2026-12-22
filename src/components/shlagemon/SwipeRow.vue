@@ -6,7 +6,7 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
 /**
  * Glisser une carte du Shlagédex, comme dans une appli de mail :
  * - vers la droite : Terminé (ou « Remettre en cours » dans le dossier Terminés) ;
- * - vers la gauche : Favori (jamais proposé ni rangé en Terminé ; ajout ou retrait).
+ * - vers la gauche : Favori (ajout ou retrait, sans toucher à Terminé).
  * Le Multi-EXP ne se gère plus au glissement (bouton de la fiche et modale).
  * Le fond coloré, l'icône et le libellé disent l'action ; l'icône grossit au
  * seuil (on peut relâcher). Sur PC, deux boutons apparaissent au survol (à droite en liste, en colonne à gauche de la tuile en grille).
@@ -100,10 +100,6 @@ function swallowClick(e: MouseEvent) {
 }
 
 function commitFinish() {
-  if (props.mon.favorite && !props.mon.finished) {
-    toast.warning(t('components.shlagemon.SwipeRow.favBlocked'), { category: 'shlagemon', level: 0, pop: true })
-    return
-  }
   const filter = useDexFilterStore()
   const wasFinished = !!props.mon.finished
   const leave = filter.status !== 'all'

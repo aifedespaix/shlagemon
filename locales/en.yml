@@ -2541,6 +2541,7 @@ components:
     ListGeneric:
       allFinished: Everything is finished. Nothing left to work on here.
       noneFinished: Nothing finished yet. Swipe a card right to put one away.
+      noFavorite: No favorite here.
       showAll: Show all
       search: Search
       sort:
@@ -2588,7 +2589,6 @@ components:
       onHint: It is in the Finished folder, still owned and playable.
       favorite: Add to favorites
       unfavorite: Remove from favorites
-      favHint: 'A favorite stays in progress: kept for XP or capture, it cannot be Finished.'
     FinishedBanner:
       suggest: '{n} Shlagémon looks finished. Put it away? | {n} Shlagémon look finished. Put them away?'
       review: Review
@@ -2605,7 +2605,7 @@ components:
       all: All
       manage: Manage finished ones and tidy-up rules
       attention: New goals to check
-      fav: Favorites
+      fav: Favorites only
     FinishedModal:
       title: Finished and tidy-up
       intro: A finished Shlagémon is set aside in the Finished folder. It stays owned, in your team and playable. Nothing is put away without your say.
@@ -2631,7 +2631,7 @@ components:
       confirm: Yes, put all back
       cancel: Cancel
       levelRarity: lvl {lvl} · rarity {rarity}
-      favoritesHint: 'Favorites ({n}) are never suggested or put away: they stay for XP or capture. | Favorites ({n}) are never suggested or put away: they stay for XP or capture.'
+      favoritesHint: 'Favorites ({n}) can be finished too: they keep their star. | Favorites ({n}) can be finished too: they keep their star.'
     SwipeRow:
       finish: Finished
       reopen: Put back in progress
@@ -2647,7 +2647,6 @@ components:
       multiRefused: '{name} cannot join the Multi-EXP (busy, exhausted or too low)'
       fav: Favorite
       unfav: Remove from favorites
-      favBlocked: Remove it from favorites first
       toastFav: '{name} is now a favorite'
       toastUnfav: '{name} is no longer a favorite'
     InnButton:

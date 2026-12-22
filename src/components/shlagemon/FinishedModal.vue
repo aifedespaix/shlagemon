@@ -103,6 +103,7 @@ function reopenMons(mons: readonly DexShlagemon[]) {
                 <input type="checkbox" class="h-4 w-4 accent-violet-600" :checked="!unchecked.has(m.id)" @change="toggleCheck(m)">
                 <span class="h-8 w-8 flex shrink-0 items-center justify-center overflow-hidden"><ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="max-h-8 max-w-8 object-contain" /></span>
                 <span class="min-w-0 flex-1 truncate font-semibold">{{ t(m.base.name) }}</span>
+                <span v-if="m.favorite" class="i-carbon:star-filled shrink-0 text-amber-500" role="img" :aria-label="t('components.shlagemon.FinishedFilter.fav')" />
                 <span class="text-xs tabular-nums opacity-70">{{ t('components.shlagemon.FinishedModal.levelRarity', { lvl: m.lvl, rarity: m.rarity }) }}</span>
               </label>
             </li>
@@ -161,6 +162,7 @@ function reopenMons(mons: readonly DexShlagemon[]) {
             <li v-for="m in list" :key="m.id" class="row">
               <span class="h-8 w-8 flex shrink-0 items-center justify-center overflow-hidden"><ShlagemonImage :id="m.base.id" :alt="t(m.base.name)" :shiny="m.isShiny" :ultra="m.isUltra" class="max-h-8 max-w-8 object-contain" /></span>
               <span class="min-w-0 flex-1 truncate font-semibold">{{ t(m.base.name) }}</span>
+              <span v-if="m.favorite" class="i-carbon:star-filled shrink-0 text-amber-500" role="img" :aria-label="t('components.shlagemon.FinishedFilter.fav')" />
               <span class="text-xs tabular-nums opacity-70">{{ t('components.shlagemon.FinishedModal.levelRarity', { lvl: m.lvl, rarity: m.rarity }) }}</span>
               <UiButton size="sm" variant="outline" @click="reopenMons([m])">
                 {{ t('components.shlagemon.FinishedModal.reopen') }}

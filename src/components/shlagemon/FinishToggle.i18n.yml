@@ -1,7 +1,6 @@
 fr:
   favorite: Mettre en favori
   unfavorite: Retirer des favoris
-  favHint: "Un favori reste en cours : on le garde pour l'XP ou la capture, il ne peut pas être Terminé."
   finish: Marquer terminé
   reopen: Remettre en cours
   finishLineage: 'Ranger aussi les {n} autres formes de la lignée | Ranger aussi les {n} autres formes de la lignée'
@@ -11,7 +10,6 @@ fr:
 en:
   favorite: Add to favorites
   unfavorite: Remove from favorites
-  favHint: 'A favorite stays in progress: kept for XP or capture, it cannot be Finished.'
   finish: Mark as finished
   reopen: Put back in progress
   finishLineage: 'Also put away the {n} other forms of the line | Also put away the {n} other forms of the line'

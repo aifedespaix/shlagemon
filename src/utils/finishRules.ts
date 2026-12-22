@@ -50,8 +50,6 @@ export function isFinalForm(mon: DexShlagemon): boolean {
 
 /** Vrai si le Shlagémon remplit toutes les règles cochées (au moins une règle doit être cochée). */
 export function meetsFinishRules(mon: DexShlagemon, rules: FinishRules, limits: FinishLimits): boolean {
-  if (mon.favorite)
-    return false
   if (!Object.values(rules).some(Boolean))
     return false
   if (rules.lineageComplete && !(limits.isLineageComplete?.(mon) ?? false))
