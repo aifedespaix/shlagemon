@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { burstSweep, expressJingle, gatherArp, heartbeat, pulseTone, revealChord } from '~/utils/celebrationSound'
+import { burstSweep, expressEvolutionSfx, expressJingle, gatherArp, heartbeat, pulseTone, revealChord } from '~/utils/celebrationSound'
 import { pickEvolutionVariant } from '~/utils/evolutionVariants'
 
 /**
@@ -20,6 +20,9 @@ const ring = ref<HTMLElement | null>(null)
 const flashEl = ref<HTMLElement | null>(null)
 const glow = ref<HTMLElement | null>(null)
 const wave = ref<HTMLElement | null>(null)
+const miniOld = ref<HTMLElement | null>(null)
+const miniNew = ref<HTMLElement | null>(null)
+const miniRing = ref<HTMLElement | null>(null)
 const glowColor = ref('#e0508a')
 
 const showNew = ref(false)
@@ -31,9 +34,16 @@ const message = ref('')
 const sc = computed(() => store.scene)
 const isExpress = computed(() => !!sc.value?.express && !reduced.value)
 const isStatic = computed(() => reduced.value)
+/** Compteur de la série, absent pour une évolution isolée. */
+const counter = computed(() => sc.value && sc.value.total > 1
+  ? t('components.shlagemon.EvolutionScene.counter', { current: sc.value.rank, total: sc.value.total })
+  : '')
 
 /** Durée de la montée en tension (ms). */
 const BUILD_MS = 5200
+/** Bandeau express : moment de la révélation puis temps de lecture (ms). */
+const EXPRESS_REVEAL_MS = 750
+const EXPRESS_HOLD_MS = 1900
 
 let token = 0
 let skipResolve: (() => void) | null = null
@@ -69,6 +79,69 @@ function flash(ms = 260) {
     { opacity: 0.95, offset: 0.2 },
     { opacity: 0 },
   ], { duration: ms })
+}
+
+/** Éclats colorés qui partent de l'ancienne forme et de la nouvelle. */
+function sparks(target: HTMLElement | null, colors: readonly string[], shape: string) {
+  if (!target)
+    return
+  for (let n = 0; n < 18; n++) {
+    const q = document.createElement('div')
+    const size = 6 + Math.random() * 7
+    q.style.cssText = `position:absolute;left:50%;top:50%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;background:${colors[n % 3]};border-radius:${shape};pointer-events:none;z-index:2`
+    target.appendChild(q)
+    particles.push(q)
+    const a = n / 18 * Math.PI * 2
+    const r = 60 + Math.random() * 45
+    q.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) rotate(220deg) scale(.2)`, opacity: 0 },
+    ], { duration: 700 + Math.random() * 300, fill: 'forwards', easing: 'cubic-bezier(.15,.8,.3,1)' })
+  }
+}
+
+/** Version courte d'une série : l'ancienne forme vibre, la nouvelle jaillit. */
+async function playExpress(id: number, names: { from: string, to: string }, variant: ReturnType<typeof pickEvolutionVariant>) {
+  glowColor.value = variant.colors[0]
+  message.value = t('components.shlagemon.EvolutionScene.reacts', { name: names.from })
+  await nextTick()
+  expressEvolutionSfx(variant, EXPRESS_REVEAL_MS)
+  void anim(miniOld.value, [
+    { transform: 'rotate(0) scale(1)', filter: 'brightness(1)' },
+    { transform: 'rotate(-7deg) scale(1.05)' },
+    { transform: 'rotate(7deg) scale(1.1)' },
+    { transform: 'rotate(-9deg) scale(1.14)', filter: 'brightness(1.8)' },
+    { transform: 'rotate(9deg) scale(1.18)' },
+    { transform: 'rotate(0) scale(1.22)', filter: 'brightness(0) invert(1)' },
+  ], { duration: EXPRESS_REVEAL_MS, easing: 'ease-in' })
+  await wait(EXPRESS_REVEAL_MS)
+  check(id)
+  showNew.value = true
+  message.value = t('components.shlagemon.EvolutionScene.becomes', names)
+  done.value = true
+  flash(240)
+  sparks(miniNew.value, variant.colors, variant.shape)
+  void anim(miniOld.value, [
+    { transform: 'scale(1.22)', filter: 'brightness(0) invert(1)', opacity: 1 },
+    { transform: 'scale(.8)', filter: 'grayscale(1)', opacity: 0.35 },
+  ], { duration: 350, easing: 'ease-out' })
+  void anim(miniNew.value, [
+    { transform: 'scale(.3)', filter: 'brightness(4)', opacity: 0 },
+    {
+      transform: 'scale(1.3)',
+      filter: 'brightness(1.6)',
+      opacity: 1,
+      offset: 0.6,
+    },
+    { transform: 'scale(1.12)', filter: 'brightness(1)', opacity: 1 },
+  ], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' })
+  void anim(miniRing.value, [
+    { opacity: 1, transform: 'scale(.4)' },
+    { opacity: 0, transform: 'scale(2.2)' },
+  ], { duration: 650, easing: 'ease-out' })
+  await wait(EXPRESS_HOLD_MS)
+  check(id)
+  end()
 }
 
 function finish(name: { from: string, to: string }) {
@@ -111,14 +184,7 @@ async function play() {
   const variant = pickEvolutionVariant(scene.to.id, scene.to.types.map(ty => ty.id))
   try {
     if (isExpress.value) {
-      message.value = t('components.shlagemon.EvolutionScene.counter', { current: store.position, total: store.total })
-      await wait(300)
-      check(id)
-      expressJingle()
-      showNew.value = true
-      await wait(1500)
-      check(id)
-      end()
+      await playExpress(id, names, variant)
       return
     }
     message.value = t('components.shlagemon.EvolutionScene.reacts', { name: names.from })
@@ -269,16 +335,21 @@ onBeforeUnmount(() => clearParticles())
     data-test="evolution-scene"
     @cancel.prevent="onKey"
   >
-    <div class="evolution-scene__stage">
+    <div class="evolution-scene__stage" @click="isExpress && done && end()">
       <div ref="flashEl" class="evolution-scene__flash" />
       <!-- Bandeau express ou carte statique -->
-      <div v-if="isExpress || isStatic" class="evolution-scene__band">
-        <div class="evolution-scene__mini" :class="{ 'is-faded': showNew }">
+      <div v-if="isExpress || isStatic" class="evolution-scene__band" :style="{ '--glow': glowColor }">
+        <div ref="miniOld" class="evolution-scene__mini" :class="{ 'is-faded': isStatic }">
           <ShlagemonImage :id="sc.from.id" :shiny="sc.shiny" :ultra="sc.ultra" />
         </div>
-        <span class="text-3xl">→</span>
-        <div class="evolution-scene__mini" :class="{ 'is-faded': !showNew }">
-          <ShlagemonImage :id="sc.to.id" :shiny="sc.shiny" :ultra="sc.ultra" />
+        <div class="evolution-scene__chevrons" :class="{ 'is-moving': isExpress }" aria-hidden="true">
+          <span v-for="i in 3" :key="i" class="i-carbon-chevron-right" />
+        </div>
+        <div class="evolution-scene__slot">
+          <div ref="miniRing" class="evolution-scene__mini-ring" />
+          <div ref="miniNew" class="evolution-scene__mini" :class="{ 'is-hidden': !showNew }">
+            <ShlagemonImage :id="sc.to.id" :shiny="sc.shiny" :ultra="sc.ultra" />
+          </div>
         </div>
       </div>
       <template v-else>
@@ -293,6 +364,9 @@ onBeforeUnmount(() => clearParticles())
         </div>
       </template>
       <div class="evolution-scene__text">
+        <p v-if="counter" class="evolution-scene__counter" data-test="evolution-scene-counter">
+          {{ counter }}
+        </p>
         <p class="text-lg font-bold">
           {{ message }}
         </p>
@@ -391,20 +465,68 @@ onBeforeUnmount(() => clearParticles())
   position: absolute;
   left: 0;
   right: 0;
-  top: calc((100% - 150px) / 2 - 80px);
-  height: 160px;
-  background: #1c2140;
+  top: calc((100% - 150px) / 2 - 100px);
+  height: 200px;
+  background:
+    radial-gradient(60% 100% at 50% 50%, color-mix(in srgb, var(--glow) 28%, transparent), transparent), #1c2140;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 12px;
 }
-.evolution-scene__mini {
-  width: 110px;
-  height: 110px;
-  transition: opacity 0.5s;
+.evolution-scene__mini,
+.evolution-scene__slot {
+  position: relative;
+  width: min(32vw, 140px);
+  height: min(32vw, 140px);
+}
+.evolution-scene__slot {
+  display: grid;
+  place-items: center;
 }
 .evolution-scene__mini.is-faded {
+  opacity: 0.35;
+}
+.evolution-scene__mini.is-hidden {
   opacity: 0;
+}
+.evolution-scene__mini-ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--glow);
+  border-radius: 50%;
+  opacity: 0;
+}
+.evolution-scene__chevrons {
+  display: flex;
+  font-size: 1.75rem;
+  color: var(--glow);
+}
+.evolution-scene__chevrons > span {
+  margin: 0 -0.3rem;
+}
+.evolution-scene__chevrons.is-moving > span {
+  animation: chevron 0.6s ease-in-out infinite;
+}
+.evolution-scene__chevrons > span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.evolution-scene__chevrons > span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.evolution-scene__counter {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+@keyframes chevron {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 </style>

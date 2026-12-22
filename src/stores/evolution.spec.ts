@@ -42,6 +42,16 @@ describe('evolution queue', () => {
     expect(store.total).toBe(0 + 0)
   })
 
+  it('freezes the series counter in the scene, even after the queue has emptied', () => {
+    const store = useEvolutionStore()
+    ;[1, 2, 3].forEach(i => store.requestEvolution(mon(`s${i}`), to))
+    for (const rank of [1, 2, 3]) {
+      store.accept()
+      expect(store.scene).toMatchObject({ rank, total: 3 })
+      store.endScene()
+    }
+  })
+
   it('only the refused mon loses allowEvolution', () => {
     const store = useEvolutionStore()
     const a = mon('a1')
