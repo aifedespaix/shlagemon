@@ -9,12 +9,12 @@ import CroakKingDialog from '~/components/dialog/CroakKingDialog.vue'
 import CuckRingDialog from '~/components/dialog/CuckRingDialog.vue'
 import DuplicateRarityDialog from '~/components/dialog/DuplicateRarityDialog.vue'
 import EggBoxDialog from '~/components/dialog/EggBoxDialog.vue'
+import FinalShowdownDialog from '~/components/dialog/FinalShowdownDialog.vue'
 import FirstLossDialog from '~/components/dialog/FirstLossDialog.vue'
 import HalfDexDialog from '~/components/dialog/HalfDexDialog.vue'
 import InventoryIntroDialog from '~/components/dialog/InventoryIntroDialog.vue'
 import KingLossDialog from '~/components/dialog/KingLossDialog.vue'
 import KingUnlockDialog from '~/components/dialog/KingUnlockDialog.vue'
-import LaboratoryFinaleInvitationDialog from '~/components/dialog/LaboratoryFinaleInvitationDialog.vue'
 import LaboratoryUnlockDialog from '~/components/dialog/LaboratoryUnlockDialog.vue'
 import Level5Dialog from '~/components/dialog/Level5Dialog.vue'
 import MultiExpUnlockDialog from '~/components/dialog/MultiExpUnlockDialog.vue'
@@ -27,6 +27,7 @@ import SpaceCroaDialog from '~/components/dialog/SpaceCroaDialog.vue'
 import DialogStarter from '~/components/dialog/Starter.vue'
 import WearableItemDialog from '~/components/dialog/WearableItemDialog.vue'
 import WemHintDialog from '~/components/dialog/WemHintDialog.vue'
+import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import {
   advancedAttackRing,
   attackAmulet,
@@ -148,10 +149,12 @@ export const useDialogStore = defineStore('dialog', () => {
         && !loginCalendar.panelOpen,
     },
     {
-      // Remplacée par la séquence de l'anomalie ; l'entrée reste pour les sauvegardes qui l'ont déjà vue.
-      id: 'laboratoryFinaleInvitation',
-      component: markRaw(LaboratoryFinaleInvitationDialog),
-      condition: () => false,
+      // Tout le Shlagédex à 200 / 200 : Merdant revient en ennemi et le combat final apparaît.
+      id: 'finalShowdown',
+      component: markRaw(FinalShowdownDialog),
+      condition: () => anomaly.active
+        && !anomaly.finalAvailable
+        && dex.shlagemons.filter(m => m.lvl >= ANOMALY_MAX_LEVEL && m.rarity >= ANOMALY_MAX_RARITY).length >= allShlagemons.length,
     },
     {
       id: 'attackPotion',

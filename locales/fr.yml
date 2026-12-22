@@ -977,46 +977,6 @@ components:
             valid: J''arrive !
       reward:
         toast: "{badge} obtenu ! Tu peux maintenant capturer jusqu'au niveau {level}."
-    LaboratoryFinaleInvitationDialog:
-      steps:
-        step1:
-          text: Dresseur Shlagémon, tu as rempli chaque case du Shlagedex. Les archives de l'académie murmurent déjà ton nom.
-          responses:
-            next: Continuer
-        step2:
-          text: "J'ai vérifié ton carnet : aucune fraude, aucune entrée trafiquée. Cent pour cent de captures authentiques."
-          responses:
-            back: Retour
-            next: Je t'écoute
-        step3:
-          text: Tu as embouteillé chaque nuisance de ce continent et étouffé la shlagitude avant qu'elle ne s'infiltre dans la stratosphère.
-          responses:
-            back: Retour
-            next: Et ensuite ?
-        step4:
-          text: J'ai rêvé de ce jour. Non pas parce que je doutais des données, mais parce que je voulais rencontrer la personne capable de redresser la réalité.
-          responses:
-            back: Retour
-            next: Quelle suite ?
-        step5:
-          text: 'Il reste pourtant une ultime épreuve. Pas une chasse, pas une collecte : un duel. Mon duel.'
-          responses:
-            back: Retour
-            next: Un duel ?
-        step6:
-          text: Rejoins mon laboratoire. J'y alignerai les pires spécimens non légendaires que j'ai élevés, tous polis au niveau 200 et lâchés à leur plein potentiel.
-          responses:
-            back: Retour
-            next: Je suis prêt
-        step7:
-          text: Gagne, et je te consacre champion absolu anti-shlagitude. Perds, et tu recommenceras jusqu'à encaisser mon orbite.
-          responses:
-            back: Retour
-            next: Compris
-        step8:
-          text: Respire, affûte ton équipe, et retrouve-moi au laboratoire. L'expérience finale t'attend.
-          responses:
-            valid: En route pour le labo !
     MultiExpUnlockDialog:
       steps:
         next: Continuer
@@ -1049,6 +1009,19 @@ components:
             back: Retour
             map: Ouvrir la carte
             valid: Compris
+    FinalShowdownDialog:
+      step1:
+        text: Tous. Tu les as tous montés à 200. Je t'avais dit de le faire pour tenir… tu l'as fait mieux que prévu.
+        reply: Professeur ? Ça ne va pas ?
+      step2:
+        text: Le professeur est parti. J'ai gardé sa voix, c'est pratique. La maladie de l'espace, c'est moi, maintenant.
+        reply: Qu'est-ce que vous voulez ?
+      step3:
+        text: Ce monde. Tout ce monde. Les prés, les villages, le bar de Boule. Je vais tout fâcher jusqu'à ce qu'il n'en reste rien.
+        reply: Pas tant que je suis là
+      step4:
+        text: Justement. Il n'y a plus que toi entre lui et moi. Viens au laboratoire, si tu l'oses. Je t'attends au bout de la file.
+        reply: J'arrive
   egg:
     BoxModal:
       title: Boîte à œufs
@@ -2064,9 +2037,9 @@ components:
           no: Non, je continue
           yes: Oui, depuis le début
         intro:
-          step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
-          step2: "Regarde-moi, je brille. J'ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file."
-          step3: Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, je soigne les survivants et tu as de nouveau droit à trois potions de soin. Montre-moi que tu tiens.
+          step1: Te voilà. Tu croyais que la maladie m'avait juste donné des couleurs ? Elle pense à ma place, maintenant. Et elle veut ce monde éteint.
+          step2: "J'ai tout recopié dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Ils vont tout raser, et moi je finirai le travail."
+          step3: Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, un reste de moi soignera tes survivants et tu auras de nouveau trois potions de soin. Tiens bon.
           start: Lancer le combat
           next: Suivant
         victory:
@@ -2861,6 +2834,7 @@ components:
         notUltra: Pas en ultra shiny
         max200: Rareté 200 atteinte
         notMax200: Rareté 200 pas atteinte
+      guests: Attirés par l'anomalie
     Stepper:
       prev: 'Zone précédente : {zone}'
       next: 'Zone suivante : {zone}'
@@ -4289,7 +4263,7 @@ components:
         foyer:
           name: Assaut d'un foyer
         noyau:
-          name: Descente au noyau
+          name: Plongée en zone rouge
       grown: +{n} de rareté répartis sur {count} Shlagémon(s) au retour.
       rarityWord: rareté
       postCount: '{n} poste(s)'
@@ -4961,8 +4935,8 @@ components:
       title: LE FÂCHISME
       rule1: Niveaux de 1 à 200, dans toutes les zones
       rule2: Rareté de 100 à 200
-      rule3: Un noyau à détruire, au laboratoire
-      merdant: 'Je… brille ? Moi aussi, alors. Écoute : ça a un cœur, au laboratoire. On ne le casse pas avec une équipe moyenne : monte-les tous à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Va. Je tiens le scellé.'
+      rule3: Évolutions et légendaires lâchés dans la nature
+      merdant: "Je… brille ? Moi aussi, alors. Écoute : la maladie pousse tes Shlagémons plus loin qu'on ne l'a jamais vu. Monte-les tous jusqu'à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Moi… je vais m'allonger un peu."
       go: Compris
       skip: Passer
       badge: ANOMALIE ACTIVE
