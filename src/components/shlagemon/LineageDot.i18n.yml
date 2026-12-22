@@ -1,6 +1,10 @@
 fr:
   complete: Lignée complète
+  canEvolve: Il peut encore évoluer
+  missingBefore: Il manque une pré-évolution
   missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
 en:
   complete: Complete line
+  canEvolve: It can still evolve
+  missingBefore: A pre-evolution is missing
   missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'

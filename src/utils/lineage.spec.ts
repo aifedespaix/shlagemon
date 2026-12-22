@@ -42,6 +42,20 @@ describe('lineage', () => {
     expect(s.complete).toBe(false)
   })
 
+  it('dit si une évolution ou une pré-évolution manque', () => {
+    const status = (id: string, owned: string[]) => getLineageStatus(id, new Set(owned), index)
+    // Milieu de chaîne : il manque le prédécesseur et le successeur.
+    expect(status('b', ['b'])).toMatchObject({ missingBefore: true, missingAfter: true })
+    // Début de chaîne : seul le successeur manque.
+    expect(status('a', ['a', 'b'])).toMatchObject({ missingBefore: false, missingAfter: true })
+    // Fin de chaîne : seul le prédécesseur manque.
+    expect(status('c', ['c', 'b'])).toMatchObject({ missingBefore: true, missingAfter: false })
+    // Branche sœur manquante : ni l'un ni l'autre, le nombre seul suffit.
+    expect(status('e1', ['eevee', 'e1'])).toMatchObject({ missingBefore: false, missingAfter: false })
+    // Lignée complète.
+    expect(status('b', ['a', 'b', 'c'])).toMatchObject({ missingBefore: false, missingAfter: false })
+  })
+
   it('compte les formes possédées et manquantes', () => {
     const s = getLineageStatus('a', new Set(['a', 'c']), index)
     expect(s.owned.map(m => m.id)).toEqual(['a', 'c'])

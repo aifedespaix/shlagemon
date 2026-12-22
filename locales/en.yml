@@ -2640,6 +2640,8 @@ components:
       itemKeep: '"{to}" keeps the item it holds'
     LineageDot:
       complete: Complete line
+      canEvolve: It can still evolve
+      missingBefore: A pre-evolution is missing
       missing: 'Incomplete line: {n} form missing | Incomplete line: {n} forms missing'
     detail:
       Lineage:

@@ -2647,6 +2647,8 @@ components:
       itemKeep: « {to} » garde l'objet qu'il tient
     LineageDot:
       complete: Lignée complète
+      canEvolve: Il peut encore évoluer
+      missingBefore: Il manque une pré-évolution
       missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
     detail:
       Lineage:

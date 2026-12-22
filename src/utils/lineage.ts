@@ -18,6 +18,10 @@ export interface LineageStatus {
   single: boolean
   /** Vrai si toute la lignée est possédée (une espèce seule l'est par définition). */
   complete: boolean
+  /** Vrai s'il manque au moins une évolution (successeur direct ou lointain) de cette espèce. */
+  missingAfter: boolean
+  /** Vrai s'il manque au moins une pré-évolution (prédécesseur direct ou lointain) de cette espèce. */
+  missingBefore: boolean
 }
 
 function evolutionsOf(base: BaseShlagemon) {
@@ -112,7 +116,30 @@ export function getLineageStatus(
   const members = index.get(baseId) ?? []
   const owned = members.filter(m => ownedIds.has(m.id))
   const missing = members.filter(m => !ownedIds.has(m.id))
+  // Descendants de l'espèce : ce qu'elle peut devenir ; ancêtres : ce qu'elle était.
+  const byId = new Map(members.map(m => [m.id, m]))
+  const descendantsOf = (id: string): Set<string> => {
+    const out = new Set<string>()
+    const stack = [id]
+    while (stack.length) {
+      const cur = byId.get(stack.pop()!)
+      if (!cur)
+        continue
+      for (const evo of evolutionsOf(cur)) {
+        if (!out.has(evo.base.id)) {
+          out.add(evo.base.id)
+          stack.push(evo.base.id)
+        }
+      }
+    }
+    return out
+  }
+  const after = descendantsOf(baseId)
+  const missingAfter = missing.some(m => after.has(m.id))
+  const missingBefore = missing.some(m => m.id !== baseId && descendantsOf(m.id).has(baseId))
   return {
+    missingAfter,
+    missingBefore,
     members,
     owned,
     missing,
