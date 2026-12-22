@@ -57,7 +57,7 @@ const collected = ref(0)
 function claim(id: string) {
   collected.value = bar.claimAttachment(id)
   if (collected.value > 0)
-    audio.playSynthSfx('shCoins')
+    audio.playSynthSfx('shCoins', 'pcSystem')
 }
 watch(openId, () => {
   collected.value = 0

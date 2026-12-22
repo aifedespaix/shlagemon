@@ -253,11 +253,11 @@ function tapEgg(slot: NonNullable<(typeof slots.value)[number]>): void {
     vibrate(taps[id] >= needed - 1
       ? [18, 24, 18]
       : 12 + taps[id] * 4)
-    audio.playSynthSfx('click')
+    audio.playSynthSfx('click', 'evolution')
     return
   }
   vibrate([40, 30, 60, 30, 120])
-  audio.playSynthSfx('lootBurst')
+  audio.playSynthSfx('lootBurst', 'evolution')
   if (reducedMotion.value) {
     delete taps[id]
     hatch(id)

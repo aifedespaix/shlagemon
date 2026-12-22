@@ -115,9 +115,9 @@ function orderRound() {
   if (!bar.buyRound(props.villageId))
     return
   // Glasses touch, then the potion's gulp, lower and slower: it is alcohol.
-  audio.playSynthSfx('barClink')
-  audio.playSfx('items-passive-potion', { rate: 0.72 })
-  setTimeout(() => audio.playSfx('items-passive-potion', { rate: 0.6 }), 420)
+  audio.playSynthSfx('barClink', 'pcSystem')
+  audio.playSfx('items-passive-potion', { rate: 0.72, category: 'pcSystem' })
+  setTimeout(() => audio.playSfx('items-passive-potion', { rate: 0.6, category: 'pcSystem' }), 420)
 }
 
 const lastGroupAt = computed(() => bar.groupMessages.at(-1)?.at)

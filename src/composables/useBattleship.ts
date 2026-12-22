@@ -168,7 +168,7 @@ export function useBattleship(onEnd: (win: boolean) => void) {
     lastShot.value = null
     turn.value = 'player'
     phase.value = 'battle'
-    audio.playSfx('confirm')
+    audio.playSfx('confirm', { category: 'village' })
   }
 
   /** Nouvelle partie depuis le placement (sert aux tests et au bouton rejouer). */

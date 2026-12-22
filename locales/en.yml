@@ -2174,6 +2174,121 @@ components:
       musicOffHint: Without music, your Shlagemons deal 10% less damage.
       sfxOffHint: Without sound effects, some feedback (Shiny included) will be silent.
       characters: Character themes
+      choose: Pick the sounds you hear
+    SettingsSounds:
+      title: Choose the sounds
+      back: Back to audio settings
+      profiles: Ready-made profiles
+      only: Only these
+      onlyLabel: 'Keep only: {group}'
+      listen: 'Listen: {sound}'
+      off: Sound effects are off. Pick a profile or switch a category on.
+      groups:
+        rare: Rare moments
+        battle: Battle
+        progress: Progress
+        interface: Interface
+        places: Places
+        pc: Cybercafé PC
+        space: Ships and space
+      presets:
+        all:
+          label: Everything
+          description: Every sound of the game.
+        noBattle:
+          label: No battle noise
+          description: Everything but hits and battle clicks.
+        calm:
+          label: Quiet
+          description: 'Only the good moments: shiny, evolutions, loot, alerts.'
+        idle:
+          label: In the background
+          description: 'The game runs aside: you are only called for a shiny, a rare one or a notification.'
+        shinyOnly:
+          label: Shiny only
+          description: Silence, until a shiny shows up.
+        hunter:
+          label: Hunter
+          description: Shiny, rarity 100 and captures.
+        space:
+          label: Pilot
+          description: Ships and space only.
+        pc:
+          label: Cybercafé
+          description: The PC and its games only.
+        games:
+          label: Gamer
+          description: Mini-games, casino and PC.
+        custom:
+          label: Custom
+          description: Your pick, category by category.
+      categories:
+        shiny:
+          label: Shiny
+          description: 'Shiny and ultra shiny: encounter, capture, transformation.'
+        rarity:
+          label: Rarity 100
+          description: A Shlagemon reaches the highest rarity.
+        anomaly:
+          label: Anomaly
+          description: The anomaly cutscene.
+        combat:
+          label: Hits and knockouts
+          description: Attacks on both sides and knockouts.
+        clicks:
+          label: Battle clicks
+          description: The tock of your manual attacks.
+        capture:
+          label: Capture
+          description: Throw, shakes, success or failure.
+        potions:
+          label: Potions and items
+          description: Potions, king potion and odor elixir.
+        evolution:
+          label: Levels, evolutions and eggs
+          description: Level ups, evolutions, incubator.
+        rewards:
+          label: Loot and rewards
+          description: Loot boxes and calendar.
+        notifications:
+          label: Notifications
+          description: Alerts and unlocked achievements.
+        dialogs:
+          label: Dialogs and text
+          description: Typing and answers.
+        navigation:
+          label: Moving around
+          description: Doors, entrances, exits and map steps.
+        shops:
+          label: Shops and services
+          description: Buying, selling, dojo, breeding, inn.
+        village:
+          label: Village mini-games
+          description: Tic-tac-toe, connect four, puzzle, pairs…
+        casino:
+          label: Casino
+          description: Slots, roulette and cards.
+        tv:
+          label: Couch TV
+          description: The shows at Caillou’s.
+        pcSystem:
+          label: System and sites
+          description: Boot, windows, chat and online shopping.
+        pcGames:
+          label: PC games
+          description: Chess, minesweeper, sudoku and the rest.
+        spaceFire:
+          label: Shots and explosions
+          description: Lasers, asteroids and special weapons.
+        spaceShips:
+          label: Ships and alerts
+          description: Enemy ships, radio, alarms and ambience.
+        spaceLoot:
+          label: Space loot
+          description: Golden asteroids, relics and gains.
+        spaceWorkshop:
+          label: Workshop and expeditions
+          description: Lab purchases, launches and returns.
     DataSection:
       playtime: You have played for {time}.
       export: Export
@@ -3968,6 +4083,7 @@ components:
         muted: The music is muted, you won't hear a thing.
         settings: Settings
         raise: Turn it up
+      choose: Choose the sounds
   lootbox:
     Gift:
       rarity:

@@ -1,3 +1,4 @@
+import type { SoundCategory } from '~/data/soundCategories'
 import type { EvolutionVariant } from '~/utils/evolutionVariants'
 
 /**
@@ -20,9 +21,9 @@ export function audioContext(): AudioContext | null {
 
 export const midi = (n: number) => 440 * 2 ** ((n - 69) / 12)
 
-export function tone(freq: number, at = 0, dur = 0.2, type: OscillatorType = 'sine', gain = 0.1, to?: number) {
+export function tone(freq: number, at = 0, dur = 0.2, type: OscillatorType = 'sine', gain = 0.1, to?: number, category: SoundCategory = 'evolution') {
   const audio = useAudioStore()
-  if (!audio.isSfxEnabled)
+  if (!audio.allows(category))
     return
   const a = audioContext()
   if (!a)
@@ -80,9 +81,9 @@ export function revealChord(v: EvolutionVariant) {
   ;[0, 4, 7, 12, 16, 19, 24].forEach((o, i) => tone(midi(v.root + 36 + o), 0.6 + i * 0.09, 0.6, 'sine', 0.03))
 }
 
-export function expressJingle() {
-  tone(midi(76), 0, 0.5, 'triangle', 0.1)
-  tone(midi(83), 0.12, 0.7, 'triangle', 0.1)
+export function expressJingle(category: SoundCategory = 'evolution') {
+  tone(midi(76), 0, 0.5, 'triangle', 0.1, undefined, category)
+  tone(midi(83), 0.12, 0.7, 'triangle', 0.1, undefined, category)
 }
 
 export function alarm(i: number) {
@@ -115,12 +116,12 @@ export function ultraChord() {
  * Distinct du cri du shiny classique.
  */
 export function ultraShinySfx() {
-  tone(midi(60), 0, 0.5, 'sawtooth', 0.05, midi(84))
-  tone(midi(67), 0.05, 0.45, 'triangle', 0.05, midi(91))
+  tone(midi(60), 0, 0.5, 'sawtooth', 0.05, midi(84), 'shiny')
+  tone(midi(67), 0.05, 0.45, 'triangle', 0.05, midi(91), 'shiny')
   ;[72, 76, 79, 83, 86, 91, 95, 98].forEach((n, i) => {
-    tone(midi(n), 0.3 + i * 0.07, 0.35, 'sine', 0.07)
-    tone(midi(n + 12), 0.3 + i * 0.07 + 0.03, 0.2, 'triangle', 0.025)
+    tone(midi(n), 0.3 + i * 0.07, 0.35, 'sine', 0.07, undefined, 'shiny')
+    tone(midi(n + 12), 0.3 + i * 0.07 + 0.03, 0.2, 'triangle', 0.025, undefined, 'shiny')
   })
-  tone(midi(103), 0.9, 1.1, 'sine', 0.06)
-  tone(midi(84), 0.9, 1.1, 'sine', 0.05)
+  tone(midi(103), 0.9, 1.1, 'sine', 0.06, undefined, 'shiny')
+  tone(midi(84), 0.9, 1.1, 'sine', 0.05, undefined, 'shiny')
 }

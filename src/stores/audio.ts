@@ -1,4 +1,5 @@
 import type { SfxId } from '~/data/sfx'
+import type { SoundCategory } from '~/data/soundCategories'
 import type { AudioSettings } from '~/type'
 import type { LabMood, LabScore } from '~/utils/laboratoryScore'
 import type { LabSfxKind, LabSfxOptions } from '~/utils/laboratorySfx'
@@ -8,6 +9,7 @@ import type { SynthSfxKind } from '~/utils/synthSfx'
 import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
+import { fileSfxCategory, LAB_SFX_CATEGORY, SOUND_CATEGORIES, SYNTH_SFX_CATEGORY } from '~/data/soundCategories'
 import { startLabScore as startScore } from '~/utils/laboratoryScore'
 import { playLabSfx as playLab, startLabAmbient } from '~/utils/laboratorySfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
@@ -30,8 +32,9 @@ export const useAudioStore = defineStore('audio', () => {
     sfxVolume: 0.7,
     isMusicEnabled: true,
     isSfxEnabled: true,
+    mutedCategories: [],
   })
-  const { musicVolume, sfxVolume, isMusicEnabled, isSfxEnabled } = toRefs(settings)
+  const { musicVolume, sfxVolume, isMusicEnabled, isSfxEnabled, mutedCategories } = toRefs(settings)
   const isServer = import.meta.env.SSR
   const currentMusic = ref<Howl | null>(null)
   const sfxMap: Record<SfxId, Howl> = isServer
@@ -248,8 +251,36 @@ export const useAudioStore = defineStore('audio', () => {
     }
   }
 
-  function playSfx(id: SfxId, options: { loop?: boolean, rate?: number } = {}) {
-    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
+  /** Whether effects of this category are heard: effects on and category kept. */
+  function allows(category: SoundCategory) {
+    return isSfxEnabled.value && !mutedCategories.value.includes(category)
+  }
+
+  /** Keeps only these categories, and turns the effects on. */
+  function keepOnly(kept: readonly SoundCategory[]) {
+    mutedCategories.value = SOUND_CATEGORIES.filter(c => !kept.includes(c))
+    isSfxEnabled.value = true
+  }
+
+  function setCategory(category: SoundCategory, enabled: boolean) {
+    const others = mutedCategories.value.filter(c => c !== category)
+    mutedCategories.value = enabled
+      ? others
+      : [...others, category]
+    if (enabled)
+      isSfxEnabled.value = true
+  }
+
+  /**
+   * Plays a recorded effect. `category` overrides the one of the file, for a
+   * sound reused elsewhere (typing on the PC, a drink in its chat…); `null`
+   * plays it whatever is muted (volume preview).
+   */
+  function playSfx(id: SfxId, options: { loop?: boolean, rate?: number, category?: SoundCategory | null } = {}) {
+    const category = options.category === undefined
+      ? fileSfxCategory(id)
+      : options.category
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || (category && !allows(category)))
       return undefined
     const sound = sfxMap[id]
     if (!sound)
@@ -268,8 +299,8 @@ export const useAudioStore = defineStore('audio', () => {
    * sound-effect volume and mute settings. Uses Howler's audio context so it
    * shares the same unlock and master volume as the other effects.
    */
-  function playSynthSfx(kind: SynthSfxKind | PcSfxKind | ShopSfxKind) {
-    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
+  function playSynthSfx(kind: SynthSfxKind | PcSfxKind | ShopSfxKind, category: SoundCategory | null = SYNTH_SFX_CATEGORY[kind]) {
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || (category && !allows(category)))
       return
     const ctx = Howler.ctx
     const destination = Howler.masterGain
@@ -303,8 +334,8 @@ export const useAudioStore = defineStore('audio', () => {
    * @param kind - Son à jouer.
    * @param options - Placement stéréo et puissance.
    */
-  function playLabSfx(kind: LabSfxKind, options: LabSfxOptions = {}) {
-    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value)
+  function playLabSfx(kind: LabSfxKind, options: LabSfxOptions = {}, preview = false) {
+    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || (!preview && !allows(LAB_SFX_CATEGORY[kind])))
       return
     const ctx = Howler.ctx
     const destination = Howler.masterGain
@@ -321,7 +352,7 @@ export const useAudioStore = defineStore('audio', () => {
 
   /** Lance l'ambiance de bataille lointaine du labo (sans effet si déjà lancée ou coupée). */
   function startLabAmbience() {
-    if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || stopLabAmbient)
+    if (isServer || import.meta.env.VITEST || !allows('spaceShips') || stopLabAmbient)
       return
     const ctx = Howler.ctx
     const destination = Howler.masterGain
@@ -350,7 +381,7 @@ export const useAudioStore = defineStore('audio', () => {
     if (!ctx || !destination || ctx.state !== 'running')
       return
     fadeOutMusic()
-    labScore = startScore(ctx, destination, musicVolume.value * 0.7, destination, sfxVolume.value * 0.8)
+    labScore = startScore(ctx, destination, musicVolume.value * 0.7, destination, sfxVolume.value * 0.8, kind => allows(LAB_SFX_CATEGORY[kind]))
   }
 
   /** Change l'humeur de la bande originale du labo (effective à la mesure suivante). */
@@ -393,12 +424,12 @@ export const useAudioStore = defineStore('audio', () => {
     playSfx(buySfx[index])
   }
 
-  function playTypingSfx() {
+  function playTypingSfx(category?: SoundCategory | null) {
     let index = Math.floor(Math.random() * typingSfx.length)
     if (index === lastTypingIndex)
       index = (index + 1) % typingSfx.length
     lastTypingIndex = index
-    playSfx(typingSfx[index])
+    playSfx(typingSfx[index], { category })
   }
 
   function reset() {
@@ -406,6 +437,7 @@ export const useAudioStore = defineStore('audio', () => {
     sfxVolume.value = 0.7
     isMusicEnabled.value = true
     isSfxEnabled.value = true
+    mutedCategories.value = []
   }
 
   watch(musicVolume, (v) => {
@@ -415,6 +447,16 @@ export const useAudioStore = defineStore('audio', () => {
 
   watch(sfxVolume, (v) => {
     Object.values(sfxMap).forEach(s => s.volume(v))
+  })
+
+  // A category muted while one of its sounds loops (potion, TV, lab) stops it.
+  watch(mutedCategories, (muted) => {
+    for (const [id, sound] of Object.entries(sfxMap) as [SfxId, Howl][]) {
+      if (muted.includes(fileSfxCategory(id)))
+        sound.stop()
+    }
+    if (muted.includes('spaceShips'))
+      stopLabAmbience()
   })
 
   watch(isMusicEnabled, (enabled) => {
@@ -436,6 +478,10 @@ export const useAudioStore = defineStore('audio', () => {
     sfxVolume,
     isMusicEnabled,
     isSfxEnabled,
+    mutedCategories,
+    allows,
+    keepOnly,
+    setCategory,
     currentMusic: isServer
       ? skipHydrate(currentMusic)
       : currentMusic,
@@ -468,6 +514,7 @@ export const useAudioStore = defineStore('audio', () => {
       'sfxVolume',
       'isMusicEnabled',
       'isSfxEnabled',
+      'mutedCategories',
     ],
   },
 })

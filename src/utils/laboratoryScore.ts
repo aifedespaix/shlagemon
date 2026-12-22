@@ -363,8 +363,9 @@ export interface LabScore {
  * @param volume - Volume de la musique, de 0 à 1.
  * @param sfxDestination - Sortie des sons diégétiques et volume associé.
  * @param sfxVolume - Volume des effets, de 0 à 1.
+ * @param allowsSfx - Filtre des sons diégétiques que le joueur veut entendre.
  */
-export function startLabScore(ctx: AudioContext, destination: AudioNode, volume: number, sfxDestination: AudioNode, sfxVolume: number): LabScore {
+export function startLabScore(ctx: AudioContext, destination: AudioNode, volume: number, sfxDestination: AudioNode, sfxVolume: number, allowsSfx: (kind: LabSfxKind) => boolean = () => true): LabScore {
   const master = ctx.createGain()
   master.gain.value = 0
   master.gain.setTargetAtTime(volume, ctx.currentTime, 1.2)
@@ -511,7 +512,7 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
       })
     }
     for (const world of spec.world) {
-      if (Math.random() < world.chance) {
+      if (Math.random() < world.chance && allowsSfx(world.kind)) {
         playLabSfx(ctx, sfxDestination, world.kind, sfxVolume, {
           pan: Math.random() < 0.5
             ? -0.8

@@ -21,7 +21,7 @@ const PENTA = [0, 2, 4, 7, 9]
 
 export function startUltraScore(): UltraScore {
   const audio = useAudioStore()
-  const a = audio.isSfxEnabled
+  const a = audio.allows('shiny')
     ? audioContext()
     : null
   if (!a) {

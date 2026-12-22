@@ -128,7 +128,7 @@ function zap() {
   stopSound()
   channel.value = nextChannel(channel.value)
   zapping.value = true
-  audio.playSynthSfx('click')
+  audio.playSynthSfx('click', 'tv')
   setTimeout(() => {
     zapping.value = false
   }, 260)

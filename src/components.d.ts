@@ -315,6 +315,7 @@ declare module 'vue' {
     SettingsSettingsModal: typeof import('./components/settings/SettingsModal.vue')['default']
     SettingsSettingsPalette: typeof import('./components/settings/SettingsPalette.vue')['default']
     SettingsSettingsSegmented: typeof import('./components/settings/SettingsSegmented.vue')['default']
+    SettingsSettingsSounds: typeof import('./components/settings/SettingsSounds.vue')['default']
     SettingsSettingsToggle: typeof import('./components/settings/SettingsToggle.vue')['default']
     SettingsSettingsVolume: typeof import('./components/settings/SettingsVolume.vue')['default']
     SettingsShortcutsSection: typeof import('./components/settings/ShortcutsSection.vue')['default']

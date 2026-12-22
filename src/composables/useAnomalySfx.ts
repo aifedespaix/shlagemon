@@ -13,7 +13,7 @@ export function useAnomalySfx(): AnomalySfx {
   let sfx: AnomalySfx | null = null
 
   function ready(): AnomalySfx | null {
-    if (import.meta.env.SSR || import.meta.env.VITEST || !audio.isSfxEnabled)
+    if (import.meta.env.SSR || import.meta.env.VITEST || !audio.allows('anomaly'))
       return null
     const ctx = Howler.ctx
     const destination = Howler.masterGain

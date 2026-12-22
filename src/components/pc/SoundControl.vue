@@ -19,6 +19,14 @@ const audio = useAudioStore()
 const sfx = usePcSfx()
 
 const open = ref(false)
+/** The « à la carte » choice of effects, in the game's sound modal. */
+const showMixer = ref(false)
+
+function chooseSounds() {
+  open.value = false
+  showMixer.value = true
+  sfx.play('pcClick')
+}
 const root = ref<HTMLElement | null>(null)
 onClickOutside(root, () => {
   open.value = false
@@ -76,7 +84,7 @@ function toggleChannel(channel: Channel) {
 /** Short sample so the player hears the new effects level. */
 function preview(channel: Channel) {
   if (channel === 'sfx')
-    audio.playTypingSfx()
+    audio.playTypingSfx(null)
 }
 
 function toggleMixer() {
@@ -171,8 +179,18 @@ function onKeydown(event: KeyboardEvent) {
             />
           </div>
         </div>
+        <button
+          type="button"
+          class="h-9 flex items-center justify-center gap-2 border border-gray-300 rounded-md text-xs font-bold dark:border-gray-600 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-gray-700"
+          @click="chooseSounds"
+        >
+          <span class="i-carbon:settings h-4 w-4" aria-hidden="true" />
+          {{ t('components.pc.SoundControl.choose') }}
+        </button>
       </div>
     </div>
+
+    <AudioSettingsModal v-if="showMixer" v-model="showMixer" advanced />
 
     <!-- Warning balloon -->
     <div

@@ -146,7 +146,7 @@ function pick(index: number) {
   const type = () => {
     draft.value = full.slice(0, draft.value.length + perTick)
     if (tick++ % 3 === 0)
-      audio.playTypingSfx()
+      audio.playTypingSfx('pcSystem')
     if (draft.value.length < full.length) {
       draftTimer = setTimeout(type, DRAFT_TICK)
       return

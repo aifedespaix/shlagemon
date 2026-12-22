@@ -1,0 +1,228 @@
+fr:
+  title: Choisir les sons
+  back: Retour aux réglages audio
+  profiles: Profils tout prêts
+  only: Que ça
+  onlyLabel: 'Ne garder que : {group}'
+  listen: 'Écouter : {sound}'
+  off: Les effets sonores sont coupés. Choisissez un profil ou allumez une catégorie.
+  groups:
+    rare: Moments rares
+    battle: Combat
+    progress: Progression
+    interface: Interface
+    places: Lieux
+    pc: PC du cyber
+    space: Vaisseaux et espace
+  presets:
+    all:
+      label: Tout
+      description: Tous les bruitages du jeu.
+    noBattle:
+      label: Sans les combats
+      description: 'Tout, sauf les coups et les clics de combat.'
+    calm:
+      label: Au calme
+      description: 'Seulement les bons moments : shiny, évolutions, butin, alertes.'
+    idle:
+      label: En fond
+      description: 'Le jeu tourne à côté : on ne vous appelle que pour un shiny, une perle rare ou une notification.'
+    shinyOnly:
+      label: Shiny seulement
+      description: 'Le silence, jusqu’au shiny.'
+    hunter:
+      label: Chasseur
+      description: 'Shiny, rareté 100 et captures.'
+    space:
+      label: Pilote
+      description: Seulement les vaisseaux et l’espace.
+    pc:
+      label: Cyber
+      description: Seulement le PC et ses jeux.
+    games:
+      label: Joueur
+      description: 'Mini-jeux, casino et PC.'
+    custom:
+      label: Personnalisé
+      description: 'Votre choix, catégorie par catégorie.'
+  categories:
+    shiny:
+      label: Shiny
+      description: 'Shiny et ultra shiny : rencontre, capture, transformation.'
+    rarity:
+      label: Rareté 100
+      description: Un Shlagémon atteint la rareté maximale.
+    anomaly:
+      label: Anomalie
+      description: La cinématique de l’anomalie.
+    combat:
+      label: Coups et KO
+      description: Attaques des deux camps et mises au tapis.
+    clicks:
+      label: Clics de combat
+      description: Le « toc » de vos attaques à la main.
+    capture:
+      label: Capture
+      description: 'Lancer, secousses, réussite ou échec.'
+    potions:
+      label: Potions et objets
+      description: 'Potions, potion du roi et élixir d’odeur.'
+    evolution:
+      label: 'Niveaux, évolutions et œufs'
+      description: 'Montées de niveau, évolutions, incubateur.'
+    rewards:
+      label: Butin et récompenses
+      description: Boîtes à butin et calendrier.
+    notifications:
+      label: Notifications
+      description: Alertes et succès débloqués.
+    dialogs:
+      label: Dialogues et textes
+      description: Frappe des textes et réponses.
+    navigation:
+      label: Déplacements
+      description: 'Portes, entrées, sorties et pas sur la carte.'
+    shops:
+      label: Boutiques et services
+      description: 'Achats, ventes, dojo, élevage, auberge.'
+    village:
+      label: Mini-jeux de village
+      description: 'Morpion, puissance 4, taquin, paires…'
+    casino:
+      label: Casino
+      description: 'Machines, roulette et cartes.'
+    tv:
+      label: Télé du canapé
+      description: Les programmes chez Caillou.
+    pcSystem:
+      label: Système et sites
+      description: 'Démarrage, fenêtres, messagerie et achats en ligne.'
+    pcGames:
+      label: Jeux du PC
+      description: 'Échecs, démineur, sudoku et les autres.'
+    spaceFire:
+      label: Tirs et explosions
+      description: 'Lasers, astéroïdes et armes spéciales.'
+    spaceShips:
+      label: Vaisseaux et alertes
+      description: 'Vaisseaux ennemis, radio, alarmes et ambiance.'
+    spaceLoot:
+      label: Butin spatial
+      description: 'Astéroïdes dorés, reliques et gains.'
+    spaceWorkshop:
+      label: Atelier et expéditions
+      description: 'Achats du labo, départs et retours.'
+en:
+  title: Choose the sounds
+  back: Back to audio settings
+  profiles: Ready-made profiles
+  only: Only these
+  onlyLabel: 'Keep only: {group}'
+  listen: 'Listen: {sound}'
+  off: Sound effects are off. Pick a profile or switch a category on.
+  groups:
+    rare: Rare moments
+    battle: Battle
+    progress: Progress
+    interface: Interface
+    places: Places
+    pc: Cybercafé PC
+    space: Ships and space
+  presets:
+    all:
+      label: Everything
+      description: Every sound of the game.
+    noBattle:
+      label: No battle noise
+      description: Everything but hits and battle clicks.
+    calm:
+      label: Quiet
+      description: 'Only the good moments: shiny, evolutions, loot, alerts.'
+    idle:
+      label: In the background
+      description: 'The game runs aside: you are only called for a shiny, a rare one or a notification.'
+    shinyOnly:
+      label: Shiny only
+      description: 'Silence, until a shiny shows up.'
+    hunter:
+      label: Hunter
+      description: 'Shiny, rarity 100 and captures.'
+    space:
+      label: Pilot
+      description: Ships and space only.
+    pc:
+      label: Cybercafé
+      description: The PC and its games only.
+    games:
+      label: Gamer
+      description: 'Mini-games, casino and PC.'
+    custom:
+      label: Custom
+      description: 'Your pick, category by category.'
+  categories:
+    shiny:
+      label: Shiny
+      description: 'Shiny and ultra shiny: encounter, capture, transformation.'
+    rarity:
+      label: Rarity 100
+      description: A Shlagemon reaches the highest rarity.
+    anomaly:
+      label: Anomaly
+      description: The anomaly cutscene.
+    combat:
+      label: Hits and knockouts
+      description: Attacks on both sides and knockouts.
+    clicks:
+      label: Battle clicks
+      description: The tock of your manual attacks.
+    capture:
+      label: Capture
+      description: 'Throw, shakes, success or failure.'
+    potions:
+      label: Potions and items
+      description: 'Potions, king potion and odor elixir.'
+    evolution:
+      label: 'Levels, evolutions and eggs'
+      description: 'Level ups, evolutions, incubator.'
+    rewards:
+      label: Loot and rewards
+      description: Loot boxes and calendar.
+    notifications:
+      label: Notifications
+      description: Alerts and unlocked achievements.
+    dialogs:
+      label: Dialogs and text
+      description: Typing and answers.
+    navigation:
+      label: Moving around
+      description: 'Doors, entrances, exits and map steps.'
+    shops:
+      label: Shops and services
+      description: 'Buying, selling, dojo, breeding, inn.'
+    village:
+      label: Village mini-games
+      description: 'Tic-tac-toe, connect four, puzzle, pairs…'
+    casino:
+      label: Casino
+      description: 'Slots, roulette and cards.'
+    tv:
+      label: Couch TV
+      description: The shows at Caillou’s.
+    pcSystem:
+      label: System and sites
+      description: 'Boot, windows, chat and online shopping.'
+    pcGames:
+      label: PC games
+      description: 'Chess, minesweeper, sudoku and the rest.'
+    spaceFire:
+      label: Shots and explosions
+      description: 'Lasers, asteroids and special weapons.'
+    spaceShips:
+      label: Ships and alerts
+      description: 'Enemy ships, radio, alarms and ambience.'
+    spaceLoot:
+      label: Space loot
+      description: 'Golden asteroids, relics and gains.'
+    spaceWorkshop:
+      label: Workshop and expeditions
+      description: 'Lab purchases, launches and returns.'

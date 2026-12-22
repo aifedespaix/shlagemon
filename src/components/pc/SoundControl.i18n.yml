@@ -3,6 +3,7 @@ fr:
   music: Musique
   sfx: Effets sonores
   off: Coupé
+  choose: Choisir les sons
   mute:
     music: Couper la musique
     sfx: Couper les effets sonores
@@ -20,6 +21,7 @@ en:
   music: Music
   sfx: Sound effects
   off: Muted
+  choose: Choose the sounds
   mute:
     music: Mute the music
     sfx: Mute the sound effects

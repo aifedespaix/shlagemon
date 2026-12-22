@@ -370,7 +370,7 @@ async function play() {
     message.value = t(`${k}.result`, { name })
     hint.value = t(`${k}.reduced`)
     done.value = true
-    expressJingle()
+    expressJingle('shiny')
     return
   }
   const T = ULTRA_TIMELINE
