@@ -34,8 +34,8 @@ function takeCoach(mon: DexShlagemon) {
 </script>
 
 <template>
-  <section class="bar flex flex-col gap-1.5 rounded-lg p-1.5" :aria-label="t('components.multiExp.Bar.title')">
-    <ul class="tiny-scrollbar flex gap-1 overflow-x-auto pt-1">
+  <section class="bar min-w-0 w-full flex flex-col gap-1.5 rounded-lg p-1.5" :aria-label="t('components.multiExp.Bar.title')">
+    <ul class="flex flex-wrap gap-1 pt-1">
       <li v-if="dex.activeShlagemon" class="slot is-principal" :title="t('components.multiExp.Bar.principal')">
         <ShlagemonImage :id="dex.activeShlagemon.base.id" :alt="t(dex.activeShlagemon.base.name)" :shiny="dex.activeShlagemon.isShiny" :ultra="dex.activeShlagemon.isUltra" class="h-7 w-7 object-contain" />
         <span class="text-sky-700 dark:text-sky-300">★ {{ dex.activeShlagemon.lvl }}</span>

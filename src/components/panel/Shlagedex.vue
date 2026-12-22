@@ -58,7 +58,7 @@ function open(mon: DexShlagemon | null) {
 </script>
 
 <template>
-  <div class="relative h-full min-h-0 flex flex-1 flex-col">
+  <div class="relative h-full min-h-0 min-w-0 w-full flex flex-1 flex-col">
     <ShlagemonListGeneric
       class="min-h-0 flex-1"
       show-checkbox
@@ -137,6 +137,9 @@ function open(mon: DexShlagemon | null) {
 <style scoped>
 .multi-bar-wrap {
   display: grid;
+  /* Sans colonne bornée, la barre élargit tout le Shlagédex à sa place la plus longue. */
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   grid-template-rows: 1fr;
 }
 .multi-bar-enter-active,
