@@ -1,5 +1,4 @@
 fr:
-  anomaly: Anomalie
   title: Shlagémon - Ça sent très fort
   language: Langue
   locale: Locale
@@ -12,7 +11,6 @@ fr:
   actionsLabel: Actions de l'en-tête
   more: Plus d'actions
 en:
-  anomaly: Anomaly
   title: Shlagemon - It smells very strong
   language: Language
   locale: Locale

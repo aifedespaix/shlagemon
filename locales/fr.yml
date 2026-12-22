@@ -1125,7 +1125,6 @@ components:
       ariaLabel: En-tête
       actionsLabel: Actions de l'en-tête
       more: Plus d'actions
-      anomaly: Anomalie
     HomeFooter:
       rights: Sûrement quelques droits réservés.
       imageDisclaimer: La plupart des images sont générés par des IA qui volent le travail des artistes, désolé c'est parce-que je ne sais pas dessiner et que j'ai pas les moyen d'acheter des dessins.
@@ -4920,6 +4919,42 @@ components:
         wanted: 'Recherché : {qty} exemplaires = +{bonus} points de bonus.'
       capped: 'Plafond horaire : {n} points perdus.'
   anomaly:
+    Help:
+      button: 'Anomalie : règles et objectif'
+      title: L'anomalie
+      intro: La maladie de l'espace est tombée sur la région. Elle ne rend pas fort, elle rend fâché. Et elle ne repartira pas.
+      goal: Objectif
+      goalText: Monte tous les Shlagémons au niveau 200, rareté 200.
+      goalCount: '{n} / {total}'
+      rulesTitle: Ce qui change
+      caps:
+        title: Plafonds à 200
+        text: Niveau et rareté montent jusqu'à 200. Gagner de la rareté coûte cinq fois moins de niveaux qu'avant.
+      wild:
+        title: Sauvages déchaînés
+        text: Niveau 1 à 200, rareté 100 à 200, dans toutes les zones. Évolutions et légendaires sortent aussi.
+      capture:
+        title: Capture plus dure
+        text: Au-dessus du niveau 150, seule la Master Shlagéball capture, avec 25 % de chance au mieux.
+      shlagpur:
+        title: Schlags purs
+        text: Gagnés contre les Shlagémons de niveau 100 et plus, bien plus à la capture. Ils se dépensent au Laboratoire.
+      resistance:
+        title: La Résistance
+        text: Tous les dix Shlagémons à 200 / 200, un palier avec une boîte et un avantage. À suivre au Laboratoire.
+      extrasTitle: À surveiller
+      fach:
+        title: "La Fach'Hour : {type}"
+        text: Ce type change chaque heure. Ses Shlagémons sortent plus souvent et rapportent deux fois plus de Schlags purs.
+      ambush:
+        title: Attaques surprises
+        text: Des dresseurs fâchés peuvent te tomber dessus. Tu peux fuir sans pénalité.
+      ultra:
+        title: Ultra shiny
+        text: Très rares, plus costauds, deux fois plus durs à capturer et cinq fois plus riches en Schlags purs.
+      replay: Revoir la vidéo
+      replayBusy: La vidéo se revoit une fois le combat terminé.
+      ok: Compris
     Reveal:
       aria: Cinématique de l'anomalie
       captureLabel: Capture
@@ -4942,6 +4977,7 @@ components:
       rule3: Évolutions et légendaires lâchés dans la nature
       merdant: "Je… brille ? Moi aussi, alors. Écoute : la maladie pousse tes Shlagémons plus loin qu'on ne l'a jamais vu. Monte-les tous jusqu'à 200, rareté comprise. Et ne te crois pas au-dessus de ça : être le plus fort ne suffit pas. Moi… je vais m'allonger un peu."
       go: Compris
+      quit: Fermer
       skip: Passer
       badge: ANOMALIE ACTIVE
       whoFeed: Shlag Messenger · tendances
