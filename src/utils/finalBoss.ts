@@ -11,8 +11,10 @@ import { applyEnemyKit } from '~/utils/enemyKit'
 /** Niveau et rareté de tous les adversaires du boss final. */
 export const FINAL_BOSS_LEVEL = ANOMALY_MAX_LEVEL
 export const FINAL_BOSS_RARITY = ANOMALY_MAX_RARITY
-/** Point de sauvegarde (soin complet de l'équipe) tous les N adversaires battus. */
+/** Point de sauvegarde (soin des survivants) tous les N adversaires battus. */
 export const FINAL_BOSS_CHECKPOINT_EVERY = 25
+/** Potions de soin utilisables entre deux points de sauvegarde. */
+export const FINAL_BOSS_HEALS_PER_STRETCH = 3
 
 const BUFF_TYPES: readonly KitBuffType[] = ['attack', 'defense', 'vitality']
 

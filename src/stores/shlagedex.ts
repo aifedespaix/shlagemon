@@ -351,10 +351,10 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     if (!target)
       return
     const max = maxHp(target)
-    const before = target.hpCurrent
-    target.hpCurrent = Math.min(max, target.hpCurrent + amount)
-    // Boss final : le soin compte aussi à la reprise (voir stores/finalBoss).
-    useFinalBossStore().recordHeal(target.id, target.hpCurrent - before)
+    const healed = Math.min(max, target.hpCurrent + amount)
+    // Boss final : annoncer le soin avant de l'appliquer (voir stores/finalBoss).
+    useFinalBossStore().recordHeal(target.id, healed - target.hpCurrent)
+    target.hpCurrent = healed
   }
 
   /**

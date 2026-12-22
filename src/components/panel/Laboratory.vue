@@ -578,6 +578,35 @@ const finaleDialogTree = computed<DialogNode[] | null>(() => {
             nextId: 'finale-intro-2',
             type: 'primary',
           },
+          // Sortie de secours si les survivants ne suffisent plus.
+          ...(boss.index > 0 || boss.knockedOut.length
+            ? [
+                {
+                  label: t('components.panel.LaboratoryBoss.dialog.restart.ask'),
+                  nextId: 'finale-restart',
+                  type: 'danger' as const,
+                },
+              ]
+            : []),
+        ],
+      },
+      {
+        id: 'finale-restart',
+        text: t('components.panel.LaboratoryBoss.dialog.restart.text'),
+        responses: [
+          {
+            label: t('components.panel.LaboratoryBoss.dialog.restart.no'),
+            nextId: 'finale-intro-1',
+            type: 'primary',
+          },
+          {
+            label: t('components.panel.LaboratoryBoss.dialog.restart.yes'),
+            type: 'danger',
+            action: () => {
+              boss.restart()
+              startFinaleBattle()
+            },
+          },
         ],
       },
       {
@@ -697,10 +726,14 @@ watch(() => {
     : null
 }, () => {
   const mon = activeDexShlagemon.value
-  if (finaleState.value === 'battle' && mon)
-    boss.rememberHp(mon.id, mon.hpCurrent)
+  if (finaleState.value !== 'battle' || !mon)
+    return
+  const kept = boss.rememberHp(mon.id, mon.hpCurrent)
+  if (mon.hpCurrent > kept)
+    mon.hpCurrent = kept
 }, { flush: 'sync' })
-watch(finaleState, state => boss.setFighting(state === 'battle'), { flush: 'sync' })
+// Le dialogue d'intro compte aussi : pas de soins gratuits avant de relancer.
+watch(finaleState, state => boss.setFighting(state === 'intro' || state === 'battle'), { flush: 'sync' })
 onBeforeUnmount(() => boss.setFighting(false))
 
 /** La bande originale du labo joue pendant la chasse, jamais pendant une vague ou un dialogue. */
@@ -1710,6 +1743,7 @@ const ui = useUIStore()
                     </UiButton>
                     <span class="rounded bg-slate-950/75 px-2 py-0.5 text-xs text-slate-100">
                       {{ t('components.panel.LaboratoryBoss.battle.standing', { n: _finaleSwitchCandidates.length + 1 }) }}
+                      · {{ t('components.panel.LaboratoryBoss.battle.heals', { n: boss.healsLeft }) }}
                     </span>
                   </div>
                 </template>

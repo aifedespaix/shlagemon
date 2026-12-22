@@ -2045,6 +2045,7 @@ components:
             name: Pack de 20 œufs
             text: Dont 2 œufs psy garantis, le reste au hasard.
     LaboratoryBoss:
+      noHealLeft: Plus de soin avant le prochain point de sauvegarde.
       knockedOut: Ce Shlagémon est K.O. pour ce combat.
       noFighter: 'Aucun survivant disponible : tes Shlagémons encore debout sont occupés.'
       battle:
@@ -2054,11 +2055,17 @@ components:
         speedOff: Vitesse ×1
         speedOn: Vitesse ×2
         standing: '{n} debout'
+        heals: 'Soins : {n}'
       dialog:
+        restart:
+          ask: Tout recommencer
+          text: On reprend au premier adversaire et tout ton monde se relève. Tu perds ta progression. Sûr ?
+          no: Non, je continue
+          yes: Oui, depuis le début
         intro:
           step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
           step2: "Regarde-moi, je brille. J'ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file."
-          step3: Ils viendront un par un. Tu peux changer de Shlagémon quand tu veux, ton équipe prend le relais quand l'un tombe, et les potions sont permises des deux côtés. Je te soigne tous les vingt-cinq. Montre-moi que tu tiens.
+          step3: Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, je soigne les survivants et tu as de nouveau droit à trois potions de soin. Montre-moi que tu tiens.
           start: Lancer le combat
           next: Suivant
         victory:
@@ -2068,8 +2075,8 @@ components:
           next: Continuer
           end: Quitter l'arène
         defeat:
-          step1: "Ils t'ont terrassé. Rien n'est perdu : je te remets au dernier point de sauvegarde et ton équipe est soignée."
-          step2: Monte tes raretés, charge tes potions, change de Shlagémon au bon moment, et reviens.
+          step1: Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là.
+          step2: Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.
           next: Continuer
           retry: Je reviendrai
     RestHome:
@@ -2653,6 +2660,8 @@ components:
       itemKeep: « {to} » garde l'objet qu'il tient
     LineageDot:
       complete: Lignée complète
+      canEvolve: Il peut encore évoluer
+      missingBefore: Il manque une pré-évolution
       missing: 'Lignée incomplète : il manque {n} forme | Lignée incomplète : il manque {n} formes'
     detail:
       Lineage:
@@ -2714,6 +2723,7 @@ components:
         slip: Ne marcherait pas sur lui
         locked: Sac verrouillé pour le moment
         trainer: Pas pendant un combat de dresseur
+        noHeal: Plus de soin avant le prochain point de sauvegarde
       confirmText: Infliger ça à {name} ?
       confirm: Allez, hop
       cancel: Pas maintenant
