@@ -1,5 +1,6 @@
 import type { QuestChapter } from '~/type/quest'
 import { arcSteps, bookStampId, discoveries, questChapters, savageQuestZones, zoneBooks } from '~/data/quests'
+import { questSeries } from '~/data/questSeries'
 import { allShlagemons } from '~/data/shlagemons'
 
 /** Tout ce que les conditions de quête lisent dans la sauvegarde. */
@@ -25,6 +26,8 @@ export interface QuestFacts {
   expeditions: number
   shares: number
   multiExp: boolean
+  /** Compteurs lus par les séries de quêtes. */
+  stats: Record<string, number>
 }
 
 function evolutionsOf(base: (typeof allShlagemons)[number]) {
@@ -62,7 +65,7 @@ export function ownsSpecies(owned: QuestFacts['owned'], id: string): boolean {
 }
 
 /** Identifiants des étapes, tampons et découvertes dont la condition est remplie maintenant. */
-export function satisfiedQuests(facts: QuestFacts): string[] {
+export function satisfiedQuests(facts: QuestFacts, kept: Record<string, unknown> = {}): string[] {
   const out: string[] = []
   const add = (id: string, ok: boolean) => {
     if (ok)
@@ -117,6 +120,15 @@ export function satisfiedQuests(facts: QuestFacts): string[] {
   }
   for (const d of discoveries)
     add(d.id, done[d.id.split(':')[1]])
+
+  // Dans une série, une étape ne compte qu'après la précédente.
+  for (const series of questSeries) {
+    for (const step of series.steps) {
+      if (!kept[step.id] && (facts.stats[step.stat] ?? 0) < step.min)
+        break
+      out.push(step.id)
+    }
+  }
   return out
 }
 

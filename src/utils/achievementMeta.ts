@@ -48,6 +48,7 @@ export const summitAchievements: readonly string[] = [
   'dex-ultra-all',
   'dex-rarity200-all',
   'boss-final',
+  'series-all',
 ]
 
 /** Séries réservées à l'anomalie (invisibles tant qu'elle n'a pas frappé). */
@@ -223,6 +224,9 @@ const zoneWinDifficulty: Record<number, AchievementDifficulty> = { 10: 1, 100: 1
 
 /** Catégorie et difficulté d'un succès ; `null` si l'identifiant est inconnu. */
 export function achievementMeta(id: string): AchievementMeta | null {
+  // Une série de quêtes finie : trois boîtes épiques.
+  if (id.startsWith('series-'))
+    return { category: 'progress', difficulty: 4 }
   if (id === 'team-6')
     return { category: 'progress', difficulty: 1 }
   if (id === 'bar-all-gossips')

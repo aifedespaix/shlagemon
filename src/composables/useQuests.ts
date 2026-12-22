@@ -5,12 +5,14 @@ import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, bookTitles, discoveries, zoneBooks } from '~/data/quests'
+import { questSeries } from '~/data/questSeries'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { useQuestDetailStore } from '~/stores/questDetail'
 import { useQuestsStore } from '~/stores/quests'
 import { dayKey } from '~/utils/dayKey'
+import { featureAchievementValues } from '~/utils/featureAchievementValues'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
 import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests, visibleChapters } from '~/utils/quests'
@@ -19,7 +21,7 @@ import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests
 export interface ZoneQuest {
   /** Identifiant de la modale de détails : `main:…`, `book:…`, `discover:…` ou `arc`. */
   id: string
-  kind: 'main' | 'book' | 'discovery' | 'arc'
+  kind: 'main' | 'book' | 'discovery' | 'arc' | 'series'
   title: string
   detail: string
 }
@@ -58,6 +60,24 @@ export const useQuests = createSharedComposable(() => {
     return best
   })
 
+  /** Seuls les compteurs cités par une série sont lus (le temps de jeu bouge chaque seconde). */
+  function seriesStats(multiExpOn: boolean): Record<string, number> {
+    const values = featureAchievementValues(achievements.counters.tallies)
+    const extra: Record<string, () => number> = {
+      kings: () => Object.values(progress.kingsDefeated).filter(Boolean).length,
+      multiexp: () => multiExpOn
+        ? 1
+        : 0,
+    }
+    const out: Record<string, number> = {}
+    for (const { stat } of questSeries.flatMap(s => s.steps)) {
+      out[stat] ??= stat.startsWith('king:')
+        ? Number(!!progress.kingsDefeated[stat.slice(5)])
+        : (extra[stat] ?? values[stat])?.() ?? 0
+    }
+    return out
+  }
+
   function facts(): QuestFacts {
     // Le PC est lu par l'état brut : créer son store ici déclencherait ses livraisons.
     const bar = (getActivePinia()?.state.value.bar ?? {}) as { mailRead?: Record<string, boolean>, answers?: Record<string, unknown> }
@@ -82,10 +102,11 @@ export const useQuests = createSharedComposable(() => {
       expeditions: achievements.counters.tallies.expedition ?? 0,
       shares: etron.shares,
       multiExp: multiExp.unlocked && multiExp.receivers.length > 0,
+      stats: seriesStats(multiExp.unlocked && multiExp.receivers.length > 0),
     }
   }
 
-  const satisfied = computed(() => satisfiedQuests(facts()))
+  const satisfied = computed(() => satisfiedQuests(facts(), store.done))
 
   const chapters = computed(() => visibleChapters(anomaly.active))
   const current = computed(() => currentStep(store.done, anomaly.active, {
@@ -117,6 +138,14 @@ export const useQuests = createSharedComposable(() => {
       return {
         dollars: gold(ARC_LEVEL, 5),
       }
+    }
+    if (id.startsWith('series:')) {
+      const series = questSeries.find(s => s.steps.some(step => step.id === id))
+      return series
+        ? {
+            dollars: gold(series.level, 8),
+          }
+        : null
     }
     const discovery = discoveries.find(d => d.id === id)
     if (discovery) {
@@ -156,6 +185,7 @@ export const useQuests = createSharedComposable(() => {
       ...chapters.value.flatMap(c => c.steps.map(s => s.id)),
       ...discoveries.map(d => d.id),
       ...arcSteps,
+      ...questSeries.flatMap(s => s.steps.map(step => step.id)),
     ].filter(id => store.done[id])
     ids.push(...chapters.value.filter(c => chapterComplete(c, store.done)).map(c => `chapter:${c.id}`))
     return ids.filter(id => !store.claimed[id])
@@ -351,17 +381,32 @@ export const useQuests = createSharedComposable(() => {
         detail: t('components.quest.Panel.stampCount', { n: stamped, total: stamps.length }),
       })
     }
-    // Un village peut en proposer six : une seule ligne, le détail est dans la modale.
-    const found = discoveriesAt(zoneId).filter(d => !store.done[d.id])
-    if (found.length) {
+    // Un village peut en proposer beaucoup : une seule ligne, le détail est dans la modale.
+    const found = placeQuests(zoneId)
+    const total = found.discoveries.length + found.series.length
+    if (total > 1) {
       out.push({
-        id: found.length > 1
-          ? `place:${zoneId}`
-          : found[0].id,
+        id: `place:${zoneId}`,
+        kind: 'series',
+        title: t('components.quest.Panel.questsHere', { n: total }),
+        detail: t('components.quest.Panel.side'),
+      })
+    }
+    else if (found.series.length) {
+      const [{ series, count }] = found.series
+      out.push({
+        id: `series:${series.id}`,
+        kind: 'series',
+        title: seriesText(series.id, count + 1, 'title'),
+        detail: t(`data.questSeries.${series.id}.title`),
+      })
+    }
+    else if (found.discoveries.length) {
+      const [d] = found.discoveries
+      out.push({
+        id: d.id,
         kind: 'discovery',
-        title: found.length > 1
-          ? t('components.quest.Panel.discoveriesHere', { n: found.length })
-          : t(`data.quests.discovery.${found[0].id.split(':')[1]}.title`),
+        title: t(`data.quests.discovery.${d.id.split(':')[1]}.title`),
         detail: t('components.quest.Panel.discovery'),
       })
     }
@@ -374,6 +419,45 @@ export const useQuests = createSharedComposable(() => {
       })
     }
     return out
+  }
+
+  /** Avancement d'une série : étapes faites, étape en cours, proposée ou non. */
+  function seriesState(id: string) {
+    const series = questSeries.find(s => s.id === id)!
+    const count = series.steps.filter(s => store.done[s.id]).length
+    return {
+      series,
+      count,
+      total: series.steps.length,
+      step: series.steps[count],
+      open: count > 0 || dex.highestLevel >= series.level,
+    }
+  }
+
+  /** Les séries proposées : en cours d'abord, finies à la fin. */
+  const seriesList = computed(() => questSeries
+    .map(s => seriesState(s.id))
+    .filter(s => s.open)
+    .sort((a, b) => Number(!a.step) - Number(!b.step)))
+
+  /** Libellé d'une étape de série (`n` à partir de 1) ou sa réplique. */
+  function seriesText(id: string, n: number, what: 'title' | 'line') {
+    return i18n.global.t(`data.questSeries.${id}.steps.${n}.${what}`)
+  }
+
+  /** Découvertes et étapes de série qui se font dans ce village. */
+  function placeQuests(zoneId: string) {
+    const info = zonesData.find(z => z.id === zoneId)
+    const pois: string[] = info?.type === 'village'
+      ? Object.values(info.pois).map(p => p.type)
+      : []
+    return {
+      discoveries: discoveriesAt(zoneId).filter(d => !store.done[d.id]),
+      series: seriesList.value.filter(({ step }) => step?.target
+        && (step.target.kind === 'poi'
+          ? pois.includes(step.target.poi)
+          : step.target.kind === 'zone' && step.target.zone === zoneId)),
+    }
   }
 
   function openDetail(id: string) {
@@ -392,6 +476,10 @@ export const useQuests = createSharedComposable(() => {
     questZone,
     zoneQuests,
     discoveriesAt,
+    seriesState,
+    seriesList,
+    seriesText,
+    placeQuests,
     openDetail,
     blockedByLevel,
     store,

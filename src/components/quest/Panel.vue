@@ -22,6 +22,9 @@ const egg = useEggStore()
 const { canAccess } = useZoneAccess(toRef(dex, 'highestLevel'))
 const k = 'components.quest.Panel'
 
+const seriesOpen = ref(true)
+const seriesDone = computed(() => quests.seriesList.value.filter(s => !s.step).length)
+
 const open = ref<'books' | 'discoveries' | 'path' | null>(null)
 function toggle(section: 'books' | 'discoveries' | 'path') {
   open.value = open.value === section
@@ -263,6 +266,22 @@ const heading = 'px-0.5 text-[11px] font-bold uppercase tracking-wide text-slate
               </div>
             </QuestStep>
           </section>
+        </template>
+
+        <!-- Séries -->
+        <template v-if="quests.seriesList.value.length">
+          <button type="button" class="min-h-9 flex items-center justify-between text-left" :aria-expanded="seriesOpen" @click="seriesOpen = !seriesOpen">
+            <span :class="heading">{{ t(`${k}.series`, { done: seriesDone, total: quests.seriesList.value.length }) }}</span>
+            <span class="i-carbon-chevron-down transition-transform" :class="seriesOpen && 'rotate-180'" />
+          </button>
+          <template v-if="seriesOpen">
+            <section v-for="s in quests.seriesList.value" :key="s.series.id" :class="card">
+              <QuestSeriesCard :id="s.series.id" />
+              <button type="button" class="min-h-7 text-xs text-slate-500 underline" @click="quests.openDetail(`series:${s.series.id}`)">
+                {{ t(`${k}.details`) }}
+              </button>
+            </section>
+          </template>
         </template>
 
         <!-- Carnets -->

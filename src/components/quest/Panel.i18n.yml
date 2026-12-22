@@ -37,7 +37,9 @@ fr:
   stampCount: '{n}/{total} tampons'
   discovery: Découverte
   here: Quêtes ici
-  discoveriesHere: '{n} découvertes à faire ici'
+  series: Séries ({done}/{total})
+  side: Quêtes secondaires
+  questsHere: '{n} quêtes à faire ici'
   details: Détails
   openPanel: Voir toutes les quêtes
   flag: Quête en cours
@@ -80,7 +82,9 @@ en:
   stampCount: '{n}/{total} stamps'
   discovery: Discovery
   here: Quests here
-  discoveriesHere: '{n} discoveries to make here'
+  series: Series ({done}/{total})
+  side: Side quests
+  questsHere: '{n} quests to do here'
   details: Details
   openPanel: See all quests
   flag: Current quest
