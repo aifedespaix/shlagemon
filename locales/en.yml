@@ -2026,6 +2026,7 @@ components:
             name: Pack of 20 eggs
             text: Two psy eggs guaranteed, the rest at random.
     LaboratoryBoss:
+      noHealLeft: No healing left until the next checkpoint.
       knockedOut: This Shlagemon is knocked out for this fight.
       noFighter: 'No survivor available: your standing Shlagemon are busy.'
       battle:
@@ -2035,11 +2036,17 @@ components:
         speedOff: Speed ×1
         speedOn: Speed ×2
         standing: '{n} standing'
+        heals: 'Heals: {n}'
       dialog:
+        restart:
+          ask: Start over
+          text: 'Back to the first opponent, and everyone gets up. Your progress is lost. Sure?'
+          no: 'No, keep going'
+          yes: 'Yes, from the start'
         intro:
           step1: 'You finished the climb, so I can tell you: shiny was never a gift. That sparkle is a disease from space. And it caught me this morning.'
           step2: "Look at me, I'm glowing. I infected the whole Shlagedex in my vats: every species, shiny, level 200, rarity 200. And me, at the end of the line."
-          step3: They come one at a time. Switch Shlagemon whenever you like, your team steps in when one falls, and potions are allowed on both sides. I heal you every twenty-five. Show me you can hold.
+          step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, I heal the survivors and you may drink three healing potions again. Show me you can hold.'
           start: Start the fight
           next: Next
         victory:
@@ -2049,8 +2056,8 @@ components:
           next: Continue
           end: Leave the arena
         defeat:
-          step1: "They took you down. Nothing is lost: I'm putting you back at the last save point and your team is healed."
-          step2: Raise your rarities, stock your potions, switch Shlagemon at the right time, and come back.
+          step1: 'They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.'
+          step2: 'Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.'
           next: Continue
           retry: I'll be back
     RestHome:

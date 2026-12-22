@@ -25,13 +25,16 @@ describe('finalBoss store', () => {
       boss.advance()
     mon.hpCurrent = 5
     boss.markKnockedOut(mon.id)
+    boss.useHeal()
     boss.advance()
     expect(boss.index).toBe(25)
-    expect(boss.isKnockedOut(mon.id)).toBe(false)
+    expect(boss.isKnockedOut(mon.id)).toBe(true)
+    expect(boss.healsLeft).toBe(3)
     expect(mon.hpCurrent).toBe(dex.maxHp(mon))
   })
 
   it('goes back to the last checkpoint on defeat', () => {
+    useShlagedexStore().shlagemons.push(createDexShlagemon(allShlagemons[0], false, 50))
     const boss = useFinalBossStore()
     boss.begin()
     for (let i = 0; i < 40; i++)
@@ -97,19 +100,47 @@ describe('finalBoss store', () => {
     expect(dex.activeShlagemon?.id).toBe(alive.id)
   })
 
-  it('starts over from the checkpoint when the whole team is down', () => {
+  it('gives back the survivors of the checkpoint after a defeat', () => {
+    const dex = useShlagedexStore()
+    const early = createDexShlagemon(allShlagemons[0], false, 50)
+    const late = createDexShlagemon(allShlagemons[1], false, 50)
+    dex.shlagemons.push(early, late)
+    const boss = useFinalBossStore()
+    boss.begin()
+    boss.markKnockedOut(early.id)
+    for (let i = 0; i < 30; i++)
+      boss.advance()
+    boss.markKnockedOut(late.id)
+    // Plus personne debout : la reprise vaut défaite.
+    boss.begin()
+    expect(boss.index).toBe(25)
+    expect(boss.isKnockedOut(early.id)).toBe(true)
+    expect(boss.isKnockedOut(late.id)).toBe(false)
+    boss.markKnockedOut(late.id)
+    boss.defeat()
+    expect(boss.isKnockedOut(late.id)).toBe(false)
+    expect(boss.isKnockedOut(early.id)).toBe(true)
+  })
+
+  it('revives everyone only when the run starts over', () => {
     const dex = useShlagedexStore()
     const mon = createDexShlagemon(allShlagemons[0], false, 50)
     dex.shlagemons.push(mon)
     const boss = useFinalBossStore()
     boss.begin()
+    boss.markKnockedOut(mon.id)
     for (let i = 0; i < 30; i++)
       boss.advance()
-    boss.rememberHp(mon.id, 0)
-    boss.begin()
-    expect(boss.index).toBe(25)
+    boss.restart()
+    expect(boss.index).toBe(0)
     expect(boss.isKnockedOut(mon.id)).toBe(false)
-    expect(mon.hpCurrent).toBe(dex.maxHp(mon))
+  })
+
+  it('ignores a heal that does not come from a potion', () => {
+    const boss = useFinalBossStore()
+    boss.begin()
+    boss.rememberHp('mon', 10)
+    expect(boss.rememberHp('mon', 100)).toBe(10)
   })
 
   it('wins after Merdant, the last of the queue', () => {

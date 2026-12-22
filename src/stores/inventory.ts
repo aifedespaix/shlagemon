@@ -146,6 +146,13 @@ export const useInventoryStore = defineStore('inventory', () => {
       if (item.category !== 'battle' || battleCooldown.isActive)
         return false
     }
+    /** Boss final : potions de soin comptées entre deux points de sauvegarde. */
+    const finalBoss = useFinalBossStore()
+    const bossHeal = finalBoss.isFighting && item.type === 'heal'
+    if (bossHeal && finalBoss.healsLeft <= 0) {
+      toast.info(i18n.global.t('components.panel.LaboratoryBoss.noHealLeft'), { category: 'combat', level: 1 })
+      return false
+    }
     const { icon, iconClass } = item
 
     const capture = () => {
@@ -265,6 +272,8 @@ export const useInventoryStore = defineStore('inventory', () => {
       ? handler()
       : false
     if (result) {
+      if (bossHeal)
+        finalBoss.useHeal()
       itemUsage.markUsed(id)
       if (item.sfxId)
         audio.playSfx(item.sfxId)

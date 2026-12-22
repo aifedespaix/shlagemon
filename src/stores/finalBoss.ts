@@ -2,13 +2,14 @@ import type { BaseShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
 import { merdantBoss } from '~/data/finalBoss'
 import { allShlagemons } from '~/data/shlagemons'
-import { buildFinalBossQueue, FINAL_BOSS_CHECKPOINT_EVERY, lastCheckpoint } from '~/utils/finalBoss'
+import { buildFinalBossQueue, FINAL_BOSS_CHECKPOINT_EVERY, FINAL_BOSS_HEALS_PER_STRETCH, lastCheckpoint } from '~/utils/finalBoss'
 
 /**
  * Progression du boss final : tout le Shlagédex chromatique niveau 200 /
- * rareté 200, un par un, puis le Professeur Merdant. La progression est
- * sauvegardée avec un point de sauvegarde tous les 25 adversaires : l'équipe y
- * est soignée, et une défaite y ramène.
+ * rareté 200, un par un, puis le Professeur Merdant. Guerre d'usure : un
+ * Shlagémon K.O. le reste jusqu'au bout. Tous les 25 adversaires, point de
+ * sauvegarde : les survivants sont soignés et les potions de soin rechargées.
+ * Une défaite ramène à ce point, avec les survivants qu'on avait alors.
  *
  * Quitter ou recharger en plein combat ne change rien : la reprise se fait sur
  * le même adversaire, les K.O. restent K.O. et les blessés restent blessés.
@@ -19,8 +20,12 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
   const queue = ref<string[]>([])
   /** Nombre d'adversaires déjà battus (donc index de l'adversaire en cours). */
   const index = ref(0)
-  /** Shlagémons du joueur K.O. depuis le dernier point de sauvegarde. */
+  /** Shlagémons du joueur K.O. depuis le début de la tentative. */
   const knockedOut = ref<string[]>([])
+  /** K.O. au dernier point de sauvegarde : ce qu'une défaite restaure. */
+  const checkpointKnockedOut = ref<string[]>([])
+  /** Potions de soin encore utilisables avant le prochain point de sauvegarde. */
+  const healsLeft = ref(FINAL_BOSS_HEALS_PER_STRETCH)
   const status = ref<'idle' | 'running' | 'won'>('idle')
   /** PV restants des Shlagémons passés au combat depuis le dernier soin. */
   const hp = ref<Record<string, number>>({})
@@ -53,13 +58,20 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
   }
 
   /**
-   * Note les PV d'un combattant. Ils ne font que descendre : les soins
-   * automatiques hors du combat (changement de zone) ne comptent pas.
+   * Note les PV d'un combattant et renvoie ceux qu'il doit avoir. Ils ne font
+   * que descendre, sauf potion (voir `recordHeal`) : un soin détourné
+   * (équipement, changement de zone) ne compte pas.
    */
-  function rememberHp(id: string, value: number) {
-    hp.value[id] = Math.max(0, Math.min(value, hp.value[id] ?? value))
+  function rememberHp(id: string, value: number): number {
+    const kept = Math.max(0, Math.min(value, hp.value[id] ?? value))
+    hp.value[id] = kept
     if (value <= 0)
       markKnockedOut(id)
+    return kept
+  }
+
+  function useHeal() {
+    healsLeft.value = Math.max(0, healsLeft.value - 1)
   }
 
   /** PV rendus par une potion pendant le combat. */
@@ -77,37 +89,54 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
     }
   }
 
-  /** Soigne toute l'équipe et rend les K.O. sélectionnables. */
-  function healTeam() {
+  /** Soigne les PV et recharge les potions. Les K.O. restent K.O. */
+  function refill() {
+    // Vider avant de soigner : sinon le soin serait pris pour un soin détourné.
+    hp.value = {}
+    healsLeft.value = FINAL_BOSS_HEALS_PER_STRETCH
     for (const mon of dex.shlagemons)
       mon.hpCurrent = dex.maxHp(mon)
+  }
+
+  function hasSurvivor() {
+    return dex.shlagemons.some(mon => !isKnockedOut(mon.id))
+  }
+
+  /** Abandonne la tentative : retour au premier adversaire, tout le monde debout. */
+  function restart() {
+    index.value = 0
     knockedOut.value = []
-    hp.value = {}
+    checkpointKnockedOut.value = []
+    status.value = 'running'
+    attempts.value += 1
+    refill()
   }
 
   /**
    * Lance ou reprend le combat. Une tentative en cours reprend telle quelle ;
-   * après une défaite (ou si toute l'équipe est K.O.), on repart du dernier point
-   * de sauvegarde, équipe soignée.
+   * après une défaite (ou si toute l'équipe est K.O.), on repart du dernier
+   * point de sauvegarde.
    */
   function begin() {
     const expected = buildFinalBossQueue(allShlagemons)
-    const outdated = queue.value.length !== expected.length || status.value === 'won'
-    if (outdated) {
+    if (queue.value.length !== expected.length || status.value === 'won') {
       queue.value = expected
-      index.value = 0
+      restart()
+      return
     }
-    const resume = !outdated
-      && status.value === 'running'
-      && dex.shlagemons.some(mon => !isKnockedOut(mon.id))
-    status.value = 'running'
-    if (resume) {
+    if (status.value === 'running' && hasSurvivor()) {
       restoreTeam()
       return
     }
+    status.value = 'running'
     index.value = lastCheckpoint(index.value)
+    knockedOut.value = [...checkpointKnockedOut.value]
+    if (!hasSurvivor()) {
+      restart()
+      return
+    }
     attempts.value += 1
-    healTeam()
+    refill()
   }
 
   /** Adversaire vaincu. Renvoie `true` si c'était le dernier (Merdant). */
@@ -118,22 +147,27 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
       status.value = 'won'
       return true
     }
-    if (index.value % FINAL_BOSS_CHECKPOINT_EVERY === 0)
-      healTeam()
+    if (index.value % FINAL_BOSS_CHECKPOINT_EVERY === 0) {
+      checkpointKnockedOut.value = [...knockedOut.value]
+      refill()
+    }
     return false
   }
 
   /** Équipe à terre : retour au point de sauvegarde. */
   function defeat() {
     index.value = lastCheckpoint(index.value)
+    knockedOut.value = [...checkpointKnockedOut.value]
     status.value = 'idle'
-    healTeam()
+    refill()
   }
 
   function reset() {
     queue.value = []
     index.value = 0
     knockedOut.value = []
+    checkpointKnockedOut.value = []
+    healsLeft.value = FINAL_BOSS_HEALS_PER_STRETCH
     hp.value = {}
     fighting.value = false
     status.value = 'idle'
@@ -146,6 +180,10 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
     queue,
     index,
     knockedOut,
+    checkpointKnockedOut,
+    healsLeft,
+    useHeal,
+    restart,
     hp,
     isFighting,
     setFighting,
@@ -161,7 +199,6 @@ export const useFinalBossStore = defineStore('finalBoss', () => {
     isFinal,
     isKnockedOut,
     markKnockedOut,
-    healTeam,
     begin,
     advance,
     defeat,
