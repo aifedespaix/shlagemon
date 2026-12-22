@@ -38,8 +38,6 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
   function set(mons: readonly DexShlagemon[], value: boolean, byRule = false) {
     for (const mon of mons) {
       if (value) {
-        if (mon.favorite)
-          continue
         mon.finished = true
         if (byRule)
           mon.finishedByRule = true
@@ -64,15 +62,12 @@ export const useDexFinishedStore = defineStore('dexFinished', () => {
     set([mon], !mon.finished)
   }
 
-  /** Un favori ne peut pas être Terminé : le passer en favori le remet en cours. */
+  /** Favori : simple étiquette, indépendante de En cours / Terminé. */
   function toggleFavorite(mon: DexShlagemon) {
-    if (mon.favorite) {
+    if (mon.favorite)
       delete mon.favorite
-      return
-    }
-    mon.favorite = true
-    delete mon.finished
-    delete mon.finishedByRule
+    else
+      mon.favorite = true
   }
 
   function toggleLineage(mon: DexShlagemon) {

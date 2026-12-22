@@ -47,8 +47,8 @@ describe('finishRules', () => {
     expect(meetsFinishRules(mon(), rules, { ...limits, anomaly: true })).toBe(false)
     expect(meetsFinishRules(mon({ lvl: 200, rarity: 200 }), rules, { ...limits, anomaly: true })).toBe(true)
   })
-  it('ignore un favori', () => {
-    expect(meetsFinishRules(mon({ favorite: true }), DEFAULT_FINISH_RULES, limits)).toBe(false)
+  it('propose aussi un favori', () => {
+    expect(meetsFinishRules(mon({ favorite: true }), DEFAULT_FINISH_RULES, limits)).toBe(true)
   })
   it('exige le shiny seulement si la règle est cochée', () => {
     expect(meetsFinishRules(mon(), { ...DEFAULT_FINISH_RULES, needShiny: true }, limits)).toBe(false)

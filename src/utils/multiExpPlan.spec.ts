@@ -89,4 +89,14 @@ describe('multiExpPlan', () => {
       teamIds: ['main', 'a', 'b'],
     })
   })
+
+  it('never fills an evolution team with a blocked evolution', () => {
+    const blocked = [
+      mon('main', 96),
+      mon('a', 70, { evolutionBlocked: true }),
+      mon('b', 80),
+    ]
+    expect(planTeam('evo', { ...base, mons: blocked, keepPrincipal: true }).teamIds).toEqual(['b'])
+    expect(planTeam('low', { ...base, mons: blocked, keepPrincipal: true }).teamIds).toEqual(['a', 'b'])
+  })
 })

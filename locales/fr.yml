@@ -2548,6 +2548,7 @@ components:
     ListGeneric:
       allFinished: Tout est terminé. Rien à poursuivre ici.
       noneFinished: Aucun terminé pour l'instant. Glisse une carte vers la droite pour en ranger un.
+      noFavorite: Aucun favori ici.
       showAll: Tout afficher
       search: Rechercher
       sort:
@@ -2595,7 +2596,6 @@ components:
       onHint: Il est dans le dossier Terminés, toujours possédé et jouable.
       favorite: Mettre en favori
       unfavorite: Retirer des favoris
-      favHint: "Un favori reste en cours : on le garde pour l'XP ou la capture, il ne peut pas être Terminé."
     FinishedBanner:
       suggest: '{n} Shlagémon semble terminé. Le ranger ? | {n} Shlagémons semblent terminés. Les ranger ?'
       review: Voir
@@ -2612,7 +2612,7 @@ components:
       all: Tout
       manage: Gérer les terminés et les règles de rangement
       attention: Nouveaux objectifs à vérifier
-      fav: Favoris
+      fav: Favoris seulement
     FinishedModal:
       title: Terminés et rangement
       intro: Un Shlagémon terminé est mis de côté dans le dossier Terminés. Il reste possédé, dans l'équipe et jouable. Rien n'est rangé sans ton accord.
@@ -2638,7 +2638,7 @@ components:
       confirm: Oui, tout remettre
       cancel: Annuler
       levelRarity: niv. {lvl} · rareté {rarity}
-      favoritesHint: "Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture. | Les favoris ({n}) ne sont jamais proposés ni rangés : ils restent pour l'XP ou la capture."
+      favoritesHint: 'Les favoris ({n}) peuvent aussi être terminés : ils gardent leur étoile. | Les favoris ({n}) peuvent aussi être terminés : ils gardent leur étoile.'
     SwipeRow:
       finish: Terminé
       reopen: Remettre en cours
@@ -2654,7 +2654,6 @@ components:
       multiRefused: '{name} ne peut pas rejoindre le Multi-EXP (occupé, épuisé ou trop faible)'
       fav: Favori
       unfav: Retirer des favoris
-      favBlocked: Retire-le d'abord des favoris
       toastFav: '{name} est en favori'
       toastUnfav: "{name} n'est plus favori"
     InnButton:

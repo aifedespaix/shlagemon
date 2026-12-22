@@ -3,34 +3,62 @@ import type { DexStatus } from '~/stores/dexFilter'
 
 /**
  * Dossiers du Shlagédex, comme une boîte mail : En cours (défaut), Terminés
- * (la boîte d'archives) ou Tout. Le « ⋯ » ouvre la gestion (règles, remise en masse).
+ * (la boîte d'archives) ou Tout, qui s'excluent. L'étoile, à part, ne garde que
+ * les favoris (en cours comme terminés). Le « ⋯ » ouvre la gestion.
  */
 const props = withDefaults(defineProps<{
   /** Statut contrôlé par le parent (modales) ; sinon celui du Shlagédex. */
   modelValue?: DexStatus
+  /** Étoile contrôlée par le parent (modales) ; sinon celle du Shlagédex. */
+  favOnly?: boolean
   /** Affiche le « ⋯ » de gestion (réservé au panneau Shlagédex). */
   manage?: boolean
-}>(), { modelValue: undefined, manage: true })
-const emit = defineEmits<{ 'update:modelValue': [value: DexStatus] }>()
+}>(), { modelValue: undefined, favOnly: undefined, manage: true })
+const emit = defineEmits<{ 'update:modelValue': [value: DexStatus], 'update:favOnly': [value: boolean] }>()
 const { t } = useI18n()
 const filter = useDexFilterStore()
 const current = computed(() => props.modelValue ?? filter.status)
-function pick(v: DexStatus) {
+const starred = computed(() => props.favOnly ?? filter.favOnly)
+function setStatus(v: DexStatus) {
   if (props.modelValue !== undefined)
     emit('update:modelValue', v)
   else
     filter.status = v
 }
+/** Dossier quitté en allumant l'étoile, à retrouver en l'éteignant. */
+let before: DexStatus | null = null
+function pick(v: DexStatus) {
+  before = null
+  setStatus(v)
+}
+/** Allumer l'étoile montre tous les favoris ; les dossiers peuvent ensuite affiner. */
+function toggleStar() {
+  const next = !starred.value
+  if (next) {
+    before = current.value
+    setStatus('all')
+  }
+  else if (before) {
+    setStatus(before)
+    before = null
+  }
+  if (props.favOnly !== undefined)
+    emit('update:favOnly', next)
+  else
+    filter.favOnly = next
+}
 const dex = useShlagedexStore()
 const finished = useDexFinishedStore()
 
-const doneCount = computed(() => finished.finished.length)
+/** Les compteurs des dossiers suivent l'étoile. */
+const scope = computed(() => starred.value ? finished.favorites : dex.shlagemons)
+const doneCount = computed(() => scope.value.filter(m => m.finished).length)
 const options = computed(() => [
   {
     value: 'open' as const,
     icon: 'i-carbon:in-progress',
     label: t('components.shlagemon.FinishedFilter.open'),
-    count: dex.shlagemons.length - doneCount.value,
+    count: scope.value.length - doneCount.value,
   },
   {
     value: 'done' as const,
@@ -39,16 +67,10 @@ const options = computed(() => [
     count: doneCount.value,
   },
   {
-    value: 'fav' as const,
-    icon: 'i-carbon:star-filled text-amber-500',
-    label: t('components.shlagemon.FinishedFilter.fav'),
-    count: finished.favorites.length,
-  },
-  {
     value: 'all' as const,
     icon: 'i-carbon:grid',
     label: t('components.shlagemon.FinishedFilter.all'),
-    count: dex.shlagemons.length,
+    count: scope.value.length,
   },
 ])
 </script>
@@ -84,6 +106,18 @@ const options = computed(() => [
         />
       </button>
     </div>
+    <button
+      v-tooltip.bottom="`${t('components.shlagemon.FinishedFilter.fav')} · ${finished.favorites.length}`"
+      type="button"
+      :aria-pressed="starred"
+      :aria-label="`${t('components.shlagemon.FinishedFilter.fav')} ${finished.favorites.length}`"
+      class="star-toggle h-9 min-w-9 flex shrink-0 items-center justify-center gap-1 border rounded-lg px-2 text-xs font-semibold transition-colors"
+      :class="starred ? 'border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'"
+      @click="toggleStar"
+    >
+      <span :class="starred ? 'i-carbon:star-filled' : 'i-carbon:star'" class="text-base text-amber-500" aria-hidden="true" />
+      <span class="tabular-nums opacity-70">{{ finished.favorites.length }}</span>
+    </button>
     <button
       v-if="props.manage"
       v-tooltip="t('components.shlagemon.FinishedFilter.manage')"
