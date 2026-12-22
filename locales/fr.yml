@@ -1062,6 +1062,17 @@ components:
       count: '{n} Shlagémon possible | {n} Shlagémons possibles'
       discovered: '{n} découverts sur {total}'
       note: Les légendaires ne sortent pas des œufs.
+    MergeModal:
+      title: Fusionner ?
+      counter: '{current} sur {total}'
+      owned: Cet œuf contient un {name}, que tu as déjà.
+      rarity: Rareté
+      level: Niveau
+      xpReset: La fusion remet l'XP du niveau à zéro.
+      maxRarity: Ta rareté est déjà au maximum. Ton niveau ne bouge pas, tu peux juste gagner un meilleur tirage ou un shiny.
+      yes: Fusionner
+      later: Laisser en attente
+      laterNote: L'œuf reste prêt dans l'incubateur et garde sa place.
   inventory:
     EvolutionItemModal:
       title: Utiliser {name}

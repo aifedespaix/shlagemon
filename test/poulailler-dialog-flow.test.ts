@@ -31,6 +31,7 @@ const mockEggStore = {
   incubator: [] as any[],
   startIncubation: vi.fn(),
   hatchEgg: vi.fn(),
+  mergeTarget: vi.fn(() => null),
   isReady: vi.fn(() => false),
   now: Date.now(),
 }
@@ -48,6 +49,7 @@ vi.mock('../src/stores/eggBox', () => ({
 vi.mock('../src/stores/eggMonsModal', () => ({
   useEggMonsModalStore: () => ({
     open: vi.fn(),
+    mons: [],
   }),
 }))
 
@@ -103,6 +105,7 @@ const globalStubs = {
   UiModal: { template: '<div><slot /></div>' },
   EggHatchModal: { template: '<div />' },
   EggMonsModal: { template: '<div />' },
+  EggMergeModal: { template: '<div />' },
   CharacterImage: { template: '<div />' },
   UiTypingText: {
     props: ['text'],

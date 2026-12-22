@@ -9,9 +9,9 @@ import { hasShiny } from '~/utils/shiny'
  * Fiche ouverte en touchant un Shlagémon pendant un combat, même structure que
  * `Detail` (sous-composants partagés) mais sans action qui perturberait le
  * combat. Le Shlagémon du joueur (`own`) montre tout : PV en direct, XP, stats,
- * évolution, objet, historique. Un adversaire montre ce qui aide à choisir quoi
+ * lignée, évolution, objet, historique. Un adversaire montre ce qui aide à choisir quoi
  * jouer (types, PV en direct, stats) et si l'espèce est déjà dans le Shlagédex ;
- * XP, évolution, objet, historique et implants lui sont cachés.
+ * XP, lignée, évolution, objet, historique et implants lui sont cachés.
  */
 const props = defineProps<{
   mon: DexShlagemon
@@ -98,6 +98,7 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
 
         <ShlagemonDetailStatBars :mon="mon" :show-implants="own" />
         <template v-if="own">
+          <ShlagemonDetailLineage :mon="mon" />
           <ShlagemonDetailEvolution :mon="mon" />
           <ShlagemonDetailHeldItem :mon="mon" />
           <ShlagemonDetailHistory :mon="mon" />

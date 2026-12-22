@@ -41,3 +41,23 @@ describe('egg store notifications', () => {
     expect(toast.success).toHaveBeenCalledWith('stores.egg.toast.readyMultiple:2', expect.objectContaining({ category: 'breeding', level: 2 }))
   })
 })
+
+describe('egg store merge confirmation', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('reports the owned Shlagémon an egg would merge into, and keeps the egg', () => {
+    const store = useEggStore()
+    const dex = useShlagedexStore()
+    readyEgg(store)
+    const egg = store.incubator[0]
+    expect(store.mergeTarget(egg.id)).toBeNull()
+    dex.shlagemons.push({
+      id: 'x',
+      base: store.hatchBase(egg),
+    } as any)
+    expect(store.mergeTarget(egg.id)?.id).toBe('x')
+    expect(store.incubator).toHaveLength(1)
+  })
+})
