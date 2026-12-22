@@ -254,7 +254,7 @@ function pickLevel(n: PcGameLevel) {
           class="h-12 flex items-center justify-center gap-2 border-2 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
           :class="(m === 'flag') === flagMode
             ? 'border-blue-700 bg-blue-700 text-white'
-            : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100'"
+            : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600'"
           @click="flagMode = m === 'flag'"
         >
           <span :class="m === 'flag' ? 'i-mdi:flag' : 'i-mdi:hand-pointing-up'" class="h-5 w-5" aria-hidden="true" />

@@ -254,7 +254,7 @@ const help = computed(() => [1, 2, 3].map(n => t(`components.pc.Ricochet.help.${
             class="h-11 flex items-center justify-center gap-2 border-2 rounded-lg px-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-500"
             :class="selected === i
               ? 'border-blue-700 bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100'
-              : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100'"
+              : 'border-gray-300 bg-white text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600'"
             :aria-label="t('components.pc.Ricochet.robot', { n: i + 1, target: i === 0 ? t('components.pc.Ricochet.main') : '' })"
             @click="select(i)"
           >
