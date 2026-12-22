@@ -52,6 +52,7 @@ fr:
   evolveProgress: 'Niveau {level} / {target}'
   evolveReady: Prêt à évoluer
   heldItem: Objet tenu
+  changeItem: Changer
   noItem: Aucun objet équipé
   equip: Équiper
   history: Historique
@@ -124,6 +125,7 @@ en:
   evolveProgress: 'Level {level} / {target}'
   evolveReady: Ready to evolve
   heldItem: Held item
+  changeItem: Swap
   noItem: No item equipped
   equip: Equip
   history: History

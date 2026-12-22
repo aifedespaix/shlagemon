@@ -1,0 +1,12 @@
+fr:
+  title: Petit racket entre potes ?
+  text: '{from} porte déjà « {item} ». On le lui arrache pour le refiler à {to} ?'
+  replaced: '{to} rangera « {item} » dans le sac.'
+  confirm: Racketter
+  cancel: Laisse tomber
+en:
+  title: A friendly shakedown?
+  text: '{from} is already wearing “{item}”. Rip it off and hand it to {to}?'
+  replaced: '{to} will put “{item}” back in the bag.'
+  confirm: Shake down
+  cancel: Forget it

@@ -1,29 +1,43 @@
 <script setup lang="ts">
+import { keepBestTiers } from '~/composables/useWornItems'
+
+/** Choix de l'objet à faire porter : libres et déjà portés (avec la bouille du porteur). */
 const store = useWearableEquipModalStore()
+const filter = useInventoryFilterStore()
 const { t } = useI18n()
+
+const bestOptions = computed(() => keepBestTiers(store.options))
+const hiddenCount = computed(() => store.options.length - bestOptions.value.length)
+const bestToggle = useBestOnlyToggle(() => bestOptions.value.length)
+const visible = computed(() => filter.bestOnly ? bestOptions.value : store.options)
 </script>
 
 <template>
   <UiModal v-model="store.isVisible" :title="t('components.shlagemon.WearableEquipModal.title')">
-    <div class="flex flex-col items-center gap-2">
-      <div v-if="store.options.length" class="tiny-scrollbar w-full flex flex-col gap-2 overflow-auto p-1">
+    <div class="flex flex-col gap-2">
+      <UiToggleBar v-if="hiddenCount" :options="[bestToggle]" @toggle="filter.bestOnly = !filter.bestOnly" />
+      <div v-if="visible.length" class="w-full flex flex-col gap-2 p-1">
         <UiListItem
-          v-for="o in store.options"
-          :key="o.item.id"
+          v-for="o in visible"
+          :key="o.key"
           as="button"
-          class="items-center justify-between"
-          :disabled="o.qty <= 0"
-          @click="store.equip(o.item.id)"
+          class="items-center justify-between gap-2 text-left"
+          @click="store.equip(o.item.id, o.holder?.id)"
         >
           <template #left>
-            <div class="flex items-center gap-2">
-              <div v-if="o.item.icon" class="h-6 w-6" :class="[o.item.icon, o.item.iconClass]" />
-              <img v-else-if="o.item.image" loading="lazy" decoding="async" :src="o.item.image" :alt="t(o.item.name)" class="h-6 w-6 object-contain">
-              <span>{{ t(o.item.name) }}</span>
+            <div class="relative h-10 w-10 flex shrink-0 items-center justify-center rounded-lg bg-slate-100 p-1.5 dark:bg-white/5">
+              <ItemVisual :item="o.item" :alt="t(o.item.name)" class="h-full w-full" />
+              <InventoryHolderBadge v-if="o.holder" :mon="o.holder" />
             </div>
           </template>
+          <div class="min-w-0 flex flex-1 flex-col leading-tight">
+            <span class="truncate font-semibold">{{ t(o.item.name) }}</span>
+            <span v-if="o.holder" class="truncate text-xs text-gray-500 dark:text-gray-400">
+              {{ t('components.inventory.ItemCard.wornBy', { name: t(o.holder.base.name) }) }}
+            </span>
+          </div>
           <template #right>
-            <span class="text-xs font-bold">x<UiNum :value="o.qty" /></span>
+            <span v-if="!o.holder && o.qty > 1" class="text-xs font-bold">×<UiNum :value="o.qty" /></span>
           </template>
         </UiListItem>
       </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Item } from '~/type/item'
+import type { DexShlagemon } from '~/type/shlagemon'
 import { storeToRefs } from 'pinia'
 import UiButton from '~/components/ui/Button.vue'
 import UiKbd from '~/components/ui/Kbd.vue'
@@ -18,10 +19,13 @@ const props = withDefaults(defineProps<{
   actionDisabled?: boolean
   /** Présentation : ligne ou tuile (comme le Shlagédex). */
   layout?: 'list' | 'grid'
+  /** Porteur de cet exemplaire : la carte montre sa bouille et propose le transfert. */
+  holder?: DexShlagemon
 }>(), { layout: 'list' })
 const emit = defineEmits<{
   (e: 'use'): void
   (e: 'sell'): void
+  (e: 'unequip'): void
 }>()
 const { t } = useI18n()
 
@@ -48,8 +52,11 @@ const showCooldown = computed(() => isBattleItem.value && battleCooldown.isActiv
 // Effet visuel si ball (teinte)
 
 // Description courte sous le nom (ligne de la liste)
-const blurb = computed(() =>
-  t(props.item.description, props.item.descriptionParams),
+const blurb = computed(() => props.holder
+  ? t('components.inventory.ItemCard.wornBy', {
+      name: t(props.holder.base.name),
+    })
+  : t(props.item.description, props.item.descriptionParams),
 )
 
 // Infos pour la modale détaillée
@@ -62,6 +69,8 @@ const details = computed(() =>
 
 // Libellé du bouton d'action selon le type d'item
 const actionLabel = computed(() => {
+  if (props.holder)
+    return t('components.inventory.ItemCard.action.transfer')
   if (isBox.value)
     return t('components.inventory.ItemCard.action.open')
   if ('catchBonus' in props.item || props.item.wearable || isKingPotion.value) {
@@ -87,6 +96,11 @@ function openShortcutModal() {
 function useFromModal() {
   showInfo.value = false
   emit('use')
+}
+
+function unequipFromModal() {
+  showInfo.value = false
+  emit('unequip')
 }
 
 // Affiche la modale d'info, marque comme "vu"
@@ -118,8 +132,9 @@ watch(showInfo, (val) => {
     @click="onCardClick"
   >
     <template #left>
-      <div class="mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-1.5 dark:bg-white/5">
+      <div class="relative mr-1 h-12 w-12 flex flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 p-1.5 dark:bg-white/5">
         <ItemVisual :item="props.item" :alt="t(props.item.name)" class="h-full w-full" />
+        <InventoryHolderBadge v-if="props.holder" :mon="props.holder" />
       </div>
     </template>
 
@@ -189,6 +204,7 @@ watch(showInfo, (val) => {
         v-if="qty > 1"
         class="pointer-events-none absolute left-1 top-1 border border-gray-300 rounded-md bg-white px-1.5 text-[11px] font-extrabold leading-4 tabular-nums dark:border-gray-700 dark:bg-gray-900"
       >×<UiNum :value="qty" /></span>
+      <InventoryHolderBadge v-if="props.holder" :mon="props.holder" />
     </div>
     <span class="truncate text-sm font-semibold leading-tight">{{ t(props.item.name) }}</span>
     <UiButton
@@ -220,6 +236,9 @@ watch(showInfo, (val) => {
       <p class="text-center text-sm">
         {{ details }}
       </p>
+      <p v-if="props.holder" class="text-center text-xs font-semibold">
+        {{ blurb }}
+      </p>
       <UiButton
         v-if="!isEgg"
         class="flex items-center gap-1 text-xs"
@@ -229,6 +248,9 @@ watch(showInfo, (val) => {
       >
         <div i-carbon-play inline-block />
         {{ actionLabel }}
+      </UiButton>
+      <UiButton v-if="props.holder" variant="outline" tone="neutral" size="sm" class="text-xs" @click.stop="unequipFromModal">
+        {{ t('components.inventory.ItemCard.action.unequip') }}
       </UiButton>
     </div>
   </UiModal>

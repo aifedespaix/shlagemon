@@ -1078,7 +1078,10 @@ components:
         equipped: Equipped
         equip: Equip
         use: Use
+        transfer: Hand over
+        unequip: Back to the bag
       shortcutTooltip: Set a keyboard shortcut for this item.
+      wornBy: Worn by {name}
     ItemShortcutModal:
       title: Assign a keyboard shortcut for this item
       pressKey: Press a key to assign the shortcut
@@ -1102,6 +1105,12 @@ components:
       level: Level {lvl}
       back: Not this one
       use: Use
+    ItemTransferModal:
+      title: A friendly shakedown?
+      text: '{from} is already wearing “{item}”. Rip it off and hand it to {to}?'
+      replaced: '{to} will put “{item}” back in the bag.'
+      confirm: Shake down
+      cancel: Forget it
   layout:
     GameGrid:
       inventory: Inventory
@@ -1398,6 +1407,10 @@ components:
       clearSearch: Clear search
       dimOn: Unusable items greyed out (click to stop greying them)
       dimOff: Unusable items not greyed out (click to grey them)
+      bestOnly: Cream
+      bestOnlyHint: 'Cream of the crud: only the beefiest item of each family'
+      showWorn: Worn
+      showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
     PlayerInfos:
@@ -2042,13 +2055,13 @@ components:
       dialog:
         restart:
           ask: Start over
-          text: 'Back to the first opponent, and everyone gets up. Your progress is lost. Sure?'
-          no: 'No, keep going'
-          yes: 'Yes, from the start'
+          text: Back to the first opponent, and everyone gets up. Your progress is lost. Sure?
+          no: No, keep going
+          yes: Yes, from the start
         intro:
           step1: 'You finished the climb, so I can tell you: shiny was never a gift. That sparkle is a disease from space. And it caught me this morning.'
           step2: "Look at me, I'm glowing. I infected the whole Shlagedex in my vats: every species, shiny, level 200, rarity 200. And me, at the end of the line."
-          step3: 'They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, I heal the survivors and you may drink three healing potions again. Show me you can hold.'
+          step3: They come one at a time. Switch Shlagemon whenever you like, but whoever falls stays down until the end. Every twenty-five, I heal the survivors and you may drink three healing potions again. Show me you can hold.
           start: Start the fight
           next: Next
         victory:
@@ -2058,8 +2071,8 @@ components:
           next: Continue
           end: Leave the arena
         defeat:
-          step1: 'They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.'
-          step2: 'Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.'
+          step1: They floored you. I am sending you back to the last checkpoint, with the Shlagemon that were still standing back then.
+          step2: Raise your rarities, bring reinforcements, and come back. If it is hopeless, I can also start over from the first one.
           next: Continue
           retry: I'll be back
     RestHome:
@@ -2392,6 +2405,7 @@ components:
       lastOne: This is your last Shlagémon, it can't be released.
       genes: Roll
       genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
+      changeItem: Swap
     DexInfo:
       hp: HP
       attack: Attack
@@ -2526,7 +2540,7 @@ components:
       multiOn: Multi-EXP
       multiOff: Remove from Multi-EXP
       keepGoing: Keep swiping
-      release: Release
+      armed: Ready
       toastFinished: '{name} moved to Finished'
       toastReopened: '{name} is back in progress'
       toastMultiOn: '{name} joined the Multi-EXP'
@@ -2658,6 +2672,11 @@ components:
         missing: You don't have the {item}
         disabled: Evolution is disabled for this Shlagémon
         locked: Items can't be used right now
+      UseItem:
+        title: Use an item
+        hint: Potions and gizmos from the bag
+        empty: Nothing useful in the bag.
+        open: Rummage
     FatigueBar:
       label: Fatigue
       level: Fatigue {n}%
@@ -2675,6 +2694,35 @@ components:
       continue: Continue
       skip: Skip
       reduced: Reduced motion
+    UseItemModal:
+      title: What shall we do to {name}?
+      group:
+        heal: Patching up
+        boost: Doping
+        change: Transformation
+        shady: Shady stuff
+      action:
+        drink: Make them drink
+        use: Use
+        evolve: Evolve
+      note:
+        team: Benefits the whole team
+        merge: 'You already own {to}: they will merge'
+      reason:
+        fullHp: Already in great shape
+        knockedOut: Knocked out by the final boss
+        cooldown: Battle potions are recharging
+        arena: No effect in the arena
+        mainOnly: Only works on your main one
+        noEvolution: Evolution disabled on their sheet
+        elixirDone: Already reeks of elixir
+        slip: Would not work on them
+        locked: Bag locked for now
+        trainer: Not during a trainer battle
+        noHeal: No heals left until the next checkpoint
+      confirmText: Do this to {name}?
+      confirm: Off we go
+      cancel: Not now
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -4349,14 +4397,6 @@ components:
       farmTitle: You are {missing} Pure Schlags short of a Master. Go farm in space!
       farmHint: During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).
       farmGo: Go farm
-    Switches:
-      auto: Auto shooter
-      autoShort: Auto
-      autoOn: +{n} / min
-      autoOff: Stopped
-      fights: Fights
-      fightsOn: On
-      fightsOff: Off
     UltraScene:
       back: Expedition over…
       alarm: ⚠ Anomaly detected
@@ -4418,6 +4458,13 @@ components:
           name: Critical
           hint: Chance and power of a critical hit.
     Cockpit:
+      auto: Auto shooter
+      autoShort: Auto
+      autoOn: '+{n} / min'
+      autoOff: Stopped
+      fights: Fights
+      fightsOn: On
+      fightsOff: Off
       purse: '{n} pure Schlags'
       upgrade: Upgrade
       upgradeLabel: Upgrade the cannon, level {n} of {max}

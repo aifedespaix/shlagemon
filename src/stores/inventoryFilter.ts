@@ -13,6 +13,11 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
   /** Griser les objets inutilisables (sinon ils restent cliquables, seule l'action est bloquée). */
   const dimUnusable = useLocalStorage('inventoryDimUnusable', true)
 
+  /** « La crème de la crasse » : seulement l'objet le plus costaud de chaque famille (inventaire et choix d'un objet). */
+  const bestOnly = useLocalStorage('inventoryBestOnly', false)
+  /** Montrer aussi le matos porté par un Shlagémon. */
+  const showWorn = useLocalStorage('inventoryShowWorn', true)
+
   const ascendingSorts: InventorySort[] = ['name', 'type']
   const { setHydrating } = useSortDirectionDefault(sortBy, sortAsc, ascendingSorts)
 
@@ -30,6 +35,8 @@ export const useInventoryFilterStore = defineStore('inventoryFilter', () => {
     category,
     view,
     dimUnusable,
+    bestOnly,
+    showWorn,
     reset,
     setHydrating,
   }

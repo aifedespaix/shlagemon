@@ -1,14 +1,20 @@
 fr:
+  wornBy: 'Porté par {name}'
   action:
     open: Ouvrir
     equipped: Équipé
     equip: Équiper
+    transfer: Transférer
+    unequip: Remettre au sac
     use: Utiliser
   shortcutTooltip: Définir un raccourci clavier pour cet objet.
 en:
+  wornBy: 'Worn by {name}'
   action:
     open: Open
     equipped: Equipped
     equip: Equip
+    transfer: Hand over
+    unequip: Back to the bag
     use: Use
   shortcutTooltip: Set a keyboard shortcut for this item.

@@ -1,5 +1,7 @@
+import type { OwnedEntry } from '~/composables/useWornItems'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
+import { useWornItems } from '~/composables/useWornItems'
 import { allItems } from '~/data/items'
 
 export const useWearableEquipModalStore = defineStore('wearableEquipModal', () => {
@@ -8,25 +10,25 @@ export const useWearableEquipModalStore = defineStore('wearableEquipModal', () =
   const { isVisible, open: openModal, close } = createModalStore()
   const currentMon = ref<DexShlagemon | null>(null)
   const inventory = useInventoryStore()
-  const equipment = useEquipmentStore()
-  const usage = useItemUsageStore()
+  const worn = useWornItems()
 
-  const options = computed(() =>
-    allItems
+  /** Objets libres, puis ceux portés par un autre Shlagémon. */
+  const options = computed<OwnedEntry[]>(() => [
+    ...allItems
       .filter(i => i.wearable && (inventory.items[i.id] || 0) > 0)
-      .map(i => ({ item: i, qty: inventory.items[i.id] || 0 })),
-  )
+      .map(i => ({ key: i.id, item: i, qty: inventory.items[i.id] || 0 })),
+    ...worn.value.filter(e => e.holder?.id !== currentMon.value?.id),
+  ])
 
   function open(mon: DexShlagemon) {
     currentMon.value = mon
     openModal()
   }
 
-  function equip(itemId: string) {
+  function equip(itemId: string, fromId?: string) {
     if (!currentMon.value)
       return
-    equipment.equip(currentMon.value.id, itemId)
-    usage.markUsed(itemId)
+    useItemTransferStore().request(itemId, currentMon.value.id, fromId)
     close()
   }
 

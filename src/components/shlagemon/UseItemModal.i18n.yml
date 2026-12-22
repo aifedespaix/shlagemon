@@ -1,0 +1,58 @@
+fr:
+  title: On fait quoi à {name} ?
+  group:
+    heal: Rafistolage
+    boost: Dopage
+    change: Métamorphose
+    shady: Trucs louches
+  action:
+    drink: Faire boire
+    use: Utiliser
+    evolve: Faire évoluer
+  note:
+    team: Profite à toute l'équipe
+    merge: 'Tu as déjà {to} : ils fusionneront'
+  reason:
+    fullHp: Déjà en pleine forme
+    knockedOut: K.O. face au boss final
+    noHeal: Plus de soin avant le prochain point de sauvegarde
+    cooldown: Les potions de combat rechargent
+    arena: Sans effet en arène
+    mainOnly: Ne profite qu'au principal
+    noEvolution: Évolution désactivée sur sa fiche
+    elixirDone: Il pue déjà l'élixir
+    slip: Ne marcherait pas sur lui
+    locked: Sac verrouillé pour le moment
+    trainer: Pas pendant un combat de dresseur
+  confirmText: Infliger ça à {name} ?
+  confirm: Allez, hop
+  cancel: Pas maintenant
+en:
+  title: What shall we do to {name}?
+  group:
+    heal: Patching up
+    boost: Doping
+    change: Transformation
+    shady: Shady stuff
+  action:
+    drink: Make them drink
+    use: Use
+    evolve: Evolve
+  note:
+    team: Benefits the whole team
+    merge: 'You already own {to}: they will merge'
+  reason:
+    fullHp: Already in great shape
+    knockedOut: Knocked out by the final boss
+    noHeal: No heals left until the next checkpoint
+    cooldown: Battle potions are recharging
+    arena: No effect in the arena
+    mainOnly: Only works on your main one
+    noEvolution: Evolution disabled on their sheet
+    elixirDone: Already reeks of elixir
+    slip: Would not work on them
+    locked: Bag locked for now
+    trainer: Not during a trainer battle
+  confirmText: Do this to {name}?
+  confirm: Off we go
+  cancel: Not now

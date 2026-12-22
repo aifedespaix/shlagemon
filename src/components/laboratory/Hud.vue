@@ -314,7 +314,7 @@ defineExpose({ updateAim })
 .hud {
   container-type: inline-size;
 }
-/* Écran étroit : la recherche passe sous les boutons du haut. Écran large : entre les deux groupes. */
+/* Écran étroit : la recherche passe sous les boutons du haut. Écran large : à leur hauteur, au centre. */
 .hud-top {
   padding-top: calc(max(0.5rem, env(safe-area-inset-top)) + 3.5rem);
 }
@@ -326,10 +326,12 @@ defineExpose({ updateAim })
     0 1px 4px rgb(2 6 23),
     0 0 2px rgb(2 6 23);
 }
-@container (min-width: 68rem) {
+@container (min-width: 44rem) {
   .hud-top {
     padding-top: max(1rem, env(safe-area-inset-top));
   }
+}
+@container (min-width: 92rem) {
   /* Le tableau de bord n'occupe que le centre : le combo descend dans le coin. */
   .hud-combo {
     bottom: 1.25rem;

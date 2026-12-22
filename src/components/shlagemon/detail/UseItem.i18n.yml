@@ -1,0 +1,10 @@
+fr:
+  title: Utiliser un objet
+  hint: Potions et bidouilles du sac
+  empty: Rien d'utile dans le sac.
+  open: Fouiller le sac
+en:
+  title: Use an item
+  hint: Potions and gizmos from the bag
+  empty: Nothing useful in the bag.
+  open: Rummage

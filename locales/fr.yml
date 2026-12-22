@@ -1085,7 +1085,10 @@ components:
         equipped: Équipé
         equip: Équiper
         use: Utiliser
+        transfer: Transférer
+        unequip: Remettre au sac
       shortcutTooltip: Définir un raccourci clavier pour cet objet.
+      wornBy: Porté par {name}
     ItemShortcutModal:
       title: Assigner un raccourci clavier pour cet objet
       pressKey: Appuyez sur une touche pour assigner le raccourci clavier
@@ -1109,6 +1112,12 @@ components:
       level: Niveau {lvl}
       back: Pas lui
       use: Utiliser
+    ItemTransferModal:
+      title: Petit racket entre potes ?
+      text: '{from} porte déjà « {item} ». On le lui arrache pour le refiler à {to} ?'
+      replaced: '{to} rangera « {item} » dans le sac.'
+      confirm: Racketter
+      cancel: Laisse tomber
   layout:
     GameGrid:
       inventory: Inventaire
@@ -1405,6 +1414,10 @@ components:
       clearSearch: Effacer la recherche
       dimOn: Objets inutilisables grisés (cliquer pour ne plus les griser)
       dimOff: Objets inutilisables non grisés (cliquer pour les griser)
+      bestOnly: La crème
+      bestOnlyHint: 'La crème de la crasse : seulement le plus costaud de chaque famille'
+      showWorn: Porté
+      showWornHint: Montrer le matos déjà porté
     MiniGame:
       exit: Quitter
     PlayerInfos:
@@ -2050,12 +2063,12 @@ components:
         restart:
           ask: Tout recommencer
           text: On reprend au premier adversaire et tout ton monde se relève. Tu perds ta progression. Sûr ?
-          no: 'Non, je continue'
-          yes: 'Oui, depuis le début'
+          no: Non, je continue
+          yes: Oui, depuis le début
         intro:
           step1: "Tu as fini la montée, alors je peux te le dire : le chromatique n'a jamais été un cadeau. Ce brillant, c'est la maladie de l'espace. Et elle m'a pris ce matin."
           step2: "Regarde-moi, je brille. J'ai contaminé tout le Shlagédex dans mes cuves : chaque espèce, chromatique, niveau 200, rareté 200. Et moi, au bout de la file."
-          step3: "Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, je soigne les survivants et tu as de nouveau droit à trois potions de soin. Montre-moi que tu tiens."
+          step3: Ils viendront un par un. Change de Shlagémon quand tu veux, mais celui qui tombe reste à terre jusqu'au bout. Tous les vingt-cinq, je soigne les survivants et tu as de nouveau droit à trois potions de soin. Montre-moi que tu tiens.
           start: Lancer le combat
           next: Suivant
         victory:
@@ -2065,8 +2078,8 @@ components:
           next: Continuer
           end: Quitter l'arène
         defeat:
-          step1: "Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là."
-          step2: 'Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.'
+          step1: Ils t'ont terrassé. Je te remets au dernier point de sauvegarde, avec les Shlagémons qui tenaient encore debout à ce moment-là.
+          step2: Monte tes raretés, ramène du renfort, et reviens. Si ça ne passe plus, je peux aussi tout reprendre depuis le premier.
           next: Continuer
           retry: Je reviendrai
     RestHome:
@@ -2399,6 +2412,7 @@ components:
       lastOne: C'est ton dernier Shlagémon, il ne peut pas être relâché.
       genes: Tirage
       genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
+      changeItem: Changer
     DexInfo:
       hp: PV
       attack: Attaque
@@ -2533,7 +2547,7 @@ components:
       multiOn: Multi-EXP
       multiOff: Retirer du Multi-EXP
       keepGoing: Continue de glisser
-      release: Relâche
+      armed: "Prêt, c'est bon"
       toastFinished: '{name} est rangé dans Terminés'
       toastReopened: '{name} est remis en cours'
       toastMultiOn: '{name} rejoint le Multi-EXP'
@@ -2665,6 +2679,11 @@ components:
         missing: Tu n'as pas l'objet {item}
         disabled: L'évolution est désactivée pour ce Shlagémon
         locked: Impossible d'utiliser un objet pour le moment
+      UseItem:
+        title: Utiliser un objet
+        hint: Potions et bidouilles du sac
+        empty: Rien d'utile dans le sac.
+        open: Fouiller le sac
     FatigueBar:
       label: Fatigue
       level: Fatigue {n} %
@@ -2682,6 +2701,35 @@ components:
       continue: Continuer
       skip: Passer
       reduced: Animations réduites
+    UseItemModal:
+      title: On fait quoi à {name} ?
+      group:
+        heal: Rafistolage
+        boost: Dopage
+        change: Métamorphose
+        shady: Trucs louches
+      action:
+        drink: Faire boire
+        use: Utiliser
+        evolve: Faire évoluer
+      note:
+        team: Profite à toute l'équipe
+        merge: 'Tu as déjà {to} : ils fusionneront'
+      reason:
+        fullHp: Déjà en pleine forme
+        knockedOut: K.O. face au boss final
+        cooldown: Les potions de combat rechargent
+        arena: Sans effet en arène
+        mainOnly: Ne profite qu'au principal
+        noEvolution: Évolution désactivée sur sa fiche
+        elixirDone: Il pue déjà l'élixir
+        slip: Ne marcherait pas sur lui
+        locked: Sac verrouillé pour le moment
+        trainer: Pas pendant un combat de dresseur
+        noHeal: Plus de soin avant le prochain point de sauvegarde
+      confirmText: Infliger ça à {name} ?
+      confirm: Allez, hop
+      cancel: Pas maintenant
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -4356,14 +4404,6 @@ components:
       farmTitle: Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l'espace !
       farmHint: En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).
       farmGo: Aller farmer
-    Switches:
-      auto: Tireur auto
-      autoShort: Auto
-      autoOn: +{n} / min
-      autoOff: Arrêté
-      fights: Combats
-      fightsOn: Activés
-      fightsOff: Coupés
     UltraScene:
       back: Expédition terminée…
       alarm: ⚠ Anomalie détectée
@@ -4425,6 +4465,13 @@ components:
           name: Critique
           hint: Chance et puissance d’un coup critique.
     Cockpit:
+      auto: Tireur auto
+      autoShort: Auto
+      autoOn: '+{n} / min'
+      autoOff: Arrêté
+      fights: Combats
+      fightsOn: Activés
+      fightsOff: Coupés
       purse: '{n} Schlags purs'
       upgrade: Améliorer
       upgradeLabel: Améliorer le canon, niveau {n} sur {max}

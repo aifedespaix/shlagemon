@@ -346,27 +346,28 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     highestLevel.value = 0
   }
 
-  function healActive(amount: number) {
-    if (!activeShlagemon.value)
+  /** Rend des PV à `target`, le principal par défaut. */
+  function healActive(amount: number, target: DexShlagemon | null = activeShlagemon.value) {
+    if (!target)
       return
-    const max = maxHp(activeShlagemon.value)
-    const healed = Math.min(max, activeShlagemon.value.hpCurrent + amount)
+    const max = maxHp(target)
+    const healed = Math.min(max, target.hpCurrent + amount)
     // Boss final : annoncer le soin avant de l'appliquer (voir stores/finalBoss).
-    useFinalBossStore().recordHeal(activeShlagemon.value.id, healed - activeShlagemon.value.hpCurrent)
-    activeShlagemon.value.hpCurrent = healed
+    useFinalBossStore().recordHeal(target.id, healed - target.hpCurrent)
+    target.hpCurrent = healed
   }
 
   /**
-   * Heal the active Shlagémon by a percentage of its maximum HP.
+   * Heal a Shlagémon (the active one by default) by a percentage of its maximum HP.
    *
    * @param percent - Percentage of max HP to restore.
+   * @param target - Shlagémon to heal.
    */
-  function healActivePercent(percent: number) {
-    if (!activeShlagemon.value || percent <= 0)
+  function healActivePercent(percent: number, target: DexShlagemon | null = activeShlagemon.value) {
+    if (!target || percent <= 0)
       return
-    const max = maxHp(activeShlagemon.value)
-    const amount = Math.max(1, Math.round((max * Math.min(percent, 100)) / 100))
-    healActive(amount)
+    const amount = Math.max(1, Math.round((maxHp(target) * Math.min(percent, 100)) / 100))
+    healActive(amount, target)
   }
 
   function removeEffect(id: number) {

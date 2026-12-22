@@ -43,6 +43,13 @@ export const useSlipItemStore = defineStore('slipItem', () => {
     return slipTargetReason(current.value.id as SlipEffectId, mon, ownedBases.value)
   }
 
+  /** Utilisation directe depuis la fiche, qui a déjà fait relire l'effet. */
+  function use(item: Item, mon: DexShlagemon) {
+    current.value = item
+    target.value = mon
+    return confirm()
+  }
+
   function confirm() {
     const item = current.value
     const mon = target.value
@@ -70,5 +77,6 @@ export const useSlipItemStore = defineStore('slipItem', () => {
     close,
     reasonFor,
     confirm,
+    use,
   }
 })

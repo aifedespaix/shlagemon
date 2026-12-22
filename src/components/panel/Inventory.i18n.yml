@@ -1,4 +1,8 @@
 fr:
+  bestOnly: La crème
+  bestOnlyHint: 'La crème de la crasse : seulement le plus costaud de chaque famille'
+  showWorn: Porté
+  showWornHint: Montrer le matos déjà porté
   search: Rechercher
   noResults: Aucun résultat
   clearSearch: Effacer la recherche
@@ -16,6 +20,10 @@ fr:
     battle: Combat
   equip: 'Vous avez équipé la {item}'
 en:
+  bestOnly: Cream
+  bestOnlyHint: 'Cream of the crud: only the beefiest item of each family'
+  showWorn: Worn
+  showWornHint: Show the gear being worn
   search: Search
   noResults: No results
   clearSearch: Clear search
