@@ -3903,6 +3903,23 @@ components:
       weightHint: Weight of the drawing in the save
     Viewer:
       current: This is the current wallpaper
+    SoundControl:
+      title: Sound manager
+      music: Music
+      sfx: Sound effects
+      off: Muted
+      mute:
+        music: Mute the music
+        sfx: Mute the sound effects
+      volume:
+        music: Music volume
+        sfx: Sound effects volume
+      warning:
+        title: Careful, your volume is low
+        low: The music is almost at zero, you won't hear a thing.
+        muted: The music is muted, you won't hear a thing.
+        settings: Settings
+        raise: Turn it up
   lootbox:
     Gift:
       rarity:

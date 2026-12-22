@@ -150,6 +150,12 @@ export const useMusicPlayerStore = defineStore('musicPlayer', () => {
     previous = undefined
   }
 
+  // The music switch of the sound settings must not restart a paused player.
+  watch(() => audio.isMusicEnabled, (enabled) => {
+    if (enabled && status.value === 'paused')
+      audio.pauseMusic()
+  })
+
   return {
     queue,
     index,
