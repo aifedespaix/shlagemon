@@ -357,6 +357,7 @@ declare module 'vue' {
     ShlagemonRarityGuide: typeof import('./components/shlagemon/RarityGuide.vue')['default']
     ShlagemonRarityInfo: typeof import('./components/shlagemon/RarityInfo.vue')['default']
     ShlagemonSelectModal: typeof import('./components/shlagemon/SelectModal.vue')['default']
+    ShlagemonShinyBadge: typeof import('./components/shlagemon/ShinyBadge.vue')['default']
     ShlagemonSilhouette: typeof import('./components/shlagemon/Silhouette.vue')['default']
     ShlagemonStateChips: typeof import('./components/shlagemon/StateChips.vue')['default']
     ShlagemonStats: typeof import('./components/shlagemon/Stats.vue')['default']

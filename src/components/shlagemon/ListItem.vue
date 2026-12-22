@@ -345,18 +345,8 @@ function onActivate() {
         :shiny="mon.isShiny" :ultra="mon.isUltra"
         class="inset-y-0.5 left-0 object-contain transition-opacity !absolute !h-[calc(100%-0.25rem)]"
       />
-      <span class="absolute left-1 top-2 flex items-center gap-1">
-        <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto" />
-        <span
-          v-if="mon.isShiny"
-          v-tooltip="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : ''"
-          class="pointer-events-none select-none text-sm drop-shadow"
-          :class="mon.isUltra ? '' : 'text-yellow-400'"
-          :aria-label="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
-        >
-          <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
-        </span>
-      </span>
+      <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute left-1 top-2" />
+      <ShlagemonShinyBadge :shiny="mon.isShiny" :ultra="mon.isUltra" class="absolute bottom-2 left-1" />
     </div>
     <div class="flex items-center gap-1">
       <div class="min-w-0 flex flex-1 flex-col gap-1 leading-tight">
@@ -456,14 +446,7 @@ function onActivate() {
             @click.stop
           />
         </span>
-        <span
-          v-if="mon.isShiny"
-          class="rounded-md bg-white px-0.5 text-sm leading-4 dark:bg-gray-900"
-          :class="mon.isUltra ? '' : 'text-yellow-500'"
-          :aria-label="mon.isUltra ? t('components.shlagemon.ListItem.ultra') : t('components.shlagemon.ListItem.shiny')"
-        >
-          <div class="i-carbon-star-filled" :class="mon.isUltra ? 'ultra-star' : ''" />
-        </span>
+        <ShlagemonShinyBadge :shiny="mon.isShiny" :ultra="mon.isUltra" />
       </div>
       <ShlagemonLineageDot :base-id="mon.base.id" class="pointer-events-auto absolute bottom-1 right-1" />
       <span
