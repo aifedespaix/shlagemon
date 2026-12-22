@@ -412,9 +412,6 @@ components:
       throw: Lancer
       land: Aspiration
       shake: Secousse {n}/3
-      stepThrow: Lancer
-      stepLand: Aspiré
-      stepShake: Secousses
       caught: Capturé !
       caughtSub: Ajouté au Shlagédex
       escaped: Il s'est échappé

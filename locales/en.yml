@@ -408,9 +408,6 @@ components:
       throw: Throw
       land: Absorbing
       shake: Shake {n}/3
-      stepThrow: Throw
-      stepLand: Absorbed
-      stepShake: Shakes
       caught: Caught!
       caughtSub: Added to the Shlagedex
       escaped: It escaped
