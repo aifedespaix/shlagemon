@@ -164,7 +164,7 @@ function onPick(mon: DexShlagemon) {
         {{ t('components.multiExp.Modal.locked') }}
       </p>
 
-      <section v-else class="min-h-0 flex flex-1 flex-col gap-2" :aria-label="t('components.multiExp.Modal.listTitle')">
+      <section v-else class="flex flex-1 flex-col gap-2" :aria-label="t('components.multiExp.Modal.listTitle')">
         <MultiExpBadges />
         <p class="text-sm">
           {{ t('components.multiExp.Modal.summary', { count: store.members.length, slots: store.slots, pool: store.poolPercent }) }}
@@ -211,7 +211,7 @@ function onPick(mon: DexShlagemon) {
         </ul>
         <ul
           v-if="store.members.length"
-          class="tiny-scrollbar min-h-24 flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
+          class="member-list tiny-scrollbar min-h-44 flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain pr-1"
           :aria-label="t('components.multiExp.Modal.listTitle')"
         >
           <li
@@ -358,6 +358,14 @@ function onPick(mon: DexShlagemon) {
 </template>
 
 <style scoped>
+/*
+ * La liste prend la place restante sans que ses lignes comptent dans la hauteur
+ * de la section : sur un petit écran, c'est la modale qui défile, au lieu que les
+ * boutons débordent par-dessus les objectifs.
+ */
+.member-list {
+  contain: size;
+}
 .hide-chip {
   display: inline-flex;
   align-items: center;
