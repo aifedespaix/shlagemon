@@ -3,6 +3,7 @@ import type { ExpeditionMission, ExpeditionMissionId, ExpeditionMode } from '~/u
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
 import { ultraChancePercent } from '~/utils/evolutionVariants'
 import { canDoResources, expeditionLevelGain, expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
@@ -128,6 +129,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       return null
     expeditions.value.splice(idx, 1)
     notified.delete(exp.id)
+    notifyAchievement({ type: 'tally', key: 'expedition' })
     const mission = expeditionMissions[exp.mission]
     const mode: ExpeditionMode = exp.mode ?? 'progress'
     const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch) * (mode === 'resources'

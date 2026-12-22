@@ -1,0 +1,72 @@
+fr:
+  button: 'Anomalie : règles et objectif'
+  title: L'anomalie
+  intro: La maladie de l'espace est tombée sur la région. Elle ne rend pas fort, elle rend fâché. Et elle ne repartira pas.
+  goal: Objectif
+  goalText: Monte tous les Shlagémons au niveau 200, rareté 200.
+  goalCount: '{n} / {total}'
+  rulesTitle: Ce qui change
+  caps:
+    title: Plafonds à 200
+    text: Niveau et rareté montent jusqu'à 200. Gagner de la rareté coûte cinq fois moins de niveaux qu'avant.
+  wild:
+    title: Sauvages déchaînés
+    text: Niveau 1 à 200, rareté 100 à 200, dans toutes les zones. Évolutions et légendaires sortent aussi.
+  capture:
+    title: Capture plus dure
+    text: Au-dessus du niveau 150, seule la Master Shlagéball capture, avec 25 % de chance au mieux.
+  shlagpur:
+    title: Schlags purs
+    text: Gagnés contre les Shlagémons de niveau 100 et plus, bien plus à la capture. Ils se dépensent au Laboratoire.
+  resistance:
+    title: La Résistance
+    text: Tous les dix Shlagémons à 200 / 200, un palier avec une boîte et un avantage. À suivre au Laboratoire.
+  extrasTitle: À surveiller
+  fach:
+    title: 'La Fach''Hour : {type}'
+    text: Ce type change chaque heure. Ses Shlagémons sortent plus souvent et rapportent deux fois plus de Schlags purs.
+  ambush:
+    title: Attaques surprises
+    text: Des dresseurs fâchés peuvent te tomber dessus. Tu peux fuir sans pénalité.
+  ultra:
+    title: Ultra shiny
+    text: Très rares, plus costauds, deux fois plus durs à capturer et cinq fois plus riches en Schlags purs.
+  replay: Revoir la vidéo
+  replayBusy: La vidéo se revoit une fois le combat terminé.
+  ok: Compris
+en:
+  button: 'Anomaly: rules and goal'
+  title: The anomaly
+  intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them angry. And it isn't going away.
+  goal: Goal
+  goalText: Raise every Shlagemon to level 200, rarity 200.
+  goalCount: '{n} / {total}'
+  rulesTitle: What changes
+  caps:
+    title: Caps at 200
+    text: Level and rarity go up to 200. Gaining rarity costs five times fewer levels than before.
+  wild:
+    title: Wild ones unleashed
+    text: Level 1 to 200, rarity 100 to 200, in every zone. Evolutions and legendaries show up too.
+  capture:
+    title: Harder captures
+    text: Above level 150, only the Master Shlageball can capture, with a 25% chance at best.
+  shlagpur:
+    title: Pure Schlags
+    text: Earned against Shlagemon of level 100 and up, far more when capturing. Spend them at the Laboratory.
+  resistance:
+    title: The Resistance
+    text: Every ten Shlagemon at 200 / 200 is a milestone with a box and a perk. Follow it at the Laboratory.
+  extrasTitle: Watch out for
+  fach:
+    title: 'Angry Hour: {type}'
+    text: This type changes every hour. Its Shlagemon show up more often and give twice the pure Schlags.
+  ambush:
+    title: Surprise attacks
+    text: Angry trainers may jump you. You can run away with no penalty.
+  ultra:
+    title: Ultra shiny
+    text: Very rare, tougher, twice as hard to capture and worth five times the pure Schlags.
+  replay: Watch the video again
+  replayBusy: You can watch the video again once the fight is over.
+  ok: Got it

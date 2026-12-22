@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 import { computed, reactive, ref } from 'vue'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { BREEDING_DURATION_MS, breedingCost } from '~/utils/breeding'
 import { travelAction } from '~/utils/notificationActions'
 import { findRootAncestorId } from '~/utils/shlagemon-ancestor'
@@ -221,6 +222,7 @@ export const useBreedingStore = defineStore('breeding', () => {
 
     const ancestorId = findRootAncestorId(job.parentId)
     eggBox.addBreedingEgg(ancestorId, job.type, job.rarity)
+    notifyAchievement({ type: 'tally', key: 'breed' })
 
     dex.setBusy(job.monId, false)
     delete state.byType[type]

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats } from '~/utils/dexFactory'
 import { DOJO_POINT_DURATION_MS, dojoCost } from '~/utils/dojo'
 import { travelAction } from '~/utils/notificationActions'
@@ -146,6 +147,7 @@ export const useDojoStore = defineStore('dojo', () => {
     }
     delete byMonId.value[monId]
     dex.setBusy(monId, false)
+    notifyAchievement({ type: 'tally', key: 'dojo' })
     toast.success(i18n.global.t('components.panel.Dojo.toast.collected'), { category: 'breeding', level: 0, pop: true })
     return true
   }

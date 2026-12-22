@@ -216,6 +216,7 @@ declare global {
   const useBackLayer: typeof import('./composables/useBackLayer').useBackLayer
   const useBackNavigation: typeof import('./composables/useBackNavigation').useBackNavigation
   const useBackNavigationStore: typeof import('./stores/backNavigation').useBackNavigationStore
+  const useBackdropClick: typeof import('./composables/useBackdropClick').useBackdropClick
   const useBadgeBoxStore: typeof import('./stores/badgeBox').useBadgeBoxStore
   const useBallShopStore: typeof import('./stores/ballShop').useBallShopStore
   const useBallStore: typeof import('./stores/ball').useBallStore
@@ -972,6 +973,7 @@ declare module 'vue' {
     readonly useBackLayer: UnwrapRef<typeof import('./composables/useBackLayer')['useBackLayer']>
     readonly useBackNavigation: UnwrapRef<typeof import('./composables/useBackNavigation')['useBackNavigation']>
     readonly useBackNavigationStore: UnwrapRef<typeof import('./stores/backNavigation')['useBackNavigationStore']>
+    readonly useBackdropClick: UnwrapRef<typeof import('./composables/useBackdropClick')['useBackdropClick']>
     readonly useBadgeBoxStore: UnwrapRef<typeof import('./stores/badgeBox')['useBadgeBoxStore']>
     readonly useBallShopStore: UnwrapRef<typeof import('./stores/ballShop')['useBallShopStore']>
     readonly useBallStore: UnwrapRef<typeof import('./stores/ball')['useBallStore']>

@@ -18,6 +18,8 @@
   --ach-cat-economy: #d99a1e;
   --ach-cat-zone: #0ea5a4;
   --ach-cat-king: #f97316;
+  --ach-cat-village: #a16207;
+  --ach-cat-pc: #6366f1;
   --ach-cat-misc: #ec4899;
 }
 .dark {
@@ -36,6 +38,8 @@
   --ach-cat-economy: #f0bb4a;
   --ach-cat-zone: #3fd0cf;
   --ach-cat-king: #ff9a4d;
+  --ach-cat-village: #d6a35c;
+  --ach-cat-pc: #a5b4fc;
   --ach-cat-misc: #f472b6;
 }
 .ach-medal {

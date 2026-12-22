@@ -2,6 +2,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { notifyAchievement } from '~/stores/achievements'
 import {
   addFatigue,
   exhaustionRemainingMs,
@@ -56,6 +57,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
    * remplaçant il reste « à bout de souffle » (dégâts ÷10), sans blocage.
    */
   function warnExhausted(mon: DexShlagemon) {
+    notifyAchievement({ type: 'tally', key: 'burnout' })
     const t = Date.now()
     const relief = dex.activeShlagemon?.id === mon.id
       ? dex.shlagemons
@@ -107,6 +109,8 @@ export const useFatigueStore = defineStore('fatigue', () => {
     const mon = dex.shlagemons.find(m => m.id === id)
     if (!mon || !canRest(mon))
       return false
+    if (fatigueOf(mon, Date.now()) > 0)
+      notifyAchievement({ type: 'rest-start', id })
     startRest(mon, Date.now())
     dex.setBusy(id, true)
     now.value = Date.now()
@@ -118,6 +122,11 @@ export const useFatigueStore = defineStore('fatigue', () => {
     const mon = dex.shlagemons.find(m => m.id === id)
     if (!mon || !mon.resting)
       return false
+    notifyAchievement({
+      type: 'rest-end',
+      id,
+      rested: isRested(mon, Date.now()),
+    })
     stopRest(mon, Date.now())
     dex.setBusy(id, false)
     now.value = Date.now()

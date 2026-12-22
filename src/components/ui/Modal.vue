@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useBackdropClick } from '~/composables/useBackdropClick'
+
 /**
  * Gabarit unique de toutes les modales du jeu (balise `<dialog>` native).
  *
@@ -67,10 +69,10 @@ onUnmounted(() => {
     dialog.close()
 })
 
-function onDialogClick(e: MouseEvent) {
-  if (props.closeOnOutsideClick && e.target === dialogRef.value)
+const backdrop = useBackdropClick(() => {
+  if (props.closeOnOutsideClick)
     close()
-}
+})
 
 let cancelClosing: (() => void) | null = null
 
@@ -179,7 +181,9 @@ function resetDrag() {
       :aria-labelledby="(attrs['aria-labelledby'] as string | undefined) ?? labelledBy"
       :autofocus="true"
       :tabindex="-1"
-      @click="onDialogClick"
+      @pointerdown="backdrop.pointerdown"
+      @pointerup="backdrop.pointerup"
+      @click="backdrop.click"
       @cancel="onCancel"
       @close="resetDrag(); emit('update:modelValue', false); emit('close')"
     >
