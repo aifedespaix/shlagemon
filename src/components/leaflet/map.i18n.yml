@@ -15,7 +15,7 @@ fr:
   lockKing: Bats le roi de « {zone} » pour l'ouvrir.
   lockLevel: Niveau {level} requis.
   lockZone: Ouvre d'abord « {zone} ».
-  lockLab: Pas encore accessible.
+  lockLab: 'Capture les {total} Shlagémons hors légendaires ({owned}/{total}).'
   toastLocked: '{zone} est verrouillée. {why}'
   ariaZone: '{name}. {n} sur {total} capturés'
   ariaLocked: '{name}. Verrouillée'
@@ -51,7 +51,7 @@ en:
   lockKing: Beat the king of "{zone}" to open it.
   lockLevel: Level {level} required.
   lockZone: Open "{zone}" first.
-  lockLab: Not available yet.
+  lockLab: 'Catch the {total} non-legendary Shlagemons ({owned}/{total}).'
   toastLocked: '{zone} is locked. {why}'
   ariaZone: '{name}. {n} of {total} captured'
   ariaLocked: '{name}. Locked'

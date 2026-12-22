@@ -14,6 +14,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { useLaboratoryStore } from '~/stores/laboratory'
 import { useZoneStore } from '~/stores/zone'
+import { LAB_UNLOCK_SPECIES } from '~/utils/labObjective'
 import { brandColor } from '~/utils/mapColors'
 import { zoneCondition } from '~/utils/zoneCondition'
 import { partialPath, pathLength } from '~/utils/zoneTravel'
@@ -109,7 +110,10 @@ onMounted(() => {
           zone: t(cond.zone.name),
         })
       case 'laboratory':
-        return t('components.leaflet.map.lockLab')
+        return t('components.leaflet.map.lockLab', {
+          owned: dex.shlagemons.filter(m => m.base.speciality !== 'legendary').length,
+          total: LAB_UNLOCK_SPECIES,
+        })
       default:
         return ''
     }

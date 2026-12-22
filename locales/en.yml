@@ -2564,8 +2564,18 @@ components:
       title: Missing Shlagemons
       none: You have already captured all accessible Shlagemons.
       legendaries: '{count} unknown legendary(ies)'
-      legendariesHint: Their names stay secret, only their types are revealed.
+      legendariesHint: They are met in the laboratory. Their names stay secret, only their types are revealed.
       wemHint: Psy egg (pairs game, ShlagMind)
+      back: Back to the list
+      labTitle: Open the laboratory
+      labHint: You need {total} Shlagemons in your Shlagedex, legendaries not counted. {n} to go.
+      pick: Tap a Shlagemon to learn how to get it.
+      way:
+        zone: To catch
+        evolve: By evolution
+        breed: By breeding
+        egg: From an egg
+        later: Later
     FinishToggle:
       finish: Mark as finished
       reopen: Put back in progress
@@ -2808,6 +2818,34 @@ components:
       confirmText: Do this to {name}?
       confirm: Off we go
       cancel: Not now
+    ObtainGuide:
+      best: Easiest way
+      go: Go to {zone}
+      sheet: Open {name}'s sheet
+      first: Get {name} first
+      zone:
+        title: Catch it in {zone}
+        open: It lives in the wild in this zone (levels {min} to {max}).
+        closed: Zone still closed (levels {min} to {max}). Beat the kings to reach it.
+      evolve:
+        title: Evolve {from} into {name}
+        level: '{from} evolves at level {level}.'
+        item: 'Use this item on {from}: {item}.'
+        haveItem: You already have this item in your inventory.
+        current: Your {from} is level {level}.
+        disabled: 'Evolution is turned off for {from}: turn it back on in its sheet.'
+        xpLocked: 'XP is locked for {from}: unlock it in its sheet.'
+        keep: '{from} will leave your Shlagedex when it evolves: you will have to get another one.'
+        missing: You need {from} first.
+      breed:
+        title: Breed {parent}
+        text: Breeding {parent} gives an egg of {name}. Breed in {centre}, then hatch it at the henhouse in {henhouse}.
+      egg:
+        title: 'Find it in: {egg}'
+        text: 'Win the mini-game to get a {egg}, then hatch it at the henhouse. The species is random: {name} is not guaranteed on the first one.'
+        noGame: 'No mini-game gives this egg: it can drop from chests. {name} is one of the possible species.'
+        stock: You already have {n} in stock.
+        pity: The 8th psy egg without Wem is guaranteed to give it.
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -2958,6 +2996,7 @@ components:
       leaveVillage: Back to {zone}
       closeMap: Close the map
       escape: Esc
+      labLocked: 'Laboratory closed: {owned}/{total}. See what is missing'
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map
@@ -3015,7 +3054,7 @@ components:
       lockKing: Beat the king of "{zone}" to open it.
       lockLevel: Level {level} required.
       lockZone: Open "{zone}" first.
-      lockLab: Not available yet.
+      lockLab: Catch the {total} non-legendary Shlagemons ({owned}/{total}).
       toastLocked: '{zone} is locked. {why}'
       ariaZone: '{name}. {n} of {total} captured'
       ariaLocked: '{name}. Locked'
@@ -4567,6 +4606,8 @@ components:
       surchargeReady: Ready
       surchargeLocked: Level 20
       paused: Paused
+    ObjectiveBar:
+      title: Goal, open the laboratory
   achievement:
     Item:
       claim: +{n}
@@ -5083,7 +5124,7 @@ components:
       disease: It is a disease from space.
       angry: '{n} angry'
       live: SHLAG TV · LIVE
-      ticker: 'ANGER ALERT: Boule''s bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
+      ticker: "ANGER ALERT: Boule's bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
       post:
         marine:
           name: Marine Lahaine

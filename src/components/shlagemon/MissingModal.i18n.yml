@@ -2,11 +2,29 @@ fr:
   title: Shlagémons manquants
   none: Tu as déjà capturé tous les Shlagémons accessibles.
   legendaries: '{count} légendaire(s) inconnu(s)'
-  legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
-  wemHint: Œuf psy (jeu des paires, ShlagMind)
+  legendariesHint: Ils se rencontrent dans le laboratoire. Leur nom reste secret, seuls leurs types sont révélés.
+  back: Retour à la liste
+  labTitle: Ouvrir le laboratoire
+  labHint: 'Il faut avoir {total} Shlagémons dans ton Shlagédex, légendaires non comptés. Il t''en manque {n}.'
+  pick: Touche un Shlagémon pour savoir comment l'obtenir.
+  way:
+    zone: À capturer
+    evolve: Par évolution
+    breed: Par élevage
+    egg: Dans un œuf
+    later: Plus tard
 en:
   title: Missing Shlagemons
   none: You have already captured all accessible Shlagemons.
   legendaries: '{count} unknown legendary(ies)'
-  legendariesHint: Their names stay secret, only their types are revealed.
-  wemHint: Psy egg (pairs game, ShlagMind)
+  legendariesHint: They are met in the laboratory. Their names stay secret, only their types are revealed.
+  back: Back to the list
+  labTitle: Open the laboratory
+  labHint: 'You need {total} Shlagemons in your Shlagedex, legendaries not counted. {n} to go.'
+  pick: Tap a Shlagemon to learn how to get it.
+  way:
+    zone: To catch
+    evolve: By evolution
+    breed: By breeding
+    egg: From an egg
+    later: Later

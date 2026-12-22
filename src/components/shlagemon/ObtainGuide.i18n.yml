@@ -1,0 +1,56 @@
+fr:
+  best: Le plus simple
+  go: Aller à {zone}
+  sheet: Voir la fiche de {name}
+  first: D'abord obtenir {name}
+  zone:
+    title: Capture-le à {zone}
+    open: Il vit à l'état sauvage dans cette zone (niveaux {min} à {max}).
+    closed: Zone encore fermée (niveaux {min} à {max}). Bats les rois pour l'atteindre.
+  evolve:
+    title: Fais évoluer {from} en {name}
+    level: '{from} évolue au niveau {level}.'
+    item: 'Utilise sur {from} l''objet : {item}.'
+    haveItem: Tu as déjà cet objet dans ton inventaire.
+    current: 'Ton {from} est au niveau {level}.'
+    disabled: 'L''évolution de {from} est désactivée : réactive-la sur sa fiche.'
+    xpLocked: 'L''XP de {from} est bloquée : débloque-la sur sa fiche.'
+    keep: '{from} disparaîtra de ton Shlagédex en évoluant : il faudra en reprendre un ensuite.'
+    missing: Il te faut d'abord {from}.
+  breed:
+    title: Fais reproduire {parent}
+    text: 'L''élevage de {parent} donne un œuf de {name}. Élevage à {centre}, puis éclosion au poulailler de {henhouse}.'
+  egg:
+    title: 'Trouve-le dans : {egg}'
+    text: 'Gagne au mini-jeu pour obtenir un {egg}, puis fais-le éclore au poulailler. L''espèce est tirée au sort : {name} n''est pas garanti au premier.'
+    noGame: 'Cet œuf ne se gagne pas en mini-jeu : il peut tomber des coffres. {name} est l''une des espèces possibles.'
+    stock: 'Tu en as déjà {n} en réserve.'
+    pity: Au 8ᵉ œuf psy sans Wem, il est garanti.
+en:
+  best: Easiest way
+  go: Go to {zone}
+  sheet: Open {name}'s sheet
+  first: Get {name} first
+  zone:
+    title: Catch it in {zone}
+    open: It lives in the wild in this zone (levels {min} to {max}).
+    closed: Zone still closed (levels {min} to {max}). Beat the kings to reach it.
+  evolve:
+    title: Evolve {from} into {name}
+    level: '{from} evolves at level {level}.'
+    item: 'Use this item on {from}: {item}.'
+    haveItem: You already have this item in your inventory.
+    current: 'Your {from} is level {level}.'
+    disabled: 'Evolution is turned off for {from}: turn it back on in its sheet.'
+    xpLocked: 'XP is locked for {from}: unlock it in its sheet.'
+    keep: '{from} will leave your Shlagedex when it evolves: you will have to get another one.'
+    missing: You need {from} first.
+  breed:
+    title: Breed {parent}
+    text: 'Breeding {parent} gives an egg of {name}. Breed in {centre}, then hatch it at the henhouse in {henhouse}.'
+  egg:
+    title: 'Find it in: {egg}'
+    text: 'Win the mini-game to get a {egg}, then hatch it at the henhouse. The species is random: {name} is not guaranteed on the first one.'
+    noGame: 'No mini-game gives this egg: it can drop from chests. {name} is one of the possible species.'
+    stock: 'You already have {n} in stock.'
+    pity: The 8th psy egg without Wem is guaranteed to give it.

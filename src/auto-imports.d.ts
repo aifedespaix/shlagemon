@@ -353,6 +353,7 @@ declare global {
   const useKingScouting: typeof import('./composables/useKingScouting').useKingScouting
   const useKingShortcutStore: typeof import('./stores/kingShortcut').useKingShortcutStore
   const useKnownShlagemon: typeof import('./composables/useKnownShlagemon').useKnownShlagemon
+  const useLabObjective: typeof import('./composables/useLabObjective').useLabObjective
   const useLaboratoryCombo: typeof import('./composables/useLaboratoryRun').useLaboratoryCombo
   const useLaboratoryExpeditionStore: typeof import('./stores/laboratoryExpedition').useLaboratoryExpeditionStore
   const useLaboratoryStore: typeof import('./stores/laboratory').useLaboratoryStore
@@ -1109,6 +1110,7 @@ declare module 'vue' {
     readonly useKingScouting: UnwrapRef<typeof import('./composables/useKingScouting')['useKingScouting']>
     readonly useKingShortcutStore: UnwrapRef<typeof import('./stores/kingShortcut')['useKingShortcutStore']>
     readonly useKnownShlagemon: UnwrapRef<typeof import('./composables/useKnownShlagemon')['useKnownShlagemon']>
+    readonly useLabObjective: UnwrapRef<typeof import('./composables/useLabObjective')['useLabObjective']>
     readonly useLaboratoryCombo: UnwrapRef<typeof import('./composables/useLaboratoryRun')['useLaboratoryCombo']>
     readonly useLaboratoryExpeditionStore: UnwrapRef<typeof import('./stores/laboratoryExpedition')['useLaboratoryExpeditionStore']>
     readonly useLaboratoryStore: UnwrapRef<typeof import('./stores/laboratory')['useLaboratoryStore']>

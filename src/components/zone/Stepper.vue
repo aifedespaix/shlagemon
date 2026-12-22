@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { laboratoryVillage } from '~/data/zones/villages/laboratory'
 import { toast } from '~/modules/toast'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 
@@ -17,6 +18,12 @@ const ui = useUIStore()
 const layout = useLayoutStore()
 const visit = useZoneVisitStore()
 const info = useZoneInfoStore()
+const lab = useLabObjective()
+const dexMissing = useDexMissingModalStore()
+const labLockedTip = computed(() => t('components.zone.Stepper.labLocked', {
+  owned: lab.owned.value,
+  total: lab.total,
+}))
 const { prev, next, busy, goPrev, goNext, villages, goVillage, leaveVillage } = useZoneStepper()
 const mapOpen = computed(() => layout.mapOpen)
 /**
@@ -50,6 +57,14 @@ const villageButtons = computed<VillageButton[]>(() => {
       }
     })
 })
+/** The laboratory still closed: its square is there, locked, to tell what it takes. */
+const labLocked = computed(() => {
+  const anchor = zone.current.type === 'village'
+    ? zone.current.attachedTo
+    : zone.current.id
+  return lab.locked.value && anchor === laboratoryVillage.attachedTo
+})
+
 const leftVillages = computed(() => villageButtons.value.filter(b => b.side === 'left'))
 const rightVillages = computed(() => villageButtons.value.filter(b => b.side === 'right'))
 
@@ -157,6 +172,19 @@ function toggleMap(): void {
       >
         <span :class="b.icon" class="block text-base" aria-hidden="true" />
       </button>
+      <button
+        v-if="labLocked"
+        v-tooltip="labLockedTip"
+        type="button"
+        class="zs-village zs-locked"
+        :class="{ 'zs-off': mapOpen }"
+        :aria-label="labLockedTip"
+        data-test="lab-locked"
+        @click="dexMissing.open()"
+      >
+        <span class="i-carbon:chemistry block text-base" aria-hidden="true" />
+        <span class="zs-lock i-carbon:locked" aria-hidden="true" />
+      </button>
       <slot name="left" />
     </div>
 
@@ -238,6 +266,19 @@ function toggleMap(): void {
     opacity 0.15s ease,
     transform 0.12s ease;
   -webkit-tap-highlight-color: transparent;
+}
+.zs-village.zs-locked {
+  position: relative;
+  color: inherit;
+  background: rgb(127 127 127 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.45);
+}
+.zs-lock {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  width: 0.8rem;
+  height: 0.8rem;
 }
 .zs-village:hover {
   background: rgb(5 150 105 / 0.28);

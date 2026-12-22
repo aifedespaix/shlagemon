@@ -2571,8 +2571,18 @@ components:
       title: Shlagémons manquants
       none: Tu as déjà capturé tous les Shlagémons accessibles.
       legendaries: '{count} légendaire(s) inconnu(s)'
-      legendariesHint: Leur nom reste secret, seuls leurs types sont révélés.
+      legendariesHint: Ils se rencontrent dans le laboratoire. Leur nom reste secret, seuls leurs types sont révélés.
       wemHint: Œuf psy (jeu des paires, ShlagMind)
+      back: Retour à la liste
+      labTitle: Ouvrir le laboratoire
+      labHint: Il faut avoir {total} Shlagémons dans ton Shlagédex, légendaires non comptés. Il t'en manque {n}.
+      pick: Touche un Shlagémon pour savoir comment l'obtenir.
+      way:
+        zone: À capturer
+        evolve: Par évolution
+        breed: Par élevage
+        egg: Dans un œuf
+        later: Plus tard
     FinishToggle:
       finish: Marquer terminé
       reopen: Remettre en cours
@@ -2815,6 +2825,34 @@ components:
       confirmText: Infliger ça à {name} ?
       confirm: Allez, hop
       cancel: Pas maintenant
+    ObtainGuide:
+      best: Le plus simple
+      go: Aller à {zone}
+      sheet: Voir la fiche de {name}
+      first: D'abord obtenir {name}
+      zone:
+        title: Capture-le à {zone}
+        open: Il vit à l'état sauvage dans cette zone (niveaux {min} à {max}).
+        closed: Zone encore fermée (niveaux {min} à {max}). Bats les rois pour l'atteindre.
+      evolve:
+        title: Fais évoluer {from} en {name}
+        level: '{from} évolue au niveau {level}.'
+        item: "Utilise sur {from} l'objet : {item}."
+        haveItem: Tu as déjà cet objet dans ton inventaire.
+        current: Ton {from} est au niveau {level}.
+        disabled: "L'évolution de {from} est désactivée : réactive-la sur sa fiche."
+        xpLocked: "L'XP de {from} est bloquée : débloque-la sur sa fiche."
+        keep: '{from} disparaîtra de ton Shlagédex en évoluant : il faudra en reprendre un ensuite.'
+        missing: Il te faut d'abord {from}.
+      breed:
+        title: Fais reproduire {parent}
+        text: L'élevage de {parent} donne un œuf de {name}. Élevage à {centre}, puis éclosion au poulailler de {henhouse}.
+      egg:
+        title: 'Trouve-le dans : {egg}'
+        text: "Gagne au mini-jeu pour obtenir un {egg}, puis fais-le éclore au poulailler. L'espèce est tirée au sort : {name} n'est pas garanti au premier."
+        noGame: "Cet œuf ne se gagne pas en mini-jeu : il peut tomber des coffres. {name} est l'une des espèces possibles."
+        stock: Tu en as déjà {n} en réserve.
+        pity: Au 8ᵉ œuf psy sans Wem, il est garanti.
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -2965,6 +3003,7 @@ components:
       leaveVillage: Retour à {zone}
       closeMap: Fermer la carte
       escape: Échap
+      labLocked: 'Laboratoire fermé : {owned}/{total}. Voir ce qui manque'
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage
@@ -3022,7 +3061,7 @@ components:
       lockKing: Bats le roi de « {zone} » pour l'ouvrir.
       lockLevel: Niveau {level} requis.
       lockZone: Ouvre d'abord « {zone} ».
-      lockLab: Pas encore accessible.
+      lockLab: Capture les {total} Shlagémons hors légendaires ({owned}/{total}).
       toastLocked: '{zone} est verrouillée. {why}'
       ariaZone: '{name}. {n} sur {total} capturés'
       ariaLocked: '{name}. Verrouillée'
@@ -4574,6 +4613,8 @@ components:
       surchargeReady: Prête
       surchargeLocked: Niveau 20
       paused: En pause
+    ObjectiveBar:
+      title: Objectif, ouvrir le laboratoire
   achievement:
     Item:
       claim: +{n}

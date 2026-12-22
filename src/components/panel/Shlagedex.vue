@@ -7,6 +7,7 @@ const dex = useShlagedexStore()
 const principalChange = usePrincipalChangeStore()
 const multiExp = useMultiExpStore()
 const multiExpModal = useMultiExpModalStore()
+const { visible: labObjective } = useLabObjective()
 
 const showDetail = ref(false)
 const detailMon = ref<DexShlagemon | null>(dex.activeShlagemon)
@@ -32,6 +33,9 @@ function open(mon: DexShlagemon | null) {
     @select="open"
     @activate="principalChange.request"
   >
+    <template #header-bottom>
+      <LaboratoryObjectiveBar v-if="labObjective" />
+    </template>
     <template #header-extra>
       <UiButton
         v-if="multiExp.unlocked"
@@ -77,6 +81,5 @@ function open(mon: DexShlagemon | null) {
       @active="showDetail = false"
     />
   </UiModal>
-  <ShlagemonMissingModal />
   <ShlagemonFinishedModal />
 </template>

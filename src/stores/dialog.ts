@@ -48,6 +48,7 @@ import { allShlagemons } from '~/data/shlagemons'
 import { useLaboratoryStore } from '~/stores/laboratory'
 import { useMobileTabStore } from '~/stores/mobileTab'
 import { useUIStore } from '~/stores/ui'
+import { LAB_UNLOCK_SPECIES } from '~/utils/labObjective'
 
 interface WearableItemDialogProps {
   item: WearableItem
@@ -128,7 +129,7 @@ export const useDialogStore = defineStore('dialog', () => {
       component: markRaw(WemHintDialog),
       // Il ne manque que Wem (seul classique qui ne sort que d'un œuf psy).
       condition: () => !laboratory.isUnlocked
-        && dex.shlagemons.length >= 163
+        && dex.shlagemons.length >= LAB_UNLOCK_SPECIES - 1
         && !dex.shlagemons.some(m => m.base.id === 'wem')
         && panel.current !== 'miniGame'
         && panel.current !== 'arena',
@@ -136,7 +137,7 @@ export const useDialogStore = defineStore('dialog', () => {
     {
       id: 'laboratoryUnlock',
       component: markRaw(LaboratoryUnlockDialog),
-      condition: () => dex.shlagemons.length >= 164 && !laboratory.isUnlocked,
+      condition: () => dex.shlagemons.length >= LAB_UNLOCK_SPECIES && !laboratory.isUnlocked,
     },
     {
       // Shlagédex complet : la maladie de l'espace frappe (voir stores/anomaly.ts).

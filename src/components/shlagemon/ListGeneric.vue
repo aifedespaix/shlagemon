@@ -400,6 +400,7 @@ watch(
           v-model="statusFilter"
           :manage="props.externalControls"
         />
+        <slot name="header-bottom" />
       </div>
     </template>
 

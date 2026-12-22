@@ -10,6 +10,7 @@ fr:
   mapAria: 'Ouvrir la carte. {zone}, {sub}. Raccourci M'
   progress: '{done} objectifs sur {total} accomplis'
   village: Village
+  labLocked: 'Laboratoire fermé : {owned}/{total}. Voir ce qui manque'
   enterVillage: 'Entrer dans {village}'
   leaveVillage: 'Retour à {zone}'
   closeMap: Fermer la carte
@@ -26,6 +27,7 @@ en:
   mapAria: 'Open the map. {zone}, {sub}. Shortcut M'
   progress: '{done} of {total} objectives done'
   village: Village
+  labLocked: 'Laboratory closed: {owned}/{total}. See what is missing'
   enterVillage: 'Enter {village}'
   leaveVillage: 'Back to {zone}'
   closeMap: Close the map
