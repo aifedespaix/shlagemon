@@ -4502,12 +4502,6 @@ components:
       launchResources: Launch · {n} ShlagPur and 2 boxes
       levelWord: lvl
       modeLabel: Mission type
-      status:
-        ready: Ready
-        maxed: All maxed
-        busy: All busy
-        none: Not qualified
-        running: In progress
       gains: +{rarity} rar. · +{levels} lvl
       allMaxedTitle: Those who qualify are already maxed
       allMaxedResources: They have nothing left to gain. In resources mode you can still send them and bring back more loot.
@@ -4519,6 +4513,34 @@ components:
       maxedSection: Maxed, they fill the team and gain nothing
       shownOf: '{shown} shown of {total} that qualify.'
       nothingToGain: At least one Shlagémon must have something to gain
+      awayLabel: I’ll be back in
+      away:
+        m10: 10 min
+        m60: 1 h
+        m180: 3 h+
+      sortLabel: Sort ready missions
+      sort:
+        gain: Loot
+        rate: Per hour
+        easy: Easy
+        fast: Fast
+      section:
+        best: Best pick
+        ready: Ready to go
+        later: Not yet
+      difficulty:
+        d1: Easy
+        d2: Medium
+        d3: Hard
+        d4: Extreme
+      gainUnit: rar. & lvl
+      runningFor: In progress, back in {time}
+      toCollect: Done, ready to collect
+      blocked:
+        maxed: Those who qualify are all maxed
+        busy: Those who qualify are busy
+      missing: 'Missing: {needs}'
+      missingPosts: 'Missing {count} of {total} slot(s): {needs}'
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals

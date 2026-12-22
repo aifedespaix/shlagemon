@@ -160,6 +160,7 @@ declare module 'vue' {
     ItemVisual: typeof import('./components/item/Visual.vue')['default']
     LaboratoryAutoShooter: typeof import('./components/laboratory/AutoShooter.vue')['default']
     LaboratoryCockpit: typeof import('./components/laboratory/Cockpit.vue')['default']
+    LaboratoryExpeditionDifficulty: typeof import('./components/laboratory/ExpeditionDifficulty.vue')['default']
     LaboratoryExpeditions: typeof import('./components/laboratory/Expeditions.vue')['default']
     LaboratoryFrenzyPrompt: typeof import('./components/laboratory/FrenzyPrompt.vue')['default']
     LaboratoryHub: typeof import('./components/laboratory/Hub.vue')['default']

@@ -4509,12 +4509,6 @@ components:
       launchResources: Lancer · {n} ShlagPur et 2 boîtes
       levelWord: niv.
       modeLabel: Type de sortie
-      status:
-        ready: Faisable
-        maxed: Tous au max
-        busy: Tous occupés
-        none: Conditions non remplies
-        running: En cours
       gains: +{rarity} rar. · +{levels} niv.
       allMaxedTitle: Ceux qui conviennent sont déjà au maximum
       allMaxedResources: Ils n’ont plus rien à monter. En mode ressources, tu peux les envoyer quand même et ramener plus de butin.
@@ -4526,6 +4520,34 @@ components:
       maxedSection: Au maximum, ils complètent l’équipe sans rien gagner
       shownOf: '{shown} affichés sur {total} qui conviennent.'
       nothingToGain: Il faut au moins un Shlagémon qui progresse
+      awayLabel: Je reviens dans
+      away:
+        m10: 10 min
+        m60: 1 h
+        m180: 3 h et +
+      sortLabel: Trier les missions prêtes
+      sort:
+        gain: Butin
+        rate: Par heure
+        easy: Facile
+        fast: Rapide
+      section:
+        best: Meilleur choix
+        ready: Prêtes à partir
+        later: Pas encore
+      difficulty:
+        d1: Facile
+        d2: Moyen
+        d3: Difficile
+        d4: Extrême
+      gainUnit: rar. et niv.
+      runningFor: En cours, retour dans {time}
+      toCollect: Terminée, à récupérer
+      blocked:
+        maxed: Ceux qui conviennent sont tous au max
+        busy: Ceux qui conviennent sont occupés
+      missing: 'Il manque : {needs}'
+      missingPosts: 'Il manque {count} poste(s) sur {total} : {needs}'
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
