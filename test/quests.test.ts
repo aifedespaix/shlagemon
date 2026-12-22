@@ -70,6 +70,12 @@ describe('quests', () => {
     expect(currentStep({}, false, { level: 3, limit: 19 })?.step.id).toBe('king:plaine-kekette')
   })
 
+  it('validates the inn discovery as soon as one is put to bed, even woken early', () => {
+    const store = useQuestsStore()
+    store.note('rest')
+    expect(store.done['discover:rest']).toBe(true)
+  })
+
   it('records once and runs the arc in order', () => {
     const store = useQuestsStore()
     expect(store.record(['lab', 'lab'])).toContain('lab')

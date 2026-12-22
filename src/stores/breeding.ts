@@ -192,6 +192,7 @@ export const useBreedingStore = defineStore('breeding', () => {
       status: 'running',
     }
     dex.setBusy(mon.id, true)
+    useQuestsStore().note('breed')
     setSelected(null) // le formulaire est prêt pour un autre élevage
     toast.success(t('components.panel.Breeding.toast.started'), { category: 'breeding', level: 0, pop: true })
     return true

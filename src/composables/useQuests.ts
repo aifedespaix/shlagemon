@@ -192,6 +192,9 @@ export const useQuests = createSharedComposable(() => {
     const first = !store.initialised
     // Le jour d'après le choix, repasser à l'auberge clôt l'arc.
     const ids = [...satisfied.value]
+    // Une sieste d'Ondéjeune notée prouve aussi la découverte de l'auberge.
+    if (store.done[arcSteps[0]])
+      ids.push('discover:rest')
     if (store.done[arcSteps[2]] && store.arcChoiceDay !== dayKey(Date.now()) && zone.currentId === ARC_VILLAGE)
       ids.push(arcSteps[3])
     const fresh = store.record(ids)

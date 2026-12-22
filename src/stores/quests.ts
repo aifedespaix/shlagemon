@@ -49,9 +49,14 @@ export const useQuestsStore = defineStore('quests', () => {
   }
 
   /** Geste fait à l'instant, sans trace ailleurs (arc d'Ondéjeune). */
-  function note(action: 'rest' | 'buy') {
+  function note(action: 'rest' | 'couch' | 'breed' | 'dojo' | 'buy') {
+    // La quête demande le geste, pas qu'il aille au bout : réveiller tôt compte aussi.
     if (action === 'rest')
-      record([arcSteps[0]])
+      record(['discover:rest', arcSteps[0]])
+    else if (action === 'couch')
+      record(['discover:couch'])
+    else if (action !== 'buy')
+      record([action])
     else if (done.value[arcSteps[0]])
       record([arcSteps[1]])
   }

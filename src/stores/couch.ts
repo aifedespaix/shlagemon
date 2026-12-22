@@ -44,6 +44,7 @@ export const useCouchStore = defineStore('couch', () => {
       target: goal,
     })
     dex.setBusy(monId, true)
+    useQuestsStore().note('couch')
     now.value = t
     return true
   }

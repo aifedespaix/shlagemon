@@ -163,6 +163,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
     now.value = t
     for (const mon of resting.value) {
       if (isRested(mon, t)) {
+        notifyAchievement({ type: 'rest-end', id: mon.id, rested: true })
         settleFatigue(mon, t)
         stopRest(mon, t)
         dex.setBusy(mon.id, false)

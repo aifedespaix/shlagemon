@@ -120,6 +120,7 @@ export const useDojoStore = defineStore('dojo', () => {
       status: 'running',
     }
     dex.setBusy(monId, true)
+    useQuestsStore().note('dojo')
     toast.success(i18n.global.t('components.panel.Dojo.toast.started'), { category: 'breeding', level: 0, pop: true })
     return { ok: true as const }
   }
