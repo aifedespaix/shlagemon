@@ -28,6 +28,8 @@ let locked = false
 let tracking = false
 let swiped = false
 
+/** Pendant le glissement, les boutons de survol sont masqués pour laisser lire l'action révélée. */
+const swiping = computed(() => dragging.value || dx.value !== 0 || leaving.value)
 const rightArmed = computed(() => dx.value > THRESHOLD)
 const leftArmed = computed(() => dx.value < -THRESHOLD)
 // Retour haptique en franchissant le seuil (et à l'inverse en revenant).
@@ -139,7 +141,7 @@ function commitFavorite() {
   <div
     v-else
     class="swipe-row group relative rounded-lg"
-    :class="{ 'overflow-hidden': !grid || dragging || dx !== 0 || leaving, 'swipe-leaving': leaving }"
+    :class="{ 'overflow-hidden': !grid || swiping, 'swipe-leaving': leaving }"
     @pointerdown="down"
     @pointermove="move"
     @pointerup="up"
@@ -179,7 +181,7 @@ function commitFavorite() {
     <!-- PC : boutons au survol -->
     <div
       class="absolute z-10 hidden gap-1 group-focus-within:flex group-hover:flex [@media(hover:none)]:!hidden"
-      :class="grid ? 'left-2.5 top-9 flex-col' : 'right-1.5 top-1/2 -translate-y-1/2'"
+      :class="[grid ? 'left-2.5 top-9 flex-col' : 'right-1.5 top-1/2 -translate-y-1/2', swiping ? '!hidden' : '']"
     >
       <button
         v-tooltip="leftLabel"
