@@ -5392,6 +5392,15 @@ components:
         title: Ondéjeune, « Le petit déj »
         caillou: Croire Caillou
         ondejeune: Croire Ondéjeune
+      book: Carnet de zone
+      bookHint: Remplis les trois tampons pour faire la une du Quotidien de la zone.
+      stampCount: '{n}/{total} tampons'
+      discovery: Découverte
+      here: Quêtes ici
+      details: Détails
+      openPanel: Voir toutes les quêtes
+      flag: Quête en cours
+      discoveriesHere: '{n} découvertes à faire ici'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

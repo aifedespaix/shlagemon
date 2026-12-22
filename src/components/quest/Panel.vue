@@ -5,10 +5,10 @@ import type { Discovery } from '~/data/quests'
  * l'arc d'Ondéjeune, puis les carnets de zone et les découvertes.
  */
 import type { QuestStep, ZoneBook } from '~/type/quest'
-import { arcSteps, bookStampId, bookStamps, discoveries, zoneBooks } from '~/data/quests'
+import { arcSteps, discoveries, zoneBooks } from '~/data/quests'
 import { MAX_FOLLOWED } from '~/stores/quests'
 import { dayKey } from '~/utils/dayKey'
-import { chapterComplete, ownsSpecies } from '~/utils/quests'
+import { chapterComplete } from '~/utils/quests'
 
 const { t } = useI18n()
 const quests = useQuests()
@@ -56,17 +56,6 @@ const pastClaims = computed(() => quests.chapters.value
   + quests.chapters.value.filter(c => claimable.value.has(`chapter:${c.id}`)).length)
 
 /* Carnets de zone et découvertes */
-const owned = computed(() => Object.fromEntries(dex.shlagemons.map(m => [m.base.id, m.rarity])))
-function stampsOf(book: ZoneBook) {
-  return bookStamps.map(stamp => ({
-    stamp,
-    done: !!store.done[bookStampId(book.zone, stamp)],
-    label: t(`${k}.stamps.${stamp}`, {
-      n: book.species.filter(id => ownsSpecies(owned.value, id)).length,
-      total: book.species.length,
-    }),
-  }))
-}
 const bookDone = (book: ZoneBook) => quests.booksDone.value.includes(book)
 
 const openBooks = computed(() => zoneBooks.filter((b) => {
@@ -166,6 +155,9 @@ const heading = 'px-0.5 text-[11px] font-bold uppercase tracking-wide text-slate
               {{ chapterNumber }}. {{ t(`data.quests.chapter.${chapter.id}.title`) }}
             </div>
             <QuestRewardChips :reward="{ box: chapter.box }" />
+            <button type="button" class="flex-none text-xs text-slate-500 underline" @click="quests.openDetail(`main:${chapter.id}`)">
+              {{ t(`${k}.details`) }}
+            </button>
           </div>
           <p class="my-1 text-xs text-slate-500 italic dark:text-slate-400">
             {{ t(`data.quests.chapter.${chapter.id}.note`) }}
@@ -199,11 +191,12 @@ const heading = 'px-0.5 text-[11px] font-bold uppercase tracking-wide text-slate
           {{ t(`${k}.followed`) }}
         </h3>
         <section v-for="book in followedBooks" :key="book.zone" :class="card">
-          <div class="text-sm font-bold">
-            {{ zoneName(book.zone) }}
-          </div>
+          <button type="button" class="w-full flex items-center gap-2 text-left text-sm font-bold" @click="quests.openDetail(`book:${book.zone}`)">
+            <span class="min-w-0 flex-1">{{ zoneName(book.zone) }}</span>
+            <span class="text-xs text-slate-500 font-normal underline">{{ t(`${k}.details`) }}</span>
+          </button>
           <QuestStep
-            v-for="s in stampsOf(book)"
+            v-for="s in quests.stampsOf(book.zone)"
             :key="s.stamp"
             :label="s.label"
             :done="s.done"
@@ -290,7 +283,7 @@ const heading = 'px-0.5 text-[11px] font-bold uppercase tracking-wide text-slate
             <p v-if="bookDone(book)" class="mt-1 text-xs">
               <b>{{ t(`${k}.headline`) }} :</b> {{ t(`data.quests.unes.${book.zone}`) }}
             </p>
-            <QuestStep v-for="s in stampsOf(book)" v-else :key="s.stamp" :label="s.label" :done="s.done" />
+            <QuestStep v-for="s in quests.stampsOf(book.zone)" v-else :key="s.stamp" :label="s.label" :done="s.done" />
           </section>
         </template>
 

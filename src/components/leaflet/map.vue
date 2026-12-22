@@ -134,6 +134,9 @@ onMounted(() => {
   })
 
   markers.highlightActive(currentId.value)
+  const quests = useQuests()
+  const lock = useFeatureLockStore()
+  watch(() => lock.areAchievementsLocked ? undefined : quests.questZone.value, id => markers.setQuest(id), { immediate: true })
   map.on('click', () => emit('preview', null))
   // During a trip the highlight follows the walk, not the zone already changed.
   const travel = useZoneTravelStore()
@@ -539,6 +542,24 @@ html.dark .zm .zm-lock {
   font-size: 11px;
 }
 /* Favorite Shlagémon of the zone: its head in a bubble, on the top right corner. */
+.zm-quest {
+  display: none;
+  position: absolute;
+  top: -0.25rem;
+  left: -0.25rem;
+  z-index: 3;
+  width: 1.375rem;
+  height: 1.375rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
+  font-size: 0.75rem;
+}
+.zm-has-quest .zm-quest {
+  display: grid;
+}
 .zm-fav {
   position: absolute;
   z-index: 1;

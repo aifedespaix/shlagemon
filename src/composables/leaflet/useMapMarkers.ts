@@ -68,6 +68,16 @@ export function useMapMarkers(map: LeafletMap) {
     preview: () => { id: ZoneId, html: string, locked: boolean }
   }>()
   let active: ZoneId | undefined
+  let quest: string | undefined
+
+  /** Flag on the zone of the current main quest step (class only, like the active zone). */
+  function setQuest(id?: string) {
+    quest = id
+    markers.forEach((entry, zoneId) => {
+      const inner = entry.marker.getElement()?.firstElementChild as HTMLElement | null
+      inner?.classList.toggle('zm-has-quest', zoneId === quest)
+    })
+  }
 
   /** Marks the zone where the player stands (class on the inner node: no icon rebuild). */
   function highlightActive(id?: ZoneId) {
@@ -115,6 +125,8 @@ export function useMapMarkers(map: LeafletMap) {
         classes.push('zm-busy')
       if (zone.id === active)
         classes.push('zm-act')
+      if (zone.id === quest)
+        classes.push('zm-has-quest')
 
       let ring = ''
       let below = ''
@@ -159,7 +171,7 @@ export function useMapMarkers(map: LeafletMap) {
         ? 'zm-fresh'
         : ''
       return `<div class="${classes.join(' ')}">
-    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span>${favoriteHtml()}</div>
+    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span>${favoriteHtml()}<span class="zm-quest" title="${escapeHtml(t('components.quest.Panel.flag'))}"><span class="i-carbon-flag-filled" aria-hidden="true"></span></span></div>
     ${below}
   </div>`
     }
@@ -450,5 +462,6 @@ export function useMapMarkers(map: LeafletMap) {
     highlightActive,
     setState,
     previewOf,
+    setQuest,
   }
 }

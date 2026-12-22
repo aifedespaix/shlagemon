@@ -440,6 +440,7 @@ declare global {
   const usePwaEnvironment: typeof import('./composables/usePwaEnvironment').usePwaEnvironment
   const usePwaEnvironmentStore: typeof import('./stores/pwaEnvironment').usePwaEnvironmentStore
   const usePwaUpdateStore: typeof import('./stores/pwaUpdate').usePwaUpdateStore
+  const useQuestDetailStore: typeof import('./stores/questDetail').useQuestDetailStore
   const useQuests: typeof import('./composables/useQuests').useQuests
   const useQuestsStore: typeof import('./stores/quests').useQuestsStore
   const useRafFn: typeof import('@vueuse/core').useRafFn
@@ -616,7 +617,7 @@ declare global {
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
   // @ts-ignore
-  export type { QuestReward } from './composables/useQuests'
+  export type { ZoneQuest, QuestReward } from './composables/useQuests'
   import('./composables/useQuests')
   // @ts-ignore
   export type { SeoHead } from './composables/useSeoHead'
@@ -1203,6 +1204,7 @@ declare module 'vue' {
     readonly usePwaEnvironment: UnwrapRef<typeof import('./composables/usePwaEnvironment')['usePwaEnvironment']>
     readonly usePwaEnvironmentStore: UnwrapRef<typeof import('./stores/pwaEnvironment')['usePwaEnvironmentStore']>
     readonly usePwaUpdateStore: UnwrapRef<typeof import('./stores/pwaUpdate')['usePwaUpdateStore']>
+    readonly useQuestDetailStore: UnwrapRef<typeof import('./stores/questDetail')['useQuestDetailStore']>
     readonly useQuests: UnwrapRef<typeof import('./composables/useQuests')['useQuests']>
     readonly useQuestsStore: UnwrapRef<typeof import('./stores/quests')['useQuestsStore']>
     readonly useRafFn: UnwrapRef<typeof import('@vueuse/core')['useRafFn']>

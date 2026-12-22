@@ -241,6 +241,7 @@ useResizeObserver(root, ([entry]) => {
             <span v-if="isHere" class="zone-card__here">{{ t('components.panel.Map.here') }}</span>
           </div>
           <div class="zone-card__info" v-html="preview.html" />
+          <QuestZoneList v-if="!preview.locked" :zone-id="preview.id" />
           <LaboratoryObjectiveBar v-if="preview.locked && previewZone?.requiresLaboratoryUnlock" class="mt-2" />
           <PanelMapVillageProgress v-if="!preview.locked && previewZone?.type === 'village'" :village="previewZone as VillageZone" />
           <ZoneTypeAdvice v-if="!preview.locked && isWild(preview.id)" :zone-id="preview.id" />

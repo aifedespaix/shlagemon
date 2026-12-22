@@ -32,6 +32,15 @@ fr:
     title: Ondéjeune, « Le petit déj »
     caillou: Croire Caillou
     ondejeune: Croire Ondéjeune
+  book: Carnet de zone
+  bookHint: Remplis les trois tampons pour faire la une du Quotidien de la zone.
+  stampCount: '{n}/{total} tampons'
+  discovery: Découverte
+  here: Quêtes ici
+  discoveriesHere: '{n} découvertes à faire ici'
+  details: Détails
+  openPanel: Voir toutes les quêtes
+  flag: Quête en cours
 en:
   tabs:
     label: Quests and achievements
@@ -66,3 +75,12 @@ en:
     title: 'Ondéjeune, "Breakfast"'
     caillou: Believe Caillou
     ondejeune: Believe Ondéjeune
+  book: Zone logbook
+  bookHint: Get all three stamps to put the zone on the front page.
+  stampCount: '{n}/{total} stamps'
+  discovery: Discovery
+  here: Quests here
+  discoveriesHere: '{n} discoveries to make here'
+  details: Details
+  openPanel: See all quests
+  flag: Current quest

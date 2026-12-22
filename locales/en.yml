@@ -5385,6 +5385,15 @@ components:
         title: Ondéjeune, "Breakfast"
         caillou: Believe Caillou
         ondejeune: Believe Ondéjeune
+      book: Zone logbook
+      bookHint: Get all three stamps to put the zone on the front page.
+      stampCount: '{n}/{total} stamps'
+      discovery: Discovery
+      here: Quests here
+      details: Details
+      openPanel: See all quests
+      flag: Current quest
+      discoveriesHere: '{n} discoveries to make here'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

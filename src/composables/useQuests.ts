@@ -8,11 +8,21 @@ import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, bookTitles, 
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { useQuestDetailStore } from '~/stores/questDetail'
 import { useQuestsStore } from '~/stores/quests'
 import { dayKey } from '~/utils/dayKey'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
-import { chapterComplete, currentStep, nextArcStep, satisfiedQuests, visibleChapters } from '~/utils/quests'
+import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests, visibleChapters } from '~/utils/quests'
+
+/** Une ligne « quête ici » de la fiche d'une zone sur la carte. */
+export interface ZoneQuest {
+  /** Identifiant de la modale de détails : `main:…`, `book:…`, `discover:…` ou `arc`. */
+  id: string
+  kind: 'main' | 'book' | 'discovery' | 'arc'
+  title: string
+  detail: string
+}
 
 export interface QuestReward {
   dollars?: number
@@ -250,6 +260,123 @@ export const useQuests = createSharedComposable(() => {
     )
   }
 
+  /** Les trois tampons d'un carnet de zone. */
+  function stampsOf(zoneId: string) {
+    const book = zoneBooks.find(b => b.zone === zoneId)
+    if (!book)
+      return []
+    return bookStamps.map(stamp => ({
+      stamp,
+      done: !!store.done[bookStampId(book.zone, stamp)],
+      label: i18n.global.t(`components.quest.Panel.stamps.${stamp}`, {
+        n: book.species.filter(id => ownsSpecies(owned.value, id)).length,
+        total: book.species.length,
+      }),
+    }))
+  }
+
+  const zoneName = (id?: string) => zonesData.find(z => z.id === id)?.name
+
+  function stepText(step: QuestStep) {
+    const name = zoneName(step.zone)
+    return i18n.global.t(step.label, {
+      zone: name
+        ? i18n.global.t(name)
+        : '',
+    })
+  }
+
+  /** Zone où se joue l'étape en cours : c'est elle qui porte le drapeau sur la carte. */
+  const questZone = computed(() => {
+    const step = current.value?.step
+    if (!step)
+      return undefined
+    if (step.zone)
+      return step.zone
+    const action = actionFor(step.target)
+    return action?.kind === 'travel'
+      ? action.zoneId
+      : undefined
+  })
+
+  /** Les découvertes qu'un village permet de faire. */
+  function discoveriesAt(zoneId: string) {
+    const info = zonesData.find(z => z.id === zoneId)
+    const pois: string[] = info?.type === 'village'
+      ? Object.values(info.pois).map(p => p.type)
+      : []
+    return discoveries.filter(d => d.target.kind === 'poi' && pois.includes(d.target.poi))
+  }
+
+  /** Les quêtes qui se jouent dans une zone ouverte. */
+  function zoneQuests(zoneId: string): ZoneQuest[] {
+    const { t } = i18n.global
+    const out: ZoneQuest[] = []
+    const info = zonesData.find(z => z.id === zoneId)
+    if (!info)
+      return out
+    const pois: string[] = info.type === 'village'
+      ? Object.values(info.pois).map(p => p.type)
+      : []
+    const chapter = current.value?.chapter
+    if (chapter) {
+      // L'étape en cours suit le drapeau ; les autres, leur zone ou leur bâtiment.
+      const isHere = (step: QuestStep) => {
+        if (step === current.value?.step)
+          return questZone.value === zoneId
+        if (step.zone)
+          return step.zone === zoneId
+        return step.target?.kind === 'poi' && pois.includes(step.target.poi)
+      }
+      const here = chapter.steps.filter(s => !store.done[s.id] && isHere(s))
+      for (const step of here) {
+        out.push({
+          id: `main:${chapter.id}`,
+          kind: 'main',
+          title: stepText(step),
+          detail: t(`data.quests.chapter.${chapter.id}.title`),
+        })
+      }
+    }
+    const stamps = stampsOf(zoneId)
+    const stamped = stamps.filter(s => s.done).length
+    if (stamps.length && stamped < stamps.length) {
+      out.push({
+        id: `book:${zoneId}`,
+        kind: 'book',
+        title: t('components.quest.Panel.book'),
+        detail: t('components.quest.Panel.stampCount', { n: stamped, total: stamps.length }),
+      })
+    }
+    // Un village peut en proposer six : une seule ligne, le détail est dans la modale.
+    const found = discoveriesAt(zoneId).filter(d => !store.done[d.id])
+    if (found.length) {
+      out.push({
+        id: found.length > 1
+          ? `place:${zoneId}`
+          : found[0].id,
+        kind: 'discovery',
+        title: found.length > 1
+          ? t('components.quest.Panel.discoveriesHere', { n: found.length })
+          : t(`data.quests.discovery.${found[0].id.split(':')[1]}.title`),
+        detail: t('components.quest.Panel.discovery'),
+      })
+    }
+    if (zoneId === ARC_VILLAGE && arcVisible.value && arcStep.value < arcSteps.length) {
+      out.push({
+        id: 'arc',
+        kind: 'arc',
+        title: t(`data.quests.arc.${arcStep.value + 1}.title`),
+        detail: t('components.quest.Panel.arc.title'),
+      })
+    }
+    return out
+  }
+
+  function openDetail(id: string) {
+    useQuestDetailStore().open(id)
+  }
+
   /** Le bâtiment n'est pas encore à portée du joueur. */
   function blockedByLevel(poi: string): boolean {
     const action = nearestTravelAction(poi as NotificationPoi)
@@ -257,6 +384,12 @@ export const useQuests = createSharedComposable(() => {
   }
 
   return {
+    stampsOf,
+    stepText,
+    questZone,
+    zoneQuests,
+    discoveriesAt,
+    openDetail,
     blockedByLevel,
     store,
     chapters,
@@ -266,7 +399,7 @@ export const useQuests = createSharedComposable(() => {
     arcVisible,
     arcStep,
     claimable,
-    zoneName: (id?: string) => zonesData.find(z => z.id === id)?.name,
+    zoneName,
     rewardOf,
     claim,
     scan,
