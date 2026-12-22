@@ -21,6 +21,12 @@ vi.mock('../src/modules/toast', () => {
   return { toast: fn }
 })
 
+// Ces cas vérifient les règles de rareté et de niveau : sans tirage individuel (voir genes.spec).
+vi.mock('../src/utils/genes', async importOriginal => ({
+  ...await importOriginal<typeof import('../src/utils/genes')>(),
+  rollGenes: () => ({ hp: 0, attack: 0, defense: 0 }),
+}))
+
 const toastMock = vi.mocked(toast)
 
 describe('shlagedex capture', () => {

@@ -2,6 +2,7 @@ import type { Stats } from '~/type'
 import type { BaseShlagemon, DexShlagemon } from '~/type/shlagemon'
 import { specialityBonus } from '~/constants/speciality'
 import marginal from '~/data/shlagemons/50-55/marginal'
+import { geneFactor, rollGenes } from './genes'
 import { generateUuid } from './uuid'
 
 export const baseStats: Stats = {
@@ -40,9 +41,9 @@ export function applyCurrentStats(mon: DexShlagemon) {
     + (specialityBonus[mon.base.speciality ?? 'evolution0'] || 0) / 100
 
   const hpBase = Math.floor(mon.baseStats.hp / 5) * 5
-  mon.hp = Math.floor(hpBase * lvlBoost)
-  mon.attack = Math.floor(mon.baseStats.attack * lvlBoost * specialityBoost)
-  mon.defense = Math.floor(mon.baseStats.defense * lvlBoost * specialityBoost)
+  mon.hp = Math.floor(hpBase * lvlBoost * geneFactor(mon, 'hp'))
+  mon.attack = Math.floor(mon.baseStats.attack * lvlBoost * specialityBoost * geneFactor(mon, 'attack'))
+  mon.defense = Math.floor(mon.baseStats.defense * lvlBoost * specialityBoost * geneFactor(mon, 'defense'))
   mon.smelling = Math.floor(mon.baseStats.smelling * lvlBoost)
   mon.hpCurrent = mon.hp
 
@@ -96,6 +97,7 @@ export function createDexShlagemon(
     rarityFollowsLevel,
     isNew: true,
     busy: false,
+    genes: rollGenes(),
   }
   applyStats(mon)
   applyCurrentStats(mon)

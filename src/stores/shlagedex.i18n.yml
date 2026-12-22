@@ -13,6 +13,11 @@ fr:
   lastOne: C'est ton dernier Shlagémon, il ne peut pas partir.
   legendarySwitchLocked: Impossible de changer de Shlagémon pendant un combat légendaire.
   statsMerged: '{name} fusionne ses stats : seules les meilleures valeurs sont conservées !'
+  betterGenes: '{name} garde un meilleur tirage : {stats}.'
+  gene:
+    hp: PV
+    attack: Attaque
+    defense: Défense
 en:
   rarityReached: '{name} reached rarity {rarity}!'
   evolved: '{name} evolved!'
@@ -28,3 +33,8 @@ en:
   lastOne: This is your last Shlagémon, it can't leave.
   legendarySwitchLocked: You cannot switch Shlagemon during a legendary battle.
   statsMerged: '{name} merges stats with the newcomer—only the strongest values remain!'
+  betterGenes: '{name} keeps a better roll: {stats}.'
+  gene:
+    hp: HP
+    attack: Attack
+    defense: Defense

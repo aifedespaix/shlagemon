@@ -3,7 +3,7 @@ import type { Trainer } from '~/type/trainer'
 import { allShlagemons } from '~/data/shlagemons'
 import { duoRarityRange, isDuoRequired } from '~/utils/duo'
 import { applyEnemyKit, rollEnemyKit } from '~/utils/enemyKit'
-import { createDexShlagemon } from './dexFactory'
+import { applyCurrentStats, createDexShlagemon } from './dexFactory'
 
 /**
  * Gap between the player's highest wild level and the lowest rarity a zone
@@ -141,6 +141,9 @@ export function cloneForBattle(mon: DexShlagemon): DexShlagemon {
   const copy = createDexShlagemon(mon.base, mon.isShiny, mon.lvl, mon.rarity, mon.rarity)
   copy.sex = mon.sex
   copy.isShiny = mon.isShiny
+  // Même tirage que l'aperçu.
+  copy.genes = mon.genes
+  applyCurrentStats(copy)
   applyEnemyKit(copy, mon.kit)
   return copy
 }

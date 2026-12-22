@@ -19,6 +19,7 @@ import {
   xpRewardForLevel,
 } from '~/utils/dexFactory'
 import { EXHAUSTED_DAMAGE_DIVISOR, isExhausted } from '~/utils/fatigue'
+import { assignLegacyGenes, mergeGenes } from '~/utils/genes'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { levelUpHeal } from '~/utils/levelUpHeal'
 import { openShlagemonAction } from '~/utils/notificationActions'
@@ -77,6 +78,30 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       point,
       level,
     })
+  }
+
+  /** Garde le meilleur tirage d'un doublon et le signale ; `true` s'il y a gagné. */
+  function keepBestGenes(mon: DexShlagemon, incoming: DexShlagemon): boolean {
+    const improved = mergeGenes(mon, incoming)
+    if (!improved.length)
+      return false
+    const stats = improved
+      .map((stat) => {
+        const value = mon.genes![stat]
+        return `${i18n.global.t(`stores.shlagedex.gene.${stat}`)} ${value > 0
+          ? '+'
+          : ''}${value} %`
+      })
+      .join(', ')
+    toast(i18n.global.t('stores.shlagedex.betterGenes', {
+      name: i18n.global.t(mon.base.name),
+      stats,
+    }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openShlagemonAction(mon),
+    })
+    return true
   }
 
   const {
@@ -606,6 +631,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         ]
       }
       existing.rarity = Math.max(existing.rarity, mon.rarity)
+      keepBestGenes(existing, mon)
       if (existing.rarity !== previousRarity) {
         maybePlayRaritySfx(existing, previousRarity)
         toast(i18n.global.t('stores.shlagedex.rarityReached', {
@@ -826,6 +852,12 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = shlagemons.value.find(mon => mon.base.id === base.id)
     if (existing) {
       if (existing.rarity >= anomaly.maxRarity) {
+        // Au maximum de rareté, un doublon peut encore apporter un meilleur tirage.
+        const better = keepBestGenes(existing, createDexShlagemon(base, shiny))
+        if (better) {
+          applyCurrentStats(existing)
+          existing.hpCurrent = maxHp(existing)
+        }
         if (shiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
@@ -836,6 +868,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
             level: 1,
             action: openShlagemonAction(existing),
           })
+        }
+        else if (better) {
+          existing.captureCount += 1
         }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
@@ -864,6 +899,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       }
       existing.rarity = Math.min(existing.rarity, anomaly.maxRarity)
       maybePlayRaritySfx(existing, before)
+      keepBestGenes(existing, incoming)
       if (incoming.isShiny)
         existing.isShiny = true
       if (incoming.ultraUnlocked || incoming.isUltra) {
@@ -916,6 +952,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       existing.rarityFollowsLevel = true
     if (existing.rarityFollowsLevel)
       existing.rarity = existing.lvl
+    keepBestGenes(existing, enemy)
     existing.xp = 0
     applyStats(existing)
     applyCurrentStats(existing)
@@ -953,6 +990,11 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         return existing
       }
       if (existing.rarity >= anomaly.maxRarity) {
+        const better = keepBestGenes(existing, enemy)
+        if (better) {
+          applyCurrentStats(existing)
+          existing.hpCurrent = maxHp(existing)
+        }
         if (enemy.isShiny && !existing.isShiny) {
           existing.captureCount += 1
           existing.isShiny = true
@@ -963,6 +1005,9 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
             level: 1,
             action: openShlagemonAction(existing),
           })
+        }
+        else if (better) {
+          existing.captureCount += 1
         }
         else {
           toast(i18n.global.t('stores.shlagedex.alreadyMax'), { category: 'shlagemon', level: 0 })
@@ -994,6 +1039,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       }
       existing.rarity = Math.min(existing.rarity, anomaly.maxRarity)
       maybePlayRaritySfx(existing, before)
+      keepBestGenes(existing, enemy)
       existing.isShiny ||= enemy.isShiny
       existing.lvl = Math.max(1, newLevel)
       existing.xp = 0
@@ -1137,6 +1183,10 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         if (m.isNew === undefined)
           m.isNew = false
       })
+      // Shlagémons obtenus avant le tirage individuel : ils le reçoivent une fois.
+      store.shlagemons.forEach(assignLegacyGenes)
+      if (store.activeShlagemon)
+        assignLegacyGenes(store.activeShlagemon)
     },
   } as PersistedStateOptions,
 })

@@ -5,7 +5,7 @@ import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { merdantBoss } from '~/data/finalBoss'
 import { duelHits } from '~/utils/battleDifficulty'
 import { bossDamageMultiplier, combatTempo, getTypeMultiplier } from '~/utils/combat'
-import { baseStats, createDexShlagemon, levelBoost, statWithRarity } from '~/utils/dexFactory'
+import { applyCurrentStats, baseStats, createDexShlagemon, levelBoost, statWithRarity } from '~/utils/dexFactory'
 import { applyEnemyKit } from '~/utils/enemyKit'
 
 /** Niveau et rareté de tous les adversaires du boss final. */
@@ -66,6 +66,9 @@ export function createFinalBossEnemy(base: BaseShlagemon, rng: () => number = Ma
   const enemy = createDexShlagemon(base, true, FINAL_BOSS_LEVEL, FINAL_BOSS_RARITY, FINAL_BOSS_RARITY)
   enemy.isShiny = true
   enemy.rarityFollowsLevel = false
+  // Le boss est calé au point près : aucun tirage.
+  delete enemy.genes
+  applyCurrentStats(enemy)
   applyEnemyKit(enemy, finalBossKit(base, rng))
   enemy.hpCurrent = enemy.hp
   return enemy

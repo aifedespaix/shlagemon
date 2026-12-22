@@ -2364,6 +2364,8 @@ components:
       ultraOff: Show
       releaseFight: Can't release a Shlagémon in the middle of a fight
       lastOne: This is your last Shlagémon, it can't be released.
+      genes: Roll
+      genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
     DexInfo:
       hp: HP
       attack: Attack
@@ -4338,13 +4340,13 @@ components:
       levels: '{n} / {max} levels'
       next: '{n} more until: {bonus}'
       finished: Everything is bought, the cannon is maxed out.
-      milestoneAt: 'Level {n}'
-      finalAt: 'Final bonus, level {n}'
+      milestoneAt: Level {n}
+      finalAt: Final bonus, level {n}
       finalHint: 'It keeps firing when you leave space: about {n} SP / min anywhere in the game, while it is open.'
       obtained: Obtained
       parts: Cannon parts
       bestShort: Best buy
-      then: 'then {effect}'
+      then: then {effect}
       price: '{n} SP'
       missing: '{n} short'
       max: Maxed
@@ -4358,11 +4360,11 @@ components:
         rate: SP / min
       rules: 'A successful bomb raises the chain and a shooter miss never hurts it: only a miss of your own manual shot halves it. The shooter never fires at Taurus, pauses during a wave and never starts a legendary: you always have to click a Taurus yourself.'
       fx:
-        cadence: 'one bomb / {s} s'
+        cadence: one bomb / {s} s
         precision: '{p}% success'
         density: '{n} asteroids per bomb'
-        chain: 'chain up to ×{x}'
-        crit: 'crit {p}% (×{x})'
+        chain: chain up to ×{x}
+        crit: crit {p}% (×{x})
       tracks:
         cadence:
           name: Rate of fire
@@ -4382,10 +4384,10 @@ components:
     Cockpit:
       purse: Pure Schlags
       auto: Auto shooter
-      autoOn: '+{n} / min'
+      autoOn: +{n} / min
       off: Stopped
       upgrade: Upgrade
-      upgradeLabel: 'Upgrade the cannon, level {n} of {max}'
+      upgradeLabel: Upgrade the cannon, level {n} of {max}
       nextShot: Next auto-shooter shot
       surcharge: Overload
       surchargeReady: Ready
@@ -8976,6 +8978,11 @@ stores:
     ultraUnlocked: '{name}: ultra shiny form unlocked!'
     lastOne: This is your last Shlagémon, it can't leave.
     rarityAndLevelGained: '{name} gains {rarityGain} {point} of rarity and {levelGain} {level}!'
+    betterGenes: '{name} keeps a better roll: {stats}.'
+    gene:
+      hp: HP
+      attack: Attack
+      defense: Defense
   egg:
     toast:
       ready: An egg is ready to hatch!

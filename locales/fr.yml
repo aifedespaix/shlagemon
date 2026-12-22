@@ -2371,6 +2371,8 @@ components:
       ultraOff: Afficher
       releaseFight: Impossible de relâcher un Shlagémon en plein combat
       lastOne: C'est ton dernier Shlagémon, il ne peut pas être relâché.
+      genes: Tirage
+      genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
     DexInfo:
       hp: PV
       attack: Attaque
@@ -4345,15 +4347,15 @@ components:
       levels: '{n} / {max} niveaux'
       next: 'Encore {n} avant : {bonus}'
       finished: Tout est acheté, le canon est au maximum.
-      milestoneAt: 'Niveau {n}'
-      finalAt: 'Bonus final, niveau {n}'
+      milestoneAt: Niveau {n}
+      finalAt: Bonus final, niveau {n}
       finalHint: 'Il continue de tirer quand tu quittes l’espace : environ {n} SP / min partout dans le jeu, tant qu’il est ouvert.'
       obtained: Obtenu
       parts: Pièces du canon
       bestShort: Meilleur achat
-      then: 'puis {effect}'
+      then: puis {effect}
       price: '{n} SP'
-      missing: 'Il manque {n}'
+      missing: Il manque {n}
       max: Au maximum
       milestones:
         lasers: Lasers dorés et une boîte rare
@@ -4365,11 +4367,11 @@ components:
         rate: SP / min
       rules: 'Une bombe réussie monte la chaîne et un raté du tireur ne l’abîme jamais : seul un raté de ton tir à la main la divise par deux. Le tireur ne tire jamais sur les Taurus, se met en pause pendant une vague et ne lance aucun légendaire : il faut toujours un clic de ta part sur un Taurus.'
       fx:
-        cadence: 'une bombe / {s} s'
+        cadence: une bombe / {s} s
         precision: '{p} % de réussite'
         density: '{n} astéroïdes par bombe'
-        chain: 'chaîne jusqu’à ×{x}'
-        crit: 'critique {p} % (×{x})'
+        chain: chaîne jusqu’à ×{x}
+        crit: critique {p} % (×{x})
       tracks:
         cadence:
           name: Cadence
@@ -4389,10 +4391,10 @@ components:
     Cockpit:
       purse: Schlags purs
       auto: Tireur auto
-      autoOn: '+{n} / min'
+      autoOn: +{n} / min
       off: Arrêté
       upgrade: Améliorer
-      upgradeLabel: 'Améliorer le canon, niveau {n} sur {max}'
+      upgradeLabel: Améliorer le canon, niveau {n} sur {max}
       nextShot: Prochain tir du tireur
       surcharge: Surcharge
       surchargeReady: Prête
@@ -8976,6 +8978,11 @@ stores:
     ultraUnlocked: '{name} : forme ultra shiny débloquée !'
     lastOne: C'est ton dernier Shlagémon, il ne peut pas partir.
     rarityAndLevelGained: '{name} gagne {rarityGain} {point} de rareté et {levelGain} {level} !'
+    betterGenes: '{name} garde un meilleur tirage : {stats}.'
+    gene:
+      hp: PV
+      attack: Attaque
+      defense: Défense
   egg:
     toast:
       ready: Un œuf est prêt à éclore !

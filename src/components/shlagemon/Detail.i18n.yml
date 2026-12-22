@@ -45,6 +45,8 @@ fr:
   xp: Expérience
   maxLevel: Niveau max
   stats: Statistiques
+  genes: Tirage
+  genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
   implants: Implants
   evolution: Évolution
   evolveProgress: 'Niveau {level} / {target}'
@@ -115,6 +117,8 @@ en:
   xp: Experience
   maxLevel: Max level
   stats: Stats
+  genes: Roll
+  genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
   implants: Implants
   evolution: Evolution
   evolveProgress: 'Level {level} / {target}'

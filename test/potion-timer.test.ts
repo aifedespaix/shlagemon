@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useShlagedexStore } from '../src/stores/shlagedex'
 
+// Le calcul attendu part des stats de base : sans tirage individuel (voir genes.spec).
+vi.mock('../src/utils/genes', async importOriginal => ({
+  ...await importOriginal<typeof import('../src/utils/genes')>(),
+  rollGenes: () => ({ hp: 0, attack: 0, defense: 0 }),
+}))
+
 describe('potion timer', () => {
   it('extends and replaces potion effects', () => {
     vi.useFakeTimers()

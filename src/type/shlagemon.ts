@@ -3,6 +3,7 @@ import type { ShlagemonEvolution } from './shlagemonEvolution'
 import type { ShlagemonType } from './shlagemonType'
 import type { Stats } from './stats'
 import type { EnemyKit } from '~/utils/enemyKit'
+import type { Genes } from '~/utils/genes'
 import type { ImplantLevels } from '~/utils/implants'
 
 export type Sex = 'male' | 'female'
@@ -56,6 +57,8 @@ export interface DexShlagemon extends Stats {
   kit?: EnemyKit
   base: BaseShlagemon
   baseStats: Stats
+  /** Tirage individuel PV/attaque/défense en % (voir utils/genes). */
+  genes?: Genes
   /**
    * ISO string representing the first time this Shlagémon was obtained.
    */
