@@ -7,8 +7,10 @@ const finished = useDexFinishedStore()
 const filter = useDexFilterStore()
 
 function acceptAll() {
-  finished.acceptSuggestions(finished.suggestions)
-  toast.success(t('components.shlagemon.FinishedBanner.done', finished.suggestions.length), { category: 'shlagemon', level: 0, pop: true })
+  // La liste se recalcule dès le rangement : la figer avant, sinon on annonce 0.
+  const mons = finished.suggestions
+  finished.acceptSuggestions(mons)
+  toast.success(t('components.shlagemon.FinishedBanner.done', mons.length), { category: 'shlagemon', level: 0, pop: true })
 }
 function reopenStale() {
   const n = finished.stale.length
