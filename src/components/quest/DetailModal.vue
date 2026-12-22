@@ -23,6 +23,12 @@ const place = computed(() => detail.id?.startsWith('place:')
 const placeList = computed(() => place.value
   ? quests.discoveriesAt(place.value)
   : [])
+const placeSeries = computed(() => place.value
+  ? quests.placeQuests(place.value).series
+  : [])
+const seriesId = computed(() => detail.id?.startsWith('series:')
+  ? detail.id.slice(7)
+  : undefined)
 const arc = computed(() => detail.id === 'arc')
 const arcShown = computed(() => arcSteps
   .map((id, i) => ({ id, n: i + 1 }))
@@ -54,6 +60,8 @@ const title = computed(() => {
       ? t(name)
       : ''
   }
+  if (seriesId.value)
+    return t(`data.questSeries.${seriesId.value}.title`)
   return arc.value
     ? t(`${k}.arc.title`)
     : ''
@@ -64,7 +72,9 @@ const kind = computed(() => {
     return t(`${k}.main`)
   if (bookZone.value)
     return t(`${k}.book`)
-  return discovery.value || place.value
+  if (seriesId.value || place.value)
+    return t(`${k}.side`)
+  return discovery.value
     ? t(`${k}.discovery`)
     : ''
 })
@@ -152,7 +162,10 @@ function openPanel() {
         />
       </template>
 
+      <QuestSeriesCard v-else-if="seriesId" :id="seriesId" full @go="detail.close()" />
+
       <template v-else-if="place">
+        <QuestSeriesCard v-for="s in placeSeries" :id="s.series.id" :key="s.series.id" @go="detail.close()" />
         <QuestStep
           v-for="d in placeList"
           :key="d.id"

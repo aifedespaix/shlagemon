@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import type { ExpeditionMissionId, ExpeditionPost } from '~/utils/laboratoryExpedition'
+import type { ExpeditionMission, ExpeditionMissionId, ExpeditionPost, ExpeditionSort } from '~/utils/laboratoryExpedition'
 import { storeToRefs } from 'pinia'
 import { shlagemonTypes } from '~/data/shlagemons-type'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
 import { ultraChancePercent } from '~/utils/evolutionVariants'
-import { canDoResources, expeditionMissions, expeditionOffers, expeditionRarityGain, expeditionShlagpur, monProgress, nextOfferRotationMs, planSquad, postMismatch, RESOURCE_MIN_RARITY, RESOURCE_MULTIPLIER, WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
+import { canDoResources, expeditionMissions, expeditionOffers, expeditionRarityGain, expeditionShlagpur, monProgress, nextOfferRotationMs, planSquad, postMismatch, RESOURCE_MIN_RARITY, RESOURCE_MULTIPLIER, sortExpeditions, WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 
 /** Feuille « nouvelle expédition » : choix de la mission, puis des Shlagémons de chaque poste. */
@@ -108,18 +108,81 @@ const status = computed(() => mission.value
   ? missionStatus(mission.value.id)
   : null)
 
-const statusClass: Record<MissionStatus | 'running', string> = {
-  ready: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300',
-  maxed: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
-  busy: 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-300',
-  none: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
-  running: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300',
+/** Temps d'absence prévu : le « meilleur choix » rentre avant. */
+const awayOptions = [10, 60, 180] as const
+const away = useLocalStorage<number>('expeditionAway', 180)
+const sortOptions: ExpeditionSort[] = ['gain', 'rate', 'easy', 'fast']
+const sort = useLocalStorage<ExpeditionSort>('expeditionSort', 'gain')
+
+/** Ce que la mission rapporte dans le mode courant. */
+function missionGain(target: ExpeditionMission) {
+  return mode.value === 'resources'
+    ? target.shlagpur * RESOURCE_MULTIPLIER
+    : expeditionRarityGain(target)
 }
 
-function rowStatus(id: ExpeditionMissionId) {
-  return running.value.has(id)
-    ? 'running'
-    : statuses.value[id]
+function perHour(target: ExpeditionMission) {
+  return Math.round(missionGain(target) * 3_600_000 / target.durationMs)
+}
+
+const readyIds = computed(() => offers.value.filter(id => !running.value.has(id) && statuses.value[id] === 'ready'))
+const best = computed(() => {
+  // « 3 h et + » : aucune limite de durée.
+  const limit = away.value >= 180
+    ? Number.POSITIVE_INFINITY
+    : away.value * 60_000
+  const inTime = readyIds.value.filter(id => expeditionMissions[id].durationMs <= limit)
+  return sortExpeditions(inTime, 'gain', missionGain)[0]
+})
+
+/** Liste rangée : le meilleur choix, les missions prêtes, puis les bloquées. */
+const sections = computed(() => [
+  {
+    key: 'best',
+    ids: best.value
+      ? [best.value]
+      : [],
+  },
+  {
+    key: 'ready',
+    ids: sortExpeditions(readyIds.value.filter(id => id !== best.value), sort.value, missionGain),
+  },
+  {
+    key: 'later',
+    ids: sortExpeditions(offers.value.filter(id => !readyIds.value.includes(id)), 'easy', missionGain),
+  },
+].filter(section => section.ids.length))
+
+/** Pourquoi la mission ne peut pas partir (chaîne vide si elle le peut). */
+function blockedReason(id: ExpeditionMissionId) {
+  const expedition = store.expeditions.find(e => e.mission === id)
+  if (expedition) {
+    const ms = store.remainingMs(expedition)
+    return ms > 0
+      ? t(`${k}.runningFor`, {
+          time: durationLabel(ms),
+        })
+      : t(`${k}.toCollect`)
+  }
+  const state = statuses.value[id]
+  if (state === 'ready')
+    return ''
+  if (state !== 'none')
+    return t(`${k}.blocked.${state}`)
+  const { posts } = expeditionMissions[id]
+  const plan = planSquad(posts, inMode(dex.shlagemons))
+  const missing = posts.filter((_, i) => !plan[i])
+  const needs = postChips(missing[0]).join(', ')
+  return posts.length > 1
+    ? t(`${k}.missingPosts`, { count: missing.length, total: posts.length, needs })
+    : t(`${k}.missing`, { needs })
+}
+
+function setAway(minutes: number) {
+  away.value = minutes
+  // Sur PC, la fiche suit le meilleur choix tant que l'équipe n'est pas commencée.
+  if (isWide.value && best.value && !squad.value.some(Boolean))
+    pickMission(best.value)
 }
 
 watch(open, (v) => {
@@ -129,7 +192,7 @@ watch(open, (v) => {
   }
   isWide.value = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
   const free = offers.value.filter(id => !running.value.has(id))
-  const first = free.find(id => statuses.value[id] === 'ready') ?? free[0]
+  const first = best.value ?? readyIds.value[0] ?? free[0]
   if (isWide.value && first)
     pickMission(first)
 })
@@ -281,31 +344,75 @@ function launch() {
       <div class="grid grid-rows-[minmax(0,1fr)] min-h-0 flex-1 gap-4 md:grid-cols-[19rem_minmax(0,1fr)]">
         <!-- Liste des missions, défilement propre -->
         <div class="min-h-0 flex-col gap-1.5 text-sm" :class="mission ? 'hidden md:flex' : 'flex'">
-          <p class="shrink-0 text-xs opacity-70">
-            {{ t(`${k}.rotation`, { time: rotation }) }}
-          </p>
-          <ul class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain border rounded-xl divide-y">
-            <li v-for="id in offers" :key="id">
-              <button
-                type="button"
-                class="min-h-14 w-full flex flex-col gap-0.5 border-l-4 px-2.5 py-2 text-left disabled:cursor-not-allowed hover:bg-slate-100 disabled:opacity-60 dark:hover:bg-white/10"
-                :class="missionId === id ? 'border-l-brand bg-brand/10' : 'border-l-transparent'"
-                :disabled="running.has(id)"
-                :aria-pressed="missionId === id"
-                @click="pickMission(id)"
-              >
-                <span class="flex items-center justify-between gap-2">
-                  <span class="min-w-0 truncate font-bold">{{ t(`${k}.missions.${id}.name`) }}</span>
-                  <span class="flex-none rounded-full px-2 py-0.5 text-xs font-semibold" :class="statusClass[rowStatus(id)]">{{ t(`${k}.status.${rowStatus(id)}`) }}</span>
-                </span>
-                <span class="flex flex-wrap items-center gap-x-2 text-xs">
-                  <span class="opacity-70">{{ durationLabel(expeditionMissions[id].durationMs) }} · {{ t(`${k}.postCount`, { n: expeditionMissions[id].posts.length }) }}</span>
-                  <b v-if="mode === 'progress'" class="text-fuchsia-700 dark:text-fuchsia-300">+{{ expeditionRarityGain(expeditionMissions[id]) }} {{ t(`${k}.rarityWord`) }} / {{ t(`${k}.levelWord`) }}</b>
-                  <b v-else class="text-violet-700 dark:text-violet-300"><UiNum :value="expeditionMissions[id].shlagpur * RESOURCE_MULTIPLIER" /> ShlagPur</b>
-                </span>
-              </button>
-            </li>
-          </ul>
+          <div class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain [&>*]:shrink-0">
+            <div class="flex flex-col gap-1">
+              <span class="text-xs opacity-70">{{ t(`${k}.awayLabel`) }}</span>
+              <div class="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/10" role="group" :aria-label="t(`${k}.awayLabel`)">
+                <button
+                  v-for="minutes in awayOptions"
+                  :key="minutes"
+                  type="button"
+                  class="min-h-9 rounded-lg px-1 text-xs font-semibold"
+                  :class="away === minutes ? 'bg-brand text-white shadow' : ''"
+                  :aria-pressed="away === minutes"
+                  @click="setAway(minutes)"
+                >
+                  {{ t(`${k}.away.m${minutes}`) }}
+                </button>
+              </div>
+              <span class="mt-1 text-xs opacity-70">{{ t(`${k}.sortLabel`) }}</span>
+              <div class="grid grid-cols-4 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/10" role="group" :aria-label="t(`${k}.sortLabel`)">
+                <button
+                  v-for="option in sortOptions"
+                  :key="option"
+                  type="button"
+                  class="min-h-9 rounded-lg px-1 text-xs font-semibold leading-tight"
+                  :class="sort === option ? 'bg-brand text-white shadow' : ''"
+                  :aria-pressed="sort === option"
+                  @click="sort = option"
+                >
+                  {{ t(`${k}.sort.${option}`) }}
+                </button>
+              </div>
+            </div>
+
+            <section v-for="section in sections" :key="section.key">
+              <h3 class="mb-1 text-xs font-bold tracking-wider uppercase" :class="section.key === 'best' ? 'text-brand' : 'opacity-60'">
+                <span v-if="section.key === 'best'" aria-hidden="true">★ </span>{{ t(`${k}.section.${section.key}`) }}
+              </h3>
+              <ul class="overflow-hidden rounded-xl divide-y" :class="section.key === 'best' ? 'border-2 border-brand' : 'border'">
+                <li v-for="id in section.ids" :key="id">
+                  <button
+                    type="button"
+                    class="min-h-14 w-full flex flex-col gap-0.5 border-l-4 px-2.5 py-2 text-left disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/10"
+                    :class="missionId === id ? 'border-l-brand bg-brand/10' : 'border-l-transparent'"
+                    :disabled="running.has(id)"
+                    :aria-pressed="missionId === id"
+                    @click="pickMission(id)"
+                  >
+                    <span class="w-full flex items-start justify-between gap-2" :class="section.key === 'later' ? 'opacity-60' : ''">
+                      <span class="min-w-0 flex flex-col gap-0.5">
+                        <span class="truncate font-bold">{{ t(`${k}.missions.${id}.name`) }}</span>
+                        <LaboratoryExpeditionDifficulty :level="expeditionMissions[id].difficulty" />
+                        <span class="text-xs opacity-70">{{ durationLabel(expeditionMissions[id].durationMs) }} · {{ t(`${k}.postCount`, { n: expeditionMissions[id].posts.length }) }} · <template v-if="mode === 'resources'">2 × </template>{{ t(`${k}.box.${expeditionMissions[id].box}`) }}</span>
+                      </span>
+                      <span class="flex flex-none flex-col items-end text-right">
+                        <b v-if="mode === 'progress'" class="text-lg text-fuchsia-700 leading-tight dark:text-fuchsia-300">+{{ expeditionRarityGain(expeditionMissions[id]) }}</b>
+                        <b v-else class="text-lg text-violet-700 leading-tight dark:text-violet-300"><UiNum :value="missionGain(expeditionMissions[id])" /></b>
+                        <span class="text-[11px] opacity-70">{{ mode === 'progress' ? t(`${k}.gainUnit`) : 'ShlagPur' }}</span>
+                        <span v-if="sort === 'rate'" class="text-[11px] font-semibold"><UiNum :value="perHour(expeditionMissions[id])" />/h</span>
+                      </span>
+                    </span>
+                    <span v-if="section.key === 'later'" class="text-xs text-amber-700 font-semibold dark:text-amber-300">{{ blockedReason(id) }}</span>
+                  </button>
+                </li>
+              </ul>
+            </section>
+
+            <p class="text-xs opacity-70">
+              {{ t(`${k}.rotation`, { time: rotation }) }}
+            </p>
+          </div>
         </div>
 
         <!-- Fiche mission + équipage -->
@@ -317,6 +424,7 @@ function launch() {
             <p class="text-xs opacity-70">
               {{ t(`${k}.returnIn`, { time: durationLabel(mission.durationMs) }) }} · {{ t(`${k}.postCount`, { n: mission.posts.length }) }}
             </p>
+            <LaboratoryExpeditionDifficulty class="mt-1" :level="mission.difficulty" />
           </div>
 
           <div v-if="status === 'maxed'" class="border border-amber-500 rounded-xl bg-amber-50 p-3 dark:bg-amber-500/10">

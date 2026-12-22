@@ -1,0 +1,304 @@
+import type { QuestTarget } from '~/type/quest'
+
+/**
+ * Séries de quêtes : un personnage, ses étapes dans l'ordre, ses dialogues
+ * (`questSeries.i18n.yml`). Chaque étape relit un compteur déjà sauvegardé,
+ * les exploits passés comptent. Une série finie donne un succès.
+ */
+export interface SeriesStep {
+  id: string
+  /** Compteur lu (voir `seriesStats` dans `composables/useQuests`). */
+  stat: string
+  min: number
+  target?: QuestTarget
+}
+
+export interface QuestSeries {
+  id: string
+  /** Portrait dans `public/characters/`. */
+  giver: string
+  icon?: string
+  /** Niveau à partir duquel la série se propose ; sert aussi à la récompense. */
+  level: number
+  steps: SeriesStep[]
+}
+
+function series(id: string, giver: string, level: number, steps: [string, number, QuestTarget?][], icon?: string): QuestSeries {
+  return {
+    id,
+    giver,
+    icon,
+    level,
+    steps: steps.map(([stat, min, target], i) => ({
+      id: `series:${id}:${i + 1}`,
+      stat,
+      min,
+      target,
+    })),
+  }
+}
+
+export const questSeries: QuestSeries[] = [
+  series('caillou', 'caillou', 10, [
+    [
+      'king:bois-de-bouffon',
+      1,
+      { kind: 'zone', zone: 'bois-de-bouffon', king: true },
+    ],
+    [
+      'couch',
+      1,
+      { kind: 'poi', poi: 'couch' },
+    ],
+    [
+      'hatch',
+      1,
+      { kind: 'poi', poi: 'poulailler' },
+    ],
+    [
+      'villagewin',
+      5,
+      { kind: 'poi', poi: 'minigame' },
+    ],
+    [
+      'couch',
+      10,
+      { kind: 'poi', poi: 'couch' },
+    ],
+  ]),
+  series('balkanusse', 'patrick-balkanusse', 30, [
+    [
+      'chips',
+      1000,
+      { kind: 'poi', poi: 'casino' },
+    ],
+    [
+      'donate',
+      10,
+      { kind: 'poi', poi: 'emmosuce' },
+    ],
+    [
+      'blackjack',
+      1,
+      { kind: 'poi', poi: 'casino' },
+    ],
+    [
+      'poker',
+      1,
+      { kind: 'poi', poi: 'casino' },
+    ],
+    [
+      'chips',
+      25000,
+      { kind: 'poi', poi: 'casino' },
+    ],
+  ]),
+  series('filou', 'francois-filou', 40, [
+    [
+      'multiexp',
+      1,
+      { kind: 'multiExp' },
+    ],
+    [
+      'reply',
+      3,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'implant',
+      1,
+      { kind: 'poi', poi: 'factory' },
+    ],
+    [
+      'expedition',
+      1,
+      { kind: 'poi', poi: 'laboratory' },
+    ],
+    [
+      'implant',
+      50,
+      { kind: 'poi', poi: 'factory' },
+    ],
+  ]),
+  series('dugenou', 'dugenou-et-fils', 50, [
+    [
+      'mail',
+      3,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'attach',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'expedition',
+      3,
+      { kind: 'poi', poi: 'laboratory' },
+    ],
+    [
+      'slip',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'wave',
+      10,
+      { kind: 'poi', poi: 'laboratory' },
+    ],
+  ], 'i-carbon-delivery'),
+  series('volore', 'vincent-volore', 50, [
+    [
+      'like',
+      5,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'mail',
+      10,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'listen',
+      5,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'playlist',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'reply',
+      10,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ], 'i-carbon-money'),
+  series('etron', 'etron-muscle', 20, [
+    [
+      'etrc',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    ['box', 5],
+    [
+      'etrcwin',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'etrcloss',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'etrc',
+      100,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ]),
+  series('bureau', 'prof-merdant', 20, [
+    [
+      'note',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'folder',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'draw',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'wallpaper',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'trash',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'note',
+      5,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ]),
+  series('borne', 'jordan-bavardella', 20, [
+    [
+      'pcgame-mines',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-ricochet',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-lights',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-sokoban',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-sudoku',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-chess',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'pcgame-picross',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ]),
+  series('rois', 'prof-merdant', 5, [
+    ['kings', 5],
+    ['kings', 10],
+    ['badge', 4],
+    ['kings', 20],
+    ['challenge', 1],
+  ]),
+  series('tourisme', 'ondejeune', 10, [
+    [
+      'arcade',
+      3,
+      { kind: 'poi', poi: 'minigame' },
+    ],
+    [
+      'dojo',
+      1,
+      { kind: 'poi', poi: 'dojo' },
+    ],
+    [
+      'breed',
+      1,
+      { kind: 'poi', poi: 'breeding' },
+    ],
+    [
+      'rest',
+      1,
+      { kind: 'poi', poi: 'restHome' },
+    ],
+    ['burnout', 1],
+    [
+      'arcade',
+      7,
+      { kind: 'poi', poi: 'minigame' },
+    ],
+  ]),
+]

@@ -4502,12 +4502,6 @@ components:
       launchResources: Launch · {n} ShlagPur and 2 boxes
       levelWord: lvl
       modeLabel: Mission type
-      status:
-        ready: Ready
-        maxed: All maxed
-        busy: All busy
-        none: Not qualified
-        running: In progress
       gains: +{rarity} rar. · +{levels} lvl
       allMaxedTitle: Those who qualify are already maxed
       allMaxedResources: They have nothing left to gain. In resources mode you can still send them and bring back more loot.
@@ -4519,6 +4513,34 @@ components:
       maxedSection: Maxed, they fill the team and gain nothing
       shownOf: '{shown} shown of {total} that qualify.'
       nothingToGain: At least one Shlagémon must have something to gain
+      awayLabel: I’ll be back in
+      away:
+        m10: 10 min
+        m60: 1 h
+        m180: 3 h+
+      sortLabel: Sort ready missions
+      sort:
+        gain: Loot
+        rate: Per hour
+        easy: Easy
+        fast: Fast
+      section:
+        best: Best pick
+        ready: Ready to go
+        later: Not yet
+      difficulty:
+        d1: Easy
+        d2: Medium
+        d3: Hard
+        d4: Extreme
+      gainUnit: rar. & lvl
+      runningFor: In progress, back in {time}
+      toCollect: Done, ready to collect
+      blocked:
+        maxed: Those who qualify are all maxed
+        busy: Those who qualify are busy
+      missing: 'Missing: {needs}'
+      missingPosts: 'Missing {count} of {total} slot(s): {needs}'
     Hub:
       ship: Go hunting
       shipHint: Ship · asteroids, waves, legendary signals
@@ -5522,6 +5544,9 @@ components:
       openPanel: See all quests
       flag: Current quest
       discoveriesHere: '{n} discoveries to make here'
+      series: Series ({done}/{total})
+      side: Side quests
+      questsHere: '{n} quests to do here'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9335,6 +9360,225 @@ data:
       books10: Zone bailiff
       books20: Walking land registry
       ondejeune: Invited to tomorrow
+  questSeries:
+    caillou:
+      title: Not one hair out of place
+      reward: Caillou finally says something nice. Once. It is on loan.
+      outro: "Caillou: 'You're my bro. My honorary bald bro. Do not touch your hair, it cancels everything.'"
+      steps:
+        '1':
+          title: Take back the Jesters' Wood
+          line: "'The coach who replaced me sells shouting courses. Go shut him up. For free, that's what will hurt.'"
+        '2':
+          title: Finish a session on my couch
+          line: "'The couch shapes young minds. There is also a March pizza under it. Lifelong learning.'"
+        '3':
+          title: Hatch an egg
+          line: "'I want to see something born without hair. It restores my faith in nature.'"
+        '4':
+          title: Win 5 village mini-games
+          line: "'Win five times. Then I tell everyone I taught you.'"
+        '5':
+          title: Ten couch sessions
+          line: "'Ten. The couch has your shape now. Legally, you are a cushion.'"
+    balkanusse:
+      title: Nothing is mine
+      reward: Balkanusse makes you a front name. An honour and a hazard.
+      outro: "Balkanusse: 'Congratulations. The villa is in your name. So are the taxes. I own nothing, ask my wife.'"
+      steps:
+        '1':
+          title: Wager 1,000 chips
+          line: "'This casino is not mine. But do me a favour and lose in it.'"
+        '2':
+          title: Donate 10 items
+          line: "'Give to the poor. Get a receipt. The receipt is the point.'"
+        '3':
+          title: Draw a blackjack
+          line: "'Twenty-one. Like my assets: nobody can count that high.'"
+        '4':
+          title: Win a poker hand
+          line: "'Bluff. If the judge looks at you, say you are very ill. Works. I tried the fresh air.'"
+        '5':
+          title: Wager 25,000 chips
+          line: "'Now you gamble like an elected official. With money, not necessarily yours.'"
+    filou:
+      title: A very real job
+      reward: Filou signs you a work certificate. The first one he has not backdated.
+      outro: "Filou: 'You actually worked. Suspicious. I cannot have that on my team.'"
+      steps:
+        '1':
+          title: Plug in the Multi-EXP
+          line: "'XP without fighting! Scandalous. Plug one in so I can see.'"
+        '2':
+          title: Reply 3 times on Shlag Messenger
+          line: "'Answer my voters. I can't, I am being fitted for a suit.'"
+        '3':
+          title: Install an implant
+          line: "'A chip that works for you. Declare it as a parliamentary assistant.'"
+        '4':
+          title: Send an expedition
+          line: "'Send them far away. Absence bills very well.'"
+        '5':
+          title: Reach 50 implants
+          line: "'Fifty jobs created. Nobody hired. That is my manifesto.'"
+    dugenou:
+      title: Logistics
+      reward: Dugenou and Sons send your bonus. By parcel, no sender, postage due.
+      outro: "Dugenou and Sons: 'The firm thanks you. Since 1720 we have never known what we were shipping.'"
+      steps:
+        '1':
+          title: Read 3 mails
+          line: "'Dear associate, please read this. Then forget it. Forgetting is our core business.'"
+        '2':
+          title: Open an attachment
+          line: "'The attachment is perfectly safe. It was signed by someone who no longer exists.'"
+        '3':
+          title: Send 3 expeditions
+          line: "'Ships leave empty and come back full. No, do not ask.'"
+        '4':
+          title: Make a deal on Slip Road
+          line: "'You found Slip Road. We are not on it. We are its top seller.'"
+        '5':
+          title: Clear 10 waves at the lab
+          line: "'The competition is trying to source from us. Defend the family heritage.'"
+    volore:
+      title: As seen on TV
+      reward: Volloré runs a very kind report about you. Nobody asked you.
+      outro: "Volloré: 'You are on all three of my channels tonight. Favourably. For as long as I say.'"
+      steps:
+        '1':
+          title: Like 5 touits
+          line: "'Like things. Liking is already voting like me.'"
+        '2':
+          title: Read 10 mails
+          line: "'Read everything. Then I buy your inbox and read it too.'"
+        '3':
+          title: Listen to 5 tracks
+          line: "'Five tracks. All mine, including the silence in between.'"
+        '4':
+          title: Create a playlist
+          line: "'An editorial line! I'm buying it. You may stay, as an intern.'"
+        '5':
+          title: Reply 10 times
+          line: "'Ten replies and no right of reply. You are ready for journalism.'"
+    etron:
+      title: Bound for Mars
+      reward: Étron Muscle books you a seat to Mars. Leaving next year, like every year.
+      outro: "Étron Muscle: 'You're on the rocket. Well, your name is on a sticker. On the rocket. Which exploded. Total success.'"
+      steps:
+        '1':
+          title: Buy ETRC
+          line: "'Buy. I post, it goes up. I post again, it goes down. Science.'"
+        '2':
+          title: Open 5 loot boxes
+          line: "'Paid randomness: the only product I ship on time.'"
+        '3':
+          title: Sell ETRC at a profit
+          line: "'You made money off me. My lawyers call that harassment.'"
+        '4':
+          title: Sell ETRC at a loss
+          line: "'Now you're part of the community. Welcome, true believer.'"
+        '5':
+          title: Hold 100 ETRC
+          line: "'A hundred shares. You get a vote: you vote for me.'"
+    bureau:
+      title: The Sunday technician
+      reward: Merdant hands you the keys to his PC. He forgot he has no PC.
+      outro: "Merdant: 'You tidied my computer. Now I can't find anything. Before, at least I knew it was lost.'"
+      steps:
+        '1':
+          title: Write a note on the PC
+          line: "'Write down my next idea. I haven't had it. Leave room.'"
+        '2':
+          title: Create a folder
+          line: "'Call it Serious Research. No one will ever open it.'"
+        '3':
+          title: Draw something in Paint
+          line: "'Draw me a Shlagémon. Not that one. The other one, with the problems.'"
+        '4':
+          title: Change the wallpaper
+          line: "'Put a holiday photo. Anyone's holiday.'"
+        '5':
+          title: Empty the bin
+          line: "'My thesis was in there. Fine. It belonged there.'"
+        '6':
+          title: Keep 5 notes
+          line: "'Five notes. More than I ever published.'"
+    borne:
+      title: The score is the manifesto
+      reward: Bavardella offers you a spot in the video. From behind, out of focus.
+      outro: "Bavardella: 'I filmed everything. Your seven wins, my haircut up front. We'll say it was my idea.'"
+      steps:
+        '1':
+          title: Win at Minesweeper
+          line: "'Minesweeper. I know it: you avoid topics that blow up.'"
+        '2':
+          title: Win at Ricochet
+          line: "'Like my debate answers: it leaves, it comes back, it hits nothing.'"
+        '3':
+          title: Win at Lights Out
+          line: "'Turn all the lights off. My energy policy, costed at last.'"
+        '4':
+          title: Win at Sokoban
+          line: "'Pushing crates. A real job. I respect it, from afar, on camera.'"
+        '5':
+          title: Win at Sudoku
+          line: "'A different number in every box. Far too diverse, nice score though.'"
+        '6':
+          title: Solve a chess puzzle
+          line: "'Mate in two. Same for me: two sentences and I've got nothing left.'"
+        '7':
+          title: Finish a picross
+          line: "'Filled squares that end up making a picture. Like my cue cards.'"
+    rois:
+      title: The kings' tour
+      reward: The kings send Merdant a group invoice. He files it in the bin. You are officially unbearable.
+      outro: "Merdant: 'Twenty kings beaten. They complained to me. I said I had never heard of you.'"
+      steps:
+        '1':
+          title: Beat 5 zone kings
+          line: "'Five kings. In a democracy we call that a crisis.'"
+        '2':
+          title: Beat 10 zone kings
+          line: "'Ten. The survivors formed a union. They are all general secretary.'"
+        '3':
+          title: Hold all 4 arena badges
+          line: "'Four badges. Sew them somewhere nobody will look.'"
+        '4':
+          title: Beat all 20 kings
+          line: "'None left. They are making more. Kings are like that.'"
+        '5':
+          title: Win an arena Challenge
+          line: "'You went back. Voluntarily. I should study you.'"
+    tourisme:
+      title: Social tourism
+      reward: Ondéjeune hands you a village guide. Every page is about her beds.
+      outro: "Ondéjeune: 'You've seen it all. Seriously. And not one croissant brought back.'"
+      steps:
+        '1':
+          title: Win mini-games in 3 villages
+          line: "'Go see the other villages. Come back and tell me if they have croissants.'"
+        '2':
+          title: Finish a dojo training
+          line: "'The dojo. People who sweat on purpose. Wild.'"
+        '3':
+          title: Collect a breeding egg
+          line: "'Collect the egg. If there's an omelette, I'm coming.'"
+        '4':
+          title: A full night at the inn
+          line: "'A whole night. All of it. No waking up. Yeah, I know, wild idea.'"
+        '5':
+          title: Exhaust a Shlagémon
+          line: "'Wear one out and bring it back. I need the work.'"
+        '6':
+          title: Win mini-games in 7 villages
+          line: "'Seven villages. You've got more stamps than I've got guests.'"
+    ondejeune:
+      title: Breakfast
+      reward: Ondéjeune still owes you breakfast. Now in writing.
+    all:
+      title: Everyone’s friend (unfortunately)
+      reward: Finish every quest series.
 layouts:
   NotFound:
     not-found: Page not found

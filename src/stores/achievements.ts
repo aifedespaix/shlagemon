@@ -2,6 +2,8 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import type { EtronSignal } from '~/utils/etronTriggers'
 import { defineStore } from 'pinia'
 import { nextTick } from 'vue'
+import { arcSteps } from '~/data/quests'
+import { questSeries } from '~/data/questSeries'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -623,6 +625,28 @@ export const useAchievementsStore = defineStore('achievements', () => {
       defMap[def.id] = def
     })
   })
+  /** Une série de quêtes finie (l'arc d'Ondéjeune compris), et toutes à la fois. */
+  const questGroups = [
+    ...questSeries.map(q => ({ id: q.id, last: q.steps.at(-1)!.id })),
+    {
+      id: 'ondejeune',
+      last: arcSteps.at(-1)!,
+    },
+  ]
+  for (const id of [
+    ...questGroups.map(g => g.id),
+    'all',
+  ]) {
+    const def = {
+      id: `series-${id}`,
+      title: `data.questSeries.${id}.title`,
+      description: `data.questSeries.${id}.reward`,
+      icon: 'mdi:script-text',
+    }
+    defs.push(def)
+    defMap[def.id] = def
+  }
+
   const hiddenSeries = new Map(featureSeries.flatMap(s => s.hidden
     ? s.thresholds.map(n => [`${s.key}-${n}`, s.hidden] as const)
     : []))
@@ -632,7 +656,7 @@ export const useAchievementsStore = defineStore('achievements', () => {
   function isVisible(id: string): boolean {
     if (unlocked.value[id])
       return true
-    const hidden = hiddenSeries.get(id)
+    const hidden = hiddenSeries.get(id as `${string}-${number}`)
     if (hidden)
       return hidden === 'slip' && slipRoad.discovered
     // Le boss final reste secret tant qu'il ne s'est pas montré.
@@ -851,6 +875,17 @@ export const useAchievementsStore = defineStore('achievements', () => {
         nextTick(() => announceUnlocked(consumeUnlocked()))
     }, { immediate: true })
   })
+
+  const quests = useQuestsStore()
+  watch(() => questGroups.filter(g => quests.done[g.last]).map(g => g.id).join(), () => {
+    const before = recentlyUnlocked.length
+    const finished = questGroups.filter(g => quests.done[g.last])
+    finished.forEach(g => unlock(`series-${g.id}`))
+    if (finished.length === questGroups.length)
+      unlock('series-all')
+    if (recentlyUnlocked.length > before)
+      nextTick(() => announceUnlocked(consumeUnlocked()))
+  }, { immediate: true })
 
   function checkZoneAchievements() {
     zonesData.forEach((z) => {

@@ -12,6 +12,7 @@ const icons = {
   book: 'i-carbon-notebook',
   discovery: 'i-carbon-search',
   arc: 'i-carbon-chat',
+  series: 'i-carbon-chat',
 }
 </script>
 

@@ -4509,12 +4509,6 @@ components:
       launchResources: Lancer · {n} ShlagPur et 2 boîtes
       levelWord: niv.
       modeLabel: Type de sortie
-      status:
-        ready: Faisable
-        maxed: Tous au max
-        busy: Tous occupés
-        none: Conditions non remplies
-        running: En cours
       gains: +{rarity} rar. · +{levels} niv.
       allMaxedTitle: Ceux qui conviennent sont déjà au maximum
       allMaxedResources: Ils n’ont plus rien à monter. En mode ressources, tu peux les envoyer quand même et ramener plus de butin.
@@ -4526,6 +4520,34 @@ components:
       maxedSection: Au maximum, ils complètent l’équipe sans rien gagner
       shownOf: '{shown} affichés sur {total} qui conviennent.'
       nothingToGain: Il faut au moins un Shlagémon qui progresse
+      awayLabel: Je reviens dans
+      away:
+        m10: 10 min
+        m60: 1 h
+        m180: 3 h et +
+      sortLabel: Trier les missions prêtes
+      sort:
+        gain: Butin
+        rate: Par heure
+        easy: Facile
+        fast: Rapide
+      section:
+        best: Meilleur choix
+        ready: Prêtes à partir
+        later: Pas encore
+      difficulty:
+        d1: Facile
+        d2: Moyen
+        d3: Difficile
+        d4: Extrême
+      gainUnit: rar. et niv.
+      runningFor: En cours, retour dans {time}
+      toCollect: Terminée, à récupérer
+      blocked:
+        maxed: Ceux qui conviennent sont tous au max
+        busy: Ceux qui conviennent sont occupés
+      missing: 'Il manque : {needs}'
+      missingPosts: 'Il manque {count} poste(s) sur {total} : {needs}'
     Hub:
       ship: Partir chasser
       shipHint: Vaisseau · astéroïdes, vagues, signaux légendaires
@@ -5529,6 +5551,9 @@ components:
       openPanel: Voir toutes les quêtes
       flag: Quête en cours
       discoveriesHere: '{n} découvertes à faire ici'
+      series: Séries ({done}/{total})
+      side: Quêtes secondaires
+      questsHere: '{n} quêtes à faire ici'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -9335,6 +9360,225 @@ data:
       books10: Huissier de zone
       books20: Cadastre vivant
       ondejeune: Invité à demain
+  questSeries:
+    caillou:
+      title: Pas un cheveu qui dépasse
+      reward: Caillou te donne enfin un mot gentil. Un seul. Il l'a emprunté.
+      outro: "Caillou : « T'es mon reuf. Mon reuf chauve d'honneur. Touche pas à tes cheveux, ça annule tout. »"
+      steps:
+        '1':
+          title: Reprendre le Bois des Bouffons
+          line: « Le coach qui m'a remplacé vend des formations pour crier. Va le faire taire. Gratuitement, c'est ça qui le vexera. »
+        '2':
+          title: Finir une séance sur mon canapé
+          line: « Le canapé forme la jeunesse. Aussi il y a une pizza de mars dessous, c'est de la formation continue. »
+        '3':
+          title: Faire éclore un œuf
+          line: « Je veux voir un truc naître sans cheveux. Ça me rassure sur la nature. »
+        '4':
+          title: Gagner 5 mini-jeux de village
+          line: « Gagne cinq fois. Après je dis à tout le monde que c'est moi qui t'ai appris. »
+        '5':
+          title: Dix séances de canapé
+          line: « Dix. Le canapé a ta forme maintenant. Légalement, t'es un coussin. »
+    balkanusse:
+      title: Rien n'est à moi
+      reward: Balkanusse te nomme prête-nom. C'est un honneur et un risque.
+      outro: 'Balkanusse : « Félicitations. La villa est à ton nom. Les impôts aussi. Moi je ne possède rien, demande à ma femme. »'
+      steps:
+        '1':
+          title: Miser 1 000 jetons au casino
+          line: « Ce casino n'est pas à moi. Mais fais-moi plaisir, perds dedans. »
+        '2':
+          title: Donner 10 objets à Émmosüce
+          line: « Donne aux pauvres. Fais-toi un reçu. Le reçu, c'est ça qui compte. »
+        '3':
+          title: Tirer un blackjack
+          line: '« Vingt-et-un. Exactement comme mon patrimoine : personne ne sait compter jusque-là. »'
+        '4':
+          title: Gagner une main de poker
+          line: « Bluffe. Si le juge te regarde, tu dis que tu es très malade. Ça marche, j'ai testé le grand air. »
+        '5':
+          title: Miser 25 000 jetons
+          line: « Là tu joues comme un élu. Avec de l'argent, et pas forcément le tien. »
+    filou:
+      title: Un emploi très réel
+      reward: Filou te signe une attestation de travail. La première de sa vie qu'il n'a pas postdatée.
+      outro: "Filou : « Vous avez réellement travaillé. C'est suspect. Je ne veux pas de ça dans mon équipe. »"
+      steps:
+        '1':
+          title: Brancher le Multi-EXP
+          line: « De l'XP sans combattre ! Scandaleux. Branchez-en un pour moi, que je constate. »
+        '2':
+          title: Répondre 3 fois sur Shlag Messenger
+          line: « Répondez à mes électeurs. Moi je ne peux pas, j'essaie un costume. »
+        '3':
+          title: Poser un implant à l'usine
+          line: « Une puce qui travaille à votre place. Déclarez-la comme assistante parlementaire. »
+        '4':
+          title: Envoyer une expédition
+          line: « Envoyez-les loin. Une absence, ça se facture très bien. »
+        '5':
+          title: Totaliser 50 implants
+          line: « Cinquante emplois créés. Zéro personne embauchée. C'est mon programme. »
+    dugenou:
+      title: La logistique
+      reward: Dugenou et Fils t'envoient la prime. En colis, sans expéditeur, avec des frais de port à ta charge.
+      outro: "Dugenou et Fils : « La maison vous remercie. Depuis 1720, nous n'avons jamais rien su de ce que nous transportions. »"
+      steps:
+        '1':
+          title: Lire 3 mails au cybercafé
+          line: « Cher collaborateur, veuillez lire ceci. Puis oublier. L'oubli est notre cœur de métier. »
+        '2':
+          title: Ouvrir une pièce jointe
+          line: « La pièce jointe est parfaitement sûre. Elle a été signée par quelqu'un qui n'existe plus. »
+        '3':
+          title: Envoyer 3 expéditions
+          line: « Des bateaux qui partent vides et reviennent pleins. Non, ne posez pas la question. »
+        '4':
+          title: Faire affaire sur Slip Road
+          line: « Vous avez trouvé Slip Road. Nous n'y sommes pas. Nous y sommes le plus gros vendeur. »
+        '5':
+          title: Repousser 10 vagues au labo
+          line: « La concurrence tente de s'approvisionner chez nous. Défendez le patrimoine familial. »
+    volore:
+      title: Vu à la télé
+      reward: Volloré te consacre un reportage très sympathique. Tu n'as pas été consulté.
+      outro: 'Volloré : « Vous passez ce soir sur mes trois chaînes. En bien. Tant que je le décide. »'
+      steps:
+        '1':
+          title: Aimer 5 touits
+          line: « Aimez. Aimer, c'est déjà voter comme moi. »
+        '2':
+          title: Lire 10 mails
+          line: « Lisez tout. Ensuite je rachète votre boîte mail, et je lirai aussi. »
+        '3':
+          title: Écouter 5 morceaux sur Splotireichy
+          line: « Cinq morceaux. Ils sont tous à moi, même le silence entre eux. »
+        '4':
+          title: Créer une playlist
+          line: « Une ligne éditoriale ! Je la rachète. Vous pouvez rester, comme stagiaire. »
+        '5':
+          title: Répondre 10 fois sur Messenger
+          line: « Dix réponses sans droit de réponse. Vous êtes prêt pour le journalisme. »
+    etron:
+      title: Direction Mars
+      reward: Étron Muscle te réserve une place pour Mars. Départ l'an prochain, comme chaque année.
+      outro: "Étron Muscle : « T'es dans la fusée. Enfin, ton nom est sur un autocollant. Sur la fusée. Qui a explosé. Succès total. »"
+      steps:
+        '1':
+          title: Acheter de l'ETRC
+          line: « Achète. Je touite, ça monte. Je retouite, ça descend. C'est la science. »
+        '2':
+          title: Ouvrir 5 loot boxes
+          line: "« Le hasard payant : le seul produit que je livre à l'heure. »"
+        '3':
+          title: Vendre de l'ETRC avec un gain
+          line: « Tu as gagné de l'argent sur mon dos. Mes avocats appellent ça du harcèlement. »
+        '4':
+          title: Vendre de l'ETRC à perte
+          line: « Là tu fais partie de la communauté. Bienvenue chez les vrais. »
+        '5':
+          title: Détenir 100 ETRC
+          line: '« Cent parts. Tu as le droit de vote : tu votes pour moi. »'
+    bureau:
+      title: Le technicien du dimanche
+      reward: Merdant te remet les clés de son PC. Il a oublié qu'il n'a pas de PC.
+      outro: "Merdant : « Vous avez rangé mon ordinateur. Je ne retrouve plus rien. Avant, au moins, je savais que c'était perdu. »"
+      steps:
+        '1':
+          title: Écrire une note sur le PC
+          line: « Notez ma prochaine idée. Je ne l'ai pas encore. Laissez de la place. »
+        '2':
+          title: Créer un dossier
+          line: « Appelez-le \"Recherches sérieuses\". Personne ne l'ouvrira jamais. »
+        '3':
+          title: Faire un dessin dans Paint
+          line: « Dessinez-moi un Shlagémon. Non, pas celui-là. L'autre, avec les problèmes. »
+        '4':
+          title: Changer le fond d'écran
+          line: « Mettez-moi une photo de vacances. Les vacances de n'importe qui. »
+        '5':
+          title: Vider la corbeille
+          line: « Il y avait ma thèse dedans. Très bien. Elle y était à sa place. »
+        '6':
+          title: Avoir 5 notes
+          line: « Cinq notes. C'est plus que tout ce que j'ai publié. »
+    borne:
+      title: Le programme, c'est le score
+      reward: Bavardella te propose d'être sur sa vidéo. De dos, et flou.
+      outro: "Bavardella : « J'ai tout filmé. Tes sept victoires, ma coupe au premier plan. On dira que c'était mon idée. »"
+      steps:
+        '1':
+          title: Gagner au démineur
+          line: '« Démineur. Je connais : on évite les sujets qui explosent. »'
+        '2':
+          title: Gagner à Ricochet
+          line: '« Ricochet, comme mes réponses en débat : ça part, ça revient, ça ne touche rien. »'
+        '3':
+          title: Gagner à Lumières
+          line: « Éteindre toutes les lumières. Mon programme énergie, enfin chiffré. »
+        '4':
+          title: Gagner à Sokoban
+          line: « Pousser des caisses. Un métier. Je le respecte, de loin, filmé. »
+        '5':
+          title: Gagner au sudoku
+          line: « Des chiffres différents dans chaque case. Trop de diversité, mais bon score. »
+        '6':
+          title: Résoudre un problème d'échecs
+          line: "« Mat en deux. Moi c'est pareil : deux phrases et je n'ai plus rien. »"
+        '7':
+          title: Terminer un picross
+          line: « Des cases noircies qui finissent par faire une image. Pareil que mes fiches. »
+    rois:
+      title: La tournée des rois
+      reward: Les rois envoient une facture groupée à Merdant. Il la classe dans la corbeille. Tu es officiellement insupportable.
+      outro: "Merdant : « Vingt rois battus. Ils se sont plaints à moi. J'ai dit que je ne vous connaissais pas. »"
+      steps:
+        '1':
+          title: Battre 5 rois de zone
+          line: « Cinq rois. En démocratie on appelle ça une crise. »
+        '2':
+          title: Battre 10 rois de zone
+          line: « Dix. Les survivants ont créé un syndicat. Ils sont tous secrétaire général. »
+        '3':
+          title: Avoir les 4 badges d'arène
+          line: « Quatre badges. Cousez-les quelque part où on ne les verra pas. »
+        '4':
+          title: Battre les 20 rois
+          line: « Il n'en reste plus. Ils en refont. C'est ça, les rois. »
+        '5':
+          title: Gagner un Défi d'arène
+          line: « Vous y retournez. Volontairement. J'ai une étude à faire sur vous. »
+    tourisme:
+      title: Tourisme social
+      reward: Ondéjeune te remet un guide des villages. Toutes les pages parlent de son lit.
+      outro: "Ondéjeune : « T'as tout visité. Grave. Et t'as même pas rapporté de croissants. »"
+      steps:
+        '1':
+          title: Gagner un mini-jeu dans 3 villages
+          line: « Va voir les autres villages. Reviens me dire s'ils ont des croissants. »
+        '2':
+          title: Finir un entraînement au dojo
+          line: « Le dojo. Des gens qui transpirent exprès. C'est de ouf. »
+        '3':
+          title: Récupérer un œuf d'élevage
+          line: « Récupère l'œuf. Si tu fais une omelette je viens. »
+        '4':
+          title: Une nuit complète Au Veau Couché
+          line: « Une vraie nuit. En entier. Sans réveiller. Ouais, je sais, c'est un concept. »
+        '5':
+          title: Épuiser un Shlagémon
+          line: « Crève-en un de fatigue puis ramène-le. Faut bien que je travaille. »
+        '6':
+          title: Gagner un mini-jeu dans 7 villages
+          line: « Sept villages. T'as plus de tampons que moi de clients. »
+    ondejeune:
+      title: Le petit déj
+      reward: Ondéjeune te doit toujours le petit déj. Maintenant par écrit.
+    all:
+      title: Ami de tout le monde (malheureusement)
+      reward: Terminer toutes les séries de quêtes.
 layouts:
   NotFound:
     not-found: Page introuvable

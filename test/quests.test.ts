@@ -2,6 +2,7 @@ import type { QuestFacts } from '../src/utils/quests'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { arcSteps, questChapters, savageQuestZones, zoneBooks } from '../src/data/quests'
+import { questSeries } from '../src/data/questSeries'
 import { useQuestsStore } from '../src/stores/quests'
 import { chapterComplete, currentStep, ownsSpecies, satisfiedQuests, speciesFamily, visibleChapters } from '../src/utils/quests'
 import { applySave } from '../src/utils/save-code'
@@ -28,6 +29,7 @@ function facts(over: Partial<QuestFacts> = {}): QuestFacts {
     expeditions: 0,
     shares: 0,
     multiExp: false,
+    stats: {},
     ...over,
   }
 }
@@ -68,6 +70,16 @@ describe('quests', () => {
     const done = Object.fromEntries(savageQuestZones.slice(0, 8).map(z => [`king:${z.id}`, true]))
     expect(currentStep(done, false, { level: 40, limit: 19 })?.step.id).toBe('badge:arena20')
     expect(currentStep({}, false, { level: 3, limit: 19 })?.step.id).toBe('king:plaine-kekette')
+  })
+
+  it('runs a series in order and keeps what is done', () => {
+    const [first, second] = questSeries[0].steps
+    expect(satisfiedQuests(facts({
+      stats: { [second.stat]: 99 },
+    }))).not.toContain(second.id)
+    const stats = { [first.stat]: first.min, [second.stat]: second.min }
+    expect(satisfiedQuests(facts({ stats }))).toEqual([first.id, second.id])
+    expect(satisfiedQuests(facts(), { [first.id]: true })).toContain(first.id)
   })
 
   it('validates the inn discovery as soon as one is put to bed, even woken early', () => {
