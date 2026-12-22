@@ -2537,7 +2537,7 @@ components:
       multiOn: Multi-EXP
       multiOff: Remove from Multi-EXP
       keepGoing: Keep swiping
-      release: Release
+      armed: Ready
       toastFinished: '{name} moved to Finished'
       toastReopened: '{name} is back in progress'
       toastMultiOn: '{name} joined the Multi-EXP'
