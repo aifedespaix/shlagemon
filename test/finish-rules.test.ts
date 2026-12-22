@@ -7,7 +7,7 @@ const limits = {
   anomalyMaxLevel: 200,
   anomalyMaxRarity: 200,
   anomaly: false,
-  isLineageComplete: () => true,
+  isLineageDone: () => true,
 }
 function mon(over: Record<string, unknown> = {}) {
   return {
@@ -24,13 +24,13 @@ describe('finishRules', () => {
   it('propose un Shlagémon final, niveau et rareté max', () => {
     expect(meetsFinishRules(mon(), DEFAULT_FINISH_RULES, limits)).toBe(true)
   })
-  it('refuse une lignée incomplète, même pour la dernière forme', () => {
+  it('refuse tant qu\'une évolution suivante manque', () => {
     expect(meetsFinishRules(mon(), DEFAULT_FINISH_RULES, {
       ...limits,
-      isLineageComplete: () => false,
+      isLineageDone: () => false,
     })).toBe(false)
   })
-  it('propose aussi une forme intermédiaire si la lignée est complète', () => {
+  it('propose une forme intermédiaire si ses évolutions sont possédées', () => {
     const m = mon({
       base: {
         id: 'x',

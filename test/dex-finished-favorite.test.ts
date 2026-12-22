@@ -36,3 +36,19 @@ describe('favori indépendant de En cours / Terminé', () => {
     expect(filter.favOnly).toBe(true)
   })
 })
+
+describe('règle « évolutions obtenues »', () => {
+  it('propose une forme quand toutes les suivantes sont possédées, sans exiger les précédentes', () => {
+    localStorage.clear()
+    setActivePinia(createPinia())
+    const dex = useShlagedexStore()
+    const finished = useDexFinishedStore()
+    const second = carapouffe.evolution!.base
+    const third = second.evolution!.base
+    const mid = dex.createShlagemon(second)
+    expect(finished.limits.isLineageDone(mid)).toBe(false)
+    const last = dex.createShlagemon(third)
+    expect(finished.limits.isLineageDone(mid)).toBe(true)
+    expect(finished.limits.isLineageDone(last)).toBe(true)
+  })
+})

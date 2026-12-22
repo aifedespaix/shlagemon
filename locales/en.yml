@@ -2612,7 +2612,7 @@ components:
       rules: Tidy-up rules
       rulesActive: '{n} of {total} active'
       rulesHint: A Shlagémon is suggested when every checked rule is met.
-      ruleLineage: Line complete
+      ruleLineage: Evolutions owned
       ruleLevel: Max level ({n})
       ruleRarity: Max rarity ({n})
       ruleShiny: Shiny only
@@ -3233,7 +3233,7 @@ components:
       rules: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. A Shlagémon over {gap} levels below the main gains nothing.'
       pool: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. Total XP of a fight right now: {total}%.'
       hint:
-        evo: New species first
+        evo: Only those that add a species
         low: Smallest first
         high: To level {max} as fast as possible
       current: Active

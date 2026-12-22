@@ -1,6 +1,7 @@
 import type { PlanMon } from './multiExpPlan'
+import type { BaseShlagemon } from '~/type'
 import { describe, expect, it } from 'vitest'
-import { pickCoach, planTeam } from './multiExpPlan'
+import { nextLevelEvolution, pickCoach, planTeam } from './multiExpPlan'
 
 function mon(id: string, lvl: number, extra: Partial<PlanMon> = {}): PlanMon {
   return {
@@ -43,9 +44,9 @@ describe('multiExpPlan', () => {
     })
   })
 
-  it('takes the closest new evolutions first, then fills with the lowest', () => {
+  it('only takes new evolutions, the closest first', () => {
     const plan = planTeam('evo', { ...base, gap: 60, keepPrincipal: true })
-    expect(plan.teamIds).toEqual(['e', 'd', 'c'])
+    expect(plan.teamIds).toEqual(['e', 'd'])
   })
 
   it('fills every slot with anyone who can still gain, lowest first', () => {
@@ -90,13 +91,38 @@ describe('multiExpPlan', () => {
     })
   })
 
-  it('never fills an evolution team with a blocked evolution', () => {
-    const blocked = [
+  it('avoids a principal that would merge into an owned species', () => {
+    const chain = [
       mon('main', 96),
-      mon('a', 70, { evolutionBlocked: true }),
-      mon('b', 80),
+      mon('a', 20, { newEvolutionIn: 5 }),
+      mon('b', 45, { wouldMerge: true }),
+      mon('c', 40),
     ]
-    expect(planTeam('evo', { ...base, mons: blocked, keepPrincipal: true }).teamIds).toEqual(['b'])
-    expect(planTeam('low', { ...base, mons: blocked, keepPrincipal: true }).teamIds).toEqual(['a', 'b'])
+    expect(planTeam('evo', { ...base, mons: chain, keepPrincipal: false }).principalId).toBe('c')
+  })
+
+  it('finishes a chain from the top: 2 before 1, then 1 once 2 is gone', () => {
+    const three = { id: 'three' }
+    const two = {
+      id: 'two',
+      evolution: {
+        base: three,
+        condition: { type: 'lvl', value: 40 },
+      },
+    }
+    const one = {
+      id: 'one',
+      evolution: {
+        base: two,
+        condition: { type: 'lvl', value: 20 },
+      },
+    }
+    const of = (base: unknown, ownedIds: string[], allowEvolution = true) =>
+      nextLevelEvolution({ lvl: 10, base: base as BaseShlagemon, allowEvolution }, new Set(ownedIds))
+
+    expect(of(two, ['one', 'two'])).toEqual({ remaining: 30, isNew: true })
+    expect(of(one, ['one', 'two'])?.isNew).toBe(false)
+    expect(of(one, ['one', 'three'])?.isNew).toBe(true)
+    expect(of(one, ['one'], false)).toBeNull()
   })
 })

@@ -2,6 +2,8 @@
  * Remplissage automatique du Multi-EXP : qui mettre dans la liste, et quel
  * principal peut le faire gagner. Fonctions pures.
  */
+import type { BaseShlagemon } from '~/type'
+
 export type MultiExpGoal = 'evo' | 'low' | 'high'
 
 export interface PlanMon {
@@ -13,13 +15,36 @@ export interface PlanMon {
   canGain: boolean
   /** Niveaux restants avant une évolution qui apporte une nouvelle espèce, `null` sinon. */
   newEvolutionIn: number | null
-  /** Le joueur a décoché « autoriser l'évolution » sur ce Shlagémon. */
-  evolutionBlocked?: boolean
+  /** Sa prochaine évolution le fusionnerait dans une espèce déjà possédée. */
+  wouldMerge?: boolean
 }
 
 export interface MultiExpPlan {
   principalId: string | null
   teamIds: string[]
+}
+
+/**
+ * La prochaine évolution par niveau d'un Shlagémon : celle au palier le plus
+ * bas, la première à se déclencher. `isNew` : l'espèce manque au Shlagédex.
+ */
+export function nextLevelEvolution(
+  mon: { lvl: number, allowEvolution?: boolean, base: BaseShlagemon },
+  ownedIds: ReadonlySet<string>,
+): { remaining: number, isNew: boolean } | null {
+  if (mon.allowEvolution === false)
+    return null
+  const next = (mon.base.evolutions ?? (mon.base.evolution
+    ? [mon.base.evolution]
+    : []))
+    .filter(e => e.base.id !== mon.base.id && e.condition.type === 'lvl')
+    .sort((a, b) => (a.condition.value as number) - (b.condition.value as number))[0]
+  return next
+    ? {
+        remaining: Math.max(0, (next.condition.value as number) - mon.lvl),
+        isNew: !ownedIds.has(next.base.id),
+      }
+    : null
 }
 
 /** Plus fort principal qui laisse un Shlagémon de niveau `floor` gagner de l'XP. */
@@ -31,8 +56,8 @@ export function pickCoach<T extends PlanMon>(mons: readonly T[], floor: number, 
 
 /**
  * Remplit toutes les places avec ceux qui peuvent encore monter, les plus bas
- * niveaux d'abord (`high` : les plus hauts). Pour faire évoluer, ceux qui ont
- * une nouvelle évolution passent devant et les autres complètent.
+ * niveaux d'abord (`high` : les plus hauts). Faire évoluer sert à compléter le
+ * Shlagédex : seuls ceux dont l'évolution ajoute une espèce sont pris.
  */
 export function planTeam(goal: MultiExpGoal, options: {
   mons: readonly PlanMon[]
@@ -44,14 +69,17 @@ export function planTeam(goal: MultiExpGoal, options: {
   const { mons, slots, gap, keepPrincipal } = options
   let principal = mons.find(m => m.id === options.principalId)
   const evolution = (m: PlanMon) => goal === 'evo'
-    ? m.newEvolutionIn ?? Number.MAX_SAFE_INTEGER
+    ? m.newEvolutionIn!
     : 0
   const candidates = mons
-    // Pour faire évoluer, inutile de monter ceux que le joueur refuse de voir évoluer.
-    .filter(m => m.canGain && !(goal === 'evo' && m.evolutionBlocked))
+    .filter(m => m.canGain && (goal !== 'evo' || m.newEvolutionIn !== null))
     .sort((a, b) => evolution(a) - evolution(b) || (goal === 'high'
       ? b.lvl - a.lvl
       : a.lvl - b.lvl))
+  // Le principal prend toute l'XP : pour compléter, on évite celui qui fusionnerait.
+  const coaches = goal === 'evo'
+    ? mons.filter(m => !m.wouldMerge)
+    : mons
   if (!keepPrincipal && principal) {
     // Le premier prioritaire qu'un principal peut faire monter décide du principal.
     for (const target of candidates) {
@@ -59,7 +87,7 @@ export function planTeam(goal: MultiExpGoal, options: {
         continue
       if (target.lvl >= principal.lvl - gap)
         break
-      const coach = pickCoach(mons, target.lvl, gap, target.id)
+      const coach = pickCoach(coaches, target.lvl, gap, target.id)
       if (coach) {
         principal = coach
         break
@@ -82,7 +110,7 @@ export function planTeam(goal: MultiExpGoal, options: {
       .slice(0, slots - team.length)
       .reverse()
     for (const floor of floors) {
-      const coach = pickCoach(mons, floor.lvl, gap, floor.id)
+      const coach = pickCoach(coaches, floor.lvl, gap, floor.id)
       if (coach && teamFor(coach).length > team.length) {
         principal = coach
         team = teamFor(coach)

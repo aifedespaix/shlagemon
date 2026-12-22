@@ -5,7 +5,7 @@ fr:
     low: Rattraper les plus bas
     high: Finir les plus hauts
   hint:
-    evo: Les nouvelles espèces d'abord
+    evo: Seulement ceux qui ajoutent une espèce
     low: Les plus petits d'abord
     high: Au niveau {max} le plus vite
   current: En cours
@@ -25,7 +25,7 @@ en:
     low: Catch up the lowest
     high: Finish the highest
   hint:
-    evo: New species first
+    evo: Only those that add a species
     low: Smallest first
     high: To level {max} as fast as possible
   current: Active
