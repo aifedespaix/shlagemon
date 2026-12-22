@@ -1,12 +1,14 @@
 import type { DeathAnimator, DeathCause, DeathStyle, ExplosionMix } from './laboratoryDeaths'
 import type { SurfaceKind } from './laboratoryPlanets'
-import type { MotherVariant, ShipKind, ShipModel, WeakPoint } from './laboratoryShips'
+import type { MotherVariant, ShipKind, ShipModel, Turret, WeakPoint } from './laboratoryShips'
 import * as THREE from 'three'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
 import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
+import { createGatling, planBurst } from './laboratoryGatling'
+import { MOTHER_LIFE, motherPose } from './laboratoryMother'
 import { pilotLookTarget } from './laboratoryPiloting'
 import { createPlanetAssets } from './laboratoryPlanets'
 import { buildShip } from './laboratoryShips'
@@ -61,7 +63,7 @@ interface LaboratorySceneHandle {
   shoot: (ndcX: number, ndcY: number) => LaboratoryShotResult | null
   /** Rend les reliques plus fréquentes tant que la jauge de recherche est pleine. */
   setRelicBoost: (enabled: boolean) => void
-  /** Bombe du tireur auto : détruit jusqu'à `count` astéroïdes visibles, jamais une relique. */
+  /** Rafale du tireur auto : détruit un par un jusqu'à `count` astéroïdes visibles, jamais une relique. */
   /** Vrai si le point visé (coordonnées normalisées) est sur un astéroïde : assistance à la visée. */
   probe: (ndcX: number, ndcY: number) => boolean
   /** Signal fermé : plus aucun Taurus (ceux à l'écran explosent). */
@@ -75,7 +77,11 @@ interface LaboratorySceneHandle {
   /** Cible visible la plus proche d'un point (coordonnées normalisées) dans un rayon : assistance au tir tactile. */
   nearest: (ndcX: number, ndcY: number, radius: number) => { x: number, y: number, type: AsteroidType } | null
   /** `avoid` : point visé (coordonnées normalisées), les astéroïdes proches de ce point sont épargnés. */
-  autoBomb: (count: number, avoid?: { x: number, y: number } | null) => Array<{ type: AsteroidType, rewardMultiplier: number }>
+  autoBurst: (count: number, avoid: { x: number, y: number } | null, onEnd: (kills: LaboratoryKill[]) => void, onShot?: (index: number, pan: number) => void) => void
+  /** Drone mitrailleur du tireur automatique : déployé ou rangé hors de l'écran. */
+  setAutoWeapon: (deployed: boolean) => void
+  /** Une tourelle du croiseur vient de tirer (`pan` : côté de l'écran). */
+  onTurret: (listener: ((pan: number) => void) | null) => void
   /** Reçoit à chaque image la position écran (-1..1) et la distance du Taurus le plus proche, ou null. */
   onRelicMarker: (listener: ((marker: LaboratoryRelicMarker | null) => void) | null) => void
   /** Bombe nucléaire : souffle autour de la visée puis onde vers le côté le plus étoilé du ciel. */
@@ -236,6 +242,8 @@ interface PlanetBody {
   scale: number
   rewardMultiplier: number
   surface: SurfaceKind
+  /** Change à chaque nouvelle apparition : un tir en vol sait si sa cible est encore la même. */
+  life: number
 }
 
 interface LaserShot {
@@ -455,6 +463,20 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     cannonDark.dispose()
     flashTexture.dispose()
   })
+  // Drone mitrailleur du tireur automatique : il vole à côté du vaisseau, en haut à droite de la vue.
+  const gatling = createGatling(flashTexture)
+  gatling.group.visible = false
+  camera.add(gatling.group)
+  const gatlingBase = new THREE.Vector3()
+  const gatlingAim = new THREE.Vector3(0, 0, -140)
+  const gatlingLook = new THREE.Vector3(0, 0, -140)
+  let gatlingWanted = false
+  let gatlingOut = 0
+  let gatlingBursts = 0
+  cleanupCallbacks.push(() => {
+    camera.remove(gatling.group)
+    gatling.dispose()
+  })
   let nextCannon = 0
   const aimPoint = new THREE.Vector3()
   const aimNdc = { x: 0, y: 0 }
@@ -497,6 +519,17 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     [1, 'rgba(139,92,246,0)'],
   ])
   /** Grain de lumière rond des étincelles et particules (sans lui, des carrés). */
+  /** Étincelles : leur taille à l'écran est plafonnée, sinon une étincelle proche devient une grosse boule floue. */
+  function sparkMaterialOf(parameters: THREE.PointsMaterialParameters): THREE.PointsMaterial {
+    const material = new THREE.PointsMaterial(parameters)
+    material.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <logdepthbuf_vertex>',
+        'gl_PointSize = min( gl_PointSize, 16.0 );\n#include <logdepthbuf_vertex>',
+      )
+    }
+    return material
+  }
   const sparkTexture = makeHaloTexture([
     [0, 'rgba(255,255,255,1)'],
     [0.35, 'rgba(255,255,255,0.8)'],
@@ -565,6 +598,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     velocity: THREE.Vector3
     /** Pris dans un trou noir : c'est lui qui le déplace. */
     held: boolean
+    /** Durée de la charge en cours des tourelles (croiseur). */
+    chargeTime: number
   }
   interface Squadron {
     path: THREE.CatmullRomCurve3
@@ -608,6 +643,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   let goldenBoost = 0
   const shipOfHull = new WeakMap<THREE.Object3D, ShipBody>()
   let eventListener: ((event: LaboratoryEvent) => void) | null = null
+  let turretListener: ((pan: number) => void) | null = null
   let shipHitListener: ((hit: LaboratoryShipHit) => void) | null = null
   let eventsEnabled = false
   let eventClock = 18
@@ -622,7 +658,6 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const HOLE_MOTHER_DAMAGE = 3
   const BELT_ROCKS = 34
   const MOTHER_HP = 9
-  const MOTHER_LIFE = 34
   /** Trappes de la soucoupe : ouvertes 1,6 s par cycle. */
   const HATCH_CYCLE = 3.6
   const MOTHER_VARIANTS: MotherVariant[] = ['cruiser', 'hive', 'saucer']
@@ -671,6 +706,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       looseness: 0,
       velocity: new THREE.Vector3(),
       held: false,
+      chargeTime: 1.7,
     }
     if (kind === 'mother') {
       // Environ dix coups : une lampe, une trappe ou une nacelle (2 coups) + le noyau (4 coups).
@@ -705,23 +741,80 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return true
   }
 
-  /** Animation des points faibles : lampes qui s'allument, trappes qui s'ouvrent, nacelles et noyau qui pulsent. */
+  const turretAim = new THREE.Quaternion()
+  const turretPoint = new THREE.Vector3()
+  const sightLine = new THREE.Line3()
+
+  /** Astéroïdes que le croiseur dégage : d'abord ceux qui se trouvent entre lui et le joueur. */
+  function turretTargets(body: ShipBody, count: number): PlanetBody[] {
+    sightLine.set(camera.position, body.model.group.position)
+    const gap = (planet: PlanetBody) => sightLine.closestPointToPoint(planet.group.position, true, turretPoint).distanceTo(planet.group.position)
+    return planets
+      .filter(planet => (planet.type === 'rock' || planet.type === 'volatile') && planet.group.position.z < -18 && planet.group.position.z > -210)
+      .map(planet => ({
+        planet,
+        distance: gap(planet),
+      }))
+      .sort((x, y) => x.distance - y.distance)
+      .slice(0, count)
+      .map(entry => entry.planet)
+  }
+
+  /** Tourelles du croiseur : une charge (deux quand il est abîmé), puis chacune tire sur les astéroïdes. */
+  function updateTurrets(body: ShipBody, delta: number) {
+    const facing = body.model.turrets.filter(turret => turret.flank === 0 || turret.flank === -body.side)
+    const aimAt = turretTargets(body, 1)[0]?.group.position ?? camera.position
+    for (const turret of facing) {
+      turretAim.copy(turret.head.quaternion)
+      turret.head.lookAt(aimAt)
+      const wanted = turret.head.quaternion.clone()
+      turret.head.quaternion.copy(turretAim).slerp(wanted, Math.min(1, delta * 3.5))
+    }
+    if (body.weakClock > 0)
+      return
+    for (const turret of facing) {
+      if (body.lit.has(turret.weak))
+        fireTurret(body, turret)
+    }
+    const previous = new Set(body.lit)
+    body.lit.clear()
+    const pool = facing.filter(turret => !previous.has(turret.weak))
+    const count = body.hp <= 4
+      ? 2
+      : 1
+    for (let i = 0; i < count && pool.length; i++)
+      body.lit.add(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].weak)
+    body.chargeTime = body.hp <= 4
+      ? 1.5
+      : 1.9
+    body.weakClock = body.chargeTime
+  }
+
+  function fireTurret(body: ShipBody, turret: Turret) {
+    const origin = turret.weak.mesh.getWorldPosition(new THREE.Vector3())
+    const targets = turretTargets(body, 2)
+    if (!targets.length)
+      return
+    turretPoint.copy(origin).project(camera)
+    turretListener?.(THREE.MathUtils.clamp(turretPoint.x, -1, 1))
+    for (const planet of targets) {
+      const life = planet.life
+      spawnBolt('green', origin, () => planet.life === life
+        ? planet.group.position
+        : null, () => {
+        if (planet.life === life)
+          killPlanet(planet, 'laser')
+      })
+    }
+  }
+
+  /** Animation des points faibles : boules d'énergie des tourelles, trappes qui s'ouvrent, nacelles et noyau qui pulsent. */
   function updateWeak(body: ShipBody, delta: number) {
     if (body.kind !== 'mother' || !body.weak.length)
       return
     body.weakClock -= delta
-    if (body.variant === 'cruiser' && body.weakClock <= 0) {
-      const lamps = body.weak.filter(weak => weak.kind === 'light' && weak.alive)
-      body.lit.clear()
-      const count = body.hp <= 4
-        ? 2
-        : 1
-      for (let i = 0; i < count; i++)
-        body.lit.add(lamps[Math.floor(Math.random() * lamps.length)])
-      body.weakClock = body.hp <= 4
-        ? 1.3
-        : 1.7
-    }
+    if (body.variant === 'cruiser')
+      updateTurrets(body, delta)
     if (body.variant === 'saucer') {
       body.hatchClock = (body.hatchClock + delta) % HATCH_CYCLE
       body.hatchOpen = body.hatchClock < 1.6
@@ -732,10 +825,13 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         continue
       const active = isWeakActive(body, weak)
       if (weak.kind === 'light') {
-        weak.material.color.setHex(active ? 0xFF3A1A : 0x4A3A22)
-        weak.mesh.scale.setScalar(active
-          ? 2.4 * pulse
-          : 1)
+        // La boule d'énergie enfle au bout des canons, puis le coup part.
+        const charge = active
+          ? THREE.MathUtils.clamp(1 - body.weakClock / body.chargeTime, 0, 1)
+          : 0
+        weak.mesh.visible = active
+        weak.mesh.scale.setScalar((0.9 + charge * 1.3) * pulse)
+        weak.material.color.setRGB(0.45 + charge * 0.55, 1, 0.35 + charge * 0.4)
       }
       else if (weak.kind === 'hatch') {
         weak.material.color.setHex(active ? 0x6BFFB0 : 0x2A3A30)
@@ -763,7 +859,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const velocities = Array.from({ length: count }, () => new THREE.Vector3(randomSpread(2), randomSpread(2), randomSpread(2)).normalize().multiplyScalar(THREE.MathUtils.randFloat(6, 18)))
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const material = new THREE.PointsMaterial({
+    const material = sparkMaterialOf({
       map: sparkTexture,
       color: 0xFFE2A0,
       size: 1.8,
@@ -827,16 +923,12 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       moveFighter(body, body.squadron, delta)
     }
     else {
-      const p = Math.min(1, body.age / body.life)
-      const previousX = group.position.x
-      const u = 1 - 2 * p
-      const x = body.side * 215 * u * (0.35 + 0.65 * Math.abs(u))
-      group.position.set(x, body.baseY + Math.sin(body.age * 0.6) * 1.2, -150 + Math.sin(p * Math.PI) * 14)
-      const dx = group.position.x - previousX
-      if (Math.abs(dx) > 1e-4) {
-        const target = Math.atan2(-Math.sign(dx), 0.15)
-        group.rotation.y += (target - group.rotation.y) * Math.min(1, delta * 4)
-      }
+      const pose = motherPose(body.age, body.side, THREE.MathUtils.clamp(camera.aspect / 1.6, 0.45, 1))
+      group.position.set(pose.x, body.baseY + Math.sin(body.age * 0.6) * 1.2, pose.z)
+      group.rotation.y = pose.yaw
+      // Le croiseur penche son pont vers le joueur : on voit ses étages et ses tourelles.
+      if (body.variant === 'cruiser')
+        group.rotation.z = body.side * (0.15 + pose.hold * 0.5)
     }
     body.model.spinners.forEach((spinner) => {
       spinner.rotation.y += delta * 0.5
@@ -1326,7 +1418,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const sparkVelocities = Array.from({ length: sparkCount }, () => new THREE.Vector3(randomSpread(2), randomSpread(2), randomSpread(2)).normalize().multiplyScalar(radius * THREE.MathUtils.randFloat(5, 13)))
     const sparkTrail = new THREE.BufferGeometry()
     sparkTrail.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3))
-    const sparkMaterial = new THREE.PointsMaterial({
+    const sparkMaterial = sparkMaterialOf({
       map: sparkTexture,
       color: 0xFFD9A0,
       size: 2,
@@ -1537,6 +1629,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   let relicSuppressed = false
 
   function randomizePlanet(body: PlanetBody, initial: boolean) {
+    body.life++
     const roll = Math.random()
     const relicChance = relicSuppressed
       ? 0
@@ -1781,6 +1874,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       scale: 1,
       rewardMultiplier: 1,
       surface: 'rock',
+      life: 0,
     }
 
     randomizePlanet(body, true)
@@ -1845,6 +1939,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       cannon.group.position.copy(cannon.base)
       cannon.group.scale.setScalar(Math.min(0.62, 0.3 + camera.aspect * 0.2))
     }
+    gatlingBase.set(Math.min(6.4, halfWidth * 0.8), halfHeight * 0.4, -7)
+    gatling.group.scale.setScalar(Math.min(0.42, 0.2 + camera.aspect * 0.14))
     renderer.setSize(clientWidth, clientHeight)
     composer.setSize(clientWidth, clientHeight)
     bloomPass.setSize(clientWidth, clientHeight)
@@ -1901,6 +1997,86 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     })
   }
 
+  /** Traits longs des armes à rafale : cœur presque blanc et halo coloré, partagés par tous les tirs. */
+  const boltCoreGeometry = new THREE.CylinderGeometry(0.16, 0.16, 1, 6)
+  const boltGlowGeometry = new THREE.CylinderGeometry(0.55, 0.55, 1, 8, 1, true)
+  const makeBoltMaterial = (color: number, opacity: number) => {
+    const material = new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    })
+    material.toneMapped = false
+    return material
+  }
+  const boltMaterials = {
+    red: {
+      core: makeBoltMaterial(0xFFC2B0, 1),
+      glow: makeBoltMaterial(0xFF1414, 0.75),
+    },
+    green: {
+      core: makeBoltMaterial(0xE6FFD8, 1),
+      glow: makeBoltMaterial(0x35FF2A, 0.7),
+    },
+  }
+  cleanupCallbacks.push(() => {
+    boltCoreGeometry.dispose()
+    boltGlowGeometry.dispose()
+    Object.values(boltMaterials).forEach(({ core, glow }) => {
+      core.dispose()
+      glow.dispose()
+    })
+  })
+  const BOLT_LENGTH = 75
+
+  /** Un trait part de `origin` et suit sa cible ; `target` renvoie null quand elle a disparu en route. */
+  function spawnBolt(color: keyof typeof boltMaterials, origin: THREE.Vector3, target: () => THREE.Vector3 | null, onHit: () => void) {
+    const start = origin.clone()
+    const end = (target() ?? origin).clone()
+    const direction = new THREE.Vector3()
+    const group = new THREE.Group()
+    group.add(new THREE.Mesh(boltCoreGeometry, boltMaterials[color].core))
+    group.add(new THREE.Mesh(boltGlowGeometry, boltMaterials[color].glow))
+    group.visible = false
+    scene.add(group)
+    const travel = THREE.MathUtils.clamp(start.distanceTo(end) / 460, 0.14, 0.42)
+    let age = 0
+    let hit = false
+    fxList.push({
+      update(delta) {
+        age += delta
+        end.copy(target() ?? end)
+        direction.subVectors(end, start)
+        const distance = direction.length()
+        if (distance < 0.01)
+          return false
+        direction.divideScalar(distance)
+        const head = (age / travel) * distance
+        const from = Math.max(0, head - BOLT_LENGTH)
+        const to = Math.min(distance, head)
+        if (!hit && head >= distance) {
+          hit = true
+          onHit()
+        }
+        if (from >= distance)
+          return false
+        group.visible = true
+        group.position.copy(start).addScaledVector(direction, (from + to) / 2)
+        group.quaternion.setFromUnitVectors(laserUpAxis, direction)
+        // Près de la bouche le trait est fin : à cette distance il couvrirait l'écran.
+        const width = THREE.MathUtils.clamp(((from + to) / 2) / 55, 0.16, 1.15)
+        group.scale.set(width, Math.max(0.001, to - from), width)
+        return true
+      },
+      dispose() {
+        scene.remove(group)
+      },
+    })
+  }
+
   let frameTimeSum = 0
   let frameCount = 0
   /** Image qui saccade : on baisse la définition de rendu par paliers plutôt que de laisser le jeu ramer. */
@@ -1953,6 +2129,22 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       cannon.group.translateZ(-cannon.recoil * 0.6)
       const flashMaterial = cannon.flash.material as THREE.SpriteMaterial
       flashMaterial.opacity = Math.max(frenzyGlow * (0.45 + 0.25 * Math.sin(elapsed * 18)), flashMaterial.opacity - delta * 9)
+    }
+    gatlingOut += ((gatlingWanted || gatlingBursts > 0
+      ? 1
+      : 0) - gatlingOut) * Math.min(1, delta * 3.2)
+    gatling.group.visible = gatlingOut > 0.01
+    if (gatling.group.visible) {
+      if (gatlingBursts === 0)
+        gatlingAim.copy(aimPoint)
+      gatlingLook.lerp(gatlingAim, Math.min(1, delta * (gatlingBursts > 0
+        ? 16
+        : 2.5)))
+      gatling.group.position.copy(gatlingBase)
+      gatling.group.position.x += (1 - gatlingOut) * 5 + Math.sin(elapsed * 0.9) * 0.08
+      gatling.group.position.y += Math.sin(elapsed * 1.4) * 0.1
+      gatling.group.lookAt(gatlingLook)
+      gatling.update(delta)
     }
     frenzyGlow += ((frenzyOn ? 1 : 0) - frenzyGlow) * Math.min(1, delta * 6)
     cannonMetal.emissive.setHex(frenzyOn ? 0xFF8A1E : 0x000000)
@@ -2210,25 +2402,127 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
   const AUTO_AVOID_RADIUS = 0.22
   const projected = new THREE.Vector3()
-  function autoBomb(count: number, avoid?: { x: number, y: number } | null): Array<{ type: AsteroidType, rewardMultiplier: number }> {
+  const BURST_INTERVAL = 0.075
+  const BURST_SPIN_UP = 0.35
+  /** Profondeur des cibles : plus près, elles dépasseraient le vaisseau avant la fin de la rafale. */
+  const BURST_NEAR = -80
+  const BURST_FAR = -320
+
+  function setAutoWeapon(deployed: boolean) {
+    gatlingWanted = deployed
+  }
+
+  function onTurret(listener: ((pan: number) => void) | null) {
+    turretListener = listener
+  }
+
+  function autoBurst(count: number, avoid: { x: number, y: number } | null, onEnd: (kills: LaboratoryKill[]) => void, onShot?: (index: number, pan: number) => void) {
     const targets = planets
       .filter((p) => {
-        if (!isAutoTarget(p.type) || p.group.position.z >= 0 || p.group.position.z <= -260)
+        if (!isAutoTarget(p.type) || p.group.position.z >= BURST_NEAR || p.group.position.z <= BURST_FAR)
           return false
-        if (!avoid)
-          return true
         projected.copy(p.group.position).project(camera)
-        return Math.hypot(projected.x - avoid.x, projected.y - avoid.y) > AUTO_AVOID_RADIUS
+        if (Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1)
+          return false
+        return !avoid || Math.hypot(projected.x - avoid.x, projected.y - avoid.y) > AUTO_AVOID_RADIUS
       })
       .sort((a, b) => b.group.position.z - a.group.position.z)
       .slice(0, Math.max(0, count))
-    const kills: Array<{ type: AsteroidType, rewardMultiplier: number }> = []
-    for (const body of targets) {
-      kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
-      spawnLaser(body.group.position.clone())
-      killPlanet(body, 'auto')
+      .map(body => ({
+        body,
+        life: body.life,
+        x: projected.copy(body.group.position).project(camera).x,
+      }))
+      // De la droite, où vole le drone, vers la gauche : la rafale balaye le ciel d'un seul geste.
+      .sort((a, b) => b.x - a.x)
+    const plan = planBurst(targets.length)
+    /** Cible détruite ou dépassée avant son tour : la rafale se reporte sur un autre astéroïde. */
+    const refresh = (entry: typeof targets[number]) => {
+      if (entry.body.life === entry.life && entry.body.group.position.z < -8)
+        return
+      const spare = planets.find(p => isAutoTarget(p.type) && p.group.position.z < BURST_NEAR && p.group.position.z > BURST_FAR
+        && !targets.some(other => other.body === p))
+      if (spare) {
+        entry.body = spare
+        entry.life = spare.life
+      }
     }
-    return kills
+    const kills: LaboratoryKill[] = []
+    const muzzle = new THREE.Vector3()
+    const wild = new THREE.Vector3()
+    let age = -BURST_SPIN_UP
+    let fired = 0
+    let landed = 0
+    gatlingBursts++
+    gatling.setSpinning(true)
+    // Tir raté : la rafale part quand même, dans un coin vide du ciel.
+    const missSide = Math.random() < 0.5
+      ? -1
+      : 1
+    const wildPoint = (index: number) => raycasterPoint(missSide * (0.35 + index * 0.05), 0.45 - index * 0.03, wild)
+
+    const current = (index: number) => {
+      const entry = targets[plan[index].target]
+      if (!entry)
+        return wildPoint(index).clone()
+      return entry.body.life === entry.life
+        ? entry.body.group.position
+        : null
+    }
+    gatlingAim.copy(current(0) ?? aimPoint)
+
+    let finished = false
+    fxList.push({
+      update(delta) {
+        age += delta
+        while (fired < plan.length && age >= fired * BURST_INTERVAL) {
+          const index = fired++
+          const shotPlan = plan[index]
+          const entry = targets[shotPlan.target]
+          if (entry)
+            refresh(entry)
+          // Huit traits quoi qu'il arrive : sans cible valable, le trait file dans le vide.
+          const point = current(index) ?? wildPoint(index).clone()
+          gatlingAim.copy(point)
+          gatling.kick()
+          gatling.muzzle(muzzle)
+          onShot?.(index, THREE.MathUtils.clamp(projected.copy(point).project(camera).x, -1, 1))
+          const fixed = entry
+            ? null
+            : point
+          spawnBolt('red', muzzle, () => fixed ?? current(index), () => {
+            landed++
+            if (!entry || entry.body.life !== entry.life)
+              return
+            if (shotPlan.lethal) {
+              kills.push({ type: entry.body.type, rewardMultiplier: entry.body.rewardMultiplier })
+              killPlanet(entry.body, 'auto')
+            }
+            else {
+              spawnSparks(entry.body.group.position)
+            }
+          })
+        }
+        if (fired < plan.length || (landed < plan.length && age < plan.length * BURST_INTERVAL + 0.6))
+          return true
+        finished = true
+        return false
+      },
+      dispose() {
+        gatlingBursts--
+        if (gatlingBursts === 0)
+          gatling.setSpinning(false)
+        if (finished)
+          onEnd(kills)
+      },
+    })
+  }
+
+  /** Point du ciel à 170 unités, dans la direction d'un point de l'écran. */
+  function raycasterPoint(ndcX: number, ndcY: number, out: THREE.Vector3): THREE.Vector3 {
+    pointer.set(ndcX, ndcY)
+    raycaster.setFromCamera(pointer, camera)
+    return raycaster.ray.at(170, out)
   }
 
   /** Seul le Taurus le plus proche est repéré, le suivant l'est une fois celui-ci tiré. */
@@ -2857,7 +3151,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     }
     const particleGeometry = track(new THREE.BufferGeometry())
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const particleMaterial = track(new THREE.PointsMaterial({
+    const particleMaterial = track(sparkMaterialOf({
       map: sparkTexture,
       color: 0xFFD9A8,
       size: 1.5,
@@ -3029,6 +3323,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     relicMarkerListener = null
     eventListener = null
     shipHitListener = null
+    turretListener = null
     ships.slice().forEach(removeShip)
     fxList.forEach(fx => fx.dispose())
     fxList.length = 0
@@ -3057,7 +3352,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     nearest,
     aim,
     setRelicSuppressed,
-    autoBomb,
+    autoBurst,
+    setAutoWeapon,
+    onTurret,
     setFrenzy,
     setGoldenLasers,
     onRelicMarker,

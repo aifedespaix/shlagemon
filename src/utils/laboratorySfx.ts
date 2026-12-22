@@ -41,6 +41,8 @@ export type LabSfxKind
     | 'labLootItem'
     | 'labFighterDie'
     | 'labShotFrenzy'
+    | 'labBurst'
+    | 'labTurret'
 
 export interface LabSfxOptions {
   /** Placement stéréo de -1 (gauche) à 1 (droite). */
@@ -742,6 +744,62 @@ function braam(e: Engine, v: number) {
 const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => void> = {
   labShot: (e, v, o) => shot(e, v, o.pan ?? 0),
   labShotFrenzy: (e, v, o) => frenzyShot(e, v, o.pan ?? 0),
+  // Mitrailleuse du drone : claquement sec et grave, un peu plus aigu à chaque trait de la rafale.
+  labBurst: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? 0.4
+    const k = (1 + Math.min(12, o.power ?? 0) * 0.025) * rnd(0.97, 1.03)
+    osc(e, v, t, 0.13, {
+      type: 'sawtooth',
+      f0: 1500 * k,
+      f1: 170,
+      vol: 0.1,
+      pan,
+      rev: 0.18,
+      filter: {
+        type: 'bandpass',
+        f0: 2900 * k,
+        f1: 520,
+        q: 1.8,
+        d: 0.11,
+      },
+    })
+    osc(e, v, t, 0.09, { f0: 210 * k, f1: 60, vol: 0.2, pan })
+    noise(e, v, t, 0.035, {
+      type: 'highpass',
+      f0: 3200,
+      q: 0.8,
+      vol: 0.05,
+      pan,
+    })
+  },
+  // Tourelle du croiseur : décharge lourde, plus lointaine.
+  labTurret: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? 0
+    osc(e, v, t, 0.42, {
+      type: 'square',
+      f0: 620 * rnd(0.92, 1.08),
+      f1: 70,
+      vol: 0.07,
+      pan,
+      rev: 0.5,
+      filter: {
+        type: 'bandpass',
+        f0: 1500,
+        f1: 260,
+        q: 1.5,
+        d: 0.35,
+      },
+    })
+    osc(e, v, t, 0.3, {
+      f0: 130,
+      f1: 42,
+      vol: 0.2,
+      pan,
+      rev: 0.4,
+    })
+  },
   labBoom: deathBoom,
   labGold: (e, v, o) => {
     deathBoom(e, v, { ...o, power: 2.2 })

@@ -1775,7 +1775,7 @@ components:
         hull: Coque du vaisseau mère
         shieldDown: Bouclier tombé ! Vise le noyau vert
         motherHint:
-          cruiser: "Croiseur : tire sur les lumières qui s'allument"
+          cruiser: 'Croiseur : tire sur les tourelles vertes quand elles chargent'
           hive: 'Ruche : casse ses 4 nacelles bleues, puis vise le noyau'
           saucer: "Soucoupe : tire sur les trappes quand elles s'ouvrent"
         loot: Butin spatial

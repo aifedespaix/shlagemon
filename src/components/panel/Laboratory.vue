@@ -350,16 +350,24 @@ function payAutoKills(kills: Array<{ type: AsteroidType, rewardMultiplier: numbe
     tryAdvanceResearchProgress(researchGain('rock', 1) * kills.length, false)
 }
 
+/** Un trait de la rafale du drone. */
+function burstSound(index: number, pan: number) {
+  audio.playLabSfx('labBurst', { power: index, pan: pan * 0.7 })
+}
+
 function fireAutoBomb() {
   if (!sceneHandle)
     return
   autoShotCount.value++
   const bomb = autoShooter.rollBomb()
-  if (!bomb.hit)
+  if (!bomb.hit) {
+    sceneHandle.autoBurst(0, lastAimNdc, () => {}, burstSound)
     return
-  const kills = sceneHandle.autoBomb(bomb.count, lastAimNdc)
-  if (kills.length)
-    payAutoKills(kills, bomb.multiplier * bomb.critPower)
+  }
+  sceneHandle.autoBurst(bomb.count, lastAimNdc, (kills) => {
+    if (kills.length)
+      payAutoKills(kills, bomb.multiplier * bomb.critPower)
+  }, burstSound)
 }
 
 const surchargeNow = ref(Date.now())
@@ -375,9 +383,10 @@ function fireSurcharge() {
   const multiplier = autoShooter.multiplier
   if (!autoShooter.useSurcharge())
     return
-  const kills = sceneHandle.autoBomb(SURCHARGE_COUNT, lastAimNdc)
-  if (kills.length)
-    payAutoKills(kills, multiplier * SURCHARGE_POWER)
+  sceneHandle.autoBurst(SURCHARGE_COUNT, lastAimNdc, (kills) => {
+    if (kills.length)
+      payAutoKills(kills, multiplier * SURCHARGE_POWER)
+  }, burstSound)
 }
 
 const { pause: pauseAutoShooter, resume: resumeAutoShooter } = useIntervalFn(() => {
@@ -393,6 +402,7 @@ const { pause: pauseAutoShooter, resume: resumeAutoShooter } = useIntervalFn(() 
 }, 250, { immediate: false })
 
 watch(autoShooterActive, (active) => {
+  sceneHandle?.setAutoWeapon(active)
   if (active) {
     autoLastTick = Date.now()
     resumeAutoShooter()
@@ -708,6 +718,8 @@ function mountScene() {
   audio.startLabAmbience()
   handle.onEvent(handleFieldEvent)
   handle.onShipHit(handleShipHit)
+  handle.onTurret(pan => audio.playLabSfx('labTurret', { pan: pan * 0.8 }))
+  handle.setAutoWeapon(autoShooterActive.value)
   handle.setEventsEnabled(scoreActive.value)
   handle.onRelicMarker((marker) => {
     const next = marker

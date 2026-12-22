@@ -1768,7 +1768,7 @@ components:
         hull: Mothership hull
         shieldDown: Shield down! Aim for the green core
         motherHint:
-          cruiser: 'Cruiser: shoot the lights as they switch on'
+          cruiser: 'Cruiser: shoot the green turrets while they charge'
           hive: 'Hive: break its 4 blue pods, then hit the core'
           saucer: 'Saucer: shoot the hatches when they open'
         loot: Space loot
