@@ -1737,6 +1737,7 @@ components:
       shotBar: Prochain tir du tireur
       pureTotal: Schlags purs
       frenzy:
+        renewed: Frénésie relancée
         start: Tir frénétique ! Reste appuyé pour tirer en rafale
         hold: Reste appuyé pour tirer en rafale
         active: Tir frénétique · {seconds} s
@@ -1762,6 +1763,11 @@ components:
         motherDown: Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs
         motherEscaped: Le vaisseau mère s'est enfui
         hull: Coque du vaisseau mère
+        shieldDown: Bouclier tombé ! Vise le noyau vert
+        motherHint:
+          cruiser: "Croiseur : tire sur les lumières qui s'allument"
+          hive: 'Ruche : casse ses 4 nacelles bleues, puis vise le noyau'
+          saucer: "Soucoupe : tire sur les trappes quand elles s'ouvrent"
         loot: Butin spatial
         lootMaster: '{n} Master Ball'
         lootBox: '{tier}'

@@ -61,4 +61,14 @@ describe('combo du laboratoire pendant un dialogue', () => {
     c.tick(62_000)
     expect(c.combo.value).toBe(0)
   })
+
+  it('refresh remet la fenêtre à son maximum sans changer la valeur', () => {
+    const c = useLaboratoryCombo()
+    c.registerKill(1_000)
+    c.registerKill(1_200)
+    c.refresh(1_000 + COMBO_WINDOW_MS - 100)
+    c.tick(1_000 + COMBO_WINDOW_MS + COMBO_DECAY_STEP_MS * 3)
+    expect(c.combo.value).toBe(2)
+    expect(c.remainingRatio.value).toBeGreaterThan(0)
+  })
 })

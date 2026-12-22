@@ -1,10 +1,12 @@
+import type { DeathAnimator, DeathCause, DeathStyle, ExplosionMix } from './laboratoryDeaths'
 import type { SurfaceKind } from './laboratoryPlanets'
-import type { MotherVariant, ShipKind, ShipModel } from './laboratoryShips'
+import type { MotherVariant, ShipKind, ShipModel, WeakPoint } from './laboratoryShips'
 import * as THREE from 'three'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
+import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
 import { createPlanetAssets } from './laboratoryPlanets'
 import { buildShip } from './laboratoryShips'
 
@@ -16,6 +18,15 @@ const PLANET_COUNT = 56
 const PLANET_SPREAD_X = 120
 const PLANET_SPREAD_Y = 90
 const PLANET_DEPTH = 560
+/** Un astéroïde naît au-delà de cette distance, invisible, puis grandit jusqu'à `APPEAR_NEAR`. */
+const APPEAR_FAR = 540
+const APPEAR_NEAR = 330
+/** Accélération du voyage tant que l'astéroïde est trop loin pour être vu. */
+const FAR_SPEED_BOOST = 2
+/** Au-delà de cette durée (onglet en veille, saccade), une image ne fait pas avancer le monde d'autant. */
+const MAX_FRAME_DELTA = 0.1
+/** Explosions simultanées au-delà desquelles les suivantes sont allégées. */
+const RICH_EXPLOSION_LIMIT = 7
 const FORWARD_SPEED = 60
 const LASER_LIFETIME = 0.4
 const LASER_TRAVEL_DURATION = 0.25
@@ -70,9 +81,9 @@ interface LaboratorySceneHandle {
   setEventsEnabled: (enabled: boolean) => void
   /** Déclenche un événement tout de suite (tests, réglages). */
   triggerEvent: (kind: LaboratoryEventKind, variant?: MotherVariant) => void
-  nuke: (ndcX: number, ndcY: number) => LaboratoryNukeResult
+  nuke: (ndcX: number, ndcY: number, onImpact: (result: LaboratoryNukeResult) => void) => void
   /** Mini trou noir à la visée : aspire les astéroïdes puis s'effondre ; `onEnd` reçoit les victimes. */
-  blackHole: (ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void) => void
+  blackHole: (ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void, onDeploy?: () => void) => void
 }
 
 /** Événements du champ : chacun a sa musique et ses sons dans le jeu. */
@@ -93,6 +104,12 @@ export interface LaboratoryShipHit {
   destroyed: boolean
   /** Part de coque restante, de 0 à 1. */
   hullRatio: number
+  /** Le tir a ricoché : mauvais endroit, point faible éteint ou bouclier encore là. */
+  deflected?: boolean
+  /** Une nacelle du bouclier vient d'exploser. */
+  podBroken?: boolean
+  /** Le bouclier vient de tomber : le noyau est à découvert. */
+  shieldDown?: boolean
 }
 
 export interface LaboratoryKill {
@@ -119,6 +136,9 @@ export interface LaboratoryShotResult {
   rewardMultiplier: number
   /** Astéroïdes entraînés par une explosion volatile. */
   chain: Array<{ type: AsteroidType, rewardMultiplier: number }>
+  /** Façon dont l'astéroïde meurt et sa matière : le son s'y accorde. */
+  death?: DeathStyle
+  surface?: SurfaceKind
   /** Présent quand le tir a touché un vaisseau (le `type` est alors sans objet). */
   ship?: LaboratoryShipHit
 }
@@ -205,6 +225,7 @@ interface PlanetBody {
   type: AsteroidType
   scale: number
   rewardMultiplier: number
+  surface: SurfaceKind
 }
 
 interface LaserShot {
@@ -430,7 +451,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const ship = { x: 0, y: 0 }
 
   const sphereGeometry = new THREE.SphereGeometry(1, 22, 20)
-  const torusGeometry = new THREE.TorusGeometry(1, 0.35, 14, 40)
+  const torusGeometry = new THREE.TorusGeometry(1, 0.045, 10, 64)
   cleanupCallbacks.push(() => {
     sphereGeometry.dispose()
     torusGeometry.dispose()
@@ -502,10 +523,45 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     baseY: number
     flash: number
     dying: boolean
+    /** Points faibles (vaisseau mère) : seuls ceux qui sont actifs encaissent un tir. */
+    weak: WeakPoint[]
+    lit: Set<WeakPoint>
+    weakClock: number
+    hatchOpen: boolean
+    shieldDown: boolean
   }
+  const weakOf = new Map<THREE.Object3D, WeakPoint>()
   const ships: ShipBody[] = []
   let frenzyOn = false
+  let shakeLeft = 0
+  let shakePower = 0
+  let flashLevel = 0
+  const flashPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 6),
+    new THREE.MeshBasicMaterial({
+      color: 0xFFF1D6,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthTest: false,
+      depthWrite: false,
+      fog: false,
+    }),
+  )
+  flashPlane.position.set(0, 0, -1)
+  flashPlane.renderOrder = 999
+  flashPlane.frustumCulled = false
+  camera.add(flashPlane)
+  cleanupCallbacks.push(() => {
+    camera.remove(flashPlane)
+    flashPlane.geometry.dispose()
+    ;(flashPlane.material as THREE.Material).dispose()
+  })
   let frenzyGlow = 0
+  let deaths: DeathAnimator | null = null
+  let activeExplosions = 0
+  /** Astéroïdes de la ceinture dense encore à faire venir du lointain. */
+  let beltLeft = 0
   let goldenBoost = 0
   const shipOfHull = new WeakMap<THREE.Object3D, ShipBody>()
   let eventListener: ((event: LaboratoryEvent) => void) | null = null
@@ -518,11 +574,12 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   const markerProjected = new THREE.Vector3()
 
   const FIGHTER_COUNT = 5
+  const BELT_ROCKS = 34
   const MOTHER_HP = 9
   const MOTHER_LIFE = 34
   const MOTHER_VARIANTS: MotherVariant[] = ['cruiser', 'hive', 'saucer']
   const STORM_DURATION = 16
-  const BELT_DURATION = 12
+  const BELT_DURATION = 16
   const STORM_FOG = new THREE.Color(0x3A0E08)
   const CALM_FOG = new THREE.Color(0x0C1124)
   const STORM_SKY = new THREE.Color(0xA05A44)
@@ -558,8 +615,21 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         : -12 + Math.random() * 24,
       flash: 0,
       dying: false,
+      weak: model.weakPoints,
+      lit: new Set(),
+      weakClock: 1.2,
+      hatchOpen: false,
+      shieldDown: false,
+    }
+    if (kind === 'mother') {
+      // Environ dix coups : une lampe, une trappe ou une nacelle (2 coups) + le noyau (4 coups).
+      body.maxHp = variant === 'hive'
+        ? 12
+        : 10
+      body.hp = body.maxHp
     }
     model.hulls.forEach(hull => shipOfHull.set(hull, body))
+    model.weakPoints.forEach(weak => weakOf.set(weak.mesh, weak))
     ships.push(body)
     return body
   }
@@ -570,6 +640,110 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       ships.splice(index, 1)
     scene.remove(body.model.group)
     body.model.dispose()
+  }
+
+  function isWeakActive(body: ShipBody, weak: WeakPoint): boolean {
+    if (!weak.alive)
+      return false
+    if (weak.kind === 'light')
+      return body.lit.has(weak)
+    if (weak.kind === 'hatch')
+      return body.hatchOpen
+    if (weak.kind === 'core')
+      return body.shieldDown
+    return true
+  }
+
+  /** Animation des points faibles : lampes qui s'allument, trappes qui s'ouvrent, nacelles et noyau qui pulsent. */
+  function updateWeak(body: ShipBody, delta: number) {
+    if (body.kind !== 'mother' || !body.weak.length)
+      return
+    body.weakClock -= delta
+    if (body.variant === 'cruiser' && body.weakClock <= 0) {
+      const lamps = body.weak.filter(weak => weak.kind === 'light' && weak.alive)
+      body.lit.clear()
+      const count = body.hp <= 4
+        ? 2
+        : 1
+      for (let i = 0; i < count; i++)
+        body.lit.add(lamps[Math.floor(Math.random() * lamps.length)])
+      body.weakClock = body.hp <= 4
+        ? 1.3
+        : 1.7
+    }
+    if (body.variant === 'saucer') {
+      const cycle = body.age % 3.6
+      body.hatchOpen = cycle < 1.6
+    }
+    const pulse = 1 + Math.sin(body.age * 10) * 0.12
+    for (const weak of body.weak) {
+      if (!weak.alive)
+        continue
+      const active = isWeakActive(body, weak)
+      if (weak.kind === 'light') {
+        weak.material.color.setHex(active ? 0xFF3A1A : 0x4A3A22)
+        weak.mesh.scale.setScalar(active
+          ? 2.4 * pulse
+          : 1)
+      }
+      else if (weak.kind === 'hatch') {
+        weak.material.color.setHex(active ? 0x6BFFB0 : 0x2A3A30)
+        weak.mesh.scale.set(active ? 1.5 : 1, active ? 0.9 : 0.55, active ? 1.5 : 1)
+      }
+      else if (weak.kind === 'pod') {
+        weak.mesh.scale.setScalar(pulse)
+      }
+      else {
+        weak.material.color.setHex(active ? 0x7CFF5A : 0x1E3A1A)
+        weak.mesh.scale.setScalar(active
+          ? 1 * pulse
+          : 0.6)
+      }
+    }
+    const shield = body.model.shield
+    if (shield && !body.shieldDown)
+      shield.rotation.y += delta * 0.4
+  }
+
+  /** Quelques étincelles sur un ricochet. */
+  function spawnSparks(point: THREE.Vector3) {
+    const count = 14
+    const positions = new Float32Array(count * 3)
+    const velocities = Array.from({ length: count }, () => new THREE.Vector3(randomSpread(2), randomSpread(2), randomSpread(2)).normalize().multiplyScalar(THREE.MathUtils.randFloat(6, 18)))
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const material = new THREE.PointsMaterial({
+      color: 0xFFE2A0,
+      size: 1.2,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    })
+    material.toneMapped = false
+    const points = new THREE.Points(geometry, material)
+    points.position.copy(point)
+    points.frustumCulled = false
+    scene.add(points)
+    let age = 0
+    fxList.push({
+      update(delta) {
+        age += delta
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = velocities[i].x * age
+          positions[i * 3 + 1] = velocities[i].y * age - 9 * age * age
+          positions[i * 3 + 2] = velocities[i].z * age
+        }
+        geometry.attributes.position.needsUpdate = true
+        material.opacity = Math.max(0, 1 - age / 0.5)
+        return age < 0.5
+      },
+      dispose() {
+        scene.remove(points)
+        geometry.dispose()
+        material.dispose()
+      },
+    })
   }
 
   function moveShip(body: ShipBody, delta: number) {
@@ -602,6 +776,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     body.model.spinners.forEach((spinner) => {
       spinner.rotation.y += delta * 0.5
     })
+    updateWeak(body, delta)
     body.flash = Math.max(0, body.flash - delta * 5)
     body.model.flashMaterials.forEach((material) => {
       material.emissiveIntensity = body.flash * 1.6 + (material.userData.base ?? (material.userData.base = material.emissiveIntensity))
@@ -646,11 +821,11 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       activeEvent = { kind, timeLeft: STORM_DURATION }
     }
     else {
-      const rocks = planets.filter(p => p.type !== 'relic').slice(0, 24)
-      for (const body of rocks) {
-        randomizePlanet(body, false)
-        body.group.position.set(randomSpread(150), randomSpread(26), -(90 + Math.random() * 150))
-        body.speed = THREE.MathUtils.randFloat(18, 30)
+      // La ceinture arrive du lointain : on ne déplace que ce qui n'est pas encore visible, le reste suit au recyclage.
+      beltLeft = BELT_ROCKS
+      for (const body of planets) {
+        if (body.type !== 'relic' && body.group.position.z < -APPEAR_FAR)
+          randomizePlanet(body, false)
       }
       activeEvent = { kind, timeLeft: BELT_DURATION }
     }
@@ -676,6 +851,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       ;(scene.fog as THREE.FogExp2).color.copy(CALM_FOG).lerp(STORM_FOG, stormLevel)
       skyMaterial.color.copy(CALM_SKY).lerp(STORM_SKY, stormLevel)
     }
+    if (activeEvent?.kind !== 'belt')
+      beltLeft = 0
     if (activeEvent) {
       activeEvent.timeLeft -= delta
       const squadronOver = activeEvent.kind === 'squadron' && !ships.some(ship => ship.kind === 'fighter')
@@ -701,7 +878,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   }
 
   function shipHullList(): THREE.Object3D[] {
-    return ships.filter(ship => !ship.dying && ship.model.group.visible).flatMap(ship => ship.model.hulls)
+    return ships.filter(ship => !ship.dying && ship.model.group.visible).flatMap(ship => ship.model.hulls.filter(hull => hull.visible))
   }
 
   function destroyShip(body: ShipBody, point: THREE.Vector3) {
@@ -730,8 +907,13 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         }
         group.scale.multiplyScalar(1 - delta * (mother ? 0.25 : 1.2))
         if (age >= bursts * 0.14 + 0.2) {
-          if (mother)
-            spawnExplosion(group.position.clone(), 'golden', 18)
+          if (mother) {
+            spawnExplosion(group.position.clone(), 'golden', 34)
+            spawnExplosion(group.position.clone(), 'relic', 24)
+            shakeLeft = 1.4
+            shakePower = 1.6
+            flashLevel = 0.8
+          }
           return false
         }
         return true
@@ -810,26 +992,77 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     if (!body)
       return null
     spawnLaser(hit.point)
-    body.hp -= 1
+    const base = { type: 'rock' as const, rewardMultiplier: 1, chain: [] as LaboratoryShotResult['chain'] }
+    const ratio = () => Math.max(0, body.hp / body.maxHp)
+    const mother = body.kind === 'mother'
+    const weak = weakOf.get(hit.object)
+    if (mother && (!weak || !isWeakActive(body, weak))) {
+      body.flash = 0.35
+      spawnSparks(hit.point)
+      return {
+        ...base,
+        ship: {
+          kind: body.kind,
+          variant: body.variant,
+          destroyed: false,
+          hullRatio: ratio(),
+          deflected: true,
+        },
+      }
+    }
     body.flash = 1
+    let podBroken = false
+    let shieldDown = false
+    if (mother && weak) {
+      body.hp -= 1
+      weak.hp -= 1
+      if (weak.kind === 'light') {
+        body.lit.delete(weak)
+        body.weakClock = 0.45
+      }
+      else if (weak.kind === 'hatch') {
+        body.hatchOpen = false
+        body.age += 3.6 - (body.age % 3.6)
+      }
+      if (weak.hp <= 0 && weak.kind !== 'light' && weak.kind !== 'hatch') {
+        weak.alive = false
+        weak.mesh.visible = false
+        if (weak.kind === 'pod') {
+          podBroken = true
+          spawnExplosion(weak.mesh.getWorldPosition(new THREE.Vector3()), 'relic', 6)
+          if (!body.weak.some(other => other.kind === 'pod' && other.alive)) {
+            body.shieldDown = true
+            shieldDown = true
+            if (body.model.shield)
+              body.model.shield.visible = false
+            if (body.model.shell)
+              body.model.shell.visible = false
+            spawnExplosion(body.model.group.position.clone(), 'golden', 16)
+          }
+        }
+      }
+    }
+    else {
+      body.hp -= 1
+    }
     const destroyed = body.hp <= 0
     if (destroyed) {
       destroyShip(body, hit.point)
     }
     else {
-      spawnExplosion(hit.point.clone(), 'rock', body.kind === 'mother'
+      spawnExplosion(hit.point.clone(), 'rock', mother
         ? 5
         : 3)
     }
     return {
-      type: 'rock',
-      rewardMultiplier: 1,
-      chain: [],
+      ...base,
       ship: {
         kind: body.kind,
         variant: body.variant,
         destroyed,
-        hullRatio: Math.max(0, body.hp / body.maxHp),
+        hullRatio: ratio(),
+        podBroken,
+        shieldDown,
       },
     }
   }
@@ -923,9 +1156,15 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     sparkGeometry.dispose()
   })
 
-  function spawnExplosion(position: THREE.Vector3, type: AsteroidType, size: number) {
+  function spawnExplosion(position: THREE.Vector3, type: AsteroidType, size: number, mix: ExplosionMix = {}) {
     if (!motionAnimationsEnabled)
       return
+    // Beaucoup d'explosions à la fois : les suivantes gardent la boule de feu mais moins d'éclats.
+    const detail = activeExplosions >= RICH_EXPLOSION_LIMIT
+      ? 0.4
+      : 1
+    const { fire: fireMix = 1, debris: debrisMix = 1, sparks: sparksMix = 1, shock: shockMix = 1 } = mix
+    activeExplosions++
     const radius = Math.max(2.5, size) * 1.35
     const tint = type === 'relic'
       ? 0xA8B8FF
@@ -956,7 +1195,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const core = sprite(fireTexture, 0xFFFFFF)
     const shock = sprite(shockTexture, tint)
 
-    const debrisCount = Math.min(16, 7 + Math.round(radius * 0.9))
+    const debrisCount = Math.round(Math.min(16, 7 + radius * 0.9) * debrisMix * detail)
     const debris = Array.from({ length: debrisCount }, () => {
       const mesh = new THREE.Mesh(planetAssets.moonGeometry, debrisMaterials[type])
       const chunk = radius * THREE.MathUtils.randFloat(0.07, 0.2)
@@ -972,7 +1211,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       }
     })
 
-    const sparkCount = 26
+    const sparkCount = Math.max(1, Math.round(26 * sparksMix * detail))
     const sparkPositions = new Float32Array(sparkCount * 3)
     const sparkVelocities = Array.from({ length: sparkCount }, () => new THREE.Vector3(randomSpread(2), randomSpread(2), randomSpread(2)).normalize().multiplyScalar(radius * THREE.MathUtils.randFloat(5, 13)))
     const sparkTrail = new THREE.BufferGeometry()
@@ -999,11 +1238,11 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         const burst = Math.min(1, age / 0.5)
         const ease = 1 - (1 - burst) ** 3
         fire.scale.setScalar(radius * (0.6 + ease * 2.6))
-        fire.material.opacity = Math.max(0, 1 - age / 0.7)
+        fire.material.opacity = Math.max(0, 1 - age / 0.7) * fireMix
         core.scale.setScalar(radius * (0.4 + ease * 1.3))
-        core.material.opacity = Math.max(0, 1 - age / 0.32)
-        shock.scale.setScalar(radius * (0.5 + ease * 5.5))
-        shock.material.opacity = Math.max(0, 0.9 - age / 0.55)
+        core.material.opacity = Math.max(0, 1 - age / 0.32) * fireMix
+        shock.scale.setScalar(radius * (0.5 + ease * 5.5 * Math.max(1, shockMix)))
+        shock.material.opacity = Math.max(0, 0.9 - age / 0.55) * Math.min(1, shockMix)
         for (const piece of debris) {
           piece.velocity.multiplyScalar(1 - delta * 1.4)
           piece.mesh.position.addScaledVector(piece.velocity, delta)
@@ -1021,6 +1260,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         return age < duration
       },
       dispose() {
+        activeExplosions--
         scene.remove(group)
         materials.forEach(material => material.dispose())
         sparkTrail.dispose()
@@ -1057,13 +1297,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
           ? 'lava'
           : kinds[Math.floor(Math.random() * kinds.length)]
     const surface = planetAssets.surfaces[kind]
+    body.surface = kind
     coreMaterial.map = surface.map
     coreMaterial.bumpMap = surface.bump
     coreMaterial.emissiveMap = surface.map
     coreMaterial.color.setHex(0xFFFFFF)
     coreMaterial.emissive.setHex(0xFFFFFF)
     coreMaterial.emissiveIntensity = isRelic
-      ? 0.9
+      ? 0.45
       : type === 'golden'
         ? 0.3
         : type === 'volatile'
@@ -1128,7 +1369,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       ringMaterial.color.copy(isRelic
         ? new THREE.Color(0xC4B5FD)
         : new THREE.Color(0x0D0D16))
-      ringMaterial.emissiveIntensity = isRelic ? 0.7 : 0.05
+      ringMaterial.emissiveIntensity = isRelic ? 0.3 : 0.05
       body.ring.rotation.set(Math.PI / 2, 0, 0)
       if (body.ringSpin) {
         do {
@@ -1159,17 +1400,44 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     body.group.position.set(
       randomSpread(PLANET_SPREAD_X),
       randomSpread(PLANET_SPREAD_Y),
-      -(Math.random() * PLANET_DEPTH + (initial ? 260 : 220)),
+      -(initial
+        ? Math.random() * PLANET_DEPTH + 260
+        : APPEAR_FAR + Math.random() * 280),
     )
 
     body.speed = THREE.MathUtils.randFloat(28, 56) + (type === 'golden'
       ? GOLDEN_SPEED_BONUS
       : 0)
+    if (!initial && beltLeft > 0 && !isRelic) {
+      beltLeft--
+      body.group.position.y = randomSpread(26)
+      body.speed = THREE.MathUtils.randFloat(18, 30)
+    }
+    if (isRelic) {
+      // Un Taurus passe à côté du vaisseau, jamais en plein dans le pare-brise.
+      const side = Math.sign(body.group.position.x) || 1
+      body.group.position.x = side * Math.max(20, Math.abs(body.group.position.x))
+    }
+    body.group.scale.setScalar(Math.max(0.001, scale * THREE.MathUtils.smoothstep(body.group.position.z, -APPEAR_FAR, -APPEAR_NEAR)))
     body.rotation.set(
       THREE.MathUtils.randFloat(0.05, 0.2),
       THREE.MathUtils.randFloat(0.04, 0.18),
       THREE.MathUtils.randFloat(0.02, 0.12),
     )
+  }
+
+  /** Taille apparente selon la distance : nulle au loin, pleine à l'approche. Rien ne surgit d'un coup. */
+  function appearRatio(z: number): number {
+    return THREE.MathUtils.smoothstep(z, -APPEAR_FAR, -APPEAR_NEAR)
+  }
+
+  /** Détruit un astéroïde : anime sa mort selon l'arme, puis le renvoie au loin. */
+  function killPlanet(body: PlanetBody, cause: DeathCause, sizeFactor = 1): DeathStyle {
+    const style = pickDeathStyle(cause, body.type)
+    if (motionAnimationsEnabled)
+      deaths?.play(body, style, sizeFactor)
+    randomizePlanet(body, false)
+    return style
   }
 
   for (let i = 0; i < PLANET_COUNT; i++) {
@@ -1248,6 +1516,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       type: 'rock',
       scale: 1,
       rewardMultiplier: 1,
+      surface: 'rock',
     }
 
     randomizePlanet(body, true)
@@ -1261,6 +1530,15 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       ;(halo.material as THREE.SpriteMaterial).dispose()
     })
   }
+
+  deaths = createDeathAnimator({
+    scene,
+    sliceable: [...planetAssets.rockGeometries, planetAssets.crystalGeometry],
+    template: planets[0].core.material as THREE.MeshStandardMaterial,
+    explode: spawnExplosion,
+    forwardSpeed: FORWARD_SPEED,
+  })
+  cleanupCallbacks.push(() => deaths?.dispose())
 
   const laserGeometry = new THREE.CylinderGeometry(0.05, 0.015, 1, 12)
   cleanupCallbacks.push(() => {
@@ -1377,7 +1655,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   }
 
   function animate() {
-    const delta = clock.getDelta()
+    const frameDelta = clock.getDelta()
+    const delta = Math.min(MAX_FRAME_DELTA, frameDelta)
     const elapsed = clock.elapsedTime
     adaptQuality(delta)
 
@@ -1388,6 +1667,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     ship.y += (aimNdc.y - ship.y) * follow
     camera.position.x = cameraBasePosition.x + Math.sin(elapsed * 0.22) * 0.7 + ship.x * 12 * pilot
     camera.position.y = cameraBasePosition.y + Math.sin(elapsed * 0.31) * 0.5 + ship.y * 7 * pilot
+    if (shakeLeft > 0) {
+      shakeLeft = Math.max(0, shakeLeft - delta)
+      const strength = shakePower * Math.min(1, shakeLeft / 0.6) * (motionAnimationsEnabled ? 1 : 0.2)
+      camera.position.x += (Math.random() - 0.5) * strength
+      camera.position.y += (Math.random() - 0.5) * strength
+    }
+    flashLevel = Math.max(0, flashLevel - delta * 1.6)
+    ;(flashPlane.material as THREE.MeshBasicMaterial).opacity = flashLevel * (motionAnimationsEnabled ? 0.9 : 0.25)
     camera.lookAt(camera.position.x * 0.15 - ship.x * 3 * pilot, camera.position.y * 0.15 + ship.y * 2 * pilot, -12)
     camera.rotateZ((-(aimNdc.x - ship.x) * 0.25 - ship.x * 0.08) * pilot)
     camera.updateMatrixWorld()
@@ -1439,10 +1726,15 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
     for (const planet of planets) {
       const { group, speed, rotation, ring } = planet
-      group.position.z += (speed + FORWARD_SPEED) * delta
+      const farness = THREE.MathUtils.clamp((-group.position.z - APPEAR_NEAR) / 120, 0, 1)
+      group.position.z += (speed + FORWARD_SPEED) * (1 + farness * FAR_SPEED_BOOST) * delta
+      group.scale.setScalar(Math.max(0.001, planet.scale * appearRatio(group.position.z)))
       group.rotation.x += rotation.x * delta
       group.rotation.y += rotation.y * delta
       group.rotation.z += rotation.z * delta
+      // De près, le halo du Taurus s'efface : il ne doit jamais éblouir ni masquer le champ.
+      if (planet.halo.visible)
+        (planet.halo.material as THREE.SpriteMaterial).opacity = 0.6 * THREE.MathUtils.clamp((-group.position.z - 25) / 130, 0, 1)
       for (const moon of planet.moons) {
         if (moon.tilt.visible)
           moon.pivot.rotation.y += moon.speed * delta
@@ -1499,6 +1791,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     }
 
     updateEvents(delta)
+    deaths?.update(delta)
     for (let i = fxList.length - 1; i >= 0; i--) {
       if (!fxList[i].update(delta)) {
         fxList[i].dispose()
@@ -1539,8 +1832,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
 
     const destroyedType = body.type
     const rewardMultiplier = body.rewardMultiplier
-    const explosionPosition = targetPoint.clone()
-    spawnExplosion(explosionPosition, destroyedType, body.scale)
+    const surface = body.surface
 
     const chain: LaboratoryShotResult['chain'] = []
     if (destroyedType === 'volatile') {
@@ -1557,13 +1849,18 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         .slice(0, VOLATILE_CHAIN_MAX)
       for (const { other } of neighbours) {
         chain.push({ type: other.type, rewardMultiplier: other.rewardMultiplier })
-        spawnExplosion(other.group.position.clone(), other.type, other.scale)
-        randomizePlanet(other, false)
+        killPlanet(other, 'chain')
       }
     }
 
-    randomizePlanet(body, false)
-    return { type: destroyedType, rewardMultiplier, chain }
+    const death = killPlanet(body, 'laser')
+    return {
+      type: destroyedType,
+      rewardMultiplier,
+      chain,
+      death,
+      surface,
+    }
   }
 
   function aim(ndcX: number, ndcY: number) {
@@ -1619,8 +1916,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       if (body.type !== 'relic')
         continue
       if (body.group.position.z < 0 && body.group.position.z > -260)
-        spawnExplosion(body.group.position.clone(), body.type, body.scale)
-      randomizePlanet(body, false)
+        killPlanet(body, 'auto')
+      else
+        randomizePlanet(body, false)
     }
   }
 
@@ -1641,10 +1939,8 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     const kills: Array<{ type: AsteroidType, rewardMultiplier: number }> = []
     for (const body of targets) {
       kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
-      const position = body.group.position.clone()
-      spawnLaser(position)
-      spawnExplosion(position, body.type, body.scale)
-      randomizePlanet(body, false)
+      spawnLaser(body.group.position.clone())
+      killPlanet(body, 'auto')
     }
     return kills
   }
@@ -1742,11 +2038,242 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return planets.filter(p => isAutoTarget(p.type) && p.group.position.z < -4 && p.group.position.z > -260)
   }
 
-  function nuke(ndcX: number, ndcY: number): LaboratoryNukeResult {
+  const smokeColor = new THREE.Color(0x8A8A92)
+
+  /** Projectile d'arme spéciale : part d'un canon, suit une courbe jusqu'à la cible, laisse une traînée. */
+  function launchProjectile(kind: 'nuke' | 'hole', target: THREE.Vector3, onArrive: () => void) {
+    const cannon = cannons[kind === 'nuke'
+      ? 1
+      : 0]
+    const start = cannon.flash.getWorldPosition(new THREE.Vector3())
+    const control = start.clone().lerp(target, 0.5)
+    control.x -= cannon.side * 16
+    control.y += 22
+    const duration = kind === 'nuke'
+      ? 1.15
+      : 0.95
+    const group = new THREE.Group()
+    scene.add(group)
+    const geometries: THREE.BufferGeometry[] = []
+    const materials: THREE.Material[] = []
+    const mat = <T extends THREE.Material>(material: T) => {
+      materials.push(material)
+      return material
+    }
+    const geo = <T extends THREE.BufferGeometry>(geometry: T) => {
+      geometries.push(geometry)
+      return geometry
+    }
+    let flame: THREE.Sprite | null = null
+    let orbGlow: THREE.Sprite | null = null
+    if (kind === 'nuke') {
+      const steel = mat(new THREE.MeshStandardMaterial({
+        color: 0xC9CED8,
+        metalness: 0.6,
+        roughness: 0.35,
+        emissive: 0x303642,
+        emissiveIntensity: 0.6,
+      }))
+      const red = mat(new THREE.MeshStandardMaterial({ color: 0xE03A2E, emissive: 0x801008, emissiveIntensity: 0.8 }))
+      const yellow = mat(new THREE.MeshBasicMaterial({ color: 0xFFD23A, fog: false }))
+      const body = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.55, 0.55, 4.2, 16)), steel)
+      body.rotation.x = Math.PI / 2
+      const nose = new THREE.Mesh(geo(new THREE.ConeGeometry(0.55, 1.5, 16)), red)
+      nose.rotation.x = Math.PI / 2
+      nose.position.z = 2.85
+      const band = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.57, 0.57, 0.35, 16)), yellow)
+      band.rotation.x = Math.PI / 2
+      band.position.z = 0.8
+      group.add(body, nose, band)
+      for (let i = 0; i < 4; i++) {
+        const fin = new THREE.Mesh(geo(new THREE.BoxGeometry(0.08, 1.1, 1.1)), red)
+        fin.position.z = -1.7
+        const holder = new THREE.Group()
+        holder.rotation.z = (i * Math.PI) / 2
+        fin.position.y = 0.8
+        holder.add(fin)
+        group.add(holder)
+      }
+      flame = new THREE.Sprite(mat(new THREE.SpriteMaterial({
+        map: fireTexture,
+        color: 0xFFB060,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        transparent: true,
+        fog: false,
+      })))
+      flame.position.z = -2.8
+      flame.scale.setScalar(4)
+      group.add(flame)
+      group.scale.setScalar(1.3)
+    }
+    else {
+      const orb = new THREE.Mesh(geo(new THREE.SphereGeometry(1.1, 20, 14)), mat(new THREE.MeshBasicMaterial({ color: 0x050010, fog: false })))
+      const ring = new THREE.Mesh(geo(new THREE.TorusGeometry(1.7, 0.07, 8, 40)), mat(new THREE.MeshBasicMaterial({ color: 0xC59BFF, fog: false })))
+      ring.rotation.x = 1.2
+      ring.userData.spin = true
+      orbGlow = new THREE.Sprite(mat(new THREE.SpriteMaterial({
+        map: haloTexture,
+        color: 0xA070FF,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        transparent: true,
+        fog: false,
+      })))
+      orbGlow.scale.setScalar(8)
+      group.add(orb, ring, orbGlow)
+    }
+
+    interface Puff { sprite: THREE.Sprite, age: number, life: number, grow: number, fire: boolean }
+    const puffs: Puff[] = []
+    let puffClock = 0
+    const position = new THREE.Vector3()
+    const ahead = new THREE.Vector3()
+    const bezier = (u: number, out: THREE.Vector3) => out.set(
+      (1 - u) ** 2 * start.x + 2 * (1 - u) * u * control.x + u * u * target.x,
+      (1 - u) ** 2 * start.y + 2 * (1 - u) * u * control.y + u * u * target.y,
+      (1 - u) ** 2 * start.z + 2 * (1 - u) * u * control.z + u * u * target.z,
+    )
+    let age = 0
+    let arrived = false
+    const spawnPuff = (at: THREE.Vector3, fire: boolean) => {
+      const material = new THREE.SpriteMaterial({
+        map: fireTexture,
+        color: fire
+          ? (kind === 'nuke'
+              ? 0xFFA040
+              : 0xA070FF)
+          : smokeColor,
+        blending: fire ? THREE.AdditiveBlending : THREE.NormalBlending,
+        depthWrite: false,
+        transparent: true,
+        fog: false,
+        opacity: fire ? 0.9 : 0.45,
+        rotation: Math.random() * 6.28,
+      })
+      material.toneMapped = false
+      const sprite = new THREE.Sprite(material)
+      sprite.position.copy(at)
+      sprite.scale.setScalar(fire ? 2.4 : 1.6)
+      scene.add(sprite)
+      puffs.push({
+        sprite,
+        age: 0,
+        life: fire ? 0.35 : 1.3,
+        grow: fire ? 1.5 : 7,
+        fire,
+      })
+    }
+    fxList.push({
+      update(delta) {
+        age += delta
+        if (!arrived) {
+          const t = Math.min(1, age / duration)
+          const u = kind === 'nuke'
+            ? t ** 1.7
+            : THREE.MathUtils.smootherstep(t, 0, 1)
+          bezier(u, position)
+          bezier(Math.min(1, u + 0.02), ahead)
+          group.position.copy(position)
+          group.lookAt(ahead)
+          if (flame)
+            flame.scale.setScalar(3.4 + Math.random() * 1.6)
+          if (orbGlow)
+            orbGlow.scale.setScalar(7 + Math.sin(age * 30) * 1)
+          group.children.forEach((child) => {
+            if (child.userData.spin)
+              child.rotation.z += delta * 8
+          })
+          puffClock += delta
+          while (puffClock > 0.022) {
+            puffClock -= 0.022
+            const behind = position.clone().addScaledVector(ahead.clone().sub(position).normalize(), kind === 'nuke'
+              ? -3.4
+              : -1.2)
+            spawnPuff(behind, true)
+            if (kind === 'nuke')
+              spawnPuff(behind, false)
+          }
+          if (t >= 1) {
+            arrived = true
+            group.visible = false
+            onArrive()
+          }
+        }
+        for (let i = puffs.length - 1; i >= 0; i--) {
+          const puff = puffs[i]
+          puff.age += delta
+          const k = puff.age / puff.life
+          puff.sprite.scale.setScalar((puff.fire ? 2.4 : 1.6) + puff.age * puff.grow)
+          ;(puff.sprite.material as THREE.SpriteMaterial).opacity = Math.max(0, (puff.fire ? 0.9 : 0.45) * (1 - k))
+          if (k >= 1) {
+            scene.remove(puff.sprite)
+            puff.sprite.material.dispose()
+            puffs.splice(i, 1)
+          }
+        }
+        return !arrived || puffs.length > 0
+      },
+      dispose() {
+        scene.remove(group)
+        puffs.forEach((puff) => {
+          scene.remove(puff.sprite)
+          puff.sprite.material.dispose()
+        })
+        geometries.forEach(geometry => geometry.dispose())
+        materials.forEach(material => material.dispose())
+        if (!arrived)
+          onArrive()
+      },
+    })
+  }
+
+  function nuke(ndcX: number, ndcY: number, onImpact: (result: LaboratoryNukeResult) => void) {
+    pointer.set(ndcX, ndcY)
+    raycaster.setFromCamera(pointer, camera)
+    const target = raycaster.ray.at(110, new THREE.Vector3())
+    launchProjectile('nuke', target, () => onImpact(detonateNuke(ndcX, ndcY)))
+  }
+
+  function detonateNuke(ndcX: number, ndcY: number): LaboratoryNukeResult {
     const side = galacticSide()
     pointer.set(ndcX, ndcY)
     raycaster.setFromCamera(pointer, camera)
-    spawnLaser(raycaster.ray.at(60, new THREE.Vector3()))
+    const blastPoint = raycaster.ray.at(110, new THREE.Vector3())
+    spawnExplosion(blastPoint, 'volatile', 30)
+    spawnExplosion(blastPoint.clone().add(new THREE.Vector3(0, 8, -6)), 'golden', 20)
+    shakeLeft = 1.8
+    shakePower = 1.4
+    flashLevel = 1
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 28, 20),
+      new THREE.MeshBasicMaterial({
+        color: 0xFFB060,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        fog: false,
+      }),
+    )
+    ;(dome.material as THREE.MeshBasicMaterial).toneMapped = false
+    dome.position.copy(blastPoint)
+    scene.add(dome)
+    let domeAge = 0
+    fxList.push({
+      update(delta) {
+        domeAge += delta
+        dome.scale.setScalar(2 + domeAge * 90)
+        ;(dome.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.55 - domeAge * 0.45)
+        return domeAge < 1.2
+      },
+      dispose() {
+        scene.remove(dome)
+        dome.geometry.dispose()
+        ;(dome.material as THREE.Material).dispose()
+      },
+    })
     const kills: LaboratoryKill[] = []
     const origin = new THREE.Vector3(ndcX, ndcY, 0)
     const bodyPoint = new THREE.Vector3()
@@ -1799,8 +2326,30 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       group.add(mesh)
       return mesh
     })
+    // Front d'onde à bords doux : un simple rectangle uni se voyait comme une boîte à l'écran.
+    const waveCanvas = document.createElement('canvas')
+    waveCanvas.width = 256
+    waveCanvas.height = 256
+    const waveContext = waveCanvas.getContext('2d')!
+    const along = waveContext.createLinearGradient(0, 0, 256, 0)
+    along.addColorStop(0, 'rgba(255,120,40,0)')
+    along.addColorStop(0.7, 'rgba(255,170,80,0.5)')
+    along.addColorStop(0.94, 'rgba(255,245,220,1)')
+    along.addColorStop(1, 'rgba(255,200,120,0)')
+    waveContext.fillStyle = along
+    waveContext.fillRect(0, 0, 256, 256)
+    waveContext.globalCompositeOperation = 'destination-in'
+    const across = waveContext.createRadialGradient(128, 128, 10, 128, 128, 128)
+    across.addColorStop(0, 'rgba(0,0,0,1)')
+    across.addColorStop(0.55, 'rgba(0,0,0,0.9)')
+    across.addColorStop(1, 'rgba(0,0,0,0)')
+    waveContext.fillStyle = across
+    waveContext.fillRect(0, 0, 256, 256)
+    const waveTexture = new THREE.CanvasTexture(waveCanvas)
     const waveMaterial = new THREE.MeshBasicMaterial({
-      color: 0xFFC27A,
+      map: waveTexture,
+      color: 0xFFFFFF,
+      side: THREE.DoubleSide,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -1810,7 +2359,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     materials.push(waveMaterial)
     const waveGeometry = new THREE.PlaneGeometry(1, 1)
     const wave = new THREE.Mesh(waveGeometry, waveMaterial)
-    wave.scale.set(halfWidth * 0.06, halfHeight * 1.1, 1)
+    wave.scale.set(halfWidth * 0.06, halfHeight * 1.9, 1)
     group.add(wave)
 
     let age = 0
@@ -1828,15 +2377,14 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         })
         const reach = halfWidth * 2.2 * t
         wave.position.x = side * reach * 0.5
-        wave.scale.x = Math.max(halfWidth * 0.06, reach)
-        waveMaterial.opacity = (1 - t) * 0.45
+        wave.scale.x = side * Math.max(halfWidth * 0.06, reach)
+        waveMaterial.opacity = (1 - t) * 0.9
         for (let i = pending.length - 1; i >= 0; i--) {
           pending[i].delay -= delta
           if (pending[i].delay > 0)
             continue
           const { body } = pending[i]
-          spawnExplosion(body.group.position.clone(), body.type, body.scale * 1.6)
-          randomizePlanet(body, false)
+          killPlanet(body, 'nuke', 1.6)
           pending.splice(i, 1)
         }
         return age < duration + 0.4
@@ -1848,6 +2396,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
         ringGeometry.dispose()
         waveGeometry.dispose()
         raysTexture.dispose()
+        waveTexture.dispose()
       },
     })
     return {
@@ -1909,10 +2458,17 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     return new THREE.CanvasTexture(c)
   }
 
-  function blackHole(ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void) {
+  function blackHole(ndcX: number, ndcY: number, onEnd: (kills: LaboratoryKill[]) => void, onDeploy?: () => void) {
     pointer.set(ndcX, ndcY)
     raycaster.setFromCamera(pointer, camera)
     const centre = raycaster.ray.at(HOLE_DEPTH, new THREE.Vector3())
+    launchProjectile('hole', centre, () => {
+      onDeploy?.()
+      deployHole(centre, onEnd)
+    })
+  }
+
+  function deployHole(centre: THREE.Vector3, onEnd: (kills: LaboratoryKill[]) => void) {
     const group = new THREE.Group()
     group.position.copy(centre)
     group.rotation.set(1.05, 0, THREE.MathUtils.randFloatSpread(0.5))
@@ -2093,8 +2649,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
           const kills: LaboratoryKill[] = []
           for (const body of captured) {
             kills.push({ type: body.type, rewardMultiplier: body.rewardMultiplier })
-            spawnExplosion(body.group.position.clone(), body.type, body.scale * 1.2)
-            randomizePlanet(body, false)
+            killPlanet(body, 'hole', 1.2)
           }
           captured.clear()
           spawnExplosion(centre.clone(), 'relic', 14)

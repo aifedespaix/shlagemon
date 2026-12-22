@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { LaboratoryLootEntry } from '~/components/laboratory/LootFeed.vue'
 import type { AsteroidType, LaboratoryEvent, LaboratoryEventKind, LaboratoryShipHit } from '~/modules/three/laboratoryScene'
 import type { DialogNode } from '~/type/dialog'
 import type { LootTierId } from '~/type/lootbox'
@@ -269,18 +270,29 @@ const eventLabel = ref('')
 const motherHull = ref<number | null>(null)
 const fieldEvent = ref<LaboratoryEventKind | null>(null)
 let eventLabelTimer: ReturnType<typeof setTimeout> | undefined
-let lootTimer: ReturnType<typeof setTimeout> | undefined
-const lootLines = ref<string[]>([])
+const lootTimers = new Set<ReturnType<typeof setTimeout>>()
+const lootEntries = ref<LaboratoryLootEntry[]>([])
+let lootId = 0
 const frenzyHeld = ref(false)
 const holding = ref(false)
 const frenzyActive = computed(() => frenzyLeft.value > 0)
 /** Dernier point visé (coordonnées normalisées) : le tireur auto l'évite. */
 let lastAimNdc: { x: number, y: number } | null = null
 
+/** Butin en coin d'écran : durée d'affichage d'un gain isolé et nombre maximal de lignes. */
+const LOOT_STAY_MS = 2200
+const LOOT_MAX_ENTRIES = 5
+
+/** Jusqu'à cet instant (ms), le timer du combo est remis au maximum. */
+let comboHoldUntil = 0
+
 const { pause: pauseRunTicker, resume: resumeRunTicker } = useIntervalFn(() => {
   const at = Date.now()
   if (isResearchReady.value && !wave.active.value)
     readyActiveMs.value += 200
+  // Arme spéciale en cours : le multiplicateur ne retombe pas pendant que l'écran est chargé.
+  if (at < comboHoldUntil)
+    combo.refresh(at)
   if (frenzyLeft.value > 0) {
     frenzyLeft.value = Math.max(0, frenzyLeft.value - 0.2)
     if (frenzyLeft.value === 0) {
@@ -781,7 +793,8 @@ watch(() => finaleState.value, (state) => {
 })
 
 onUnmounted(() => {
-  clearTimeout(lootTimer)
+  lootTimers.forEach(clearTimeout)
+  lootTimers.clear()
   clearTimeout(eventLabelTimer)
   pauseResearchTimer()
   pauseRunTicker()
@@ -867,12 +880,46 @@ function onPointerLeave(event?: PointerEvent) {
 
 /** Tir frénétique : tenir le clic (ou le doigt) tire en rafale et aucun raté ne coûte de points. */
 
-function showLoot(lines: string[]) {
-  lootLines.value = lines
-  clearTimeout(lootTimer)
-  lootTimer = setTimeout(() => {
-    lootLines.value = []
-  }, 5200)
+/** Minuterie du butin, annulée si on quitte le labo. */
+function lootLater(delay: number, run: () => void) {
+  const timer = setTimeout(() => {
+    lootTimers.delete(timer)
+    run()
+  }, delay)
+  lootTimers.add(timer)
+}
+
+/** Fait claquer un gain dans le coin de l'écran, puis le renvoie hors champ. */
+function popLoot(entry: Omit<LaboratoryLootEntry, 'id'>, stay = LOOT_STAY_MS) {
+  const id = ++lootId
+  lootEntries.value = [
+    ...lootEntries.value,
+    { ...entry, id },
+  ].slice(-LOOT_MAX_ENTRIES)
+  lootLater(stay, () => {
+    lootEntries.value = lootEntries.value.filter(item => item.id !== id)
+  })
+}
+
+/** Butin d'un vaisseau mère : les caisses rentrent une à une, puis chaque gain tombe, du plus petit au plus gros. */
+function showMotherLoot(entries: Array<Omit<LaboratoryLootEntry, 'id'>>) {
+  const start = 2500
+  for (let i = 0; i < 9; i++)
+    lootLater(start - 1000 + i * 110, () => audio.playLabSfx('labLootPing', { power: i, pan: 0.5 }))
+  popLootAt(start, {
+    kind: 'title',
+    label: t('components.panel.Laboratory.events.loot'),
+  }, 5600)
+  entries.forEach((entry, index) => {
+    const delay = start + 350 + index * 520
+    popLootAt(delay, entry, 5400)
+    lootLater(delay, () => audio.playLabSfx('labLootItem', { power: index, pan: 0.5 }))
+  })
+  lootLater(start + 350 + entries.length * 520, () => audio.playLabSfx('labLootFanfare'))
+}
+
+function popLootAt(delay: number, entry: Omit<LaboratoryLootEntry, 'id'>, stay: number) {
+  lootLater(delay, () => popLoot(entry, stay))
 }
 
 function announce(label: string) {
@@ -895,7 +942,9 @@ function handleFieldEvent(event: LaboratoryEvent) {
   announce(t(`components.panel.Laboratory.events.${event.kind}`))
   if (event.kind === 'mother') {
     motherHull.value = 1
-    audio.playLabSfx('labAlert')
+    audio.playLabSfx('labAlert', { variant: event.variant })
+    if (event.variant)
+      announce(t(`components.panel.Laboratory.events.motherHint.${event.variant}`))
   }
   else if (event.kind === 'squadron') {
     audio.playLabSfx('labWhoosh', { pan: -0.8 })
@@ -908,16 +957,34 @@ function handleFieldEvent(event: LaboratoryEvent) {
 /** Coup sur un vaisseau : chasseur détruit en un tir, vaisseau mère en plusieurs (Master Balls à la fin). */
 function handleShipHit(ship: LaboratoryShipHit) {
   if (ship.kind === 'fighter') {
-    audio.playLabSfx('labBoom', { power: 2 })
+    audio.playLabSfx('labFighterDie')
     const multiplier = combo.registerKill()
     const base = laboratory.calculateShlagpurReward(2)
     laboratory.recordCombo(combo.combo.value)
-    game.addShlagpur(asteroidReward(base, 'golden', multiplier))
+    const reward = asteroidReward(base, 'golden', multiplier)
+    game.addShlagpur(reward)
+    popLoot({
+      kind: 'sp',
+      label: t('components.panel.Laboratory.events.lootSp', { sp: reward }),
+    })
+    return
+  }
+  if (ship.deflected) {
+    audio.playLabSfx('labDeflect')
     return
   }
   if (!ship.destroyed) {
     motherHull.value = ship.hullRatio
-    audio.playLabSfx('labBossHit')
+    if (ship.shieldDown) {
+      audio.playLabSfx('labShieldDown')
+      announce(t('components.panel.Laboratory.events.shieldDown'))
+    }
+    else if (ship.podBroken) {
+      audio.playLabSfx('labPodBreak')
+    }
+    else {
+      audio.playLabSfx('labBossHit')
+    }
     return
   }
   motherHull.value = null
@@ -939,12 +1006,22 @@ function handleShipHit(ship: LaboratoryShipHit) {
   inventory.add(masterShlageball.id, masters)
   game.addShlagpur(sp)
   lootBox.grant(tier, 'laboratory')
-  showLoot([
-    t('components.panel.Laboratory.events.lootMaster', { n: masters }),
-    t('components.panel.Laboratory.events.lootBox', {
-      tier: t(`components.lootbox.tier.${tier}`),
-    }),
-    t('components.panel.Laboratory.events.lootSp', { sp }),
+  showMotherLoot([
+    {
+      kind: 'sp',
+      label: t('components.panel.Laboratory.events.lootSp', { sp }),
+    },
+    {
+      kind: 'box',
+      tier,
+      label: t('components.panel.Laboratory.events.lootBox', {
+        tier: t(`components.lootbox.tier.${tier}`),
+      }),
+    },
+    {
+      kind: 'master',
+      label: t('components.panel.Laboratory.events.lootMaster', { n: masters }),
+    },
   ])
   toast.success(t('components.panel.Laboratory.events.motherDown', { masters, sp }), { category: 'shlagemon', level: 0 })
 }
@@ -955,7 +1032,9 @@ function grantBonus() {
   bonus.value = Math.random() < 0.5
     ? 'nuke'
     : 'hole'
-  audio.playLabSfx('labPower')
+  audio.playLabSfx(bonus.value === 'nuke'
+    ? 'labNukeArm'
+    : 'labHoleArm')
   toast.info(t(`components.panel.Laboratory.bonus.${bonus.value}Armed`), { category: 'shlagemon', level: 0 })
 }
 
@@ -966,23 +1045,28 @@ function fireBonus(ndcX: number, ndcY: number) {
     return
   bonus.value = null
   const payBonus = (kills: Array<{ type: AsteroidType, rewardMultiplier: number }>) => {
+    comboHoldUntil = Math.max(comboHoldUntil, Date.now() + 2500)
     if (kills.length)
       payAutoKills(kills, 2, true)
   }
+  comboHoldUntil = Date.now() + (kind === 'nuke'
+    ? 4200
+    : 9500)
   if (kind === 'nuke') {
-    audio.playLabSfx('labNukeFire')
-    const { kills, side } = sceneHandle.nuke(ndcX, ndcY)
-    setTimeout(() => audio.playLabSfx('labNuke', { pan: side }), 350)
-    payBonus(kills)
+    audio.playLabSfx('labNukeFire', { pan: 0.7 })
+    sceneHandle.nuke(ndcX, ndcY, ({ kills, side }) => {
+      audio.playLabSfx('labNuke', { pan: side })
+      payBonus(kills)
+    })
     return
   }
-  audio.playLabSfx('labHoleStart')
+  audio.playLabSfx('labHoleFire', { pan: -0.7 })
   sceneHandle.blackHole(ndcX, ndcY, (kills) => {
     if (!kills.length)
       return
     audio.playLabSfx('labHoleEnd')
     payBonus(kills)
-  })
+  }, () => audio.playLabSfx('labHoleStart'))
 }
 
 function startFrenzy() {
@@ -992,6 +1076,16 @@ function startFrenzy() {
   frenzyHeld.value = holding.value
   audio.playLabSfx('labFrenzyOn')
   toast.info(t('components.panel.Laboratory.frenzy.start'), { category: 'shlagemon', level: 0 })
+}
+
+/** Un doré touché en plein tir frénétique remet le compteur au maximum : tant qu'on en trouve, ça ne s'arrête pas. */
+function renewFrenzy() {
+  frenzyLeft.value = FRENZY_SECONDS
+  audio.playLabSfx('labPower')
+  popLoot({
+    kind: 'title',
+    label: t('components.panel.Laboratory.frenzy.renewed'),
+  }, 1500)
 }
 
 function stopHolding(event?: PointerEvent) {
@@ -1099,7 +1193,9 @@ function fireManualShot(ndcX: number, ndcY: number) {
     fireBonus(ndcX, ndcY)
     return
   }
-  audio.playLabSfx('labShot', { pan: ndcX * 0.6 })
+  audio.playLabSfx(frenzyActive.value
+    ? 'labShotFrenzy'
+    : 'labShot', { pan: ndcX * 0.6 })
   const result = sceneHandle.shoot(ndcX, ndcY)
   if (result?.ship) {
     handleShipHit(result.ship)
@@ -1120,6 +1216,9 @@ function fireManualShot(ndcX: number, ndcY: number) {
     power: result.type === 'volatile'
       ? 3
       : 1.5,
+    style: result.death,
+    surface: result.surface,
+    pan: ndcX * 0.6,
   })
   const kills = [
     { type: result.type, rewardMultiplier: result.rewardMultiplier },
@@ -1146,9 +1245,11 @@ function fireManualShot(ndcX: number, ndcY: number) {
     }
   }
   if (kills.some(kill => kill.type === 'golden')) {
-    if (frenzyLeft.value <= 0 && frenzyCooldown.value <= 0)
+    if (frenzyLeft.value > 0)
+      renewFrenzy()
+    else if (frenzyCooldown.value <= 0)
       startFrenzy()
-    else if (frenzyLeft.value <= 0)
+    else
       grantBonus()
   }
   else if (relicHit && Math.random() < 0.5) {
@@ -1740,7 +1841,7 @@ const ui = useUIStore()
             :bonus="bonus"
             :event-label="eventLabel"
             :hull-ratio="motherHull"
-            :loot="lootLines"
+            :loot="lootEntries"
             :relic-marker="relicMarker"
             :frenzy-seconds="Math.ceil(frenzyLeft)"
             :frenzy-ratio="frenzyLeft / FRENZY_SECONDS"

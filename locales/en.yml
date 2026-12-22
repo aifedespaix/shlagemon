@@ -1730,6 +1730,7 @@ components:
       shotBar: Next auto-shooter shot
       pureTotal: Pure Schlags
       frenzy:
+        renewed: Frenzy renewed
         start: Frenzy fire! Hold to fire in bursts
         hold: Hold to fire in bursts
         active: Frenzy fire · {seconds} s
@@ -1755,6 +1756,11 @@ components:
         motherDown: Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags
         motherEscaped: The mothership got away
         hull: Mothership hull
+        shieldDown: Shield down! Aim for the green core
+        motherHint:
+          cruiser: 'Cruiser: shoot the lights as they switch on'
+          hive: 'Hive: break its 4 blue pods, then hit the core'
+          saucer: 'Saucer: shoot the hatches when they open'
         loot: Space loot
         lootMaster: '{n} Master Ball'
         lootBox: '{tier}'

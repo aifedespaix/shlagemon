@@ -47,6 +47,11 @@ fr:
     motherDown: 'Vaisseau mère détruit ! +{masters} Master Ball, +{sp} Schlags purs'
     motherEscaped: Le vaisseau mère s'est enfui
     hull: Coque du vaisseau mère
+    shieldDown: Bouclier tombé ! Vise le noyau vert
+    motherHint:
+      cruiser: "Croiseur : tire sur les lumières qui s'allument"
+      hive: 'Ruche : casse ses 4 nacelles bleues, puis vise le noyau'
+      saucer: "Soucoupe : tire sur les trappes quand elles s'ouvrent"
     loot: Butin spatial
     lootMaster: '{n} Master Ball'
     lootBox: '{tier}'
@@ -58,6 +63,7 @@ fr:
     nukeArmed: Bombe nucléaire armée ! Ton prochain tir balaye tout un côté du ciel
     holeArmed: Mini trou noir armé ! Ton prochain tir aspire tout autour
   frenzy:
+    renewed: Frénésie relancée
     start: Tir frénétique ! Reste appuyé pour tirer en rafale
     hold: Reste appuyé pour tirer en rafale
     active: 'Tir frénétique · {seconds} s'
@@ -161,6 +167,11 @@ en:
     motherDown: 'Mothership destroyed! +{masters} Master Ball, +{sp} pure Schlags'
     motherEscaped: The mothership got away
     hull: Mothership hull
+    shieldDown: Shield down! Aim for the green core
+    motherHint:
+      cruiser: 'Cruiser: shoot the lights as they switch on'
+      hive: 'Hive: break its 4 blue pods, then hit the core'
+      saucer: 'Saucer: shoot the hatches when they open'
     loot: Space loot
     lootMaster: '{n} Master Ball'
     lootBox: '{tier}'
@@ -172,6 +183,7 @@ en:
     nukeArmed: Nuclear bomb armed! Your next shot sweeps a whole side of the sky
     holeArmed: Mini black hole armed! Your next shot pulls everything in
   frenzy:
+    renewed: Frenzy renewed
     start: Frenzy fire! Hold to fire in bursts
     hold: Hold to fire in bursts
     active: 'Frenzy fire · {seconds} s'

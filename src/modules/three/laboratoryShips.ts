@@ -3,7 +3,22 @@ import * as THREE from 'three'
 export type ShipKind = 'fighter' | 'mother'
 export type MotherVariant = 'cruiser' | 'hive' | 'saucer'
 
+/** Point faible d'un vaisseau mère : seule cette pièce, une fois active, reçoit des dégâts. */
+export interface WeakPoint {
+  mesh: THREE.Mesh
+  material: THREE.MeshBasicMaterial
+  kind: 'light' | 'pod' | 'core' | 'hatch'
+  hp: number
+  alive: boolean
+  baseScale: number
+}
+
 export interface ShipModel {
+  weakPoints: WeakPoint[]
+  /** Bouclier translucide de la ruche, tant qu'il reste des nacelles. */
+  shield?: THREE.Mesh
+  /** Coque de la ruche, ouverte quand le bouclier tombe. */
+  shell?: THREE.Mesh
   group: THREE.Group
   /** Pièces touchables par un tir. */
   hulls: THREE.Mesh[]
@@ -15,6 +30,9 @@ export interface ShipModel {
 }
 
 interface Builder {
+  weakPoints: WeakPoint[]
+  shield?: THREE.Mesh
+  shell?: THREE.Mesh
   group: THREE.Group
   hulls: THREE.Mesh[]
   flashMaterials: THREE.MeshStandardMaterial[]
@@ -25,6 +43,7 @@ interface Builder {
 
 function createBuilder(): Builder {
   return {
+    weakPoints: [],
     group: new THREE.Group(),
     hulls: [],
     flashMaterials: [],
@@ -67,8 +86,28 @@ function addMesh(builder: Builder, parent: THREE.Object3D, geometry: THREE.Buffe
   return mesh
 }
 
+function addWeakPoint(builder: Builder, parent: THREE.Object3D, kind: WeakPoint['kind'], radius: number, color: number, hp: number, position: THREE.Vector3): WeakPoint {
+  const material = new THREE.MeshBasicMaterial({ color, toneMapped: false, fog: false })
+  builder.materials.push(material)
+  const mesh = addMesh(builder, parent, new THREE.SphereGeometry(radius, 14, 10), material)
+  mesh.position.copy(position)
+  const weak: WeakPoint = {
+    mesh,
+    material,
+    kind,
+    hp,
+    alive: true,
+    baseScale: 1,
+  }
+  builder.weakPoints.push(weak)
+  return weak
+}
+
 function finish(builder: Builder): ShipModel {
   return {
+    weakPoints: builder.weakPoints,
+    shield: builder.shield,
+    shell: builder.shell,
     group: builder.group,
     hulls: builder.hulls,
     flashMaterials: builder.flashMaterials,
@@ -134,6 +173,17 @@ function buildCruiser(): ShipModel {
       light.position.set(side * (3 + i * 1.2), 2.2, -8 + i * 3.5)
     }
   }
+  // Huit lampes sur les flancs : une seule s'allume à la fois, c'est elle le point faible.
+  for (let i = 0; i < 8; i++) {
+    const z = -10 + i * 5
+    const half = (17 * (z + 34)) / 62 + 0.4
+    addWeakPoint(b, b.group, 'light', 1.5, 0x4A3A22, 1, new THREE.Vector3((i % 2
+      ? 1
+      : -1) * half, 0.6, z))
+    addWeakPoint(b, b.group, 'light', 1.5, 0x4A3A22, 1, new THREE.Vector3((i % 2
+      ? -1
+      : 1) * half, 0.6, z))
+  }
   for (const x of [-9, 0, 9]) {
     const exhaust = addMesh(b, b.group, new THREE.CylinderGeometry(2.1, 2.5, 3, 10), dark)
     exhaust.rotation.x = Math.PI / 2
@@ -150,24 +200,44 @@ function buildHive(): ShipModel {
   const b = createBuilder()
   const shell = hullMaterial(b, 0x4C7A62, 0x0E5A24, 0.55)
   const bone = hullMaterial(b, 0x9DB387, 0x2A3A10, 0.3)
-  const eye = glowMaterial(b, 0x7CFF5A)
-  addMesh(b, b.group, new THREE.IcosahedronGeometry(13, 1), shell)
+  const shellMesh = addMesh(b, b.group, new THREE.IcosahedronGeometry(13, 1), shell)
+  b.shell = shellMesh
   const ring = new THREE.Group()
   b.group.add(ring)
   b.spinners.push(ring)
   for (let i = 0; i < 8; i++) {
     const angle = (i / 8) * Math.PI * 2
-    const pod = addMesh(b, ring, new THREE.SphereGeometry(4.2, 10, 8), bone)
-    pod.position.set(Math.cos(angle) * 22, Math.sin(i * 1.7) * 3, Math.sin(angle) * 22)
+    const y = Math.sin(i * 1.7) * 3
     const spike = addMesh(b, ring, new THREE.ConeGeometry(1.5, 9, 6), shell)
-    spike.position.set(Math.cos(angle) * 28, Math.sin(i * 1.7) * 3, Math.sin(angle) * 28)
+    spike.position.set(Math.cos(angle) * 28, y, Math.sin(angle) * 28)
     spike.rotation.z = -Math.PI / 2
     spike.rotation.y = -angle
-    const glow = addMesh(b, ring, new THREE.SphereGeometry(1.1, 6, 4), eye, false)
-    glow.position.set(Math.cos(angle) * 22, Math.sin(i * 1.7) * 3 + 4, Math.sin(angle) * 22)
+    if (i % 2 === 0) {
+      // Générateurs du bouclier : lumineux, à casser un par un.
+      addWeakPoint(b, ring, 'pod', 4.4, 0x39E6FF, 2, new THREE.Vector3(Math.cos(angle) * 22, y, Math.sin(angle) * 22))
+    }
+    else {
+      const pod = addMesh(b, ring, new THREE.SphereGeometry(4.2, 10, 8), bone)
+      pod.position.set(Math.cos(angle) * 22, y, Math.sin(angle) * 22)
+    }
   }
-  const core = addMesh(b, b.group, new THREE.SphereGeometry(4, 12, 10), eye, false)
-  core.position.z = -12
+  // Bouclier d'énergie autour de la coque, noyau visible quand la coque s'ouvre.
+  const shieldMaterial = new THREE.MeshBasicMaterial({
+    color: 0x4FE0FF,
+    transparent: true,
+    opacity: 0.16,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    fog: false,
+  })
+  shieldMaterial.toneMapped = false
+  b.materials.push(shieldMaterial)
+  b.geometries.push(new THREE.SphereGeometry(18, 24, 16))
+  const shield = new THREE.Mesh(b.geometries[b.geometries.length - 1], shieldMaterial)
+  b.group.add(shield)
+  b.shield = shield
+  addWeakPoint(b, b.group, 'core', 6, 0x7CFF5A, 4, new THREE.Vector3(0, 0, 0))
   return finish(b)
 }
 
@@ -190,6 +260,16 @@ function buildSaucer(): ShipModel {
     const angle = (i / 16) * Math.PI * 2
     const light = addMesh(b, ring, new THREE.SphereGeometry(0.9, 6, 4), lights, false)
     light.position.set(Math.cos(angle) * 23.5, 0, Math.sin(angle) * 23.5)
+  }
+  // Trappes du réacteur sur le pourtour : elles s'ouvrent à tour de rôle, c'est le point faible.
+  for (const [x, z] of [
+    [24, 0],
+    [-24, 0],
+    [0, 24],
+    [0, -24],
+  ]) {
+    const hatch = addWeakPoint(b, b.group, 'hatch', 3.6, 0x2A3A30, 1, new THREE.Vector3(x, 0.8, z))
+    hatch.mesh.scale.y = 0.55
   }
   b.group.rotation.x = 0.12
   return finish(b)

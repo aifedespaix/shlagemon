@@ -31,12 +31,28 @@ export type LabSfxKind
     | 'labAlarm'
     | 'labFlyby'
     | 'labHum'
+    | 'labHoleArm'
+    | 'labHoleFire'
+    | 'labDeflect'
+    | 'labPodBreak'
+    | 'labShieldDown'
+    | 'labLootPing'
+    | 'labLootFanfare'
+    | 'labLootItem'
+    | 'labFighterDie'
+    | 'labShotFrenzy'
 
 export interface LabSfxOptions {
   /** Placement stéréo de -1 (gauche) à 1 (droite). */
   pan?: number
   /** Puissance de l'explosion (1 petite, 6 énorme) ou palier de chaîne pour `labChain`. */
   power?: number
+  /** Mort de l'astéroïde (`DeathStyle`) : implosion, coupe, évaporation… */
+  style?: string
+  /** Matière de l'astéroïde (`SurfaceKind`) : glace, lave, or… */
+  surface?: string
+  /** Vaisseau mère qui arrive : croiseur, ruche ou soucoupe. */
+  variant?: string
 }
 
 interface Engine {
@@ -44,6 +60,8 @@ interface Engine {
   out: GainNode
   reverb: GainNode
   noise: AudioBuffer
+  /** Débuts des dernières explosions : au-delà d'un seuil, les suivantes sont allégées. */
+  recent: number[]
 }
 
 const engines = new WeakMap<BaseAudioContext, Engine>()
@@ -81,7 +99,7 @@ function engine(ctx: BaseAudioContext, destination: AudioNode): Engine {
   const nd = noise.getChannelData(0)
   for (let i = 0; i < nd.length; i++)
     nd[i] = Math.random() * 2 - 1
-  const created = { ctx, out, reverb, noise }
+  const created: Engine = { ctx, out, reverb, noise, recent: [] }
   engines.set(ctx, created)
   return created
 }
@@ -204,48 +222,124 @@ function bell(e: Engine, v: number, t: number, base: number, ratios: number[], d
 
 const gong = (e: Engine, v: number, t: number, base: number, dur: number, vol: number, pan = 0) => bell(e, v, t, base, [1, 2.01, 2.76, 4.2, 5.43, 6.8], dur, vol, pan, 0.7)
 
+/** Tire une variante différente de la précédente : deux sons de suite ne sont jamais identiques. */
+const lastPick = new Map<string, number>()
+function pick(key: string, count: number): number {
+  let index = Math.floor(Math.random() * count)
+  if (index === lastPick.get(key))
+    index = (index + 1) % count
+  lastPick.set(key, index)
+  return index
+}
+
+/** Vrai quand beaucoup d'explosions se chevauchent (rafale, onde nucléaire) : on garde le corps du son, sans les détails. */
+function crowded(e: Engine): boolean {
+  const now = e.ctx.currentTime
+  e.recent = e.recent.filter(at => now - at < 0.6)
+  e.recent.push(now)
+  return e.recent.length > 5
+}
+
+/** Caractères d'explosion : sèche, profonde, crépitante, double. */
+const BLASTS = [
+  {
+    crack: 1.5,
+    body: 0.8,
+    sub: 0.8,
+    tail: 0.7,
+    tone: 1.35,
+    sparks: 0.6,
+  },
+  {
+    crack: 0.6,
+    body: 1,
+    sub: 1.3,
+    tail: 1.3,
+    tone: 0.7,
+    sparks: 0.6,
+  },
+  {
+    crack: 1,
+    body: 0.8,
+    sub: 0.9,
+    tail: 1.1,
+    tone: 1.1,
+    sparks: 2,
+  },
+  {
+    crack: 1.1,
+    body: 1,
+    sub: 1.1,
+    tail: 0.9,
+    tone: 0.9,
+    sparks: 1,
+  },
+]
+
 function explode(e: Engine, v: number, power: number, delay = 0, pan = rnd(-0.35, 0.35), gain = 1) {
   const t = e.ctx.currentTime + delay
-  const d = 0.8 + power * 0.28
+  const light = crowded(e)
+  const index = pick('blast', BLASTS.length)
+  const blast = BLASTS[index]
+  const k = blast.tone * rnd(0.88, 1.14)
+  const d = (0.8 + power * 0.28) * blast.tail
   noise(e, v, t, d, {
-    f0: 3400,
-    f1: 150,
-    vol: 0.36 * gain,
+    f0: 3400 * k,
+    f1: 150 * k,
+    vol: 0.36 * gain * blast.body,
     attack: 0.005,
     pan,
     rev: 0.45,
   })
+  osc(e, v, t, 1 + power * 0.12, {
+    f0: 78 * k,
+    f1: 22,
+    vol: 0.55 * gain * blast.sub,
+    pan,
+    rev: 0.3,
+  })
   noise(e, v, t, 0.14, {
     type: 'highpass',
-    f0: 2600,
-    vol: 0.3 * gain,
+    f0: 2600 * k,
+    vol: 0.3 * gain * blast.crack,
     pan,
     rev: 0.25,
   })
+  if (light)
+    return
   noise(e, v, t, d * 1.4, {
-    f0: 700,
+    f0: 700 * k,
     f1: 70,
     vol: 0.22 * gain,
     attack: 0.02,
     pan,
     rev: 0.6,
   })
-  osc(e, v, t, 1 + power * 0.12, {
-    f0: 78,
-    f1: 22,
-    vol: 0.55 * gain,
-    pan,
-    rev: 0.3,
-  })
   osc(e, v, t + 0.02, 0.5, {
     type: 'triangle',
-    f0: 190,
+    f0: 190 * k,
     f1: 45,
     vol: 0.2 * gain,
     pan,
     rev: 0.2,
   })
-  const sparks = 7 + Math.round(power * 3)
+  // Double détonation : une seconde charge part juste après la première.
+  if (index === 3) {
+    noise(e, v, t + 0.11, d * 0.7, {
+      f0: 2200 * k,
+      f1: 110,
+      vol: 0.28 * gain,
+      pan: pan * -0.6,
+      rev: 0.5,
+    })
+    osc(e, v, t + 0.11, 0.7, {
+      f0: 58 * k,
+      f1: 24,
+      vol: 0.4 * gain,
+      pan,
+    })
+  }
+  const sparks = Math.round((7 + power * 3) * blast.sparks)
   for (let i = 0; i < sparks; i++) {
     noise(e, v, t + rnd(0.06, d * 0.9), 0.035, {
       type: 'bandpass',
@@ -258,14 +352,252 @@ function explode(e: Engine, v: number, power: number, delay = 0, pan = rnd(-0.35
   }
 }
 
+/** Couche propre à la matière touchée : gravier, glace, gaz, lave, or. */
+function surfaceLayer(e: Engine, v: number, surface: string | undefined, delay: number, pan: number) {
+  const t = e.ctx.currentTime + delay
+  if (surface === 'ice') {
+    for (let i = 0; i < 8; i++) {
+      osc(e, v, t + rnd(0, 0.35), rnd(0.12, 0.4), {
+        f0: rnd(2400, 6200),
+        vol: rnd(0.015, 0.04),
+        pan: pan + rnd(-0.4, 0.4),
+        rev: 0.6,
+      })
+    }
+    noise(e, v, t, 0.25, {
+      type: 'highpass',
+      f0: 6000,
+      vol: 0.16,
+      pan,
+      rev: 0.4,
+    })
+  }
+  else if (surface === 'gas') {
+    osc(e, v, t, 0.9, {
+      f0: 130,
+      f1: 34,
+      vol: 0.4,
+      pan,
+      rev: 0.6,
+    })
+    noise(e, v, t, 1.1, {
+      type: 'bandpass',
+      f0: 300,
+      f1: 1500,
+      q: 1.2,
+      vol: 0.2,
+      attack: 0.12,
+      pan,
+      rev: 0.7,
+    })
+  }
+  else if (surface === 'lava') {
+    noise(e, v, t, 1.2, {
+      type: 'highpass',
+      f0: 3500,
+      f1: 7500,
+      vol: 0.1,
+      attack: 0.08,
+      pan,
+      rev: 0.3,
+    })
+    for (let i = 0; i < 5; i++) {
+      osc(e, v, t + rnd(0.1, 0.7), 0.12, {
+        f0: rnd(90, 200),
+        f1: rnd(220, 420),
+        vol: 0.09,
+        pan,
+        rev: 0.3,
+      })
+    }
+  }
+  else if (surface === 'rust') {
+    fm(e, v, t, 0.6, {
+      fc: rnd(170, 260),
+      fmod: rnd(390, 520),
+      idx0: 420,
+      f1: 90,
+      vol: 0.09,
+      pan,
+      rev: 0.4,
+    })
+  }
+  else {
+    for (let i = 0; i < 7; i++) {
+      noise(e, v, t + 0.08 + i * rnd(0.03, 0.07), 0.05, {
+        type: 'bandpass',
+        f0: rnd(350, 1100),
+        q: 3,
+        vol: rnd(0.08, 0.2) * (1 - i * 0.09),
+        pan: pan + rnd(-0.4, 0.4),
+        rev: 0.2,
+      })
+    }
+  }
+}
+
+/** Mort d'un astéroïde : le son suit l'animation (implosion, coupe, évaporation, gonflement, éclatement). */
+function deathBoom(e: Engine, v: number, o: LabSfxOptions) {
+  const t = e.ctx.currentTime
+  const pan = o.pan ?? rnd(-0.35, 0.35)
+  const power = o.power ?? 1
+  if (o.style === 'crumple') {
+    // La roche se tasse en grinçant, l'air est aspiré, puis tout lâche.
+    noise(e, v, t, 0.42, {
+      type: 'bandpass',
+      f0: 3200,
+      f1: 260,
+      q: 1.6,
+      vol: 0.26,
+      attack: 0.36,
+      pan,
+      rev: 0.3,
+    })
+    fm(e, v, t, 0.42, {
+      fc: 420,
+      fmod: 97,
+      idx0: 300,
+      f1: 70,
+      vol: 0.09,
+      pan,
+      rev: 0.3,
+    })
+    explode(e, v, power + 0.8, 0.42, pan)
+    surfaceLayer(e, v, o.surface, 0.44, pan)
+  }
+  else if (o.style === 'slice') {
+    // Lame d'énergie, puis les deux moitiés qui éclatent au loin.
+    osc(e, v, t, 0.35, {
+      type: 'sawtooth',
+      f0: 5200,
+      f1: 700,
+      vol: 0.09,
+      pan,
+      rev: 0.5,
+      filter: {
+        type: 'bandpass',
+        f0: 5000,
+        f1: 1200,
+        q: 3,
+      },
+    })
+    bell(e, v, t + 0.02, rnd(620, 820), [1, 2.76, 5.4], 0.9, 0.06, pan, 0.6)
+    osc(e, v, t, 0.4, {
+      f0: 110,
+      f1: 36,
+      vol: 0.45,
+      pan,
+      rev: 0.2,
+    })
+    surfaceLayer(e, v, o.surface, 0.05, pan)
+    explode(e, v, 0.6, 0.92, pan - 0.3, 0.5)
+    explode(e, v, 0.6, 1, pan + 0.3, 0.5)
+  }
+  else if (o.style === 'vapor') {
+    // Chauffé à blanc : un sifflement qui monte et se dissipe, avec un souffle sourd.
+    noise(e, v, t, 0.9, {
+      type: 'highpass',
+      f0: 1500,
+      f1: 9000,
+      vol: 0.26,
+      attack: 0.05,
+      pan,
+      rev: 0.6,
+    })
+    osc(e, v, t, 0.7, {
+      type: 'triangle',
+      f0: 260,
+      f1: 1500,
+      vol: 0.06,
+      attack: 0.1,
+      pan,
+      rev: 0.7,
+    })
+    osc(e, v, t, 0.8, {
+      f0: 85,
+      f1: 28,
+      vol: 0.5,
+      pan,
+      rev: 0.4,
+    })
+    noise(e, v, t, 0.7, {
+      f0: 1400,
+      f1: 120,
+      vol: 0.24,
+      pan,
+      rev: 0.5,
+    })
+  }
+  else if (o.style === 'swell') {
+    osc(e, v, t, 0.24, {
+      type: 'sawtooth',
+      f0: 90,
+      f1: 620,
+      vol: 0.12,
+      attack: 0.18,
+      pan,
+      filter: { f0: 500, f1: 3500, q: 3 },
+    })
+    explode(e, v, power + 1, 0.24, pan, 1.1)
+    surfaceLayer(e, v, 'lava', 0.26, pan)
+  }
+  else {
+    explode(e, v, power, 0, pan)
+    surfaceLayer(e, v, o.surface, 0, pan)
+  }
+}
+
+/** Tir laser : quatre voix de canon proches, pour que la répétition ne lasse pas. */
+const SHOTS = [
+  {
+    f0: 2700,
+    f1: 130,
+    dur: 0.24,
+    fc: 1900,
+    fmod: 740,
+    sub: 95,
+    type: 'sawtooth' as OscillatorType,
+  },
+  {
+    f0: 2100,
+    f1: 170,
+    dur: 0.29,
+    fc: 1450,
+    fmod: 910,
+    sub: 78,
+    type: 'sawtooth' as OscillatorType,
+  },
+  {
+    f0: 3300,
+    f1: 210,
+    dur: 0.19,
+    fc: 2300,
+    fmod: 560,
+    sub: 110,
+    type: 'square' as OscillatorType,
+  },
+  {
+    f0: 2400,
+    f1: 95,
+    dur: 0.33,
+    fc: 1700,
+    fmod: 1130,
+    sub: 70,
+    type: 'sawtooth' as OscillatorType,
+  },
+]
+
 function shot(e: Engine, v: number, pan: number) {
   const t = e.ctx.currentTime
+  const voice = SHOTS[pick('shot', SHOTS.length)]
   const k = rnd(0.94, 1.07)
-  osc(e, v, t, 0.24, {
-    type: 'sawtooth',
-    f0: 2700 * k,
-    f1: 130 * k,
-    vol: 0.15,
+  osc(e, v, t, voice.dur, {
+    type: voice.type,
+    f0: voice.f0 * k,
+    f1: voice.f1 * k,
+    vol: voice.type === 'square'
+      ? 0.1
+      : 0.15,
     pan,
     rev: 0.25,
     filter: {
@@ -273,12 +605,12 @@ function shot(e: Engine, v: number, pan: number) {
       f0: 3800,
       f1: 480,
       q: 2.2,
-      d: 0.22,
+      d: voice.dur * 0.9,
     },
   })
-  fm(e, v, t, 0.2, {
-    fc: 1900 * k,
-    fmod: 740 * k,
+  fm(e, v, t, voice.dur * 0.85, {
+    fc: voice.fc * k,
+    fmod: voice.fmod * k,
     idx0: 950,
     f1: 240 * k,
     vol: 0.1,
@@ -286,9 +618,9 @@ function shot(e: Engine, v: number, pan: number) {
     rev: 0.3,
   })
   osc(e, v, t, 0.14, {
-    f0: 95,
+    f0: voice.sub,
     f1: 42,
-    vol: 0.24,
+    vol: 0.26,
     pan,
     rev: 0.1,
   })
@@ -298,6 +630,36 @@ function shot(e: Engine, v: number, pan: number) {
     vol: 0.14,
     pan,
     rev: 0.05,
+  })
+}
+
+/** Tir frénétique : canon lourd et surchauffé, court pour rester lisible en rafale. */
+function frenzyShot(e: Engine, v: number, pan: number) {
+  const t = e.ctx.currentTime
+  const k = [1, 1.12, 0.89][pick('frenzyShot', 3)]
+  osc(e, v, t, 0.13, {
+    type: 'sawtooth',
+    f0: 1500 * k,
+    f1: 110 * k,
+    vol: 0.16,
+    pan,
+    rev: 0.15,
+    filter: { f0: 4200, f1: 500, q: 3 },
+  })
+  osc(e, v, t, 0.11, {
+    f0: 140 * k,
+    f1: 48,
+    vol: 0.38,
+    pan,
+    rev: 0.05,
+  })
+  noise(e, v, t, 0.05, {
+    type: 'bandpass',
+    f0: 2800,
+    q: 0.8,
+    vol: 0.2,
+    pan,
+    rev: 0.1,
   })
 }
 
@@ -379,15 +741,16 @@ function braam(e: Engine, v: number) {
 
 const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => void> = {
   labShot: (e, v, o) => shot(e, v, o.pan ?? 0),
-  labBoom: (e, v, o) => explode(e, v, o.power ?? 1),
-  labGold: (e, v) => {
-    explode(e, v, 2.6)
+  labShotFrenzy: (e, v, o) => frenzyShot(e, v, o.pan ?? 0),
+  labBoom: deathBoom,
+  labGold: (e, v, o) => {
+    deathBoom(e, v, { ...o, power: 2.2 })
     const t = e.ctx.currentTime
     bell(e, v, t + 0.05, 1318, [1, 1.5, 2.01, 2.51, 3.02], 1.6, 0.08, 0, 0.8)
     bell(e, v, t + 0.22, 1760, [1, 2.01, 3.02], 1.3, 0.05, 0.3, 0.8)
   },
-  labRelic: (e, v) => {
-    explode(e, v, 3)
+  labRelic: (e, v, o) => {
+    deathBoom(e, v, { ...o, power: 2.6, surface: 'ice' })
     const t = e.ctx.currentTime
     gong(e, v, t, 98, 3, 0.12)
     osc(e, v, t, 1.2, {
@@ -444,7 +807,116 @@ const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => vo
     })
     bell(e, v, t + 0.45, 1568, [1, 2.01, 3.02], 1.2, 0.07, 0, 0.8)
   },
-  labAlert: (e, v) => braam(e, v),
+  // Entrée d'un vaisseau mère : chacun a sa signature.
+  labAlert: (e, v, o) => {
+    const t = e.ctx.currentTime
+    braam(e, v * (o.variant && o.variant !== 'cruiser'
+      ? 0.6
+      : 1))
+    if (o.variant === 'hive') {
+      // Essaim : bourdonnement battant et cliquetis d'insectes.
+      for (const f of [92, 97, 139]) {
+        osc(e, v, t + 0.2, 3, {
+          type: 'sawtooth',
+          f0: f,
+          f1: f * 1.12,
+          vol: 0.06,
+          attack: 1,
+          rev: 0.6,
+          filter: {
+            type: 'bandpass',
+            f0: 500,
+            f1: 1600,
+            q: 5,
+          },
+        })
+      }
+      for (let i = 0; i < 18; i++) {
+        noise(e, v, t + 0.6 + i * rnd(0.06, 0.12), 0.025, {
+          type: 'bandpass',
+          f0: rnd(2500, 5000),
+          q: 9,
+          vol: 0.12,
+          pan: rnd(-0.8, 0.8),
+          rev: 0.5,
+        })
+      }
+    }
+    else if (o.variant === 'saucer') {
+      // Soucoupe : thérémine qui ondule d'un côté à l'autre.
+      const notes = [660, 880, 590, 990, 440]
+      notes.forEach((f, i) => osc(e, v, t + 0.3 + i * 0.42, 0.5, {
+        f0: f,
+        f1: notes[(i + 1) % notes.length],
+        vol: 0.09,
+        attack: 0.1,
+        pan: i % 2
+          ? 0.6
+          : -0.6,
+        rev: 0.9,
+      }))
+    }
+  },
+  // Chasseur abattu : moteur qui décroche en hurlant, puis l'explosion.
+  labFighterDie: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? rnd(-0.5, 0.5)
+    osc(e, v, t, 0.55, {
+      type: 'sawtooth',
+      f0: 1300 * rnd(0.85, 1.2),
+      f1: 160,
+      vol: 0.12,
+      pan,
+      panEnd: -pan,
+      rev: 0.5,
+      dur: 0.55,
+      filter: {
+        type: 'bandpass',
+        f0: 2200,
+        f1: 500,
+        q: 3,
+      },
+    })
+    explode(e, v, 1.6, 0, pan)
+    explode(e, v, 2.4, 0.32, pan * -0.5, 0.8)
+  },
+  // Un gain se pose dans le coin de l'écran : choc métallique, puis un accord propre à son rang.
+  labLootItem: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? 0.5
+    const rank = Math.min(2, Math.max(0, Math.round(o.power ?? 0)))
+    osc(e, v, t, 0.22, {
+      f0: 150,
+      f1: 46,
+      vol: 0.5,
+      pan,
+      rev: 0.15,
+    })
+    noise(e, v, t, 0.07, {
+      type: 'bandpass',
+      f0: 1900,
+      q: 1.5,
+      vol: 0.3,
+      pan,
+      rev: 0.2,
+    })
+    if (rank === 0) {
+      for (let i = 0; i < 10; i++) {
+        osc(e, v, t + 0.04 + i * 0.035, 0.18, {
+          type: 'triangle',
+          f0: 1200 * 2 ** ((i * 2) / 12),
+          vol: 0.05,
+          pan,
+          rev: 0.4,
+        })
+      }
+    }
+    else {
+      bell(e, v, t + 0.05, rank === 1
+        ? 587
+        : 880, [1, 1.26, 1.5, 2.01, 3.02], 1 + rank * 0.5, 0.06 + rank * 0.02, pan, 0.8)
+    }
+  },
   labRiser: (e, v) => riser(e, v),
   labWhoosh: (e, v, o) => {
     whoosh(e, v, o.pan ?? -0.8, -(o.pan ?? -0.8))
@@ -461,24 +933,68 @@ const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => vo
       filter: { f0: 300, f1: 1800, d: 0.8 },
     })
   },
-  labNukeFire: (e, v) => {
+  // Missile nucléaire : verrou qui claque, allumage, puis rugissement de fusée qui s'éloigne.
+  labNukeFire: (e, v, o) => {
     const t = e.ctx.currentTime
-    osc(e, v, t, 0.7, {
-      type: 'sawtooth',
-      f0: 900,
-      f1: 60,
-      vol: 0.14,
-      rev: 0.4,
-      filter: {
-        type: 'lowpass',
-        f0: 4000,
-        f1: 200,
-        q: 2,
-        d: 0.6,
-      },
+    const pan = o.pan ?? 0.7
+    osc(e, v, t, 0.18, {
+      type: 'square',
+      f0: 220,
+      f1: 90,
+      vol: 0.18,
+      pan,
+      rev: 0.15,
+      filter: { f0: 1200, q: 2 },
     })
-    osc(e, v, t, 0.5, { f0: 70, f1: 30, vol: 0.4 })
-    whoosh(e, v, 0, 0, 0.6, 1.2)
+    noise(e, v, t, 0.06, {
+      type: 'bandpass',
+      f0: 3000,
+      q: 3,
+      vol: 0.2,
+      pan,
+      rev: 0.1,
+    })
+    noise(e, v, t + 0.12, 1.3, {
+      type: 'bandpass',
+      f0: 500,
+      f1: 2200,
+      q: 0.7,
+      vol: 0.34,
+      attack: 0.25,
+      pan,
+      panEnd: 0,
+      rev: 0.35,
+      dur: 1.3,
+    })
+    noise(e, v, t + 0.12, 1.3, {
+      f0: 900,
+      f1: 200,
+      vol: 0.2,
+      attack: 0.1,
+      pan,
+      panEnd: 0,
+      rev: 0.3,
+      dur: 1.3,
+    })
+    osc(e, v, t + 0.1, 1.2, {
+      f0: 55,
+      f1: 38,
+      vol: 0.45,
+      attack: 0.15,
+      rev: 0.2,
+    })
+    osc(e, v, t + 0.12, 1.2, {
+      type: 'sawtooth',
+      f0: 110,
+      f1: 260,
+      vol: 0.05,
+      attack: 0.3,
+      pan,
+      panEnd: 0,
+      rev: 0.4,
+      dur: 1.2,
+      filter: { f0: 400, f1: 1800, q: 1.5, d: 1.1 },
+    })
   },
   labNuke: (e, v, o) => {
     const dir = o.pan ?? 1
@@ -758,6 +1274,195 @@ const PLAYERS: Record<LabSfxKind, (e: Engine, v: number, o: LabSfxOptions) => vo
       vol: 0.05,
       attack: 1.8,
       rev: 0.4,
+    })
+  },
+  // Armement du trou noir : un grondement qui se charge, avec une plainte qui monte.
+  labHoleArm: (e, v) => {
+    const t = e.ctx.currentTime
+    osc(e, v, t, 1.3, {
+      f0: 40,
+      f1: 150,
+      vol: 0.28,
+      attack: 0.5,
+      rev: 0.4,
+    })
+    osc(e, v, t, 1.3, {
+      type: 'sawtooth',
+      f0: 80,
+      f1: 330,
+      vol: 0.06,
+      attack: 0.6,
+      rev: 0.5,
+      filter: { f0: 200, f1: 2600, q: 4, d: 1.2 },
+    })
+    bell(e, v, t + 0.9, 660, [1, 1.5, 2.02], 1.4, 0.05, 0, 0.9)
+    noise(e, v, t, 1.2, {
+      type: 'bandpass',
+      f0: 200,
+      f1: 3000,
+      q: 3,
+      vol: 0.12,
+      attack: 1,
+      rev: 0.5,
+    })
+  },
+  // Lancer de la sonde : claquement sourd puis sifflement qui s'éloigne.
+  labHoleFire: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? -0.7
+    osc(e, v, t, 0.5, {
+      f0: 90,
+      f1: 32,
+      vol: 0.55,
+      pan,
+      rev: 0.2,
+    })
+    noise(e, v, t, 0.1, {
+      type: 'highpass',
+      f0: 2500,
+      vol: 0.3,
+      pan,
+      rev: 0.1,
+    })
+    osc(e, v, t + 0.05, 1, {
+      type: 'sine',
+      f0: 300,
+      f1: 1400,
+      vol: 0.1,
+      attack: 0.5,
+      pan,
+      panEnd: 0,
+      rev: 0.6,
+      dur: 1,
+    })
+    osc(e, v, t + 0.05, 1, {
+      type: 'sawtooth',
+      f0: 150,
+      f1: 700,
+      vol: 0.04,
+      attack: 0.5,
+      pan,
+      panEnd: 0,
+      rev: 0.5,
+      dur: 1,
+      filter: { f0: 500, f1: 2500, q: 3, d: 1 },
+    })
+  },
+  // Tir qui ricoche sur une coque : un « tink » métallique.
+  labDeflect: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const pan = o.pan ?? rnd(-0.4, 0.4)
+    bell(e, v, t, rnd(900, 1300), [1, 2.4, 4.1, 6.3], 0.35, 0.09, pan, 0.2)
+    noise(e, v, t, 0.05, {
+      type: 'highpass',
+      f0: 5000,
+      vol: 0.18,
+      pan,
+      rev: 0.1,
+    })
+  },
+  // Nacelle de bouclier détruite : verre brisé et arc électrique.
+  labPodBreak: (e, v) => {
+    const t = e.ctx.currentTime
+    for (let i = 0; i < 9; i++) {
+      noise(e, v, t + i * rnd(0.01, 0.04), 0.06, {
+        type: 'bandpass',
+        f0: rnd(2500, 8000),
+        q: 5,
+        vol: rnd(0.08, 0.16),
+        pan: rnd(-0.5, 0.5),
+        rev: 0.3,
+      })
+    }
+    osc(e, v, t, 0.5, {
+      type: 'sawtooth',
+      f0: 2200,
+      f1: 180,
+      vol: 0.09,
+      rev: 0.4,
+      filter: { f0: 4000, f1: 300, q: 2, d: 0.4 },
+    })
+    explode(e, v, 2.2)
+  },
+  // Bouclier tombé : le vaisseau se vide de son énergie.
+  labShieldDown: (e, v) => {
+    const t = e.ctx.currentTime
+    osc(e, v, t, 1.5, {
+      type: 'sawtooth',
+      f0: 900,
+      f1: 40,
+      vol: 0.14,
+      rev: 0.6,
+      filter: { f0: 5000, f1: 120, q: 3, d: 1.3 },
+    })
+    osc(e, v, t + 0.1, 1.2, { f0: 65, f1: 25, vol: 0.5 })
+    noise(e, v, t, 1.2, {
+      f0: 4000,
+      f1: 100,
+      vol: 0.28,
+      rev: 0.7,
+    })
+    explode(e, v, 4, 0.2)
+    bell(e, v, t + 0.5, 440, [1, 1.5, 2.01], 1.8, 0.05, 0, 0.9)
+  },
+  // Chaque caisse ramassée : une note qui monte (power = rang de la caisse).
+  labLootPing: (e, v, o) => {
+    const t = e.ctx.currentTime
+    const steps = [0, 2, 4, 7, 9, 12, 14, 16, 19]
+    const midi = 76 + steps[Math.min(steps.length - 1, Math.max(0, Math.round(o.power ?? 0)))]
+    const f = 440 * 2 ** ((midi - 69) / 12)
+    osc(e, v, t, 0.5, {
+      type: 'triangle',
+      f0: f,
+      vol: 0.1,
+      attack: 0.002,
+      rev: 0.5,
+    })
+    osc(e, v, t, 0.35, {
+      type: 'sine',
+      f0: f * 2,
+      vol: 0.05,
+      attack: 0.002,
+      rev: 0.6,
+    })
+    noise(e, v, t, 0.05, {
+      type: 'highpass',
+      f0: 7000,
+      vol: 0.08,
+      rev: 0.2,
+    })
+  },
+  // Fin du butin : fanfare de coffre.
+  labLootFanfare: (e, v) => {
+    const t = e.ctx.currentTime
+    const notes = [
+      [0, 60],
+      [0.12, 64],
+      [0.24, 67],
+      [0.36, 72],
+      [0.55, 76],
+    ]
+    for (const [dt, midi] of notes) {
+      const f = 440 * 2 ** ((midi - 69) / 12)
+      for (const detune of [-6, 6]) {
+        osc(e, v, t + dt, 1.4, {
+          type: 'sawtooth',
+          f0: f,
+          detune,
+          vol: 0.04,
+          attack: 0.01,
+          rev: 0.6,
+          filter: { f0: 3500, f1: 900, d: 1.2 },
+        })
+      }
+    }
+    bell(e, v, t + 0.55, 1568, [1, 2.01, 3.02, 4.2], 2.2, 0.08, 0, 0.9)
+    osc(e, v, t, 1.2, { f0: 65, f1: 40, vol: 0.3 })
+    noise(e, v, t + 0.55, 0.8, {
+      type: 'highpass',
+      f0: 6000,
+      vol: 0.1,
+      rev: 0.6,
     })
   },
   labLock: (e, v) => osc(e, v, e.ctx.currentTime, 0.06, {

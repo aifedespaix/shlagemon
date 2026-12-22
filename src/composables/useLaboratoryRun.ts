@@ -40,6 +40,18 @@ export function useLaboratoryCombo() {
     return multiplier.value
   }
 
+  /**
+   * Remet la fenêtre du combo à son maximum sans changer sa valeur : sert pendant les armes
+   * spéciales (trou noir, bombe) pour que le multiplicateur ne retombe pas à l'écran.
+   */
+  function refresh(at = Date.now()) {
+    if (combo.value <= 0)
+      return
+    applyDecay(at)
+    lastKillAt.value = at
+    now.value = at
+  }
+
   function registerMiss() {
     combo.value = Math.max(0, combo.value - comboMissPenalty(combo.value))
   }
@@ -79,6 +91,7 @@ export function useLaboratoryCombo() {
     remainingRatio,
     registerKill,
     registerMiss,
+    refresh,
     tick,
     freeze,
     thaw,

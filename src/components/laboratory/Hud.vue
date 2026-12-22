@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { LaboratoryLootEntry } from './LootFeed.vue'
+
 interface LaboratoryHudProps {
   progress?: number
   threshold?: number
@@ -11,8 +13,8 @@ interface LaboratoryHudProps {
   eventLabel?: string
   /** Coque du vaisseau mère de 0 à 1 (null : aucun vaisseau mère). */
   hullRatio?: number | null
-  /** Lignes du butin d'un vaisseau mère détruit. */
-  loot?: string[]
+  /** Gains à faire claquer dans le coin de l'écran. */
+  loot?: LaboratoryLootEntry[]
   /** Taurus le plus proche : position écran (-1..1) et distance. */
   relicMarker?: { x: number, y: number, distance: number } | null
   /** Tir frénétique : secondes restantes (0 : inactif), part restante et rafale déjà lancée. */
@@ -300,19 +302,8 @@ defineExpose({ updateAim })
       </div>
     </div>
 
-    <!-- Butin d'un vaisseau mère. -->
-    <div
-      v-if="loot.length"
-      class="pointer-events-none absolute left-1/2 top-1/2 min-w-56 flex flex-col items-center gap-2 border-2 border-amber-300 rounded-2xl bg-slate-950/85 px-6 py-4 text-center shadow-2xl backdrop-blur -translate-x-1/2 -translate-y-1/2"
-      role="status"
-    >
-      <span class="text-lg text-amber-200 font-black tracking-[0.25em] uppercase">{{ t('components.panel.Laboratory.events.loot') }}</span>
-      <ul class="flex flex-col gap-1 text-sm text-white font-semibold">
-        <li v-for="entry in loot" :key="entry" class="rounded-full bg-white/10 px-3 py-0.5">
-          {{ entry }}
-        </li>
-      </ul>
-    </div>
+    <!-- Butin : dans le coin, jamais sur la visée. -->
+    <LaboratoryLootFeed :entries="loot" />
 
     <div
       v-if="combo >= 2"
