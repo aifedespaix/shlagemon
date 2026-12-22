@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
-import { BELT_RESPEC_COST, BELT_SPEC_EFFECTS, BELT_SPEC_IDS, BELT_SPEC_LEVELS, BELT_TENACITY_MAX_FAILS, BELT_TENACITY_STEP } from '~/data/beltSpecs'
+import { BELT_RESPEC_COST, BELT_SPEC_EFFECTS, BELT_SPEC_IDS, BELT_SPEC_LEVELS, BELT_TENACITY_MAX_FAILS, BELT_TENACITY_STEP, MASTER_PITY_THROWS } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { BELT_MAX_LEVEL, BELT_POINTS_PER_LEVEL } from '~/data/resistance'
 import { toast } from '~/modules/toast'
@@ -250,7 +250,7 @@ function upgrade() {
           {{ t(`${k}.tenacity`) }}
         </h3>
         <p class="text-xs opacity-80">
-          {{ t(`${k}.tenacityText`, { step: BELT_TENACITY_STEP, max: BELT_TENACITY_STEP * BELT_TENACITY_MAX_FAILS }) }}
+          {{ t(`${k}.tenacityText`, { step: BELT_TENACITY_STEP, max: BELT_TENACITY_STEP * BELT_TENACITY_MAX_FAILS, pity: MASTER_PITY_THROWS }) }}
         </p>
       </section>
 

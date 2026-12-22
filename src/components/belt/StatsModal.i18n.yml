@@ -27,7 +27,7 @@ fr:
   upgrade: 'Niveau {n} · {price} Schlags purs'
   upgradeGain: 'Passe de +{from} à +{to} points de chance.'
   tenacity: Ténacité
-  tenacityText: 'Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu''à +{max} points. Remis à zéro à la capture ou au changement d''ennemi.'
+  tenacityText: 'Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu''à +{max} points. Remis à zéro à la capture ou au changement d''ennemi. Sans ceinture aussi, le {pity}e lancer sur le même ennemi réussit à coup sûr.'
   specs: Spécialisation
   specLocked: 'Il faut la ceinture niveau {n} (elle est au niveau {level}).'
   specRank: 'Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.'
@@ -74,7 +74,7 @@ en:
   upgrade: 'Level {n} · {price} pure Schlags'
   upgradeGain: 'Goes from +{from} to +{to} chance points.'
   tenacity: Tenacity
-  tenacityText: 'Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.'
+  tenacityText: 'Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.'
   specs: Specialization
   specLocked: 'Needs belt level {n} (it is level {level}).'
   specRank: 'Rank {rank} of 2. Rank 2 comes at level {n}.'
