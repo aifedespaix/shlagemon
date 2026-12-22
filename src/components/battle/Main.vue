@@ -2,9 +2,11 @@
 import type { DexShlagemon } from '~/type'
 import { storeToRefs } from 'pinia'
 import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
+import { zoneGuests } from '~/data/anomalyGuests'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
+import { rollGuestPool } from '~/utils/anomalyGuests'
 import { shlagpurForKill } from '~/utils/anomalyReward'
 import { ultraShinySfx } from '~/utils/celebrationSound'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
@@ -49,6 +51,12 @@ function createEnemy(): DexShlagemon | null {
     if (fached.length)
       pool = fached
   }
+  // Anomalie : évolutions, légendaires et starters sortent aussi (voir utils/anomalyGuests).
+  const guests = anomaly.active
+    ? rollGuestPool(zoneGuests[zone.current.id])
+    : null
+  if (guests)
+    pool = [...guests]
   const last = progress.lastEncounters[zone.current.id]
   if (last?.length >= 3 && last.every(id => id === last[0])) {
     const filtered = pool.filter(b => b.id !== last[0])

@@ -15,8 +15,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
   const unlocked = ref(false)
   const score = ref(0)
 
-  const finaleUnlocked = ref(false)
-
   const hits = ref(0)
   const hitsSinceLegendary = ref(0)
   const legendaryEncounters = ref(0)
@@ -121,10 +119,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     wavesWon.value += 1
   }
 
-  function unlockFinale() {
-    finaleUnlocked.value = true
-  }
-
   function setLegendaryBattleActive(value: boolean) {
     legendaryBattleActive.value = value
   }
@@ -135,7 +129,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     hits.value = 0
     hitsSinceLegendary.value = 0
     legendaryEncounters.value = 0
-    finaleUnlocked.value = false
     bestCombo.value = 0
     wavesWon.value = 0
   }
@@ -163,7 +156,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     hitsSinceLegendary,
     legendaryEncounters,
     legendaryBattleActive,
-    finaleUnlocked,
     bestCombo,
     wavesWon,
     fightsDisabled,
@@ -177,7 +169,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
     isUnlocked,
     unlock,
     lock,
-    unlockFinale,
     addScore,
     clampScore,
     registerHit,
@@ -196,7 +187,6 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
       'hits',
       'hitsSinceLegendary',
       'legendaryEncounters',
-      'finaleUnlocked',
       'bestCombo',
       'wavesWon',
       'fightsDisabled',

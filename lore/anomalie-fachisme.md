@@ -79,6 +79,7 @@ précisément de cette idée qu'il suffit d'être le plus fort.
 
 ## 7. Objectif de jeu relié
 
-Détruire l'anomalie = **détruire le noyau** au laboratoire (le boss final)
-avec une équipe 200/200, puis tenir la complétion : chaque Shlagémon 200/200
-est un Shlagémon que le Fâchisme n'a plus.
+Le combat final est un secret : rien ne l'annonce pendant l'anomalie. Quand
+tout le Shlagédex atteint 200 / 200, le professeur Merdant, que la maladie a
+fini par prendre tout entier, se retourne contre le monde et veut le détruire.
+Le vaincre au laboratoire est la dernière épreuve.

@@ -635,6 +635,9 @@ export const useAchievementsStore = defineStore('achievements', () => {
     const hidden = hiddenSeries.get(id)
     if (hidden)
       return hidden === 'slip' && slipRoad.discovered
+    // Le boss final reste secret tant qu'il ne s'est pas montré.
+    if (id === 'boss-final')
+      return anomaly.finalAvailable
     return anomaly.active || !isAnomalyAchievement(id)
   }
   /** Anomalie et secrets : cachés tant qu'ils ne sont pas révélés. */
