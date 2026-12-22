@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useBackdropClick } from '~/composables/useBackdropClick'
+
 /** Menu that rises from the bottom of the player window. */
 defineProps<{ title: string }>()
 const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
+const backdrop = useBackdropClick(() => emit('close'))
 
 function onKey(event: KeyboardEvent) {
   if (event.key === 'Escape') {
@@ -15,7 +18,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey, true))
 </script>
 
 <template>
-  <div class="absolute inset-0 z-30 flex items-end justify-center bg-black/60" @click.self="$emit('close')">
+  <div class="absolute inset-0 z-30 flex items-end justify-center bg-black/60" @pointerdown="backdrop.pointerdown" @pointerup="backdrop.pointerup" @click="backdrop.click">
     <div class="max-h-[85%] max-w-md w-full flex flex-col rounded-t-2xl bg-[#232724] pb-2 text-[#f3f6f4]" role="dialog" :aria-label="title">
       <div class="flex items-center gap-2 px-4 pb-1 pt-3">
         <p class="m-0 min-w-0 flex-1 truncate text-sm font-bold">
