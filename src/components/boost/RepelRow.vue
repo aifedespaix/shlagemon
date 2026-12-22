@@ -4,7 +4,7 @@ import { REPEL_DURATION_MS } from '~/utils/ambush'
 import { formatDuration } from '~/utils/formatDuration'
 
 /**
- * Ligne « Répulsif Fâchiste » des potions actives : temps restant, stock, et
+ * Ligne « Répulsif à fachos » des potions actives : temps restant, stock, et
  * interrupteur de renouvellement automatique. N'est montrée qu'une fois le
  * répulsif découvert (voir stores/ambush.ts), pour ne rien spoiler avant.
  */

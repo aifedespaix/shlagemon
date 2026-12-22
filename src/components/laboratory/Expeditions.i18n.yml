@@ -40,7 +40,7 @@ fr:
     legendary: Boîte légendaire
   missions:
     patrol:
-      name: Patrouille anti-Fâchisme
+      name: Patrouille antifasciste
     foyer:
       name: Assaut d'un foyer
     noyau:
@@ -152,7 +152,7 @@ en:
     legendary: Legendary box
   missions:
     patrol:
-      name: Anti-Fashism patrol
+      name: Antifascist patrol
     foyer:
       name: Raid on a hotspot
     noyau:

@@ -22,8 +22,7 @@ export const headliners: Fascist[] = [
 
 /**
  * Tous les autres, qui parlent en même temps. N'y sont pas : le professeur
- * Merdant, Caillou, Ondéjeune, Sachatte, Magalie Bredouille, Émilie Louise et
- * Afida Tourments.
+ * Merdant, Caillou, Ondéjeune et Sachatte.
  */
 export const followers: Fascist[] = [
   { id: 'jordan-bavardella', name: 'Jordan Bavardella', pitch: 53 },
@@ -52,6 +51,9 @@ export const followers: Fascist[] = [
   { id: 'gerard-despoivrieu', name: 'Gérard Despoivrieu', pitch: 34 },
   { id: 'monique-cerisier', name: 'Monique Cerisier', pitch: 61 },
   { id: 'bernard-tapi-vert', name: 'Bernard Tapi-Vert', pitch: 47 },
+  { id: 'magalie-bredouille', name: 'Magalie Bredouille', pitch: 51 },
+  { id: 'emilie-louise', name: 'Émilie Louise', pitch: 49 },
+  { id: 'afida-tourments', name: 'Afida Tourments', pitch: 63 },
 ]
 
 /** Ceux qui descendent dans la rue avec le joueur. */
@@ -59,7 +61,4 @@ export const allies = [
   'caillou',
   'ondejeune',
   'sachatte',
-  'magalie-bredouille',
-  'emilie-louise',
-  'afida-tourments',
 ] as const

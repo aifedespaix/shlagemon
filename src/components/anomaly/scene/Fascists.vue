@@ -334,13 +334,13 @@ onMounted(() => {
 }
 .faces {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(11, 1fr);
   gap: 1cqmin;
   width: min(96cqw, 200cqh);
 }
 .tall .faces {
-  grid-template-columns: repeat(5, 1fr);
-  width: min(94cqw, 62cqh);
+  grid-template-columns: repeat(6, 1fr);
+  width: min(94cqw, 66cqh);
 }
 .face {
   aspect-ratio: 1;

@@ -1,22 +1,21 @@
 ---
 id: anomalie-fachisme
-nom: Le fascisme (ancien nom de rue : le Fâchisme)
-jeu-de-mot: « fascisme » devient « fâchisme » (ça fâche, la colère qui contamine)
-role: nom populaire de l'anomalie, la maladie de l'espace après le dernier Shlagémon
+nom: Le fascisme
+role: nom de l'anomalie, la maladie de l'espace après le dernier Shlagémon
 ---
 
 ## 1. Ce que c'est
 
 Le chromatique n'est pas un cadeau : c'est une maladie venue de l'espace
-(voir `stores/anomaly.ts`). Les gens, eux, l'appellent **le Fâchisme**, parce
-qu'elle ne rend pas fort, elle rend **fâché**. Un Shlagémon touché gagne en
+(voir `stores/anomaly.ts`). Les gens, eux, l'appellent **le fascisme**, parce
+qu'elle ne rend pas fort, elle rend **facho**. Un Shlagémon touché gagne en
 niveau et en rareté, perd sa mesure, et attaque ce qui est plus faible que lui.
 
-Le mot-valise reste dans les objets et les dialogues déjà écrits. **La cinématique,
-elle, dit le vrai mot : « le fascisme », « des fascistes ».** On ne parle plus de
-gens « fâchés » : la colère n'est pas le problème, le fascisme l'est.
+On dit toujours « le fascisme » et « des fascistes », jamais « des gens fâchés »
+ni « fâchisme » : la colère n'est pas le problème, le fascisme l'est. Du bon côté :
+Caillou, Ondéjeune et Sachatte ; Merdant y est encore, pour l'instant.
 
-## 2. Les traits du Fâchisme (la grille du jeu)
+## 2. Les traits du fascisme (la grille du jeu)
 
 Ce sont les traits classiques d'un fascisme, repris pour que le lore tienne :
 
@@ -26,7 +25,7 @@ Ce sont les traits classiques d'un fascisme, repris pour que le lore tienne :
 4. **La victimisation.** Chaque défaite est un complot, jamais une erreur.
 5. **Le mépris du faible.** Les « bas niveaux » sont des poids morts.
 6. **La propagande.** La colère se propage par Shlag Messenger et Splotireichy :
-   ce qui fâche se partage plus vite que ce qui rassemble.
+   la haine se partage plus vite que ce qui rassemble.
 
 La maladie se propage donc **par les gens** (et leurs Shlagémons) plus que
 par l'air : une zone contaminée est une zone où l'on s'est mis à se détester.
@@ -49,7 +48,7 @@ Chacun porte un Shlagémon contaminé (un « meneur »). Les battre ne les
 
 ## 4. La Résistance Shlag
 
-Face au Fâchisme naît un mouvement, **la Résistance Shlag** :
+Face au fascisme naît un mouvement, **la Résistance Shlag** :
 anciens dresseurs, Shlagémons libérés, pêcheurs, gens du bar de Boule.
 Il n'a pas de chef. C'est sa force, et c'est ce qui le sépare de ce qu'il combat.
 Le professeur Merdant, contaminé lui aussi, en est le premier relais.
@@ -70,7 +69,7 @@ tout capturé ; il lui reste à réunir la force de **tous** ses Shlagémons
 ## 6. Règles d'écriture (robustesse)
 
 - On ne ridiculise jamais les victimes, seulement les puissants et leurs méthodes.
-- On ne confond pas colère et Fâchisme : se fâcher contre l'injustice est sain,
+- On ne confond pas colère et fascisme : se fâcher contre l'injustice est sain,
   c'est la colère retournée contre plus faible que soi qui contamine.
 - Aucun personnage réel n'est « diagnostiqué » : les faits cités dans
   `lore/characters` restent ceux de leurs fiches.

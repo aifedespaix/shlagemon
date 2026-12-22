@@ -15,7 +15,7 @@ const dex = useShlagedexStore()
 const progress = useZoneProgressStore()
 const modal = useZoneMonsModalStore()
 const anomaly = useAnomalyStore()
-/** Fach'Hour : le type fâché change chaque heure (voir utils/fachHour.ts). */
+/** Fach'Hour : le type change chaque heure (voir utils/fachHour.ts). */
 const now = ref(Date.now())
 useIntervalFn(() => (now.value = Date.now()), 30_000)
 const fachType = computed(() => fachHourType(now.value))

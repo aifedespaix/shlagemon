@@ -15,7 +15,7 @@ import { openAction } from '~/utils/notificationActions'
 /**
  * Attaques surprises d'anomalie : de temps en temps, après une victoire, un roi
  * ou une reine contaminé t'interpelle. Le joueur choisit de se battre ou de fuir.
- * Le Répulsif Fâchiste (labo) les tient à distance 10 minutes, cumulables, et la
+ * Le Répulsif à fachos (labo) les tient à distance 10 minutes, cumulables, et la
  * potion automatique peut le renouveler.
  */
 export const useAmbushStore = defineStore('ambush', () => {

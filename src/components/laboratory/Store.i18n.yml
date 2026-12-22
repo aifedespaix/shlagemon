@@ -19,7 +19,7 @@ fr:
   details: Voir ses statistiques
   perLevel: '+{n} point par niveau'
   repelHint: Tient à distance les rois et reines contaminés 10 minutes. Cumulable, utilisable en potion automatique.
-  repelBought: '{n} Répulsif(s) Fâchiste(s) ajouté(s)'
+  repelBought: '{n} Répulsif(s) à fachos ajouté(s)'
   rule: Au-dessus du niveau 150, la Hyper Shlagéball ne capture plus. La Master tourne autour de 10 à 12 % à 200/200, jusqu'à 20 % avec une ceinture au maximum.
   farmTitle: 'Il te manque {missing} Schlags purs pour une Master. Pense à farmer dans l''espace !'
   farmHint: 'En anomalie, chaque capture rapporte ×{x} de Schlags purs (plus tu as capturé et maxé de Shlagémons, plus ça monte).'
@@ -45,7 +45,7 @@ en:
   details: See its stats
   perLevel: '+{n} point per level'
   repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
-  repelBought: '{n} Fach Repellent(s) added'
+  repelBought: '{n} Fascist Repellent(s) added'
   rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
   farmTitle: 'You are {missing} Pure Schlags short of a Master. Go farm in space!'
   farmHint: 'During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).'

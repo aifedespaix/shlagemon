@@ -212,7 +212,7 @@ onMounted(() => {
       <span v-for="mon in team" :key="mon.id" class="mate" :style="{ ...mon.style, '--size': growth(mon.from) }">
         <span class="hop"><ShlagemonImage :id="mon.id" :shiny="mon.shiny" :ultra="mon.ultra" /></span>
       </span>
-      <span v-for="(id, i) in allies" :key="id" class="ally" :class="{ up: power >= STAGES[2] + i * 0.03 }" :style="{ left: `${[2, 84, 14, 72, 26, 60][i]}%`, animationDelay: `${i * 0.1}s` }">
+      <span v-for="(id, i) in allies" :key="id" class="ally" :class="{ up: power >= STAGES[2] + i * 0.03 }" :style="{ left: `${[3, 80, 20][i]}%`, animationDelay: `${i * 0.1}s` }">
         <CharacterImage :id="id" alt="" />
       </span>
       <span v-for="(sign, i) in signs" :key="i" class="sign anomaly-heavy" :class="{ up: power >= sign.from }" :style="{ 'left': `${sign.left}%`, 'top': `${sign.top}%`, '--r': `${i % 2 ? 5 : -6}deg` }">

@@ -6,7 +6,7 @@ import { applyEnemyKit, rollEnemyKit } from '~/utils/enemyKit'
 import { shlagpurForKill } from './anomalyReward'
 import { createDexShlagemon } from './dexFactory'
 
-/** Durée d'un Répulsif Fâchiste (ms) : 10 minutes, cumulable. */
+/** Durée d'un Répulsif à fachos (ms) : 10 minutes, cumulable. */
 export const REPEL_DURATION_MS = 10 * 60 * 1000
 /** Combats d'anomalie gagnés au minimum entre deux attaques. */
 export const AMBUSH_MIN_GAP = 12
