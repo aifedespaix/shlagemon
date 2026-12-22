@@ -3226,7 +3226,7 @@ components:
         low: Catch up the lowest
         evo: Evolve
         high: Finish the highest
-      keepPrincipal: Keep my main
+      autoPrincipal: Pick my main on its own
       autoReplace: Keep the team up to date
       empty: Nobody can gain with this setting.
       team: 'Team:'
@@ -3242,7 +3242,7 @@ components:
         high: To level {max} as fast as possible
       current: Active
       autoReplaceHint: Replaces on its own those who are done
-      keepPrincipalHint: Fewer Shlagémons will be able to level
+      autoPrincipalHint: It changes when needed so the team can level
       places: '{n} slots out of {max}'
     Swap:
       title: List full
@@ -9957,6 +9957,7 @@ stores:
   multiExpAuto:
     inFight: Sort out the Multi-EXP after this fight.
     replaced: 'Multi-EXP: {names} takes a free slot.'
+    newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
 common:
   loading: Loading…
   pleaseWait: Please wait

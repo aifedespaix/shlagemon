@@ -18,7 +18,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   const lineage = useLineageStore()
   const fatigue = useFatigueStore()
 
-  /** Ne prendre que ceux qui gagnent avec le principal actuel. */
+  /** Ne prendre que ceux qui gagnent avec le principal actuel (sinon il est choisi tout seul). */
   const keepPrincipal = ref(false)
   /** Remplacer seul les membres épuisés, au plafond ou qui n'ont plus d'évolution utile. */
   const autoReplace = ref(false)
@@ -120,18 +120,82 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     })
   }
 
-  watch(() => autoReplace.value && finished.value.map(m => m.id).join(','), (key) => {
-    if (!key)
+  /**
+   * Peut-on changer de principal en suivant l'équipe ? Pas si le joueur a fait
+   * son équipe à la main, pas pendant un combat de dresseur, de roi ou d'arène,
+   * et jamais contre la prédilection de la zone.
+   */
+  function canLeadItself() {
+    if (keepPrincipal.value || !applied.value || usePrincipalChangeStore().queued)
+      return false
+    const panel = useMainPanelStore().current
+    if (panel === 'trainerBattle' || panel === 'arena' || useArenaStore().inBattle)
+      return false
+    return !useZoneFavoriteStore().favoriteOf(useZoneStore().currentId)
+  }
+
+  /** Refait l'équipe de l'objectif, principal compris. */
+  function replan() {
+    const { principal, team } = preview(goal.value)
+    if (!principal || !team.length)
       return
+    const newLead = principal.id !== dex.activeShlagemon?.id
+    const added = team.filter(m => !multiExp.isMember(m.id))
+    if (!newLead && !added.length && team.length === multiExp.members.length)
+      return
+    if (newLead)
+      usePrincipalChangeStore().requestAfterFight(principal)
+    multiExp.setTeam(team.map(m => m.id))
+    if (newLead) {
+      toast.success(i18n.global.t('stores.multiExpAuto.newPrincipal', {
+        name: i18n.global.t(principal.base.name),
+      }), {
+        category: 'shlagemon',
+        level: 1,
+        action: openAction('multiExp'),
+      })
+    }
+    else {
+      announce(added)
+    }
+  }
+
+  function update() {
+    if (canLeadItself()) {
+      replan()
+      return
+    }
     const gone = finished.value.map(m => m.id)
     for (const id of gone)
       multiExp.remove(id)
     announce(refill(gone.length).filter(m => !gone.includes(m.id)))
+  }
+
+  // Ce qui demande une adaptation : un membre a fini, ou est devenu trop bas
+  // alors que le principal peut suivre.
+  const stale = computed(() => {
+    if (!autoReplace.value)
+      return ''
+    const done = finished.value.map(m => m.id)
+    const low = canLeadItself()
+      ? multiExp.members.filter(m => multiExp.status(m) === 'tooLow').map(m => m.id)
+      : []
+    return done.length || low.length
+      ? `${done.join(',')}|${low.join(',')}`
+      : ''
+  })
+  watch(stale, (key) => {
+    if (key)
+      update()
   })
 
   // Un épuisé ou un occupé quitte la liste tout seul : on comble sa place.
   watch(() => multiExp.autoRemoved, () => {
-    if (autoReplace.value)
+    if (!autoReplace.value)
+      return
+    if (canLeadItself())
+      replan()
+    else
       announce(refill(multiExp.slots - multiExp.members.length))
   })
 

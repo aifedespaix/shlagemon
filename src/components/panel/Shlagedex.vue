@@ -8,7 +8,6 @@ const principalChange = usePrincipalChangeStore()
 const multiExp = useMultiExpStore()
 const multiExpModal = useMultiExpModalStore()
 const { visible: labObjective } = useLabObjective()
-const auto = useMultiExpAutoStore()
 const multiMode = computed(() => multiExp.unlocked && multiExpModal.isVisible)
 const sheetTitle = computed(() => t(multiExpModal.sheet === 'swap'
   ? 'components.multiExp.Swap.title'
@@ -20,9 +19,6 @@ const sheetOpen = computed({
       multiExpModal.closeSheet()
   },
 })
-// Instancie les remplacements automatiques dès que le Shlagédex existe.
-void auto.goal
-
 const showDetail = ref(false)
 const detailMon = ref<DexShlagemon | null>(dex.activeShlagemon)
 

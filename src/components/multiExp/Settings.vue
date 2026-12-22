@@ -21,6 +21,11 @@ const goals: { id: MultiExpGoal, icon: string }[] = [
   { id: 'low', icon: 'i-mdi:sprout' },
   { id: 'high', icon: 'i-mdi:flag-checkered' },
 ]
+/** « Garder mon principal » à l'envers : c'est ainsi que le joueur le pense. */
+const autoPrincipal = computed({
+  get: () => !auto.keepPrincipal,
+  set: (on: boolean) => auto.keepPrincipal = !on,
+})
 const levelCap = computed(() => anomaly.active ? ANOMALY_MAX_LEVEL : BASE_MAX_LEVEL)
 
 const cards = computed(() => goals.map(({ id, icon }) => {
@@ -114,10 +119,10 @@ function objectiveLabel(objective: typeof store.objectives[number]) {
     </label>
     <label class="switch">
       <span class="flex-1">
-        {{ t('components.multiExp.Settings.keepPrincipal') }}
-        <small>{{ t('components.multiExp.Settings.keepPrincipalHint') }}</small>
+        {{ t('components.multiExp.Settings.autoPrincipal') }}
+        <small>{{ t('components.multiExp.Settings.autoPrincipalHint') }}</small>
       </span>
-      <input v-model="auto.keepPrincipal" type="checkbox" role="switch">
+      <input v-model="autoPrincipal" type="checkbox" role="switch">
     </label>
 
     <button type="button" class="places" :aria-expanded="showPlaces" @click="showPlaces = !showPlaces">

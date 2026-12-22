@@ -14,8 +14,8 @@ fr:
   applied: Nouvelle équipe.
   autoReplace: Garder l'équipe à jour
   autoReplaceHint: Remplace seul ceux qui ont fini
-  keepPrincipal: Garder mon principal
-  keepPrincipalHint: Moins de Shlagémons pourront monter
+  autoPrincipal: Choisir mon principal tout seul
+  autoPrincipalHint: Il change quand il faut pour que l'équipe monte
   places: '{n} places sur {max}'
   rules: 'Réserve de {pool} % de l''XP, pleine dès {full} Shlagémons : au-delà on ne fait que partager. Un Shlagémon à plus de {gap} niveaux sous le principal ne gagne rien.'
 en:
@@ -34,7 +34,7 @@ en:
   applied: New team.
   autoReplace: Keep the team up to date
   autoReplaceHint: Replaces on its own those who are done
-  keepPrincipal: Keep my main
-  keepPrincipalHint: Fewer Shlagémons will be able to level
+  autoPrincipal: Pick my main on its own
+  autoPrincipalHint: It changes when needed so the team can level
   places: '{n} slots out of {max}'
   rules: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. A Shlagémon over {gap} levels below the main gains nothing.'

@@ -39,6 +39,8 @@ const visit = useZoneVisitStore()
 const zoneStore = useZoneStore()
 const ui = useUIStore()
 const travel = useZoneTravelStore()
+// Les adaptations automatiques du Multi-EXP tournent même sans Shlagédex ouvert.
+useMultiExpAutoStore()
 const notifications = useNotificationsStore()
 
 const committed = useViewTransitionState<LayoutScene>(() => layout.layoutScene, scene => JSON.stringify(scene), (from, to) =>

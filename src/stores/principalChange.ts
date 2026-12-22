@@ -21,6 +21,9 @@ export const usePrincipalChangeStore = defineStore('principalChange', () => {
 
   function apply(mon: DexShlagemon, done?: () => void) {
     queued.value = null
+    // Choisi à la main : l'équipe automatique ne le remplacera pas.
+    if (dex.activeShlagemon?.id !== mon.id)
+      useMultiExpAutoStore().applied = false
     dex.setActiveShlagemon(mon)
     done?.()
   }

@@ -3233,7 +3233,7 @@ components:
         low: Rattraper les plus bas
         evo: Faire évoluer
         high: Finir les plus hauts
-      keepPrincipal: Garder mon principal
+      autoPrincipal: Choisir mon principal tout seul
       autoReplace: Garder l'équipe à jour
       empty: Personne ne peut gagner avec ce réglage.
       team: 'Équipe :'
@@ -3249,7 +3249,7 @@ components:
         high: Au niveau {max} le plus vite
       current: En cours
       autoReplaceHint: Remplace seul ceux qui ont fini
-      keepPrincipalHint: Moins de Shlagémons pourront monter
+      autoPrincipalHint: Il change quand il faut pour que l'équipe monte
       places: '{n} places sur {max}'
     Swap:
       title: Liste pleine
@@ -9957,6 +9957,7 @@ stores:
   multiExpAuto:
     inFight: Le Multi-EXP se règle après le combat.
     replaced: 'Multi-EXP : {names} prend une place libre.'
+    newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter
