@@ -42,6 +42,7 @@ declare global {
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const TRAVEL_DURATION_MS: typeof import('./stores/zoneTravel').TRAVEL_DURATION_MS
+  const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const bestColumn: typeof import('./composables/useConnectFour').bestColumn
@@ -141,6 +142,7 @@ declare global {
   const potionTiersFor: typeof import('./stores/autoPotion').potionTiersFor
   const preferredDark: typeof import('./composables/dark').preferredDark
   const provide: typeof import('vue').provide
+  const provideAnomalyStage: typeof import('./composables/useAnomalyStage').provideAnomalyStage
   const provideLocal: typeof import('@vueuse/core').provideLocal
   const providePcContextMenu: typeof import('./composables/usePcContextMenu').providePcContextMenu
   const providePcDialogs: typeof import('./composables/usePcDialogsHost').providePcDialogs
@@ -191,6 +193,7 @@ declare global {
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
   const useAmbushStore: typeof import('./stores/ambush').useAmbushStore
   const useAnimate: typeof import('@vueuse/core').useAnimate
+  const useAnomalyScene: typeof import('./composables/useAnomalyStage').useAnomalyScene
   const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useAppStore: typeof import('./stores/app').useAppStore
@@ -578,6 +581,9 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
+  export type { CrewMember, AnomalyStage } from './composables/useAnomalyStage'
+  import('./composables/useAnomalyStage')
+  // @ts-ignore
   export type { BattleCoreOptions } from './composables/useBattleCore'
   import('./composables/useBattleCore')
   // @ts-ignore
@@ -809,6 +815,7 @@ declare module 'vue' {
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
+    readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly bestColumn: UnwrapRef<typeof import('./composables/useConnectFour')['bestColumn']>
@@ -908,6 +915,7 @@ declare module 'vue' {
     readonly potionTiersFor: UnwrapRef<typeof import('./stores/autoPotion')['potionTiersFor']>
     readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
+    readonly provideAnomalyStage: UnwrapRef<typeof import('./composables/useAnomalyStage')['provideAnomalyStage']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly providePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['providePcContextMenu']>
     readonly providePcDialogs: UnwrapRef<typeof import('./composables/usePcDialogsHost')['providePcDialogs']>
@@ -958,6 +966,7 @@ declare module 'vue' {
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
     readonly useAmbushStore: UnwrapRef<typeof import('./stores/ambush')['useAmbushStore']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
+    readonly useAnomalyScene: UnwrapRef<typeof import('./composables/useAnomalyStage')['useAnomalyScene']>
     readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>

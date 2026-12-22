@@ -1,58 +1,122 @@
 fr:
   aria: Cinématique de l'anomalie
-  captureLabel: Capture
-  last: Plus qu'un.
-  complete: Shlagédex complet. Bravo, champion.
-  wait: … attends.
-  whoRadio: Professeur Merdant, par radio
-  whoMerdant: Professeur Merdant
-  radio: Bravo. Vraiment. Tu as bouché tous les trous de la région.
-  seal: Attends… pourquoi le scellé du labo clignote ?
-  lock: Mairiousse était le dernier verrou.
-  notGift: Le chromatique n'est pas un cadeau.
-  disease: C'est une maladie de l'espace.
-  angry: '{n} fâchés'
-  live: SHLAG TV · DIRECT
-  ticker: 'ALERTE FÂCHE : le bar de Boule ferme pour débat houleux · Un retraité exige le retour du Shlagédex en noir et blanc · Pascal Proute : « on ne peut plus rien dire », dit-il pendant onze heures'
-  post:
-    marine:
-      name: Marine Lahaine
-      text: Je ne suis pas fâchée. Je suis ferme.
-    eric:
-      name: Éric Zemmerde
-      text: C'était mieux avant. Surtout moi, avant.
-    jordan:
-      name: Jordan Bavardella
-      text: D'accord avec elle. Je précise que je n'ai rien dit.
-    donald:
-      name: Donald Trompe
-      text: LA MALADIE EST FAUSSE ET C'EST MOI QUI L'AI INVENTÉE.
-    vladimir:
-      name: Vladimir Putain
-      text: Maladie ? Simple opération spéciale.
-    pascal:
-      name: Pascal Proute
-      text: On n'a plus le droit d'être fâché ! (24 h sur 24)
-  even: Même {name}…
-  others: … et les plus banals…
-  changed: … ne sont plus les mêmes.
-  caps: Niv. {level} · Rareté {rarity}
-  kicker: Le nom que lui donne la rue
-  title: LE FÂCHISME
-  rule1: Niveaux 1 à 200, partout
-  rule2: Rareté 100 à 200
-  rule3: Évolutions et légendaires lâchés
-  whoResistance: La Résistance Shlag
-  resistance: Tout le monde ne se fâche pas. Ils te regardent, toi. Remède ou symptôme ?
-  oneFist: 1 poing levé
-  fists: '{n} poings levés'
-  hold: Maintiens pour lever le poing
-  together: Sans chef. Sans bouc émissaire. Avec toi, si tu partages.
-  merdant: Je… brille ? Moi aussi, alors. Monte-les tous jusqu'à 200. Moi, je vais m'allonger un peu.
   firstFight: Premier combat ▸
   go: Compris
   quit: Fermer
-  badge: ANOMALIE ACTIVE
+  next: Scène suivante ▸
+  whoMerdant: Professeur Merdant
+  capture:
+    dex: Shlagédex
+    missing: Il n'en manque qu'un
+    last: N° {n} · le dernier Shlagémon
+    unknown: '? ? ?'
+    done: Shlagédex complet. Champion.
+    wait: … attends.
+  radio:
+    tuning: Recherche du signal
+    from: Labo Merdant · canal d'urgence
+    lost: SIGNAL PERDU
+    line1: Bravo. Vraiment. Tu as bouché tous les trous de la région.
+    line2: Attends… pourquoi le scellé du labo clignote ? ÉTEINS TOUT. ÉTEI—
+  map:
+    lock: Mairiousse était le dernier verrou.
+    notGift: Le chromatique n'est pas un cadeau.
+    disease: C'est une maladie de l'espace.
+    everywhere: Et elle est partout.
+    hit: Contaminé
+    count: '{n} / {total} lieux touchés'
+  fascists:
+    alert: Alerte
+    arrival: Arrivée de fascistes
+    count: '{n} fascistes'
+    live: SHLAG TV · DIRECT
+    ticker: 'ALERTE : arrivée de fascistes par la route, par la mer et par la télé · Le bar de Boule ferme ses portes « à eux, et à eux seuls » · Un retraité exige le retour du Shlagédex en noir et blanc · Pascal Proute : « on ne peut plus rien dire », dit-il pendant onze heures'
+    basket: Tous dans le même panier.
+    refused: Même Émmosüce n'en veut pas.
+    quotes:
+      marine-lahaine: Je n'ai rien contre les étrangers. J'ai juste un programme entier.
+      eric-zemmerde: Mon Shlagédex s'arrête avant l'arrivée des étrangers. Il fait trois pages.
+      donald-trompe: UN MUR ! LES ÉTRANGERS VONT LE PAYER. ET LE MONTER. MAL.
+      pascal-proute: Canicule, bouchons, chaussette perdue. Les étrangers. Débat de 24 heures.
+      vladimir-putain: J'adore les étrangers. Surtout leurs maisons. Je les annexe.
+      patrick-balkanusse: Les étrangers planquent leur argent en Suisse. Ils ont pris MA place !
+      alice-cordonbleu: On m'a sifflée. Je vérifie ses papiers avant de m'indigner.
+      jordan-bavardella: Les étrangers sont le problème. Lequel ? J'ai pas la fiche.
+      etron-muscle: C'était pas un salut. J'arrêtais un étranger.
+      marcon: Les étrangers n'ont qu'à traverser la rue. Dans l'autre sens.
+      elisabeth-borgne: Pas d'accord sur les étrangers ? 49.3. Voilà, d'accord.
+      jk-ralwing: Des étrangers dans MES toilettes ? J'en fais 14 000 posts.
+      thais-descufion: La place d'une femme est à la maison. Celle d'une étrangère, chez elle.
+      androu-tarte: Deviens un alpha ! Les étrangers, c'est dans le module 4, à 97 €.
+      nadine-moranus: J'ai un ami étranger. Il ne le sait pas. Moi non plus.
+      vincent-volore: Je n'ai rien contre l'étranger. J'y achète des ports.
+      francois-filou: Les étrangers volent les emplois ! Surtout l'emploi fictif de ma femme.
+      charles-manoir: Ma famille n'accepte pas les étrangers. Seulement les gens qui m'obéissent.
+      picassos: Moi je suis espagnol, donc ça compte pas.
+      siphanus: LES ÉTRANGERS ONT VOLÉ LA SWITCH 3 ?! (c'est confirmé) (non)
+      bouba: J'ai affiché un étranger en story. 47 fois. C'est lui qui a commencé.
+      elizabeth-homeless: Une goutte de sang et je dis d'où tu viens. La machine répond toujours « ailleurs ».
+      glandhi: Je suis non-violent. Je demande juste à d'autres d'expulser.
+      labbe-biere: Aimez votre prochain. Sauf s'il arrive de loin.
+      norman: Salut les amis ! Aujourd'hui, on unboxe mes préjugés.
+      gerard-despoivrieu: Les étrangers mangent tout. J'étais là avant eux, sur le buffet.
+      monique-cerisier: Moi ? Une petite dame inoffensive. C'est les étrangers qui sont louches.
+      bernard-tapi-vert: Les étrangers ? Je les rachète un franc et je les revends en parlant fort.
+  contagion:
+    even: Même {name}…
+    others: … et les plus banals…
+    changed: … ne sont plus les mêmes.
+    caps: Niv. {level} · Rareté {rarity}
+  title:
+    kicker: Cette maladie a un nom
+    name: LE FASCISME
+    fight: Il va falloir lutter contre ça.
+    talk: On ne discute pas avec un fasciste.
+    stronger: On devient plus fort que lui.
+    them: Eux
+    you: Toi
+    level: Niv. {n}
+    boom: BOUM
+    goal: Réunis la force de TOUS tes Shlagémons. Niveau 200, rareté 200.
+  uprising:
+    who: La Résistance Shlag
+    line0: Tout seul, tu fais rire. Appelle les autres.
+    line1: Tes Shlagémons arrivent. Tous.
+    line2: Le bar, le cyber, le village… tout le monde descend.
+    line3: C'EST LE PEUPLE. LÂCHE RIEN.
+    one: 1 poing levé
+    many: '{n} poings levés'
+    hold: Maintiens pour te soulever
+    press0: Lâche pas !
+    press1: Plus fort !
+    press2: Encore !
+    press3: TOUS ENSEMBLE !
+    together: Ensemble.
+    strike: On va les défoncer
+    sign0: DEHORS LES FACHOS
+    sign1: PLUS FORTS QU'EUX
+    sign2: PAS DE FACHOS AU BAR
+    sign3: NO PASARAN (PAS DU TOUT)
+    sign4: ICI C'EST CHEZ TOUT LE MONDE
+    sign5: MAMIE AUSSI EST VÉNÈRE
+    sign6: FACHO = K.O.
+    sign7: LE BAR DE BOULE RÉSISTE
+  party:
+    s0: C'est parti !
+    s1: Tous ensemble !
+    s2: Niveau 200 !
+    s3: Rareté 200 !
+    s4: Zéro fasciste !
+    s5: On lâche rien !
+    s6: Tous debout !
+    s7: C'EST PARTI !!!
+  merdant:
+    line: Bien joué. Moi… je brille un peu, non ? C'est rien. Monte-les tous à 200. Je pars me reposer.
+    sleep: Zzz…
+    before: … c'était mieux avant…
+    strangers: … les étrangers…
+    rest: Repose-toi bien, Professeur.
+    badge: ANOMALIE ACTIVE
   skip:
     s0: Passer ▸▸
     s1: Non.
@@ -62,59 +126,123 @@ fr:
     s5: bon, d'accord, je boude
 en:
   aria: Anomaly cinematic
-  captureLabel: Capture
-  last: Just one left.
-  complete: Shlagedex complete. Well done, champion.
-  wait: … wait.
-  whoRadio: Professor Merdant, on the radio
-  whoMerdant: Professor Merdant
-  radio: Well done. Truly. You plugged every hole in the region.
-  seal: Wait… why is the lab seal blinking?
-  lock: Mairiousse was the last lock.
-  notGift: Shiny is not a gift.
-  disease: It is a disease from space.
-  angry: '{n} angry'
-  live: SHLAG TV · LIVE
-  ticker: "ANGER ALERT: Boule's bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
-  post:
-    marine:
-      name: Marine Lahaine
-      text: I'm not angry. I'm firm.
-    eric:
-      name: Éric Zemmerde
-      text: Things were better before. Me especially, before.
-    jordan:
-      name: Jordan Bavardella
-      text: I agree with her. For the record, I said nothing.
-    donald:
-      name: Donald Trompe
-      text: THE DISEASE IS FAKE AND I INVENTED IT.
-    vladimir:
-      name: Vladimir Putain
-      text: Disease? Just a special operation.
-    pascal:
-      name: Pascal Proute
-      text: You're not allowed to be angry anymore! (24/7)
-  even: Even {name}…
-  others: … and the most ordinary ones…
-  changed: … are no longer the same.
-  caps: Lv. {level} · Rarity {rarity}
-  kicker: What the street calls it
-  title: FASHISM
-  rule1: Levels 1 to 200, everywhere
-  rule2: Rarity 100 to 200
-  rule3: Evolutions and legendaries on the loose
-  whoResistance: The Shlag Resistance
-  resistance: Not everyone gets angry. They look at you. Cure or symptom?
-  oneFist: 1 raised fist
-  fists: '{n} raised fists'
-  hold: Hold to raise your fist
-  together: No leader. No scapegoat. With you, if you share.
-  merdant: I'm… glowing? Me too, then. Raise them all to 200. As for me, I need to lie down.
   firstFight: First fight ▸
   go: Got it
   quit: Close
-  badge: ANOMALY ACTIVE
+  next: Next scene ▸
+  whoMerdant: Professor Merdant
+  capture:
+    dex: Shlagedex
+    missing: Only one is missing
+    last: 'No. {n} · the last Shlagemon'
+    unknown: '? ? ?'
+    done: Shlagedex complete. Champion.
+    wait: … wait.
+  radio:
+    tuning: Searching for signal
+    from: Merdant lab · emergency channel
+    lost: SIGNAL LOST
+    line1: Well done. Truly. You plugged every hole in the region.
+    line2: Wait… why is the lab seal blinking? TURN IT ALL OFF. TURN IT—
+  map:
+    lock: Mairiousse was the last lock.
+    notGift: Shiny is not a gift.
+    disease: It is a disease from space.
+    everywhere: And it is everywhere.
+    hit: Contaminated
+    count: '{n} / {total} places hit'
+  fascists:
+    alert: Alert
+    arrival: Fascists incoming
+    count: '{n} fascists'
+    live: SHLAG TV · LIVE
+    ticker: "ALERT: fascists arriving by road, by sea and by TV · Boule's bar closes its doors \"to them, and only them\" · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
+    basket: All in the same basket.
+    refused: Even Emmosüce won't take them.
+    quotes:
+      marine-lahaine: I have nothing against foreigners. Just an entire manifesto.
+      eric-zemmerde: My Shlagedex stops before the foreigners arrive. It has three pages.
+      donald-trompe: A WALL! THE FOREIGNERS WILL PAY FOR IT. AND BUILD IT. BADLY.
+      pascal-proute: Heatwave, traffic, lost sock. Foreigners. A 24-hour debate.
+      vladimir-putain: I love foreigners. Their houses, mostly. I annex them.
+      patrick-balkanusse: Foreigners hide their money in Switzerland. They took MY spot!
+      alice-cordonbleu: Someone whistled at me. I'll check his papers before I get outraged.
+      jordan-bavardella: Foreigners are the problem. Which one? I don't have the notes.
+      etron-muscle: That was not a salute. I was stopping a foreigner.
+      marcon: Foreigners just have to cross the street. The other way.
+      elisabeth-borgne: You disagree about foreigners? Article 49.3. There, you agree.
+      jk-ralwing: Foreigners in MY toilets? That's 14,000 posts.
+      thais-descufion: A woman's place is at home. A foreign woman's, back home.
+      androu-tarte: Become an alpha! Foreigners are in module 4, for €97.
+      nadine-moranus: I have a foreign friend. He doesn't know. Neither do I.
+      vincent-volore: I have nothing against abroad. I buy ports there.
+      francois-filou: Foreigners steal jobs! Especially my wife's fake one.
+      charles-manoir: My family accepts no foreigners. Only people who obey me.
+      picassos: I'm Spanish, so it doesn't count.
+      siphanus: FOREIGNERS STOLE THE SWITCH 3?! (confirmed) (not)
+      bouba: I called out a foreigner in my story. 47 times. He started it.
+      elizabeth-homeless: One drop of blood and I know where you're from. The machine always says "elsewhere".
+      glandhi: I am non-violent. I just ask others to deport.
+      labbe-biere: Love thy neighbour. Unless he comes from far away.
+      norman: Hi friends! Today, we unbox my prejudices.
+      gerard-despoivrieu: Foreigners eat everything. I was at the buffet first.
+      monique-cerisier: Me? A harmless little lady. It's the foreigners who look shady.
+      bernard-tapi-vert: Foreigners? I buy them for one franc and resell them by talking loud.
+  contagion:
+    even: Even {name}…
+    others: … and the most ordinary ones…
+    changed: … are no longer the same.
+    caps: Lv. {level} · Rarity {rarity}
+  title:
+    kicker: This disease has a name
+    name: FASCISM
+    fight: We will have to fight it.
+    talk: You don't debate a fascist.
+    stronger: You get stronger than him.
+    them: Them
+    you: You
+    level: Lv. {n}
+    boom: BOOM
+    goal: Gather the strength of ALL your Shlagemons. Level 200, rarity 200.
+  uprising:
+    who: The Shlag Resistance
+    line0: Alone, you're a joke. Call the others.
+    line1: Your Shlagemons are coming. All of them.
+    line2: The bar, the cybercafé, the village… everyone is out.
+    line3: IT'S THE PEOPLE. DON'T LET GO.
+    one: 1 raised fist
+    many: '{n} raised fists'
+    hold: Hold to rise up
+    press0: Don't let go!
+    press1: Harder!
+    press2: Again!
+    press3: ALL TOGETHER!
+    together: Together.
+    strike: We're gonna smash them
+    sign0: FASCISTS OUT
+    sign1: STRONGER THAN THEM
+    sign2: NO FASCISTS AT THE BAR
+    sign3: NO PASARAN (NOT AT ALL)
+    sign4: THIS IS EVERYONE'S HOME
+    sign5: GRANNY IS MAD TOO
+    sign6: FASCIST = K.O.
+    sign7: BOULE'S BAR RESISTS
+  party:
+    s0: Here we go!
+    s1: All together!
+    s2: Level 200!
+    s3: Rarity 200!
+    s4: Zero fascists!
+    s5: Never give up!
+    s6: Everybody up!
+    s7: HERE WE GO!!!
+  merdant:
+    line: Nicely done. Me… I'm glowing a bit, right? It's nothing. Raise them all to 200. I'm off to get some rest.
+    sleep: Zzz…
+    before: … things were better before…
+    strangers: … the foreigners…
+    rest: Rest well, Professor.
+    badge: ANOMALY ACTIVE
   skip:
     s0: Skip ▸▸
     s1: No.

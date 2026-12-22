@@ -70,5 +70,9 @@ export function useAnomalyScore(): AnomalyScore & { start: () => void } {
     kick: (vol, at) => score?.kick(vol, at),
     snare: (vol, at) => score?.snare(vol, at),
     noise: (...args) => score?.noise(...args),
+    anthem: (...args) => score?.anthem(...args),
+    chant: (...args) => score?.chant(...args),
+    clap: (vol, at) => score?.clap(vol, at),
+    radio: (seconds, vol) => score?.radio(seconds, vol),
   }
 }

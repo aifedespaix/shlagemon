@@ -20,6 +20,8 @@ export interface ToneOptions {
   /** Note d'arrivée (MIDI) d'un glissando. */
   to?: number
   detune?: number
+  /** Voix passée dans une radio : ne garde que la bande autour de cette fréquence. */
+  band?: number
 }
 
 export interface AnomalyScore {
@@ -36,6 +38,14 @@ export interface AnomalyScore {
   kick: (vol?: number, at?: number) => void
   snare: (vol?: number, at?: number) => void
   noise: (seconds: number, vol: number, frequency: number, type?: BiquadFilterType) => void
+  /** Fanfare de victoire en ré majeur, ska à toute allure, `bars` mesures. */
+  anthem: (bars: number, fromBeat?: number) => void
+  /** La foule qui chante « oh » (ou crie « hé »). */
+  chant: (midi: number, seconds: number, vol?: number, vowel?: 'oh' | 'hey', at?: number) => void
+  /** Claquements de mains. */
+  clap: (vol?: number, at?: number) => void
+  /** Friture de radio qui cherche sa fréquence. */
+  radio: (seconds: number, vol?: number) => void
   /** Coupe en douceur et libère tout. */
   stop: (fadeSeconds?: number) => void
 }
@@ -57,6 +67,71 @@ const CHORDS = [
   [34, 46, 53, 58, 62],
   [31, 43, 50, 55, 58],
   [33, 45, 49, 57, 61],
+] as const
+
+/** Fanfare finale, en ré majeur : ré, la, si mineur, sol. */
+const ANTHEM_CHORDS = [
+  [38, 45, 62, 66, 69],
+  [33, 40, 61, 64, 69],
+  [35, 42, 62, 66, 71],
+  [31, 38, 62, 67, 71],
+] as const
+/** Mélodie de la fanfare, mesure par mesure : [temps, note, durée en temps]. */
+const ANTHEM_LEAD = [
+  [
+    [0, 74, 0.5],
+    [0.5, 76, 0.5],
+    [1, 78, 1],
+    [2, 81, 1.5],
+    [3.5, 78, 0.5],
+  ],
+  [
+    [0, 76, 1],
+    [1, 73, 0.5],
+    [1.5, 76, 0.5],
+    [2, 81, 2],
+  ],
+  [
+    [0, 78, 0.5],
+    [0.5, 79, 0.5],
+    [1, 78, 1],
+    [2, 74, 1.5],
+    [3.5, 76, 0.5],
+  ],
+  [
+    [0, 79, 1],
+    [1, 78, 0.5],
+    [1.5, 76, 0.5],
+    [2, 74, 1],
+    [3, 76, 1],
+  ],
+  [
+    [0, 81, 0.5],
+    [0.5, 83, 0.5],
+    [1, 81, 1],
+    [2, 86, 1.5],
+    [3.5, 81, 0.5],
+  ],
+  [
+    [0, 85, 1],
+    [1, 81, 0.5],
+    [1.5, 76, 0.5],
+    [2, 81, 2],
+  ],
+  [
+    [0, 83, 0.5],
+    [0.5, 81, 0.5],
+    [1, 78, 1],
+    [2, 83, 1.5],
+    [3.5, 81, 0.5],
+  ],
+  [
+    [0, 79, 0.5],
+    [0.5, 81, 0.5],
+    [1, 83, 1],
+    [2, 85, 1],
+    [3, 88, 1],
+  ],
 ] as const
 
 interface Channel {
@@ -113,7 +188,7 @@ export function createAnomalyScore(
   }
 
   function voice(out: Channel, midi: number, at: number, dur: number, options: ToneOptions = {}) {
-    const { type = 'sawtooth', vol = 0.08, attack = 0.01, cutoff = 2500, wet = 0.25, to, detune = 0 } = options
+    const { type = 'sawtooth', vol = 0.08, attack = 0.01, cutoff = 2500, wet = 0.25, to, detune = 0, band } = options
     const t = ctx.currentTime + Math.max(0, at)
     const osc = ctx.createOscillator()
     const filter = ctx.createBiquadFilter()
@@ -123,8 +198,13 @@ export function createAnomalyScore(
     osc.detune.value = detune
     if (to !== undefined)
       osc.frequency.exponentialRampToValueAtTime(mtof(to), t + dur)
-    filter.type = 'lowpass'
-    filter.frequency.value = cutoff
+    filter.type = band
+      ? 'bandpass'
+      : 'lowpass'
+    filter.frequency.value = band ?? cutoff
+    filter.Q.value = band
+      ? 2.5
+      : 1
     gain.gain.setValueAtTime(0.0001, t)
     gain.gain.exponentialRampToValueAtTime(vol, t + attack)
     gain.gain.setTargetAtTime(0.0001, t + Math.max(attack, dur * 0.6), dur * 0.15)
@@ -242,6 +322,106 @@ export function createAnomalyScore(
     }
   }
 
+  /** Plusieurs voix désaccordées, filtrées comme une bouche qui s'ouvre. */
+  function crowdOn(out: Channel, at: number, midi: number, dur: number, vol: number, vowel: 'oh' | 'hey') {
+    const t = ctx.currentTime + Math.max(0, at)
+    const [from, to] = vowel === 'oh'
+      ? [450, 800]
+      : [700, 1900]
+    for (const detune of [-22, -9, 0, 11, 24]) {
+      const osc = ctx.createOscillator()
+      const filter = ctx.createBiquadFilter()
+      const gain = ctx.createGain()
+      osc.type = 'sawtooth'
+      osc.frequency.value = mtof(midi)
+      osc.detune.value = detune
+      filter.type = 'bandpass'
+      filter.Q.value = 4
+      filter.frequency.setValueAtTime(from, t)
+      filter.frequency.linearRampToValueAtTime(to, t + dur * 0.4)
+      gain.gain.setValueAtTime(0.0001, t)
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.05)
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+      osc.connect(filter)
+      filter.connect(gain)
+      gain.connect(out.bus)
+      const send = ctx.createGain()
+      send.gain.value = 0.5
+      gain.connect(send)
+      send.connect(out.verb)
+      play(osc, t, t + dur + 0.1)
+    }
+  }
+
+  function clapOn(out: Channel, at: number, vol: number) {
+    for (const d of [0, 0.012, 0.026])
+      hiss(out, at + d, 0.09, vol, 1500, 'bandpass')
+  }
+
+  /**
+   * Une mesure de fanfare : batterie doublée (poum-tchak à 192), basse qui
+   * alterne, guitare ska à contretemps, cuivres, et la foule dès la reprise.
+   */
+  function anthemBar(at: number, index: number) {
+    const [root, fifth, ...chord] = ANTHEM_CHORDS[index % 4]
+    for (let b = 0; b < 4; b++) {
+      const t = at + b * BEAT
+      kickOn(music, t, 0.6)
+      snareOn(music, t + BEAT / 2, 0.24)
+      clapOn(music, t + BEAT / 2, 0.22)
+      voice(music, root, t, BEAT * 0.45, {
+        type: 'square',
+        vol: 0.12,
+        cutoff: 520,
+        wet: 0,
+      })
+      voice(music, fifth, t + BEAT / 2, BEAT * 0.4, {
+        type: 'square',
+        vol: 0.1,
+        cutoff: 520,
+        wet: 0,
+      })
+      for (const o of [0.25, 0.75]) {
+        hiss(music, t + o * BEAT, 0.05, 0.09, 7500, 'highpass')
+        for (const m of chord) {
+          voice(music, m, t + o * BEAT, 0.09, {
+            type: 'square',
+            vol: 0.035,
+            cutoff: 3200,
+            wet: 0.15,
+          })
+        }
+      }
+    }
+    for (const [b, m, d] of ANTHEM_LEAD[index % 8]) {
+      const t = at + b * BEAT
+      // Deux trompettes désaccordées et un trombone à l'octave.
+      voice(music, m, t, d * BEAT * 0.92, {
+        vol: 0.075,
+        attack: 0.02,
+        cutoff: 3800,
+        wet: 0.35,
+        detune: -6,
+      })
+      voice(music, m, t, d * BEAT * 0.92, {
+        vol: 0.055,
+        attack: 0.03,
+        cutoff: 3000,
+        wet: 0.35,
+        detune: 7,
+      })
+      voice(music, m - 12, t, d * BEAT * 0.92, {
+        vol: 0.05,
+        attack: 0.03,
+        cutoff: 1500,
+        wet: 0.3,
+      })
+      if (index > 3)
+        crowdOn(music, t, m - 12, d * BEAT, 0.06, 'oh')
+    }
+    crowdOn(music, at + 3.5 * BEAT, 69, 0.22, 0.12, 'hey')
+  }
+
   function dropBuses() {
     const old = [music.bus, sfx.bus]
     const oldSources = [...sources]
@@ -297,6 +477,55 @@ export function createAnomalyScore(
     },
     noise(seconds, vol, frequency, type) {
       hiss(sfx, 0, seconds, vol, frequency, type)
+    },
+    anthem(bars, fromBeat = 0) {
+      for (let i = 0; i < bars; i++)
+        anthemBar(fromBeat * BEAT + i * BAR, i)
+      // Accord final, tous ensemble, net.
+      const end = fromBeat * BEAT + bars * BAR
+      for (const m of [38, 50, 62, 66, 69, 74, 78, 86])
+        voice(music, m, end, 1.1, { vol: 0.07, cutoff: 3600, wet: 0.6 })
+      kickOn(music, end, 0.8)
+      snareOn(music, end, 0.35)
+      hiss(music, end, 1.6, 0.16, 5000, 'highpass')
+      crowdOn(music, end, 74, 0.6, 0.14, 'hey')
+    },
+    chant(midi, seconds, vol = 0.07, vowel = 'oh', at = 0) {
+      crowdOn(sfx, at, midi, seconds, vol, vowel)
+    },
+    clap(vol = 0.25, at = 0) {
+      clapOn(sfx, at, vol)
+    },
+    radio(seconds, vol = 0.1) {
+      const t = ctx.currentTime
+      const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate)
+      const data = buffer.getChannelData(0)
+      // Souffle continu, crépitements et trous de réception.
+      let level = 1
+      for (let i = 0; i < data.length; i++) {
+        if (i % 2400 === 0) {
+          level = Math.random() < 0.16
+            ? 0.15
+            : 0.6 + Math.random() * 0.6
+        }
+        data[i] = (Math.random() * 2 - 1) * level + (Math.random() < 0.0006
+          ? 2
+          : 0)
+      }
+      const source = ctx.createBufferSource()
+      source.buffer = buffer
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.Q.value = 1.4
+      filter.frequency.setValueAtTime(700, t)
+      for (let s = 0.4; s < seconds; s += 0.4)
+        filter.frequency.linearRampToValueAtTime(900 + Math.random() * 1900, t + s)
+      const gain = ctx.createGain()
+      gain.gain.value = vol
+      source.connect(filter)
+      filter.connect(gain)
+      gain.connect(sfx.bus)
+      play(source, t)
     },
     stop(fadeSeconds = 1.5) {
       if (stopped)
