@@ -13,6 +13,12 @@ export interface CombatClickStats {
   cps: number
 }
 
+/**
+ * Nombre de combats gardés en mémoire. Doit rester petit : Pinia parcourt tout
+ * l'état du store à chaque clic (`currentClicks`) pour le persister.
+ */
+export const MAX_COMBAT_HISTORY = 20
+
 export const useManualAttackStatsStore = defineStore('manualAttackStats', () => {
   const currentClicks = ref(0)
   const startTime = ref<number | null>(null)
@@ -42,8 +48,15 @@ export const useManualAttackStatsStore = defineStore('manualAttackStats', () => 
       ? currentClicks.value / duration
       : 0
     history.value.push({ clicks: currentClicks.value, duration, cps })
+    trimHistory()
     currentClicks.value = 0
     startTime.value = null
+  }
+
+  /** Drop the oldest battles beyond {@link MAX_COMBAT_HISTORY}. */
+  function trimHistory() {
+    if (history.value.length > MAX_COMBAT_HISTORY)
+      history.value = history.value.slice(-MAX_COMBAT_HISTORY)
   }
 
   /** Reset all stored statistics. */
@@ -64,10 +77,13 @@ export const useManualAttackStatsStore = defineStore('manualAttackStats', () => 
     startCombat,
     registerClick,
     endCombat,
+    trimHistory,
     reset,
   }
 }, {
   persist: {
     pick: ['history'],
+    // Les anciennes sauvegardes contiennent un combat par ligne, sans limite.
+    afterHydrate: ({ store }) => store.trimHistory(),
   },
 })

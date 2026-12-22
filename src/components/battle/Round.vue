@@ -894,6 +894,11 @@ function onClick(e: MouseEvent) {
 }
 .zone-enemy {
   position: absolute;
+  /* Spam de tapes : ni zoom au double-tap, ni sélection, ni halo gris du navigateur. */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   top: 5%;
   right: 3%;
   width: 56%;
