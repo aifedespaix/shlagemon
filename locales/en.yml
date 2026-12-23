@@ -2867,6 +2867,10 @@ components:
         hint: Potions and gizmos from the bag
         empty: Nothing useful in the bag.
         open: Rummage
+      Story:
+        l50: More of the story at level 50.
+        l100: More of the story at level 100.
+        shiny: A secret for the shiny form.
     FatigueBar:
       label: Fatigue
       level: Fatigue {n}%
@@ -10942,6 +10946,687 @@ data:
       hint: King Croak only shows his colours to those who can no longer stand.
       recipe: Croak King worn, and you four drinks in or more.
       effect: Wild ones are shiny far more often (3% extra chance).
+  dexLore:
+    fantomanus:
+      l50: He tried plugging himself with a cork. The cork now haunts the ceiling.
+      l100: He finally achieved the astral fart. Nobody in the afterlife has spoken to him since.
+      shiny: His fog smells of fake lavender. That's worse.
+    jeunebelette:
+      l50: He dug a tunnel to the kebab shop. Wrong way. He ended up at the dump.
+      l100: He has worn the same tracksuit since birth. The tracksuit has evolved.
+      shiny: His tracksuit is new. He won't say where he got it.
+    roux-pas-cool:
+      l50: He learned a fourth chord. He never recovered.
+      l100: Still the same song, but now he explains the lyrics.
+      shiny: A shiny ginger. Still not cool, just visible from further away.
+    sacdepates:
+      l50: Someone lost a remote in there three years ago. He is holding it hostage.
+      l100: Al dente for eternity. Science gave up.
+      shiny: Squid ink flavour. It stains everything.
+    aspigros:
+      l50: His packed lunches now have packed lunches of their own.
+      l100: He stung someone once. He apologised and napped for six days.
+      shiny: Golden as a doughnut, and he knows it.
+    chenipaon:
+      l50: He fans his tail at puddles. The puddle has never replied.
+      l100: "He wrote a memoir: 'Me'. Volume two: 'Me Again'."
+      shiny: So bright a fireman tried to put him out.
+    metamorve:
+      l50: A trainer's shoe was found inside. Not the trainer, relax, he left in his socks.
+      l100: The council has classed him as a flood zone.
+      shiny: He's see-through now. There's the second shoe.
+    ptitocard:
+      l50: He learned to swim. He still panics, but in front crawl.
+      l100: Someone called him brave. He cried for a week.
+      shiny: He sparkles, which makes him very anxious.
+    abraquemar:
+      l50: He now teleports into other people's beds.
+      l100: He reached enlightenment during a nap and forgot it on waking.
+      shiny: A golden sleeping bag he claims to have meditated.
+    amoche:
+      l50: He shed his skin. The new one is the same, the old one stayed in the kitchen.
+      l100: He was offered surgery. The surgeon offered a beer instead.
+      shiny: Ugly, but chrome.
+    emboli:
+      l50: 'His fur was tested: 60% tobacco, 40% regret.'
+      l100: He went back to the cellar. He calls it home. The cellar disagrees.
+      shiny: A clean coat. His old friends stopped talking to him.
+    nosferailleur:
+      l50: He sells copper at hours nobody should be selling copper.
+      l100: He owns 400 washing machine drums and knows them by name.
+      shiny: Stainless steel. He keeps trying to scrap himself.
+    goubite:
+      l50: He bought factor 50. It changed nothing.
+      l100: He asked people to stop staring. We're trying, honestly.
+      shiny: He glows in the dark. Sadly.
+    nanmeouesh:
+      l50: He diagnosed the pharmacist. She got it checked.
+      l100: Now with a white coat, a stethoscope and no degree. The waiting room is full.
+      shiny: He wears a 'head of department' badge from a golden bin.
+    pikachiant:
+      l50: His tail picks up three channels, all teleshopping.
+      l100: Banned from twelve buses for no headphones.
+      shiny: Neon yellow. You hear and see him coming.
+    qulbudrogue:
+      l50: He forgot what he was doing halfway through evolving.
+      l100: He always gets back up. He never remembers falling.
+      shiny: He sees colours. For once, so do you.
+    cacanus:
+      l50: He keeps a ranking of the region's best rear ends. You're not on it, lucky you.
+      l100: He's been spinning since Tuesday. He found what he was after.
+      shiny: 'Blue flame: pure gas, keep matches away.'
+    mystouffe:
+      l50: Explorers went into the tuft. They send postcards.
+      l100: The tuft now has its own postcode.
+      shiny: Bleached tuft. She stands by her choices.
+    plegique:
+      l50: He fitted castors under his abdomen. Nobody can catch him now.
+      l100: Regional champion of downhill without brakes.
+      shiny: Chrome wheels, rims included.
+    ratonton:
+      l50: He says he fought in the war. Which one? Last Christmas dinner.
+      l100: He has 'proof' of everything in a binder. The binder is empty.
+      shiny: He shaved. Three relatives didn't recognise him.
+    grosmitoss:
+      l50: He claims a million followers. There are three, including his mum.
+      l100: He lied so hard he believed it and sued.
+      shiny: He says he was born shiny. For once it's true and nobody believes him.
+    piafsansbec:
+      l50: He eats through a straw. It's his most prized possession.
+      l100: Someone gave him a plastic beak. He wears it on Sundays.
+      shiny: Gorgeous feathers. Still staring at the beak hole.
+    taupicouze:
+      l50: He stitches people with dental floss. Clean or used, your pick.
+      l100: The nursing council sent a letter. He used it as a dressing.
+      shiny: A golden gown. Still not sterile.
+    waouff:
+      l50: He chases his own tail. His cat half refuses to take part.
+      l100: He learned to give a paw. He takes it back with your watch.
+      shiny: He purrs while barking. The neighbours moved.
+    canarchicon:
+      l50: His lawyers asked him to stop looking like you know who.
+      l100: He opened a vault to swim in his coins. Three cents. He hit his head.
+      shiny: Solid gold feathers. He tried plucking himself for the pawn shop.
+    melofoutre:
+      l50: She sings at night. The prefecture opened an acoustic inquiry.
+      l100: She released a single. Her mum listened to all of it, out of duty.
+      shiny: Pearly pink. Still sticky.
+    nidononbinaire-f:
+      l50: They repotted 200 plastic plants. None died. Total pride.
+      l100: They run a garden centre where nothing grows and everyone is happy.
+      shiny: Glitter horns, no apologies.
+    nidononbinaire-m:
+      l50: They found themselves. Behind the sofa.
+      l100: They finally attack first, after giving notice by post.
+      shiny: Rainbow spikes. Just as pointy.
+    ferosang:
+      l50: He gave blood. The nurse hadn't asked.
+      l100: He bleeds in cursive now. People order wedding invites.
+      shiny: Glitter haemoglobin.
+    macho:
+      l50: He lifted a topic once. Never again.
+      l100: His podcast runs four hours and is about his forearms.
+      shiny: Factory oiled.
+    psykonaute:
+      l50: He says he saw the true face of the universe. It was a pizza box.
+      l100: His ticket to the beyond is a return. He kept the stub.
+      shiny: His pupils glow. Ask him nothing.
+    rondonichon:
+      l50: He rolls more than he walks and calls it sport.
+      l100: He won a beauty contest. Sole entrant.
+      shiny: Champagne fur. Even more pleased with himself, which seemed impossible.
+    chetibranle:
+      l50: He has blisters on his vines.
+      l100: Invited to a conference on self-reliance. He came alone, obviously.
+      shiny: He shines in a way best left unexplained.
+    raboloss:
+      l50: He had to repeat break time.
+      l100: He has known the school monitor for four generations of monitors.
+      shiny: New trainers. Already been asked for them.
+    racaillou:
+      l50: He carved his name on the wall. With his head.
+      l100: The council tried to demolish him with the wall. He filed a petition lying down.
+      shiny: Quartz. Still holding up the wall.
+    tatacool:
+      l50: She talks about Woodstock. She was there in a puddle, next door.
+      l100: She set up a campsite for former youths by the sewer.
+      shiny: Turquoise like water that doesn't exist here.
+    dosolo:
+      l50: He buried his head in the sand. There was a can.
+      l100: He got a birthday invitation. He rereads it nightly; wrong address.
+      shiny: Superb plumage and still nobody to show it to.
+    magnubellule:
+      l50: She attracts coins and keeps them.
+      l100: Three fridges follow her against their will.
+      shiny: Collector's edition can.
+    otamere:
+      l50: He tried to lose weight. The ice shelf found it.
+      l100: The ice shelf melted on purpose.
+      shiny: White as a forgotten yoghurt.
+    pouleyta:
+      l50: He gallops while clucking. Riding schools stopped answering.
+      l100: He laid a hard-boiled egg.
+      shiny: Green-flame feathers. Barbecue certified.
+    cookieyas:
+      l50: The cookie is gaining ground. Call it an occupation.
+      l100: Chocolate chips drop from the shell. Don't eat them.
+      shiny: Double chocolate. Still out of date.
+    marginal:
+      l50: He has a hat-shaped piggy bank and a piggy-bank-shaped hat.
+      l100: He turned down a permanent circus job to stay free to busk outside it.
+      shiny: A golden diabolo. Family heirloom, he says.
+    tadsperm:
+      l50: He doubled in size. We don't want to know on what.
+      l100: Science wanted to study him. Science went home to shower.
+      shiny: Pearlescent. Do not touch.
+    amonichiasse:
+      l50: A palaeontologist identified him by smell, eyes shut.
+      l100: A hundred million years old and not one day of hygiene.
+      shiny: A fossil polished like a bathroom pebble.
+    kraputo:
+      l50: He swaps a broken helmet for a more broken one.
+      l100: Now offering weekly claw packages.
+      shiny: A golden shell, still scratched.
+    pauvreetcon:
+      l50: He tried to update. He downgraded.
+      l100: So buggy that players pay to see him.
+      shiny: High-definition polygons. Still badly assembled.
+    ptitrat:
+      l50: He flew once. He still goes on about it.
+      l100: Museums want him. He hides behind other people's display cases.
+      shiny: Amber skin, mosquito inside.
+    carreflex:
+      l50: A lorry stopped for him. The lorry is the one that folded.
+      l100: The road was redrawn around him.
+      shiny: A perfect cube, lacquer finish.
+    coksale:
+      l50: She upgraded to a filter-tip butt.
+      l100: She rents out the butt and evicts flies.
+      shiny: Wing cases shine like a stolen bonnet.
+    houlard:
+      l50: His one eye has seen things from that pole.
+      l100: The power company bills him for what he doesn't use. He won't pay for what he does.
+      shiny: Golden eye, spins backwards.
+    kaiminable:
+      l50: He bit his finger so hard he evolved out of surprise.
+      l100: The can on his tail is now a collection.
+      shiny: Apple green, matching drool.
+    glandignon:
+      l50: The bulb flowered. It also smells of sock.
+      l100: A botanist watered him. The botanist retired.
+      shiny: Golden bulb, same smell.
+    hericouille:
+      l50: He got a flame back with a lighter. Someone else's.
+      l100: He now sits on a swim ring.
+      shiny: His spines finally glow. So does his backside.
+    minidrapcon:
+      l50: He tied himself in a knot. Three days.
+      l100: He knows his name. Recently.
+      shiny: Satin sheet. Just as dim.
+    qwiflash:
+      l50: He puffed up suddenly, then dozed off.
+      l100: He swam up the gutter to the sea. The sea sent him back.
+      shiny: Neon tongue, still no reason.
+    krabbyjaccob:
+      l50: He knows the dance by heart, extras' mistakes included.
+      l100: He opened a sideways dance class. Fully booked.
+      shiny: Blue shell, flawless steps.
+    onixtamere:
+      l50: He invited everyone to dinner to discuss his qualities.
+      l100: His wedding is every Saturday. Nobody told the bride.
+      shiny: Marble. A bathroom father-in-law.
+    soporifiak:
+      l50: He slept through a fight and won it.
+      l100: The prefecture moves him by pallet truck twice a year.
+      shiny: He snores in stereo, gold finish.
+    voltamere:
+      l50: Police found 800 teaspoons at her place.
+      l100: She stole a lightning rod and is waiting to see.
+      shiny: So shiny she keeps trying to steal herself.
+    chignon:
+      l50: No fights on rainy days, for the volume.
+      l100: His hairpins are numbered. One is missing, don't mention it.
+      shiny: Platinum highlights, not a hair moves.
+    dentlait:
+      l50: The tooth wobbles. The whole family is on alert.
+      l100: The tooth fell out. He made it a pendant and bites with that.
+      shiny: A gold tooth. Finally an investment.
+    huithuit:
+      l50: He told 88 egg jokes. None were boiled.
+      l100: He lay on his side and now thinks he's infinity.
+      shiny: Gold-plated eights. He counts double.
+    kistlee:
+      l50: He sits on his cyst to watch his own fights.
+      l100: A doctor wanted it off. The cyst refused.
+      shiny: Pearly cyst. Nobody asked.
+    languedepute:
+      l50: He tripped on his tongue while slagging off a rug.
+      l100: He is slagging you off while you read this.
+      shiny: Golden tongue, same gossip.
+    lecocu:
+      l50: He asked for an explanation. He was asked to hold the door.
+      l100: He understood everything and chose the barbecue.
+      shiny: He's radiant. His wife came back for a look.
+    rhinofaringite:
+      l50: He blows his nose in fitted sheets.
+      l100: His last sneeze opened a quarry. The council is grateful.
+      shiny: Iridescent snot.
+    smongol:
+      l50: He stared into the void so long the void looked away.
+      l100: He had an idea. It was put under glass.
+      shiny: His mist smells of chemical strawberry.
+    hypotrompe:
+      l50: He set off south. Found heading east, delighted.
+      l100: He has a map. He's held it upside down for years.
+      shiny: Copper snout, same sense of direction.
+    kandurex:
+      l50: He read the instructions for the first time.
+      l100: He runs safety workshops with far too many made-up anecdotes.
+      shiny: Gold wrapper, limited edition of himself.
+    poissaucisse:
+      l50: He has dogs as bodyguards and doesn't trust them.
+      l100: A butcher offered him work. He took 'work' badly.
+      shiny: Beechwood smoked.
+    strabisme:
+      l50: Aims left to hit right. Works one time in three.
+      l100: Reads two papers at once and retains neither.
+      shiny: Each eye glows a different colour.
+    elektektonik:
+      l50: He tried a new move. The neighbourhood tripped.
+      l100: He won't admit it's out of fashion. Neither will the meters.
+      shiny: Glow-in-the-dark fringe, very 2008.
+    insinerateur:
+      l50: He 'lit the barbecue'. There was no barbecue.
+      l100: Firefighters have him on their dartboard.
+      shiny: White-hot blades.
+    lipposucsion:
+      l50: He sued the surgeon, who was the butcher's intern.
+      l100: He still kisses. Wear a scarf.
+      shiny: His frosty skin glitters. Fine from a distance.
+    m-ventriloque:
+      l50: His hand got an agent.
+      l100: The hand tours solo. He runs the box office.
+      shiny: The hand wears a ring.
+    lokhlash:
+      l50: He lost a rap battle to a buoy.
+      l100: His album 'Ice Floe Flow' sold one copy, to him.
+      shiny: Gold chain and matching teeth.
+    magmaretfred:
+      l50: Fred still hasn't shown. Magmar saves his slice.
+      l100: The duo turns twenty. One cake, two candles, one present.
+      shiny: Pink flames for the anniversary.
+    scarapute:
+      l50: He has a loyalty card at the campsite.
+      l100: Campers call him 'the regular'.
+      shiny: Varnished shell, very visible on tent canvas.
+    taurus:
+      l50: He worked out his own perimeter and took offence.
+      l100: He teaches geometry by charging the board.
+      shiny: Polished corners, check your hair before impact.
+    artichaud:
+      l50: He sweats ice cubes.
+      l100: Legend says he has a heart. You have to remove a lot of leaves.
+      shiny: Golden frost, premium sweat.
+    bulgrosboule:
+      l50: An eclipse was reported. It was him turning round.
+      l100: Two villages live in his shadow and pay rent.
+      shiny: The moon, in broad daylight.
+    carapouffe:
+      l50: She tried standing up. She judged the experience sufficient.
+      l100: She has a built-in cup holder.
+      shiny: Velvet shell. No getting up from it.
+    electhordu:
+      l50: He powered the rave alone for three days.
+      l100: The grid operator lists him as an undeclared power station.
+      shiny: He trips the fuses in gold.
+    accrocrack:
+      l50: He sells his own scales to afford his own scales.
+      l100: One lucid minute a year. He spends it apologising.
+      shiny: He shines, and he's already trying to flog it.
+    aerobite:
+      l50: He hovers over weddings. Nobody invited him.
+      l100: Air traffic control warns pilots.
+      shiny: Stained-glass wings, same subject.
+    alakalbar:
+      l50: He lectures at the kebab shop. The owner cuts the sound.
+      l100: He predicted his own beard.
+      shiny: Silver spoons stolen from a Voltamère.
+    alligastro:
+      l50: He said a word. It was 'more'.
+      l100: The brewery sends him a Christmas card.
+      shiny: Amber glints. That's the beer.
+    amonitrace:
+      l50: The trail follows you home.
+      l100: He has signed every street in town.
+      shiny: The trail sparkles. Still a trail.
+    barbe-bizarre:
+      l50: Birds nest in his beard and pay in seeds.
+      l100: His beard got the vote.
+      shiny: Premium henna.
+    barbok:
+      l50: He has one comb. He never lends it.
+      l100: He judges passing beards quietly, then loudly.
+      shiny: A silver boss beard.
+    beuleef:
+      l50: She complained about evolving for the whole evolution.
+      l100: She wrote to the mayor about slugs. The slugs replied.
+      shiny: A new scarf. It itches.
+    boustiflemme:
+      l50: It took him a week to finish a yawn.
+      l100: Elected union rep without standing or turning up.
+      shiny: Satin pyjamas.
+    carabifle:
+      l50: He slaps people and blames mosquitoes.
+      l100: His shell is certified as a three-seater sofa.
+      shiny: 'A golden slap: same pain, more prestige.'
+    chrysachier:
+      l50: Waiting to hatch so long that people lean on her.
+      l100: She finally stirred. False alarm, wind.
+      shiny: Lacquered cocoon. Inside, who knows.
+    coconnul:
+      l50: He tried extending his shell with sticky tape.
+      l100: His ego got planning permission.
+      shiny: Pearly shell, still too small.
+    coksnif:
+      l50: She lost the key to her bumbag, and an arm looking for it.
+      l100: She sleeps standing, all four arms tapping.
+      shiny: Patent leather bumbag.
+    coloscopie:
+      l50: He examines opponents without an appointment.
+      l100: Health insurance won't cover him.
+      shiny: Golden gloves. Not reassuring.
+    coxymort:
+      l50: His correction-fluid tattoos flake in the rain.
+      l100: He survived 14 bug bombs and keeps them as trophies.
+      shiny: Glitter spots.
+    croconaze:
+      l50: His mum wants the jacket back.
+      l100: He rules the supermarket car park, row C only.
+      shiny: Golden plastic teeth.
+    crustabridou:
+      l50: The shell snaps by itself at the word 'drinks'.
+      l100: Stuck in a beer-garden fridge all summer. Best memory ever.
+      shiny: Pearl included. Smells of rancid butter.
+    dartagnan:
+      l50: He challenged a tube of mosquito cream to a duel.
+      l100: He says there were four of them. The other three changed numbers.
+      shiny: Golden plume, gala sting.
+    dopluspersonne:
+      l50: His second head sometimes comes back for its things.
+      l100: He threw a birthday party. He didn't go.
+      shiny: Gorgeous, and nobody to say so.
+    draco-con:
+      l50: He burned his house down picking his nose.
+      l100: People flee. He takes it for respect.
+      shiny: Ruby scales, original brain.
+    drapcoloscopie:
+      l50: He searches bags at the entrance to nowhere.
+      l100: The medical school has banned him from the premises.
+      shiny: Ironed sheet. A first.
+    drapcon:
+      l50: He got caught in his own hem.
+      l100: A care home ordered him by mistake.
+      shiny: Egyptian cotton, ideas from nowhere.
+    ectroudbal:
+      l50: He knows every racing tip since 1987, all losers.
+      l100: The bar owner gives him a tab.
+      shiny: He haunts the back toilet in gold.
+    electrobeauf:
+      l50: He threw a 'foam party' with a fire extinguisher.
+      l100: Booked for every wedding in the county, against the couples' wishes.
+      shiny: Chrome decks, same playlist.
+    empifouette:
+      l50: Perfumers have her on a blacklist.
+      l100: One drop empties a lift for a year.
+      shiny: Prestige edition bottle.
+    feunouille:
+      l50: He auditioned as a legendary. They'll call. They won't.
+      l100: He signs autographs for people handing him the bill.
+      shiny: 'Golden fur: he believes it even harder.'
+    flaclodoss:
+      l50: He found a second box and calls it an extension.
+      l100: He knows every bin collection time.
+      shiny: Down sleeping bag, found, not stolen, for once.
+    floripute:
+      l50: She sells purifying tea made of herself.
+      l100: A cult adopted her, then un-adopted her over the smell.
+      shiny: Pearly petals, candle still overpriced.
+    galopard:
+      l50: He bet on himself and lost.
+      l100: He has a reserved spot outside the bookie's, with a bowl.
+      shiny: Golden mane, pub breath.
+    gravaglaire:
+      l50: He rolled down the hill on purpose, twice.
+      l100: A building firm rents his back.
+      shiny: Polished granite, matching phlegm.
+    grochichon:
+      l50: His hammock touched the floor and he didn't notice.
+      l100: His smoke is an amber weather warning.
+      shiny: Candy-pink smoke.
+    grosseflemme:
+      l50: He meant to turn over in March. Now scheduled for autumn.
+      l100: Moss grew on him, then a small chalet.
+      shiny: A geode. He won't go and look either.
+    grossetarte:
+      l50: She has a subscription to the pool vending machine.
+      l100: Surfers use the wave when she gets in.
+      shiny: Rainbow icing.
+    grostadsperm:
+      l50: He absorbed a scooter without noticing.
+      l100: He now has an upstairs.
+      shiny: Large-format pearlescent. Run.
+    heriplouf:
+      l50: His buckets rusted, so did his tantrums.
+      l100: Hired as a volunteer firefighter, then thanked.
+      shiny: Brass buckets, suspicious contents.
+    heristrash:
+      l50: He rummaged through his own bin by reflex.
+      l100: King of the recycling bin, refuses to sort.
+      shiny: Teal flames, luxury egg smell.
+    hosoltueur:
+      l50: He talks to his bone at night.
+      l100: He put the bone down once and burst into tears.
+      shiny: The bone is ivory... ivory-coloured plastic.
+    hyporuisseau:
+      l50: He crossed a big puddle and made a documentary.
+      l100: He wears a life jacket in the bath.
+      shiny: Opal scales, matching ring.
+    hypsedentaire:
+      l50: He hypnotised himself with the remote.
+      l100: The delivery driver has a spare key.
+      shiny: Gold velvet sofa.
+    kadavrebras:
+      l50: He reads your mind and finds it disappointing.
+      l100: He bends spoons for fun, not art.
+      shiny: Gilded silver spoons.
+    kaputrak:
+      l50: He is sure his blades are plotting.
+      l100: He pressed charges against his shadow.
+      shiny: Regilded blades, paranoia intact.
+    krabbolosse:
+      l50: He prayed so hard he flattened the altar.
+      l100: The parish saves him the back flagstone.
+      shiny: Golden claw, devout clumsiness.
+    lamantinedu38:
+      l50: She landed another triple axel. The building is closed for repairs.
+      l100: Grenoble gave her a plaque, then took it back.
+      shiny: Original 1994 sequins.
+    leviaraison:
+      l50: He was wrong once. He flattened the witness.
+      l100: He comments under every video in capitals.
+      shiny: Red scales, gleaming bad faith.
+    macintosh:
+      l50: He no longer fits through doors and blames the doors.
+      l100: He needs two bus seats for one arm.
+      shiny: All-over matte caramel tan.
+    magnementon:
+      l50: They argue over who is in the middle.
+      l100: They voted. Two to one. The loser sulks downwards.
+      shiny: Three matching collector cans.
+    masschopeur:
+      l50: Four arms and still nobody to hug.
+      l100: He flexes in his sleep. The bed springs resigned.
+      shiny: He oiled himself in gold.
+    meladolphe:
+      l50: She sings off key with total confidence.
+      l100: A choir paid her to stop.
+      shiny: A golden voice, literally, nothing else.
+    moisanium:
+      l50: Her spores made a tax inspector laugh.
+      l100: The whole forest is under her spell, giggling at 4 a.m.
+      shiny: Vintage cellar mould, iridescent.
+    nidodragqueen:
+      l50: Her eyeliner has won more fights than her fangs.
+      l100: The council gave her the rhinestone keys to the arena.
+      shiny: A gold crown, obviously.
+    nidoqueer:
+      l50: They led the parade and nobody dared overtake.
+      l100: They founded a house and adopted twelve strays.
+      shiny: Holographic armour.
+    nidoschneck:
+      l50: They talked without breathing for an entire journey.
+      l100: Someone handed them a megaphone. Collective mistake.
+      shiny: Neon pink, full volume.
+    nidoteub:
+      l50: He broke a chair sitting down carefully.
+      l100: He cries at romcoms and stings whoever saw.
+      shiny: Brass spikes.
+    noadcajou:
+      l50: He charges for the nibbles.
+      l100: A biscuit brand is suing for competition.
+      shiny: Honey-roasted.
+    noctedard:
+      l50: He counts sheep and insults them.
+      l100: He spends all night saying he's off to bed.
+      shiny: Silver feathers, original eye bags.
+    nosferasta:
+      l50: His dreads have their own climate.
+      l100: High so long he has his own time zone.
+      shiny: Green, gold, red, and glitter.
+    orchibre:
+      l50: Bees refuse the contract.
+      l100: The botanical garden shows him behind a curtain.
+      shiny: Pearly stem. Eyes averted.
+    papysucon:
+      l50: He tells light bulbs about his youth.
+      l100: 'He has sucked everything: soup, straws, the family savings.'
+      shiny: Gold dentures.
+    parasecte:
+      l50: The fungus opened a bank account in his name.
+      l100: He sends messages at night. They start with 'we'.
+      shiny: Glowing cap. The message is clearer.
+    perchiste:
+      l50: The boom mic shows up in all his films.
+      l100: He won an award for best background noise.
+      shiny: Gold carbon boom.
+    poissomerguez:
+      l50: Banned during droughts.
+      l100: Invited to every village fête, grill side.
+      shiny: Quality assured.
+    pyrolise:
+      l50: He calls it 'cleaning the oven'.
+      l100: Insurers know his first name and weep.
+      shiny: Mauve smoke.
+    qwiflouch:
+      l50: A child took him for a balloon. Once.
+      l100: He has his own safety perimeter.
+      shiny: Chrome spikes.
+    rafflamby:
+      l50: Someone tried to unmould her. Nobody survived the caramel.
+      l100: She wobbles when a lorry passes, and so does the district.
+      shiny: Golden sauce.
+    raichiotte:
+      l50: He blew the fuses by flushing.
+      l100: He makes enough power for a festival's toilets.
+      shiny: Dazzling porcelain white.
+    rapasdepisse:
+      l50: He found an umbrella and uses it from underneath.
+      l100: The town statues recognise him.
+      shiny: Dry plumage for the first time.
+    raptorincel:
+      l50: He wrote 400 pages on why nobody likes him.
+      l100: He refuses a hug on principle, then complains on a forum.
+      shiny: Polished scales. Same personality.
+    ratartine:
+      l50: He has a crust and he's keeping it.
+      l100: Put on an election list by mistake. He got 4%.
+      shiny: Salted butter.
+    rhinoplastie:
+      l50: He went back to the same surgeon with the same confidence.
+      l100: He now has three noses, two of them spares.
+      shiny: Gold horn, last touch-up, promise.
+    ricardnin:
+      l50: He explains cooking to the cook.
+      l100: The barbecue won't light without him, or go out.
+      shiny: Anniversary cap no. 51.
+    roux-pignolage:
+      l50: He swapped the guitar for an even lonelier hobby.
+      l100: People shake his wing from a distance.
+      shiny: Copper feathers, wiped down.
+    roux-scoop:
+      l50: He photographed the mayor with his finger over the lens.
+      l100: One scoop a day. None true, all reprinted.
+      shiny: Gold flash, press card drawn in marker.
+    salmoneli:
+      l50: Three restaurants closed as he passed.
+      l100: Health inspectors use him as a screensaver.
+      shiny: Fresh today, for once. No.
+    smongogol:
+      l50: He breathes his own cloud and congratulates himself.
+      l100: He is standing for everything.
+      shiny: Glitter cloud.
+    sperectum:
+      l50: He remembers his birth and would rather not discuss it.
+      l100: He's a family dinner classic.
+      shiny: Premium air freshener.
+    stabiscarosse:
+      l50: He says 'the swell' about his hot tub.
+      l100: He teaches surfing from the beach without going in.
+      shiny: Varnished teak board.
+    tatacruelle:
+      l50: She pinches cheeks with 80 tentacles.
+      l100: Her Christmas money is threats in an envelope.
+      shiny: Pearly lipstick.
+    tord-turc:
+      l50: It took him a year to turn round.
+      l100: People sit on him at bus stops.
+      shiny: Hammered copper shell.
+    triopikouze:
+      l50: The three heads blame each other before the judge.
+      l100: They reopened a practice in a cellar. No appointment, no degree.
+      shiny: Starched coats, golden syringes.
+    tuberculi:
+      l50: He coughed and the village got power.
+      l100: His fit is certified as a high-voltage line.
+      shiny: Luxury blue sparks.
+    vieux-blaireau:
+      l50: He says it was better before, about the same corner.
+      l100: The council listed him as heritage, to avoid moving him.
+      shiny: Silver elder's fur.
+    mairiousse:
+      l50: He opened a puddle.
+      l100: Seventh term unopposed, they all drowned.
+      shiny: New sash, paid from the party fund.
+    mewteub:
+      l50: He crashed mid-fight and rebooted in safe mode.
+      l100: Televisions switch on when he dreams.
+      shiny: Gold-plated HDMI.
+    salamiches:
+      l50: Attempt 28 worked. For one second.
+      l100: He put his flame on child lock and lost the code.
+      shiny: Gold-plated lighter flame.
+    sulfusouris:
+      l50: He reheats leftovers by looking at them.
+      l100: His original microwave is in a museum. He goes back to sleep in it.
+      shiny: He goes 'ding' in gold.
+    wem:
+      l50: His loading bar is at 3%.
+      l100: He finished downloading. Nothing changed.
+      shiny: A limited edition of a useless file.
+    zebrapoisbleu:
+      l50: He grew one more spot. Experts have convened.
+      l100: Seen at noon. Nobody believed the witness.
+      shiny: Golden spots. Not even the witness believes it.
 layouts:
   NotFound:
     not-found: Page not found

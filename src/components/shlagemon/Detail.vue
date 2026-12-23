@@ -154,6 +154,7 @@ function toggleUltra() {
           <p class="rounded-xl bg-gray-100 p-3 text-sm text-gray-600 italic dark:bg-white/5 dark:text-gray-300">
             {{ t(mon.base.description) }}
           </p>
+          <ShlagemonDetailStory :mon="mon" />
         </div>
       </div>
       <div class="tiny-scrollbar flex flex-col gap-3 overflow-y-auto p-4">
@@ -247,6 +248,7 @@ function toggleUltra() {
           <p class="rounded-xl bg-gray-100 p-3 text-sm text-gray-600 italic dark:bg-white/5 dark:text-gray-300">
             {{ t(mon.base.description) }}
           </p>
+          <ShlagemonDetailStory :mon="mon" />
         </section>
       </div>
       <div class="flex shrink-0 justify-center gap-1.5 pt-1" aria-hidden="true">
