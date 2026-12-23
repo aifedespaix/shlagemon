@@ -1,5 +1,6 @@
 import type { SlipScore, SlipScoreMode } from '~/utils/slipRoadScore'
 import { Howler } from 'howler'
+import { keepAudioAwake } from '~/utils/audioAwake'
 import { createSlipScore } from '~/utils/slipRoadScore'
 
 /**
@@ -12,6 +13,7 @@ export function useSlipRoadScore() {
   const audio = useAudioStore()
   let score: SlipScore | null = null
   let ownCtx: AudioContext | null = null
+  let release: (() => void) | null = null
   let paused = false
 
   function start() {
@@ -28,6 +30,7 @@ export function useSlipRoadScore() {
       destination = ctx.destination
     }
     ctx.resume().catch(() => {})
+    release = keepAudioAwake()
     audio.pauseMusic()
     paused = true
     score = createSlipScore(ctx, destination, () => audio.musicVolume)
@@ -36,6 +39,8 @@ export function useSlipRoadScore() {
   function stop(fade = 1.5) {
     score?.stop(fade)
     score = null
+    release?.()
+    release = null
     if (paused) {
       paused = false
       setTimeout(() => audio.resumeMusic(), fade * 1000)

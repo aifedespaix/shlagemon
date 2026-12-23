@@ -26,6 +26,12 @@
 .anomaly-stage.shaking {
   animation: anomaly-shake 0.45s;
 }
+/* En pause, chaque image reste où elle est. */
+.anomaly-stage.is-paused .anomaly-scene *,
+.anomaly-stage.is-paused .anomaly-scene *::before,
+.anomaly-stage.is-paused .anomaly-scene *::after {
+  animation-play-state: paused !important;
+}
 .anomaly-scene {
   position: absolute;
   inset: 0;

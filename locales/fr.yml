@@ -5310,7 +5310,7 @@ components:
       firstFight: Premier combat ▸
       go: Compris
       quit: Fermer
-      next: Scène suivante ▸
+      next: Scène suivante
       whoMerdant: Professeur Merdant
       capture:
         dex: Shlagédex
@@ -5428,12 +5428,11 @@ components:
         rest: Repose-toi bien, Professeur.
         badge: ANOMALIE ACTIVE
       skip:
-        s0: Passer ▸▸
-        s1: Non.
-        s2: NON.
-        s3: C'EST UN COMPLOT
-        s4: ON NE PEUT PLUS RIEN PASSER
-        s5: bon, d'accord, je boude
+        button: Passer la cinématique
+        question: Passer la cinématique ?
+        why: Merdant a répété toute la nuit. Tu pourras la revoir avec le bouton virus, en haut du jeu.
+        stay: Continuer à regarder
+        leave: Passer
   resthome:
     TiredRow:
       level: Niv. {lvl}
