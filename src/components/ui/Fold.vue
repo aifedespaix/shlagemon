@@ -25,9 +25,7 @@ defineProps<{ open: boolean }>()
   grid-template-rows: 1fr;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ui-fold {
-    transition: none;
-  }
+html.reduce-motion .ui-fold {
+  transition: none;
 }
 </style>

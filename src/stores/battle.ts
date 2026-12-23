@@ -48,6 +48,9 @@ export const useBattleStore = defineStore('battle', () => {
    */
   const captureBusy = ref(false)
 
+  /** Ennemi que le Croa de l'espace veut capturer : les coups du joueur le laissent à 1 PV au lieu de le mettre K.O. */
+  const sparedId = ref<string | null>(null)
+
   /** Se résout quand aucune capture n'est en cours (tout de suite si c'est déjà le cas). */
   function waitCaptureIdle(): Promise<void> {
     if (!captureBusy.value)
@@ -168,6 +171,9 @@ export const useBattleStore = defineStore('battle', () => {
       }
     }
 
+    if (defender.id === sparedId.value)
+      finalDamage = Math.max(0, Math.min(finalDamage, defender.hpCurrent - 1))
+
     defender.hpCurrent = Math.max(0, defender.hpCurrent - finalDamage)
     return { ...result, damage: finalDamage }
   }
@@ -192,7 +198,10 @@ export const useBattleStore = defineStore('battle', () => {
     const scaledDamage = damageMultiplier !== 1
       ? Math.max(0, Math.round(baseDamage * damageMultiplier))
       : baseDamage
-    const damage = Math.min(scaledDamage, defender.hpCurrent)
+    const floor = defender.id === sparedId.value
+      ? 1
+      : 0
+    const damage = Math.max(0, Math.min(scaledDamage, defender.hpCurrent - floor))
     defender.hpCurrent -= damage
 
     return {
@@ -209,6 +218,7 @@ export const useBattleStore = defineStore('battle', () => {
     stopLoop,
     stopBattle,
     captureBusy,
+    sparedId,
     waitCaptureIdle,
   }
 })

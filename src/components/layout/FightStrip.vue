@@ -235,10 +235,8 @@ const dragStyle = computed(() => swipe.dragging.value
     opacity: 0.35;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .is-danger::after {
-    animation: none;
-  }
+html.reduce-motion .is-danger::after {
+  animation: none;
 }
 </style>
 

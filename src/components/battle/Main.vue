@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type'
 import { storeToRefs } from 'pinia'
-import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY } from '~/constants/progression'
 import { zoneGuests } from '~/data/anomalyGuests'
 import { allShlagemons } from '~/data/shlagemons'
 import { useWildLevelStore } from '~/stores/wildLevel'
@@ -13,7 +12,7 @@ import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
-import { ULTRA_STAT_MULTIPLIER, ultraChance } from '~/utils/ultra'
+import { makeUltra, ultraChance } from '~/utils/ultra'
 
 const ui = useUIStore()
 const dex = useShlagedexStore()
@@ -89,16 +88,7 @@ function createEnemy(): DexShlagemon | null {
   const ultraRoll = ultraChance(resistance.ultraSteps) * resistance.ultraFactor * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
   if (anomaly.active && Math.random() < ultraRoll) {
     // Ultra shiny : mini-boss 200/200, un tiers plus costaud, capturable à la Master seulement.
-    created.isUltra = true
-    created.lvl = ANOMALY_MAX_LEVEL
-    created.rarity = ANOMALY_MAX_RARITY
-    created.rarityFollowsLevel = false
-    applyStats(created)
-    applyCurrentStats(created)
-    created.hp = Math.round(created.hp * ULTRA_STAT_MULTIPLIER)
-    created.attack = Math.round(created.attack * ULTRA_STAT_MULTIPLIER)
-    created.defense = Math.round(created.defense * ULTRA_STAT_MULTIPLIER)
-    created.hpCurrent = created.hp
+    makeUltra(created)
     ultraShinySfx()
     return created
   }

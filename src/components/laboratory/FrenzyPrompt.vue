@@ -129,25 +129,21 @@ const above = computed(() => !props.touch && anchor.value.y > 60)
   }
 }
 /* Le geste : on enfonce, et on RESTE enfoncé (longue tenue avant de remonter). */
-@media (prefers-reduced-motion: no-preference) {
-  .ring-in {
-    animation: ring-in 1.6s ease-out infinite;
-  }
-  .ring-late {
-    animation-delay: 0.8s;
-  }
-  .hand {
-    animation: press 1.6s ease-in-out infinite;
-  }
-  .print,
-  .button {
-    animation: light 1.6s ease-in-out infinite;
-  }
+.ring-in {
+  animation: ring-in 1.6s ease-out infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ring-late {
-    display: none;
-  }
+.ring-late {
+  animation-delay: 0.8s;
+}
+.hand {
+  animation: press 1.6s ease-in-out infinite;
+}
+.print,
+.button {
+  animation: light 1.6s ease-in-out infinite;
+}
+html.reduce-motion .ring-late {
+  display: none;
 }
 @keyframes ring-in {
   from {

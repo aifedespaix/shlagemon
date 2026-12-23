@@ -15,6 +15,7 @@ import { applySave, importSave } from '~/utils/save-code'
 
 /** === Composables & i18n ============================================== */
 const { t } = useI18n()
+const isNativeApp = __NATIVE_APP__
 const { formatDuration } = useFormatDuration()
 const { copy } = useClipboard() // optional; used for small UX touch (copy error)
 usePageHead({
@@ -300,7 +301,7 @@ function onDropzoneKeydown(e: KeyboardEvent) {
       <input
         ref="fileInputRef"
         type="file"
-        accept=".shlag"
+        :accept="isNativeApp ? undefined : '.shlag'"
         class="hidden"
         :aria-label="t('pages.save.ImportPage.select')"
         @change="onFileChange"

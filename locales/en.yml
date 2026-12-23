@@ -1746,6 +1746,7 @@ components:
       combo:
         label: ×{count}
         bonus: Combo · ShlagPur ×{multiplier}
+      ultraSignal: 'ULTRA signal detected: an ultra shiny! Master Shlagéball required.'
       shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
       finaleReward: 'Final boss defeated: a legendary box awaits!'
       hub: Lab home
@@ -2464,6 +2465,21 @@ components:
         off: Turn gestures off
       later: Not now
       never: No thanks
+    ReducedMotionPrompt:
+      title: Turn animations on?
+      text: Your device asks for reduced motion, so the game has turned animations off. Shlagémon feels much more alive with them.
+      hint: This setting often comes from the system without you knowing (visual effects disabled, battery saver). You can change your mind in Settings, under Display.
+      enable: Turn animations on
+      keep: Keep animations reduced
+    ApkUpdateRow:
+      label: Android app, version {version}
+      idle: Check whether a new version is available.
+      checking: Checking…
+      upToDate: You are up to date.
+      available: Version {version} is available.
+      error: Could not check right now.
+      download: Download
+      check: Check
   shlagemon:
     Detail:
       equipItemTitle: Equip an item
@@ -2714,6 +2730,16 @@ components:
       busy: Busy
       odorElixir: 'Odor Elixir: its rarity follows its level'
       odorElixirLabel: Odor Elixir
+      newTip: 'New: open its sheet to clear it'
+      legendaryTip: Legendary (rarity 100 or more)
+      off:
+        principal: 'Active: tick its box to send it into battle'
+        new: 'New: after a capture or an evolution, until you open its sheet'
+        multi: 'Multi-EXP: not sharing XP right now'
+        legend: 'Legendary: from rarity 100'
+        fav: 'Favorite: not yet (star on hover, or swipe the row)'
+        tired: 'Exhausted: when its fatigue is full'
+        odor: 'Odor Elixir: not used (its rarity would follow its level)'
       exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
       away:
         expedition: On expedition
@@ -5947,6 +5973,21 @@ components:
       drunk: Drunk
       sickShort: Sick
       fights: '{n} fight | {n} fights'
+  apk:
+    HomeButton:
+      download: Download the Android app
+      title: Android app
+      update: Update the app
+      updateHelp: A new version is available. Download it and open the file, it replaces the old one and your game is kept.
+      intro: A real app, no Play Store, that works offline. Android only.
+      stepSave: The app cannot see the game saved in your browser. Copy your save first.
+      copy: Copy my save
+      copied: Save copied
+      stepDownload: Download the file with the button below.
+      stepInstall: Open it. If Android asks, allow your browser to install apps.
+      stepImport: In the app, open Settings, then Data, "Paste a code" and load your save.
+      file: Download the APK
+      size: ({size} MB)
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

@@ -71,10 +71,8 @@ defineProps<{
     0 0 0 3px #ffe27a66,
     0 0 14px 2px #ffd34d99;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .seat-active .ring {
-    animation: seat-pulse 1.2s ease-in-out infinite;
-  }
+.seat-active .ring {
+  animation: seat-pulse 1.2s ease-in-out infinite;
 }
 @keyframes seat-pulse {
   50% {
@@ -145,13 +143,11 @@ defineProps<{
   color: #2b2100;
   z-index: 2;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .seat-winner .ring {
-    animation: winner-pop 0.7s ease-out;
-  }
-  .win-pop {
-    animation: win-rise 1.4s ease-out;
-  }
+.seat-winner .ring {
+  animation: winner-pop 0.7s ease-out;
+}
+.win-pop {
+  animation: win-rise 1.4s ease-out;
 }
 @keyframes winner-pop {
   0% {

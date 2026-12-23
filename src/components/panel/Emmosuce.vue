@@ -447,10 +447,8 @@ function createIntro(next: () => void): DialogNode[] {
 .tabs button.fresh {
   box-shadow: inset 0 0 0 2px #ffd23f;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .new-dot {
-    animation: news-bounce 1.6s ease-in-out infinite;
-  }
+.new-dot {
+  animation: news-bounce 1.6s ease-in-out infinite;
 }
 @keyframes news-bounce {
   0%,

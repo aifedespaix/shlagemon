@@ -2,6 +2,7 @@
 import type { Locale } from '~/constants/locales'
 import { storeToRefs } from 'pinia'
 import { availableLocales } from '~/constants/locales'
+import ApkUpdateRow from './ApkUpdateRow.vue'
 import MotionSettings from './MotionSettings.vue'
 import SettingsGroup from './SettingsGroup.vue'
 import SettingsSegmented from './SettingsSegmented.vue'
@@ -9,6 +10,7 @@ import SettingsToggle from './SettingsToggle.vue'
 import UpdateRow from './UpdateRow.vue'
 
 const { t, locale } = useI18n()
+const isNativeApp = __NATIVE_APP__
 const router = useRouter()
 const { switchLang } = useLangSwitch()
 const { showVillagesOnMap } = storeToRefs(useInterfaceStore())
@@ -63,7 +65,8 @@ async function changeLanguage(value: string) {
     </SettingsGroup>
     <MotionSettings />
     <SettingsGroup :title="t('components.settings.UpdateRow.label')">
-      <UpdateRow />
+      <ApkUpdateRow v-if="isNativeApp" />
+      <UpdateRow v-else />
     </SettingsGroup>
   </div>
 </template>

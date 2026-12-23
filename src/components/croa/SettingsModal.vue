@@ -455,10 +455,8 @@ const summary = computed(() => {
   font-size: 0.75rem;
   opacity: 0.7;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero.is-on .hero-orb::after {
-    animation: none;
-  }
+html.reduce-motion .hero.is-on .hero-orb::after {
+  animation: none;
 }
 </style>
 

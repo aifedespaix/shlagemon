@@ -7,6 +7,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
 import { isLowPowerDevice } from '~/utils/lowPower'
+import { isMotionReduced } from '~/utils/motion'
 import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
 import { createGatling, planBurst } from './laboratoryGatling'
 import { MOTHER_LIFE, motherPose } from './laboratoryMother'
@@ -1289,20 +1290,6 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     startEvent(kind, variant)
   }
 
-  const prefersReducedMotionQuery = typeof window !== 'undefined' && 'matchMedia' in window
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : null
-  let motionAnimationsEnabled = !prefersReducedMotionQuery?.matches
-  if (prefersReducedMotionQuery) {
-    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
-      motionAnimationsEnabled = !event.matches
-    }
-    prefersReducedMotionQuery.addEventListener('change', handleMotionPreferenceChange)
-    cleanupCallbacks.push(() => {
-      prefersReducedMotionQuery.removeEventListener('change', handleMotionPreferenceChange)
-    })
-  }
-
   // Explosion : boule de feu irrégulière, onde de choc, éclats de roche qui tournoient et étincelles.
   const fireCanvas = document.createElement('canvas')
   fireCanvas.width = 128
@@ -1367,7 +1354,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   })
 
   function spawnExplosion(position: THREE.Vector3, type: AsteroidType, size: number, mix: ExplosionMix = {}) {
-    if (!motionAnimationsEnabled)
+    if (isMotionReduced())
       return
     // Beaucoup d'explosions à la fois : les suivantes gardent la boule de feu mais moins d'éclats.
     const detail = activeExplosions >= RICH_EXPLOSION_LIMIT
@@ -1541,7 +1528,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       return
     }
     const cleared = !!squadron && squadron.downed === squadron.total
-    if (!motionAnimationsEnabled) {
+    if (isMotionReduced()) {
       spawnLootBurst(group.position.clone(), cleared ? 7 : 2)
       removeShip(body)
       return
@@ -1799,7 +1786,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   /** Détruit un astéroïde : anime sa mort selon l'arme, puis le renvoie au loin. */
   function killPlanet(body: PlanetBody, cause: DeathCause, sizeFactor = 1): DeathStyle {
     const style = pickDeathStyle(cause, body.type)
-    if (motionAnimationsEnabled)
+    if (!isMotionReduced())
       deaths?.play(body, style, sizeFactor)
     randomizePlanet(body, false)
     return style
@@ -2130,7 +2117,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     adaptQuality(delta)
 
     // Pilotage : le vaisseau glisse et s'incline vers la visée (très atténué si les animations sont réduites).
-    const pilot = motionAnimationsEnabled ? 1 : 0.25
+    const pilot = !isMotionReduced()
+      ? 1
+      : 0.25
     const follow = Math.min(1, delta * 3)
     ship.x += (aimNdc.x - ship.x) * follow
     ship.y += (aimNdc.y - ship.y) * follow
@@ -2138,12 +2127,16 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     camera.position.y = cameraBasePosition.y + Math.sin(elapsed * 0.31) * 0.5 + ship.y * 7 * pilot
     if (shakeLeft > 0) {
       shakeLeft = Math.max(0, shakeLeft - delta)
-      const strength = shakePower * Math.min(1, shakeLeft / 0.6) * (motionAnimationsEnabled ? 1 : 0.2)
+      const strength = shakePower * Math.min(1, shakeLeft / 0.6) * (!isMotionReduced()
+        ? 1
+        : 0.2)
       camera.position.x += (Math.random() - 0.5) * strength
       camera.position.y += (Math.random() - 0.5) * strength
     }
     flashLevel = Math.max(0, flashLevel - delta * 1.6)
-    ;(flashPlane.material as THREE.MeshBasicMaterial).opacity = flashLevel * (motionAnimationsEnabled ? 0.9 : 0.25)
+    ;(flashPlane.material as THREE.MeshBasicMaterial).opacity = flashLevel * (!isMotionReduced()
+      ? 0.9
+      : 0.25)
     camera.lookAt(...pilotLookTarget(camera.position, ship, pilot))
     camera.rotateZ((-(aimNdc.x - ship.x) * 0.25 - ship.x * 0.08) * pilot)
     camera.updateMatrixWorld()
@@ -2980,7 +2973,9 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     group.add(wave)
 
     let age = 0
-    const duration = motionAnimationsEnabled ? 1.8 : 0.6
+    const duration = !isMotionReduced()
+      ? 1.8
+      : 0.6
     fxList.push({
       update(delta) {
         age += delta

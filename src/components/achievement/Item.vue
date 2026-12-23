@@ -105,10 +105,8 @@ const showProgress = computed(() => !props.achievement.achieved && progress.valu
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ach-item.is-focus {
-    animation: none;
-    box-shadow: 0 0 0 2px rgb(var(--brand-solid));
-  }
+html.reduce-motion .ach-item.is-focus {
+  animation: none;
+  box-shadow: 0 0 0 2px rgb(var(--brand-solid));
 }
 </style>

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { toast } from '~/modules/toast'
+import { shareSaveFile } from '~/utils/native-share'
 import { applySave, collectSave, exportSave, importSave } from '~/utils/save-code'
 import SettingsGroup from './SettingsGroup.vue'
 
 const { t } = useI18n()
+/** Android ne connaît pas l'extension `.shlag` : un filtre griserait le fichier. */
+const isNativeApp = __NATIVE_APP__
 const save = useSaveStore()
 const playtime = usePlaytimeStore()
 const { formatDuration } = useFormatDuration()
@@ -40,6 +43,11 @@ async function copyExport() {
 async function downloadExport() {
   if (!exportCode.value)
     await generateExport()
+  // Le WebView Android ne sait pas télécharger un blob : on passe par la feuille de partage.
+  if (__NATIVE_APP__) {
+    await shareSaveFile(exportCode.value).catch(() => {})
+    return
+  }
   const blob = new Blob([exportCode.value], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -159,7 +167,7 @@ const fieldClass = 'w-full rounded-xl border border-gray-300 bg-white p-3 text-x
       <input
         ref="fileInput"
         type="file"
-        accept=".shlag"
+        :accept="isNativeApp ? undefined : '.shlag'"
         class="hidden"
         :aria-label="t('components.settings.DataSection.loadFile')"
         @change="loadFromFile"

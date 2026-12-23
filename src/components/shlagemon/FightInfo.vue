@@ -59,7 +59,7 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
           <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
         </ShlagemonDetailChip>
         <ShlagemonDetailChip v-if="mon.isShiny" tone="bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
-          <span i-carbon-sparkle /> {{ t('components.shlagemon.Detail.shiny') }}
+          <span class="i-mdi:star-four-points" /> {{ t('components.shlagemon.Detail.shiny') }}
         </ShlagemonDetailChip>
         <ShlagemonDetailChip v-if="mon.rarityFollowsLevel" v-tooltip="t('components.shlagemon.Detail.odorElixirTip')" tone="bg-yellow-500/15 text-yellow-700 dark:text-yellow-300">
           <span :class="[odorElixir.icon, odorElixir.iconClass]" /> {{ t('components.shlagemon.Detail.odorElixir') }}
@@ -92,7 +92,7 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
               : t('components.shlagemon.FightInfo.notOwnedDetail') }}
           </p>
           <p v-if="newShiny" class="flex items-center gap-1 text-xs text-fuchsia-700 font-semibold dark:text-fuchsia-300">
-            <span i-carbon-sparkle /> {{ t('components.shlagemon.FightInfo.shinyNew') }}
+            <span class="i-mdi:star-four-points" /> {{ t('components.shlagemon.FightInfo.shinyNew') }}
           </p>
         </ShlagemonDetailBlock>
 

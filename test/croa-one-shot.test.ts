@@ -16,7 +16,7 @@ describe('croa de l\'espace face à un ennemi qui tomberait en un coup', () => {
     vi.restoreAllMocks()
   })
 
-  it('arrête le combat dès l\'arrivée et capture', async () => {
+  it('laisse le combat se jouer, sans K.O., puis capture à 1 PV', async () => {
     vi.useFakeTimers()
     const pinia = createPinia()
     setActivePinia(pinia)
@@ -52,6 +52,7 @@ describe('croa de l\'espace face à un ennemi qui tomberait en un coup', () => {
       },
     })
     await nextTick()
+    expect(enemy.hpCurrent).toBe(enemy.hp)
     for (let i = 0; i < 100; i++)
       await vi.advanceTimersByTimeAsync(100)
     expect(wrapper.emitted('end')).toBeUndefined()

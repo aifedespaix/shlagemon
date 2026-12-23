@@ -1753,6 +1753,7 @@ components:
       combo:
         label: ×{count}
         bonus: Combo · Shlagpur ×{multiplier}
+      ultraSignal: 'Signal ULTRA détecté : un ultra shiny ! Master Shlagéball obligatoire.'
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
       finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
@@ -2471,6 +2472,21 @@ components:
         off: Désactiver les gestes
       later: Pas maintenant
       never: Non merci
+    ReducedMotionPrompt:
+      title: Activer les animations ?
+      text: Votre appareil demande de réduire les animations, le jeu les a donc coupées. Shlagémon est bien plus vivant avec.
+      hint: Ce réglage vient souvent du système sans qu'on le sache (effets visuels désactivés, économie de batterie). Vous pourrez changer d'avis dans Paramètres, rubrique Affichage.
+      enable: Activer les animations
+      keep: Garder les animations réduites
+    ApkUpdateRow:
+      label: Appli Android, version {version}
+      idle: Vérifie si une nouvelle version est disponible.
+      checking: Vérification…
+      upToDate: Tu es à jour.
+      available: La version {version} est disponible.
+      error: Impossible de vérifier pour le moment.
+      download: Télécharger
+      check: Vérifier
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet
@@ -2721,6 +2737,16 @@ components:
       busy: Occupé
       odorElixir: "Élixir d'odeur : sa rareté suit son niveau"
       odorElixirLabel: Élixir d'odeur
+      newTip: "Nouveau : ouvre sa fiche pour l'éteindre"
+      legendaryTip: Légendaire (rareté 100 ou plus)
+      off:
+        principal: "Principal : coche sa case pour l'envoyer au combat"
+        new: "Nouveau : après une capture ou une évolution, jusqu'à l'ouverture de la fiche"
+        multi: "Multi-EXP : ne partage pas l'XP pour l'instant"
+        legend: 'Légendaire : à partir de 100 de rareté'
+        fav: 'Favori : pas encore (étoile au survol ou en glissant la ligne)'
+        tired: 'Épuisé : quand sa fatigue est au maximum'
+        odor: "Élixir d'odeur : pas utilisé (sa rareté suivrait son niveau)"
       exhausted: Épuisé (attaque ÷10, plus d'XP multi-EXP)
       away:
         expedition: En expédition
@@ -5954,6 +5980,21 @@ components:
       drunk: Ivre
       sickShort: Malade
       fights: '{n} combat | {n} combats'
+  apk:
+    HomeButton:
+      download: Télécharger l'appli Android
+      title: Appli Android
+      update: Mettre à jour l'appli
+      updateHelp: Une nouvelle version est disponible. Télécharge-la puis ouvre le fichier, elle remplace l'ancienne et ta partie est conservée.
+      intro: Une vraie appli, sans Play Store, qui marche hors ligne. Pour Android uniquement.
+      stepSave: L'appli ne voit pas la partie du navigateur. Copie d'abord ta sauvegarde.
+      copy: Copier ma sauvegarde
+      copied: Sauvegarde copiée
+      stepDownload: Télécharge le fichier avec le bouton ci-dessous.
+      stepInstall: Ouvre-le. Si Android le demande, autorise ton navigateur à installer des applis.
+      stepImport: Dans l'appli, ouvre Paramètres, puis Données, « Coller un code » et charge ta sauvegarde.
+      file: Télécharger l'APK
+      size: ({size} Mo)
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

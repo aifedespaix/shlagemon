@@ -333,11 +333,9 @@ const items = computed<NavItem[]>(() => [
   opacity: 0;
   transform: rotate(45deg) scale(0.5);
 }
-@media (prefers-reduced-motion: reduce) {
-  .mode-icon-enter-active,
-  .mode-icon-leave-active {
-    transition: none;
-  }
+html.reduce-motion .mode-icon-enter-active,
+html.reduce-motion .mode-icon-leave-active {
+  transition: none;
 }
 </style>
 

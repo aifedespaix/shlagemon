@@ -438,13 +438,11 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
 .lever-ready:hover .lever-ball {
   background: radial-gradient(circle at 35% 30%, #ff9aa8 0 18%, #f0445b 19% 100%);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .lever-ready .lever-ball {
-    animation: lever-halo 1.8s ease-in-out infinite;
-  }
-  .lever-ready .lever-rod {
-    animation: lever-nudge 1.8s ease-in-out infinite;
-  }
+.lever-ready .lever-ball {
+  animation: lever-halo 1.8s ease-in-out infinite;
+}
+.lever-ready .lever-rod {
+  animation: lever-nudge 1.8s ease-in-out infinite;
 }
 @keyframes lever-halo {
   0%,

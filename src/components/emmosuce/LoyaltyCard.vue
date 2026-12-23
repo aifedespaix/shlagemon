@@ -83,9 +83,7 @@ const progress = computed(() => {
   background: #ffd23f;
   transition: width 0.6s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bar {
-    transition: none;
-  }
+html.reduce-motion .bar {
+  transition: none;
 }
 </style>

@@ -237,10 +237,8 @@ const cause = computed(() => {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .badge {
-    animation: none;
-  }
+html.reduce-motion .badge {
+  animation: none;
 }
 .details {
   display: flex;

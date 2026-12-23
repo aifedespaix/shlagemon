@@ -198,10 +198,8 @@ function fmt(n: number) {
   border: 1px solid #d4a017;
   background: #0f6b45;
 }
-@media (prefers-reduced-motion: reduce) {
-  .fill,
-  .fill-d {
-    transition: none;
-  }
+html.reduce-motion .fill,
+html.reduce-motion .fill-d {
+  transition: none;
 }
 </style>

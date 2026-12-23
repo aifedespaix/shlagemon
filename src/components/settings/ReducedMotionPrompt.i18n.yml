@@ -1,0 +1,12 @@
+fr:
+  title: Activer les animations ?
+  text: Votre appareil demande de réduire les animations, le jeu les a donc coupées. Shlagémon est bien plus vivant avec.
+  hint: Ce réglage vient souvent du système sans qu'on le sache (effets visuels désactivés, économie de batterie). Vous pourrez changer d'avis dans Paramètres, rubrique Affichage.
+  enable: Activer les animations
+  keep: Garder les animations réduites
+en:
+  title: Turn animations on?
+  text: Your device asks for reduced motion, so the game has turned animations off. Shlagémon feels much more alive with them.
+  hint: This setting often comes from the system without you knowing (visual effects disabled, battery saver). You can change your mind in Settings, under Display.
+  enable: Turn animations on
+  keep: Keep animations reduced
