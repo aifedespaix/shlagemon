@@ -97,7 +97,7 @@ function closeShop() {
 <template>
   <LayoutTitledPanel
     :title="t('components.panel.Shop.title')"
-    :exit-text="t('components.panel.Shop.exit')"
+    village
     v-bind="$attrs"
     :limit-size="false"
     :show-footer="false"

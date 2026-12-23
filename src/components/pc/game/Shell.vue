@@ -63,21 +63,22 @@ useBackLayer(() => {
     goBack()
 })
 
+// Quitter l'ordi depuis le bouton « Village » ne perd pas une partie sans prévenir.
+useVillageExitGuard(() => props.dirty && !props.outcome
+  ? {
+      title: t('components.pc.game.Shell.quitTitle'),
+      text: t('components.pc.game.Shell.quitText'),
+      confirmLabel: t('components.pc.game.Shell.quitConfirm'),
+      stayLabel: t('components.pc.game.Shell.quitStay'),
+    }
+  : null)
+
 const area = ref<HTMLElement | null>(null)
 const { width, height } = useElementSize(area)
 
 /** The result card can be hidden to look at the board. */
 const dismissed = ref(false)
 const over = computed(() => !!props.outcome)
-
-// « Y aller » d'une quête demande confirmation tant que la partie est entamée.
-const questUi = useQuestDetailStore()
-watchEffect(() => {
-  questUi.pcGameDirty = !!props.dirty && !over.value
-})
-onBeforeUnmount(() => {
-  questUi.pcGameDirty = false
-})
 
 /* Two taps to lose a game in progress: arm, then confirm within 3 s. */
 const armed = ref<'restart' | PcGameLevel | null>(null)

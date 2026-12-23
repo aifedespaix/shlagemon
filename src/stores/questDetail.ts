@@ -5,8 +5,8 @@ export const useQuestDetailStore = defineStore('questDetail', () => {
   const id = ref<string | null>(null)
   /** Départ qui attend la confirmation d'abandon. */
   const leaving = shallowRef<(() => void) | null>(null)
-  /** Une partie d'un jeu du PC est entamée (déclaré par sa coque). */
-  const pcGameDirty = ref(false)
+  /** Où en est le combat de dresseur à l'écran. */
+  const trainerStage = ref<'before' | 'battle' | 'after'>('before')
   function open(quest: string) {
     id.value = quest
   }
@@ -16,7 +16,7 @@ export const useQuestDetailStore = defineStore('questDetail', () => {
   return {
     id,
     leaving,
-    pcGameDirty,
+    trainerStage,
     open,
     close,
   }

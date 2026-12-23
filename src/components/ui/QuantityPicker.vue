@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatCompact } from '~/utils/formatCompact'
+
 /**
  * Generic quantity picker shared by the shop, the exchange and the casino.
  * Free typing stays possible, but everything is reachable without the keyboard:
@@ -50,6 +52,10 @@ const compact = computed(() => new Intl.NumberFormat(locale.value, { notation: '
 
 const text = ref(String(clamp(props.modelValue)))
 const focused = ref(false)
+/** Shortened while at rest, exact digits while the player types. */
+const shown = computed(() => focused.value
+  ? text.value
+  : formatCompact(Number(text.value), locale.value))
 watch(() => props.modelValue, (v) => {
   if (!focused.value)
     text.value = String(v)
@@ -88,6 +94,13 @@ function onInput(e: Event) {
     if (v !== props.modelValue)
       emit('update:modelValue', v)
   }
+}
+async function onFocus(e: Event) {
+  const el = e.target as HTMLInputElement
+  focused.value = true
+  // Select once the exact digits have replaced the short form.
+  await nextTick()
+  el.select()
 }
 function onBlur() {
   focused.value = false
@@ -154,12 +167,12 @@ const chip = 'min-h-10 md:min-h-8 min-w-0 border border-gray-200 rounded-md px-1
       </button>
       <input
         :id="inputId"
-        :value="text"
+        :value="shown"
         type="text"
         inputmode="numeric"
         autocomplete="off"
         class="[min-width:0] min-h-11 flex-1 border border-gray-200 rounded-md bg-transparent px-3 text-center text-lg font-bold font-mono tabular-nums md:min-h-9 dark:border-gray-700 focus-visible:outline-2 focus-visible:outline-blue-500"
-        @focus="focused = true; ($event.target as HTMLInputElement).select()"
+        @focus="onFocus"
         @blur="onBlur"
         @input="onInput"
       >
@@ -183,7 +196,7 @@ const chip = 'min-h-10 md:min-h-8 min-w-0 border border-gray-200 rounded-md px-1
       :max="hi"
       :step="1"
       bubble
-      :format="v => nf.format(v)"
+      :format="v => formatCompact(v, locale)"
       :disabled="hi <= min"
       :aria-label="t('components.ui.QuantityPicker.slider')"
     />

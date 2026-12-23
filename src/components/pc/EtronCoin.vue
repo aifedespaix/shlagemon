@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { EtronPeriod, MarketEvent } from '~/utils/etronCoin'
 import { markersFor, seriesFor } from '~/utils/etronCoin'
+import { formatCompact } from '~/utils/formatCompact'
 
 /**
  * Étron Coin: the market of Étron Muscle's crypto. A column of market events
@@ -38,7 +39,9 @@ const change = computed(() => {
   return market.price / first - 1
 })
 const nf = computed(() => new Intl.NumberFormat(locale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
-const nf0 = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }))
+const nf0 = computed(() => ({
+  format: (n: number) => formatCompact(n, locale.value),
+}))
 const active = computed(() => market.events.filter(e => clock.value < e.end).length)
 
 function pick(event: MarketEvent) {

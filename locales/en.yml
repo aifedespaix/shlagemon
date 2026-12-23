@@ -1082,6 +1082,9 @@ components:
       confirm: Shake down
       cancel: Forget it
   layout:
+    VillageExit:
+      label: Village
+      aria: Back to the village
     GameGrid:
       inventory: Inventory
       achievements: Quests and achievements
@@ -1380,6 +1383,10 @@ components:
       showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
+      quitTitle: Leave the game?
+      quitText: The current game will be lost.
+      quitConfirm: Leave
+      quitStay: Keep playing
     PlayerInfos:
       sick: 'Sick: {n} battles left'
       dex: ShlageDex
@@ -1484,6 +1491,7 @@ components:
       exit: Leave the village
       back: Back to {zone}
       backTo: Back to the fight in {zone}
+      leave: Leave the village
     Zone:
       capturedAlt: captured
     Dojo:
@@ -3514,6 +3522,10 @@ components:
         replay: Play again
         retry: Try again
         hideResult: Show the board
+        quitTitle: Leave the game?
+        quitText: The current game will be lost.
+        quitConfirm: Leave
+        quitStay: Keep playing
     Ricochet:
       levels:
         '1': 8×8
@@ -3812,6 +3824,8 @@ components:
         home: Home
         search: Search
         library: Library
+        artists: Artists
+        albums: Albums
       kind:
         artist: Artist
         album: Album
@@ -3822,10 +3836,17 @@ components:
         recent: Recently played
         playlists: Your playlists
         artists: Artists
+        allArtists: All artists
+        allAlbums: All albums
       search:
         placeholder: Tracks, artists, albums
         browse: Browse artists
         none: No result for "{q}"
+        all: Search a track, an artist, an album
+        artists: Search an artist
+        albums: Search an album
+        clear: Clear the search
+        secret: Locked tracks stay secret.
       hint:
         zone: Unlocked by reaching its zone
         king: Unlocked when its king is within reach

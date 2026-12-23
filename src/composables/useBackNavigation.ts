@@ -69,6 +69,10 @@ export function useBackNavigation() {
   }
 
   function leaveActivity(): void {
+    useVillageExitStore().request(closeActivity)
+  }
+
+  function closeActivity(): void {
     if (mainPanel.current === 'miniGame')
       mini.quit()
     if (mainPanel.current === 'arena')

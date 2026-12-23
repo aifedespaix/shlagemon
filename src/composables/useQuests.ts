@@ -59,6 +59,7 @@ export const useQuests = createSharedComposable(() => {
   const store = useQuestsStore()
   const dex = useShlagedexStore()
   const zone = useZoneStore()
+  const lock = useFeatureLockStore()
   const progress = useZoneProgressStore()
   const player = usePlayerStore()
   const anomaly = useAnomalyStore()
@@ -340,18 +341,18 @@ export const useQuests = createSharedComposable(() => {
       || progress.isKingDefeated(target.zone as SavageZoneId)
   }
 
-  /** Ce que le départ ferait perdre : il faut alors confirmer. */
-  function atStake() {
-    const panel = useMainPanelStore()
+  /** Duel en cours : partir ferait perdre quelque chose. */
+  function inFight() {
     return useArenaStore().inBattle
-      || panel.current === 'trainerBattle'
-      || (panel.current === 'miniGame' && miniGame.phase === 'game')
-      || (panel.current === 'bar' && useQuestDetailStore().pcGameDirty)
+      || (useMainPanelStore().current === 'trainerBattle' && useQuestDetailStore().trainerStage !== 'before')
   }
 
   /** Raison de griser « Y aller » ; un combat en cours n'en est pas une, il se confirme. */
   function goBlockedReason(target: QuestTarget | undefined): string | undefined {
-    if (!atStake())
+    const panel = useMainPanelStore()
+    // Victoire de dresseur à encaisser : on ne part pas avant.
+    const uncollected = panel.current === 'trainerBattle' && useQuestDetailStore().trainerStage === 'after'
+    if (uncollected || (!inFight() && panel.current !== 'trainerBattle'))
       return blockedReason(target)
     const action = actionFor(target)
     return action?.kind === 'travel' && !isZoneReachable({ id: action.zoneId })
@@ -388,22 +389,22 @@ export const useQuests = createSharedComposable(() => {
     show[poi]()
   }
 
-  /** Quitte l'activité en cours, puis part (ou ouvre le bâtiment du village). */
+  /** Sort du lieu affiché (comme le bouton « Village »), puis part ou ouvre le bâtiment. */
   async function depart(target: QuestTarget, king: boolean) {
     const panel = useMainPanelStore()
-    const arena = useArenaStore()
-    if (arena.inBattle)
-      arena.finish(false)
-    if (panel.current === 'arena')
-      arena.reset()
-    if (panel.current === 'miniGame')
-      miniGame.quit()
-    useLayoutStore().backToGame()
-    if (panel.isActivity || panel.current === 'trainerBattle') {
-      panel.reset()
-      // Les écrans quittés rendent leurs verrous en se démontant.
-      await nextTick()
+    if (panel.isActivity) {
+      const exit = useVillageExitStore().exit
+      if (exit)
+        exit()
+      else
+        panel.reset()
     }
+    else if (panel.current === 'trainerBattle') {
+      panel.reset()
+    }
+    // Les écrans quittés rendent leurs verrous en se démontant (glissement compris sur mobile).
+    for (let i = 0; i < 20 && (panel.isActivity || lock.areZonesLocked); i++)
+      await new Promise(resolve => setTimeout(resolve, 50))
     const action = actionFor(target)
     if (action?.kind !== 'travel')
       return
@@ -425,11 +426,14 @@ export const useQuests = createSharedComposable(() => {
       useMultiExpModalStore().open()
       return
     }
+    useLayoutStore().backToGame()
     const leave = () => void depart(target, king)
-    if (atStake())
+    const panel = useMainPanelStore()
+    if (panel.current === 'trainerBattle' && inFight())
       useQuestDetailStore().leaving = leave
+    // Partie ou duel en cours : la confirmation habituelle du lieu s'affiche.
     else
-      leave()
+      useVillageExitStore().request(leave)
   }
 
   function goStep(step: QuestStep) {

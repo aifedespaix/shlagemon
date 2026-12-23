@@ -261,6 +261,17 @@ const detailId = computed(() => entry.value.kind === 'main'
   : entry.value.kind === 'series' || entry.value.kind === 'arc'
     ? entry.value.key
     : null)
+/** La molette fait défiler les tuiles, qui ne défilent qu'en largeur. */
+function scrollTiles(e: WheelEvent) {
+  const el = e.currentTarget as HTMLElement
+  if (!e.deltaY || el.scrollWidth <= el.clientWidth)
+    return
+  e.preventDefault()
+  // Certaines souris comptent en lignes et non en pixels.
+  el.scrollLeft += e.deltaY * (e.deltaMode === 1
+    ? 24
+    : 1)
+}
 </script>
 
 <template>
@@ -392,7 +403,7 @@ const detailId = computed(() => entry.value.kind === 'main'
           {{ showDone ? t(`${k}.backToOpen`) : t(`${k}.doneList`, { n: doneCount }) }}
         </button>
       </div>
-      <div class="tiny-scrollbar flex gap-1 overflow-x-auto overscroll-contain pb-1" role="listbox" :aria-label="t(`${k}.choose`)">
+      <div class="tiny-scrollbar flex gap-1 overflow-x-auto overscroll-contain pb-1" role="listbox" :aria-label="t(`${k}.choose`)" @wheel="scrollTiles">
         <button
           v-for="e in tiles"
           :key="e.key"

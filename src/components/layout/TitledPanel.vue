@@ -3,8 +3,13 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
 
 interface Props {
   title: string
-  /** Libellé accessible du bouton de sortie (ex. « Quitter la boutique »). Vide = pas de bouton. */
-  exitText: string
+  /** Libellé accessible du bouton de sortie (ex. « Quitter le village »). Vide = pas de bouton. */
+  exitText?: string
+  /**
+   * Lieu d'un village : le bouton « Village » remplace « Quitter » et la croix,
+   * et la sortie passe par les gardes de partie en cours.
+   */
+  village?: boolean
   limitSize?: boolean
   /**
    * Whether to display the footer section (slot `footer`).
@@ -18,14 +23,18 @@ interface Props {
    * Defaults to `true`.
    */
   showExit?: boolean
-  /** Libellé visible du bouton de retour de l'en-tête PC (défaut « Quitter »). */
+  /** Libellé visible du bouton de sortie (défaut « Quitter »). */
   exitLabel?: string
   /** Icône du bouton de retour de l'en-tête PC. */
   exitIcon?: string
 }
 
+defineOptions({ inheritAttrs: false })
+
 const props = withDefaults(defineProps<Props>(), {
+  exitText: '',
   limitSize: false,
+  village: false,
   showFooter: true,
   showExit: true,
 })
@@ -34,13 +43,31 @@ const slots = useSlots()
 const { t } = useI18n()
 
 const isMobile = useMediaQuery('(max-width: 767px)')
-const hasExit = computed(() => props.showExit && !!props.exitText)
+const hasExit = computed(() => props.showExit && (props.village || !!props.exitText))
 /** Sur mobile, Quitter est aussi en pied de panneau, à portée du pouce. */
 const exitInFooter = computed(() => hasExit.value && isMobile.value)
 /** Sur PC, bouton « Quitter » libellé en haut à gauche (retour), à la place de la croix. */
 const exitInHeader = computed(() => hasExit.value && !isMobile.value)
 const hasHeader = computed(() => hasExit.value || !!props.title || !!slots.title)
 const leaving = ref(false)
+const villageExit = props.village
+  ? useVillageExitStore()
+  : null
+if (villageExit) {
+  const exit = () => emit('exit')
+  villageExit.exit = exit
+  onBeforeUnmount(() => {
+    if (villageExit.exit === exit)
+      villageExit.exit = null
+  })
+}
+const confirmOpen = computed({
+  get: () => !!villageExit?.pending,
+  set: (open) => {
+    if (!open)
+      villageExit?.cancel()
+  },
+})
 
 function prefersReducedMotion() {
   if (typeof document === 'undefined')
@@ -52,6 +79,13 @@ function prefersReducedMotion() {
 }
 
 function onExit() {
+  if (villageExit)
+    villageExit.request(leave)
+  else
+    leave()
+}
+
+function leave() {
   if (!isMobile.value) {
     emit('exit')
     return
@@ -74,8 +108,9 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
 <template>
   <section class="titled-panel h-full w-full flex flex-col gap-0.5 overflow-hidden" :class="[showFooter ? 'p-1' : 'p-0', limitSize ? 'max-w-xl' : '', leaving ? 'titled-panel--leaving' : '']" v-bind="$attrs">
     <header v-if="hasHeader" class="grid min-h-8 shrink-0 items-center gap-1" :class="[showFooter ? '' : 'px-1 pt-0.5', exitInHeader ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[2.75rem_1fr_2.75rem]']">
+      <LayoutVillageExit v-if="exitInHeader && props.village" class="justify-self-start" @click="onExit" />
       <UiButton
-        v-if="exitInHeader"
+        v-else-if="exitInHeader"
         variant="ghost"
         tone="neutral"
         size="sm"
@@ -96,7 +131,7 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
       </h2>
       <span v-else />
       <UiCloseButton
-        v-if="hasExit && !exitInHeader"
+        v-if="hasExit && !exitInHeader && !props.village"
         class="justify-self-end"
         :label="props.exitText"
         @click="onExit"
@@ -109,7 +144,15 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
     <div v-if="hasFooter" class="flex flex-wrap justify-end gap-1 bg-white dark:bg-gray-900">
       <slot name="footer" />
     </div>
-    <div v-if="exitInFooter" class="titled-panel__exit shrink-0 pb-[max(0.25rem,env(safe-area-inset-bottom))]" :class="showFooter ? '' : 'px-1'">
+    <div
+      v-if="props.village && (exitInFooter || slots.actions)"
+      class="flex shrink-0 items-stretch gap-2 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      :class="showFooter ? '' : 'px-1'"
+    >
+      <LayoutVillageExit v-if="exitInFooter" large @click="onExit" />
+      <slot name="actions" />
+    </div>
+    <div v-else-if="exitInFooter" class="titled-panel__exit shrink-0 pb-[max(0.25rem,env(safe-area-inset-bottom))]" :class="showFooter ? '' : 'px-1'">
       <UiButton
         variant="tonal"
         tone="neutral"
@@ -121,10 +164,25 @@ const hasFooter = computed(() => props.showFooter && !!slots.footer)
         @click="onExit"
       >
         <div class="i-carbon:logout" aria-hidden="true" />
-        {{ t('components.layout.TitledPanel.exit') }}
+        {{ props.exitLabel ?? t('components.layout.TitledPanel.exit') }}
       </UiButton>
     </div>
   </section>
+  <UiModal v-if="villageExit" v-model="confirmOpen" size="sm" :title="villageExit.pending?.guard.title ?? ''">
+    <div v-if="villageExit.pending" class="flex flex-col gap-3">
+      <p class="text-sm">
+        {{ villageExit.pending.guard.text }}
+      </p>
+      <div class="flex justify-end gap-2">
+        <UiButton variant="outline" tone="neutral" native-type="button" @click="villageExit.cancel()">
+          {{ villageExit.pending.guard.stayLabel }}
+        </UiButton>
+        <UiButton variant="plain" tone="danger" native-type="button" data-test="village-exit-confirm" @click="villageExit.confirm()">
+          {{ villageExit.pending.guard.confirmLabel }}
+        </UiButton>
+      </div>
+    </div>
+  </UiModal>
 </template>
 
 <style scoped>
