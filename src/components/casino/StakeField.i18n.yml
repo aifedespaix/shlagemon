@@ -1,0 +1,8 @@
+fr:
+  custom: Autre mise
+  max: Max
+  tooSmall: 'Mise minimum : {n} jetons.'
+en:
+  custom: Custom
+  max: Max
+  tooSmall: 'Minimum stake: {n} chips.'

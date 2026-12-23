@@ -36,33 +36,34 @@ function buy(tier: CasinoBoxTier) {
       <article
         v-for="tier in BOX_TIERS"
         :key="tier"
-        class="flex flex-col gap-2 border-2 rounded-2xl bg-white p-3 dark:bg-gray-800"
+        class="box grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-2 rounded-2xl bg-white p-3 md:flex md:flex-col md:items-stretch md:gap-2 dark:bg-gray-800"
         :class="TONES[tier]"
       >
-        <header class="flex items-center gap-2">
+        <header class="col-span-2 flex items-center gap-2">
           <span class="i-mdi:gift h-8 w-8" aria-hidden="true" />
           <h3 class="font-bold">
             {{ t(`components.casino.Boxes.tier.${tier}`) }}
           </h3>
         </header>
-        <p class="flex-1 text-xs text-gray-600 dark:text-gray-300">
+        <p class="col-span-2 flex-1 text-xs text-gray-600 dark:text-gray-300">
           {{ t(`components.casino.Boxes.contents.${tier}`) }}
         </p>
-        <p class="text-lg font-bold tabular-nums">
+        <p class="col-start-1 text-lg font-bold tabular-nums">
           {{ BOX_PRICES[tier] }} <span class="text-sm font-normal">{{ t('components.casino.Boxes.chips') }}</span>
         </p>
-        <p class="text-xs text-gray-600 dark:text-gray-300">
+        <p class="col-start-1 text-xs text-gray-600 dark:text-gray-300">
           {{ t('components.casino.Boxes.left', { n: casino.boxLeft(tier), max: BOX_CAPS[tier] }) }}
         </p>
         <UiButton
           v-if="casino.chips >= BOX_PRICES[tier] || casino.boxLeft(tier) === 0"
           type="primary"
+          class="buy"
           :disabled="casino.boxLeft(tier) === 0"
           @click="buy(tier)"
         >
           {{ casino.boxLeft(tier) === 0 ? t('components.casino.Boxes.soldOut') : t('components.casino.Boxes.buy') }}
         </UiButton>
-        <UiButton v-else variant="outline" @click="sfx.play('czDeny'); $emit('goCounter')">
+        <UiButton v-else variant="outline" class="buy max-w-40" @click="sfx.play('czDeny'); $emit('goCounter')">
           {{ t('components.casino.Boxes.missing', { n: BOX_PRICES[tier] - casino.chips }) }}
         </UiButton>
       </article>
@@ -75,3 +76,13 @@ function buy(tier: CasinoBoxTier) {
     </p>
   </div>
 </template>
+
+<style scoped>
+@media (max-width: 767px) {
+  .box .buy {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    min-width: 7rem;
+  }
+}
+</style>

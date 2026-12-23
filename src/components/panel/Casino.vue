@@ -27,6 +27,19 @@ function go(r: CasinoRoom) {
 }
 
 const atCounter = computed(() => room.value === 'counter')
+/**
+ * Sur PC, patron et jeu forment un bloc centré dans le panneau, à la largeur du jeu :
+ * rien ne reste collé en haut et les boutons de sortie sont moins loin.
+ */
+const ROOM_WIDTHS: Partial<Record<CasinoRoom, string>> = {
+  boxes: 'lg:max-w-5xl',
+  roulette: 'lg:max-w-5xl',
+  slots: 'lg:max-w-4xl',
+  blackjack: 'lg:max-w-5xl',
+  tarot: 'lg:max-w-3xl',
+  poker: 'lg:max-w-3xl',
+}
+const roomWidth = computed(() => ROOM_WIDTHS[room.value])
 
 /** Parties laissées en cours : le hall propose de les reprendre. */
 const live = computed(() => {
@@ -144,7 +157,11 @@ onMounted(() => {
     @exit="panel.showVillage()"
   >
     <template #default>
-      <div class="casino min-h-0 w-full flex flex-1 flex-col gap-2 p-1" md="p-2 gap-3">
+      <div
+        class="casino min-h-0 w-full flex flex-1 flex-col gap-2 p-1"
+        md="p-2 gap-3"
+        :class="roomWidth ? [roomWidth, 'lg:mx-auto lg:justify-center'] : ''"
+      >
         <!-- Le patron et le solde de jetons -->
         <!-- Au guichet, le bandeau s'efface sur PC (patron en grand) et sur petit écran (solde dans « Je donne ») -->
         <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="atCounter ? 'lg:hidden [@media(max-height:700px)]:hidden' : ''">
@@ -173,7 +190,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
+        <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto" :class="roomWidth ? 'lg:flex-initial' : ''">
           <section
             :id="`casino-room-${room}`"
             :class="atCounter ? 'flex flex-1 shrink-0 flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-10' : 'shrink-0'"
@@ -216,7 +233,8 @@ onMounted(() => {
           @click="forfeitRef?.requestLeave()"
         >
           <span class="i-mdi:flag-outline h-5 w-5" aria-hidden="true" />
-          {{ t(`components.panel.Casino.forfeit${room === 'tarot' ? 'Tarot' : 'Poker'}`) }}
+          <!-- Sur les plus petits téléphones, le drapeau seul : le libellé chevauchait « Village ». -->
+          <span class="max-[389px]:sr-only">{{ t(`components.panel.Casino.forfeit${room === 'tarot' ? 'Tarot' : 'Poker'}`) }}</span>
         </button>
         <button
           type="button"

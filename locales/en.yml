@@ -4960,7 +4960,6 @@ components:
       won: 'WON: {n} CHIPS'
       lost: LOST. PLAY AGAIN.
       jackpot: JACKPOT! {n} CHIPS
-      insert: INSERT YOUR STAKE
       stake: Stake
       spin: Spin ({n})
       balance: 'Balance: {n} chips'
@@ -4972,7 +4971,6 @@ components:
       oddsTitle: Odds and payouts
       odds: "Three independent reels, the percentages are each symbol's chance. Average return: {rtp}% of the stake. Stakes from {min} to {max} chips."
       leverLabel: 'Pull the lever (stake: {n} chips)'
-      leverTip: 'Pull the lever: {n} chips'
       pullHint: Pull the lever to stake {n} chips
     Tarot:
       you: You
@@ -5226,6 +5224,10 @@ components:
       ally: Ally
     TableLog:
       empty: Nothing said yet.
+    StakeField:
+      custom: Custom
+      max: Max
+      tooSmall: 'Minimum stake: {n} chips.'
   emmosuce:
     DonationModal:
       title: Choose my donations
