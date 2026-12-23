@@ -44,6 +44,7 @@ export const halloween: Festival = {
     },
   ],
   // « Citrouille du dealer ».
+  reward: 'trash-costume',
   chest: {
     tier: 'legendary',
     extras: [

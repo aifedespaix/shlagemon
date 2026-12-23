@@ -1,5 +1,5 @@
 // Ouvre le jeu (serveur `pnpm dev` déjà lancé), démarre une partie avec un starter
-// et capture mobile + PC, en clair et en sombre.
+// et capture petit mobile + mobile + PC, en clair et en sombre.
 //   node .claude/skills/verifier-en-jeu/capture.mjs <dossier> [script.mjs]
 // script.mjs (facultatif) : `export default async (page) => {}` pour amener l'écran voulu.
 import { mkdirSync } from 'node:fs'
@@ -13,14 +13,18 @@ const scenario = process.argv[3]
   ? (await import(pathToFileURL(path.resolve(process.argv[3])))).default
   : null
 const url = process.env.GAME_URL ?? 'http://localhost:3333/fr'
-const viewports = { mobile: { width: 390, height: 844 }, pc: { width: 1440, height: 900 } }
+const viewports = {
+  petit: { width: 360, height: 640 },
+  mobile: { width: 390, height: 844 },
+  pc: { width: 1440, height: 900 },
+}
 
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch()
 let failed = false
 for (const [name, viewport] of Object.entries(viewports)) {
   for (const colorScheme of ['light', 'dark']) {
-    const context = await browser.newContext({ viewport, colorScheme, hasTouch: name === 'mobile' })
+    const context = await browser.newContext({ viewport, colorScheme, hasTouch: name !== 'pc' })
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', e => errors.push(e.message))

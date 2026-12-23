@@ -36,6 +36,7 @@ export const rentree: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'new-schoolbag',
   chest: { tier: 'epic' },
   decor: () => import('~/components/festival/decor/Rentree.vue').then(m => m.default),
 }

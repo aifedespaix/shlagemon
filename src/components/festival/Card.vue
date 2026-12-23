@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { allItems } from '~/data/items'
 /** Les quêtes de la fête en cours, dans la carte du journal quand sa tuile est choisie. */
 const { t } = useI18n()
 const { edition, quests, value, isClaimed, allClaimed, claim } = useFestival()
 const id = computed(() => edition.value?.festival.id ?? '')
+const reward = computed(() => allItems.find(i => i.id === edition.value?.festival.reward))
 </script>
 
 <template>
@@ -38,6 +40,13 @@ const id = computed(() => edition.value?.festival.id ?? '')
       <span class="i-carbon-gift flex-none" aria-hidden="true" />
       <span class="min-w-0 flex-1">{{ t(allClaimed ? 'components.festival.Card.chestWon' : 'components.festival.Card.chest') }}</span>
       <QuestRewardChips v-if="!allClaimed" :reward="{ box: edition.festival.chest.tier }" />
+    </div>
+    <div v-if="reward" class="flex items-start gap-2 pb-1.5 text-xs" data-test="festival-reward">
+      <span class="h-5 w-5 flex-none" :class="[reward.icon, reward.iconClass]" aria-hidden="true" />
+      <p class="min-w-0 flex-1">
+        <b>{{ t(reward.name) }}</b>
+        <span class="text-slate-500 dark:text-slate-400"> · {{ t(reward.details!) }}</span>
+      </p>
     </div>
   </div>
 </template>

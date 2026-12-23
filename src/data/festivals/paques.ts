@@ -36,6 +36,7 @@ export const paques: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'eggshell-helmet',
   chest: {
     tier: 'legendary',
   },

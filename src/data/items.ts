@@ -15,6 +15,21 @@ import {
   defenseAmulet,
   defenseRing,
 } from './items/wearables/defenseRing'
+import {
+  backFish,
+  duckFloat,
+  eggshellHelmet,
+  gumClover,
+  marketMortar,
+  newSchoolbag,
+  partyHorn,
+  redEnvelope,
+  stationRose,
+  stolenSpeaker,
+  trashCostume,
+  wineCubi,
+  xmasSweater,
+} from './items/wearables/festival'
 import { fetishSock } from './items/wearables/fetishSock'
 import { merdantSatchel } from './items/wearables/merdantSatchel'
 import { nailBat } from './items/wearables/nailBat'
@@ -727,6 +742,19 @@ export const allItems = [
   spaceCroa,
   fachRepel,
   preyAmulet,
+  xmasSweater,
+  partyHorn,
+  redEnvelope,
+  stationRose,
+  gumClover,
+  eggshellHelmet,
+  backFish,
+  stolenSpeaker,
+  duckFloat,
+  marketMortar,
+  newSchoolbag,
+  trashCostume,
+  wineCubi,
   attackRing,
   advancedAttackRing,
   attackAmulet,

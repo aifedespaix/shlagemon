@@ -1,3 +1,5 @@
+import type { Item } from '~/type/item'
+import { allItems } from './items'
 import { binLid } from './items/wearables/binLid'
 import { merdantSatchel } from './items/wearables/merdantSatchel'
 import { nailBat } from './items/wearables/nailBat'
@@ -52,4 +54,36 @@ export function recipeCost(ingredients: readonly string[]): Record<string, numbe
   for (const id of ingredients)
     cost[id] = (cost[id] ?? 0) + CRAFT_COST
   return cost
+}
+
+/** Potions identiques consommées par une fusion. */
+export const FUSION_SIZE = 3
+
+export interface Fusion {
+  from: string
+  to: string
+  /** Frais de fusion en Shlagidollars. */
+  fee: number
+}
+
+const tierPrefixes = ['', 'super-', 'hyper-']
+
+/**
+ * La fusion qui part de cette potion, s'il y a un palier au-dessus.
+ * Les frais valent la moitié du prix de la potion obtenue, soit son prix de
+ * revente : sans eux, acheter des normales pour revendre des hyper rapporterait.
+ */
+export function fusionOf(id: string): Fusion | undefined {
+  if (!craftablePotions.includes(id) || id.startsWith('hyper-'))
+    return undefined
+  const stat = id.replace(/^super-/, '')
+  const to = `${tierPrefixes[id === stat
+    ? 1
+    : 2]}${stat}`
+  const price = (allItems as readonly Item[]).find(i => i.id === to)?.price ?? 0
+  return {
+    from: id,
+    to,
+    fee: Math.floor(price / 2),
+  }
 }

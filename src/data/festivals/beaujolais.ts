@@ -35,6 +35,7 @@ export const beaujolais: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'wine-cubi',
   chest: { tier: 'rare' },
   decor: () => import('~/components/festival/decor/Beaujolais.vue').then(m => m.default),
 }

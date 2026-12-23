@@ -21,6 +21,7 @@ import {
   startRest,
   stopRest,
 } from '~/utils/fatigue'
+import { itemPerk } from '~/utils/itemPerks'
 import { travelAction } from '~/utils/notificationActions'
 
 /**
@@ -96,7 +97,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
   function recordWin(principal: DexShlagemon | null | undefined, receivers: readonly DexShlagemon[], trainer: boolean) {
     const t = Date.now()
     const gain = trainer ? FATIGUE_PER_TRAINER_WIN : FATIGUE_PER_WILD_WIN
-    if (principal && !principal.resting && addFatigue(principal, gain, t))
+    if (principal && !principal.resting && addFatigue(principal, gain * (1 - itemPerk(principal.heldItemId, 'fatigue') / 100), t))
       warnExhausted(principal)
     for (const mon of receivers) {
       if (!mon.resting && addFatigue(mon, gain * FATIGUE_RECEIVER_RATIO, t))
@@ -154,7 +155,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
     const principal = dex.activeShlagemon
     if (dt <= 0 || !principal || principal.resting || !isFighting())
       return
-    const perMin = FATIGUE_PASSIVE_PER_MIN + FATIGUE_FIGHT_PER_MIN
+    const perMin = FATIGUE_PASSIVE_PER_MIN + FATIGUE_FIGHT_PER_MIN * (1 - itemPerk(principal.heldItemId, 'fatigue') / 100)
     if (addFatigue(principal, perMin * dt / 60_000, t))
       warnExhausted(principal)
   }

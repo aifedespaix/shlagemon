@@ -1,13 +1,13 @@
 ---
 name: verifier-en-jeu
-description: Lancer le jeu dans Chromium, démarrer une partie et capturer un écran sur mobile et PC, clair et sombre. À utiliser pour vérifier à l'écran tout changement d'interface, d'animation ou de parcours.
+description: Lancer le jeu dans Chromium, démarrer une partie et capturer un écran sur petit mobile, mobile et PC, clair et sombre. À utiliser pour vérifier à l'écran tout changement d'interface, d'animation ou de parcours.
 ---
 
 # Vérifier en jeu
 
 1. Serveur (en arrière-plan) : `pnpm dev`, soit <http://localhost:3333>.
 2. `node .claude/skills/verifier-en-jeu/capture.mjs /tmp/captures [scenario.mjs]`
-3. Regarder les quatre images produites.
+3. Regarder les six images produites.
 
 Le script démarre une partie avec Carapouffe et s'arrête sur l'écran de combat de la première zone. Pour un autre écran, écrire un scénario hors du repo :
 

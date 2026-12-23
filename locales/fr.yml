@@ -1113,7 +1113,7 @@ components:
     WorkbenchModal:
       title: L'Établi
       open: L'Établi
-      intro: 'Pose trois potions et vois ce qui sort. Raté : une de chaque est perdue. Réussi : la recette coûte {n} potions par emplacement.'
+      intro: 'Pose trois potions. {size} identiques fondent en une du palier au-dessus, contre des frais. Un mélange : recette ({n} potions par emplacement) ou raté (une de chaque est perdue).'
       slot: Emplacement vide
       try: Bricoler
       recipes: Recettes
@@ -1130,6 +1130,13 @@ components:
         bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
         pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
         merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+      fusions: Fusions
+      fuse: Fondre
+      fuseAll: Tout (×{qty})
+      fuseInto: Fondre en {item}
+      fused: 'Fondu : {qty} × {item}.'
+      broke: Pas assez de thunes pour les frais de fusion ({item}).
+      top: '{item} : au-dessus de l’hyper, il n’y a rien. Tu ne perds rien.'
   layout:
     VillageExit:
       label: Village
@@ -6610,6 +6617,59 @@ data:
         name: Talkie-walkie
         description: Un copain appelé en renfort frappe de temps en temps.
         details: Une attaque sur cinq, un deuxième Shlagémon arrive et ajoute 60 % des dégâts du coup.
+      festival:
+        xmasSweater:
+          name: Bonnet du Père Noël du PMU
+          description: Il sent le pastis et il distribue encore des cadeaux.
+          details: 'XP +20 %. En combat sauvage : Schlagédollars +20 % et une victoire sur 200 laisse une boîte normale.'
+        partyHorn:
+          name: Langue de belle-mère
+          description: Soufflée dans l'oreille de l'ennemi à minuit pile.
+          details: Attaque +20 %, XP +25 %.
+        redEnvelope:
+          name: Enveloppe rouge porte-bonheur
+          description: Vide, mais elle attire la monnaie des autres.
+          details: Schlagédollars +40 % en combat sauvage.
+        stationRose:
+          name: Rose de station-service
+          description: Sous cellophane, à 2 €. Personne ne résiste.
+          details: Chance de shiny doublée en combat sauvage, capture +10 %.
+        gumClover:
+          name: Trèfle collé au chewing-gum
+          description: Quatre feuilles, dont une rapportée.
+          details: Coups critiques +10 points, chance de shiny +50 % en combat sauvage.
+        eggshellHelmet:
+          name: Casque en coquille d'œuf
+          description: Fêlé d'avance, solide quand même.
+          details: Défense +35 %, XP +10 %.
+        backFish:
+          name: Poisson collé dans le dos
+          description: L'ennemi rigole tellement qu'il vise à côté.
+          details: 15 % de chances d'esquiver complètement un coup.
+        stolenSpeaker:
+          name: Enceinte tombée du camion
+          description: À fond, volume 11, sur le balcon.
+          details: XP +30 %, coups critiques +5 points.
+        duckFloat:
+          name: Bouée canard crevée
+          description: Flotter, c'est déjà se reposer.
+          details: PV +40 %, fatigue gagnée −30 %.
+        marketMortar:
+          name: Mortier de supermarché
+          description: Vendu au rayon barbecue. Tenir à bout de bras.
+          details: Attaque +25 %, coups critiques +10 points.
+        newSchoolbag:
+          name: Cartable à roulettes
+          description: La honte protège, et on apprend vite pour l'oublier.
+          details: XP +45 %, défense +10 %.
+        trashCostume:
+          name: Costume en sac poubelle
+          description: Deux trous pour les yeux, zéro budget.
+          details: 10 % de chances d'esquiver un coup, chance de shiny doublée en combat sauvage.
+        wineCubi:
+          name: Cubi de Beaujolais
+          description: Cinq litres de courage, zéro litre de prudence.
+          details: Attaque +45 %, Schlagédollars +15 % en combat sauvage, mais défense −15 %.
     defensePotion:
       name: Potion de Défense
       description: Augmente temporairement la défense.

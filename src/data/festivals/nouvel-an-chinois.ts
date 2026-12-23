@@ -56,6 +56,7 @@ export const nouvelAnChinois: Festival = {
       box: 'rare',
     },
   ],
+  reward: 'red-envelope',
   chest: {
     tier: 'epic',
     extras: [

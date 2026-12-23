@@ -20,6 +20,8 @@ en combat sauvage, sauvegarde.
   un `notifyAchievement({ type: 'tally', key })` là où il se fait.
 - `kings` ne monte plus une fois tous les rois battus : ne pas en faire une quête obligatoire.
 - `chest.extras` : cadeaux fixes ajoutés au tirage (`LootGift`).
+- `reward` : objet exclusif de la fête (`data/items/wearables/festival.ts`, bonus dans `perks`). Il sort du coffre
+  tant qu'on ne le possède pas, et il est rendu à qui avait ouvert le coffre avant son ajout.
 - Essai hors saison : `useFestivalStore().forced = 'noel'`.
 - Priorité : quand deux fêtes se chevauchent, la plus courte l'emporte.
 - Décor : plat (pas de 3D ni de kitsch), `pointer-events: none`, rien en animations réduites, léger sur mobile.

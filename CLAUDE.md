@@ -39,4 +39,6 @@ pnpm build                              # ~1 min 30, doit passer avant de pousse
 
 ## Goûts d'aife (le propriétaire du jeu)
 
+Avant de créer ou retoucher ce que le joueur voit, maquettes comprises : skill `ux-shlagemon` (la qualité UX est sa principale critique).
+
 - Un jeu dynamique et drôle, sans surcharge visuelle. Pas de relief 3D ni de kitsch : barres plates.

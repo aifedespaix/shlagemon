@@ -31,6 +31,7 @@ export const premierAvril: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'back-fish',
   chest: {
     tier: 'rare',
     extras: [

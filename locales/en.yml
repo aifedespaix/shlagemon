@@ -1106,7 +1106,7 @@ components:
     WorkbenchModal:
       title: The Workbench
       open: The Workbench
-      intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+      intro: 'Put three potions down. {size} identical ones fuse into one of the grade above, for a fee. A mix: recipe ({n} potions per slot) or failure (one of each is lost).'
       slot: Empty slot
       try: Tinker
       recipes: Recipes
@@ -1123,6 +1123,13 @@ components:
         bin-lid: Protect yourself twice, plus something to catch with.
         pastis-drip: Plenty of health, a bit of experience. Super grade.
         merdant-satchel: Learn, catch, protect. All hyper.
+      fusions: Fusions
+      fuse: Fuse
+      fuseAll: All (×{qty})
+      fuseInto: Fuse into {item}
+      fused: 'Fused: {qty} × {item}.'
+      broke: Not enough cash for the fusion fee ({item}).
+      top: '{item}: there is nothing above hyper. Nothing is lost.'
   layout:
     VillageExit:
       label: Village
@@ -6605,6 +6612,59 @@ data:
         name: Walkie-talkie
         description: A mate called for backup strikes now and then.
         details: One attack in five, a second Shlagémon shows up and adds 60% of the hit.
+      festival:
+        xmasSweater:
+          name: Barfly Santa hat
+          description: It smells of pastis and it still hands out presents.
+          details: 'XP +20%. In wild fights: Shlagédollars +20% and one win in 200 drops a normal box.'
+        partyHorn:
+          name: Party blower
+          description: Blown into the enemy's ear at midnight sharp.
+          details: Attack +20%, XP +25%.
+        redEnvelope:
+          name: Lucky red envelope
+          description: Empty, but it attracts other people's change.
+          details: Shlagédollars +40% in wild fights.
+        stationRose:
+          name: Gas station rose
+          description: Wrapped in cellophane, 2 €. Nobody can resist.
+          details: Shiny chance doubled in wild fights, catch rate +10%.
+        gumClover:
+          name: Chewing-gum clover
+          description: Four leaves, one of them glued on.
+          details: Critical hits +10 points, shiny chance +50% in wild fights.
+        eggshellHelmet:
+          name: Eggshell helmet
+          description: Already cracked, still holding.
+          details: Defence +35%, XP +10%.
+        backFish:
+          name: Fish stuck on your back
+          description: The enemy laughs so hard they miss.
+          details: 15% chance to dodge a hit completely.
+        stolenSpeaker:
+          name: Speaker off the back of a lorry
+          description: Full blast, volume 11, on the balcony.
+          details: XP +30%, critical hits +5 points.
+        duckFloat:
+          name: Leaky duck float
+          description: Floating already counts as resting.
+          details: HP +40%, fatigue gained −30%.
+        marketMortar:
+          name: Supermarket mortar
+          description: Sold in the barbecue aisle. Hold at arm's length.
+          details: Attack +25%, critical hits +10 points.
+        newSchoolbag:
+          name: Wheeled schoolbag
+          description: Shame is a shield, and you learn fast to forget it.
+          details: XP +45%, defence +10%.
+        trashCostume:
+          name: Bin bag costume
+          description: Two eye holes, zero budget.
+          details: 10% chance to dodge a hit, shiny chance doubled in wild fights.
+        wineCubi:
+          name: Box of Beaujolais
+          description: Five litres of courage, zero of caution.
+          details: Attack +45%, Shlagédollars +15% in wild fights, but defence −15%.
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.
