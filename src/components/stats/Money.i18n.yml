@@ -30,6 +30,7 @@ fr:
     care: Élevage et dojo
     games: Mini-jeux
     bar: Bar
+    nightclub: Boîte de nuit
     other: Autres
   game:
     slots: Machines
@@ -69,6 +70,7 @@ en:
     care: Breeding and dojo
     games: Mini-games
     bar: Bar
+    nightclub: Nightclub
     other: Other
   game:
     slots: Slots

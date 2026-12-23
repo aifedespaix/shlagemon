@@ -2176,6 +2176,12 @@ components:
       crashTitle: Oops, this place crashed
       crashText: Something went wrong on this screen. Your game is safe, go back and try again.
       crashBack: Back
+    Nightclub:
+      title: The Schlagumba
+      leaveTitle: Leave mid-dance?
+      leaveText: This dance will not earn anything.
+      stay: Keep dancing
+      leave: Leave
   settings:
     AccessibilityTab:
       autoHide:
@@ -3048,6 +3054,8 @@ components:
       restHomeHint: Put tired Shlagémons to bed
       couch: Caillou's place
       couchHint: There's still room on the couch
+      nightclub: Le Schlagumba
+      nightclubHint: Dance to the beat for tips
     Map:
       ariaLabel: Village map
     Progress:
@@ -4508,6 +4516,7 @@ components:
       casino: Paume Casino
       slip-road: Anonymous parcel
       quest: Quest
+      nightclub: The Schlagumba
     tier:
       normal: Normal box
       rare: Rare box
@@ -6075,6 +6084,7 @@ components:
         games: Mini-games
         bar: Bar
         other: Other
+        nightclub: Nightclub
       game:
         slots: Slots
         roulette: Roulette
@@ -6352,6 +6362,66 @@ components:
         cocktail-peche: Two slaps given, one guard raised.
     BuyButton:
       label: Go buy some
+  nightclub:
+    Game:
+      pause: Pause
+      paused: Paused
+      resume: Back to dancing
+      quit: Leave the dance floor
+      loading: The DJ is looking for the record…
+      error: The track could not be loaded. Check your connection.
+      retry: Try again
+      hype: Vibe
+      drink: Have a drink ({price} shlagidollars)
+      lanes: Dance floor, four lanes
+      combo: combo
+      judgement:
+        perfect: Perfect!
+        good: Good
+        ok: Meh
+        miss: Missed
+    Lobby:
+      tracks: The DJ's tracks
+      level: Difficulty
+      levels:
+        easy: Chill
+        normal: Hot
+        hard: Possessed
+      dance: Dance
+      drink: Have a drink ({price} shlagidollars)
+      drunk: 'Drunk: the arrows sway, tip +{bonus}%'
+      muted: Music is off.
+      unmute: Turn it on
+      rules: What you win
+      calibration: Sound timing
+      calibrationHelp: 'If your taps miss while you are on the beat (Bluetooth earphones, for instance), adjust: go up if the sound arrives late.'
+      help:
+        tip: A tip based on your grade and the difficulty. Full rate for the first {n} dances of the day, crumbs after that.
+        box: 'Grade A or S: one box per day per difficulty (normal, rare, then epic).'
+        vinyl: 'Grade B or better: the track joins Splotireichy, on the cybercafé PC.'
+        drunk: Each drink adds 20% to the tip, but everything sways.
+        how: Tap the lane (or use the arrow keys) when the arrow reaches its target. Hold the long ones.
+    Results:
+      verdict:
+        S: The floor is yours.
+        A: Things are heating up.
+        B: Nice hips.
+        C: You dance like at a wedding.
+        D: The bouncer is giving you a look.
+      combo: max combo {n}
+      fullCombo: Flawless
+      record: New record
+      tip: 'Tip: {n} shlagidollars'
+      box:
+        normal: A normal box
+        rare: A rare box
+        epic: An epic box
+      vinyl: Track added to Splotireichy
+      nothing: Not a single coin. Try again.
+      again: Play again
+      back: Change track
+    Scene:
+      sign: Schlagumba
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -12584,6 +12654,16 @@ stores:
         '4':
           t: Back-room workshop
           d: Solve 4 Workbench riddles.
+      dance:
+        '1':
+          t: First hip shake
+          d: Finish a dance at the Schlagumba.
+        '10':
+          t: Dance floor regular
+          d: Finish 10 dances at the Schlagumba.
+        '50':
+          t: The bouncer hugs you
+          d: Finish 50 dances at the Schlagumba.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!

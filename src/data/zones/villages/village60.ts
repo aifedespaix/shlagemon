@@ -83,6 +83,12 @@ export const village60: Zone = {
       label: 'Centre d\'élevage',
       position: { lat: -161.77487856491092, lng: 148.44469099948034 },
     },
+    nightclub: {
+      id: 'nightclub',
+      type: 'nightclub',
+      label: 'Le Schlagumba',
+      position: { lat: -128, lng: 110 },
+    },
     bar: {
       id: 'bar',
       type: 'bar',

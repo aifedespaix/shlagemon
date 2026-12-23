@@ -53,6 +53,12 @@ const SPECIAL: Record<string, MusicArt> = {
   'home/synthwave-nawak': zoneIcon('route-du-nawak', 315),
   'home/eurodance-camping': zoneIcon('paturage-crado', 45),
   'festival/sono-balcon': zoneIcon('plaine-kekette', 45),
+  'club/caca-groove': portrait('bouba', 150),
+  'club/slip-paillettes': portrait('monique-cerisier', 320),
+  'club/quatre-heures': portrait('caillou', 215),
+  'club/derniere-boule': portrait('sachatte', 35),
+  'club/reflux-gastrique': portrait('androu-tarte', 85),
+  'club/marteau-piqueur': portrait('pascal-proute', 0),
 }
 
 function hueOf(seed: string): number {

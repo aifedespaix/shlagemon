@@ -1,0 +1,42 @@
+fr:
+  tracks: Morceaux du DJ
+  level: Difficulté
+  levels:
+    easy: Pépère
+    normal: Chaud
+    hard: Possédé
+  dance: Danser
+  drink: 'Boire un verre ({price} schlagidolars)'
+  drunk: 'Bourré : les flèches tanguent, pourboire +{bonus} %'
+  muted: La musique est coupée.
+  unmute: La remettre
+  rules: Ce qu'on gagne
+  calibration: Calage du son
+  calibrationHelp: 'Si tes appuis tombent à côté alors que tu es en rythme (écouteurs Bluetooth, par exemple), ajuste : monte si le son arrive en retard.'
+  help:
+    tip: 'Pourboire selon ta note et la difficulté. Plein pot sur les {n} premières danses du jour, des miettes ensuite.'
+    box: 'Note A ou S : une boîte par jour et par difficulté (normale, rare, puis épique).'
+    vinyl: 'Note B ou mieux : le morceau entre dans Splotireichy, sur le PC du cybercafé.'
+    drunk: 'Chaque verre ajoute 20 % de pourboire, mais tout tangue.'
+    how: Touche le couloir (ou les flèches du clavier) quand la flèche arrive sur sa cible. Garde appuyé sur les longues.
+en:
+  tracks: The DJ's tracks
+  level: Difficulty
+  levels:
+    easy: Chill
+    normal: Hot
+    hard: Possessed
+  dance: Dance
+  drink: 'Have a drink ({price} shlagidollars)'
+  drunk: 'Drunk: the arrows sway, tip +{bonus}%'
+  muted: Music is off.
+  unmute: Turn it on
+  rules: What you win
+  calibration: Sound timing
+  calibrationHelp: 'If your taps miss while you are on the beat (Bluetooth earphones, for instance), adjust: go up if the sound arrives late.'
+  help:
+    tip: 'A tip based on your grade and the difficulty. Full rate for the first {n} dances of the day, crumbs after that.'
+    box: 'Grade A or S: one box per day per difficulty (normal, rare, then epic).'
+    vinyl: 'Grade B or better: the track joins Splotireichy, on the cybercafé PC.'
+    drunk: 'Each drink adds 20% to the tip, but everything sways.'
+    how: Tap the lane (or use the arrow keys) when the arrow reaches its target. Hold the long ones.

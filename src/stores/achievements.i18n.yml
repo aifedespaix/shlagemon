@@ -176,6 +176,16 @@ fr:
       10:
         t: Affalement professionnel
         d: Terminer 10 séances au canapé.
+    dance:
+      1:
+        t: Premier déhanché
+        d: Finir une danse au Schlagumba.
+      10:
+        t: Pilier de dancefloor
+        d: Finir 10 danses au Schlagumba.
+      50:
+        t: Le videur te fait la bise
+        d: Finir 50 danses au Schlagumba.
     rest:
       1:
         t: Grasse mat
@@ -672,6 +682,16 @@ en:
       10:
         t: Professional slouching
         d: Finish 10 couch sessions.
+    dance:
+      1:
+        t: First hip shake
+        d: Finish a dance at the Schlagumba.
+      10:
+        t: Dance floor regular
+        d: Finish 10 dances at the Schlagumba.
+      50:
+        t: The bouncer hugs you
+        d: Finish 50 dances at the Schlagumba.
     rest:
       1:
         t: Lie-in

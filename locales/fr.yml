@@ -2183,6 +2183,12 @@ components:
       crashTitle: Oups, ce lieu a planté
       crashText: Quelque chose s'est mal passé dans cet écran. Ta partie est intacte, retourne au village et réessaie.
       crashBack: Retour
+    Nightclub:
+      title: Le Schlagumba
+      leaveTitle: Quitter en pleine danse ?
+      leaveText: La danse en cours ne rapportera rien.
+      stay: Continuer à danser
+      leave: Quitter
   settings:
     AccessibilityTab:
       autoHide:
@@ -3055,6 +3061,8 @@ components:
       restHomeHint: Recoucher les Shlagémons fatigués
       couch: Chez Caillou
       couchHint: Il reste de la place sur le canapé
+      nightclub: Le Schlagumba
+      nightclubHint: Danser en rythme, pourboire à la clé
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -4515,6 +4523,7 @@ components:
       casino: Casino de Paume
       slip-road: Colis anonyme
       quest: Quête
+      nightclub: Le Schlagumba
     tier:
       normal: Boîte normale
       rare: Boîte rare
@@ -6082,6 +6091,7 @@ components:
         games: Mini-jeux
         bar: Bar
         other: Autres
+        nightclub: Boîte de nuit
       game:
         slots: Machines
         roulette: Roulette
@@ -6359,6 +6369,66 @@ components:
         cocktail-peche: Deux baffes données, une garde levée.
     BuyButton:
       label: Aller en acheter
+  nightclub:
+    Game:
+      pause: Mettre en pause
+      paused: Pause
+      resume: Reprendre la danse
+      quit: Quitter la piste
+      loading: Le DJ cherche son vinyle…
+      error: Le morceau n'a pas pu être chargé. Vérifie ta connexion.
+      retry: Réessayer
+      hype: Ambiance
+      drink: Boire un verre ({price} schlagidolars)
+      lanes: Piste de danse, quatre couloirs
+      combo: combo
+      judgement:
+        perfect: Parfait !
+        good: Bien
+        ok: Bof
+        miss: Raté
+    Lobby:
+      tracks: Morceaux du DJ
+      level: Difficulté
+      levels:
+        easy: Pépère
+        normal: Chaud
+        hard: Possédé
+      dance: Danser
+      drink: Boire un verre ({price} schlagidolars)
+      drunk: 'Bourré : les flèches tanguent, pourboire +{bonus} %'
+      muted: La musique est coupée.
+      unmute: La remettre
+      rules: Ce qu'on gagne
+      calibration: Calage du son
+      calibrationHelp: 'Si tes appuis tombent à côté alors que tu es en rythme (écouteurs Bluetooth, par exemple), ajuste : monte si le son arrive en retard.'
+      help:
+        tip: Pourboire selon ta note et la difficulté. Plein pot sur les {n} premières danses du jour, des miettes ensuite.
+        box: 'Note A ou S : une boîte par jour et par difficulté (normale, rare, puis épique).'
+        vinyl: 'Note B ou mieux : le morceau entre dans Splotireichy, sur le PC du cybercafé.'
+        drunk: Chaque verre ajoute 20 % de pourboire, mais tout tangue.
+        how: Touche le couloir (ou les flèches du clavier) quand la flèche arrive sur sa cible. Garde appuyé sur les longues.
+    Results:
+      verdict:
+        S: La piste est à toi.
+        A: Ça chauffe sérieux.
+        B: Pas mal, le déhanché.
+        C: Tu danses comme à un mariage.
+        D: Le videur te regarde bizarrement.
+      combo: combo max {n}
+      fullCombo: Sans faute
+      record: Record
+      tip: 'Pourboire : {n} schlagidolars'
+      box:
+        normal: Une boîte normale
+        rare: Une boîte rare
+        epic: Une boîte épique
+      vinyl: Morceau ajouté à Splotireichy
+      nothing: Pas un centime. Recommence.
+      again: Rejouer
+      back: Changer de morceau
+    Scene:
+      sign: Schlagumba
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -12584,6 +12654,16 @@ stores:
         '4':
           t: Atelier clandestin
           d: Résoudre 4 énigmes de l'Établi.
+      dance:
+        '1':
+          t: Premier déhanché
+          d: Finir une danse au Schlagumba.
+        '10':
+          t: Pilier de dancefloor
+          d: Finir 10 danses au Schlagumba.
+        '50':
+          t: Le videur te fait la bise
+          d: Finir 50 danses au Schlagumba.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

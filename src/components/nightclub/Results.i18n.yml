@@ -1,0 +1,38 @@
+fr:
+  verdict:
+    S: La piste est à toi.
+    A: Ça chauffe sérieux.
+    B: Pas mal, le déhanché.
+    C: Tu danses comme à un mariage.
+    D: Le videur te regarde bizarrement.
+  combo: 'combo max {n}'
+  fullCombo: Sans faute
+  record: Record
+  tip: 'Pourboire : {n} schlagidolars'
+  box:
+    normal: Une boîte normale
+    rare: Une boîte rare
+    epic: Une boîte épique
+  vinyl: Morceau ajouté à Splotireichy
+  nothing: Pas un centime. Recommence.
+  again: Rejouer
+  back: Changer de morceau
+en:
+  verdict:
+    S: The floor is yours.
+    A: Things are heating up.
+    B: Nice hips.
+    C: You dance like at a wedding.
+    D: The bouncer is giving you a look.
+  combo: 'max combo {n}'
+  fullCombo: Flawless
+  record: New record
+  tip: 'Tip: {n} shlagidollars'
+  box:
+    normal: A normal box
+    rare: A rare box
+    epic: An epic box
+  vinyl: Track added to Splotireichy
+  nothing: Not a single coin. Try again.
+  again: Play again
+  back: Change track

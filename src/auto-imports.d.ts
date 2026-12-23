@@ -262,6 +262,7 @@ declare global {
   const useClipboard: typeof import('@vueuse/core').useClipboard
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
   const useCloned: typeof import('@vueuse/core').useCloned
+  const useClubPlayer: typeof import('./composables/useClubPlayer').useClubPlayer
   const useColorMode: typeof import('@vueuse/core').useColorMode
   const useCombosStore: typeof import('./stores/combos').useCombosStore
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
@@ -416,6 +417,7 @@ declare global {
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
+  const useNightclubStore: typeof import('./stores/nightclub').useNightclubStore
   const useNotificationTime: typeof import('./composables/useNotificationTime').useNotificationTime
   const useNotificationsStore: typeof import('./stores/notifications').useNotificationsStore
   const useNow: typeof import('@vueuse/core').useNow
@@ -781,6 +783,9 @@ declare global {
   export type { RepeatMode } from './stores/musicPlayer'
   import('./stores/musicPlayer')
   // @ts-ignore
+  export type { ClubRecord, ClubReward } from './stores/nightclub'
+  import('./stores/nightclub')
+  // @ts-ignore
   export type { ToastState } from './stores/notifications'
   import('./stores/notifications')
   // @ts-ignore
@@ -1079,6 +1084,7 @@ declare module 'vue' {
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
+    readonly useClubPlayer: UnwrapRef<typeof import('./composables/useClubPlayer')['useClubPlayer']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
@@ -1233,6 +1239,7 @@ declare module 'vue' {
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>
+    readonly useNightclubStore: UnwrapRef<typeof import('./stores/nightclub')['useNightclubStore']>
     readonly useNotificationTime: UnwrapRef<typeof import('./composables/useNotificationTime')['useNotificationTime']>
     readonly useNotificationsStore: UnwrapRef<typeof import('./stores/notifications')['useNotificationsStore']>
     readonly useNow: UnwrapRef<typeof import('@vueuse/core')['useNow']>

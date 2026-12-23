@@ -60,6 +60,9 @@ const hasRestHome = computed(() =>
 const hasCouch = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.couch,
 )
+const hasNightclub = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.nightclub,
+)
 const hasEmmosuce = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.emmosuce,
 )
@@ -176,6 +179,12 @@ function openCouch() {
   if (arena.inBattle)
     return
   panel.showCouch()
+}
+
+function openNightclub() {
+  if (arena.inBattle)
+    return
+  panel.showNightclub()
 }
 
 function openEmmosuce() {
@@ -307,6 +316,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.couchHint')"
         :disabled="arena.inBattle"
         @click="openCouch"
+      />
+      <VillagePlaceCard
+        v-if="hasNightclub"
+        tone="pink"
+        icon="i-mdi:music"
+        :label="t('components.village.ZoneActions.nightclub')"
+        :hint="t('components.village.ZoneActions.nightclubHint')"
+        :disabled="arena.inBattle"
+        @click="openNightclub"
       />
       <VillagePlaceCard
         v-if="hasEmmosuce"
