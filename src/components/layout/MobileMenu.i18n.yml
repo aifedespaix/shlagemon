@@ -13,6 +13,7 @@ fr:
       back:
         combat: Revenir au combat
         village: Revenir au village
+        laboratory: Revenir au labo
         game: Revenir au jeu
       here:
         combat: Combat en cours
@@ -20,6 +21,7 @@ fr:
         game: Jeu en cours
     combat: Combat
     village: Village
+    laboratory: Labo
     game: Jeu
   short:
     achievements: Quêtes
@@ -42,6 +44,7 @@ en:
       back:
         combat: Back to the fight
         village: Back to the village
+        laboratory: Back to the lab
         game: Back to the game
       here:
         combat: Fight in progress
@@ -49,6 +52,7 @@ en:
         game: Game in progress
     combat: Fight
     village: Village
+    laboratory: Lab
     game: Game
   short:
     achievements: Quests

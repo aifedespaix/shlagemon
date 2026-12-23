@@ -1163,6 +1163,7 @@ components:
           back:
             combat: Back to the fight
             village: Back to the village
+            laboratory: Back to the lab
             game: Back to the game
           here:
             combat: Fight in progress
@@ -1175,6 +1176,7 @@ components:
         back: Back
         combat: Fight
         village: Village
+        laboratory: Lab
       mapBlocked: Map closed during a trainer fight, finish it first
       settings: Settings
       notifications: Notifications
@@ -1197,8 +1199,10 @@ components:
     BackToSceneButton:
       fight: Back to the fight
       village: Back to the village
+      laboratory: Back to the lab
       ariaFight: Close the map and go back to the fight
       ariaVillage: Close the map and go back to the village
+      ariaLaboratory: Close the map and go back to the laboratory
       key: Esc
     QuitConfirm:
       title: Back to the main menu?
@@ -1670,13 +1674,13 @@ components:
           skip: Continue research
         victory:
           text: We overpowered {name}, but it vaporised before the ball latched. Let's recalibrate and strike again soon.
-          continue: Back to the lab
+          continue: Back to the ship
         defeat:
           text: "{name} overwhelmed us, yet its scent still floods the filters. Catch your breath—we'll corner it on the next attempt."
-          continue: Back to the lab
+          continue: Back to the ship
         capture:
           text: Outstanding! {name} is sealed in your Shlagéball. The entire lab is cheering!
-          continue: Back to the lab
+          continue: Back to the ship
         post:
           intro:
             text: "We've isolated an elite specimen: {name}. Its power is off the charts."
@@ -1684,13 +1688,13 @@ components:
             skip: Continue research
           victory:
             text: We subdued {name}, but the sample dissipated before we preserved it. The scanners are richer—we'll relaunch the chase soon.
-            continue: Back to the lab
+            continue: Back to the ship
           defeat:
             text: "{name} resisted, yet the readings grew stronger. Catch your breath—we'll resume the hunt shortly."
-            continue: Back to the lab
+            continue: Back to the ship
           capture:
             text: Brilliant! {name} is secured. I've merged its traits with your specimen so only the best stats remain.
-            continue: Back to the lab
+            continue: Back to the ship
       legendaryBattle:
         title: Legendary Signal Intercepted
         missingTeam: No battle-ready Shlagémon available. Select a companion before launching the capture.
