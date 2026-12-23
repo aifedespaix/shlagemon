@@ -26,11 +26,13 @@ const props = withDefaults(defineProps<{
 /**
  * Ordre des emplacements, identique sur toutes les cartes : un état garde toujours
  * la même place, que les autres soient actifs ou non. Les emplacements inactifs
- * restent visibles, en fantôme, pour que les lignes s'alignent.
+ * restent visibles, en fantôme, pour que les lignes s'alignent, et disent au survol
+ * à quoi ils servent.
+ * L'étoile à cinq branches est réservée aux favoris (le shiny est l'éclat à quatre branches).
  */
 const CHIP_SLOTS: { state: ChipState, icon: string }[] = [
   { state: 'principal', icon: 'i-carbon-checkmark' },
-  { state: 'new', icon: 'i-mdi:creation' },
+  { state: 'new', icon: 'i-mdi:exclamation-thick' },
   { state: 'multi', icon: multiExpItem.icon },
   { state: 'legend', icon: 'i-mdi:crown' },
   { state: 'fav', icon: 'i-carbon:star-filled' },
@@ -48,6 +50,8 @@ const COLORS: Record<ChipState, string> = {
   odor: 'bg-violet-600 dark:bg-violet-400',
 }
 
+const { t } = useI18n()
+
 const slots = computed(() => CHIP_SLOTS.map(slot => ({
   ...slot,
   chip: props.chips.find(c => c.state === slot.state),
@@ -58,11 +62,12 @@ const slots = computed(() => CHIP_SLOTS.map(slot => ({
   <span
     class="state-chips inline-flex shrink-0 items-center"
     :class="compact ? 'w-full justify-between' : 'gap-0.5'"
+    @contextmenu.stop.prevent
   >
     <span
       v-for="slot in slots"
       :key="slot.state"
-      v-tooltip="slot.chip?.label ?? ''"
+      v-tooltip="slot.chip?.label ?? t(`components.shlagemon.ListItem.off.${slot.state}`)"
       class="inline-grid place-items-center rounded"
       :class="[
         compact ? 'h-[15px] w-[15px]' : 'h-[18px] w-[18px]',

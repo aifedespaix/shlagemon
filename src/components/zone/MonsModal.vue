@@ -54,7 +54,7 @@ const total = computed(() => rows.value.length)
 /** Ultra shiny et rareté 200 n'apparaissent qu'une fois l'anomalie déclenchée. */
 const stats = computed(() => [
   { key: 'captured', n: rows.value.filter(r => r.owned).length, icon: 'i-carbon-checkmark-filled' },
-  { key: 'shiny', n: rows.value.filter(r => r.shiny).length, icon: 'i-carbon-star-filled' },
+  { key: 'shiny', n: rows.value.filter(r => r.shiny).length, icon: 'i-mdi-star-four-points' },
   { key: 'max', n: rows.value.filter(r => r.max).length, icon: 'i-carbon-trophy-filled' },
   ...(anomaly.active
     ? [
@@ -206,7 +206,7 @@ watch(() => modal.isVisible, (v) => {
                   :class="r.shiny && 'badge--on'"
                   :title="t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`)"
                 >
-                  <span class="i-carbon-star-filled" aria-hidden="true" />
+                  <span class="i-mdi-star-four-points" aria-hidden="true" />
                   <span class="sr-only">{{ t(`components.zone.MonsModal.badge.${r.shiny ? 'shiny' : 'notShiny'}`) }}</span>
                 </span>
                 <span
