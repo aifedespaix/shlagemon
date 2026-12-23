@@ -3831,6 +3831,8 @@ components:
         home: Accueil
         search: Rechercher
         library: Bibliothèque
+        artists: Artistes
+        albums: Albums
       kind:
         artist: Artiste
         album: Album
@@ -3841,10 +3843,17 @@ components:
         recent: Écoutés récemment
         playlists: Tes playlists
         artists: Artistes
+        allArtists: Tous les artistes
+        allAlbums: Tous les albums
       search:
         placeholder: Titres, artistes, albums
         browse: Parcourir les artistes
         none: Aucun résultat pour « {q} »
+        all: Chercher un titre, un artiste, un album
+        artists: Chercher un artiste
+        albums: Chercher un album
+        clear: Effacer la recherche
+        secret: Les titres verrouillés restent secrets.
       hint:
         zone: Débloqué en atteignant sa zone
         king: Débloqué quand son roi est à portée
@@ -9448,7 +9457,7 @@ data:
           hint: 'Émmosüce : donne des objets de ton sac.'
         '3':
           title: Jouer une main de blackjack
-          line: '« Assieds-toi au blackjack. Gagne ou perds, je m''en fiche : la banque, c''est ma femme. »'
+          line: "« Assieds-toi au blackjack. Gagne ou perds, je m'en fiche : la banque, c'est ma femme. »"
           hint: "Casino › Blackjack : joue une main jusqu'au bout."
         '4':
           title: Quitter la table de poker avec un bénéfice

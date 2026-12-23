@@ -3824,6 +3824,8 @@ components:
         home: Home
         search: Search
         library: Library
+        artists: Artists
+        albums: Albums
       kind:
         artist: Artist
         album: Album
@@ -3834,10 +3836,17 @@ components:
         recent: Recently played
         playlists: Your playlists
         artists: Artists
+        allArtists: All artists
+        allAlbums: All albums
       search:
         placeholder: Tracks, artists, albums
         browse: Browse artists
         none: No result for "{q}"
+        all: Search a track, an artist, an album
+        artists: Search an artist
+        albums: Search an album
+        clear: Clear the search
+        secret: Locked tracks stay secret.
       hint:
         zone: Unlocked by reaching its zone
         king: Unlocked when its king is within reach
