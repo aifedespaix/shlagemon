@@ -10952,7 +10952,18 @@ data:
     beaujolais:
       name: Beaujolais nouveau
     ete:
-      name: Summer
+      name: Summer at Shlag Beach
+      quests:
+        mouettes: 'Low tide · Shoo the seagulls: win {n} fights'
+        epuisette: 'Low tide · Shrimp net fishing: catch {n} Shlagémons'
+        parasol: 'Low tide · Nap under the parasol: sleep {n} times at the inn'
+        dunes: 'Low tide · Lost in the dunes: finish {n} expedition(s)'
+        glaces: 'Low tide · Empty the ice-cream tub: open {n} boxes'
+        surf: 'High tide · Air mattress surfing: win {n} fights'
+        peche: 'High tide · Illegal trawling: catch {n} Shlagémons'
+        coups: 'High tide · Nurse that sunburn: sleep {n} times at the inn'
+        large: 'High tide · Drift out to sea: finish {n} expeditions'
+        glaciere: 'High tide · Find the cooler: open {n} boxes'
     fete-de-la-musique:
       name: Music Day
       quests:
