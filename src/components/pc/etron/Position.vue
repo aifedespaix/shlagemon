@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatCompact } from '~/utils/formatCompact'
+
 /**
  * What the player holds: shares, average price paid, value, and the gain or
  * loss against that average price, in Shlagidolars and in percent.
@@ -6,7 +8,9 @@
 const { t, locale } = useI18n()
 const market = useEtronStore()
 
-const nf = computed(() => new Intl.NumberFormat(locale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+const nf = computed(() => ({
+  format: (n: number) => formatCompact(n, locale.value, 2),
+}))
 function signed(n: number) {
   return `${n >= 0
     ? '+'
@@ -46,7 +50,7 @@ const tone = computed(() => !holding.value
         {{ t('components.pc.etron.Position.shares') }}
       </dt>
       <dd class="text-right font-medium font-mono tabular-nums">
-        {{ market.shares }}
+        {{ formatCompact(market.shares, locale) }}
       </dd>
       <dt class="text-gray-500 dark:text-gray-400">
         {{ t('components.pc.etron.Position.average') }}
@@ -70,7 +74,7 @@ const tone = computed(() => !holding.value
         {{ t('components.pc.etron.Position.net', { fee: 3 }) }}
       </dt>
       <dd class="text-right font-medium font-mono tabular-nums">
-        {{ new Intl.NumberFormat(locale).format(market.netValue) }}
+        {{ formatCompact(market.netValue, locale) }}
       </dd>
     </dl>
   </section>
