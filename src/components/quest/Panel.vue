@@ -422,7 +422,7 @@ const detailId = computed(() => entry.value.kind === 'main'
       </QuestStrip>
       <button
         type="button"
-        class="ml-auto h-16 w-16 flex flex-none flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-700 p-1 text-white dark:bg-slate-200 dark:text-slate-900 disabled:opacity-40"
+        class="ml-auto h-16 w-16 flex flex-none flex-col items-center justify-center gap-0.5 border border-brand/40 rounded-lg bg-brand/15 p-1 text-brand-ink transition-colors disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-brand enabled:active:bg-brand/35 enabled:hover:bg-brand/25"
         :disabled="!doneCount && !showDone"
         :aria-pressed="showDone"
         data-test="quest-nav"
