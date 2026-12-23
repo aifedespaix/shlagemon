@@ -177,7 +177,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     title: t('components.layout.GameGrid.achievements'),
     component: PanelQuestHub,
     locked: lockStore.areAchievementsLocked,
-    badge: 0,
+    badge: quests.rewardCount.value,
     badgeColor: 'primary',
     icon: 'i-carbon-trophy',
   },
