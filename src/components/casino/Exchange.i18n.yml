@@ -1,76 +1,92 @@
 fr:
-  step1: Ce que je donne
-  step2: Combien
-  step3: Ce que je reçois
-  side:
-    shlagidiamond: Shlagédiamant
+  tab:
+    in: Acheter des jetons
+    out: Encaisser
+  give: Je donne
+  get: Je reçois
+  have: Tu as {n} jetons
+  amount: Montant
+  half: Moitié
+  everything: Tout
+  short:
+    shlagidiamond: Diamants
+    shlagpur: ShlagPurs
+    shlagidolar: Dollars
+  one:
+    shlagidiamond: diamant
     shlagpur: ShlagPur
-    shlagidolar: Shlagédollar
-    chips: Jeton
-  give:
-    shlagidiamond: Shlagédiamants contre jetons
-    shlagpur: ShlagPurs contre jetons
-    shlagidolar: Shlagédollars contre jetons
-    chips: Jetons contre Shlagédollars
+    shlagidolar: dollar
+  many:
+    shlagidiamond: diamants
+    shlagpur: ShlagPurs
+    shlagidolar: dollars
   rateIn: '1 {unit} = {v} jetons'
-  rateInSmall: '{n} {unit}s = 1 jeton'
-  rateOut: '1 jeton = {v} Shlagédollars'
+  rateInSmall: '{n} {unit} = 1 jeton'
   trend:
     up: cours en hausse
     down: cours en baisse
     flat: cours stable
-  cap: 'Plafond du jour : {left} jetons sur {max} encore échangeables.'
-  valueIn: Valeur au cours du jour
-  valueOut: Valeur des jetons
+  feeIn: 'frais de {pct} % compris'
+  feeOut: 'Commission de {pct} % déjà retirée'
+  detail: Détail
+  hide: Masquer
+  breakdown: 'Valeur {gross} {unit}, moins {fee} pour la maison.'
+  cap: 'Encore {left} jetons encaissables aujourd''hui sur {max}'
   dollars: Shlagédollars
   chipsUnit: jetons
-  feeIn: 'Frais de change ({pct} %)'
-  feeOut: 'Commission de la maison ({pct} %)'
-  youGet: Tu reçois
-  confirm: Échanger
-  wallet: Ce que j'ai
-  worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
-  toBoxes: Acheter une boîte
-  confirmDetail: '{n} {from} → {to} {unit}'
+  swap: 'Échanger {n} {from} contre {to} jetons'
+  cashOut: 'Encaisser {n} jetons contre {to} $'
   nothing: Rien à échanger pour l'instant
-  pickQty: Choisis une quantité
+  pickQty: Choisis un montant
   capReached: Plafond du jour atteint, reviens demain
-  all: 'Tout changer : +{n} jetons'
+  all: 'Changer tous mes diamants et ShlagPurs (+{n} jetons)'
+  done:
+    in: '+{n} jetons dans la poche.'
+    out: '+{n} Shlagédollars encaissés.'
+  play: Aller jouer
 en:
-  step1: What I give
-  step2: How much
-  step3: What I get
-  side:
-    shlagidiamond: Shlagiamond
+  tab:
+    in: Buy chips
+    out: Cash out
+  give: I give
+  get: I get
+  have: You have {n} chips
+  amount: Amount
+  half: Half
+  everything: All
+  short:
+    shlagidiamond: Diamonds
+    shlagpur: ShlagPurs
+    shlagidolar: Dollars
+  one:
+    shlagidiamond: diamond
     shlagpur: ShlagPur
-    shlagidolar: Shlagidollar
-    chips: Chip
-  give:
-    shlagidiamond: Shlagiamonds for chips
-    shlagpur: ShlagPurs for chips
-    shlagidolar: Shlagidollars for chips
-    chips: Chips for Shlagidollars
+    shlagidolar: dollar
+  many:
+    shlagidiamond: diamonds
+    shlagpur: ShlagPurs
+    shlagidolar: dollars
   rateIn: '1 {unit} = {v} chips'
-  rateInSmall: '{n} {unit}s = 1 chip'
-  rateOut: '1 chip = {v} Shlagidollars'
+  rateInSmall: '{n} {unit} = 1 chip'
   trend:
     up: rate up
     down: rate down
     flat: rate steady
-  cap: 'Daily cap: {left} of {max} chips can still be cashed out.'
-  valueIn: Value at today's rate
-  valueOut: Value of the chips
+  feeIn: '{pct}% fee included'
+  feeOut: '{pct}% commission already taken'
+  detail: Details
+  hide: Hide
+  breakdown: 'Worth {gross} {unit}, minus {fee} for the house.'
+  cap: '{left} of {max} chips can still be cashed out today'
   dollars: Shlagidollars
   chipsUnit: chips
-  feeIn: 'Exchange fee ({pct}%)'
-  feeOut: 'House commission ({pct}%)'
-  youGet: You get
-  confirm: Exchange
-  wallet: What I have
-  worth: "Total value at today's rate: {v} Shlagidollars"
-  toBoxes: Buy a box
-  confirmDetail: '{n} {from} → {to} {unit}'
+  swap: 'Swap {n} {from} for {to} chips'
+  cashOut: 'Cash {n} chips for {to} $'
   nothing: Nothing to exchange yet
   pickQty: Pick an amount
   capReached: Daily cap reached, come back tomorrow
-  all: 'Change everything: +{n} chips'
+  all: 'Change all my diamonds and ShlagPurs (+{n} chips)'
+  done:
+    in: '+{n} chips in your pocket.'
+    out: '+{n} Shlagidollars cashed.'
+  play: Go play

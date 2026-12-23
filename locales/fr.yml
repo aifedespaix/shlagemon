@@ -4817,43 +4817,51 @@ components:
       bought: "{tier} achetée. Elle t'attend dans ton sac à boîtes."
       note: Les boîtes achetées s'ouvrent comme les autres. Leur prix en jetons est calculé pour ne jamais valoir plus que ce qu'elles contiennent en moyenne.
     Exchange:
-      step1: Ce que je donne
-      step2: Combien
-      step3: Ce que je reçois
-      side:
-        shlagidiamond: Shlagédiamant
+      tab:
+        in: Acheter des jetons
+        out: Encaisser
+      give: Je donne
+      get: Je reçois
+      have: Tu as {n} jetons
+      amount: Montant
+      half: Moitié
+      everything: Tout
+      short:
+        shlagidiamond: Diamants
+        shlagpur: ShlagPurs
+        shlagidolar: Dollars
+      one:
+        shlagidiamond: diamant
         shlagpur: ShlagPur
-        shlagidolar: Shlagédollar
-        chips: Jeton
-      give:
-        shlagidiamond: Shlagédiamants contre jetons
-        shlagpur: ShlagPurs contre jetons
-        shlagidolar: Shlagédollars contre jetons
-        chips: Jetons contre Shlagédollars
+        shlagidolar: dollar
+      many:
+        shlagidiamond: diamants
+        shlagpur: ShlagPurs
+        shlagidolar: dollars
       rateIn: 1 {unit} = {v} jetons
-      rateInSmall: '{n} {unit}s = 1 jeton'
-      rateOut: 1 jeton = {v} Shlagédollars
+      rateInSmall: '{n} {unit} = 1 jeton'
       trend:
         up: cours en hausse
         down: cours en baisse
         flat: cours stable
-      cap: 'Plafond du jour : {left} jetons sur {max} encore échangeables.'
-      valueIn: Valeur au cours du jour
-      valueOut: Valeur des jetons
+      feeIn: frais de {pct} % compris
+      feeOut: Commission de {pct} % déjà retirée
+      detail: Détail
+      hide: Masquer
+      breakdown: Valeur {gross} {unit}, moins {fee} pour la maison.
+      cap: Encore {left} jetons encaissables aujourd'hui sur {max}
       dollars: Shlagédollars
       chipsUnit: jetons
-      feeIn: Frais de change ({pct} %)
-      feeOut: Commission de la maison ({pct} %)
-      youGet: Tu reçois
-      confirm: Échanger
-      wallet: Ce que j'ai
-      worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
-      toBoxes: Acheter une boîte
-      confirmDetail: '{n} {from} → {to} {unit}'
+      swap: Échanger {n} {from} contre {to} jetons
+      cashOut: Encaisser {n} jetons contre {to} $
       nothing: Rien à échanger pour l'instant
-      pickQty: Choisis une quantité
+      pickQty: Choisis un montant
       capReached: Plafond du jour atteint, reviens demain
-      all: 'Tout changer : +{n} jetons'
+      all: Changer tous mes diamants et ShlagPurs (+{n} jetons)
+      done:
+        in: +{n} jetons dans la poche.
+        out: +{n} Shlagédollars encaissés.
+      play: Aller jouer
     Roulette:
       wheelAria: Roue de roulette américaine à 38 cases
       spinning: Rien ne va plus…
