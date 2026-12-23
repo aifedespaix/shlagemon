@@ -1,0 +1,100 @@
+en:
+  taunt: '"Choose well. I have already sorted mine."'
+  foes: Zemmerde's cards
+  pickCards: Your 3 cards, in order
+  cardHint: Tap to flip, tap again to take. Hold to zoom.
+  pickItems: Your items, one use each
+  fight: Fight
+  needCards: '{n} card(s) still to pick'
+  needItems: '{n} item(s) still to pick'
+  sick: Your Shlagémon is sick, come back later
+  used: Used
+  noFallen: No card has fallen yet
+  you: 'You: {n}'
+  him: 'Zemmerde: {n}'
+  quit: Give up
+  stay: Keep fighting
+  quitTitle: Give up the duel?
+  quitText: You lose this attempt, it costs nothing.
+  rules:
+    fog: 'Duel rule: fog. Zemmerde keeps his cards face down.'
+    half: 'Duel rule: shortage. The potion heals half as much.'
+    austerity: 'Duel rule: austerity. Two items only.'
+  items:
+    potion:
+      name: Potion
+      effect: heals your card.
+    attack:
+      name: Rage
+      effect: attack +40%, 10 s.
+    defense:
+      name: Shell
+      effect: defense +50%, 10 s.
+    vitamins:
+      name: Vitamins
+      effect: +20% until the card falls.
+    sleep:
+      name: Sleeping pill
+      effect: enemy attack halved, 10 s.
+    revive:
+      name: Revive
+      effect: a fallen card returns at half HP.
+  won:
+    line: '"I lost because the system is against me. Take your whistle."'
+    levels: Wild Shlagémons of levels {min} to {max}.
+    ok: Put it in the case
+  lost:
+    line: '"I announced it. I announce everything."'
+    title: Lost
+    retry: Rematch
+    back: Back to the hide
+fr:
+  taunt: '« Choisis bien. Moi, j’ai déjà trié. »'
+  foes: Cartes de Zemmerde
+  pickCards: Tes 3 cartes, dans l’ordre
+  cardHint: Toucher retourne, retoucher prend. Appui long, loupe.
+  pickItems: Tes objets, un usage chacun
+  fight: Combattre
+  needCards: 'Encore {n} carte(s) à choisir'
+  needItems: 'Encore {n} objet(s) à choisir'
+  sick: Ton Shlagémon est malade, reviens plus tard
+  used: Utilisé
+  noFallen: Aucune carte n’est tombée
+  you: 'Toi : {n}'
+  him: 'Zemmerde : {n}'
+  quit: Abandonner
+  stay: Continuer
+  quitTitle: Abandonner le duel ?
+  quitText: Tu perds cet essai, ça ne coûte rien.
+  rules:
+    fog: 'Règle du duel : brouillard. Zemmerde garde ses cartes cachées.'
+    half: 'Règle du duel : pénurie. La potion soigne deux fois moins.'
+    austerity: 'Règle du duel : austérité. Deux objets seulement.'
+  items:
+    potion:
+      name: Potion
+      effect: soigne ta carte.
+    attack:
+      name: Rage
+      effect: attaque +40 %, 10 s.
+    defense:
+      name: Carapace
+      effect: défense +50 %, 10 s.
+    vitamins:
+      name: Vitamines
+      effect: +20 % jusqu’à sa chute.
+    sleep:
+      name: Somnifère
+      effect: attaque adverse divisée par 2, 10 s.
+    revive:
+      name: Rappel
+      effect: relève une carte à mi-PV.
+  won:
+    line: « J’ai perdu parce que le système est contre moi. Prends ton sifflet. »
+    levels: Sauvages de niveau {min} à {max}.
+    ok: Ranger dans l’étui
+  lost:
+    line: « Je l’avais annoncé. J’annonce tout. »
+    title: Perdu
+    retry: Revanche
+    back: Retour à la Palombière

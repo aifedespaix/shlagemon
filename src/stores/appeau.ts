@@ -31,6 +31,7 @@ export const useAppeauStore = defineStore('appeau', () => {
   const passwordsFound = ref(0)
   const contestsWon = ref(0)
   const ambushStreak = ref(0)
+  const duelsWon = ref(0)
 
   const current = computed(() => appeaux[tier.value] ?? null)
   const currentStep = computed(() => current.value?.steps[step.value] ?? null)
@@ -74,6 +75,7 @@ export const useAppeauStore = defineStore('appeau', () => {
       case 'password': return passwordsFound.value
       case 'contest': return contestsWon.value
       case 'ambush': return ambushStreak.value
+      case 'duel': return duelsWon.value
       default: return achieved().tallies[key] ?? 0
     }
   }
@@ -210,6 +212,10 @@ export const useAppeauStore = defineStore('appeau', () => {
     contestsWon.value += 1
   }
 
+  function winDuel() {
+    duelsWon.value += 1
+  }
+
   /** Une attaque surprise repoussée allonge la série, une fuite ou une défaite la casse. */
   function noteAmbush(won: boolean) {
     ambushStreak.value = won
@@ -229,6 +235,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     passwordsFound.value = 0
     contestsWon.value = 0
     ambushStreak.value = 0
+    duelsWon.value = 0
   }
 
   return {
@@ -244,6 +251,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     passwordsFound,
     contestsWon,
     ambushStreak,
+    duelsWon,
     current,
     currentStep,
     hasGrand,
@@ -259,6 +267,7 @@ export const useAppeauStore = defineStore('appeau', () => {
     rewardZoneLevel,
     tryPassword,
     winContest,
+    winDuel,
     noteAmbush,
     reset,
   }

@@ -3,6 +3,7 @@ en:
   intro: 'Éric Zemmerde, historian. The woods are being replaced: young ones in the grass, the old ones pushed out. I shall sort them by level. You will do the work, I have a book to finish.'
   introAgain: 'You again? The sorting does not progress. I see a plot, and you are on it.'
   step: 'Trial {n} of {total}'
+  duel: Prepare the duel
   cta: Open the sorting log
   progress: '{n} of {total} calls found'
   levels: Wild Shlagémons of levels {min} to {max}
@@ -20,6 +21,7 @@ fr:
   intro: 'Éric Zemmerde, historien. Les bois sont remplacés : des jeunes dans les herbes, les anciens poussés dehors. Je vais les trier par niveau. Toi tu travailles, moi j''ai un livre à finir.'
   introAgain: 'Encore toi ? Le tri n''avance pas. J''y vois un complot, et tu en es.'
   step: 'Épreuve {n} sur {total}'
+  duel: Préparer le duel
   cta: Ouvrir le carnet de tri
   progress: '{n} appeaux trouvés sur {total}'
   levels: Sauvages de niveau {min} à {max}

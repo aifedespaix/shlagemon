@@ -5,205 +5,245 @@ fr:
     outro: 'Éric Zemmerde : « Tu choisis désormais ce qui sort du bois. Je n’ai jamais dit autre chose. On m’a mal lu. »'
     steps:
       '1':
-        title: Appeau à Morveux 1/5
+        title: Appeau à Morveux 1/6
         line: '« Premier tri : ceux qui savent aligner trois croix. Les croix, c''est notre patrimoine. »'
         hint: 3 morpions gagnés au Village Boule.
       '2':
-        title: Appeau à Morveux 2/5
+        title: Appeau à Morveux 2/6
         line: « Va dormir sur un canapé. Il faut savoir ce que font les assistés pour les dénoncer. »
         hint: Une sieste sur le canapé.
       '3':
-        title: Appeau à Morveux 3/5
+        title: Appeau à Morveux 3/6
         line: '« Cent victoires. Napoléon en a fait autant, je l''ai démontré au tome sept. »'
         hint: 100 combats gagnés.
       '4':
-        title: Appeau à Morveux 4/5
+        title: Appeau à Morveux 4/6
         line: '« Renverse un roi. Uniquement parce que ce n''est pas le bon. »'
         hint: Battre un roi ou une reine.
       '5':
-        title: Appeau à Morveux 5/5
+        title: Appeau à Morveux 5/6
         line: '« Démine. Ils en ont mis partout. Qui, « ils » ? Voilà bien une question suspecte. »'
         hint: Une partie de démineur gagnée sur le PC.
       '6':
-        title: Appeau à Boutonneux 1/5
+        title: Appeau à Morveux 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '7':
+        title: Appeau à Boutonneux 1/6
         line: '« Coule une flotte. Toute embarcation est une invasion, même un pédalo. »'
         hint: Une bataille navale gagnée.
-      '7':
-        title: Appeau à Boutonneux 2/5
+      '8':
+        title: Appeau à Boutonneux 2/6
         line: '« L''arène. Rome est tombée faute d''arènes. C''est faux, mais je le dis avec autorité. »'
         hint: 'Un combat d''arène gagné.'
-      '8':
-        title: Appeau à Boutonneux 3/5
+      '9':
+        title: Appeau à Boutonneux 3/6
         line: '« Attrape-en cinquante, que je les fiche. Pour des raisons purement historiques. »'
         hint: 50 Shlagémons capturés.
-      '9':
-        title: Appeau à Boutonneux 4/5
+      '10':
+        title: Appeau à Boutonneux 4/6
         line: '« Trois naissances. Je choisirai les prénoms, évidemment. »'
         hint: 3 œufs éclos au poulailler.
-      '10':
-        title: Appeau à Boutonneux 5/5
+      '11':
+        title: Appeau à Boutonneux 5/6
         line: '« Cinq mains au blackjack. Vingt et un, l''âge où l''on commence à me contredire. »'
         hint: 5 mains gagnées au blackjack.
-      '11':
-        title: Appeau à Crevards 1/5
+      '12':
+        title: Appeau à Boutonneux 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '13':
+        title: Appeau à Crevards 1/6
         line: '« Remets chaque pièce à sa place. Sa place d''origine. Tu vois où je veux en venir. »'
         hint: Un taquin résolu.
-      '12':
-        title: Appeau à Crevards 2/5
+      '14':
+        title: Appeau à Crevards 2/6
         line: « Dix mains. Mes amendes ne se paient pas toutes seules. »
         hint: 10 mains gagnées au blackjack.
-      '13':
-        title: Appeau à Crevards 3/5
+      '15':
+        title: Appeau à Crevards 3/6
         line: '« Le poker : mentir avec aplomb devant des gens. Je n''ai rien à t''apprendre, regarde-moi. »'
         hint: Une partie de poker gagnée.
-      '14':
-        title: Appeau à Crevards 4/5
+      '16':
+        title: Appeau à Crevards 4/6
         line: « Donne dix objets aux pauvres. Aux nôtres. Vérifie leurs papiers avant. »
         hint: 10 objets donnés chez Émmosüce.
-      '15':
-        title: Appeau à Crevards 5/5
+      '17':
+        title: Appeau à Crevards 5/6
         line: '« Trois arènes. La troisième compte comme un diplôme, j''en ai déjà de judiciaires. »'
         hint: '3 combats d''arène gagnés.'
-      '16':
-        title: Appeau à Tocards 1/5
+      '18':
+        title: Appeau à Crevards 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '19':
+        title: Appeau à Tocards 1/6
         line: '« Aligne quatre. Trois, c''est déjà un complot ; quatre, c''est un programme. »'
         hint: Un puissance 4 gagné.
-      '17':
-        title: Appeau à Tocards 2/5
+      '20':
+        title: Appeau à Tocards 2/6
         line: '« L''élevage. Surveille bien qui se reproduit avec qui, je tiens un registre. »'
         hint: Un élevage lancé à la pension.
-      '18':
-        title: Appeau à Tocards 3/5
+      '21':
+        title: Appeau à Tocards 3/6
         line: '« Le mot de passe est caché dans un mode d''emploi. Comme ma pensée dans mes livres : personne ne le lit. »'
         hint: 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
-      '19':
-        title: Appeau à Tocards 4/5
+      '22':
+        title: Appeau à Tocards 4/6
         line: '« Les échecs. Les blancs commencent. C''est tout ce que je retiens du jeu. »'
         hint: 'Une partie d''échecs gagnée sur le PC.'
-      '20':
-        title: Appeau à Tocards 5/5
+      '23':
+        title: Appeau à Tocards 5/6
         line: '« Vends de l''ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »'
         hint: 'Une vente d''ÉTRC gagnante.'
-      '21':
-        title: Appeau à Beaufs 1/5
+      '24':
+        title: Appeau à Tocards 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '25':
+        title: Appeau à Beaufs 1/6
         line: '« Trouve la combinaison. Il y a un code caché partout, je l''ai toujours dit. »'
         hint: Un ShlagMind trouvé à Clito Land.
-      '22':
-        title: Appeau à Beaufs 2/5
+      '26':
+        title: Appeau à Beaufs 2/6
         line: « Entraîne-toi deux fois. La jeunesse est molle depuis environ 1789. »
         hint: 2 entraînements finis au dojo.
-      '23':
-        title: Appeau à Beaufs 3/5
+      '27':
+        title: Appeau à Beaufs 3/6
         line: '« Des implants. Contre le remplacement, je suis. Pour les pièces de rechange, je suis pour. »'
         hint: '10 implants posés à l''usine.'
-      '24':
-        title: Appeau à Beaufs 4/5
+      '28':
+        title: Appeau à Beaufs 4/6
         line: '« Trois nuits à l''auberge. Note qui y dort. Simple curiosité d''historien. »'
         hint: '3 séjours à l''auberge.'
-      '25':
-        title: Appeau à Beaufs 5/5
+      '29':
+        title: Appeau à Beaufs 5/6
         line: '« Répète mes cris sans te tromper. Ne pense pas, répète. C''est tout le principe de mon émission. »'
         hint: Gagner le concours de cris à la Palombière.
-      '26':
-        title: Appeau à Lourdauds 1/5
+      '30':
+        title: Appeau à Beaufs 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '31':
+        title: Appeau à Lourdauds 1/6
         line: '« Repousse le ciel. Tout ce qui vient d''ailleurs doit y retourner, météorites comprises. »'
         hint: '5 vagues d''astéroïdes repoussées au labo.'
-      '27':
-        title: Appeau à Lourdauds 2/5
+      '32':
+        title: Appeau à Lourdauds 2/6
         line: '« Trois expéditions. Moi, je reste : quelqu''un doit commenter. »'
         hint: 3 expéditions menées au labo.
-      '28':
-        title: Appeau à Lourdauds 3/5
+      '33':
+        title: Appeau à Lourdauds 3/6
         line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
         hint: Un sudoku résolu sur le PC.
-      '29':
-        title: Appeau à Lourdauds 4/5
+      '34':
+        title: Appeau à Lourdauds 4/6
         line: '« Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »'
         hint: Une donne de tarot gagnée.
-      '30':
-        title: Appeau à Lourdauds 5/5
+      '35':
+        title: Appeau à Lourdauds 5/6
         line: '« Trois siestes. La France se réveillera quand j''aurai fini les miennes. »'
         hint: 3 siestes sur le canapé.
-      '31':
-        title: Appeau à Relous 1/5
+      '36':
+        title: Appeau à Lourdauds 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '37':
+        title: Appeau à Relous 1/6
         line: '« Trouve trois chromatiques. La couleur différente m''obsède, c''est médical. »'
         hint: 3 Shlagémons chromatiques capturés.
-      '32':
-        title: Appeau à Relous 2/5
+      '38':
+        title: Appeau à Relous 2/6
         line: « Dix naissances. Enfin un taux de natalité dont je ne me plaindrai que demain. »
         hint: 10 œufs éclos.
-      '33':
-        title: Appeau à Relous 3/5
+      '39':
+        title: Appeau à Relous 3/6
         line: '« Deux cents captures. Pour le fichier. Quel fichier ? Celui qui n''existe pas. »'
         hint: 200 Shlagémons capturés.
-      '34':
-        title: Appeau à Relous 4/5
+      '40':
+        title: Appeau à Relous 4/6
         line: '« Noircis les cases. Comme mes relectures de l''Histoire, mais à l''envers : je blanchis. »'
         hint: Un picross résolu sur le PC.
-      '35':
-        title: Appeau à Relous 5/5
+      '41':
+        title: Appeau à Relous 5/6
         line: '« Cherche sur Splotireichy. Mon émission n''y est plus : censure. Ou pas d''audience. Censure. »'
         hint: 3 recherches sur Splotireichy.
-      '36':
-        title: Appeau à Cassos 1/5
+      '42':
+        title: Appeau à Relous 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '43':
+        title: Appeau à Cassos 1/6
         line: '« Dix rois. Je ne suis contre la monarchie que tant qu''on ne me la propose pas. »'
         hint: 10 victoires contre des rois ou des reines.
-      '37':
-        title: Appeau à Cassos 2/5
+      '44':
+        title: Appeau à Cassos 2/6
         line: '« Un défi. Un vrai, pas un débat : dans les débats, je coupe le micro. »'
         hint: 'Un défi d''arène réussi.'
-      '38':
-        title: Appeau à Cassos 3/5
+      '45':
+        title: Appeau à Cassos 3/6
         line: '« Cinq entraînements. Le déclin s''arrête à la sueur, je ne transpire pas, c''est toi qui l''arrêtes. »'
         hint: 5 entraînements au dojo.
-      '39':
-        title: Appeau à Cassos 4/5
+      '46':
+        title: Appeau à Cassos 4/6
         line: '« Pousse des caisses dehors. Tu vois, tu sais le faire. »'
         hint: Un niveau de sokoban réussi.
-      '40':
-        title: Appeau à Cassos 5/5
+      '47':
+        title: Appeau à Cassos 5/6
         line: '« Ouvre vingt boîtes. L''une d''elles contient peut-être un lecteur de mon livre. »'
         hint: 20 loot boxes ouvertes.
-      '41':
-        title: Appeau à Nervis 1/5
+      '48':
+        title: Appeau à Cassos 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '49':
+        title: Appeau à Nervis 1/6
         line: '« Fais du troc au marché noir. Entre patriotes, on ne déclare rien. »'
         hint: 3 trocs sur Slip Road.
-      '42':
-        title: Appeau à Nervis 2/5
+      '50':
+        title: Appeau à Nervis 2/6
         line: '« Dix tournées. Après la sixième, mes chiffres deviennent presque justes. »'
         hint: 10 tournées au bar.
-      '43':
-        title: Appeau à Nervis 3/5
+      '51':
+        title: Appeau à Nervis 3/6
         line: '« Trois défis. Ma candidature a fait sept pour cent, je sais ce qu''est la difficulté. »'
         hint: '3 défis d''arène réussis.'
-      '44':
-        title: Appeau à Nervis 4/5
+      '52':
+        title: Appeau à Nervis 4/6
         line: '« Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »'
         hint: '5 fusions à l''établi.'
-      '45':
-        title: Appeau à Nervis 5/5
+      '53':
+        title: Appeau à Nervis 5/6
         line: '« Reforme des paires. Un même avec un même, c''est tout mon projet de société. »'
         hint: Une partie de paires gagnée au Village Giga Schlag.
-      '46':
-        title: Appeau à Fin du Monde 1/5
+      '54':
+        title: Appeau à Nervis 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
+      '55':
+        title: Appeau à Fin du Monde 1/6
         line: '« Tiens tête aux enragés trois fois. Ce sont mes lecteurs : ils sont agités, ils n''ont pas fini le livre. »'
         hint: '3 attaques surprises repoussées d''affilée.'
-      '47':
-        title: Appeau à Fin du Monde 2/5
+      '56':
+        title: Appeau à Fin du Monde 2/6
         line: « Trois arènes sous le ciel qui tourne. Le ciel aussi est contre nous. »
         hint: '3 victoires d''arène pendant l''anomalie.'
-      '48':
-        title: Appeau à Fin du Monde 3/5
+      '57':
+        title: Appeau à Fin du Monde 3/6
         line: '« Vingt vagues. Je les avais annoncées, au tome onze, sous un autre nom. »'
         hint: '20 vagues d''astéroïdes repoussées.'
-      '49':
-        title: Appeau à Fin du Monde 4/5
+      '58':
+        title: Appeau à Fin du Monde 4/6
         line: '« Cinq cents combats. Une guerre de civilisation, menée par toi, commentée par moi. »'
         hint: 500 combats gagnés.
-      '50':
-        title: Appeau à Fin du Monde 5/5
+      '59':
+        title: Appeau à Fin du Monde 5/6
         line: '« Vingt couronnes. Il en restera une pour moi. C''est un fait. »'
         hint: 20 victoires contre des rois ou des reines.
+      '60':
+        title: Appeau à Fin du Monde 6/6
+        line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
+        hint: 'Palombière : gagne le duel de cartes.'
   caillou:
     title: Pas un cheveu qui dépasse
     reward: Caillou te donne enfin un mot gentil. Un seul. Il l'a emprunté.
@@ -626,205 +666,245 @@ en:
     outro: 'Éric Zemmerde: “You now choose what comes out of the woods. I never said otherwise. I was misread.”'
     steps:
       '1':
-        title: Snotty Brat Call 1/5
+        title: Snotty Brat Call 1/6
         line: '"First sorting: those who can line up three crosses. Crosses are our heritage."'
         hint: Win 3 noughts and crosses in Village Boule.
       '2':
-        title: Snotty Brat Call 2/5
+        title: Snotty Brat Call 2/6
         line: '"Go sleep on a couch. One must know what scroungers do to denounce them."'
         hint: Take one nap on the couch.
       '3':
-        title: Snotty Brat Call 3/5
+        title: Snotty Brat Call 3/6
         line: '"One hundred victories. Napoleon did as many, I proved it in volume seven."'
         hint: Win 100 fights.
       '4':
-        title: Snotty Brat Call 4/5
+        title: Snotty Brat Call 4/6
         line: '"Topple a king. Only because he is the wrong one."'
         hint: Beat a king or queen.
       '5':
-        title: Snotty Brat Call 5/5
+        title: Snotty Brat Call 5/6
         line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
         hint: Win a minesweeper game on the computer.
       '6':
-        title: Pimply Call 1/5
+        title: Snotty Brat Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '7':
+        title: Pimply Call 1/6
         line: '"Sink a fleet. Every boat is an invasion, pedal boats included."'
         hint: Win one game of battleship.
-      '7':
-        title: Pimply Call 2/5
+      '8':
+        title: Pimply Call 2/6
         line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
         hint: Win one arena fight.
-      '8':
-        title: Pimply Call 3/5
+      '9':
+        title: Pimply Call 3/6
         line: '"Catch fifty so I can file them. For purely historical reasons."'
         hint: Catch 50 Shlagémons.
-      '9':
-        title: Pimply Call 4/5
+      '10':
+        title: Pimply Call 4/6
         line: '"Three births. I will choose the first names, obviously."'
         hint: Hatch 3 eggs in the henhouse.
-      '10':
-        title: Pimply Call 5/5
+      '11':
+        title: Pimply Call 5/6
         line: '"Five blackjack hands. Twenty-one, the age people start contradicting me."'
         hint: Win 5 blackjack hands.
-      '11':
-        title: Cheapskate Call 1/5
+      '12':
+        title: Pimply Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '13':
+        title: Cheapskate Call 1/6
         line: '"Put every piece back in its place. Its original place. You see my point."'
         hint: Solve one sliding puzzle.
-      '12':
-        title: Cheapskate Call 2/5
+      '14':
+        title: Cheapskate Call 2/6
         line: '"Ten hands. My fines do not pay themselves."'
         hint: Win 10 blackjack hands.
-      '13':
-        title: Cheapskate Call 3/5
+      '15':
+        title: Cheapskate Call 3/6
         line: '"Poker: lying with confidence in front of people. Just watch me."'
         hint: Win one game of poker.
-      '14':
-        title: Cheapskate Call 4/5
+      '16':
+        title: Cheapskate Call 4/6
         line: '"Give ten items to the poor. Our poor. Check their papers first."'
         hint: Donate 10 items to Émmosüce.
-      '15':
-        title: Cheapskate Call 5/5
+      '17':
+        title: Cheapskate Call 5/6
         line: '"Three arenas. The third counts as a diploma, I already hold judicial ones."'
         hint: Win 3 arena fights.
-      '16':
-        title: Loser Call 1/5
+      '18':
+        title: Cheapskate Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '19':
+        title: Loser Call 1/6
         line: '"Line up four. Three is a plot; four is a manifesto."'
         hint: Win one game of connect four.
-      '17':
-        title: Loser Call 2/5
+      '20':
+        title: Loser Call 2/6
         line: '"Breeding. Watch who reproduces with whom, I keep a register."'
         hint: Start one breeding.
-      '18':
-        title: Loser Call 3/5
+      '21':
+        title: Loser Call 3/6
         line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
         hint: 'Read the forgotten file on the computer, then give the word at the hide.'
-      '19':
-        title: Loser Call 4/5
+      '22':
+        title: Loser Call 4/6
         line: '"Chess. White moves first. That is all I retain from the game."'
         hint: Win a chess game on the computer.
-      '20':
-        title: Loser Call 5/5
+      '23':
+        title: Loser Call 5/6
         line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
         hint: Sell ÉTRC at a profit once.
-      '21':
-        title: Redneck Call 1/5
+      '24':
+        title: Loser Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '25':
+        title: Redneck Call 1/6
         line: '"Crack the code. There is a hidden code everywhere, I always said so."'
         hint: Crack one ShlagMind in Clito Land.
-      '22':
-        title: Redneck Call 2/5
+      '26':
+        title: Redneck Call 2/6
         line: '"Train twice. Youth has been soft since about 1789."'
         hint: Finish 2 dojo sessions.
-      '23':
-        title: Redneck Call 3/5
+      '27':
+        title: Redneck Call 3/6
         line: '"Implants. Against replacement I stand. For spare parts I am in favour."'
         hint: Install 10 implants at the factory.
-      '24':
-        title: Redneck Call 4/5
+      '28':
+        title: Redneck Call 4/6
         line: '"Three nights at the inn. Note who sleeps there. A historian''s curiosity."'
         hint: Stay 3 times at the inn.
-      '25':
-        title: Redneck Call 5/5
+      '29':
+        title: Redneck Call 5/6
         line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
         hint: Win the call contest at the hide.
-      '26':
-        title: Clumsy Oaf Call 1/5
+      '30':
+        title: Redneck Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '31':
+        title: Clumsy Oaf Call 1/6
         line: '"Push back the sky. Whatever comes from elsewhere goes back, meteorites included."'
         hint: Clear 5 asteroid waves at the lab.
-      '27':
-        title: Clumsy Oaf Call 2/5
+      '32':
+        title: Clumsy Oaf Call 2/6
         line: '"Three expeditions. I stay: someone has to comment."'
         hint: Run 3 lab expeditions.
-      '28':
-        title: Clumsy Oaf Call 3/5
+      '33':
+        title: Clumsy Oaf Call 3/6
         line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
         hint: Solve one sudoku on the computer.
-      '29':
-        title: Clumsy Oaf Call 4/5
+      '34':
+        title: Clumsy Oaf Call 4/6
         line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
         hint: Win one deal of tarot.
-      '30':
-        title: Clumsy Oaf Call 5/5
+      '35':
+        title: Clumsy Oaf Call 5/6
         line: '"Three naps. France will wake up when I am done with mine."'
         hint: Take 3 naps on the couch.
-      '31':
-        title: Pain-in-the-neck Call 1/5
+      '36':
+        title: Clumsy Oaf Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '37':
+        title: Pain-in-the-neck Call 1/6
         line: '"Find three shinies. Different colours obsess me, it is medical."'
         hint: Catch 3 shiny Shlagémons.
-      '32':
-        title: Pain-in-the-neck Call 2/5
+      '38':
+        title: Pain-in-the-neck Call 2/6
         line: '"Ten births. A birth rate I will only complain about tomorrow."'
         hint: Hatch 10 eggs.
-      '33':
-        title: Pain-in-the-neck Call 3/5
+      '39':
+        title: Pain-in-the-neck Call 3/6
         line: '"Two hundred catches. For the file. What file? The one that does not exist."'
         hint: Catch 200 Shlagémons.
-      '34':
-        title: Pain-in-the-neck Call 4/5
+      '40':
+        title: Pain-in-the-neck Call 4/6
         line: '"Fill the squares. Like my history, except there I whitewash."'
         hint: Solve one picross on the computer.
-      '35':
-        title: Pain-in-the-neck Call 5/5
+      '41':
+        title: Pain-in-the-neck Call 5/6
         line: '"Search Splotireichy. My show is gone: censorship. Or no audience. Censorship."'
         hint: Search 3 times on Splotireichy.
-      '36':
-        title: Trailer Park Call 1/5
+      '42':
+        title: Pain-in-the-neck Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '43':
+        title: Trailer Park Call 1/6
         line: '"Ten kings. I only oppose monarchy until someone offers it to me."'
         hint: Beat kings or queens 10 times.
-      '37':
-        title: Trailer Park Call 2/5
+      '44':
+        title: Trailer Park Call 2/6
         line: '"A challenge. A real one, not a debate: in debates I cut the mic."'
         hint: Clear one arena challenge.
-      '38':
-        title: Trailer Park Call 3/5
+      '45':
+        title: Trailer Park Call 3/6
         line: '"Five sessions. Decline stops with sweat; I do not sweat, so you stop it."'
         hint: Finish 5 dojo sessions.
-      '39':
-        title: Trailer Park Call 4/5
+      '46':
+        title: Trailer Park Call 4/6
         line: '"Push crates out. See, you can do it."'
         hint: Solve one sokoban level.
-      '40':
-        title: Trailer Park Call 5/5
+      '47':
+        title: Trailer Park Call 5/6
         line: '"Open twenty boxes. One may contain a reader of my book."'
         hint: Open 20 loot boxes.
-      '41':
-        title: Goon Call 1/5
+      '48':
+        title: Trailer Park Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '49':
+        title: Goon Call 1/6
         line: '"Barter on the black market. Among patriots we declare nothing."'
         hint: Make 3 trades on Slip Road.
-      '42':
-        title: Goon Call 2/5
+      '50':
+        title: Goon Call 2/6
         line: '"Ten rounds. After the sixth, my figures are almost right."'
         hint: Drink 10 rounds at the bar.
-      '43':
-        title: Goon Call 3/5
+      '51':
+        title: Goon Call 3/6
         line: '"Three challenges. My campaign got seven percent, I know hardship."'
         hint: Clear 3 arena challenges.
-      '44':
-        title: Goon Call 4/5
+      '52':
+        title: Goon Call 4/6
         line: '"Merge. No, not peoples. Items. Do not confuse them."'
         hint: Craft 5 times at the workbench.
-      '45':
-        title: Goon Call 5/5
+      '53':
+        title: Goon Call 5/6
         line: '"Make pairs. Like with like, that is my whole plan for society."'
         hint: Win one game of pairs in Giga Schlag village.
-      '46':
-        title: End of the World Call 1/5
+      '54':
+        title: Goon Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
+      '55':
+        title: End of the World Call 1/6
         line: '"Hold off the rabid three times. They are my readers: restless, they never finished the book."'
         hint: Beat 3 surprise attacks in a row.
-      '47':
-        title: End of the World Call 2/5
+      '56':
+        title: End of the World Call 2/6
         line: '"Three arenas under the spinning sky. The sky is against us too."'
         hint: Win 3 arena fights during the anomaly.
-      '48':
-        title: End of the World Call 3/5
+      '57':
+        title: End of the World Call 3/6
         line: '"Twenty waves. I announced them in volume eleven, under another name."'
         hint: Clear 20 asteroid waves.
-      '49':
-        title: End of the World Call 4/5
+      '58':
+        title: End of the World Call 4/6
         line: '"Five hundred fights. A war of civilisations, fought by you, narrated by me."'
         hint: Win 500 fights.
-      '50':
-        title: End of the World Call 5/5
+      '59':
+        title: End of the World Call 5/6
         line: '"Twenty crowns. One will be left for me. That is a fact."'
         hint: Beat kings or queens 20 times.
+      '60':
+        title: End of the World Call 6/6
+        line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+        hint: 'At the hide: win the card duel.'
   caillou:
     title: Not one hair out of place
     reward: Caillou finally says something nice. Once. It is on loan.

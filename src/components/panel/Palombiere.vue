@@ -12,6 +12,7 @@ const { t } = useI18n()
 
 const k = 'components.panel.Palombiere'
 const contest = ref(false)
+const duel = ref(false)
 const word = ref('')
 const wrong = ref(false)
 
@@ -20,6 +21,7 @@ const goal = computed(() => appeau.goal)
 const target = computed(() => goal.value?.target)
 /** Le concours et le mot de passe se jouent ici : pas de « Y aller ». */
 const onSpot = computed(() => goal.value?.counter === 'contest')
+const isDuel = computed(() => goal.value?.counter === 'duel')
 const password = computed(() => goal.value?.counter === 'password')
 const goBlocked = computed(() => quests.goBlockedReason(target.value))
 
@@ -52,7 +54,9 @@ function createIntro(next: () => void): DialogNode[] {
 </script>
 
 <template>
+  <AppeauDuel v-if="duel" :index="appeau.tier" @close="duel = false" />
   <PanelPoiDialogFlow
+    v-else
     :title="t(`${k}.title`)"
     :character="zemmerde"
     :create-intro="createIntro"
@@ -119,6 +123,9 @@ function createIntro(next: () => void): DialogNode[] {
             <UiButton v-if="onSpot" native-type="button" block @click="contest = true">
               {{ t(`${k}.contest`) }}
             </UiButton>
+            <UiButton v-else-if="isDuel" native-type="button" block @click="duel = true">
+              {{ t(`${k}.duel`) }}
+            </UiButton>
             <UiButton
               v-else-if="target && !password"
               variant="tonal"
@@ -129,7 +136,7 @@ function createIntro(next: () => void): DialogNode[] {
             >
               {{ t(`${k}.go`) }}
             </UiButton>
-            <span v-if="target && goBlocked && !onSpot && !password" class="text-xs op-70">{{ goBlocked }}</span>
+            <span v-if="target && goBlocked && !onSpot && !password && !isDuel" class="text-xs op-70">{{ goBlocked }}</span>
           </template>
           <p v-else class="m-0 text-sm">
             {{ t(`${k}.waitAnomaly`) }}

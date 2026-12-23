@@ -152,6 +152,9 @@ export const shlagedexSerializer: Serializer = {
         || shlagemons.find(m => m.base.id === active!.base.id)
       if (found)
         active = found
+      // Une carte prêtée par un duel d'appeau ne doit pas survivre à un rechargement.
+      else if (active.id.startsWith('lent-'))
+        active = shlagemons[0] ?? null
     }
 
     const effects = (parsed.effects || []).map(e => ({

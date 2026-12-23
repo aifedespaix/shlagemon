@@ -27,7 +27,7 @@ export function geneFactor(mon: Pick<DexShlagemon, 'genes'>, stat: GeneStat): nu
 }
 
 /** Générateur reproductible (FNV-1a puis mulberry32) à partir d'un texte. */
-function seededRng(seed: string): () => number {
+export function seededRng(seed: string): () => number {
   let h = 2166136261
   for (let i = 0; i < seed.length; i++)
     h = Math.imul(h ^ seed.charCodeAt(i), 16777619)

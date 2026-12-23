@@ -38,6 +38,8 @@ const props = withDefaults(defineProps<{
   trainerCorrupted?: boolean
   /** Dernier Shlagémon de l'équipe adverse : sa chute fait réagir le dresseur par une défaite. */
   lastEnemy?: boolean
+  /** Combat prêté (duel d'appeau) : rien ne va dans les statistiques. */
+  untracked?: boolean
 }>(), {
   clickAttack: true,
   captureEnabled: true,
@@ -49,6 +51,7 @@ const props = withDefaults(defineProps<{
   captureLock: undefined,
   trainer: undefined,
   lastEnemy: false,
+  untracked: false,
 })
 
 const emit = defineEmits<{
@@ -560,12 +563,15 @@ function emitResult(result: 'win' | 'lose' | 'draw') {
 function handleEnd() {
   const win = enemyHp.value <= 0 && playerHp.value > 0
   const lose = playerHp.value <= 0 && enemyHp.value > 0
-  useStatsStore().recordFight(displayedPlayer.value.id, displayedEnemy.value, win
-    ? 'win'
-    : lose ? 'lose' : 'draw')
+  if (!props.untracked) {
+    useStatsStore().recordFight(displayedPlayer.value.id, displayedEnemy.value, win
+      ? 'win'
+      : lose ? 'lose' : 'draw')
+  }
   if (win) {
     dex.recordDefeat(displayedPlayer.value, displayedEnemy.value)
-    motionOnboarding.registerKill(fightHitByGesture)
+    if (!props.untracked)
+      motionOnboarding.registerKill(fightHitByGesture)
     fightHitByGesture = false
     emitResult('win')
   }

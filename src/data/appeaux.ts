@@ -45,6 +45,7 @@ const TARGETS = {
   breed: poi('breeding'),
   password: poi('palombiere'),
   contest: poi('palombiere'),
+  duel: poi('palombiere'),
   dojo: poi('dojo'),
   implant: poi('factory'),
   rest: poi('restHome'),
@@ -74,7 +75,12 @@ function appeau(index: number, id: string, color: string, steps: [AppeauCounter,
     min: index * 20 + 1,
     max: index * 20 + 20,
     color,
-    steps: steps.map(([counter, need]) => ({ counter, need, target: TARGETS[counter] })),
+    // Chaque suite se termine par le duel de cartes contre Zemmerde.
+    steps: [
+      ...steps,
+      ['duel', 1] as [AppeauCounter, number],
+    ]
+      .map(([counter, need]) => ({ counter, need, target: TARGETS[counter] })),
   }
 }
 

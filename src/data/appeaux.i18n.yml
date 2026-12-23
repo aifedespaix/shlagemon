@@ -7,6 +7,7 @@ en:
       '3': Win 100 fights.
       '4': Beat a king or queen.
       '5': Win a minesweeper game on the computer.
+      '6': Beat Zemmerde in a card duel at the hide.
   boutonneux:
     name: Pimply Call
     steps:
@@ -15,6 +16,7 @@ en:
       '3': Catch 50 Shlagémons.
       '4': Hatch 3 eggs in the henhouse.
       '5': Win 5 blackjack hands.
+      '6': Beat Zemmerde in a card duel at the hide.
   crevards:
     name: Cheapskate Call
     steps:
@@ -23,6 +25,7 @@ en:
       '3': Win one game of poker.
       '4': Donate 10 items to Émmosüce.
       '5': Win 3 arena fights.
+      '6': Beat Zemmerde in a card duel at the hide.
   tocards:
     name: Loser Call
     steps:
@@ -31,6 +34,7 @@ en:
       '3': 'Read the forgotten file on the computer, then give the word at the hide.'
       '4': Win a chess game on the computer.
       '5': Sell ÉTRC at a profit once.
+      '6': Beat Zemmerde in a card duel at the hide.
   beaufs:
     name: Redneck Call
     steps:
@@ -39,6 +43,7 @@ en:
       '3': Install 10 implants at the factory.
       '4': Stay 3 times at the inn.
       '5': Win the call contest at the hide.
+      '6': Beat Zemmerde in a card duel at the hide.
   lourdauds:
     name: Clumsy Oaf Call
     steps:
@@ -47,6 +52,7 @@ en:
       '3': Solve one sudoku on the computer.
       '4': Win one deal of tarot.
       '5': Take 3 naps on the couch.
+      '6': Beat Zemmerde in a card duel at the hide.
   relous:
     name: Pain-in-the-neck Call
     steps:
@@ -55,6 +61,7 @@ en:
       '3': Catch 200 Shlagémons.
       '4': Solve one picross on the computer.
       '5': Search 3 times on Splotireichy.
+      '6': Beat Zemmerde in a card duel at the hide.
   cassos:
     name: Trailer Park Call
     steps:
@@ -63,6 +70,7 @@ en:
       '3': Finish 5 dojo sessions.
       '4': Solve one sokoban level.
       '5': Open 20 loot boxes.
+      '6': Beat Zemmerde in a card duel at the hide.
   nervis:
     name: Goon Call
     steps:
@@ -71,6 +79,7 @@ en:
       '3': Clear 3 arena challenges.
       '4': Craft 5 times at the workbench.
       '5': Win one game of pairs in Giga Schlag village.
+      '6': Beat Zemmerde in a card duel at the hide.
   apocalypse:
     name: End of the World Call
     steps:
@@ -79,6 +88,7 @@ en:
       '3': Clear 20 asteroid waves.
       '4': Win 500 fights.
       '5': Beat kings or queens 20 times.
+      '6': Beat Zemmerde in a card duel at the hide.
 fr:
   morveux:
     name: Appeau à Morveux
@@ -88,6 +98,7 @@ fr:
       '3': 100 combats gagnés.
       '4': Battre un roi ou une reine.
       '5': Une partie de démineur gagnée sur le PC.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   boutonneux:
     name: Appeau à Boutonneux
     steps:
@@ -96,6 +107,7 @@ fr:
       '3': 50 Shlagémons capturés.
       '4': 3 œufs éclos au poulailler.
       '5': 5 mains gagnées au blackjack.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   crevards:
     name: Appeau à Crevards
     steps:
@@ -104,6 +116,7 @@ fr:
       '3': Une partie de poker gagnée.
       '4': 10 objets donnés chez Émmosüce.
       '5': '3 combats d''arène gagnés.'
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   tocards:
     name: Appeau à Tocards
     steps:
@@ -112,6 +125,7 @@ fr:
       '3': 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
       '4': 'Une partie d''échecs gagnée sur le PC.'
       '5': 'Une vente d''ÉTRC gagnante.'
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   beaufs:
     name: Appeau à Beaufs
     steps:
@@ -120,6 +134,7 @@ fr:
       '3': '10 implants posés à l''usine.'
       '4': '3 séjours à l''auberge.'
       '5': Gagner le concours de cris à la Palombière.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   lourdauds:
     name: Appeau à Lourdauds
     steps:
@@ -128,6 +143,7 @@ fr:
       '3': Un sudoku résolu sur le PC.
       '4': Une donne de tarot gagnée.
       '5': 3 siestes sur le canapé.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   relous:
     name: Appeau à Relous
     steps:
@@ -136,6 +152,7 @@ fr:
       '3': 200 Shlagémons capturés.
       '4': Un picross résolu sur le PC.
       '5': 3 recherches sur Splotireichy.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   cassos:
     name: Appeau à Cassos
     steps:
@@ -144,6 +161,7 @@ fr:
       '3': 5 entraînements au dojo.
       '4': Un niveau de sokoban réussi.
       '5': 20 loot boxes ouvertes.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   nervis:
     name: Appeau à Nervis
     steps:
@@ -152,6 +170,7 @@ fr:
       '3': '3 défis d''arène réussis.'
       '4': '5 fusions à l''établi.'
       '5': Une partie de paires gagnée au Village Giga Schlag.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
   apocalypse:
     name: Appeau à Fin du Monde
     steps:
@@ -160,3 +179,4 @@ fr:
       '3': '20 vagues d''astéroïdes repoussées.'
       '4': 500 combats gagnés.
       '5': 20 victoires contre des rois ou des reines.
+      '6': 'Battre Zemmerde en duel de cartes, à la Palombière.'
