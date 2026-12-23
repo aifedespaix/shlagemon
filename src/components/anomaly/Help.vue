@@ -60,6 +60,12 @@ function replay() {
 }
 
 onBeforeUnmount(() => (anomaly.replaying = false))
+
+const epilogue = ref(false)
+function showEpilogue() {
+  open.value = false
+  epilogue.value = true
+}
 </script>
 
 <template>
@@ -167,6 +173,9 @@ onBeforeUnmount(() => (anomaly.replaying = false))
         <p v-if="busy" class="text-center text-xs opacity-70">
           {{ t('components.anomaly.Help.replayBusy') }}
         </p>
+        <UiButton v-if="anomaly.bossDefeated" variant="outline" class="self-center" @click="showEpilogue">
+          {{ t('components.anomaly.Epilogue.open') }}
+        </UiButton>
         <div class="flex justify-center gap-2">
           <UiButton variant="outline" :disabled="busy" @click="replay">
             <span class="i-carbon-play-filled" aria-hidden="true" />
@@ -181,4 +190,5 @@ onBeforeUnmount(() => (anomaly.replaying = false))
   </UiModal>
 
   <AnomalyReveal v-if="anomaly.replaying" replay @done="anomaly.replaying = false" />
+  <AnomalyEpilogue v-model="epilogue" />
 </template>

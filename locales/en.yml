@@ -5599,6 +5599,18 @@ components:
         why: Merdant rehearsed all night. You can watch it again with the virus button at the top of the game.
         stay: Keep watching
         leave: Skip
+    Epilogue:
+      title: Epilogue
+      open: Replay the epilogue
+      intro: Merdant has fallen. Never have so many discovered they were in the resistance in a single night.
+      close: The end (we carry on anyway)
+      village10: Caillou opened a helpline on his couch. It mostly listens to the TV.
+      village20: The arena reads "In the resistance from the very first hour". The plaque went up on Tuesday.
+      village40: As lost as ever. The anomaly never found it.
+      village50: Uniforms washed up on the beach are resold as pyjamas.
+      village60: The breeder produced an egg with a little moustache. It is being raised differently.
+      village80: Oignon sells photos of Merdant to people who want to burn them, and the same ones to people who want to keep them.
+      village100: The bin is full of theses. Someone took one back, to "reread" it. Keep an eye open.
   resthome:
     TiredRow:
       level: Lv. {lvl}
@@ -5652,6 +5664,20 @@ components:
           - No room left. Push someone.
         done:
           - It got up by itself. It feels... light.
+    TvNews:
+      title: Couch News
+      quiet: Nothing to report. Our special correspondent fell asleep on the couch.
+      kings: 'Crime wave: {kings} kings beaten. Survivors demand a king to protect them.'
+      allKings: 'Power vacuum: no unbeaten king left. Markets welcome the stability.'
+      badges: '{badges} badges taken from the arenas. Police seek someone "looking pleased".'
+      shiny: 'Phenomenon: a shiny Shlagémon spotted ({shiny}). Experts suspect hygiene.'
+      captures: 'Consumer news: {captures} Shlagémons caught by one person. Ball prices soar.'
+      manyCaptures: '{captures} captures. The statistics office has created a category just for you.'
+      burnout: 'Labour: a Shlagémon signed off with exhaustion. Its trainer mentions "motivation".'
+      casino: 'Economy: one gambler loses {casinoLosses} games and revives the sector single-handed.'
+      fleeing: 'Heroism: trainer turns their back on someone weaker. A statue, seen from behind, is planned.'
+      anomaly: 'Special edition: uniformed silhouettes. The channel stresses that all is normal.'
+      boss: Merdant beaten. Those cheering him yesterday say they never knew him.
   belt:
     Button:
       label: Space belt (level {n})

@@ -48,6 +48,7 @@ const isRoomy = useMediaQuery('(min-width: 1200px)')
       <HeaderBallButton v-if="isPc && layout.showInfos" variant="action" :named="isRoomy" />
       <!-- Aide de l'anomalie : règles, objectif et cinématique -->
       <AnomalyHelp v-if="anomaly.active" :count="isPc" />
+      <AnomalyEpilogueWatcher v-if="anomaly.bossDefeated" />
       <HeaderMenu :hide-fullscreen="isPc" />
       <UiFullscreenToggle v-if="isPc && !pwaEnv.isTwa" />
     </nav>
