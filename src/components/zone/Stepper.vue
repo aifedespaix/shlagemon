@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
 import { laboratoryVillage } from '~/data/zones/villages/laboratory'
 import { toast } from '~/modules/toast'
 import { HAPTIC, vibrate } from '~/utils/haptics'
@@ -25,16 +25,16 @@ const appeauModal = useAppeauModalStore()
 /** Le sifflet n'a d'effet qu'en zone sauvage : la pastille n'apparaît que là. */
 const showAppeau = computed(() => appeau.tier > 0 && zone.current.type === 'sauvage')
 const appeauText = computed(() => {
-  if (appeau.active === null)
+  if (appeau.active === null || !appeau.range)
     return ''
-  if (appeau.active === GRAND_APPEAU)
+  if (appeau.active === SPACE_APPEAU)
     return String(appeau.grandLevel)
   const a = appeaux[appeau.active]
   return `${a.min}-${a.max}`
 })
 const appeauColor = computed(() => appeau.active === null
   ? undefined
-  : appeau.active === GRAND_APPEAU
+  : appeau.active === SPACE_APPEAU
     ? '#1f2937'
     : appeaux[appeau.active].color)
 const appeauLabel = computed(() => appeauText.value

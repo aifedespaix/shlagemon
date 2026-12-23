@@ -10,7 +10,7 @@ fr:
       Encore vérifier.
       Recommencer quand même.
 
-      (Willy : si tu oublies le mot de passe, lis le début des lignes.)
+      (E. Z. : si tu oublies le mot de passe, lis le début des lignes.)
   folder: Oubliés par les clients
   rules:
     text: |
@@ -125,7 +125,7 @@ en:
       Even if something moves, check it is not your brother-in-law.
       Yell "got it!" only afterwards.
 
-      (Willy: if you lose the password, read the start of the lines.)
+      (E. Z.: if you lose the password, read the start of the lines.)
   folder: Left behind by customers
   rules:
     text: |

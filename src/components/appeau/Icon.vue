@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
 
 /**
  * Le sifflet de la famille : de plus en plus décoré d'une tranche à l'autre
  * (plume, scotch, éclair de l'anomalie, crocs), en or avec une molette pour le
- * Grand Appeau. Décoratif : le nom est toujours écrit à côté.
+ * Appeau de l'espace. Décoratif : le nom est toujours écrit à côté.
  */
 const props = defineProps<{ index: number }>()
 
-const gold = computed(() => props.index >= GRAND_APPEAU)
+const gold = computed(() => props.index >= SPACE_APPEAU)
 const tier = computed(() => Math.min(props.index, appeaux.length - 1))
 const color = computed(() => gold.value ? '#dc2626' : appeaux[tier.value].color)
 </script>

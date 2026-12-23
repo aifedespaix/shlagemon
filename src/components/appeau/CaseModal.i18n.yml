@@ -1,7 +1,9 @@
 en:
   title: Decoy call case
-  help: Only one whistle sounds at a time, on wild Shlagémons only.
-  grand: The Great Decoy Call
+  help: 'One whistle at a time, on wild Shlagémons. Each one defeated uses a charge; {wins} wins without a whistle give one back.'
+  grand: Space Call
+  charges: '{n}/{max} charges'
+  empty: Empty
   dial: Level dial
   mine: Same as my Shlagémon (lv. {n})
   levels: Levels {min} to {max}
@@ -12,8 +14,10 @@ en:
   putAway: Put it away (zone levels)
 fr:
   title: Étui à appeaux
-  help: Un seul sifflet sonne à la fois, et seulement sur les sauvages.
-  grand: Le Grand Appeau
+  help: 'Un seul sifflet à la fois, sur les sauvages. Chacun vaincu use une charge ; {wins} victoires sans sifflet en rendent une.'
+  grand: Appeau de l'espace
+  charges: '{n}/{max} charges'
+  empty: Vide
   dial: Molette des niveaux
   mine: Comme mon Shlagémon (niv. {n})
   levels: Niveaux {min} à {max}

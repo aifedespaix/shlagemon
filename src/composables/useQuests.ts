@@ -112,10 +112,10 @@ export const useQuests = createSharedComposable(() => {
       captures: () => achievements.counters.captures,
       shiny: () => achievements.counters.shiny,
       rarity100: () => dex.shlagemons.filter(m => m.rarity >= 100).length,
-      ...Object.fromEntries(appeaux.map((_, i) => [
-        `appeau-${i + 1}`,
-        () => Number(appeau.tier > i),
-      ])),
+      ...Object.fromEntries(appeaux.flatMap((a, i) => a.steps.map((_, j) => [
+        `appeau-${i + 1}-${j + 1}`,
+        () => Number(appeau.tier > i || (appeau.tier === i && appeau.step > j)),
+      ]))),
     }
     const out: Record<string, number> = {}
     for (const { stat } of questSeries.flatMap(s => s.steps)) {

@@ -1,7 +1,7 @@
 import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcMail, PcMailAttachment } from '~/type/pc'
-import { balkanusse, dugenou, filou, volore } from '~/data/bar/regulars'
+import { balkanusse, dugenou, filou, volore, zemmerde } from '~/data/bar/regulars'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
@@ -11,7 +11,6 @@ import { marineLahaine } from '~/data/characters/marine-lahaine'
 import { norman } from '~/data/characters/norman'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { siphanus } from '~/data/characters/siphanus'
-import { willyChevrotine } from '~/data/characters/willy-chevrotine'
 import { roundPrice } from '~/utils/barRound'
 
 const KEY_ROOT = 'data.pc.mails'
@@ -92,9 +91,9 @@ export const pcMails: readonly PcMail[] = [
     bait: 'pubware',
     isUnlocked: ctx => ctx.highestLevel >= 10,
   }),
-  mail('willy-appeau', {
-    from: willyChevrotine,
-    address: 'willy@amis-du-gibier.fr',
+  mail('zemmerde-appeau', {
+    from: zemmerde,
+    address: 'eric@historien-autoproclame.fr',
     paragraphs: 3,
     isUnlocked: ctx => (ctx.appeauTier ?? 0) >= 3,
   }),

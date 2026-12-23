@@ -61,11 +61,11 @@ const prizes: Record<string, string> = {
 }
 
 const allSeries: QuestSeries[] = [
-  series('appeaux', 'willy-chevrotine', 20, appeaux.map((a, i): [string, number, QuestTarget] => [
-    `appeau-${i + 1}`,
+  series('appeaux', 'eric-zemmerde', 20, appeaux.flatMap((a, i) => a.steps.map((step, j): [string, number, QuestTarget?] => [
+    `appeau-${i + 1}-${j + 1}`,
     1,
-    a.target,
-  ]), 'i-game-icons:whistle'),
+    step.target,
+  ])), 'i-game-icons:whistle'),
   series('caillou', 'caillou', 10, [
     [
       'king:bois-de-bouffon',

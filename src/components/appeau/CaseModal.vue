@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
+import { APPEAU_CHARGES, appeaux, SPACE_APPEAU, SPACE_APPEAU_CHARGES, WINS_PER_CHARGE } from '~/data/appeaux'
 
-/** L'étui à appeaux : choisir lequel sonne, régler le Grand Appeau, ou tout ranger. */
+/** L'étui à appeaux : choisir lequel sonne, régler l'Appeau de l'espace, ou tout ranger. */
 const modal = useAppeauModalStore()
 const appeau = useAppeauStore()
 const dex = useShlagedexStore()
@@ -15,14 +15,16 @@ const rows = computed(() => appeaux.map((a, index) => ({
   owned: index < appeau.tier,
   // Gagné mais muet : sa tranche n'est pas encore ouverte.
   locked: index < appeau.tier && !appeau.canUse(index),
+  empty: index < appeau.tier && !appeau.charges[index],
+  left: appeau.charges[index],
   active: appeau.active === index,
 })))
-const grandActive = computed(() => appeau.active === GRAND_APPEAU)
+const grandActive = computed(() => appeau.active === SPACE_APPEAU)
 const mine = computed(() => dex.activeShlagemon?.lvl ?? 1)
 
 function level(value: number) {
   appeau.setGrandLevel(value)
-  appeau.use(GRAND_APPEAU)
+  appeau.use(SPACE_APPEAU)
 }
 
 /** Vers la Palombière, pour les quêtes des appeaux qui manquent. */
@@ -39,7 +41,7 @@ function goQuest() {
   <UiModal v-model="modal.isVisible" :title="t('components.appeau.CaseModal.title')" size="sm">
     <div class="flex flex-col gap-2">
       <p class="m-0 text-xs op-70">
-        {{ t('components.appeau.CaseModal.help') }}
+        {{ t('components.appeau.CaseModal.help', { wins: WINS_PER_CHARGE }) }}
       </p>
 
       <div
@@ -48,8 +50,8 @@ function goQuest() {
         :class="grandActive ? 'border-amber-500' : 'border-gray-500/30'"
       >
         <div class="flex items-center gap-2">
-          <AppeauIcon :index="GRAND_APPEAU" class="h-12 w-12" />
-          <b class="min-w-0 flex-1 text-sm">{{ t('components.appeau.CaseModal.grand') }}</b>
+          <AppeauIcon :index="SPACE_APPEAU" class="h-12 w-12" />
+          <b class="min-w-0 flex-1 text-sm">{{ t('components.appeau.CaseModal.grand') }}<span class="block text-xs font-normal op-70">{{ t('components.appeau.CaseModal.charges', { n: appeau.charges[SPACE_APPEAU], max: SPACE_APPEAU_CHARGES }) }}</span></b>
           <output class="text-3xl font-800 tabular-nums">{{ Math.min(appeau.grandLevel, appeau.levelCap) }}</output>
         </div>
         <input
@@ -85,10 +87,10 @@ function goQuest() {
             <AppeauIcon :index="row.index" class="h-10 w-10" />
             <span class="min-w-0 flex flex-1 flex-col leading-tight">
               <b class="text-sm">{{ t(`data.appeaux.${row.id}.name`) }}</b>
-              <span class="text-xs op-70">{{ t('components.appeau.CaseModal.levels', { min: row.min, max: row.max }) }}</span>
+              <span class="text-xs op-70">{{ t('components.appeau.CaseModal.levels', { min: row.min, max: row.max }) }}<template v-if="row.owned"> · {{ t('components.appeau.CaseModal.charges', { n: row.left, max: APPEAU_CHARGES }) }}</template></span>
             </span>
             <span v-if="row.active" class="rounded px-2 py-0.5 text-xs text-white font-bold" :style="{ background: row.color }">{{ t('components.appeau.CaseModal.active') }}</span>
-            <span v-else class="text-xs font-semibold">{{ row.locked ? t('components.appeau.CaseModal.locked') : row.owned ? t('components.appeau.CaseModal.use') : t('components.appeau.CaseModal.quest') }}</span>
+            <span v-else class="text-xs font-semibold">{{ row.empty ? t('components.appeau.CaseModal.empty') : row.locked ? t('components.appeau.CaseModal.locked') : row.owned ? t('components.appeau.CaseModal.use') : t('components.appeau.CaseModal.quest') }}</span>
           </button>
         </li>
       </ul>

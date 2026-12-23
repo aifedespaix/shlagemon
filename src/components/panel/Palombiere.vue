@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
-import { willyChevrotine } from '~/data/characters/willy-chevrotine'
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
+import { zemmerde } from '~/data/bar/regulars'
 
-/** La Palombière : le carnet de chasse de Willy, son concours et le mot de passe de l'énigme. */
+/** La Palombière : le carnet de tri de Zemmerde, son concours et le mot de passe de l'énigme. */
 const panel = useMainPanelStore()
 const appeau = useAppeauStore()
 const caseModal = useAppeauModalStore()
@@ -16,9 +16,11 @@ const word = ref('')
 const wrong = ref(false)
 
 const quest = computed(() => appeau.current)
-const target = computed(() => quest.value?.target)
-/** La quête du concours ou du mot de passe se joue ici : pas de « Y aller ». */
-const onSpot = computed(() => quest.value?.id === 'beaufs')
+const goal = computed(() => appeau.goal)
+const target = computed(() => goal.value?.target)
+/** Le concours et le mot de passe se jouent ici : pas de « Y aller ». */
+const onSpot = computed(() => goal.value?.counter === 'contest')
+const password = computed(() => goal.value?.counter === 'password')
 const goBlocked = computed(() => quests.goBlockedReason(target.value))
 
 function submit() {
@@ -52,7 +54,7 @@ function createIntro(next: () => void): DialogNode[] {
 <template>
   <PanelPoiDialogFlow
     :title="t(`${k}.title`)"
-    :character="willyChevrotine"
+    :character="zemmerde"
     :create-intro="createIntro"
     :play-character-track="false"
     @exit="panel.showVillage()"
@@ -83,19 +85,19 @@ function createIntro(next: () => void): DialogNode[] {
             </div>
           </div>
           <template v-if="appeau.available">
-            <p class="m-0 text-sm">
-              {{ t(`data.appeaux.${quest.id}.quest`) }}
-            </p>
-            <div v-for="goal in appeau.goals" :key="goal.counter" class="flex items-center gap-2">
-              <span class="h-2 flex-1 overflow-hidden rounded-full bg-gray-500/25">
-                <span class="block h-full" :style="{ width: `${goal.value / goal.need * 100}%`, background: quest.color }" />
-              </span>
-              <span class="text-xs font-bold tabular-nums">{{ goal.value }} / {{ goal.need }}</span>
-            </div>
-            <p class="m-0 text-xs op-70">
-              {{ t(`data.appeaux.${quest.id}.hint`) }}
-            </p>
-            <form v-if="quest.id === 'tocards'" class="flex flex-col gap-1" @submit.prevent="submit">
+            <template v-if="goal">
+              <span class="text-xs font-bold op-70">{{ t(`${k}.step`, { n: appeau.step + 1, total: quest.steps.length }) }}</span>
+              <p class="m-0 text-sm">
+                {{ t(`data.appeaux.${quest.id}.steps.${appeau.step + 1}`) }}
+              </p>
+              <div class="flex items-center gap-2">
+                <span class="h-2 flex-1 overflow-hidden rounded-full bg-gray-500/25">
+                  <span class="block h-full" :style="{ width: `${goal.value / goal.need * 100}%`, background: quest.color }" />
+                </span>
+                <span class="text-xs font-bold tabular-nums">{{ goal.value }} / {{ goal.need }}</span>
+              </div>
+            </template>
+            <form v-if="password" class="flex flex-col gap-1" @submit.prevent="submit">
               <label for="appeau-password" class="text-xs font-bold">{{ t(`${k}.password`) }}</label>
               <div class="flex gap-2">
                 <input
@@ -118,7 +120,7 @@ function createIntro(next: () => void): DialogNode[] {
               {{ t(`${k}.contest`) }}
             </UiButton>
             <UiButton
-              v-else
+              v-else-if="target && !password"
               variant="tonal"
               native-type="button"
               block
@@ -127,7 +129,7 @@ function createIntro(next: () => void): DialogNode[] {
             >
               {{ t(`${k}.go`) }}
             </UiButton>
-            <span v-if="goBlocked && !onSpot" class="text-xs op-70">{{ goBlocked }}</span>
+            <span v-if="target && goBlocked && !onSpot && !password" class="text-xs op-70">{{ goBlocked }}</span>
           </template>
           <p v-else class="m-0 text-sm">
             {{ t(`${k}.waitAnomaly`) }}
@@ -135,7 +137,7 @@ function createIntro(next: () => void): DialogNode[] {
         </section>
 
         <section v-else class="w-full flex flex-col items-center gap-2 border-2 border-amber-500 rounded-xl p-3 text-center">
-          <AppeauIcon :index="GRAND_APPEAU" class="h-20 w-20" />
+          <AppeauIcon :index="SPACE_APPEAU" class="h-20 w-20" />
           <b>{{ t(`${k}.done`) }}</b>
         </section>
 

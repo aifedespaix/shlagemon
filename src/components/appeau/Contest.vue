@@ -3,7 +3,7 @@ import { CONTEST_ROUNDS } from '~/data/appeaux'
 import { drawCries } from '~/utils/appeaux'
 
 /**
- * Concours d'appeau : Willy pousse une suite de cris, le joueur la rejoue.
+ * Concours d'appeau : Zemmerde pousse une suite de cris, le joueur la rejoue.
  * Cinq manches, de deux à six cris ; une erreur et on reprend au début.
  */
 const emit = defineEmits<{ (e: 'won'): void, (e: 'quit'): void }>()

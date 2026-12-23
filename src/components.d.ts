@@ -532,6 +532,7 @@ declare module 'vue' {
     WeatherChip: typeof import('./components/weather/Chip.vue')['default']
     WeatherLayer: typeof import('./components/weather/Layer.vue')['default']
     WeatherModal: typeof import('./components/weather/Modal.vue')['default']
+    WeatherSnowfall: typeof import('./components/weather/Snowfall.vue')['default']
     ZoneButtonVillage: typeof import('./components/zone/ButtonVillage.vue')['default']
     ZoneButtonWild: typeof import('./components/zone/ButtonWild.vue')['default']
     ZoneFavoriteLeaveModal: typeof import('./components/zone/FavoriteLeaveModal.vue')['default']

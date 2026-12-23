@@ -1,4 +1,4 @@
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
 
 export interface LevelRange { min: number, max: number }
 
@@ -9,7 +9,7 @@ export interface LevelRange { min: number, max: number }
 export function appeauRange(active: number | null, grandLevel: number, maxLevel: number): LevelRange | null {
   if (active === null)
     return null
-  if (active === GRAND_APPEAU) {
+  if (active === SPACE_APPEAU) {
     const level = Math.min(maxLevel, Math.max(1, Math.round(grandLevel)))
     return { min: level, max: level }
   }

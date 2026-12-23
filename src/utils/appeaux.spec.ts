@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { appeaux, GRAND_APPEAU } from '~/data/appeaux'
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
 import { appeauRange, rollAppeauLevel } from './appeaux'
 
 describe('appeaux', () => {
@@ -13,7 +13,7 @@ describe('appeaux', () => {
   it('never calls above the highest open zone', () => {
     expect(appeauRange(2, 1, 55)).toEqual({ min: 41, max: 55 })
     expect(appeauRange(4, 1, 55)).toBeNull()
-    expect(appeauRange(GRAND_APPEAU, 137, 55)).toEqual({ min: 55, max: 55 })
+    expect(appeauRange(SPACE_APPEAU, 137, 55)).toEqual({ min: 55, max: 55 })
     expect(appeauRange(null, 137, 200)).toBeNull()
   })
 

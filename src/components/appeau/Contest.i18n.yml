@@ -1,11 +1,11 @@
 en:
   title: Decoy call contest
   round: Round {n} / {total}
-  idle: Willy calls, you repeat. Keep your eyes on the colours.
-  listen: Listen to Willy…
+  idle: Zemmerde calls, you repeat. Keep your eyes on the colours.
+  listen: Listen to Zemmerde…
   play: 'Your turn: {n} calls out of {total}'
-  failed: Missed. Willy says a town kid could do better.
-  won: Won. Willy claims he let you.
+  failed: Missed. Zemmerde calls you a product of national decline.
+  won: Won. Zemmerde claims he dictated it to you.
   start: Start
   again: Again
   quit: Back to the hide
@@ -17,11 +17,11 @@ en:
 fr:
   title: Concours d'appeau
   round: Manche {n} / {total}
-  idle: Willy crie, tu répètes. Suis aussi les couleurs.
-  listen: Écoute Willy…
+  idle: Zemmerde crie, tu répètes. Suis aussi les couleurs.
+  listen: Écoute Zemmerde…
   play: 'À toi : {n} cris sur {total}'
-  failed: Raté. Willy dit qu'un Parisien ferait mieux.
-  won: Gagné. Willy prétend qu'il t'a laissé faire.
+  failed: Raté. Zemmerde dit que tu es un produit du déclin.
+  won: Gagné. Zemmerde prétend qu'il te l'a dicté.
   start: Commencer
   again: Recommencer
   quit: Retour à la Palombière

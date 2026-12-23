@@ -44,6 +44,9 @@ trompé » : il dit « on m'a mal lu ».
 - Messenger : voit la recapture (plus rare, moins de niveaux) comme un grand
   remplacement ; Balkanusse explique que c'est la clé pour battre les rois.
 - Groupe du comptoir : ragots sur la réécriture de l'histoire.
+- Palombière (Village Boule) : chasseur de « non-conformes », il veut trier les
+  Shlagémons par niveau (série `appeaux`, concours de cris, mail et mode
+  d'emploi sur le PC). Il fait travailler le joueur et s'attribue le résultat.
 
 ## 6. Relations
 

@@ -1,32 +1,34 @@
 en:
   title: Hunting hide
-  intro: "Willy Chevrotine. I love nature: I never shoot sober, so I see twice as much game. I've lost all my decoy calls. Find them and they're yours."
-  introAgain: "Back already? The woods are quiet. Suspicious. It's probably my brother-in-law."
-  cta: Open the hunting log
+  intro: 'Éric Zemmerde, historian. The woods are being replaced: young ones in the grass, the old ones pushed out. I shall sort them by level. You will do the work, I have a book to finish.'
+  introAgain: 'You again? The sorting does not progress. I see a plot, and you are on it.'
+  step: 'Trial {n} of {total}'
+  cta: Open the sorting log
   progress: '{n} of {total} calls found'
   levels: Wild Shlagémons of levels {min} to {max}
   password: Password from the manual
   submit: Say it
-  wrong: "That's not it. Willy looks worried, he forgot it too."
+  wrong: No. And I never said that word was different. You misread me.
   contest: Enter the contest
   replay: Replay the contest
   go: Take me there
   openCase: My case
-  waitAnomaly: Willy is waiting for something weird to happen in the sky. Come back after the anomaly.
-  done: All ten found. The Great Decoy Call is in your case.
+  waitAnomaly: Zemmerde only sorts what exists. Reach this band first.
+  done: All ten found. The Space Call is in your case.
 fr:
   title: La Palombière
-  intro: "Willy Chevrotine. La nature, je la respecte : je ne tire jamais à jeun, je vois deux fois plus de gibier. J'ai perdu tous mes appeaux. Retrouve-les, ils sont à toi."
-  introAgain: "Déjà revenu ? Les bois sont calmes. C'est louche. Ça doit être mon beau-frère."
-  cta: Ouvrir le carnet de chasse
+  intro: 'Éric Zemmerde, historien. Les bois sont remplacés : des jeunes dans les herbes, les anciens poussés dehors. Je vais les trier par niveau. Toi tu travailles, moi j''ai un livre à finir.'
+  introAgain: 'Encore toi ? Le tri n''avance pas. J''y vois un complot, et tu en es.'
+  step: 'Épreuve {n} sur {total}'
+  cta: Ouvrir le carnet de tri
   progress: '{n} appeaux trouvés sur {total}'
   levels: Sauvages de niveau {min} à {max}
   password: Mot de passe du mode d'emploi
   submit: Dire
-  wrong: "C'est pas ça. Willy a l'air inquiet, il l'a oublié aussi."
+  wrong: 'Non. Et je n''ai jamais dit que c''était ce mot. Tu m''as mal lu.'
   contest: Entrer dans le concours
   replay: Rejouer le concours
   go: Y aller
   openCase: Mon étui
-  waitAnomaly: "Willy attend qu'il se passe un truc bizarre dans le ciel. Reviens après l'anomalie."
-  done: Les dix sont là. Le Grand Appeau est dans ton étui.
+  waitAnomaly: 'Zemmerde ne trie que ce qui existe. Atteins d''abord cette tranche de niveaux.'
+  done: 'Les dix sont là. L''Appeau de l''espace est dans ton étui.'

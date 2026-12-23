@@ -186,7 +186,7 @@ watch(
 
 // Changer d'appeau rappelle un nouvel adversaire à la bonne hauteur.
 watch(
-  () => appeau.range && `${appeau.range.min}-${appeau.range.max}`,
+  () => appeau.calls,
   () => startBattle(),
 )
 
@@ -253,6 +253,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }
+    appeau.wildDefeated()
     // Anomalie : de temps en temps, un roi ou une reine contaminé t'attaque (voir stores/ambush.ts).
     const attacker = ambush.afterWin()
     if (attacker) {
@@ -272,6 +273,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
 }
 
 function onCapture() {
+  appeau.wildDefeated()
   enemy.value = null
   principalChange.flushQueued()
   startBattle()
