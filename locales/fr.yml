@@ -6213,6 +6213,48 @@ components:
     BookModal:
       title: Carnet des mélanges ({found}/{total})
       intro: Un objet porté, un état, parfois un type précis. Combats avec le bon mélange et il s'écrit tout seul. Les piliers de comptoir en savent long.
+  room:
+    Modal:
+      open: Ma chambre
+      title: Ma chambre
+      anonymous: Sans nom
+      shelf: Étagère à trophées
+      empty: L’étagère est vide. Les succès viendront la remplir.
+      need: '{n} succès'
+      secret: Secret
+      frame: Cadre
+      wall: Papier peint
+      decor: Décorations
+      titles:
+        nobody: Parfait inconnu
+        regular: Pilier de comptoir
+        binman: Éboueur d’élite
+        sleeper: Matelas sur pattes
+        gambler: Ruiné professionnel
+        collector: Ramasseur compulsif
+        menace: Menace publique
+        legend: Légende du quartier
+        resistant: Résistant de la première heure
+      frames:
+        none: Aucun
+        bronze: Bronze
+        silver: Argent
+        gold: Or
+        toxic: Toxique
+        royal: Royal
+      walls:
+        damp: Moisi
+        stripes: Rayures
+        dots: Pois
+        night: Nuit étoilée
+      decors:
+        pizza: Part de pizza
+        plant: Cactus
+        poster: Poster
+        disco: Miroir disco
+        crown: Couronne
+        toilet: Trône
+      titleGroup: Titre
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
