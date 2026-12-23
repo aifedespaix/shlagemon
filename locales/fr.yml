@@ -5577,6 +5577,11 @@ components:
         arc: Ondéjeune
         books: Carnets
         discoveries: Découvertes
+      youAreThere: Tu y es
+      leaveTitle: Abandonner et partir ?
+      leaveText: La partie en cours sera perdue.
+      leaveConfirm: Abandonner
+      leaveCancel: Rester
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

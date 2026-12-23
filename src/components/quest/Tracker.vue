@@ -51,16 +51,11 @@ function openPanel() {
     <UiButton v-if="claimable" size="xs" variant="plain" tone="ok" @click="quests.claim(quests.claimable.value)">
       {{ t('components.quest.Panel.claim') }}
     </UiButton>
-    <UiButton
+    <QuestGoButton
       v-else-if="current?.step.target"
-      size="xs"
-      variant="tonal"
-      :disabled="!!quests.blockedReason(current.step.target)"
-      :aria-label="quests.blockedReason(current.step.target) ?? t('components.quest.Panel.go')"
-      @click="quests.goStep(current.step)"
-    >
-      {{ t('components.quest.Panel.go') }}
-    </UiButton>
+      :target="current.step.target"
+      :king="current.step.target.kind === 'zone' && !!current.step.target.king"
+    />
   </div>
 </template>
 

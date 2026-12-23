@@ -70,6 +70,15 @@ const { width, height } = useElementSize(area)
 const dismissed = ref(false)
 const over = computed(() => !!props.outcome)
 
+// « Y aller » d'une quête demande confirmation tant que la partie est entamée.
+const questUi = useQuestDetailStore()
+watchEffect(() => {
+  questUi.pcGameDirty = !!props.dirty && !over.value
+})
+onBeforeUnmount(() => {
+  questUi.pcGameDirty = false
+})
+
 /* Two taps to lose a game in progress: arm, then confirm within 3 s. */
 const armed = ref<'restart' | PcGameLevel | null>(null)
 let armTimer: ReturnType<typeof setTimeout> | undefined

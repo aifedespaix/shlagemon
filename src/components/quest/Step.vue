@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Une ligne de quête : état, libellé, récompense et action. */
 import type { QuestReward } from '~/composables/useQuests'
+import type { QuestTarget } from '~/type/quest'
 
 defineProps<{
   label: string
@@ -11,11 +12,12 @@ defineProps<{
   optional?: boolean
   reward?: QuestReward | null
   claimable?: boolean
-  blocked?: string
-  canGo?: boolean
+  target?: QuestTarget
+  king?: boolean
 }>()
 const emit = defineEmits<{ (e: 'go'): void, (e: 'claim'): void }>()
 const { t } = useI18n()
+const quests = useQuests()
 </script>
 
 <template>
@@ -40,15 +42,13 @@ const { t } = useI18n()
       <div v-if="reward && (claimable || (current && !done))" class="mt-0.5">
         <QuestRewardChips :reward="reward" />
       </div>
-      <div v-if="current && !done && blocked" class="text-[11px] text-slate-500 dark:text-slate-400">
-        {{ blocked }}
+      <div v-if="current && !done && target && !quests.isHere(target, king) && quests.goBlockedReason(target)" class="text-[11px] text-slate-500 dark:text-slate-400">
+        {{ quests.goBlockedReason(target) }}
       </div>
     </div>
     <UiButton v-if="claimable" size="xs" variant="plain" tone="ok" @click="emit('claim')">
       {{ t('components.quest.Panel.claim') }}
     </UiButton>
-    <UiButton v-else-if="!done && canGo" size="xs" :variant="current ? 'plain' : 'tonal'" :disabled="!!blocked" @click="emit('go')">
-      {{ t('components.quest.Panel.go') }}
-    </UiButton>
+    <QuestGoButton v-else-if="!done && target" :target="target" :king="king" :variant="current ? 'plain' : 'tonal'" @go="emit('go')" />
   </div>
 </template>

@@ -140,7 +140,7 @@ export const questSeries: QuestSeries[] = [
       'slip',
       1,
       // Oignon se trouve dans la corbeille du cybercafé de Clito Land.
-      { kind: 'zone', zone: 'village-clitoland' },
+      { kind: 'poi', poi: 'bar', zone: 'village-clitoland' },
     ],
     [
       'wave',

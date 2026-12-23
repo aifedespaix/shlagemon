@@ -12,11 +12,6 @@ const shown = computed(() => state.value.series.steps
   .map((step, i) => ({ ...step, n: i + 1 }))
   .filter(s => s.n <= state.value.count + 1
     && (props.full || s.n === state.value.count + 1 || claimable.value.has(s.id))))
-
-function go(target: NonNullable<typeof shown.value[number]['target']>) {
-  emit('go')
-  quests.go(target, target.kind === 'zone' && !!target.king)
-}
 </script>
 
 <template>
@@ -47,9 +42,9 @@ function go(target: NonNullable<typeof shown.value[number]['target']>) {
       :current="s.n === state.count + 1"
       :reward="quests.rewardOf(s.id)"
       :claimable="claimable.has(s.id)"
-      :can-go="!!s.target"
-      :blocked="s.target ? quests.blockedReason(s.target) : undefined"
-      @go="go(s.target!)"
+      :target="s.target"
+      :king="s.target?.kind === 'zone' && !!s.target.king"
+      @go="emit('go')"
       @claim="quests.claim([s.id])"
     />
   </div>

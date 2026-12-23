@@ -326,6 +326,8 @@ declare module 'vue' {
     PoulaillerRarityPips: typeof import('./components/poulailler/RarityPips.vue')['default']
     PwaInstallBanner: typeof import('./components/pwa/InstallBanner.vue')['default']
     QuestDetailModal: typeof import('./components/quest/DetailModal.vue')['default']
+    QuestGoButton: typeof import('./components/quest/GoButton.vue')['default']
+    QuestLeaveModal: typeof import('./components/quest/LeaveModal.vue')['default']
     QuestPanel: typeof import('./components/quest/Panel.vue')['default']
     QuestRewardChips: typeof import('./components/quest/RewardChips.vue')['default']
     QuestSeriesCard: typeof import('./components/quest/SeriesCard.vue')['default']

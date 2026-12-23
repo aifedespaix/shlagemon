@@ -252,8 +252,8 @@ const step = computed(() => {
   }
   return undefined
 })
-const blocked = computed(() => step.value?.target
-  ? quests.blockedReason(step.value.target)
+const blocked = computed(() => step.value?.target && !quests.isHere(step.value.target, step.value.king)
+  ? quests.goBlockedReason(step.value.target)
   : undefined)
 
 const detailId = computed(() => entry.value.kind === 'main'
@@ -331,9 +331,7 @@ const detailId = computed(() => entry.value.kind === 'main'
                 <span v-for="s in quests.stampsOf(book.zone)" :key="s.stamp" class="h-2 w-2 rounded-full" :class="s.done ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-600'" />
               </span>
             </button>
-            <UiButton v-if="!bookDone(book.zone)" size="xs" variant="tonal" :disabled="!!quests.blockedReason({ kind: 'zone', zone: book.zone })" @click="quests.go({ kind: 'zone', zone: book.zone })">
-              {{ t(`${k}.go`) }}
-            </UiButton>
+            <QuestGoButton v-if="!bookDone(book.zone)" :target="{ kind: 'zone', zone: book.zone }" />
           </li>
         </ul>
 
@@ -347,9 +345,7 @@ const detailId = computed(() => entry.value.kind === 'main'
             :current="!store.done[d.id]"
             :reward="quests.rewardOf(d.id)"
             :claimable="claimable.has(d.id)"
-            can-go
-            :blocked="quests.blockedReason(d.target)"
-            @go="quests.go(d.target)"
+            :target="d.target"
             @claim="quests.claim([d.id])"
           />
         </div>
@@ -368,9 +364,7 @@ const detailId = computed(() => entry.value.kind === 'main'
           <div class="i-carbon-gift" />
           {{ t(`${k}.claim`) }}{{ entry.claim.length > 1 ? ` (${entry.claim.length})` : '' }}
         </UiButton>
-        <UiButton v-if="step?.target" size="sm" :variant="entry.claim.length ? 'tonal' : 'plain'" :disabled="!!blocked" @click="quests.go(step.target, step.king)">
-          {{ t(`${k}.go`) }}
-        </UiButton>
+        <QuestGoButton v-if="step?.target" size="sm" :variant="entry.claim.length ? 'tonal' : 'plain'" :target="step.target" :king="step.king" />
       </div>
     </section>
 

@@ -5570,6 +5570,11 @@ components:
         arc: Ondéjeune
         books: Logbooks
         discoveries: Discoveries
+      youAreThere: You're there
+      leaveTitle: Give up and go?
+      leaveText: The game in progress will be lost.
+      leaveConfirm: Give up
+      leaveCancel: Stay
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

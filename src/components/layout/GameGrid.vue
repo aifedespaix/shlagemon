@@ -890,6 +890,7 @@ onMounted(quests.start)
     <ShlagemonWearableEquipModal />
     <ShlagemonMissingModal />
     <QuestDetailModal />
+    <QuestLeaveModal />
     <ShlagemonDetailModal />
     <ShlagemonUseItemModal />
     <InventoryItemTransferModal />

@@ -30,6 +30,11 @@ fr:
   stampCount: '{n}/{total} tampons'
   discovery: Découverte
   here: Quêtes ici
+  youAreThere: Tu y es
+  leaveTitle: Abandonner et partir ?
+  leaveText: La partie en cours sera perdue.
+  leaveConfirm: Abandonner
+  leaveCancel: Rester
   choose: Choisir une quête
   doneList: Terminées ({n})
   backToOpen: Retour aux quêtes
@@ -76,6 +81,11 @@ en:
   stampCount: '{n}/{total} stamps'
   discovery: Discovery
   here: Quests here
+  youAreThere: You're there
+  leaveTitle: Give up and go?
+  leaveText: The game in progress will be lost.
+  leaveConfirm: Give up
+  leaveCancel: Stay
   choose: Choose a quest
   doneList: Done ({n})
   backToOpen: Back to quests
