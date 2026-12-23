@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MusicTrack } from '~/data/musicCatalog'
+import { getMusicArts } from '~/data/musicArt'
 
 /**
  * One music of the Splotireichy player. The whole row plays it; on a pointer
@@ -53,6 +54,8 @@ const { t } = useI18n()
         <span :class="playing ? 'i-carbon:pause-filled' : 'i-carbon:play-filled-alt'" class="hidden h-4 w-4 text-white group-focus-within:block group-hover:block" aria-hidden="true" />
       </template>
     </button>
+
+    <PcPlayerCover :seed="track.album" :icon="unlocked ? 'i-mdi:music' : 'i-mdi:help'" :arts="unlocked ? getMusicArts([track.id]) : []" :size="40" class="mr-1.5" :class="unlocked ? '' : 'opacity-40'" />
 
     <span class="min-h-12 min-w-0 flex flex-1 flex-col justify-center py-1">
       <span class="truncate text-sm" :class="unlocked ? (current ? 'font-semibold text-[#2be06a]' : 'font-semibold text-[#f3f6f4]') : 'text-[#6b736d]'">

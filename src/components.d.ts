@@ -306,6 +306,7 @@ declare module 'vue' {
     PcPicross: typeof import('./components/pc/Picross.vue')['default']
     PcPlayer: typeof import('./components/pc/Player.vue')['default']
     PcPlayerBilling: typeof import('./components/pc/player/Billing.vue')['default']
+    PcPlayerCard: typeof import('./components/pc/player/Card.vue')['default']
     PcPlayerCover: typeof import('./components/pc/player/Cover.vue')['default']
     PcPlayerLogo: typeof import('./components/pc/player/Logo.vue')['default']
     PcPlayerPaywall: typeof import('./components/pc/player/Paywall.vue')['default']

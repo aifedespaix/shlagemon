@@ -5,6 +5,8 @@ fr:
     label: Navigation du lecteur
     home: Accueil
     search: Rechercher
+    artists: Artistes
+    albums: Albums
     library: Bibliothèque
   views:
     playlists: Playlists
@@ -22,9 +24,14 @@ fr:
     recent: Écoutés récemment
     playlists: Tes playlists
     artists: Artistes
+    allArtists: Tous les artistes
+    allAlbums: Tous les albums
   search:
-    placeholder: Titres, artistes, albums
-    browse: Parcourir les artistes
+    all: 'Chercher un titre, un artiste, un album'
+    artists: Chercher un artiste
+    albums: Chercher un album
+    clear: Effacer la recherche
+    secret: Les titres verrouillés restent secrets.
     none: 'Aucun résultat pour « {q} »'
   hint:
     zone: Débloqué en atteignant sa zone
@@ -110,6 +117,8 @@ en:
     label: Player navigation
     home: Home
     search: Search
+    artists: Artists
+    albums: Albums
     library: Library
   views:
     playlists: Playlists
@@ -127,9 +136,14 @@ en:
     recent: Recently played
     playlists: Your playlists
     artists: Artists
+    allArtists: All artists
+    allAlbums: All albums
   search:
-    placeholder: Tracks, artists, albums
-    browse: Browse artists
+    all: 'Search a track, an artist, an album'
+    artists: Search an artist
+    albums: Search an album
+    clear: Clear the search
+    secret: Locked tracks stay secret.
     none: 'No result for "{q}"'
   hint:
     zone: Unlocked by reaching its zone
