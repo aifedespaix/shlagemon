@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AnimatedNumber from '~/components/ui/AnimatedNumber.vue'
+import { roomFrames } from '~/data/room'
 import { formatExact } from '~/utils/formatCompact'
 
 const game = useGameStore()
@@ -7,6 +8,7 @@ const dex = useShlagedexStore()
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
 const player = usePlayerStore()
+const room = useRoomStore()
 const disease = useDiseaseStore()
 
 const showBonus = ref(false)
@@ -23,7 +25,12 @@ const currentBallCount = computed(() => ballStore.current
 
 <template>
   <div class="w-full inline-flex items-center justify-around gap-3 rounded bg-white p-1 text-xs font-mono dark:bg-gray-900 sm:text-sm">
-    <span v-if="player.pseudo" class="min-w-0 flex items-center gap-1 font-bold">
+    <span
+      v-if="player.pseudo"
+      v-tooltip="t(`components.room.Modal.titles.${room.title}`)"
+      class="min-w-0 flex items-center gap-1 border-2 rounded-md px-1 font-bold"
+      :class="roomFrames.find(f => f.id === room.frame)?.style"
+    >
       {{ player.pseudo }}
       <div
         v-if="disease.active"

@@ -59,6 +59,7 @@ const PERSISTED_STORE_GETTERS = {
   resistance: useResistanceStore,
   shlagedex: useShlagedexStore,
   shlinder: useShlinderStore,
+  room: useRoomStore,
   shopFilter: useShopFilterStore,
   shortcuts: useShortcutsStore,
   slipRoad: useSlipRoadStore,
