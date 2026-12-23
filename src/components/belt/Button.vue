@@ -18,6 +18,7 @@ const label = computed(() => t('components.belt.Button.label', { n: resistance.b
     v-tooltip="label"
     :aria-label="label"
     :count="resistance.beltLevel"
+    data-state="on"
     style="--cb-bg: rgb(192 38 211)"
     data-testid="belt-button"
     @click="modal.show()"

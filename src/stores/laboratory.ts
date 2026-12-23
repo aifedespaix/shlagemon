@@ -4,6 +4,7 @@ import { spaceBadge } from '~/data/badges'
 import { useBadgeBoxStore } from '~/stores/badgeBox'
 import { usePlayerStore } from '~/stores/player'
 import { usePwaEnvironmentStore } from '~/stores/pwaEnvironment'
+import { isLowPowerDevice } from '~/utils/lowPower'
 
 /**
  * Handle unlock state and persistence for Professeur Merdant's Laboratory.
@@ -32,8 +33,15 @@ export const useLaboratoryStore = defineStore('laboratory', () => {
    * Smaller asteroids grant proportionally larger rewards (up to 5x this base).
    */
   const shlagpurRewardPerAsteroid = computed(() => (isMobileApp.value ? 3 : 1))
-  /** Taurus count required to trigger the next legendary encounter. */
-  const legendaryBattleThreshold = computed(() => (isMobileApp.value ? 15 : 25))
+  /**
+   * Research points required to trigger the next legendary encounter. Touch
+   * devices need more: the assisted frenzy fills the gauge faster than a mouse.
+   */
+  const legendaryBattleThreshold = computed(() => {
+    if (isLowPowerDevice())
+      return isMobileApp.value ? 24 : 40
+    return isMobileApp.value ? 15 : 25
+  })
 
   const isUnlocked = computed(() => unlocked.value)
 

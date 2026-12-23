@@ -64,7 +64,7 @@ function open(mon: DexShlagemon | null) {
           v-tooltip="t(multiExpItem.name)"
           :aria-label="multiExp.paused ? t('components.multiExp.Bar.off') : `${t(multiExpItem.name)} (${multiExp.members.length}/${multiExp.slots})`"
           :aria-pressed="multiMode"
-          :class="{ 'saturate-0': !multiMode && (!multiExp.members.length || multiExp.paused) }"
+          :data-state="multiMode ? undefined : multiExp.members.length && !multiExp.paused ? 'on' : 'off'"
           size="sm"
           :variant="multiMode ? 'solid' : 'outline'"
           type="primary"

@@ -4,8 +4,8 @@ import { tierRank } from '~/data/lootbox/tiers'
 /**
  * Bouton de la barre de l'inventaire qui ouvre le gestionnaire de loot boxes.
  * Même gabarit que le Multi-EXP et les potions actives (`UiBadgeButton`) ; la
- * pastille et l'icône prennent la couleur de la boîte la plus rare. Sans boîte
- * il est grisé (il sert alors à revoir la dernière ouverture).
+ * pastille prend la couleur de la boîte la plus rare. Plein tant qu'il y a une
+ * boîte à ouvrir, gris sinon (il sert alors à revoir la dernière ouverture).
  */
 const loot = useLootBoxStore()
 const manager = useLootBoxManagerStore()
@@ -23,7 +23,7 @@ const label = computed(() => loot.count
     :aria-label="label"
     :class="loot.count ? `loot-r${best} loot-btn` : ''"
     :count="loot.count"
-    :dim="!loot.count"
+    :data-state="loot.count ? 'todo' : 'off'"
     data-testid="lootbox-button"
     @click="manager.open()"
   >
@@ -35,8 +35,5 @@ const label = computed(() => loot.count
 .loot-btn {
   --cb-bg: var(--lc);
   --cb-fg: var(--loot-on);
-}
-.loot-btn .i-carbon-gift {
-  color: var(--lc);
 }
 </style>

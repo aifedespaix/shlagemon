@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed, ref } from 'vue'
 
 import { useLaboratoryStore } from '../src/stores/laboratory'
@@ -87,5 +87,23 @@ describe('laboratory store mobile adjustments', () => {
     expect(store.score).toBe(store.legendaryBattleThreshold)
     store.clampScore(5)
     expect(store.score).toBe(5)
+  })
+})
+
+describe('laboratory store on touch devices', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    isTwaFlag.value = false
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)' }))
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('asks for more research points before a legendary battle', () => {
+    expect(useLaboratoryStore().legendaryBattleThreshold).toBe(40)
+  })
+
+  it('keeps the same ratio in the mobile app', () => {
+    isTwaFlag.value = true
+    expect(useLaboratoryStore().legendaryBattleThreshold).toBe(24)
   })
 })

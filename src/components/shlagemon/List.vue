@@ -237,6 +237,7 @@ watch(
             v-tooltip="t(multiExp.name)"
             :aria-label="`${t(multiExp.name)} (${multiExpStore.members.length}/${multiExpStore.slots})`"
             :dim="!multiExpStore.members.length"
+            :data-state="multiExpStore.members.length && !multiExpStore.paused ? 'on' : 'off'"
             @click="multiExpModal.open()"
           >
             <span :class="[multiExp.icon, multiExp.iconClass]" />
