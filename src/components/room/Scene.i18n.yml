@@ -1,0 +1,14 @@
+en:
+  choose: Pick your name
+  nameLabel: Your name
+  rename: Change your name ({name})
+  save: Save the name
+  shelf: Trophy shelf
+  empty: Your achievements will fill the shelf.
+fr:
+  choose: Choisis ton nom
+  nameLabel: Ton nom
+  rename: Changer ton nom ({name})
+  save: Valider le nom
+  shelf: Étagère à trophées
+  empty: Tes succès viendront remplir l’étagère.

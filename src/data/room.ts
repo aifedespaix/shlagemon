@@ -43,10 +43,11 @@ export const roomWalls: (RoomChoice & { style: string })[] = [
 export const roomDecors: (RoomChoice & { icon: string })[] = [
   { id: 'pizza', need: 0, icon: 'i-game-icons:pizza-slice' },
   { id: 'plant', need: 5, icon: 'i-game-icons:cactus' },
-  { id: 'poster', need: 20, icon: 'i-game-icons:poster' },
-  { id: 'disco', need: 40, icon: 'i-game-icons:mirror-mirror' },
+  { id: 'poster', need: 20, icon: 'i-mdi:image-frame' },
+  // Aucune boule à facettes dans les jeux d'icônes : dessinée en CSS (room/Scene.vue).
+  { id: 'disco', need: 40, icon: 'room-disco' },
   { id: 'crown', need: 70, icon: 'i-game-icons:crown' },
-  { id: 'toilet', need: 90, icon: 'i-game-icons:toilet' },
+  { id: 'toilet', need: 90, icon: 'i-mdi:toilet' },
 ]
 
 export function isRoomChoiceOpen(choice: RoomChoice, unlocked: readonly { id: string }[]): boolean {

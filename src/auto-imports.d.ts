@@ -37,6 +37,7 @@ declare global {
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
   const PC_SYSTEM_FOLDERS: typeof import('./stores/pcFiles').PC_SYSTEM_FOLDERS
   const PC_TRASH: typeof import('./stores/pcFiles').PC_TRASH
+  const PSEUDO_MAX_LENGTH: typeof import('./stores/player').PSEUDO_MAX_LENGTH
   const PSY_PITY_SPECIES_ID: typeof import('./stores/egg').PSY_PITY_SPECIES_ID
   const PSY_PITY_THRESHOLD: typeof import('./stores/egg').PSY_PITY_THRESHOLD
   const ROWS: typeof import('./composables/useConnectFour').ROWS
@@ -854,6 +855,7 @@ declare module 'vue' {
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
     readonly PC_SYSTEM_FOLDERS: UnwrapRef<typeof import('./stores/pcFiles')['PC_SYSTEM_FOLDERS']>
     readonly PC_TRASH: UnwrapRef<typeof import('./stores/pcFiles')['PC_TRASH']>
+    readonly PSEUDO_MAX_LENGTH: UnwrapRef<typeof import('./stores/player')['PSEUDO_MAX_LENGTH']>
     readonly PSY_PITY_SPECIES_ID: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_SPECIES_ID']>
     readonly PSY_PITY_THRESHOLD: UnwrapRef<typeof import('./stores/egg')['PSY_PITY_THRESHOLD']>
     readonly ROWS: UnwrapRef<typeof import('./composables/useConnectFour')['ROWS']>

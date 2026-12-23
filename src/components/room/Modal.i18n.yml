@@ -1,14 +1,15 @@
 en:
   open: My bedroom
   title: My bedroom
-  anonymous: Nameless
-  shelf: Trophy shelf
-  empty: The shelf is empty. Achievements will fill it.
-  need: '{n} achievements'
+  tabs:
+    title: Title
+    frame: Frame
+    wall: Wall
+    decor: Stuff
+  need: '{have}/{n} achievements'
   secret: Secret
-  frame: Frame
-  wall: Wallpaper
-  decor: Decorations
+  missing: '{choice}: {n} more achievements.'
+  missingSecret: A well-hidden achievement unlocks this.
   titles:
     nobody: Total nobody
     regular: Barfly
@@ -38,18 +39,18 @@ en:
     disco: Disco mirror
     crown: Crown
     toilet: Throne
-  titleGroup: Title
 fr:
   open: Ma chambre
   title: Ma chambre
-  anonymous: Sans nom
-  shelf: Étagère à trophées
-  empty: L’étagère est vide. Les succès viendront la remplir.
-  need: '{n} succès'
+  tabs:
+    title: Titre
+    frame: Cadre
+    wall: Mur
+    decor: Objets
+  need: '{have}/{n} succès'
   secret: Secret
-  frame: Cadre
-  wall: Papier peint
-  decor: Décorations
+  missing: '{choice} : encore {n} succès.'
+  missingSecret: Un succès bien caché ouvre ça.
   titles:
     nobody: Parfait inconnu
     regular: Pilier de comptoir
@@ -79,4 +80,3 @@ fr:
     disco: Miroir disco
     crown: Couronne
     toilet: Trône
-  titleGroup: Titre

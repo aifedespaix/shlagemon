@@ -6247,7 +6247,7 @@ components:
       anonymous: Nameless
       shelf: Trophy shelf
       empty: The shelf is empty. Achievements will fill it.
-      need: '{n} achievements'
+      need: '{have}/{n} achievements'
       secret: Secret
       frame: Frame
       wall: Wallpaper
@@ -6282,6 +6282,20 @@ components:
         crown: Crown
         toilet: Throne
       titleGroup: Title
+      tabs:
+        title: Title
+        frame: Frame
+        wall: Wall
+        decor: Stuff
+      missing: '{choice}: {n} more achievements.'
+      missingSecret: A well-hidden achievement unlocks this.
+    Scene:
+      choose: Pick your name
+      nameLabel: Your name
+      rename: Change your name ({name})
+      save: Save the name
+      shelf: Trophy shelf
+      empty: Your achievements will fill the shelf.
   workbench:
     Melt:
       potions: Three of a kind, one grade up
