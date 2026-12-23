@@ -9,4 +9,28 @@ export const feteDeLaMusique: Festival = {
   ],
   icon: 'i-mdi:music',
   accent: '#6c5ce7',
+  bonus: { xp: 1.3 },
+  quests: [
+    {
+      id: 'sono',
+      stat: 'listen',
+      min: 5,
+      box: 'normal',
+    },
+    {
+      id: 'requetes',
+      stat: 'splotsearch',
+      min: 3,
+      box: 'normal',
+    },
+    {
+      id: 'tapage',
+      stat: 'wins',
+      min: 150,
+      box: 'rare',
+    },
+  ],
+  chest: { tier: 'epic' },
+  music: 'sono-balcon',
+  decor: () => import('~/components/festival/decor/FeteDeLaMusique.vue').then(m => m.default),
 }

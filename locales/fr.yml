@@ -10979,6 +10979,10 @@ data:
         glaciere: 'Marée haute · Retrouver la glacière : ouvrir {n} boîtes'
     fete-de-la-musique:
       name: Fête de la musique
+      quests:
+        sono: 'Sono sur le balcon : écouter {n} morceaux sur Splotireichy'
+        requetes: 'À la demande des voisins : lancer {n} morceaux depuis la recherche Splotireichy'
+        tapage: 'Tapage nocturne : gagner {n} combats'
     halloween:
       name: Halloween
     noel:
@@ -11011,6 +11015,12 @@ data:
         portee: "La portée de l'année : faire éclore {n} œufs"
     nouvel-an:
       name: Nouvel An
+      quests:
+        sport: 'Résolution sport : {n} victoires'
+        outing: 'Résolution sortir : {n} captures'
+        sleep: 'Résolution dormir : {n} siestes à l''auberge'
+        settle: 'Résolution se ranger : {n} passage au dojo'
+        gifts: 'Étrennes : ouvre {n} boîtes'
     paques:
       name: Pâques
       quests:

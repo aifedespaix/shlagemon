@@ -15,7 +15,8 @@ récompenses en loot boxes (`box` par quête, `chest` quand tout est réclamé),
 en combat sauvage, sauvegarde.
 
 - `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`round`, `hatch`, `breed`, `dojo`, `couch`,
-  `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`, `shlinder`). Un autre geste demande d'ajouter
+  `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`, `shlinder`,
+  `listen`, `splotsearch`). Un autre geste demande d'ajouter
   un `notifyAchievement({ type: 'tally', key })` là où il se fait.
 - `kings` ne monte plus une fois tous les rois battus : ne pas en faire une quête obligatoire.
 - `chest.extras` : cadeaux fixes ajoutés au tirage (`LootGift`).
@@ -112,8 +113,8 @@ en combat sauvage, sauvegarde.
 
 - **Thème** : sono sur le balcon, plainte des voisins, Splotireichy sponsor.
 - **Bonus** : `xp: 1.3`.
-- **Quêtes** : écouter 5 morceaux (ajouter un `tally`) ; 3 `splotsearch` (normale) ; 150 `wins` (rare).
-- **Coffre « Caisse de la sono »** : boîte épique. Une musique de fête serait un plus.
+- **Quêtes** : 5 `listen` (normale) ; 3 `splotsearch` (normale) ; 150 `wins` (rare).
+- **Coffre « Caisse de la sono »** : boîte épique. Musique « Sono sur le balcon » à l'accueil (`music`, puis dans Splotireichy).
 - **Décor** : notes et égaliseur plat en bas de scène.
 
 ## L'été (`ete`)

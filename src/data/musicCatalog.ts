@@ -316,6 +316,7 @@ const DEFS: readonly ArtistDef[] = [
           ['home/post-punk-slip', 'Post-punk de Slip'],
           ['home/synthwave-nawak', 'Synthwave Nawak'],
           ['home/eurodance-camping', 'Eurodance de camping'],
+          ['festival/sono-balcon', 'Sono sur le balcon'],
         ],
       ],
     ],

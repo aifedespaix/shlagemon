@@ -52,6 +52,7 @@ const SPECIAL: Record<string, MusicArt> = {
   'home/post-punk-slip': zoneIcon('chemin-du-slip', 350),
   'home/synthwave-nawak': zoneIcon('route-du-nawak', 315),
   'home/eurodance-camping': zoneIcon('paturage-crado', 45),
+  'festival/sono-balcon': zoneIcon('plaine-kekette', 45),
 }
 
 function hueOf(seed: string): number {
