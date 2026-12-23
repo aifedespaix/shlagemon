@@ -10802,24 +10802,24 @@ data:
           hint: Bats le roi de 15 zones différentes.
     dodo:
       title: Professionnel du sommeil
-      reward: Elizabeth te file la meilleure place sous le porche.
-      outro: "Elizabeth : « Tu dors mieux que moi et t'as un toit. C'est du vol, mais du beau. »"
+      reward: Elizabeth te cède le meilleur lit de son étude clinique. L'étude n'existe pas, le lit si.
+      outro: 'Elizabeth, voix grave : « Résultats révolutionnaires. Vous avez dormi, donc le SommeilTech™ fonctionne. On lève des fonds lundi. »'
       steps:
         '1':
           title: Faire 3 siestes à l'auberge
-          line: « Toi t'aimes dormir. Je reconnais les collègues. »
+          line: « Je lance le SommeilTech™. Disruptif. Il me faut un cobaye qui ronfle, faites trois siestes. »
           hint: 'Auberge : couche un Shlagémon fatigué.'
         '2':
           title: Finir 3 séances de canapé
-          line: « Le canapé c'est la sieste des gens qui ont honte. Vas-y quand même. »
+          line: "« Phase deux : le canapé connecté. Il n'est connecté à rien, c'est ça qui est révolutionnaire. »"
           hint: 'Chez Caillou : termine 3 séances.'
         '3':
           title: Épuiser des Shlagémons 5 fois
-          line: « Pour bien dormir faut être crevé. Crève-les un peu. »
+          line: « Pour vendre du repos, il faut fabriquer de la fatigue. Épuisez-les. Ne me citez pas, signez l'accord de confidentialité. »
           hint: Fais combattre un Shlagémon jusqu'à l'épuisement.
         '4':
           title: Faire 15 siestes
-          line: « Quinze. T'es plus un dresseur, t'es un matelas qui donne des ordres. »
+          line: « Quinze siestes. Avec une seule goutte de bave je prouve n'importe quoi. Enfin, en théorie. »
           hint: 'Auberge : 15 repos terminés.'
     flambeur:
       title: La martingale du Vert
@@ -10844,24 +10844,24 @@ data:
           hint: Toutes les tables comptent.
     poubelles:
       title: Le grand déballage
-      reward: "Proute te consacre une émission spéciale : « Qui fouille les poubelles ? Et pourquoi c'est la faute des autres »."
-      outro: "Proute : « Rien trouvé, donc c'est qu'on nous cache tout. Excellent. On tient trois semaines. »"
+      reward: 'Proute te consacre deux heures en direct : « Fouiller les poubelles : peut-on encore le faire ? ».'
+      outro: "Proute : « Rien trouvé. Donc on nous cache tout. Je l'avais dit ! Coupez-lui le micro. La pub. »"
       steps:
         '1':
           title: Ouvrir la corbeille 20 fois
-          line: « Un homme qui retourne aussi souvent à la poubelle a une âme de journaliste. Venez, j'ai un plateau. »
+          line: « Vingt fois la corbeille ! Est-ce qu'on a encore le droit de fouiller dans ce pays ? Moi je dis oui. Allez-y. »
           hint: 'PC du cyber : la Corbeille du bureau.'
         '2':
           title: Vider 5 éléments
-          line: « Détruisez des preuves. N'importe lesquelles. On débattra de ce qu'elles prouvaient. »
+          line: « Videz-moi ça ! Des preuves de quoi ? Peu importe, j'ai déjà mon avis. »
           hint: Supprime définitivement depuis la Corbeille.
         '3':
           title: Écrire 3 notes
-          line: « Rédigez-moi des témoignages anonymes. Signez-les « un riverain ». »
+          line: « Il me faut des témoignages. Trois. Signez « un riverain », ça fait sérieux. On est en direct ! »
           hint: 'PC : crée des notes dans le bloc-notes.'
         '4':
           title: Ouvrir la corbeille 50 fois
-          line: « Cinquante. Vous ne cherchez plus rien. C'est ce qu'on appelle un éditorialiste. »
+          line: « Cinquante ! Vous ne cherchez plus rien et vous commentez quand même ? Bienvenue dans l'équipe. »
           hint: 'PC du cyber : la Corbeille du bureau.'
   festivals:
     beaujolais:

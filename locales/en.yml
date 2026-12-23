@@ -10802,24 +10802,24 @@ data:
           hint: Beat the king of 15 different zones.
     dodo:
       title: Professional sleeper
-      reward: Elizabeth gives you the best spot under the porch.
-      outro: "Elizabeth: 'You sleep better than me and you have a roof. That's theft, but classy theft.'"
+      reward: Elizabeth gives you the best bed in her clinical trial. The trial does not exist, the bed does.
+      outro: "Elizabeth, deep voice: 'Revolutionary results. You slept, so SleepTech™ works. We raise funds on Monday.'"
       steps:
         '1':
           title: Take 3 naps at the inn
-          line: "'You like sleeping. I know a colleague when I see one.'"
+          line: "'I'm launching SleepTech™. Disruptive. I need a guinea pig who snores, take three naps.'"
           hint: 'Inn: put a tired Shlagémon to bed.'
         '2':
           title: Finish 3 couch sessions
-          line: "'The couch is a nap for people who are ashamed. Do it anyway.'"
+          line: "'Phase two: the connected couch. It is connected to nothing, that's what makes it revolutionary.'"
           hint: "At Caillou's: finish 3 sessions."
         '3':
           title: Exhaust Shlagémons 5 times
-          line: "'To sleep well you must be wrecked. Wreck them a little.'"
+          line: "'To sell rest you have to manufacture tiredness. Exhaust them. Don't quote me, sign the NDA.'"
           hint: Fight with a Shlagémon until it is exhausted.
         '4':
           title: Take 15 naps
-          line: "'Fifteen. You're no trainer any more, you're a mattress giving orders.'"
+          line: "'Fifteen naps. With a single drop of drool I can prove anything. Well, in theory.'"
           hint: 'Inn: 15 finished rests.'
     flambeur:
       title: The Green's betting system
@@ -10844,24 +10844,24 @@ data:
           hint: Every table counts.
     poubelles:
       title: The big unpacking
-      reward: "Proute gives you a special show: 'Who goes through bins? And why it is somebody else's fault'."
-      outro: "Proute: 'Found nothing, so they're hiding everything. Excellent. That's three weeks of airtime.'"
+      reward: "Proute gives you two live hours: 'Going through bins: are we still allowed?'."
+      outro: "Proute: 'Found nothing. So they're hiding everything. I told you! Cut their mic. Adverts.'"
       steps:
         '1':
           title: Open the bin 20 times
-          line: "'A man who goes back to the bin that often has a journalist's soul. Come on, I have a studio.'"
+          line: "'Twenty times in the bin! Are we still allowed to rummage in this country? I say yes. Go!'"
           hint: 'Internet café PC: the desktop Bin.'
         '2':
           title: Delete 5 items for good
-          line: "'Destroy evidence. Any evidence. We'll debate what it proved.'"
+          line: "'Empty it! Proof of what? Doesn't matter, I already have my opinion.'"
           hint: Delete permanently from the Bin.
         '3':
           title: Write 3 notes
-          line: "'Write me some anonymous testimonies. Sign them \"a local resident\".'"
+          line: "'I need testimonies. Three. Sign them \"a local resident\", sounds serious. We're live!'"
           hint: 'PC: create notes in the notepad.'
         '4':
           title: Open the bin 50 times
-          line: "'Fifty. You're not looking for anything any more. That's called a columnist.'"
+          line: "'Fifty! You're not looking for anything and you're still commenting? Welcome to the team.'"
           hint: 'Internet café PC: the desktop Bin.'
   festivals:
     beaujolais:
