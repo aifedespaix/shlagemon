@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { averageAfter, checkOrder, costFor, ETRC_FEE, maxShares, proceedsFor } from '~/utils/etronCoin'
+import { formatCompact } from '~/utils/formatCompact'
 
 /**
  * Order ticket: buy or sell any quantity, typed or built with the shared
@@ -17,8 +18,13 @@ const side = ref<Side>('buy')
 const count = ref(10)
 const feedback = ref('')
 
-const nf = computed(() => new Intl.NumberFormat(locale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
-const nf0 = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }))
+/** Big amounts are shortened (12,3 k, 56 M) so the ticket stays readable. */
+const nf = computed(() => ({
+  format: (n: number) => formatCompact(n, locale.value, 2),
+}))
+const nf0 = computed(() => ({
+  format: (n: number) => formatCompact(n, locale.value),
+}))
 function signed(n: number) {
   return `${n >= 0
     ? '+'
