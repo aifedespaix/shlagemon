@@ -2577,6 +2577,7 @@ components:
     ListGeneric:
       allFinished: Tout est terminé. Rien à poursuivre ici.
       noneFinished: Aucun terminé pour l'instant. Glisse une carte vers la droite pour en ranger un.
+      favOnly: 'Favoris seulement ({n})'
       noFavorite: Aucun favori ici.
       showAll: Tout afficher
       search: Rechercher

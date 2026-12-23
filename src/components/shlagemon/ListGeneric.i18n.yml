@@ -5,6 +5,7 @@ fr:
   noResult: Aucun Shlagémon ne correspond à la recherche.
   allFinished: Tout est terminé. Rien à poursuivre ici.
   noneFinished: Aucun terminé pour l'instant. Glisse une carte vers la droite pour en ranger un.
+  favOnly: 'Favoris seulement ({n})'
   noFavorite: Aucun favori ici.
   showAll: Tout afficher
   sortBy: Trier par
@@ -31,6 +32,7 @@ en:
   noResult: No Shlagemon matches your search.
   allFinished: Everything is finished. Nothing left to work on here.
   noneFinished: Nothing finished yet. Swipe a card right to put one away.
+  favOnly: 'Favorites only ({n})'
   noFavorite: No favorite here.
   showAll: Show all
   sortBy: Sort by

@@ -2570,6 +2570,7 @@ components:
     ListGeneric:
       allFinished: Everything is finished. Nothing left to work on here.
       noneFinished: Nothing finished yet. Swipe a card right to put one away.
+      favOnly: 'Favorites only ({n})'
       noFavorite: No favorite here.
       showAll: Show all
       search: Search
