@@ -1,4 +1,12 @@
 fr:
   name: Beaujolais nouveau
+  quests:
+    tournees: 'Cubi ouvert : payer {n} tournées au cyber'
+    belote: 'Cartes qui collent : jouer {n} mains de blackjack'
+    comptoir: 'Vin mauvais : gagner {n} combats'
 en:
   name: Beaujolais nouveau
+  quests:
+    tournees: 'Box wine is open: buy {n} rounds at the cybercafé'
+    belote: 'Sticky cards: play {n} hands of blackjack'
+    comptoir: 'Mean drunk: win {n} fights'
