@@ -73,7 +73,7 @@ fr:
   title:
     kicker: Cette maladie a un nom
     name: LE FASCISME
-    fight: Il va falloir lutter contre ça.
+    fight: Il va falloir lutter contre tous ces gros trous du cul.
     talk: On ne discute pas avec un fasciste.
     stronger: On devient plus fort que lui.
     them: Eux
@@ -84,9 +84,9 @@ fr:
   uprising:
     who: La Résistance Shlag
     line0: Tout seul, tu fais rire. Appelle les autres.
-    line1: Tes Shlagémons arrivent. Tous.
-    line2: Le bar, le cyber, le village… tout le monde descend.
-    line3: C'EST LE PEUPLE. LÂCHE RIEN.
+    line1: Tes Shlagémons débarquent.
+    line2: Tout le village descend.
+    line3: ON VA LES DÉMONTER, CES CONNARDS.
     one: 1 poing levé
     many: '{n} poings levés'
     hold: Maintiens pour te soulever
@@ -96,23 +96,22 @@ fr:
     press3: TOUS ENSEMBLE !
     together: Ensemble.
     strike: On va les défoncer
-    sign0: DEHORS LES FACHOS
-    sign1: PLUS FORTS QU'EUX
+    sign0: DEHORS, LES FACHOS
+    sign1: VOS GUEULES, LES RACISTES
     sign2: PAS DE FACHOS AU BAR
     sign3: NO PASARAN (PAS DU TOUT)
     sign4: ICI C'EST CHEZ TOUT LE MONDE
-    sign5: MAMIE AUSSI EST VÉNÈRE
-    sign6: FACHO = K.O.
+    sign5: MAMIE VOUS EMMERDE
+    sign6: FACHO = GROS CON
     sign7: LE BAR DE BOULE RÉSISTE
   party:
-    s0: C'est parti !
-    s1: Tous ensemble !
-    s2: Niveau 200 !
-    s3: Rareté 200 !
-    s4: Zéro fasciste !
-    s5: On lâche rien !
-    s6: Tous debout !
-    s7: C'EST PARTI !!!
+    s0: Allons péter la gueule à ces fascistes de merde !
+    s1: Allons botter le cul des racistes !
+    s2: Allons nous rouler des pelles devant les homophobes !
+    s3: Niveau 200 !
+    s4: Rareté 200 !
+    s5: Zéro facho !
+    s6: Cassez-vous, gros trous du cul !
   merdant:
     line: Bien joué. Moi… je brille un peu, non ? C'est rien. Monte-les tous à 200. Je pars me reposer.
     sleep: Zzz…
@@ -201,7 +200,7 @@ en:
   title:
     kicker: This disease has a name
     name: FASCISM
-    fight: We will have to fight it.
+    fight: We will have to fight every last one of these giant assholes.
     talk: You don't debate a fascist.
     stronger: You get stronger than him.
     them: Them
@@ -212,9 +211,9 @@ en:
   uprising:
     who: The Shlag Resistance
     line0: Alone, you're a joke. Call the others.
-    line1: Your Shlagemons are coming. All of them.
-    line2: The bar, the cybercafé, the village… everyone is out.
-    line3: IT'S THE PEOPLE. DON'T LET GO.
+    line1: Your Shlagemons are storming in.
+    line2: The whole village is out.
+    line3: WE'RE GONNA WRECK THESE BASTARDS.
     one: 1 raised fist
     many: '{n} raised fists'
     hold: Hold to rise up
@@ -225,22 +224,21 @@ en:
     together: Together.
     strike: We're gonna smash them
     sign0: FASCISTS OUT
-    sign1: STRONGER THAN THEM
+    sign1: SHUT UP, RACISTS
     sign2: NO FASCISTS AT THE BAR
     sign3: NO PASARAN (NOT AT ALL)
     sign4: THIS IS EVERYONE'S HOME
-    sign5: GRANNY IS MAD TOO
-    sign6: FASCIST = K.O.
+    sign5: GRANNY SAYS SCREW YOU
+    sign6: FASCIST = DUMBASS
     sign7: BOULE'S BAR RESISTS
   party:
-    s0: Here we go!
-    s1: All together!
-    s2: Level 200!
-    s3: Rarity 200!
-    s4: Zero fascists!
-    s5: Never give up!
-    s6: Everybody up!
-    s7: HERE WE GO!!!
+    s0: Let's smash these fascist shits in the face!
+    s1: Let's kick some racist ass!
+    s2: Let's make out in front of the homophobes!
+    s3: Level 200!
+    s4: Rarity 200!
+    s5: Zero fascists!
+    s6: Get lost, you giant assholes!
   merdant:
     line: Nicely done. Me… I'm glowing a bit, right? It's nothing. Raise them all to 200. I'm off to get some rest.
     sleep: Zzz…

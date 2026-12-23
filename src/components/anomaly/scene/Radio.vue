@@ -96,30 +96,30 @@ onMounted(() => {
     score.radio(11, 0.045)
     decode(t('components.anomaly.Reveal.radio.line1'), 5.5, 57)
   })
-  for (let b = 4; b < 20; b += 2) {
+  for (let b = 4; b < 18; b += 2) {
     at(b, () => score.kick(0.22))
     at(b + 0.35, () => score.kick(0.14))
   }
   // Un trou de réception entre les deux phrases.
-  at(11, () => {
+  at(10.2, () => {
     signal.value = 0.25
     shake()
     score.noise(0.5, 0.3, 2500, 'bandpass')
   })
-  at(12, () => {
+  at(11, () => {
     step.value = 'line2'
     signal.value = 0.75
     decode(t('components.anomaly.Reveal.radio.line2'), 7, 63)
   })
   for (let k = 0; k < 7; k++) {
-    at(15 + k * (0.9 - k * 0.06), () => {
+    at(14 + k * (0.9 - k * 0.06), () => {
       burst('#ff3d7f')
       signal.value = 0.7 - k * 0.08
       score.tone(81, 0.12, { type: 'square', vol: 0.11 })
     })
   }
-  at(15, () => score.riser(5))
-  at(20, () => {
+  at(14, () => score.riser(4.5))
+  at(18.5, () => {
     step.value = 'lost'
     signal.value = 0
     talking = false
@@ -128,7 +128,7 @@ onMounted(() => {
     score.radio(1.6, 0.4)
     score.tone(86, 1.4, { type: 'sine', vol: 0.08 })
   })
-  at(22.5, next)
+  at(20.5, next)
 })
 </script>
 

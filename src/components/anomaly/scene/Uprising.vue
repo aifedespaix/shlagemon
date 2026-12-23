@@ -9,7 +9,7 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
  * partout et grandissent, puis les gens, les pancartes et la forêt de poings.
  * Un temps de silence, et le poing part : les fascistes volent en éclats.
  */
-const HOLD_SECONDS = 9
+const HOLD_SECONDS = 6
 const FISTS = 4_812_906
 /** Seuils des quatre vagues. */
 const STAGES = [0, 0.24, 0.5, 0.76]
@@ -113,8 +113,8 @@ function strike() {
   held.value = false
   clear()
   score.cut()
-  score.riser(2)
-  at(2.2, () => {
+  score.riser(1.4)
+  at(1.5, () => {
     state.value = 'strike'
     vibrate(HAPTIC.close)
     burst()
@@ -128,11 +128,11 @@ function strike() {
       score.tone(84 + (i * 7) % 19, 0.2, { type: 'triangle', vol: 0.09, wet: 0.5 }, i * 0.035)
     tick(t('components.anomaly.Reveal.uprising.strike'), 45)
   })
-  at(3.4, () => {
+  at(2.7, () => {
     burst('#ffd23f')
     shake()
   })
-  at(7.5, next)
+  at(5.5, next)
 }
 
 watch(stage, (now, before) => {

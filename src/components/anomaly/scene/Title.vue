@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /**
- * Le nom claque lettre par lettre : LE FASCISME. Il va falloir lutter. Et un
- * seul but, montré en deux barres : devenir plus fort que lui.
+ * Le nom claque lettre par lettre : LE FASCISME. Ceux qui le portent en
+ * prennent pour leur grade. Et un seul but, montré en deux barres : devenir
+ * plus fort que lui.
  */
 /** Niveau affiché des fascistes, et plafond visé par le joueur. */
 const PEAK = 200
-const DUEL = 14
+const DUEL = 13
 
 const { t } = useI18n()
 const { score, averageLevel, burst, shake, impact, next, at, ramp, tick } = useAnomalyScene()
@@ -37,7 +38,7 @@ onMounted(() => {
     impact()
     score.music(2, 4)
   })
-  at(8.5, () => {
+  at(7.5, () => {
     step.value = 'fight'
     burst('#2fd597')
     impact()
@@ -53,28 +54,28 @@ onMounted(() => {
     score.tone(26, 5, { vol: 0.08, attack: 2, cutoff: 320 })
     tick(t('components.anomaly.Reveal.title.talk'), 52)
   })
-  at(DUEL + 4, () => {
+  at(DUEL + 3, () => {
     line.value = 'stronger'
     burst('#2fd597')
     score.kick(0.8)
     tick(t('components.anomaly.Reveal.title.stronger'), 62)
   })
-  at(DUEL + 7, () => {
+  at(DUEL + 5.5, () => {
     goal.value = true
     score.music(2, 3)
-    score.riser(5)
+    score.riser(4)
     const from = mine.value
-    ramp(4.5, p => (mine.value = Math.round(from + (PEAK - from) * p ** 1.4)))
-    for (let n = 0; n < 18; n++)
+    ramp(3.5, p => (mine.value = Math.round(from + (PEAK - from) * p ** 1.4)))
+    for (let n = 0; n < 14; n++)
       at(n * 0.25, () => score.tone(60 + n, 0.1, { type: 'square', vol: 0.08 }))
   })
-  at(DUEL + 12, () => {
+  at(DUEL + 9.5, () => {
     step.value = 'win'
     burst('#2fd597')
     impact()
     score.clap(0.4)
   })
-  at(DUEL + 16, next)
+  at(DUEL + 12.5, next)
 })
 </script>
 
@@ -167,8 +168,10 @@ onMounted(() => {
   animation: strike 0.3s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 .fight.anomaly-heavy {
-  min-height: 1.1em;
-  font-size: max(26px, 9cqmin);
+  max-width: 18ch;
+  min-height: 2.9em;
+  font-size: max(26px, 7.6cqmin);
+  text-wrap: balance;
   color: var(--green);
 }
 .talk {

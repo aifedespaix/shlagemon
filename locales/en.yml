@@ -5377,7 +5377,7 @@ components:
       title:
         kicker: This disease has a name
         name: FASCISM
-        fight: We will have to fight it.
+        fight: We will have to fight every last one of these giant assholes.
         talk: You don't debate a fascist.
         stronger: You get stronger than him.
         them: Them
@@ -5388,9 +5388,9 @@ components:
       uprising:
         who: The Shlag Resistance
         line0: Alone, you're a joke. Call the others.
-        line1: Your Shlagemons are coming. All of them.
-        line2: The bar, the cybercafé, the village… everyone is out.
-        line3: IT'S THE PEOPLE. DON'T LET GO.
+        line1: Your Shlagemons are storming in.
+        line2: The whole village is out.
+        line3: WE'RE GONNA WRECK THESE BASTARDS.
         one: 1 raised fist
         many: '{n} raised fists'
         hold: Hold to rise up
@@ -5401,22 +5401,21 @@ components:
         together: Together.
         strike: We're gonna smash them
         sign0: FASCISTS OUT
-        sign1: STRONGER THAN THEM
+        sign1: SHUT UP, RACISTS
         sign2: NO FASCISTS AT THE BAR
         sign3: NO PASARAN (NOT AT ALL)
         sign4: THIS IS EVERYONE'S HOME
-        sign5: GRANNY IS MAD TOO
-        sign6: FASCIST = K.O.
+        sign5: GRANNY SAYS SCREW YOU
+        sign6: FASCIST = DUMBASS
         sign7: BOULE'S BAR RESISTS
       party:
-        s0: Here we go!
-        s1: All together!
-        s2: Level 200!
-        s3: Rarity 200!
-        s4: Zero fascists!
-        s5: Never give up!
-        s6: Everybody up!
-        s7: HERE WE GO!!!
+        s0: Let's smash these fascist shits in the face!
+        s1: Let's kick some racist ass!
+        s2: Let's make out in front of the homophobes!
+        s3: Level 200!
+        s4: Rarity 200!
+        s5: Zero fascists!
+        s6: Get lost, you giant assholes!
       merdant:
         line: Nicely done. Me… I'm glowing a bit, right? It's nothing. Raise them all to 200. I'm off to get some rest.
         sleep: Zzz…
