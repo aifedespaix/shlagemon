@@ -184,8 +184,6 @@ function wedge(i: number) {
 }
 
 const NUMBERS = Array.from({ length: 36 }, (_, i) => String(i + 1))
-/** Table en colonnes de 3, comme sur le tapis : 3-2-1 en bas. */
-const ROWS = [0, 1, 2].map(r => NUMBERS.filter((_, i) => i % 3 === 2 - r))
 const OUTSIDE: { key: BetKey, label: string, cls?: string }[] = [
   { key: 'low', label: '1-18' },
   { key: 'even', label: 'pair' },
@@ -270,9 +268,9 @@ function numCls(n: string) {
     <!-- Le tapis -->
     <div class="min-w-0 flex flex-col gap-2">
       <div class="overflow-x-auto rounded-2xl bg-emerald-800 p-2">
-        <div class="min-w-[21rem] flex flex-col gap-1 text-white" lg="min-w-[34rem]">
-          <div class="flex gap-1 lg:flex-col">
-            <div class="w-9 flex flex-col gap-1 lg:w-auto lg:flex-row">
+        <div class="flex flex-col gap-1 text-white" lg="min-w-[34rem]">
+          <div class="flex flex-col gap-1">
+            <div class="flex gap-1">
               <button
                 type="button"
                 class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
@@ -294,21 +292,20 @@ function numCls(n: string) {
                 <i v-if="stakeOn('n00')" class="stake">{{ stakeOn('n00') }}</i>
               </button>
             </div>
-            <div class="min-w-0 flex flex-1 flex-col gap-1">
-              <div v-for="(row, ri) in ROWS" :key="ri" class="flex gap-1">
-                <button
-                  v-for="num in row"
-                  :key="num"
-                  type="button"
-                  class="cell flex-1"
-                  :class="[numCls(num), { 'cell-on': stakeOn(`n${num}`) }]"
-                  :aria-label="t('components.casino.Roulette.betOn', { v: num })"
-                  @click="place(`n${num}`)"
-                >
-                  {{ num }}
-                  <i v-if="stakeOn(`n${num}`)" class="stake">{{ stakeOn(`n${num}`) }}</i>
-                </button>
-              </div>
+            <div class="nums grid min-w-0 flex-1 gap-1">
+              <button
+                v-for="(num, ni) in NUMBERS"
+                :key="num"
+                type="button"
+                class="num cell"
+                :class="[numCls(num), { 'cell-on': stakeOn(`n${num}`) }]"
+                :style="{ '--col': Math.floor(ni / 3) + 1, '--row': 3 - (ni % 3) }"
+                :aria-label="t('components.casino.Roulette.betOn', { v: num })"
+                @click="place(`n${num}`)"
+              >
+                {{ num }}
+                <i v-if="stakeOn(`n${num}`)" class="stake">{{ stakeOn(`n${num}`) }}</i>
+              </button>
             </div>
           </div>
           <div class="flex gap-1">
@@ -430,6 +427,19 @@ function numCls(n: string) {
   .cell {
     min-height: 2.75rem;
     font-size: 0.8rem;
+  }
+}
+/* Téléphone : 1 à 36 dans l'ordre, neuf par ligne. PC : le tapis, en colonnes de trois. */
+.nums {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+@media (min-width: 1024px) {
+  .nums {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .num {
+    grid-column: var(--col);
+    grid-row: var(--row);
   }
 }
 .cell:focus-visible {

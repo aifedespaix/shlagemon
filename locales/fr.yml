@@ -4967,7 +4967,6 @@ components:
       won: 'GAGNÉ : {n} JETONS'
       lost: PERDU. REJOUEZ.
       jackpot: JACKPOT ! {n} JETONS
-      insert: INSÉREZ VOTRE MISE
       stake: Mise
       spin: Lancer ({n})
       balance: 'Solde : {n} jetons'
@@ -4979,7 +4978,6 @@ components:
       oddsTitle: Probabilités et gains
       odds: 'Trois rouleaux indépendants, les pourcentages sont la chance de chaque symbole. Retour moyen : {rtp} % de la mise. Mise de {min} à {max} jetons.'
       leverLabel: 'Tirer la manivelle (mise : {n} jetons)'
-      leverTip: 'Tire la manivelle : {n} jetons'
       pullHint: Tire la manivelle pour miser {n} jetons
     Tarot:
       you: Toi
@@ -5233,6 +5231,10 @@ components:
       ally: Allié
     TableLog:
       empty: Rien de dit pour l'instant.
+    StakeField:
+      custom: Autre mise
+      max: Max
+      tooSmall: 'Mise minimum : {n} jetons.'
   emmosuce:
     DonationModal:
       title: Choisir mes dons

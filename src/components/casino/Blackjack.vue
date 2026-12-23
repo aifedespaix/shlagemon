@@ -207,7 +207,7 @@ function doubleStake() {
 </script>
 
 <template>
-  <div class="grid gap-3" lg="grid-cols-[1fr_18rem]">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[minmax(0,1fr)_18rem]">
     <!-- Le tapis -->
     <div ref="table" class="felt flex flex-col gap-1 rounded-3xl p-3 text-white" md="p-4">
       <section :aria-label="t('components.casino.Blackjack.dealer')" class="row">
@@ -249,30 +249,7 @@ function doubleStake() {
       </section>
     </div>
 
-    <div class="flex flex-col gap-3">
-      <!-- Actions -->
-      <div class="flex flex-col gap-2">
-        <div v-if="playing" class="grid grid-cols-3 gap-2">
-          <UiButton type="primary" class="min-h-12" :disabled="busy" @click="hit">
-            {{ t('components.casino.Blackjack.hit') }}
-          </UiButton>
-          <UiButton type="valid" class="min-h-12" :disabled="busy" @click="stand">
-            {{ t('components.casino.Blackjack.stand') }}
-          </UiButton>
-          <UiButton variant="outline" class="min-h-12" :disabled="!canDouble" @click="double">
-            {{ t('components.casino.Blackjack.double') }}
-          </UiButton>
-        </div>
-        <div v-else class="grid gap-2" :class="done ? 'grid-cols-[1fr_auto]' : ''">
-          <UiButton type="primary" class="min-h-12" :disabled="!canDeal" @click="deal">
-            {{ done ? t('components.casino.Blackjack.again', { n: stake }) : t('components.casino.Blackjack.deal', { n: stake }) }}
-          </UiButton>
-          <UiButton v-if="done" variant="outline" class="min-h-12" :disabled="!canDealDouble" @click="doubleStake">
-            {{ t('components.casino.Blackjack.againDouble', { n: Math.min(BJ_MAX_STAKE, stake * 2) }) }}
-          </UiButton>
-        </div>
-      </div>
-
+    <div class="flex flex-col gap-3" lg="justify-center">
       <!-- Mise : jetons à toucher -->
       <div>
         <p class="mb-1 text-sm font-semibold">
@@ -297,6 +274,29 @@ function doubleStake() {
         <UiButton v-if="casino.chips < stake && !playing" size="sm" variant="tonal" class="mt-2" @click="emit('goCounter')">
           {{ t('components.casino.Blackjack.noChips') }}
         </UiButton>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-2">
+        <div v-if="playing" class="grid grid-cols-3 gap-2">
+          <UiButton type="primary" class="min-h-12" :disabled="busy" @click="hit">
+            {{ t('components.casino.Blackjack.hit') }}
+          </UiButton>
+          <UiButton type="valid" class="min-h-12" :disabled="busy" @click="stand">
+            {{ t('components.casino.Blackjack.stand') }}
+          </UiButton>
+          <UiButton variant="outline" class="min-h-12" :disabled="!canDouble" @click="double">
+            {{ t('components.casino.Blackjack.double') }}
+          </UiButton>
+        </div>
+        <div v-else class="grid gap-2" :class="done ? 'grid-cols-[1fr_auto]' : ''">
+          <UiButton type="primary" class="min-h-12" :disabled="!canDeal" @click="deal">
+            {{ done ? t('components.casino.Blackjack.again', { n: stake }) : t('components.casino.Blackjack.deal', { n: stake }) }}
+          </UiButton>
+          <UiButton v-if="done" variant="outline" class="min-h-12" :disabled="!canDealDouble" @click="doubleStake">
+            {{ t('components.casino.Blackjack.againDouble', { n: Math.min(BJ_MAX_STAKE, stake * 2) }) }}
+          </UiButton>
+        </div>
       </div>
 
       <details class="text-xs text-gray-600 dark:text-gray-300" :open="wide">
@@ -324,6 +324,12 @@ function doubleStake() {
 @media (min-width: 768px) {
   .felt {
     --card-w: 4.8rem;
+  }
+}
+@media (min-width: 1024px) and (min-height: 860px) {
+  .felt {
+    min-height: 30rem;
+    justify-content: space-between;
   }
 }
 .row {

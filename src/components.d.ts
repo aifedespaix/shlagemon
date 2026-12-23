@@ -95,6 +95,7 @@ declare module 'vue' {
     CasinoSlots: typeof import('./components/casino/Slots.vue')['default']
     CasinoSlotSymbol: typeof import('./components/casino/SlotSymbol.vue')['default']
     CasinoSpeech: typeof import('./components/casino/Speech.vue')['default']
+    CasinoStakeField: typeof import('./components/casino/StakeField.vue')['default']
     CasinoTableLog: typeof import('./components/casino/TableLog.vue')['default']
     CasinoTarot: typeof import('./components/casino/Tarot.vue')['default']
     CasinoTarotCard: typeof import('./components/casino/TarotCard.vue')['default']

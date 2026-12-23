@@ -23,7 +23,9 @@ const casino = useCasinoStore()
 const { t } = useI18n()
 const sfx = usePcSfx()
 
-const CELL = 72
+/** Grand écran : machine agrandie. Mesuré une fois, les rouleaux s'animent en pixels. */
+const big = typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px) and (min-height: 800px)').matches
+const CELL = big ? 96 : 72
 const STAKES = [5, 10, 25, 50, 100, 250]
 const stake = ref(10)
 const spinning = ref(false)
@@ -170,9 +172,9 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
 </script>
 
 <template>
-  <div class="grid gap-3" lg="grid-cols-[23rem_1fr]">
-    <!-- La machine -->
-    <div class="cabinet mx-auto max-w-sm w-full flex flex-col items-center self-start gap-3 rounded-3xl p-3">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[minmax(0,1fr)_18rem]">
+    <!-- La machine : affichage, rouleaux, mise, dans l'ordre où l'on s'en sert -->
+    <div class="cabinet mx-auto w-full flex flex-col items-center justify-center gap-3 rounded-3xl p-3" :class="big ? 'max-w-lg' : 'max-w-sm'">
       <div class="marquee w-full flex items-center justify-between gap-1 rounded-xl px-3 py-2">
         <span
           v-for="b in 5"
@@ -209,7 +211,6 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
           <div class="payline pointer-events-none" aria-hidden="true" />
         </div>
         <button
-          v-tooltip.left="canSpin ? t('components.casino.Slots.leverTip', { n: stake }) : ''"
           type="button"
           class="lever-btn h-28 w-14 flex shrink-0 flex-col items-center justify-end"
           :class="{ 'lever-ready': canSpin }"
@@ -240,45 +241,42 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
           {{ result.payout > 0 ? t('components.casino.Slots.won', { n: result.payout }) : t('components.casino.Slots.lost') }}
         </template>
         <template v-else>
-          {{ t('components.casino.Slots.insert') }}
+          {{ t('components.casino.Slots.pullHint', { n: stake }) }}
         </template>
       </div>
-      <div class="tray" aria-hidden="true" />
-    </div>
-
-    <div class="flex flex-col gap-3">
-      <div>
-        <p class="mb-1 text-sm font-semibold">
-          {{ t('components.casino.Slots.stake') }}
+      <!-- La mise, sur la machine -->
+      <div class="w-full" role="group" :aria-label="t('components.casino.Slots.stake')">
+        <p class="mb-1 flex justify-between gap-2 text-xs text-amber-200 font-semibold">
+          <span>{{ t('components.casino.Slots.stake') }}</span>
+          <span class="tabular-nums">{{ t('components.casino.Slots.balance', { n: shown }) }}</span>
         </p>
-        <div class="flex flex-wrap gap-2">
+        <div class="grid grid-cols-6 gap-1.5">
           <button
-            v-for="s in STAKES"
-            :key="s"
+            v-for="v in STAKES"
+            :key="v"
             type="button"
-            class="min-h-11 min-w-12 border-2 rounded-xl px-3 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-amber-500"
-            :class="stake === s ? 'border-amber-500 bg-emerald-800 text-amber-100' : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800'"
-            :aria-pressed="stake === s"
+            class="stake-btn"
+            :class="{ on: stake === v }"
+            :aria-pressed="stake === v"
             :disabled="spinning"
-            @click="setStake(s)"
+            @click="setStake(v)"
           >
-            {{ s }}
+            {{ v }}
           </button>
         </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-sm font-semibold">{{ t('components.casino.Slots.pullHint', { n: stake }) }}</span>
-        <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.casino.Slots.balance', { n: shown }) }}</span>
-        <UiButton v-if="shown < stake && !spinning" size="sm" variant="tonal" @click="emit('goCounter')">
+        <UiButton v-if="shown < stake && !spinning" size="sm" variant="plain" class="mt-2 w-full" @click="emit('goCounter')">
           {{ t('components.casino.Slots.noChips') }}
         </UiButton>
       </div>
+    </div>
+
+    <div class="flex flex-col gap-2" lg="justify-center">
       <!-- Table des gains -->
       <div>
         <p class="mb-1 text-sm font-semibold">
           {{ t('components.casino.Slots.paytable') }}
         </p>
-        <ul class="grid grid-cols-2 gap-1.5" sm="grid-cols-3">
+        <ul class="grid grid-cols-2 gap-1.5 lg:grid-cols-1 sm:grid-cols-3">
           <li
             v-for="s in [...SLOT_SYMBOLS].reverse()"
             :key="s"
@@ -466,13 +464,26 @@ const rtp = computed(() => (slotRtp() * 100).toFixed(1))
     transform: scaleY(0.94);
   }
 }
-.tray {
-  width: 70%;
-  height: 1.1rem;
-  border-radius: 0.4rem 0.4rem 0.9rem 0.9rem;
-  background: linear-gradient(#1a0610, #3a0d1f);
-  border: 2px solid #e8b23a;
-  box-shadow: inset 0 3px 5px rgb(0 0 0 / 0.7);
+.stake-btn {
+  min-height: 2.75rem;
+  border: 2px solid rgb(232 178 58 / 0.55);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.stake-btn.on {
+  border-color: #fff3b0;
+  background: #e8b23a;
+  color: #3a1500;
+}
+.stake-btn:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 2px;
+}
+.stake-btn:disabled {
+  opacity: 0.6;
 }
 .lcd {
   background: #0c1a12;
