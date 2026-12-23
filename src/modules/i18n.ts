@@ -83,7 +83,8 @@ export const install: UserModule = async ({ app, isClient, routePath, router }) 
       : defaultLocale
 
   localeStore.setLocale(locale)
-  await loadLanguageAsync(locale)
+  // Un fichier de langue introuvable ne doit pas empêcher le jeu de démarrer.
+  await loadLanguageAsync(locale).catch(() => {})
 
   // 2. En client, on écoute les changements de route pour charger dynamiquement la langue
   if (isClient && router) {
