@@ -5,7 +5,6 @@ import { getCharacterTrack, getZoneTrack } from '~/data/music'
 
 interface Props {
   title: string
-  exitText: string
   character: Character
   /**
    * Generates the intro dialog tree. Call the provided callback to display the content.
@@ -31,6 +30,7 @@ const props = withDefaults(defineProps<Props>(), {
   playCharacterTrack: true,
 })
 const emit = defineEmits<{ (e: 'exit'): void }>()
+const slots = useSlots()
 
 const phase = ref<'intro' | 'content' | 'outro'>(props.createIntro ? 'intro' : 'content')
 const introDialog = computed(() => props.createIntro
@@ -79,10 +79,9 @@ defineExpose({ startContent })
 <template>
   <LayoutTitledPanel
     :title="props.title"
-    :exit-text="props.exitText"
-    :show-exit="phase === 'content'"
+    village
     :show-footer="phase === 'content'"
-    @exit="finish()"
+    @exit="onExit"
   >
     <div class="tiny-scrollbar flex flex-1 flex-col items-center overflow-auto">
       <DialogBox
@@ -103,6 +102,9 @@ defineExpose({ startContent })
         :play-character-track="props.playCharacterTrack"
       />
     </div>
+    <template v-if="slots.actions && phase === 'content'" #actions>
+      <slot name="actions" />
+    </template>
     <template #footer>
       <slot v-if="phase === 'content'" name="footer" :finish="finish" />
     </template>

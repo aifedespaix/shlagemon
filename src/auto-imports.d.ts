@@ -532,6 +532,8 @@ declare global {
   const useVModels: typeof import('@vueuse/core').useVModels
   const useVibrate: typeof import('@vueuse/core').useVibrate
   const useViewTransitionState: typeof import('./composables/useViewTransitionState').useViewTransitionState
+  const useVillageExitGuard: typeof import('./composables/useVillageExitGuard').useVillageExitGuard
+  const useVillageExitStore: typeof import('./stores/villageExit').useVillageExitStore
   const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
@@ -772,6 +774,9 @@ declare global {
   // @ts-ignore
   export type { UltraSceneItem } from './stores/ultraScene'
   import('./stores/ultraScene')
+  // @ts-ignore
+  export type { VillageExitGuard } from './stores/villageExit'
+  import('./stores/villageExit')
   // @ts-ignore
   export type { TravelMapApi } from './stores/zoneTravel'
   import('./stores/zoneTravel')
@@ -1305,6 +1310,8 @@ declare module 'vue' {
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
     readonly useVibrate: UnwrapRef<typeof import('@vueuse/core')['useVibrate']>
     readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
+    readonly useVillageExitGuard: UnwrapRef<typeof import('./composables/useVillageExitGuard')['useVillageExitGuard']>
+    readonly useVillageExitStore: UnwrapRef<typeof import('./stores/villageExit')['useVillageExitStore']>
     readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>

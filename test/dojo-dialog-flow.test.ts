@@ -147,18 +147,12 @@ function mountDojo() {
   })
 }
 
-const mon = {
-  id: 'm1',
-  base: { id: 'm1', name: 'm1', types: [] },
-  rarity: 1,
-}
-
 describe('dojo dialog flow', () => {
   beforeEach(() => {
     running.value = false
   })
 
-  it('transitions from intro to content to idle outro', async () => {
+  it('moves from the intro to the content, without a goodbye dialog on the way out', async () => {
     const wrapper = mountDojo()
     await nextTick()
     const flow = wrapper.findComponent(PoiDialogFlow)
@@ -166,27 +160,10 @@ describe('dojo dialog flow', () => {
     expect(flow.vm.introDialog[0].text).toBe('intro')
     flow.vm.phase = 'content'
     await nextTick()
-    expect(flow.vm.phase).toBe('content')
     expect(wrapper.findComponent(DialogBox).exists()).toBe(false)
-    ;(wrapper.vm as any).selected = mon
-    await nextTick()
     ;(flow.vm as any).finish()
     await nextTick()
-    expect(flow.vm.phase).toBe('outro')
-    expect(flow.vm.outroDialog![0].text).toBe('idle')
-  })
-
-  it('shows running outro when a job is active', async () => {
-    running.value = true
-    const wrapper = mountDojo()
-    await nextTick()
-    const flow = wrapper.findComponent(PoiDialogFlow)
-    // Avec un entraînement en cours, l'écran s'ouvre directement sur le contenu.
     expect(flow.vm.phase).toBe('content')
-    ;(wrapper.vm as any).selected = mon
-    await nextTick()
-    ;(flow.vm as any).finish()
-    await nextTick()
-    expect(flow.vm.outroDialog![0].text).toBe('running')
+    expect(flow.emitted('exit')).toHaveLength(1)
   })
 })

@@ -3,6 +3,7 @@ import type { DecisionChoice } from '~/data/etronDecisions'
 import type { DecisionEntry } from '~/stores/etron'
 import { choiceTrend, etronDecision } from '~/data/etronDecisions'
 import { roundPrice } from '~/utils/barRound'
+import { formatCompact } from '~/utils/formatCompact'
 
 /**
  * The text of a mail or message of the market, with the choices it offers.
@@ -20,7 +21,9 @@ const choice = computed(() => answered.value ? def.value?.choices[props.entry.ch
 const outcome = computed(() => choice.value?.outcomes[props.entry.outcome ?? 0])
 
 const roundUnit = computed(() => roundPrice(wildLevel.highestWildLevel))
-const nf = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }))
+const nf = computed(() => ({
+  format: (n: number) => formatCompact(n, locale.value),
+}))
 const effects = computed(() => {
   const o = outcome.value
   if (!o)

@@ -12,7 +12,6 @@ const emit = defineEmits<{
   (e: 'slot', index: number): void
   (e: 'auto'): void
   (e: 'fight'): void
-  (e: 'quit'): void
 }>()
 
 const arena = useArenaStore()
@@ -177,9 +176,6 @@ function choose(i: number) {
     </p>
 
     <div class="foot">
-      <UiButton variant="outline" tone="neutral" size="sm" @click="emit('quit')">
-        {{ t('components.arena.TeamBuilder.quit') }}
-      </UiButton>
       <UiButton
         v-tooltip="t('components.arena.TeamBuilder.autoHint')"
         variant="tonal"

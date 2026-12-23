@@ -110,23 +110,6 @@ function createIntro(next: () => void): DialogNode[] {
   ]
 }
 
-function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  const key = jobs.value.length ? 'running' : 'idle'
-  return [
-    {
-      id: 'outro',
-      text: t(`components.panel.Dojo.outro.${key}`),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
-
 function selectMon(mon: DexShlagemon) {
   selected.value = mon
   target.value = Math.min(MAX_RARITY.value, mon.rarity + 1)
@@ -169,10 +152,8 @@ defineExpose({ selected })
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Dojo.title')"
-    :exit-text="t('components.panel.Dojo.exit')"
     :character="glandhi"
     :create-intro="introFactory"
-    :create-outro="createOutro"
     :play-character-track="false"
     @exit="onExit"
   >
