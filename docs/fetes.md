@@ -52,7 +52,7 @@ en combat sauvage, sauvegarde.
   3. « Dinde au four » : 3 éclosions (`hatch`), boîte rare ;
   4. « Sieste après la bûche » : 1 sieste à l'auberge (`rest`), boîte normale ;
   5. « Ouvrir les cadeaux » : 5 boîtes ouvertes (`box`), boîte rare.
-- **Coffre « Hotte du Père Noël »** : boîte légendaire, avec en extra 1 Master Shlagéball et 20 Hyper Shlagéballs.
+- **Coffre « Hotte du Père Noël »** : boîte légendaire, avec en extra 1 Master Shlagéball (`master-shlag`) et 20 Hyper Shlagéballs (`hyper-shlageball`).
 - **Décor** : neige fine qui tombe, guirlande plate en haut de la scène, petit givre sur le bandeau.
 
 ## Nouvel An (`nouvel-an`)

@@ -1,0 +1,14 @@
+fr:
+  title: Météo
+  rule: "Les attaques des types favorisés font +20 %, les tiennes comme celles des ennemis, et ces types se croisent plus souvent. La météo s'arrête avec l'anomalie, et ne compte ni à l'arène ni au labo."
+  none: aucun bonus
+  inHours: Le temps change dans {h} h {min}.
+  inMinutes: Le temps change dans {min} min.
+  nightHours: La nuit va de {from} h à {to} h.
+en:
+  title: Weather
+  rule: "Attacks of favoured types deal +20%, yours and the enemy's, and those types show up more often. Weather stops with the anomaly, and does not count in the arena or the lab."
+  none: no bonus
+  inHours: The weather changes in {h} h {min}.
+  inMinutes: The weather changes in {min} min.
+  nightHours: Night runs from {from}:00 to {to}:00.

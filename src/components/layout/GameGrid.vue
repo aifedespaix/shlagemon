@@ -909,6 +909,7 @@ onMounted(quests.start)
     <ShlagemonEvolutionScene />
     <LaboratoryUltraScene />
     <ShlagemonTypeChartModal />
+    <WeatherModal />
     <ShlagemonTypeInfoModal />
     <ShlagemonWearableEquipModal />
     <ShlagemonMissingModal />
