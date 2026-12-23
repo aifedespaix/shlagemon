@@ -11004,6 +11004,12 @@ data:
         portee: "This year's litter: hatch {n} eggs"
     nouvel-an:
       name: New Year
+      quests:
+        sport: 'Resolution, work out: win {n} fights'
+        outing: 'Resolution, go out: catch {n} Shlagémon'
+        sleep: 'Resolution, sleep: take {n} naps at the inn'
+        settle: 'Resolution, settle down: {n} visit to the dojo'
+        gifts: 'New Year gifts: open {n} boxes'
     paques:
       name: Easter
       quests:
