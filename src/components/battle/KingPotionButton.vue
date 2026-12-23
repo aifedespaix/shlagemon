@@ -209,10 +209,8 @@ const popText = computed(() => lastResult.value
 .pop-leave-to {
   opacity: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn.holding .ring-fill,
-  .pop-enter-active {
-    transition: none;
-  }
+html.reduce-motion .btn.holding .ring-fill,
+html.reduce-motion .pop-enter-active {
+  transition: none;
 }
 </style>

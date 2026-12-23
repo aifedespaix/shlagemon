@@ -1,0 +1,26 @@
+fr:
+  title: Menu
+  audio: Sons
+  theme: Thème
+  light: Clair
+  dark: Sombre
+  settings: Paramètres
+  fullscreen: Plein écran
+  exitFullscreen: Quitter le plein écran
+  developer: Développeur
+  home: Menu principal
+  saved: Partie sauvegardée
+  homeBusy: Après le combat
+en:
+  title: Menu
+  audio: Sound
+  theme: Theme
+  light: Light
+  dark: Dark
+  settings: Settings
+  fullscreen: Fullscreen
+  exitFullscreen: Exit fullscreen
+  developer: Developer
+  home: Main menu
+  saved: Game saved
+  homeBusy: After the fight

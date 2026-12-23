@@ -8,4 +8,5 @@ useZoneTravelDirector()
   <PwaInstallBanner />
   <NotificationToasts />
   <SettingsMotionPromptHost />
+  <SettingsReducedMotionPrompt />
 </template>

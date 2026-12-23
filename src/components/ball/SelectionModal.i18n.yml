@@ -10,6 +10,9 @@ fr:
   tooWeak: 'Trop faible pour un niv. {level}'
   guaranteed: Capture garantie
   none: Aucune Shlagéball en stock. Va en acheter à la boutique.
+  buy: Aller en acheter
+  buyWhere: 'Direction la boutique : {village}.'
+  buyLater: Possible dès que le combat ou le dialogue est fini.
 en:
   title: Shlageball selection
   info: Tap a ball to equip it.
@@ -22,3 +25,6 @@ en:
   tooWeak: 'Too weak for a lvl {level}'
   guaranteed: Guaranteed catch
   none: No Shlageball in stock. Buy some at the shop.
+  buy: Go buy some
+  buyWhere: 'Off to the shop: {village}.'
+  buyLater: Available once the fight or dialogue is over.

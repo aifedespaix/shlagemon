@@ -1,24 +1,10 @@
 fr:
   title: Shlagémon - Ça sent très fort
-  language: Langue
-  locale: Locale
-  audio: Audio
-  settings: Paramètres
-  croa: "Croa de l'espace"
-  developer: Développeur
   logoAlt: Logo Shlagémon
   ariaLabel: En-tête
   actionsLabel: Actions de l'en-tête
-  more: Plus d'actions
 en:
   title: Shlagemon - It smells very strong
-  language: Language
-  locale: Locale
-  audio: Audio
-  settings: Settings
-  croa: Space Croak
-  developer: Developer
   logoAlt: Shlagemon logo
   ariaLabel: Header
   actionsLabel: Header actions
-  more: More actions

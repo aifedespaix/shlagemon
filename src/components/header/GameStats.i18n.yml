@@ -1,0 +1,66 @@
+fr:
+  title: Ta partie
+  hint: Touche une valeur pour la mettre dans la barre du haut. {n} / {max}, dans l'ordre où tu les choisis.
+  full: '{max} favoris maximum. Retires-en un d''abord.'
+  money: Monnaies
+  progress: Progression
+  effects: Effets en cours
+  bonusDetails: Comment le bonus est calculé
+  stats:
+    dol:
+      name: Shlagédollars
+      help: Gagnés en combat. Ils servent à la boutique.
+    dia:
+      name: Shlagédiamants
+      help: Gagnés contre les dresseurs. Pour les objets rares.
+    pur:
+      name: ShlagPurs
+      help: Récoltés pendant l'anomalie et au labo.
+    chips:
+      name: Jetons
+      help: La monnaie du casino.
+    level:
+      name: Niveau moyen
+      help: La moyenne de tes Shlagémons.
+    bonus:
+      name: Bonus du Shlagédex
+      help: Ajouté aux dégâts de toute ton équipe.
+    dex:
+      name: Shlagédex
+      help: Espèces capturées.
+    shiny:
+      name: Chromatiques
+      help: Espèces chromatiques dans ton Shlagédex.
+en:
+  title: Your game
+  hint: Tap a value to put it in the top bar. {n} / {max}, in the order you pick them.
+  full: '{max} favorites at most. Remove one first.'
+  money: Currencies
+  progress: Progress
+  effects: Active effects
+  bonusDetails: How the bonus is worked out
+  stats:
+    dol:
+      name: Shlagidollars
+      help: Earned in fights. Spent at the shop.
+    dia:
+      name: Shlagidiamonds
+      help: Earned against trainers. For rare items.
+    pur:
+      name: ShlagPurs
+      help: Gathered during the anomaly and at the lab.
+    chips:
+      name: Chips
+      help: The casino currency.
+    level:
+      name: Average level
+      help: The average of your Shlagémons.
+    bonus:
+      name: Shlagedex bonus
+      help: Added to the damage of your whole team.
+    dex:
+      name: Shlagedex
+      help: Species caught.
+    shiny:
+      name: Shinies
+      help: Shiny species in your Shlagedex.

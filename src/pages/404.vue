@@ -233,13 +233,11 @@ function onKeydown(e: KeyboardEvent): void {
 
 <style scoped>
 /* Petites attentions d’animation non intrusives */
-@media (prefers-reduced-motion: no-preference) {
-  [data-testid='btn-home'],
-  [data-testid='btn-back'],
-  [data-testid='btn-copy'],
-  [data-testid='btn-report'] {
-    transition-property: transform, box-shadow, background-color, border-color;
-    transition-duration: 150ms;
-  }
+[data-testid='btn-home'],
+[data-testid='btn-back'],
+[data-testid='btn-copy'],
+[data-testid='btn-report'] {
+  transition-property: transform, box-shadow, background-color, border-color;
+  transition-duration: 150ms;
 }
 </style>

@@ -138,13 +138,11 @@ defineProps<{ entries: LaboratoryLootEntry[] }>()
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .loot-enter-active,
-  .loot-leave-active,
-  .loot-icon,
-  .loot-sweep {
-    animation-duration: 1ms;
-    animation-delay: 0ms;
-  }
+html.reduce-motion .loot-enter-active,
+html.reduce-motion .loot-leave-active,
+html.reduce-motion .loot-icon,
+html.reduce-motion .loot-sweep {
+  animation-duration: 1ms;
+  animation-delay: 0ms;
 }
 </style>

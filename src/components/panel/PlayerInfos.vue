@@ -2,7 +2,6 @@
 import AnimatedNumber from '~/components/ui/AnimatedNumber.vue'
 import { formatExact } from '~/utils/formatCompact'
 
-withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
 const game = useGameStore()
 const dex = useShlagedexStore()
 const inventory = useInventoryStore()
@@ -23,13 +22,8 @@ const currentBallCount = computed(() => ballStore.current
 </script>
 
 <template>
-  <div
-    class="inline-flex items-center font-mono"
-    :class="compact
-      ? 'min-w-0 flex-1 justify-evenly gap-1 text-xs sm:justify-start sm:gap-2 sm:text-sm'
-      : 'w-full justify-around gap-3 rounded bg-white p-1 text-xs dark:bg-gray-900 sm:text-sm'"
-  >
-    <span v-if="player.pseudo" class="min-w-0 items-center gap-1 font-bold" :class="compact ? 'hidden lg:flex' : 'flex'">
+  <div class="w-full inline-flex items-center justify-around gap-3 rounded bg-white p-1 text-xs font-mono dark:bg-gray-900 sm:text-sm">
+    <span v-if="player.pseudo" class="min-w-0 flex items-center gap-1 font-bold">
       {{ player.pseudo }}
       <div
         v-if="disease.active"
@@ -44,18 +38,18 @@ const currentBallCount = computed(() => ballStore.current
     <UiStatChip :tooltip="exact('shlagidiamond', game.shlagidiamond)">
       <UiCurrencyAmount :amount="game.shlagidiamond" currency="shlagidiamond" compact no-tooltip />
     </UiStatChip>
-    <span v-if="game.shlagpur > 0" :class="compact ? 'hidden sm:contents' : 'contents'">
+    <span v-if="game.shlagpur > 0" class="contents">
       <UiStatChip :tooltip="exact('shlagpur', game.shlagpur)">
         <UiCurrencyAmount :amount="game.shlagpur" currency="shlagpur" compact no-tooltip />
       </UiStatChip>
     </span>
-    <span :class="compact ? 'hidden min-[420px]:contents' : 'contents'">
+    <span class="contents">
       <UiStatChip :tooltip="`${t('components.panel.PlayerInfos.averageLevel')} : ${formatExact(dex.averageLevel, locale, 1)}`">
         <IconXp class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         <AnimatedNumber :value="Number(dex.averageLevel.toFixed(1))" :precision="1" />
       </UiStatChip>
     </span>
-    <span :class="compact ? 'hidden min-[380px]:contents' : 'contents'">
+    <span class="contents">
       <UiStatChip
         action
         :tooltip="`${t('components.panel.PlayerInfos.bonus')} : ${dex.bonusPercent >= 0 ? '+' : ''}${formatExact(dex.bonusPercent, locale, 1)} %`"

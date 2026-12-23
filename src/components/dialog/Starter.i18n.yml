@@ -13,8 +13,7 @@ fr:
       responses:
         next: C'est bon comme ça
     lightDone:
-      text: Parfait. Si tu changes d'avis, touche le soleil ou la lune tout en haut. Pas moi.
-      textSmall: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche le soleil ou la lune. Pas moi.
+      text: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche Thème. Pas moi.
       responses:
         back: Attends, je veux rechoisir
         next: Montre tes bestioles
@@ -50,8 +49,7 @@ en:
       responses:
         next: This is fine
     lightDone:
-      text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
-      textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
+      text: Great. If you change your mind, open the ⋯ menu at the very top, then tap Theme. Not me.
       responses:
         back: Wait, let me pick again
         next: Show me your critters

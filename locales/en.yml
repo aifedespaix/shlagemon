@@ -151,6 +151,9 @@ components:
       upTo: Catches up to lvl {level}
       anyLevel: Catches at any level
       tooWeak: Too weak for a lvl {level}
+      buy: Go buy some
+      buyWhere: 'Off to the shop: {village}.'
+      buyLater: Available once the fight or dialogue is over.
   battle:
     Capture:
       cooldown: Wait before capturing again
@@ -919,7 +922,7 @@ components:
           responses:
             next: This is fine
         lightDone:
-          text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
+          text: Great. If you change your mind, open the ⋯ menu at the very top, then tap Theme. Not me.
           textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
           responses:
             back: Wait, let me pick again
@@ -2460,6 +2463,12 @@ components:
         off: Turn gestures off
       later: Not now
       never: No thanks
+    ReducedMotionPrompt:
+      title: Turn animations on?
+      text: Your device asks for reduced motion, so the game has turned animations off. Shlagémon feels much more alive with them.
+      hint: This setting often comes from the system without you knowing (visual effects disabled, battery saver). You can change your mind in Settings, under Display.
+      enable: Turn animations on
+      keep: Keep animations reduced
     ApkUpdateRow:
       label: Android app, version {version}
       idle: Check whether a new version is available.
@@ -2719,6 +2728,16 @@ components:
       busy: Busy
       odorElixir: 'Odor Elixir: its rarity follows its level'
       odorElixirLabel: Odor Elixir
+      newTip: 'New: open its sheet to clear it'
+      legendaryTip: Legendary (rarity 100 or more)
+      off:
+        principal: 'Active: tick its box to send it into battle'
+        new: 'New: after a capture or an evolution, until you open its sheet'
+        multi: 'Multi-EXP: not sharing XP right now'
+        legend: 'Legendary: from rarity 100'
+        fav: 'Favorite: not yet (star on hover, or swipe the row)'
+        tired: 'Exhausted: when its fatigue is full'
+        odor: 'Odor Elixir: not used (its rarity would follow its level)'
       exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
       away:
         expedition: On expedition
@@ -5778,6 +5797,62 @@ components:
       lvl: lv. {n}
       forgotten: The forgotten ones
       forgottenNote: '{n} never fought'
+  header:
+    BallButton:
+      label: 'Change ball. In hand: {ball}, {n} in stock'
+    GameStats:
+      title: Your game
+      hint: Tap a value to put it in the top bar. {n} / {max}, in the order you pick them.
+      full: '{max} favorites at most. Remove one first.'
+      money: Currencies
+      progress: Progress
+      effects: Active effects
+      bonusDetails: How the bonus is worked out
+      stats:
+        dol:
+          name: Shlagidollars
+          help: Earned in fights. Spent at the shop.
+        dia:
+          name: Shlagidiamonds
+          help: Earned against trainers. For rare items.
+        pur:
+          name: ShlagPurs
+          help: Gathered during the anomaly and at the lab.
+        chips:
+          name: Chips
+          help: The casino currency.
+        level:
+          name: Average level
+          help: The average of your Shlagémons.
+        bonus:
+          name: Shlagedex bonus
+          help: Added to the damage of your whole team.
+        dex:
+          name: Shlagedex
+          help: Species caught.
+        shiny:
+          name: Shinies
+          help: Shiny species in your Shlagedex.
+    Menu:
+      title: Menu
+      audio: Sound
+      theme: Theme
+      light: Light
+      dark: Dark
+      settings: Settings
+      fullscreen: Fullscreen
+      exitFullscreen: Exit fullscreen
+      developer: Developer
+      home: Main menu
+      saved: Game saved
+      homeBusy: After the fight
+    Wallet:
+      open: See your whole game
+      empty: Pick your favorites
+      sick: 'Sick: {n} battles left'
+      drunk: Drunk
+      sickShort: Sick
+      fights: '{n} fight | {n} fights'
   apk:
     HomeButton:
       download: Download the Android app

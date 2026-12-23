@@ -253,8 +253,8 @@ const chips = computed<StateChip[]>(() => {
   if (shouldHighlight.value) {
     out.push({
       state: 'new',
-      label: t(`${k}.new`),
-      icon: 'i-mdi:creation',
+      label: t(`${k}.newTip`),
+      icon: 'i-mdi:exclamation-thick',
     })
   }
   if (isMultiExp.value) {
@@ -267,7 +267,7 @@ const chips = computed<StateChip[]>(() => {
   if (isLegendary.value) {
     out.push({
       state: 'legend',
-      label: t(`${k}.legendary`),
+      label: t(`${k}.legendaryTip`),
       icon: 'i-mdi:crown',
     })
   }

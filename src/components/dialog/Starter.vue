@@ -17,7 +17,6 @@ const gameState = useGameStateStore()
 const dex = useShlagedexStore()
 
 // Sous `sm`, le bouton de thème de l'en-tête est rangé dans le menu « ⋯ ».
-const isWide = useMediaQuery('(min-width: 640px)')
 
 function onNode(id: string) {
   themeHint.value = id === 'lightDone'
@@ -70,7 +69,7 @@ const dialogTree = computed((): DialogNode[] => [
   },
   {
     id: 'lightDone',
-    text: t(`components.dialog.Starter.steps.lightDone.${isWide.value ? 'text' : 'textSmall'}`),
+    text: t('components.dialog.Starter.steps.lightDone.text'),
     responses: [
       {
         label: t('components.dialog.Starter.steps.lightDone.responses.back'),

@@ -1,0 +1,14 @@
+fr:
+  open: Voir toute ta partie
+  empty: Choisis tes favoris
+  sick: 'Malade : {n} combats restants'
+  drunk: Ivre
+  sickShort: Malade
+  fights: '{n} combat | {n} combats'
+en:
+  open: See your whole game
+  empty: Pick your favorites
+  sick: 'Sick: {n} battles left'
+  drunk: Drunk
+  sickShort: Sick
+  fights: '{n} fight | {n} fights'

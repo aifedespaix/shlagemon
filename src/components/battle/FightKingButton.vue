@@ -236,10 +236,8 @@ function instantDefeatKing() {
     transform: rotate(0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .king-ready,
-  .king-ready .king-icon {
-    animation: none;
-  }
+html.reduce-motion .king-ready,
+html.reduce-motion .king-ready .king-icon {
+  animation: none;
 }
 </style>

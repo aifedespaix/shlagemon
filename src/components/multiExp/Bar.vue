@@ -52,7 +52,7 @@ function takeCoach(mon: DexShlagemon) {
     <ul class="team flex flex-wrap gap-1 pt-1">
       <li v-if="dex.activeShlagemon" class="slot is-principal" :title="t('components.multiExp.Bar.principal')">
         <ShlagemonImage :id="dex.activeShlagemon.base.id" :alt="t(dex.activeShlagemon.base.name)" :shiny="dex.activeShlagemon.isShiny" :ultra="dex.activeShlagemon.isUltra" class="h-7 w-7 object-contain" />
-        <span class="text-sky-700 dark:text-sky-300">★ {{ dex.activeShlagemon.lvl }}</span>
+        <span class="text-sky-700 dark:text-sky-300"><span class="i-carbon-checkmark inline-block align-middle" aria-hidden="true" /> {{ dex.activeShlagemon.lvl }}</span>
       </li>
       <li v-for="mon in store.members" :key="mon.id" class="flex">
         <button

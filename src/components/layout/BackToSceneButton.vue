@@ -91,15 +91,13 @@ const icon = computed(() => {
 .back-pill:active {
   transform: translate(-50%, -50%) scale(0.95);
 }
-@media (prefers-reduced-motion: reduce) {
-  .back-pill,
-  .back-icon {
-    transition: none;
-    transform: translate(-50%, -50%);
-  }
-  .back-icon {
-    transform: none;
-  }
+html.reduce-motion .back-pill,
+html.reduce-motion .back-icon {
+  transition: none;
+  transform: translate(-50%, -50%);
+}
+html.reduce-motion .back-icon {
+  transform: none;
 }
 </style>
 

@@ -105,6 +105,9 @@ export const useBarStore = defineStore('bar', () => {
   const touitereSeenAt = ref(0)
   /** Time at which the player sobers up (epoch ms), 0 when sober. */
   const drunkUntil = ref(0)
+  /** Durée d'ivresse au dernier verre (ms), pour montrer ce qu'il reste à passer. */
+  const drunkTotalMs = ref(0)
+  const drunkTotalSeconds = computed(() => Math.ceil(drunkTotalMs.value / 1000))
   const now = ref(new Date())
   useIntervalFn(() => {
     now.value = new Date()
@@ -413,7 +416,9 @@ export const useBarStore = defineStore('bar', () => {
     if (!canAffordRound.value)
       return null
     game.addShlagidolar(-roundPrice.value)
-    drunkUntil.value = addDrink(drunkUntil.value, Date.now())
+    const drinkAt = Date.now()
+    drunkUntil.value = addDrink(drunkUntil.value, drinkAt)
+    drunkTotalMs.value = drunkUntil.value - drinkAt
     now.value = new Date()
 
     const list = gossips(villageId)
@@ -447,6 +452,7 @@ export const useBarStore = defineStore('bar', () => {
     postLiked.value = {}
     touitereSeenAt.value = 0
     drunkUntil.value = 0
+    drunkTotalMs.value = 0
   }
 
   return {
@@ -466,6 +472,8 @@ export const useBarStore = defineStore('bar', () => {
     postLiked,
     touitereSeenAt,
     drunkUntil,
+    drunkTotalMs,
+    drunkTotalSeconds,
     context,
     currentContext,
     feed,
@@ -516,6 +524,7 @@ export const useBarStore = defineStore('bar', () => {
       'postLiked',
       'touitereSeenAt',
       'drunkUntil',
+      'drunkTotalMs',
     ],
     afterHydrate(ctx) {
       const store = ctx.store as ReturnType<typeof useBarStore>

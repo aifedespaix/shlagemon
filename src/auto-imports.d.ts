@@ -15,13 +15,16 @@ declare global {
   const CAPTURE_INVITE_HP_RATIO: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_HP_RATIO
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
+  const DEFAULT_HEADER_FAVORITES: typeof import('./stores/headerStats').DEFAULT_HEADER_FAVORITES
   const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
+  const HEADER_STAT_IDS: typeof import('./stores/headerStats').HEADER_STAT_IDS
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_COMBAT_HISTORY: typeof import('./stores/manualAttackStats').MAX_COMBAT_HISTORY
   const MAX_FOLLOWED: typeof import('./stores/quests').MAX_FOLLOWED
+  const MAX_HEADER_FAVORITES: typeof import('./stores/headerStats').MAX_HEADER_FAVORITES
   const MAX_PLAYLISTS: typeof import('./stores/musicLibrary').MAX_PLAYLISTS
   const MON_ITEM_GROUPS: typeof import('./composables/useMonItems').MON_ITEM_GROUPS
   const MOTION_INVITE_CAPTURES: typeof import('./stores/motionOnboarding').MOTION_INVITE_CAPTURES
@@ -339,6 +342,8 @@ declare global {
   const useGeolocation: typeof import('@vueuse/core').useGeolocation
   const useHead: typeof import('@unhead/vue').useHead
   const useHeadSafe: typeof import('@unhead/vue').useHeadSafe
+  const useHeaderStats: typeof import('./composables/useHeaderStats').useHeaderStats
+  const useHeaderStatsStore: typeof import('./stores/headerStats').useHeaderStatsStore
   const useHeldItem: typeof import('./composables/useHeldItem').useHeldItem
   const useI18n: typeof import('vue-i18n').useI18n
   const useId: typeof import('vue').useId
@@ -614,6 +619,9 @@ declare global {
   export type { DurationUnit, DurationPart } from './composables/useFormatDuration'
   import('./composables/useFormatDuration')
   // @ts-ignore
+  export type { HeaderStat } from './composables/useHeaderStats'
+  import('./composables/useHeaderStats')
+  // @ts-ignore
   export type { KingScoutReport } from './composables/useKingScouting'
   import('./composables/useKingScouting')
   // @ts-ignore
@@ -731,6 +739,9 @@ declare global {
   export type { ImplantPurchase } from './stores/factory'
   import('./stores/factory')
   // @ts-ignore
+  export type { HeaderStatId } from './stores/headerStats'
+  import('./stores/headerStats')
+  // @ts-ignore
   export type { InventorySort } from './stores/inventoryFilter'
   import('./stores/inventoryFilter')
   // @ts-ignore
@@ -804,13 +815,16 @@ declare module 'vue' {
     readonly CAPTURE_INVITE_HP_RATIO: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_HP_RATIO']>
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
+    readonly DEFAULT_HEADER_FAVORITES: UnwrapRef<typeof import('./stores/headerStats')['DEFAULT_HEADER_FAVORITES']>
     readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
+    readonly HEADER_STAT_IDS: UnwrapRef<typeof import('./stores/headerStats')['HEADER_STAT_IDS']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_COMBAT_HISTORY: UnwrapRef<typeof import('./stores/manualAttackStats')['MAX_COMBAT_HISTORY']>
     readonly MAX_FOLLOWED: UnwrapRef<typeof import('./stores/quests')['MAX_FOLLOWED']>
+    readonly MAX_HEADER_FAVORITES: UnwrapRef<typeof import('./stores/headerStats')['MAX_HEADER_FAVORITES']>
     readonly MAX_PLAYLISTS: UnwrapRef<typeof import('./stores/musicLibrary')['MAX_PLAYLISTS']>
     readonly MON_ITEM_GROUPS: UnwrapRef<typeof import('./composables/useMonItems')['MON_ITEM_GROUPS']>
     readonly MOTION_INVITE_CAPTURES: UnwrapRef<typeof import('./stores/motionOnboarding')['MOTION_INVITE_CAPTURES']>
@@ -1127,6 +1141,8 @@ declare module 'vue' {
     readonly useGeolocation: UnwrapRef<typeof import('@vueuse/core')['useGeolocation']>
     readonly useHead: UnwrapRef<typeof import('@unhead/vue')['useHead']>
     readonly useHeadSafe: UnwrapRef<typeof import('@unhead/vue')['useHeadSafe']>
+    readonly useHeaderStats: UnwrapRef<typeof import('./composables/useHeaderStats')['useHeaderStats']>
+    readonly useHeaderStatsStore: UnwrapRef<typeof import('./stores/headerStats')['useHeaderStatsStore']>
     readonly useHeldItem: UnwrapRef<typeof import('./composables/useHeldItem')['useHeldItem']>
     readonly useI18n: UnwrapRef<typeof import('vue-i18n')['useI18n']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>

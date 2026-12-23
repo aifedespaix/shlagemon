@@ -17,7 +17,7 @@ const GLYPHS: Record<ActiveEffect['type'], string> = {
   attack: 'i-carbon-arrow-up',
   defense: 'i-carbon-security',
   vitality: 'i-carbon-favorite-filled',
-  xp: 'i-carbon-star-filled',
+  xp: 'i-carbon-upgrade',
   capture: 'i-carbon-radio-button-checked',
   heal: 'i-carbon-add-filled',
 }
