@@ -1,4 +1,14 @@
 fr:
   name: Pâques
+  quests:
+    caniveaux: 'Fond de caniveau : faire éclore {n} œufs'
+    lapins: "Chauds lapins : faire {n} passages à l'élevage"
+    chasse: 'Chasse aux œufs : capturer {n} Shlagémons'
+    controle: 'Liberté conditionnelle du lapin : gagner {n} combats'
 en:
   name: Easter
+  quests:
+    caniveaux: 'Bottom of the gutter: hatch {n} eggs'
+    lapins: 'Hot bunnies: breed {n} times'
+    chasse: 'Egg hunt: catch {n} Shlagémons'
+    controle: "The bunny's parole: win {n} fights"
