@@ -1,0 +1,8 @@
+fr:
+  label: Lumière du labo
+  bright: Allumée
+  dim: Tamisée
+en:
+  label: Lab lights
+  bright: Bright
+  dim: Dimmed

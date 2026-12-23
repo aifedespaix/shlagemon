@@ -918,6 +918,16 @@ components:
           text: Attention, il ne sait pas nager.
           responses:
             valid: Merci {name}
+        light:
+          text: Regarde-les au moins avant de chouiner. Je laisse la lumière allumée, ou je tamise ?
+          responses:
+            next: C'est bon comme ça
+        lightDone:
+          text: Parfait. Si tu changes d'avis, touche le soleil ou la lune tout en haut. Pas moi.
+          textSmall: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche le soleil ou la lune. Pas moi.
+          responses:
+            back: Attends, je veux rechoisir
+            next: Montre tes bestioles
     WearableItemDialog:
       steps:
         step1:
@@ -1019,6 +1029,12 @@ components:
       step4:
         text: Justement. Il n'y a plus que toi entre lui et moi. Viens au laboratoire, si tu l'oses. Je t'attends au bout de la file.
         reply: J'arrive
+    LightSwitch:
+      label: Lumière du labo
+      on: Allumée
+      off: Tamisée
+      bright: Allumée
+      dim: Tamisée
   egg:
     BoxModal:
       title: Boîte à œufs
