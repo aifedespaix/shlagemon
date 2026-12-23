@@ -8188,7 +8188,7 @@ data:
       mix-fairy:
         line1: 'A fairy in good health with her vitality ring, and you a bit tipsy: money drops and her friends arrive. Like a rally, but with people.'
       mix-night:
-        line1: After 10 pm, put a defense ring on a Ghost. The other dead come to see. A party branch meeting, basically.
+        line1: After 8 pm, put a defense ring on a Ghost. The other dead come to see. A party branch meeting, basically.
       mix-molotov:
         line1: Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.
       mix-crown:
@@ -10647,7 +10647,7 @@ data:
     nightShift:
       name: The night shift
       hint: When everyone sleeps, those who are not quite there anymore protect themselves. Their colleagues hear.
-      recipe: A defense ring, a Ghost or Dark Sasuke Shlagémon, between 10 pm and 5 am.
+      recipe: A defense ring, a Ghost or Dark Sasuke Shlagémon, at night (8 pm to 7 am).
       effect: 15% more damage, and the night colleagues show up.
     molotov:
       name: The cocktail

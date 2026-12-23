@@ -8188,7 +8188,7 @@ data:
       mix-fairy:
         line1: 'Une fée en bonne santé, avec sa bague de vitalité, et toi un peu pompette : le pognon tombe et les copines arrivent. Comme un meeting, mais avec du monde.'
       mix-night:
-        line1: Passé 22 heures, mets une bague de défense à un Spectre. Les autres morts viennent voir. C'est une réunion de section, quoi.
+        line1: Passé 20 heures, mets une bague de défense à un Spectre. Les autres morts viennent voir. C'est une réunion de section, quoi.
       mix-molotov:
         line1: Deux verres, une potion d'attaque, et un Shlagémon Feu ou Poison. J'ai appelé ça le cocktail. Le juge a appelé ça autrement.
       mix-crown:
@@ -10647,7 +10647,7 @@ data:
     nightShift:
       name: Le service de nuit
       hint: Quand tout le monde dort, ceux qui ne sont plus tout à fait là se protègent. Leurs collègues les entendent.
-      recipe: Une bague de défense, un Shlagémon Spectre ou Dark Sasuke, entre 22 h et 5 h.
+      recipe: Une bague de défense, un Shlagémon Spectre ou Dark Sasuke, la nuit (de 20 h à 7 h).
       effect: 15 % de dégâts en plus, et les collègues de nuit rappliquent.
     molotov:
       name: Le cocktail

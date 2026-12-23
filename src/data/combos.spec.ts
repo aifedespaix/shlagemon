@@ -8,7 +8,7 @@ const sober: ComboContext = {
   types: ['normal'],
   drunkLevel: 0,
   attackPotion: false,
-  hour: 12,
+  night: false,
 }
 function found(context: Partial<ComboContext>) {
   return activeCombos({
@@ -46,12 +46,12 @@ describe('combos', () => {
     expect(found({
       heldItemId: 'defense-ring',
       types: ['spectre'],
-      hour: 23,
+      night: true,
     })).toEqual(['nightShift'])
     expect(found({
       heldItemId: 'defense-ring',
       types: ['spectre'],
-      hour: 12,
+      night: false,
     })).toEqual([])
   })
 

@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { activeCombos, combos } from '~/data/combos'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { isNightAt } from '~/utils/weather'
 
 /** Mélanges secrets : ce qui agit sur un combattant et ce que le joueur a déjà trouvé. */
 export const useCombosStore = defineStore('combos', () => {
@@ -24,7 +25,7 @@ export const useCombosStore = defineStore('combos', () => {
       types: mon.base.types.map(t => t.id),
       drunkLevel: bar.drunkLevel,
       attackPotion: !dex.effectsSuspended && !!dex.effects?.some(e => e.type === 'attack'),
-      hour: new Date().getHours(),
+      night: isNightAt(),
     })
   }
 
