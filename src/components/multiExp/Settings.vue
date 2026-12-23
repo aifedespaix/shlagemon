@@ -50,6 +50,8 @@ function apply(card: typeof cards.value[number]) {
   const before = [...store.memberIds]
   auto.goal = card.id
   auto.applied = true
+  // Choisir une équipe, c'est vouloir s'en servir.
+  store.setPaused(false)
   if (card.principal)
     principalChange.requestAfterFight(card.principal)
   store.setTeam(card.team.map(m => m.id))

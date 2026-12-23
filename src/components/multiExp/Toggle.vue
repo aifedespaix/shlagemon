@@ -18,7 +18,7 @@ const member = computed(() => store.isMember(props.mon.id))
 const principal = computed(() => store.status(props.mon) === 'principal')
 const idle = computed(() => member.value && !['gains', 'principal'].includes(store.status(props.mon)))
 /** On ne peut pas ajouter un occupé, un épuisé ni un Shlagémon au plafond. */
-const blocked = computed(() => !member.value && (principal.value || !!props.mon.busy || fatigue.exhausted(props.mon) || store.wasted(props.mon) === 'maxed'))
+const blocked = computed(() => store.paused || (!member.value && (principal.value || !!props.mon.busy || fatigue.exhausted(props.mon) || store.wasted(props.mon) === 'maxed')))
 const label = computed(() => t('components.multiExp.Toggle.label', {
   name: t(props.mon.base.name),
 }))
@@ -67,7 +67,7 @@ function onClick() {
     ref="button"
     type="button"
     class="multi-toggle"
-    :class="[member ? 'is-on' : '', grid ? 'h-9 w-full' : 'w-11 self-stretch']"
+    :class="[member ? 'is-on' : '', store.paused ? 'grayscale' : '', grid ? 'h-9 w-full' : 'w-11 self-stretch']"
     :disabled="blocked"
     :aria-pressed="member"
     :aria-label="label"
