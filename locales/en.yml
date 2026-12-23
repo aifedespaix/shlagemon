@@ -6017,6 +6017,22 @@ components:
       preparing: Preparing…
       saveFile: Download my save (.shlag)
       failed: Preparation failed, try again.
+  weather:
+    Chip:
+      clear: Clear spell
+      heat: Heatwave
+      rain: Rain
+      fog: Fog
+      wind: High wind
+      snow: Snow
+      night: Night
+    Modal:
+      title: Weather
+      rule: Attacks of favoured types deal +20%, yours and the enemy's, and those types show up more often. Weather stops with the anomaly, and does not count in the arena or the lab.
+      none: no bonus
+      inHours: The weather changes in {h} h {min}.
+      inMinutes: The weather changes in {min} min.
+      nightHours: Night runs from {from}:00 to {to}:00.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
