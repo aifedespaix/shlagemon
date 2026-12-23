@@ -4658,6 +4658,8 @@ components:
       croa: Space Croak
       croaHint: Automatic capture
       croaLocked: Catch a rarity 200 Shlagemon.
+      collecting: Collecting…
+      collectDone: Collected
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'

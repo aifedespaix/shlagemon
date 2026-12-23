@@ -4665,6 +4665,8 @@ components:
       croa: Croa de l'espace
       croaHint: Capture automatique
       croaLocked: Capture un Shlagémon à 200 de rareté.
+      collecting: Récupération…
+      collectDone: Récupéré
     Resistance:
       title: La Résistance Shlag
       count: '{n}/{total} Shlagémons maxés (niveau 200, rareté 200)'

@@ -6,7 +6,7 @@ import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
 import { ultraChancePercent } from '~/utils/evolutionVariants'
-import { canDoResources, expeditionLevelGain, expeditionMissions, expeditionShlagpur, expeditionSlots, monRarityGain, postMismatch, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
+import { canDoResources, expeditionLevelGain, expeditionMissions, expeditionShlagpur, expeditionSlots, monProgress, monRarityGain, postMismatch, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
 import { weeklyType } from '~/utils/laboratoryWeekly'
 import { travelAction } from '~/utils/notificationActions'
 
@@ -23,6 +23,34 @@ export interface Expedition {
   mode?: ExpeditionMode
 }
 
+/** Retour en cours : les niveaux sont encore en train d'être gagnés. */
+export interface ExpeditionReturn {
+  id: string
+  mission: ExpeditionMissionId
+  /** Place qu'occupait la carte, pour qu'elle ne saute pas. */
+  index: number
+  mons: { id: string, from: number, to: number }[]
+  done: boolean
+}
+
+/** Durée d'affichage des niveaux atteints avant que la carte disparaisse. */
+const RETURN_HOLD_MS = 900
+/** Nombre d'images sur lesquelles les niveaux sont répartis. */
+const RETURN_STEPS = 30
+
+/** Laisse le navigateur dessiner ; ne bloque pas si l'onglet est masqué. */
+function nextFrame(): Promise<void> {
+  if (typeof requestAnimationFrame !== 'function' || document.hidden)
+    return Promise.resolve()
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, 100)
+    requestAnimationFrame(() => setTimeout(() => {
+      clearTimeout(timer)
+      resolve()
+    }))
+  })
+}
+
 /**
  * Expéditions d'équipe du Laboratoire : un Shlagémon part, revient avec des
  * Shlagpur et une boîte. Les vagues repoussées raccourcissent le trajet.
@@ -33,6 +61,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
   const expeditions = ref<Expedition[]>([])
   const now = ref(Date.now())
   const notified = new Set<string>()
+  const returning = ref<ExpeditionReturn[]>([])
 
   const legendaryCount = computed(() => new Set(dex.shlagemons.filter(m => m.base.speciality === 'legendary').map(m => m.base.id)).size)
   const slots = computed(() => expeditionSlots(legendaryCount.value))
@@ -78,15 +107,47 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     return true
   }
 
-  /** Récupère le butin d'une expédition terminée. */
   /** Donne `n` niveaux d'un coup (plafond de niveau, XP bloquée et évolutions respectés). */
   async function gainLevels(mon: DexShlagemon, n: number) {
+    const step = Math.max(1, Math.ceil(n / RETURN_STEPS))
+    let gained = 0
     for (let i = 0; i < n; i++) {
+      // Rend la main au navigateur pour que la progression se voie.
+      if (i % step === 0)
+        await nextFrame()
       if (mon.lvl >= anomaly.maxLevel)
         break
-      if (await dex.gainXp(mon, Math.max(1, xpForLevel(mon.lvl) - mon.xp)) <= 0)
+      // Sans le son de niveau : un seul à la fin, pas des dizaines d'un coup.
+      const levels = await dex.gainXp(mon, Math.max(1, xpForLevel(mon.lvl) - mon.xp), undefined, undefined, undefined, true)
+      if (levels <= 0)
         break
+      gained += levels
     }
+    if (gained)
+      useAudioStore().playSfx('lvl-up')
+  }
+
+  /** Suit la montée en niveaux d'une équipe revenue, pour l'afficher. */
+  function trackReturn(exp: Expedition, index: number, mission: ExpeditionMission) {
+    const mons = exp.monIds.flatMap((id) => {
+      const mon = dex.shlagemons.find(m => m.id === id)
+      if (!mon)
+        return []
+      const levels = monProgress(mission, mon, { maxRarity: anomaly.maxRarity, maxLevel: anomaly.maxLevel }).levels
+      return [
+        { id, from: mon.lvl, to: mon.lvl + levels },
+      ]
+    })
+    if (mons.every(m => m.to === m.from))
+      return null
+    returning.value.push({
+      id: exp.id,
+      mission: exp.mission,
+      index,
+      mons,
+      done: false,
+    })
+    return returning.value.at(-1)!
   }
 
   /** XP (missions d'anomalie) et rareté garantie pour chacun des Shlagémons revenus. */
@@ -94,6 +155,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     let rarity = 0
     let mons = 0
     const ultra: DexShlagemon[] = []
+    const leveling: Promise<void>[] = []
     const chance = anomaly.active
       ? ultraChancePercent(mission.durationMs)
       : 0
@@ -101,7 +163,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       const mon = dex.shlagemons.find(m => m.id === id)
       if (!mon)
         continue
-      void gainLevels(mon, expeditionLevelGain(mission))
+      leveling.push(gainLevels(mon, expeditionLevelGain(mission)))
       // Coup critique : le Shlagémon revient ultra shiny.
       if (chance > 0 && !mon.isUltra && !mon.ultraUnlocked && Math.random() * 100 < chance) {
         mon.ultraUnlocked = true
@@ -117,7 +179,12 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
         mons++
       }
     }
-    return { rarity, mons, ultra }
+    return {
+      rarity,
+      mons,
+      ultra,
+      done: Promise.all(leveling).then(() => {}),
+    }
   }
 
   function collect(id: string) {
@@ -127,11 +194,15 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     const exp = expeditions.value[idx]
     if (!isReady(exp))
       return null
+    const mission = expeditionMissions[exp.mission]
+    const mode: ExpeditionMode = exp.mode ?? 'progress'
+    // Avant la montée en niveaux, qui change les valeurs de départ.
+    const card = mode === 'progress'
+      ? trackReturn(exp, idx, mission)
+      : null
     expeditions.value.splice(idx, 1)
     notified.delete(exp.id)
     notifyAchievement({ type: 'tally', key: 'expedition' })
-    const mission = expeditionMissions[exp.mission]
-    const mode: ExpeditionMode = exp.mode ?? 'progress'
     const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch) * (mode === 'resources'
       ? RESOURCE_MULTIPLIER
       : 1)
@@ -141,8 +212,21 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
       useLootBoxStore().grant(mission.box, 'laboratory')
     exp.monIds.forEach(id => dex.setBusy(id, false))
     const growth = mode === 'resources'
-      ? { rarity: 0, mons: 0, ultra: [] as DexShlagemon[] }
+      ? {
+          rarity: 0,
+          mons: 0,
+          ultra: [] as DexShlagemon[],
+          done: Promise.resolve(),
+        }
       : applyGrowth(exp.monIds, mission)
+    if (card) {
+      void growth.done.then(() => {
+        card.done = true
+        setTimeout(() => {
+          returning.value = returning.value.filter(r => r.id !== card.id)
+        }, RETURN_HOLD_MS)
+      })
+    }
     return {
       shlagpur,
       box: mission.box,
@@ -173,6 +257,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
 
   function reset() {
     expeditions.value = []
+    returning.value = []
     notified.clear()
   }
 
@@ -180,6 +265,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
 
   return {
     expeditions,
+    returning,
     now,
     slots,
     legendaryCount,
