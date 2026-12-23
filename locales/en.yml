@@ -10913,6 +10913,10 @@ data:
       name: Summer
     fete-de-la-musique:
       name: Music Day
+      quests:
+        sono: 'Balcony sound system: listen to {n} tracks on Splotireichy'
+        requetes: "Neighbours' requests: play {n} tracks from the Splotireichy search"
+        tapage: 'Noise complaint: win {n} fights'
     halloween:
       name: Halloween
     noel:

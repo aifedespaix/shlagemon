@@ -10913,6 +10913,10 @@ data:
       name: L'été
     fete-de-la-musique:
       name: Fête de la musique
+      quests:
+        sono: 'Sono sur le balcon : écouter {n} morceaux sur Splotireichy'
+        requetes: 'À la demande des voisins : lancer {n} morceaux depuis la recherche Splotireichy'
+        tapage: 'Tapage nocturne : gagner {n} combats'
     halloween:
       name: Halloween
     noel:

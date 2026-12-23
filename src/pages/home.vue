@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDark, useMounted, useToggle } from '@vueuse/core'
-import { getRandomHomeTrack, isHomeTrack } from '~/data/music'
+import { getFestivalTrack, getRandomHomeTrack, isHomeTrack } from '~/data/music'
 import { localizedPath } from '~/utils/localized-path'
 
 const { t, locale } = useI18n()
@@ -48,7 +48,8 @@ const audio = useAudioStore()
 
 onMounted(() => {
   // Le menu a sa propre musique, jamais celle de la zone de la partie.
-  const track = getRandomHomeTrack()
+  // Pendant une fête qui a sa musique, c'est elle qu'on entend.
+  const track = getFestivalTrack(useFestivalStore().edition?.festival.music) ?? getRandomHomeTrack()
   if (audio.isMusicEnabled && track)
     audio.fadeToMusic(track)
 })

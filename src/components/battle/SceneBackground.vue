@@ -31,6 +31,7 @@ const style = computed(() => ({
     <WeatherLayer />
     <FestivalGarland />
     <FestivalLanterns />
+    <FestivalEqualizer />
   </div>
 </template>
 

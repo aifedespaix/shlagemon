@@ -38,6 +38,12 @@ const homeFiles = import.meta.glob('../../public/audio/musics/home/*.ogg', {
   import: 'default',
 }) as Record<string, string>
 
+const festivalFiles = import.meta.glob('../../public/audio/musics/festival/*.ogg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>
+
 const villageTracks = createTrackMap(villageFiles)
 const battleTracks = createTrackMap(battleFiles)
 const characterTracks = createTrackMap(characterFiles)
@@ -76,6 +82,7 @@ export function getZoneTrack(id: ZoneId, type: ZoneType): string | undefined {
 }
 
 const homeTracks = Object.values(createTrackMap(homeFiles))
+const festivalTracks = createTrackMap(festivalFiles)
 
 /** Picks one of the main menu musics at random. */
 export function getRandomHomeTrack(): string | undefined {
@@ -84,7 +91,14 @@ export function getRandomHomeTrack(): string | undefined {
   return homeTracks[Math.floor(Math.random() * homeTracks.length)]
 }
 
+/** Main menu music of a calendar festival, if it has one. */
+export function getFestivalTrack(name?: string): string | undefined {
+  return name
+    ? festivalTracks[name]
+    : undefined
+}
+
 /** True when the url is one of the main menu musics. */
 export function isHomeTrack(url?: string): boolean {
-  return !!url && homeTracks.includes(url)
+  return !!url && (homeTracks.includes(url) || Object.values(festivalTracks).includes(url))
 }

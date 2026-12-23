@@ -34,6 +34,8 @@ export interface Festival {
   quests?: FestivalQuest[]
   /** Coffre offert quand toutes les quêtes sont réclamées ; `extras` s'ajoute au tirage. */
   chest?: { tier: LootTierId, extras?: LootGift[] }
+  /** Musique d'accueil pendant la fête (fichier de `public/audio/musics/festival`, sans extension). */
+  music?: string
   /** Décor plein écran (`pointer-events: none`, respecter `useReducedMotion`). */
   decor?: () => Promise<Component>
 }

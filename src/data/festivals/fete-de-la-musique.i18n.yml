@@ -1,4 +1,12 @@
 fr:
   name: Fête de la musique
+  quests:
+    sono: 'Sono sur le balcon : écouter {n} morceaux sur Splotireichy'
+    requetes: 'À la demande des voisins : lancer {n} morceaux depuis la recherche Splotireichy'
+    tapage: 'Tapage nocturne : gagner {n} combats'
 en:
   name: Music Day
+  quests:
+    sono: 'Balcony sound system: listen to {n} tracks on Splotireichy'
+    requetes: 'Neighbours'' requests: play {n} tracks from the Splotireichy search'
+    tapage: 'Noise complaint: win {n} fights'

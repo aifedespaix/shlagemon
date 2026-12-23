@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { getMusicTrack } from '~/data/musicCatalog'
+import { notifyAchievement } from '~/stores/achievements'
 
 export type RepeatMode = 'all' | 'one'
 
@@ -44,6 +45,8 @@ export const useMusicPlayerStore = defineStore('musicPlayer', () => {
     index.value = i
     status.value = 'playing'
     library.listen(id)
+    // Compteur lu par la Fête de la musique.
+    notifyAchievement({ type: 'tally', key: 'listen' })
     // Each track plays once, then the next one starts.
     audio.playMusic(track.url, { loop: queue.value.length === 1 && repeat.value === 'one', onEnd })
   }

@@ -320,10 +320,81 @@ def eurodance():
     return s
 
 
+# --------------------------------------------------------------------------
+def sono():
+    """Sono sur le balcon (Fête de la musique) : fanfare 124 bpm, do majeur, 40 mesures (~77 s).
+
+    La flûte à bec du voisin rate sa note, et à la fin quelqu'un tape sur une casserole.
+    """
+    s = Song(124, 4, seed=61)
+    d = s.drums(volume=116, reverb=18)
+    tuba = s.part('tuba', 58, volume=112, pan=60, reverb=12)
+    acc = s.part('accordeon', 21, volume=80, pan=44, reverb=30)
+    brass = s.part('cuivres', 61, volume=88, pan=80, reverb=40)
+    flute = s.part('flute a bec', 74, volume=92, pan=70, reverb=45)
+    prog = ['C', 'F', 'G', 'C']
+    n = 40
+    for b in range(n):
+        t = b * 4
+        sym = prog[b % 4]
+        r = chord(sym, 2)[0]
+        if b >= 2:
+            for k in range(4):
+                put(s, d, t + k, .2, KICK, 106)
+                put(s, d, t + k + .5, .2, OHAT if k % 2 else HAT, 68)
+            put(s, d, t + 1, .2, CLAP, 98)
+            put(s, d, t + 3, .2, CLAP, 98)
+        if b % 8 == 7:
+            for k in range(4):
+                put(s, d, t + 3 + k * .25, .1, SNARE, 74 + k * 11)
+        if b % 8 == 0 and b > 0:
+            put(s, d, t, .6, CRASH, 98)
+        # tuba : fondamentale sur le temps, quinte sur le suivant
+        for k in range(4):
+            put(s, tuba, t + k, .6, r + (7 if k % 2 else 0), 104 if k % 2 == 0 else 90)
+        # accordéon : contretemps
+        if b >= 2:
+            for k in range(4):
+                for p in chord(sym, 4):
+                    put(s, acc, t + k + .5, .3, p, 68)
+        # casserole des voisins sur la fin
+        if b >= 36:
+            for k in (0, .75, 1.5, 2.5, 3):
+                put(s, d, t + k, .2, COW, 112)
+    A = [
+        [('E5', .5), ('G5', .5), ('C6', 1), ('B5', .5), ('C6', .5), ('G5', 1)],
+        [('A5', .5), ('C6', .5), ('F6', 1), ('E6', .5), ('D6', .5), ('C6', 1)],
+        [('D6', 1), ('B5', .5), ('G5', .5), ('D6', 1), ('F6', 1)],
+        [('E6', 1), ('C6', 1), ('G5', .5), ('r', .5), ('C6', 1)],
+    ]
+    B = [
+        [('G5', 1.5), ('A5', .5), ('G5', 1), ('E5', 1)],
+        [('A5', 1.5), ('C6', .5), ('A5', 2)],
+        [('B5', 1), ('D6', 1), ('G6', 1), ('F6', 1)],
+        [('E6', 2), ('C6~', 2)],
+    ]
+    for bar in range(4, 12):
+        mel(s, brass, bar, A[bar % 4], 94, shift=-1)
+    for bar in range(12, 20):
+        mel(s, flute, bar, B[bar % 4] if bar != 19 else [('E6', 2), ('F#6?', 2)], 90)
+    for bar in range(20, 28):
+        mel(s, brass, bar, B[bar % 4], 90, shift=-1)
+    for bar in range(28, 36):
+        mel(s, brass, bar, A[bar % 4], 96, shift=-1)
+        mel(s, flute, bar, A[bar % 4] if bar != 35 else [('E6', 1), ('C6', 1), ('C#6!', 2)], 78)
+    s.length = n * 4
+    return s
+
+
 TRACKS = [
     ('techno-kekette', 'Techno Kekette', techno),
     ('street-slip', 'Street Slip', street),
     ('post-punk-slip', 'Post-punk de Slip', punk),
     ('synthwave-nawak', 'Synthwave Nawak', synthwave),
     ('eurodance-camping', 'Eurodance de camping', eurodance),
+]
+
+# Jouées à l'accueil pendant une fête seulement (dossier `musics/festival`).
+FESTIVAL_TRACKS = [
+    ('sono-balcon', 'Sono sur le balcon', sono),
 ]
