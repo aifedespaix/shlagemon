@@ -8,7 +8,6 @@ import { arenaChallengeKey, arenaChallengeTier } from '~/data/lootbox/tiers'
  */
 const emit = defineEmits<{
   (e: 'start'): void
-  (e: 'quit'): void
 }>()
 
 const arena = useArenaStore()
@@ -159,9 +158,6 @@ function start() {
     </div>
 
     <div class="foot">
-      <UiButton variant="outline" tone="neutral" @click="emit('quit')">
-        {{ t('components.arena.Hub.quit') }}
-      </UiButton>
       <UiButton variant="plain" tone="boss" size="lg" class="start" @click="start">
         {{ t('components.arena.Hub.start') }}
       </UiButton>

@@ -1089,6 +1089,9 @@ components:
       confirm: Racketter
       cancel: Laisse tomber
   layout:
+    VillageExit:
+      label: Village
+      aria: Retour au village
     GameGrid:
       inventory: Inventaire
       achievements: Quêtes et succès
@@ -1387,6 +1390,10 @@ components:
       showWornHint: Montrer le matos déjà porté
     MiniGame:
       exit: Quitter
+      quitTitle: Quitter la partie ?
+      quitText: La partie en cours sera perdue.
+      quitConfirm: Quitter
+      quitStay: Continuer
     PlayerInfos:
       sick: 'Malade : {n} combats restants'
       dex: ShlagéDex
@@ -1491,6 +1498,7 @@ components:
       exit: Quitter le Village
       back: Retour à {zone}
       backTo: Retour au combat à {zone}
+      leave: Quitter le village
     Zone:
       capturedAlt: capturé
     Dojo:
@@ -3520,6 +3528,10 @@ components:
         replay: Rejouer
         retry: Réessayer
         hideResult: Voir le plateau
+        quitTitle: Quitter la partie ?
+        quitText: La partie en cours sera perdue.
+        quitConfirm: Quitter
+        quitStay: Continuer
     Ricochet:
       levels:
         '1': 8×8

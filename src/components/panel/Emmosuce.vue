@@ -201,30 +201,13 @@ function createIntro(next: () => void): DialogNode[] {
     },
   ]
 }
-function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  return [
-    {
-      id: 'outro',
-      text: t('components.panel.Emmosuce.outro'),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
 </script>
 
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Emmosuce.title')"
-    :exit-text="t('components.panel.Emmosuce.exit')"
     :character="labbeBiere"
     :create-intro="createIntro"
-    :create-outro="createOutro"
     @exit="panel.showVillage()"
   >
     <template #default>

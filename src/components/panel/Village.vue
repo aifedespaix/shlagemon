@@ -147,6 +147,7 @@ function leaveVillage() {
   <LayoutTitledPanel
     title=""
     :exit-text="attachedZone ? t('components.panel.Village.backTo', { zone: t(attachedZone.name) }) : t('components.panel.Village.exit')"
+    :exit-label="t('components.panel.Village.leave')"
     :show-exit="ui.isMobile"
     @exit="leaveVillage"
   >
@@ -181,7 +182,7 @@ function leaveVillage() {
         @click="leaveVillage"
       >
         <div class="i-carbon:logout" aria-hidden="true" />
-        <span>{{ t('components.panel.Village.exit') }}</span>
+        <span>{{ t('components.panel.Village.leave') }}</span>
         <span v-if="attachedZone" class="max-w-48 truncate font-normal opacity-70">· {{ t(attachedZone.name) }}</span>
       </UiButton>
     </div>

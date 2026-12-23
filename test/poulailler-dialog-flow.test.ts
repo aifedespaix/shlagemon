@@ -137,33 +137,6 @@ describe('poulailler dialog flow', () => {
     mockEggStore.hatchEgg.mockReset()
   })
 
-  it('transitions from intro to content to idle outro', async () => {
-    const wrapper = mountPoulailler()
-    await nextTick()
-    const flow = wrapper.findComponent(PoiDialogFlow)
-    expect(flow.vm.phase).toBe('intro')
-    expect(flow.vm.introDialog[0].text).toBe('intro')
-    flow.vm.phase = 'content'
-    await nextTick()
-    expect(flow.vm.phase).toBe('content')
-    ;(flow.vm as any).finish()
-    await nextTick()
-    expect(flow.vm.phase).toBe('outro')
-    expect(flow.vm.outroDialog![0].text).toBe('idle')
-  })
-
-  it('uses running outro when eggs are incubating', async () => {
-    mockEggStore.incubator.push({ id: 1 } as any)
-    const wrapper = mountPoulailler()
-    await nextTick()
-    const flow = wrapper.findComponent(PoiDialogFlow)
-    await wrapper.findComponent(DialogBox).find('button').trigger('click')
-    await nextTick()
-    ;(flow.vm as any).finish()
-    await nextTick()
-    expect(flow.vm.outroDialog![0].text).toBe('running')
-  })
-
   it('hatching a ready egg does not exit the panel', async () => {
     mockEggStore.incubator.push({ id: 1, type: 'feu', hatchesAt: 0 } as any)
     mockEggStore.isReady.mockReturnValue(true)

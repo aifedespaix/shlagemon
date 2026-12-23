@@ -1082,6 +1082,9 @@ components:
       confirm: Shake down
       cancel: Forget it
   layout:
+    VillageExit:
+      label: Village
+      aria: Back to the village
     GameGrid:
       inventory: Inventory
       achievements: Quests and achievements
@@ -1380,6 +1383,10 @@ components:
       showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
+      quitTitle: Leave the game?
+      quitText: The current game will be lost.
+      quitConfirm: Leave
+      quitStay: Keep playing
     PlayerInfos:
       sick: 'Sick: {n} battles left'
       dex: ShlageDex
@@ -1484,6 +1491,7 @@ components:
       exit: Leave the village
       back: Back to {zone}
       backTo: Back to the fight in {zone}
+      leave: Leave the village
     Zone:
       capturedAlt: captured
     Dojo:
@@ -3513,6 +3521,10 @@ components:
         replay: Play again
         retry: Try again
         hideResult: Show the board
+        quitTitle: Leave the game?
+        quitText: The current game will be lost.
+        quitConfirm: Leave
+        quitStay: Keep playing
     Ricochet:
       levels:
         '1': 8×8

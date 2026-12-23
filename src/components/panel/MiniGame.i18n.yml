@@ -1,4 +1,12 @@
 fr:
   exit: Quitter
+  quitTitle: Quitter la partie ?
+  quitText: La partie en cours sera perdue.
+  quitConfirm: Quitter
+  quitStay: Continuer
 en:
   exit: Exit
+  quitTitle: Leave the game?
+  quitText: The current game will be lost.
+  quitConfirm: Leave
+  quitStay: Keep playing
