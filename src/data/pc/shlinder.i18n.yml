@@ -1,0 +1,472 @@
+fr:
+  profiles:
+    patrick-balkanusse:
+      job: Patron de cybercafé (au nom de sa femme)
+      distance: 'Au comptoir, sauf convocation'
+      bio: "Je ne possède rien : ni moulin, ni villa, ni cet abonnement Shlinder. Cherche quelqu'un avec un compte en banque et zéro question."
+      opener: "Toi je t'aime bien. Tu me paies un verre et je te file un tuyau."
+      a:
+        say: "C'est quoi, le tuyau ?"
+        reply: "L'Anneau du Cocu. Le Professeur raconte n'importe quoi dessus. Porté par ton Shlag, sobre, tu ramasses le triple de schlags à chaque combat. Bourré, il tape critique une fois sur deux. Ça fera un verre."
+      b:
+        say: Je paie pas pour un match.
+        reply: "Personne paie, et c'est bien ce qui ruine ce pays. Enfin, ce qui me ruine pas, vu que j'ai rien."
+    jordan-bavardella:
+      job: 'Député européen, présent sur TikTok'
+      distance: Jamais au Parlement
+      bio: "La team, je cherche une relation sérieuse, avec des vraies valeurs, pour les Français. Questions précises s'abstenir."
+      opener: "Salut la team ! Trop content de ce match. Tu peux liker et t'abonner ?"
+      a:
+        say: "C'est quoi ton programme pour notre couple ?"
+        reply: 'Excellente question. Les Français attendent des réponses, et ces réponses, je… attends, je demande à Marine.'
+      b:
+        say: Joli brushing.
+        reply: "Merci, c'est ma principale proposition. Trois heures par matin, c'est plus que ma présence à Strasbourg sur l'année."
+    nadine-moranus:
+      job: 'Députée européenne, pouce très rapide'
+      distance: 'Dans ton fil, partout'
+      bio: "Je n'ai rien contre personne ! Je swipe juste à droite uniquement sur une certaine couleur. J'ai une amie, d'ailleurs."
+      opener: 'Coucou ! Avant toute chose : ton Shlagémon, il est de quelle couleur ?'
+      a:
+        say: Marron. Comme tous les Shlagémons.
+        reply: Marron ?! Je tweete immédiatement. On ne peut plus liker tranquille dans ce pays !
+      b:
+        say: Ça change quoi ?
+        reply: "Rien du tout ! Je demande, c'est tout. C'est fou comme on est agressée dès qu'on trie."
+    eric-zemmerde:
+      job: 'Polémiste, historien de plateau'
+      distance: Coincé dans un autre siècle
+      bio: "900 pages sous le bras, aucune à propos de l'amour. Je choisirai le prénom de nos enfants. Et des tiens, même sans toi."
+      opener: "Ton pseudo n'est pas dans le calendrier. C'est très grave."
+      a:
+        say: Tu veux boire un verre ?
+        reply: 'Un verre ? Le grand remplacement du comptoir a commencé. Autrefois, on buvait français, dans des verres français.'
+      b:
+        say: Arrête de crier.
+        reply: "CENSURE. Je le dirai ce soir à la télé, puis demain à la radio, puis dans un livre sur le silence qu'on m'impose."
+    francois-filou:
+      job: 'Gestionnaire rigoureux, costumes offerts'
+      distance: 'Au tribunal, puis au tailleur'
+      bio: "Homme d'État austère cherche assistante. Emploi stable, très bien payé, aucune présence requise."
+      opener: "Vous me plaisez. Que diriez-vous d'un poste à mes côtés ?"
+      a:
+        say: Il faut faire quoi ?
+        reply: "Rien. Absolument rien. C'est ce que faisait la précédente, et elle en était ravie."
+      b:
+        say: Beau costume.
+        reply: "Un cadeau. Comme tout ce qui est beau chez moi. L'assistanat, en revanche, me dégoûte."
+    pascal-proute:
+      job: Présentateur qui a un avis
+      distance: 'Sur le plateau, en sueur'
+      bio: "On ne peut plus rien dire sur Shlinder ! Je le répète deux heures par soir. Cherche quelqu'un qui me laisse finir, et ne commence jamais."
+      opener: "Ah ! Un match ! Est-ce qu'on a encore le DROIT de matcher dans ce pays ?"
+      a:
+        say: Apparemment oui.
+        reply: "Ne me coupez pas ! Je pose la question, c'est tout. Et la réponse est non, puisque j'ai la réponse."
+      b:
+        say: 'Il fait chaud chez toi, non ?'
+        reply: "Il fait un temps NORMAL. Le thermomètre qui a explosé dans ma poche, c'est un militant."
+    androu-tarte:
+      job: 'Coach en virilité, abonnement mensuel'
+      distance: "La Roumanie, avec l'accord du juge"
+      bio: "Mâle alpha, chauve de haut niveau. Mon temps vaut de l'or. Le tien vaut 49 schlags par mois."
+      opener: "Félicitations. Tu viens de gagner le droit de m'admirer."
+      a:
+        say: Tu fais quoi dans la vie ?
+        reply: "J'apprends à des garçons de quinze ans à ne dépendre de personne. Ils me paient avec l'argent de poche de leur mère."
+      b:
+        say: "T'as un beau crâne."
+        reply: Te moque pas. Ça se voit que tu as des cheveux. Tu es dans la Matrice.
+    marine-lahaine:
+      job: 'Cheffe de parti, amie des chats'
+      distance: Liée par bracelet au domicile
+      bio: "Femme du peuple, héritière d'un manoir. J'adore les chatons : ils ne demandent jamais d'où vient l'argent."
+      opener: "Ravie. J'ai adouci mon image, regarde : un chaton."
+      a:
+        say: Tu sors ce soir ?
+        reply: "Pas trop loin. Ma cheville sonne. C'est un complot de la cheville."
+      b:
+        say: "T'as un assistant ?"
+        reply: "Plein. Payés par l'Europe, que je déteste, pour travailler pour moi, que j'adore."
+    marcon:
+      job: Président des premiers de cordée
+      distance: "Juste de l'autre côté de la rue"
+      bio: "En même temps célibataire et pas disponible. Je t'écoute, pendant que je parle."
+      opener: "Ce match est disruptif. Je vais t'expliquer pourquoi tu as aimé."
+      a:
+        say: 'Je cherche du travail, en fait.'
+        reply: 'Il suffit de traverser la rue ! Moi, je traverse jamais, il y a des gens.'
+      b:
+        say: Laisse-moi répondre.
+        reply: 'Bien sûr. Nous allons ouvrir un grand débat. Je parlerai huit heures, puis je conclurai.'
+    siphanus:
+      job: "Vidéaste d'investigation (rumeurs)"
+      distance: Dans ta recommandation
+      bio: 'MON MATCH PARFAIT ?! (CONFIRMÉ 😱) Clique, tu ne vas pas croire la troisième photo.'
+      opener: "ÉNORME. J'ai une exclu sur notre avenir. Tu t'abonnes ?"
+      a:
+        say: "C'est quoi, l'exclu ?"
+        reply: "La suite dans ma prochaine vidéo. Elle sort bientôt. Ça fait quatre ans qu'elle sort bientôt."
+      b:
+        say: 'Tu sais quelque chose, au moins ?'
+        reply: Chut. Pas devant les abonnés.
+    charles-manoir:
+      job: "Animateur d'une grande famille"
+      distance: 'Dans la forteresse, viens seul'
+      bio: 'Paix, amour et pleine lune. Cherche des âmes libres prêtes à faire la vaisselle et quelques courses un peu spéciales.'
+      opener: "Tu entends cette voix ? C'est la tienne qui dit oui."
+      a:
+        say: "Non, je n'entends rien."
+        reply: "Alors tu n'es pas assez perché. Reviens à la pleine lune, sans téléphone."
+      b:
+        say: Il y a combien de monde chez toi ?
+        reply: 'Toute la famille. Il y a toujours une place, surtout depuis que personne ne repart.'
+    alice-cordonbleu:
+      job: Militante pour la sécurité (de certaines)
+      distance: 'En tête de cortège, bien escortée'
+      bio: "Sororité avec toutes les femmes*. *Voir conditions. L'agresseur doit présenter ses papiers."
+      opener: 'Salut ! Ici on protège les femmes. Il a quel passeport, ton Shlagémon ?'
+      a:
+        say: Et si le problème vient de chez nous ?
+        reply: "Alors ce n'est pas un problème, c'est un malentendu. On n'en fait pas de pancarte."
+      b:
+        say: Tu passes à la télé ?
+        reply: "Dès qu'il y a la bonne victime. Les autres, je les garde pour plus tard. Jamais, en général."
+    jk-ralwing:
+      job: 'Romancière, à plein temps sur Touitère'
+      distance: Dans son château
+      bio: "On veut me faire taire, alors j'écris quarante messages par jour. Cherche quelqu'un pour parler d'autre chose (je plaisante)."
+      opener: 'On veut me faire taire. Bonjour, au fait.'
+      a:
+        say: Tu veux parler de magie ?
+        reply: 'Volontiers. Les balais volants, les elfes, les dragons : tout ça existe. Il y a des gens, en revanche, auxquels je refuse de croire.'
+      b:
+        say: "Et si on parlait d'autre chose ?"
+        reply: Autre chose ? Je ne vois pas. Tu fais partie du complot.
+    donald-trompe:
+      job: 'Président, le meilleur, tout le monde le dit'
+      distance: "Derrière un mur qu'il paiera pas"
+      bio: "34 chefs d'accusation, tous des matchs truqués. Personne ne swipe mieux que moi. Des grands gaillards pleurent quand ils me likent."
+      opener: "Tu m'as liké. Tu m'aimes. Énormément. Probablement le plus grand amour de l'histoire."
+      a:
+        say: "J'ai liké par erreur."
+        reply: "Fake news. J'ai gagné ce match, et de loin. On m'a volé le deuxième."
+      b:
+        say: Qui paie le premier verre ?
+        reply: "Le Mexique. Et s'il ne veut pas, c'est toi, avec des droits de douane."
+    thais-descufion:
+      job: Femme au foyer (en tournée)
+      distance: Jamais chez elle
+      bio: "Une vraie femme attend son homme à la maison. J'en parle en conférence, à l'étranger, trois soirs par semaine."
+      opener: "Coucou ! Ce match, c'est la nature qui parle. Ma formation aussi : 97 € par mois."
+      a:
+        say: Tu cuisines quoi ce soir ?
+        reply: "Ce soir je tourne. Demain aussi. La femme de ménage s'en occupe, mais elle, c'est différent."
+      b:
+        say: 'Tu travailles beaucoup, pour une femme au foyer.'
+        reply: "Ce n'est pas un travail, c'est une mission. Avec facture."
+    vladimir-putain:
+      job: 'Élu à 110 %'
+      distance: "Au bout d'une très longue table"
+      bio: 'Homme simple aime cheval, torse nu et frontières des autres. Refuser un match est passible de fenêtre.'
+      opener: "Vous avez matché. Vous n'aviez pas le choix."
+      a:
+        say: Je peux dire non ?
+        reply: Bien sûr. Fais-le près de la fenêtre.
+      b:
+        say: On se voit quand ?
+        reply: 'Opération spéciale de rendez-vous. Trois jours, pas plus. On en reparle dans quatre ans.'
+    etron-muscle:
+      job: 'PDG de tout, modérateur de lui-même'
+      distance: "Mars, l'an prochain"
+      bio: "J'ai racheté Shlinder pour la liberté de draguer. Tu as liké un concurrent : compte suspendu. Je ne réponds qu'à des gens dans un état second."
+      opener: "lol t'es bourré toi aussi ? enfin quelqu'un 🚀"
+      a:
+        say: 'Ton bras, ça va ?'
+        reply: "mal interprété. il monte tout seul. c'est un bug, on licencie le coude."
+      b:
+        say: Rachète-moi un verre.
+        reply: je rachète le bar. puis je vire le barman. puis le bar ferme. efficacité 📉
+    elisabeth-borgne:
+      job: 'En retraite, contre son gré'
+      distance: "Dans le cadre d'un périmètre"
+      bio: Je prends note de votre profil. La relation sera adoptée sans vote.
+      opener: Je prends note de ce match.
+      a:
+        say: "Tu veux qu'on en discute ?"
+        reply: "La concertation a eu lieu. Vous n'y étiez pas. Article 49.3 : nous sommes en couple."
+      b:
+        say: "Jusqu'à quel âge tu veux rester avec moi ?"
+        reply: "64 ans minimum, pour vous. Moi, on m'a remerciée avant, et c'est un scandale."
+    elizabeth-homeless:
+      job: Fondatrice visionnaire
+      distance: 'En cellule, avec wifi'
+      bio: 'Disruptive, en col roulé. Une goutte de ton sang et je te dis si on est compatibles™. La machine marche presque.'
+      opener: "Résultat : compatibilité 99,9 %. J'ai même pas eu besoin du sang."
+      a:
+        say: Montre-moi la machine.
+        reply: "La démo est reportée. Investis d'abord, la science suivra."
+      b:
+        say: Ta voix est très grave.
+        reply: 'Elle vaut neuf milliards. Enfin, elle les valait.'
+    bouba:
+      job: 'Rappeur justicier, en exil'
+      distance: 'Los Angeles, ou Miami'
+      bio: 'Le Duc ne swipe pas, on le swipe. Procès renvoyé, présumé innocent, clash confirmé.'
+      opener: "Yo. Le Duc t'a validé. Profite, ça dure pas."
+      a:
+        say: Tu fais quoi ce soir ?
+        reply: 'Trente tweets sur une personne. Toute la meute est invitée, toi aussi.'
+      b:
+        say: "J'ai jamais entendu parler de toi."
+        reply: '…Bloqué. Puis débloqué, pour te clasher. Puis bloqué.'
+    vincent-volore:
+      job: "Propriétaire (du profil, de l'appli, de toi)"
+      distance: Dans tous tes écrans
+      bio: "Coupable ? Propriétaire. Cherche relation durable, avec sursis. Toute capture d'écran sera poursuivie."
+      opener: 'Vous êtes à moi. Pardon : nous avons matché.'
+      a:
+        say: Je peux garder mon indépendance ?
+        reply: Bien sûr. Comme toutes mes rédactions.
+      b:
+        say: On dit que tu attaques les gens en justice.
+        reply: "C'est faux. Vous recevrez l'assignation lundi."
+  banned:
+    labbe-biere: "Compte suspendu. Des dizaines de signalements, classés pendant cinquante ans sous « c'est un saint homme »."
+    gerard-despoivrieu: "Compte suspendu. Condamnation définitive : ici, « c'est un artiste » ne suffit plus."
+en:
+  profiles:
+    patrick-balkanusse:
+      job: "Cybercafé owner (in his wife's name)"
+      distance: 'At the counter, unless summoned'
+      bio: 'I own nothing: no mill, no villa, not even this Shlinder subscription. Looking for someone with a bank account and zero questions.'
+      opener: "I like you. Buy me a drink and I'll give you a tip."
+      a:
+        say: "What's the tip?"
+        reply: "The Cuck Ring. The Professor talks nonsense about it. Worn by your Shlag, sober, you pocket triple schlags every fight. Drunk, it lands a critical every other hit. That'll be one drink."
+      b:
+        say: "I don't pay for a match."
+        reply: "Nobody pays, and that's what's ruining this country. Well, not ruining me, since I own nothing."
+    jordan-bavardella:
+      job: 'MEP, present on TikTok'
+      distance: Never in Parliament
+      bio: 'Hey team, looking for a serious relationship, with real values, for the French people. No precise questions.'
+      opener: Hi team! So happy we matched. Can you like and subscribe?
+      a:
+        say: "What's your plan for us as a couple?"
+        reply: 'Great question. The French expect answers, and those answers, I… hang on, asking Marine.'
+      b:
+        say: Nice blow-dry.
+        reply: "Thanks, it's my main policy. Three hours every morning, more than I spend in Strasbourg all year."
+    nadine-moranus:
+      job: MEP with a very fast thumb
+      distance: 'In your feed, everywhere'
+      bio: I have nothing against anyone! I just only swipe right on a certain colour. I even have a friend.
+      opener: 'Hiya! First things first: what colour is your Shlagémon?'
+      a:
+        say: Brown. Like every Shlagémon.
+        reply: "Brown?! Tweeting about this right now. You can't even like people in peace in this country!"
+      b:
+        say: Why does it matter?
+        reply: "Not at all! I'm just asking. Amazing how you get attacked the minute you sort people."
+    eric-zemmerde:
+      job: 'Pundit, TV-studio historian'
+      distance: Stuck in another century
+      bio: "900 pages under my arm, none about love. I will pick our children's names. Yours too, even without you."
+      opener: "Your username isn't in the saints' calendar. This is very serious."
+      a:
+        say: Fancy a drink?
+        reply: 'A drink? The great replacement of the counter has begun. In the old days we drank French, from French glasses.'
+      b:
+        say: Stop shouting.
+        reply: "CENSORSHIP. I'll say so on TV tonight, on the radio tomorrow, then in a book about how I'm silenced."
+    francois-filou:
+      job: 'Rigorous manager, suits gifted'
+      distance: 'At court, then at the tailor'
+      bio: 'Austere statesman seeks assistant. Stable job, very well paid, no attendance required.'
+      opener: I like you. How about a position by my side?
+      a:
+        say: What would I have to do?
+        reply: "Nothing. Absolutely nothing. That's what the last one did, and she was delighted."
+      b:
+        say: Nice suit.
+        reply: 'A gift. Like everything nice about me. Handouts, on the other hand, disgust me.'
+    pascal-proute:
+      job: TV host with an opinion
+      distance: 'In the studio, sweating'
+      bio: "You can't say anything on Shlinder any more! I repeat it two hours a night. Looking for someone who lets me finish and never starts."
+      opener: Ah! A match! Are we still ALLOWED to match in this country?
+      a:
+        say: 'Apparently, yes.'
+        reply: "Don't interrupt! I'm only asking. And the answer is no, since I have the answer."
+      b:
+        say: "Hot at your place, isn't it?"
+        reply: The weather is NORMAL. The thermometer that blew up in my pocket is an activist.
+    androu-tarte:
+      job: 'Manliness coach, monthly plan'
+      distance: "Romania, with the judge's permission"
+      bio: 'Alpha male, elite-level bald. My time is gold. Yours is 49 schlags a month.'
+      opener: Congratulations. You just won the right to admire me.
+      a:
+        say: What do you do?
+        reply: "I teach fifteen-year-old boys to depend on nobody. They pay me with their mum's pocket money."
+      b:
+        say: Nice skull.
+        reply: "Don't mock. I can tell you have hair. You're in the Matrix."
+    marine-lahaine:
+      job: 'Party leader, cat person'
+      distance: Tagged to her home address
+      bio: 'Woman of the people, heiress to a manor. I love kittens: they never ask where the money came from.'
+      opener: "Delighted. I've softened my image, look: a kitten."
+      a:
+        say: Going out tonight?
+        reply: "Not far. My ankle beeps. It's an ankle conspiracy."
+      b:
+        say: Do you have an assistant?
+        reply: 'Loads. Paid by Europe, which I hate, to work for me, whom I adore.'
+    marcon:
+      job: President of the lead climbers
+      distance: Just across the street
+      bio: "At the same time single and unavailable. I'm listening to you while I talk."
+      opener: This match is disruptive. Let me explain why you liked me.
+      a:
+        say: "I'm actually looking for a job."
+        reply: 'Just cross the street! I never cross it myself, there are people.'
+      b:
+        say: Let me answer.
+        reply: "Of course. We'll open a great debate. I'll speak for eight hours, then conclude."
+    siphanus:
+      job: Investigative youtuber (rumours)
+      distance: In your recommendations
+      bio: "MY PERFECT MATCH?! (CONFIRMED 😱) Click, you won't believe photo three."
+      opener: "HUGE. I've got a scoop on our future. Subscribing?"
+      a:
+        say: "What's the scoop?"
+        reply: "More in my next video. Out soon. It's been out soon for four years."
+      b:
+        say: Do you actually know anything?
+        reply: Shh. Not in front of the subscribers.
+    charles-manoir:
+      job: Runs a big family
+      distance: 'In the fortress, come alone'
+      bio: 'Peace, love and full moons. Seeking free souls willing to do the dishes and a few rather special errands.'
+      opener: "Do you hear that voice? It's yours saying yes."
+      a:
+        say: 'No, I hear nothing.'
+        reply: "Then you're not high enough. Come back at the full moon, without your phone."
+      b:
+        say: How many people live with you?
+        reply: "The whole family. There's always room, especially since nobody leaves."
+    alice-cordonbleu:
+      job: "Activist for (some women's) safety"
+      distance: 'Heading the march, well escorted'
+      bio: 'Sisterhood with all women*. *Terms apply. Attackers must show their papers.'
+      opener: Hi! Here we protect women. What passport does your Shlagémon hold?
+      a:
+        say: What if the problem is home-grown?
+        reply: "Then it isn't a problem, it's a misunderstanding. No placard for that."
+      b:
+        say: Are you on TV?
+        reply: "Whenever there's the right victim. The others I save for later. Never, usually."
+    jk-ralwing:
+      job: 'Novelist, full-time on Touitère'
+      distance: In her castle
+      bio: 'They want to silence me, so I post forty times a day. Looking for someone to talk about something else with (kidding).'
+      opener: 'They want to silence me. Hello, by the way.'
+      a:
+        say: Want to talk about magic?
+        reply: 'Gladly. Flying brooms, elves, dragons: all real. There are people, however, I refuse to believe in.'
+      b:
+        say: Shall we talk about something else?
+        reply: "Something else? Can't see what. You're part of the plot."
+    donald-trompe:
+      job: 'President, the best, everyone says so'
+      distance: "Behind a wall he won't pay for"
+      bio: '34 counts, all rigged matches. Nobody swipes better than me. Big strong men cry when they like me.'
+      opener: You liked me. You love me. Tremendously. Probably the greatest love in history.
+      a:
+        say: I liked you by mistake.
+        reply: 'Fake news. I won this match, by a lot. The second one was stolen.'
+      b:
+        say: Who pays for the first drink?
+        reply: "Mexico. And if it won't, you do, with tariffs."
+    thais-descufion:
+      job: Housewife (on tour)
+      distance: Never at home
+      bio: 'A real woman waits for her man at home. I explain it at conferences abroad, three nights a week.'
+      opener: 'Hiya! This match is nature speaking. So is my course: €97 a month.'
+      a:
+        say: What are you cooking tonight?
+        reply: "Filming tonight. Tomorrow too. The cleaner handles it, but she's different."
+      b:
+        say: You work a lot for a housewife.
+        reply: "It isn't work, it's a mission. With invoices."
+    vladimir-putain:
+      job: 'Elected with 110%'
+      distance: At the far end of a very long table
+      bio: "Simple man likes horses, going shirtless and other people's borders. Declining a match is punishable by window."
+      opener: You matched. You had no choice.
+      a:
+        say: Can I say no?
+        reply: Of course. Do it near the window.
+      b:
+        say: When do we meet?
+        reply: "Special dating operation. Three days, tops. We'll talk again in four years."
+    etron-muscle:
+      job: 'CEO of everything, his own moderator'
+      distance: 'Mars, next year'
+      bio: 'I bought Shlinder for the freedom to flirt. You liked a competitor: account suspended. I only answer people in an altered state.'
+      opener: "lol you're drunk too? finally someone 🚀"
+      a:
+        say: Is your arm ok?
+        reply: "misread. it goes up on its own. it's a bug, we're laying off the elbow."
+      b:
+        say: Buy me a drink.
+        reply: "i'm buying the bar. then firing the barman. then the bar closes. efficiency 📉"
+    elisabeth-borgne:
+      job: 'Retired, against her will'
+      distance: Within a defined perimeter
+      bio: I take note of your profile. The relationship will be passed without a vote.
+      opener: I take note of this match.
+      a:
+        say: Shall we discuss it?
+        reply: "Consultation took place. You weren't there. Article 49.3: we're a couple."
+      b:
+        say: Until what age do you want to stay with me?
+        reply: "64 at least, for you. I was let go earlier, and that's a scandal."
+    elizabeth-homeless:
+      job: Visionary founder
+      distance: 'In a cell, with wifi'
+      bio: "Disruptive, in a turtleneck. One drop of your blood and I'll tell you if we're compatible™. The machine almost works."
+      opener: "Result: 99.9% compatible. Didn't even need the blood."
+      a:
+        say: Show me the machine.
+        reply: 'The demo is postponed. Invest first, science will follow.'
+      b:
+        say: Your voice is very deep.
+        reply: "It's worth nine billion. Well, it was."
+    bouba:
+      job: 'Vigilante rapper, in exile'
+      distance: 'Los Angeles, or Miami'
+      bio: "The Duke doesn't swipe, you swipe him. Trial adjourned, presumed innocent, beef confirmed."
+      opener: "Yo. The Duke approved you. Enjoy, it won't last."
+      a:
+        say: Doing what tonight?
+        reply: "Thirty tweets about one person. The whole pack's invited, you too."
+      b:
+        say: Never heard of you.
+        reply: '…Blocked. Then unblocked, to diss you. Then blocked.'
+    vincent-volore:
+      job: 'Owner (of the profile, the app, you)'
+      distance: On all your screens
+      bio: 'Guilty? Owner. Seeking a lasting relationship, suspended sentence. Screenshots will be sued.'
+      opener: "You're mine. Sorry: we matched."
+      a:
+        say: Can I keep my independence?
+        reply: Of course. Like all my newsrooms.
+      b:
+        say: I hear you sue people.
+        reply: "That's false. The writ arrives Monday."
+  banned:
+    labbe-biere: "Account suspended. Dozens of reports, filed for fifty years under \"but he's a saint\"."
+    gerard-despoivrieu: "Account suspended. Final conviction: \"but he's an artist\" no longer works here."
