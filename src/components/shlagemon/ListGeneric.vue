@@ -390,22 +390,6 @@ watch(
   <LayoutScrollablePanel ref="panelRef">
     <template #header>
       <div class="sticky top-0 z-40 w-full flex flex-col gap-1 bg-white/70 pt-1 backdrop-blur-lg dark:bg-gray-900/70">
-        <!-- L'étoile cache beaucoup de monde : on le dit, avec la sortie à portée de main. -->
-        <div
-          v-if="favOnly"
-          class="fav-banner flex items-center gap-1.5 border border-amber-500 rounded-lg bg-amber-500/15 py-0.5 pl-2 pr-0.5 text-sm text-amber-800 dark:text-amber-200"
-          role="status"
-        >
-          <span class="i-carbon:star-filled shrink-0 text-amber-500" aria-hidden="true" />
-          <span class="min-w-0 flex-1 truncate font-semibold">{{ t('components.shlagemon.ListGeneric.favOnly', { n: favCount }) }}</span>
-          <button
-            type="button"
-            class="h-7 shrink-0 whitespace-nowrap border border-amber-500 rounded-md bg-white px-2 text-xs font-semibold dark:bg-gray-900 hover:bg-amber-50 dark:hover:bg-gray-800"
-            @click="showAll"
-          >
-            {{ t('components.shlagemon.ListGeneric.showAll') }}
-          </button>
-        </div>
         <div v-if="!props.externalControls" class="flex items-center gap-1">
           <UiSortControls
             v-model:sort-by="filter.sortBy"
@@ -463,6 +447,25 @@ watch(
     </template>
 
     <template #content>
+      <!-- L'étoile cache beaucoup de monde : on le dit en tête de liste, collé pendant le défilement.
+           Hors de la grille, sinon le collage s'arrête à la première rangée. -->
+      <div
+        v-if="favOnly"
+        class="fav-banner sticky z-20 shrink-0 border border-amber-500/70 rounded-md bg-white -top-1 dark:bg-gray-900"
+        role="status"
+      >
+        <div class="flex items-center gap-1 rounded-md bg-amber-500/15 py-px pl-1.5 pr-px text-xs text-amber-800 dark:text-amber-200">
+          <span class="i-carbon:star-filled shrink-0 text-amber-500" aria-hidden="true" />
+          <span class="min-w-0 flex-1 truncate font-semibold">{{ t('components.shlagemon.ListGeneric.favOnly', { n: favCount }) }}</span>
+          <button
+            type="button"
+            class="h-6 shrink-0 whitespace-nowrap rounded px-1.5 font-bold underline hover:bg-amber-500/20"
+            @click="showAll"
+          >
+            {{ t('components.shlagemon.ListGeneric.showAll') }}
+          </button>
+        </div>
+      </div>
       <div class="grid gap-1" :class="filter.view === 'grid' ? 'grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5' : 'grid-cols-1'">
         <slot name="content-top" />
         <div v-if="isLegendaryBattle" class="col-span-full">
