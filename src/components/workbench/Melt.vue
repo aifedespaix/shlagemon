@@ -4,7 +4,7 @@ import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
 import { craftablePotions, FUSION_SIZE, fusionOf, UPGRADE_COST, upgrades } from '~/data/workbench'
 
-const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void, (e: 'leave'): void }>()
+const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void }>()
 
 const { t } = useI18n()
 const inventory = useInventoryStore()
@@ -105,7 +105,7 @@ const rings = computed(() => upgrades
       <p class="text-center text-gray-500 dark:text-gray-400">
         {{ t('components.workbench.Melt.empty', { n: FUSION_SIZE }) }}
       </p>
-      <WorkbenchBuyButton @leave="emit('leave')" />
+      <WorkbenchBuyButton />
     </div>
   </div>
 </template>

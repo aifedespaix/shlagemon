@@ -2176,6 +2176,39 @@ components:
       crashTitle: Oops, this place crashed
       crashText: Something went wrong on this screen. Your game is safe, go back and try again.
       crashBack: Back
+    Workbench:
+      title: Elizabeth’s Workbench
+      riddle: Riddle {n}
+      solved: Solved
+      barTip: Bar regulars sometimes blurt out a clue.
+      tabs:
+        riddles: Riddles
+        melt: Melt
+      groups:
+        gear: Gear
+        cocktail: Cocktails
+      intro1: Shh. You are standing at One Drop™, the first disruptive lab in Veaux du Gland. I used to have nine billion and a turtleneck. I still have the turtleneck.
+      answer1: And this thing?
+      intro2: This is the Edison™. It was meant to run two hundred tests on a single drop of blood. It never ran one. It does stir beautifully, though.
+      answer2: What do I put in it?
+      intro3: Three potions in, something comes out. What exactly? Confidential. Sign this NDA with your thumb.
+      answer3: Sign without reading
+      rulesTitle: How it works
+      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats all three and leaves Gunk. Melt: three identical potions become one of the next grade, for a fee.'
+      quips:
+        welcome1: One drop is all it takes. Well, three potions.
+        welcome2: Around here we pivot. Mostly the test tubes.
+        welcome3: My investors loved this machine. Until the hearing.
+        mixing: Analysis in progress… do not look behind the machine.
+        crafted: Certified by me. The finest certification there is.
+        fused: Three become one. Like my valuation, but the other way round.
+        mush: That is not a failure, it is a prototype.
+        owned: The formula is right. You just already own the product.
+        short: The formula is right. Your stock is what fails to scale.
+        broke: The Edison™ does not run without funding. Preferably yours.
+        top: Nothing above hyper. Even I would not dare promise it.
+        identical: Three of a kind? That is not an experiment, that is a photocopy.
+        empty: No sample, no result. For once I admit it.
   settings:
     AccessibilityTab:
       autoHide:
@@ -3048,6 +3081,8 @@ components:
       restHomeHint: Put tired Shlagémons to bed
       couch: Caillou's place
       couchHint: There's still room on the couch
+      workbench: Elizabeth’s Workbench
+      workbenchHint: Tinker with your spare potions
     Map:
       ariaLabel: Village map
     Progress:
@@ -6352,6 +6387,29 @@ components:
         cocktail-peche: Two slaps given, one guard raised.
     BuyButton:
       label: Go buy some
+    Bench:
+      back: Back to the riddles
+      slot: Empty slot
+      remove: Remove {item}
+      try: Submit my mix
+      place: 'Potions still to place: {n}'
+      craft: Craft
+      missing: Not enough potions
+      owned: Already yours
+      noPotion: No potion to tinker with.
+      tiers:
+        normal: Plain
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
+        cocktail-jaja: Two angers and a lesson. House wine, no grade.
+        cocktail-grog: The shell twice over, and a hot drink for your health.
+        cocktail-diabolo: Hit on two people, take notes.
+        cocktail-peche: Two slaps given, one guard raised.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -12580,10 +12638,10 @@ stores:
       craft:
         '1':
           t: Sunday tinkerer
-          d: Solve a Workbench riddle.
+          d: Solve a riddle at the Workbench (Veaux du Gland).
         '4':
           t: Back-room workshop
-          d: Solve 4 Workbench riddles.
+          d: Solve 4 riddles at the Workbench (Veaux du Gland).
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
