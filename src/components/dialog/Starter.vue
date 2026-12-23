@@ -2,6 +2,7 @@
 import type { BaseShlagemon } from '~/type'
 import type { ButtonType } from '~/type/button'
 import type { DialogNode } from '~/type/dialog'
+import { isDark, setTheme, themeHint } from '~/composables/dark'
 import { profMerdant } from '~/data/characters/prof-merdant'
 import bulgrosboule from '~/data/shlagemons/bulgrosboule'
 import carapouffe from '~/data/shlagemons/carapouffe'
@@ -14,6 +15,15 @@ const { t } = useI18n()
 const starters: BaseShlagemon[] = [carapouffe, salamiches, bulgrosboule]
 const gameState = useGameStateStore()
 const dex = useShlagedexStore()
+
+// Sous `sm`, le bouton de thème de l'en-tête est rangé dans le menu « ⋯ ».
+const isWide = useMediaQuery('(min-width: 640px)')
+
+function onNode(id: string) {
+  themeHint.value = id === 'lightDone'
+}
+
+onUnmounted(() => (themeHint.value = false))
 
 function nextId(baseId: string) {
   return `confirm${baseId}`
@@ -41,6 +51,33 @@ const dialogTree = computed((): DialogNode[] => [
     responses: [
       {
         label: t('components.dialog.Starter.steps.step2.responses.next'),
+        nextId: 'light',
+        type: 'primary' as ButtonType,
+      },
+    ],
+  },
+  {
+    id: 'light',
+    text: t('components.dialog.Starter.steps.light.text'),
+    responses: [
+      {
+        label: t('components.dialog.Starter.steps.light.responses.next'),
+        nextId: 'lightDone',
+        type: 'primary' as ButtonType,
+        action: () => setTheme(isDark.value),
+      },
+    ],
+  },
+  {
+    id: 'lightDone',
+    text: t(`components.dialog.Starter.steps.lightDone.${isWide.value ? 'text' : 'textSmall'}`),
+    responses: [
+      {
+        label: t('components.dialog.Starter.steps.lightDone.responses.back'),
+        nextId: 'light',
+      },
+      {
+        label: t('components.dialog.Starter.steps.lightDone.responses.next'),
         nextId: 'choice',
         type: 'primary' as ButtonType,
       },
@@ -87,5 +124,10 @@ const dialogTree = computed((): DialogNode[] => [
   <DialogBox
     :character="profMerdant"
     :dialog-tree="dialogTree"
-  />
+    @node="onNode"
+  >
+    <template #extra="{ node }">
+      <DialogLightSwitch v-if="node?.id === 'light'" />
+    </template>
+  </DialogBox>
 </template>

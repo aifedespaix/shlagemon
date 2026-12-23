@@ -914,6 +914,16 @@ components:
           text: Careful, it can't swim.
           responses:
             valid: Thanks {name}
+        light:
+          text: At least look at them before whining. Do I leave the lights bright, or dim them?
+          responses:
+            next: This is fine
+        lightDone:
+          text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
+          textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
+          responses:
+            back: Wait, let me pick again
+            next: Show me your critters
     WearableItemDialog:
       steps:
         step1:
@@ -1012,6 +1022,12 @@ components:
       step4:
         text: Exactly. You are all that stands between it and me. Come to the laboratory, if you dare. I'm waiting at the end of the line.
         reply: I'm coming
+    LightSwitch:
+      label: Lab lights
+      on: Bright
+      off: Dimmed
+      bright: Bright
+      dim: Dimmed
   egg:
     BoxModal:
       title: Egg box
@@ -1966,7 +1982,7 @@ components:
         closed: '{n} delivery closed | {n} deliveries closed'
         title: New arrivals
         daily: Limited quantities every day
-        intro: 'The rare items of the depot open one by one with your pot, from "Regular" to the top. Fixed prices: no discount, but you can buy what you won''t find anywhere else.'
+        intro: "The rare items of the depot open one by one with your pot, from \"Regular\" to the top. Fixed prices: no discount, but you can buy what you won't find anywhere else."
         locked: Locked arrival
         soldOut: Nothing left today
         left: '{n} left today | {n} left today'

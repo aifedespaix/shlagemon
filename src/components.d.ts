@@ -123,6 +123,7 @@ declare module 'vue' {
     DialogKingUnlockDialog: typeof import('./components/dialog/KingUnlockDialog.vue')['default']
     DialogLaboratoryUnlockDialog: typeof import('./components/dialog/LaboratoryUnlockDialog.vue')['default']
     DialogLevel5Dialog: typeof import('./components/dialog/Level5Dialog.vue')['default']
+    DialogLightSwitch: typeof import('./components/dialog/LightSwitch.vue')['default']
     DialogMultiExpUnlockDialog: typeof import('./components/dialog/MultiExpUnlockDialog.vue')['default']
     DialogNewZoneDialog: typeof import('./components/dialog/NewZoneDialog.vue')['default']
     DialogOdorElixirDialog: typeof import('./components/dialog/OdorElixirDialog.vue')['default']

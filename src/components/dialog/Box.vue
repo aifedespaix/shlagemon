@@ -30,6 +30,11 @@ const { dialogTree, character, orientation, exitTrack, keepMusicOnExit, playChar
     playCharacterTrack: true,
   })
 
+const emit = defineEmits<{
+  /** Une nouvelle réplique s'affiche. */
+  node: [id: string]
+}>()
+
 const developer = useDeveloperStore()
 const { t } = useI18n()
 
@@ -87,8 +92,10 @@ onMounted(() => {
   }
 })
 
-watch(currentNode, () => {
+watch(currentNode, (node) => {
   typingDone.value = false
+  if (node)
+    emit('node', node.id)
 })
 
 onUnmounted(() => {
@@ -151,6 +158,9 @@ function skipDialog() {
             @finished="typingDone = true"
           />
 
+          <!-- Contenu propre à une réplique (ex. l'interrupteur du labo) -->
+          <slot name="extra" :node="currentNode" />
+
           <UiImageByBackground
             v-if="currentNode?.imageUrl"
             :src="currentNode.imageUrl"
@@ -168,6 +178,7 @@ function skipDialog() {
         :tone="responseStyle(r.type).tone"
         :class="[
           buttonClass,
+          r.imageUrl && 'min-w-0 max-sm:h-auto max-sm:flex-col max-sm:px-1 max-sm:py-2 max-sm:text-sm',
           !typingDone && 'pointer-events-none select-none',
         ]"
         :disabled="!typingDone"
@@ -176,7 +187,7 @@ function skipDialog() {
         class="max-w-50vw"
         @click="choose(r)"
       >
-        <img v-if="r.imageUrl" loading="lazy" decoding="async" :src="r.imageUrl" class="mr-1 h-6 w-6" alt="">
+        <img v-if="r.imageUrl" loading="lazy" decoding="async" :src="r.imageUrl" class="h-6 w-6 sm:mr-1" alt="">
         <span
           class="transition-[filter,opacity] duration-300 motion-reduce:transition-none"
           :class="!typingDone && 'opacity-40 blur-sm motion-reduce:blur-none motion-reduce:opacity-0'"

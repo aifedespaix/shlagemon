@@ -3,6 +3,7 @@ import type { Stoppable } from '@vueuse/shared'
 import { onClickOutside, useDark, useTimeoutFn, useToggle } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { themeHint } from '~/composables/dark'
 import { useAudioStore } from '~/stores/audio'
 
 const showSettings = ref(false)
@@ -21,6 +22,7 @@ const anomaly = useAnomalyStore()
 const { t } = useI18n()
 
 const headerId = 'main-header'
+const HINT_CLASS = 'ring-2 ring-brand-500 animate-pulse motion-reduce:animate-none'
 
 // Sur petit écran, les actions secondaires (thème, son, développeur) passent dans un menu « ⋯ »
 const showMore = ref(false)
@@ -101,6 +103,7 @@ const pwaEnv = usePwaEnvironmentStore()
           :aria-label="t('components.ThemeToggle.toggle')"
           :aria-pressed="isDark"
           size="xs"
+          :class="themeHint && HINT_CLASS"
           @click="toggleDark()"
         >
           <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
@@ -158,6 +161,7 @@ const pwaEnv = usePwaEnvironmentStore()
           size="xs"
           :aria-label="t('components.layout.Header.more')"
           :aria-expanded="showMore"
+          :class="themeHint && !showMore && HINT_CLASS"
           aria-haspopup="true"
           @click="showMore = !showMore"
         >
@@ -172,6 +176,7 @@ const pwaEnv = usePwaEnvironmentStore()
             size="sm"
             :aria-label="t('components.ThemeToggle.toggle')"
             :aria-pressed="isDark"
+            :class="themeHint && HINT_CLASS"
             @click="toggleDark()"
           >
             <div :class="isDark ? 'i-carbon-moon text-indigo-300' : 'i-carbon-sun text-yellow-500'" />
