@@ -71,6 +71,7 @@ function background(h: number) {
             'object-cover object-top': art.fit === 'portrait',
             'object-contain p-[8%] box-border': art.fit === 'icon',
             'object-cover scale-115': art.fit === 'scene',
+            'object-cover [image-rendering:pixelated]': art.fit === 'pixel',
           }"
           :style="{ filter: filterOf(art) }"
         >

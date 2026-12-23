@@ -3,6 +3,7 @@ import type { MusicTrack } from '~/data/musicCatalog'
 import { getMusicArts } from '~/data/musicArt'
 import { getMusicAlbum, getMusicArtist, getMusicTrack, musicAlbums, musicArtists, musicTracks } from '~/data/musicCatalog'
 import { MAX_PLAYLISTS } from '~/stores/musicLibrary'
+import { resolvePlaylistCover } from '~/utils/playlistCover'
 
 /**
  * Splotireichy: the music player of the cybercafé PCs, a parody of the big
@@ -40,10 +41,20 @@ const sheet = ref<SheetState | null>(null)
 const showProfile = ref(false)
 const query = ref('')
 const nameInput = ref('')
+/** Playlist whose picture is being chosen, `new` for the one being created. */
+const picking = ref<string | null>(null)
+const newCover = ref<string | null>(null)
 const notice = ref('')
 const scroller = ref<HTMLElement | null>(null)
 let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
+/** Secret artists (and their albums and musics) stay out until they are unlocked. */
+const hidden = computed(() => new Set(musicArtists
+  .filter(ar => ar.secret && !musicTracks.some(tr => tr.artist === ar.id && library.isUnlocked(tr.id)))
+  .map(ar => ar.id)))
+const artistList = computed(() => musicArtists.filter(ar => !hidden.value.has(ar.id)))
+const albumList = computed(() => musicAlbums.filter(al => !hidden.value.has(al.artist)))
+const total = computed(() => musicTracks.filter(tr => !hidden.value.has(tr.artist)).length)
 const ready = computed(() => musicTracks.filter(tr => library.isUnlocked(tr.id)).length)
 
 function say(text: string) {
@@ -108,12 +119,12 @@ function matches(...texts: string[]) {
 /** Titles of locked musics stay secret: the search never reads them. */
 const titlesOf = (ids: readonly string[]) => tracksOf(ids).filter(x => library.isUnlocked(x.id)).map(x => x.title)
 
-const shownArtists = computed(() => musicArtists.filter(ar => matches(
+const shownArtists = computed(() => artistList.value.filter(ar => matches(
   ar.name,
   ...ar.albums.map(albumName),
   ...titlesOf(artistTracks(ar.id).map(x => x.id)),
 )))
-const shownAlbums = computed(() => musicAlbums.filter(al => matches(al.name, artistName(al.artist), ...titlesOf(al.tracks))))
+const shownAlbums = computed(() => albumList.value.filter(al => matches(al.name, artistName(al.artist), ...titlesOf(al.tracks))))
 const shownTracks = computed(() => searching.value
   ? musicTracks.filter(x => library.isUnlocked(x.id) && matches(x.title, artistName(x.artist), albumName(x.album)))
   : [])
@@ -158,7 +169,41 @@ function artistCover(id: string) {
   }
 }
 const albumCover = (id: string) => cover(getMusicAlbum(id)?.tracks ?? [])
-const playlistCover = (id: string) => cover(playlistOf(id)?.tracks ?? [])
+/** The picture chosen for a playlist, else the mosaic of its musics. */
+function playlistCover(id: string) {
+  const list = playlistOf(id)
+  const art = resolvePlaylistCover(list?.cover)
+  return art
+    ? {
+        arts: [art],
+        muted: false,
+      }
+    : cover(list?.tracks ?? [])
+}
+
+const pickedCover = computed(() => picking.value === 'new'
+  ? newCover.value ?? undefined
+  : playlistOf(picking.value ?? '')?.cover)
+function choosePicture(target: string) {
+  sfx.play('pcClick')
+  if (target !== 'new')
+    sheet.value = null
+  picking.value = target
+}
+function pickCover(picture: string | null) {
+  sfx.play('gTap')
+  if (picking.value === 'new')
+    newCover.value = picture
+  else if (picking.value)
+    library.setPlaylistCover(picking.value, picture)
+  picking.value = null
+}
+const newCoverArts = computed(() => {
+  const art = resolvePlaylistCover(newCover.value ?? undefined)
+  return art
+    ? [art]
+    : []
+})
 const trackCover = (id: string) => cover([id])
 function countOf(ids: readonly string[]) {
   return t('components.pc.Player.count', {
@@ -250,6 +295,7 @@ function openNew(trackId?: string) {
     return
   }
   nameInput.value = t('components.pc.Player.defaultName', { n: library.playlists.length + 1 })
+  newCover.value = null
   sheet.value = { kind: 'new', trackId }
 }
 
@@ -261,6 +307,7 @@ function createPlaylist() {
   if (!list)
     return
   sfx.play('pcOpen')
+  library.setPlaylistCover(list.id, newCover.value)
   sheet.value = null
   if (trackId) {
     library.addToPlaylist(list.id, trackId)
@@ -411,7 +458,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         <span class="i-carbon:user-avatar-filled h-5 w-5" aria-hidden="true" />
       </button>
       <p v-tooltip="t('components.pc.Player.unlockedTitle')" class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums">
-        {{ t('components.pc.Player.unlocked', { n: ready, total: musicTracks.length }) }}
+        {{ t('components.pc.Player.unlocked', { n: ready, total }) }}
       </p>
     </header>
 
@@ -521,7 +568,12 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
         <template v-else-if="playlistOf(page.id)">
           <section class="flex items-center gap-3 pb-3 pt-1">
-            <PcPlayerCover :seed="page.id" icon="i-mdi:playlist-music" v-bind="playlistCover(page.id)" :size="112" />
+            <button type="button" class="relative shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-[#2be06a]" :aria-label="t('components.pc.Player.changeCover')" @click="choosePicture(page!.id)">
+              <PcPlayerCover :seed="page.id" icon="i-mdi:playlist-music" v-bind="playlistCover(page.id)" :size="112" />
+              <span class="absolute bottom-1 right-1 h-8 w-8 flex items-center justify-center rounded-full bg-black/75 text-white">
+                <span class="i-carbon:edit h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
             <div class="min-w-0">
               <p class="m-0 text-xs text-[#9aa39d] uppercase">
                 {{ t('components.pc.Player.kind.playlist') }}
@@ -632,10 +684,10 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
       <template v-else-if="tab === 'artists'">
         <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
           {{ t('components.pc.Player.views.artists') }}
-          <span class="text-sm text-[#9aa39d] font-semibold">{{ musicArtists.length }}</span>
+          <span class="text-sm text-[#9aa39d] font-semibold">{{ artistList.length }}</span>
         </h1>
         <ul class="grid-cards m-0 list-none p-0">
-          <li v-for="ar in musicArtists" :key="ar.id">
+          <li v-for="ar in artistList" :key="ar.id">
             <PcPlayerCard :seed="ar.id" icon="i-mdi:account-music" v-bind="artistCover(ar.id)" :title="ar.name" :subtitle="countOf(artistTracks(ar.id).map(x => x.id))" round @click="open('artist', ar.id)" />
           </li>
         </ul>
@@ -645,10 +697,10 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
       <template v-else-if="tab === 'albums'">
         <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
           {{ t('components.pc.Player.views.albums') }}
-          <span class="text-sm text-[#9aa39d] font-semibold">{{ musicAlbums.length }}</span>
+          <span class="text-sm text-[#9aa39d] font-semibold">{{ albumList.length }}</span>
         </h1>
         <ul class="grid-cards m-0 list-none p-0">
-          <li v-for="al in musicAlbums" :key="al.id">
+          <li v-for="al in albumList" :key="al.id">
             <PcPlayerCard :seed="al.id" icon="i-mdi:album" v-bind="albumCover(al.id)" :title="al.name" :subtitle="artistName(al.artist)" :meta="countOf(al.tracks)" @click="open('album', al.id)" />
           </li>
         </ul>
@@ -696,7 +748,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
           </button>
         </div>
         <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
-          <li v-for="ar in musicArtists" :key="ar.id" class="w-28 shrink-0">
+          <li v-for="ar in artistList" :key="ar.id" class="w-28 shrink-0">
             <PcPlayerCard :seed="ar.id" icon="i-mdi:account-music" v-bind="artistCover(ar.id)" :title="ar.name" round @click="open('artist', ar.id)" />
           </li>
         </ul>
@@ -710,7 +762,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
           </button>
         </div>
         <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
-          <li v-for="al in musicAlbums" :key="al.id" class="w-28 shrink-0">
+          <li v-for="al in albumList" :key="al.id" class="w-28 shrink-0">
             <PcPlayerCard :seed="al.id" icon="i-mdi:album" v-bind="albumCover(al.id)" :title="al.name" :subtitle="artistName(al.artist)" @click="open('album', al.id)" />
           </li>
         </ul>
@@ -912,6 +964,8 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
       {{ notice }}
     </p>
 
+    <PcPlayerCoverPicker v-if="picking" :current="pickedCover" @pick="pickCover" @close="picking = null" />
+
     <!-- Menus -->
     <PcPlayerSheet v-if="sheet" :title="sheetTitle" @close="sheet = null">
       <!-- A music -->
@@ -962,6 +1016,10 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
       <!-- New or renamed playlist -->
       <form v-else-if="sheet.kind === 'new' || sheet.kind === 'rename'" class="flex flex-col gap-3 p-3" @submit.prevent="sheet.kind === 'new' ? createPlaylist() : applyRename()">
+        <button v-if="sheet.kind === 'new'" type="button" class="flex items-center self-start gap-3 rounded-md pr-3 text-left text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="choosePicture('new')">
+          <PcPlayerCover seed="new" icon="i-mdi:image-plus" :arts="newCoverArts" :size="64" />
+          {{ t('components.pc.Player.chooseCover') }}
+        </button>
         <label class="text-xs text-[#9aa39d]" for="sp-name">{{ t('components.pc.Player.playlistName') }}</label>
         <input id="sp-name" v-model="nameInput" maxlength="40" autofocus class="rounded-md bg-[#0e100f] px-3 py-2 text-base text-[#f3f6f4] outline-none focus:ring-2 focus:ring-[#2be06a]" @focus="($event.target as HTMLInputElement).select()">
         <button type="submit" class="rounded-full bg-[#2be06a] px-4 py-2 text-sm text-[#06140b] font-bold hover:bg-[#53eb86] disabled:opacity-40" :disabled="!nameInput.trim()">
@@ -971,6 +1029,9 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
       <!-- Playlist menu -->
       <template v-else-if="sheet.kind === 'playlist'">
+        <button type="button" class="row" @click="choosePicture(sheet.id)">
+          <span class="i-carbon:image h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.changeCover') }}
+        </button>
         <button type="button" class="row" @click="startRename(sheet.id)">
           <span class="i-carbon:edit h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.rename') }}
         </button>

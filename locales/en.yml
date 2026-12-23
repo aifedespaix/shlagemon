@@ -3856,6 +3856,7 @@ components:
         always: Available
         game: Hear it in the game to unlock it
         level: Unlocked at level {n}
+        anomaly: Unlocked with the anomaly
       unlockedTitle: Unlocked tracks
       count: '{n} / {total} unlocked'
       sponsored: Advert
@@ -3878,6 +3879,8 @@ components:
       removedFrom: Removed from "{name}"
       removeFromPlaylist: Remove from this playlist
       profile: Profile and subscription
+      chooseCover: Choose a picture
+      changeCover: Change the picture
     DPad:
       label: Directional pad
       hint: Arrows, WASD or ZQSD
@@ -3982,6 +3985,23 @@ components:
         unsubscribing: Cancelling…
         serverError: Server error
         errorCode: 'Code ICHRAELLE-500. Attempt #{n}. Try again later, or never.'
+      CoverPicker:
+        title: Playlist picture
+        auto: Automatic
+        autoHint: The mosaic of the playlist tracks
+        groups:
+          all: All
+          drawings: My drawings
+          characters: Characters
+          places: Places
+          shlagemons: Shlagémons
+          wallpapers: Wallpapers
+        empty:
+          drawings: Draw something in Paint and it shows up here.
+          characters: Unlock tracks to get their characters.
+          places: Unlock tracks to get their places.
+          shlagemons: Capture Shlagémons to find them here.
+          wallpapers: No wallpaper.
     Oignon:
       tabConnecting: Connecting…
       circuit: 3-relay circuit

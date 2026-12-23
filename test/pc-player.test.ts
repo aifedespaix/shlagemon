@@ -5,8 +5,11 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import YAML from 'yaml'
 import { musicAlbums, musicArtists } from '../src/data/musicCatalog'
+import { useAnomalyStore } from '../src/stores/anomaly'
 import { useMusicLibraryStore } from '../src/stores/musicLibrary'
 import { useMusicPlayerStore } from '../src/stores/musicPlayer'
+import { usePcFilesStore } from '../src/stores/pcFiles'
+import { resolvePlaylistCover } from '../src/utils/playlistCover'
 
 const fr = YAML.parse(readFileSync('locales/fr.yml', 'utf8'))
 
@@ -50,10 +53,10 @@ describe('splotireichy player', () => {
       expect(wrapper.text()).toContain(label)
     expect(wrapper.text()).not.toMatch(/Bibliothek|Künstler|Verlauf|Spiellisten/)
     await click(wrapper, 'Artistes')
-    for (const artist of musicArtists)
+    for (const artist of musicArtists.filter(a => !a.secret))
       expect(wrapper.text()).toContain(artist.name)
     await click(wrapper, 'Albums')
-    for (const album of musicAlbums)
+    for (const album of musicAlbums.filter(al => !al.artist.includes('anomalie')))
       expect(wrapper.text()).toContain(album.name)
     wrapper.unmount()
   })
@@ -150,6 +153,35 @@ describe('splotireichy player', () => {
     await click(wrapper, 'Supprimer')
     await wrapper.findAll('button').filter(b => b.text() === 'Supprimer').at(-1)!.trigger('click')
     expect(library.playlists.some(p => p.id === list.id)).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('keeps the anomaly music secret until the anomaly has struck', async () => {
+    const wrapper = await mountPlayer()
+    await click(wrapper, 'Artistes')
+    expect(wrapper.text()).not.toContain('L\'Orchestre de l\'Anomalie')
+    useAnomalyStore().activate()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('L\'Orchestre de l\'Anomalie')
+    expect(useMusicLibraryStore().isUnlocked('anomaly/tragedie')).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('lets a playlist wear a chosen picture, a drawing included', async () => {
+    const wrapper = await mountPlayer()
+    const library = useMusicLibraryStore()
+    const files = usePcFilesStore()
+    const drawing = files.createImage('images', 'chef.png', 'e6144')
+    library.createPlaylist('Ma liste')
+    await click(wrapper, 'Bibliothèque')
+    await wrapper.findAll('button').find(b => b.text().includes('Ma liste'))!.trigger('click')
+    await click(wrapper, 'Changer l\'image')
+    await click(wrapper, 'boule')
+    expect(library.playlists[0].cover).toBe('wall:village-boule')
+    await click(wrapper, 'Changer l\'image')
+    expect(drawing.ok && resolvePlaylistCover(`file:${drawing.id}`)).toBeTruthy()
+    await wrapper.findAll('button').find(b => b.text().startsWith('Automatique'))!.trigger('click')
+    expect(library.playlists[0].cover).toBeUndefined()
     wrapper.unmount()
   })
 

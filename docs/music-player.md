@@ -20,3 +20,11 @@ Appli de tous les cybercafés (`components/pc/Player.vue`), parodie d'un lecteur
 ## Composer un thème
 
 `scripts/character-themes` (voir `render.py`). Moteur Python avec batterie GM (`song.drums()`).
+
+## Image d'une playlist
+
+`player/CoverPicker.vue` ; la référence (`track:`, `mon:`, `wall:`, `file:`) est résolue par `utils/playlistCover.ts`. Seuls les visuels déjà rencontrés sont proposés. Un dessin supprimé ou à la corbeille rend la mosaïque automatique.
+
+## Musique de l'anomalie
+
+La cinématique la synthétise en direct (`utils/anomalyScore.ts`). Les deux fichiers `anomaly/*.ogg` en sont un rendu : `node scripts/anomaly-music/index.mjs` après un changement de partition. L'artiste reste caché tant que l'anomalie n'a pas frappé.

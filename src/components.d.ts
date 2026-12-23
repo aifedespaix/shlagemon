@@ -309,6 +309,7 @@ declare module 'vue' {
     PcPlayerBilling: typeof import('./components/pc/player/Billing.vue')['default']
     PcPlayerCard: typeof import('./components/pc/player/Card.vue')['default']
     PcPlayerCover: typeof import('./components/pc/player/Cover.vue')['default']
+    PcPlayerCoverPicker: typeof import('./components/pc/player/CoverPicker.vue')['default']
     PcPlayerLogo: typeof import('./components/pc/player/Logo.vue')['default']
     PcPlayerPaywall: typeof import('./components/pc/player/Paywall.vue')['default']
     PcPlayerProfile: typeof import('./components/pc/player/Profile.vue')['default']
