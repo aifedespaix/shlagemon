@@ -388,6 +388,8 @@ declare module 'vue' {
     SettingsShortcutsSection: typeof import('./components/settings/ShortcutsSection.vue')['default']
     SettingsUpdateRow: typeof import('./components/settings/UpdateRow.vue')['default']
     ShlagemonAwayOverlay: typeof import('./components/shlagemon/AwayOverlay.vue')['default']
+    ShlagemonCardModal: typeof import('./components/shlagemon/CardModal.vue')['default']
+    ShlagemonCardTrigger: typeof import('./components/shlagemon/CardTrigger.vue')['default']
     ShlagemonDetail: typeof import('./components/shlagemon/Detail.vue')['default']
     ShlagemonDetailBar: typeof import('./components/shlagemon/detail/Bar.vue')['default']
     ShlagemonDetailBlock: typeof import('./components/shlagemon/detail/Block.vue')['default']

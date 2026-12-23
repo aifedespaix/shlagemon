@@ -2949,6 +2949,19 @@ components:
         king: 'Careful, {zone} is still closed. Next step: beat the king of {king}.'
         level: 'Careful, {zone} is still closed: you need a level {level} Shlagemon.'
         lab: 'Careful, {zone} is still closed: open the laboratory first.'
+    CardModal:
+      level: Lv. {n}
+      hp: HP
+      rarity: Rarity {n}
+      legendary: Legendary!
+      kind: '{types} Shlagémon'
+      weak: Fears
+      resist: Tanks
+      description: Description
+      flip: Flip the card
+      front: Back to the front
+    CardTrigger:
+      open: View {name}'s card
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond

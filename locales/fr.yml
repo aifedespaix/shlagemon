@@ -2956,6 +2956,19 @@ components:
         king: 'Attention, {zone} est encore fermée. Prochaine étape : bats le roi de {king}.'
         level: 'Attention, {zone} est encore fermée : il te faut un Shlagémon niveau {level}.'
         lab: "Attention, {zone} est encore fermée : ouvre d'abord le laboratoire."
+    CardModal:
+      level: Niv. {n}
+      hp: PV
+      rarity: Rareté {n}
+      legendary: Légendaire !
+      kind: Shlagémon {types}
+      weak: Craint
+      resist: Encaisse
+      description: Description
+      flip: Retourner la carte
+      front: Revenir au recto
+    CardTrigger:
+      open: Voir la carte de {name}
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
