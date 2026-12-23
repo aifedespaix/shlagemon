@@ -1,0 +1,22 @@
+fr:
+  level: Niv. {n}
+  hp: PV
+  rarity: Rareté {n}
+  legendary: Légendaire !
+  kind: Shlagémon {types}
+  weak: Craint
+  resist: Encaisse
+  description: Description
+  flip: Retourner la carte
+  front: Revenir au recto
+en:
+  level: Lv. {n}
+  hp: HP
+  rarity: Rarity {n}
+  legendary: Legendary!
+  kind: '{types} Shlagémon'
+  weak: Fears
+  resist: Tanks
+  description: Description
+  flip: Flip the card
+  front: Back to the front

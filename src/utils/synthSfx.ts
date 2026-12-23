@@ -6,9 +6,10 @@
  * - `playerAttack`: punchy "thwack" when the player's Shlagémon attacks.
  * - `enemyAttack`: heavier, lower thud when the enemy attacks.
  * - `loot*`: loot box opening (rumble, charge, burst, glitter, jingle per rarity).
+ * - `cardFlip`: a Shlagémon card turned over (rustle of cardboard, then a slap).
  * - `cap*`: capture sequence (throw, suction, shakes, result, locked click).
  */
-export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | LootSfxKind | CaptureSfxKind
+export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | LootSfxKind | CaptureSfxKind
 
 /**
  * Capture sounds, in the order of the sequence: `capThrow` ("fwip"), `capSuck`
@@ -640,6 +641,24 @@ const CAPTURE_PLAYERS: Record<CaptureSfxKind, (ctx: BaseAudioContext, dest: Audi
 }
 
 /**
+ * Carte retournée : un froissement qui monte pendant le pivot, puis le « clac »
+ * du carton qui se pose (calé sur la fin de l'animation).
+ */
+function cardFlip(ctx: BaseAudioContext, dest: AudioNode, volume: number): void {
+  const out = bus(ctx, dest, volume, 0.8)
+  const tune = 0.92 + Math.random() * 0.16
+  sweep(ctx, out, 0, 0.34, 900 * tune, 3600 * tune, 0.34, 0.9)
+  sweep(ctx, out, 0.56, 0.07, 2600 * tune, 700 * tune, 0.55, 0.8)
+  note(ctx, out, {
+    at: 0.6,
+    f: 190 * tune,
+    to: 80,
+    d: 0.09,
+    g: 0.28,
+  })
+}
+
+/**
  * Plays one synthesised sound.
  *
  * @param ctx - Audio context to play in.
@@ -661,6 +680,10 @@ export function playSynthSfx(
   }
   if (kind in CAPTURE_PLAYERS) {
     CAPTURE_PLAYERS[kind as CaptureSfxKind](ctx, destination, volume)
+    return
+  }
+  if (kind === 'cardFlip') {
+    cardFlip(ctx, destination, volume)
     return
   }
   const recipe = RECIPES[kind as keyof typeof RECIPES]

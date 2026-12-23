@@ -30,6 +30,7 @@ const style = computed(() => ({
     <div class="scene-night" />
     <WeatherLayer />
     <FestivalGarland />
+    <FestivalLanterns />
   </div>
 </template>
 

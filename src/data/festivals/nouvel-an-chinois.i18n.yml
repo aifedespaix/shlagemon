@@ -1,4 +1,40 @@
 fr:
   name: Nouvel An chinois
+  years:
+    rat: 'Nouvel An chinois : année du Rat'
+    ox: 'Nouvel An chinois : année du Bœuf'
+    tiger: 'Nouvel An chinois : année du Tigre'
+    rabbit: 'Nouvel An chinois : année du Lapin'
+    dragon: 'Nouvel An chinois : année du Dragon'
+    snake: 'Nouvel An chinois : année du Serpent'
+    horse: 'Nouvel An chinois : année du Cheval'
+    goat: 'Nouvel An chinois : année de la Chèvre'
+    monkey: 'Nouvel An chinois : année du Singe'
+    rooster: 'Nouvel An chinois : année du Coq'
+    dog: 'Nouvel An chinois : année du Chien'
+    pig: 'Nouvel An chinois : année du Cochon'
+  quests:
+    petards: 'Guerre des pétards sur le parking : gagner {n} combats'
+    porteurs: 'Recruter des porteurs pour le dragon : capturer {n} Shlagémons'
+    dragon: 'Frotter le dragon en carton, ça porte chance : décrocher {n} jackpots'
+    portee: "La portée de l'année : faire éclore {n} œufs"
 en:
   name: Lunar New Year
+  years:
+    rat: 'Lunar New Year: year of the Rat'
+    ox: 'Lunar New Year: year of the Ox'
+    tiger: 'Lunar New Year: year of the Tiger'
+    rabbit: 'Lunar New Year: year of the Rabbit'
+    dragon: 'Lunar New Year: year of the Dragon'
+    snake: 'Lunar New Year: year of the Snake'
+    horse: 'Lunar New Year: year of the Horse'
+    goat: 'Lunar New Year: year of the Goat'
+    monkey: 'Lunar New Year: year of the Monkey'
+    rooster: 'Lunar New Year: year of the Rooster'
+    dog: 'Lunar New Year: year of the Dog'
+    pig: 'Lunar New Year: year of the Pig'
+  quests:
+    petards: 'Firecracker war in the car park: win {n} fights'
+    porteurs: 'Recruit dragon carriers: catch {n} Shlagémons'
+    dragon: 'Rub the cardboard dragon for luck: hit {n} jackpots'
+    portee: "This year's litter: hatch {n} eggs"

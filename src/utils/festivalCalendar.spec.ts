@@ -28,6 +28,13 @@ describe('calendrier des fêtes', () => {
     expect(keyAt(2027, 2, 6)).toBe('nouvel-an-chinois:2027')
   })
 
+  it('nomme l\'année lunaire', () => {
+    const edition = activeEdition(festivals, at(2027, 2, 6))!
+    expect(edition.festival.nameKey?.(2027)).toBe('years.goat')
+    expect(edition.festival.nameKey?.(2026)).toBe('years.horse')
+    expect(edition.festival.nameKey?.(2032)).toBe('years.rat')
+  })
+
   it('compte les jours restants, aujourd\'hui compris', () => {
     const edition = activeEdition(festivals, at(2026, 12, 23))!
     expect(daysLeft(edition, at(2026, 12, 23))).toBe(8)

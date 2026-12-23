@@ -183,9 +183,9 @@ function toggleUltra() {
     <!-- ================= Mobile : en-tête fixe + onglets ================= -->
     <template v-else>
       <div class="flex shrink-0 items-center gap-1 pl-4 pt-1">
-        <div class="h-20 w-20 flex shrink-0 items-center justify-center rounded-xl bg-gray-100 p-1.5 dark:bg-white/5">
+        <ShlagemonCardTrigger :mon="mon" class="h-20 w-20 flex shrink-0 items-center justify-center rounded-xl bg-gray-100 p-1.5 dark:bg-white/5">
           <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="h-full object-contain" />
-        </div>
+        </ShlagemonCardTrigger>
         <ShlagemonDetailHeader :mon="mon" class="min-w-0 flex-1">
           <UiCheckBox v-if="developer.debug" v-model="shinyOverride" class="flex items-center gap-1 text-xs">
             {{ t('components.shlagemon.Detail.debug.shiny') }}
