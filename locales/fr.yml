@@ -1905,6 +1905,10 @@ components:
       title: Émmosüce
       exit: Quitter la casse
       signAria: Enseigne de la ressourcerie Émmosüce
+      tabs:
+        don: Donner
+        shelf: Rayons
+        specials: Arrivages
       intro:
         first: Mes amis, bienvenue à Émmosüce, la ressourcerie de la paroisse. Donnez-nous ce qui dort dans votre sac, nous le donnerons à ceux qui en ont besoin. Plus vous donnez, plus nos rayons s'ouvrent et plus nos prix fondent. C'est écrit dans l'Évangile selon saint Carburant.
         again: Re, mon enfant. Qu'as-tu d'inutile à offrir à la communauté ?
@@ -1926,9 +1930,23 @@ components:
         nothing:
           '1': Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
       donate:
+        all: Tout donner · +{pts} points
+        hint: Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés.
         useless: Tout donner l'inutile
         choose: Choisir moi-même
-        hint: Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés.
+      reason:
+        evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
+        tier: 'Tu as mieux : {better}.'
+      recap:
+        capped: 'Plafond horaire atteint : {n} points seraient perdus. Reviens plus tard pour le reste.'
+      wanted:
+        label: Recherché
+        title: Objets recherchés
+        intro: 'Le magasin cherche ces objets. Donne la quantité demandée : gros bonus de points, hors plafond. La liste change toute seule.'
+        left: Renouvelés dans {time}
+        have: Tu en as {n} · +{bonus} points de bonus
+        give: Donner
+        done: Honoré
       pot:
         title: Cagnotte
       level:
@@ -1938,58 +1956,21 @@ components:
         '3': Pilier de la casse
         '4': Saint patron des pneus
       shelf:
-        title: Rayons de l'heure
-        restock: Réassort dans {t}
-        left: '{n} en rayon'
-        buy: Acheter 1
-        all: Tout ({n})
-        soldOut: Épuisé
+        closed: '{n} rayon fermé | {n} rayons fermés'
         rack: Rayon {n}
         opensAt: S'ouvre au palier « {name} »
         discountAria: Remise de {n} pour cent
         tooExpensive: Trop cher
         emptyTitle: Tout est parti
         emptyText: Les rayons sont vides. Prochain réassort dans {t}, le même étal pour tout le monde.
-      rarity:
-        '0': Commun
-        '1': Rare
-        '2': Épique
-        '3': Légendaire
-      details:
-        title: Comment ça marche
-        body: "Chaque heure, l'étal est tiré au sort (le même pour tout le monde, recharger ne change rien). Les remises dépendent de ta cagnotte : jusqu'à 15 % au début, jusqu'à 60 % au sommet. Un objet donné ne vaut que 30 % de son prix en points : acheter pour redonner ne rapporte jamais. Les objets uniques et équipements ne se donnent pas."
-      footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
-      reason:
-        evolution: Toutes les évolutions liées sont déjà dans ton Shlagédex.
-        tier: 'Tu as mieux : {better}.'
-      recap:
-        capped: 'Plafond horaire atteint : {n} points seraient perdus. Reviens plus tard pour le reste.'
-      wanted:
-        title: Objets recherchés
-        intro: 'Le magasin cherche ces objets. Donne la quantité demandée : gros bonus de points, hors plafond. La liste change toute seule.'
-        left: Renouvelés dans {time}
-        have: Tu en as {n} · +{bonus} points de bonus
-        give: Donner
-        done: Honoré
-        label: Recherché
-      signSub: Ressourcerie de la paroisse
-      loyalty:
-        title: Carte de fidélité
-        points: '{pts} points'
-        perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
-        more: Plus que {n} points pour « {name} ».
-        max: Palier maximum.
-      ticket:
-        title: Mon don
-        sub: Ressourcerie Émmosüce · paroisse
-        total: Total
-        empty: Rien d'inutile à donner. Le ticket se remplit tout seul quand ton sac déborde.
-      sticky:
-        view: Voir le don
-        none: Rien à donner
-        points: +{pts} points
-        count: '{n} objet inutile | {n} objets inutiles'
+        title: Rayons de l'heure
+        restock: Réassort dans {t}
+        left: '{n} en rayon'
+        buy: Acheter 1
+        all: Tout ({n})
+        soldOut: Épuisé
       specials:
+        closed: '{n} arrivage fermé | {n} arrivages fermés'
         title: Arrivages
         daily: Quantités limitées chaque jour
         intro: "Les articles rares du dépôt s'ouvrent un à un avec ta cagnotte, du palier « Habitué » au sommet. Prix fixes : pas de remise, mais de quoi acheter ce qu'on ne trouve nulle part ailleurs."
@@ -2024,6 +2005,32 @@ components:
           eggs20:
             name: Pack de 20 œufs
             text: Dont 2 œufs psy garantis, le reste au hasard.
+      rarity:
+        '0': Commun
+        '1': Rare
+        '2': Épique
+        '3': Légendaire
+      details:
+        title: Comment ça marche
+        body: "Chaque heure, l'étal est tiré au sort (le même pour tout le monde, recharger ne change rien). Les remises dépendent de ta cagnotte : jusqu'à 15 % au début, jusqu'à 60 % au sommet. Un objet donné ne vaut que 30 % de son prix en points : acheter pour redonner ne rapporte jamais. Les objets uniques et équipements ne se donnent pas."
+      footer: Les dons sont définitifs et n'ouvrent droit à aucune déduction d'impôts, mais à de très nombreuses déductions de prix.
+      signSub: Ressourcerie de la paroisse
+      loyalty:
+        title: Carte de fidélité
+        points: '{pts} points'
+        perks: '{slots} rayons ouverts, remises de {lo} à {hi} %.'
+        more: Plus que {n} points pour « {name} ».
+        max: Palier maximum.
+      ticket:
+        title: Mon don
+        sub: Ressourcerie Émmosüce · paroisse
+        total: Total
+        empty: Rien d'inutile à donner. Le ticket se remplit tout seul quand ton sac déborde.
+      sticky:
+        view: Voir le don
+        none: Rien à donner
+        points: +{pts} points
+        count: '{n} objet inutile | {n} objets inutiles'
     LaboratoryBoss:
       noHealLeft: Plus de soin avant le prochain point de sauvegarde.
       knockedOut: Ce Shlagémon est K.O. pour ce combat.
@@ -2062,6 +2069,8 @@ components:
     RestHome:
       title: Au Veau Couché
       exit: Quitter la chambre d'hôtes
+      roomLabel: Les lits de la chambre d'hôtes
+      signAria: Enseigne de la chambre d'hôtes Au Veau Couché, sous la lune
       intro: Ouais, c'est chez moi, maintenant. Les rois, ça va, ça vient. Y a {slots} lits, un par Shlagémon, et ça dort grave bien. Si ton Shlagémon est crevé, pose-le là, il se remettra de ouf. Et demain, y a le petit déj. Peut-être.
       cta: Voir les lits
       outro: Passe quand tu veux. Pas trop tôt le matin, par contre.
@@ -2077,10 +2086,11 @@ components:
         release:
           - Il a pas fini sa nuit. Mais c'est toi le boss, grave.
           - Allez, debout. Le petit déj attendra.
-        full:
-          - Plus un lit de libre. Réveille quelqu'un d'abord.
         ready:
           - Regarde-le, il est tout frais. Bon, c'est le petit déj ou on y va ?
+        full:
+          - Plus un lit de libre. Réveille quelqu'un d'abord.
+      freeBed: Lit libre
       level: Niv. {lvl}
       wake: Réveiller
       tired: Ceux qui piquent du nez
@@ -2089,16 +2099,14 @@ components:
       full: Plus de lit libre. Réveille quelqu'un pour en coucher un autre.
       rulesTitle: Comment ça marche
       rules: "Chaque victoire fatigue un peu. À 100 %, le Shlagémon est épuisé : plus d'XP Multi-EXP, et des dégâts divisés par 10. Dans un lit, il récupère beaucoup plus vite qu'en se baladant. Il est occupé tant qu'il dort : il ne combat pas et quitte le Multi-EXP."
-      roomLabel: Les lits de la chambre d'hôtes
-      signAria: Enseigne de la chambre d'hôtes Au Veau Couché, sous la lune
-      freeBed: Lit libre
       signSmall: Chambres d'hôtes
       bedN: Lit {n}
       free: Libre
       addAria: Coucher quelqu'un dans le lit {n}
       pickTitle: Coucher qui ?
-      pickBtn: À coucher · {n} fatigué | À coucher · {n} fatigués
       noneBtn: Personne de fatigué
+      addSomeone: Coucher quelqu'un
+      fill: Coucher le plus fatigué | Coucher les {n} plus fatigués
       freeBeds: '{n} lit libre | {n} lits libres'
       noBeds: Aucun lit libre
       emptyTitle: Personne ne pique du nez

@@ -1898,6 +1898,10 @@ components:
       title: Émmosüce
       exit: Leave the scrapyard
       signAria: Sign of the Émmosüce thrift shop
+      tabs:
+        don: Donate
+        shelf: Shelves
+        specials: Deliveries
       intro:
         first: My friends, welcome to Émmosüce, the parish thrift shop. Give us what sleeps in your bag and we will give it to those in need. The more you give, the more our shelves open and the lower our prices fall. It is written in the Gospel according to Saint Fuel.
         again: Hello again, my child. What useless thing do you bring the community?
@@ -1919,9 +1923,23 @@ components:
         nothing:
           '1': Nothing useless? Come back when your bag overflows.
       donate:
+        all: Give it all · +{pts} points
+        hint: Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.
         useless: Give all the useless
         choose: Choose myself
-        hint: Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.
+      reason:
+        evolution: All the linked evolutions are already in your Shlagedex.
+        tier: 'You own better: {better}.'
+      recap:
+        capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
+      wanted:
+        label: Wanted
+        title: Wanted items
+        intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
+        left: Renewed in {time}
+        have: You have {n} · +{bonus} bonus points
+        give: Give
+        done: Done
       pot:
         title: Pot
       level:
@@ -1931,61 +1949,24 @@ components:
         '3': Pillar of the scrapyard
         '4': Patron saint of tyres
       shelf:
-        title: This hour's shelves
-        restock: Restock in {t}
-        left: '{n} on the shelf'
-        buy: Buy 1
-        all: All ({n})
-        soldOut: Sold out
+        closed: '{n} shelf closed | {n} shelves closed'
         rack: Shelf {n}
         opensAt: Opens at tier "{name}"
         discountAria: '{n} percent off'
         tooExpensive: Too expensive
         emptyTitle: All gone
         emptyText: The shelves are empty. Next restock in {t}, the same stock for everyone.
-      rarity:
-        '0': Common
-        '1': Rare
-        '2': Epic
-        '3': Legendary
-      details:
-        title: How it works
-        body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
-      footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
-      reason:
-        evolution: All the linked evolutions are already in your Shlagedex.
-        tier: 'You own better: {better}.'
-      recap:
-        capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
-      wanted:
-        title: Wanted items
-        intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
-        left: Renewed in {time}
-        have: You have {n} · +{bonus} bonus points
-        give: Give
-        done: Done
-        label: Wanted
-      signSub: The parish thrift shop
-      loyalty:
-        title: Loyalty card
-        points: '{pts} points'
-        perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
-        more: '{n} more points to reach "{name}".'
-        max: Top tier.
-      ticket:
-        title: My donation
-        sub: Émmosüce thrift shop · parish
-        total: Total
-        empty: Nothing useless to give. The ticket fills itself when your bag overflows.
-      sticky:
-        view: See donation
-        none: Nothing to give
-        points: +{pts} points
-        count: '{n} useless item | {n} useless items'
+        title: This hour's shelves
+        restock: Restock in {t}
+        left: '{n} on the shelf'
+        buy: Buy 1
+        all: All ({n})
+        soldOut: Sold out
       specials:
+        closed: '{n} delivery closed | {n} deliveries closed'
         title: New arrivals
         daily: Limited quantities every day
-        intro: "The rare items of the depot open one by one with your pot, from \"Regular\" to the top. Fixed prices: no discount, but you can buy what you won't find anywhere else."
+        intro: 'The rare items of the depot open one by one with your pot, from "Regular" to the top. Fixed prices: no discount, but you can buy what you won''t find anywhere else.'
         locked: Locked arrival
         soldOut: Nothing left today
         left: '{n} left today | {n} left today'
@@ -2017,6 +1998,32 @@ components:
           eggs20:
             name: Pack of 20 eggs
             text: Two psy eggs guaranteed, the rest at random.
+      rarity:
+        '0': Common
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      details:
+        title: How it works
+        body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
+      footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
+      signSub: The parish thrift shop
+      loyalty:
+        title: Loyalty card
+        points: '{pts} points'
+        perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
+        more: '{n} more points to reach "{name}".'
+        max: Top tier.
+      ticket:
+        title: My donation
+        sub: Émmosüce thrift shop · parish
+        total: Total
+        empty: Nothing useless to give. The ticket fills itself when your bag overflows.
+      sticky:
+        view: See donation
+        none: Nothing to give
+        points: +{pts} points
+        count: '{n} useless item | {n} useless items'
     LaboratoryBoss:
       noHealLeft: No healing left until the next checkpoint.
       knockedOut: This Shlagemon is knocked out for this fight.
@@ -2055,6 +2062,8 @@ components:
     RestHome:
       title: Au Veau Couché
       exit: Leave the guesthouse
+      roomLabel: The guesthouse beds
+      signAria: Sign of the Au Veau Couché guesthouse, under the moon
       intro: Yeah, it's mine now. Kings come and go. There are {slots} beds, one per Shlagémon, and they sleep really well. If yours is wrecked, drop it here, it'll be fine. And tomorrow there's breakfast. Maybe.
       cta: See the beds
       outro: Drop by whenever. Not too early in the morning, though.
@@ -2070,10 +2079,11 @@ components:
         release:
           - It hasn't finished its night. But you're the boss, whatever.
           - Come on, up. Breakfast can wait.
-        full:
-          - Not one free bed. Wake someone up first.
         ready:
           - Look at it, all fresh. So, breakfast or are we going?
+        full:
+          - Not one free bed. Wake someone up first.
+      freeBed: Free bed
       level: Lv. {lvl}
       wake: Wake up
       tired: The sleepy ones
@@ -2082,16 +2092,14 @@ components:
       full: No free bed. Wake someone up to lay down another.
       rulesTitle: How it works
       rules: "Every victory tires a bit. At 100%, the Shlagémon is exhausted: no more Multi-EXP XP and damage divided by 10. In a bed it recovers much faster than wandering around. It is busy while it sleeps: it doesn't fight and leaves the Multi-EXP."
-      roomLabel: The guesthouse beds
-      signAria: Sign of the Au Veau Couché guesthouse, under the moon
-      freeBed: Free bed
       signSmall: Guesthouse
       bedN: Bed {n}
       free: Free
       addAria: Put someone in bed {n}
       pickTitle: Put whom to bed?
-      pickBtn: To put to bed · {n} tired | To put to bed · {n} tired
       noneBtn: Nobody is tired
+      addSomeone: Put someone to bed
+      fill: Put the most tired to bed | Put the {n} most tired to bed
       freeBeds: '{n} free bed | {n} free beds'
       noBeds: No free bed
       emptyTitle: Nobody is nodding off

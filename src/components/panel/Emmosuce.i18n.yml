@@ -2,6 +2,10 @@ fr:
   title: Émmosüce
   exit: Quitter la casse
   signAria: Enseigne de la ressourcerie Émmosüce
+  tabs:
+    don: Donner
+    shelf: Rayons
+    specials: Arrivages
   intro:
     first: >-
       Mes amis, bienvenue à Émmosüce, la ressourcerie de la paroisse. Donnez-nous
@@ -27,6 +31,7 @@ fr:
     nothing:
       1: Tu n'as rien d'inutile ? Reviens quand ton sac déborde.
   donate:
+    all: 'Tout donner · +{pts} points'
     hint: "Inutile = pierre dont toutes les évolutions sont déjà dans ton Shlagédex, ou palier inférieur d'une potion ou d'une ball quand tu as mieux. Les objets payés en diamants ou en Shlagpurs ne sont jamais touchés."
     useless: Tout donner l'inutile
     choose: Choisir moi-même
@@ -52,6 +57,7 @@ fr:
     3: Pilier de la casse
     4: Saint patron des pneus
   shelf:
+    closed: '{n} rayon fermé | {n} rayons fermés'
     rack: 'Rayon {n}'
     opensAt: 'S''ouvre au palier « {name} »'
     discountAria: 'Remise de {n} pour cent'
@@ -65,6 +71,7 @@ fr:
     all: 'Tout ({n})'
     soldOut: Épuisé
   specials:
+    closed: '{n} arrivage fermé | {n} arrivages fermés'
     title: Arrivages
     daily: Quantités limitées chaque jour
     intro: 'Les articles rares du dépôt s''ouvrent un à un avec ta cagnotte, du palier « Habitué » au sommet. Prix fixes : pas de remise, mais de quoi acheter ce qu''on ne trouve nulle part ailleurs.'
@@ -135,6 +142,10 @@ en:
   title: Émmosüce
   exit: Leave the scrapyard
   signAria: Sign of the Émmosüce thrift shop
+  tabs:
+    don: Donate
+    shelf: Shelves
+    specials: Deliveries
   intro:
     first: >-
       My friends, welcome to Émmosüce, the parish thrift shop. Give us what
@@ -160,6 +171,7 @@ en:
     nothing:
       1: Nothing useless? Come back when your bag overflows.
   donate:
+    all: 'Give it all · +{pts} points'
     hint: 'Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.'
     useless: Give all the useless
     choose: Choose myself
@@ -185,6 +197,7 @@ en:
     3: Pillar of the scrapyard
     4: Patron saint of tyres
   shelf:
+    closed: '{n} shelf closed | {n} shelves closed'
     rack: 'Shelf {n}'
     opensAt: 'Opens at tier "{name}"'
     discountAria: '{n} percent off'
@@ -198,6 +211,7 @@ en:
     all: 'All ({n})'
     soldOut: Sold out
   specials:
+    closed: '{n} delivery closed | {n} deliveries closed'
     title: New arrivals
     daily: Limited quantities every day
     intro: 'The rare items of the depot open one by one with your pot, from "Regular" to the top. Fixed prices: no discount, but you can buy what you won''t find anywhere else.'

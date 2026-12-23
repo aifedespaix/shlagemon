@@ -173,6 +173,7 @@ const DEFS: readonly ArtistDef[] = [
           a('caillou', 'Caillou'),
           a('ondejeune', 'Ondejeune'),
           h('aife', 'aife'),
+          h('au-veau-couche', 'Au Veau Couché'),
         ],
       ],
     ],
