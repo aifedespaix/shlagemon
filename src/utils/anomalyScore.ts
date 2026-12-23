@@ -1,12 +1,12 @@
 /**
  * Son de la cinématique de l'anomalie, entièrement synthétisé (aucun fichier).
  *
- * La musique (« tragédie » : nappe, basse, percussions, ostinato et le thème de
- * quatre notes de Mairiousse) passe par le réglage de la musique ; les bruitages
- * (voix, notifications, roulements tenus) par celui des effets. Tout est compté
- * en temps à 96 à la minute, comme la mise en scène : les images et les notes
- * tombent ensemble. Chaque scène a ses propres bus, qu'un changement de scène
- * coupe net.
+ * Deux tranches : la musique (« tragédie » : nappe, basse, percussions, ostinato
+ * et le thème de quatre notes de Mairiousse, impacts compris) et les bruitages
+ * (voix, notifications…). `mix` règle leur niveau scène par scène, `duck` efface
+ * la musique sous une voix, puis un limiteur empêche toute saturation. Tout est
+ * compté en temps à 96 à la minute, comme la mise en scène : les images et les
+ * notes tombent ensemble. Un changement de scène coupe tout net.
  */
 export const ANOMALY_BPM = 96
 export const BEAT_SECONDS = 60 / ANOMALY_BPM
@@ -25,6 +25,10 @@ export interface ToneOptions {
 }
 
 export interface AnomalyScore {
+  /** Niveaux de la scène, en dB : musique et bruitages. */
+  mix: (musicDb: number, sfxDb: number) => void
+  /** Baisse la musique pendant `seconds`, le temps d'une réplique. */
+  duck: (seconds: number) => void
   /** Coupe tout ce qui joue et repart sur une nouvelle scène. */
   cut: () => void
   /** `bars` mesures de musique, d'intensité 1 à 4, à partir de `fromBeat`. */
@@ -59,8 +63,11 @@ export interface AnomalyScore {
 const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12)
 const BEAT = BEAT_SECONDS
 const BAR = BEAT * 4
-/** Niveau de la musique, volume du joueur au maximum. */
-const MUSIC_GAIN = 1.6
+/** Niveaux de référence des deux tranches, corrigés en dB par scène. */
+const MUSIC_GAIN = 0.8
+const SFX_GAIN = 0.8
+/** Ce qui reste de la musique pendant qu'un personnage parle. */
+const DUCKED = 0.5
 /** Avance d'écriture des mesures, en secondes. */
 const LOOKAHEAD = 1.2
 
@@ -181,19 +188,34 @@ interface Channel {
 export function createAnomalyScore(
   ctx: BaseAudioContext,
   destination: AudioNode,
-  musicVolume: () => number,
-  sfxVolume: () => number,
   /** Écho court et mono, pour les téléphones. */
   light = false,
   /** Écrit tout d'un coup, sans compresseur : pour calculer un morceau d'avance. */
   offline = false,
 ): AnomalyScore {
+  // Colle du mixage, puis limiteur : rien ne sature, même sur la fête.
   const comp = ctx.createDynamicsCompressor()
-  comp.threshold.value = -16
-  comp.connect(destination)
-  const output = offline
+  comp.threshold.value = -18
+  comp.ratio.value = 2.5
+  comp.knee.value = 12
+  comp.attack.value = 0.01
+  comp.release.value = 0.2
+  const limiter = ctx.createDynamicsCompressor()
+  limiter.threshold.value = -6
+  limiter.ratio.value = 20
+  limiter.knee.value = 0
+  limiter.attack.value = 0.001
+  limiter.release.value = 0.12
+  const master = ctx.createGain()
+  master.gain.value = 0.75
+  comp.connect(limiter)
+  limiter.connect(master)
+  master.connect(destination)
+  /** La musique passe par ici pour s'effacer sous les voix. */
+  const ducker = ctx.createGain()
+  ducker.connect(offline
     ? destination
-    : comp
+    : comp)
 
   // Réverbération : réponse impulsionnelle de bruit qui s'éteint.
   const length = Math.floor(ctx.sampleRate * (light
@@ -209,7 +231,7 @@ export function createAnomalyScore(
       data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 2.6
   }
 
-  function channel(volume: number): Channel {
+  function channel(volume: number, output: AudioNode): Channel {
     const master = ctx.createGain()
     master.gain.value = volume
     master.connect(output)
@@ -224,8 +246,10 @@ export function createAnomalyScore(
     return { master, verb, bus }
   }
 
-  const music = channel(MUSIC_GAIN * musicVolume())
-  const sfx = channel(1.15 * sfxVolume())
+  const music = channel(offline
+    ? 1
+    : MUSIC_GAIN, ducker)
+  const sfx = channel(SFX_GAIN, comp)
   const sources = new Set<AudioScheduledSourceNode>()
   let stopped = false
   /**
@@ -643,8 +667,7 @@ export function createAnomalyScore(
       const studio = new OfflineAudioContext(light
         ? 1
         : 2, Math.ceil(TRACK_SECONDS[track] * ctx.sampleRate), ctx.sampleRate)
-      // Volume neutre : le réglage de la musique s'applique à la lecture.
-      const sheet = createAnomalyScore(studio, studio.destination, () => 1 / MUSIC_GAIN, () => 0, light, true)
+      const sheet = createAnomalyScore(studio, studio.destination, light, true)
       if (track === 'rise')
         sheet.rise(0)
       else
@@ -677,10 +700,23 @@ export function createAnomalyScore(
   }
 
   return {
+    mix(musicDb, sfxDb) {
+      const t = ctx.currentTime
+      music.master.gain.setTargetAtTime(MUSIC_GAIN * 10 ** (musicDb / 20), t, 0.01)
+      sfx.master.gain.setTargetAtTime(SFX_GAIN * 10 ** (sfxDb / 20), t, 0.01)
+    },
+    duck(seconds) {
+      const t = ctx.currentTime
+      ducker.gain.cancelScheduledValues(t)
+      ducker.gain.setTargetAtTime(DUCKED, t, 0.04)
+      ducker.gain.setTargetAtTime(1, t + seconds, 0.15)
+    },
     cut() {
       if (stopped)
         return
       dropBuses()
+      ducker.gain.cancelScheduledValues(ctx.currentTime)
+      ducker.gain.setTargetAtTime(1, ctx.currentTime, 0.02)
       for (const out of [music, sfx]) {
         out.bus = ctx.createGain()
         out.bus.connect(out.master)
@@ -784,7 +820,7 @@ export function createAnomalyScore(
       }
       setTimeout(() => {
         dropBuses()
-        comp.disconnect()
+        master.disconnect()
       }, fadeSeconds * 1000)
     },
   }

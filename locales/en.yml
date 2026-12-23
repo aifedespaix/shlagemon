@@ -2277,9 +2277,6 @@ components:
         rarity:
           label: Rarity 100
           description: A Shlagemon reaches the highest rarity.
-        anomaly:
-          label: Anomaly
-          description: The anomaly cutscene.
         combat:
           label: Hits and knockouts
           description: Attacks on both sides and knockouts.

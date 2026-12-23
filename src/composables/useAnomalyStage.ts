@@ -118,6 +118,7 @@ export function useAnomalyScene() {
   }
   /** Voix « gromelot » d'un personnage, au débit de `text`. */
   function babble(text: string, beats: number, pitch: number, band?: number) {
+    score.duck(beats * BEAT_SECONDS)
     const syllables = Math.max(3, Math.round(text.length / 4))
     for (let i = 0; i < syllables; i++) {
       score.tone(pitch + (text.charCodeAt((i * 4) % text.length) % 8), 0.09, {
@@ -136,6 +137,7 @@ export function useAnomalyScene() {
    * `talk` : petite voix bougonne ; `murmur` : souffle grave qui résonne.
    */
   function speak(text: string, seconds: number, pitch: number, mood: 'talk' | 'murmur' = 'talk') {
+    score.duck(seconds)
     const times = speechTimes(text, seconds)
     ;[...text].forEach((char, i) => {
       if (!/[\p{L}\d]/u.test(char))
