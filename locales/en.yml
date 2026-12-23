@@ -10930,6 +10930,12 @@ data:
         bagarre: 'Closing-time brawl: win {n} fights'
     saint-valentin:
       name: Valentine's Day
+      quests:
+        shlinder: 'Shlinder overheating: judge {n} profiles at the cybercafé'
+        foudre: 'Love at first sight: catch {n} Shlagémons'
+        canape: "Date night: finish {n} session on Caillou's couch"
+        fruits: 'Fruits of love: hatch {n} eggs'
+        plan: 'Dodgy setup: arrange {n} hook-up at the breeding farm'
   combos:
     cuckDrunk:
       name: The drunk cuckold
