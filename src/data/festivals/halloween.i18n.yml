@@ -1,4 +1,16 @@
 fr:
   name: Halloween
+  quests:
+    porte: 'Porte-à-porte dans le HLM hanté : gagner {n} combats'
+    bonbons: 'Bonbons trouvés dans la cage d’escalier : capturer {n} Shlagémons'
+    citrouilles: 'Des citrouilles qui gigotent : faire éclore {n} œufs'
+    zombies: 'Le costume de zombie sans costume : épuiser {n} Shlagémons'
+    butin: 'Vider le sac poubelle du butin : ouvrir {n} boîtes'
 en:
   name: Halloween
+  quests:
+    porte: 'Trick or treat in the haunted tower block: win {n} fights'
+    bonbons: 'Sweets found in the stairwell: catch {n} Shlagémon'
+    citrouilles: 'Wriggling pumpkins: hatch {n} eggs'
+    zombies: 'Zombie costume, no costume needed: exhaust {n} Shlagémon'
+    butin: 'Empty the bin bag of loot: open {n} boxes'

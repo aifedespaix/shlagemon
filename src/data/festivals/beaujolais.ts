@@ -14,4 +14,27 @@ export const beaujolais: Festival = {
   },
   icon: 'i-mdi:glass-wine',
   accent: '#8e1538',
+  bonus: { dollars: 1.4 },
+  quests: [
+    {
+      id: 'tournees',
+      stat: 'round',
+      min: 4,
+      box: 'rare',
+    },
+    {
+      id: 'belote',
+      stat: 'bjhand',
+      min: 5,
+      box: 'normal',
+    },
+    {
+      id: 'comptoir',
+      stat: 'wins',
+      min: 120,
+      box: 'normal',
+    },
+  ],
+  chest: { tier: 'rare' },
+  decor: () => import('~/components/festival/decor/Beaujolais.vue').then(m => m.default),
 }

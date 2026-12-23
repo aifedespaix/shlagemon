@@ -10964,6 +10964,10 @@ data:
   festivals:
     beaujolais:
       name: Beaujolais nouveau
+      quests:
+        tournees: 'Box wine is open: buy {n} rounds at the cybercafé'
+        belote: 'Sticky cards: play {n} hands of blackjack'
+        comptoir: 'Mean drunk: win {n} fights'
     ete:
       name: Summer at Shlag Beach
       quests:
@@ -10985,6 +10989,12 @@ data:
         tapage: 'Noise complaint: win {n} fights'
     halloween:
       name: Halloween
+      quests:
+        porte: 'Trick or treat in the haunted tower block: win {n} fights'
+        bonbons: 'Sweets found in the stairwell: catch {n} Shlagémon'
+        citrouilles: 'Wriggling pumpkins: hatch {n} eggs'
+        zombies: 'Zombie costume, no costume needed: exhaust {n} Shlagémon'
+        butin: 'Empty the bin bag of loot: open {n} boxes'
     noel:
       name: Christmas in the hood
       quests:
