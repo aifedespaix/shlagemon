@@ -54,7 +54,12 @@ jobs:
         run: |
           task=assembleDebug
           if [ -n "$ANDROID_KEYSTORE_PATH" ]; then task=assembleRelease; fi
-          ./gradlew "$task" --no-daemon
+          # Maven Central limite parfois les machines de GitHub (erreur 429) : on réessaie.
+          for try in 1 2 3 4; do
+            ./gradlew "$task" --no-daemon && break
+            if [ "$try" = 4 ]; then exit 1; fi
+            sleep $((try * 60))
+          done
           cp app/build/outputs/apk/*/*.apk "$GITHUB_WORKSPACE/shlagemon.apk"
           ls -lh "$GITHUB_WORKSPACE/shlagemon.apk"
       - name: Publication
