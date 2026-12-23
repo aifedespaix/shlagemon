@@ -10897,7 +10897,11 @@ data:
     rentree:
       name: La rentrée
     saint-patrick:
-      name: Saint-Patrick
+      name: Saint-Patrick au comptoir
+      quests:
+        tournees: 'Tournée générale : payer {n} tournées au cyber'
+        tapis: 'Tapis vert : jouer {n} mains de blackjack'
+        bagarre: 'Bagarre de fermeture : gagner {n} combats'
     saint-valentin:
       name: Saint-Valentin
   combos:

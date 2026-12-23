@@ -563,6 +563,7 @@ declare global {
   const useWindowFocus: typeof import('@vueuse/core').useWindowFocus
   const useWindowScroll: typeof import('@vueuse/core').useWindowScroll
   const useWindowSize: typeof import('@vueuse/core').useWindowSize
+  const useWorkbenchStore: typeof import('./stores/workbench').useWorkbenchStore
   const useWornItems: typeof import('./composables/useWornItems').useWornItems
   const useZoneAccess: typeof import('./stores/zoneAccess').useZoneAccess
   const useZoneCompletion: typeof import('./composables/useZoneCompletion').useZoneCompletion
@@ -810,6 +811,9 @@ declare global {
   // @ts-ignore
   export type { VillageExitGuard } from './stores/villageExit'
   import('./stores/villageExit')
+  // @ts-ignore
+  export type { CraftOutcome } from './stores/workbench'
+  import('./stores/workbench')
   // @ts-ignore
   export type { TravelMapApi } from './stores/zoneTravel'
   import('./stores/zoneTravel')
@@ -1374,6 +1378,7 @@ declare module 'vue' {
     readonly useWindowFocus: UnwrapRef<typeof import('@vueuse/core')['useWindowFocus']>
     readonly useWindowScroll: UnwrapRef<typeof import('@vueuse/core')['useWindowScroll']>
     readonly useWindowSize: UnwrapRef<typeof import('@vueuse/core')['useWindowSize']>
+    readonly useWorkbenchStore: UnwrapRef<typeof import('./stores/workbench')['useWorkbenchStore']>
     readonly useWornItems: UnwrapRef<typeof import('./composables/useWornItems')['useWornItems']>
     readonly useZoneAccess: UnwrapRef<typeof import('./stores/zoneAccess')['useZoneAccess']>
     readonly useZoneCompletion: UnwrapRef<typeof import('./composables/useZoneCompletion')['useZoneCompletion']>

@@ -786,6 +786,8 @@ export const useAchievementsStore = defineStore('achievements', () => {
         break
       case 'bar-round':
         counters.barRounds += 1
+        // Compteur lu par les quêtes de fête.
+        tally('round')
         break
       case 'bar-all-gossips':
         unlock('bar-all-gossips')

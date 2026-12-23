@@ -1,4 +1,12 @@
 fr:
-  name: Saint-Patrick
+  name: Saint-Patrick au comptoir
+  quests:
+    tournees: 'Tournée générale : payer {n} tournées au cyber'
+    tapis: 'Tapis vert : jouer {n} mains de blackjack'
+    bagarre: 'Bagarre de fermeture : gagner {n} combats'
 en:
-  name: "St Patrick's Day"
+  name: St Patrick's at the bar
+  quests:
+    tournees: 'Drinks all round: buy {n} rounds at the cybercafé'
+    tapis: 'Green felt: play {n} hands of blackjack'
+    bagarre: 'Closing-time brawl: win {n} fights'

@@ -10897,7 +10897,11 @@ data:
     rentree:
       name: Back to school
     saint-patrick:
-      name: St Patrick's Day
+      name: St Patrick's at the bar
+      quests:
+        tournees: 'Drinks all round: buy {n} rounds at the cybercafé'
+        tapis: 'Green felt: play {n} hands of blackjack'
+        bagarre: 'Closing-time brawl: win {n} fights'
     saint-valentin:
       name: Valentine's Day
   combos:

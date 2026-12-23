@@ -14,7 +14,7 @@ Déjà branché, rien à refaire : bandeau en tête du journal des quêtes, comp
 récompenses en loot boxes (`box` par quête, `chest` quand tout est réclamé), bonus `dollars`, `xp`, `shiny`
 en combat sauvage, sauvegarde.
 
-- `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`hatch`, `breed`, `dojo`, `couch`,
+- `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`round`, `hatch`, `breed`, `dojo`, `couch`,
   `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`). Un autre geste demande d'ajouter
   un `notifyAchievement({ type: 'tally', key })` là où il se fait.
 - `kings` ne monte plus une fois tous les rois battus : ne pas en faire une quête obligatoire.
@@ -88,7 +88,7 @@ en combat sauvage, sauvegarde.
 
 - **Thème** : tournée générale au bar, tout est vert, personne ne marche droit.
 - **Bonus** : `dollars: 1.25, shiny: 1.5`.
-- **Quêtes** : tournées au bar (ajouter un `tally` `round`) ; 10 `bjhand` (normale) ; 150 `wins` (normale).
+- **Quêtes** : tournées au bar (`tally` `round`) ; 10 `bjhand` (normale) ; 150 `wins` (normale).
 - **Coffre « Chaudron du PMU »** : boîte épique.
 - **Décor** : trèfles discrets, liseré vert.
 
