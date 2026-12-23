@@ -118,6 +118,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
       notifyAchievement({ type: 'rest-start', id })
     // L'arc d'Ondéjeune ne compte que les siestes faites à l'auberge.
     useQuestsStore().note('rest')
+    useStatsStore().recordRest()
     startRest(mon, Date.now())
     dex.setBusy(id, true)
     now.value = Date.now()

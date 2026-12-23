@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { lootTiers } from '~/data/lootbox/tiers'
 import { dayKey } from '~/utils/dayKey'
 import { formatPlaytime } from '~/utils/dexStats'
 import { lastDays } from '~/utils/statsLog'
@@ -6,6 +7,7 @@ import { lastDays } from '~/utils/statsLog'
 const { t } = useI18n()
 const dex = useShlagedexStore()
 const stats = useStatsStore()
+const quests = useQuestsStore()
 const playtime = usePlaytimeStore()
 const calendar = useLoginCalendarStore()
 const achievements = useAchievementsStore()
@@ -75,6 +77,30 @@ const boards = computed(() => [
   },
 ])
 
+const travel = computed(() => [
+  line('quests', fmt(Object.keys(quests.done).length)),
+  line('claimed', fmt(Object.keys(quests.claimed).length)),
+  line('trips', fmt(stats.trips)),
+  line('rests', fmt(stats.rests)),
+])
+
+const loot = computed(() => Object.keys(lootTiers).flatMap((tier) => {
+  const n = stats.boxes[tier] ?? 0
+  return n
+    ? [
+        {
+          label: t(`components.lootbox.tier.${tier}`),
+          value: n,
+          text: fmt(n),
+        },
+      ]
+    : []
+}))
+const lootTotals = computed(() => [
+  line('opened', tally('box')),
+  line('items', fmt(stats.boxItems)),
+])
+
 const hours = computed(() => stats.hours.map((sec, h) => ({ value: sec, tip: `${h} h : ${formatPlaytime(sec)}` })))
 
 const calendarDays = computed(() => {
@@ -93,6 +119,16 @@ const calendarDays = computed(() => {
   <div class="flex flex-col gap-2.5">
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       <StatsTile v-for="tile in tiles" :key="tile.label" v-bind="tile" />
+    </div>
+    <StatsZones />
+    <div class="grid gap-2.5 md:grid-cols-2">
+      <StatsCard :title="t(`${k}.journey`)">
+        <StatsLines :rows="travel" />
+      </StatsCard>
+      <StatsCard :title="t(`${k}.loot`)">
+        <StatsBars :rows="loot" />
+        <StatsLines :rows="lootTotals" class="mt-1.5" />
+      </StatsCard>
     </div>
     <StatsCard :title="t(`${k}.hours`)">
       <StatsColumns :items="hours" :axis="['0 h', '6 h', '12 h', '18 h', '23 h']" />

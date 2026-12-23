@@ -5738,6 +5738,14 @@ components:
       hours: Your playing hours
       month: Last 30 days
       monthNote: darker = played more
+      journey: Quests and travel
+      quests: Quests completed
+      claimed: Quest rewards claimed
+      trips: Zone changes
+      rests: Nights at the inn
+      loot: Loot boxes
+      opened: Boxes opened
+      items: Items out of boxes
     Battles:
       ratio: Wins and losses
       rate: '{n}% wins'
@@ -5766,6 +5774,7 @@ components:
       zones: Wins per zone
       luck: Your luck
       luckNote: catches made − expected
+      perCatch: Balls per catch
     Collection:
       species: species in the Shlagedex
       before: Completed before statistics existed
@@ -5815,6 +5824,7 @@ components:
       lvl: lv. {n}
       forgotten: The forgotten ones
       forgottenNote: '{n} never fought'
+      victims: Your favourite victims
     Leisure:
       minigames: Mini-games won
       pcWins: PC games won
@@ -5841,6 +5851,14 @@ components:
       boxes: Loot boxes opened
       jackpots: Jackpots
       trash: Files binned
+      games: Time per mini-game
+      gamesNote: time · wins
+      played: '{time} · {n} won'
+      space: Space lab
+      asteroids: Asteroids hit
+      combo: Best combo
+      waves: Waves repelled
+      legendaries: Legendaries met
     Money:
       earned: Earned
       spent: Spent
@@ -5917,6 +5935,13 @@ components:
       bestSale: Best stock trade
       drought: Most awaited shiny (fights)
       buddy: Faithful companion
+    Zones:
+      title: Your zones
+      note: time spent
+      species: '{n}/{total} species'
+      wins: '{n} win(s)'
+      more: See all {n} zones
+      less: Show less
   header:
     BallButton:
       label: 'Change ball. In hand: {ball}, {n} in stock'

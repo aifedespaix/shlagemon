@@ -110,10 +110,22 @@ const outcomes = computed(() => [
   },
 ])
 
+const perCatch = computed(() => {
+  const all = Object.values(stats.balls)
+  const caught = all.reduce((n, b) => n + (b?.caught ?? 0), 0)
+  return caught
+    ? (all.reduce((n, b) => n + (b?.thrown ?? 0), 0) / caught).toFixed(1)
+    : '–'
+})
+
 const ballTotals = computed(() => [
   {
     label: t(`${k}.thrown`),
     value: fmt(Object.values(stats.balls).reduce((n, b) => n + (b?.thrown ?? 0), 0)),
+  },
+  {
+    label: t(`${k}.perCatch`),
+    value: perCatch.value,
   },
   {
     label: t(`${k}.misses`),

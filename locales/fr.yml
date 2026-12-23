@@ -5745,6 +5745,14 @@ components:
       hours: Tes heures de jeu
       month: 30 derniers jours
       monthNote: plus foncé = plus joué
+      journey: Quêtes et voyages
+      quests: Quêtes accomplies
+      claimed: Récompenses de quêtes prises
+      trips: Changements de zone
+      rests: Nuits à l'auberge
+      loot: Loot boxes
+      opened: Boîtes ouvertes
+      items: Objets sortis des boîtes
     Battles:
       ratio: Victoires et défaites
       rate: '{n} % de victoires'
@@ -5773,6 +5781,7 @@ components:
       zones: Victoires par zone
       luck: Ta chance
       luckNote: captures réussies − attendues
+      perCatch: Balls par capture
     Collection:
       species: espèces dans le Shlagédex
       before: Complété avant l'arrivée des statistiques
@@ -5822,6 +5831,7 @@ components:
       lvl: niv. {n}
       forgotten: Les oubliés
       forgottenNote: '{n} sans un combat'
+      victims: Tes victimes préférées
     Leisure:
       minigames: Mini-jeux gagnés
       pcWins: Parties de PC gagnées
@@ -5848,6 +5858,14 @@ components:
       boxes: Loot boxes ouvertes
       jackpots: Jackpots
       trash: Fichiers jetés
+      games: Temps par mini-jeu
+      gamesNote: temps · victoires
+      played: '{time} · {n} gagnée(s)'
+      space: Labo spatial
+      asteroids: Astéroïdes touchés
+      combo: Meilleur combo
+      waves: Vagues repoussées
+      legendaries: Légendaires rencontrés
     Money:
       earned: Gagné
       spent: Dépensé
@@ -5924,6 +5942,13 @@ components:
       bestSale: Meilleur coup en bourse
       drought: Shiny le plus désiré (combats)
       buddy: Fidèle compagnon
+    Zones:
+      title: Tes zones
+      note: temps passé
+      species: '{n}/{total} espèces'
+      wins: '{n} victoire(s)'
+      more: Voir les {n} zones
+      less: Réduire
   header:
     BallButton:
       label: 'Changer de ball. En main : {ball}, {n} en réserve'

@@ -38,6 +38,12 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const sfx = usePcSfx()
+const stats = useStatsStore()
+// Temps passé sur le jeu, tant que l'onglet est affiché.
+useIntervalFn(() => {
+  if (!document.hidden)
+    stats.recordGame(`pc:${props.game}`, 5)
+}, 5000)
 const windowCtl = inject<{ close: () => void } | null>('pcWindow', null)
 
 const seen = useLocalStorage<Record<string, boolean>>('shlagemon-pc-help', {})

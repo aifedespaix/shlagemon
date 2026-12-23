@@ -9,16 +9,28 @@ export const useMiniGameStore = defineStore('miniGame', () => {
   /** Victories by village, for the progress block of each village. */
   const winsByZone = ref<Record<string, number>>({})
 
+  /** Début de la manche en cours, pour le temps passé par jeu. */
+  let startedAt = 0
+
+  function clock(result?: 'win' | 'lose' | 'draw') {
+    if (startedAt && currentId.value)
+      useStatsStore().recordGame(currentId.value, (Date.now() - startedAt) / 1000, result)
+    startedAt = 0
+  }
+
   function select(id: MiniGameId) {
+    clock()
     currentId.value = id
     phase.value = 'intro'
   }
 
   function play() {
+    startedAt = Date.now()
     phase.value = 'game'
   }
 
   function finish(result: 'win' | 'lose' | 'draw') {
+    clock(result)
     const def = currentId.value
       ? getMiniGame(currentId.value)
       : undefined
@@ -43,6 +55,7 @@ export const useMiniGameStore = defineStore('miniGame', () => {
   }
 
   function quit() {
+    clock()
     currentId.value = null
     phase.value = 'intro'
   }

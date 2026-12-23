@@ -10,7 +10,14 @@ fr:
   charged: Jours facturés
   unsubscribe: Tentatives de résiliation
   playlists: Playlists
-  pcGames: Jeux des PC
+  games: Temps par mini-jeu
+  gamesNote: temps · victoires
+  played: '{time} · {n} gagnée(s)'
+  space: Labo spatial
+  asteroids: Astéroïdes touchés
+  combo: Meilleur combo
+  waves: Vagues repoussées
+  legendaries: Légendaires rencontrés
   gallery: Ta galerie
   noDrawing: Rien encore. Paint t'attend sur les PC.
   trades: Trocs
@@ -21,7 +28,6 @@ fr:
   rounds: Tournées au bar
   drunk: Temps bourré
   minutes: '{n} min'
-  boxes: Loot boxes ouvertes
   jackpots: Jackpots
   trash: Fichiers jetés
 en:
@@ -36,7 +42,14 @@ en:
   charged: Days charged
   unsubscribe: Unsubscribe attempts
   playlists: Playlists
-  pcGames: PC games
+  games: Time per mini-game
+  gamesNote: time · wins
+  played: '{time} · {n} won'
+  space: Space lab
+  asteroids: Asteroids hit
+  combo: Best combo
+  waves: Waves repelled
+  legendaries: Legendaries met
   gallery: Your gallery
   noDrawing: Nothing yet. Paint is waiting on the PCs.
   trades: Swaps
@@ -47,6 +60,5 @@ en:
   rounds: Bar rounds
   drunk: Time spent drunk
   minutes: '{n} min'
-  boxes: Loot boxes opened
   jackpots: Jackpots
   trash: Files binned

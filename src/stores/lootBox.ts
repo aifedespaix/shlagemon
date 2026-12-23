@@ -182,6 +182,9 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     pending.value.splice(index, 1)
     pity.value = result.pity
     lastOpening.value = { tier: box.tier, gifts: result.gifts }
+    useStatsStore().recordBox(box.tier, result.gifts.reduce((n, g) => n + (g.kind === 'item'
+      ? g.qty
+      : 0), 0))
     notifyAchievement({ type: 'tally', key: 'box' })
     if (box.tier === 'legendary')
       notifyAchievement({ type: 'tally', key: 'legendbox' })
