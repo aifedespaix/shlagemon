@@ -2187,6 +2187,8 @@ components:
       title: La Palombière
       intro: "Éric Zemmerde, historien. Les bois sont remplacés : des jeunes dans les herbes, les anciens poussés dehors. Je vais les trier par niveau. Toi tu travailles, moi j'ai un livre à finir."
       introAgain: Encore toi ? Le tri n'avance pas. J'y vois un complot, et tu en es.
+      step: Épreuve {n} sur {total}
+      duel: Préparer le duel
       cta: Ouvrir le carnet de tri
       progress: '{n} appeaux trouvés sur {total}'
       levels: Sauvages de niveau {min} à {max}
@@ -2199,8 +2201,6 @@ components:
       openCase: Mon étui
       waitAnomaly: Zemmerde ne trie que ce qui existe. Atteins d'abord cette tranche de niveaux.
       done: Les dix sont là. L'Appeau de l'espace est dans ton étui.
-      step: Épreuve {n} sur {total}
-      duel: Préparer le duel
   settings:
     AccessibilityTab:
       autoHide:
@@ -6285,7 +6285,7 @@ components:
       anonymous: Sans nom
       shelf: Étagère à trophées
       empty: L’étagère est vide. Les succès viendront la remplir.
-      need: '{n} succès'
+      need: '{have}/{n} succès'
       secret: Secret
       frame: Cadre
       wall: Papier peint
@@ -6320,21 +6320,91 @@ components:
         crown: Couronne
         toilet: Trône
       titleGroup: Titre
+      tabs:
+        title: Titre
+        frame: Cadre
+        wall: Mur
+        decor: Objets
+      missing: '{choice} : encore {n} succès.'
+      missingSecret: Un succès bien caché ouvre ça.
+    Scene:
+      choose: Choisis ton nom
+      nameLabel: Ton nom
+      rename: Changer ton nom ({name})
+      save: Valider le nom
+      shelf: Étagère à trophées
+      empty: Tes succès viendront remplir l’étagère.
+  workbench:
+    Melt:
+      potions: Trois pareilles, un cran au-dessus
+      rings: Monter un anneau
+      melt: Fondre
+      upgrade: Forger
+      all: Fondre {qty} fois en {item}
+      tooPoor: pas assez de thunes
+      worn: 'porté : retire-le d’abord'
+      empty: Rien à fondre. Reviens avec {n} potions identiques.
+    Modal:
+      title: L’Établi
+      open: L’Établi
+      riddle: Énigme {n}
+      solved: Résolue
+      barTip: Les piliers de bar lâchent parfois un indice.
+      tabs:
+        riddles: Énigmes
+        melt: Fondre
+      groups:
+        gear: Matos
+        cocktail: Cocktails
+    Outcome:
+      crafted: 'Trouvé : {item} !'
+      fused: 'Fondu : {qty} × {item}.'
+      owned: 'Bonne recette, mais tu as déjà ça : {item}.'
+      short: 'Bonne recette : {item}. Reste à réunir les potions.'
+      broke: 'Pas assez de thunes pour : {item}.'
+      top: Au-dessus de l’hyper, il n’y a rien.
+      mush: Raté. Les trois potions y passent, il te reste un pot de Bouillie.
+      identical: Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».
+      empty: Il te manque des potions.
+    RiddleModal:
+      slot: Emplacement vide
+      remove: Retirer {item}
+      try: Valider mon mélange
+      place: 'Potions à poser : {n}'
+      craft: Fabriquer
+      missing: Pas assez de potions
+      owned: Déjà à toi
+      noPotion: Aucune potion à bricoler.
+      tiers:
+        normal: Base
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+        bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
+        pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
+        merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+        cocktail-jaja: Deux colères et une leçon. Du vin de table, sans grade.
+        cocktail-grog: La carapace en double, et un truc chaud pour la santé.
+        cocktail-diabolo: Draguer deux fois, prendre des notes.
+        cocktail-peche: Deux baffes données, une garde levée.
+    BuyButton:
+      label: Aller en acheter
   appeau:
     CaseModal:
       title: Étui à appeaux
       help: Un seul sifflet à la fois, sur les sauvages. Chacun vaincu use une charge ; {wins} victoires sans sifflet en rendent une.
       grand: Appeau de l'espace
+      charges: '{n}/{max} charges'
+      empty: Vide
       dial: Molette des niveaux
       mine: Comme mon Shlagémon (niv. {n})
       levels: Niveaux {min} à {max}
       active: Actif
       use: Utiliser
       quest: Quête ›
-      putAway: Ranger (niveaux de la zone)
       locked: Zone fermée
-      charges: '{n}/{max} charges'
-      empty: Vide
+      putAway: Ranger (niveaux de la zone)
     Contest:
       title: Concours d'appeau
       round: Manche {n} / {total}
@@ -6920,6 +6990,27 @@ data:
       name: Concentré d'Expérience ×2 à vie
       description: Double l'expérience gagnée, définitivement.
       details: 'Expérience ×2 à vie. Le délai de mise en service est de 24 heures. Valeur réelle : aucune expérience gagnée pendant 24 heures.'
+    cocktails:
+      jaja:
+        name: Jaja du bourrin
+        description: Attaque et XP, +25 %.
+        details: Augmente l’attaque et les gains d’XP de 25 % pendant dix minutes. Goût bouchon.
+      grog:
+        name: Grog de la tortue
+        description: Défense et PV, +25 %.
+        details: Augmente la défense et les PV de 25 % pendant dix minutes. Servi tiède.
+      diabolo:
+        name: Diabolo racoleur
+        description: Capture et XP, +25 %.
+        details: Augmente la capture et les gains d’XP de 25 % pendant dix minutes. Colle aux doigts.
+      peche:
+        name: Pêche dans la gueule
+        description: Attaque et défense, +25 %.
+        details: Augmente l’attaque et la défense de 25 % pendant dix minutes. Cul sec, sans question.
+      bouillie:
+        name: Bouillie
+        description: Un mélange raté. Bois, on ne sait jamais.
+        details: Un effet au hasard, du bon coup de fouet à la honte pure.
     appeauCase:
       name: Étui à appeaux
       description: Choisis le sifflet qui fixe le niveau des sauvages.
@@ -8612,6 +8703,16 @@ data:
         line1: Deux verres, une potion d'attaque, et un Shlagémon Feu ou Poison. J'ai appelé ça le cocktail. Le juge a appelé ça autrement.
       mix-crown:
         line1: "Quatre verres et le Croak King : tout brille. Des shiny partout. Le médecin dit que c'est le foie, moi je dis que c'est la France d'avant."
+      craft-jaja:
+        line1: "Entre nous, mon petit : deux potions d'attaque et une d'expérience sur l'Établi, ça donne un jaja. Ma femme en a douze hectares. Enfin, ma femme."
+      craft-grog:
+        line1: "Je n'ai rien contre les tortues ! Deux potions de défense, une de vitalité : un grog. C'est du bon sens. On n'a même plus le droit de boire chaud."
+      craft-diabolo:
+        line1: Viens là ! Deux potions de capture, une d'expérience, et tu obtiens un diabolo qui attrape tout. C'est affectueux, comme boisson.
+      craft-peche:
+        line1: "Je l'ai démontré dans mon tome 9 : deux potions d'attaque, une de défense, et vous avez la Pêche dans la gueule. C'est un fait. Ne me remerciez pas."
+      craft-mush:
+        line1: Un mélange raté n'est pas une perte, c'est un redressement. Il vous reste un pot de Bouillie. On m'en a offert plusieurs.
   pc:
     mails:
       welcome:
@@ -8700,11 +8801,6 @@ data:
         body1: "Dugenou et Fils, négociants depuis 1730. Spécialité : le commerce triangulaire. Aujourd'hui, nous disons « logistique »."
         body2: Votre colis part de Veaux-du-Gland, passe par la Bulgarie, les Pays-Bas, puis revient. Un triangle, c'est rentable depuis le XVIIe siècle. Seul le vocabulaire a changé.
         body3: Nous remercions notre clientèle de ne poser aucune question. Nous n'en posons pas non plus, sur la cargaison. C'est une tradition familiale.
-      willy-appeau:
-        subject: Le mode d'emploi de ton sifflet
-        body1: J'ai rangé le mode d'emploi sur le PC du cyber pour qu'on me le vole pas. Personne n'y lit rien.
-        body2: Regarde dans les fichiers oubliés par les clients. Il s'appelle mode_emploi_appeau.txt.
-        body3: Le mot de passe est caché dedans. Lis-le comme je lis les panneaux, juste le début.
       zemmerde-appeau:
         subject: Le mode d'emploi de ton sifflet
         body1: J'ai rangé le mode d'emploi sur le PC du cyber. Personne n'y lit rien, c'est plus sûr que mes livres.
@@ -12263,8 +12359,6 @@ data:
   appeaux:
     morveux:
       name: Appeau à Morveux
-      quest: Gagner 3 morpions contre Sachatte.
-      hint: Mini-jeu du Village Boule.
       steps:
         '1': 3 morpions gagnés au Village Boule.
         '2': Une sieste sur le canapé.
@@ -12274,8 +12368,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     boutonneux:
       name: Appeau à Boutonneux
-      quest: Couler la flotte adverse. Le sifflet était à bord.
-      hint: Bataille navale, au village du casino.
       steps:
         '1': Une bataille navale gagnée.
         '2': Un combat d'arène gagné.
@@ -12285,8 +12377,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     crevards:
       name: Appeau à Crevards
-      quest: Gagner 5 mains au blackjack. Willy a mis le sifflet au clou.
-      hint: Casino, table de blackjack.
       steps:
         '1': Un taquin résolu.
         '2': 10 mains gagnées au blackjack.
@@ -12296,8 +12386,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     tocards:
       name: Appeau à Tocards
-      quest: Retrouver le mode d'emploi oublié sur le PC, puis donner le mot de passe à Willy.
-      hint: PC du cybercafé, le mail puis les fichiers oubliés.
       steps:
         '1': Un puissance 4 gagné.
         '2': Un élevage lancé à la pension.
@@ -12307,8 +12395,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     beaufs:
       name: Appeau à Beaufs
-      quest: Gagner le concours d'appeau.
-      hint: Ici même, à la Palombière.
       steps:
         '1': Un ShlagMind trouvé à Clito Land.
         '2': 2 entraînements finis au dojo.
@@ -12318,8 +12404,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     lourdauds:
       name: Appeau à Lourdauds
-      quest: Gagner 3 vagues d'astéroïdes pour tailler une anche dans une météorite.
-      hint: Laboratoire, dans l'espace.
       steps:
         '1': 5 vagues d'astéroïdes repoussées au labo.
         '2': 3 expéditions menées au labo.
@@ -12329,8 +12413,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     relous:
       name: Appeau à Relous
-      quest: Faire éclore 5 œufs avec l'appeau sous la poule.
-      hint: Poulailler.
       steps:
         '1': 3 Shlagémons chromatiques capturés.
         '2': 10 œufs éclos.
@@ -12340,8 +12422,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     cassos:
       name: Appeau à Cassos
-      quest: Finir un entraînement au dojo et gagner un combat d'arène.
-      hint: Dojo, puis n'importe quelle arène.
       steps:
         '1': 10 victoires contre des rois ou des reines.
         '2': Un défi d'arène réussi.
@@ -12351,8 +12431,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     nervis:
       name: Appeau à Nervis
-      quest: Le racheter au marché noir en payant en Shlagémons.
-      hint: Slip Road, sur le PC du cybercafé.
       steps:
         '1': 3 trocs sur Slip Road.
         '2': 10 tournées au bar.
@@ -12362,8 +12440,6 @@ data:
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
     apocalypse:
       name: Appeau à Fin du Monde
-      quest: Repousser 3 attaques surprises d'affilée.
-      hint: Elles tombent en zone sauvage. Fuir ou perdre remet la série à zéro.
       steps:
         '1': 3 attaques surprises repoussées d'affilée.
         '2': 3 victoires d'arène pendant l'anomalie.
@@ -12991,10 +13067,10 @@ stores:
       craft:
         '1':
           t: Bricoleur du dimanche
-          d: Fabriquer un objet à l'Établi.
+          d: Résoudre une énigme de l'Établi.
         '4':
           t: Atelier clandestin
-          d: Fabriquer 4 objets à l'Établi.
+          d: Résoudre 4 énigmes de l'Établi.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !
@@ -13007,6 +13083,12 @@ stores:
     toast:
       item: Tu obtiens {qty} {item} ({category}) !
     potionPausedArena: 'Les potions sont en pause en arène : garde-la pour plus tard.'
+    bouillie:
+      boost: 'La Bouillie passe : {stat} +{percent} %.'
+      heal: 'La Bouillie retape : +{percent} % de PV.'
+      nothing1: Tu bois. Il ne se passe rien, à part l’odeur.
+      nothing2: Ton Shlagémon te regarde. Puis recrache sur tes pompes.
+      nothing3: C’était de l’eau de vaisselle. Tu as payé pour ça.
   shlagedex:
     rarityReached: '{name} atteint la rareté {rarity} !'
     evolved: '{name} a évolué !'

@@ -2180,6 +2180,8 @@ components:
       title: Hunting hide
       intro: 'Éric Zemmerde, historian. The woods are being replaced: young ones in the grass, the old ones pushed out. I shall sort them by level. You will do the work, I have a book to finish.'
       introAgain: You again? The sorting does not progress. I see a plot, and you are on it.
+      step: Trial {n} of {total}
+      duel: Prepare the duel
       cta: Open the sorting log
       progress: '{n} of {total} calls found'
       levels: Wild Shlagémons of levels {min} to {max}
@@ -2192,8 +2194,6 @@ components:
       openCase: My case
       waitAnomaly: Zemmerde only sorts what exists. Reach this band first.
       done: All ten found. The Space Call is in your case.
-      step: Trial {n} of {total}
-      duel: Prepare the duel
   settings:
     AccessibilityTab:
       autoHide:
@@ -6280,7 +6280,7 @@ components:
       anonymous: Nameless
       shelf: Trophy shelf
       empty: The shelf is empty. Achievements will fill it.
-      need: '{n} achievements'
+      need: '{have}/{n} achievements'
       secret: Secret
       frame: Frame
       wall: Wallpaper
@@ -6315,21 +6315,91 @@ components:
         crown: Crown
         toilet: Throne
       titleGroup: Title
+      tabs:
+        title: Title
+        frame: Frame
+        wall: Wall
+        decor: Stuff
+      missing: '{choice}: {n} more achievements.'
+      missingSecret: A well-hidden achievement unlocks this.
+    Scene:
+      choose: Pick your name
+      nameLabel: Your name
+      rename: Change your name ({name})
+      save: Save the name
+      shelf: Trophy shelf
+      empty: Your achievements will fill the shelf.
+  workbench:
+    Melt:
+      potions: Three of a kind, one grade up
+      rings: Upgrade a ring
+      melt: Melt
+      upgrade: Forge
+      all: Melt {qty} times into {item}
+      tooPoor: too broke
+      worn: 'worn: take it off first'
+      empty: Nothing to melt. Come back with {n} identical potions.
+    Modal:
+      title: The Workbench
+      open: The Workbench
+      riddle: Riddle {n}
+      solved: Solved
+      barTip: Bar regulars sometimes blurt out a clue.
+      tabs:
+        riddles: Riddles
+        melt: Melt
+      groups:
+        gear: Gear
+        cocktail: Cocktails
+    Outcome:
+      crafted: 'Nailed it: {item}!'
+      fused: 'Melted: {qty} × {item}.'
+      owned: 'Right recipe, but you already have it: {item}.'
+      short: 'Right recipe: {item}. Now get enough potions.'
+      broke: Not enough cash for {item}.
+      top: There is nothing above hyper.
+      mush: Wrong. All three are gone, you are left with a jar of Gunk.
+      identical: Three of a kind is no recipe. That goes in “Melt”.
+      empty: You are short of potions.
+    RiddleModal:
+      slot: Empty slot
+      remove: Remove {item}
+      try: Submit my mix
+      place: 'Potions still to place: {n}'
+      craft: Craft
+      missing: Not enough potions
+      owned: Already yours
+      noPotion: No potion to tinker with.
+      tiers:
+        normal: Plain
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
+        cocktail-jaja: Two angers and a lesson. House wine, no grade.
+        cocktail-grog: The shell twice over, and a hot drink for your health.
+        cocktail-diabolo: Hit on two people, take notes.
+        cocktail-peche: Two slaps given, one guard raised.
+    BuyButton:
+      label: Go buy some
   appeau:
     CaseModal:
       title: Decoy call case
       help: One whistle at a time, on wild Shlagémons. Each one defeated uses a charge; {wins} wins without a whistle give one back.
       grand: Space Call
+      charges: '{n}/{max} charges'
+      empty: Empty
       dial: Level dial
       mine: Same as my Shlagémon (lv. {n})
       levels: Levels {min} to {max}
       active: Active
       use: Use
       quest: Quest ›
-      putAway: Put it away (zone levels)
       locked: Zone closed
-      charges: '{n}/{max} charges'
-      empty: Empty
+      putAway: Put it away (zone levels)
     Contest:
       title: Decoy call contest
       round: Round {n} / {total}
@@ -6915,6 +6985,27 @@ data:
       name: Experience Concentrate x2 for life
       description: Doubles the experience gained, forever.
       details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
+    cocktails:
+      jaja:
+        name: Brawler's Plonk
+        description: Attack and XP, +25 %.
+        details: Boosts attack and XP gains by 25 % for ten minutes. Tastes of cork.
+      grog:
+        name: Tortoise Grog
+        description: Defense and HP, +25 %.
+        details: Boosts defense and HP by 25 % for ten minutes. Served lukewarm.
+      diabolo:
+        name: Pick-up Spritzer
+        description: Capture and XP, +25 %.
+        details: Boosts capture chance and XP gains by 25 % for ten minutes. Sticks to the fingers.
+      peche:
+        name: Punch in the Mouth
+        description: Attack and defense, +25 %.
+        details: Boosts attack and defense by 25 % for ten minutes. One shot, no questions.
+      bouillie:
+        name: Gunk
+        description: A failed mix. Drink it, you never know.
+        details: A random effect, from a nice boost to pure shame.
     appeauCase:
       name: Decoy call case
       description: Pick the whistle that sets the level of wild Shlagémons.
@@ -8614,6 +8705,16 @@ data:
         line1: Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.
       mix-crown:
         line1: 'Four drinks and the Croak King: everything shines. Shinies everywhere. The doctor says it is my liver, I say it is the France of old.'
+      craft-jaja:
+        line1: 'Between you and me, kid: two attack potions and one experience potion on the Workbench make plonk. My wife owns thirty acres of it. Well, my wife.'
+      craft-grog:
+        line1: "I have nothing against tortoises! Two defense potions, one vitality potion: grog. Common sense. You can't even drink it hot anymore."
+      craft-diabolo:
+        line1: Come here! Two capture potions, one experience potion, and you get a spritzer that catches anything. It's an affectionate drink.
+      craft-peche:
+        line1: "I proved it in volume 9: two attack potions, one defense potion, and you get the Punch in the Mouth. It's a fact. Do not thank me."
+      craft-mush:
+        line1: A failed mix is not a loss, it is a fiscal adjustment. You keep a jar of Gunk. I was gifted several.
   pc:
     mails:
       welcome:
@@ -8702,11 +8803,6 @@ data:
         body1: 'Dugenou and Sons, merchants since 1730. Specialty: the triangular trade. Today we say "logistics".'
         body2: Your parcel leaves Veaux-du-Gland, goes through Bulgaria, the Netherlands, then comes back. A triangle has been profitable since the 17th century. Only the vocabulary changed.
         body3: We thank our customers for asking no questions. We ask none either, about the cargo. It's a family tradition.
-      willy-appeau:
-        subject: The manual for your whistle
-        body1: I left the manual on the cybercafé computer so nobody would steal it. Nobody reads anything there.
-        body2: Look in the files forgotten by customers. It is called call_manual.txt.
-        body3: The password is hidden in it. Read it the way I read road signs, only the beginning.
       zemmerde-appeau:
         subject: The manual for your whistle
         body1: I left the manual on the cybercafé computer. Nobody reads anything there, it is safer than my books.
@@ -12263,8 +12359,6 @@ data:
   appeaux:
     morveux:
       name: Snotty Brat Call
-      quest: Win 3 games of noughts and crosses against Sachatte.
-      hint: Mini-game of Village Boule.
       steps:
         '1': Win 3 noughts and crosses in Village Boule.
         '2': Take one nap on the couch.
@@ -12274,8 +12368,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     boutonneux:
       name: Pimply Call
-      quest: Sink the enemy fleet. The whistle was on board.
-      hint: Battleship, in the village with the casino.
       steps:
         '1': Win one game of battleship.
         '2': Win one arena fight.
@@ -12285,8 +12377,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     crevards:
       name: Cheapskate Call
-      quest: Win 5 hands of blackjack. Willy pawned the whistle.
-      hint: Casino, blackjack table.
       steps:
         '1': Solve one sliding puzzle.
         '2': Win 10 blackjack hands.
@@ -12296,8 +12386,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     tocards:
       name: Loser Call
-      quest: Find the manual left on the computer, then give Willy the password.
-      hint: Cybercafé computer, the mail then the forgotten files.
       steps:
         '1': Win one game of connect four.
         '2': Start one breeding.
@@ -12307,8 +12395,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     beaufs:
       name: Redneck Call
-      quest: Win the decoy call contest.
-      hint: Right here, at the hunting hide.
       steps:
         '1': Crack one ShlagMind in Clito Land.
         '2': Finish 2 dojo sessions.
@@ -12318,8 +12404,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     lourdauds:
       name: Clumsy Oaf Call
-      quest: Win 3 asteroid waves to carve a reed out of a meteorite.
-      hint: Laboratory, in space.
       steps:
         '1': Clear 5 asteroid waves at the lab.
         '2': Run 3 lab expeditions.
@@ -12329,8 +12413,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     relous:
       name: Pain-in-the-neck Call
-      quest: Hatch 5 eggs with the whistle under the hen.
-      hint: Henhouse.
       steps:
         '1': Catch 3 shiny Shlagémons.
         '2': Hatch 10 eggs.
@@ -12340,8 +12422,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     cassos:
       name: Trailer Park Call
-      quest: Finish a dojo training session and win an arena fight.
-      hint: Dojo, then any village arena.
       steps:
         '1': Beat kings or queens 10 times.
         '2': Clear one arena challenge.
@@ -12351,8 +12431,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     nervis:
       name: Goon Call
-      quest: Buy it back from the black market, paying in Shlagémons.
-      hint: Slip Road, on the cybercafé computer.
       steps:
         '1': Make 3 trades on Slip Road.
         '2': Drink 10 rounds at the bar.
@@ -12362,8 +12440,6 @@ data:
         '6': Beat Zemmerde in a card duel at the hide.
     apocalypse:
       name: End of the World Call
-      quest: Beat 3 surprise attacks in a row.
-      hint: They strike in wild zones. Fleeing or losing resets the streak.
       steps:
         '1': Beat 3 surprise attacks in a row.
         '2': Win 3 arena fights during the anomaly.
@@ -12991,10 +13067,10 @@ stores:
       craft:
         '1':
           t: Sunday tinkerer
-          d: Craft an item at the Workbench.
+          d: Solve a Workbench riddle.
         '4':
           t: Back-room workshop
-          d: Craft 4 items at the Workbench.
+          d: Solve 4 Workbench riddles.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
@@ -13007,6 +13083,12 @@ stores:
     toast:
       item: You obtained {qty} {item} ({category})!
     potionPausedArena: 'Potions are paused in the arena: keep it for later.'
+    bouillie:
+      boost: 'The Gunk goes down: {stat} +{percent} %.'
+      heal: 'The Gunk patches you up: +{percent} % HP.'
+      nothing1: You drink. Nothing happens, apart from the smell.
+      nothing2: Your Shlagémon looks at you. Then spits it out on your shoes.
+      nothing3: It was dishwater. You paid for this.
   shlagedex:
     rarityReached: '{name} reached rarity {rarity}!'
     evolved: '{name} evolved!'

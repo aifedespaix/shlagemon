@@ -1,0 +1,44 @@
+en:
+  slot: Empty slot
+  remove: 'Remove {item}'
+  try: Submit my mix
+  place: 'Potions still to place: {n}'
+  craft: Craft
+  missing: Not enough potions
+  owned: Already yours
+  noPotion: No potion to tinker with.
+  tiers:
+    normal: Plain
+    super: Super
+    hyper: Hyper
+  hints:
+    nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+    bin-lid: 'Protect yourself twice, plus something to catch with.'
+    pastis-drip: 'Plenty of health, a bit of experience. Super grade.'
+    merdant-satchel: 'Learn, catch, protect. All hyper.'
+    cocktail-jaja: 'Two angers and a lesson. House wine, no grade.'
+    cocktail-grog: 'The shell twice over, and a hot drink for your health.'
+    cocktail-diabolo: 'Hit on two people, take notes.'
+    cocktail-peche: 'Two slaps given, one guard raised.'
+fr:
+  slot: Emplacement vide
+  remove: 'Retirer {item}'
+  try: Valider mon mélange
+  place: 'Potions à poser : {n}'
+  craft: Fabriquer
+  missing: Pas assez de potions
+  owned: Déjà à toi
+  noPotion: Aucune potion à bricoler.
+  tiers:
+    normal: Base
+    super: Super
+    hyper: Hyper
+  hints:
+    nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+    bin-lid: 'Se protéger deux fois, et de quoi attraper quelque chose.'
+    pastis-drip: 'Beaucoup de santé, un peu d’expérience. Version super.'
+    merdant-satchel: 'Apprendre, capturer, se protéger. Le tout en hyper.'
+    cocktail-jaja: 'Deux colères et une leçon. Du vin de table, sans grade.'
+    cocktail-grog: 'La carapace en double, et un truc chaud pour la santé.'
+    cocktail-diabolo: 'Draguer deux fois, prendre des notes.'
+    cocktail-peche: 'Deux baffes données, une garde levée.'

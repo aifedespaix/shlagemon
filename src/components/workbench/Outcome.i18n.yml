@@ -1,0 +1,20 @@
+en:
+  crafted: 'Nailed it: {item}!'
+  fused: 'Melted: {qty} × {item}.'
+  owned: 'Right recipe, but you already have it: {item}.'
+  short: 'Right recipe: {item}. Now get enough potions.'
+  broke: 'Not enough cash for {item}.'
+  top: There is nothing above hyper.
+  mush: 'Wrong. All three are gone, you are left with a jar of Gunk.'
+  identical: Three of a kind is no recipe. That goes in “Melt”.
+  empty: You are short of potions.
+fr:
+  crafted: 'Trouvé : {item} !'
+  fused: 'Fondu : {qty} × {item}.'
+  owned: 'Bonne recette, mais tu as déjà ça : {item}.'
+  short: 'Bonne recette : {item}. Reste à réunir les potions.'
+  broke: 'Pas assez de thunes pour : {item}.'
+  top: 'Au-dessus de l’hyper, il n’y a rien.'
+  mush: 'Raté. Les trois potions y passent, il te reste un pot de Bouillie.'
+  identical: 'Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».'
+  empty: Il te manque des potions.

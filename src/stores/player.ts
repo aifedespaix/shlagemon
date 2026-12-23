@@ -3,6 +3,8 @@ import { defineStore } from 'pinia'
 import { getArena } from '~/data/arenas'
 import { specialBadges } from '~/data/badges'
 
+export const PSEUDO_MAX_LENGTH = 16
+
 export const usePlayerStore = defineStore('player', () => {
   const pseudo = ref('')
   const realName = ref('')
@@ -30,6 +32,11 @@ export const usePlayerStore = defineStore('player', () => {
     pseudo.value = data.pseudo
     realName.value = data.realName
     gender.value = data.gender
+  }
+
+  /** Nom choisi dans la chambre : espaces resserrés, longueur bornée. */
+  function rename(name: string) {
+    pseudo.value = name.replace(/\s+/g, ' ').trim().slice(0, PSEUDO_MAX_LENGTH)
   }
 
   function reset() {
@@ -72,6 +79,7 @@ export const usePlayerStore = defineStore('player', () => {
     levelCap,
     captureLevelCap,
     setPlayer,
+    rename,
     earnBadge,
     hasBadge,
     unlockCaptureLevel,

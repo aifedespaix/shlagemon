@@ -1,4 +1,14 @@
 fr:
+  craft-jaja:
+    line1: "Entre nous, mon petit : deux potions d'attaque et une d'expérience sur l'Établi, ça donne un jaja. Ma femme en a douze hectares. Enfin, ma femme."
+  craft-grog:
+    line1: "Je n'ai rien contre les tortues ! Deux potions de défense, une de vitalité : un grog. C'est du bon sens. On n'a même plus le droit de boire chaud."
+  craft-diabolo:
+    line1: "Viens là ! Deux potions de capture, une d'expérience, et tu obtiens un diabolo qui attrape tout. C'est affectueux, comme boisson."
+  craft-peche:
+    line1: "Je l'ai démontré dans mon tome 9 : deux potions d'attaque, une de défense, et vous avez la Pêche dans la gueule. C'est un fait. Ne me remerciez pas."
+  craft-mush:
+    line1: "Un mélange raté n'est pas une perte, c'est un redressement. Il vous reste un pot de Bouillie. On m'en a offert plusieurs."
   mix-cuck:
     line1: "Mon beau-frère porte l'Anneau du Cocu. À jeun il ramène trois fois plus de sous, il cogne juste une fois sur deux. Bourré, il rate plus rien : un critique un coup sur deux. Sa femme dit que c'est le seul truc où il assure."
   mix-philosophy:
@@ -75,6 +85,16 @@ fr:
   borgne-closing:
     line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
 en:
+  craft-jaja:
+    line1: 'Between you and me, kid: two attack potions and one experience potion on the Workbench make plonk. My wife owns thirty acres of it. Well, my wife.'
+  craft-grog:
+    line1: "I have nothing against tortoises! Two defense potions, one vitality potion: grog. Common sense. You can't even drink it hot anymore."
+  craft-diabolo:
+    line1: "Come here! Two capture potions, one experience potion, and you get a spritzer that catches anything. It's an affectionate drink."
+  craft-peche:
+    line1: "I proved it in volume 9: two attack potions, one defense potion, and you get the Punch in the Mouth. It's a fact. Do not thank me."
+  craft-mush:
+    line1: 'A failed mix is not a loss, it is a fiscal adjustment. You keep a jar of Gunk. I was gifted several.'
   mix-cuck:
     line1: 'My brother-in-law wears the Cuckold Ring. Sober, he brings home three times the money and only lands every other hit. Drunk, he never misses: a crit every other hit. His wife says it is the only thing he is good at.'
   mix-philosophy:

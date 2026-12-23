@@ -416,10 +416,10 @@ function onUse(item: Item) {
           <div :class="filter.dimUnusable ? 'i-carbon-view-off' : 'i-carbon-view'" aria-hidden="true" />
         </button>
         <button
-          v-tooltip="t('components.inventory.WorkbenchModal.open')"
+          v-tooltip="t('components.workbench.Modal.open')"
           type="button"
           class="list-toolbar-btn"
-          :aria-label="t('components.inventory.WorkbenchModal.open')"
+          :aria-label="t('components.workbench.Modal.open')"
           @click="workbenchOpen = true"
         >
           <div class="i-game-icons:anvil" aria-hidden="true" />
@@ -484,7 +484,7 @@ function onUse(item: Item) {
       />
     </div>
   </section>
-  <InventoryWorkbenchModal v-model="workbenchOpen" />
+  <WorkbenchModal v-model="workbenchOpen" />
   <InventoryEvolutionItemModal />
   <InventoryChromaticPotionModal />
   <InventoryOdorElixirModal />

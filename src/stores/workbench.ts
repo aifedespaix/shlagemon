@@ -1,24 +1,35 @@
+import type { Upgrade } from '~/data/workbench'
 import { defineStore } from 'pinia'
-import { FUSION_SIZE, fusionOf, matchRecipe, recipeCost } from '~/data/workbench'
+import { bouillie } from '~/data/items/cocktails'
+import { FUSION_SIZE, fusionOf, matchRecipe, recipeCost, recipes, UPGRADE_COST } from '~/data/workbench'
 
 export type CraftOutcome
   = | { kind: 'crafted', item: string }
     | { kind: 'owned', item: string }
     | { kind: 'short', item: string }
-    | { kind: 'mush' }
     | { kind: 'fused', item: string, qty: number }
     | { kind: 'broke', item: string }
     | { kind: 'top', item: string }
+    | { kind: 'mush' }
+    | { kind: 'identical' }
     | { kind: 'empty' }
 
-/** L'Établi : bricoler les potions en surplus, et retenir les recettes trouvées. */
+/** L'Établi : bricoler les potions en surplus, et retenir les énigmes résolues. */
 export const useWorkbenchStore = defineStore('workbench', () => {
-  /** Objets dont la recette est connue. */
+  /** Résultats dont la recette est connue. */
   const known = ref<Record<string, true>>({})
+  /** Résultats fabriqués au moins une fois. */
+  const made = ref<Record<string, true>>({})
 
   function owns(itemId: string): boolean {
     return !!useInventoryStore().items[itemId]
       || useShlagedexStore().shlagemons.some(m => m.heldItemId === itemId)
+  }
+
+  /** Énigme validée : le cocktail a été fait, le matos est là. */
+  function done(itemId: string): boolean {
+    const gear = recipes.some(r => r.result === itemId && r.kind === 'gear')
+    return !!made.value[itemId] || (gear && owns(itemId))
   }
 
   /** Nombre de fusions que permettent le stock et la bourse. */
@@ -49,9 +60,23 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     return { kind: 'fused', item: fusion.to, qty: times }
   }
 
+  /** Coule des potions dans un anneau du sac pour le monter d'un cran. */
+  function upgrade({ from, to, potion }: Upgrade): CraftOutcome {
+    const inventory = useInventoryStore()
+    if (owns(to))
+      return { kind: 'owned', item: to }
+    if (!inventory.items[from] || (inventory.items[potion] ?? 0) < UPGRADE_COST)
+      return { kind: 'empty' }
+    inventory.remove(from)
+    inventory.remove(potion, UPGRADE_COST)
+    inventory.add(to)
+    return { kind: 'crafted', item: to }
+  }
+
   /**
-   * Essaie trois potions. Trois identiques fusionnent. Un raté en consomme une de chaque ; une recette
-   * trouvée sans assez de stock est retenue sans rien consommer.
+   * Essaie trois potions sur une énigme. Un raté en consomme une de chaque et
+   * laisse une Bouillie ; une recette trouvée sans assez de stock est retenue
+   * sans rien consommer. Trois identiques ne sont jamais une recette.
    */
   function craft(ingredients: readonly string[]): CraftOutcome {
     const inventory = useInventoryStore()
@@ -61,35 +86,44 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     if (ingredients.length !== 3 || Object.entries(needed).some(([id, n]) => (inventory.items[id] ?? 0) < n))
       return { kind: 'empty' }
     if (Object.keys(needed).length === 1)
-      return fuse(ingredients[0])
+      return { kind: 'identical' }
     const recipe = matchRecipe(ingredients)
     if (!recipe) {
       for (const [id, n] of Object.entries(needed))
         inventory.remove(id, n)
+      inventory.add(bouillie.id)
       return { kind: 'mush' }
     }
     known.value = { ...known.value, [recipe.result]: true }
-    if (owns(recipe.result))
+    if (recipe.kind === 'gear' && owns(recipe.result))
       return { kind: 'owned', item: recipe.result }
-    const cost = Object.entries(recipeCost(recipe.ingredients))
+    const cost = Object.entries(recipeCost(recipe))
     if (cost.some(([id, n]) => (inventory.items[id] ?? 0) < n))
       return { kind: 'short', item: recipe.result }
     for (const [id, n] of cost)
       inventory.remove(id, n)
     inventory.add(recipe.result)
-    notifyAchievement({ type: 'tally', key: 'craft' })
+    // Le succès compte les énigmes résolues, pas les verres resservis.
+    if (!made.value[recipe.result]) {
+      made.value = { ...made.value, [recipe.result]: true }
+      notifyAchievement({ type: 'tally', key: 'craft' })
+    }
     return { kind: 'crafted', item: recipe.result }
   }
 
   function reset() {
     known.value = {}
+    made.value = {}
   }
 
   return {
     known,
+    made,
     owns,
+    done,
     fusable,
     fuse,
+    upgrade,
     craft,
     reset,
   }
