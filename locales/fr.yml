@@ -2896,6 +2896,7 @@ components:
       max: Max
       decrease: Retirer {n}
       increase: Ajouter {n}
+      min: Min
     ListToolbar:
       sortBy: Trier par
       viewList: Afficher en liste
@@ -4829,43 +4830,51 @@ components:
       bought: "{tier} achetée. Elle t'attend dans ton sac à boîtes."
       note: Les boîtes achetées s'ouvrent comme les autres. Leur prix en jetons est calculé pour ne jamais valoir plus que ce qu'elles contiennent en moyenne.
     Exchange:
-      step1: Ce que je donne
-      step2: Combien
-      step3: Ce que je reçois
-      side:
-        shlagidiamond: Shlagédiamant
+      tab:
+        in: Acheter des jetons
+        out: Encaisser
+      give: Je donne
+      get: Je reçois
+      have: Tu as {n} jetons
+      amount: Montant
+      half: Moitié
+      everything: Tout
+      short:
+        shlagidiamond: Diamants
+        shlagpur: ShlagPurs
+        shlagidolar: Dollars
+      one:
+        shlagidiamond: diamant
         shlagpur: ShlagPur
-        shlagidolar: Shlagédollar
-        chips: Jeton
-      give:
-        shlagidiamond: Shlagédiamants contre jetons
-        shlagpur: ShlagPurs contre jetons
-        shlagidolar: Shlagédollars contre jetons
-        chips: Jetons contre Shlagédollars
+        shlagidolar: dollar
+      many:
+        shlagidiamond: diamants
+        shlagpur: ShlagPurs
+        shlagidolar: dollars
       rateIn: 1 {unit} = {v} jetons
-      rateInSmall: '{n} {unit}s = 1 jeton'
-      rateOut: 1 jeton = {v} Shlagédollars
+      rateInSmall: '{n} {unit} = 1 jeton'
       trend:
         up: cours en hausse
         down: cours en baisse
         flat: cours stable
-      cap: 'Plafond du jour : {left} jetons sur {max} encore échangeables.'
-      valueIn: Valeur au cours du jour
-      valueOut: Valeur des jetons
+      feeIn: frais de {pct} % compris
+      feeOut: Commission de {pct} % déjà retirée
+      detail: Détail
+      hide: Masquer
+      breakdown: Valeur {gross} {unit}, moins {fee} pour la maison.
+      cap: Encore {left} jetons encaissables aujourd'hui sur {max}
       dollars: Shlagédollars
       chipsUnit: jetons
-      feeIn: Frais de change ({pct} %)
-      feeOut: Commission de la maison ({pct} %)
-      youGet: Tu reçois
-      confirm: Échanger
-      wallet: Ce que j'ai
-      worth: 'Valeur totale au cours du jour : {v} Shlagédollars'
-      toBoxes: Acheter une boîte
-      confirmDetail: '{n} {from} → {to} {unit}'
+      swap: Échanger {n} {from} contre {to} jetons
+      cashOut: Encaisser {n} jetons contre {to} $
       nothing: Rien à échanger pour l'instant
-      pickQty: Choisis une quantité
+      pickQty: Choisis un montant
       capReached: Plafond du jour atteint, reviens demain
-      all: 'Tout changer : +{n} jetons'
+      all: Changer tous mes diamants et ShlagPurs (+{n} jetons)
+      done:
+        in: +{n} jetons dans la poche.
+        out: +{n} Shlagédollars encaissés.
+      play: Aller jouer
     Roulette:
       wheelAria: Roue de roulette américaine à 38 cases
       spinning: Rien ne va plus…
@@ -5552,18 +5561,11 @@ components:
       title: Titre affiché
       noTitle: Aucun titre
       main: Quête principale
-      followed: Secondaires
-      followHint: Trois au plus. Choisis-en dans les listes en dessous.
-      follow: Suivre
-      unfollow: Ne plus suivre
-      books: Carnets de zone ({done}/{total})
-      discoveries: Découvertes ({done}/{total})
       path: Tout le parcours
       stamps:
         species: Toutes les espèces ({n}/{total})
         king: Battre le roi
         rarity: Une espèce de la zone à 100 de rareté
-      headline: La Une
       arc:
         title: Ondéjeune, « Le petit déj »
         caillou: Croire Caillou
@@ -5576,10 +5578,17 @@ components:
       details: Détails
       openPanel: Voir toutes les quêtes
       flag: Quête en cours
-      discoveriesHere: '{n} découvertes à faire ici'
-      series: Séries ({done}/{total})
       side: Quêtes secondaires
       questsHere: '{n} quêtes à faire ici'
+      owedBoxes: '{n} petite loot box pour tes quêtes déjà faites. | {n} petites loot boxes pour tes quêtes déjà faites.'
+      choose: Choisir une quête
+      doneList: Terminées ({n})
+      backToOpen: Retour aux quêtes
+      short:
+        main: Principale
+        arc: Ondéjeune
+        books: Carnets
+        discoveries: Découvertes
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -9311,39 +9320,51 @@ data:
       rest:
         title: Faire dormir un Shlagémon à l'auberge
         react: 'Ondéjeune : « Il ronfle. Grave. Le petit déj est pas compris. »'
+        hint: 'Au Veau Couché (Veaux du Gland) : dépose un Shlagémon.'
       emmosuce:
         title: Donner un objet à Émmosüce
         react: Un carton de plus dans la file. Personne ne vérifie ce qu'il y a dedans.
+        hint: "Bâtiment Émmosüce d'un village : donne un objet."
       pcgame:
         title: Gagner à un jeu du cybercafé
         react: Le patron note ton score sur un ticket de PMU.
+        hint: Cybercafé d’un village › un jeu du bureau (démineur, sudoku…).
       mail:
         title: Lire un mail au cybercafé
         react: Tu as gagné 4 000 000 €. Envoie juste 50 € de frais.
+        hint: Cybercafé d’un village › Shlagmail.
       reply:
         title: Répondre sur Shlag Messenger
         react: Vu à 14 h 02. Il n'y aura pas de suite.
+        hint: 'Cybercafé d’un village › Shlag Messenger : réponds à un contact.'
       couch:
         title: Poser un Shlagémon sur le canapé de Caillou
         react: "Caillou : « S'il perd des poils, je les garde. »"
+        hint: '« Chez Caillou », dans un village : pose un Shlagémon.'
       minigame:
         title: Gagner un mini-jeu de village
         react: Le village entier applaudit. Ils sont trois.
+        hint: Mini-jeu d'un village (pas les jeux du PC).
       casino:
         title: Miser au casino
         react: "Balkanusse : « Ce casino n'est pas à moi. Merci de ta visite chez moi. »"
+        hint: "Casino : mise à n'importe quelle table."
       egg:
         title: Faire éclore un œuf
         react: C'est un Shlagémon. Les analyses du père sont en cours.
+        hint: 'Poulailler : incube un œuf puis fais-le éclore.'
       multiexp:
         title: Brancher un Shlagémon au Multi-EXP
         react: 'Merdant : « Il apprend sans rien faire. Comme un héritier. »'
+        hint: 'Shlagédex › Multi-EXP : choisis un receveur.'
       expedition:
         title: Envoyer une expédition au laboratoire
         react: Ils sont revenus avec un caillou et une note de frais.
+        hint: Laboratoire › Expéditions.
       etrc:
         title: Acheter de l'ETRC à la bourse
         react: "Étron Muscle : « Ça va sur Mars. L'an prochain. »"
+        hint: 'Cybercafé d’un village › Étron Coin : achète une part.'
     unes:
       plaine-kekette: "Le roi de la Plaine nie avoir été battu : « J'étais en pause déjeuner »"
       bois-de-bouffon: 'Bois des Bouffons : le roi porte plainte contre son propre grelot'
@@ -9395,18 +9416,23 @@ data:
         '1':
           title: Reprendre le Bois des Bouffons
           line: « Le coach qui m'a remplacé vend des formations pour crier. Va le faire taire. Gratuitement, c'est ça qui le vexera. »
+          hint: 'Bois des Bouffons : gagne des combats puis défie le roi.'
         '2':
           title: Finir une séance sur mon canapé
           line: « Le canapé forme la jeunesse. Aussi il y a une pizza de mars dessous, c'est de la formation continue. »
+          hint: 'Village avec « Chez Caillou » : pose un Shlagémon et attends la fin.'
         '3':
           title: Faire éclore un œuf
           line: « Je veux voir un truc naître sans cheveux. Ça me rassure sur la nature. »
+          hint: "Poulailler : mets un œuf dans l'incubateur puis fais-le éclore."
         '4':
           title: Gagner 5 mini-jeux de village
           line: « Gagne cinq fois. Après je dis à tout le monde que c'est moi qui t'ai appris. »
+          hint: Mini-jeu d'un village (pas les jeux du PC).
         '5':
           title: Dix séances de canapé
           line: « Dix. Le canapé a ta forme maintenant. Légalement, t'es un coussin. »
+          hint: 'Canapé de Caillou : 10 séances terminées au total.'
     balkanusse:
       title: Rien n'est à moi
       reward: Balkanusse te nomme prête-nom. C'est un honneur et un risque.
@@ -9415,18 +9441,23 @@ data:
         '1':
           title: Miser 1 000 jetons au casino
           line: « Ce casino n'est pas à moi. Mais fais-moi plaisir, perds dedans. »
+          hint: 'Casino : le total de tes mises, à toutes les tables.'
         '2':
           title: Donner 10 objets à Émmosüce
           line: « Donne aux pauvres. Fais-toi un reçu. Le reçu, c'est ça qui compte. »
+          hint: 'Émmosüce : donne des objets de ton sac.'
         '3':
-          title: Tirer un blackjack
-          line: '« Vingt-et-un. Exactement comme mon patrimoine : personne ne sait compter jusque-là. »'
+          title: Jouer une main de blackjack
+          line: '« Assieds-toi au blackjack. Gagne ou perds, je m''en fiche : la banque, c''est ma femme. »'
+          hint: "Casino › Blackjack : joue une main jusqu'au bout."
         '4':
-          title: Gagner une main de poker
-          line: « Bluffe. Si le juge te regarde, tu dis que tu es très malade. Ça marche, j'ai testé le grand air. »
+          title: Quitter la table de poker avec un bénéfice
+          line: « Repars avec plus que ta cave. Puis dis au juge que tu es très malade. Ça marche, j'ai testé le grand air. »
+          hint: "Casino › Poker : quitte la table avec plus que ta cave d'entrée."
         '5':
           title: Miser 25 000 jetons
           line: « Là tu joues comme un élu. Avec de l'argent, et pas forcément le tien. »
+          hint: 'Casino : le total de tes mises, à toutes les tables.'
     filou:
       title: Un emploi très réel
       reward: Filou te signe une attestation de travail. La première de sa vie qu'il n'a pas postdatée.
@@ -9435,18 +9466,23 @@ data:
         '1':
           title: Brancher le Multi-EXP
           line: « De l'XP sans combattre ! Scandaleux. Branchez-en un pour moi, que je constate. »
+          hint: "Shlagédex › Multi-EXP : choisis au moins un receveur (après l'arène du Village Paume)."
         '2':
           title: Répondre 3 fois sur Shlag Messenger
           line: « Répondez à mes électeurs. Moi je ne peux pas, j'essaie un costume. »
+          hint: 'Cybercafé d’un village › Shlag Messenger : réponds à un contact.'
         '3':
           title: Poser un implant à l'usine
           line: « Une puce qui travaille à votre place. Déclarez-la comme assistante parlementaire. »
+          hint: 'Usine : pose un implant sur un Shlagémon.'
         '4':
           title: Envoyer une expédition
           line: « Envoyez-les loin. Une absence, ça se facture très bien. »
+          hint: Laboratoire › Expéditions.
         '5':
           title: Totaliser 50 implants
           line: « Cinquante emplois créés. Zéro personne embauchée. C'est mon programme. »
+          hint: 'Usine : 50 implants au total.'
     dugenou:
       title: La logistique
       reward: Dugenou et Fils t'envoient la prime. En colis, sans expéditeur, avec des frais de port à ta charge.
@@ -9455,18 +9491,23 @@ data:
         '1':
           title: Lire 3 mails au cybercafé
           line: « Cher collaborateur, veuillez lire ceci. Puis oublier. L'oubli est notre cœur de métier. »
+          hint: 'Cybercafé d’un village › Shlagmail : ouvre des mails.'
         '2':
           title: Ouvrir une pièce jointe
           line: « La pièce jointe est parfaitement sûre. Elle a été signée par quelqu'un qui n'existe plus. »
+          hint: "Cybercafé d’un village › Shlagmail : récupère la pièce jointe d'un mail qui en a une."
         '3':
           title: Envoyer 3 expéditions
           line: « Des bateaux qui partent vides et reviennent pleins. Non, ne posez pas la question. »
+          hint: Laboratoire › Expéditions.
         '4':
-          title: Faire affaire sur Slip Road
+          title: Faire affaire sur Slip Road (logiciel Oignon)
           line: « Vous avez trouvé Slip Road. Nous n'y sommes pas. Nous y sommes le plus gros vendeur. »
+          hint: Slip Road se trouve dans le logiciel Oignon. Au cybercafé de Clito Land, ouvre la Corbeille et lance « oignon-portable.exe », puis fais un échange dans Oignon.
         '5':
           title: Repousser 10 vagues au labo
           line: « La concurrence tente de s'approvisionner chez nous. Défendez le patrimoine familial. »
+          hint: 'Laboratoire : repousse les vagues du combat spatial.'
     volore:
       title: Vu à la télé
       reward: Volloré te consacre un reportage très sympathique. Tu n'as pas été consulté.
@@ -9475,18 +9516,23 @@ data:
         '1':
           title: Aimer 5 touits
           line: « Aimez. Aimer, c'est déjà voter comme moi. »
+          hint: 'Cybercafé d’un village › Touitère : le cœur sous un touit.'
         '2':
           title: Lire 10 mails
           line: « Lisez tout. Ensuite je rachète votre boîte mail, et je lirai aussi. »
+          hint: 'Cybercafé d’un village › Shlagmail : 10 mails ouverts au total.'
         '3':
           title: Écouter 5 morceaux sur Splotireichy
           line: « Cinq morceaux. Ils sont tous à moi, même le silence entre eux. »
+          hint: 'Cybercafé d’un village › Splotireichy : écoute des morceaux différents.'
         '4':
           title: Créer une playlist
           line: « Une ligne éditoriale ! Je la rachète. Vous pouvez rester, comme stagiaire. »
+          hint: 'Cybercafé d’un village › Splotireichy : crée une playlist.'
         '5':
           title: Répondre 10 fois sur Messenger
           line: « Dix réponses sans droit de réponse. Vous êtes prêt pour le journalisme. »
+          hint: 'Cybercafé d’un village › Shlag Messenger : 10 réponses au total.'
     etron:
       title: Direction Mars
       reward: Étron Muscle te réserve une place pour Mars. Départ l'an prochain, comme chaque année.
@@ -9495,18 +9541,23 @@ data:
         '1':
           title: Acheter de l'ETRC
           line: « Achète. Je touite, ça monte. Je retouite, ça descend. C'est la science. »
+          hint: "Cybercafé d’un village › Étron Coin : achète des parts d'ETRC."
         '2':
           title: Ouvrir 5 loot boxes
           line: "« Le hasard payant : le seul produit que je livre à l'heure. »"
+          hint: Ouvre les loot boxes de ton inventaire.
         '3':
           title: Vendre de l'ETRC avec un gain
           line: « Tu as gagné de l'argent sur mon dos. Mes avocats appellent ça du harcèlement. »
+          hint: 'Cybercafé d’un village › Étron Coin : revends plus cher que payé.'
         '4':
           title: Vendre de l'ETRC à perte
           line: « Là tu fais partie de la communauté. Bienvenue chez les vrais. »
+          hint: 'Cybercafé d’un village › Étron Coin : revends moins cher que payé.'
         '5':
           title: Détenir 100 ETRC
           line: '« Cent parts. Tu as le droit de vote : tu votes pour moi. »'
+          hint: 'Cybercafé d’un village › Étron Coin : garde 100 parts en même temps.'
     bureau:
       title: Le technicien du dimanche
       reward: Merdant te remet les clés de son PC. Il a oublié qu'il n'a pas de PC.
@@ -9515,21 +9566,31 @@ data:
         '1':
           title: Écrire une note sur le PC
           line: « Notez ma prochaine idée. Je ne l'ai pas encore. Laissez de la place. »
+          hint: 'Cybercafé d’un village › Bloc-notes : écris puis enregistre.'
         '2':
           title: Créer un dossier
           line: « Appelez-le \"Recherches sérieuses\". Personne ne l'ouvrira jamais. »
+          hint: 'Cybercafé d’un village › Explorateur, ou clic droit (appui long) sur le bureau : Nouveau › Dossier.'
         '3':
           title: Faire un dessin dans Paint
           line: « Dessinez-moi un Shlagémon. Non, pas celui-là. L'autre, avec les problèmes. »
+          hint: 'Cybercafé d’un village › Paint : dessine puis enregistre.'
         '4':
           title: Changer le fond d'écran
           line: « Mettez-moi une photo de vacances. Les vacances de n'importe qui. »
+          hint: "Cybercafé d’un village › Clic droit (appui long) sur une image : Définir comme fond d'écran."
         '5':
+          title: Supprimer un fichier
+          line: « Jetez quelque chose. Au hasard. Une idée de collègue, par exemple. »
+          hint: 'Cybercafé d’un village › Sur le bureau, clic droit (appui long) : Nouveau › Document texte. Puis clic droit sur ce fichier : Mettre à la corbeille.'
+        '6':
           title: Vider la corbeille
           line: « Il y avait ma thèse dedans. Très bien. Elle y était à sa place. »
-        '6':
+          hint: 'Cybercafé d’un village › Corbeille : Vider la corbeille. Seuls tes fichiers partent, il en faut au moins un.'
+        '7':
           title: Avoir 5 notes
           line: « Cinq notes. C'est plus que tout ce que j'ai publié. »
+          hint: 'Cybercafé d’un village › Bloc-notes : garde 5 documents texte.'
     borne:
       title: Le programme, c'est le score
       reward: Bavardella te propose d'être sur sa vidéo. De dos, et flou.
@@ -9538,24 +9599,31 @@ data:
         '1':
           title: Gagner au démineur
           line: '« Démineur. Je connais : on évite les sujets qui explosent. »'
+          hint: Cybercafé d’un village › Démineur de bouses.
         '2':
           title: Gagner à Ricochet
           line: '« Ricochet, comme mes réponses en débat : ça part, ça revient, ça ne touche rien. »'
+          hint: Cybercafé d’un village › Ricochet Robots.
         '3':
           title: Gagner à Lumières
           line: « Éteindre toutes les lumières. Mon programme énergie, enfin chiffré. »
+          hint: Cybercafé d’un village › Éteins-tout.
         '4':
           title: Gagner à Sokoban
           line: « Pousser des caisses. Un métier. Je le respecte, de loin, filmé. »
+          hint: Cybercafé d’un village › Pousse-bouse.
         '5':
           title: Gagner au sudoku
           line: « Des chiffres différents dans chaque case. Trop de diversité, mais bon score. »
+          hint: Cybercafé d’un village › Sudoku.
         '6':
           title: Résoudre un problème d'échecs
           line: "« Mat en deux. Moi c'est pareil : deux phrases et je n'ai plus rien. »"
+          hint: Cybercafé d’un village › Mat en N coups.
         '7':
           title: Terminer un picross
           line: « Des cases noircies qui finissent par faire une image. Pareil que mes fiches. »
+          hint: Cybercafé d’un village › Picross.
     rois:
       title: La tournée des rois
       reward: Les rois envoient une facture groupée à Merdant. Il la classe dans la corbeille. Tu es officiellement insupportable.
@@ -9564,18 +9632,23 @@ data:
         '1':
           title: Battre 5 rois de zone
           line: « Cinq rois. En démocratie on appelle ça une crise. »
+          hint: Gagne des combats dans une zone, puis défie son roi.
         '2':
           title: Battre 10 rois de zone
           line: « Dix. Les survivants ont créé un syndicat. Ils sont tous secrétaire général. »
+          hint: Gagne des combats dans une zone, puis défie son roi.
         '3':
           title: Avoir les 4 badges d'arène
           line: « Quatre badges. Cousez-les quelque part où on ne les verra pas. »
+          hint: Les arènes des villages de niveau 20, 40, 60 et 80.
         '4':
           title: Battre les 20 rois
           line: « Il n'en reste plus. Ils en refont. C'est ça, les rois. »
+          hint: Les 20 zones sauvages ont chacune un roi.
         '5':
           title: Gagner un Défi d'arène
           line: « Vous y retournez. Volontairement. J'ai une étude à faire sur vous. »
+          hint: 'Arène déjà gagnée : lance son Défi.'
     tourisme:
       title: Tourisme social
       reward: Ondéjeune te remet un guide des villages. Toutes les pages parlent de son lit.
@@ -9584,21 +9657,27 @@ data:
         '1':
           title: Gagner un mini-jeu dans 3 villages
           line: « Va voir les autres villages. Reviens me dire s'ils ont des croissants. »
+          hint: Mini-jeu d'un village, dans 3 villages différents.
         '2':
           title: Finir un entraînement au dojo
           line: « Le dojo. Des gens qui transpirent exprès. C'est de ouf. »
+          hint: 'Dojo : lance un entraînement puis récupère-le à la fin.'
         '3':
           title: Récupérer un œuf d'élevage
           line: « Récupère l'œuf. Si tu fais une omelette je viens. »
+          hint: "Élevage (Cassos-Land) : récupère l'œuf quand il est prêt."
         '4':
           title: Une nuit complète Au Veau Couché
           line: « Une vraie nuit. En entier. Sans réveiller. Ouais, je sais, c'est un concept. »
+          hint: "Au Veau Couché : laisse-le dormir jusqu'au bout."
         '5':
           title: Épuiser un Shlagémon
           line: « Crève-en un de fatigue puis ramène-le. Faut bien que je travaille. »
+          hint: Fais combattre le même Shlagémon jusqu'à 100 % de fatigue.
         '6':
           title: Gagner un mini-jeu dans 7 villages
           line: « Sept villages. T'as plus de tampons que moi de clients. »
+          hint: Mini-jeu d'un village, dans 7 villages différents.
     ondejeune:
       title: Le petit déj
       reward: Ondéjeune te doit toujours le petit déj. Maintenant par écrit.
@@ -10290,7 +10369,7 @@ stores:
   multiExpAuto:
     inFight: Le Multi-EXP se règle après le combat.
     replaced: 'Multi-EXP : {names} prend une place libre.'
-    newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
+    newPrincipal: "Multi-EXP : {name} passe principal pour que l'équipe monte."
     done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
     noTravel: Impossible de voyager maintenant.
 common:

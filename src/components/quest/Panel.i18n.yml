@@ -16,18 +16,11 @@ fr:
   title: Titre affiché
   noTitle: Aucun titre
   main: Quête principale
-  followed: Secondaires
-  followHint: Trois au plus. Choisis-en dans les listes en dessous.
-  follow: Suivre
-  unfollow: Ne plus suivre
-  books: Carnets de zone ({done}/{total})
-  discoveries: Découvertes ({done}/{total})
   path: Tout le parcours
   stamps:
     species: Toutes les espèces ({n}/{total})
     king: Battre le roi
     rarity: Une espèce de la zone à 100 de rareté
-  headline: La Une
   arc:
     title: Ondéjeune, « Le petit déj »
     caillou: Croire Caillou
@@ -37,7 +30,15 @@ fr:
   stampCount: '{n}/{total} tampons'
   discovery: Découverte
   here: Quêtes ici
-  series: Séries ({done}/{total})
+  choose: Choisir une quête
+  doneList: Terminées ({n})
+  backToOpen: Retour aux quêtes
+  short:
+    main: Principale
+    arc: Ondéjeune
+    books: Carnets
+    discoveries: Découvertes
+  owedBoxes: '{n} petite loot box pour tes quêtes déjà faites. | {n} petites loot boxes pour tes quêtes déjà faites.'
   side: Quêtes secondaires
   questsHere: '{n} quêtes à faire ici'
   details: Détails
@@ -61,18 +62,11 @@ en:
   title: Displayed title
   noTitle: No title
   main: Main quest
-  followed: Side quests
-  followHint: Three at most. Pick them in the lists below.
-  follow: Follow
-  unfollow: Unfollow
-  books: Zone logbooks ({done}/{total})
-  discoveries: Discoveries ({done}/{total})
   path: The whole path
   stamps:
     species: Every species ({n}/{total})
     king: Beat the king
     rarity: One species from the zone at rarity 100
-  headline: Front page
   arc:
     title: 'Ondéjeune, "Breakfast"'
     caillou: Believe Caillou
@@ -82,7 +76,15 @@ en:
   stampCount: '{n}/{total} stamps'
   discovery: Discovery
   here: Quests here
-  series: Series ({done}/{total})
+  choose: Choose a quest
+  doneList: Done ({n})
+  backToOpen: Back to quests
+  short:
+    main: Main
+    arc: Ondéjeune
+    books: Logbooks
+    discoveries: Discoveries
+  owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
   side: Side quests
   questsHere: '{n} quests to do here'
   details: Details

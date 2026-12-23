@@ -3,6 +3,7 @@ fr:
   more: Plus
   slider: Quantité
   max: Max
+  min: Min
   decrease: Retirer {n}
   increase: Ajouter {n}
 en:
@@ -10,5 +11,6 @@ en:
   more: More
   slider: Quantity
   max: Max
+  min: Min
   decrease: Remove {n}
   increase: Add {n}

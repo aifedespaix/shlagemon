@@ -177,42 +177,44 @@ function closeShop() {
       <Transition name="sheet">
         <div
           v-if="selectedItem"
-          class="absolute inset-0 z-10 flex flex-col justify-end bg-black/40"
+          class="absolute inset-0 z-10 flex flex-col justify-end bg-black/40 md:items-center md:justify-center md:p-3"
           @pointerdown="backdrop.pointerdown"
           @pointerup="backdrop.pointerup"
           @click="backdrop.click"
         >
           <div
-            class="tiny-scrollbar max-h-full flex flex-col gap-3 overflow-y-auto rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-gray-900"
+            class="tiny-scrollbar max-h-full flex flex-col gap-3 overflow-y-auto rounded-t-3xl bg-white p-4 shadow-2xl md:max-w-md md:w-full md:rounded-2xl dark:bg-gray-900"
             role="dialog"
             aria-modal="true"
             :aria-label="t(selectedItem.name)"
           >
-            <div class="mx-auto h-1.5 w-12 rounded-full bg-gray-300 dark:bg-gray-700" aria-hidden="true" />
+            <div class="mx-auto h-1.5 w-12 shrink-0 rounded-full bg-gray-300 md:hidden dark:bg-gray-700" aria-hidden="true" />
             <ShopItemDetail v-model:qty="selectedQty" :item="selectedItem" />
-            <UiButton
-              :disabled="!canBuy"
-              variant="plain"
-              size="lg"
-              class="w-full flex flex-wrap items-center gap-2"
-              @click="buy"
-            >
-              {{ t('components.panel.Shop.buy', { qty: fmt(selectedQty) }) }}
-              <UiCurrencyAmount :amount="total" :currency="selectedItem.currency ?? 'shlagidolar'" />
-            </UiButton>
             <p v-if="!canBuy" class="text-center text-xs text-red-600 dark:text-red-400">
               {{ t('components.panel.Shop.notEnough') }}
             </p>
-            <UiButton
-              variant="outline"
-              tone="neutral"
-              block
-              class="gap-2"
-              @click="selectedItem = null"
-            >
-              <div class="i-carbon:close" />
-              {{ t('components.panel.Shop.back') }}
-            </UiButton>
+            <!-- Téléphone : boutons empilés sous le pouce. PC : fermer et acheter côte à côte. -->
+            <div class="flex flex-col gap-2 md:flex-row-reverse md:justify-start">
+              <UiButton
+                :disabled="!canBuy"
+                variant="plain"
+                size="lg"
+                class="w-full flex flex-wrap items-center gap-2 md:w-auto"
+                @click="buy"
+              >
+                {{ t('components.panel.Shop.buy', { qty: fmt(selectedQty) }) }}
+                <UiCurrencyAmount :amount="total" :currency="selectedItem.currency ?? 'shlagidolar'" />
+              </UiButton>
+              <UiButton
+                variant="outline"
+                tone="neutral"
+                class="w-full gap-2 md:w-auto"
+                @click="selectedItem = null"
+              >
+                <div class="i-carbon:close" />
+                {{ t('components.panel.Shop.back') }}
+              </UiButton>
+            </div>
           </div>
         </div>
       </Transition>
@@ -242,5 +244,18 @@ function closeShop() {
 .sheet-enter-from > div,
 .sheet-leave-to > div {
   transform: translateY(100%);
+}
+@media (min-width: 768px) {
+  .sheet-enter-from > div,
+  .sheet-leave-to > div {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  .sheet-enter-active > div,
+  .sheet-leave-active > div {
+    transition:
+      transform 0.18s ease,
+      opacity 0.18s ease;
+  }
 }
 </style>

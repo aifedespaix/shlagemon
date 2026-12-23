@@ -42,7 +42,8 @@ export const useLootBoxStore = defineStore('lootBox', () => {
    * @param key Clé d'unicité : si elle a déjà donné une boîte, rien n'est ajouté.
    * @returns L'identifiant de la boîte, ou `null` si la clé était déjà utilisée.
    */
-  function grant(tier: LootTierId, source: LootSource, key?: string): string | null {
+  /** `silent` : pas de ligne au journal (distribution groupée, annoncée en une fois). */
+  function grant(tier: LootTierId, source: LootSource, key?: string, silent = false): string | null {
     if (key && granted.value[key])
       return null
     if (key)
@@ -57,7 +58,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     })
     // Journal line only (level 0): the feature that gives the box already shows it.
     // The shortcut opens the loot box manager.
-    if (source !== 'debug') {
+    if (source !== 'debug' && !silent) {
       const { t } = i18n.global
       toast(t('stores.lootBox.granted', {
         tier: t(`components.lootbox.tier.${tier}`),

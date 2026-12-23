@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
 <template>
   <dialog
     v-if="cur"
-    :key="store.queue.length"
+    :key="cur.id"
     ref="dlg"
     class="ultra-scene"
     data-test="ultra-scene"
@@ -559,7 +559,8 @@ onBeforeUnmount(() => {
               <ShlagemonImage :id="cur.base.id" :shiny="cur.shiny" />
             </div>
           </template>
-          <div v-show="ultraVisible" ref="ultra" class="ultra-scene__layer">
+          <!-- Masqué par une classe et pas par v-show : resetVisuals() vide les styles en ligne. -->
+          <div ref="ultra" class="ultra-scene__layer" :class="{ 'ultra-scene__layer--hidden': !ultraVisible }">
             <ShlagemonImage :id="cur.base.id" :ultra="true" />
           </div>
         </div>
@@ -629,6 +630,9 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   z-index: 2;
+}
+.ultra-scene__layer--hidden {
+  visibility: hidden;
 }
 .ultra-scene__ghost {
   opacity: 0;
