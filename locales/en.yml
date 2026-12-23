@@ -10985,6 +10985,12 @@ data:
         tapage: 'Noise complaint: win {n} fights'
     halloween:
       name: Halloween
+      quests:
+        porte: 'Trick or treat in the haunted tower block: win {n} fights'
+        bonbons: 'Sweets found in the stairwell: catch {n} Shlagémon'
+        citrouilles: 'Wriggling pumpkins: hatch {n} eggs'
+        zombies: 'Zombie costume, no costume needed: exhaust {n} Shlagémon'
+        butin: 'Empty the bin bag of loot: open {n} boxes'
     noel:
       name: Christmas in the hood
       quests:

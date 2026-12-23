@@ -10985,6 +10985,12 @@ data:
         tapage: 'Tapage nocturne : gagner {n} combats'
     halloween:
       name: Halloween
+      quests:
+        porte: 'Porte-à-porte dans le HLM hanté : gagner {n} combats'
+        bonbons: 'Bonbons trouvés dans la cage d’escalier : capturer {n} Shlagémons'
+        citrouilles: 'Des citrouilles qui gigotent : faire éclore {n} œufs'
+        zombies: 'Le costume de zombie sans costume : épuiser {n} Shlagémons'
+        butin: 'Vider le sac poubelle du butin : ouvrir {n} boîtes'
     noel:
       name: Noël à la cité
       quests:
@@ -11018,7 +11024,7 @@ data:
       quests:
         sport: 'Résolution sport : {n} victoires'
         outing: 'Résolution sortir : {n} captures'
-        sleep: 'Résolution dormir : {n} siestes à l''auberge'
+        sleep: "Résolution dormir : {n} siestes à l'auberge"
         settle: 'Résolution se ranger : {n} passage au dojo'
         gifts: 'Étrennes : ouvre {n} boîtes'
     paques:

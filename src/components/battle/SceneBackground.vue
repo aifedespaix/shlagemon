@@ -33,6 +33,7 @@ const style = computed(() => ({
     <FestivalGarland />
     <FestivalLanterns />
     <FestivalEqualizer />
+    <FestivalHaunt />
   </div>
 </template>
 
