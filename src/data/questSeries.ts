@@ -303,7 +303,7 @@ export const questSeries: QuestSeries[] = [
     ['burnout', 1],
     [
       'arcade',
-      7,
+      6,
       { kind: 'poi', poi: 'minigame' },
     ],
   ]),

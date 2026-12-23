@@ -5643,6 +5643,7 @@ components:
       leaveCancel: Stay
       navDone: Done
       navBack: Back
+      nextPlace: 'Next: {zone}'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9798,9 +9799,9 @@ data:
           line: "'Wear one out and bring it back. I need the work.'"
           hint: Fight with one Shlagémon until 100% fatigue.
         '6':
-          title: Win mini-games in 7 villages
-          line: "'Seven villages. You've got more stamps than I've got guests.'"
-          hint: Village mini-game, in 7 different villages.
+          title: Win mini-games in 6 villages
+          line: "'Six villages. You've got more stamps than I've got guests.'"
+          hint: 'Village mini-game: all six villages that have one.'
     ondejeune:
       title: Breakfast
       reward: Ondéjeune still owes you breakfast. Now in writing.

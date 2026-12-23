@@ -5650,6 +5650,7 @@ components:
       leaveCancel: Rester
       navDone: Terminées
       navBack: Retour
+      nextPlace: 'Prochain : {zone}'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -9798,9 +9799,9 @@ data:
           line: « Crève-en un de fatigue puis ramène-le. Faut bien que je travaille. »
           hint: Fais combattre le même Shlagémon jusqu'à 100 % de fatigue.
         '6':
-          title: Gagner un mini-jeu dans 7 villages
-          line: « Sept villages. T'as plus de tampons que moi de clients. »
-          hint: Mini-jeu d'un village, dans 7 villages différents.
+          title: Gagner un mini-jeu dans 6 villages
+          line: « Six villages. T'as plus de tampons que moi de clients. »
+          hint: "Mini-jeu d'un village : les six qui en ont un."
     ondejeune:
       title: Le petit déj
       reward: Ondéjeune te doit toujours le petit déj. Maintenant par écrit.

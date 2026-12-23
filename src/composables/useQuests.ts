@@ -1,3 +1,4 @@
+import type { SeriesStep } from '~/data/questSeries'
 import type { LootTierId } from '~/type/lootbox'
 import type { QuestStep, QuestTarget } from '~/type/quest'
 import type { SavageZoneId } from '~/type/zone'
@@ -5,7 +6,8 @@ import type { NotificationPoi } from '~/utils/notificationActions'
 import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
-import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, zoneBooks } from '~/data/quests'
+import { getArenaByZoneId } from '~/data/arenas'
+import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
@@ -25,6 +27,11 @@ export interface ZoneQuest {
   kind: 'main' | 'book' | 'discovery' | 'arc' | 'series'
   title: string
   detail: string
+}
+
+export interface QuestPlace {
+  zone: string
+  done: boolean
 }
 
 type PoiTarget = Extract<QuestTarget, { kind: 'poi' }>['poi']
@@ -111,6 +118,53 @@ export const useQuests = createSharedComposable(() => {
     return {
       value: Math.min(step.min, Math.floor(stats.value[step.stat] ?? 0)),
       min: step.min,
+    }
+  }
+
+  /** Lieux d'une étape qui en demande plusieurs différents (mini-jeux, badges, rois). */
+  function stepPlaces(id: string): QuestPlace[] {
+    const step = questSeries.flatMap(s => s.steps).find(s => s.id === id)
+    if (!step || store.done[id])
+      return []
+    if (step.stat === 'kings')
+      return savageQuestZones.map(z => ({ zone: z.id, done: !!progress.kingsDefeated[z.id] }))
+    if (step.stat !== 'arcade' && step.stat !== 'badge')
+      return []
+    const poi = step.stat === 'arcade'
+      ? 'minigame'
+      : 'arena'
+    return zonesData
+      // Seules quatre arènes délivrent un badge, même si d'autres villages ont le bâtiment.
+      .filter(z => z.type === 'village' && (poi === 'arena'
+        ? !!getArenaByZoneId(z.id)
+        : Object.values(z.pois).some(p => p.type === poi)))
+      .map(z => ({
+        zone: z.id,
+        done: poi === 'minigame'
+          ? (miniGame.winsByZone[z.id] ?? 0) > 0
+          : !!player.arenaBadges[getArenaByZoneId(z.id)?.id ?? ''],
+      }))
+  }
+
+  /** Le prochain lieu à faire, d'abord parmi ceux où le joueur peut aller. */
+  function nextPlace(id: string): QuestPlace | undefined {
+    const rest = stepPlaces(id).filter(p => !p.done)
+    return rest.find(p => isZoneReachable({ id: p.zone })) ?? rest[0]
+  }
+
+  /** Destination de « Y aller » pour une étape de série : pour plusieurs lieux, le prochain à faire. */
+  function targetOf(step: SeriesStep): QuestTarget | undefined {
+    const next = nextPlace(step.id)
+    if (!next)
+      return step.target
+    if (step.stat === 'kings')
+      return { kind: 'zone', zone: next.zone, king: true }
+    return {
+      kind: 'poi',
+      poi: step.stat === 'badge'
+        ? 'arena'
+        : 'minigame',
+      zone: next.zone,
     }
   }
 
@@ -355,6 +409,13 @@ export const useQuests = createSharedComposable(() => {
   /** Raison de griser « Y aller » ; un combat en cours n'en est pas une, il se confirme. */
   function goBlockedReason(target: QuestTarget | undefined): string | undefined {
     const panel = useMainPanelStore()
+    // Dans une activité, le départ la quitte : seule une zone fermée bloque.
+    if (panel.isActivity && !inFight()) {
+      const action = actionFor(target)
+      return action?.kind === 'travel' && !isZoneReachable({ id: action.zoneId })
+        ? i18n.global.t('stores.notifications.blocked.zoneUnreachable')
+        : undefined
+    }
     // Victoire de dresseur à encaisser : on ne part pas avant.
     const uncollected = panel.current === 'trainerBattle' && useQuestDetailStore().trainerStage === 'after'
     if (uncollected || (!inFight() && panel.current !== 'trainerBattle'))
@@ -377,7 +438,15 @@ export const useQuests = createSharedComposable(() => {
       miniGame.select(game)
     }
     const show: Record<PoiTarget, () => void> = {
-      arena: () => {},
+      // L'arène s'ouvre comme depuis le village, badge précédent compris.
+      arena: () => {
+        const data = getArenaByZoneId(zone.currentId)
+        if (!data || (data.requiredBadgeId && !player.hasBadge(data.requiredBadgeId)))
+          return
+        useArenaStore().open(data, zone.currentId)
+        useDialogStore().resetArenaDialogs()
+        panel.showArena()
+      },
       bar: panel.showBar,
       breeding: panel.showBreeding,
       casino: panel.showCasino,
@@ -655,6 +724,9 @@ export const useQuests = createSharedComposable(() => {
     zoneName,
     rewardOf,
     stepProgress,
+    stepPlaces,
+    nextPlace,
+    targetOf,
     claim,
     scan,
     start,

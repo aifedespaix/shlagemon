@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           </div>
           <div>
             <dd class="m-0 text-lg text-[#2be06a] font-extrabold tabular-nums">
-              {{ sub.totalPaid }} $
+              {{ fmt(sub.totalPaid) }} $
             </dd>
             <dt class="text-[10px] text-[#9aa39d]">
               {{ t('components.pc.player.Profile.paid') }}
@@ -144,7 +144,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           <li v-for="(e, i) in history" :key="`${e.day}-${i}`" class="flex items-center justify-between border-b border-white/5 py-1.5 text-xs">
             <span class="text-[#9aa39d]">{{ dayLabel(e.day) }}</span>
             <span class="min-w-0 flex-1 truncate px-2">{{ t(`components.pc.player.Profile.kind.${e.kind}`) }}</span>
-            <span class="text-[#ff8a8a] tabular-nums">-{{ e.amount }} $</span>
+            <span class="text-[#ff8a8a] tabular-nums">-{{ fmt(e.amount) }} $</span>
           </li>
         </ul>
       </section>

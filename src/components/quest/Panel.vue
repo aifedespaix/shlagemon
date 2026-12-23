@@ -246,8 +246,8 @@ const step = computed(() => {
       id: s.id,
       label: quests.seriesText(id, n, 'title'),
       hint: quests.seriesText(id, n, 'hint'),
-      target: s.target,
-      king: s.target?.kind === 'zone' && !!s.target.king,
+      target: quests.targetOf(s),
+      king: quests.targetOf(s)?.kind === 'zone' && (quests.targetOf(s) as { king?: boolean }).king === true,
     }
   }
   if (entry.value.kind === 'arc' && arcStepId.value) {
@@ -315,6 +315,7 @@ const detailId = computed(() => entry.value.kind === 'main'
             <span class="i-carbon-location mr-0.5 inline-block align-text-bottom" aria-hidden="true" />{{ step.hint }}
           </div>
           <QuestProgress :step="step.id" class="mt-1" />
+          <QuestPlaces :step="step.id" class="mt-1" />
           <QuestRewardChips v-if="quests.rewardOf(step.id)" class="mt-1" :reward="quests.rewardOf(step.id)!" />
           <div v-if="blocked" class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             {{ blocked }}
