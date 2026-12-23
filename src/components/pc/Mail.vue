@@ -31,7 +31,7 @@ const decisionRows = computed(() => folder.value === 'inbox'
       .filter(row => row.def?.channel === 'mail')
       .reverse()
   : [])
-const openDecision = computed(() => decisionRows.value.find(row => `decision:${row.entry.id}` === openId.value))
+const openDecision = computed(() => decisionRows.value.find(row => `decision:${row.entry.id}:${row.entry.at}` === openId.value))
 const opened = computed(() => bar.inbox.find(m => m.mail.id === openId.value))
 const hasOpen = computed(() => !!opened.value || !!openDecision.value)
 const spamCount = computed(() => bar.inbox.filter(m => m.mail.spam && !bar.mailRead[m.mail.id]).length)
@@ -90,13 +90,13 @@ watch(openId, () => {
         :class="narrow ? 'w-full' : 'w-72 shrink-0'"
         role="list"
       >
-        <li v-for="{ entry, def } in decisionRows" :key="`decision:${entry.id}`">
+        <li v-for="{ entry, def } in decisionRows" :key="`decision:${entry.id}:${entry.at}`">
           <button
             type="button"
             class="w-full flex items-start gap-2 border-b border-gray-100 px-2 py-2 text-left transition-colors dark:border-gray-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/30 focus-visible:-outline-offset-2"
-            :class="openId === `decision:${entry.id}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
-            :aria-current="openId === `decision:${entry.id}` ? 'true' : undefined"
-            @click="openId = `decision:${entry.id}`"
+            :class="openId === `decision:${entry.id}:${entry.at}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
+            :aria-current="openId === `decision:${entry.id}:${entry.at}` ? 'true' : undefined"
+            @click="openId = `decision:${entry.id}:${entry.at}`"
           >
             <PcAvatar :character="def!.from" class="h-9 w-9" />
             <span class="min-w-0 flex flex-1 flex-col">
@@ -104,7 +104,10 @@ watch(openId, () => {
                 <span class="min-w-0 flex-1 truncate text-sm" :class="entry.choice === undefined ? 'font-bold' : ''">{{ def!.from.name }}</span>
                 <span class="shrink-0 text-[10px] text-gray-500 dark:text-gray-400">{{ chatTime.short(entry.at) }}</span>
               </span>
-              <span class="truncate text-xs" :class="entry.choice === undefined ? 'font-semibold' : 'text-gray-600 dark:text-gray-300'">{{ t(def!.subject!) }}</span>
+              <span class="truncate text-xs" :class="entry.choice === undefined ? 'font-semibold' : 'text-gray-600 dark:text-gray-300'">
+                <span v-if="entry.choice !== undefined" class="i-carbon:checkmark-filled mr-0.5 inline-block align-[-2px] text-emerald-600 dark:text-emerald-400" :aria-label="t('components.pc.Mail.answered')" role="img" />
+                {{ t(def!.subject!) }}
+              </span>
             </span>
           </button>
         </li>

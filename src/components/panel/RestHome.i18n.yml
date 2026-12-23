@@ -43,8 +43,9 @@ fr:
   free: Libre
   addAria: 'Coucher quelqu''un dans le lit {n}'
   pickTitle: Coucher qui ?
-  pickBtn: 'À coucher · {n} fatigué | À coucher · {n} fatigués'
   noneBtn: Personne de fatigué
+  addSomeone: Coucher quelqu'un
+  fill: 'Coucher le plus fatigué | Coucher les {n} plus fatigués'
   freeBeds: '{n} lit libre | {n} lits libres'
   noBeds: Aucun lit libre
   emptyTitle: Personne ne pique du nez
@@ -93,8 +94,9 @@ en:
   free: Free
   addAria: 'Put someone in bed {n}'
   pickTitle: Put whom to bed?
-  pickBtn: 'To put to bed · {n} tired | To put to bed · {n} tired'
   noneBtn: Nobody is tired
+  addSomeone: Put someone to bed
+  fill: 'Put the most tired to bed | Put the {n} most tired to bed'
   freeBeds: '{n} free bed | {n} free beds'
   noBeds: No free bed
   emptyTitle: Nobody is nodding off
