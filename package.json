@@ -5,6 +5,7 @@
   "scripts": {
     "news": "node scripts/generate-news/generate-news.mjs",
     "build": "node scripts/generate-news/generate-news.mjs && vite-ssg build",
+    "build:apk": "node scripts/apk/build.mjs",
     "i18n": "node scripts/merge-i18n/merge-i18n.cjs",
     "dev": "vite --port 3333 --open --host",
     "lint": "eslint .",
@@ -27,6 +28,10 @@
     "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
+    "@capacitor/app": "catalog:frontend",
+    "@capacitor/core": "catalog:frontend",
+    "@capacitor/filesystem": "catalog:frontend",
+    "@capacitor/share": "catalog:frontend",
     "@floating-ui/dom": "catalog:frontend",
     "@headlessui/vue": "catalog:frontend",
     "@unhead/vue": "catalog:frontend",
@@ -49,6 +54,8 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:dev",
+    "@capacitor/android": "catalog:dev",
+    "@capacitor/cli": "catalog:dev",
     "@iconify-json/carbon": "catalog:dev",
     "@iconify-json/game-icons": "catalog:dev",
     "@iconify-json/iconoir": "catalog:dev",

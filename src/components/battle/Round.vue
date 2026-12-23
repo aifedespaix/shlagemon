@@ -127,8 +127,6 @@ const ballStore = useBallStore()
 /** Croa de l'espace : vrai tant qu'il lance seul les balles sur l'ennemi affiché. */
 let croaActive = false
 let croaTimer: ReturnType<typeof setTimeout> | undefined
-/** PV de l'ennemi avant que le Croa l'affaiblisse, rendus s'il renonce. */
-let croaHpBefore: number | null = null
 /** Étape de la tentative de capture, affichée sur la carte de l'ennemi. */
 const captureState = ref<CaptureState | null>(null)
 /**
@@ -475,7 +473,7 @@ function stopBattleForCapture() {
 
 function stopCroa() {
   croaActive = false
-  croaHpBefore = null
+  battleStore.sparedId = null
   if (croaTimer)
     clearTimeout(croaTimer)
   croaTimer = undefined
@@ -486,12 +484,9 @@ function croaNoBallToast() {
   toast.info(t('components.battle.Round.croa.empty'), { category: 'combat', level: 1 })
 }
 
-/** Le Croa renonce (plus de balle adaptée) : l'ennemi retrouve ses PV et le combat normal reprend. */
+/** Le Croa renonce (plus de balle adaptée) : le combat normal reprend. */
 function croaGiveUp() {
-  const hp = croaHpBefore
   stopCroa()
-  if (hp !== null)
-    displayedEnemy.value.hpCurrent = hp
   croaNoBallToast()
   startBattle()
 }
@@ -520,7 +515,7 @@ function croaStep() {
 
 /**
  * À l'arrivée d'un ennemi : si le Croa le retient et peut vraiment lancer (badge et balle
- * adaptée), il le laisse à 1 PV et commence à lancer. Sinon le combat reste normal.
+ * adaptée), le combat se joue normalement mais l'ennemi ne peut pas tomber sous 1 PV.
  */
 function engageCroa() {
   stopCroa()
@@ -531,19 +526,18 @@ function engageCroa() {
     croaNoBallToast()
     return
   }
-  croaActive = true
-  // Le combat s'arrête tout de suite : sinon un coup (auto ou au doigt) peut mettre
-  // l'ennemi K.O. avant le premier lancer, et la capture est perdue.
-  stopBattle()
-  croaTimer = setTimeout(() => {
-    if (!croaActive)
-      return
-    croaHpBefore = displayedEnemy.value.hpCurrent
-    displayedEnemy.value.hpCurrent = 1
-    syncEnemyHp()
-    croaStep()
-  }, 700)
+  battleStore.sparedId = enemy.id
 }
+
+/** L'ennemi retenu est tombé à 1 PV : le Croa arrête le combat et lance ses balles. */
+watch(enemyHp, (hp) => {
+  if (croaActive || hp !== 1 || !battleActive.value || battleStore.sparedId !== displayedEnemy.value.id)
+    return
+  croaActive = true
+  stopBattle()
+  // Le temps de voir la barre tomber avant le premier lancer.
+  croaTimer = setTimeout(croaStep, 700)
+})
 
 function startBattle() {
   // Capture en cours : la reprise est faite par onCaptureEnd (échec) ou par le nouvel ennemi (succès).

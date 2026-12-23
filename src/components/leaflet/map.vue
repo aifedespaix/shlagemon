@@ -557,8 +557,8 @@ html.dark .zm .zm-lock {
   gap: 1px;
   border: 2px solid rgb(var(--brand-solid));
   border-radius: 9999px;
-  background: #fff;
-  color: rgb(var(--brand-solid));
+  background: var(--zm-chip-bg);
+  color: rgb(var(--brand-ink));
   font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
