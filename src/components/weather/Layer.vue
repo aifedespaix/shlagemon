@@ -11,7 +11,8 @@ const shown = computed(() => weather.active && !arena.inBattle && !laboratory.is
 
 <template>
   <template v-if="shown">
-    <div v-if="weather.id !== 'clear'" class="weather" :class="`is-${weather.id}`" />
+    <WeatherSnowfall v-if="weather.id === 'snow'" />
+    <div v-else-if="weather.id !== 'clear'" class="weather" :class="`is-${weather.id}`" />
     <div v-if="weather.night" class="weather-night" />
   </template>
 </template>
@@ -45,20 +46,6 @@ const shown = computed(() => weather.active && !arena.inBattle && !laboratory.is
   mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 1.5px 29px);
   animation: fall-rain 0.5s linear infinite;
 }
-.is-snow::before {
-  background-image:
-    radial-gradient(circle, #fff 0 2.5px, transparent 3px), radial-gradient(circle, #fff 0 1.5px, transparent 2px),
-    radial-gradient(circle, #fff 0 2px, transparent 2.5px);
-  background-size:
-    100px 100px,
-    50px 100px,
-    100px 50px;
-  background-position:
-    0 0,
-    27px 61px,
-    73px 19px;
-  animation: fall-snow 7s linear infinite;
-}
 .is-fog::before {
   background: repeating-linear-gradient(
     180deg,
@@ -85,11 +72,6 @@ const shown = computed(() => weather.active && !arena.inBattle && !laboratory.is
 @keyframes fall-rain {
   to {
     transform: translateY(200px);
-  }
-}
-@keyframes fall-snow {
-  to {
-    transform: translateY(100px);
   }
 }
 @keyframes drift-fog {
