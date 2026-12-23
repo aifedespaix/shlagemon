@@ -6,11 +6,12 @@
  */
 import type { QuestStep } from '~/type/quest'
 import { ARC_VILLAGE, arcSteps, discoveries, zoneBooks } from '~/data/quests'
+import { dailyClaimable, dailyDone } from '~/utils/dailyQuests'
 import { dayKey } from '~/utils/dayKey'
 
 interface Entry {
   key: string
-  kind: 'main' | 'series' | 'arc' | 'books' | 'discoveries'
+  kind: 'main' | 'daily' | 'series' | 'arc' | 'books' | 'discoveries'
   short: string
   icon?: string
   portrait?: string
@@ -93,6 +94,19 @@ const entries = computed<Entry[]>(() => {
     claim: mainClaims.value,
     done: !quests.current.value,
   })
+  if (store.daily) {
+    const daily = store.daily.quests
+    list.push({
+      key: 'daily',
+      kind: 'daily',
+      short: t(`${k}.short.daily`),
+      icon: 'i-carbon-calendar',
+      count: daily.filter(dailyDone).length,
+      total: daily.length,
+      claim: dailyClaimable(store.daily),
+      done: daily.every(dailyDone),
+    })
+  }
   if (quests.arcVisible.value) {
     list.push({
       key: 'arc',
@@ -196,6 +210,13 @@ const header = computed(() => {
       kind: t(`${k}.main`),
       title: `${chapterNumber.value}. ${t(`data.quests.chapter.${chapter.value.id}.title`)}`,
       line: t(`data.quests.chapter.${chapter.value.id}.note`),
+    }
+  }
+  if (e.kind === 'daily') {
+    return {
+      kind: t(`${k}.side`),
+      title: t(`${k}.daily.title`),
+      line: t(`${k}.daily.line`),
     }
   }
   if (series.value) {
@@ -337,6 +358,8 @@ const detailId = computed(() => entry.value.kind === 'main'
             <span v-if="i + 1 < chapterNumber" class="i-carbon-checkmark-filled text-emerald-600" :aria-label="t(`${k}.done`)" />
           </li>
         </ol>
+
+        <QuestDaily v-if="entry.kind === 'daily'" />
 
         <ul v-if="entry.kind === 'books'" class="mt-1">
           <li v-for="book in sortedBooks" :key="book.zone" class="flex items-center gap-2 border-t border-slate-200 py-1 dark:border-slate-700">

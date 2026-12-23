@@ -6,6 +6,7 @@ import type { SlotSymbol } from '~/utils/casino/slots'
 import type { TarotState } from '~/utils/casino/tarotGame'
 import { defineStore } from 'pinia'
 import { notifyAchievement } from '~/stores/achievements'
+import { useQuestsStore } from '~/stores/quests'
 import {
   BJ_MAX_STAKE,
   BJ_MIN_STAKE,
@@ -192,6 +193,7 @@ export const useCasinoStore = defineStore('casino', () => {
     hand.phase = 'done'
     // Toute main finie compte pour la quête ; le succès, lui, veut un naturel.
     notifyAchievement({ type: 'tally', key: 'bjhand' })
+    useQuestsStore().trackDaily({ kind: 'blackjack' })
     if (hand.outcome === 'blackjack')
       notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout

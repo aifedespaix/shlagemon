@@ -169,6 +169,11 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
   if (result === 'win') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
     progress.addWin(zone.current.id)
+    useQuestsStore().trackDaily({
+      kind: 'win',
+      zone: zone.current.id,
+      types: defeated.base.types.map(type => type.id),
+    })
     const coinsBefore = game.shlagidolar
     game.addShlagidolar(cuckMoneyReward(
       zone.rewardMultiplier,

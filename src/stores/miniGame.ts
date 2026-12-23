@@ -1,6 +1,7 @@
 import type { MiniGameId } from '~/type/minigame'
 import { defineStore } from 'pinia'
 import { getMiniGame } from '~/data/minigames'
+import { useQuestsStore } from '~/stores/quests'
 
 export const useMiniGameStore = defineStore('miniGame', () => {
   const currentId = ref<MiniGameId | null>(null)
@@ -45,6 +46,7 @@ export const useMiniGameStore = defineStore('miniGame', () => {
       const zoneId = useZoneStore().currentId
       winsByZone.value[zoneId] = (winsByZone.value[zoneId] ?? 0) + 1
       notifyAchievement({ type: 'minigame-win' })
+      useQuestsStore().trackDaily({ kind: 'villagegame' })
     }
     if (result === 'win')
       phase.value = 'success'

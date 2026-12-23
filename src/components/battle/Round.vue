@@ -584,6 +584,7 @@ async function onCaptureEnd(success: boolean) {
     useStatsStore().recordFight(dex.activeShlagemon?.id, props.enemy, 'capture')
     motionOnboarding.registerCapture(viaGesture)
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
+    useQuestsStore().trackDaily({ kind: 'capture' })
     if (props.enemy.isUltra)
       ultraShinySfx()
     if (dex.activeShlagemon) {

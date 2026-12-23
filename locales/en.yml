@@ -5696,6 +5696,7 @@ components:
         arc: Ondéjeune
         books: Logbooks
         discoveries: Discoveries
+        daily: Today
       youAreThere: You're there
       leaveTitle: Give up and go?
       leaveText: The game in progress will be lost.
@@ -5704,6 +5705,25 @@ components:
       navDone: Done
       navBack: Back
       nextPlace: 'Next: {zone}'
+      daily:
+        title: Daily quests
+        line: Three new ones every day. A missed one is simply replaced.
+        reroll: Swap this quest (once a day)
+        bonus: One box per quest. All three done, one extra rare box.
+        quest:
+          type: Beat {n} {type}-type Shlagémon
+          zone: 'Win {n} fights: {zone}'
+          trainer: Beat {n} trainers
+          capture: Catch {n} Shlagémon
+          arena: Win an arena fight (badge or Challenge)
+          hatch: Hatch an egg
+          hatchType: Hatch a {type} egg
+          rest: Put a Shlagémon down for a nap at the inn
+          villagegame: Win a village mini-game
+          pcgame: Solve a game on a PC
+          blackjack: Play {n} blackjack hands
+          expedition: Send an expedition
+          purs: Earn {n} pure Schlags
   stats:
     Adventure:
       playtime: Play time

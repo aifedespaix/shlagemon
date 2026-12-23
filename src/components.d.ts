@@ -336,6 +336,7 @@ declare module 'vue' {
     PoulaillerEggBox: typeof import('./components/poulailler/EggBox.vue')['default']
     PoulaillerRarityPips: typeof import('./components/poulailler/RarityPips.vue')['default']
     PwaInstallBanner: typeof import('./components/pwa/InstallBanner.vue')['default']
+    QuestDaily: typeof import('./components/quest/Daily.vue')['default']
     QuestDetailModal: typeof import('./components/quest/DetailModal.vue')['default']
     QuestGoButton: typeof import('./components/quest/GoButton.vue')['default']
     QuestLeaveModal: typeof import('./components/quest/LeaveModal.vue')['default']
