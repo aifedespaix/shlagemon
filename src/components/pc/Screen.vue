@@ -48,6 +48,9 @@ const desktopIcons = ref<{ resetLayout: () => void } | null>(null)
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const files = usePcFilesStore()
+const pcApps = usePcAppsStore()
+// Une application arrive avec son village, même si le panneau des quêtes n'a rien relu.
+usePcApps().sync()
 const secrets = usePcSecretsStore()
 // Files left by other customers appear as the player progresses.
 watchEffect(() => secrets.discover())
@@ -240,9 +243,16 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
 }
 
 /** Badge of unread items of each app. */
+/** The market only writes once its app has arrived. */
+const marketMessages = computed(() => pcApps.isOpen('etron')
+  ? market.pendingMessages.length
+  : 0)
+const marketMails = computed(() => pcApps.isOpen('etron')
+  ? market.pendingMail.length
+  : 0)
 const badges = computed<Partial<Record<AppId | 'counter', number>>>(() => ({
-  messenger: bar.unreadChats + market.pendingMessages.length,
-  mail: bar.unreadMails + market.pendingMail.length,
+  messenger: bar.unreadChats + marketMessages.value,
+  mail: bar.unreadMails + marketMails.value,
   counter: bar.groupUnread,
   touitere: bar.unreadPosts,
 }))
@@ -266,8 +276,11 @@ const apps = computed(() => ([
   'paint',
   'antivirus',
   'trash',
-] as const).map(id => ({
+] as const).filter(id => pcApps.isOpen(id === 'counter'
+  ? 'messenger'
+  : id)).map(id => ({
   id,
+  fresh: id in pcApps.unseen,
   ...appLook[id],
   label: t(`components.pc.Screen.apps.${id}`),
   badge: badges.value[id] ?? 0,
@@ -278,9 +291,18 @@ const desktopEntries = computed<DesktopEntry[]>(() => [
   ...apps.value.map(app => ({
     id: app.id,
     label: app.label,
-    aria: app.badge
-      ? `${app.label}, ${t('components.pc.Screen.unread', { n: app.badge }, app.badge)}`
-      : app.label,
+    aria: [
+      app.label,
+      app.fresh
+        ? t('components.pc.Screen.fresh')
+        : '',
+      app.badge
+        ? t('components.pc.Screen.unread', { n: app.badge }, app.badge)
+        : '',
+    ].filter(Boolean).join(', '),
+    fresh: app.fresh
+      ? t('components.pc.Screen.fresh')
+      : undefined,
     icon: app.icon,
     tile: app.tile,
     badge: app.badge,
@@ -405,6 +427,7 @@ function setMessenger(el: unknown) {
 
 function openApp(app: AppId, chat?: string, extra: Partial<Pick<PcWindow, 'start' | 'file' | 'parent'>> & { key?: string } = {}) {
   startMenu.value = false
+  pcApps.markSeen(app)
   const key = extra.key ?? app
   const existing = windows.value.find(w => w.key === key)
   if (existing) {
@@ -580,7 +603,16 @@ function wantedNotices() {
 
 function welcome() {
   wantedNotices()
-  const count = bar.unreadChats + bar.unreadMails + market.pendingMail.length + market.pendingMessages.length
+  const arrived = Object.keys(pcApps.unseen) as AppId[]
+  if (arrived.length) {
+    notify({
+      title: t('components.pc.Screen.arrived'),
+      text: arrived.map(id => t(`components.pc.Screen.apps.${id}`)).join(', '),
+      icon: appLook[arrived[0]].icon,
+      open: () => launch(arrived[0]),
+    })
+  }
+  const count = bar.unreadChats + bar.unreadMails + marketMails.value + marketMessages.value
   if (!count)
     return
   notify({
@@ -593,7 +625,7 @@ function welcome() {
 
 const pendingIds = computed(() => bar.contacts.filter(c => c.pendingId).map(c => c.pendingId!))
 watch(pendingIds, (ids, before) => {
-  if (!sessionOpen.value)
+  if (!sessionOpen.value || !pcApps.isOpen('messenger'))
     return
   for (const id of ids.filter(id => !before.includes(id))) {
     const contact = bar.contacts.find(c => c.pendingId === id)
@@ -631,7 +663,7 @@ useIntervalFn(() => market.sync(), 10_000)
 
 const decisionIds = computed(() => market.decisions.map(d => d.id))
 watch(decisionIds, (ids, before) => {
-  if (!sessionOpen.value)
+  if (!sessionOpen.value || !pcApps.isOpen('etron'))
     return
   for (const id of ids.filter(id => !before.includes(id))) {
     const def = etronDecision(id)
@@ -651,7 +683,7 @@ watch(decisionIds, (ids, before) => {
 
 const postIds = computed(() => bar.feed.map(p => p.post.id))
 watch(postIds, (ids, before) => {
-  if (!sessionOpen.value)
+  if (!sessionOpen.value || !pcApps.isOpen('touitere'))
     return
   for (const id of ids.filter(id => !before.includes(id))) {
     const post = bar.feed.find(p => p.post.id === id)?.post
@@ -669,7 +701,7 @@ watch(postIds, (ids, before) => {
 // A regular finished a chat: another character whispers about it in their own DM.
 const asideIds = computed(() => Object.keys(bar.asides))
 watch(asideIds, (ids, before) => {
-  if (!sessionOpen.value)
+  if (!sessionOpen.value || !pcApps.isOpen('messenger'))
     return
   for (const id of ids.filter(id => !before.includes(id))) {
     const patron = bar.asideSpeaker(id)
@@ -692,6 +724,9 @@ onMounted(() => {
 /* ---------- Viruses ---------- */
 
 function infect(virus: PcVirusId) {
+  // Pas de virus tant qu'il n'y a rien pour s'en débarrasser.
+  if (!pcApps.isOpen('antivirus'))
+    return
   const fresh = secrets.infect(virus)
   sfx.play('gWrong')
   notify({
@@ -834,7 +869,7 @@ function launchOignon() {
 
     <!-- Desktop -->
     <template v-else>
-      <PcMalware :quiet="immersive" @infect="infect" />
+      <PcMalware v-if="pcApps.isOpen('antivirus')" :quiet="immersive" @infect="infect" />
 
       <div ref="desktop" class="relative min-h-0 flex-1">
         <PcDesktopIcons

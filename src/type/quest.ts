@@ -1,9 +1,10 @@
+import type { PcLockedApp } from '~/data/pc/unlocks'
 import type { LootTierId } from '~/type/lootbox'
 
 /** Où mène le bouton « Y aller » d'une quête. */
 export type QuestTarget
   = | { kind: 'zone', zone: string, king?: boolean }
-    | { kind: 'poi', poi: 'arena' | 'breeding' | 'dojo' | 'factory' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch' | 'poulailler' | 'emmosuce' | 'casino' | 'minigame', zone?: string }
+    | { kind: 'poi', poi: 'arena' | 'breeding' | 'dojo' | 'factory' | 'laboratory' | 'bar' | 'shop' | 'restHome' | 'couch' | 'poulailler' | 'emmosuce' | 'casino' | 'minigame', zone?: string, app?: PcLockedApp }
     | { kind: 'missing' }
     | { kind: 'multiExp' }
 

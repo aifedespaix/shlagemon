@@ -49,6 +49,7 @@ const PERSISTED_STORE_GETTERS = {
   miniGame: useMiniGameStore,
   multiExp: useMultiExpStore,
   multiExpAuto: useMultiExpAutoStore,
+  pcApps: usePcAppsStore,
   pcFiles: usePcFilesStore,
   pcGames: usePcGamesStore,
   pcSecrets: usePcSecretsStore,

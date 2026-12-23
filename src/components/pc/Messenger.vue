@@ -33,7 +33,10 @@ const { width } = useElementSize(root)
 const narrow = computed(() => width.value > 0 && width.value < 560)
 
 /** Messages of the market that ask for an answer, newest first. */
-const decisionRows = computed(() => market.decisions
+const pcApps = usePcAppsStore()
+const decisionRows = computed(() => (pcApps.isOpen('etron')
+  ? market.decisions
+  : [])
   .map(entry => ({
     entry,
     def: etronDecision(entry.id),

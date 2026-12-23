@@ -3534,6 +3534,8 @@ components:
         patriot1: 'PASS IT ON: they are hiding that it was better before.'
         patriot2: "PASS IT ON: tonight's debate, for or for."
         patriot3: 'PASS IT ON: your neighbour has a Shlagémon that is not from here.'
+      fresh: New
+      arrived: New on the computer
     Window:
       minimize: Minimize
       close: Close
@@ -12698,6 +12700,9 @@ stores:
   combos:
     discovered: 'Mix discovered: {name}! Written down in your notebook.'
     visitor: Your mix lured {name}!
+  pcApps:
+    arrived: 'New on the computers: {apps}'
+    locked: '{app} comes to the computers with {village}.'
 common:
   loading: Loading…
   pleaseWait: Please wait

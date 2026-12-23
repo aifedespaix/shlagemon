@@ -25,6 +25,7 @@ function setWallpaper() {
   files.setWallpaper(props.file)
   dialogs.toast(t('composables.usePcFileActions.wallpaperSet'))
 }
+const pcApps = usePcAppsStore()
 </script>
 
 <template>
@@ -40,7 +41,7 @@ function setWallpaper() {
         <span class="i-carbon:image" aria-hidden="true" />
         {{ isWallpaper ? t('components.pc.Viewer.current') : t('composables.usePcFileActions.wallpaper') }}
       </UiButton>
-      <UiButton v-if="!files.isAsset(file)" variant="ghost" tone="neutral" size="sm" native-type="button" @click="shell.openPaint({ file })">
+      <UiButton v-if="!files.isAsset(file) && pcApps.isOpen('paint')" variant="ghost" tone="neutral" size="sm" native-type="button" @click="shell.openPaint({ file })">
         <span class="i-carbon:paint-brush" aria-hidden="true" />
         {{ t('composables.usePcFileActions.editPaint') }}
       </UiButton>

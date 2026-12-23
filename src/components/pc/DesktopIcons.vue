@@ -16,6 +16,8 @@ export interface DesktopEntry {
   icon: string
   tile: string
   badge?: number
+  /** Label of the « new » pill of an app that just arrived. */
+  fresh?: string
   /** Right click / long press menu of this icon. */
   menu?: () => PcMenuEntry[]
 }
@@ -183,6 +185,13 @@ defineExpose({ resetLayout })
         >
           <span class="relative h-12 w-12 flex items-center justify-center rounded-xl shadow-lg ring-2 ring-white/40" :class="entry.tile">
             <PcAppIcon :icon="entry.icon" class="h-8 w-8" />
+            <span
+              v-if="entry.fresh"
+              class="absolute bottom-0 rounded-full bg-emerald-600 px-1 text-[9px] font-bold leading-3 ring-1 ring-white"
+              aria-hidden="true"
+            >
+              {{ entry.fresh }}
+            </span>
             <span
               v-if="entry.badge"
               class="absolute min-w-5 rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-5 ring-2 ring-white -right-2 -top-2"
