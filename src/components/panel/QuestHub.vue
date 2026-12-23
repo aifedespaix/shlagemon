@@ -6,9 +6,10 @@ const focus = useAchievementFocusStore()
 const tabs = ['quests', 'achievements'] as const
 const buttons = ref<HTMLButtonElement[]>([])
 const achievements = useAchievementsStore()
+const festival = useFestival()
 /** Récompenses qui attendent dans chaque onglet. */
 const rewards = computed(() => ({
-  quests: quests.claimable.value.length,
+  quests: quests.claimable.value.length + festival.claimable.value,
   achievements: achievements.claimableList.length,
 }))
 

@@ -79,6 +79,7 @@ export const useQuests = createSharedComposable(() => {
   const resistance = useResistanceStore()
   const laboratory = useLaboratoryStore()
   const achievements = useAchievementsStore()
+  const festival = useFestival()
   const pcFiles = usePcFilesStore()
   const factory = useFactoryStore()
   const emmosuce = useEmmosuceStore()
@@ -373,7 +374,7 @@ export const useQuests = createSharedComposable(() => {
   })
 
   /** Récompenses à aller chercher, quêtes et succès confondus : la pastille des onglets. */
-  const rewardCount = computed(() => claimable.value.length + achievements.claimableList.length)
+  const rewardCount = computed(() => claimable.value.length + festival.claimable.value + achievements.claimableList.length)
 
   function claim(ids: readonly string[]) {
     const pending = ids.filter(id => claimable.value.includes(id))

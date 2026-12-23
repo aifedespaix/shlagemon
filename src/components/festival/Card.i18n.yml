@@ -1,9 +1,11 @@
 fr:
+  kind: Fête
   left: 'Dernier jour | Encore {n} jours'
-  claim: Réclamer
+  claim: Récupérer
   chest: Finis toutes les quêtes pour le coffre de fête
   chestWon: Coffre de fête gagné
 en:
+  kind: Event
   left: 'Last day | {n} days left'
   claim: Claim
   chest: Finish every quest to get the festive chest

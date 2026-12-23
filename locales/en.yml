@@ -6215,6 +6215,7 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+      kind: Event
     Eggs:
       egg: Hidden Easter egg
     decor:

@@ -11,7 +11,7 @@ import { dayKey } from '~/utils/dayKey'
 
 interface Entry {
   key: string
-  kind: 'main' | 'daily' | 'series' | 'arc' | 'books' | 'discoveries'
+  kind: 'festival' | 'main' | 'daily' | 'series' | 'arc' | 'books' | 'discoveries'
   short: string
   icon?: string
   portrait?: string
@@ -21,9 +21,12 @@ interface Entry {
   done: boolean
   /** Étape en cours, pour la barre fine de la tuile. */
   step?: string
+  /** Couleur de la fête, pour que sa tuile se repère. */
+  accent?: string
 }
 
 const { t } = useI18n()
+const festival = useFestival()
 const quests = useQuests()
 const store = quests.store
 const zone = useZoneStore()
@@ -84,6 +87,23 @@ function side(choice: 'caillou' | 'ondejeune') {
 const entries = computed<Entry[]>(() => {
   const list: Entry[] = []
   const required = chapter.value.steps
+  // La fête passe devant : elle ne dure que quelques jours.
+  const edition = festival.edition.value
+  if (edition && festival.quests.value.length) {
+    const id = edition.festival.id
+    const wanted = festival.quests.value
+    list.push({
+      key: 'festival',
+      kind: 'festival',
+      short: t(`data.festivals.${id}.${edition.festival.nameKey?.(edition.start.getFullYear()) ?? 'name'}`),
+      icon: edition.festival.icon,
+      accent: edition.festival.accent,
+      count: wanted.filter(festival.isClaimed).length,
+      total: wanted.length,
+      claim: wanted.filter(q => !festival.isClaimed(q) && festival.value(q) >= q.min).map(q => q.id),
+      done: festival.allClaimed.value,
+    })
+  }
   list.push({
     key: 'main',
     kind: 'main',
@@ -167,7 +187,8 @@ const doneCount = computed(() => entries.value.filter(isDone).length)
 /** À récupérer d'abord, puis en cours ; les terminées à part. */
 const tiles = computed(() => entries.value
   .filter(e => isDone(e) === showDone.value)
-  .sort((a, b) => Number(!a.claim.length) - Number(!b.claim.length)))
+  .sort((a, b) => Number(b.kind === 'festival') - Number(a.kind === 'festival')
+    || Number(!a.claim.length) - Number(!b.claim.length)))
 
 /** Avancement de l'étape en cours, en pour cent, si elle demande une quantité. */
 function tileProgress(e: Entry) {
@@ -177,6 +198,21 @@ function tileProgress(e: Entry) {
   return p
     ? p.value / p.min * 100
     : null
+}
+
+const achievements = useAchievementsStore()
+const achievementRewards = computed(() => achievements.claimableList.length)
+const festivalReady = () => festival.quests.value.filter(q => !festival.isClaimed(q) && festival.value(q) >= q.min)
+/** Les récompenses de fête ne passent pas par le carnet des quêtes. */
+function claimEntry(e: Entry) {
+  if (e.kind === 'festival')
+    festivalReady().forEach(festival.claim)
+  else
+    quests.claim(e.claim)
+}
+function claimEverything() {
+  festivalReady().forEach(festival.claim)
+  quests.claim(quests.claimable.value)
 }
 
 const showPath = ref(false)
@@ -210,6 +246,14 @@ const header = computed(() => {
       kind: t(`${k}.main`),
       title: `${chapterNumber.value}. ${t(`data.quests.chapter.${chapter.value.id}.title`)}`,
       line: t(`data.quests.chapter.${chapter.value.id}.note`),
+    }
+  }
+  if (e.kind === 'festival') {
+    const days = festival.left.value
+    return {
+      kind: `${t('components.festival.Card.kind')} · ${t('components.festival.Card.left', { n: days }, days)}`,
+      title: e.short,
+      line: '',
     }
   }
   if (e.kind === 'daily') {
@@ -298,19 +342,24 @@ const detailId = computed(() => entry.value.kind === 'main'
 </script>
 
 <template>
-  <div class="h-full min-h-0 min-w-0 w-full flex flex-col gap-1.5 p-1" data-test="quest-panel">
-    <FestivalCard />
+  <div class="tiny-scrollbar h-full min-h-0 min-w-0 w-full flex flex-col gap-1.5 overflow-y-auto p-1" data-test="quest-panel">
     <section
-      class="min-h-0 flex flex-1 flex-col border-2 rounded-lg"
+      class="min-h-32 flex flex-1 flex-col overflow-hidden border-2 rounded-lg"
       :class="entry.kind === 'main' ? 'border-brand-500' : 'border-slate-200 dark:border-slate-700'"
+      :style="entry.accent ? { borderColor: entry.accent } : undefined"
       :aria-label="header.title"
       data-test="quest-focus"
     >
       <div :key="entry.key" class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-1.5">
-        <div class="flex items-center gap-2">
+        <!-- `data-festival` : le décor de la fête habille cet en-tête. -->
+        <div
+          class="flex items-center gap-2"
+          :class="entry.kind === 'festival' ? 'rounded-md px-1 py-0.5' : ''"
+          :data-festival="entry.kind === 'festival' ? festival.edition.value?.festival.id : undefined"
+        >
           <div class="h-11 w-11 flex flex-none items-center justify-center overflow-hidden">
             <CharacterImage v-if="entry.portrait" :id="entry.portrait" :alt="header.title" :icon="entry.icon" class="h-full w-full object-cover object-top" />
-            <span v-else class="text-2xl text-brand-500" :class="entry.icon" aria-hidden="true" />
+            <span v-else class="text-2xl text-brand-500" :class="entry.icon" :style="{ color: entry.accent }" aria-hidden="true" />
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-baseline gap-2 text-[11px] text-slate-500 dark:text-slate-400">
@@ -361,6 +410,7 @@ const detailId = computed(() => entry.value.kind === 'main'
         </ol>
 
         <QuestDaily v-if="entry.kind === 'daily'" />
+        <FestivalCard v-if="entry.kind === 'festival'" />
 
         <ul v-if="entry.kind === 'books'" class="mt-1">
           <li v-for="book in sortedBooks" :key="book.zone" class="flex items-center gap-2 border-t border-slate-200 py-1 dark:border-slate-700">
@@ -391,7 +441,7 @@ const detailId = computed(() => entry.value.kind === 'main'
       </div>
 
       <!-- L'action principale reste là, quoi que fasse le contenu. -->
-      <div class="flex flex-none items-center gap-2 border-t border-slate-200 px-2 py-1 dark:border-slate-700">
+      <div v-if="entry.kind === 'main' || detailId || entry.claim.length || step?.target" class="flex flex-none items-center gap-2 border-t border-slate-200 px-2 py-1 dark:border-slate-700">
         <button v-if="entry.kind === 'main'" type="button" class="min-h-8 text-xs text-slate-500 underline dark:text-slate-400" :aria-expanded="showPath" @click="showPath = !showPath">
           {{ t(`${k}.path`) }}
         </button>
@@ -399,7 +449,7 @@ const detailId = computed(() => entry.value.kind === 'main'
           {{ t(`${k}.details`) }}
         </button>
         <span class="flex-1" />
-        <UiButton v-if="entry.claim.length" size="sm" variant="plain" tone="ok" @click="quests.claim(entry.claim)">
+        <UiButton v-if="entry.claim.length" size="sm" variant="plain" tone="ok" @click="claimEntry(entry)">
           <div class="i-carbon-gift" />
           {{ t(`${k}.claim`) }}{{ entry.claim.length > 1 ? ` (${entry.claim.length})` : '' }}
         </UiButton>
@@ -411,14 +461,14 @@ const detailId = computed(() => entry.value.kind === 'main'
     <div class="w-full flex flex-none items-start gap-1">
       <QuestStrip :key="String(showDone)" class="flex-1" :label="t(`${k}.choose`)" :active="entry.key">
         <button
-          v-if="quests.claimable.value.length > entry.claim.length"
+          v-if="quests.rewardCount.value - achievementRewards > entry.claim.length"
           type="button"
           class="h-16 w-18 flex flex-none flex-col snap-start items-center justify-center gap-0.5 rounded-lg bg-emerald-600 p-1 text-white"
           data-test="quest-claim-all"
-          @click="quests.claim(quests.claimable.value)"
+          @click="claimEverything"
         >
           <span class="i-carbon-gift text-lg" aria-hidden="true" />
-          <span class="text-center text-[10px] font-bold leading-tight">{{ t(`${k}.claimAll`) }} ({{ quests.claimable.value.length }})</span>
+          <span class="text-center text-[10px] font-bold leading-tight">{{ t(`${k}.claimAll`) }} ({{ quests.rewardCount.value - achievementRewards }})</span>
         </button>
         <button
           v-for="e in tiles"
@@ -428,11 +478,12 @@ const detailId = computed(() => entry.value.kind === 'main'
           :aria-selected="e.key === entry.key"
           class="relative h-16 w-18 flex flex-none flex-col snap-start items-center justify-center gap-0.5 border-2 rounded-lg p-1"
           :class="e.key === entry.key ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'"
+          :style="e.accent ? { borderColor: e.accent } : undefined"
           @click="select(e.key)"
         >
           <span class="h-7 w-7 flex items-center justify-center overflow-hidden">
             <CharacterImage v-if="e.portrait" :id="e.portrait" alt="" :icon="e.icon" class="h-full w-full object-cover object-top" />
-            <span v-else class="text-lg text-brand-500" :class="e.icon" aria-hidden="true" />
+            <span v-else class="text-lg text-brand-500" :class="e.icon" :style="{ color: e.accent }" aria-hidden="true" />
           </span>
           <span class="w-full truncate text-center text-[10px] leading-tight">{{ e.short }}</span>
           <span class="h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">

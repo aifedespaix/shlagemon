@@ -10,7 +10,7 @@ Chaque fil de fête ne touche que ses fichiers :
 - `src/data/festivals/<id>.i18n.yml` : `name` et `quests.<id de quête>` (`{n}` = quantité), puis `pnpm i18n` ;
 - `src/components/festival/decor/<Nom>.vue` : le décor, chargé par `decor: () => import('~/components/festival/decor/<Nom>.vue').then(m => m.default)`.
 
-Déjà branché, rien à refaire : bandeau en tête du journal des quêtes, compteurs remis à zéro à chaque édition,
+Déjà branché, rien à refaire : tuile en tête des quêtes (ses quêtes s'affichent dans la grande carte), compteurs remis à zéro à chaque édition,
 récompenses en loot boxes (`box` par quête, `chest` quand tout est réclamé), bonus `dollars`, `xp`, `shiny`
 en combat sauvage, sauvegarde.
 

@@ -6219,9 +6219,10 @@ components:
   festival:
     Card:
       left: Dernier jour | Encore {n} jours
-      claim: Réclamer
+      claim: Récupérer
       chest: Finis toutes les quêtes pour le coffre de fête
       chestWon: Coffre de fête gagné
+      kind: Fête
     Eggs:
       egg: Œuf de Pâques caché
     decor:

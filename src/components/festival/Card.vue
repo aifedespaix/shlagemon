@@ -1,41 +1,43 @@
 <script setup lang="ts">
-/** Fête en cours en tête du journal : jours restants, quêtes et coffre. */
+/** Les quêtes de la fête en cours, dans la carte du journal quand sa tuile est choisie. */
 const { t } = useI18n()
-const { edition, quests, left, value, isClaimed, allClaimed, claimable, claim } = useFestival()
-const open = ref(false)
+const { edition, quests, value, isClaimed, allClaimed, claim } = useFestival()
 const id = computed(() => edition.value?.festival.id ?? '')
-const nameKey = computed(() => (edition.value
-  && edition.value.festival.nameKey?.(edition.value.start.getFullYear())) || 'name')
 </script>
 
 <template>
-  <section
-    v-if="edition && quests.length"
-    class="flex-none border-2 rounded-lg px-2 py-1"
-    :style="{ borderColor: edition.festival.accent }"
-    data-test="festival-card"
-    :data-festival="id"
-  >
-    <button type="button" class="w-full flex items-center gap-2 text-left" :aria-expanded="open" @click="open = !open">
-      <span :class="edition.festival.icon" :style="{ color: edition.festival.accent }" aria-hidden="true" />
-      <span class="flex-1 text-sm font-extrabold">{{ t(`data.festivals.${id}.${nameKey}`) }}</span>
-      <span v-if="claimable" class="rounded-full bg-brand-500 px-1.5 text-[11px] text-white font-bold">{{ claimable }}</span>
-      <span class="text-[11px] text-slate-500 dark:text-slate-400">{{ t('components.festival.Card.left', { n: left }, left) }}</span>
-      <span :class="open ? 'i-carbon-chevron-up' : 'i-carbon-chevron-down'" aria-hidden="true" />
-    </button>
-    <ul v-if="open" class="tiny-scrollbar mt-1 max-h-40 overflow-y-auto">
-      <li v-for="quest in quests" :key="quest.id" class="flex items-center gap-2 py-0.5 text-xs">
-        <span class="flex-1">{{ t(`data.festivals.${id}.quests.${quest.id}`, { n: quest.min }) }}</span>
-        <span v-if="isClaimed(quest)" class="i-carbon-checkmark-filled text-green-600" />
-        <UiButton v-else-if="value(quest) >= quest.min" size="xs" @click="claim(quest)">
+  <div v-if="edition" class="mt-1" data-test="festival-card">
+    <ul>
+      <li v-for="quest in quests" :key="quest.id" class="flex items-center gap-2 border-t border-slate-200 py-1.5 dark:border-slate-700">
+        <div class="min-w-0 flex-1">
+          <div class="text-sm font-bold leading-tight" :class="isClaimed(quest) ? 'text-slate-500 dark:text-slate-400' : ''">
+            {{ t(`data.festivals.${id}.quests.${quest.id}`, { n: quest.min }) }}
+          </div>
+          <div class="mt-1 flex items-center gap-2">
+            <div
+              class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+              role="progressbar"
+              aria-valuemin="0"
+              :aria-valuemax="quest.min"
+              :aria-valuenow="isClaimed(quest) ? quest.min : value(quest)"
+              :aria-label="t(`data.festivals.${id}.quests.${quest.id}`, { n: quest.min })"
+            >
+              <div class="h-full bg-emerald-600" :style="{ width: `${(isClaimed(quest) ? 1 : value(quest) / quest.min) * 100}%` }" />
+            </div>
+            <span class="flex-none text-[11px] text-slate-500 tabular-nums dark:text-slate-400">{{ isClaimed(quest) ? quest.min : value(quest) }}/{{ quest.min }}</span>
+          </div>
+          <QuestRewardChips v-if="!isClaimed(quest)" class="mt-1" :reward="{ box: quest.box }" />
+        </div>
+        <span v-if="isClaimed(quest)" class="i-carbon-checkmark-filled flex-none text-emerald-600" :aria-label="t('components.quest.Panel.done')" />
+        <UiButton v-else-if="value(quest) >= quest.min" class="flex-none" size="xs" variant="plain" tone="ok" @click="claim(quest)">
           {{ t('components.festival.Card.claim') }}
         </UiButton>
-        <span v-else class="tabular-nums">{{ value(quest) }}/{{ quest.min }}</span>
-      </li>
-      <li v-if="edition.festival.chest" class="flex items-center gap-2 py-0.5 text-xs font-bold">
-        <span class="i-carbon-gift" aria-hidden="true" />
-        <span>{{ t(allClaimed ? 'components.festival.Card.chestWon' : 'components.festival.Card.chest') }}</span>
       </li>
     </ul>
-  </section>
+    <div v-if="edition.festival.chest" class="flex items-center gap-2 border-t border-slate-200 py-1.5 text-xs font-bold dark:border-slate-700">
+      <span class="i-carbon-gift flex-none" aria-hidden="true" />
+      <span class="min-w-0 flex-1">{{ t(allClaimed ? 'components.festival.Card.chestWon' : 'components.festival.Card.chest') }}</span>
+      <QuestRewardChips v-if="!allClaimed" :reward="{ box: edition.festival.chest.tier }" />
+    </div>
+  </div>
 </template>
