@@ -7,7 +7,7 @@ fr:
       opener: "Toi je t'aime bien. Tu me paies un verre et je te file un tuyau."
       a:
         say: "C'est quoi, le tuyau ?"
-        reply: "L'Anneau du Cocu. Le Professeur raconte n'importe quoi dessus. Porté par ton Shlag, sobre, tu ramasses le triple de schlags à chaque combat. Bourré, il tape critique une fois sur deux. Ça fera un verre."
+        reply: "L'Anneau du Cocu. Le Professeur a oublié le meilleur. Sobre, ça reste pile ou face, coup double ou tu soignes l'autre, mais chaque combat gagné rapporte le triple de schlags. Bourré, plus de pile ou face : un coup sur deux est critique. Ça fera un verre."
       b:
         say: Je paie pas pour un match.
         reply: "Personne paie, et c'est bien ce qui ruine ce pays. Enfin, ce qui me ruine pas, vu que j'ai rien."
@@ -243,7 +243,7 @@ en:
       opener: "I like you. Buy me a drink and I'll give you a tip."
       a:
         say: "What's the tip?"
-        reply: "The Cuck Ring. The Professor talks nonsense about it. Worn by your Shlag, sober, you pocket triple schlags every fight. Drunk, it lands a critical every other hit. That'll be one drink."
+        reply: "The Cuck Ring. The Professor left out the best part. Sober, it's still a coin toss, double damage or you heal the other one, but every fight won pays triple schlags. Drunk, no more coin toss: every other hit is a critical. That'll be one drink."
       b:
         say: "I don't pay for a match."
         reply: "Nobody pays, and that's what's ruining this country. Well, not ruining me, since I own nothing."

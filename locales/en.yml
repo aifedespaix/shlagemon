@@ -8373,7 +8373,7 @@ data:
           opener: I like you. Buy me a drink and I'll give you a tip.
           a:
             say: What's the tip?
-            reply: The Cuck Ring. The Professor talks nonsense about it. Worn by your Shlag, sober, you pocket triple schlags every fight. Drunk, it lands a critical every other hit. That'll be one drink.
+            reply: "The Cuck Ring. The Professor left out the best part. Sober, it's still a coin toss, double damage or you heal the other one, but every fight won pays triple schlags. Drunk, no more coin toss: every other hit is a critical. That'll be one drink."
           b:
             say: I don't pay for a match.
             reply: Nobody pays, and that's what's ruining this country. Well, not ruining me, since I own nothing.
@@ -10570,7 +10570,7 @@ data:
           hint: Delete permanently from the Bin.
         '3':
           title: Write 3 notes
-          line: '''Write me some anonymous testimonies. Sign them "a local resident".'''
+          line: "'Write me some anonymous testimonies. Sign them \"a local resident\".'"
           hint: 'PC: create notes in the notepad.'
         '4':
           title: Open the bin 50 times

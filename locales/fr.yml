@@ -8373,7 +8373,7 @@ data:
           opener: Toi je t'aime bien. Tu me paies un verre et je te file un tuyau.
           a:
             say: C'est quoi, le tuyau ?
-            reply: L'Anneau du Cocu. Le Professeur raconte n'importe quoi dessus. Porté par ton Shlag, sobre, tu ramasses le triple de schlags à chaque combat. Bourré, il tape critique une fois sur deux. Ça fera un verre.
+            reply: "L'Anneau du Cocu. Le Professeur a oublié le meilleur. Sobre, ça reste pile ou face, coup double ou tu soignes l'autre, mais chaque combat gagné rapporte le triple de schlags. Bourré, plus de pile ou face : un coup sur deux est critique. Ça fera un verre."
           b:
             say: Je paie pas pour un match.
             reply: Personne paie, et c'est bien ce qui ruine ce pays. Enfin, ce qui me ruine pas, vu que j'ai rien.
