@@ -8,6 +8,8 @@ export interface MusicPlaylist {
   readonly id: string
   name: string
   tracks: string[]
+  /** Picture chosen by the player (see `utils/playlistCover`), else a mosaic. */
+  cover?: string
 }
 
 interface HistoryEntry {
@@ -43,6 +45,8 @@ export const useMusicLibraryStore = defineStore('musicLibrary', () => {
       return false
     if (rule === 'always')
       return true
+    if (rule === 'anomaly')
+      return useAnomalyStore().active
     const key = track.id.split('/').pop()!
     if (typeof rule === 'number')
       return useWildLevelStore().highestWildLevel >= rule
@@ -102,6 +106,17 @@ export const useMusicLibraryStore = defineStore('musicLibrary', () => {
       list.name = clean
   }
 
+  /** Sets the picture of a playlist, or goes back to the mosaic with `null`. */
+  function setPlaylistCover(id: string, cover: string | null) {
+    const list = playlists.value.find(p => p.id === id)
+    if (!list)
+      return
+    if (cover)
+      list.cover = cover
+    else
+      delete list.cover
+  }
+
   function deletePlaylist(id: string) {
     playlists.value = playlists.value.filter(p => p.id !== id)
   }
@@ -146,6 +161,7 @@ export const useMusicLibraryStore = defineStore('musicLibrary', () => {
     clearHistory,
     createPlaylist,
     renamePlaylist,
+    setPlaylistCover,
     deletePlaylist,
     addToPlaylist,
     removeFromPlaylist,

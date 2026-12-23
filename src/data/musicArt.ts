@@ -10,9 +10,10 @@ export interface MusicArt {
   readonly src: string
   /**
    * How the picture fills its square: `portrait` is a standing character (we
-   * keep the head), `icon` a cut-out drawing, `scene` a full picture.
+   * keep the head), `icon` a cut-out drawing, `scene` a full picture, `pixel`
+   * a Paint drawing.
    */
-  readonly fit: 'portrait' | 'icon' | 'scene'
+  readonly fit: 'portrait' | 'icon' | 'scene' | 'pixel'
   /** Hue of the background behind the picture. */
   readonly hue: number
   /** Rotation of the colours of the picture, in degrees (one per arena). */
@@ -43,6 +44,8 @@ const SPECIAL: Record<string, MusicArt> = {
   'games/mini-game': villageIcon('minigame', 160),
   'laboratory/space': icon('/icons/badges/space-w512.webp', 250),
   'laboratory/battle': monster('psykonaute', 290),
+  'anomaly/tragedie': monster('fantomanus', 280),
+  'anomaly/fanfare': monster('pikachiant', 50),
   'villages/village-f': zoneIcon('village-hyper', 0),
   'home/techno-kekette': zoneIcon('plaine-kekette', 285),
   'home/street-slip': zoneIcon('chemin-du-slip', 200),
