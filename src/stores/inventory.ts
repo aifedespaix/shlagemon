@@ -12,11 +12,13 @@ import {
   shlagPurePotion,
   slipItems,
 } from '~/data/items'
+import { bouillie, cocktails } from '~/data/items/cocktails'
 import { fachRepel } from '~/data/items/fachRepel'
 import { hyperShlageball, masterShlageball, shlageball, superShlageball } from '~/data/items/shlageball'
 import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { rollBouillie } from '~/utils/bouillie'
 import { openAction } from '~/utils/notificationActions'
 import { useAudioStore } from './audio'
 import { useChromaticPotionStore } from './chromaticPotion'
@@ -227,6 +229,50 @@ export const useInventoryStore = defineStore('inventory', () => {
     const pausedPotion = () => {
       toast.info(i18n.global.t('stores.inventory.potionPausedArena'), { category: 'combat', level: 1 })
       return false
+    }
+
+    const boosters = {
+      attack: dex.boostAttack,
+      defense: dex.boostDefense,
+      vitality: dex.boostVitality,
+      xp: dex.boostXp,
+      capture: dex.boostCapture,
+    }
+
+    /** Cocktail : deux effets d'un coup. */
+    for (const drink of cocktails) {
+      handlers[drink.id] = () => {
+        if (dex.effectsSuspended)
+          return pausedPotion()
+        for (const { stat, percent } of drink.boosts)
+          boosters[stat](percent, icon, iconClass)
+        remove(id)
+        usePotionInfoStore().trigger()
+        return true
+      }
+    }
+
+    handlers[bouillie.id] = () => {
+      if (dex.effectsSuspended)
+        return pausedPotion()
+      const effect = rollBouillie()
+      if (effect.kind === 'boost')
+        boosters[effect.stat](effect.percent, icon, iconClass)
+      else if (effect.kind === 'heal')
+        dex.healActivePercent(effect.percent, target)
+      remove(id)
+      const key = effect.kind === 'nothing'
+        ? `nothing${effect.gag}`
+        : effect.kind
+      toast.info(i18n.global.t(`stores.inventory.bouillie.${key}`, {
+        percent: 'percent' in effect
+          ? effect.percent
+          : 0,
+        stat: effect.kind === 'boost'
+          ? i18n.global.t(`stores.autoPotion.stat.${effect.stat}`)
+          : '',
+      }), { category: 'combat', level: 1 })
+      return true
     }
 
     const typeHandlers: Record<string, (power: number) => boolean> = {

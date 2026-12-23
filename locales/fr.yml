@@ -6289,6 +6289,62 @@ components:
         crown: Couronne
         toilet: Trône
       titleGroup: Titre
+  workbench:
+    Melt:
+      potions: Trois pareilles, un cran au-dessus
+      rings: Monter un anneau
+      melt: Fondre
+      upgrade: Forger
+      all: Fondre {qty} fois en {item}
+      tooPoor: pas assez de thunes
+      worn: 'porté : retire-le d’abord'
+      empty: Rien à fondre. Reviens avec {n} potions identiques.
+    Modal:
+      title: L’Établi
+      open: L’Établi
+      riddle: Énigme {n}
+      solved: Résolue
+      barTip: Les piliers de bar lâchent parfois un indice.
+      tabs:
+        riddles: Énigmes
+        melt: Fondre
+      groups:
+        gear: Matos
+        cocktail: Cocktails
+    Outcome:
+      crafted: 'Trouvé : {item} !'
+      fused: 'Fondu : {qty} × {item}.'
+      owned: 'Bonne recette, mais tu as déjà ça : {item}.'
+      short: 'Bonne recette : {item}. Reste à réunir les potions.'
+      broke: 'Pas assez de thunes pour : {item}.'
+      top: Au-dessus de l’hyper, il n’y a rien.
+      mush: Raté. Les trois potions y passent, il te reste un pot de Bouillie.
+      identical: Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».
+      empty: Il te manque des potions.
+    RiddleModal:
+      slot: Emplacement vide
+      remove: Retirer {item}
+      try: Valider mon mélange
+      place: 'Potions à poser : {n}'
+      craft: Fabriquer
+      missing: Pas assez de potions
+      owned: Déjà à toi
+      noPotion: Aucune potion à bricoler.
+      tiers:
+        normal: Base
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+        bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
+        pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
+        merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+        cocktail-jaja: Deux colères et une leçon. Du vin de table, sans grade.
+        cocktail-grog: La carapace en double, et un truc chaud pour la santé.
+        cocktail-diabolo: Draguer deux fois, prendre des notes.
+        cocktail-peche: Deux baffes données, une garde levée.
+    BuyButton:
+      label: Aller en acheter
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -6808,6 +6864,27 @@ data:
       name: Concentré d'Expérience ×2 à vie
       description: Double l'expérience gagnée, définitivement.
       details: 'Expérience ×2 à vie. Le délai de mise en service est de 24 heures. Valeur réelle : aucune expérience gagnée pendant 24 heures.'
+    cocktails:
+      jaja:
+        name: Jaja du bourrin
+        description: Attaque et XP, +25 %.
+        details: Augmente l’attaque et les gains d’XP de 25 % pendant dix minutes. Goût bouchon.
+      grog:
+        name: Grog de la tortue
+        description: Défense et PV, +25 %.
+        details: Augmente la défense et les PV de 25 % pendant dix minutes. Servi tiède.
+      diabolo:
+        name: Diabolo racoleur
+        description: Capture et XP, +25 %.
+        details: Augmente la capture et les gains d’XP de 25 % pendant dix minutes. Colle aux doigts.
+      peche:
+        name: Pêche dans la gueule
+        description: Attaque et défense, +25 %.
+        details: Augmente l’attaque et la défense de 25 % pendant dix minutes. Cul sec, sans question.
+      bouillie:
+        name: Bouillie
+        description: Un mélange raté. Bois, on ne sait jamais.
+        details: Un effet au hasard, du bon coup de fouet à la honte pure.
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.
@@ -8497,6 +8574,16 @@ data:
         line1: Deux verres, une potion d'attaque, et un Shlagémon Feu ou Poison. J'ai appelé ça le cocktail. Le juge a appelé ça autrement.
       mix-crown:
         line1: "Quatre verres et le Croak King : tout brille. Des shiny partout. Le médecin dit que c'est le foie, moi je dis que c'est la France d'avant."
+      craft-jaja:
+        line1: "Entre nous, mon petit : deux potions d'attaque et une d'expérience sur l'Établi, ça donne un jaja. Ma femme en a douze hectares. Enfin, ma femme."
+      craft-grog:
+        line1: "Je n'ai rien contre les tortues ! Deux potions de défense, une de vitalité : un grog. C'est du bon sens. On n'a même plus le droit de boire chaud."
+      craft-diabolo:
+        line1: Viens là ! Deux potions de capture, une d'expérience, et tu obtiens un diabolo qui attrape tout. C'est affectueux, comme boisson.
+      craft-peche:
+        line1: "Je l'ai démontré dans mon tome 9 : deux potions d'attaque, une de défense, et vous avez la Pêche dans la gueule. C'est un fait. Ne me remerciez pas."
+      craft-mush:
+        line1: Un mélange raté n'est pas une perte, c'est un redressement. Il vous reste un pot de Bouillie. On m'en a offert plusieurs.
   pc:
     mails:
       welcome:
@@ -12479,10 +12566,10 @@ stores:
       craft:
         '1':
           t: Bricoleur du dimanche
-          d: Fabriquer un objet à l'Établi.
+          d: Résoudre une énigme de l'Établi.
         '4':
           t: Atelier clandestin
-          d: Fabriquer 4 objets à l'Établi.
+          d: Résoudre 4 énigmes de l'Établi.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !
@@ -12495,6 +12582,12 @@ stores:
     toast:
       item: Tu obtiens {qty} {item} ({category}) !
     potionPausedArena: 'Les potions sont en pause en arène : garde-la pour plus tard.'
+    bouillie:
+      boost: 'La Bouillie passe : {stat} +{percent} %.'
+      heal: 'La Bouillie retape : +{percent} % de PV.'
+      nothing1: Tu bois. Il ne se passe rien, à part l’odeur.
+      nothing2: Ton Shlagémon te regarde. Puis recrache sur tes pompes.
+      nothing3: C’était de l’eau de vaisselle. Tu as payé pour ça.
   shlagedex:
     rarityReached: '{name} atteint la rareté {rarity} !'
     evolved: '{name} a évolué !'

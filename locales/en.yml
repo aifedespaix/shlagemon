@@ -6282,6 +6282,62 @@ components:
         crown: Crown
         toilet: Throne
       titleGroup: Title
+  workbench:
+    Melt:
+      potions: Three of a kind, one grade up
+      rings: Upgrade a ring
+      melt: Melt
+      upgrade: Forge
+      all: Melt {qty} times into {item}
+      tooPoor: too broke
+      worn: 'worn: take it off first'
+      empty: Nothing to melt. Come back with {n} identical potions.
+    Modal:
+      title: The Workbench
+      open: The Workbench
+      riddle: Riddle {n}
+      solved: Solved
+      barTip: Bar regulars sometimes blurt out a clue.
+      tabs:
+        riddles: Riddles
+        melt: Melt
+      groups:
+        gear: Gear
+        cocktail: Cocktails
+    Outcome:
+      crafted: 'Nailed it: {item}!'
+      fused: 'Melted: {qty} × {item}.'
+      owned: 'Right recipe, but you already have it: {item}.'
+      short: 'Right recipe: {item}. Now get enough potions.'
+      broke: Not enough cash for {item}.
+      top: There is nothing above hyper.
+      mush: Wrong. All three are gone, you are left with a jar of Gunk.
+      identical: Three of a kind is no recipe. That goes in “Melt”.
+      empty: You are short of potions.
+    RiddleModal:
+      slot: Empty slot
+      remove: Remove {item}
+      try: Submit my mix
+      place: 'Potions still to place: {n}'
+      craft: Craft
+      missing: Not enough potions
+      owned: Already yours
+      noPotion: No potion to tinker with.
+      tiers:
+        normal: Plain
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
+        cocktail-jaja: Two angers and a lesson. House wine, no grade.
+        cocktail-grog: The shell twice over, and a hot drink for your health.
+        cocktail-diabolo: Hit on two people, take notes.
+        cocktail-peche: Two slaps given, one guard raised.
+    BuyButton:
+      label: Go buy some
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -6801,6 +6857,27 @@ data:
       name: Experience Concentrate x2 for life
       description: Doubles the experience gained, forever.
       details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
+    cocktails:
+      jaja:
+        name: Brawler's Plonk
+        description: Attack and XP, +25 %.
+        details: Boosts attack and XP gains by 25 % for ten minutes. Tastes of cork.
+      grog:
+        name: Tortoise Grog
+        description: Defense and HP, +25 %.
+        details: Boosts defense and HP by 25 % for ten minutes. Served lukewarm.
+      diabolo:
+        name: Pick-up Spritzer
+        description: Capture and XP, +25 %.
+        details: Boosts capture chance and XP gains by 25 % for ten minutes. Sticks to the fingers.
+      peche:
+        name: Punch in the Mouth
+        description: Attack and defense, +25 %.
+        details: Boosts attack and defense by 25 % for ten minutes. One shot, no questions.
+      bouillie:
+        name: Gunk
+        description: A failed mix. Drink it, you never know.
+        details: A random effect, from a nice boost to pure shame.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
@@ -8497,6 +8574,16 @@ data:
         line1: Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.
       mix-crown:
         line1: 'Four drinks and the Croak King: everything shines. Shinies everywhere. The doctor says it is my liver, I say it is the France of old.'
+      craft-jaja:
+        line1: 'Between you and me, kid: two attack potions and one experience potion on the Workbench make plonk. My wife owns thirty acres of it. Well, my wife.'
+      craft-grog:
+        line1: "I have nothing against tortoises! Two defense potions, one vitality potion: grog. Common sense. You can't even drink it hot anymore."
+      craft-diabolo:
+        line1: Come here! Two capture potions, one experience potion, and you get a spritzer that catches anything. It's an affectionate drink.
+      craft-peche:
+        line1: "I proved it in volume 9: two attack potions, one defense potion, and you get the Punch in the Mouth. It's a fact. Do not thank me."
+      craft-mush:
+        line1: A failed mix is not a loss, it is a fiscal adjustment. You keep a jar of Gunk. I was gifted several.
   pc:
     mails:
       welcome:
@@ -12479,10 +12566,10 @@ stores:
       craft:
         '1':
           t: Sunday tinkerer
-          d: Craft an item at the Workbench.
+          d: Solve a Workbench riddle.
         '4':
           t: Back-room workshop
-          d: Craft 4 items at the Workbench.
+          d: Solve 4 Workbench riddles.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
@@ -12495,6 +12582,12 @@ stores:
     toast:
       item: You obtained {qty} {item} ({category})!
     potionPausedArena: 'Potions are paused in the arena: keep it for later.'
+    bouillie:
+      boost: 'The Gunk goes down: {stat} +{percent} %.'
+      heal: 'The Gunk patches you up: +{percent} % HP.'
+      nothing1: You drink. Nothing happens, apart from the smell.
+      nothing2: Your Shlagémon looks at you. Then spits it out on your shoes.
+      nothing3: It was dishwater. You paid for this.
   shlagedex:
     rarityReached: '{name} reached rarity {rarity}!'
     evolved: '{name} evolved!'

@@ -1,0 +1,42 @@
+en:
+  jaja:
+    name: Brawler's Plonk
+    description: Attack and XP, +25 %.
+    details: Boosts attack and XP gains by 25 % for ten minutes. Tastes of cork.
+  grog:
+    name: Tortoise Grog
+    description: Defense and HP, +25 %.
+    details: Boosts defense and HP by 25 % for ten minutes. Served lukewarm.
+  diabolo:
+    name: Pick-up Spritzer
+    description: Capture and XP, +25 %.
+    details: Boosts capture chance and XP gains by 25 % for ten minutes. Sticks to the fingers.
+  peche:
+    name: Punch in the Mouth
+    description: Attack and defense, +25 %.
+    details: Boosts attack and defense by 25 % for ten minutes. One shot, no questions.
+  bouillie:
+    name: Gunk
+    description: A failed mix. Drink it, you never know.
+    details: A random effect, from a nice boost to pure shame.
+fr:
+  jaja:
+    name: Jaja du bourrin
+    description: Attaque et XP, +25 %.
+    details: Augmente l’attaque et les gains d’XP de 25 % pendant dix minutes. Goût bouchon.
+  grog:
+    name: Grog de la tortue
+    description: Défense et PV, +25 %.
+    details: Augmente la défense et les PV de 25 % pendant dix minutes. Servi tiède.
+  diabolo:
+    name: Diabolo racoleur
+    description: Capture et XP, +25 %.
+    details: Augmente la capture et les gains d’XP de 25 % pendant dix minutes. Colle aux doigts.
+  peche:
+    name: Pêche dans la gueule
+    description: Attaque et défense, +25 %.
+    details: Augmente l’attaque et la défense de 25 % pendant dix minutes. Cul sec, sans question.
+  bouillie:
+    name: Bouillie
+    description: Un mélange raté. Bois, on ne sait jamais.
+    details: Un effet au hasard, du bon coup de fouet à la honte pure.

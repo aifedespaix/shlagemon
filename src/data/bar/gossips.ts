@@ -61,6 +61,12 @@ export const barGossips: readonly BarGossip[] = [
   gossip('mix-night', [despoivrieu], 'all'),
   gossip('mix-molotov', [filou], 'all'),
   gossip('mix-crown', [zemmerde], 'all'),
+  // Les énigmes des cocktails de l'Établi (data/workbench).
+  gossip('craft-jaja', [balkanusse], 'all'),
+  gossip('craft-grog', [moranus], 'all'),
+  gossip('craft-diabolo', [despoivrieu], 'all'),
+  gossip('craft-peche', [zemmerde], 'all'),
+  gossip('craft-mush', [filou], 'all'),
   // One pair per village.
   gossip('gland-cameras', [zemmerde], ['village-veaux-du-gland']),
   gossip('gland-sign', [balkanusse], ['village-veaux-du-gland']),

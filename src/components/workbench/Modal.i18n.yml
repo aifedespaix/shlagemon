@@ -1,0 +1,24 @@
+en:
+  title: The Workbench
+  open: The Workbench
+  riddle: 'Riddle {n}'
+  solved: Solved
+  barTip: Bar regulars sometimes blurt out a clue.
+  tabs:
+    riddles: Riddles
+    melt: Melt
+  groups:
+    gear: Gear
+    cocktail: Cocktails
+fr:
+  title: L’Établi
+  open: L’Établi
+  riddle: 'Énigme {n}'
+  solved: Résolue
+  barTip: Les piliers de bar lâchent parfois un indice.
+  tabs:
+    riddles: Énigmes
+    melt: Fondre
+  groups:
+    gear: Matos
+    cocktail: Cocktails
