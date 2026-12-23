@@ -116,6 +116,9 @@ function onPoi(poi: VillagePOI) {
     case 'restHome':
       panel.showRestHome()
       break
+    case 'workbench':
+      panel.showWorkbench()
+      break
     case 'couch':
       panel.showCouch()
       break

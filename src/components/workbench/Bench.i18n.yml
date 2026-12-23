@@ -1,4 +1,5 @@
 en:
+  back: Back to the riddles
   slot: Empty slot
   remove: 'Remove {item}'
   try: Submit my mix
@@ -21,6 +22,7 @@ en:
     cocktail-diabolo: 'Hit on two people, take notes.'
     cocktail-peche: 'Two slaps given, one guard raised.'
 fr:
+  back: Retour aux énigmes
   slot: Emplacement vide
   remove: 'Retirer {item}'
   try: Valider mon mélange
