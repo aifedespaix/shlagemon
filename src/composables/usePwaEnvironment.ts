@@ -31,7 +31,7 @@ export function usePwaEnvironment(): PwaEnvironment {
     && (navigator as unknown as { standalone?: boolean }).standalone === true,
   )
   const isStandalone = computed(() =>
-    matchesStandalone.value || matchesFullscreen.value || isIosStandalone.value,
+    __NATIVE_APP__ || matchesStandalone.value || matchesFullscreen.value || isIosStandalone.value,
   )
 
   // 2) Installable / Installed

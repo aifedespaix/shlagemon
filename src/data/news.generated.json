@@ -1,14 +1,5 @@
 [
   {
-    "hash": "214a0e77",
-    "date": "2026-12-23",
-    "kind": "feat",
-    "fr": {
-      "title": "Barre du haut repensée",
-      "text": "Favoris, menu « ⋯ » et achat de balls."
-    }
-  },
-  {
     "hash": "dbca5e7f",
     "date": "2026-12-23",
     "kind": "feat",
@@ -653,24 +644,6 @@
     "kind": "fix",
     "fr": {
       "title": "Ne plus fermer les modales quand un clic commencé à l'intérieur est relâché dehors"
-    }
-  },
-  {
-    "hash": "fb6ac11e",
-    "date": "2026-12-22",
-    "kind": "fix",
-    "fr": {
-      "title": "La caméra tourne du côté visé",
-      "text": "Halo du Taurus évidé."
-    }
-  },
-  {
-    "hash": "6cdfcf86",
-    "date": "2026-12-22",
-    "kind": "feat",
-    "fr": {
-      "title": "Armes spéciales",
-      "text": "Points faibles des vaisseaux mères, morts variées et butin en coin d'écran."
     }
   }
 ]

@@ -21,6 +21,7 @@ import { toast } from '~/modules/toast'
 import { useLaboratoryExpeditionStore } from '~/stores/laboratoryExpedition'
 import { AUTO_AVG_ASTEROID_REWARD, autoInterval, FRENZY_BOOSTED_SECONDS, hasMilestone, SURCHARGE_COUNT, SURCHARGE_POWER } from '~/utils/autoShooter'
 import { duelHits } from '~/utils/battleDifficulty'
+import { ultraShinySfx } from '~/utils/celebrationSound'
 import { bossDamageMultiplier, combatTempo } from '~/utils/combat'
 import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
@@ -29,6 +30,7 @@ import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
 import { asteroidReward, autoAsteroidReward, canBeginWave, FRENZY_COOLDOWN_SECONDS, FRENZY_INTERVAL_MS, FRENZY_SECONDS, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
+import { makeUltra, SPACE_ULTRA_CHANCE } from '~/utils/ultra'
 
 interface HudHandle {
   updateAim: (position: { x: number, y: number }) => void
@@ -193,6 +195,8 @@ const legendaryBase = ref<BaseShlagemon | null>(null)
 const legendaryLevel = ref(150)
 /** Rencontre chromatique : capturer l'ennemi rend la fiche du dex chromatique. */
 const legendaryShiny = ref(false)
+/** Rencontre ultra shiny (rare, une fois l'anomalie ouverte). */
+const legendaryUltra = ref(false)
 
 const finaleState = ref<'idle' | 'intro' | 'battle' | 'victory' | 'defeat'>('idle')
 const boss = useFinalBossStore()
@@ -1471,8 +1475,14 @@ function beginLegendaryEncounter() {
   legendaryBase.value = encounter.base
   legendaryLevel.value = encounter.level
   legendaryShiny.value = encounter.shiny
-  if (encounter.shiny)
+  legendaryUltra.value = !!encounter.ultra
+  if (encounter.ultra) {
+    ultraShinySfx()
+    toast.info(t('components.panel.Laboratory.ultraSignal'), { category: 'shlagemon', level: 2 })
+  }
+  else if (encounter.shiny) {
     toast.info(t('components.panel.Laboratory.shinySignal'), { category: 'shlagemon', level: 2 })
+  }
   legendaryEnemy.value = null
   legendaryState.value = 'intro'
   if (debug.value)
@@ -1487,12 +1497,13 @@ function finishLegendaryEncounter() {
   legendaryBase.value = null
   legendaryLevel.value = 150
   legendaryShiny.value = false
+  legendaryUltra.value = false
   audio.fadeToMusic(defaultMusic)
   resetAim()
   laboratory.setLegendaryBattleActive(false)
 }
 
-function selectLegendaryEncounter(): { base: BaseShlagemon, level: number, shiny: boolean } | null {
+function selectLegendaryEncounter(): { base: BaseShlagemon, level: number, shiny: boolean, ultra?: boolean } | null {
   if (hasCompletedDex.value)
     return selectEliteEncounter()
   const captured = capturedBaseIds.value
@@ -1510,10 +1521,21 @@ function selectLegendaryEncounter(): { base: BaseShlagemon, level: number, shiny
  * Dex complet : chaque rencontre vise une espèce pas encore chromatique (c'est
  * l'objectif de fin de jeu) ; une fois les 170 chromatiques, retour au hasard.
  */
-function selectEliteEncounter(): { base: BaseShlagemon, level: number, shiny: boolean } | null {
+function selectEliteEncounter(): { base: BaseShlagemon, level: number, shiny: boolean, ultra?: boolean } | null {
   const pool = buildResearchEncounterPool()
   if (!pool.length)
     return null
+  // Anomalie ouverte : parfois un ultra shiny, sur une espèce dont il manque la forme ultra.
+  if (anomaly.active && Math.random() < SPACE_ULTRA_CHANCE) {
+    const notUltra = pool.filter(base => !dex.shlagemons.some(mon => mon.base.id === base.id && mon.ultraUnlocked))
+    const choices = notUltra.length ? notUltra : pool
+    return {
+      base: choices[Math.floor(Math.random() * choices.length)],
+      level: 200,
+      shiny: true,
+      ultra: true,
+    }
+  }
   const notShiny = pool.filter(base => !dex.shlagemons.some(mon => mon.base.id === base.id && hasShiny(mon)))
   const candidates = notShiny.length ? notShiny : pool
   const base = candidates[Math.floor(Math.random() * candidates.length)]
@@ -1650,6 +1672,8 @@ function startLegendaryBattle() {
   const enemy = createDexShlagemon(legendaryBase.value, legendaryShiny.value, legendaryLevel.value, wildLevel.highestWildLevel)
   if (isLegendaryBase.value)
     enemy.rarity = Math.max(enemy.rarity, 100)
+  if (legendaryUltra.value)
+    makeUltra(enemy)
   enemy.hpCurrent = enemy.hp
   enemy.captureProfile = 'legendary'
   const { playerHit, enemyHit } = duelHits({

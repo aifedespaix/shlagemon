@@ -142,6 +142,8 @@ async function toggleLanguage() {
             {{ t('pages.home.settings') }}
           </UiButton>
         </div>
+
+        <ApkHomeButton />
       </div>
     </main>
 
