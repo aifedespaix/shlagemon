@@ -1,0 +1,14 @@
+fr:
+  title: Des Shlagémons attendent
+  waiting: '{n} Shlagémon(s) peuvent monter, mais pas avec ton principal actuel.'
+  principal: 'Principal conseillé : {name}, niv. {lvl} au lieu de {now}.'
+  zone: 'Zone conseillée : {zone}.'
+  stay: Rester ici
+  go: Y aller
+en:
+  title: Shlagémons are waiting
+  waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
+  principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
+  zone: 'Suggested zone: {zone}.'
+  stay: Stay here
+  go: Go

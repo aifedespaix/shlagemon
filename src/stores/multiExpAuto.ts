@@ -27,6 +27,11 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   const applied = ref(false)
   /** Ajoutés à la main alors qu'ils n'avaient plus d'évolution utile : on les laisse. */
   const kept = ref<string[]>([])
+  /** Équipe proposée à laquelle le joueur a répondu « Rester ici ». */
+  const declined = ref<string[]>([])
+  /** Question rouverte depuis la barre. */
+  const asking = ref(false)
+  const { accessibleXpZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
   function newEvolutionIn(mon: DexShlagemon): number | null {
     const next = nextLevelEvolution(mon, lineage.ownedIds)
@@ -138,12 +143,103 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     return !useZoneFavoriteStore().favoriteOf(useZoneStore().currentId)
   }
 
+  /** Zone sauvage où l'on combat (celle du village quand on est au village). */
+  function battleZone() {
+    const zone = useZoneStore()
+    const here = zone.current
+    return here.type === 'sauvage'
+      ? here
+      : zone.zones.find(z => z.id === here.attachedTo && z.type === 'sauvage')
+  }
+
+  /**
+   * Ce principal peut-il prendre la main sans rien demander ? Plus fort que
+   * l'actuel, ou encore au niveau de la zone. Pendant l'anomalie les zones
+   * n'ont plus de niveau : on demande toujours.
+   */
+  function holds(mon: DexShlagemon) {
+    if (mon.lvl >= (dex.activeShlagemon?.lvl ?? 0))
+      return true
+    const zone = battleZone()
+    return !useAnomalyStore().active && !!zone && mon.lvl >= zone.minLevel
+  }
+
+  /**
+   * Plus personne ne va avec le principal actuel, la moitié des places ne sert
+   * plus, et un principal plus faible ferait monter d'autres Shlagémons : on le
+   * propose au lieu de l'imposer.
+   */
+  const offer = computed(() => {
+    const active = dex.activeShlagemon
+    if (!multiExp.unlocked || !autoReplace.value || keepPrincipal.value || !active || usePrincipalChangeStore().queued)
+      return null
+    const useful = multiExp.members.filter(m => multiExp.status(m) === 'gains' && !done.value.includes(m)).length
+    if (multiExp.slots - useful < Math.ceil(multiExp.slots / 2))
+      return null
+    // Des candidats compatibles attendent encore : les remplacements suffisent.
+    const compatible = planTeam(goal.value, {
+      mons: dex.shlagemons.filter(m => !multiExp.isMember(m.id) || m.id === active.id).map(toPlanMon),
+      principalId: active.id,
+      slots: 1,
+      gap: MULTI_EXP_MAX_LEVEL_GAP,
+      keepPrincipal: true,
+    })
+    if (compatible.teamIds.length)
+      return null
+    const { principal, team } = preview(goal.value)
+    if (!principal || principal.lvl >= active.lvl || team.length <= useful || (canLeadItself() && holds(principal)))
+      return null
+    const zone = useAnomalyStore().active
+      ? undefined
+      : accessibleXpZones.value.filter(z => z.minLevel <= principal.lvl).at(-1)
+    return { principal, team, zone }
+  })
+
+  /** La question n'est reposée que si la plupart de ceux qui attendent sont nouveaux. */
+  const offerIsNew = computed(() => {
+    const team = offer.value?.team ?? []
+    return team.filter(m => !declined.value.includes(m.id)).length > team.length / 2
+  })
+
+  function declineOffer() {
+    declined.value = offer.value?.team.map(m => m.id) ?? declined.value
+    asking.value = false
+  }
+
+  /** « Y aller » : la zone, le principal et l'équipe. */
+  function acceptOffer() {
+    const current = offer.value
+    if (!current)
+      return
+    const { principal, team, zone } = current
+    asking.value = false
+    if (zone && zone.id !== useZoneStore().currentId) {
+      // Le voyage peut être impossible (combat, zones verrouillées) : rien ne change alors.
+      if (!useKingShortcutStore().goTo(zone.id)) {
+        toast.warning(i18n.global.t('stores.multiExpAuto.noTravel'), { category: 'shlagemon', level: 0, pop: true })
+        return
+      }
+      useLayoutStore().backToGame()
+      usePrincipalChangeStore().cancelQueued()
+      dex.setActiveShlagemon(principal)
+    }
+    else {
+      usePrincipalChangeStore().requestAfterFight(principal)
+    }
+    applied.value = true
+    kept.value = []
+    multiExp.setTeam(team.map(m => m.id))
+  }
+
   /** Refait l'équipe de l'objectif, principal compris. */
   function replan() {
     const { principal, team } = preview(goal.value)
     if (!principal || !team.length)
       return false
     const newLead = principal.id !== dex.activeShlagemon?.id
+    // Trop faible pour la zone : ce sera une question, pas un changement d'office.
+    if (newLead && !holds(principal))
+      return false
     const added = team.filter(m => !multiExp.isMember(m.id))
     if (!newLead && !added.length && team.length === multiExp.members.length)
       return false
@@ -227,6 +323,8 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     goal.value = 'low'
     applied.value = false
     kept.value = []
+    declined.value = []
+    asking.value = false
   }
 
   return {
@@ -235,6 +333,12 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     goal,
     applied,
     kept,
+    declined,
+    asking,
+    offer,
+    offerIsNew,
+    acceptOffer,
+    declineOffer,
     coach,
     done,
     finished,
@@ -252,6 +356,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
       'goal',
       'applied',
       'kept',
+      'declined',
     ],
   },
 })

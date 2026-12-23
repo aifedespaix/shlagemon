@@ -16,6 +16,8 @@ fr:
   idle: 'Sans XP : {n}.'
   clean: Retirer
   undo: Annuler
+  waiting: '{n} attendent un autre principal.'
+  see: Voir
   done: 'Plus rien à faire évoluer : {n}.'
   replace: Remplacer
   replaced: '{names} prend le relais.'
@@ -45,6 +47,8 @@ en:
   idle: 'No XP: {n}.'
   clean: Remove
   undo: Undo
+  waiting: '{n} waiting for another main.'
+  see: See
   done: 'Nothing left to evolve: {n}.'
   replace: Replace
   replaced: '{names} takes over.'

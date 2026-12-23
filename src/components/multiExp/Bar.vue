@@ -21,11 +21,17 @@ const keep = computed(() => Math.round(store.activeKeepRatio * 100))
 const coach = computed(() => auto.coach)
 const favorite = computed(() => zoneFavorite.favoriteOf(zone.currentId))
 /** Les « trop bas » ont leur propre message quand un principal est conseillé. */
-const coached = computed(() => !principalChange.queued && !!coach.value)
+const coached = computed(() => !principalChange.queued && !auto.offer && !!coach.value)
 const stuck = computed(() => store.ineligible.filter(i => !coached.value || i.reason !== 'tooLow').length)
 
 function idle(mon: DexShlagemon) {
   return !['gains', 'principal'].includes(store.status(mon))
+}
+
+/** La question se pose hors du mode : on le quitte pour l'afficher. */
+function ask() {
+  auto.asking = true
+  mode.close()
 }
 
 function takeCoach(mon: DexShlagemon) {
@@ -85,6 +91,12 @@ function takeCoach(mon: DexShlagemon) {
       <span class="flex-1">{{ t('components.multiExp.Bar.queued', { name: t(principalChange.queued.base.name) }) }}</span>
       <UiButton size="sm" variant="ghost" @click="principalChange.cancelQueued()">
         {{ t('components.multiExp.Bar.cancel') }}
+      </UiButton>
+    </div>
+    <div v-else-if="auto.offer" class="note note-info">
+      <span class="flex-1">{{ t('components.multiExp.Bar.waiting', { n: auto.offer.team.length }) }}</span>
+      <UiButton size="sm" class="shrink-0" @click="ask()">
+        {{ t('components.multiExp.Bar.see') }}
       </UiButton>
     </div>
     <div v-else-if="coach" class="note note-info">

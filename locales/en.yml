@@ -3212,6 +3212,8 @@ components:
       replace: Replace
       replaced: '{names} takes over.'
       freed: Slots freed.
+      waiting: '{n} waiting for another main.'
+      see: See
     CardStatus:
       gains: +{share}% XP
       exhausted: Exhausted
@@ -3251,6 +3253,13 @@ components:
       out: Replace {out} with {name}
     Toggle:
       label: 'Multi-EXP: {name}'
+    OfferModal:
+      title: Shlagémons are waiting
+      waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
+      principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
+      zone: 'Suggested zone: {zone}.'
+      stay: Stay here
+      go: Go
   bar:
     PatronCard:
       tip: Tip for you
@@ -10271,6 +10280,7 @@ stores:
     replaced: 'Multi-EXP: {names} takes a free slot.'
     newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
     done: 'Multi-EXP: nothing left to evolve for {names}.'
+    noTravel: You can't travel right now.
 common:
   loading: Loading…
   pleaseWait: Please wait

@@ -3219,6 +3219,8 @@ components:
       replace: Remplacer
       replaced: '{names} prend le relais.'
       freed: Places libérées.
+      waiting: '{n} attendent un autre principal.'
+      see: Voir
     CardStatus:
       gains: +{share} % XP
       exhausted: Épuisé
@@ -3258,6 +3260,13 @@ components:
       out: Remplacer {out} par {name}
     Toggle:
       label: 'Multi-EXP : {name}'
+    OfferModal:
+      title: Des Shlagémons attendent
+      waiting: '{n} Shlagémon(s) peuvent monter, mais pas avec ton principal actuel.'
+      principal: 'Principal conseillé : {name}, niv. {lvl} au lieu de {now}.'
+      zone: 'Zone conseillée : {zone}.'
+      stay: Rester ici
+      go: Y aller
   bar:
     PatronCard:
       tip: Conseil pour toi
@@ -10271,6 +10280,7 @@ stores:
     replaced: 'Multi-EXP : {names} prend une place libre.'
     newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
     done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
+    noTravel: Impossible de voyager maintenant.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

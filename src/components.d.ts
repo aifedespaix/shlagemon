@@ -223,6 +223,7 @@ declare module 'vue' {
     MultiExpDetailAction: typeof import('./components/multiExp/DetailAction.vue')['default']
     MultiExpHints: typeof import('./components/multiExp/Hints.vue')['default']
     MultiExpLevelGap: typeof import('./components/multiExp/LevelGap.vue')['default']
+    MultiExpOfferModal: typeof import('./components/multiExp/OfferModal.vue')['default']
     MultiExpPrincipalChangeModal: typeof import('./components/multiExp/PrincipalChangeModal.vue')['default']
     MultiExpSettings: typeof import('./components/multiExp/Settings.vue')['default']
     MultiExpSheet: typeof import('./components/multiExp/Sheet.vue')['default']

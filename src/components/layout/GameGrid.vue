@@ -874,6 +874,7 @@ onMounted(quests.start)
     <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="croaModal.open.value" />
     <BeltStatsModal v-if="resistance.beltOwned" v-model="beltModal.open.value" />
     <MultiExpPrincipalChangeModal />
+    <MultiExpOfferModal />
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />
     <LootboxManager />
