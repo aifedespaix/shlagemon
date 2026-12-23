@@ -1,6 +1,7 @@
 import type { TypeName } from '~/type'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
+import { comboFactor } from '~/data/combos'
 import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { fetishSock } from '~/data/items/wearables/fetishSock'
@@ -153,7 +154,11 @@ export const useBattleStore = defineStore('battle', () => {
     if (disease.active && attacker.id === dex.activeShlagemon?.id)
       finalDamage = 10
 
-    const damageMultiplier = modifiers.damageMultiplier ?? 1
+    // Mélanges secrets (data/combos) : ils agissent sur les coups du joueur et se découvrent là.
+    const comboDamage = isPlayerAttacker
+      ? comboFactor(useCombosStore().use(attacker), 'damage')
+      : 1
+    const damageMultiplier = (modifiers.damageMultiplier ?? 1) * comboDamage
     if (damageMultiplier !== 1)
       finalDamage = Math.max(0, Math.round(finalDamage * damageMultiplier))
     if (isPlayerDefender && modifiers.minHitsToDie)

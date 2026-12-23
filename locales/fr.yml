@@ -2581,6 +2581,7 @@ components:
       genes: Tirage
       genesTip: Propre à ce Shlagémon, de −5 à +5 %. Un doublon garde le meilleur de chaque stat.
       changeItem: Changer
+      comboBook: Carnet des mélanges ({found}/{total})
     DexInfo:
       hp: PV
       attack: Attaque
@@ -6182,6 +6183,10 @@ components:
       claim: Réclamer
       chest: Finis toutes les quêtes pour le coffre de fête
       chestWon: Coffre de fête gagné
+  combo:
+    BookModal:
+      title: Carnet des mélanges ({found}/{total})
+      intro: Un objet porté, un état, parfois un type précis. Combats avec le bon mélange et il s'écrit tout seul. Les piliers de comptoir en savent long.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -8321,6 +8326,22 @@ data:
         line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
       cassos-hlm:
         line1: J'ai grandi en HLM, alors je sais de quoi je parle. Tout le monde ici profite du système. Sauf moi. Moi, c'était du mérite. Et un parrain bien placé. Et des cours de diction. Mais surtout du mérite.
+      mix-cuck:
+        line1: "Mon beau-frère porte l'Anneau du Cocu. À jeun il ramène trois fois plus de sous, il cogne juste une fois sur deux. Bourré, il rate plus rien : un critique un coup sur deux. Sa femme dit que c'est le seul truc où il assure."
+      mix-philosophy:
+        line1: Un Psy avec une bague d'expérience, tu lui fais sentir ton verre, il apprend plus vite. Comme moi à l'ENA. Enfin, à côté de l'ENA.
+      mix-fight:
+        line1: Deux verres, un Shlagémon Combat avec une bague d'attaque, et t'as tous les bagarreurs du canton qui débarquent. La délinquance, je vous l'avais dit.
+      mix-pond:
+        line1: "Mister Croak sur un Shlagémon d'eau, et sobre, hein : il chante. Toute la mare rapplique. J'ai filmé, c'est mon programme sur l'immigration des grenouilles."
+      mix-fairy:
+        line1: 'Une fée en bonne santé, avec sa bague de vitalité, et toi un peu pompette : le pognon tombe et les copines arrivent. Comme un meeting, mais avec du monde.'
+      mix-night:
+        line1: Passé 20 heures, mets une bague de défense à un Spectre. Les autres morts viennent voir. C'est une réunion de section, quoi.
+      mix-molotov:
+        line1: Deux verres, une potion d'attaque, et un Shlagémon Feu ou Poison. J'ai appelé ça le cocktail. Le juge a appelé ça autrement.
+      mix-crown:
+        line1: "Quatre verres et le Croak King : tout brille. Des shiny partout. Le médecin dit que c'est le foie, moi je dis que c'est la France d'avant."
   pc:
     mails:
       welcome:
@@ -10873,6 +10894,52 @@ data:
       name: Saint-Patrick
     saint-valentin:
       name: Saint-Valentin
+  combos:
+    cuckDrunk:
+      name: Le cocu qui a bu
+      hint: Celui qui porte l'anneau ne voit rien venir. Fais-lui boire un coup, il verra double. Une fois sur deux.
+      recipe: Anneau du Cocu porté, et toi bourré.
+      effect: Un coup sur deux est un critique garanti.
+    cuckSober:
+      name: Le cocu à jeun
+      hint: Sobre, le cocu paie bien. Très bien. Mais il ne sait pas toujours qui il frappe.
+      recipe: Anneau du Cocu porté, et toi sobre.
+      effect: Argent des victoires triplé. En échange, chaque coup fait double dégât… ou soigne l'ennemi, à pile ou face.
+    barPhilosophy:
+      name: Philosophie de comptoir
+      hint: Il y a des têtes qui n'apprennent bien qu'avec un verre dans le nez, une bague au doigt pour noter.
+      recipe: Une bague d'expérience, un Shlagémon Psy, et au moins un verre.
+      effect: 25 % d'expérience en plus.
+    barFight:
+      name: Baston de comptoir
+      hint: Deux verres, une bague qui fait mal et des poings qui savent s'en servir. Le bruit attire les amateurs.
+      recipe: Une bague d'attaque, un Shlagémon Combat, et au moins deux verres.
+      effect: 30 % de dégâts en plus, et des bagarreurs viennent voir.
+    pond:
+      name: La mare
+      hint: Mister Croak chante juste quand son porteur a les pieds mouillés et la tête claire.
+      recipe: Mister Croak sur un Shlagémon Eau, et toi sobre.
+      effect: Le chant attire des Shlagémons Eau et Poison, souvent bien lavés.
+    fairyBall:
+      name: Le bal des fées
+      hint: Une bonne santé, un peu d'alcool et des paillettes. Les portefeuilles s'ouvrent, et la piste se remplit.
+      recipe: Une bague de vitalité, un Shlagémon Fée, et au moins un verre.
+      effect: 50 % d'argent en plus, et des fées s'invitent.
+    nightShift:
+      name: Le service de nuit
+      hint: Quand tout le monde dort, ceux qui ne sont plus tout à fait là se protègent. Leurs collègues les entendent.
+      recipe: Une bague de défense, un Shlagémon Spectre ou Dark Sasuke, la nuit (de 20 h à 7 h).
+      effect: 15 % de dégâts en plus, et les collègues de nuit rappliquent.
+    molotov:
+      name: Le cocktail
+      hint: De l'alcool, une potion qui énerve et quelqu'un qui brûle ou qui empoisonne. Ne secoue pas.
+      recipe: Une potion d'attaque en cours, un Shlagémon Feu ou Poison, et au moins deux verres.
+      effect: 25 % de dégâts en plus.
+    crown:
+      name: La vision du roi
+      hint: Le Roi Croak ne montre ses couleurs qu'à ceux qui ne tiennent plus debout.
+      recipe: Croak King porté, et toi à quatre verres ou plus.
+      effect: Les sauvages sont bien plus souvent shiny (3 % de chances en plus).
   dexLore:
     fantomanus:
       l50: Il a tenté de se boucher avec un bouchon de liège. Le bouchon hante désormais le plafond.
@@ -12297,6 +12364,9 @@ stores:
     noTravel: Impossible de voyager maintenant.
   stats:
     unlocked: Shlagédex complet ! Tes statistiques sont débloquées.
+  combos:
+    discovered: 'Mélange découvert : {name} ! Note-le dans ton carnet.'
+    visitor: Ton mélange a attiré {name} !
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

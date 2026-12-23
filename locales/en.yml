@@ -2574,6 +2574,7 @@ components:
       genes: Roll
       genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
       changeItem: Swap
+      comboBook: Mix notebook ({found}/{total})
     DexInfo:
       hp: HP
       attack: Attack
@@ -6175,6 +6176,10 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+  combo:
+    BookModal:
+      title: Mix notebook ({found}/{total})
+      intro: A held item, a state, sometimes a precise type. Fight with the right mix and it writes itself down. The bar regulars know a lot.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -8321,6 +8326,22 @@ data:
         line1: I consulted the customers about closing time. They said no. I took note. And I closed.
       cassos-hlm:
         line1: I grew up in social housing, so I know what I'm talking about. Everyone here games the system. Except me. Me, it was merit. And a well-placed mentor. And elocution lessons. But mostly merit.
+      mix-cuck:
+        line1: 'My brother-in-law wears the Cuckold Ring. Sober, he brings home three times the money and only lands every other hit. Drunk, he never misses: a crit every other hit. His wife says it is the only thing he is good at.'
+      mix-philosophy:
+        line1: 'A Psychic with an experience ring: let him smell your glass and he learns faster. Like me at the elite school. Well, next to the elite school.'
+      mix-fight:
+        line1: Two drinks, a Fighting Shlagémon with an attack ring, and every brawler in the county shows up. Crime, I told you so.
+      mix-pond:
+        line1: 'Mister Croak on a water Shlagémon, sober mind you: he sings. The whole pond comes over. I filmed it, it is my frog immigration platform.'
+      mix-fairy:
+        line1: 'A fairy in good health with her vitality ring, and you a bit tipsy: money drops and her friends arrive. Like a rally, but with people.'
+      mix-night:
+        line1: After 8 pm, put a defense ring on a Ghost. The other dead come to see. A party branch meeting, basically.
+      mix-molotov:
+        line1: Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.
+      mix-crown:
+        line1: 'Four drinks and the Croak King: everything shines. Shinies everywhere. The doctor says it is my liver, I say it is the France of old.'
   pc:
     mails:
       welcome:
@@ -10873,6 +10894,52 @@ data:
       name: St Patrick's Day
     saint-valentin:
       name: Valentine's Day
+  combos:
+    cuckDrunk:
+      name: The drunk cuckold
+      hint: Whoever wears the ring never sees it coming. Buy him a drink and he sees double. Every other time.
+      recipe: Cuckold Ring worn, and you drunk.
+      effect: Every other hit is a guaranteed critical.
+    cuckSober:
+      name: The sober cuckold
+      hint: Sober, the cuckold pays well. Very well. But he does not always know who he is hitting.
+      recipe: Cuckold Ring worn, and you sober.
+      effect: Victory money tripled. In exchange, each hit does double damage… or heals the enemy, on a coin flip.
+    barPhilosophy:
+      name: Counter philosophy
+      hint: Some heads only learn well with a drink in them and a ring on a finger to take notes.
+      recipe: An experience ring, a Psychic Shlagémon, and at least one drink.
+      effect: 25% more experience.
+    barFight:
+      name: Bar brawl
+      hint: Two drinks, a ring that hurts and fists that know how to use it. The noise draws enthusiasts.
+      recipe: An attack ring, a Fighting Shlagémon, and at least two drinks.
+      effect: 30% more damage, and brawlers come to watch.
+    pond:
+      name: The pond
+      hint: Mister Croak sings in tune when his bearer has wet feet and a clear head.
+      recipe: Mister Croak on a Water Shlagémon, and you sober.
+      effect: The song draws Water and Poison Shlagémons, often freshly washed.
+    fairyBall:
+      name: The fairy ball
+      hint: Good health, a little booze and some glitter. Wallets open and the dance floor fills up.
+      recipe: A vitality ring, a Fairy Shlagémon, and at least one drink.
+      effect: 50% more money, and fairies invite themselves.
+    nightShift:
+      name: The night shift
+      hint: When everyone sleeps, those who are not quite there anymore protect themselves. Their colleagues hear.
+      recipe: A defense ring, a Ghost or Dark Sasuke Shlagémon, at night (8 pm to 7 am).
+      effect: 15% more damage, and the night colleagues show up.
+    molotov:
+      name: The cocktail
+      hint: Booze, a potion that gets on your nerves and someone who burns or poisons. Do not shake.
+      recipe: An active attack potion, a Fire or Poison Shlagémon, and at least two drinks.
+      effect: 25% more damage.
+    crown:
+      name: The king's vision
+      hint: King Croak only shows his colours to those who can no longer stand.
+      recipe: Croak King worn, and you four drinks in or more.
+      effect: Wild ones are shiny far more often (3% extra chance).
   dexLore:
     fantomanus:
       l50: He tried plugging himself with a cork. The cork now haunts the ceiling.
@@ -12297,6 +12364,9 @@ stores:
     noTravel: You can't travel right now.
   stats:
     unlocked: Shlagedex complete! Your statistics are unlocked.
+  combos:
+    discovered: 'Mix discovered: {name}! Written down in your notebook.'
+    visitor: Your mix lured {name}!
 common:
   loading: Loading…
   pleaseWait: Please wait

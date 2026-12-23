@@ -1,4 +1,20 @@
 fr:
+  mix-cuck:
+    line1: "Mon beau-frère porte l'Anneau du Cocu. À jeun il ramène trois fois plus de sous, il cogne juste une fois sur deux. Bourré, il rate plus rien : un critique un coup sur deux. Sa femme dit que c'est le seul truc où il assure."
+  mix-philosophy:
+    line1: "Un Psy avec une bague d'expérience, tu lui fais sentir ton verre, il apprend plus vite. Comme moi à l'ENA. Enfin, à côté de l'ENA."
+  mix-fight:
+    line1: "Deux verres, un Shlagémon Combat avec une bague d'attaque, et t'as tous les bagarreurs du canton qui débarquent. La délinquance, je vous l'avais dit."
+  mix-pond:
+    line1: "Mister Croak sur un Shlagémon d'eau, et sobre, hein : il chante. Toute la mare rapplique. J'ai filmé, c'est mon programme sur l'immigration des grenouilles."
+  mix-fairy:
+    line1: 'Une fée en bonne santé, avec sa bague de vitalité, et toi un peu pompette : le pognon tombe et les copines arrivent. Comme un meeting, mais avec du monde.'
+  mix-night:
+    line1: "Passé 20 heures, mets une bague de défense à un Spectre. Les autres morts viennent voir. C'est une réunion de section, quoi."
+  mix-molotov:
+    line1: "Deux verres, une potion d'attaque, et un Shlagémon Feu ou Poison. J'ai appelé ça le cocktail. Le juge a appelé ça autrement."
+  mix-crown:
+    line1: "Quatre verres et le Croak King : tout brille. Des shiny partout. Le médecin dit que c'est le foie, moi je dis que c'est la France d'avant."
   resale:
     line1: Revendre un objet au marchand, tu récupères que la moitié du prix. Moi aussi je déclare que la moitié. Au fisc. Lui, on l'appelle commerçant. Moi, on m'a appelé détenu.
   rewards:
@@ -59,6 +75,22 @@ fr:
   borgne-closing:
     line1: J'ai consulté les clients sur l'heure de fermeture. Ils ont dit non. J'ai pris note. Et j'ai fermé.
 en:
+  mix-cuck:
+    line1: 'My brother-in-law wears the Cuckold Ring. Sober, he brings home three times the money and only lands every other hit. Drunk, he never misses: a crit every other hit. His wife says it is the only thing he is good at.'
+  mix-philosophy:
+    line1: 'A Psychic with an experience ring: let him smell your glass and he learns faster. Like me at the elite school. Well, next to the elite school.'
+  mix-fight:
+    line1: 'Two drinks, a Fighting Shlagémon with an attack ring, and every brawler in the county shows up. Crime, I told you so.'
+  mix-pond:
+    line1: 'Mister Croak on a water Shlagémon, sober mind you: he sings. The whole pond comes over. I filmed it, it is my frog immigration platform.'
+  mix-fairy:
+    line1: 'A fairy in good health with her vitality ring, and you a bit tipsy: money drops and her friends arrive. Like a rally, but with people.'
+  mix-night:
+    line1: 'After 8 pm, put a defense ring on a Ghost. The other dead come to see. A party branch meeting, basically.'
+  mix-molotov:
+    line1: 'Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.'
+  mix-crown:
+    line1: 'Four drinks and the Croak King: everything shines. Shinies everywhere. The doctor says it is my liver, I say it is the France of old.'
   resale:
     line1: Sell an item back to the merchant and you only get half the price. I also only declare half. To the taxman. He gets called a shopkeeper. I got called an inmate.
   rewards:
