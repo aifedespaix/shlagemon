@@ -21,6 +21,12 @@ export const useWorkbenchStore = defineStore('workbench', () => {
   /** Résultats fabriqués au moins une fois. */
   const made = ref<Record<string, true>>({})
 
+  /** Elizabeth a déjà raconté sa vie. */
+  const met = ref(false)
+  function meet() {
+    met.value = true
+  }
+
   function owns(itemId: string): boolean {
     return !!useInventoryStore().items[itemId]
       || useShlagedexStore().shlagemons.some(m => m.heldItemId === itemId)
@@ -114,11 +120,14 @@ export const useWorkbenchStore = defineStore('workbench', () => {
   function reset() {
     known.value = {}
     made.value = {}
+    met.value = false
   }
 
   return {
     known,
     made,
+    met,
+    meet,
     owns,
     done,
     fusable,

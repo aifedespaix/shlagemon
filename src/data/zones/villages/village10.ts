@@ -53,6 +53,12 @@ export const village10: Zone = {
         shlageball,
       ],
     },
+    workbench: {
+      id: 'workbench',
+      type: 'workbench',
+      label: 'L\'Établi d\'Elizabeth',
+      position: { lat: -180, lng: 150 },
+    },
     bar: {
       id: 'bar',
       type: 'bar',

@@ -22,7 +22,6 @@ import InventoryItemCard from '../inventory/ItemCard.vue'
 const { t } = useI18n()
 const audio = useAudioStore()
 const inventory = useInventoryStore()
-const workbenchOpen = ref(false)
 const equipment = useEquipmentStore()
 const lootBox = useLootBoxStore()
 const eggBox = useEggBoxStore()
@@ -410,15 +409,6 @@ function onUse(item: Item) {
         >
           <div :class="filter.dimUnusable ? 'i-carbon-view-off' : 'i-carbon-view'" aria-hidden="true" />
         </button>
-        <button
-          v-tooltip="t('components.workbench.Modal.open')"
-          type="button"
-          class="list-toolbar-btn"
-          :aria-label="t('components.workbench.Modal.open')"
-          @click="workbenchOpen = true"
-        >
-          <div class="i-game-icons:anvil" aria-hidden="true" />
-        </button>
         <LootboxButton v-if="lootBox.count || lootBox.lastOpening" />
         <BoostChip />
       </template>
@@ -479,7 +469,6 @@ function onUse(item: Item) {
       />
     </div>
   </section>
-  <WorkbenchModal v-model="workbenchOpen" />
   <InventoryEvolutionItemModal />
   <InventoryChromaticPotionModal />
   <InventoryOdorElixirModal />

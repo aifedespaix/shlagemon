@@ -2183,6 +2183,39 @@ components:
       crashTitle: Oups, ce lieu a planté
       crashText: Quelque chose s'est mal passé dans cet écran. Ta partie est intacte, retourne au village et réessaie.
       crashBack: Retour
+    Workbench:
+      title: L’Établi d’Elizabeth
+      riddle: Énigme {n}
+      solved: Résolue
+      barTip: Les piliers de bar lâchent parfois un indice.
+      tabs:
+        riddles: Énigmes
+        melt: Fondre
+      groups:
+        gear: Matos
+        cocktail: Cocktails
+      intro1: Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Veaux du Gland. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.
+      answer1: Et ce machin ?
+      intro2: Voici l’Edison™. Elle devait faire deux cents analyses avec une seule goutte de sang. Elle n’en a jamais fait une. Par contre, elle mélange très bien.
+      answer2: Et j’y mets quoi ?
+      intro3: Trois potions dedans, il en sort quelque chose. Quoi exactement ? Confidentiel. Signe ce NDA avec ton pouce.
+      answer3: Signer sans lire
+      rulesTitle: Comment ça marche
+      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange les avale toutes et laisse de la Bouillie. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
+      quips:
+        welcome1: Une seule goutte suffit. Enfin, trois potions.
+        welcome2: Ici, on pivote. Surtout les tubes.
+        welcome3: Mes investisseurs adoraient cette machine. Jusqu’à l’audience.
+        mixing: Analyse en cours… ne regarde pas derrière la machine.
+        crafted: Certifié par moi-même. C’est la meilleure des certifications.
+        fused: Trois deviennent une. Comme ma valorisation, mais dans l’autre sens.
+        mush: Ce n’est pas un raté, c’est un prototype.
+        owned: La formule est bonne. Tu as juste déjà le produit.
+        short: La formule est bonne. C’est ton stock qui n’est pas scalable.
+        broke: L’Edison™ ne tourne pas sans levée de fonds. La tienne, de préférence.
+        top: Au-dessus de l’hyper, rien. Même moi je n’oserais pas le promettre.
+        identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
+        empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
   settings:
     AccessibilityTab:
       autoHide:
@@ -3055,6 +3088,8 @@ components:
       restHomeHint: Recoucher les Shlagémons fatigués
       couch: Chez Caillou
       couchHint: Il reste de la place sur le canapé
+      workbench: L’Établi d’Elizabeth
+      workbenchHint: Bricoler tes potions en trop
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -6361,6 +6396,29 @@ components:
         cocktail-peche: Deux baffes données, une garde levée.
     BuyButton:
       label: Aller en acheter
+    Bench:
+      back: Retour aux énigmes
+      slot: Emplacement vide
+      remove: Retirer {item}
+      try: Valider mon mélange
+      place: 'Potions à poser : {n}'
+      craft: Fabriquer
+      missing: Pas assez de potions
+      owned: Déjà à toi
+      noPotion: Aucune potion à bricoler.
+      tiers:
+        normal: Base
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+        bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
+        pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
+        merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+        cocktail-jaja: Deux colères et une leçon. Du vin de table, sans grade.
+        cocktail-grog: La carapace en double, et un truc chaud pour la santé.
+        cocktail-diabolo: Draguer deux fois, prendre des notes.
+        cocktail-peche: Deux baffes données, une garde levée.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -12582,10 +12640,10 @@ stores:
       craft:
         '1':
           t: Bricoleur du dimanche
-          d: Résoudre une énigme de l'Établi.
+          d: Résoudre une énigme à l'Établi (Veaux du Gland).
         '4':
           t: Atelier clandestin
-          d: Résoudre 4 énigmes de l'Établi.
+          d: Résoudre 4 énigmes à l'Établi (Veaux du Gland).
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

@@ -2,8 +2,6 @@
 import { actionBlockedReason, nearestTravelAction } from '~/utils/notificationActions'
 
 /** Il manque des potions : on propose d'aller en acheter à la boutique la plus proche. */
-const emit = defineEmits<{ (e: 'leave'): void }>()
-
 const { t } = useI18n()
 const action = computed(() => nearestTravelAction('shop'))
 const blocked = computed(() => actionBlockedReason(action.value))
@@ -13,7 +11,6 @@ function go() {
   if (target?.kind !== 'travel' || !useKingShortcutStore().goTo(target.zoneId))
     return
   useMobileTabStore().set('game')
-  emit('leave')
 }
 </script>
 

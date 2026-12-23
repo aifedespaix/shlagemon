@@ -60,6 +60,9 @@ const hasRestHome = computed(() =>
 const hasCouch = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.couch,
 )
+const hasWorkbench = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.workbench,
+)
 const hasEmmosuce = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.emmosuce,
 )
@@ -176,6 +179,12 @@ function openCouch() {
   if (arena.inBattle)
     return
   panel.showCouch()
+}
+
+function openWorkbench() {
+  if (arena.inBattle)
+    return
+  panel.showWorkbench()
 }
 
 function openEmmosuce() {
@@ -307,6 +316,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.couchHint')"
         :disabled="arena.inBattle"
         @click="openCouch"
+      />
+      <VillagePlaceCard
+        v-if="hasWorkbench"
+        tone="green"
+        icon="i-game-icons:anvil"
+        :label="t('components.village.ZoneActions.workbench')"
+        :hint="t('components.village.ZoneActions.workbenchHint')"
+        :disabled="arena.inBattle"
+        @click="openWorkbench"
       />
       <VillagePlaceCard
         v-if="hasEmmosuce"
