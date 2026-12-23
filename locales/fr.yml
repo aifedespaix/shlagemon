@@ -2284,9 +2284,6 @@ components:
         rarity:
           label: Rareté 100
           description: Un Shlagémon atteint la rareté maximale.
-        anomaly:
-          label: Anomalie
-          description: La cinématique de l’anomalie.
         combat:
           label: Coups et KO
           description: Attaques des deux camps et mises au tapis.

@@ -41,16 +41,53 @@ const reduced = useReducedMotion()
 const score = useAnomalyScore()
 const landscape = useMediaQuery('(orientation: landscape)')
 
+/** `mix` : niveaux de la musique et des bruitages, en dB, réglés à la mesure (LUFS). */
 const SCENES = [
-  { id: 'capture', component: SceneCapture },
-  { id: 'radio', component: SceneRadio },
-  { id: 'map', component: SceneMap },
-  { id: 'fascists', component: SceneFascists },
-  { id: 'contagion', component: SceneContagion },
-  { id: 'title', component: SceneTitle },
-  { id: 'uprising', component: SceneUprising },
-  { id: 'party', component: SceneParty },
-  { id: 'merdant', component: SceneMerdant },
+  {
+    id: 'capture',
+    component: SceneCapture,
+    mix: [-8.5, 0.5],
+  },
+  {
+    id: 'radio',
+    component: SceneRadio,
+    mix: [-9.5, 3],
+  },
+  {
+    id: 'map',
+    component: SceneMap,
+    mix: [-9.5, -0.5],
+  },
+  {
+    id: 'fascists',
+    component: SceneFascists,
+    mix: [-7, -1.5],
+  },
+  {
+    id: 'contagion',
+    component: SceneContagion,
+    mix: [-6.5, 11],
+  },
+  {
+    id: 'title',
+    component: SceneTitle,
+    mix: [-5.5, -3.5],
+  },
+  {
+    id: 'uprising',
+    component: SceneUprising,
+    mix: [-5.5, -3],
+  },
+  {
+    id: 'party',
+    component: SceneParty,
+    mix: [-4.5, 0],
+  },
+  {
+    id: 'merdant',
+    component: SceneMerdant,
+    mix: [-4.5, -1.5],
+  },
 ] as const
 const CREW_SIZE = 34
 
@@ -112,12 +149,18 @@ function impact() {
   pulse()
 }
 
+function mixScene() {
+  const [music, sfx] = scene.value.mix
+  score.mix(music, sfx)
+}
+
 function next() {
   if (index.value === SCENES.length - 1)
     return
   score.cut()
   flash.value = null
   index.value++
+  mixScene()
 }
 
 /** Peut-on enchaîner sur un combat de zone sans rien casser en cours ? */
@@ -242,7 +285,10 @@ onMounted(() => {
   preload()
 })
 // Avant le montage de la première scène, qui joue ses sons dès qu'elle arrive.
-onBeforeMount(() => score.start())
+onBeforeMount(() => {
+  score.start()
+  mixScene()
+})
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey, true)
   clearTimeout(shakeTimer)
@@ -260,6 +306,7 @@ onBeforeUnmount(() => {
       :aria-label="t('components.anomaly.Reveal.aria')"
       :data-scene="scene.id"
       @pointerdown="score.wake"
+      @click="score.wake"
     >
       <component :is="scene.component" :key="scene.id" />
 
