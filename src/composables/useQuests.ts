@@ -60,6 +60,8 @@ export interface QuestReward {
   shlagpur?: number
   balls?: { id: 'shlageball' | 'super-shlageball' | 'hyper-shlageball', qty: number }
   box?: LootTierId
+  /** Objet unique (fin de certaines séries). */
+  item?: string
 }
 
 /** Lecture des quêtes : conditions, récompenses et raccourcis. */
@@ -234,6 +236,9 @@ export const useQuests = createSharedComposable(() => {
         ? {
             dollars: gold(series.level, 8),
             box: 'normal',
+            item: series.steps.at(-1)!.id === id
+              ? series.prize
+              : undefined,
           }
         : null
     }
@@ -305,6 +310,8 @@ export const useQuests = createSharedComposable(() => {
         game.addShlagpur(reward.shlagpur)
       if (reward.balls)
         inventory.add(reward.balls.id, reward.balls.qty)
+      if (reward.item)
+        inventory.add(reward.item, 1, { toast: true })
       if (reward.box)
         lootBox.grant(reward.box, 'quest', `quest:${id}`)
     })

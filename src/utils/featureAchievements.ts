@@ -380,6 +380,13 @@ export const featureSeries: readonly FeatureSeries[] = [
     hidden: 'unlock',
   },
   {
+    key: 'craft',
+    category: 'misc',
+    icon: 'game-icons:anvil',
+    thresholds: [1, 4],
+    difficulties: [2, 3],
+  },
+  {
     key: 'binopen',
     category: 'pc',
     icon: 'mdi:delete-eye',

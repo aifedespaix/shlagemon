@@ -63,6 +63,13 @@ fr:
   ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
   summary: '{n} succès déverrouillés'
   feature:
+    craft:
+      1:
+        t: Bricoleur du dimanche
+        d: Fabriquer un objet à l'Établi.
+      4:
+        t: Atelier clandestin
+        d: Fabriquer 4 objets à l'Établi.
     binopen:
       20:
         t: Fouille-merde
@@ -538,6 +545,13 @@ en:
   ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
   summary: '{n} achievements unlocked'
   feature:
+    craft:
+      1:
+        t: Sunday tinkerer
+        d: Craft an item at the Workbench.
+      4:
+        t: Back-room workshop
+        d: Craft 4 items at the Workbench.
     binopen:
       20:
         t: Muckraker
