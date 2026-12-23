@@ -36,6 +36,7 @@ fr:
   hint:
     zone: Débloqué en atteignant sa zone
     king: Débloqué quand son roi est à portée
+    anomaly: Débloqué avec l'anomalie
     contact: Débloqué en devenant contact Messenger
     always: Disponible
     game: Écoute-le dans le jeu pour le débloquer
@@ -74,6 +75,8 @@ fr:
   playlistsEmpty: Crée la première pour y ranger tes titres préférés.
   playlistsFull: 'Maximum {n} playlists'
   newPlaylist: Nouvelle playlist
+  chooseCover: Choisir une image
+  changeCover: Changer l'image
   playlistName: Nom de la playlist
   defaultName: 'Ma playlist n°{n}'
   create: Créer
@@ -148,6 +151,7 @@ en:
   hint:
     zone: Unlocked by reaching its zone
     king: Unlocked when its king is within reach
+    anomaly: Unlocked with the anomaly
     contact: Unlocked by becoming a Messenger contact
     always: Available
     game: Hear it in the game to unlock it
@@ -186,6 +190,8 @@ en:
   playlistsEmpty: Make the first one to keep your favourite tracks.
   playlistsFull: '{n} playlists maximum'
   newPlaylist: New playlist
+  chooseCover: Choose a picture
+  changeCover: Change the picture
   playlistName: Playlist name
   defaultName: 'My playlist #{n}'
   create: Create

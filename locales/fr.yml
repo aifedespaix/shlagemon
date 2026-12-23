@@ -3887,6 +3887,7 @@ components:
         always: Disponible
         game: Écoute-le dans le jeu pour le débloquer
         level: Débloqué au niveau {n}
+        anomaly: Débloqué avec l'anomalie
       unlockedTitle: Titres débloqués
       count: '{n} / {total} débloqués'
       sponsored: Publicité
@@ -3909,6 +3910,8 @@ components:
       removedFrom: Retiré de « {name} »
       removeFromPlaylist: Retirer de cette playlist
       profile: Profil et abonnement
+      chooseCover: Choisir une image
+      changeCover: Changer l'image
     DPad:
       label: Croix directionnelle
       hint: Flèches, ZQSD ou WASD
@@ -4013,6 +4016,23 @@ components:
         unsubscribing: Résiliation en cours…
         serverError: Erreur serveur
         errorCode: Code ICHRAELLE-500. Tentative n° {n}. Réessaie plus tard, ou jamais.
+      CoverPicker:
+        title: Image de la playlist
+        auto: Automatique
+        autoHint: La mosaïque des titres de la playlist
+        groups:
+          all: Tout
+          drawings: Mes dessins
+          characters: Personnages
+          places: Lieux
+          shlagemons: Shlagémons
+          wallpapers: Fonds d'écran
+        empty:
+          drawings: Dessine dans Paint et ton œuvre apparaîtra ici.
+          characters: Débloque des titres pour avoir leurs personnages.
+          places: Débloque des titres pour avoir leurs lieux.
+          shlagemons: Capture des Shlagémons pour les retrouver ici.
+          wallpapers: Aucun fond d'écran.
     Oignon:
       tabConnecting: Connexion…
       circuit: Circuit à 3 relais
@@ -5624,6 +5644,11 @@ components:
         arc: Ondéjeune
         books: Carnets
         discoveries: Découvertes
+      youAreThere: Tu y es
+      leaveTitle: Abandonner et partir ?
+      leaveText: La partie en cours sera perdue.
+      leaveConfirm: Abandonner
+      leaveCancel: Rester
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

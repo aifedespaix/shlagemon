@@ -1,6 +1,5 @@
 <script setup lang="ts">
 /** Détails d'une quête, ouverte depuis la carte ou le panneau. */
-import type { QuestTarget } from '~/type/quest'
 import { ARC_VILLAGE, arcSteps, discoveries, questChapters } from '~/data/quests'
 
 const { t } = useI18n()
@@ -70,11 +69,6 @@ const kind = computed(() => {
     : ''
 })
 
-function go(target: QuestTarget, king = false) {
-  detail.close()
-  quests.go(target, king)
-}
-
 function openPanel() {
   detail.close()
   const layout = useLayoutStore()
@@ -114,9 +108,9 @@ function openPanel() {
           :optional="step.optional"
           :reward="quests.rewardOf(step.id)"
           :claimable="claimable.has(step.id)"
-          :can-go="!!step.target"
-          :blocked="step.target ? quests.blockedReason(step.target) : undefined"
-          @go="go(step.target!, step.target?.kind === 'zone' && !!step.target.king)"
+          :target="step.target"
+          :king="step.target?.kind === 'zone' && !!step.target.king"
+          @go="detail.close()"
           @claim="quests.claim([step.id])"
         />
       </template>
@@ -130,9 +124,9 @@ function openPanel() {
           :key="s.stamp"
           :label="s.label"
           :done="s.done"
-          can-go
-          :blocked="quests.blockedReason({ kind: 'zone', zone: bookZone })"
-          @go="go({ kind: 'zone', zone: bookZone! }, s.stamp === 'king')"
+          :target="{ kind: 'zone', zone: bookZone! }"
+          :king="s.stamp === 'king'"
+          @go="detail.close()"
         />
       </template>
 
@@ -147,9 +141,8 @@ function openPanel() {
           current
           :reward="quests.rewardOf(discovery.id)"
           :claimable="claimable.has(discovery.id)"
-          can-go
-          :blocked="quests.blockedReason(discovery.target)"
-          @go="go(discovery!.target)"
+          :target="discovery!.target"
+          @go="detail.close()"
           @claim="quests.claim([discovery!.id])"
         />
       </template>
@@ -167,9 +160,8 @@ function openPanel() {
           :done="!!store.done[d.id]"
           :reward="quests.rewardOf(d.id)"
           :claimable="claimable.has(d.id)"
-          can-go
-          :blocked="quests.blockedReason(d.target)"
-          @go="go(d.target)"
+          :target="d.target"
+          @go="detail.close()"
           @claim="quests.claim([d.id])"
         />
       </template>
@@ -188,9 +180,8 @@ function openPanel() {
           :current="s.n === quests.arcStep.value + 1"
           :reward="quests.rewardOf(s.id)"
           :claimable="claimable.has(s.id)"
-          :can-go="s.n !== 3"
-          :blocked="quests.blockedReason({ kind: 'zone', zone: ARC_VILLAGE })"
-          @go="go({ kind: 'zone', zone: ARC_VILLAGE })"
+          :target="s.n === 3 ? undefined : { kind: 'zone', zone: ARC_VILLAGE }"
+          @go="detail.close()"
           @claim="quests.claim([s.id])"
         />
       </template>

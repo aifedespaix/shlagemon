@@ -20,6 +20,9 @@ export const useVillageExitStore = defineStore('villageExit', () => {
   const guards = shallowRef<(() => VillageExitGuard | null)[]>([])
   const pending = shallowRef<{ guard: VillageExitGuard, leave: () => void } | null>(null)
 
+  /** Sortie du lieu affiché, donnée par son panneau. */
+  const exit = shallowRef<(() => void) | null>(null)
+
   function register(guard: () => VillageExitGuard | null): () => void {
     guards.value = [...guards.value, guard]
     return () => {
@@ -53,6 +56,7 @@ export const useVillageExitStore = defineStore('villageExit', () => {
 
   return {
     pending,
+    exit,
     register,
     request,
     confirm,

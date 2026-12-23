@@ -1,5 +1,6 @@
 import type { LootTierId } from '~/type/lootbox'
 import type { QuestStep, QuestTarget } from '~/type/quest'
+import type { SavageZoneId } from '~/type/zone'
 import type { NotificationPoi } from '~/utils/notificationActions'
 import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
@@ -26,6 +27,25 @@ export interface ZoneQuest {
   detail: string
 }
 
+type PoiTarget = Extract<QuestTarget, { kind: 'poi' }>['poi']
+
+/** Panneau qu'ouvre chaque bâtiment. */
+const PANEL_OF: Record<PoiTarget, string> = {
+  arena: 'arena',
+  bar: 'bar',
+  breeding: 'breeding',
+  casino: 'casino',
+  couch: 'couch',
+  dojo: 'dojo',
+  emmosuce: 'emmosuce',
+  factory: 'factory',
+  laboratory: 'laboratory',
+  minigame: 'miniGame',
+  poulailler: 'poulailler',
+  restHome: 'restHome',
+  shop: 'shop',
+}
+
 export interface QuestReward {
   dollars?: number
   shlagpur?: number
@@ -39,6 +59,7 @@ export const useQuests = createSharedComposable(() => {
   const store = useQuestsStore()
   const dex = useShlagedexStore()
   const zone = useZoneStore()
+  const lock = useFeatureLockStore()
   const progress = useZoneProgressStore()
   const player = usePlayerStore()
   const anomaly = useAnomalyStore()
@@ -285,8 +306,11 @@ export const useQuests = createSharedComposable(() => {
       return undefined
     if (target.kind === 'zone')
       return travelToZoneAction(target.zone)
-    if (target.kind === 'poi')
-      return nearestTravelAction(target.poi as NotificationPoi)
+    if (target.kind === 'poi') {
+      return target.zone
+        ? travelToZoneAction(target.zone)
+        : nearestTravelAction(target.poi as NotificationPoi)
+    }
     return undefined
   }
 
@@ -298,8 +322,101 @@ export const useQuests = createSharedComposable(() => {
       : undefined
   }
 
+  /** Le joueur est déjà là où « Y aller » le mènerait. */
+  function isHere(target: QuestTarget | undefined, king = false): boolean {
+    const panel = useMainPanelStore()
+    if (target?.kind === 'poi') {
+      const village = zonesData.find(z => z.id === zone.currentId)
+      return (!target.zone || target.zone === zone.currentId)
+        && panel.current === PANEL_OF[target.poi]
+        && village?.type === 'village'
+        && Object.values(village.pois).some(p => p.type === target.poi)
+    }
+    if (target?.kind !== 'zone' || target.zone !== zone.currentId || panel.isActivity)
+      return false
+    // Un roi prêt à être défié : « Y aller » ouvre encore son dialogue.
+    return !king
+      || panel.current === 'trainerBattle'
+      || !progress.canFightKing(target.zone as SavageZoneId)
+      || progress.isKingDefeated(target.zone as SavageZoneId)
+  }
+
+  /** Duel en cours : partir ferait perdre quelque chose. */
+  function inFight() {
+    return useArenaStore().inBattle
+      || (useMainPanelStore().current === 'trainerBattle' && useQuestDetailStore().trainerStage !== 'before')
+  }
+
+  /** Raison de griser « Y aller » ; un combat en cours n'en est pas une, il se confirme. */
+  function goBlockedReason(target: QuestTarget | undefined): string | undefined {
+    const panel = useMainPanelStore()
+    // Victoire de dresseur à encaisser : on ne part pas avant.
+    const uncollected = panel.current === 'trainerBattle' && useQuestDetailStore().trainerStage === 'after'
+    if (uncollected || (!inFight() && panel.current !== 'trainerBattle'))
+      return blockedReason(target)
+    const action = actionFor(target)
+    return action?.kind === 'travel' && !isZoneReachable({ id: action.zoneId })
+      ? i18n.global.t('stores.notifications.blocked.zoneUnreachable')
+      : undefined
+  }
+
+  function openPlace(poi: PoiTarget) {
+    const panel = useMainPanelStore()
+    if (poi === 'minigame') {
+      const village = zonesData.find(z => z.id === zone.currentId)
+      const game = village?.type === 'village'
+        ? Object.values(village.pois).find(p => p.type === 'minigame')?.miniGame
+        : undefined
+      if (!game)
+        return
+      miniGame.select(game)
+    }
+    const show: Record<PoiTarget, () => void> = {
+      arena: () => {},
+      bar: panel.showBar,
+      breeding: panel.showBreeding,
+      casino: panel.showCasino,
+      couch: panel.showCouch,
+      dojo: panel.showDojo,
+      emmosuce: panel.showEmmosuce,
+      factory: panel.showFactory,
+      laboratory: panel.showLaboratory,
+      minigame: panel.showMiniGame,
+      poulailler: panel.showPoulailler,
+      restHome: panel.showRestHome,
+      shop: panel.showShop,
+    }
+    show[poi]()
+  }
+
+  /** Sort du lieu affiché (comme le bouton « Village »), puis part ou ouvre le bâtiment. */
+  async function depart(target: QuestTarget, king: boolean) {
+    const panel = useMainPanelStore()
+    if (panel.isActivity) {
+      const exit = useVillageExitStore().exit
+      if (exit)
+        exit()
+      else
+        panel.reset()
+    }
+    else if (panel.current === 'trainerBattle') {
+      panel.reset()
+    }
+    // Les écrans quittés rendent leurs verrous en se démontant (glissement compris sur mobile).
+    for (let i = 0; i < 20 && (panel.isActivity || lock.areZonesLocked); i++)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    const action = actionFor(target)
+    if (action?.kind !== 'travel')
+      return
+    if (action.zoneId === zone.currentId && target.kind === 'poi') {
+      openPlace(target.poi)
+      return
+    }
+    useKingShortcutStore().goTo(action.zoneId, { king })
+  }
+
   function go(target: QuestTarget | undefined, king = false) {
-    if (!target || blockedReason(target))
+    if (!target || isHere(target, king) || goBlockedReason(target))
       return
     if (target.kind === 'missing') {
       useDexMissingModalStore().open()
@@ -309,11 +426,14 @@ export const useQuests = createSharedComposable(() => {
       useMultiExpModalStore().open()
       return
     }
-    const action = actionFor(target)
-    if (action?.kind !== 'travel')
-      return
     useLayoutStore().backToGame()
-    useKingShortcutStore().goTo(action.zoneId, { king })
+    const leave = () => void depart(target, king)
+    const panel = useMainPanelStore()
+    if (panel.current === 'trainerBattle' && inFight())
+      useQuestDetailStore().leaving = leave
+    // Partie ou duel en cours : la confirmation habituelle du lieu s'affiche.
+    else
+      useVillageExitStore().request(leave)
   }
 
   function goStep(step: QuestStep) {
@@ -493,7 +613,7 @@ export const useQuests = createSharedComposable(() => {
       discoveries: discoveriesAt(zoneId).filter(d => !store.done[d.id]),
       series: seriesList.value.filter(({ step }) => step?.target
         && (step.target.kind === 'poi'
-          ? pois.includes(step.target.poi)
+          ? pois.includes(step.target.poi) && (!step.target.zone || step.target.zone === zoneId)
           : step.target.kind === 'zone' && step.target.zone === zoneId)),
     }
   }
@@ -536,5 +656,7 @@ export const useQuests = createSharedComposable(() => {
     go,
     goStep,
     blockedReason,
+    isHere,
+    goBlockedReason,
   }
 })

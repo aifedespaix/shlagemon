@@ -53,6 +53,14 @@ const leaving = ref(false)
 const villageExit = props.village
   ? useVillageExitStore()
   : null
+if (villageExit) {
+  const exit = () => emit('exit')
+  villageExit.exit = exit
+  onBeforeUnmount(() => {
+    if (villageExit.exit === exit)
+      villageExit.exit = null
+  })
+}
 const confirmOpen = computed({
   get: () => !!villageExit?.pending,
   set: (open) => {
