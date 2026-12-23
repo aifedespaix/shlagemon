@@ -5723,6 +5723,7 @@ components:
         arc: Ondéjeune
         books: Carnets
         discoveries: Découvertes
+        daily: Du jour
       youAreThere: Tu y es
       leaveTitle: Abandonner et partir ?
       leaveText: La partie en cours sera perdue.
@@ -5731,6 +5732,25 @@ components:
       navDone: Terminées
       navBack: Retour
       nextPlace: 'Prochain : {zone}'
+      daily:
+        title: Quêtes du jour
+        line: Trois nouvelles chaque jour. Une quête ratée est juste remplacée.
+        reroll: Changer cette quête (une fois par jour)
+        bonus: Une boîte par quête. Les trois faites, une rare en plus.
+        quest:
+          type: Vaincre {n} Shlagémons de type {type}
+          zone: 'Gagner {n} combats : {zone}'
+          trainer: Battre {n} dresseurs
+          capture: Capturer {n} Shlagémons
+          arena: Gagner un combat d'arène (badge ou Défi)
+          hatch: Faire éclore un œuf
+          hatchType: Faire éclore un œuf {type}
+          rest: Mettre un Shlagémon à la sieste à l'auberge
+          villagegame: Gagner un mini-jeu de village
+          pcgame: Réussir un jeu sur un PC
+          blackjack: Jouer {n} mains de blackjack
+          expedition: Envoyer une expédition
+          purs: Gagner {n} Schlags purs
       secretFound: 'Quête secrète découverte : {title}'
   stats:
     Adventure:
