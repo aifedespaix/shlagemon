@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { PC_FOUND_FOLDER, pcDocument, pcDocuments } from '~/data/pc/documents'
 import { pcAssetImages } from '~/data/pc/images'
 import { notifyAchievement } from '~/stores/achievements'
 import { cleanName, PC_LIMITS, pixelsWeight, uniqueName } from '~/utils/pcFiles'
@@ -18,6 +19,10 @@ export interface PcNode {
   pixels?: string
   /** Folder it was in before the trash. */
   from?: string
+  /** A program left by another customer: running it has consequences. */
+  program?: boolean
+  /** A found file never opened. */
+  unread?: boolean
 }
 
 /** Cell of the desktop grid. */
@@ -31,6 +36,7 @@ export const PC_SYSTEM_FOLDERS = ['desktop', 'documents', 'images'] as const
 export type PcSystemFolder = typeof PC_SYSTEM_FOLDERS[number]
 export const PC_TRASH = 'trash'
 const ASSET_PREFIX = 'asset:'
+const DOC_PREFIX = 'doc:'
 
 export function isSystemFolder(id: string): id is PcSystemFolder {
   return (PC_SYSTEM_FOLDERS as readonly string[]).includes(id)
@@ -62,8 +68,40 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
       : undefined
   }
 
+  /** A file that comes with the game (picture or found file): read only. */
   function isAsset(id: string) {
-    return id.startsWith(ASSET_PREFIX)
+    return id.startsWith(ASSET_PREFIX) || id.startsWith(DOC_PREFIX)
+  }
+
+  /** A file (or the folder) left by other customers, once it has appeared. */
+  function docNode(id: string): PcNode | undefined {
+    if (!id.startsWith(DOC_PREFIX))
+      return undefined
+    const locale = useLocaleStore().locale
+    if (id === PC_FOUND_FOLDER) {
+      return {
+        id,
+        kind: 'folder',
+        name: locale === 'fr'
+          ? 'Oubliés par les clients'
+          : 'Left behind',
+        parent: 'documents',
+      }
+    }
+    const secrets = usePcSecretsStore()
+    const entry = pcDocument(id)
+    return entry && secrets.found[id]
+      ? {
+          id,
+          kind: entry.kind === 'photo'
+            ? 'image'
+            : 'text',
+          name: entry.name[locale],
+          parent: entry.folder,
+          program: entry.kind === 'program',
+          unread: !secrets.read[id],
+        }
+      : undefined
   }
 
   /** Url of a picture of the game (undefined for the drawings). */
@@ -72,7 +110,7 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   }
 
   function get(id: string): PcNode | undefined {
-    return nodes.value[id] ?? assetNode(id)
+    return nodes.value[id] ?? assetNode(id) ?? docNode(id)
   }
 
   /** Content of a folder: folders first, then by name. */
@@ -81,9 +119,16 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
     const assets = parent === 'images'
       ? pcAssetImages.map(a => assetNode(`${ASSET_PREFIX}${a.id}`)!)
       : []
+    const docs = [
+      ...(parent === 'documents'
+        ? [PC_FOUND_FOLDER]
+        : []),
+      ...pcDocuments.filter(d => d.folder === parent).map(d => d.id),
+    ].flatMap(id => docNode(id) ?? [])
     return [
       ...own,
       ...assets,
+      ...docs,
     ].sort((a, b) =>
       (a.kind === 'folder'
         ? 0
@@ -136,7 +181,7 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   type AddResult = { ok: true, id: string } | { ok: false, reason: 'full' | 'depth' | 'missing' }
 
   function add(kind: PcNodeKind, parent: string, rawName: string, extra: Partial<PcNode> = {}): AddResult {
-    if (!isFolder(parent) || parent === PC_TRASH)
+    if (!isFolder(parent) || parent === PC_TRASH || isAsset(parent))
       return { ok: false, reason: 'missing' }
     const weight = (extra.text?.length ?? 0) + (extra.pixels
       ? pixelsWeight(extra.pixels)
@@ -192,7 +237,7 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   /** Moves a node into a folder. False when that is not possible. */
   function move(id: string, to: string): boolean {
     const node = nodes.value[id]
-    if (!node || !isFolder(to) || to === PC_TRASH || node.parent === to || isInside(to, id))
+    if (!node || !isFolder(to) || isAsset(to) || to === PC_TRASH || node.parent === to || isInside(to, id))
       return false
     if (node.kind === 'folder' && chain(to).length + height(id) > PC_LIMITS.depth)
       return false
@@ -252,7 +297,7 @@ export const usePcFilesStore = defineStore('pcFiles', () => {
   }
 
   function setWallpaper(id: string | null) {
-    wallpaper.value = id && get(id)?.kind === 'image'
+    wallpaper.value = id && !id.startsWith(DOC_PREFIX) && get(id)?.kind === 'image'
       ? id
       : null
   }

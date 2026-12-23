@@ -58,6 +58,7 @@ interface Row {
   note?: string
   icon?: string
   thumb?: string
+  unread?: boolean
   draggable: boolean
   droppable: boolean
 }
@@ -67,7 +68,9 @@ function nodeRow(n: PcNode): Row {
     id: n.id,
     name: n.name,
     kind: n.kind,
-    thumb: n.kind === 'image'
+    icon: n.program ? 'i-carbon:application' : undefined,
+    unread: n.unread,
+    thumb: n.kind === 'image' && !n.id.startsWith('doc:')
       ? (files.assetSrc(n.id) ?? pixelsToDataUrl(n.pixels ?? ''))
       : undefined,
     draggable: !files.isAsset(n.id) && !isSystemFolder(n.id) && n.parent !== PC_TRASH,
@@ -169,10 +172,16 @@ function openRow(row: Row) {
   }
   else if (row.kind === 'lore') {
     const id = row.id.slice(5)
-    if (id === 'oignon')
+    if (id === 'oignon') {
       shell.launchOignon()
-    else
+    }
+    else if (id === 'holidays') {
+      // The "holiday pictures" of the bin carry a worm.
+      shell.infect('patriot')
+    }
+    else {
       dialogs.toast(row.note ?? '')
+    }
   }
   else if (row.kind === 'folder' && !inTrash.value) {
     go(row.id)
@@ -385,11 +394,13 @@ const usedPercent = computed(() => Math.min(100, (files.usage / PC_LIMITS.disk) 
               <span class="h-12 w-12 flex items-center justify-center overflow-hidden rounded-lg">
                 <img v-if="row.thumb" :src="row.thumb" alt="" class="[image-rendering:pixelated] h-full w-full object-cover" draggable="false">
                 <span v-else-if="row.kind === 'place'" :class="row.icon" class="h-9 w-9 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                <span v-else-if="row.icon" :class="row.icon" class="h-9 w-9 text-violet-500" aria-hidden="true" />
                 <span v-else-if="row.kind === 'folder'" class="i-carbon:folder-open h-10 w-10 text-amber-500" aria-hidden="true" />
                 <span v-else-if="row.kind === 'text'" class="i-carbon:document h-9 w-9 text-gray-500 dark:text-gray-300" aria-hidden="true" />
                 <span v-else-if="row.kind === 'image'" class="i-carbon:image h-9 w-9 text-pink-500" aria-hidden="true" />
                 <span v-else class="i-carbon:document-unknown h-9 w-9 text-gray-400" aria-hidden="true" />
               </span>
+              <span v-if="row.unread" class="absolute left-1 top-1 h-2 w-2 rounded-full bg-blue-600" aria-hidden="true" />
               <span class="line-clamp-2 break-all text-center text-xs leading-tight">{{ row.name }}</span>
               <span v-if="row.note" class="line-clamp-2 text-center text-[10px] text-gray-500 italic dark:text-gray-400">{{ row.note }}</span>
             </button>

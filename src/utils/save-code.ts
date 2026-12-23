@@ -45,6 +45,7 @@ export const PERSISTED_STORE_KEYS = [
   'multiExpAuto',
   'pcFiles',
   'pcGames',
+  'pcSecrets',
   'player',
   'playtime',
   'potionInfo',

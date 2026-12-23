@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DesktopEntry } from './DesktopIcons.vue'
 import type { PcGameId } from '~/data/pc/games'
+import type { PcVirusId } from '~/data/pc/viruses'
 import type { PcArticleId } from '~/type/pc'
 import type { VillageZoneId } from '~/type/zone'
 import { providePcContextMenu, usePcContextMenu } from '~/composables/usePcContextMenu'
@@ -9,7 +10,9 @@ import { createPcFileActions } from '~/composables/usePcFileActions'
 import { pcActionsKey, pcShellKey } from '~/composables/usePcShell'
 import { etronDecision } from '~/data/etronDecisions'
 import { pcGameLooks, pcGames, pcGameSizes, villageGames } from '~/data/pc/games'
+import { PC_PATRIOT_SPEAKERS } from '~/data/pc/viruses'
 import { PC_TRASH, usePcFilesStore } from '~/stores/pcFiles'
+import { usePcSecretsStore } from '~/stores/pcSecrets'
 import { usePlayerStore } from '~/stores/player'
 import { pixelsToDataUrl } from '~/utils/pcImage'
 
@@ -45,6 +48,9 @@ const desktopIcons = ref<{ resetLayout: () => void } | null>(null)
 
 const pseudo = computed(() => player.pseudo || t('components.pc.Screen.guest'))
 const files = usePcFilesStore()
+const secrets = usePcSecretsStore()
+// Files left by other customers appear as the player progresses.
+watchEffect(() => secrets.discover())
 /** Wallpaper chosen by the player (a picture of the game or a drawing), else the village's. */
 const chosenWallpaper = computed(() => {
   const id = files.wallpaper
@@ -62,7 +68,7 @@ const wallpaper = computed(() => `url(${chosenWallpaper.value?.src ?? `/pc/wallp
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'shlinder' | 'etron' | 'trash' | 'oignon' | 'explorer' | 'notepad' | 'paint' | 'viewer' | PcGameId
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'shlinder' | 'etron' | 'trash' | 'oignon' | 'explorer' | 'notepad' | 'paint' | 'viewer' | 'antivirus' | PcGameId
 interface PcWindow {
   /** Identifies the window: the app, or the app and its document. */
   key: string
@@ -134,6 +140,7 @@ const shell = {
     for (const win of windows.value.filter(w => w.file === file))
       close(win, true)
   },
+  infect,
   launchOignon,
   hasOignon: () => bar.context(props.villageId).clitolandUnlocked,
 }
@@ -209,6 +216,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   paint: { width: 640, height: 500 },
   viewer: { width: 560, height: 420 },
   oignon: { width: 940, height: 640 },
+  antivirus: { width: 420, height: 440 },
 }
 
 /** Look of each app, on the desktop, in the start menu and on its window. */
@@ -228,6 +236,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   paint: { icon: 'i-carbon:paint-brush', tile: 'bg-pink-600' },
   viewer: { icon: 'i-carbon:image', tile: 'bg-sky-600' },
   oignon: { icon: 'i-game-icons:garlic', tile: 'bg-[#5c3373]' },
+  antivirus: { icon: 'i-mdi:shield-check', tile: 'bg-emerald-600' },
 }
 
 /** Badge of unread items of each app. */
@@ -255,6 +264,7 @@ const apps = computed(() => ([
   'explorer',
   'notepad',
   'paint',
+  'antivirus',
   'trash',
 ] as const).map(id => ({
   id,
@@ -679,6 +689,33 @@ onMounted(() => {
     wantedNotices()
 })
 
+/* ---------- Viruses ---------- */
+
+function infect(virus: PcVirusId) {
+  const fresh = secrets.infect(virus)
+  sfx.play('gWrong')
+  notify({
+    title: t('components.pc.Screen.virus.title'),
+    text: t(fresh ? 'components.pc.Screen.virus.caught' : 'components.pc.Screen.virus.again'),
+    icon: 'i-mdi:shield-alert',
+    open: () => openApp('antivirus'),
+  })
+}
+
+/** The worm writes now and then, as long as it is not removed. */
+let propaganda = 0
+useIntervalFn(() => {
+  if (!sessionOpen.value || !secrets.infections.patriot || immersive.value)
+    return
+  const i = propaganda++ % PC_PATRIOT_SPEAKERS.length
+  notify({
+    title: PC_PATRIOT_SPEAKERS[i],
+    text: t(`components.pc.Screen.virus.patriot${i + 1}`),
+    icon: 'i-mdi:flag',
+    open: () => openApp('antivirus'),
+  })
+}, 30_000)
+
 /* ---------- Logout ---------- */
 
 /** Whether the shutdown screen is showing (the logout is under way). */
@@ -797,6 +834,8 @@ function launchOignon() {
 
     <!-- Desktop -->
     <template v-else>
+      <PcMalware :quiet="immersive" @infect="infect" />
+
       <div ref="desktop" class="relative min-h-0 flex-1">
         <PcDesktopIcons
           ref="desktopIcons"
@@ -858,6 +897,7 @@ function launchOignon() {
           <PcNotepad v-else-if="win.app === 'notepad'" :file="win.file" :parent="win.parent" />
           <PcPaint v-else-if="win.app === 'paint'" :file="win.file" :parent="win.parent" />
           <PcViewer v-else-if="win.app === 'viewer' && win.file" :file="win.file" />
+          <PcAntivirus v-else-if="win.app === 'antivirus'" />
         </PcWindow>
 
         <!-- Notifications -->

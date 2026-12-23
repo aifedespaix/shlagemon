@@ -1,5 +1,6 @@
 import type { PcMenuEntry } from '~/composables/usePcContextMenu'
 import type { PcDialogs, PcFileActions, PcShell } from '~/composables/usePcShell'
+import { pcDocument } from '~/data/pc/documents'
 import { isSystemFolder, PC_TRASH, usePcFilesStore } from '~/stores/pcFiles'
 import { withExtension } from '~/utils/pcFiles'
 
@@ -26,12 +27,24 @@ export function createPcFileActions(
     const node = files.get(id)
     if (!node || node.parent === PC_TRASH)
       return
-    if (node.kind === 'folder')
+    const entry = pcDocument(id)
+    if (node.kind === 'folder') {
       shell.openExplorer(id)
-    else if (node.kind === 'text')
+    }
+    else if (entry) {
+      const secrets = usePcSecretsStore()
+      secrets.markRead(id)
+      if (entry.virus)
+        shell.infect(entry.virus)
+      else
+        shell.openViewer(id)
+    }
+    else if (node.kind === 'text') {
       shell.openNotepad({ file: id })
-    else
+    }
+    else {
       shell.openViewer(id)
+    }
   }
 
   async function newFolder(parent: string) {
@@ -152,7 +165,7 @@ export function createPcFileActions(
   }
 
   function folderMenu(folder: string): PcMenuEntry[] {
-    if (folder === 'root')
+    if (folder === 'root' || files.isAsset(folder))
       return []
     return [
       newMenu(folder),
@@ -188,7 +201,7 @@ export function createPcFileActions(
         run: () => open(id),
       },
     ]
-    if (node.kind === 'image') {
+    if (node.kind === 'image' && !pcDocument(id)) {
       menu.push({
         id: 'wallpaper',
         label: t(k('wallpaper')),
@@ -207,7 +220,7 @@ export function createPcFileActions(
         })
       }
     }
-    if (node.kind === 'folder')
+    if (node.kind === 'folder' && !files.isAsset(id))
       menu.push(newMenu(id))
     if (files.isAsset(id) || isSystemFolder(id))
       return menu
