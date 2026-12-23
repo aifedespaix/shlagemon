@@ -27,6 +27,7 @@ const style = computed(() => ({
   <div class="scene-bg pointer-events-none absolute inset-0 overflow-hidden" :class="{ 'scene-dark': theme.dark }" :style="style" aria-hidden="true">
     <div class="scene-glow" />
     <div v-if="anomaly.active" class="scene-psy" />
+    <FestivalSea />
     <div class="scene-night" />
     <WeatherLayer />
     <FestivalGarland />
