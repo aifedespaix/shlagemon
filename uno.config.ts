@@ -13,6 +13,7 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
+import { SHLAG_ICONS } from './src/constants/shlagIcons'
 
 const isVitest = !!process.env.VITEST
 
@@ -68,6 +69,7 @@ export default defineConfig({
     presetAttributify(),
     presetIcons({
       scale: 1.2,
+      collections: { shlag: SHLAG_ICONS },
     }),
     presetTypography(),
     presetWebFonts(

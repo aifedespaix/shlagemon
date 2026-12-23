@@ -391,7 +391,9 @@ export const useBarStore = defineStore('bar', () => {
   })
 
   /** Chats waiting for the player: contacts with a new conversation. */
-  const unreadChats = computed(() => contacts.value.filter(c => c.pendingId || c.freshAsides).length)
+  const unreadChats = computed(() => usePcAppsStore().isOpen('messenger')
+    ? contacts.value.filter(c => c.pendingId || c.freshAsides).length
+    : 0)
   /** Everything new on the PC, for the badge on the cybercafé. */
   const unreadCount = computed(() => unreadChats.value + unreadMails.value)
 

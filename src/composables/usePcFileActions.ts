@@ -14,6 +14,7 @@ export function createPcFileActions(
   t: (key: string, named?: Record<string, unknown>) => string,
 ): PcFileActions {
   const files = usePcFilesStore()
+  const pcApps = usePcAppsStore()
   const k = (key: string) => `composables.usePcFileActions.${key}`
 
   /** Says why an addition failed. */
@@ -148,18 +149,27 @@ export function createPcFileActions(
           icon: 'i-carbon:folder-add',
           run: () => void newFolder(parent),
         },
-        {
-          id: 'new-text',
-          label: t(k('newText.menu')),
-          icon: 'i-carbon:document-add',
-          run: () => void newText(parent),
-        },
-        {
-          id: 'new-drawing',
-          label: t(k('newDrawing')),
-          icon: 'i-carbon:paint-brush',
-          run: () => newDrawing(parent),
-        },
+        // Pas de document d'un genre dont l'application n'est pas arrivée.
+        ...(pcApps.isOpen('notepad')
+          ? [
+              {
+                id: 'new-text',
+                label: t(k('newText.menu')),
+                icon: 'i-carbon:document-add',
+                run: () => void newText(parent),
+              },
+            ]
+          : []),
+        ...(pcApps.isOpen('paint')
+          ? [
+              {
+                id: 'new-drawing',
+                label: t(k('newDrawing')),
+                icon: 'i-carbon:paint-brush',
+                run: () => newDrawing(parent),
+              },
+            ]
+          : []),
       ],
     }
   }
@@ -211,7 +221,7 @@ export function createPcFileActions(
           dialogs.toast(t(k('wallpaperSet')))
         },
       })
-      if (!files.isAsset(id)) {
+      if (!files.isAsset(id) && pcApps.isOpen('paint')) {
         menu.push({
           id: 'edit',
           label: t(k('editPaint')),

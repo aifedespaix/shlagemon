@@ -8,6 +8,7 @@ import {
   potion,
   superPotion,
 } from '~/data/items'
+import { isThrowable } from '~/data/items/throwables'
 
 export interface UseItemAction {
   type: 'use-item'
@@ -97,7 +98,10 @@ export const useShortcutsStore = defineStore('shortcuts', () => {
           usage.markUsed(item.id)
         }
         else if (item.category === 'activable') {
-          useKingPotionStore().equip(item.id)
+          if (isThrowable(item.id))
+            useThrowStore().current = item.id
+          else
+            useKingPotionStore().equip(item.id)
           usage.markUsed(item.id)
         }
         else if (item.type === 'evolution') {

@@ -4,6 +4,7 @@
  * le couloir est une touche ; au clavier, les flèches ou D F J K.
  */
 import type { ClubLevel, ClubSummary, ClubTrack, Judgement } from '~/utils/rhythm'
+import { formatExact } from '~/utils/formatCompact'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 import { comboMultiplier, RhythmRun } from '~/utils/rhythm'
 
@@ -326,7 +327,7 @@ onBeforeUnmount(() => keyboard.stop())
         <span class="i-carbon:pause-filled" aria-hidden="true" />
       </button>
       <div class="hud-score">
-        <b>{{ hud.score.toLocaleString(locale) }}</b>
+        <b>{{ formatExact(hud.score, locale) }}</b>
         <span class="meter" :aria-label="t('components.nightclub.Game.hype')">
           <i :style="{ transform: `scaleX(${hud.hype})` }" />
         </span>

@@ -5,6 +5,7 @@ import type { BallId } from '~/data/items/shlageball'
 import type { Character } from '~/type/character'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { CaptureState } from '~/utils/captureProgress'
+import { throwables } from '~/data/items/throwables'
 import { toast } from '~/modules/toast'
 import { shlagpurForCapture } from '~/utils/anomalyReward'
 import { duelHits, estimateDifficulty } from '~/utils/battleDifficulty'
@@ -32,6 +33,8 @@ const props = withDefaults(defineProps<{
   damageMultiplier?: number
   /** Raison du verrou de capture affiché sur la carte ennemie (ex. combat de dresseur). */
   captureLock?: 'trainer'
+  /** Ce que le combat laisse lancer depuis la carte du joueur (battle/ItemDock). */
+  items?: 'wild' | 'trainer' | 'king' | 'boss' | 'forbidden'
   /** Dresseur adverse affiché dans la scène (combat de dresseur). */
   trainer?: Character
   /** Le dresseur est contaminé par l'anomalie (attaque surprise) : halo violet. */
@@ -47,6 +50,7 @@ const props = withDefaults(defineProps<{
   forceShowOwnedBall: undefined,
   damageMultiplier: 1,
   captureLock: undefined,
+  items: 'wild',
   trainer: undefined,
   lastEnemy: false,
 })
@@ -66,6 +70,15 @@ const audio = useAudioStore()
 const feedback = useBattleFeedbackStore()
 const game = useGameStore()
 const kingPotion = useKingPotionStore()
+const throws = useThrowStore()
+const inventory = useInventoryStore()
+/** Rien à lancer : pas de pied sous la carte du joueur. */
+const hasItems = computed(() => (props.items === 'king' && kingPotion.power > 0)
+  || throwables.some(item => (inventory.items[item.id] ?? 0) > 0))
+// Rien ne suit le joueur là où les objets sont interdits.
+if (props.items === 'forbidden')
+  throws.clearEffects()
+watch(() => zone.current.id, () => throws.clearEffects())
 const travel = useZoneTravelStore()
 const reducedMotion = useReducedMotion()
 
@@ -379,6 +392,67 @@ watch(enemyHeal, (heal) => {
 })
 
 const enemyEffects = computed(() => enemyKitEffects(displayedEnemy.value))
+
+const enemyTags = computed(() => [
+  ...(throws.netted === displayedEnemy.value.id
+    ? [
+        {
+          id: 'net',
+          icon: 'i-shlag:net',
+          value: t('components.battle.ItemDock.value.net'),
+          label: t('data.items.throwables.net.name'),
+        },
+      ]
+    : []),
+  ...(throws.graded === displayedEnemy.value.id
+    ? [
+        {
+          id: 'diploma',
+          icon: 'i-shlag:diploma',
+          value: t('components.battle.ItemDock.value.diploma'),
+          label: t('data.items.throwables.diploma.name'),
+        },
+      ]
+    : []),
+])
+const playerTags = computed(() => [
+  ...(throws.shield
+    ? [
+        {
+          id: 'lid',
+          icon: 'i-shlag:lid',
+          value: String(throws.shield),
+          label: t('data.items.throwables.lid.name'),
+        },
+      ]
+    : []),
+  ...(throws.kebab
+    ? [
+        {
+          id: 'kebab',
+          icon: 'i-shlag:kebab',
+          value: '1',
+          label: t('data.items.throwables.kebab.name'),
+        },
+      ]
+    : []),
+])
+
+/** Grenade : les PV partent à l'arrivée ; le Croa garde son ennemi à 1 PV. */
+function onThrowHit(amount: number) {
+  const target = displayedEnemy.value
+  const floor = battleStore.sparedId === target.id
+    ? 1
+    : 0
+  const damage = Math.min(amount, target.hpCurrent - floor)
+  if (damage <= 0 || !battleActive.value)
+    return
+  target.hpCurrent -= damage
+  clickDamageQueue.push(damage)
+  enemyClickHitKey.value++
+  reactEnemy('crit')
+  syncEnemyHp()
+}
 
 watch(() => kingPotion.lastResult, (r) => {
   if (!r)
@@ -747,6 +821,7 @@ useMotionGestures({
 const sceneEl = ref<HTMLElement | null>(null)
 /** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
 const shortcutEl = ref<HTMLElement | null>(null)
+const playerArea = ref<HTMLElement | null>(null)
 
 function onClick(e: MouseEvent) {
   if (!canClickAttack.value)
@@ -824,7 +899,7 @@ function onClick(e: MouseEvent) {
       </div>
 
       <!-- Joueur : bas gauche. -->
-      <div class="zone-player">
+      <div ref="playerArea" class="zone-player">
         <span v-if="arriving" class="arrival-ball" aria-hidden="true"><BallIcon class="h-8 w-8" /></span>
         <Transition name="fade-scale" mode="out-in">
           <div :key="displayedPlayer?.id" class="relative h-full w-full">
@@ -864,6 +939,7 @@ function onClick(e: MouseEvent) {
         :difficulty="difficulty"
         :capture="captureState"
         :effects="enemyEffects"
+        :tags="enemyTags"
         :reaction="enemyReaction"
         :reaction-key="enemyReactionKey"
       >
@@ -897,9 +973,22 @@ function onClick(e: MouseEvent) {
           :bar-value="playerBar.value"
           :bar-label="playerBar.label"
           :effects="props.showEffects ? dex.effects : []"
+          :tags="playerTags"
           :reaction="playerReaction"
           :reaction-key="playerReactionKey"
-        />
+        >
+          <template v-if="hasItems" #extension>
+            <BattleItemDock
+              :mode="props.items"
+              :enemy="displayedEnemy"
+              :busy="!battleActive || capturing || enemyHp <= 0 || playerHp <= 0"
+              :overlay-target="sceneEl"
+              :enemy-area="enemyArea"
+              :player-area="playerArea"
+              @hit="onThrowHit"
+            />
+          </template>
+        </BattleInfoCard>
       </div>
 
       <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">

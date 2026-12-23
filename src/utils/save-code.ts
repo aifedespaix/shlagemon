@@ -43,6 +43,7 @@ export const PERSISTED_STORE_KEYS = [
   'miniGame',
   'multiExp',
   'multiExpAuto',
+  'pcApps',
   'pcFiles',
   'pcGames',
   'pcSecrets',
@@ -60,6 +61,7 @@ export const PERSISTED_STORE_KEYS = [
   'spaceCroa',
   'splotireichy',
   'stats',
+  'throwables',
   'workbench',
   'zone',
   'zoneProgress',
@@ -175,8 +177,11 @@ export function collectSave(): GameSave {
 export function applySave(save: GameSave): void {
   // Une sauvegarde d'avant les quêtes ne doit pas hériter de celles en cours :
   // elles seront relues depuis la partie importée.
-  if (!('quests' in save))
-    useStorage<string | null>('quests', null, undefined, { flush: 'sync' }).value = null
+  // Même chose pour les applications du PC, déduites de la partie.
+  for (const key of ['quests', 'pcApps']) {
+    if (!(key in save))
+      useStorage<string | null>(key, null, undefined, { flush: 'sync' }).value = null
+  }
   for (const [key, value] of Object.entries(save) as [PersistedStoreId, unknown][]) {
     useStorage<string | null>(key, null, undefined, {
       serializer: StorageSerializers.string,

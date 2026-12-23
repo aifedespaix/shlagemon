@@ -2,9 +2,10 @@
 import type { CraftOutcome } from '~/stores/workbench'
 import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
-import { craftablePotions, FUSION_SIZE, fusionOf, UPGRADE_COST, upgrades } from '~/data/workbench'
+import { THROW_BATCH } from '~/data/items/throwables'
+import { craftablePotions, FUSION_SIZE, fusionOf, throwableFrom, UPGRADE_COST, upgrades } from '~/data/workbench'
 
-const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void, (e: 'leave'): void }>()
+const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void }>()
 
 const { t } = useI18n()
 const inventory = useInventoryStore()
@@ -29,6 +30,24 @@ const potions = computed(() => craftablePotions
       : []
   })
   .sort((a, b) => Number(b.stock >= FUSION_SIZE) - Number(a.stock >= FUSION_SIZE)))
+
+/** Les potions hyper en stock : trois font des objets à lancer. */
+const forges = computed(() => craftablePotions
+  .flatMap((from) => {
+    const to = throwableFrom(from)
+    const stock = inventory.items[from] ?? 0
+    return to && stock
+      ? [
+          {
+            from,
+            to,
+            stock,
+            times: Math.floor(stock / FUSION_SIZE),
+          },
+        ]
+      : []
+  })
+  .sort((a, b) => b.times - a.times))
 
 /** Les anneaux possédés (au sac ou portés) qu'on peut encore monter. */
 const rings = computed(() => upgrades
@@ -76,6 +95,28 @@ const rings = computed(() => upgrades
       </ul>
     </section>
 
+    <section v-if="forges.length" class="flex flex-col gap-1">
+      <h3 class="font-bold">
+        {{ t('components.workbench.Melt.throwables', { n: THROW_BATCH }) }}
+      </h3>
+      <ul class="flex flex-col gap-1">
+        <li v-for="row in forges" :key="row.from" class="flex items-center gap-2 border border-gray-300 rounded-lg p-2 dark:border-gray-700">
+          <span :class="byId[row.to].icon" class="shrink-0 text-3xl" aria-hidden="true" />
+          <span class="min-w-0 flex flex-1 flex-col">
+            <b class="text-xs leading-tight">{{ t(byId[row.to].name) }}</b>
+            <span class="text-xs text-gray-600 dark:text-gray-400">{{ t(byId[row.to].description) }}</span>
+            <span class="flex items-center gap-1 text-xs tabular-nums" :class="row.times ? '' : 'text-amber-700 dark:text-amber-400'">
+              <span v-tooltip="t(byId[row.from].name)" :class="[byId[row.from].icon, byId[row.from].iconClass]" :aria-label="t(byId[row.from].name)" />
+              {{ row.times ? `×${row.stock}` : `${row.stock} / ${FUSION_SIZE}` }}
+            </span>
+          </span>
+          <UiButton size="sm" variant="tonal" :disabled="!row.times" :data-forge="row.from" @click="emit('done', workbench.forge(row.from))">
+            {{ t('components.workbench.Melt.upgrade') }}
+          </UiButton>
+        </li>
+      </ul>
+    </section>
+
     <section v-if="rings.length" class="flex flex-col gap-1">
       <h3 class="font-bold">
         {{ t('components.workbench.Melt.rings') }}
@@ -101,11 +142,11 @@ const rings = computed(() => upgrades
       </ul>
     </section>
 
-    <div v-if="!potions.length && !rings.length" class="flex flex-col items-center gap-2 py-6">
+    <div v-if="!potions.length && !forges.length && !rings.length" class="flex flex-col items-center gap-2 py-6">
       <p class="text-center text-gray-500 dark:text-gray-400">
         {{ t('components.workbench.Melt.empty', { n: FUSION_SIZE }) }}
       </p>
-      <WorkbenchBuyButton @leave="emit('leave')" />
+      <WorkbenchBuyButton />
     </div>
   </div>
 </template>

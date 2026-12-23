@@ -28,6 +28,7 @@ interface Entry {
 const { t } = useI18n()
 const festival = useFestival()
 const quests = useQuests()
+const pcApps = usePcAppsStore()
 const store = quests.store
 const zone = useZoneStore()
 const dex = useShlagedexStore()
@@ -73,7 +74,9 @@ const openDiscoveries = computed(() => discoveries.filter((d) => {
     return laboratory.isUnlocked
   if (d.id === 'discover:egg' && !eggBox.unlocked && !egg.incubator.length)
     return false
-  return d.target.kind !== 'poi' || !quests.blockedByLevel(d.target.poi)
+  if (d.target.kind !== 'poi')
+    return true
+  return !quests.blockedByLevel(d.target.poi) && (!d.target.app || pcApps.isOpen(d.target.app))
 }).sort((a, b) => Number(!!store.done[a.id] && !claimable.value.has(a.id)) - Number(!!store.done[b.id] && !claimable.value.has(b.id))))
 
 /* Arc d'Ondéjeune */

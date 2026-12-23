@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import KingPotionButton from '../src/components/battle/KingPotionButton.vue'
+import ItemDock from '../src/components/battle/ItemDock.vue'
 import { carapouffe } from '../src/data/shlagemons/carapouffe'
 import { useInventoryStore } from '../src/stores/inventory'
 import { useKingPotionStore } from '../src/stores/kingPotion'
@@ -102,17 +102,24 @@ describe('king potion', () => {
     const enemy = dex.createShlagemon(carapouffe)
     const store = useKingPotionStore()
     store.equip('special-potion')
-    const wrapper = mount(KingPotionButton, {
-      props: { enemy },
+    const wrapper = mount(ItemDock, {
+      props: {
+        mode: 'king',
+        enemy,
+        busy: false,
+        overlayTarget: null,
+        enemyArea: null,
+        playerArea: null,
+      },
       global: {
         plugins: [pinia],
         directives: { tooltip: {} },
       },
     })
     const spy = vi.spyOn(store, 'activate')
-    await wrapper.get('button').trigger('pointerdown')
+    await wrapper.get('[data-test="item-dock-throw"]').trigger('pointerdown', { button: 0 })
     vi.advanceTimersByTime(1000)
-    await wrapper.get('button').trigger('pointerup')
+    await wrapper.get('[data-test="item-dock-throw"]').trigger('pointerup')
     expect(spy).toHaveBeenCalled()
     vi.useRealTimers()
   })

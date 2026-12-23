@@ -6,7 +6,7 @@ import { allItems } from '~/data/items'
 const props = defineProps<{ outcome: CraftOutcome }>()
 const { t } = useI18n()
 
-const good = computed(() => props.outcome.kind === 'crafted' || props.outcome.kind === 'fused')
+const good = computed(() => ['crafted', 'fused', 'forged'].includes(props.outcome.kind))
 const message = computed(() => {
   const out = props.outcome
   const item = 'item' in out
@@ -16,7 +16,7 @@ const message = computed(() => {
     item: item
       ? t(item.name)
       : '',
-    qty: out.kind === 'fused'
+    qty: out.kind === 'fused' || out.kind === 'forged'
       ? out.qty
       : 0,
   })

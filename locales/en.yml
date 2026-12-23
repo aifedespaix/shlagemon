@@ -431,6 +431,40 @@ components:
     ExhaustedBanner:
       text: '{name} is out of breath: damage ÷10. A bed at "Au Veau Couché" would fix it.'
       inn: To the inn
+    ItemDock:
+      change: Change item (L key)
+      king: Fabulous
+      kingHint: 'Hold: heal or damage'
+      kingUsed: Already drunk
+      drunk: gone
+      forbidden: Not allowed here
+      cooling: Your arm is resting
+      active: Already in place
+      recipe: 'At the Workbench: 3 hyper potions'
+      seconds: '{n}s'
+      value:
+        grenade: −{n}%
+        net: +20%
+        diploma: XP ×3
+        lid: 2 hits
+        kebab: 1 HP
+      effect:
+        grenade: On its HP
+        net: To catch it
+        diploma: If it falls
+        lid: Guards you
+        kebab: You live
+      pop:
+        grenade: Boom!
+        net: Caught up!
+        diploma: Graduated!
+        lid: Covered!
+        kebab: Spared!
+      group:
+        king: Against the king
+        kingLocked: Kings only
+        enemy: On it
+        self: On you
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -2176,6 +2210,40 @@ components:
       crashTitle: Oops, this place crashed
       crashText: Something went wrong on this screen. Your game is safe, go back and try again.
       crashBack: Back
+    Workbench:
+      title: Elizabeth’s Workbench
+      riddle: Riddle {n}
+      solved: Solved
+      barTip: Bar regulars sometimes blurt out a clue.
+      tabs:
+        riddles: Riddles
+        melt: Melt
+      groups:
+        gear: Gear
+        cocktail: Cocktails
+      intro1: Shh. You are standing at One Drop™, the first disruptive lab in Veaux du Gland. I used to have nine billion and a turtleneck. I still have the turtleneck.
+      answer1: And this thing?
+      intro2: This is the Edison™. It was meant to run two hundred tests on a single drop of blood. It never ran one. It does stir beautifully, though.
+      answer2: What do I put in it?
+      intro3: Three potions in, something comes out. What exactly? Confidential. Sign this NDA with your thumb.
+      answer3: Sign without reading
+      rulesTitle: How it works
+      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats all three and leaves Gunk. Melt: three identical potions become one of the next grade, for a fee.'
+      quips:
+        welcome1: One drop is all it takes. Well, three potions.
+        welcome2: Around here we pivot. Mostly the test tubes.
+        welcome3: My investors loved this machine. Until the hearing.
+        mixing: Analysis in progress… do not look behind the machine.
+        crafted: Certified by me. The finest certification there is.
+        fused: Three become one. Like my valuation, but the other way round.
+        mush: That is not a failure, it is a prototype.
+        owned: The formula is right. You just already own the product.
+        short: The formula is right. Your stock is what fails to scale.
+        broke: The Edison™ does not run without funding. Preferably yours.
+        top: Nothing above hyper. Even I would not dare promise it.
+        identical: Three of a kind? That is not an experiment, that is a photocopy.
+        empty: No sample, no result. For once I admit it.
+        forged: Throwable products. My lawyers advised against the word “weapons”.
     Nightclub:
       title: The Schlagumba
       leaveTitle: Leave mid-dance?
@@ -3054,6 +3122,8 @@ components:
       restHomeHint: Put tired Shlagémons to bed
       couch: Caillou's place
       couchHint: There's still room on the couch
+      workbench: Elizabeth’s Workbench
+      workbenchHint: Tinker with your spare potions
       nightclub: Le Schlagumba
       nightclubHint: Dance to the beat for tips
     Map:
@@ -3542,6 +3612,8 @@ components:
         patriot1: 'PASS IT ON: they are hiding that it was better before.'
         patriot2: "PASS IT ON: tonight's debate, for or for."
         patriot3: 'PASS IT ON: your neighbour has a Shlagémon that is not from here.'
+      fresh: New
+      arrived: New on the computer
     Window:
       minimize: Minimize
       close: Close
@@ -6316,6 +6388,7 @@ components:
       tooPoor: too broke
       worn: 'worn: take it off first'
       empty: Nothing to melt. Come back with {n} identical potions.
+      throwables: 'Three hypers: {n} items to throw in a fight'
     Modal:
       title: The Workbench
       open: The Workbench
@@ -6338,6 +6411,7 @@ components:
       mush: Wrong. All three are gone, you are left with a jar of Gunk.
       identical: Three of a kind is no recipe. That goes in “Melt”.
       empty: You are short of potions.
+      forged: 'Ready to throw: {qty} × {item}.'
     RiddleModal:
       slot: Empty slot
       remove: Remove {item}
@@ -6362,6 +6436,29 @@ components:
         cocktail-peche: Two slaps given, one guard raised.
     BuyButton:
       label: Go buy some
+    Bench:
+      back: Back to the riddles
+      slot: Empty slot
+      remove: Remove {item}
+      try: Submit my mix
+      place: 'Potions still to place: {n}'
+      craft: Craft
+      missing: Not enough potions
+      owned: Already yours
+      noPotion: No potion to tinker with.
+      tiers:
+        normal: Plain
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
+        cocktail-jaja: Two angers and a lesson. House wine, no grade.
+        cocktail-grog: The shell twice over, and a hot drink for your health.
+        cocktail-diabolo: Hit on two people, take notes.
+        cocktail-peche: Two slaps given, one guard raised.
   nightclub:
     Game:
       pause: Pause
@@ -6962,6 +7059,27 @@ data:
         name: Gunk
         description: A failed mix. Drink it, you never know.
         details: A random effect, from a nice boost to pure shame.
+    throwables:
+      grenade:
+        name: Grenade
+        description: Takes 25% of the opponent’s max HP.
+        details: Pull the pin, count to not very long and throw. Only 10% against a king.
+      net:
+        name: Moron Net
+        description: The opponent is 20% easier to capture.
+        details: Wide mesh, built for large specimens. Lasts until this fight ends.
+      diploma:
+        name: Diploma Bomb
+        description: If it goes down, it gives three times more XP.
+        details: It bursts into training certificates. Your Shlagémon reads every one.
+      lid:
+        name: Lid
+        description: Blocks the next two hits you take.
+        details: A disposable bin lid, because nothing lasts.
+      kebab:
+        name: Emergency Kebab
+        description: The next fatal hit leaves you on 1 HP.
+        details: White sauce, lettuce, tomato, onion, and the will to live.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
@@ -12650,10 +12768,10 @@ stores:
       craft:
         '1':
           t: Sunday tinkerer
-          d: Solve a Workbench riddle.
+          d: Solve a riddle at the Workbench (Veaux du Gland).
         '4':
           t: Back-room workshop
-          d: Solve 4 Workbench riddles.
+          d: Solve 4 riddles at the Workbench (Veaux du Gland).
       dance:
         '1':
           t: First hip shake
@@ -12792,6 +12910,9 @@ stores:
   combos:
     discovered: 'Mix discovered: {name}! Written down in your notebook.'
     visitor: Your mix lured {name}!
+  pcApps:
+    arrived: 'New on the computers: {apps}'
+    locked: '{app} comes to the computers with {village}.'
 common:
   loading: Loading…
   pleaseWait: Please wait

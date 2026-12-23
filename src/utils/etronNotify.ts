@@ -14,7 +14,8 @@ export function notifyEtron(signal: EtronSignal): void {
     return
   try {
     const event = useEtronStore().notify(signal)
-    if (!event)
+    // Tant que l'appli n'est pas arrivée, le cours bouge sans le dire.
+    if (!event || !usePcAppsStore().isOpen('etron'))
       return
     const { t } = i18n.global
     toast.info(t('components.pc.etron.Events.toast', {

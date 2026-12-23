@@ -16,6 +16,7 @@ function onEnd(result: 'win' | 'lose' | 'draw') {
     :enemy="props.enemy"
     :tick-delay="500 / arena.speed"
     :click-attack="false"
+    items="forbidden"
     :capture-enabled="false"
     :show-xp-bar="false"
     :show-effects="false"

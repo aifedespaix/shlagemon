@@ -70,6 +70,7 @@ export interface QuestReward {
 /** Lecture des quêtes : conditions, récompenses et raccourcis. */
 export const useQuests = createSharedComposable(() => {
   const store = useQuestsStore()
+  const pcApps = usePcApps()
   const dex = useShlagedexStore()
   const zone = useZoneStore()
   const lock = useFeatureLockStore()
@@ -506,6 +507,8 @@ export const useQuests = createSharedComposable(() => {
   /** Le joueur est déjà là où « Y aller » le mènerait. */
   function isHere(target: QuestTarget | undefined, king = false): boolean {
     const panel = useMainPanelStore()
+    if (appLock(target))
+      return false
     if (target?.kind === 'poi') {
       const village = zonesData.find(z => z.id === zone.currentId)
       return (!target.zone || target.zone === zone.currentId)
@@ -530,6 +533,9 @@ export const useQuests = createSharedComposable(() => {
 
   /** Raison de griser « Y aller » ; un combat en cours n'en est pas une, il se confirme. */
   function goBlockedReason(target: QuestTarget | undefined): string | undefined {
+    const locked = appLock(target)
+    if (locked)
+      return locked
     const panel = useMainPanelStore()
     // Dans une activité, le départ la quitte : seule une zone fermée bloque.
     if (panel.isActivity && !inFight()) {
@@ -636,7 +642,16 @@ export const useQuests = createSharedComposable(() => {
     go(step.target, step.target?.kind === 'zone' && !!step.target.king)
   }
 
+  /** « Paint arrive avec Clitoland » : la cible demande une application pas encore là. */
+  function appLock(target: QuestTarget | undefined) {
+    return target?.kind === 'poi'
+      ? pcApps.lockedReason(target.app)
+      : undefined
+  }
+
   function start() {
+    // Avant les quêtes : elles lisent les applications ouvertes.
+    pcApps.start()
     watch(
       () => [
         satisfied.value.join(),
@@ -836,7 +851,7 @@ export const useQuests = createSharedComposable(() => {
       series: seriesList.value.filter(({ step }) => {
         const target = step && targetOf(step)
         return target?.kind === 'poi'
-          ? pois.includes(target.poi) && (!target.zone || target.zone === zoneId)
+          ? !appLock(target) && pois.includes(target.poi) && (!target.zone || target.zone === zoneId)
           : target?.kind === 'zone' && target.zone === zoneId
       }),
     }

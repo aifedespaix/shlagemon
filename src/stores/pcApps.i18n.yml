@@ -1,0 +1,6 @@
+fr:
+  arrived: 'Nouveau sur les PC : {apps}'
+  locked: '{app} arrive sur les PC avec {village}.'
+en:
+  arrived: 'New on the computers: {apps}'
+  locked: '{app} comes to the computers with {village}.'

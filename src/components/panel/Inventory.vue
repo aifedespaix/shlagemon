@@ -14,6 +14,7 @@ import {
   slipItems,
   specialPotion,
 } from '~/data/items'
+import { isThrowable } from '~/data/items/throwables'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
@@ -22,7 +23,6 @@ import InventoryItemCard from '../inventory/ItemCard.vue'
 const { t } = useI18n()
 const audio = useAudioStore()
 const inventory = useInventoryStore()
-const workbenchOpen = ref(false)
 const equipment = useEquipmentStore()
 const lootBox = useLootBoxStore()
 const eggBox = useEggBoxStore()
@@ -31,6 +31,7 @@ const ballStore = useBallStore()
 const evoItemStore = useEvolutionItemStore()
 const wearableStore = useWearableItemStore()
 const kingPotion = useKingPotionStore()
+const throws = useThrowStore()
 const kingPotionIds = [fabulousPotion.id, mysteriousPotion.id, specialPotion.id]
 const odorElixirStore = useOdorElixirStore()
 const slipItemStore = useSlipItemStore()
@@ -336,6 +337,8 @@ function isActionDisabled(item: Item) {
     return ballStore.current === item.id
   if (kingPotionIds.includes(item.id))
     return kingPotion.current === item.id
+  if (isThrowable(item.id))
+    return throws.current === item.id
   return false
 }
 
@@ -349,8 +352,11 @@ function onUse(item: Item) {
       item: t(item.name),
     }), { category: 'money', level: 0, pop: true })
   }
-  else if (kingPotionIds.includes(item.id)) {
-    kingPotion.equip(item.id)
+  else if (kingPotionIds.includes(item.id) || isThrowable(item.id)) {
+    if (isThrowable(item.id))
+      throws.current = item.id
+    else
+      kingPotion.equip(item.id)
     usage.markUsed(item.id)
     toast(t('components.panel.Inventory.equip', {
       item: t(item.name),
@@ -409,15 +415,6 @@ function onUse(item: Item) {
           @click="filter.dimUnusable = !filter.dimUnusable"
         >
           <div :class="filter.dimUnusable ? 'i-carbon-view-off' : 'i-carbon-view'" aria-hidden="true" />
-        </button>
-        <button
-          v-tooltip="t('components.workbench.Modal.open')"
-          type="button"
-          class="list-toolbar-btn"
-          :aria-label="t('components.workbench.Modal.open')"
-          @click="workbenchOpen = true"
-        >
-          <div class="i-game-icons:anvil" aria-hidden="true" />
         </button>
         <LootboxButton v-if="lootBox.count || lootBox.lastOpening" />
         <BoostChip />
@@ -479,7 +476,6 @@ function onUse(item: Item) {
       />
     </div>
   </section>
-  <WorkbenchModal v-model="workbenchOpen" />
   <InventoryEvolutionItemModal />
   <InventoryChromaticPotionModal />
   <InventoryOdorElixirModal />

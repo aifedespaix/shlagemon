@@ -7,6 +7,7 @@ import UiKbd from '~/components/ui/Kbd.vue'
 import UiListItem from '~/components/ui/ListItem.vue'
 import UiModal from '~/components/ui/Modal.vue'
 import { badgeBox, eggBox, fabulousPotion, mysteriousPotion, specialPotion } from '~/data/items'
+import { isThrowable } from '~/data/items/throwables'
 
 const props = withDefaults(defineProps<{
   /** Item to display. */
@@ -73,7 +74,7 @@ const actionLabel = computed(() => {
     return t('components.inventory.ItemCard.action.transfer')
   if (isBox.value)
     return t('components.inventory.ItemCard.action.open')
-  if ('catchBonus' in props.item || props.item.wearable || isKingPotion.value) {
+  if ('catchBonus' in props.item || props.item.wearable || isKingPotion.value || isThrowable(props.item.id)) {
     return props.actionDisabled
       ? t('components.inventory.ItemCard.action.equipped')
       : t('components.inventory.ItemCard.action.equip')

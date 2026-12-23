@@ -1,0 +1,68 @@
+fr:
+  change: Changer d’objet (touche L)
+  king: Fabuleuse
+  kingHint: 'Maintiens : soin ou dégâts'
+  kingUsed: Déjà bue
+  drunk: bue
+  forbidden: Interdit ici
+  cooling: Ton bras recharge
+  active: Déjà en place
+  recipe: 'À l’Établi : 3 potions hyper'
+  seconds: '{n} s'
+  value:
+    grenade: '−{n} %'
+    net: +20 %
+    diploma: XP ×3
+    lid: 2 coups
+    kebab: 1 PV
+  effect:
+    grenade: Sur ses PV
+    net: Pour le capturer
+    diploma: S’il tombe
+    lid: Te protège
+    kebab: Tu survis
+  pop:
+    grenade: Boum !
+    net: Coincé !
+    diploma: Diplômé !
+    lid: Protégé !
+    kebab: Sursis !
+  group:
+    king: Contre le roi
+    kingLocked: Contre un roi seulement
+    enemy: Sur lui
+    self: Sur toi
+en:
+  change: Change item (L key)
+  king: Fabulous
+  kingHint: 'Hold: heal or damage'
+  kingUsed: Already drunk
+  drunk: gone
+  forbidden: Not allowed here
+  cooling: Your arm is resting
+  active: Already in place
+  recipe: 'At the Workbench: 3 hyper potions'
+  seconds: '{n}s'
+  value:
+    grenade: '−{n}%'
+    net: +20%
+    diploma: XP ×3
+    lid: 2 hits
+    kebab: 1 HP
+  effect:
+    grenade: On its HP
+    net: To catch it
+    diploma: If it falls
+    lid: Guards you
+    kebab: You live
+  pop:
+    grenade: Boom!
+    net: Caught up!
+    diploma: Graduated!
+    lid: Covered!
+    kebab: Spared!
+  group:
+    king: Against the king
+    kingLocked: Kings only
+    enemy: On it
+    self: On you

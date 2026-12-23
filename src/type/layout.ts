@@ -36,6 +36,7 @@ export const ACTIVITY_PANELS = [
   'restHome',
   'couch',
   'nightclub',
+  'workbench',
 ] as const
 export type ActivityPanel = typeof ACTIVITY_PANELS[number]
 

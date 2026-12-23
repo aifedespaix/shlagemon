@@ -1,3 +1,4 @@
+import type { PcLockedApp } from '~/data/pc/unlocks'
 import type { QuestChapter, QuestStep, ZoneBook } from '~/type/quest'
 import type { SavageZone } from '~/type/zone'
 import { zonesData } from '~/data/zones'
@@ -185,11 +186,11 @@ export interface Discovery {
   level: number
 }
 
-function poi(id: string, icon: string, place: Extract<NonNullable<QuestStep['target']>, { kind: 'poi' }>['poi'], level: number): Discovery {
+function poi(id: string, icon: string, place: Extract<NonNullable<QuestStep['target']>, { kind: 'poi' }>['poi'], level: number, app?: PcLockedApp): Discovery {
   return {
     id: `discover:${id}`,
     icon,
-    target: { kind: 'poi', poi: place },
+    target: { kind: 'poi', poi: place, app },
     level,
   }
 }
@@ -199,7 +200,7 @@ export const discoveries: Discovery[] = [
   poi('emmosuce', 'i-carbon-favorite', 'emmosuce', 10),
   poi('pcgame', 'i-carbon-screen', 'bar', 10),
   poi('mail', 'i-carbon-email', 'bar', 10),
-  poi('reply', 'i-carbon-chat', 'bar', 10),
+  poi('reply', 'i-carbon-chat', 'bar', 20, 'messenger'),
   poi('couch', 'i-mdi-sofa', 'couch', 20),
   poi('minigame', 'i-carbon-game-console', 'minigame', 20),
   poi('casino', 'i-mdi-cards-playing', 'casino', 40),
@@ -216,7 +217,7 @@ export const discoveries: Discovery[] = [
     target: { kind: 'poi', poi: 'laboratory' },
     level: 100,
   },
-  poi('etrc', 'i-carbon-chart-line', 'bar', 10),
+  poi('etrc', 'i-carbon-chart-line', 'bar', 40, 'etron'),
 ]
 
 /** Arc test : Ondéjeune, « Le petit déj ». Quatre temps, dans l'ordre. */

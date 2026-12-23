@@ -435,6 +435,40 @@ components:
     ExhaustedBanner:
       text: '{name} est à bout de souffle : dégâts ÷10. Un lit « Au Veau Couché » le remettrait sur pied.'
       inn: À l'auberge
+    ItemDock:
+      change: Changer d’objet (touche L)
+      king: Fabuleuse
+      kingHint: 'Maintiens : soin ou dégâts'
+      kingUsed: Déjà bue
+      drunk: bue
+      forbidden: Interdit ici
+      cooling: Ton bras recharge
+      active: Déjà en place
+      recipe: 'À l’Établi : 3 potions hyper'
+      seconds: '{n} s'
+      value:
+        grenade: −{n} %
+        net: +20 %
+        diploma: XP ×3
+        lid: 2 coups
+        kebab: 1 PV
+      effect:
+        grenade: Sur ses PV
+        net: Pour le capturer
+        diploma: S’il tombe
+        lid: Te protège
+        kebab: Tu survis
+      pop:
+        grenade: Boum !
+        net: Coincé !
+        diploma: Diplômé !
+        lid: Protégé !
+        kebab: Sursis !
+      group:
+        king: Contre le roi
+        kingLocked: Contre un roi seulement
+        enemy: Sur lui
+        self: Sur toi
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -2183,6 +2217,40 @@ components:
       crashTitle: Oups, ce lieu a planté
       crashText: Quelque chose s'est mal passé dans cet écran. Ta partie est intacte, retourne au village et réessaie.
       crashBack: Retour
+    Workbench:
+      title: L’Établi d’Elizabeth
+      riddle: Énigme {n}
+      solved: Résolue
+      barTip: Les piliers de bar lâchent parfois un indice.
+      tabs:
+        riddles: Énigmes
+        melt: Fondre
+      groups:
+        gear: Matos
+        cocktail: Cocktails
+      intro1: Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Veaux du Gland. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.
+      answer1: Et ce machin ?
+      intro2: Voici l’Edison™. Elle devait faire deux cents analyses avec une seule goutte de sang. Elle n’en a jamais fait une. Par contre, elle mélange très bien.
+      answer2: Et j’y mets quoi ?
+      intro3: Trois potions dedans, il en sort quelque chose. Quoi exactement ? Confidentiel. Signe ce NDA avec ton pouce.
+      answer3: Signer sans lire
+      rulesTitle: Comment ça marche
+      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange les avale toutes et laisse de la Bouillie. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
+      quips:
+        welcome1: Une seule goutte suffit. Enfin, trois potions.
+        welcome2: Ici, on pivote. Surtout les tubes.
+        welcome3: Mes investisseurs adoraient cette machine. Jusqu’à l’audience.
+        mixing: Analyse en cours… ne regarde pas derrière la machine.
+        crafted: Certifié par moi-même. C’est la meilleure des certifications.
+        fused: Trois deviennent une. Comme ma valorisation, mais dans l’autre sens.
+        mush: Ce n’est pas un raté, c’est un prototype.
+        owned: La formule est bonne. Tu as juste déjà le produit.
+        short: La formule est bonne. C’est ton stock qui n’est pas scalable.
+        broke: L’Edison™ ne tourne pas sans levée de fonds. La tienne, de préférence.
+        top: Au-dessus de l’hyper, rien. Même moi je n’oserais pas le promettre.
+        identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
+        empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
+        forged: Des produits à lancer. Mes avocats déconseillent le mot « armes ».
     Nightclub:
       title: Le Schlagumba
       leaveTitle: Quitter en pleine danse ?
@@ -3061,6 +3129,8 @@ components:
       restHomeHint: Recoucher les Shlagémons fatigués
       couch: Chez Caillou
       couchHint: Il reste de la place sur le canapé
+      workbench: L’Établi d’Elizabeth
+      workbenchHint: Bricoler tes potions en trop
       nightclub: Le Schlagumba
       nightclubHint: Danser en rythme, pourboire à la clé
     Map:
@@ -3549,6 +3619,8 @@ components:
         patriot1: "FAITES TOURNER : on vous cache que c'était mieux avant."
         patriot2: 'FAITES TOURNER : ce soir, débat pour ou pour.'
         patriot3: "FAITES TOURNER : votre voisin a un Shlagémon pas d'ici."
+      fresh: Nouveau
+      arrived: Nouveau sur l'ordi
     Window:
       minimize: Réduire
       close: Fermer
@@ -6323,6 +6395,7 @@ components:
       tooPoor: pas assez de thunes
       worn: 'porté : retire-le d’abord'
       empty: Rien à fondre. Reviens avec {n} potions identiques.
+      throwables: 'Trois hyper : {n} objets à lancer en combat'
     Modal:
       title: L’Établi
       open: L’Établi
@@ -6345,6 +6418,7 @@ components:
       mush: Raté. Les trois potions y passent, il te reste un pot de Bouillie.
       identical: Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».
       empty: Il te manque des potions.
+      forged: 'Prêt à lancer : {qty} × {item}.'
     RiddleModal:
       slot: Emplacement vide
       remove: Retirer {item}
@@ -6369,6 +6443,29 @@ components:
         cocktail-peche: Deux baffes données, une garde levée.
     BuyButton:
       label: Aller en acheter
+    Bench:
+      back: Retour aux énigmes
+      slot: Emplacement vide
+      remove: Retirer {item}
+      try: Valider mon mélange
+      place: 'Potions à poser : {n}'
+      craft: Fabriquer
+      missing: Pas assez de potions
+      owned: Déjà à toi
+      noPotion: Aucune potion à bricoler.
+      tiers:
+        normal: Base
+        super: Super
+        hyper: Hyper
+      hints:
+        nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+        bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
+        pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
+        merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+        cocktail-jaja: Deux colères et une leçon. Du vin de table, sans grade.
+        cocktail-grog: La carapace en double, et un truc chaud pour la santé.
+        cocktail-diabolo: Draguer deux fois, prendre des notes.
+        cocktail-peche: Deux baffes données, une garde levée.
   nightclub:
     Game:
       pause: Mettre en pause
@@ -6969,6 +7066,27 @@ data:
         name: Bouillie
         description: Un mélange raté. Bois, on ne sait jamais.
         details: Un effet au hasard, du bon coup de fouet à la honte pure.
+    throwables:
+      grenade:
+        name: Grenade
+        description: Retire 25 % des PV max de l’adversaire.
+        details: Dégoupille, compte jusqu’à pas longtemps et lance. 10 % seulement contre un roi.
+      net:
+        name: Filet à cons
+        description: L’adversaire devient 20 % plus facile à capturer.
+        details: Maille large, conçu pour les gros spécimens. Vaut jusqu’à la fin de ce combat.
+      diploma:
+        name: Bombe à diplômes
+        description: S’il tombe, il rapporte trois fois plus d’XP.
+        details: Il explose en attestations de formation. Ton Shlagémon les lit toutes.
+      lid:
+        name: Couvercle
+        description: Bloque les deux prochains coups reçus.
+        details: Un couvercle de poubelle jetable, parce que rien ne dure.
+      kebab:
+        name: Kebab de secours
+        description: Le prochain coup fatal te laisse à 1 PV.
+        details: Sauce blanche, salade, tomate, oignon, et l’envie de vivre.
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.
@@ -12650,10 +12768,10 @@ stores:
       craft:
         '1':
           t: Bricoleur du dimanche
-          d: Résoudre une énigme de l'Établi.
+          d: Résoudre une énigme à l'Établi (Veaux du Gland).
         '4':
           t: Atelier clandestin
-          d: Résoudre 4 énigmes de l'Établi.
+          d: Résoudre 4 énigmes à l'Établi (Veaux du Gland).
       dance:
         '1':
           t: Premier déhanché
@@ -12792,6 +12910,9 @@ stores:
   combos:
     discovered: 'Mélange découvert : {name} ! Note-le dans ton carnet.'
     visitor: Ton mélange a attiré {name} !
+  pcApps:
+    arrived: 'Nouveau sur les PC : {apps}'
+    locked: '{app} arrive sur les PC avec {village}.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

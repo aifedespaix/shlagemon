@@ -1,4 +1,5 @@
 import type { QuestTarget } from '~/type/quest'
+import { PC_APP_OF_STAT } from '~/data/pc/unlocks'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
@@ -40,7 +41,10 @@ function series(id: string, giver: string, level: number, steps: [string, number
       id: `series:${id}:${i + 1}`,
       stat,
       min,
-      target,
+      // La cible dit quelle application du PC il faut, s'il en faut une.
+      target: target?.kind === 'poi' && PC_APP_OF_STAT[stat]
+        ? { ...target, app: PC_APP_OF_STAT[stat] }
+        : target,
     })),
   }
 }
@@ -196,7 +200,7 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'bar' },
     ],
   ], 'i-carbon-money'),
-  series('etron', 'etron-muscle', 20, [
+  series('etron', 'etron-muscle', 40, [
     [
       'etrc',
       1,
@@ -219,7 +223,7 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'bar' },
     ],
   ]),
-  series('bureau', 'prof-merdant', 20, [
+  series('bureau', 'prof-merdant', 80, [
     [
       'note',
       1,
@@ -328,7 +332,7 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'minigame' },
     ],
   ]),
-  series('splot', 'ondejeune', 20, [
+  series('splot', 'ondejeune', 50, [
     [
       'listen',
       1,

@@ -2,7 +2,7 @@
 /** La note de la danse et ce qu'elle rapporte. */
 import type { ClubReward } from '~/stores/nightclub'
 import type { ClubSummary, ClubTrack } from '~/utils/rhythm'
-import { formatCompact } from '~/utils/formatCompact'
+import { formatCompact, formatExact } from '~/utils/formatCompact'
 
 const props = defineProps<{
   track: ClubTrack
@@ -37,7 +37,7 @@ const judgements = ['perfect', 'good', 'ok', 'miss'] as const
         {{ t(`components.nightclub.Results.verdict.${summary.rank}`) }}
       </p>
       <p class="score">
-        <b>{{ summary.score.toLocaleString(locale) }}</b>
+        <b>{{ formatExact(summary.score, locale) }}</b>
         <span>{{ Math.round(summary.accuracy * 100) }} % · {{ t('components.nightclub.Results.combo', { n: summary.maxCombo }) }}</span>
       </p>
       <p v-if="summary.fullCombo || reward.newRecord" class="tags">
