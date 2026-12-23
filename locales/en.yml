@@ -3291,9 +3291,11 @@ components:
       title: Shlagémons are waiting
       waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
       principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
-      zone: 'Suggested zone: {zone}.'
-      stay: Stay here
-      go: Go
+      stay: Change nothing
+      go: 'Change and go to {zone} (lvl {min}-{max})'
+      changeOnly: Change only
+      change: Change main
+      tooWeak: '"Change only": it is too weak for the current zone.'
   bar:
     PatronCard:
       tip: Tip for you

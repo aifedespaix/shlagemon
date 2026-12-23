@@ -7,6 +7,11 @@ import { isExhausted, MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
 import { nextLevelEvolution, pickCoach, planTeam } from '~/utils/multiExpPlan'
 import { openAction } from '~/utils/notificationActions'
 
+/** Écart visé entre le principal proposé et la zone conseillée. */
+const ZONE_LEVEL_MARGIN = 10
+/** En deçà de cet écart, la zone où l'on est convient. */
+const ZONE_LEVEL_TOLERANCE = 5
+
 /**
  * Remplissage automatique du Multi-EXP, principal conseillé et remplacement
  * des membres qui ont fini.
@@ -165,6 +170,26 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   }
 
   /**
+   * Zone conseillée pour un nouveau principal : la plus haute accessible jusqu'à
+   * son niveau + 10, sans prédilection qui le remplacerait à l'arrivée. Aucune
+   * pendant l'anomalie (les zones n'ont plus de niveau).
+   */
+  function zoneFor(mon: DexShlagemon) {
+    if (useAnomalyStore().active)
+      return undefined
+    // Déjà au bon niveau, à quelques niveaux près : inutile de voyager.
+    const target = mon.lvl + ZONE_LEVEL_MARGIN
+    const here = battleZone()
+    if (here && Math.abs(here.minLevel - target) <= ZONE_LEVEL_TOLERANCE)
+      return undefined
+    const favorites = useZoneFavoriteStore()
+    return accessibleXpZones.value.filter((z) => {
+      const favorite = favorites.favoriteOf(z.id)
+      return z.minLevel <= target && (!favorite || favorite.id === mon.id)
+    }).at(-1)
+  }
+
+  /**
    * Plus personne ne va avec le principal actuel, la moitié des places ne sert
    * plus, et un principal plus faible ferait monter d'autres Shlagémons : on le
    * propose au lieu de l'imposer.
@@ -189,10 +214,14 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     const { principal, team } = preview(goal.value)
     if (!principal || principal.lvl >= active.lvl || team.length <= useful || (canLeadItself() && holds(principal)))
       return null
-    const zone = useAnomalyStore().active
-      ? undefined
-      : accessibleXpZones.value.filter(z => z.minLevel <= principal.lvl).at(-1)
-    return { principal, team, zone }
+    const here = battleZone()
+    return {
+      principal,
+      team,
+      zone: zoneFor(principal),
+      /** Trop faible pour la zone où l'on est : à dire avant de ne changer que lui. */
+      tooWeakHere: !useAnomalyStore().active && !!here && principal.lvl < here.minLevel,
+    }
   })
 
   /** La question n'est reposée que si la plupart de ceux qui attendent sont nouveaux. */
@@ -206,14 +235,14 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     asking.value = false
   }
 
-  /** « Y aller » : la zone, le principal et l'équipe. */
-  function acceptOffer() {
+  /** Change le principal et l'équipe ; avec `travel`, part aussi dans la zone conseillée. */
+  function acceptOffer(travel = false) {
     const current = offer.value
     if (!current)
       return
     const { principal, team, zone } = current
     asking.value = false
-    if (zone && zone.id !== useZoneStore().currentId) {
+    if (travel && zone && zone.id !== useZoneStore().currentId) {
       // Le voyage peut être impossible (combat, zones verrouillées) : rien ne change alors.
       if (!useKingShortcutStore().goTo(zone.id)) {
         toast.warning(i18n.global.t('stores.multiExpAuto.noTravel'), { category: 'shlagemon', level: 0, pop: true })

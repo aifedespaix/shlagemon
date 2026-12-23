@@ -3298,9 +3298,11 @@ components:
       title: Des Shlagémons attendent
       waiting: '{n} Shlagémon(s) peuvent monter, mais pas avec ton principal actuel.'
       principal: 'Principal conseillé : {name}, niv. {lvl} au lieu de {now}.'
-      zone: 'Zone conseillée : {zone}.'
-      stay: Rester ici
-      go: Y aller
+      stay: Ne rien changer
+      go: 'Changer et aller à {zone} (niv. {min}-{max})'
+      changeOnly: Changer seulement
+      change: Changer de principal
+      tooWeak: '« Changer seulement » : il est trop faible pour la zone actuelle.'
   bar:
     PatronCard:
       tip: Conseil pour toi
