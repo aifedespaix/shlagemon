@@ -2169,6 +2169,22 @@ components:
       crashTitle: Oops, this place crashed
       crashText: Something went wrong on this screen. Your game is safe, go back and try again.
       crashBack: Back
+    Palombiere:
+      title: Hunting hide
+      intro: "Willy Chevrotine. I love nature: I never shoot sober, so I see twice as much game. I've lost all my decoy calls. Find them and they're yours."
+      introAgain: Back already? The woods are quiet. Suspicious. It's probably my brother-in-law.
+      cta: Open the hunting log
+      progress: '{n} of {total} calls found'
+      levels: Wild Shlagémons of levels {min} to {max}
+      password: Password from the manual
+      submit: Say it
+      wrong: That's not it. Willy looks worried, he forgot it too.
+      contest: Enter the contest
+      replay: Replay the contest
+      go: Take me there
+      openCase: My case
+      waitAnomaly: Willy is waiting for something weird to happen in the sky. Come back after the anomaly.
+      done: All ten found. The Great Decoy Call is in your case.
   settings:
     AccessibilityTab:
       autoHide:
@@ -3041,6 +3057,8 @@ components:
       restHomeHint: Put tired Shlagémons to bed
       couch: Caillou's place
       couchHint: There's still room on the couch
+      palombiere: Hunting hide
+      palombiereHint: Willy Chevrotine's decoy calls
     Map:
       ariaLabel: Village map
     Progress:
@@ -3114,6 +3132,8 @@ components:
       closeMap: Close the map
       escape: Esc
       labLocked: 'Laboratory closed: {owned}/{total}. See what is missing'
+      appeauOn: 'Decoy call: levels {levels}'
+      appeauOff: Choose a decoy call
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map
@@ -6275,6 +6295,35 @@ components:
         crown: Crown
         toilet: Throne
       titleGroup: Title
+  appeau:
+    CaseModal:
+      title: Decoy call case
+      help: Only one whistle sounds at a time, on wild Shlagémons only.
+      grand: The Great Decoy Call
+      dial: Level dial
+      mine: Same as my Shlagémon (lv. {n})
+      levels: Levels {min} to {max}
+      active: Active
+      use: Use
+      quest: Quest ›
+      putAway: Put it away (zone levels)
+      locked: Zone closed
+    Contest:
+      title: Decoy call contest
+      round: Round {n} / {total}
+      idle: Willy calls, you repeat. Keep your eyes on the colours.
+      listen: Listen to Willy…
+      play: 'Your turn: {n} calls out of {total}'
+      failed: Missed. Willy says a town kid could do better.
+      won: Won. Willy claims he let you.
+      start: Start
+      again: Again
+      quit: Back to the hide
+      cries:
+        duck: Quack
+        owl: Hoo hoo
+        boar: Oink
+        cow: Mooo
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -6741,6 +6790,9 @@ data:
       name: Experience Concentrate x2 for life
       description: Doubles the experience gained, forever.
       details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
+    appeauCase:
+      name: Decoy call case
+      description: Pick the whistle that sets the level of wild Shlagémons.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
@@ -8525,6 +8577,11 @@ data:
         body1: 'Dugenou and Sons, merchants since 1730. Specialty: the triangular trade. Today we say "logistics".'
         body2: Your parcel leaves Veaux-du-Gland, goes through Bulgaria, the Netherlands, then comes back. A triangle has been profitable since the 17th century. Only the vocabulary changed.
         body3: We thank our customers for asking no questions. We ask none either, about the cargo. It's a family tradition.
+      willy-appeau:
+        subject: The manual for your whistle
+        body1: I left the manual on the cybercafé computer so nobody would steal it. Nobody reads anything there.
+        body2: Look in the files forgotten by customers. It is called call_manual.txt.
+        body3: The password is hidden in it. Read it the way I read road signs, only the beginning.
     wiki:
       capture:
         title: Capture
@@ -8986,6 +9043,16 @@ data:
         caption: '"He signed before asking what the crime was."'
       couch:
         caption: '"Before. They still talked."'
+      decoy-manual:
+        text: |
+          DECOY CALL, MODEL "LOSER". HOW TO USE.
+
+          Put the whistle in your mouth, not the other way round.
+          Remain perfectly still, like a parked hunter.
+          Even if something moves, check it is not your brother-in-law.
+          Yell "got it!" only afterwards.
+
+          (Willy: if you lose the password, read the start of the lines.)
   trainerLines:
     prof-merdant:
       start:
@@ -10962,6 +11029,51 @@ data:
           title: Open the bin 50 times
           line: "'Fifty! You're not looking for anything and you're still commenting? Welcome to the team.'"
           hint: 'Internet café PC: the desktop Bin.'
+    appeaux:
+      title: The Great Decoy Call
+      reward: Willy hands you the Great Decoy Call and asks you not to tell any boar.
+      outro: "Willy Chevrotine: \"Well done. Now you choose what comes out of the woods. I don't choose. I shoot, then I look.\""
+      steps:
+        '1':
+          title: Snotty Brat Call
+          line: '"I lost my first whistle at noughts and crosses. Sachatte still has it. Clean her out."'
+          hint: Hunting hide (Village Boule), then win 3 games.
+        '2':
+          title: Pimply Call
+          line: "\"The second sank with my boat. Sink the other one, we'll see.\""
+          hint: 'Battleship: one win.'
+        '3':
+          title: Cheapskate Call
+          line: '"I pawned the third one for a last hand. There were twelve."'
+          hint: 'Blackjack: win 5 hands.'
+        '4':
+          title: Loser Call
+          line: '"The manual is on the computer. So is the password. Safety is my job."'
+          hint: 'Computer: read the mail and the file, then give Willy the word.'
+        '5':
+          title: Redneck Call
+          line: "\"Contest. You repeat my calls. Get it wrong and you're not real countryside.\""
+          hint: 'Hunting hide: win the contest.'
+        '6':
+          title: Clumsy Oaf Call
+          line: '"I need a meteorite reed. I tried shooting at the sky, nothing falls."'
+          hint: 'Laboratory: 3 asteroid waves (during the anomaly).'
+        '7':
+          title: Pain-in-the-neck Call
+          line: "\"A decoy call needs brooding. Read it in a hunting magazine, so it's true.\""
+          hint: 'Henhouse: hatch 5 eggs.'
+        '8':
+          title: Trailer Park Call
+          line: '"You need lungs. Hit the dojo, then smack an arena."'
+          hint: 'Dojo: one session, and one arena win.'
+        '9':
+          title: Goon Call
+          line: '"A hooded guy bought it off me. He wants critters. You have some."'
+          hint: 'Slip Road: one trade paid in Shlagémons.'
+        '10':
+          title: End of the World Call
+          line: "\"The angry ones have the last one. Hold them off three times. I'll watch the car.\""
+          hint: Beat 3 surprise attacks in a row.
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -11799,6 +11911,47 @@ data:
       l50: He grew one more spot. Experts have convened.
       l100: Seen at noon. Nobody believed the witness.
       shiny: Golden spots. Not even the witness believes it.
+  appeaux:
+    morveux:
+      name: Snotty Brat Call
+      quest: Win 3 games of noughts and crosses against Sachatte.
+      hint: Mini-game of Village Boule.
+    boutonneux:
+      name: Pimply Call
+      quest: Sink the enemy fleet. The whistle was on board.
+      hint: Battleship, in the village with the casino.
+    crevards:
+      name: Cheapskate Call
+      quest: Win 5 hands of blackjack. Willy pawned the whistle.
+      hint: Casino, blackjack table.
+    tocards:
+      name: Loser Call
+      quest: Find the manual left on the computer, then give Willy the password.
+      hint: Cybercafé computer, the mail then the forgotten files.
+    beaufs:
+      name: Redneck Call
+      quest: Win the decoy call contest.
+      hint: Right here, at the hunting hide.
+    lourdauds:
+      name: Clumsy Oaf Call
+      quest: Win 3 asteroid waves to carve a reed out of a meteorite.
+      hint: Laboratory, in space.
+    relous:
+      name: Pain-in-the-neck Call
+      quest: Hatch 5 eggs with the whistle under the hen.
+      hint: Henhouse.
+    cassos:
+      name: Trailer Park Call
+      quest: Finish a dojo training session and win an arena fight.
+      hint: Dojo, then any village arena.
+    nervis:
+      name: Goon Call
+      quest: Buy it back from the black market, paying in Shlagémons.
+      hint: Slip Road, on the cybercafé computer.
+    apocalypse:
+      name: End of the World Call
+      quest: Beat 3 surprise attacks in a row.
+      hint: They strike in wild zones. Fleeing or losing resets the streak.
 layouts:
   NotFound:
     not-found: Page not found
@@ -12545,6 +12698,9 @@ stores:
   combos:
     discovered: 'Mix discovered: {name}! Written down in your notebook.'
     visitor: Your mix lured {name}!
+  appeau:
+    won: 'New decoy call: {name}.'
+    grand: The Great Decoy Call is yours. Pick the exact level of every wild Shlagémon.
 common:
   loading: Loading…
   pleaseWait: Please wait

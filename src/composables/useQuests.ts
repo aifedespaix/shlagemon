@@ -8,6 +8,7 @@ import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
 import { eggTypeMap } from '~/constants/egg'
+import { appeaux } from '~/data/appeaux'
 import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
@@ -53,6 +54,7 @@ const PANEL_OF: Record<PoiTarget, string> = {
   factory: 'factory',
   laboratory: 'laboratory',
   minigame: 'miniGame',
+  palombiere: 'palombiere',
   poulailler: 'poulailler',
   restHome: 'restHome',
   shop: 'shop',
@@ -88,6 +90,7 @@ export const useQuests = createSharedComposable(() => {
   const miniGame = useMiniGameStore()
   const etron = useEtronStore()
   const multiExp = useMultiExpStore()
+  const appeau = useAppeauStore()
 
   const owned = computed(() => {
     const best: Record<string, number> = {}
@@ -109,6 +112,10 @@ export const useQuests = createSharedComposable(() => {
       captures: () => achievements.counters.captures,
       shiny: () => achievements.counters.shiny,
       rarity100: () => dex.shlagemons.filter(m => m.rarity >= 100).length,
+      ...Object.fromEntries(appeaux.map((_, i) => [
+        `appeau-${i + 1}`,
+        () => Number(appeau.tier > i),
+      ])),
     }
     const out: Record<string, number> = {}
     for (const { stat } of questSeries.flatMap(s => s.steps)) {
@@ -578,6 +585,7 @@ export const useQuests = createSharedComposable(() => {
       factory: panel.showFactory,
       laboratory: panel.showLaboratory,
       minigame: panel.showMiniGame,
+      palombiere: panel.showPalombiere,
       poulailler: panel.showPoulailler,
       restHome: panel.showRestHome,
       shop: panel.showShop,

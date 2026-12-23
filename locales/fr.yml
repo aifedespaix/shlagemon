@@ -2176,6 +2176,22 @@ components:
       crashTitle: Oups, ce lieu a planté
       crashText: Quelque chose s'est mal passé dans cet écran. Ta partie est intacte, retourne au village et réessaie.
       crashBack: Retour
+    Palombiere:
+      title: La Palombière
+      intro: "Willy Chevrotine. La nature, je la respecte : je ne tire jamais à jeun, je vois deux fois plus de gibier. J'ai perdu tous mes appeaux. Retrouve-les, ils sont à toi."
+      introAgain: Déjà revenu ? Les bois sont calmes. C'est louche. Ça doit être mon beau-frère.
+      cta: Ouvrir le carnet de chasse
+      progress: '{n} appeaux trouvés sur {total}'
+      levels: Sauvages de niveau {min} à {max}
+      password: Mot de passe du mode d'emploi
+      submit: Dire
+      wrong: C'est pas ça. Willy a l'air inquiet, il l'a oublié aussi.
+      contest: Entrer dans le concours
+      replay: Rejouer le concours
+      go: Y aller
+      openCase: Mon étui
+      waitAnomaly: Willy attend qu'il se passe un truc bizarre dans le ciel. Reviens après l'anomalie.
+      done: Les dix sont là. Le Grand Appeau est dans ton étui.
   settings:
     AccessibilityTab:
       autoHide:
@@ -3121,6 +3137,8 @@ components:
       closeMap: Fermer la carte
       escape: Échap
       labLocked: 'Laboratoire fermé : {owned}/{total}. Voir ce qui manque'
+      appeauOn: 'Appeau : niveaux {levels}'
+      appeauOff: Choisir un appeau
     TravelCard:
       label: Voyage de {from} vers {to}
       dismiss: Fermer la carte du voyage
@@ -6282,6 +6300,35 @@ components:
         crown: Couronne
         toilet: Trône
       titleGroup: Titre
+  appeau:
+    CaseModal:
+      title: Étui à appeaux
+      help: Un seul sifflet sonne à la fois, et seulement sur les sauvages.
+      grand: Le Grand Appeau
+      dial: Molette des niveaux
+      mine: Comme mon Shlagémon (niv. {n})
+      levels: Niveaux {min} à {max}
+      active: Actif
+      use: Utiliser
+      quest: Quête ›
+      putAway: Ranger (niveaux de la zone)
+      locked: Zone fermée
+    Contest:
+      title: Concours d'appeau
+      round: Manche {n} / {total}
+      idle: Willy crie, tu répètes. Suis aussi les couleurs.
+      listen: Écoute Willy…
+      play: 'À toi : {n} cris sur {total}'
+      failed: Raté. Willy dit qu'un Parisien ferait mieux.
+      won: Gagné. Willy prétend qu'il t'a laissé faire.
+      start: Commencer
+      again: Recommencer
+      quit: Retour à la Palombière
+      cries:
+        duck: Coin coin
+        owl: Hou hou
+        boar: Grouink
+        cow: Beuaaar
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -6748,6 +6795,9 @@ data:
       name: Concentré d'Expérience ×2 à vie
       description: Double l'expérience gagnée, définitivement.
       details: 'Expérience ×2 à vie. Le délai de mise en service est de 24 heures. Valeur réelle : aucune expérience gagnée pendant 24 heures.'
+    appeauCase:
+      name: Étui à appeaux
+      description: Choisis le sifflet qui fixe le niveau des sauvages.
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.
@@ -8525,6 +8575,11 @@ data:
         body1: "Dugenou et Fils, négociants depuis 1730. Spécialité : le commerce triangulaire. Aujourd'hui, nous disons « logistique »."
         body2: Votre colis part de Veaux-du-Gland, passe par la Bulgarie, les Pays-Bas, puis revient. Un triangle, c'est rentable depuis le XVIIe siècle. Seul le vocabulaire a changé.
         body3: Nous remercions notre clientèle de ne poser aucune question. Nous n'en posons pas non plus, sur la cargaison. C'est une tradition familiale.
+      willy-appeau:
+        subject: Le mode d'emploi de ton sifflet
+        body1: J'ai rangé le mode d'emploi sur le PC du cyber pour qu'on me le vole pas. Personne n'y lit rien.
+        body2: Regarde dans les fichiers oubliés par les clients. Il s'appelle mode_emploi_appeau.txt.
+        body3: Le mot de passe est caché dedans. Lis-le comme je lis les panneaux, juste le début.
     wiki:
       capture:
         title: Capture
@@ -8986,6 +9041,18 @@ data:
         caption: « Il a signé avant de demander le crime. »
       couch:
         caption: « Avant. Ils se parlaient encore. »
+      decoy-manual:
+        text: |
+          APPEAU MODÈLE « TOCARD ». MODE D'EMPLOI.
+
+          Glisser le bec dans la bouche, pas l'inverse.
+          Immobile, rester. Comme un chasseur garé.
+          Bouger seulement pour l'apéro.
+          Inspecter la cible : vérifier que ce n'est pas le beau-frère.
+          Encore vérifier.
+          Recommencer quand même.
+
+          (Willy : si tu oublies le mot de passe, lis le début des lignes.)
   trainerLines:
     prof-merdant:
       start:
@@ -10962,6 +11029,51 @@ data:
           title: Ouvrir la corbeille 50 fois
           line: « Cinquante ! Vous ne cherchez plus rien et vous commentez quand même ? Bienvenue dans l'équipe. »
           hint: 'PC du cyber : la Corbeille du bureau.'
+    appeaux:
+      title: Le Grand Appeau
+      reward: Willy te remet le Grand Appeau et te demande de ne le dire à aucun sanglier.
+      outro: 'Willy Chevrotine : « Bravo. Avec ça tu choisis ce qui sort du bois. Moi je choisis pas, je tire, et après je regarde. »'
+      steps:
+        '1':
+          title: Appeau à Morveux
+          line: « Mon premier sifflet, je l'ai perdu au morpion. Sachatte l'a encore. Plume-la. »
+          hint: Palombière (Village Boule), puis 3 morpions gagnés.
+        '2':
+          title: Appeau à Boutonneux
+          line: « Le deuxième a coulé avec mon bateau. Coule l'autre, on verra bien. »
+          hint: 'Bataille navale : une victoire.'
+        '3':
+          title: Appeau à Crevards
+          line: « Le troisième, je l'ai mis au clou pour une dernière main. Il y en a eu douze. »
+          hint: 'Blackjack : 5 mains gagnées.'
+        '4':
+          title: Appeau à Tocards
+          line: « Le mode d'emploi est dans le PC. Le mot de passe aussi. La sécurité, c'est mon métier. »
+          hint: 'PC : lis le mail et le fichier, puis donne le mot à la Palombière.'
+        '5':
+          title: Appeau à Beaufs
+          line: « Concours. Tu répètes mes cris. Si tu te trompes, c'est que t'es pas un vrai rural. »
+          hint: 'Palombière : gagne le concours.'
+        '6':
+          title: Appeau à Lourdauds
+          line: « Il me faut une anche en météorite. J'ai essayé de tirer sur le ciel, ça tombe pas. »
+          hint: "Laboratoire : 3 vagues d'astéroïdes (pendant l'anomalie)."
+        '7':
+          title: Appeau à Relous
+          line: « Ça se couve, un appeau. Je l'ai lu dans un magazine de chasse, donc c'est vrai. »
+          hint: 'Poulailler : 5 œufs éclos.'
+        '8':
+          title: Appeau à Cassos
+          line: « Faut du coffre. Va au dojo, puis mets une rouste à une arène. »
+          hint: "Dojo : un entraînement fini, et un combat d'arène gagné."
+        '9':
+          title: Appeau à Nervis
+          line: « Un type à capuche me l'a racheté. Il veut des bestioles. Toi t'en as. »
+          hint: 'Slip Road : un troc payé en Shlagémons.'
+        '10':
+          title: Appeau à Fin du Monde
+          line: « Le dernier, c'est les fâchés qui l'ont. Tiens-leur tête trois fois. Moi, je garde la voiture. »
+          hint: 3 attaques surprises repoussées d'affilée.
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -11799,6 +11911,47 @@ data:
       l50: Il lui est poussé un pois de plus. Les experts sont réunis.
       l100: On l’a vu en plein midi. Personne n’a cru le témoin.
       shiny: Les pois sont dorés. Le témoin non plus.
+  appeaux:
+    morveux:
+      name: Appeau à Morveux
+      quest: Gagner 3 morpions contre Sachatte.
+      hint: Mini-jeu du Village Boule.
+    boutonneux:
+      name: Appeau à Boutonneux
+      quest: Couler la flotte adverse. Le sifflet était à bord.
+      hint: Bataille navale, au village du casino.
+    crevards:
+      name: Appeau à Crevards
+      quest: Gagner 5 mains au blackjack. Willy a mis le sifflet au clou.
+      hint: Casino, table de blackjack.
+    tocards:
+      name: Appeau à Tocards
+      quest: Retrouver le mode d'emploi oublié sur le PC, puis donner le mot de passe à Willy.
+      hint: PC du cybercafé, le mail puis les fichiers oubliés.
+    beaufs:
+      name: Appeau à Beaufs
+      quest: Gagner le concours d'appeau.
+      hint: Ici même, à la Palombière.
+    lourdauds:
+      name: Appeau à Lourdauds
+      quest: Gagner 3 vagues d'astéroïdes pour tailler une anche dans une météorite.
+      hint: Laboratoire, dans l'espace.
+    relous:
+      name: Appeau à Relous
+      quest: Faire éclore 5 œufs avec l'appeau sous la poule.
+      hint: Poulailler.
+    cassos:
+      name: Appeau à Cassos
+      quest: Finir un entraînement au dojo et gagner un combat d'arène.
+      hint: Dojo, puis n'importe quelle arène.
+    nervis:
+      name: Appeau à Nervis
+      quest: Le racheter au marché noir en payant en Shlagémons.
+      hint: Slip Road, sur le PC du cybercafé.
+    apocalypse:
+      name: Appeau à Fin du Monde
+      quest: Repousser 3 attaques surprises d'affilée.
+      hint: Elles tombent en zone sauvage. Fuir ou perdre remet la série à zéro.
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -12545,6 +12698,9 @@ stores:
   combos:
     discovered: 'Mélange découvert : {name} ! Note-le dans ton carnet.'
     visitor: Ton mélange a attiré {name} !
+  appeau:
+    won: 'Nouvel appeau : {name}.'
+    grand: Le Grand Appeau est à toi. Tu choisis le niveau exact de tous les sauvages.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

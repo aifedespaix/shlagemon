@@ -1,0 +1,32 @@
+en:
+  title: Decoy call contest
+  round: Round {n} / {total}
+  idle: Willy calls, you repeat. Keep your eyes on the colours.
+  listen: Listen to Willy…
+  play: 'Your turn: {n} calls out of {total}'
+  failed: Missed. Willy says a town kid could do better.
+  won: Won. Willy claims he let you.
+  start: Start
+  again: Again
+  quit: Back to the hide
+  cries:
+    duck: Quack
+    owl: Hoo hoo
+    boar: Oink
+    cow: Mooo
+fr:
+  title: Concours d'appeau
+  round: Manche {n} / {total}
+  idle: Willy crie, tu répètes. Suis aussi les couleurs.
+  listen: Écoute Willy…
+  play: 'À toi : {n} cris sur {total}'
+  failed: Raté. Willy dit qu'un Parisien ferait mieux.
+  won: Gagné. Willy prétend qu'il t'a laissé faire.
+  start: Commencer
+  again: Recommencer
+  quit: Retour à la Palombière
+  cries:
+    duck: Coin coin
+    owl: Hou hou
+    boar: Grouink
+    cow: Beuaaar

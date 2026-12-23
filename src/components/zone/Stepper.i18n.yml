@@ -1,4 +1,6 @@
 fr:
+  appeauOn: 'Appeau : niveaux {levels}'
+  appeauOff: Choisir un appeau
   prev: 'Zone précédente : {zone}'
   next: 'Zone suivante : {zone}'
   noPrev: Pas de zone avant celle-ci
@@ -16,6 +18,8 @@ fr:
   closeMap: Fermer la carte
   escape: Échap
 en:
+  appeauOn: 'Decoy call: levels {levels}'
+  appeauOff: Choose a decoy call
   prev: 'Previous zone: {zone}'
   next: 'Next zone: {zone}'
   noPrev: No zone before this one

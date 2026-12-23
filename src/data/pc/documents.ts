@@ -138,6 +138,7 @@ export const pcDocuments: readonly PcDocument[] = [
       },
     ],
   }),
+  text('decoy-manual', ['mode_emploi_appeau.txt', 'call_manual.txt'], ctx => (ctx.appeauTier ?? 0) >= 3),
   photo('couch', ['canape_2009.jpg', 'couch_2009.jpg'], ctx => ctx.highestLevel >= 50, {
     sky: 'linear-gradient(#d9b98a, #f0dfc0)',
     ground: '#8a5a33',

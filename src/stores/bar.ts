@@ -146,6 +146,7 @@ export const useBarStore = defineStore('bar', () => {
       multiExpUnlocked: multiExp.unlocked,
       clitolandUnlocked: accessibleZones.value.some(z => z.id === 'village-clitoland'),
       reachableDexPercent: dex.potentialCompletionPercent,
+      appeauTier: useAppeauStore().tier,
     }
   }
 

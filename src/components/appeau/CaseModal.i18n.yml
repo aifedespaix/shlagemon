@@ -1,0 +1,24 @@
+en:
+  title: Decoy call case
+  help: Only one whistle sounds at a time, on wild Shlagémons only.
+  grand: The Great Decoy Call
+  dial: Level dial
+  mine: Same as my Shlagémon (lv. {n})
+  levels: Levels {min} to {max}
+  active: Active
+  use: Use
+  quest: Quest ›
+  locked: Zone closed
+  putAway: Put it away (zone levels)
+fr:
+  title: Étui à appeaux
+  help: Un seul sifflet sonne à la fois, et seulement sur les sauvages.
+  grand: Le Grand Appeau
+  dial: Molette des niveaux
+  mine: Comme mon Shlagémon (niv. {n})
+  levels: Niveaux {min} à {max}
+  active: Actif
+  use: Utiliser
+  quest: Quête ›
+  locked: Zone fermée
+  putAway: Ranger (niveaux de la zone)

@@ -34,6 +34,8 @@ fr:
   fightKingHint: Un combat décisif t'attend
   kingDefeated: '{label} vaincu{suffix} !'
 en:
+  palombiere: Hunting hide
+  palombiereHint: Willy Chevrotine's decoy calls
   shop: Shop
   shopHint: Buy balls, potions and items
   minigame: Minigame

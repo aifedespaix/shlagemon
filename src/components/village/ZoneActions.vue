@@ -60,6 +60,9 @@ const hasRestHome = computed(() =>
 const hasCouch = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.couch,
 )
+const hasPalombiere = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.palombiere,
+)
 const hasEmmosuce = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.emmosuce,
 )
@@ -113,6 +116,12 @@ const kingLabel = computed(() =>
     ? 'reine'
     : 'roi',
 )
+
+function openPalombiere() {
+  if (arena.inBattle)
+    return
+  panel.showPalombiere()
+}
 
 function openMinigame() {
   if (arena.inBattle)
@@ -307,6 +316,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.couchHint')"
         :disabled="arena.inBattle"
         @click="openCouch"
+      />
+      <VillagePlaceCard
+        v-if="hasPalombiere"
+        tone="green"
+        icon="i-game-icons:whistle"
+        :label="t('components.village.ZoneActions.palombiere')"
+        :hint="t('components.village.ZoneActions.palombiereHint')"
+        :disabled="arena.inBattle"
+        @click="openPalombiere"
       />
       <VillagePlaceCard
         v-if="hasEmmosuce"

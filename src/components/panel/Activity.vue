@@ -10,6 +10,7 @@ import DojoPanel from './Dojo.vue'
 import EmmosucePanel from './Emmosuce.vue'
 import FactoryPanel from './Factory.vue'
 import MiniGamePanel from './MiniGame.vue'
+import PalombierePanel from './Palombiere.vue'
 import PoulaillerPanel from './Poulailler.vue'
 import RestHomePanel from './RestHome.vue'
 import ShopPanel from './Shop.vue'
@@ -35,6 +36,7 @@ const components = {
   emmosuce: EmmosucePanel,
   restHome: RestHomePanel,
   couch: CouchPanel,
+  palombiere: PalombierePanel,
   dialog: DialogPanel,
 } as const satisfies Record<ActivityContent, unknown>
 

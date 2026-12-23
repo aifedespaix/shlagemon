@@ -11,6 +11,7 @@ import { marineLahaine } from '~/data/characters/marine-lahaine'
 import { norman } from '~/data/characters/norman'
 import { pascalProute } from '~/data/characters/pascal-proute'
 import { siphanus } from '~/data/characters/siphanus'
+import { willyChevrotine } from '~/data/characters/willy-chevrotine'
 import { roundPrice } from '~/utils/barRound'
 
 const KEY_ROOT = 'data.pc.mails'
@@ -90,6 +91,12 @@ export const pcMails: readonly PcMail[] = [
     spam: true,
     bait: 'pubware',
     isUnlocked: ctx => ctx.highestLevel >= 10,
+  }),
+  mail('willy-appeau', {
+    from: willyChevrotine,
+    address: 'willy@amis-du-gibier.fr',
+    paragraphs: 3,
+    isUnlocked: ctx => (ctx.appeauTier ?? 0) >= 3,
   }),
   mail('filou-costume', {
     from: filou,

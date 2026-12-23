@@ -1,4 +1,49 @@
 fr:
+  appeaux:
+    title: Le Grand Appeau
+    reward: Willy te remet le Grand Appeau et te demande de ne le dire à aucun sanglier.
+    outro: 'Willy Chevrotine : « Bravo. Avec ça tu choisis ce qui sort du bois. Moi je choisis pas, je tire, et après je regarde. »'
+    steps:
+      '1':
+        title: Appeau à Morveux
+        line: '« Mon premier sifflet, je l''ai perdu au morpion. Sachatte l''a encore. Plume-la. »'
+        hint: 'Palombière (Village Boule), puis 3 morpions gagnés.'
+      '2':
+        title: Appeau à Boutonneux
+        line: '« Le deuxième a coulé avec mon bateau. Coule l''autre, on verra bien. »'
+        hint: 'Bataille navale : une victoire.'
+      '3':
+        title: Appeau à Crevards
+        line: '« Le troisième, je l''ai mis au clou pour une dernière main. Il y en a eu douze. »'
+        hint: 'Blackjack : 5 mains gagnées.'
+      '4':
+        title: Appeau à Tocards
+        line: '« Le mode d''emploi est dans le PC. Le mot de passe aussi. La sécurité, c''est mon métier. »'
+        hint: 'PC : lis le mail et le fichier, puis donne le mot à la Palombière.'
+      '5':
+        title: Appeau à Beaufs
+        line: '« Concours. Tu répètes mes cris. Si tu te trompes, c''est que t''es pas un vrai rural. »'
+        hint: 'Palombière : gagne le concours.'
+      '6':
+        title: Appeau à Lourdauds
+        line: '« Il me faut une anche en météorite. J''ai essayé de tirer sur le ciel, ça tombe pas. »'
+        hint: 'Laboratoire : 3 vagues d''astéroïdes (pendant l''anomalie).'
+      '7':
+        title: Appeau à Relous
+        line: '« Ça se couve, un appeau. Je l''ai lu dans un magazine de chasse, donc c''est vrai. »'
+        hint: 'Poulailler : 5 œufs éclos.'
+      '8':
+        title: Appeau à Cassos
+        line: '« Faut du coffre. Va au dojo, puis mets une rouste à une arène. »'
+        hint: 'Dojo : un entraînement fini, et un combat d''arène gagné.'
+      '9':
+        title: Appeau à Nervis
+        line: '« Un type à capuche me l''a racheté. Il veut des bestioles. Toi t''en as. »'
+        hint: 'Slip Road : un troc payé en Shlagémons.'
+      '10':
+        title: Appeau à Fin du Monde
+        line: '« Le dernier, c''est les fâchés qui l''ont. Tiens-leur tête trois fois. Moi, je garde la voiture. »'
+        hint: '3 attaques surprises repoussées d''affilée.'
   caillou:
     title: Pas un cheveu qui dépasse
     reward: Caillou te donne enfin un mot gentil. Un seul. Il l'a emprunté.
@@ -415,6 +460,51 @@ fr:
         hint: 'PC du cyber : la Corbeille du bureau.'
 
 en:
+  appeaux:
+    title: The Great Decoy Call
+    reward: Willy hands you the Great Decoy Call and asks you not to tell any boar.
+    outro: 'Willy Chevrotine: "Well done. Now you choose what comes out of the woods. I don''t choose. I shoot, then I look."'
+    steps:
+      '1':
+        title: Snotty Brat Call
+        line: '"I lost my first whistle at noughts and crosses. Sachatte still has it. Clean her out."'
+        hint: 'Hunting hide (Village Boule), then win 3 games.'
+      '2':
+        title: Pimply Call
+        line: '"The second sank with my boat. Sink the other one, we''ll see."'
+        hint: 'Battleship: one win.'
+      '3':
+        title: Cheapskate Call
+        line: '"I pawned the third one for a last hand. There were twelve."'
+        hint: 'Blackjack: win 5 hands.'
+      '4':
+        title: Loser Call
+        line: '"The manual is on the computer. So is the password. Safety is my job."'
+        hint: 'Computer: read the mail and the file, then give Willy the word.'
+      '5':
+        title: Redneck Call
+        line: '"Contest. You repeat my calls. Get it wrong and you''re not real countryside."'
+        hint: 'Hunting hide: win the contest.'
+      '6':
+        title: Clumsy Oaf Call
+        line: '"I need a meteorite reed. I tried shooting at the sky, nothing falls."'
+        hint: 'Laboratory: 3 asteroid waves (during the anomaly).'
+      '7':
+        title: Pain-in-the-neck Call
+        line: '"A decoy call needs brooding. Read it in a hunting magazine, so it''s true."'
+        hint: 'Henhouse: hatch 5 eggs.'
+      '8':
+        title: Trailer Park Call
+        line: '"You need lungs. Hit the dojo, then smack an arena."'
+        hint: 'Dojo: one session, and one arena win.'
+      '9':
+        title: Goon Call
+        line: '"A hooded guy bought it off me. He wants critters. You have some."'
+        hint: 'Slip Road: one trade paid in Shlagémons.'
+      '10':
+        title: End of the World Call
+        line: '"The angry ones have the last one. Hold them off three times. I''ll watch the car."'
+        hint: Beat 3 surprise attacks in a row.
   caillou:
     title: Not one hair out of place
     reward: Caillou finally says something nice. Once. It is on loan.

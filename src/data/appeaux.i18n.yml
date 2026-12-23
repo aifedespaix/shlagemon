@@ -1,0 +1,82 @@
+en:
+  morveux:
+    name: Snotty Brat Call
+    quest: Win 3 games of noughts and crosses against Sachatte.
+    hint: Mini-game of Village Boule.
+  boutonneux:
+    name: Pimply Call
+    quest: Sink the enemy fleet. The whistle was on board.
+    hint: Battleship, in the village with the casino.
+  crevards:
+    name: Cheapskate Call
+    quest: Win 5 hands of blackjack. Willy pawned the whistle.
+    hint: Casino, blackjack table.
+  tocards:
+    name: Loser Call
+    quest: Find the manual left on the computer, then give Willy the password.
+    hint: Cybercafé computer, the mail then the forgotten files.
+  beaufs:
+    name: Redneck Call
+    quest: Win the decoy call contest.
+    hint: Right here, at the hunting hide.
+  lourdauds:
+    name: Clumsy Oaf Call
+    quest: Win 3 asteroid waves to carve a reed out of a meteorite.
+    hint: Laboratory, in space.
+  relous:
+    name: Pain-in-the-neck Call
+    quest: Hatch 5 eggs with the whistle under the hen.
+    hint: Henhouse.
+  cassos:
+    name: Trailer Park Call
+    quest: Finish a dojo training session and win an arena fight.
+    hint: Dojo, then any village arena.
+  nervis:
+    name: Goon Call
+    quest: Buy it back from the black market, paying in Shlagémons.
+    hint: Slip Road, on the cybercafé computer.
+  apocalypse:
+    name: End of the World Call
+    quest: Beat 3 surprise attacks in a row.
+    hint: They strike in wild zones. Fleeing or losing resets the streak.
+fr:
+  morveux:
+    name: Appeau à Morveux
+    quest: Gagner 3 morpions contre Sachatte.
+    hint: Mini-jeu du Village Boule.
+  boutonneux:
+    name: Appeau à Boutonneux
+    quest: Couler la flotte adverse. Le sifflet était à bord.
+    hint: Bataille navale, au village du casino.
+  crevards:
+    name: Appeau à Crevards
+    quest: Gagner 5 mains au blackjack. Willy a mis le sifflet au clou.
+    hint: Casino, table de blackjack.
+  tocards:
+    name: Appeau à Tocards
+    quest: Retrouver le mode d'emploi oublié sur le PC, puis donner le mot de passe à Willy.
+    hint: PC du cybercafé, le mail puis les fichiers oubliés.
+  beaufs:
+    name: Appeau à Beaufs
+    quest: Gagner le concours d'appeau.
+    hint: Ici même, à la Palombière.
+  lourdauds:
+    name: Appeau à Lourdauds
+    quest: Gagner 3 vagues d'astéroïdes pour tailler une anche dans une météorite.
+    hint: Laboratoire, dans l'espace.
+  relous:
+    name: Appeau à Relous
+    quest: Faire éclore 5 œufs avec l'appeau sous la poule.
+    hint: Poulailler.
+  cassos:
+    name: Appeau à Cassos
+    quest: Finir un entraînement au dojo et gagner un combat d'arène.
+    hint: Dojo, puis n'importe quelle arène.
+  nervis:
+    name: Appeau à Nervis
+    quest: Le racheter au marché noir en payant en Shlagémons.
+    hint: Slip Road, sur le PC du cybercafé.
+  apocalypse:
+    name: Appeau à Fin du Monde
+    quest: Repousser 3 attaques surprises d'affilée.
+    hint: Elles tombent en zone sauvage. Fuir ou perdre remet la série à zéro.

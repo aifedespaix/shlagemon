@@ -1,4 +1,9 @@
 fr:
+  willy-appeau:
+    subject: Le mode d'emploi de ton sifflet
+    body1: J'ai rangé le mode d'emploi sur le PC du cyber pour qu'on me le vole pas. Personne n'y lit rien.
+    body2: Regarde dans les fichiers oubliés par les clients. Il s'appelle mode_emploi_appeau.txt.
+    body3: Le mot de passe est caché dedans. Lis-le comme je lis les panneaux, juste le début.
   welcome:
     subject: Bienvenue au Cyber Balkanusse
     body1: Ton compte est créé. Identifiant, ton nom. Mot de passe, motdepasse123, comme tout le monde. C'est plus simple pour les contrôles fiscaux.
@@ -86,6 +91,11 @@ fr:
     body2: Votre colis part de Veaux-du-Gland, passe par la Bulgarie, les Pays-Bas, puis revient. Un triangle, c'est rentable depuis le XVIIe siècle. Seul le vocabulaire a changé.
     body3: Nous remercions notre clientèle de ne poser aucune question. Nous n'en posons pas non plus, sur la cargaison. C'est une tradition familiale.
 en:
+  willy-appeau:
+    subject: The manual for your whistle
+    body1: I left the manual on the cybercafé computer so nobody would steal it. Nobody reads anything there.
+    body2: Look in the files forgotten by customers. It is called call_manual.txt.
+    body3: The password is hidden in it. Read it the way I read road signs, only the beginning.
   welcome:
     subject: Welcome to Cyber Balkanusse
     body1: Your account is ready. Login, your name. Password, password123, like everyone. It makes tax audits easier.

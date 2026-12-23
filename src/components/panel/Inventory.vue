@@ -15,6 +15,7 @@ import {
   specialPotion,
 } from '~/data/items'
 import { toast } from '~/modules/toast'
+import { APPEAU_CASE_ID } from '~/stores/appeau'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { filterBySearchIndex, normalize, normalizeQuery } from '~/utils/shopList'
 import InventoryItemCard from '../inventory/ItemCard.vue'
@@ -374,6 +375,10 @@ function onUse(item: Item) {
   }
   else if (item.id === eggBoxItem.id) {
     eggBox.open()
+    usage.markUsed(item.id)
+  }
+  else if (item.id === APPEAU_CASE_ID) {
+    useAppeauModalStore().open()
     usage.markUsed(item.id)
   }
   else if (item.id === badgeBoxItem.id) {

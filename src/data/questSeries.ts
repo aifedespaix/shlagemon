@@ -1,4 +1,5 @@
 import type { QuestTarget } from '~/type/quest'
+import { appeaux } from './appeaux'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
@@ -60,6 +61,11 @@ const prizes: Record<string, string> = {
 }
 
 const allSeries: QuestSeries[] = [
+  series('appeaux', 'willy-chevrotine', 20, appeaux.map((a, i): [string, number, QuestTarget] => [
+    `appeau-${i + 1}`,
+    1,
+    a.target,
+  ]), 'i-game-icons:whistle'),
   series('caillou', 'caillou', 10, [
     [
       'king:bois-de-bouffon',

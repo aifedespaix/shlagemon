@@ -202,6 +202,8 @@ export const useCasinoStore = defineStore('casino', () => {
     // Toute main finie compte pour la quête ; le succès, lui, veut un naturel.
     notifyAchievement({ type: 'tally', key: 'bjhand' })
     useQuestsStore().trackDaily({ kind: 'blackjack' })
+    if (hand.payout > hand.stake)
+      notifyAchievement({ type: 'tally', key: 'bjwin' })
     if (hand.outcome === 'blackjack')
       notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout

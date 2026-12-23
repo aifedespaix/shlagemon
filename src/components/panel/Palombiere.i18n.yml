@@ -1,0 +1,32 @@
+en:
+  title: Hunting hide
+  intro: "Willy Chevrotine. I love nature: I never shoot sober, so I see twice as much game. I've lost all my decoy calls. Find them and they're yours."
+  introAgain: "Back already? The woods are quiet. Suspicious. It's probably my brother-in-law."
+  cta: Open the hunting log
+  progress: '{n} of {total} calls found'
+  levels: Wild Shlagémons of levels {min} to {max}
+  password: Password from the manual
+  submit: Say it
+  wrong: "That's not it. Willy looks worried, he forgot it too."
+  contest: Enter the contest
+  replay: Replay the contest
+  go: Take me there
+  openCase: My case
+  waitAnomaly: Willy is waiting for something weird to happen in the sky. Come back after the anomaly.
+  done: All ten found. The Great Decoy Call is in your case.
+fr:
+  title: La Palombière
+  intro: "Willy Chevrotine. La nature, je la respecte : je ne tire jamais à jeun, je vois deux fois plus de gibier. J'ai perdu tous mes appeaux. Retrouve-les, ils sont à toi."
+  introAgain: "Déjà revenu ? Les bois sont calmes. C'est louche. Ça doit être mon beau-frère."
+  cta: Ouvrir le carnet de chasse
+  progress: '{n} appeaux trouvés sur {total}'
+  levels: Sauvages de niveau {min} à {max}
+  password: Mot de passe du mode d'emploi
+  submit: Dire
+  wrong: "C'est pas ça. Willy a l'air inquiet, il l'a oublié aussi."
+  contest: Entrer dans le concours
+  replay: Rejouer le concours
+  go: Y aller
+  openCase: Mon étui
+  waitAnomaly: "Willy attend qu'il se passe un truc bizarre dans le ciel. Reviens après l'anomalie."
+  done: Les dix sont là. Le Grand Appeau est dans ton étui.
