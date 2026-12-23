@@ -37,7 +37,7 @@ const isMaxLevel = computed(() => props.mon.lvl >= MAX_LEVEL.value)
 
 const isActive = computed(() => !!props.own && props.mon.id === store.activeShlagemon?.id)
 const isSick = computed(() => !!props.own && disease.active && isActive.value)
-const inMultiExp = computed(() => !!props.own && multiExp.isMember(props.mon.id))
+const inMultiExp = computed(() => !!props.own && !multiExp.paused && multiExp.isMember(props.mon.id))
 
 /** Exemplaires de la même espèce dans le Shlagédex du joueur (pour un adversaire). */
 const sameSpecies = computed(() => store.shlagemons.filter(m => m.base.id === props.mon.base.id))

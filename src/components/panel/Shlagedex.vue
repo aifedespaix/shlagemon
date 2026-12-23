@@ -62,16 +62,19 @@ function open(mon: DexShlagemon | null) {
         <UiButton
           v-if="multiExp.unlocked"
           v-tooltip="t(multiExpItem.name)"
-          :aria-label="`${t(multiExpItem.name)} (${multiExp.members.length}/${multiExp.slots})`"
+          :aria-label="multiExp.paused ? t('components.multiExp.Bar.off') : `${t(multiExpItem.name)} (${multiExp.members.length}/${multiExp.slots})`"
           :aria-pressed="multiMode"
-          :class="{ 'saturate-0': !multiMode && !multiExp.members.length }"
+          :class="{ 'saturate-0': !multiMode && (!multiExp.members.length || multiExp.paused) }"
           size="sm"
           :variant="multiMode ? 'solid' : 'outline'"
           type="primary"
           @click="multiExpModal.toggle()"
         >
-          <span :class="[multiExpItem.icon, multiMode ? '' : multiExpItem.iconClass]" />
+          <span :class="[multiExpItem.icon, multiMode ? '' : multiExpItem.iconClass, !multiMode && multiExp.paused ? 'grayscale opacity-60' : '']" />
           <span v-if="multiMode" class="text-sm font-bold">{{ t('components.panel.Shlagedex.done') }}</span>
+          <span v-else-if="multiExp.paused" class="ui-corner-badge ui-corner-badge--br bg-slate-600 text-white" aria-hidden="true">
+            <span class="i-carbon:pause-filled" />
+          </span>
           <MultiExpBadges v-else corner />
         </UiButton>
         <template v-if="!multiMode">

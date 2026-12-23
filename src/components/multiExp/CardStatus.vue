@@ -12,6 +12,12 @@ const fatigue = useFatigueStore()
 
 const need = computed(() => store.levelsToEligible(props.mon))
 const state = computed(() => {
+  // Coupé : ni part ni raison, seulement « en pause » sur ceux de l'équipe.
+  if (store.paused) {
+    return store.isMember(props.mon.id)
+      ? 'paused'
+      : null
+  }
   const status = store.status(props.mon)
   if (status === 'principal' || need.value > 0)
     return null
@@ -32,6 +38,9 @@ const share = computed(() => Math.round(store.sharePercent * 10) / 10)
     <MultiExpLevelGap :mon="mon" />
     <span v-if="state === 'gains'" class="pill bg-pink-600/15 text-pink-800 dark:bg-pink-400/25 dark:text-pink-200">
       {{ t('components.multiExp.CardStatus.gains', { share }) }}
+    </span>
+    <span v-else-if="state === 'paused'" class="pill bg-slate-500/20 text-slate-700 dark:text-slate-300">
+      {{ t('components.multiExp.CardStatus.paused') }}
     </span>
     <span v-else-if="state" class="pill bg-red-600/10 text-red-800 dark:bg-red-400/20 dark:text-red-200">
       {{ t(`components.multiExp.CardStatus.${state}`) }}

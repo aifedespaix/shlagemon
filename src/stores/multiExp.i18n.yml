@@ -1,8 +1,12 @@
 fr:
+  paused: 'Multi-EXP désactivé : toute l''XP va au principal.'
+  resumed: Multi-EXP réactivé.
   newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
   busyRemoved: '{names} est occupé et quitte le Multi-EXP.'
   exhaustedRemoved: '{names} est épuisé et quitte le Multi-EXP.'
 en:
+  paused: 'Multi-EXP off: all XP goes to your main.'
+  resumed: Multi-EXP back on.
   newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
   busyRemoved: '{names} is busy and leaves the Multi-EXP.'
   exhaustedRemoved: '{names} is exhausted and leaves the Multi-EXP.'
