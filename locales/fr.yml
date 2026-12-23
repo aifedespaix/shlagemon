@@ -2284,9 +2284,6 @@ components:
         rarity:
           label: Rareté 100
           description: Un Shlagémon atteint la rareté maximale.
-        anomaly:
-          label: Anomalie
-          description: La cinématique de l’anomalie.
         combat:
           label: Coups et KO
           description: Attaques des deux camps et mises au tapis.
@@ -5734,6 +5731,7 @@ components:
       navDone: Terminées
       navBack: Retour
       nextPlace: 'Prochain : {zone}'
+      secretFound: 'Quête secrète découverte : {title}'
   stats:
     Adventure:
       playtime: Temps de jeu
@@ -10465,6 +10463,119 @@ data:
           title: Essayer de se désabonner
           line: « Alors en fait, j'ai lu la suite. Essaie de partir, pour voir. Pour moi. »
           hint: 'Splotireichy › Profil : bouton « Se désabonner ».'
+    sachatte:
+      title: Les attraper presque tous
+      reward: Sachatte te prête son deuxième talkie-walkie. Celui qui marche.
+      outro: "Sachatte : « Cinq cents captures. J'en ai fait trois de plus, mais qui compte ? Moi. Je compte. »"
+      steps:
+        '1':
+          title: Capturer 50 Shlagémons
+          line: « Cinquante. Après tu pourras dire que t'es dresseur sans que les gens rigolent tout de suite. »
+          hint: Affaiblis un Shlagémon sauvage puis lance une ball.
+        '2':
+          title: Rater 10 lancers de ball
+          line: « Rate. Rate beaucoup. Moi j'ai raté une fois et ça a duré neuf ans. »
+          hint: Chaque ball qui ne prend pas compte.
+        '3':
+          title: Faire éclore 5 œufs
+          line: « Les œufs, c'est des captures sans effort. J'approuve, mais je le dirai pas en public. »
+          hint: "Poulailler : mets un œuf dans l'incubateur."
+        '4':
+          title: Obtenir 3 shiny
+          line: « Trois brillants. Pas des sales, des brillants. Enfin, brillants et sales. »
+          hint: Les shiny apparaissent au hasard dans les zones sauvages.
+        '5':
+          title: Capturer 500 Shlagémons
+          line: « Cinq cents. À ce stade c'est plus une passion, c'est un dossier médical. »
+          hint: Les doublons comptent aussi.
+    these:
+      title: La thèse de Merdant
+      reward: Merdant t'inscrit en co-auteur. En tout petit. À la page des remerciements.
+      outro: "Merdant : « Voilà, c'est classé. Les bons à gauche, les autres à droite. Ce n'est que de la méthode… non ? »"
+      steps:
+        '1':
+          title: Fournir 200 spécimens
+          line: « J'écris une thèse sur la diversité des Shlagémons. C'est très ouvert comme sujet. Trop ouvert, peut-être. »
+          hint: Capture 200 Shlagémons.
+        '2':
+          title: Trouver un spécimen parfait
+          line: « Il me faut un étalon. Un modèle. Les autres, on les comparera. Pour la science. »
+          hint: Un Shlagémon de rareté 100 ou plus.
+        '3':
+          title: Poser 10 implants
+          line: « On peut les améliorer. Je dis améliorer parce que mon éditeur a refusé l'autre mot. »
+          hint: 'Usine à implants : 10 niveaux au total.'
+        '4':
+          title: Envoyer 5 expéditions
+          line: « Envoyez-les loin. Surtout ceux qui ne rentrent pas dans mes colonnes. »
+          hint: 'Laboratoire : expéditions spatiales.'
+        '5':
+          title: Battre 15 rois
+          line: « Quinze rois. Ensuite il faudra bien que quelqu'un commande. Je dis ça, je dis rien. J'ai un costume, c'est tout. »
+          hint: Bats le roi de 15 zones différentes.
+    dodo:
+      title: Professionnel du sommeil
+      reward: Elizabeth te file la meilleure place sous le porche.
+      outro: "Elizabeth : « Tu dors mieux que moi et t'as un toit. C'est du vol, mais du beau. »"
+      steps:
+        '1':
+          title: Faire 3 siestes à l'auberge
+          line: « Toi t'aimes dormir. Je reconnais les collègues. »
+          hint: 'Auberge : couche un Shlagémon fatigué.'
+        '2':
+          title: Finir 3 séances de canapé
+          line: « Le canapé c'est la sieste des gens qui ont honte. Vas-y quand même. »
+          hint: 'Chez Caillou : termine 3 séances.'
+        '3':
+          title: Épuiser des Shlagémons 5 fois
+          line: « Pour bien dormir faut être crevé. Crève-les un peu. »
+          hint: Fais combattre un Shlagémon jusqu'à l'épuisement.
+        '4':
+          title: Faire 15 siestes
+          line: « Quinze. T'es plus un dresseur, t'es un matelas qui donne des ordres. »
+          hint: 'Auberge : 15 repos terminés.'
+    flambeur:
+      title: La martingale du Vert
+      reward: Bernard te refile un ticket qu'il jure gagnant. Une fois sur deux, c'est vrai.
+      outro: "Bernard : « Tu as tout perdu avec une régularité admirable. J'achète ta méthode. À crédit. »"
+      steps:
+        '1':
+          title: Perdre 10 parties au casino
+          line: « Perdre, c'est investir dans l'émotion. J'ai un livre dessus, je l'ai pas écrit mais je l'ai signé. »
+          hint: Toutes les tables comptent.
+        '2':
+          title: Liquider 5 objets chez Émmosüce
+          line: « Vends tes meubles. Un homme sans meubles n'a pas peur du tapis. »
+          hint: 'Émmosüce : donne 5 objets.'
+        '3':
+          title: Perdre 30 parties
+          line: « Trente. Là on sent le professionnel. Moi j'ai coulé des boîtes avec moins que ça. »
+          hint: Toutes les tables comptent.
+        '4':
+          title: Perdre 100 parties
+          line: « Cent. Tu vas te refaire. Statistiquement non, mais à la télé oui. »
+          hint: Toutes les tables comptent.
+    poubelles:
+      title: Le grand déballage
+      reward: "Proute te consacre une émission spéciale : « Qui fouille les poubelles ? Et pourquoi c'est la faute des autres »."
+      outro: "Proute : « Rien trouvé, donc c'est qu'on nous cache tout. Excellent. On tient trois semaines. »"
+      steps:
+        '1':
+          title: Ouvrir la corbeille 20 fois
+          line: « Un homme qui retourne aussi souvent à la poubelle a une âme de journaliste. Venez, j'ai un plateau. »
+          hint: 'PC du cyber : la Corbeille du bureau.'
+        '2':
+          title: Vider 5 éléments
+          line: « Détruisez des preuves. N'importe lesquelles. On débattra de ce qu'elles prouvaient. »
+          hint: Supprime définitivement depuis la Corbeille.
+        '3':
+          title: Écrire 3 notes
+          line: « Rédigez-moi des témoignages anonymes. Signez-les « un riverain ». »
+          hint: 'PC : crée des notes dans le bloc-notes.'
+        '4':
+          title: Ouvrir la corbeille 50 fois
+          line: « Cinquante. Vous ne cherchez plus rien. C'est ce qu'on appelle un éditorialiste. »
+          hint: 'PC du cyber : la Corbeille du bureau.'
 layouts:
   NotFound:
     not-found: Page introuvable
@@ -11039,6 +11150,35 @@ stores:
         '5':
           t: Complètement torché
           d: Atteindre le niveau d’ivresse maximal.
+      binopen:
+        '20':
+          t: Fouille-merde
+          d: Ouvrir la corbeille du PC 20 fois.
+      coward:
+        '1':
+          t: Courage, fuyons
+          d: Refuser le combat contre un dresseur plus faible que toi.
+        '10':
+          t: Champion de la retraite
+          d: Refuser 10 combats contre plus faible.
+      casinoloss:
+        '10':
+          t: La maison vous remercie
+          d: Perdre 10 parties au casino.
+        '100':
+          t: Actionnaire du casino
+          d: Perdre 100 parties au casino.
+      ballfail:
+        '25':
+          t: Lanceur de cailloux
+          d: Rater 25 lancers de ball.
+        '250':
+          t: Ball perdue
+          d: Rater 250 lancers de ball.
+      nightowl:
+        '1':
+          t: Va te coucher
+          d: Gagner un combat entre 3 h et 5 h du matin.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

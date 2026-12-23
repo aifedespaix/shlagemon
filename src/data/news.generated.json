@@ -1,5 +1,89 @@
 [
   {
+    "hash": "50eedb32",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Musique des poings et de la fête préparée d'avance",
+      "text": "Lancée dès l'appui."
+    }
+  },
+  {
+    "hash": "594fe628",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Charger la langue avant de réveiller les stores"
+    }
+  },
+  {
+    "hash": "3584411b",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Cadre selon l'état sur les boutons loot boxes",
+      "text": "Potions, multi-EXP, Croa et ceinture."
+    }
+  },
+  {
+    "hash": "29845400",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Cinq thèmes de guerre intergalactique qui s'enchaînent dans l'espace"
+    }
+  },
+  {
+    "hash": "14e3b773",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Même volume pour toutes les musiques",
+      "text": "Espace plus épique, transitions du labo."
+    }
+  },
+  {
+    "hash": "aa23c2ba",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Quest flag follows the dark theme"
+    }
+  },
+  {
+    "hash": "4075f154",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "5 % d'ultra shiny dans les rencontres de l'espace"
+    }
+  },
+  {
+    "hash": "837109b8",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Le combat se joue avant la capture"
+    }
+  },
+  {
+    "hash": "4c4db7ad",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Proposer les animations au démarrage quand le système les réduit"
+    }
+  },
+  {
+    "hash": "214a0e77",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Barre du haut repensée",
+      "text": "Favoris, menu « ⋯ » et achat de balls."
+    }
+  },
+  {
     "hash": "dbca5e7f",
     "date": "2026-12-23",
     "kind": "feat",
@@ -587,63 +671,6 @@
     "kind": "feat",
     "fr": {
       "title": "10e lancer de Master assuré sur le même ennemi (garantie anti-malchance)"
-    }
-  },
-  {
-    "hash": "664c0ab2",
-    "date": "2026-12-22",
-    "kind": "feat",
-    "fr": {
-      "title": "Remplacer le principal épuisé par l'attaque la plus proche"
-    }
-  },
-  {
-    "hash": "23b5c6aa",
-    "date": "2026-12-22",
-    "kind": "fix",
-    "fr": {
-      "title": "Annoncer le vrai nombre de Shlagémons rangés depuis le bandeau"
-    }
-  },
-  {
-    "hash": "8084331a",
-    "date": "2026-12-22",
-    "kind": "fix",
-    "fr": {
-      "title": "Garder les potions demandées par l'abbé et afficher l'icône du palier choisi"
-    }
-  },
-  {
-    "hash": "e0667ef3",
-    "date": "2026-12-22",
-    "kind": "feat",
-    "fr": {
-      "title": "Vraie animation à chaque tape sur un œuf prêt"
-    }
-  },
-  {
-    "hash": "79c04235",
-    "date": "2026-12-22",
-    "kind": "fix",
-    "fr": {
-      "title": "Survol lisible des boutons de mode des jeux PC en thème sombre"
-    }
-  },
-  {
-    "hash": "2c83221c",
-    "date": "2026-12-22",
-    "kind": "feat",
-    "fr": {
-      "title": "Bouton virus dans l'en-tête",
-      "text": "Modale règles et objectif, vidéo revoyable."
-    }
-  },
-  {
-    "hash": "707995bb",
-    "date": "2026-12-22",
-    "kind": "fix",
-    "fr": {
-      "title": "Ne plus fermer les modales quand un clic commencé à l'intérieur est relâché dehors"
     }
   }
 ]
