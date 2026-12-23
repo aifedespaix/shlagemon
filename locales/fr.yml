@@ -10900,6 +10900,12 @@ data:
       name: Saint-Patrick
     saint-valentin:
       name: Saint-Valentin
+      quests:
+        shlinder: 'Shlinder en surchauffe : juger {n} profils au cybercafé'
+        foudre: 'Coups de foudre : capturer {n} Shlagémons'
+        canape: 'Soirée en amoureux : finir {n} séance sur le canapé de Caillou'
+        fruits: "Les fruits de l'amour : faire éclore {n} œufs"
+        plan: "Plan foireux : arranger {n} rencontre à l'élevage"
   combos:
     cuckDrunk:
       name: Le cocu qui a bu
