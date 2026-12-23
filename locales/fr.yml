@@ -1127,6 +1127,7 @@ components:
       sortAscending: 'Tri ascendant : cliquer pour inverser'
       sortDescending: 'Tri descendant : cliquer pour inverser'
       closePanel: 'Fermer : {panel}'
+      statsHint: Voir mes statistiques
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue
@@ -2892,6 +2893,10 @@ components:
         noGame: "Cet œuf ne se gagne pas en mini-jeu : il peut tomber des coffres. {name} est l'une des espèces possibles."
         stock: Tu en as déjà {n} en réserve.
         pity: Au 8ᵉ œuf psy sans Wem, il est garanti.
+      lock:
+        king: 'Attention, {zone} est encore fermée. Prochaine étape : bats le roi de {king}.'
+        level: 'Attention, {zone} est encore fermée : il te faut un Shlagémon niveau {level}.'
+        lab: "Attention, {zone} est encore fermée : ouvre d'abord le laboratoire."
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -3312,7 +3317,7 @@ components:
       waiting: '{n} Shlagémon(s) peuvent monter, mais pas avec ton principal actuel.'
       principal: 'Principal conseillé : {name}, niv. {lvl} au lieu de {now}.'
       stay: Ne rien changer
-      go: 'Changer et aller à {zone} (niv. {min}-{max})'
+      go: Changer et aller à {zone} (niv. {min}-{max})
       changeOnly: Changer seulement
       change: Changer de principal
       tooWeak: '« Changer seulement » : il est trop faible pour la zone actuelle.'
@@ -5539,12 +5544,12 @@ components:
       tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi. Sans ceinture aussi, le {pity}e lancer sur le même ennemi réussit à coup sûr.
       specs: Spécialisation
       specLocked: Il faut la ceinture niveau {n} (elle est au niveau {level}).
-      specRankNow: 'Rang {rank} sur 2'
+      specRankNow: Rang {rank} sur 2
       specRankZero: Verrouillé (rang 0 sur 2)
-      specRankStep: 'Rang {rank} · ceinture niveau {n}'
+      specRankStep: Rang {rank} · ceinture niveau {n}
       specStepDone: Atteint
       specStepCurrent: Rang actuel
-      specStepLocked: 'Il te faut la ceinture niveau {n} (elle est au niveau {level}).'
+      specStepLocked: Il te faut la ceinture niveau {n} (elle est au niveau {level}).
       specNextEffect: 'Au rang {rank} : {v}'
       specRankMax: Rang maximal.
       specFree: Premier choix gratuit.
@@ -5555,9 +5560,9 @@ components:
       hunter: Chasseur
       hunterText: 'Ultra shiny plus fréquents : ×{v}'
       thrifty: Économe
-      thriftyText: 'Master ratée rendue {v} % du temps'
+      thriftyText: Master ratée rendue {v} % du temps
       tracker: Pisteur
-      trackerText: 'Master moins chère de {v} % au labo (en plus des paliers)'
+      trackerText: Master moins chère de {v} % au labo (en plus des paliers)
       specChosen: 'Spécialisation : {name}'
   croa:
     Button:
@@ -5672,6 +5677,101 @@ components:
       navDone: Terminées
       navBack: Retour
       nextPlace: 'Prochain : {zone}'
+  stats:
+    Adventure:
+      playtime: Temps de jeu
+      days: Jours connectés
+      assiduity: Meilleure assiduité
+      inRow: jours de suite
+      achievements: Succès
+      shinies: Shiny
+      shinyCaught: Shiny capturés
+      shinySeen: Shiny croisés en combat
+      drought: Plus longue disette
+      fights: '{n} combats'
+      first: Plus ancien compagnon
+      care: Élevage et soins
+      hatch: Œufs éclos
+      breed: Élevages lancés
+      dojo: Séances de dojo
+      expedition: Expéditions du labo
+      burnout: Épuisements
+      money: Argent
+      earned: Schlagidolars gagnés
+      spent: Schlagidolars dépensés
+      shlagpur: Schlags purs gagnés
+      wagered: 'Casino : misé'
+      won: 'Casino : récupéré'
+      net: Bilan du casino
+      fun: Loisirs
+      minigames: Mini-jeux gagnés
+      rounds: Tournées au bar
+      boxes: Boîtes ouvertes
+      jackpots: Jackpots
+    Battles:
+      ratio: Victoires et défaites
+      rate: '{n} % de victoires'
+      wins: Victoires
+      losses: Défaites, dont contre un roi
+      streak: Meilleure série de victoires
+      hit: Plus gros coup
+      clicks: Clics d'attaque
+      cps: Meilleure cadence
+      cpsUnit: clics/s
+      balls: Shlagéballs
+      success: taux de réussite
+      thrown: Balls lancées
+      misses: Plus longue série de ratés
+      trophies: Trophées
+      kings: Rois battus
+      arenas: Arènes gagnées
+      trainers: Dresseurs battus
+      stronger: Victoires contre plus fort
+      ambushes: Embuscades repoussées
+      fascists: Fachos renvoyés
+      boss: Tentatives sur le boss final
+      zone: Zone la plus ratissée
+    Collection:
+      species: espèces dans le Shlagédex
+      before: Complété avant l'arrivée des statistiques
+      after: après {time} de jeu
+      shiny: Shiny
+      rarity100: Rareté 100
+      level100: Niveau 100
+      level: Niveau moyen
+      ultra: Ultra shiny
+      rarity200: Rareté 200
+      level200: Niveau 200
+      favorites: Favoris
+      perfect: Tirage parfait
+      types: Par type
+      typesNote: espèces · ✦ shiny
+      rarities: Raretés
+      sexes: Mâles / femelles
+      rarity: Rareté moyenne
+    Modal:
+      title: Statistiques
+      collection: Collection
+      podiums: Podiums
+      battles: Combats
+      adventure: Aventure
+      missing: '{n} Shlagémon(s) manquent au Shlagédex.'
+      showMissing: Voir les manquants
+      empty: Rien encore, ça se remplit en jouant.
+    Podiums:
+      hint: Touche un Shlagémon pour ouvrir sa fiche.
+      captured: Les plus capturés
+      fights: Les plus bagarreurs
+      kos: Les cogneurs (K.-O. mis)
+      downs: Les punching-balls (K.-O. subis)
+      main: Les chouchous (en principal)
+      nemesis: Tes pires cauchemars
+      balls: Les balls gâchées sur eux
+      hit: Les plus grosses brutes (un coup)
+      strongest: Les plus forts aujourd'hui
+      lvl: niv. {n}
+      forgotten: Les oubliés
+      forgottenNote: '{n} sans un combat'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -10510,6 +10610,7 @@ stores:
         shlagemon: Voir la fiche
         boost: Régler les potions actives
         multiExp: Régler le Multi-EXP
+        stats: Voir mes statistiques
     blocked:
       fight: Impossible pendant un combat de dresseur ou d'arène.
       travelling: Un voyage est déjà en cours.
@@ -10544,6 +10645,8 @@ stores:
     newPrincipal: "Multi-EXP : {name} passe principal pour que l'équipe monte."
     done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
     noTravel: Impossible de voyager maintenant.
+  stats:
+    unlocked: Shlagédex complet ! Tes statistiques sont débloquées.
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

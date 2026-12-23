@@ -3,6 +3,10 @@ fr:
   go: Aller à {zone}
   sheet: Voir la fiche de {name}
   first: D'abord obtenir {name}
+  lock:
+    king: 'Attention, {zone} est encore fermée. Prochaine étape : bats le roi de {king}.'
+    level: 'Attention, {zone} est encore fermée : il te faut un Shlagémon niveau {level}.'
+    lab: 'Attention, {zone} est encore fermée : ouvre d''abord le laboratoire.'
   zone:
     title: Capture-le à {zone}
     open: Il vit à l'état sauvage dans cette zone (niveaux {min} à {max}).
@@ -31,6 +35,10 @@ en:
   go: Go to {zone}
   sheet: Open {name}'s sheet
   first: Get {name} first
+  lock:
+    king: 'Careful, {zone} is still closed. Next step: beat the king of {king}.'
+    level: 'Careful, {zone} is still closed: you need a level {level} Shlagemon.'
+    lab: 'Careful, {zone} is still closed: open the laboratory first.'
   zone:
     title: Catch it in {zone}
     open: It lives in the wild in this zone (levels {min} to {max}).

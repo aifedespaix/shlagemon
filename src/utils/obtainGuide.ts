@@ -107,3 +107,35 @@ export function villagesSelling(itemId: string, zones: readonly Zone[]): Village
   return zones.filter((z): z is VillageZone =>
     z.type === 'village' && !!z.pois.shop?.items?.some(i => i.id === itemId))
 }
+
+/** Ce qu'il reste à faire pour atteindre un lieu encore fermé. */
+export type UnlockStep
+  = | { kind: 'lab' }
+    | { kind: 'king', zone: SavageZone }
+    | { kind: 'level', level: number }
+
+/**
+ * Prochaine étape concrète vers `zone`, ou `null` si elle est ouverte : la
+ * première zone sauvage accessible dont le roi tient encore.
+ */
+export function unlockStep(zone: Zone, ctx: {
+  zones: readonly Zone[]
+  canAccess: (zone: Zone) => boolean
+  isKingDefeated: (id: string) => boolean
+  labUnlocked: boolean
+}): UnlockStep | null {
+  if (ctx.canAccess(zone))
+    return null
+  if (zone.requiresLaboratoryUnlock && !ctx.labUnlocked)
+    return { kind: 'lab' }
+  if (zone.type === 'village') {
+    const attached = ctx.zones.find(z => z.id === zone.attachedTo)
+    if (attached && ctx.canAccess(attached))
+      return { kind: 'level', level: zone.minLevel }
+  }
+  const frontier = ctx.zones.find((z): z is SavageZone =>
+    z.type === 'sauvage' && z.maxLevel > 0 && ctx.canAccess(z) && !ctx.isKingDefeated(z.id))
+  return frontier
+    ? { kind: 'king', zone: frontier }
+    : { kind: 'level', level: zone.minLevel }
+}

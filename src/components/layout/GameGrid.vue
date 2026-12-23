@@ -30,6 +30,9 @@ const lockStore = useFeatureLockStore()
 const boostModal = useBoostModalStore()
 const shlagedex = useShlagedexStore()
 const dexMissing = useDexMissingModalStore()
+const stats = useStatsStore()
+onMounted(stats.start)
+const missingCount = computed(() => Math.max(0, allShlagemons.length - shlagedex.capturedBaseIds.size))
 const quests = useQuests()
 const usage = useItemUsageStore()
 const resistance = useResistanceStore()
@@ -691,6 +694,20 @@ onMounted(quests.start)
         <template #actions>
           <template v-if="tool === 'dex' && shlagedex.shlagemons.length">
             <button
+              v-if="stats.unlocked"
+              v-tooltip="t('components.layout.GameGrid.statsHint')"
+              type="button"
+              class="h-8 flex items-center justify-center gap-1 rounded-lg bg-brand px-2 text-xs text-brand-on font-bold font-mono tabular-nums -my-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+              :aria-label="t('components.layout.GameGrid.statsHint')"
+              data-test="dex-stats"
+              @click.stop="stats.open()"
+            >
+              <span class="i-carbon:chart-column" aria-hidden="true" />
+              {{ shlagedex.shlagemons.length }} / {{ allShlagemons.length }}
+              <span v-if="missingCount" class="rounded-full bg-red-600 px-1.5 text-[10px] text-white">{{ missingCount }}</span>
+            </button>
+            <button
+              v-else
               v-tooltip="t('components.layout.GameGrid.dexCountHint')"
               type="button"
               class="h-11 min-w-11 flex items-center justify-center rounded px-1 text-xs text-gray-600 font-mono tabular-nums transition-colors -my-2 hover:bg-gray-100 dark:text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800"
@@ -889,6 +906,7 @@ onMounted(quests.start)
     <ShlagemonTypeInfoModal />
     <ShlagemonWearableEquipModal />
     <ShlagemonMissingModal />
+    <StatsModal />
     <QuestDetailModal />
     <QuestLeaveModal />
     <ShlagemonDetailModal />

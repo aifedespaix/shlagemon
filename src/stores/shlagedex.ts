@@ -22,6 +22,7 @@ import { EXHAUSTED_DAMAGE_DIVISOR, isExhausted } from '~/utils/fatigue'
 import { assignLegacyGenes, mergeGenes } from '~/utils/genes'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
 import { levelUpHeal } from '~/utils/levelUpHeal'
+import { mergeRecords } from '~/utils/monRecord'
 import { openShlagemonAction } from '~/utils/notificationActions'
 import { shlagedexSerializer } from '~/utils/shlagedex-serialize'
 import { recordDefeatedSpecies, speciesBonusMultiplier } from '~/utils/speciesBonus'
@@ -626,6 +627,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const existing = shlagemons.value.find(m => m.base.id === to.id && m.id !== mon.id)
     if (existing) {
       existing.captureCount += 1
+      // Les compteurs de la forme qui disparaît rejoignent ceux de la survivante.
+      existing.record = mergeRecords(existing.record, mergeRecords(mon.record, { captures: (mon.captureCount ?? 1) - 1 }))
       const previousRarity = existing.rarity
       existing.isShiny ||= mon.isShiny
       if (mon.ultraUnlocked || mon.isUltra) {
@@ -684,6 +687,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
       applyCurrentStats(mon)
       mon.hpCurrent = maxHp(mon)
       mon.captureDate = new Date().toISOString()
+      if ((mon.captureCount ?? 1) > 1)
+        mon.record = mergeRecords(mon.record, { captures: mon.captureCount - 1 })
       mon.captureCount = 1
       mon.isNew = true
       toast(i18n.global.t('stores.shlagedex.evolved', {

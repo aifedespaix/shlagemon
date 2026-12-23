@@ -1,0 +1,46 @@
+fr:
+  ratio: Victoires et défaites
+  rate: '{n} % de victoires'
+  wins: Victoires
+  losses: Défaites, dont contre un roi
+  streak: Meilleure série de victoires
+  hit: Plus gros coup
+  clicks: Clics d'attaque
+  cps: Meilleure cadence
+  cpsUnit: clics/s
+  balls: Shlagéballs
+  success: taux de réussite
+  thrown: Balls lancées
+  misses: Plus longue série de ratés
+  trophies: Trophées
+  kings: Rois battus
+  arenas: Arènes gagnées
+  trainers: Dresseurs battus
+  stronger: Victoires contre plus fort
+  ambushes: Embuscades repoussées
+  fascists: Fachos renvoyés
+  boss: Tentatives sur le boss final
+  zone: Zone la plus ratissée
+en:
+  ratio: Wins and losses
+  rate: '{n}% wins'
+  wins: Wins
+  losses: Losses, of which to a king
+  streak: Best win streak
+  hit: Biggest hit
+  clicks: Attack clicks
+  cps: Best click rate
+  cpsUnit: clicks/s
+  balls: Shlageballs
+  success: success rate
+  thrown: Balls thrown
+  misses: Longest run of misses
+  trophies: Trophies
+  kings: Kings beaten
+  arenas: Arenas won
+  trainers: Trainers beaten
+  stronger: Wins against stronger ones
+  ambushes: Ambushes repelled
+  fascists: Fascists sent home
+  boss: Final boss attempts
+  zone: Most combed zone

@@ -5,6 +5,7 @@ import type { Stats } from './stats'
 import type { EnemyKit } from '~/utils/enemyKit'
 import type { Genes } from '~/utils/genes'
 import type { ImplantLevels } from '~/utils/implants'
+import type { MonRecord } from '~/utils/monRecord'
 
 export type Sex = 'male' | 'female'
 
@@ -156,6 +157,8 @@ export interface DexShlagemon extends Stats {
   sabotage?: { attack?: boolean, defense?: boolean }
   /** Ne gagne aucune expérience jusqu'à cet horodatage (ms), arnaque de Slip Road. */
   xpFrozenUntil?: number
+  /** Compteurs de l'écran de statistiques (voir utils/monRecord). */
+  record?: MonRecord
   /** XP bloquée par le joueur : le niveau ne bouge plus (utile comme principal d'une zone). */
   xpLocked?: boolean
 }
