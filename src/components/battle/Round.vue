@@ -604,6 +604,7 @@ async function onCaptureEnd(success: boolean) {
     useTimeoutFn(() => (showConfetti.value = false), 800)
   }
   else {
+    notifyAchievement({ type: 'tally', key: 'ballfail' })
     // Capture ratée : le Croa relance seul, sinon les attaques reprennent après une courte pause.
     clearResumeTimer()
     if (croaActive) {

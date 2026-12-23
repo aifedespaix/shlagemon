@@ -479,6 +479,7 @@ declare global {
   const useShare: typeof import('@vueuse/core').useShare
   const useShlagedexStore: typeof import('./stores/shlagedex').useShlagedexStore
   const useShlagemonActivity: typeof import('./composables/useShlagemonActivity').useShlagemonActivity
+  const useShlinderStore: typeof import('./stores/shlinder').useShlinderStore
   const useShopFilterStore: typeof import('./stores/shopFilter').useShopFilterStore
   const useShopPurchase: typeof import('./composables/useShopPurchase').useShopPurchase
   const useShopTabs: typeof import('./composables/useShopTabs').useShopTabs
@@ -548,6 +549,7 @@ declare global {
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
   const useWearableEquipModalStore: typeof import('./stores/wearableEquipModal').useWearableEquipModalStore
   const useWearableItemStore: typeof import('./stores/wearableItem').useWearableItemStore
+  const useWeatherStore: typeof import('./stores/weather').useWeatherStore
   const useWebMCP: typeof import('@vueuse/core').useWebMCP
   const useWebNotification: typeof import('@vueuse/core').useWebNotification
   const useWebSocket: typeof import('@vueuse/core').useWebSocket
@@ -777,6 +779,9 @@ declare global {
   // @ts-ignore
   export type { UpdateCheckStatus, UpdateProgress } from './stores/pwaUpdate'
   import('./stores/pwaUpdate')
+  // @ts-ignore
+  export type { ShlinderReply } from './stores/shlinder'
+  import('./stores/shlinder')
   // @ts-ignore
   export type { UseItemAction, ShortcutAction, ShortcutEntry } from './stores/shortcuts'
   import('./stores/shortcuts')
@@ -1278,6 +1283,7 @@ declare module 'vue' {
     readonly useShare: UnwrapRef<typeof import('@vueuse/core')['useShare']>
     readonly useShlagedexStore: UnwrapRef<typeof import('./stores/shlagedex')['useShlagedexStore']>
     readonly useShlagemonActivity: UnwrapRef<typeof import('./composables/useShlagemonActivity')['useShlagemonActivity']>
+    readonly useShlinderStore: UnwrapRef<typeof import('./stores/shlinder')['useShlinderStore']>
     readonly useShopFilterStore: UnwrapRef<typeof import('./stores/shopFilter')['useShopFilterStore']>
     readonly useShopPurchase: UnwrapRef<typeof import('./composables/useShopPurchase')['useShopPurchase']>
     readonly useShopTabs: UnwrapRef<typeof import('./composables/useShopTabs')['useShopTabs']>
@@ -1347,6 +1353,7 @@ declare module 'vue' {
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>
     readonly useWearableEquipModalStore: UnwrapRef<typeof import('./stores/wearableEquipModal')['useWearableEquipModalStore']>
     readonly useWearableItemStore: UnwrapRef<typeof import('./stores/wearableItem')['useWearableItemStore']>
+    readonly useWeatherStore: UnwrapRef<typeof import('./stores/weather')['useWeatherStore']>
     readonly useWebMCP: UnwrapRef<typeof import('@vueuse/core')['useWebMCP']>
     readonly useWebNotification: UnwrapRef<typeof import('@vueuse/core')['useWebNotification']>
     readonly useWebSocket: UnwrapRef<typeof import('@vueuse/core')['useWebSocket']>

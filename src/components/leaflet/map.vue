@@ -326,6 +326,7 @@ onMounted(() => {
 <template>
   <div class="relative h-full w-full">
     <LeafletCenterMapButton :map="leafletMap" :get-target="getTarget" />
+    <WeatherChip class="map-weather" />
     <div class="map-legend">
       <div v-if="legendOpen" id="map-legend-card" class="map-legend__card" role="note">
         <b>{{ t('components.leaflet.map.legend.title') }}</b>
@@ -399,6 +400,19 @@ html.dark .leaflet-container {
   flex-direction: column;
   align-items: center;
   user-select: none;
+}
+.map-weather {
+  position: absolute;
+  z-index: 1000;
+  top: 10px;
+  left: 10px;
+  height: 32px;
+  --sc-glass: rgb(255 255 255 / 0.92);
+  --sc-fg: #14121d;
+}
+:global(.dark .map-weather) {
+  --sc-glass: rgb(24 24 32 / 0.92);
+  --sc-fg: #f1f0f7;
 }
 .zm-ico {
   position: relative;

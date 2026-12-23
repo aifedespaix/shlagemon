@@ -103,6 +103,9 @@ export const useQuests = createSharedComposable(() => {
       multiexp: () => multiExpOn
         ? 1
         : 0,
+      captures: () => achievements.counters.captures,
+      shiny: () => achievements.counters.shiny,
+      rarity100: () => dex.shlagemons.filter(m => m.rarity >= 100).length,
     }
     const out: Record<string, number> = {}
     for (const { stat } of questSeries.flatMap(s => s.steps)) {
@@ -434,8 +437,10 @@ export const useQuests = createSharedComposable(() => {
     if (store.done[arcSteps[2]] && store.arcChoiceDay !== dayKey(Date.now()) && zone.currentId === ARC_VILLAGE)
       ids.push(arcSteps[3])
     const fresh = store.record(ids)
-    if (!first)
+    if (!first) {
+      announceSecrets(fresh)
       return
+    }
     store.initialised = true
     if (!fresh.length)
       return
@@ -446,6 +451,22 @@ export const useQuests = createSharedComposable(() => {
       level: 1,
       action: openAction('achievements'),
     })
+  }
+
+  /** Une quête cachée qui se révèle le dit, sinon personne ne la voit passer. */
+  function announceSecrets(fresh: readonly string[]) {
+    const { t } = i18n.global
+    for (const series of questSeries) {
+      if (!series.secret || !fresh.includes(series.steps[0].id))
+        continue
+      toast(t('components.quest.Panel.secretFound', {
+        title: t(`data.questSeries.${series.id}.title`),
+      }), {
+        category: 'achievement',
+        level: 1,
+        action: openAction('achievements'),
+      })
+    }
   }
 
   function scan() {
@@ -762,7 +783,7 @@ export const useQuests = createSharedComposable(() => {
       count,
       total: series.steps.length,
       step: series.steps[count],
-      open: count > 0 || dex.highestLevel >= series.level,
+      open: count > 0 || (!series.secret && dex.highestLevel >= series.level),
     }
   }
 

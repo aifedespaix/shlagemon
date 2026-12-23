@@ -41,6 +41,12 @@ export type AchievementEvent
     | { type: 'rest-start', id: string }
     | { type: 'rest-end', id: string, rested: boolean }
 
+/** Entre 3 h et 5 h du matin, heure du joueur. */
+function isDeadOfNight(date: Date): boolean {
+  const hour = date.getHours()
+  return hour >= 3 && hour < 5
+}
+
 export const useAchievementsStore = defineStore('achievements', () => {
   const game = useGameStore()
   const dex = useShlagedexStore()
@@ -650,12 +656,16 @@ export const useAchievementsStore = defineStore('achievements', () => {
   const hiddenSeries = new Map(featureSeries.flatMap(s => s.hidden
     ? s.thresholds.map(n => [`${s.key}-${n}`, s.hidden] as const)
     : []))
+  /** Le titre d'une quête secrète vendrait la mèche. */
+  const secretQuests = new Set(questSeries.filter(q => q.secret).map(q => `series-${q.id}`))
 
   const anomaly = useAnomalyStore()
   const slipRoad = useSlipRoadStore()
   function isVisible(id: string): boolean {
     if (unlocked.value[id])
       return true
+    if (secretQuests.has(id))
+      return false
     const hidden = hiddenSeries.get(id as `${string}-${number}`)
     if (hidden)
       return hidden === 'slip' && slipRoad.discovered
@@ -744,6 +754,9 @@ export const useAchievementsStore = defineStore('achievements', () => {
           counters.winsStronger += 1
         if (e.fachHour)
           counters.fachKills += 1
+        // Succès secret « Couche-tard ».
+        if (isDeadOfNight(new Date()))
+          tally('nightowl')
         break
       case 'arena-anomaly': {
         counters.arenaAnomalyWins += 1
