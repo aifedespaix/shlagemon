@@ -35,6 +35,7 @@ const SPECIAL: Record<string, MusicArt> = {
   'arenas/preparation': arena(175, 320),
   // No portrait of aife in the game: the game logo stands in.
   'character/aife': icon('/logo.webp', 320),
+  'character/au-veau-couche': portrait('ondejeune', 230),
   'dojo': monster('macho', 15),
   'shop': villageIcon('shop', 195),
   'poulailler': villageIcon('poulailler', 40),
