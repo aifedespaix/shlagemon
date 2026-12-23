@@ -6,7 +6,7 @@ import { roundPrice } from '~/utils/barRound'
 
 /**
  * The text of a mail or message of the market, with the choices it offers.
- * Once answered, it shows the reply, what happened, and what it changed.
+ * Once answered, it says what the player did, what happened and what it changed.
  */
 const props = defineProps<{ entry: DecisionEntry }>()
 
@@ -116,8 +116,10 @@ function answer(index: number) {
       </UiButton>
     </div>
     <template v-else>
-      <p class="self-end rounded-xl bg-teal-600 px-3 py-1.5 text-white">
-        {{ choice ? t(choice.label) : '' }}
+      <!-- A statement, not a pill: a filled bubble read as a button still to press. -->
+      <p v-if="choice" class="flex items-center gap-2 border-t border-gray-200 pt-3 font-semibold dark:border-gray-700">
+        <span class="i-carbon:checkmark-filled h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        {{ t(`${choice.label}d`) }}
       </p>
       <p v-if="outcome" class="border border-gray-200 rounded-lg bg-gray-50 p-2.5 dark:border-gray-700 dark:bg-gray-900" role="status">
         {{ t(outcome.result) }}
