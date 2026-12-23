@@ -2881,6 +2881,7 @@ components:
       max: Max
       decrease: Remove {n}
       increase: Add {n}
+      min: Min
     ListToolbar:
       sortBy: Sort by
       viewList: Show as list
@@ -5202,7 +5203,7 @@ components:
         text: Every ten Shlagemon at 200 / 200 is a milestone with a box and a perk. Follow it at the Laboratory.
       extrasTitle: Watch out for
       fach:
-        title: 'The Fach''Hour: {type}'
+        title: "The Fach'Hour: {type}"
         text: This type changes every hour. Its Shlagemon show up more often and give twice the pure Schlags.
       ambush:
         title: Surprise attacks
@@ -5253,7 +5254,7 @@ components:
         arrival: Fascists incoming
         count: '{n} fascists'
         live: SHLAG TV · LIVE
-        ticker: 'ALERT: fascists arriving by road, by sea and by TV · Boule''s bar closes its doors "to them, and only them" · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
+        ticker: "ALERT: fascists arriving by road, by sea and by TV · Boule's bar closes its doors \"to them, and only them\" · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
         basket: All in the same basket.
         refused: Even Emmosüce won't take them.
         quotes:
