@@ -53,6 +53,12 @@ export interface SlotResult { reels: [SlotSymbol, SlotSymbol, SlotSymbol], stake
  * Les résultats sont tirés et enregistrés avant toute animation ; la main de blackjack
  * en cours survit à un rechargement.
  */
+/** Une partie perdue compte pour les succès et quêtes secrets. */
+function noteOutcome(stake: number, payout: number) {
+  if (payout < stake)
+    notifyAchievement({ type: 'tally', key: 'casinoloss' })
+}
+
 export const useCasinoStore = defineStore('casino', () => {
   const game = useGameStore()
   const wild = useWildLevelStore()
@@ -169,6 +175,7 @@ export const useCasinoStore = defineStore('casino', () => {
     totalWagered.value += bet
     totalWon.value += payout
     useStatsStore().recordCasino('roulette', bet, payout)
+    noteOutcome(bet, payout)
     return { pocket, bet, payout }
   }
 
@@ -183,6 +190,7 @@ export const useCasinoStore = defineStore('casino', () => {
     totalWagered.value += stake
     totalWon.value += payout
     useStatsStore().recordCasino('slots', stake, payout)
+    noteOutcome(stake, payout)
     return { reels, stake, payout }
   }
 
@@ -197,6 +205,7 @@ export const useCasinoStore = defineStore('casino', () => {
     chips.value += hand.payout
     totalWon.value += hand.payout
     useStatsStore().recordCasino('blackjack', hand.stake, hand.payout)
+    noteOutcome(hand.stake, hand.payout)
   }
 
   /** Distribue une main : le croupier montre une carte, la seconde est tirée mais cachée. */
@@ -292,6 +301,7 @@ export const useCasinoStore = defineStore('casino', () => {
       tarotPaid.value = true
       if (s.result.chips > 0)
         notifyAchievement({ type: 'tally', key: 'tarot' })
+      noteOutcome(s.deposit, back)
     }
     return out
   }
@@ -326,6 +336,7 @@ export const useCasinoStore = defineStore('casino', () => {
       pokerPaid.value = true
       if (back > s.buyIn)
         notifyAchievement({ type: 'tally', key: 'poker' })
+      noteOutcome(s.buyIn, back)
     }
     return out
   }

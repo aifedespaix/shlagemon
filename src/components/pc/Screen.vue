@@ -436,18 +436,25 @@ function openArticle(id: PcArticleId) {
 }
 
 function launch(id: AppId | 'counter') {
-  if (id === 'counter')
+  if (id === 'counter') {
     openApp('messenger', 'group')
-  else if (id === 'trash')
+  }
+  else if (id === 'trash') {
+    notifyAchievement({ type: 'tally', key: 'binopen' })
     shell.openExplorer(PC_TRASH)
-  else if (id === 'explorer')
+  }
+  else if (id === 'explorer') {
     shell.openExplorer()
-  else if (id === 'notepad')
+  }
+  else if (id === 'notepad') {
     shell.openNotepad()
-  else if (id === 'paint')
+  }
+  else if (id === 'paint') {
     shell.openPaint()
-  else
+  }
+  else {
     openApp(id)
+  }
 }
 
 /** A game window in front on a narrow screen takes the whole screen, taskbar included. */

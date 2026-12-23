@@ -94,7 +94,7 @@ const beforeDialogTree = computed<DialogNode[]>(() => {
               {
                 label: t('components.battle.Trainer.quit'),
                 type: 'danger',
-                action: cancelFight,
+                action: quitChallenge,
               },
               {
                 label: t('components.battle.Trainer.startBattle'),
@@ -111,7 +111,7 @@ const beforeDialogTree = computed<DialogNode[]>(() => {
               {
                 label: t('components.battle.Trainer.quit'),
                 type: 'danger',
-                action: cancelFight,
+                action: quitChallenge,
               },
             ],
     },
@@ -403,6 +403,7 @@ function settleAmbush() {
 
 /** Fuir l'attaque : le dresseur repart, un peu de répit avant la suivante. */
 function fleeAmbush() {
+  noteCowardice()
   ambush.grantRelief()
   trainerStore.next()
   panel.showBattle()
@@ -433,6 +434,20 @@ function finish(openBoxes = false) {
 
 function cancelFight() {
   panel.showBattle()
+}
+
+/** Refus avant le combat. */
+function quitChallenge() {
+  noteCowardice()
+  cancelFight()
+}
+
+/** Tourner le dos à un dresseur plus faible que soi compte pour un succès secret. */
+function noteCowardice() {
+  const own = dex.activeShlagemon?.lvl ?? 0
+  const strongest = Math.max(0, ...roster.value.map(m => m.lvl))
+  if (strongest && strongest < own)
+    notifyAchievement({ type: 'tally', key: 'coward' })
 }
 
 onMounted(() => {

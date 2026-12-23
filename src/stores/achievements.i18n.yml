@@ -63,6 +63,35 @@ fr:
   ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
   summary: '{n} succès déverrouillés'
   feature:
+    binopen:
+      20:
+        t: Fouille-merde
+        d: Ouvrir la corbeille du PC 20 fois.
+    coward:
+      1:
+        t: 'Courage, fuyons'
+        d: Refuser le combat contre un dresseur plus faible que toi.
+      10:
+        t: Champion de la retraite
+        d: Refuser 10 combats contre plus faible.
+    casinoloss:
+      10:
+        t: La maison vous remercie
+        d: Perdre 10 parties au casino.
+      100:
+        t: Actionnaire du casino
+        d: Perdre 100 parties au casino.
+    ballfail:
+      25:
+        t: Lanceur de cailloux
+        d: Rater 25 lancers de ball.
+      250:
+        t: Ball perdue
+        d: Rater 250 lancers de ball.
+    nightowl:
+      1:
+        t: Va te coucher
+        d: Gagner un combat entre 3 h et 5 h du matin.
     badge:
       1:
         t: Premier badge
@@ -509,6 +538,35 @@ en:
   ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
   summary: '{n} achievements unlocked'
   feature:
+    binopen:
+      20:
+        t: Muckraker
+        d: Open the PC bin 20 times.
+    coward:
+      1:
+        t: Brave retreat
+        d: Turn down a fight with a trainer weaker than you.
+      10:
+        t: Retreat champion
+        d: Turn down 10 fights with weaker trainers.
+    casinoloss:
+      10:
+        t: The house thanks you
+        d: Lose 10 casino games.
+      100:
+        t: Casino shareholder
+        d: Lose 100 casino games.
+    ballfail:
+      25:
+        t: Stone thrower
+        d: Miss 25 ball throws.
+      250:
+        t: Lost ball
+        d: Miss 250 ball throws.
+    nightowl:
+      1:
+        t: Go to bed
+        d: Win a fight between 3 and 5 a.m.
     badge:
       1:
         t: First badge
