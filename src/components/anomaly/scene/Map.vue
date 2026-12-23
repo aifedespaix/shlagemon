@@ -18,7 +18,7 @@ const ROUTE = [
 /** Le monde fait 192 × 256 unités au niveau de zoom 0. */
 const WORLD = { width: 192, height: 256 }
 const LEG_BEATS = 2.6
-const FIRST_LEG = 5
+const FIRST_LEG = 4
 const REVEAL = FIRST_LEG + LEG_BEATS * (ROUTE.length - 1) + 1.6
 
 const { t } = useI18n()
@@ -129,21 +129,21 @@ onMounted(() => {
   at(FIRST_LEG + LEG_BEATS * 2 + 1.7, () => say('notGift'))
   at(REVEAL, () => {
     wide.value = true
-    score.riser(6)
+    score.riser(5)
     say('disease', true)
   })
-  rest.forEach((_, i) => at(REVEAL + 1.5 + i * 4.5 / rest.length, () => {
+  rest.forEach((_, i) => at(REVEAL + 1.3 + i * 3.8 / rest.length, () => {
     hit.value = route.length + i + 1
     score.tone(60 + i, 0.16, { type: 'sine', vol: 0.13, wet: 0.6 })
     if (i % 4 === 0)
       pulse()
   }))
-  at(REVEAL + 6.4, () => {
+  at(REVEAL + 5.4, () => {
     burst('#b83dff')
     impact()
     say('everywhere', true)
   })
-  at(REVEAL + 10, next)
+  at(REVEAL + 8.5, next)
 })
 </script>
 
@@ -379,7 +379,7 @@ onMounted(() => {
     font-size: 10cqmin;
   }
   .wide .counter {
-    top: 22cqh;
+    top: 12cqh;
     left: 52cqw;
     width: 43cqw;
     font-size: 6cqmin;

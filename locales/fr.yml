@@ -5385,7 +5385,7 @@ components:
       title:
         kicker: Cette maladie a un nom
         name: LE FASCISME
-        fight: Il va falloir lutter contre ça.
+        fight: Il va falloir lutter contre tous ces gros trous du cul.
         talk: On ne discute pas avec un fasciste.
         stronger: On devient plus fort que lui.
         them: Eux
@@ -5396,9 +5396,9 @@ components:
       uprising:
         who: La Résistance Shlag
         line0: Tout seul, tu fais rire. Appelle les autres.
-        line1: Tes Shlagémons arrivent. Tous.
-        line2: Le bar, le cyber, le village… tout le monde descend.
-        line3: C'EST LE PEUPLE. LÂCHE RIEN.
+        line1: Tes Shlagémons débarquent.
+        line2: Tout le village descend.
+        line3: ON VA LES DÉMONTER, CES CONNARDS.
         one: 1 poing levé
         many: '{n} poings levés'
         hold: Maintiens pour te soulever
@@ -5408,23 +5408,22 @@ components:
         press3: TOUS ENSEMBLE !
         together: Ensemble.
         strike: On va les défoncer
-        sign0: DEHORS LES FACHOS
-        sign1: PLUS FORTS QU'EUX
+        sign0: DEHORS, LES FACHOS
+        sign1: VOS GUEULES, LES RACISTES
         sign2: PAS DE FACHOS AU BAR
         sign3: NO PASARAN (PAS DU TOUT)
         sign4: ICI C'EST CHEZ TOUT LE MONDE
-        sign5: MAMIE AUSSI EST VÉNÈRE
-        sign6: FACHO = K.O.
+        sign5: MAMIE VOUS EMMERDE
+        sign6: FACHO = GROS CON
         sign7: LE BAR DE BOULE RÉSISTE
       party:
-        s0: C'est parti !
-        s1: Tous ensemble !
-        s2: Niveau 200 !
-        s3: Rareté 200 !
-        s4: Zéro fasciste !
-        s5: On lâche rien !
-        s6: Tous debout !
-        s7: C'EST PARTI !!!
+        s0: Allons péter la gueule à ces fascistes de merde !
+        s1: Allons botter le cul des racistes !
+        s2: Allons nous rouler des pelles devant les homophobes !
+        s3: Niveau 200 !
+        s4: Rareté 200 !
+        s5: Zéro facho !
+        s6: Cassez-vous, gros trous du cul !
       merdant:
         line: Bien joué. Moi… je brille un peu, non ? C'est rien. Monte-les tous à 200. Je pars me reposer.
         sleep: Zzz…

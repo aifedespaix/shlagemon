@@ -93,7 +93,7 @@ onMounted(() => {
       score.tone(fascist.pitch + 19, 0.12, { type: 'square', vol: 0.09 }, 0.07)
       score.kick(0.3)
     })
-    beat += Math.max(0.6, 1.7 - i * 0.09)
+    beat += Math.max(0.5, 1.5 - i * 0.09)
   })
   at(beat - 2, () => score.riser(3))
 
@@ -111,13 +111,13 @@ onMounted(() => {
       score.tone(70 - i, 0.12, { type: 'triangle', vol: 0.12, to: 40 - i / 2 }, 0.3 + i * 0.07)
     })
   })
-  at(beat + 6.5, () => {
+  at(beat + 5.5, () => {
     refused.value = true
     score.snare(0.3)
     score.kick(0.6)
     score.tone(38, 0.5, { type: 'square', vol: 0.12, to: 30 })
   })
-  at(beat + 10.5, next)
+  at(beat + 8.5, next)
 })
 </script>
 

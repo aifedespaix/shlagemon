@@ -1,6 +1,8 @@
 <script setup lang="ts">
-/** La fête : fanfare en majeur, tous les Shlagémons dansent, un slogan par mesure. */
-const BARS = 8
+/** La fête : fanfare en majeur, tous les Shlagémons dansent, les slogans s'enchaînent. */
+const BARS = 5
+/** Durée de chaque slogan, en temps : le temps de le lire, pas plus. */
+const SLOGAN_BEATS = [4, 3, 4, 2, 2, 2, 3]
 const COLORS = [
   '#ffd23f',
   '#2fd597',
@@ -13,7 +15,8 @@ const COLORS = [
 const { t } = useI18n()
 const { score, landscape, crew, heroName, burst, shake, next, at } = useAnomalyScene()
 
-const bar = ref(0)
+const slogan = ref(0)
+const words = computed(() => t(`components.anomaly.Reveal.party.s${slogan.value}`))
 const ended = ref(false)
 const rows = computed(() => {
   const size = landscape.value
@@ -32,27 +35,31 @@ onMounted(() => {
   score.anthem(BARS)
   burst('#ffd23f')
   shake()
-  for (let i = 1; i < BARS; i++) {
-    at(i * 4, () => {
-      bar.value = i
-      burst(COLORS[i % 5])
-    })
-  }
+  let beat = 0
+  SLOGAN_BEATS.forEach((beats, i) => {
+    if (i) {
+      at(beat, () => {
+        slogan.value = i
+        burst(COLORS[i % 5])
+      })
+    }
+    beat += beats
+  })
   at(BARS * 4, () => {
     ended.value = true
     burst()
     shake()
   })
   // On coupe net sur l'accord : la suite se passe dans le noir.
-  at(BARS * 4 + 2.5, next)
+  at(BARS * 4 + 2, next)
 })
 </script>
 
 <template>
-  <div class="anomaly-scene party" :class="{ ended, tall: !landscape }" :style="{ '--a': COLORS[bar % 5], '--b': COLORS[(bar + 1) % 5] }">
+  <div class="anomaly-scene party" :class="{ ended, tall: !landscape }" :style="{ '--a': COLORS[slogan % 5], '--b': COLORS[(slogan + 1) % 5] }">
     <i class="sun" aria-hidden="true" />
-    <h2 :key="bar" class="anomaly-heavy slogan anomaly-slam" aria-live="polite">
-      <AnomalyWords :text="t(`components.anomaly.Reveal.party.s${bar}`)" />
+    <h2 :key="slogan" class="anomaly-heavy slogan anomaly-slam" :class="{ long: words.length > 20 }" aria-live="polite">
+      <AnomalyWords :text="words" />
     </h2>
     <div class="floor" aria-hidden="true">
       <div v-for="(row, r) in rows" :key="r" class="row" :class="`row-${r}`">
@@ -94,6 +101,11 @@ onMounted(() => {
     0.5cqmin -0.5cqmin 0 #000,
     -0.5cqmin 0.5cqmin 0 #000;
   rotate: -3deg;
+}
+.slogan.long {
+  max-width: 94cqw;
+  font-size: min(10.5cqw, 13cqh);
+  text-wrap: balance;
 }
 .floor {
   position: absolute;

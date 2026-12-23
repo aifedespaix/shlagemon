@@ -97,23 +97,23 @@ onMounted(() => {
     impact()
     ;[62, 69, 70, 69].forEach((m, i) => score.tone(m + 12, 0.85, { vol: 0.1, cutoff: 3000, wet: 0.6 }, i * 0.625))
   })
-  at(17, () => {
+  at(16, () => {
     step.value = 'throw'
     score.noise(0.9, 0.2, 1200, 'bandpass')
     score.tone(50, 0.9, { type: 'triangle', vol: 0.12, to: 74 })
   })
-  at(18.5, () => {
+  at(17.5, () => {
     step.value = 'caught'
     burst('#ff3d7f')
     score.tone(84, 0.3, { type: 'square', vol: 0.14, to: 40 })
     score.kick(0.6)
   })
-  ;[20, 22, 24].forEach((b, i) => at(b, () => {
+  ;[19, 20.5, 22].forEach((b, i) => at(b, () => {
     shakes.value = i + 1
     score.tone(45 + i * 4, 0.2, { type: 'square', vol: 0.2 })
     score.kick(0.4)
   }))
-  at(26, () => {
+  at(23.5, () => {
     step.value = 'full'
     burst('#ffd23f')
     shake()
@@ -128,13 +128,13 @@ onMounted(() => {
     }, i * 0.09))
   })
   // La fête s'enraye comme un disque qu'on freine.
-  at(30, () => {
+  at(26.5, () => {
     step.value = 'broken'
     score.tone(74, 1.6, { vol: 0.12, to: 26, cutoff: 1500 })
     score.tone(69, 1.6, { vol: 0.1, to: 21, cutoff: 1200 })
     score.noise(0.3, 0.3, 3000)
   })
-  at(33, next)
+  at(29, next)
 })
 </script>
 

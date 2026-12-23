@@ -17,21 +17,21 @@ onMounted(() => {
   impact()
   burst('#b83dff')
   score.music(5, 3, 2)
-  at(3, () => {
+  at(2.5, () => {
     step.value = 'heroSick'
     impact()
   })
-  at(7, () => (step.value = 'wall'))
-  wall.map((_, i) => i).sort(() => Math.random() - 0.5).forEach((n, j) => at(8 + j * (8 / WALL), () => {
+  at(6, () => (step.value = 'wall'))
+  wall.map((_, i) => i).sort(() => Math.random() - 0.5).forEach((n, j) => at(6.7 + j * (6.5 / WALL), () => {
     sick.value.push(n)
     pulse()
     score.tone(60 + j, 0.1, { type: 'square', vol: 0.06 })
   }))
-  at(17, () => {
+  at(14, () => {
     step.value = 'changed'
     impact()
   })
-  at(20, next)
+  at(17, next)
 })
 </script>
 

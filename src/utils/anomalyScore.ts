@@ -136,6 +136,9 @@ const ANTHEM_LEAD = [
   ],
 ] as const
 
+/** Fanfare courte : l'entrée, la reprise avec la foule, puis la montée. */
+const ANTHEM_SHORT = [0, 1, 4, 5, 7]
+
 interface Channel {
   master: GainNode
   verb: ConvolverNode
@@ -535,7 +538,9 @@ export function createAnomalyScore(
       schedule([
         ...Array.from({ length: bars }, (_, i): [number, (at: number) => void] => [
           fromBeat * BEAT + i * BAR,
-          at => anthemBar(at, i),
+          at => anthemBar(at, bars === ANTHEM_SHORT.length
+            ? ANTHEM_SHORT[i]
+            : i),
         ]),
         [fromBeat * BEAT + bars * BAR, finale],
       ])
