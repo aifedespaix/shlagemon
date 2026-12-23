@@ -68,7 +68,7 @@ const wallpaper = computed(() => `url(${chosenWallpaper.value?.src ?? `/pc/wallp
 
 /* ---------- Windows ---------- */
 
-type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'etron' | 'trash' | 'oignon' | 'explorer' | 'notepad' | 'paint' | 'viewer' | 'antivirus' | PcGameId
+type AppId = 'messenger' | 'mail' | 'touitere' | 'wiki' | 'player' | 'shlinder' | 'etron' | 'trash' | 'oignon' | 'explorer' | 'notepad' | 'paint' | 'viewer' | 'antivirus' | PcGameId
 interface PcWindow {
   /** Identifies the window: the app, or the app and its document. */
   key: string
@@ -208,6 +208,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
   player: { width: 760, height: 680 },
+  shlinder: { width: 420, height: 640 },
   etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
   explorer: { width: 700, height: 460 },
@@ -227,6 +228,7 @@ const appLook: Record<AppId | 'counter', { icon: string, tile: string }> = {
   touitere: { icon: '/pc/touitere.svg', tile: 'bg-white' },
   wiki: { icon: 'i-mdi:book-open-page-variant', tile: 'bg-gradient-to-br from-gray-100 to-gray-400 text-gray-900' },
   player: { icon: '/pc/splotireichy.svg', tile: 'bg-[#0e100f]' },
+  shlinder: { icon: 'i-mdi:fire', tile: 'bg-gradient-to-br from-rose-500 to-orange-500' },
   etron: { icon: 'i-mdi:currency-btc', tile: 'bg-gradient-to-br from-amber-400 to-amber-700' },
   trash: { icon: 'i-carbon:trash-can', tile: 'bg-gray-500' },
   explorer: { icon: 'i-carbon:folder-open', tile: 'bg-amber-500' },
@@ -251,6 +253,7 @@ const apps = computed(() => ([
   'mail',
   'counter',
   'touitere',
+  'shlinder',
   'wiki',
   'player',
   ...(villageGames[props.villageId as keyof typeof villageGames] ?? []),
@@ -446,18 +449,25 @@ function openArticle(id: PcArticleId) {
 }
 
 function launch(id: AppId | 'counter') {
-  if (id === 'counter')
+  if (id === 'counter') {
     openApp('messenger', 'group')
-  else if (id === 'trash')
+  }
+  else if (id === 'trash') {
+    notifyAchievement({ type: 'tally', key: 'binopen' })
     shell.openExplorer(PC_TRASH)
-  else if (id === 'explorer')
+  }
+  else if (id === 'explorer') {
     shell.openExplorer()
-  else if (id === 'notepad')
+  }
+  else if (id === 'notepad') {
     shell.openNotepad()
-  else if (id === 'paint')
+  }
+  else if (id === 'paint') {
     shell.openPaint()
-  else
+  }
+  else {
     openApp(id)
+  }
 }
 
 /** A game window in front on a narrow screen takes the whole screen, taskbar included. */
@@ -871,6 +881,7 @@ function launchOignon() {
           />
           <PcMail v-else-if="win.app === 'mail'" />
           <PcTouitere v-else-if="win.app === 'touitere'" @open-article="openArticle" />
+          <PcShlinder v-else-if="win.app === 'shlinder'" :village-id="villageId" />
           <PcWiki v-else-if="win.app === 'wiki'" :article="wikiArticle" />
           <PcPlayer v-else-if="win.app === 'player'" />
           <PcMines v-else-if="win.app === 'mines'" />

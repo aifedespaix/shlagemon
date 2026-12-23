@@ -12,7 +12,7 @@ export const SOUND_GROUPS = [
   {
     id: 'rare',
     icon: 'i-carbon-star',
-    categories: ['shiny', 'rarity', 'anomaly'],
+    categories: ['shiny', 'rarity'],
   },
   {
     id: 'battle',
@@ -68,7 +68,6 @@ export const SOUND_PRESETS = {
   calm: [
     'shiny',
     'rarity',
-    'anomaly',
     'evolution',
     'rewards',
     'notifications',

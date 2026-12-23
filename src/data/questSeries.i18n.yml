@@ -300,6 +300,119 @@ fr:
         title: Essayer de se désabonner
         line: « Alors en fait, j'ai lu la suite. Essaie de partir, pour voir. Pour moi. »
         hint: 'Splotireichy › Profil : bouton « Se désabonner ».'
+  sachatte:
+    title: Les attraper presque tous
+    reward: Sachatte te prête son deuxième talkie-walkie. Celui qui marche.
+    outro: 'Sachatte : « Cinq cents captures. J''en ai fait trois de plus, mais qui compte ? Moi. Je compte. »'
+    steps:
+      '1':
+        title: Capturer 50 Shlagémons
+        line: '« Cinquante. Après tu pourras dire que t''es dresseur sans que les gens rigolent tout de suite. »'
+        hint: Affaiblis un Shlagémon sauvage puis lance une ball.
+      '2':
+        title: Rater 10 lancers de ball
+        line: '« Rate. Rate beaucoup. Moi j''ai raté une fois et ça a duré neuf ans. »'
+        hint: Chaque ball qui ne prend pas compte.
+      '3':
+        title: Faire éclore 5 œufs
+        line: '« Les œufs, c''est des captures sans effort. J''approuve, mais je le dirai pas en public. »'
+        hint: 'Poulailler : mets un œuf dans l''incubateur.'
+      '4':
+        title: Obtenir 3 shiny
+        line: '« Trois brillants. Pas des sales, des brillants. Enfin, brillants et sales. »'
+        hint: Les shiny apparaissent au hasard dans les zones sauvages.
+      '5':
+        title: Capturer 500 Shlagémons
+        line: '« Cinq cents. À ce stade c''est plus une passion, c''est un dossier médical. »'
+        hint: Les doublons comptent aussi.
+  these:
+    title: La thèse de Merdant
+    reward: 'Merdant t''inscrit en co-auteur. En tout petit. À la page des remerciements.'
+    outro: 'Merdant : « Voilà, c''est classé. Les bons à gauche, les autres à droite. Ce n''est que de la méthode… non ? »'
+    steps:
+      '1':
+        title: Fournir 200 spécimens
+        line: '« J''écris une thèse sur la diversité des Shlagémons. C''est très ouvert comme sujet. Trop ouvert, peut-être. »'
+        hint: Capture 200 Shlagémons.
+      '2':
+        title: Trouver un spécimen parfait
+        line: '« Il me faut un étalon. Un modèle. Les autres, on les comparera. Pour la science. »'
+        hint: Un Shlagémon de rareté 100 ou plus.
+      '3':
+        title: Poser 10 implants
+        line: '« On peut les améliorer. Je dis améliorer parce que mon éditeur a refusé l''autre mot. »'
+        hint: 'Usine à implants : 10 niveaux au total.'
+      '4':
+        title: Envoyer 5 expéditions
+        line: « Envoyez-les loin. Surtout ceux qui ne rentrent pas dans mes colonnes. »
+        hint: 'Laboratoire : expéditions spatiales.'
+      '5':
+        title: Battre 15 rois
+        line: '« Quinze rois. Ensuite il faudra bien que quelqu''un commande. Je dis ça, je dis rien. J''ai un costume, c''est tout. »'
+        hint: Bats le roi de 15 zones différentes.
+  dodo:
+    title: Professionnel du sommeil
+    reward: Elizabeth te file la meilleure place sous le porche.
+    outro: 'Elizabeth : « Tu dors mieux que moi et t''as un toit. C''est du vol, mais du beau. »'
+    steps:
+      '1':
+        title: 'Faire 3 siestes à l''auberge'
+        line: '« Toi t''aimes dormir. Je reconnais les collègues. »'
+        hint: 'Auberge : couche un Shlagémon fatigué.'
+      '2':
+        title: Finir 3 séances de canapé
+        line: '« Le canapé c''est la sieste des gens qui ont honte. Vas-y quand même. »'
+        hint: 'Chez Caillou : termine 3 séances.'
+      '3':
+        title: Épuiser des Shlagémons 5 fois
+        line: « Pour bien dormir faut être crevé. Crève-les un peu. »
+        hint: 'Fais combattre un Shlagémon jusqu''à l''épuisement.'
+      '4':
+        title: Faire 15 siestes
+        line: '« Quinze. T''es plus un dresseur, t''es un matelas qui donne des ordres. »'
+        hint: 'Auberge : 15 repos terminés.'
+  flambeur:
+    title: La martingale du Vert
+    reward: 'Bernard te refile un ticket qu''il jure gagnant. Une fois sur deux, c''est vrai.'
+    outro: 'Bernard : « Tu as tout perdu avec une régularité admirable. J''achète ta méthode. À crédit. »'
+    steps:
+      '1':
+        title: Perdre 10 parties au casino
+        line: '« Perdre, c''est investir dans l''émotion. J''ai un livre dessus, je l''ai pas écrit mais je l''ai signé. »'
+        hint: Toutes les tables comptent.
+      '2':
+        title: Liquider 5 objets chez Émmosüce
+        line: '« Vends tes meubles. Un homme sans meubles n''a pas peur du tapis. »'
+        hint: 'Émmosüce : donne 5 objets.'
+      '3':
+        title: Perdre 30 parties
+        line: '« Trente. Là on sent le professionnel. Moi j''ai coulé des boîtes avec moins que ça. »'
+        hint: Toutes les tables comptent.
+      '4':
+        title: Perdre 100 parties
+        line: '« Cent. Tu vas te refaire. Statistiquement non, mais à la télé oui. »'
+        hint: Toutes les tables comptent.
+  poubelles:
+    title: Le grand déballage
+    reward: 'Proute te consacre une émission spéciale : « Qui fouille les poubelles ? Et pourquoi c''est la faute des autres ».'
+    outro: 'Proute : « Rien trouvé, donc c''est qu''on nous cache tout. Excellent. On tient trois semaines. »'
+    steps:
+      '1':
+        title: Ouvrir la corbeille 20 fois
+        line: '« Un homme qui retourne aussi souvent à la poubelle a une âme de journaliste. Venez, j''ai un plateau. »'
+        hint: 'PC du cyber : la Corbeille du bureau.'
+      '2':
+        title: Vider 5 éléments
+        line: '« Détruisez des preuves. N''importe lesquelles. On débattra de ce qu''elles prouvaient. »'
+        hint: Supprime définitivement depuis la Corbeille.
+      '3':
+        title: Écrire 3 notes
+        line: « Rédigez-moi des témoignages anonymes. Signez-les « un riverain ». »
+        hint: 'PC : crée des notes dans le bloc-notes.'
+      '4':
+        title: Ouvrir la corbeille 50 fois
+        line: '« Cinquante. Vous ne cherchez plus rien. C''est ce qu''on appelle un éditorialiste. »'
+        hint: 'PC du cyber : la Corbeille du bureau.'
 
 en:
   caillou:
@@ -603,3 +716,116 @@ en:
         title: Try to unsubscribe
         line: '"So, I did read the rest. Try to leave, just to see. For me."'
         hint: 'Splotireichy › Profile: "Unsubscribe" button.'
+  sachatte:
+    title: Catch nearly all of them
+    reward: Sachatte lends you her second walkie-talkie. The one that works.
+    outro: 'Sachatte: ''Five hundred catches. I did three more, but who''s counting? Me. I''m counting.'''
+    steps:
+      '1':
+        title: Catch 50 Shlagémons
+        line: '''Fifty. Then you can call yourself a trainer without people laughing straight away.'''
+        hint: 'Weaken a wild Shlagémon, then throw a ball.'
+      '2':
+        title: Miss 10 ball throws
+        line: '''Miss. Miss a lot. I missed once and it lasted nine years.'''
+        hint: Every ball that fails counts.
+      '3':
+        title: Hatch 5 eggs
+        line: '''Eggs are captures without effort. I approve, but never in public.'''
+        hint: 'Henhouse: put an egg in the incubator.'
+      '4':
+        title: Get 3 shinies
+        line: '''Three shiny ones. Not dirty ones, shiny ones. Well, shiny and dirty.'''
+        hint: Shinies show up at random in wild zones.
+      '5':
+        title: Catch 500 Shlagémons
+        line: '''Five hundred. This is no longer a passion, it''s a medical file.'''
+        hint: Duplicates count too.
+  these:
+    title: 'Merdant''s thesis'
+    reward: Merdant lists you as co-author. In tiny print. On the acknowledgements page.
+    outro: 'Merdant: ''There, all sorted. The good ones on the left, the others on the right. It''s only method… isn''t it?'''
+    steps:
+      '1':
+        title: Deliver 200 specimens
+        line: '''I''m writing a thesis on Shlagémon diversity. A very open subject. Perhaps too open.'''
+        hint: Catch 200 Shlagémons.
+      '2':
+        title: Find a perfect specimen
+        line: '''I need a standard. A model. We''ll compare the others to it. For science.'''
+        hint: A Shlagémon of rarity 100 or more.
+      '3':
+        title: Fit 10 implants
+        line: '''We can improve them. I say improve because my publisher rejected the other word.'''
+        hint: 'Implant factory: 10 levels in total.'
+      '4':
+        title: Send 5 expeditions
+        line: '''Send them far away. Especially those who don''t fit my columns.'''
+        hint: 'Laboratory: space expeditions.'
+      '5':
+        title: Beat 15 kings
+        line: '''Fifteen kings. After that someone will have to take charge. Just saying. I own a uniform, that''s all.'''
+        hint: Beat the king of 15 different zones.
+  dodo:
+    title: Professional sleeper
+    reward: Elizabeth gives you the best spot under the porch.
+    outro: 'Elizabeth: ''You sleep better than me and you have a roof. That''s theft, but classy theft.'''
+    steps:
+      '1':
+        title: Take 3 naps at the inn
+        line: '''You like sleeping. I know a colleague when I see one.'''
+        hint: 'Inn: put a tired Shlagémon to bed.'
+      '2':
+        title: Finish 3 couch sessions
+        line: '''The couch is a nap for people who are ashamed. Do it anyway.'''
+        hint: 'At Caillou''s: finish 3 sessions.'
+      '3':
+        title: Exhaust Shlagémons 5 times
+        line: '''To sleep well you must be wrecked. Wreck them a little.'''
+        hint: Fight with a Shlagémon until it is exhausted.
+      '4':
+        title: Take 15 naps
+        line: '''Fifteen. You''re no trainer any more, you''re a mattress giving orders.'''
+        hint: 'Inn: 15 finished rests.'
+  flambeur:
+    title: 'The Green''s betting system'
+    reward: Bernard hands you a ticket he swears is a winner. Half the time it is.
+    outro: 'Bernard: ''You lost everything with admirable consistency. I''m buying your method. On credit.'''
+    steps:
+      '1':
+        title: Lose 10 casino games
+        line: '''Losing is investing in emotion. I have a book on it. I didn''t write it but I signed it.'''
+        hint: Every table counts.
+      '2':
+        title: Sell off 5 items at Émmosüce
+        line: '''Sell your furniture. A man without furniture does not fear the table.'''
+        hint: 'Émmosüce: give 5 items.'
+      '3':
+        title: Lose 30 games
+        line: '''Thirty. Now we see a professional. I''ve sunk companies with less.'''
+        hint: Every table counts.
+      '4':
+        title: Lose 100 games
+        line: '''A hundred. You''ll win it back. Statistically no, on TV yes.'''
+        hint: Every table counts.
+  poubelles:
+    title: The big unpacking
+    reward: 'Proute gives you a special show: ''Who goes through bins? And why it is somebody else''s fault''.'
+    outro: 'Proute: ''Found nothing, so they''re hiding everything. Excellent. That''s three weeks of airtime.'''
+    steps:
+      '1':
+        title: Open the bin 20 times
+        line: '''A man who goes back to the bin that often has a journalist''s soul. Come on, I have a studio.'''
+        hint: 'Internet café PC: the desktop Bin.'
+      '2':
+        title: Delete 5 items for good
+        line: '''Destroy evidence. Any evidence. We''ll debate what it proved.'''
+        hint: Delete permanently from the Bin.
+      '3':
+        title: Write 3 notes
+        line: '''Write me some anonymous testimonies. Sign them "a local resident".'''
+        hint: 'PC: create notes in the notepad.'
+      '4':
+        title: Open the bin 50 times
+        line: '''Fifty. You''re not looking for anything any more. That''s called a columnist.'''
+        hint: 'Internet café PC: the desktop Bin.'
