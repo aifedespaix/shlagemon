@@ -9805,6 +9805,31 @@ data:
     all:
       title: Everyone’s friend (unfortunately)
       reward: Finish every quest series.
+    splot:
+      title: Free music, almost
+      reward: Ondéjeune loops your playlist. She says it helps her sleep. That is a compliment.
+      outro: "Ondéjeune: 'You are subscribed for life now. Like me. We are a family, with direct debits.'"
+      steps:
+        '1':
+          title: Play a track on Splotireichy
+          line: '"I have a music app on the computer. Play something. Anything, I only judge afterwards."'
+          hint: 'Cybercafé computer › Splotireichy: play a track.'
+        '2':
+          title: Find a track with the search bar
+          line: '"There is a search bar. Yeah, it is new. Find a song with it, without scrolling like a grandpa."'
+          hint: 'Splotireichy: type in the search bar, then play one of the tracks found.'
+        '3':
+          title: Make a playlist with a picture
+          line: '"Make me a playlist. With a picture, otherwise it is a shopping list."'
+          hint: 'Splotireichy: new playlist, then pick its picture.'
+        '4':
+          title: Go Premium
+          line: '"Get Premium. There is a promo, thirty percent off. I did not read the rest, it was long."'
+          hint: 'Splotireichy: subscribe to Premium.'
+        '5':
+          title: Try to unsubscribe
+          line: '"So, I did read the rest. Try to leave, just to see. For me."'
+          hint: 'Splotireichy › Profile: "Unsubscribe" button.'
 layouts:
   NotFound:
     not-found: Page not found

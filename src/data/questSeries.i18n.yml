@@ -275,6 +275,32 @@ fr:
   all:
     title: Ami de tout le monde (malheureusement)
     reward: Terminer toutes les séries de quêtes.
+  splot:
+    title: Écoute gratuite, ou presque
+    reward: Ondéjeune met ta playlist en boucle. Elle dit que ça l'aide à dormir. C'est un compliment.
+    outro: 'Ondéjeune : « T''es abonné à vie, maintenant. Comme moi. On est une famille, avec des prélèvements. »'
+    steps:
+      '1':
+        title: Écouter un morceau sur Splotireichy
+        line: « J'ai une appli de musique sur l'ordi. Lance un truc. N'importe quoi, je juge que après. »
+        hint: 'Ordi du cybercafé › Splotireichy : lance un morceau.'
+      '2':
+        title: Retrouver un morceau avec la recherche
+        line: « Y a une barre de recherche. Ouais, c'est nouveau. Trouve un son avec, sans scroller comme un vieux. »
+        hint: 'Splotireichy : tape dans la recherche, puis lance un des morceaux trouvés.'
+      '3':
+        title: Créer une playlist avec une image
+        line: « Fais-moi une playlist. Avec une image, sinon c'est une liste de courses. »
+        hint: 'Splotireichy : nouvelle playlist, puis choisis son image.'
+      '4':
+        title: Passer à Premium
+        line: '« Prends Premium. Y a une promo, moins trente pour cent. J''ai pas lu la suite, c''était long. »'
+        hint: 'Splotireichy : abonne-toi à Premium.'
+      '5':
+        title: Essayer de se désabonner
+        line: « Alors en fait, j'ai lu la suite. Essaie de partir, pour voir. Pour moi. »
+        hint: 'Splotireichy › Profil : bouton « Se désabonner ».'
+
 en:
   caillou:
     title: Not one hair out of place
@@ -552,3 +578,28 @@ en:
   all:
     title: Everyone’s friend (unfortunately)
     reward: Finish every quest series.
+  splot:
+    title: Free music, almost
+    reward: Ondéjeune loops your playlist. She says it helps her sleep. That is a compliment.
+    outro: 'Ondéjeune: ''You are subscribed for life now. Like me. We are a family, with direct debits.'''
+    steps:
+      '1':
+        title: Play a track on Splotireichy
+        line: '"I have a music app on the computer. Play something. Anything, I only judge afterwards."'
+        hint: 'Cybercafé computer › Splotireichy: play a track.'
+      '2':
+        title: Find a track with the search bar
+        line: '"There is a search bar. Yeah, it is new. Find a song with it, without scrolling like a grandpa."'
+        hint: 'Splotireichy: type in the search bar, then play one of the tracks found.'
+      '3':
+        title: Make a playlist with a picture
+        line: '"Make me a playlist. With a picture, otherwise it is a shopping list."'
+        hint: 'Splotireichy: new playlist, then pick its picture.'
+      '4':
+        title: Go Premium
+        line: '"Get Premium. There is a promo, thirty percent off. I did not read the rest, it was long."'
+        hint: 'Splotireichy: subscribe to Premium.'
+      '5':
+        title: Try to unsubscribe
+        line: '"So, I did read the rest. Try to leave, just to see. For me."'
+        hint: 'Splotireichy › Profile: "Unsubscribe" button.'

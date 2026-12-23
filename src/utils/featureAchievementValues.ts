@@ -67,6 +67,8 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     like: () => truthy(bar().postLiked ?? {}),
     listen: () => new Set(music.history.map(h => h.id)).size,
     playlist: () => music.playlists.length,
+    playlistcover: () => music.playlists.filter(p => p.cover).length,
+    splotsearch: tally('splotsearch'),
     splotsub: () => splot.subscribed ? 1 : 0,
     splotquit: () => splot.unsubscribeAttempts,
     etrc: () => etron.shares,

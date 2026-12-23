@@ -9805,6 +9805,31 @@ data:
     all:
       title: Ami de tout le monde (malheureusement)
       reward: Terminer toutes les séries de quêtes.
+    splot:
+      title: Écoute gratuite, ou presque
+      reward: Ondéjeune met ta playlist en boucle. Elle dit que ça l'aide à dormir. C'est un compliment.
+      outro: "Ondéjeune : « T'es abonné à vie, maintenant. Comme moi. On est une famille, avec des prélèvements. »"
+      steps:
+        '1':
+          title: Écouter un morceau sur Splotireichy
+          line: « J'ai une appli de musique sur l'ordi. Lance un truc. N'importe quoi, je juge que après. »
+          hint: 'Ordi du cybercafé › Splotireichy : lance un morceau.'
+        '2':
+          title: Retrouver un morceau avec la recherche
+          line: « Y a une barre de recherche. Ouais, c'est nouveau. Trouve un son avec, sans scroller comme un vieux. »
+          hint: 'Splotireichy : tape dans la recherche, puis lance un des morceaux trouvés.'
+        '3':
+          title: Créer une playlist avec une image
+          line: « Fais-moi une playlist. Avec une image, sinon c'est une liste de courses. »
+          hint: 'Splotireichy : nouvelle playlist, puis choisis son image.'
+        '4':
+          title: Passer à Premium
+          line: « Prends Premium. Y a une promo, moins trente pour cent. J'ai pas lu la suite, c'était long. »
+          hint: 'Splotireichy : abonne-toi à Premium.'
+        '5':
+          title: Essayer de se désabonner
+          line: « Alors en fait, j'ai lu la suite. Essaie de partir, pour voir. Pour moi. »
+          hint: 'Splotireichy › Profil : bouton « Se désabonner ».'
 layouts:
   NotFound:
     not-found: Page introuvable
