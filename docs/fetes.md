@@ -74,7 +74,7 @@ en combat sauvage, sauvegarde.
 - **Bonus** : `dollars: 1.5`.
 - **Quêtes** : 200 `wins` (normale) ; 20 `captures` (normale) ; 3 `jackpot` (rare) ; 3 `hatch` (rare).
 - **Coffre « Enveloppe rouge »** : boîte épique, extra 8 888 Schlagédollars.
-- **Décor** : lanternes plates, pétards au premier affichage.
+- **Décor** : lanternes plates, pétards au premier affichage. Le titre suit l'animal de l'année (`nameKey`).
 
 ## Saint-Valentin (`saint-valentin`)
 

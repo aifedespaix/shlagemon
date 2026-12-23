@@ -10912,6 +10912,24 @@ data:
         cadeaux: 'Unwrap the presents: open {n} boxes'
     nouvel-an-chinois:
       name: Lunar New Year
+      years:
+        rat: 'Lunar New Year: year of the Rat'
+        ox: 'Lunar New Year: year of the Ox'
+        tiger: 'Lunar New Year: year of the Tiger'
+        rabbit: 'Lunar New Year: year of the Rabbit'
+        dragon: 'Lunar New Year: year of the Dragon'
+        snake: 'Lunar New Year: year of the Snake'
+        horse: 'Lunar New Year: year of the Horse'
+        goat: 'Lunar New Year: year of the Goat'
+        monkey: 'Lunar New Year: year of the Monkey'
+        rooster: 'Lunar New Year: year of the Rooster'
+        dog: 'Lunar New Year: year of the Dog'
+        pig: 'Lunar New Year: year of the Pig'
+      quests:
+        petards: 'Firecracker war in the car park: win {n} fights'
+        porteurs: 'Recruit dragon carriers: catch {n} Shlagémons'
+        dragon: 'Rub the cardboard dragon for luck: hit {n} jackpots'
+        portee: "This year's litter: hatch {n} eggs"
     nouvel-an:
       name: New Year
     paques:
