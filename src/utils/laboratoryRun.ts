@@ -19,6 +19,23 @@ export const FRENZY_SECONDS = 6
 export const FRENZY_COOLDOWN_SECONDS = 40
 export const FRENZY_INTERVAL_MS = 90
 
+/**
+ * Au doigt, la rafale est plus lente, vise moins toute seule et paie moitié moins :
+ * sinon un pouce posé au milieu de l'écran suffisait à enchaîner les combats. La
+ * souris ne change pas.
+ */
+export const TOUCH_FRENZY_INTERVAL_MS = 150
+/** Rayon d'aide à la visée de la rafale tactile (coordonnées écran, hauteur = 2). */
+export const TOUCH_FRENZY_AIM_RADIUS = 0.16
+export const TOUCH_FRENZY_GAIN_FACTOR = 0.5
+
+/** Gain d'un tir selon le mode : la rafale tactile paie moitié moins. */
+export function frenzyShotReward(reward: number, input: { touch: boolean, frenzy: boolean }): number {
+  return input.touch && input.frenzy
+    ? Math.round(reward * TOUCH_FRENZY_GAIN_FACTOR)
+    : reward
+}
+
 /** Multiplicateur de Shlagpur selon la longueur du combo : ×1, ×2 (5), ×3 (10), ×4 (20), puis ×5 (35) jusqu'à ×10 (100). */
 export function comboMultiplier(combo: number): number {
   if (combo >= 100)

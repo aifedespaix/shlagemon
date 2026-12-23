@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asteroidReward, autoAsteroidReward, canBeginWave, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow, shouldHideCursor } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, frenzyShotReward, isAutoTarget, isTaurus, RELIC_WINDOW_CLOSED_MS, RELIC_WINDOW_OPEN_MS, relicWindow, shouldHideCursor } from '~/utils/laboratoryRun'
 
 const ready = { waveActive: false, encounterIdle: true, researchReady: true }
 
@@ -60,5 +60,13 @@ describe('curseur dans la zone de tir', () => {
     expect(shouldHideCursor({ pointerType: 'mouse', interactive: true, overControl: true })).toBe(false)
     expect(shouldHideCursor({ pointerType: 'touch', interactive: true, overControl: false })).toBe(false)
     expect(shouldHideCursor({ pointerType: 'mouse', interactive: false, overControl: false })).toBe(false)
+  })
+})
+
+describe('frenzyShotReward', () => {
+  it('halves the reward of a touch frenzy shot only', () => {
+    expect(frenzyShotReward(100, { touch: true, frenzy: true })).toBe(50)
+    expect(frenzyShotReward(100, { touch: true, frenzy: false })).toBe(100)
+    expect(frenzyShotReward(100, { touch: false, frenzy: true })).toBe(100)
   })
 })

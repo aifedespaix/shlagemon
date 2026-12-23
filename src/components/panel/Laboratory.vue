@@ -27,7 +27,7 @@ import { createDexShlagemon } from '~/utils/dexFactory'
 import { createFinalBossEnemy, finalBossDamageMultiplier, pickBossReplacement } from '~/utils/finalBoss'
 import { implantCritChance } from '~/utils/implants'
 import { WAVE_EXPEDITION_BOOST_MS } from '~/utils/laboratoryExpedition'
-import { asteroidReward, autoAsteroidReward, canBeginWave, FRENZY_COOLDOWN_SECONDS, FRENZY_INTERVAL_MS, FRENZY_SECONDS, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
+import { asteroidReward, autoAsteroidReward, canBeginWave, FRENZY_COOLDOWN_SECONDS, FRENZY_INTERVAL_MS, FRENZY_SECONDS, frenzyShotReward, PASSIVE_RESEARCH_INTERVAL_MS, relicWindow, researchGain, shouldHideCursor, TOUCH_FRENZY_AIM_RADIUS, TOUCH_FRENZY_INTERVAL_MS, WAVE_FAIL_KEEP_RATIO, waveTarget } from '~/utils/laboratoryRun'
 import { WEEKLY_TYPE_BONUS, weeklyType } from '~/utils/laboratoryWeekly'
 import { hasShiny } from '~/utils/shiny'
 import { makeUltra, SPACE_ULTRA_CHANCE } from '~/utils/ultra'
@@ -1259,10 +1259,12 @@ const { pause: pauseFrenzyFire, resume: resumeFrenzyFire } = useIntervalFn(() =>
   }
   frenzyLaunched.value = true
   const near = pointerKind.value === 'touch'
-    ? sceneHandle?.nearest(lastAimNdc.x, lastAimNdc.y, LOCK_RADIUS)
+    ? sceneHandle?.nearest(lastAimNdc.x, lastAimNdc.y, TOUCH_FRENZY_AIM_RADIUS)
     : null
   fireManualShot(near ? near.x : lastAimNdc.x, near ? near.y : lastAimNdc.y)
-}, FRENZY_INTERVAL_MS, { immediate: false })
+}, computed(() => pointerKind.value === 'touch'
+  ? TOUCH_FRENZY_INTERVAL_MS
+  : FRENZY_INTERVAL_MS), { immediate: false })
 resumeFrenzyFire()
 onBeforeUnmount(() => {
   pauseFrenzyFire()
@@ -1347,7 +1349,8 @@ function fireManualShot(ndcX: number, ndcY: number) {
     fireBonus(ndcX, ndcY)
     return
   }
-  audio.playLabSfx(frenzyActive.value
+  const frenzyShot = frenzyActive.value
+  audio.playLabSfx(frenzyShot
     ? 'labShotFrenzy'
     : 'labShot', { pan: ndcX * 0.6 })
   const result = sceneHandle.shoot(ndcX, ndcY)
@@ -1383,7 +1386,10 @@ function fireManualShot(ndcX: number, ndcY: number) {
     const multiplier = combo.registerKill()
     const base = laboratory.calculateShlagpurReward(kill.rewardMultiplier)
     laboratory.recordCombo(combo.combo.value)
-    const reward = asteroidReward(base, kill.type, multiplier)
+    const reward = frenzyShotReward(asteroidReward(base, kill.type, multiplier), {
+      touch: pointerKind.value === 'touch',
+      frenzy: frenzyShot,
+    })
     game.addShlagpur(weeklyBonusActive.value
       ? Math.round(reward * WEEKLY_TYPE_BONUS)
       : reward)
