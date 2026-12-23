@@ -11042,6 +11042,11 @@ data:
         bal: "Bal des pompiers : finir sur un brancard {n} fois à l'auberge"
     rentree:
       name: La rentrée
+      quests:
+        rattrapage: 'Cours de rattrapage : finir {n} entraînements au dojo'
+        svt: "Exposé de SVT : récupérer {n} œufs à l'élevage"
+        reveil: 'Réveil impossible : gagner {n} combats avant la sonnerie'
+        fournitures: 'Liste de fournitures : capturer {n} Shlagémons'
     saint-patrick:
       name: Saint-Patrick au comptoir
       quests:
