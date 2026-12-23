@@ -5,6 +5,12 @@ const quests = useQuests()
 const focus = useAchievementFocusStore()
 const tabs = ['quests', 'achievements'] as const
 const buttons = ref<HTMLButtonElement[]>([])
+const achievements = useAchievementsStore()
+/** Récompenses qui attendent dans chaque onglet. */
+const rewards = computed(() => ({
+  quests: quests.claimable.value.length,
+  achievements: achievements.claimableList.length,
+}))
 
 // Une notification qui vise un succès ouvre le bon onglet.
 watch(() => focus.pendingId, (id) => {
@@ -37,7 +43,9 @@ function move(step: number) {
         @keydown.right.prevent="move(1)"
       >
         {{ t(`components.quest.Panel.tabs.${tab}`) }}
-        <span v-if="tab === 'quests' && quests.claimable.value.length" class="ml-1 inline-block min-w-4 rounded-full bg-rose-600 px-1 text-[10px] text-white">{{ quests.claimable.value.length }}</span>
+        <UiBadge v-if="rewards[tab]" color="primary" size="xs" inline class="ml-1">
+          {{ rewards[tab] > 99 ? '99+' : rewards[tab] }}
+        </UiBadge>
       </button>
     </div>
     <div class="min-h-0 flex-1" role="tabpanel">

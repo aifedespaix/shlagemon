@@ -19,9 +19,9 @@ import './stage.css'
  * carte, l'arrivée des fascistes, la contagion, le nom, le soulèvement, la fête,
  * puis Merdant qui part se reposer.
  *
- * Elle ne se passe pas : le bouton « Passer » fuit puis abandonne. Seuls le
- * soulèvement et le bouton final attendent un geste. Elle n'est validée qu'à la
- * fin, donc un rechargement la rejoue depuis le début.
+ * Le bouton « passer » (icône en haut à droite) pose d'abord la question, image
+ * et son figés. Seuls le soulèvement et le bouton final attendent un geste. Elle
+ * n'est validée qu'à la fin, donc un rechargement la rejoue depuis le début.
  *
  * Chaque scène (dossier `scene/`) se met en scène elle-même, en temps de musique,
  * avec les outils de `useAnomalyScene`.
@@ -52,16 +52,8 @@ const SCENES = [
   { id: 'party', component: SceneParty },
   { id: 'merdant', component: SceneMerdant },
 ] as const
-/** Scènes où rien ne doit distraire du geste ou de l'image. */
-const QUIET = [
-  'capture',
-  'uprising',
-  'party',
-  'merdant',
-]
 const CREW_SIZE = 34
 
-const root = ref<HTMLElement | null>(null)
 const index = ref(0)
 const scene = computed(() => SCENES[index.value])
 const shaking = ref(false)
@@ -125,14 +117,33 @@ function next() {
     return
   score.cut()
   flash.value = null
-  resetSkip()
   index.value++
 }
 
 /** Peut-on enchaîner sur un combat de zone sans rien casser en cours ? */
 const canFight = computed(() => !props.replay && !['arena', 'trainerBattle', 'miniGame'].includes(panel.current))
 
+/** « Passer la cinématique ? » : on ne la voit qu'une fois, un doigt ne suffit pas. */
+const asking = ref(false)
+const stay = ref<HTMLButtonElement | null>(null)
+const leave = ref<HTMLButtonElement | null>(null)
+const skipButton = ref<HTMLButtonElement | null>(null)
+function ask() {
+  asking.value = true
+  void nextTick(() => stay.value?.focus())
+}
+function resume() {
+  asking.value = false
+  void nextTick(() => skipButton.value?.focus({ preventScroll: true }))
+}
+
+/** L'image et le son se figent ensemble, pour repartir au même temps. */
+const visibility = useDocumentVisibility()
+const paused = computed(() => asking.value || visibility.value === 'hidden')
+watch(paused, on => score.hold(on), { flush: 'sync' })
+
 provideAnomalyStage({
+  paused,
   score,
   reduced,
   landscape,
@@ -148,32 +159,6 @@ provideAnomalyStage({
   finish,
   canFight,
 })
-
-/* Le bouton « Passer » attrape la fièvre : il fuit, s'énerve, puis abandonne. */
-const tries = ref(0)
-const skipPosition = ref<Record<string, string>>({})
-const showSkip = computed(() => !props.replay && !QUIET.includes(scene.value.id))
-function resetSkip() {
-  tries.value = 0
-  skipPosition.value = {}
-}
-function dodge(e: Event) {
-  e.preventDefault()
-  if (tries.value >= 5 || !root.value)
-    return
-  tries.value++
-  const button = e.currentTarget as HTMLElement
-  const w = Math.max(0, root.value.clientWidth - 260)
-  const h = Math.max(0, root.value.clientHeight - 140)
-  button.blur()
-  skipPosition.value = {
-    right: 'auto',
-    bottom: 'auto',
-    left: `${10 + Math.random() * w}px`,
-    top: `${60 + Math.random() * h}px`,
-  }
-  score.tone(50 + tries.value * 5, 0.2, { vol: 0.15, cutoff: 900 })
-}
 
 function close() {
   score.stop(2)
@@ -196,20 +181,38 @@ function finish() {
     panel.showBattle()
 }
 
-// Geste / bouton « retour » : ne ferme que la revue.
-useBackLayer(close, () => !!props.replay)
+/** « Retour » : ferme la revue, sinon pose la question (ou y répond « je reste »). */
+function back() {
+  if (props.replay)
+    close()
+  else if (asking.value)
+    resume()
+  else
+    ask()
+}
+useBackLayer(back)
 
-/** La cinématique ne se passe pas : on avale les touches, sauf sur ses boutons. */
+/** On avale les touches, sauf sur les boutons de la cinématique. */
 function onKey(e: KeyboardEvent) {
-  if (props.replay && e.key === 'Escape') {
+  if (e.key === 'Escape') {
     e.preventDefault()
     e.stopImmediatePropagation()
-    close()
+    if (!e.repeat)
+      back()
+    return
+  }
+  // La question garde le clavier : on passe d'un bouton à l'autre.
+  if (asking.value && e.key === 'Tab') {
+    e.preventDefault()
+    const other = document.activeElement === stay.value
+      ? leave
+      : stay
+    other.value?.focus()
     return
   }
   if (e.target instanceof HTMLButtonElement)
     return
-  if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')
+  if (e.key === ' ' || e.key === 'Enter')
     e.preventDefault()
 }
 
@@ -250,40 +253,47 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <div
-      ref="root"
       class="anomaly-stage"
-      :class="{ shaking }"
+      :class="{ shaking, 'is-paused': paused }"
       role="dialog"
       aria-modal="true"
       :aria-label="t('components.anomaly.Reveal.aria')"
       :data-scene="scene.id"
+      @pointerdown="score.wake"
     >
       <component :is="scene.component" :key="scene.id" />
 
       <i v-if="flash" :key="flash.id" class="flash" :style="{ background: flash.color }" />
       <i v-if="pulses" :key="`p${pulses}`" class="flash halo" />
 
-      <button
-        v-if="showSkip"
-        type="button"
-        class="corner skip"
-        :class="{ mad: tries > 0 && tries < 5 }"
-        :style="skipPosition"
-        @pointerdown="dodge"
-        @keydown.enter="dodge"
-        @keydown.space="dodge"
-      >
-        {{ t(`components.anomaly.Reveal.skip.s${tries}`) }}
-      </button>
       <template v-if="replay">
-        <button type="button" class="corner quit" @click="close">
+        <button type="button" class="corner left" :aria-label="t('components.anomaly.Reveal.quit')" :title="t('components.anomaly.Reveal.quit')" @click="close">
           <span class="i-carbon-close" aria-hidden="true" />
-          {{ t('components.anomaly.Reveal.quit') }}
         </button>
-        <button v-if="index < SCENES.length - 1" type="button" class="corner jump" @click="next">
-          {{ t('components.anomaly.Reveal.next') }}
+        <button v-if="index < SCENES.length - 1" type="button" class="corner right jump" :aria-label="t('components.anomaly.Reveal.next')" :title="t('components.anomaly.Reveal.next')" @click="next">
+          <span class="i-carbon-skip-forward-filled" aria-hidden="true" />
         </button>
       </template>
+      <button v-else ref="skipButton" type="button" class="corner right skip" :aria-label="t('components.anomaly.Reveal.skip.button')" :title="t('components.anomaly.Reveal.skip.button')" @click="ask">
+        <span class="i-carbon-skip-forward-filled" aria-hidden="true" />
+      </button>
+
+      <div v-if="asking" class="ask" role="alertdialog" aria-modal="true" aria-labelledby="anomaly-ask" aria-describedby="anomaly-ask-why" @click.self="resume">
+        <div class="card">
+          <p id="anomaly-ask" class="question">
+            {{ t('components.anomaly.Reveal.skip.question') }}
+          </p>
+          <p id="anomaly-ask-why">
+            {{ t('components.anomaly.Reveal.skip.why') }}
+          </p>
+          <button ref="stay" type="button" class="answer stay" @click="resume">
+            {{ t('components.anomaly.Reveal.skip.stay') }}
+          </button>
+          <button ref="leave" type="button" class="answer" @click="finish">
+            {{ t('components.anomaly.Reveal.skip.leave') }}
+          </button>
+        </div>
+      </div>
     </div>
   </Teleport>
 </template>
@@ -302,41 +312,68 @@ onBeforeUnmount(() => {
 }
 .corner {
   position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
   z-index: 300;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--ink);
-  border-radius: 99px;
+  border-radius: 50%;
   background: #000;
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+.left {
+  left: calc(10px + env(safe-area-inset-left));
+}
+.right {
+  right: calc(10px + env(safe-area-inset-right));
+}
+.corner:focus-visible,
+.answer:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.ask {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.78);
+}
+.card {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 360px);
+  padding: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--night);
+  text-align: center;
+  line-height: 1.4;
+}
+.question {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.answer {
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: none;
   color: var(--ink);
   font-weight: 700;
   cursor: pointer;
 }
-.corner:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
-}
-.skip {
-  right: 3cqmin;
-  bottom: calc(9cqmin + env(safe-area-inset-bottom));
-  transition:
-    left 0.2s,
-    top 0.2s;
-}
-.skip.mad {
-  background: var(--violet);
-  animation: anomaly-shake 0.3s infinite;
-}
-.quit {
-  top: calc(12px + env(safe-area-inset-top));
-  left: 12px;
-}
-.jump {
-  top: calc(12px + env(safe-area-inset-top));
-  right: 12px;
+.stay {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #111;
 }
 @keyframes flash {
   from {

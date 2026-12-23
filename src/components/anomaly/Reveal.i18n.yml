@@ -3,7 +3,7 @@ fr:
   firstFight: Premier combat ▸
   go: Compris
   quit: Fermer
-  next: Scène suivante ▸
+  next: Scène suivante
   whoMerdant: Professeur Merdant
   capture:
     dex: Shlagédex
@@ -121,18 +121,17 @@ fr:
     rest: Repose-toi bien, Professeur.
     badge: ANOMALIE ACTIVE
   skip:
-    s0: Passer ▸▸
-    s1: Non.
-    s2: NON.
-    s3: C'EST UN COMPLOT
-    s4: ON NE PEUT PLUS RIEN PASSER
-    s5: bon, d'accord, je boude
+    button: Passer la cinématique
+    question: Passer la cinématique ?
+    why: Merdant a répété toute la nuit. Tu pourras la revoir avec le bouton virus, en haut du jeu.
+    stay: Continuer à regarder
+    leave: Passer
 en:
   aria: Anomaly cinematic
   firstFight: First fight ▸
   go: Got it
   quit: Close
-  next: Next scene ▸
+  next: Next scene
   whoMerdant: Professor Merdant
   capture:
     dex: Shlagedex
@@ -250,9 +249,8 @@ en:
     rest: Rest well, Professor.
     badge: ANOMALY ACTIVE
   skip:
-    s0: Skip ▸▸
-    s1: No.
-    s2: NO.
-    s3: IT'S A CONSPIRACY
-    s4: YOU CAN'T SKIP ANYTHING ANYMORE
-    s5: fine, I'm sulking
+    button: Skip the cinematic
+    question: Skip the cinematic?
+    why: Merdant rehearsed all night. You can watch it again with the virus button at the top of the game.
+    stay: Keep watching
+    leave: Skip
