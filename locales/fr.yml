@@ -2467,6 +2467,15 @@ components:
         off: Désactiver les gestes
       later: Pas maintenant
       never: Non merci
+    ApkUpdateRow:
+      label: Appli Android, version {version}
+      idle: Vérifie si une nouvelle version est disponible.
+      checking: Vérification…
+      upToDate: Tu es à jour.
+      available: La version {version} est disponible.
+      error: Impossible de vérifier pour le moment.
+      download: Télécharger
+      check: Vérifier
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet
@@ -5776,6 +5785,21 @@ components:
       lvl: niv. {n}
       forgotten: Les oubliés
       forgottenNote: '{n} sans un combat'
+  apk:
+    HomeButton:
+      download: Télécharger l'appli Android
+      title: Appli Android
+      update: Mettre à jour l'appli
+      updateHelp: Une nouvelle version est disponible. Télécharge-la puis ouvre le fichier, elle remplace l'ancienne et ta partie est conservée.
+      intro: Une vraie appli, sans Play Store, qui marche hors ligne. Pour Android uniquement.
+      stepSave: L'appli ne voit pas la partie du navigateur. Copie d'abord ta sauvegarde.
+      copy: Copier ma sauvegarde
+      copied: Sauvegarde copiée
+      stepDownload: Télécharge le fichier avec le bouton ci-dessous.
+      stepInstall: Ouvre-le. Si Android le demande, autorise ton navigateur à installer des applis.
+      stepImport: Dans l'appli, ouvre Paramètres, puis Données, « Coller un code » et charge ta sauvegarde.
+      file: Télécharger l'APK
+      size: ({size} Mo)
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

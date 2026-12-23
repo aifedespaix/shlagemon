@@ -198,6 +198,7 @@ declare global {
   const useAnomalyScene: typeof import('./composables/useAnomalyStage').useAnomalyScene
   const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
+  const useApkRelease: typeof import('./composables/useApkRelease').useApkRelease
   const useAppStore: typeof import('./stores/app').useAppStore
   const useArenaStore: typeof import('./stores/arena').useArenaStore
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
@@ -588,6 +589,9 @@ declare global {
   // @ts-ignore
   export type { CrewMember, AnomalyStage } from './composables/useAnomalyStage'
   import('./composables/useAnomalyStage')
+  // @ts-ignore
+  export type { ApkCheckStatus } from './composables/useApkRelease'
+  import('./composables/useApkRelease')
   // @ts-ignore
   export type { BattleCoreOptions } from './composables/useBattleCore'
   import('./composables/useBattleCore')
@@ -982,6 +986,7 @@ declare module 'vue' {
     readonly useAnomalyScene: UnwrapRef<typeof import('./composables/useAnomalyStage')['useAnomalyScene']>
     readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
+    readonly useApkRelease: UnwrapRef<typeof import('./composables/useApkRelease')['useApkRelease']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
     readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>

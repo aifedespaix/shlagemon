@@ -2460,6 +2460,15 @@ components:
         off: Turn gestures off
       later: Not now
       never: No thanks
+    ApkUpdateRow:
+      label: Android app, version {version}
+      idle: Check whether a new version is available.
+      checking: Checking…
+      upToDate: You are up to date.
+      available: Version {version} is available.
+      error: Could not check right now.
+      download: Download
+      check: Check
   shlagemon:
     Detail:
       equipItemTitle: Equip an item
@@ -5769,6 +5778,21 @@ components:
       lvl: lv. {n}
       forgotten: The forgotten ones
       forgottenNote: '{n} never fought'
+  apk:
+    HomeButton:
+      download: Download the Android app
+      title: Android app
+      update: Update the app
+      updateHelp: A new version is available. Download it and open the file, it replaces the old one and your game is kept.
+      intro: A real app, no Play Store, that works offline. Android only.
+      stepSave: The app cannot see the game saved in your browser. Copy your save first.
+      copy: Copy my save
+      copied: Save copied
+      stepDownload: Download the file with the button below.
+      stepInstall: Open it. If Android asks, allow your browser to install apps.
+      stepImport: In the app, open Settings, then Data, "Paste a code" and load your save.
+      file: Download the APK
+      size: ({size} MB)
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'

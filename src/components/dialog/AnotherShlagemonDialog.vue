@@ -9,7 +9,7 @@ const dex = useShlagedexStore()
 const mon = pikachiant
 
 function imageUrl(id: string) {
-  return `/shlagemons/${id}/${id}.png`
+  return `/shlagemons/${id}/${id}.webp`
 }
 
 const dialogTree = computed<DialogNode[]>(() => [

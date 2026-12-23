@@ -1,0 +1,70 @@
+# Construit l'APK Android. Avec la clé de signature (secrets ANDROID_KEYSTORE_*),
+# elle est publiée dans les « releases » ; sans elle, on vérifie seulement que le build passe.
+name: APK Android
+
+on:
+  # À la demande (onglet Actions), chaque lundi, et quand la partie native change.
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/android.yml
+      - capacitor.config.ts
+      - native/**
+      - scripts/apk/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-android
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      APK_VERSION: ${{ github.run_number }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:apk
+      - name: Clé de signature
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shlagemon.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/shlagemon.keystore" >> "$GITHUB_ENV"
+      - name: Build de l'APK
+        working-directory: native/android
+        run: |
+          task=assembleDebug
+          if [ -n "$ANDROID_KEYSTORE_PATH" ]; then task=assembleRelease; fi
+          ./gradlew "$task" --no-daemon
+          cp app/build/outputs/apk/*/*.apk "$GITHUB_WORKSPACE/shlagemon.apk"
+          ls -lh "$GITHUB_WORKSPACE/shlagemon.apk"
+      - name: Publication
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-v$APK_VERSION" shlagemon.apk --latest \
+            --title "Appli Android 1.$APK_VERSION" \
+            --notes "Télécharge shlagemon.apk puis ouvre-le sur ton téléphone Android."
+      - name: APK d'essai (non publiée)
+        if: env.ANDROID_KEYSTORE_BASE64 == ''
+        run: echo "::warning::Secrets ANDROID_KEYSTORE_* absents, aucune APK publiée."

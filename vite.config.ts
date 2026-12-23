@@ -28,9 +28,14 @@ function getAllLocalizedPaths(): string[] {
   ]
 }
 
+/** Build destiné à l'APK Android (`pnpm build:apk`) : sans service worker. */
+const isNativeApp = process.env.NATIVE_APP === '1'
+
 export default defineConfig({
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    __NATIVE_APP__: JSON.stringify(isNativeApp),
+    __APK_VERSION__: JSON.stringify(Number(process.env.APK_VERSION) || 0),
   },
   resolve: {
     alias: {
@@ -111,6 +116,8 @@ export default defineConfig({
     }),
 
     VitePWA({
+      // Dans l'appli, les fichiers sont déjà sur le téléphone et les mises à jour passent par une nouvelle APK.
+      disable: isNativeApp,
       registerType: 'prompt',
       includeAssets: ['favicon.png'],
 

@@ -1,0 +1,18 @@
+fr:
+  label: 'Appli Android, version {version}'
+  idle: Vérifie si une nouvelle version est disponible.
+  checking: Vérification…
+  upToDate: Tu es à jour.
+  available: 'La version {version} est disponible.'
+  error: Impossible de vérifier pour le moment.
+  download: Télécharger
+  check: Vérifier
+en:
+  label: 'Android app, version {version}'
+  idle: Check whether a new version is available.
+  checking: Checking…
+  upToDate: You are up to date.
+  available: 'Version {version} is available.'
+  error: Could not check right now.
+  download: Download
+  check: Check
