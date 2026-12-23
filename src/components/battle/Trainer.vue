@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type'
 import type { DialogNode } from '~/type/dialog'
 import type { LootTierId } from '~/type/lootbox'
+import { tierceTicket } from '~/data/items/wearables/tierceTicket'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
@@ -10,6 +11,7 @@ import { shlagpurForTrainer } from '~/utils/anomalyReward'
 import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
 import { isFachHour } from '~/utils/fachHour'
 import { formatCompact } from '~/utils/formatCompact'
+import { tierceFactor } from '~/utils/oddItems'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
 import KingPotionButton from './KingPotionButton.vue'
@@ -414,7 +416,7 @@ function finish(openBoxes = false) {
   if (result.value === 'win') {
     useQuestsStore().trackDaily({ kind: 'trainer' })
     if (trainer.value?.reward)
-      game.addShlagidiamond(trainer.value.reward)
+      payTrainer(trainer.value.reward)
     if (trainer.value?.id.startsWith('king-')) {
       progress.defeatKing(zone.current.id)
       notifyAchievement({ type: 'king-defeated' })
@@ -435,6 +437,24 @@ function finish(openBoxes = false) {
 
 function cancelFight() {
   panel.showBattle()
+}
+
+/** Butin du dresseur ; le Ticket de tiercé le double ou le fait disparaître. */
+function payTrainer(reward: number) {
+  if (dex.activeShlagemon?.heldItemId !== tierceTicket.id) {
+    game.addShlagidiamond(reward)
+    return
+  }
+  const amount = reward * tierceFactor(Math.random())
+  if (amount) {
+    game.addShlagidiamond(amount)
+    toast.success(t('components.battle.Trainer.tierceWon', {
+      amount: fmt(amount),
+    }), { category: 'money' })
+  }
+  else {
+    toast.warning(t('components.battle.Trainer.tierceLost'), { category: 'money' })
+  }
 }
 
 /** Refus avant le combat. */

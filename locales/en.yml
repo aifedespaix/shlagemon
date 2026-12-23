@@ -246,6 +246,7 @@ components:
       motion:
         throw: Throw!
         hit: Hit!
+      assist: Backup!
     Shlagemon:
       ownedTooltip: You already own this Shlagemon
       ownedRarity100Tooltip: You own this Shlagemon at rarity 100
@@ -273,6 +274,8 @@ components:
       ambushFlee: Run away
       ambushReward: +{n} Pure Schlags torn from the core.
       trainerPur: +{n} Pure Schlags
+      tierceWon: 'Winning slip: {amount} Shlagidiamonds!'
+      tierceLost: 'Losing slip: the trainer keeps everything.'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -1100,6 +1103,26 @@ components:
       replaced: '{to} will put “{item}” back in the bag.'
       confirm: Shake down
       cancel: Forget it
+    WorkbenchModal:
+      title: The Workbench
+      open: The Workbench
+      intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+      slot: Empty slot
+      try: Tinker
+      recipes: Recipes
+      craft: Craft
+      done: Done
+      noPotion: No potion to tinker with.
+      crafted: 'Crafted: {item}!'
+      owned: 'You already have it: {item}.'
+      short: 'Recipe found: {item}. You need {n} potions per slot.'
+      mush: It smokes, it stinks, it is ruined.
+      empty: You are short of potions.
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
   layout:
     VillageExit:
       label: Village
@@ -6406,6 +6429,34 @@ data:
         name: Space Croak
         description: Captures the Shlagemons you choose on its own.
         details: 'Key item: it does not need to be worn. While active, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set it with the button at the top of the screen.'
+      binLid:
+        name: Bin lid
+        description: Defense +30%. Smells strong.
+        details: Cobbled together at the Workbench. Official shield of Tuesday protests.
+      fetishSock:
+        name: Lucky sock
+        description: The more tired the holder, the harder it hits.
+        details: 'Up to +50% damage with a full fatigue gauge. Do not wash: it breaks the spell.'
+      merdantSatchel:
+        name: Merdant's satchel
+        description: XP +40%. Full of odd index cards.
+        details: Cobbled together at the Workbench. At the bottom, half-erased lists of names.
+      nailBat:
+        name: Nail paddle
+        description: Attack +25%. Home-made.
+        details: Cobbled together at the Workbench. No safety standard has ever looked it in the eye.
+      pastisDrip:
+        name: Pastis drip
+        description: Vitality +30%. Advised against by everyone.
+        details: Cobbled together at the Workbench. One bag, one tube, a lot of trust.
+      tierceTicket:
+        name: Betting slip
+        description: Trainer loot doubled… or nothing.
+        details: After each beaten trainer, half the time the Shlagidiamonds are doubled, half the time you leave empty-handed.
+      walkieTalkie:
+        name: Walkie-talkie
+        description: A mate called for backup strikes now and then.
+        details: One attack in five, a second Shlagémon shows up and adds 60% of the hit.
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.
@@ -11502,6 +11553,13 @@ stores:
         '14':
           t: Open secret
           d: Open all 14 files left behind.
+      craft:
+        '1':
+          t: Sunday tinkerer
+          d: Craft an item at the Workbench.
+        '4':
+          t: Back-room workshop
+          d: Craft 4 items at the Workbench.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!

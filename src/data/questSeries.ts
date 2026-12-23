@@ -1,4 +1,7 @@
 import type { QuestTarget } from '~/type/quest'
+import { fetishSock } from './items/wearables/fetishSock'
+import { tierceTicket } from './items/wearables/tierceTicket'
+import { walkieTalkie } from './items/wearables/walkieTalkie'
 
 /**
  * Séries de quêtes : un personnage, ses étapes dans l'ordre, ses dialogues
@@ -23,6 +26,8 @@ export interface QuestSeries {
   steps: SeriesStep[]
   /** Quête cachée : elle n'apparaît qu'une fois sa première étape remplie par hasard. */
   secret?: boolean
+  /** Objet unique remis avec la dernière étape. */
+  prize?: string
 }
 
 function series(id: string, giver: string, level: number, steps: [string, number, QuestTarget?][], icon?: string): QuestSeries {
@@ -47,7 +52,14 @@ function secret(...args: Parameters<typeof series>): QuestSeries {
   }
 }
 
-export const questSeries: QuestSeries[] = [
+/** Qui donne quoi à la fin. */
+const prizes: Record<string, string> = {
+  sachatte: walkieTalkie.id,
+  dodo: fetishSock.id,
+  flambeur: tierceTicket.id,
+}
+
+const allSeries: QuestSeries[] = [
   series('caillou', 'caillou', 10, [
     [
       'king:bois-de-bouffon',
@@ -433,3 +445,5 @@ export const questSeries: QuestSeries[] = [
     ],
   ], 'i-carbon-trash-can'),
 ]
+
+export const questSeries: QuestSeries[] = allSeries.map(s => ({ ...s, prize: prizes[s.id] }))

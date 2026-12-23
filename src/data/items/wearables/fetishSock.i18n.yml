@@ -1,0 +1,8 @@
+en:
+  name: Lucky sock
+  description: 'The more tired the holder, the harder it hits.'
+  details: 'Up to +50% damage with a full fatigue gauge. Do not wash: it breaks the spell.'
+fr:
+  name: Chaussette fétiche
+  description: 'Plus le porteur est fatigué, plus il tape.'
+  details: 'Jusqu''à +50 % de dégâts quand la jauge de fatigue est pleine. Ne pas laver : ça annule tout.'

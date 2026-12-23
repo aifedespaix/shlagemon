@@ -250,6 +250,7 @@ components:
       motion:
         throw: Lancer !
         hit: Tape !
+      assist: Renfort !
     Shlagemon:
       ownedTooltip: Vous possédez déjà ce Shlagémon
       ownedRarity100Tooltip: Vous possédez ce Shlagémon en rareté 100
@@ -277,6 +278,8 @@ components:
       ambushFlee: Fuir
       ambushReward: +{n} Schlags purs arrachés au noyau.
       trainerPur: +{n} Schlags purs
+      tierceWon: 'Tiercé gagnant : {amount} Shlagidiamants !'
+      tierceLost: 'Tiercé perdu : le dresseur garde tout.'
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -1107,6 +1110,26 @@ components:
       replaced: '{to} rangera « {item} » dans le sac.'
       confirm: Racketter
       cancel: Laisse tomber
+    WorkbenchModal:
+      title: L'Établi
+      open: L'Établi
+      intro: 'Pose trois potions et vois ce qui sort. Raté : une de chaque est perdue. Réussi : la recette coûte {n} potions par emplacement.'
+      slot: Emplacement vide
+      try: Bricoler
+      recipes: Recettes
+      craft: Fabriquer
+      done: Fait
+      noPotion: Aucune potion à bricoler.
+      crafted: 'Fabriqué : {item} !'
+      owned: 'Tu as déjà ça : {item}.'
+      short: 'Recette trouvée : {item}. Il faut {n} potions par emplacement.'
+      mush: Ça fume, ça pue, c’est fichu.
+      empty: Il te manque des potions.
+      hints:
+        nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+        bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
+        pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
+        merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
   layout:
     VillageExit:
       label: Village
@@ -6413,6 +6436,34 @@ data:
         name: Croa de l'espace
         description: Capture seul les Shlagémons que tu choisis.
         details: "Objet clé : il n'a pas besoin d'être porté. Tant qu'il est actif, il laisse l'ennemi qui correspond à ses filtres à 1 PV puis lance les balles du sac jusqu'à la capture. Se règle avec le bouton en haut de l'écran."
+      binLid:
+        name: Couvercle de poubelle
+        description: Défense +30 %. Sent fort.
+        details: Bricolé à l'Établi. Bouclier officiel des manifestations du mardi.
+      fetishSock:
+        name: Chaussette fétiche
+        description: Plus le porteur est fatigué, plus il tape.
+        details: "Jusqu'à +50 % de dégâts quand la jauge de fatigue est pleine. Ne pas laver : ça annule tout."
+      merdantSatchel:
+        name: Cartable de Merdant
+        description: XP +40 %. Plein de fiches bizarres.
+        details: Bricolé à l'Établi. Au fond, des listes de noms à moitié effacées.
+      nailBat:
+        name: Battoir à clous
+        description: Attaque +25 %. Fait maison.
+        details: Bricolé à l'Établi. Aucune norme européenne ne l'a regardé en face.
+      pastisDrip:
+        name: Perfusion de pastis
+        description: Vitalité +30 %. Déconseillé par tout le monde.
+        details: Bricolé à l'Établi. Une poche, un tuyau, beaucoup de confiance.
+      tierceTicket:
+        name: Ticket de tiercé
+        description: Butin de dresseur doublé… ou nul.
+        details: Après chaque dresseur battu, une fois sur deux les Shlagidiamants sont doublés, une fois sur deux tu repars les poches vides.
+      walkieTalkie:
+        name: Talkie-walkie
+        description: Un copain appelé en renfort frappe de temps en temps.
+        details: Une attaque sur cinq, un deuxième Shlagémon arrive et ajoute 60 % des dégâts du coup.
     defensePotion:
       name: Potion de Défense
       description: Augmente temporairement la défense.
@@ -11502,6 +11553,13 @@ stores:
         '14':
           t: Secret de polichinelle
           d: Ouvrir les 14 fichiers oubliés.
+      craft:
+        '1':
+          t: Bricoleur du dimanche
+          d: Fabriquer un objet à l'Établi.
+        '4':
+          t: Atelier clandestin
+          d: Fabriquer 4 objets à l'Établi.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

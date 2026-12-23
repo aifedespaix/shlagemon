@@ -1,0 +1,40 @@
+en:
+  title: The Workbench
+  open: The Workbench
+  intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+  slot: Empty slot
+  try: Tinker
+  recipes: Recipes
+  craft: Craft
+  done: Done
+  noPotion: No potion to tinker with.
+  crafted: 'Crafted: {item}!'
+  owned: 'You already have it: {item}.'
+  short: 'Recipe found: {item}. You need {n} potions per slot.'
+  mush: 'It smokes, it stinks, it is ruined.'
+  empty: You are short of potions.
+  hints:
+    nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+    bin-lid: 'Protect yourself twice, plus something to catch with.'
+    pastis-drip: 'Plenty of health, a bit of experience. Super grade.'
+    merdant-satchel: 'Learn, catch, protect. All hyper.'
+fr:
+  title: 'L''Établi'
+  open: 'L''Établi'
+  intro: 'Pose trois potions et vois ce qui sort. Raté : une de chaque est perdue. Réussi : la recette coûte {n} potions par emplacement.'
+  slot: Emplacement vide
+  try: Bricoler
+  recipes: Recettes
+  craft: Fabriquer
+  done: Fait
+  noPotion: Aucune potion à bricoler.
+  crafted: 'Fabriqué : {item} !'
+  owned: 'Tu as déjà ça : {item}.'
+  short: 'Recette trouvée : {item}. Il faut {n} potions par emplacement.'
+  mush: 'Ça fume, ça pue, c’est fichu.'
+  empty: Il te manque des potions.
+  hints:
+    nail-bat: 'Pour taper : deux fois la même rage (version super), et de quoi tenir debout.'
+    bin-lid: 'Se protéger deux fois, et de quoi attraper quelque chose.'
+    pastis-drip: 'Beaucoup de santé, un peu d’expérience. Version super.'
+    merdant-satchel: 'Apprendre, capturer, se protéger. Le tout en hyper.'

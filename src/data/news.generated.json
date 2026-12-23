@@ -1,5 +1,14 @@
 [
   {
+    "hash": "b5f134f8",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Son obligatoire pendant la vidéo",
+      "text": "Mixage refait scène par scène."
+    }
+  },
+  {
     "hash": "50eedb32",
     "date": "2026-12-23",
     "kind": "fix",
@@ -663,14 +672,6 @@
     "kind": "feat",
     "fr": {
       "title": "Nouvelle cinématique du Fâchisme (musique calée, carte, réseaux, poing à lever, premier combat)"
-    }
-  },
-  {
-    "hash": "a2ea5da1",
-    "date": "2026-12-22",
-    "kind": "feat",
-    "fr": {
-      "title": "10e lancer de Master assuré sur le même ennemi (garantie anti-malchance)"
     }
   }
 ]
