@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { notifyAchievement } from '~/stores/achievements'
 
 /** Which of the two replies the player picked. */
 export type ShlinderReply = 'a' | 'b'
@@ -15,9 +16,11 @@ export const useShlinderStore = defineStore('shlinder', () => {
   function like(id: string, at = Date.now()) {
     matches.value[id] ??= at
     delete passed.value[id]
+    notifyAchievement({ type: 'tally', key: 'shlinder' })
   }
   function pass(id: string) {
     passed.value[id] = true
+    notifyAchievement({ type: 'tally', key: 'shlinder' })
   }
   function reply(id: string, choice: ShlinderReply) {
     if (matches.value[id])
