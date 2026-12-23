@@ -158,6 +158,7 @@ declare module 'vue' {
     EmmosuceWantedNote: typeof import('./components/emmosuce/WantedNote.vue')['default']
     FactoryImplantCard: typeof import('./components/factory/ImplantCard.vue')['default']
     FestivalCard: typeof import('./components/festival/Card.vue')['default']
+    FestivalDecorNouvelAn: typeof import('./components/festival/decor/NouvelAn.vue')['default']
     FestivalDecorNoel: typeof import('./components/festival/decor/Noel.vue')['default']
     FestivalDecorNouvelAnChinois: typeof import('./components/festival/decor/NouvelAnChinois.vue')['default']
     FestivalDecorSaintPatrick: typeof import('./components/festival/decor/SaintPatrick.vue')['default']

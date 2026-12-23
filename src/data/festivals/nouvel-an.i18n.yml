@@ -1,4 +1,16 @@
 fr:
   name: Nouvel An
+  quests:
+    sport: 'Résolution sport : {n} victoires'
+    outing: 'Résolution sortir : {n} captures'
+    sleep: 'Résolution dormir : {n} siestes à l''auberge'
+    settle: 'Résolution se ranger : {n} passage au dojo'
+    gifts: 'Étrennes : ouvre {n} boîtes'
 en:
   name: New Year
+  quests:
+    sport: 'Resolution, work out: win {n} fights'
+    outing: 'Resolution, go out: catch {n} Shlagémon'
+    sleep: 'Resolution, sleep: take {n} naps at the inn'
+    settle: 'Resolution, settle down: {n} visit to the dojo'
+    gifts: 'New Year gifts: open {n} boxes'
