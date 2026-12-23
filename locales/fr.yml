@@ -10628,7 +10628,13 @@ data:
     halloween:
       name: Halloween
     noel:
-      name: Noël
+      name: Noël à la cité
+      quests:
+        courses: 'Courses du réveillon : gagner {n} combats'
+        liste: 'Liste au Père Noël : capturer {n} Shlagémons'
+        dinde: 'Dinde au four : faire éclore {n} œufs'
+        sieste: "Sieste après la bûche : dormir {n} fois à l'auberge"
+        cadeaux: 'Ouvrir les cadeaux : ouvrir {n} boîtes'
     nouvel-an-chinois:
       name: Nouvel An chinois
     nouvel-an:
