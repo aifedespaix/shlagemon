@@ -1,0 +1,4 @@
+fr:
+  label: 'Changer de ball. En main : {ball}, {n} en réserve'
+en:
+  label: 'Change ball. In hand: {ball}, {n} in stock'

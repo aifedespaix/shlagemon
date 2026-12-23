@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { isBallId } from '~/utils/ball'
 
 /**
  * « Racheter des balls » : mène à la bonne boutique. Au-delà du niveau 150 il
@@ -17,6 +18,8 @@ export const useBallShopStore = defineStore('ballShop', () => {
   const travel = useZoneTravelStore()
   const laboratory = useLaboratoryStore()
   const shortcut = useKingShortcutStore()
+  const mobile = useMobileTabStore()
+  const shopFilter = useShopFilterStore()
   const croa = useSpaceCroaStore()
   const dex = useShlagedexStore()
   const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
@@ -47,6 +50,8 @@ export const useBallShopStore = defineStore('ballShop', () => {
         labStoreRequested.value = true
     }
     else if (what === 'village') {
+      // La boutique s'ouvre directement sur l'onglet des balls.
+      shopFilter.category = 'activable'
       panel.showShop()
     }
   }
@@ -55,6 +60,35 @@ export const useBallShopStore = defineStore('ballShop', () => {
     if (!on && target.value)
       nextTick(arrive)
   })
+
+  /** Village accessible le plus avancé qui vend des balls : le plus grand choix. */
+  const latestBallVillage = computed<VillageZone | undefined>(() =>
+    accessibleZones.value
+      .filter((z): z is VillageZone =>
+        z.type === 'village'
+        && Object.values(z.pois).some(p => p.type === 'shop' && p.items?.some(i => isBallId(i.id))),
+      )
+      .sort((a, b) => a.minLevel - b.minLevel)
+      .at(-1),
+  )
+
+  /** « Plus une seule ball » : voyage à ce village puis ouvre sa boutique. */
+  function goToLatestBallShop(): boolean {
+    const village = latestBallVillage.value
+    if (!village) {
+      say('noShop')
+      return false
+    }
+    if (shortcut.blocked || (zone.currentId !== village.id && !shortcut.goTo(village.id))) {
+      say('blocked')
+      return false
+    }
+    mobile.set('game')
+    target.value = 'village'
+    if (!travel.active)
+      nextTick(arrive)
+    return true
+  }
 
   /** Va à la boutique qui vend les balls adaptées au niveau de référence du Croa. */
   function goToBallShop(): boolean {
@@ -104,6 +138,8 @@ export const useBallShopStore = defineStore('ballShop', () => {
     target,
     labStoreRequested,
     goToBallShop,
+    goToLatestBallShop,
+    latestBallVillage,
     goFarm,
   }
 })

@@ -7,6 +7,8 @@ import { formatCompact, formatExact } from '~/utils/formatCompact'
 
 const inventory = useInventoryStore()
 const ballStore = useBallStore()
+const ballShop = useBallShopStore()
+const shortcut = useKingShortcutStore()
 const { t, locale } = useI18n()
 
 const panelRef = ref<HTMLElement | null>(null)
@@ -20,6 +22,11 @@ const options = computed(() =>
   })),
 )
 const hasStock = computed(() => options.value.some(o => o.qty > 0))
+
+function goShopping() {
+  if (ballShop.goToLatestBallShop())
+    ballStore.close()
+}
 
 function choose(id: BallId) {
   ballStore.equip(id)
@@ -103,9 +110,22 @@ watch(() => ballStore.isVisible, async (visible) => {
           </span>
         </button>
       </div>
-      <p v-if="!hasStock" class="text-center text-sm text-gray-600 dark:text-gray-300">
-        {{ t('components.ball.SelectionModal.none') }}
-      </p>
+      <div v-if="!hasStock" class="flex flex-col gap-2 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-300">
+          {{ t('components.ball.SelectionModal.none') }}
+        </p>
+        <template v-if="ballShop.latestBallVillage">
+          <UiButton block :disabled="shortcut.blocked" data-test="ball-buy" @click="goShopping">
+            <span class="i-carbon-shopping-cart" aria-hidden="true" />
+            {{ t('components.ball.SelectionModal.buy') }}
+          </UiButton>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ shortcut.blocked
+              ? t('components.ball.SelectionModal.buyLater')
+              : t('components.ball.SelectionModal.buyWhere', { village: t(ballShop.latestBallVillage.name) }) }}
+          </p>
+        </template>
+      </div>
     </div>
   </UiModal>
 </template>

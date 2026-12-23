@@ -155,6 +155,9 @@ components:
       upTo: Capture jusqu'au niv. {level}
       anyLevel: Capture à tous les niveaux
       tooWeak: Trop faible pour un niv. {level}
+      buy: Aller en acheter
+      buyWhere: 'Direction la boutique : {village}.'
+      buyLater: Possible dès que le combat ou le dialogue est fini.
   battle:
     Capture:
       cooldown: Patientez avant de capturer à nouveau
@@ -923,7 +926,7 @@ components:
           responses:
             next: C'est bon comme ça
         lightDone:
-          text: Parfait. Si tu changes d'avis, touche le soleil ou la lune tout en haut. Pas moi.
+          text: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche Thème. Pas moi.
           textSmall: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche le soleil ou la lune. Pas moi.
           responses:
             back: Attends, je veux rechoisir
@@ -3312,7 +3315,7 @@ components:
       waiting: '{n} Shlagémon(s) peuvent monter, mais pas avec ton principal actuel.'
       principal: 'Principal conseillé : {name}, niv. {lvl} au lieu de {now}.'
       stay: Ne rien changer
-      go: 'Changer et aller à {zone} (niv. {min}-{max})'
+      go: Changer et aller à {zone} (niv. {min}-{max})
       changeOnly: Changer seulement
       change: Changer de principal
       tooWeak: '« Changer seulement » : il est trop faible pour la zone actuelle.'
@@ -5539,12 +5542,12 @@ components:
       tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi. Sans ceinture aussi, le {pity}e lancer sur le même ennemi réussit à coup sûr.
       specs: Spécialisation
       specLocked: Il faut la ceinture niveau {n} (elle est au niveau {level}).
-      specRankNow: 'Rang {rank} sur 2'
+      specRankNow: Rang {rank} sur 2
       specRankZero: Verrouillé (rang 0 sur 2)
-      specRankStep: 'Rang {rank} · ceinture niveau {n}'
+      specRankStep: Rang {rank} · ceinture niveau {n}
       specStepDone: Atteint
       specStepCurrent: Rang actuel
-      specStepLocked: 'Il te faut la ceinture niveau {n} (elle est au niveau {level}).'
+      specStepLocked: Il te faut la ceinture niveau {n} (elle est au niveau {level}).
       specNextEffect: 'Au rang {rank} : {v}'
       specRankMax: Rang maximal.
       specFree: Premier choix gratuit.
@@ -5555,9 +5558,9 @@ components:
       hunter: Chasseur
       hunterText: 'Ultra shiny plus fréquents : ×{v}'
       thrifty: Économe
-      thriftyText: 'Master ratée rendue {v} % du temps'
+      thriftyText: Master ratée rendue {v} % du temps
       tracker: Pisteur
-      trackerText: 'Master moins chère de {v} % au labo (en plus des paliers)'
+      trackerText: Master moins chère de {v} % au labo (en plus des paliers)
       specChosen: 'Spécialisation : {name}'
   croa:
     Button:
@@ -5672,6 +5675,59 @@ components:
       navDone: Terminées
       navBack: Retour
       nextPlace: 'Prochain : {zone}'
+  header:
+    BallButton:
+      label: 'Changer de ball. En main : {ball}, {n} en réserve'
+    GameStats:
+      title: Ta partie
+      hint: Touche une valeur pour la mettre dans la barre du haut. {n} / {max}, dans l'ordre où tu les choisis.
+      full: "{max} favoris maximum. Retires-en un d'abord."
+      money: Monnaies
+      progress: Progression
+      effects: Effets en cours
+      bonusDetails: Comment le bonus est calculé
+      stats:
+        dol:
+          name: Shlagédollars
+          help: Gagnés en combat. Ils servent à la boutique.
+        dia:
+          name: Shlagédiamants
+          help: Gagnés contre les dresseurs. Pour les objets rares.
+        pur:
+          name: ShlagPurs
+          help: Récoltés pendant l'anomalie et au labo.
+        chips:
+          name: Jetons
+          help: La monnaie du casino.
+        level:
+          name: Niveau moyen
+          help: La moyenne de tes Shlagémons.
+        bonus:
+          name: Bonus du Shlagédex
+          help: Ajouté aux dégâts de toute ton équipe.
+        dex:
+          name: Shlagédex
+          help: Espèces capturées.
+        shiny:
+          name: Chromatiques
+          help: Espèces chromatiques dans ton Shlagédex.
+    Menu:
+      title: Menu
+      audio: Sons
+      theme: Thème
+      light: Clair
+      dark: Sombre
+      settings: Paramètres
+      fullscreen: Plein écran
+      exitFullscreen: Quitter le plein écran
+      developer: Développeur
+      home: Menu principal
+      saved: Partie sauvegardée
+      homeBusy: Après le combat
+    Wallet:
+      open: Voir toute ta partie
+      empty: Choisis tes favoris
+      sick: 'Malade : {n} combats restants'
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

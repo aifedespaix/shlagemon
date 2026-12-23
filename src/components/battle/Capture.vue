@@ -149,6 +149,10 @@ const working = computed(() => ['throw', 'land', 'shake'].includes(phase.value))
 const ballDisabled = computed(() =>
   busy.value || cooldown.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0,
 )
+/** Sans ball, le bouton reste actif : il ouvre le choix de ball et l'achat. */
+const canPickBall = computed(() =>
+  !busy.value && !cooldown.value && ballCount.value <= 0 && props.enemyHp > 0 && props.playerHp > 0,
+)
 /** Verrou de badge : le bouton reste cliquable pour expliquer pourquoi. */
 const badgeLocked = computed(() => needsBadge.value && ballCount.value > 0 && !ballDisabled.value)
 /** Balle trop faible pour ce niveau : le bouton reste cliquable et ouvre le choix de balle. */
@@ -299,6 +303,12 @@ function open() {
   if (busy.value)
     return
   const id = ballStore.current
+  // Plus de ball en main : on ouvre le choix, qui propose d'aller en acheter.
+  if (props.enemy && props.enemyHp > 0 && props.playerHp > 0 && !cooldown.value && ballCount.value <= 0) {
+    audio.playSynthSfx('capLock')
+    ballStore.open(props.enemy.lvl)
+    return
+  }
   if (!id || !props.enemy || !ball.value || ballCount.value <= 0 || props.enemyHp <= 0 || props.playerHp <= 0) {
     audio.playSynthSfx('capLock')
     return
@@ -406,7 +416,7 @@ defineExpose({ open })
     :tone="tone"
     native-type="button"
     :aria-label="tooltip"
-    :aria-disabled="ballDisabled"
+    :aria-disabled="ballDisabled && !canPickBall"
     @click="open"
   >
     <span class="cap-ball">
@@ -458,7 +468,7 @@ defineExpose({ open })
       :tone="tone"
       native-type="button"
       :aria-label="tooltip"
-      :aria-disabled="ballDisabled"
+      :aria-disabled="ballDisabled && !canPickBall"
       data-test="capture-shortcut"
       @click="open"
     >
@@ -714,7 +724,7 @@ defineExpose({ open })
 .cap-ext.off:not(.locked) .cap-bar {
   opacity: 0.5;
 }
-/* Plus de ball : reste cliquable (clic sec) mais garde l'allure d'un bouton désactivé. */
+/* Plus de ball : allure éteinte, mais le clic ouvre le choix de ball. */
 .cap-ext.nobal:not(.busy),
 .cap-quick.nobal:not(.busy),
 .cap-ext.off:not(.busy):not(.locked),
@@ -723,6 +733,10 @@ defineExpose({ open })
   background: var(--btn-disabled-bg);
   color: var(--btn-disabled-ink);
   cursor: not-allowed;
+}
+.cap-ext.nobal:not(.busy),
+.cap-quick.nobal:not(.busy) {
+  cursor: pointer;
 }
 /* Raccourci : bouton rond de 72 px, sous le pouce, plat comme la languette, léger retour à l'appui. */
 .cap-quick {

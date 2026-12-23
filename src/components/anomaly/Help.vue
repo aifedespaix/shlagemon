@@ -8,6 +8,11 @@ import { fachHourType } from '~/utils/fachHour'
  * Bouton de l'en-tête pendant l'anomalie : ouvre ses règles et son objectif, et
  * permet de revoir la cinématique d'annonce. Ne dit rien de la suite du jeu.
  */
+defineProps<{
+  /** Affiche l'avancement du défi à côté du virus (grand écran). */
+  count?: boolean
+}>()
+
 const anomaly = useAnomalyStore()
 const dex = useShlagedexStore()
 const arena = useArenaStore()
@@ -62,11 +67,14 @@ onBeforeUnmount(() => (anomaly.replaying = false))
     v-tooltip.bottom="t('components.anomaly.Help.button')"
     type="icon"
     size="xs"
+    class="shrink-0 max-md:h-10 max-md:w-10"
+    :class="count && '!w-auto gap-1.5 !px-2'"
     :aria-label="t('components.anomaly.Help.button')"
     aria-haspopup="dialog"
     @click="show"
   >
     <div class="i-mdi-virus text-fuchsia-500" />
+    <span v-if="count" class="whitespace-nowrap text-xs font-bold tabular-nums">{{ maxed }} / {{ total }}</span>
   </UiButton>
 
   <UiModal v-model="open" size="md">

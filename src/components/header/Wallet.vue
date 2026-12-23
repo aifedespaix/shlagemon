@@ -1,0 +1,128 @@
+<script setup lang="ts">
+/**
+ * Les favoris et les effets en cours. Toute la zone est un seul bouton qui
+ * ouvre « Ta partie » : sur téléphone, on n'a pas à viser une valeur précise.
+ */
+const props = defineProps<{
+  /** Une seule rangée de pastilles (grand écran) au lieu de la grille à deux lignes. */
+  row?: boolean
+}>()
+
+const { favorites } = useHeaderStats()
+const bar = useBarStore()
+const disease = useDiseaseStore()
+const { t } = useI18n()
+
+const show = ref(false)
+const root = ref<HTMLElement | null>(null)
+const { width } = useElementSize(root, undefined, { box: 'border-box' })
+const columns = computed(() => !width.value || width.value >= 168
+  ? 3
+  : 2)
+/** Cellules étroites : on coupe la décimale des grands nombres. */
+const tight = computed(() => !props.row && width.value > 0 && width.value / columns.value < 80)
+
+interface Cell {
+  key: string
+  stat?: ReturnType<typeof useHeaderStats>['favorites']['value'][number]
+  effect?: 'drunk' | 'sick'
+  text: string
+  tooltip: string
+}
+
+const effects = computed<Cell[]>(() => {
+  const list: Cell[] = []
+  if (bar.drunkLevel > 0) {
+    const seconds = bar.drunkSecondsLeft
+    const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+    const level = t(`components.bar.DrunkChip.levels.${bar.drunkLevel}`)
+    list.push({
+      key: 'drunk',
+      effect: 'drunk',
+      text: time,
+      tooltip: t('components.bar.DrunkChip.tooltip', { level, time }),
+    })
+  }
+  if (disease.active) {
+    list.push({
+      key: 'sick',
+      effect: 'sick',
+      text: String(disease.remaining),
+      tooltip: t('components.header.Wallet.sick', { n: disease.remaining }),
+    })
+  }
+  return list
+})
+
+function barText(value: string) {
+  return tight.value && value.length > 6
+    ? value.replace(/[.,]\d(?=\D)/, '')
+    : value
+}
+
+const cells = computed<Cell[]>(() => {
+  const stats = favorites.value.map(stat => ({
+    key: stat.id,
+    stat,
+    text: barText(stat.short),
+    tooltip: `${t(`components.header.GameStats.stats.${stat.id}.name`)} : ${stat.exact}`,
+  }))
+  if (props.row) {
+    return [
+      ...stats,
+      ...effects.value,
+    ]
+  }
+  // Grille : les effets en cours, temporaires, prennent la place des derniers favoris.
+  const room = columns.value * 2 - effects.value.length
+  return [
+    ...stats.slice(0, room),
+    ...effects.value,
+  ]
+})
+
+const label = computed(() => [
+  t('components.header.Wallet.open'),
+  ...cells.value.map(c => c.tooltip),
+].join(', '))
+</script>
+
+<template>
+  <button
+    ref="root"
+    type="button"
+    class="min-w-0 cursor-pointer outline-none transition active:scale-98 focus-visible:ring-2 focus-visible:ring-brand-500"
+    :class="row
+      ? 'flex shrink items-center gap-1 overflow-hidden rounded-full p-0.5 ring-1 ring-inset ring-gray-300/80 hover:ring-brand-500 dark:ring-gray-700'
+      : 'grid h-[42px] flex-1 grid-flow-row grid-rows-2 items-center gap-x-0.5 rounded-xl bg-black/5 py-0.5 pl-1.5 pr-0.5 text-left dark:bg-white/7'"
+    :style="row ? undefined : { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }"
+    aria-haspopup="dialog"
+    :aria-label="label"
+    data-test="header-wallet"
+    @click="show = true"
+  >
+    <span v-if="!cells.length" class="col-span-full truncate px-2 text-xs op-70">
+      {{ t('components.header.Wallet.empty') }}
+    </span>
+    <span
+      v-for="cell in cells"
+      :key="cell.key"
+      v-tooltip.bottom="row ? cell.tooltip : undefined"
+      class="min-w-0 inline-flex items-center whitespace-nowrap font-bold leading-none font-mono tabular-nums"
+      :class="[
+        row ? 'gap-1.5 rounded-full bg-black/5 px-2.5 py-1.5 text-xs dark:bg-white/10' : tight ? 'gap-0.5 text-[10px]' : 'gap-1 text-[11.5px]',
+        cell.stat?.negative ? 'text-red-600 dark:text-red-400' : '',
+      ]"
+    >
+      <HeaderStatIcon v-if="cell.stat" :id="cell.stat.id" :class="tight ? 'h-[11px] w-[11px]' : 'h-3.5 w-3.5'" />
+      <span
+        v-else
+        class="shrink-0"
+        :class="[cell.effect === 'drunk' ? 'i-game-icons:beer-stein text-amber-500' : 'i-mdi:emoticon-sick text-red-500', tight ? 'h-[11px] w-[11px]' : 'h-3.5 w-3.5']"
+        aria-hidden="true"
+      />
+      <span>{{ cell.text }}</span>
+    </span>
+  </button>
+  <HeaderGameStats v-model="show" />
+</template>

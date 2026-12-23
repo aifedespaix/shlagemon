@@ -151,6 +151,9 @@ components:
       upTo: Catches up to lvl {level}
       anyLevel: Catches at any level
       tooWeak: Too weak for a lvl {level}
+      buy: Go buy some
+      buyWhere: 'Off to the shop: {village}.'
+      buyLater: Available once the fight or dialogue is over.
   battle:
     Capture:
       cooldown: Wait before capturing again
@@ -919,7 +922,7 @@ components:
           responses:
             next: This is fine
         lightDone:
-          text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
+          text: Great. If you change your mind, open the ⋯ menu at the very top, then tap Theme. Not me.
           textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
           responses:
             back: Wait, let me pick again
@@ -3305,7 +3308,7 @@ components:
       waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
       principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
       stay: Change nothing
-      go: 'Change and go to {zone} (lvl {min}-{max})'
+      go: Change and go to {zone} (lvl {min}-{max})
       changeOnly: Change only
       change: Change main
       tooWeak: '"Change only": it is too weak for the current zone.'
@@ -5349,7 +5352,7 @@ components:
         arrival: Fascists incoming
         count: '{n} fascists'
         live: SHLAG TV · LIVE
-        ticker: 'ALERT: fascists arriving by road, by sea and by TV · Boule''s bar closes its doors "to them, and only them" · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
+        ticker: "ALERT: fascists arriving by road, by sea and by TV · Boule's bar closes its doors \"to them, and only them\" · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
         basket: All in the same basket.
         refused: Even Emmosüce won't take them.
         quotes:
@@ -5532,12 +5535,12 @@ components:
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.
       specs: Specialization
       specLocked: Needs belt level {n} (it is level {level}).
-      specRankNow: 'Rank {rank} of 2'
+      specRankNow: Rank {rank} of 2
       specRankZero: Locked (rank 0 of 2)
-      specRankStep: 'Rank {rank} · belt level {n}'
+      specRankStep: Rank {rank} · belt level {n}
       specStepDone: Reached
       specStepCurrent: Current rank
-      specStepLocked: 'Needs belt level {n} (it is level {level}).'
+      specStepLocked: Needs belt level {n} (it is level {level}).
       specNextEffect: 'At rank {rank}: {v}'
       specRankMax: Maximum rank.
       specFree: First choice is free.
@@ -5548,9 +5551,9 @@ components:
       hunter: Hunter
       hunterText: 'Ultra shiny more frequent: x{v}'
       thrifty: Thrifty
-      thriftyText: 'Missed Master returned {v}% of the time'
+      thriftyText: Missed Master returned {v}% of the time
       tracker: Tracker
-      trackerText: 'Master {v}% cheaper at the lab (on top of milestones)'
+      trackerText: Master {v}% cheaper at the lab (on top of milestones)
       specChosen: 'Specialization: {name}'
   croa:
     Button:
@@ -5665,6 +5668,59 @@ components:
       navDone: Done
       navBack: Back
       nextPlace: 'Next: {zone}'
+  header:
+    BallButton:
+      label: 'Change ball. In hand: {ball}, {n} in stock'
+    GameStats:
+      title: Your game
+      hint: Tap a value to put it in the top bar. {n} / {max}, in the order you pick them.
+      full: '{max} favorites at most. Remove one first.'
+      money: Currencies
+      progress: Progress
+      effects: Active effects
+      bonusDetails: How the bonus is worked out
+      stats:
+        dol:
+          name: Shlagidollars
+          help: Earned in fights. Spent at the shop.
+        dia:
+          name: Shlagidiamonds
+          help: Earned against trainers. For rare items.
+        pur:
+          name: ShlagPurs
+          help: Gathered during the anomaly and at the lab.
+        chips:
+          name: Chips
+          help: The casino currency.
+        level:
+          name: Average level
+          help: The average of your Shlagémons.
+        bonus:
+          name: Shlagedex bonus
+          help: Added to the damage of your whole team.
+        dex:
+          name: Shlagedex
+          help: Species caught.
+        shiny:
+          name: Shinies
+          help: Shiny species in your Shlagedex.
+    Menu:
+      title: Menu
+      audio: Sound
+      theme: Theme
+      light: Light
+      dark: Dark
+      settings: Settings
+      fullscreen: Fullscreen
+      exitFullscreen: Exit fullscreen
+      developer: Developer
+      home: Main menu
+      saved: Game saved
+      homeBusy: After the fight
+    Wallet:
+      open: See your whole game
+      empty: Pick your favorites
+      sick: 'Sick: {n} battles left'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
