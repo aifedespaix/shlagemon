@@ -21,10 +21,12 @@ export const createApp = ViteSSG(
     routes,
     base: import.meta.env.BASE_URL,
   },
-  (ctx) => {
-    // install all modules under `modules/`
-    Object.values(import.meta.glob<{ install: UserModule }>('./modules/*.ts', { eager: true }))
-      .forEach(i => i.install?.(ctx))
+  async (ctx) => {
+    // install all modules under `modules/`, one after the other: the locale must be
+    // loaded before the next ones wake the stores, or their notifications are saved
+    // as raw translation keys.
+    for (const m of Object.values(import.meta.glob<{ install: UserModule }>('./modules/*.ts', { eager: true })))
+      await m.install?.(ctx)
     // ctx.app.use(Previewer)
   },
 )
