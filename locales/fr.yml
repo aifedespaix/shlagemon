@@ -5525,7 +5525,13 @@ components:
       tenacityText: Chaque Master ratée sur le même ennemi donne +{step} point de chance au lancer suivant, jusqu'à +{max} points. Remis à zéro à la capture ou au changement d'ennemi. Sans ceinture aussi, le {pity}e lancer sur le même ennemi réussit à coup sûr.
       specs: Spécialisation
       specLocked: Il faut la ceinture niveau {n} (elle est au niveau {level}).
-      specRank: Rang {rank} sur 2. Le rang 2 arrive au niveau {n}.
+      specRankNow: 'Rang {rank} sur 2'
+      specRankZero: Verrouillé (rang 0 sur 2)
+      specRankStep: 'Rang {rank} · ceinture niveau {n}'
+      specStepDone: Atteint
+      specStepCurrent: Rang actuel
+      specStepLocked: 'Il te faut la ceinture niveau {n} (elle est au niveau {level}).'
+      specNextEffect: 'Au rang {rank} : {v}'
       specRankMax: Rang maximal.
       specFree: Premier choix gratuit.
       specChange: 'Changer de branche : {price} Schlags purs.'
@@ -5533,11 +5539,11 @@ components:
       specChoose: Choisir
       specPrice: '{price} Schlags purs'
       hunter: Chasseur
-      hunterText: 'Les ultra shiny apparaissent {f} fois plus souvent (rang 1 : ×1,25, rang 2 : ×1,5).'
+      hunterText: 'Ultra shiny plus fréquents : ×{v}'
       thrifty: Économe
-      thriftyText: 'Une Master ratée est rendue avec {p} % de chance (rang 1 : 15 %, rang 2 : 30 %).'
+      thriftyText: 'Master ratée rendue {v} % du temps'
       tracker: Pisteur
-      trackerText: 'La Master coûte {p} % de moins au magasin du labo (rang 1 : 10 %, rang 2 : 20 %, en plus des paliers).'
+      trackerText: 'Master moins chère de {v} % au labo (en plus des paliers)'
       specChosen: 'Spécialisation : {name}'
   croa:
     Button:

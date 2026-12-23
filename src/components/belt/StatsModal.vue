@@ -15,7 +15,7 @@ const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 
 const audio = useAudioStore()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { fmt } = useNumberFormat()
 const game = useGameStore()
 const resistance = useResistanceStore()
@@ -114,27 +114,46 @@ const step = computed(() => {
 })
 
 const rank = computed(() => resistance.specRank)
+const num = (v: number) => v.toLocaleString(locale.value, { maximumFractionDigits: 2 })
+/** Effet d'une branche à un rang donné, déjà formaté (×1,25, 15…). */
+const effectAt = (id: (typeof BELT_SPEC_IDS)[number], r: 1 | 2) => num(BELT_SPEC_EFFECTS[id][r - 1])
 const specs = computed(() => BELT_SPEC_IDS.map((id) => {
-  const e = BELT_SPEC_EFFECTS[id]
-  const value = e[Math.max(0, Math.min(2, rank.value) - 1)]
+  const shown = (rank.value >= 1
+    ? rank.value
+    : 1) as 1 | 2
   return {
     id,
     active: resistance.beltSpec === id,
-    text: t(`${k}.${id}Text`, { f: value, p: value }),
+    text: t(`${k}.${id}Text`, {
+      v: effectAt(id, shown),
+    }),
+    // Ce que donnera le rang suivant, tant qu'il n'est pas atteint.
+    next: rank.value === 1
+      ? t(`${k}.specNextEffect`, {
+          rank: 2,
+          v: effectAt(id, 2),
+        })
+      : '',
   }
 }))
-const specHint = computed(() => rank.value < 1
-  ? t(`${k}.specLocked`, { n: BELT_SPEC_LEVELS[0], level: level.value })
-  : [
-      rank.value >= 2
-        ? t(`${k}.specRankMax`)
-        : t(`${k}.specRank`, { rank: rank.value, n: BELT_SPEC_LEVELS[1] }),
-      resistance.beltSpec === null
-        ? t(`${k}.specFree`)
-        : t(`${k}.specChange`, {
-            price: fmt(BELT_RESPEC_COST),
-          }),
-    ].join(' '))
+/** Les deux rangs, avec leur état : atteint, actuel (dernier atteint) ou à atteindre. */
+const rankSteps = computed(() => BELT_SPEC_LEVELS.map((n, i) => {
+  const r = i + 1
+  return {
+    r,
+    n,
+    state: rank.value >= r
+      ? (rank.value === r
+          ? 'current'
+          : 'done')
+      : 'locked',
+  }
+}))
+const specHint = computed(() => resistance.beltSpec === null
+  ? t(`${k}.specFree`)
+  : t(`${k}.specChange`, {
+      price: fmt(BELT_RESPEC_COST),
+    }))
 function choose(id: (typeof BELT_SPEC_IDS)[number]) {
   if (resistance.chooseSpec(id)) {
     audio.playSynthSfx('lbUpgrade')
@@ -222,11 +241,23 @@ function upgrade() {
         <h3 class="eyebrow">
           {{ t(`${k}.specs`) }}
         </h3>
+        <div class="rankbar">
+          <b class="text-sm">{{ rank < 1 ? t(`${k}.specRankZero`) : t(`${k}.specRankNow`, { rank }) }}</b>
+          <ol class="flex gap-1.5">
+            <li v-for="st in rankSteps" :key="st.r" class="rank" :class="`is-${st.state}`">
+              <b class="block">{{ t(`${k}.specRankStep`, { rank: st.r, n: st.n }) }}</b>
+              <span class="block opacity-80">
+                {{ st.state === 'current' ? t(`${k}.specStepCurrent`) : st.state === 'done' ? t(`${k}.specStepDone`) : t(`${k}.specStepLocked`, { n: st.n, level }) }}
+              </span>
+            </li>
+          </ol>
+        </div>
         <ul class="flex flex-col gap-1.5">
           <li v-for="s in specs" :key="s.id" class="spec" :class="{ 'is-active': s.active, 'is-off': rank < 1 }">
             <div class="min-w-0 flex-1">
               <b class="block text-sm">{{ t(`${k}.${s.id}`) }}</b>
               <span class="block text-xs opacity-75">{{ s.text }}</span>
+              <span v-if="s.next" class="block text-xs opacity-60">{{ s.next }}</span>
             </div>
             <span v-if="s.active" class="text-xs text-fuchsia-600 font-bold dark:text-fuchsia-400">{{ t(`${k}.specActive`) }}</span>
             <UiButton
@@ -358,6 +389,28 @@ function upgrade() {
 .pip.is-locked {
   background: rgb(148 163 184 / 0.18);
   opacity: 0.5;
+}
+.rankbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.rank {
+  flex: 1;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 11px;
+  border: 1px dashed rgb(148 163 184 / 0.5);
+  opacity: 0.6;
+}
+.rank.is-done {
+  border-style: solid;
+  opacity: 0.85;
+}
+.rank.is-current {
+  border: 2px solid rgb(192 38 211);
+  background: rgb(192 38 211 / 0.1);
+  opacity: 1;
 }
 .spec {
   display: flex;
