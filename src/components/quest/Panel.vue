@@ -18,6 +18,8 @@ interface Entry {
   total: number
   claim: string[]
   done: boolean
+  /** Étape en cours, pour la barre fine de la tuile. */
+  step?: string
 }
 
 const { t } = useI18n()
@@ -110,6 +112,7 @@ const entries = computed<Entry[]>(() => {
       short: t(`data.questSeries.${series.id}.title`),
       portrait: series.giver,
       icon: series.icon,
+      step: series.steps[count]?.id,
       count,
       total,
       claim: series.steps.map(s => s.id).filter(id => claimable.value.has(id)),
@@ -151,6 +154,16 @@ const doneCount = computed(() => entries.value.filter(isDone).length)
 const tiles = computed(() => entries.value
   .filter(e => isDone(e) === showDone.value)
   .sort((a, b) => Number(!a.claim.length) - Number(!b.claim.length)))
+
+/** Avancement de l'étape en cours, en pour cent, si elle demande une quantité. */
+function tileProgress(e: Entry) {
+  const p = e.step
+    ? quests.stepProgress(e.step)
+    : null
+  return p
+    ? p.value / p.min * 100
+    : null
+}
 
 const showPath = ref(false)
 
@@ -301,6 +314,7 @@ const detailId = computed(() => entry.value.kind === 'main'
           <div v-if="step.hint" class="text-xs text-slate-600 dark:text-slate-300">
             <span class="i-carbon-location mr-0.5 inline-block align-text-bottom" aria-hidden="true" />{{ step.hint }}
           </div>
+          <QuestProgress :step="step.id" class="mt-1" />
           <QuestRewardChips v-if="quests.rewardOf(step.id)" class="mt-1" :reward="quests.rewardOf(step.id)!" />
           <div v-if="blocked" class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
             {{ blocked }}
@@ -398,6 +412,9 @@ const detailId = computed(() => entry.value.kind === 'main'
           <span class="w-full truncate text-center text-[10px] leading-tight">{{ e.short }}</span>
           <span class="h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
             <span class="block h-full bg-brand-500" :style="{ width: `${e.total ? e.count / e.total * 100 : 0}%` }" />
+          </span>
+          <span class="h-0.5 w-full overflow-hidden rounded-full" :class="tileProgress(e) === null ? '' : 'bg-slate-200 dark:bg-slate-700'" aria-hidden="true">
+            <span class="block h-full bg-emerald-600" :style="{ width: `${tileProgress(e) ?? 0}%` }" />
           </span>
           <span v-if="e.claim.length" class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-rose-600 px-1 text-[10px] text-white">{{ e.claim.length }}</span>
         </button>
