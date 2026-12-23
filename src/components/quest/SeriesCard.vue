@@ -42,6 +42,7 @@ function go(target: NonNullable<typeof shown.value[number]['target']>) {
       v-for="s in shown"
       :key="s.id"
       :label="quests.seriesText(id, s.n, 'title')"
+      :hint="quests.seriesText(id, s.n, 'hint')"
       :done="!!quests.store.done[s.id]"
       :current="s.n === state.count + 1"
       :reward="quests.rewardOf(s.id)"
