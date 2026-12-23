@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { boxesFor, PC_GAME_LEVELS, pcGames } from '~/data/pc/games'
 import { notifyAchievement } from '~/stores/achievements'
 import { useLootBoxStore } from '~/stores/lootBox'
+import { useQuestsStore } from '~/stores/quests'
 import { dayKey } from '~/utils/dayKey'
 import { minesLevelNumber } from '~/utils/minesweeper'
 
@@ -41,6 +42,7 @@ export const usePcGamesStore = defineStore('pcGames', () => {
   function winGame(id: PcGameId, level: PcGameLevel, now = Date.now()): string[] {
     wins.value[id] = (wins.value[id] ?? 0) + 1
     notifyAchievement({ type: 'minigame-win' })
+    useQuestsStore().trackDaily({ kind: 'pcgame' })
     if (!rewardAvailable(id, level, now))
       return []
     rewardDay.value[rewardKey(id, level)] = dayKey(now)

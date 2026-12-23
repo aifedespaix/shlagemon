@@ -1,5 +1,7 @@
+import type { DailyQuest, DailySignal, DailyState } from '~/utils/dailyQuests'
 import { defineStore } from 'pinia'
 import { arcSteps } from '~/data/quests'
+import { advanceDaily } from '~/utils/dailyQuests'
 
 /** Nombre maximal de quêtes secondaires suivies. */
 export const MAX_FOLLOWED = 3
@@ -24,6 +26,39 @@ export const useQuestsStore = defineStore('quests', () => {
   const arcSide = ref<'caillou' | 'ondejeune' | null>(null)
   const arcChoiceDay = ref<string | null>(null)
 
+  /** Quêtes du jour (tirage et récompenses : `composables/useQuests`). */
+  const daily = ref<DailyState | null>(null)
+
+  function setDaily(day: string, quests: DailyQuest[]) {
+    daily.value = {
+      day,
+      quests,
+      rerolled: false,
+      bonusClaimed: false,
+    }
+  }
+
+  function rerollDaily(index: number, quest: DailyQuest) {
+    if (!daily.value || daily.value.rerolled)
+      return
+    daily.value = {
+      ...daily.value,
+      rerolled: true,
+      quests: daily.value.quests.map((q, i) => i === index
+        ? quest
+        : q),
+    }
+  }
+
+  /** Un geste du joueur : fait avancer les quêtes du jour qu'il concerne. */
+  function trackDaily(signal: DailySignal) {
+    if (!daily.value)
+      return
+    const quests = advanceDaily(daily.value.quests, signal)
+    if (quests)
+      daily.value = { ...daily.value, quests }
+  }
+
   /** Enregistre les étapes remplies et renvoie les nouvelles. */
   function record(ids: readonly string[]): string[] {
     const fresh = ids.filter(id => !done.value[id])
@@ -38,9 +73,20 @@ export const useQuestsStore = defineStore('quests', () => {
   }
 
   function markClaimed(ids: readonly string[]) {
+    // Les quêtes du jour se cochent dans leur tirage : rien ne s'accumule d'un jour à l'autre.
+    const today = ids.filter(id => id.startsWith('daily:'))
+    if (today.length && daily.value) {
+      daily.value = {
+        ...daily.value,
+        bonusClaimed: daily.value.bonusClaimed || today.includes('daily:all'),
+        quests: daily.value.quests.map((q, i) => today.includes(`daily:${i}`)
+          ? { ...q, claimed: true }
+          : q),
+      }
+    }
     claimed.value = {
       ...claimed.value,
-      ...Object.fromEntries(ids.map(id => [id, true as const])),
+      ...Object.fromEntries(ids.filter(id => !id.startsWith('daily:')).map(id => [id, true as const])),
     }
   }
 
@@ -82,6 +128,7 @@ export const useQuestsStore = defineStore('quests', () => {
     tab.value = 'quests'
     arcSide.value = null
     arcChoiceDay.value = null
+    daily.value = null
   }
 
   return {
@@ -94,6 +141,10 @@ export const useQuestsStore = defineStore('quests', () => {
     tab,
     arcSide,
     arcChoiceDay,
+    daily,
+    setDaily,
+    rerollDaily,
+    trackDaily,
     record,
     markClaimed,
     toggleFollow,

@@ -1,0 +1,69 @@
+# Fêtes du calendrier
+
+Une fête s'active seule à ses dates. Elle reste **invisible tant qu'elle n'a pas de `quests`**.
+
+## Coder une fête
+
+Chaque fil de fête ne touche que ses fichiers :
+
+- `src/data/festivals/<id>.ts` : `bonus`, `quests`, `chest`, `decor` (les dates sont déjà là) ;
+- `src/data/festivals/<id>.i18n.yml` : `name` et `quests.<id de quête>` (`{n}` = quantité), puis `pnpm i18n` ;
+- `src/components/festival/decor/<Nom>.vue` : le décor, chargé par `decor: () => import('~/components/festival/decor/<Nom>.vue').then(m => m.default)`.
+
+Déjà branché, rien à refaire : bandeau en tête du journal des quêtes, compteurs remis à zéro à chaque édition,
+récompenses en loot boxes (`box` par quête, `chest` quand tout est réclamé), bonus `dollars`, `xp`, `shiny`
+en combat sauvage, sauvegarde.
+
+- `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`hatch`, `breed`, `dojo`, `couch`,
+  `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`). Un autre geste demande d'ajouter
+  un `notifyAchievement({ type: 'tally', key })` là où il se fait.
+- `kings` ne monte plus une fois tous les rois battus : ne pas en faire une quête obligatoire.
+- `chest.extras` : cadeaux fixes ajoutés au tirage (`LootGift`).
+- Essai hors saison : `useFestivalStore().forced = 'noel'`.
+- Priorité : quand deux fêtes se chevauchent, la plus courte l'emporte.
+- Décor : plat (pas de 3D ni de kitsch), `pointer-events: none`, rien en animations réduites, léger sur mobile.
+  La météo du jeu a son propre fil : ne pas empiler deux couches de neige ou de soleil.
+
+## Calendrier
+
+| Fête (`id`)          | Dates                                        |
+| -------------------- | -------------------------------------------- |
+| `nouvel-an`          | 31 décembre au 7 janvier                     |
+| `nouvel-an-chinois`  | veille du nouvel an lunaire + 15 jours       |
+| `saint-valentin`     | 10 au 16 février                             |
+| `saint-patrick`      | 14 au 18 mars                                |
+| `paques`             | une semaine avant à une semaine après Pâques |
+| `premier-avril`      | 1er et 2 avril                               |
+| `fete-de-la-musique` | 19 au 23 juin                                |
+| `ete`                | juillet et août                              |
+| `quatorze-juillet`   | 13 au 15 juillet                             |
+| `rentree`            | 1er au 14 septembre                          |
+| `halloween`          | 1er octobre au 1er novembre                  |
+| `beaujolais`         | 3e jeudi de novembre, 4 jours                |
+| `noel`               | 1er au 30 décembre                           |
+
+## Noël (`noel`)
+
+- **Thème** : un Noël de cité. Guirlandes qui disjonctent, sapin volé, Père Noël au PMU.
+- **Bonus** : Schlagédollars +25 %, XP +20 %, shiny ×1,5 (`dollars: 1.25, xp: 1.2, shiny: 1.5`).
+- **Quêtes** (faisables en quelques jours : la première édition n'a qu'une semaine) :
+  1. « Courses du réveillon » : 100 victoires, boîte normale ;
+  2. « Liste au Père Noël » : 15 captures, boîte normale ;
+  3. « Dinde au four » : 3 éclosions (`hatch`), boîte rare ;
+  4. « Sieste après la bûche » : 1 sieste à l'auberge (`rest`), boîte normale ;
+  5. « Ouvrir les cadeaux » : 5 boîtes ouvertes (`box`), boîte rare.
+- **Coffre « Hotte du Père Noël »** : boîte légendaire, avec en extra 1 Master Shlagéball (`master-shlag`) et 20 Hyper Shlagéballs (`hyper-shlageball`).
+- **Décor** : neige fine qui tombe, guirlande plate en haut de la scène, petit givre sur le bandeau.
+
+## Nouvel An (`nouvel-an`)
+
+- **Thème** : gueule de bois, cotillons et bonnes résolutions tenues une journée.
+- **Bonus** : Schlagédollars +50 %, XP +25 % (`dollars: 1.5, xp: 1.25`).
+- **Quêtes** :
+  1. « Résolution : le sport » : 150 victoires, boîte normale ;
+  2. « Résolution : sortir » : 20 captures, boîte normale ;
+  3. « Résolution : dormir » : 2 siestes (`rest`), boîte normale ;
+  4. « Résolution : se ranger » : 1 passage au dojo (`dojo`), boîte rare ;
+  5. « Étrennes » : 8 boîtes ouvertes (`box`), boîte rare.
+- **Coffre « Cotillons »** : boîte légendaire, avec en extra 2 Master Shlagéballs.
+- **Décor** : confettis plats à l'ouverture, feux d'artifice discrets le 31 et le 1er.

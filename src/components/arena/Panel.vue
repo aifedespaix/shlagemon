@@ -148,6 +148,7 @@ function earnChallenge(): string | null {
 function earnBadge(): string | null {
   if (!arena.arenaData)
     return null
+  useQuestsStore().trackDaily({ kind: 'arena' })
   if (arena.challenge > 0)
     return earnChallenge()
   player.earnBadge(arena.arenaData.id)

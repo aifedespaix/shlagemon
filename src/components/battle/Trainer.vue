@@ -412,6 +412,7 @@ function fleeAmbush() {
 function finish(openBoxes = false) {
   const boxIds = wonBoxes.value.map(b => b.id)
   if (result.value === 'win') {
+    useQuestsStore().trackDaily({ kind: 'trainer' })
     if (trainer.value?.reward)
       game.addShlagidiamond(trainer.value.reward)
     if (trainer.value?.id.startsWith('king-')) {

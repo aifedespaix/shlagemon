@@ -326,6 +326,8 @@ declare global {
   const useFatigueStore: typeof import('./stores/fatigue').useFatigueStore
   const useFavicon: typeof import('@vueuse/core').useFavicon
   const useFeatureLockStore: typeof import('./stores/featureLock').useFeatureLockStore
+  const useFestival: typeof import('./composables/useFestival').useFestival
+  const useFestivalStore: typeof import('./stores/festival').useFestivalStore
   const useFetch: typeof import('@vueuse/core').useFetch
   const useFileDialog: typeof import('@vueuse/core').useFileDialog
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
@@ -742,6 +744,9 @@ declare global {
   export type { ImplantPurchase } from './stores/factory'
   import('./stores/factory')
   // @ts-ignore
+  export type { FestivalProgress } from './stores/festival'
+  import('./stores/festival')
+  // @ts-ignore
   export type { HeaderStatId } from './stores/headerStats'
   import('./stores/headerStats')
   // @ts-ignore
@@ -1131,6 +1136,8 @@ declare module 'vue' {
     readonly useFatigueStore: UnwrapRef<typeof import('./stores/fatigue')['useFatigueStore']>
     readonly useFavicon: UnwrapRef<typeof import('@vueuse/core')['useFavicon']>
     readonly useFeatureLockStore: UnwrapRef<typeof import('./stores/featureLock')['useFeatureLockStore']>
+    readonly useFestival: UnwrapRef<typeof import('./composables/useFestival')['useFestival']>
+    readonly useFestivalStore: UnwrapRef<typeof import('./stores/festival')['useFestivalStore']>
     readonly useFetch: UnwrapRef<typeof import('@vueuse/core')['useFetch']>
     readonly useFileDialog: UnwrapRef<typeof import('@vueuse/core')['useFileDialog']>
     readonly useFileSystemAccess: UnwrapRef<typeof import('@vueuse/core')['useFileSystemAccess']>
