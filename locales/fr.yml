@@ -6256,7 +6256,7 @@ components:
       anonymous: Sans nom
       shelf: Étagère à trophées
       empty: L’étagère est vide. Les succès viendront la remplir.
-      need: '{n} succès'
+      need: '{have}/{n} succès'
       secret: Secret
       frame: Cadre
       wall: Papier peint
@@ -6291,6 +6291,20 @@ components:
         crown: Couronne
         toilet: Trône
       titleGroup: Titre
+      tabs:
+        title: Titre
+        frame: Cadre
+        wall: Mur
+        decor: Objets
+      missing: '{choice} : encore {n} succès.'
+      missingSecret: Un succès bien caché ouvre ça.
+    Scene:
+      choose: Choisis ton nom
+      nameLabel: Ton nom
+      rename: Changer ton nom ({name})
+      save: Valider le nom
+      shelf: Étagère à trophées
+      empty: Tes succès viendront remplir l’étagère.
   workbench:
     Melt:
       potions: Trois pareilles, un cran au-dessus
