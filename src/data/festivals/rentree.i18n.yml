@@ -1,4 +1,14 @@
 fr:
   name: La rentrée
+  quests:
+    rattrapage: 'Cours de rattrapage : finir {n} entraînements au dojo'
+    svt: 'Exposé de SVT : récupérer {n} œufs à l''élevage'
+    reveil: 'Réveil impossible : gagner {n} combats avant la sonnerie'
+    fournitures: 'Liste de fournitures : capturer {n} Shlagémons'
 en:
   name: Back to school
+  quests:
+    rattrapage: 'Remedial class: finish {n} training sessions at the dojo'
+    svt: 'Biology project: collect {n} eggs from the breeder'
+    reveil: 'Alarm clock ignored: win {n} fights before the bell'
+    fournitures: 'School supply list: catch {n} Shlagémons'

@@ -166,6 +166,7 @@ declare module 'vue' {
     FestivalDecorNouvelAnChinois: typeof import('./components/festival/decor/NouvelAnChinois.vue')['default']
     FestivalDecorPaques: typeof import('./components/festival/decor/Paques.vue')['default']
     FestivalDecorPremierAvril: typeof import('./components/festival/decor/PremierAvril.vue')['default']
+    FestivalDecorRentree: typeof import('./components/festival/decor/Rentree.vue')['default']
     FestivalDecorSaintPatrick: typeof import('./components/festival/decor/SaintPatrick.vue')['default']
     FestivalDecorSaintValentin: typeof import('./components/festival/decor/SaintValentin.vue')['default']
     FestivalEggs: typeof import('./components/festival/Eggs.vue')['default']
