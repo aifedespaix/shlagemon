@@ -3607,6 +3607,8 @@ components:
         patriot1: "FAITES TOURNER : on vous cache que c'était mieux avant."
         patriot2: 'FAITES TOURNER : ce soir, débat pour ou pour.'
         patriot3: "FAITES TOURNER : votre voisin a un Shlagémon pas d'ici."
+      fresh: Nouveau
+      arrived: Nouveau sur l'ordi
     Window:
       minimize: Réduire
       close: Fermer
@@ -13257,6 +13259,9 @@ stores:
   combos:
     discovered: 'Mélange découvert : {name} ! Note-le dans ton carnet.'
     visitor: Ton mélange a attiré {name} !
+  pcApps:
+    arrived: 'Nouveau sur les PC : {apps}'
+    locked: '{app} arrive sur les PC avec {village}.'
   appeau:
     won: 'Nouvel appeau : {name}.'
     grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.

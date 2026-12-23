@@ -1,6 +1,7 @@
 import type { FestivalQuest } from '~/type/festival'
 import { createSharedComposable, useIntervalFn } from '@vueuse/core'
 import { festivals } from '~/data/festivals'
+import { PC_APP_OF_STAT } from '~/data/pc/unlocks'
 import { useFestivalStore } from '~/stores/festival'
 import { daysLeft } from '~/utils/festivalCalendar'
 
@@ -24,11 +25,20 @@ export const useFestival = createSharedComposable(() => {
       : []
   }))
   watch(owedRewards, ids => ids.forEach(id => useInventoryStore().add(id, 1, { toast: true })), { immediate: true })
-  /** Une fête sans quêtes n'est pas encore codée : rien à montrer. */
-  const quests = computed(() => edition.value?.festival.quests ?? [])
   const progress = computed(() => edition.value
     ? store.editions[edition.value.key]
     : undefined)
+  const pcApps = usePcAppsStore()
+  /** Toutes les quêtes de l'édition : leurs compteurs sont relevés d'emblée. */
+  const all = computed(() => edition.value?.festival.quests ?? [])
+  /**
+   * Celles que le joueur peut faire : pas d'application du PC pas encore arrivée.
+   * Une fête sans quêtes n'est pas encore codée : rien à montrer.
+   */
+  const quests = computed(() => all.value.filter((q) => {
+    const app = PC_APP_OF_STAT[q.stat]
+    return !app || pcApps.isOpen(app) || !!progress.value?.claimed[q.id]
+  }))
   const left = computed(() => edition.value
     ? daysLeft(edition.value, store.now)
     : 0)
@@ -42,10 +52,10 @@ export const useFestival = createSharedComposable(() => {
 
   // Au premier passage d'une édition, on relève les compteurs.
   watch(edition, (value) => {
-    if (!value || !quests.value.length || store.editions[value.key])
+    if (!value || !all.value.length || store.editions[value.key])
       return
     store.editions[value.key] = {
-      baseline: Object.fromEntries(quests.value.map(q => [
+      baseline: Object.fromEntries(all.value.map(q => [
         q.stat,
         stat(q.stat),
       ])),

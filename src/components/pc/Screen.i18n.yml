@@ -19,6 +19,8 @@ fr:
   newMessage: T'a envoyé un message.
   newMail: Nouveau mail
   newPost: A posté sur Touitère.
+  fresh: Nouveau
+  arrived: Nouveau sur l'ordi
   drunk: '{level}.'
   wifi: Wi-Fi du cyber, 3 barres sur 4 tant que personne ne télécharge.
   apps:
@@ -91,6 +93,8 @@ en:
   newMessage: Sent you a message.
   newMail: New mail
   newPost: Posted on Touitère.
+  fresh: New
+  arrived: New on the computer
   drunk: '{level}.'
   wifi: Cybercafé Wi-Fi, 3 bars out of 4 as long as nobody downloads anything.
   apps:

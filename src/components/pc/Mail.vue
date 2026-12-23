@@ -18,13 +18,14 @@ type Folder = 'inbox' | 'spam'
 const folder = ref<Folder>('inbox')
 const openId = ref<string | null>(null)
 
+const pcApps = usePcAppsStore()
 const root = ref<HTMLElement | null>(null)
 const { width } = useElementSize(root)
 const narrow = computed(() => width.value > 0 && width.value < 560)
 
 const list = computed(() => bar.inbox.filter(m => (folder.value === 'spam') === !!m.mail.spam))
 /** Mails of the market that ask for an answer, newest first. */
-const decisionRows = computed(() => folder.value === 'inbox'
+const decisionRows = computed(() => folder.value === 'inbox' && pcApps.isOpen('etron')
   ? market.decisions
       .map(entry => ({
         entry,

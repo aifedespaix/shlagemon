@@ -1,3 +1,4 @@
+import type { PcLockedApp } from '~/data/pc/unlocks'
 import type { QuestTarget } from '~/type/quest'
 
 /**
@@ -6,7 +7,7 @@ import type { QuestTarget } from '~/type/quest'
  * une suite d'épreuves, dans l'ordre ; seuls les exploits faits pendant
  * l'épreuve en cours comptent.
  */
-const poi = (place: Extract<QuestTarget, { kind: 'poi' }>['poi'], zone?: string): QuestTarget => ({ kind: 'poi', poi: place, zone })
+const poi = (place: Extract<QuestTarget, { kind: 'poi' }>['poi'], zone?: string, app?: PcLockedApp): QuestTarget => ({ kind: 'poi', poi: place, zone, app })
 const pc = poi('bar')
 
 /** Ce qu'on compte, et où le faire (rien quand cela se fait partout). */
@@ -30,8 +31,8 @@ const TARGETS = {
   sudoku: pc,
   picross: pc,
   sokoban: pc,
-  splotsearch: pc,
-  etrcwin: pc,
+  splotsearch: poi('bar', undefined, 'player'),
+  etrcwin: poi('bar', undefined, 'etron'),
   barRounds: pc,
   troc: poi('bar', 'village-clitoland'),
   arenawin: poi('arena'),

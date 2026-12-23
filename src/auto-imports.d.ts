@@ -433,6 +433,8 @@ declare global {
   const useParallax: typeof import('@vueuse/core').useParallax
   const useParentElement: typeof import('@vueuse/core').useParentElement
   const usePcActions: typeof import('./composables/usePcShell').usePcActions
+  const usePcApps: typeof import('./composables/usePcApps').usePcApps
+  const usePcAppsStore: typeof import('./stores/pcApps').usePcAppsStore
   const usePcContextMenu: typeof import('./composables/usePcContextMenu').usePcContextMenu
   const usePcContextMenuHost: typeof import('./composables/usePcContextMenu').usePcContextMenuHost
   const usePcDialogs: typeof import('./composables/usePcShell').usePcDialogs
@@ -1253,6 +1255,8 @@ declare module 'vue' {
     readonly useParallax: UnwrapRef<typeof import('@vueuse/core')['useParallax']>
     readonly useParentElement: UnwrapRef<typeof import('@vueuse/core')['useParentElement']>
     readonly usePcActions: UnwrapRef<typeof import('./composables/usePcShell')['usePcActions']>
+    readonly usePcApps: UnwrapRef<typeof import('./composables/usePcApps')['usePcApps']>
+    readonly usePcAppsStore: UnwrapRef<typeof import('./stores/pcApps')['usePcAppsStore']>
     readonly usePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenu']>
     readonly usePcContextMenuHost: UnwrapRef<typeof import('./composables/usePcContextMenu')['usePcContextMenuHost']>
     readonly usePcDialogs: UnwrapRef<typeof import('./composables/usePcShell')['usePcDialogs']>
