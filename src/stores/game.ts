@@ -1,3 +1,4 @@
+import type { MoneyKind } from '~/utils/statsLog'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -14,10 +15,14 @@ export const useGameStore = defineStore('game', () => {
 
   interface CurrencyOptions {
     toast?: boolean
+    /** Catégorie pour l'écran de statistiques. */
+    source?: MoneyKind
   }
 
   function addShlagidolar(amount: number, options: CurrencyOptions = {}) {
+    const before = shlagidolar.value
     shlagidolar.value = Math.ceil(shlagidolar.value + amount)
+    useStatsStore().recordMoney(shlagidolar.value - before, options.source)
     if (amount > 0 && options.toast) {
       toast.success(i18n.global.t('stores.game.toast.shlagidolar', {
         amount: fmtAmount(amount),

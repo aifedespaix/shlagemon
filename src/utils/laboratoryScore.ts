@@ -12,13 +12,15 @@ import { isLowPowerDevice } from './lowPower'
 export type LabMood = 'calm' | 'taurus' | 'squadron' | 'mother' | 'storm' | 'belt' | 'frenzy' | 'frenzyHeld'
 
 type BassStyle = 'none' | 'sub' | 'pedal' | 'pulse' | 'drive'
-type ArpStyle = 'none' | 'slow' | 'bell' | 'pent' | 'fast'
-type DrumStyle = 'none' | 'epic' | 'heart' | 'four' | 'war' | 'break'
+type ArpStyle = 'none' | 'gallop' | 'bell' | 'pent' | 'fast'
+type DrumStyle = 'none' | 'march' | 'timpani' | 'heart' | 'four' | 'war' | 'break'
 
 interface Chord {
   root: number
   tones: number[]
 }
+
+type Theme = Array<Array<[number, number, number]>>
 
 interface MoodSpec {
   bpm: number
@@ -30,15 +32,15 @@ interface MoodSpec {
   stab: boolean
   /** Niveau de sortie de l'humeur, calé pour sonner au même volume que les pistes du jeu. */
   level: number
-  /** Thème héroïque joué aux cuivres, une phrase sur deux. */
-  theme?: boolean
+  /** Thème joué aux cuivres : quatre mesures de [pas, degré de ré mineur, durée en pas]. */
+  theme?: Theme
   /** Mélodie principale (supersaw) et roulements de caisse claire. */
   lead?: boolean
   /** Sons diégétiques tirés au hasard : type, probabilité par mesure. */
   world: Array<{ kind: LabSfxKind, chance: number }>
 }
 
-const MIN9 = [0, 3, 7, 10, 14]
+const MAJ = [0, 4, 7, 12]
 const MAJ7 = [0, 4, 7, 11]
 const ADD9 = [0, 4, 7, 14]
 const MIN = [0, 3, 7, 12]
@@ -46,26 +48,231 @@ const DIM = [0, 3, 6, 9]
 const PHRYG = [0, 1, 3, 5, 7, 8, 10, 12]
 const PENT = [0, 3, 5, 7, 10, 12, 15, 17]
 
-const MOODS: Record<LabMood, MoodSpec> = {
-  calm: {
-    bpm: 68,
+/**
+ * Morceaux de croisière de la guerre intergalactique (humeur calme) : ils
+ * s'enchaînent toutes les `SUITE_BARS` mesures et après chaque événement.
+ */
+const CRUISE: MoodSpec[] = [
+  // L'offensive : galop de cordes et caisse claire.
+  {
+    bpm: 112,
     chords: [
-      { root: 50, tones: MIN9 },
-      { root: 46, tones: MAJ7 },
-      { root: 53, tones: MAJ7 },
-      { root: 48, tones: ADD9 },
+      { root: 50, tones: MIN },
+      { root: 46, tones: MAJ },
+      { root: 53, tones: MAJ },
+      { root: 48, tones: MAJ },
     ],
-    pad: 0.9,
-    bass: 'sub',
-    arp: 'slow',
-    drums: 'epic',
+    pad: 0.5,
+    bass: 'pulse',
+    arp: 'gallop',
+    drums: 'march',
     stab: false,
-    theme: true,
-    level: 2.7,
+    level: 3.2,
+    theme: [
+      [
+        [0, 7, 3],
+        [3, 7, 1],
+        [4, 11, 8],
+        [12, 9, 2],
+        [14, 11, 2],
+      ],
+      [
+        [0, 12, 6],
+        [6, 11, 2],
+        [8, 9, 8],
+      ],
+      [
+        [0, 9, 3],
+        [3, 9, 1],
+        [4, 13, 8],
+        [12, 11, 2],
+        [14, 13, 2],
+      ],
+      [
+        [0, 13, 4],
+        [4, 14, 4],
+        [8, 15, 8],
+      ],
+    ],
     world: [
-      { kind: 'labRadio', chance: 0.12 },
+      { kind: 'labRadio', chance: 0.15 },
     ],
   },
+  // La flotte : lent mais immense, grands cuivres et timbales.
+  {
+    bpm: 92,
+    chords: [
+      { root: 46, tones: MAJ },
+      { root: 48, tones: MAJ },
+      { root: 50, tones: MIN },
+      { root: 50, tones: MIN },
+    ],
+    pad: 0.9,
+    bass: 'pulse',
+    arp: 'gallop',
+    drums: 'timpani',
+    stab: false,
+    level: 3.2,
+    theme: [
+      [
+        [0, 9, 4],
+        [4, 12, 12],
+      ],
+      [
+        [0, 10, 4],
+        [4, 13, 12],
+      ],
+      [
+        [0, 14, 10],
+        [10, 13, 2],
+        [12, 11, 4],
+      ],
+      [
+        [0, 11, 16],
+      ],
+    ],
+    world: [
+      { kind: 'labHum', chance: 0.15 },
+    ],
+  },
+  // La charge : tout le monde fonce.
+  {
+    bpm: 132,
+    chords: [
+      { root: 50, tones: MIN },
+      { root: 48, tones: MAJ },
+      { root: 46, tones: MAJ },
+      { root: 48, tones: MAJ },
+    ],
+    pad: 0.35,
+    bass: 'drive',
+    arp: 'fast',
+    drums: 'four',
+    stab: false,
+    level: 2.5,
+    theme: [
+      [
+        [0, 14, 2],
+        [3, 14, 2],
+        [6, 11, 2],
+        [8, 14, 4],
+        [12, 16, 4],
+      ],
+      [
+        [0, 15, 6],
+        [6, 13, 2],
+        [8, 10, 8],
+      ],
+      [
+        [0, 12, 2],
+        [3, 12, 2],
+        [6, 9, 2],
+        [8, 12, 4],
+        [12, 14, 4],
+      ],
+      [
+        [0, 13, 4],
+        [4, 15, 4],
+        [8, 17, 8],
+      ],
+    ],
+    world: [
+      { kind: 'labFlyby', chance: 0.4 },
+    ],
+  },
+  // La marche de l'ennemi : lourde et menaçante.
+  {
+    bpm: 104,
+    chords: [
+      { root: 50, tones: MIN },
+      { root: 50, tones: MIN },
+      { root: 46, tones: MAJ },
+      { root: 45, tones: MAJ },
+    ],
+    pad: 0.45,
+    bass: 'drive',
+    arp: 'gallop',
+    drums: 'march',
+    stab: false,
+    level: 3.4,
+    theme: [
+      [
+        [0, 7, 4],
+        [4, 7, 4],
+        [8, 7, 3],
+        [11, 9, 1],
+        [12, 11, 4],
+      ],
+      [
+        [0, 9, 3],
+        [3, 11, 1],
+        [4, 7, 12],
+      ],
+      [
+        [0, 12, 4],
+        [4, 12, 4],
+        [8, 12, 3],
+        [11, 11, 1],
+        [12, 9, 4],
+      ],
+      [
+        [0, 8, 8],
+        [8, 11, 8],
+      ],
+    ],
+    world: [
+      { kind: 'labRadio', chance: 0.25 },
+    ],
+  },
+  // La contre-attaque : lumineuse, celle qui donne envie de gagner.
+  {
+    bpm: 122,
+    chords: [
+      { root: 53, tones: MAJ },
+      { root: 48, tones: MAJ },
+      { root: 50, tones: MIN },
+      { root: 46, tones: MAJ7 },
+    ],
+    pad: 0.45,
+    bass: 'pulse',
+    arp: 'pent',
+    drums: 'break',
+    stab: false,
+    level: 2.9,
+    theme: [
+      [
+        [0, 9, 4],
+        [4, 11, 4],
+        [8, 16, 6],
+        [14, 15, 2],
+      ],
+      [
+        [0, 15, 6],
+        [6, 13, 2],
+        [8, 10, 8],
+      ],
+      [
+        [0, 11, 4],
+        [4, 14, 4],
+        [8, 18, 6],
+        [14, 17, 2],
+      ],
+      [
+        [0, 16, 4],
+        [4, 14, 4],
+        [8, 12, 8],
+      ],
+    ],
+    world: [
+      { kind: 'labRadio', chance: 0.2 },
+    ],
+  },
+]
+
+/** Mesures d'un morceau de croisière avant de passer au suivant. */
+const SUITE_BARS = 16
+
+const MOODS: Record<Exclude<LabMood, 'calm'>, MoodSpec> = {
   taurus: {
     bpm: 80,
     chords: [
@@ -83,7 +290,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'bell',
     drums: 'heart',
     stab: false,
-    level: 3.0,
+    level: 3.9,
     world: [
       { kind: 'labLock', chance: 0.4 },
     ],
@@ -101,7 +308,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'fast',
     drums: 'four',
     stab: false,
-    level: 2.2,
+    level: 2.9,
     world: [
       { kind: 'labFlyby', chance: 0.7 },
       { kind: 'labRadio', chance: 0.45 },
@@ -126,7 +333,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'none',
     drums: 'war',
     stab: true,
-    level: 2.0,
+    level: 2.6,
     world: [
       { kind: 'labHum', chance: 0.35 },
       { kind: 'labAlarm', chance: 0.18 },
@@ -147,7 +354,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'bell',
     drums: 'none',
     stab: false,
-    level: 3.3,
+    level: 4.3,
     world: [
       { kind: 'labWhoosh', chance: 0.4 },
     ],
@@ -165,7 +372,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'pent',
     drums: 'break',
     stab: false,
-    level: 2.4,
+    level: 3.1,
     world: [
       { kind: 'labRadio', chance: 0.3 },
     ],
@@ -184,7 +391,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'fast',
     drums: 'heart',
     stab: false,
-    level: 3.3,
+    level: 4.3,
     world: [],
   },
   // Rafale en cours : le « drop », tout plein, qui donne envie de ne pas relâcher.
@@ -202,29 +409,30 @@ const MOODS: Record<LabMood, MoodSpec> = {
     drums: 'four',
     stab: false,
     lead: true,
-    level: 2.2,
+    level: 2.9,
     world: [],
   },
 }
 
 const ARP_PATTERNS: Record<Exclude<ArpStyle, 'none'>, number[]> = {
-  slow: [
+  // Ostinato de cordes au galop : « ta, ta-ta » sur la fondamentale et la quinte.
+  gallop: [
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    2,
+    -1,
+    2,
+    2,
     0,
     -1,
     2,
-    -1,
-    1,
-    -1,
-    3,
-    -1,
     2,
-    -1,
-    1,
-    -1,
-    4,
-    -1,
-    2,
-    -1,
   ],
   bell: [
     0,
@@ -358,31 +566,6 @@ const LEAD_BARS: number[][] = [
     -1,
   ],
 ]
-/**
- * Thème héroïque de l'espace : [pas, degré de ré mineur, durée en pas], une
- * mesure par accord (ré mineur, si bémol, fa, do).
- */
-const HERO_BARS: Array<Array<[number, number, number]>> = [
-  [
-    [0, 7, 6],
-    [6, 11, 10],
-  ],
-  [
-    [0, 12, 6],
-    [6, 11, 2],
-    [8, 9, 8],
-  ],
-  [
-    [0, 11, 4],
-    [4, 13, 4],
-    [8, 14, 8],
-  ],
-  [
-    [0, 13, 10],
-    [10, 11, 6],
-  ],
-]
-
 const degreeToMidi = (degree: number) => 38 + 12 * Math.floor(degree / 7) + D_MINOR[((degree % 7) + 7) % 7]
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
@@ -403,8 +586,9 @@ export interface LabScore {
  * @param sfxDestination - Sortie des sons diégétiques et volume associé.
  * @param sfxVolume - Volume des effets, de 0 à 1.
  * @param allowsSfx - Filtre des sons diégétiques que le joueur veut entendre.
+ * @param firstSuite - Morceau de croisière joué en premier (au hasard par défaut).
  */
-export function startLabScore(ctx: AudioContext, destination: AudioNode, volume: number, sfxDestination: AudioNode, sfxVolume: number, allowsSfx: (kind: LabSfxKind) => boolean = () => true): LabScore {
+export function startLabScore(ctx: AudioContext, destination: AudioNode, volume: number, sfxDestination: AudioNode, sfxVolume: number, allowsSfx: (kind: LabSfxKind) => boolean = () => true, firstSuite = Math.floor(Math.random() * CRUISE.length)): LabScore {
   const master = ctx.createGain()
   master.gain.value = 0
   master.gain.setTargetAtTime(volume, ctx.currentTime, 1.2)
@@ -412,14 +596,23 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
   // Tout passe par `mix` (niveau de l'humeur) puis par un limiteur, pour jouer
   // fort sans saturer.
   const limiter = ctx.createDynamicsCompressor()
-  limiter.threshold.value = -10
+  limiter.threshold.value = -8
   limiter.knee.value = 6
   limiter.ratio.value = 12
   limiter.attack.value = 0.004
   limiter.release.value = 0.25
   limiter.connect(master)
   const mix = ctx.createGain()
-  mix.gain.value = MOODS.calm.level
+  let suite = firstSuite % CRUISE.length
+  let suiteBar = 0
+  const specOf = (name: LabMood) => name === 'calm'
+    ? CRUISE[suite]
+    : MOODS[name]
+  const nextSuite = () => {
+    suite = (suite + 1) % CRUISE.length
+    suiteBar = 0
+  }
+  mix.gain.value = CRUISE[suite].level
   mix.connect(limiter)
   const echo = ctx.createDelay(1)
   const echoFeedback = ctx.createGain()
@@ -641,39 +834,49 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
           })
         }
         else {
-          tone(t, spec.arp === 'slow'
-            ? 1.2
-            : 0.18, hz(note), {
-            type: spec.arp === 'slow'
-              ? 'triangle'
+          const gallop = spec.arp === 'gallop'
+          tone(t, gallop
+            ? 0.12
+            : 0.18, hz(gallop
+            ? note - 12
+            : note), {
+            type: gallop
+              ? 'sawtooth'
               : 'square',
             vol: spec.arp === 'fast'
               ? 0.045
               : 0.05,
-            lp: 3000,
+            lp: gallop ? 1800 : 3000,
             lpEnd: 900,
-            send: 0.35,
+            send: gallop ? 0.15 : 0.35,
           })
         }
       }
     }
-    if (spec.theme && bar % 8 < 4) {
-      for (const [at, degree, length] of HERO_BARS[bar % HERO_BARS.length]) {
+    // Forme d'un morceau : thème, respiration, thème, puis thème à l'octave.
+    const phrase = Math.floor(suiteBar / 4) % 4
+    if (spec.theme && phrase !== 1) {
+      for (const [at, degree, length] of spec.theme[suiteBar % spec.theme.length]) {
         if (at !== stepIndex)
           continue
         const midi = degreeToMidi(degree) + 12
         // Cuivres : deux dents de scie désaccordées et l'octave en dessous.
-        for (const [note, detune] of [
+        const voices: Array<[number, number]> = [
           [midi, -7],
           [midi, 7],
           [midi - 12, 0],
-        ]) {
-          tone(t, stepDur * length * 1.15, hz(note), {
+        ]
+        if (phrase === 3 && !lite)
+          voices.push([midi + 12, 4])
+        for (const [note, detune] of voices) {
+          tone(t, stepDur * length * 1.1, hz(note), {
             type: 'sawtooth',
-            vol: 0.05,
-            attack: 0.09,
-            lp: 900,
-            lpEnd: 2600,
+            vol: note > midi
+              ? 0.02
+              : 0.05,
+            attack: 0.04,
+            lp: 1100,
+            lpEnd: 3000,
             detune,
             send: 0.3,
           })
@@ -681,13 +884,29 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
       }
     }
     switch (spec.drums) {
-      case 'epic':
-        // Timbales au début de la mesure, roulement avant la reprise du thème.
+      case 'march':
+        if (stepIndex === 0 || stepIndex === 8)
+          kick(t)
         if (stepIndex === 0)
-          tom(t, 73, 0.4)
-        if (stepIndex === 10)
+          tom(t, 73, 0.35)
+        if ([4, 7, 8, 12, 14, 15].includes(stepIndex)) {
+          snare(t, stepIndex === 4 || stepIndex === 12
+            ? 0.2
+            : 0.1)
+        }
+        break
+      case 'timpani':
+        // Timbales au début de la mesure, roulement avant la phrase suivante.
+        if (stepIndex === 0 || stepIndex === 8) {
+          tom(t, 73, stepIndex === 0
+            ? 0.5
+            : 0.3)
+        }
+        if (stepIndex === 6 || stepIndex === 14)
           tom(t, 55, 0.22)
-        if (bar % 4 === 3 && stepIndex >= 12)
+        if (stepIndex === 12)
+          snare(t, 0.18)
+        if (suiteBar % 4 === 3 && stepIndex >= 12)
           tom(t, 73, 0.12 + (stepIndex - 12) * 0.07)
         break
       case 'heart':
@@ -789,7 +1008,10 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
         const crash = pending
         mood = crash
         pending = null
-        mix.gain.setTargetAtTime(MOODS[mood].level, nextTime, 0.2)
+        // Retour au calme après un événement : on change de morceau.
+        if (mood === 'calm')
+          nextSuite()
+        mix.gain.setTargetAtTime(specOf(mood).level, nextTime, 0.2)
         hit(nextTime, 1.4, {
           type: 'bandpass',
           f: 400,
@@ -799,16 +1021,29 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
         })
         tom(nextTime, 55, 0.5)
       }
-      const spec = MOODS[mood]
+      else if (mood === 'calm' && step === 0 && suiteBar >= SUITE_BARS) {
+        nextSuite()
+        mix.gain.setTargetAtTime(CRUISE[suite].level, nextTime, 0.2)
+        hit(nextTime, 1.4, {
+          type: 'highpass',
+          f: 3000,
+          vol: 0.12,
+        })
+      }
+      const spec = specOf(mood)
       const stepDur = 60 / spec.bpm / 4
-      const chord = spec.chords[bar % spec.chords.length]
+      const chord = spec.chords[(mood === 'calm'
+        ? suiteBar
+        : bar) % spec.chords.length]
       if (step === 0)
         playBar(spec, nextTime, chord, stepDur)
       playStep(spec, nextTime, step, chord, stepDur)
       nextTime += stepDur
       step = (step + 1) % 16
-      if (step === 0)
+      if (step === 0) {
         bar++
+        suiteBar++
+      }
     }
   }, 120)
 

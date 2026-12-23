@@ -109,7 +109,7 @@ export const useCasinoStore = defineStore('casino', () => {
     else if (currency === 'shlagpur')
       game.addShlagpur(-amount)
     else
-      game.addShlagidolar(-amount)
+      game.addShlagidolar(-amount, { source: 'casino' })
   }
 
   /** Change une monnaie contre des jetons (frais de 5 %). */
@@ -136,7 +136,7 @@ export const useCasinoStore = defineStore('casino', () => {
     const dollars = dollarsForChips(count, level.value)
     chips.value -= count
     chipsToDollarsUsed.value += count
-    game.addShlagidolar(dollars)
+    game.addShlagidolar(dollars, { source: 'casino' })
     lastExchange.value = { side: 'chips', qty: count }
     return { chips: count, dollars }
   }
@@ -168,6 +168,7 @@ export const useCasinoStore = defineStore('casino', () => {
     chips.value += payout - bet
     totalWagered.value += bet
     totalWon.value += payout
+    useStatsStore().recordCasino('roulette', bet, payout)
     return { pocket, bet, payout }
   }
 
@@ -181,6 +182,7 @@ export const useCasinoStore = defineStore('casino', () => {
     chips.value += payout - stake
     totalWagered.value += stake
     totalWon.value += payout
+    useStatsStore().recordCasino('slots', stake, payout)
     return { reels, stake, payout }
   }
 
@@ -194,6 +196,7 @@ export const useCasinoStore = defineStore('casino', () => {
       notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout
     totalWon.value += hand.payout
+    useStatsStore().recordCasino('blackjack', hand.stake, hand.payout)
   }
 
   /** Distribue une main : le croupier montre une carte, la seconde est tirée mais cachée. */
@@ -269,6 +272,7 @@ export const useCasinoStore = defineStore('casino', () => {
       return false
     chips.value -= stake * TAROT_DEPOSIT_MULT
     totalWagered.value += stake * TAROT_DEPOSIT_MULT
+    useStatsStore().recordCasino('tarot', stake * TAROT_DEPOSIT_MULT, 0)
     tarot.value = newTarotGame(stake, opponents ?? drawOpponents(4, rng), rng)
     tarotPaid.value = false
     return true
@@ -284,6 +288,7 @@ export const useCasinoStore = defineStore('casino', () => {
       const back = Math.max(0, s.deposit + s.result.chips)
       chips.value += back
       totalWon.value += back
+      useStatsStore().recordCasino('tarot', 0, back)
       tarotPaid.value = true
       if (s.result.chips > 0)
         notifyAchievement({ type: 'tally', key: 'tarot' })
@@ -302,6 +307,7 @@ export const useCasinoStore = defineStore('casino', () => {
       return false
     chips.value -= buyIn
     totalWagered.value += buyIn
+    useStatsStore().recordCasino('poker', buyIn, 0)
     poker.value = newPokerGame(buyIn, opponents ?? drawOpponents(4, rng), rng)
     pokerPaid.value = false
     return true
@@ -316,6 +322,7 @@ export const useCasinoStore = defineStore('casino', () => {
       const back = s.stacks[0]
       chips.value += back
       totalWon.value += back
+      useStatsStore().recordCasino('poker', 0, back)
       pokerPaid.value = true
       if (back > s.buyIn)
         notifyAchievement({ type: 'tally', key: 'poker' })

@@ -13,6 +13,7 @@ fr:
   dexCount: '{owned} Shlagémons possédés sur {total}'
   dexCountHint: Voir les Shlagémons manquants
   statsHint: Voir mes statistiques
+  complete: Complet
 en:
   inventory: Inventory
   achievements: Quests and achievements
@@ -28,3 +29,4 @@ en:
   dexCount: '{owned} of {total} Shlagemons owned'
   dexCountHint: See missing Shlagemons
   statsHint: See my statistics
+  complete: Complete

@@ -1,0 +1,78 @@
+fr:
+  earned: Gagné
+  spent: Dépensé
+  etrc: Bourse ÉTRC
+  realised: réalisé à la vente
+  casino: Casino
+  wagered: '{n} misés'
+  sources: D'où vient l'argent
+  sinks: Où il part
+  course: Cours de l'ÉTRC
+  average: 'ton prix moyen : {n}'
+  before: il y a quelques jours
+  now: maintenant
+  market: Ta bourse
+  invested: Investi au total
+  cashed: Encaissé
+  shares: Actions détenues
+  latent: Gain latent
+  best: Meilleure vente
+  worst: Pire vente
+  games: Casino, jeu par jeu
+  gamesNote: gagné − misé
+  shlagpur: Schlags purs gagnés
+  kind:
+    combat: Combats
+    bourse: Bourse
+    sales: Ventes
+    shop: Boutiques
+    casino: Casino
+    care: Élevage et dojo
+    games: Mini-jeux
+    bar: Bar
+    other: Autres
+  game:
+    slots: Machines
+    roulette: Roulette
+    blackjack: Blackjack
+    tarot: Tarot
+    poker: Poker
+en:
+  earned: Earned
+  spent: Spent
+  etrc: ETRC market
+  realised: realised on sales
+  casino: Casino
+  wagered: '{n} wagered'
+  sources: Where money comes from
+  sinks: Where it goes
+  course: ETRC price
+  average: 'your average price: {n}'
+  before: a few days ago
+  now: now
+  market: Your portfolio
+  invested: Total invested
+  cashed: Cashed in
+  shares: Shares held
+  latent: Unrealised gain
+  best: Best sale
+  worst: Worst sale
+  games: Casino, game by game
+  gamesNote: won − wagered
+  shlagpur: Pure Schlags earned
+  kind:
+    combat: Fights
+    bourse: Market
+    sales: Sales
+    shop: Shops
+    casino: Casino
+    care: Breeding and dojo
+    games: Mini-games
+    bar: Bar
+    other: Other
+  game:
+    slots: Slots
+    roulette: Roulette
+    blackjack: Blackjack
+    tarot: Tarot
+    poker: Poker

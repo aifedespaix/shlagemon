@@ -56,6 +56,7 @@ export const useSlipItemStore = defineStore('slipItem', () => {
     if (!item || !mon || reasonFor(mon))
       return false
     const result = applySlipEffect(item.id as SlipEffectId, mon)
+    useStatsStore().recordSlip('scams')
     inventory.remove(item.id)
     usage.markUsed(item.id)
     toast(i18n.global.t(`stores.slipItem.result.${result}`, {

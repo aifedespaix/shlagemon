@@ -180,7 +180,7 @@ export const useBreedingStore = defineStore('breeding', () => {
     if (game.shlagidolar < cost)
       return false
 
-    game.addShlagidolar(-cost)
+    game.addShlagidolar(-cost, { source: 'care' })
     const startedAt = Date.now()
     state.byType[type] = {
       type,

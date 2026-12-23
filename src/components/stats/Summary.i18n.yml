@@ -1,0 +1,74 @@
+fr:
+  card: Carte de dresseur
+  title: 'Le {noun} {mood}'
+  noun:
+    gambler: Flambeur
+    trader: Boursicoteur
+    breeder: Éleveur
+    gamer: Joueur
+    hunter: Chasseur de shiny
+    trainer: Dresseur
+  mood:
+    night: noctambule
+    frantic: frénétique
+    methodical: méthodique
+  played: '{time} de jeu'
+  completed: Shlagédex complété le {date}
+  species: '{n} espèces'
+  shiny: '{n} shiny'
+  kings: '{n} rois'
+  wins: Victoires
+  winRate: '{n} % des combats'
+  fortune: Fortune gagnée
+  luck: Chance aux captures
+  luckSub: captures de plus qu'attendu
+  streak: Série en cours
+  days: '{n} j'
+  record: 'record : {n} j'
+  activity: Activité
+  activityNote: temps de jeu par jour
+  monthAgo: il y a 30 jours
+  today: aujourd'hui
+  highlights: Faits marquants
+  hit: Plus gros coup
+  bestStreak: Plus longue série de victoires
+  bestSale: Meilleur coup en bourse
+  drought: Shiny le plus désiré (combats)
+  buddy: Fidèle compagnon
+en:
+  card: Trainer card
+  title: 'The {mood} {noun}'
+  noun:
+    gambler: High roller
+    trader: Speculator
+    breeder: Breeder
+    gamer: Gamer
+    hunter: Shiny hunter
+    trainer: Trainer
+  mood:
+    night: night-owl
+    frantic: frantic
+    methodical: methodical
+  played: '{time} of play'
+  completed: Shlagedex completed on {date}
+  species: '{n} species'
+  shiny: '{n} shiny'
+  kings: '{n} kings'
+  wins: Wins
+  winRate: '{n}% of fights'
+  fortune: Money earned
+  luck: Catch luck
+  luckSub: catches above expectations
+  streak: Current streak
+  days: '{n} d'
+  record: 'best: {n} d'
+  activity: Activity
+  activityNote: play time per day
+  monthAgo: 30 days ago
+  today: today
+  highlights: Highlights
+  hit: Biggest hit
+  bestStreak: Longest win streak
+  bestSale: Best stock trade
+  drought: Most awaited shiny (fights)
+  buddy: Faithful companion

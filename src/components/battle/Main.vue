@@ -174,7 +174,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       zone.rewardMultiplier,
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
-    ))
+    ), { source: 'combat' })
     notifyAchievement({
       type: 'battle-win',
       stronger,

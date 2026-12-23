@@ -55,25 +55,18 @@ const tiles = computed(() => {
   ]
 })
 
-const types = computed(() => {
-  const rows = Object.values(shlagemonTypes).map((type) => {
-    const list = mons.value.filter(m => m.base.types.some(ty => ty.id === type.id))
-    return {
-      id: type.id,
-      name: t(type.name),
-      count: list.length,
-      shiny: list.filter(m => m.isShiny || m.ultraUnlocked).length,
-    }
-  }).filter(row => row.count)
-  const max = Math.max(1, ...rows.map(r => r.count))
-  return rows.sort((a, b) => b.count - a.count).map(r => ({ ...r, percent: (r.count / max) * 100 }))
-})
+const types = computed(() => Object.values(shlagemonTypes).map(type => ({
+  label: t(type.name),
+  value: mons.value.filter(m => m.base.types.some(ty => ty.id === type.id)).length,
+})))
 
-const bands = computed(() => {
-  const list = rarityHistogram(mons.value, spoiled.value)
-  const max = Math.max(1, ...list.map(b => b.count))
-  return list.map(b => ({ ...b, percent: (b.count / max) * 100 }))
-})
+const growth = computed(() => stats.days.map(day => ({
+  value: day.species,
+  tip: `${day.d} : ${day.species}`,
+})))
+
+const bands = computed(() => rarityHistogram(mons.value, spoiled.value)
+  .map(band => ({ value: band.count, tip: `${band.label} : ${band.count}`, label: band.label })))
 
 const rows = computed(() => [
   {
@@ -128,27 +121,16 @@ const completed = computed(() => {
       <StatsTile v-for="tile in tiles" :key="tile.label" v-bind="tile" />
     </div>
     <div class="grid gap-2.5 md:grid-cols-2">
-      <StatsCard :title="t(`${k}.types`)" :note="t(`${k}.typesNote`)">
-        <div class="flex flex-col gap-1 text-xs">
-          <div v-for="row in types" :key="row.id" class="grid grid-cols-[6.5rem_1fr_4rem] items-center gap-2">
-            <span class="truncate">{{ row.name }}</span>
-            <span class="h-1.5 overflow-hidden rounded-full bg-gray-500/25">
-              <span class="block h-full rounded-full bg-brand-500" :style="{ width: `${row.percent}%` }" />
-            </span>
-            <b class="text-right tabular-nums">{{ row.count }} · ✦{{ row.shiny }}</b>
-          </div>
-        </div>
+      <StatsCard :title="t(`${k}.types`)">
+        <StatsDonut :parts="types" :center="String(mons.length)" />
       </StatsCard>
       <StatsCard :title="t(`${k}.rarities`)">
-        <div class="h-28 flex items-end gap-1.5">
-          <div v-for="band in bands" :key="band.label" class="h-full min-w-0 flex flex-1 flex-col items-center justify-end gap-0.5 text-[11px]">
-            <b class="tabular-nums">{{ band.count }}</b>
-            <span class="w-full rounded-t bg-brand-500" :style="{ height: `${band.percent * 0.65}%` }" />
-            <span class="opacity-60">{{ band.label }}</span>
-          </div>
-        </div>
+        <StatsColumns :items="bands" :axis="bands.map(b => b.label)" />
         <StatsLines :rows="rows" class="mt-1.5" />
       </StatsCard>
     </div>
+    <StatsCard :title="t(`${k}.growth`)" :note="t(`${k}.growthNote`)">
+      <StatsTrend :points="growth" :axis="[growth[0]?.tip.split(' ')[0] ?? '', t(`${k}.today`)]" />
+    </StatsCard>
   </div>
 </template>

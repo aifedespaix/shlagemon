@@ -106,7 +106,7 @@ export const useDojoStore = defineStore('dojo', () => {
     const cost = costFor(fromRarity, capped)
     if (game.shlagidolar < cost)
       return { ok: false as const, reason: 'insufficient_funds' as const }
-    game.addShlagidolar(-cost)
+    game.addShlagidolar(-cost, { source: 'care' })
     const startedAt = Date.now()
     now.value = startedAt
     byMonId.value[monId] = {

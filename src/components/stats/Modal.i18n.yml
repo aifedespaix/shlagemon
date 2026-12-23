@@ -1,5 +1,10 @@
 fr:
   title: Statistiques
+  summary: Résumé
+  money: Argent
+  leisure: Loisirs
+  others: Autres
+  soon: La courbe se dessine jour après jour.
   collection: Collection
   podiums: Podiums
   battles: Combats
@@ -9,6 +14,11 @@ fr:
   empty: Rien encore, ça se remplit en jouant.
 en:
   title: Statistics
+  summary: Summary
+  money: Money
+  leisure: Fun
+  others: Other
+  soon: The curve draws itself day after day.
   collection: Collection
   podiums: Podiums
   battles: Battles

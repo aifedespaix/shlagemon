@@ -363,7 +363,7 @@ export const useBarStore = defineStore('bar', () => {
       return 0
     const amount = attachmentAmount(mail)
     mailClaimed.value[id] = true
-    game.addShlagidolar(amount)
+    game.addShlagidolar(amount, { source: 'bar' })
     return amount
   }
 
@@ -415,7 +415,7 @@ export const useBarStore = defineStore('bar', () => {
   function buyRound(villageId: VillageZoneId): BarRoundResult | null {
     if (!canAffordRound.value)
       return null
-    game.addShlagidolar(-roundPrice.value)
+    game.addShlagidolar(-roundPrice.value, { source: 'bar' })
     const drinkAt = Date.now()
     drunkUntil.value = addDrink(drunkUntil.value, drinkAt)
     drunkTotalMs.value = drunkUntil.value - drinkAt

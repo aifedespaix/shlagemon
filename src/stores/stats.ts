@@ -1,11 +1,14 @@
 import type { BallId } from '~/data/items/shlageball'
 import type { DexShlagemon } from '~/type/shlagemon'
 import type { MonRecord } from '~/utils/monRecord'
+import type { CasinoGame, DayStat, MoneyKind } from '~/utils/statsLog'
 import { defineStore } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { dayKey } from '~/utils/dayKey'
 import { openAction } from '~/utils/notificationActions'
+import { dayEntry } from '~/utils/statsLog'
 
 /** Compteurs par espèce adverse (au plus une entrée par espèce). */
 export interface SpeciesStat {
@@ -52,6 +55,23 @@ export const useStatsStore = defineStore('stats', () => {
   const longestDrought = ref(0)
   const bestHit = ref(0)
   const bestHitMon = ref<string | null>(null)
+  const days = ref<DayStat[]>([])
+  /** Secondes jouées par heure de la journée. */
+  const hours = ref<number[]>(Array.from<number>({ length: 24 }).fill(0))
+  const income = ref<Partial<Record<MoneyKind, number>>>({})
+  const spending = ref<Partial<Record<MoneyKind, number>>>({})
+  const casino = ref<Partial<Record<CasinoGame, { wagered: number, won: number }>>>({})
+  const bourse = ref({
+    invested: 0,
+    cashed: 0,
+    best: 0,
+    worst: 0,
+  })
+  /** Écoutes par titre de Splotireichy. */
+  const plays = ref<Record<string, number>>({})
+  const slip = ref({ trades: 0, scams: 0, eggs: 0 })
+  /** Captures attendues (somme des chances) et réussies, par ball. */
+  const luck = ref<Partial<Record<BallId, { expected: number, caught: number }>>>({})
 
   const isVisible = ref(false)
   const unlocked = computed(() => dexDone.value !== null)
@@ -65,6 +85,61 @@ export const useStatsStore = defineStore('stats', () => {
     return id
       ? useShlagedexStore().shlagemons.find(m => m.id === id)
       : undefined
+  }
+
+  function today(): DayStat {
+    return dayEntry(days.value, dayKey(Date.now()), useShlagedexStore().capturedBaseIds.size)
+  }
+
+  function add<K extends string>(table: Partial<Record<K, number>>, key: K, n: number) {
+    table[key] = (table[key] ?? 0) + n
+  }
+
+  /** Mouvement de Schlagidolars : positif = gagné. */
+  function recordMoney(delta: number, kind: MoneyKind = 'other') {
+    if (delta > 0) {
+      dollarsEarned.value += delta
+      add(income.value, kind, delta)
+      today().earned += delta
+    }
+    else if (delta < 0) {
+      dollarsSpent.value -= delta
+      add(spending.value, kind, -delta)
+    }
+  }
+
+  function recordCasino(game: CasinoGame, wagered: number, won: number) {
+    const stat = casino.value[game] ??= { wagered: 0, won: 0 }
+    stat.wagered += wagered
+    stat.won += won
+  }
+
+  function recordInvest(cost: number) {
+    bourse.value.invested += cost
+  }
+
+  function recordSale(proceeds: number, paid: number) {
+    const result = Math.round(proceeds - paid)
+    bourse.value.cashed += proceeds
+    bourse.value.best = Math.max(bourse.value.best, result)
+    bourse.value.worst = Math.min(bourse.value.worst, result)
+  }
+
+  function recordPlay(trackId: string) {
+    add(plays.value as Partial<Record<string, number>>, trackId, 1)
+  }
+
+  function recordSlip(kind: 'trades' | 'scams' | 'eggs', n = 1) {
+    slip.value[kind] += n
+  }
+
+  /** Un relevé de présence : jour, heure, Shlagémon principal. */
+  function tick(seconds: number) {
+    const day = today()
+    day.sec += seconds
+    day.species = useShlagedexStore().capturedBaseIds.size
+    hours.value[new Date().getHours()] += seconds
+    bump(owned(useShlagedexStore().activeShlagemon?.id), { mainSec: seconds })
   }
 
   function bump(mon: DexShlagemon | undefined, patch: MonRecord) {
@@ -95,6 +170,7 @@ export const useStatsStore = defineStore('stats', () => {
       streak.value = 0
     }
     else if (outcome === 'win') {
+      today().wins += 1
       streak.value += 1
       bestStreak.value = Math.max(bestStreak.value, streak.value)
     }
@@ -108,7 +184,13 @@ export const useStatsStore = defineStore('stats', () => {
     }
   }
 
-  function recordThrow(ball: BallId, enemyBaseId: string, caught: boolean) {
+  /** `chance` : probabilité affichée au lancer, en %. */
+  function recordThrow(ball: BallId, enemyBaseId: string, caught: boolean, chance?: number) {
+    if (chance !== undefined) {
+      const fortune = luck.value[ball] ??= { expected: 0, caught: 0 }
+      fortune.expected += Math.min(100, Math.max(0, chance)) / 100
+      fortune.caught += caught ? 1 : 0
+    }
     const stat = balls.value[ball] ??= { thrown: 0, caught: 0 }
     stat.thrown += 1
     const target = speciesStat(enemyBaseId)
@@ -176,7 +258,6 @@ export const useStatsStore = defineStore('stats', () => {
     if (started)
       return
     started = true
-    const game = useGameStore()
     const dex = useShlagedexStore()
     const anomaly = useAnomalyStore()
 
@@ -195,16 +276,8 @@ export const useStatsStore = defineStore('stats', () => {
       }
     }, { immediate: true })
 
-    watch(() => game.shlagidolar, (now, before) => {
-      if (now > before)
-        dollarsEarned.value += now - before
-      else
-        dollarsSpent.value += before - now
-    }, { flush: 'sync' })
-
-    useIntervalFn(() => {
-      bump(owned(dex.activeShlagemon?.id), { mainSec: MAIN_TICK_SECONDS })
-    }, MAIN_TICK_SECONDS * 1000)
+    today()
+    useIntervalFn(() => tick(MAIN_TICK_SECONDS), MAIN_TICK_SECONDS * 1000)
   }
 
   function reset() {
@@ -229,6 +302,20 @@ export const useStatsStore = defineStore('stats', () => {
     ])
       counter.value = 0
     bestHitMon.value = null
+    days.value = []
+    hours.value = Array.from<number>({ length: 24 }).fill(0)
+    income.value = {}
+    spending.value = {}
+    casino.value = {}
+    bourse.value = {
+      invested: 0,
+      cashed: 0,
+      best: 0,
+      worst: 0,
+    }
+    plays.value = {}
+    slip.value = { trades: 0, scams: 0, eggs: 0 }
+    luck.value = {}
     isVisible.value = false
   }
 
@@ -251,6 +338,22 @@ export const useStatsStore = defineStore('stats', () => {
     longestDrought,
     bestHit,
     bestHitMon,
+    days,
+    hours,
+    income,
+    spending,
+    casino,
+    bourse,
+    plays,
+    slip,
+    luck,
+    recordMoney,
+    recordCasino,
+    recordInvest,
+    recordSale,
+    recordPlay,
+    recordSlip,
+    tick,
     isVisible,
     unlocked,
     open,
