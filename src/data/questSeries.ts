@@ -21,6 +21,8 @@ export interface QuestSeries {
   /** Niveau à partir duquel la série se propose ; sert aussi à la récompense. */
   level: number
   steps: SeriesStep[]
+  /** Quête cachée : elle n'apparaît qu'une fois sa première étape remplie par hasard. */
+  secret?: boolean
 }
 
 function series(id: string, giver: string, level: number, steps: [string, number, QuestTarget?][], icon?: string): QuestSeries {
@@ -35,6 +37,13 @@ function series(id: string, giver: string, level: number, steps: [string, number
       min,
       target,
     })),
+  }
+}
+
+function secret(...args: Parameters<typeof series>): QuestSeries {
+  return {
+    ...series(...args),
+    secret: true,
   }
 }
 
@@ -335,4 +344,92 @@ export const questSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'bar' },
     ],
   ], 'i-carbon-headphones'),
+  series('sachatte', 'sachatte', 15, [
+    ['captures', 50],
+    ['ballfail', 10],
+    [
+      'hatch',
+      5,
+      { kind: 'poi', poi: 'poulailler' },
+    ],
+    ['shiny', 3],
+    ['captures', 500],
+  ]),
+  series('these', 'prof-merdant', 30, [
+    ['captures', 200],
+    ['rarity100', 1],
+    [
+      'implant',
+      10,
+      { kind: 'poi', poi: 'factory' },
+    ],
+    [
+      'expedition',
+      5,
+      { kind: 'poi', poi: 'laboratory' },
+    ],
+    ['kings', 15],
+  ]),
+  secret('dodo', 'elizabeth-homeless', 10, [
+    [
+      'rest',
+      3,
+      { kind: 'poi', poi: 'restHome' },
+    ],
+    [
+      'couch',
+      3,
+      { kind: 'poi', poi: 'couch' },
+    ],
+    ['burnout', 5],
+    [
+      'rest',
+      15,
+      { kind: 'poi', poi: 'restHome' },
+    ],
+  ]),
+  secret('flambeur', 'bernard-tapi-vert', 40, [
+    [
+      'casinoloss',
+      10,
+      { kind: 'poi', poi: 'casino' },
+    ],
+    [
+      'donate',
+      5,
+      { kind: 'poi', poi: 'emmosuce' },
+    ],
+    [
+      'casinoloss',
+      30,
+      { kind: 'poi', poi: 'casino' },
+    ],
+    [
+      'casinoloss',
+      100,
+      { kind: 'poi', poi: 'casino' },
+    ],
+  ]),
+  secret('poubelles', 'pascal-proute', 10, [
+    [
+      'binopen',
+      20,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'trash',
+      5,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'note',
+      3,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'binopen',
+      50,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ], 'i-carbon-trash-can'),
 ]

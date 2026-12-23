@@ -36,7 +36,6 @@ function lab(kind: Parameters<typeof audio.playLabSfx>[0]) {
 const samples: Record<SoundCategory, () => unknown> = {
   shiny: file('shiny'),
   rarity: file('rarity-100'),
-  anomaly: synth('lootBoom'),
   combat: synth('playerAttack'),
   clicks: synth('click'),
   capture: synth('capCatch'),
