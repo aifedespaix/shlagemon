@@ -5,7 +5,6 @@ fr:
     achievements: Succès
   go: Y aller
   claim: Récupérer
-  claimAll: Tout récupérer ({n})
   claimed: '{n} récompense reçue. | {n} récompenses reçues.'
   toClaim: '{n} récompense à prendre | {n} récompenses à prendre'
   catchUp: '{n} objectif déjà fait, validé. | {n} objectifs déjà faits, validés.'
@@ -13,8 +12,6 @@ fr:
   done: Fait.
   optional: facultatif
   balls: balls
-  title: Titre affiché
-  noTitle: Aucun titre
   main: Quête principale
   path: Tout le parcours
   stamps:
@@ -31,13 +28,14 @@ fr:
   discovery: Découverte
   here: Quêtes ici
   youAreThere: Tu y es
+  navDone: Terminées
+  navBack: Retour
+  claimAll: Tout prendre
   leaveTitle: Abandonner et partir ?
   leaveText: La partie en cours sera perdue.
   leaveConfirm: Abandonner
   leaveCancel: Rester
   choose: Choisir une quête
-  doneList: Terminées ({n})
-  backToOpen: Retour aux quêtes
   short:
     main: Principale
     arc: Ondéjeune
@@ -56,7 +54,6 @@ en:
     achievements: Achievements
   go: Go there
   claim: Claim
-  claimAll: Claim all ({n})
   claimed: '{n} reward received. | {n} rewards received.'
   toClaim: '{n} reward to claim | {n} rewards to claim'
   catchUp: '{n} goal already done, checked off. | {n} goals already done, checked off.'
@@ -64,8 +61,6 @@ en:
   done: Done.
   optional: optional
   balls: balls
-  title: Displayed title
-  noTitle: No title
   main: Main quest
   path: The whole path
   stamps:
@@ -82,13 +77,14 @@ en:
   discovery: Discovery
   here: Quests here
   youAreThere: You're there
+  navDone: Done
+  navBack: Back
+  claimAll: Claim all
   leaveTitle: Give up and go?
   leaveText: The game in progress will be lost.
   leaveConfirm: Give up
   leaveCancel: Stay
   choose: Choose a quest
-  doneList: Done ({n})
-  backToOpen: Back to quests
   short:
     main: Main
     arc: Ondéjeune

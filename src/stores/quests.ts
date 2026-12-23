@@ -20,7 +20,6 @@ export const useQuestsStore = defineStore('quests', () => {
   /** Les petites boîtes des quêtes déjà réclamées ont été distribuées. */
   const smallBoxes = ref(false)
   const tab = ref<'quests' | 'achievements'>('quests')
-  const activeTitle = ref<string | null>(null)
   /** Arc d'Ondéjeune : camp choisi et jour du choix. */
   const arcSide = ref<'caillou' | 'ondejeune' | null>(null)
   const arcChoiceDay = ref<string | null>(null)
@@ -81,7 +80,6 @@ export const useQuestsStore = defineStore('quests', () => {
     initialised.value = false
     smallBoxes.value = false
     tab.value = 'quests'
-    activeTitle.value = null
     arcSide.value = null
     arcChoiceDay.value = null
   }
@@ -94,7 +92,6 @@ export const useQuestsStore = defineStore('quests', () => {
     initialised,
     smallBoxes,
     tab,
-    activeTitle,
     arcSide,
     arcChoiceDay,
     record,

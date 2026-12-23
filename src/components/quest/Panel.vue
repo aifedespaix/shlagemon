@@ -261,17 +261,6 @@ const detailId = computed(() => entry.value.kind === 'main'
   : entry.value.kind === 'series' || entry.value.kind === 'arc'
     ? entry.value.key
     : null)
-/** La molette fait défiler les tuiles, qui ne défilent qu'en largeur. */
-function scrollTiles(e: WheelEvent) {
-  const el = e.currentTarget as HTMLElement
-  if (!e.deltaY || el.scrollWidth <= el.clientWidth)
-    return
-  e.preventDefault()
-  // Certaines souris comptent en lignes et non en pixels.
-  el.scrollLeft += e.deltaY * (e.deltaMode === 1
-    ? 24
-    : 1)
-}
 </script>
 
 <template>
@@ -379,38 +368,26 @@ function scrollTiles(e: WheelEvent) {
       </div>
     </section>
 
-    <div class="flex-none">
-      <div class="min-h-6 flex items-center gap-2 px-0.5 text-xs">
-        <select
-          v-if="quests.titles.value.length"
-          class="min-h-6 min-w-0 flex-1 border border-slate-300 rounded bg-transparent px-1 dark:border-slate-600 dark:bg-slate-900"
-          :aria-label="t(`${k}.title`)"
-          :value="store.activeTitle ?? ''"
-          @change="store.activeTitle = ($event.target as HTMLSelectElement).value || null"
+    <!-- Les quêtes défilent ; à droite, toujours au même endroit, on change de liste. -->
+    <div class="flex flex-none items-start gap-1">
+      <QuestStrip :key="String(showDone)" class="flex-1" :label="t(`${k}.choose`)" :active="entry.key">
+        <button
+          v-if="quests.claimable.value.length > entry.claim.length"
+          type="button"
+          class="h-16 w-18 flex flex-none flex-col snap-start items-center justify-center gap-0.5 rounded-lg bg-emerald-600 p-1 text-white"
+          data-test="quest-claim-all"
+          @click="quests.claim(quests.claimable.value)"
         >
-          <option value="">
-            {{ t(`${k}.noTitle`) }}
-          </option>
-          <option v-for="id in quests.titles.value" :key="id" :value="id">
-            {{ t(`data.quests.titles.${id}`) }}
-          </option>
-        </select>
-        <span class="flex-1" />
-        <button v-if="quests.claimable.value.length > entry.claim.length" type="button" class="min-h-6 text-emerald-700 font-bold underline dark:text-emerald-400" @click="quests.claim(quests.claimable.value)">
-          {{ t(`${k}.claimAll`, { n: quests.claimable.value.length }) }}
+          <span class="i-carbon-gift text-lg" aria-hidden="true" />
+          <span class="text-center text-[10px] font-bold leading-tight">{{ t(`${k}.claimAll`) }} ({{ quests.claimable.value.length }})</span>
         </button>
-        <button v-if="doneCount || showDone" type="button" class="min-h-6 text-slate-500 underline dark:text-slate-400" :aria-pressed="showDone" @click="toggleDone">
-          {{ showDone ? t(`${k}.backToOpen`) : t(`${k}.doneList`, { n: doneCount }) }}
-        </button>
-      </div>
-      <div class="tiny-scrollbar flex gap-1 overflow-x-auto overscroll-contain pb-1" role="listbox" :aria-label="t(`${k}.choose`)" @wheel="scrollTiles">
         <button
           v-for="e in tiles"
           :key="e.key"
           type="button"
           role="option"
           :aria-selected="e.key === entry.key"
-          class="relative w-18 flex flex-none flex-col items-center gap-0.5 border-2 rounded-lg p-1"
+          class="relative h-16 w-18 flex flex-none flex-col snap-start items-center justify-center gap-0.5 border-2 rounded-lg p-1"
           :class="e.key === entry.key ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'"
           @click="select(e.key)"
         >
@@ -424,7 +401,18 @@ function scrollTiles(e: WheelEvent) {
           </span>
           <span v-if="e.claim.length" class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-rose-600 px-1 text-[10px] text-white">{{ e.claim.length }}</span>
         </button>
-      </div>
+      </QuestStrip>
+      <button
+        type="button"
+        class="h-16 w-16 flex flex-none flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-700 p-1 text-white dark:bg-slate-200 dark:text-slate-900 disabled:opacity-40"
+        :disabled="!doneCount && !showDone"
+        :aria-pressed="showDone"
+        data-test="quest-nav"
+        @click="toggleDone"
+      >
+        <span class="text-xl" :class="showDone ? 'i-carbon-arrow-left' : 'i-carbon-checkmark-outline'" aria-hidden="true" />
+        <span class="text-center text-[10px] font-bold leading-tight">{{ showDone ? t(`${k}.navBack`) : `${t(`${k}.navDone`)} (${doneCount})` }}</span>
+      </button>
     </div>
   </div>
 </template>

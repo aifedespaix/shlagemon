@@ -5,7 +5,7 @@ import type { NotificationPoi } from '~/utils/notificationActions'
 import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
-import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, bookTitles, discoveries, zoneBooks } from '~/data/quests'
+import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
@@ -51,7 +51,6 @@ export interface QuestReward {
   shlagpur?: number
   balls?: { id: 'shlageball' | 'super-shlageball' | 'hyper-shlageball', qty: number }
   box?: LootTierId
-  title?: string
 }
 
 /** Lecture des quêtes : conditions, récompenses et raccourcis. */
@@ -139,13 +138,6 @@ export const useQuests = createSharedComposable(() => {
   }))
 
   const booksDone = computed(() => zoneBooks.filter(b => bookStamps.every(s => store.done[bookStampId(b.zone, s)])))
-  const titles = computed(() => [
-    ...bookTitles.filter(t => booksDone.value.length >= t.books).map(t => t.id as string),
-    ...(store.claimed[arcSteps[3]]
-      ? ['ondejeune']
-      : []),
-  ])
-
   const arcVisible = computed(() => isZoneReachable({ id: ARC_VILLAGE }) || !!store.done[arcSteps[0]])
   const arcStep = computed(() => nextArcStep(store.done))
 
@@ -157,7 +149,7 @@ export const useQuests = createSharedComposable(() => {
         : null
     }
     if (id === arcSteps[3])
-      return { box: 'rare', title: 'ondejeune' }
+      return { box: 'rare' }
     if (id.startsWith('arc:')) {
       return {
         dollars: gold(ARC_LEVEL, 5),
@@ -644,7 +636,6 @@ export const useQuests = createSharedComposable(() => {
     chapters,
     current,
     booksDone,
-    titles,
     arcVisible,
     arcStep,
     claimable,

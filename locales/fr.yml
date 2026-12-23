@@ -5589,7 +5589,7 @@ components:
         achievements: Succès
       go: Y aller
       claim: Récupérer
-      claimAll: Tout récupérer ({n})
+      claimAll: Tout prendre
       claimed: '{n} récompense reçue. | {n} récompenses reçues.'
       toClaim: '{n} récompense à prendre | {n} récompenses à prendre'
       catchUp: '{n} objectif déjà fait, validé. | {n} objectifs déjà faits, validés.'
@@ -5597,8 +5597,6 @@ components:
       done: Fait.
       optional: facultatif
       balls: balls
-      title: Titre affiché
-      noTitle: Aucun titre
       main: Quête principale
       path: Tout le parcours
       stamps:
@@ -5621,8 +5619,6 @@ components:
       questsHere: '{n} quêtes à faire ici'
       owedBoxes: '{n} petite loot box pour tes quêtes déjà faites. | {n} petites loot boxes pour tes quêtes déjà faites.'
       choose: Choisir une quête
-      doneList: Terminées ({n})
-      backToOpen: Retour aux quêtes
       short:
         main: Principale
         arc: Ondéjeune
@@ -5633,6 +5629,8 @@ components:
       leaveText: La partie en cours sera perdue.
       leaveConfirm: Abandonner
       leaveCancel: Rester
+      navDone: Terminées
+      navBack: Retour
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -9513,11 +9511,6 @@ data:
       after:
         caillou: "Caillou : « Merci frérot. J'ai rien mangé. Enfin, pas tout. » Elle paie : une miette."
         ondejeune: "Ondéjeune : « Enfin quelqu'un de sérieux. » Elle paie : une miette."
-    titles:
-      books3: Fouille-gadoue
-      books10: Huissier de zone
-      books20: Cadastre vivant
-      ondejeune: Invité à demain
   questSeries:
     caillou:
       title: Pas un cheveu qui dépasse

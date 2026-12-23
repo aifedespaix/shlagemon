@@ -129,11 +129,6 @@ fr:
     after:
       caillou: 'Caillou : « Merci frérot. J''ai rien mangé. Enfin, pas tout. » Elle paie : une miette.'
       ondejeune: 'Ondéjeune : « Enfin quelqu''un de sérieux. » Elle paie : une miette.'
-  titles:
-    books3: Fouille-gadoue
-    books10: Huissier de zone
-    books20: Cadastre vivant
-    ondejeune: Invité à demain
 en:
   step:
     king: 'Beat the king: {zone}'
@@ -265,8 +260,3 @@ en:
     after:
       caillou: 'Caillou: ''Thanks bro. I ate nothing. Well, not everything.'' She pays: one crumb.'
       ondejeune: 'Ondéjeune: ''Finally someone serious.'' She pays: one crumb.'
-  titles:
-    books3: Mud rummager
-    books10: Zone bailiff
-    books20: Walking land registry
-    ondejeune: Invited to tomorrow

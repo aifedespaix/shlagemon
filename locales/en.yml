@@ -5582,7 +5582,7 @@ components:
         achievements: Achievements
       go: Go there
       claim: Claim
-      claimAll: Claim all ({n})
+      claimAll: Claim all
       claimed: '{n} reward received. | {n} rewards received.'
       toClaim: '{n} reward to claim | {n} rewards to claim'
       catchUp: '{n} goal already done, checked off. | {n} goals already done, checked off.'
@@ -5590,8 +5590,6 @@ components:
       done: Done.
       optional: optional
       balls: balls
-      title: Displayed title
-      noTitle: No title
       main: Main quest
       path: The whole path
       stamps:
@@ -5614,8 +5612,6 @@ components:
       questsHere: '{n} quests to do here'
       owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
       choose: Choose a quest
-      doneList: Done ({n})
-      backToOpen: Back to quests
       short:
         main: Main
         arc: Ondéjeune
@@ -5626,6 +5622,8 @@ components:
       leaveText: The game in progress will be lost.
       leaveConfirm: Give up
       leaveCancel: Stay
+      navDone: Done
+      navBack: Back
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9513,11 +9511,6 @@ data:
       after:
         caillou: "Caillou: 'Thanks bro. I ate nothing. Well, not everything.' She pays: one crumb."
         ondejeune: "Ondéjeune: 'Finally someone serious.' She pays: one crumb."
-    titles:
-      books3: Mud rummager
-      books10: Zone bailiff
-      books20: Walking land registry
-      ondejeune: Invited to tomorrow
   questSeries:
     caillou:
       title: Not one hair out of place
