@@ -54,6 +54,7 @@ export const PERSISTED_STORE_KEYS = [
   'slipRoad',
   'spaceCroa',
   'splotireichy',
+  'stats',
   'zone',
   'zoneProgress',
   'zoneVisit',

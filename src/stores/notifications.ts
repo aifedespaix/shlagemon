@@ -280,6 +280,12 @@ export const useNotificationsStore = defineStore('notifications', () => {
         useMultiExpModalStore().open()
       return true
     }
+    if (target === 'stats') {
+      if (isMobile.value)
+        toggleSheet(false)
+      useStatsStore().open()
+      return true
+    }
     if (target === 'shlagemon') {
       const mon = useShlagedexStore().shlagemons.find(m => m.id === itemRef)
       if (!mon)

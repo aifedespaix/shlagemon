@@ -1,0 +1,60 @@
+fr:
+  playtime: Temps de jeu
+  days: Jours connectés
+  assiduity: Meilleure assiduité
+  inRow: jours de suite
+  achievements: Succès
+  shinies: Shiny
+  shinyCaught: Shiny capturés
+  shinySeen: Shiny croisés en combat
+  drought: Plus longue disette
+  fights: '{n} combats'
+  first: Plus ancien compagnon
+  care: Élevage et soins
+  hatch: Œufs éclos
+  breed: Élevages lancés
+  dojo: Séances de dojo
+  expedition: Expéditions du labo
+  burnout: Épuisements
+  money: Argent
+  earned: Schlagidolars gagnés
+  spent: Schlagidolars dépensés
+  shlagpur: Schlags purs gagnés
+  wagered: 'Casino : misé'
+  won: 'Casino : récupéré'
+  net: Bilan du casino
+  fun: Loisirs
+  minigames: Mini-jeux gagnés
+  rounds: Tournées au bar
+  boxes: Boîtes ouvertes
+  jackpots: Jackpots
+en:
+  playtime: Play time
+  days: Days played
+  assiduity: Best attendance
+  inRow: days in a row
+  achievements: Achievements
+  shinies: Shinies
+  shinyCaught: Shinies caught
+  shinySeen: Shinies met in battle
+  drought: Longest drought
+  fights: '{n} fights'
+  first: Oldest companion
+  care: Breeding and care
+  hatch: Eggs hatched
+  breed: Breedings started
+  dojo: Dojo sessions
+  expedition: Lab expeditions
+  burnout: Burnouts
+  money: Money
+  earned: Schlagidolars earned
+  spent: Schlagidolars spent
+  shlagpur: Pure Schlags earned
+  wagered: 'Casino: wagered'
+  won: 'Casino: got back'
+  net: Casino balance
+  fun: Leisure
+  minigames: Mini-games won
+  rounds: Rounds at the bar
+  boxes: Boxes opened
+  jackpots: Jackpots

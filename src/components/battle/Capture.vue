@@ -328,6 +328,7 @@ function open() {
     ? 3
     : 1 + Math.floor(Math.random() * 3)
   inventory.remove(id)
+  useStatsStore().recordThrow(id, props.enemy.base.id, success)
   props.stopBattle()
   measurePath()
   audio.playSynthSfx('capThrow')

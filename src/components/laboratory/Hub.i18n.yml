@@ -20,6 +20,8 @@ fr:
   croa: Croa de l'espace
   croaHint: Capture automatique
   croaLocked: Capture un Shlagémon à 200 de rareté.
+  collecting: Récupération…
+  collectDone: Récupéré
 en:
   ship: Go hunting
   shipHint: Ship · asteroids, waves, legendary signals
@@ -42,3 +44,5 @@ en:
   croa: Space Croak
   croaHint: Automatic capture
   croaLocked: Catch a rarity 200 Shlagemon.
+  collecting: Collecting…
+  collectDone: Collected

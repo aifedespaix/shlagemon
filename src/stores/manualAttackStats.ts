@@ -48,6 +48,7 @@ export const useManualAttackStatsStore = defineStore('manualAttackStats', () => 
       ? currentClicks.value / duration
       : 0
     history.value.push({ clicks: currentClicks.value, duration, cps })
+    useStatsStore().recordClicks(currentClicks.value, duration)
     trimHistory()
     currentClicks.value = 0
     startTime.value = null

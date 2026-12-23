@@ -351,6 +351,8 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
       }
       if (isZoneKing.value && zone.current.type === 'sauvage')
         wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
+      if (!isZoneKing.value)
+        useStatsStore().recordTrainer()
       result.value = 'win'
       stage.value = 'after'
       return

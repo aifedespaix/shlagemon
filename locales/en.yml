@@ -1120,6 +1120,7 @@ components:
       sortAscending: 'Ascending sort: click to reverse'
       sortDescending: 'Descending sort: click to reverse'
       closePanel: 'Close: {panel}'
+      statsHint: See my statistics
     Header:
       title: Shlagemon - It smells very strong
       language: Language
@@ -2889,6 +2890,10 @@ components:
         noGame: 'No mini-game gives this egg: it can drop from chests. {name} is one of the possible species.'
         stock: You already have {n} in stock.
         pity: The 8th psy egg without Wem is guaranteed to give it.
+      lock:
+        king: 'Careful, {zone} is still closed. Next step: beat the king of {king}.'
+        level: 'Careful, {zone} is still closed: you need a level {level} Shlagemon.'
+        lab: 'Careful, {zone} is still closed: open the laboratory first.'
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -3309,7 +3314,7 @@ components:
       waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
       principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
       stay: Change nothing
-      go: 'Change and go to {zone} (lvl {min}-{max})'
+      go: Change and go to {zone} (lvl {min}-{max})
       changeOnly: Change only
       change: Change main
       tooWeak: '"Change only": it is too weak for the current zone.'
@@ -4662,6 +4667,8 @@ components:
       croa: Space Croak
       croaHint: Automatic capture
       croaLocked: Catch a rarity 200 Shlagemon.
+      collecting: Collecting…
+      collectDone: Collected
     Resistance:
       title: The Shlag Resistance
       count: '{n}/{total} Shlagemons maxed (level 200, rarity 200)'
@@ -5351,7 +5358,7 @@ components:
         arrival: Fascists incoming
         count: '{n} fascists'
         live: SHLAG TV · LIVE
-        ticker: 'ALERT: fascists arriving by road, by sea and by TV · Boule''s bar closes its doors "to them, and only them" · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
+        ticker: "ALERT: fascists arriving by road, by sea and by TV · Boule's bar closes its doors \"to them, and only them\" · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
         basket: All in the same basket.
         refused: Even Emmosüce won't take them.
         quotes:
@@ -5534,12 +5541,12 @@ components:
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.
       specs: Specialization
       specLocked: Needs belt level {n} (it is level {level}).
-      specRankNow: 'Rank {rank} of 2'
+      specRankNow: Rank {rank} of 2
       specRankZero: Locked (rank 0 of 2)
-      specRankStep: 'Rank {rank} · belt level {n}'
+      specRankStep: Rank {rank} · belt level {n}
       specStepDone: Reached
       specStepCurrent: Current rank
-      specStepLocked: 'Needs belt level {n} (it is level {level}).'
+      specStepLocked: Needs belt level {n} (it is level {level}).
       specNextEffect: 'At rank {rank}: {v}'
       specRankMax: Maximum rank.
       specFree: First choice is free.
@@ -5550,9 +5557,9 @@ components:
       hunter: Hunter
       hunterText: 'Ultra shiny more frequent: x{v}'
       thrifty: Thrifty
-      thriftyText: 'Missed Master returned {v}% of the time'
+      thriftyText: Missed Master returned {v}% of the time
       tracker: Tracker
-      trackerText: 'Master {v}% cheaper at the lab (on top of milestones)'
+      trackerText: Master {v}% cheaper at the lab (on top of milestones)
       specChosen: 'Specialization: {name}'
   croa:
     Button:
@@ -5667,6 +5674,101 @@ components:
       navDone: Done
       navBack: Back
       nextPlace: 'Next: {zone}'
+  stats:
+    Adventure:
+      playtime: Play time
+      days: Days played
+      assiduity: Best attendance
+      inRow: days in a row
+      achievements: Achievements
+      shinies: Shinies
+      shinyCaught: Shinies caught
+      shinySeen: Shinies met in battle
+      drought: Longest drought
+      fights: '{n} fights'
+      first: Oldest companion
+      care: Breeding and care
+      hatch: Eggs hatched
+      breed: Breedings started
+      dojo: Dojo sessions
+      expedition: Lab expeditions
+      burnout: Burnouts
+      money: Money
+      earned: Schlagidolars earned
+      spent: Schlagidolars spent
+      shlagpur: Pure Schlags earned
+      wagered: 'Casino: wagered'
+      won: 'Casino: got back'
+      net: Casino balance
+      fun: Leisure
+      minigames: Mini-games won
+      rounds: Rounds at the bar
+      boxes: Boxes opened
+      jackpots: Jackpots
+    Battles:
+      ratio: Wins and losses
+      rate: '{n}% wins'
+      wins: Wins
+      losses: Losses, of which to a king
+      streak: Best win streak
+      hit: Biggest hit
+      clicks: Attack clicks
+      cps: Best click rate
+      cpsUnit: clicks/s
+      balls: Shlageballs
+      success: success rate
+      thrown: Balls thrown
+      misses: Longest run of misses
+      trophies: Trophies
+      kings: Kings beaten
+      arenas: Arenas won
+      trainers: Trainers beaten
+      stronger: Wins against stronger ones
+      ambushes: Ambushes repelled
+      fascists: Fascists sent home
+      boss: Final boss attempts
+      zone: Most combed zone
+    Collection:
+      species: species in the Shlagedex
+      before: Completed before statistics existed
+      after: after {time} of play
+      shiny: Shiny
+      rarity100: Rarity 100
+      level100: Level 100
+      level: Average level
+      ultra: Ultra shiny
+      rarity200: Rarity 200
+      level200: Level 200
+      favorites: Favorites
+      perfect: Perfect roll
+      types: By type
+      typesNote: species · ✦ shiny
+      rarities: Rarities
+      sexes: Males / females
+      rarity: Average rarity
+    Modal:
+      title: Statistics
+      collection: Collection
+      podiums: Podiums
+      battles: Battles
+      adventure: Adventure
+      missing: '{n} Shlagemon(s) missing from the Shlagedex.'
+      showMissing: See the missing ones
+      empty: Nothing yet, it fills up as you play.
+    Podiums:
+      hint: Tap a Shlagemon to open its sheet.
+      captured: Most captured
+      fights: Biggest brawlers
+      kos: Hardest hitters (KOs dealt)
+      downs: Punching bags (KOs taken)
+      main: Teacher's pets (as main)
+      nemesis: Your worst nightmares
+      balls: Balls thrown at them
+      hit: Biggest single hit
+      strongest: Strongest today
+      lvl: lv. {n}
+      forgotten: The forgotten ones
+      forgottenNote: '{n} never fought'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -10512,6 +10614,7 @@ stores:
         shlagemon: See the sheet
         boost: Set the active potions
         multiExp: Set the Multi-EXP
+        stats: See my statistics
     blocked:
       fight: Not possible during a trainer or arena fight.
       travelling: A trip is already in progress.
@@ -10546,6 +10649,8 @@ stores:
     newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
     done: 'Multi-EXP: nothing left to evolve for {names}.'
     noTravel: You can't travel right now.
+  stats:
+    unlocked: Shlagedex complete! Your statistics are unlocked.
 common:
   loading: Loading…
   pleaseWait: Please wait

@@ -1,0 +1,28 @@
+fr:
+  hint: Touche un Shlagémon pour ouvrir sa fiche.
+  captured: Les plus capturés
+  fights: Les plus bagarreurs
+  kos: Les cogneurs (K.-O. mis)
+  downs: Les punching-balls (K.-O. subis)
+  main: Les chouchous (en principal)
+  nemesis: Tes pires cauchemars
+  balls: Les balls gâchées sur eux
+  hit: Les plus grosses brutes (un coup)
+  strongest: Les plus forts aujourd'hui
+  lvl: niv. {n}
+  forgotten: Les oubliés
+  forgottenNote: '{n} sans un combat'
+en:
+  hint: Tap a Shlagemon to open its sheet.
+  captured: Most captured
+  fights: Biggest brawlers
+  kos: Hardest hitters (KOs dealt)
+  downs: Punching bags (KOs taken)
+  main: Teacher's pets (as main)
+  nemesis: Your worst nightmares
+  balls: Balls thrown at them
+  hit: Biggest single hit
+  strongest: Strongest today
+  lvl: lv. {n}
+  forgotten: The forgotten ones
+  forgottenNote: '{n} never fought'

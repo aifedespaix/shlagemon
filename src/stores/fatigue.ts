@@ -60,6 +60,7 @@ export const useFatigueStore = defineStore('fatigue', () => {
    */
   function warnExhausted(mon: DexShlagemon) {
     notifyAchievement({ type: 'tally', key: 'burnout' })
+    useStatsStore().recordBurnout(mon.id)
     const t = Date.now()
     const relief = dex.activeShlagemon?.id === mon.id
       ? pickRelief(

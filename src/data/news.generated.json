@@ -1,5 +1,439 @@
 [
   {
+    "hash": "ff9dd94b",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Toucher la pastille d'un onglet ouvre aussi son menu"
+    }
+  },
+  {
+    "hash": "e5df2f54",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Loyalty points on purchases",
+      "text": "Highlight new stock."
+    }
+  },
+  {
+    "hash": "e258cfca",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Rang de spécialisation lisible (rang actuel, effet courant, rang suivant)"
+    }
+  },
+  {
+    "hash": "d9a5817d",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Tarot tricks fit on small phones"
+    }
+  },
+  {
+    "hash": "a5d4f093",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Rythme resserré",
+      "text": "Slogans qui insultent franchement les fascistes."
+    }
+  },
+  {
+    "hash": "f6d78f16",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Animations de coucher et de réveil des Shlagémons"
+    }
+  },
+  {
+    "hash": "5dd1dcb7",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Barre de filtres compacte",
+      "text": "Catégories segmentées et bouton « Masquer les inférieures »."
+    }
+  },
+  {
+    "hash": "d7f52ce0",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "No scrolling on small phones at roulette",
+      "text": "Tarot and poker."
+    }
+  },
+  {
+    "hash": "18341fc8",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Badge with the number of rewards to claim on the Quests and Achievements tabs"
+    }
+  },
+  {
+    "hash": "cb4dc05d",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Le son ne s'endort plus en route",
+      "text": "Passer demande confirmation."
+    }
+  },
+  {
+    "hash": "bc2163b3",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Free stakes at poker and tarot",
+      "text": "Clearer game layouts."
+    }
+  },
+  {
+    "hash": "eb3c82fc",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Abrège les prix et montants partout (boutique, PC)"
+    }
+  },
+  {
+    "hash": "713d7ce3",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Show places done and left",
+      "text": "Go to the next one; six villages have a mini-game, not seven."
+    }
+  },
+  {
+    "hash": "24df844f",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Ombre du sprite gardée sur son calque pendant les attaques"
+    }
+  },
+  {
+    "hash": "d75d9952",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Keep the done/back button on the right edge"
+    }
+  },
+  {
+    "hash": "ef65334d",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Splotireichy series"
+    }
+  },
+  {
+    "hash": "05e62a1b",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Rappel « Favoris seulement » en tête de liste",
+      "text": "Petit et collé au défilement."
+    }
+  },
+  {
+    "hash": "95fcae91",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Bandeau « Favoris seulement » avec « Tout afficher » en haut de la liste"
+    }
+  },
+  {
+    "hash": "370b58ad",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Progress bar on quests that ask for a quantity"
+    }
+  },
+  {
+    "hash": "1cc5a90b",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Scrollable quest strip with fixed done/back button",
+      "text": "Titles removed."
+    }
+  },
+  {
+    "hash": "9b6aa760",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Choisir la lumière du labo (thème clair ou sombre) avec le Professeur"
+    }
+  },
+  {
+    "hash": "dea4e8c3",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Image de playlist au choix",
+      "text": "Musique de l'anomalie."
+    }
+  },
+  {
+    "hash": "d8a5459c",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Illustration de la berceuse du Veau Couché"
+    }
+  },
+  {
+    "hash": "8067c099",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Une réponse donnée s'affiche au passé",
+      "text": "Plus en pastille qui ressemble à un bouton."
+    }
+  },
+  {
+    "hash": "d7bc1a82",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Grey out \"Y aller\" on the spot",
+      "text": "Leave the current activity to travel."
+    }
+  },
+  {
+    "hash": "97e61665",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Émmosüce et le Veau Couché sans défilement",
+      "text": "Berceuse et bruits de nuit."
+    }
+  },
+  {
+    "hash": "5bd6d2cd",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Abrège les grands nombres sur Étron Coin (12,3 k, 56 M)"
+    }
+  },
+  {
+    "hash": "5fd62131",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Recherche toujours visible",
+      "text": "Pages Artistes et Albums, pochettes illustrées."
+    }
+  },
+  {
+    "hash": "af268496",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Un seul bouton « Village » pour quitter tous les lieux"
+    }
+  },
+  {
+    "hash": "cd1710e1",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "La fin parle",
+      "text": "Chaque lettre a son bruit et son animation."
+    }
+  },
+  {
+    "hash": "59db54ae",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Panneau en une quête en grand + tuiles",
+      "text": "Étape « supprimer un fichier », indications de lieu."
+    }
+  },
+  {
+    "hash": "d6117e6d",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Guichet en comptoir",
+      "text": "« je donne » → « je reçois » et un seul bouton."
+    }
+  },
+  {
+    "hash": "0fd977a8",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "L'étal ne propose plus le même objet en boucle"
+    }
+  },
+  {
+    "hash": "f9697846",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Fiche d'achat compacte sur PC",
+      "text": "Pas 10 et 100 toujours disponibles."
+    }
+  },
+  {
+    "hash": "d7d0d476",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "Le blackjack valide à toute main jouée",
+      "text": "Et chaque quête donne une petite loot box."
+    }
+  },
+  {
+    "hash": "c86d936c",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "La forme ultra reste cachée jusqu'à la révélation"
+    }
+  },
+  {
+    "hash": "1f4e2d4d",
+    "date": "2026-12-23",
+    "kind": "feat",
+    "fr": {
+      "title": "Demander avant de passer à un principal plus faible"
+    }
+  },
+  {
+    "hash": "330300f1",
+    "date": "2026-12-23",
+    "kind": "fix",
+    "fr": {
+      "title": "« Faire évoluer » retire bien ceux qui ont fini",
+      "text": "Options en tête."
+    }
+  },
+  {
+    "hash": "47758ca7",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Bouton au pouce rond",
+      "text": "Plus gros, un peu plus haut et à gauche sur mobile."
+    }
+  },
+  {
+    "hash": "a01e4e12",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "Compteur juste et bandeau animé quand les évolutions s'enchaînent"
+    }
+  },
+  {
+    "hash": "b2d21eb2",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Filtre et glissement gardés dans le mode Multi-EXP"
+    }
+  },
+  {
+    "hash": "cba2415a",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "La carte ennemie garde la même taille pendant la capture"
+    }
+  },
+  {
+    "hash": "ab78a7db",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Plus de gens fâchés",
+      "text": "Seulement des fascistes, dans tout le jeu."
+    }
+  },
+  {
+    "hash": "52891c54",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "Proposer le rangement dès que les évolutions suivantes sont possédées"
+    }
+  },
+  {
+    "hash": "f394b3be",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "« Faire évoluer » ne prend que ce qui complète le Shlagédex"
+    }
+  },
+  {
+    "hash": "b3b2ad8e",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Cinématique du fascisme",
+      "text": "Refonte complète des scènes."
+    }
+  },
+  {
+    "hash": "5e1e3122",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "Typage des succès de série"
+    }
+  },
+  {
+    "hash": "31c5bdf5",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Neuf séries de quêtes avec dialogues",
+      "text": "Un succès et une grosse récompense par série."
+    }
+  },
+  {
+    "hash": "fc4270dd",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "L'auberge",
+      "text": "Le canapé, l'élevage et le dojo valident la quête dès le dépôt."
+    }
+  },
+  {
+    "hash": "53281022",
+    "date": "2026-12-22",
+    "kind": "fix",
+    "fr": {
+      "title": "« Faire évoluer » ignore ceux dont l'évolution est désactivée"
+    }
+  },
+  {
+    "hash": "5e685140",
+    "date": "2026-12-22",
+    "kind": "feat",
+    "fr": {
+      "title": "Favori indépendant de En cours / Terminé",
+      "text": "Étoile à part dans le filtre."
+    }
+  },
+  {
     "hash": "e6ac727f",
     "date": "2026-12-22",
     "kind": "fix",
@@ -237,440 +671,6 @@
     "fr": {
       "title": "Récap du village sur sa fiche",
       "text": "Porte carrée sans nom à côté de « Y aller », conseil de types et prédilection sur une ligne."
-    }
-  },
-  {
-    "hash": "f52b5e19",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "5 musiques d'accueil tirées au hasard sur la home",
-      "text": "Coupées au lancement de la partie."
-    }
-  },
-  {
-    "hash": "680d0613",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Règles de doublon expliquées (3 cas chiffrés)",
-      "text": "Niveau gagné si l'ennemi est plus haut, infobulle et toast alignés."
-    }
-  },
-  {
-    "hash": "01eb4abb",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Pause du jeu pendant l'évolution/ultra (pas de nouveau combat ni attaque)",
-      "text": "Scène recentrée."
-    }
-  },
-  {
-    "hash": "9d345189",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "La musique de zone attend l'arrivée du voyage et ne joue plus sur l'accueil"
-    }
-  },
-  {
-    "hash": "d06fdbc0",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Récap de progression du village dans la porte de la fiche de zone"
-    }
-  },
-  {
-    "hash": "de13817c",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Le panneau combat sauvage ne retient plus l'évolution en file (jamais jouée tant qu'on restait en zone)"
-    }
-  },
-  {
-    "hash": "b7dbb904",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Flèches de la fiche de zone en ronds",
-      "text": "Nom au survol, tuiles centrées."
-    }
-  },
-  {
-    "hash": "10704582",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Flèches précédente/suivante sur la fiche de zone"
-    }
-  },
-  {
-    "hash": "2eac4aed",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Suites d'Alice Cordonbleu et de Thaïs au bar"
-    }
-  },
-  {
-    "hash": "9b8ab91d",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Balkanaille devient Balkanusse",
-      "text": "Dialogues, mails et messages plus piquants."
-    }
-  },
-  {
-    "hash": "df3f2309",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Musiques jouées par chemin brut (boutique, dojo, labo, jeux...) enfin débloquées"
-    }
-  },
-  {
-    "hash": "d506ed16",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Écran d'évolution plein écran à variantes par type",
-      "text": "Ultra shiny au retour du labo, missions Ressources/Progression, file différée en combat."
-    }
-  },
-  {
-    "hash": "7a5b0d3d",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Bouton de voyage en bas à droite des cartes en grille"
-    }
-  },
-  {
-    "hash": "4e342032",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Cadre arc-en-ciel pour les ultra shiny"
-    }
-  },
-  {
-    "hash": "ce3fae68",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Conseil de types à privilégier dans la fiche de zone"
-    }
-  },
-  {
-    "hash": "a8bfbf11",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Bandeau de mise à jour lisible sur mobile (texte court, boutons pleine largeur)"
-    }
-  },
-  {
-    "hash": "759de3c8",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Spécialisations Chasseur/Économe/Pisteur",
-      "text": "Changement de branche payant, ténacité."
-    }
-  },
-  {
-    "hash": "af2d1ba1",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Paliers calés",
-      "text": "Arrivages rares, rachat et paiement en œufs, Oignon dès Clito Land."
-    }
-  },
-  {
-    "hash": "dffb5031",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Masquer les Shlagémons déjà au maximum du sélecteur"
-    }
-  },
-  {
-    "hash": "3affcb09",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Ultra shiny et rareté 200 sur la fiche de zone",
-      "text": "L'infobulle, les marqueurs et la légende (anomalie)."
-    }
-  },
-  {
-    "hash": "a118e1e8",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Colonnes latérales PC symétriques et plus larges (clamp 22rem / 20vw / 32rem)"
-    }
-  },
-  {
-    "hash": "b7e42f1f",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Fach'Hour",
-      "text": "Attaques surprises, Résistance, Schlags purs, Défi Anomalie, ultra à la Master, connexion."
-    }
-  },
-  {
-    "hash": "8741b173",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Bouton « Aller à l'auberge » sur la fiche et la carte d'un Shlagémon épuisé"
-    }
-  },
-  {
-    "hash": "8e44299c",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Seuil de finition",
-      "text": "Capture tout doublon des espèces proches de la rareté max."
-    }
-  },
-  {
-    "hash": "241cea89",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Ceinture de l'espace globale",
-      "text": "Bouton Shlagédex et modale de stats."
-    }
-  },
-  {
-    "hash": "8109c626",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Ligne « Lignée » dédiée sur la fiche",
-      "text": "La boîte ne se compresse plus."
-    }
-  },
-  {
-    "hash": "d8169914",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Ultra shiny",
-      "text": "Rareté 200 et niveau 200 cachés avant l'anomalie, complétions dans la modale de zone."
-    }
-  },
-  {
-    "hash": "816d6b6a",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Quitter le labo ne relance plus sa musique par-dessus celle de la zone"
-    }
-  },
-  {
-    "hash": "37249ff6",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Phrases explicatives de la prédilection",
-      "text": "Pas de prédilection pour les villages."
-    }
-  },
-  {
-    "hash": "6b48c1ed",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Alerte orange et avertissement quand il n'y a plus de balle utilisable"
-    }
-  },
-  {
-    "hash": "0626cc88",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Bouton pour retirer d'un coup les non éligibles"
-    }
-  },
-  {
-    "hash": "fef4de25",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Gros gain de Schlags purs contre les dresseurs"
-    }
-  },
-  {
-    "hash": "6df97b33",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Afficher l'effet de l'objet tenu"
-    }
-  },
-  {
-    "hash": "b7f47c3d",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Bouton à côté du multi-XP",
-      "text": "Réglage « pas de doublon shiny »."
-    }
-  },
-  {
-    "hash": "2efe4a8b",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Icône cadeau inexistante dans le bouton de l'inventaire"
-    }
-  },
-  {
-    "hash": "7d6b7a60",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Rareté en pastille colorée dans l'infobulle du niveau"
-    }
-  },
-  {
-    "hash": "f22df876",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Abréger les nombres des cartes du Shlagédex (ATQ, DÉF, ×n, niveau, implants)",
-      "text": "Exact en infobulle."
-    }
-  },
-  {
-    "hash": "a3f50637",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Vérification automatique des mises à jour",
-      "text": "Redémarrage proposé à un moment sûr."
-    }
-  },
-  {
-    "hash": "04123036",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "« Utiliser » et le labo ouvrent la modale du Croa"
-    }
-  },
-  {
-    "hash": "91d35ba9",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Bouton dédié + modale de réglages",
-      "text": "Croa non porté (objet clé)."
-    }
-  },
-  {
-    "hash": "f0a250f6",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Liens vers le bon onglet",
-      "text": "Gestionnaire de loot boxes en modale, voyage depuis les cartes du Shlagédex."
-    }
-  },
-  {
-    "hash": "65acd953",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Canapé de Caillou",
-      "text": "Places passives devant la télé (village 20)."
-    }
-  },
-  {
-    "hash": "3f9366c4",
-    "date": "2026-12-20",
-    "kind": "fix",
-    "fr": {
-      "title": "Même ouverture au toucher de la boîte et au bouton Ouvrir",
-      "text": "Un nouvel appui saute l'animation."
-    }
-  },
-  {
-    "hash": "f7fa6037",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Shlagémon de prédilection par zone et XP bloquée"
-    }
-  },
-  {
-    "hash": "851abfe6",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Plus de plafond de gain au tarot et au poker"
-    }
-  },
-  {
-    "hash": "23177772",
-    "date": "2026-12-20",
-    "kind": "feat",
-    "fr": {
-      "title": "Hall d'accueil néon",
-      "text": "Tarot à cinq et poker hold'em."
-    }
-  },
-  {
-    "hash": "b54732e7",
-    "date": "2026-12-19",
-    "kind": "fix",
-    "fr": {
-      "title": "Le niveau des cartes en grille reste lisible",
-      "text": "Les pastilles passent à la ligne."
-    }
-  },
-  {
-    "hash": "6578c150",
-    "date": "2026-12-19",
-    "kind": "feat",
-    "fr": {
-      "title": "Limite de 30 niveaux visible (pastille, ajout bloqué, règle) et confirmation au changement de principal"
-    }
-  },
-  {
-    "hash": "f35ce5fd",
-    "date": "2026-12-19",
-    "kind": "feat",
-    "fr": {
-      "title": "Fiche de zone centrée (560 px max) avec grandes tuiles de Shlagémons",
-      "text": "Noms et badges."
-    }
-  },
-  {
-    "hash": "acfe527b",
-    "date": "2026-12-19",
-    "kind": "fix",
-    "fr": {
-      "title": "Ultra shiny affiché partout (listes, cartes, modales, ombres) et conservé à la fusion d'évolution"
-    }
-  },
-  {
-    "hash": "f692f38c",
-    "date": "2026-12-19",
-    "kind": "feat",
-    "fr": {
-      "title": "Missions en liste + fiche équipage",
-      "text": "Rareté garantie (durée ÷ 6) affichée avant le lancement."
     }
   }
 ]

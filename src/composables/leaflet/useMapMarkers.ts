@@ -68,15 +68,32 @@ export function useMapMarkers(map: LeafletMap) {
     preview: () => { id: ZoneId, html: string, locked: boolean }
   }>()
   let active: ZoneId | undefined
-  let quest: string | undefined
+  let quests: { counts: Record<string, number>, main?: string } = { counts: {} }
 
-  /** Flag on the zone of the current main quest step (class only, like the active zone). */
-  function setQuest(id?: string) {
-    quest = id
+  /**
+   * Flag on every zone with quests, stronger on the one of the main quest, with
+   * their number from two up (classes and text only, no icon rebuild).
+   */
+  function setQuests(next: typeof quests) {
+    quests = next
     markers.forEach((entry, zoneId) => {
       const inner = entry.marker.getElement()?.firstElementChild as HTMLElement | null
-      inner?.classList.toggle('zm-has-quest', zoneId === quest)
+      if (!inner)
+        return
+      const n = quests.counts[zoneId] ?? 0
+      inner.classList.toggle('zm-has-quest', n > 0 || zoneId === quests.main)
+      inner.classList.toggle('zm-main-quest', zoneId === quests.main)
+      const label = inner.querySelector('.zm-quest-n')
+      if (label)
+        label.textContent = questCount(zoneId)
     })
+  }
+
+  function questCount(zoneId: string): string {
+    const n = quests.counts[zoneId] ?? 0
+    return n > 1
+      ? String(n)
+      : ''
   }
 
   /** Marks the zone where the player stands (class on the inner node: no icon rebuild). */
@@ -125,8 +142,10 @@ export function useMapMarkers(map: LeafletMap) {
         classes.push('zm-busy')
       if (zone.id === active)
         classes.push('zm-act')
-      if (zone.id === quest)
+      if (quests.counts[zone.id] || zone.id === quests.main)
         classes.push('zm-has-quest')
+      if (zone.id === quests.main)
+        classes.push('zm-main-quest')
 
       let ring = ''
       let below = ''
@@ -171,7 +190,7 @@ export function useMapMarkers(map: LeafletMap) {
         ? 'zm-fresh'
         : ''
       return `<div class="${classes.join(' ')}">
-    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span>${favoriteHtml()}<span class="zm-quest" title="${escapeHtml(t('components.quest.Panel.flag'))}"><span class="i-carbon-flag-filled" aria-hidden="true"></span></span></div>
+    <div class="zm-ico">${ring}<img src="${iconPath(zone)}" alt="" class="zm-img ${fresh}" draggable="false" /><span class="zm-lock" aria-hidden="true"><span class="i-carbon:locked"></span></span>${favoriteHtml()}<span class="zm-quest" title="${escapeHtml(t('components.quest.Panel.flag'))}"><span class="i-carbon-flag-filled" aria-hidden="true"></span><span class="zm-quest-n">${questCount(zone.id)}</span></span></div>
     ${below}
   </div>`
     }
@@ -462,6 +481,6 @@ export function useMapMarkers(map: LeafletMap) {
     highlightActive,
     setState,
     previewOf,
-    setQuest,
+    setQuests,
   }
 }

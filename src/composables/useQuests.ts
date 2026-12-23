@@ -22,6 +22,8 @@ import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests
 
 /** Une ligne « quête ici » de la fiche d'une zone sur la carte. */
 export interface ZoneQuest {
+  /** Nombre de quêtes résumées par cette ligne. */
+  count?: number
   /** Identifiant de la modale de détails : `main:…`, `book:…`, `discover:…` ou `arc`. */
   id: string
   kind: 'main' | 'book' | 'discovery' | 'arc' | 'series'
@@ -624,6 +626,7 @@ export const useQuests = createSharedComposable(() => {
         id: `place:${zoneId}`,
         kind: 'series',
         title: t('components.quest.Panel.questsHere', { n: total }),
+        count: total,
         detail: t('components.quest.Panel.side'),
       })
     }
@@ -681,6 +684,24 @@ export const useQuests = createSharedComposable(() => {
   }
 
   /** Découvertes et étapes de série qui se font dans ce village. */
+  /**
+   * Ce que la carte signale : le nombre de quêtes de chaque lieu ouvert (les
+   * carnets, présents partout, ne comptent pas) et le lieu de la principale.
+   */
+  const mapQuests = computed(() => {
+    const counts: Record<string, number> = {}
+    for (const z of zonesData) {
+      if (!isZoneReachable(z))
+        continue
+      const n = zoneQuests(z.id).reduce((sum, q) => sum + (q.kind === 'book'
+        ? 0
+        : q.count ?? 1), 0)
+      if (n)
+        counts[z.id] = n
+    }
+    return { counts, main: questZone.value }
+  })
+
   function placeQuests(zoneId: string) {
     const info = zonesData.find(z => z.id === zoneId)
     const pois: string[] = info?.type === 'village'
@@ -688,10 +709,13 @@ export const useQuests = createSharedComposable(() => {
       : []
     return {
       discoveries: discoveriesAt(zoneId).filter(d => !store.done[d.id]),
-      series: seriesList.value.filter(({ step }) => step?.target
-        && (step.target.kind === 'poi'
-          ? pois.includes(step.target.poi) && (!step.target.zone || step.target.zone === zoneId)
-          : step.target.kind === 'zone' && step.target.zone === zoneId)),
+      // Une quête à plusieurs lieux se signale au prochain à faire.
+      series: seriesList.value.filter(({ step }) => {
+        const target = step && targetOf(step)
+        return target?.kind === 'poi'
+          ? pois.includes(target.poi) && (!target.zone || target.zone === zoneId)
+          : target?.kind === 'zone' && target.zone === zoneId
+      }),
     }
   }
 
@@ -709,6 +733,7 @@ export const useQuests = createSharedComposable(() => {
     stampsOf,
     stepText,
     questZone,
+    mapQuests,
     zoneQuests,
     discoveriesAt,
     seriesState,

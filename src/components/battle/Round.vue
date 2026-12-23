@@ -319,6 +319,11 @@ watch(enemyHp, (hp, old) => {
   if (hp < old)
     reactEnemy('damage')
 })
+// Plus gros coup : seulement entre deux mesures du même ennemi.
+watch(() => [displayedEnemy.value.id, enemyHp.value] as const, ([id, hp], [oldId, old]) => {
+  if (id === oldId && hp < old)
+    useStatsStore().recordHit(displayedPlayer.value.id, Math.round(old - hp))
+})
 watch(() => displayedPlayer.value.xp + displayedPlayer.value.lvl * 1e9, (next, prev) => {
   if (next > prev)
     reactPlayer('xp')
@@ -561,6 +566,9 @@ function emitResult(result: 'win' | 'lose' | 'draw') {
 function handleEnd() {
   const win = enemyHp.value <= 0 && playerHp.value > 0
   const lose = playerHp.value <= 0 && enemyHp.value > 0
+  useStatsStore().recordFight(displayedPlayer.value.id, displayedEnemy.value, win
+    ? 'win'
+    : lose ? 'lose' : 'draw')
   if (win) {
     dex.recordDefeat(displayedPlayer.value, displayedEnemy.value)
     motionOnboarding.registerKill(fightHitByGesture)
@@ -579,6 +587,7 @@ async function onCaptureEnd(success: boolean) {
   const viaGesture = captureByGesture
   captureByGesture = false
   if (success && props.enemy) {
+    useStatsStore().recordFight(dex.activeShlagemon?.id, props.enemy, 'capture')
     motionOnboarding.registerCapture(viaGesture)
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
     if (props.enemy.isUltra)
