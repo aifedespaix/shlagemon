@@ -10,6 +10,7 @@ fr:
   search: Rechercher un article
   sortLabel: Trier
   hideLower: Masquer les versions inférieures
+  hideLowerShort: Masquer les inférieures
   empty: Aucun article ne correspond.
   sort:
     logical: Ordre logique
@@ -34,6 +35,7 @@ en:
   search: Search an item
   sortLabel: Sort
   hideLower: Hide lower versions
+  hideLowerShort: Hide lower
   empty: No matching item.
   sort:
     logical: Logical order
