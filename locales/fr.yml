@@ -1752,6 +1752,7 @@ components:
       combo:
         label: ×{count}
         bonus: Combo · Shlagpur ×{multiplier}
+      ultraSignal: 'Signal ULTRA détecté : un ultra shiny ! Master Shlagéball obligatoire.'
       shinySignal: 'Signal chromatique détecté : capture-le pour rendre sa fiche chromatique !'
       finaleReward: "Boss final vaincu : une boîte légendaire t'attend !"
       hub: Accueil du labo
