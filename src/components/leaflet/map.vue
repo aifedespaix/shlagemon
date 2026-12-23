@@ -136,7 +136,9 @@ onMounted(() => {
   markers.highlightActive(currentId.value)
   const quests = useQuests()
   const lock = useFeatureLockStore()
-  watch(() => lock.areAchievementsLocked ? undefined : quests.questZone.value, id => markers.setQuest(id), { immediate: true })
+  watch(() => lock.areAchievementsLocked
+    ? { counts: {} }
+    : quests.mapQuests.value, next => markers.setQuests(next), { immediate: true })
   map.on('click', () => emit('preview', null))
   // During a trip the highlight follows the walk, not the zone already changed.
   const travel = useZoneTravelStore()
@@ -548,17 +550,29 @@ html.dark .zm .zm-lock {
   top: -0.25rem;
   left: -0.25rem;
   z-index: 3;
-  width: 1.375rem;
+  min-width: 1.375rem;
   height: 1.375rem;
-  place-items: center;
-  border: 2px solid #fff;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 2px solid rgb(var(--brand-solid));
   border-radius: 9999px;
-  background: rgb(var(--brand-solid));
-  color: rgb(var(--brand-on));
+  background: #fff;
+  color: rgb(var(--brand-solid));
   font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
 }
 .zm-has-quest .zm-quest {
-  display: grid;
+  display: flex;
+}
+.zm-main-quest .zm-quest {
+  border-color: #fff;
+  background: rgb(var(--brand-solid));
+  color: rgb(var(--brand-on));
+}
+.zm-quest-n:not(:empty) {
+  padding-right: 3px;
 }
 .zm-fav {
   position: absolute;
