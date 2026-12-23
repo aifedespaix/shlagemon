@@ -27,5 +27,6 @@ function open(mon: BaseShlagemon) {
       <DeckDetail :mon="selected" @open-mon="open" />
     </UiModal>
     <ShlagemonTypeChartModal />
+    <ComboBookModal />
   </div>
 </template>

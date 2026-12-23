@@ -17,10 +17,13 @@ export function useBattleEffects() {
     target: 'player' | 'enemy',
     effect: 'super' | 'not' | 'normal',
     crit: 'critical' | 'weak' | 'normal',
+    extra = '',
   ) {
-    if (effect === 'normal' && crit === 'normal')
+    if (effect === 'normal' && crit === 'normal' && !extra)
       return
-    const messages: string[] = []
+    const messages: string[] = extra
+      ? [extra]
+      : []
     if (crit === 'critical')
       messages.push('Coup critique !')
     else if (crit === 'weak')

@@ -1,0 +1,8 @@
+en:
+  name: Betting slip
+  description: Trainer loot doubled… or nothing.
+  details: 'After each beaten trainer, half the time the Shlagidiamonds are doubled, half the time you leave empty-handed.'
+fr:
+  name: Ticket de tiercé
+  description: Butin de dresseur doublé… ou nul.
+  details: 'Après chaque dresseur battu, une fois sur deux les Shlagidiamants sont doublés, une fois sur deux tu repars les poches vides.'

@@ -1,4 +1,5 @@
 fr:
+  assist: Renfort !
   status:
     ultra: ULTRA SHINY
     shiny: SHINY
@@ -8,6 +9,7 @@ fr:
   croa:
     empty: "Croa de l'espace : plus de balle adaptée, il lâche prise."
 en:
+  assist: Backup!
   status:
     ultra: ULTRA SHINY
     shiny: SHINY

@@ -63,6 +63,13 @@ fr:
   ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
   summary: '{n} succès déverrouillés'
   feature:
+    craft:
+      1:
+        t: Bricoleur du dimanche
+        d: Fabriquer un objet à l'Établi.
+      4:
+        t: Atelier clandestin
+        d: Fabriquer 4 objets à l'Établi.
     binopen:
       20:
         t: Fouille-merde
@@ -378,6 +385,20 @@ fr:
       10:
         t: Effaceur de preuves
         d: Vider 10 fois la corbeille.
+    virus:
+      1:
+        t: Sortez couvert
+        d: Supprimer un virus avec l’antivirus.
+      10:
+        t: Porteur sain
+        d: Supprimer 10 virus.
+    found:
+      5:
+        t: Fouineur
+        d: Ouvrir 5 fichiers oubliés par les clients.
+      14:
+        t: Secret de polichinelle
+        d: Ouvrir les 14 fichiers oubliés.
     mail:
       5:
         t: Boîte de réception
@@ -538,6 +559,13 @@ en:
   ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
   summary: '{n} achievements unlocked'
   feature:
+    craft:
+      1:
+        t: Sunday tinkerer
+        d: Craft an item at the Workbench.
+      4:
+        t: Back-room workshop
+        d: Craft 4 items at the Workbench.
     binopen:
       20:
         t: Muckraker
@@ -853,6 +881,20 @@ en:
       10:
         t: Evidence eraser
         d: Empty the trash 10 times.
+    virus:
+      1:
+        t: Stay protected
+        d: Remove a virus with the antivirus.
+      10:
+        t: Healthy carrier
+        d: Remove 10 viruses.
+    found:
+      5:
+        t: Snoop
+        d: Open 5 files left behind by customers.
+      14:
+        t: Open secret
+        d: Open all 14 files left behind.
     mail:
       5:
         t: Inbox

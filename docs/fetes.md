@@ -67,3 +67,91 @@ en combat sauvage, sauvegarde.
   5. « Étrennes » : 8 boîtes ouvertes (`box`), boîte rare.
 - **Coffre « Cotillons »** : boîte légendaire, avec en extra 2 Master Shlagéballs.
 - **Décor** : confettis plats à l'ouverture, feux d'artifice discrets le 31 et le 1er.
+
+## Nouvel An chinois (`nouvel-an-chinois`)
+
+- **Thème** : traiteur du coin, pétards de parking, dragon en carton. L'animal de l'année change le texte (2027 : la Chèvre). Se moquer des pétards et des commerçants du jeu, jamais d'une origine.
+- **Bonus** : `dollars: 1.5`.
+- **Quêtes** : 200 `wins` (normale) ; 20 `captures` (normale) ; 3 `jackpot` (rare) ; 3 `hatch` (rare).
+- **Coffre « Enveloppe rouge »** : boîte épique, extra 8 888 Schlagédollars.
+- **Décor** : lanternes plates, pétards au premier affichage.
+
+## Saint-Valentin (`saint-valentin`)
+
+- **Thème** : Shlinder en surchauffe, plans foireux, roses de station-service.
+- **Bonus** : `shiny: 2`.
+- **Quêtes** : 1 `breed` (rare) ; 2 `hatch` (normale) ; 10 `captures` (normale) ; 1 `couch` (normale). Une quête Shlinder serait mieux : ajouter alors un `tally` au match.
+- **Coffre « Boîte de chocolats périmés »** : boîte épique.
+- **Décor** : quelques cœurs plats qui montent.
+
+## Saint-Patrick (`saint-patrick`)
+
+- **Thème** : tournée générale au bar, tout est vert, personne ne marche droit.
+- **Bonus** : `dollars: 1.25, shiny: 1.5`.
+- **Quêtes** : tournées au bar (ajouter un `tally` `round`) ; 10 `bjhand` (normale) ; 150 `wins` (normale).
+- **Coffre « Chaudron du PMU »** : boîte épique.
+- **Décor** : trèfles discrets, liseré vert.
+
+## Pâques (`paques`)
+
+- **Thème** : chasse aux œufs dans les caniveaux, lapin en liberté conditionnelle.
+- **Bonus** : `xp: 1.25, shiny: 1.5`.
+- **Quêtes** : 6 `hatch` (rare) ; 2 `breed` (normale) ; 25 `captures` (normale) ; 250 `wins` (normale).
+- **Coffre « Cloche de Pâques »** : boîte légendaire.
+- **Décor** : œufs cachés sur la scène (un toucher sans effet de jeu suffit).
+
+## Premier avril (`premier-avril`)
+
+- **Thème** : poissons dans le dos, fausses annonces. Les blagues restent visuelles : jamais de fausse perte de sauvegarde, d'achat ou de capture.
+- **Bonus** : `shiny: 3`.
+- **Quêtes** (2 jours, courtes) : 50 `wins` (normale) ; 5 `captures` (normale) ; 1 `trash` (normale).
+- **Coffre « Boîte surprise »** : boîte rare, extra 1 objet inutile du jeu.
+- **Décor** : poisson en papier collé sur les cartes, notifications absurdes.
+
+## Fête de la musique (`fete-de-la-musique`)
+
+- **Thème** : sono sur le balcon, plainte des voisins, Splotireichy sponsor.
+- **Bonus** : `xp: 1.3`.
+- **Quêtes** : écouter 5 morceaux (ajouter un `tally`) ; 3 `splotsearch` (normale) ; 150 `wins` (rare).
+- **Coffre « Caisse de la sono »** : boîte épique. Une musique de fête serait un plus.
+- **Décor** : notes et égaliseur plat en bas de scène.
+
+## L'été (`ete`)
+
+- **Thème** : plage artificielle, surf sur matelas gonflable, coup de soleil. Fête longue : deux séries de quêtes.
+- **Bonus** : `xp: 1.2, dollars: 1.2`.
+- **Quêtes** : 1 000 `wins` (rare) ; 80 `captures` (rare) ; 10 `rest` (normale) ; 3 `expedition` (rare) ; 20 `box` (épique).
+- **Coffre « Glacière oubliée »** : boîte légendaire, extra 1 `master-shlag`.
+- **Décor** : mer en aplat au bas de la scène, mouettes ; le soleil vient déjà de la météo.
+
+## 14 juillet (`quatorze-juillet`)
+
+- **Thème** : bal des pompiers, défilé de tondeuses, mortiers de supermarché.
+- **Bonus** : `dollars: 1.5`.
+- **Quêtes** (3 jours) : 100 `wins` (normale) ; 10 `captures` (normale) ; 1 `rest` (normale).
+- **Coffre « Bouquet final »** : boîte épique.
+- **Décor** : fanions et feu d'artifice le soir.
+
+## La rentrée (`rentree`)
+
+- **Thème** : cartable Shlagémon, liste de fournitures, réveil impossible.
+- **Bonus** : `xp: 1.5`.
+- **Quêtes** : 3 `dojo` (rare) ; 2 `breed` (normale) ; 300 `wins` (normale) ; 20 `captures` (normale).
+- **Coffre « Cartable neuf »** : boîte épique.
+- **Décor** : craie et post-it sur le bandeau, feuilles qui tombent.
+
+## Halloween (`halloween`)
+
+- **Thème** : HLM hanté, bonbons douteux, costumes en sac poubelle.
+- **Bonus** : `shiny: 2, dollars: 1.2`.
+- **Quêtes** : 600 `wins` (rare) ; 50 `captures` (normale) ; 5 `hatch` (normale) ; 3 `burnout` (rare) ; 15 `box` (épique).
+- **Coffre « Citrouille du dealer »** : boîte légendaire, extra 1 `master-shlag`.
+- **Décor** : brume basse, chauves-souris plates, toiles dans les coins.
+
+## Beaujolais nouveau (`beaujolais`)
+
+- **Thème** : cubi ouvert au comptoir, le mode bourré est roi.
+- **Bonus** : `dollars: 1.4`.
+- **Quêtes** (4 jours) : tournées au bar (`tally` `round` de la Saint-Patrick) ; 5 `bjhand` (normale) ; 120 `wins` (normale).
+- **Coffre « Caisse de piquette »** : boîte rare.
+- **Décor** : taches de vin en aplat, bouchons qui sautent.

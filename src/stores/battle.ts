@@ -1,20 +1,27 @@
 import type { TypeName } from '~/type'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
+import { comboFactor } from '~/data/combos'
 import { croakKing } from '~/data/items/wearables/croakKing'
 import { cuckRing } from '~/data/items/wearables/cuckRing'
+import { fetishSock } from '~/data/items/wearables/fetishSock'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
+import { walkieTalkie } from '~/data/items/wearables/walkieTalkie'
 import { clickDamageRange, rollClickDamage } from '~/utils/clickDamage'
 import { computeDamage } from '~/utils/combat'
 import { isCuckDrunk, nextCuckCrit } from '~/utils/cuckRing'
 import { kitStatPercent } from '~/utils/enemyKit'
+import { fatigueOf } from '~/utils/fatigue'
 import { implantCritChance } from '~/utils/implants'
+import { sockBonus, walkieAssist } from '~/utils/oddItems'
 import { WEATHER_DAMAGE_MULTIPLIER } from '~/utils/weather'
 
 export interface AttackResult {
   damage: number
   effect: 'super' | 'not' | 'normal'
   crit: 'critical' | 'weak' | 'normal'
+  /** Le talkie-walkie a fait venir du renfort sur ce coup. */
+  assist?: boolean
 }
 
 interface AttackModifiers {
@@ -147,11 +154,24 @@ export const useBattleStore = defineStore('battle', () => {
     if (disease.active && attacker.id === dex.activeShlagemon?.id)
       finalDamage = 10
 
-    const damageMultiplier = modifiers.damageMultiplier ?? 1
+    // Mélanges secrets (data/combos) : ils agissent sur les coups du joueur et se découvrent là.
+    const comboDamage = isPlayerAttacker
+      ? comboFactor(useCombosStore().use(attacker), 'damage')
+      : 1
+    const damageMultiplier = (modifiers.damageMultiplier ?? 1) * comboDamage
     if (damageMultiplier !== 1)
       finalDamage = Math.max(0, Math.round(finalDamage * damageMultiplier))
     if (isPlayerDefender && modifiers.minHitsToDie)
       finalDamage = Math.min(finalDamage, Math.ceil(dex.maxHp(defender) / modifiers.minHitsToDie))
+
+    let assist = false
+    if (isPlayerAttacker && attacker.heldItemId === fetishSock.id)
+      finalDamage = Math.round(finalDamage * sockBonus(fatigueOf(attacker, Date.now())))
+    if (isPlayerAttacker && attacker.heldItemId === walkieTalkie.id) {
+      const extra = walkieAssist(finalDamage, Math.random())
+      assist = extra > 0
+      finalDamage += extra
+    }
 
     if (attacker.heldItemId === preyAmulet.id) {
       if (defender.hpCurrent <= 1)
@@ -181,7 +201,7 @@ export const useBattleStore = defineStore('battle', () => {
       finalDamage = Math.max(0, Math.min(finalDamage, defender.hpCurrent - 1))
 
     defender.hpCurrent = Math.max(0, defender.hpCurrent - finalDamage)
-    return { ...result, damage: finalDamage }
+    return { ...result, damage: finalDamage, assist }
   }
 
   /**

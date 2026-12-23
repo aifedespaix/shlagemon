@@ -352,24 +352,24 @@ fr:
         hint: Bats le roi de 15 zones différentes.
   dodo:
     title: Professionnel du sommeil
-    reward: Elizabeth te file la meilleure place sous le porche.
-    outro: 'Elizabeth : « Tu dors mieux que moi et t''as un toit. C''est du vol, mais du beau. »'
+    reward: 'Elizabeth te cède le meilleur lit de son étude clinique. L''étude n''existe pas, le lit si.'
+    outro: 'Elizabeth, voix grave : « Résultats révolutionnaires. Vous avez dormi, donc le SommeilTech™ fonctionne. On lève des fonds lundi. »'
     steps:
       '1':
         title: 'Faire 3 siestes à l''auberge'
-        line: '« Toi t''aimes dormir. Je reconnais les collègues. »'
+        line: '« Je lance le SommeilTech™. Disruptif. Il me faut un cobaye qui ronfle, faites trois siestes. »'
         hint: 'Auberge : couche un Shlagémon fatigué.'
       '2':
         title: Finir 3 séances de canapé
-        line: '« Le canapé c''est la sieste des gens qui ont honte. Vas-y quand même. »'
+        line: '« Phase deux : le canapé connecté. Il n''est connecté à rien, c''est ça qui est révolutionnaire. »'
         hint: 'Chez Caillou : termine 3 séances.'
       '3':
         title: Épuiser des Shlagémons 5 fois
-        line: « Pour bien dormir faut être crevé. Crève-les un peu. »
+        line: '« Pour vendre du repos, il faut fabriquer de la fatigue. Épuisez-les. Ne me citez pas, signez l''accord de confidentialité. »'
         hint: 'Fais combattre un Shlagémon jusqu''à l''épuisement.'
       '4':
         title: Faire 15 siestes
-        line: '« Quinze. T''es plus un dresseur, t''es un matelas qui donne des ordres. »'
+        line: '« Quinze siestes. Avec une seule goutte de bave je prouve n''importe quoi. Enfin, en théorie. »'
         hint: 'Auberge : 15 repos terminés.'
   flambeur:
     title: La martingale du Vert
@@ -394,24 +394,24 @@ fr:
         hint: Toutes les tables comptent.
   poubelles:
     title: Le grand déballage
-    reward: 'Proute te consacre une émission spéciale : « Qui fouille les poubelles ? Et pourquoi c''est la faute des autres ».'
-    outro: 'Proute : « Rien trouvé, donc c''est qu''on nous cache tout. Excellent. On tient trois semaines. »'
+    reward: 'Proute te consacre deux heures en direct : « Fouiller les poubelles : peut-on encore le faire ? ».'
+    outro: 'Proute : « Rien trouvé. Donc on nous cache tout. Je l''avais dit ! Coupez-lui le micro. La pub. »'
     steps:
       '1':
         title: Ouvrir la corbeille 20 fois
-        line: '« Un homme qui retourne aussi souvent à la poubelle a une âme de journaliste. Venez, j''ai un plateau. »'
+        line: '« Vingt fois la corbeille ! Est-ce qu''on a encore le droit de fouiller dans ce pays ? Moi je dis oui. Allez-y. »'
         hint: 'PC du cyber : la Corbeille du bureau.'
       '2':
         title: Vider 5 éléments
-        line: '« Détruisez des preuves. N''importe lesquelles. On débattra de ce qu''elles prouvaient. »'
+        line: '« Videz-moi ça ! Des preuves de quoi ? Peu importe, j''ai déjà mon avis. »'
         hint: Supprime définitivement depuis la Corbeille.
       '3':
         title: Écrire 3 notes
-        line: « Rédigez-moi des témoignages anonymes. Signez-les « un riverain ». »
+        line: '« Il me faut des témoignages. Trois. Signez « un riverain », ça fait sérieux. On est en direct ! »'
         hint: 'PC : crée des notes dans le bloc-notes.'
       '4':
         title: Ouvrir la corbeille 50 fois
-        line: '« Cinquante. Vous ne cherchez plus rien. C''est ce qu''on appelle un éditorialiste. »'
+        line: '« Cinquante ! Vous ne cherchez plus rien et vous commentez quand même ? Bienvenue dans l''équipe. »'
         hint: 'PC du cyber : la Corbeille du bureau.'
 
 en:
@@ -768,24 +768,24 @@ en:
         hint: Beat the king of 15 different zones.
   dodo:
     title: Professional sleeper
-    reward: Elizabeth gives you the best spot under the porch.
-    outro: 'Elizabeth: ''You sleep better than me and you have a roof. That''s theft, but classy theft.'''
+    reward: 'Elizabeth gives you the best bed in her clinical trial. The trial does not exist, the bed does.'
+    outro: 'Elizabeth, deep voice: ''Revolutionary results. You slept, so SleepTech™ works. We raise funds on Monday.'''
     steps:
       '1':
         title: Take 3 naps at the inn
-        line: '''You like sleeping. I know a colleague when I see one.'''
+        line: '''I''m launching SleepTech™. Disruptive. I need a guinea pig who snores, take three naps.'''
         hint: 'Inn: put a tired Shlagémon to bed.'
       '2':
         title: Finish 3 couch sessions
-        line: '''The couch is a nap for people who are ashamed. Do it anyway.'''
+        line: '''Phase two: the connected couch. It is connected to nothing, that''s what makes it revolutionary.'''
         hint: 'At Caillou''s: finish 3 sessions.'
       '3':
         title: Exhaust Shlagémons 5 times
-        line: '''To sleep well you must be wrecked. Wreck them a little.'''
+        line: '''To sell rest you have to manufacture tiredness. Exhaust them. Don''t quote me, sign the NDA.'''
         hint: Fight with a Shlagémon until it is exhausted.
       '4':
         title: Take 15 naps
-        line: '''Fifteen. You''re no trainer any more, you''re a mattress giving orders.'''
+        line: '''Fifteen naps. With a single drop of drool I can prove anything. Well, in theory.'''
         hint: 'Inn: 15 finished rests.'
   flambeur:
     title: 'The Green''s betting system'
@@ -810,22 +810,22 @@ en:
         hint: Every table counts.
   poubelles:
     title: The big unpacking
-    reward: 'Proute gives you a special show: ''Who goes through bins? And why it is somebody else''s fault''.'
-    outro: 'Proute: ''Found nothing, so they''re hiding everything. Excellent. That''s three weeks of airtime.'''
+    reward: 'Proute gives you two live hours: ''Going through bins: are we still allowed?''.'
+    outro: 'Proute: ''Found nothing. So they''re hiding everything. I told you! Cut their mic. Adverts.'''
     steps:
       '1':
         title: Open the bin 20 times
-        line: '''A man who goes back to the bin that often has a journalist''s soul. Come on, I have a studio.'''
+        line: '''Twenty times in the bin! Are we still allowed to rummage in this country? I say yes. Go!'''
         hint: 'Internet café PC: the desktop Bin.'
       '2':
         title: Delete 5 items for good
-        line: '''Destroy evidence. Any evidence. We''ll debate what it proved.'''
+        line: '''Empty it! Proof of what? Doesn''t matter, I already have my opinion.'''
         hint: Delete permanently from the Bin.
       '3':
         title: Write 3 notes
-        line: '''Write me some anonymous testimonies. Sign them "a local resident".'''
+        line: '''I need testimonies. Three. Sign them "a local resident", sounds serious. We''re live!'''
         hint: 'PC: create notes in the notepad.'
       '4':
         title: Open the bin 50 times
-        line: '''Fifty. You''re not looking for anything any more. That''s called a columnist.'''
+        line: '''Fifty! You''re not looking for anything and you''re still commenting? Welcome to the team.'''
         hint: 'Internet café PC: the desktop Bin.'

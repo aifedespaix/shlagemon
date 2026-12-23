@@ -1,6 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { GUARD_MIN_LEVEL, MIN_HITS_TO_DIE } from '~/constants/progression'
+import { i18n } from '~/modules/i18n'
 import { combatTempo } from '~/utils/combat'
 import { drinkEnemyHeal, shouldEnemyHeal } from '~/utils/enemyKit'
 
@@ -164,7 +165,9 @@ export function useBattleCore(options: BattleCoreOptions) {
       : 'player'
     if (attacker === 'player') {
       const res = battle.attack(dex.activeShlagemon, enemy.value, true, false, false, autoModifiers(enemy.value))
-      showEffect('enemy', res.effect, res.crit)
+      showEffect('enemy', res.effect, res.crit, res.assist
+        ? i18n.global.t('components.battle.Round.assist')
+        : '')
       enemyHp.value = enemy.value.hpCurrent
       flashEnemy.value = true
       hideFlashEnemy()

@@ -22,6 +22,7 @@ interface MailSpec {
   readonly paragraphs: number
   readonly isUnlocked: (ctx: BarContext) => boolean
   readonly spam?: boolean
+  readonly bait?: PcMail['bait']
   readonly fromName?: boolean
   /** Attachment worth this many rounds at the player's level. */
   readonly rounds?: number
@@ -47,6 +48,9 @@ function mail(id: string, spec: MailSpec): PcMail {
     body: Array.from({ length: spec.paragraphs }, (_, i) => `${base}.body${i + 1}`),
     ...(spec.spam
       ? { spam: true }
+      : {}),
+    ...(spec.bait
+      ? { bait: spec.bait }
       : {}),
     isUnlocked: spec.isUnlocked,
     ...(attachment
@@ -76,6 +80,7 @@ export const pcMails: readonly PcMail[] = [
     address: 'topshlag@matrice-exit.ro',
     paragraphs: 3,
     spam: true,
+    bait: 'toolbar',
     isUnlocked: ctx => ctx.isKingDefeated('bois-de-bouffon'),
   }),
   mail('siphanus-exclu', {
@@ -83,6 +88,7 @@ export const pcMails: readonly PcMail[] = [
     address: 'exclu@siphanus-leaks.tv',
     paragraphs: 3,
     spam: true,
+    bait: 'pubware',
     isUnlocked: ctx => ctx.highestLevel >= 10,
   }),
   mail('filou-costume', {
@@ -103,6 +109,7 @@ export const pcMails: readonly PcMail[] = [
     address: 'prince.patrick@levallois-royal.li',
     paragraphs: 3,
     spam: true,
+    bait: 'pubware',
     isUnlocked: ctx => ctx.highestLevel >= 30,
   }),
   mail('trompe-tribunal', {
@@ -140,6 +147,7 @@ export const pcMails: readonly PcMail[] = [
     address: 'famille@la-grande-famille.org',
     paragraphs: 3,
     spam: true,
+    bait: 'patriot',
     isUnlocked: ctx => ctx.isKingDefeated('forteresse-petmoalfiak'),
   }),
   mail('emmosuce-communication', {
@@ -159,6 +167,7 @@ export const pcMails: readonly PcMail[] = [
     address: 'abonnes@volore-media.fr',
     paragraphs: 3,
     spam: true,
+    bait: 'toolbar',
     isUnlocked: ctx => ctx.highestLevel >= 80,
   }),
   mail('dugenou-logistique', {

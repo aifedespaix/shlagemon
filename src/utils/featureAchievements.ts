@@ -277,6 +277,20 @@ export const featureSeries: readonly FeatureSeries[] = [
     difficulties: [1, 2],
   },
   {
+    key: 'virus',
+    category: 'pc',
+    icon: 'mdi:shield-bug',
+    thresholds: [1, 10],
+    difficulties: [1, 2],
+  },
+  {
+    key: 'found',
+    category: 'pc',
+    icon: 'mdi:file-search',
+    thresholds: [5, 14],
+    difficulties: [2, 3],
+  },
+  {
     key: 'mail',
     category: 'pc',
     icon: 'mdi:email-open',
@@ -378,6 +392,13 @@ export const featureSeries: readonly FeatureSeries[] = [
     thresholds: [5],
     difficulties: [2],
     hidden: 'unlock',
+  },
+  {
+    key: 'craft',
+    category: 'misc',
+    icon: 'game-icons:anvil',
+    thresholds: [1, 4],
+    difficulties: [2, 3],
   },
   {
     key: 'binopen',

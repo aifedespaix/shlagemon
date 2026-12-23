@@ -1,4 +1,5 @@
 fr:
+  comboBook: 'Carnet des mélanges ({found}/{total})'
   equipItemTitle: Équiper un objet
   allowEvolution: Autoriser ce Shlagémon à évoluer ?
   firstCatch: 'Première capture : {date}'
@@ -72,6 +73,7 @@ fr:
   odorElixir: 'Élixir d''odeur'
   odorElixirTip: Sa rareté suit son niveau
 en:
+  comboBook: 'Mix notebook ({found}/{total})'
   equipItemTitle: Equip an item
   allowEvolution: Allow this Shlagemon to evolve?
   firstCatch: 'First capture: {date}'

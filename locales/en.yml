@@ -246,6 +246,7 @@ components:
       motion:
         throw: Throw!
         hit: Hit!
+      assist: Backup!
     Shlagemon:
       ownedTooltip: You already own this Shlagemon
       ownedRarity100Tooltip: You own this Shlagemon at rarity 100
@@ -273,6 +274,8 @@ components:
       ambushFlee: Run away
       ambushReward: +{n} Pure Schlags torn from the core.
       trainerPur: +{n} Pure Schlags
+      tierceWon: 'Winning slip: {amount} Shlagidiamonds!'
+      tierceLost: 'Losing slip: the trainer keeps everything.'
     damageTaken: Took {amount} damage
     healedFor: Healed for {amount} HP
     RewardPops:
@@ -1100,6 +1103,26 @@ components:
       replaced: '{to} will put “{item}” back in the bag.'
       confirm: Shake down
       cancel: Forget it
+    WorkbenchModal:
+      title: The Workbench
+      open: The Workbench
+      intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+      slot: Empty slot
+      try: Tinker
+      recipes: Recipes
+      craft: Craft
+      done: Done
+      noPotion: No potion to tinker with.
+      crafted: 'Crafted: {item}!'
+      owned: 'You already have it: {item}.'
+      short: 'Recipe found: {item}. You need {n} potions per slot.'
+      mush: It smokes, it stinks, it is ruined.
+      empty: You are short of potions.
+      hints:
+        nail-bat: 'To hit: the same rage twice (super), and something to stay upright.'
+        bin-lid: Protect yourself twice, plus something to catch with.
+        pastis-drip: Plenty of health, a bit of experience. Super grade.
+        merdant-satchel: Learn, catch, protect. All hyper.
   layout:
     VillageExit:
       label: Village
@@ -2551,6 +2574,7 @@ components:
       genes: Roll
       genesTip: Unique to this Shlagémon, from −5 to +5%. A duplicate keeps the best of each stat.
       changeItem: Swap
+      comboBook: Mix notebook ({found}/{total})
     DexInfo:
       hp: HP
       attack: Attack
@@ -3397,6 +3421,8 @@ components:
       collected: +{n} Shlagidolars added to your wallet.
       alreadyCollected: Already downloaded.
       answered: Already answered
+      bait: OPEN THE FREE ATTACHMENT
+      baitHint: Scanned by nobody.
     Messenger:
       contacts: Contacts
       group: The Counter Patriots
@@ -3450,6 +3476,7 @@ components:
         paint: Paint
         viewer: Image viewer
         shlinder: Shlinder
+        antivirus: Shlag Security
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -3476,6 +3503,13 @@ components:
         arrange: Arrange icons
         wallpaper: Change the wallpaper…
         villageWallpaper: Village wallpaper
+      virus:
+        title: Virus!
+        caught: You just caught something. The antivirus is on the desktop.
+        again: You already have that one. It is not getting better.
+        patriot1: 'PASS IT ON: they are hiding that it was better before.'
+        patriot2: "PASS IT ON: tonight's debate, for or for."
+        patriot3: 'PASS IT ON: your neighbour has a Shlagémon that is not from here.'
     Window:
       minimize: Minimize
       close: Close
@@ -4345,6 +4379,64 @@ components:
       answered: Dead conversation
       dead: You can no longer reply to this conversation. Good.
       swipeHint: Drag the card, or use the arrow keys.
+    Antivirus:
+      title: Your computer might be protected
+      scan: Scan
+      remove: Remove everything
+      clean: Nothing to report. Surprising.
+      threats: '{n} threat found | {n} threats found'
+      removed: '{n} threat removed. Until the next one. | {n} threats removed. Until the next one.'
+      trial: Shlag Security, trial version. 3 days left since 2004.
+      lines:
+        - C:\Shlagdows\system\important_stuff…
+        - C:\Customers\Gege\tab.xlsx (file too heavy)
+        - 'C:\Customers\Gege\the_ring.txt: "sober or drunk, pick one"'
+        - C:\Balkanusse\books… access denied by a lawyer
+        - C:\Bin\onion… we saw nothing
+        - 'C:\Bin\holiday_pics.zip: DO NOT OPEN (too late?)'
+        - C:\Merdant\sample_07… why does it glow?
+        - Checking the check…
+      virus:
+        pubware:
+          name: AdsGalore.Win32
+          text: Opens windows that only want what is best for you.
+        toolbar:
+          name: ShlagSearchBar 14.0
+          text: Searches for things you never asked for, very high up on your screen.
+        patriot:
+          name: Patriot.Worm
+          text: Forwards itself to the whole address book with "PASS IT ON".
+    Malware:
+      ad: Advertisement
+      search: GO!
+      bars:
+        shlag: Search for hot Shlagémons near you
+        deals: 'Your friends liked: "cheap gold bars, no paperwork"'
+      ads:
+        visitor:
+          title: You are the 1,000,000th customer!
+          text: You won a jet ski. It is parked at a friend's.
+          cta: CLAIM MY JET SKI
+        formation:
+          title: Escape the Matrix
+          text: My free course, only 49.99. Seats limited to everyone.
+          cta: I WANT TO BE AN ALPHA
+        exclu:
+          title: The next Switch has LEAKED
+          text: Exclusive photo, blurry, from behind, in the dark.
+          cta: SEE THE PHOTO
+        family:
+          title: Feeling lonely?
+          text: A great family awaits you. It already knows your address.
+          cta: JOIN (free*)
+        pardon:
+          title: Presidential pardon in 1 click
+          text: Valid for your next crime. Instant delivery.
+          cta: PARDON ME
+        download:
+          title: Your computer is too slow
+          text: Install one more thing. That will surely help.
+          cta: SPEED UP
   lootbox:
     Gift:
       rarity:
@@ -6080,6 +6172,10 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+  combo:
+    BookModal:
+      title: Mix notebook ({found}/{total})
+      intro: A held item, a state, sometimes a precise type. Fight with the right mix and it writes itself down. The bar regulars know a lot.
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -6333,6 +6429,34 @@ data:
         name: Space Croak
         description: Captures the Shlagemons you choose on its own.
         details: 'Key item: it does not need to be worn. While active, it leaves a foe matching its filters at 1 HP, then throws balls from the bag until it is caught. Set it with the button at the top of the screen.'
+      binLid:
+        name: Bin lid
+        description: Defense +30%. Smells strong.
+        details: Cobbled together at the Workbench. Official shield of Tuesday protests.
+      fetishSock:
+        name: Lucky sock
+        description: The more tired the holder, the harder it hits.
+        details: 'Up to +50% damage with a full fatigue gauge. Do not wash: it breaks the spell.'
+      merdantSatchel:
+        name: Merdant's satchel
+        description: XP +40%. Full of odd index cards.
+        details: Cobbled together at the Workbench. At the bottom, half-erased lists of names.
+      nailBat:
+        name: Nail paddle
+        description: Attack +25%. Home-made.
+        details: Cobbled together at the Workbench. No safety standard has ever looked it in the eye.
+      pastisDrip:
+        name: Pastis drip
+        description: Vitality +30%. Advised against by everyone.
+        details: Cobbled together at the Workbench. One bag, one tube, a lot of trust.
+      tierceTicket:
+        name: Betting slip
+        description: Trainer loot doubled… or nothing.
+        details: After each beaten trainer, half the time the Shlagidiamonds are doubled, half the time you leave empty-handed.
+      walkieTalkie:
+        name: Walkie-talkie
+        description: A mate called for backup strikes now and then.
+        details: One attack in five, a second Shlagémon shows up and adds 60% of the hit.
     defensePotion:
       name: Defense Potion
       description: Temporarily increases defense.
@@ -8198,6 +8322,22 @@ data:
         line1: I consulted the customers about closing time. They said no. I took note. And I closed.
       cassos-hlm:
         line1: I grew up in social housing, so I know what I'm talking about. Everyone here games the system. Except me. Me, it was merit. And a well-placed mentor. And elocution lessons. But mostly merit.
+      mix-cuck:
+        line1: 'My brother-in-law wears the Cuckold Ring. Sober, he brings home three times the money and only lands every other hit. Drunk, he never misses: a crit every other hit. His wife says it is the only thing he is good at.'
+      mix-philosophy:
+        line1: 'A Psychic with an experience ring: let him smell your glass and he learns faster. Like me at the elite school. Well, next to the elite school.'
+      mix-fight:
+        line1: Two drinks, a Fighting Shlagémon with an attack ring, and every brawler in the county shows up. Crime, I told you so.
+      mix-pond:
+        line1: 'Mister Croak on a water Shlagémon, sober mind you: he sings. The whole pond comes over. I filmed it, it is my frog immigration platform.'
+      mix-fairy:
+        line1: 'A fairy in good health with her vitality ring, and you a bit tipsy: money drops and her friends arrive. Like a rally, but with people.'
+      mix-night:
+        line1: After 8 pm, put a defense ring on a Ghost. The other dead come to see. A party branch meeting, basically.
+      mix-molotov:
+        line1: Two drinks, an attack potion, and a Fire or Poison Shlagémon. I call it the cocktail. The judge called it something else.
+      mix-crown:
+        line1: 'Four drinks and the Croak King: everything shines. Shinies everywhere. The doctor says it is my liver, I say it is the France of old.'
   pc:
     mails:
       welcome:
@@ -8642,6 +8782,111 @@ data:
       banned:
         labbe-biere: Account suspended. Dozens of reports, filed for fifty years under "but he's a saint".
         gerard-despoivrieu: "Account suspended. Final conviction: \"but he's an artist\" no longer works here."
+    documents:
+      folder: Left behind by customers
+      rules:
+        text: |
+          CYBER BALKANUSSE — READ BEFORE TOUCHING
+
+          1. Whatever lies on this disk is not mine. Nothing is mine.
+          2. Do not open .exe files. Especially the free ones.
+          3. Do not click blinking windows. The little crosses are honest, though.
+          4. If you already did 2 or 3: the antivirus is on the desktop. Trial version since 2004.
+          5. The bin never empties completely. Do not ask me why.
+      technician:
+        text: |
+          Call-out no. 212.
+
+          Station 4 shows ads by itself: a customer wanted to play GTA 7.
+          Station 2 has a search bar four centimetres thick: same customer.
+          Station 6 sends flags to the whole address book: he opened the "holiday pics" from the bin.
+
+          Fix: antivirus, scan, remove. Repeat when the customer returns.
+
+          PS: I still have not been paid for no. 3.
+      ring:
+        text: |
+          Gege,
+
+          I am writing because I cannot say it at the counter.
+
+          The ring. The one everybody calls you know what. It is not broken.
+          Sober, I pick up three times more after a scrap. Three times! The cuckold's till is ringing.
+          And the other night, after your round, not a penny extra. I thought it was dead. Except my Shlagémon landed a dead-centre hit every other blow. Normal hit, killer hit, normal hit, killer hit.
+
+          You have to choose: rich or nasty. I choose depending on my thirst.
+
+          Do not show Monique.
+      ledger:
+        text: |
+          CASH BOOK (the real one)
+
+          Drinks served ............ 14,212
+          Drinks declared .......... 9
+          Watermill ................ not mine
+          Villa .................... my wife's
+          Wife ..................... ask the lawyer
+          Gold bars ................ what gold bars
+
+          To do: burn this file. (noted in 2011)
+
+          Café memo: the regulars tell their tricks when they are thirsty. Buying a round is an investment.
+      speech:
+        text: |
+          My fellow citizens,
+
+          [DELETED: "foreigners"] [REPLACED BY: "some people"]
+          [DELETED: "some people"] [REPLACED BY: a meaningful look]
+
+          I am not what they say. I have a cat.
+          [ADVISER'S NOTE: show the cat longer. Hide the attic.]
+
+          Against those who live off public money,
+          [NOTE: we cannot keep this line, judges read.]
+
+          Long live the country, long live the cat.
+      family:
+        text: |
+          THE GREAT FAMILY — house rules
+
+          Art. 1. This is not a cult. It is written here, so it is proven.
+          Art. 2. Each member gives what they want. They want everything.
+          Art. 3. The outside world is jealous. The outside world is also your mother, who called again.
+          Art. 4. There is always a culprit. If he is not here, it is him.
+          Art. 5. You may leave whenever you want. Nobody has wanted to want to yet.
+
+          (in pencil, in the margin): if anyone reads this, my bag is behind the wardrobe.
+      diary:
+        text: |
+          Thursday.
+
+          Another trainer with a shiny. It glows, he is pleased, he no longer listens.
+          I noted three things about his Shlagémon: it grows fast, it hits smaller ones, it says that is their fault.
+
+          I wrote "curious" in the notebook, then crossed it out. It is not curious.
+
+          Caillou says I should sleep. He says I say "in my day" every other sentence.
+          In my day, people did not count my sentences.
+      sample:
+        text: |
+          LABORATORY — sample 07 (fell from the sky)
+
+          Appearance: a shiny pebble. The interns find it pretty.
+          On contact: gains level, gains rarity, loses all sense of proportion.
+          The subject does not get strong. It gets sure of itself.
+
+          Spread: very weak through the air. Very strong through forwarded messages.
+
+          Advice: tell the public nothing. They might think it is a gift.
+          Advice no. 2: do not let the professor keep it in his pocket.
+      holiday:
+        caption: '"Family holiday. Nobody funded us."'
+      studio:
+        caption: '"Live from nowhere. Twenty-sixth hour."'
+      pardon:
+        caption: '"He signed before asking what the crime was."'
+      couch:
+        caption: '"Before. They still talked."'
   trainerLines:
     prof-merdant:
       start:
@@ -10557,24 +10802,24 @@ data:
           hint: Beat the king of 15 different zones.
     dodo:
       title: Professional sleeper
-      reward: Elizabeth gives you the best spot under the porch.
-      outro: "Elizabeth: 'You sleep better than me and you have a roof. That's theft, but classy theft.'"
+      reward: Elizabeth gives you the best bed in her clinical trial. The trial does not exist, the bed does.
+      outro: "Elizabeth, deep voice: 'Revolutionary results. You slept, so SleepTech™ works. We raise funds on Monday.'"
       steps:
         '1':
           title: Take 3 naps at the inn
-          line: "'You like sleeping. I know a colleague when I see one.'"
+          line: "'I'm launching SleepTech™. Disruptive. I need a guinea pig who snores, take three naps.'"
           hint: 'Inn: put a tired Shlagémon to bed.'
         '2':
           title: Finish 3 couch sessions
-          line: "'The couch is a nap for people who are ashamed. Do it anyway.'"
+          line: "'Phase two: the connected couch. It is connected to nothing, that's what makes it revolutionary.'"
           hint: "At Caillou's: finish 3 sessions."
         '3':
           title: Exhaust Shlagémons 5 times
-          line: "'To sleep well you must be wrecked. Wreck them a little.'"
+          line: "'To sell rest you have to manufacture tiredness. Exhaust them. Don't quote me, sign the NDA.'"
           hint: Fight with a Shlagémon until it is exhausted.
         '4':
           title: Take 15 naps
-          line: "'Fifteen. You're no trainer any more, you're a mattress giving orders.'"
+          line: "'Fifteen naps. With a single drop of drool I can prove anything. Well, in theory.'"
           hint: 'Inn: 15 finished rests.'
     flambeur:
       title: The Green's betting system
@@ -10599,24 +10844,24 @@ data:
           hint: Every table counts.
     poubelles:
       title: The big unpacking
-      reward: "Proute gives you a special show: 'Who goes through bins? And why it is somebody else's fault'."
-      outro: "Proute: 'Found nothing, so they're hiding everything. Excellent. That's three weeks of airtime.'"
+      reward: "Proute gives you two live hours: 'Going through bins: are we still allowed?'."
+      outro: "Proute: 'Found nothing. So they're hiding everything. I told you! Cut their mic. Adverts.'"
       steps:
         '1':
           title: Open the bin 20 times
-          line: "'A man who goes back to the bin that often has a journalist's soul. Come on, I have a studio.'"
+          line: "'Twenty times in the bin! Are we still allowed to rummage in this country? I say yes. Go!'"
           hint: 'Internet café PC: the desktop Bin.'
         '2':
           title: Delete 5 items for good
-          line: "'Destroy evidence. Any evidence. We'll debate what it proved.'"
+          line: "'Empty it! Proof of what? Doesn't matter, I already have my opinion.'"
           hint: Delete permanently from the Bin.
         '3':
           title: Write 3 notes
-          line: "'Write me some anonymous testimonies. Sign them \"a local resident\".'"
+          line: "'I need testimonies. Three. Sign them \"a local resident\", sounds serious. We're live!'"
           hint: 'PC: create notes in the notepad.'
         '4':
           title: Open the bin 50 times
-          line: "'Fifty. You're not looking for anything any more. That's called a columnist.'"
+          line: "'Fifty! You're not looking for anything and you're still commenting? Welcome to the team.'"
           hint: 'Internet café PC: the desktop Bin.'
   festivals:
     beaujolais:
@@ -10651,6 +10896,52 @@ data:
       name: St Patrick's Day
     saint-valentin:
       name: Valentine's Day
+  combos:
+    cuckDrunk:
+      name: The drunk cuckold
+      hint: Whoever wears the ring never sees it coming. Buy him a drink and he sees double. Every other time.
+      recipe: Cuckold Ring worn, and you drunk.
+      effect: Every other hit is a guaranteed critical.
+    cuckSober:
+      name: The sober cuckold
+      hint: Sober, the cuckold pays well. Very well. But he does not always know who he is hitting.
+      recipe: Cuckold Ring worn, and you sober.
+      effect: Victory money tripled. In exchange, each hit does double damage… or heals the enemy, on a coin flip.
+    barPhilosophy:
+      name: Counter philosophy
+      hint: Some heads only learn well with a drink in them and a ring on a finger to take notes.
+      recipe: An experience ring, a Psychic Shlagémon, and at least one drink.
+      effect: 25% more experience.
+    barFight:
+      name: Bar brawl
+      hint: Two drinks, a ring that hurts and fists that know how to use it. The noise draws enthusiasts.
+      recipe: An attack ring, a Fighting Shlagémon, and at least two drinks.
+      effect: 30% more damage, and brawlers come to watch.
+    pond:
+      name: The pond
+      hint: Mister Croak sings in tune when his bearer has wet feet and a clear head.
+      recipe: Mister Croak on a Water Shlagémon, and you sober.
+      effect: The song draws Water and Poison Shlagémons, often freshly washed.
+    fairyBall:
+      name: The fairy ball
+      hint: Good health, a little booze and some glitter. Wallets open and the dance floor fills up.
+      recipe: A vitality ring, a Fairy Shlagémon, and at least one drink.
+      effect: 50% more money, and fairies invite themselves.
+    nightShift:
+      name: The night shift
+      hint: When everyone sleeps, those who are not quite there anymore protect themselves. Their colleagues hear.
+      recipe: A defense ring, a Ghost or Dark Sasuke Shlagémon, at night (8 pm to 7 am).
+      effect: 15% more damage, and the night colleagues show up.
+    molotov:
+      name: The cocktail
+      hint: Booze, a potion that gets on your nerves and someone who burns or poisons. Do not shake.
+      recipe: An active attack potion, a Fire or Poison Shlagémon, and at least two drinks.
+      effect: 25% more damage.
+    crown:
+      name: The king's vision
+      hint: King Croak only shows his colours to those who can no longer stand.
+      recipe: Croak King worn, and you four drinks in or more.
+      effect: Wild ones are shiny far more often (3% extra chance).
 layouts:
   NotFound:
     not-found: Page not found
@@ -11254,6 +11545,27 @@ stores:
         '1':
           t: Go to bed
           d: Win a fight between 3 and 5 a.m.
+      virus:
+        '1':
+          t: Stay protected
+          d: Remove a virus with the antivirus.
+        '10':
+          t: Healthy carrier
+          d: Remove 10 viruses.
+      found:
+        '5':
+          t: Snoop
+          d: Open 5 files left behind by customers.
+        '14':
+          t: Open secret
+          d: Open all 14 files left behind.
+      craft:
+        '1':
+          t: Sunday tinkerer
+          d: Craft an item at the Workbench.
+        '4':
+          t: Back-room workshop
+          d: Craft 4 items at the Workbench.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
@@ -11373,6 +11685,9 @@ stores:
     noTravel: You can't travel right now.
   stats:
     unlocked: Shlagedex complete! Your statistics are unlocked.
+  combos:
+    discovered: 'Mix discovered: {name}! Written down in your notebook.'
+    visitor: Your mix lured {name}!
 common:
   loading: Loading…
   pleaseWait: Please wait

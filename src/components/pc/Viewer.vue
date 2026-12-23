@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { usePcDialogs, usePcShell, usePcWindow } from '~/composables/usePcShell'
+import { pcDocument, pcDocumentKey } from '~/data/pc/documents'
 import { usePcFilesStore } from '~/stores/pcFiles'
 import { pixelsToDataUrl } from '~/utils/pcImage'
 
@@ -15,6 +16,7 @@ const shell = usePcShell()
 const win = usePcWindow()
 
 const node = computed(() => files.get(props.file))
+const found = computed(() => pcDocument(props.file))
 const src = computed(() => files.assetSrc(props.file) ?? pixelsToDataUrl(node.value?.pixels ?? ''))
 const isWallpaper = computed(() => files.wallpaper === props.file)
 watchEffect(() => win.setTitle(node.value?.name ?? ''))
@@ -26,7 +28,13 @@ function setWallpaper() {
 </script>
 
 <template>
-  <div class="min-h-0 flex flex-1 flex-col bg-white dark:bg-gray-800">
+  <div v-if="found?.kind === 'text'" class="tiny-scrollbar min-h-0 flex-1 overflow-y-auto bg-amber-50 p-3 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+    <p class="whitespace-pre-wrap text-sm leading-relaxed font-mono">
+      {{ t(pcDocumentKey(found, 'text')) }}
+    </p>
+  </div>
+  <PcPhoto v-else-if="found?.photo" :entry="found" />
+  <div v-else class="min-h-0 flex flex-1 flex-col bg-white dark:bg-gray-800">
     <div class="flex flex-wrap items-center gap-1 border-b border-gray-200 p-1.5 dark:border-gray-700">
       <UiButton variant="tonal" tone="brand" size="sm" native-type="button" :disabled="isWallpaper" @click="setWallpaper">
         <span class="i-carbon:image" aria-hidden="true" />

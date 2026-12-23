@@ -1,0 +1,6 @@
+fr:
+  discovered: 'Mélange découvert : {name} ! Note-le dans ton carnet.'
+  visitor: 'Ton mélange a attiré {name} !'
+en:
+  discovered: 'Mix discovered: {name}! Written down in your notebook.'
+  visitor: 'Your mix lured {name}!'

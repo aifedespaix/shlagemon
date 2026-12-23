@@ -1,0 +1,8 @@
+en:
+  name: Walkie-talkie
+  description: A mate called for backup strikes now and then.
+  details: 'One attack in five, a second Shlagémon shows up and adds 60% of the hit.'
+fr:
+  name: Talkie-walkie
+  description: Un copain appelé en renfort frappe de temps en temps.
+  details: 'Une attaque sur cinq, un deuxième Shlagémon arrive et ajoute 60 % des dégâts du coup.'

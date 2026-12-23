@@ -262,6 +262,7 @@ declare global {
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
   const useCloned: typeof import('@vueuse/core').useCloned
   const useColorMode: typeof import('@vueuse/core').useColorMode
+  const useCombosStore: typeof import('./stores/combos').useCombosStore
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
   const useConnectFour: typeof import('./composables/useConnectFour').useConnectFour
   const useCouchStore: typeof import('./stores/couch').useCouchStore
@@ -433,6 +434,7 @@ declare global {
   const usePcDialogs: typeof import('./composables/usePcShell').usePcDialogs
   const usePcFilesStore: typeof import('./stores/pcFiles').usePcFilesStore
   const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
+  const usePcSecretsStore: typeof import('./stores/pcSecrets').usePcSecretsStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePcSfx: typeof import('./composables/usePcSfx').usePcSfx
   const usePcShell: typeof import('./composables/usePcShell').usePcShell
@@ -1071,6 +1073,7 @@ declare module 'vue' {
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
+    readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
     readonly useConnectFour: UnwrapRef<typeof import('./composables/useConnectFour')['useConnectFour']>
     readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
@@ -1242,6 +1245,7 @@ declare module 'vue' {
     readonly usePcDialogs: UnwrapRef<typeof import('./composables/usePcShell')['usePcDialogs']>
     readonly usePcFilesStore: UnwrapRef<typeof import('./stores/pcFiles')['usePcFilesStore']>
     readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
+    readonly usePcSecretsStore: UnwrapRef<typeof import('./stores/pcSecrets')['usePcSecretsStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>
     readonly usePcShell: UnwrapRef<typeof import('./composables/usePcShell')['usePcShell']>

@@ -6,6 +6,7 @@ import {
   attackAmulet,
   attackRing,
 } from './items/wearables/attackRing'
+import { binLid } from './items/wearables/binLid'
 import { captureBelt } from './items/wearables/captureBelt'
 import { croakKing } from './items/wearables/croakKing'
 import { cuckRing } from './items/wearables/cuckRing'
@@ -14,13 +15,19 @@ import {
   defenseAmulet,
   defenseRing,
 } from './items/wearables/defenseRing'
+import { fetishSock } from './items/wearables/fetishSock'
+import { merdantSatchel } from './items/wearables/merdantSatchel'
+import { nailBat } from './items/wearables/nailBat'
+import { pastisDrip } from './items/wearables/pastisDrip'
 import { preyAmulet } from './items/wearables/preyAmulet'
 import { spaceCroa } from './items/wearables/spaceCroa'
+import { tierceTicket } from './items/wearables/tierceTicket'
 import {
   advancedVitalityRing,
   vitalityAmulet,
   vitalityRing,
 } from './items/wearables/vitalityRing'
+import { walkieTalkie } from './items/wearables/walkieTalkie'
 import {
   advancedXpRing,
   xpAmulet,
@@ -699,6 +706,13 @@ export const allItems = [
   xpAmulet,
   cuckRing,
   croakKing,
+  fetishSock,
+  walkieTalkie,
+  tierceTicket,
+  nailBat,
+  binLid,
+  pastisDrip,
+  merdantSatchel,
   captureBelt,
   spaceCroa,
   fachRepel,

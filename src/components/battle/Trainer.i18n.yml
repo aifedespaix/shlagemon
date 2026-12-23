@@ -1,4 +1,6 @@
 fr:
+  tierceWon: 'Tiercé gagnant : {amount} Shlagidiamants !'
+  tierceLost: 'Tiercé perdu : le dresseur garde tout.'
   ambushFight: Se battre
   ambushFlee: Fuir
   ambushReward: '+{n} Schlags purs arrachés au noyau.'
@@ -20,6 +22,8 @@ fr:
   lootWon: 'Tu gagnes une loot box : {boxes}. | Tu gagnes des loot boxes : {boxes}.'
   lootOpen: 'Ouvrir la boîte | Ouvrir les boîtes'
 en:
+  tierceWon: 'Winning slip: {amount} Shlagidiamonds!'
+  tierceLost: 'Losing slip: the trainer keeps everything.'
   ambushFight: Fight
   ambushFlee: Run away
   ambushReward: '+{n} Pure Schlags torn from the core.'
