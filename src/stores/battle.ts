@@ -13,6 +13,7 @@ import { isCuckDrunk, nextCuckCrit } from '~/utils/cuckRing'
 import { kitStatPercent } from '~/utils/enemyKit'
 import { fatigueOf } from '~/utils/fatigue'
 import { implantCritChance } from '~/utils/implants'
+import { itemPerk } from '~/utils/itemPerks'
 import { sockBonus, walkieAssist } from '~/utils/oddItems'
 import { WEATHER_DAMAGE_MULTIPLIER } from '~/utils/weather'
 
@@ -141,7 +142,7 @@ export const useBattleStore = defineStore('battle', () => {
     const critChance = forcedCrit
       ? 1
       : isPlayerAttacker
-        ? implantCritChance(attacker.implants?.crit)
+        ? implantCritChance(attacker.implants?.crit) + itemPerk(attacker.heldItemId, 'crit') / 100
         : undefined
     const result = computeDamage(baseAttack, atkType, defTypes, critChance)
     // Application des bonus/malus d'attaque et de défense (potions et bonus global)
@@ -196,6 +197,10 @@ export const useBattleStore = defineStore('battle', () => {
         finalDamage = 0
       }
     }
+
+    // Esquive (objets de fête) : le coup passe à côté.
+    if (isPlayerDefender && Math.random() * 100 < itemPerk(defender.heldItemId, 'dodge'))
+      finalDamage = 0
 
     if (defender.id === sparedId.value)
       finalDamage = Math.max(0, Math.min(finalDamage, defender.hpCurrent - 1))

@@ -43,6 +43,7 @@ export const saintValentin: Festival = {
       box: 'rare',
     },
   ],
+  reward: 'station-rose',
   chest: {
     tier: 'epic',
   },

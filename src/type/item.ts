@@ -4,6 +4,14 @@ export type ItemCurrency = 'shlagidolar' | 'shlagidiamond' | 'shlagpur'
 
 export type ItemCategory = 'actif' | 'passif' | 'utilitaire' | 'activable' | 'battle'
 
+/**
+ * En % : stats, XP, argent, chance shiny de base, capture, fatigue épargnée.
+ * `crit` et `dodge` sont des points de chance, `loot` la chance de boîte par victoire.
+ */
+export type ItemPerk = 'attack' | 'defense' | 'vitality' | 'xp' | 'dollars' | 'shiny' | 'capture' | 'crit' | 'dodge' | 'fatigue' | 'loot'
+
+export type ItemPerks = Partial<Record<ItemPerk, number>>
+
 interface ItemBase {
   id: string
   name: I18nKey
@@ -33,6 +41,8 @@ interface ItemBase {
   unique?: boolean
   /** Whether this item can be equipped by a Shlagémon */
   wearable?: boolean
+  /** Bonus cumulés tant que l'objet est porté (objets de fête), voir `utils/itemPerks`. */
+  perks?: ItemPerks
   /** Identifier of the sound effect played when the item is used */
   sfxId?: import('~/data/sfx').SfxId
 }

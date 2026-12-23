@@ -1,0 +1,106 @@
+en:
+  xmasSweater:
+    name: Barfly Santa hat
+    description: It smells of pastis and it still hands out presents.
+    details: 'XP +20%. In wild fights: Shlagédollars +20% and one win in 200 drops a normal box.'
+  partyHorn:
+    name: Party blower
+    description: 'Blown into the enemy''s ear at midnight sharp.'
+    details: 'Attack +20%, XP +25%.'
+  redEnvelope:
+    name: Lucky red envelope
+    description: 'Empty, but it attracts other people''s change.'
+    details: 'Shlagédollars +40% in wild fights.'
+  stationRose:
+    name: Gas station rose
+    description: 'Wrapped in cellophane, 2 €. Nobody can resist.'
+    details: 'Shiny chance doubled in wild fights, catch rate +10%.'
+  gumClover:
+    name: Chewing-gum clover
+    description: 'Four leaves, one of them glued on.'
+    details: 'Critical hits +10 points, shiny chance +50% in wild fights.'
+  eggshellHelmet:
+    name: Eggshell helmet
+    description: 'Already cracked, still holding.'
+    details: 'Defence +35%, XP +10%.'
+  backFish:
+    name: Fish stuck on your back
+    description: The enemy laughs so hard they miss.
+    details: '15% chance to dodge a hit completely.'
+  stolenSpeaker:
+    name: Speaker off the back of a lorry
+    description: 'Full blast, volume 11, on the balcony.'
+    details: 'XP +30%, critical hits +5 points.'
+  duckFloat:
+    name: Leaky duck float
+    description: Floating already counts as resting.
+    details: 'HP +40%, fatigue gained −30%.'
+  marketMortar:
+    name: Supermarket mortar
+    description: 'Sold in the barbecue aisle. Hold at arm''s length.'
+    details: 'Attack +25%, critical hits +10 points.'
+  newSchoolbag:
+    name: Wheeled schoolbag
+    description: 'Shame is a shield, and you learn fast to forget it.'
+    details: 'XP +45%, defence +10%.'
+  trashCostume:
+    name: Bin bag costume
+    description: 'Two eye holes, zero budget.'
+    details: '10% chance to dodge a hit, shiny chance doubled in wild fights.'
+  wineCubi:
+    name: Box of Beaujolais
+    description: 'Five litres of courage, zero of caution.'
+    details: 'Attack +45%, Shlagédollars +15% in wild fights, but defence −15%.'
+fr:
+  xmasSweater:
+    name: Bonnet du Père Noël du PMU
+    description: Il sent le pastis et il distribue encore des cadeaux.
+    details: 'XP +20 %. En combat sauvage : Schlagédollars +20 % et une victoire sur 200 laisse une boîte normale.'
+  partyHorn:
+    name: Langue de belle-mère
+    description: 'Soufflée dans l''oreille de l''ennemi à minuit pile.'
+    details: 'Attaque +20 %, XP +25 %.'
+  redEnvelope:
+    name: Enveloppe rouge porte-bonheur
+    description: 'Vide, mais elle attire la monnaie des autres.'
+    details: 'Schlagédollars +40 % en combat sauvage.'
+  stationRose:
+    name: Rose de station-service
+    description: 'Sous cellophane, à 2 €. Personne ne résiste.'
+    details: 'Chance de shiny doublée en combat sauvage, capture +10 %.'
+  gumClover:
+    name: Trèfle collé au chewing-gum
+    description: 'Quatre feuilles, dont une rapportée.'
+    details: 'Coups critiques +10 points, chance de shiny +50 % en combat sauvage.'
+  eggshellHelmet:
+    name: 'Casque en coquille d''œuf'
+    description: 'Fêlé d''avance, solide quand même.'
+    details: 'Défense +35 %, XP +10 %.'
+  backFish:
+    name: Poisson collé dans le dos
+    description: 'L''ennemi rigole tellement qu''il vise à côté.'
+    details: '15 % de chances d''esquiver complètement un coup.'
+  stolenSpeaker:
+    name: Enceinte tombée du camion
+    description: 'À fond, volume 11, sur le balcon.'
+    details: 'XP +30 %, coups critiques +5 points.'
+  duckFloat:
+    name: Bouée canard crevée
+    description: 'Flotter, c''est déjà se reposer.'
+    details: 'PV +40 %, fatigue gagnée −30 %.'
+  marketMortar:
+    name: Mortier de supermarché
+    description: Vendu au rayon barbecue. Tenir à bout de bras.
+    details: 'Attaque +25 %, coups critiques +10 points.'
+  newSchoolbag:
+    name: Cartable à roulettes
+    description: 'La honte protège, et on apprend vite pour l''oublier.'
+    details: 'XP +45 %, défense +10 %.'
+  trashCostume:
+    name: Costume en sac poubelle
+    description: 'Deux trous pour les yeux, zéro budget.'
+    details: '10 % de chances d''esquiver un coup, chance de shiny doublée en combat sauvage.'
+  wineCubi:
+    name: Cubi de Beaujolais
+    description: 'Cinq litres de courage, zéro litre de prudence.'
+    details: 'Attaque +45 %, Schlagédollars +15 % en combat sauvage, mais défense −15 %.'

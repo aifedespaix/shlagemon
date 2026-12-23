@@ -1,5 +1,6 @@
 import type { FestivalQuest } from '~/type/festival'
 import { createSharedComposable, useIntervalFn } from '@vueuse/core'
+import { festivals } from '~/data/festivals'
 import { useFestivalStore } from '~/stores/festival'
 import { daysLeft } from '~/utils/festivalCalendar'
 
@@ -11,6 +12,18 @@ export const useFestival = createSharedComposable(() => {
   useIntervalFn(() => (store.now = Date.now()), 60_000)
 
   const edition = computed(() => store.edition)
+
+  // Coffre déjà gagné et ouvert sans l'objet exclusif (ajouté après coup) : on le rend.
+  const owedRewards = computed(() => festivals.flatMap((festival) => {
+    const id = festival.reward
+    if (!id || useInventoryStore().owns(id) || lootBox.pending.some(b => b.festival === festival.id))
+      return []
+    const won = Object.keys(lootBox.granted).some(k => k.startsWith(`festival:${festival.id}:`) && k.endsWith(':chest'))
+    return won
+      ? [id]
+      : []
+  }))
+  watch(owedRewards, ids => ids.forEach(id => useInventoryStore().add(id, 1, { toast: true })), { immediate: true })
   /** Une fête sans quêtes n'est pas encore codée : rien à montrer. */
   const quests = computed(() => edition.value?.festival.quests ?? [])
   const progress = computed(() => edition.value

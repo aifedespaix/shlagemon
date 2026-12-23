@@ -73,6 +73,7 @@ export const ete: Festival = {
       box: 'epic',
     },
   ],
+  reward: 'duck-float',
   chest: {
     tier: 'legendary',
     extras: [

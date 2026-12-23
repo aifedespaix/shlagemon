@@ -42,6 +42,7 @@ export const nouvelAn: Festival = {
       box: 'rare',
     },
   ],
+  reward: 'party-horn',
   chest: {
     tier: 'legendary',
     extras: [
