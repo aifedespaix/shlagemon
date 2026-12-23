@@ -200,7 +200,7 @@ const sizes: Record<AppId, { width: number, height: number }> = {
   mail: { width: 700, height: 480 },
   touitere: { width: 760, height: 560 },
   wiki: { width: 760, height: 560 },
-  player: { width: 560, height: 620 },
+  player: { width: 760, height: 680 },
   etron: { width: 940, height: 620 },
   trash: { width: 420, height: 320 },
   explorer: { width: 700, height: 460 },

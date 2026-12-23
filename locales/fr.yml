@@ -3819,6 +3819,8 @@ components:
         home: Accueil
         search: Rechercher
         library: Bibliothèque
+        artists: Artistes
+        albums: Albums
       kind:
         artist: Artiste
         album: Album
@@ -3829,10 +3831,17 @@ components:
         recent: Écoutés récemment
         playlists: Tes playlists
         artists: Artistes
+        allArtists: Tous les artistes
+        allAlbums: Tous les albums
       search:
         placeholder: Titres, artistes, albums
         browse: Parcourir les artistes
         none: Aucun résultat pour « {q} »
+        all: Chercher un titre, un artiste, un album
+        artists: Chercher un artiste
+        albums: Chercher un album
+        clear: Effacer la recherche
+        secret: Les titres verrouillés restent secrets.
       hint:
         zone: Débloqué en atteignant sa zone
         king: Débloqué quand son roi est à portée
@@ -9410,7 +9419,7 @@ data:
           line: « Donne aux pauvres. Fais-toi un reçu. Le reçu, c'est ça qui compte. »
         '3':
           title: Jouer une main de blackjack
-          line: '« Assieds-toi au blackjack. Gagne ou perds, je m''en fiche : la banque, c''est ma femme. »'
+          line: "« Assieds-toi au blackjack. Gagne ou perds, je m'en fiche : la banque, c'est ma femme. »"
         '4':
           title: Quitter la table de poker avec un bénéfice
           line: « Repars avec plus que ta cave. Puis dis au juge que tu es très malade. Ça marche, j'ai testé le grand air. »

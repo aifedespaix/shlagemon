@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import YAML from 'yaml'
+import { musicAlbums, musicArtists } from '../src/data/musicCatalog'
 import { useMusicLibraryStore } from '../src/stores/musicLibrary'
 import { useMusicPlayerStore } from '../src/stores/musicPlayer'
 
@@ -38,20 +39,47 @@ describe('splotireichy player', () => {
   const click = (wrapper: Awaited<ReturnType<typeof mountPlayer>>, label: string) =>
     wrapper.findAll('button').find(b => b.text().trim() === label || b.attributes('aria-label') === label)!.trigger('click')
 
-  it('shows the three entries and lists the artists of the library', async () => {
+  it('shows the four entries and lists every artist and album on their page', async () => {
     const wrapper = await mountPlayer()
-    for (const label of ['Accueil', 'Rechercher', 'Bibliothèque'])
+    for (const label of [
+      'Accueil',
+      'Artistes',
+      'Albums',
+      'Bibliothèque',
+    ])
       expect(wrapper.text()).toContain(label)
     expect(wrapper.text()).not.toMatch(/Bibliothek|Künstler|Verlauf|Spiellisten/)
-    await click(wrapper, 'Bibliothèque')
     await click(wrapper, 'Artistes')
-    expect(wrapper.text()).toContain('DJ Algorithme & les Abonnés')
+    for (const artist of musicArtists)
+      expect(wrapper.text()).toContain(artist.name)
+    await click(wrapper, 'Albums')
+    for (const album of musicAlbums)
+      expect(wrapper.text()).toContain(album.name)
+    wrapper.unmount()
+  })
+
+  it('filters the albums page, and searches from anywhere without accents', async () => {
+    const wrapper = await mountPlayer()
+    const input = () => wrapper.find('input[type="search"]')
+    await click(wrapper, 'Albums')
+    await input().setValue('chefs sommet')
+    expect(wrapper.text()).toContain('Sommet des chefs')
+    expect(wrapper.text()).not.toContain('Lâchez un pouce')
+
+    await click(wrapper, 'Accueil')
+    await input().setValue('lachez')
+    expect(wrapper.text()).toContain('Lâchez un pouce')
+    await wrapper.findAll('button').find(b => b.text().includes('Lâchez un pouce'))!.trigger('click')
+    expect(wrapper.find('h2').text()).toBe('Lâchez un pouce')
+    await click(wrapper, 'Retour')
+    expect(wrapper.text()).not.toContain('Sommet des chefs')
+    await click(wrapper, 'Effacer la recherche')
+    expect(wrapper.text()).toContain('Bonjour')
     wrapper.unmount()
   })
 
   it('searches, hides locked titles and plays an unlocked one', async () => {
     const wrapper = await mountPlayer()
-    await click(wrapper, 'Rechercher')
     const input = wrapper.find('input[type="search"]')
     await input.setValue('Balkanusse')
     // Balkanusse is met at the cybercafé from the start
@@ -65,7 +93,6 @@ describe('splotireichy player', () => {
 
   it('shows a locked title as ??? with a hint, and does not play it', async () => {
     const wrapper = await mountPlayer()
-    await click(wrapper, 'Bibliothèque')
     await click(wrapper, 'Albums')
     await wrapper.findAll('button').find(b => b.text().includes('Sommet des chefs'))!.trigger('click')
     expect(wrapper.text()).toContain('???')
@@ -78,7 +105,6 @@ describe('splotireichy player', () => {
 
   it('creates a playlist from the add menu of a title, then finds the title in it', async () => {
     const wrapper = await mountPlayer()
-    await click(wrapper, 'Rechercher')
     await wrapper.find('input[type="search"]').setValue('Balkanusse')
     const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await row.find('button[aria-label="Ajouter à une playlist"]').trigger('click')
@@ -100,7 +126,6 @@ describe('splotireichy player', () => {
     const wrapper = await mountPlayer()
     const library = useMusicLibraryStore()
     const list = library.createPlaylist('Ancien nom')!
-    await click(wrapper, 'Rechercher')
     await wrapper.find('input[type="search"]').setValue('Balkanusse')
     const row = wrapper.findAll('li').find(r => r.text().includes('Patrick Balkanusse'))!
     await row.find('button[aria-label="Ajouter à une playlist"]').trigger('click')
