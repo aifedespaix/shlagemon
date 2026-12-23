@@ -6215,6 +6215,8 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+    Eggs:
+      egg: Hidden Easter egg
   combo:
     BookModal:
       title: Mix notebook ({found}/{total})
@@ -11006,6 +11008,11 @@ data:
         gifts: 'New Year gifts: open {n} boxes'
     paques:
       name: Easter
+      quests:
+        caniveaux: 'Bottom of the gutter: hatch {n} eggs'
+        lapins: 'Hot bunnies: breed {n} times'
+        chasse: 'Egg hunt: catch {n} Shlagémons'
+        controle: "The bunny's parole: win {n} fights"
     premier-avril:
       name: April Fools
     quatorze-juillet:

@@ -467,6 +467,7 @@ declare global {
   const useRefHistory: typeof import('@vueuse/core').useRefHistory
   const useResistanceStore: typeof import('./stores/resistance').useResistanceStore
   const useResizeObserver: typeof import('@vueuse/core').useResizeObserver
+  const useRoomStore: typeof import('./stores/room').useRoomStore
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
   const useSSRWidth: typeof import('@vueuse/core').useSSRWidth
@@ -1282,6 +1283,7 @@ declare module 'vue' {
     readonly useRefHistory: UnwrapRef<typeof import('@vueuse/core')['useRefHistory']>
     readonly useResistanceStore: UnwrapRef<typeof import('./stores/resistance')['useResistanceStore']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
+    readonly useRoomStore: UnwrapRef<typeof import('./stores/room')['useRoomStore']>
     readonly useRoute: UnwrapRef<typeof import('vue-router')['useRoute']>
     readonly useRouter: UnwrapRef<typeof import('vue-router')['useRouter']>
     readonly useSSRWidth: UnwrapRef<typeof import('@vueuse/core')['useSSRWidth']>

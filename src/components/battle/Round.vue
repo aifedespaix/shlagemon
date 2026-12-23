@@ -779,6 +779,7 @@ function onClick(e: MouseEvent) {
     </div>
 
     <div class="stage relative min-h-0 flex-1">
+      <FestivalEggs />
       <div v-if="showConfetti" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
         <div class="confetti">
           🎉
