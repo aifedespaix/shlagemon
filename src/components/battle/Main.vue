@@ -2,18 +2,22 @@
 import type { DexShlagemon } from '~/type'
 import { storeToRefs } from 'pinia'
 import { zoneGuests } from '~/data/anomalyGuests'
+import { comboFactor } from '~/data/combos'
 import { allShlagemons } from '~/data/shlagemons'
+import { toast } from '~/modules/toast'
 import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
 import { rollGuestPool } from '~/utils/anomalyGuests'
 import { shlagpurForKill } from '~/utils/anomalyReward'
 import { ultraShinySfx } from '~/utils/celebrationSound'
+import { rollLure } from '~/utils/comboLure'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
 import { makeUltra, ultraChance } from '~/utils/ultra'
 
+const { t } = useI18n()
 const ui = useUIStore()
 const dex = useShlagedexStore()
 const bar = useBarStore()
@@ -39,6 +43,8 @@ const ambush = useAmbushStore()
 const trainerBattle = useTrainerBattleStore()
 const panel = useMainPanelStore()
 const travel = useZoneTravelStore()
+const combos = useCombosStore()
+const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 
 const enemy = ref(null as DexShlagemon | null)
 
@@ -65,8 +71,12 @@ function createEnemy(): DexShlagemon | null {
       pool = filtered
   }
   const count = progress.getEncounterCount(zone.current.id)
-  const base = pickByAlphabet(pool, count)
-  progress.registerEncounter(zone.current.id, base.id)
+  const natural = pickByAlphabet(pool, count)
+  progress.registerEncounter(zone.current.id, natural.id)
+  // Mélange secret : il peut attirer un visiteur d'une autre zone déjà ouverte.
+  const mix = combos.activeFor(dex.activeShlagemon)
+  const visitor = rollLure(mix, accessibleZones.value.flatMap(z => z.shlagemons ?? []))
+  const base = visitor?.base ?? natural
   const min = Number(zone.current.minLevel ?? 1)
   const zoneMax = zoneMaxLevel.value ?? (min + 1)
   const max = Math.max(zoneMax - 1, min)
@@ -86,6 +96,14 @@ function createEnemy(): DexShlagemon | null {
   if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
     created.isShiny = true
   const ultraRoll = ultraChance(resistance.ultraSteps) * resistance.ultraFactor * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
+  const comboShiny = (visitor?.shinyChance ?? 0) + mix.reduce((sum, c) => sum + (c.effects.shiny ?? 0), 0)
+  if (!created.isShiny && comboShiny > 0 && Math.random() < comboShiny)
+    created.isShiny = true
+  if (visitor) {
+    toast(t('stores.combos.visitor', {
+      name: t(created.base.name),
+    }), { category: 'shlagemon', level: 1 })
+  }
   if (anomaly.active && Math.random() < ultraRoll) {
     // Ultra shiny : mini-boss 200/200, un tiers plus costaud, capturable à la Master seulement.
     makeUltra(created)
@@ -170,11 +188,13 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
     progress.addWin(zone.current.id)
     const coinsBefore = game.shlagidolar
-    game.addShlagidolar(cuckMoneyReward(
+    const mix = combos.use(dex.activeShlagemon)
+    const comboXp = comboFactor(mix, 'xp')
+    game.addShlagidolar(Math.round(cuckMoneyReward(
       zone.rewardMultiplier,
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
-    ), { source: 'combat' })
+    ) * comboFactor(mix, 'money')), { source: 'combat' })
     notifyAchievement({
       type: 'battle-win',
       stronger,
@@ -189,12 +209,12 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
-        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(dex.xpGainForLevel(defeated.lvl)), defeated.lvl)
+        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.round(dex.xpGainForLevel(defeated.lvl) * comboXp)), defeated.lvl)
         : 0,
       shlagpur,
     )
     if (dex.activeShlagemon) {
-      const xp = dex.xpGainForLevel(defeated.lvl)
+      const xp = Math.round(dex.xpGainForLevel(defeated.lvl) * comboXp)
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }

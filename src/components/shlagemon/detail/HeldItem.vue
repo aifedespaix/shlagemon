@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DexShlagemon } from '~/type/shlagemon'
 import WearableItemIcon from '~/components/inventory/WearableItemIcon.vue'
+import { combos } from '~/data/combos'
 import { allItems } from '~/data/items'
 
 /** Objet tenu. Avec `editable` : boutons équiper / déséquiper ; sinon lecture seule (rien si aucun objet). */
@@ -8,6 +9,7 @@ const props = defineProps<{ mon: DexShlagemon, editable?: boolean }>()
 const { t } = useI18n()
 const equipment = useEquipmentStore()
 const equipModal = useWearableEquipModalStore()
+const combosStore = useCombosStore()
 
 const heldItem = computed(() => props.mon.heldItemId
   ? allItems.find(i => i.id === props.mon.heldItemId) || null
@@ -55,5 +57,14 @@ const effect = computed(() => {
         {{ t('components.shlagemon.Detail.equip') }}
       </UiButton>
     </div>
+    <button
+      v-if="editable"
+      type="button"
+      class="mt-2 min-h-8 flex items-center self-start gap-1.5 text-xs text-fuchsia-700 font-semibold dark:text-fuchsia-300"
+      @click="combosStore.openBook()"
+    >
+      <span class="i-game-icons:cauldron h-4 w-4" aria-hidden="true" />
+      {{ t('components.shlagemon.Detail.comboBook', { found: combosStore.count, total: combos.length }) }}
+    </button>
   </ShlagemonDetailBlock>
 </template>

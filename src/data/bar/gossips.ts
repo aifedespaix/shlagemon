@@ -52,6 +52,15 @@ export const barGossips: readonly BarGossip[] = [
   gossip('king-wins', [bavardella, balkanusse], 'all'),
   gossip('dojo', [filou], 'all'),
   gossip('voters', [balkanusse], 'all'),
+  // Les mélanges secrets (data/combos), à mots à peine couverts.
+  gossip('mix-cuck', [filou], 'all'),
+  gossip('mix-philosophy', [balkanusse], 'all'),
+  gossip('mix-fight', [zemmerde], 'all'),
+  gossip('mix-pond', [bavardella], 'all'),
+  gossip('mix-fairy', [moranus], 'all'),
+  gossip('mix-night', [despoivrieu], 'all'),
+  gossip('mix-molotov', [filou], 'all'),
+  gossip('mix-crown', [zemmerde], 'all'),
   // One pair per village.
   gossip('gland-cameras', [zemmerde], ['village-veaux-du-gland']),
   gossip('gland-sign', [balkanusse], ['village-veaux-du-gland']),

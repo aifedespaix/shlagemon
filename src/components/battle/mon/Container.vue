@@ -70,6 +70,7 @@ const srMessages = computed(() => entries.value.map((f: FloatingEntry) =>
     @contextmenu.prevent="openInfo"
   >
     <BattleMonStatusBadges
+      :mon="props.belongsToPlayer ? props.mon : null"
       :disease="props.disease"
       :disease-remaining="props.diseaseRemaining"
     />

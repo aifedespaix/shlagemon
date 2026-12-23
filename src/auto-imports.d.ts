@@ -262,6 +262,7 @@ declare global {
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
   const useCloned: typeof import('@vueuse/core').useCloned
   const useColorMode: typeof import('@vueuse/core').useColorMode
+  const useCombosStore: typeof import('./stores/combos').useCombosStore
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
   const useConnectFour: typeof import('./composables/useConnectFour').useConnectFour
   const useCouchStore: typeof import('./stores/couch').useCouchStore
@@ -1061,6 +1062,7 @@ declare module 'vue' {
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
+    readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
     readonly useConnectFour: UnwrapRef<typeof import('./composables/useConnectFour')['useConnectFour']>
     readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
