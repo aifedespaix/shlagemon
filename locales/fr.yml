@@ -6222,6 +6222,8 @@ components:
       claim: Réclamer
       chest: Finis toutes les quêtes pour le coffre de fête
       chestWon: Coffre de fête gagné
+    Eggs:
+      egg: Œuf de Pâques caché
     decor:
       PremierAvril:
         fish: Quelqu'un t'a collé un poisson. Ce n'est pas le plus gênant chez toi.
@@ -11011,6 +11013,11 @@ data:
       name: Nouvel An
     paques:
       name: Pâques
+      quests:
+        caniveaux: 'Fond de caniveau : faire éclore {n} œufs'
+        lapins: "Chauds lapins : faire {n} passages à l'élevage"
+        chasse: 'Chasse aux œufs : capturer {n} Shlagémons'
+        controle: 'Liberté conditionnelle du lapin : gagner {n} combats'
     premier-avril:
       name: Premier avril
       quests:

@@ -6215,6 +6215,8 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+    Eggs:
+      egg: Hidden Easter egg
     decor:
       PremierAvril:
         fish: Someone stuck a fish on you. It's not the most embarrassing thing about you.
@@ -11011,6 +11013,11 @@ data:
       name: New Year
     paques:
       name: Easter
+      quests:
+        caniveaux: 'Bottom of the gutter: hatch {n} eggs'
+        lapins: 'Hot bunnies: breed {n} times'
+        chasse: 'Egg hunt: catch {n} Shlagémons'
+        controle: "The bunny's parole: win {n} fights"
     premier-avril:
       name: April Fools
       quests:
