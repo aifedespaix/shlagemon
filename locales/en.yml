@@ -2719,6 +2719,16 @@ components:
       busy: Busy
       odorElixir: 'Odor Elixir: its rarity follows its level'
       odorElixirLabel: Odor Elixir
+      newTip: 'New: open its sheet to clear it'
+      legendaryTip: Legendary (rarity 100 or more)
+      off:
+        principal: 'Active: tick its box to send it into battle'
+        new: 'New: after a capture or an evolution, until you open its sheet'
+        multi: 'Multi-EXP: not sharing XP right now'
+        legend: 'Legendary: from rarity 100'
+        fav: 'Favorite: not yet (star on hover, or swipe the row)'
+        tired: 'Exhausted: when its fatigue is full'
+        odor: 'Odor Elixir: not used (its rarity would follow its level)'
       exhausted: Exhausted (attack ÷10, no more Multi-EXP XP)
       away:
         expedition: On expedition
