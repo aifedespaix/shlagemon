@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ANTHEM_BARS } from '~/utils/anomalyScore'
+
 /** La fête : fanfare en majeur, tous les Shlagémons dansent, les slogans s'enchaînent. */
-const BARS = 5
 /** Durée de chaque slogan, en temps : le temps de le lire, pas plus. */
 const SLOGAN_BEATS = [4, 3, 4, 2, 2, 2, 3]
 const COLORS = [
@@ -32,7 +33,7 @@ const confetti = Array.from({ length: 70 }, (_, i) => ({
 }))
 
 onMounted(() => {
-  score.anthem(BARS)
+  score.anthem()
   burst('#ffd23f')
   shake()
   let beat = 0
@@ -45,13 +46,13 @@ onMounted(() => {
     }
     beat += beats
   })
-  at(BARS * 4, () => {
+  at(ANTHEM_BARS * 4, () => {
     ended.value = true
     burst()
     shake()
   })
   // On coupe net sur l'accord : la suite se passe dans le noir.
-  at(BARS * 4 + 2, next)
+  at(ANTHEM_BARS * 4 + 2, next)
 })
 </script>
 

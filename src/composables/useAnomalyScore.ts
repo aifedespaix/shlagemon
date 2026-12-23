@@ -26,6 +26,7 @@ export function useAnomalyScore(): AnomalyScore & {
   let current: AudioContext | null = null
   let release: (() => void) | null = null
   let held = false
+  let watchdog: ReturnType<typeof setInterval> | undefined
   let paused = false
 
   // Un changement de zone ou de dialogue peut lancer un autre morceau par-dessus.
@@ -42,6 +43,24 @@ export function useAnomalyScore(): AnomalyScore & {
       current.suspend().catch(() => {})
     else if (!held && current.state !== 'running')
       current.resume().catch(() => {})
+  }
+
+  /**
+   * Un téléphone débordé peut laisser le contexte « en marche » mais figé :
+   * l'heure n'avance plus, tout est muet. On le relance.
+   */
+  function watchFreeze() {
+    let last = -1
+    watchdog = setInterval(() => {
+      const ctx = current
+      if (!ctx || held)
+        return
+      if (ctx.state === 'running' && ctx.currentTime === last)
+        ctx.suspend().then(() => wake()).catch(() => {})
+      else
+        wake()
+      last = ctx.currentTime
+    }, 1000)
   }
 
   function hold(on: boolean) {
@@ -67,6 +86,7 @@ export function useAnomalyScore(): AnomalyScore & {
     current = ctx
     ctx.addEventListener('statechange', wake)
     wake()
+    watchFreeze()
     release = keepAudioAwake()
     audio.pauseMusic()
     paused = true
@@ -85,6 +105,7 @@ export function useAnomalyScore(): AnomalyScore & {
     hold(false)
     current?.removeEventListener('statechange', wake)
     current = null
+    clearInterval(watchdog)
     release?.()
     release = null
     score?.stop(fade)
@@ -113,7 +134,10 @@ export function useAnomalyScore(): AnomalyScore & {
     kick: (vol, at) => score?.kick(vol, at),
     snare: (vol, at) => score?.snare(vol, at),
     noise: (...args) => score?.noise(...args),
-    anthem: (...args) => score?.anthem(...args),
+    anthem: () => score?.anthem(),
+    rise: beat => score?.rise(beat),
+    fall: () => score?.fall(),
+    fill: () => score?.fill(),
     chant: (...args) => score?.chant(...args),
     clap: (vol, at) => score?.clap(vol, at),
     radio: (seconds, vol) => score?.radio(seconds, vol),

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { allies, followers, headliners } from '~/data/anomalyFascists'
-import { BEAT_SECONDS } from '~/utils/anomalyScore'
+import { BEAT_SECONDS, RISE_BEATS } from '~/utils/anomalyScore'
 import { formatExact } from '~/utils/formatCompact'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 
@@ -9,7 +9,8 @@ import { HAPTIC, vibrate } from '~/utils/haptics'
  * partout et grandissent, puis les gens, les pancartes et la forêt de poings.
  * Un temps de silence, et le poing part : les fascistes volent en éclats.
  */
-const HOLD_SECONDS = 6
+/** Le bouton se remplit exactement le temps de la montée. */
+const HOLD_SECONDS = RISE_BEATS * BEAT_SECONDS
 const FISTS = 4_812_906
 /** Seuils des quatre vagues. */
 const STAGES = [0, 0.24, 0.5, 0.76]
@@ -120,8 +121,8 @@ function strike() {
     burst()
     impact()
     score.kick(1)
-    score.clap(0.5)
-    score.chant(57, 1.6, 0.16, 'hey')
+    // Une mesure de cuivres : elle finit pile quand la fanfare commence.
+    score.fill()
     score.chant(69, 1.6, 0.16, 'hey')
     // Verre brisé, puis les têtes retombent.
     for (let i = 0; i < 14; i++)
@@ -150,7 +151,7 @@ onMounted(() => {
   let arrived = 0
   every(33, () => {
     const now = performance.now()
-    const dt = Math.min(0.1, (now - last) / 1000)
+    const dt = Math.min(0.5, (now - last) / 1000)
     last = now
     power.value = Math.max(0, Math.min(1, power.value + (held.value
       ? dt / HOLD_SECONDS
@@ -165,40 +166,30 @@ onMounted(() => {
       return false
     }
   })
-  // Chaque vague ajoute une couche et monte d'un ton : tambour, mains, foule, chœur.
-  let beat = 0
-  every(BEAT_SECONDS * 1000, () => {
-    if (!held.value) {
-      beat = 0
-      return
-    }
-    const k = Math.max(0, stage.value)
-    const key = 62 + k * 2
-    const half = BEAT_SECONDS / 2
-    const note = [0, 7, 8, 7][beat % 4]
-    score.kick(0.45 + k * 0.12)
+})
+
+/** La musique part à l'appui et suit la jauge ; l'image bat avec elle. */
+let press = 0
+watch(held, (on) => {
+  const mine = ++press
+  if (state.value !== 'rising')
+    return
+  if (!on) {
+    score.fall()
+    return
+  }
+  score.rise(Math.floor(power.value * RISE_BEATS))
+  const thump = () => {
+    if (mine !== press || state.value !== 'rising')
+      return false
+    score.kick(0.3)
     kicked.value++
     pulse()
     button.value?.wave()
     vibrate(HAPTIC.tick)
-    if (k > 0) {
-      score.snare(0.14 + k * 0.05, half)
-      for (const o of [0, half])
-        score.tone(key - 24, half * 0.8, { vol: 0.15, cutoff: 500 }, o)
-    }
-    if (k > 1) {
-      score.clap(0.25, half)
-      score.chant(key + note, BEAT_SECONDS * 0.9, 0.06)
-    }
-    if (k > 2) {
-      score.chant(key - 12 + note, BEAT_SECONDS * 0.9, 0.08)
-      score.chant(key + 12 + [0, 3, 5, 3][beat % 4], BEAT_SECONDS * 0.9, 0.04)
-      score.tone(key + 12 + note, BEAT_SECONDS, { vol: 0.09, cutoff: 3500 })
-      if (beat % 2)
-        score.chant(74, 0.25, 0.12, 'hey', half)
-    }
-    beat++
-  })
+  }
+  thump()
+  every(BEAT_SECONDS * 1000, thump)
 })
 </script>
 

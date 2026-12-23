@@ -38,8 +38,14 @@ export interface AnomalyScore {
   kick: (vol?: number, at?: number) => void
   snare: (vol?: number, at?: number) => void
   noise: (seconds: number, vol: number, frequency: number, type?: BiquadFilterType) => void
-  /** Fanfare de victoire en ré majeur, ska à toute allure, `bars` mesures. */
-  anthem: (bars: number, fromBeat?: number) => void
+  /** Fanfare de victoire en ré majeur, ska à toute allure. */
+  anthem: () => void
+  /** Montée des poings, jouée tant qu'on tient, à partir du temps `fromBeat`. */
+  rise: (fromBeat: number) => void
+  /** On lâche : la montée s'étouffe. */
+  fall: () => void
+  /** Mesure de cuivres qui lance la fanfare. */
+  fill: () => void
   /** La foule qui chante « oh » (ou crie « hé »). */
   chant: (midi: number, seconds: number, vol?: number, vowel?: 'oh' | 'hey', at?: number) => void
   /** Claquements de mains. */
@@ -53,6 +59,8 @@ export interface AnomalyScore {
 const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12)
 const BEAT = BEAT_SECONDS
 const BAR = BEAT * 4
+/** Niveau de la musique, volume du joueur au maximum. */
+const MUSIC_GAIN = 1.6
 /** Avance d'écriture des mesures, en secondes. */
 const LOOKAHEAD = 1.2
 
@@ -139,6 +147,31 @@ const ANTHEM_LEAD = [
 /** Fanfare courte : l'entrée, la reprise avec la foule, puis la montée. */
 const ANTHEM_SHORT = [0, 1, 4, 5, 7]
 
+export const ANTHEM_BARS = ANTHEM_SHORT.length
+/** Durée de la montée : une fois au bout, sa dernière mesure tourne en boucle. */
+export const RISE_BEATS = 12
+const RISE_BARS = RISE_BEATS / 4
+/** Appel de cuivres de la montée : [temps, demi-tons depuis la tonique, durée]. */
+const RISE_LEAD = [
+  [0, 0, 0.5],
+  [0.5, 4, 0.5],
+  [1, 7, 1],
+  [2, 12, 1.5],
+  [3.5, 7, 0.5],
+] as const
+
+/** Morceaux calculés d'avance, pour que le téléphone n'ait plus qu'à les lire. */
+type Track = 'rise' | 'fill' | 'anthem'
+/** Durée de chaque morceau, en secondes, écho compris. */
+const TRACK_SECONDS: Record<Track, number> = {
+  rise: RISE_BARS * BAR,
+  fill: BAR + 0.6,
+  anthem: ANTHEM_BARS * BAR + 3,
+}
+
+/** Niveau de lecture : la fête ne doit pas sonner plus bas que la montée qui la précède. */
+const TRACK_GAIN: Record<Track, number> = { rise: 1, fill: 1.1, anthem: 2 }
+
 interface Channel {
   master: GainNode
   verb: ConvolverNode
@@ -146,16 +179,21 @@ interface Channel {
 }
 
 export function createAnomalyScore(
-  ctx: AudioContext,
+  ctx: BaseAudioContext,
   destination: AudioNode,
   musicVolume: () => number,
   sfxVolume: () => number,
   /** Écho court et mono, pour les téléphones. */
   light = false,
+  /** Écrit tout d'un coup, sans compresseur : pour calculer un morceau d'avance. */
+  offline = false,
 ): AnomalyScore {
   const comp = ctx.createDynamicsCompressor()
   comp.threshold.value = -16
   comp.connect(destination)
+  const output = offline
+    ? destination
+    : comp
 
   // Réverbération : réponse impulsionnelle de bruit qui s'éteint.
   const length = Math.floor(ctx.sampleRate * (light
@@ -174,7 +212,7 @@ export function createAnomalyScore(
   function channel(volume: number): Channel {
     const master = ctx.createGain()
     master.gain.value = volume
-    master.connect(comp)
+    master.connect(output)
     const verb = ctx.createConvolver()
     verb.buffer = impulse
     const wetGain = ctx.createGain()
@@ -186,7 +224,7 @@ export function createAnomalyScore(
     return { master, verb, bus }
   }
 
-  const music = channel(1.6 * musicVolume())
+  const music = channel(MUSIC_GAIN * musicVolume())
   const sfx = channel(1.15 * sfxVolume())
   const sources = new Set<AudioScheduledSourceNode>()
   let stopped = false
@@ -208,6 +246,10 @@ export function createAnomalyScore(
     }
   }
   function schedule(parts: Array<[at: number, write: (at: number) => void]>) {
+    if (offline) {
+      parts.forEach(([at, write]) => write(at))
+      return
+    }
     const now = ctx.currentTime
     upcoming.push(...parts.map(([at, write]) => ({ time: now + at, write })))
     pump ??= setInterval(writeDue, 200)
@@ -463,6 +505,62 @@ export function createAnomalyScore(
     crowdOn(music, at + 3.5 * BEAT, 69, 0.22, 0.12, 'hey')
   }
 
+  /**
+   * Une mesure de la montée : le rythme et les cuivres dès l'appui, la batterie
+   * et la foule à la deuxième, tout le monde à la troisième, un ton plus haut
+   * chaque fois.
+   */
+  function riseBar(at: number, index: number) {
+    const root = 38 + index * 2
+    for (let b = 0; b < 4; b++) {
+      const t = at + b * BEAT
+      kickOn(music, t, 0.7)
+      for (const [o, m] of [
+        [0, root],
+        [0.5, root + 12],
+      ]) {
+        voice(music, m, t + o * BEAT, BEAT * 0.42, {
+          type: 'square',
+          vol: 0.12,
+          cutoff: 560,
+          wet: 0,
+        })
+      }
+      for (const m of [root + 24, root + 28, root + 31]) {
+        voice(music, m, t + BEAT / 2, 0.1, {
+          type: 'square',
+          vol: 0.045,
+          cutoff: 3200,
+          wet: 0.15,
+        })
+      }
+      if (index > 0) {
+        snareOn(music, t + BEAT / 2, 0.24)
+        clapOn(music, t + BEAT / 2, 0.2)
+      }
+      if (index > 1)
+        crowdOn(music, t + BEAT / 2, root + 36, 0.2, 0.09, 'hey')
+    }
+    for (const [b, m, d] of RISE_LEAD) {
+      const t = at + b * BEAT
+      for (const detune of [-6, 7]) {
+        voice(music, root + 36 + m, t, d * BEAT * 0.92, {
+          vol: 0.065,
+          attack: 0.02,
+          cutoff: 2600 + index * 600,
+          wet: 0.3,
+          detune,
+        })
+      }
+      if (index > 0)
+        crowdOn(music, t, root + 24 + m, d * BEAT, 0.06, 'oh')
+    }
+    if (index === RISE_BARS - 1) {
+      for (let i = 0; i < 8; i++)
+        snareOn(music, at + (2 + i / 4) * BEAT, 0.08 + i * 0.02)
+    }
+  }
+
   /** Accord final, tous ensemble, net. */
   function finale(at: number) {
     for (const m of [38, 50, 62, 66, 69, 74, 78, 86])
@@ -473,7 +571,92 @@ export function createAnomalyScore(
     crowdOn(music, at, 74, 0.6, 0.14, 'hey')
   }
 
+  const tracks: Partial<Record<Track, AudioBuffer>> = {}
+  /** La montée en cours, sur son propre volume pour pouvoir s'étouffer. */
+  let rising: GainNode | null = null
+
+  /** Écrit un morceau note par note. */
+  function write(track: Track, from = 0) {
+    if (track === 'rise') {
+      // En direct, on prévoit large : rien ne dit quand le bouton sera lâché.
+      const bars = offline
+        ? RISE_BARS
+        : RISE_BARS * 3
+      const first = Math.floor(from / 4)
+      schedule(Array.from({ length: bars - first }, (_, i) => [
+        i * BAR,
+        at => riseBar(at, Math.min(first + i, RISE_BARS - 1)),
+      ]))
+    }
+    else if (track === 'fill') {
+      schedule([
+        [
+          0,
+          at => anthemBar(at, 7),
+        ],
+      ])
+    }
+    else {
+      schedule([
+        ...ANTHEM_SHORT.map((index, i): [number, (at: number) => void] => [
+          i * BAR,
+          at => anthemBar(at, index),
+        ]),
+        [ANTHEM_BARS * BAR, finale],
+      ])
+    }
+  }
+
+  /** Lit un morceau préparé ; s'il n'est pas prêt, il est écrit en direct. */
+  function playTrack(track: Track, from = 0) {
+    const buffer = tracks[track]
+    if (!buffer) {
+      write(track, from)
+      return
+    }
+    const source = ctx.createBufferSource()
+    const gain = ctx.createGain()
+    source.buffer = buffer
+    gain.gain.value = TRACK_GAIN[track]
+    if (track === 'rise') {
+      source.loop = true
+      source.loopStart = (RISE_BARS - 1) * BAR
+      source.loopEnd = RISE_BARS * BAR
+      rising = gain
+    }
+    source.connect(gain)
+    gain.connect(music.bus)
+    sources.add(source)
+    source.onended = () => {
+      sources.delete(source)
+      gain.disconnect()
+    }
+    source.start(ctx.currentTime, from * BEAT)
+  }
+
+  async function prepare() {
+    if (typeof OfflineAudioContext === 'undefined')
+      return
+    for (const track of ['rise', 'fill', 'anthem'] as const) {
+      if (stopped)
+        return
+      const studio = new OfflineAudioContext(light
+        ? 1
+        : 2, Math.ceil(TRACK_SECONDS[track] * ctx.sampleRate), ctx.sampleRate)
+      // Volume neutre : le réglage de la musique s'applique à la lecture.
+      const sheet = createAnomalyScore(studio, studio.destination, () => 1 / MUSIC_GAIN, () => 0, light, true)
+      if (track === 'rise')
+        sheet.rise(0)
+      else
+        sheet[track]()
+      tracks[track] = await studio.startRendering()
+    }
+  }
+  if (!offline)
+    prepare().catch(() => {})
+
   function dropBuses() {
+    rising = null
     upcoming = []
     clearInterval(pump)
     pump = undefined
@@ -534,16 +717,23 @@ export function createAnomalyScore(
     noise(seconds, vol, frequency, type) {
       hiss(sfx, 0, seconds, vol, frequency, type)
     },
-    anthem(bars, fromBeat = 0) {
-      schedule([
-        ...Array.from({ length: bars }, (_, i): [number, (at: number) => void] => [
-          fromBeat * BEAT + i * BAR,
-          at => anthemBar(at, bars === ANTHEM_SHORT.length
-            ? ANTHEM_SHORT[i]
-            : i),
-        ]),
-        [fromBeat * BEAT + bars * BAR, finale],
-      ])
+    anthem() {
+      playTrack('anthem')
+    },
+    fill() {
+      playTrack('fill')
+    },
+    rise(fromBeat) {
+      playTrack('rise', fromBeat)
+    },
+    fall() {
+      if (rising) {
+        rising.gain.setTargetAtTime(0, ctx.currentTime, 0.12)
+        rising = null
+      }
+      else {
+        upcoming = []
+      }
     },
     chant(midi, seconds, vol = 0.07, vowel = 'oh', at = 0) {
       crowdOn(sfx, at, midi, seconds, vol, vowel)
