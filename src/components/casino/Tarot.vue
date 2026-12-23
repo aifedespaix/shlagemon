@@ -91,6 +91,8 @@ defineExpose({
     abandoning.value = true
   },
 })
+/** Écran court : « Jouer » passe sur la ligne de consigne, le texte s'efface. */
+const tight = useMediaQuery('(max-width: 639px) and (max-height: 800px), (max-height: 700px)')
 const teamsOpen = ref(false)
 /** Replié en jeu (une ligne + barre) ; déplié quand les équipes se dévoilent et au décompte. */
 watch(() => [s.value?.allyRevealed, s.value?.phase], ([rev, ph]) => {
@@ -613,7 +615,7 @@ const phaseHint = computed(() => {
 <template>
   <div class="tarot mx-auto max-w-2xl w-full flex flex-col gap-2 lg:max-w-3xl">
     <!-- Choix de la table -->
-    <div v-if="!s" class="felt flex flex-col gap-3 rounded-2xl p-3 text-white">
+    <div v-if="!s" class="felt setup flex flex-col gap-3 rounded-2xl p-3 text-white">
       <p class="text-sm leading-snug [@media(max-height:700px)]:hidden">
         {{ t('components.casino.Tarot.pitch') }}
       </p>
@@ -621,10 +623,15 @@ const phaseHint = computed(() => {
         <CasinoSeat :name="t('components.casino.Tarot.you')" :tag="t('components.casino.Tarot.youTag')" />
         <CasinoSeat v-for="id in table" :id="id" :key="id" :name="opponentById(id).character.name" :tag="t(`components.casino.Tarot.style.${opponentById(id).style}`)" />
       </div>
-      <button type="button" class="ghost-btn" @click="reroll">
-        <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
-        {{ t('components.casino.Tarot.reroll') }}
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" class="ghost-btn flex-1 px-2" @click="reroll">
+          <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Tarot.reroll') }}
+        </button>
+        <button type="button" class="link-btn shrink-0 px-2" @click="rules = true">
+          {{ t('components.casino.Tarot.rulesLink') }}
+        </button>
+      </div>
       <div>
         <p class="mb-1 text-xs font-semibold tracking-wide uppercase">
           {{ t('components.casino.Tarot.stake') }}
@@ -656,9 +663,6 @@ const phaseHint = computed(() => {
       <UiButton v-else variant="plain" size="lg" class="w-full" @click="emit('goCounter')">
         {{ t('components.casino.Tarot.noChips', { n: exact(deposit) }) }}
       </UiButton>
-      <button type="button" class="link-btn" @click="rules = true">
-        {{ t('components.casino.Tarot.rulesLink') }}
-      </button>
     </div>
 
     <!-- Table de jeu -->
@@ -719,7 +723,10 @@ const phaseHint = computed(() => {
 
       <!-- Ma main -->
       <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
-        <span class="font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <span v-if="!(tight && s.phase === 'play' && picked !== null)" class="min-w-0 font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <UiButton v-else variant="plain" size="sm" class="flex-1" :disabled="!myTurn" @click="play">
+          {{ t('components.casino.Tarot.playIt') }}
+        </UiButton>
         <span class="flex shrink-0 items-center gap-1.5">
           <span v-if="seatTag(0)" class="rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
           <button v-if="myTurn" type="button" class="advice-btn" :aria-pressed="adviceOn" :aria-label="t('components.casino.Tarot.adviceBtn')" @click="toggleAdvice">
@@ -755,7 +762,7 @@ const phaseHint = computed(() => {
       </p>
 
       <!-- Une seule zone d'action par phase, ancrée en bas de la table -->
-      <div v-if="s.phase === 'bid'" class="mt-auto flex flex-col gap-1.5">
+      <div v-if="s.phase === 'bid'" class="bids mt-auto flex flex-col gap-1.5">
         <button type="button" class="act-btn w-full" :class="{ advised: advice?.bid === 0 }" :disabled="!myTurn" @click="doBid(0)">
           {{ bidLabel(0) }}
         </button>
@@ -785,7 +792,7 @@ const phaseHint = computed(() => {
         {{ t('components.casino.Tarot.discardGo', { n: discardSel.length }) }}
       </UiButton>
 
-      <div v-else-if="s.phase === 'call' && s.taker === 0" class="grid grid-cols-2 mt-auto gap-1.5">
+      <div v-else-if="s.phase === 'call' && s.taker === 0" class="kings grid grid-cols-2 mt-auto gap-1.5">
         <button v-for="suit in TAROT_SUITS" :key="suit" type="button" class="act-btn king" :class="{ advised: advice?.suit === suit }" @click="chooseKing(suit)">
           <span :class="suit === 'h' || suit === 'd' ? 'text-red-300' : 'text-white'" class="text-xl">{{ SYMBOLS[suit] }}</span>
           {{ t('components.casino.Tarot.kingOf', { suit: t(`components.casino.Tarot.suit.${suit}`) }) }}
@@ -793,7 +800,7 @@ const phaseHint = computed(() => {
         </button>
       </div>
 
-      <UiButton v-else-if="s.phase === 'play'" variant="plain" size="lg" class="mt-auto w-full" :disabled="picked === null || !myTurn" @click="play">
+      <UiButton v-else-if="s.phase === 'play' && !tight" variant="plain" size="lg" class="mt-auto w-full" :disabled="picked === null || !myTurn" @click="play">
         {{ picked === null ? t('components.casino.Tarot.pickOne') : t('components.casino.Tarot.playIt') }}
       </UiButton>
 
@@ -1176,6 +1183,87 @@ const phaseHint = computed(() => {
   }
   .fan-row + .fan-row {
     margin-top: 0.4rem;
+  }
+}
+/* Petits téléphones : la donne entière tient à l'écran. */
+@media (max-width: 639px) and (max-height: 800px), (max-height: 700px) {
+  .felt {
+    gap: 0.3rem;
+    padding: 0.35rem;
+    --ring: 2.7rem;
+  }
+  .setup {
+    gap: 0.45rem;
+    padding: 0.6rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .felt :deep(.speech .face) {
+    height: 2rem;
+    width: 2rem;
+  }
+  .felt :deep(.speech .text-sm) {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .mini-btn,
+  .advice-btn {
+    min-height: 1.9rem;
+    height: 1.9rem;
+  }
+  .fan {
+    --step: min(2.9rem, calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28)));
+  }
+  .trick {
+    min-height: 4.2rem;
+    padding: 0.15rem;
+  }
+  .act-btn {
+    min-height: 2.5rem;
+  }
+  .act-btn.bid {
+    min-height: 2.7rem;
+    font-size: 0.7rem;
+  }
+  /* « Passe » rejoint la rangée des enchères. */
+  .bids {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .bids > div {
+    display: contents;
+  }
+  .help-toggle,
+  .bids > p,
+  .winner-caption {
+    display: none;
+  }
+  .kings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trick {
+    min-height: 3.4rem;
+  }
+  .trick :deep(.tarot-card),
+  .trick .slot > * {
+    --tw: 2.05rem !important;
+  }
+  .slot-empty {
+    width: 2.05rem;
+    height: 3.1rem;
+  }
+  .felt {
+    gap: 0.2rem;
+    --ring: 2.4rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.2rem;
+  }
+  .teams-float :deep(.bar) {
+    display: none;
   }
 }
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PokerActionKind, PokerState } from '~/utils/casino/pokerGame'
+import UiModal from '~/components/ui/Modal.vue'
 import { wait } from '~/utils/casino/anim'
 import { drawOpponents, opponentById } from '~/utils/casino/opponents'
 import { bestHand, blindsFor, POKER_BUY_INS } from '~/utils/casino/poker'
@@ -50,6 +51,8 @@ onBeforeUnmount(() => {
 const s = computed<PokerState | null>(() => casino.poker)
 const minBuyIn = POKER_BUY_INS[0]
 const tooSmall = computed(() => buyIn.value < minBuyIn)
+/** Écran trop court pour le sélecteur sur le tapis : la relance s'ouvre en feuille. */
+const phone = useMediaQuery('(max-width: 639px), (max-height: 960px)')
 const canStart = computed(() => !tooSmall.value && casino.chips >= buyIn.value)
 const { locale } = useI18n()
 /** Montants engagés : au jeton près. Montants à la table : abrégés pour tenir. */
@@ -331,7 +334,7 @@ const quickRaises = computed(() => {
 
 <template>
   <div class="poker mx-auto max-w-2xl w-full flex flex-col gap-2 lg:max-w-3xl">
-    <div v-if="!s" class="felt flex flex-col gap-3 rounded-2xl p-3 text-white">
+    <div v-if="!s" class="felt setup flex flex-col gap-3 rounded-2xl p-3 text-white">
       <p class="text-sm leading-snug [@media(max-height:700px)]:hidden">
         {{ t('components.casino.Poker.pitch') }}
       </p>
@@ -339,10 +342,15 @@ const quickRaises = computed(() => {
         <CasinoSeat :name="t('components.casino.Poker.you')" :tag="t('components.casino.Poker.youTag')" />
         <CasinoSeat v-for="id in table" :id="id" :key="id" :name="opponentById(id).character.name" :tag="t(`components.casino.Tarot.style.${opponentById(id).style}`)" />
       </div>
-      <button type="button" class="ghost-btn" @click="table = drawOpponents(4); sfx.play('czPick')">
-        <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
-        {{ t('components.casino.Tarot.reroll') }}
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" class="ghost-btn flex-1 px-2" @click="table = drawOpponents(4); sfx.play('czPick')">
+          <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Tarot.reroll') }}
+        </button>
+        <button type="button" class="link-btn shrink-0 px-2" @click="rules = true">
+          {{ t('components.casino.Poker.rulesLink') }}
+        </button>
+      </div>
       <div>
         <p class="mb-1 text-xs font-semibold tracking-wide uppercase">
           {{ t('components.casino.Poker.buyIn') }}
@@ -374,12 +382,9 @@ const quickRaises = computed(() => {
       <UiButton v-else variant="plain" size="lg" class="w-full" @click="emit('goCounter')">
         {{ t('components.casino.Poker.noChips', { n: exact(buyIn) }) }}
       </UiButton>
-      <button type="button" class="link-btn" @click="rules = true">
-        {{ t('components.casino.Poker.rulesLink') }}
-      </button>
     </div>
 
-    <div v-else class="felt table-live flex flex-col gap-2 rounded-2xl p-2 text-white">
+    <div v-else class="felt table-live flex flex-col gap-2 rounded-2xl p-2 text-white" :class="{ ended: s.between || over }">
       <div class="flex items-center justify-between gap-2 text-xs">
         <span class="font-semibold">{{ t('components.casino.Poker.handNo', { n: s.handNo, small: short(blinds.small), big: short(blinds.big) }) }}</span>
         <span class="flex gap-1">
@@ -465,22 +470,29 @@ const quickRaises = computed(() => {
           {{ t('components.casino.Poker.fold') }}
         </button>
       </div>
-      <div v-else-if="myTurn && legal && raising" class="mt-auto flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2">
-        <UiQuantityPicker v-model="raiseTo" :min="legal.minRaiseTo" :max="legal.maxTo" input-id="poker-raise" />
-        <div class="grid grid-cols-3 gap-1.5">
-          <button v-for="q in quickRaises" :key="q.label" type="button" class="mini-btn min-h-11" @click="raiseTo = q.to">
-            {{ q.label }}
-          </button>
+      <component
+        :is="phone ? UiModal : 'div'"
+        v-else-if="myTurn && legal && raising"
+        v-bind="phone ? { modelValue: true, title: t('components.casino.Poker.raise'), size: 'sm' } : { class: 'mt-auto flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2' }"
+        @update:model-value="raising = false"
+      >
+        <div class="flex flex-col gap-2">
+          <UiQuantityPicker v-model="raiseTo" :min="legal.minRaiseTo" :max="legal.maxTo" input-id="poker-raise" />
+          <div class="grid grid-cols-3 gap-1.5">
+            <button v-for="q in quickRaises" :key="q.label" type="button" class="quick-btn" @click="raiseTo = q.to">
+              {{ q.label }}
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <UiButton variant="tonal" size="lg" @click="raising = false">
+              {{ t('components.casino.Poker.back') }}
+            </UiButton>
+            <UiButton variant="plain" size="lg" @click="play(raiseTo >= legal.maxTo ? 'allin' : 'raise', raiseTo)">
+              {{ t('components.casino.Poker.raiseTo', { n: short(raiseTo) }) }}
+            </UiButton>
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <UiButton variant="tonal" size="lg" @click="raising = false">
-            {{ t('components.casino.Poker.back') }}
-          </UiButton>
-          <UiButton variant="plain" size="lg" @click="play(raiseTo >= legal.maxTo ? 'allin' : 'raise', raiseTo)">
-            {{ t('components.casino.Poker.raiseTo', { n: short(raiseTo) }) }}
-          </UiButton>
-        </div>
-      </div>
+      </component>
       <p v-else-if="!s.between && !over" class="mt-auto text-center text-xs text-amber-100">
         {{ t('components.casino.Poker.waiting', { who: seatName(s.turn) }) }}
       </p>
@@ -767,6 +779,69 @@ const quickRaises = computed(() => {
   .slot-empty {
     width: 3.4rem;
     height: 4.76rem;
+  }
+}
+.quick-btn {
+  min-height: 2.75rem;
+  border: 2px solid #d4a017;
+  border-radius: 0.5rem;
+  background: #0b4a31;
+  color: #fff;
+  font-weight: 700;
+}
+/* Petits téléphones : la main entière tient à l'écran. */
+@media (max-width: 639px) and (max-height: 800px), (max-height: 700px) {
+  .felt {
+    gap: 0.3rem;
+    padding: 0.35rem;
+    --ring: 2.7rem;
+  }
+  .setup {
+    gap: 0.45rem;
+    padding: 0.6rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .felt :deep(.speech .face) {
+    height: 2rem;
+    width: 2rem;
+  }
+  .felt :deep(.speech .text-sm) {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .mini-btn {
+    min-height: 1.9rem;
+  }
+  .board {
+    padding: 0.2rem;
+  }
+  .board-card {
+    --fw: 2rem;
+  }
+  .slot-empty {
+    width: 2rem;
+    height: 2.8rem;
+  }
+  .my-card {
+    --fw: 2.7rem;
+  }
+  .act-btn {
+    min-height: 2.4rem;
+  }
+  /* Main finie : l'abattage prend la place de la réplique et de mes cartes (elles y figurent). */
+  .ended :deep(.speech),
+  .ended .mine {
+    display: none;
+  }
+  .result {
+    gap: 0.25rem;
+    padding-top: 0.25rem;
+  }
+  .result h3 {
+    font-size: 0.9rem;
   }
 }
 </style>

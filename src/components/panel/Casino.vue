@@ -163,8 +163,8 @@ onMounted(() => {
         :class="roomWidth ? [roomWidth, 'lg:mx-auto lg:justify-center'] : ''"
       >
         <!-- Le patron et le solde de jetons -->
-        <!-- Au guichet, le bandeau s'efface sur PC (patron en grand) et sur petit écran (solde dans « Je donne ») -->
-        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="atCounter ? 'lg:hidden [@media(max-height:700px)]:hidden' : ''">
+        <!-- Le bandeau s'efface au guichet sur PC (patron en grand), et sur petit écran au guichet et à la roulette, qui affichent le solde. -->
+        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="[atCounter ? 'lg:hidden' : '', atCounter || room === 'roulette' ? '[@media(max-height:700px)]:hidden' : '']">
           <div class="h-12 w-12 shrink-0 overflow-hidden border-2 border-amber-400 rounded-full bg-emerald-900">
             <CharacterImage
               :id="bernardTapiVert.id"
