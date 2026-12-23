@@ -107,7 +107,7 @@ export const useEtronStore = defineStore('etron', () => {
   function sync(now = Date.now(), random: () => number = Math.random) {
     if (legacy.etronInvested > 0) {
       // The old tokens are refunded: the market changed, so did the rules.
-      game.addShlagidolar(legacy.etronInvested)
+      game.addShlagidolar(legacy.etronInvested, { source: 'bourse' })
       legacy.etronInvested = 0
     }
     const seed = !at.value
@@ -226,9 +226,10 @@ export const useEtronStore = defineStore('etron', () => {
     const cost = costFor(count, price.value)
     if (cost > game.shlagidolar)
       return false
-    game.addShlagidolar(-cost)
+    game.addShlagidolar(-cost, { source: 'bourse' })
     average.value = averageAfter(shares.value, average.value, count, price.value)
     shares.value += count
+    useStatsStore().recordInvest(cost)
     return true
   }
 
@@ -239,6 +240,7 @@ export const useEtronStore = defineStore('etron', () => {
     sync()
     average.value = averageAfter(shares.value, average.value, count, paid / count)
     shares.value += count
+    useStatsStore().recordInvest(paid)
   }
 
   /** Sell shares. @returns Shlagidolars received. */
@@ -257,10 +259,11 @@ export const useEtronStore = defineStore('etron', () => {
           : 'etrcloss',
       })
     }
+    useStatsStore().recordSale(proceeds, paid)
     shares.value -= sold
     if (!shares.value)
       average.value = 0
-    game.addShlagidolar(proceeds)
+    game.addShlagidolar(proceeds, { source: 'bourse' })
     return proceeds
   }
 
@@ -333,7 +336,7 @@ export const useEtronStore = defineStore('etron', () => {
       money = wanted > 0
         ? wanted
         : -Math.min(-wanted, Math.floor(game.shlagidolar))
-      game.addShlagidolar(money)
+      game.addShlagidolar(money, { source: 'bourse' })
     }
     if (outcome.shares) {
       sync()

@@ -8,7 +8,7 @@ fr:
   shinyCaught: Shiny capturés
   shinySeen: Shiny croisés en combat
   drought: Plus longue disette
-  fights: '{n} combats'
+  fights: '{n} combat(s)'
   first: Plus ancien compagnon
   care: Élevage et soins
   hatch: Œufs éclos
@@ -16,18 +16,9 @@ fr:
   dojo: Séances de dojo
   expedition: Expéditions du labo
   burnout: Épuisements
-  money: Argent
-  earned: Schlagidolars gagnés
-  spent: Schlagidolars dépensés
-  shlagpur: Schlags purs gagnés
-  wagered: 'Casino : misé'
-  won: 'Casino : récupéré'
-  net: Bilan du casino
-  fun: Loisirs
-  minigames: Mini-jeux gagnés
-  rounds: Tournées au bar
-  boxes: Boîtes ouvertes
-  jackpots: Jackpots
+  hours: Tes heures de jeu
+  month: 30 derniers jours
+  monthNote: plus foncé = plus joué
 en:
   playtime: Play time
   days: Days played
@@ -38,7 +29,7 @@ en:
   shinyCaught: Shinies caught
   shinySeen: Shinies met in battle
   drought: Longest drought
-  fights: '{n} fights'
+  fights: '{n} fight(s)'
   first: Oldest companion
   care: Breeding and care
   hatch: Eggs hatched
@@ -46,15 +37,6 @@ en:
   dojo: Dojo sessions
   expedition: Lab expeditions
   burnout: Burnouts
-  money: Money
-  earned: Schlagidolars earned
-  spent: Schlagidolars spent
-  shlagpur: Pure Schlags earned
-  wagered: 'Casino: wagered'
-  won: 'Casino: got back'
-  net: Casino balance
-  fun: Leisure
-  minigames: Mini-games won
-  rounds: Rounds at the bar
-  boxes: Boxes opened
-  jackpots: Jackpots
+  hours: Your playing hours
+  month: Last 30 days
+  monthNote: darker = played more

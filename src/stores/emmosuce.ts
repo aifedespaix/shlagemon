@@ -166,7 +166,7 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     const offer = specials(now).find(o => o.id === id)
     if (!def || !offer || !offer.open || offer.left < 1 || game.shlagidolar < offer.price)
       return false
-    game.addShlagidolar(-offer.price)
+    game.addShlagidolar(-offer.price, { source: 'shop' })
     grant(pointsForPrice(offer.price), def.reward.kind === 'item'
       ? def.reward.id
       : null, now)
@@ -326,7 +326,7 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     else {
       if (game.shlagidolar < cost)
         return false
-      game.addShlagidolar(-cost)
+      game.addShlagidolar(-cost, { source: 'shop' })
     }
     bought.value[slot.index] = (bought.value[slot.index] ?? 0) + qty
     grant(donationPoints(item) * qty, item.id, now)

@@ -691,20 +691,25 @@ onMounted(quests.start)
           <NotificationBell v-else-if="tool === 'notifications'" class="text-base" />
           <div v-else :class="toolMeta[tool].icon" />
         </template>
+        <template #title-extra>
+          <span v-if="tool === 'dex' && stats.unlocked && !missingCount" class="ml-1 flex shrink-0 items-center gap-0.5 text-xs text-gray-500 dark:text-gray-400" data-test="dex-complete">
+            <span class="i-carbon:checkmark" aria-hidden="true" />
+            {{ t('components.layout.GameGrid.complete') }}
+          </span>
+        </template>
         <template #actions>
           <template v-if="tool === 'dex' && shlagedex.shlagemons.length">
             <button
               v-if="stats.unlocked"
               v-tooltip="t('components.layout.GameGrid.statsHint')"
               type="button"
-              class="h-8 flex items-center justify-center gap-1 rounded-lg bg-brand px-2 text-xs text-brand-on font-bold font-mono tabular-nums -my-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+              class="panel-action relative h-8 w-9 flex items-center justify-center rounded text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-300 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 dark:hover:bg-gray-800 dark:hover:text-white"
               :aria-label="t('components.layout.GameGrid.statsHint')"
               data-test="dex-stats"
               @click.stop="stats.open()"
             >
               <span class="i-carbon:chart-column" aria-hidden="true" />
-              {{ shlagedex.shlagemons.length }} / {{ allShlagemons.length }}
-              <span v-if="missingCount" class="rounded-full bg-red-600 px-1.5 text-[10px] text-white">{{ missingCount }}</span>
+              <span v-if="missingCount" class="absolute right-0.5 top-0 min-w-3.5 rounded-full bg-red-600 px-1 text-[9px] text-white font-bold leading-3.5">{{ missingCount }}</span>
             </button>
             <button
               v-else

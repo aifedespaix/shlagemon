@@ -12,7 +12,9 @@ fr:
   favorites: Favoris
   perfect: Tirage parfait
   types: Par type
-  typesNote: espèces · ✦ shiny
+  growth: La collection a grandi
+  growthNote: un point par jour joué
+  today: aujourd'hui
   rarities: Raretés
   sexes: Mâles / femelles
   rarity: Rareté moyenne
@@ -30,7 +32,9 @@ en:
   favorites: Favorites
   perfect: Perfect roll
   types: By type
-  typesNote: species · ✦ shiny
+  growth: How the collection grew
+  growthNote: one point per day played
+  today: today
   rarities: Rarities
   sexes: Males / females
   rarity: Average rarity

@@ -1131,6 +1131,7 @@ components:
       sortDescending: 'Tri descendant : cliquer pour inverser'
       closePanel: 'Fermer : {panel}'
       statsHint: Voir mes statistiques
+      complete: Complet
     Header:
       title: Shlagémon - Ça sent très fort
       language: Langue
@@ -5695,7 +5696,7 @@ components:
       shinyCaught: Shiny capturés
       shinySeen: Shiny croisés en combat
       drought: Plus longue disette
-      fights: '{n} combats'
+      fights: '{n} combat(s)'
       first: Plus ancien compagnon
       care: Élevage et soins
       hatch: Œufs éclos
@@ -5715,6 +5716,9 @@ components:
       rounds: Tournées au bar
       boxes: Boîtes ouvertes
       jackpots: Jackpots
+      hours: Tes heures de jeu
+      month: 30 derniers jours
+      monthNote: plus foncé = plus joué
     Battles:
       ratio: Victoires et défaites
       rate: '{n} % de victoires'
@@ -5738,6 +5742,11 @@ components:
       fascists: Fachos renvoyés
       boss: Tentatives sur le boss final
       zone: Zone la plus ratissée
+      lossesShort: Défaites
+      kingLosses: Contre un roi
+      zones: Victoires par zone
+      luck: Ta chance
+      luckNote: captures réussies − attendues
     Collection:
       species: espèces dans le Shlagédex
       before: Complété avant l'arrivée des statistiques
@@ -5756,6 +5765,9 @@ components:
       rarities: Raretés
       sexes: Mâles / femelles
       rarity: Rareté moyenne
+      growth: La collection a grandi
+      growthNote: un point par jour joué
+      today: aujourd'hui
     Modal:
       title: Statistiques
       collection: Collection
@@ -5765,6 +5777,11 @@ components:
       missing: '{n} Shlagémon(s) manquent au Shlagédex.'
       showMissing: Voir les manquants
       empty: Rien encore, ça se remplit en jouant.
+      summary: Résumé
+      money: Argent
+      leisure: Loisirs
+      others: Autres
+      soon: La courbe se dessine jour après jour.
     Podiums:
       hint: Touche un Shlagémon pour ouvrir sa fiche.
       captured: Les plus capturés
@@ -5779,6 +5796,108 @@ components:
       lvl: niv. {n}
       forgotten: Les oubliés
       forgottenNote: '{n} sans un combat'
+    Leisure:
+      minigames: Mini-jeux gagnés
+      pcWins: Parties de PC gagnées
+      tracks: Morceaux écoutés
+      drawings: Dessins
+      favourites: Tes morceaux préférés
+      plays: écoutes
+      invoice: Ta facture Splotireichy
+      paid: Payé au total
+      charged: Jours facturés
+      unsubscribe: Tentatives de résiliation
+      playlists: Playlists
+      pcGames: Jeux des PC
+      gallery: Ta galerie
+      noDrawing: Rien encore. Paint t'attend sur les PC.
+      trades: Trocs
+      scams: Arnaques subies
+      sabotaged: Shlagémons sabotés
+      eggs: Œufs vendus
+      nights: Comptoir et soirées
+      rounds: Tournées au bar
+      drunk: Temps bourré
+      minutes: '{n} min'
+      boxes: Loot boxes ouvertes
+      jackpots: Jackpots
+      trash: Fichiers jetés
+    Money:
+      earned: Gagné
+      spent: Dépensé
+      etrc: Bourse ÉTRC
+      realised: réalisé à la vente
+      casino: Casino
+      wagered: '{n} misés'
+      sources: D'où vient l'argent
+      sinks: Où il part
+      course: Cours de l'ÉTRC
+      average: 'ton prix moyen : {n}'
+      before: il y a quelques jours
+      now: maintenant
+      market: Ta bourse
+      invested: Investi au total
+      cashed: Encaissé
+      shares: Actions détenues
+      latent: Gain latent
+      best: Meilleure vente
+      worst: Pire vente
+      games: Casino, jeu par jeu
+      gamesNote: gagné − misé
+      shlagpur: Schlags purs gagnés
+      kind:
+        combat: Combats
+        bourse: Bourse
+        sales: Ventes
+        shop: Boutiques
+        casino: Casino
+        care: Élevage et dojo
+        games: Mini-jeux
+        bar: Bar
+        other: Autres
+      game:
+        slots: Machines
+        roulette: Roulette
+        blackjack: Blackjack
+        tarot: Tarot
+        poker: Poker
+    Summary:
+      card: Carte de dresseur
+      title: Le {noun} {mood}
+      noun:
+        gambler: Flambeur
+        trader: Boursicoteur
+        breeder: Éleveur
+        gamer: Joueur
+        hunter: Chasseur de shiny
+        trainer: Dresseur
+      mood:
+        night: noctambule
+        frantic: frénétique
+        methodical: méthodique
+      played: '{time} de jeu'
+      completed: Shlagédex complété le {date}
+      species: '{n} espèces'
+      shiny: '{n} shiny'
+      kings: '{n} rois'
+      wins: Victoires
+      winRate: '{n} % des combats'
+      fortune: Fortune gagnée
+      luck: Chance aux captures
+      luckSub: captures de plus qu'attendu
+      streak: Série en cours
+      days: '{n} j'
+      record: 'record : {n} j'
+      activity: Activité
+      activityNote: temps de jeu par jour
+      monthAgo: il y a 30 jours
+      today: aujourd'hui
+      highlights: Faits marquants
+      hit: Plus gros coup
+      bestStreak: Plus longue série de victoires
+      bestSale: Meilleur coup en bourse
+      drought: Shiny le plus désiré (combats)
+      buddy: Fidèle compagnon
   header:
     BallButton:
       label: 'Changer de ball. En main : {ball}, {n} en réserve'

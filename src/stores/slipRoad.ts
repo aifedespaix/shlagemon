@@ -108,6 +108,7 @@ export const useSlipRoadStore = defineStore('slipRoad', () => {
       eggSold.value = {}
     }
     eggSold.value[lotId] = (eggSold.value[lotId] ?? 0) + 1
+    useStatsStore().recordSlip('eggs', lot.eggs)
     game.addShlagpur(lot.shlagpur)
     return { ok: true, shlagpur: lot.shlagpur }
   }
@@ -199,6 +200,7 @@ export const useSlipRoadStore = defineStore('slipRoad', () => {
       dex.releaseShlagemon(m, { silent: true })
     sold.value[listing.id] = (sold.value[listing.id] ?? 0) + 1
     deposits.value.unshift(...made)
+    useStatsStore().recordSlip('trades')
     const r = listing.reward
     if (r.kind === 'item')
       inventory.add(r.id, r.qty)
@@ -224,6 +226,7 @@ export const useSlipRoadStore = defineStore('slipRoad', () => {
       return { ok: false, reason: why }
     if (!takeEggs(eggs))
       return { ok: false, reason: 'needEggs' }
+    useStatsStore().recordSlip('trades')
     sold.value[listing.id] = (sold.value[listing.id] ?? 0) + 1
     const r = listing.reward
     if (r.kind === 'item')

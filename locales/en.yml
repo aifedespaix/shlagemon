@@ -1124,6 +1124,7 @@ components:
       sortDescending: 'Descending sort: click to reverse'
       closePanel: 'Close: {panel}'
       statsHint: See my statistics
+      complete: Complete
     Header:
       title: Shlagemon - It smells very strong
       language: Language
@@ -5688,7 +5689,7 @@ components:
       shinyCaught: Shinies caught
       shinySeen: Shinies met in battle
       drought: Longest drought
-      fights: '{n} fights'
+      fights: '{n} fight(s)'
       first: Oldest companion
       care: Breeding and care
       hatch: Eggs hatched
@@ -5708,6 +5709,9 @@ components:
       rounds: Rounds at the bar
       boxes: Boxes opened
       jackpots: Jackpots
+      hours: Your playing hours
+      month: Last 30 days
+      monthNote: darker = played more
     Battles:
       ratio: Wins and losses
       rate: '{n}% wins'
@@ -5731,6 +5735,11 @@ components:
       fascists: Fascists sent home
       boss: Final boss attempts
       zone: Most combed zone
+      lossesShort: Losses
+      kingLosses: To a king
+      zones: Wins per zone
+      luck: Your luck
+      luckNote: catches made − expected
     Collection:
       species: species in the Shlagedex
       before: Completed before statistics existed
@@ -5749,6 +5758,9 @@ components:
       rarities: Rarities
       sexes: Males / females
       rarity: Average rarity
+      growth: How the collection grew
+      growthNote: one point per day played
+      today: today
     Modal:
       title: Statistics
       collection: Collection
@@ -5758,6 +5770,11 @@ components:
       missing: '{n} Shlagemon(s) missing from the Shlagedex.'
       showMissing: See the missing ones
       empty: Nothing yet, it fills up as you play.
+      summary: Summary
+      money: Money
+      leisure: Fun
+      others: Other
+      soon: The curve draws itself day after day.
     Podiums:
       hint: Tap a Shlagemon to open its sheet.
       captured: Most captured
@@ -5772,6 +5789,108 @@ components:
       lvl: lv. {n}
       forgotten: The forgotten ones
       forgottenNote: '{n} never fought'
+    Leisure:
+      minigames: Mini-games won
+      pcWins: PC games won
+      tracks: Tracks heard
+      drawings: Drawings
+      favourites: Your favourite tracks
+      plays: plays
+      invoice: Your Splotireichy bill
+      paid: Total paid
+      charged: Days charged
+      unsubscribe: Unsubscribe attempts
+      playlists: Playlists
+      pcGames: PC games
+      gallery: Your gallery
+      noDrawing: Nothing yet. Paint is waiting on the PCs.
+      trades: Swaps
+      scams: Scams suffered
+      sabotaged: Sabotaged Shlagemons
+      eggs: Eggs sold
+      nights: Bar and nights out
+      rounds: Bar rounds
+      drunk: Time spent drunk
+      minutes: '{n} min'
+      boxes: Loot boxes opened
+      jackpots: Jackpots
+      trash: Files binned
+    Money:
+      earned: Earned
+      spent: Spent
+      etrc: ETRC market
+      realised: realised on sales
+      casino: Casino
+      wagered: '{n} wagered'
+      sources: Where money comes from
+      sinks: Where it goes
+      course: ETRC price
+      average: 'your average price: {n}'
+      before: a few days ago
+      now: now
+      market: Your portfolio
+      invested: Total invested
+      cashed: Cashed in
+      shares: Shares held
+      latent: Unrealised gain
+      best: Best sale
+      worst: Worst sale
+      games: Casino, game by game
+      gamesNote: won − wagered
+      shlagpur: Pure Schlags earned
+      kind:
+        combat: Fights
+        bourse: Market
+        sales: Sales
+        shop: Shops
+        casino: Casino
+        care: Breeding and dojo
+        games: Mini-games
+        bar: Bar
+        other: Other
+      game:
+        slots: Slots
+        roulette: Roulette
+        blackjack: Blackjack
+        tarot: Tarot
+        poker: Poker
+    Summary:
+      card: Trainer card
+      title: The {mood} {noun}
+      noun:
+        gambler: High roller
+        trader: Speculator
+        breeder: Breeder
+        gamer: Gamer
+        hunter: Shiny hunter
+        trainer: Trainer
+      mood:
+        night: night-owl
+        frantic: frantic
+        methodical: methodical
+      played: '{time} of play'
+      completed: Shlagedex completed on {date}
+      species: '{n} species'
+      shiny: '{n} shiny'
+      kings: '{n} kings'
+      wins: Wins
+      winRate: '{n}% of fights'
+      fortune: Money earned
+      luck: Catch luck
+      luckSub: catches above expectations
+      streak: Current streak
+      days: '{n} d'
+      record: 'best: {n} d'
+      activity: Activity
+      activityNote: play time per day
+      monthAgo: 30 days ago
+      today: today
+      highlights: Highlights
+      hit: Biggest hit
+      bestStreak: Longest win streak
+      bestSale: Best stock trade
+      drought: Most awaited shiny (fights)
+      buddy: Faithful companion
   header:
     BallButton:
       label: 'Change ball. In hand: {ball}, {n} in stock'

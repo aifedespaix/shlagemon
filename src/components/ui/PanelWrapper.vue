@@ -33,6 +33,7 @@ const emit = defineEmits<{ (e: 'titleClick'): void }>()
  * - default: panel content;
  * - icon: icon shown before the title;
  * - actions: buttons shown at the right of the title bar;
+ * - title-extra: discreet note shown after the title;
  * - overlay: laid over the whole panel (icon tab of a put away column).
  */
 const opened = ref(true)
@@ -167,6 +168,7 @@ function clickPrevented(e: MouseEvent) {
       <div class="min-w-0 flex items-center gap-1">
         <span class="panel-icon flex shrink-0 items-center"><slot name="icon" /></span>
         <span class="panel-title grid min-w-0"><span class="min-w-0 truncate text-sm font-bold leading-none">{{ props.title }}</span></span>
+        <slot name="title-extra" />
         <UiBadge
           v-if="showBadge"
           :color="props.badgeColor || 'primary'"

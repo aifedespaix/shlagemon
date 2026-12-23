@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { dayKey } from '~/utils/dayKey'
 import { formatPlaytime } from '~/utils/dexStats'
+import { lastDays } from '~/utils/statsLog'
 
 const { t } = useI18n()
 const dex = useShlagedexStore()
@@ -7,9 +9,6 @@ const stats = useStatsStore()
 const playtime = usePlaytimeStore()
 const calendar = useLoginCalendarStore()
 const achievements = useAchievementsStore()
-const casino = useCasinoStore()
-const game = useGameStore()
-const anomaly = useAnomalyStore()
 const { fmt } = useNumberFormat()
 const k = 'components.stats.Adventure'
 
@@ -52,59 +51,41 @@ const first = computed(() => {
     : '–'
 })
 
-const boards = computed(() => {
-  const net = casino.totalWon - casino.totalWagered
-  return [
-    {
-      id: 'shinies',
-      rows: [
-        line('shinyCaught', fmt(achievements.counters.shiny)),
-        line('shinySeen', fmt(stats.shinySeen)),
-        line('drought', t(`${k}.fights`, {
-          n: fmt(stats.longestDrought),
-        })),
-        line('first', first.value),
-      ],
-    },
-    {
-      id: 'care',
-      rows: [
-        line('hatch', tally('hatch')),
-        line('breed', tally('breed')),
-        line('dojo', tally('dojo')),
-        line('expedition', tally('expedition')),
-        line('burnout', tally('burnout')),
-      ],
-    },
-    {
-      id: 'money',
-      rows: [
-        line('earned', fmt(stats.dollarsEarned)),
-        line('spent', fmt(stats.dollarsSpent)),
-        ...(anomaly.active || anomaly.bossDefeated
-          ? [
-              line('shlagpur', fmt(game.shlagpurEarned)),
-            ]
-          : []),
-        line('wagered', fmt(casino.totalWagered)),
-        line('won', fmt(casino.totalWon)),
-        line('net', `${net < 0
-          ? '−'
-          : '+'}${fmt(Math.abs(net))}`, net < 0
-          ? 'bad'
-          : undefined),
-      ],
-    },
-    {
-      id: 'fun',
-      rows: [
-        line('minigames', fmt(achievements.counters.minigameWins)),
-        line('rounds', fmt(achievements.counters.barRounds)),
-        line('boxes', tally('box')),
-        line('jackpots', tally('jackpot')),
-      ],
-    },
-  ]
+const boards = computed(() => [
+  {
+    id: 'shinies',
+    rows: [
+      line('shinyCaught', fmt(achievements.counters.shiny)),
+      line('shinySeen', fmt(stats.shinySeen)),
+      line('drought', t(`${k}.fights`, {
+        n: fmt(stats.longestDrought),
+      })),
+      line('first', first.value),
+    ],
+  },
+  {
+    id: 'care',
+    rows: [
+      line('hatch', tally('hatch')),
+      line('breed', tally('breed')),
+      line('dojo', tally('dojo')),
+      line('expedition', tally('expedition')),
+      line('burnout', tally('burnout')),
+    ],
+  },
+])
+
+const hours = computed(() => stats.hours.map((sec, h) => ({ value: sec, tip: `${h} h : ${formatPlaytime(sec)}` })))
+
+const calendarDays = computed(() => {
+  const list = lastDays(stats.days, 30, Date.now(), dayKey)
+  const max = Math.max(1, ...list.map(d => d.sec))
+  return list.map(d => ({
+    tip: `${d.d} : ${formatPlaytime(d.sec)}`,
+    alpha: d.sec
+      ? 0.3 + (d.sec / max) * 0.7
+      : 0.08,
+  }))
 })
 </script>
 
@@ -113,7 +94,15 @@ const boards = computed(() => {
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       <StatsTile v-for="tile in tiles" :key="tile.label" v-bind="tile" />
     </div>
+    <StatsCard :title="t(`${k}.hours`)">
+      <StatsColumns :items="hours" :axis="['0 h', '6 h', '12 h', '18 h', '23 h']" />
+    </StatsCard>
     <div class="grid gap-2.5 md:grid-cols-2">
+      <StatsCard :title="t(`${k}.month`)" :note="t(`${k}.monthNote`)">
+        <div class="grid grid-cols-10 gap-1">
+          <span v-for="(day, i) in calendarDays" :key="i" v-tooltip="day.tip" class="aspect-square rounded-sm bg-brand-500" :style="{ opacity: day.alpha }" />
+        </div>
+      </StatsCard>
       <StatsCard v-for="board in boards" :key="board.id" :title="t(`${k}.${board.id}`)">
         <StatsLines :rows="board.rows" />
       </StatsCard>

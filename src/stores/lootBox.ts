@@ -110,7 +110,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     }
     const game = useGameStore()
     if (gift.currency === 'shlagidolar')
-      game.addShlagidolar(gift.qty)
+      game.addShlagidolar(gift.qty, { source: 'other' })
     else if (gift.currency === 'shlagidiamond')
       game.addShlagidiamond(gift.qty)
     else

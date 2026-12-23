@@ -119,7 +119,7 @@ export const useInventoryStore = defineStore('inventory', () => {
     else {
       if (game.shlagidolar < cost)
         return false
-      game.addShlagidolar(-cost)
+      game.addShlagidolar(-cost, { source: 'shop' })
     }
     add(id, qty)
     useQuestsStore().note('buy')
@@ -131,7 +131,7 @@ export const useInventoryStore = defineStore('inventory', () => {
     if (!item || !items.value[id])
       return
     remove(id)
-    game.addShlagidolar(Math.floor((item.price ?? 0) / 2))
+    game.addShlagidolar(Math.floor((item.price ?? 0) / 2), { source: 'sales' })
   }
 
   /** `target` : Shlagémon soigné, le principal par défaut (la fiche en désigne un autre). */

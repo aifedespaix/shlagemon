@@ -77,6 +77,7 @@ export const useMusicLibraryStore = defineStore('musicLibrary', () => {
   /** Notes a music listened to in the player. */
   function listen(id: string) {
     heard.value[id] = true
+    useStatsStore().recordPlay(id)
     history.value = [
       ...history.value,
       {

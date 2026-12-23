@@ -51,7 +51,7 @@ export const useFactoryStore = defineStore('factory', () => {
       return { ok: false, reason: 'insufficient_funds' }
 
     const hpBefore = dex.maxHp(mon)
-    game.addShlagidolar(-batch.cost)
+    game.addShlagidolar(-batch.cost, { source: 'shop' })
     mon.implants = { ...mon.implants, [id]: level + batch.count }
     if (id === 'vitality') {
       // Keep the share of HP left, so a wounded Shlagémon is not fully healed.

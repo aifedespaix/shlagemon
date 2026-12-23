@@ -9,7 +9,15 @@ export interface PodiumRow {
   value: string
 }
 
-defineProps<{ title: string, rows: PodiumRow[] }>()
+const props = defineProps<{ title: string, rows: PodiumRow[] }>()
+
+/** Marches affichées 2 - 1 - 3, lues 1, 2, 3 par un lecteur d'écran. */
+const STEPS = [
+  { order: 'order-2', step: 'h-11 bg-brand text-brand-on' },
+  { order: 'order-1', step: 'h-8 bg-brand-500/15' },
+  { order: 'order-3', step: 'h-7 bg-brand-500/15' },
+]
+const places = computed(() => props.rows.map((row, i) => ({ row, rank: i + 1, ...STEPS[i] })))
 
 const { t } = useI18n()
 const detail = useDexDetailModalStore()
@@ -27,21 +35,20 @@ function open(mon: DexShlagemon) {
     <p v-if="!rows.length" class="text-xs opacity-60">
       {{ t('components.stats.Modal.empty') }}
     </p>
-    <ol v-else class="divide-y divide-gray-200 dark:divide-gray-800">
-      <li v-for="(row, i) in rows" :key="row.key">
+    <ol v-else class="flex items-end justify-center gap-1.5 text-center">
+      <li v-for="place in places" :key="place.row.key" class="max-w-1/3 min-w-0 flex-1" :class="place.order">
         <component
-          :is="row.mon ? 'button' : 'div'"
-          :type="row.mon ? 'button' : undefined"
-          class="w-full flex items-center gap-2 py-1 text-left text-[13px]"
-          :class="row.mon ? 'rounded hover:bg-gray-100 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400' : ''"
-          @click="row.mon && open(row.mon)"
+          :is="place.row.mon ? 'button' : 'div'"
+          :type="place.row.mon ? 'button' : undefined"
+          class="w-full flex flex-col items-center rounded text-[11px]"
+          :class="place.row.mon ? 'hover:bg-gray-100 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400' : ''"
+          @click="place.row.mon && open(place.row.mon)"
         >
-          <span class="w-4 font-extrabold" :class="i === 0 ? 'text-amber-600 dark:text-amber-400' : 'opacity-50'">{{ i + 1 }}</span>
-          <span class="block shrink-0" :class="i === 0 ? 'h-11 w-11' : 'h-8 w-8'">
-            <ShlagemonImage :id="row.base.id" :alt="t(row.base.name)" :shiny="row.mon?.isShiny" class="object-contain" />
+          <span class="block" :class="place.rank === 1 ? 'h-14 w-14' : 'h-11 w-11'">
+            <ShlagemonImage :id="place.row.base.id" :alt="t(place.row.base.name)" :shiny="place.row.mon?.isShiny" class="object-contain" />
           </span>
-          <span class="min-w-0 flex-1 truncate">{{ t(row.base.name) }}</span>
-          <b class="tabular-nums">{{ row.value }}</b>
+          <span class="max-w-full truncate">{{ t(place.row.base.name) }}</span>
+          <b class="mt-0.5 w-full flex items-start justify-center rounded-t-md pt-1 text-[13px] tabular-nums" :class="place.step">{{ place.row.value }}</b>
         </component>
       </li>
     </ol>

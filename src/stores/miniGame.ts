@@ -26,7 +26,7 @@ export const useMiniGameStore = defineStore('miniGame', () => {
       const game = useGameStore()
       const inventory = useInventoryStore()
       if (def.reward.type === 'money')
-        game.addShlagidolar(def.reward.amount)
+        game.addShlagidolar(def.reward.amount, { source: 'games' })
       else if (def.reward.type === 'item')
         inventory.add(def.reward.itemId)
       wins.value += 1

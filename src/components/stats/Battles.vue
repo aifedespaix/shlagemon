@@ -48,17 +48,67 @@ const tiles = computed(() => [
   },
 ])
 
-const ballRows = computed(() => ballItems.map((item) => {
+const ballRows = computed(() => ballItems.flatMap((item) => {
   const stat = stats.balls[item.id as BallId]
-  return {
-    id: item.id,
-    name: t(item.name),
-    thrown: stat?.thrown ?? 0,
-    percent: stat?.thrown
-      ? Math.round((stat.caught / stat.thrown) * 100)
-      : 0,
-  }
-}).filter(row => row.thrown))
+  if (!stat?.thrown)
+    return []
+  const percent = Math.round((stat.caught / stat.thrown) * 100)
+  // Barres en pourcentage absolu : la plus longue possible vaut 100 %.
+  return [
+    {
+      label: t(item.name),
+      value: percent,
+      text: `${percent} %`,
+    },
+  ]
+}))
+
+const luckRows = computed(() => ballItems.flatMap((item) => {
+  const fortune = stats.luck[item.id as BallId]
+  if (!fortune)
+    return []
+  const gap = Math.round(fortune.caught - fortune.expected)
+  return [
+    {
+      label: t(item.name),
+      value: gap,
+      text: `${gap > 0
+        ? '+'
+        : ''}${fmt(gap)}`,
+    },
+  ]
+}))
+
+const zoneRows = computed(() => Object.entries(progress.wins)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 5)
+  .flatMap(([id, n]) => {
+    const zone = zonesData.find(z => z.id === id)
+    return zone
+      ? [
+          {
+            label: t(zone.name),
+            value: n,
+            text: fmt(n),
+          },
+        ]
+      : []
+  }))
+
+const outcomes = computed(() => [
+  {
+    label: t(`${k}.wins`),
+    value: wins.value,
+  },
+  {
+    label: t(`${k}.lossesShort`),
+    value: losses.value - battleStats.kingLosses,
+  },
+  {
+    label: t(`${k}.kingLosses`),
+    value: battleStats.kingLosses,
+  },
+])
 
 const ballTotals = computed(() => [
   {
@@ -72,14 +122,6 @@ const ballTotals = computed(() => [
 ])
 
 const count = (record: Record<string, boolean>) => Object.values(record).filter(Boolean).length
-
-const favoriteZone = computed(() => {
-  const [id, n] = Object.entries(progress.wins).sort((a, b) => b[1] - a[1])[0] ?? []
-  const zone = zonesData.find(z => z.id === id)
-  return zone
-    ? `${t(zone.name)} · ${fmt(n)}`
-    : '–'
-})
 
 const trophies = computed(() => [
   {
@@ -114,46 +156,27 @@ const trophies = computed(() => [
         },
       ]
     : []),
-  {
-    label: t(`${k}.zone`),
-    value: favoriteZone.value,
-  },
 ])
 </script>
 
 <template>
   <div class="flex flex-col gap-2.5">
-    <StatsCard :title="t(`${k}.ratio`)" :note="t(`${k}.rate`, { n: winRate })">
-      <div class="h-3 flex overflow-hidden rounded-full bg-gray-500/25">
-        <span class="bg-emerald-600" :style="{ width: `${winRate}%` }" />
-        <span v-if="losses" class="flex-1 bg-red-600" />
-      </div>
-      <StatsLines
-        class="mt-1"
-        :rows="[
-          { label: t(`${k}.wins`), value: fmt(wins) },
-          { label: t(`${k}.losses`), value: `${fmt(losses)} · ${fmt(battleStats.kingLosses)}` },
-        ]"
-      />
-    </StatsCard>
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       <StatsTile v-for="tile in tiles" :key="tile.label" v-bind="tile" />
     </div>
     <div class="grid gap-2.5 md:grid-cols-2">
+      <StatsCard :title="t(`${k}.ratio`)">
+        <StatsDonut :parts="outcomes" :center="`${winRate} %`" />
+      </StatsCard>
       <StatsCard :title="t(`${k}.balls`)" :note="t(`${k}.success`)">
-        <p v-if="!ballRows.length" class="text-xs opacity-60">
-          {{ t('components.stats.Modal.empty') }}
-        </p>
-        <div v-else class="flex flex-col gap-1 text-xs">
-          <div v-for="row in ballRows" :key="row.id" class="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-2">
-            <span class="truncate">{{ row.name }}</span>
-            <span class="h-1.5 overflow-hidden rounded-full bg-gray-500/25">
-              <span class="block h-full rounded-full bg-brand-500" :style="{ width: `${row.percent}%` }" />
-            </span>
-            <b class="text-right tabular-nums">{{ row.percent }} %</b>
-          </div>
-        </div>
+        <StatsBars :rows="ballRows" :scale="100" />
         <StatsLines :rows="ballTotals" class="mt-1.5" />
+      </StatsCard>
+      <StatsCard :title="t(`${k}.luck`)" :note="t(`${k}.luckNote`)">
+        <StatsBars :rows="luckRows" signed />
+      </StatsCard>
+      <StatsCard :title="t(`${k}.zones`)">
+        <StatsBars :rows="zoneRows" />
       </StatsCard>
       <StatsCard :title="t(`${k}.trophies`)">
         <StatsLines :rows="trophies" />
