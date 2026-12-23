@@ -1,5 +1,6 @@
 import type { InjectionKey } from 'vue'
 import type { PcMenuEntry } from '~/composables/usePcContextMenu'
+import type { PcVirusId } from '~/data/pc/viruses'
 
 /** What the apps of the computer can ask of the desktop (open windows...). */
 export interface PcShell {
@@ -10,6 +11,8 @@ export interface PcShell {
   openViewer: (file: string) => void
   /** Closes the windows that show this file (it went to the trash). */
   closeFor: (file: string) => void
+  /** The computer catches a virus. */
+  infect: (virus: PcVirusId) => void
   /** The file of the trash that opens Oignon. */
   launchOignon: () => void
   /** Whether Oignon is known (Clito Land reached). */

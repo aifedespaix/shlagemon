@@ -1,4 +1,6 @@
 fr:
+  bait: OUVRIR LA PIÈCE JOINTE GRATUITE
+  baitHint: Analysée par personne.
   folders: Dossiers
   inbox: Réception
   spam: Spam
@@ -11,6 +13,8 @@ fr:
   collected: '+{n} Shlagidolars ajoutés à ton porte-monnaie.'
   alreadyCollected: Déjà téléchargé.
 en:
+  bait: OPEN THE FREE ATTACHMENT
+  baitHint: Scanned by nobody.
   folders: Folders
   inbox: Inbox
   spam: Spam

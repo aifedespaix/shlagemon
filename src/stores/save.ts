@@ -50,6 +50,7 @@ const PERSISTED_STORE_GETTERS = {
   multiExpAuto: useMultiExpAutoStore,
   pcFiles: usePcFilesStore,
   pcGames: usePcGamesStore,
+  pcSecrets: usePcSecretsStore,
   player: usePlayerStore,
   playtime: usePlaytimeStore,
   potionInfo: usePotionInfoStore,

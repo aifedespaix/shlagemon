@@ -1,0 +1,54 @@
+fr:
+  title: Ton ordinateur est peut-être protégé
+  scan: Analyser
+  remove: Tout supprimer
+  clean: Rien à signaler. Étonnant.
+  threats: '{n} menace trouvée | {n} menaces trouvées'
+  removed: '{n} menace supprimée. Jusqu''à la prochaine. | {n} menaces supprimées. Jusqu''à la prochaine.'
+  trial: Shlag Sécurité, version d'essai. Il reste 3 jours depuis 2004.
+  lines:
+    - 'C:\Shlagdows\systeme\trucs_importants…'
+    - 'C:\Clients\Gege\ardoise.xlsx (fichier trop lourd)'
+    - 'C:\Clients\Gege\la_bague.txt : « à jeun ou bourré, faut choisir »'
+    - 'C:\Balkanusse\compta… accès refusé par un avocat'
+    - 'C:\Corbeille\oignon… on n''a rien vu'
+    - 'C:\Corbeille\photos_vacances.zip : NE PAS OUVRIR (trop tard ?)'
+    - 'C:\Merdant\echantillon_07… pourquoi ça brille ?'
+    - Vérification de la vérification…
+  virus:
+    pubware:
+      name: PubAGogo.Win32
+      text: Ouvre des fenêtres qui te veulent du bien.
+    toolbar:
+      name: BarreDeRechercheShlag 14.0
+      text: Cherche des choses que tu n'as pas demandées, très haut sur ton écran.
+    patriot:
+      name: Ver.Patriote
+      text: Se transfère tout seul à tout le carnet d'adresses avec « FAITES TOURNER ».
+en:
+  title: Your computer might be protected
+  scan: Scan
+  remove: Remove everything
+  clean: Nothing to report. Surprising.
+  threats: '{n} threat found | {n} threats found'
+  removed: '{n} threat removed. Until the next one. | {n} threats removed. Until the next one.'
+  trial: Shlag Security, trial version. 3 days left since 2004.
+  lines:
+    - 'C:\Shlagdows\system\important_stuff…'
+    - 'C:\Customers\Gege\tab.xlsx (file too heavy)'
+    - 'C:\Customers\Gege\the_ring.txt: "sober or drunk, pick one"'
+    - 'C:\Balkanusse\books… access denied by a lawyer'
+    - 'C:\Bin\onion… we saw nothing'
+    - 'C:\Bin\holiday_pics.zip: DO NOT OPEN (too late?)'
+    - 'C:\Merdant\sample_07… why does it glow?'
+    - Checking the check…
+  virus:
+    pubware:
+      name: AdsGalore.Win32
+      text: Opens windows that only want what is best for you.
+    toolbar:
+      name: ShlagSearchBar 14.0
+      text: Searches for things you never asked for, very high up on your screen.
+    patriot:
+      name: Patriot.Worm
+      text: Forwards itself to the whole address book with "PASS IT ON".

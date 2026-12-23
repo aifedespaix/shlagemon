@@ -1,3 +1,4 @@
+import type { PcVirusId } from '~/data/pc/viruses'
 import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 
@@ -24,6 +25,8 @@ export interface PcMail {
   readonly body: readonly string[]
   /** Spam lands in the spam folder. */
   readonly spam?: boolean
+  /** Virus caught by opening the trapped attachment. */
+  readonly bait?: PcVirusId
   /** Whether the mail has arrived. */
   readonly isUnlocked: (ctx: BarContext) => boolean
   readonly attachment?: PcMailAttachment
