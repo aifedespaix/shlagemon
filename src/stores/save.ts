@@ -55,6 +55,7 @@ const PERSISTED_STORE_GETTERS = {
   quests: useQuestsStore,
   resistance: useResistanceStore,
   shlagedex: useShlagedexStore,
+  shlinder: useShlinderStore,
   shopFilter: useShopFilterStore,
   shortcuts: useShortcutsStore,
   slipRoad: useSlipRoadStore,

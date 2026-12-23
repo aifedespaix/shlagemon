@@ -326,6 +326,7 @@ declare module 'vue' {
     PcPlayerTrackRow: typeof import('./components/pc/player/TrackRow.vue')['default']
     PcRicochet: typeof import('./components/pc/Ricochet.vue')['default']
     PcScreen: typeof import('./components/pc/Screen.vue')['default']
+    PcShlinder: typeof import('./components/pc/Shlinder.vue')['default']
     PcSokoban: typeof import('./components/pc/Sokoban.vue')['default']
     PcSoundControl: typeof import('./components/pc/SoundControl.vue')['default']
     PcSudoku: typeof import('./components/pc/Sudoku.vue')['default']

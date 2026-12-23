@@ -49,6 +49,7 @@ export const PERSISTED_STORE_KEYS = [
   'quests',
   'resistance',
   'shlagedex',
+  'shlinder',
   'shopFilter',
   'shortcuts',
   'slipRoad',
