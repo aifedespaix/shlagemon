@@ -277,7 +277,7 @@ const detailId = computed(() => entry.value.kind === 'main'
 </script>
 
 <template>
-  <div class="h-full min-h-0 flex flex-col gap-1.5 p-1" data-test="quest-panel">
+  <div class="h-full min-h-0 min-w-0 w-full flex flex-col gap-1.5 p-1" data-test="quest-panel">
     <section
       class="min-h-0 flex flex-1 flex-col border-2 rounded-lg"
       :class="entry.kind === 'main' ? 'border-brand-500' : 'border-slate-200 dark:border-slate-700'"
@@ -383,7 +383,7 @@ const detailId = computed(() => entry.value.kind === 'main'
     </section>
 
     <!-- Les quêtes défilent ; à droite, toujours au même endroit, on change de liste. -->
-    <div class="flex flex-none items-start gap-1">
+    <div class="w-full flex flex-none items-start gap-1">
       <QuestStrip :key="String(showDone)" class="flex-1" :label="t(`${k}.choose`)" :active="entry.key">
         <button
           v-if="quests.claimable.value.length > entry.claim.length"
@@ -421,7 +421,7 @@ const detailId = computed(() => entry.value.kind === 'main'
       </QuestStrip>
       <button
         type="button"
-        class="h-16 w-16 flex flex-none flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-700 p-1 text-white dark:bg-slate-200 dark:text-slate-900 disabled:opacity-40"
+        class="ml-auto h-16 w-16 flex flex-none flex-col items-center justify-center gap-0.5 rounded-lg bg-slate-700 p-1 text-white dark:bg-slate-200 dark:text-slate-900 disabled:opacity-40"
         :disabled="!doneCount && !showDone"
         :aria-pressed="showDone"
         data-test="quest-nav"
