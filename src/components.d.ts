@@ -342,6 +342,7 @@ declare module 'vue' {
     QuestStrip: typeof import('./components/quest/Strip.vue')['default']
     QuestTracker: typeof import('./components/quest/Tracker.vue')['default']
     QuestZoneList: typeof import('./components/quest/ZoneList.vue')['default']
+    ResthomeCot: typeof import('./components/resthome/Cot.vue')['default']
     ResthomeTiredRow: typeof import('./components/resthome/TiredRow.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
