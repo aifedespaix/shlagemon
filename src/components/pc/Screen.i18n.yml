@@ -42,6 +42,14 @@ fr:
     notepad: Bloc-notes
     paint: Paint
     viewer: Visionneuse
+    antivirus: Shlag Sécurité
+  virus:
+    title: Virus !
+    caught: Tu viens d'attraper quelque chose. L'antivirus est sur le bureau.
+    again: Celui-là, tu l'as déjà. Ça ne s'arrange pas.
+    patriot1: 'FAITES TOURNER : on vous cache que c''était mieux avant.'
+    patriot2: 'FAITES TOURNER : ce soir, débat pour ou pour.'
+    patriot3: 'FAITES TOURNER : votre voisin a un Shlagémon pas d''ici.'
   trash:
     oignon:
       name: oignon-portable.exe
@@ -105,6 +113,14 @@ en:
     notepad: Notepad
     paint: Paint
     viewer: Image viewer
+    antivirus: Shlag Security
+  virus:
+    title: Virus!
+    caught: You just caught something. The antivirus is on the desktop.
+    again: You already have that one. It is not getting better.
+    patriot1: 'PASS IT ON: they are hiding that it was better before.'
+    patriot2: 'PASS IT ON: tonight''s debate, for or for.'
+    patriot3: 'PASS IT ON: your neighbour has a Shlagémon that is not from here.'
   trash:
     oignon:
       name: oignon-portable.exe

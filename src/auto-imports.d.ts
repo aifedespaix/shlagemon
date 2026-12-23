@@ -431,6 +431,7 @@ declare global {
   const usePcDialogs: typeof import('./composables/usePcShell').usePcDialogs
   const usePcFilesStore: typeof import('./stores/pcFiles').usePcFilesStore
   const usePcGamesStore: typeof import('./stores/pcGames').usePcGamesStore
+  const usePcSecretsStore: typeof import('./stores/pcSecrets').usePcSecretsStore
   const usePcSession: typeof import('./composables/usePcSession').usePcSession
   const usePcSfx: typeof import('./composables/usePcSfx').usePcSfx
   const usePcShell: typeof import('./composables/usePcShell').usePcShell
@@ -1230,6 +1231,7 @@ declare module 'vue' {
     readonly usePcDialogs: UnwrapRef<typeof import('./composables/usePcShell')['usePcDialogs']>
     readonly usePcFilesStore: UnwrapRef<typeof import('./stores/pcFiles')['usePcFilesStore']>
     readonly usePcGamesStore: UnwrapRef<typeof import('./stores/pcGames')['usePcGamesStore']>
+    readonly usePcSecretsStore: UnwrapRef<typeof import('./stores/pcSecrets')['usePcSecretsStore']>
     readonly usePcSession: UnwrapRef<typeof import('./composables/usePcSession')['usePcSession']>
     readonly usePcSfx: UnwrapRef<typeof import('./composables/usePcSfx')['usePcSfx']>
     readonly usePcShell: UnwrapRef<typeof import('./composables/usePcShell')['usePcShell']>

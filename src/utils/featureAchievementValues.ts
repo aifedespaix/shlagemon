@@ -57,6 +57,8 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     minesfast: () => (pcGamesStore.minesBest.hard ?? Number.POSITIVE_INFINITY) < MINES_FAST_SECONDS
       ? 1
       : 0,
+    virus: tally('virus'),
+    found: () => usePcSecretsStore().readCount,
     note: () => fileCount('text'),
     draw: () => fileCount('image'),
     folder: () => fileCount('folder'),
@@ -96,6 +98,7 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     'legendbox',
     'expedition',
     'trash',
+    'virus',
     'etrcwin',
     'etrcloss',
   ])

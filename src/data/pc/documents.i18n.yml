@@ -1,0 +1,210 @@
+fr:
+  folder: Oubliés par les clients
+  rules:
+    text: |
+      CYBER BALKANUSSE — À LIRE AVANT DE TOUCHER
+
+      1. Ce qui traîne sur le disque n'est pas à moi. Rien n'est à moi.
+      2. On n'ouvre pas les fichiers en .exe. Surtout ceux qui sont gratuits.
+      3. On ne clique pas sur les fenêtres qui clignotent. Les petites croix, elles, sont honnêtes.
+      4. Si tu as déjà fait 2 ou 3 : l'antivirus est sur le bureau. Version d'essai depuis 2004.
+      5. La corbeille ne se vide pas entièrement. Ne me demande pas pourquoi.
+  technician:
+    text: |
+      Intervention n° 212.
+
+      Le poste 4 affiche des pubs tout seul : un client a voulu jouer à GTA 7.
+      Le poste 2 a une barre de recherche de quatre centimètres : le même client.
+      Le poste 6 envoie des drapeaux à tout le carnet d'adresses : il a ouvert les « photos de vacances » de la corbeille.
+
+      Solution : antivirus, analyser, supprimer. Recommencer quand le client revient.
+
+      PS : on ne m'a toujours pas payé la n° 3.
+  ring:
+    text: |
+      Gégé,
+
+      je te l'écris parce que je peux pas te le dire au comptoir.
+
+      La bague. Celle que tout le monde appelle comme tu sais. Elle est pas cassée.
+      À jeun, je ramasse trois fois plus après les bagarres. Trois fois ! Le cocu a la caisse qui sonne.
+      Et l'autre soir, après ta tournée, plus un rond de bonus. J'ai cru qu'elle était morte. Sauf que mon Shlagémon mettait un coup en plein dans le mille une fois sur deux. Un coup normal, un coup qui tue, un coup normal, un coup qui tue.
+
+      Faut choisir : riche ou méchant. Je choisis selon la soif.
+
+      Ne montre pas ça à Monique.
+  ledger:
+    text: |
+      LIVRE DE CAISSE (le vrai)
+
+      Verres servis ............ 14 212
+      Verres déclarés .......... 9
+      Moulin ................... pas à moi
+      Villa .................... à ma femme
+      Femme .................... demander à l'avocat
+      Lingots .................. quels lingots
+
+      À faire : brûler ce fichier. (noté en 2011)
+
+      Mémo cyber : les habitués racontent leurs combines quand ils ont soif. Payer une tournée, c'est un investissement.
+  speech:
+    text: |
+      Mes chers compatriotes,
+
+      [SUPPRIMÉ : « les étrangers »] [REMPLACÉ PAR : « certains »]
+      [SUPPRIMÉ : « certains »] [REMPLACÉ PAR : un regard appuyé]
+
+      Je ne suis pas ce qu'on dit. J'ai un chat.
+      [NOTE DU CONSEILLER : montrer le chat plus longtemps. Cacher le grenier.]
+
+      Contre ceux qui profitent de l'argent public,
+      [NOTE : on ne peut pas garder cette phrase, les juges lisent.]
+
+      Vive le pays, vive le chat.
+  family:
+    text: |
+      LA GRANDE FAMILLE — règlement intérieur
+
+      Art. 1. Ce n'est pas une secte. C'est écrit ici, donc c'est prouvé.
+      Art. 2. Chaque membre donne ce qu'il veut. Il veut tout.
+      Art. 3. Le monde extérieur est jaloux. Le monde extérieur est aussi votre mère, qui a encore appelé.
+      Art. 4. Il y a toujours un coupable. S'il n'est pas là, c'est lui.
+      Art. 5. On peut partir quand on veut. Personne n'a encore voulu vouloir.
+
+      (au crayon, dans la marge) : si quelqu'un lit ça, mon sac est derrière l'armoire.
+  diary:
+    text: |
+      Jeudi.
+
+      Encore un dresseur avec un chromatique. Il brille, il est content, il n'écoute plus.
+      J'ai noté trois choses chez son Shlagémon : il monte vite, il tape les plus petits, il dit que c'est leur faute.
+
+      J'ai écrit « curieux » dans le carnet, puis j'ai barré. C'est pas curieux.
+
+      Caillou dit que je devrais dormir. Il dit que je répète « de mon temps » toutes les deux phrases.
+      De mon temps, les gens ne comptaient pas mes phrases.
+  sample:
+    text: |
+      LABORATOIRE — échantillon 07 (tombé du ciel)
+
+      Aspect : un caillou qui brille. Les stagiaires le trouvent beau.
+      Au contact : gain de niveau, gain de rareté, perte du sens de la mesure.
+      Le sujet ne devient pas fort. Il devient sûr de lui.
+
+      Propagation : très faible par l'air. Très forte par les messages transférés.
+
+      Recommandation : ne rien dire au public. Il pourrait croire que c'est un cadeau.
+      Recommandation n° 2 : ne pas laisser le professeur le garder dans sa poche.
+  holiday:
+    caption: « Vacances en famille. Personne ne nous a financés. »
+  studio:
+    caption: « En direct de rien du tout. Vingt-sixième heure. »
+  pardon:
+    caption: « Il a signé avant de demander le crime. »
+  couch:
+    caption: « Avant. Ils se parlaient encore. »
+en:
+  folder: Left behind by customers
+  rules:
+    text: |
+      CYBER BALKANUSSE — READ BEFORE TOUCHING
+
+      1. Whatever lies on this disk is not mine. Nothing is mine.
+      2. Do not open .exe files. Especially the free ones.
+      3. Do not click blinking windows. The little crosses are honest, though.
+      4. If you already did 2 or 3: the antivirus is on the desktop. Trial version since 2004.
+      5. The bin never empties completely. Do not ask me why.
+  technician:
+    text: |
+      Call-out no. 212.
+
+      Station 4 shows ads by itself: a customer wanted to play GTA 7.
+      Station 2 has a search bar four centimetres thick: same customer.
+      Station 6 sends flags to the whole address book: he opened the "holiday pics" from the bin.
+
+      Fix: antivirus, scan, remove. Repeat when the customer returns.
+
+      PS: I still have not been paid for no. 3.
+  ring:
+    text: |
+      Gege,
+
+      I am writing because I cannot say it at the counter.
+
+      The ring. The one everybody calls you know what. It is not broken.
+      Sober, I pick up three times more after a scrap. Three times! The cuckold's till is ringing.
+      And the other night, after your round, not a penny extra. I thought it was dead. Except my Shlagémon landed a dead-centre hit every other blow. Normal hit, killer hit, normal hit, killer hit.
+
+      You have to choose: rich or nasty. I choose depending on my thirst.
+
+      Do not show Monique.
+  ledger:
+    text: |
+      CASH BOOK (the real one)
+
+      Drinks served ............ 14,212
+      Drinks declared .......... 9
+      Watermill ................ not mine
+      Villa .................... my wife's
+      Wife ..................... ask the lawyer
+      Gold bars ................ what gold bars
+
+      To do: burn this file. (noted in 2011)
+
+      Café memo: the regulars tell their tricks when they are thirsty. Buying a round is an investment.
+  speech:
+    text: |
+      My fellow citizens,
+
+      [DELETED: "foreigners"] [REPLACED BY: "some people"]
+      [DELETED: "some people"] [REPLACED BY: a meaningful look]
+
+      I am not what they say. I have a cat.
+      [ADVISER'S NOTE: show the cat longer. Hide the attic.]
+
+      Against those who live off public money,
+      [NOTE: we cannot keep this line, judges read.]
+
+      Long live the country, long live the cat.
+  family:
+    text: |
+      THE GREAT FAMILY — house rules
+
+      Art. 1. This is not a cult. It is written here, so it is proven.
+      Art. 2. Each member gives what they want. They want everything.
+      Art. 3. The outside world is jealous. The outside world is also your mother, who called again.
+      Art. 4. There is always a culprit. If he is not here, it is him.
+      Art. 5. You may leave whenever you want. Nobody has wanted to want to yet.
+
+      (in pencil, in the margin): if anyone reads this, my bag is behind the wardrobe.
+  diary:
+    text: |
+      Thursday.
+
+      Another trainer with a shiny. It glows, he is pleased, he no longer listens.
+      I noted three things about his Shlagémon: it grows fast, it hits smaller ones, it says that is their fault.
+
+      I wrote "curious" in the notebook, then crossed it out. It is not curious.
+
+      Caillou says I should sleep. He says I say "in my day" every other sentence.
+      In my day, people did not count my sentences.
+  sample:
+    text: |
+      LABORATORY — sample 07 (fell from the sky)
+
+      Appearance: a shiny pebble. The interns find it pretty.
+      On contact: gains level, gains rarity, loses all sense of proportion.
+      The subject does not get strong. It gets sure of itself.
+
+      Spread: very weak through the air. Very strong through forwarded messages.
+
+      Advice: tell the public nothing. They might think it is a gift.
+      Advice no. 2: do not let the professor keep it in his pocket.
+  holiday:
+    caption: '"Family holiday. Nobody funded us."'
+  studio:
+    caption: '"Live from nowhere. Twenty-sixth hour."'
+  pardon:
+    caption: '"He signed before asking what the crime was."'
+  couch:
+    caption: '"Before. They still talked."'

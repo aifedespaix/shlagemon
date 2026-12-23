@@ -3400,6 +3400,8 @@ components:
       collected: +{n} Shlagidolars added to your wallet.
       alreadyCollected: Already downloaded.
       answered: Already answered
+      bait: OPEN THE FREE ATTACHMENT
+      baitHint: Scanned by nobody.
     Messenger:
       contacts: Contacts
       group: The Counter Patriots
@@ -3452,6 +3454,7 @@ components:
         notepad: Notepad
         paint: Paint
         viewer: Image viewer
+        antivirus: Shlag Security
       trash:
         program:
           name: economic_program_v12_FINAL_really.docx
@@ -3478,6 +3481,13 @@ components:
         arrange: Arrange icons
         wallpaper: Change the wallpaper…
         villageWallpaper: Village wallpaper
+      virus:
+        title: Virus!
+        caught: You just caught something. The antivirus is on the desktop.
+        again: You already have that one. It is not getting better.
+        patriot1: 'PASS IT ON: they are hiding that it was better before.'
+        patriot2: "PASS IT ON: tonight's debate, for or for."
+        patriot3: 'PASS IT ON: your neighbour has a Shlagémon that is not from here.'
     Window:
       minimize: Minimize
       close: Close
@@ -4325,6 +4335,64 @@ components:
         settings: Settings
         raise: Turn it up
       choose: Choose the sounds
+    Antivirus:
+      title: Your computer might be protected
+      scan: Scan
+      remove: Remove everything
+      clean: Nothing to report. Surprising.
+      threats: '{n} threat found | {n} threats found'
+      removed: '{n} threat removed. Until the next one. | {n} threats removed. Until the next one.'
+      trial: Shlag Security, trial version. 3 days left since 2004.
+      lines:
+        - C:\Shlagdows\system\important_stuff…
+        - C:\Customers\Gege\tab.xlsx (file too heavy)
+        - 'C:\Customers\Gege\the_ring.txt: "sober or drunk, pick one"'
+        - C:\Balkanusse\books… access denied by a lawyer
+        - C:\Bin\onion… we saw nothing
+        - 'C:\Bin\holiday_pics.zip: DO NOT OPEN (too late?)'
+        - C:\Merdant\sample_07… why does it glow?
+        - Checking the check…
+      virus:
+        pubware:
+          name: AdsGalore.Win32
+          text: Opens windows that only want what is best for you.
+        toolbar:
+          name: ShlagSearchBar 14.0
+          text: Searches for things you never asked for, very high up on your screen.
+        patriot:
+          name: Patriot.Worm
+          text: Forwards itself to the whole address book with "PASS IT ON".
+    Malware:
+      ad: Advertisement
+      search: GO!
+      bars:
+        shlag: Search for hot Shlagémons near you
+        deals: 'Your friends liked: "cheap gold bars, no paperwork"'
+      ads:
+        visitor:
+          title: You are the 1,000,000th customer!
+          text: You won a jet ski. It is parked at a friend's.
+          cta: CLAIM MY JET SKI
+        formation:
+          title: Escape the Matrix
+          text: My free course, only 49.99. Seats limited to everyone.
+          cta: I WANT TO BE AN ALPHA
+        exclu:
+          title: The next Switch has LEAKED
+          text: Exclusive photo, blurry, from behind, in the dark.
+          cta: SEE THE PHOTO
+        family:
+          title: Feeling lonely?
+          text: A great family awaits you. It already knows your address.
+          cta: JOIN (free*)
+        pardon:
+          title: Presidential pardon in 1 click
+          text: Valid for your next crime. Instant delivery.
+          cta: PARDON ME
+        download:
+          title: Your computer is too slow
+          text: Install one more thing. That will surely help.
+          cta: SPEED UP
   lootbox:
     Gift:
       rarity:
@@ -8343,6 +8411,111 @@ data:
         music: Music makes hits harder. Everyone's.
         etron: The price goes up, the price crashes. Guess who wins.
         cybercafe: One drink, one gossip. And a two-minute hangover.
+    documents:
+      folder: Left behind by customers
+      rules:
+        text: |
+          CYBER BALKANUSSE — READ BEFORE TOUCHING
+
+          1. Whatever lies on this disk is not mine. Nothing is mine.
+          2. Do not open .exe files. Especially the free ones.
+          3. Do not click blinking windows. The little crosses are honest, though.
+          4. If you already did 2 or 3: the antivirus is on the desktop. Trial version since 2004.
+          5. The bin never empties completely. Do not ask me why.
+      technician:
+        text: |
+          Call-out no. 212.
+
+          Station 4 shows ads by itself: a customer wanted to play GTA 7.
+          Station 2 has a search bar four centimetres thick: same customer.
+          Station 6 sends flags to the whole address book: he opened the "holiday pics" from the bin.
+
+          Fix: antivirus, scan, remove. Repeat when the customer returns.
+
+          PS: I still have not been paid for no. 3.
+      ring:
+        text: |
+          Gege,
+
+          I am writing because I cannot say it at the counter.
+
+          The ring. The one everybody calls you know what. It is not broken.
+          Sober, I pick up three times more after a scrap. Three times! The cuckold's till is ringing.
+          And the other night, after your round, not a penny extra. I thought it was dead. Except my Shlagémon landed a dead-centre hit every other blow. Normal hit, killer hit, normal hit, killer hit.
+
+          You have to choose: rich or nasty. I choose depending on my thirst.
+
+          Do not show Monique.
+      ledger:
+        text: |
+          CASH BOOK (the real one)
+
+          Drinks served ............ 14,212
+          Drinks declared .......... 9
+          Watermill ................ not mine
+          Villa .................... my wife's
+          Wife ..................... ask the lawyer
+          Gold bars ................ what gold bars
+
+          To do: burn this file. (noted in 2011)
+
+          Café memo: the regulars tell their tricks when they are thirsty. Buying a round is an investment.
+      speech:
+        text: |
+          My fellow citizens,
+
+          [DELETED: "foreigners"] [REPLACED BY: "some people"]
+          [DELETED: "some people"] [REPLACED BY: a meaningful look]
+
+          I am not what they say. I have a cat.
+          [ADVISER'S NOTE: show the cat longer. Hide the attic.]
+
+          Against those who live off public money,
+          [NOTE: we cannot keep this line, judges read.]
+
+          Long live the country, long live the cat.
+      family:
+        text: |
+          THE GREAT FAMILY — house rules
+
+          Art. 1. This is not a cult. It is written here, so it is proven.
+          Art. 2. Each member gives what they want. They want everything.
+          Art. 3. The outside world is jealous. The outside world is also your mother, who called again.
+          Art. 4. There is always a culprit. If he is not here, it is him.
+          Art. 5. You may leave whenever you want. Nobody has wanted to want to yet.
+
+          (in pencil, in the margin): if anyone reads this, my bag is behind the wardrobe.
+      diary:
+        text: |
+          Thursday.
+
+          Another trainer with a shiny. It glows, he is pleased, he no longer listens.
+          I noted three things about his Shlagémon: it grows fast, it hits smaller ones, it says that is their fault.
+
+          I wrote "curious" in the notebook, then crossed it out. It is not curious.
+
+          Caillou says I should sleep. He says I say "in my day" every other sentence.
+          In my day, people did not count my sentences.
+      sample:
+        text: |
+          LABORATORY — sample 07 (fell from the sky)
+
+          Appearance: a shiny pebble. The interns find it pretty.
+          On contact: gains level, gains rarity, loses all sense of proportion.
+          The subject does not get strong. It gets sure of itself.
+
+          Spread: very weak through the air. Very strong through forwarded messages.
+
+          Advice: tell the public nothing. They might think it is a gift.
+          Advice no. 2: do not let the professor keep it in his pocket.
+      holiday:
+        caption: '"Family holiday. Nobody funded us."'
+      studio:
+        caption: '"Live from nowhere. Twenty-sixth hour."'
+      pardon:
+        caption: '"He signed before asking what the crime was."'
+      couch:
+        caption: '"Before. They still talked."'
   trainerLines:
     prof-merdant:
       start:
@@ -10780,6 +10953,20 @@ stores:
         '5':
           t: Absolutely hammered
           d: Reach the maximum drunk level.
+      virus:
+        '1':
+          t: Stay protected
+          d: Remove a virus with the antivirus.
+        '10':
+          t: Healthy carrier
+          d: Remove 10 viruses.
+      found:
+        '5':
+          t: Snoop
+          d: Open 5 files left behind by customers.
+        '14':
+          t: Open secret
+          d: Open all 14 files left behind.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!

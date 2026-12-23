@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PcMail } from '~/type/pc'
+import { usePcShell } from '~/composables/usePcShell'
 import { etronDecision } from '~/data/etronDecisions'
 
 /**
@@ -11,6 +12,7 @@ const { t } = useI18n()
 const bar = useBarStore()
 const chatTime = useChatTime()
 const market = useEtronStore()
+const shell = usePcShell()
 
 type Folder = 'inbox' | 'spam'
 const folder = ref<Folder>('inbox')
@@ -190,6 +192,17 @@ watch(openId, () => {
           <p v-for="paragraph in opened.mail.body" :key="paragraph">
             {{ t(paragraph) }}
           </p>
+        </div>
+        <div v-if="opened.mail.bait" class="flex flex-col items-start gap-1">
+          <button
+            type="button"
+            class="min-h-10 flex animate-pulse items-center gap-2 rounded-md bg-lime-400 px-3 text-sm text-black font-bold shadow motion-reduce:animate-none focus-visible:outline-2 focus-visible:outline-blue-500"
+            @click="shell.infect(opened.mail.bait)"
+          >
+            <span class="i-carbon:download" aria-hidden="true" />
+            {{ t('components.pc.Mail.bait') }}
+          </button>
+          <span class="text-[10px] text-gray-500 dark:text-gray-400">{{ t('components.pc.Mail.baitHint') }}</span>
         </div>
         <div
           v-if="opened.mail.attachment"

@@ -3407,6 +3407,8 @@ components:
       collected: +{n} Shlagidolars ajoutés à ton porte-monnaie.
       alreadyCollected: Déjà téléchargé.
       answered: Déjà répondu
+      bait: OUVRIR LA PIÈCE JOINTE GRATUITE
+      baitHint: Analysée par personne.
     Messenger:
       contacts: Contacts
       group: Les Patriotes du Comptoir
@@ -3459,6 +3461,7 @@ components:
         notepad: Bloc-notes
         paint: Paint
         viewer: Visionneuse
+        antivirus: Shlag Sécurité
       trash:
         program:
           name: programme_economique_v12_FINAL_vraiment.docx
@@ -3485,6 +3488,13 @@ components:
         arrange: Réorganiser les icônes
         wallpaper: Changer le fond d'écran…
         villageWallpaper: Fond du village
+      virus:
+        title: Virus !
+        caught: Tu viens d'attraper quelque chose. L'antivirus est sur le bureau.
+        again: Celui-là, tu l'as déjà. Ça ne s'arrange pas.
+        patriot1: "FAITES TOURNER : on vous cache que c'était mieux avant."
+        patriot2: 'FAITES TOURNER : ce soir, débat pour ou pour.'
+        patriot3: "FAITES TOURNER : votre voisin a un Shlagémon pas d'ici."
     Window:
       minimize: Réduire
       close: Fermer
@@ -4332,6 +4342,64 @@ components:
         settings: Réglages
         raise: Monter le son
       choose: Choisir les sons
+    Antivirus:
+      title: Ton ordinateur est peut-être protégé
+      scan: Analyser
+      remove: Tout supprimer
+      clean: Rien à signaler. Étonnant.
+      threats: '{n} menace trouvée | {n} menaces trouvées'
+      removed: "{n} menace supprimée. Jusqu'à la prochaine. | {n} menaces supprimées. Jusqu'à la prochaine."
+      trial: Shlag Sécurité, version d'essai. Il reste 3 jours depuis 2004.
+      lines:
+        - C:\Shlagdows\systeme\trucs_importants…
+        - C:\Clients\Gege\ardoise.xlsx (fichier trop lourd)
+        - 'C:\Clients\Gege\la_bague.txt : « à jeun ou bourré, faut choisir »'
+        - C:\Balkanusse\compta… accès refusé par un avocat
+        - C:\Corbeille\oignon… on n'a rien vu
+        - 'C:\Corbeille\photos_vacances.zip : NE PAS OUVRIR (trop tard ?)'
+        - C:\Merdant\echantillon_07… pourquoi ça brille ?
+        - Vérification de la vérification…
+      virus:
+        pubware:
+          name: PubAGogo.Win32
+          text: Ouvre des fenêtres qui te veulent du bien.
+        toolbar:
+          name: BarreDeRechercheShlag 14.0
+          text: Cherche des choses que tu n'as pas demandées, très haut sur ton écran.
+        patriot:
+          name: Ver.Patriote
+          text: Se transfère tout seul à tout le carnet d'adresses avec « FAITES TOURNER ».
+    Malware:
+      ad: Publicité
+      search: GO !
+      bars:
+        shlag: Rechercher des Shlagémons chauds près de chez vous
+        deals: 'Vos amis ont aimé : « lingots pas chers sans papiers »'
+      ads:
+        visitor:
+          title: Vous êtes le 1 000 000e client !
+          text: Vous avez gagné un jet ski. Il est rangé chez un ami.
+          cta: RÉCUPÉRER MON JET SKI
+        formation:
+          title: Sors de la Matrice
+          text: Ma formation gratuite à 49,99. Places limitées à tout le monde.
+          cta: JE VEUX ÊTRE UN ALPHA
+        exclu:
+          title: La prochaine Switch a FUITÉ
+          text: Photo exclusive, floue, de dos, dans le noir.
+          cta: VOIR LA PHOTO
+        family:
+          title: Tu te sens seul ?
+          text: Une grande famille t'attend. Elle connaît déjà ton adresse.
+          cta: REJOINDRE (gratuit*)
+        pardon:
+          title: Grâce présidentielle en 1 clic
+          text: Valable pour ton prochain crime. Livraison immédiate.
+          cta: GRACIEZ-MOI
+        download:
+          title: Ton ordinateur est trop lent
+          text: Installe quelque chose de plus. Ça l'aidera sûrement.
+          cta: ACCÉLÉRER
   lootbox:
     Gift:
       rarity:
@@ -8343,6 +8411,111 @@ data:
         music: La musique fait taper plus fort. Tout le monde.
         etron: Le cours monte, le cours s'effondre. Devine qui gagne.
         cybercafe: Un verre, un ragot. Et une gueule de bois de deux minutes.
+    documents:
+      folder: Oubliés par les clients
+      rules:
+        text: |
+          CYBER BALKANUSSE — À LIRE AVANT DE TOUCHER
+
+          1. Ce qui traîne sur le disque n'est pas à moi. Rien n'est à moi.
+          2. On n'ouvre pas les fichiers en .exe. Surtout ceux qui sont gratuits.
+          3. On ne clique pas sur les fenêtres qui clignotent. Les petites croix, elles, sont honnêtes.
+          4. Si tu as déjà fait 2 ou 3 : l'antivirus est sur le bureau. Version d'essai depuis 2004.
+          5. La corbeille ne se vide pas entièrement. Ne me demande pas pourquoi.
+      technician:
+        text: |
+          Intervention n° 212.
+
+          Le poste 4 affiche des pubs tout seul : un client a voulu jouer à GTA 7.
+          Le poste 2 a une barre de recherche de quatre centimètres : le même client.
+          Le poste 6 envoie des drapeaux à tout le carnet d'adresses : il a ouvert les « photos de vacances » de la corbeille.
+
+          Solution : antivirus, analyser, supprimer. Recommencer quand le client revient.
+
+          PS : on ne m'a toujours pas payé la n° 3.
+      ring:
+        text: |
+          Gégé,
+
+          je te l'écris parce que je peux pas te le dire au comptoir.
+
+          La bague. Celle que tout le monde appelle comme tu sais. Elle est pas cassée.
+          À jeun, je ramasse trois fois plus après les bagarres. Trois fois ! Le cocu a la caisse qui sonne.
+          Et l'autre soir, après ta tournée, plus un rond de bonus. J'ai cru qu'elle était morte. Sauf que mon Shlagémon mettait un coup en plein dans le mille une fois sur deux. Un coup normal, un coup qui tue, un coup normal, un coup qui tue.
+
+          Faut choisir : riche ou méchant. Je choisis selon la soif.
+
+          Ne montre pas ça à Monique.
+      ledger:
+        text: |
+          LIVRE DE CAISSE (le vrai)
+
+          Verres servis ............ 14 212
+          Verres déclarés .......... 9
+          Moulin ................... pas à moi
+          Villa .................... à ma femme
+          Femme .................... demander à l'avocat
+          Lingots .................. quels lingots
+
+          À faire : brûler ce fichier. (noté en 2011)
+
+          Mémo cyber : les habitués racontent leurs combines quand ils ont soif. Payer une tournée, c'est un investissement.
+      speech:
+        text: |
+          Mes chers compatriotes,
+
+          [SUPPRIMÉ : « les étrangers »] [REMPLACÉ PAR : « certains »]
+          [SUPPRIMÉ : « certains »] [REMPLACÉ PAR : un regard appuyé]
+
+          Je ne suis pas ce qu'on dit. J'ai un chat.
+          [NOTE DU CONSEILLER : montrer le chat plus longtemps. Cacher le grenier.]
+
+          Contre ceux qui profitent de l'argent public,
+          [NOTE : on ne peut pas garder cette phrase, les juges lisent.]
+
+          Vive le pays, vive le chat.
+      family:
+        text: |
+          LA GRANDE FAMILLE — règlement intérieur
+
+          Art. 1. Ce n'est pas une secte. C'est écrit ici, donc c'est prouvé.
+          Art. 2. Chaque membre donne ce qu'il veut. Il veut tout.
+          Art. 3. Le monde extérieur est jaloux. Le monde extérieur est aussi votre mère, qui a encore appelé.
+          Art. 4. Il y a toujours un coupable. S'il n'est pas là, c'est lui.
+          Art. 5. On peut partir quand on veut. Personne n'a encore voulu vouloir.
+
+          (au crayon, dans la marge) : si quelqu'un lit ça, mon sac est derrière l'armoire.
+      diary:
+        text: |
+          Jeudi.
+
+          Encore un dresseur avec un chromatique. Il brille, il est content, il n'écoute plus.
+          J'ai noté trois choses chez son Shlagémon : il monte vite, il tape les plus petits, il dit que c'est leur faute.
+
+          J'ai écrit « curieux » dans le carnet, puis j'ai barré. C'est pas curieux.
+
+          Caillou dit que je devrais dormir. Il dit que je répète « de mon temps » toutes les deux phrases.
+          De mon temps, les gens ne comptaient pas mes phrases.
+      sample:
+        text: |
+          LABORATOIRE — échantillon 07 (tombé du ciel)
+
+          Aspect : un caillou qui brille. Les stagiaires le trouvent beau.
+          Au contact : gain de niveau, gain de rareté, perte du sens de la mesure.
+          Le sujet ne devient pas fort. Il devient sûr de lui.
+
+          Propagation : très faible par l'air. Très forte par les messages transférés.
+
+          Recommandation : ne rien dire au public. Il pourrait croire que c'est un cadeau.
+          Recommandation n° 2 : ne pas laisser le professeur le garder dans sa poche.
+      holiday:
+        caption: « Vacances en famille. Personne ne nous a financés. »
+      studio:
+        caption: « En direct de rien du tout. Vingt-sixième heure. »
+      pardon:
+        caption: « Il a signé avant de demander le crime. »
+      couch:
+        caption: « Avant. Ils se parlaient encore. »
   trainerLines:
     prof-merdant:
       start:
@@ -10780,6 +10953,20 @@ stores:
         '5':
           t: Complètement torché
           d: Atteindre le niveau d’ivresse maximal.
+      virus:
+        '1':
+          t: Sortez couvert
+          d: Supprimer un virus avec l’antivirus.
+        '10':
+          t: Porteur sain
+          d: Supprimer 10 virus.
+      found:
+        '5':
+          t: Fouineur
+          d: Ouvrir 5 fichiers oubliés par les clients.
+        '14':
+          t: Secret de polichinelle
+          d: Ouvrir les 14 fichiers oubliés.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !
