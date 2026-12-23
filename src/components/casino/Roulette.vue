@@ -203,10 +203,10 @@ function numCls(n: string) {
 </script>
 
 <template>
-  <div class="grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[18rem_1fr]">
+  <div class="roulette grid grid-cols-[minmax(0,1fr)] gap-3" lg="grid-cols-[18rem_1fr]">
     <!-- La roue -->
-    <div class="grid grid-cols-[5.5rem_1fr] min-w-0 items-center gap-x-3 gap-y-1 rounded-2xl bg-emerald-900 p-2 text-amber-100" lg="flex flex-col p-3 gap-2">
-      <svg viewBox="-100 -100 200 200" class="row-span-2 w-22 lg:max-w-72 lg:w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
+    <div class="head grid grid-cols-[5.5rem_1fr] min-w-0 items-center gap-x-3 gap-y-1 rounded-2xl bg-emerald-900 p-2 text-amber-100" lg="flex flex-col p-3 gap-2">
+      <svg viewBox="-100 -100 200 200" class="wheel row-span-2 w-22 lg:max-w-72 lg:w-full" role="img" :aria-label="t('components.casino.Roulette.wheelAria')">
         <circle r="98" fill="#3a2a1a" />
         <circle r="94" fill="#7f1d1d" />
         <g ref="wheel" style="transform-origin: 0 0">
@@ -269,8 +269,8 @@ function numCls(n: string) {
     <div class="min-w-0 flex flex-col gap-2">
       <div class="overflow-x-auto rounded-2xl bg-emerald-800 p-2">
         <div class="flex flex-col gap-1 text-white" lg="min-w-[34rem]">
-          <div class="flex flex-col gap-1">
-            <div class="flex gap-1">
+          <div class="numbers flex gap-1">
+            <div class="zeros flex flex-col gap-1">
               <button
                 type="button"
                 class="cell flex-1 bg-emerald-700 lg:w-11 lg:flex-none"
@@ -347,7 +347,7 @@ function numCls(n: string) {
             v-for="c in ROULETTE_CHIPS"
             :key="c"
             type="button"
-            class="min-h-10 min-w-10 border-2 rounded-full px-2 text-sm font-bold transition lg:min-h-11 lg:min-w-11 focus-visible:outline-2 focus-visible:outline-amber-500"
+            class="min-h-10 min-w-10 border-2 rounded-full px-2 text-sm font-bold transition lg:min-h-11 lg:min-w-11 max-sm:min-h-9 max-sm:min-w-9 focus-visible:outline-2 focus-visible:outline-amber-500"
             :class="chip === c ? 'border-amber-500 bg-emerald-800 text-amber-100' : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-800'"
             :aria-pressed="chip === c"
             @click="chip = c"
@@ -360,13 +360,16 @@ function numCls(n: string) {
             {{ t('components.casino.Roulette.spin', { n: bet }) }}
           </UiButton>
           <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="undo">
-            {{ t('components.casino.Roulette.undo') }}
+            <span class="i-mdi:undo h-5 w-5 sm:hidden" aria-hidden="true" />
+            <span class="max-sm:sr-only">{{ t('components.casino.Roulette.undo') }}</span>
           </UiButton>
           <UiButton size="sm" variant="outline" :disabled="spinning || !history.length" @click="clear">
-            {{ t('components.casino.Roulette.clear') }}
+            <span class="i-mdi:delete-outline h-5 w-5 sm:hidden" aria-hidden="true" />
+            <span class="max-sm:sr-only">{{ t('components.casino.Roulette.clear') }}</span>
           </UiButton>
           <UiButton size="sm" variant="outline" :disabled="spinning || !Object.keys(lastBets).length" @click="again">
-            {{ t('components.casino.Roulette.again') }}
+            <span class="i-mdi:repeat h-5 w-5 sm:hidden" aria-hidden="true" />
+            <span class="max-sm:sr-only">{{ t('components.casino.Roulette.again') }}</span>
           </UiButton>
           <span class="ml-auto text-xs text-gray-600 dark:text-gray-300">
             {{ t('components.casino.Roulette.limit', { bet, max: ROULETTE_MAX_ROUND }) }}
@@ -379,7 +382,7 @@ function numCls(n: string) {
         </UiButton>
       </p>
       <details class="text-xs text-gray-600 dark:text-gray-300">
-        <summary class="min-h-11 flex cursor-pointer items-center">
+        <summary class="min-h-11 flex cursor-pointer items-center max-sm:min-h-7">
           {{ t('components.casino.Roulette.oddsTitle') }}
         </summary>
         <ul class="list-disc pl-5">
@@ -429,11 +432,23 @@ function numCls(n: string) {
     font-size: 0.8rem;
   }
 }
-/* Téléphone : 1 à 36 dans l'ordre, neuf par ligne. PC : le tapis, en colonnes de trois. */
+/* Téléphone : 0 et 00 à gauche, 1 à 36 dans l'ordre, neuf par ligne. PC : le tapis, en colonnes de trois. */
+@media (max-width: 1023px) {
+  .zeros {
+    width: 1.75rem;
+    flex: none;
+  }
+}
 .nums {
   grid-template-columns: repeat(9, minmax(0, 1fr));
 }
 @media (min-width: 1024px) {
+  .numbers {
+    flex-direction: column;
+  }
+  .zeros {
+    flex-direction: row;
+  }
   .nums {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -461,5 +476,28 @@ function numCls(n: string) {
   font-style: normal;
   line-height: 1.1rem;
   text-align: center;
+}
+@media (max-width: 639px) and (max-height: 800px) {
+  .roulette {
+    gap: 0.4rem;
+  }
+  .head {
+    grid-template-columns: 3.6rem 1fr;
+    padding: 0.3rem 0.5rem;
+  }
+  .wheel {
+    width: 3.6rem;
+  }
+  .head :deep(p),
+  .head p {
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+  .head [role='status'] {
+    min-height: 0;
+  }
+  .cell {
+    min-height: 1.62rem;
+  }
 }
 </style>

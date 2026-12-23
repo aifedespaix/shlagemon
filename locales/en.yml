@@ -1503,6 +1503,7 @@ components:
         priceAsc: Price, low to high
         priceDesc: Price, high to low
         name: Name
+      hideLowerShort: Hide lower
     Village:
       exit: Leave the village
       back: Back to {zone}
@@ -2570,7 +2571,7 @@ components:
     ListGeneric:
       allFinished: Everything is finished. Nothing left to work on here.
       noneFinished: Nothing finished yet. Swipe a card right to put one away.
-      favOnly: 'Favorites only ({n})'
+      favOnly: Favorites only ({n})
       noFavorite: No favorite here.
       showAll: Show all
       search: Search
