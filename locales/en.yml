@@ -5533,18 +5533,11 @@ components:
       title: Displayed title
       noTitle: No title
       main: Main quest
-      followed: Side quests
-      followHint: Three at most. Pick them in the lists below.
-      follow: Follow
-      unfollow: Unfollow
-      books: Zone logbooks ({done}/{total})
-      discoveries: Discoveries ({done}/{total})
       path: The whole path
       stamps:
         species: Every species ({n}/{total})
         king: Beat the king
         rarity: One species from the zone at rarity 100
-      headline: Front page
       arc:
         title: Ondéjeune, "Breakfast"
         caillou: Believe Caillou
@@ -5557,11 +5550,17 @@ components:
       details: Details
       openPanel: See all quests
       flag: Current quest
-      discoveriesHere: '{n} discoveries to make here'
-      series: Series ({done}/{total})
       side: Side quests
       questsHere: '{n} quests to do here'
       owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
+      choose: Choose a quest
+      doneList: Done ({n})
+      backToOpen: Back to quests
+      short:
+        main: Main
+        arc: Ondéjeune
+        books: Logbooks
+        discoveries: Discoveries
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9300,39 +9299,51 @@ data:
       rest:
         title: Let a Shlagémon sleep at the inn
         react: "Ondéjeune: 'It snores. Seriously. Breakfast not included.'"
+        hint: 'Au Veau Couché (Acorn Calves village): drop off a Shlagémon.'
       emmosuce:
         title: Donate an item to Émmosüce
         react: One more box in the queue. Nobody checks what's inside.
+        hint: 'The Émmosüce building of a village: give an item.'
       pcgame:
         title: Win a cybercafé game
         react: The owner writes your score on a betting slip.
+        hint: Any village cybercafé › a desktop game (Minesweeper, Sudoku…).
       mail:
         title: Read a mail at the cybercafé
         react: You won €4,000,000. Just send €50 in fees.
+        hint: Any village cybercafé › Shlagmail.
       reply:
         title: Answer on Shlag Messenger
         react: Seen at 2:02 pm. There will be no follow-up.
+        hint: 'Any village cybercafé › Shlag Messenger: answer a contact.'
       couch:
         title: Put a Shlagémon on Caillou's couch
         react: "Caillou: 'If it sheds, I'm keeping the hair.'"
+        hint: "Caillou's place, in a village: seat a Shlagémon."
       minigame:
         title: Win a village minigame
         react: The whole village cheers. All three of them.
+        hint: A village mini-game (not the PC games).
       casino:
         title: Place a bet at the casino
         react: "Balkanusse: 'This casino isn't mine. Thanks for visiting my place.'"
+        hint: 'Casino: bet at any table.'
       egg:
         title: Hatch an egg
         react: It's a Shlagémon. The paternity test is pending.
+        hint: 'Henhouse: incubate an egg and hatch it.'
       multiexp:
         title: Plug a Shlagémon into the Multi-EXP
         react: "Merdant: 'Learns without doing anything. Like an heir.'"
+        hint: 'Shlagédex › Multi-EXP: pick a receiver.'
       expedition:
         title: Send an expedition from the laboratory
         react: They came back with a pebble and an expense claim.
+        hint: Laboratory › Expeditions.
       etrc:
         title: Buy some ETRC on the market
         react: "Étron Muscle: 'It's going to Mars. Next year.'"
+        hint: 'Any village cybercafé › Étron Coin: buy a share.'
     unes:
       plaine-kekette: "Plains king denies defeat: 'I was on my lunch break'"
       bois-de-bouffon: 'Jester Woods: king sues his own bell'
@@ -9384,18 +9395,23 @@ data:
         '1':
           title: Take back the Jesters' Wood
           line: "'The coach who replaced me sells shouting courses. Go shut him up. For free, that's what will hurt.'"
+          hint: "Jesters' Wood: win fights, then challenge the king."
         '2':
           title: Finish a session on my couch
           line: "'The couch shapes young minds. There is also a March pizza under it. Lifelong learning.'"
+          hint: "A village with Caillou's place: seat a Shlagémon and wait for the end."
         '3':
           title: Hatch an egg
           line: "'I want to see something born without hair. It restores my faith in nature.'"
+          hint: 'Henhouse: put an egg in the incubator and hatch it.'
         '4':
           title: Win 5 village mini-games
           line: "'Win five times. Then I tell everyone I taught you.'"
+          hint: A village mini-game (not the PC games).
         '5':
           title: Ten couch sessions
           line: "'Ten. The couch has your shape now. Legally, you are a cushion.'"
+          hint: "Caillou's couch: 10 finished sessions in total."
     balkanusse:
       title: Nothing is mine
       reward: Balkanusse makes you a front name. An honour and a hazard.
@@ -9404,18 +9420,23 @@ data:
         '1':
           title: Wager 1,000 chips
           line: "'This casino is not mine. But do me a favour and lose in it.'"
+          hint: 'Casino: your total wagers across all tables.'
         '2':
           title: Donate 10 items
           line: "'Give to the poor. Get a receipt. The receipt is the point.'"
+          hint: 'Émmosüce: give items from your bag.'
         '3':
           title: Play a hand of blackjack
           line: "'Sit at the blackjack table. Win or lose, I don't care: the bank is my wife.'"
+          hint: 'Casino › Blackjack: play one hand to the end.'
         '4':
           title: Leave the poker table with a profit
           line: "'Walk away with more than your buy-in. Then tell the judge you are very ill. Works, I tried the fresh air.'"
+          hint: 'Casino › Poker: leave with more than your buy-in.'
         '5':
           title: Wager 25,000 chips
           line: "'Now you gamble like an elected official. With money, not necessarily yours.'"
+          hint: 'Casino: your total wagers across all tables.'
     filou:
       title: A very real job
       reward: Filou signs you a work certificate. The first one he has not backdated.
@@ -9424,18 +9445,23 @@ data:
         '1':
           title: Plug in the Multi-EXP
           line: "'XP without fighting! Scandalous. Plug one in so I can see.'"
+          hint: "Shlagédex › Multi-EXP: pick at least one receiver (after Paume Village's arena)."
         '2':
           title: Reply 3 times on Shlag Messenger
           line: "'Answer my voters. I can't, I am being fitted for a suit.'"
+          hint: 'Any village cybercafé › Shlag Messenger: answer a contact.'
         '3':
           title: Install an implant
           line: "'A chip that works for you. Declare it as a parliamentary assistant.'"
+          hint: 'Factory: install an implant on a Shlagémon.'
         '4':
           title: Send an expedition
           line: "'Send them far away. Absence bills very well.'"
+          hint: Laboratory › Expeditions.
         '5':
           title: Reach 50 implants
           line: "'Fifty jobs created. Nobody hired. That is my manifesto.'"
+          hint: 'Factory: 50 implants in total.'
     dugenou:
       title: Logistics
       reward: Dugenou and Sons send your bonus. By parcel, no sender, postage due.
@@ -9444,18 +9470,23 @@ data:
         '1':
           title: Read 3 mails
           line: "'Dear associate, please read this. Then forget it. Forgetting is our core business.'"
+          hint: 'Any village cybercafé › Shlagmail: open mails.'
         '2':
           title: Open an attachment
           line: "'The attachment is perfectly safe. It was signed by someone who no longer exists.'"
+          hint: 'Any village cybercafé › Shlagmail: claim the attachment of a mail that has one.'
         '3':
           title: Send 3 expeditions
           line: "'Ships leave empty and come back full. No, do not ask.'"
+          hint: Laboratory › Expeditions.
         '4':
-          title: Make a deal on Slip Road
+          title: Make a deal on Slip Road (Oignon app)
           line: "'You found Slip Road. We are not on it. We are its top seller.'"
+          hint: Slip Road lives in the Oignon app. At the Clito Land cybercafé, open the trash, launch “oignon-portable.exe”, then make a trade in Oignon.
         '5':
           title: Clear 10 waves at the lab
           line: "'The competition is trying to source from us. Defend the family heritage.'"
+          hint: 'Laboratory: clear waves in the space fight.'
     volore:
       title: As seen on TV
       reward: Volloré runs a very kind report about you. Nobody asked you.
@@ -9464,18 +9495,23 @@ data:
         '1':
           title: Like 5 touits
           line: "'Like things. Liking is already voting like me.'"
+          hint: 'Any village cybercafé › Touitère: the heart under a touit.'
         '2':
           title: Read 10 mails
           line: "'Read everything. Then I buy your inbox and read it too.'"
+          hint: 'Any village cybercafé › Shlagmail: 10 mails opened in total.'
         '3':
           title: Listen to 5 tracks
           line: "'Five tracks. All mine, including the silence in between.'"
+          hint: 'Any village cybercafé › Splotireichy: listen to different tracks.'
         '4':
           title: Create a playlist
           line: "'An editorial line! I'm buying it. You may stay, as an intern.'"
+          hint: 'Any village cybercafé › Splotireichy: create a playlist.'
         '5':
           title: Reply 10 times
           line: "'Ten replies and no right of reply. You are ready for journalism.'"
+          hint: 'Any village cybercafé › Shlag Messenger: 10 replies in total.'
     etron:
       title: Bound for Mars
       reward: Étron Muscle books you a seat to Mars. Leaving next year, like every year.
@@ -9484,18 +9520,23 @@ data:
         '1':
           title: Buy ETRC
           line: "'Buy. I post, it goes up. I post again, it goes down. Science.'"
+          hint: 'Any village cybercafé › Étron Coin: buy ETRC shares.'
         '2':
           title: Open 5 loot boxes
           line: "'Paid randomness: the only product I ship on time.'"
+          hint: Open loot boxes from your inventory.
         '3':
           title: Sell ETRC at a profit
           line: "'You made money off me. My lawyers call that harassment.'"
+          hint: 'Any village cybercafé › Étron Coin: sell for more than you paid.'
         '4':
           title: Sell ETRC at a loss
           line: "'Now you're part of the community. Welcome, true believer.'"
+          hint: 'Any village cybercafé › Étron Coin: sell for less than you paid.'
         '5':
           title: Hold 100 ETRC
           line: "'A hundred shares. You get a vote: you vote for me.'"
+          hint: 'Any village cybercafé › Étron Coin: hold 100 shares at once.'
     bureau:
       title: The Sunday technician
       reward: Merdant hands you the keys to his PC. He forgot he has no PC.
@@ -9504,21 +9545,31 @@ data:
         '1':
           title: Write a note on the PC
           line: "'Write down my next idea. I haven't had it. Leave room.'"
+          hint: 'Any village cybercafé › Notepad: write, then save.'
         '2':
           title: Create a folder
           line: "'Call it Serious Research. No one will ever open it.'"
+          hint: 'Any village cybercafé › Explorer, or right-click (long press) the desktop: New › Folder.'
         '3':
           title: Draw something in Paint
           line: "'Draw me a Shlagémon. Not that one. The other one, with the problems.'"
+          hint: 'Any village cybercafé › Paint: draw, then save.'
         '4':
           title: Change the wallpaper
           line: "'Put a holiday photo. Anyone's holiday.'"
+          hint: 'Any village cybercafé › Right-click (long press) a picture: Set as wallpaper.'
         '5':
+          title: Delete a file
+          line: "'Throw something away. Anything. A colleague's idea, say.'"
+          hint: 'Any village cybercafé › On the desktop, right-click (long press): New › Text document. Then right-click that file: Move to trash.'
+        '6':
           title: Empty the bin
           line: "'My thesis was in there. Fine. It belonged there.'"
-        '6':
+          hint: 'Any village cybercafé › Trash: Empty the trash. Only your files leave, you need at least one.'
+        '7':
           title: Keep 5 notes
           line: "'Five notes. More than I ever published.'"
+          hint: 'Any village cybercafé › Notepad: keep 5 text documents.'
     borne:
       title: The score is the manifesto
       reward: Bavardella offers you a spot in the video. From behind, out of focus.
@@ -9527,24 +9578,31 @@ data:
         '1':
           title: Win at Minesweeper
           line: "'Minesweeper. I know it: you avoid topics that blow up.'"
+          hint: Any village cybercafé › Minesweeper.
         '2':
           title: Win at Ricochet
           line: "'Like my debate answers: it leaves, it comes back, it hits nothing.'"
+          hint: Any village cybercafé › Ricochet Robots.
         '3':
           title: Win at Lights Out
           line: "'Turn all the lights off. My energy policy, costed at last.'"
+          hint: Any village cybercafé › Lights Out.
         '4':
           title: Win at Sokoban
           line: "'Pushing crates. A real job. I respect it, from afar, on camera.'"
+          hint: Any village cybercafé › Sokoban.
         '5':
           title: Win at Sudoku
           line: "'A different number in every box. Far too diverse, nice score though.'"
+          hint: Any village cybercafé › Sudoku.
         '6':
           title: Solve a chess puzzle
           line: "'Mate in two. Same for me: two sentences and I've got nothing left.'"
+          hint: Any village cybercafé › Mate in N.
         '7':
           title: Finish a picross
           line: "'Filled squares that end up making a picture. Like my cue cards.'"
+          hint: Any village cybercafé › Picross.
     rois:
       title: The kings' tour
       reward: The kings send Merdant a group invoice. He files it in the bin. You are officially unbearable.
@@ -9553,18 +9611,23 @@ data:
         '1':
           title: Beat 5 zone kings
           line: "'Five kings. In a democracy we call that a crisis.'"
+          hint: Win fights in a zone, then challenge its king.
         '2':
           title: Beat 10 zone kings
           line: "'Ten. The survivors formed a union. They are all general secretary.'"
+          hint: Win fights in a zone, then challenge its king.
         '3':
           title: Hold all 4 arena badges
           line: "'Four badges. Sew them somewhere nobody will look.'"
+          hint: The arenas of the level 20, 40, 60 and 80 villages.
         '4':
           title: Beat all 20 kings
           line: "'None left. They are making more. Kings are like that.'"
+          hint: Each of the 20 wild zones has a king.
         '5':
           title: Win an arena Challenge
           line: "'You went back. Voluntarily. I should study you.'"
+          hint: In an arena you have won, start its Challenge.
     tourisme:
       title: Social tourism
       reward: Ondéjeune hands you a village guide. Every page is about her beds.
@@ -9573,21 +9636,27 @@ data:
         '1':
           title: Win mini-games in 3 villages
           line: "'Go see the other villages. Come back and tell me if they have croissants.'"
+          hint: Village mini-game, in 3 different villages.
         '2':
           title: Finish a dojo training
           line: "'The dojo. People who sweat on purpose. Wild.'"
+          hint: 'Dojo: start a training and collect it when done.'
         '3':
           title: Collect a breeding egg
           line: "'Collect the egg. If there's an omelette, I'm coming.'"
+          hint: 'Breeding (Cassos-Land): collect the egg when ready.'
         '4':
           title: A full night at the inn
           line: "'A whole night. All of it. No waking up. Yeah, I know, wild idea.'"
+          hint: 'Au Veau Couché: let it sleep all the way.'
         '5':
           title: Exhaust a Shlagémon
           line: "'Wear one out and bring it back. I need the work.'"
+          hint: Fight with one Shlagémon until 100% fatigue.
         '6':
           title: Win mini-games in 7 villages
           line: "'Seven villages. You've got more stamps than I've got guests.'"
+          hint: Village mini-game, in 7 different villages.
     ondejeune:
       title: Breakfast
       reward: Ondéjeune still owes you breakfast. Now in writing.

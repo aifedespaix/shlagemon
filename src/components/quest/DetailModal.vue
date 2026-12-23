@@ -34,15 +34,6 @@ const arcShown = computed(() => arcSteps
   .map((id, i) => ({ id, n: i + 1 }))
   .filter(s => s.n <= quests.arcStep.value + 1))
 
-/** Identifiant que « Suivre » épingle (les secondaires seulement). */
-const followId = computed(() => {
-  if (bookZone.value && quests.stampsOf(bookZone.value).some(s => !s.done))
-    return detail.id
-  return discovery.value && !store.done[discovery.value.id]
-    ? discovery.value.id
-    : null
-})
-
 const title = computed(() => {
   if (chapter.value)
     return t(`data.quests.chapter.${chapter.value.id}.title`)
@@ -151,6 +142,7 @@ function openPanel() {
         </p>
         <QuestStep
           :label="title"
+          :hint="t(`data.quests.discovery.${discoveryKey}.hint`)"
           :done="!!store.done[discovery.id]"
           current
           :reward="quests.rewardOf(discovery.id)"
@@ -170,6 +162,8 @@ function openPanel() {
           v-for="d in placeList"
           :key="d.id"
           :label="t(`data.quests.discovery.${d.id.split(':')[1]}.title`)"
+          :hint="t(`data.quests.discovery.${d.id.split(':')[1]}.hint`)"
+          :current="!store.done[d.id]"
           :done="!!store.done[d.id]"
           :reward="quests.rewardOf(d.id)"
           :claimable="claimable.has(d.id)"
@@ -203,9 +197,6 @@ function openPanel() {
     </div>
     <template #footer>
       <div class="flex justify-end gap-2">
-        <UiButton v-if="followId" variant="tonal" size="sm" @click="store.toggleFollow(followId!)">
-          {{ t(`${k}.${store.followed.includes(followId) ? 'unfollow' : 'follow'}`) }}
-        </UiButton>
         <UiButton variant="tonal" size="sm" @click="openPanel">
           {{ t(`${k}.openPanel`) }}
         </UiButton>

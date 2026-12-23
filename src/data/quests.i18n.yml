@@ -1,7 +1,7 @@
 fr:
   step:
     king: 'Battre le roi : {zone}'
-    visit: 'Aller à {zone}'
+    visit: Aller à {zone}
     arena20: 'Gagner le badge : capture jusqu''au niveau 39'
     arena40: 'Gagner le badge : niveau 59 et Multi-EXP'
     arena60: 'Gagner le badge : capture jusqu''au niveau 79'
@@ -18,28 +18,28 @@ fr:
   chapter:
     gland:
       title: Le gland ne tombe jamais loin
-      note: "Ta mission : bats le roi. Lequel ? C'était noté. Sur un sandwich. Très bon, le sandwich."
+      note: 'Ta mission : bats le roi. Lequel ? C''était noté. Sur un sandwich. Très bon, le sandwich.'
     couillasses:
       title: Avoir les Couillasses
-      note: "J'ai écrit la suite sur ma blouse. La blouse est au sale. Disons : un badge, ça fait sérieux."
+      note: 'J''ai écrit la suite sur ma blouse. La blouse est au sale. Disons : un badge, ça fait sérieux.'
     ruisselle:
       title: Ça ruisselle à Paumé du cul
-      note: 'Bon élève. Il me reste une tache de café à la place de ton objectif. Vise le badge, au hasard.'
+      note: Bon élève. Il me reste une tache de café à la place de ton objectif. Vise le badge, au hasard.
     maree:
       title: La mer monte, la fiente aussi
       note: 'Page trouée. Je lis : « … roi … fiente … ne pas respirer ». Ça me paraît clair.'
     reproduction:
       title: Reproduction assistée (sur fonds publics)
-      note: 'Fais des petits. Enfin, eux. Les subventions sont déjà dépensées, donc dépêche-toi.'
+      note: Fais des petits. Enfin, eux. Les subventions sont déjà dépensées, donc dépêche-toi.
     mur:
       title: Le Grand Mur, facture jointe
-      note: "Avance. On n'arrête pas les gens avec un mur. On les facture. C'est pas moi qui dis ça. Enfin si."
+      note: Avance. On n'arrête pas les gens avec un mur. On les facture. C'est pas moi qui dis ça. Enfin si.
     dernier-verre:
       title: Le Dernier Verre et les pièces détachées
-      note: "Ils me regardent bizarrement au bar. « Eux ». Peu importe. Continue jusqu'au cratère."
+      note: Ils me regardent bizarrement au bar. « Eux ». Peu importe. Continue jusqu'au cratère.
     six-cases:
       title: Six cases vides et un prof qui a faim
-      note: "Il manque des Shlagémons. Il manque aussi mon déjeuner. L'un des deux est ton problème."
+      note: Il manque des Shlagémons. Il manque aussi mon déjeuner. L'un des deux est ton problème.
     fache:
       title: Ça pue le facho dans l'espace
       note: Je ne suis pas facho. JE NE SUIS PAS FACHO. Bon. Ramène-moi du solide.
@@ -47,59 +47,71 @@ fr:
     rest:
       title: Faire dormir un Shlagémon à l'auberge
       react: 'Ondéjeune : « Il ronfle. Grave. Le petit déj est pas compris. »'
+      hint: 'Au Veau Couché (Veaux du Gland) : dépose un Shlagémon.'
     emmosuce:
       title: Donner un objet à Émmosüce
-      react: "Un carton de plus dans la file. Personne ne vérifie ce qu'il y a dedans."
+      react: Un carton de plus dans la file. Personne ne vérifie ce qu'il y a dedans.
+      hint: 'Bâtiment Émmosüce d''un village : donne un objet.'
     pcgame:
       title: Gagner à un jeu du cybercafé
       react: Le patron note ton score sur un ticket de PMU.
+      hint: Cybercafé d’un village › un jeu du bureau (démineur, sudoku…).
     mail:
       title: Lire un mail au cybercafé
       react: Tu as gagné 4 000 000 €. Envoie juste 50 € de frais.
+      hint: Cybercafé d’un village › Shlagmail.
     reply:
       title: Répondre sur Shlag Messenger
-      react: "Vu à 14 h 02. Il n'y aura pas de suite."
+      react: Vu à 14 h 02. Il n'y aura pas de suite.
+      hint: 'Cybercafé d’un village › Shlag Messenger : réponds à un contact.'
     couch:
       title: Poser un Shlagémon sur le canapé de Caillou
-      react: "Caillou : « S'il perd des poils, je les garde. »"
+      react: 'Caillou : « S''il perd des poils, je les garde. »'
+      hint: '« Chez Caillou », dans un village : pose un Shlagémon.'
     minigame:
       title: Gagner un mini-jeu de village
       react: Le village entier applaudit. Ils sont trois.
+      hint: Mini-jeu d'un village (pas les jeux du PC).
     casino:
       title: Miser au casino
-      react: "Balkanusse : « Ce casino n'est pas à moi. Merci de ta visite chez moi. »"
+      react: 'Balkanusse : « Ce casino n''est pas à moi. Merci de ta visite chez moi. »'
+      hint: 'Casino : mise à n''importe quelle table.'
     egg:
       title: Faire éclore un œuf
-      react: "C'est un Shlagémon. Les analyses du père sont en cours."
+      react: C'est un Shlagémon. Les analyses du père sont en cours.
+      hint: 'Poulailler : incube un œuf puis fais-le éclore.'
     multiexp:
       title: Brancher un Shlagémon au Multi-EXP
       react: 'Merdant : « Il apprend sans rien faire. Comme un héritier. »'
+      hint: 'Shlagédex › Multi-EXP : choisis un receveur.'
     expedition:
       title: Envoyer une expédition au laboratoire
       react: Ils sont revenus avec un caillou et une note de frais.
+      hint: Laboratoire › Expéditions.
     etrc:
       title: Acheter de l'ETRC à la bourse
-      react: "Étron Muscle : « Ça va sur Mars. L'an prochain. »"
+      react: 'Étron Muscle : « Ça va sur Mars. L''an prochain. »'
+      hint: 'Cybercafé d’un village › Étron Coin : achète une part.'
   unes:
-    plaine-kekette: "Le roi de la Plaine nie avoir été battu : « J'étais en pause déjeuner »"
+    plaine-kekette: 'Le roi de la Plaine nie avoir été battu : « J''étais en pause déjeuner »'
     bois-de-bouffon: 'Bois des Bouffons : le roi porte plainte contre son propre grelot'
     chemin-du-slip: 'Chemin du Slip : un élastique lâche, le gouvernement aussi'
-    ravin-fesse-molle: "Ravin : le roi dément toute mollesse et s'enfonce"
-    precipice-nanard: 'Le Vieux Nanard réclame sa retraite à 45 ans, pour lui seul'
-    marais-moudugenou: "Marais : l'assèchement confié au cousin du maire, qui a un seau"
+    ravin-fesse-molle: 'Ravin : le roi dément toute mollesse et s''enfonce'
+    precipice-nanard: Le Vieux Nanard réclame sa retraite à 45 ans, pour lui seul
+    marais-moudugenou: 'Marais : l''assèchement confié au cousin du maire, qui a un seau'
     forteresse-petmoalfiak: 'Forteresse : la porte blindée était ouverte depuis 1998'
     route-du-nawak: 'Route du Nawak : un référendum donne 112 % de oui'
     mont-dracatombe: 'Mont Cul : ascension annulée pour raisons évidentes'
     catacombes-merdifientes: 'Catacombes : on y retrouve les promesses de campagne'
     route-aguicheuse: 'Route Aguicheuse : le péage ne tient aucune de ses promesses'
     vallee-des-chieurs: 'Vallée des Chieurs : pétition contre les pétitions'
-    trou-du-bide: "Trou du Bide : le budget disparu s'y trouvait, il a été mangé"
+    trou-du-bide: 'Trou du Bide : le budget disparu s''y trouvait, il a été mangé'
     lac-aux-relous: 'Lac aux Relous : un riverain explique les choses depuis mardi'
     zone-giga-zob: 'Giga Zob : « La taille ne compte pas », assure le ministre, inquiet'
-    route-so-dom: "Route So'Dom : travaux financés deux fois, faits zéro"
+    route-so-dom: 'Route So''Dom : travaux financés deux fois, faits zéro'
     mont-kouillasse: 'Mont Kouillasse : deux sommets, un seul élu pour les deux'
     paturage-crado: 'Pâturage Crado : les vaches demandent le changement de préfet'
-    canyon-a-la-derp: "Canyon : l'écho reprend la parole du gouvernement, en moins creux"
+    canyon-a-la-derp: 'Canyon : l''écho reprend la parole du gouvernement, en moins creux'
     cratere-des-legends: 'Cratère : les Légends exigent une étoile sur le trottoir'
   arc:
     '1':
@@ -107,16 +119,16 @@ fr:
       line: « Couche tes bêtes chez moi et demain je te paie le petit déj. Grave. Demain. Comme hier. »
     '2':
       title: Acheter n'importe quoi en boutique, « en attendant »
-      line: '« Avant le petit déj il faut des croissants. Toi tu fais les courses, moi je surveille le lit. »'
+      line: « Avant le petit déj il faut des croissants. Toi tu fais les courses, moi je surveille le lit. »
     '3':
       title: 'Les croissants ont disparu : choisir son camp'
-      line: "Caillou a des miettes dans les cheveux qu'il n'a pas. Ondéjeune dit qu'il a tout mangé."
+      line: Caillou a des miettes dans les cheveux qu'il n'a pas. Ondéjeune dit qu'il a tout mangé.
     '4':
       title: Revenir aux Veaux du Gland un autre jour
-      line: "« Demain je te le paie. Pas aujourd'hui : aujourd'hui c'est pas demain. »"
+      line: '« Demain je te le paie. Pas aujourd''hui : aujourd''hui c''est pas demain. »'
     after:
-      caillou: "Caillou : « Merci frérot. J'ai rien mangé. Enfin, pas tout. » Elle paie : une miette."
-      ondejeune: "Ondéjeune : « Enfin quelqu'un de sérieux. » Elle paie : une miette."
+      caillou: 'Caillou : « Merci frérot. J''ai rien mangé. Enfin, pas tout. » Elle paie : une miette.'
+      ondejeune: 'Ondéjeune : « Enfin quelqu''un de sérieux. » Elle paie : une miette.'
   titles:
     books3: Fouille-gadoue
     books10: Huissier de zone
@@ -125,7 +137,7 @@ fr:
 en:
   step:
     king: 'Beat the king: {zone}'
-    visit: 'Go to {zone}'
+    visit: Go to {zone}
     arena20: 'Win the badge: capture up to level 39'
     arena40: 'Win the badge: level 59 and Multi-EXP'
     arena60: 'Win the badge: capture up to level 79'
@@ -148,69 +160,81 @@ en:
       note: 'I wrote the rest on my lab coat. The coat is in the wash. Say: a badge looks serious.'
     ruisselle:
       title: Trickle-down in Butt-end Village
-      note: "Good student. There's a coffee stain where your goal was. Go for the badge, at random."
+      note: Good student. There's a coffee stain where your goal was. Go for the badge, at random.
     maree:
       title: The tide rises, so does the droppings level
-      note: "Page with a hole. It reads: '… king … droppings … do not breathe'. Seems clear."
+      note: 'Page with a hole. It reads: ''… king … droppings … do not breathe''. Seems clear.'
     reproduction:
       title: Assisted reproduction (publicly funded)
-      note: 'Make babies. Well, them. The grants are already spent, so hurry up.'
+      note: Make babies. Well, them. The grants are already spent, so hurry up.
     mur:
       title: The Great Wall, invoice attached
-      note: "Keep going. You don't stop people with a wall. You bill them. Not my words. Well, yes."
+      note: Keep going. You don't stop people with a wall. You bill them. Not my words. Well, yes.
     dernier-verre:
       title: The Last Drink and spare parts
-      note: "They look at me funny at the bar. 'Them'. Never mind. Keep going to the crater."
+      note: They look at me funny at the bar. 'Them'. Never mind. Keep going to the crater.
     six-cases:
       title: Six empty slots and a hungry professor
       note: Shlagémons are missing. So is my lunch. One of the two is your problem.
     fache:
       title: It stinks of fascists in space
-      note: "I'm not a fascist. I AM NOT A FASCIST. Right. Bring me something solid."
+      note: I'm not a fascist. I AM NOT A FASCIST. Right. Bring me something solid.
   discovery:
     rest:
       title: Let a Shlagémon sleep at the inn
-      react: "Ondéjeune: 'It snores. Seriously. Breakfast not included.'"
+      react: 'Ondéjeune: ''It snores. Seriously. Breakfast not included.'''
+      hint: 'Au Veau Couché (Acorn Calves village): drop off a Shlagémon.'
     emmosuce:
       title: Donate an item to Émmosüce
-      react: "One more box in the queue. Nobody checks what's inside."
+      react: One more box in the queue. Nobody checks what's inside.
+      hint: 'The Émmosüce building of a village: give an item.'
     pcgame:
       title: Win a cybercafé game
       react: The owner writes your score on a betting slip.
+      hint: Any village cybercafé › a desktop game (Minesweeper, Sudoku…).
     mail:
       title: Read a mail at the cybercafé
-      react: 'You won €4,000,000. Just send €50 in fees.'
+      react: You won €4,000,000. Just send €50 in fees.
+      hint: Any village cybercafé › Shlagmail.
     reply:
       title: Answer on Shlag Messenger
-      react: 'Seen at 2:02 pm. There will be no follow-up.'
+      react: Seen at 2:02 pm. There will be no follow-up.
+      hint: 'Any village cybercafé › Shlag Messenger: answer a contact.'
     couch:
       title: Put a Shlagémon on Caillou's couch
-      react: "Caillou: 'If it sheds, I'm keeping the hair.'"
+      react: 'Caillou: ''If it sheds, I''m keeping the hair.'''
+      hint: 'Caillou''s place, in a village: seat a Shlagémon.'
     minigame:
       title: Win a village minigame
       react: The whole village cheers. All three of them.
+      hint: A village mini-game (not the PC games).
     casino:
       title: Place a bet at the casino
-      react: "Balkanusse: 'This casino isn't mine. Thanks for visiting my place.'"
+      react: 'Balkanusse: ''This casino isn''t mine. Thanks for visiting my place.'''
+      hint: 'Casino: bet at any table.'
     egg:
       title: Hatch an egg
-      react: "It's a Shlagémon. The paternity test is pending."
+      react: It's a Shlagémon. The paternity test is pending.
+      hint: 'Henhouse: incubate an egg and hatch it.'
     multiexp:
       title: Plug a Shlagémon into the Multi-EXP
-      react: "Merdant: 'Learns without doing anything. Like an heir.'"
+      react: 'Merdant: ''Learns without doing anything. Like an heir.'''
+      hint: 'Shlagédex › Multi-EXP: pick a receiver.'
     expedition:
       title: Send an expedition from the laboratory
       react: They came back with a pebble and an expense claim.
+      hint: Laboratory › Expeditions.
     etrc:
       title: Buy some ETRC on the market
-      react: "Étron Muscle: 'It's going to Mars. Next year.'"
+      react: 'Étron Muscle: ''It''s going to Mars. Next year.'''
+      hint: 'Any village cybercafé › Étron Coin: buy a share.'
   unes:
-    plaine-kekette: "Plains king denies defeat: 'I was on my lunch break'"
+    plaine-kekette: 'Plains king denies defeat: ''I was on my lunch break'''
     bois-de-bouffon: 'Jester Woods: king sues his own bell'
     chemin-du-slip: 'Underwear Trail: an elastic gives way, so does the government'
     ravin-fesse-molle: 'Ravine: king denies any softness and sinks'
-    precipice-nanard: 'Old geezer demands retirement at 45, for himself only'
-    marais-moudugenou: "Swamp drainage awarded to the mayor's cousin, who owns a bucket"
+    precipice-nanard: Old geezer demands retirement at 45, for himself only
+    marais-moudugenou: Swamp drainage awarded to the mayor's cousin, who owns a bucket
     forteresse-petmoalfiak: 'Fortress: the armoured door had been open since 1998'
     route-du-nawak: 'Nonsense Road: referendum returns 112% yes'
     mont-dracatombe: 'Mount Butt: climb cancelled for obvious reasons'
@@ -219,8 +243,8 @@ en:
     vallee-des-chieurs: 'Valley of Whiners: petition against petitions'
     trou-du-bide: 'Gut Hole: missing budget found there, already eaten'
     lac-aux-relous: 'Pain Lake: a local has been explaining things since Tuesday'
-    zone-giga-zob: "Giga Zone: 'Size doesn't matter', says worried minister"
-    route-so-dom: "So'Dom Road: works funded twice, done zero times"
+    zone-giga-zob: 'Giga Zone: ''Size doesn''t matter'', says worried minister'
+    route-so-dom: 'So''Dom Road: works funded twice, done zero times'
     mont-kouillasse: 'Mount Ballsack: two peaks, one official for both'
     paturage-crado: 'Filthy Pasture: cows demand a new prefect'
     canyon-a-la-derp: 'Canyon: echo repeats government line, less hollow'
@@ -228,19 +252,19 @@ en:
   arc:
     '1':
       title: Let a Shlagémon sleep at the inn
-      line: "'Leave your beasts at mine and tomorrow breakfast's on me. Seriously. Tomorrow. Like yesterday.'"
+      line: '''Leave your beasts at mine and tomorrow breakfast''s on me. Seriously. Tomorrow. Like yesterday.'''
     '2':
       title: Buy anything at a shop, 'while you wait'
-      line: "'Breakfast needs croissants. You shop, I'll watch the bed.'"
+      line: '''Breakfast needs croissants. You shop, I''ll watch the bed.'''
     '3':
       title: 'The croissants vanished: pick a side'
-      line: "Caillou has crumbs in the hair he doesn't have. Ondéjeune says he ate the lot."
+      line: Caillou has crumbs in the hair he doesn't have. Ondéjeune says he ate the lot.
     '4':
       title: Come back to the village another day
-      line: "'I'll pay tomorrow. Not today: today isn't tomorrow.'"
+      line: '''I''ll pay tomorrow. Not today: today isn''t tomorrow.'''
     after:
-      caillou: "Caillou: 'Thanks bro. I ate nothing. Well, not everything.' She pays: one crumb."
-      ondejeune: "Ondéjeune: 'Finally someone serious.' She pays: one crumb."
+      caillou: 'Caillou: ''Thanks bro. I ate nothing. Well, not everything.'' She pays: one crumb.'
+      ondejeune: 'Ondéjeune: ''Finally someone serious.'' She pays: one crumb.'
   titles:
     books3: Mud rummager
     books10: Zone bailiff

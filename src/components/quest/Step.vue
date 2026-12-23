@@ -4,6 +4,8 @@ import type { QuestReward } from '~/composables/useQuests'
 
 defineProps<{
   label: string
+  /** Où et comment faire, sous le libellé de l'étape en cours. */
+  hint?: string
   done: boolean
   current?: boolean
   optional?: boolean
@@ -30,6 +32,9 @@ const { t } = useI18n()
         <span v-if="done" class="sr-only">{{ t('components.quest.Panel.done') }}</span>
         {{ label }}
         <span v-if="optional" class="text-[11px] text-slate-500 font-normal dark:text-slate-400">· {{ t('components.quest.Panel.optional') }}</span>
+      </div>
+      <div v-if="hint && current && !done" class="text-xs text-slate-600 dark:text-slate-300">
+        <span class="i-carbon-location mr-0.5 inline-block align-text-bottom" aria-hidden="true" />{{ hint }}
       </div>
       <slot />
       <div v-if="reward && (claimable || (current && !done))" class="mt-0.5">
