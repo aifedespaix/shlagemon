@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { DialogNode } from '~/type/dialog'
 import type { DexShlagemon } from '~/type/shlagemon'
+import type { Bed } from '~/utils/innBeds'
 import { ondejeune } from '~/data/characters/ondejeune'
 import { getCharacterTrack, getZoneTrack } from '~/data/music'
 import { REST_SLOTS } from '~/utils/fatigue'
+import { syncBeds } from '~/utils/innBeds'
 
 /**
  * « Au Veau Couché », la chambre d'hôtes d'Ondéjeune : cinq lits qui tiennent à
@@ -27,12 +29,62 @@ function say(kind: 'welcome' | 'rest' | 'release' | 'full' | 'ready') {
 }
 say('welcome')
 
-/** Un lit par place : les dormeurs d'abord, puis les lits libres. */
-const beds = computed<(DexShlagemon | null)[]>(() => {
-  const sleepers = [...fatigue.resting]
-  return Array.from({ length: REST_SLOTS }, (_, i) => sleepers[i] ?? null)
+/** Un lit par place ; chacun garde le sien, même pendant qu'il se lève. */
+const slots = shallowRef<(Bed | null)[]>(syncBeds(
+  new Array<Bed | null>(REST_SLOTS).fill(null),
+  fatigue.resting.map(m => m.id),
+).map(b => b && { id: b.id, phase: 'asleep' as const }))
+/** Lit touché par le joueur, où ira le prochain Shlagémon choisi. */
+let wantedBed: number | null = null
+
+/** Durée des animations de Cot.vue, avec un petit décalage entre les lits. */
+const BED_ANIM = 1900
+const BED_STAGGER = 220
+const bedTimers = new Map<string, ReturnType<typeof setTimeout>>()
+function settle(id: string, delay: number) {
+  clearTimeout(bedTimers.get(id))
+  bedTimers.set(id, setTimeout(() => {
+    slots.value = slots.value.map((b) => {
+      if (b?.id !== id)
+        return b
+      return b.phase === 'waking'
+        ? null
+        : { id, phase: 'asleep' }
+    })
+  }, BED_ANIM + delay))
+}
+const bedDelays = ref<Record<string, number>>({})
+
+watch(() => fatigue.resting.map(m => m.id).join(), () => {
+  const before = slots.value
+  const next = syncBeds(before, fatigue.resting.map(m => m.id), wantedBed)
+  wantedBed = null
+  const changed = next.filter((b): b is Bed => !!b && !before.some(o => o?.id === b.id && o.phase === b.phase))
+  let entering = 0
+  for (const bed of changed) {
+    const delay = bed.phase === 'entering'
+      ? entering++ * BED_STAGGER
+      : 0
+    bedDelays.value[bed.id] = delay
+    settle(bed.id, delay)
+  }
+  slots.value = next
+  if (entering)
+    audio.playSynthSfx('innBed')
+  if (changed.some(b => b.phase === 'waking'))
+    audio.playSynthSfx('innWake')
 })
-const freeBeds = computed(() => beds.value.filter(b => !b).length)
+onBeforeUnmount(() => bedTimers.forEach(clearTimeout))
+
+const beds = computed(() => slots.value.map((bed) => {
+  const mon = bed
+    ? dex.shlagemons.find(m => m.id === bed.id)
+    : undefined
+  return bed && mon
+    ? { mon, phase: bed.phase }
+    : { mon: null, phase: undefined }
+}))
+const freeBeds = computed(() => REST_SLOTS - fatigue.resting.length)
 
 /** Dans la salle : les fatigués, les plus cuits d'abord. */
 const tired = computed(() => dex.shlagemons
@@ -50,7 +102,6 @@ function fillBeds() {
   }
   if (!laid)
     return
-  audio.playSynthSfx('innBed')
   say('rest')
 }
 
@@ -90,22 +141,19 @@ const fillLabel = computed(() => {
     : t('components.panel.RestHome.noBeds')
 })
 const picking = ref(false)
-function openPicker() {
+function openPicker(bed: number) {
+  wantedBed = bed
   picking.value = true
 }
 function lay(mon: DexShlagemon) {
-  const resting = fatigue.rest(mon.id)
-  if (resting)
-    audio.playSynthSfx('innBed')
-  say(resting
+  say(fatigue.rest(mon.id)
     ? 'rest'
     : 'full')
-  if (!tired.value.length || !freeBeds.value)
-    picking.value = false
+  // La fenêtre se ferme pour qu'on le voie se coucher.
+  picking.value = false
 }
 function wake(mon: DexShlagemon) {
   if (fatigue.release(mon.id)) {
-    audio.playSynthSfx('innWake')
     say(fatigue.levelOf(mon) <= 0
       ? 'ready'
       : 'release')
@@ -154,23 +202,14 @@ function createIntro(next: () => void): DialogNode[] {
       <div class="cols">
         <!-- Les lits -->
         <ul class="beds tiny-scrollbar" :aria-label="t('components.panel.RestHome.roomLabel')">
-          <li v-for="(mon, i) in beds" :key="mon?.id ?? `free-${i}`" class="bed">
-            <div class="cot" :class="{ free: !mon }">
-              <i class="head" /><i class="mat" />
-              <div v-if="mon" class="sl">
-                <ShlagemonImage :id="mon.base.id" :alt="t(mon.base.name)" :shiny="mon.isShiny" :ultra="mon.isUltra" class="object-contain" />
-              </div>
-              <i class="blanket" />
-              <template v-if="mon">
-                <span class="zz" aria-hidden="true">z z</span>
-              </template>
-            </div>
+          <li v-for="({ mon, phase }, i) in beds" :key="i" class="bed">
+            <ResthomeCot :mon="mon" :phase="phase" :delay="mon ? bedDelays[mon.id] : 0" />
             <template v-if="mon">
               <div class="info">
                 <b class="truncate">{{ t(mon.base.name) }}</b>
                 <ShlagemonFatigueBar :mon="mon" always compact class="info-bar" />
               </div>
-              <button type="button" class="wake" @click="wake(mon)">
+              <button type="button" class="wake" :disabled="phase === 'waking'" @click="wake(mon)">
                 {{ t('components.panel.RestHome.wake') }}
               </button>
             </template>
@@ -180,7 +219,7 @@ function createIntro(next: () => void): DialogNode[] {
               class="lay"
               :disabled="!tired.length"
               :aria-label="t('components.panel.RestHome.addAria', { n: i + 1 })"
-              @click="openPicker"
+              @click="openPicker(i)"
             >
               + {{ t('components.panel.RestHome.addSomeone') }}
             </button>
@@ -299,70 +338,6 @@ function createIntro(next: () => void): DialogNode[] {
   background: #16214a;
   padding: 0.25rem 0.5rem;
 }
-.cot {
-  position: relative;
-  width: 5.75rem;
-  height: 100%;
-  max-height: 4.75rem;
-  flex: none;
-}
-.head {
-  position: absolute;
-  left: 0;
-  bottom: 6%;
-  width: 9%;
-  height: 72%;
-  background: #6d4a3a;
-  border-radius: 5px 5px 0 0;
-}
-.mat {
-  position: absolute;
-  left: 5%;
-  right: 0;
-  bottom: 10%;
-  height: 26%;
-  background: #f2e3bd;
-  border-radius: 6px;
-}
-.blanket {
-  position: absolute;
-  left: 36%;
-  right: 0;
-  bottom: 10%;
-  height: 32%;
-  background: #8a3a55;
-  border-top: 3px solid #b05672;
-  border-radius: 8px;
-}
-.sl {
-  position: absolute;
-  left: 10%;
-  bottom: 28%;
-  width: 55%;
-  height: 70%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  transform: rotate(-7deg);
-  transform-origin: bottom;
-}
-.sl :deep(img) {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.cot.free > * {
-  opacity: 0.3;
-}
-.zz {
-  position: absolute;
-  right: 6%;
-  top: 4%;
-  color: #f2e3bd;
-  font-weight: 800;
-  font-size: 0.8rem;
-  opacity: 0.7;
-}
 .info {
   display: flex;
   min-width: 0;
@@ -383,6 +358,10 @@ function createIntro(next: () => void): DialogNode[] {
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
+}
+.wake:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .lay {
   flex: 1;
@@ -445,7 +424,7 @@ function createIntro(next: () => void): DialogNode[] {
 .wide .bed:nth-child(4) {
   grid-column: 2 / 4;
 }
-.wide .cot {
+.wide .bed :deep(.cot) {
   width: 100%;
   max-width: 17rem;
   max-height: 12rem;
@@ -465,24 +444,5 @@ function createIntro(next: () => void): DialogNode[] {
   flex: none;
   flex-direction: column;
   gap: 0.5rem;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .zz {
-    animation: zz 3s ease-in-out infinite;
-  }
-  .sl {
-    animation: breathe 4s ease-in-out infinite;
-  }
-}
-@keyframes zz {
-  50% {
-    opacity: 1;
-    transform: translateY(-4px);
-  }
-}
-@keyframes breathe {
-  50% {
-    transform: rotate(-7deg) scaleY(1.04);
-  }
 }
 </style>
