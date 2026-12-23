@@ -96,7 +96,8 @@ const tight = useMediaQuery('(max-width: 639px) and (max-height: 800px), (max-he
 const teamsOpen = ref(false)
 /** Replié en jeu (une ligne + barre) ; déplié quand les équipes se dévoilent et au décompte. */
 watch(() => [s.value?.allyRevealed, s.value?.phase], ([rev, ph]) => {
-  if (rev || ph === 'done')
+  // Écran court : on ne l'ouvre pas au milieu d'un pli, il pousserait la main hors de l'écran.
+  if (ph === 'done' || (rev && !tight.value))
     teamsOpen.value = true
 })
 
@@ -1264,6 +1265,21 @@ const phaseHint = computed(() => {
   }
   .teams-float :deep(.bar) {
     display: none;
+  }
+  .teams-float :deep(.head) {
+    min-height: 1.9rem;
+    padding-block: 0.15rem;
+  }
+  .mini-btn,
+  .advice-btn {
+    min-height: 1.7rem;
+    height: 1.7rem;
+  }
+  .felt .text-xs {
+    line-height: 1.1;
+  }
+  .slot-name {
+    line-height: 1.1;
   }
 }
 </style>
