@@ -128,7 +128,7 @@ const AWAY_BORDERS: Record<AwayKind, string> = {
   exhausted: '!border-red-600 dark:!border-red-400',
 }
 
-const isMultiExp = computed(() => multiExpStore.unlocked && multiExpStore.isMember(_props.mon.id))
+const isMultiExp = computed(() => multiExpStore.unlocked && !multiExpStore.paused && multiExpStore.isMember(_props.mon.id))
 // Highlight newly captured Shlagémon until acknowledged
 const shouldHighlight = computed(() => Boolean(_props.mon.isNew))
 /** Implant levels bought at the Giga-Usine, shown as a small cog badge. */

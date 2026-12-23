@@ -188,6 +188,22 @@ describe('multi exp store', () => {
     expect(gainXp).not.toHaveBeenCalled()
   })
 
+  it('coupé : garde l\'équipe et laisse toute l\'XP au principal', async () => {
+    badges.arena40 = true
+    populate(125)
+    const store = useMultiExpStore()
+    store.add('m0')
+    store.add('m1')
+    store.setPaused(true)
+    expect(store.members).toHaveLength(2)
+    expect(store.receivers).toHaveLength(0)
+    expect(store.keptXp(1000)).toBe(1000)
+    await store.distribute(1000, 20)
+    expect(gainXp).not.toHaveBeenCalled()
+    store.setPaused(false)
+    expect(store.receivers).toHaveLength(2)
+  })
+
   it('retire d\'un coup les non éligibles et garde le principal et les autres', () => {
     badges.arena40 = true
     populate(125)

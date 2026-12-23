@@ -3262,6 +3262,11 @@ components:
       freed: Places libérées.
       waiting: '{n} attendent un autre principal.'
       see: Voir
+      on: Multi-EXP activé
+      off: Multi-EXP désactivé
+      power: Activer le Multi-EXP
+      offHint: Toute l'XP va à {name}. Équipe et réglages gardés.
+      resume: Réactiver
     CardStatus:
       gains: +{share} % XP
       exhausted: Épuisé
@@ -3269,6 +3274,7 @@ components:
       maxed: Niv. max
       frozen: XP gelée
       tooLow: Trop bas
+      paused: En pause
     Settings:
       title: Remplir mon équipe
       auto: Remplissage automatique
@@ -10464,6 +10470,8 @@ stores:
     newSlot: 'Multi-EXP : nouvel emplacement débloqué ({slots} Shlagémons) !'
     busyRemoved: '{names} est occupé et quitte le Multi-EXP.'
     exhaustedRemoved: '{names} est épuisé et quitte le Multi-EXP.'
+    paused: "Multi-EXP désactivé : toute l'XP va au principal."
+    resumed: Multi-EXP réactivé.
   bar:
     round: Tu as payé ta tournée.
     allHeard: T'as déjà entendu tous les ragots du coin. Je te ressers quand même, hein. L'argent, lui, n'a pas d'oreilles.

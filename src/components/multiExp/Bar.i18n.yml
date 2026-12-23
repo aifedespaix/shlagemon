@@ -1,4 +1,9 @@
 fr:
+  on: Multi-EXP activé
+  off: Multi-EXP désactivé
+  power: Activer le Multi-EXP
+  offHint: 'Toute l''XP va à {name}. Équipe et réglages gardés.'
+  resume: Réactiver
   title: Équipe Multi-EXP
   principal: Principal
   remove: 'Retirer {name} du Multi-EXP'
@@ -30,6 +35,11 @@ fr:
   swapped: '{name} remplace {out}.'
   cleaned: 'Retiré : {names}.'
 en:
+  on: Multi-EXP on
+  off: Multi-EXP off
+  power: Turn the Multi-EXP on
+  offHint: 'All XP goes to {name}. Team and settings are kept.'
+  resume: Turn on
   title: Multi-EXP team
   principal: Main
   remove: 'Remove {name} from the Multi-EXP'

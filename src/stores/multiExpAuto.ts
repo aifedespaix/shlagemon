@@ -80,7 +80,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
    */
   const coach = computed(() => {
     const low = multiExp.members.filter(m => multiExp.status(m) === 'tooLow')
-    if (!low.length)
+    if (multiExp.paused || !low.length)
       return null
     const floor = low.reduce((min, m) => Math.min(min, m.lvl), Number.POSITIVE_INFINITY)
     const picked = pickCoach(dex.shlagemons.map(toPlanMon), floor, MULTI_EXP_MAX_LEVEL_GAP, '')
@@ -196,7 +196,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
    */
   const offer = computed(() => {
     const active = dex.activeShlagemon
-    if (!multiExp.unlocked || !autoReplace.value || keepPrincipal.value || !active || usePrincipalChangeStore().queued)
+    if (!multiExp.unlocked || multiExp.paused || !autoReplace.value || keepPrincipal.value || !active || usePrincipalChangeStore().queued)
       return null
     const useful = multiExp.members.filter(m => multiExp.status(m) === 'gains' && !done.value.includes(m)).length
     if (multiExp.slots - useful < Math.ceil(multiExp.slots / 2))
@@ -321,7 +321,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   // Ce qui demande une adaptation : un membre a fini, ou est devenu trop bas
   // alors que le principal peut suivre.
   const stale = computed(() => {
-    if (!autoReplace.value)
+    if (!autoReplace.value || multiExp.paused)
       return ''
     const done = finished.value.map(m => m.id)
     const low = canLeadItself()
@@ -338,11 +338,17 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
 
   // Un épuisé ou un occupé quitte la liste tout seul : on comble sa place.
   watch(() => multiExp.autoRemoved, () => {
-    if (!autoReplace.value)
+    if (!autoReplace.value || multiExp.paused)
       return
     if (canLeadItself())
       replan()
     else
+      announce(refill(multiExp.slots - multiExp.members.length))
+  })
+
+  // À la reprise, les places libérées entre-temps sont comblées.
+  watch(() => multiExp.paused, (paused) => {
+    if (!paused && autoReplace.value)
       announce(refill(multiExp.slots - multiExp.members.length))
   })
 

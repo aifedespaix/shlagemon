@@ -83,6 +83,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   /** Incrémenté quand un membre part tout seul (occupé, épuisé). */
   const autoRemoved = ref(0)
 
+  /** Coupé par le joueur : équipe et réglages gardés, toute l'XP au principal. */
+  const paused = ref(false)
+
   const unlocked = computed(() => legacyUnlocked.value || player.hasBadge(MULTI_EXP_UNLOCK_ARENA))
 
   function objectiveProgress(objective: MultiExpObjective): number {
@@ -158,7 +161,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   }
 
   /** Members that receive XP: the active Shlagémon already gets its own. */
-  const receivers = computed(() => members.value.filter(m => status(m) === 'gains'))
+  const receivers = computed(() => paused.value
+    ? []
+    : members.value.filter(m => status(m) === 'gains'))
   /**
    * Membres qui ne gagnent pas d'XP pour une raison qui se règle en les retirant :
    * trop faibles, épuisés, au niveau maximum ou occupés. Le principal et les XP bloquées (choix du
@@ -201,6 +206,18 @@ export const useMultiExpStore = defineStore('multiExp', () => {
       : 0, Math.round(xp * activeKeepRatio.value))
   }
 
+  /** Couper ou remettre le Multi-EXP, avec une confirmation courte. */
+  function setPaused(value: boolean) {
+    if (paused.value === value)
+      return
+    paused.value = value
+    toast.success(i18n.global.t(`stores.multiExp.${value ? 'paused' : 'resumed'}`), {
+      category: 'shlagemon',
+      level: 0,
+      pop: true,
+    })
+  }
+
   function isMember(id: string) {
     return members.value.some(m => m.id === id)
   }
@@ -241,7 +258,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   function principalImpact(next: DexShlagemon): { loses: DexShlagemon[], gains: DexShlagemon[] } {
     const loses: DexShlagemon[] = []
     const gains: DexShlagemon[] = []
-    if (!unlocked.value || dex.activeShlagemon?.id === next.id)
+    if (!unlocked.value || paused.value || dex.activeShlagemon?.id === next.id)
       return { loses, gains }
     for (const mon of members.value) {
       if (mon.id === next.id || mon.xpLocked)
@@ -382,7 +399,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    * un occupé est encore enregistré. Le joueur est prévenu.
    */
   watch(
-    () => dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id)).map(m => m.id).join(','),
+    () => paused.value
+      ? ''
+      : dex.shlagemons.filter(m => m.busy && memberIds.value.includes(m.id)).map(m => m.id).join(','),
     (key) => {
       if (!key)
         return
@@ -404,7 +423,9 @@ export const useMultiExpStore = defineStore('multiExp', () => {
    * plus d'XP de toute façon. Il peut y revenir à la main une fois rétabli.
    */
   watch(
-    () => dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now())).map(m => m.id).join(','),
+    () => paused.value
+      ? ''
+      : dex.shlagemons.filter(m => memberIds.value.includes(m.id) && isExhausted(m, Date.now())).map(m => m.id).join(','),
     (key) => {
       if (!key)
         return
@@ -439,6 +460,7 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     memberIds.value = []
     legacyUnlocked.value = false
     announcedSlots.value = 0
+    paused.value = false
   }
 
   return {
@@ -446,6 +468,8 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     legacyUnlocked,
     announcedSlots,
     autoRemoved,
+    paused,
+    setPaused,
     wasted,
     setTeam,
     unlocked,
@@ -479,6 +503,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
   }
 }, {
   persist: {
-    pick: ['memberIds', 'legacyUnlocked', 'announcedSlots'],
+    pick: [
+      'memberIds',
+      'legacyUnlocked',
+      'announcedSlots',
+      'paused',
+    ],
   },
 })

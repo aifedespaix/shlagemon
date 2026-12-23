@@ -56,6 +56,12 @@ function openManage() {
 
 <template>
   <div v-if="store.unlocked" class="action">
+    <div v-if="store.paused" class="row">
+      <span class="flex-1 text-sm font-semibold opacity-75">{{ t('components.multiExp.Bar.off') }}</span>
+      <UiButton size="sm" variant="outline" class="ml-auto" @click="store.setPaused(false)">
+        {{ t('components.multiExp.Bar.resume') }}
+      </UiButton>
+    </div>
     <div v-if="isMember" class="row">
       <span class="flex items-center gap-2">
         <span :class="[multiExpItem.icon, multiExpItem.iconClass]" class="text-xl" aria-hidden="true" />
