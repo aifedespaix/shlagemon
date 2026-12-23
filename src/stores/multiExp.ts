@@ -368,8 +368,11 @@ export const useMultiExpStore = defineStore('multiExp', () => {
     () => dex.shlagemons.length,
     () => {
       const ids = new Set(dex.shlagemons.map(m => m.id))
-      if (memberIds.value.some(id => !ids.has(id)))
+      if (memberIds.value.some(id => !ids.has(id))) {
         memberIds.value = memberIds.value.filter(id => ids.has(id))
+        // Relâché ou fusionné en évoluant : la place peut être reprise.
+        autoRemoved.value += 1
+      }
     },
   )
 

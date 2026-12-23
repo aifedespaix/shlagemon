@@ -25,6 +25,8 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   const goal = ref<MultiExpGoal>('low')
   /** L'équipe est encore celle de cet objectif, pas retouchée à la main. */
   const applied = ref(false)
+  /** Ajoutés à la main alors qu'ils n'avaient plus d'évolution utile : on les laisse. */
+  const kept = ref<string[]>([])
 
   function newEvolutionIn(mon: DexShlagemon): number | null {
     const next = nextLevelEvolution(mon, lineage.ownedIds)
@@ -76,14 +78,26 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
   })
 
   /**
-   * Membres à remplacer : au plafond, ou, dans une équipe « Faire évoluer »,
-   * ceux dont l'évolution n'ajouterait plus d'espèce (XP inutile, voire une
-   * espèce perdue par fusion).
+   * Dans une équipe « Faire évoluer » : ceux dont l'évolution n'ajouterait plus
+   * d'espèce (XP inutile, voire une espèce perdue par fusion).
    */
-  const finished = computed(() => multiExp.members.filter(m =>
-    multiExp.status(m) === 'maxed'
-    || (applied.value && goal.value === 'evo' && newEvolutionIn(m) === null),
-  ))
+  const done = computed(() => goal.value === 'evo'
+    ? multiExp.members.filter(m => multiExp.status(m) !== 'maxed'
+      && !kept.value.includes(m.id)
+      && newEvolutionIn(m) === null)
+    : [])
+
+  /** Membres à remplacer : au plafond, ou qui n'ont plus rien à faire évoluer. */
+  const finished = computed(() => [
+    ...multiExp.members.filter(m => multiExp.status(m) === 'maxed'),
+    ...done.value,
+  ])
+
+  /** Choix fait à la main : un Shlagémon sans évolution à viser reste quand même. */
+  function keepByHand(mon: DexShlagemon) {
+    if (goal.value === 'evo' && newEvolutionIn(mon) === null && !kept.value.includes(mon.id))
+      kept.value = [...kept.value, mon.id]
+  }
 
   /** Complète jusqu'à `count` places libres selon l'objectif, avec le principal actuel. */
   function refill(count: number): DexShlagemon[] {
@@ -151,14 +165,32 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     return true
   }
 
-  function update() {
-    if (canLeadItself() && replan())
+  function announceDone(mons: DexShlagemon[]) {
+    if (!mons.length)
       return
+    toast.success(i18n.global.t('stores.multiExpAuto.done', {
+      names: mons.map(m => i18n.global.t(m.base.name)).join(', '),
+    }), {
+      category: 'shlagemon',
+      level: 1,
+      action: openAction('multiExp'),
+    })
+  }
+
+  /** Sort ceux qui ont fini et donne les places libres aux suivants. */
+  function replaceFinished() {
     const gone = finished.value.map(m => m.id)
     for (const id of gone)
       multiExp.remove(id)
     // Toutes les places libres : une évolution peut en rendre d'autres utiles.
-    announce(refill(multiExp.slots - multiExp.members.length).filter(m => !gone.includes(m.id)))
+    return refill(multiExp.slots - multiExp.members.length).filter(m => !gone.includes(m.id))
+  }
+
+  function update() {
+    const leaving = [...done.value]
+    if (!(canLeadItself() && replan()))
+      announce(replaceFinished())
+    announceDone(leaving.filter(m => !multiExp.isMember(m.id)))
   }
 
   // Ce qui demande une adaptation : un membre a fini, ou est devenu trop bas
@@ -194,6 +226,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     autoReplace.value = false
     goal.value = 'low'
     applied.value = false
+    kept.value = []
   }
 
   return {
@@ -201,8 +234,12 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
     autoReplace,
     goal,
     applied,
+    kept,
     coach,
+    done,
     finished,
+    keepByHand,
+    replaceFinished,
     preview,
     refill,
     reset,
@@ -214,6 +251,7 @@ export const useMultiExpAutoStore = defineStore('multiExpAuto', () => {
       'autoReplace',
       'goal',
       'applied',
+      'kept',
     ],
   },
 })

@@ -6,7 +6,7 @@ import { MULTI_EXP_MAX_LEVEL_GAP } from '~/utils/fatigue'
 
 /**
  * « Remplir mon équipe » : une carte par objectif, avec l'équipe qu'elle
- * donnerait ; un tap l'applique. Puis les deux options et les places.
+ * donnerait ; un tap l'applique. Les deux options sont au-dessus : toucher une carte ferme le panneau.
  */
 const { t } = useI18n()
 const dex = useShlagedexStore()
@@ -79,6 +79,26 @@ function objectiveLabel(objective: typeof store.objectives[number]) {
 
 <template>
   <div class="flex flex-col gap-2 text-sm">
+    <div class="options">
+      <label class="switch">
+        <span class="flex-1">
+          {{ t('components.multiExp.Settings.autoReplace') }}
+          <small>{{ t('components.multiExp.Settings.autoReplaceHint') }}</small>
+        </span>
+        <input v-model="auto.autoReplace" type="checkbox" role="switch">
+      </label>
+      <label class="switch">
+        <span class="flex-1">
+          {{ t('components.multiExp.Settings.autoPrincipal') }}
+          <small>{{ t('components.multiExp.Settings.autoPrincipalHint') }}</small>
+        </span>
+        <input v-model="autoPrincipal" type="checkbox" role="switch">
+      </label>
+    </div>
+
+    <h3 class="pt-1 text-xs font-bold uppercase opacity-60">
+      {{ t('components.multiExp.Settings.pick') }}
+    </h3>
     <button
       v-for="card in cards"
       :key="card.id"
@@ -109,21 +129,6 @@ function objectiveLabel(objective: typeof store.objectives[number]) {
         {{ t('components.multiExp.Settings.principalChange', { name: t(card.lead.base.name), lvl: card.lead.lvl, now: dex.activeShlagemon?.lvl }) }}
       </span>
     </button>
-
-    <label class="switch">
-      <span class="flex-1">
-        {{ t('components.multiExp.Settings.autoReplace') }}
-        <small>{{ t('components.multiExp.Settings.autoReplaceHint') }}</small>
-      </span>
-      <input v-model="auto.autoReplace" type="checkbox" role="switch">
-    </label>
-    <label class="switch">
-      <span class="flex-1">
-        {{ t('components.multiExp.Settings.autoPrincipal') }}
-        <small>{{ t('components.multiExp.Settings.autoPrincipalHint') }}</small>
-      </span>
-      <input v-model="autoPrincipal" type="checkbox" role="switch">
-    </label>
 
     <button type="button" class="places" :aria-expanded="showPlaces" @click="showPlaces = !showPlaces">
       <span class="min-w-0 flex flex-1 flex-col gap-1">
@@ -204,6 +209,17 @@ function objectiveLabel(objective: typeof store.objectives[number]) {
   height: 2rem;
   border: 1px dashed rgb(148 163 184 / 0.6);
   border-radius: 0.5rem;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(148 163 184 / 0.35);
+  border-radius: 0.875rem;
+  background: rgb(148 163 184 / 0.08);
+  padding: 0.125rem 0.625rem;
+}
+.options .switch + .switch {
+  border-top: 1px solid rgb(148 163 184 / 0.25);
 }
 .switch {
   display: flex;

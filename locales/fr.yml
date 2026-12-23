@@ -3215,6 +3215,10 @@ components:
       removed: '{name} retiré.'
       swapped: '{name} remplace {out}.'
       cleaned: 'Retiré : {names}.'
+      done: 'Plus rien à faire évoluer : {n}.'
+      replace: Remplacer
+      replaced: '{names} prend le relais.'
+      freed: Places libérées.
     CardStatus:
       gains: +{share} % XP
       exhausted: Épuisé
@@ -3244,7 +3248,8 @@ components:
         low: Les plus petits d'abord
         high: Au niveau {max} le plus vite
       current: En cours
-      autoReplaceHint: Remplace seul ceux qui ont fini
+      autoReplaceHint: Remplace seul ceux qui ont fini ou ne peuvent plus évoluer
+      pick: Puis choisis une équipe
       autoPrincipalHint: Il change quand il faut pour que l'équipe monte
       places: '{n} places sur {max}'
     Swap:
@@ -10265,6 +10270,7 @@ stores:
     inFight: Le Multi-EXP se règle après le combat.
     replaced: 'Multi-EXP : {names} prend une place libre.'
     newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
+    done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
 common:
   loading: Chargement…
   pleaseWait: Veuillez patienter

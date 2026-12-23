@@ -3208,6 +3208,10 @@ components:
       removed: '{name} removed.'
       swapped: '{name} replaces {out}.'
       cleaned: 'Removed: {names}.'
+      done: 'Nothing left to evolve: {n}.'
+      replace: Replace
+      replaced: '{names} takes over.'
+      freed: Slots freed.
     CardStatus:
       gains: +{share}% XP
       exhausted: Exhausted
@@ -3237,7 +3241,8 @@ components:
         low: Smallest first
         high: To level {max} as fast as possible
       current: Active
-      autoReplaceHint: Replaces on its own those who are done
+      autoReplaceHint: Replaces on its own those who are done or can no longer evolve
+      pick: Then pick a team
       autoPrincipalHint: It changes when needed so the team can level
       places: '{n} slots out of {max}'
     Swap:
@@ -10265,6 +10270,7 @@ stores:
     inFight: Sort out the Multi-EXP after this fight.
     replaced: 'Multi-EXP: {names} takes a free slot.'
     newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
+    done: 'Multi-EXP: nothing left to evolve for {names}.'
 common:
   loading: Loading…
   pleaseWait: Please wait

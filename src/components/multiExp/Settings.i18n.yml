@@ -13,7 +13,8 @@ fr:
   principalChange: 'Principal : {name}, niv. {lvl} au lieu de {now}'
   applied: Nouvelle équipe.
   autoReplace: Garder l'équipe à jour
-  autoReplaceHint: Remplace seul ceux qui ont fini
+  autoReplaceHint: Remplace seul ceux qui ont fini ou ne peuvent plus évoluer
+  pick: Puis choisis une équipe
   autoPrincipal: Choisir mon principal tout seul
   autoPrincipalHint: Il change quand il faut pour que l'équipe monte
   places: '{n} places sur {max}'
@@ -33,7 +34,8 @@ en:
   principalChange: 'Main: {name}, lvl {lvl} instead of {now}'
   applied: New team.
   autoReplace: Keep the team up to date
-  autoReplaceHint: Replaces on its own those who are done
+  autoReplaceHint: Replaces on its own those who are done or can no longer evolve
+  pick: Then pick a team
   autoPrincipal: Pick my main on its own
   autoPrincipalHint: It changes when needed so the team can level
   places: '{n} slots out of {max}'

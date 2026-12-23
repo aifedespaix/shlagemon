@@ -16,6 +16,10 @@ fr:
   idle: 'Sans XP : {n}.'
   clean: Retirer
   undo: Annuler
+  done: 'Plus rien à faire évoluer : {n}.'
+  replace: Remplacer
+  replaced: '{names} prend le relais.'
+  freed: Places libérées.
   settings: Auto, places et infos
   auto: Auto
   added: '{name} ajouté ({now} % chacun).'
@@ -41,6 +45,10 @@ en:
   idle: 'No XP: {n}.'
   clean: Remove
   undo: Undo
+  done: 'Nothing left to evolve: {n}.'
+  replace: Replace
+  replaced: '{names} takes over.'
+  freed: Slots freed.
   settings: Auto, slots and info
   auto: Auto
   added: '{name} added ({now}% each).'
