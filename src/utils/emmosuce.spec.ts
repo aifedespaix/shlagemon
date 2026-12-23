@@ -1,7 +1,9 @@
 import type { Item } from '~/type/item'
 import { describe, expect, it } from 'vitest'
 import { emmosuceSpecials } from '~/data/emmosuceSpecials'
-import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
+import { allItems } from '~/data/items'
+import { lootFamilies } from '~/utils/lootFloor'
+import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, EMM_MAX_EVOLUTION, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
 
 const items: Item[] = [
   {
@@ -65,6 +67,19 @@ describe('emmosuce', () => {
       expect(shelf.every(s => pricey.some(i => i.id === s.itemId))).toBe(true)
     }
     expect(buildShelf(1, 2, [])).toEqual([])
+  })
+
+  it('l\'étal ne répète aucun objet et limite les objets d\'évolution, même avec les hyper paliers', () => {
+    const floors = Object.fromEntries(Object.keys(lootFamilies).map(f => [f, 2]))
+    const late = tierCatalog(allItems.filter(isTradable), floors)
+    const early = tierCatalog(allItems.filter(isTradable), {})
+    for (const catalog of [early, late]) {
+      for (let h = 0; h < 500; h++) {
+        const ids = buildShelf(h, 4, catalog).map(s => s.itemId)
+        expect(new Set(ids).size).toBe(8)
+        expect(ids.filter(id => allItems.find(i => i.id === id)?.type === 'evolution').length).toBeLessThanOrEqual(EMM_MAX_EVOLUTION)
+      }
+    }
   })
 
   it('la remise reste dans la fourchette du niveau et sous 60 %', () => {
