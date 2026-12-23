@@ -53,6 +53,8 @@ export interface AnomalyScore {
 const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12)
 const BEAT = BEAT_SECONDS
 const BAR = BEAT * 4
+/** Avance d'écriture des mesures, en secondes. */
+const LOOKAHEAD = 1.2
 
 /** Thème de Mairiousse : [temps, note, durée en temps]. */
 const HOOK = [
@@ -145,15 +147,22 @@ export function createAnomalyScore(
   destination: AudioNode,
   musicVolume: () => number,
   sfxVolume: () => number,
+  /** Écho court et mono, pour les téléphones. */
+  light = false,
 ): AnomalyScore {
   const comp = ctx.createDynamicsCompressor()
   comp.threshold.value = -16
   comp.connect(destination)
 
   // Réverbération : réponse impulsionnelle de bruit qui s'éteint.
-  const length = Math.floor(ctx.sampleRate * 2.4)
-  const impulse = ctx.createBuffer(2, length, ctx.sampleRate)
-  for (let c = 0; c < 2; c++) {
+  const length = Math.floor(ctx.sampleRate * (light
+    ? 1.2
+    : 2.4))
+  const sides = light
+    ? 1
+    : 2
+  const impulse = ctx.createBuffer(sides, length, ctx.sampleRate)
+  for (let c = 0; c < sides; c++) {
     const data = impulse.getChannelData(c)
     for (let i = 0; i < length; i++)
       data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 2.6
@@ -178,10 +187,37 @@ export function createAnomalyScore(
   const sfx = channel(1.15 * sfxVolume())
   const sources = new Set<AudioScheduledSourceNode>()
   let stopped = false
+  /**
+   * Mesures à venir, à l'heure du contexte. Programmer une fanfare entière d'un
+   * coup crée des centaines de nœuds : on ne pose que la seconde qui vient.
+   */
+  let upcoming: Array<{ time: number, write: (at: number) => void }> = []
+  let pump: ReturnType<typeof setInterval> | undefined
 
-  function play(node: AudioScheduledSourceNode, at: number, until?: number) {
+  function writeDue() {
+    const now = ctx.currentTime
+    const due = upcoming.filter(part => part.time < now + LOOKAHEAD)
+    upcoming = upcoming.filter(part => part.time >= now + LOOKAHEAD)
+    due.forEach(part => part.write(part.time - now))
+    if (!upcoming.length) {
+      clearInterval(pump)
+      pump = undefined
+    }
+  }
+  function schedule(parts: Array<[at: number, write: (at: number) => void]>) {
+    const now = ctx.currentTime
+    upcoming.push(...parts.map(([at, write]) => ({ time: now + at, write })))
+    pump ??= setInterval(writeDue, 200)
+    writeDue()
+  }
+
+  /** `tail` : les nœuds de la note, débranchés dès qu'elle se tait. */
+  function play(node: AudioScheduledSourceNode, at: number, tail: AudioNode[], until?: number) {
     sources.add(node)
-    node.onended = () => sources.delete(node)
+    node.onended = () => {
+      sources.delete(node)
+      tail.forEach(n => n.disconnect())
+    }
     node.start(at)
     if (until)
       node.stop(until)
@@ -211,13 +247,15 @@ export function createAnomalyScore(
     osc.connect(filter)
     filter.connect(gain)
     gain.connect(out.bus)
+    const tail: AudioNode[] = [gain]
     if (wet) {
       const send = ctx.createGain()
       send.gain.value = wet
       gain.connect(send)
       send.connect(out.verb)
+      tail.push(send)
     }
-    play(osc, t, t + dur + 0.2)
+    play(osc, t, tail, t + dur + 0.2)
   }
 
   function hiss(out: Channel, at: number, dur: number, vol: number, frequency: number, type: BiquadFilterType = 'lowpass', swell = false, to?: number) {
@@ -242,7 +280,7 @@ export function createAnomalyScore(
     source.connect(filter)
     filter.connect(gain)
     gain.connect(out.bus)
-    play(source, t)
+    play(source, t, [gain])
   }
 
   function kickOn(out: Channel, at: number, vol: number) {
@@ -349,7 +387,7 @@ export function createAnomalyScore(
       send.gain.value = 0.5
       gain.connect(send)
       send.connect(out.verb)
-      play(osc, t, t + dur + 0.1)
+      play(osc, t, [gain, send], t + dur + 0.1)
     }
   }
 
@@ -422,7 +460,20 @@ export function createAnomalyScore(
     crowdOn(music, at + 3.5 * BEAT, 69, 0.22, 0.12, 'hey')
   }
 
+  /** Accord final, tous ensemble, net. */
+  function finale(at: number) {
+    for (const m of [38, 50, 62, 66, 69, 74, 78, 86])
+      voice(music, m, at, 1.1, { vol: 0.07, cutoff: 3600, wet: 0.6 })
+    kickOn(music, at, 0.8)
+    snareOn(music, at, 0.35)
+    hiss(music, at, 1.6, 0.16, 5000, 'highpass')
+    crowdOn(music, at, 74, 0.6, 0.14, 'hey')
+  }
+
   function dropBuses() {
+    upcoming = []
+    clearInterval(pump)
+    pump = undefined
     const old = [music.bus, sfx.bus]
     const oldSources = [...sources]
     sources.clear()
@@ -450,8 +501,10 @@ export function createAnomalyScore(
       }
     },
     music(bars, level, firstChord = 0, fromBeat = 0) {
-      for (let i = 0; i < bars; i++)
-        bar(fromBeat * BEAT + i * BAR, firstChord + i, level)
+      schedule(Array.from({ length: bars }, (_, i) => [
+        fromBeat * BEAT + i * BAR,
+        at => bar(at, firstChord + i, level),
+      ]))
     },
     boom() {
       voice(music, 38, 0, 2.2, {
@@ -479,16 +532,13 @@ export function createAnomalyScore(
       hiss(sfx, 0, seconds, vol, frequency, type)
     },
     anthem(bars, fromBeat = 0) {
-      for (let i = 0; i < bars; i++)
-        anthemBar(fromBeat * BEAT + i * BAR, i)
-      // Accord final, tous ensemble, net.
-      const end = fromBeat * BEAT + bars * BAR
-      for (const m of [38, 50, 62, 66, 69, 74, 78, 86])
-        voice(music, m, end, 1.1, { vol: 0.07, cutoff: 3600, wet: 0.6 })
-      kickOn(music, end, 0.8)
-      snareOn(music, end, 0.35)
-      hiss(music, end, 1.6, 0.16, 5000, 'highpass')
-      crowdOn(music, end, 74, 0.6, 0.14, 'hey')
+      schedule([
+        ...Array.from({ length: bars }, (_, i): [number, (at: number) => void] => [
+          fromBeat * BEAT + i * BAR,
+          at => anthemBar(at, i),
+        ]),
+        [fromBeat * BEAT + bars * BAR, finale],
+      ])
     },
     chant(midi, seconds, vol = 0.07, vowel = 'oh', at = 0) {
       crowdOn(sfx, at, midi, seconds, vol, vowel)
@@ -525,7 +575,7 @@ export function createAnomalyScore(
       source.connect(filter)
       filter.connect(gain)
       gain.connect(sfx.bus)
-      play(source, t)
+      play(source, t, [gain])
     },
     stop(fadeSeconds = 1.5) {
       if (stopped)
