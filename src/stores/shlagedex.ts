@@ -763,6 +763,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     maxLevel = anomaly.maxLevel,
     healPercent = 100,
     enemyLevel?: number,
+    silent = false,
   ): Promise<number> {
     if (mon.lvl >= maxLevel)
       return 0
@@ -778,7 +779,8 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
         mon.rarity = mon.lvl
         maybePlayRaritySfx(mon, before)
       }
-      audio.playSfx('lvl-up')
+      if (!silent)
+        audio.playSfx('lvl-up')
       const prevHp = mon.hpCurrent
       if (mon.rarityFollowsLevel)
         applyStats(mon)

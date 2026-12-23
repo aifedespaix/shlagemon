@@ -729,7 +729,7 @@ declare global {
   export type { InventorySort } from './stores/inventoryFilter'
   import('./stores/inventoryFilter')
   // @ts-ignore
-  export type { Expedition } from './stores/laboratoryExpedition'
+  export type { Expedition, ExpeditionReturn } from './stores/laboratoryExpedition'
   import('./stores/laboratoryExpedition')
   // @ts-ignore
   export type { MainPanel } from './stores/mainPanel'

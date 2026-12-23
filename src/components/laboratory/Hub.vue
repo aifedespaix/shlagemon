@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Expedition, ExpeditionReturn } from '~/stores/laboratoryExpedition'
 import { storeToRefs } from 'pinia'
 import { allShlagemons } from '~/data/shlagemons'
 import { shlagemonTypes } from '~/data/shlagemons-type'
@@ -19,7 +20,7 @@ const { fmt } = useNumberFormat()
 const dex = useShlagedexStore()
 const store = useLaboratoryExpeditionStore()
 const resistance = useResistanceStore()
-const { expeditions, slots, freeSlots, legendaryCount, now } = storeToRefs(store)
+const { expeditions, returning, slots, freeSlots, legendaryCount, now } = storeToRefs(store)
 const k = 'components.laboratory.Hub'
 const ek = 'components.laboratory.Expeditions'
 
@@ -50,7 +51,27 @@ function progress(e: { startedAt: number, endsAt: number }) {
   return Math.min(100, Math.max(0, Math.round((now.value - e.startedAt) / (e.endsAt - e.startedAt) * 100)))
 }
 
-function collect(id: string) {
+/** Expéditions et retours en cours, chacun à sa place. */
+const cards = computed(() => {
+  const list: ({ key: string, expedition: Expedition, back?: never } | { key: string, expedition?: never, back: ExpeditionReturn })[]
+    = expeditions.value.map(e => ({ key: e.id, expedition: e }))
+  returning.value.forEach(r => list.splice(r.index, 0, { key: r.id, back: r }))
+  return list
+})
+/** Un retour garde sa place : elle n'est montrée libre qu'ensuite. */
+const shownFree = computed(() => Math.max(0, freeSlots.value - returning.value.length))
+
+function levelOf(id: string) {
+  return dex.shlagemons.find(m => m.id === id)?.lvl ?? 0
+}
+
+function levelProgress(m: ExpeditionReturn['mons'][number]) {
+  return m.to === m.from
+    ? 100
+    : Math.min(100, Math.max(0, Math.round((levelOf(m.id) - m.from) / (m.to - m.from) * 100)))
+}
+
+async function collect(id: string) {
   const loot = store.collect(id)
   if (loot) {
     audio.playSynthSfx('lbReturn')
@@ -58,8 +79,13 @@ function collect(id: string) {
       shlagpur: formatCompact(loot.shlagpur, locale.value),
     }), { category: 'money', level: 0, pop: true })
   }
-  loot?.growth?.ultra?.forEach(mon => useUltraSceneStore().push(mon))
-  if (loot?.growth?.rarity) {
+  if (!loot)
+    return
+  // L'ultra shiny et le bilan arrivent après les niveaux et les évolutions.
+  await loot.growth.done
+  await useEvolutionStore().waitCalm()
+  loot.growth.ultra.forEach(mon => useUltraSceneStore().push(mon))
+  if (loot.growth.rarity) {
     toast.success(t(`${ek}.grown`, { n: loot.growth.rarity, count: loot.growth.mons }), {
       category: 'shlagemon',
       level: 1,
@@ -154,36 +180,57 @@ function collect(id: string) {
         </div>
 
         <div class="grid grid-cols-1 gap-2.5 lg:grid-cols-4 sm:grid-cols-2">
-          <div
-            v-for="e in expeditions"
-            :key="e.id"
-            class="min-h-28 flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900"
-            :class="store.isReady(e) ? 'border-green-600 ring-1 ring-green-600' : ''"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <b class="truncate">{{ t(`${ek}.missions.${e.mission}.name`) }}</b>
-              <span v-if="store.isReady(e)" class="rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800 font-semibold dark:bg-green-500/20 dark:text-green-300">{{ t(`${k}.ready`) }}</span>
-              <span v-else class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold tabular-nums dark:bg-white/10">{{ formatCountdown(store.remainingMs(e) / 1000) }}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex -space-x-2">
-                <span v-for="m in monsOf(e.monIds)" :key="m.id" class="h-8 w-8 flex items-center justify-center overflow-hidden border-2 border-white rounded-full bg-slate-100 dark:border-slate-900 dark:bg-slate-700">
-                  <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :ultra="m.isUltra" :alt="t(m.base.name)" class="h-full w-full object-contain" />
+          <template v-for="{ key, expedition: e, back } in cards" :key="key">
+            <div v-if="back" class="min-h-28 flex flex-col gap-2 border border-brand rounded-xl bg-white p-3 ring-1 ring-brand dark:bg-slate-900" role="status">
+              <b class="truncate">{{ t(`${ek}.missions.${back.mission}.name`) }}</b>
+              <div v-for="m in back.mons" :key="m.id" class="flex items-center gap-2">
+                <span v-for="mon in monsOf([m.id])" :key="mon.id" class="h-8 w-8 flex flex-none items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                  <ShlagemonImage :id="mon.base.id" :shiny="mon.isShiny" :ultra="mon.isUltra" :alt="t(mon.base.name)" class="h-full w-full object-contain" />
                 </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex justify-between gap-2 text-xs">
+                    <span class="truncate">{{ monsOf([m.id]).map(mon => t(mon.base.name)).join() }}</span>
+                    <b class="flex-none tabular-nums">{{ t(`${ek}.lvl`, { level: levelOf(m.id) }) }}<span v-if="m.to > m.from" class="text-fuchsia-600 dark:text-fuchsia-300"> +{{ levelOf(m.id) - m.from }}</span></b>
+                  </div>
+                  <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+                    <div class="h-full bg-fuchsia-500" :style="{ width: `${levelProgress(m)}%` }" />
+                  </div>
+                </div>
               </div>
-              <span class="min-w-0 flex-1 truncate text-xs opacity-70">{{ monsOf(e.monIds).map(m => t(m.base.name)).join(', ') }}</span>
+              <UiButton size="sm" type="valid" disabled>
+                {{ back.done ? t(`${k}.collectDone`) : t(`${k}.collecting`) }}
+              </UiButton>
             </div>
-            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-              <div class="h-full" :class="store.isReady(e) ? 'bg-green-600' : 'bg-brand'" :style="{ width: `${store.isReady(e) ? 100 : progress(e)}%` }" />
+            <div
+              v-else
+              class="min-h-28 flex flex-col gap-2 border rounded-xl bg-white p-3 dark:bg-slate-900"
+              :class="store.isReady(e!) ? 'border-green-600 ring-1 ring-green-600' : ''"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <b class="truncate">{{ t(`${ek}.missions.${e!.mission}.name`) }}</b>
+                <span v-if="store.isReady(e!)" class="rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800 font-semibold dark:bg-green-500/20 dark:text-green-300">{{ t(`${k}.ready`) }}</span>
+                <span v-else class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold tabular-nums dark:bg-white/10">{{ formatCountdown(store.remainingMs(e!) / 1000) }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="flex -space-x-2">
+                  <span v-for="m in monsOf(e!.monIds)" :key="m.id" class="h-8 w-8 flex items-center justify-center overflow-hidden border-2 border-white rounded-full bg-slate-100 dark:border-slate-900 dark:bg-slate-700">
+                    <ShlagemonImage :id="m.base.id" :shiny="m.isShiny" :ultra="m.isUltra" :alt="t(m.base.name)" class="h-full w-full object-contain" />
+                  </span>
+                </div>
+                <span class="min-w-0 flex-1 truncate text-xs opacity-70">{{ monsOf(e!.monIds).map(m => t(m.base.name)).join(', ') }}</span>
+              </div>
+              <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+                <div class="h-full" :class="store.isReady(e!) ? 'bg-green-600' : 'bg-brand'" :style="{ width: `${store.isReady(e!) ? 100 : progress(e!)}%` }" />
+              </div>
+              <UiButton v-if="store.isReady(e!)" size="sm" type="valid" @click="collect(e!.id)">
+                {{ t(`${k}.collect`, { shlagpur: fmt(expeditionMissions[e!.mission].shlagpur) }) }}
+              </UiButton>
+              <span v-else class="text-xs opacity-70">{{ t(`${k}.returns`, { shlagpur: expeditionMissions[e!.mission].shlagpur, box: t(`${ek}.box.${expeditionMissions[e!.mission].box}`) }) }}</span>
             </div>
-            <UiButton v-if="store.isReady(e)" size="sm" type="valid" @click="collect(e.id)">
-              {{ t(`${k}.collect`, { shlagpur: fmt(expeditionMissions[e.mission].shlagpur) }) }}
-            </UiButton>
-            <span v-else class="text-xs opacity-70">{{ t(`${k}.returns`, { shlagpur: expeditionMissions[e.mission].shlagpur, box: t(`${ek}.box.${expeditionMissions[e.mission].box}`) }) }}</span>
-          </div>
+          </template>
 
           <button
-            v-for="n in freeSlots"
+            v-for="n in shownFree"
             :key="`free-${n}`"
             type="button"
             class="min-h-28 flex flex-col items-center justify-center gap-1 border-2 border-slate-300 rounded-xl border-dashed p-3 text-center font-semibold opacity-80 transition dark:border-white/20 hover:border-brand hover:opacity-100"
