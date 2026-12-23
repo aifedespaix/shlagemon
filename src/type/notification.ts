@@ -33,6 +33,8 @@ export type NotificationPanelTarget
     | 'boost'
     /** Multi-EXP modal. */
     | 'multiExp'
+    /** Écran des statistiques (Shlagédex complet). */
+    | 'stats'
 
 /** Shortcut attached to a notification. */
 export type NotificationAction

@@ -60,6 +60,7 @@ const PERSISTED_STORE_GETTERS = {
   slipRoad: useSlipRoadStore,
   spaceCroa: useSpaceCroaStore,
   splotireichy: useSplotireichyStore,
+  stats: useStatsStore,
   zone: useZoneStore,
   zoneProgress: useZoneProgressStore,
   zoneVisit: useZoneVisitStore,

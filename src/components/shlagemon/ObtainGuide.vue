@@ -6,7 +6,7 @@ import { eggTypeMap } from '~/constants/egg'
 import { allItems } from '~/data/items'
 import { zonesData } from '~/data/zones'
 import { travelToZoneAction } from '~/utils/notificationActions'
-import { villagesSelling } from '~/utils/obtainGuide'
+import { unlockStep, villagesSelling } from '~/utils/obtainGuide'
 import { miniGameEgg } from '~/utils/villagePlaces'
 
 /** « How do I get this one? »: the ways to a missing species, the handiest first. */
@@ -165,16 +165,67 @@ function toCard(way: ObtainWay): Card | null {
     lines.push(t(`${k}.egg.stock`, { n: info.stock }))
   if (props.mon.id === 'wem')
     lines.push(t(`${k}.egg.pity`))
+  const henhouse = info.stock
+    ? villageWith('poulailler')
+    : undefined
   return {
     key: `egg-${way.type}`,
     icon: 'i-game-icons:egg-eye',
     title: t(`${k}.egg.title`, { egg: info.name }),
     lines,
-    places: info.villages.slice(0, 2),
+    places: [
+      ...new Set([
+        ...(henhouse
+          ? [henhouse]
+          : []),
+        ...info.villages.slice(0, 2),
+      ]),
+    ],
   }
 }
 
-const cards = computed(() => props.ways.map(toCard).filter((c): c is Card => !!c))
+const progress = useZoneProgressStore()
+const laboratory = useLaboratoryStore()
+
+/** Lieu fermé : ce qu'il faut faire d'abord, avec le trajet vers le roi à battre. */
+function lockOf(places: Zone[]) {
+  const target = places.find(z => !canAccess(z))
+  // Un autre lieu de la carte suffit : pas d'avertissement.
+  if (!target || places.some(z => canAccess(z)))
+    return null
+  const step = unlockStep(target, {
+    zones: zonesData,
+    canAccess,
+    isKingDefeated: progress.isKingDefeated,
+    labUnlocked: !!unref(laboratory.unlocked),
+  })
+  if (!step)
+    return null
+  const zone = t(target.name)
+  if (step.kind === 'king') {
+    return {
+      text: t(`${k}.lock.king`, {
+        zone,
+        king: t(step.zone.name),
+      }),
+      go: step.zone,
+    }
+  }
+  return {
+    text: step.kind === 'level'
+      ? t(`${k}.lock.level`, { zone, level: step.level })
+      : t(`${k}.lock.lab`, { zone }),
+    go: undefined,
+  }
+}
+
+const cards = computed(() => props.ways
+  .map(toCard)
+  .filter((c): c is Card => !!c)
+  .map(card => ({
+    ...card,
+    lock: lockOf(card.places),
+  })))
 
 function goLabel(zone: Zone): string {
   return t(`${k}.go`, {
@@ -211,6 +262,18 @@ function openSheet(mon: DexShlagemon) {
       <p v-for="line in card.lines" :key="line" class="text-xs opacity-80">
         {{ line }}
       </p>
+      <div v-if="card.lock" class="flex flex-col items-start gap-0.5 border border-amber-500/60 rounded-md bg-amber-500/10 px-2 py-1.5 text-xs" data-test="obtain-lock">
+        <p class="flex items-start gap-1.5">
+          <span class="i-carbon:locked mt-0.5 shrink-0" aria-hidden="true" />
+          {{ card.lock.text }}
+        </p>
+        <NotificationActionButton
+          v-if="card.lock.go"
+          :action="{ ...travelToZoneAction(card.lock.go.id)!, label: goLabel(card.lock.go) }"
+          style="--c: rgb(var(--brand-600))"
+          @run="go(card.lock.go)"
+        />
+      </div>
       <div class="flex flex-wrap items-start gap-2">
         <NotificationActionButton
           v-for="place in card.places"

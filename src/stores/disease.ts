@@ -5,12 +5,15 @@ import { openShlagemonAction } from '~/utils/notificationActions'
 export const useDiseaseStore = defineStore('disease', () => {
   const active = ref(false)
   const remaining = ref(0)
+  /** Combats à gagner au départ, pour montrer ce qu'il reste à passer. */
+  const total = ref(0)
   const probability = 0.00001
   const events = useEventStore()
 
   function start() {
     active.value = true
     remaining.value = Math.round(Math.random() * 10)
+    total.value = remaining.value
     const mon = useShlagedexStore().activeShlagemon
     toast(`Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné ${remaining.value} combats.`, {
       category: 'shlagemon',
@@ -52,7 +55,13 @@ export const useDiseaseStore = defineStore('disease', () => {
     events.off('battle:end', onBattleEnd)
   })
 
-  return { active, remaining, start, reset }
+  return {
+    active,
+    remaining,
+    total,
+    start,
+    reset,
+  }
 }, {
   persist: {
     afterHydrate(ctx) {

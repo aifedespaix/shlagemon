@@ -1123,6 +1123,7 @@ components:
       sortAscending: 'Ascending sort: click to reverse'
       sortDescending: 'Descending sort: click to reverse'
       closePanel: 'Close: {panel}'
+      statsHint: See my statistics
     Header:
       title: Shlagemon - It smells very strong
       language: Language
@@ -2888,6 +2889,10 @@ components:
         noGame: 'No mini-game gives this egg: it can drop from chests. {name} is one of the possible species.'
         stock: You already have {n} in stock.
         pity: The 8th psy egg without Wem is guaranteed to give it.
+      lock:
+        king: 'Careful, {zone} is still closed. Next step: beat the king of {king}.'
+        level: 'Careful, {zone} is still closed: you need a level {level} Shlagemon.'
+        lab: 'Careful, {zone} is still closed: open the laboratory first.'
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -5668,6 +5673,101 @@ components:
       navDone: Done
       navBack: Back
       nextPlace: 'Next: {zone}'
+  stats:
+    Adventure:
+      playtime: Play time
+      days: Days played
+      assiduity: Best attendance
+      inRow: days in a row
+      achievements: Achievements
+      shinies: Shinies
+      shinyCaught: Shinies caught
+      shinySeen: Shinies met in battle
+      drought: Longest drought
+      fights: '{n} fights'
+      first: Oldest companion
+      care: Breeding and care
+      hatch: Eggs hatched
+      breed: Breedings started
+      dojo: Dojo sessions
+      expedition: Lab expeditions
+      burnout: Burnouts
+      money: Money
+      earned: Schlagidolars earned
+      spent: Schlagidolars spent
+      shlagpur: Pure Schlags earned
+      wagered: 'Casino: wagered'
+      won: 'Casino: got back'
+      net: Casino balance
+      fun: Leisure
+      minigames: Mini-games won
+      rounds: Rounds at the bar
+      boxes: Boxes opened
+      jackpots: Jackpots
+    Battles:
+      ratio: Wins and losses
+      rate: '{n}% wins'
+      wins: Wins
+      losses: Losses, of which to a king
+      streak: Best win streak
+      hit: Biggest hit
+      clicks: Attack clicks
+      cps: Best click rate
+      cpsUnit: clicks/s
+      balls: Shlageballs
+      success: success rate
+      thrown: Balls thrown
+      misses: Longest run of misses
+      trophies: Trophies
+      kings: Kings beaten
+      arenas: Arenas won
+      trainers: Trainers beaten
+      stronger: Wins against stronger ones
+      ambushes: Ambushes repelled
+      fascists: Fascists sent home
+      boss: Final boss attempts
+      zone: Most combed zone
+    Collection:
+      species: species in the Shlagedex
+      before: Completed before statistics existed
+      after: after {time} of play
+      shiny: Shiny
+      rarity100: Rarity 100
+      level100: Level 100
+      level: Average level
+      ultra: Ultra shiny
+      rarity200: Rarity 200
+      level200: Level 200
+      favorites: Favorites
+      perfect: Perfect roll
+      types: By type
+      typesNote: species · ✦ shiny
+      rarities: Rarities
+      sexes: Males / females
+      rarity: Average rarity
+    Modal:
+      title: Statistics
+      collection: Collection
+      podiums: Podiums
+      battles: Battles
+      adventure: Adventure
+      missing: '{n} Shlagemon(s) missing from the Shlagedex.'
+      showMissing: See the missing ones
+      empty: Nothing yet, it fills up as you play.
+    Podiums:
+      hint: Tap a Shlagemon to open its sheet.
+      captured: Most captured
+      fights: Biggest brawlers
+      kos: Hardest hitters (KOs dealt)
+      downs: Punching bags (KOs taken)
+      main: Teacher's pets (as main)
+      nemesis: Your worst nightmares
+      balls: Balls thrown at them
+      hit: Biggest single hit
+      strongest: Strongest today
+      lvl: lv. {n}
+      forgotten: The forgotten ones
+      forgottenNote: '{n} never fought'
   header:
     BallButton:
       label: 'Change ball. In hand: {ball}, {n} in stock'
@@ -5721,6 +5821,9 @@ components:
       open: See your whole game
       empty: Pick your favorites
       sick: 'Sick: {n} battles left'
+      drunk: Drunk
+      sickShort: Sick
+      fights: '{n} fight | {n} fights'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -10566,6 +10669,7 @@ stores:
         shlagemon: See the sheet
         boost: Set the active potions
         multiExp: Set the Multi-EXP
+        stats: See my statistics
     blocked:
       fight: Not possible during a trainer or arena fight.
       travelling: A trip is already in progress.
@@ -10600,6 +10704,8 @@ stores:
     newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
     done: 'Multi-EXP: nothing left to evolve for {names}.'
     noTravel: You can't travel right now.
+  stats:
+    unlocked: Shlagedex complete! Your statistics are unlocked.
 common:
   loading: Loading…
   pleaseWait: Please wait

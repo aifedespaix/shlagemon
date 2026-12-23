@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { shlageball } from '../src/data/items/shlageball'
 import { useBallStore } from '../src/stores/ball'
 import { useBallShopStore } from '../src/stores/ballShop'
+import { useDiseaseStore } from '../src/stores/disease'
 import { DEFAULT_HEADER_FAVORITES, MAX_HEADER_FAVORITES, useHeaderStatsStore } from '../src/stores/headerStats'
 import { useInventoryStore } from '../src/stores/inventory'
 import { useShlagedexStore } from '../src/stores/shlagedex'
@@ -52,5 +53,13 @@ describe('plus de balls', () => {
     ])
       progress.defeatKing(id as never)
     expect(shop.latestBallVillage?.minLevel).toBe(40)
+  })
+})
+
+describe('ivre ou malade', () => {
+  it('retient les combats du départ pour la barre de la maladie', () => {
+    const disease = useDiseaseStore()
+    disease.start()
+    expect(disease.total).toBe(disease.remaining)
   })
 })

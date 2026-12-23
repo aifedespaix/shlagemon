@@ -11,6 +11,7 @@ fr:
       shlagemon: Voir la fiche
       boost: Régler les potions actives
       multiExp: Régler le Multi-EXP
+      stats: Voir mes statistiques
   blocked:
     fight: Impossible pendant un combat de dresseur ou d'arène.
     travelling: Un voyage est déjà en cours.
@@ -30,6 +31,7 @@ en:
       shlagemon: See the sheet
       boost: Set the active potions
       multiExp: Set the Multi-EXP
+      stats: See my statistics
   blocked:
     fight: Not possible during a trainer or arena fight.
     travelling: A trip is already in progress.

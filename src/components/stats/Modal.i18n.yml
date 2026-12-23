@@ -1,0 +1,18 @@
+fr:
+  title: Statistiques
+  collection: Collection
+  podiums: Podiums
+  battles: Combats
+  adventure: Aventure
+  missing: '{n} Shlagémon(s) manquent au Shlagédex.'
+  showMissing: Voir les manquants
+  empty: Rien encore, ça se remplit en jouant.
+en:
+  title: Statistics
+  collection: Collection
+  podiums: Podiums
+  battles: Battles
+  adventure: Adventure
+  missing: '{n} Shlagemon(s) missing from the Shlagedex.'
+  showMissing: See the missing ones
+  empty: Nothing yet, it fills up as you play.

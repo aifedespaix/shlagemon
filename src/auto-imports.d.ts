@@ -494,6 +494,7 @@ declare global {
   const useSpeechRecognition: typeof import('@vueuse/core').useSpeechRecognition
   const useSpeechSynthesis: typeof import('@vueuse/core').useSpeechSynthesis
   const useSplotireichyStore: typeof import('./stores/splotireichy').useSplotireichyStore
+  const useStatsStore: typeof import('./stores/stats').useStatsStore
   const useStepper: typeof import('@vueuse/core').useStepper
   const useStorage: typeof import('@vueuse/core').useStorage
   const useStorageAsync: typeof import('@vueuse/core').useStorageAsync
@@ -781,6 +782,9 @@ declare global {
   // @ts-ignore
   export type { SplotLedgerEntry, SplotSettlement } from './stores/splotireichy'
   import('./stores/splotireichy')
+  // @ts-ignore
+  export type { SpeciesStat, DexDone, FightOutcome } from './stores/stats'
+  import('./stores/stats')
   // @ts-ignore
   export type { TrainerBattleSpeed } from './stores/trainerBattle'
   import('./stores/trainerBattle')
@@ -1285,6 +1289,7 @@ declare module 'vue' {
     readonly useSpeechRecognition: UnwrapRef<typeof import('@vueuse/core')['useSpeechRecognition']>
     readonly useSpeechSynthesis: UnwrapRef<typeof import('@vueuse/core')['useSpeechSynthesis']>
     readonly useSplotireichyStore: UnwrapRef<typeof import('./stores/splotireichy')['useSplotireichyStore']>
+    readonly useStatsStore: UnwrapRef<typeof import('./stores/stats')['useStatsStore']>
     readonly useStepper: UnwrapRef<typeof import('@vueuse/core')['useStepper']>
     readonly useStorage: UnwrapRef<typeof import('@vueuse/core')['useStorage']>
     readonly useStorageAsync: UnwrapRef<typeof import('@vueuse/core')['useStorageAsync']>

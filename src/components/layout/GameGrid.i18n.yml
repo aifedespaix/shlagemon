@@ -12,6 +12,7 @@ fr:
   unfold: 'Déplier : {panel}'
   dexCount: '{owned} Shlagémons possédés sur {total}'
   dexCountHint: Voir les Shlagémons manquants
+  statsHint: Voir mes statistiques
 en:
   inventory: Inventory
   achievements: Quests and achievements
@@ -26,3 +27,4 @@ en:
   unfold: 'Unfold: {panel}'
   dexCount: '{owned} of {total} Shlagemons owned'
   dexCountHint: See missing Shlagemons
+  statsHint: See my statistics
