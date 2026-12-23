@@ -266,9 +266,9 @@ fr:
         line: « Crève-en un de fatigue puis ramène-le. Faut bien que je travaille. »
         hint: Fais combattre le même Shlagémon jusqu'à 100 % de fatigue.
       '6':
-        title: Gagner un mini-jeu dans 7 villages
-        line: « Sept villages. T'as plus de tampons que moi de clients. »
-        hint: Mini-jeu d'un village, dans 7 villages différents.
+        title: Gagner un mini-jeu dans 6 villages
+        line: « Six villages. T'as plus de tampons que moi de clients. »
+        hint: 'Mini-jeu d''un village : les six qui en ont un.'
   ondejeune:
     title: Le petit déj
     reward: Ondéjeune te doit toujours le petit déj. Maintenant par écrit.
@@ -569,9 +569,9 @@ en:
         line: '''Wear one out and bring it back. I need the work.'''
         hint: Fight with one Shlagémon until 100% fatigue.
       '6':
-        title: Win mini-games in 7 villages
-        line: '''Seven villages. You''ve got more stamps than I''ve got guests.'''
-        hint: Village mini-game, in 7 different villages.
+        title: Win mini-games in 6 villages
+        line: '''Six villages. You''ve got more stamps than I''ve got guests.'''
+        hint: 'Village mini-game: all six villages that have one.'
   ondejeune:
     title: Breakfast
     reward: Ondéjeune still owes you breakfast. Now in writing.

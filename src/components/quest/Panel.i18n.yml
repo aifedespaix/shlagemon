@@ -28,6 +28,7 @@ fr:
   discovery: Découverte
   here: Quêtes ici
   youAreThere: Tu y es
+  nextPlace: 'Prochain : {zone}'
   navDone: Terminées
   navBack: Retour
   claimAll: Tout prendre
@@ -77,6 +78,7 @@ en:
   discovery: Discovery
   here: Quests here
   youAreThere: You're there
+  nextPlace: 'Next: {zone}'
   navDone: Done
   navBack: Back
   claimAll: Claim all

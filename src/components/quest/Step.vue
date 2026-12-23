@@ -45,6 +45,7 @@ const quests = useQuests()
         <QuestRewardChips :reward="reward" />
       </div>
       <QuestProgress v-if="current && !done && quest" :step="quest" class="mt-0.5" />
+      <QuestPlaces v-if="current && !done && quest" :step="quest" class="mt-0.5" />
       <div v-if="current && !done && target && !quests.isHere(target, king) && quests.goBlockedReason(target)" class="text-[11px] text-slate-500 dark:text-slate-400">
         {{ quests.goBlockedReason(target) }}
       </div>

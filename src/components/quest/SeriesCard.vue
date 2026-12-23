@@ -43,8 +43,8 @@ const shown = computed(() => state.value.series.steps
       :current="s.n === state.count + 1"
       :reward="quests.rewardOf(s.id)"
       :claimable="claimable.has(s.id)"
-      :target="s.target"
-      :king="s.target?.kind === 'zone' && !!s.target.king"
+      :target="quests.targetOf(s)"
+      :king="s.stat === 'kings' || (s.target?.kind === 'zone' && !!s.target.king)"
       @go="emit('go')"
       @claim="quests.claim([s.id])"
     />
