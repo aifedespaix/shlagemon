@@ -61,3 +61,14 @@ describe('zone music during travel', () => {
     expect(fade).toHaveBeenCalled()
   })
 })
+
+describe('stopping the music', () => {
+  it('leaves nothing playing, even in the middle of a crossfade', () => {
+    setActivePinia(createPinia())
+    const audio = useAudioStore()
+    audio.fadeToMusic('/audio/musics/shop.ogg')
+    audio.fadeToMusic('/audio/musics/dojo.ogg')
+    audio.stopMusic()
+    expect(audio.currentTrack()).toBeUndefined()
+  })
+})
