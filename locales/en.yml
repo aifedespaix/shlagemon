@@ -5739,6 +5739,7 @@ components:
         arc: Ondéjeune
         books: Logbooks
         discoveries: Discoveries
+        daily: Today
       youAreThere: You're there
       leaveTitle: Give up and go?
       leaveText: The game in progress will be lost.
@@ -5747,6 +5748,25 @@ components:
       navDone: Done
       navBack: Back
       nextPlace: 'Next: {zone}'
+      daily:
+        title: Daily quests
+        line: Three new ones every day. A missed one is simply replaced.
+        reroll: Swap this quest (once a day)
+        bonus: One box per quest. All three done, one extra rare box.
+        quest:
+          type: Beat {n} {type}-type Shlagémon
+          zone: 'Win {n} fights: {zone}'
+          trainer: Beat {n} trainers
+          capture: Catch {n} Shlagémon
+          arena: Win an arena fight (badge or Challenge)
+          hatch: Hatch an egg
+          hatchType: Hatch a {type} egg
+          rest: Put a Shlagémon down for a nap at the inn
+          villagegame: Win a village mini-game
+          pcgame: Solve a game on a PC
+          blackjack: Play {n} blackjack hands
+          expedition: Send an expedition
+          purs: Earn {n} pure Schlags
       secretFound: 'Secret quest found: {title}'
   stats:
     Adventure:
@@ -6061,6 +6081,28 @@ components:
       preparing: Preparing…
       saveFile: Download my save (.shlag)
       failed: Preparation failed, try again.
+  weather:
+    Chip:
+      clear: Clear spell
+      heat: Heatwave
+      rain: Rain
+      fog: Fog
+      wind: High wind
+      snow: Snow
+      night: Night
+    Modal:
+      title: Weather
+      rule: Attacks of favoured types deal +20%, yours and the enemy's, and those types show up more often. Weather stops with the anomaly, and does not count in the arena or the lab.
+      none: no bonus
+      inHours: The weather changes in {h} h {min}.
+      inMinutes: The weather changes in {min} min.
+      nightHours: Night runs from {from}:00 to {to}:00.
+  festival:
+    Card:
+      left: Last day | {n} days left
+      claim: Claim
+      chest: Finish every quest to get the festive chest
+      chestWon: Festive chest earned
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -10627,6 +10669,33 @@ data:
           title: Open the bin 50 times
           line: "'Fifty. You're not looking for anything any more. That's called a columnist.'"
           hint: 'Internet café PC: the desktop Bin.'
+  festivals:
+    beaujolais:
+      name: Beaujolais nouveau
+    ete:
+      name: Summer
+    fete-de-la-musique:
+      name: Music Day
+    halloween:
+      name: Halloween
+    noel:
+      name: Christmas
+    nouvel-an-chinois:
+      name: Lunar New Year
+    nouvel-an:
+      name: New Year
+    paques:
+      name: Easter
+    premier-avril:
+      name: April Fools
+    quatorze-juillet:
+      name: Bastille Day
+    rentree:
+      name: Back to school
+    saint-patrick:
+      name: St Patrick's Day
+    saint-valentin:
+      name: Valentine's Day
 layouts:
   NotFound:
     not-found: Page not found

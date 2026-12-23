@@ -1,0 +1,16 @@
+fr:
+  clear: Éclaircie
+  heat: Canicule
+  rain: Pluie
+  fog: Brouillard
+  wind: Grand vent
+  snow: Neige
+  night: Nuit
+en:
+  clear: Clear spell
+  heat: Heatwave
+  rain: Rain
+  fog: Fog
+  wind: High wind
+  snow: Snow
+  night: Night

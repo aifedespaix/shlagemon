@@ -414,6 +414,7 @@ function fleeAmbush() {
 function finish(openBoxes = false) {
   const boxIds = wonBoxes.value.map(b => b.id)
   if (result.value === 'win') {
+    useQuestsStore().trackDaily({ kind: 'trainer' })
     if (trainer.value?.reward)
       payTrainer(trainer.value.reward)
     if (trainer.value?.id.startsWith('king-')) {

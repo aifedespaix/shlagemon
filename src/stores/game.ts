@@ -2,6 +2,7 @@ import type { MoneyKind } from '~/utils/statsLog'
 import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
+import { useQuestsStore } from '~/stores/quests'
 import { formatCompact } from '~/utils/formatCompact'
 
 const fmtAmount = (n: number) => formatCompact(n, i18n.global.locale.value)
@@ -41,8 +42,10 @@ export const useGameStore = defineStore('game', () => {
 
   function addShlagpur(amount: number, options: CurrencyOptions = {}) {
     shlagpur.value += amount
-    if (amount > 0)
+    if (amount > 0) {
       shlagpurEarned.value += amount
+      useQuestsStore().trackDaily({ kind: 'purs', n: amount })
+    }
     if (amount > 0 && options.toast) {
       toast.success(i18n.global.t('stores.game.toast.shlagpur', {
         amount: fmtAmount(amount),

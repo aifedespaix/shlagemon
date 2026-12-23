@@ -2,10 +2,12 @@ import type { SeriesStep } from '~/data/questSeries'
 import type { LootTierId } from '~/type/lootbox'
 import type { QuestStep, QuestTarget } from '~/type/quest'
 import type { SavageZoneId } from '~/type/zone'
+import type { DailyContext } from '~/utils/dailyQuests'
 import type { NotificationPoi } from '~/utils/notificationActions'
 import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
+import { eggTypeMap } from '~/constants/egg'
 import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
@@ -14,6 +16,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { useQuestDetailStore } from '~/stores/questDetail'
 import { useQuestsStore } from '~/stores/quests'
+import { dailyClaimable, drawDaily, drawReplacement } from '~/utils/dailyQuests'
 import { dayKey } from '~/utils/dayKey'
 import { featureAchievementValues } from '~/utils/featureAchievementValues'
 import { dollarsPerWin } from '~/utils/lootEconomy'
@@ -215,7 +218,87 @@ export const useQuests = createSharedComposable(() => {
   const arcVisible = computed(() => isZoneReachable({ id: ARC_VILLAGE }) || !!store.done[arcSteps[0]])
   const arcStep = computed(() => nextArcStep(store.done))
 
+  /* Quêtes du jour */
+  const poiOpen = (poi: PoiTarget) => !blockedByLevel(poi)
+
+  function dailyContext(): DailyContext {
+    const wild = savageQuestZones.filter(z => isZoneReachable(z))
+    const eggBox = useEggBoxStore()
+    const eggTypes = Object.entries(eggBox.eggs)
+      .filter(([, n]) => (n ?? 0) > 0)
+      .map(([id]) => eggTypeMap[id as keyof typeof eggTypeMap])
+    return {
+      types: [
+        ...new Set(wild.flatMap(z => (z.shlagemons ?? [])
+          .filter(m => m.speciality !== 'legendary')
+          .map(m => m.types[0].id))),
+      ],
+      zones: wild.map(z => z.id),
+      anomaly: anomaly.active,
+      arena: Object.values(player.arenaBadges).some(Boolean) && poiOpen('arena'),
+      hatch: eggBox.unlocked && poiOpen('poulailler'),
+      eggTypes,
+      inn: poiOpen('restHome'),
+      villageGame: poiOpen('minigame'),
+      pcGame: poiOpen('bar'),
+      casino: poiOpen('casino'),
+      expedition: laboratory.isUnlocked,
+    }
+  }
+
+  /**
+   * Nouveau tirage au changement de jour. Une horloge reculée ne redonne rien ;
+   * les récompenses oubliées la veille sont distribuées avant.
+   */
+  function refreshDaily(now = Date.now()) {
+    const today = dayKey(now)
+    if (!dex.shlagemons.length || (store.daily && store.daily.day >= today))
+      return
+    const quests = drawDaily(dailyContext())
+    if (!quests.length)
+      return
+    claim(dailyClaimable(store.daily))
+    store.setDaily(today, quests)
+  }
+
+  function rerollDaily(index: number) {
+    if (!store.daily || store.daily.rerolled)
+      return
+    const quest = drawReplacement(store.daily.quests, dailyContext())
+    if (quest)
+      store.rerollDaily(index, quest)
+  }
+
+  /** Où aller pour une quête du jour (rien pour celles qui se font partout). */
+  function dailyTarget(key: string, param?: string): QuestTarget | undefined {
+    if (key === 'zone')
+      return { kind: 'zone', zone: param! }
+    if (key === 'type') {
+      const zones = savageQuestZones.filter(z => isZoneReachable(z)
+        && z.shlagemons?.some(m => m.types[0].id === param))
+      const best = zones.find(z => z.id === zone.currentId) ?? zones.at(-1)
+      return best && { kind: 'zone', zone: best.id }
+    }
+    const poi = ({
+      arena: 'arena',
+      hatch: 'poulailler',
+      rest: 'restHome',
+      villagegame: 'minigame',
+      pcgame: 'bar',
+      blackjack: 'casino',
+      expedition: 'laboratory',
+    } as Partial<Record<string, PoiTarget>>)[key]
+    return poi && { kind: 'poi', poi }
+  }
+
   function rewardOf(id: string): QuestReward | null {
+    if (id.startsWith('daily:')) {
+      return {
+        box: id === 'daily:all'
+          ? 'rare'
+          : 'normal',
+      }
+    }
     if (id.startsWith('chapter:')) {
       const chapter = chapters.value.find(c => `chapter:${c.id}` === id)
       return chapter
@@ -284,6 +367,7 @@ export const useQuests = createSharedComposable(() => {
       ...arcSteps,
       ...questSeries.flatMap(s => s.steps.map(step => step.id)),
     ].filter(id => store.done[id])
+    ids.push(...dailyClaimable(store.daily))
     ids.push(...chapters.value.filter(c => chapterComplete(c, store.done)).map(c => `chapter:${c.id}`))
     return ids.filter(id => !store.claimed[id])
   })
@@ -312,8 +396,12 @@ export const useQuests = createSharedComposable(() => {
         inventory.add(reward.balls.id, reward.balls.qty)
       if (reward.item)
         inventory.add(reward.item, 1, { toast: true })
-      if (reward.box)
-        lootBox.grant(reward.box, 'quest', `quest:${id}`)
+      // Les identifiants du jour reviennent chaque jour : la clé porte la date.
+      if (reward.box) {
+        lootBox.grant(reward.box, 'quest', id.startsWith('daily:')
+          ? `quest:${id}:${store.daily?.day}`
+          : `quest:${id}`)
+      }
     })
     const { t } = i18n.global
     toast.success(t('components.quest.Panel.claimed', { n: pending.length }, pending.length), { category: 'achievement', level: 0, pop: true })
@@ -552,10 +640,16 @@ export const useQuests = createSharedComposable(() => {
       () => [
         satisfied.value.join(),
         zone.currentId,
+        // Une nouvelle partie n'a son Shlagémon qu'après ce premier passage.
+        dex.shlagemons.length > 0,
       ] as const,
-      scan,
+      () => {
+        scan()
+        refreshDaily()
+      },
       { immediate: true },
     )
+    useIntervalFn(() => refreshDaily(), 30_000)
   }
 
   /** Les trois tampons d'un carnet de zone. */
@@ -758,6 +852,9 @@ export const useQuests = createSharedComposable(() => {
   }
 
   return {
+    dailyTarget,
+    refreshDaily,
+    rerollDaily,
     stampsOf,
     stepText,
     questZone,

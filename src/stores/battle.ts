@@ -13,6 +13,7 @@ import { kitStatPercent } from '~/utils/enemyKit'
 import { fatigueOf } from '~/utils/fatigue'
 import { implantCritChance } from '~/utils/implants'
 import { sockBonus, walkieAssist } from '~/utils/oddItems'
+import { WEATHER_DAMAGE_MULTIPLIER } from '~/utils/weather'
 
 export interface AttackResult {
   damage: number
@@ -33,6 +34,7 @@ interface AttackModifiers {
 
 export const useBattleStore = defineStore('battle', () => {
   const dex = useShlagedexStore()
+  const weather = useWeatherStore()
   const audio = useAudioStore()
   const disease = useDiseaseStore()
   const manualAttack = useManualAttackStatsStore()
@@ -127,7 +129,11 @@ export const useBattleStore = defineStore('battle', () => {
     const defenseStat = isPlayerDefender
       ? dex.effectiveDefense(defender)
       : Math.round(defender.defense * (1 + kitStatPercent(defender, 'defense') / 100))
-    const baseAttack = Math.round(attackStat * atkBonus * musicBonus * shinyBonus)
+    // Météo et nuit : +20 % sur les types favorisés, des deux côtés. L'arène et le labo restent à l'abri.
+    const weatherBonus = weather.boosts(atkType) && !useArenaStore().inBattle && !useLaboratoryStore().isLegendaryBattleActive
+      ? WEATHER_DAMAGE_MULTIPLIER
+      : 1
+    const baseAttack = Math.round(attackStat * atkBonus * musicBonus * shinyBonus * weatherBonus)
     // Easter egg : anneau du cocu + joueur bourré = un critique sur deux.
     const cuckDrunk = isPlayerAttacker && attacker.heldItemId === cuckRing.id && isCuckDrunk(useBarStore().drunkLevel)
     const forcedCrit = cuckDrunk && nextCuckCrit(cuckCounters, attacker)

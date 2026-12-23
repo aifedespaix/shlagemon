@@ -29,6 +29,7 @@ export const PERSISTED_STORE_KEYS = [
   'equipment',
   'etron',
   'factory',
+  'festival',
   'game',
   'gameState',
   'inventory',

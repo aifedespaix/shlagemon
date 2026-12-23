@@ -66,6 +66,8 @@ export interface LootPity {
 
 /** Une boîte en attente d'ouverture. */
 export interface LootBoxEntry {
+  /** Coffre de fête : ses cadeaux en plus, voir `data/festivals`. */
+  readonly festival?: string
   readonly id: string
   readonly tier: LootTierId
   readonly source: LootSource

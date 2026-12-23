@@ -1,5 +1,6 @@
 import type { LootBoxEntry, LootContext, LootGift, LootOpening, LootPity, LootSource, LootTierId } from '~/type/lootbox'
 import { defineStore } from 'pinia'
+import { festivalById } from '~/data/festivals'
 import { kingBoxTiers, lootTiers } from '~/data/lootbox/tiers'
 import { savageZones } from '~/data/zones/savages'
 import { villageZones } from '~/data/zones/villages'
@@ -43,7 +44,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
    * @returns L'identifiant de la boîte, ou `null` si la clé était déjà utilisée.
    */
   /** `silent` : pas de ligne au journal (distribution groupée, annoncée en une fois). */
-  function grant(tier: LootTierId, source: LootSource, key?: string, silent = false): string | null {
+  function grant(tier: LootTierId, source: LootSource, key?: string, silent = false, festival?: string): string | null {
     if (key && granted.value[key])
       return null
     if (key)
@@ -55,6 +56,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       source,
       key,
       at: Date.now(),
+      festival,
     })
     // Journal line only (level 0): the feature that gives the box already shows it.
     // The shortcut opens the loot box manager.
@@ -178,6 +180,8 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       return null
     const box = pending.value[index]
     const result = rollBox(lootTiers[box.tier], rng, pity.value, ctx)
+    if (box.festival)
+      result.gifts.push(...festivalById(box.festival)?.chest?.extras ?? [])
     result.gifts.forEach(apply)
     pending.value.splice(index, 1)
     pity.value = result.pity
