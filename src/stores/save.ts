@@ -36,6 +36,7 @@ const PERSISTED_STORE_GETTERS = {
   equipment: useEquipmentStore,
   etron: useEtronStore,
   factory: useFactoryStore,
+  festival: useFestivalStore,
   game: useGameStore,
   gameState: useGameStateStore,
   inventory: useInventoryStore,

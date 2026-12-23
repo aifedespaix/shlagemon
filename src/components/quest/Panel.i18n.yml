@@ -40,6 +40,7 @@ fr:
   choose: Choisir une quête
   short:
     main: Principale
+    daily: Du jour
     arc: Ondéjeune
     books: Carnets
     discoveries: Découvertes
@@ -49,6 +50,25 @@ fr:
   details: Détails
   openPanel: Voir toutes les quêtes
   flag: Quête en cours
+  daily:
+    title: Quêtes du jour
+    line: Trois nouvelles chaque jour. Une quête ratée est juste remplacée.
+    reroll: Changer cette quête (une fois par jour)
+    bonus: Une boîte par quête. Les trois faites, une rare en plus.
+    quest:
+      type: Vaincre {n} Shlagémons de type {type}
+      zone: 'Gagner {n} combats : {zone}'
+      trainer: Battre {n} dresseurs
+      capture: Capturer {n} Shlagémons
+      arena: Gagner un combat d'arène (badge ou Défi)
+      hatch: Faire éclore un œuf
+      hatchType: Faire éclore un œuf {type}
+      rest: Mettre un Shlagémon à la sieste à l'auberge
+      villagegame: Gagner un mini-jeu de village
+      pcgame: Réussir un jeu sur un PC
+      blackjack: Jouer {n} mains de blackjack
+      expedition: Envoyer une expédition
+      purs: Gagner {n} Schlags purs
 en:
   secretFound: 'Secret quest found: {title}'
   tabs:
@@ -91,6 +111,7 @@ en:
   choose: Choose a quest
   short:
     main: Main
+    daily: Today
     arc: Ondéjeune
     books: Logbooks
     discoveries: Discoveries
@@ -100,3 +121,22 @@ en:
   details: Details
   openPanel: See all quests
   flag: Current quest
+  daily:
+    title: Daily quests
+    line: Three new ones every day. A missed one is simply replaced.
+    reroll: Swap this quest (once a day)
+    bonus: One box per quest. All three done, one extra rare box.
+    quest:
+      type: Beat {n} {type}-type Shlagémon
+      zone: 'Win {n} fights: {zone}'
+      trainer: Beat {n} trainers
+      capture: Catch {n} Shlagémon
+      arena: Win an arena fight (badge or Challenge)
+      hatch: Hatch an egg
+      hatchType: Hatch a {type} egg
+      rest: Put a Shlagémon down for a nap at the inn
+      villagegame: Win a village mini-game
+      pcgame: Solve a game on a PC
+      blackjack: Play {n} blackjack hands
+      expedition: Send an expedition
+      purs: Earn {n} pure Schlags
