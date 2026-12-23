@@ -114,6 +114,7 @@ const expeditions = useLaboratoryExpeditionStore()
 const weeklyBonusActive = computed(() => !!activeDexShlagemon.value?.base.types.some(ty => ty.id === weeklyType()))
 
 const combo = useLaboratoryCombo()
+const mainPanel = useMainPanelStore()
 const wave = useLaboratoryWave()
 const autoShooter = useAutoShooterStore()
 const autoPanelOpen = ref(false)
@@ -814,12 +815,22 @@ const labMood = computed<LabMood>(() => {
     ? 'taurus'
     : 'calm'
 })
+/**
+ * Coupe la partition de l'espace. Elle avait remplacé la musique du labo : la
+ * relancer, sauf si une autre (combat) a déjà pris la suite.
+ */
+function stopSpaceMusic() {
+  audio.stopLabScore()
+  if (!audio.currentMusic && mainPanel.current === 'laboratory')
+    audio.fadeToMusic(defaultMusic)
+}
+
 watch(scoreActive, (active) => {
   sceneHandle?.setEventsEnabled(active)
   if (active)
     audio.startLabScore()
   else
-    audio.stopLabScore()
+    stopSpaceMusic()
 }, { immediate: true })
 watch(() => hasMilestone(autoShooter.levels, 'lasers'), golden => sceneHandle?.setGoldenLasers(golden))
 watch(labMood, mood => audio.setLabMood(mood))

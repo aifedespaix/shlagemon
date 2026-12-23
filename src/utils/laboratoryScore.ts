@@ -13,7 +13,7 @@ export type LabMood = 'calm' | 'taurus' | 'squadron' | 'mother' | 'storm' | 'bel
 
 type BassStyle = 'none' | 'sub' | 'pedal' | 'pulse' | 'drive'
 type ArpStyle = 'none' | 'slow' | 'bell' | 'pent' | 'fast'
-type DrumStyle = 'none' | 'heart' | 'four' | 'war' | 'break'
+type DrumStyle = 'none' | 'epic' | 'heart' | 'four' | 'war' | 'break'
 
 interface Chord {
   root: number
@@ -28,6 +28,10 @@ interface MoodSpec {
   arp: ArpStyle
   drums: DrumStyle
   stab: boolean
+  /** Niveau de sortie de l'humeur, calé pour sonner au même volume que les pistes du jeu. */
+  level: number
+  /** Thème héroïque joué aux cuivres, une phrase sur deux. */
+  theme?: boolean
   /** Mélodie principale (supersaw) et roulements de caisse claire. */
   lead?: boolean
   /** Sons diégétiques tirés au hasard : type, probabilité par mesure. */
@@ -54,8 +58,10 @@ const MOODS: Record<LabMood, MoodSpec> = {
     pad: 0.9,
     bass: 'sub',
     arp: 'slow',
-    drums: 'none',
+    drums: 'epic',
     stab: false,
+    theme: true,
+    level: 2.7,
     world: [
       { kind: 'labRadio', chance: 0.12 },
     ],
@@ -77,6 +83,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'bell',
     drums: 'heart',
     stab: false,
+    level: 3.0,
     world: [
       { kind: 'labLock', chance: 0.4 },
     ],
@@ -94,6 +101,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'fast',
     drums: 'four',
     stab: false,
+    level: 2.2,
     world: [
       { kind: 'labFlyby', chance: 0.7 },
       { kind: 'labRadio', chance: 0.45 },
@@ -118,6 +126,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'none',
     drums: 'war',
     stab: true,
+    level: 2.0,
     world: [
       { kind: 'labHum', chance: 0.35 },
       { kind: 'labAlarm', chance: 0.18 },
@@ -138,6 +147,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'bell',
     drums: 'none',
     stab: false,
+    level: 3.3,
     world: [
       { kind: 'labWhoosh', chance: 0.4 },
     ],
@@ -155,6 +165,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'pent',
     drums: 'break',
     stab: false,
+    level: 2.4,
     world: [
       { kind: 'labRadio', chance: 0.3 },
     ],
@@ -173,6 +184,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     arp: 'fast',
     drums: 'heart',
     stab: false,
+    level: 3.3,
     world: [],
   },
   // Rafale en cours : le « drop », tout plein, qui donne envie de ne pas relâcher.
@@ -190,6 +202,7 @@ const MOODS: Record<LabMood, MoodSpec> = {
     drums: 'four',
     stab: false,
     lead: true,
+    level: 2.2,
     world: [],
   },
 }
@@ -345,6 +358,31 @@ const LEAD_BARS: number[][] = [
     -1,
   ],
 ]
+/**
+ * Thème héroïque de l'espace : [pas, degré de ré mineur, durée en pas], une
+ * mesure par accord (ré mineur, si bémol, fa, do).
+ */
+const HERO_BARS: Array<Array<[number, number, number]>> = [
+  [
+    [0, 7, 6],
+    [6, 11, 10],
+  ],
+  [
+    [0, 12, 6],
+    [6, 11, 2],
+    [8, 9, 8],
+  ],
+  [
+    [0, 11, 4],
+    [4, 13, 4],
+    [8, 14, 8],
+  ],
+  [
+    [0, 13, 10],
+    [10, 11, 6],
+  ],
+]
+
 const degreeToMidi = (degree: number) => 38 + 12 * Math.floor(degree / 7) + D_MINOR[((degree % 7) + 7) % 7]
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
@@ -371,6 +409,18 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
   master.gain.value = 0
   master.gain.setTargetAtTime(volume, ctx.currentTime, 1.2)
   master.connect(destination)
+  // Tout passe par `mix` (niveau de l'humeur) puis par un limiteur, pour jouer
+  // fort sans saturer.
+  const limiter = ctx.createDynamicsCompressor()
+  limiter.threshold.value = -10
+  limiter.knee.value = 6
+  limiter.ratio.value = 12
+  limiter.attack.value = 0.004
+  limiter.release.value = 0.25
+  limiter.connect(master)
+  const mix = ctx.createGain()
+  mix.gain.value = MOODS.calm.level
+  mix.connect(limiter)
   const echo = ctx.createDelay(1)
   const echoFeedback = ctx.createGain()
   const echoTone = ctx.createBiquadFilter()
@@ -384,7 +434,7 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
   const echoOut = ctx.createGain()
   echoOut.gain.value = 0.5
   echoTone.connect(echoOut)
-  echoOut.connect(master)
+  echoOut.connect(mix)
   const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
   const nd = noise.getChannelData(0)
   for (let i = 0; i < nd.length; i++)
@@ -413,7 +463,7 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
       last = filter
     }
     last.connect(gain)
-    gain.connect(master)
+    gain.connect(mix)
     if (o.send) {
       const send = ctx.createGain()
       send.gain.value = o.send
@@ -439,7 +489,7 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur)
     source.connect(filter)
     filter.connect(gain)
-    gain.connect(master)
+    gain.connect(mix)
     source.start(t, Math.random() * 0.5)
     source.stop(t + dur + 0.05)
   }
@@ -607,7 +657,39 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
         }
       }
     }
+    if (spec.theme && bar % 8 < 4) {
+      for (const [at, degree, length] of HERO_BARS[bar % HERO_BARS.length]) {
+        if (at !== stepIndex)
+          continue
+        const midi = degreeToMidi(degree) + 12
+        // Cuivres : deux dents de scie désaccordées et l'octave en dessous.
+        for (const [note, detune] of [
+          [midi, -7],
+          [midi, 7],
+          [midi - 12, 0],
+        ]) {
+          tone(t, stepDur * length * 1.15, hz(note), {
+            type: 'sawtooth',
+            vol: 0.05,
+            attack: 0.09,
+            lp: 900,
+            lpEnd: 2600,
+            detune,
+            send: 0.3,
+          })
+        }
+      }
+    }
     switch (spec.drums) {
+      case 'epic':
+        // Timbales au début de la mesure, roulement avant la reprise du thème.
+        if (stepIndex === 0)
+          tom(t, 73, 0.4)
+        if (stepIndex === 10)
+          tom(t, 55, 0.22)
+        if (bar % 4 === 3 && stepIndex >= 12)
+          tom(t, 73, 0.12 + (stepIndex - 12) * 0.07)
+        break
       case 'heart':
         if (stepIndex === 0 || stepIndex === 3) {
           tom(t, 70, stepIndex === 0
@@ -707,6 +789,7 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
         const crash = pending
         mood = crash
         pending = null
+        mix.gain.setTargetAtTime(MOODS[mood].level, nextTime, 0.2)
         hit(nextTime, 1.4, {
           type: 'bandpass',
           f: 400,

@@ -149,6 +149,15 @@ export const useAudioStore = defineStore('audio', () => {
   let fadeTimer: ReturnType<typeof useTimeoutFn> | null = null
   let fadingOut: Howl | null = null
 
+  /** Stops at once the music a previous crossfade was still fading out. */
+  function dropFadingMusic() {
+    fadeTimer?.stop()
+    fadeTimer = null
+    fadingOut?.stop()
+    fadingOut?.unload()
+    fadingOut = null
+  }
+
   function fadeToMusic(track: string) {
     if (isServer)
       return
@@ -160,15 +169,7 @@ export const useAudioStore = defineStore('audio', () => {
     if (getTrackSrc(currentMusic.value) === track)
       return
 
-    if (fadeTimer) {
-      fadeTimer.stop()
-      if (fadingOut) {
-        fadingOut.stop()
-        fadingOut.unload()
-        fadingOut = null
-      }
-      fadeTimer = null
-    }
+    dropFadingMusic()
 
     noteHeard(track)
     const old = currentMusic.value
@@ -240,15 +241,15 @@ export const useAudioStore = defineStore('audio', () => {
   }
 
   function stopMusic() {
-    if (isServer || !currentMusic.value)
+    if (isServer)
+      return
+    // Sans cela, la piste en train de s'éteindre restait en boucle, inaudible.
+    dropFadingMusic()
+    if (!currentMusic.value)
       return
     currentMusic.value.stop()
     currentMusic.value.unload()
     currentMusic.value = null
-    if (fadeTimer) {
-      fadeTimer.stop()
-      fadeTimer = null
-    }
   }
 
   /** Whether effects of this category are heard: effects on and category kept. */
