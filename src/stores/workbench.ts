@@ -1,7 +1,8 @@
 import type { Upgrade } from '~/data/workbench'
 import { defineStore } from 'pinia'
 import { bouillie } from '~/data/items/cocktails'
-import { FUSION_SIZE, fusionOf, matchRecipe, recipeCost, recipes, UPGRADE_COST } from '~/data/workbench'
+import { THROW_BATCH } from '~/data/items/throwables'
+import { FUSION_SIZE, fusionOf, matchRecipe, recipeCost, recipes, throwableFrom, UPGRADE_COST } from '~/data/workbench'
 
 export type CraftOutcome
   = | { kind: 'crafted', item: string }
@@ -9,6 +10,7 @@ export type CraftOutcome
     | { kind: 'short', item: string }
     | { kind: 'fused', item: string, qty: number }
     | { kind: 'broke', item: string }
+    | { kind: 'forged', item: string, qty: number }
     | { kind: 'top', item: string }
     | { kind: 'mush' }
     | { kind: 'identical' }
@@ -64,6 +66,17 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     inventory.remove(id, FUSION_SIZE * times)
     inventory.add(fusion.to, times)
     return { kind: 'fused', item: fusion.to, qty: times }
+  }
+
+  /** Trois potions hyper identiques donnent une poignée d'objets à lancer. */
+  function forge(id: string, times = 1): CraftOutcome {
+    const inventory = useInventoryStore()
+    const item = throwableFrom(id)
+    if (!item || times < 1 || (inventory.items[id] ?? 0) < FUSION_SIZE * times)
+      return { kind: 'empty' }
+    inventory.remove(id, FUSION_SIZE * times)
+    inventory.add(item, THROW_BATCH * times)
+    return { kind: 'forged', item, qty: THROW_BATCH * times }
   }
 
   /** Coule des potions dans un anneau du sac pour le monter d'un cran. */
@@ -132,6 +145,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     done,
     fusable,
     fuse,
+    forge,
     upgrade,
     craft,
     reset,

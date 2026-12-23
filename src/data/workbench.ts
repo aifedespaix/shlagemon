@@ -2,6 +2,7 @@ import type { BoostStat } from './items/cocktails'
 import type { Item } from '~/type/item'
 import { allItems } from './items'
 import { demiPeche, diabolo, grog, jaja } from './items/cocktails'
+import { throwables } from './items/throwables'
 import { binLid } from './items/wearables/binLid'
 import { merdantSatchel } from './items/wearables/merdantSatchel'
 import { nailBat } from './items/wearables/nailBat'
@@ -112,3 +113,8 @@ export const upgrades: Upgrade[] = (['attack', 'defense', 'vitality', 'xp'] sati
     { from: `${stat}-ring`, to: `advanced-${stat}-ring`, potion: `super-${stat}-potion` },
     { from: `advanced-${stat}-ring`, to: `${stat}-amulet`, potion: `hyper-${stat}-potion` },
   ])
+
+/** L'objet à lancer qui sort de trois de ces potions (hyper seulement). */
+export function throwableFrom(id: string): string | undefined {
+  return throwables.find(t => t.from === id)?.id
+}

@@ -435,6 +435,40 @@ components:
     ExhaustedBanner:
       text: '{name} est à bout de souffle : dégâts ÷10. Un lit « Au Veau Couché » le remettrait sur pied.'
       inn: À l'auberge
+    ItemDock:
+      change: Changer d’objet (touche L)
+      king: Fabuleuse
+      kingHint: 'Maintiens : soin ou dégâts'
+      kingUsed: Déjà bue
+      drunk: bue
+      forbidden: Interdit ici
+      cooling: Ton bras recharge
+      active: Déjà en place
+      recipe: 'À l’Établi : 3 potions hyper'
+      seconds: '{n} s'
+      value:
+        grenade: −{n} %
+        net: +20 %
+        diploma: XP ×3
+        lid: 2 coups
+        kebab: 1 PV
+      effect:
+        grenade: Sur ses PV
+        net: Pour le capturer
+        diploma: S’il tombe
+        lid: Te protège
+        kebab: Tu survis
+      pop:
+        grenade: Boum !
+        net: Coincé !
+        diploma: Diplômé !
+        lid: Protégé !
+        kebab: Sursis !
+      group:
+        king: Contre le roi
+        kingLocked: Contre un roi seulement
+        enemy: Sur lui
+        self: Sur toi
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -2216,6 +2250,7 @@ components:
         top: Au-dessus de l’hyper, rien. Même moi je n’oserais pas le promettre.
         identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
         empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
+        forged: Des produits à lancer. Mes avocats déconseillent le mot « armes ».
   settings:
     AccessibilityTab:
       autoHide:
@@ -6350,6 +6385,7 @@ components:
       tooPoor: pas assez de thunes
       worn: 'porté : retire-le d’abord'
       empty: Rien à fondre. Reviens avec {n} potions identiques.
+      throwables: 'Trois hyper : {n} objets à lancer en combat'
     Modal:
       title: L’Établi
       open: L’Établi
@@ -6372,6 +6408,7 @@ components:
       mush: Raté. Les trois potions y passent, il te reste un pot de Bouillie.
       identical: Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».
       empty: Il te manque des potions.
+      forged: 'Prêt à lancer : {qty} × {item}.'
     RiddleModal:
       slot: Emplacement vide
       remove: Retirer {item}
@@ -6959,6 +6996,27 @@ data:
         name: Bouillie
         description: Un mélange raté. Bois, on ne sait jamais.
         details: Un effet au hasard, du bon coup de fouet à la honte pure.
+    throwables:
+      grenade:
+        name: Grenade
+        description: Retire 25 % des PV max de l’adversaire.
+        details: Dégoupille, compte jusqu’à pas longtemps et lance. 10 % seulement contre un roi.
+      net:
+        name: Filet à cons
+        description: L’adversaire devient 20 % plus facile à capturer.
+        details: Maille large, conçu pour les gros spécimens. Vaut jusqu’à la fin de ce combat.
+      diploma:
+        name: Bombe à diplômes
+        description: S’il tombe, il rapporte trois fois plus d’XP.
+        details: Il explose en attestations de formation. Ton Shlagémon les lit toutes.
+      lid:
+        name: Couvercle
+        description: Bloque les deux prochains coups reçus.
+        details: Un couvercle de poubelle jetable, parce que rien ne dure.
+      kebab:
+        name: Kebab de secours
+        description: Le prochain coup fatal te laisse à 1 PV.
+        details: Sauce blanche, salade, tomate, oignon, et l’envie de vivre.
   kings:
     plaine-kekette:
       dialogBefore: On est en direct ! Alors toi, t'es qui, tu viens d'où ? Non, laisse, j'ai déjà mon avis. Je l'avais avant que t'arrives.

@@ -431,6 +431,40 @@ components:
     ExhaustedBanner:
       text: '{name} is out of breath: damage ÷10. A bed at "Au Veau Couché" would fix it.'
       inn: To the inn
+    ItemDock:
+      change: Change item (L key)
+      king: Fabulous
+      kingHint: 'Hold: heal or damage'
+      kingUsed: Already drunk
+      drunk: gone
+      forbidden: Not allowed here
+      cooling: Your arm is resting
+      active: Already in place
+      recipe: 'At the Workbench: 3 hyper potions'
+      seconds: '{n}s'
+      value:
+        grenade: −{n}%
+        net: +20%
+        diploma: XP ×3
+        lid: 2 hits
+        kebab: 1 HP
+      effect:
+        grenade: On its HP
+        net: To catch it
+        diploma: If it falls
+        lid: Guards you
+        kebab: You live
+      pop:
+        grenade: Boom!
+        net: Caught up!
+        diploma: Graduated!
+        lid: Covered!
+        kebab: Spared!
+      group:
+        king: Against the king
+        kingLocked: Kings only
+        enemy: On it
+        self: On you
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -2209,6 +2243,7 @@ components:
         top: Nothing above hyper. Even I would not dare promise it.
         identical: Three of a kind? That is not an experiment, that is a photocopy.
         empty: No sample, no result. For once I admit it.
+        forged: Throwable products. My lawyers advised against the word “weapons”.
   settings:
     AccessibilityTab:
       autoHide:
@@ -6343,6 +6378,7 @@ components:
       tooPoor: too broke
       worn: 'worn: take it off first'
       empty: Nothing to melt. Come back with {n} identical potions.
+      throwables: 'Three hypers: {n} items to throw in a fight'
     Modal:
       title: The Workbench
       open: The Workbench
@@ -6365,6 +6401,7 @@ components:
       mush: Wrong. All three are gone, you are left with a jar of Gunk.
       identical: Three of a kind is no recipe. That goes in “Melt”.
       empty: You are short of potions.
+      forged: 'Ready to throw: {qty} × {item}.'
     RiddleModal:
       slot: Empty slot
       remove: Remove {item}
@@ -6952,6 +6989,27 @@ data:
         name: Gunk
         description: A failed mix. Drink it, you never know.
         details: A random effect, from a nice boost to pure shame.
+    throwables:
+      grenade:
+        name: Grenade
+        description: Takes 25% of the opponent’s max HP.
+        details: Pull the pin, count to not very long and throw. Only 10% against a king.
+      net:
+        name: Moron Net
+        description: The opponent is 20% easier to capture.
+        details: Wide mesh, built for large specimens. Lasts until this fight ends.
+      diploma:
+        name: Diploma Bomb
+        description: If it goes down, it gives three times more XP.
+        details: It bursts into training certificates. Your Shlagémon reads every one.
+      lid:
+        name: Lid
+        description: Blocks the next two hits you take.
+        details: A disposable bin lid, because nothing lasts.
+      kebab:
+        name: Emergency Kebab
+        description: The next fatal hit leaves you on 1 HP.
+        details: White sauce, lettuce, tomato, onion, and the will to live.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.

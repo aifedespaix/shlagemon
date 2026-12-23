@@ -46,8 +46,11 @@ const props = withDefaults(defineProps<{
   capture?: CaptureState | null
   /** Potions passives actives (carte du joueur) : pastilles à fond progressif. */
   effects?: ActiveEffect[]
+  /** Effets des objets lancés (filet, couvercle…) : icône et courte valeur. */
+  tags?: { id: string, icon: string, value: string, label: string }[]
 }>(), {
   barKind: 'none',
+  tags: () => [],
   barValue: 0,
   barLabel: '',
   statusLabel: '',
@@ -172,6 +175,9 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
             <div class="row chips">
               <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
               <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
+              <span v-for="tag in tags" :key="tag.id" v-tooltip="tag.label" class="throw-tag" :aria-label="tag.label">
+                <span :class="tag.icon" aria-hidden="true" />{{ tag.value }}
+              </span>
             </div>
             <BattleEffectChips v-if="effects.length" :effects="effects" />
           </div>
@@ -199,6 +205,18 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
 </template>
 
 <style scoped>
+.throw-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 99px;
+  border: 1px solid var(--sc-divider);
+  padding: 0 6px 0 3px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+}
 .info-card {
   --card-w: 208px;
   --seal-w: 34px;

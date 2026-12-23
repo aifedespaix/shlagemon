@@ -61,6 +61,7 @@ export const PERSISTED_STORE_KEYS = [
   'spaceCroa',
   'splotireichy',
   'stats',
+  'throwables',
   'workbench',
   'zone',
   'zoneProgress',

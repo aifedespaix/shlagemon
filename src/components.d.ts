@@ -59,7 +59,7 @@ declare module 'vue' {
     BattleFightKingButton: typeof import('./components/battle/FightKingButton.vue')['default']
     BattleHeader: typeof import('./components/battle/Header.vue')['default']
     BattleInfoCard: typeof import('./components/battle/InfoCard.vue')['default']
-    BattleKingPotionButton: typeof import('./components/battle/KingPotionButton.vue')['default']
+    BattleItemDock: typeof import('./components/battle/ItemDock.vue')['default']
     BattleKingScouting: typeof import('./components/battle/KingScouting.vue')['default']
     BattleLevelSeal: typeof import('./components/battle/LevelSeal.vue')['default']
     BattleMain: typeof import('./components/battle/Main.vue')['default']

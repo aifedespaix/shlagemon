@@ -1775,6 +1775,7 @@ const ui = useUIStore()
               <BattleRound
                 :player="activePlayer"
                 :enemy="finaleEnemy"
+                items="forbidden"
                 :capture-enabled="false"
                 :force-show-owned-ball="true"
                 :damage-multiplier="finaleDamageMultiplier"
@@ -1856,6 +1857,7 @@ const ui = useUIStore()
               <BattleRound
                 :player="activePlayer"
                 :enemy="legendaryEnemy"
+                items="boss"
                 :force-show-owned-ball="true"
                 :damage-multiplier="legendaryDamageMultiplier"
                 @end="onLegendaryBattleEnd"
