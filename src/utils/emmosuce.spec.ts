@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { emmosuceSpecials } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import { lootFamilies } from '~/utils/lootFloor'
-import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, EMM_MAX_EVOLUTION, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
+import { buildShelf, buildWanted, buyPoints, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, EMM_MAX_EVOLUTION, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
 
 const items: Item[] = [
   {
@@ -361,5 +361,38 @@ describe('arrivages', () => {
     expect(Object.values(pack).reduce((a, b) => a + b, 0)).toBe(20)
     expect(pack['oeuf-psy']).toBe(2)
     expect(Object.keys(rollEggPack(3, 0))).not.toContain('oeuf-psy')
+  })
+})
+
+describe('points à l\'achat', () => {
+  it('rapporte le tiers d\'un don et garde le reste', () => {
+    expect(buyPoints(1, 0, 40)).toEqual({ points: 0, thirds: 1 })
+    expect(buyPoints(1, 2, 40)).toEqual({ points: 1, thirds: 0 })
+    expect(buyPoints(12, 0, 40)).toEqual({ points: 4, thirds: 0 })
+  })
+  it('respecte le plafond horaire', () => {
+    expect(buyPoints(300, 0, 5).points).toBe(5)
+    expect(buyPoints(300, 0, -3).points).toBe(0)
+  })
+  it('déduit du don les points déjà touchés à l\'achat', () => {
+    const item = allItems.find(i => i.id === 'super-potion')!
+    const state = {
+      hour: 0,
+      hourPoints: 0,
+      day: 0,
+      counts: {},
+      wantedWindow: 0,
+      wantedClaimed: [],
+    }
+    const plain = quoteDonation([
+      { item, qty: 3 },
+    ], state, [], 1).points
+    const bought = quoteDonation([
+      { item, qty: 3 },
+    ], {
+      ...state,
+      credit: { 'super-potion': 1 },
+    }, [], 1).points
+    expect(bought).toBe(plain - 1)
   })
 })

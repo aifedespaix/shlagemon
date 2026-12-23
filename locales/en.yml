@@ -2041,6 +2041,12 @@ components:
         none: Nothing to give
         points: +{pts} points
         count: '{n} useless item | {n} useless items'
+      news:
+        tab: New
+        item: New
+        points: +{n} loyalty pt
+        pointsAll: +{n} pt for all
+        buyHint: Buying also earns points (a third of a donation, {cap} at most per hour). They are deducted if you then donate the same item.
     LaboratoryBoss:
       noHealLeft: No healing left until the next checkpoint.
       knockedOut: This Shlagemon is knocked out for this fight.

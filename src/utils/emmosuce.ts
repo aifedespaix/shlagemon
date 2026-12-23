@@ -290,6 +290,36 @@ export function secondsToRestock(now: number): number {
   return 3600 - (d.getMinutes() * 60 + d.getSeconds())
 }
 
+/* ───────────── Points de fidélité à l'achat ───────────── */
+
+/** Un achat rapporte le tiers d'un don : même à −60 %, donner reste plus avantageux. */
+export const BUY_POINTS_DIVISOR = 3
+/** Points d'achat maximum par heure, à part du plafond des dons. */
+export const BUY_HOURLY_CAP = 40
+
+/** « Poids » d'un arrivage, sur le même barème que les dons d'objets. */
+export function pointsForPrice(price: number): number {
+  if (price < 200)
+    return 1
+  if (price < 2000)
+    return 3
+  if (price < 20000)
+    return 12
+  return 30
+}
+
+/**
+ * Points d'un achat. `thirds` est le reste des achats précédents (en tiers de point) :
+ * les petites potions finissent ainsi par compter. `room` est ce qui reste sous le plafond.
+ */
+export function buyPoints(weight: number, thirds: number, room: number): { points: number, thirds: number } {
+  const total = thirds + weight
+  return {
+    points: Math.min(Math.max(0, room), Math.floor(total / BUY_POINTS_DIVISOR)),
+    thirds: total % BUY_POINTS_DIVISOR,
+  }
+}
+
 /* ───────────── Barème des dons : variété, rendements décroissants, objets recherchés ───────────── */
 
 /** Points de base maximum qu'on peut gagner par heure en donnant (hors bonus des objets recherchés). */
@@ -311,6 +341,8 @@ export const WANTED_COUNT = 3
 export const WANTED_BONUS = [40, 90, 160] as const
 
 export interface DonationState {
+  /** Points d'achat à déduire, par objet. */
+  credit?: Record<string, number>
   /** Heure (hourKey) et points de base déjà gagnés dans cette heure. */
   hour: number
   hourPoints: number
@@ -404,8 +436,11 @@ export function quoteDonation(
   for (const { item, qty } of entries) {
     const pts = donationPoints(item)
     const base = counts[item.id] ?? 0
+    let own = 0
     for (let i = 0; i < qty; i++)
-      raw += pts * dailyMultiplier(base + i)
+      own += pts * dailyMultiplier(base + i)
+    // Les points déjà touchés à l'achat de cet objet sont déduits : pas de boucle acheter puis redonner.
+    raw += own - Math.min(own, state.credit?.[item.id] ?? 0)
   }
   const room = Math.max(0, HOURLY_CAP - done)
   const capped = Math.min(raw, room)

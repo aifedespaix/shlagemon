@@ -2048,6 +2048,12 @@ components:
         none: Rien à donner
         points: +{pts} points
         count: '{n} objet inutile | {n} objets inutiles'
+      news:
+        tab: Nouveau
+        item: Nouveau
+        points: +{n} pt fidélité
+        pointsAll: +{n} pt le tout
+        buyHint: Acheter rapporte aussi des points (trois fois moins qu'un don, {cap} maximum par heure). Ils sont déduits si tu redonnes ensuite le même objet.
     LaboratoryBoss:
       noHealLeft: Plus de soin avant le prochain point de sauvegarde.
       knockedOut: Ce Shlagémon est K.O. pour ce combat.

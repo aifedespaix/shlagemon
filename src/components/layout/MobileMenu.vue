@@ -122,6 +122,21 @@ function onGame() {
 
 const notifications = useNotificationsStore()
 
+/** Toucher la pastille d'un onglet : marque comme vu et ouvre son menu, sans le refermer. */
+function onBadge(item: Extract<NavItem, { tab: string }>) {
+  if (item.disabled)
+    return
+  item.markSeen()
+  if (mobile.current !== item.tab)
+    item.onClick()
+}
+
+/** Même chose pour la pastille « nouvelles zones » : elle ouvre la carte. */
+function onZoneBadge() {
+  visit.markAllAccessibleVisited()
+  onGame()
+}
+
 type NavItem = {
   id: 'mode'
 } | {
@@ -239,7 +254,7 @@ const items = computed<NavItem[]>(() => [
             size="xs"
             class="-right-1 -top-1"
             clearable
-            @clear="visit.markAllAccessibleVisited()"
+            @clear="onZoneBadge"
           >{{ newZoneCount }}</UiBadge>
         </span>
         <span
@@ -286,7 +301,7 @@ const items = computed<NavItem[]>(() => [
             size="xs"
             class="-right-0.5 -top-1"
             :clearable="item.count > 0 && !item.persistent"
-            @clear="item.markSeen()"
+            @clear="onBadge(item)"
           >{{ item.count > 99 ? '99+' : item.count > 0 ? item.count : '' }}</UiBadge>
         </span>
         <span

@@ -6,6 +6,9 @@ import { labbeBiere } from '~/data/characters/labbe-biere'
 import { emmosuceSpecials } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import {
+  BUY_HOURLY_CAP,
+  dayOf,
+  hourKey,
   isTradable,
   secondsToRestock,
   secondsToWantedChange,
@@ -175,6 +178,42 @@ const openShelf = computed(() => shelf.value.filter(s => s.lockedUntil === null)
 const lockedShelf = computed(() => shelf.value.filter(s => s.lockedUntil !== null))
 const openSpecials = computed(() => specials.value.filter(s => s.offer.open))
 const lockedSpecials = computed(() => specials.value.filter(s => !s.offer.open))
+
+/* Nouveautés : l'onglet appelle tant que l'étal de l'heure ou les arrivages du jour n'ont pas été vus. */
+const newShelf = computed(() => emmosuce.seenShelfHour !== hourKey(now.value))
+const newSpecials = computed(() => openSpecials.value.length > 0 && emmosuce.seenSpecialDay !== dayOf(hourKey(now.value)))
+const isNewTab = (id: string) => (id === 'shelf' && newShelf.value) || (id === 'specials' && newSpecials.value)
+/** Étiquettes « Nouveau » : gardées le temps de la visite. */
+const freshShelf = ref(new Set<string>())
+const freshSpecials = ref(new Set<string>())
+const viewed = computed(() => {
+  if (!width.value || (!wide.value && tab.value === 'don'))
+    return null
+  const ids = pane.value === 'shelf'
+    ? openShelf.value.map(s => s.itemId)
+    : openSpecials.value.map(s => s.def.id)
+  return `${pane.value}:${ids.join(',')}:${hourKey(now.value)}`
+})
+watch(viewed, (key) => {
+  if (!key)
+    return
+  const [kind, list] = key.split(':') as ['shelf' | 'specials', string]
+  const ids = list
+    ? list.split(',')
+    : []
+  // Toute première visite : tout serait « nouveau », on ne marque rien.
+  const first = !emmosuce.seenIds.length
+  const news = emmosuce.markSeen(kind, ids, now.value)
+  if (first)
+    return
+  const set = kind === 'shelf'
+    ? freshShelf
+    : freshSpecials
+  set.value = new Set([
+    ...set.value,
+    ...news,
+  ])
+})
 const card = ref(false)
 function buySpecial(id: string) {
   if (emmosuce.buySpecial(id, now.value)) {
@@ -252,9 +291,10 @@ function createIntro(next: () => void): DialogNode[] {
             :class="wide ? 'w-[22rem] shrink-0' : 'flex-1'"
           >
             <nav v-if="!wide" class="tabs shrink-0" role="tablist">
-              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :data-testid="`emm-tab-${id}`" @click="tab = id">
+              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :class="{ fresh: isNewTab(id) && pane !== id }" :data-testid="`emm-tab-${id}`" @click="tab = id">
                 {{ t(`components.panel.Emmosuce.tabs.${id}`) }}
                 <span v-if="id === 'don' && quickList.count" class="badge">+{{ quickList.points }}</span>
+                <span v-if="isNewTab(id) && pane !== id" class="new-dot"><span class="sr-only">{{ t('components.panel.Emmosuce.news.tab') }}</span></span>
               </button>
             </nav>
             <EmmosuceTicket class="min-h-44 flex-1" :lines="ticketLines" :count="quickList.count" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="modal = true" />
@@ -281,9 +321,10 @@ function createIntro(next: () => void): DialogNode[] {
           <!-- Rayons de l'heure et arrivages -->
           <div v-if="wide || pane !== 'don'" class="min-h-0 min-w-0 flex flex-1 flex-col gap-2">
             <nav class="tabs shrink-0" role="tablist">
-              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :data-testid="`emm-tab-${id}`" @click="tab = id">
+              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :class="{ fresh: isNewTab(id) && pane !== id }" :data-testid="`emm-tab-${id}`" @click="tab = id">
                 {{ t(`components.panel.Emmosuce.tabs.${id}`) }}
                 <span v-if="id === 'don' && quickList.count" class="badge">+{{ quickList.points }}</span>
+                <span v-if="isNewTab(id) && pane !== id" class="new-dot"><span class="sr-only">{{ t('components.panel.Emmosuce.news.tab') }}</span></span>
               </button>
             </nav>
             <p class="shrink-0 text-right text-[11px] text-gray-600 dark:text-gray-300">
@@ -303,6 +344,9 @@ function createIntro(next: () => void): DialogNode[] {
                   :remaining="emmosuce.remaining(slot, now)"
                   :afford-one="canAfford(slot, 1)"
                   :afford-all="canAfford(slot, Math.max(1, emmosuce.remaining(slot, now)))"
+                  :points-one="emmosuce.shelfPoints(slot, 1, now)"
+                  :points-all="emmosuce.shelfPoints(slot, emmosuce.remaining(slot, now), now)"
+                  :fresh="freshShelf.has(slot.itemId)"
                   @buy="qty => buy(slot, qty)"
                 />
                 <li v-if="lockedShelf.length" class="locked">
@@ -319,6 +363,8 @@ function createIntro(next: () => void): DialogNode[] {
                   :price="sp.offer.price"
                   :left="sp.offer.left"
                   :afford="game.shlagidolar >= sp.offer.price"
+                  :points="emmosuce.specialPoints(sp.offer.price, now)"
+                  :fresh="freshSpecials.has(sp.def.id)"
                   @buy="buySpecial(sp.def.id)"
                 />
                 <li v-if="lockedSpecials.length" class="locked">
@@ -336,6 +382,7 @@ function createIntro(next: () => void): DialogNode[] {
         <div class="flex flex-col gap-2 text-xs text-gray-600 dark:text-gray-300">
           <EmmosuceLoyaltyCard :points="emmosuce.points" :level="level" />
           <p>{{ t('components.panel.Emmosuce.donate.hint') }}</p>
+          <p>{{ t('components.panel.Emmosuce.news.buyHint', { cap: BUY_HOURLY_CAP }) }}</p>
           <p>{{ t('components.panel.Emmosuce.wanted.intro') }}</p>
           <p>{{ t('components.panel.Emmosuce.specials.intro') }}</p>
           <p>{{ t('components.panel.Emmosuce.details.body') }}</p>
@@ -388,6 +435,38 @@ function createIntro(next: () => void): DialogNode[] {
   padding: 0.05rem 0.35rem;
   font-size: 0.65rem;
   color: #1a0d00;
+}
+.new-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-left: 0.35rem;
+  border-radius: 9999px;
+  background: #ffb800;
+}
+.tabs button.fresh {
+  box-shadow: inset 0 0 0 2px #ffd23f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .new-dot {
+    animation: news-bounce 1.6s ease-in-out infinite;
+  }
+}
+@keyframes news-bounce {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-3px) scale(1.08);
+  }
+  80% {
+    transform: none;
+  }
+  88% {
+    transform: translateY(-1px);
+  }
 }
 .goods {
   display: grid;

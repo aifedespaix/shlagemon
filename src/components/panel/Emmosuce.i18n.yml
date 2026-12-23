@@ -137,7 +137,12 @@ fr:
     none: Rien à donner
     points: '+{pts} points'
     count: '{n} objet inutile | {n} objets inutiles'
-
+  news:
+    tab: Nouveau
+    item: Nouveau
+    points: '+{n} pt fidélité'
+    pointsAll: '+{n} pt le tout'
+    buyHint: 'Acheter rapporte aussi des points (trois fois moins qu''un don, {cap} maximum par heure). Ils sont déduits si tu redonnes ensuite le même objet.'
 en:
   title: Émmosüce
   exit: Leave the scrapyard
@@ -276,3 +281,9 @@ en:
     none: Nothing to give
     points: '+{pts} points'
     count: '{n} useless item | {n} useless items'
+  news:
+    tab: New
+    item: New
+    points: '+{n} loyalty pt'
+    pointsAll: '+{n} pt for all'
+    buyHint: 'Buying also earns points (a third of a donation, {cap} at most per hour). They are deducted if you then donate the same item.'
