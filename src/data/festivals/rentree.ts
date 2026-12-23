@@ -9,4 +9,33 @@ export const rentree: Festival = {
   ],
   icon: 'i-mdi:school',
   accent: '#00897b',
+  bonus: { xp: 1.5 },
+  quests: [
+    {
+      id: 'rattrapage',
+      stat: 'dojo',
+      min: 3,
+      box: 'rare',
+    },
+    {
+      id: 'svt',
+      stat: 'breed',
+      min: 2,
+      box: 'normal',
+    },
+    {
+      id: 'reveil',
+      stat: 'wins',
+      min: 300,
+      box: 'normal',
+    },
+    {
+      id: 'fournitures',
+      stat: 'captures',
+      min: 20,
+      box: 'normal',
+    },
+  ],
+  chest: { tier: 'epic' },
+  decor: () => import('~/components/festival/decor/Rentree.vue').then(m => m.default),
 }

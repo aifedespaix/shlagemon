@@ -11042,6 +11042,11 @@ data:
       name: Bastille Day
     rentree:
       name: Back to school
+      quests:
+        rattrapage: 'Remedial class: finish {n} training sessions at the dojo'
+        svt: 'Biology project: collect {n} eggs from the breeder'
+        reveil: 'Alarm clock ignored: win {n} fights before the bell'
+        fournitures: 'School supply list: catch {n} Shlagémons'
     saint-patrick:
       name: St Patrick's at the bar
       quests:
