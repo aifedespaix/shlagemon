@@ -36,6 +36,7 @@ const shown = computed(() => state.value.series.steps
     <QuestStep
       v-for="s in shown"
       :key="s.id"
+      :quest="s.id"
       :label="quests.seriesText(id, s.n, 'title')"
       :hint="quests.seriesText(id, s.n, 'hint')"
       :done="!!quests.store.done[s.id]"

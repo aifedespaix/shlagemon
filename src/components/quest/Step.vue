@@ -12,6 +12,8 @@ defineProps<{
   optional?: boolean
   reward?: QuestReward | null
   claimable?: boolean
+  /** Identifiant de l'étape : affiche sa barre si elle demande une quantité. */
+  quest?: string
   target?: QuestTarget
   king?: boolean
 }>()
@@ -42,6 +44,7 @@ const quests = useQuests()
       <div v-if="reward && (claimable || (current && !done))" class="mt-0.5">
         <QuestRewardChips :reward="reward" />
       </div>
+      <QuestProgress v-if="current && !done && quest" :step="quest" class="mt-0.5" />
       <div v-if="current && !done && target && !quests.isHere(target, king) && quests.goBlockedReason(target)" class="text-[11px] text-slate-500 dark:text-slate-400">
         {{ quests.goBlockedReason(target) }}
       </div>

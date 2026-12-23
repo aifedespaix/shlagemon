@@ -101,6 +101,19 @@ export const useQuests = createSharedComposable(() => {
     return out
   }
 
+  const stats = computed(() => seriesStats(multiExp.unlocked && multiExp.receivers.length > 0))
+
+  /** Où en est une étape à quantité (« 4 sur 10 ») ; rien pour celles à faire une fois. */
+  function stepProgress(id: string): { value: number, min: number } | null {
+    const step = questSeries.flatMap(s => s.steps).find(s => s.id === id)
+    if (!step || step.min <= 1 || store.done[id])
+      return null
+    return {
+      value: Math.min(step.min, Math.floor(stats.value[step.stat] ?? 0)),
+      min: step.min,
+    }
+  }
+
   function facts(): QuestFacts {
     // Le PC est lu par l'état brut : créer son store ici déclencherait ses livraisons.
     const bar = (getActivePinia()?.state.value.bar ?? {}) as { mailRead?: Record<string, boolean>, answers?: Record<string, unknown> }
@@ -125,7 +138,7 @@ export const useQuests = createSharedComposable(() => {
       expeditions: achievements.counters.tallies.expedition ?? 0,
       shares: etron.shares,
       multiExp: multiExp.unlocked && multiExp.receivers.length > 0,
-      stats: seriesStats(multiExp.unlocked && multiExp.receivers.length > 0),
+      stats: stats.value,
     }
   }
 
@@ -641,6 +654,7 @@ export const useQuests = createSharedComposable(() => {
     claimable,
     zoneName,
     rewardOf,
+    stepProgress,
     claim,
     scan,
     start,

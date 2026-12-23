@@ -238,6 +238,9 @@ function playFrom(ids: readonly string[], id: string, from: string) {
   if (!library.isUnlocked(id))
     return
   sfx.play('pcClick')
+  // Morceau lancé depuis les résultats de recherche (quête d'Ondéjeune).
+  if (searching.value)
+    notifyAchievement({ type: 'tally', key: 'splotsearch' })
   if (isCurrent(id) && player.source === from)
     player.toggle()
   else

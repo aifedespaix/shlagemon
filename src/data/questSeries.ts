@@ -307,4 +307,32 @@ export const questSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'minigame' },
     ],
   ]),
+  series('splot', 'ondejeune', 20, [
+    [
+      'listen',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'splotsearch',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'playlistcover',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'splotsub',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    // Se désabonner n'aboutit jamais : essayer suffit.
+    [
+      'splotquit',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ], 'i-carbon-headphones'),
 ]
