@@ -44,6 +44,7 @@ exports[`component Header.vue > should render 1`] = `
   <nav class="flex shrink-0 items-center gap-1" aria-label="Actions de l'en-tête">
     <!--v-if-->
     <!-- Aide de l'anomalie : règles, objectif et cinématique -->
+    <!--v-if-->
     <!--v-if--><button type="button" aria-label="Menu" tabindex="0" class="ui-btn ui-btn--icon shrink-0 max-md:h-10 max-md:w-10" data-variant="tonal" data-tone="neutral" data-size="sm" aria-haspopup="dialog" data-test="header-menu">
       <!--v-if--><span class="h-full w-full flex items-center justify-center text-xl" aria-hidden="true"><div class="i-carbon-overflow-menu-horizontal"></div></span>
     </button>

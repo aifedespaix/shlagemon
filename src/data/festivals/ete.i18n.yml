@@ -1,4 +1,26 @@
 fr:
-  name: "L'été"
+  name: L'été à Shlag-Plage
+  quests:
+    mouettes: 'Marée basse · Chasser les mouettes : gagner {n} combats'
+    epuisette: "Marée basse · Pêche à l'épuisette : capturer {n} Shlagémons"
+    parasol: "Marée basse · Sieste sous le parasol : dormir {n} fois à l'auberge"
+    dunes: 'Marée basse · Perdu dans les dunes : finir {n} expédition(s)'
+    glaces: 'Marée basse · Vider le bac à glaces : ouvrir {n} boîtes'
+    surf: 'Marée haute · Surf sur matelas gonflable : gagner {n} combats'
+    peche: 'Marée haute · Chalut illégal : capturer {n} Shlagémons'
+    coups: "Marée haute · Soigner son coup de soleil : dormir {n} fois à l'auberge"
+    large: 'Marée haute · Dériver au large : finir {n} expéditions'
+    glaciere: 'Marée haute · Retrouver la glacière : ouvrir {n} boîtes'
 en:
-  name: Summer
+  name: Summer at Shlag Beach
+  quests:
+    mouettes: 'Low tide · Shoo the seagulls: win {n} fights'
+    epuisette: 'Low tide · Shrimp net fishing: catch {n} Shlagémons'
+    parasol: 'Low tide · Nap under the parasol: sleep {n} times at the inn'
+    dunes: 'Low tide · Lost in the dunes: finish {n} expedition(s)'
+    glaces: 'Low tide · Empty the ice-cream tub: open {n} boxes'
+    surf: 'High tide · Air mattress surfing: win {n} fights'
+    peche: 'High tide · Illegal trawling: catch {n} Shlagémons'
+    coups: 'High tide · Nurse that sunburn: sleep {n} times at the inn'
+    large: 'High tide · Drift out to sea: finish {n} expeditions'
+    glaciere: 'High tide · Find the cooler: open {n} boxes'

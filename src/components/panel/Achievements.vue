@@ -14,6 +14,7 @@ const { t } = useI18n()
 const { translate } = useTranslate()
 
 const openedId = ref<string | null>(null)
+const roomOpen = ref(false)
 const folds = ref<Partial<Record<AchievementCategory, boolean>>>({})
 const section = useLocalStorage<'search' | 'filters' | null>('achievementsTools', null)
 
@@ -235,6 +236,11 @@ watch(() => store.unlockedList.length, store.markAllSeen)
           <span class="text-xl font-extrabold leading-none">{{ store.unlockedList.length }}</span>
           <span class="text-xs text-slate-500 dark:text-slate-400">{{ t('components.panel.Achievements.total', { n: rows.length }) }}</span>
           <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">{{ percent }} %</span>
+          <UiButton size="sm" variant="outline" @click="roomOpen = true">
+            <span class="i-mdi-sofa" aria-hidden="true" />
+            {{ t('components.room.Modal.open') }}
+          </UiButton>
+          <RoomModal v-model="roomOpen" />
         </div>
         <div class="mt-2 flex gap-0.5" aria-hidden="true">
           <div

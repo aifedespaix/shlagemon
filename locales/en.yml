@@ -6230,6 +6230,48 @@ components:
     BookModal:
       title: Mix notebook ({found}/{total})
       intro: A held item, a state, sometimes a precise type. Fight with the right mix and it writes itself down. The bar regulars know a lot.
+  room:
+    Modal:
+      open: My bedroom
+      title: My bedroom
+      anonymous: Nameless
+      shelf: Trophy shelf
+      empty: The shelf is empty. Achievements will fill it.
+      need: '{n} achievements'
+      secret: Secret
+      frame: Frame
+      wall: Wallpaper
+      decor: Decorations
+      titles:
+        nobody: Total nobody
+        regular: Barfly
+        binman: Elite binman
+        sleeper: Walking mattress
+        gambler: Professionally broke
+        collector: Compulsive collector
+        menace: Public menace
+        legend: Local legend
+        resistant: In the resistance from hour one
+      frames:
+        none: None
+        bronze: Bronze
+        silver: Silver
+        gold: Gold
+        toxic: Toxic
+        royal: Royal
+      walls:
+        damp: Mould
+        stripes: Stripes
+        dots: Polka dots
+        night: Starry night
+      decors:
+        pizza: Pizza slice
+        plant: Cactus
+        poster: Poster
+        disco: Disco mirror
+        crown: Crown
+        toilet: Throne
+      titleGroup: Title
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -10921,7 +10963,18 @@ data:
     beaujolais:
       name: Beaujolais nouveau
     ete:
-      name: Summer
+      name: Summer at Shlag Beach
+      quests:
+        mouettes: 'Low tide · Shoo the seagulls: win {n} fights'
+        epuisette: 'Low tide · Shrimp net fishing: catch {n} Shlagémons'
+        parasol: 'Low tide · Nap under the parasol: sleep {n} times at the inn'
+        dunes: 'Low tide · Lost in the dunes: finish {n} expedition(s)'
+        glaces: 'Low tide · Empty the ice-cream tub: open {n} boxes'
+        surf: 'High tide · Air mattress surfing: win {n} fights'
+        peche: 'High tide · Illegal trawling: catch {n} Shlagémons'
+        coups: 'High tide · Nurse that sunburn: sleep {n} times at the inn'
+        large: 'High tide · Drift out to sea: finish {n} expeditions'
+        glaciere: 'High tide · Find the cooler: open {n} boxes'
     fete-de-la-musique:
       name: Music Day
     halloween:
