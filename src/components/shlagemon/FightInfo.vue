@@ -54,7 +54,7 @@ const showDescription = computed(() => !!props.own || speciesOwned.value)
     <ShlagemonDetailHeader :mon="mon" />
 
     <div class="grid flex-1 gap-4 px-4 pb-4 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
-      <ShlagemonDetailVisual :mon="mon">
+      <ShlagemonDetailVisual :mon="mon" :openable="!!own">
         <ShlagemonDetailChip v-if="isActive" tone="bg-brand/15 text-brand-ink">
           <span i-carbon-star-filled /> {{ t('components.shlagemon.Detail.main') }}
         </ShlagemonDetailChip>

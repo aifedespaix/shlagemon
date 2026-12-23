@@ -4,6 +4,8 @@ const { t } = useI18n()
 const { edition, quests, left, value, isClaimed, allClaimed, claimable, claim } = useFestival()
 const open = ref(false)
 const id = computed(() => edition.value?.festival.id ?? '')
+const nameKey = computed(() => (edition.value
+  && edition.value.festival.nameKey?.(edition.value.start.getFullYear())) || 'name')
 </script>
 
 <template>
@@ -16,7 +18,7 @@ const id = computed(() => edition.value?.festival.id ?? '')
   >
     <button type="button" class="w-full flex items-center gap-2 text-left" :aria-expanded="open" @click="open = !open">
       <span :class="edition.festival.icon" :style="{ color: edition.festival.accent }" aria-hidden="true" />
-      <span class="flex-1 text-sm font-extrabold">{{ t(`data.festivals.${id}.name`) }}</span>
+      <span class="flex-1 text-sm font-extrabold">{{ t(`data.festivals.${id}.${nameKey}`) }}</span>
       <span v-if="claimable" class="rounded-full bg-brand-500 px-1.5 text-[11px] text-white font-bold">{{ claimable }}</span>
       <span class="text-[11px] text-slate-500 dark:text-slate-400">{{ t('components.festival.Card.left', { n: left }, left) }}</span>
       <span :class="open ? 'i-carbon-chevron-up' : 'i-carbon-chevron-down'" aria-hidden="true" />

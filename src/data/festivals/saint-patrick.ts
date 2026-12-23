@@ -9,4 +9,27 @@ export const saintPatrick: Festival = {
   ],
   icon: 'i-mdi:clover',
   accent: '#27ae60',
+  bonus: { dollars: 1.25, shiny: 1.5 },
+  quests: [
+    {
+      id: 'tournees',
+      stat: 'round',
+      min: 5,
+      box: 'rare',
+    },
+    {
+      id: 'tapis',
+      stat: 'bjhand',
+      min: 10,
+      box: 'normal',
+    },
+    {
+      id: 'bagarre',
+      stat: 'wins',
+      min: 150,
+      box: 'normal',
+    },
+  ],
+  chest: { tier: 'epic' },
+  decor: () => import('~/components/festival/decor/SaintPatrick.vue').then(m => m.default),
 }

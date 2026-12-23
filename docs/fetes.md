@@ -14,8 +14,8 @@ Déjà branché, rien à refaire : bandeau en tête du journal des quêtes, comp
 récompenses en loot boxes (`box` par quête, `chest` quand tout est réclamé), bonus `dollars`, `xp`, `shiny`
 en combat sauvage, sauvegarde.
 
-- `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`hatch`, `breed`, `dojo`, `couch`,
-  `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`). Un autre geste demande d'ajouter
+- `stat` d'une quête : `wins`, `captures`, `shiny`, `kings`, ou un compteur `tally` (`round`, `hatch`, `breed`, `dojo`, `couch`,
+  `rest`, `box`, `jackpot`, `bjhand`, `tarot`, `poker`, `expedition`, `trash`, `shlinder`). Un autre geste demande d'ajouter
   un `notifyAchievement({ type: 'tally', key })` là où il se fait.
 - `kings` ne monte plus une fois tous les rois battus : ne pas en faire une quête obligatoire.
 - `chest.extras` : cadeaux fixes ajoutés au tirage (`LootGift`).
@@ -74,13 +74,13 @@ en combat sauvage, sauvegarde.
 - **Bonus** : `dollars: 1.5`.
 - **Quêtes** : 200 `wins` (normale) ; 20 `captures` (normale) ; 3 `jackpot` (rare) ; 3 `hatch` (rare).
 - **Coffre « Enveloppe rouge »** : boîte épique, extra 8 888 Schlagédollars.
-- **Décor** : lanternes plates, pétards au premier affichage.
+- **Décor** : lanternes plates, pétards au premier affichage. Le titre suit l'animal de l'année (`nameKey`).
 
 ## Saint-Valentin (`saint-valentin`)
 
 - **Thème** : Shlinder en surchauffe, plans foireux, roses de station-service.
 - **Bonus** : `shiny: 2`.
-- **Quêtes** : 1 `breed` (rare) ; 2 `hatch` (normale) ; 10 `captures` (normale) ; 1 `couch` (normale). Une quête Shlinder serait mieux : ajouter alors un `tally` au match.
+- **Quêtes** : 1 `breed` (rare) ; 2 `hatch` (normale) ; 10 `captures` (normale) ; 1 `couch` (normale) ; 10 `shlinder` (normale, profils balayés : les matchs s'épuisent).
 - **Coffre « Boîte de chocolats périmés »** : boîte épique.
 - **Décor** : quelques cœurs plats qui montent.
 
@@ -88,7 +88,7 @@ en combat sauvage, sauvegarde.
 
 - **Thème** : tournée générale au bar, tout est vert, personne ne marche droit.
 - **Bonus** : `dollars: 1.25, shiny: 1.5`.
-- **Quêtes** : tournées au bar (ajouter un `tally` `round`) ; 10 `bjhand` (normale) ; 150 `wins` (normale).
+- **Quêtes** : tournées au bar (`tally` `round`) ; 10 `bjhand` (normale) ; 150 `wins` (normale).
 - **Coffre « Chaudron du PMU »** : boîte épique.
 - **Décor** : trèfles discrets, liseré vert.
 

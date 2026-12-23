@@ -2956,6 +2956,19 @@ components:
         king: 'Attention, {zone} est encore fermée. Prochaine étape : bats le roi de {king}.'
         level: 'Attention, {zone} est encore fermée : il te faut un Shlagémon niveau {level}.'
         lab: "Attention, {zone} est encore fermée : ouvre d'abord le laboratoire."
+    CardModal:
+      level: Niv. {n}
+      hp: PV
+      rarity: Rareté {n}
+      legendary: Légendaire !
+      kind: Shlagémon {types}
+      weak: Craint
+      resist: Encaisse
+      description: Description
+      flip: Retourner la carte
+      front: Revenir au recto
+    CardTrigger:
+      open: Voir la carte de {name}
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagédiamant
@@ -10954,6 +10967,24 @@ data:
         cadeaux: 'Ouvrir les cadeaux : ouvrir {n} boîtes'
     nouvel-an-chinois:
       name: Nouvel An chinois
+      years:
+        rat: 'Nouvel An chinois : année du Rat'
+        ox: 'Nouvel An chinois : année du Bœuf'
+        tiger: 'Nouvel An chinois : année du Tigre'
+        rabbit: 'Nouvel An chinois : année du Lapin'
+        dragon: 'Nouvel An chinois : année du Dragon'
+        snake: 'Nouvel An chinois : année du Serpent'
+        horse: 'Nouvel An chinois : année du Cheval'
+        goat: 'Nouvel An chinois : année de la Chèvre'
+        monkey: 'Nouvel An chinois : année du Singe'
+        rooster: 'Nouvel An chinois : année du Coq'
+        dog: 'Nouvel An chinois : année du Chien'
+        pig: 'Nouvel An chinois : année du Cochon'
+      quests:
+        petards: 'Guerre des pétards sur le parking : gagner {n} combats'
+        porteurs: 'Recruter des porteurs pour le dragon : capturer {n} Shlagémons'
+        dragon: 'Frotter le dragon en carton, ça porte chance : décrocher {n} jackpots'
+        portee: "La portée de l'année : faire éclore {n} œufs"
     nouvel-an:
       name: Nouvel An
     paques:
@@ -10965,9 +10996,19 @@ data:
     rentree:
       name: La rentrée
     saint-patrick:
-      name: Saint-Patrick
+      name: Saint-Patrick au comptoir
+      quests:
+        tournees: 'Tournée générale : payer {n} tournées au cyber'
+        tapis: 'Tapis vert : jouer {n} mains de blackjack'
+        bagarre: 'Bagarre de fermeture : gagner {n} combats'
     saint-valentin:
       name: Saint-Valentin
+      quests:
+        shlinder: 'Shlinder en surchauffe : juger {n} profils au cybercafé'
+        foudre: 'Coups de foudre : capturer {n} Shlagémons'
+        canape: 'Soirée en amoureux : finir {n} séance sur le canapé de Caillou'
+        fruits: "Les fruits de l'amour : faire éclore {n} œufs"
+        plan: "Plan foireux : arranger {n} rencontre à l'élevage"
   combos:
     cuckDrunk:
       name: Le cocu qui a bu

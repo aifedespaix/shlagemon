@@ -23,6 +23,8 @@ export interface Festival {
   id: FestivalId
   /** Premier et dernier jour (inclus) de l'édition qui commence l'année donnée. */
   dates: (year: number) => [Date, Date] | null
+  /** Titre propre à l'édition, sous `data.festivals.<id>` ; `name` sinon. */
+  nameKey?: (year: number) => string
   icon: string
   /** Couleur d'accent du bandeau (hex). */
   accent: string
