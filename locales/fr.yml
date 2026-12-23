@@ -2888,6 +2888,7 @@ components:
       max: Max
       decrease: Retirer {n}
       increase: Ajouter {n}
+      min: Min
     ListToolbar:
       sortBy: Trier par
       viewList: Afficher en liste
@@ -10278,7 +10279,7 @@ stores:
   multiExpAuto:
     inFight: Le Multi-EXP se règle après le combat.
     replaced: 'Multi-EXP : {names} prend une place libre.'
-    newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
+    newPrincipal: "Multi-EXP : {name} passe principal pour que l'équipe monte."
     done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
     noTravel: Impossible de voyager maintenant.
 common:
