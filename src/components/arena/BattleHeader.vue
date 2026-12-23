@@ -13,6 +13,15 @@ useBackLayer(() => {
   confirming.value = true
 })
 
+// Le bouton « Village » pendant un duel : abandon (défaite) après confirmation.
+useVillageExitGuard(() => ({
+  title: t('components.arena.BattleHeader.confirmTitle'),
+  text: t('components.arena.BattleHeader.confirmText'),
+  confirmLabel: t('components.arena.BattleHeader.giveUp'),
+  stayLabel: t('components.arena.BattleHeader.keepGoing'),
+  beforeLeave: () => emit('giveUp'),
+}))
+
 function state(i: number): 'win' | 'lose' | 'current' | 'next' {
   const result = arena.duelResults[i]
   if (result)

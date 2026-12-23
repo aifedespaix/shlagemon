@@ -40,6 +40,15 @@ watch(() => mini.phase, (phase) => {
   }
 })
 
+useVillageExitGuard(() => mini.phase === 'game'
+  ? {
+      title: t('components.panel.MiniGame.quitTitle'),
+      text: t('components.panel.MiniGame.quitText'),
+      confirmLabel: t('components.panel.MiniGame.quitConfirm'),
+      stayLabel: t('components.panel.MiniGame.quitStay'),
+    }
+  : null)
+
 function leaveGame() {
   mini.quit()
   panel.showVillage()
@@ -70,7 +79,6 @@ function createOutro(result: string | undefined, exit: () => void): DialogNode[]
     v-if="gameDef"
     ref="flow"
     :title="t(gameDef.name)"
-    :exit-text="t('components.panel.MiniGame.exit')"
     :character="gameDef.character"
     :create-intro="createIntro"
     :create-outro="createOutro"

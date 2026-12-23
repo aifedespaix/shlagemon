@@ -1082,6 +1082,9 @@ components:
       confirm: Shake down
       cancel: Forget it
   layout:
+    VillageExit:
+      label: Village
+      aria: Back to the village
     GameGrid:
       inventory: Inventory
       achievements: Quests and achievements
@@ -1380,6 +1383,10 @@ components:
       showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
+      quitTitle: Leave the game?
+      quitText: The current game will be lost.
+      quitConfirm: Leave
+      quitStay: Keep playing
     PlayerInfos:
       sick: 'Sick: {n} battles left'
       dex: ShlageDex
@@ -1484,6 +1491,7 @@ components:
       exit: Leave the village
       back: Back to {zone}
       backTo: Back to the fight in {zone}
+      leave: Leave the village
     Zone:
       capturedAlt: captured
     Dojo:
@@ -3320,6 +3328,7 @@ components:
       claim: Download
       collected: +{n} Shlagidolars added to your wallet.
       alreadyCollected: Already downloaded.
+      answered: Already answered
     Messenger:
       contacts: Contacts
       group: The Counter Patriots
@@ -3332,6 +3341,7 @@ components:
       order: Order a drink
       tooPoor: You are {missing} Shlagidolars short.
       market: Market message
+      answered: Already answered
     Screen:
       guest: Guest
       password: Password
@@ -3522,6 +3532,10 @@ components:
         replay: Play again
         retry: Try again
         hideResult: Show the board
+        quitTitle: Leave the game?
+        quitText: The current game will be lost.
+        quitConfirm: Leave
+        quitStay: Keep playing
     Ricochet:
       levels:
         '1': 8×8
@@ -8617,6 +8631,8 @@ data:
       c1r2: 'It was a trap: he was selling while you listened.'
       c2: Ignore
       c2r1: You ignore him. He sulks in his corner.
+      c1d: You listened to the tip.
+      c2d: You ignored the tip.
     sponsor:
       subject: Sponsor my next announcement
       body: Bro, my next announcement needs a sponsor. Two rounds and your name appears in tiny letters. The price should follow, normally.
@@ -8625,6 +8641,8 @@ data:
       c1r2: Announcement flopped. Your name is tiny on a flop.
       c2: Decline
       c2r1: You decline. He'll sponsor it himself, with his own money.
+      c1d: You sponsored his announcement.
+      c2d: You declined to sponsor him.
     airdrop:
       body: Hey shlagcommunity! Free airdrop of 5 ETRC shares, click the link in my bio. (No risk*)
       c1: Click the link
@@ -8632,6 +8650,8 @@ data:
       c1r2: The link was a scam. Two rounds lighter.
       c2: Ignore
       c2r1: You ignore it. *The risk was real.
+      c1d: You clicked the link.
+      c2d: You ignored the link.
     insider:
       subject: Privileged information
       body: Dear friend, I have confidential information about ETRC. I'll let you have it for two rounds. It's not a crime, it's a conversation.
@@ -8640,6 +8660,8 @@ data:
       c1r2: 'His info was wrong: a drop is coming.'
       c2: Politely decline
       c2r1: He writes your refusal in a notebook. For later.
+      c1d: You paid 2 rounds for his info.
+      c2d: You politely declined.
     pump-group:
       body: Join my private Top Shlag group. We all buy at 6 pm sharp. Then it's every man for himself.
       c1: Join the group
@@ -8647,6 +8669,8 @@ data:
       c1r2: 'Androu sold before everyone: the price drops.'
       c2: Decline
       c2r1: You decline. He calls you a sheep, which is false.
+      c1d: You joined the group.
+      c2d: You declined to join the group.
     bar-rumor:
       body: Yeah... hic... I heard at the counter that ETRC would collapse. A guy said it. Or a dog.
       c1: Spread the rumor
@@ -8655,12 +8679,16 @@ data:
       c2: Deny it
       c2r1: 'Your denial reassures: the price regains color.'
       c2r2: Nobody listens. Not even the dog.
+      c1d: You spread the rumor.
+      c2d: You denied the rumor.
     retweet:
       body: Retweet my post and I'll give you a round. If you refuse, I'll remember. Not for long, but hard.
       c1: Retweet
       c1r1: You retweet, he pays you a round. The price likes it.
       c2: Refuse
       c2r1: He sulks and sells a handful of coins. The price feels it.
+      c1d: You retweeted his post.
+      c2d: You refused to retweet.
     interview:
       subject: Interview about ETRC
       body: You're invited to The Shlag Hour to talk about ETRC. You get thirty seconds. I get two hours. It's live.
@@ -8669,6 +8697,8 @@ data:
       c1r2: You mumble live. The price drops.
       c2: Decline
       c2r1: So he'll talk for two hours without you.
+      c1d: You accepted the interview.
+      c2d: You declined the interview.
     tax:
       subject: Tax on ETRC gains
       body: My firm spotted your gains. Pay 2 rounds upfront and I exempt you for life. Otherwise, an audit is possible. Or not. I decide.
@@ -8677,6 +8707,8 @@ data:
       c2: Don't pay
       c2r1: 'Surprise audit: 5 rounds of adjustment.'
       c2r2: No audit. He probably forgot.
+      c1d: You paid the exemption.
+      c2d: You didn't pay.
     bar-menu:
       body: I'm putting ETRC on the bar menu, next to the peanuts. It costs two rounds of advertising. Everything is in my wife's name.
       c1: Fund the display
@@ -8684,6 +8716,8 @@ data:
       c1r2: The poster fell behind the fridge.
       c2: Decline
       c2r1: He puts peanuts instead.
+      c1d: You funded the display.
+      c2d: You declined to fund the display.
     phishing:
       subject: Your hot wallet is in danger
       body: Your wallet will be suspended in 5 minutes. Click here to secure it. This is an official message, it is written in red.
@@ -8692,6 +8726,8 @@ data:
       c1r2: 'Miracle: it was a real gift of 3 shares.'
       c2: Delete
       c2r1: You delete it. You're smarter than that.
+      c1d: You clicked to secure it.
+      c2d: You deleted the message.
     charity:
       body: My son, the Marsh Church accepts donations in ETRC. A round for the parish and heaven will repay you. Probably.
       c1: Give a round
@@ -8699,6 +8735,8 @@ data:
       c1r2: Heaven didn't answer. The collection did.
       c2: Walk on
       c2r1: He blesses your back as you walk away.
+      c1d: You gave a round.
+      c2d: You walked on.
     mining-farm:
       subject: Invest in my mining farm
       body: My mining farm is in a cellar. With your help it will be in two cellars. Invest 3 rounds and I'll pay back double. Or I'll pay you back my friendship.
@@ -8707,6 +8745,8 @@ data:
       c1r2: The cellar flooded. You lose 3 rounds, and so does the price.
       c2: Decline
       c2r1: He looks for another sponsor, in another cellar.
+      c1d: You invested 3 rounds.
+      c2d: You declined to invest.
     whale:
       body: I have a lot of ETRC and I'm thinking of selling everything. Is it your business? No. But I'm telling you anyway.
       c1: Beg him to hold
@@ -8714,6 +8754,8 @@ data:
       c1r2: He sells anyway, just to contradict you.
       c2: Encourage him to sell
       c2r1: He sells everything. The price takes the hit.
+      c1d: You begged him to hold.
+      c2d: You encouraged him to sell.
     live:
       body: I'm doing a live on ETRC in 5 minutes. Come talk. You'll get more views than me, so no. Come anyway.
       c1: Join the live
@@ -8721,6 +8763,8 @@ data:
       c1r2: You stammer in front of 12,000 people. The price winces.
       c2: Decline
       c2r1: He does the live alone, with his dog.
+      c1d: You joined the live.
+      c2d: You declined the live.
     welcome-gift:
       subject: Welcome gift
       body: Dear community member, here are 3 free shares. A small subscription of 1 round applies, because nothing is free except friendship.
@@ -8728,6 +8772,8 @@ data:
       c1r1: You get 3 shares and a subscription. Well played.
       c2: Refuse
       c2r1: He takes offense and sells to console himself.
+      c1d: You accepted the gift.
+      c2d: You refused the gift.
     survey:
       subject: Survey about ETRC
       body: "For my thesis I'm surveying ETRC holders. Question: do you think the price will go up? Answer honestly or enthusiastically."
@@ -8736,6 +8782,8 @@ data:
       c1r2: He also names you in a footnote, which hurts.
       c2: Answer honestly
       c2r1: You answer "I don't know". It's the shortest thesis in the world.
+      c1d: You answered "it's going up".
+      c2d: You answered honestly.
     fomo:
       body: The whole bar is buying ETRC tonight. Everyone. Even the dog. What do you do?
       c1: Follow the crowd
@@ -8743,6 +8791,8 @@ data:
       c2: Keep calm
       c2r1: 'Calm pays off: one more round in your pocket.'
       c2r2: You watch the crowd buy. They enjoy it.
+      c1d: You followed the crowd.
+      c2d: You kept calm.
     fake-audit:
       subject: Audit certified by myself
       body: I certify ETRC "the most solid on the market" for 4 rounds. The certificate is gold. Well, yellow. Well, printed in yellow.
@@ -8751,12 +8801,16 @@ data:
       c1r2: 'The rigged audit is exposed: big drop.'
       c2: Decline
       c2r1: He certifies it anyway, without telling you.
+      c1d: You paid for the audit.
+      c2d: You declined the audit.
     meme:
       body: 'A meme of you is circulating: "The Shlagémon staring at their wallet". Do you like it or report it?'
       c1: Like it
       c1r1: The meme goes viral. ETRC benefits.
       c2: Report it
       c2r1: 'Streisand effect: everyone sees it and laughs at ETRC.'
+      c1d: You liked the meme.
+      c2d: You reported the meme.
     loan:
       subject: A small loan between friends
       body: Dear friend, I'll advance you 5 rounds, no papers, no interest. As for the repayment date, I'll remember it when the time comes. Or not.
@@ -8765,6 +8819,8 @@ data:
       c1r2: He remembers the loan, with interest. You lose 3 rounds.
       c2: Refuse
       c2r1: You decline. He says "it was a test".
+      c1d: You took the loan.
+      c2d: You refused the loan.
     lunch:
       body: Étron Muscle invites you for lunch. He's paying. Well, it's an all-you-can-eat buffet, so nobody really pays.
       c1: Go
@@ -8772,6 +8828,8 @@ data:
       c1r2: The bill lands on you. One round less.
       c2: Decline
       c2r1: You lunch alone. Calm, but no story.
+      c1d: You went to lunch.
+      c2d: You declined lunch.
     password:
       body: Your password motdepasse123 is in a leak. It's not me, everyone has it. Do you change it or own it?
       c1: Change it
@@ -8779,6 +8837,8 @@ data:
       c2: Do nothing
       c2r1: 'Someone helped themselves: 2 rounds less.'
       c2r2: Nothing happens. This time.
+      c1d: You changed your password.
+      c2d: You did nothing.
     rug-talk:
       body: They say Muscle is preparing a rug pull. I'm saying what they say. I'm not saying it's true. I'm just repeating it very loudly.
       c1: Spread the rumor
@@ -8787,6 +8847,8 @@ data:
       c2: Defend Muscle
       c2r1: Your defense reassures the buyers.
       c2r2: Nobody listens. Neither does Muscle.
+      c1d: You spread the rumor.
+      c2d: You defended Muscle.
     fingers:
       subject: 'Contest: how many fingers?'
       body: Community contest! I hide some fingers behind my back. Guess how many, win 10 shares. I haven't decided how many I have yet.
@@ -8799,6 +8861,9 @@ data:
       c3: 10 fingers
       c3r1: 'Well guessed: 10 shares for you.'
       c3r2: 'Missed. Entry fee: one round.'
+      c1d: You bet on 3 fingers.
+      c2d: You bet on 5 fingers.
+      c3d: You bet on 10 fingers.
     trading-course:
       subject: Top Shlag Trading Course
       body: 49.99 to learn to win on ETRC, from a man who never did. He's therefore well placed to explain.
@@ -8807,6 +8872,8 @@ data:
       c1r2: 'One tip was useful: the price twitches. 2 rounds anyway.'
       c2: Ignore
       c2r1: You keep your money. He loses his 49.99.
+      c1d: You bought the course.
+      c2d: You ignored the course.
     strike:
       body: My miners threaten to strike. I count on you to support them. Or to break them. I don't know what I want.
       c1: Support the miners
@@ -8814,6 +8881,8 @@ data:
       c1r2: The strike goes nowhere. They go back to the cellar.
       c2: Break the strike
       c2r1: Production restarts, and so does the price.
+      c1d: You supported the miners.
+      c2d: You broke the strike.
     mars:
       subject: Ticket to Mars
       body: "One-way ticket to Mars: 5 rounds. The rocket is under construction. It's in my garage. It's made of cardboard."
@@ -8822,6 +8891,8 @@ data:
       c1r2: 'The cardboard rocket leaks: the price drops.'
       c2: Decline
       c2r1: You stay on Earth. Étron leaves without you, on a bike.
+      c1d: You bought a ticket to Mars.
+      c2d: You declined the ticket.
     dividend:
       body: The counter hands out a "dividend" to those who hold ETRC. I haven't checked what it is. Do you come get yours?
       c1: Go get it
@@ -8829,6 +8900,8 @@ data:
       c1r2: It was a voucher for one peanut. You ate it.
       c2: Skip it
       c2r1: You skip it. The peanuts are his.
+      c1d: You went to get the dividend.
+      c2d: You skipped it.
     petition:
       subject: Petition against ETRC
       body: "I'm launching a petition \"To end ETRC\". I already have 3 signatures: mine, my publisher's and my cat's. Will you sign?"
@@ -8838,6 +8911,8 @@ data:
       c2: Counter-petition
       c2r1: 'Your counter-petition does better: the price rises.'
       c2r2: Your counter-petition gets lost in the spam.
+      c1d: You signed the petition.
+      c2d: You launched a counter-petition.
     cashback:
       subject: Exceptional cashback
       body: You won 10% cashback on your ETRC losses. To receive it, confirm your balance and a round of processing fees.
@@ -8846,6 +8921,8 @@ data:
       c1r2: Processing fees cashed, cashback gone.
       c2: Report the message
       c2r1: You report the message. He sends twenty more.
+      c1d: You confirmed.
+      c2d: You reported the message.
     flash-sale:
       body: 'FLASH SALE: all my followers are selling their ETRC this hour. Do you believe me or do you believe me? (Source: me.)'
       c1: Believe him and relay it
@@ -8854,6 +8931,8 @@ data:
       c2: Call him a liar
       c2r1: Your denial calms everyone down.
       c2r2: He blocks you. Nothing else happens.
+      c1d: You believed him and relayed it.
+      c2d: You called him a liar.
     welcome-bar:
       body: "Hic... a tip: toilet paper is dropping. Will ETRC benefit? Or not? I'm drunk, but not dumb. Well, drunk."
       c1: Buy him a drink
@@ -8861,6 +8940,8 @@ data:
       c1r2: He falls asleep. One round.
       c2: Walk on
       c2r1: You walk on. He talks to the wall.
+      c1d: You bought him a drink.
+      c2d: You walked on.
   etronEvents:
     tshirt: Étron Muscle wears an ETRC T-shirt on TV
     influencer: A Bar influencer recommends ETRC

@@ -1089,6 +1089,9 @@ components:
       confirm: Racketter
       cancel: Laisse tomber
   layout:
+    VillageExit:
+      label: Village
+      aria: Retour au village
     GameGrid:
       inventory: Inventaire
       achievements: Quêtes et succès
@@ -1387,6 +1390,10 @@ components:
       showWornHint: Montrer le matos déjà porté
     MiniGame:
       exit: Quitter
+      quitTitle: Quitter la partie ?
+      quitText: La partie en cours sera perdue.
+      quitConfirm: Quitter
+      quitStay: Continuer
     PlayerInfos:
       sick: 'Malade : {n} combats restants'
       dex: ShlagéDex
@@ -1491,6 +1498,7 @@ components:
       exit: Quitter le Village
       back: Retour à {zone}
       backTo: Retour au combat à {zone}
+      leave: Quitter le village
     Zone:
       capturedAlt: capturé
     Dojo:
@@ -3327,6 +3335,7 @@ components:
       claim: Télécharger
       collected: +{n} Shlagidolars ajoutés à ton porte-monnaie.
       alreadyCollected: Déjà téléchargé.
+      answered: Déjà répondu
     Messenger:
       contacts: Contacts
       group: Les Patriotes du Comptoir
@@ -3339,6 +3348,7 @@ components:
       order: Commander un verre
       tooPoor: Il te manque {missing} Shlagidolars.
       market: Message du marché
+      answered: Déjà répondu
     Screen:
       guest: Invité
       password: Mot de passe
@@ -3529,6 +3539,10 @@ components:
         replay: Rejouer
         retry: Réessayer
         hideResult: Voir le plateau
+        quitTitle: Quitter la partie ?
+        quitText: La partie en cours sera perdue.
+        quitConfirm: Quitter
+        quitStay: Continuer
     Ricochet:
       levels:
         '1': 8×8
@@ -8617,6 +8631,8 @@ data:
       c1r2: "C'était un piège : il vendait pendant que tu écoutais."
       c2: Ignorer
       c2r1: Tu ignores. Il boude dans son coin.
+      c1d: Tu as écouté le tuyau.
+      c2d: Tu as ignoré le tuyau.
     sponsor:
       subject: Sponsorise ma prochaine annonce
       body: Frérot, ma prochaine annonce a besoin d'un sponsor. Deux tournées et ton nom apparaît en tout petit. Le cours devrait suivre, normalement.
@@ -8625,6 +8641,8 @@ data:
       c1r2: Annonce ratée. Ton nom est en tout petit sur un flop.
       c2: Refuser
       c2r1: Tu refuses. Il sponsorisera lui-même, avec ton argent à lui.
+      c1d: Tu as sponsorisé son annonce.
+      c2d: Tu as refusé de le sponsoriser.
     airdrop:
       body: Salut la shlagcommu ! Airdrop gratuit de 5 actions ÉTRC, clique sur mon lien en bio. (Aucun risque*)
       c1: Cliquer sur le lien
@@ -8632,6 +8650,8 @@ data:
       c1r2: Le lien était une arnaque. Deux tournées de moins.
       c2: Ignorer
       c2r1: Tu ignores. *Le risque existait.
+      c1d: Tu as cliqué sur le lien.
+      c2d: Tu as ignoré le lien.
     insider:
       subject: Informations privilégiées
       body: Cher ami, j'ai une information confidentielle sur l'ÉTRC. Je vous la cède pour deux tournées. Ce n'est pas un délit, c'est une conversation.
@@ -8640,6 +8660,8 @@ data:
       c1r2: 'Son info était fausse : une baisse arrive.'
       c2: Décliner poliment
       c2r1: Il note ton refus dans un carnet. Pour plus tard.
+      c1d: Tu as payé 2 tournées pour son info.
+      c2d: Tu as décliné poliment.
     pump-group:
       body: Rejoins mon groupe privé Top Shlag. On achète tous à 18 h pile. Ensuite, chacun pour soi.
       c1: Rejoindre le groupe
@@ -8647,6 +8669,8 @@ data:
       c1r2: 'Androu a vendu avant tout le monde : le cours chute.'
       c2: Refuser
       c2r1: Tu refuses. Il te traite de mouton, ce qui est faux.
+      c1d: Tu as rejoint le groupe.
+      c2d: Tu as refusé de rejoindre le groupe.
     bar-rumor:
       body: Oui... hic... j'ai entendu au comptoir que l'ÉTRC allait s'écrouler. Un type l'a dit. Ou un chien.
       c1: Répandre la rumeur
@@ -8655,12 +8679,16 @@ data:
       c2: Démentir
       c2r1: 'Ton démenti rassure : le cours reprend des couleurs.'
       c2r2: Personne n'écoute. Le chien non plus.
+      c1d: Tu as répandu la rumeur.
+      c2d: Tu as démenti la rumeur.
     retweet:
       body: Retweete mon post et je te donne une tournée. Si tu refuses, je m'en souviendrai. Pas longtemps, mais fort.
       c1: Retweeter
       c1r1: Tu retweetes, il te paie une tournée. Le cours aime.
       c2: Refuser
       c2r1: Il boude et vend une poignée de pièces. Le cours le sent.
+      c1d: Tu as retweeté son post.
+      c2d: Tu as refusé de retweeter.
     interview:
       subject: Interview sur l'ÉTRC
       body: On t'invite à L'Heure des Shlags pour parler de l'ÉTRC. Tu auras trente secondes. Moi, deux heures. Ça passe en direct.
@@ -8669,6 +8697,8 @@ data:
       c1r2: Tu t'embrouilles en direct. Le cours baisse.
       c2: Refuser
       c2r1: Il parlera donc deux heures sans toi.
+      c1d: Tu as accepté l'interview.
+      c2d: Tu as refusé l'interview.
     tax:
       subject: Fiscalité des gains ÉTRC
       body: Mon cabinet a repéré tes gains. Paie 2 tournées d'avance et je t'exonère à vie. Sinon, un contrôle est possible. Ou pas. Je décide.
@@ -8677,6 +8707,8 @@ data:
       c2: Ne pas payer
       c2r1: 'Contrôle surprise : 5 tournées de redressement.'
       c2r2: Aucun contrôle. Il avait sûrement oublié.
+      c1d: Tu as payé l'exonération.
+      c2d: Tu n'as pas payé.
     bar-menu:
       body: Je mets l'ÉTRC au menu du bar, à côté des cacahuètes. Ça coûte deux tournées d'affichage. Tout est au nom de ma femme.
       c1: Financer l'affichage
@@ -8684,6 +8716,8 @@ data:
       c1r2: L'affiche est tombée derrière le frigo.
       c2: Refuser
       c2r1: Il met des cacahuètes à la place.
+      c1d: Tu as financé l'affichage.
+      c2d: Tu as refusé de financer l'affichage.
     phishing:
       subject: Votre portefeuille chaud est en danger
       body: Votre portefeuille sera suspendu dans 5 minutes. Cliquez ici pour le sécuriser. Ceci est un message officiel, il est écrit en rouge.
@@ -8692,6 +8726,8 @@ data:
       c1r2: "Miracle : c'était un vrai lot de 3 actions."
       c2: Supprimer
       c2r1: Tu supprimes. Tu es plus malin que ça.
+      c1d: Tu as cliqué pour sécuriser.
+      c2d: Tu as supprimé le message.
     charity:
       body: Mon fils, l'Église des Marais accepte les dons en ÉTRC. Une tournée pour la paroisse et le ciel te le rendra. Probablement.
       c1: Donner une tournée
@@ -8699,6 +8735,8 @@ data:
       c1r2: Le ciel n'a pas répondu. La quête, si.
       c2: Passer son chemin
       c2r1: Il bénit ton dos qui s'éloigne.
+      c1d: Tu as donné une tournée.
+      c2d: Tu as passé ton chemin.
     mining-farm:
       subject: Investis dans ma ferme à minage
       body: Ma ferme à minage est dans une cave. Avec ton aide, elle sera dans deux caves. Investis 3 tournées, je te reverse le double. Ou je te reverse mon amitié.
@@ -8707,6 +8745,8 @@ data:
       c1r2: La cave a inondé. Tu perds 3 tournées, le cours aussi.
       c2: Refuser
       c2r1: Il cherche un autre sponsor, dans une autre cave.
+      c1d: Tu as investi 3 tournées.
+      c2d: Tu as refusé d'investir.
     whale:
       body: J'ai beaucoup d'ÉTRC et je songe à tout vendre. Ça te regarde ? Non. Mais je te le dis quand même.
       c1: Le supplier de tenir
@@ -8714,6 +8754,8 @@ data:
       c1r2: Il vend quand même, juste pour te contredire.
       c2: L'encourager à vendre
       c2r1: Il vend tout. Le cours encaisse le choc.
+      c1d: Tu l'as supplié de tenir.
+      c2d: Tu l'as encouragé à vendre.
     live:
       body: Je fais un live sur l'ÉTRC dans 5 minutes. Viens parler. Tu auras plus de vues que moi, donc non. Viens quand même.
       c1: Venir au live
@@ -8721,6 +8763,8 @@ data:
       c1r2: Tu bafouilles devant 12 000 personnes. Le cours grimace.
       c2: Décliner
       c2r1: Il fait le live seul, avec son chien.
+      c1d: Tu es venu au live.
+      c2d: Tu as décliné le live.
     welcome-gift:
       subject: Cadeau de bienvenue
       body: Cher membre de la communauté, voici 3 actions offertes. Un petit abonnement de 1 tournée s'applique, parce que rien n'est gratuit sauf l'amitié.
@@ -8728,6 +8772,8 @@ data:
       c1r1: Tu reçois 3 actions et un abonnement. Bien joué.
       c2: Refuser
       c2r1: Il se vexe et vend pour se consoler.
+      c1d: Tu as accepté le cadeau.
+      c2d: Tu as refusé le cadeau.
     survey:
       subject: Enquête sur l'ÉTRC
       body: "Dans le cadre de ma thèse, je sonde les détenteurs d'ÉTRC. Question : à votre avis, le cours va-t-il monter ? Répondez avec honnêteté ou avec enthousiasme."
@@ -8736,6 +8782,8 @@ data:
       c1r2: Il cite aussi ton nom en note de bas de page, ça gêne.
       c2: Répondre honnêtement
       c2r1: Tu réponds « je ne sais pas ». C'est la thèse la plus courte du monde.
+      c1d: Tu as répondu « ça monte ».
+      c2d: Tu as répondu honnêtement.
     fomo:
       body: Tout le bar achète de l'ÉTRC ce soir. Tout le monde. Même le chien. Tu fais quoi ?
       c1: Suivre la foule
@@ -8743,6 +8791,8 @@ data:
       c2: Garder son calme
       c2r1: 'Le calme paie : une tournée de plus dans ta poche.'
       c2r2: Tu regardes la foule acheter. Elle aime ça.
+      c1d: Tu as suivi la foule.
+      c2d: Tu as gardé ton calme.
     fake-audit:
       subject: Audit certifié par moi-même
       body: Je certifie l'ÉTRC « le plus solide du marché » pour 4 tournées. Le certificat est en or. Enfin, jaune. Enfin, imprimé en jaune.
@@ -8751,12 +8801,16 @@ data:
       c1r2: "L'audit truqué est démasqué : grosse baisse."
       c2: Refuser
       c2r1: Il certifie quand même, sans te le dire.
+      c1d: Tu as payé l'audit.
+      c2d: Tu as refusé l'audit.
     meme:
       body: "Un meme de toi circule : « Le Shlagémon qui regarde son portefeuille ». Tu l'aimes ou tu le signales ?"
       c1: L'aimer
       c1r1: Le meme devient viral. L'ÉTRC en profite.
       c2: Le signaler
       c2r1: "Effet Streisand : tout le monde le voit, et rit de l'ÉTRC."
+      c1d: Tu as aimé le meme.
+      c2d: Tu as signalé le meme.
     loan:
       subject: Un petit prêt entre amis
       body: Cher ami, je vous avance 5 tournées, sans papiers ni intérêts. Quant à la date du remboursement, je m'en souviendrai le moment venu. Ou pas.
@@ -8765,6 +8819,8 @@ data:
       c1r2: Il se souvient du prêt, avec des intérêts. Tu perds 3 tournées.
       c2: Refuser
       c2r1: Tu déclines. Il dit « c'était un test ».
+      c1d: Tu as pris le prêt.
+      c2d: Tu as refusé le prêt.
     lunch:
       body: Étron Muscle t'invite à déjeuner. Il paie. Enfin, c'est un buffet à volonté, donc personne ne paie vraiment.
       c1: Y aller
@@ -8772,6 +8828,8 @@ data:
       c1r2: L'addition tombe sur toi. Une tournée de moins.
       c2: Décliner
       c2r1: Tu déjeunes seul. Calme, mais sans histoire.
+      c1d: Tu es allé au déjeuner.
+      c2d: Tu as décliné le déjeuner.
     password:
       body: Ton mot de passe motdepasse123 est dans une fuite. Ce n'est pas moi, c'est tout le monde qui l'a. Tu changes ou tu assumes ?
       c1: Le changer
@@ -8779,6 +8837,8 @@ data:
       c2: Ne rien faire
       c2r1: "Quelqu'un s'est servi : 2 tournées en moins."
       c2r2: Il ne se passe rien. Cette fois.
+      c1d: Tu as changé ton mot de passe.
+      c2d: Tu n'as rien fait.
     rug-talk:
       body: On dit que Muscle prépare un rug pull. Je dis ce qu'on dit. Je ne dis pas que c'est vrai. Je le répète juste très fort.
       c1: Répandre la rumeur
@@ -8787,6 +8847,8 @@ data:
       c2: Défendre Muscle
       c2r1: Ta défense rassure les acheteurs.
       c2r2: Personne n'écoute. Muscle non plus.
+      c1d: Tu as répandu la rumeur.
+      c2d: Tu as défendu Muscle.
     fingers:
       subject: 'Concours : combien de doigts ?'
       body: Concours de la communauté ! Je cache des doigts derrière mon dos. Devine combien, gagne 10 actions. Je n'ai pas encore décidé combien j'en ai.
@@ -8799,6 +8861,9 @@ data:
       c3: 10 doigts
       c3r1: 'Bien vu : 10 actions pour toi.'
       c3r2: 'Raté. Participation : une tournée.'
+      c1d: Tu as parié sur 3 doigts.
+      c2d: Tu as parié sur 5 doigts.
+      c3d: Tu as parié sur 10 doigts.
     trading-course:
       subject: Formation Trading Top Shlag
       body: 49,99 pour apprendre à gagner sur l'ÉTRC, par un homme qui n'y a jamais gagné. Il est donc très bien placé pour t'expliquer.
@@ -8807,6 +8872,8 @@ data:
       c1r2: 'Un conseil était utile : le cours frémit. 2 tournées quand même.'
       c2: Ignorer
       c2r1: Tu gardes ton argent. Lui, ses 49,99 en moins.
+      c1d: Tu as acheté la formation.
+      c2d: Tu as ignoré la formation.
     strike:
       body: Mes mineurs menacent de faire grève. Je compte sur toi pour les soutenir. Ou pour les briser. Je ne sais pas ce que je veux.
       c1: Soutenir les mineurs
@@ -8814,6 +8881,8 @@ data:
       c1r2: Grève sans suite. Ils rentrent à la cave.
       c2: Briser la grève
       c2r1: La production repart, le cours aussi.
+      c1d: Tu as soutenu les mineurs.
+      c2d: Tu as brisé la grève.
     mars:
       subject: Billet pour Mars
       body: 'Billet aller simple pour Mars : 5 tournées. La fusée est en construction. Elle est dans mon garage. Elle est en carton.'
@@ -8822,6 +8891,8 @@ data:
       c1r2: "La fusée en carton prend l'eau : baisse du cours."
       c2: Refuser
       c2r1: Tu restes sur Terre. Étron part sans toi, en vélo.
+      c1d: Tu as acheté un billet pour Mars.
+      c2d: Tu as refusé le billet.
     dividend:
       body: Le comptoir distribue un « dividende » à ceux qui tiennent l'ÉTRC. Je n'ai pas vérifié ce que c'est. Tu viens chercher le tien ?
       c1: Aller le chercher
@@ -8829,6 +8900,8 @@ data:
       c1r2: C'était un bon pour une cacahuète. Tu l'as mangée.
       c2: Laisser tomber
       c2r1: Tu laisses tomber. Les cacahuètes sont à lui.
+      c1d: Tu es allé chercher le dividende.
+      c2d: Tu as laissé tomber.
     petition:
       subject: Pétition contre l'ÉTRC
       body: "Je lance une pétition « Pour la fin de l'ÉTRC ». J'ai déjà 3 signatures : la mienne, celle de mon éditeur et celle de mon chat. Tu signes ?"
@@ -8838,6 +8911,8 @@ data:
       c2: Contre-pétition
       c2r1: 'Ta contre-pétition fait mieux : le cours monte.'
       c2r2: Ta contre-pétition s'égare dans les spams.
+      c1d: Tu as signé la pétition.
+      c2d: Tu as lancé une contre-pétition.
     cashback:
       subject: Cashback exceptionnel
       body: Vous avez gagné 10 % de cashback sur vos pertes ÉTRC. Pour le recevoir, confirmez votre solde et une tournée de frais de dossier.
@@ -8846,6 +8921,8 @@ data:
       c1r2: Frais de dossier encaissés, cashback envolé.
       c2: Signaler le message
       c2r1: Tu signales le message. Il en renvoie vingt autres.
+      c1d: Tu as confirmé.
+      c2d: Tu as signalé le message.
     flash-sale:
       body: 'VENTE FLASH : mes abonnés vendent tous leur ÉTRC cette heure-ci. Tu me crois ou tu me crois ? (Source : moi.)'
       c1: Le croire et le relayer
@@ -8854,6 +8931,8 @@ data:
       c2: Le traiter de menteur
       c2r1: Ton démenti calme tout le monde.
       c2r2: Il te bloque. Rien d'autre ne se passe.
+      c1d: Tu l’as cru et relayé.
+      c2d: Tu l’as traité de menteur.
     welcome-bar:
       body: "Hic... un tuyau : le papier toilette baisse. L'ÉTRC va en profiter ? Ou pas ? Je suis soûl, mais pas bête. Enfin, soûl."
       c1: Lui payer un verre
@@ -8861,6 +8940,8 @@ data:
       c1r2: Il s'endort. 1 tournée.
       c2: Passer son chemin
       c2r1: Tu passes. Il parle au mur.
+      c1d: Tu lui as payé un verre.
+      c2d: Tu as passé ton chemin.
   etronEvents:
     tshirt: Étron Muscle porte un t-shirt ÉTRC à la télé
     influencer: Un influenceur du Bar recommande l'ÉTRC

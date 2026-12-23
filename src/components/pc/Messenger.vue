@@ -41,7 +41,7 @@ const decisionRows = computed(() => market.decisions
   .filter(row => row.def?.channel === 'message')
   .reverse())
 const DECISION = 'decision:'
-const openDecision = computed(() => decisionRows.value.find(row => `${DECISION}${row.entry.id}` === selected.value))
+const openDecision = computed(() => decisionRows.value.find(row => `${DECISION}${row.entry.id}:${row.entry.at}` === selected.value))
 
 const contact = computed(() => bar.contacts.find(c => c.patron.id === selected.value))
 
@@ -161,18 +161,21 @@ const openPatron = computed(() => barPatrons.find(p => p.id === selected.value))
             </span>
           </button>
         </li>
-        <li v-for="{ entry, def } in decisionRows" :key="`${DECISION}${entry.id}`">
+        <li v-for="{ entry, def } in decisionRows" :key="`${DECISION}${entry.id}:${entry.at}`">
           <button
             type="button"
             class="w-full flex items-center gap-2 px-2 py-2 text-left transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500 dark:hover:bg-blue-900/30 focus-visible:-outline-offset-2"
-            :class="selected === `${DECISION}${entry.id}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
-            :aria-current="selected === `${DECISION}${entry.id}` ? 'true' : undefined"
-            @click="open(`${DECISION}${entry.id}`)"
+            :class="selected === `${DECISION}${entry.id}:${entry.at}` ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
+            :aria-current="selected === `${DECISION}${entry.id}:${entry.at}` ? 'true' : undefined"
+            @click="open(`${DECISION}${entry.id}:${entry.at}`)"
           >
             <PcAvatar :character="def!.from" online class="h-10 w-10" />
             <span class="min-w-0 flex flex-1 flex-col">
               <span class="truncate text-sm" :class="entry.choice === undefined ? 'font-bold' : 'font-semibold'">{{ def!.from.name }}</span>
-              <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">{{ t('components.pc.Messenger.market') }}</span>
+              <span class="truncate text-xs text-gray-500 italic dark:text-gray-400">
+                <span v-if="entry.choice !== undefined" class="i-carbon:checkmark-filled mr-0.5 inline-block align-[-2px] text-emerald-600 dark:text-emerald-400" :aria-label="t('components.pc.Messenger.answered')" role="img" />
+                {{ t('components.pc.Messenger.market') }}
+              </span>
             </span>
             <span class="flex flex-col items-end gap-1">
               <span class="text-[10px] text-gray-500 dark:text-gray-400">{{ chatTime.short(entry.at) }}</span>

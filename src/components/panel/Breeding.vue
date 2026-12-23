@@ -98,23 +98,6 @@ function createIntro(next: () => void): DialogNode[] {
   ]
 }
 
-function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  const key = jobs.value.length ? 'running' : 'idle'
-  return [
-    {
-      id: 'outro',
-      text: t(`components.panel.Breeding.outro.${key}`),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
-
 function selectMon(mon: Readonly<{ id: string }>) {
   breeding.setSelected(mon.id)
   selectorOpen.value = false
@@ -141,10 +124,8 @@ function collectAll() {
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Breeding.title')"
-    :exit-text="t('components.panel.Breeding.exit')"
     :character="norman"
     :create-intro="introFactory"
-    :create-outro="createOutro"
     :play-character-track="false"
     @exit="onExit"
   >

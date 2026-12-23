@@ -196,6 +196,7 @@ declare module 'vue' {
     LayoutQuitConfirm: typeof import('./components/layout/QuitConfirm.vue')['default']
     LayoutScrollablePanel: typeof import('./components/layout/ScrollablePanel.vue')['default']
     LayoutTitledPanel: typeof import('./components/layout/TitledPanel.vue')['default']
+    LayoutVillageExit: typeof import('./components/layout/VillageExit.vue')['default']
     LeafletCenterMapButton: typeof import('./components/leaflet/CenterMapButton.vue')['default']
     LeafletMap: typeof import('./components/leaflet/map.vue')['default']
     Loader: typeof import('./components/Loader.vue')['default']
