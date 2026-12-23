@@ -177,7 +177,7 @@ const toolMeta = computed<Record<ToolPanelId, ToolMeta>>(() => ({
     title: t('components.layout.GameGrid.achievements'),
     component: PanelQuestHub,
     locked: lockStore.areAchievementsLocked,
-    badge: 0,
+    badge: quests.rewardCount.value,
     badgeColor: 'primary',
     icon: 'i-carbon-trophy',
   },
@@ -874,6 +874,7 @@ onMounted(quests.start)
     <CroaSettingsModal v-if="resistance.croaUnlocked" v-model="croaModal.open.value" />
     <BeltStatsModal v-if="resistance.beltOwned" v-model="beltModal.open.value" />
     <MultiExpPrincipalChangeModal />
+    <MultiExpOfferModal />
     <ZoneFavoriteLeaveModal />
     <LootboxOpenModal />
     <LootboxManager />
@@ -889,6 +890,7 @@ onMounted(quests.start)
     <ShlagemonWearableEquipModal />
     <ShlagemonMissingModal />
     <QuestDetailModal />
+    <QuestLeaveModal />
     <ShlagemonDetailModal />
     <ShlagemonUseItemModal />
     <InventoryItemTransferModal />

@@ -1,10 +1,13 @@
+import type { SeriesStep } from '~/data/questSeries'
 import type { LootTierId } from '~/type/lootbox'
 import type { QuestStep, QuestTarget } from '~/type/quest'
+import type { SavageZoneId } from '~/type/zone'
 import type { NotificationPoi } from '~/utils/notificationActions'
 import type { QuestFacts } from '~/utils/quests'
 import { createSharedComposable } from '@vueuse/core'
 import { getActivePinia } from 'pinia'
-import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, bookTitles, discoveries, zoneBooks } from '~/data/quests'
+import { getArenaByZoneId } from '~/data/arenas'
+import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
@@ -26,12 +29,35 @@ export interface ZoneQuest {
   detail: string
 }
 
+export interface QuestPlace {
+  zone: string
+  done: boolean
+}
+
+type PoiTarget = Extract<QuestTarget, { kind: 'poi' }>['poi']
+
+/** Panneau qu'ouvre chaque bâtiment. */
+const PANEL_OF: Record<PoiTarget, string> = {
+  arena: 'arena',
+  bar: 'bar',
+  breeding: 'breeding',
+  casino: 'casino',
+  couch: 'couch',
+  dojo: 'dojo',
+  emmosuce: 'emmosuce',
+  factory: 'factory',
+  laboratory: 'laboratory',
+  minigame: 'miniGame',
+  poulailler: 'poulailler',
+  restHome: 'restHome',
+  shop: 'shop',
+}
+
 export interface QuestReward {
   dollars?: number
   shlagpur?: number
   balls?: { id: 'shlageball' | 'super-shlageball' | 'hyper-shlageball', qty: number }
   box?: LootTierId
-  title?: string
 }
 
 /** Lecture des quêtes : conditions, récompenses et raccourcis. */
@@ -39,12 +65,14 @@ export const useQuests = createSharedComposable(() => {
   const store = useQuestsStore()
   const dex = useShlagedexStore()
   const zone = useZoneStore()
+  const lock = useFeatureLockStore()
   const progress = useZoneProgressStore()
   const player = usePlayerStore()
   const anomaly = useAnomalyStore()
   const resistance = useResistanceStore()
   const laboratory = useLaboratoryStore()
   const achievements = useAchievementsStore()
+  const pcFiles = usePcFilesStore()
   const factory = useFactoryStore()
   const emmosuce = useEmmosuceStore()
   const casino = useCasinoStore()
@@ -65,6 +93,8 @@ export const useQuests = createSharedComposable(() => {
     const values = featureAchievementValues(achievements.counters.tallies)
     const extra: Record<string, () => number> = {
       kings: () => Object.values(progress.kingsDefeated).filter(Boolean).length,
+      // Un fichier jeté, ou déjà une corbeille vidée.
+      bin: () => pcFiles.trashed.length + (achievements.counters.tallies.trash ?? 0),
       multiexp: () => multiExpOn
         ? 1
         : 0,
@@ -76,6 +106,66 @@ export const useQuests = createSharedComposable(() => {
         : (extra[stat] ?? values[stat])?.() ?? 0
     }
     return out
+  }
+
+  const stats = computed(() => seriesStats(multiExp.unlocked && multiExp.receivers.length > 0))
+
+  /** Où en est une étape à quantité (« 4 sur 10 ») ; rien pour celles à faire une fois. */
+  function stepProgress(id: string): { value: number, min: number } | null {
+    const step = questSeries.flatMap(s => s.steps).find(s => s.id === id)
+    if (!step || step.min <= 1 || store.done[id])
+      return null
+    return {
+      value: Math.min(step.min, Math.floor(stats.value[step.stat] ?? 0)),
+      min: step.min,
+    }
+  }
+
+  /** Lieux d'une étape qui en demande plusieurs différents (mini-jeux, badges, rois). */
+  function stepPlaces(id: string): QuestPlace[] {
+    const step = questSeries.flatMap(s => s.steps).find(s => s.id === id)
+    if (!step || store.done[id])
+      return []
+    if (step.stat === 'kings')
+      return savageQuestZones.map(z => ({ zone: z.id, done: !!progress.kingsDefeated[z.id] }))
+    if (step.stat !== 'arcade' && step.stat !== 'badge')
+      return []
+    const poi = step.stat === 'arcade'
+      ? 'minigame'
+      : 'arena'
+    return zonesData
+      // Seules quatre arènes délivrent un badge, même si d'autres villages ont le bâtiment.
+      .filter(z => z.type === 'village' && (poi === 'arena'
+        ? !!getArenaByZoneId(z.id)
+        : Object.values(z.pois).some(p => p.type === poi)))
+      .map(z => ({
+        zone: z.id,
+        done: poi === 'minigame'
+          ? (miniGame.winsByZone[z.id] ?? 0) > 0
+          : !!player.arenaBadges[getArenaByZoneId(z.id)?.id ?? ''],
+      }))
+  }
+
+  /** Le prochain lieu à faire, d'abord parmi ceux où le joueur peut aller. */
+  function nextPlace(id: string): QuestPlace | undefined {
+    const rest = stepPlaces(id).filter(p => !p.done)
+    return rest.find(p => isZoneReachable({ id: p.zone })) ?? rest[0]
+  }
+
+  /** Destination de « Y aller » pour une étape de série : pour plusieurs lieux, le prochain à faire. */
+  function targetOf(step: SeriesStep): QuestTarget | undefined {
+    const next = nextPlace(step.id)
+    if (!next)
+      return step.target
+    if (step.stat === 'kings')
+      return { kind: 'zone', zone: next.zone, king: true }
+    return {
+      kind: 'poi',
+      poi: step.stat === 'badge'
+        ? 'arena'
+        : 'minigame',
+      zone: next.zone,
+    }
   }
 
   function facts(): QuestFacts {
@@ -102,7 +192,7 @@ export const useQuests = createSharedComposable(() => {
       expeditions: achievements.counters.tallies.expedition ?? 0,
       shares: etron.shares,
       multiExp: multiExp.unlocked && multiExp.receivers.length > 0,
-      stats: seriesStats(multiExp.unlocked && multiExp.receivers.length > 0),
+      stats: stats.value,
     }
   }
 
@@ -115,13 +205,6 @@ export const useQuests = createSharedComposable(() => {
   }))
 
   const booksDone = computed(() => zoneBooks.filter(b => bookStamps.every(s => store.done[bookStampId(b.zone, s)])))
-  const titles = computed(() => [
-    ...bookTitles.filter(t => booksDone.value.length >= t.books).map(t => t.id as string),
-    ...(store.claimed[arcSteps[3]]
-      ? ['ondejeune']
-      : []),
-  ])
-
   const arcVisible = computed(() => isZoneReachable({ id: ARC_VILLAGE }) || !!store.done[arcSteps[0]])
   const arcStep = computed(() => nextArcStep(store.done))
 
@@ -133,10 +216,11 @@ export const useQuests = createSharedComposable(() => {
         : null
     }
     if (id === arcSteps[3])
-      return { box: 'rare', title: 'ondejeune' }
+      return { box: 'rare' }
     if (id.startsWith('arc:')) {
       return {
         dollars: gold(ARC_LEVEL, 5),
+        box: 'normal',
       }
     }
     if (id.startsWith('series:')) {
@@ -144,6 +228,7 @@ export const useQuests = createSharedComposable(() => {
       return series
         ? {
             dollars: gold(series.level, 8),
+            box: 'normal',
           }
         : null
     }
@@ -151,14 +236,16 @@ export const useQuests = createSharedComposable(() => {
     if (discovery) {
       return {
         dollars: gold(discovery.level, 5),
+        box: 'normal',
       }
     }
     const step = chapters.value.flatMap(c => c.steps).find(s => s.id === id)
     if (!step)
       return null
     if (chapters.value.some(c => c.anomaly && c.steps.includes(step)))
-      return { shlagpur: 100 }
+      return { shlagpur: 100, box: 'normal' }
     return {
+      box: 'normal',
       dollars: gold(step.level, 8),
       balls: {
         id: ballFor(step.level),
@@ -191,6 +278,9 @@ export const useQuests = createSharedComposable(() => {
     return ids.filter(id => !store.claimed[id])
   })
 
+  /** Récompenses à aller chercher, quêtes et succès confondus : la pastille des onglets. */
+  const rewardCount = computed(() => claimable.value.length + achievements.claimableList.length)
+
   function claim(ids: readonly string[]) {
     const pending = ids.filter(id => claimable.value.includes(id))
     if (!pending.length)
@@ -217,8 +307,34 @@ export const useQuests = createSharedComposable(() => {
     toast.success(t('components.quest.Panel.claimed', { n: pending.length }, pending.length), { category: 'achievement', level: 0, pop: true })
   }
 
+  /**
+   * Les quêtes réclamées (ou validées d'office) avant les petites boîtes en
+   * reçoivent une, une seule fois. Chapitres et fin d'arc avaient déjà la leur.
+   */
+  function grantOwedBoxes() {
+    if (store.smallBoxes)
+      return
+    store.smallBoxes = true
+    const lootBox = useLootBoxStore()
+    let n = 0
+    for (const id of Object.keys(store.claimed)) {
+      const box = id.startsWith('chapter:') || id === arcSteps[3]
+        ? undefined
+        : rewardOf(id)?.box
+      if (box && lootBox.grant(box, 'quest', `quest:${id}`, true))
+        n++
+    }
+    if (!n)
+      return
+    toast(i18n.global.t('components.quest.Panel.owedBoxes', { n }, n), {
+      category: 'money',
+      level: 1,
+      action: openAction('lootbox'),
+    })
+  }
+
   /** Relit la sauvegarde. La première fois, l'acquis est validé sans récompense. */
-  function scan() {
+  function record() {
     const first = !store.initialised
     // Le jour d'après le choix, repasser à l'auberge clôt l'arc.
     const ids = [...satisfied.value]
@@ -242,13 +358,21 @@ export const useQuests = createSharedComposable(() => {
     })
   }
 
+  function scan() {
+    record()
+    grantOwedBoxes()
+  }
+
   function actionFor(target: QuestTarget | undefined) {
     if (!target)
       return undefined
     if (target.kind === 'zone')
       return travelToZoneAction(target.zone)
-    if (target.kind === 'poi')
-      return nearestTravelAction(target.poi as NotificationPoi)
+    if (target.kind === 'poi') {
+      return target.zone
+        ? travelToZoneAction(target.zone)
+        : nearestTravelAction(target.poi as NotificationPoi)
+    }
     return undefined
   }
 
@@ -260,8 +384,116 @@ export const useQuests = createSharedComposable(() => {
       : undefined
   }
 
+  /** Le joueur est déjà là où « Y aller » le mènerait. */
+  function isHere(target: QuestTarget | undefined, king = false): boolean {
+    const panel = useMainPanelStore()
+    if (target?.kind === 'poi') {
+      const village = zonesData.find(z => z.id === zone.currentId)
+      return (!target.zone || target.zone === zone.currentId)
+        && panel.current === PANEL_OF[target.poi]
+        && village?.type === 'village'
+        && Object.values(village.pois).some(p => p.type === target.poi)
+    }
+    if (target?.kind !== 'zone' || target.zone !== zone.currentId || panel.isActivity)
+      return false
+    // Un roi prêt à être défié : « Y aller » ouvre encore son dialogue.
+    return !king
+      || panel.current === 'trainerBattle'
+      || !progress.canFightKing(target.zone as SavageZoneId)
+      || progress.isKingDefeated(target.zone as SavageZoneId)
+  }
+
+  /** Duel en cours : partir ferait perdre quelque chose. */
+  function inFight() {
+    return useArenaStore().inBattle
+      || (useMainPanelStore().current === 'trainerBattle' && useQuestDetailStore().trainerStage !== 'before')
+  }
+
+  /** Raison de griser « Y aller » ; un combat en cours n'en est pas une, il se confirme. */
+  function goBlockedReason(target: QuestTarget | undefined): string | undefined {
+    const panel = useMainPanelStore()
+    // Dans une activité, le départ la quitte : seule une zone fermée bloque.
+    if (panel.isActivity && !inFight()) {
+      const action = actionFor(target)
+      return action?.kind === 'travel' && !isZoneReachable({ id: action.zoneId })
+        ? i18n.global.t('stores.notifications.blocked.zoneUnreachable')
+        : undefined
+    }
+    // Victoire de dresseur à encaisser : on ne part pas avant.
+    const uncollected = panel.current === 'trainerBattle' && useQuestDetailStore().trainerStage === 'after'
+    if (uncollected || (!inFight() && panel.current !== 'trainerBattle'))
+      return blockedReason(target)
+    const action = actionFor(target)
+    return action?.kind === 'travel' && !isZoneReachable({ id: action.zoneId })
+      ? i18n.global.t('stores.notifications.blocked.zoneUnreachable')
+      : undefined
+  }
+
+  function openPlace(poi: PoiTarget) {
+    const panel = useMainPanelStore()
+    if (poi === 'minigame') {
+      const village = zonesData.find(z => z.id === zone.currentId)
+      const game = village?.type === 'village'
+        ? Object.values(village.pois).find(p => p.type === 'minigame')?.miniGame
+        : undefined
+      if (!game)
+        return
+      miniGame.select(game)
+    }
+    const show: Record<PoiTarget, () => void> = {
+      // L'arène s'ouvre comme depuis le village, badge précédent compris.
+      arena: () => {
+        const data = getArenaByZoneId(zone.currentId)
+        if (!data || (data.requiredBadgeId && !player.hasBadge(data.requiredBadgeId)))
+          return
+        useArenaStore().open(data, zone.currentId)
+        useDialogStore().resetArenaDialogs()
+        panel.showArena()
+      },
+      bar: panel.showBar,
+      breeding: panel.showBreeding,
+      casino: panel.showCasino,
+      couch: panel.showCouch,
+      dojo: panel.showDojo,
+      emmosuce: panel.showEmmosuce,
+      factory: panel.showFactory,
+      laboratory: panel.showLaboratory,
+      minigame: panel.showMiniGame,
+      poulailler: panel.showPoulailler,
+      restHome: panel.showRestHome,
+      shop: panel.showShop,
+    }
+    show[poi]()
+  }
+
+  /** Sort du lieu affiché (comme le bouton « Village »), puis part ou ouvre le bâtiment. */
+  async function depart(target: QuestTarget, king: boolean) {
+    const panel = useMainPanelStore()
+    if (panel.isActivity) {
+      const exit = useVillageExitStore().exit
+      if (exit)
+        exit()
+      else
+        panel.reset()
+    }
+    else if (panel.current === 'trainerBattle') {
+      panel.reset()
+    }
+    // Les écrans quittés rendent leurs verrous en se démontant (glissement compris sur mobile).
+    for (let i = 0; i < 20 && (panel.isActivity || lock.areZonesLocked); i++)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    const action = actionFor(target)
+    if (action?.kind !== 'travel')
+      return
+    if (action.zoneId === zone.currentId && target.kind === 'poi') {
+      openPlace(target.poi)
+      return
+    }
+    useKingShortcutStore().goTo(action.zoneId, { king })
+  }
+
   function go(target: QuestTarget | undefined, king = false) {
-    if (!target || blockedReason(target))
+    if (!target || isHere(target, king) || goBlockedReason(target))
       return
     if (target.kind === 'missing') {
       useDexMissingModalStore().open()
@@ -271,11 +503,14 @@ export const useQuests = createSharedComposable(() => {
       useMultiExpModalStore().open()
       return
     }
-    const action = actionFor(target)
-    if (action?.kind !== 'travel')
-      return
     useLayoutStore().backToGame()
-    useKingShortcutStore().goTo(action.zoneId, { king })
+    const leave = () => void depart(target, king)
+    const panel = useMainPanelStore()
+    if (panel.current === 'trainerBattle' && inFight())
+      useQuestDetailStore().leaving = leave
+    // Partie ou duel en cours : la confirmation habituelle du lieu s'affiche.
+    else
+      useVillageExitStore().request(leave)
   }
 
   function goStep(step: QuestStep) {
@@ -441,7 +676,7 @@ export const useQuests = createSharedComposable(() => {
     .sort((a, b) => Number(!a.step) - Number(!b.step)))
 
   /** Libellé d'une étape de série (`n` à partir de 1) ou sa réplique. */
-  function seriesText(id: string, n: number, what: 'title' | 'line') {
+  function seriesText(id: string, n: number, what: 'title' | 'line' | 'hint') {
     return i18n.global.t(`data.questSeries.${id}.steps.${n}.${what}`)
   }
 
@@ -455,7 +690,7 @@ export const useQuests = createSharedComposable(() => {
       discoveries: discoveriesAt(zoneId).filter(d => !store.done[d.id]),
       series: seriesList.value.filter(({ step }) => step?.target
         && (step.target.kind === 'poi'
-          ? pois.includes(step.target.poi)
+          ? pois.includes(step.target.poi) && (!step.target.zone || step.target.zone === zoneId)
           : step.target.kind === 'zone' && step.target.zone === zoneId)),
     }
   }
@@ -486,17 +721,23 @@ export const useQuests = createSharedComposable(() => {
     chapters,
     current,
     booksDone,
-    titles,
     arcVisible,
     arcStep,
     claimable,
     zoneName,
     rewardOf,
+    stepProgress,
+    rewardCount,
+    stepPlaces,
+    nextPlace,
+    targetOf,
     claim,
     scan,
     start,
     go,
     goStep,
     blockedReason,
+    isHere,
+    goBlockedReason,
   }
 })

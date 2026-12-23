@@ -71,7 +71,7 @@ onUnmounted(pause)
         </div>
       </div>
       <BoostRow v-for="stat in AUTO_POTION_STATS" :key="stat" :stat="stat" :now="now" />
-      <!-- Répulsif Fâchiste : caché tant que le joueur n'en a jamais eu (pas de spoil). -->
+      <!-- Répulsif à fachos : caché tant que le joueur n'en a jamais eu (pas de spoil). -->
       <BoostRepelRow v-if="ambush.visible" :now="now" />
     </div>
   </UiModal>

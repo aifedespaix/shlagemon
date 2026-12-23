@@ -19,6 +19,7 @@ export function useMultiExpTeam() {
     const was = store.sharePercent
     if (!store.add(mon.id))
       return false
+    auto.keepByHand(mon)
     const now = store.sharePercent
     const key = was && now < was
       ? 'addedLess'
@@ -57,6 +58,7 @@ export function useMultiExpTeam() {
   function swap(out: DexShlagemon, incoming: DexShlagemon) {
     const before = [...store.memberIds]
     if (store.replace(out.id, incoming.id)) {
+      auto.keepByHand(incoming)
       record(before, t('components.multiExp.Bar.swapped', {
         name: t(incoming.base.name),
         out: t(out.base.name),
@@ -73,6 +75,17 @@ export function useMultiExpTeam() {
     }))
   }
 
+  /** Remplacement demandé depuis la barre, quand l'équipe ne se met pas à jour seule. */
+  function replaceFinished() {
+    const before = [...store.memberIds]
+    const added = auto.replaceFinished()
+    record(before, added.length
+      ? t('components.multiExp.Bar.replaced', {
+          names: added.map(m => t(m.base.name)).join(', '),
+        })
+      : t('components.multiExp.Bar.freed'))
+  }
+
   function undo() {
     auto.applied = false
     if (mode.change)
@@ -86,6 +99,7 @@ export function useMultiExpTeam() {
     toggle,
     swap,
     removeIneligible,
+    replaceFinished,
     undo,
     percent,
   }

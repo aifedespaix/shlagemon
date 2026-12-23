@@ -34,25 +34,6 @@ function createIntro(next: () => void): DialogNode[] {
   ]
 }
 
-function createOutro(_result: string | undefined, exit: () => void): DialogNode[] {
-  const key = eggs.incubator.length > 0
-    ? 'running'
-    : 'idle'
-  return [
-    {
-      id: 'outro',
-      text: t(`components.panel.Poulailler.outro.${key}`),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
-
 /** === Dimensions ======================================================= */
 const root = ref<HTMLElement | null>(null)
 const { width } = useElementSize(root)
@@ -279,10 +260,8 @@ function hatchAll(): void {
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Poulailler.title')"
-    :exit-text="t('components.panel.Poulailler.exit')"
     :character="magalieBredouille"
     :create-intro="createIntro"
-    :create-outro="createOutro"
     :play-character-track="false"
     @exit="onExit"
   >

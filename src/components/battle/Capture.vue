@@ -466,7 +466,7 @@ defineExpose({ open })
         <BallIcon
           class="cap-icon"
           :ball="ball?.id"
-          :size="44"
+          :size="48"
           :saturation="ballSaturation"
         />
         <span class="count" :class="ballCount > 0 ? 'ok' : 'zero'" aria-hidden="true">{{ fmt(ballCount) }}</span>
@@ -724,16 +724,18 @@ defineExpose({ open })
   color: var(--btn-disabled-ink);
   cursor: not-allowed;
 }
-/* Raccourci : cible tactile de 44 px, plat comme la languette, léger retour à l'appui. */
+/* Raccourci : bouton rond de 72 px, sous le pouce, plat comme la languette, léger retour à l'appui. */
 .cap-quick {
   flex: none;
-  width: 64px;
-  min-width: 64px;
-  height: 64px;
-  min-height: 64px;
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  min-height: 72px;
   padding: 0;
   justify-content: center;
-  border-radius: 16px;
+  border-radius: 50%;
+  /* Contour net : le rond doit se lire comme un bouton sur le décor clair. */
+  border: 2px solid currentColor;
   touch-action: manipulation;
   transition: transform 0.12s ease;
 }
@@ -741,8 +743,8 @@ defineExpose({ open })
   transform: scale(0.92);
 }
 .cap-quick .cap-ball {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
 }
 .cap-quick .count {
   right: -9px;

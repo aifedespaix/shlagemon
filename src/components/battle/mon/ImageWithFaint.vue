@@ -172,6 +172,12 @@ function onAnimationEnd() {
   inset: 0;
   pointer-events: none;
   transform-origin: 50% 100%;
+  /*
+   * Calque GPU permanent : sans lui, le navigateur en crée un au début de chaque
+   * coup et le détruit à la fin, et la silhouette filtrée peut s'effacer le temps
+   * d'être redessinée.
+   */
+  will-change: transform, opacity;
 }
 .sprite-shadow {
   position: absolute;
@@ -182,6 +188,8 @@ function onAnimationEnd() {
   filter: brightness(0) blur(2px);
   opacity: var(--sc-sprite-shadow-alpha, 0.2);
   transition: opacity 0.25s ease;
+  /* Silhouette rendue dans son propre calque : le flou n'est pas recalculé à chaque coup. */
+  will-change: transform;
 }
 .sprite-shadow.to-left {
   transform: translateY(-1%) skewX(38deg) scaleY(0.26);

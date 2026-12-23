@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { isAutoTarget } from '~/utils/laboratoryRun'
+import { isLowPowerDevice } from '~/utils/lowPower'
 import { createDeathAnimator, pickDeathStyle } from './laboratoryDeaths'
 import { createGatling, planBurst } from './laboratoryGatling'
 import { MOTHER_LIFE, motherPose } from './laboratoryMother'
@@ -287,12 +288,19 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   camera.lookAt(new THREE.Vector3(0, 0, -10))
   scene.add(camera)
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+  // Sur téléphone, on rend moins de pixels : c'est la puce graphique qui limite.
+  const lite = isLowPowerDevice()
+  // L'anticrénelage du canvas est inutile : l'image passe par les tampons du post-traitement.
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
+  // La vérification des shaders bloque le fil principal à chaque compilation.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   // Plafonné : au-delà, le coût GPU explose sur mobile pour un gain visuel imperceptible. Le ratio
   // baisse de lui-même si l'image saccade (voir `adaptQuality`).
-  let pixelRatio = Math.min(window.devicePixelRatio, 1.75)
-  const minPixelRatio = 1
+  let pixelRatio = Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75)
+  const minPixelRatio = lite ? 0.85 : 1
+  /** Définition du halo lumineux, en part de la taille affichée. */
+  let bloomScale = lite ? 0.5 : 1
   renderer.setPixelRatio(pixelRatio)
   container.appendChild(renderer.domElement)
 
@@ -1943,7 +1951,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     gatling.group.scale.setScalar(Math.min(0.42, 0.2 + camera.aspect * 0.14))
     renderer.setSize(clientWidth, clientHeight)
     composer.setSize(clientWidth, clientHeight)
-    bloomPass.setSize(clientWidth, clientHeight)
+    bloomPass.setSize(Math.round(clientWidth * bloomScale), Math.round(clientHeight * bloomScale))
   }
 
   resize()
@@ -2083,7 +2091,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
   function adaptQuality(delta: number) {
     frameTimeSum += Math.min(delta, 0.25)
     frameCount++
-    if (frameCount < 90)
+    if (frameCount < (lite ? 45 : 90))
       return
     const average = frameTimeSum / frameCount
     frameTimeSum = 0
@@ -2093,6 +2101,25 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
       renderer.setPixelRatio(pixelRatio)
       composer.setPixelRatio(pixelRatio)
       resize()
+    }
+    else if (average > 0.04 && bloomScale > 0.25) {
+      bloomScale = 0.25
+      resize()
+    }
+  }
+
+  /**
+   * Garde les shaders compilés. Sans ça, three.js jette un programme dès que son
+   * dernier matériau est libéré (laser, étincelles d'une explosion) et le recompile
+   * au tir suivant : sur téléphone, chaque tir figeait l'image.
+   */
+  const pinnedPrograms = new WeakSet<object>()
+  function pinPrograms() {
+    for (const program of renderer.info.programs ?? []) {
+      if (pinnedPrograms.has(program))
+        continue
+      pinnedPrograms.add(program)
+      program.usedTimes++
     }
   }
 
@@ -2259,6 +2286,7 @@ export function createLaboratoryScene(container: HTMLElement): LaboratorySceneHa
     publishRelicMarker()
 
     composer.render()
+    pinPrograms()
     animationFrame = requestAnimationFrame(animate)
   }
 

@@ -58,22 +58,6 @@ function createIntro(next: () => void): DialogNode[] {
   ]
 }
 
-function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  return [
-    {
-      id: 'outro',
-      text: t('components.panel.Factory.outro'),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
-
 const selected = ref<DexShlagemon | null>(dex.activeShlagemon)
 const selectorOpen = ref(false)
 const isBusy = computed(() => !!selected.value && busyIds.value.includes(selected.value.id))
@@ -140,10 +124,8 @@ function buy(id: ImplantId, count: 1 | 'max') {
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Factory.title')"
-    :exit-text="t('components.panel.Factory.exit')"
     :character="etronMuscle"
     :create-intro="createIntro"
-    :create-outro="createOutro"
     @exit="panel.showVillage()"
   >
     <template #default>

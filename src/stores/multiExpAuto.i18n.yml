@@ -1,8 +1,12 @@
 fr:
+  done: 'Multi-EXP : plus rien à faire évoluer pour {names}.'
+  noTravel: Impossible de voyager maintenant.
   inFight: Le Multi-EXP se règle après le combat.
   replaced: 'Multi-EXP : {names} prend une place libre.'
   newPrincipal: 'Multi-EXP : {name} passe principal pour que l''équipe monte.'
 en:
+  done: 'Multi-EXP: nothing left to evolve for {names}.'
+  noTravel: You can't travel right now.
   inFight: Sort out the Multi-EXP after this fight.
   replaced: 'Multi-EXP: {names} takes a free slot.'
   newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'

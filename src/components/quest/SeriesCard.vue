@@ -12,11 +12,6 @@ const shown = computed(() => state.value.series.steps
   .map((step, i) => ({ ...step, n: i + 1 }))
   .filter(s => s.n <= state.value.count + 1
     && (props.full || s.n === state.value.count + 1 || claimable.value.has(s.id))))
-
-function go(target: NonNullable<typeof shown.value[number]['target']>) {
-  emit('go')
-  quests.go(target, target.kind === 'zone' && !!target.king)
-}
 </script>
 
 <template>
@@ -41,14 +36,16 @@ function go(target: NonNullable<typeof shown.value[number]['target']>) {
     <QuestStep
       v-for="s in shown"
       :key="s.id"
+      :quest="s.id"
       :label="quests.seriesText(id, s.n, 'title')"
+      :hint="quests.seriesText(id, s.n, 'hint')"
       :done="!!quests.store.done[s.id]"
       :current="s.n === state.count + 1"
       :reward="quests.rewardOf(s.id)"
       :claimable="claimable.has(s.id)"
-      :can-go="!!s.target"
-      :blocked="s.target ? quests.blockedReason(s.target) : undefined"
-      @go="go(s.target!)"
+      :target="quests.targetOf(s)"
+      :king="s.stat === 'kings' || (s.target?.kind === 'zone' && !!s.target.king)"
+      @go="emit('go')"
       @claim="quests.claim([s.id])"
     />
   </div>

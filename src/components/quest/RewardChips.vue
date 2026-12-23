@@ -16,6 +16,5 @@ const chip = 'inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-1.5
       <BallIcon :ball="reward.balls.id" :label="t('components.quest.Panel.balls')" class="h-3 w-3" />
       ×{{ formatExact(reward.balls.qty, locale) }}
     </span>
-    <span v-if="reward.title" :class="chip">{{ t(`data.quests.titles.${reward.title}`) }}</span>
   </span>
 </template>

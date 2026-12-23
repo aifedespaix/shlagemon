@@ -19,6 +19,7 @@ const reachedEnd = ref(false)
 const agreed = ref(false)
 const scroller = ref<HTMLElement | null>(null)
 
+const { fmt } = useNumberFormat()
 const price = computed(() => sub.price())
 const fullPrice = computed(() => splotFullPrice(wild.highestWildLevel))
 const missing = computed(() => Math.max(0, Math.ceil(price.value - game.shlagidolar)))
@@ -74,7 +75,7 @@ function pay() {
           {{ fullPrice }} $ {{ t('components.pc.player.Paywall.perDay') }}
         </p>
         <p class="m-0 text-4xl text-[#2be06a] font-extrabold tabular-nums">
-          {{ price }} $
+          {{ fmt(price) }} $
           <span class="text-base text-[#f3f6f4] font-semibold">{{ t('components.pc.player.Paywall.perDay') }}</span>
         </p>
         <p class="m-0 mt-1 text-xs text-[#9aa39d]">
@@ -132,10 +133,10 @@ function pay() {
           :disabled="!agreed || missing > 0"
           @click="pay"
         >
-          {{ t('components.pc.player.Paywall.pay', { price }) }}
+          {{ t('components.pc.player.Paywall.pay', { price: fmt(price) }) }}
         </button>
         <p v-if="missing > 0" class="m-0 mt-2 text-center text-xs text-[#ff8a8a]" role="status">
-          {{ t('components.pc.player.Paywall.tooPoor', { missing }) }}
+          {{ t('components.pc.player.Paywall.tooPoor', { missing: fmt(missing) }) }}
         </p>
       </footer>
     </template>

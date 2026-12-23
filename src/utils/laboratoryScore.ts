@@ -7,6 +7,7 @@
  */
 import type { LabSfxKind } from './laboratorySfx'
 import { playLabSfx } from './laboratorySfx'
+import { isLowPowerDevice } from './lowPower'
 
 export type LabMood = 'calm' | 'taurus' | 'squadron' | 'mother' | 'storm' | 'belt' | 'frenzy' | 'frenzyHeld'
 
@@ -466,16 +467,21 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
   let step = 0
   let bar = 0
   let nextTime = ctx.currentTime + 0.3
+  const lite = isLowPowerDevice()
+  /** Avance de programmation : la musique survit à une saccade de cette durée. */
+  const lookahead = lite ? 0.8 : 0.45
   let stopped = false
 
   function playBar(spec: MoodSpec, t: number, chord: Chord, stepDur: number) {
     const barDur = stepDur * 16
     if (spec.pad > 0) {
       for (const [index, interval] of chord.tones.entries()) {
-        for (const detune of [-8, 8]) {
+        for (const detune of lite
+          ? [0]
+          : [-8, 8]) {
           tone(t, barDur * 1.15, hz(chord.root + 12 + interval), {
             type: 'sawtooth',
-            vol: 0.028 * spec.pad,
+            vol: (lite ? 0.04 : 0.028) * spec.pad,
             attack: barDur * 0.45,
             lp: 700 + index * 120,
             lpEnd: 1500,
@@ -645,7 +651,9 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
       const note = LEAD_BARS[bar % LEAD_BARS.length][stepIndex]
       if (note >= 0) {
         const midi = degreeToMidi(note) + 12
-        for (const detune of [-12, 0, 12]) {
+        for (const detune of lite
+          ? [-9, 9]
+          : [-12, 0, 12]) {
           tone(t, stepDur * 1.8, hz(midi), {
             type: 'sawtooth',
             vol: 0.032,
@@ -687,7 +695,11 @@ export function startLabScore(ctx: AudioContext, destination: AudioNode, volume:
   const timer = setInterval(() => {
     if (stopped)
       return
-    while (nextTime < ctx.currentTime + 0.45) {
+    // Après un blocage, on repart de maintenant : rejouer d'un coup les notes en
+    // retard saturerait le son et aggraverait la saccade.
+    if (nextTime < ctx.currentTime)
+      nextTime = ctx.currentTime + 0.05
+    while (nextTime < ctx.currentTime + lookahead) {
       const frenzyChange = pending !== null && (pending.startsWith('frenzy') || mood.startsWith('frenzy'))
       if (pending && (frenzyChange
         ? step % 4 === 0

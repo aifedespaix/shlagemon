@@ -8,7 +8,7 @@ fr:
   rulesActive: '{n} sur {total} actives'
   rulesHint: Un Shlagémon est proposé quand toutes les règles cochées sont remplies.
   favoritesHint: 'Les favoris ({n}) peuvent aussi être terminés : ils gardent leur étoile. | Les favoris ({n}) peuvent aussi être terminés : ils gardent leur étoile.'
-  ruleLineage: Lignée complète
+  ruleLineage: Évolutions obtenues
   ruleLevel: 'Niveau max ({n})'
   ruleRarity: 'Rareté max ({n})'
   ruleShiny: Shiny requis
@@ -34,7 +34,7 @@ en:
   rulesActive: '{n} of {total} active'
   rulesHint: A Shlagémon is suggested when every checked rule is met.
   favoritesHint: 'Favorites ({n}) can be finished too: they keep their star. | Favorites ({n}) can be finished too: they keep their star.'
-  ruleLineage: Line complete
+  ruleLineage: Evolutions owned
   ruleLevel: 'Max level ({n})'
   ruleRarity: 'Max rarity ({n})'
   ruleShiny: Shiny only

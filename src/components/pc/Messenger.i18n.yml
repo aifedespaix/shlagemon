@@ -4,6 +4,7 @@ fr:
   groupStatus: Le groupe des habitués. Ragots à chaque tournée.
   unread: non lu
   market: Message du marché
+  answered: Déjà répondu
   tip: Astuce utile pour toi
   back: Retour aux contacts
   pick: Choisis une conversation à gauche.
@@ -16,6 +17,7 @@ en:
   groupStatus: The regulars' group. Gossip with every round.
   unread: unread
   market: Market message
+  answered: Already answered
   tip: Useful tip for you
   back: Back to contacts
   pick: Pick a conversation on the left.

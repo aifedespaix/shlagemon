@@ -207,10 +207,32 @@ function pickRarity(weights: readonly number[], r: number): EmmRarity {
   return 0
 }
 
+/** Objets d'évolution au maximum sur un même étal : ils sont peu nombreux et se ressemblent. */
+export const EMM_MAX_EVOLUTION = 2
+
+/** En dessous de ce nombre d'objets, une rareté reviendrait tout le temps sur la même chose. */
+const EMM_MIN_POOL = 6
+
+/**
+ * Objets encore possibles pour un rayon de la rareté tirée. Si cette rareté est trop
+ * maigre (le joueur a dépassé les communs, par exemple), on mélange tout jusqu'à l'épique.
+ * Les légendaires ne sortent que sur leur propre tirage, ou en dernier recours.
+ */
+function candidates(byRarity: readonly Item[][], rarity: EmmRarity, free: (i: Item) => boolean): Item[] {
+  const own = byRarity[rarity].filter(free)
+  if (own.length && (rarity === 3 || byRarity[rarity].length >= EMM_MIN_POOL))
+    return own
+  const upToEpic = byRarity.slice(0, 3).flat().filter(free)
+  if (upToEpic.length)
+    return upToEpic
+  return byRarity[3].filter(free)
+}
+
 /**
  * Étal de l'heure : même résultat pour une heure donnée, quel que soit le moment du calcul.
- * Si une rareté n'a aucun objet, on descend à la rareté inférieure, puis on remonte
- * si plus rien n'existe en dessous ; sans aucun objet à vendre, l'étal est vide.
+ * Un objet n'occupe qu'un rayon, et les objets d'évolution sont limités à `EMM_MAX_EVOLUTION` ;
+ * ces règles ne cèdent que si le catalogue est trop petit pour remplir l'étal.
+ * Sans aucun objet à vendre, l'étal est vide.
  */
 export function buildShelf(hour: number, level: number, catalog: readonly Item[]): ShelfSlot[] {
   const byRarity: Item[][] = [[], [], [], []]
@@ -218,6 +240,12 @@ export function buildShelf(hour: number, level: number, catalog: readonly Item[]
   const [lo, hi] = EMM_DISCOUNTS[Math.min(level, EMM_DISCOUNTS.length - 1)]
   const open = EMM_SLOTS[Math.min(level, EMM_SLOTS.length - 1)]
   const slots: ShelfSlot[] = []
+  if (byRarity.every(pool => pool.length === 0))
+    return slots
+  const used = new Set<string>()
+  let evolutions = 0
+  const unused = (i: Item) => !used.has(i.id)
+  const varied = (i: Item) => unused(i) && (i.type !== 'evolution' || evolutions < EMM_MAX_EVOLUTION)
   for (let k = 0; k < EMM_TOTAL_SLOTS; k++) {
     const rng = mulberry(hour * 131 + k * 7919 + 17)
     // Les 4 tirages sont toujours consommés dans le même ordre : un niveau ne change jamais l'objet.
@@ -225,16 +253,19 @@ export function buildShelf(hour: number, level: number, catalog: readonly Item[]
     const pr = rng()
     const qr = rng()
     const u = rng()
-    let rarity = pickRarity(EMM_SLOT_WEIGHTS[k], rr)
-    while (rarity > 0 && byRarity[rarity].length === 0)
-      rarity = (rarity - 1) as EmmRarity
-    // Plus rien en dessous (le joueur a tous les paliers supérieurs, les communs sont écartés) : on remonte.
-    while (rarity < byRarity.length - 1 && byRarity[rarity].length === 0)
-      rarity = (rarity + 1) as EmmRarity
-    const pool = byRarity[rarity]
-    if (pool.length === 0)
-      return []
+    const drawn = pickRarity(EMM_SLOT_WEIGHTS[k], rr)
+    let pool = candidates(byRarity, drawn, varied)
+    if (!pool.length)
+      pool = candidates(byRarity, drawn, unused)
+    if (!pool.length) {
+      used.clear()
+      pool = candidates(byRarity, drawn, unused)
+    }
     const item = pool[Math.floor(pr * pool.length)]
+    const rarity = itemRarity(item)
+    used.add(item.id)
+    if (item.type === 'evolution')
+      evolutions++
     const qty = 1 + Math.floor(qr * QTY_MAX[rarity])
     const discount = Math.round(lo + u * (hi - lo))
     const price = Math.max(1, Math.round((item.price ?? 1) * (1 - discount / 100)))
@@ -259,6 +290,36 @@ export function secondsToRestock(now: number): number {
   return 3600 - (d.getMinutes() * 60 + d.getSeconds())
 }
 
+/* ───────────── Points de fidélité à l'achat ───────────── */
+
+/** Un achat rapporte le tiers d'un don : même à −60 %, donner reste plus avantageux. */
+export const BUY_POINTS_DIVISOR = 3
+/** Points d'achat maximum par heure, à part du plafond des dons. */
+export const BUY_HOURLY_CAP = 40
+
+/** « Poids » d'un arrivage, sur le même barème que les dons d'objets. */
+export function pointsForPrice(price: number): number {
+  if (price < 200)
+    return 1
+  if (price < 2000)
+    return 3
+  if (price < 20000)
+    return 12
+  return 30
+}
+
+/**
+ * Points d'un achat. `thirds` est le reste des achats précédents (en tiers de point) :
+ * les petites potions finissent ainsi par compter. `room` est ce qui reste sous le plafond.
+ */
+export function buyPoints(weight: number, thirds: number, room: number): { points: number, thirds: number } {
+  const total = thirds + weight
+  return {
+    points: Math.min(Math.max(0, room), Math.floor(total / BUY_POINTS_DIVISOR)),
+    thirds: total % BUY_POINTS_DIVISOR,
+  }
+}
+
 /* ───────────── Barème des dons : variété, rendements décroissants, objets recherchés ───────────── */
 
 /** Points de base maximum qu'on peut gagner par heure en donnant (hors bonus des objets recherchés). */
@@ -280,6 +341,8 @@ export const WANTED_COUNT = 3
 export const WANTED_BONUS = [40, 90, 160] as const
 
 export interface DonationState {
+  /** Points d'achat à déduire, par objet. */
+  credit?: Record<string, number>
   /** Heure (hourKey) et points de base déjà gagnés dans cette heure. */
   hour: number
   hourPoints: number
@@ -373,8 +436,11 @@ export function quoteDonation(
   for (const { item, qty } of entries) {
     const pts = donationPoints(item)
     const base = counts[item.id] ?? 0
+    let own = 0
     for (let i = 0; i < qty; i++)
-      raw += pts * dailyMultiplier(base + i)
+      own += pts * dailyMultiplier(base + i)
+    // Les points déjà touchés à l'achat de cet objet sont déduits : pas de boucle acheter puis redonner.
+    raw += own - Math.min(own, state.credit?.[item.id] ?? 0)
   }
   const room = Math.max(0, HOURLY_CAP - done)
   const capped = Math.min(raw, room)

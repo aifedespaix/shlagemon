@@ -172,10 +172,7 @@ const SEARCH_DELAY_MS = 150
  */
 const localStatus = ref<DexStatus>('all')
 const statusFilter = computed<DexStatus>({
-  // En mode Multi-EXP, un filtre ne doit pas cacher des membres : on voit tout.
-  get: () => props.multiExpMode
-    ? 'all'
-    : props.externalControls ? filter.status : localStatus.value,
+  get: () => props.externalControls ? filter.status : localStatus.value,
   set: (v) => {
     if (props.externalControls)
       filter.status = v
@@ -185,15 +182,15 @@ const statusFilter = computed<DexStatus>({
 /** Étoile « favoris seulement » : mêmes portées que le dossier. */
 const localFavOnly = ref(false)
 const favOnly = computed<boolean>({
-  get: () => props.multiExpMode
-    ? false
-    : props.externalControls ? filter.favOnly : localFavOnly.value,
+  get: () => props.externalControls ? filter.favOnly : localFavOnly.value,
   set: (v) => {
     if (props.externalControls)
       filter.favOnly = v
     else localFavOnly.value = v
   },
 })
+/** Nombre annoncé par le bandeau « Favoris seulement ». */
+const favCount = computed(() => dex.shlagemons.filter(m => m.favorite && !props.hiddenIds.includes(m.id)).length)
 const rawQuery = computed(() => normalize(filter.search.trim()))
 const delayedQuery = refDebounced(rawQuery, SEARCH_DELAY_MS)
 const query = computed(() => rawQuery.value ? delayedQuery.value : '')
@@ -441,16 +438,34 @@ watch(
           <slot name="header-extra" />
         </div>
         <ShlagemonFinishedFilter
-          v-if="!props.multiExpMode"
           v-model="statusFilter"
           v-model:fav-only="favOnly"
-          :manage="props.externalControls"
+          :manage="props.externalControls && !props.multiExpMode"
         />
         <slot name="header-bottom" />
       </div>
     </template>
 
     <template #content>
+      <!-- L'étoile cache beaucoup de monde : on le dit en tête de liste, collé pendant le défilement.
+           Hors de la grille, sinon le collage s'arrête à la première rangée. -->
+      <div
+        v-if="favOnly"
+        class="fav-banner sticky z-20 shrink-0 border border-amber-500/70 rounded-md bg-white -top-1 dark:bg-gray-900"
+        role="status"
+      >
+        <div class="flex items-center gap-1 rounded-md bg-amber-500/15 py-px pl-1.5 pr-px text-xs text-amber-800 dark:text-amber-200">
+          <span class="i-carbon:star-filled shrink-0 text-amber-500" aria-hidden="true" />
+          <span class="min-w-0 flex-1 truncate font-semibold">{{ t('components.shlagemon.ListGeneric.favOnly', { n: favCount }) }}</span>
+          <button
+            type="button"
+            class="h-6 shrink-0 whitespace-nowrap rounded px-1.5 font-bold underline hover:bg-amber-500/20"
+            @click="showAll"
+          >
+            {{ t('components.shlagemon.ListGeneric.showAll') }}
+          </button>
+        </div>
+      </div>
       <div class="grid gap-1" :class="filter.view === 'grid' ? 'grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5' : 'grid-cols-1'">
         <slot name="content-top" />
         <div v-if="isLegendaryBattle" class="col-span-full">
@@ -469,7 +484,7 @@ watch(
           <div :class="props.multiExpMode ? 'min-w-0 flex flex-1 flex-col' : 'contents'">
             <ShlagemonSwipeRow
               :mon="mon"
-              :swipe="props.externalControls && !isLocked && !props.multiExpMode"
+              :swipe="props.externalControls && !isLocked"
               :grid="filter.view === 'grid'"
             >
               <ShlagemonListItem

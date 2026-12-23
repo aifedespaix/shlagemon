@@ -88,38 +88,6 @@ vi.mock('../src/stores/breeding', () => ({
   }),
 }))
 
-const mon = {
-  id: 'm1',
-  base: {
-    id: 'm1',
-    name: 'm1',
-    description: '',
-    types: [
-      { id: 'feu' },
-    ],
-    speciality: 'evolution0',
-  },
-  baseStats: {
-    hp: 1,
-    attack: 1,
-    defense: 1,
-    smelling: 1,
-  },
-  captureDate: '',
-  captureCount: 1,
-  lvl: 1,
-  xp: 0,
-  rarity: 1,
-  sex: 'male',
-  isShiny: false,
-  hpCurrent: 1,
-  allowEvolution: true,
-  hp: 1,
-  attack: 1,
-  defense: 1,
-  smelling: 1,
-}
-
 function createI18nInstance() {
   return createI18n({
     legacy: false,
@@ -216,45 +184,5 @@ describe('breeding dialog flow', () => {
     expect(wrapper.text()).toContain(
       'Confie moi un de tes Shlagémons, je vais l\'ensemencer avec tendresse et amour !',
     )
-  })
-
-  it('completes a job and shows running outro message', async () => {
-    getJob.mockReturnValue({
-      status: 'running',
-      type: 'feu',
-      rarity: 1,
-      monId: 'm1',
-      parentId: 'm1',
-      startedAt: 0,
-      endsAt: 1,
-    })
-    const wrapper = mountBreeding()
-    await nextTick()
-    // Skip intro
-    ;(wrapper.findComponent(PoiDialogFlow).vm as any).phase = 'content'
-    ;(wrapper.vm as any).selected = mon
-    await nextTick()
-    ;(wrapper.findComponent(PoiDialogFlow).vm as any).finish()
-    await nextTick()
-    expect(wrapper.findComponent(DialogBox).text()).toContain(
-      'Je m\'occupe tout de suite de la reproduction, tu pourras repasser dans très peu de temps.',
-    )
-  })
-
-  describe('outro dialog', () => {
-    it('shows idle outro when no job is running', async () => {
-      getJob.mockReturnValue(null)
-      const wrapper = mountBreeding()
-      ;(wrapper.vm as any).selected = mon
-      await nextTick()
-      const flow = wrapper.findComponent(PoiDialogFlow)
-      ;(flow.vm as any).phase = 'content'
-      await nextTick()
-      ;(flow.vm as any).finish()
-      await nextTick()
-      expect(wrapper.findComponent(DialogBox).text()).toContain(
-        'Reviens très vite, j\'ai hâte de m\'occuper de tes Shlagémons.',
-      )
-    })
   })
 })

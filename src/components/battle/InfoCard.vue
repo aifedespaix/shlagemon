@@ -42,7 +42,7 @@ const props = withDefaults(defineProps<{
   reactionKey?: number
   /** Difficulté du combat (carte ennemie) : colore le sceau de niveau. */
   difficulty?: DifficultyEstimate | null
-  /** Tentative de capture en cours : la jauge et les puces laissent place au panneau de progression. */
+  /** Tentative de capture en cours : le panneau de progression recouvre la jauge et les puces. */
   capture?: CaptureState | null
   /** Potions passives actives (carte du joueur) : pastilles à fond progressif. */
   effects?: ActiveEffect[]
@@ -146,34 +146,36 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
           </button>
         </div>
 
-        <BattleCaptureProgress v-if="capture" :state="capture" />
-
-        <div
-          v-if="!capture"
-          class="gauge"
-          role="progressbar"
-          :aria-label="t('components.battle.InfoCard.hp')"
-          :aria-valuemin="0"
-          :aria-valuemax="maxHp"
-          :aria-valuenow="hp"
-        >
-          <div class="gauge-trail" :style="{ width: `${percent}%` }" />
-          <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
-          <i class="tick" style="left: 25%" />
-          <i class="tick" style="left: 50%" />
-          <i class="tick" style="left: 75%" />
-        </div>
-
-        <div v-if="!capture" class="body">
-          <span class="hp">
-            <small>{{ t('components.battle.InfoCard.hp') }}</small>
-            <b><UiAnimatedNumber :value="hp" />/<UiNum :value="maxHp" /></b>
-          </span>
-          <div class="row chips">
-            <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
-            <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
+        <!-- Pendant la capture, la jauge et les PV restent en place mais masqués : le
+             panneau les recouvre, la carte garde donc exactement la même taille. -->
+        <div class="vitals">
+          <div
+            class="gauge"
+            role="progressbar"
+            :aria-label="t('components.battle.InfoCard.hp')"
+            :aria-valuemin="0"
+            :aria-valuemax="maxHp"
+            :aria-valuenow="hp"
+          >
+            <div class="gauge-trail" :style="{ width: `${percent}%` }" />
+            <div class="gauge-fill" :class="{ low }" :style="{ width: `${percent}%` }" />
+            <i class="tick" style="left: 25%" />
+            <i class="tick" style="left: 50%" />
+            <i class="tick" style="left: 75%" />
           </div>
-          <BattleEffectChips v-if="effects.length" :effects="effects" />
+
+          <div class="body">
+            <span class="hp">
+              <small>{{ t('components.battle.InfoCard.hp') }}</small>
+              <b><UiAnimatedNumber :value="hp" />/<UiNum :value="maxHp" /></b>
+            </span>
+            <div class="row chips">
+              <ShlagemonTypeIcon v-for="type in mon.base.types" :key="type.id" :value="type" />
+              <span v-if="statusLabel" class="chip" :class="`chip-${statusKind}`">{{ statusLabel }}</span>
+            </div>
+            <BattleEffectChips v-if="effects.length" :effects="effects" />
+          </div>
+          <BattleCaptureProgress v-if="capture" class="capture-panel" :state="capture" />
         </div>
 
         <div
@@ -327,6 +329,17 @@ onBeforeUnmount(() => clearTimeout(reactionTimer))
   gap: 6px;
   min-height: var(--seal-h);
   padding: 3px 8px 3px calc(var(--seal-w) + 6px);
+}
+.vitals {
+  position: relative;
+}
+.capture-on .gauge,
+.capture-on .body {
+  visibility: hidden;
+}
+.capture-panel {
+  position: absolute;
+  inset: 0;
 }
 .gauge {
   position: relative;

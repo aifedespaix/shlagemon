@@ -13,10 +13,13 @@ export const useQuestsStore = defineStore('quests', () => {
   const done = ref<Record<string, true>>({})
   const claimed = ref<Record<string, true>>({})
   const followed = ref<string[]>([])
+  /** Dernière quête consultée dans le panneau. */
+  const selected = ref('main')
   /** La sauvegarde existante a été relue une première fois (sans récompense). */
   const initialised = ref(false)
+  /** Les petites boîtes des quêtes déjà réclamées ont été distribuées. */
+  const smallBoxes = ref(false)
   const tab = ref<'quests' | 'achievements'>('quests')
-  const activeTitle = ref<string | null>(null)
   /** Arc d'Ondéjeune : camp choisi et jour du choix. */
   const arcSide = ref<'caillou' | 'ondejeune' | null>(null)
   const arcChoiceDay = ref<string | null>(null)
@@ -73,9 +76,10 @@ export const useQuestsStore = defineStore('quests', () => {
     done.value = {}
     claimed.value = {}
     followed.value = []
+    selected.value = 'main'
     initialised.value = false
+    smallBoxes.value = false
     tab.value = 'quests'
-    activeTitle.value = null
     arcSide.value = null
     arcChoiceDay.value = null
   }
@@ -84,9 +88,10 @@ export const useQuestsStore = defineStore('quests', () => {
     done,
     claimed,
     followed,
+    selected,
     initialised,
+    smallBoxes,
     tab,
-    activeTitle,
     arcSide,
     arcChoiceDay,
     record,

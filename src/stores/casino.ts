@@ -26,10 +26,11 @@ import {
   dollarsForChips,
 } from '~/utils/casino/economy'
 import { drawOpponents } from '~/utils/casino/opponents'
+import { POKER_BUY_INS } from '~/utils/casino/poker'
 import { newPokerGame } from '~/utils/casino/pokerGame'
 import { ROULETTE_MAX_ROUND, roulettePayout, spinPocket, totalBet } from '~/utils/casino/roulette'
 import { SLOT_MAX_STAKE, SLOT_MIN_STAKE, slotPayout, spinReels } from '~/utils/casino/slots'
-import { TAROT_DEPOSIT_MULT } from '~/utils/casino/tarot'
+import { TAROT_DEPOSIT_MULT, TAROT_STAKES } from '~/utils/casino/tarot'
 import { newTarotGame } from '~/utils/casino/tarotGame'
 import { dayKey } from '~/utils/dayKey'
 
@@ -187,6 +188,8 @@ export const useCasinoStore = defineStore('casino', () => {
     hand.outcome = settle(hand.player, hand.dealer)
     hand.payout = bjPayout(hand.outcome, hand.stake)
     hand.phase = 'done'
+    // Toute main finie compte pour la quête ; le succès, lui, veut un naturel.
+    notifyAchievement({ type: 'tally', key: 'bjhand' })
     if (hand.outcome === 'blackjack')
       notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout
@@ -262,7 +265,7 @@ export const useCasinoStore = defineStore('casino', () => {
   const pokerLive = computed(() => !!poker.value && !pokerPaid.value)
 
   function tarotStart(stake: number, opponents?: string[], rng?: () => number): boolean {
-    if (tarotLive.value || chips.value < stake * TAROT_DEPOSIT_MULT)
+    if (tarotLive.value || !stakeOk(stake, TAROT_STAKES[0], Math.floor(chips.value / TAROT_DEPOSIT_MULT)))
       return false
     chips.value -= stake * TAROT_DEPOSIT_MULT
     totalWagered.value += stake * TAROT_DEPOSIT_MULT
@@ -295,7 +298,7 @@ export const useCasinoStore = defineStore('casino', () => {
   }
 
   function pokerStart(buyIn: number, opponents?: string[], rng?: () => number): boolean {
-    if (pokerLive.value || chips.value < buyIn)
+    if (pokerLive.value || !stakeOk(buyIn, POKER_BUY_INS[0], chips.value))
       return false
     chips.value -= buyIn
     totalWagered.value += buyIn

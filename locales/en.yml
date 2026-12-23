@@ -408,9 +408,6 @@ components:
       throw: Throw
       land: Absorbing
       shake: Shake {n}/3
-      stepThrow: Throw
-      stepLand: Absorbed
-      stepShake: Shakes
       caught: Caught!
       caughtSub: Added to the Shlagedex
       escaped: It escaped
@@ -917,6 +914,16 @@ components:
           text: Careful, it can't swim.
           responses:
             valid: Thanks {name}
+        light:
+          text: At least look at them before whining. Do I leave the lights bright, or dim them?
+          responses:
+            next: This is fine
+        lightDone:
+          text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
+          textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
+          responses:
+            back: Wait, let me pick again
+            next: Show me your critters
     WearableItemDialog:
       steps:
         step1:
@@ -1010,11 +1017,17 @@ components:
         text: The professor is gone. I kept his voice, it comes in handy. The disease from space is me now.
         reply: What do you want?
       step3:
-        text: This world. All of it. The meadows, the villages, Boule's bar. I will make it angry until nothing is left.
+        text: This world. All of it. The meadows, the villages, Boule's bar. I will make it march in step until nothing is left.
         reply: Not while I'm here
       step4:
         text: Exactly. You are all that stands between it and me. Come to the laboratory, if you dare. I'm waiting at the end of the line.
         reply: I'm coming
+    LightSwitch:
+      label: Lab lights
+      on: Bright
+      off: Dimmed
+      bright: Bright
+      dim: Dimmed
   egg:
     BoxModal:
       title: Egg box
@@ -1085,6 +1098,9 @@ components:
       confirm: Shake down
       cancel: Forget it
   layout:
+    VillageExit:
+      label: Village
+      aria: Back to the village
     GameGrid:
       inventory: Inventory
       achievements: Quests and achievements
@@ -1383,6 +1399,10 @@ components:
       showWornHint: Show the gear being worn
     MiniGame:
       exit: Exit
+      quitTitle: Leave the game?
+      quitText: The current game will be lost.
+      quitConfirm: Leave
+      quitStay: Keep playing
     PlayerInfos:
       sick: 'Sick: {n} battles left'
       dex: ShlageDex
@@ -1483,10 +1503,12 @@ components:
         priceAsc: Price, low to high
         priceDesc: Price, high to low
         name: Name
+      hideLowerShort: Hide lower
     Village:
       exit: Leave the village
       back: Back to {zone}
       backTo: Back to the fight in {zone}
+      leave: Leave the village
     Zone:
       capturedAlt: captured
     Dojo:
@@ -1893,6 +1915,10 @@ components:
       title: Émmosüce
       exit: Leave the scrapyard
       signAria: Sign of the Émmosüce thrift shop
+      tabs:
+        don: Donate
+        shelf: Shelves
+        specials: Deliveries
       intro:
         first: My friends, welcome to Émmosüce, the parish thrift shop. Give us what sleeps in your bag and we will give it to those in need. The more you give, the more our shelves open and the lower our prices fall. It is written in the Gospel according to Saint Fuel.
         again: Hello again, my child. What useless thing do you bring the community?
@@ -1914,9 +1940,23 @@ components:
         nothing:
           '1': Nothing useless? Come back when your bag overflows.
       donate:
+        all: Give it all · +{pts} points
+        hint: Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.
         useless: Give all the useless
         choose: Choose myself
-        hint: Useless = a stone whose evolutions are all in your Shlagedex already, or a lower tier of potion or ball when you own a better one. Items paid in diamonds or Shlagpurs are never touched.
+      reason:
+        evolution: All the linked evolutions are already in your Shlagedex.
+        tier: 'You own better: {better}.'
+      recap:
+        capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
+      wanted:
+        label: Wanted
+        title: Wanted items
+        intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
+        left: Renewed in {time}
+        have: You have {n} · +{bonus} bonus points
+        give: Give
+        done: Done
       pot:
         title: Pot
       level:
@@ -1926,58 +1966,21 @@ components:
         '3': Pillar of the scrapyard
         '4': Patron saint of tyres
       shelf:
-        title: This hour's shelves
-        restock: Restock in {t}
-        left: '{n} on the shelf'
-        buy: Buy 1
-        all: All ({n})
-        soldOut: Sold out
+        closed: '{n} shelf closed | {n} shelves closed'
         rack: Shelf {n}
         opensAt: Opens at tier "{name}"
         discountAria: '{n} percent off'
         tooExpensive: Too expensive
         emptyTitle: All gone
         emptyText: The shelves are empty. Next restock in {t}, the same stock for everyone.
-      rarity:
-        '0': Common
-        '1': Rare
-        '2': Epic
-        '3': Legendary
-      details:
-        title: How it works
-        body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
-      footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
-      reason:
-        evolution: All the linked evolutions are already in your Shlagedex.
-        tier: 'You own better: {better}.'
-      recap:
-        capped: 'Hourly cap reached: {n} points would be lost. Come back later for the rest.'
-      wanted:
-        title: Wanted items
-        intro: 'The shop is looking for these. Give the requested amount: big point bonus, outside the cap. The list changes by itself.'
-        left: Renewed in {time}
-        have: You have {n} · +{bonus} bonus points
-        give: Give
-        done: Done
-        label: Wanted
-      signSub: The parish thrift shop
-      loyalty:
-        title: Loyalty card
-        points: '{pts} points'
-        perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
-        more: '{n} more points to reach "{name}".'
-        max: Top tier.
-      ticket:
-        title: My donation
-        sub: Émmosüce thrift shop · parish
-        total: Total
-        empty: Nothing useless to give. The ticket fills itself when your bag overflows.
-      sticky:
-        view: See donation
-        none: Nothing to give
-        points: +{pts} points
-        count: '{n} useless item | {n} useless items'
+        title: This hour's shelves
+        restock: Restock in {t}
+        left: '{n} on the shelf'
+        buy: Buy 1
+        all: All ({n})
+        soldOut: Sold out
       specials:
+        closed: '{n} delivery closed | {n} deliveries closed'
         title: New arrivals
         daily: Limited quantities every day
         intro: "The rare items of the depot open one by one with your pot, from \"Regular\" to the top. Fixed prices: no discount, but you can buy what you won't find anywhere else."
@@ -2012,6 +2015,38 @@ components:
           eggs20:
             name: Pack of 20 eggs
             text: Two psy eggs guaranteed, the rest at random.
+      rarity:
+        '0': Common
+        '1': Rare
+        '2': Epic
+        '3': Legendary
+      details:
+        title: How it works
+        body: 'Every hour the shelf is drawn at random (the same for everyone, reloading changes nothing). Discounts depend on your pot: up to 15% at the start, up to 60% at the top. A donated item is worth only 30% of its price in points: buying to give back never pays. Unique items and equipment cannot be donated.'
+      footer: Donations are final and give no right to any tax deduction, but to a great many price deductions.
+      signSub: The parish thrift shop
+      loyalty:
+        title: Loyalty card
+        points: '{pts} points'
+        perks: '{slots} shelves open, discounts from {lo} to {hi}%.'
+        more: '{n} more points to reach "{name}".'
+        max: Top tier.
+      ticket:
+        title: My donation
+        sub: Émmosüce thrift shop · parish
+        total: Total
+        empty: Nothing useless to give. The ticket fills itself when your bag overflows.
+      sticky:
+        view: See donation
+        none: Nothing to give
+        points: +{pts} points
+        count: '{n} useless item | {n} useless items'
+      news:
+        tab: New
+        item: New
+        points: +{n} loyalty pt
+        pointsAll: +{n} pt for all
+        buyHint: Buying also earns points (a third of a donation, {cap} at most per hour). They are deducted if you then donate the same item.
     LaboratoryBoss:
       noHealLeft: No healing left until the next checkpoint.
       knockedOut: This Shlagemon is knocked out for this fight.
@@ -2050,6 +2085,8 @@ components:
     RestHome:
       title: Au Veau Couché
       exit: Leave the guesthouse
+      roomLabel: The guesthouse beds
+      signAria: Sign of the Au Veau Couché guesthouse, under the moon
       intro: Yeah, it's mine now. Kings come and go. There are {slots} beds, one per Shlagémon, and they sleep really well. If yours is wrecked, drop it here, it'll be fine. And tomorrow there's breakfast. Maybe.
       cta: See the beds
       outro: Drop by whenever. Not too early in the morning, though.
@@ -2065,10 +2102,11 @@ components:
         release:
           - It hasn't finished its night. But you're the boss, whatever.
           - Come on, up. Breakfast can wait.
-        full:
-          - Not one free bed. Wake someone up first.
         ready:
           - Look at it, all fresh. So, breakfast or are we going?
+        full:
+          - Not one free bed. Wake someone up first.
+      freeBed: Free bed
       level: Lv. {lvl}
       wake: Wake up
       tired: The sleepy ones
@@ -2077,16 +2115,14 @@ components:
       full: No free bed. Wake someone up to lay down another.
       rulesTitle: How it works
       rules: "Every victory tires a bit. At 100%, the Shlagémon is exhausted: no more Multi-EXP XP and damage divided by 10. In a bed it recovers much faster than wandering around. It is busy while it sleeps: it doesn't fight and leaves the Multi-EXP."
-      roomLabel: The guesthouse beds
-      signAria: Sign of the Au Veau Couché guesthouse, under the moon
-      freeBed: Free bed
       signSmall: Guesthouse
       bedN: Bed {n}
       free: Free
       addAria: Put someone in bed {n}
       pickTitle: Put whom to bed?
-      pickBtn: To put to bed · {n} tired | To put to bed · {n} tired
       noneBtn: Nobody is tired
+      addSomeone: Put someone to bed
+      fill: Put the most tired to bed | Put the {n} most tired to bed
       freeBeds: '{n} free bed | {n} free beds'
       noBeds: No free bed
       emptyTitle: Nobody is nodding off
@@ -2541,6 +2577,7 @@ components:
     ListGeneric:
       allFinished: Everything is finished. Nothing left to work on here.
       noneFinished: Nothing finished yet. Swipe a card right to put one away.
+      favOnly: Favorites only ({n})
       noFavorite: No favorite here.
       showAll: Show all
       search: Search
@@ -2615,7 +2652,7 @@ components:
       rules: Tidy-up rules
       rulesActive: '{n} of {total} active'
       rulesHint: A Shlagémon is suggested when every checked rule is met.
-      ruleLineage: Line complete
+      ruleLineage: Evolutions owned
       ruleLevel: Max level ({n})
       ruleRarity: Max rarity ({n})
       ruleShiny: Shiny only
@@ -2884,6 +2921,7 @@ components:
       max: Max
       decrease: Remove {n}
       increase: Add {n}
+      min: Min
     ListToolbar:
       sortBy: Sort by
       viewList: Show as list
@@ -3211,6 +3249,17 @@ components:
       removed: '{name} removed.'
       swapped: '{name} replaces {out}.'
       cleaned: 'Removed: {names}.'
+      done: 'Nothing left to evolve: {n}.'
+      replace: Replace
+      replaced: '{names} takes over.'
+      freed: Slots freed.
+      waiting: '{n} waiting for another main.'
+      see: See
+      on: Multi-EXP on
+      off: Multi-EXP off
+      power: Turn the Multi-EXP on
+      offHint: All XP goes to {name}. Team and settings are kept.
+      resume: Turn on
     CardStatus:
       gains: +{share}% XP
       exhausted: Exhausted
@@ -3218,6 +3267,7 @@ components:
       maxed: Max level
       frozen: XP frozen
       tooLow: Too low
+      paused: Paused
     Settings:
       title: Fill my team
       auto: Auto fill
@@ -3236,11 +3286,12 @@ components:
       rules: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. A Shlagémon over {gap} levels below the main gains nothing.'
       pool: 'Pool of {pool}% of the XP, full with {full} Shlagémons: more only splits it. Total XP of a fight right now: {total}%.'
       hint:
-        evo: New species first
+        evo: Only those that add a species
         low: Smallest first
         high: To level {max} as fast as possible
       current: Active
-      autoReplaceHint: Replaces on its own those who are done
+      autoReplaceHint: Replaces on its own those who are done or can no longer evolve
+      pick: Then pick a team
       autoPrincipalHint: It changes when needed so the team can level
       places: '{n} slots out of {max}'
     Swap:
@@ -3249,6 +3300,15 @@ components:
       out: Replace {out} with {name}
     Toggle:
       label: 'Multi-EXP: {name}'
+    OfferModal:
+      title: Shlagémons are waiting
+      waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
+      principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
+      stay: Change nothing
+      go: 'Change and go to {zone} (lvl {min}-{max})'
+      changeOnly: Change only
+      change: Change main
+      tooWeak: '"Change only": it is too weak for the current zone.'
   bar:
     PatronCard:
       tip: Tip for you
@@ -3300,6 +3360,7 @@ components:
       claim: Download
       collected: +{n} Shlagidolars added to your wallet.
       alreadyCollected: Already downloaded.
+      answered: Already answered
     Messenger:
       contacts: Contacts
       group: The Counter Patriots
@@ -3312,6 +3373,7 @@ components:
       order: Order a drink
       tooPoor: You are {missing} Shlagidolars short.
       market: Market message
+      answered: Already answered
     Screen:
       guest: Guest
       password: Password
@@ -3502,6 +3564,10 @@ components:
         replay: Play again
         retry: Try again
         hideResult: Show the board
+        quitTitle: Leave the game?
+        quitText: The current game will be lost.
+        quitConfirm: Leave
+        quitStay: Keep playing
     Ricochet:
       levels:
         '1': 8×8
@@ -3800,6 +3866,8 @@ components:
         home: Home
         search: Search
         library: Library
+        artists: Artists
+        albums: Albums
       kind:
         artist: Artist
         album: Album
@@ -3810,10 +3878,17 @@ components:
         recent: Recently played
         playlists: Your playlists
         artists: Artists
+        allArtists: All artists
+        allAlbums: All albums
       search:
         placeholder: Tracks, artists, albums
         browse: Browse artists
         none: No result for "{q}"
+        all: Search a track, an artist, an album
+        artists: Search an artist
+        albums: Search an album
+        clear: Clear the search
+        secret: Locked tracks stay secret.
       hint:
         zone: Unlocked by reaching its zone
         king: Unlocked when its king is within reach
@@ -3821,6 +3896,7 @@ components:
         always: Available
         game: Hear it in the game to unlock it
         level: Unlocked at level {n}
+        anomaly: Unlocked with the anomaly
       unlockedTitle: Unlocked tracks
       count: '{n} / {total} unlocked'
       sponsored: Advert
@@ -3843,6 +3919,8 @@ components:
       removedFrom: Removed from "{name}"
       removeFromPlaylist: Remove from this playlist
       profile: Profile and subscription
+      chooseCover: Choose a picture
+      changeCover: Change the picture
     DPad:
       label: Directional pad
       hint: Arrows, WASD or ZQSD
@@ -3947,6 +4025,23 @@ components:
         unsubscribing: Cancelling…
         serverError: Server error
         errorCode: 'Code ICHRAELLE-500. Attempt #{n}. Try again later, or never.'
+      CoverPicker:
+        title: Playlist picture
+        auto: Automatic
+        autoHint: The mosaic of the playlist tracks
+        groups:
+          all: All
+          drawings: My drawings
+          characters: Characters
+          places: Places
+          shlagemons: Shlagémons
+          wallpapers: Wallpapers
+        empty:
+          drawings: Draw something in Paint and it shows up here.
+          characters: Unlock tracks to get their characters.
+          places: Unlock tracks to get their places.
+          shlagemons: Capture Shlagémons to find them here.
+          wallpapers: No wallpaper.
     Oignon:
       tabConnecting: Connecting…
       circuit: 3-relay circuit
@@ -4315,7 +4410,7 @@ components:
       waiting: Waiting for stock +{percent}%
       kept: Kept for the abbot +{percent}%
     RepelRow:
-      title: Fach Repellent
+      title: Fascist Repellent
       inactive: Inactive
       empty: Waiting for stock
       stock: '{n} in stock'
@@ -4478,7 +4573,7 @@ components:
         legendary:
           name: Legendary signal
         patrol:
-          name: Anti-Fashism patrol
+          name: Antifascist patrol
         foyer:
           name: Raid on a hotspot
         noyau:
@@ -4616,7 +4711,7 @@ components:
       perLevel: +{n} point per level
       rule: Above level 150 the Hyper Shlageball no longer captures. The Master sits around 10 to 12% at 200/200, up to 20% with a maxed belt.
       repelHint: Keeps contaminated kings and queens away for 10 minutes. Stackable, works with the automatic potions.
-      repelBought: '{n} Fach Repellent(s) added'
+      repelBought: '{n} Fascist Repellent(s) added'
       farmTitle: You are {missing} Pure Schlags short of a Master. Go farm in space!
       farmHint: During the anomaly, each capture pays ×{x} Pure Schlags (the more Shlagemon you caught and maxed, the higher).
       farmGo: Go farm
@@ -4799,43 +4894,51 @@ components:
       bought: '{tier} bought. It is waiting in your box bag.'
       note: Bought boxes open like any other. Their chip price is set so they never cost less than what they hold on average.
     Exchange:
-      step1: What I give
-      step2: How much
-      step3: What I get
-      side:
-        shlagidiamond: Shlagiamond
+      tab:
+        in: Buy chips
+        out: Cash out
+      give: I give
+      get: I get
+      have: You have {n} chips
+      amount: Amount
+      half: Half
+      everything: All
+      short:
+        shlagidiamond: Diamonds
+        shlagpur: ShlagPurs
+        shlagidolar: Dollars
+      one:
+        shlagidiamond: diamond
         shlagpur: ShlagPur
-        shlagidolar: Shlagidollar
-        chips: Chip
-      give:
-        shlagidiamond: Shlagiamonds for chips
-        shlagpur: ShlagPurs for chips
-        shlagidolar: Shlagidollars for chips
-        chips: Chips for Shlagidollars
+        shlagidolar: dollar
+      many:
+        shlagidiamond: diamonds
+        shlagpur: ShlagPurs
+        shlagidolar: dollars
       rateIn: 1 {unit} = {v} chips
-      rateInSmall: '{n} {unit}s = 1 chip'
-      rateOut: 1 chip = {v} Shlagidollars
+      rateInSmall: '{n} {unit} = 1 chip'
       trend:
         up: rate up
         down: rate down
         flat: rate steady
-      cap: 'Daily cap: {left} of {max} chips can still be cashed out.'
-      valueIn: Value at today's rate
-      valueOut: Value of the chips
+      feeIn: '{pct}% fee included'
+      feeOut: '{pct}% commission already taken'
+      detail: Details
+      hide: Hide
+      breakdown: Worth {gross} {unit}, minus {fee} for the house.
+      cap: '{left} of {max} chips can still be cashed out today'
       dollars: Shlagidollars
       chipsUnit: chips
-      feeIn: Exchange fee ({pct}%)
-      feeOut: House commission ({pct}%)
-      youGet: You get
-      confirm: Exchange
-      wallet: What I have
-      worth: "Total value at today's rate: {v} Shlagidollars"
-      toBoxes: Buy a box
-      confirmDetail: '{n} {from} → {to} {unit}'
+      swap: Swap {n} {from} for {to} chips
+      cashOut: Cash {n} chips for {to} $
       nothing: Nothing to exchange yet
       pickQty: Pick an amount
       capReached: Daily cap reached, come back tomorrow
-      all: 'Change everything: +{n} chips'
+      all: Change all my diamonds and ShlagPurs (+{n} chips)
+      done:
+        in: +{n} chips in your pocket.
+        out: +{n} Shlagidollars cashed.
+      play: Go play
     Roulette:
       wheelAria: American roulette wheel with 38 pockets
       spinning: No more bets…
@@ -4872,7 +4975,6 @@ components:
       won: 'WON: {n} CHIPS'
       lost: LOST. PLAY AGAIN.
       jackpot: JACKPOT! {n} CHIPS
-      insert: INSERT YOUR STAKE
       stake: Stake
       spin: Spin ({n})
       balance: 'Balance: {n} chips'
@@ -4884,7 +4986,6 @@ components:
       oddsTitle: Odds and payouts
       odds: "Three independent reels, the percentages are each symbol's chance. Average return: {rtp}% of the stake. Stakes from {min} to {max} chips."
       leverLabel: 'Pull the lever (stake: {n} chips)'
-      leverTip: 'Pull the lever: {n} chips'
       pullHint: Pull the lever to stake {n} chips
     Tarot:
       you: You
@@ -5138,6 +5239,10 @@ components:
       ally: Ally
     TableLog:
       empty: Nothing said yet.
+    StakeField:
+      custom: Custom
+      max: Max
+      tooSmall: 'Minimum stake: {n} chips.'
   emmosuce:
     DonationModal:
       title: Choose my donations
@@ -5169,7 +5274,7 @@ components:
     Help:
       button: 'Anomaly: rules and goal'
       title: The anomaly
-      intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them angry. And it isn't going away.
+      intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them fascist. And it isn't going away.
       goal: Goal
       goalText: Raise every Shlagemon to level 200, rarity 200.
       goalCount: '{n} / {total}'
@@ -5191,11 +5296,11 @@ components:
         text: Every ten Shlagemon at 200 / 200 is a milestone with a box and a perk. Follow it at the Laboratory.
       extrasTitle: Watch out for
       fach:
-        title: 'Angry Hour: {type}'
+        title: "The Fach'Hour: {type}"
         text: This type changes every hour. Its Shlagemon show up more often and give twice the pure Schlags.
       ambush:
         title: Surprise attacks
-        text: Angry trainers may jump you. You can run away with no penalty.
+        text: Fascist trainers may jump you. You can run away with no penalty.
       ultra:
         title: Ultra shiny
         text: Very rare, tougher, twice as hard to capture and worth five times the pure Schlags.
@@ -5212,66 +5317,131 @@ components:
         text: Own a Shlagemon at level 200 and rarity 200. It then goes on sale at the Laboratory shop.
     Reveal:
       aria: Anomaly cinematic
-      captureLabel: Capture
-      last: Just one left.
-      complete: Shlagedex complete. Well done, champion.
-      wait: … wait.
-      whoRadio: Professor Merdant, on the radio
-      whoMerdant: Professor Merdant
-      radio: Well done. Truly. You plugged every hole in the region.
-      seal: Wait… why is the lab seal blinking?
-      lock: Mairiousse was the last lock.
-      notGift: Shiny is not a gift.
-      disease: It is a disease from space.
-      angry: '{n} angry'
-      live: SHLAG TV · LIVE
-      ticker: "ANGER ALERT: Boule's bar closes after a heated debate · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
-      post:
-        marine:
-          name: Marine Lahaine
-          text: I'm not angry. I'm firm.
-        eric:
-          name: Éric Zemmerde
-          text: Things were better before. Me especially, before.
-        jordan:
-          name: Jordan Bavardella
-          text: I agree with her. For the record, I said nothing.
-        donald:
-          name: Donald Trompe
-          text: THE DISEASE IS FAKE AND I INVENTED IT.
-        vladimir:
-          name: Vladimir Putain
-          text: Disease? Just a special operation.
-        pascal:
-          name: Pascal Proute
-          text: You're not allowed to be angry anymore! (24/7)
-      even: Even {name}…
-      others: … and the most ordinary ones…
-      changed: … are no longer the same.
-      caps: Lv. {level} · Rarity {rarity}
-      kicker: What the street calls it
-      title: FASHISM
-      rule1: Levels 1 to 200, everywhere
-      rule2: Rarity 100 to 200
-      rule3: Evolutions and legendaries on the loose
-      whoResistance: The Shlag Resistance
-      resistance: Not everyone gets angry. They look at you. Cure or symptom?
-      oneFist: 1 raised fist
-      fists: '{n} raised fists'
-      hold: Hold to raise your fist
-      together: No leader. No scapegoat. With you, if you share.
-      merdant: I'm… glowing? Me too, then. Raise them all to 200. As for me, I need to lie down.
       firstFight: First fight ▸
       go: Got it
       quit: Close
-      badge: ANOMALY ACTIVE
+      next: Next scene
+      whoMerdant: Professor Merdant
+      capture:
+        dex: Shlagedex
+        missing: Only one is missing
+        last: No. {n} · the last Shlagemon
+        unknown: '? ? ?'
+        done: Shlagedex complete. Champion.
+        wait: … wait.
+      radio:
+        tuning: Searching for signal
+        from: Merdant lab · emergency channel
+        lost: SIGNAL LOST
+        line1: Well done. Truly. You plugged every hole in the region.
+        line2: Wait… why is the lab seal blinking? TURN IT ALL OFF. TURN IT—
+      map:
+        lock: Mairiousse was the last lock.
+        notGift: Shiny is not a gift.
+        disease: It is a disease from space.
+        everywhere: And it is everywhere.
+        hit: Contaminated
+        count: '{n} / {total} places hit'
+      fascists:
+        alert: Alert
+        arrival: Fascists incoming
+        count: '{n} fascists'
+        live: SHLAG TV · LIVE
+        ticker: 'ALERT: fascists arriving by road, by sea and by TV · Boule''s bar closes its doors "to them, and only them" · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
+        basket: All in the same basket.
+        refused: Even Emmosüce won't take them.
+        quotes:
+          marine-lahaine: I have nothing against foreigners. Just an entire manifesto.
+          eric-zemmerde: My Shlagedex stops before the foreigners arrive. It has three pages.
+          donald-trompe: A WALL! THE FOREIGNERS WILL PAY FOR IT. AND BUILD IT. BADLY.
+          pascal-proute: Heatwave, traffic, lost sock. Foreigners. A 24-hour debate.
+          vladimir-putain: I love foreigners. Their houses, mostly. I annex them.
+          patrick-balkanusse: Foreigners hide their money in Switzerland. They took MY spot!
+          alice-cordonbleu: Someone whistled at me. I'll check his papers before I get outraged.
+          jordan-bavardella: Foreigners are the problem. Which one? I don't have the notes.
+          etron-muscle: That was not a salute. I was stopping a foreigner.
+          marcon: Foreigners just have to cross the street. The other way.
+          elisabeth-borgne: You disagree about foreigners? Article 49.3. There, you agree.
+          jk-ralwing: Foreigners in MY toilets? That's 14,000 posts.
+          thais-descufion: A woman's place is at home. A foreign woman's, back home.
+          androu-tarte: Become an alpha! Foreigners are in module 4, for €97.
+          nadine-moranus: I have a foreign friend. He doesn't know. Neither do I.
+          vincent-volore: I have nothing against abroad. I buy ports there.
+          francois-filou: Foreigners steal jobs! Especially my wife's fake one.
+          charles-manoir: My family accepts no foreigners. Only people who obey me.
+          picassos: I'm Spanish, so it doesn't count.
+          siphanus: FOREIGNERS STOLE THE SWITCH 3?! (confirmed) (not)
+          bouba: I called out a foreigner in my story. 47 times. He started it.
+          elizabeth-homeless: One drop of blood and I know where you're from. The machine always says "elsewhere".
+          glandhi: I am non-violent. I just ask others to deport.
+          labbe-biere: Love thy neighbour. Unless he comes from far away.
+          norman: Hi friends! Today, we unbox my prejudices.
+          gerard-despoivrieu: Foreigners eat everything. I was at the buffet first.
+          monique-cerisier: Me? A harmless little lady. It's the foreigners who look shady.
+          bernard-tapi-vert: Foreigners? I buy them for one franc and resell them by talking loud.
+          magalie-bredouille: Ever since the foreigners came, it smells funny. Oh no, that's my shoe.
+          emilie-louise: The meat here is local. I asked the cow for her papers.
+          afida-tourments: Foreigners out! What do you mean, I live abroad?
+      contagion:
+        even: Even {name}…
+        others: … and the most ordinary ones…
+        changed: … are no longer the same.
+        caps: Lv. {level} · Rarity {rarity}
+      title:
+        kicker: This disease has a name
+        name: FASCISM
+        fight: We will have to fight every last one of these giant assholes.
+        talk: You don't debate a fascist.
+        stronger: You get stronger than him.
+        them: Them
+        you: You
+        level: Lv. {n}
+        boom: BOOM
+        goal: Gather the strength of ALL your Shlagemons. Level 200, rarity 200.
+      uprising:
+        who: The Shlag Resistance
+        line0: Alone, you're a joke. Call the others.
+        line1: Your Shlagemons are storming in.
+        line2: The whole village is out.
+        line3: WE'RE GONNA WRECK THESE BASTARDS.
+        one: 1 raised fist
+        many: '{n} raised fists'
+        hold: Hold to rise up
+        press0: Don't let go!
+        press1: Harder!
+        press2: Again!
+        press3: ALL TOGETHER!
+        together: Together.
+        strike: We're gonna smash them
+        sign0: FASCISTS OUT
+        sign1: SHUT UP, RACISTS
+        sign2: NO FASCISTS AT THE BAR
+        sign3: NO PASARAN (NOT AT ALL)
+        sign4: THIS IS EVERYONE'S HOME
+        sign5: GRANNY SAYS SCREW YOU
+        sign6: FASCIST = DUMBASS
+        sign7: BOULE'S BAR RESISTS
+      party:
+        s0: Let's smash these fascist shits in the face!
+        s1: Let's kick some racist ass!
+        s2: Let's make out in front of the homophobes!
+        s3: Level 200!
+        s4: Rarity 200!
+        s5: Zero fascists!
+        s6: Get lost, you giant assholes!
+      merdant:
+        line: Nicely done. Me… I'm glowing a bit, right? It's nothing. Raise them all to 200. I'm off to get some rest.
+        sleep: Zzz…
+        before: … things were better before…
+        strangers: … the foreigners…
+        rest: Rest well, Professor.
+        badge: ANOMALY ACTIVE
       skip:
-        s0: Skip ▸▸
-        s1: No.
-        s2: NO.
-        s3: IT'S A CONSPIRACY
-        s4: YOU CAN'T SKIP ANYTHING ANYMORE
-        s5: fine, I'm sulking
+        button: Skip the cinematic
+        question: Skip the cinematic?
+        why: Merdant rehearsed all night. You can watch it again with the virus button at the top of the game.
+        stay: Keep watching
+        leave: Skip
   resthome:
     TiredRow:
       level: Lv. {lvl}
@@ -5360,7 +5530,13 @@ components:
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.
       specs: Specialization
       specLocked: Needs belt level {n} (it is level {level}).
-      specRank: Rank {rank} of 2. Rank 2 comes at level {n}.
+      specRankNow: 'Rank {rank} of 2'
+      specRankZero: Locked (rank 0 of 2)
+      specRankStep: 'Rank {rank} · belt level {n}'
+      specStepDone: Reached
+      specStepCurrent: Current rank
+      specStepLocked: 'Needs belt level {n} (it is level {level}).'
+      specNextEffect: 'At rank {rank}: {v}'
       specRankMax: Maximum rank.
       specFree: First choice is free.
       specChange: 'Switching branch: {price} pure Schlags.'
@@ -5368,11 +5544,11 @@ components:
       specChoose: Choose
       specPrice: '{price} pure Schlags'
       hunter: Hunter
-      hunterText: 'Ultra shiny appear {f} times more often (rank 1: x1.25, rank 2: x1.5).'
+      hunterText: 'Ultra shiny more frequent: x{v}'
       thrifty: Thrifty
-      thriftyText: 'A missed Master is returned with a {p}% chance (rank 1: 15%, rank 2: 30%).'
+      thriftyText: 'Missed Master returned {v}% of the time'
       tracker: Tracker
-      trackerText: 'The Master costs {p}% less in the lab shop (rank 1: 10%, rank 2: 20%, on top of milestones).'
+      trackerText: 'Master {v}% cheaper at the lab (on top of milestones)'
       specChosen: 'Specialization: {name}'
   croa:
     Button:
@@ -5444,7 +5620,7 @@ components:
         achievements: Achievements
       go: Go there
       claim: Claim
-      claimAll: Claim all ({n})
+      claimAll: Claim all
       claimed: '{n} reward received. | {n} rewards received.'
       toClaim: '{n} reward to claim | {n} rewards to claim'
       catchUp: '{n} goal already done, checked off. | {n} goals already done, checked off.'
@@ -5452,21 +5628,12 @@ components:
       done: Done.
       optional: optional
       balls: balls
-      title: Displayed title
-      noTitle: No title
       main: Main quest
-      followed: Side quests
-      followHint: Three at most. Pick them in the lists below.
-      follow: Follow
-      unfollow: Unfollow
-      books: Zone logbooks ({done}/{total})
-      discoveries: Discoveries ({done}/{total})
       path: The whole path
       stamps:
         species: Every species ({n}/{total})
         king: Beat the king
         rarity: One species from the zone at rarity 100
-      headline: Front page
       arc:
         title: Ondéjeune, "Breakfast"
         caillou: Believe Caillou
@@ -5479,10 +5646,23 @@ components:
       details: Details
       openPanel: See all quests
       flag: Current quest
-      discoveriesHere: '{n} discoveries to make here'
-      series: Series ({done}/{total})
       side: Side quests
       questsHere: '{n} quests to do here'
+      owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
+      choose: Choose a quest
+      short:
+        main: Main
+        arc: Ondéjeune
+        books: Logbooks
+        discoveries: Discoveries
+      youAreThere: You're there
+      leaveTitle: Give up and go?
+      leaveText: The game in progress will be lost.
+      leaveConfirm: Give up
+      leaveCancel: Stay
+      navDone: Done
+      navBack: Back
+      nextPlace: 'Next: {zone}'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -5890,7 +6070,7 @@ data:
       description: Restores {percent}% of your active Shlagémon's HP in a single chug.
       details: An ultra-distilled shlag brew swirling with rainbow foam that refills every drop of your active Shlagémon's HP bar instantly.
     fachRepel:
-      name: Fach Repellent
+      name: Fascist Repellent
       description: Keeps the contaminated kings and queens away for 10 minutes.
       details: The anomaly sends the kings and queens of the game after you from time to time. This repellent keeps them away for 10 minutes. Durations stack, and the automatic potions can renew it for you.
     slipBerserk:
@@ -8513,6 +8693,8 @@ data:
       c1r2: 'It was a trap: he was selling while you listened.'
       c2: Ignore
       c2r1: You ignore him. He sulks in his corner.
+      c1d: You listened to the tip.
+      c2d: You ignored the tip.
     sponsor:
       subject: Sponsor my next announcement
       body: Bro, my next announcement needs a sponsor. Two rounds and your name appears in tiny letters. The price should follow, normally.
@@ -8521,6 +8703,8 @@ data:
       c1r2: Announcement flopped. Your name is tiny on a flop.
       c2: Decline
       c2r1: You decline. He'll sponsor it himself, with his own money.
+      c1d: You sponsored his announcement.
+      c2d: You declined to sponsor him.
     airdrop:
       body: Hey shlagcommunity! Free airdrop of 5 ETRC shares, click the link in my bio. (No risk*)
       c1: Click the link
@@ -8528,6 +8712,8 @@ data:
       c1r2: The link was a scam. Two rounds lighter.
       c2: Ignore
       c2r1: You ignore it. *The risk was real.
+      c1d: You clicked the link.
+      c2d: You ignored the link.
     insider:
       subject: Privileged information
       body: Dear friend, I have confidential information about ETRC. I'll let you have it for two rounds. It's not a crime, it's a conversation.
@@ -8536,6 +8722,8 @@ data:
       c1r2: 'His info was wrong: a drop is coming.'
       c2: Politely decline
       c2r1: He writes your refusal in a notebook. For later.
+      c1d: You paid 2 rounds for his info.
+      c2d: You politely declined.
     pump-group:
       body: Join my private Top Shlag group. We all buy at 6 pm sharp. Then it's every man for himself.
       c1: Join the group
@@ -8543,6 +8731,8 @@ data:
       c1r2: 'Androu sold before everyone: the price drops.'
       c2: Decline
       c2r1: You decline. He calls you a sheep, which is false.
+      c1d: You joined the group.
+      c2d: You declined to join the group.
     bar-rumor:
       body: Yeah... hic... I heard at the counter that ETRC would collapse. A guy said it. Or a dog.
       c1: Spread the rumor
@@ -8551,12 +8741,16 @@ data:
       c2: Deny it
       c2r1: 'Your denial reassures: the price regains color.'
       c2r2: Nobody listens. Not even the dog.
+      c1d: You spread the rumor.
+      c2d: You denied the rumor.
     retweet:
       body: Retweet my post and I'll give you a round. If you refuse, I'll remember. Not for long, but hard.
       c1: Retweet
       c1r1: You retweet, he pays you a round. The price likes it.
       c2: Refuse
       c2r1: He sulks and sells a handful of coins. The price feels it.
+      c1d: You retweeted his post.
+      c2d: You refused to retweet.
     interview:
       subject: Interview about ETRC
       body: You're invited to The Shlag Hour to talk about ETRC. You get thirty seconds. I get two hours. It's live.
@@ -8565,6 +8759,8 @@ data:
       c1r2: You mumble live. The price drops.
       c2: Decline
       c2r1: So he'll talk for two hours without you.
+      c1d: You accepted the interview.
+      c2d: You declined the interview.
     tax:
       subject: Tax on ETRC gains
       body: My firm spotted your gains. Pay 2 rounds upfront and I exempt you for life. Otherwise, an audit is possible. Or not. I decide.
@@ -8573,6 +8769,8 @@ data:
       c2: Don't pay
       c2r1: 'Surprise audit: 5 rounds of adjustment.'
       c2r2: No audit. He probably forgot.
+      c1d: You paid the exemption.
+      c2d: You didn't pay.
     bar-menu:
       body: I'm putting ETRC on the bar menu, next to the peanuts. It costs two rounds of advertising. Everything is in my wife's name.
       c1: Fund the display
@@ -8580,6 +8778,8 @@ data:
       c1r2: The poster fell behind the fridge.
       c2: Decline
       c2r1: He puts peanuts instead.
+      c1d: You funded the display.
+      c2d: You declined to fund the display.
     phishing:
       subject: Your hot wallet is in danger
       body: Your wallet will be suspended in 5 minutes. Click here to secure it. This is an official message, it is written in red.
@@ -8588,6 +8788,8 @@ data:
       c1r2: 'Miracle: it was a real gift of 3 shares.'
       c2: Delete
       c2r1: You delete it. You're smarter than that.
+      c1d: You clicked to secure it.
+      c2d: You deleted the message.
     charity:
       body: My son, the Marsh Church accepts donations in ETRC. A round for the parish and heaven will repay you. Probably.
       c1: Give a round
@@ -8595,6 +8797,8 @@ data:
       c1r2: Heaven didn't answer. The collection did.
       c2: Walk on
       c2r1: He blesses your back as you walk away.
+      c1d: You gave a round.
+      c2d: You walked on.
     mining-farm:
       subject: Invest in my mining farm
       body: My mining farm is in a cellar. With your help it will be in two cellars. Invest 3 rounds and I'll pay back double. Or I'll pay you back my friendship.
@@ -8603,6 +8807,8 @@ data:
       c1r2: The cellar flooded. You lose 3 rounds, and so does the price.
       c2: Decline
       c2r1: He looks for another sponsor, in another cellar.
+      c1d: You invested 3 rounds.
+      c2d: You declined to invest.
     whale:
       body: I have a lot of ETRC and I'm thinking of selling everything. Is it your business? No. But I'm telling you anyway.
       c1: Beg him to hold
@@ -8610,6 +8816,8 @@ data:
       c1r2: He sells anyway, just to contradict you.
       c2: Encourage him to sell
       c2r1: He sells everything. The price takes the hit.
+      c1d: You begged him to hold.
+      c2d: You encouraged him to sell.
     live:
       body: I'm doing a live on ETRC in 5 minutes. Come talk. You'll get more views than me, so no. Come anyway.
       c1: Join the live
@@ -8617,6 +8825,8 @@ data:
       c1r2: You stammer in front of 12,000 people. The price winces.
       c2: Decline
       c2r1: He does the live alone, with his dog.
+      c1d: You joined the live.
+      c2d: You declined the live.
     welcome-gift:
       subject: Welcome gift
       body: Dear community member, here are 3 free shares. A small subscription of 1 round applies, because nothing is free except friendship.
@@ -8624,6 +8834,8 @@ data:
       c1r1: You get 3 shares and a subscription. Well played.
       c2: Refuse
       c2r1: He takes offense and sells to console himself.
+      c1d: You accepted the gift.
+      c2d: You refused the gift.
     survey:
       subject: Survey about ETRC
       body: "For my thesis I'm surveying ETRC holders. Question: do you think the price will go up? Answer honestly or enthusiastically."
@@ -8632,6 +8844,8 @@ data:
       c1r2: He also names you in a footnote, which hurts.
       c2: Answer honestly
       c2r1: You answer "I don't know". It's the shortest thesis in the world.
+      c1d: You answered "it's going up".
+      c2d: You answered honestly.
     fomo:
       body: The whole bar is buying ETRC tonight. Everyone. Even the dog. What do you do?
       c1: Follow the crowd
@@ -8639,6 +8853,8 @@ data:
       c2: Keep calm
       c2r1: 'Calm pays off: one more round in your pocket.'
       c2r2: You watch the crowd buy. They enjoy it.
+      c1d: You followed the crowd.
+      c2d: You kept calm.
     fake-audit:
       subject: Audit certified by myself
       body: I certify ETRC "the most solid on the market" for 4 rounds. The certificate is gold. Well, yellow. Well, printed in yellow.
@@ -8647,12 +8863,16 @@ data:
       c1r2: 'The rigged audit is exposed: big drop.'
       c2: Decline
       c2r1: He certifies it anyway, without telling you.
+      c1d: You paid for the audit.
+      c2d: You declined the audit.
     meme:
       body: 'A meme of you is circulating: "The Shlagémon staring at their wallet". Do you like it or report it?'
       c1: Like it
       c1r1: The meme goes viral. ETRC benefits.
       c2: Report it
       c2r1: 'Streisand effect: everyone sees it and laughs at ETRC.'
+      c1d: You liked the meme.
+      c2d: You reported the meme.
     loan:
       subject: A small loan between friends
       body: Dear friend, I'll advance you 5 rounds, no papers, no interest. As for the repayment date, I'll remember it when the time comes. Or not.
@@ -8661,6 +8881,8 @@ data:
       c1r2: He remembers the loan, with interest. You lose 3 rounds.
       c2: Refuse
       c2r1: You decline. He says "it was a test".
+      c1d: You took the loan.
+      c2d: You refused the loan.
     lunch:
       body: Étron Muscle invites you for lunch. He's paying. Well, it's an all-you-can-eat buffet, so nobody really pays.
       c1: Go
@@ -8668,6 +8890,8 @@ data:
       c1r2: The bill lands on you. One round less.
       c2: Decline
       c2r1: You lunch alone. Calm, but no story.
+      c1d: You went to lunch.
+      c2d: You declined lunch.
     password:
       body: Your password motdepasse123 is in a leak. It's not me, everyone has it. Do you change it or own it?
       c1: Change it
@@ -8675,6 +8899,8 @@ data:
       c2: Do nothing
       c2r1: 'Someone helped themselves: 2 rounds less.'
       c2r2: Nothing happens. This time.
+      c1d: You changed your password.
+      c2d: You did nothing.
     rug-talk:
       body: They say Muscle is preparing a rug pull. I'm saying what they say. I'm not saying it's true. I'm just repeating it very loudly.
       c1: Spread the rumor
@@ -8683,6 +8909,8 @@ data:
       c2: Defend Muscle
       c2r1: Your defense reassures the buyers.
       c2r2: Nobody listens. Neither does Muscle.
+      c1d: You spread the rumor.
+      c2d: You defended Muscle.
     fingers:
       subject: 'Contest: how many fingers?'
       body: Community contest! I hide some fingers behind my back. Guess how many, win 10 shares. I haven't decided how many I have yet.
@@ -8695,6 +8923,9 @@ data:
       c3: 10 fingers
       c3r1: 'Well guessed: 10 shares for you.'
       c3r2: 'Missed. Entry fee: one round.'
+      c1d: You bet on 3 fingers.
+      c2d: You bet on 5 fingers.
+      c3d: You bet on 10 fingers.
     trading-course:
       subject: Top Shlag Trading Course
       body: 49.99 to learn to win on ETRC, from a man who never did. He's therefore well placed to explain.
@@ -8703,6 +8934,8 @@ data:
       c1r2: 'One tip was useful: the price twitches. 2 rounds anyway.'
       c2: Ignore
       c2r1: You keep your money. He loses his 49.99.
+      c1d: You bought the course.
+      c2d: You ignored the course.
     strike:
       body: My miners threaten to strike. I count on you to support them. Or to break them. I don't know what I want.
       c1: Support the miners
@@ -8710,6 +8943,8 @@ data:
       c1r2: The strike goes nowhere. They go back to the cellar.
       c2: Break the strike
       c2r1: Production restarts, and so does the price.
+      c1d: You supported the miners.
+      c2d: You broke the strike.
     mars:
       subject: Ticket to Mars
       body: "One-way ticket to Mars: 5 rounds. The rocket is under construction. It's in my garage. It's made of cardboard."
@@ -8718,6 +8953,8 @@ data:
       c1r2: 'The cardboard rocket leaks: the price drops.'
       c2: Decline
       c2r1: You stay on Earth. Étron leaves without you, on a bike.
+      c1d: You bought a ticket to Mars.
+      c2d: You declined the ticket.
     dividend:
       body: The counter hands out a "dividend" to those who hold ETRC. I haven't checked what it is. Do you come get yours?
       c1: Go get it
@@ -8725,6 +8962,8 @@ data:
       c1r2: It was a voucher for one peanut. You ate it.
       c2: Skip it
       c2r1: You skip it. The peanuts are his.
+      c1d: You went to get the dividend.
+      c2d: You skipped it.
     petition:
       subject: Petition against ETRC
       body: "I'm launching a petition \"To end ETRC\". I already have 3 signatures: mine, my publisher's and my cat's. Will you sign?"
@@ -8734,6 +8973,8 @@ data:
       c2: Counter-petition
       c2r1: 'Your counter-petition does better: the price rises.'
       c2r2: Your counter-petition gets lost in the spam.
+      c1d: You signed the petition.
+      c2d: You launched a counter-petition.
     cashback:
       subject: Exceptional cashback
       body: You won 10% cashback on your ETRC losses. To receive it, confirm your balance and a round of processing fees.
@@ -8742,6 +8983,8 @@ data:
       c1r2: Processing fees cashed, cashback gone.
       c2: Report the message
       c2r1: You report the message. He sends twenty more.
+      c1d: You confirmed.
+      c2d: You reported the message.
     flash-sale:
       body: 'FLASH SALE: all my followers are selling their ETRC this hour. Do you believe me or do you believe me? (Source: me.)'
       c1: Believe him and relay it
@@ -8750,6 +8993,8 @@ data:
       c2: Call him a liar
       c2r1: Your denial calms everyone down.
       c2r2: He blocks you. Nothing else happens.
+      c1d: You believed him and relayed it.
+      c2d: You called him a liar.
     welcome-bar:
       body: "Hic... a tip: toilet paper is dropping. Will ETRC benefit? Or not? I'm drunk, but not dumb. Well, drunk."
       c1: Buy him a drink
@@ -8757,6 +9002,8 @@ data:
       c1r2: He falls asleep. One round.
       c2: Walk on
       c2r1: You walk on. He talks to the wall.
+      c1d: You bought him a drink.
+      c2d: You walked on.
   etronEvents:
     tshirt: Étron Muscle wears an ETRC T-shirt on TV
     influencer: A Bar influencer recommends ETRC
@@ -8884,47 +9131,47 @@ data:
       after: "Impossible. The Anomaly promised me everything. No refunds: it's in my terms of sale."
       defeat: You lost! Even hegemonic, you're not an alpha. An alpha doesn't get reported by the Resistance.
     norman:
-      before: "Hey everybody! Today I'm testing Fashism live. Spoiler: it subscribed me by force. And don't forget to like, it avoids the brawl."
+      before: "Hey everybody! Today I'm testing Fascism live. Spoiler: it subscribed me by force. And don't forget to like, it avoids the brawl."
       after: My video "I Get Beaten by the Resistance" is going to hit twelve million views. Thanks for the content.
       defeat: "You lost! I'll cut it in three minutes: \"He was too strong, he lost anyway\". Smash that like on your way out."
     marine-lahaine:
-      before: I'm not a fashist. I'm de-demonized. Fashism is a party like any other, with one extra anomaly. Papers, please, and the Resistance's too.
+      before: I'm not a fascist. I'm de-demonized. Fascism is a party like any other, with one extra anomaly. Papers, please, and the Resistance's too.
       after: "This isn't a defeat: it's a misappropriated victory. The funds will be found. Maybe. It wasn't me."
-      defeat: "Thanks for stopping by. My security detail will see you out. Not to the border: to Fashism. It's closer."
+      defeat: "Thanks for stopping by. My security detail will see you out. Not to the border: to Fascism. It's closer."
     marcon:
-      before: I'm neither fashist nor resistant, quite the opposite. I'm both, and at the same time. It's a complexity you won't understand.
+      before: I'm neither fascist nor resistant, quite the opposite. I'm both, and at the same time. It's a complexity you won't understand.
       after: "I acknowledge your victory. And at the same time, I'm reforming it. I listened to you, you know: four minutes. I spoke for forty."
-      defeat: Losing to me is a milestone. Fashism is the solution. And at the same time, the problem. Cross the street.
+      defeat: Losing to me is a milestone. Fascism is the solution. And at the same time, the problem. Cross the street.
     siphanus:
-      before: "BREAKING: Fashism is watching you, I've said so for three videos. But the best thing is you losing, for the suspense. It boosts retention."
+      before: "BREAKING: Fascism is watching you, I've said so for three videos. But the best thing is you losing, for the suspense. It boosts retention."
       after: "You beat me live, so it's a bug. I'll apologize in a story. Promo code SIPHANUS: 5% off the Resistance."
-      defeat: 'EXCLUSIVE: you lost! 45-minute video tonight, red thumbnail, yellow arrow. Subscribe, or Fashism will come for you.'
+      defeat: 'EXCLUSIVE: you lost! 45-minute video tonight, red thumbnail, yellow arrow. Subscribe, or Fascism will come for you.'
     charles-manoir:
-      before: Hear that little voice? It comes from the core. It says "everything is connected"... I understood everything, and now nothing. Welcome to my fash trip!
+      before: Hear that little voice? It comes from the core. It says "everything is connected"... I understood everything, and now nothing. Welcome to my fascist trip!
       after: "Even my twisted speeches didn't weigh in: the Resistance floats higher than me. Pass me the core, let me look."
-      defeat: "Wow... you reek of failure! The real hallucinations start now: you'll see Fashed everywhere. That's the point."
+      defeat: "Wow... you reek of failure! The real hallucinations start now: you'll see fascists everywhere. That's the point."
     alice-cordonbleu:
       before: I fight for the safety of all women. Including in the Anomaly. By the way, your purple Shlagemon, where's it from?
       after: I won't comment on this defeat. The culprit is too strong, it doesn't fit my speech.
-      defeat: "You lost! I'm organizing a march to celebrate: four women, thirty masked guys. Fashism, but for your protection."
+      defeat: "You lost! I'm organizing a march to celebrate: four women, thirty masked guys. Fascism, but for your protection."
     picassos:
       before: "I'm taking you into my purple period: the core gave me a single color and I found it beautiful. I'll paint you: an eye here, the nose over there."
-      after: "You beat me. I'll still paint you as a loser. In pieces, and signed: Fashism sells."
+      after: "You beat me. I'll still paint you as a loser. In pieces, and signed: Fascism sells."
       defeat: "That's no black eye: it's my Anomaly period. It's signed, it's worth a fortune. The core has already bid."
     monique-cerisier:
       before: Dear child, help me carry this bag down. It's heavy, it's the core. No, not the core. A bag, just a bag. And you won't tell anyone about the Resistance, will you?
       after: You won. Want a slice of cake before you go? It's purple, like the cellar. No? You're right.
       defeat: Oh, you lost, little one. Hurry back up. And don't tell anyone what was in the bag.
     labbe-biere:
-      before: "Fashism is a charity, my child: we take everything. Your furniture, your Shlagemons, your anger. We only look at what wasn't given to us."
+      before: "Fascism is a charity, my child: we take everything. Your furniture, your Shlagemons, your anger. We only look at what wasn't given to us."
       after: My halo... It's purple now. Nobody knew. Well, everybody knew. But nobody knew.
       defeat: Go in peace, my child. And above all, tell no one what happened on this road. It would ruin so many good works.
     jk-ralwing:
-      before: "Hello, are you with the Resistance? Answer quickly: I'm writing my 400th message on the subject today, and Fashism is the only one listening. A good sign."
+      before: "Hello, are you with the Resistance? Answer quickly: I'm writing my 400th message on the subject today, and Fascism is the only one listening. A good sign."
       after: "Beaten by the Resistance? I believe in dragons and flying brooms, not in that. I'll tell my 14 million followers: they want to silence me!"
       defeat: "Expelliarmus! It's what I say to those who contradict me. In the Anomaly, it works: you lost."
     donald-trompe:
-      before: Welcome to my hole, now with no limits. I built a wall around Fashism, and the Resistance will pay for it. You, too strong? That hides something. An investigation, maybe.
+      before: Welcome to my hole, now with no limits. I built a wall around Fascism, and the Resistance will pay for it. You, too strong? That hides something. An investigation, maybe.
       after: I didn't lose. The fight was rigged, by the Resistance. Big strong guys came to me crying. A lot of people, really a lot.
       defeat: Boom! You lost, it's huge. I'm taxing your defeat at 200%. Paid by you, your hegemony and Mexico.
     glandhi:
@@ -8932,27 +9179,27 @@ data:
       after: I am peace... I HATE YOU! Sorry, it's the Anomaly. I'll fast until you apologize for being so strong.
       defeat: Nonviolence is for good people. You lost, and I slapped you. With love. And with the core.
     thais-descufion:
-      before: "Girls, the Resistance isn't a career. Fashism is: \"Alpha Shlag\" course, 97 € a month, already sold to your Shlagemon. It misread it."
-      after: "Beaten... It's a sign: I must stay at home. The Fashism home, I mean. I'll tell my followers tomorrow."
+      before: "Girls, the Resistance isn't a career. Fascism is: \"Alpha Shlag\" course, 97 € a month, already sold to your Shlagemon. It misread it."
+      after: "Beaten... It's a sign: I must stay at home. The Fascism home, I mean. I'll tell my followers tomorrow."
       defeat: 'You lost! Back to your stove. Not me: I have three shoots this week, all sponsored by the core.'
     vladimir-putain:
       before: Это не нападение. Это специальная операция против Сопротивления. На три дня.
       after: Я не проиграл. Это был жест доброй воли. Ядро одобрило.
       defeat: Ты проиграл. Не подходи к окнам. Ядро наблюдает.
     elizabeth-homeless:
-      before: Welcome to Canyon-a-la-derp™, where a drop of sweat proves your greatness. Our latest technology detects Fashism in 0.1 seconds. It doesn't work yet, but it makes a great PowerPoint.
+      before: Welcome to Canyon-a-la-derp™, where a drop of sweat proves your greatness. Our latest technology detects Fascism in 0.1 seconds. It doesn't work yet, but it makes a great PowerPoint.
       after: "Incredible, you survived my 100% ineffective core. I'm raising 80 million: \"he beat the Anomaly\"."
       defeat: "Critical failure detected. Don't worry: with a good PowerPoint, the Resistance can make people think you won."
     bouba:
-      before: Wesh. Bouba's talking to you from Los Angeles, and from the core. One defeat and I tweet about you. A hundred times a day. My fashed fans will do the rest.
+      before: Wesh. Bouba's talking to you from Los Angeles, and from the core. One defeat and I tweet about you. A hundred times a day. My fascist fans will do the rest.
       after: Bouba lost? I'm retiring. I'll just tweet that it was a test. For years.
-      defeat: Bouba won. Bouba is a vigilante. Bouba opens an investigation on you, with six million fashed investigators.
+      defeat: Bouba won. Bouba is a vigilante. Bouba opens an investigation on you, with a whole army of fascist investigators.
     etron-muscle:
-      before: Welcome to X, renamed Fashism. TOTAL free speech, except for the Resistance, which I mute. It's not censorship, it's optimization.
+      before: Welcome to X, renamed Fascism. TOTAL free speech, except for the Resistance, which I mute. It's not censorship, it's optimization.
       after: "It wasn't a defeat: it was a load test. I salute your victory. What do you mean, \"not like this\"?"
       defeat: "Your Shlagemon wasn't KO'd: it was working remotely. Fired. To come back, it's 8 € a month. The core takes 30%."
     elisabeth-borgne:
-      before: I take note of your hegemony. For this fight, your defeat is necessary. Fashism is a reform like any other. There will be no debate.
+      before: I take note of your hegemony. For this fight, your defeat is necessary. Fascism is a reform like any other. There will be no debate.
       after: 'You beat me. I take note. But I have a 49.3 in reserve: the fight is deemed null and void.'
       defeat: Your defeat is recorded. You'll farm two more years. Without a vote. 49.3.
   slipRoad:
@@ -9215,45 +9462,57 @@ data:
         title: Six empty slots and a hungry professor
         note: Shlagémons are missing. So is my lunch. One of the two is your problem.
       fache:
-        title: Getting mad in space
-        note: I'm not mad. I AM NOT MAD. Right. Bring me something solid.
+        title: It stinks of fascists in space
+        note: I'm not a fascist. I AM NOT A FASCIST. Right. Bring me something solid.
     discovery:
       rest:
         title: Let a Shlagémon sleep at the inn
         react: "Ondéjeune: 'It snores. Seriously. Breakfast not included.'"
+        hint: 'Au Veau Couché (Acorn Calves village): drop off a Shlagémon.'
       emmosuce:
         title: Donate an item to Émmosüce
         react: One more box in the queue. Nobody checks what's inside.
+        hint: 'The Émmosüce building of a village: give an item.'
       pcgame:
         title: Win a cybercafé game
         react: The owner writes your score on a betting slip.
+        hint: Any village cybercafé › a desktop game (Minesweeper, Sudoku…).
       mail:
         title: Read a mail at the cybercafé
         react: You won €4,000,000. Just send €50 in fees.
+        hint: Any village cybercafé › Shlagmail.
       reply:
         title: Answer on Shlag Messenger
         react: Seen at 2:02 pm. There will be no follow-up.
+        hint: 'Any village cybercafé › Shlag Messenger: answer a contact.'
       couch:
         title: Put a Shlagémon on Caillou's couch
         react: "Caillou: 'If it sheds, I'm keeping the hair.'"
+        hint: "Caillou's place, in a village: seat a Shlagémon."
       minigame:
         title: Win a village minigame
         react: The whole village cheers. All three of them.
+        hint: A village mini-game (not the PC games).
       casino:
         title: Place a bet at the casino
         react: "Balkanusse: 'This casino isn't mine. Thanks for visiting my place.'"
+        hint: 'Casino: bet at any table.'
       egg:
         title: Hatch an egg
         react: It's a Shlagémon. The paternity test is pending.
+        hint: 'Henhouse: incubate an egg and hatch it.'
       multiexp:
         title: Plug a Shlagémon into the Multi-EXP
         react: "Merdant: 'Learns without doing anything. Like an heir.'"
+        hint: 'Shlagédex › Multi-EXP: pick a receiver.'
       expedition:
         title: Send an expedition from the laboratory
         react: They came back with a pebble and an expense claim.
+        hint: Laboratory › Expeditions.
       etrc:
         title: Buy some ETRC on the market
         react: "Étron Muscle: 'It's going to Mars. Next year.'"
+        hint: 'Any village cybercafé › Étron Coin: buy a share.'
     unes:
       plaine-kekette: "Plains king denies defeat: 'I was on my lunch break'"
       bois-de-bouffon: 'Jester Woods: king sues his own bell'
@@ -9291,11 +9550,6 @@ data:
       after:
         caillou: "Caillou: 'Thanks bro. I ate nothing. Well, not everything.' She pays: one crumb."
         ondejeune: "Ondéjeune: 'Finally someone serious.' She pays: one crumb."
-    titles:
-      books3: Mud rummager
-      books10: Zone bailiff
-      books20: Walking land registry
-      ondejeune: Invited to tomorrow
   questSeries:
     caillou:
       title: Not one hair out of place
@@ -9305,18 +9559,23 @@ data:
         '1':
           title: Take back the Jesters' Wood
           line: "'The coach who replaced me sells shouting courses. Go shut him up. For free, that's what will hurt.'"
+          hint: "Jesters' Wood: win fights, then challenge the king."
         '2':
           title: Finish a session on my couch
           line: "'The couch shapes young minds. There is also a March pizza under it. Lifelong learning.'"
+          hint: "A village with Caillou's place: seat a Shlagémon and wait for the end."
         '3':
           title: Hatch an egg
           line: "'I want to see something born without hair. It restores my faith in nature.'"
+          hint: 'Henhouse: put an egg in the incubator and hatch it.'
         '4':
           title: Win 5 village mini-games
           line: "'Win five times. Then I tell everyone I taught you.'"
+          hint: A village mini-game (not the PC games).
         '5':
           title: Ten couch sessions
           line: "'Ten. The couch has your shape now. Legally, you are a cushion.'"
+          hint: "Caillou's couch: 10 finished sessions in total."
     balkanusse:
       title: Nothing is mine
       reward: Balkanusse makes you a front name. An honour and a hazard.
@@ -9325,18 +9584,23 @@ data:
         '1':
           title: Wager 1,000 chips
           line: "'This casino is not mine. But do me a favour and lose in it.'"
+          hint: 'Casino: your total wagers across all tables.'
         '2':
           title: Donate 10 items
           line: "'Give to the poor. Get a receipt. The receipt is the point.'"
+          hint: 'Émmosüce: give items from your bag.'
         '3':
-          title: Draw a blackjack
-          line: "'Twenty-one. Like my assets: nobody can count that high.'"
+          title: Play a hand of blackjack
+          line: "'Sit at the blackjack table. Win or lose, I don't care: the bank is my wife.'"
+          hint: 'Casino › Blackjack: play one hand to the end.'
         '4':
-          title: Win a poker hand
-          line: "'Bluff. If the judge looks at you, say you are very ill. Works. I tried the fresh air.'"
+          title: Leave the poker table with a profit
+          line: "'Walk away with more than your buy-in. Then tell the judge you are very ill. Works, I tried the fresh air.'"
+          hint: 'Casino › Poker: leave with more than your buy-in.'
         '5':
           title: Wager 25,000 chips
           line: "'Now you gamble like an elected official. With money, not necessarily yours.'"
+          hint: 'Casino: your total wagers across all tables.'
     filou:
       title: A very real job
       reward: Filou signs you a work certificate. The first one he has not backdated.
@@ -9345,18 +9609,23 @@ data:
         '1':
           title: Plug in the Multi-EXP
           line: "'XP without fighting! Scandalous. Plug one in so I can see.'"
+          hint: "Shlagédex › Multi-EXP: pick at least one receiver (after Paume Village's arena)."
         '2':
           title: Reply 3 times on Shlag Messenger
           line: "'Answer my voters. I can't, I am being fitted for a suit.'"
+          hint: 'Any village cybercafé › Shlag Messenger: answer a contact.'
         '3':
           title: Install an implant
           line: "'A chip that works for you. Declare it as a parliamentary assistant.'"
+          hint: 'Factory: install an implant on a Shlagémon.'
         '4':
           title: Send an expedition
           line: "'Send them far away. Absence bills very well.'"
+          hint: Laboratory › Expeditions.
         '5':
           title: Reach 50 implants
           line: "'Fifty jobs created. Nobody hired. That is my manifesto.'"
+          hint: 'Factory: 50 implants in total.'
     dugenou:
       title: Logistics
       reward: Dugenou and Sons send your bonus. By parcel, no sender, postage due.
@@ -9365,18 +9634,23 @@ data:
         '1':
           title: Read 3 mails
           line: "'Dear associate, please read this. Then forget it. Forgetting is our core business.'"
+          hint: 'Any village cybercafé › Shlagmail: open mails.'
         '2':
           title: Open an attachment
           line: "'The attachment is perfectly safe. It was signed by someone who no longer exists.'"
+          hint: 'Any village cybercafé › Shlagmail: claim the attachment of a mail that has one.'
         '3':
           title: Send 3 expeditions
           line: "'Ships leave empty and come back full. No, do not ask.'"
+          hint: Laboratory › Expeditions.
         '4':
-          title: Make a deal on Slip Road
+          title: Make a deal on Slip Road (Oignon app)
           line: "'You found Slip Road. We are not on it. We are its top seller.'"
+          hint: Slip Road lives in the Oignon app. At the Clito Land cybercafé, open the trash, launch “oignon-portable.exe”, then make a trade in Oignon.
         '5':
           title: Clear 10 waves at the lab
           line: "'The competition is trying to source from us. Defend the family heritage.'"
+          hint: 'Laboratory: clear waves in the space fight.'
     volore:
       title: As seen on TV
       reward: Volloré runs a very kind report about you. Nobody asked you.
@@ -9385,18 +9659,23 @@ data:
         '1':
           title: Like 5 touits
           line: "'Like things. Liking is already voting like me.'"
+          hint: 'Any village cybercafé › Touitère: the heart under a touit.'
         '2':
           title: Read 10 mails
           line: "'Read everything. Then I buy your inbox and read it too.'"
+          hint: 'Any village cybercafé › Shlagmail: 10 mails opened in total.'
         '3':
           title: Listen to 5 tracks
           line: "'Five tracks. All mine, including the silence in between.'"
+          hint: 'Any village cybercafé › Splotireichy: listen to different tracks.'
         '4':
           title: Create a playlist
           line: "'An editorial line! I'm buying it. You may stay, as an intern.'"
+          hint: 'Any village cybercafé › Splotireichy: create a playlist.'
         '5':
           title: Reply 10 times
           line: "'Ten replies and no right of reply. You are ready for journalism.'"
+          hint: 'Any village cybercafé › Shlag Messenger: 10 replies in total.'
     etron:
       title: Bound for Mars
       reward: Étron Muscle books you a seat to Mars. Leaving next year, like every year.
@@ -9405,18 +9684,23 @@ data:
         '1':
           title: Buy ETRC
           line: "'Buy. I post, it goes up. I post again, it goes down. Science.'"
+          hint: 'Any village cybercafé › Étron Coin: buy ETRC shares.'
         '2':
           title: Open 5 loot boxes
           line: "'Paid randomness: the only product I ship on time.'"
+          hint: Open loot boxes from your inventory.
         '3':
           title: Sell ETRC at a profit
           line: "'You made money off me. My lawyers call that harassment.'"
+          hint: 'Any village cybercafé › Étron Coin: sell for more than you paid.'
         '4':
           title: Sell ETRC at a loss
           line: "'Now you're part of the community. Welcome, true believer.'"
+          hint: 'Any village cybercafé › Étron Coin: sell for less than you paid.'
         '5':
           title: Hold 100 ETRC
           line: "'A hundred shares. You get a vote: you vote for me.'"
+          hint: 'Any village cybercafé › Étron Coin: hold 100 shares at once.'
     bureau:
       title: The Sunday technician
       reward: Merdant hands you the keys to his PC. He forgot he has no PC.
@@ -9425,21 +9709,31 @@ data:
         '1':
           title: Write a note on the PC
           line: "'Write down my next idea. I haven't had it. Leave room.'"
+          hint: 'Any village cybercafé › Notepad: write, then save.'
         '2':
           title: Create a folder
           line: "'Call it Serious Research. No one will ever open it.'"
+          hint: 'Any village cybercafé › Explorer, or right-click (long press) the desktop: New › Folder.'
         '3':
           title: Draw something in Paint
           line: "'Draw me a Shlagémon. Not that one. The other one, with the problems.'"
+          hint: 'Any village cybercafé › Paint: draw, then save.'
         '4':
           title: Change the wallpaper
           line: "'Put a holiday photo. Anyone's holiday.'"
+          hint: 'Any village cybercafé › Right-click (long press) a picture: Set as wallpaper.'
         '5':
+          title: Delete a file
+          line: "'Throw something away. Anything. A colleague's idea, say.'"
+          hint: 'Any village cybercafé › On the desktop, right-click (long press): New › Text document. Then right-click that file: Move to trash.'
+        '6':
           title: Empty the bin
           line: "'My thesis was in there. Fine. It belonged there.'"
-        '6':
+          hint: 'Any village cybercafé › Trash: Empty the trash. Only your files leave, you need at least one.'
+        '7':
           title: Keep 5 notes
           line: "'Five notes. More than I ever published.'"
+          hint: 'Any village cybercafé › Notepad: keep 5 text documents.'
     borne:
       title: The score is the manifesto
       reward: Bavardella offers you a spot in the video. From behind, out of focus.
@@ -9448,24 +9742,31 @@ data:
         '1':
           title: Win at Minesweeper
           line: "'Minesweeper. I know it: you avoid topics that blow up.'"
+          hint: Any village cybercafé › Minesweeper.
         '2':
           title: Win at Ricochet
           line: "'Like my debate answers: it leaves, it comes back, it hits nothing.'"
+          hint: Any village cybercafé › Ricochet Robots.
         '3':
           title: Win at Lights Out
           line: "'Turn all the lights off. My energy policy, costed at last.'"
+          hint: Any village cybercafé › Lights Out.
         '4':
           title: Win at Sokoban
           line: "'Pushing crates. A real job. I respect it, from afar, on camera.'"
+          hint: Any village cybercafé › Sokoban.
         '5':
           title: Win at Sudoku
           line: "'A different number in every box. Far too diverse, nice score though.'"
+          hint: Any village cybercafé › Sudoku.
         '6':
           title: Solve a chess puzzle
           line: "'Mate in two. Same for me: two sentences and I've got nothing left.'"
+          hint: Any village cybercafé › Mate in N.
         '7':
           title: Finish a picross
           line: "'Filled squares that end up making a picture. Like my cue cards.'"
+          hint: Any village cybercafé › Picross.
     rois:
       title: The kings' tour
       reward: The kings send Merdant a group invoice. He files it in the bin. You are officially unbearable.
@@ -9474,18 +9775,23 @@ data:
         '1':
           title: Beat 5 zone kings
           line: "'Five kings. In a democracy we call that a crisis.'"
+          hint: Win fights in a zone, then challenge its king.
         '2':
           title: Beat 10 zone kings
           line: "'Ten. The survivors formed a union. They are all general secretary.'"
+          hint: Win fights in a zone, then challenge its king.
         '3':
           title: Hold all 4 arena badges
           line: "'Four badges. Sew them somewhere nobody will look.'"
+          hint: The arenas of the level 20, 40, 60 and 80 villages.
         '4':
           title: Beat all 20 kings
           line: "'None left. They are making more. Kings are like that.'"
+          hint: Each of the 20 wild zones has a king.
         '5':
           title: Win an arena Challenge
           line: "'You went back. Voluntarily. I should study you.'"
+          hint: In an arena you have won, start its Challenge.
     tourisme:
       title: Social tourism
       reward: Ondéjeune hands you a village guide. Every page is about her beds.
@@ -9494,27 +9800,58 @@ data:
         '1':
           title: Win mini-games in 3 villages
           line: "'Go see the other villages. Come back and tell me if they have croissants.'"
+          hint: Village mini-game, in 3 different villages.
         '2':
           title: Finish a dojo training
           line: "'The dojo. People who sweat on purpose. Wild.'"
+          hint: 'Dojo: start a training and collect it when done.'
         '3':
           title: Collect a breeding egg
           line: "'Collect the egg. If there's an omelette, I'm coming.'"
+          hint: 'Breeding (Cassos-Land): collect the egg when ready.'
         '4':
           title: A full night at the inn
           line: "'A whole night. All of it. No waking up. Yeah, I know, wild idea.'"
+          hint: 'Au Veau Couché: let it sleep all the way.'
         '5':
           title: Exhaust a Shlagémon
           line: "'Wear one out and bring it back. I need the work.'"
+          hint: Fight with one Shlagémon until 100% fatigue.
         '6':
-          title: Win mini-games in 7 villages
-          line: "'Seven villages. You've got more stamps than I've got guests.'"
+          title: Win mini-games in 6 villages
+          line: "'Six villages. You've got more stamps than I've got guests.'"
+          hint: 'Village mini-game: all six villages that have one.'
     ondejeune:
       title: Breakfast
       reward: Ondéjeune still owes you breakfast. Now in writing.
     all:
       title: Everyone’s friend (unfortunately)
       reward: Finish every quest series.
+    splot:
+      title: Free music, almost
+      reward: Ondéjeune loops your playlist. She says it helps her sleep. That is a compliment.
+      outro: "Ondéjeune: 'You are subscribed for life now. Like me. We are a family, with direct debits.'"
+      steps:
+        '1':
+          title: Play a track on Splotireichy
+          line: '"I have a music app on the computer. Play something. Anything, I only judge afterwards."'
+          hint: 'Cybercafé computer › Splotireichy: play a track.'
+        '2':
+          title: Find a track with the search bar
+          line: '"There is a search bar. Yeah, it is new. Find a song with it, without scrolling like a grandpa."'
+          hint: 'Splotireichy: type in the search bar, then play one of the tracks found.'
+        '3':
+          title: Make a playlist with a picture
+          line: '"Make me a playlist. With a picture, otherwise it is a shopping list."'
+          hint: 'Splotireichy: new playlist, then pick its picture.'
+        '4':
+          title: Go Premium
+          line: '"Get Premium. There is a promo, thirty percent off. I did not read the rest, it was long."'
+          hint: 'Splotireichy: subscribe to Premium.'
+        '5':
+          title: Try to unsubscribe
+          line: '"So, I did read the rest. Try to leave, just to see. For me."'
+          hint: 'Splotireichy › Profile: "Unsubscribe" button.'
 layouts:
   NotFound:
     not-found: Page not found
@@ -10133,6 +10470,8 @@ stores:
     newSlot: 'Multi-EXP: new slot unlocked ({slots} Shlagémons)!'
     busyRemoved: '{names} is busy and leaves the Multi-EXP.'
     exhaustedRemoved: '{names} is exhausted and leaves the Multi-EXP.'
+    paused: 'Multi-EXP off: all XP goes to your main.'
+    resumed: Multi-EXP back on.
   bar:
     round: You paid for a round.
     allHeard: You've already heard every gossip around here. I'll pour you one anyway. Money has no ears.
@@ -10180,9 +10519,9 @@ stores:
     rested: '{name} slept well and is ready again.'
     exhaustedSwapped: '{name} is exhausted and hands over to {next}.'
   ambush:
-    used: Fach Repellent active, 10 quiet minutes.
-    renewed: Fach Repellent renewed ({left} left).
-    empty: Out of Fach Repellent. Automatic renewal is off.
+    used: Fascist Repellent active, 10 quiet minutes.
+    renewed: Fascist Repellent renewed ({left} left).
+    empty: Out of Fascist Repellent. Automatic renewal is off.
   slipItem:
     result:
       attack: '{name} only has 1 attack left.'
@@ -10201,6 +10540,8 @@ stores:
     inFight: Sort out the Multi-EXP after this fight.
     replaced: 'Multi-EXP: {names} takes a free slot.'
     newPrincipal: 'Multi-EXP: {name} becomes main so the team can level.'
+    done: 'Multi-EXP: nothing left to evolve for {names}.'
+    noTravel: You can't travel right now.
 common:
   loading: Loading…
   pleaseWait: Please wait

@@ -51,6 +51,11 @@ const kingLabel = computed(() =>
 )
 
 const stage = ref<'before' | 'battle' | 'after'>('before')
+// « Y aller » d'une quête confirme en plein combat, et attend la fin de l'écran de victoire.
+const questUi = useQuestDetailStore()
+watchEffect(() => {
+  questUi.trainerStage = stage.value
+})
 const result = ref<'none' | 'win' | 'lose'>('none')
 const enemyIndex = ref(0)
 const enemy = ref(null as DexShlagemon | null)

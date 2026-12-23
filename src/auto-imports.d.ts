@@ -42,6 +42,7 @@ declare global {
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const TRAVEL_DURATION_MS: typeof import('./stores/zoneTravel').TRAVEL_DURATION_MS
+  const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const bestColumn: typeof import('./composables/useConnectFour').bestColumn
@@ -141,6 +142,7 @@ declare global {
   const potionTiersFor: typeof import('./stores/autoPotion').potionTiersFor
   const preferredDark: typeof import('./composables/dark').preferredDark
   const provide: typeof import('vue').provide
+  const provideAnomalyStage: typeof import('./composables/useAnomalyStage').provideAnomalyStage
   const provideLocal: typeof import('@vueuse/core').provideLocal
   const providePcContextMenu: typeof import('./composables/usePcContextMenu').providePcContextMenu
   const providePcDialogs: typeof import('./composables/usePcDialogsHost').providePcDialogs
@@ -161,12 +163,14 @@ declare global {
   const refWithControl: typeof import('@vueuse/core').refWithControl
   const requestMotionPermission: typeof import('./composables/useMotionGestures').requestMotionPermission
   const resolveComponent: typeof import('vue').resolveComponent
+  const setTheme: typeof import('./composables/dark').setTheme
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
   const sortDirectionPersistHooks: typeof import('./composables/useSortDirectionDefault').sortDirectionPersistHooks
   const syncRef: typeof import('@vueuse/core').syncRef
   const syncRefs: typeof import('@vueuse/core').syncRefs
+  const themeHint: typeof import('./composables/dark').themeHint
   const throttledRef: typeof import('@vueuse/core').throttledRef
   const throttledWatch: typeof import('@vueuse/core').throttledWatch
   const toRaw: typeof import('vue').toRaw
@@ -191,6 +195,7 @@ declare global {
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
   const useAmbushStore: typeof import('./stores/ambush').useAmbushStore
   const useAnimate: typeof import('@vueuse/core').useAnimate
+  const useAnomalyScene: typeof import('./composables/useAnomalyStage').useAnomalyScene
   const useAnomalyScore: typeof import('./composables/useAnomalyScore').useAnomalyScore
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useAppStore: typeof import('./stores/app').useAppStore
@@ -529,6 +534,8 @@ declare global {
   const useVModels: typeof import('@vueuse/core').useVModels
   const useVibrate: typeof import('@vueuse/core').useVibrate
   const useViewTransitionState: typeof import('./composables/useViewTransitionState').useViewTransitionState
+  const useVillageExitGuard: typeof import('./composables/useVillageExitGuard').useVillageExitGuard
+  const useVillageExitStore: typeof import('./stores/villageExit').useVillageExitStore
   const useVillageProgress: typeof import('./composables/useVillageProgress').useVillageProgress
   const useVirtualList: typeof import('@vueuse/core').useVirtualList
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
@@ -578,6 +585,9 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
+  export type { CrewMember, AnomalyStage } from './composables/useAnomalyStage'
+  import('./composables/useAnomalyStage')
+  // @ts-ignore
   export type { BattleCoreOptions } from './composables/useBattleCore'
   import('./composables/useBattleCore')
   // @ts-ignore
@@ -620,7 +630,7 @@ declare global {
   export type { PwaEnvironment } from './composables/usePwaEnvironment'
   import('./composables/usePwaEnvironment')
   // @ts-ignore
-  export type { ZoneQuest, QuestReward } from './composables/useQuests'
+  export type { ZoneQuest, QuestPlace, QuestReward } from './composables/useQuests'
   import('./composables/useQuests')
   // @ts-ignore
   export type { SeoHead } from './composables/useSeoHead'
@@ -767,6 +777,9 @@ declare global {
   export type { UltraSceneItem } from './stores/ultraScene'
   import('./stores/ultraScene')
   // @ts-ignore
+  export type { VillageExitGuard } from './stores/villageExit'
+  import('./stores/villageExit')
+  // @ts-ignore
   export type { TravelMapApi } from './stores/zoneTravel'
   import('./stores/zoneTravel')
 }
@@ -809,6 +822,7 @@ declare module 'vue' {
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
+    readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly bestColumn: UnwrapRef<typeof import('./composables/useConnectFour')['bestColumn']>
@@ -908,6 +922,7 @@ declare module 'vue' {
     readonly potionTiersFor: UnwrapRef<typeof import('./stores/autoPotion')['potionTiersFor']>
     readonly preferredDark: UnwrapRef<typeof import('./composables/dark')['preferredDark']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
+    readonly provideAnomalyStage: UnwrapRef<typeof import('./composables/useAnomalyStage')['provideAnomalyStage']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
     readonly providePcContextMenu: UnwrapRef<typeof import('./composables/usePcContextMenu')['providePcContextMenu']>
     readonly providePcDialogs: UnwrapRef<typeof import('./composables/usePcDialogsHost')['providePcDialogs']>
@@ -928,12 +943,14 @@ declare module 'vue' {
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
     readonly requestMotionPermission: UnwrapRef<typeof import('./composables/useMotionGestures')['requestMotionPermission']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
+    readonly setTheme: UnwrapRef<typeof import('./composables/dark')['setTheme']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
     readonly sortDirectionPersistHooks: UnwrapRef<typeof import('./composables/useSortDirectionDefault')['sortDirectionPersistHooks']>
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
+    readonly themeHint: UnwrapRef<typeof import('./composables/dark')['themeHint']>
     readonly throttledRef: UnwrapRef<typeof import('@vueuse/core')['throttledRef']>
     readonly throttledWatch: UnwrapRef<typeof import('@vueuse/core')['throttledWatch']>
     readonly toRaw: UnwrapRef<typeof import('vue')['toRaw']>
@@ -958,6 +975,7 @@ declare module 'vue' {
     readonly useActiveElement: UnwrapRef<typeof import('@vueuse/core')['useActiveElement']>
     readonly useAmbushStore: UnwrapRef<typeof import('./stores/ambush')['useAmbushStore']>
     readonly useAnimate: UnwrapRef<typeof import('@vueuse/core')['useAnimate']>
+    readonly useAnomalyScene: UnwrapRef<typeof import('./composables/useAnomalyStage')['useAnomalyScene']>
     readonly useAnomalyScore: UnwrapRef<typeof import('./composables/useAnomalyScore')['useAnomalyScore']>
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
@@ -1296,6 +1314,8 @@ declare module 'vue' {
     readonly useVModels: UnwrapRef<typeof import('@vueuse/core')['useVModels']>
     readonly useVibrate: UnwrapRef<typeof import('@vueuse/core')['useVibrate']>
     readonly useViewTransitionState: UnwrapRef<typeof import('./composables/useViewTransitionState')['useViewTransitionState']>
+    readonly useVillageExitGuard: UnwrapRef<typeof import('./composables/useVillageExitGuard')['useVillageExitGuard']>
+    readonly useVillageExitStore: UnwrapRef<typeof import('./stores/villageExit')['useVillageExitStore']>
     readonly useVillageProgress: UnwrapRef<typeof import('./composables/useVillageProgress')['useVillageProgress']>
     readonly useVirtualList: UnwrapRef<typeof import('@vueuse/core')['useVirtualList']>
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>

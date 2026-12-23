@@ -13,12 +13,14 @@
  * - `king`: the zone king can be fought, or was beaten;
  * - `contact`: the character is a Shlag Messenger contact;
  * - `always`: met at the cybercafé from the start;
+ * - `anomaly`: the anomaly has struck. Until then the artist is not even
+ *   listed, so nothing gives the late game away;
  * - a number: the player's highest wild level reached it (arenas, and the
  *   unreachable village F at the end of the game);
  * - none: only the game playing it unlocks it.
  */
 
-export type MusicUnlock = 'zone' | 'king' | 'contact' | 'always' | number
+export type MusicUnlock = 'zone' | 'king' | 'contact' | 'always' | 'anomaly' | number
 
 export interface MusicTrack {
   /** Path under `public/audio/musics/`, without `.ogg`. */
@@ -41,6 +43,8 @@ export interface MusicArtist {
   readonly id: string
   readonly name: string
   readonly albums: readonly string[]
+  /** Hidden until one of its musics is unlocked. */
+  readonly secret: boolean
 }
 
 const files = import.meta.glob('../../public/audio/musics/**/*.ogg', {
@@ -169,6 +173,7 @@ const DEFS: readonly ArtistDef[] = [
           a('caillou', 'Caillou'),
           a('ondejeune', 'Ondejeune'),
           h('aife', 'aife'),
+          h('au-veau-couche', 'Au Veau Couché'),
         ],
       ],
     ],
@@ -315,6 +320,18 @@ const DEFS: readonly ArtistDef[] = [
       ],
     ],
   ],
+  [
+    'L\'Orchestre de l\'Anomalie',
+    [
+      [
+        'Bande originale du film',
+        [
+          ['anomaly/tragedie', 'La Tragédie', 'anomaly'],
+          ['anomaly/fanfare', 'La Fête', 'anomaly'],
+        ],
+      ],
+    ],
+  ],
 ]
 
 const slug = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -345,7 +362,13 @@ for (const [artistName, albumDefs] of DEFS) {
       })
     }
   }
-  artists.push({ id: artistId, name: artistName, albums: albumIds })
+  const secret = albumDefs.every(([, entries]) => entries.every(e => e[2] === 'anomaly'))
+  artists.push({
+    id: artistId,
+    name: artistName,
+    albums: albumIds,
+    secret,
+  })
 }
 
 export const musicTracks: readonly MusicTrack[] = tracks

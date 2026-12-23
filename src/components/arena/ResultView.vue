@@ -12,7 +12,6 @@ const emit = defineEmits<{
   (e: 'collect', openBox: boolean): void
   (e: 'retry'): void
   (e: 'edit'): void
-  (e: 'quit'): void
 }>()
 
 const arena = useArenaStore()
@@ -177,9 +176,6 @@ const cause = computed(() => {
         </UiButton>
         <UiButton variant="tonal" tone="brand" @click="emit('edit')">
           {{ t('components.arena.ResultView.edit') }}
-        </UiButton>
-        <UiButton variant="ghost" tone="neutral" @click="emit('quit')">
-          {{ t('components.arena.ResultView.quit') }}
         </UiButton>
       </template>
     </div>

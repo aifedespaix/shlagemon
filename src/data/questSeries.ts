@@ -78,7 +78,7 @@ export const questSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'emmosuce' },
     ],
     [
-      'blackjack',
+      'bjhand',
       1,
       { kind: 'poi', poi: 'casino' },
     ],
@@ -139,7 +139,8 @@ export const questSeries: QuestSeries[] = [
     [
       'slip',
       1,
-      { kind: 'poi', poi: 'bar' },
+      // Oignon se trouve dans la corbeille du cybercafé de Clito Land.
+      { kind: 'poi', poi: 'bar', zone: 'village-clitoland' },
     ],
     [
       'wave',
@@ -215,6 +216,11 @@ export const questSeries: QuestSeries[] = [
     ],
     [
       'wallpaper',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'bin',
       1,
       { kind: 'poi', poi: 'bar' },
     ],
@@ -297,8 +303,36 @@ export const questSeries: QuestSeries[] = [
     ['burnout', 1],
     [
       'arcade',
-      7,
+      6,
       { kind: 'poi', poi: 'minigame' },
     ],
   ]),
+  series('splot', 'ondejeune', 20, [
+    [
+      'listen',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'splotsearch',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'playlistcover',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    [
+      'splotsub',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+    // Se désabonner n'aboutit jamais : essayer suffit.
+    [
+      'splotquit',
+      1,
+      { kind: 'poi', poi: 'bar' },
+    ],
+  ], 'i-carbon-headphones'),
 ]

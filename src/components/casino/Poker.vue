@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PokerActionKind, PokerState } from '~/utils/casino/pokerGame'
+import UiModal from '~/components/ui/Modal.vue'
 import { wait } from '~/utils/casino/anim'
 import { drawOpponents, opponentById } from '~/utils/casino/opponents'
 import { bestHand, blindsFor, POKER_BUY_INS } from '~/utils/casino/poker'
@@ -12,6 +13,7 @@ import {
   startHand,
   totalPot,
 } from '~/utils/casino/pokerGame'
+import { formatCompact, formatExact } from '~/utils/formatCompact'
 
 /**
  * Poker Texas hold'em à cinq contre des personnages qui bluffent, relancent et
@@ -27,7 +29,8 @@ const { t } = useI18n()
 const sfx = usePcSfx()
 const { say } = useCasinoLines()
 
-const buyIn = ref<number>(POKER_BUY_INS[1])
+// La table en cours garde son tapis : on rejoue au même montant après être passé au hall.
+const buyIn = ref<number>(casino.poker?.buyIn ?? POKER_BUY_INS[1])
 const table = ref<string[]>(drawOpponents(4))
 const rules = ref(false)
 const leaving = ref(false)
@@ -46,7 +49,15 @@ onBeforeUnmount(() => {
 })
 
 const s = computed<PokerState | null>(() => casino.poker)
-const canStart = computed(() => casino.chips >= buyIn.value)
+const minBuyIn = POKER_BUY_INS[0]
+const tooSmall = computed(() => buyIn.value < minBuyIn)
+/** Écran trop court pour le sélecteur sur le tapis : la relance s'ouvre en feuille. */
+const phone = useMediaQuery('(max-width: 639px), (max-height: 960px)')
+const canStart = computed(() => !tooSmall.value && casino.chips >= buyIn.value)
+const { locale } = useI18n()
+/** Montants engagés : au jeton près. Montants à la table : abrégés pour tenir. */
+const exact = (n: number) => formatExact(n, locale.value)
+const short = (n: number) => formatCompact(n, locale.value)
 const blinds = computed(() => blindsFor(s.value?.buyIn ?? buyIn.value))
 const myTurn = computed(() => !!s.value && !s.value.between && s.value.turn === 0 && !s.value.over)
 const legal = computed(() => s.value && myTurn.value
@@ -93,7 +104,7 @@ function seatTag(p: number): string {
     return ''
   const k = t(`components.casino.Poker.act.${ACTION_KEYS[a.kind]}`)
   return a.amount > 0 && a.kind !== 'allin'
-    ? `${k} ${st.bets[p]}`
+    ? `${k} ${short(st.bets[p])}`
     : k
 }
 
@@ -322,19 +333,24 @@ const quickRaises = computed(() => {
 </script>
 
 <template>
-  <div class="poker mx-auto max-w-2xl w-full flex flex-col gap-2">
-    <div v-if="!s" class="felt flex flex-col gap-3 rounded-2xl p-3 text-white">
-      <p class="text-sm leading-snug">
+  <div class="poker mx-auto max-w-2xl w-full flex flex-col gap-2 lg:max-w-3xl">
+    <div v-if="!s" class="felt setup flex flex-col gap-3 rounded-2xl p-3 text-white">
+      <p class="text-sm leading-snug [@media(max-height:700px)]:hidden">
         {{ t('components.casino.Poker.pitch') }}
       </p>
       <div class="flex items-start gap-1">
         <CasinoSeat :name="t('components.casino.Poker.you')" :tag="t('components.casino.Poker.youTag')" />
         <CasinoSeat v-for="id in table" :id="id" :key="id" :name="opponentById(id).character.name" :tag="t(`components.casino.Tarot.style.${opponentById(id).style}`)" />
       </div>
-      <button type="button" class="ghost-btn" @click="table = drawOpponents(4); sfx.play('czPick')">
-        <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
-        {{ t('components.casino.Tarot.reroll') }}
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" class="ghost-btn flex-1 px-2" @click="table = drawOpponents(4); sfx.play('czPick')">
+          <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Tarot.reroll') }}
+        </button>
+        <button type="button" class="link-btn shrink-0 px-2" @click="rules = true">
+          {{ t('components.casino.Poker.rulesLink') }}
+        </button>
+      </div>
       <div>
         <p class="mb-1 text-xs font-semibold tracking-wide uppercase">
           {{ t('components.casino.Poker.buyIn') }}
@@ -352,24 +368,25 @@ const quickRaises = computed(() => {
             {{ v }}
           </button>
         </div>
-        <p class="mt-1.5 text-xs text-emerald-100">
-          {{ t('components.casino.Poker.buyInInfo', { small: blindsFor(buyIn).small, big: blindsFor(buyIn).big }) }}
+        <CasinoStakeField v-model="buyIn" :max="casino.chips" input-id="poker-buyin" class="mt-2" />
+        <p v-if="tooSmall" class="mt-1.5 text-xs text-amber-200 font-semibold" role="alert">
+          {{ t('components.casino.StakeField.tooSmall', { n: minBuyIn }) }}
+        </p>
+        <p v-else class="mt-1.5 text-xs text-emerald-100">
+          {{ t('components.casino.Poker.buyInInfo', { small: exact(blindsFor(buyIn).small), big: exact(blindsFor(buyIn).big) }) }}
         </p>
       </div>
-      <UiButton v-if="canStart" variant="plain" size="lg" class="w-full" @click="sitDown">
-        {{ t('components.casino.Poker.sit', { n: buyIn }) }}
+      <UiButton v-if="canStart || tooSmall" variant="plain" size="lg" class="w-full" :disabled="tooSmall" @click="sitDown">
+        {{ t('components.casino.Poker.sit', { n: exact(Math.max(buyIn, minBuyIn)) }) }}
       </UiButton>
-      <UiButton v-else variant="tonal" size="lg" class="w-full" @click="emit('goCounter')">
-        {{ t('components.casino.Poker.noChips', { n: buyIn }) }}
+      <UiButton v-else variant="plain" size="lg" class="w-full" @click="emit('goCounter')">
+        {{ t('components.casino.Poker.noChips', { n: exact(buyIn) }) }}
       </UiButton>
-      <button type="button" class="link-btn" @click="rules = true">
-        {{ t('components.casino.Poker.rulesLink') }}
-      </button>
     </div>
 
-    <div v-else class="felt flex flex-col gap-2 rounded-2xl p-2 text-white">
+    <div v-else class="felt table-live flex flex-col gap-2 rounded-2xl p-2 text-white" :class="{ ended: s.between || over }">
       <div class="flex items-center justify-between gap-2 text-xs">
-        <span class="font-semibold">{{ t('components.casino.Poker.handNo', { n: s.handNo, small: blinds.small, big: blinds.big }) }}</span>
+        <span class="font-semibold">{{ t('components.casino.Poker.handNo', { n: s.handNo, small: short(blinds.small), big: short(blinds.big) }) }}</span>
         <span class="flex gap-1">
           <button type="button" class="mini-btn" :aria-label="t('components.casino.Poker.history')" @click="logOpen = true">
             <span class="i-mdi:message-text-outline h-5 w-5" aria-hidden="true" />
@@ -390,12 +407,12 @@ const quickRaises = computed(() => {
           :key="p"
           :name="seatName(p)"
           :tag="seatTag(p)"
-          :sub="String(s.stacks[p])"
+          :sub="short(s.stacks[p])"
           :active="s.turn === p && !s.between && !s.over"
           :dim="!s.inHand[p] || s.folded[p]"
           :dealer="s.dealer === p"
           :winner="winners.includes(p)"
-          :win="winners.includes(p) && s.result && s.result.net[p] > 0 ? `+${s.result.net[p]}` : undefined"
+          :win="winners.includes(p) && s.result && s.result.net[p] > 0 ? `+${short(s.result.net[p])}` : undefined"
         />
       </div>
 
@@ -404,24 +421,24 @@ const quickRaises = computed(() => {
       <div class="board">
         <div class="flex justify-center gap-1">
           <template v-for="(c, i) in boardSlots" :key="i">
-            <CasinoFaceCard v-if="c !== undefined" :card="c" class="drop-in" style="--fw: 2.3rem" />
+            <CasinoFaceCard v-if="c !== undefined" :card="c" class="board-card drop-in" />
             <span v-else class="slot-empty" />
           </template>
         </div>
         <p class="pot" :class="{ 'pot-fly': potFly && winners.length }">
-          {{ t('components.casino.Poker.pot', { n: pot }) }}
+          {{ t('components.casino.Poker.pot', { n: short(pot) }) }}
         </p>
       </div>
 
       <!-- Mes cartes -->
       <div v-if="s.hole[0]?.length && !over" class="mine flex items-center justify-center gap-3" :class="{ 'mine-win': winners.includes(0) }">
         <div class="flex gap-1.5" :class="{ 'opacity-50': s.folded[0] }">
-          <CasinoFaceCard v-for="c in s.hole[0]" :key="c" :card="c" style="--fw: 3.6rem" :glow="winners.includes(0)" />
+          <CasinoFaceCard v-for="c in s.hole[0]" :key="c" :card="c" class="my-card" :glow="winners.includes(0)" />
         </div>
         <div class="min-w-0">
           <p class="text-xs text-emerald-100">
-            {{ t('components.casino.Poker.you') }} · {{ s.stacks[0] }}
-            <b v-if="winners.includes(0) && s.result" class="text-amber-200">+{{ s.result.net[0] }}</b>
+            {{ t('components.casino.Poker.you') }} · {{ short(s.stacks[0]) }}
+            <b v-if="winners.includes(0) && s.result" class="text-amber-200">+{{ short(s.result.net[0]) }}</b>
           </p>
           <p class="text-sm text-amber-100 font-semibold">
             {{ s.folded[0] ? t('components.casino.Poker.folded') : handName }}
@@ -436,54 +453,61 @@ const quickRaises = computed(() => {
       </p>
 
       <!-- Actions -->
-      <div v-if="myTurn && legal && !raising" class="grid grid-cols-3 gap-1.5">
+      <div v-if="myTurn && legal && !raising" class="grid grid-cols-3 mt-auto gap-1.5">
         <button v-if="legal.canCheck" type="button" class="act-btn" :class="{ advised: advice?.kind === 'check' }" @click="play('check')">
           {{ t('components.casino.Poker.check') }}
         </button>
         <button v-else type="button" class="act-btn" :class="{ advised: advice?.kind === 'call' }" @click="play('call')">
-          {{ t('components.casino.Poker.call', { n: legal.call }) }}
+          {{ t('components.casino.Poker.call', { n: short(legal.call) }) }}
         </button>
         <button type="button" class="act-btn" :class="{ advised: advice?.kind === 'raise' }" :disabled="!legal.minRaiseTo" @click="openRaise">
           {{ t('components.casino.Poker.raise') }}
         </button>
         <button type="button" class="act-btn allin" :class="{ advised: advice?.kind === 'allin' }" @click="tapAllIn">
-          <span class="leading-tight">{{ confirmAllIn ? t('components.casino.Poker.allInConfirm', { n: legal.maxTo - s.bets[0] }) : t('components.casino.Poker.allIn') }}</span>
+          <span class="leading-tight">{{ confirmAllIn ? t('components.casino.Poker.allInConfirm', { n: short(legal.maxTo - s.bets[0]) }) : t('components.casino.Poker.allIn') }}</span>
         </button>
         <button v-if="!legal.canCheck" type="button" class="act-btn fold col-span-3" :class="{ advised: advice?.kind === 'fold' }" @click="play('fold')">
           {{ t('components.casino.Poker.fold') }}
         </button>
       </div>
-      <div v-else-if="myTurn && legal && raising" class="flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2">
-        <UiQuantityPicker v-model="raiseTo" :min="legal.minRaiseTo" :max="legal.maxTo" input-id="poker-raise" />
-        <div class="grid grid-cols-3 gap-1.5">
-          <button v-for="q in quickRaises" :key="q.label" type="button" class="mini-btn min-h-11" @click="raiseTo = q.to">
-            {{ q.label }}
-          </button>
+      <component
+        :is="phone ? UiModal : 'div'"
+        v-else-if="myTurn && legal && raising"
+        v-bind="phone ? { modelValue: true, title: t('components.casino.Poker.raise'), size: 'sm' } : { class: 'mt-auto flex flex-col gap-2 rounded-xl bg-emerald-950/40 p-2' }"
+        @update:model-value="raising = false"
+      >
+        <div class="flex flex-col gap-2">
+          <UiQuantityPicker v-model="raiseTo" :min="legal.minRaiseTo" :max="legal.maxTo" input-id="poker-raise" />
+          <div class="grid grid-cols-3 gap-1.5">
+            <button v-for="q in quickRaises" :key="q.label" type="button" class="quick-btn" @click="raiseTo = q.to">
+              {{ q.label }}
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <UiButton variant="tonal" size="lg" @click="raising = false">
+              {{ t('components.casino.Poker.back') }}
+            </UiButton>
+            <UiButton variant="plain" size="lg" @click="play(raiseTo >= legal.maxTo ? 'allin' : 'raise', raiseTo)">
+              {{ t('components.casino.Poker.raiseTo', { n: short(raiseTo) }) }}
+            </UiButton>
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <UiButton variant="tonal" size="lg" @click="raising = false">
-            {{ t('components.casino.Poker.back') }}
-          </UiButton>
-          <UiButton variant="plain" size="lg" @click="play(raiseTo >= legal.maxTo ? 'allin' : 'raise', raiseTo)">
-            {{ t('components.casino.Poker.raiseTo', { n: raiseTo }) }}
-          </UiButton>
-        </div>
-      </div>
-      <p v-else-if="!s.between && !over" class="text-center text-xs text-amber-100">
+      </component>
+      <p v-else-if="!s.between && !over" class="mt-auto text-center text-xs text-amber-100">
         {{ t('components.casino.Poker.waiting', { who: seatName(s.turn) }) }}
       </p>
 
       <!-- Fin de main -->
-      <div v-if="s.between && s.result && !over" class="result flex flex-col gap-2">
+      <div v-if="s.between && s.result && !over" class="result mt-auto flex flex-col gap-2">
         <h3 class="text-center text-base font-bold" :class="s.result.net[0] > 0 ? 'text-amber-200' : s.result.net[0] < 0 ? 'text-red-200' : ''">
-          {{ s.result.net[0] > 0 ? t('components.casino.Poker.handWon', { n: s.result.net[0] }) : s.result.net[0] < 0 ? t('components.casino.Poker.handLost', { n: -s.result.net[0] }) : t('components.casino.Poker.handEven') }}
+          {{ s.result.net[0] > 0 ? t('components.casino.Poker.handWon', { n: short(s.result.net[0]) }) : s.result.net[0] < 0 ? t('components.casino.Poker.handLost', { n: short(-s.result.net[0]) }) : t('components.casino.Poker.handEven') }}
         </h3>
         <ul v-if="rows.length" class="flex flex-col gap-1">
           <li v-for="r in rows" :key="r.player" class="flex items-center gap-2 text-xs">
             <span class="w-24 shrink-0 truncate font-semibold">{{ seatName(r.player) }}</span>
             <span class="flex gap-0.5"><CasinoFaceCard v-for="c in s.hole[r.player]" :key="c" :card="c" style="--fw: 1.7rem" :glow="r.won > 0" /></span>
             <span class="min-w-0 flex-1 truncate">{{ t(`components.casino.Poker.cat.${r.category}`) }}</span>
-            <b v-if="r.won > 0" class="text-amber-200">+{{ r.won }}</b>
+            <b v-if="r.won > 0" class="text-amber-200">+{{ short(r.won) }}</b>
           </li>
         </ul>
         <p v-else class="text-center text-xs">
@@ -495,12 +519,12 @@ const quickRaises = computed(() => {
       </div>
 
       <!-- Fin de partie -->
-      <div v-if="over" class="result flex flex-col gap-2">
+      <div v-if="over" class="result mt-auto flex flex-col gap-2">
         <h3 class="text-center text-lg font-bold">
           {{ t(`components.casino.Poker.over.${over}`) }}
         </h3>
         <p class="text-center text-sm">
-          {{ t('components.casino.Poker.overBack', { n: s.stacks[0], buyIn: s.buyIn }) }}
+          {{ t('components.casino.Poker.overBack', { n: short(s.stacks[0]), buyIn: short(s.buyIn) }) }}
         </p>
         <div class="grid grid-cols-2 gap-2">
           <UiButton variant="tonal" size="lg" @click="casino.pokerLeave()">
@@ -541,7 +565,7 @@ const quickRaises = computed(() => {
 
     <UiModal v-model="leaving" :title="t('components.casino.Poker.leaveTitle')" size="sm">
       <p class="text-sm">
-        {{ t('components.casino.Poker.leaveText', { n: s?.stacks[0] ?? 0 }) }}
+        {{ t('components.casino.Poker.leaveText', { n: exact(s?.stacks[0] ?? 0) }) }}
       </p>
       <template #footer>
         <div class="grid grid-cols-2 gap-2">
@@ -574,10 +598,16 @@ const quickRaises = computed(() => {
   font-weight: 800;
   color: #ffe27a;
 }
+.board-card {
+  --fw: 2.3rem;
+}
+.my-card {
+  --fw: 3.6rem;
+}
 .slot-empty {
   display: block;
-  width: 2.5rem;
-  height: 3.5rem;
+  width: 2.3rem;
+  height: 3.22rem;
   border: 2px dashed #ffffff33;
   border-radius: 0.4rem;
 }
@@ -734,5 +764,84 @@ const quickRaises = computed(() => {
 .result {
   border-top: 1px solid #ffffff33;
   padding-top: 0.5rem;
+}
+/* Grand écran : table de hauteur stable et cartes plus lisibles. */
+@media (min-width: 1024px) and (min-height: 860px) {
+  .table-live {
+    min-height: 36rem;
+  }
+  .board-card {
+    --fw: 3.4rem;
+  }
+  .my-card {
+    --fw: 4.6rem;
+  }
+  .slot-empty {
+    width: 3.4rem;
+    height: 4.76rem;
+  }
+}
+.quick-btn {
+  min-height: 2.75rem;
+  border: 2px solid #d4a017;
+  border-radius: 0.5rem;
+  background: #0b4a31;
+  color: #fff;
+  font-weight: 700;
+}
+/* Petits téléphones : la main entière tient à l'écran. */
+@media (max-width: 639px) and (max-height: 800px), (max-height: 700px) {
+  .felt {
+    gap: 0.3rem;
+    padding: 0.35rem;
+    --ring: 2.7rem;
+  }
+  .setup {
+    gap: 0.45rem;
+    padding: 0.6rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .felt :deep(.speech .face) {
+    height: 2rem;
+    width: 2rem;
+  }
+  .felt :deep(.speech .text-sm) {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .mini-btn {
+    min-height: 1.9rem;
+  }
+  .board {
+    padding: 0.2rem;
+  }
+  .board-card {
+    --fw: 2rem;
+  }
+  .slot-empty {
+    width: 2rem;
+    height: 2.8rem;
+  }
+  .my-card {
+    --fw: 2.7rem;
+  }
+  .act-btn {
+    min-height: 2.4rem;
+  }
+  /* Main finie : l'abattage prend la place de la réplique et de mes cartes (elles y figurent). */
+  .ended :deep(.speech),
+  .ended .mine {
+    display: none;
+  }
+  .result {
+    gap: 0.25rem;
+    padding-top: 0.25rem;
+  }
+  .result h3 {
+    font-size: 0.9rem;
+  }
 }
 </style>

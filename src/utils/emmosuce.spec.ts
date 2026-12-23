@@ -1,7 +1,9 @@
 import type { Item } from '~/type/item'
 import { describe, expect, it } from 'vitest'
 import { emmosuceSpecials } from '~/data/emmosuceSpecials'
-import { buildShelf, buildWanted, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
+import { allItems } from '~/data/items'
+import { lootFamilies } from '~/utils/lootFloor'
+import { buildShelf, buildWanted, buyPoints, dailyMultiplier, DONATION_RATE, donationGroup, donationPoints, EMM_DISCOUNTS, EMM_MAX_EVOLUTION, hourKey, HOURLY_CAP, isTradable, itemRarity, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, uselessReason } from './emmosuce'
 
 const items: Item[] = [
   {
@@ -65,6 +67,19 @@ describe('emmosuce', () => {
       expect(shelf.every(s => pricey.some(i => i.id === s.itemId))).toBe(true)
     }
     expect(buildShelf(1, 2, [])).toEqual([])
+  })
+
+  it('l\'étal ne répète aucun objet et limite les objets d\'évolution, même avec les hyper paliers', () => {
+    const floors = Object.fromEntries(Object.keys(lootFamilies).map(f => [f, 2]))
+    const late = tierCatalog(allItems.filter(isTradable), floors)
+    const early = tierCatalog(allItems.filter(isTradable), {})
+    for (const catalog of [early, late]) {
+      for (let h = 0; h < 500; h++) {
+        const ids = buildShelf(h, 4, catalog).map(s => s.itemId)
+        expect(new Set(ids).size).toBe(8)
+        expect(ids.filter(id => allItems.find(i => i.id === id)?.type === 'evolution').length).toBeLessThanOrEqual(EMM_MAX_EVOLUTION)
+      }
+    }
   })
 
   it('la remise reste dans la fourchette du niveau et sous 60 %', () => {
@@ -346,5 +361,38 @@ describe('arrivages', () => {
     expect(Object.values(pack).reduce((a, b) => a + b, 0)).toBe(20)
     expect(pack['oeuf-psy']).toBe(2)
     expect(Object.keys(rollEggPack(3, 0))).not.toContain('oeuf-psy')
+  })
+})
+
+describe('points à l\'achat', () => {
+  it('rapporte le tiers d\'un don et garde le reste', () => {
+    expect(buyPoints(1, 0, 40)).toEqual({ points: 0, thirds: 1 })
+    expect(buyPoints(1, 2, 40)).toEqual({ points: 1, thirds: 0 })
+    expect(buyPoints(12, 0, 40)).toEqual({ points: 4, thirds: 0 })
+  })
+  it('respecte le plafond horaire', () => {
+    expect(buyPoints(300, 0, 5).points).toBe(5)
+    expect(buyPoints(300, 0, -3).points).toBe(0)
+  })
+  it('déduit du don les points déjà touchés à l\'achat', () => {
+    const item = allItems.find(i => i.id === 'super-potion')!
+    const state = {
+      hour: 0,
+      hourPoints: 0,
+      day: 0,
+      counts: {},
+      wantedWindow: 0,
+      wantedClaimed: [],
+    }
+    const plain = quoteDonation([
+      { item, qty: 3 },
+    ], state, [], 1).points
+    const bought = quoteDonation([
+      { item, qty: 3 },
+    ], {
+      ...state,
+      credit: { 'super-potion': 1 },
+    }, [], 1).points
+    expect(bought).toBe(plain - 1)
   })
 })

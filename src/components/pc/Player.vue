@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import type { MusicTrack } from '~/data/musicCatalog'
+import { getMusicArts } from '~/data/musicArt'
 import { getMusicAlbum, getMusicArtist, getMusicTrack, musicAlbums, musicArtists, musicTracks } from '~/data/musicCatalog'
 import { MAX_PLAYLISTS } from '~/stores/musicLibrary'
+import { resolvePlaylistCover } from '~/utils/playlistCover'
 
 /**
  * Splotireichy: the music player of the cybercafé PCs, a parody of the big
- * green music apps. Three entries (Accueil, Rechercher, Bibliothèque), pages
- * for an artist, an album or a playlist, and a play bar at the bottom. A
+ * green music apps. Four entries (Accueil, Artistes, Albums, Bibliothèque), a
+ * search bar always at hand, pages for an artist, an album or a playlist, and
+ * a play bar at the bottom. A
  * locked music shows as "???" with a line saying how to unlock it. The music
  * goes on when the window closes: the taskbar of the PC then holds the
  * controls (see `Screen.vue`).
@@ -18,8 +21,8 @@ const audio = useAudioStore()
 const sfx = usePcSfx()
 const subscription = useSplotireichyStore()
 
-type Tab = 'home' | 'search' | 'library'
-type LibraryView = 'playlists' | 'artists' | 'albums' | 'history'
+type Tab = 'home' | 'artists' | 'albums' | 'library'
+type LibraryView = 'playlists' | 'history'
 interface Page { type: 'artist' | 'album' | 'playlist', id: string }
 type SheetState
   = | { kind: 'track', id: string, from?: string }
@@ -38,10 +41,20 @@ const sheet = ref<SheetState | null>(null)
 const showProfile = ref(false)
 const query = ref('')
 const nameInput = ref('')
+/** Playlist whose picture is being chosen, `new` for the one being created. */
+const picking = ref<string | null>(null)
+const newCover = ref<string | null>(null)
 const notice = ref('')
 const scroller = ref<HTMLElement | null>(null)
 let noticeTimer: ReturnType<typeof setTimeout> | undefined
 
+/** Secret artists (and their albums and musics) stay out until they are unlocked. */
+const hidden = computed(() => new Set(musicArtists
+  .filter(ar => ar.secret && !musicTracks.some(tr => tr.artist === ar.id && library.isUnlocked(tr.id)))
+  .map(ar => ar.id)))
+const artistList = computed(() => musicArtists.filter(ar => !hidden.value.has(ar.id)))
+const albumList = computed(() => musicAlbums.filter(al => !hidden.value.has(al.artist)))
+const total = computed(() => musicTracks.filter(tr => !hidden.value.has(tr.artist)).length)
 const ready = computed(() => musicTracks.filter(tr => library.isUnlocked(tr.id)).length)
 
 function say(text: string) {
@@ -56,6 +69,7 @@ function go(next: Tab) {
   sfx.play('pcClick')
   tab.value = next
   stack.value = []
+  query.value = ''
   scroller.value?.scrollTo?.({ top: 0 })
 }
 
@@ -95,18 +109,108 @@ function normalize(s: string) {
   return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 }
 
-const needle = computed(() => normalize(query.value))
-const found = computed(() => {
-  const n = needle.value
-  if (!n)
-    return null
-  return {
-    tracks: musicTracks.filter(x => library.isUnlocked(x.id) && normalize(x.title).includes(n)),
-    artists: musicArtists.filter(x => normalize(x.name).includes(n)),
-    albums: musicAlbums.filter(x => normalize(x.name).includes(n)),
-  }
+const words = computed(() => normalize(query.value).split(/\s+/).filter(Boolean))
+const searching = computed(() => words.value.length > 0)
+/** Every word typed is somewhere in the texts, whatever the order. */
+function matches(...texts: string[]) {
+  const all = normalize(texts.join(' '))
+  return words.value.every(word => all.includes(word))
+}
+/** Titles of locked musics stay secret: the search never reads them. */
+const titlesOf = (ids: readonly string[]) => tracksOf(ids).filter(x => library.isUnlocked(x.id)).map(x => x.title)
+
+const shownArtists = computed(() => artistList.value.filter(ar => matches(
+  ar.name,
+  ...ar.albums.map(albumName),
+  ...titlesOf(artistTracks(ar.id).map(x => x.id)),
+)))
+const shownAlbums = computed(() => albumList.value.filter(al => matches(al.name, artistName(al.artist), ...titlesOf(al.tracks))))
+const shownTracks = computed(() => searching.value
+  ? musicTracks.filter(x => library.isUnlocked(x.id) && matches(x.title, artistName(x.artist), albumName(x.album)))
+  : [])
+/** Which entry lists what is typed: the artists, the albums or everything. */
+const results = computed(() => tab.value === 'artists' || tab.value === 'albums'
+  ? tab.value
+  : 'all')
+const foundNothing = computed(() => {
+  const artists = results.value !== 'albums' && shownArtists.value.length
+  const albums = results.value !== 'artists' && shownAlbums.value.length
+  const tracks = results.value === 'all' && shownTracks.value.length
+  return !artists && !albums && !tracks
 })
-const foundNothing = computed(() => !!found.value && !found.value.tracks.length && !found.value.artists.length && !found.value.albums.length)
+const searchLabel = computed(() => t(`components.pc.Player.search.${results.value}`))
+
+/** Typing closes the page on top, so the results show. */
+function onSearch() {
+  stack.value = []
+  scroller.value?.scrollTo?.({ top: 0 })
+}
+
+function clearSearch() {
+  query.value = ''
+}
+
+/* ---------- Covers ---------- */
+
+/** Pictures of a list: those of the unlocked musics, else greyed ones. */
+function cover(ids: readonly string[]) {
+  const open = ids.filter(id => library.isUnlocked(id))
+  return {
+    arts: getMusicArts(open.length ? open : ids),
+    muted: ids.length > 0 && !open.length,
+  }
+}
+/** An artist has one face, an album or a playlist a mosaic. */
+function artistCover(id: string) {
+  const { arts, muted } = cover(artistTracks(id).map(x => x.id))
+  return {
+    arts: arts.slice(0, 1),
+    muted,
+  }
+}
+const albumCover = (id: string) => cover(getMusicAlbum(id)?.tracks ?? [])
+/** The picture chosen for a playlist, else the mosaic of its musics. */
+function playlistCover(id: string) {
+  const list = playlistOf(id)
+  const art = resolvePlaylistCover(list?.cover)
+  return art
+    ? {
+        arts: [art],
+        muted: false,
+      }
+    : cover(list?.tracks ?? [])
+}
+
+const pickedCover = computed(() => picking.value === 'new'
+  ? newCover.value ?? undefined
+  : playlistOf(picking.value ?? '')?.cover)
+function choosePicture(target: string) {
+  sfx.play('pcClick')
+  if (target !== 'new')
+    sheet.value = null
+  picking.value = target
+}
+function pickCover(picture: string | null) {
+  sfx.play('gTap')
+  if (picking.value === 'new')
+    newCover.value = picture
+  else if (picking.value)
+    library.setPlaylistCover(picking.value, picture)
+  picking.value = null
+}
+const newCoverArts = computed(() => {
+  const art = resolvePlaylistCover(newCover.value ?? undefined)
+  return art
+    ? [art]
+    : []
+})
+const trackCover = (id: string) => cover([id])
+function countOf(ids: readonly string[]) {
+  return t('components.pc.Player.count', {
+    n: unlockedIn(ids),
+    total: ids.length,
+  })
+}
 
 const recent = computed(() => {
   const seen = new Set<string>()
@@ -134,6 +238,9 @@ function playFrom(ids: readonly string[], id: string, from: string) {
   if (!library.isUnlocked(id))
     return
   sfx.play('pcClick')
+  // Morceau lancé depuis les résultats de recherche (quête d'Ondéjeune).
+  if (searching.value)
+    notifyAchievement({ type: 'tally', key: 'splotsearch' })
   if (isCurrent(id) && player.source === from)
     player.toggle()
   else
@@ -191,6 +298,7 @@ function openNew(trackId?: string) {
     return
   }
   nameInput.value = t('components.pc.Player.defaultName', { n: library.playlists.length + 1 })
+  newCover.value = null
   sheet.value = { kind: 'new', trackId }
 }
 
@@ -202,6 +310,7 @@ function createPlaylist() {
   if (!list)
     return
   sfx.play('pcOpen')
+  library.setPlaylistCover(list.id, newCover.value)
   sheet.value = null
   if (trackId) {
     library.addToPlaylist(list.id, trackId)
@@ -352,9 +461,20 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         <span class="i-carbon:user-avatar-filled h-5 w-5" aria-hidden="true" />
       </button>
       <p v-tooltip="t('components.pc.Player.unlockedTitle')" class="m-0 shrink-0 text-xs text-[#9aa39d] tabular-nums">
-        {{ t('components.pc.Player.unlocked', { n: ready, total: musicTracks.length }) }}
+        {{ t('components.pc.Player.unlocked', { n: ready, total }) }}
       </p>
     </header>
+
+    <!-- Search, always at hand -->
+    <div class="px-3 pb-2">
+      <label class="flex items-center gap-2 rounded-full bg-[#232724] px-3 focus-within:outline-2 focus-within:outline-[#2be06a]">
+        <span class="i-carbon:search h-5 w-5 shrink-0 text-[#9aa39d]" aria-hidden="true" />
+        <input v-model="query" type="search" class="search min-h-10 min-w-0 flex-1 bg-transparent text-sm text-[#f3f6f4] outline-none placeholder:text-[#9aa39d]" :placeholder="searchLabel" :aria-label="searchLabel" @input="onSearch" @keydown.esc.stop="clearSearch">
+        <button v-if="query" type="button" class="h-8 w-8 flex shrink-0 items-center justify-center rounded-full text-[#9aa39d] hover:text-white focus-visible:outline-2 focus-visible:outline-[#2be06a]" :aria-label="t('components.pc.Player.search.clear')" @click="clearSearch">
+          <span class="i-carbon:close h-5 w-5" aria-hidden="true" />
+        </button>
+      </label>
+    </div>
 
     <!-- Content -->
     <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
@@ -362,7 +482,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
       <template v-if="page">
         <template v-if="page.type === 'artist'">
           <section class="flex items-center gap-3 pb-3 pt-1">
-            <PcPlayerCover :seed="page.id" icon="i-mdi:account-music" :size="88" round />
+            <PcPlayerCover :seed="page.id" icon="i-mdi:account-music" v-bind="artistCover(page.id)" :size="112" round />
             <div class="min-w-0">
               <p class="m-0 text-xs text-[#9aa39d] uppercase">
                 {{ t('components.pc.Player.kind.artist') }}
@@ -408,7 +528,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
         <template v-else-if="page.type === 'album'">
           <section class="flex items-center gap-3 pb-3 pt-1">
-            <PcPlayerCover :seed="page.id" icon="i-mdi:album" :size="88" />
+            <PcPlayerCover :seed="page.id" icon="i-mdi:album" v-bind="albumCover(page.id)" :size="112" />
             <div class="min-w-0">
               <p class="m-0 text-xs text-[#9aa39d] uppercase">
                 {{ t('components.pc.Player.kind.album') }}
@@ -451,7 +571,12 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
         <template v-else-if="playlistOf(page.id)">
           <section class="flex items-center gap-3 pb-3 pt-1">
-            <PcPlayerCover :seed="page.id" icon="i-mdi:playlist-music" :size="88" />
+            <button type="button" class="relative shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-[#2be06a]" :aria-label="t('components.pc.Player.changeCover')" @click="choosePicture(page!.id)">
+              <PcPlayerCover :seed="page.id" icon="i-mdi:playlist-music" v-bind="playlistCover(page.id)" :size="112" />
+              <span class="absolute bottom-1 right-1 h-8 w-8 flex items-center justify-center rounded-full bg-black/75 text-white">
+                <span class="i-carbon:edit h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
             <div class="min-w-0">
               <p class="m-0 text-xs text-[#9aa39d] uppercase">
                 {{ t('components.pc.Player.kind.playlist') }}
@@ -483,7 +608,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
             <p class="m-0 text-xs text-[#9aa39d]">
               {{ t('components.pc.Player.emptyPlaylist') }}
             </p>
-            <button type="button" class="rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-bold hover:scale-105" @click="go('search')">
+            <button type="button" class="rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-bold hover:scale-105" @click="go('artists')">
               {{ t('components.pc.Player.findTracks') }}
             </button>
           </div>
@@ -506,6 +631,84 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         </template>
       </template>
 
+      <!-- Search results -->
+      <template v-else-if="searching">
+        <div v-if="foundNothing" class="p-3 text-center text-sm text-[#9aa39d]" role="status">
+          <p class="m-0">
+            {{ t('components.pc.Player.search.none', { q: query }) }}
+          </p>
+          <p class="m-0 mt-1 text-xs">
+            {{ t('components.pc.Player.search.secret') }}
+          </p>
+        </div>
+        <template v-if="results !== 'albums' && shownArtists.length">
+          <h2 class="m-0 pb-2 pt-1 text-base font-bold">
+            {{ t('components.pc.Player.views.artists') }}
+          </h2>
+          <ul class="grid-cards m-0 mb-4 list-none p-0">
+            <li v-for="ar in shownArtists" :key="ar.id">
+              <PcPlayerCard :seed="ar.id" icon="i-mdi:account-music" v-bind="artistCover(ar.id)" :title="ar.name" :subtitle="countOf(artistTracks(ar.id).map(x => x.id))" round @click="open('artist', ar.id)" />
+            </li>
+          </ul>
+        </template>
+        <template v-if="results !== 'artists' && shownAlbums.length">
+          <h2 class="m-0 pb-2 pt-1 text-base font-bold">
+            {{ t('components.pc.Player.views.albums') }}
+          </h2>
+          <ul class="grid-cards m-0 mb-4 list-none p-0">
+            <li v-for="al in shownAlbums" :key="al.id">
+              <PcPlayerCard :seed="al.id" icon="i-mdi:album" v-bind="albumCover(al.id)" :title="al.name" :subtitle="artistName(al.artist)" @click="open('album', al.id)" />
+            </li>
+          </ul>
+        </template>
+        <template v-if="results === 'all' && shownTracks.length">
+          <h2 class="m-0 pb-1 pt-1 text-base font-bold">
+            {{ t('components.pc.Player.views.titles') }}
+          </h2>
+          <ul class="m-0 list-none p-0">
+            <PcPlayerTrackRow
+              v-for="(tr, i) in shownTracks"
+              :key="tr.id"
+              :track="tr"
+              :index="i + 1"
+              :unlocked="true"
+              :playing="isPlaying(tr.id)"
+              :current="isCurrent(tr.id)"
+              :subtitle="`${artistName(tr.artist)} · ${albumName(tr.album)}`"
+              @play="playFrom(shownTracks.map(x => x.id), tr.id, t('components.pc.Player.nav.search'))"
+              @add="openPicker(tr.id)"
+              @more="sheet = { kind: 'track', id: tr.id }"
+            />
+          </ul>
+        </template>
+      </template>
+
+      <!-- All the artists -->
+      <template v-else-if="tab === 'artists'">
+        <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
+          {{ t('components.pc.Player.views.artists') }}
+          <span class="text-sm text-[#9aa39d] font-semibold">{{ artistList.length }}</span>
+        </h1>
+        <ul class="grid-cards m-0 list-none p-0">
+          <li v-for="ar in artistList" :key="ar.id">
+            <PcPlayerCard :seed="ar.id" icon="i-mdi:account-music" v-bind="artistCover(ar.id)" :title="ar.name" :subtitle="countOf(artistTracks(ar.id).map(x => x.id))" round @click="open('artist', ar.id)" />
+          </li>
+        </ul>
+      </template>
+
+      <!-- All the albums -->
+      <template v-else-if="tab === 'albums'">
+        <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
+          {{ t('components.pc.Player.views.albums') }}
+          <span class="text-sm text-[#9aa39d] font-semibold">{{ albumList.length }}</span>
+        </h1>
+        <ul class="grid-cards m-0 list-none p-0">
+          <li v-for="al in albumList" :key="al.id">
+            <PcPlayerCard :seed="al.id" icon="i-mdi:album" v-bind="albumCover(al.id)" :title="al.name" :subtitle="artistName(al.artist)" :meta="countOf(al.tracks)" @click="open('album', al.id)" />
+          </li>
+        </ul>
+      </template>
+
       <!-- Accueil -->
       <template v-else-if="tab === 'home'">
         <h1 class="m-0 pb-3 pt-1 text-xl font-extrabold">
@@ -524,11 +727,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         </p>
         <ul v-else class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
           <li v-for="tr in recent" :key="tr.id" class="w-28 shrink-0">
-            <button type="button" class="w-full flex flex-col gap-1 rounded-lg bg-[#181b19] p-2 text-left hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="playFrom(recent.map(x => x.id), tr.id, t('components.pc.Player.home.recent'))">
-              <PcPlayerCover :seed="tr.album" :icon="isPlaying(tr.id) ? 'i-carbon:pause-filled' : 'i-mdi:album'" :size="96" />
-              <span class="truncate text-sm font-semibold" :class="isCurrent(tr.id) ? 'text-[#2be06a]' : ''">{{ tr.title }}</span>
-              <span class="truncate text-xs text-[#9aa39d]">{{ artistName(tr.artist) }}</span>
-            </button>
+            <PcPlayerCard :seed="tr.album" icon="i-mdi:album" v-bind="trackCover(tr.id)" :title="tr.title" :subtitle="artistName(tr.artist)" :current="isCurrent(tr.id)" :badge="isPlaying(tr.id) ? 'i-carbon:pause-filled' : undefined" @click="playFrom(recent.map(x => x.id), tr.id, t('components.pc.Player.home.recent'))" />
           </li>
         </ul>
 
@@ -538,25 +737,36 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
           </h2>
           <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
             <li v-for="p in library.playlists" :key="p.id" class="w-28 shrink-0">
-              <button type="button" class="w-full flex flex-col gap-1 rounded-lg bg-[#181b19] p-2 text-left hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('playlist', p.id)">
-                <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="96" />
-                <span class="truncate text-sm font-semibold">{{ p.name }}</span>
-                <span class="truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length) }}</span>
-              </button>
+              <PcPlayerCard :seed="p.id" icon="i-mdi:playlist-music" v-bind="playlistCover(p.id)" :title="p.name" :subtitle="t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length)" @click="open('playlist', p.id)" />
             </li>
           </ul>
         </template>
 
-        <h2 class="m-0 pb-2 text-base font-bold">
-          {{ t('components.pc.Player.home.artists') }}
-        </h2>
+        <div class="flex items-baseline justify-between gap-2 pb-2">
+          <h2 class="m-0 text-base font-bold">
+            {{ t('components.pc.Player.home.artists') }}
+          </h2>
+          <button type="button" class="see-all" @click="go('artists')">
+            {{ t('components.pc.Player.home.allArtists') }}
+          </button>
+        </div>
         <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
-          <li v-for="ar in musicArtists" :key="ar.id" class="w-28 shrink-0">
-            <button type="button" class="w-full flex flex-col items-center gap-1 rounded-lg bg-[#181b19] p-2 text-center hover:bg-[#232724] focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
-              <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="96" round />
-              <span class="w-full truncate text-sm font-semibold">{{ ar.name }}</span>
-              <span class="text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.artist') }}</span>
-            </button>
+          <li v-for="ar in artistList" :key="ar.id" class="w-28 shrink-0">
+            <PcPlayerCard :seed="ar.id" icon="i-mdi:account-music" v-bind="artistCover(ar.id)" :title="ar.name" round @click="open('artist', ar.id)" />
+          </li>
+        </ul>
+
+        <div class="flex items-baseline justify-between gap-2 pb-2">
+          <h2 class="m-0 text-base font-bold">
+            {{ t('components.pc.Player.views.albums') }}
+          </h2>
+          <button type="button" class="see-all" @click="go('albums')">
+            {{ t('components.pc.Player.home.allAlbums') }}
+          </button>
+        </div>
+        <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0 pb-1">
+          <li v-for="al in albumList" :key="al.id" class="w-28 shrink-0">
+            <PcPlayerCard :seed="al.id" icon="i-mdi:album" v-bind="albumCover(al.id)" :title="al.name" :subtitle="artistName(al.artist)" @click="open('album', al.id)" />
           </li>
         </ul>
 
@@ -573,85 +783,6 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         </p>
       </template>
 
-      <!-- Rechercher -->
-      <template v-else-if="tab === 'search'">
-        <div class="sticky top-0 z-10 bg-[#0e100f] pb-2 pt-1">
-          <label class="flex items-center gap-2 rounded-full bg-[#232724] px-3">
-            <span class="i-carbon:search h-5 w-5 text-[#9aa39d]" aria-hidden="true" />
-            <input v-model="query" type="search" class="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-[#f3f6f4] outline-none placeholder:text-[#9aa39d]" :placeholder="t('components.pc.Player.search.placeholder')" :aria-label="t('components.pc.Player.search.placeholder')">
-          </label>
-        </div>
-
-        <template v-if="!found">
-          <h2 class="m-0 pb-2 pt-1 text-base font-bold">
-            {{ t('components.pc.Player.search.browse') }}
-          </h2>
-          <ul class="grid grid-cols-2 m-0 list-none gap-2 p-0">
-            <li v-for="ar in musicArtists" :key="ar.id">
-              <button type="button" class="relative h-20 w-full overflow-hidden rounded-lg p-2 text-left text-sm font-bold focus-visible:outline-2 focus-visible:outline-white" :style="{ background: `hsl(${(ar.name.length * 47) % 360} 34% 30%)` }" @click="open('artist', ar.id)">
-                <span class="line-clamp-2">{{ ar.name }}</span>
-              </button>
-            </li>
-          </ul>
-        </template>
-
-        <p v-else-if="foundNothing" class="m-0 p-3 text-center text-sm text-[#9aa39d]">
-          {{ t('components.pc.Player.search.none', { q: query }) }}
-        </p>
-
-        <template v-else>
-          <template v-if="found.artists.length">
-            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
-              {{ t('components.pc.Player.views.artists') }}
-            </h2>
-            <ul class="m-0 list-none p-0">
-              <li v-for="ar in found.artists" :key="ar.id">
-                <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
-                  <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="44" round />
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ ar.name }}</span>
-                </button>
-              </li>
-            </ul>
-          </template>
-          <template v-if="found.albums.length">
-            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
-              {{ t('components.pc.Player.views.albums') }}
-            </h2>
-            <ul class="m-0 list-none p-0">
-              <li v-for="al in found.albums" :key="al.id">
-                <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('album', al.id)">
-                  <PcPlayerCover :seed="al.id" icon="i-mdi:album" :size="44" />
-                  <span class="min-w-0 flex-1">
-                    <span class="block truncate text-sm font-semibold">{{ al.name }}</span>
-                    <span class="block truncate text-xs text-[#9aa39d]">{{ artistName(al.artist) }}</span>
-                  </span>
-                </button>
-              </li>
-            </ul>
-          </template>
-          <template v-if="found.tracks.length">
-            <h2 class="m-0 pb-1 pt-2 text-base font-bold">
-              {{ t('components.pc.Player.views.titles') }}
-            </h2>
-            <ul class="m-0 list-none p-0">
-              <PcPlayerTrackRow
-                v-for="(tr, i) in found.tracks"
-                :key="tr.id"
-                :track="tr"
-                :index="i + 1"
-                :unlocked="true"
-                :playing="isPlaying(tr.id)"
-                :current="isCurrent(tr.id)"
-                :subtitle="`${artistName(tr.artist)} · ${albumName(tr.album)}`"
-                @play="playFrom(found!.tracks.map(x => x.id), tr.id, t('components.pc.Player.nav.search'))"
-                @add="openPicker(tr.id)"
-                @more="sheet = { kind: 'track', id: tr.id }"
-              />
-            </ul>
-          </template>
-        </template>
-      </template>
-
       <!-- Bibliothèque -->
       <template v-else>
         <h1 class="m-0 pb-2 pt-1 text-xl font-extrabold">
@@ -659,7 +790,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
         </h1>
         <div class="mb-3 flex flex-wrap gap-2" role="group">
           <button
-            v-for="id in (['playlists', 'artists', 'albums', 'history'] as const)"
+            v-for="id in (['playlists', 'history'] as const)"
             :key="id"
             type="button"
             class="rounded-full px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[#2be06a]"
@@ -693,7 +824,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
           <ul class="m-0 list-none p-0">
             <li v-for="p in library.playlists" :key="p.id">
               <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('playlist', p.id)">
-                <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" :size="48" />
+                <PcPlayerCover :seed="p.id" icon="i-mdi:playlist-music" v-bind="playlistCover(p.id)" :size="48" />
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold">{{ p.name }}</span>
                   <span class="block truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.playlist') }} · {{ t('components.pc.Player.tracks', { n: p.tracks.length }, p.tracks.length) }}</span>
@@ -702,30 +833,6 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
             </li>
           </ul>
         </template>
-
-        <ul v-else-if="libraryView === 'artists'" class="m-0 list-none p-0">
-          <li v-for="ar in musicArtists" :key="ar.id">
-            <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('artist', ar.id)">
-              <PcPlayerCover :seed="ar.id" icon="i-mdi:account-music" :size="48" round />
-              <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold">{{ ar.name }}</span>
-                <span class="block truncate text-xs text-[#9aa39d]">{{ t('components.pc.Player.kind.artist') }} · {{ t('components.pc.Player.count', { n: unlockedIn(artistTracks(ar.id).map(x => x.id)), total: artistTracks(ar.id).length }) }}</span>
-              </span>
-            </button>
-          </li>
-        </ul>
-
-        <ul v-else-if="libraryView === 'albums'" class="m-0 list-none p-0">
-          <li v-for="al in musicAlbums" :key="al.id">
-            <button type="button" class="w-full flex items-center gap-3 rounded-md p-1.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="open('album', al.id)">
-              <PcPlayerCover :seed="al.id" icon="i-mdi:album" :size="48" />
-              <span class="min-w-0 flex-1">
-                <span class="block truncate text-sm font-semibold">{{ al.name }}</span>
-                <span class="block truncate text-xs text-[#9aa39d]">{{ artistName(al.artist) }} · {{ t('components.pc.Player.count', { n: unlockedIn(al.tracks), total: al.tracks.length }) }}</span>
-              </span>
-            </button>
-          </li>
-        </ul>
 
         <template v-else>
           <div v-if="!historyList.length" class="flex flex-col items-center gap-2 rounded-xl bg-[#181b19] p-5 text-center">
@@ -763,7 +870,7 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
     <!-- Play bar -->
     <footer class="border-t border-white/10 bg-[#181b19] px-3 pb-1 pt-2">
       <div class="flex items-center gap-2">
-        <PcPlayerCover v-if="player.current" :seed="player.current.album" icon="i-mdi:album" :size="36" />
+        <PcPlayerCover v-if="player.current" :seed="player.current.album" icon="i-mdi:album" v-bind="trackCover(player.current.id)" :size="44" />
         <div class="min-w-0 flex-1 leading-tight">
           <template v-if="player.current">
             <p class="m-0 truncate text-sm font-bold">
@@ -840,7 +947,8 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
       <button
         v-for="item in ([
           { id: 'home', icon: 'i-carbon:home' },
-          { id: 'search', icon: 'i-carbon:search' },
+          { id: 'artists', icon: 'i-mdi:account-music' },
+          { id: 'albums', icon: 'i-mdi:album' },
           { id: 'library', icon: 'i-carbon:book' },
         ] as const)"
         :key="item.id"
@@ -858,6 +966,8 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
     <p v-if="notice" class="pointer-events-none absolute bottom-40 left-1/2 z-40 m-0 max-w-[90%] w-max rounded-full bg-[#f3f6f4] px-4 py-2 text-sm text-[#0e100f] font-semibold -translate-x-1/2" role="status">
       {{ notice }}
     </p>
+
+    <PcPlayerCoverPicker v-if="picking" :current="pickedCover" @pick="pickCover" @close="picking = null" />
 
     <!-- Menus -->
     <PcPlayerSheet v-if="sheet" :title="sheetTitle" @close="sheet = null">
@@ -909,6 +1019,10 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
       <!-- New or renamed playlist -->
       <form v-else-if="sheet.kind === 'new' || sheet.kind === 'rename'" class="flex flex-col gap-3 p-3" @submit.prevent="sheet.kind === 'new' ? createPlaylist() : applyRename()">
+        <button v-if="sheet.kind === 'new'" type="button" class="flex items-center self-start gap-3 rounded-md pr-3 text-left text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#2be06a]" @click="choosePicture('new')">
+          <PcPlayerCover seed="new" icon="i-mdi:image-plus" :arts="newCoverArts" :size="64" />
+          {{ t('components.pc.Player.chooseCover') }}
+        </button>
         <label class="text-xs text-[#9aa39d]" for="sp-name">{{ t('components.pc.Player.playlistName') }}</label>
         <input id="sp-name" v-model="nameInput" maxlength="40" autofocus class="rounded-md bg-[#0e100f] px-3 py-2 text-base text-[#f3f6f4] outline-none focus:ring-2 focus:ring-[#2be06a]" @focus="($event.target as HTMLInputElement).select()">
         <button type="submit" class="rounded-full bg-[#2be06a] px-4 py-2 text-sm text-[#06140b] font-bold hover:bg-[#53eb86] disabled:opacity-40" :disabled="!nameInput.trim()">
@@ -918,6 +1032,9 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 
       <!-- Playlist menu -->
       <template v-else-if="sheet.kind === 'playlist'">
+        <button type="button" class="row" @click="choosePicture(sheet.id)">
+          <span class="i-carbon:image h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.changeCover') }}
+        </button>
         <button type="button" class="row" @click="startRename(sheet.id)">
           <span class="i-carbon:edit h-5 w-5" aria-hidden="true" />{{ t('components.pc.Player.rename') }}
         </button>
@@ -942,6 +1059,27 @@ const ad = computed(() => t(`components.pc.Player.ads.a${(Math.max(player.index,
 </template>
 
 <style scoped>
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 0.5rem;
+}
+.see-all {
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9aa39d;
+}
+.see-all:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.see-all:focus-visible {
+  outline: 2px solid #2be06a;
+}
+.search::-webkit-search-cancel-button {
+  display: none;
+}
 .row {
   display: flex;
   align-items: center;

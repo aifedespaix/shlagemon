@@ -8,6 +8,16 @@ fr:
       text: Je t'emmerde mon petit, pour la peine, je vais te forcer à adopter un de mes Shlagémons.
       responses:
         next: Ho nooon, pas un Shlagémon, ils sentent trop mauvais !
+    light:
+      text: Regarde-les au moins avant de chouiner. Je laisse la lumière allumée, ou je tamise ?
+      responses:
+        next: C'est bon comme ça
+    lightDone:
+      text: Parfait. Si tu changes d'avis, touche le soleil ou la lune tout en haut. Pas moi.
+      textSmall: Parfait. Si tu changes d'avis, ouvre le menu ⋯ tout en haut, puis touche le soleil ou la lune. Pas moi.
+      responses:
+        back: Attends, je veux rechoisir
+        next: Montre tes bestioles
     choice:
       text: Je te laisse choisir le moins pire, tu veux quel Shlagémon ?
     common:
@@ -35,6 +45,16 @@ en:
       text: Screw you kid, I'm going to force you to adopt one of my Shlagemons.
       responses:
         next: Oh nooo, not a Shlagemon, they smell too bad!
+    light:
+      text: At least look at them before whining. Do I leave the lights bright, or dim them?
+      responses:
+        next: This is fine
+    lightDone:
+      text: Great. If you change your mind, tap the sun or moon at the very top. Not me.
+      textSmall: Great. If you change your mind, open the ⋯ menu at the very top, then tap the sun or moon. Not me.
+      responses:
+        back: Wait, let me pick again
+        next: Show me your critters
     choice:
       text: I'll let you choose the least awful one, which Shlagemon do you want?
     common:

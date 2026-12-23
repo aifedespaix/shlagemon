@@ -94,6 +94,14 @@ function quit() {
   panel.showVillage()
 }
 
+/** Bouton « Village » : un badge gagné est pris au passage (la boîte reste dans la file). */
+function leaveArena() {
+  if (arena.result === 'win' && !showDuel.value)
+    collectBadge()
+  else
+    quit()
+}
+
 function startBattle() {
   // Garde-fou : jamais de Shlagémon trop faible face à sa cible, quoi qu'il arrive à la sélection.
   const invalid = arena.selections.some((id, i) => {
@@ -238,26 +246,23 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative h-full w-full flex flex-col overflow-hidden">
+  <LayoutTitledPanel title="" village :show-footer="false" class="relative" @exit="leaveArena">
     <ArenaPotionsPaused />
     <ArenaResultView
       v-if="arena.result !== 'none' && !showDuel"
       @collect="collectBadge"
       @retry="retry"
       @edit="edit"
-      @quit="quit"
     />
     <ArenaHub
       v-else-if="stage === 'hub' && !showDuel"
       @start="stage = 'build'"
-      @quit="quit"
     />
     <ArenaTeamBuilder
       v-else-if="!showDuel"
       @slot="openDex"
       @auto="autoSelect"
       @fight="startBattle"
-      @quit="quit"
     >
       <template #extra>
         <UiButton
@@ -294,5 +299,5 @@ onUnmounted(() => {
         </template>
       </ArenaDuel>
     </div>
-  </div>
+  </LayoutTitledPanel>
 </template>

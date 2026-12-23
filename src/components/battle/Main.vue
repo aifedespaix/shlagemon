@@ -46,7 +46,7 @@ const enemy = ref(null as DexShlagemon | null)
 function createEnemy(): DexShlagemon | null {
   const available = zone.current.shlagemons?.length ? zone.current.shlagemons : allShlagemons
   let pool = available
-  // Fach'Hour : une rencontre d'anomalie sur trois vise le type fâché de l'heure.
+  // Fach'Hour : une rencontre d'anomalie sur trois vise le type de l'heure.
   if (anomaly.active && Math.random() < FACH_HOUR_SPAWN_SHARE) {
     const hour = fachHourType()
     const fached = available.filter(b => b.types.some(ty => ty.id === hour))
@@ -82,7 +82,7 @@ function createEnemy(): DexShlagemon | null {
     applyStats(created)
     applyCurrentStats(created)
   }
-  // Fach'Hour : les sauvages du type fâché sont plus souvent shiny (3 % au lieu de 1 %) et ultra shiny (×2).
+  // Fach'Hour : les sauvages de ce type sont plus souvent shiny (3 % au lieu de 1 %) et ultra shiny (×2).
   const fached = anomaly.active && isFachHour(created)
   if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
     created.isShiny = true

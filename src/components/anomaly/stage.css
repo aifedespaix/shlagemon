@@ -1,0 +1,126 @@
+/* Habillage commun aux scènes de la cinématique de l'anomalie. */
+.anomaly-stage {
+  --ink: #f4f1ea;
+  --paper: #f4f1ea;
+  --night: #0b0a10;
+  --violet: #b83dff;
+  --pink: #ff3d7f;
+  --red: #e1122f;
+  --yellow: #ffd23f;
+  --green: #2fd597;
+  --poster: Impact, 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --beat: 0.625s;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  container-type: size;
+  background: var(--night);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.anomaly-stage.shaking {
+  animation: anomaly-shake 0.45s;
+}
+/* En pause, chaque image reste où elle est. */
+.anomaly-stage.is-paused .anomaly-scene *,
+.anomaly-stage.is-paused .anomaly-scene *::before,
+.anomaly-stage.is-paused .anomaly-scene *::after {
+  animation-play-state: paused !important;
+}
+.anomaly-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqmin;
+  padding: 5cqmin;
+  text-align: center;
+}
+.anomaly-kicker {
+  font: 700 max(12px, 2.4cqmin) var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.anomaly-say {
+  max-width: 34ch;
+  font-size: clamp(16px, 3.8cqmin, 34px);
+  line-height: 1.35;
+}
+.anomaly-heavy {
+  font-family: var(--poster);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+.anomaly-sick img {
+  filter: sepia(0.75) hue-rotate(228deg) saturate(2.6) drop-shadow(0 0 2.5cqmin var(--violet));
+}
+.anomaly-cta {
+  padding: 2.4cqmin 5cqmin;
+  border: 0;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: #111;
+  font-weight: 900;
+  font-size: max(18px, 5cqmin);
+  box-shadow: 1cqmin 1cqmin 0 #000;
+  cursor: pointer;
+}
+.anomaly-cta:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.anomaly-slam {
+  animation: anomaly-slam 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.anomaly-pop {
+  animation: anomaly-pop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes anomaly-slam {
+  from {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes anomaly-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes anomaly-shake {
+  15% {
+    transform: translate(-2cqmin, 1cqmin);
+  }
+  35% {
+    transform: translate(1.8cqmin, -1cqmin);
+  }
+  55% {
+    transform: translate(-1cqmin, 0.6cqmin);
+  }
+  75% {
+    transform: translate(0.6cqmin, -0.4cqmin);
+  }
+}
+/* Mouvement réduit : tout apparaît à sa place, sans éclair ni secousse. */
+.reduce-motion .anomaly-stage,
+.reduce-motion .anomaly-stage * {
+  animation: none !important;
+  transition: none !important;
+}
+.reduce-motion .anomaly-stage [data-motion-only] {
+  display: none !important;
+}
+.reduce-motion .anomaly-stage [data-text]::before,
+.reduce-motion .anomaly-stage [data-text]::after {
+  display: none !important;
+}

@@ -1,0 +1,34 @@
+fr:
+  title: Image de la playlist
+  auto: Automatique
+  autoHint: La mosaïque des titres de la playlist
+  groups:
+    all: Tout
+    drawings: Mes dessins
+    characters: Personnages
+    places: Lieux
+    shlagemons: Shlagémons
+    wallpapers: Fonds d'écran
+  empty:
+    drawings: Dessine dans Paint et ton œuvre apparaîtra ici.
+    characters: Débloque des titres pour avoir leurs personnages.
+    places: Débloque des titres pour avoir leurs lieux.
+    shlagemons: Capture des Shlagémons pour les retrouver ici.
+    wallpapers: Aucun fond d'écran.
+en:
+  title: Playlist picture
+  auto: Automatic
+  autoHint: The mosaic of the playlist tracks
+  groups:
+    all: All
+    drawings: My drawings
+    characters: Characters
+    places: Places
+    shlagemons: Shlagémons
+    wallpapers: Wallpapers
+  empty:
+    drawings: Draw something in Paint and it shows up here.
+    characters: Unlock tracks to get their characters.
+    places: Unlock tracks to get their places.
+    shlagemons: Capture Shlagémons to find them here.
+    wallpapers: No wallpaper.

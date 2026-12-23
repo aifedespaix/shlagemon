@@ -29,6 +29,7 @@ import {
   placeBid,
   playCard,
 } from '~/utils/casino/tarotGame'
+import { formatCompact, formatExact } from '~/utils/formatCompact'
 import { isMotionReduced } from '~/utils/motion'
 
 /**
@@ -46,7 +47,8 @@ const sfx = usePcSfx()
 const { say } = useCasinoLines()
 
 const SYMBOLS: Record<TarotSuit, string> = { h: '♥', d: '♦', s: '♠', c: '♣' }
-const stake = ref<number>(TAROT_STAKES[1])
+// La table en cours garde son enjeu : on rejoue au même montant après être passé au hall.
+const stake = ref<number>(casino.tarot?.stake ?? TAROT_STAKES[1])
 const table = ref<string[]>(drawOpponents(4))
 const rules = ref(false)
 const lastTrickOpen = ref(false)
@@ -72,7 +74,14 @@ onBeforeUnmount(() => {
 
 const s = computed<TarotState | null>(() => casino.tarot)
 const deposit = computed(() => stake.value * TAROT_DEPOSIT_MULT)
-const canStart = computed(() => casino.chips >= deposit.value)
+const minStake = TAROT_STAKES[0]
+const maxStake = computed(() => Math.floor(casino.chips / TAROT_DEPOSIT_MULT))
+const tooSmall = computed(() => stake.value < minStake)
+const canStart = computed(() => !tooSmall.value && casino.chips >= deposit.value)
+const { locale } = useI18n()
+/** Montants engagés : au jeton près. Montants à la table : abrégés pour tenir. */
+const exact = (n: number) => formatExact(n, locale.value)
+const short = (n: number) => formatCompact(n, locale.value)
 const myTurn = computed(() => !!s.value && s.value.turn === 0 && s.value.phase !== 'done')
 const finished = computed(() => s.value?.phase === 'done')
 /** Sortie par la barre du bas du casino : abandon avec confirmation tant qu'une donne est en cours. */
@@ -82,10 +91,13 @@ defineExpose({
     abandoning.value = true
   },
 })
+/** Écran court : « Jouer » passe sur la ligne de consigne, le texte s'efface. */
+const tight = useMediaQuery('(max-width: 639px) and (max-height: 800px), (max-height: 700px)')
 const teamsOpen = ref(false)
 /** Replié en jeu (une ligne + barre) ; déplié quand les équipes se dévoilent et au décompte. */
 watch(() => [s.value?.allyRevealed, s.value?.phase], ([rev, ph]) => {
-  if (rev || ph === 'done')
+  // Écran court : on ne l'ouvre pas au milieu d'un pli, il pousserait la main hors de l'écran.
+  if (ph === 'done' || (rev && !tight.value))
     teamsOpen.value = true
 })
 
@@ -602,20 +614,25 @@ const phaseHint = computed(() => {
 </script>
 
 <template>
-  <div class="tarot mx-auto max-w-2xl w-full flex flex-col gap-2">
+  <div class="tarot mx-auto max-w-2xl w-full flex flex-col gap-2 lg:max-w-3xl">
     <!-- Choix de la table -->
-    <div v-if="!s" class="felt flex flex-col gap-3 rounded-2xl p-3 text-white">
-      <p class="text-sm leading-snug">
+    <div v-if="!s" class="felt setup flex flex-col gap-3 rounded-2xl p-3 text-white">
+      <p class="text-sm leading-snug [@media(max-height:700px)]:hidden">
         {{ t('components.casino.Tarot.pitch') }}
       </p>
       <div class="flex items-start gap-1">
         <CasinoSeat :name="t('components.casino.Tarot.you')" :tag="t('components.casino.Tarot.youTag')" />
         <CasinoSeat v-for="id in table" :id="id" :key="id" :name="opponentById(id).character.name" :tag="t(`components.casino.Tarot.style.${opponentById(id).style}`)" />
       </div>
-      <button type="button" class="ghost-btn" @click="reroll">
-        <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
-        {{ t('components.casino.Tarot.reroll') }}
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" class="ghost-btn flex-1 px-2" @click="reroll">
+          <span class="i-mdi:dice-multiple h-5 w-5" aria-hidden="true" />
+          {{ t('components.casino.Tarot.reroll') }}
+        </button>
+        <button type="button" class="link-btn shrink-0 px-2" @click="rules = true">
+          {{ t('components.casino.Tarot.rulesLink') }}
+        </button>
+      </div>
       <div>
         <p class="mb-1 text-xs font-semibold tracking-wide uppercase">
           {{ t('components.casino.Tarot.stake') }}
@@ -633,23 +650,24 @@ const phaseHint = computed(() => {
             {{ v }}
           </button>
         </div>
-        <p class="mt-1.5 text-xs text-emerald-100">
-          {{ t('components.casino.Tarot.depositInfo', { deposit }) }}
+        <CasinoStakeField v-model="stake" :max="maxStake" input-id="tarot-stake" class="mt-2" />
+        <p v-if="tooSmall" class="mt-1.5 text-xs text-amber-200 font-semibold" role="alert">
+          {{ t('components.casino.StakeField.tooSmall', { n: minStake }) }}
+        </p>
+        <p v-else class="mt-1.5 text-xs text-emerald-100">
+          {{ t('components.casino.Tarot.depositInfo', { deposit: exact(deposit) }) }}
         </p>
       </div>
-      <UiButton v-if="canStart" variant="plain" size="lg" class="w-full" @click="start">
-        {{ t('components.casino.Tarot.deal', { n: deposit }) }}
+      <UiButton v-if="canStart || tooSmall" variant="plain" size="lg" class="w-full" :disabled="tooSmall" @click="start">
+        {{ t('components.casino.Tarot.deal', { n: exact(Math.max(deposit, minStake * TAROT_DEPOSIT_MULT)) }) }}
       </UiButton>
-      <UiButton v-else variant="tonal" size="lg" class="w-full" @click="emit('goCounter')">
-        {{ t('components.casino.Tarot.noChips', { n: deposit }) }}
+      <UiButton v-else variant="plain" size="lg" class="w-full" @click="emit('goCounter')">
+        {{ t('components.casino.Tarot.noChips', { n: exact(deposit) }) }}
       </UiButton>
-      <button type="button" class="link-btn" @click="rules = true">
-        {{ t('components.casino.Tarot.rulesLink') }}
-      </button>
     </div>
 
     <!-- Table de jeu -->
-    <div v-else class="felt flex flex-col gap-2 rounded-2xl p-2 text-white">
+    <div v-else class="felt table-live flex flex-col gap-2 rounded-2xl p-2 text-white">
       <CasinoTarotTeams v-if="teams" v-model:open="teamsOpen" v-bind="teams" class="teams-float" />
       <div class="flex items-center justify-between gap-2">
         <span class="text-sm font-bold">
@@ -706,7 +724,10 @@ const phaseHint = computed(() => {
 
       <!-- Ma main -->
       <div v-if="s.phase !== 'done'" class="flex items-center justify-between gap-2 text-xs">
-        <span class="font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <span v-if="!(tight && s.phase === 'play' && picked !== null)" class="min-w-0 font-bold" :class="myTurn ? 'text-amber-200' : ''">{{ phaseHint }}</span>
+        <UiButton v-else variant="plain" size="sm" class="flex-1" :disabled="!myTurn" @click="play">
+          {{ t('components.casino.Tarot.playIt') }}
+        </UiButton>
         <span class="flex shrink-0 items-center gap-1.5">
           <span v-if="seatTag(0)" class="rounded-full bg-amber-300 px-2 py-0.5 text-amber-950 font-bold">{{ seatTag(0) }}</span>
           <button v-if="myTurn" type="button" class="advice-btn" :aria-pressed="adviceOn" :aria-label="t('components.casino.Tarot.adviceBtn')" @click="toggleAdvice">
@@ -741,8 +762,8 @@ const phaseHint = computed(() => {
         {{ advice.text }}
       </p>
 
-      <!-- Une seule zone d'action par phase -->
-      <div v-if="s.phase === 'bid'" class="flex flex-col gap-1.5">
+      <!-- Une seule zone d'action par phase, ancrée en bas de la table -->
+      <div v-if="s.phase === 'bid'" class="bids mt-auto flex flex-col gap-1.5">
         <button type="button" class="act-btn w-full" :class="{ advised: advice?.bid === 0 }" :disabled="!myTurn" @click="doBid(0)">
           {{ bidLabel(0) }}
         </button>
@@ -768,11 +789,11 @@ const phaseHint = computed(() => {
         </p>
       </div>
 
-      <UiButton v-else-if="s.phase === 'discard'" variant="plain" size="lg" class="w-full" :disabled="discardSel.length !== 3" @click="confirmDiscard">
+      <UiButton v-else-if="s.phase === 'discard'" variant="plain" size="lg" class="mt-auto w-full" :disabled="discardSel.length !== 3" @click="confirmDiscard">
         {{ t('components.casino.Tarot.discardGo', { n: discardSel.length }) }}
       </UiButton>
 
-      <div v-else-if="s.phase === 'call' && s.taker === 0" class="grid grid-cols-2 gap-1.5">
+      <div v-else-if="s.phase === 'call' && s.taker === 0" class="kings grid grid-cols-2 mt-auto gap-1.5">
         <button v-for="suit in TAROT_SUITS" :key="suit" type="button" class="act-btn king" :class="{ advised: advice?.suit === suit }" @click="chooseKing(suit)">
           <span :class="suit === 'h' || suit === 'd' ? 'text-red-300' : 'text-white'" class="text-xl">{{ SYMBOLS[suit] }}</span>
           {{ t('components.casino.Tarot.kingOf', { suit: t(`components.casino.Tarot.suit.${suit}`) }) }}
@@ -780,14 +801,14 @@ const phaseHint = computed(() => {
         </button>
       </div>
 
-      <UiButton v-else-if="s.phase === 'play'" variant="plain" size="lg" class="w-full" :disabled="picked === null || !myTurn" @click="play">
+      <UiButton v-else-if="s.phase === 'play' && !tight" variant="plain" size="lg" class="mt-auto w-full" :disabled="picked === null || !myTurn" @click="play">
         {{ picked === null ? t('components.casino.Tarot.pickOne') : t('components.casino.Tarot.playIt') }}
       </UiButton>
 
       <!-- Décompte -->
       <div v-else-if="finished && resultLines" class="result flex flex-col gap-2">
         <h3 class="text-center text-lg font-bold" :class="resultLines.net > 0 ? 'text-amber-200' : resultLines.net < 0 ? 'text-red-200' : ''">
-          {{ resultLines.net > 0 ? t('components.casino.Tarot.won', { n: resultLines.net }) : resultLines.net < 0 ? t('components.casino.Tarot.lost', { n: -resultLines.net }) : t('components.casino.Tarot.even') }}
+          {{ resultLines.net > 0 ? t('components.casino.Tarot.won', { n: short(resultLines.net) }) : resultLines.net < 0 ? t('components.casino.Tarot.lost', { n: short(-resultLines.net) }) : t('components.casino.Tarot.even') }}
         </h3>
         <ul class="text-sm leading-snug">
           <li>{{ t('components.casino.Tarot.res.contract', { who: resultLines.taker, bid: resultLines.bid }) }}</li>
@@ -804,7 +825,7 @@ const phaseHint = computed(() => {
           <li v-if="resultLines.petit">
             {{ resultLines.petit > 0 ? t('components.casino.Tarot.res.petitFor') : t('components.casino.Tarot.res.petitAgainst') }}
           </li>
-          <li>{{ t('components.casino.Tarot.res.back', { n: resultLines.back, deposit: s.deposit }) }}</li>
+          <li>{{ t('components.casino.Tarot.res.back', { n: short(resultLines.back), deposit: short(s.deposit) }) }}</li>
         </ul>
         <div class="grid grid-cols-2 gap-2">
           <UiButton variant="tonal" size="lg" @click="close">
@@ -849,7 +870,7 @@ const phaseHint = computed(() => {
 
     <UiModal v-model="abandoning" :title="t('components.casino.Tarot.abandonTitle')" size="sm">
       <p class="text-sm">
-        {{ t('components.casino.Tarot.abandonText', { n: s?.deposit ?? 0 }) }}
+        {{ t('components.casino.Tarot.abandonText', { n: exact(s?.deposit ?? 0) }) }}
       </p>
       <template #footer>
         <div class="grid grid-cols-2 gap-2">
@@ -1149,5 +1170,116 @@ const phaseHint = computed(() => {
 .result {
   border-top: 1px solid #ffffff33;
   padding-top: 0.5rem;
+}
+/*
+ * Grand écran : table de hauteur stable (centrée, elle ne saute pas d'un coup à l'autre),
+ * cartes plus grandes et main sur deux rangées sans recouvrement.
+ */
+@media (min-width: 1024px) and (min-height: 860px) {
+  .table-live {
+    min-height: 40rem;
+  }
+  .fan {
+    --step: min(4.2rem, calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28)));
+  }
+  .fan-row + .fan-row {
+    margin-top: 0.4rem;
+  }
+}
+/* Petits téléphones : la donne entière tient à l'écran. */
+@media (max-width: 639px) and (max-height: 800px), (max-height: 700px) {
+  .felt {
+    gap: 0.3rem;
+    padding: 0.35rem;
+    --ring: 2.7rem;
+  }
+  .setup {
+    gap: 0.45rem;
+    padding: 0.6rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .felt :deep(.speech .face) {
+    height: 2rem;
+    width: 2rem;
+  }
+  .felt :deep(.speech .text-sm) {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .mini-btn,
+  .advice-btn {
+    min-height: 1.9rem;
+    height: 1.9rem;
+  }
+  .fan {
+    --step: min(2.9rem, calc((100cqw - 0.2rem) / (var(--cols) * 0.72 + 0.28)));
+  }
+  .trick {
+    min-height: 4.2rem;
+    padding: 0.15rem;
+  }
+  .act-btn {
+    min-height: 2.5rem;
+  }
+  .act-btn.bid {
+    min-height: 2.7rem;
+    font-size: 0.7rem;
+  }
+  /* « Passe » rejoint la rangée des enchères. */
+  .bids {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .bids > div {
+    display: contents;
+  }
+  .help-toggle,
+  .bids > p,
+  .winner-caption {
+    display: none;
+  }
+  .kings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trick {
+    min-height: 3.4rem;
+  }
+  .trick :deep(.tarot-card),
+  .trick .slot > * {
+    --tw: 2.05rem !important;
+  }
+  .slot-empty {
+    width: 2.05rem;
+    height: 3.1rem;
+  }
+  .felt {
+    gap: 0.2rem;
+    --ring: 2.4rem;
+  }
+  .felt :deep(.speech) {
+    min-height: 2.2rem;
+  }
+  .teams-float :deep(.bar) {
+    display: none;
+  }
+  .teams-float :deep(.head) {
+    min-height: 1.9rem;
+    padding-block: 0.15rem;
+  }
+  .mini-btn,
+  .advice-btn {
+    min-height: 1.7rem;
+    height: 1.7rem;
+  }
+  .felt .text-xs {
+    line-height: 1.1;
+  }
+  .slot-name {
+    line-height: 1.1;
+  }
 }
 </style>

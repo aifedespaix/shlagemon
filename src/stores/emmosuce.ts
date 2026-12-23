@@ -5,7 +5,7 @@ import { defineStore } from 'pinia'
 import { emmosuceSpecials, specialDef } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import { villageZones } from '~/data/zones/villages'
-import { buildShelf, buildWanted, dayOf, hourKey, isTradable, levelFor, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, wantedWindowOf } from '~/utils/emmosuce'
+import { buildShelf, buildWanted, BUY_HOURLY_CAP, buyPoints, dayOf, donationPoints, hourKey, isTradable, levelFor, pointsForPrice, quoteDonation, rollEggPack, specialOpen, specialPrice, tierCatalog, wantedWindowOf } from '~/utils/emmosuce'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { floorIndexes } from '~/utils/lootFloor'
 
@@ -47,6 +47,76 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
   function shelf(now = Date.now()): ShelfSlot[] {
     const catalog = tierCatalog(allItems.filter(isTradable), floorIndexes(knownItemIds()))
     return buildShelf(hourKey(now), level.value, catalog)
+  }
+
+  /* ───────────── Points à l'achat ───────────── */
+
+  const buyThirds = ref(0)
+  const buyHour = ref(0)
+  const buyHourPoints = ref(0)
+  /** Points d'achat à déduire du prochain don, par objet. */
+  const credit = ref<Record<string, number>>({})
+
+  function earned(weight: number, now: number) {
+    const used = buyHour.value === hourKey(now)
+      ? buyHourPoints.value
+      : 0
+    return buyPoints(weight, buyThirds.value, BUY_HOURLY_CAP - used)
+  }
+
+  function grant(weight: number, itemId: string | null, now: number) {
+    const { points: won, thirds } = earned(weight, now)
+    const hour = hourKey(now)
+    buyHourPoints.value = (buyHour.value === hour
+      ? buyHourPoints.value
+      : 0) + won
+    buyHour.value = hour
+    buyThirds.value = thirds
+    points.value += won
+    if (itemId && won > 0)
+      credit.value[itemId] = (credit.value[itemId] ?? 0) + won
+  }
+
+  /** Points que rapporterait l'achat de `qty` exemplaires d'un rayon. */
+  function shelfPoints(slot: ShelfSlot, qty: number, now = Date.now()): number {
+    const item = allItems.find(i => i.id === slot.itemId)
+    return item
+      ? earned(donationPoints(item) * qty, now).points
+      : 0
+  }
+
+  /** Points que rapporterait un arrivage à ce prix. */
+  function specialPoints(price: number, now = Date.now()): number {
+    return earned(pointsForPrice(price), now).points
+  }
+
+  /* ───────────── Nouveautés ───────────── */
+
+  const seenShelfHour = ref(0)
+  const seenSpecialDay = ref(0)
+  /** Objets et arrivages déjà regardés (ids d'objets, arrivages préfixés par `@`). */
+  const seenIds = ref<string[]>([])
+
+  /** Marque vus, et retourne ce qui ne l'avait jamais été. */
+  function markSeen(kind: 'shelf' | 'specials', ids: readonly string[], now = Date.now()): string[] {
+    const keys = ids.map(id => kind === 'specials'
+      ? `@${id}`
+      : id)
+    const known = new Set(seenIds.value)
+    const news = ids.filter((_, i) => !known.has(keys[i]))
+    if (news.length) {
+      seenIds.value = [
+        ...new Set([
+          ...seenIds.value,
+          ...keys,
+        ]),
+      ]
+    }
+    if (kind === 'shelf')
+      seenShelfHour.value = hourKey(now)
+    else
+      seenSpecialDay.value = dayOf(hourKey(now))
+    return news
   }
 
   /* ───────────── Arrivages ───────────── */
@@ -97,6 +167,9 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     if (!def || !offer || !offer.open || offer.left < 1 || game.shlagidolar < offer.price)
       return false
     game.addShlagidolar(-offer.price)
+    grant(pointsForPrice(offer.price), def.reward.kind === 'item'
+      ? def.reward.id
+      : null, now)
     const day = dayOf(hourKey(now))
     if (specialDay.value !== day) {
       specialDay.value = day
@@ -144,6 +217,7 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       counts: counts.value,
       wantedWindow: wantedWindow.value,
       wantedClaimed: wantedClaimed.value,
+      credit: credit.value,
     }
   }
 
@@ -205,6 +279,12 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       if (!item || !isTradable(item) || n <= 0)
         continue
       inventory.remove(id as ItemId, n)
+      // Le crédit d'achat est soldé par ce don (voir `quoteDonation`).
+      const owed = (credit.value[id] ?? 0) - donationPoints(item) * n
+      if (owed > 0)
+        credit.value[id] = owed
+      else
+        delete credit.value[id]
       counts.value[id] = (counts.value[id] ?? 0) + n
       donatedItems.value += n
     }
@@ -249,6 +329,7 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       game.addShlagidolar(-cost)
     }
     bought.value[slot.index] = (bought.value[slot.index] ?? 0) + qty
+    grant(donationPoints(item) * qty, item.id, now)
     inventory.add(slot.itemId as ItemId, qty)
     return true
   }
@@ -271,9 +352,26 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
     counts.value = {}
     wantedWindow.value = 0
     wantedClaimed.value = []
+    buyThirds.value = 0
+    buyHour.value = 0
+    buyHourPoints.value = 0
+    credit.value = {}
+    seenShelfHour.value = 0
+    seenSpecialDay.value = 0
+    seenIds.value = []
   }
 
   return {
+    buyThirds,
+    buyHour,
+    buyHourPoints,
+    credit,
+    shelfPoints,
+    specialPoints,
+    seenShelfHour,
+    seenSpecialDay,
+    seenIds,
+    markSeen,
     points,
     donatedItems,
     introSeen,
@@ -315,6 +413,13 @@ export const useEmmosuceStore = defineStore('emmosuce', () => {
       'counts',
       'wantedWindow',
       'wantedClaimed',
+      'buyThirds',
+      'buyHour',
+      'buyHourPoints',
+      'credit',
+      'seenShelfHour',
+      'seenSpecialDay',
+      'seenIds',
     ],
   },
 })

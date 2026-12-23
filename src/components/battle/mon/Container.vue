@@ -39,7 +39,7 @@ const documentVisibility = useDocumentVisibility()
 const visible = computed(() => documentVisibility.value === 'visible')
 
 const anomaly = useAnomalyStore()
-/** Ennemi touché par le Fâchisme : halo violet et décrochage de l'image (anomalie seulement). */
+/** Ennemi touché par le fascisme : halo violet et décrochage de l'image (anomalie seulement). */
 const corrupted = computed(() => !props.belongsToPlayer && anomaly.active && (props.mon.rarity > 100 || props.mon.lvl > 100))
 
 const hp = toRef(props, 'hp')

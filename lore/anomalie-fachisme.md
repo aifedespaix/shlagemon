@@ -1,20 +1,21 @@
 ---
 id: anomalie-fachisme
-nom: Le Fâchisme
-jeu-de-mot: « fascisme » devient « fâchisme » (ça fâche, la colère qui contamine)
-role: nom populaire de l'anomalie, la maladie de l'espace après le dernier Shlagémon
+nom: Le fascisme
+role: nom de l'anomalie, la maladie de l'espace après le dernier Shlagémon
 ---
 
 ## 1. Ce que c'est
 
 Le chromatique n'est pas un cadeau : c'est une maladie venue de l'espace
-(voir `stores/anomaly.ts`). Les gens, eux, l'appellent **le Fâchisme**, parce
-qu'elle ne rend pas fort, elle rend **fâché**. Un Shlagémon touché gagne en
+(voir `stores/anomaly.ts`). Les gens, eux, l'appellent **le fascisme**, parce
+qu'elle ne rend pas fort, elle rend **facho**. Un Shlagémon touché gagne en
 niveau et en rareté, perd sa mesure, et attaque ce qui est plus faible que lui.
 
-Le mot-valise est volontaire : il décrit le mécanisme, pas une étiquette.
+On dit toujours « le fascisme » et « des fascistes », jamais « des gens fâchés »
+ni « fâchisme » : la colère n'est pas le problème, le fascisme l'est. Du bon côté :
+Caillou, Ondéjeune et Sachatte ; Merdant y est encore, pour l'instant.
 
-## 2. Les traits du Fâchisme (la grille du jeu)
+## 2. Les traits du fascisme (la grille du jeu)
 
 Ce sont les traits classiques d'un fascisme, repris pour que le lore tienne :
 
@@ -24,7 +25,7 @@ Ce sont les traits classiques d'un fascisme, repris pour que le lore tienne :
 4. **La victimisation.** Chaque défaite est un complot, jamais une erreur.
 5. **Le mépris du faible.** Les « bas niveaux » sont des poids morts.
 6. **La propagande.** La colère se propage par Shlag Messenger et Splotireichy :
-   ce qui fâche se partage plus vite que ce qui rassemble.
+   la haine se partage plus vite que ce qui rassemble.
 
 La maladie se propage donc **par les gens** (et leurs Shlagémons) plus que
 par l'air : une zone contaminée est une zone où l'on s'est mis à se détester.
@@ -47,31 +48,28 @@ Chacun porte un Shlagémon contaminé (un « meneur »). Les battre ne les
 
 ## 4. La Résistance Shlag
 
-Face au Fâchisme naît un mouvement, **la Résistance Shlag** :
+Face au fascisme naît un mouvement, **la Résistance Shlag** :
 anciens dresseurs, Shlagémons libérés, pêcheurs, gens du bar de Boule.
 Il n'a pas de chef. C'est sa force, et c'est ce qui le sépare de ce qu'il combat.
 Le professeur Merdant, contaminé lui aussi, en est le premier relais.
 Son signe de ralliement : le poing levé et un Shlagémon à la main.
 
-## 5. Le paradoxe d'hégémonie (le joueur)
+## 5. Un seul but : devenir plus fort qu'eux, ensemble
 
-Le joueur a **tout capturé**. Il est le plus fort, il possède tout le
-Shlagédex : c'est l'hégémonie. Et c'est le piège : le Fâchisme se nourrit
-précisément de cette idée qu'il suffit d'être le plus fort.
+On ne discute pas avec un fasciste : on devient plus fort que lui. Le joueur a
+tout capturé ; il lui reste à réunir la force de **tous** ses Shlagémons
+(niveau 200, rareté 200). C'est le seul objectif annoncé.
 
-- La Résistance ne suit pas le joueur parce qu'il est fort, mais parce qu'il
-  peut **protéger** et qu'il accepte de **partager** (récompenses, soins,
-  libération des Shlagémons).
-- Gagner en dominant ne détruit pas le Fâchisme : cela le rend légitime.
-  Ce qui le détruit, c'est de **retirer sa raison d'être** : le chef, le
-  bouc émissaire, le public.
-- Le jeu le dit sans le crier : le joueur est le héros **et** le premier
-  suspect. C'est ce qui le rend crédible.
+- La force vient du nombre : le soulèvement de la cinématique, ce sont les
+  Shlagémons du joueur, puis les gens du jeu, puis des millions de poings.
+- Tous les fascistes sont dans le même panier, sans tri ni excuse.
+- Le professeur Merdant part « se reposer » et murmure « c'était mieux avant »,
+  puis « les étrangers » : on le voit basculer sans qu'il le sache.
 
 ## 6. Règles d'écriture (robustesse)
 
 - On ne ridiculise jamais les victimes, seulement les puissants et leurs méthodes.
-- On ne confond pas colère et Fâchisme : se fâcher contre l'injustice est sain,
+- On ne confond pas colère et fascisme : se fâcher contre l'injustice est sain,
   c'est la colère retournée contre plus faible que soi qui contamine.
 - Aucun personnage réel n'est « diagnostiqué » : les faits cités dans
   `lore/characters` restent ceux de leurs fiches.

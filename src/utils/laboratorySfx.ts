@@ -4,6 +4,8 @@
  * dans le contexte audio du jeu, comme `synthSfx`.
  */
 
+import { isLowPowerDevice } from './lowPower'
+
 export type LabSfxKind
   = | 'labShot'
     | 'labBoom'
@@ -66,6 +68,32 @@ interface Engine {
   noise: AudioBuffer
   /** Débuts des dernières explosions : au-delà d'un seuil, les suivantes sont allégées. */
   recent: number[]
+  /** Sources programmées ou en cours, partagées avec l'ambiance. */
+  voices: { live: number }
+  /** Appareil modeste : moins de couches, réverbération courte. */
+  lite: boolean
+}
+
+/**
+ * Au-delà, le fil audio d'un téléphone ne suit plus : le son craque puis se coupe.
+ * Mieux vaut perdre une couche d'une explosion que tout le son.
+ */
+const MAX_VOICES = { lite: 40, full: 110 }
+
+/** Réserve une voix pour `source` ; faux quand le budget est plein. */
+function claim(e: Engine, source: AudioScheduledSourceNode): boolean {
+  if (e.voices.live >= (e.lite ? MAX_VOICES.lite : MAX_VOICES.full))
+    return false
+  e.voices.live++
+  source.addEventListener('ended', () => {
+    e.voices.live--
+  }, { once: true })
+  return true
+}
+
+/** Vrai quand la moitié du budget est prise : on se passe des détails (éclats, gravier). */
+function busy(e: Engine): boolean {
+  return e.voices.live > (e.lite ? MAX_VOICES.lite : MAX_VOICES.full) / 2
 }
 
 const engines = new WeakMap<BaseAudioContext, Engine>()
@@ -84,9 +112,12 @@ function engine(ctx: BaseAudioContext, destination: AudioNode): Engine {
   limiter.connect(destination)
   const out = ctx.createGain()
   out.connect(limiter)
-  const length = Math.floor(ctx.sampleRate * 2.8)
-  const impulse = ctx.createBuffer(2, length, ctx.sampleRate)
-  for (let c = 0; c < 2; c++) {
+  // La réverbération est le nœud le plus coûteux : courte et mono sur téléphone.
+  const lite = isLowPowerDevice()
+  const channels = lite ? 1 : 2
+  const length = Math.floor(ctx.sampleRate * (lite ? 1.1 : 2.8))
+  const impulse = ctx.createBuffer(channels, length, ctx.sampleRate)
+  for (let c = 0; c < channels; c++) {
     const data = impulse.getChannelData(c)
     for (let i = 0; i < length; i++)
       data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 2.6
@@ -95,7 +126,7 @@ function engine(ctx: BaseAudioContext, destination: AudioNode): Engine {
   convolver.buffer = impulse
   const reverb = ctx.createGain()
   const wet = ctx.createGain()
-  wet.gain.value = 0.6
+  wet.gain.value = lite ? 0.4 : 0.6
   reverb.connect(convolver)
   convolver.connect(wet)
   wet.connect(out)
@@ -103,7 +134,15 @@ function engine(ctx: BaseAudioContext, destination: AudioNode): Engine {
   const nd = noise.getChannelData(0)
   for (let i = 0; i < nd.length; i++)
     nd[i] = Math.random() * 2 - 1
-  const created: Engine = { ctx, out, reverb, noise, recent: [] }
+  const created: Engine = {
+    ctx,
+    out,
+    reverb,
+    noise,
+    recent: [],
+    voices: { live: 0 },
+    lite,
+  }
   engines.set(ctx, created)
   return created
 }
@@ -112,15 +151,22 @@ interface RouteOptions { pan?: number, panEnd?: number | null, rev?: number, t?:
 
 function route(e: Engine, node: AudioNode, o: RouteOptions = {}) {
   const { pan = 0, panEnd = null, rev = 0.2, t = e.ctx.currentTime, dur = 1 } = o
-  const panner = e.ctx.createStereoPanner()
-  panner.pan.setValueAtTime(pan, t)
-  if (panEnd !== null)
-    panner.pan.linearRampToValueAtTime(panEnd, t + dur)
-  node.connect(panner)
-  panner.connect(e.out)
+  let last = node
+  // Un son centré et fixe n'a pas besoin de panoramique.
+  if (pan !== 0 || panEnd !== null) {
+    const panner = e.ctx.createStereoPanner()
+    panner.pan.setValueAtTime(pan, t)
+    if (panEnd !== null)
+      panner.pan.linearRampToValueAtTime(panEnd, t + dur)
+    node.connect(panner)
+    last = panner
+  }
+  last.connect(e.out)
+  if (rev < (e.lite ? 0.25 : 0.05))
+    return
   const send = e.ctx.createGain()
   send.gain.value = rev
-  panner.connect(send)
+  last.connect(send)
   send.connect(e.reverb)
 }
 
@@ -129,6 +175,8 @@ interface NoiseOptions extends RouteOptions { type?: BiquadFilterType, f0?: numb
 function noise(e: Engine, v: number, t: number, dur: number, o: NoiseOptions = {}) {
   const { type = 'lowpass', f0 = 2000, f1 = null, q = 0.7, vol = 0.2, attack = 0.002 } = o
   const source = e.ctx.createBufferSource()
+  if (!claim(e, source))
+    return
   source.buffer = e.noise
   source.loop = true
   const filter = e.ctx.createBiquadFilter()
@@ -162,6 +210,8 @@ interface OscOptions extends RouteOptions {
 function osc(e: Engine, v: number, t: number, dur: number, o: OscOptions = {}) {
   const { type = 'sine', f0 = 440, f1 = null, vol = 0.1, attack = 0.003, detune = 0, hold = 0, filter } = o
   const node = e.ctx.createOscillator()
+  if (!claim(e, node))
+    return
   node.type = type
   node.detune.value = detune
   node.frequency.setValueAtTime(f0, t)
@@ -192,6 +242,8 @@ function osc(e: Engine, v: number, t: number, dur: number, o: OscOptions = {}) {
 
 function fm(e: Engine, v: number, t: number, dur: number, o: { fc: number, fmod: number, idx0: number, f1?: number, vol: number } & RouteOptions) {
   const carrier = e.ctx.createOscillator()
+  if (!claim(e, carrier))
+    return
   const mod = e.ctx.createOscillator()
   const depth = e.ctx.createGain()
   mod.frequency.value = o.fmod
@@ -241,7 +293,7 @@ function crowded(e: Engine): boolean {
   const now = e.ctx.currentTime
   e.recent = e.recent.filter(at => now - at < 0.6)
   e.recent.push(now)
-  return e.recent.length > 5
+  return e.recent.length > (e.lite ? 2 : 5) || busy(e)
 }
 
 /** Caractères d'explosion : sèche, profonde, crépitante, double. */
@@ -343,7 +395,7 @@ function explode(e: Engine, v: number, power: number, delay = 0, pan = rnd(-0.35
       pan,
     })
   }
-  const sparks = Math.round((7 + power * 3) * blast.sparks)
+  const sparks = Math.round((7 + power * 3) * blast.sparks * (e.lite ? 0.3 : 1))
   for (let i = 0; i < sparks; i++) {
     noise(e, v, t + rnd(0.06, d * 0.9), 0.035, {
       type: 'bandpass',
@@ -359,6 +411,8 @@ function explode(e: Engine, v: number, power: number, delay = 0, pan = rnd(-0.35
 /** Couche propre à la matière touchée : gravier, glace, gaz, lave, or. */
 function surfaceLayer(e: Engine, v: number, surface: string | undefined, delay: number, pan: number) {
   const t = e.ctx.currentTime + delay
+  if (busy(e))
+    return
   if (surface === 'ice') {
     for (let i = 0; i < 8; i++) {
       osc(e, v, t + rnd(0, 0.35), rnd(0.12, 0.4), {
@@ -1694,7 +1748,7 @@ export function startLabAmbient(ctx: BaseAudioContext, destination: AudioNode, v
     else {
       explode(farEngine, 1, rnd(1, 3), 0, pan, 0.6)
     }
-    timer = setTimeout(schedule, rnd(1400, 4800))
+    timer = setTimeout(schedule, rnd(1400, 4800) * (e.lite ? 2.5 : 1))
   }
   timer = setTimeout(schedule, 1500)
 

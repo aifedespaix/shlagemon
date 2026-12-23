@@ -6,6 +6,9 @@ import { labbeBiere } from '~/data/characters/labbe-biere'
 import { emmosuceSpecials } from '~/data/emmosuceSpecials'
 import { allItems } from '~/data/items'
 import {
+  BUY_HOURLY_CAP,
+  dayOf,
+  hourKey,
   isTradable,
   secondsToRestock,
   secondsToWantedChange,
@@ -114,15 +117,12 @@ function giveWanted(w: { itemId: string, qty: number }) {
   say('donate', { pts: gained })
 }
 
-/** Mobile : le ticket s'ouvre en feuille depuis la barre du bas. */
-const recapOpen = ref(false)
 function giveUseless() {
   if (!quickList.value.count) {
     say('nothing')
     return
   }
   const gained = emmosuce.donate(quickList.value.list.map(e => ({ id: e.id, qty: e.qty })))
-  recapOpen.value = false
   if (gained > 0)
     audio.playSynthSfx('emDonate')
   say('donate', { pts: gained })
@@ -162,6 +162,59 @@ const specials = computed(() => {
     offer: offers.find(o => o.id === def.id)!,
   }))
 })
+/** Trois volets sur téléphone ; sur PC le don reste affiché à gauche. */
+const tab = ref<'don' | 'shelf' | 'specials'>('don')
+const root = ref<HTMLElement | null>(null)
+const { width } = useElementSize(root)
+const wide = computed(() => width.value >= 760)
+const tabs = computed(() => wide.value
+  ? ['shelf', 'specials'] as const
+  : ['don', 'shelf', 'specials'] as const)
+const pane = computed(() => wide.value && tab.value === 'don'
+  ? 'shelf'
+  : tab.value)
+/** Les rayons fermés tiennent dans une seule tuile. */
+const openShelf = computed(() => shelf.value.filter(s => s.lockedUntil === null))
+const lockedShelf = computed(() => shelf.value.filter(s => s.lockedUntil !== null))
+const openSpecials = computed(() => specials.value.filter(s => s.offer.open))
+const lockedSpecials = computed(() => specials.value.filter(s => !s.offer.open))
+
+/* Nouveautés : l'onglet appelle tant que l'étal de l'heure ou les arrivages du jour n'ont pas été vus. */
+const newShelf = computed(() => emmosuce.seenShelfHour !== hourKey(now.value))
+const newSpecials = computed(() => openSpecials.value.length > 0 && emmosuce.seenSpecialDay !== dayOf(hourKey(now.value)))
+const isNewTab = (id: string) => (id === 'shelf' && newShelf.value) || (id === 'specials' && newSpecials.value)
+/** Étiquettes « Nouveau » : gardées le temps de la visite. */
+const freshShelf = ref(new Set<string>())
+const freshSpecials = ref(new Set<string>())
+const viewed = computed(() => {
+  if (!width.value || (!wide.value && tab.value === 'don'))
+    return null
+  const ids = pane.value === 'shelf'
+    ? openShelf.value.map(s => s.itemId)
+    : openSpecials.value.map(s => s.def.id)
+  return `${pane.value}:${ids.join(',')}:${hourKey(now.value)}`
+})
+watch(viewed, (key) => {
+  if (!key)
+    return
+  const [kind, list] = key.split(':') as ['shelf' | 'specials', string]
+  const ids = list
+    ? list.split(',')
+    : []
+  // Toute première visite : tout serait « nouveau », on ne marque rien.
+  const first = !emmosuce.seenIds.length
+  const news = emmosuce.markSeen(kind, ids, now.value)
+  if (first)
+    return
+  const set = kind === 'shelf'
+    ? freshShelf
+    : freshSpecials
+  set.value = new Set([
+    ...set.value,
+    ...news,
+  ])
+})
+const card = ref(false)
 function buySpecial(id: string) {
   if (emmosuce.buySpecial(id, now.value)) {
     audio.playSynthSfx('emRare')
@@ -201,74 +254,58 @@ function createIntro(next: () => void): DialogNode[] {
     },
   ]
 }
-function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
-  return [
-    {
-      id: 'outro',
-      text: t('components.panel.Emmosuce.outro'),
-      responses: [
-        {
-          label: t('components.ui.Infos.ok'),
-          type: 'valid',
-          action: exit,
-        },
-      ],
-    },
-  ]
-}
 </script>
 
 <template>
   <PanelPoiDialogFlow
     :title="t('components.panel.Emmosuce.title')"
-    :exit-text="t('components.panel.Emmosuce.exit')"
     :character="labbeBiere"
     :create-intro="createIntro"
-    :create-outro="createOutro"
     @exit="panel.showVillage()"
   >
     <template #default>
-      <div class="emm min-h-0 w-full flex flex-1 flex-col gap-3 overflow-y-auto p-1 [&>*]:shrink-0" md="p-2">
-        <!-- Enseigne et abbé -->
-        <header class="banner flex flex-col items-center gap-3 rounded-2xl px-3.5 pb-3.5 pt-4 text-white">
-          <div class="esign" role="img" :aria-label="t('components.panel.Emmosuce.signAria')">
-            <b>ÉMMOSÜCE</b>
-            <small>{{ t('components.panel.Emmosuce.signSub') }}</small>
-            <i />
+      <div ref="root" class="min-h-0 w-full flex flex-1 flex-col gap-2 overflow-hidden p-1" md="p-2">
+        <!-- L'abbé et la cagnotte, sur une ligne -->
+        <header class="banner flex shrink-0 items-center gap-2.5 rounded-2xl px-2.5 py-2 text-white">
+          <div class="h-11 w-11 shrink-0 overflow-hidden border-2 border-[#ffd23f] rounded-full bg-white">
+            <CharacterImage :id="labbeBiere.id" :alt="labbeBiere.name" class="object-cover object-top" />
           </div>
-          <div class="w-full flex items-end gap-2.5">
-            <div class="h-14 w-14 shrink-0 overflow-hidden border-2 border-[#ffd23f] rounded-full bg-white">
-              <CharacterImage :id="labbeBiere.id" :alt="labbeBiere.name" class="object-cover object-top" />
-            </div>
-            <p class="m-0 flex-1 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-[#1a211d]" role="status" aria-live="polite">
-              <span class="block text-xs text-[#14573f] font-extrabold">{{ labbeBiere.name }}</span>
-              {{ quip }}
-            </p>
-          </div>
+          <p class="m-0 min-w-0 flex-1 text-xs" md="text-sm" role="status" aria-live="polite">
+            <span class="sr-only">{{ labbeBiere.name }} :</span>
+            {{ quip }}
+          </p>
+          <button type="button" class="shrink-0 rounded-xl px-2 py-1 text-right hover:bg-white/10" :aria-label="t('components.panel.Emmosuce.loyalty.title')" data-testid="emm-card" @click="card = true">
+            <b class="block text-sm leading-tight">{{ t(`components.panel.Emmosuce.level.${level}`) }}</b>
+            <span class="block text-[11px] opacity-90">{{ t('components.panel.Emmosuce.loyalty.points', { pts: emmosuce.points }) }}</span>
+            <span class="mt-0.5 flex justify-end gap-0.5" aria-hidden="true">
+              <i v-for="n in 5" :key="n" class="dot" :class="{ on: n - 1 <= level }" />
+            </span>
+          </button>
         </header>
 
-        <div class="split">
-          <!-- Carte de fidélité et ticket de don -->
-          <aside class="flex flex-col gap-3">
-            <EmmosuceLoyaltyCard :points="emmosuce.points" :level="level" />
-            <div class="ticket-col">
-              <EmmosuceTicket :lines="ticketLines" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="modal = true" />
-            </div>
-          </aside>
-
-          <div class="min-w-0 flex flex-col gap-4">
-            <!-- Recherchés -->
-            <section>
-              <div class="mb-2 flex items-baseline justify-between gap-2">
-                <h3 class="font-bold">
+        <div class="min-h-0 flex flex-1 gap-3">
+          <!-- Le don : l'inutile et les objets recherchés -->
+          <div
+            v-if="wide || pane === 'don'"
+            class="tiny-scrollbar min-h-0 flex flex-col gap-2 overflow-y-auto"
+            :class="wide ? 'w-[22rem] shrink-0' : 'flex-1'"
+          >
+            <nav v-if="!wide" class="tabs shrink-0" role="tablist">
+              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :class="{ fresh: isNewTab(id) && pane !== id }" :data-testid="`emm-tab-${id}`" @click="tab = id">
+                {{ t(`components.panel.Emmosuce.tabs.${id}`) }}
+                <span v-if="id === 'don' && quickList.count" class="badge">+{{ quickList.points }}</span>
+                <span v-if="isNewTab(id) && pane !== id" class="new-dot"><span class="sr-only">{{ t('components.panel.Emmosuce.news.tab') }}</span></span>
+              </button>
+            </nav>
+            <EmmosuceTicket class="min-h-44 flex-1" :lines="ticketLines" :count="quickList.count" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="modal = true" />
+            <section class="shrink-0">
+              <div class="mb-1 flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-bold">
                   {{ t('components.panel.Emmosuce.wanted.title') }}
                 </h3>
-                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.wanted.left', { time: wantedLeft }) }}</span>
+                <span class="text-[11px] text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.wanted.left', { time: wantedLeft }) }}</span>
               </div>
-              <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
-                {{ t('components.panel.Emmosuce.wanted.intro') }}
-              </p>
-              <ul class="wanted grid m-0 gap-2.5 p-0">
+              <ul class="m-0 flex flex-col gap-1.5 p-0">
                 <EmmosuceWantedNote
                   v-for="w in wanted"
                   :key="w.index"
@@ -279,171 +316,187 @@ function createOutro(_: string | undefined, exit: () => void): DialogNode[] {
                 />
               </ul>
             </section>
+          </div>
 
-            <!-- Rayons -->
-            <section>
-              <div class="mb-2 flex items-baseline justify-between gap-2">
-                <h3 class="font-bold">
-                  {{ t('components.panel.Emmosuce.shelf.title') }}
-                </h3>
-                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.shelf.restock', { t: countdown }) }}</span>
-              </div>
-              <div v-if="allSoldOut" class="mb-2.5 border border-gray-300 rounded-xl border-dashed p-4 text-center text-sm text-gray-600 dark:border-gray-600 dark:text-gray-300">
-                <b class="block text-gray-900 dark:text-gray-100">{{ t('components.panel.Emmosuce.shelf.emptyTitle') }}</b>
-                {{ t('components.panel.Emmosuce.shelf.emptyText', { t: countdown }) }}
-              </div>
-              <ul class="shelf grid m-0 gap-2.5 p-0">
+          <!-- Rayons de l'heure et arrivages -->
+          <div v-if="wide || pane !== 'don'" class="min-h-0 min-w-0 flex flex-1 flex-col gap-2">
+            <nav class="tabs shrink-0" role="tablist">
+              <button v-for="id in tabs" :key="id" type="button" role="tab" :aria-selected="pane === id" :class="{ fresh: isNewTab(id) && pane !== id }" :data-testid="`emm-tab-${id}`" @click="tab = id">
+                {{ t(`components.panel.Emmosuce.tabs.${id}`) }}
+                <span v-if="id === 'don' && quickList.count" class="badge">+{{ quickList.points }}</span>
+                <span v-if="isNewTab(id) && pane !== id" class="new-dot"><span class="sr-only">{{ t('components.panel.Emmosuce.news.tab') }}</span></span>
+              </button>
+            </nav>
+            <p class="shrink-0 text-right text-[11px] text-gray-600 dark:text-gray-300">
+              {{ pane === 'shelf' ? t('components.panel.Emmosuce.shelf.restock', { t: countdown }) : t('components.panel.Emmosuce.specials.daily') }}
+            </p>
+            <div v-if="pane === 'shelf' && allSoldOut" class="shrink-0 border border-gray-300 rounded-xl border-dashed p-2 text-center text-sm text-gray-600 dark:border-gray-600 dark:text-gray-300">
+              <b class="block text-gray-900 dark:text-gray-100">{{ t('components.panel.Emmosuce.shelf.emptyTitle') }}</b>
+              {{ t('components.panel.Emmosuce.shelf.emptyText', { t: countdown }) }}
+            </div>
+            <ul class="goods tiny-scrollbar" :class="{ wide }">
+              <template v-if="pane === 'shelf'">
                 <EmmosuceShelfItem
-                  v-for="slot in shelf"
+                  v-for="slot in openShelf"
                   :key="slot.index"
                   :shelf-slot="slot"
                   :item="itemOf(slot.itemId)"
-                  :remaining="slot.lockedUntil === null ? emmosuce.remaining(slot, now) : 0"
+                  :remaining="emmosuce.remaining(slot, now)"
                   :afford-one="canAfford(slot, 1)"
                   :afford-all="canAfford(slot, Math.max(1, emmosuce.remaining(slot, now)))"
+                  :points-one="emmosuce.shelfPoints(slot, 1, now)"
+                  :points-all="emmosuce.shelfPoints(slot, emmosuce.remaining(slot, now), now)"
+                  :fresh="freshShelf.has(slot.itemId)"
                   @buy="qty => buy(slot, qty)"
                 />
-              </ul>
-            </section>
-
-            <!-- Arrivages -->
-            <section>
-              <div class="mb-2 flex items-baseline justify-between gap-2">
-                <h3 class="font-bold">
-                  {{ t('components.panel.Emmosuce.specials.title') }}
-                </h3>
-                <span class="text-xs text-gray-600 dark:text-gray-300">{{ t('components.panel.Emmosuce.specials.daily') }}</span>
-              </div>
-              <p class="mb-2 text-xs text-gray-600 dark:text-gray-300">
-                {{ t('components.panel.Emmosuce.specials.intro') }}
-              </p>
-              <ul class="shelf grid m-0 gap-2.5 p-0">
+                <li v-if="lockedShelf.length" class="locked">
+                  <span class="i-mdi:lock h-5 w-5" aria-hidden="true" />
+                  <b>{{ t('components.panel.Emmosuce.shelf.closed', { n: lockedShelf.length }, lockedShelf.length) }}</b>
+                  <span>{{ t('components.panel.Emmosuce.shelf.opensAt', { name: t(`components.panel.Emmosuce.level.${lockedShelf[0].lockedUntil}`) }) }}</span>
+                </li>
+              </template>
+              <template v-else>
                 <EmmosuceSpecialItem
-                  v-for="s in specials"
-                  :key="s.def.id"
-                  :def="s.def"
-                  :open="s.offer.open"
-                  :price="s.offer.price"
-                  :left="s.offer.left"
-                  :afford="game.shlagidolar >= s.offer.price"
-                  @buy="buySpecial(s.def.id)"
+                  v-for="sp in openSpecials"
+                  :key="sp.def.id"
+                  :def="sp.def"
+                  :price="sp.offer.price"
+                  :left="sp.offer.left"
+                  :afford="game.shlagidolar >= sp.offer.price"
+                  :points="emmosuce.specialPoints(sp.offer.price, now)"
+                  :fresh="freshSpecials.has(sp.def.id)"
+                  @buy="buySpecial(sp.def.id)"
                 />
-              </ul>
-            </section>
+                <li v-if="lockedSpecials.length" class="locked">
+                  <span class="i-mdi:lock h-5 w-5" aria-hidden="true" />
+                  <b>{{ t('components.panel.Emmosuce.specials.closed', { n: lockedSpecials.length }, lockedSpecials.length) }}</b>
+                  <span>{{ t('components.panel.Emmosuce.shelf.opensAt', { name: t(`components.panel.Emmosuce.level.${Math.min(...lockedSpecials.map(x => x.def.level))}`) }) }}</span>
+                </li>
+              </template>
+            </ul>
           </div>
-        </div>
-
-        <details class="text-xs text-gray-600 dark:text-gray-300">
-          <summary class="min-h-11 flex cursor-pointer items-center">
-            {{ t('components.panel.Emmosuce.details.title') }}
-          </summary>
-          <p>{{ t('components.panel.Emmosuce.details.body') }}</p>
-        </details>
-        <p class="text-center text-[11px] text-gray-500 dark:text-gray-400">
-          {{ t('components.panel.Emmosuce.footer') }}
-        </p>
-
-        <!-- Mobile : le don du moment, collé en bas -->
-        <div class="sticky-bar items-center gap-2.5 border border-gray-200 rounded-2xl bg-white py-2 pl-3.5 pr-2 shadow-lg dark:border-gray-700 dark:bg-gray-800">
-          <div class="min-w-0 flex-1 text-sm">
-            <b class="block text-base">{{ quickList.count ? t('components.panel.Emmosuce.sticky.points', { pts: quickList.points }) : t('components.panel.Emmosuce.sticky.none') }}</b>
-            {{ t('components.panel.Emmosuce.sticky.count', { n: quickList.count }, quickList.count) }}
-          </div>
-          <UiButton size="lg" variant="plain" :disabled="!quickList.count" @click="recapOpen = true">
-            {{ t('components.panel.Emmosuce.sticky.view') }}
-          </UiButton>
         </div>
       </div>
       <EmmosuceDonationModal v-model="modal" @donated="onDonated" />
-      <UiModal v-model="recapOpen" :title="t('components.panel.Emmosuce.ticket.title')" size="md">
-        <EmmosuceTicket :lines="ticketLines" :points="quickList.points" :lost="quickList.lost" @give="giveUseless" @choose="recapOpen = false; modal = true" />
+      <UiModal v-model="card" :title="t('components.panel.Emmosuce.loyalty.title')" size="md">
+        <div class="flex flex-col gap-2 text-xs text-gray-600 dark:text-gray-300">
+          <EmmosuceLoyaltyCard :points="emmosuce.points" :level="level" />
+          <p>{{ t('components.panel.Emmosuce.donate.hint') }}</p>
+          <p>{{ t('components.panel.Emmosuce.news.buyHint', { cap: BUY_HOURLY_CAP }) }}</p>
+          <p>{{ t('components.panel.Emmosuce.wanted.intro') }}</p>
+          <p>{{ t('components.panel.Emmosuce.specials.intro') }}</p>
+          <p>{{ t('components.panel.Emmosuce.details.body') }}</p>
+          <p class="text-center text-[11px]">
+            {{ t('components.panel.Emmosuce.footer') }}
+          </p>
+        </div>
       </UiModal>
     </template>
   </PanelPoiDialogFlow>
 </template>
 
 <style scoped>
-.emm {
-  container-type: inline-size;
-}
 .banner {
-  position: relative;
-  overflow: hidden;
   background: repeating-linear-gradient(-45deg, transparent 0 14px, rgb(255 255 255 / 0.045) 14px 28px), #14573f;
 }
-.banner > * {
-  position: relative;
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1.5px dashed rgb(255 255 255 / 0.6);
 }
-.esign {
-  display: inline-flex;
+.dot.on {
+  border: 0;
+  background: #ffd23f;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  background: rgb(148 163 184 / 0.18);
+  padding: 0.25rem;
+}
+.tabs button {
+  flex: 1;
+  min-height: 2.5rem;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button[aria-selected='true'] {
+  background: #14573f;
+  color: #fde68a;
+}
+.badge {
+  margin-left: 0.25rem;
+  border-radius: 9999px;
+  background: #ff6a1a;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.65rem;
+  color: #1a0d00;
+}
+.new-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-left: 0.35rem;
+  border-radius: 9999px;
+  background: #ffb800;
+}
+.tabs button.fresh {
+  box-shadow: inset 0 0 0 2px #ffd23f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .new-dot {
+    animation: news-bounce 1.6s ease-in-out infinite;
+  }
+}
+@keyframes news-bounce {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-3px) scale(1.08);
+  }
+  80% {
+    transform: none;
+  }
+  88% {
+    transform: translateY(-1px);
+  }
+}
+.goods {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+.goods.wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, 14rem);
+}
+.locked {
+  display: flex;
+  min-height: 6rem;
   flex-direction: column;
   align-items: center;
-  padding: 0.6rem 1.4rem 0.7rem;
-  border-radius: 10px;
-  background: #14573f;
-  border: 3px solid #fff;
-  outline: 3px solid #14573f;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 1px dashed rgb(148 163 184 / 0.7);
+  border-radius: 1rem;
+  padding: 0.5rem;
   text-align: center;
-}
-.esign b {
-  font-size: clamp(1.4rem, 6cqw, 2.4rem);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-.esign small {
-  margin-top: 0.25rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  opacity: 0.92;
-}
-.esign i {
-  display: block;
-  height: 4px;
-  width: 70%;
-  margin-top: 0.3rem;
-  border-radius: 9px;
-  background: #ff6a1a;
-}
-.split {
-  display: grid;
-  grid-template-columns: 21rem minmax(0, 1fr);
-  gap: 0.9rem;
-  align-items: start;
-}
-.wanted {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.shelf {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.sticky-bar {
-  display: none;
-}
-@container (max-width: 1050px) {
-  .shelf {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@container (max-width: 860px) {
-  .split {
-    grid-template-columns: 1fr;
-  }
-  .ticket-col {
-    display: none;
-  }
-  .wanted {
-    grid-template-columns: 1fr;
-  }
-  .shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .sticky-bar {
-    display: flex;
-    position: sticky;
-    bottom: 0.5rem;
-    z-index: 10;
-  }
+  font-size: 0.75rem;
+  opacity: 0.8;
+  list-style: none;
 }
 </style>

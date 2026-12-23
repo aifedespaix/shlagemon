@@ -6,6 +6,7 @@ fr:
   hasAttachment: Pièce jointe
   back: Retour à la liste
   pick: Choisis un mail à gauche.
+  answered: Déjà répondu
   claim: Télécharger
   collected: '+{n} Shlagidolars ajoutés à ton porte-monnaie.'
   alreadyCollected: Déjà téléchargé.
@@ -17,6 +18,7 @@ en:
   hasAttachment: Attachment
   back: Back to the list
   pick: Pick a mail on the left.
+  answered: Already answered
   claim: Download
   collected: '+{n} Shlagidolars added to your wallet.'
   alreadyCollected: Already downloaded.

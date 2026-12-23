@@ -5,6 +5,8 @@ fr:
     label: Navigation du lecteur
     home: Accueil
     search: Rechercher
+    artists: Artistes
+    albums: Albums
     library: Bibliothèque
   views:
     playlists: Playlists
@@ -22,13 +24,19 @@ fr:
     recent: Écoutés récemment
     playlists: Tes playlists
     artists: Artistes
+    allArtists: Tous les artistes
+    allAlbums: Tous les albums
   search:
-    placeholder: Titres, artistes, albums
-    browse: Parcourir les artistes
+    all: 'Chercher un titre, un artiste, un album'
+    artists: Chercher un artiste
+    albums: Chercher un album
+    clear: Effacer la recherche
+    secret: Les titres verrouillés restent secrets.
     none: 'Aucun résultat pour « {q} »'
   hint:
     zone: Débloqué en atteignant sa zone
     king: Débloqué quand son roi est à portée
+    anomaly: Débloqué avec l'anomalie
     contact: Débloqué en devenant contact Messenger
     always: Disponible
     game: Écoute-le dans le jeu pour le débloquer
@@ -67,6 +75,8 @@ fr:
   playlistsEmpty: Crée la première pour y ranger tes titres préférés.
   playlistsFull: 'Maximum {n} playlists'
   newPlaylist: Nouvelle playlist
+  chooseCover: Choisir une image
+  changeCover: Changer l'image
   playlistName: Nom de la playlist
   defaultName: 'Ma playlist n°{n}'
   create: Créer
@@ -110,6 +120,8 @@ en:
     label: Player navigation
     home: Home
     search: Search
+    artists: Artists
+    albums: Albums
     library: Library
   views:
     playlists: Playlists
@@ -127,13 +139,19 @@ en:
     recent: Recently played
     playlists: Your playlists
     artists: Artists
+    allArtists: All artists
+    allAlbums: All albums
   search:
-    placeholder: Tracks, artists, albums
-    browse: Browse artists
+    all: 'Search a track, an artist, an album'
+    artists: Search an artist
+    albums: Search an album
+    clear: Clear the search
+    secret: Locked tracks stay secret.
     none: 'No result for "{q}"'
   hint:
     zone: Unlocked by reaching its zone
     king: Unlocked when its king is within reach
+    anomaly: Unlocked with the anomaly
     contact: Unlocked by becoming a Messenger contact
     always: Available
     game: Hear it in the game to unlock it
@@ -172,6 +190,8 @@ en:
   playlistsEmpty: Make the first one to keep your favourite tracks.
   playlistsFull: '{n} playlists maximum'
   newPlaylist: New playlist
+  chooseCover: Choose a picture
+  changeCover: Change the picture
   playlistName: Playlist name
   defaultName: 'My playlist #{n}'
   create: Create

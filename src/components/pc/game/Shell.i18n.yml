@@ -9,6 +9,10 @@ fr:
   replay: Rejouer
   retry: Réessayer
   hideResult: Voir le plateau
+  quitTitle: Quitter la partie ?
+  quitText: La partie en cours sera perdue.
+  quitConfirm: Quitter
+  quitStay: Continuer
 en:
   back: Back
   help: Game rules
@@ -20,3 +24,7 @@ en:
   replay: Play again
   retry: Try again
   hideResult: Show the board
+  quitTitle: Leave the game?
+  quitText: The current game will be lost.
+  quitConfirm: Leave
+  quitStay: Keep playing

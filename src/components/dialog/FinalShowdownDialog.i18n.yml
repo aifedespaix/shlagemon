@@ -6,7 +6,7 @@ fr:
     text: Le professeur est parti. J'ai gardé sa voix, c'est pratique. La maladie de l'espace, c'est moi, maintenant.
     reply: Qu'est-ce que vous voulez ?
   step3:
-    text: Ce monde. Tout ce monde. Les prés, les villages, le bar de Boule. Je vais tout fâcher jusqu'à ce qu'il n'en reste rien.
+    text: Ce monde. Tout ce monde. Les prés, les villages, le bar de Boule. Je vais tout faire marcher au pas jusqu'à ce qu'il n'en reste rien.
     reply: Pas tant que je suis là
   step4:
     text: Justement. Il n'y a plus que toi entre lui et moi. Viens au laboratoire, si tu l'oses. Je t'attends au bout de la file.
@@ -19,7 +19,7 @@ en:
     text: The professor is gone. I kept his voice, it comes in handy. The disease from space is me now.
     reply: What do you want?
   step3:
-    text: This world. All of it. The meadows, the villages, Boule's bar. I will make it angry until nothing is left.
+    text: This world. All of it. The meadows, the villages, Boule's bar. I will make it march in step until nothing is left.
     reply: Not while I'm here
   step4:
     text: Exactly. You are all that stands between it and me. Come to the laboratory, if you dare. I'm waiting at the end of the line.

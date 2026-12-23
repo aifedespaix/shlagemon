@@ -126,6 +126,7 @@ export default defineConfig({
           'shlagemons/**',
           'characters/**',
           'map/**',
+          'anomaly/**',
           'icons/**',
           'audio/**',
           'screenshots/**',

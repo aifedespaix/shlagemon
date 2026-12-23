@@ -28,7 +28,8 @@ function onExit() {
 <template>
   <LayoutTitledPanel
     :title="immersive ? '' : title"
-    :exit-text="immersive ? '' : t('components.panel.Bar.exit')"
+    village
+    :show-exit="!immersive"
     @exit="onExit"
   >
     <div class="min-h-0 flex flex-1 flex-col p-1" md="p-2">

@@ -2,6 +2,7 @@
 import { slipEggLots } from '~/data/slipRoad'
 
 /** Rachat d'œufs : des lots, des Shlagpurs, un quota par jour. Les œufs psy partent en dernier. */
+const { fmt } = useNumberFormat()
 const audio = useAudioStore()
 const { t } = useI18n()
 const slip = useSlipRoadStore()
@@ -25,7 +26,7 @@ function sell(id: string) {
       <h3 class="m-0 text-sm tracking-wide uppercase">
         {{ t('components.pc.Oignon.eggs.sellTitle') }}
       </h3>
-      <span class="text-xs text-[#8d8696]">{{ t('components.pc.Oignon.eggs.stock', { n: slip.eggTotal }) }} · {{ game.shlagpur }} Shlagpurs</span>
+      <span class="text-xs text-[#8d8696]">{{ t('components.pc.Oignon.eggs.stock', { n: slip.eggTotal }) }} · {{ fmt(game.shlagpur) }} Shlagpurs</span>
     </div>
     <p class="mb-3 mt-1 text-xs text-[#8d8696]">
       {{ t('components.pc.Oignon.eggs.sellText') }}

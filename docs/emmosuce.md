@@ -1,6 +1,7 @@
 # Émmosüce et Slip Road : paliers, arrivages, œufs
 
 - **Étal de l'heure** : potions et balls (familles de `utils/lootFloor.ts`) au seul palier que le joueur possède ou peut acheter (`tierCatalog`, même plancher que les loot boxes). Un palier plus haut débloqué change l'étal à la volée.
+- **Variété** (`buildShelf`) : un objet n'occupe qu'un rayon et l'étal propose au plus 2 objets d'évolution. Une rareté trop maigre (moins de 6 objets, par exemple les communs une fois dépassés) laisse place à un mélange de tout jusqu'à l'épique.
 - **Arrivages** (`data/emmosuceSpecials.ts`) : 9 articles rares, ouverts par les niveaux de cagnotte 1 à 4 (aucun au niveau 0). Prix en « victoires » (`dollarsPerWin` de la plus haute zone sauvage accessible) avec plancher en Shlagidollars ; actions Étron Coin au cours moins 2 % (inférieur aux 3 % de frais de revente). Quota par jour (`specialDay`, `specialBought`).
 - **Pas d'arbitrage** : un œuf coûte ~8 victoires à Émmosüce, Slip Road le rachète 6 à 9 Shlagpurs (≈ 4 à 5 victoires).
 

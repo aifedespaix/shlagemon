@@ -1,8 +1,8 @@
 fr:
-  used: Répulsif Fâchiste actif, 10 minutes de tranquillité.
-  renewed: 'Répulsif Fâchiste renouvelé ({left} en stock).'
-  empty: 'Plus de Répulsif Fâchiste en stock : le renouvellement automatique est coupé.'
+  used: Répulsif à fachos actif, 10 minutes de tranquillité.
+  renewed: 'Répulsif à fachos renouvelé ({left} en stock).'
+  empty: 'Plus de Répulsif à fachos en stock : le renouvellement automatique est coupé.'
 en:
-  used: Fach Repellent active, 10 quiet minutes.
-  renewed: 'Fach Repellent renewed ({left} left).'
-  empty: Out of Fach Repellent. Automatic renewal is off.
+  used: Fascist Repellent active, 10 quiet minutes.
+  renewed: 'Fascist Repellent renewed ({left} left).'
+  empty: Out of Fascist Repellent. Automatic renewal is off.

@@ -1,7 +1,7 @@
 fr:
   button: 'Anomalie : règles et objectif'
   title: L'anomalie
-  intro: La maladie de l'espace est tombée sur la région. Elle ne rend pas fort, elle rend fâché. Et elle ne repartira pas.
+  intro: La maladie de l'espace est tombée sur la région. Elle ne rend pas fort, elle rend facho. Et elle ne repartira pas.
   goal: Objectif
   goalText: Monte tous les Shlagémons au niveau 200, rareté 200.
   goalCount: '{n} / {total}'
@@ -35,7 +35,7 @@ fr:
     text: Ce type change chaque heure. Ses Shlagémons sortent plus souvent et rapportent deux fois plus de Schlags purs.
   ambush:
     title: Attaques surprises
-    text: Des dresseurs fâchés peuvent te tomber dessus. Tu peux fuir sans pénalité.
+    text: Des dresseurs fascistes peuvent te tomber dessus. Tu peux fuir sans pénalité.
   ultra:
     title: Ultra shiny
     text: Très rares, plus costauds, deux fois plus durs à capturer et cinq fois plus riches en Schlags purs.
@@ -45,7 +45,7 @@ fr:
 en:
   button: 'Anomaly: rules and goal'
   title: The anomaly
-  intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them angry. And it isn't going away.
+  intro: The space disease has fallen on the region. It doesn't make anyone strong, it makes them fascist. And it isn't going away.
   goal: Goal
   goalText: Raise every Shlagemon to level 200, rarity 200.
   goalCount: '{n} / {total}'
@@ -75,11 +75,11 @@ en:
     text: Own a Shlagemon at level 200 and rarity 200. It then goes on sale at the Laboratory shop.
   extrasTitle: Watch out for
   fach:
-    title: 'Angry Hour: {type}'
+    title: 'The Fach''Hour: {type}'
     text: This type changes every hour. Its Shlagemon show up more often and give twice the pure Schlags.
   ambush:
     title: Surprise attacks
-    text: Angry trainers may jump you. You can run away with no penalty.
+    text: Fascist trainers may jump you. You can run away with no penalty.
   ultra:
     title: Ultra shiny
     text: Very rare, tougher, twice as hard to capture and worth five times the pure Schlags.
