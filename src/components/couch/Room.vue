@@ -111,6 +111,7 @@ watch(() => couch.seats.length, (n, o) => {
 // --- Chaînes : une différente à chaque visite, et on peut zapper en touchant la télé.
 const channel = ref<CouchChannel>(pickChannel())
 const zapping = ref(false)
+const zaps = ref(0)
 
 // --- Ambiance : la musique se tait, la télé prend le relais.
 let soundId: number | undefined
@@ -128,6 +129,7 @@ function zap() {
   stopSound()
   channel.value = nextChannel(channel.value)
   zapping.value = true
+  zaps.value++
   audio.playSynthSfx('click', 'tv')
   setTimeout(() => {
     zapping.value = false
@@ -208,6 +210,8 @@ onBeforeUnmount(() => {
         </ul>
       </div>
     </section>
+
+    <CouchTvNews :index="zaps" />
 
     <UiButton size="lg" block :disabled="!couch.freeSeats || !anyAvailable" @click="openPicker">
       {{ couch.freeSeats ? t('components.couch.Room.pickBtn') : t('components.couch.Room.full') }}
