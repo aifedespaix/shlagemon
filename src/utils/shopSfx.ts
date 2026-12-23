@@ -15,7 +15,7 @@
  * - `br*` : élevage (accouplement payé, œuf récupéré) ; `egSet` : couveuse.
  * - `lb*` : laboratoire (achat, amélioration, départ et retour d'expédition).
  * - `sl*` : Slip Road (troc, vente d'œufs).
- * - `inn*` : auberge (coucher, réveil).
+ * - `inn*` : auberge (coucher, réveil, grillons et ronflements de nuit).
  */
 import { bus, hz, jingle, note, sweep } from './synthSfx'
 
@@ -27,7 +27,7 @@ export type ShopSfxKind
     | 'brStart' | 'brEgg' | 'egSet'
     | 'lbBuy' | 'lbUpgrade' | 'lbLaunch' | 'lbReturn'
     | 'slDeal' | 'slCash'
-    | 'innBed' | 'innWake'
+    | 'innBed' | 'innWake' | 'innCricket' | 'innSnore'
 
 /** Présence face aux sons échantillonnés (mesuré hors ligne : pics vers 0,1 à 0,55, sans saturation). */
 const GAIN = 1.6
@@ -463,6 +463,30 @@ const PLAYERS: Record<ShopSfxKind, Player> = {
       d: 0.8,
       wave: 'sine',
       g: 0.22,
+    })
+  },
+  // La nuit de l'auberge, à peine audible : un grillon, un ronflement.
+  innCricket: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.5)
+    for (let i = 0; i < 4; i++) {
+      note(ctx, o, {
+        at: i * 0.07,
+        f: 4300,
+        d: 0.04,
+        wave: 'sine',
+        g: 0.05,
+      })
+    }
+  },
+  innSnore: (ctx, dest, v) => {
+    const o = bus(ctx, dest, v, 0.8)
+    sweep(ctx, o, 0, 1.1, 110, 170, 0.14, 0.7)
+    note(ctx, o, {
+      at: 1.4,
+      f: 330,
+      d: 0.6,
+      wave: 'sine',
+      g: 0.04,
     })
   },
   innWake: (ctx, dest, v) => {
