@@ -9,6 +9,10 @@ const props = defineProps<{
   remaining: number
   affordOne: boolean
   affordAll: boolean
+  /** Points de fidélité pour un achat, et pour tout le rayon. */
+  pointsOne: number
+  pointsAll: number
+  fresh?: boolean
 }>()
 const emit = defineEmits<{ (e: 'buy', qty: number): void }>()
 const { t } = useI18n()
@@ -26,10 +30,11 @@ const RARITY_CLS = [
   <li
     v-if="item"
     class="item flex flex-col justify-between gap-1 border border-gray-200 rounded-2xl bg-white p-2 dark:border-gray-700 dark:bg-gray-800"
-    :class="{ 'opacity-55': out }"
+    :class="{ 'opacity-55': out, 'is-fresh': fresh }"
   >
     <div class="flex items-center justify-between gap-1">
       <span class="icon-box"><EmmosuceItemIcon :item="item" /></span>
+      <span v-if="fresh" class="news">{{ t('components.panel.Emmosuce.news.item') }}</span>
       <span class="sticker" role="img" :aria-label="t('components.panel.Emmosuce.shelf.discountAria', { n: shelfSlot.discount })">−{{ shelfSlot.discount }}%</span>
     </div>
     <div class="min-w-0">
@@ -37,6 +42,8 @@ const RARITY_CLS = [
         {{ t(item.name) }}
       </div>
       <span class="inline-block rounded-md px-1 text-[10px] font-bold" :class="RARITY_CLS[shelfSlot.rarity]">{{ t(`components.panel.Emmosuce.rarity.${shelfSlot.rarity}`) }}</span>
+      <span v-if="!out && pointsOne > 0" class="points text-emerald-700 dark:text-emerald-300">{{ t('components.panel.Emmosuce.news.points', { n: pointsOne }) }}</span>
+      <span v-else-if="!out && affordAll && remaining > 1 && pointsAll > 0" class="points text-emerald-700 dark:text-emerald-300">{{ t('components.panel.Emmosuce.news.pointsAll', { n: pointsAll }) }}</span>
     </div>
     <div class="flex flex-wrap items-baseline gap-x-1.5 text-sm font-bold" :class="!out && !affordOne ? 'text-red-700 dark:text-red-400' : ''">
       <UiCurrencyAmount :amount="shelfSlot.price" :currency="item.currency ?? 'shlagidolar'" compact />
@@ -70,6 +77,24 @@ const RARITY_CLS = [
 .icon-box :deep(span) {
   width: 2rem;
   height: 2rem;
+}
+.points {
+  margin-left: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+.is-fresh {
+  border-color: #ffd23f;
+  box-shadow: inset 0 0 0 1px #ffd23f;
+}
+.news {
+  margin-right: auto;
+  border-radius: 9999px;
+  background: #ffd23f;
+  color: #3a2a00;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 800;
 }
 .sticker {
   flex: none;
