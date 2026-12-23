@@ -6222,6 +6222,17 @@ components:
       claim: Réclamer
       chest: Finis toutes les quêtes pour le coffre de fête
       chestWon: Coffre de fête gagné
+    decor:
+      PremierAvril:
+        fish: Quelqu'un t'a collé un poisson. Ce n'est pas le plus gênant chez toi.
+        pigeon: Un pigeon demande à parler à ton responsable.
+        terms: Les conditions d'utilisation des caniveaux ont changé. Personne ne les a lues.
+        sock: Ta chaussette gauche vient d'obtenir son permis bateau.
+        mayor: Le maire inaugure un rond-point au milieu d'un autre rond-point.
+        cloud: 'Mise à jour du ciel disponible : 4 Mo de nuages gris.'
+        fridge: Un frigo abandonné se présente aux municipales. Il est en tête.
+        nothing: Il ne s'est rien passé. Merci de ne pas en parler.
+        april: Cette notification est un poisson. Ne la nourris pas.
   combo:
     BookModal:
       title: Carnet des mélanges ({found}/{total})
@@ -10949,6 +10960,10 @@ data:
       name: Pâques
     premier-avril:
       name: Premier avril
+      quests:
+        bancs: 'Pêche à la dynamite : gagner {n} combats'
+        friture: 'Petite friture : capturer {n} Shlagémons'
+        arete: 'Les arêtes à la poubelle : vider la corbeille du PC {n} fois'
     quatorze-juillet:
       name: 14 juillet
     rentree:

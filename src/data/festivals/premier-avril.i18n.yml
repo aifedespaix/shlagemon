@@ -1,4 +1,12 @@
 fr:
   name: Premier avril
+  quests:
+    bancs: 'Pêche à la dynamite : gagner {n} combats'
+    friture: 'Petite friture : capturer {n} Shlagémons'
+    arete: 'Les arêtes à la poubelle : vider la corbeille du PC {n} fois'
 en:
   name: April Fools
+  quests:
+    bancs: 'Dynamite fishing: win {n} fights'
+    friture: 'Small fry: catch {n} Shlagémon'
+    arete: 'Bin the fishbones: empty the PC trash {n} time'

@@ -6215,6 +6215,17 @@ components:
       claim: Claim
       chest: Finish every quest to get the festive chest
       chestWon: Festive chest earned
+    decor:
+      PremierAvril:
+        fish: Someone stuck a fish on you. It's not the most embarrassing thing about you.
+        pigeon: A pigeon would like to speak to your manager.
+        terms: The gutters have updated their terms of service. Nobody read them.
+        sock: Your left sock just got its boating licence.
+        mayor: The mayor is opening a roundabout in the middle of another roundabout.
+        cloud: 'Sky update available: 4 MB of grey clouds.'
+        fridge: A dumped fridge is running for mayor. It's leading the polls.
+        nothing: Nothing happened. Please don't mention it.
+        april: This notification is a fish. Do not feed it.
   combo:
     BookModal:
       title: Mix notebook ({found}/{total})
@@ -10949,6 +10960,10 @@ data:
       name: Easter
     premier-avril:
       name: April Fools
+      quests:
+        bancs: 'Dynamite fishing: win {n} fights'
+        friture: 'Small fry: catch {n} Shlagémon'
+        arete: 'Bin the fishbones: empty the PC trash {n} time'
     quatorze-juillet:
       name: Bastille Day
     rentree:
