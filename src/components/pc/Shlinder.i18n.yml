@@ -1,0 +1,44 @@
+fr:
+  discover: Découvrir
+  matches: Matchs
+  like: J'aime
+  pass: Non merci
+  age: '{name}, {age} ans'
+  banned: Compte suspendu
+  next: Suivant
+  emptyTitle: Plus personne à 3 km
+  emptyText: Élargis tes critères, ou baisse-les. Bats des rois pour voir de nouvelles têtes.
+  replay: Revoir les refusés
+  itsAMatch: C'est un match !
+  itsAMatchText: '{name} t''a liké aussi. Ça ne veut rien dire de bon.'
+  write: Écrire
+  keep: Continuer
+  noMatch: '{name} n''a pas répondu. Il faudrait peut-être le recontacter dans un autre état.'
+  noMatches: Aucun match. C'est peut-être mieux comme ça.
+  back: Retour aux matchs
+  newMatch: Nouveau match
+  answered: Conversation morte
+  dead: Vous ne pouvez plus répondre à cette conversation. Tant mieux.
+  swipeHint: Glisse la carte, ou utilise les flèches du clavier.
+en:
+  discover: Discover
+  matches: Matches
+  like: Like
+  pass: No thanks
+  age: '{name}, {age}'
+  banned: Account suspended
+  next: Next
+  emptyTitle: Nobody left within 3 km
+  emptyText: Widen your standards, or lower them. Beat kings to see new faces.
+  replay: See the rejected again
+  itsAMatch: It's a match!
+  itsAMatchText: '{name} liked you too. That can''t be good.'
+  write: Write
+  keep: Keep swiping
+  noMatch: '{name} didn''t answer. Maybe try again in a different state.'
+  noMatches: No match yet. Maybe it's for the best.
+  back: Back to matches
+  newMatch: New match
+  answered: Dead conversation
+  dead: You can no longer reply to this conversation. Good.
+  swipeHint: Drag the card, or use the arrow keys.
