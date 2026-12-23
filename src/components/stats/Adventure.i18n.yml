@@ -19,6 +19,14 @@ fr:
   hours: Tes heures de jeu
   month: 30 derniers jours
   monthNote: plus foncé = plus joué
+  journey: Quêtes et voyages
+  quests: Quêtes accomplies
+  claimed: Récompenses de quêtes prises
+  trips: Changements de zone
+  rests: Nuits à l'auberge
+  loot: Loot boxes
+  opened: Boîtes ouvertes
+  items: Objets sortis des boîtes
 en:
   playtime: Play time
   days: Days played
@@ -40,3 +48,11 @@ en:
   hours: Your playing hours
   month: Last 30 days
   monthNote: darker = played more
+  journey: Quests and travel
+  quests: Quests completed
+  claimed: Quest rewards claimed
+  trips: Zone changes
+  rests: Nights at the inn
+  loot: Loot boxes
+  opened: Boxes opened
+  items: Items out of boxes

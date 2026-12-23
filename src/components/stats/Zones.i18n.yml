@@ -1,0 +1,14 @@
+fr:
+  title: Tes zones
+  note: temps passé
+  species: '{n}/{total} espèces'
+  wins: '{n} victoire(s)'
+  more: Voir les {n} zones
+  less: Réduire
+en:
+  title: Your zones
+  note: time spent
+  species: '{n}/{total} species'
+  wins: '{n} win(s)'
+  more: See all {n} zones
+  less: Show less

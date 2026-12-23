@@ -12,6 +12,7 @@ fr:
   lvl: niv. {n}
   forgotten: Les oubliés
   forgottenNote: '{n} sans un combat'
+  victims: Tes victimes préférées
 en:
   hint: Tap a Shlagemon to open its sheet.
   captured: Most captured
@@ -26,3 +27,4 @@ en:
   lvl: lv. {n}
   forgotten: The forgotten ones
   forgottenNote: '{n} never fought'
+  victims: Your favourite victims

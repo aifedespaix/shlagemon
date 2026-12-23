@@ -442,6 +442,7 @@ declare module 'vue' {
     StatsSummary: typeof import('./components/stats/Summary.vue')['default']
     StatsTile: typeof import('./components/stats/Tile.vue')['default']
     StatsTrend: typeof import('./components/stats/Trend.vue')['default']
+    StatsZones: typeof import('./components/stats/Zones.vue')['default']
     ThemeToggle: typeof import('./components/ThemeToggle.vue')['default']
     UiAdaptiveDisplayer: typeof import('./components/ui/AdaptiveDisplayer.vue')['default']
     UiAnimatedNumber: typeof import('./components/ui/AnimatedNumber.vue')['default']

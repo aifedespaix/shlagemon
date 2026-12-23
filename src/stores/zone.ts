@@ -75,6 +75,7 @@ export const useZoneStore = defineStore('zone', () => {
         if (laboratory.isLegendaryBattleActive)
           laboratory.setLegendaryBattleActive(false)
         notifyEtron({ type: 'zone' })
+        useStatsStore().recordTrip()
       }
       currentId.value = id
       selectedAt.value = Date.now()

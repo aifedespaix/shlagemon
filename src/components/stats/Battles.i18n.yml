@@ -24,6 +24,7 @@ fr:
   zones: Victoires par zone
   luck: Ta chance
   luckNote: captures réussies − attendues
+  perCatch: Balls par capture
 en:
   ratio: Wins and losses
   rate: '{n}% wins'
@@ -50,3 +51,4 @@ en:
   zones: Wins per zone
   luck: Your luck
   luckNote: catches made − expected
+  perCatch: Balls per catch

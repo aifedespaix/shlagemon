@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import type { PcGameId } from '~/data/pc/games'
+import { miniGames } from '~/data/minigames'
 import { musicTracks } from '~/data/musicCatalog'
+import { pcGames as PC_GAMES } from '~/data/pc/games'
+import { formatPlaytime } from '~/utils/dexStats'
 import { pixelsToDataUrl } from '~/utils/pcImage'
 
 const { t } = useI18n()
@@ -12,6 +16,7 @@ const pcGames = usePcGamesStore()
 const slipRoad = useSlipRoadStore()
 const bar = useBarStore()
 const dex = useShlagedexStore()
+const lab = useLaboratoryStore()
 const { fmt } = useNumberFormat()
 const k = 'components.stats.Leisure'
 
@@ -48,6 +53,52 @@ const favourites = computed(() => Object.entries(stats.plays)
         ]
       : []
   }))
+
+/** Temps et victoires de chaque mini-jeu, village et PC confondus. */
+const played = computed(() => {
+  const village = miniGames.map(game => ({
+    label: t(game.name),
+    sec: stats.games[game.id]?.sec ?? 0,
+    wins: stats.games[game.id]?.wins ?? 0,
+  }))
+  const pc = Object.keys(PC_GAMES).map(id => ({
+    label: t(`components.pc.Screen.apps.${id}`),
+    sec: stats.games[`pc:${id}`]?.sec ?? 0,
+    wins: pcGames.wins[id as PcGameId] ?? 0,
+  }))
+  return [
+    ...village,
+    ...pc,
+  ]
+    .filter(g => g.sec || g.wins)
+    .sort((a, b) => b.sec - a.sec || b.wins - a.wins)
+    .map(g => ({
+      label: g.label,
+      value: t(`${k}.played`, {
+        time: formatPlaytime(g.sec),
+        n: fmt(g.wins),
+      }),
+    }))
+})
+
+const space = computed(() => [
+  {
+    label: t(`${k}.asteroids`),
+    value: fmt(lab.hits),
+  },
+  {
+    label: t(`${k}.combo`),
+    value: fmt(lab.bestCombo),
+  },
+  {
+    label: t(`${k}.waves`),
+    value: fmt(lab.wavesWon),
+  },
+  {
+    label: t(`${k}.legendaries`),
+    value: fmt(lab.legendaryEncounters),
+  },
+])
 
 const tiles = computed(() => [
   {
@@ -119,10 +170,6 @@ const nights = computed(() => [
     }),
   },
   {
-    label: t(`${k}.boxes`),
-    value: tally('box'),
-  },
-  {
     label: t(`${k}.jackpots`),
     value: tally('jackpot'),
   },
@@ -145,8 +192,14 @@ const nights = computed(() => [
       <StatsCard :title="t(`${k}.invoice`)">
         <StatsLines :rows="invoice" />
       </StatsCard>
-      <StatsCard :title="t(`${k}.pcGames`)">
-        <StatsBars :rows="pcWins" />
+      <StatsCard :title="t(`${k}.games`)" :note="t(`${k}.gamesNote`)">
+        <p v-if="!played.length" class="text-xs opacity-60">
+          {{ t('components.stats.Modal.empty') }}
+        </p>
+        <StatsLines v-else :rows="played" />
+      </StatsCard>
+      <StatsCard v-if="lab.unlocked" :title="t(`${k}.space`)">
+        <StatsLines :rows="space" />
       </StatsCard>
       <StatsCard :title="t(`${k}.gallery`)">
         <p v-if="!gallery.length" class="text-xs opacity-60">

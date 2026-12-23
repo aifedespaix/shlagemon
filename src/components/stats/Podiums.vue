@@ -53,6 +53,10 @@ const boards = computed(() => [
     rows: ofMons(m => m.record?.mainSec ?? 0, v => formatPlaytime(v)),
   },
   {
+    id: 'victims',
+    rows: ofSpecies(id => stats.species[id].beat ?? 0),
+  },
+  {
     id: 'nemesis',
     rows: ofSpecies(id => stats.species[id].ko ?? 0),
   },

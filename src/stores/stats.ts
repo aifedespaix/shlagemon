@@ -16,6 +16,8 @@ export interface SpeciesStat {
   ko?: number
   /** Balls lancées sur elle. */
   balls?: number
+  /** Fois où tu l'as vaincue. */
+  beat?: number
 }
 
 export interface DexDone {
@@ -72,6 +74,16 @@ export const useStatsStore = defineStore('stats', () => {
   const slip = ref({ trades: 0, scams: 0, eggs: 0 })
   /** Captures attendues (somme des chances) et réussies, par ball. */
   const luck = ref<Partial<Record<BallId, { expected: number, caught: number }>>>({})
+
+  /** Secondes passées dans chaque zone (au plus une entrée par zone). */
+  const zoneSec = ref<Record<string, number>>({})
+  /** Mini-jeux des villages (`id`) et jeux des PC (`pc:id`). */
+  const games = ref<Record<string, { sec: number, played: number, wins: number }>>({})
+  /** Loot boxes ouvertes par palier, et objets sortis des boîtes. */
+  const boxes = ref<Record<string, number>>({})
+  const boxItems = ref(0)
+  const trips = ref(0)
+  const rests = ref(0)
 
   const isVisible = ref(false)
   const unlocked = computed(() => dexDone.value !== null)
@@ -133,12 +145,36 @@ export const useStatsStore = defineStore('stats', () => {
     slip.value[kind] += n
   }
 
-  /** Un relevé de présence : jour, heure, Shlagémon principal. */
+  function recordGame(key: string, sec: number, result?: 'win' | 'lose' | 'draw') {
+    const stat = games.value[key] ??= { sec: 0, played: 0, wins: 0 }
+    stat.sec += Math.max(0, Math.round(sec))
+    if (result)
+      stat.played += 1
+    if (result === 'win')
+      stat.wins += 1
+  }
+
+  function recordBox(tier: string, items: number) {
+    boxes.value[tier] = (boxes.value[tier] ?? 0) + 1
+    boxItems.value += items
+  }
+
+  function recordTrip() {
+    trips.value += 1
+  }
+
+  function recordRest() {
+    rests.value += 1
+  }
+
+  /** Un relevé de présence : jour, heure, zone, Shlagémon principal. */
   function tick(seconds: number) {
     const day = today()
     day.sec += seconds
     day.species = useShlagedexStore().capturedBaseIds.size
     hours.value[new Date().getHours()] += seconds
+    const zone = useZoneStore().currentId
+    zoneSec.value[zone] = (zoneSec.value[zone] ?? 0) + seconds
     bump(owned(useShlagedexStore().activeShlagemon?.id), { mainSec: seconds })
   }
 
@@ -171,6 +207,8 @@ export const useStatsStore = defineStore('stats', () => {
     }
     else if (outcome === 'win') {
       today().wins += 1
+      const stat = speciesStat(enemy.base.id)
+      stat.beat = (stat.beat ?? 0) + 1
       streak.value += 1
       bestStreak.value = Math.max(bestStreak.value, streak.value)
     }
@@ -299,6 +337,9 @@ export const useStatsStore = defineStore('stats', () => {
       sinceShiny,
       longestDrought,
       bestHit,
+      boxItems,
+      trips,
+      rests,
     ])
       counter.value = 0
     bestHitMon.value = null
@@ -316,6 +357,9 @@ export const useStatsStore = defineStore('stats', () => {
     plays.value = {}
     slip.value = { trades: 0, scams: 0, eggs: 0 }
     luck.value = {}
+    zoneSec.value = {}
+    games.value = {}
+    boxes.value = {}
     isVisible.value = false
   }
 
@@ -347,6 +391,16 @@ export const useStatsStore = defineStore('stats', () => {
     plays,
     slip,
     luck,
+    zoneSec,
+    games,
+    boxes,
+    boxItems,
+    trips,
+    rests,
+    recordGame,
+    recordBox,
+    recordTrip,
+    recordRest,
     recordMoney,
     recordCasino,
     recordInvest,
