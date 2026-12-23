@@ -88,13 +88,13 @@ fr:
       skip: Continuer les recherches
     victory:
       text: 'Nous avons neutralisé {name}, mais la bête s’est dissipée avant la capture. On recalibre les capteurs et on retente dès qu’un nouveau signal apparaît.'
-      continue: Retour au laboratoire
+      continue: Retour au vaisseau
     defeat:
       text: '{name} nous a repoussés, mais ses effluves saturent encore nos filtres. Reprends ton souffle, on le coincera au prochain essai.'
-      continue: Retour au laboratoire
+      continue: Retour au vaisseau
     capture:
       text: 'Incroyable ! {name} est sécurisé dans ta Shlagéball. Tout le laboratoire applaudit ta prouesse !'
-      continue: Retour au laboratoire
+      continue: Retour au vaisseau
     post:
       intro:
         text: "On a isolé un spécimen d'élite : {name}. Sa puissance dépasse nos mesures."
@@ -102,13 +102,13 @@ fr:
         skip: Continuer les recherches
       victory:
         text: "{name} s'est volatilisé avant que nous puissions conserver l'échantillon. Les capteurs se sont enrichis ; on relance la traque dès qu'un nouveau signal répond."
-        continue: Retour au laboratoire
+        continue: Retour au vaisseau
       defeat:
         text: 'Le spécimen {name} a tenu bon. Ses données nourrissent toutefois nos scanners : reprends ton souffle, on retente bientôt.'
-        continue: Retour au laboratoire
+        continue: Retour au vaisseau
       capture:
         text: Magnifique ! {name} rejoint ta collection. J'ai fusionné ses caractéristiques avec ton exemplaire pour conserver le meilleur des deux.
-        continue: Retour au laboratoire
+        continue: Retour au vaisseau
   legendaryBattle:
     title: Signal légendaire intercepté
     eliteTitle: Spécimen d'élite détecté
@@ -208,13 +208,13 @@ en:
       skip: Continue research
     victory:
       text: "We overpowered {name}, but it vaporised before the ball latched. Let's recalibrate and strike again soon."
-      continue: Back to the lab
+      continue: Back to the ship
     defeat:
       text: "{name} overwhelmed us, yet its scent still floods the filters. Catch your breath—we'll corner it on the next attempt."
-      continue: Back to the lab
+      continue: Back to the ship
     capture:
       text: 'Outstanding! {name} is sealed in your Shlagéball. The entire lab is cheering!'
-      continue: Back to the lab
+      continue: Back to the ship
     post:
       intro:
         text: "We've isolated an elite specimen: {name}. Its power is off the charts."
@@ -222,13 +222,13 @@ en:
         skip: Continue research
       victory:
         text: "We subdued {name}, but the sample dissipated before we preserved it. The scanners are richer—we'll relaunch the chase soon."
-        continue: Back to the lab
+        continue: Back to the ship
       defeat:
         text: "{name} resisted, yet the readings grew stronger. Catch your breath—we'll resume the hunt shortly."
-        continue: Back to the lab
+        continue: Back to the ship
       capture:
         text: "Brilliant! {name} is secured. I've merged its traits with your specimen so only the best stats remain."
-        continue: Back to the lab
+        continue: Back to the ship
   legendaryBattle:
     title: Legendary Signal Intercepted
     eliteTitle: Elite Specimen Detected

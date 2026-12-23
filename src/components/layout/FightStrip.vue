@@ -18,6 +18,7 @@ const mainPanel = useMainPanelStore()
 const zoneStore = useZoneStore()
 /** Village recap: its name and the progress of the player there. */
 const isVillage = computed(() => !mainPanel.isBattle)
+const isLaboratory = computed(() => mainPanel.current === 'laboratory')
 const { objectives, doneCount, percent: villagePercent } = useVillageProgress()
 
 /** Game alone in a wild fight: the strip is the zone bar (travel only; captures and wins live in the scene's info band). */
@@ -135,7 +136,7 @@ const dragStyle = computed(() => swipe.dragging.value
         <span class="truncate text-gray-900 font-semibold dark:text-gray-100">{{ t(zoneStore.current.name) }}</span>
       </div>
       <!-- Desktop: round button over the strip. Mobile: the central button of the app bar sits here, in front of it. -->
-      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" />
+      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" :laboratory="isLaboratory" />
       <span v-else aria-hidden="true" />
       <div v-if="objectives.length" class="side min-w-0 flex items-center justify-end gap-1.5 text-[11px]">
         <span class="truncate text-gray-500 dark:text-gray-400">{{ t('components.layout.FightStrip.progress') }}</span>
@@ -163,7 +164,7 @@ const dragStyle = computed(() => swipe.dragging.value
       </div>
 
       <!-- Desktop: round button over the strip. Mobile: the central button of the app bar sits here, in front of it. -->
-      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" />
+      <LayoutBackToSceneButton v-if="showBack" :village="isVillage" :laboratory="isLaboratory" />
       <span v-else aria-hidden="true" />
 
       <div class="side min-w-0 flex flex-row-reverse items-center gap-1.5">

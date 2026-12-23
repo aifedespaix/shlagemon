@@ -1174,6 +1174,7 @@ components:
           back:
             combat: Revenir au combat
             village: Revenir au village
+            laboratory: Revenir au labo
             game: Revenir au jeu
           here:
             combat: Combat en cours
@@ -1186,6 +1187,7 @@ components:
         back: Retour
         combat: Combat
         village: Village
+        laboratory: Labo
       mapBlocked: Carte fermée pendant un combat de dresseur, finis-le d'abord
       settings: Paramètres
       notifications: Notifications
@@ -1208,8 +1210,10 @@ components:
     BackToSceneButton:
       fight: Retour au combat
       village: Retour au village
+      laboratory: Retour au labo
       ariaFight: Fermer la carte et retourner au combat
       ariaVillage: Fermer la carte et retourner au village
+      ariaLaboratory: Fermer la carte et retourner au laboratoire
       key: Échap
     QuitConfirm:
       title: Revenir au menu principal ?
@@ -1681,13 +1685,13 @@ components:
           skip: Continuer les recherches
         victory:
           text: Nous avons neutralisé {name}, mais la bête s’est dissipée avant la capture. On recalibre les capteurs et on retente dès qu’un nouveau signal apparaît.
-          continue: Retour au laboratoire
+          continue: Retour au vaisseau
         defeat:
           text: '{name} nous a repoussés, mais ses effluves saturent encore nos filtres. Reprends ton souffle, on le coincera au prochain essai.'
-          continue: Retour au laboratoire
+          continue: Retour au vaisseau
         capture:
           text: Incroyable ! {name} est sécurisé dans ta Shlagéball. Tout le laboratoire applaudit ta prouesse !
-          continue: Retour au laboratoire
+          continue: Retour au vaisseau
         post:
           intro:
             text: "On a isolé un spécimen d'élite : {name}. Sa puissance dépasse nos mesures."
@@ -1695,13 +1699,13 @@ components:
             skip: Continuer les recherches
           victory:
             text: "{name} s'est volatilisé avant que nous puissions conserver l'échantillon. Les capteurs se sont enrichis ; on relance la traque dès qu'un nouveau signal répond."
-            continue: Retour au laboratoire
+            continue: Retour au vaisseau
           defeat:
             text: 'Le spécimen {name} a tenu bon. Ses données nourrissent toutefois nos scanners : reprends ton souffle, on retente bientôt.'
-            continue: Retour au laboratoire
+            continue: Retour au vaisseau
           capture:
             text: Magnifique ! {name} rejoint ta collection. J'ai fusionné ses caractéristiques avec ton exemplaire pour conserver le meilleur des deux.
-            continue: Retour au laboratoire
+            continue: Retour au vaisseau
       legendaryBattle:
         title: Signal légendaire intercepté
         missingTeam: Aucun Shlagémon prêt au combat. Sélectionne un compagnon avant de relancer la capture.

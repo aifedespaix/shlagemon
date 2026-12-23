@@ -502,6 +502,15 @@ function backToHub() {
   hasStarted.value = false
 }
 
+// Retour mobile / Échap depuis l'espace : retour à l'accueil du labo, pas au village.
+// Il ne coupe pas un combat en cours. Le plein écran, activé après, répond en premier.
+useBackLayer(() => {
+  if (isBattleActive.value || finaleState.value === 'battle')
+    toast.info(t('components.layout.QuitConfirm.fightRunning'), { category: 'system', level: 0, pop: true })
+  else
+    backToHub()
+}, () => hasStarted.value)
+
 const legendaryDialogTree = computed<DialogNode[] | null>(() => {
   if (isFinaleActive.value)
     return null
@@ -1865,7 +1874,7 @@ const ui = useUIStore()
                 :aria-label="t('components.panel.Laboratory.hub')"
                 @click="backToHub"
               >
-                <div class="i-carbon-home" />
+                <div class="i-carbon:chemistry" />
                 <span v-if="expeditions.readyCount > 0" class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-amber-400 px-1 text-center text-[10px] text-slate-900 leading-4">{{ expeditions.readyCount }}</span>
               </UiButton>
             </div>

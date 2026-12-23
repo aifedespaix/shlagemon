@@ -2,20 +2,25 @@
 /**
  * Desktop, map open: round button in the middle of the strip that closes the
  * map and brings the scene back (swords for the fight, a house for the
- * village). It is a little bigger than the strip so it stands out and sticks
+ * village, a flask for the laboratory). It is a little bigger than the strip so it stands out and sticks
  * out of it a bit. On hover or focus it zooms in softly (no rotation); the
  * label lives in the tooltip.
  */
-const props = defineProps<{ village?: boolean }>()
+const props = defineProps<{ village?: boolean, laboratory?: boolean }>()
 const { t } = useI18n()
 const layout = useLayoutStore()
 
-const label = computed(() => props.village
-  ? t('components.layout.BackToSceneButton.village')
-  : t('components.layout.BackToSceneButton.fight'))
-const aria = computed(() => props.village
-  ? t('components.layout.BackToSceneButton.ariaVillage')
-  : t('components.layout.BackToSceneButton.ariaFight'))
+const label = computed(() => t(`components.layout.BackToSceneButton.${props.laboratory
+  ? 'laboratory'
+  : props.village ? 'village' : 'fight'}`))
+const aria = computed(() => t(`components.layout.BackToSceneButton.${props.laboratory
+  ? 'ariaLaboratory'
+  : props.village ? 'ariaVillage' : 'ariaFight'}`))
+const icon = computed(() => {
+  if (props.laboratory)
+    return 'i-carbon:chemistry'
+  return props.village ? 'i-carbon:home' : 'i-mdi:sword-cross'
+})
 </script>
 
 <template>
@@ -27,7 +32,7 @@ const aria = computed(() => props.village
       :aria-label="aria"
       @click="layout.backToGame()"
     >
-      <span :class="village ? 'i-carbon:home' : 'i-mdi:sword-cross'" class="back-icon" aria-hidden="true" />
+      <span :class="icon" class="back-icon" aria-hidden="true" />
     </button>
   </span>
 </template>

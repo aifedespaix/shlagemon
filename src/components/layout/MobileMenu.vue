@@ -80,14 +80,17 @@ onBeforeUnmount(cancelLongPress)
  * - outil ouvert : même rond plein, un appui revient au jeu ;
  * - jeu seul : rond cerclé « Carte », un appui ouvre la carte (refusé pendant un combat de dresseur).
  */
-const scene = computed<'combat' | 'village' | 'game'>(() => panel.isBattle
-  ? 'combat'
-  : panel.current === 'village'
-    ? 'village'
-    : 'game')
+const scene = computed<'combat' | 'village' | 'laboratory' | 'game'>(() => {
+  if (panel.isBattle)
+    return 'combat'
+  if (panel.current === 'village' || panel.current === 'laboratory')
+    return panel.current
+  return 'game'
+})
 const SCENE_ICONS = {
   combat: 'i-game-icons:crossed-swords',
   village: 'i-carbon:home',
+  laboratory: 'i-carbon:chemistry',
   game: 'i-carbon-game-console',
 } as const
 /** The map is shut during a trainer fight: the button says why instead of doing nothing. */
