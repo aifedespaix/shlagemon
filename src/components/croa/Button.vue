@@ -3,7 +3,8 @@ import { spaceCroa } from '~/data/items/wearables/spaceCroa'
 
 /**
  * Bouton du Croa de l'espace, placé à côté du Multi-EXP (liste Shlagédex).
- * Icône seule ; la pastille dit l'état : verte = actif, grise = éteint.
+ * Icône seule ; la pastille dit l'état : verte = actif, grise = éteint,
+ * et le cadre suit (voir `data-state` dans ui/Button.vue).
  */
 defineProps<{ size?: 'xs' | 'sm' | 'md' }>()
 const { t } = useI18n()
@@ -23,7 +24,8 @@ const label = computed(() => {
     v-if="resistance.croaUnlocked"
     v-tooltip="label"
     :aria-label="label"
-    :class="{ 'saturate-0': !croa.enabled, 'croa-alert': croa.needsBalls }"
+    :class="{ 'croa-alert': croa.needsBalls }"
+    :data-state="croa.needsBalls ? 'todo' : croa.enabled ? 'on' : 'off'"
     :size="size ?? 'sm'"
     variant="outline"
     type="primary"
@@ -40,13 +42,9 @@ const label = computed(() => {
 </template>
 
 <style>
-/* Alerte : plus de balles utilisables, le bouton passe en orange */
-.croa-alert {
-  border-color: rgb(249 115 22) !important;
-  color: rgb(194 65 12) !important;
-  background: rgb(249 115 22 / 0.14) !important;
-}
-.dark .croa-alert {
-  color: rgb(253 186 116) !important;
+/* Alerte : plus de balles utilisables, le bouton passe en orange plein */
+.ui-btn.croa-alert[data-state] {
+  --state-c: #ea580c;
+  --state-on: #fff;
 }
 </style>

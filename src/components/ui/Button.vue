@@ -344,6 +344,45 @@ function handleClick(e: MouseEvent) {
   width: 100%;
 }
 
+/*
+ * Boutons d'outils « endgame » (loot boxes, potions actives, Multi-EXP, Croa,
+ * ceinture) : `data-state` dit s'il se passe quelque chose.
+ * `todo` = plein (à faire), `on` = liseré épais (en service), `off` = gris fin.
+ */
+.ui-btn[data-state] {
+  --state-c: rgb(var(--brand-solid));
+  --state-on: rgb(var(--brand-on));
+}
+.ui-btn[data-variant='outline'][data-state='on'] {
+  border: 2.5px solid var(--state-c);
+  background: color-mix(in srgb, var(--state-c) 12%, var(--btn-surface));
+  --btn-hov: color-mix(in srgb, var(--state-c) 20%, var(--btn-surface));
+  --btn-act: color-mix(in srgb, var(--state-c) 30%, var(--btn-surface));
+}
+.ui-btn[data-variant='outline'][data-state='todo'] {
+  border: 2.5px solid var(--state-c);
+  background: var(--state-c);
+  color: var(--state-on);
+  --btn-hov: color-mix(in srgb, var(--state-c) 88%, black);
+  --btn-act: color-mix(in srgb, var(--state-c) 76%, black);
+}
+/* L'icône garde sa couleur propre, sauf sur fond plein. */
+.ui-btn[data-state='todo'] > [class*='i-'] {
+  color: var(--state-on);
+}
+.ui-btn[data-state='todo'] > .ui-corner-badge--tr {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.ui-btn[data-variant='outline'][data-state='off'] {
+  border: 1px solid rgb(148 163 184 / 0.45);
+  --btn-hov: rgb(148 163 184 / 0.14);
+  --btn-act: rgb(148 163 184 / 0.24);
+}
+.ui-btn[data-state='off'] > [class*='i-'] {
+  filter: saturate(0);
+  opacity: 0.55;
+}
+
 /* Indicateur de chargement */
 .ui-btn__spin {
   flex: none;

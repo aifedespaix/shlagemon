@@ -38,7 +38,7 @@ const label = computed(() => `${t('components.boost.Chip.title')} : ${summary.va
       v-tooltip="label"
       :aria-label="label"
       :count="activeCount"
-      :dim="activeCount === 0 && auto.activeCount === 0"
+      :data-state="activeCount > 0 || auto.activeCount > 0 ? 'on' : 'off'"
       aria-haspopup="dialog"
       @click="modal.open()"
     >
