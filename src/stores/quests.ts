@@ -21,6 +21,8 @@ export const useQuestsStore = defineStore('quests', () => {
   const initialised = ref(false)
   /** Les petites boîtes des quêtes déjà réclamées ont été distribuées. */
   const smallBoxes = ref(false)
+  /** L'épilogue d'après le boss a été montré. */
+  const epilogueSeen = ref(false)
   const tab = ref<'quests' | 'achievements'>('quests')
   /** Arc d'Ondéjeune : camp choisi et jour du choix. */
   const arcSide = ref<'caillou' | 'ondejeune' | null>(null)
@@ -125,6 +127,7 @@ export const useQuestsStore = defineStore('quests', () => {
     selected.value = 'main'
     initialised.value = false
     smallBoxes.value = false
+    epilogueSeen.value = false
     tab.value = 'quests'
     arcSide.value = null
     arcChoiceDay.value = null
@@ -138,6 +141,7 @@ export const useQuestsStore = defineStore('quests', () => {
     selected,
     initialised,
     smallBoxes,
+    epilogueSeen,
     tab,
     arcSide,
     arcChoiceDay,
