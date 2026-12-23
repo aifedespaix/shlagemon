@@ -45,6 +45,7 @@ export const useQuests = createSharedComposable(() => {
   const resistance = useResistanceStore()
   const laboratory = useLaboratoryStore()
   const achievements = useAchievementsStore()
+  const pcFiles = usePcFilesStore()
   const factory = useFactoryStore()
   const emmosuce = useEmmosuceStore()
   const casino = useCasinoStore()
@@ -65,6 +66,8 @@ export const useQuests = createSharedComposable(() => {
     const values = featureAchievementValues(achievements.counters.tallies)
     const extra: Record<string, () => number> = {
       kings: () => Object.values(progress.kingsDefeated).filter(Boolean).length,
+      // Un fichier jeté, ou déjà une corbeille vidée.
+      bin: () => pcFiles.trashed.length + (achievements.counters.tallies.trash ?? 0),
       multiexp: () => multiExpOn
         ? 1
         : 0,
@@ -476,7 +479,7 @@ export const useQuests = createSharedComposable(() => {
     .sort((a, b) => Number(!a.step) - Number(!b.step)))
 
   /** Libellé d'une étape de série (`n` à partir de 1) ou sa réplique. */
-  function seriesText(id: string, n: number, what: 'title' | 'line') {
+  function seriesText(id: string, n: number, what: 'title' | 'line' | 'hint') {
     return i18n.global.t(`data.questSeries.${id}.steps.${n}.${what}`)
   }
 

@@ -28,6 +28,7 @@ declare module 'vue' {
     AnomalySceneRadio: typeof import('./components/anomaly/scene/Radio.vue')['default']
     AnomalySceneTitle: typeof import('./components/anomaly/scene/Title.vue')['default']
     AnomalySceneUprising: typeof import('./components/anomaly/scene/Uprising.vue')['default']
+    AnomalySpoken: typeof import('./components/anomaly/Spoken.vue')['default']
     AnomalyWords: typeof import('./components/anomaly/Words.vue')['default']
     ArenaBattleHeader: typeof import('./components/arena/BattleHeader.vue')['default']
     ArenaCombatant: typeof import('./components/arena/Combatant.vue')['default']

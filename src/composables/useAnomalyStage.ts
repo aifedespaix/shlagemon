@@ -1,6 +1,7 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type { useAnomalyScore } from '~/composables/useAnomalyScore'
 import { BEAT_SECONDS } from '~/utils/anomalyScore'
+import { speechTimes } from '~/utils/anomalySpeech'
 
 /** Délai entre deux mots qui claquent à l'écran. */
 export const WORD_SECONDS = 0.13
@@ -101,6 +102,49 @@ export function useAnomalyScene() {
       }, i * beats * BEAT_SECONDS / syllables)
     }
   }
+  /**
+   * Voix lettre par lettre, calée sur `AnomalySpoken` (même texte, même durée).
+   * `talk` : petite voix bougonne ; `murmur` : souffle grave qui résonne.
+   */
+  function speak(text: string, seconds: number, pitch: number, mood: 'talk' | 'murmur' = 'talk') {
+    const times = speechTimes(text, seconds)
+    ;[...text].forEach((char, i) => {
+      if (!/[\p{L}\d]/u.test(char))
+        return
+      const vowel = /[aeiouyàâéèêëîïôöùûü]/i.test(char)
+      // La même lettre donne toujours la même note : on finit par « entendre » les mots.
+      const note = pitch + char.toLowerCase().charCodeAt(0) % 7 + (vowel
+        ? 3
+        : 0)
+      if (mood === 'murmur') {
+        score.tone(note, 0.3, {
+          vol: 0.13,
+          attack: 0.05,
+          cutoff: 700,
+          wet: 0.9,
+          to: note - 2,
+        }, times[i])
+        score.tone(note + 12.3, 0.2, {
+          type: 'triangle',
+          vol: 0.05,
+          attack: 0.05,
+          wet: 0.9,
+        }, times[i])
+        return
+      }
+      score.tone(note, vowel
+        ? 0.085
+        : 0.045, {
+        type: 'square',
+        vol: 0.11,
+        cutoff: 1700,
+        wet: 0.12,
+        to: note + (vowel
+          ? 1.5
+          : -2),
+      }, times[i])
+    })
+  }
   /** Un déclic par mot, au rythme de `AnomalyWords`. */
   function tick(text: string, midi = 62) {
     text.split(' ').forEach((_, i) => {
@@ -116,6 +160,7 @@ export function useAnomalyScene() {
     ramp,
     clear,
     babble,
+    speak,
     tick,
   }
 }

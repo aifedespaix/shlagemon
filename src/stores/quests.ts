@@ -13,6 +13,8 @@ export const useQuestsStore = defineStore('quests', () => {
   const done = ref<Record<string, true>>({})
   const claimed = ref<Record<string, true>>({})
   const followed = ref<string[]>([])
+  /** Dernière quête consultée dans le panneau. */
+  const selected = ref('main')
   /** La sauvegarde existante a été relue une première fois (sans récompense). */
   const initialised = ref(false)
   /** Les petites boîtes des quêtes déjà réclamées ont été distribuées. */
@@ -75,6 +77,7 @@ export const useQuestsStore = defineStore('quests', () => {
     done.value = {}
     claimed.value = {}
     followed.value = []
+    selected.value = 'main'
     initialised.value = false
     smallBoxes.value = false
     tab.value = 'quests'
@@ -87,6 +90,7 @@ export const useQuestsStore = defineStore('quests', () => {
     done,
     claimed,
     followed,
+    selected,
     initialised,
     smallBoxes,
     tab,

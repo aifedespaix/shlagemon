@@ -14,10 +14,11 @@ import { dayKey } from '~/utils/dayKey'
 import { formatCompact } from '~/utils/formatCompact'
 
 /**
- * Guichet : trois étapes numérotées. 1) choisir ce qu'on donne, 2) combien,
- * 3) voir ce qu'on reçoit, avec le détail du calcul. Rien n'est caché.
+ * Guichet : un comptoir de change. Deux onglets (acheter des jetons, encaisser),
+ * « je donne », « je reçois », puis un seul bouton qui dit ce qui va se passer.
+ * Sur téléphone ce bouton reste tout en bas.
  */
-const emit = defineEmits<{ (e: 'exchanged', kind: 'in' | 'out'): void, (e: 'goBoxes'): void }>()
+const emit = defineEmits<{ (e: 'exchanged', kind: 'in' | 'out'): void, (e: 'play'): void }>()
 const casino = useCasinoStore()
 const sfx = usePcSfx()
 const { t, locale } = useI18n()
@@ -25,155 +26,165 @@ const { t, locale } = useI18n()
 const key = computed(() => dayKey(Date.now()))
 const level = computed(() => casino.level)
 
-type Side = CasinoCurrency | 'chips'
-const ROWS: { id: Side, icon: string }[] = [
-  { id: 'shlagidiamond', icon: 'i-mdi:diamond-stone' },
-  { id: 'shlagpur', icon: 'i-mdi:toilet' },
-  { id: 'shlagidolar', icon: 'i-mdi:currency-usd' },
-  { id: 'chips', icon: 'i-mdi:poker-chip' },
+const COINS: { id: CasinoCurrency, icon: string, tone: string }[] = [
+  { id: 'shlagidiamond', icon: 'i-mdi:diamond-stone', tone: 'text-sky-500' },
+  { id: 'shlagpur', icon: 'i-mdi:toilet', tone: 'text-emerald-600 dark:text-emerald-400' },
+  { id: 'shlagidolar', icon: 'i-mdi:currency-usd', tone: 'text-amber-500' },
 ]
-const side = ref<Side>('shlagidiamond')
+const tab = ref<'in' | 'out'>('in')
+const coin = ref<CasinoCurrency>('shlagidiamond')
 const qty = ref(0)
-/** Évite le « tic » de quantité quand c'est le code qui change la valeur. */
-let quiet = true
+const detail = ref(false)
+/** Dernier échange de la visite, confirmé à l'écran jusqu'au prochain geste. */
+const done = ref<{ kind: 'in' | 'out', got: number } | null>(null)
 
-const isOut = computed(() => side.value === 'chips')
-const available = computed(() => isOut.value
-  ? casino.chips
-  : casino.owned(side.value as CasinoCurrency))
+const isOut = computed(() => tab.value === 'out')
 /** Plafond de la quantité : le portefeuille, et pour les jetons le plafond du jour. */
 const maxQty = computed(() => isOut.value
   ? Math.min(casino.chips, casino.dollarCapLeft)
-  : available.value)
+  : casino.owned(coin.value))
 
 watch(maxQty, () => {
   qty.value = Math.min(qty.value, maxQty.value)
 })
-watch(qty, () => {
-  if (quiet) {
-    quiet = false
-    return
-  }
-  sfx.play('czStep')
-})
 
-function owns(id: Side) {
-  return id === 'chips'
-    ? Math.min(casino.chips, casino.dollarCapLeft)
+/** Les surplus partent d'un bloc ; l'argent liquide, lui, est laissé à zéro. */
+function fill(id: CasinoCurrency) {
+  return id === 'shlagidolar'
+    ? 0
     : casino.owned(id)
 }
 
 /** Valeur de départ : le dernier échange, sinon ce qui est le plus inutile (diamants, ShlagPurs). */
 function applyDefaults() {
   const last = casino.lastExchange
-  const order: Side[] = [
-    'shlagidiamond',
-    'shlagpur',
-    'chips',
-    'shlagidolar',
-  ]
-  const pick = (last && owns(last.side as Side) > 0
-    ? last.side as Side
-    : undefined)
-  ?? order.find(id => owns(id) > 0)
-  ?? 'shlagidiamond'
-  quiet = true
-  side.value = pick
-  // Les surplus partent d'un bloc ; l'argent liquide, lui, est laissé à zéro.
-  const fill = pick === 'shlagidolar'
-    ? 0
-    : last && last.side === pick
-      ? Math.min(last.qty, owns(pick))
-      : owns(pick)
-  qty.value = fill
+  if (last?.side === 'chips' && Math.min(casino.chips, casino.dollarCapLeft) > 0) {
+    tab.value = 'out'
+    qty.value = Math.min(last.qty, maxQty.value)
+    return
+  }
+  const lastCoin = COINS.find(c => c.id === last?.side && casino.owned(c.id) > 0)?.id
+  coin.value = lastCoin ?? COINS.find(c => casino.owned(c.id) > 0)?.id ?? 'shlagidiamond'
+  qty.value = lastCoin && last && coin.value !== 'shlagidolar'
+    ? Math.min(last.qty, casino.owned(lastCoin))
+    : fill(coin.value)
 }
 applyDefaults()
 
-function choose(id: Side) {
-  if (side.value !== id) {
-    quiet = true
-    side.value = id
-    qty.value = id === 'shlagidolar'
-      ? 0
-      : owns(id)
+function setTab(next: 'in' | 'out') {
+  if (tab.value === next)
+    return
+  tab.value = next
+  done.value = null
+  qty.value = next === 'out'
+    ? maxQty.value
+    : fill(coin.value)
+  sfx.play(next === 'out' && casino.dollarCapLeft <= 0
+    ? 'czDeny'
+    : 'czPick')
+}
+
+function choose(id: CasinoCurrency) {
+  done.value = null
+  if (coin.value !== id) {
+    coin.value = id
+    qty.value = fill(id)
   }
-  if (id === 'chips' && casino.dollarCapLeft <= 0)
-    sfx.play('czDeny')
-  else
-    sfx.play('czPick')
+  sfx.play('czPick')
+}
+
+function setQty(v: number) {
+  done.value = null
+  const next = Math.min(Math.max(0, Math.floor(v) || 0), maxQty.value)
+  if (next !== qty.value)
+    sfx.play('czStep')
+  qty.value = next
+}
+
+function onType(e: Event) {
+  const input = e.target as HTMLInputElement
+  setQty(Number(input.value.replace(/\D/g, '')))
+  input.value = String(qty.value)
 }
 
 const n = (v: number) => formatCompact(Math.floor(v), locale.value)
 const fmt = (v: number, digits = 1) => new Intl.NumberFormat(locale.value, { maximumFractionDigits: digits }).format(v)
-
-function rowLabel(id: Side) {
-  return t(`components.casino.Exchange.side.${id}`)
+const shortName = (id: CasinoCurrency) => t(`components.casino.Exchange.short.${id}`)
+/** Nom d'une monnaie accordé à la quantité, pour les phrases. */
+function unitName(id: CasinoCurrency, count: number) {
+  return t(`components.casino.Exchange.${count > 1
+    ? 'many'
+    : 'one'}.${id}`)
 }
-
-/** « 1 💎 = 8,6 jetons » (ou « 1 jeton = 25 $ »). */
-function rateText(id: Side): string {
-  if (id === 'chips') {
-    return t('components.casino.Exchange.rateOut', {
-      v: fmt(chipDollars(level.value) * RATE_OUT, 0),
-    })
-  }
-  const per = chipsPerUnit(id, level.value, key.value)
-  if (per >= 1) {
-    return t('components.casino.Exchange.rateIn', {
-      unit: rowLabel(id),
-      v: fmt(per, per < 10
-        ? 1
-        : 0),
-    })
-  }
-  return t('components.casino.Exchange.rateInSmall', {
-    unit: rowLabel(id),
-    n: fmt(1 / per, 1),
-  })
-}
-
-function trend(id: Side) {
-  return id === 'shlagidiamond' || id === 'shlagpur'
-    ? courseTrend(id, key.value)
-    : null
-}
+const outUnit = computed(() => t(isOut.value ? 'components.casino.Exchange.dollars' : 'components.casino.Exchange.chipsUnit'))
 
 const preview = computed(() => {
   const q = qty.value
-  if (q <= 0) {
-    return {
-      gross: 0,
-      fee: 0,
-      net: 0,
-      unitLabel: '',
-    }
-  }
+  if (q <= 0)
+    return { gross: 0, fee: 0, net: 0 }
   if (isOut.value) {
     const gross = Math.floor(q * chipDollars(level.value))
     const net = dollarsForChips(q, level.value)
-    return {
-      gross,
-      fee: gross - net,
-      net,
-      unitLabel: '',
-    }
+    return { gross, fee: gross - net, net }
   }
-  const dollars = q * todayDollars(side.value as CasinoCurrency, level.value, key.value)
+  const dollars = q * todayDollars(coin.value, level.value, key.value)
   const gross = Math.floor(dollars / chipDollars(level.value))
-  const net = casino.previewChips(side.value as CasinoCurrency, q)
-  return {
-    gross,
-    fee: gross - net,
-    net,
-    unitLabel: '',
+  const net = casino.previewChips(coin.value, q)
+  return { gross, fee: gross - net, net }
+})
+
+/** « 1 diamant = 35 jetons » (ou « 1,7 ShlagPurs = 1 jeton »), tendance et frais compris. */
+const rate = computed(() => {
+  if (isOut.value) {
+    return t('components.casino.Exchange.feeOut', {
+      pct: Math.round((1 - RATE_OUT) * 100),
+    })
   }
+  const per = chipsPerUnit(coin.value, level.value, key.value)
+  const base = per >= 1
+    ? t('components.casino.Exchange.rateIn', {
+        unit: unitName(coin.value, 1),
+        v: fmt(per, per < 10
+          ? 1
+          : 0),
+      })
+    : t('components.casino.Exchange.rateInSmall', {
+        n: fmt(1 / per),
+        unit: unitName(coin.value, 2),
+      })
+  const trend = coin.value === 'shlagidolar'
+    ? ''
+    : `${{
+      up: '▲',
+      down: '▼',
+      flat: '—',
+    }[courseTrend(coin.value, key.value)]} ${t(`components.casino.Exchange.trend.${courseTrend(coin.value, key.value)}`)}`
+  return [
+    `${base} ${trend}`.trim(),
+    t('components.casino.Exchange.feeIn', {
+      pct: Math.round(FEE_BUY * 100),
+    }),
+  ].join(', ')
 })
 
 const canDo = computed(() => qty.value > 0 && preview.value.net > 0)
 
-function presets(p: number) {
-  qty.value = Math.floor(maxQty.value * p)
-}
+const buttonLabel = computed(() => {
+  if (!canDo.value) {
+    if (isOut.value && casino.chips > 0 && casino.dollarCapLeft <= 0)
+      return t('components.casino.Exchange.capReached')
+    if (maxQty.value < 1)
+      return t('components.casino.Exchange.nothing')
+    return t('components.casino.Exchange.pickQty')
+  }
+  return t(`components.casino.Exchange.${isOut.value ? 'cashOut' : 'swap'}`, {
+    n: n(qty.value),
+    from: isOut.value
+      ? ''
+      : unitName(coin.value, qty.value),
+    to: n(preview.value.net),
+  })
+})
 
 function confirm() {
   if (!canDo.value) {
@@ -181,34 +192,17 @@ function confirm() {
     return
   }
   const out = isOut.value
-  if (out)
-    casino.exchangeOut(qty.value)
-  else
-    casino.exchangeIn(side.value as CasinoCurrency, qty.value)
+  const got = out
+    ? casino.exchangeOut(qty.value).dollars
+    : casino.exchangeIn(coin.value, qty.value)
   sfx.play(out ? 'czCashOut' : 'czExchange')
-  quiet = true
   qty.value = 0
+  done.value = {
+    kind: out ? 'out' : 'in',
+    got,
+  }
   emit('exchanged', out ? 'out' : 'in')
 }
-
-/** Libellé du bouton flottant : le résultat de l'échange, en toutes lettres. */
-const confirmDetail = computed(() => {
-  if (!canDo.value)
-    return ''
-  return t('components.casino.Exchange.confirmDetail', {
-    n: n(qty.value),
-    from: rowLabel(side.value).toLowerCase(),
-    to: n(preview.value.net),
-    unit: t(isOut.value ? 'components.casino.Exchange.dollars' : 'components.casino.Exchange.chipsUnit'),
-  })
-})
-const emptyReason = computed(() => {
-  if (isOut.value && casino.chips > 0 && casino.dollarCapLeft <= 0)
-    return t('components.casino.Exchange.capReached')
-  if (maxQty.value < 1)
-    return t('components.casino.Exchange.nothing')
-  return t('components.casino.Exchange.pickQty')
-})
 
 /** Raccourci : tous les diamants et ShlagPurs d'un coup, l'argent liquide reste intact. */
 const surplusChips = computed(() => (['shlagidiamond', 'shlagpur'] as const)
@@ -218,232 +212,158 @@ function exchangeSurplus() {
     sfx.play('czDeny')
     return
   }
+  let got = 0
   for (const c of ['shlagidiamond', 'shlagpur'] as const) {
     if (casino.owned(c) > 0)
-      casino.exchangeIn(c, casino.owned(c))
+      got += casino.exchangeIn(c, casino.owned(c))
   }
   sfx.play('czExchange')
-  quiet = true
   qty.value = 0
+  done.value = { kind: 'in', got }
   emit('exchanged', 'in')
 }
-
-const totalDollars = computed(() => {
-  const g = casino.owned.bind(casino)
-  return (['shlagidiamond', 'shlagpur', 'shlagidolar'] as const)
-    .reduce((s, c) => s + g(c) * todayDollars(c, level.value, key.value), 0)
-})
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
-    <div class="grid gap-3" lg="grid-cols-[1fr_16rem]">
-      <div class="flex flex-col gap-3">
-        <!-- 1. Ce que je donne -->
-        <section class="border border-gray-200 rounded-2xl bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-800/60">
-          <h3 class="step-title">
-            <span class="step-n">1</span>{{ t('components.casino.Exchange.step1') }}
-          </h3>
-          <div class="grid grid-cols-2 gap-2" sm="grid-cols-4" role="radiogroup" :aria-label="t('components.casino.Exchange.step1')">
-            <button
-              v-for="row in ROWS"
-              :key="row.id"
-              type="button"
-              role="radio"
-              :aria-checked="side === row.id"
-              class="relative min-h-24 flex flex-col items-center gap-0.5 border-2 rounded-2xl px-1.5 py-2 text-center transition focus-visible:outline-2 focus-visible:outline-amber-500"
-              :class="side === row.id
-                ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40'
-                : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 hover:border-amber-300'"
-              @click="choose(row.id)"
-            >
-              <span
-                v-if="side === row.id"
-                class="i-mdi:check-circle absolute right-1.5 top-1.5 h-4 w-4 text-amber-500"
-                aria-hidden="true"
-              />
-              <span
-                class="h-9 w-9 flex items-center justify-center rounded-full"
-                :class="side === row.id ? 'bg-emerald-800 text-amber-200' : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200'"
-              >
-                <span :class="row.icon" class="h-6 w-6" aria-hidden="true" />
-              </span>
-              <span class="text-sm font-bold leading-tight">
-                {{ rowLabel(row.id) }}
-              </span>
-              <span class="text-lg font-bold leading-none tabular-nums">
-                {{ n(row.id === 'chips' ? casino.chips : casino.owned(row.id)) }}
-              </span>
-              <span class="text-[11px] text-gray-600 leading-tight dark:text-gray-300">{{ rateText(row.id) }}</span>
-              <span
-                v-if="trend(row.id)"
-                class="text-[11px] font-semibold"
-                :class="trend(row.id) === 'up' ? 'text-emerald-600 dark:text-emerald-400' : trend(row.id) === 'down' ? 'text-red-600 dark:text-red-400' : 'text-gray-500'"
-              >
-                {{ trend(row.id) === 'up' ? '▲' : trend(row.id) === 'down' ? '▼' : '—' }}
-                {{ t(`components.casino.Exchange.trend.${trend(row.id)}`) }}
-              </span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 2. Combien -->
-        <section class="border border-gray-200 rounded-2xl bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-800/60">
-          <h3 class="step-title">
-            <span class="step-n">2</span>{{ t('components.casino.Exchange.step2') }}
-          </h3>
-          <UiQuantityPicker v-model="qty" :max="maxQty" input-id="casino-qty" />
-          <div class="mt-2 flex gap-2">
-            <UiButton size="sm" variant="tonal" class="flex-1" :disabled="maxQty < 1" @click="presets(0.25)">
-              25 %
-            </UiButton>
-            <UiButton size="sm" variant="tonal" class="flex-1" :disabled="maxQty < 1" @click="presets(0.5)">
-              50 %
-            </UiButton>
-          </div>
-          <p v-if="isOut" class="mt-2 text-xs text-gray-600 dark:text-gray-300">
-            {{ t('components.casino.Exchange.cap', { left: casino.dollarCapLeft, max: CHIPS_TO_DOLLARS_CAP }) }}
-          </p>
-          <div v-if="isOut" class="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
-            <div class="h-full bg-amber-500" :style="{ width: `${100 * casino.dollarCapLeft / CHIPS_TO_DOLLARS_CAP}%` }" />
-          </div>
-        </section>
-
-        <!-- 3. Ce que je reçois -->
-        <section class="border border-gray-200 rounded-2xl bg-white/70 p-3 dark:border-gray-700 dark:bg-gray-800/60">
-          <h3 class="step-title">
-            <span class="step-n">3</span>{{ t('components.casino.Exchange.step3') }}
-          </h3>
-          <dl class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-sm">
-            <dt class="text-gray-600 dark:text-gray-300">
-              {{ t(isOut ? 'components.casino.Exchange.valueOut' : 'components.casino.Exchange.valueIn') }}
-            </dt>
-            <dd class="text-right tabular-nums">
-              {{ n(preview.gross) }} {{ t(isOut ? 'components.casino.Exchange.dollars' : 'components.casino.Exchange.chipsUnit') }}
-            </dd>
-            <dt class="text-gray-600 dark:text-gray-300">
-              {{ t(isOut ? 'components.casino.Exchange.feeOut' : 'components.casino.Exchange.feeIn', { pct: Math.round((isOut ? 1 - RATE_OUT : FEE_BUY) * 100) }) }}
-            </dt>
-            <dd class="text-right text-red-600 tabular-nums dark:text-red-400">
-              −{{ n(preview.fee) }}
-            </dd>
-          </dl>
-          <div class="mt-2 flex items-center justify-between rounded-xl bg-emerald-900 px-3 py-2 text-amber-100">
-            <span class="text-sm">{{ t('components.casino.Exchange.youGet') }}</span>
-            <span class="text-xl font-bold tabular-nums">
-              {{ n(preview.net) }}
-              <span class="text-sm font-normal">{{ t(isOut ? 'components.casino.Exchange.dollars' : 'components.casino.Exchange.chipsUnit') }}</span>
-            </span>
-          </div>
-        </section>
-      </div>
-
-      <!-- Ce que j'ai -->
-      <aside class="h-fit border border-gray-200 rounded-2xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
-        <h3 class="mb-2 text-sm font-bold">
-          {{ t('components.casino.Exchange.wallet') }}
-        </h3>
-        <ul class="flex flex-col gap-1 text-sm">
-          <li v-for="c in (['shlagidiamond', 'shlagpur', 'shlagidolar'] as const)" :key="c" class="flex justify-between gap-2">
-            <span>{{ rowLabel(c) }}</span>
-            <span class="font-semibold tabular-nums">{{ n(casino.owned(c)) }}</span>
-          </li>
-          <li class="flex justify-between gap-2">
-            <span>{{ rowLabel('chips') }}</span>
-            <span class="font-semibold tabular-nums">{{ n(casino.chips) }}</span>
-          </li>
-        </ul>
-        <p class="mt-2 border-t border-gray-200 pt-2 text-xs text-gray-600 dark:border-gray-700 dark:text-gray-300">
-          {{ t('components.casino.Exchange.worth', { v: n(totalDollars) }) }}
-        </p>
-        <UiButton
-          size="sm"
-          variant="tonal"
-          class="mt-3 w-full"
-          :disabled="surplusChips <= 0"
-          @click="exchangeSurplus"
-        >
-          {{ t('components.casino.Exchange.all', { n: n(surplusChips) }) }}
-        </UiButton>
-        <UiButton size="sm" variant="outline" class="mt-2 w-full" @click="emit('goBoxes')">
-          {{ t('components.casino.Exchange.toBoxes') }}
-        </UiButton>
-      </aside>
+  <div class="mx-auto max-w-lg w-full flex flex-1 flex-col gap-2" md="gap-3" lg="mx-0 w-[32rem] flex-none gap-2">
+    <div class="grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800" role="tablist">
+      <button
+        v-for="id in (['in', 'out'] as const)"
+        :key="id"
+        type="button"
+        role="tab"
+        :aria-selected="tab === id"
+        class="min-h-10 rounded-lg px-2 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-amber-500"
+        :class="tab === id ? 'bg-emerald-900 text-amber-200' : 'hover:bg-gray-200 dark:hover:bg-gray-700'"
+        :data-testid="`casino-tab-${id}`"
+        @click="setTab(id)"
+      >
+        {{ t(`components.casino.Exchange.tab.${id}`) }}
+      </button>
     </div>
 
-    <!-- Bouton flottant : toujours en bas du panneau, gris tant qu'il n'y a rien à échanger -->
-    <div class="dock sticky bottom-0 z-10 px-1 pb-1 pt-2 -mx-1" md="-mx-2 px-2">
+    <section class="border border-gray-200 rounded-2xl p-2 dark:border-gray-700" md="p-3">
+      <h3 class="mb-1.5 flex justify-between gap-2 text-xs text-gray-600 font-bold dark:text-gray-300">
+        <span>{{ t('components.casino.Exchange.give') }}</span>
+        <span data-testid="casino-balance">{{ t('components.casino.Exchange.have', { n: n(casino.chips) }) }}</span>
+      </h3>
+      <div v-if="!isOut" class="grid grid-cols-3 mb-2 gap-1.5" role="radiogroup" :aria-label="t('components.casino.Exchange.give')">
+        <button
+          v-for="c in COINS"
+          :key="c.id"
+          type="button"
+          role="radio"
+          :aria-checked="coin === c.id"
+          :disabled="casino.owned(c.id) <= 0"
+          class="flex flex-col items-center border-2 rounded-xl px-1 py-1 transition disabled:cursor-default disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-amber-500"
+          :class="coin === c.id ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40' : 'border-gray-200 dark:border-gray-700'"
+          @click="choose(c.id)"
+        >
+          <span :class="[c.icon, c.tone]" class="h-6 w-6" aria-hidden="true" />
+          <b class="text-base leading-tight tabular-nums">{{ n(casino.owned(c.id)) }}</b>
+          <span class="text-[11px] text-gray-600 leading-tight dark:text-gray-300">{{ shortName(c.id) }}</span>
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <input
+          type="text"
+          inputmode="numeric"
+          class="min-w-0 flex-1 border border-gray-200 rounded-xl bg-gray-50 py-1 text-center text-2xl font-extrabold tabular-nums dark:border-gray-700 dark:bg-gray-800"
+          :aria-label="t('components.casino.Exchange.amount')"
+          :value="qty"
+          data-testid="casino-qty"
+          @change="onType"
+          @input="onType"
+        >
+        <button type="button" class="quick" :disabled="maxQty < 1" @click="setQty(maxQty / 2)">
+          {{ t('components.casino.Exchange.half') }}
+        </button>
+        <button type="button" class="quick" :disabled="maxQty < 1" @click="setQty(maxQty)">
+          {{ t('components.casino.Exchange.everything') }}
+        </button>
+      </div>
+      <input
+        type="range"
+        class="mt-2 h-6 w-full accent-emerald-700 [@media(max-height:700px)]:hidden dark:accent-amber-400"
+        min="0"
+        :max="maxQty"
+        :value="qty"
+        :disabled="maxQty < 1"
+        :aria-label="t('components.casino.Exchange.amount')"
+        @input="setQty(Number(($event.target as HTMLInputElement).value))"
+      >
+    </section>
+
+    <section class="rounded-2xl bg-emerald-50 px-3 py-2 text-center dark:bg-emerald-950/50" md="py-3" aria-live="polite">
+      <h3 class="text-xs text-gray-600 font-bold dark:text-gray-300">
+        {{ t('components.casino.Exchange.get') }}
+      </h3>
+      <p class="text-3xl font-black leading-tight tabular-nums" data-testid="casino-get">
+        {{ n(preview.net) }} <span class="text-sm font-bold">{{ outUnit }}</span>
+      </p>
+      <p class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
+        {{ rate }} ·
+        <button type="button" class="font-semibold underline underline-offset-2" :aria-expanded="detail" @click="detail = !detail">
+          {{ t(detail ? 'components.casino.Exchange.hide' : 'components.casino.Exchange.detail') }}
+        </button>
+      </p>
+      <p v-if="detail" class="text-xs text-gray-600 dark:text-gray-300">
+        {{ t('components.casino.Exchange.breakdown', { gross: n(preview.gross), fee: n(preview.fee), unit: outUnit }) }}
+      </p>
+      <template v-if="isOut">
+        <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+          <div class="h-full bg-amber-500" :style="{ width: `${100 * casino.dollarCapLeft / CHIPS_TO_DOLLARS_CAP}%` }" />
+        </div>
+        <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
+          {{ t('components.casino.Exchange.cap', { left: casino.dollarCapLeft, max: CHIPS_TO_DOLLARS_CAP }) }}
+        </p>
+      </template>
+    </section>
+
+    <div v-if="done" class="flex items-center justify-between gap-2 border border-emerald-500/50 rounded-xl bg-emerald-50 px-3 py-1.5 text-sm font-semibold dark:bg-emerald-950/50" role="status">
+      <span>{{ t(`components.casino.Exchange.done.${done.kind}`, { n: n(done.got) }) }}</span>
+      <button v-if="done.kind === 'in'" type="button" class="shrink-0 rounded-lg bg-emerald-900 px-3 py-1.5 text-amber-200" @click="emit('play')">
+        {{ t('components.casino.Exchange.play') }}
+      </button>
+    </div>
+
+    <!-- Téléphone : tout en bas du guichet. PC : sous le résultat, avec de l'air. -->
+    <div class="dock sticky bottom-0 mt-auto flex flex-col items-center gap-2 bg-white pt-2 dark:bg-gray-900" lg="static mt-0 bg-transparent pt-3 dark:bg-transparent">
+      <button
+        v-if="!isOut && !done && surplusChips > 0"
+        type="button"
+        class="px-2 py-1 text-xs font-semibold underline underline-offset-4"
+        md="text-sm"
+        lg="order-2"
+        @click="exchangeSurplus"
+      >
+        {{ t('components.casino.Exchange.all', { n: n(surplusChips) }) }}
+      </button>
       <button
         type="button"
-        class="swap min-h-14 w-full flex flex-col items-center justify-center rounded-2xl px-4 py-1.5 text-center font-bold shadow-lg transition focus-visible:outline-2 focus-visible:outline-amber-300"
-        :class="canDo ? 'swap-on' : 'swap-off'"
+        class="min-h-14 w-full border-2 rounded-2xl px-4 py-2 text-base font-extrabold transition focus-visible:outline-2 focus-visible:outline-amber-300"
+        :class="canDo
+          ? 'border-amber-400 bg-emerald-900 text-amber-200 hover:bg-emerald-800'
+          : 'cursor-not-allowed border-dashed border-gray-300 bg-gray-100 text-gray-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400'"
         :aria-disabled="!canDo"
         data-testid="casino-swap"
         @click="confirm"
       >
-        <span class="text-base leading-tight">{{ t('components.casino.Exchange.confirm') }}</span>
-        <span class="text-xs font-semibold leading-tight tabular-nums">{{ canDo ? confirmDetail : emptyReason }}</span>
+        {{ buttonLabel }}
       </button>
     </div>
   </div>
 </template>
 
 <style scoped>
-.dock {
-  background: linear-gradient(to top, var(--sc-panel-bg, rgb(255 255 255 / 0.95)) 65%, transparent);
-}
-:global(.dark .dock) {
-  background: linear-gradient(to top, rgb(17 24 39 / 0.95) 65%, transparent);
-}
-.swap-on {
-  background: #1b5e40;
-  color: #fde68a;
-  border: 2px solid #e8b23a;
-  cursor: pointer;
-}
-.swap-on:hover {
-  background: #217550;
-}
-.swap-off {
-  background: rgb(156 163 175 / 0.35);
-  color: rgb(107 114 128);
-  border: 2px dashed rgb(156 163 175 / 0.7);
-  cursor: not-allowed;
-  box-shadow: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .swap-on {
-    animation: swap-pop 0.35s ease-out;
-  }
-}
-@keyframes swap-pop {
-  0% {
-    transform: scale(0.97);
-  }
-  60% {
-    transform: scale(1.025);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-.step-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
+.quick {
+  border: 1px solid rgb(156 163 175 / 0.4);
+  border-radius: 0.75rem;
+  padding: 0 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
-.step-n {
-  display: inline-flex;
-  width: 1.5rem;
-  height: 1.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: #1b5e40;
-  color: #e8b23a;
-  font-size: 0.8rem;
+.quick:disabled {
+  opacity: 0.4;
 }
 </style>

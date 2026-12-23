@@ -26,6 +26,8 @@ function go(r: CasinoRoom) {
     say('welcome')
 }
 
+const atCounter = computed(() => room.value === 'counter')
+
 /** Parties laissées en cours : le hall propose de les reprendre. */
 const live = computed(() => {
   const out: { room: CasinoRoom, label: string }[] = []
@@ -162,7 +164,8 @@ onMounted(() => {
     <template #default="{ finish }">
       <div class="casino min-h-0 w-full flex flex-1 flex-col gap-2 p-1" md="p-2 gap-3">
         <!-- Le patron et le solde de jetons -->
-        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2">
+        <!-- Au guichet, le bandeau s'efface sur PC (patron en grand) et sur petit écran (solde dans « Je donne ») -->
+        <div v-if="room !== 'tarot' && room !== 'poker'" class="flex shrink-0 items-center gap-2" :class="atCounter ? 'lg:hidden [@media(max-height:700px)]:hidden' : ''">
           <div class="h-12 w-12 shrink-0 overflow-hidden border-2 border-amber-400 rounded-full bg-emerald-900">
             <CharacterImage
               :id="bernardTapiVert.id"
@@ -189,9 +192,27 @@ onMounted(() => {
         </div>
 
         <div class="min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
-          <section :id="`casino-room-${room}`" class="shrink-0">
+          <section
+            :id="`casino-room-${room}`"
+            :class="atCounter ? 'flex flex-1 shrink-0 flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-10' : 'shrink-0'"
+          >
+            <!-- PC : le patron en grand à côté de son comptoir -->
+            <aside v-if="atCounter" class="hidden w-60 shrink-0 flex-col items-center gap-3 lg:flex">
+              <div class="h-64 w-52 overflow-hidden border-2 border-amber-400 rounded-2xl bg-emerald-900">
+                <CharacterImage
+                  :id="bernardTapiVert.id"
+                  :alt="bernardTapiVert.name"
+                  :pose="BERNARD_POSES[mood]"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+              <p class="rounded-2xl bg-emerald-50 px-3 py-2 text-center text-sm dark:bg-emerald-950/60" role="status" aria-live="polite">
+                <span class="sr-only">{{ bernardTapiVert.name }} :</span>
+                {{ quip }}
+              </p>
+            </aside>
             <CasinoHall v-if="room === 'hall'" :chips="casino.chips" :live="live" @enter="go" />
-            <CasinoExchange v-else-if="room === 'counter'" @exchanged="say('exchange')" @go-boxes="go('boxes')" />
+            <CasinoExchange v-else-if="atCounter" @exchanged="say('exchange')" @play="go('hall')" />
             <CasinoBoxes v-else-if="room === 'boxes'" @go-counter="go('counter')" />
             <CasinoRoulette v-else-if="room === 'roulette'" @result="onResult" @go-counter="go('counter')" />
             <CasinoSlots v-else-if="room === 'slots'" @result="onResult" @go-counter="go('counter')" />
