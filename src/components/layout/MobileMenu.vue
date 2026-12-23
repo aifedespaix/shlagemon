@@ -25,7 +25,7 @@ const menuDisabled = computed(() => dialog.isDialogVisible || panel.current === 
 const dexDisabled = computed(() => menuDisabled.value || shlagedex.shlagemons.length === 0)
 const achievementsDisabled = computed(() => menuDisabled.value || (!achievements.hasAny && shlagedex.shlagemons.length === 0))
 const quests = useQuests()
-const hasNewAchievements = computed(() => achievements.hasNewUnlocked || quests.claimable.value.length > 0)
+const hasNewAchievements = computed(() => achievements.hasNewUnlocked && !quests.rewardCount.value)
 const inventoryDisabled = computed(() =>
   menuDisabled.value || inventory.list.length === 0 || arena.inBattle || lockStore.isInventoryLocked,
 )
@@ -133,6 +133,8 @@ type NavItem = {
   disabled: boolean
   count: number
   dot: boolean
+  /** La pastille ne s'efface pas d'un appui long. */
+  persistent?: boolean
   badgeColor: 'primary' | 'danger'
   markSeen: () => void
   onClick: () => void
@@ -146,7 +148,9 @@ const items = computed<NavItem[]>(() => [
     short: t('components.layout.MobileMenu.short.achievements'),
     icon: 'i-carbon-trophy',
     disabled: achievementsDisabled.value,
-    count: 0,
+    count: quests.rewardCount.value,
+    // Des récompenses à prendre : la pastille reste tant qu'elles attendent.
+    persistent: true,
     dot: hasNewAchievements.value,
     badgeColor: 'primary',
     markSeen: achievements.markAllSeen,
@@ -255,8 +259,8 @@ const items = computed<NavItem[]>(() => [
         class="group relative min-h-11 min-w-11 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors"
         :class="[focusRing, item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer']"
         @click="item.onClick"
-        @contextmenu="item.count > 0 && ($event.preventDefault(), handleContextMenu(true, item.markSeen))"
-        @touchstart.passive="startLongPress(() => handleContextMenu(item.count > 0, item.markSeen))"
+        @contextmenu="item.count > 0 && !item.persistent && ($event.preventDefault(), handleContextMenu(true, item.markSeen))"
+        @touchstart.passive="startLongPress(() => handleContextMenu(item.count > 0 && !item.persistent, item.markSeen))"
         @touchend="cancelLongPress"
         @touchmove.passive="cancelLongPress"
         @touchcancel="cancelLongPress"
@@ -281,9 +285,9 @@ const items = computed<NavItem[]>(() => [
             :color="item.badgeColor"
             size="xs"
             class="-right-0.5 -top-1"
-            :clearable="item.count > 0"
+            :clearable="item.count > 0 && !item.persistent"
             @clear="item.markSeen()"
-          >{{ item.count > 0 ? item.count : '' }}</UiBadge>
+          >{{ item.count > 99 ? '99+' : item.count > 0 ? item.count : '' }}</UiBadge>
         </span>
         <span
           class="text-[10px] leading-none transition-colors"

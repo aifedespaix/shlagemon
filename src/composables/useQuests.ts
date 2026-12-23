@@ -278,6 +278,9 @@ export const useQuests = createSharedComposable(() => {
     return ids.filter(id => !store.claimed[id])
   })
 
+  /** Récompenses à aller chercher, quêtes et succès confondus : la pastille des onglets. */
+  const rewardCount = computed(() => claimable.value.length + achievements.claimableList.length)
+
   function claim(ids: readonly string[]) {
     const pending = ids.filter(id => claimable.value.includes(id))
     if (!pending.length)
@@ -724,6 +727,7 @@ export const useQuests = createSharedComposable(() => {
     zoneName,
     rewardOf,
     stepProgress,
+    rewardCount,
     stepPlaces,
     nextPlace,
     targetOf,

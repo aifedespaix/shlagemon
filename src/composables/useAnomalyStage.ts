@@ -15,6 +15,8 @@ export interface CrewMember {
 
 /** Ce que la cinématique de l'anomalie prête à chacune de ses scènes. */
 export interface AnomalyStage {
+  /** Figée : question posée, ou jeu passé en arrière-plan. */
+  paused: Readonly<Ref<boolean>>
   score: ReturnType<typeof useAnomalyScore>
   reduced: Readonly<Ref<boolean>>
   landscape: Readonly<Ref<boolean>>
@@ -51,26 +53,53 @@ export function useAnomalyScene() {
   if (!stage)
     throw new Error('useAnomalyScene : scène hors de la cinématique')
   const { score } = stage
-  const timers = new Set<ReturnType<typeof setTimeout>>()
+  /** Rendez-vous de la scène, en ms de son horloge, qui s'arrête en pause. */
+  const cues = new Map<symbol, { due: number, fn: () => void, timer?: ReturnType<typeof setTimeout> }>()
+  let lost = 0
+  let pausedAt = 0
   const intervals = new Set<ReturnType<typeof setInterval>>()
 
+  /** Millisecondes hors pauses. */
+  function now() {
+    return (stage!.paused.value
+      ? pausedAt
+      : performance.now()) - lost
+  }
+  function arm(id: symbol) {
+    const cue = cues.get(id)!
+    cue.timer = setTimeout(() => {
+      cues.delete(id)
+      cue.fn()
+    }, Math.max(0, cue.due - now()))
+  }
+  watch(stage.paused, (on) => {
+    if (on) {
+      pausedAt = performance.now()
+      cues.forEach(cue => clearTimeout(cue.timer))
+      return
+    }
+    lost += performance.now() - pausedAt
+    cues.forEach((_, id) => arm(id))
+  }, { flush: 'sync' })
+
   function clear() {
-    timers.forEach(clearTimeout)
+    cues.forEach(cue => clearTimeout(cue.timer))
     intervals.forEach(clearInterval)
-    timers.clear()
+    cues.clear()
     intervals.clear()
   }
   /** Exécute `fn` dans `beats` temps. */
   function at(beats: number, fn: () => void) {
-    const timer = setTimeout(() => {
-      timers.delete(timer)
-      fn()
-    }, beats * BEAT_SECONDS * 1000)
-    timers.add(timer)
+    const id = Symbol('cue')
+    cues.set(id, { due: now() + beats * BEAT_SECONDS * 1000, fn })
+    if (!stage!.paused.value)
+      arm(id)
   }
   /** Répète `fn` jusqu'à ce qu'elle rende `false`. */
   function every(ms: number, fn: () => boolean | void) {
     const interval = setInterval(() => {
+      if (stage!.paused.value)
+        return
       if (fn() === false) {
         clearInterval(interval)
         intervals.delete(interval)
@@ -80,9 +109,9 @@ export function useAnomalyScene() {
   }
   /** Avance de 0 à 1 en `beats` temps. */
   function ramp(beats: number, fn: (p: number) => void) {
-    const start = performance.now()
+    const start = now()
     every(50, () => {
-      const p = Math.min(1, (performance.now() - start) / (beats * BEAT_SECONDS * 1000))
+      const p = Math.min(1, (now() - start) / (beats * BEAT_SECONDS * 1000))
       fn(p)
       return p < 1
     })
@@ -120,7 +149,7 @@ export function useAnomalyScene() {
         score.tone(note, 0.3, {
           vol: 0.13,
           attack: 0.05,
-          cutoff: 700,
+          cutoff: 1100,
           wet: 0.9,
           to: note - 2,
         }, times[i])

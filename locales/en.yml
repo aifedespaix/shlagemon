@@ -3292,9 +3292,11 @@ components:
       title: Shlagémons are waiting
       waiting: '{n} Shlagémon(s) can level up, but not with your current main.'
       principal: 'Suggested main: {name}, lvl {lvl} instead of {now}.'
-      zone: 'Suggested zone: {zone}.'
-      stay: Stay here
-      go: Go
+      stay: Change nothing
+      go: 'Change and go to {zone} (lvl {min}-{max})'
+      changeOnly: Change only
+      change: Change main
+      tooWeak: '"Change only": it is too weak for the current zone.'
   bar:
     PatronCard:
       tip: Tip for you
@@ -5306,7 +5308,7 @@ components:
       firstFight: First fight ▸
       go: Got it
       quit: Close
-      next: Next scene ▸
+      next: Next scene
       whoMerdant: Professor Merdant
       capture:
         dex: Shlagedex
@@ -5333,7 +5335,7 @@ components:
         arrival: Fascists incoming
         count: '{n} fascists'
         live: SHLAG TV · LIVE
-        ticker: "ALERT: fascists arriving by road, by sea and by TV · Boule's bar closes its doors \"to them, and only them\" · A pensioner demands the black and white Shlagedex back · Pascal Proute: \"you can't say anything anymore\", he says for eleven hours"
+        ticker: 'ALERT: fascists arriving by road, by sea and by TV · Boule''s bar closes its doors "to them, and only them" · A pensioner demands the black and white Shlagedex back · Pascal Proute: "you can''t say anything anymore", he says for eleven hours'
         basket: All in the same basket.
         refused: Even Emmosüce won't take them.
         quotes:
@@ -5424,12 +5426,11 @@ components:
         rest: Rest well, Professor.
         badge: ANOMALY ACTIVE
       skip:
-        s0: Skip ▸▸
-        s1: No.
-        s2: NO.
-        s3: IT'S A CONSPIRACY
-        s4: YOU CAN'T SKIP ANYTHING ANYMORE
-        s5: fine, I'm sulking
+        button: Skip the cinematic
+        question: Skip the cinematic?
+        why: Merdant rehearsed all night. You can watch it again with the virus button at the top of the game.
+        stay: Keep watching
+        leave: Skip
   resthome:
     TiredRow:
       level: Lv. {lvl}
