@@ -78,7 +78,7 @@ export const questSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'emmosuce' },
     ],
     [
-      'blackjack',
+      'bjhand',
       1,
       { kind: 'poi', poi: 'casino' },
     ],

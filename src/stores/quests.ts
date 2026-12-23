@@ -15,6 +15,8 @@ export const useQuestsStore = defineStore('quests', () => {
   const followed = ref<string[]>([])
   /** La sauvegarde existante a été relue une première fois (sans récompense). */
   const initialised = ref(false)
+  /** Les petites boîtes des quêtes déjà réclamées ont été distribuées. */
+  const smallBoxes = ref(false)
   const tab = ref<'quests' | 'achievements'>('quests')
   const activeTitle = ref<string | null>(null)
   /** Arc d'Ondéjeune : camp choisi et jour du choix. */
@@ -74,6 +76,7 @@ export const useQuestsStore = defineStore('quests', () => {
     claimed.value = {}
     followed.value = []
     initialised.value = false
+    smallBoxes.value = false
     tab.value = 'quests'
     activeTitle.value = null
     arcSide.value = null
@@ -85,6 +88,7 @@ export const useQuestsStore = defineStore('quests', () => {
     claimed,
     followed,
     initialised,
+    smallBoxes,
     tab,
     activeTitle,
     arcSide,

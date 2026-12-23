@@ -31,11 +31,11 @@ fr:
         title: Donner 10 objets à Émmosüce
         line: "« Donne aux pauvres. Fais-toi un reçu. Le reçu, c'est ça qui compte. »"
       '3':
-        title: Tirer un blackjack
-        line: '« Vingt-et-un. Exactement comme mon patrimoine : personne ne sait compter jusque-là. »'
+        title: Jouer une main de blackjack
+        line: "« Assieds-toi au blackjack. Gagne ou perds, je m'en fiche : la banque, c'est ma femme. »"
       '4':
-        title: Gagner une main de poker
-        line: "« Bluffe. Si le juge te regarde, tu dis que tu es très malade. Ça marche, j'ai testé le grand air. »"
+        title: Quitter la table de poker avec un bénéfice
+        line: "« Repars avec plus que ta cave. Puis dis au juge que tu es très malade. Ça marche, j'ai testé le grand air. »"
       '5':
         title: Miser 25 000 jetons
         line: "« Là tu joues comme un élu. Avec de l'argent, et pas forcément le tien. »"
@@ -250,11 +250,11 @@ en:
         title: Donate 10 items
         line: "'Give to the poor. Get a receipt. The receipt is the point.'"
       '3':
-        title: Draw a blackjack
-        line: "'Twenty-one. Like my assets: nobody can count that high.'"
+        title: Play a hand of blackjack
+        line: "'Sit at the blackjack table. Win or lose, I don't care: the bank is my wife.'"
       '4':
-        title: Win a poker hand
-        line: "'Bluff. If the judge looks at you, say you are very ill. Works. I tried the fresh air.'"
+        title: Leave the poker table with a profit
+        line: "'Walk away with more than your buy-in. Then tell the judge you are very ill. Works, I tried the fresh air.'"
       '5':
         title: 'Wager 25,000 chips'
         line: "'Now you gamble like an elected official. With money, not necessarily yours.'"

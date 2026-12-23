@@ -37,6 +37,7 @@ fr:
   stampCount: '{n}/{total} tampons'
   discovery: Découverte
   here: Quêtes ici
+  owedBoxes: '{n} petite loot box pour tes quêtes déjà faites. | {n} petites loot boxes pour tes quêtes déjà faites.'
   series: Séries ({done}/{total})
   side: Quêtes secondaires
   questsHere: '{n} quêtes à faire ici'
@@ -82,6 +83,7 @@ en:
   stampCount: '{n}/{total} stamps'
   discovery: Discovery
   here: Quests here
+  owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
   series: Series ({done}/{total})
   side: Side quests
   questsHere: '{n} quests to do here'

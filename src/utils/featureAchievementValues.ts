@@ -87,6 +87,7 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     'burnout',
     'jackpot',
     'blackjack',
+    'bjhand',
     'tarot',
     'poker',
     'box',

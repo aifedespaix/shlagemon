@@ -5561,6 +5561,7 @@ components:
       series: Series ({done}/{total})
       side: Side quests
       questsHere: '{n} quests to do here'
+      owedBoxes: '{n} small loot box for quests you already did. | {n} small loot boxes for quests you already did.'
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -9407,11 +9408,11 @@ data:
           title: Donate 10 items
           line: "'Give to the poor. Get a receipt. The receipt is the point.'"
         '3':
-          title: Draw a blackjack
-          line: "'Twenty-one. Like my assets: nobody can count that high.'"
+          title: Play a hand of blackjack
+          line: "'Sit at the blackjack table. Win or lose, I don't care: the bank is my wife.'"
         '4':
-          title: Win a poker hand
-          line: "'Bluff. If the judge looks at you, say you are very ill. Works. I tried the fresh air.'"
+          title: Leave the poker table with a profit
+          line: "'Walk away with more than your buy-in. Then tell the judge you are very ill. Works, I tried the fresh air.'"
         '5':
           title: Wager 25,000 chips
           line: "'Now you gamble like an elected official. With money, not necessarily yours.'"

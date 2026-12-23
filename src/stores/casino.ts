@@ -187,6 +187,8 @@ export const useCasinoStore = defineStore('casino', () => {
     hand.outcome = settle(hand.player, hand.dealer)
     hand.payout = bjPayout(hand.outcome, hand.stake)
     hand.phase = 'done'
+    // Toute main finie compte pour la quête ; le succès, lui, veut un naturel.
+    notifyAchievement({ type: 'tally', key: 'bjhand' })
     if (hand.outcome === 'blackjack')
       notifyAchievement({ type: 'tally', key: 'blackjack' })
     chips.value += hand.payout

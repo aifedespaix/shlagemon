@@ -137,6 +137,7 @@ export const useQuests = createSharedComposable(() => {
     if (id.startsWith('arc:')) {
       return {
         dollars: gold(ARC_LEVEL, 5),
+        box: 'normal',
       }
     }
     if (id.startsWith('series:')) {
@@ -144,6 +145,7 @@ export const useQuests = createSharedComposable(() => {
       return series
         ? {
             dollars: gold(series.level, 8),
+            box: 'normal',
           }
         : null
     }
@@ -151,14 +153,16 @@ export const useQuests = createSharedComposable(() => {
     if (discovery) {
       return {
         dollars: gold(discovery.level, 5),
+        box: 'normal',
       }
     }
     const step = chapters.value.flatMap(c => c.steps).find(s => s.id === id)
     if (!step)
       return null
     if (chapters.value.some(c => c.anomaly && c.steps.includes(step)))
-      return { shlagpur: 100 }
+      return { shlagpur: 100, box: 'normal' }
     return {
+      box: 'normal',
       dollars: gold(step.level, 8),
       balls: {
         id: ballFor(step.level),
@@ -217,8 +221,34 @@ export const useQuests = createSharedComposable(() => {
     toast.success(t('components.quest.Panel.claimed', { n: pending.length }, pending.length), { category: 'achievement', level: 0, pop: true })
   }
 
+  /**
+   * Les quêtes réclamées (ou validées d'office) avant les petites boîtes en
+   * reçoivent une, une seule fois. Chapitres et fin d'arc avaient déjà la leur.
+   */
+  function grantOwedBoxes() {
+    if (store.smallBoxes)
+      return
+    store.smallBoxes = true
+    const lootBox = useLootBoxStore()
+    let n = 0
+    for (const id of Object.keys(store.claimed)) {
+      const box = id.startsWith('chapter:') || id === arcSteps[3]
+        ? undefined
+        : rewardOf(id)?.box
+      if (box && lootBox.grant(box, 'quest', `quest:${id}`, true))
+        n++
+    }
+    if (!n)
+      return
+    toast(i18n.global.t('components.quest.Panel.owedBoxes', { n }, n), {
+      category: 'money',
+      level: 1,
+      action: openAction('lootbox'),
+    })
+  }
+
   /** Relit la sauvegarde. La première fois, l'acquis est validé sans récompense. */
-  function scan() {
+  function record() {
     const first = !store.initialised
     // Le jour d'après le choix, repasser à l'auberge clôt l'arc.
     const ids = [...satisfied.value]
@@ -240,6 +270,11 @@ export const useQuests = createSharedComposable(() => {
       level: 1,
       action: openAction('achievements'),
     })
+  }
+
+  function scan() {
+    record()
+    grantOwedBoxes()
   }
 
   function actionFor(target: QuestTarget | undefined) {
