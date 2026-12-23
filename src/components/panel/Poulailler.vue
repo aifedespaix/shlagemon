@@ -610,10 +610,8 @@ function hatchAll(): void {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tap-hint {
-    animation: none;
-  }
+html.reduce-motion .tap-hint {
+  animation: none;
 }
 .detail {
   display: flex;
@@ -680,12 +678,10 @@ function hatchAll(): void {
 .drawer--open {
   transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .drawer,
-  .drawer-veil,
-  .shelf__cone,
-  .shelf__lamp {
-    transition: none;
-  }
+html.reduce-motion .drawer,
+html.reduce-motion .drawer-veil,
+html.reduce-motion .shelf__cone,
+html.reduce-motion .shelf__lamp {
+  transition: none;
 }
 </style>

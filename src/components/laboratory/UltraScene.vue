@@ -727,9 +727,7 @@ onBeforeUnmount(() => {
   text-align: center;
   z-index: 7;
 }
-@media (prefers-reduced-motion: reduce) {
-  .ultra-scene__banner {
-    animation: none;
-  }
+html.reduce-motion .ultra-scene__banner {
+  animation: none;
 }
 </style>

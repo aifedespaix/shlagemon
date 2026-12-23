@@ -922,20 +922,18 @@ onBeforeUnmount(() => {
     inset: 0 0.6rem auto;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .halo,
-  .beam,
-  .tint,
-  .screen,
-  .pic,
-  .blob,
-  .subs b,
-  .live u,
-  .sprite {
-    animation: none;
-  }
-  .xp i {
-    transition: none;
-  }
+html.reduce-motion .halo,
+html.reduce-motion .beam,
+html.reduce-motion .tint,
+html.reduce-motion .screen,
+html.reduce-motion .pic,
+html.reduce-motion .blob,
+html.reduce-motion .subs b,
+html.reduce-motion .live u,
+html.reduce-motion .sprite {
+  animation: none;
+}
+html.reduce-motion .xp i {
+  transition: none;
 }
 </style>

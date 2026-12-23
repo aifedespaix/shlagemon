@@ -436,11 +436,9 @@ function toggleMap(): void {
   background: rgb(var(--brand-500));
   box-shadow: 0 0 0 2px var(--sc-glass, rgb(255 255 255 / 0.9));
 }
-@media (prefers-reduced-motion: reduce) {
-  .zs-step,
-  .zs-step:not(.zs-off):active {
-    transition: none;
-    transform: none;
-  }
+html.reduce-motion .zs-step,
+html.reduce-motion .zs-step:not(.zs-off):active {
+  transition: none;
+  transform: none;
 }
 </style>

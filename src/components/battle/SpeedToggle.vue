@@ -55,12 +55,10 @@ const fast = computed(() => trainerBattle.speed === 2)
   outline: 3px solid var(--sc-focus);
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .speed-toggle {
-    transition: none;
-  }
-  .speed-toggle:active {
-    transform: none;
-  }
+html.reduce-motion .speed-toggle {
+  transition: none;
+}
+html.reduce-motion .speed-toggle:active {
+  transform: none;
 }
 </style>

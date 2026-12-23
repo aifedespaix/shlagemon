@@ -211,21 +211,19 @@ const sign = computed(() => props.kind === 'heal'
     transform: translateX(3px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ring,
-  .spark {
-    display: none;
-  }
-  .wash {
-    animation: wash-still 1.1s linear forwards;
-  }
-  .amount {
-    animation: still 1.8s linear forwards;
-    transform: translateY(-20px);
-  }
-  .caption {
-    animation: still 1.8s linear forwards;
-  }
+html.reduce-motion .ring,
+html.reduce-motion .spark {
+  display: none;
+}
+html.reduce-motion .wash {
+  animation: wash-still 1.1s linear forwards;
+}
+html.reduce-motion .amount {
+  animation: still 1.8s linear forwards;
+  transform: translateY(-20px);
+}
+html.reduce-motion .caption {
+  animation: still 1.8s linear forwards;
 }
 @keyframes wash-still {
   0%,

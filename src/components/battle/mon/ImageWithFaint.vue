@@ -262,11 +262,9 @@ function onAnimationEnd() {
     transform: translate(-1px, 0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .corrupted,
-  .corrupted::after {
-    animation: none;
-  }
+html.reduce-motion .corrupted,
+html.reduce-motion .corrupted::after {
+  animation: none;
 }
 @keyframes hit-flash {
   from {

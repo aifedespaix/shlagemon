@@ -164,9 +164,7 @@ const summary = computed(() => {
     box-shadow: 0 0 0 7px rgb(34 197 94 / 0);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .spark {
-    animation: none;
-  }
+html.reduce-motion .spark {
+  animation: none;
 }
 </style>

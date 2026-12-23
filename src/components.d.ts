@@ -358,6 +358,7 @@ declare module 'vue' {
     SettingsGeneralSection: typeof import('./components/settings/GeneralSection.vue')['default']
     SettingsMotionPromptHost: typeof import('./components/settings/MotionPromptHost.vue')['default']
     SettingsMotionSettings: typeof import('./components/settings/MotionSettings.vue')['default']
+    SettingsReducedMotionPrompt: typeof import('./components/settings/ReducedMotionPrompt.vue')['default']
     SettingsSettingsGroup: typeof import('./components/settings/SettingsGroup.vue')['default']
     SettingsSettingsModal: typeof import('./components/settings/SettingsModal.vue')['default']
     SettingsSettingsPalette: typeof import('./components/settings/SettingsPalette.vue')['default']

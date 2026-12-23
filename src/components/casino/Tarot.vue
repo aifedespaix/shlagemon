@@ -934,10 +934,8 @@ const phaseHint = computed(() => {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop-in {
-    animation: none;
-  }
+html.reduce-motion .drop-in {
+  animation: none;
 }
 .bubble {
   border-radius: 0.75rem;
@@ -1004,10 +1002,8 @@ const phaseHint = computed(() => {
     transform: translateX(3px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hand-card.is-shake {
-    animation: none;
-  }
+html.reduce-motion .hand-card.is-shake {
+  animation: none;
 }
 .sweep {
   transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.45);
@@ -1016,11 +1012,9 @@ const phaseHint = computed(() => {
     transform 0.45s ease-in,
     opacity 0.45s ease-in;
 }
-@media (prefers-reduced-motion: reduce) {
-  .sweep {
-    transition: opacity 0.2s;
-    transform: none;
-  }
+html.reduce-motion .sweep {
+  transition: opacity 0.2s;
+  transform: none;
 }
 .winner-caption {
   text-align: center;

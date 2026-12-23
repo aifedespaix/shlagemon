@@ -17,6 +17,12 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
   const reduceMotionOverride = ref<boolean | null>(null)
 
   /**
+   * The startup question about reduced motion has been answered (or dismissed):
+   * it is asked only once.
+   */
+  const reduceMotionAsked = ref(false)
+
+  /**
    * Trip on the map when stepping between zones with the arrows: `full`,
    * `fast` (about twice as quick) or `off` (the zone just changes).
    */
@@ -44,6 +50,7 @@ export const useAccessibilityStore = defineStore('accessibility', () => {
   return {
     autoHideTooltips,
     reduceMotionOverride,
+    reduceMotionAsked,
     zoneTravelMode,
     motionMode,
     motionControls,

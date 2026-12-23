@@ -434,12 +434,10 @@ const popped = (i: number) => elapsed.value >= START + i * STAGGER + DUR * 0.85
     transform: scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vp-fold {
-    transition: none;
-  }
-  .vp-check {
-    animation: none;
-  }
+html.reduce-motion .vp-fold {
+  transition: none;
+}
+html.reduce-motion .vp-check {
+  animation: none;
 }
 </style>

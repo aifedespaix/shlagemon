@@ -13,8 +13,6 @@
     filter: hue-rotate(450deg) saturate(1.5);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .shlagemon-image--ultra img {
-    animation: none;
-  }
+html.reduce-motion .shlagemon-image--ultra img {
+  animation: none;
 }

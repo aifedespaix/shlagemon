@@ -357,18 +357,16 @@ const SPOTS: ReadonlyArray<readonly [number, number, number]> = [
     transform: rotate(-3deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .egg-art__halo,
-  .egg-art--wobble,
-  .egg-art--tap .egg-art__shell,
-  .egg-art--burst .egg-art__shell,
-  .egg-art--burst .egg-art__halo,
-  .egg-art__crack--new {
-    animation: none;
-  }
-  .egg-art__ring,
-  .egg-art__shards {
-    display: none;
-  }
+html.reduce-motion .egg-art__halo,
+html.reduce-motion .egg-art--wobble,
+html.reduce-motion .egg-art--tap .egg-art__shell,
+html.reduce-motion .egg-art--burst .egg-art__shell,
+html.reduce-motion .egg-art--burst .egg-art__halo,
+html.reduce-motion .egg-art__crack--new {
+  animation: none;
+}
+html.reduce-motion .egg-art__ring,
+html.reduce-motion .egg-art__shards {
+  display: none;
 }
 </style>

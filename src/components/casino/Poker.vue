@@ -620,10 +620,8 @@ const quickRaises = computed(() => {
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop-in {
-    animation: none;
-  }
+html.reduce-motion .drop-in {
+  animation: none;
 }
 .bubble {
   border-radius: 0.75rem;
@@ -755,11 +753,9 @@ const quickRaises = computed(() => {
     opacity: 0.2;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mine-win,
-  .pot-fly {
-    animation: none;
-  }
+html.reduce-motion .mine-win,
+html.reduce-motion .pot-fly {
+  animation: none;
 }
 .result {
   border-top: 1px solid #ffffff33;

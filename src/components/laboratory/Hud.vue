@@ -407,27 +407,25 @@ defineExpose({ updateAim })
   box-shadow: 0 0 30px #facc15;
   opacity: 0;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .frenzy-count {
-    animation: count-slam 450ms ease-out;
-  }
-  .frenzy-renewed {
-    animation:
-      count-slam 500ms cubic-bezier(0.2, 1.6, 0.4, 1),
-      fade-away 400ms ease-in 1.2s forwards;
-  }
-  .frenzy-pop {
-    animation: pill-pop 420ms ease-out;
-  }
-  .frenzy-beat {
-    animation: beat 1s ease-out both;
-  }
-  .renew-wave {
-    animation: renew-wave 700ms ease-out;
-  }
-  .renew-wave-late {
-    animation-delay: 130ms;
-  }
+.frenzy-count {
+  animation: count-slam 450ms ease-out;
+}
+.frenzy-renewed {
+  animation:
+    count-slam 500ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    fade-away 400ms ease-in 1.2s forwards;
+}
+.frenzy-pop {
+  animation: pill-pop 420ms ease-out;
+}
+.frenzy-beat {
+  animation: beat 1s ease-out both;
+}
+.renew-wave {
+  animation: renew-wave 700ms ease-out;
+}
+.renew-wave-late {
+  animation-delay: 130ms;
 }
 /* L'éclair reste en mouvement réduit : c'est un simple fondu. */
 .renew-flash {
