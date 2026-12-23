@@ -5619,6 +5619,18 @@ components:
         why: Merdant a répété toute la nuit. Tu pourras la revoir avec le bouton virus, en haut du jeu.
         stay: Continuer à regarder
         leave: Passer
+    Epilogue:
+      title: Épilogue
+      open: Revoir l’épilogue
+      intro: Merdant est tombé. Personne ne s’est jamais autant découvert résistant en une seule nuit.
+      close: Fin (on continue quand même)
+      village10: Caillou a ouvert une cellule d’écoute sur son canapé. Elle écoute la télé.
+      village20: L’arène affiche « Résistante de la première heure ». La plaque a été posée mardi.
+      village40: Toujours aussi paumé. L’anomalie ne l’avait pas trouvé.
+      village50: Les uniformes trouvés sur la plage sont revendus comme pyjamas.
+      village60: L’élevage a pondu un œuf avec une petite moustache. On l’élève autrement.
+      village80: Oignon vend des photos de Merdant à ceux qui veulent les brûler, et les mêmes à ceux qui veulent les garder.
+      village100: La corbeille déborde de thèses. Quelqu’un en a repris une, pour la « relire ». Gardez un œil ouvert.
   resthome:
     TiredRow:
       level: Niv. {lvl}
@@ -5672,6 +5684,20 @@ components:
           - Y a plus de place. Pousse quelqu'un.
         done:
           - Il s'est levé tout seul. Il est tout... léger.
+    TvNews:
+      title: JT du canapé
+      quiet: Rien à signaler. Notre envoyé spécial s’est endormi sur le canapé.
+      kings: 'Insécurité : {kings} rois battus. Les survivants réclament un roi pour les protéger.'
+      allKings: 'Vacance du pouvoir : il n’y a plus un seul roi invaincu. La bourse salue la stabilité.'
+      badges: '{badges} badges dérobés dans les arènes. La police cherche quelqu’un « avec l’air content ».'
+      shiny: 'Phénomène : un Shlagémon brillant aperçu ({shiny}). Les experts soupçonnent de l’hygiène.'
+      captures: 'Consommation : {captures} Shlagémons capturés par le même individu. Les balls augmentent.'
+      manyCaptures: '{captures} captures. L’INSEE crée une catégorie rien que pour vous.'
+      burnout: 'Social : un Shlagémon en arrêt après un épuisement. Son dresseur parle de « motivation ».'
+      casino: 'Économie : un joueur perd {casinoLosses} parties et relance le secteur à lui seul.'
+      fleeing: 'Héroïsme : un dresseur tourne le dos à plus faible que lui. Une statue de dos est à l’étude.'
+      anomaly: 'Édition spéciale : des silhouettes en uniforme. La chaîne précise que tout est normal.'
+      boss: Merdant battu. Les personnes qui l’applaudissaient hier assurent ne l’avoir jamais connu.
   belt:
     Button:
       label: Ceinture de l'espace (niveau {n})
@@ -10890,7 +10916,13 @@ data:
     halloween:
       name: Halloween
     noel:
-      name: Noël
+      name: Noël à la cité
+      quests:
+        courses: 'Courses du réveillon : gagner {n} combats'
+        liste: 'Liste au Père Noël : capturer {n} Shlagémons'
+        dinde: 'Dinde au four : faire éclore {n} œufs'
+        sieste: "Sieste après la bûche : dormir {n} fois à l'auberge"
+        cadeaux: 'Ouvrir les cadeaux : ouvrir {n} boîtes'
     nouvel-an-chinois:
       name: Nouvel An chinois
     nouvel-an:

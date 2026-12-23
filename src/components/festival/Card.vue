@@ -12,6 +12,7 @@ const id = computed(() => edition.value?.festival.id ?? '')
     class="flex-none border-2 rounded-lg px-2 py-1"
     :style="{ borderColor: edition.festival.accent }"
     data-test="festival-card"
+    :data-festival="id"
   >
     <button type="button" class="w-full flex items-center gap-2 text-left" :aria-expanded="open" @click="open = !open">
       <span :class="edition.festival.icon" :style="{ color: edition.festival.accent }" aria-hidden="true" />
@@ -24,7 +25,7 @@ const id = computed(() => edition.value?.festival.id ?? '')
       <li v-for="quest in quests" :key="quest.id" class="flex items-center gap-2 py-0.5 text-xs">
         <span class="flex-1">{{ t(`data.festivals.${id}.quests.${quest.id}`, { n: quest.min }) }}</span>
         <span v-if="isClaimed(quest)" class="i-carbon-checkmark-filled text-green-600" />
-        <UiButton v-else-if="value(quest) >= quest.min" @click="claim(quest)">
+        <UiButton v-else-if="value(quest) >= quest.min" size="xs" @click="claim(quest)">
           {{ t('components.festival.Card.claim') }}
         </UiButton>
         <span v-else class="tabular-nums">{{ value(quest) }}/{{ quest.min }}</span>
