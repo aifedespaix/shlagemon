@@ -41,8 +41,8 @@ export interface ComboContext {
   readonly drunkLevel: number
   /** Une potion d'attaque agit. */
   readonly attackPotion: boolean
-  /** Heure locale, 0-23. */
-  readonly hour: number
+  /** La nuit du jeu (utils/weather). */
+  readonly night: boolean
 }
 
 export interface Combo {
@@ -55,11 +55,6 @@ export interface Combo {
   readonly icon: string
   readonly matches: (context: ComboContext) => boolean
   readonly effects: ComboEffects
-}
-
-/** La nuit, pour les mélanges : de 22 h à 5 h. */
-export function isComboNight(hour: number): boolean {
-  return hour >= 22 || hour < 5
 }
 
 const ids = (items: readonly { id: string }[]) => new Set(items.map(i => i.id))
@@ -113,7 +108,7 @@ export const combos: readonly Combo[] = [
       shinyChance: 0.1,
     },
   }),
-  combo('nightShift', 'i-game-icons:ghost', c => holds(c, DEFENSE) && isOfType(c, 'spectre', 'darksasuke') && isComboNight(c.hour), {
+  combo('nightShift', 'i-game-icons:ghost', c => holds(c, DEFENSE) && isOfType(c, 'spectre', 'darksasuke') && c.night, {
     damage: 1.15,
     lure: {
       types: ['spectre', 'darksasuke'],

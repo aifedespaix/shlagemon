@@ -16,6 +16,7 @@ import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFa
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
 import { pickByAlphabet } from '~/utils/spawn'
 import { makeUltra, ultraChance } from '~/utils/ultra'
+import { WEATHER_SPAWN_SHARE } from '~/utils/weather'
 
 const { t } = useI18n()
 const ui = useUIStore()
@@ -45,6 +46,7 @@ const panel = useMainPanelStore()
 const travel = useZoneTravelStore()
 const combos = useCombosStore()
 const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
+const weather = useWeatherStore()
 
 const enemy = ref(null as DexShlagemon | null)
 
@@ -57,6 +59,12 @@ function createEnemy(): DexShlagemon | null {
     const fached = available.filter(b => b.types.some(ty => ty.id === hour))
     if (fached.length)
       pool = fached
+  }
+  // Météo et nuit (avant l'anomalie) : les types favorisés sortent plus souvent.
+  if (weather.boosted.length && Math.random() < WEATHER_SPAWN_SHARE) {
+    const favored = available.filter(b => b.types.some(ty => weather.boosts(ty.id)))
+    if (favored.length)
+      pool = favored
   }
   // Anomalie : évolutions, légendaires et starters sortent aussi (voir utils/anomalyGuests).
   const guests = anomaly.active

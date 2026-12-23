@@ -6046,6 +6046,22 @@ components:
       preparing: Préparation…
       saveFile: Télécharger ma sauvegarde (.shlag)
       failed: La préparation a échoué, réessaie.
+  weather:
+    Chip:
+      clear: Éclaircie
+      heat: Canicule
+      rain: Pluie
+      fog: Brouillard
+      wind: Grand vent
+      snow: Neige
+      night: Nuit
+    Modal:
+      title: Météo
+      rule: Les attaques des types favorisés font +20 %, les tiennes comme celles des ennemis, et ces types se croisent plus souvent. La météo s'arrête avec l'anomalie, et ne compte ni à l'arène ni au labo.
+      none: aucun bonus
+      inHours: Le temps change dans {h} h {min}.
+      inMinutes: Le temps change dans {min} min.
+      nightHours: La nuit va de {from} h à {to} h.
   combo:
     BookModal:
       title: Carnet des mélanges ({found}/{total})

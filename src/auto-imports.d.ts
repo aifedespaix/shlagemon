@@ -550,6 +550,7 @@ declare global {
   const useWakeLock: typeof import('@vueuse/core').useWakeLock
   const useWearableEquipModalStore: typeof import('./stores/wearableEquipModal').useWearableEquipModalStore
   const useWearableItemStore: typeof import('./stores/wearableItem').useWearableItemStore
+  const useWeatherStore: typeof import('./stores/weather').useWeatherStore
   const useWebMCP: typeof import('@vueuse/core').useWebMCP
   const useWebNotification: typeof import('@vueuse/core').useWebNotification
   const useWebSocket: typeof import('@vueuse/core').useWebSocket
@@ -1354,6 +1355,7 @@ declare module 'vue' {
     readonly useWakeLock: UnwrapRef<typeof import('@vueuse/core')['useWakeLock']>
     readonly useWearableEquipModalStore: UnwrapRef<typeof import('./stores/wearableEquipModal')['useWearableEquipModalStore']>
     readonly useWearableItemStore: UnwrapRef<typeof import('./stores/wearableItem')['useWearableItemStore']>
+    readonly useWeatherStore: UnwrapRef<typeof import('./stores/weather')['useWeatherStore']>
     readonly useWebMCP: UnwrapRef<typeof import('@vueuse/core')['useWebMCP']>
     readonly useWebNotification: UnwrapRef<typeof import('@vueuse/core')['useWebNotification']>
     readonly useWebSocket: UnwrapRef<typeof import('@vueuse/core')['useWebSocket']>
