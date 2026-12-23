@@ -1106,7 +1106,7 @@ components:
     WorkbenchModal:
       title: The Workbench
       open: The Workbench
-      intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+      intro: 'Put three potions down. {size} identical ones fuse into one of the grade above, for a fee. A mix: recipe ({n} potions per slot) or failure (one of each is lost).'
       slot: Empty slot
       try: Tinker
       recipes: Recipes
@@ -1123,6 +1123,13 @@ components:
         bin-lid: Protect yourself twice, plus something to catch with.
         pastis-drip: Plenty of health, a bit of experience. Super grade.
         merdant-satchel: Learn, catch, protect. All hyper.
+      fusions: Fusions
+      fuse: Fuse
+      fuseAll: All (×{qty})
+      fuseInto: Fuse into {item}
+      fused: 'Fused: {qty} × {item}.'
+      broke: Not enough cash for the fusion fee ({item}).
+      top: '{item}: there is nothing above hyper. Nothing is lost.'
   layout:
     VillageExit:
       label: Village

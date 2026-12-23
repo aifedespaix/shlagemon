@@ -1113,7 +1113,7 @@ components:
     WorkbenchModal:
       title: L'Établi
       open: L'Établi
-      intro: 'Pose trois potions et vois ce qui sort. Raté : une de chaque est perdue. Réussi : la recette coûte {n} potions par emplacement.'
+      intro: 'Pose trois potions. {size} identiques fondent en une du palier au-dessus, contre des frais. Un mélange : recette ({n} potions par emplacement) ou raté (une de chaque est perdue).'
       slot: Emplacement vide
       try: Bricoler
       recipes: Recettes
@@ -1130,6 +1130,13 @@ components:
         bin-lid: Se protéger deux fois, et de quoi attraper quelque chose.
         pastis-drip: Beaucoup de santé, un peu d’expérience. Version super.
         merdant-satchel: Apprendre, capturer, se protéger. Le tout en hyper.
+      fusions: Fusions
+      fuse: Fondre
+      fuseAll: Tout (×{qty})
+      fuseInto: Fondre en {item}
+      fused: 'Fondu : {qty} × {item}.'
+      broke: Pas assez de thunes pour les frais de fusion ({item}).
+      top: '{item} : au-dessus de l’hyper, il n’y a rien. Tu ne perds rien.'
   layout:
     VillageExit:
       label: Village

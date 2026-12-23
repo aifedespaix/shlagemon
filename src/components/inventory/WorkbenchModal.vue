@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CraftOutcome } from '~/stores/workbench'
 import { allItems } from '~/data/items'
-import { CRAFT_COST, craftablePotions, recipeCost, recipes } from '~/data/workbench'
+import { CRAFT_COST, craftablePotions, FUSION_SIZE, fusionOf, recipeCost, recipes } from '~/data/workbench'
 
 const open = defineModel<boolean>({ required: true })
 
@@ -29,6 +29,19 @@ function craft(ingredients: readonly string[]) {
   slots.value = []
 }
 
+/** Les potions dont le stock permet au moins une fusion. */
+const fusions = computed(() => stock.value.flatMap((id) => {
+  const fusion = fusionOf(id)
+  return fusion && (inventory.items[id] ?? 0) >= FUSION_SIZE
+    ? [fusion]
+    : []
+}))
+
+function fuse(id: string, times: number) {
+  outcome.value = workbench.fuse(id, times)
+  slots.value = []
+}
+
 const message = computed(() => {
   const out = outcome.value
   if (!out)
@@ -38,6 +51,9 @@ const message = computed(() => {
       ? t(byId[out.item].name)
       : '',
     n: CRAFT_COST,
+    qty: out.kind === 'fused'
+      ? out.qty
+      : 0,
   })
 })
 
@@ -56,7 +72,7 @@ watch(open, () => {
   <UiModal v-model="open" :title="t('components.inventory.WorkbenchModal.title')" size="md">
     <div class="flex flex-col gap-3 text-sm">
       <p class="text-gray-600 dark:text-gray-300">
-        {{ t('components.inventory.WorkbenchModal.intro', { n: CRAFT_COST }) }}
+        {{ t('components.inventory.WorkbenchModal.intro', { n: CRAFT_COST, size: FUSION_SIZE }) }}
       </p>
 
       <div class="flex items-center justify-center gap-2">
@@ -97,6 +113,44 @@ watch(open, () => {
       <p v-else class="text-center text-gray-500">
         {{ t('components.inventory.WorkbenchModal.noPotion') }}
       </p>
+
+      <template v-if="fusions.length">
+        <h3 class="font-bold">
+          {{ t('components.inventory.WorkbenchModal.fusions') }}
+        </h3>
+        <ul class="flex flex-col gap-1">
+          <li v-for="fusion in fusions" :key="fusion.from" class="flex flex-wrap items-center gap-x-2 gap-y-1 border border-gray-300 rounded-lg p-2 dark:border-gray-700">
+            <span class="flex shrink-0 items-center gap-1" aria-hidden="true">
+              <b class="text-xs">{{ FUSION_SIZE }}×</b>
+              <span :class="[byId[fusion.from].icon, byId[fusion.from].iconClass]" class="text-2xl" />
+              <span class="i-carbon-arrow-right text-gray-400" />
+              <span :class="[byId[fusion.to].icon, byId[fusion.to].iconClass]" class="text-2xl" />
+            </span>
+            <span class="min-w-32 flex flex-1 flex-col">
+              <b class="text-xs">{{ t(byId[fusion.to].name) }}</b>
+              <UiCurrencyAmount :amount="fusion.fee" currency="shlagidolar" class="text-xs" />
+            </span>
+            <span class="ml-auto flex gap-1">
+              <UiButton
+                type="valid"
+                class="text-xs"
+                :disabled="!workbench.fusable(fusion.from)"
+                :aria-label="t('components.inventory.WorkbenchModal.fuseInto', { item: t(byId[fusion.to].name) })"
+                @click="fuse(fusion.from, 1)"
+              >
+                {{ t('components.inventory.WorkbenchModal.fuse') }}
+              </UiButton>
+              <UiButton
+                v-if="workbench.fusable(fusion.from) > 1"
+                class="text-xs"
+                @click="fuse(fusion.from, workbench.fusable(fusion.from))"
+              >
+                {{ t('components.inventory.WorkbenchModal.fuseAll', { qty: workbench.fusable(fusion.from) }) }}
+              </UiButton>
+            </span>
+          </li>
+        </ul>
+      </template>
 
       <h3 class="font-bold">
         {{ t('components.inventory.WorkbenchModal.recipes') }}

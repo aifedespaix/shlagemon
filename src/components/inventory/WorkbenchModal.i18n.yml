@@ -1,10 +1,17 @@
 en:
   title: The Workbench
   open: The Workbench
-  intro: 'Put three potions down and see what comes out. Fail: one of each is lost. Success: the recipe costs {n} potions per slot.'
+  intro: 'Put three potions down. {size} identical ones fuse into one of the grade above, for a fee. A mix: recipe ({n} potions per slot) or failure (one of each is lost).'
   slot: Empty slot
   try: Tinker
   recipes: Recipes
+  fusions: Fusions
+  fuse: Fuse
+  fuseAll: 'All (×{qty})'
+  fuseInto: 'Fuse into {item}'
+  fused: 'Fused: {qty} × {item}.'
+  broke: 'Not enough cash for the fusion fee ({item}).'
+  top: '{item}: there is nothing above hyper. Nothing is lost.'
   craft: Craft
   done: Done
   noPotion: No potion to tinker with.
@@ -21,10 +28,17 @@ en:
 fr:
   title: 'L''Établi'
   open: 'L''Établi'
-  intro: 'Pose trois potions et vois ce qui sort. Raté : une de chaque est perdue. Réussi : la recette coûte {n} potions par emplacement.'
+  intro: 'Pose trois potions. {size} identiques fondent en une du palier au-dessus, contre des frais. Un mélange : recette ({n} potions par emplacement) ou raté (une de chaque est perdue).'
   slot: Emplacement vide
   try: Bricoler
   recipes: Recettes
+  fusions: Fusions
+  fuse: Fondre
+  fuseAll: 'Tout (×{qty})'
+  fuseInto: 'Fondre en {item}'
+  fused: 'Fondu : {qty} × {item}.'
+  broke: 'Pas assez de thunes pour les frais de fusion ({item}).'
+  top: '{item} : au-dessus de l’hyper, il n’y a rien. Tu ne perds rien.'
   craft: Fabriquer
   done: Fait
   noPotion: Aucune potion à bricoler.
