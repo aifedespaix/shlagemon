@@ -1,4 +1,12 @@
 fr:
   name: 14 juillet
+  quests:
+    mortiers: 'Mortiers de supermarché : gagner {n} combats'
+    defile: 'Défilé de tondeuses : capturer {n} Shlagémons'
+    bal: "Bal des pompiers : finir sur un brancard {n} fois à l'auberge"
 en:
   name: Bastille Day
+  quests:
+    mortiers: 'Supermarket mortars: win {n} fights'
+    defile: 'Lawnmower parade: catch {n} Shlagémons'
+    bal: "Firemen's ball: end up on a stretcher {n} time(s) at the inn"

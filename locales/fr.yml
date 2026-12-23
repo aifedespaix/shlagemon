@@ -11018,7 +11018,7 @@ data:
       quests:
         sport: 'Résolution sport : {n} victoires'
         outing: 'Résolution sortir : {n} captures'
-        sleep: 'Résolution dormir : {n} siestes à l''auberge'
+        sleep: "Résolution dormir : {n} siestes à l'auberge"
         settle: 'Résolution se ranger : {n} passage au dojo'
         gifts: 'Étrennes : ouvre {n} boîtes'
     paques:
@@ -11036,6 +11036,10 @@ data:
         arete: 'Les arêtes à la poubelle : vider la corbeille du PC {n} fois'
     quatorze-juillet:
       name: 14 juillet
+      quests:
+        mortiers: 'Mortiers de supermarché : gagner {n} combats'
+        defile: 'Défilé de tondeuses : capturer {n} Shlagémons'
+        bal: "Bal des pompiers : finir sur un brancard {n} fois à l'auberge"
     rentree:
       name: La rentrée
     saint-patrick:

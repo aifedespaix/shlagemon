@@ -11036,6 +11036,10 @@ data:
         arete: 'Bin the fishbones: empty the PC trash {n} time'
     quatorze-juillet:
       name: Bastille Day
+      quests:
+        mortiers: 'Supermarket mortars: win {n} fights'
+        defile: 'Lawnmower parade: catch {n} Shlagémons'
+        bal: "Firemen's ball: end up on a stretcher {n} time(s) at the inn"
     rentree:
       name: Back to school
     saint-patrick:
