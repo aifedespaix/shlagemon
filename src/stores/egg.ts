@@ -6,6 +6,7 @@ import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
 import { useEggPityStore } from '~/stores/eggPity'
+import { useQuestsStore } from '~/stores/quests'
 import { generateRarity } from '~/utils/dexFactory'
 import { hatchDurationForRarity, INCUBATOR_SLOTS } from '~/utils/egg'
 import { eggSerializer } from '~/utils/egg-serialize'
@@ -166,6 +167,7 @@ export const useEggStore = defineStore('egg', () => {
     const base = hatchBase(egg)
     const rarity = clampRarity(egg.forcedRarity ?? egg.rarity)
     notifyAchievement({ type: 'tally', key: 'hatch' })
+    useQuestsStore().trackDaily({ kind: 'hatch', type: egg.type })
     return dex.captureShlagemon(base, false, rarity, { source: 'egg' })
   }
 

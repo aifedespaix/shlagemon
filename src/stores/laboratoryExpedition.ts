@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
 import { notifyAchievement } from '~/stores/achievements'
+import { useQuestsStore } from '~/stores/quests'
 import { applyCurrentStats, applyStats, xpForLevel } from '~/utils/dexFactory'
 import { ultraChancePercent } from '~/utils/evolutionVariants'
 import { canDoResources, expeditionLevelGain, expeditionMissions, expeditionShlagpur, expeditionSlots, monProgress, monRarityGain, postMismatch, RESOURCE_MULTIPLIER } from '~/utils/laboratoryExpedition'
@@ -203,6 +204,7 @@ export const useLaboratoryExpeditionStore = defineStore('laboratoryExpedition', 
     expeditions.value.splice(idx, 1)
     notified.delete(exp.id)
     notifyAchievement({ type: 'tally', key: 'expedition' })
+    useQuestsStore().trackDaily({ kind: 'expedition' })
     const shlagpur = expeditionShlagpur(mission, exp.weeklyMatch) * (mode === 'resources'
       ? RESOURCE_MULTIPLIER
       : 1)

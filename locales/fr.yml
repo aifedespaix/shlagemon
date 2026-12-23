@@ -5723,6 +5723,7 @@ components:
         arc: Ondéjeune
         books: Carnets
         discoveries: Découvertes
+        daily: Du jour
       youAreThere: Tu y es
       leaveTitle: Abandonner et partir ?
       leaveText: La partie en cours sera perdue.
@@ -5731,6 +5732,25 @@ components:
       navDone: Terminées
       navBack: Retour
       nextPlace: 'Prochain : {zone}'
+      daily:
+        title: Quêtes du jour
+        line: Trois nouvelles chaque jour. Une quête ratée est juste remplacée.
+        reroll: Changer cette quête (une fois par jour)
+        bonus: Une boîte par quête. Les trois faites, une rare en plus.
+        quest:
+          type: Vaincre {n} Shlagémons de type {type}
+          zone: 'Gagner {n} combats : {zone}'
+          trainer: Battre {n} dresseurs
+          capture: Capturer {n} Shlagémons
+          arena: Gagner un combat d'arène (badge ou Défi)
+          hatch: Faire éclore un œuf
+          hatchType: Faire éclore un œuf {type}
+          rest: Mettre un Shlagémon à la sieste à l'auberge
+          villagegame: Gagner un mini-jeu de village
+          pcgame: Réussir un jeu sur un PC
+          blackjack: Jouer {n} mains de blackjack
+          expedition: Envoyer une expédition
+          purs: Gagner {n} Schlags purs
       secretFound: 'Quête secrète découverte : {title}'
   stats:
     Adventure:
@@ -6061,6 +6081,12 @@ components:
       inHours: Le temps change dans {h} h {min}.
       inMinutes: Le temps change dans {min} min.
       nightHours: La nuit va de {from} h à {to} h.
+  festival:
+    Card:
+      left: Dernier jour | Encore {n} jours
+      claim: Réclamer
+      chest: Finis toutes les quêtes pour le coffre de fête
+      chestWon: Coffre de fête gagné
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'
@@ -10592,6 +10618,33 @@ data:
           title: Ouvrir la corbeille 50 fois
           line: « Cinquante. Vous ne cherchez plus rien. C'est ce qu'on appelle un éditorialiste. »
           hint: 'PC du cyber : la Corbeille du bureau.'
+  festivals:
+    beaujolais:
+      name: Beaujolais nouveau
+    ete:
+      name: L'été
+    fete-de-la-musique:
+      name: Fête de la musique
+    halloween:
+      name: Halloween
+    noel:
+      name: Noël
+    nouvel-an-chinois:
+      name: Nouvel An chinois
+    nouvel-an:
+      name: Nouvel An
+    paques:
+      name: Pâques
+    premier-avril:
+      name: Premier avril
+    quatorze-juillet:
+      name: 14 juillet
+    rentree:
+      name: La rentrée
+    saint-patrick:
+      name: Saint-Patrick
+    saint-valentin:
+      name: Saint-Valentin
 layouts:
   NotFound:
     not-found: Page introuvable

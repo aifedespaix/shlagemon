@@ -1,0 +1,10 @@
+fr:
+  left: 'Dernier jour | Encore {n} jours'
+  claim: Réclamer
+  chest: Finis toutes les quêtes pour le coffre de fête
+  chestWon: Coffre de fête gagné
+en:
+  left: 'Last day | {n} days left'
+  claim: Claim
+  chest: Finish every quest to get the festive chest
+  chestWon: Festive chest earned

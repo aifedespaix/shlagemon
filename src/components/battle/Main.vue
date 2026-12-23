@@ -30,6 +30,7 @@ const multiExp = useMultiExpStore()
 const principalChange = usePrincipalChangeStore()
 const events = useEventStore()
 const game = useGameStore()
+const festival = useFestivalStore()
 const audio = useAudioStore()
 const battleStats = useBattleStatsStore()
 const wildLevel = useWildLevelStore()
@@ -92,6 +93,9 @@ function createEnemy(): DexShlagemon | null {
   // Fach'Hour : les sauvages de ce type sont plus souvent shiny (3 % au lieu de 1 %) et ultra shiny (×2).
   const fached = anomaly.active && isFachHour(created)
   if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
+    created.isShiny = true
+  // Bonus de fête : relève la chance shiny de base (1 %).
+  if (!created.isShiny && Math.random() < 0.01 * (festival.bonus('shiny') - 1))
     created.isShiny = true
   const ultraRoll = ultraChance(resistance.ultraSteps) * resistance.ultraFactor * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
   if (anomaly.active && Math.random() < ultraRoll) {
@@ -177,12 +181,17 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
   if (result === 'win') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
     progress.addWin(zone.current.id)
+    useQuestsStore().trackDaily({
+      kind: 'win',
+      zone: zone.current.id,
+      types: defeated.base.types.map(type => type.id),
+    })
     const coinsBefore = game.shlagidolar
-    game.addShlagidolar(cuckMoneyReward(
+    game.addShlagidolar(Math.round(cuckMoneyReward(
       zone.rewardMultiplier,
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
-    ), { source: 'combat' })
+    ) * festival.bonus('dollars')), { source: 'combat' })
     notifyAchievement({
       type: 'battle-win',
       stronger,
@@ -197,12 +206,12 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
-        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(dex.xpGainForLevel(defeated.lvl)), defeated.lvl)
+        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp'))), defeated.lvl)
         : 0,
       shlagpur,
     )
     if (dex.activeShlagemon) {
-      const xp = dex.xpGainForLevel(defeated.lvl)
+      const xp = Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp'))
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }
