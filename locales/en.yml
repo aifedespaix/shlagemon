@@ -1745,6 +1745,7 @@ components:
       combo:
         label: ×{count}
         bonus: Combo · ShlagPur ×{multiplier}
+      ultraSignal: 'ULTRA signal detected: an ultra shiny! Master Shlagéball required.'
       shinySignal: 'Shiny signal detected: capture it to make its entry shiny!'
       finaleReward: 'Final boss defeated: a legendary box awaits!'
       hub: Lab home
