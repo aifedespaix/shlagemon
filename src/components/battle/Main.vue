@@ -14,6 +14,7 @@ import { rollLure } from '~/utils/comboLure'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
 import { applyCurrentStats, applyStats, createDexShlagemon } from '~/utils/dexFactory'
 import { FACH_HOUR_SHINY_CHANCE, FACH_HOUR_SPAWN_SHARE, FACH_HOUR_ULTRA_FACTOR, fachHourType, isFachHour } from '~/utils/fachHour'
+import { itemPerk } from '~/utils/itemPerks'
 import { pickByAlphabet } from '~/utils/spawn'
 import { makeUltra, ultraChance } from '~/utils/ultra'
 import { WEATHER_SPAWN_SHARE } from '~/utils/weather'
@@ -104,8 +105,9 @@ function createEnemy(): DexShlagemon | null {
   const fached = anomaly.active && isFachHour(created)
   if (fached && !created.isShiny && Math.random() < (FACH_HOUR_SHINY_CHANCE - 0.01) / 0.99)
     created.isShiny = true
-  // Bonus de fête : relève la chance shiny de base (1 %).
-  if (!created.isShiny && Math.random() < 0.01 * (festival.bonus('shiny') - 1))
+  // Bonus de fête et objet porté : relèvent la chance shiny de base (1 %).
+  const extraShiny = festival.bonus('shiny') - 1 + itemPerk(dex.activeShlagemon?.heldItemId, 'shiny') / 100
+  if (!created.isShiny && Math.random() < 0.01 * extraShiny)
     created.isShiny = true
   const ultraRoll = ultraChance(resistance.ultraSteps) * resistance.ultraFactor * (fached ? FACH_HOUR_ULTRA_FACTOR : 1)
   const comboShiny = (visitor?.shinyChance ?? 0) + mix.reduce((sum, c) => sum + (c.effects.shiny ?? 0), 0)
@@ -211,7 +213,10 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       zone.rewardMultiplier,
       dex.activeShlagemon?.heldItemId === CUCK_RING_ID,
       bar.drunkLevel,
-    ) * festival.bonus('dollars') * comboFactor(mix, 'money')), { source: 'combat' })
+    ) * festival.bonus('dollars') * comboFactor(mix, 'money') * (1 + itemPerk(dex.activeShlagemon?.heldItemId, 'dollars') / 100)), { source: 'combat' })
+    // Objet de Noël : de temps en temps, la victoire laisse un cadeau.
+    if (Math.random() * 100 < itemPerk(dex.activeShlagemon?.heldItemId, 'loot'))
+      useLootBoxStore().grant('normal', 'event')
     notifyAchievement({
       type: 'battle-win',
       stronger,

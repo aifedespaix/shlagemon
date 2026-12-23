@@ -30,6 +30,7 @@ export const saintPatrick: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'gum-clover',
   chest: { tier: 'epic' },
   decor: () => import('~/components/festival/decor/SaintPatrick.vue').then(m => m.default),
 }

@@ -180,8 +180,18 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       return null
     const box = pending.value[index]
     const result = rollBox(lootTiers[box.tier], rng, pity.value, ctx)
-    if (box.festival)
-      result.gifts.push(...festivalById(box.festival)?.chest?.extras ?? [])
+    const festival = box.festival
+      ? festivalById(box.festival)
+      : undefined
+    result.gifts.push(...festival?.chest?.extras ?? [])
+    if (festival?.reward && !useInventoryStore().owns(festival.reward)) {
+      result.gifts.push({
+        kind: 'item',
+        id: festival.reward,
+        qty: 1,
+        rarity: 3,
+      })
+    }
     result.gifts.forEach(apply)
     pending.value.splice(index, 1)
     pity.value = result.pity

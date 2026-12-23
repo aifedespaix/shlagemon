@@ -30,6 +30,7 @@ export const quatorzeJuillet: Festival = {
       box: 'normal',
     },
   ],
+  reward: 'market-mortar',
   chest: { tier: 'epic' },
   decor: () => import('~/components/festival/decor/QuatorzeJuillet.vue').then(m => m.default),
 }

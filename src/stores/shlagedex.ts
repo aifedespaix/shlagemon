@@ -21,6 +21,7 @@ import {
 import { EXHAUSTED_DAMAGE_DIVISOR, isExhausted } from '~/utils/fatigue'
 import { assignLegacyGenes, mergeGenes } from '~/utils/genes'
 import { implantStatPercent, mergeImplants } from '~/utils/implants'
+import { itemPerk } from '~/utils/itemPerks'
 import { levelUpHeal } from '~/utils/levelUpHeal'
 import { mergeRecords } from '~/utils/monRecord'
 import { openShlagemonAction } from '~/utils/notificationActions'
@@ -185,7 +186,7 @@ export const useShlagedexStore = defineStore('shlagedex', () => {
     const item = allItems.find(i => i.id === id) as WearableItem | undefined
     if (item && item.wearable && item.effectType === type)
       return item.percent
-    return 0
+    return itemPerk(id, type)
   }
 
   const attackBonusPercent = computed(() => {

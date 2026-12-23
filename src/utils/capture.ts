@@ -1,5 +1,6 @@
 import type { Ball, DexShlagemon } from '~/type'
 import { ANOMALY_MAX_LEVEL, ANOMALY_MAX_RARITY, BASE_MAX_RARITY } from '~/constants/progression'
+import { itemPerk } from '~/utils/itemPerks'
 
 /**
  * Paliers des balles, alignés sur les plafonds des badges d'arène : la
@@ -149,7 +150,7 @@ export function tryCapture(enemy: DexShlagemon, ball: Ball): boolean {
  */
 function captureBonusMultiplier(): number {
   const dex = useShlagedexStore()
-  const bonus = Math.max(0, dex.captureBonusPercent)
+  const bonus = Math.max(0, dex.captureBonusPercent) + itemPerk(dex.activeShlagemon?.heldItemId, 'capture')
   return 1 + bonus / 100
 }
 

@@ -1,6 +1,7 @@
 import type { DexShlagemon } from '~/type/shlagemon'
 import { defineStore } from 'pinia'
 import { multiExp } from '~/data/items'
+import { itemPerk } from '~/utils/itemPerks'
 
 export const useEquipmentStore = defineStore('equipment', () => {
   const holders = ref<Record<string, string | null>>({})
@@ -9,7 +10,7 @@ export const useEquipmentStore = defineStore('equipment', () => {
 
   const vitalityIds = ['vitality-ring', 'advanced-vitality-ring', 'vitality-amulet']
   function isVitalityItem(id: string) {
-    return vitalityIds.includes(id)
+    return vitalityIds.includes(id) || itemPerk(id, 'vitality') > 0
   }
 
   /** Ramène les PV dans la limite après le retrait d'un objet de vitalité. */

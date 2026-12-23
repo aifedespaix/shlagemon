@@ -42,6 +42,7 @@ export const noel: Festival = {
       box: 'rare',
     },
   ],
+  reward: 'xmas-sweater',
   chest: {
     tier: 'legendary',
     extras: [

@@ -99,11 +99,16 @@ export const useInventoryStore = defineStore('inventory', () => {
       delete items.value[id]
   }
 
+  /** Dans le sac ou porté par un Shlagémon. */
+  function owns(id: ItemId): boolean {
+    return !!items.value[id] || dex.shlagemons.some(m => m.heldItemId === id)
+  }
+
   function buy(id: ItemId, qty = 1) {
     const item = allItems.find(i => i.id === id)
     if (!item)
       return false
-    if (item.unique && (items.value[id] || dex.shlagemons.some(m => m.heldItemId === id)))
+    if (item.unique && owns(id))
       return false
     const cost = (item.price ?? 0) * qty
     if (item.currency === 'shlagidiamond') {
@@ -305,6 +310,7 @@ export const useInventoryStore = defineStore('inventory', () => {
     add,
     remove,
     buy,
+    owns,
     sell,
     useItem,
     reset,

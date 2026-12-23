@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import type { ItemId } from '~/data/items'
 import type { LootGift, LootTierId } from '~/type/lootbox'
 
 export type FestivalId
@@ -34,6 +35,8 @@ export interface Festival {
   quests?: FestivalQuest[]
   /** Coffre offert quand toutes les quêtes sont réclamées ; `extras` s'ajoute au tirage. */
   chest?: { tier: LootTierId, extras?: LootGift[] }
+  /** Objet exclusif : dans le coffre, une seule fois par partie. */
+  reward?: ItemId
   /** Musique d'accueil pendant la fête (fichier de `public/audio/musics/festival`, sans extension). */
   music?: string
   /** Décor plein écran (`pointer-events: none`, respecter `useReducedMotion`). */

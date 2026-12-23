@@ -30,6 +30,7 @@ export const feteDeLaMusique: Festival = {
       box: 'rare',
     },
   ],
+  reward: 'stolen-speaker',
   chest: { tier: 'epic' },
   music: 'sono-balcon',
   decor: () => import('~/components/festival/decor/FeteDeLaMusique.vue').then(m => m.default),
