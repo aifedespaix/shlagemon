@@ -393,10 +393,8 @@ function sendCandidate() {
     transform: translateY(4px) scale(0.92);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mon-tile {
-    animation: none;
-  }
+html.reduce-motion .mon-tile {
+  animation: none;
 }
 .duo-box {
   background: rgba(124, 58, 237, 0.12);

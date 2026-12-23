@@ -82,10 +82,8 @@ watch(() => feedback.lastReward, (reward) => {
     transform: translateY(-48px) scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :global(html:not(.reduce-motion-off) .reward-pop) {
-    animation: none;
-  }
+:global(html.reduce-motion .reward-pop) {
+  animation: none;
 }
 :global(html.reduce-motion .reward-pop) {
   animation: none;

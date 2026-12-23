@@ -43,9 +43,7 @@ withDefaults(defineProps<{
   border-radius: 999px;
   transition: width 0.3s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bar-fill {
-    transition: none;
-  }
+html.reduce-motion .bar-fill {
+  transition: none;
 }
 </style>

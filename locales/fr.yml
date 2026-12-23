@@ -2470,6 +2470,12 @@ components:
         off: Désactiver les gestes
       later: Pas maintenant
       never: Non merci
+    ReducedMotionPrompt:
+      title: Activer les animations ?
+      text: Votre appareil demande de réduire les animations, le jeu les a donc coupées. Shlagémon est bien plus vivant avec.
+      hint: Ce réglage vient souvent du système sans qu'on le sache (effets visuels désactivés, économie de batterie). Vous pourrez changer d'avis dans Paramètres, rubrique Affichage.
+      enable: Activer les animations
+      keep: Garder les animations réduites
   shlagemon:
     Detail:
       equipItemTitle: Équiper un objet

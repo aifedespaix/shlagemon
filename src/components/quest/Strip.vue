@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isMotionReduced } from '~/utils/motion'
 /**
  * Ligne qui défile en largeur : molette, glisser à la souris, doigt et flèches
  * du clavier. Le défilement se cale sur les tuiles et les bords s'estompent
@@ -27,8 +28,7 @@ useResizeObserver(el, update)
 
 const tiles = () => Array.from(el.value?.children ?? []) as HTMLElement[]
 function smooth(): ScrollBehavior {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    || document.documentElement.classList.contains('reduce-motion')
+  return isMotionReduced()
     ? 'auto'
     : 'smooth'
 }

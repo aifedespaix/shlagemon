@@ -2463,6 +2463,12 @@ components:
         off: Turn gestures off
       later: Not now
       never: No thanks
+    ReducedMotionPrompt:
+      title: Turn animations on?
+      text: Your device asks for reduced motion, so the game has turned animations off. Shlagémon feels much more alive with them.
+      hint: This setting often comes from the system without you knowing (visual effects disabled, battery saver). You can change your mind in Settings, under Display.
+      enable: Turn animations on
+      keep: Keep animations reduced
   shlagemon:
     Detail:
       equipItemTitle: Equip an item

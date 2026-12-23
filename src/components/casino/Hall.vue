@@ -185,30 +185,28 @@ const short = (room: CasinoRoom, chips: number) => (ROOM_MIN_CHIPS[room] ?? 0) >
   bottom: 10%;
   font-size: 0.7rem;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bulb {
-    animation: chase 1.4s steps(2, jump-none) infinite;
-    animation-delay: calc(var(--i) * 0.1s);
-  }
-  .neon {
-    animation: flicker 5s linear infinite;
-  }
-  .spark {
-    animation: twinkle 2.4s ease-in-out infinite;
-  }
-  .s2 {
-    animation-delay: 0.8s;
-  }
-  .s3 {
-    animation-delay: 1.5s;
-  }
-  .tile:not(.off):hover,
-  .svc:hover {
-    transform: translateY(-2px);
-  }
-  .badge-new {
-    animation: pulse 1.8s ease-in-out infinite;
-  }
+.bulb {
+  animation: chase 1.4s steps(2, jump-none) infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+.neon {
+  animation: flicker 5s linear infinite;
+}
+.spark {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.s2 {
+  animation-delay: 0.8s;
+}
+.s3 {
+  animation-delay: 1.5s;
+}
+.tile:not(.off):hover,
+.svc:hover {
+  transform: translateY(-2px);
+}
+.badge-new {
+  animation: pulse 1.8s ease-in-out infinite;
 }
 @keyframes chase {
   0%,

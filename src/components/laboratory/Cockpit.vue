@@ -501,14 +501,12 @@ const surchargeStatus = computed(() => {
     transform: translateY(-0.75rem);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chain-pop,
-  .dial-flash {
-    animation: none;
-  }
-  .wing,
-  .wing-fill {
-    transition: none;
-  }
+html.reduce-motion .chain-pop,
+html.reduce-motion .dial-flash {
+  animation: none;
+}
+html.reduce-motion .wing,
+html.reduce-motion .wing-fill {
+  transition: none;
 }
 </style>

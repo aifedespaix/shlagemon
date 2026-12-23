@@ -637,10 +637,8 @@ html.dark .zm .zm-lock {
     transform: scale(1.07);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .zm .zm-fresh {
-    animation: none !important;
-  }
+html.reduce-motion .zm .zm-fresh {
+  animation: none !important;
 }
 .leaflet-marker-icon:focus-visible .zm-img {
   outline: 2px solid rgb(var(--brand-solid));

@@ -206,10 +206,8 @@ const emit = defineEmits<{ toggle: [] }>()
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .toggle-knob,
-  .toggle-track {
-    transition: none;
-  }
+html.reduce-motion .toggle-knob,
+html.reduce-motion .toggle-track {
+  transition: none;
 }
 </style>

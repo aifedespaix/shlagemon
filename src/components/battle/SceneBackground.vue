@@ -68,10 +68,8 @@ const style = computed(() => ({
     transform: rotate(360deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene-psy {
-    animation: none;
-  }
+html.reduce-motion .scene-psy {
+  animation: none;
 }
 .scene-night {
   position: absolute;

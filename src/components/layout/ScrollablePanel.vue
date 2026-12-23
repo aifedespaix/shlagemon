@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const contentRef = ref<HTMLDivElement | null>(null)
-const prefersReducedMotion = usePreferredReducedMotion()
+const reducedMotion = useReducedMotion()
 
 /**
  * Scrolls the panel content to the top.
  * Respects the user's reduced motion preference.
  */
 function scrollToTop(): void {
-  const behavior: ScrollBehavior = prefersReducedMotion.value ? 'auto' : 'smooth'
+  const behavior: ScrollBehavior = reducedMotion.value ? 'auto' : 'smooth'
   contentRef.value?.scrollTo({ top: 0, behavior })
 }
 
