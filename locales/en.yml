@@ -6038,6 +6038,12 @@ components:
       preparing: Preparing…
       saveFile: Download my save (.shlag)
       failed: Preparation failed, try again.
+  festival:
+    Card:
+      left: Last day | {n} days left
+      claim: Claim
+      chest: Finish every quest to get the festive chest
+      chestWon: Festive chest earned
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -10576,6 +10582,33 @@ data:
           title: Open the bin 50 times
           line: "'Fifty. You're not looking for anything any more. That's called a columnist.'"
           hint: 'Internet café PC: the desktop Bin.'
+  festivals:
+    beaujolais:
+      name: Beaujolais nouveau
+    ete:
+      name: Summer
+    fete-de-la-musique:
+      name: Music Day
+    halloween:
+      name: Halloween
+    noel:
+      name: Christmas
+    nouvel-an-chinois:
+      name: Lunar New Year
+    nouvel-an:
+      name: New Year
+    paques:
+      name: Easter
+    premier-avril:
+      name: April Fools
+    quatorze-juillet:
+      name: Bastille Day
+    rentree:
+      name: Back to school
+    saint-patrick:
+      name: St Patrick's Day
+    saint-valentin:
+      name: Valentine's Day
 layouts:
   NotFound:
     not-found: Page not found

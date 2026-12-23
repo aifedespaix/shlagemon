@@ -152,6 +152,8 @@ declare module 'vue' {
     EmmosuceTicket: typeof import('./components/emmosuce/Ticket.vue')['default']
     EmmosuceWantedNote: typeof import('./components/emmosuce/WantedNote.vue')['default']
     FactoryImplantCard: typeof import('./components/factory/ImplantCard.vue')['default']
+    FestivalCard: typeof import('./components/festival/Card.vue')['default']
+    FestivalHost: typeof import('./components/festival/Host.vue')['default']
     HeaderBallButton: typeof import('./components/header/BallButton.vue')['default']
     HeaderGameStats: typeof import('./components/header/GameStats.vue')['default']
     HeaderMenu: typeof import('./components/header/Menu.vue')['default']

@@ -903,6 +903,7 @@ onMounted(quests.start)
     <BoostModal v-model="boostModal.isVisible" />
     <InventoryOdorElixirEffect />
     <LoginCalendarModal />
+    <FestivalHost />
     <PcPlayerBilling />
     <ShlagemonEvolutionModal />
     <ShlagemonEvolutionScene />

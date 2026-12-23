@@ -278,6 +278,7 @@ const detailId = computed(() => entry.value.kind === 'main'
 
 <template>
   <div class="h-full min-h-0 min-w-0 w-full flex flex-col gap-1.5 p-1" data-test="quest-panel">
+    <FestivalCard />
     <section
       class="min-h-0 flex flex-1 flex-col border-2 rounded-lg"
       :class="entry.kind === 'main' ? 'border-brand-500' : 'border-slate-200 dark:border-slate-700'"
