@@ -10964,6 +10964,10 @@ data:
   festivals:
     beaujolais:
       name: Beaujolais nouveau
+      quests:
+        tournees: 'Box wine is open: buy {n} rounds at the cybercafé'
+        belote: 'Sticky cards: play {n} hands of blackjack'
+        comptoir: 'Mean drunk: win {n} fights'
     ete:
       name: Summer at Shlag Beach
       quests:

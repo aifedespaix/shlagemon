@@ -10964,6 +10964,10 @@ data:
   festivals:
     beaujolais:
       name: Beaujolais nouveau
+      quests:
+        tournees: 'Cubi ouvert : payer {n} tournées au cyber'
+        belote: 'Cartes qui collent : jouer {n} mains de blackjack'
+        comptoir: 'Vin mauvais : gagner {n} combats'
     ete:
       name: L'été à Shlag-Plage
       quests:
