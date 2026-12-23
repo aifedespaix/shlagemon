@@ -6012,14 +6012,18 @@ components:
       update: Mettre à jour l'appli
       updateHelp: Une nouvelle version est disponible. Télécharge-la puis ouvre le fichier, elle remplace l'ancienne et ta partie est conservée.
       intro: Une vraie appli, sans Play Store, qui marche hors ligne. Pour Android uniquement.
-      stepSave: L'appli ne voit pas la partie du navigateur. Copie d'abord ta sauvegarde.
+      stepSave: L'appli ne voit pas la partie du navigateur. Mets-la d'abord dans un fichier.
       copy: Copier ma sauvegarde
       copied: Sauvegarde copiée
-      stepDownload: Télécharge le fichier avec le bouton ci-dessous.
+      stepDownload: Télécharge l'APK avec le bouton tout en bas.
       stepInstall: Ouvre-le. Si Android le demande, autorise ton navigateur à installer des applis.
-      stepImport: Dans l'appli, ouvre Paramètres, puis Données, « Coller un code » et charge ta sauvegarde.
+      stepImport: Dans l'appli, touche « Importer » et choisis le fichier shlagemon-save.shlag dans tes téléchargements.
       file: Télécharger l'APK
       size: ({size} Mo)
+      prepare: Préparer ma sauvegarde
+      preparing: Préparation…
+      saveFile: Télécharger ma sauvegarde (.shlag)
+      failed: La préparation a échoué, réessaie.
 composables:
   useFormatDuration:
     year: '{count} an | {count} ans'

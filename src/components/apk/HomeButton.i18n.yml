@@ -4,12 +4,14 @@ fr:
   update: Mettre à jour l'appli
   updateHelp: Une nouvelle version est disponible. Télécharge-la puis ouvre le fichier, elle remplace l'ancienne et ta partie est conservée.
   intro: Une vraie appli, sans Play Store, qui marche hors ligne. Pour Android uniquement.
-  stepSave: L'appli ne voit pas la partie du navigateur. Copie d'abord ta sauvegarde.
-  copy: Copier ma sauvegarde
-  copied: Sauvegarde copiée
-  stepDownload: Télécharge le fichier avec le bouton ci-dessous.
+  stepSave: L'appli ne voit pas la partie du navigateur. Mets-la d'abord dans un fichier.
+  prepare: Préparer ma sauvegarde
+  preparing: Préparation…
+  saveFile: Télécharger ma sauvegarde (.shlag)
+  failed: La préparation a échoué, réessaie.
+  stepDownload: Télécharge l'APK avec le bouton tout en bas.
   stepInstall: Ouvre-le. Si Android le demande, autorise ton navigateur à installer des applis.
-  stepImport: Dans l'appli, ouvre Paramètres, puis Données, « Coller un code » et charge ta sauvegarde.
+  stepImport: Dans l'appli, touche « Importer » et choisis le fichier shlagemon-save.shlag dans tes téléchargements.
   file: Télécharger l'APK
   size: '({size} Mo)'
 en:
@@ -18,11 +20,13 @@ en:
   update: Update the app
   updateHelp: A new version is available. Download it and open the file, it replaces the old one and your game is kept.
   intro: A real app, no Play Store, that works offline. Android only.
-  stepSave: The app cannot see the game saved in your browser. Copy your save first.
-  copy: Copy my save
-  copied: Save copied
-  stepDownload: Download the file with the button below.
+  stepSave: The app cannot see the game saved in your browser. Put it in a file first.
+  prepare: Prepare my save
+  preparing: Preparing…
+  saveFile: Download my save (.shlag)
+  failed: Preparation failed, try again.
+  stepDownload: Download the APK with the button at the bottom.
   stepInstall: Open it. If Android asks, allow your browser to install apps.
-  stepImport: In the app, open Settings, then Data, "Paste a code" and load your save.
+  stepImport: In the app, tap "Import" and pick shlagemon-save.shlag in your downloads.
   file: Download the APK
   size: '({size} MB)'

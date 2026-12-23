@@ -122,7 +122,7 @@ function resetSelection() {
 /** Lightweight extension validation to avoid common mistakes */
 function isShlagFile(file: File): boolean {
   // Accept .shlag strictly, but also tolerate pasted/renamed JSON when needed
-  return /\.shlag$/i.test(file.name)
+  return /\.shlag(?:\.txt|\.bin)?$/i.test(file.name)
 }
 
 async function handleFile(file: File) {

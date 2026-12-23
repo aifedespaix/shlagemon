@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { toast } from '~/modules/toast'
+import { downloadSaveFile } from '~/utils/downloadSaveFile'
 import { shareSaveFile } from '~/utils/native-share'
 import { applySave, collectSave, exportSave, importSave } from '~/utils/save-code'
 import SettingsGroup from './SettingsGroup.vue'
@@ -48,13 +49,7 @@ async function downloadExport() {
     await shareSaveFile(exportCode.value).catch(() => {})
     return
   }
-  const blob = new Blob([exportCode.value], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'shlagemon-save.shlag'
-  link.click()
-  URL.revokeObjectURL(url)
+  downloadSaveFile(exportCode.value)
 }
 
 async function loadImport() {
