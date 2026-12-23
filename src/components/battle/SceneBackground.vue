@@ -29,6 +29,7 @@ const style = computed(() => ({
     <div v-if="anomaly.active" class="scene-psy" />
     <div class="scene-night" />
     <WeatherLayer />
+    <FestivalGarland />
   </div>
 </template>
 

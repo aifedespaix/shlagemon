@@ -1,4 +1,16 @@
 fr:
-  name: Noël
+  name: Noël à la cité
+  quests:
+    courses: 'Courses du réveillon : gagner {n} combats'
+    liste: 'Liste au Père Noël : capturer {n} Shlagémons'
+    dinde: 'Dinde au four : faire éclore {n} œufs'
+    sieste: "Sieste après la bûche : dormir {n} fois à l'auberge"
+    cadeaux: 'Ouvrir les cadeaux : ouvrir {n} boîtes'
 en:
-  name: Christmas
+  name: Christmas in the hood
+  quests:
+    courses: 'Christmas Eve shopping: win {n} fights'
+    liste: 'Letter to Santa: catch {n} Shlagémons'
+    dinde: 'Turkey in the oven: hatch {n} eggs'
+    sieste: 'Post-log-cake nap: sleep {n} time(s) at the inn'
+    cadeaux: 'Unwrap the presents: open {n} boxes'
