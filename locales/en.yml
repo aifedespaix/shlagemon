@@ -5518,7 +5518,13 @@ components:
       tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.
       specs: Specialization
       specLocked: Needs belt level {n} (it is level {level}).
-      specRank: Rank {rank} of 2. Rank 2 comes at level {n}.
+      specRankNow: 'Rank {rank} of 2'
+      specRankZero: Locked (rank 0 of 2)
+      specRankStep: 'Rank {rank} · belt level {n}'
+      specStepDone: Reached
+      specStepCurrent: Current rank
+      specStepLocked: 'Needs belt level {n} (it is level {level}).'
+      specNextEffect: 'At rank {rank}: {v}'
       specRankMax: Maximum rank.
       specFree: First choice is free.
       specChange: 'Switching branch: {price} pure Schlags.'
@@ -5526,11 +5532,11 @@ components:
       specChoose: Choose
       specPrice: '{price} pure Schlags'
       hunter: Hunter
-      hunterText: 'Ultra shiny appear {f} times more often (rank 1: x1.25, rank 2: x1.5).'
+      hunterText: 'Ultra shiny more frequent: x{v}'
       thrifty: Thrifty
-      thriftyText: 'A missed Master is returned with a {p}% chance (rank 1: 15%, rank 2: 30%).'
+      thriftyText: 'Missed Master returned {v}% of the time'
       tracker: Tracker
-      trackerText: 'The Master costs {p}% less in the lab shop (rank 1: 10%, rank 2: 20%, on top of milestones).'
+      trackerText: 'Master {v}% cheaper at the lab (on top of milestones)'
       specChosen: 'Specialization: {name}'
   croa:
     Button:
