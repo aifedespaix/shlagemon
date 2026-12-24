@@ -56,6 +56,8 @@ declare global {
   const SHOP_SEARCH_MIN_ITEMS: typeof import('./composables/useShopTabs').SHOP_SEARCH_MIN_ITEMS
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
+  const TAP_GUARD_MS: typeof import('./composables/useTapGuard').TAP_GUARD_MS
+  const TAP_GUARD_QUIET_MS: typeof import('./composables/useTapGuard').TAP_GUARD_QUIET_MS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
   const THROW_COOLDOWN: typeof import('./stores/throwables').THROW_COOLDOWN
   const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
@@ -534,6 +536,7 @@ declare global {
   const useSwipe: typeof import('@vueuse/core').useSwipe
   const useSwipeHandle: typeof import('./composables/useSwipeHandle').useSwipeHandle
   const useTableTalk: typeof import('./composables/useTableTalk').useTableTalk
+  const useTapGuard: typeof import('./composables/useTapGuard').useTapGuard
   const useTemplateRef: typeof import('vue').useTemplateRef
   const useTemplateRefsList: typeof import('@vueuse/core').useTemplateRefsList
   const useTemporalNow: typeof import('@vueuse/core').useTemporalNow
@@ -902,6 +905,8 @@ declare module 'vue' {
     readonly SHOP_SEARCH_MIN_ITEMS: UnwrapRef<typeof import('./composables/useShopTabs')['SHOP_SEARCH_MIN_ITEMS']>
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
+    readonly TAP_GUARD_MS: UnwrapRef<typeof import('./composables/useTapGuard')['TAP_GUARD_MS']>
+    readonly TAP_GUARD_QUIET_MS: UnwrapRef<typeof import('./composables/useTapGuard')['TAP_GUARD_QUIET_MS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
     readonly THROW_COOLDOWN: UnwrapRef<typeof import('./stores/throwables')['THROW_COOLDOWN']>
     readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
@@ -1380,6 +1385,7 @@ declare module 'vue' {
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>
     readonly useSwipeHandle: UnwrapRef<typeof import('./composables/useSwipeHandle')['useSwipeHandle']>
     readonly useTableTalk: UnwrapRef<typeof import('./composables/useTableTalk')['useTableTalk']>
+    readonly useTapGuard: UnwrapRef<typeof import('./composables/useTapGuard')['useTapGuard']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
     readonly useTemplateRefsList: UnwrapRef<typeof import('@vueuse/core')['useTemplateRefsList']>
     readonly useTemporalNow: UnwrapRef<typeof import('@vueuse/core')['useTemporalNow']>

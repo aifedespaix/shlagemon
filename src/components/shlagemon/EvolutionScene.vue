@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTapGuard } from '~/composables/useTapGuard'
 import { burstSweep, expressEvolutionSfx, expressJingle, gatherArp, heartbeat, pulseTone, revealChord } from '~/utils/celebrationSound'
 import { pickEvolutionVariant } from '~/utils/evolutionVariants'
 
@@ -312,7 +313,15 @@ function end() {
   store.endScene()
 }
 
+const guard = useTapGuard()
+watch(sc, (v) => {
+  if (v)
+    guard.arm()
+}, { immediate: true })
+
 function onKey() {
+  if (guard.isLocked())
+    return
   if (done.value)
     end()
   else if (canSkip.value)
@@ -334,6 +343,10 @@ onBeforeUnmount(() => clearParticles())
     class="evolution-scene"
     data-test="evolution-scene"
     @cancel.prevent="onKey"
+    @pointerdown.capture="guard.pointerdown"
+    @pointerup.capture="guard.pointerup"
+    @click.capture="guard.click"
+    @keydown.capture="guard.keydown"
   >
     <div class="evolution-scene__stage" @click="isExpress && done && end()">
       <div ref="flashEl" class="evolution-scene__flash" />

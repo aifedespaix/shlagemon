@@ -222,7 +222,7 @@ onBeforeUnmount(() => timers.splice(0).forEach(clearTimeout))
 </script>
 
 <template>
-  <UiModal v-model="show" :title="t('components.loginCalendar.Modal.title')" size="md" @close="onClose">
+  <UiModal v-model="show" guard-taps :title="t('components.loginCalendar.Modal.title')" size="md" @close="onClose">
     <div class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="lc-chip" :class="{ 'is-off': streak === 0 }">

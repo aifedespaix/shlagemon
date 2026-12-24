@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <UiModal v-model="open" :title="pending ? t(`components.settings.MotionPromptHost.${pending}.title`) : ''" size="sm">
+  <UiModal v-model="open" guard-taps :title="pending ? t(`components.settings.MotionPromptHost.${pending}.title`) : ''" size="sm">
     <div v-if="pending" class="flex flex-col gap-3">
       <p class="text-sm">
         {{ t(`components.settings.MotionPromptHost.${pending}.text`) }}

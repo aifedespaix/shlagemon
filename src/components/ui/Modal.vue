@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useBackdropClick } from '~/composables/useBackdropClick'
+import { useTapGuard } from '~/composables/useTapGuard'
 
 /**
  * Gabarit unique de toutes les modales du jeu (balise `<dialog>` native).
@@ -28,6 +29,13 @@ const props = withDefaults(defineProps<{
   /** Occupe toute la hauteur disponible (modales à navigation latérale). */
   fill?: boolean
   closeOnOutsideClick?: boolean
+  /**
+   * Pour les fenêtres qui s'ouvrent toutes seules : ignore les appuis un court
+   * instant (voir `useTapGuard`), le temps qu'on les voie.
+   */
+  guardTaps?: boolean
+  /** Relance la protection quand la question change sans fermer la fenêtre. */
+  guardKey?: string | number
   /** @deprecated Sans effet : la croix d'en-tête est le seul bouton de fermeture. */
   footerClose?: boolean
   goldenBorder?: boolean
@@ -39,6 +47,8 @@ const props = withDefaults(defineProps<{
   size: 'md',
   fill: false,
   closeOnOutsideClick: true,
+  guardTaps: false,
+  guardKey: undefined,
   footerClose: false,
   goldenBorder: false,
   contentPadding: 'default',
@@ -55,6 +65,13 @@ const hasHeader = computed(() => !!(props.title || slots.title))
 const labelledBy = computed(() => hasHeader.value
   ? `${uid}-title`
   : undefined)
+
+const guard = useTapGuard()
+function armGuard() {
+  if (props.guardTaps && props.modelValue)
+    guard.arm()
+}
+watch(() => [props.modelValue, props.guardKey], armGuard, { immediate: true })
 
 /** Affiche la modale au premier rendu quand `modelValue` démarre à `true`. */
 onMounted(() => {
@@ -129,7 +146,8 @@ function close() {
 /** Échap : passe par l'animation de sortie plutôt que de couper net. */
 function onCancel(e: Event) {
   e.preventDefault()
-  close()
+  if (!guard.isLocked())
+    close()
 }
 
 // Glisser vers le bas sur la poignée / l'en-tête (mobile, tactile uniquement).
@@ -181,6 +199,10 @@ function resetDrag() {
       :aria-labelledby="(attrs['aria-labelledby'] as string | undefined) ?? labelledBy"
       :autofocus="true"
       :tabindex="-1"
+      @pointerdown.capture="guard.pointerdown"
+      @pointerup.capture="guard.pointerup"
+      @click.capture="guard.click"
+      @keydown.capture="guard.keydown"
       @pointerdown="backdrop.pointerdown"
       @pointerup="backdrop.pointerup"
       @click="backdrop.click"

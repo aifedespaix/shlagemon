@@ -15,7 +15,7 @@ const villages = [
 </script>
 
 <template>
-  <UiModal v-model="open" :title="t('components.anomaly.Epilogue.title')" size="md">
+  <UiModal v-model="open" guard-taps :title="t('components.anomaly.Epilogue.title')" size="md">
     <div class="flex flex-col gap-3 text-sm">
       <p class="font-semibold">
         {{ t('components.anomaly.Epilogue.intro') }}

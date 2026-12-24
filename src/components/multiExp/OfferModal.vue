@@ -32,7 +32,7 @@ const travel = computed(() => offer.value?.zone && offer.value.zone.id !== zone.
 </script>
 
 <template>
-  <UiModal v-model="open" size="sm" :title="t('components.multiExp.OfferModal.title')">
+  <UiModal v-model="open" guard-taps size="sm" :title="t('components.multiExp.OfferModal.title')">
     <div v-if="offer" class="flex flex-col gap-3 text-sm">
       <p>{{ t('components.multiExp.OfferModal.waiting', { n: offer.team.length }) }}</p>
       <ul class="flex flex-wrap gap-1">

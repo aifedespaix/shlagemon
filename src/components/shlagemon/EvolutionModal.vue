@@ -22,6 +22,8 @@ function onClose() {
   <!-- On lie seulement la visibilité : `isVisible` est un computed sans setter,
        un `v-model` tenterait d'y écrire. -->
   <UiModal
+    guard-taps
+    :guard-key="store.pending?.mon.id"
     :model-value="store.isVisible"
     :title="t('components.shlagemon.EvolutionModal.title')"
     :close-on-outside-click="false"

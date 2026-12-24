@@ -28,7 +28,7 @@ function enableAnimations() {
 </script>
 
 <template>
-  <UiModal v-model="open" :title="t('components.settings.ReducedMotionPrompt.title')" size="sm">
+  <UiModal v-model="open" guard-taps :title="t('components.settings.ReducedMotionPrompt.title')" size="sm">
     <div class="flex flex-col gap-3">
       <p class="text-sm">
         {{ t('components.settings.ReducedMotionPrompt.text') }}

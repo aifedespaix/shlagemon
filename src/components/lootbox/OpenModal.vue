@@ -57,7 +57,7 @@ function openNext() {
 </script>
 
 <template>
-  <UiModal v-model="modal.isVisible" :title="modal.batch ? t('components.lootbox.Recap.title') : t(`components.lootbox.tier.${tier}`)">
+  <UiModal v-model="modal.isVisible" guard-taps :title="modal.batch ? t('components.lootbox.Recap.title') : t(`components.lootbox.tier.${tier}`)">
     <LootboxRecap v-if="modal.batch && loot.lastBatch" :key="run" :openings="loot.lastBatch">
       <template #done>
         <UiButton variant="plain" tone="ok" size="lg" class="grow" @click="collect">
