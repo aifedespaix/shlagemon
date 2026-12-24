@@ -4,8 +4,8 @@ import { appeaux, maxCharges, SPACE_APPEAU, WINS_PER_CHARGE } from '~/data/appea
 import { zemmerde } from '~/data/bar/regulars'
 
 /**
- * La Palombière : le râtelier où l'on active ou range ses appeaux (seul endroit
- * pour cela), les essais de sifflet, et les épreuves de Zemmerde.
+ * La Palombière : le râtelier des appeaux (récapitulatif, activation aussi
+ * possible depuis l'étui), les essais de sifflet et les épreuves de Zemmerde.
  */
 const panel = useMainPanelStore()
 const appeau = useAppeauStore()

@@ -6710,7 +6710,6 @@ components:
   appeau:
     CaseModal:
       title: Decoy call case
-      help: Whistles are activated and put away at the hide, in Village Boule.
       grand: Space Call
       charges: '{n}/{max} charges'
       empty: Empty
@@ -6721,10 +6720,15 @@ components:
       use: Use
       quest: Quest ›
       locked: Zone closed
-      putAway: Put it away (zone levels)
-      silent: No whistle is calling.
+      putAway: Put away
       exact: Level {n}
-      go: Go to the hide
+      go: Go to the hide (trials and recap)
+      none: No whistle yet. They are earned at the hide, in Village Boule.
+      activate: Activate
+      full: All whistles are full.
+      paused: Recharge is paused while a whistle is calling.
+      next: +1 charge each after {n} more win. | +1 charge each after {n} more wins.
+      closed: Its level zones are not open.
     Contest:
       title: Decoy call contest
       round: Round {n} / {total}
