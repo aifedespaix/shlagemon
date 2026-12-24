@@ -124,3 +124,14 @@ describe('battle info card', () => {
       expect(rule).not.toMatch(/box-shadow|border|outline/)
   })
 })
+
+describe('battle info card departure', () => {
+  it('stays hidden and untouchable while the Shlagemon is gone', async () => {
+    const wrapper = mountCard({ animated: true })
+    expect(wrapper.classes()).not.toContain('gone')
+    await wrapper.setProps({ exit: 'ko' })
+    expect(wrapper.classes()).toContain('gone')
+    await wrapper.setProps({ exit: null })
+    expect(wrapper.classes()).not.toContain('gone')
+  })
+})

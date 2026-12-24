@@ -187,6 +187,20 @@ onBeforeUnmount(() => {
   battleStore.captureBusy = false
 })
 
+/** Le temps de lire « Attrapé » avant que la carte ne parte dans la ball. */
+const CARD_CAUGHT_MS = 480
+const suckedEnemyId = ref<string | null>(null)
+const { start: suckEnemyCard, stop: cancelSuck } = useTimeoutFn(
+  () => (suckedEnemyId.value = displayedEnemy.value.id),
+  CARD_CAUGHT_MS,
+  { immediate: false },
+)
+watch(() => captureState.value?.phase, (phase) => {
+  if (phase === 'caught')
+    suckEnemyCard()
+})
+watch(() => displayedEnemy.value.id, () => cancelSuck())
+
 /** Une ball est en jeu, de son envol au verdict. */
 const captureBusy = computed(() => capturing.value || captureState.value !== null)
 
@@ -890,6 +904,17 @@ useMotionGestures({
   onGesture: onMotionGesture,
 })
 
+/** Départ des cartes d'infos : K.O. des deux côtés, capture côté adverse. */
+const enemyCardExit = computed(() => {
+  const id = displayedEnemy.value.id
+  if (enemyFainted.value)
+    return 'ko'
+  return suckedEnemyId.value === id || caughtEnemyId.value === id
+    ? 'captured'
+    : null
+})
+const playerCardExit = computed(() => playerFainted.value ? 'ko' : null)
+
 const sceneEl = ref<HTMLElement | null>(null)
 /** Emplacement du raccourci de capture, au-dessus de la carte du joueur (mobile). */
 const shortcutEl = ref<HTMLElement | null>(null)
@@ -1011,6 +1036,9 @@ function onClick(e: MouseEvent) {
       <BattleInfoCard
         class="card-enemy"
         side="enemy"
+        animated
+        :exit="enemyCardExit"
+        :suck-target="enemyArea"
         :mon="displayedEnemy"
         :hp="enemyHp"
         :max-hp="enemyMaxHp"
@@ -1047,6 +1075,8 @@ function onClick(e: MouseEvent) {
         <BattleInfoCard
           class="card-player"
           side="player"
+          animated
+          :exit="playerCardExit"
           :mon="displayedPlayer"
           :hp="playerHp"
           :max-hp="playerMaxHp"
