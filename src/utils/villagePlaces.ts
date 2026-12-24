@@ -28,6 +28,7 @@ const PLACES: { poi: string, icon: string, key: string }[] = [
   { poi: 'emmosuce', icon: 'i-mdi:recycle', key: 'emmosuce' },
   { poi: 'restHome', icon: 'i-mdi:bed', key: 'restHome' },
   { poi: 'couch', icon: 'i-mdi:sofa', key: 'couch' },
+  { poi: 'palombiere', icon: 'i-game-icons:whistle', key: 'palombiere' },
   { poi: 'nightclub', icon: 'i-mdi:music', key: 'nightclub' },
   { poi: 'workbench', icon: 'i-game-icons:anvil', key: 'workbench' },
   { poi: 'laboratory', icon: 'i-mdi:flask', key: 'laboratory' },

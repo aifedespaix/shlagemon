@@ -915,6 +915,7 @@ onMounted(quests.start)
     <ShlagemonMissingModal />
     <StatsModal />
     <ComboBookModal />
+    <AppeauCaseModal />
     <QuestDetailModal />
     <QuestLeaveModal />
     <ShlagemonDetailModal />

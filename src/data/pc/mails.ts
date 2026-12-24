@@ -1,7 +1,7 @@
 import type { BarContext } from '~/type/bar'
 import type { Character } from '~/type/character'
 import type { PcMail, PcMailAttachment } from '~/type/pc'
-import { balkanusse, dugenou, filou, volore } from '~/data/bar/regulars'
+import { balkanusse, dugenou, filou, volore, zemmerde } from '~/data/bar/regulars'
 import { androuTarte } from '~/data/characters/androu-tarte'
 import { charlesManoir } from '~/data/characters/charles-manoir'
 import { donaldTrompe } from '~/data/characters/donald-trompe'
@@ -90,6 +90,12 @@ export const pcMails: readonly PcMail[] = [
     spam: true,
     bait: 'pubware',
     isUnlocked: ctx => ctx.highestLevel >= 10,
+  }),
+  mail('zemmerde-appeau', {
+    from: zemmerde,
+    address: 'eric@historien-autoproclame.fr',
+    paragraphs: 3,
+    isUnlocked: ctx => (ctx.appeauTier ?? 0) >= 3,
   }),
   mail('filou-costume', {
     from: filou,

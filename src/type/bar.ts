@@ -55,6 +55,8 @@ export interface BarContext {
   readonly clitolandUnlocked: boolean
   /** Share of the reachable species already captured, in percent. */
   readonly reachableDexPercent: number
+  /** Appeaux déjà gagnés (énigme de Zemmerde). */
+  readonly appeauTier?: number
 }
 
 /**

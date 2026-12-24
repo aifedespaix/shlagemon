@@ -508,6 +508,16 @@ export const badgeBox: Item = {
   iconClass: 'text-amber-600 dark:text-amber-500',
 }
 
+export const appeauCase: Item = {
+  id: 'appeau-case',
+  name: 'data.items.appeauCase.name',
+  description: 'data.items.appeauCase.description',
+  category: 'utilitaire',
+  unique: true,
+  icon: 'i-game-icons:whistle',
+  iconClass: 'text-amber-700 dark:text-amber-400',
+}
+
 export const eggBox: Item = {
   id: 'egg-box',
   name: 'data.items.eggBox.name',
@@ -764,6 +774,7 @@ export const allItems = [
   defibrillator,
   badgeBox,
   eggBox,
+  appeauCase,
   fireEgg,
   waterEgg,
   grassEgg,

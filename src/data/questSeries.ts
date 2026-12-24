@@ -1,5 +1,6 @@
 import type { QuestTarget } from '~/type/quest'
 import { PC_APP_OF_STAT } from '~/data/pc/unlocks'
+import { appeaux } from './appeaux'
 import { fetishSock } from './items/wearables/fetishSock'
 import { tierceTicket } from './items/wearables/tierceTicket'
 import { walkieTalkie } from './items/wearables/walkieTalkie'
@@ -64,6 +65,11 @@ const prizes: Record<string, string> = {
 }
 
 const allSeries: QuestSeries[] = [
+  series('appeaux', 'eric-zemmerde', 20, appeaux.flatMap((a, i) => a.steps.map((step, j): [string, number, QuestTarget?] => [
+    `appeau-${i + 1}-${j + 1}`,
+    1,
+    step.target,
+  ])), 'i-game-icons:whistle'),
   series('caillou', 'caillou', 10, [
     [
       'king:bois-de-bouffon',

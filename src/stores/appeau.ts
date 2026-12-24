@@ -1,0 +1,276 @@
+import type { AppeauCounter } from '~/data/appeaux'
+import { defineStore } from 'pinia'
+import { APPEAU_PASSWORDS, appeaux, maxCharges, SPACE_APPEAU, WINS_PER_CHARGE } from '~/data/appeaux'
+import { i18n } from '~/modules/i18n'
+import { toast } from '~/modules/toast'
+import { appeauRange } from '~/utils/appeaux'
+import { openAction } from '~/utils/notificationActions'
+
+/** Objet du sac qui ouvre l'étui. */
+export const APPEAU_CASE_ID = 'appeau-case'
+
+export const useAppeauStore = defineStore('appeau', () => {
+  const anomaly = useAnomalyStore()
+
+  /** Zemmerde a été rencontré : la première épreuve court. */
+  const met = ref(false)
+  /** Nombre d'appeaux gagnés (0 à 10). Au dixième, celui de l'espace suit. */
+  const tier = ref(0)
+  /** Épreuve en cours dans la suite de l'appeau. */
+  const step = ref(0)
+  /** Compteur relevé au début de l'épreuve. */
+  const baseline = ref<number | null>(null)
+  /** Appeau sorti de l'étui : 0 à 9, `SPACE_APPEAU`, ou aucun. */
+  const active = ref<number | null>(null)
+  const grandLevel = ref(100)
+  /** Charges restantes, une case par appeau (celui de l'espace en dernier). */
+  const charges = ref<number[]>(Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => maxCharges(i)))
+  const winsSinceCharge = ref(0)
+  /** Change à chaque geste du joueur sur l'étui : le combat rappelle alors un adversaire. */
+  const calls = ref(0)
+  const passwordsFound = ref(0)
+  const contestsWon = ref(0)
+  const ambushStreak = ref(0)
+  const duelsWon = ref(0)
+
+  const current = computed(() => appeaux[tier.value] ?? null)
+  const currentStep = computed(() => current.value?.steps[step.value] ?? null)
+  const hasGrand = computed(() => tier.value >= appeaux.length)
+
+  /** Un appeau n'appelle jamais au-delà de la plus haute zone ouverte (tout est permis pendant l'anomalie). */
+  const levelCap = computed(() => anomaly.active
+    ? anomaly.maxLevel
+    : useWildLevelStore().highestWildLevel)
+
+  /** La suite d'un appeau s'ouvre quand sa tranche de niveaux est atteinte. */
+  const available = computed(() => !!current.value && current.value.min <= levelCap.value)
+
+  const range = computed(() => active.value === null || !charges.value[active.value]
+    ? null
+    : appeauRange(active.value, grandLevel.value, levelCap.value))
+
+  function counter(key: AppeauCounter): number {
+    const miniGame = () => useMiniGameStore().winsByZone
+    const pcWins = () => usePcGamesStore().wins
+    const achieved = () => useAchievementsStore().counters
+    switch (key) {
+      case 'morpion': return miniGame()['village-boule'] ?? 0
+      case 'navale': return miniGame()['village-paume'] ?? 0
+      case 'taquin': return miniGame()['village-caca-boudin'] ?? 0
+      case 'connect4': return miniGame()['village-cassos-land'] ?? 0
+      case 'mind': return miniGame()['village-clitoland'] ?? 0
+      case 'pairs': return miniGame()['village-giga-schlag'] ?? 0
+      case 'mines': case 'chess': case 'sudoku': case 'picross': case 'sokoban': return pcWins()[key] ?? 0
+      case 'wins': return achieved().wins
+      case 'kings': return achieved().kings
+      case 'captures': return achieved().captures
+      case 'shiny': return achieved().shiny
+      case 'barRounds': return achieved().barRounds
+      case 'arenaAnomaly': return achieved().arenaAnomalyWins
+      case 'challenge': return Object.values(useZoneProgressStore().challengeCleared).reduce((sum, n) => sum + n, 0)
+      case 'donate': return useEmmosuceStore().donatedItems
+      case 'implant': return useFactoryStore().totalLevels
+      case 'wave': return useLaboratoryStore().wavesWon
+      case 'troc': return useStatsStore().slip.trades
+      case 'password': return passwordsFound.value
+      case 'contest': return contestsWon.value
+      case 'ambush': return ambushStreak.value
+      case 'duel': return duelsWon.value
+      default: return achieved().tallies[key] ?? 0
+    }
+  }
+
+  /** Avancement de l'épreuve en cours. */
+  const goal = computed(() => {
+    const now = currentStep.value
+    if (!now)
+      return null
+    const value = baseline.value === null
+      ? 0
+      : counter(now.counter) - baseline.value
+    return {
+      ...now,
+      value: Math.min(now.need, Math.max(0, value)),
+    }
+  })
+
+  function begin() {
+    if (!met.value || baseline.value !== null || !currentStep.value || !available.value)
+      return
+    ambushStreak.value = 0
+    baseline.value = counter(currentStep.value.counter)
+  }
+
+  function grant() {
+    const won = current.value
+    if (!won || !goal.value || baseline.value === null || goal.value.value < goal.value.need)
+      return
+    baseline.value = null
+    if (step.value + 1 < won.steps.length) {
+      step.value += 1
+    }
+    else {
+      step.value = 0
+      tier.value += 1
+      reward(won.id, tier.value - 1)
+    }
+    begin()
+  }
+
+  function reward(id: string, index: number) {
+    charges.value[index] = maxCharges(index)
+    const inventory = useInventoryStore()
+    if (!inventory.items[APPEAU_CASE_ID])
+      inventory.add(APPEAU_CASE_ID)
+    const { t } = i18n.global
+    toast.success(t('stores.appeau.won', {
+      name: t(`data.appeaux.${id}.name`),
+    }), {
+      category: 'achievement',
+      level: 1,
+      action: openAction('inventory'),
+    })
+    if (hasGrand.value)
+      toast.success(t('stores.appeau.grand'), { category: 'achievement', level: 0, pop: true })
+  }
+
+  watch(() => [
+    met.value,
+    tier.value,
+    step.value,
+    available.value,
+    baseline.value,
+  ], begin, { flush: 'post' })
+  watch(goal, grant, { flush: 'post' })
+
+  function meet() {
+    met.value = true
+    begin()
+  }
+
+  function canUse(index: number): boolean {
+    if (!charges.value[index])
+      return false
+    if (index === SPACE_APPEAU)
+      return hasGrand.value
+    return index >= 0 && index < tier.value && appeaux[index].min <= levelCap.value
+  }
+
+  function use(index: number | null) {
+    if ((index !== null && !canUse(index)) || active.value === index)
+      return
+    active.value = index
+    calls.value += 1
+  }
+
+  function setGrandLevel(level: number) {
+    if (!Number.isFinite(level))
+      return
+    const next = Math.min(levelCap.value, Math.max(1, Math.round(level)))
+    if (next === grandLevel.value)
+      return
+    grandLevel.value = next
+    calls.value += 1
+  }
+
+  /** Un sauvage vaincu ou capturé : l'appeau qui sonne s'use, sinon les autres se rechargent. */
+  function wildDefeated() {
+    const index = active.value
+    if (index !== null && range.value) {
+      charges.value[index] -= 1
+      if (charges.value[index] > 0)
+        return
+      active.value = null
+      toast.info(i18n.global.t('stores.appeau.empty'))
+      return
+    }
+    if (!tier.value)
+      return
+    winsSinceCharge.value += 1
+    if (winsSinceCharge.value < WINS_PER_CHARGE)
+      return
+    winsSinceCharge.value = 0
+    charges.value = charges.value.map((n, i) => Math.min(maxCharges(i), n + 1))
+  }
+
+  /** Niveau de zone qui sert à payer une victoire : jamais au-dessus de l'appeau. */
+  function rewardZoneLevel(zoneMax: number): number {
+    return range.value
+      ? Math.min(zoneMax, range.value.max)
+      : zoneMax
+  }
+
+  /** Le mot de passe de l'énigme du PC ; `false` s'il est faux. */
+  function tryPassword(word: string): boolean {
+    if (!APPEAU_PASSWORDS.includes(word.trim().toLowerCase()))
+      return false
+    passwordsFound.value += 1
+    return true
+  }
+
+  function winContest() {
+    contestsWon.value += 1
+  }
+
+  function winDuel() {
+    duelsWon.value += 1
+  }
+
+  /** Une attaque surprise repoussée allonge la série, une fuite ou une défaite la casse. */
+  function noteAmbush(won: boolean) {
+    ambushStreak.value = won
+      ? ambushStreak.value + 1
+      : 0
+  }
+
+  function reset() {
+    met.value = false
+    tier.value = 0
+    step.value = 0
+    baseline.value = null
+    active.value = null
+    grandLevel.value = 100
+    charges.value = Array.from({ length: SPACE_APPEAU + 1 }, (_, i) => maxCharges(i))
+    winsSinceCharge.value = 0
+    passwordsFound.value = 0
+    contestsWon.value = 0
+    ambushStreak.value = 0
+    duelsWon.value = 0
+  }
+
+  return {
+    met,
+    tier,
+    step,
+    baseline,
+    active,
+    grandLevel,
+    charges,
+    winsSinceCharge,
+    calls,
+    passwordsFound,
+    contestsWon,
+    ambushStreak,
+    duelsWon,
+    current,
+    currentStep,
+    hasGrand,
+    available,
+    levelCap,
+    range,
+    goal,
+    meet,
+    canUse,
+    use,
+    setGrandLevel,
+    wildDefeated,
+    rewardZoneLevel,
+    tryPassword,
+    winContest,
+    winDuel,
+    noteAmbush,
+    reset,
+  }
+}, {
+  persist: true,
+})

@@ -52,7 +52,8 @@ export const useZoneStore = defineStore('zone', () => {
     if (zone.type !== 'sauvage')
       return 1
     const { maxLevel } = zone
-    const rank = maxLevel / 5
+    // Un appeau réglé sous la zone paie au niveau qu'il appelle.
+    const rank = useAppeauStore().rewardZoneLevel(maxLevel) / 5
     return rank >= 0
       ? 2 ** rank
       : 1

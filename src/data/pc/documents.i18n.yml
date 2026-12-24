@@ -1,4 +1,16 @@
 fr:
+  decoy-manual:
+    text: |
+      APPEAU MODÈLE « TOCARD ». MODE D'EMPLOI.
+
+      Glisser le bec dans la bouche, pas l'inverse.
+      Immobile, rester. Comme un chasseur garé.
+      Bouger seulement pour l'apéro.
+      Inspecter la cible : vérifier que ce n'est pas le beau-frère.
+      Encore vérifier.
+      Recommencer quand même.
+
+      (E. Z. : si tu oublies le mot de passe, lis le début des lignes.)
   folder: Oubliés par les clients
   rules:
     text: |
@@ -104,6 +116,16 @@ fr:
   couch:
     caption: « Avant. Ils se parlaient encore. »
 en:
+  decoy-manual:
+    text: |
+      DECOY CALL, MODEL "LOSER". HOW TO USE.
+
+      Put the whistle in your mouth, not the other way round.
+      Remain perfectly still, like a parked hunter.
+      Even if something moves, check it is not your brother-in-law.
+      Yell "got it!" only afterwards.
+
+      (E. Z.: if you lose the password, read the start of the lines.)
   folder: Left behind by customers
   rules:
     text: |

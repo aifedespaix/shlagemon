@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { appeaux, SPACE_APPEAU } from '~/data/appeaux'
 import { laboratoryVillage } from '~/data/zones/villages/laboratory'
 import { toast } from '~/modules/toast'
 import { HAPTIC, vibrate } from '~/utils/haptics'
@@ -19,6 +20,26 @@ const layout = useLayoutStore()
 const visit = useZoneVisitStore()
 const info = useZoneInfoStore()
 const lab = useLabObjective()
+const appeau = useAppeauStore()
+const appeauModal = useAppeauModalStore()
+/** Le sifflet n'a d'effet qu'en zone sauvage : la pastille n'apparaît que là. */
+const showAppeau = computed(() => appeau.tier > 0 && zone.current.type === 'sauvage')
+const appeauText = computed(() => {
+  if (appeau.active === null || !appeau.range)
+    return ''
+  if (appeau.active === SPACE_APPEAU)
+    return String(appeau.grandLevel)
+  const a = appeaux[appeau.active]
+  return `${a.min}-${a.max}`
+})
+const appeauColor = computed(() => appeau.active === null
+  ? undefined
+  : appeau.active === SPACE_APPEAU
+    ? '#1f2937'
+    : appeaux[appeau.active].color)
+const appeauLabel = computed(() => appeauText.value
+  ? t('components.zone.Stepper.appeauOn', { levels: appeauText.value })
+  : t('components.zone.Stepper.appeauOff'))
 const dexMissing = useDexMissingModalStore()
 const labLockedTip = computed(() => t('components.zone.Stepper.labLocked', {
   owned: lab.owned.value,
@@ -231,6 +252,20 @@ function toggleMap(): void {
       >
         <span :class="b.icon" class="block text-base" aria-hidden="true" />
       </button>
+      <button
+        v-if="showAppeau"
+        v-tooltip="appeauLabel"
+        type="button"
+        class="zs-appeau"
+        :class="{ 'zs-on': appeauText }"
+        :style="appeauColor ? { background: appeauColor } : undefined"
+        :aria-label="appeauLabel"
+        data-test="appeau-chip"
+        @click="appeauModal.open()"
+      >
+        <span v-if="!appeauText" class="i-game-icons:whistle block text-base" aria-hidden="true" />
+        <span v-else class="tabular-nums">{{ appeauText }}</span>
+      </button>
       <slot name="right" />
     </div>
 
@@ -309,6 +344,27 @@ function toggleMap(): void {
   color: rgb(6 78 59);
   background: rgb(52 211 153);
   box-shadow: none;
+}
+.zs-appeau {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.3rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: inherit;
+  background: rgb(127 127 127 / 0.16);
+}
+.zs-appeau.zs-on {
+  color: #fff;
+}
+.zs-small .zs-appeau {
+  min-width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.6875rem;
 }
 .zs-step {
   position: relative;

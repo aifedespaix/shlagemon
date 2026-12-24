@@ -2250,6 +2250,24 @@ components:
       leaveText: This dance will not earn anything.
       stay: Keep dancing
       leave: Leave
+    Palombiere:
+      title: Hunting hide
+      intro: 'Éric Zemmerde, historian. The woods are being replaced: young ones in the grass, the old ones pushed out. I shall sort them by level. You will do the work, I have a book to finish.'
+      introAgain: You again? The sorting does not progress. I see a plot, and you are on it.
+      step: Trial {n} of {total}
+      duel: Prepare the duel
+      cta: Open the sorting log
+      progress: '{n} of {total} calls found'
+      levels: Wild Shlagémons of levels {min} to {max}
+      password: Password from the manual
+      submit: Say it
+      wrong: No. And I never said that word was different. You misread me.
+      contest: Enter the contest
+      replay: Replay the contest
+      go: Take me there
+      openCase: My case
+      waitAnomaly: Zemmerde only sorts what exists. Reach this band first.
+      done: All ten found. The Space Call is in your case.
   settings:
     AccessibilityTab:
       autoHide:
@@ -3043,6 +3061,17 @@ components:
       front: Back to the front
     CardTrigger:
       open: View {name}'s card
+    CollectorCard:
+      level: Lv. {n}
+      hp: HP
+      rarity: Rarity {n}
+      legendary: Legendary!
+      kind: '{types} Shlagémon'
+      weak: Fears
+      resist: Tanks
+      description: Description
+      flip: Flip the card
+      front: Back to the front
   ui:
     CurrencyAmount:
       shlagidiamond: Shlagiamond
@@ -3126,6 +3155,8 @@ components:
       workbenchHint: Tinker with your spare potions
       nightclub: Le Schlagumba
       nightclubHint: Dance to the beat for tips
+      palombiere: Hunting hide
+      palombiereHint: Éric Zemmerde's sorting post
     Map:
       ariaLabel: Village map
     Progress:
@@ -3199,6 +3230,8 @@ components:
       closeMap: Close the map
       escape: Esc
       labLocked: 'Laboratory closed: {owned}/{total}. See what is missing'
+      appeauOn: 'Decoy call: levels {levels}'
+      appeauOff: Choose a decoy call
     TravelCard:
       label: Trip from {from} to {to}
       dismiss: Close the trip map
@@ -6519,6 +6552,87 @@ components:
       back: Change track
     Scene:
       sign: Schlagumba
+  appeau:
+    CaseModal:
+      title: Decoy call case
+      help: One whistle at a time, on wild Shlagémons. Each one defeated uses a charge; {wins} wins without a whistle give one back.
+      grand: Space Call
+      charges: '{n}/{max} charges'
+      empty: Empty
+      dial: Level dial
+      mine: Same as my Shlagémon (lv. {n})
+      levels: Levels {min} to {max}
+      active: Active
+      use: Use
+      quest: Quest ›
+      locked: Zone closed
+      putAway: Put it away (zone levels)
+    Contest:
+      title: Decoy call contest
+      round: Round {n} / {total}
+      idle: Zemmerde calls, you repeat. Keep your eyes on the colours.
+      listen: Listen to Zemmerde…
+      play: 'Your turn: {n} calls out of {total}'
+      failed: Missed. Zemmerde calls you a product of national decline.
+      won: Won. Zemmerde claims he dictated it to you.
+      start: Start
+      again: Again
+      quit: Back to the hide
+      cries:
+        duck: Quack
+        owl: Hoo hoo
+        boar: Oink
+        cow: Mooo
+    Duel:
+      taunt: '"Choose well. I have already sorted mine."'
+      foes: Zemmerde's cards
+      pickCards: Your 3 cards, in order
+      cardHint: Tap to flip, tap again to take. Hold to zoom.
+      pickItems: Your items, one use each
+      fight: Fight
+      needCards: '{n} card(s) still to pick'
+      needItems: '{n} item(s) still to pick'
+      sick: Your Shlagémon is sick, come back later
+      used: Used
+      noFallen: No card has fallen yet
+      you: 'You: {n}'
+      him: 'Zemmerde: {n}'
+      quit: Give up
+      stay: Keep fighting
+      quitTitle: Give up the duel?
+      quitText: You lose this attempt, it costs nothing.
+      rules:
+        fog: 'Duel rule: fog. Zemmerde keeps his cards face down.'
+        half: 'Duel rule: shortage. The potion heals half as much.'
+        austerity: 'Duel rule: austerity. Two items only.'
+      items:
+        potion:
+          name: Potion
+          effect: heals your card.
+        attack:
+          name: Rage
+          effect: attack +40%, 10 s.
+        defense:
+          name: Shell
+          effect: defense +50%, 10 s.
+        vitamins:
+          name: Vitamins
+          effect: +20% until the card falls.
+        sleep:
+          name: Sleeping pill
+          effect: enemy attack halved, 10 s.
+        revive:
+          name: Revive
+          effect: a fallen card returns at half HP.
+      won:
+        line: '"I lost because the system is against me. Take your whistle."'
+        levels: Wild Shlagémons of levels {min} to {max}.
+        ok: Put it in the case
+      lost:
+        line: '"I announced it. I announce everything."'
+        title: Lost
+        retry: Rematch
+        back: Back to the hide
 composables:
   useFormatDuration:
     year: '{count} year | {count} years'
@@ -7080,6 +7194,9 @@ data:
         name: Emergency Kebab
         description: The next fatal hit leaves you on 1 HP.
         details: White sauce, lettuce, tomato, onion, and the will to live.
+    appeauCase:
+      name: Decoy call case
+      description: Pick the whistle that sets the level of wild Shlagémons.
   kings:
     plaine-kekette:
       dialogBefore: We're live! So who are you, where are you from? No, don't bother, I already have an opinion. I had it before you got here.
@@ -8874,6 +8991,11 @@ data:
         body1: 'Dugenou and Sons, merchants since 1730. Specialty: the triangular trade. Today we say "logistics".'
         body2: Your parcel leaves Veaux-du-Gland, goes through Bulgaria, the Netherlands, then comes back. A triangle has been profitable since the 17th century. Only the vocabulary changed.
         body3: We thank our customers for asking no questions. We ask none either, about the cargo. It's a family tradition.
+      zemmerde-appeau:
+        subject: The manual for your whistle
+        body1: I left the manual on the cybercafé computer. Nobody reads anything there, it is safer than my books.
+        body2: Look in the files forgotten by customers. It is called call_manual.txt.
+        body3: The password is hidden in it. Read the start of the lines. I never said to read the rest.
     wiki:
       capture:
         title: Capture
@@ -9335,6 +9457,16 @@ data:
         caption: '"He signed before asking what the crime was."'
       couch:
         caption: '"Before. They still talked."'
+      decoy-manual:
+        text: |
+          DECOY CALL, MODEL "LOSER". HOW TO USE.
+
+          Put the whistle in your mouth, not the other way round.
+          Remain perfectly still, like a parked hunter.
+          Even if something moves, check it is not your brother-in-law.
+          Yell "got it!" only afterwards.
+
+          (E. Z.: if you lose the password, read the start of the lines.)
   trainerLines:
     prof-merdant:
       start:
@@ -10031,6 +10163,25 @@ data:
           '1': Bouba has left. Bouba tweets.
         lose:
           '1': Presumed innocent. Goodbye, Bouba.
+    eric-zemmerde:
+      start:
+        '1': In my day, Shlagémons died without complaining.
+        '2': I have already written the account of my victory. Page 412.
+      hit:
+        '1': That is a historical fact.
+        '2': There. I had proven it.
+      hurt:
+        '1': I am under attack! Censorship!
+        '2': That blow is a plot.
+      ko:
+        '1': He did not lose, he was misread.
+        '2': Replaced! I told you so!
+      you:
+        '1': One fewer. I keep the register.
+        '2': Youth falls on its own.
+      lose:
+        '1': I lost because the system is against me.
+        '2': I refuse this result. I refuse everything.
   etronDecisions:
     tip:
       body: "Psst. I have a tip: I'm about to announce something huge. Do you listen or do you just trust me?"
@@ -11311,6 +11462,251 @@ data:
           title: Open the bin 50 times
           line: "'Fifty! You're not looking for anything and you're still commenting? Welcome to the team.'"
           hint: 'Internet café PC: the desktop Bin.'
+    appeaux:
+      title: The Space Call
+      reward: Zemmerde hands you the Space Call, stating that he refuses to be of any use to you.
+      outro: 'Éric Zemmerde: “You now choose what comes out of the woods. I never said otherwise. I was misread.”'
+      steps:
+        '1':
+          title: Snotty Brat Call 1/6
+          line: '"First sorting: those who can line up three crosses. Crosses are our heritage."'
+          hint: Win 3 noughts and crosses in Village Boule.
+        '2':
+          title: Snotty Brat Call 2/6
+          line: '"Go sleep on a couch. One must know what scroungers do to denounce them."'
+          hint: Take one nap on the couch.
+        '3':
+          title: Snotty Brat Call 3/6
+          line: '"One hundred victories. Napoleon did as many, I proved it in volume seven."'
+          hint: Win 100 fights.
+        '4':
+          title: Snotty Brat Call 4/6
+          line: '"Topple a king. Only because he is the wrong one."'
+          hint: Beat a king or queen.
+        '5':
+          title: Snotty Brat Call 5/6
+          line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
+          hint: Win a minesweeper game on the computer.
+        '6':
+          title: Snotty Brat Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '7':
+          title: Pimply Call 1/6
+          line: '"Sink a fleet. Every boat is an invasion, pedal boats included."'
+          hint: Win one game of battleship.
+        '8':
+          title: Pimply Call 2/6
+          line: '"The arena. Rome fell for lack of arenas. That is false, but I say it with authority."'
+          hint: Win one arena fight.
+        '9':
+          title: Pimply Call 3/6
+          line: '"Catch fifty so I can file them. For purely historical reasons."'
+          hint: Catch 50 Shlagémons.
+        '10':
+          title: Pimply Call 4/6
+          line: '"Three births. I will choose the first names, obviously."'
+          hint: Hatch 3 eggs in the henhouse.
+        '11':
+          title: Pimply Call 5/6
+          line: '"Five blackjack hands. Twenty-one, the age people start contradicting me."'
+          hint: Win 5 blackjack hands.
+        '12':
+          title: Pimply Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '13':
+          title: Cheapskate Call 1/6
+          line: '"Put every piece back in its place. Its original place. You see my point."'
+          hint: Solve one sliding puzzle.
+        '14':
+          title: Cheapskate Call 2/6
+          line: '"Ten hands. My fines do not pay themselves."'
+          hint: Win 10 blackjack hands.
+        '15':
+          title: Cheapskate Call 3/6
+          line: '"Poker: lying with confidence in front of people. Just watch me."'
+          hint: Win one game of poker.
+        '16':
+          title: Cheapskate Call 4/6
+          line: '"Give ten items to the poor. Our poor. Check their papers first."'
+          hint: Donate 10 items to Émmosüce.
+        '17':
+          title: Cheapskate Call 5/6
+          line: '"Three arenas. The third counts as a diploma, I already hold judicial ones."'
+          hint: Win 3 arena fights.
+        '18':
+          title: Cheapskate Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '19':
+          title: Loser Call 1/6
+          line: '"Line up four. Three is a plot; four is a manifesto."'
+          hint: Win one game of connect four.
+        '20':
+          title: Loser Call 2/6
+          line: '"Breeding. Watch who reproduces with whom, I keep a register."'
+          hint: Start one breeding.
+        '21':
+          title: Loser Call 3/6
+          line: '"The password hides in a manual. Like my ideas in my books: nobody reads it."'
+          hint: Read the forgotten file on the computer, then give the word at the hide.
+        '22':
+          title: Loser Call 4/6
+          line: '"Chess. White moves first. That is all I retain from the game."'
+          hint: Win a chess game on the computer.
+        '23':
+          title: Loser Call 5/6
+          line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
+          hint: Sell ÉTRC at a profit once.
+        '24':
+          title: Loser Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '25':
+          title: Redneck Call 1/6
+          line: '"Crack the code. There is a hidden code everywhere, I always said so."'
+          hint: Crack one ShlagMind in Clito Land.
+        '26':
+          title: Redneck Call 2/6
+          line: '"Train twice. Youth has been soft since about 1789."'
+          hint: Finish 2 dojo sessions.
+        '27':
+          title: Redneck Call 3/6
+          line: '"Implants. Against replacement I stand. For spare parts I am in favour."'
+          hint: Install 10 implants at the factory.
+        '28':
+          title: Redneck Call 4/6
+          line: "\"Three nights at the inn. Note who sleeps there. A historian's curiosity.\""
+          hint: Stay 3 times at the inn.
+        '29':
+          title: Redneck Call 5/6
+          line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
+          hint: Win the call contest at the hide.
+        '30':
+          title: Redneck Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '31':
+          title: Clumsy Oaf Call 1/6
+          line: '"Push back the sky. Whatever comes from elsewhere goes back, meteorites included."'
+          hint: Clear 5 asteroid waves at the lab.
+        '32':
+          title: Clumsy Oaf Call 2/6
+          line: '"Three expeditions. I stay: someone has to comment."'
+          hint: Run 3 lab expeditions.
+        '33':
+          title: Clumsy Oaf Call 3/6
+          line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
+          hint: Solve one sudoku on the computer.
+        '34':
+          title: Clumsy Oaf Call 4/6
+          line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
+          hint: Win one deal of tarot.
+        '35':
+          title: Clumsy Oaf Call 5/6
+          line: '"Three naps. France will wake up when I am done with mine."'
+          hint: Take 3 naps on the couch.
+        '36':
+          title: Clumsy Oaf Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '37':
+          title: Pain-in-the-neck Call 1/6
+          line: '"Find three shinies. Different colours obsess me, it is medical."'
+          hint: Catch 3 shiny Shlagémons.
+        '38':
+          title: Pain-in-the-neck Call 2/6
+          line: '"Ten births. A birth rate I will only complain about tomorrow."'
+          hint: Hatch 10 eggs.
+        '39':
+          title: Pain-in-the-neck Call 3/6
+          line: '"Two hundred catches. For the file. What file? The one that does not exist."'
+          hint: Catch 200 Shlagémons.
+        '40':
+          title: Pain-in-the-neck Call 4/6
+          line: '"Fill the squares. Like my history, except there I whitewash."'
+          hint: Solve one picross on the computer.
+        '41':
+          title: Pain-in-the-neck Call 5/6
+          line: '"Search Splotireichy. My show is gone: censorship. Or no audience. Censorship."'
+          hint: Search 3 times on Splotireichy.
+        '42':
+          title: Pain-in-the-neck Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '43':
+          title: Trailer Park Call 1/6
+          line: '"Ten kings. I only oppose monarchy until someone offers it to me."'
+          hint: Beat kings or queens 10 times.
+        '44':
+          title: Trailer Park Call 2/6
+          line: '"A challenge. A real one, not a debate: in debates I cut the mic."'
+          hint: Clear one arena challenge.
+        '45':
+          title: Trailer Park Call 3/6
+          line: '"Five sessions. Decline stops with sweat; I do not sweat, so you stop it."'
+          hint: Finish 5 dojo sessions.
+        '46':
+          title: Trailer Park Call 4/6
+          line: '"Push crates out. See, you can do it."'
+          hint: Solve one sokoban level.
+        '47':
+          title: Trailer Park Call 5/6
+          line: '"Open twenty boxes. One may contain a reader of my book."'
+          hint: Open 20 loot boxes.
+        '48':
+          title: Trailer Park Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '49':
+          title: Goon Call 1/6
+          line: '"Barter on the black market. Among patriots we declare nothing."'
+          hint: Make 3 trades on Slip Road.
+        '50':
+          title: Goon Call 2/6
+          line: '"Ten rounds. After the sixth, my figures are almost right."'
+          hint: Drink 10 rounds at the bar.
+        '51':
+          title: Goon Call 3/6
+          line: '"Three challenges. My campaign got seven percent, I know hardship."'
+          hint: Clear 3 arena challenges.
+        '52':
+          title: Goon Call 4/6
+          line: '"Merge. No, not peoples. Items. Do not confuse them."'
+          hint: Craft 5 times at the workbench.
+        '53':
+          title: Goon Call 5/6
+          line: '"Make pairs. Like with like, that is my whole plan for society."'
+          hint: Win one game of pairs in Giga Schlag village.
+        '54':
+          title: Goon Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
+        '55':
+          title: End of the World Call 1/6
+          line: '"Hold off the rabid three times. They are my readers: restless, they never finished the book."'
+          hint: Beat 3 surprise attacks in a row.
+        '56':
+          title: End of the World Call 2/6
+          line: '"Three arenas under the spinning sky. The sky is against us too."'
+          hint: Win 3 arena fights during the anomaly.
+        '57':
+          title: End of the World Call 3/6
+          line: '"Twenty waves. I announced them in volume eleven, under another name."'
+          hint: Clear 20 asteroid waves.
+        '58':
+          title: End of the World Call 4/6
+          line: '"Five hundred fights. A war of civilisations, fought by you, narrated by me."'
+          hint: Win 500 fights.
+        '59':
+          title: End of the World Call 5/6
+          line: '"Twenty crowns. One will be left for me. That is a fact."'
+          hint: Beat kings or queens 20 times.
+        '60':
+          title: End of the World Call 6/6
+          line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
+          hint: 'At the hide: win the card duel.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -12148,6 +12544,97 @@ data:
       l50: He grew one more spot. Experts have convened.
       l100: Seen at noon. Nobody believed the witness.
       shiny: Golden spots. Not even the witness believes it.
+  appeaux:
+    morveux:
+      name: Snotty Brat Call
+      steps:
+        '1': Win 3 noughts and crosses in Village Boule.
+        '2': Take one nap on the couch.
+        '3': Win 100 fights.
+        '4': Beat a king or queen.
+        '5': Win a minesweeper game on the computer.
+        '6': Beat Zemmerde in a card duel at the hide.
+    boutonneux:
+      name: Pimply Call
+      steps:
+        '1': Win one game of battleship.
+        '2': Win one arena fight.
+        '3': Catch 50 Shlagémons.
+        '4': Hatch 3 eggs in the henhouse.
+        '5': Win 5 blackjack hands.
+        '6': Beat Zemmerde in a card duel at the hide.
+    crevards:
+      name: Cheapskate Call
+      steps:
+        '1': Solve one sliding puzzle.
+        '2': Win 10 blackjack hands.
+        '3': Win one game of poker.
+        '4': Donate 10 items to Émmosüce.
+        '5': Win 3 arena fights.
+        '6': Beat Zemmerde in a card duel at the hide.
+    tocards:
+      name: Loser Call
+      steps:
+        '1': Win one game of connect four.
+        '2': Start one breeding.
+        '3': Read the forgotten file on the computer, then give the word at the hide.
+        '4': Win a chess game on the computer.
+        '5': Sell ÉTRC at a profit once.
+        '6': Beat Zemmerde in a card duel at the hide.
+    beaufs:
+      name: Redneck Call
+      steps:
+        '1': Crack one ShlagMind in Clito Land.
+        '2': Finish 2 dojo sessions.
+        '3': Install 10 implants at the factory.
+        '4': Stay 3 times at the inn.
+        '5': Win the call contest at the hide.
+        '6': Beat Zemmerde in a card duel at the hide.
+    lourdauds:
+      name: Clumsy Oaf Call
+      steps:
+        '1': Clear 5 asteroid waves at the lab.
+        '2': Run 3 lab expeditions.
+        '3': Solve one sudoku on the computer.
+        '4': Win one deal of tarot.
+        '5': Take 3 naps on the couch.
+        '6': Beat Zemmerde in a card duel at the hide.
+    relous:
+      name: Pain-in-the-neck Call
+      steps:
+        '1': Catch 3 shiny Shlagémons.
+        '2': Hatch 10 eggs.
+        '3': Catch 200 Shlagémons.
+        '4': Solve one picross on the computer.
+        '5': Search 3 times on Splotireichy.
+        '6': Beat Zemmerde in a card duel at the hide.
+    cassos:
+      name: Trailer Park Call
+      steps:
+        '1': Beat kings or queens 10 times.
+        '2': Clear one arena challenge.
+        '3': Finish 5 dojo sessions.
+        '4': Solve one sokoban level.
+        '5': Open 20 loot boxes.
+        '6': Beat Zemmerde in a card duel at the hide.
+    nervis:
+      name: Goon Call
+      steps:
+        '1': Make 3 trades on Slip Road.
+        '2': Drink 10 rounds at the bar.
+        '3': Clear 3 arena challenges.
+        '4': Craft 5 times at the workbench.
+        '5': Win one game of pairs in Giga Schlag village.
+        '6': Beat Zemmerde in a card duel at the hide.
+    apocalypse:
+      name: End of the World Call
+      steps:
+        '1': Beat 3 surprise attacks in a row.
+        '2': Win 3 arena fights during the anomaly.
+        '3': Clear 20 asteroid waves.
+        '4': Win 500 fights.
+        '5': Beat kings or queens 20 times.
+        '6': Beat Zemmerde in a card duel at the hide.
 layouts:
   NotFound:
     not-found: Page not found
@@ -12913,6 +13400,10 @@ stores:
   pcApps:
     arrived: 'New on the computers: {apps}'
     locked: '{app} comes to the computers with {village}.'
+  appeau:
+    won: 'New decoy call: {name}.'
+    grand: The Space Call is yours. Pick the exact level of every wild Shlagémon.
+    empty: Your decoy call is out of breath. It recharges while you fight without one.
 common:
   loading: Loading…
   pleaseWait: Please wait

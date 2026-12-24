@@ -11,6 +11,7 @@ export const PERSISTED_STORE_KEYS = [
   'achievementsFilter',
   'ambush',
   'anomaly',
+  'appeau',
   'autoPotion',
   'autoShooter',
   'ball',

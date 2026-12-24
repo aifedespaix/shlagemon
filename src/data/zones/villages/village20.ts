@@ -62,6 +62,12 @@ export const village20: Zone = {
       label: 'Chez Caillou',
       position: { lat: -142, lng: 168 },
     },
+    palombiere: {
+      id: 'palombiere',
+      type: 'palombiere',
+      label: 'La Palombière',
+      position: { lat: -88, lng: 108 },
+    },
     bar: {
       id: 'bar',
       type: 'bar',

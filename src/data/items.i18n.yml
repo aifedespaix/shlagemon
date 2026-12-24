@@ -1,4 +1,7 @@
 en:
+  appeauCase:
+    name: Decoy call case
+    description: Pick the whistle that sets the level of wild Shlagémons.
   defensePotion:
     name: Defense Potion
     description: Temporarily increases defense.
@@ -183,6 +186,9 @@ en:
     details: 'Experience x2 for life. Start-up delay: 24 hours. Real value: no experience gained for 24 hours.'
 
 fr:
+  appeauCase:
+    name: Étui à appeaux
+    description: Choisis le sifflet qui fixe le niveau des sauvages.
   defensePotion:
     name: Potion de Défense
     description: Augmente temporairement la défense.

@@ -1,4 +1,23 @@
 fr:
+  eric-zemmerde:
+    start:
+      '1': 'De mon temps, les Shlagémons mouraient sans se plaindre.'
+      '2': 'J''ai déjà écrit le récit de ma victoire. Page 412.'
+    hit:
+      '1': 'C''est un fait historique.'
+      '2': 'Voilà. Je l''avais démontré.'
+    hurt:
+      '1': 'On m''agresse ! Censure !'
+      '2': Ce coup est un complot.
+    ko:
+      '1': 'Il n''est pas perdu, il est mal lu.'
+      '2': Remplacé ! Je le disais !
+    you:
+      '1': Un de moins. Je tiens le registre.
+      '2': La jeunesse tombe toute seule.
+    lose:
+      '1': 'J''ai perdu parce que le système est contre moi.'
+      '2': Je refuse ce résultat. Je refuse tout.
   prof-merdant:
     bye:
       win:
@@ -690,6 +709,25 @@ fr:
       '2': Bon, t'as gagné, grave. Je te paie un croissant. C'est tout ce que j'ai.
       '3': J'ai perdu, mais c'est pas grave, y a des pancakes. On y va ?
 en:
+  eric-zemmerde:
+    start:
+      '1': 'In my day, Shlagémons died without complaining.'
+      '2': I have already written the account of my victory. Page 412.
+    hit:
+      '1': That is a historical fact.
+      '2': There. I had proven it.
+    hurt:
+      '1': I am under attack! Censorship!
+      '2': That blow is a plot.
+    ko:
+      '1': 'He did not lose, he was misread.'
+      '2': Replaced! I told you so!
+    you:
+      '1': One fewer. I keep the register.
+      '2': Youth falls on its own.
+    lose:
+      '1': I lost because the system is against me.
+      '2': I refuse this result. I refuse everything.
   prof-merdant:
     bye:
       win:

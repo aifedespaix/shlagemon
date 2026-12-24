@@ -1,0 +1,32 @@
+en:
+  title: Decoy call contest
+  round: Round {n} / {total}
+  idle: Zemmerde calls, you repeat. Keep your eyes on the colours.
+  listen: Listen to Zemmerde…
+  play: 'Your turn: {n} calls out of {total}'
+  failed: Missed. Zemmerde calls you a product of national decline.
+  won: Won. Zemmerde claims he dictated it to you.
+  start: Start
+  again: Again
+  quit: Back to the hide
+  cries:
+    duck: Quack
+    owl: Hoo hoo
+    boar: Oink
+    cow: Mooo
+fr:
+  title: Concours d'appeau
+  round: Manche {n} / {total}
+  idle: Zemmerde crie, tu répètes. Suis aussi les couleurs.
+  listen: Écoute Zemmerde…
+  play: 'À toi : {n} cris sur {total}'
+  failed: Raté. Zemmerde dit que tu es un produit du déclin.
+  won: Gagné. Zemmerde prétend qu'il te l'a dicté.
+  start: Commencer
+  again: Recommencer
+  quit: Retour à la Palombière
+  cries:
+    duck: Coin coin
+    owl: Hou hou
+    boar: Grouink
+    cow: Beuaaar

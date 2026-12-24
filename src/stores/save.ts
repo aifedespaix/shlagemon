@@ -17,6 +17,7 @@ const PERSISTED_STORE_GETTERS = {
   achievementsFilter: useAchievementsFilterStore,
   ambush: useAmbushStore,
   anomaly: useAnomalyStore,
+  appeau: useAppeauStore,
   autoPotion: useAutoPotionStore,
   autoShooter: useAutoShooterStore,
   ball: useBallStore,

@@ -9,7 +9,54 @@
  * - `cardFlip`: a Shlagémon card turned over (rustle of cardboard, then a slap).
  * - `cap*`: capture sequence (throw, suction, shakes, result, locked click).
  */
-export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | LootSfxKind | CaptureSfxKind
+export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | LootSfxKind | CaptureSfxKind
+
+/** Les quatre cris du concours d'appeau : canard, chouette, sanglier, vache. */
+export type CrySfxKind = 'cry0' | 'cry1' | 'cry2' | 'cry3'
+
+/** Hauteur de départ et d'arrivée, timbre et durée de chaque cri. */
+const CRIES: Record<CrySfxKind, { from: number, to: number, wave: OscillatorType, duration: number }> = {
+  cry0: {
+    from: 620,
+    to: 420,
+    wave: 'square',
+    duration: 0.18,
+  },
+  cry1: {
+    from: 390,
+    to: 370,
+    wave: 'sine',
+    duration: 0.34,
+  },
+  cry2: {
+    from: 130,
+    to: 85,
+    wave: 'sawtooth',
+    duration: 0.26,
+  },
+  cry3: {
+    from: 210,
+    to: 165,
+    wave: 'triangle',
+    duration: 0.38,
+  },
+}
+
+function cry(ctx: BaseAudioContext, destination: AudioNode, kind: CrySfxKind, volume: number) {
+  const { from, to, wave, duration } = CRIES[kind]
+  const now = ctx.currentTime
+  const osc = ctx.createOscillator()
+  osc.type = wave
+  osc.frequency.setValueAtTime(from, now)
+  osc.frequency.exponentialRampToValueAtTime(to, now + duration)
+  const env = ctx.createGain()
+  env.gain.setValueAtTime(0.0001, now)
+  env.gain.exponentialRampToValueAtTime(volume * 0.35, now + 0.02)
+  env.gain.exponentialRampToValueAtTime(0.001, now + duration)
+  osc.connect(env).connect(destination)
+  osc.start(now)
+  osc.stop(now + duration)
+}
 
 /**
  * Capture sounds, in the order of the sequence: `capThrow` ("fwip"), `capSuck`
@@ -684,6 +731,10 @@ export function playSynthSfx(
   }
   if (kind === 'cardFlip') {
     cardFlip(ctx, destination, volume)
+    return
+  }
+  if (kind in CRIES) {
+    cry(ctx, destination, kind as CrySfxKind, volume)
     return
   }
   const recipe = RECIPES[kind as keyof typeof RECIPES]

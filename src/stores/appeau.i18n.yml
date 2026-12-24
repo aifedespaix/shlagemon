@@ -1,0 +1,8 @@
+en:
+  won: 'New decoy call: {name}.'
+  grand: The Space Call is yours. Pick the exact level of every wild Shlagémon.
+  empty: Your decoy call is out of breath. It recharges while you fight without one.
+fr:
+  won: 'Nouvel appeau : {name}.'
+  grand: L'Appeau de l'espace est à toi. Tu choisis le niveau exact de tous les sauvages.
+  empty: Ton appeau n'a plus de souffle. Il se recharge quand tu combats sans appeau.

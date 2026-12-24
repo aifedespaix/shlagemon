@@ -35,6 +35,7 @@ export const ACTIVITY_PANELS = [
   'emmosuce',
   'restHome',
   'couch',
+  'palombiere',
   'nightclub',
   'workbench',
 ] as const

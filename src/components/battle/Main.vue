@@ -9,6 +9,7 @@ import { useWildLevelStore } from '~/stores/wildLevel'
 import { rollAnomalyLevel, rollAnomalyRarity } from '~/utils/anomalyEncounter'
 import { rollGuestPool } from '~/utils/anomalyGuests'
 import { shlagpurForKill } from '~/utils/anomalyReward'
+import { rollAppeauLevel } from '~/utils/appeaux'
 import { ultraShinySfx } from '~/utils/celebrationSound'
 import { rollLure } from '~/utils/comboLure'
 import { CUCK_RING_ID, cuckMoneyReward } from '~/utils/cuckRing'
@@ -50,6 +51,7 @@ const travel = useZoneTravelStore()
 const combos = useCombosStore()
 const { accessibleZones } = useZoneAccess(toRef(dex, 'highestLevel'))
 const weather = useWeatherStore()
+const appeau = useAppeauStore()
 
 const enemy = ref(null as DexShlagemon | null)
 
@@ -92,9 +94,12 @@ function createEnemy(): DexShlagemon | null {
   const zoneMax = zoneMaxLevel.value ?? (min + 1)
   const max = Math.max(zoneMax - 1, min)
   // Anomalie : niveau 1-200 et rareté 100-200 dans n'importe quelle zone.
-  const lvl = anomaly.active
-    ? rollAnomalyLevel(dex.highestLevel)
-    : Math.floor(Math.random() * (max - min + 1)) + min
+  // Un appeau qui sonne l'emporte sur la zone comme sur l'anomalie.
+  const lvl = appeau.range
+    ? rollAppeauLevel(appeau.range)
+    : anomaly.active
+      ? rollAnomalyLevel(dex.highestLevel)
+      : Math.floor(Math.random() * (max - min + 1)) + min
   const created = createDexShlagemon(base, false, lvl, wildLevel.highestWildLevel)
   if (anomaly.active && created.base.id !== 'wem') {
     created.rarity = rollAnomalyRarity()
@@ -180,6 +185,12 @@ watch(
   },
 )
 
+// Changer d'appeau rappelle un nouvel adversaire à la bonne hauteur.
+watch(
+  () => appeau.calls,
+  () => startBattle(),
+)
+
 watch(
   selectedAt,
   () => {
@@ -201,7 +212,9 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
   }
   if (result === 'win') {
     const stronger = defeated.lvl > (dex.activeShlagemon?.lvl || 0)
-    progress.addWin(zone.current.id)
+    // Avec un appeau réglé sous la zone, les victoires ne font pas sortir le roi.
+    if (!appeau.range || defeated.lvl >= zone.current.minLevel)
+      progress.addWin(zone.current.id)
     useQuestsStore().trackDaily({
       kind: 'win',
       zone: zone.current.id,
@@ -241,6 +254,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }
+    appeau.wildDefeated()
     // Anomalie : de temps en temps, un roi ou une reine contaminé t'attaque (voir stores/ambush.ts).
     const attacker = ambush.afterWin()
     if (attacker) {
@@ -260,6 +274,7 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
 }
 
 function onCapture() {
+  appeau.wildDefeated()
   enemy.value = null
   principalChange.flushQueued()
   startBattle()

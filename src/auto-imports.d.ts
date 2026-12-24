@@ -8,6 +8,7 @@
 // biome-ignore lint: disable
 export {}
 declare global {
+  const APPEAU_CASE_ID: typeof import('./stores/appeau').APPEAU_CASE_ID
   const AUTO_POTION_STATS: typeof import('./stores/autoPotion').AUTO_POTION_STATS
   const BOARD_SIZE: typeof import('./composables/useBattleship').BOARD_SIZE
   const CAPTURE_FULL_COLOR_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_FULL_COLOR_CHANCE
@@ -209,6 +210,8 @@ declare global {
   const useAnomalyStore: typeof import('./stores/anomaly').useAnomalyStore
   const useApkRelease: typeof import('./composables/useApkRelease').useApkRelease
   const useAppStore: typeof import('./stores/app').useAppStore
+  const useAppeauModalStore: typeof import('./stores/appeauModal').useAppeauModalStore
+  const useAppeauStore: typeof import('./stores/appeau').useAppeauStore
   const useArenaStore: typeof import('./stores/arena').useArenaStore
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
   const useArrayEvery: typeof import('@vueuse/core').useArrayEvery
@@ -839,6 +842,7 @@ import { UnwrapRef } from 'vue'
 declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
+    readonly APPEAU_CASE_ID: UnwrapRef<typeof import('./stores/appeau')['APPEAU_CASE_ID']>
     readonly AUTO_POTION_STATS: UnwrapRef<typeof import('./stores/autoPotion')['AUTO_POTION_STATS']>
     readonly BOARD_SIZE: UnwrapRef<typeof import('./composables/useBattleship')['BOARD_SIZE']>
     readonly CAPTURE_FULL_COLOR_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_FULL_COLOR_CHANCE']>
@@ -1040,6 +1044,8 @@ declare module 'vue' {
     readonly useAnomalyStore: UnwrapRef<typeof import('./stores/anomaly')['useAnomalyStore']>
     readonly useApkRelease: UnwrapRef<typeof import('./composables/useApkRelease')['useApkRelease']>
     readonly useAppStore: UnwrapRef<typeof import('./stores/app')['useAppStore']>
+    readonly useAppeauModalStore: UnwrapRef<typeof import('./stores/appeauModal')['useAppeauModalStore']>
+    readonly useAppeauStore: UnwrapRef<typeof import('./stores/appeau')['useAppeauStore']>
     readonly useArenaStore: UnwrapRef<typeof import('./stores/arena')['useArenaStore']>
     readonly useArrayDifference: UnwrapRef<typeof import('@vueuse/core')['useArrayDifference']>
     readonly useArrayEvery: UnwrapRef<typeof import('@vueuse/core')['useArrayEvery']>
