@@ -318,6 +318,7 @@ declare global {
   const useDocumentVisibility: typeof import('@vueuse/core').useDocumentVisibility
   const useDojoStore: typeof import('./stores/dojo').useDojoStore
   const useDraggable: typeof import('@vueuse/core').useDraggable
+  const useDrinkSound: typeof import('./composables/useDrinkSound').useDrinkSound
   const useDropZone: typeof import('@vueuse/core').useDropZone
   const useDrunkEffect: typeof import('./composables/useDrunkEffect').useDrunkEffect
   const useDuoPartnerStore: typeof import('./stores/duoPartner').useDuoPartnerStore
@@ -1163,6 +1164,7 @@ declare module 'vue' {
     readonly useDocumentVisibility: UnwrapRef<typeof import('@vueuse/core')['useDocumentVisibility']>
     readonly useDojoStore: UnwrapRef<typeof import('./stores/dojo')['useDojoStore']>
     readonly useDraggable: UnwrapRef<typeof import('@vueuse/core')['useDraggable']>
+    readonly useDrinkSound: UnwrapRef<typeof import('./composables/useDrinkSound')['useDrinkSound']>
     readonly useDropZone: UnwrapRef<typeof import('@vueuse/core')['useDropZone']>
     readonly useDrunkEffect: UnwrapRef<typeof import('./composables/useDrunkEffect')['useDrunkEffect']>
     readonly useDuoPartnerStore: UnwrapRef<typeof import('./stores/duoPartner')['useDuoPartnerStore']>
