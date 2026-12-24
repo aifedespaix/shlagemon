@@ -2,9 +2,7 @@
  * Procedural combat sounds, synthesised with the Web Audio API: no file to
  * download, and every hit sounds slightly different (random pitch).
  *
- * - `click`: dry, high "tock" for the player's manual hits.
- * - `playerAttack`: punchy "thwack" when the player's Shlagémon attacks.
- * - `enemyAttack`: heavier, lower thud when the enemy attacks.
+ * - `click`: dry, high "tock" of the interface. Combat hits live in `hitSfx`.
  * - `loot*`: loot box opening (rumble, charge, burst, glitter, jingle per rarity).
  * - `cardFlip`: a Shlagémon card turned over (rustle of cardboard, then a slap).
  * - `cap*`: capture sequence (throw, suction, shakes, result, locked click).
@@ -15,7 +13,7 @@ export type CraftSfxKind = 'craftHammer' | 'craftDone'
 /** Après le verre : le hoquet et le rot du fêtard. */
 export type DrinkSfxKind = 'drinkHiccup' | 'drinkBurp'
 
-export type SynthSfxKind = DrinkSfxKind | CraftSfxKind | 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
+export type SynthSfxKind = DrinkSfxKind | CraftSfxKind | 'click' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
 
 /** Les quatre cris du concours d'appeau : canard, chouette, sanglier, vache. */
 export type CrySfxKind = 'cry0' | 'cry1' | 'cry2' | 'cry3'
@@ -180,7 +178,7 @@ interface SynthRecipe {
   readonly bodyGain: number
 }
 
-const RECIPES: Record<'click' | 'playerAttack' | 'enemyAttack', SynthRecipe> = {
+const RECIPES: Record<'click', SynthRecipe> = {
   click: {
     freq: [900, 260],
     wave: 'triangle',
@@ -189,28 +187,12 @@ const RECIPES: Record<'click' | 'playerAttack' | 'enemyAttack', SynthRecipe> = {
     noiseGain: 0.5,
     bodyGain: 0.45,
   },
-  playerAttack: {
-    freq: [320, 90],
-    wave: 'square',
-    noiseFreq: 1800,
-    duration: 0.12,
-    noiseGain: 0.6,
-    bodyGain: 0.25,
-  },
-  enemyAttack: {
-    freq: [180, 55],
-    wave: 'sawtooth',
-    noiseFreq: 900,
-    duration: 0.16,
-    noiseGain: 0.55,
-    bodyGain: 0.3,
-  },
 }
 
 const noiseCache = new WeakMap<BaseAudioContext, AudioBuffer>()
 
 /** Short white-noise buffer, created once per audio context. */
-function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
+export function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
   let buffer = noiseCache.get(ctx)
   if (!buffer) {
     buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.2), ctx.sampleRate)

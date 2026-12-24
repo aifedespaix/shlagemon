@@ -4,6 +4,7 @@ import { GUARD_MIN_LEVEL, MIN_HITS_TO_DIE } from '~/constants/progression'
 import { i18n } from '~/modules/i18n'
 import { combatTempo } from '~/utils/combat'
 import { drinkEnemyHeal, shouldEnemyHeal } from '~/utils/enemyKit'
+import { hitSfxFor } from '~/utils/hitSfx'
 
 export interface BattleCoreOptions {
   createEnemy: () => DexShlagemon | null
@@ -202,7 +203,7 @@ export function useBattleCore(options: BattleCoreOptions) {
       flashEnemy.value = true
       hideFlashEnemy()
       playerAttackKey.value++
-      audio.playSynthSfx('playerAttack')
+      audio.playSynthSfx(hitSfxFor('player', res))
     }
     else {
       // L'adversaire entamé boit une potion de soin à la place de son coup.
@@ -219,7 +220,7 @@ export function useBattleCore(options: BattleCoreOptions) {
       flashPlayer.value = true
       hideFlashPlayer()
       enemyAttackKey.value++
-      audio.playSynthSfx('enemyAttack')
+      audio.playSynthSfx(hitSfxFor('enemy', res))
     }
     return checkEnd()
   }

@@ -1,4 +1,5 @@
 import type { SfxId } from '~/data/sfx'
+import type { HitSfxKind } from '~/utils/hitSfx'
 import type { LabSfxKind } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
 import type { ShopSfxKind } from '~/utils/shopSfx'
@@ -133,10 +134,19 @@ export function fileSfxCategory(id: SfxId): SoundCategory {
   return 'dialogs'
 }
 
-export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | PcSfxKind | ShopSfxKind, SoundCategory> = {
+export const SYNTH_SFX_CATEGORY: Record<SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind, SoundCategory> = {
   click: 'clicks',
   playerAttack: 'combat',
+  playerStrong: 'combat',
+  playerWeak: 'combat',
+  playerCrit: 'combat',
   enemyAttack: 'combat',
+  enemyStrong: 'combat',
+  enemyWeak: 'combat',
+  enemyCrit: 'combat',
+  hitMiss: 'combat',
+  hitClick: 'clicks',
+  hitClickBig: 'clicks',
   cardFlip: 'navigation',
   cry0: 'village',
   cry1: 'village',

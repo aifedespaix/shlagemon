@@ -1,6 +1,7 @@
 import type { SfxId } from '~/data/sfx'
 import type { SoundCategory } from '~/data/soundCategories'
 import type { AudioSettings } from '~/type'
+import type { HitSfxKind } from '~/utils/hitSfx'
 import type { LabMood, LabScore } from '~/utils/laboratoryScore'
 import type { LabSfxKind, LabSfxOptions } from '~/utils/laboratorySfx'
 import type { PcSfxKind } from '~/utils/pcSfx'
@@ -10,6 +11,7 @@ import { Howl, Howler } from 'howler'
 import { defineStore, skipHydrate } from 'pinia'
 import { preloadSfx } from '~/data/sfx'
 import { fileSfxCategory, LAB_SFX_CATEGORY, SOUND_CATEGORIES, SYNTH_SFX_CATEGORY } from '~/data/soundCategories'
+import { isHitSfx, playHitSfx } from '~/utils/hitSfx'
 import { startLabScore as startScore } from '~/utils/laboratoryScore'
 import { playLabSfx as playLab, startLabAmbient } from '~/utils/laboratorySfx'
 import { isPcSfx, playPcSfx } from '~/utils/pcSfx'
@@ -300,7 +302,7 @@ export const useAudioStore = defineStore('audio', () => {
    * sound-effect volume and mute settings. Uses Howler's audio context so it
    * shares the same unlock and master volume as the other effects.
    */
-  function playSynthSfx(kind: SynthSfxKind | PcSfxKind | ShopSfxKind, category: SoundCategory | null = SYNTH_SFX_CATEGORY[kind]) {
+  function playSynthSfx(kind: SynthSfxKind | HitSfxKind | PcSfxKind | ShopSfxKind, category: SoundCategory | null = SYNTH_SFX_CATEGORY[kind]) {
     if (isServer || import.meta.env.VITEST || !isSfxEnabled.value || (category && !allows(category)))
       return
     const ctx = Howler.ctx
@@ -316,6 +318,8 @@ export const useAudioStore = defineStore('audio', () => {
         playPcSfx(ctx, destination, kind, volume)
       else if (isShopSfx(kind))
         playShopSfx(ctx, destination, kind, volume)
+      else if (isHitSfx(kind))
+        playHitSfx(ctx, destination, kind, volume)
       else
         playSynth(ctx, destination, kind, volume)
     }
