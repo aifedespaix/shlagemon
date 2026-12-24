@@ -120,6 +120,12 @@ export const useStatsStore = defineStore('stats', () => {
     }
   }
 
+  /** Une dépense annulée : elle disparaît des comptes au lieu de passer pour un gain. */
+  function recordRefund(amount: number, kind: MoneyKind = 'other') {
+    dollarsSpent.value -= amount
+    add(spending.value, kind, -amount)
+  }
+
   function recordCasino(game: CasinoGame, wagered: number, won: number) {
     const stat = casino.value[game] ??= { wagered: 0, won: 0 }
     stat.wagered += wagered
@@ -402,6 +408,7 @@ export const useStatsStore = defineStore('stats', () => {
     recordTrip,
     recordRest,
     recordMoney,
+    recordRefund,
     recordCasino,
     recordInvest,
     recordSale,

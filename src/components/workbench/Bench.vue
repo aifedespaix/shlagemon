@@ -1,88 +1,111 @@
 <script setup lang="ts">
 import type { CraftOutcome } from '~/stores/workbench'
-import type { Item } from '~/type/item'
-import { allItems } from '~/data/items'
 import { bouillie } from '~/data/items/cocktails'
-import { craftablePotions, craftParts, recipeCost, recipes } from '~/data/workbench'
+import { craftablePotions, craftParts, recipeCost, recipes, SECRET_AFTER } from '~/data/workbench'
 import { itemEffect } from '~/utils/itemEffect'
+import { byId } from './shared'
 
-/** L'Edison™ : trois tubes, un bouton, et la fiole de sortie. */
-const props = defineProps<{ recipeId: string, back?: boolean }>()
+/** Les énigmes : un brevet à la fois, trois tubes à remplir soi-même. */
 const emit = defineEmits<{
-  (e: 'back'): void
+  (e: 'done', outcome: CraftOutcome | null): void
   (e: 'mixing', value: boolean): void
-  (e: 'done', outcome: CraftOutcome): void
+  (e: 'say', text: string): void
+  (e: 'hint', text: string): void
 }>()
 
 const { t } = useI18n()
 const inventory = useInventoryStore()
 const workbench = useWorkbenchStore()
 const audio = useAudioStore()
-const work = useCraftWork(1500)
+const dex = useShlagedexStore()
+const { working, duration, start } = useCraftWork(1500)
+watch(working, value => emit('mixing', value))
 
-const byId = Object.fromEntries((allItems as readonly Item[]).map(i => [i.id, i]))
-const STATS = [
-  'attack',
-  'defense',
-  'vitality',
-  'xp',
-  'capture',
-] as const
-const TIERS = ['', 'super-', 'hyper-'] as const
+const solved = computed(() => recipes.filter(r => workbench.done(r.result)).length)
+/** Les brevets sortent une fois assez d'énigmes de base résolues (et ne se rangent plus ensuite). */
+const basics = computed(() => recipes.filter(r => !r.grade && workbench.done(r.result)).length)
+const secretsOpen = computed(() => basics.value >= SECRET_AFTER
+  || recipes.some(r => r.grade === 'secret' && workbench.known[r.result]))
 
-// Le parent recrée le composant à chaque énigme.
-const recipe = recipes.find(r => r.result === props.recipeId) ?? recipes[0]
-const item = byId[recipe.result]
+/** Recette connue, payable tout de suite, et pas déjà au fond du sac. */
+function ready(recipe: typeof recipes[number]) {
+  return !!workbench.known[recipe.result]
+    && !(recipe.kind === 'gear' && workbench.owns(recipe.result))
+    && Object.entries(recipeCost(recipe)).every(([id, n]) => (inventory.items[id] ?? 0) >= n)
+}
+
+const tiles = computed(() => recipes.map((recipe, index) => ({
+  recipe,
+  number: index + 1,
+  item: byId[recipe.result],
+  grade: recipe.grade ?? recipe.kind,
+  locked: recipe.grade === 'secret' && !secretsOpen.value,
+  known: !!workbench.known[recipe.result],
+  done: workbench.done(recipe.result),
+  ready: ready(recipe),
+})))
+
+const current = ref((recipes.find(r => !workbench.done(r.result)) ?? recipes[0]).result)
+const recipe = computed(() => recipes.find(r => r.result === current.value) ?? recipes[0])
+const number = computed(() => recipes.indexOf(recipe.value) + 1)
+const item = computed(() => byId[recipe.value.result])
 const slots = ref<string[]>([])
 const outcome = ref<CraftOutcome | null>(null)
-const mixing = ref(false)
 
-const known = computed(() => !!workbench.known[recipe.result])
-const owned = computed(() => recipe.kind === 'gear' && workbench.owns(recipe.result))
-const needs = computed(() => Object.entries(recipeCost(recipe))
+watch(current, () => emit('hint', t(`components.workbench.Bench.hints.${current.value}`)), { immediate: true })
+
+const known = computed(() => !!workbench.known[recipe.value.result])
+const owned = computed(() => recipe.value.kind === 'gear' && workbench.owns(recipe.value.result))
+const needs = computed(() => Object.entries(recipeCost(recipe.value))
   .map(([id, need]) => ({ id, need, have: inventory.items[id] ?? 0 })))
 const affordable = computed(() => needs.value.every(n => n.have >= n.need))
-
-/** Ce qu'on voit dans les tubes : la recette connue, sinon ce que le joueur a versé. */
-const tubes = computed(() => [0, 1, 2].map(i => known.value ? recipe.ingredients[i] : slots.value[i]))
-/** La fiole de sortie : la Bouillie d'un raté, sinon l'objet de l'énigme. */
-const result = computed(() => outcome.value?.kind === 'mush'
-  ? bouillie
-  : item)
-
-/** Restant une fois les potions versées. */
-const left = (id: string) => (inventory.items[id] ?? 0) - slots.value.filter(s => s === id).length
-const stats = computed(() => STATS.filter(stat => TIERS.some(tier => inventory.items[`${tier}${stat}-potion`])))
 /** Matos et verres qui peuvent servir d'ingrédient, parmi ceux du sac. */
-const parts = computed(() => craftParts.filter(id => id !== recipe.result && inventory.items[id]))
+const parts = computed(() => craftParts.filter(id => id !== recipe.value.result && inventory.items[id]))
 const hasStock = computed(() => craftablePotions.some(id => inventory.items[id]) || parts.value.length > 0)
-const dex = useShlagedexStore()
 const worn = computed(() => needs.value.some(n => n.have < n.need && dex.shlagemons.some(m => m.heldItemId === n.id)))
 
+/** La première potion qui manque à la recette connue, pour aller l'acheter. */
+const shopping = computed(() => needs.value.find(n => n.have < n.need && craftablePotions.includes(n.id))?.id)
+
+const { canBuy, buy } = useBuyPotion(() => known.value ? shopping.value : 'attack-potion')
+/** Recette hors de portée, ou rien à verser : le bouton mène à la boutique. */
+const toShop = computed(() => !owned.value && (known.value
+  ? !affordable.value
+  : !hasStock.value) && canBuy.value)
+
+/** Restant une fois les ingrédients versés. */
+const left = (id: string) => (inventory.items[id] ?? 0) - slots.value.filter(s => s === id).length
+const tags = computed(() => Object.fromEntries(slots.value.map(id => [id, `×${slots.value.filter(s => s === id).length}`])))
+
+function open(tile: typeof tiles.value[number]) {
+  if (working.value)
+    return
+  if (tile.locked)
+    return emit('say', t('components.workbench.Bench.locked', { n: basics.value, total: SECRET_AFTER }))
+  current.value = tile.recipe.result
+  slots.value = []
+  outcome.value = null
+  emit('done', null)
+}
 function put(id: string) {
-  if (!mixing.value && slots.value.length < 3 && left(id) > 0) {
+  if (!working.value && slots.value.length < 3 && left(id) > 0) {
     slots.value.push(id)
     outcome.value = null
+    emit('done', null)
     audio.playSynthSfx('lootStep0')
   }
 }
 function pour(index: number) {
-  if (!known.value && !mixing.value)
+  if (!working.value)
     slots.value.splice(index, 1)
 }
 
 function attempt(ingredients: readonly string[]) {
-  if (mixing.value)
-    return
   const pending = [...ingredients]
   outcome.value = null
-  mixing.value = true
-  emit('mixing', true)
-  work.start(() => {
+  start(() => {
     outcome.value = workbench.craft(pending)
     slots.value = []
-    mixing.value = false
-    emit('mixing', false)
     emit('done', outcome.value)
     if (outcome.value.kind === 'crafted')
       audio.playSynthSfx('lootRare')
@@ -90,298 +113,235 @@ function attempt(ingredients: readonly string[]) {
       audio.playSynthSfx('capFail')
   })
 }
+
+const off = computed(() => known.value
+  ? owned.value || !affordable.value
+  : slots.value.length < 3)
+const label = computed(() => {
+  if (toShop.value)
+    return t('components.workbench.Dock.buy')
+  if (known.value) {
+    return t(`components.workbench.Bench.${owned.value
+      ? 'owned'
+      : affordable.value ? 'craft' : 'missing'}`)
+  }
+  return slots.value.length < 3
+    ? t('components.workbench.Bench.place', { n: 3 - slots.value.length })
+    : t('components.workbench.Bench.try')
+})
+function go() {
+  if (toShop.value)
+    return buy()
+  if (!off.value)
+    return attempt(known.value ? recipe.value.ingredients : slots.value)
+  if (owned.value)
+    return emit('say', t('components.workbench.Bench.why.owned'))
+  emit('say', t(`components.workbench.Bench.why.${known.value ? 'missing' : 'place'}`))
+}
+
+const mush = computed(() => outcome.value?.kind === 'mush')
+const tubes = computed(() => [0, 1, 2].map((i) => {
+  const id = known.value ? recipe.value.ingredients[i] : slots.value[i]
+  return id
+    ? { icon: byId[id].icon!, iconClass: byId[id].iconClass }
+    : null
+}))
+const src = computed(() => ({
+  name: known.value
+    ? t('components.workbench.Bench.noted')
+    : t('components.workbench.Bench.poured', { n: slots.value.length }),
+}))
+const out = computed(() => {
+  const shown = mush.value ? bouillie : item.value
+  return {
+    icon: shown.icon!,
+    iconClass: known.value || mush.value
+      ? shown.iconClass
+      : '',
+    unknown: !known.value && !mush.value,
+    name: known.value
+      ? t(item.value.name)
+      : t('components.panel.Workbench.riddle', { n: number.value }),
+    count: known.value
+      ? t('components.workbench.Bench.have', { n: inventory.items[recipe.value.result as keyof typeof inventory.items] ?? 0 })
+      : undefined,
+  }
+})
+const screen = computed(() => t(`components.workbench.Machine.screen.${working.value
+  ? 'busy'
+  : known.value ? 'patent' : 'guess'}`))
+const stamp = computed(() => {
+  if (outcome.value?.kind === 'crafted')
+    return t('components.workbench.Armory.stamp')
+  return mush.value
+    ? t('components.workbench.Bench.failed')
+    : ''
+})
 </script>
 
 <template>
-  <div class="min-h-0 flex flex-col gap-2">
-    <div class="tiny-scrollbar min-h-0 flex flex-1 flex-col gap-2 overflow-y-auto">
-      <div class="screen">
-        <button v-if="back" type="button" class="back" :aria-label="t('components.workbench.Bench.back')" @click="emit('back')">
-          <span class="i-carbon:arrow-left text-lg" aria-hidden="true" />
-        </button>
-        <div class="min-w-0 flex-1">
-          <p class="font-bold">
-            {{ known ? t(item.name) : t('components.panel.Workbench.riddle', { n: recipes.indexOf(recipe) + 1 }) }}
-          </p>
-          <p v-if="known" class="mint text-xs font-bold tabular-nums">
-            {{ t('components.workbench.Melt.have', { n: inventory.items[recipe.result as keyof typeof inventory.items] ?? 0 }) }}
-          </p>
-          <!-- L'énoncé et les stats restent sous le verdict : après un raté on recommence, après un essai réussi on sait ce qu'on a. -->
-          <p class="text-xs italic op-80" data-test="hint">
-            {{ t(`components.workbench.Bench.hints.${recipe.result}`) }}
-          </p>
-          <p v-if="known" class="mint mt-1 text-sm font-bold" data-test="stats">
-            {{ itemEffect(item, t) }}
-          </p>
-          <WorkbenchOutcome v-if="outcome" :outcome="outcome" :details="'item' in outcome && outcome.item !== recipe.result" class="mt-1 !mb-0 !px-2 !py-1 !text-xs" />
-        </div>
-      </div>
-
-      <!-- La machine : les tubes se vident dans la fiole. -->
-      <div class="machine" :class="{ mixing }">
+  <WorkbenchStation>
+    <template #machine>
+      <div class="tiles tiny-scrollbar" :aria-label="t('components.workbench.Bench.patents', { n: solved, total: recipes.length })">
         <button
-          v-for="(id, i) in tubes"
-          :key="i"
-          v-tooltip="id ? t(byId[id].name) : t('components.workbench.Bench.slot')"
+          v-for="tile in tiles"
+          :key="tile.recipe.result"
+          v-tooltip="tile.known ? t(tile.item.name) : t('components.panel.Workbench.riddle', { n: tile.number })"
           type="button"
-          class="tube"
-          :class="[id ? ['full', byId[id].iconClass] : '', known ? 'locked' : '']"
-          :aria-label="id ? (known ? t(byId[id].name) : t('components.workbench.Bench.remove', { item: t(byId[id].name) })) : t('components.workbench.Bench.slot')"
-          @click="pour(i)"
+          class="tile"
+          :class="[tile.grade, { ready: tile.ready }]"
+          :aria-pressed="current === tile.recipe.result"
+          :aria-label="tile.known ? t(tile.item.name) : t('components.panel.Workbench.riddle', { n: tile.number })"
+          :data-recipe="tile.recipe.result"
+          @click="open(tile)"
         >
-          <i class="liquid" aria-hidden="true" />
-          <span v-if="id" :class="[byId[id].icon, byId[id].iconClass]" class="relative text-2xl" aria-hidden="true" />
-          <span v-else class="i-carbon-add relative text-lg op-50" aria-hidden="true" />
+          <span v-if="tile.locked" class="i-carbon-locked op-50" aria-hidden="true" />
+          <span v-else-if="tile.known" :class="[tile.item.icon, tile.item.iconClass]" class="text-2xl" aria-hidden="true" />
+          <b v-else>{{ tile.number }}</b>
+          <span v-if="tile.done" class="i-carbon-checkmark-filled done" :aria-label="t('components.panel.Workbench.solved')" />
         </button>
-        <span class="i-carbon-arrow-right shrink-0 text-xl op-50" aria-hidden="true" />
-        <div class="flask" :class="outcome?.kind">
-          <span
-            :key="outcome?.kind ?? 'idle'"
-            :class="[result.icon, known || outcome?.kind === 'mush' ? result.iconClass : 'op-30']"
-            class="text-4xl"
-            aria-hidden="true"
-          />
-          <b v-if="!known && outcome?.kind !== 'mush'" class="absolute" aria-hidden="true">?</b>
-        </div>
       </div>
-      <div class="flex flex-col gap-2">
-        <ul v-if="known" class="flex flex-col gap-1">
-          <li v-for="need in needs" :key="need.id" class="row">
-            <span :class="[byId[need.id].icon, byId[need.id].iconClass]" class="shrink-0 text-2xl" aria-hidden="true" />
-            <span class="min-w-0 flex-1 text-xs">{{ t(byId[need.id].name) }}</span>
-            <b class="tabular-nums" :class="need.have < need.need ? 'text-amber-400' : 'mint'">{{ need.have }} / {{ need.need }}</b>
-          </li>
-        </ul>
-
-        <!-- Le stock en tableau : une colonne par stat, une ligne par palier. -->
-        <div v-else-if="stats.length" class="stock" :style="{ '--stats': stats.length }">
-          <span />
-          <span v-for="stat in stats" :key="stat" class="truncate text-center text-[11px] font-bold">
-            {{ t(`stores.autoPotion.stat.${stat}`) }}
-          </span>
-          <template v-for="(tier, i) in TIERS" :key="tier">
-            <span class="truncate text-xs op-60">{{ t(`components.workbench.Bench.tiers.${['normal', 'super', 'hyper'][i]}`) }}</span>
-            <button
-              v-for="stat in stats"
-              :key="stat"
-              v-tooltip="t(byId[`${tier}${stat}-potion`].name)"
-              type="button"
-              class="potion"
-              :disabled="mixing || left(`${tier}${stat}-potion`) <= 0 || slots.length >= 3"
-              :aria-label="t(byId[`${tier}${stat}-potion`].name)"
-              :data-potion="`${tier}${stat}-potion`"
-              @click="put(`${tier}${stat}-potion`)"
-            >
-              <span :class="[byId[`${tier}${stat}-potion`].icon, byId[`${tier}${stat}-potion`].iconClass]" class="text-xl" aria-hidden="true" />
-              <span class="text-[11px] leading-none tabular-nums">{{ left(`${tier}${stat}-potion`) }}</span>
-            </button>
-          </template>
-        </div>
-        <p v-else-if="!parts.length" class="text-center op-60">
-          {{ t('components.workbench.Bench.noPotion') }}
-        </p>
+      <WorkbenchMachine
+        :screen="screen"
+        :light="working ? 'busy' : off ? 'off' : 'ready'"
+        :tubes="tubes"
+        :src="src"
+        :out="out"
+        :effect="known ? itemEffect(item, t) : ''"
+        :stamp="stamp"
+        :mixing="working"
+        :removable="!known"
+        @pour="pour"
+      >
+        <!-- Le verdict s'ajoute sans chasser l'énoncé, qu'Elizabeth répète. -->
+        <WorkbenchOutcome
+          v-if="outcome"
+          :outcome="outcome"
+          :details="'item' in outcome && outcome.item !== recipe.result"
+          class="mx-2 !mb-1 !px-2 !py-1 !text-xs"
+        />
+      </WorkbenchMachine>
+    </template>
+    <template #shelf>
+      <ul v-if="known" class="flex flex-col gap-1">
+        <li v-for="need in needs" :key="need.id" class="need">
+          <span :class="[byId[need.id].icon, byId[need.id].iconClass]" class="shrink-0 text-2xl" aria-hidden="true" />
+          <span class="min-w-0 flex-1 text-xs">{{ t(byId[need.id].name) }}</span>
+          <b class="tabular-nums" :class="need.have < need.need ? 'short' : ''">{{ need.have }} / {{ need.need }}</b>
+        </li>
+      </ul>
+      <template v-else>
+        <WorkbenchShelf :tags="tags" :poured="slots" :disabled="working" @pick="put" />
         <!-- Les chefs-d'œuvre repartent d'objets : ils ont leur propre rangée. -->
-        <div v-if="!known && parts.length" class="flex flex-col gap-1" :class="{ 'order-first': recipe.grade }">
-          <span class="text-xs op-60">{{ t('components.workbench.Bench.parts') }}</span>
-          <div class="flex flex-wrap gap-1">
-            <button
-              v-for="id in parts"
-              :key="id"
-              v-tooltip="t(byId[id].name)"
-              type="button"
-              class="potion w-11"
-              :disabled="mixing || left(id) <= 0 || slots.length >= 3"
-              :aria-label="t(byId[id].name)"
-              :data-potion="id"
-              @click="put(id)"
-            >
-              <span :class="[byId[id].icon, byId[id].iconClass]" class="text-xl" aria-hidden="true" />
-              <span class="text-[11px] leading-none tabular-nums">{{ left(id) }}</span>
-            </button>
-          </div>
+        <div v-if="parts.length" class="parts">
+          <span class="text-xs">{{ t('components.workbench.Bench.parts') }}</span>
+          <button
+            v-for="id in parts"
+            :key="id"
+            v-tooltip="t(byId[id].name)"
+            type="button"
+            class="part"
+            :disabled="working || left(id) <= 0 || slots.length >= 3"
+            :aria-label="t(byId[id].name)"
+            :data-potion="id"
+            @click="put(id)"
+          >
+            <span :class="[byId[id].icon, byId[id].iconClass]" class="text-2xl" aria-hidden="true" />
+            <span class="text-[11px] leading-none tabular-nums">{{ left(id) }}</span>
+          </button>
         </div>
-        <p v-if="known && !owned && worn" class="text-center text-xs op-70">
-          {{ t('components.workbench.Bench.worn') }}
-        </p>
-      </div>
-    </div>
-
-    <WorkbenchProgress v-if="work.working.value" :duration="work.duration" class="shrink-0" />
-    <WorkbenchBuyButton v-else-if="!owned && !mixing && (known ? !affordable : !hasStock)" class="shrink-0" />
-    <button v-else-if="known" type="button" class="go" :disabled="owned || mixing" @click="attempt(recipe.ingredients)">
-      {{ owned ? t('components.workbench.Bench.owned') : t('components.workbench.Bench.craft') }}
-    </button>
-    <button v-else type="button" class="go" :disabled="slots.length < 3 || mixing" @click="attempt(slots)">
-      {{ slots.length < 3 && !mixing ? t('components.workbench.Bench.place', { n: 3 - slots.length }) : t('components.workbench.Bench.try') }}
-    </button>
-  </div>
+      </template>
+      <p v-if="known && !owned && worn" class="text-center text-xs">
+        {{ t('components.workbench.Bench.worn') }}
+      </p>
+    </template>
+    <template #dock>
+      <WorkbenchDock :label="label" :off="off && !toShop" :working="working" :duration="duration" @go="go" />
+    </template>
+  </WorkbenchStation>
 </template>
 
 <style scoped>
-.screen {
+.tiles {
   display: flex;
   flex: none;
-  gap: 0.5rem;
-  border-left: 3px solid var(--mint);
-  border-radius: 0.5rem;
-  background: #15282b;
-  padding: 0.5rem 0.75rem;
+  gap: 0.25rem;
+  overflow-x: auto;
 }
-.back {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex: none;
-  border-radius: 0.6rem;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  cursor: pointer;
-}
-.machine {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.75rem;
-  background: #15282b;
-  padding: 0.5rem;
-}
-.tube {
+.tile {
   position: relative;
-  display: flex;
-  width: 3rem;
-  height: 3.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 2px solid rgb(255 255 255 / 0.3);
-  border-top-width: 4px;
-  border-radius: 0.4rem 0.4rem 1.5rem 1.5rem;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 0.65rem;
+  background: var(--panel);
   cursor: pointer;
 }
-.tube:not(.full) {
-  border-style: dashed;
+.tile.master {
+  border-bottom-color: #eab308;
 }
-.tube.locked {
-  cursor: default;
+.tile.secret {
+  border-bottom-color: #ef4444;
 }
-.liquid {
+.tile.ready {
+  background: rgb(var(--brand-solid) / 0.2);
+}
+.tile[aria-pressed='true'] {
+  border-color: rgb(var(--brand-solid));
+}
+.done {
   position: absolute;
+  top: 0;
   right: 0;
-  bottom: 0;
-  left: 0;
-  height: 0;
-  background: currentColor;
-  opacity: 0.28;
-  transition: height 0.3s ease-out;
+  color: #16a34a;
+  font-size: 0.75rem;
 }
-.full .liquid {
-  height: 65%;
-}
-.flask {
-  position: relative;
-  display: grid;
-  width: 4rem;
-  height: 4rem;
-  flex: none;
-  place-items: center;
-  border: 2px solid var(--mint);
-  border-radius: 50%;
-}
-.flask b {
-  font-size: 1.5rem;
-}
-.flask.crafted {
-  background: rgb(124 242 200 / 0.18);
-}
-.flask.mush {
-  border-color: #b98a52;
-  background: rgb(185 138 82 / 0.2);
-}
-.flask.crafted > span,
-.flask.mush > span {
-  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.6);
-}
-.mixing .tube {
-  animation: shake 0.3s linear infinite;
-}
-.mixing .tube .liquid {
-  height: 0;
-  transition-duration: 1.4s;
-}
-.mixing .flask {
-  animation: brew 0.45s ease-in-out infinite;
-}
-.row {
+.need,
+.parts {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 0.6rem;
-  background: #15282b;
-  padding: 0.4rem 0.6rem;
+  border-radius: 0.65rem;
+  background: var(--panel);
+  padding: 0.35rem 0.6rem;
 }
-.mint {
-  color: var(--mint);
-}
-.stock {
-  display: grid;
-  grid-template-columns: 2.75rem repeat(var(--stats), minmax(0, 1fr));
-  align-items: center;
+.parts {
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
-.potion {
+.part {
   display: flex;
+  width: 2.75rem;
   height: 2.75rem;
-  min-width: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.1rem;
   border-radius: 0.6rem;
-  background: #15282b;
+  background: var(--panel2);
   cursor: pointer;
 }
-.potion:disabled {
+.part:disabled {
   cursor: default;
   opacity: 0.35;
 }
-.go {
-  width: 100%;
-  min-height: 3rem;
-  flex: none;
-  border-radius: 0.75rem;
-  background: var(--mint);
-  color: #06201a;
-  font-weight: 800;
-  cursor: pointer;
+.short {
+  color: #d97706;
 }
-.go:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-@keyframes shake {
-  25% {
-    transform: rotate(-7deg);
+@container lab (min-width: 620px) {
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
-  75% {
-    transform: rotate(7deg);
+  .tile {
+    width: 100%;
   }
 }
-@keyframes brew {
-  50% {
-    transform: scale(1.1);
-    background: rgb(124 242 200 / 0.25);
+@container lab (max-height: 500px) {
+  .tile {
+    height: 2.25rem;
   }
-}
-@keyframes pop {
-  from {
-    transform: scale(0.1) rotate(-30deg);
-  }
-}
-:global(html.reduce-motion .machine *) {
-  animation: none !important;
-  transition: none !important;
 }
 </style>

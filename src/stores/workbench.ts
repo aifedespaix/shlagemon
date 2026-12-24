@@ -70,6 +70,23 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     return { kind: 'fused', item: fusion.to, qty: times }
   }
 
+  /**
+   * Défait une fonte : les potions et les frais reviennent. Impossible si la
+   * potion obtenue a déjà servi.
+   */
+  function unfuse(id: string, times: number): boolean {
+    const inventory = useInventoryStore()
+    const fusion = fusionOf(id)
+    if (!fusion || times < 1 || (inventory.items[fusion.to] ?? 0) < times)
+      return false
+    inventory.remove(fusion.to, times)
+    inventory.add(id, FUSION_SIZE * times)
+    useGameStore().refundShlagidolar(fusion.fee * times, { source: 'shop' })
+    // Sinon fondre et annuler en boucle ferait monter les succès.
+    notifyAchievement({ type: 'tally', key: 'fuse', n: -times })
+    return true
+  }
+
   /** Trois potions hyper identiques donnent une poignée d'objets à lancer. */
   function forge(id: string, times = 1): CraftOutcome {
     const inventory = useInventoryStore()
@@ -153,6 +170,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     done,
     fusable,
     fuse,
+    unfuse,
     forge,
     upgrade,
     craft,

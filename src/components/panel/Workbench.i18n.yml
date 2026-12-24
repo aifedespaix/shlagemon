@@ -6,12 +6,8 @@ en:
   tabs:
     riddles: Riddles
     melt: Melt
-  groups:
-    gear: Gear
-    cocktail: Cocktails
-    master: Masterpieces
-    secret: Secret patents
-  secretLocked: 'Secret patents: solve {total} riddles ({n}/{total}).'
+    armory: Armoury
+    rings: Rings
   intro1: 'Shh. You are standing at One Drop™, the first disruptive lab in Fiente-sur-Mer. I used to have nine billion and a turtleneck. I still have the turtleneck.'
   answer1: And this thing?
   intro2: 'This is the Edison™. It was meant to run two hundred tests on a single drop of blood. It never ran one. It does stir beautifully, though.'
@@ -24,6 +20,9 @@ en:
     welcome1: One drop is all it takes. Well, three potions.
     welcome2: Around here we pivot. Mostly the test tubes.
     welcome3: My investors loved this machine. Until the hearing.
+    armory: Three hypers, five items. Do not ask about the pin.
+    rings: Bring your jewellery. I ask no questions, you neither.
+    tooHigh: Hyper does not melt any further, it becomes something to throw.
     mixing: Analysis in progress… do not look behind the machine.
     crafted: Certified by me. The finest certification there is.
     fused: Three become one. Like my valuation, but the other way round.
@@ -43,12 +42,8 @@ fr:
   tabs:
     riddles: Énigmes
     melt: Fondre
-  groups:
-    gear: Matos
-    cocktail: Cocktails
-    master: Chefs-d’œuvre
-    secret: Brevets secrets
-  secretLocked: 'Brevets secrets : résous {total} énigmes ({n}/{total}).'
+    armory: Armurerie
+    rings: Anneaux
   intro1: 'Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Fiente-sur-Mer. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.'
   answer1: Et ce machin ?
   intro2: 'Voici l’Edison™. Elle devait faire deux cents analyses avec une seule goutte de sang. Elle n’en a jamais fait une. Par contre, elle mélange très bien.'
@@ -61,6 +56,9 @@ fr:
     welcome1: Une seule goutte suffit. Enfin, trois potions.
     welcome2: Ici, on pivote. Surtout les tubes.
     welcome3: Mes investisseurs adoraient cette machine. Jusqu’à l’audience.
+    armory: Trois hyper, cinq objets. Ne demande pas pour la goupille.
+    rings: Apporte tes bijoux. Je ne pose pas de questions, fais pareil.
+    tooHigh: L’hyper ne se fond plus, ça devient un objet à lancer.
     mixing: Analyse en cours… ne regarde pas derrière la machine.
     crafted: Certifié par moi-même. C’est la meilleure des certifications.
     fused: Trois deviennent une. Comme ma valorisation, mais dans l’autre sens.

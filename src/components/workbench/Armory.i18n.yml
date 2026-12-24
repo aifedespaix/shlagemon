@@ -1,0 +1,18 @@
+en:
+  need: Three identical hypers. Melt some supers over in “Melt”.
+  stamp: PATENTED
+  owned: 'in your pocket: {n}'
+  note: Thrown in a fight, from your Shlagémon’s card.
+  make: Make
+  toMelt: Melt some supers
+  more: 'Hypers still missing: {n}'
+  batch: '{n} × {item}, no fee'
+fr:
+  need: Il me faut trois hyper identiques. Fonds des super dans « Fondre ».
+  stamp: BREVETÉ
+  owned: 'en poche : {n}'
+  note: Ça se lance en combat, depuis la carte de ton Shlagémon.
+  make: Fabriquer
+  toMelt: Fondre des super
+  more: 'Hyper manquantes : {n}'
+  batch: '{n} × {item}, sans frais'

@@ -2229,6 +2229,8 @@ components:
       tabs:
         riddles: Énigmes
         melt: Fondre
+        armory: Armurerie
+        rings: Anneaux
       groups:
         gear: Matos
         cocktail: Cocktails
@@ -2257,6 +2259,9 @@ components:
         identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
         empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
         forged: Des produits à lancer. Mes avocats déconseillent le mot « armes ».
+        armory: Trois hyper, cinq objets. Ne demande pas pour la goupille.
+        rings: Apporte tes bijoux. Je ne pose pas de questions, fais pareil.
+        tooHigh: L’hyper ne se fond plus, ça devient un objet à lancer.
       secretLocked: 'Brevets secrets : résous {total} énigmes ({n}/{total}).'
     Nightclub:
       title: Le Schlagumba
@@ -6465,13 +6470,28 @@ components:
       rings: Monter un anneau
       melt: Fondre
       upgrade: Forger
-      all: Fondre {qty} fois en {item}
+      all: Fondre les {n} couleurs
       tooPoor: pas assez de thunes
       worn: 'porté : retire-le d’abord'
       empty: Rien à fondre. Reviens avec {n} potions identiques.
       throwables: 'Trois hyper : {n} objets à lancer en combat'
       have: Tu en as {n}
       cost: coûte {need} sur tes {n}
+      inStock: 'en stock : {n}'
+      fee: 'Frais : {n} $ par fonte. La maison ne rembourse pas, sauf si tu annules.'
+      need: Il faut {n} fioles (tu en as {have})
+      missingMoney: Il manque {n} $
+      meltTimes: Fondre {n} fois
+      for: pour {n} $
+      after: Il te restera {n} $.
+      capped: Limité par tes $.
+      confirm: 'Confirmer : −{n} $'
+      undo: Annuler
+      sure: Tout d’un coup ? Retouche pour confirmer.
+      undone: Annulé. Officiellement, il ne s’est rien passé.
+      tooLate: Trop tard, tu t’en es déjà servi.
+      needStock: La boutique du village en vend. Moi je ne fais pas l’avance.
+      needMoney: Pas de sous, pas de science. C’est la devise de la maison.
     Modal:
       title: L’Établi
       open: L’Établi
@@ -6552,8 +6572,62 @@ components:
         cocktail-elixir: Le remède de pépé, l’échec du jour, et la santé au plus haut grade.
       parts: Matos et verres
       worn: 'Une pièce est portée par un Shlagémon : remets-la d’abord dans le sac.'
+      noted: Recette notée
+      poured: 'Versé : {n}/3'
+      patents: Mes brevets ({n} trouvés sur {total})
+      have: tu en as {n}
+      failed: RATÉ
+      locked: 'Brevets secrets : résous d’abord {total} énigmes ({n}/{total}).'
+      why:
+        owned: Tu l’as déjà. Choisis un autre brevet.
+        missing: La formule est bonne. C’est ton stock qui ne suit pas.
+        place: Il m’en faut trois. La science a des limites.
     Progress:
       label: Fabrication en cours
+    Armory:
+      need: Il me faut trois hyper identiques. Fonds des super dans « Fondre ».
+      stamp: BREVETÉ
+      owned: 'en poche : {n}'
+      note: Ça se lance en combat, depuis la carte de ton Shlagémon.
+      make: Fabriquer
+      more: 'Hyper manquantes : {n}'
+      batch: '{n} × {item}, sans frais'
+      toMelt: Fondre des super
+    Dock:
+      quantity: Quantité
+      less: Une fois de moins
+      more: Une fois de plus
+      buy: Aller en acheter
+    Machine:
+      label: La machine Edison
+      remove: Vider le tube {n}
+      serious: Sérieux
+      funding: Levée de fonds
+      sticker: Certifié par moi
+      screen:
+        ready: PRÊT. FIABLE À 100 %*
+        busy: ANALYSE D’UNE GOUTTE…
+        lacking: ÉCHANTILLON INSUFFISANT
+        done: 'RÉSULTAT : PARFAIT*'
+        guess: DEVINE MA RECETTE
+        patent: BREVET DÉPOSÉ
+    Rings:
+      recipe: Anneau + {n} × {potion}
+      note: 'Un anneau est unique : on le monte, on ne le multiplie pas.'
+      go: Monter l’anneau
+      free: sans frais
+      max: au sommet
+      noRing: pas d’anneau
+      label:
+        top: Déjà au sommet
+        none: Tu n’as pas cet anneau
+        worn: L’anneau est porté
+        short: 'Fioles manquantes : {n}'
+      why:
+        top: Plus haut, c’est une secte.
+        none: Apporte d’abord un anneau. Je ne demande pas d’où il vient, fais pareil.
+        worn: Retire-le d’abord à ton Shlagémon. Je n’opère pas sur du vivant.
+        short: Il faut {n} fioles. Fonds-en ou achètes-en.
   nightclub:
     Game:
       pause: Mettre en pause

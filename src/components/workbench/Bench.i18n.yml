@@ -1,7 +1,14 @@
 en:
-  back: Back to the riddles
-  slot: Empty slot
-  remove: 'Remove {item}'
+  noted: Recipe written down
+  poured: 'Poured: {n}/3'
+  patents: 'My patents ({n}/{total} found)'
+  have: 'you have {n}'
+  failed: FAILED
+  locked: 'Secret patents: solve {total} riddles first ({n}/{total}).'
+  why:
+    owned: You already have one. Pick another patent.
+    missing: The recipe is right. Your stock is not.
+    place: I need three. Science has limits.
   try: Submit my mix
   place: 'Ingredients still to place: {n}'
   craft: Craft
@@ -33,9 +40,16 @@ en:
     cocktail-elixir: 'Grandpa’s remedy, the failure of the day, and health at the highest grade.'
 
 fr:
-  back: Retour aux énigmes
-  slot: Emplacement vide
-  remove: 'Retirer {item}'
+  noted: Recette notée
+  poured: 'Versé : {n}/3'
+  patents: 'Mes brevets ({n} trouvés sur {total})'
+  have: 'tu en as {n}'
+  failed: RATÉ
+  locked: 'Brevets secrets : résous d’abord {total} énigmes ({n}/{total}).'
+  why:
+    owned: Tu l’as déjà. Choisis un autre brevet.
+    missing: La formule est bonne. C’est ton stock qui ne suit pas.
+    place: Il m’en faut trois. La science a des limites.
   try: Valider mon mélange
   place: 'Ingrédients à poser : {n}'
   craft: Fabriquer

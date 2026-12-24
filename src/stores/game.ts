@@ -31,6 +31,12 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  /** Rend le prix d'un achat annulé. */
+  function refundShlagidolar(amount: number, options: CurrencyOptions = {}) {
+    shlagidolar.value = Math.ceil(shlagidolar.value + amount)
+    useStatsStore().recordRefund(amount, options.source)
+  }
+
   function addShlagidiamond(amount: number, options: CurrencyOptions = {}) {
     shlagidiamond.value += amount
     if (amount > 0 && options.toast) {
@@ -66,6 +72,7 @@ export const useGameStore = defineStore('game', () => {
     shlagpur,
     shlagpurEarned,
     addShlagidolar,
+    refundShlagidolar,
     addShlagidiamond,
     addShlagpur,
     reset,
