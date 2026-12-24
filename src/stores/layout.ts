@@ -306,6 +306,28 @@ export const useLayoutStore = defineStore('layout', () => {
     }
   })
 
+  /**
+   * On mobile, a story dialog plays in the scene, under the bottom sheet: the
+   * open tool is closed so the dialog can be read, then reopened once it ends.
+   */
+  let tabBehindDialog: typeof mobile.current | null = null
+  watch(() => ui.isMobile && dialog.isDialogVisible, (visible) => {
+    if (visible) {
+      if (mobile.current === 'game')
+        return
+      tabBehindDialog = mobile.current === 'zones'
+        ? null
+        : mobile.current
+      expandedTool.value = null
+      mobile.set('game')
+    }
+    else {
+      if (tabBehindDialog && mobile.current === 'game' && !mainPanel.isActivity)
+        mobile.set(tabBehindDialog)
+      tabBehindDialog = null
+    }
+  }, { immediate: true })
+
   return {
     breakpoint,
     tools,
