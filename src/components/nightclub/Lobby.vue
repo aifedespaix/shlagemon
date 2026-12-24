@@ -10,6 +10,12 @@ const club = useNightclubStore()
 const bar = useBarStore()
 const audio = useAudioStore()
 const player = useClubPlayer()
+const drinkSound = useDrinkSound()
+
+function drink() {
+  if (bar.takeDrink())
+    drinkSound()
+}
 
 const root = ref<HTMLElement | null>(null)
 const { width, height } = useElementSize(root)
@@ -102,7 +108,7 @@ function choose(id: string) {
           native-type="button"
           :class="{ 'opacity-50': !bar.canAffordClubDrink }"
           :aria-label="t('components.nightclub.Lobby.drink', { price: bar.clubDrinkPrice })"
-          @click="bar.takeDrink()"
+          @click="drink"
         >
           <span class="i-game-icons:beer-stein" aria-hidden="true" />
           <span class="text-xs">{{ formatCompact(bar.clubDrinkPrice, locale) }}</span>
