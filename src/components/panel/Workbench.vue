@@ -201,7 +201,7 @@ const intro = workbench.met
           <WorkbenchMelt @done="outcome = $event" />
         </div>
         <div class="mx-auto max-w-xl w-full shrink-0">
-          <WorkbenchOutcome v-if="outcome" :outcome="outcome" />
+          <WorkbenchOutcome v-if="outcome" :outcome="outcome" details />
         </div>
       </template>
     </div>

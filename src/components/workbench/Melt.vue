@@ -4,6 +4,7 @@ import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
 import { THROW_BATCH } from '~/data/items/throwables'
 import { craftablePotions, FUSION_SIZE, fusionOf, throwableFrom, UPGRADE_COST, upgrades } from '~/data/workbench'
+import { itemEffect } from '~/utils/itemEffect'
 
 const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void }>()
 
@@ -129,6 +130,7 @@ const rings = computed(() => upgrades
           <span :class="[byId[row.to].icon, byId[row.to].iconClass]" class="shrink-0 text-3xl" aria-hidden="true" />
           <span class="min-w-0 flex flex-1 flex-col">
             <b class="text-xs leading-tight">{{ t(byId[row.to].name) }}</b>
+            <span class="text-xs font-bold">{{ itemEffect(byId[row.to], t) }}</span>
             <span class="flex flex-wrap items-center gap-x-2 text-xs text-gray-600 dark:text-gray-400">
               <span class="flex items-center gap-1 tabular-nums" :class="row.stock < UPGRADE_COST ? 'text-amber-700 dark:text-amber-400' : ''">
                 <span v-tooltip="t(byId[row.potion].name)" :class="[byId[row.potion].icon, byId[row.potion].iconClass]" :aria-label="t(byId[row.potion].name)" />

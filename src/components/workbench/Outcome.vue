@@ -2,16 +2,25 @@
 import type { CraftOutcome } from '~/stores/workbench'
 import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
+import { itemEffect } from '~/utils/itemEffect'
 
-const props = defineProps<{ outcome: CraftOutcome }>()
+const props = defineProps<{ outcome: CraftOutcome, details?: boolean }>()
 const { t } = useI18n()
 
 const good = computed(() => ['crafted', 'fused', 'forged'].includes(props.outcome.kind))
-const message = computed(() => {
+const found = computed(() => {
   const out = props.outcome
-  const item = 'item' in out
+  return 'item' in out
     ? (allItems as readonly Item[]).find(i => i.id === out.item)
     : undefined
+})
+/** Ce que fait l'objet qu'on vient d'obtenir. */
+const effect = computed(() => props.details && good.value && found.value
+  ? itemEffect(found.value, t)
+  : '')
+const message = computed(() => {
+  const out = props.outcome
+  const item = found.value
   return t(`components.workbench.Outcome.${out.kind}`, {
     item: item
       ? t(item.name)
@@ -30,5 +39,6 @@ const message = computed(() => {
     role="status"
   >
     {{ message }}
+    <span v-if="effect" class="block text-xs font-normal" data-test="effect">{{ effect }}</span>
   </p>
 </template>

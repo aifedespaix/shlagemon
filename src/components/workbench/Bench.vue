@@ -4,6 +4,7 @@ import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
 import { bouillie } from '~/data/items/cocktails'
 import { craftablePotions, craftParts, recipeCost, recipes } from '~/data/workbench'
+import { itemEffect } from '~/utils/itemEffect'
 
 /** L'Edison™ : trois tubes, un bouton, et la fiole de sortie. */
 const props = defineProps<{ recipeId: string, back?: boolean }>()
@@ -109,16 +110,14 @@ function attempt(ingredients: readonly string[]) {
           <p v-if="known" class="mint text-xs font-bold tabular-nums">
             {{ t('components.workbench.Melt.have', { n: inventory.items[recipe.result as keyof typeof inventory.items] ?? 0 }) }}
           </p>
-          <!-- Le verdict prend la place de l'énoncé : rien ne saute. -->
-          <WorkbenchOutcome v-if="outcome" :outcome="outcome" class="mt-1 !mb-0 !px-2 !py-1 !text-xs" />
-          <template v-else>
-            <p class="text-xs italic op-80">
-              {{ t(`components.workbench.Bench.hints.${recipe.result}`) }}
-            </p>
-            <p v-if="known" class="mt-1 text-xs">
-              {{ t(item.description) }}
-            </p>
-          </template>
+          <!-- L'énoncé et les stats restent sous le verdict : après un raté on recommence, après un essai réussi on sait ce qu'on a. -->
+          <p class="text-xs italic op-80" data-test="hint">
+            {{ t(`components.workbench.Bench.hints.${recipe.result}`) }}
+          </p>
+          <p v-if="known" class="mint mt-1 text-sm font-bold" data-test="stats">
+            {{ itemEffect(item, t) }}
+          </p>
+          <WorkbenchOutcome v-if="outcome" :outcome="outcome" :details="'item' in outcome && outcome.item !== recipe.result" class="mt-1 !mb-0 !px-2 !py-1 !text-xs" />
         </div>
       </div>
 
