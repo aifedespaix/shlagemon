@@ -124,3 +124,27 @@ describe('master Shlagéballs en anomalie', () => {
     expect(qty[2]).toBeGreaterThan(qty[1])
   })
 })
+
+describe('productions de l’Établi', () => {
+  const ids = (crafted: string[], owned: string[] = []) => [1, 2, 3].flatMap(rarity =>
+    buildLootPool(rarity as 1 | 2 | 3, {
+      ...freshLootContext,
+      owned: new Set(owned),
+      crafted: new Set(crafted),
+    })
+      .flatMap(e => (e.kind === 'item'
+        ? e.ids
+        : [])),
+  )
+
+  it('ne tombent qu’une fois fabriquées', () => {
+    expect(ids([])).not.toContain('throw-grenade')
+    expect(ids([])).not.toContain('cofounder-bat')
+    expect(ids(['throw-grenade', 'cofounder-bat'])).toEqual(expect.arrayContaining(['throw-grenade', 'cofounder-bat']))
+    expect(ids(['throw-grenade'])).not.toContain('throw-lid')
+  })
+
+  it('le matos déjà possédé n’est pas redonné', () => {
+    expect(ids(['cofounder-bat'], ['cofounder-bat'])).not.toContain('cofounder-bat')
+  })
+})

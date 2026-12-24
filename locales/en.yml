@@ -2234,7 +2234,7 @@ components:
       intro3: Three potions in, something comes out. What exactly? Confidential. Sign this NDA with your thumb.
       answer3: Sign without reading
       rulesTitle: How it works
-      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats the potions and drinks (never the gear) and leaves Gunk. Masterpieces are built from gear you already made. Melt: three identical potions become one of the next grade, for a fee.'
+      rules: 'Riddles: find the right three potions, gear or a cocktail comes out. A wrong mix eats the potions and drinks (never the gear) and leaves Gunk. Masterpieces are built from gear you already made. Whatever you have made once can then drop from boxes. Melt: three identical potions become one of the next grade, for a fee.'
       quips:
         welcome1: One drop is all it takes. Well, three potions.
         welcome2: Around here we pivot. Mostly the test tubes.

@@ -165,6 +165,7 @@ export const useLootBoxStore = defineStore('lootBox', () => {
         ? SHLAGPUR_PER_MINUTE * lab.shlagpurRewardPerAsteroid
         : 0,
       owned,
+      crafted: new Set(Object.keys(useWorkbenchStore().made)),
       anomaly: useAnomalyStore().active,
     }
   }

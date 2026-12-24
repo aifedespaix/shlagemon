@@ -2241,7 +2241,7 @@ components:
       intro3: Trois potions dedans, il en sort quelque chose. Quoi exactement ? Confidentiel. Signe ce NDA avec ton pouce.
       answer3: Signer sans lire
       rulesTitle: Comment ça marche
-      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange avale les potions et les verres (jamais le matos) et laisse de la Bouillie. Les chefs-d’œuvre se montent avec du matos déjà bricolé. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
+      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange avale les potions et les verres (jamais le matos) et laisse de la Bouillie. Les chefs-d’œuvre se montent avec du matos déjà bricolé. Ce que tu as fabriqué une fois peut ensuite tomber des coffres. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
       quips:
         welcome1: Une seule goutte suffit. Enfin, trois potions.
         welcome2: Ici, on pivote. Surtout les tubes.
