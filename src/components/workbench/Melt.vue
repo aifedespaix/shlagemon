@@ -6,12 +6,27 @@ import { THROW_BATCH } from '~/data/items/throwables'
 import { craftablePotions, FUSION_SIZE, fusionOf, throwableFrom, UPGRADE_COST, upgrades } from '~/data/workbench'
 import { itemEffect } from '~/utils/itemEffect'
 
-const emit = defineEmits<{ (e: 'done', outcome: CraftOutcome): void }>()
+const emit = defineEmits<{
+  (e: 'done', outcome: CraftOutcome): void
+  (e: 'mixing', value: boolean): void
+}>()
 
 const { t } = useI18n()
 const inventory = useInventoryStore()
 const workbench = useWorkbenchStore()
 const game = useGameStore()
+
+/** Plus court qu'une énigme : on fond souvent plusieurs fois de suite. */
+const work = useCraftWork(900)
+function craft(action: () => CraftOutcome) {
+  if (work.working.value)
+    return
+  emit('mixing', true)
+  work.start(() => {
+    emit('mixing', false)
+    emit('done', action())
+  })
+}
 
 const byId = Object.fromEntries((allItems as readonly Item[]).map(i => [i.id, i]))
 
@@ -84,14 +99,15 @@ const rings = computed(() => upgrades
           </span>
           <UiButton
             v-if="row.times > 1"
+            :disabled="work.working.value"
             size="sm"
             variant="outline"
             :aria-label="t('components.workbench.Melt.all', { qty: row.times, item: t(byId[row.to].name) })"
-            @click="emit('done', workbench.fuse(row.from, row.times))"
+            @click="craft(() => workbench.fuse(row.from, row.times))"
           >
             ×{{ row.times }}
           </UiButton>
-          <UiButton size="sm" variant="tonal" :disabled="!row.times" @click="emit('done', workbench.fuse(row.from, 1))">
+          <UiButton size="sm" variant="tonal" :disabled="!row.times || work.working.value" @click="craft(() => workbench.fuse(row.from, 1))">
             {{ t('components.workbench.Melt.melt') }}
           </UiButton>
         </li>
@@ -114,7 +130,7 @@ const rings = computed(() => upgrades
               {{ t('components.workbench.Melt.cost', { need: FUSION_SIZE, n: row.stock }) }}
             </span>
           </span>
-          <UiButton size="sm" variant="tonal" :disabled="!row.times" :data-forge="row.from" @click="emit('done', workbench.forge(row.from))">
+          <UiButton size="sm" variant="tonal" :disabled="!row.times || work.working.value" :data-forge="row.from" @click="craft(() => workbench.forge(row.from))">
             {{ t('components.workbench.Melt.upgrade') }}
           </UiButton>
         </li>
@@ -140,7 +156,7 @@ const rings = computed(() => upgrades
               <span v-if="row.worn" class="text-amber-700 dark:text-amber-400">{{ t('components.workbench.Melt.worn') }}</span>
             </span>
           </span>
-          <UiButton size="sm" variant="tonal" :disabled="row.worn || row.stock < UPGRADE_COST" @click="emit('done', workbench.upgrade(row))">
+          <UiButton size="sm" variant="tonal" :disabled="row.worn || row.stock < UPGRADE_COST || work.working.value" @click="craft(() => workbench.upgrade(row))">
             {{ t('components.workbench.Melt.upgrade') }}
           </UiButton>
         </li>

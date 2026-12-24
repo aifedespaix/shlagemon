@@ -18,7 +18,7 @@ const { t } = useI18n()
 const inventory = useInventoryStore()
 const workbench = useWorkbenchStore()
 const audio = useAudioStore()
-const reduced = useReducedMotion()
+const work = useCraftWork(1500)
 
 const byId = Object.fromEntries((allItems as readonly Item[]).map(i => [i.id, i]))
 const STATS = [
@@ -71,28 +71,24 @@ function pour(index: number) {
     slots.value.splice(index, 1)
 }
 
-let pending: readonly string[] = []
-const { start: run } = useTimeoutFn(() => {
-  outcome.value = workbench.craft(pending)
-  slots.value = []
-  mixing.value = false
-  emit('mixing', false)
-  emit('done', outcome.value)
-  if (outcome.value.kind === 'crafted')
-    audio.playSynthSfx('lootRare')
-  else if (outcome.value.kind === 'mush')
-    audio.playSynthSfx('capFail')
-}, () => reduced.value ? 0 : 900, { immediate: false })
-
 function attempt(ingredients: readonly string[]) {
   if (mixing.value)
     return
-  pending = [...ingredients]
+  const pending = [...ingredients]
   outcome.value = null
   mixing.value = true
   emit('mixing', true)
-  audio.playSynthSfx('lootCharge')
-  run()
+  work.start(() => {
+    outcome.value = workbench.craft(pending)
+    slots.value = []
+    mixing.value = false
+    emit('mixing', false)
+    emit('done', outcome.value)
+    if (outcome.value.kind === 'crafted')
+      audio.playSynthSfx('lootRare')
+    else if (outcome.value.kind === 'mush')
+      audio.playSynthSfx('capFail')
+  })
 }
 </script>
 
@@ -210,7 +206,8 @@ function attempt(ingredients: readonly string[]) {
       </div>
     </div>
 
-    <WorkbenchBuyButton v-if="!owned && !mixing && (known ? !affordable : !hasStock)" class="shrink-0" />
+    <WorkbenchProgress v-if="work.working.value" :duration="work.duration" class="shrink-0" />
+    <WorkbenchBuyButton v-else-if="!owned && !mixing && (known ? !affordable : !hasStock)" class="shrink-0" />
     <button v-else-if="known" type="button" class="go" :disabled="owned || mixing" @click="attempt(recipe.ingredients)">
       {{ owned ? t('components.workbench.Bench.owned') : t('components.workbench.Bench.craft') }}
     </button>
@@ -312,7 +309,7 @@ function attempt(ingredients: readonly string[]) {
 }
 .mixing .tube .liquid {
   height: 0;
-  transition-duration: 0.85s;
+  transition-duration: 1.4s;
 }
 .mixing .flask {
   animation: brew 0.45s ease-in-out infinite;

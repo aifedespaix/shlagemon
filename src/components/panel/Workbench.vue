@@ -198,10 +198,11 @@ const intro = workbench.met
 
       <template v-else>
         <div class="tiny-scrollbar mx-auto max-w-xl min-h-0 w-full flex-1 overflow-y-auto">
-          <WorkbenchMelt @done="outcome = $event" />
+          <WorkbenchMelt @mixing="mixing = $event; if ($event) outcome = null" @done="outcome = $event" />
         </div>
         <div class="mx-auto max-w-xl w-full shrink-0">
-          <WorkbenchOutcome v-if="outcome" :outcome="outcome" details />
+          <WorkbenchProgress v-if="mixing" :duration="900" />
+          <WorkbenchOutcome v-else-if="outcome" :outcome="outcome" details />
         </div>
       </template>
     </div>

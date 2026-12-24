@@ -6552,6 +6552,8 @@ components:
         cocktail-elixir: Le remède de pépé, l’échec du jour, et la santé au plus haut grade.
       parts: Matos et verres
       worn: 'Une pièce est portée par un Shlagémon : remets-la d’abord dans le sac.'
+    Progress:
+      label: Fabrication en cours
   nightclub:
     Game:
       pause: Mettre en pause

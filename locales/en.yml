@@ -6545,6 +6545,8 @@ components:
         cocktail-elixir: Grandpa’s remedy, the failure of the day, and health at the highest grade.
       parts: Gear and drinks
       worn: 'Some of it is worn or held: put it back in the bag first.'
+    Progress:
+      label: Crafting
   nightclub:
     Game:
       pause: Pause

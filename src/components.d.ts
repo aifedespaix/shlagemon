@@ -550,6 +550,7 @@ declare module 'vue' {
     WorkbenchBuyButton: typeof import('./components/workbench/BuyButton.vue')['default']
     WorkbenchMelt: typeof import('./components/workbench/Melt.vue')['default']
     WorkbenchOutcome: typeof import('./components/workbench/Outcome.vue')['default']
+    WorkbenchProgress: typeof import('./components/workbench/Progress.vue')['default']
     ZoneButtonVillage: typeof import('./components/zone/ButtonVillage.vue')['default']
     ZoneButtonWild: typeof import('./components/zone/ButtonWild.vue')['default']
     ZoneFavoriteLeaveModal: typeof import('./components/zone/FavoriteLeaveModal.vue')['default']
