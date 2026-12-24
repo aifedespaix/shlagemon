@@ -5,6 +5,7 @@ fr:
   kingUsed: Déjà bue
   drunk: bue
   forbidden: Interdit ici
+  waitCapture: Après la capture
   cooling: Ton bras recharge
   active: Déjà en place
   recipe: 'À l’Établi : 3 potions hyper'
@@ -39,6 +40,7 @@ en:
   kingUsed: Already drunk
   drunk: gone
   forbidden: Not allowed here
+  waitCapture: After the catch
   cooling: Your arm is resting
   active: Already in place
   recipe: 'At the Workbench: 3 hyper potions'

@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { balls, hyperShlageball, masterShlageball } from '~/data/items/shlageball'
 import carapouffe from '~/data/shlagemons/carapouffe'
+import { useThrowStore } from '~/stores/throwables'
 import { getTotalCaptureChance, isBallTooWeak, masterTotalChance, rollCapture } from './capture'
 import { createDexShlagemon } from './dexFactory'
 
@@ -44,18 +45,22 @@ describe('master Shlagéball au-dessus du niveau 150', () => {
   })
 })
 
-describe('garantie anti-malchance de la Master', () => {
+describe('master sans capture assurée', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => vi.restoreAllMocks())
 
-  it('le 10e lancer sur le même ennemi réussit, sans ceinture', () => {
+  it('reste aléatoire même après beaucoup d\'échecs sur le même ennemi', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.999)
     const enemy = foe(187, 184)
-    for (let i = 0; i < 9; i++)
+    for (let i = 0; i < 30; i++)
       expect(rollCapture(enemy, masterShlageball)).toBe(false)
-    expect(getTotalCaptureChance(enemy, masterShlageball)).toBe(100)
-    expect(rollCapture(enemy, masterShlageball)).toBe(true)
-    // La capture remet le compteur à zéro.
     expect(getTotalCaptureChance(enemy, masterShlageball)).toBeLessThan(20)
+  })
+
+  it('le filet augmente aussi la chance de la Master', () => {
+    const enemy = foe(200, 200)
+    useThrowStore().netted = enemy.id
+    expect(getTotalCaptureChance(enemy, masterShlageball)).toBeCloseTo(12, 4)
+    expect(getTotalCaptureChance(enemy, masterShlageball, false)).toBeCloseTo(10, 4)
   })
 })

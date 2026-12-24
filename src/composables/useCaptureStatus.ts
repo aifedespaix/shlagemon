@@ -38,6 +38,13 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
     return getTotalCaptureChance(enemy.value, ball.value)
   })
 
+  /** Points de chance apportés par le filet (null sans filet sur cet ennemi). */
+  const netGain = computed(() => {
+    if (!enemy.value || !ball.value || useThrowStore().netted !== enemy.value.id)
+      return null
+    return Math.round(chance.value) - Math.round(getTotalCaptureChance(enemy.value, ball.value, false))
+  })
+
   /** Niveau du Shlagémon au-dessus du plafond permis par les badges. */
   const needsBadge = computed(() => !!enemy.value && enemy.value.lvl > player.captureLevelCap)
 
@@ -95,6 +102,7 @@ export function useCaptureStatus(enemy: Ref<DexShlagemon | null>, enemyHp: Ref<n
     ball,
     ballCount,
     chance,
+    netGain,
     needsBadge,
     tooWeak,
     neededBall,

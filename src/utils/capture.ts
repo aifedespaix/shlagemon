@@ -33,8 +33,7 @@ export function getCaptureChance(enemy: DexShlagemon, ball: Ball): number {
     return 0
   const rarityMod = rarityModifier(enemy.rarity)
   const levelPenalty = levelDifficultyMultiplier(enemy.lvl)
-  // Filet à cons : ne tient que sur l'ennemi qui l'a pris.
-  const captureMod = captureBonusMultiplier() * useThrowStore().captureFactor(enemy.id)
+  const captureMod = captureBonusMultiplier()
   const chance = Math.min(
     100,
     hpChance * levelBonus * rarityMod * captureMod * levelPenalty,
@@ -49,8 +48,6 @@ function masterShlagChance(enemy: DexShlagemon): number {
   const dev = useDeveloperStore()
   if (enemy.lvl > BALL_TIER_3_MAX_LEVEL) {
     const resistance = useResistanceStore()
-    if (resistance.masterGuaranteed(enemy.id))
-      return 100
     const total = masterTotalChance(enemy, resistance.activeBeltBonus + resistance.tenacityFor(enemy.id))
     return perAttemptFromTotal(total)
   }
@@ -94,11 +91,20 @@ export function masterTotalChance(enemy: DexShlagemon, beltPoints = 0): number {
 /**
  * Chance totale de capture (0 à 100) affichée au joueur : celle d'une balle lancée,
  * toutes secousses comprises. Équivaut aux {@link CAPTURE_ATTEMPTS} tentatives
- * indépendantes de `getCaptureChance`.
+ * indépendantes de `getCaptureChance`, puis du Filet à cons : il multiplie la
+ * chance affichée, quelle que soit la balle (Master comprise).
+ *
+ * @param enemy - Cible.
+ * @param ball - Balle lancée.
+ * @param withNet - Faux pour connaître la chance sans le filet.
  */
-export function getTotalCaptureChance(enemy: DexShlagemon, ball: Ball): number {
+export function getTotalCaptureChance(enemy: DexShlagemon, ball: Ball, withNet = true): number {
   const perAttempt = Math.min(1, Math.max(0, getCaptureChance(enemy, ball) / 100))
-  return (1 - (1 - perAttempt) ** CAPTURE_ATTEMPTS) * 100
+  const total = (1 - (1 - perAttempt) ** CAPTURE_ATTEMPTS) * 100
+  // Le filet ne tient que sur l'ennemi qui l'a pris.
+  return withNet
+    ? Math.min(100, total * useThrowStore().captureFactor(enemy.id))
+    : total
 }
 
 /** Tire une seule fois le résultat d'un lancer : les secousses ne sont plus qu'un effet visuel. */
