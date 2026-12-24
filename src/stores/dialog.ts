@@ -88,6 +88,15 @@ export const useDialogStore = defineStore('dialog', () => {
   const multiExp = useMultiExpStore()
 
   const done = ref<DialogDone>({})
+  /**
+   * L'inventaire mobile a été ouvert : retenu, car le dialogue d'explication
+   * referme le volet (voir stores/layout.ts) et ne doit pas disparaître avec lui.
+   */
+  const inventoryOpened = ref(false)
+  watch(() => mobile.current, (tab) => {
+    if (tab === 'inventory')
+      inventoryOpened.value = true
+  }, { immediate: true, flush: 'sync' })
   const dialogs: Array<DialogItem | DialogItem<WearableItemDialogProps>> = [
     {
       id: 'starter',
@@ -97,7 +106,7 @@ export const useDialogStore = defineStore('dialog', () => {
     {
       id: 'inventoryIntro',
       component: markRaw(InventoryIntroDialog),
-      condition: () => ui.isMobile && mobile.current === 'inventory',
+      condition: () => ui.isMobile && inventoryOpened.value,
     },
     {
       id: 'rarityIntro',
@@ -366,6 +375,7 @@ export const useDialogStore = defineStore('dialog', () => {
 
   function reset() {
     done.value = {}
+    inventoryOpened.value = false
   }
 
   return {
