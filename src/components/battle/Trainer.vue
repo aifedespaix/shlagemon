@@ -250,6 +250,22 @@ function createEnemy(): DexShlagemon | null {
 /** Soin de niveau déjà rendu sur ce combat de dresseur (plafonné, voir utils/levelUpHeal). */
 const levelHealBudget = { usedPercent: 0 }
 
+/**
+ * Les dresseurs ont aussi des objets, avec modération : les rois en ont
+ * toujours un, les autres parfois, et jamais avant le niveau 20.
+ */
+const FOE_ITEM_FROM = 20
+const FOE_ITEM_CHANCE = 0.3
+const FOE_ITEMS = ['grenade', 'lid', 'kebab'] as const
+const foeItem = ref<typeof FOE_ITEMS[number] | null>(null)
+function rollFoeItem() {
+  const armed = Math.max(0, ...roster.value.map(m => m.lvl)) >= FOE_ITEM_FROM
+    && (isZoneKing.value || isAmbush.value || Math.random() < FOE_ITEM_CHANCE)
+  foeItem.value = armed
+    ? FOE_ITEMS[Math.floor(Math.random() * FOE_ITEMS.length)]
+    : null
+}
+
 /** XP du Shlagémon vaincu : actif + Multi-XP, soin partiel au niveau gagné. */
 async function rewardXp(defeated: DexShlagemon) {
   const active = dex.activeShlagemon
@@ -278,6 +294,7 @@ function startFight() {
     dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
   kingPotion.reset()
   useThrowStore().clearEffects()
+  rollFoeItem()
   result.value = 'none'
   stage.value = 'battle'
   enemy.value = createEnemy()
@@ -511,8 +528,10 @@ onUnmounted(() => {
         capture-lock="trainer"
         :items="isZoneKing || isAmbush ? 'king' : 'trainer'"
         :trainer="trainer?.character"
+        :foe-item="foeItem"
         :trainer-corrupted="isAmbush"
         :last-enemy="enemyIndex >= roster.length - 1"
+        @foe-item-used="foeItem = null"
         @end="onEnd"
       >
         <template #header>

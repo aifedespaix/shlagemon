@@ -1,6 +1,6 @@
 import type { LootContext, LootEntry, LootRarity } from '~/type/lootbox'
 import { allItems } from '~/data/items'
-import { anomalyMasterBalls, consumableQtyByFloor, consumableQtyByRarity, consumableSlots, consumableWeightByRarity, currencies, treasures } from '~/data/lootbox/pools'
+import { anomalyMasterBalls, consumableQtyByFloor, consumableQtyByRarity, consumableSlots, consumableWeightByRarity, craftedTreasures, currencies, treasures } from '~/data/lootbox/pools'
 import { scaledRange } from '~/utils/lootEconomy'
 import { lootFamilies } from '~/utils/lootFloor'
 
@@ -57,7 +57,14 @@ export function buildLootPool(rarity: LootRarity, ctx: LootContext, exclude: Rea
     })
   }
 
-  for (const slot of treasures[rarity]) {
+  const crafted = craftedTreasures[rarity].map(slot => ({
+    ...slot,
+    ids: slot.ids.filter(id => ctx.crafted?.has(id)),
+  }))
+  for (const slot of [
+    ...treasures[rarity],
+    ...crafted,
+  ]) {
     // En anomalie, la Master a déjà son entrée (plus généreuse) ci-dessus.
     const ids = slot.ids.filter(id => !(ctx.anomaly && id === 'master-shlag') && !(isUniqueItem(id) && (ctx.owned.has(id) || exclude.has(id))))
     if (ids.length) {

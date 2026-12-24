@@ -49,6 +49,8 @@ export interface LootContext {
   readonly shlagpurPerMinute: number
   /** Objets uniques déjà possédés ou portés : jamais redonnés. */
   readonly owned: ReadonlySet<string>
+  /** Objets sortis au moins une fois de l'Établi : eux seuls peuvent retomber en boîte. */
+  readonly crafted?: ReadonlySet<string>
   /** Anomalie ouverte : les boîtes donnent davantage de Master Shlagéballs. */
   readonly anomaly?: boolean
 }

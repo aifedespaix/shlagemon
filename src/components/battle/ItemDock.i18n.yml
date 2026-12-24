@@ -10,13 +10,13 @@ fr:
   recipe: 'À l’Établi : 3 potions hyper'
   seconds: '{n} s'
   value:
-    grenade: '−{n} %'
+    grenade: '−{n}'
     net: +20 %
-    diploma: XP ×3
-    lid: 2 coups
+    diploma: XP ×2
+    lid: −50 %
     kebab: 1 PV
   effect:
-    grenade: Sur ses PV
+    grenade: Tir de feu
     net: Pour le capturer
     diploma: S’il tombe
     lid: Te protège
@@ -44,13 +44,13 @@ en:
   recipe: 'At the Workbench: 3 hyper potions'
   seconds: '{n}s'
   value:
-    grenade: '−{n}%'
+    grenade: '−{n}'
     net: +20%
-    diploma: XP ×3
-    lid: 2 hits
+    diploma: XP ×2
+    lid: −50%
     kebab: 1 HP
   effect:
-    grenade: On its HP
+    grenade: Fire blast
     net: To catch it
     diploma: If it falls
     lid: Guards you

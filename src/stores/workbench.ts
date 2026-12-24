@@ -78,6 +78,7 @@ export const useWorkbenchStore = defineStore('workbench', () => {
       return { kind: 'empty' }
     inventory.remove(id, FUSION_SIZE * times)
     inventory.add(item, THROW_BATCH * times)
+    made.value = { ...made.value, [item]: true }
     notifyAchievement({ type: 'tally', key: 'forge', n: times })
     return { kind: 'forged', item, qty: THROW_BATCH * times }
   }

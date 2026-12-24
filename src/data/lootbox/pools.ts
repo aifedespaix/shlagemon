@@ -113,6 +113,27 @@ export const treasures: Record<LootRarity, readonly TreasureSlot[]> = {
 }
 
 /**
+ * Productions de l'Établi : une boîte ne les donne qu'à qui les a déjà
+ * fabriquées une fois. Lancers et cocktails en rare, matos en épique, les
+ * pièces les plus fortes en légendaire.
+ */
+export const craftedTreasures: Record<LootRarity, readonly TreasureSlot[]> = {
+  0: [],
+  1: [
+    treasure(1.2, [1, 2], 'throw-grenade', 'throw-net', 'throw-diploma', 'throw-lid', 'throw-kebab'),
+    treasure(0.6, [1, 1], 'cocktail-jaja', 'cocktail-grog', 'cocktail-diabolo', 'cocktail-peche'),
+  ],
+  2: [
+    treasure(0.8, [1, 1], 'nail-bat', 'bin-lid', 'pastis-drip', 'merdant-satchel'),
+    treasure(0.6, [1, 1], 'cocktail-cuvee', 'cocktail-elixir'),
+  ],
+  3: [
+    treasure(0.8, [1, 1], 'cofounder-bat', 'armored-lid', 'premium-drip', 'rolling-schoolbag'),
+    treasure(0.4, [1, 1], 'turtleneck', 'first-drop'),
+  ],
+}
+
+/**
  * Master Shlagéballs ajoutées aux boîtes une fois l'anomalie ouverte : c'est
  * la seule balle qui capture au-delà du niveau 150, donc la ressource qui
  * manque le plus. Elles remplacent l'unique Master du palier légendaire

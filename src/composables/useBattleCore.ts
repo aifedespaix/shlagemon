@@ -144,6 +144,36 @@ export function useBattleCore(options: BattleCoreOptions) {
     return checkEnd()
   }
 
+  /** Ce que ferait une grenade maintenant, lancée par le joueur ou par le dresseur. */
+  function grenadeAmount(byPlayer: boolean): number {
+    const foe = enemy.value
+    const mine = dex.activeShlagemon
+    if (!foe || !mine)
+      return 0
+    return battle.grenadeDamage(
+      byPlayer ? mine : foe,
+      byPlayer ? foe : mine,
+      byPlayer,
+      autoModifiers(foe).damageMultiplier,
+    )
+  }
+
+  /** La grenade du dresseur explose sur ton Shlagémon (Couvercle et Kebab comptent). */
+  function foeGrenade(): number {
+    const mine = dex.activeShlagemon
+    if (!battleActive.value || !mine)
+      return 0
+    // Jamais plus de la moitié de tes PV d'un coup.
+    const raw = Math.min(grenadeAmount(false), Math.ceil(dex.maxHp(mine) / 2))
+    const damage = Math.min(mine.hpCurrent, useThrowStore().absorb(raw, mine.hpCurrent))
+    mine.hpCurrent -= damage
+    playerHp.value = mine.hpCurrent
+    flashPlayer.value = true
+    hideFlashPlayer()
+    checkEnd()
+    return damage
+  }
+
   /** Applique à l'affichage un changement de PV ennemi venu d'ailleurs (potion du roi). */
   function syncEnemyHp() {
     if (!enemy.value)
@@ -243,6 +273,8 @@ export function useBattleCore(options: BattleCoreOptions) {
     stopBattle,
     attack,
     syncEnemyHp,
+    grenadeAmount,
+    foeGrenade,
     tick,
     checkEnd,
   }
