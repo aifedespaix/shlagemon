@@ -38,7 +38,7 @@ const shown = computed(() => state.value.series.steps
       :key="s.id"
       :quest="s.id"
       :label="quests.seriesText(id, s.n, 'title')"
-      :hint="quests.seriesText(id, s.n, 'hint')"
+      :hint="quests.seriesHint(id, s.n)"
       :done="!!quests.store.done[s.id]"
       :current="s.n === state.count + 1"
       :reward="quests.rewardOf(s.id)"

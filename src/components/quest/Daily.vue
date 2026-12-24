@@ -13,7 +13,7 @@ function label(q: DailyQuest) {
   const type = q.param && (q.key === 'type' || q.key === 'hatch')
     ? t(shlagemonTypes[q.param as keyof typeof shlagemonTypes].name)
     : ''
-  const name = q.key === 'zone'
+  const name = q.key === 'zone' || q.key === 'rematch'
     ? quests.zoneName(q.param)
     : undefined
   return t(`${k}.quest.${q.key === 'hatch' && q.param
@@ -60,7 +60,7 @@ const rows = computed(() => (daily.value?.quests ?? []).map((q, index) => ({
             </div>
           </div>
           <span v-if="row.done" class="i-carbon-checkmark-filled flex-none text-lg text-emerald-600" :aria-label="t('components.quest.Panel.done')" />
-          <QuestGoButton v-else-if="row.target" :target="row.target" />
+          <QuestGoButton v-else-if="row.target" :target="row.target" :king="row.key === 'rematch'" />
           <button
             v-if="!row.done && !daily.rerolled"
             type="button"

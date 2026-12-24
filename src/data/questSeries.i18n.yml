@@ -19,7 +19,7 @@ fr:
       '4':
         title: Appeau à Morveux 4/6
         line: '« Renverse un roi. Uniquement parce que ce n''est pas le bon. »'
-        hint: Battre un roi ou une reine.
+        hint: Battre un roi ou une reine (les revanches comptent).
       '5':
         title: Appeau à Morveux 5/6
         line: '« Démine. Ils en ont mis partout. Qui, « ils » ? Voilà bien une question suspecte. »'
@@ -175,7 +175,7 @@ fr:
       '43':
         title: Appeau à Cassos 1/6
         line: '« Dix rois. Je ne suis contre la monarchie que tant qu''on ne me la propose pas. »'
-        hint: 10 victoires contre des rois ou des reines.
+        hint: '10 victoires contre des rois ou des reines, revanches comprises.'
       '44':
         title: Appeau à Cassos 2/6
         line: '« Un défi. Un vrai, pas un débat : dans les débats, je coupe le micro. »'
@@ -239,7 +239,7 @@ fr:
       '59':
         title: Appeau à Fin du Monde 5/6
         line: '« Vingt couronnes. Il en restera une pour moi. C''est un fait. »'
-        hint: 20 victoires contre des rois ou des reines.
+        hint: '20 victoires contre des rois ou des reines, revanches comprises.'
       '60':
         title: Appeau à Fin du Monde 6/6
         line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -750,7 +750,7 @@ en:
       '4':
         title: Snotty Brat Call 4/6
         line: '"Topple a king. Only because he is the wrong one."'
-        hint: Beat a king or queen.
+        hint: Beat a king or queen (rematches count).
       '5':
         title: Snotty Brat Call 5/6
         line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
@@ -906,7 +906,7 @@ en:
       '43':
         title: Trailer Park Call 1/6
         line: '"Ten kings. I only oppose monarchy until someone offers it to me."'
-        hint: Beat kings or queens 10 times.
+        hint: 'Beat kings or queens 10 times, rematches included.'
       '44':
         title: Trailer Park Call 2/6
         line: '"A challenge. A real one, not a debate: in debates I cut the mic."'
@@ -970,7 +970,7 @@ en:
       '59':
         title: End of the World Call 5/6
         line: '"Twenty crowns. One will be left for me. That is a fact."'
-        hint: Beat kings or queens 20 times.
+        hint: 'Beat kings or queens 20 times, rematches included.'
       '60':
         title: End of the World Call 6/6
         line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'

@@ -17,6 +17,7 @@ declare global {
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const CLUB_REGULARS: typeof import('./composables/useClubCrowd').CLUB_REGULARS
   const COLS: typeof import('./composables/useConnectFour').COLS
+  const CRAFT_HITS: typeof import('./composables/useCraftWork').CRAFT_HITS
   const DEFAULT_HEADER_FAVORITES: typeof import('./stores/headerStats').DEFAULT_HEADER_FAVORITES
   const DIPLOMA_FACTOR: typeof import('./stores/throwables').DIPLOMA_FACTOR
   const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
@@ -28,6 +29,7 @@ declare global {
   const GRENADE_SHARE: typeof import('./stores/throwables').GRENADE_SHARE
   const HEADER_STAT_IDS: typeof import('./stores/headerStats').HEADER_STAT_IDS
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const KING_REMATCH_MAX: typeof import('./stores/zoneProgress').KING_REMATCH_MAX
   const LID_FACTOR: typeof import('./stores/throwables').LID_FACTOR
   const LID_HITS: typeof import('./stores/throwables').LID_HITS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
@@ -283,6 +285,7 @@ declare global {
   const useCouchStore: typeof import('./stores/couch').useCouchStore
   const useCountdown: typeof import('@vueuse/core').useCountdown
   const useCounter: typeof import('@vueuse/core').useCounter
+  const useCraftWork: typeof import('./composables/useCraftWork').useCraftWork
   const useCroaModal: typeof import('./composables/useCroaModal').useCroaModal
   const useCssModule: typeof import('vue').useCssModule
   const useCssSupports: typeof import('@vueuse/core').useCssSupports
@@ -859,6 +862,7 @@ declare module 'vue' {
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly CLUB_REGULARS: UnwrapRef<typeof import('./composables/useClubCrowd')['CLUB_REGULARS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
+    readonly CRAFT_HITS: UnwrapRef<typeof import('./composables/useCraftWork')['CRAFT_HITS']>
     readonly DEFAULT_HEADER_FAVORITES: UnwrapRef<typeof import('./stores/headerStats')['DEFAULT_HEADER_FAVORITES']>
     readonly DIPLOMA_FACTOR: UnwrapRef<typeof import('./stores/throwables')['DIPLOMA_FACTOR']>
     readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
@@ -868,6 +872,7 @@ declare module 'vue' {
     readonly GRENADE_HITS: UnwrapRef<typeof import('./stores/throwables')['GRENADE_HITS']>
     readonly HEADER_STAT_IDS: UnwrapRef<typeof import('./stores/headerStats')['HEADER_STAT_IDS']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly KING_REMATCH_MAX: UnwrapRef<typeof import('./stores/zoneProgress')['KING_REMATCH_MAX']>
     readonly LID_FACTOR: UnwrapRef<typeof import('./stores/throwables')['LID_FACTOR']>
     readonly LID_HITS: UnwrapRef<typeof import('./stores/throwables')['LID_HITS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
@@ -1123,6 +1128,7 @@ declare module 'vue' {
     readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
     readonly useCountdown: UnwrapRef<typeof import('@vueuse/core')['useCountdown']>
     readonly useCounter: UnwrapRef<typeof import('@vueuse/core')['useCounter']>
+    readonly useCraftWork: UnwrapRef<typeof import('./composables/useCraftWork')['useCraftWork']>
     readonly useCroaModal: UnwrapRef<typeof import('./composables/useCroaModal')['useCroaModal']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssSupports: UnwrapRef<typeof import('@vueuse/core')['useCssSupports']>

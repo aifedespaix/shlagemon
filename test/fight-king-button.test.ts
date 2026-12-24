@@ -58,12 +58,14 @@ describe('fightKingButton', () => {
     expect(useMainPanelStore().current).toBe('trainerBattle')
   })
 
-  it('becomes a non-interactive crown once defeated', async () => {
+  it('offers a rematch once the king is defeated', async () => {
     const { wrapper, progress } = setup(zoneId)
     progress.defeatKing(zoneId)
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('button').exists()).toBe(false)
-    expect(wrapper.find('[role="img"]').exists()).toBe(true)
+    const btn = wrapper.find('button.king-tab')
+    expect(btn.exists()).toBe(true)
+    await btn.trigger('click')
+    expect(useMainPanelStore().current).toBe('trainerBattle')
   })
 
   it('renders nothing when the zone has no king', () => {

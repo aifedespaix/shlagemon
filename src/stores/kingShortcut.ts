@@ -29,10 +29,13 @@ export const useKingShortcutStore = defineStore('kingShortcut', () => {
     || travel.active,
   )
 
+  /** Le joueur vient pour une revanche : un roi déjà vaincu reçoit quand même. */
+  let again = false
+
   function openKing() {
     const id = pendingKingZone.value
     pendingKingZone.value = null
-    if (!id || zone.currentId !== id || !progress.canFightKing(id) || progress.isKingDefeated(id))
+    if (!id || zone.currentId !== id || !progress.canFightKing(id) || (progress.isKingDefeated(id) && !again))
       return
     const king = zone.getKing(id)
     if (!king)
@@ -50,7 +53,7 @@ export const useKingShortcutStore = defineStore('kingShortcut', () => {
    * Goes to a wild zone. With `king`, opens the king's dialog on arrival when
    * the king can be fought.
    */
-  function goTo(wildId: string, options: { king?: boolean } = {}): boolean {
+  function goTo(wildId: string, options: { king?: boolean, rematch?: boolean } = {}): boolean {
     if (blocked.value)
       return false
     const from = zone.currentId
@@ -58,6 +61,7 @@ export const useKingShortcutStore = defineStore('kingShortcut', () => {
       zone.setZone(wildId)
     if (zone.currentId !== wildId)
       return false
+    again = !!options.rematch
     pendingKingZone.value = options.king
       ? wildId as SavageZoneId
       : null

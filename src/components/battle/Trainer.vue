@@ -6,6 +6,7 @@ import { tierceTicket } from '~/data/items/wearables/tierceTicket'
 import { toast } from '~/modules/toast'
 import { useKingPotionStore } from '~/stores/kingPotion'
 import { useWildLevelStore } from '~/stores/wildLevel'
+import { KING_REMATCH_MAX } from '~/stores/zoneProgress'
 import { AMBUSH_FIRST_BOX_TIER, ambushShlagpur, createAmbushRoster } from '~/utils/ambush'
 import { shlagpurForTrainer } from '~/utils/anomalyReward'
 import { duoMinPartnerLevel, isDuoRequired } from '~/utils/duo'
@@ -51,6 +52,14 @@ const kingLabel = computed(() =>
     : t('components.battle.Trainer.king'),
 )
 
+/**
+ * Revanche contre un roi déjà vaincu : on se bat pour l'XP et les quêtes, sans
+ * butin. Relevé à l'arrivée du dresseur, avant que la victoire ne s'enregistre.
+ */
+const rematch = ref(false)
+/** Rang de cette revanche, et s'il reste du butin à ce rang (une fois chacun). */
+const rematchRank = ref(0)
+const rematchPays = ref(false)
 const stage = ref<'before' | 'battle' | 'after'>('before')
 // « Y aller » d'une quête confirme en plein combat, et attend la fin de l'écran de victoire.
 const questUi = useQuestDetailStore()
@@ -150,13 +159,15 @@ const afterDialogTree = computed<DialogNode[]>(() => {
         id: 'reward',
         text: isAmbush.value
           ? t('components.battle.Trainer.ambushReward', { n: ambushPur.value })
-          : t('components.battle.Trainer.reward', {
-            amount: fmt(trainer.value.reward),
-          }) + (trainerPur.value > 0
-            ? ` ${t('components.battle.Trainer.trainerPur', {
-              n: formatCompact(trainerPur.value),
-            })}`
-            : ''),
+          : rematch.value && !rematchPays.value
+            ? t('components.battle.Trainer.rematchReward')
+            : t('components.battle.Trainer.reward', {
+              amount: fmt(trainer.value.reward),
+            }) + (trainerPur.value > 0
+              ? ` ${t('components.battle.Trainer.trainerPur', {
+                n: formatCompact(trainerPur.value),
+              })}`
+              : ''),
         responses: wonBoxes.value.length
           ? [
               {
@@ -223,6 +234,12 @@ const roster = ref<DexShlagemon[]>([])
 
 function rollRoster() {
   const t = trainer.value
+  rematch.value = Boolean(isZoneKing.value) && progress.isKingDefeated(zone.current.id)
+  const won = progress.getRematches(zone.current.id)
+  rematchRank.value = rematch.value
+    ? Math.min(KING_REMATCH_MAX, won + 1)
+    : 0
+  rematchPays.value = rematch.value && won < KING_REMATCH_MAX
   roster.value = t?.ambush
     ? createAmbushRoster(t, dex.highestLevel)
     : t
@@ -234,6 +251,7 @@ function rollRoster() {
           isKing: Boolean(isZoneKing.value),
           playerLevel: dex.highestLevel,
           anomalyActive: anomaly.active,
+          rematch: rematchRank.value,
         })
       : []
 }
@@ -362,13 +380,13 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
       }
       else if (trainer.value) {
         progress.defeatKing(zone.current.id)
-        if (anomaly.active) {
+        if (anomaly.active && !rematch.value) {
           const gain = shlagpurForTrainer(roster.value.length, Boolean(isZoneKing.value), resistance.shlagpurPct)
           trainerPur.value = gain
           game.addShlagpur(gain)
         }
       }
-      if (isZoneKing.value && zone.current.type === 'sauvage')
+      if (isZoneKing.value && !rematch.value && zone.current.type === 'sauvage')
         wonBoxes.value = lootBox.grantKing(zone.current.id, zone.current.maxLevel)
       if (!isZoneKing.value)
         useStatsStore().recordTrainer()
@@ -392,7 +410,7 @@ async function onEnd(type: 'capture' | 'win' | 'lose' | 'draw') {
       useAppeauStore().noteAmbush(false)
     }
     else {
-      if (isZoneKing.value)
+      if (isZoneKing.value && !rematch.value)
         battleStats.addKingLoss()
       else
         battleStats.addLoss()
@@ -434,9 +452,14 @@ function finish(openBoxes = false) {
   const boxIds = wonBoxes.value.map(b => b.id)
   if (result.value === 'win') {
     useQuestsStore().trackDaily({ kind: 'trainer' })
-    if (trainer.value?.reward)
+    if (trainer.value?.reward && (!rematch.value || rematchPays.value))
       payTrainer(trainer.value.reward)
-    if (trainer.value?.id.startsWith('king-')) {
+    if (rematch.value) {
+      progress.winRematch(zone.current.id)
+      notifyAchievement({ type: 'tally', key: 'kingrematch' })
+      useQuestsStore().trackDaily({ kind: 'rematch', zone: zone.current.id })
+    }
+    else if (trainer.value?.id.startsWith('king-')) {
       progress.defeatKing(zone.current.id)
       notifyAchievement({ type: 'king-defeated' })
     }
@@ -508,7 +531,7 @@ onUnmounted(() => {
     <div v-if="stage === 'before'" class="h-full flex flex-col items-center gap-2 text-center">
       <template v-if="isZoneKing">
         <div class="font-bold first-letter:uppercase">
-          {{ t('components.battle.Trainer.zoneKingChallenge', { label: kingLabel }) }}
+          {{ t(rematch ? 'components.battle.Trainer.rematchChallenge' : 'components.battle.Trainer.zoneKingChallenge', { label: kingLabel, n: rematchRank }) }}
         </div>
         <BattleKingScouting class="max-w-xl" :team="roster" :trainer-name="trainer.character.name" />
       </template>

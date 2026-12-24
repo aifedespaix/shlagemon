@@ -58,6 +58,7 @@ fr:
     quest:
       type: Vaincre {n} Shlagémons de type {type}
       zone: 'Gagner {n} combats : {zone}'
+      rematch: 'Revanche : battre le roi ou la reine ({zone})'
       trainer: Battre {n} dresseurs
       capture: Capturer {n} Shlagémons
       arena: Gagner un combat d'arène (badge ou Défi)
@@ -129,6 +130,7 @@ en:
     quest:
       type: Beat {n} {type}-type Shlagémon
       zone: 'Win {n} fights: {zone}'
+      rematch: 'Rematch: beat the king or queen ({zone})'
       trainer: Beat {n} trainers
       capture: Catch {n} Shlagémon
       arena: Win an arena fight (badge or Challenge)

@@ -2,11 +2,15 @@ import { defineStore } from 'pinia'
 
 /** Wins needed in a wild zone before its king accepts a fight. */
 export const FIGHTS_BEFORE_KING = 10
+/** Au-delà, un roi ne monte plus : ni en force, ni en butin. */
+export const KING_REMATCH_MAX = 5
 
 export const useZoneProgressStore = defineStore('zoneProgress', () => {
   const wins = ref<Record<string, number>>({})
   const fightsBeforeKing = FIGHTS_BEFORE_KING
   const kingsDefeated = ref<Record<string, boolean>>({})
+  /** Revanches gagnées par zone, plafonnées à `KING_REMATCH_MAX`. */
+  const rematches = ref<Record<string, number>>({})
   const arenasCompleted = ref<Record<string, boolean>>({})
   /** Plus haut palier de Défi réussi par arène (0 = aucun, 3 = max). */
   const challengeCleared = ref<Record<string, number>>({})
@@ -31,6 +35,14 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
 
   function isKingDefeated(id: string) {
     return !!kingsDefeated.value[id]
+  }
+
+  function getRematches(id: string) {
+    return rematches.value[id] || 0
+  }
+
+  function winRematch(id: string) {
+    rematches.value[id] = Math.min(KING_REMATCH_MAX, getRematches(id) + 1)
   }
 
   function completeArena(id: string) {
@@ -78,6 +90,7 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
   function reset() {
     wins.value = {}
     kingsDefeated.value = {}
+    rematches.value = {}
     arenasCompleted.value = {}
     challengeCleared.value = {}
   }
@@ -85,6 +98,9 @@ export const useZoneProgressStore = defineStore('zoneProgress', () => {
   return {
     wins,
     kingsDefeated,
+    rematches,
+    getRematches,
+    winRematch,
     fightsBeforeKing,
     arenasCompleted,
     challengeCleared,

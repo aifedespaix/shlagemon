@@ -6,7 +6,7 @@
 export const DAILY_COUNT = 3
 
 export type DailyKey
-  = | 'type' | 'zone' | 'trainer' | 'capture'
+  = | 'type' | 'zone' | 'rematch' | 'trainer' | 'capture'
     | 'arena' | 'hatch' | 'rest'
     | 'villagegame' | 'pcgame' | 'blackjack'
     | 'expedition' | 'purs'
@@ -35,6 +35,8 @@ export interface DailyContext {
   /** Types présents dans les zones sauvages accessibles. */
   types: string[]
   zones: string[]
+  /** Zones accessibles dont le roi a déjà été vaincu. */
+  beaten?: string[]
   anomaly: boolean
   arena: boolean
   hatch: boolean
@@ -49,6 +51,7 @@ export interface DailyContext {
 
 export type DailySignal
   = | { kind: 'win', zone: string, types: string[] }
+    | { kind: 'rematch', zone: string }
     | { kind: 'hatch', type: string }
     | { kind: 'purs', n: number }
     | { kind: 'trainer' | 'capture' | 'arena' | 'rest' | 'villagegame' | 'pcgame' | 'blackjack' | 'expedition' }
@@ -77,6 +80,11 @@ export const dailyTemplates: Record<DailyKey, Template> = {
     family: 'combat',
     goal: fixed(15),
     params: c => c.zones,
+  },
+  rematch: {
+    family: 'combat',
+    goal: fixed(1),
+    params: c => c.beaten ?? [],
   },
   trainer: {
     family: 'combat',
@@ -197,6 +205,8 @@ function gain(quest: DailyQuest, signal: DailySignal): number {
   }
   if (signal.kind !== quest.key)
     return 0
+  if (signal.kind === 'rematch')
+    return Number(quest.param === signal.zone)
   if (signal.kind === 'hatch')
     return Number(!quest.param || quest.param === signal.type)
   return signal.kind === 'purs'
