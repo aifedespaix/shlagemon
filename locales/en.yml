@@ -6463,6 +6463,8 @@ components:
       worn: 'worn: take it off first'
       empty: Nothing to melt. Come back with {n} identical potions.
       throwables: 'Three hypers: {n} items to throw in a fight'
+      have: You have {n}
+      cost: costs {need} of your {n}
     Modal:
       title: The Workbench
       open: The Workbench

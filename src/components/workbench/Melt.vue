@@ -14,7 +14,7 @@ const game = useGameStore()
 
 const byId = Object.fromEntries((allItems as readonly Item[]).map(i => [i.id, i]))
 
-/** Les potions en stock qui ont un palier au-dessus, les fondables d'abord. */
+/** Les potions en stock qui ont un palier au-dessus, toujours dans le même ordre. */
 const potions = computed(() => craftablePotions
   .flatMap((id) => {
     const fusion = fusionOf(id)
@@ -28,8 +28,7 @@ const potions = computed(() => craftablePotions
           },
         ]
       : []
-  })
-  .sort((a, b) => Number(b.stock >= FUSION_SIZE) - Number(a.stock >= FUSION_SIZE)))
+  }))
 
 /** Les potions hyper en stock : trois font des objets à lancer. */
 const forges = computed(() => craftablePotions
@@ -46,8 +45,10 @@ const forges = computed(() => craftablePotions
           },
         ]
       : []
-  })
-  .sort((a, b) => b.times - a.times))
+  }))
+
+/** Ce qu'on a déjà du résultat : sans lui, un gain ne se voit pas. */
+const have = (id: string) => inventory.items[id as keyof typeof inventory.items] ?? 0
 
 /** Les anneaux possédés (au sac ou portés) qu'on peut encore monter. */
 const rings = computed(() => upgrades
@@ -70,10 +71,11 @@ const rings = computed(() => upgrades
           <span :class="[byId[row.to].icon, byId[row.to].iconClass]" class="shrink-0 text-3xl" aria-hidden="true" />
           <span class="min-w-0 flex flex-1 flex-col">
             <b class="text-xs leading-tight">{{ t(byId[row.to].name) }}</b>
+            <span class="text-xs font-bold tabular-nums" :data-have="row.to">{{ t('components.workbench.Melt.have', { n: have(row.to) }) }}</span>
             <span class="flex flex-wrap items-center gap-x-2 text-xs text-gray-600 dark:text-gray-400">
               <span class="flex items-center gap-1 tabular-nums" :class="row.stock < FUSION_SIZE ? 'text-amber-700 dark:text-amber-400' : ''">
                 <span v-tooltip="t(byId[row.from].name)" :class="[byId[row.from].icon, byId[row.from].iconClass]" :aria-label="t(byId[row.from].name)" />
-                {{ row.stock >= FUSION_SIZE ? `×${row.stock}` : `${row.stock} / ${FUSION_SIZE}` }}
+                {{ t('components.workbench.Melt.cost', { need: FUSION_SIZE, n: row.stock }) }}
               </span>
               <UiCurrencyAmount :amount="row.fee" currency="shlagidolar" />
               <span v-if="row.stock >= FUSION_SIZE && game.shlagidolar < row.fee" class="text-amber-700 dark:text-amber-400">{{ t('components.workbench.Melt.tooPoor') }}</span>
@@ -104,10 +106,11 @@ const rings = computed(() => upgrades
           <span :class="byId[row.to].icon" class="shrink-0 text-3xl" aria-hidden="true" />
           <span class="min-w-0 flex flex-1 flex-col">
             <b class="text-xs leading-tight">{{ t(byId[row.to].name) }}</b>
+            <span class="text-xs font-bold tabular-nums" :data-have="row.to">{{ t('components.workbench.Melt.have', { n: have(row.to) }) }}</span>
             <span class="text-xs text-gray-600 dark:text-gray-400">{{ t(byId[row.to].description) }}</span>
             <span class="flex items-center gap-1 text-xs tabular-nums" :class="row.times ? '' : 'text-amber-700 dark:text-amber-400'">
               <span v-tooltip="t(byId[row.from].name)" :class="[byId[row.from].icon, byId[row.from].iconClass]" :aria-label="t(byId[row.from].name)" />
-              {{ row.times ? `×${row.stock}` : `${row.stock} / ${FUSION_SIZE}` }}
+              {{ t('components.workbench.Melt.cost', { need: FUSION_SIZE, n: row.stock }) }}
             </span>
           </span>
           <UiButton size="sm" variant="tonal" :disabled="!row.times" :data-forge="row.from" @click="emit('done', workbench.forge(row.from))">

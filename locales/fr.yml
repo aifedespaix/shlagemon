@@ -6470,6 +6470,8 @@ components:
       worn: 'porté : retire-le d’abord'
       empty: Rien à fondre. Reviens avec {n} potions identiques.
       throwables: 'Trois hyper : {n} objets à lancer en combat'
+      have: Tu en as {n}
+      cost: coûte {need} sur tes {n}
     Modal:
       title: L’Établi
       open: L’Établi

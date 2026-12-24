@@ -106,6 +106,9 @@ function attempt(ingredients: readonly string[]) {
           <p class="font-bold">
             {{ known ? t(item.name) : t('components.panel.Workbench.riddle', { n: recipes.indexOf(recipe) + 1 }) }}
           </p>
+          <p v-if="known" class="mint text-xs font-bold tabular-nums">
+            {{ t('components.workbench.Melt.have', { n: inventory.items[recipe.result as keyof typeof inventory.items] ?? 0 }) }}
+          </p>
           <!-- Le verdict prend la place de l'énoncé : rien ne saute. -->
           <WorkbenchOutcome v-if="outcome" :outcome="outcome" class="mt-1 !mb-0 !px-2 !py-1 !text-xs" />
           <template v-else>
