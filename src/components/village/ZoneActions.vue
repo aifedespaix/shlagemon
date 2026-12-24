@@ -63,6 +63,9 @@ const hasCouch = computed(() =>
 const hasPalombiere = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.palombiere,
 )
+const hasNightclub = computed(() =>
+  zone.current.type === 'village' && !!zone.current.pois.nightclub,
+)
 const hasWorkbench = computed(() =>
   zone.current.type === 'village' && !!zone.current.pois.workbench,
 )
@@ -188,6 +191,12 @@ function openCouch() {
   if (arena.inBattle)
     return
   panel.showCouch()
+}
+
+function openNightclub() {
+  if (arena.inBattle)
+    return
+  panel.showNightclub()
 }
 
 function openWorkbench() {
@@ -334,6 +343,15 @@ function openLaboratory() {
         :hint="t('components.village.ZoneActions.palombiereHint')"
         :disabled="arena.inBattle"
         @click="openPalombiere"
+      />
+      <VillagePlaceCard
+        v-if="hasNightclub"
+        tone="pink"
+        icon="i-mdi:music"
+        :label="t('components.village.ZoneActions.nightclub')"
+        :hint="t('components.village.ZoneActions.nightclubHint')"
+        :disabled="arena.inBattle"
+        @click="openNightclub"
       />
       <VillagePlaceCard
         v-if="hasWorkbench"

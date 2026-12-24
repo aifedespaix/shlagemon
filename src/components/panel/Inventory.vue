@@ -14,6 +14,7 @@ import {
   slipItems,
   specialPotion,
 } from '~/data/items'
+import { isThrowable } from '~/data/items/throwables'
 import { toast } from '~/modules/toast'
 import { APPEAU_CASE_ID } from '~/stores/appeau'
 import { useKingPotionStore } from '~/stores/kingPotion'
@@ -31,6 +32,7 @@ const ballStore = useBallStore()
 const evoItemStore = useEvolutionItemStore()
 const wearableStore = useWearableItemStore()
 const kingPotion = useKingPotionStore()
+const throws = useThrowStore()
 const kingPotionIds = [fabulousPotion.id, mysteriousPotion.id, specialPotion.id]
 const odorElixirStore = useOdorElixirStore()
 const slipItemStore = useSlipItemStore()
@@ -336,6 +338,8 @@ function isActionDisabled(item: Item) {
     return ballStore.current === item.id
   if (kingPotionIds.includes(item.id))
     return kingPotion.current === item.id
+  if (isThrowable(item.id))
+    return throws.current === item.id
   return false
 }
 
@@ -349,8 +353,11 @@ function onUse(item: Item) {
       item: t(item.name),
     }), { category: 'money', level: 0, pop: true })
   }
-  else if (kingPotionIds.includes(item.id)) {
-    kingPotion.equip(item.id)
+  else if (kingPotionIds.includes(item.id) || isThrowable(item.id)) {
+    if (isThrowable(item.id))
+      throws.current = item.id
+    else
+      kingPotion.equip(item.id)
     usage.markUsed(item.id)
     toast(t('components.panel.Inventory.equip', {
       item: t(item.name),

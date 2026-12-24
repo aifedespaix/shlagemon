@@ -74,6 +74,13 @@ export const featureSeries: readonly FeatureSeries[] = [
     difficulties: [1, 2],
   },
   {
+    key: 'dance',
+    category: 'village',
+    icon: 'mdi:dance-ballroom',
+    thresholds: [1, 10, 50],
+    difficulties: [1, 2, 3],
+  },
+  {
     key: 'rest',
     category: 'village',
     icon: 'mdi:bed',

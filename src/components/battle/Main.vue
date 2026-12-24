@@ -23,6 +23,7 @@ import { WEATHER_SPAWN_SHARE } from '~/utils/weather'
 const { t } = useI18n()
 const ui = useUIStore()
 const dex = useShlagedexStore()
+const throws = useThrowStore()
 const bar = useBarStore()
 const zone = useZoneStore()
 const zoneMaxLevel = computed(() =>
@@ -244,12 +245,12 @@ async function handleEnd(result: 'win' | 'lose' | 'draw') {
     feedback.pushReward(
       game.shlagidolar - coinsBefore,
       dex.activeShlagemon
-        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp)), defeated.lvl)
+        ? dex.effectiveXpGain(dex.activeShlagemon, multiExp.keptXp(Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id))), defeated.lvl)
         : 0,
       shlagpur,
     )
     if (dex.activeShlagemon) {
-      const xp = Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp)
+      const xp = Math.floor(dex.xpGainForLevel(defeated.lvl) * festival.bonus('xp') * comboXp * throws.xpFactor(defeated.id))
       await dex.gainXp(dex.activeShlagemon, multiExp.keptXp(xp), undefined, undefined, defeated.lvl)
       await multiExp.distribute(xp, defeated.lvl)
     }

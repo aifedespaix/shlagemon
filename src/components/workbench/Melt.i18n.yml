@@ -1,6 +1,7 @@
 en:
   potions: Three of a kind, one grade up
   rings: Upgrade a ring
+  throwables: 'Three hypers: {n} items to throw in a fight'
   melt: Melt
   upgrade: Forge
   all: 'Melt {qty} times into {item}'
@@ -10,6 +11,7 @@ en:
 fr:
   potions: Trois pareilles, un cran au-dessus
   rings: Monter un anneau
+  throwables: 'Trois hyper : {n} objets à lancer en combat'
   melt: Fondre
   upgrade: Forger
   all: 'Fondre {qty} fois en {item}'

@@ -17,11 +17,15 @@ declare global {
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const DEFAULT_HEADER_FAVORITES: typeof import('./stores/headerStats').DEFAULT_HEADER_FAVORITES
+  const DIPLOMA_FACTOR: typeof import('./stores/throwables').DIPLOMA_FACTOR
   const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
+  const GRENADE_BOSS_SHARE: typeof import('./stores/throwables').GRENADE_BOSS_SHARE
+  const GRENADE_SHARE: typeof import('./stores/throwables').GRENADE_SHARE
   const HEADER_STAT_IDS: typeof import('./stores/headerStats').HEADER_STAT_IDS
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const LID_HITS: typeof import('./stores/throwables').LID_HITS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_COMBAT_HISTORY: typeof import('./stores/manualAttackStats').MAX_COMBAT_HISTORY
   const MAX_FOLLOWED: typeof import('./stores/quests').MAX_FOLLOWED
@@ -36,6 +40,7 @@ declare global {
   const MULTI_EXP_MAX_SHARE: typeof import('./stores/multiExp').MULTI_EXP_MAX_SHARE
   const MULTI_EXP_POOL_PER_SLOT: typeof import('./stores/multiExp').MULTI_EXP_POOL_PER_SLOT
   const MULTI_EXP_UNLOCK_ARENA: typeof import('./stores/multiExp').MULTI_EXP_UNLOCK_ARENA
+  const NET_FACTOR: typeof import('./stores/throwables').NET_FACTOR
   const PC_SYSTEM_FOLDERS: typeof import('./stores/pcFiles').PC_SYSTEM_FOLDERS
   const PC_TRASH: typeof import('./stores/pcFiles').PC_TRASH
   const PSEUDO_MAX_LENGTH: typeof import('./stores/player').PSEUDO_MAX_LENGTH
@@ -46,7 +51,7 @@ declare global {
   const SIZE: typeof import('./composables/useTicTacToe').SIZE
   const STAT_POTION_IDS: typeof import('./stores/autoPotion').STAT_POTION_IDS
   const TAP_HINT_CLICKS: typeof import('./stores/battleFeedback').TAP_HINT_CLICKS
-  const TRAVEL_DURATION_MS: typeof import('./stores/zoneTravel').TRAVEL_DURATION_MS
+  const THROW_COOLDOWN: typeof import('./stores/throwables').THROW_COOLDOWN
   const WORD_SECONDS: typeof import('./composables/useAnomalyStage').WORD_SECONDS
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
@@ -265,6 +270,7 @@ declare global {
   const useClipboard: typeof import('@vueuse/core').useClipboard
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
   const useCloned: typeof import('@vueuse/core').useCloned
+  const useClubPlayer: typeof import('./composables/useClubPlayer').useClubPlayer
   const useColorMode: typeof import('@vueuse/core').useColorMode
   const useCombosStore: typeof import('./stores/combos').useCombosStore
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
@@ -419,6 +425,7 @@ declare global {
   const useMutationObserver: typeof import('@vueuse/core').useMutationObserver
   const useNavigatorLanguage: typeof import('@vueuse/core').useNavigatorLanguage
   const useNetwork: typeof import('@vueuse/core').useNetwork
+  const useNightclubStore: typeof import('./stores/nightclub').useNightclubStore
   const useNotificationTime: typeof import('./composables/useNotificationTime').useNotificationTime
   const useNotificationsStore: typeof import('./stores/notifications').useNotificationsStore
   const useNow: typeof import('@vueuse/core').useNow
@@ -525,6 +532,7 @@ declare global {
   const useThrottle: typeof import('@vueuse/core').useThrottle
   const useThrottleFn: typeof import('@vueuse/core').useThrottleFn
   const useThrottledRefHistory: typeof import('@vueuse/core').useThrottledRefHistory
+  const useThrowStore: typeof import('./stores/throwables').useThrowStore
   const useTicTacToe: typeof import('./composables/useTicTacToe').useTicTacToe
   const useTimeAgo: typeof import('@vueuse/core').useTimeAgo
   const useTimeAgoIntl: typeof import('@vueuse/core').useTimeAgoIntl
@@ -786,6 +794,9 @@ declare global {
   export type { RepeatMode } from './stores/musicPlayer'
   import('./stores/musicPlayer')
   // @ts-ignore
+  export type { ClubRecord, ClubReward } from './stores/nightclub'
+  import('./stores/nightclub')
+  // @ts-ignore
   export type { ToastState } from './stores/notifications'
   import('./stores/notifications')
   // @ts-ignore
@@ -840,11 +851,15 @@ declare module 'vue' {
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly DEFAULT_HEADER_FAVORITES: UnwrapRef<typeof import('./stores/headerStats')['DEFAULT_HEADER_FAVORITES']>
+    readonly DIPLOMA_FACTOR: UnwrapRef<typeof import('./stores/throwables')['DIPLOMA_FACTOR']>
     readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
+    readonly GRENADE_BOSS_SHARE: UnwrapRef<typeof import('./stores/throwables')['GRENADE_BOSS_SHARE']>
+    readonly GRENADE_SHARE: UnwrapRef<typeof import('./stores/throwables')['GRENADE_SHARE']>
     readonly HEADER_STAT_IDS: UnwrapRef<typeof import('./stores/headerStats')['HEADER_STAT_IDS']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly LID_HITS: UnwrapRef<typeof import('./stores/throwables')['LID_HITS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_COMBAT_HISTORY: UnwrapRef<typeof import('./stores/manualAttackStats')['MAX_COMBAT_HISTORY']>
     readonly MAX_FOLLOWED: UnwrapRef<typeof import('./stores/quests')['MAX_FOLLOWED']>
@@ -859,6 +874,7 @@ declare module 'vue' {
     readonly MULTI_EXP_MAX_SHARE: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_MAX_SHARE']>
     readonly MULTI_EXP_POOL_PER_SLOT: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_POOL_PER_SLOT']>
     readonly MULTI_EXP_UNLOCK_ARENA: UnwrapRef<typeof import('./stores/multiExp')['MULTI_EXP_UNLOCK_ARENA']>
+    readonly NET_FACTOR: UnwrapRef<typeof import('./stores/throwables')['NET_FACTOR']>
     readonly PC_SYSTEM_FOLDERS: UnwrapRef<typeof import('./stores/pcFiles')['PC_SYSTEM_FOLDERS']>
     readonly PC_TRASH: UnwrapRef<typeof import('./stores/pcFiles')['PC_TRASH']>
     readonly PSEUDO_MAX_LENGTH: UnwrapRef<typeof import('./stores/player')['PSEUDO_MAX_LENGTH']>
@@ -869,6 +885,7 @@ declare module 'vue' {
     readonly SIZE: UnwrapRef<typeof import('./composables/useTicTacToe')['SIZE']>
     readonly STAT_POTION_IDS: UnwrapRef<typeof import('./stores/autoPotion')['STAT_POTION_IDS']>
     readonly TAP_HINT_CLICKS: UnwrapRef<typeof import('./stores/battleFeedback')['TAP_HINT_CLICKS']>
+    readonly THROW_COOLDOWN: UnwrapRef<typeof import('./stores/throwables')['THROW_COOLDOWN']>
     readonly WORD_SECONDS: UnwrapRef<typeof import('./composables/useAnomalyStage')['WORD_SECONDS']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
@@ -1087,6 +1104,7 @@ declare module 'vue' {
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
+    readonly useClubPlayer: UnwrapRef<typeof import('./composables/useClubPlayer')['useClubPlayer']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
@@ -1241,6 +1259,7 @@ declare module 'vue' {
     readonly useMutationObserver: UnwrapRef<typeof import('@vueuse/core')['useMutationObserver']>
     readonly useNavigatorLanguage: UnwrapRef<typeof import('@vueuse/core')['useNavigatorLanguage']>
     readonly useNetwork: UnwrapRef<typeof import('@vueuse/core')['useNetwork']>
+    readonly useNightclubStore: UnwrapRef<typeof import('./stores/nightclub')['useNightclubStore']>
     readonly useNotificationTime: UnwrapRef<typeof import('./composables/useNotificationTime')['useNotificationTime']>
     readonly useNotificationsStore: UnwrapRef<typeof import('./stores/notifications')['useNotificationsStore']>
     readonly useNow: UnwrapRef<typeof import('@vueuse/core')['useNow']>
@@ -1347,6 +1366,7 @@ declare module 'vue' {
     readonly useThrottle: UnwrapRef<typeof import('@vueuse/core')['useThrottle']>
     readonly useThrottleFn: UnwrapRef<typeof import('@vueuse/core')['useThrottleFn']>
     readonly useThrottledRefHistory: UnwrapRef<typeof import('@vueuse/core')['useThrottledRefHistory']>
+    readonly useThrowStore: UnwrapRef<typeof import('./stores/throwables')['useThrowStore']>
     readonly useTicTacToe: UnwrapRef<typeof import('./composables/useTicTacToe')['useTicTacToe']>
     readonly useTimeAgo: UnwrapRef<typeof import('@vueuse/core')['useTimeAgo']>
     readonly useTimeAgoIntl: UnwrapRef<typeof import('@vueuse/core')['useTimeAgoIntl']>

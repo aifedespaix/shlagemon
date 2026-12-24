@@ -410,6 +410,23 @@ export const useBarStore = defineStore('bar', () => {
   const drunkSecondsLeft = computed(() => Math.max(0, Math.ceil((drunkUntil.value - now.value.getTime()) / 1000)))
 
   /**
+   * Un verre pris hors du comptoir (boîte de nuit) : même prix et même ivresse
+   * qu'une tournée, sans ragot.
+   *
+   * @returns `false` quand le joueur ne peut pas payer.
+   */
+  function takeDrink(): boolean {
+    if (!canAffordRound.value)
+      return false
+    game.addShlagidolar(-roundPrice.value, { source: 'nightclub' })
+    const at = Date.now()
+    now.value = new Date(at)
+    drunkUntil.value = addDrink(drunkUntil.value, at)
+    drunkTotalMs.value = drunkUntil.value - at
+    return true
+  }
+
+  /**
    * Order a round at the counter: the player drinks one more glass and a
    * gossip not heard yet, drawn at random, lands in the group chat.
    *
@@ -508,6 +525,7 @@ export const useBarStore = defineStore('bar', () => {
     drunkIntensity,
     drunkSecondsLeft,
     buyRound,
+    takeDrink,
     reset,
   }
 }, {

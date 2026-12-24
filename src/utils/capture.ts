@@ -33,7 +33,8 @@ export function getCaptureChance(enemy: DexShlagemon, ball: Ball): number {
     return 0
   const rarityMod = rarityModifier(enemy.rarity)
   const levelPenalty = levelDifficultyMultiplier(enemy.lvl)
-  const captureMod = captureBonusMultiplier()
+  // Filet à cons : ne tient que sur l'ennemi qui l'a pris.
+  const captureMod = captureBonusMultiplier() * useThrowStore().captureFactor(enemy.id)
   const chance = Math.min(
     100,
     hpChance * levelBonus * rarityMod * captureMod * levelPenalty,

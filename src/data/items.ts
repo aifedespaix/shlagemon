@@ -2,6 +2,7 @@ import type { Item, ItemBattle } from '~/type/item'
 import { bouillie, cocktails } from './items/cocktails'
 import { fachRepel } from './items/fachRepel'
 import { hyperShlageball, masterShlageball, shlageball, superShlageball } from './items/shlageball'
+import { throwables } from './items/throwables'
 import {
   advancedAttackRing,
   attackAmulet,
@@ -698,6 +699,7 @@ export const slipXp: Item = {
 }
 
 export const allItems = [
+  ...throwables,
   ...cocktails,
   bouillie,
   shlageball,

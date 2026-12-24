@@ -14,7 +14,6 @@ import { formatCompact } from '~/utils/formatCompact'
 import { tierceFactor } from '~/utils/oddItems'
 import { cloneForBattle, createTrainerRoster } from '~/utils/trainerRoster'
 import DialogBox from '../dialog/Box.vue'
-import KingPotionButton from './KingPotionButton.vue'
 
 const dex = useShlagedexStore()
 const multiExp = useMultiExpStore()
@@ -256,7 +255,7 @@ async function rewardXp(defeated: DexShlagemon) {
   const active = dex.activeShlagemon
   if (!active)
     return
-  const xp = dex.xpGainForLevel(defeated.lvl)
+  const xp = dex.xpGainForLevel(defeated.lvl) * useThrowStore().xpFactor(defeated.id)
   const healed = await dex.gainXpPartialHeal(active, multiExp.keptXp(xp), levelHealBudget, defeated.lvl)
   if (healed > 0)
     toast.info(t('components.battle.Trainer.levelHeal', { n: healed }), { category: 'combat', level: 0 })
@@ -278,6 +277,7 @@ function startFight() {
   if (isZoneKing.value || isAmbush.value || dex.activeShlagemon.hpCurrent <= 0)
     dex.activeShlagemon.hpCurrent = dex.maxHp(dex.activeShlagemon)
   kingPotion.reset()
+  useThrowStore().clearEffects()
   result.value = 'none'
   stage.value = 'battle'
   enemy.value = createEnemy()
@@ -509,6 +509,7 @@ onUnmounted(() => {
         :tick-delay="1000 / trainerStore.speed"
         :capture-enabled="false"
         capture-lock="trainer"
+        :items="isZoneKing || isAmbush ? 'king' : 'trainer'"
         :trainer="trainer?.character"
         :trainer-corrupted="isAmbush"
         :last-enemy="enemyIndex >= roster.length - 1"
@@ -520,7 +521,6 @@ onUnmounted(() => {
             <BattleHeader :trainer="trainer" :defeated="enemyIndex" />
           </div>
         </template>
-        <KingPotionButton v-if="isZoneKing && kingPotion.power" :enemy="enemy" />
       </BattleRound>
     </template>
 

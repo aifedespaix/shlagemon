@@ -322,6 +322,22 @@ const DEFS: readonly ArtistDef[] = [
     ],
   ],
   [
+    'Les Videurs',
+    [
+      [
+        'Nuits au Schlagumba',
+        [
+          ['club/caca-groove', 'Caca Groove'],
+          ['club/slip-paillettes', 'Slip à paillettes'],
+          ['club/quatre-heures', '4 h du mat’'],
+          ['club/derniere-boule', 'La dernière boule'],
+          ['club/reflux-gastrique', 'Reflux gastrique'],
+          ['club/marteau-piqueur', 'Marteau-piqueur'],
+        ],
+      ],
+    ],
+  ],
+  [
     'L\'Orchestre de l\'Anomalie',
     [
       [

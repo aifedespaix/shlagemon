@@ -125,6 +125,9 @@ function onPoi(poi: VillagePOI) {
     case 'palombiere':
       panel.showPalombiere()
       break
+    case 'nightclub':
+      panel.showNightclub()
+      break
     case 'king': {
       const trainer = currentKing.value
       if (!trainer)

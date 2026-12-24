@@ -435,6 +435,40 @@ components:
     ExhaustedBanner:
       text: '{name} est à bout de souffle : dégâts ÷10. Un lit « Au Veau Couché » le remettrait sur pied.'
       inn: À l'auberge
+    ItemDock:
+      change: Changer d’objet (touche L)
+      king: Fabuleuse
+      kingHint: 'Maintiens : soin ou dégâts'
+      kingUsed: Déjà bue
+      drunk: bue
+      forbidden: Interdit ici
+      cooling: Ton bras recharge
+      active: Déjà en place
+      recipe: 'À l’Établi : 3 potions hyper'
+      seconds: '{n} s'
+      value:
+        grenade: −{n} %
+        net: +20 %
+        diploma: XP ×3
+        lid: 2 coups
+        kebab: 1 PV
+      effect:
+        grenade: Sur ses PV
+        net: Pour le capturer
+        diploma: S’il tombe
+        lid: Te protège
+        kebab: Tu survis
+      pop:
+        grenade: Boum !
+        net: Coincé !
+        diploma: Diplômé !
+        lid: Protégé !
+        kebab: Sursis !
+      group:
+        king: Contre le roi
+        kingLocked: Contre un roi seulement
+        enemy: Sur lui
+        self: Sur toi
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -2216,6 +2250,13 @@ components:
         top: Au-dessus de l’hyper, rien. Même moi je n’oserais pas le promettre.
         identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
         empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
+        forged: Des produits à lancer. Mes avocats déconseillent le mot « armes ».
+    Nightclub:
+      title: Le Schlagumba
+      leaveTitle: Quitter en pleine danse ?
+      leaveText: La danse en cours ne rapportera rien.
+      stay: Continuer à danser
+      leave: Quitter
     Palombiere:
       title: La Palombière
       intro: "Éric Zemmerde, historien. Les bois sont remplacés : des jeunes dans les herbes, les anciens poussés dehors. Je vais les trier par niveau. Toi tu travailles, moi j'ai un livre à finir."
@@ -3119,6 +3160,8 @@ components:
       couchHint: Il reste de la place sur le canapé
       workbench: L’Établi d’Elizabeth
       workbenchHint: Bricoler tes potions en trop
+      nightclub: Le Schlagumba
+      nightclubHint: Danser en rythme, pourboire à la clé
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -4583,6 +4626,7 @@ components:
       casino: Casino de Paume
       slip-road: Colis anonyme
       quest: Quête
+      nightclub: Le Schlagumba
     tier:
       normal: Boîte normale
       rare: Boîte rare
@@ -6150,6 +6194,7 @@ components:
         games: Mini-jeux
         bar: Bar
         other: Autres
+        nightclub: Boîte de nuit
       game:
         slots: Machines
         roulette: Roulette
@@ -6381,6 +6426,7 @@ components:
       tooPoor: pas assez de thunes
       worn: 'porté : retire-le d’abord'
       empty: Rien à fondre. Reviens avec {n} potions identiques.
+      throwables: 'Trois hyper : {n} objets à lancer en combat'
     Modal:
       title: L’Établi
       open: L’Établi
@@ -6403,6 +6449,7 @@ components:
       mush: Raté. Les trois potions y passent, il te reste un pot de Bouillie.
       identical: Trois pareilles, ce n’est pas une recette. Ça, c’est « Fondre ».
       empty: Il te manque des potions.
+      forged: 'Prêt à lancer : {qty} × {item}.'
     RiddleModal:
       slot: Emplacement vide
       remove: Retirer {item}
@@ -6450,6 +6497,66 @@ components:
         cocktail-grog: La carapace en double, et un truc chaud pour la santé.
         cocktail-diabolo: Draguer deux fois, prendre des notes.
         cocktail-peche: Deux baffes données, une garde levée.
+  nightclub:
+    Game:
+      pause: Mettre en pause
+      paused: Pause
+      resume: Reprendre la danse
+      quit: Quitter la piste
+      loading: Le DJ cherche son vinyle…
+      error: Le morceau n'a pas pu être chargé. Vérifie ta connexion.
+      retry: Réessayer
+      hype: Ambiance
+      drink: Boire un verre ({price} schlagidolars)
+      lanes: Piste de danse, quatre couloirs
+      combo: combo
+      judgement:
+        perfect: Parfait !
+        good: Bien
+        ok: Bof
+        miss: Raté
+    Lobby:
+      tracks: Morceaux du DJ
+      level: Difficulté
+      levels:
+        easy: Pépère
+        normal: Chaud
+        hard: Possédé
+      dance: Danser
+      drink: Boire un verre ({price} schlagidolars)
+      drunk: 'Bourré : les flèches tanguent, pourboire +{bonus} %'
+      muted: La musique est coupée.
+      unmute: La remettre
+      rules: Ce qu'on gagne
+      calibration: Calage du son
+      calibrationHelp: 'Si tes appuis tombent à côté alors que tu es en rythme (écouteurs Bluetooth, par exemple), ajuste : monte si le son arrive en retard.'
+      help:
+        tip: Pourboire selon ta note et la difficulté. Plein pot sur les {n} premières danses du jour, des miettes ensuite.
+        box: 'Note A ou S : une boîte par jour et par difficulté (normale, rare, puis épique).'
+        vinyl: 'Note B ou mieux : le morceau entre dans Splotireichy, sur le PC du cybercafé.'
+        drunk: Chaque verre ajoute 20 % de pourboire, mais tout tangue.
+        how: Touche le couloir (ou les flèches du clavier) quand la flèche arrive sur sa cible. Garde appuyé sur les longues.
+    Results:
+      verdict:
+        S: La piste est à toi.
+        A: Ça chauffe sérieux.
+        B: Pas mal, le déhanché.
+        C: Tu danses comme à un mariage.
+        D: Le videur te regarde bizarrement.
+      combo: combo max {n}
+      fullCombo: Sans faute
+      record: Record
+      tip: 'Pourboire : {n} schlagidolars'
+      box:
+        normal: Une boîte normale
+        rare: Une boîte rare
+        epic: Une boîte épique
+      vinyl: Morceau ajouté à Splotireichy
+      nothing: Pas un centime. Recommence.
+      again: Rejouer
+      back: Changer de morceau
+    Scene:
+      sign: Schlagumba
   appeau:
     CaseModal:
       title: Étui à appeaux
@@ -7071,6 +7178,27 @@ data:
         name: Bouillie
         description: Un mélange raté. Bois, on ne sait jamais.
         details: Un effet au hasard, du bon coup de fouet à la honte pure.
+    throwables:
+      grenade:
+        name: Grenade
+        description: Retire 25 % des PV max de l’adversaire.
+        details: Dégoupille, compte jusqu’à pas longtemps et lance. 10 % seulement contre un roi.
+      net:
+        name: Filet à cons
+        description: L’adversaire devient 20 % plus facile à capturer.
+        details: Maille large, conçu pour les gros spécimens. Vaut jusqu’à la fin de ce combat.
+      diploma:
+        name: Bombe à diplômes
+        description: S’il tombe, il rapporte trois fois plus d’XP.
+        details: Il explose en attestations de formation. Ton Shlagémon les lit toutes.
+      lid:
+        name: Couvercle
+        description: Bloque les deux prochains coups reçus.
+        details: Un couvercle de poubelle jetable, parce que rien ne dure.
+      kebab:
+        name: Kebab de secours
+        description: Le prochain coup fatal te laisse à 1 PV.
+        details: Sauce blanche, salade, tomate, oignon, et l’envie de vivre.
     appeauCase:
       name: Étui à appeaux
       description: Choisis le sifflet qui fixe le niveau des sauvages.
@@ -13131,6 +13259,16 @@ stores:
         '4':
           t: Atelier clandestin
           d: Résoudre 4 énigmes à l'Établi (Veaux du Gland).
+      dance:
+        '1':
+          t: Premier déhanché
+          d: Finir une danse au Schlagumba.
+        '10':
+          t: Pilier de dancefloor
+          d: Finir 10 danses au Schlagumba.
+        '50':
+          t: Le videur te fait la bise
+          d: Finir 50 danses au Schlagumba.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

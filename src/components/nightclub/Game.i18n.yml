@@ -1,0 +1,34 @@
+fr:
+  pause: Mettre en pause
+  paused: Pause
+  resume: Reprendre la danse
+  quit: Quitter la piste
+  loading: Le DJ cherche son vinyle…
+  error: Le morceau n'a pas pu être chargé. Vérifie ta connexion.
+  retry: Réessayer
+  hype: Ambiance
+  drink: 'Boire un verre ({price} schlagidolars)'
+  lanes: Piste de danse, quatre couloirs
+  combo: combo
+  judgement:
+    perfect: Parfait !
+    good: Bien
+    ok: Bof
+    miss: Raté
+en:
+  pause: Pause
+  paused: Paused
+  resume: Back to dancing
+  quit: Leave the dance floor
+  loading: The DJ is looking for the record…
+  error: The track could not be loaded. Check your connection.
+  retry: Try again
+  hype: Vibe
+  drink: 'Have a drink ({price} shlagidollars)'
+  lanes: Dance floor, four lanes
+  combo: combo
+  judgement:
+    perfect: Perfect!
+    good: Good
+    ok: Meh
+    miss: Missed

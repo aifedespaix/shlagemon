@@ -1,0 +1,42 @@
+fr:
+  grenade:
+    name: Grenade
+    description: Retire 25 % des PV max de l’adversaire.
+    details: Dégoupille, compte jusqu’à pas longtemps et lance. 10 % seulement contre un roi.
+  net:
+    name: Filet à cons
+    description: L’adversaire devient 20 % plus facile à capturer.
+    details: Maille large, conçu pour les gros spécimens. Vaut jusqu’à la fin de ce combat.
+  diploma:
+    name: Bombe à diplômes
+    description: S’il tombe, il rapporte trois fois plus d’XP.
+    details: Il explose en attestations de formation. Ton Shlagémon les lit toutes.
+  lid:
+    name: Couvercle
+    description: Bloque les deux prochains coups reçus.
+    details: Un couvercle de poubelle jetable, parce que rien ne dure.
+  kebab:
+    name: Kebab de secours
+    description: Le prochain coup fatal te laisse à 1 PV.
+    details: Sauce blanche, salade, tomate, oignon, et l’envie de vivre.
+en:
+  grenade:
+    name: Grenade
+    description: Takes 25% of the opponent’s max HP.
+    details: Pull the pin, count to not very long and throw. Only 10% against a king.
+  net:
+    name: Moron Net
+    description: The opponent is 20% easier to capture.
+    details: Wide mesh, built for large specimens. Lasts until this fight ends.
+  diploma:
+    name: Diploma Bomb
+    description: If it goes down, it gives three times more XP.
+    details: It bursts into training certificates. Your Shlagémon reads every one.
+  lid:
+    name: Lid
+    description: Blocks the next two hits you take.
+    details: A disposable bin lid, because nothing lasts.
+  kebab:
+    name: Emergency Kebab
+    description: The next fatal hit leaves you on 1 HP.
+    details: White sauce, lettuce, tomato, onion, and the will to live.

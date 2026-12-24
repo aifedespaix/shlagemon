@@ -1,5 +1,6 @@
 en:
   crafted: 'Nailed it: {item}!'
+  forged: 'Ready to throw: {qty} × {item}.'
   fused: 'Melted: {qty} × {item}.'
   owned: 'Right recipe, but you already have it: {item}.'
   short: 'Right recipe: {item}. Now get enough potions.'
@@ -10,6 +11,7 @@ en:
   empty: You are short of potions.
 fr:
   crafted: 'Trouvé : {item} !'
+  forged: 'Prêt à lancer : {qty} × {item}.'
   fused: 'Fondu : {qty} × {item}.'
   owned: 'Bonne recette, mais tu as déjà ça : {item}.'
   short: 'Bonne recette : {item}. Reste à réunir les potions.'

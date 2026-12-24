@@ -84,6 +84,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     restHome: { enter: 'shop-enter', leave: 'shop-leave' },
     couch: { enter: 'shop-enter', leave: 'shop-leave' },
     palombiere: { enter: 'shop-enter', leave: 'shop-leave' },
+    nightclub: { enter: 'shop-enter', leave: 'shop-leave' },
     workbench: { enter: 'shop-enter', leave: 'shop-leave' },
   } as const satisfies Partial<Record<MainPanel, { enter: SfxId, leave: SfxId }>>
 
@@ -190,6 +191,12 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     current.value = 'palombiere'
   }
 
+  function showNightclub() {
+    if (arena.inBattle)
+      return
+    current.value = 'nightclub'
+  }
+
   function showWorkbench() {
     if (arena.inBattle)
       return
@@ -234,6 +241,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
     showRestHome,
     showCouch,
     showPalombiere,
+    showNightclub,
     showWorkbench,
     showArena,
     showVillage,
@@ -266,6 +274,7 @@ export const useMainPanelStore = defineStore('mainPanel', () => {
         || store.current === 'restHome'
         || store.current === 'couch'
         || store.current === 'palombiere'
+        || store.current === 'nightclub'
         || store.current === 'workbench'
       ) {
         store.reset()

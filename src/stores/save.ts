@@ -68,6 +68,7 @@ const PERSISTED_STORE_GETTERS = {
   spaceCroa: useSpaceCroaStore,
   splotireichy: useSplotireichyStore,
   stats: useStatsStore,
+  throwables: useThrowStore,
   workbench: useWorkbenchStore,
   zone: useZoneStore,
   zoneProgress: useZoneProgressStore,

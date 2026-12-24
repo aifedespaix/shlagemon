@@ -13,6 +13,7 @@ export const MONEY_KINDS = [
   'care',
   'games',
   'bar',
+  'nightclub',
   'other',
 ] as const
 export type MoneyKind = typeof MONEY_KINDS[number]

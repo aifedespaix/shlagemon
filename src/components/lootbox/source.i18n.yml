@@ -11,6 +11,7 @@ fr:
   quest: Quête
   casino: Casino de Paume
   slip-road: Colis anonyme
+  nightclub: Le Schlagumba
   debug: Mode développeur
 en:
   arena: Arena victory
@@ -25,4 +26,5 @@ en:
   quest: Quest
   casino: Paume Casino
   slip-road: Anonymous parcel
+  nightclub: The Schlagumba
   debug: Developer mode

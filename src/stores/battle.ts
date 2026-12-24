@@ -202,6 +202,10 @@ export const useBattleStore = defineStore('battle', () => {
     if (isPlayerDefender && Math.random() * 100 < itemPerk(defender.heldItemId, 'dodge'))
       finalDamage = 0
 
+    // Couvercle et Kebab lancés sur son Shlagémon (stores/throwables).
+    if (isPlayerDefender)
+      finalDamage = useThrowStore().absorb(finalDamage, defender.hpCurrent)
+
     if (defender.id === sparedId.value)
       finalDamage = Math.max(0, Math.min(finalDamage, defender.hpCurrent - 1))
 
