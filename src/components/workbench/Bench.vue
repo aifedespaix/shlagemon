@@ -3,7 +3,7 @@ import type { CraftOutcome } from '~/stores/workbench'
 import type { Item } from '~/type/item'
 import { allItems } from '~/data/items'
 import { bouillie } from '~/data/items/cocktails'
-import { craftablePotions, recipeCost, recipes } from '~/data/workbench'
+import { craftablePotions, craftParts, recipeCost, recipes } from '~/data/workbench'
 
 /** L'Edison™ : trois tubes, un bouton, et la fiole de sortie. */
 const props = defineProps<{ recipeId: string, back?: boolean }>()
@@ -52,7 +52,11 @@ const result = computed(() => outcome.value?.kind === 'mush'
 /** Restant une fois les potions versées. */
 const left = (id: string) => (inventory.items[id] ?? 0) - slots.value.filter(s => s === id).length
 const stats = computed(() => STATS.filter(stat => TIERS.some(tier => inventory.items[`${tier}${stat}-potion`])))
-const hasStock = computed(() => craftablePotions.some(id => inventory.items[id]))
+/** Matos et verres qui peuvent servir d'ingrédient, parmi ceux du sac. */
+const parts = computed(() => craftParts.filter(id => id !== recipe.result && inventory.items[id]))
+const hasStock = computed(() => craftablePotions.some(id => inventory.items[id]) || parts.value.length > 0)
+const dex = useShlagedexStore()
+const worn = computed(() => needs.value.some(n => n.have < n.need && dex.shlagemons.some(m => m.heldItemId === n.id)))
 
 function put(id: string) {
   if (!mixing.value && slots.value.length < 3 && left(id) > 0) {
@@ -142,41 +146,66 @@ function attempt(ingredients: readonly string[]) {
           <b v-if="!known && outcome?.kind !== 'mush'" class="absolute" aria-hidden="true">?</b>
         </div>
       </div>
-      <ul v-if="known" class="flex flex-col gap-1">
-        <li v-for="need in needs" :key="need.id" class="row">
-          <span :class="[byId[need.id].icon, byId[need.id].iconClass]" class="shrink-0 text-2xl" aria-hidden="true" />
-          <span class="min-w-0 flex-1 text-xs">{{ t(byId[need.id].name) }}</span>
-          <b class="tabular-nums" :class="need.have < need.need ? 'text-amber-400' : 'mint'">{{ need.have }} / {{ need.need }}</b>
-        </li>
-      </ul>
+      <div class="flex flex-col gap-2">
+        <ul v-if="known" class="flex flex-col gap-1">
+          <li v-for="need in needs" :key="need.id" class="row">
+            <span :class="[byId[need.id].icon, byId[need.id].iconClass]" class="shrink-0 text-2xl" aria-hidden="true" />
+            <span class="min-w-0 flex-1 text-xs">{{ t(byId[need.id].name) }}</span>
+            <b class="tabular-nums" :class="need.have < need.need ? 'text-amber-400' : 'mint'">{{ need.have }} / {{ need.need }}</b>
+          </li>
+        </ul>
 
-      <!-- Le stock en tableau : une colonne par stat, une ligne par palier. -->
-      <div v-else-if="hasStock" class="stock" :style="{ '--stats': stats.length }">
-        <span />
-        <span v-for="stat in stats" :key="stat" class="truncate text-center text-[11px] font-bold">
-          {{ t(`stores.autoPotion.stat.${stat}`) }}
-        </span>
-        <template v-for="(tier, i) in TIERS" :key="tier">
-          <span class="truncate text-xs op-60">{{ t(`components.workbench.Bench.tiers.${['normal', 'super', 'hyper'][i]}`) }}</span>
-          <button
-            v-for="stat in stats"
-            :key="stat"
-            v-tooltip="t(byId[`${tier}${stat}-potion`].name)"
-            type="button"
-            class="potion"
-            :disabled="mixing || left(`${tier}${stat}-potion`) <= 0 || slots.length >= 3"
-            :aria-label="t(byId[`${tier}${stat}-potion`].name)"
-            :data-potion="`${tier}${stat}-potion`"
-            @click="put(`${tier}${stat}-potion`)"
-          >
-            <span :class="[byId[`${tier}${stat}-potion`].icon, byId[`${tier}${stat}-potion`].iconClass]" class="text-xl" aria-hidden="true" />
-            <span class="text-[11px] leading-none tabular-nums">{{ left(`${tier}${stat}-potion`) }}</span>
-          </button>
-        </template>
+        <!-- Le stock en tableau : une colonne par stat, une ligne par palier. -->
+        <div v-else-if="stats.length" class="stock" :style="{ '--stats': stats.length }">
+          <span />
+          <span v-for="stat in stats" :key="stat" class="truncate text-center text-[11px] font-bold">
+            {{ t(`stores.autoPotion.stat.${stat}`) }}
+          </span>
+          <template v-for="(tier, i) in TIERS" :key="tier">
+            <span class="truncate text-xs op-60">{{ t(`components.workbench.Bench.tiers.${['normal', 'super', 'hyper'][i]}`) }}</span>
+            <button
+              v-for="stat in stats"
+              :key="stat"
+              v-tooltip="t(byId[`${tier}${stat}-potion`].name)"
+              type="button"
+              class="potion"
+              :disabled="mixing || left(`${tier}${stat}-potion`) <= 0 || slots.length >= 3"
+              :aria-label="t(byId[`${tier}${stat}-potion`].name)"
+              :data-potion="`${tier}${stat}-potion`"
+              @click="put(`${tier}${stat}-potion`)"
+            >
+              <span :class="[byId[`${tier}${stat}-potion`].icon, byId[`${tier}${stat}-potion`].iconClass]" class="text-xl" aria-hidden="true" />
+              <span class="text-[11px] leading-none tabular-nums">{{ left(`${tier}${stat}-potion`) }}</span>
+            </button>
+          </template>
+        </div>
+        <p v-else-if="!parts.length" class="text-center op-60">
+          {{ t('components.workbench.Bench.noPotion') }}
+        </p>
+        <!-- Les chefs-d'œuvre repartent d'objets : ils ont leur propre rangée. -->
+        <div v-if="!known && parts.length" class="flex flex-col gap-1" :class="{ 'order-first': recipe.grade }">
+          <span class="text-xs op-60">{{ t('components.workbench.Bench.parts') }}</span>
+          <div class="flex flex-wrap gap-1">
+            <button
+              v-for="id in parts"
+              :key="id"
+              v-tooltip="t(byId[id].name)"
+              type="button"
+              class="potion w-11"
+              :disabled="mixing || left(id) <= 0 || slots.length >= 3"
+              :aria-label="t(byId[id].name)"
+              :data-potion="id"
+              @click="put(id)"
+            >
+              <span :class="[byId[id].icon, byId[id].iconClass]" class="text-xl" aria-hidden="true" />
+              <span class="text-[11px] leading-none tabular-nums">{{ left(id) }}</span>
+            </button>
+          </div>
+        </div>
+        <p v-if="known && !owned && worn" class="text-center text-xs op-70">
+          {{ t('components.workbench.Bench.worn') }}
+        </p>
       </div>
-      <p v-else class="text-center op-60">
-        {{ t('components.workbench.Bench.noPotion') }}
-      </p>
     </div>
 
     <WorkbenchBuyButton v-if="!owned && !mixing && (known ? !affordable : !hasStock)" class="shrink-0" />

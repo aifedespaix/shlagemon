@@ -24,7 +24,7 @@ const TARGETS = {
   captures: undefined,
   shiny: undefined,
   box: undefined,
-  craft: undefined,
+  craft: { kind: 'poi', poi: 'workbench' },
   ambush: undefined,
   mines: pc,
   chess: pc,

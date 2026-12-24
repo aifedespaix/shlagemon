@@ -404,8 +404,8 @@ export const featureSeries: readonly FeatureSeries[] = [
     key: 'craft',
     category: 'misc',
     icon: 'game-icons:anvil',
-    thresholds: [1, 4],
-    difficulties: [2, 3],
+    thresholds: [1, 4, 10],
+    difficulties: [2, 3, 4],
   },
   {
     key: 'binopen',

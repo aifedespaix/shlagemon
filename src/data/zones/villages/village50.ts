@@ -83,6 +83,12 @@ export const village50: Zone = {
       label: 'Poulailler',
       position: { lat: -128.86990141619194, lng: 127.53694175172706 },
     },
+    workbench: {
+      id: 'workbench',
+      type: 'workbench',
+      label: 'L\'Établi d\'Elizabeth',
+      position: { lat: -190, lng: 100 },
+    },
     bar: {
       id: 'bar',
       type: 'bar',

@@ -24,10 +24,10 @@ function drink(id: string, key: string, icon: string, iconClass: string) {
   }
 }
 
-function cocktail(id: string, key: string, icon: string, iconClass: string, stats: [BoostStat, BoostStat]): CocktailItem {
+function cocktail(id: string, key: string, icon: string, iconClass: string, stats: [BoostStat, BoostStat], percent = 25): CocktailItem {
   return {
     ...drink(id, key, icon, iconClass),
-    boosts: stats.map(stat => ({ stat, percent: 25 })),
+    boosts: stats.map(stat => ({ stat, percent })),
   }
 }
 
@@ -36,7 +36,18 @@ export const grog = cocktail('cocktail-grog', 'grog', 'i-game-icons:beer-stein',
 export const diabolo = cocktail('cocktail-diabolo', 'diabolo', 'i-game-icons:martini', 'text-pink-600 dark:text-pink-400', ['capture', 'xp'])
 export const demiPeche = cocktail('cocktail-peche', 'peche', 'i-game-icons:glass-shot', 'text-orange-600 dark:text-orange-400', ['attack', 'defense'])
 
-export const cocktails: CocktailItem[] = [jaja, grog, diabolo, demiPeche]
+/** Les deux cuvées secrètes, bien plus fortes. */
+export const cuvee = cocktail('cocktail-cuvee', 'cuvee', 'i-game-icons:champagne-cork', 'text-yellow-600 dark:text-yellow-400', ['attack', 'xp'], 60)
+export const elixir = cocktail('cocktail-elixir', 'elixir', 'i-game-icons:round-bottom-flask', 'text-teal-600 dark:text-teal-400', ['defense', 'vitality'], 60)
+
+export const cocktails: CocktailItem[] = [
+  jaja,
+  grog,
+  diabolo,
+  demiPeche,
+  cuvee,
+  elixir,
+]
 
 /** Ce qui reste d'un essai raté : à boire à ses risques. */
 export const bouillie: Item = drink('bouillie', 'bouillie', 'i-game-icons:cauldron', 'text-lime-700 dark:text-lime-500')
