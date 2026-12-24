@@ -52,6 +52,48 @@ const DEFS = [
     hue: 0,
     stars: 3,
   },
+  {
+    id: 'kebab-5h',
+    title: 'Kebab de 5 h',
+    style: 'Tech house',
+    hue: 25,
+    stars: 2,
+  },
+  {
+    id: 'videur-sentimental',
+    title: 'Videur sentimental',
+    style: 'Deep tech',
+    hue: 265,
+    stars: 1,
+  },
+  {
+    id: 'parking-b',
+    title: 'Parking B',
+    style: 'Bass house',
+    hue: 185,
+    stars: 3,
+  },
+  {
+    id: 'sueur-comptoir',
+    title: 'Sueur de comptoir',
+    style: 'Latin tech',
+    hue: 55,
+    stars: 2,
+  },
+  {
+    id: 'dernier-metro',
+    title: 'Dernier métro',
+    style: 'Hypnotic tech',
+    hue: 240,
+    stars: 3,
+  },
+  {
+    id: 'mousse-party',
+    title: 'Mousse party',
+    style: 'Piano house',
+    hue: 340,
+    stars: 2,
+  },
 ] as const
 
 const data = charts as unknown as Record<string, TrackData>

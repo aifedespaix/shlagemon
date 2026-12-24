@@ -335,6 +335,17 @@ const DEFS: readonly ArtistDef[] = [
           ['club/marteau-piqueur', 'Marteau-piqueur'],
         ],
       ],
+      [
+        'After au parking',
+        [
+          ['club/kebab-5h', 'Kebab de 5 h'],
+          ['club/videur-sentimental', 'Videur sentimental'],
+          ['club/parking-b', 'Parking B'],
+          ['club/sueur-comptoir', 'Sueur de comptoir'],
+          ['club/dernier-metro', 'Dernier métro'],
+          ['club/mousse-party', 'Mousse party'],
+        ],
+      ],
     ],
   ],
   [

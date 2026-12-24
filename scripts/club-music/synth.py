@@ -338,6 +338,29 @@ class Track:
         self.add('music', beat, fade(x, 0.003, 0.05), gain, rev=rev, dly=dly)
         self.mark(beat, 'hook', max(midi(n) for n in notes))
 
+    def piano(self, beat, notes, beats, gain=0.3, rev=0.25, dly=0.12):
+        """Piano de house : partiels légèrement faux et attaque de marteau."""
+        sec = beats * self.spb + 0.12
+        t = t_axis(sec)
+        lr = []
+        for side in (0.9992, 1.0012):
+            x = np.zeros(len(t))
+            for note in notes:
+                f = hz(note) * side
+                for k, amp in enumerate((1.0, 0.55, 0.36, 0.22, 0.14, 0.09), 1):
+                    x += amp * np.sin(2 * np.pi * f * k * np.sqrt(1 + 0.0004 * k * k) * t) * np.exp(-t * (1.6 + k * 1.3))
+            x += filt(self.noise(sec), 'bandpass', [2000, 6000]) * np.exp(-t / 0.006) * 0.4
+            lr.append(np.tanh(x / len(notes) ** 0.6))
+        self.add('music', beat, fade(np.stack(lr, 1), 0.002, 0.1), gain * 1.3, rev=rev, dly=dly)
+        self.mark(beat, 'hook', max(midi(n) for n in notes))
+
+    def marimba(self, beat, note, gain=0.24, pan=0.0, dly=0.45, role='lead'):
+        t = t_axis(0.4)
+        f = hz(note)
+        x = np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * f * 3.9 * t) * 1.6 * np.exp(-t / 0.03)) * np.exp(-t / 0.11)
+        self.add('lead', beat, fade(x, 0.002, 0.03), gain, pan=pan, rev=0.3, dly=dly)
+        self.mark(beat, role, midi(note))
+
     def shout(self, beat, word, note='F3', gain=0.3, pan=0.0, rev=0.25, dly=0.35):
         """Bribes de voix scandées : « hey », « yeah », « ouh », « jack », « go »."""
         words = {'hey': ('e', 'i', 0.42, 'h'), 'yeah': ('i', 'a', 0.55, None), 'ouh': ('o', 'u', 0.45, None),

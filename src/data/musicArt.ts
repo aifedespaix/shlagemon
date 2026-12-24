@@ -59,6 +59,12 @@ const SPECIAL: Record<string, MusicArt> = {
   'club/derniere-boule': portrait('sachatte', 35),
   'club/reflux-gastrique': portrait('androu-tarte', 85),
   'club/marteau-piqueur': portrait('pascal-proute', 0),
+  'club/kebab-5h': portrait('gerard-despoivrieu', 25),
+  'club/videur-sentimental': portrait('etron-muscle', 265),
+  'club/parking-b': portrait('siphanus', 185),
+  'club/sueur-comptoir': portrait('patrick-balkanusse', 55),
+  'club/dernier-metro': portrait('magalie-bredouille', 240),
+  'club/mousse-party': portrait('afida-tourments', 340),
 }
 
 function hueOf(seed: string): number {
