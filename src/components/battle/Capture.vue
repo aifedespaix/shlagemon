@@ -2,6 +2,7 @@
 import type { DexShlagemon } from '~/type'
 import type { CaptureState } from '~/utils/captureProgress'
 import { toast } from '~/modules/toast'
+import { NET_FACTOR } from '~/stores/throwables'
 import { ballColors } from '~/utils/ball'
 import { rollCapture } from '~/utils/capture'
 import { captureLevel, formatChance } from '~/utils/captureDisplay'
@@ -68,7 +69,7 @@ const { fmt } = useNumberFormat()
 
 const enemyRef = toRef(props, 'enemy')
 const enemyHpRef = toRef(props, 'enemyHp')
-const { ball, ballCount, chance, needsBadge, tooWeak, neededBall, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
+const { ball, ballCount, chance, netGain, needsBadge, tooWeak, neededBall, interest, saturation, inviting } = useCaptureStatus(enemyRef, enemyHpRef)
 
 /** Effet d'une capture sur l'exemplaire déjà possédé (doublon), sinon null. */
 const duplicate = computed(() => props.enemy
@@ -194,7 +195,13 @@ const label = computed(() => {
 /** Chance affichée, avec espace insécable : le « % » ne passe jamais à la ligne. */
 const chanceText = computed(() => formatChance(chance.value))
 /** Rien à afficher à droite quand un verrou ou une séquence remplace la chance. */
-const showChance = computed(() => !blocked.value && ballCount.value > 0 && phase.value === 'idle')
+// Filet en place : la chance reste visible pendant le lancer, pour voir ce qu'il change.
+const showChance = computed(() => !blocked.value && ballCount.value > 0
+  && (phase.value === 'idle' || (netGain.value !== null && working.value)))
+/** Ce que le filet ajoute : en points, ou le multiplicateur quand l'arrondi ne bouge pas. */
+const netText = computed(() => netGain.value
+  ? `+${netGain.value}`
+  : `×${fmt(NET_FACTOR)}`)
 
 /** Importance du bouton : plein seulement quand la balle conseille fortement de lancer. */
 const variant = computed(() => inviting.value && !ballDisabled.value
@@ -438,7 +445,13 @@ defineExpose({ open })
           <span v-else-if="phase === 'caught'" class="i-carbon-checkmark" aria-hidden="true" />
           <span v-else-if="phase === 'escape'" class="i-carbon-close" aria-hidden="true" />{{ label }}
         </b>
-        <em v-if="showChance" class="cap-chance">{{ chanceText }}</em>
+        <span v-if="showChance" class="cap-odds">
+          <em :key="String(netGain !== null)" class="cap-chance" :class="{ netted: netGain !== null }" data-test="capture-chance">
+            <span v-if="netGain !== null" class="i-shlag:net" aria-hidden="true" />{{ chanceText }}
+          </em>
+          <!-- Ce que le filet vient d'ajouter s'affiche un instant, sans prendre de place. -->
+          <span v-if="netGain !== null" :key="netText" class="cap-gain" aria-hidden="true">{{ netText }}</span>
+        </span>
       </span>
       <span
         class="cap-bar"
@@ -452,6 +465,11 @@ defineExpose({ open })
         <i v-if="busy && phase !== 'caught' && phase !== 'escape'" class="stripe" aria-hidden="true" />
         <template v-else-if="!blocked">
           <i class="fill" :style="{ width: `${Math.min(100, chance)}%` }" />
+          <i
+            v-if="netGain"
+            class="gain"
+            :style="{ left: `${Math.max(0, chance - netGain)}%`, width: `${netGain}%` }"
+          />
           <i class="mark" style="left: 15%" />
           <i class="mark" style="left: 40%" />
         </template>
@@ -609,7 +627,78 @@ defineExpose({ open })
   margin-right: 3px;
   vertical-align: -2px;
 }
+.cap-odds {
+  position: relative;
+  flex: none;
+}
+/* Sous filet, la chance passe en pastille turquoise : ça se voit sans lire. */
+.cap-chance.netted {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 99px;
+  background: #0f766e;
+  color: #fff;
+  padding: 0 6px 0 4px;
+  font-size: 13px;
+  line-height: 17px;
+  animation: net-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.6) 0.5s both;
+}
+/* Posé sur la pastille (la carte rogne ce qui dépasse) : le gain d'abord, puis la chance. */
+.cap-gain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #0f766e;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: net-gain 1.6s ease-out 0.5s both;
+}
+@keyframes net-gain {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  15% {
+    opacity: 1;
+    scale: 1.25;
+  }
+  30%,
+  80% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes net-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.gain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #14b8a6;
+  transition:
+    left 0.4s ease,
+    width 0.4s ease;
+}
 .cap-chance {
+  display: block;
   flex: none;
   font-size: 14px;
   font-style: normal;

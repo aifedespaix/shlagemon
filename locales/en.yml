@@ -468,6 +468,7 @@ components:
         kingLocked: Kings only
         enemy: On it
         self: On you
+      waitCapture: After the catch
     FoeItem:
       grenade: '{name} pulls a grenade pin! −{n}'
       lid: '{name} pulls out a Lid: the next hits are softened.'
@@ -5904,7 +5905,7 @@ components:
       upgrade: Level {n} · {price} pure Schlags
       upgradeGain: Goes from +{from} to +{to} chance points.
       tenacity: Tenacity
-      tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes. Even without the belt, throw number {pity} on the same enemy always succeeds.
+      tenacityText: Each missed Master on the same enemy gives +{step} chance point on the next throw, up to +{max} points. Resets on capture or when the enemy changes.
       specs: Specialization
       specLocked: Needs belt level {n} (it is level {level}).
       specRankNow: Rank {rank} of 2

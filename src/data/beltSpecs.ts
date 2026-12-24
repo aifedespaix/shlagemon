@@ -27,12 +27,6 @@ export const BELT_TENACITY_STEP = 0.5
 /** … jusqu'à ce nombre de lancers ratés (soit +2,5 points au plus). */
 export const BELT_TENACITY_MAX_FAILS = 5
 
-/**
- * Garantie anti-malchance : le Nᵉ lancer de Master sur le même ennemi réussit à
- * coup sûr. Elle ne demande pas la ceinture.
- */
-export const MASTER_PITY_THROWS = 10
-
 /** Rang (0 à 2) d'une spécialisation selon le niveau de ceinture. */
 export function beltSpecRank(level: number): 0 | 1 | 2 {
   return level >= BELT_SPEC_LEVELS[1]

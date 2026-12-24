@@ -161,6 +161,9 @@ onBeforeUnmount(() => {
   battleStore.captureBusy = false
 })
 
+/** Une ball est en jeu, de son envol au verdict. */
+const captureBusy = computed(() => capturing.value || captureState.value !== null)
+
 /** L'extension de capture n'existe que face à un sauvage capturable. */
 const showCapture = computed(() => props.captureEnabled && props.captureLock !== 'trainer')
 
@@ -401,6 +404,14 @@ watch(enemyHeal, (heal) => {
 })
 
 const enemyEffects = computed(() => enemyKitEffects(displayedEnemy.value))
+
+/**
+ * Face à un sauvage, le filet passe même combat arrêté (ball en vol, Croa qui
+ * enchaîne) ; ailleurs il suit les autres objets.
+ */
+const netBusy = computed(() => enemyHp.value <= 0 || playerHp.value <= 0
+  || captureState.value?.phase === 'caught'
+  || (!showCapture.value && !battleActive.value))
 
 const grenadeBlast = computed(() => grenadeAmount(true))
 const enemyTags = computed(() => [
@@ -919,6 +930,11 @@ function onClick(e: MouseEvent) {
             <BattleToast v-if="enemyEffect" :message="enemyEffect" :variant="enemyVariant" />
           </div>
         </Transition>
+        <BattleNetCage
+          v-if="throws.netted === displayedEnemy.id && enemyHp > 0"
+          :key="displayedEnemy.id"
+          :tight="capturing"
+        />
         <BattleClickPops :entries="clickPops" />
         <BattlePotionFx v-if="potionFx?.kind === 'hit'" :key="potionFx.id" kind="hit" :amount="potionFx.amount" />
         <BattleRewardPops />
@@ -1014,7 +1030,9 @@ function onClick(e: MouseEvent) {
             <BattleItemDock
               :mode="props.items"
               :enemy="displayedEnemy"
-              :busy="!battleActive || capturing || enemyHp <= 0 || playerHp <= 0"
+              :busy="!battleActive || enemyHp <= 0 || playerHp <= 0"
+              :capturing="captureBusy"
+              :net-busy="netBusy"
               :overlay-target="sceneEl"
               :enemy-area="enemyArea"
               :player-area="playerArea"

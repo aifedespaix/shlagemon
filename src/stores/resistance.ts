@@ -2,7 +2,7 @@ import type { BeltSpecId } from '~/data/beltSpecs'
 import type { ResistancePerk } from '~/data/resistance'
 import { defineStore } from 'pinia'
 import { ANOMALY_MAX_RARITY } from '~/constants/progression'
-import { BELT_RESPEC_COST, beltSpecRank, beltSpecValue, MASTER_PITY_THROWS, tenacityPoints } from '~/data/beltSpecs'
+import { BELT_RESPEC_COST, beltSpecRank, beltSpecValue, tenacityPoints } from '~/data/beltSpecs'
 import { captureBelt } from '~/data/items/wearables/captureBelt'
 import { spaceCroa } from '~/data/items/wearables/spaceCroa'
 import {
@@ -116,11 +116,6 @@ export const useResistanceStore = defineStore('resistance', () => {
     if (!beltOwned.value || !enemyId || tenacityTarget.value !== enemyId)
       return 0
     return tenacityPoints(tenacityFails.value)
-  }
-
-  /** Vrai quand le prochain lancer de Master sur cet ennemi est assuré. */
-  function masterGuaranteed(enemyId: string | null | undefined): boolean {
-    return !!enemyId && tenacityTarget.value === enemyId && tenacityFails.value >= MASTER_PITY_THROWS - 1
   }
 
   /** Enregistre un lancer de Master raté sur cet ennemi. */
@@ -254,7 +249,6 @@ export const useResistanceStore = defineStore('resistance', () => {
     tenacityFails,
     tenacityTarget,
     tenacityFor,
-    masterGuaranteed,
     recordMasterFail,
     resetTenacity,
     nextBeltPoints,

@@ -14,8 +14,12 @@ const props = defineProps<{
   /** Ce que le combat autorise. */
   mode: 'wild' | 'trainer' | 'king' | 'boss' | 'forbidden'
   enemy: DexShlagemon
-  /** Ni combat en cours, ni capture : on ne lance pas. */
+  /** Combat arrêté : on ne lance pas. */
   busy: boolean
+  /** Une ball est lancée : seul le filet passe. */
+  capturing: boolean
+  /** Le filet, lui, ne passe pas (personne à attraper). */
+  netBusy: boolean
   overlayTarget: HTMLElement | null
   enemyArea: HTMLElement | null
   playerArea: HTMLElement | null
@@ -69,8 +73,13 @@ const name = computed(() => isKing.value
     ? t(item.value.name)
     : '')
 const redundant = computed(() => !!item.value && throws.redundant(item.value, props.enemy.id))
+/** Le filet est le seul objet qui se lance pendant une capture. */
+const waiting = computed(() => props.capturing && item.value?.kind !== 'net')
+const stopped = computed(() => item.value?.kind === 'net'
+  ? props.netBusy
+  : props.busy || props.capturing)
 const off = computed(() => {
-  if (props.mode === 'forbidden')
+  if (waiting.value || props.mode === 'forbidden')
     return true
   if (isKing.value)
     return king.used
@@ -89,6 +98,12 @@ const line = computed(() => {
   if (props.mode === 'forbidden') {
     return {
       text: t('components.battle.ItemDock.forbidden'),
+      tone: '',
+    }
+  }
+  if (waiting.value) {
+    return {
+      text: t('components.battle.ItemDock.waitCapture'),
       tone: '',
     }
   }
@@ -218,7 +233,7 @@ function launch() {
   const thrown = item.value
   if (!thrown)
     return
-  if (props.busy || off.value || !throws.use(thrown, props.enemy.id)) {
+  if (stopped.value || off.value || !throws.use(thrown, props.enemy.id)) {
     pulse('nope')
     vibrate(HAPTIC.tick)
     return
@@ -254,7 +269,7 @@ function cancelHold() {
 function startHold() {
   if (!isKing.value || holding.value)
     return
-  if (king.used || props.busy) {
+  if (king.used || stopped.value) {
     pulse('nope')
     return
   }
@@ -277,7 +292,7 @@ function onClick(e: MouseEvent) {
   if (!isKing.value)
     launch()
   // Au clavier (Entrée), pas de maintien possible : la potion part d'un coup.
-  else if (e.detail === 0 && !king.used && !props.busy)
+  else if (e.detail === 0 && !king.used && !stopped.value)
     king.activate(props.enemy)
 }
 
