@@ -81,6 +81,10 @@ export function getZoneTrack(id: ZoneId, type: ZoneType): string | undefined {
     : getZoneBattleTrack(id)
 }
 
+/** La Palombière et les duels de cartes contre Zemmerde. */
+export const PALOMBIERE_MUSIC = '/audio/musics/appeaux/palombiere.ogg'
+export const APPEAU_DUEL_MUSIC = '/audio/musics/appeaux/duel.ogg'
+
 const homeTracks = Object.values(createTrackMap(homeFiles))
 const festivalTracks = createTrackMap(festivalFiles)
 

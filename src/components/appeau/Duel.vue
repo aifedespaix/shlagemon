@@ -4,6 +4,7 @@ import type { DexShlagemon } from '~/type/shlagemon'
 import { DUEL_ITEMS, duelMon, duelRule, duelSpecies, foeEdge, TEAM_SIZE } from '~/data/appeauDuels'
 import { appeaux } from '~/data/appeaux'
 import { zemmerde } from '~/data/bar/regulars'
+import { APPEAU_DUEL_MUSIC, PALOMBIERE_MUSIC } from '~/data/music'
 
 /**
  * Le duel qui clôt une suite d'appeau : on retourne les cartes prêtées, on en
@@ -257,6 +258,12 @@ useVillageExitGuard(() => fighting.value
 
 // Comme en arène : potions du joueur en pause, sac et Shlagédex fermés, principal rendu à la sortie.
 let savedActive: DexShlagemon | null = null
+onMounted(() => audio.fadeToMusic(APPEAU_DUEL_MUSIC))
+// En quittant le village, c'est la musique de la destination qui prend le relais.
+onUnmounted(() => {
+  if (useMainPanelStore().current === 'palombiere')
+    audio.fadeToMusic(PALOMBIERE_MUSIC)
+})
 onMounted(() => {
   savedActive = dex.activeShlagemon
   dex.suspendEffects()

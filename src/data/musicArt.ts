@@ -34,6 +34,8 @@ const SPECIAL: Record<string, MusicArt> = {
   'arenas/arena80': arena(25, 180),
   'arenas/arena99': arena(350, 140),
   'arenas/preparation': arena(175, 320),
+  'appeaux/palombiere': villageIcon('palombiere', 80),
+  'appeaux/duel': portrait('eric-zemmerde', 0),
   // No portrait of aife in the game: the game logo stands in.
   'character/aife': icon('/logo.webp', 320),
   'character/au-veau-couche': portrait('ondejeune', 230),

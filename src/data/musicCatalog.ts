@@ -153,6 +153,13 @@ const DEFS: readonly ArtistDef[] = [
           c('nadine-moranus', 'Nadine Moranus'),
         ],
       ],
+      [
+        'Ouverture de la chasse',
+        [
+          ['appeaux/palombiere', 'Affût à la Palombière'],
+          ['appeaux/duel', 'Zemmerde abat ses cartes'],
+        ],
+      ],
     ],
   ],
   [

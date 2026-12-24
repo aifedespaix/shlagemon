@@ -1,6 +1,6 @@
 import type { ZoneId, ZoneType } from '~/type/zone'
 import { defineStore } from 'pinia'
-import { getArenaTrack, getCharacterTrack, getZoneBattleTrack, getZoneTrack } from '~/data/music'
+import { getArenaTrack, getCharacterTrack, getZoneBattleTrack, getZoneTrack, PALOMBIERE_MUSIC } from '~/data/music'
 import { useZoneAccess } from '~/stores/zoneAccess'
 
 export const useUIStore = defineStore('ui', () => {
@@ -44,6 +44,7 @@ export const useUIStore = defineStore('ui', () => {
     dojo: '/audio/musics/dojo.ogg',
     breeding: '/audio/musics/breeding.ogg',
     laboratory: '/audio/musics/laboratory/space.ogg',
+    palombiere: PALOMBIERE_MUSIC,
   }
   /** The home / main menu is showing: the saved zone's music must not play there. */
   const onMenu = () => {
