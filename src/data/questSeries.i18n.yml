@@ -595,6 +595,39 @@ fr:
         title: Battre 15 rois
         line: '« Quinze rois. Ensuite il faudra bien que quelqu''un commande. Je dis ça, je dis rien. J''ai un costume, c''est tout. »'
         hint: Bats le roi de 15 zones différentes.
+  disco:
+    title: La résidence de DJ Merdant
+    reward: Merdant t'inscrit sur la liste des invités. C'est la seule liste de sa carrière dont personne n'a à se plaindre.
+    outro: 'DJ Merdant : « Douze morceaux, et vous avez dansé sur chacun sans poser de question. Le public idéal. Je vais en parler à mes collègues. »'
+    steps:
+      '1':
+        title: Danser une fois
+        line: '« La nuit, je ne classe plus les espèces. Je les fais danser. Par ordre de taille, c''est tout. »'
+        hint: 'Cassos Land › Le Schlagumba : termine un morceau.'
+      '2':
+        title: Boire 3 verres en boîte
+        line: « Hydratez-vous. La science recommande l'eau, mais la science n'a pas de pourcentage sur les consommations. »
+        hint: 'Le Schlagumba : le bouton chope, au bar ou en pleine danse.'
+      '3':
+        title: Danser sur 5 morceaux différents
+        line: « Variez. Un échantillon d'un seul morceau n'a aucune valeur scientifique. Ma mère me le répète. »
+        hint: 'Le Schlagumba : 5 morceaux différents, menés au bout.'
+      '4':
+        title: Obtenir un rang A
+        line: « Je note la piste. C'est plus fort que moi. Ne me décevez pas, je n'ai qu'une colonne pour les décevants. »
+        hint: 'Le Schlagumba : finis un morceau avec le rang A ou S.'
+      '5':
+        title: Réussir un sans-faute
+        line: « Pas une flèche à côté. Chaque chose à sa place, chaque pied dans sa case. Ce n'est que de la méthode. »
+        hint: 'Le Schlagumba : un morceau sans aucun raté (en Pépère, ça compte).'
+      '6':
+        title: Tenir en Possédé
+        line: « Le niveau supérieur. Je dis « supérieur » au sens musical. Uniquement musical. »
+        hint: 'Le Schlagumba : finis un morceau en Possédé avec le rang B ou mieux.'
+      '7':
+        title: Danser sur 12 morceaux différents
+        line: « Il me faut l'inventaire complet. Enfin, douze. Ensuite je range mes disques en deux tas. »
+        hint: 'Le Schlagumba : 12 morceaux différents, menés au bout.'
   dodo:
     title: Professionnel du sommeil
     reward: 'Elizabeth te cède le meilleur lit de son étude clinique. L''étude n''existe pas, le lit si.'
@@ -1256,6 +1289,39 @@ en:
         title: Beat 15 kings
         line: '''Fifteen kings. After that someone will have to take charge. Just saying. I own a uniform, that''s all.'''
         hint: Beat the king of 15 different zones.
+  disco:
+    title: DJ Merdant's residency
+    reward: Merdant puts you on the guest list. The only list of his career nobody has to complain about.
+    outro: 'DJ Merdant: ''Twelve tracks, and you danced to every one without asking a question. The ideal audience. I will tell my colleagues.'''
+    steps:
+      '1':
+        title: Dance once
+        line: '''At night I stop classifying species. I make them dance. By height, that is all.'''
+        hint: 'Cassos Land › Le Schlagumba: finish a track.'
+      '2':
+        title: Have 3 drinks at the club
+        line: '''Stay hydrated. Science recommends water, but science gets no cut on the bar.'''
+        hint: 'Le Schlagumba: the beer mug button, at the bar or mid-dance.'
+      '3':
+        title: Dance to 5 different tracks
+        line: '''Vary. A sample of one track has no scientific value. My mother keeps telling me.'''
+        hint: 'Le Schlagumba: 5 different tracks, danced to the end.'
+      '4':
+        title: Get an A rank
+        line: '''I grade the dance floor. I cannot help it. Do not disappoint me, I only have one column for disappointments.'''
+        hint: 'Le Schlagumba: finish a track with rank A or S.'
+      '5':
+        title: Pull off a full combo
+        line: '''Not one arrow astray. Everything in its place, every foot in its box. It is only method.'''
+        hint: 'Le Schlagumba: a track without a single miss (the easy level counts).'
+      '6':
+        title: Survive the Possessed level
+        line: '''The superior level. I mean superior in the musical sense. Purely musical.'''
+        hint: 'Le Schlagumba: finish a track on the hardest level with rank B or better.'
+      '7':
+        title: Dance to 12 different tracks
+        line: '''I need the full inventory. Well, twelve. Then I sort my records into two piles.'''
+        hint: 'Le Schlagumba: 12 different tracks, danced to the end.'
   dodo:
     title: Professional sleeper
     reward: 'Elizabeth gives you the best bed in her clinical trial. The trial does not exist, the bed does.'

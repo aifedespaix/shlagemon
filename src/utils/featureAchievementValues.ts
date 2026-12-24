@@ -108,6 +108,7 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     'nightowl',
     'craft',
     'dance',
+    'clubdrink',
   ])
     values[key] = tally(key)
   return values

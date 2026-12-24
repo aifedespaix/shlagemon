@@ -426,6 +426,7 @@ export const useBarStore = defineStore('bar', () => {
     now.value = new Date(at)
     drunkUntil.value = addDrink(drunkUntil.value, at)
     drunkTotalMs.value = drunkUntil.value - at
+    notifyAchievement({ type: 'tally', key: 'clubdrink' })
     return true
   }
 
