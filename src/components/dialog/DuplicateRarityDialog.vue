@@ -6,20 +6,7 @@ import { superShlageball } from '~/data/items/shlageball'
 const emit = defineEmits(['done'])
 const { t } = useI18n()
 const inventory = useInventoryStore()
-const dex = useShlagedexStore()
-const gameState = useGameStateStore()
-
-const starterName = computed(() => {
-  const id = gameState.starterId
-  if (!id)
-    return ''
-  const mon = dex.shlagemons.find(m => m.base.id === id)
-  return mon
-    ? t(mon.base.name)
-    : ''
-})
-
-const LAST = 3
+const LAST = 4
 const dialogTree = computed<DialogNode[]>(() => Array.from({ length: LAST }, (_, i) => {
   const n = i + 1
   const key = `components.dialog.DuplicateRarityDialog.steps.step${n}`
@@ -50,7 +37,7 @@ const dialogTree = computed<DialogNode[]>(() => Array.from({ length: LAST }, (_,
   }
   return {
     id: `step${n}`,
-    text: t(`${key}.text`, { starter: starterName.value }),
+    text: t(`${key}.text`),
     responses,
   }
 }))

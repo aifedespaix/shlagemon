@@ -1,32 +1,42 @@
 fr:
   steps:
     step1:
-      text: "Tiens, un doublon ! Capturer un Shlagémon que tu possèdes déjà fait monter sa rareté, la vraie force d'un Shlagémon. Côté niveau, ça dépend de l'adversaire."
+      text: 'Tiens, un doublon ! Recapturer un Shlagémon que tu as déjà fait monter sa rareté, sa vraie force.'
       responses:
-        next: Voir les cas
+        next: Comment ça ?
     step2:
-      text: "① Pas plus rare que le tien : +1 de rareté, niveau intact.\n② Plus rare et plus haut niveau : tu prends sa rareté et son niveau. Ex. rareté 10 niv. 30 face à rareté 25 niv. 40 : tu passes rareté 25, niv. 40.\n③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point gagné, sans descendre sous le sien. Ex. rareté 10 niv. 30 face à rareté 15 niv. 10 : rareté 15, niv. 25."
+      text: "S'il n'est pas plus rare que le tien : +1 de rareté, et ton niveau ne bouge pas."
       responses:
         back: Retour
-        next: Suite
+        next: Et s'il est plus rare ?
     step3:
-      text: "La rareté plafonne à 100 (200 pendant l'anomalie, avec une perte de niveaux divisée par 5). Au maximum, un doublon ne rapporte plus rien, sauf un shiny qui te manque. L'infobulle du bouton de capture te rappelle tout ça avant de lancer. Certains Shlagémons, comme ton {starter}, relient leur rareté à leur niveau. Prends cette Super Shlagéball !"
+      text: 'Plus rare et de plus haut niveau : tu prends sa rareté et son niveau. Jackpot.'
+      responses:
+        back: Retour
+        next: Et s'il est plus faible ?
+    step4:
+      text: 'Plus rare mais de plus bas niveau : tu prends sa rareté, et tu perds 1 niveau par point gagné, sans descendre sous le sien. Tiens, une Super Shlagéball !'
       responses:
         back: Retour
         valid: Merci Professeur !
 en:
   steps:
     step1:
-      text: 'Looks like a duplicate! Capturing a Shlagémon you already own raises its rarity, the true strength of a Shlagémon. Levels depend on the opponent.'
+      text: 'Looks like a duplicate! Catching a Shlagémon you already own raises its rarity, its true strength.'
       responses:
-        next: Show me
+        next: How so?
     step2:
-      text: "① Not rarer than yours: +1 rarity, level untouched.\n② Rarer and higher level: you take its rarity and its level. E.g. rarity 10 lvl 30 vs rarity 25 lvl 40: you become rarity 25, lvl 40.\n③ Rarer but lower level: you take its rarity and lose 1 level per point gained, never below its level. E.g. rarity 10 lvl 30 vs rarity 15 lvl 10: rarity 15, lvl 25."
+      text: "If it's not rarer than yours: +1 rarity, and your level doesn't move."
       responses:
         back: Back
-        next: Next
+        next: And if it's rarer?
     step3:
-      text: "Rarity caps at 100 (200 during the anomaly, with level loss divided by 5). Once maxed, a duplicate gives nothing, except a shiny you lack. The capture button's tooltip reminds you of all this before you throw. Some Shlagémons, like your {starter}, link their rarity to their level. Take this Super Shlagéball!"
+      text: 'Rarer and higher level: you take its rarity and its level. Jackpot.'
+      responses:
+        back: Back
+        next: And if it's weaker?
+    step4:
+      text: 'Rarer but lower level: you take its rarity, and lose 1 level per point gained, never below its level. Here, have a Super Shlagéball!'
       responses:
         back: Back
         valid: Thanks, Professor!

@@ -317,7 +317,7 @@ function launch() {
   <UiModal v-model="open" :title="mission && !isWide ? t(`${k}.missions.${mission.id}.name`) : t(`${k}.title`)" size="xl" fill>
     <div class="min-h-0 flex flex-1 flex-col gap-3">
       <!-- Mode : il change les missions réalisables et les Shlagémons utilisables -->
-      <div class="grid grid-cols-2 shrink-0 gap-1 rounded-xl bg-slate-100 p-1 text-sm dark:bg-white/10" role="group" :aria-label="t(`${k}.modeLabel`)">
+      <div v-if="anomaly.active" class="grid grid-cols-2 shrink-0 gap-1 rounded-xl bg-slate-100 p-1 text-sm dark:bg-white/10" role="group" :aria-label="t(`${k}.modeLabel`)">
         <button
           type="button"
           class="min-h-11 flex flex-col items-center justify-center rounded-lg px-2 py-1 text-center leading-tight"
@@ -330,14 +330,13 @@ function launch() {
         </button>
         <button
           type="button"
-          class="min-h-11 flex flex-col items-center justify-center rounded-lg px-2 py-1 text-center leading-tight disabled:cursor-not-allowed disabled:opacity-60"
+          class="min-h-11 flex flex-col items-center justify-center rounded-lg px-2 py-1 text-center leading-tight"
           :class="mode === 'resources' ? 'bg-amber-600 text-white shadow' : ''"
           :aria-pressed="mode === 'resources'"
-          :disabled="!anomaly.active"
           @click="setMode('resources')"
         >
           <b>{{ t(`${k}.modeResources`) }}</b>
-          <span class="text-xs opacity-90">{{ anomaly.active ? t(`${k}.modeResourcesHint`, { n: RESOURCE_MULTIPLIER, rarity: RESOURCE_MIN_RARITY }) : t(`${k}.modeResourcesLocked`, { rarity: RESOURCE_MIN_RARITY }) }}</span>
+          <span class="text-xs opacity-90">{{ t(`${k}.modeResourcesHint`, { n: RESOURCE_MULTIPLIER, rarity: RESOURCE_MIN_RARITY }) }}</span>
         </button>
       </div>
 

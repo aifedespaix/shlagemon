@@ -610,28 +610,26 @@ components:
     DuplicateRarityDialog:
       steps:
         step1:
-          text: Tiens, un doublon ! Capturer un Shlagémon que tu possèdes déjà fait monter sa rareté, la vraie force d'un Shlagémon. Côté niveau, ça dépend de l'adversaire.
+          text: Tiens, un doublon ! Recapturer un Shlagémon que tu as déjà fait monter sa rareté, sa vraie force.
           responses:
-            next: Voir les cas
+            next: Comment ça ?
         step2:
-          text: |-
-            ① Pas plus rare que le tien : +1 de rareté, niveau intact.
-            ② Plus rare et plus haut niveau : tu prends sa rareté et son niveau. Ex. rareté 10 niv. 30 face à rareté 25 niv. 40 : tu passes rareté 25, niv. 40.
-            ③ Plus rare mais plus bas niveau : tu prends sa rareté et tu perds 1 niveau par point gagné, sans descendre sous le sien. Ex. rareté 10 niv. 30 face à rareté 15 niv. 10 : rareté 15, niv. 25.
+          text: "S'il n'est pas plus rare que le tien : +1 de rareté, et ton niveau ne bouge pas."
           responses:
             back: Retour
-            next: Suite
+            next: Et s'il est plus rare ?
         step3:
-          text: La rareté plafonne à 100 (200 pendant l'anomalie, avec une perte de niveaux divisée par 5). Au maximum, un doublon ne rapporte plus rien, sauf un shiny qui te manque. L'infobulle du bouton de capture te rappelle tout ça avant de lancer. Certains Shlagémons, comme ton {starter}, relient leur rareté à leur niveau. Prends cette Super Shlagéball !
+          text: 'Plus rare et de plus haut niveau : tu prends sa rareté et son niveau. Jackpot.'
           responses:
             back: Retour
-            next: Suite
+            next: Et s'il est plus faible ?
             valid: Merci Professeur !
         step4:
-          text: "Capturer un doublon fait monter la rareté de ton Shlagémon. Côté niveau, ça dépend de l'adversaire : trois cas."
+          text: 'Plus rare mais de plus bas niveau : tu prends sa rareté, et tu perds 1 niveau par point gagné, sans descendre sous le sien. Tiens, une Super Shlagéball !'
           responses:
             back: Retour
             next: Voir les cas
+            valid: Merci Professeur !
         step5:
           text: '① Pas plus rare que le tien : +1 de rareté, ton niveau ne bouge pas. ② Plus rare ET plus haut niveau : tu prends sa rareté ET son niveau. Exemple : le tien est rareté 10 niveau 30, lui rareté 25 niveau 40. Résultat : rareté 25, niveau 40.'
           responses:
@@ -4957,7 +4955,7 @@ components:
       gains: +{rarity} rar. · +{levels} niv.
       allMaxedTitle: Ceux qui conviennent sont déjà au maximum
       allMaxedResources: Ils n’ont plus rien à monter. En mode ressources, tu peux les envoyer quand même et ramener plus de butin.
-      allMaxedLocked: Ils n’ont plus rien à monter. Capture ou choisis un Shlagémon à faire progresser ; le mode ressources s’ouvre après l’anomalie.
+      allMaxedLocked: Ils n’ont plus rien à monter. Capture ou choisis un Shlagémon à faire progresser.
       toResources: Passer en mode ressources
       allBusy: Les Shlagémons qui conviennent sont déjà occupés, attends leur retour.
       noneFits: Aucun de tes Shlagémons ne remplit les conditions de tous les postes.
@@ -6332,7 +6330,7 @@ components:
           help: Gagnés contre les dresseurs. Pour les objets rares.
         pur:
           name: ShlagPurs
-          help: Récoltés pendant l'anomalie et au labo.
+          help: Récoltés au labo.
         chips:
           name: Jetons
           help: La monnaie du casino.
@@ -6398,7 +6396,7 @@ components:
       night: Nuit
     Modal:
       title: Météo
-      rule: Les attaques des types favorisés font +20 %, les tiennes comme celles des ennemis, et ces types se croisent plus souvent. La météo s'arrête avec l'anomalie, et ne compte ni à l'arène ni au labo.
+      rule: Les attaques des types favorisés font +20 %, les tiennes comme celles des ennemis, et ces types se croisent plus souvent. La météo ne compte ni à l'arène ni au labo.
       none: aucun bonus
       inHours: Le temps change dans {h} h {min}.
       inMinutes: Le temps change dans {min} min.

@@ -65,7 +65,6 @@ fr:
   modeProgressHint: Rareté et niveaux
   modeResources: Ramener des ressources
   modeResourcesHint: 'ShlagPur ×{n}, 2 boîtes, rareté {rarity}'
-  modeResourcesLocked: 'Après l’anomalie, rareté {rarity}'
   ultraChance: 'Coup critique possible : {n} % de revenir ultra shiny.'
   launchResources: 'Lancer · {n} ShlagPur et 2 boîtes'
   modeLabel: Type de sortie
@@ -73,7 +72,7 @@ fr:
   gains: '+{rarity} rar. · +{levels} niv.'
   allMaxedTitle: Ceux qui conviennent sont déjà au maximum
   allMaxedResources: Ils n’ont plus rien à monter. En mode ressources, tu peux les envoyer quand même et ramener plus de butin.
-  allMaxedLocked: Ils n’ont plus rien à monter. Capture ou choisis un Shlagémon à faire progresser ; le mode ressources s’ouvre après l’anomalie.
+  allMaxedLocked: Ils n’ont plus rien à monter. Capture ou choisis un Shlagémon à faire progresser.
   toResources: Passer en mode ressources
   allBusy: Les Shlagémons qui conviennent sont déjà occupés, attends leur retour.
   noneFits: Aucun de tes Shlagémons ne remplit les conditions de tous les postes.
@@ -177,7 +176,6 @@ en:
   modeProgressHint: Rarity and levels
   modeResources: Bring back resources
   modeResourcesHint: 'ShlagPur ×{n}, 2 boxes, rarity {rarity}'
-  modeResourcesLocked: 'After the anomaly, rarity {rarity}'
   ultraChance: 'Critical hit possible: {n}% chance to return ultra shiny.'
   launchResources: 'Launch · {n} ShlagPur and 2 boxes'
   modeLabel: Mission type
@@ -185,7 +183,7 @@ en:
   gains: '+{rarity} rar. · +{levels} lvl'
   allMaxedTitle: Those who qualify are already maxed
   allMaxedResources: They have nothing left to gain. In resources mode you can still send them and bring back more loot.
-  allMaxedLocked: They have nothing left to gain. Catch or pick a Shlagémon to train; resources mode opens after the anomaly.
+  allMaxedLocked: They have nothing left to gain. Catch or pick a Shlagémon to train.
   toResources: Switch to resources mode
   allBusy: The Shlagémons who qualify are busy, wait for them to return.
   noneFits: None of your Shlagémons meet the requirements for every slot.

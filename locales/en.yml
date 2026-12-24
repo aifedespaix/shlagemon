@@ -606,28 +606,26 @@ components:
     DuplicateRarityDialog:
       steps:
         step1:
-          text: Looks like a duplicate! Capturing a Shlagémon you already own raises its rarity, the true strength of a Shlagémon. Levels depend on the opponent.
+          text: Looks like a duplicate! Catching a Shlagémon you already own raises its rarity, its true strength.
           responses:
-            next: Show me
+            next: How so?
         step2:
-          text: |-
-            ① Not rarer than yours: +1 rarity, level untouched.
-            ② Rarer and higher level: you take its rarity and its level. E.g. rarity 10 lvl 30 vs rarity 25 lvl 40: you become rarity 25, lvl 40.
-            ③ Rarer but lower level: you take its rarity and lose 1 level per point gained, never below its level. E.g. rarity 10 lvl 30 vs rarity 15 lvl 10: rarity 15, lvl 25.
+          text: "If it's not rarer than yours: +1 rarity, and your level doesn't move."
           responses:
             back: Back
-            next: Next
+            next: And if it's rarer?
         step3:
-          text: Rarity caps at 100 (200 during the anomaly, with level loss divided by 5). Once maxed, a duplicate gives nothing, except a shiny you lack. The capture button's tooltip reminds you of all this before you throw. Some Shlagémons, like your {starter}, link their rarity to their level. Take this Super Shlagéball!
+          text: 'Rarer and higher level: you take its rarity and its level. Jackpot.'
           responses:
             back: Back
-            next: Next
+            next: And if it's weaker?
             valid: Thanks, Professor!
         step4:
-          text: "Capturing a duplicate raises your Shlagémon's rarity. Levels depend on the opponent: three cases."
+          text: 'Rarer but lower level: you take its rarity, and lose 1 level per point gained, never below its level. Here, have a Super Shlagéball!'
           responses:
             back: Back
             next: Show me
+            valid: Thanks, Professor!
         step5:
           text: '① Not rarer than yours: +1 rarity, your level stays. ② Rarer AND higher level: you take its rarity AND its level. Example: yours is rarity 10 level 30, it is rarity 25 level 40. Result: rarity 25, level 40.'
           responses:
@@ -4950,7 +4948,7 @@ components:
       gains: +{rarity} rar. · +{levels} lvl
       allMaxedTitle: Those who qualify are already maxed
       allMaxedResources: They have nothing left to gain. In resources mode you can still send them and bring back more loot.
-      allMaxedLocked: They have nothing left to gain. Catch or pick a Shlagémon to train; resources mode opens after the anomaly.
+      allMaxedLocked: They have nothing left to gain. Catch or pick a Shlagémon to train.
       toResources: Switch to resources mode
       allBusy: The Shlagémons who qualify are busy, wait for them to return.
       noneFits: None of your Shlagémons meet the requirements for every slot.
@@ -6325,7 +6323,7 @@ components:
           help: Earned against trainers. For rare items.
         pur:
           name: ShlagPurs
-          help: Gathered during the anomaly and at the lab.
+          help: Gathered at the lab.
         chips:
           name: Chips
           help: The casino currency.
@@ -6391,7 +6389,7 @@ components:
       night: Night
     Modal:
       title: Weather
-      rule: Attacks of favoured types deal +20%, yours and the enemy's, and those types show up more often. Weather stops with the anomaly, and does not count in the arena or the lab.
+      rule: Attacks of favoured types deal +20%, yours and the enemy's, and those types show up more often. Weather does not count in the arena or the lab.
       none: no bonus
       inHours: The weather changes in {h} h {min}.
       inMinutes: The weather changes in {min} min.

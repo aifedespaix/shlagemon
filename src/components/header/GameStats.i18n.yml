@@ -15,7 +15,7 @@ fr:
       help: Gagnés contre les dresseurs. Pour les objets rares.
     pur:
       name: ShlagPurs
-      help: Récoltés pendant l'anomalie et au labo.
+      help: Récoltés au labo.
     chips:
       name: Jetons
       help: La monnaie du casino.
@@ -48,7 +48,7 @@ en:
       help: Earned against trainers. For rare items.
     pur:
       name: ShlagPurs
-      help: Gathered during the anomaly and at the lab.
+      help: Gathered at the lab.
     chips:
       name: Chips
       help: The casino currency.
