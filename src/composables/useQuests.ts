@@ -58,6 +58,7 @@ const PANEL_OF: Record<PoiTarget, string> = {
   poulailler: 'poulailler',
   restHome: 'restHome',
   shop: 'shop',
+  workbench: 'workbench',
 }
 
 export interface QuestReward {
@@ -595,6 +596,7 @@ export const useQuests = createSharedComposable(() => {
       poulailler: panel.showPoulailler,
       restHome: panel.showRestHome,
       shop: panel.showShop,
+      workbench: panel.showWorkbench,
     }
     show[poi]()
   }

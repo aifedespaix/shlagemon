@@ -9,7 +9,7 @@
  * - `cardFlip`: a Shlagémon card turned over (rustle of cardboard, then a slap).
  * - `cap*`: capture sequence (throw, suction, shakes, result, locked click).
  */
-export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | LootSfxKind | CaptureSfxKind
+export type SynthSfxKind = 'click' | 'playerAttack' | 'enemyAttack' | 'cardFlip' | CrySfxKind | WhistleSfxKind | LootSfxKind | CaptureSfxKind
 
 /** Les quatre cris du concours d'appeau : canard, chouette, sanglier, vache. */
 export type CrySfxKind = 'cry0' | 'cry1' | 'cry2' | 'cry3'
@@ -56,6 +56,86 @@ function cry(ctx: BaseAudioContext, destination: AudioNode, kind: CrySfxKind, vo
   osc.connect(env).connect(destination)
   osc.start(now)
   osc.stop(now + duration)
+}
+
+/** Sifflets essayés à la Palombière : un par appeau, plus le couac et le postillon. */
+export type WhistleSfxKind = 'whistle0' | 'whistle1' | 'whistle2' | 'whistle3' | 'whistle4' | 'whistle5' | 'whistle6' | 'whistle7' | 'whistle8' | 'whistle9' | 'whistle10' | 'whistleShort' | 'whistleLong'
+
+/** Du plus aigu (les morveux) au plus grave (la fin du monde) ; le dernier est celui de l'espace. */
+const WHISTLE_PITCHES = [
+  1568,
+  1397,
+  1175,
+  988,
+  880,
+  698,
+  587,
+  440,
+  330,
+  220,
+  1047,
+]
+const WHISTLE_WAVES: OscillatorType[] = [
+  'sine',
+  'sine',
+  'triangle',
+  'triangle',
+  'triangle',
+  'square',
+  'square',
+  'square',
+  'sawtooth',
+  'sawtooth',
+  'sine',
+]
+
+/** Une note de sifflet, avec son trémolo de bille. */
+function toot(ctx: BaseAudioContext, destination: AudioNode, at: number, duration: number, from: number, to: number, wave: OscillatorType, volume: number, warble: number) {
+  const osc = ctx.createOscillator()
+  osc.type = wave
+  osc.frequency.setValueAtTime(from, at)
+  osc.frequency.exponentialRampToValueAtTime(to, at + duration)
+  const lfo = ctx.createOscillator()
+  const depth = ctx.createGain()
+  lfo.frequency.value = warble
+  depth.gain.value = from * 0.03
+  lfo.connect(depth).connect(osc.frequency)
+  const env = ctx.createGain()
+  env.gain.setValueAtTime(0.0001, at)
+  env.gain.exponentialRampToValueAtTime(volume, at + 0.03)
+  env.gain.exponentialRampToValueAtTime(0.001, at + duration)
+  osc.connect(env).connect(destination)
+  for (const node of [osc, lfo]) {
+    node.start(at)
+    node.stop(at + duration)
+  }
+}
+
+function whistle(ctx: BaseAudioContext, destination: AudioNode, kind: WhistleSfxKind, volume: number) {
+  const now = ctx.currentTime
+  if (kind === 'whistleShort') {
+    toot(ctx, destination, now, 0.09, 1300, 1900, 'sine', volume * 0.2, 0)
+    return
+  }
+  if (kind === 'whistleLong') {
+    toot(ctx, destination, now, 0.5, 420, 90, 'sawtooth', volume * 0.18, 31)
+    return
+  }
+  const index = Number(kind.slice('whistle'.length))
+  const pitch = WHISTLE_PITCHES[index]
+  const wave = WHISTLE_WAVES[index]
+  const level = volume * (wave === 'sine' || wave === 'triangle'
+    ? 0.3
+    : 0.12)
+  // Deux coups : montant pour les sifflets pairs, descendant pour les autres.
+  const second = pitch * (index % 2
+    ? 0.75
+    : 1.335)
+  toot(ctx, destination, now, 0.2, pitch, pitch * 1.06, wave, level, 7 + index)
+  toot(ctx, destination, now + 0.23, 0.42, second, second * 0.96, wave, level, 9 + index)
+  // L'Appeau de l'espace répond tout seul, de très loin.
+  if (index === 10)
+    toot(ctx, destination, now + 0.72, 0.9, pitch * 2, pitch * 0.5, 'sine', level * 0.5, 4)
 }
 
 /**
@@ -731,6 +811,10 @@ export function playSynthSfx(
   }
   if (kind === 'cardFlip') {
     cardFlip(ctx, destination, volume)
+    return
+  }
+  if (kind.startsWith('whistle')) {
+    whistle(ctx, destination, kind as WhistleSfxKind, volume)
     return
   }
   if (kind in CRIES) {

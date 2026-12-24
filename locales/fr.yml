@@ -2274,7 +2274,31 @@ components:
       go: Y aller
       openCase: Mon étui
       waitAnomaly: Zemmerde ne trie que ce qui existe. Atteins d'abord cette tranche de niveaux.
-      done: Les dix sont là. L'Appeau de l'espace est dans ton étui.
+      done: Les dix sont là. L’Appeau de l’espace pend au râtelier.
+      rack: Râtelier à appeaux
+      space: Appeau de l’espace
+      spaceLore: Personne ne sait qui l’a taillé. Zemmerde dit que c’est lui.
+      charges: '{n}/{max} charges'
+      active: Sonne
+      activate: Activer
+      putAway: Ranger
+      activated: Autour de ton cou. Il sonnera dès ta prochaine zone sauvage.
+      stored: Raccroché. Les sauvages reprennent leurs niveaux.
+      closed: Aucune zone ouverte à ces niveaux pour l’instant.
+      empty: 'À bout de souffle : {wins} victoires sans sifflet rendent une charge.'
+      locked: Gagne d’abord l’{name}.
+      dial: Molette des niveaux
+      mine: Comme mon Shlagémon (niv. {n})
+      spot: Niveaux {min} à {max}
+      exact: Niveau {n} pile
+      blow: Maintenir pour siffler
+      blowHint: Relâche dans la zone verte.
+      short: Couac. Un pigeon ricane.
+      good: Une palombe répond. Elle est mal classée.
+      long: Tu as postillonné. Zemmerde le note.
+      streak: '{n} beaux coups d’affilée !'
+      quiet: Les bois se taisent. Zemmerde trouve ça louche.
+      goPc: Aller le lire sur un PC
   settings:
     AccessibilityTab:
       autoHide:
@@ -3162,6 +3186,8 @@ components:
       workbenchHint: Bricoler tes potions en trop
       nightclub: Le Schlagumba
       nightclubHint: Danser en rythme, pourboire à la clé
+      palombiere: La Palombière
+      palombiereHint: Le poste de tri d’Éric Zemmerde
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -6569,8 +6595,8 @@ components:
   appeau:
     CaseModal:
       title: Étui à appeaux
-      help: Un seul sifflet à la fois, sur les sauvages. Chacun vaincu use une charge ; {wins} victoires sans sifflet en rendent une.
-      grand: Appeau de l'espace
+      help: Les appeaux s’activent et se rangent à la Palombière, au Village Boule.
+      grand: Appeau de l’espace
       charges: '{n}/{max} charges'
       empty: Vide
       dial: Molette des niveaux
@@ -6581,6 +6607,9 @@ components:
       quest: Quête ›
       locked: Zone fermée
       putAway: Ranger (niveaux de la zone)
+      silent: Aucun sifflet ne sonne.
+      exact: Niveau {n}
+      go: Aller à la Palombière
     Contest:
       title: Concours d'appeau
       round: Manche {n} / {total}
@@ -6641,7 +6670,7 @@ components:
       won:
         line: « J’ai perdu parce que le système est contre moi. Prends ton sifflet. »
         levels: Sauvages de niveau {min} à {max}.
-        ok: Ranger dans l’étui
+        ok: L’accrocher au râtelier
       lost:
         line: « Je l’avais annoncé. J’annonce tout. »
         title: Perdu
@@ -11482,8 +11511,8 @@ data:
           hint: 3 morpions gagnés au Village Boule.
         '2':
           title: Appeau à Morveux 2/6
-          line: « Va dormir sur un canapé. Il faut savoir ce que font les assistés pour les dénoncer. »
-          hint: Une sieste sur le canapé.
+          line: « Va chez Caillou regarder sa télé. Il faut savoir ce que font les assistés pour les dénoncer. »
+          hint: 'Chez Caillou, au Village Boule : une séance télé sur son canapé.'
         '3':
           title: Appeau à Morveux 3/6
           line: « Cent victoires. Napoléon en a fait autant, je l'ai démontré au tome sept. »
@@ -11495,7 +11524,7 @@ data:
         '5':
           title: Appeau à Morveux 5/6
           line: « Démine. Ils en ont mis partout. Qui, « ils » ? Voilà bien une question suspecte. »
-          hint: Une partie de démineur gagnée sur le PC.
+          hint: Un démineur gagné sur le PC de Veaux du Gland.
         '6':
           title: Appeau à Morveux 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -11562,8 +11591,8 @@ data:
           hint: Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
         '22':
           title: Appeau à Tocards 4/6
-          line: « Les échecs. Les blancs commencent. C'est tout ce que je retiens du jeu. »
-          hint: Une partie d'échecs gagnée sur le PC.
+          line: "« Noircis les cases. Comme mes relectures de l'Histoire, mais à l'envers : je blanchis. »"
+          hint: Un picross résolu sur le PC de Caca Boudin.
         '23':
           title: Appeau à Tocards 5/6
           line: « Vends de l'ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »
@@ -11587,7 +11616,7 @@ data:
         '28':
           title: Appeau à Beaufs 4/6
           line: « Trois nuits à l'auberge. Note qui y dort. Simple curiosité d'historien. »
-          hint: 3 séjours à l'auberge.
+          hint: 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
         '29':
           title: Appeau à Beaufs 5/6
           line: « Répète mes cris sans te tromper. Ne pense pas, répète. C'est tout le principe de mon émission. »
@@ -11607,7 +11636,7 @@ data:
         '33':
           title: Appeau à Lourdauds 3/6
           line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
-          hint: Un sudoku résolu sur le PC.
+          hint: Un sudoku résolu sur le PC de Clito Land.
         '34':
           title: Appeau à Lourdauds 4/6
           line: « Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »
@@ -11615,7 +11644,7 @@ data:
         '35':
           title: Appeau à Lourdauds 5/6
           line: « Trois siestes. La France se réveillera quand j'aurai fini les miennes. »
-          hint: 3 siestes sur le canapé.
+          hint: 3 séances télé chez Caillou, au Village Boule.
         '36':
           title: Appeau à Lourdauds 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -11634,8 +11663,8 @@ data:
           hint: 200 Shlagémons capturés.
         '40':
           title: Appeau à Relous 4/6
-          line: "« Noircis les cases. Comme mes relectures de l'Histoire, mais à l'envers : je blanchis. »"
-          hint: Un picross résolu sur le PC.
+          line: « Les échecs. Les blancs commencent. C'est tout ce que je retiens du jeu. »
+          hint: Une partie d’échecs gagnée sur le PC de Giga Schlag.
         '41':
           title: Appeau à Relous 5/6
           line: "« Cherche sur Splotireichy. Mon émission n'y est plus : censure. Ou pas d'audience. Censure. »"
@@ -11659,7 +11688,7 @@ data:
         '46':
           title: Appeau à Cassos 4/6
           line: « Pousse des caisses dehors. Tu vois, tu sais le faire. »
-          hint: Un niveau de sokoban réussi.
+          hint: Un niveau de sokoban sur le PC de Cassos Land.
         '47':
           title: Appeau à Cassos 5/6
           line: « Ouvre vingt boîtes. L'une d'elles contient peut-être un lecteur de mon livre. »
@@ -11683,7 +11712,7 @@ data:
         '52':
           title: Appeau à Nervis 4/6
           line: « Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »
-          hint: 5 fusions à l'établi.
+          hint: 5 fusions à l’établi de Veaux du Gland.
         '53':
           title: Appeau à Nervis 5/6
           line: « Reforme des paires. Un même avec un même, c'est tout mon projet de société. »
@@ -12558,11 +12587,12 @@ data:
       name: Appeau à Morveux
       steps:
         '1': 3 morpions gagnés au Village Boule.
-        '2': Une sieste sur le canapé.
+        '2': 'Chez Caillou, au Village Boule : une séance télé sur son canapé.'
         '3': 100 combats gagnés.
         '4': Battre un roi ou une reine.
-        '5': Une partie de démineur gagnée sur le PC.
+        '5': Un démineur gagné sur le PC de Veaux du Gland.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Il sonne comme un nez qui coule. Zemmerde y classe tous ceux qui sont nés après lui.
     boutonneux:
       name: Appeau à Boutonneux
       steps:
@@ -12572,6 +12602,7 @@ data:
         '4': 3 œufs éclos au poulailler.
         '5': 5 mains gagnées au blackjack.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Une note qui mue en plein milieu. Pour la faune en pleine puberté.
     crevards:
       name: Appeau à Crevards
       steps:
@@ -12581,60 +12612,67 @@ data:
         '4': 10 objets donnés chez Émmosüce.
         '5': 3 combats d'arène gagnés.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Taillé dans un os rongé deux fois. Ne paie jamais sa tournée.
     tocards:
       name: Appeau à Tocards
       steps:
         '1': Un puissance 4 gagné.
         '2': Un élevage lancé à la pension.
         '3': Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.
-        '4': Une partie d'échecs gagnée sur le PC.
+        '4': Un picross résolu sur le PC de Caca Boudin.
         '5': Une vente d'ÉTRC gagnante.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Zemmerde jure que Jeanne d'Arc a soufflé dedans. Elle avait mieux à faire.
     beaufs:
       name: Appeau à Beaufs
       steps:
         '1': Un ShlagMind trouvé à Clito Land.
         '2': 2 entraînements finis au dojo.
         '3': 10 implants posés à l'usine.
-        '4': 3 séjours à l'auberge.
+        '4': 3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.
         '5': Gagner le concours de cris à la Palombière.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Il joue un klaxon de supporter. Il sent le pastis.
     lourdauds:
       name: Appeau à Lourdauds
       steps:
         '1': 5 vagues d'astéroïdes repoussées au labo.
         '2': 3 expéditions menées au labo.
-        '3': Un sudoku résolu sur le PC.
+        '3': Un sudoku résolu sur le PC de Clito Land.
         '4': Une donne de tarot gagnée.
-        '5': 3 siestes sur le canapé.
+        '5': 3 séances télé chez Caillou, au Village Boule.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Lourd à porter, pire à entendre. Les voisins ont déménagé.
     relous:
       name: Appeau à Relous
       steps:
         '1': 3 Shlagémons chromatiques capturés.
         '2': 10 œufs éclos.
         '3': 200 Shlagémons capturés.
-        '4': Un picross résolu sur le PC.
+        '4': Une partie d’échecs gagnée sur le PC de Giga Schlag.
         '5': 3 recherches sur Splotireichy.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Il insiste jusqu'à ce qu'on vienne. Même quand personne ne veut.
     cassos:
       name: Appeau à Cassos
       steps:
         '1': 10 victoires contre des rois ou des reines.
         '2': Un défi d'arène réussi.
         '3': 5 entraînements au dojo.
-        '4': Un niveau de sokoban réussi.
+        '4': Un niveau de sokoban sur le PC de Cassos Land.
         '5': 20 loot boxes ouvertes.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Tenu par du scotch. Zemmerde appelle ça le patrimoine.
     nervis:
       name: Appeau à Nervis
       steps:
         '1': 3 trocs sur Slip Road.
         '2': 10 tournées au bar.
         '3': 3 défis d'arène réussis.
-        '4': 5 fusions à l'établi.
+        '4': 5 fusions à l’établi de Veaux du Gland.
         '5': Une partie de paires gagnée au Village Giga Schlag.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Un coup de sifflet et ils accourent, matraque à la main.
     apocalypse:
       name: Appeau à Fin du Monde
       steps:
@@ -12644,6 +12682,7 @@ data:
         '4': 500 combats gagnés.
         '5': 20 victoires contre des rois ou des reines.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
+      lore: Zemmerde l'annonce tous les soirs depuis trente ans. Cette fois ça marche.
 layouts:
   NotFound:
     not-found: Page introuvable

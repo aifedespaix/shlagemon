@@ -9,13 +9,36 @@ en:
   levels: Wild Shlagémons of levels {min} to {max}
   password: Password from the manual
   submit: Say it
+  goPc: Go read it on a computer
   wrong: No. And I never said that word was different. You misread me.
   contest: Enter the contest
   replay: Replay the contest
   go: Take me there
-  openCase: My case
   waitAnomaly: Zemmerde only sorts what exists. Reach this band first.
-  done: All ten found. The Space Call is in your case.
+  done: All ten found. The Space Call hangs on the rack.
+  rack: Whistle rack
+  space: Space Call
+  spaceLore: No one knows who carved it. Zemmerde says he did.
+  charges: '{n}/{max} charges'
+  active: Calling
+  activate: Activate
+  putAway: Put it away
+  activated: Hung around your neck. It calls in your next wild zone.
+  stored: Back on the rack. Wild levels return to normal.
+  closed: No zone open at these levels yet.
+  empty: 'Out of breath: {wins} wins without a whistle give a charge back.'
+  locked: 'Earn the {name} first.'
+  dial: Level dial
+  mine: 'Same as my Shlagémon (lv. {n})'
+  spot: 'Levels {min} to {max}'
+  exact: 'Exactly level {n}'
+  blow: Hold to whistle
+  blowHint: Release in the green zone.
+  short: Squeak. A pigeon laughs.
+  good: A wood pigeon answers. It is badly sorted.
+  long: You spat. Zemmerde takes note.
+  streak: '{n} clean calls in a row!'
+  quiet: The woods are quiet. Zemmerde finds that suspicious.
 fr:
   title: La Palombière
   intro: 'Éric Zemmerde, historien. Les bois sont remplacés : des jeunes dans les herbes, les anciens poussés dehors. Je vais les trier par niveau. Toi tu travailles, moi j''ai un livre à finir.'
@@ -27,10 +50,33 @@ fr:
   levels: Sauvages de niveau {min} à {max}
   password: Mot de passe du mode d'emploi
   submit: Dire
+  goPc: Aller le lire sur un PC
   wrong: 'Non. Et je n''ai jamais dit que c''était ce mot. Tu m''as mal lu.'
   contest: Entrer dans le concours
   replay: Rejouer le concours
   go: Y aller
-  openCase: Mon étui
   waitAnomaly: 'Zemmerde ne trie que ce qui existe. Atteins d''abord cette tranche de niveaux.'
-  done: 'Les dix sont là. L''Appeau de l''espace est dans ton étui.'
+  done: Les dix sont là. L’Appeau de l’espace pend au râtelier.
+  rack: Râtelier à appeaux
+  space: Appeau de l’espace
+  spaceLore: Personne ne sait qui l’a taillé. Zemmerde dit que c’est lui.
+  charges: '{n}/{max} charges'
+  active: Sonne
+  activate: Activer
+  putAway: Ranger
+  activated: Autour de ton cou. Il sonnera dès ta prochaine zone sauvage.
+  stored: Raccroché. Les sauvages reprennent leurs niveaux.
+  closed: Aucune zone ouverte à ces niveaux pour l’instant.
+  empty: 'À bout de souffle : {wins} victoires sans sifflet rendent une charge.'
+  locked: 'Gagne d’abord l’{name}.'
+  dial: Molette des niveaux
+  mine: 'Comme mon Shlagémon (niv. {n})'
+  spot: 'Niveaux {min} à {max}'
+  exact: 'Niveau {n} pile'
+  blow: Maintenir pour siffler
+  blowHint: Relâche dans la zone verte.
+  short: Couac. Un pigeon ricane.
+  good: Une palombe répond. Elle est mal classée.
+  long: Tu as postillonné. Zemmerde le note.
+  streak: '{n} beaux coups d’affilée !'
+  quiet: Les bois se taisent. Zemmerde trouve ça louche.

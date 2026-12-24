@@ -42,7 +42,7 @@ en:
   won:
     line: '"I lost because the system is against me. Take your whistle."'
     levels: Wild Shlagémons of levels {min} to {max}.
-    ok: Put it in the case
+    ok: Hang it on the rack
   lost:
     line: '"I announced it. I announce everything."'
     title: Lost
@@ -92,7 +92,7 @@ fr:
   won:
     line: « J’ai perdu parce que le système est contre moi. Prends ton sifflet. »
     levels: Sauvages de niveau {min} à {max}.
-    ok: Ranger dans l’étui
+    ok: L’accrocher au râtelier
   lost:
     line: « Je l’avais annoncé. J’annonce tout. »
     title: Perdu
