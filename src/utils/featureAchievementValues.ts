@@ -1,11 +1,13 @@
+import { getActivePinia } from 'pinia'
+import { pcGames } from '~/data/pc/games'
 /**
  * Valeur suivie par chaque série de `featureSeries`. On lit autant que possible
  * l'état déjà sauvegardé (les exploits passés comptent) ; les gestes sans trace
  * sont comptés par le store des succès (`tallies`).
  */
-import { getActivePinia } from 'pinia'
-import { pcGames } from '~/data/pc/games'
+import { recipes } from '~/data/workbench'
 import { drunkLevel } from '~/utils/barRound'
+import { rankAtLeast } from '~/utils/rhythm'
 
 interface BarState {
   mailRead: Record<string, boolean>
@@ -37,6 +39,8 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
   const etron = useEtronStore()
   const slip = useSlipRoadStore()
   const playtime = usePlaytimeStore()
+  const club = useNightclubStore()
+  const workbench = useWorkbenchStore()
 
   const truthy = (record: Record<string, unknown>) => Object.values(record).filter(Boolean).length
   const fileCount = (kind: string) => Object.values(files.nodes).filter(n => n.kind === kind).length
@@ -54,6 +58,11 @@ export function featureAchievementValues(tallies: Record<string, number>): Recor
     combo: () => laboratory.bestCombo,
     pcwin: () => Object.values(pcGamesStore.wins).reduce((sum, n) => sum + (n ?? 0), 0),
     pclevels: () => Object.keys(pcGamesStore.rewardDay).length,
+    // Les performances du Schlagumba et de l'Établi : des succès, jamais des quêtes.
+    clubrank: () => Object.values(club.records).filter(r => rankAtLeast(r.rank, 'A')).length,
+    clubfc: () => Object.values(club.records).filter(r => r.fullCombo).length,
+    clubhard: () => Object.entries(club.records).filter(([key, r]) => key.endsWith(':hard') && rankAtLeast(r.rank, 'B')).length,
+    masterwork: () => recipes.filter(r => r.grade && workbench.made[r.result]).length,
     minesfast: () => (pcGamesStore.minesBest.hard ?? Number.POSITIVE_INFINITY) < MINES_FAST_SECONDS
       ? 1
       : 0,

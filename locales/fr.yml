@@ -11480,9 +11480,9 @@ data:
           line: « Il n'en reste plus. Ils en refont. C'est ça, les rois. »
           hint: Les 20 zones sauvages ont chacune un roi.
         '5':
-          title: Gagner un Défi d'arène
-          line: « Vous y retournez. Volontairement. J'ai une étude à faire sur vous. »
-          hint: 'Arène déjà gagnée : lance son Défi.'
+          title: Gagner 1 000 combats
+          line: « Mille combats. Volontairement. J'ai une étude à faire sur vous. »
+          hint: Tous les combats sauvages gagnés comptent, les anciens aussi.
     tourisme:
       title: Tourisme social
       reward: Ondéjeune te remet un guide des villages. Toutes les pages parlent de son lit.
@@ -11919,17 +11919,17 @@ data:
           line: « Variez. Un échantillon d'un seul morceau n'a aucune valeur scientifique. Ma mère me le répète. »
           hint: 'Le Schlagumba : 5 morceaux différents, menés au bout.'
         '4':
-          title: Obtenir un rang A
-          line: « Je note la piste. C'est plus fort que moi. Ne me décevez pas, je n'ai qu'une colonne pour les décevants. »
-          hint: 'Le Schlagumba : finis un morceau avec le rang A ou S.'
+          title: Danser 10 fois
+          line: « Dix passages sur la piste. Je ne note rien. Enfin, presque rien. »
+          hint: 'Le Schlagumba : 10 morceaux menés au bout, dans la difficulté de votre choix.'
         '5':
-          title: Réussir un sans-faute
-          line: « Pas une flèche à côté. Chaque chose à sa place, chaque pied dans sa case. Ce n'est que de la méthode. »
-          hint: 'Le Schlagumba : un morceau sans aucun raté (en Pépère, ça compte).'
+          title: Danser sur 8 morceaux différents
+          line: « Huit morceaux. La diversité de l'échantillon, c'est tout. Uniquement de l'échantillon. »
+          hint: 'Le Schlagumba : 8 morceaux différents, en Pépère si vous voulez.'
         '6':
-          title: Tenir en Possédé
-          line: « Le niveau supérieur. Je dis « supérieur » au sens musical. Uniquement musical. »
-          hint: 'Le Schlagumba : finis un morceau en Possédé avec le rang B ou mieux.'
+          title: Danser 20 fois
+          line: « Vingt. À ce stade ce n'est plus une étude, c'est une habitude. La vôtre, bien sûr. »
+          hint: 'Le Schlagumba : 20 morceaux menés au bout, peu importe le rang.'
         '7':
           title: Danser sur 12 morceaux différents
           line: « Il me faut l'inventaire complet. Enfin, douze. Ensuite je range mes disques en deux tas. »
@@ -11968,9 +11968,9 @@ data:
           line: « Il me faut dix cobayes. Ils ne signeront rien, c’est l’avantage quand on leur jette le produit dessus. »
           hint: Lance 10 objets en combat (le bouton sous la carte de ton Shlagémon).
         '8':
-          title: Le brevet qui marche
-          line: « Les meilleurs produits ne s’achètent pas. Ils se montent, avec d’autres produits. C’est de la synergie au carré. »
-          hint: 'Établi : réussis un chef-d’œuvre ou un brevet secret.'
+          title: Résoudre 8 énigmes
+          line: « Huit mélanges qui marchent. Les meilleurs produits ne s’achètent pas, ils se montent. »
+          hint: 'Établi, onglet Énigmes : 8 énigmes résolues en tout.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -13557,6 +13557,34 @@ stores:
         '50':
           t: Le videur te fait la bise
           d: Finir 50 danses au Schlagumba.
+      clubrank:
+        '1':
+          t: Bonne note
+          d: Finir un morceau du Schlagumba avec le rang A ou S.
+        '5':
+          t: Premier de la piste
+          d: Avoir le rang A ou S sur 5 records du Schlagumba.
+      clubfc:
+        '1':
+          t: Rien à côté
+          d: Finir un morceau du Schlagumba sans aucun raté.
+        '5':
+          t: Pied chirurgical
+          d: Avoir 5 sans-faute au Schlagumba.
+      clubhard:
+        '1':
+          t: Exorcisé
+          d: Finir un morceau en Possédé avec le rang B ou mieux.
+        '5':
+          t: Cas désespéré
+          d: Avoir 5 morceaux en Possédé au rang B ou mieux.
+      masterwork:
+        '1':
+          t: Travail soigné
+          d: Réussir un chef-d’œuvre ou un brevet secret à l’Établi.
+        '4':
+          t: Maître bricoleur
+          d: Réussir 4 chefs-d’œuvre ou brevets secrets à l’Établi.
   disease:
     sick: Votre Shlagémon est malade ! Il reviendra à la normal après avoir gagné {n} combats.
     cured: Votre Shlagémon n'est plus malade !

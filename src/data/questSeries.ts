@@ -10,6 +10,11 @@ import { walkieTalkie } from './items/wearables/walkieTalkie'
  * (`questSeries.i18n.yml`). Chaque étape relit un compteur déjà sauvegardé,
  * les exploits passés comptent. Une série finie donne un succès.
  */
+/*
+ * Une quête ne demande jamais d'être fort : ni mode difficile, ni rang, ni
+ * sans-faute. Elle compte des choses à faire, dans la difficulté au choix ;
+ * les performances sont réservées aux succès.
+ */
 export interface SeriesStep {
   id: string
   /** Compteur lu (voir `seriesStats` dans `composables/useQuests`). */
@@ -308,7 +313,7 @@ const allSeries: QuestSeries[] = [
     ['kings', 10],
     ['badge', 4],
     ['kings', 20],
-    ['challenge', 1],
+    ['wins', 1000],
   ]),
   series('tourisme', 'ondejeune', 10, [
     [
@@ -347,7 +352,7 @@ const allSeries: QuestSeries[] = [
     ['craft', 4],
     ['forge', 1],
     ['throw', 10],
-    ['masterwork', 1],
+    ['craft', 8],
   ] as const).map(([stat, min]): [string, number, QuestTarget?] => [
     stat,
     min,
@@ -427,18 +432,18 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'nightclub' },
     ],
     [
-      'clubrank',
-      1,
+      'dance',
+      10,
       { kind: 'poi', poi: 'nightclub' },
     ],
     [
-      'clubfc',
-      1,
+      'clubtracks',
+      8,
       { kind: 'poi', poi: 'nightclub' },
     ],
     [
-      'clubhard',
-      1,
+      'dance',
+      20,
       { kind: 'poi', poi: 'nightclub' },
     ],
     [
