@@ -2225,7 +2225,7 @@ components:
         riddles: Riddles
         melt: Melt
         armory: Armoury
-        rings: Rings
+        rings: Jewellery
       groups:
         gear: Gear
         cocktail: Cocktails
@@ -11954,7 +11954,7 @@ data:
         '4':
           title: Side jewellery
           line: ‘One ring, fifteen potions, and nobody asks where the rest went. My valuation worked like that.’
-          hint: 'Workbench, Melt tab: upgrade a ring (15 super or hyper potions).'
+          hint: 'Workbench, Jewellery tab: upgrade a ring (15 super or hyper potions).'
         '5':
           title: Fundraising
           line: ‘Four results and I show them to investors. Three, I show them anyway, with Photoshop.’

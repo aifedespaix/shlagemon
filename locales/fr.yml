@@ -2232,7 +2232,7 @@ components:
         riddles: Énigmes
         melt: Fondre
         armory: Armurerie
-        rings: Anneaux
+        rings: Bijoux
       groups:
         gear: Matos
         cocktail: Cocktails
@@ -11956,7 +11956,7 @@ data:
         '4':
           title: Bijouterie d’appoint
           line: « Un anneau, quinze potions, et personne ne demande où est passé le reste. Ma valorisation était comme ça. »
-          hint: 'Établi, onglet Fondre : monte un anneau (15 potions super ou hyper).'
+          hint: 'Établi, onglet Bijoux : monte un anneau (15 potions super ou hyper).'
         '5':
           title: Levée de fonds
           line: « Quatre résultats et je montre ça aux investisseurs. Trois, je les montre quand même, avec Photoshop. »

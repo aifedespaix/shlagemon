@@ -7,7 +7,7 @@ en:
     riddles: Riddles
     melt: Melt
     armory: Armoury
-    rings: Rings
+    rings: Jewellery
   intro1: 'Shh. You are standing at One Drop™, the first disruptive lab in Fiente-sur-Mer. I used to have nine billion and a turtleneck. I still have the turtleneck.'
   answer1: And this thing?
   intro2: 'This is the Edison™. It was meant to run two hundred tests on a single drop of blood. It never ran one. It does stir beautifully, though.'
@@ -43,7 +43,7 @@ fr:
     riddles: Énigmes
     melt: Fondre
     armory: Armurerie
-    rings: Anneaux
+    rings: Bijoux
   intro1: 'Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Fiente-sur-Mer. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.'
   answer1: Et ce machin ?
   intro2: 'Voici l’Edison™. Elle devait faire deux cents analyses avec une seule goutte de sang. Elle n’en a jamais fait une. Par contre, elle mélange très bien.'

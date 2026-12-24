@@ -615,7 +615,7 @@ fr:
       '4':
         title: Bijouterie d’appoint
         line: '« Un anneau, quinze potions, et personne ne demande où est passé le reste. Ma valorisation était comme ça. »'
-        hint: 'Établi, onglet Fondre : monte un anneau (15 potions super ou hyper).'
+        hint: 'Établi, onglet Bijoux : monte un anneau (15 potions super ou hyper).'
       '5':
         title: Levée de fonds
         line: '« Quatre résultats et je montre ça aux investisseurs. Trois, je les montre quand même, avec Photoshop. »'
@@ -1346,7 +1346,7 @@ en:
       '4':
         title: Side jewellery
         line: '‘One ring, fifteen potions, and nobody asks where the rest went. My valuation worked like that.’'
-        hint: 'Workbench, Melt tab: upgrade a ring (15 super or hyper potions).'
+        hint: 'Workbench, Jewellery tab: upgrade a ring (15 super or hyper potions).'
       '5':
         title: Fundraising
         line: '‘Four results and I show them to investors. Three, I show them anyway, with Photoshop.’'
