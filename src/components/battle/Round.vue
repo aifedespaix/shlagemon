@@ -136,6 +136,32 @@ const playerMaxHp = computed(() => dex.maxHp(displayedPlayer.value))
 const enemyMaxHp = computed(() => dex.maxHp(displayedEnemy.value))
 const enemyTint = computed(() => displayedEnemy.value.base.types[0]?.color)
 const capturing = ref(false)
+/**
+ * Ennemi parti dans la ball : son sprite reste masqué jusqu'à l'arrivée du suivant
+ * (l'XP, et parfois une évolution, se jouent entre les deux).
+ */
+const caughtEnemyId = ref<string | null>(null)
+/**
+ * Points d'entrée d'un nouvel ennemi, toujours depuis le bord droit (décalage en % de sa
+ * zone, inclinaison) : tout droit, d'en haut, d'en bas, en piqué. Même durée pour tous.
+ */
+const ENTRANCES = [
+  { x: '90%', y: '0%', tilt: '0deg' },
+  { x: '85%', y: '-28%', tilt: '10deg' },
+  { x: '85%', y: '24%', tilt: '-10deg' },
+  { x: '55%', y: '-55%', tilt: '18deg' },
+]
+let lastEntrance = -1
+/** Variables CSS de l'entrée de l'ennemi affiché : jamais deux fois la même d'affilée. */
+const enemyEntrance = computed(() => {
+  void displayedEnemy.value.id
+  let index = Math.floor(Math.random() * (ENTRANCES.length - 1))
+  if (index >= lastEntrance)
+    index++
+  lastEntrance = index % ENTRANCES.length
+  const { x, y, tilt } = ENTRANCES[lastEntrance]
+  return { '--in-x': x, '--in-y': y, '--in-tilt': tilt }
+})
 /** Parcours de découverte des gestes : compte les victoires et captures. */
 const motionOnboarding = useMotionOnboardingStore()
 /** Le combat ou la capture en cours a été lancé par un geste (pour la question « tu gardes ? »). */
@@ -699,6 +725,8 @@ async function onCaptureEnd(success: boolean) {
   const viaGesture = captureByGesture
   captureByGesture = false
   if (success && props.enemy) {
+    // Avant le premier `await` : sinon le mon capturé se réaffiche le temps d'une image.
+    caughtEnemyId.value = displayedEnemy.value.id
     useStatsStore().recordFight(dex.activeShlagemon?.id, props.enemy, 'capture')
     motionOnboarding.registerCapture(viaGesture)
     notifyAchievement({ type: 'capture', shiny: props.enemy.isShiny, ultra: !!props.enemy.isUltra })
@@ -914,8 +942,13 @@ function onClick(e: MouseEvent) {
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave"
       >
-        <Transition name="fade-scale" mode="out-in">
-          <div :key="displayedEnemy?.id" class="enemy-wrap relative h-full w-full" :class="{ 'is-capturing': capturing }">
+        <Transition name="foe" mode="out-in">
+          <div
+            :key="displayedEnemy?.id"
+            class="enemy-wrap relative h-full w-full"
+            :class="{ 'is-capturing': capturing || caughtEnemyId === displayedEnemy?.id }"
+            :style="enemyEntrance"
+          >
             <BattleShlagemon
               :mon="displayedEnemy"
               :hp="enemyHp"
@@ -1271,6 +1304,36 @@ function onClick(e: MouseEvent) {
 .fade-scale-leave-to {
   opacity: 0;
   transform: scale(0.9);
+}
+
+/* Ennemi : l'ancien s'efface, le nouveau déboule du bord droit et se pose avec un petit rebond. */
+.foe-leave-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.foe-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.foe-enter-active {
+  animation: foe-enter 0.3s cubic-bezier(0.25, 0.75, 0.4, 1) both;
+  transform-origin: 50% 85%;
+}
+@keyframes foe-enter {
+  0% {
+    opacity: 0;
+    transform: translate(var(--in-x), var(--in-y)) rotate(var(--in-tilt)) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-4%, 0) rotate(0deg) scale(1.06, 0.95);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 .confetti {
