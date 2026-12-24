@@ -10,8 +10,8 @@ fr:
         hint: 3 morpions gagnés au Village Boule.
       '2':
         title: Appeau à Morveux 2/6
-        line: « Va dormir sur un canapé. Il faut savoir ce que font les assistés pour les dénoncer. »
-        hint: Une sieste sur le canapé.
+        line: « Va chez Caillou regarder sa télé. Il faut savoir ce que font les assistés pour les dénoncer. »
+        hint: 'Chez Caillou, au Village Boule : une séance télé sur son canapé.'
       '3':
         title: Appeau à Morveux 3/6
         line: '« Cent victoires. Napoléon en a fait autant, je l''ai démontré au tome sept. »'
@@ -23,7 +23,7 @@ fr:
       '5':
         title: Appeau à Morveux 5/6
         line: '« Démine. Ils en ont mis partout. Qui, « ils » ? Voilà bien une question suspecte. »'
-        hint: Une partie de démineur gagnée sur le PC.
+        hint: Un démineur gagné sur le PC de Veaux du Gland.
       '6':
         title: Appeau à Morveux 6/6
         line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -90,8 +90,8 @@ fr:
         hint: 'Lis le fichier oublié sur le PC, puis donne le mot à la Palombière.'
       '22':
         title: Appeau à Tocards 4/6
-        line: '« Les échecs. Les blancs commencent. C''est tout ce que je retiens du jeu. »'
-        hint: 'Une partie d''échecs gagnée sur le PC.'
+        line: '« Noircis les cases. Comme mes relectures de l''Histoire, mais à l''envers : je blanchis. »'
+        hint: Un picross résolu sur le PC de Caca Boudin.
       '23':
         title: Appeau à Tocards 5/6
         line: '« Vends de l''ÉTRC à profit. La finance apatride, je la combats ; la mienne, je la place. »'
@@ -115,7 +115,7 @@ fr:
       '28':
         title: Appeau à Beaufs 4/6
         line: '« Trois nuits à l''auberge. Note qui y dort. Simple curiosité d''historien. »'
-        hint: '3 séjours à l''auberge.'
+        hint: '3 séjours à l’auberge Au Veau Couché, à Veaux du Gland.'
       '29':
         title: Appeau à Beaufs 5/6
         line: '« Répète mes cris sans te tromper. Ne pense pas, répète. C''est tout le principe de mon émission. »'
@@ -135,7 +135,7 @@ fr:
       '33':
         title: Appeau à Lourdauds 3/6
         line: '« Le sudoku : chacun dans sa case, sans doublon. Enfin un jeu sain. »'
-        hint: Un sudoku résolu sur le PC.
+        hint: Un sudoku résolu sur le PC de Clito Land.
       '34':
         title: Appeau à Lourdauds 4/6
         line: '« Le tarot. Jeu national, inventé par des Italiens, ne le répète pas. »'
@@ -143,7 +143,7 @@ fr:
       '35':
         title: Appeau à Lourdauds 5/6
         line: '« Trois siestes. La France se réveillera quand j''aurai fini les miennes. »'
-        hint: 3 siestes sur le canapé.
+        hint: '3 séances télé chez Caillou, au Village Boule.'
       '36':
         title: Appeau à Lourdauds 6/6
         line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -162,8 +162,8 @@ fr:
         hint: 200 Shlagémons capturés.
       '40':
         title: Appeau à Relous 4/6
-        line: '« Noircis les cases. Comme mes relectures de l''Histoire, mais à l''envers : je blanchis. »'
-        hint: Un picross résolu sur le PC.
+        line: '« Les échecs. Les blancs commencent. C''est tout ce que je retiens du jeu. »'
+        hint: Une partie d’échecs gagnée sur le PC de Giga Schlag.
       '41':
         title: Appeau à Relous 5/6
         line: '« Cherche sur Splotireichy. Mon émission n''y est plus : censure. Ou pas d''audience. Censure. »'
@@ -187,7 +187,7 @@ fr:
       '46':
         title: Appeau à Cassos 4/6
         line: '« Pousse des caisses dehors. Tu vois, tu sais le faire. »'
-        hint: Un niveau de sokoban réussi.
+        hint: Un niveau de sokoban sur le PC de Cassos Land.
       '47':
         title: Appeau à Cassos 5/6
         line: '« Ouvre vingt boîtes. L''une d''elles contient peut-être un lecteur de mon livre. »'
@@ -211,7 +211,7 @@ fr:
       '52':
         title: Appeau à Nervis 4/6
         line: '« Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »'
-        hint: '5 fusions à l''établi.'
+        hint: 5 fusions à l’établi de Caca Boudin.
       '53':
         title: Appeau à Nervis 5/6
         line: '« Reforme des paires. Un même avec un même, c''est tout mon projet de société. »'
@@ -741,8 +741,8 @@ en:
         hint: Win 3 noughts and crosses in Village Boule.
       '2':
         title: Snotty Brat Call 2/6
-        line: '"Go sleep on a couch. One must know what scroungers do to denounce them."'
-        hint: Take one nap on the couch.
+        line: '"Go watch television on Caillou''s couch. One must know what scroungers do to denounce them."'
+        hint: 'At Caillou''s, Village Boule: one TV session on the couch.'
       '3':
         title: Snotty Brat Call 3/6
         line: '"One hundred victories. Napoleon did as many, I proved it in volume seven."'
@@ -754,7 +754,7 @@ en:
       '5':
         title: Snotty Brat Call 5/6
         line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
-        hint: Win a minesweeper game on the computer.
+        hint: Win minesweeper on the Veaux du Gland computer.
       '6':
         title: Snotty Brat Call 6/6
         line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -821,8 +821,8 @@ en:
         hint: 'Read the forgotten file on the computer, then give the word at the hide.'
       '22':
         title: Loser Call 4/6
-        line: '"Chess. White moves first. That is all I retain from the game."'
-        hint: Win a chess game on the computer.
+        line: '"Fill the squares. Like my history, except there I whitewash."'
+        hint: Solve a picross on the Caca Boudin computer.
       '23':
         title: Loser Call 5/6
         line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
@@ -846,7 +846,7 @@ en:
       '28':
         title: Redneck Call 4/6
         line: '"Three nights at the inn. Note who sleeps there. A historian''s curiosity."'
-        hint: Stay 3 times at the inn.
+        hint: 'Stay 3 times at the Au Veau Couché inn, Veaux du Gland.'
       '29':
         title: Redneck Call 5/6
         line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
@@ -866,7 +866,7 @@ en:
       '33':
         title: Clumsy Oaf Call 3/6
         line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
-        hint: Solve one sudoku on the computer.
+        hint: Solve a sudoku on the Clito Land computer.
       '34':
         title: Clumsy Oaf Call 4/6
         line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
@@ -874,7 +874,7 @@ en:
       '35':
         title: Clumsy Oaf Call 5/6
         line: '"Three naps. France will wake up when I am done with mine."'
-        hint: Take 3 naps on the couch.
+        hint: '3 TV sessions at Caillou''s, Village Boule.'
       '36':
         title: Clumsy Oaf Call 6/6
         line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -893,8 +893,8 @@ en:
         hint: Catch 200 Shlagémons.
       '40':
         title: Pain-in-the-neck Call 4/6
-        line: '"Fill the squares. Like my history, except there I whitewash."'
-        hint: Solve one picross on the computer.
+        line: '"Chess. White moves first. That is all I retain from the game."'
+        hint: Win a chess game on the Giga Schlag computer.
       '41':
         title: Pain-in-the-neck Call 5/6
         line: '"Search Splotireichy. My show is gone: censorship. Or no audience. Censorship."'
@@ -918,7 +918,7 @@ en:
       '46':
         title: Trailer Park Call 4/6
         line: '"Push crates out. See, you can do it."'
-        hint: Solve one sokoban level.
+        hint: Solve a sokoban level on the Cassos Land computer.
       '47':
         title: Trailer Park Call 5/6
         line: '"Open twenty boxes. One may contain a reader of my book."'
@@ -942,7 +942,7 @@ en:
       '52':
         title: Goon Call 4/6
         line: '"Merge. No, not peoples. Items. Do not confuse them."'
-        hint: Craft 5 times at the workbench.
+        hint: Craft 5 times at the Caca Boudin workbench.
       '53':
         title: Goon Call 5/6
         line: '"Make pairs. Like with like, that is my whole plan for society."'

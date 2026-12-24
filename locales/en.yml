@@ -2274,7 +2274,31 @@ components:
       go: Take me there
       openCase: My case
       waitAnomaly: Zemmerde only sorts what exists. Reach this band first.
-      done: All ten found. The Space Call is in your case.
+      done: All ten found. The Space Call hangs on the rack.
+      rack: Whistle rack
+      space: Space Call
+      spaceLore: No one knows who carved it. Zemmerde says he did.
+      charges: '{n}/{max} charges'
+      active: Calling
+      activate: Activate
+      putAway: Put it away
+      activated: Hung around your neck. It calls in your next wild zone.
+      stored: Back on the rack. Wild levels return to normal.
+      closed: No zone open at these levels yet.
+      empty: 'Out of breath: {wins} wins without a whistle give a charge back.'
+      locked: Earn the {name} first.
+      dial: Level dial
+      mine: Same as my Shlagémon (lv. {n})
+      spot: Levels {min} to {max}
+      exact: Exactly level {n}
+      blow: Hold to whistle
+      blowHint: Release in the green zone.
+      short: Squeak. A pigeon laughs.
+      good: A wood pigeon answers. It is badly sorted.
+      long: You spat. Zemmerde takes note.
+      streak: '{n} clean calls in a row!'
+      quiet: The woods are quiet. Zemmerde finds that suspicious.
+      goPc: Go read it on a computer
   settings:
     AccessibilityTab:
       autoHide:
@@ -6583,7 +6607,7 @@ components:
   appeau:
     CaseModal:
       title: Decoy call case
-      help: One whistle at a time, on wild Shlagémons. Each one defeated uses a charge; {wins} wins without a whistle give one back.
+      help: Whistles are activated and put away at the hide, in Village Boule.
       grand: Space Call
       charges: '{n}/{max} charges'
       empty: Empty
@@ -6595,6 +6619,9 @@ components:
       quest: Quest ›
       locked: Zone closed
       putAway: Put it away (zone levels)
+      silent: No whistle is calling.
+      exact: Level {n}
+      go: Go to the hide
     Contest:
       title: Decoy call contest
       round: Round {n} / {total}
@@ -6655,7 +6682,7 @@ components:
       won:
         line: '"I lost because the system is against me. Take your whistle."'
         levels: Wild Shlagémons of levels {min} to {max}.
-        ok: Put it in the case
+        ok: Hang it on the rack
       lost:
         line: '"I announced it. I announce everything."'
         title: Lost
@@ -11534,8 +11561,8 @@ data:
           hint: Win 3 noughts and crosses in Village Boule.
         '2':
           title: Snotty Brat Call 2/6
-          line: '"Go sleep on a couch. One must know what scroungers do to denounce them."'
-          hint: Take one nap on the couch.
+          line: "\"Go watch television on Caillou's couch. One must know what scroungers do to denounce them.\""
+          hint: "At Caillou's, Village Boule: one TV session on the couch."
         '3':
           title: Snotty Brat Call 3/6
           line: '"One hundred victories. Napoleon did as many, I proved it in volume seven."'
@@ -11547,7 +11574,7 @@ data:
         '5':
           title: Snotty Brat Call 5/6
           line: '"Clear the mines. They put them everywhere. Who is they? A very suspicious question."'
-          hint: Win a minesweeper game on the computer.
+          hint: Win minesweeper on the Veaux du Gland computer.
         '6':
           title: Snotty Brat Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -11614,8 +11641,8 @@ data:
           hint: Read the forgotten file on the computer, then give the word at the hide.
         '22':
           title: Loser Call 4/6
-          line: '"Chess. White moves first. That is all I retain from the game."'
-          hint: Win a chess game on the computer.
+          line: '"Fill the squares. Like my history, except there I whitewash."'
+          hint: Solve a picross on the Caca Boudin computer.
         '23':
           title: Loser Call 5/6
           line: '"Sell ÉTRC at a profit. I fight rootless finance; mine I invest."'
@@ -11639,7 +11666,7 @@ data:
         '28':
           title: Redneck Call 4/6
           line: "\"Three nights at the inn. Note who sleeps there. A historian's curiosity.\""
-          hint: Stay 3 times at the inn.
+          hint: Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
         '29':
           title: Redneck Call 5/6
           line: '"Repeat my calls without error. Do not think, repeat. That is my whole show."'
@@ -11659,7 +11686,7 @@ data:
         '33':
           title: Clumsy Oaf Call 3/6
           line: '"Sudoku: everyone in his box, no mixing. At last a healthy game."'
-          hint: Solve one sudoku on the computer.
+          hint: Solve a sudoku on the Clito Land computer.
         '34':
           title: Clumsy Oaf Call 4/6
           line: '"Tarot. Our national game, invented by Italians, do not repeat that."'
@@ -11667,7 +11694,7 @@ data:
         '35':
           title: Clumsy Oaf Call 5/6
           line: '"Three naps. France will wake up when I am done with mine."'
-          hint: Take 3 naps on the couch.
+          hint: 3 TV sessions at Caillou's, Village Boule.
         '36':
           title: Clumsy Oaf Call 6/6
           line: '"Final trial: a duel. My cards against yours. I have already announced my victory."'
@@ -11686,8 +11713,8 @@ data:
           hint: Catch 200 Shlagémons.
         '40':
           title: Pain-in-the-neck Call 4/6
-          line: '"Fill the squares. Like my history, except there I whitewash."'
-          hint: Solve one picross on the computer.
+          line: '"Chess. White moves first. That is all I retain from the game."'
+          hint: Win a chess game on the Giga Schlag computer.
         '41':
           title: Pain-in-the-neck Call 5/6
           line: '"Search Splotireichy. My show is gone: censorship. Or no audience. Censorship."'
@@ -11711,7 +11738,7 @@ data:
         '46':
           title: Trailer Park Call 4/6
           line: '"Push crates out. See, you can do it."'
-          hint: Solve one sokoban level.
+          hint: Solve a sokoban level on the Cassos Land computer.
         '47':
           title: Trailer Park Call 5/6
           line: '"Open twenty boxes. One may contain a reader of my book."'
@@ -11735,7 +11762,7 @@ data:
         '52':
           title: Goon Call 4/6
           line: '"Merge. No, not peoples. Items. Do not confuse them."'
-          hint: Craft 5 times at the workbench.
+          hint: Craft 5 times at the Caca Boudin workbench.
         '53':
           title: Goon Call 5/6
           line: '"Make pairs. Like with like, that is my whole plan for society."'
@@ -12680,11 +12707,12 @@ data:
       name: Snotty Brat Call
       steps:
         '1': Win 3 noughts and crosses in Village Boule.
-        '2': Take one nap on the couch.
+        '2': "At Caillou's, Village Boule: one TV session on the couch."
         '3': Win 100 fights.
         '4': Beat a king or queen.
-        '5': Win a minesweeper game on the computer.
+        '5': Win minesweeper on the Veaux du Gland computer.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Sounds like a runny nose. Zemmerde files under it everyone born after him.
     boutonneux:
       name: Pimply Call
       steps:
@@ -12694,6 +12722,7 @@ data:
         '4': Hatch 3 eggs in the henhouse.
         '5': Win 5 blackjack hands.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: A cracked note that breaks halfway. For wildlife in full puberty.
     crevards:
       name: Cheapskate Call
       steps:
@@ -12703,60 +12732,67 @@ data:
         '4': Donate 10 items to Émmosüce.
         '5': Win 3 arena fights.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Carved from a bone picked twice. Never pays its round.
     tocards:
       name: Loser Call
       steps:
         '1': Win one game of connect four.
         '2': Start one breeding.
         '3': Read the forgotten file on the computer, then give the word at the hide.
-        '4': Win a chess game on the computer.
+        '4': Solve a picross on the Caca Boudin computer.
         '5': Sell ÉTRC at a profit once.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Zemmerde swears Joan of Arc blew it. She had better things to do.
     beaufs:
       name: Redneck Call
       steps:
         '1': Crack one ShlagMind in Clito Land.
         '2': Finish 2 dojo sessions.
         '3': Install 10 implants at the factory.
-        '4': Stay 3 times at the inn.
+        '4': Stay 3 times at the Au Veau Couché inn, Veaux du Gland.
         '5': Win the call contest at the hide.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Plays a car horn tune. Smells of pastis.
     lourdauds:
       name: Clumsy Oaf Call
       steps:
         '1': Clear 5 asteroid waves at the lab.
         '2': Run 3 lab expeditions.
-        '3': Solve one sudoku on the computer.
+        '3': Solve a sudoku on the Clito Land computer.
         '4': Win one deal of tarot.
-        '5': Take 3 naps on the couch.
+        '5': 3 TV sessions at Caillou's, Village Boule.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Heavy to carry, heavier to hear. The neighbours moved away.
     relous:
       name: Pain-in-the-neck Call
       steps:
         '1': Catch 3 shiny Shlagémons.
         '2': Hatch 10 eggs.
         '3': Catch 200 Shlagémons.
-        '4': Solve one picross on the computer.
+        '4': Win a chess game on the Giga Schlag computer.
         '5': Search 3 times on Splotireichy.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Insists until someone comes. Even if nobody wants to.
     cassos:
       name: Trailer Park Call
       steps:
         '1': Beat kings or queens 10 times.
         '2': Clear one arena challenge.
         '3': Finish 5 dojo sessions.
-        '4': Solve one sokoban level.
+        '4': Solve a sokoban level on the Cassos Land computer.
         '5': Open 20 loot boxes.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Held together with tape. Zemmerde calls it national heritage.
     nervis:
       name: Goon Call
       steps:
         '1': Make 3 trades on Slip Road.
         '2': Drink 10 rounds at the bar.
         '3': Clear 3 arena challenges.
-        '4': Craft 5 times at the workbench.
+        '4': Craft 5 times at the Caca Boudin workbench.
         '5': Win one game of pairs in Giga Schlag village.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: One blow and they come running, sticks in hand.
     apocalypse:
       name: End of the World Call
       steps:
@@ -12766,6 +12802,7 @@ data:
         '4': Win 500 fights.
         '5': Beat kings or queens 20 times.
         '6': Beat Zemmerde in a card duel at the hide.
+      lore: Zemmerde has announced it every night for thirty years. This time it works.
 layouts:
   NotFound:
     not-found: Page not found

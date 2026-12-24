@@ -1,5 +1,7 @@
+import type { PcGameId } from '~/data/pc/games'
 import type { PcLockedApp } from '~/data/pc/unlocks'
 import type { QuestTarget } from '~/type/quest'
+import { villageOf } from '~/data/pc/games'
 
 /**
  * Appeaux : dix sifflets qui fixent la tranche de niveaux des sauvages, puis
@@ -9,6 +11,8 @@ import type { QuestTarget } from '~/type/quest'
  */
 const poi = (place: Extract<QuestTarget, { kind: 'poi' }>['poi'], zone?: string, app?: PcLockedApp): QuestTarget => ({ kind: 'poi', poi: place, zone, app })
 const pc = poi('bar')
+/** Les jeux du PC ne sont pas les mêmes d'un village à l'autre : on vise le bon. */
+const game = (id: PcGameId) => poi('bar', villageOf(id))
 
 /** Ce qu'on compte, et où le faire (rien quand cela se fait partout). */
 const TARGETS = {
@@ -24,13 +28,13 @@ const TARGETS = {
   captures: undefined,
   shiny: undefined,
   box: undefined,
-  craft: { kind: 'poi', poi: 'workbench' },
+  craft: poi('workbench'),
   ambush: undefined,
-  mines: pc,
-  chess: pc,
-  sudoku: pc,
-  picross: pc,
-  sokoban: pc,
+  mines: game('mines'),
+  chess: game('chess'),
+  sudoku: game('sudoku'),
+  picross: game('picross'),
+  sokoban: game('sokoban'),
   splotsearch: poi('bar', undefined, 'player'),
   etrcwin: poi('bar', undefined, 'etron'),
   barRounds: pc,
@@ -111,7 +115,7 @@ export const appeaux: Appeau[] = [
     ['connect4', 1],
     ['breed', 1],
     ['password', 1],
-    ['chess', 1],
+    ['picross', 1],
     ['etrcwin', 1],
   ]),
   appeau(4, 'beaufs', '#4f46e5', [
@@ -132,7 +136,7 @@ export const appeaux: Appeau[] = [
     ['shiny', 3],
     ['hatch', 10],
     ['captures', 200],
-    ['picross', 1],
+    ['chess', 1],
     ['splotsearch', 3],
   ]),
   appeau(7, 'cassos', '#db2777', [
