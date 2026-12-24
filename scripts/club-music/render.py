@@ -36,7 +36,7 @@ def render(job):
     tid, mp3_dir = job
     build = next(b for i, _, b in TRACKS if i == tid)
     track = build()
-    track.levels = LEVELS
+    track.levels = getattr(track, 'automation', LEVELS)
     audio = track.mixdown()
     out = ROOT / 'public/audio/musics/club' / f'{tid}.ogg'
     out.parent.mkdir(parents=True, exist_ok=True)
