@@ -27,12 +27,16 @@ function setStatus(v: DexStatus) {
 }
 /** Dossier quitté en allumant l'étoile, à retrouver en l'éteignant. */
 let before: DexStatus | null = null
+/** Pas de rebond au montage : seulement après un clic. */
+const touched = ref(false)
 function pick(v: DexStatus) {
+  touched.value = true
   before = null
   setStatus(v)
 }
 /** Allumer l'étoile montre tous les favoris ; les dossiers peuvent ensuite affiner. */
 function toggleStar() {
+  touched.value = true
   const next = !starred.value
   if (next) {
     before = current.value
@@ -73,49 +77,61 @@ const options = computed(() => [
     count: scope.value.length,
   },
 ])
+/**
+ * Poids des segments : l'actif prend plus de place. La somme reste constante,
+ * donc la pastille (placée en %) glisse exactement avec les segments.
+ */
+const ACTIVE_WEIGHT = 2.6
+const thumb = computed(() => {
+  const index = Math.max(0, options.value.findIndex(o => o.value === current.value))
+  const total = options.value.length - 1 + ACTIVE_WEIGHT
+  return { left: `${index / total * 100}%`, width: `${ACTIVE_WEIGHT / total * 100}%` }
+})
 </script>
 
 <template>
   <div class="flex items-center gap-1.5 pb-1">
-    <div
-      class="finished-filter h-9 min-w-0 flex flex-1 overflow-hidden border border-gray-300 rounded-lg bg-white dark:border-gray-700 dark:bg-gray-900"
-      role="radiogroup"
-      :aria-label="t('components.shlagemon.FinishedFilter.label')"
-    >
-      <button
-        v-for="o in options"
-        :key="o.value"
-        v-tooltip.bottom="`${o.label} · ${o.count}`"
-        type="button"
-        role="radio"
-        :aria-checked="current === o.value"
-        :aria-label="`${o.label} ${o.count}`"
-        class="relative min-w-9 flex items-center justify-center gap-1.5 border-r border-gray-300 px-1 text-xs font-semibold transition-colors last:border-r-0 dark:border-gray-700"
-        :class="[
-          current === o.value ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300 flex-[1_0_auto]' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 flex-1',
-        ]"
-        @click="pick(o.value)"
+    <div class="finished-filter h-9 min-w-0 flex flex-1 border border-gray-300 rounded-lg bg-white p-0.5 dark:border-gray-700 dark:bg-gray-900">
+      <div
+        class="relative min-w-0 flex flex-1"
+        role="radiogroup"
+        :aria-label="t('components.shlagemon.FinishedFilter.label')"
       >
-        <span :class="o.icon" class="shrink-0 text-sm" aria-hidden="true" />
-        <span class="truncate" :class="current === o.value ? '' : 'ff-label'">{{ o.label }}</span>
-        <span class="tabular-nums opacity-70">{{ o.count }}</span>
-        <span
-          v-if="o.value === 'done' && finished.stale.length"
-          class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-amber-500"
-          :aria-label="t('components.shlagemon.FinishedFilter.attention')"
-        />
-      </button>
+        <span class="ff-thumb absolute inset-y-0 rounded-md bg-brand-500/15 ring-1 ring-brand-500/40 ring-inset" :style="thumb" aria-hidden="true" />
+        <button
+          v-for="o in options"
+          :key="o.value"
+          v-tooltip.bottom="`${o.label} · ${o.count}`"
+          type="button"
+          role="radio"
+          :aria-checked="current === o.value"
+          :aria-label="`${o.label} ${o.count}`"
+          class="ff-segment relative min-w-0 flex items-center justify-center overflow-hidden rounded-md px-0.5 text-xs font-semibold"
+          :class="current === o.value ? 'text-brand-700 dark:text-brand-300' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-500/10'"
+          :style="{ flexGrow: current === o.value ? ACTIVE_WEIGHT : 1 }"
+          @click="pick(o.value)"
+        >
+          <span :class="[o.icon, touched && current === o.value ? 'ff-pop' : '']" class="shrink-0 text-sm" aria-hidden="true" />
+          <span class="ff-label truncate" :class="{ 'ff-label--on': current === o.value }">{{ o.label }}</span>
+          <span class="ml-1.5 shrink-0 tabular-nums opacity-70">{{ o.count }}</span>
+          <span
+            v-if="o.value === 'done' && finished.stale.length"
+            class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-amber-500"
+            :aria-label="t('components.shlagemon.FinishedFilter.attention')"
+          />
+        </button>
+      </div>
     </div>
     <button
       v-tooltip.bottom="`${t('components.shlagemon.FinishedFilter.fav')} · ${finished.favorites.length}`"
       type="button"
       :aria-pressed="starred"
       :aria-label="`${t('components.shlagemon.FinishedFilter.fav')} ${finished.favorites.length}`"
-      class="star-toggle h-9 min-w-9 flex shrink-0 items-center justify-center gap-1 border rounded-lg px-2 text-xs font-semibold transition-colors"
+      class="star-toggle h-9 min-w-9 flex shrink-0 items-center justify-center gap-1 border rounded-lg px-2 text-xs font-semibold transition active:scale-92"
       :class="starred ? 'border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'"
       @click="toggleStar"
     >
-      <span :class="starred ? 'i-carbon:star-filled' : 'i-carbon:star'" class="text-base text-amber-500" aria-hidden="true" />
+      <span :class="[starred ? 'i-carbon:star-filled' : 'i-carbon:star', { 'ff-spin': touched && starred }]" class="text-base text-amber-500" aria-hidden="true" />
       <span class="tabular-nums opacity-70">{{ finished.favorites.length }}</span>
     </button>
     <button
@@ -137,16 +153,57 @@ const options = computed(() => [
 </template>
 
 <style scoped>
-/* Libellé complet des segments inactifs seulement quand la barre est assez large (le panneau PC est étroit). */
 .finished-filter {
   container-type: inline-size;
 }
+/* Glissement de la pastille, élargissement du segment et apparition du libellé : même rythme. */
+.ff-thumb,
+.ff-segment,
 .ff-label {
-  display: none;
+  transition:
+    left 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
+    flex-grow 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
+    max-width 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
+    margin 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
+    opacity 0.25s ease,
+    color 0.25s ease,
+    background-color 0.2s ease;
 }
+.ff-segment {
+  flex-basis: 0;
+}
+.ff-label {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+.ff-label--on {
+  max-width: 7rem;
+  margin-left: 0.375rem;
+  opacity: 1;
+}
+/* Libellé des segments inactifs seulement quand la barre est assez large (le panneau PC est étroit). */
 @container (min-width: 26rem) {
   .ff-label {
-    display: inline;
+    max-width: 7rem;
+    margin-left: 0.375rem;
+    opacity: 1;
+  }
+}
+.ff-pop {
+  animation: ff-pop 0.4s ease-out;
+}
+.ff-spin {
+  animation: ff-spin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes ff-pop {
+  40% {
+    transform: scale(1.4) rotate(-10deg);
+  }
+}
+@keyframes ff-spin {
+  from {
+    transform: scale(0.3) rotate(-144deg);
   }
 }
 </style>
