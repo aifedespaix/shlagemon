@@ -11762,6 +11762,39 @@ data:
           title: Appeau à Fin du Monde 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
           hint: 'Palombière : gagne le duel de cartes.'
+    disco:
+      title: La résidence de DJ Merdant
+      reward: Merdant t'inscrit sur la liste des invités. C'est la seule liste de sa carrière dont personne n'a à se plaindre.
+      outro: 'DJ Merdant : « Douze morceaux, et vous avez dansé sur chacun sans poser de question. Le public idéal. Je vais en parler à mes collègues. »'
+      steps:
+        '1':
+          title: Danser une fois
+          line: « La nuit, je ne classe plus les espèces. Je les fais danser. Par ordre de taille, c'est tout. »
+          hint: 'Cassos Land › Le Schlagumba : termine un morceau.'
+        '2':
+          title: Boire 3 verres en boîte
+          line: « Hydratez-vous. La science recommande l'eau, mais la science n'a pas de pourcentage sur les consommations. »
+          hint: 'Le Schlagumba : le bouton chope, au bar ou en pleine danse.'
+        '3':
+          title: Danser sur 5 morceaux différents
+          line: « Variez. Un échantillon d'un seul morceau n'a aucune valeur scientifique. Ma mère me le répète. »
+          hint: 'Le Schlagumba : 5 morceaux différents, menés au bout.'
+        '4':
+          title: Obtenir un rang A
+          line: « Je note la piste. C'est plus fort que moi. Ne me décevez pas, je n'ai qu'une colonne pour les décevants. »
+          hint: 'Le Schlagumba : finis un morceau avec le rang A ou S.'
+        '5':
+          title: Réussir un sans-faute
+          line: « Pas une flèche à côté. Chaque chose à sa place, chaque pied dans sa case. Ce n'est que de la méthode. »
+          hint: 'Le Schlagumba : un morceau sans aucun raté (en Pépère, ça compte).'
+        '6':
+          title: Tenir en Possédé
+          line: « Le niveau supérieur. Je dis « supérieur » au sens musical. Uniquement musical. »
+          hint: 'Le Schlagumba : finis un morceau en Possédé avec le rang B ou mieux.'
+        '7':
+          title: Danser sur 12 morceaux différents
+          line: « Il me faut l'inventaire complet. Enfin, douze. Ensuite je range mes disques en deux tas. »
+          hint: 'Le Schlagumba : 12 morceaux différents, menés au bout.'
     etabli:
       title: L’Établi d’Elizabeth
       reward: Elizabeth t’offre des parts de La Goutte™. Elles ne valent rien, mais la pochette est jolie.
