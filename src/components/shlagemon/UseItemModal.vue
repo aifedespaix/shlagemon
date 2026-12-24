@@ -82,28 +82,30 @@ function confirm() {
 
 <template>
   <UiModal v-model="store.isVisible" :title="t('components.shlagemon.UseItemModal.title', { name: monName })">
-    <div class="flex flex-col gap-3">
+    <div class="min-h-0 flex flex-col gap-3">
       <UiToggleBar v-if="hiddenCount" :options="[bestToggle]" @toggle="filter.bestOnly = !filter.bestOnly" />
-      <p v-if="!groups.length" class="text-center text-sm">
-        {{ t('components.shlagemon.detail.UseItem.empty') }}
-      </p>
-      <section v-for="group in groups" :key="group.id" class="flex flex-col gap-1.5">
-        <h3 class="text-xs text-gray-500 font-bold tracking-wide uppercase dark:text-gray-400">
-          {{ t(`components.shlagemon.UseItemModal.group.${group.id}`) }}
-        </h3>
-        <div v-for="entry in group.entries" :key="entry.item.id" class="flex items-center gap-2 border border-gray-300 rounded-lg px-2 py-1.5 dark:border-gray-700">
-          <ItemVisual :item="entry.item" :alt="t(entry.item.name)" class="h-8 w-8 shrink-0" />
-          <div class="min-w-0 flex flex-1 flex-col leading-tight">
-            <span class="text-sm font-semibold">{{ t(entry.item.name) }} <span class="text-xs text-gray-500 dark:text-gray-400">×<UiNum :value="entry.qty" /></span></span>
-            <span class="line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{{ t(entry.item.description, entry.item.descriptionParams ?? {}) }}</span>
-            <span v-if="entry.blocked" class="text-xs text-amber-700 dark:text-amber-400">{{ t(`components.shlagemon.UseItemModal.reason.${entry.blocked}`) }}</span>
-            <span v-else-if="entry.note" class="text-xs text-brand-ink">{{ t(`components.shlagemon.UseItemModal.note.${entry.note.key}`, entry.note.params ?? {}) }}</span>
+      <div class="tiny-scrollbar min-h-0 flex flex-col gap-3 overflow-y-auto overscroll-contain">
+        <p v-if="!groups.length" class="text-center text-sm">
+          {{ t('components.shlagemon.detail.UseItem.empty') }}
+        </p>
+        <section v-for="group in groups" :key="group.id" class="flex flex-col gap-1.5">
+          <h3 class="text-xs text-gray-500 font-bold tracking-wide uppercase dark:text-gray-400">
+            {{ t(`components.shlagemon.UseItemModal.group.${group.id}`) }}
+          </h3>
+          <div v-for="entry in group.entries" :key="entry.item.id" class="flex items-center gap-2 border border-gray-300 rounded-lg px-2 py-1.5 dark:border-gray-700">
+            <ItemVisual :item="entry.item" :alt="t(entry.item.name)" class="h-8 w-8 shrink-0" />
+            <div class="min-w-0 flex flex-1 flex-col leading-tight">
+              <span class="text-sm font-semibold">{{ t(entry.item.name) }} <span class="text-xs text-gray-500 dark:text-gray-400">×<UiNum :value="entry.qty" /></span></span>
+              <span class="line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{{ t(entry.item.description, entry.item.descriptionParams ?? {}) }}</span>
+              <span v-if="entry.blocked" class="text-xs text-amber-700 dark:text-amber-400">{{ t(`components.shlagemon.UseItemModal.reason.${entry.blocked}`) }}</span>
+              <span v-else-if="entry.note" class="text-xs text-brand-ink">{{ t(`components.shlagemon.UseItemModal.note.${entry.note.key}`, entry.note.params ?? {}) }}</span>
+            </div>
+            <UiButton size="sm" class="shrink-0" :disabled="!!entry.blocked" @click="use(entry)">
+              {{ t(`components.shlagemon.UseItemModal.action.${actionKey(entry)}`) }}
+            </UiButton>
           </div>
-          <UiButton size="sm" class="shrink-0" :disabled="!!entry.blocked" @click="use(entry)">
-            {{ t(`components.shlagemon.UseItemModal.action.${actionKey(entry)}`) }}
-          </UiButton>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </UiModal>
 
