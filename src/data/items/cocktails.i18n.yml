@@ -15,6 +15,14 @@ en:
     name: Punch in the Mouth
     description: Attack and defense, +25 %.
     details: Boosts attack and defense by 25 % for ten minutes. One shot, no questions.
+  cuvee:
+    name: 'Investor''s Reserve'
+    description: 'Attack and XP, +60 %.'
+    details: 'Boosts attack and XP gains by 60 % for ten minutes. Served to people about to lose money.'
+  elixir:
+    name: Fundraising Elixir
+    description: 'Defense and HP, +60 %.'
+    details: 'Boosts defense and HP by 60 % for ten minutes. Contains no funds.'
   bouillie:
     name: Gunk
     description: A failed mix. Drink it, you never know.
@@ -36,6 +44,14 @@ fr:
     name: Pêche dans la gueule
     description: Attaque et défense, +25 %.
     details: Augmente l’attaque et la défense de 25 % pendant dix minutes. Cul sec, sans question.
+  cuvee:
+    name: Cuvée Investisseur
+    description: 'Attaque et XP, +60 %.'
+    details: 'Booste l’attaque et les gains d’XP de 60 % pendant dix minutes. Servie à ceux qui vont perdre de l’argent.'
+  elixir:
+    name: Élixir de levée de fonds
+    description: 'Défense et PV, +60 %.'
+    details: 'Booste la défense et les PV de 60 % pendant dix minutes. Ne contient aucun fonds.'
   bouillie:
     name: Bouillie
     description: Un mélange raté. Bois, on ne sait jamais.

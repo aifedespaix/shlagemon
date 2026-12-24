@@ -53,6 +53,7 @@ export const useThrowStore = defineStore('throwables', () => {
       return false
     inventory.remove(item.id)
     startCooldown()
+    notifyAchievement({ type: 'tally', key: 'throw' })
     if (item.kind === 'net')
       netted.value = enemyId ?? null
     else if (item.kind === 'diploma')

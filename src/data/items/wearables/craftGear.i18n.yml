@@ -1,0 +1,50 @@
+en:
+  cofounderBat:
+    name: Competition paddle
+    description: 'Attack +60%. Made at the Workbench.'
+    details: Approved by nobody. That is what makes it competitive.
+  armoredLid:
+    name: Armoured lid
+    description: 'Defense +60%. Made at the Workbench.'
+    details: The original bin no longer recognises it.
+  premiumDrip:
+    name: Premium drip
+    description: 'Health +60%. Made at the Workbench.'
+    details: 'Monthly subscription, cannot be cancelled.'
+  rollingSchoolbag:
+    name: Wheeled schoolbag
+    description: 'Experience +60%. Made at the Workbench.'
+    details: 'Prestige, on little wheels.'
+  turtleneck:
+    name: Black turtleneck
+    description: 'Defense +80%. Secret patent.'
+    details: It goes up to the chin and no question gets through.
+  firstDrop:
+    name: The Original Drop
+    description: 'Attack +80%. Secret patent.'
+    details: The only drop that ever did anything.
+fr:
+  cofounderBat:
+    name: Battoir de compétition
+    description: 'Attaque +60 %. Fait à l’Établi.'
+    details: Homologué par personne. C’est ce qui le rend compétitif.
+  armoredLid:
+    name: Couvercle blindé
+    description: 'Défense +60 %. Fait à l’Établi.'
+    details: La poubelle d’origine ne le reconnaît plus.
+  premiumDrip:
+    name: Perfusion premium
+    description: 'Vitalité +60 %. Fait à l’Établi.'
+    details: 'Abonnement mensuel, résiliation impossible.'
+  rollingSchoolbag:
+    name: Cartable à roulettes
+    description: 'Expérience +60 %. Fait à l’Établi.'
+    details: 'Le prestige, avec des roulettes.'
+  turtleneck:
+    name: Col roulé noir
+    description: 'Défense +80 %. Brevet secret.'
+    details: Il monte jusqu’au menton et aucune question ne passe.
+  firstDrop:
+    name: La Goutte originale
+    description: 'Attaque +80 %. Brevet secret.'
+    details: La seule goutte qui ait jamais fait quelque chose.

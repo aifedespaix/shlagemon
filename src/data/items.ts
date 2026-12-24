@@ -10,6 +10,7 @@ import {
 } from './items/wearables/attackRing'
 import { binLid } from './items/wearables/binLid'
 import { captureBelt } from './items/wearables/captureBelt'
+import { craftGear } from './items/wearables/craftGear'
 import { croakKing } from './items/wearables/croakKing'
 import { cuckRing } from './items/wearables/cuckRing'
 import {
@@ -743,6 +744,7 @@ export const allItems = [
   binLid,
   pastisDrip,
   merdantSatchel,
+  ...craftGear,
   captureBelt,
   spaceCroa,
   fachRepel,

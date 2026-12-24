@@ -12,6 +12,7 @@ import { appeaux } from '~/data/appeaux'
 import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
+import { recipes } from '~/data/workbench'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -23,6 +24,7 @@ import { featureAchievementValues } from '~/utils/featureAchievementValues'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
 import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests, visibleChapters } from '~/utils/quests'
+import { rankAtLeast } from '~/utils/rhythm'
 
 /** Une ligne « quête ici » de la fiche d'une zone sur la carte. */
 export interface ZoneQuest {
@@ -54,6 +56,7 @@ const PANEL_OF: Record<PoiTarget, string> = {
   factory: 'factory',
   laboratory: 'laboratory',
   minigame: 'miniGame',
+  nightclub: 'nightclub',
   palombiere: 'palombiere',
   poulailler: 'poulailler',
   restHome: 'restHome',
@@ -93,6 +96,7 @@ export const useQuests = createSharedComposable(() => {
   const etron = useEtronStore()
   const multiExp = useMultiExpStore()
   const appeau = useAppeauStore()
+  const club = useNightclubStore()
 
   const owned = computed(() => {
     const best: Record<string, number> = {}
@@ -113,6 +117,14 @@ export const useQuests = createSharedComposable(() => {
         : 0,
       captures: () => achievements.counters.captures,
       shiny: () => achievements.counters.shiny,
+      // Les premiers pas à l'Établi se lisent dans sa sauvegarde.
+      anvilmet: () => Number(useWorkbenchStore().met),
+      masterwork: () => recipes.filter(r => r.grade && useWorkbenchStore().made[r.result]).length,
+      // Le Schlagumba garde un record par morceau et difficulté : les danses passées comptent.
+      clubtracks: () => new Set(Object.keys(club.records).map(key => key.split(':')[0])).size,
+      clubrank: () => Object.values(club.records).filter(r => rankAtLeast(r.rank, 'A')).length,
+      clubfc: () => Object.values(club.records).filter(r => r.fullCombo).length,
+      clubhard: () => Object.entries(club.records).filter(([key, r]) => key.endsWith(':hard') && rankAtLeast(r.rank, 'B')).length,
       rarity100: () => dex.shlagemons.filter(m => m.rarity >= 100).length,
       ...Object.fromEntries(appeaux.flatMap((a, i) => a.steps.map((_, j) => [
         `appeau-${i + 1}-${j + 1}`,
@@ -592,6 +604,7 @@ export const useQuests = createSharedComposable(() => {
       factory: panel.showFactory,
       laboratory: panel.showLaboratory,
       minigame: panel.showMiniGame,
+      nightclub: panel.showNightclub,
       palombiere: panel.showPalombiere,
       poulailler: panel.showPoulailler,
       restHome: panel.showRestHome,

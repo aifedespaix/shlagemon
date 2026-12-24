@@ -3,7 +3,7 @@ id: elizabeth-homeless
 nom: Elizabeth Homeless
 reference: Elizabeth Holmes, fondatrice de Theranos
 jeu-de-mot: « Holmes » devient « Homeless », la ruine annoncée
-role: Reine du Canyon à la Derp (zone 90), tient l'Établi à Veaux du Gland (zone 10)
+role: Reine du Canyon à la Derp (zone 90), tient l'Établi à Fiente-sur-Mer (zone 50)
 visuel: voir le portrait
 ---
 
@@ -38,7 +38,7 @@ goutte »), marques déposées (™), PowerPoint. Voix grave affectée.
 - Avant le combat : te vend le Canyon-à-la-Derp™.
 - Après sa défaite : te propose un brevet.
 
-## L'Établi (Veaux du Gland)
+## L'Établi (Fiente-sur-Mer)
 
 Ruinée, elle a monté « La Goutte™ » dans une caravane : sa machine à analyses,
 l'Edison™, n'a jamais rien analysé, mais elle mélange très bien les potions.

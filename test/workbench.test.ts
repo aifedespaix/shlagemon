@@ -1,7 +1,8 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { allItems } from '../src/data/items'
-import { craftablePotions, fusionOf, matchRecipe, recipes, UPGRADE_COST, upgrades } from '../src/data/workbench'
+import { craftGear } from '../src/data/items/wearables/craftGear'
+import { craftablePotions, craftParts, fusionOf, matchRecipe, recipes, UPGRADE_COST, upgrades } from '../src/data/workbench'
 import { useGameStore } from '../src/stores/game'
 import { useInventoryStore } from '../src/stores/inventory'
 import { useShlagedexStore } from '../src/stores/shlagedex'
@@ -18,9 +19,35 @@ describe('établi', () => {
       expect(ids.has(recipe.result)).toBe(true)
       for (const id of recipe.ingredients) {
         expect(ids.has(id)).toBe(true)
-        expect(craftablePotions).toContain(id)
+        expect([
+          ...craftablePotions,
+          ...craftParts,
+        ]).toContain(id)
       }
     }
+  })
+
+  it('le matos fabriqué dépasse 50 % et ne s\'obtient qu\'à l\'Établi', () => {
+    for (const item of craftGear) {
+      expect(item.percent).toBeGreaterThan(50)
+      expect('price' in item).toBe(false)
+      expect(recipes.some(r => r.result === item.id && r.grade)).toBe(true)
+    }
+  })
+
+  it('un raté ne mange jamais le matos, et un chef-d\'œuvre consomme ses pièces', () => {
+    const inventory = useInventoryStore()
+    inventory.add('nail-bat')
+    inventory.add('attack-amulet')
+    inventory.add('hyper-defense-potion', 1)
+    expect(useWorkbenchStore().craft(['nail-bat', 'attack-amulet', 'hyper-defense-potion']).kind).toBe('mush')
+    expect(inventory.items['nail-bat']).toBe(1)
+    expect(inventory.items['attack-amulet']).toBe(1)
+    inventory.add('hyper-attack-potion', 10)
+    expect(useWorkbenchStore().craft(['hyper-attack-potion', 'attack-amulet', 'nail-bat']).kind).toBe('crafted')
+    expect(inventory.items['nail-bat']).toBeUndefined()
+    expect(inventory.items['hyper-attack-potion']).toBeUndefined()
+    expect(inventory.items['cofounder-bat']).toBe(1)
   })
 
   it('l\'ordre des potions ne compte pas', () => {

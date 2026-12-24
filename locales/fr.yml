@@ -2228,14 +2228,16 @@ components:
       groups:
         gear: Matos
         cocktail: Cocktails
-      intro1: Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Veaux du Gland. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.
+        master: Chefs-d’œuvre
+        secret: Brevets secrets
+      intro1: Chut. Tu es devant La Goutte™, le premier laboratoire disruptif de Fiente-sur-Mer. Avant, j’avais neuf milliards et un col roulé. Il me reste le col roulé.
       answer1: Et ce machin ?
       intro2: Voici l’Edison™. Elle devait faire deux cents analyses avec une seule goutte de sang. Elle n’en a jamais fait une. Par contre, elle mélange très bien.
       answer2: Et j’y mets quoi ?
       intro3: Trois potions dedans, il en sort quelque chose. Quoi exactement ? Confidentiel. Signe ce NDA avec ton pouce.
       answer3: Signer sans lire
       rulesTitle: Comment ça marche
-      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange les avale toutes et laisse de la Bouillie. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
+      rules: 'Énigmes : trouve les trois bonnes potions, il en sort du matos ou un cocktail. Un mauvais mélange avale les potions et les verres (jamais le matos) et laisse de la Bouillie. Les chefs-d’œuvre se montent avec du matos déjà bricolé. Fondre : trois potions identiques en font une du palier au-dessus, contre des frais.'
       quips:
         welcome1: Une seule goutte suffit. Enfin, trois potions.
         welcome2: Ici, on pivote. Surtout les tubes.
@@ -2251,6 +2253,7 @@ components:
         identical: Trois pareilles ? Ce n’est pas une expérience, c’est une photocopie.
         empty: Pas d’échantillon, pas de résultat. Pour une fois, je l’admets.
         forged: Des produits à lancer. Mes avocats déconseillent le mot « armes ».
+      secretLocked: 'Brevets secrets : résous {total} énigmes ({n}/{total}).'
     Nightclub:
       title: Le Schlagumba
       leaveTitle: Quitter en pleine danse ?
@@ -6513,9 +6516,9 @@ components:
       slot: Emplacement vide
       remove: Retirer {item}
       try: Valider mon mélange
-      place: 'Potions à poser : {n}'
+      place: 'Ingrédients à poser : {n}'
       craft: Fabriquer
-      missing: Pas assez de potions
+      missing: Il manque des ingrédients
       owned: Déjà à toi
       noPotion: Aucune potion à bricoler.
       tiers:
@@ -6531,6 +6534,16 @@ components:
         cocktail-grog: La carapace en double, et un truc chaud pour la santé.
         cocktail-diabolo: Draguer deux fois, prendre des notes.
         cocktail-peche: Deux baffes données, une garde levée.
+        cofounder-bat: Reprends ton premier outil pour taper, offre-lui le bijou suprême de la colère, et arrose au plus fort.
+        armored-lid: Ce qui fermait la poubelle, le talisman de la carapace, et une goutte du grade maximal pour souder.
+        premium-drip: La tournée d’hôpital, le cœur qu’on porte au cou, et de la santé concentrée.
+        rolling-schoolbag: Le sac du professeur, la médaille du premier de la classe, et un dernier cours particulier.
+        turtleneck: 'Un col jusqu’au menton : ta meilleure protection, trempée dans un raté, et de quoi attraper des investisseurs.'
+        first-drop: Ta plus belle arme, un verre de vin de table, et tout ce que tu as raté.
+        cocktail-cuvee: Deux verres qu’on sert à ceux qui frappent, coupés à la leçon la plus chère.
+        cocktail-elixir: Le remède de pépé, l’échec du jour, et la santé au plus haut grade.
+      parts: Matos et verres
+      worn: 'Une pièce est portée par un Shlagémon : remets-la d’abord dans le sac.'
   nightclub:
     Game:
       pause: Mettre en pause
@@ -7010,6 +7023,31 @@ data:
           name: Cubi de Beaujolais
           description: Cinq litres de courage, zéro litre de prudence.
           details: Attaque +45 %, Schlagédollars +15 % en combat sauvage, mais défense −15 %.
+      craftGear:
+        cofounderBat:
+          name: Battoir de compétition
+          description: Attaque +60 %. Fait à l’Établi.
+          details: Homologué par personne. C’est ce qui le rend compétitif.
+        armoredLid:
+          name: Couvercle blindé
+          description: Défense +60 %. Fait à l’Établi.
+          details: La poubelle d’origine ne le reconnaît plus.
+        premiumDrip:
+          name: Perfusion premium
+          description: Vitalité +60 %. Fait à l’Établi.
+          details: Abonnement mensuel, résiliation impossible.
+        rollingSchoolbag:
+          name: Cartable à roulettes
+          description: Expérience +60 %. Fait à l’Établi.
+          details: Le prestige, avec des roulettes.
+        turtleneck:
+          name: Col roulé noir
+          description: Défense +80 %. Brevet secret.
+          details: Il monte jusqu’au menton et aucune question ne passe.
+        firstDrop:
+          name: La Goutte originale
+          description: Attaque +80 %. Brevet secret.
+          details: La seule goutte qui ait jamais fait quelque chose.
     defensePotion:
       name: Potion de Défense
       description: Augmente temporairement la défense.
@@ -7216,6 +7254,14 @@ data:
         name: Bouillie
         description: Un mélange raté. Bois, on ne sait jamais.
         details: Un effet au hasard, du bon coup de fouet à la honte pure.
+      cuvee:
+        name: Cuvée Investisseur
+        description: Attaque et XP, +60 %.
+        details: Booste l’attaque et les gains d’XP de 60 % pendant dix minutes. Servie à ceux qui vont perdre de l’argent.
+      elixir:
+        name: Élixir de levée de fonds
+        description: Défense et PV, +60 %.
+        details: Booste la défense et les PV de 60 % pendant dix minutes. Ne contient aucun fonds.
     throwables:
       grenade:
         name: Grenade
@@ -11712,7 +11758,7 @@ data:
         '52':
           title: Appeau à Nervis 4/6
           line: « Fusionne. Non, pas les peuples. Les objets. Ne confonds pas. »
-          hint: 5 fusions à l’établi de Veaux du Gland.
+          hint: 5 fusions à l’établi de Caca Boudin.
         '53':
           title: Appeau à Nervis 5/6
           line: « Reforme des paires. Un même avec un même, c'est tout mon projet de société. »
@@ -11745,6 +11791,76 @@ data:
           title: Appeau à Fin du Monde 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
           hint: 'Palombière : gagne le duel de cartes.'
+    disco:
+      title: La résidence de DJ Merdant
+      reward: Merdant t'inscrit sur la liste des invités. C'est la seule liste de sa carrière dont personne n'a à se plaindre.
+      outro: 'DJ Merdant : « Douze morceaux, et vous avez dansé sur chacun sans poser de question. Le public idéal. Je vais en parler à mes collègues. »'
+      steps:
+        '1':
+          title: Danser une fois
+          line: « La nuit, je ne classe plus les espèces. Je les fais danser. Par ordre de taille, c'est tout. »
+          hint: 'Cassos Land › Le Schlagumba : termine un morceau.'
+        '2':
+          title: Boire 3 verres en boîte
+          line: « Hydratez-vous. La science recommande l'eau, mais la science n'a pas de pourcentage sur les consommations. »
+          hint: 'Le Schlagumba : le bouton chope, au bar ou en pleine danse.'
+        '3':
+          title: Danser sur 5 morceaux différents
+          line: « Variez. Un échantillon d'un seul morceau n'a aucune valeur scientifique. Ma mère me le répète. »
+          hint: 'Le Schlagumba : 5 morceaux différents, menés au bout.'
+        '4':
+          title: Obtenir un rang A
+          line: « Je note la piste. C'est plus fort que moi. Ne me décevez pas, je n'ai qu'une colonne pour les décevants. »
+          hint: 'Le Schlagumba : finis un morceau avec le rang A ou S.'
+        '5':
+          title: Réussir un sans-faute
+          line: « Pas une flèche à côté. Chaque chose à sa place, chaque pied dans sa case. Ce n'est que de la méthode. »
+          hint: 'Le Schlagumba : un morceau sans aucun raté (en Pépère, ça compte).'
+        '6':
+          title: Tenir en Possédé
+          line: « Le niveau supérieur. Je dis « supérieur » au sens musical. Uniquement musical. »
+          hint: 'Le Schlagumba : finis un morceau en Possédé avec le rang B ou mieux.'
+        '7':
+          title: Danser sur 12 morceaux différents
+          line: « Il me faut l'inventaire complet. Enfin, douze. Ensuite je range mes disques en deux tas. »
+          hint: 'Le Schlagumba : 12 morceaux différents, menés au bout.'
+    etabli:
+      title: L’Établi d’Elizabeth
+      reward: Elizabeth t’offre des parts de La Goutte™. Elles ne valent rien, mais la pochette est jolie.
+      outro: 'Elizabeth, voix grave : « Tu es officiellement cofondateur. En cas de procès, c’est toi le fondateur. »'
+      steps:
+        '1':
+          title: La cliente zéro
+          line: « Passe me voir. Je ne vends rien, je cherche des… partenaires stratégiques. Avec des potions. »
+          hint: Va voir Elizabeth à l’Établi, à Fiente-sur-Mer (zone 50).
+        '2':
+          title: Trois en un
+          line: « Trois potions entrent, une sort. C’est de la synergie. Les deux autres ont été libérées. »
+          hint: 'Établi, onglet Fondre : fonds 3 potions identiques.'
+        '3':
+          title: Protocole breveté
+          line: « J’ai des énigmes. Ce sont mes brevets, mais sans les réponses, pour des raisons juridiques. »
+          hint: 'Établi, onglet Énigmes : réussis un mélange.'
+        '4':
+          title: Bijouterie d’appoint
+          line: « Un anneau, quinze potions, et personne ne demande où est passé le reste. Ma valorisation était comme ça. »
+          hint: 'Établi, onglet Fondre : monte un anneau (15 potions super ou hyper).'
+        '5':
+          title: Levée de fonds
+          line: « Quatre résultats et je montre ça aux investisseurs. Trois, je les montre quand même, avec Photoshop. »
+          hint: Résous 4 énigmes à l’Établi.
+        '6':
+          title: Pivot défense
+          line: « La santé, c’est fini. On pivote sur l’armement. Trois hyper identiques, et ne pose pas de question sur la goupille. »
+          hint: 'Établi, onglet Fondre : forge des objets avec 3 potions hyper.'
+        '7':
+          title: Essais cliniques
+          line: « Il me faut dix cobayes. Ils ne signeront rien, c’est l’avantage quand on leur jette le produit dessus. »
+          hint: Lance 10 objets en combat (le bouton sous la carte de ton Shlagémon).
+        '8':
+          title: Le brevet qui marche
+          line: « Les meilleurs produits ne s’achètent pas. Ils se montent, avec d’autres produits. C’est de la synergie au carré. »
+          hint: 'Établi : réussis un chef-d’œuvre ou un brevet secret.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -12669,7 +12785,7 @@ data:
         '1': 3 trocs sur Slip Road.
         '2': 10 tournées au bar.
         '3': 3 défis d'arène réussis.
-        '4': 5 fusions à l’établi de Veaux du Gland.
+        '4': 5 fusions à l’établi de Caca Boudin.
         '5': Une partie de paires gagnée au Village Giga Schlag.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Un coup de sifflet et ils accourent, matraque à la main.
@@ -13303,10 +13419,13 @@ stores:
       craft:
         '1':
           t: Bricoleur du dimanche
-          d: Résoudre une énigme à l'Établi (Veaux du Gland).
+          d: Résoudre une énigme à l'Établi (Fiente-sur-Mer).
         '4':
           t: Atelier clandestin
-          d: Résoudre 4 énigmes à l'Établi (Veaux du Gland).
+          d: Résoudre 4 énigmes à l'Établi (Fiente-sur-Mer).
+        '10':
+          t: Brevets à la chaîne
+          d: Résoudre 10 énigmes à l'Établi (Fiente-sur-Mer).
       dance:
         '1':
           t: Premier déhanché

@@ -66,10 +66,13 @@ fr:
     craft:
       1:
         t: Bricoleur du dimanche
-        d: Résoudre une énigme à l'Établi (Veaux du Gland).
+        d: Résoudre une énigme à l'Établi (Fiente-sur-Mer).
       4:
         t: Atelier clandestin
-        d: Résoudre 4 énigmes à l'Établi (Veaux du Gland).
+        d: Résoudre 4 énigmes à l'Établi (Fiente-sur-Mer).
+      10:
+        t: Brevets à la chaîne
+        d: Résoudre 10 énigmes à l'Établi (Fiente-sur-Mer).
     binopen:
       20:
         t: Fouille-merde
@@ -572,10 +575,13 @@ en:
     craft:
       1:
         t: Sunday tinkerer
-        d: Solve a riddle at the Workbench (Veaux du Gland).
+        d: Solve a riddle at the Workbench (Fiente-sur-Mer).
       4:
         t: Back-room workshop
-        d: Solve 4 riddles at the Workbench (Veaux du Gland).
+        d: Solve 4 riddles at the Workbench (Fiente-sur-Mer).
+      10:
+        t: Unlicensed patent office
+        d: Solve 10 riddles at the Workbench (Fiente-sur-Mer).
     binopen:
       20:
         t: Muckraker

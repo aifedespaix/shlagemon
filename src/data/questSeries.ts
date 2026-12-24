@@ -338,6 +338,24 @@ const allSeries: QuestSeries[] = [
       { kind: 'poi', poi: 'minigame' },
     ],
   ]),
+  // Les bricolages d'Elizabeth, du plus simple au plus explosif.
+  series('etabli', 'elizabeth-homeless', 50, ([
+    ['anvilmet', 1],
+    ['fuse', 1],
+    ['craft', 1],
+    ['ringup', 1],
+    ['craft', 4],
+    ['forge', 1],
+    ['throw', 10],
+    ['masterwork', 1],
+  ] as const).map(([stat, min]): [string, number, QuestTarget?] => [
+    stat,
+    min,
+    // Lancer se fait en combat : pas de bâtiment où envoyer le joueur.
+    stat === 'throw'
+      ? undefined
+      : { kind: 'poi', poi: 'workbench' },
+  ]), 'i-game-icons:anvil'),
   series('splot', 'ondejeune', 50, [
     [
       'listen',
@@ -392,6 +410,43 @@ const allSeries: QuestSeries[] = [
     ],
     ['kings', 15],
   ]),
+  series('disco', 'prof-merdant', 60, [
+    [
+      'dance',
+      1,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubdrink',
+      3,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubtracks',
+      5,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubrank',
+      1,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubfc',
+      1,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubhard',
+      1,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+    [
+      'clubtracks',
+      12,
+      { kind: 'poi', poi: 'nightclub' },
+    ],
+  ], 'i-mdi:music'),
   secret('dodo', 'elizabeth-homeless', 10, [
     [
       'rest',

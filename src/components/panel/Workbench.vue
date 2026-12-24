@@ -4,10 +4,10 @@ import type { DialogNode } from '~/type/dialog'
 import type { Item } from '~/type/item'
 import { elizabethHomeless } from '~/data/characters/elizabeth-homeless'
 import { allItems } from '~/data/items'
-import { recipeCost, recipes } from '~/data/workbench'
+import { recipeCost, recipes, SECRET_AFTER } from '~/data/workbench'
 
 /**
- * « L'Établi », la caravane-laboratoire d'Elizabeth Homeless à Veaux du Gland :
+ * « L'Établi », la caravane-laboratoire d'Elizabeth Homeless à Fiente-sur-Mer :
  * les énigmes à gauche, la machine à droite sur grand écran ; sur téléphone une
  * énigme touchée remplace la liste, sans fenêtre par-dessus.
  */
@@ -42,6 +42,10 @@ const quip = computed(() => {
 })
 
 const solved = computed(() => recipes.filter(r => workbench.done(r.result)).length)
+/** Les brevets sortent une fois assez d'énigmes de base résolues (et ne se rangent plus ensuite). */
+const basics = computed(() => recipes.filter(r => !r.grade && workbench.done(r.result)).length)
+const secretsOpen = computed(() => basics.value >= SECRET_AFTER
+  || recipes.some(r => r.grade === 'secret' && workbench.known[r.result]))
 
 /** Recette connue, payable tout de suite, et pas déjà au fond du sac. */
 function ready(recipe: typeof recipes[number]) {
@@ -50,19 +54,21 @@ function ready(recipe: typeof recipes[number]) {
     && Object.entries(recipeCost(recipe)).every(([id, n]) => (inventory.items[id] ?? 0) >= n)
 }
 
-const groups = computed(() => (['gear', 'cocktail'] as const).map(kind => ({
-  kind,
-  tiles: recipes
-    .map((recipe, index) => ({
-      recipe,
-      number: index + 1,
-      item: byId[recipe.result],
-      known: !!workbench.known[recipe.result],
-      done: workbench.done(recipe.result),
-      ready: ready(recipe),
-    }))
-    .filter(tile => tile.recipe.kind === kind),
-})))
+const groups = computed(() => (['gear', 'cocktail', 'master', 'secret'] as const)
+  .filter(kind => kind !== 'secret' || secretsOpen.value)
+  .map(kind => ({
+    kind,
+    tiles: recipes
+      .map((recipe, index) => ({
+        recipe,
+        number: index + 1,
+        item: byId[recipe.result],
+        known: !!workbench.known[recipe.result],
+        done: workbench.done(recipe.result),
+        ready: ready(recipe),
+      }))
+      .filter(tile => (tile.recipe.grade ?? tile.recipe.kind) === kind),
+  })))
 
 function open(id: string | null) {
   picked.value = id
@@ -170,6 +176,10 @@ const intro = workbench.met
               </button>
             </div>
           </section>
+          <p v-if="!secretsOpen" class="secrets" data-test="secrets-locked">
+            <span class="i-carbon-locked shrink-0" aria-hidden="true" />
+            {{ t('components.panel.Workbench.secretLocked', { n: basics, total: SECRET_AFTER }) }}
+          </p>
           <p class="mt-auto text-center text-xs op-60">
             {{ t('components.panel.Workbench.barTip') }}
           </p>
@@ -260,6 +270,16 @@ const intro = workbench.met
 .tabs button[aria-selected='true'] {
   background: var(--mint);
   color: #06201a;
+}
+.secrets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px dashed rgb(255 255 255 / 0.25);
+  border-radius: 0.75rem;
+  padding: 0.6rem;
+  font-size: 0.75rem;
 }
 .tile {
   position: relative;
