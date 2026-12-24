@@ -846,10 +846,12 @@ const beams = [0, 1, 2, 3]
   height: 14%;
   z-index: 4;
   pointer-events: none;
+  /* Liseré de contre-jour : sans lui, les silhouettes se lisent comme des taches. */
+  filter: drop-shadow(0 -1px 0 hsl(var(--hue) 90% 68% / 0.85));
 }
 .head {
   position: absolute;
-  bottom: -55%;
+  bottom: -2cqmin;
   width: 9cqmin;
   height: 9cqmin;
   border-radius: 50% 50% 30% 30%;
@@ -870,10 +872,10 @@ const beams = [0, 1, 2, 3]
 .head::before {
   content: '';
   position: absolute;
-  right: -30%;
-  bottom: 20%;
-  width: 22%;
-  height: 130%;
+  right: -34%;
+  bottom: -30%;
+  width: 30%;
+  height: 125%;
   border-radius: 1rem;
   background: inherit;
   transform: rotate(18deg);
