@@ -13,7 +13,6 @@ import { getArenaByZoneId } from '~/data/arenas'
 import { ARC_LEVEL, ARC_VILLAGE, arcSteps, bookStampId, bookStamps, discoveries, savageQuestZones, zoneBooks } from '~/data/quests'
 import { questSeries } from '~/data/questSeries'
 import { allShlagemons } from '~/data/shlagemons'
-import { recipes } from '~/data/workbench'
 import { zonesData } from '~/data/zones'
 import { i18n } from '~/modules/i18n'
 import { toast } from '~/modules/toast'
@@ -26,7 +25,6 @@ import { LAB_UNLOCK_SPECIES } from '~/utils/labObjective'
 import { dollarsPerWin } from '~/utils/lootEconomy'
 import { actionBlockedReason, isZoneReachable, nearestTravelAction, openAction, travelToZoneAction } from '~/utils/notificationActions'
 import { chapterComplete, currentStep, nextArcStep, ownsSpecies, satisfiedQuests, visibleChapters } from '~/utils/quests'
-import { rankAtLeast } from '~/utils/rhythm'
 
 /** Une ligne « quête ici » de la fiche d'une zone sur la carte. */
 export interface ZoneQuest {
@@ -127,15 +125,12 @@ export const useQuests = createSharedComposable(() => {
         ? 1
         : 0,
       captures: () => achievements.counters.captures,
+      wins: () => achievements.counters.wins,
       shiny: () => achievements.counters.shiny,
       // Les premiers pas à l'Établi se lisent dans sa sauvegarde.
       anvilmet: () => Number(useWorkbenchStore().met),
-      masterwork: () => recipes.filter(r => r.grade && useWorkbenchStore().made[r.result]).length,
       // Le Schlagumba garde un record par morceau et difficulté : les danses passées comptent.
       clubtracks: () => new Set(Object.keys(club.records).map(key => key.split(':')[0])).size,
-      clubrank: () => Object.values(club.records).filter(r => rankAtLeast(r.rank, 'A')).length,
-      clubfc: () => Object.values(club.records).filter(r => r.fullCombo).length,
-      clubhard: () => Object.entries(club.records).filter(([key, r]) => key.endsWith(':hard') && rankAtLeast(r.rank, 'B')).length,
       rarity100: () => dex.shlagemons.filter(m => m.rarity >= 100).length,
       ...Object.fromEntries(appeaux.flatMap((a, i) => a.steps.map((_, j) => [
         `appeau-${i + 1}-${j + 1}`,

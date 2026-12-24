@@ -63,6 +63,34 @@ fr:
   ultraMasterDescription: Capturer un ultra shiny avec une Master Shlagéball.
   summary: '{n} succès déverrouillés'
   feature:
+    clubrank:
+      1:
+        t: Bonne note
+        d: Finir un morceau du Schlagumba avec le rang A ou S.
+      5:
+        t: Premier de la piste
+        d: Avoir le rang A ou S sur 5 records du Schlagumba.
+    clubfc:
+      1:
+        t: Rien à côté
+        d: Finir un morceau du Schlagumba sans aucun raté.
+      5:
+        t: Pied chirurgical
+        d: Avoir 5 sans-faute au Schlagumba.
+    clubhard:
+      1:
+        t: Exorcisé
+        d: Finir un morceau en Possédé avec le rang B ou mieux.
+      5:
+        t: Cas désespéré
+        d: Avoir 5 morceaux en Possédé au rang B ou mieux.
+    masterwork:
+      1:
+        t: Travail soigné
+        d: Réussir un chef-d’œuvre ou un brevet secret à l’Établi.
+      4:
+        t: Maître bricoleur
+        d: Réussir 4 chefs-d’œuvre ou brevets secrets à l’Établi.
     craft:
       1:
         t: Bricoleur du dimanche
@@ -572,6 +600,34 @@ en:
   ultraMasterDescription: Capture an ultra shiny with a Master Shlagéball.
   summary: '{n} achievements unlocked'
   feature:
+    clubrank:
+      1:
+        t: Good grade
+        d: Finish a Schlagumba track with rank A or S.
+      5:
+        t: Top of the floor
+        d: Hold rank A or S on 5 Schlagumba records.
+    clubfc:
+      1:
+        t: Not one miss
+        d: Finish a Schlagumba track without a single miss.
+      5:
+        t: Surgical feet
+        d: Get 5 full combos at the Schlagumba.
+    clubhard:
+      1:
+        t: Exorcised
+        d: Finish a Possessed track with rank B or better.
+      5:
+        t: Hopeless case
+        d: Finish 5 Possessed tracks with rank B or better.
+    masterwork:
+      1:
+        t: Fine work
+        d: Craft a masterpiece or a secret patent at the Workbench.
+      4:
+        t: Master tinkerer
+        d: Craft 4 masterpieces or secret patents at the Workbench.
     craft:
       1:
         t: Sunday tinkerer

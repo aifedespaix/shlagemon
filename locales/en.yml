@@ -11477,9 +11477,9 @@ data:
           line: "'None left. They are making more. Kings are like that.'"
           hint: Each of the 20 wild zones has a king.
         '5':
-          title: Win an arena Challenge
-          line: "'You went back. Voluntarily. I should study you.'"
-          hint: In an arena you have won, start its Challenge.
+          title: Win 1,000 battles
+          line: '"A thousand fights. Voluntarily. I have a study to run on you."'
+          hint: Every wild battle won counts, past ones included.
     tourisme:
       title: Social tourism
       reward: Ondéjeune hands you a village guide. Every page is about her beds.
@@ -11916,17 +11916,17 @@ data:
           line: "'Vary. A sample of one track has no scientific value. My mother keeps telling me.'"
           hint: 'Le Schlagumba: 5 different tracks, danced to the end.'
         '4':
-          title: Get an A rank
-          line: "'I grade the dance floor. I cannot help it. Do not disappoint me, I only have one column for disappointments.'"
-          hint: 'Le Schlagumba: finish a track with rank A or S.'
+          title: Dance 10 times
+          line: '"Ten goes on the floor. I am not writing anything down. Well, hardly anything."'
+          hint: 'Le Schlagumba: finish 10 tracks, on whichever level you like.'
         '5':
-          title: Pull off a full combo
-          line: "'Not one arrow astray. Everything in its place, every foot in its box. It is only method.'"
-          hint: 'Le Schlagumba: a track without a single miss (the easy level counts).'
+          title: Dance to 8 different tracks
+          line: '"Eight tracks. Sample diversity, that is all. Of the sample only."'
+          hint: 'Le Schlagumba: 8 different tracks, the easy level is fine.'
         '6':
-          title: Survive the Possessed level
-          line: "'The superior level. I mean superior in the musical sense. Purely musical.'"
-          hint: 'Le Schlagumba: finish a track on the hardest level with rank B or better.'
+          title: Dance 20 times
+          line: '"Twenty. At this point it is no longer a study, it is a habit. Yours, of course."'
+          hint: 'Le Schlagumba: finish 20 tracks, any rank.'
         '7':
           title: Dance to 12 different tracks
           line: "'I need the full inventory. Well, twelve. Then I sort my records into two piles.'"
@@ -11965,9 +11965,9 @@ data:
           line: ‘I need ten guinea pigs. They will not sign anything, that is the perk of throwing the product at them.’
           hint: Throw 10 items in battle (the button under your Shlagémon's card).
         '8':
-          title: The patent that works
-          line: ‘The best products cannot be bought. You build them, out of other products. It is synergy squared.’
-          hint: 'Workbench: make a masterpiece or a secret patent.'
+          title: Solve 8 puzzles
+          line: '"Eight blends that work. The best products are not bought, they are assembled."'
+          hint: 'Workbench, Puzzles tab: 8 puzzles solved in total.'
   festivals:
     beaujolais:
       name: Beaujolais nouveau
@@ -13554,6 +13554,34 @@ stores:
         '50':
           t: The bouncer hugs you
           d: Finish 50 dances at the Schlagumba.
+      clubrank:
+        '1':
+          t: Good grade
+          d: Finish a Schlagumba track with rank A or S.
+        '5':
+          t: Top of the floor
+          d: Hold rank A or S on 5 Schlagumba records.
+      clubfc:
+        '1':
+          t: Not one miss
+          d: Finish a Schlagumba track without a single miss.
+        '5':
+          t: Surgical feet
+          d: Get 5 full combos at the Schlagumba.
+      clubhard:
+        '1':
+          t: Exorcised
+          d: Finish a Possessed track with rank B or better.
+        '5':
+          t: Hopeless case
+          d: Finish 5 Possessed tracks with rank B or better.
+      masterwork:
+        '1':
+          t: Fine work
+          d: Craft a masterpiece or a secret patent at the Workbench.
+        '4':
+          t: Master tinkerer
+          d: Craft 4 masterpieces or secret patents at the Workbench.
   disease:
     sick: Your Shlagemon is sick! It will be back to normal after winning {n} battles.
     cured: Your Shlagemon is no longer sick!
