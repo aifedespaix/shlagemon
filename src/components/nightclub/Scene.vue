@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { ClubMood } from '~/utils/clubMeter'
+import { clubMood, readClubMeter } from '~/utils/clubMeter'
+
 /** La piste : néons, boule à facettes, faisceaux, dalles et danseurs calés sur le tempo. */
 const props = withDefaults(defineProps<{
   bpm: number
@@ -24,28 +27,80 @@ const { crowd, reshuffle } = useClubCrowd()
 if (!crowd.value.guests.length)
   reshuffle()
 
-const MOVES = [
-  'hop',
-  'sway',
-  'twist',
-  'bang',
-  'walk',
-  'spin',
-  'pump',
-  'wiggle',
-] as const
+/** Les pas possibles selon l'ambiance : on se balance sur un break, on saute sur un drop. */
+const MOVES: Record<ClubMood, readonly string[]> = {
+  calm: ['sway', 'wiggle'],
+  groove: [
+    'hop',
+    'sway',
+    'twist',
+    'walk',
+    'wiggle',
+    'bang',
+  ],
+  wild: [
+    'jump',
+    'pump',
+    'spin',
+    'hop',
+    'twist',
+    'bang',
+  ],
+}
 
 /** Phrase musicale en cours : tout le monde change de pas toutes les deux mesures. */
 const phrase = ref(0)
-const { pause, resume } = useIntervalFn(() => phrase.value++, () => 60000 / props.bpm * 8)
-watch(() => props.paused, value => value
-  ? pause()
-  : resume(), { immediate: true })
+const mood = ref<ClubMood>('groove')
+/** Un morceau est analysé : la salle suit le son au lieu de tourner à vide. */
+const live = ref(false)
+
+const root = ref<HTMLElement | null>(null)
+let idleAt = 0
+
+/**
+ * Suit le son image par image. Les valeurs qui changent sans arrêt sont posées
+ * directement sur les éléments, pour ne pas redessiner toute la piste.
+ */
+useRafFn(({ timestamp }) => {
+  const el = root.value
+  if (!el || props.paused)
+    return
+  const reading = document.documentElement.classList.contains('reduce-motion')
+    ? null
+    : readClubMeter()
+  const beatMs = 60000 / props.bpm
+  live.value = !!reading
+  if (!reading) {
+    mood.value = 'groove'
+    if (timestamp - idleAt > beatMs * 8) {
+      idleAt = timestamp
+      phrase.value++
+    }
+    return
+  }
+  mood.value = clubMood(reading.energy, mood.value)
+  // Calé sur le morceau : un changement de pas tombe sur un premier temps.
+  phrase.value = Math.max(0, Math.floor(reading.position / (beatMs * 8)))
+  el.style.setProperty('--bass', reading.bass.toFixed(2))
+  el.style.setProperty('--energy', reading.energy.toFixed(2))
+  // Un tour par mesure, au tempo exact du disque.
+  el.style.setProperty('--spin', `${((reading.position / (beatMs * 4)) % 1 * 360).toFixed(1)}deg`)
+  el.querySelectorAll<HTMLElement>('.eq').forEach((bar, i) => {
+    // Les aigus portent moins d’énergie : on les remonte pour que toute la platine vive.
+    bar.style.transform = `scaleY(${Math.min(1, Math.max(0.12, reading.bands[i] * (1.2 + i * 0.2))).toFixed(2)})`
+  })
+})
+
+watch(live, (value) => {
+  if (value)
+    return
+  for (const bar of root.value?.querySelectorAll<HTMLElement>('.eq') ?? [])
+    bar.style.transform = ''
+})
 
 function move(slot: number): string {
-  return `move-${MOVES[(crowd.value.seed + slot * 3 + phrase.value * (slot % 2
-    ? 1
-    : 3)) % MOVES.length]}`
+  const moves = MOVES[mood.value]
+  return `move-${moves[(crowd.value.seed + slot * 3 + phrase.value) % moves.length]}`
 }
 
 /** Le principal au centre, le reste de la salle autour. */
@@ -82,9 +137,10 @@ const beams = [0, 1, 2, 3]
 
 <template>
   <div
+    ref="root"
     class="club-scene"
-    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split, 'is-party': party }"
-    :style="{ '--beat': beat, '--hue': props.hue }"
+    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split, 'is-party': party, 'is-live': live, 'is-calm': mood === 'calm', 'is-wild': mood === 'wild' }"
+    :style="{ '--tempo': beat, '--hue': props.hue }"
     aria-hidden="true"
   >
     <div class="beams">
@@ -150,6 +206,9 @@ const beams = [0, 1, 2, 3]
   overflow: hidden;
   isolation: isolate;
   container-type: size;
+  --beat: var(--tempo);
+  --bass: 0;
+  --energy: 1;
   background:
     radial-gradient(120% 70% at 50% 0%, hsl(var(--hue) 70% 22%) 0%, transparent 70%),
     linear-gradient(#0b0616, #150a26 60%, #07040f);
@@ -644,6 +703,44 @@ const beams = [0, 1, 2, 3]
 }
 .is-split .guest-3 {
   display: none;
+}
+
+/* Quand le son est analysé, les disques, les barres et les enceintes le suivent. */
+.is-live .deck {
+  animation: none;
+  transform: rotate(var(--spin, 0deg));
+}
+.is-live .eq,
+.is-live .woofer {
+  animation: none;
+}
+.is-live .woofer {
+  transform: scale(calc(1 + var(--bass) * 0.3));
+}
+.is-live .desk {
+  box-shadow: 0 0 calc(8px + var(--bass) * 26px) hsl(var(--hue) 100% 55% / calc(0.35 + var(--bass) * 0.6));
+}
+.is-live .beams {
+  opacity: calc(var(--energy) * var(--energy));
+}
+/* La grosse caisse soulève la salle, d'autant plus fort que le son est plein. */
+.is-live .dancer > :not(.shadow),
+.is-live .guest > * {
+  transform-origin: 50% 100%;
+  translate: 0 calc(var(--bass) * var(--energy) * -9%);
+  scale: calc(1 - var(--bass) * 0.04) calc(1 + var(--bass) * var(--energy) * 0.09);
+}
+/* Sur un break, tout le monde ralentit de moitié. */
+.is-calm .dancer,
+.is-calm .guest {
+  --beat: calc(var(--tempo) * 2);
+}
+.is-calm .laser,
+.is-calm .confetti {
+  opacity: 0;
+}
+.is-wild .laser {
+  opacity: 0.95;
 }
 
 /* Les pas de danse : chacun tient sur un ou plusieurs temps du morceau. */
