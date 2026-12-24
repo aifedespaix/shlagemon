@@ -46,13 +46,15 @@ const summary = computed(() => {
 
 const audio = useAudioStore()
 
-onMounted(() => {
-  // Le menu a sa propre musique, jamais celle de la zone de la partie.
-  // Pendant une fête qui a sa musique, c'est elle qu'on entend.
+// Le menu a sa propre musique, jamais celle de la zone de la partie.
+// Pendant une fête qui a sa musique, c'est elle qu'on entend.
+function playHomeMusic() {
   const track = getFestivalTrack(useFestivalStore().edition?.festival.music) ?? getRandomHomeTrack()
   if (audio.isMusicEnabled && track)
     audio.fadeToMusic(track)
-})
+}
+
+onMounted(playHomeMusic)
 
 onBeforeUnmount(() => {
   // Si la musique d'accueil joue encore, on la coupe pour laisser la place à celle de la zone.
@@ -189,6 +191,7 @@ async function toggleLanguage() {
       <a href="https://github.com/aifedespaix/shlagemon" target="_blank" rel="noopener" class="underline">GitHub</a>
     </footer>
 
+    <HomeMusicPrompt @enabled="playHomeMusic" />
     <SettingsSettingsModal v-model="showSettings" />
     <HomeNewsModal v-model="showNews" />
     <HomeNewGameModal v-model="showNewGame" @confirm="startOver" @export="openExport" />

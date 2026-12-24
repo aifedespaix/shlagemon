@@ -9,38 +9,81 @@ const props = withDefaults(defineProps<{
   paused?: boolean
   /** Le centre est pris par les couloirs : les danseurs se poussent sur les côtés. */
   split?: boolean
+  /** Paliers d'enchaînement atteints : chaque nouveau palier fait exploser la salle. */
+  cheer?: number
 }>(), {
   hype: 0.45,
   paused: false,
   split: false,
+  cheer: 0,
 })
 
 const { t } = useI18n()
 const dex = useShlagedexStore()
+const { crowd, reshuffle } = useClubCrowd()
+if (!crowd.value.guests.length)
+  reshuffle()
 
-/** Le principal au centre, puis les plus forts de l'équipe. */
+const MOVES = [
+  'hop',
+  'sway',
+  'twist',
+  'bang',
+  'walk',
+  'spin',
+  'pump',
+  'wiggle',
+] as const
+
+/** Phrase musicale en cours : tout le monde change de pas toutes les deux mesures. */
+const phrase = ref(0)
+const { pause, resume } = useIntervalFn(() => phrase.value++, () => 60000 / props.bpm * 8)
+watch(() => props.paused, value => value
+  ? pause()
+  : resume(), { immediate: true })
+
+function move(slot: number): string {
+  return `move-${MOVES[(crowd.value.seed + slot * 3 + phrase.value * (slot % 2
+    ? 1
+    : 3)) % MOVES.length]}`
+}
+
+/** Le principal au centre, le reste de la salle autour. */
 const dancers = computed(() => {
   const main = dex.activeShlagemon
-  const others = [...dex.shlagemons]
-    .filter(m => m.id !== main?.id)
-    .sort((a, b) => b.lvl - a.lvl)
-    .slice(0, 4)
-  const [a, b, c, d] = others
-  return [c, a, main, b, d].map((mon, slot) => mon
-    ? { mon, slot }
-    : null).filter(v => v !== null)
+  const [a, b, c, d] = crowd.value.dancers
+  const center = main
+    ? { id: main.base.id, shiny: !!main.isShiny }
+    : undefined
+  return [c, a, center, b, d]
+    .map((mon, slot) => mon
+      ? { ...mon, slot }
+      : null)
+    .filter(v => v !== null)
+})
+
+/** Gros enchaînement : toute la salle saute d'un coup, confettis. */
+const party = ref(false)
+const partyStop = useTimeoutFn(() => party.value = false, 1400, { immediate: false })
+watch(() => props.cheer, (value, old) => {
+  if (value <= old)
+    return
+  party.value = true
+  partyStop.start()
 })
 
 const beat = computed(() => `${60 / props.bpm}s`)
 const tiles = Array.from({ length: 40 }, (_, i) => i)
 const sparks = Array.from({ length: 14 }, (_, i) => i)
+const confetti = Array.from({ length: 24 }, (_, i) => i)
+const heads = Array.from({ length: 11 }, (_, i) => i)
 const beams = [0, 1, 2, 3]
 </script>
 
 <template>
   <div
     class="club-scene"
-    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split }"
+    :class="{ 'is-paused': props.paused, 'is-hot': props.hype > 0.75, 'is-warm': props.hype > 0.5, 'is-split': props.split, 'is-party': party }"
     :style="{ '--beat': beat, '--hue': props.hue }"
     aria-hidden="true"
   >
@@ -57,28 +100,45 @@ const beams = [0, 1, 2, 3]
     <div class="sparks">
       <i v-for="s in sparks" :key="s" class="spark" :style="{ '--i': s, 'left': `${(s * 37) % 96}%`, 'top': `${(s * 53) % 62}%` }" />
     </div>
+    <i class="laser laser-left" />
+    <i class="laser laser-right" />
     <div class="booth">
+      <div v-for="side in ['left', 'right']" :key="side" class="speaker" :class="side">
+        <i class="woofer small" /><i class="woofer" />
+      </div>
       <div class="dj">
-        <CharacterImage id="bouba" alt="" />
+        <div class="dj-body">
+          <CharacterImage id="prof-merdant" alt="" />
+          <i class="headphones" />
+        </div>
       </div>
       <div class="desk">
-        <i class="deck" /><i class="eq" /><i class="eq" /><i class="eq" /><i class="eq" /><i class="eq" /><i class="deck" />
+        <i class="deck" />
+        <span class="plate">
+          <b>{{ t('components.nightclub.Scene.dj') }}</b>
+          <span class="bars"><i v-for="n in 9" :key="n" class="eq" :style="{ '--n': n }" /></span>
+        </span>
+        <i class="deck" />
       </div>
     </div>
     <div class="floor">
       <i v-for="i in tiles" :key="i" class="tile" :style="{ '--d': (i * 5 + Math.floor(i / 8)) % 4, '--c': (i * 3) % 4 }" />
     </div>
-    <div class="guest guest-left">
-      <CharacterImage id="caillou" alt="" />
-    </div>
-    <div class="guest guest-right">
-      <CharacterImage id="monique-cerisier" alt="" />
+    <div v-for="(guest, i) in crowd.guests" :key="guest" class="guest" :class="[`guest-${i}`, move(i + 5)]">
+      <CharacterImage :id="guest" alt="" />
     </div>
     <div class="dancers">
-      <div v-for="d in dancers" :key="d.mon.id" class="dancer" :class="`slot-${d.slot}`">
-        <ShlagemonImage :id="d.mon.base.id" alt="" :shiny="d.mon.isShiny" :widths="[512]" />
+      <div v-for="d in dancers" :key="d.id" class="dancer" :class="[`slot-${d.slot}`, party || props.hype > 0.9 ? 'move-jump' : move(d.slot)]">
+        <ShlagemonImage :id="d.id" alt="" :shiny="d.shiny" :widths="[512]" />
         <i class="shadow" />
       </div>
+    </div>
+    <i class="smoke" />
+    <div class="heads">
+      <i v-for="h in heads" :key="h" class="head" :style="{ '--i': h, 'left': `${h * 10 - 4}%` }" />
+    </div>
+    <div v-if="party" :key="props.cheer" class="confetti">
+      <i v-for="c in confetti" :key="c" :style="{ '--i': c, 'left': `${(c * 41) % 98}%` }" />
     </div>
   </div>
 </template>
@@ -232,54 +292,119 @@ const beams = [0, 1, 2, 3]
     transform: translate(26px, 10px);
   }
 }
+/* La cabine : au fond au centre, sous la boule, entre deux murs d'enceintes. */
 .booth {
   position: absolute;
-  right: 3%;
+  left: 50%;
   bottom: 40%;
-  width: 30cqmin;
+  width: 52cqmin;
+  height: 40cqmin;
+  color: #fff;
+  transform: translateX(-50%);
+}
+.dj {
+  position: absolute;
+  left: 50%;
+  bottom: 7cqmin;
+  width: 31cqmin;
+  height: 31cqmin;
+  margin-left: -15.5cqmin;
+  transform-origin: 50% 100%;
+  animation: nod var(--beat) ease-in-out infinite;
+  filter: drop-shadow(0 0 6px hsl(var(--hue) 100% 65%));
+}
+.dj-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.headphones {
+  position: absolute;
+  left: 35%;
+  top: 0;
+  width: 30%;
+  height: 19%;
+  border: 0.8cqmin solid #15151c;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+.headphones::before,
+.headphones::after {
+  content: '';
+  position: absolute;
+  bottom: -3cqmin;
+  width: 2.6cqmin;
+  height: 4.6cqmin;
+  border-radius: 40%;
+  background: hsl(var(--hue) 100% 62%);
+  border: 0.5cqmin solid #15151c;
+}
+.headphones::before {
+  left: -1.8cqmin;
+}
+.headphones::after {
+  right: -1.8cqmin;
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(6%) rotate(4deg) scaleY(0.95);
+  }
+}
+.desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10cqmin;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5cqmin;
+  border-radius: 1.5cqmin;
+  background: linear-gradient(#2a1a48, #0f0820);
+  border-top: 2px solid hsl(var(--hue) 100% 65%);
+  box-shadow: 0 0 18px hsl(var(--hue) 100% 55% / 0.6);
+}
+.deck {
+  width: 7.5cqmin;
+  height: 7.5cqmin;
+  border-radius: 50%;
+  background:
+    linear-gradient(#fff9 0 0) 50% 12% / 0.6cqmin 2cqmin no-repeat,
+    radial-gradient(circle, hsl(var(--hue) 100% 65%) 0 18%, #000 22% 60%, #444 64%);
+  animation: turn calc(var(--beat) * 4) linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.plate {
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-size: 3.4cqmin;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 8px hsl(var(--hue) 100% 60%);
 }
-.dj {
-  width: 62%;
-  height: 22cqmin;
-  animation: nod var(--beat) ease-in-out infinite;
-}
-.desk {
-  width: 100%;
-  height: 7cqmin;
+.bars {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 3%;
-  padding: 0.3rem;
-  border-radius: 0.3rem;
-  background: #1d1233;
-  border-top: 2px solid hsl(var(--hue) 100% 65%);
-}
-.deck {
-  align-self: center;
-  width: 20%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, hsl(var(--hue) 100% 65%) 0 18%, #000 22% 60%, #444 64%);
+  gap: 0.6cqmin;
+  height: 3.4cqmin;
 }
 .eq {
-  width: 6%;
-  height: 90%;
-  background: hsl(calc(var(--hue) + 120) 100% 60%);
+  width: 1.4cqmin;
+  height: 100%;
+  background: hsl(calc(var(--hue) + var(--n) * 18) 100% 62%);
   transform-origin: bottom;
   animation: eq var(--beat) ease-out infinite;
-}
-.eq:nth-child(3) {
-  animation-delay: calc(var(--beat) / -4);
-}
-.eq:nth-child(4) {
-  animation-delay: calc(var(--beat) / -2);
-}
-.eq:nth-child(5) {
-  animation-delay: calc(var(--beat) / -1.3);
+  animation-delay: calc(var(--beat) * var(--n) / -5);
 }
 @keyframes eq {
   0% {
@@ -290,6 +415,76 @@ const beams = [0, 1, 2, 3]
   }
   100% {
     transform: scaleY(0.85);
+  }
+}
+.speaker {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 12cqmin;
+  height: 23cqmin;
+  border-radius: 1cqmin;
+  background: #100a1e;
+  border: 1px solid #fff2;
+}
+.speaker.left {
+  right: calc(100% + 1cqmin);
+}
+.speaker.right {
+  left: calc(100% + 1cqmin);
+}
+.woofer {
+  width: 9cqmin;
+  height: 9cqmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, #555 0 14%, #181820 30% 56%, hsl(var(--hue) 90% 58%) 60% 66%, #222 70%);
+  animation: thump var(--beat) ease-out infinite;
+}
+.woofer.small {
+  width: 6cqmin;
+  height: 6cqmin;
+}
+@keyframes thump {
+  0% {
+    transform: scale(1.18);
+  }
+  35%,
+  100% {
+    transform: scale(1);
+  }
+}
+.laser {
+  position: absolute;
+  top: 34%;
+  width: 90cqw;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, hsl(calc(var(--hue) + 160) 100% 65%), transparent);
+  box-shadow: 0 0 6px hsl(calc(var(--hue) + 160) 100% 60%);
+  animation: laser calc(var(--beat) * 4) ease-in-out infinite alternate;
+}
+.laser-left {
+  left: 0;
+  transform-origin: 0 50%;
+}
+.laser-right {
+  right: 0;
+  transform-origin: 100% 50%;
+  background: linear-gradient(270deg, hsl(calc(var(--hue) + 160) 100% 65%), transparent);
+  animation-delay: calc(var(--beat) * -4);
+}
+.is-warm .laser {
+  opacity: 0.85;
+}
+@keyframes laser {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(18deg);
   }
 }
 .floor {
@@ -349,7 +544,6 @@ const beams = [0, 1, 2, 3]
   height: var(--w);
   margin-left: calc(var(--w) / -2);
   transform-origin: 50% 100%;
-  animation: var(--move) calc(var(--beat) * var(--len, 2)) ease-in-out infinite;
   filter: drop-shadow(0 0 6px hsl(var(--hue) 100% 60% / 0.55));
 }
 .shadow {
@@ -363,101 +557,72 @@ const beams = [0, 1, 2, 3]
   z-index: -1;
 }
 .slot-0 {
-  --x: 14%;
-  --b: 34%;
+  --x: 13%;
+  --b: 36%;
   --w: 22cqmin;
-  --move: sway;
 }
 .slot-1 {
-  --x: 28%;
-  --b: 12%;
+  --x: 25%;
+  --b: 14%;
   --w: 28cqmin;
-  --move: hop;
-  --len: 1;
 }
 .slot-2 {
   --x: 50%;
-  --b: 18%;
-  --w: 38cqmin;
-  --move: groove;
-  --len: 8;
+  --b: 9%;
+  --w: 34cqmin;
   z-index: 2;
 }
 .slot-3 {
-  --x: 73%;
-  --b: 10%;
+  --x: 75%;
+  --b: 13%;
   --w: 28cqmin;
-  --move: twist;
-  --len: 4;
 }
 .slot-4 {
-  --x: 87%;
-  --b: 30%;
+  --x: 88%;
+  --b: 34%;
   --w: 22cqmin;
-  --move: hop;
-  animation-delay: calc(var(--beat) / -2);
 }
 .guest {
   position: absolute;
-  bottom: 24%;
-  width: 19cqmin;
-  height: 26cqmin;
+  width: 17cqmin;
+  height: 24cqmin;
   transform-origin: 50% 100%;
-  opacity: 0.85;
-  animation: sway calc(var(--beat) * 2) ease-in-out infinite;
 }
-.guest-left {
+.guest-0 {
   left: 1%;
+  bottom: 30%;
 }
-.guest-right {
-  right: 26%;
-  bottom: 38%;
-  width: 14cqmin;
-  height: 20cqmin;
-  animation: hop var(--beat) ease-in-out infinite;
+.guest-1 {
+  right: 1%;
+  bottom: 30%;
 }
-@keyframes hop {
-  0%,
-  100% {
-    transform: translateY(0) scale(1.07, 0.9);
-  }
-  45% {
-    transform: translateY(-16%) scale(0.95, 1.06);
-  }
+.guest-2 {
+  left: 12%;
+  bottom: 43%;
+  width: 13cqmin;
+  height: 18cqmin;
+  opacity: 0.8;
 }
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-11deg);
-  }
-  25%,
-  75% {
-    transform: rotate(0deg) scaleY(0.93);
-  }
-  50% {
-    transform: rotate(11deg);
-  }
+.guest-3 {
+  right: 12%;
+  bottom: 43%;
+  width: 13cqmin;
+  height: 18cqmin;
+  opacity: 0.8;
 }
-@keyframes twist {
-  0%,
-  100% {
-    transform: scaleX(1);
-  }
-  20% {
-    transform: translateY(-10%) scaleX(1);
-  }
-  45% {
-    transform: translateY(-14%) scaleX(-1);
-  }
-  70% {
-    transform: scaleX(-1) scaleY(0.9);
-  }
+.is-split .booth {
+  left: 84%;
+  bottom: 42%;
+  width: 34cqmin;
+}
+.is-split .speaker {
+  display: none;
 }
 .is-split .slot-0 {
   --x: 7%;
 }
 .is-split .slot-1 {
-  --x: 22%;
+  --x: 23%;
   --b: 30%;
 }
 .is-split .slot-2 {
@@ -466,52 +631,284 @@ const beams = [0, 1, 2, 3]
   --w: 32cqmin;
 }
 .is-split .slot-3 {
-  --x: 85%;
+  --x: 83%;
   --b: 8%;
 }
 .is-split .slot-4 {
   --x: 93%;
 }
-/* Le principal enchaîne tout : rebonds, glissade, volte-face, saut tourné. */
-@keyframes groove {
-  0% {
-    transform: translate(0, 0) scale(1.06, 0.92);
+.is-split .guest-1 {
+  right: auto;
+  left: 20%;
+  bottom: 44%;
+}
+.is-split .guest-3 {
+  display: none;
+}
+
+/* Les pas de danse : chacun tient sur un ou plusieurs temps du morceau. */
+.move-hop {
+  animation: hop var(--beat) ease-in-out infinite;
+}
+.move-jump {
+  animation: jump var(--beat) ease-out infinite;
+}
+.move-sway {
+  animation: sway calc(var(--beat) * 2) ease-in-out infinite;
+}
+.move-twist {
+  animation: twist calc(var(--beat) * 4) ease-in-out infinite;
+}
+.move-bang {
+  animation: bang var(--beat) cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+.move-walk {
+  animation: walk calc(var(--beat) * 4) ease-in-out infinite;
+}
+.move-spin {
+  animation: whirl calc(var(--beat) * 4) ease-in-out infinite;
+}
+.move-pump {
+  animation: pump calc(var(--beat) * 2) ease-in-out infinite;
+}
+.move-wiggle {
+  animation: wiggle calc(var(--beat) * 2) linear infinite;
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.09, 0.88);
   }
-  6% {
-    transform: translate(0, -12%);
+  45% {
+    transform: translateY(-20%) scale(0.94, 1.08);
   }
-  12.5% {
-    transform: translate(0, 0) scale(1.06, 0.92);
-  }
-  19% {
-    transform: translate(0, -12%);
-  }
-  25% {
-    transform: translate(-28%, 0) rotate(-12deg);
-  }
-  37% {
-    transform: translate(28%, 0) rotate(12deg);
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.14, 0.84);
   }
   50% {
-    transform: translate(0, 0) scaleX(1);
+    transform: translateY(-42%) scale(0.92, 1.1) rotate(6deg);
   }
-  56% {
-    transform: translate(0, -8%) scaleX(-1);
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-12%) rotate(-14deg);
   }
-  68% {
-    transform: translate(0, 0) scaleX(-1) scaleY(0.9);
-  }
+  25%,
   75% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: rotate(0deg) scaleY(0.9);
   }
-  84% {
-    transform: translate(0, -30%) rotate(180deg);
+  50% {
+    transform: translateX(12%) rotate(14deg);
   }
-  92% {
-    transform: translate(0, -6%) rotate(360deg);
+}
+@keyframes twist {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  12% {
+    transform: translateY(-14%) scaleX(1);
+  }
+  25% {
+    transform: scaleX(1) scaleY(0.86);
+  }
+  37% {
+    transform: translateY(-16%) scaleX(-1);
+  }
+  50%,
+  75% {
+    transform: scaleX(-1) scaleY(0.88);
+  }
+  62%,
+  87% {
+    transform: translateY(-14%) scaleX(-1);
+  }
+}
+@keyframes bang {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: translateY(5%) skewX(-12deg) scale(1.1, 0.82);
   }
   100% {
-    transform: translate(0, 0) rotate(360deg) scale(1.06, 0.92);
+    transform: rotate(0deg);
+  }
+}
+@keyframes walk {
+  0%,
+  100% {
+    transform: translateX(-30%) skewX(8deg);
+  }
+  12%,
+  37% {
+    transform: translate(-10%, -8%) skewX(-6deg);
+  }
+  25% {
+    transform: translateX(8%) skewX(8deg);
+  }
+  50% {
+    transform: translateX(30%) skewX(-8deg) scaleX(-1);
+  }
+  62%,
+  87% {
+    transform: translate(8%, -8%) scaleX(-1);
+  }
+  75% {
+    transform: translateX(-10%) scaleX(-1);
+  }
+}
+@keyframes whirl {
+  0%,
+  100% {
+    transform: scale(1.06, 0.92);
+  }
+  25% {
+    transform: translateY(-12%);
+  }
+  50% {
+    transform: scale(1.06, 0.92);
+  }
+  68% {
+    transform: translateY(-36%) rotate(180deg);
+  }
+  86% {
+    transform: translateY(-6%) rotate(360deg);
+  }
+  87% {
+    transform: translateY(-4%) rotate(0deg);
+  }
+}
+@keyframes pump {
+  0%,
+  50%,
+  100% {
+    transform: scale(1.12, 0.84);
+  }
+  25% {
+    transform: translate(-8%, -18%) rotate(-9deg) scale(0.92, 1.14);
+  }
+  75% {
+    transform: translate(8%, -18%) rotate(9deg) scale(0.92, 1.14);
+  }
+}
+@keyframes wiggle {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(9deg) skewX(-9deg);
+  }
+  37% {
+    transform: rotate(-9deg) skewX(9deg);
+  }
+  62% {
+    transform: translateY(-12%) rotate(9deg);
+  }
+  87% {
+    transform: translateY(-12%) rotate(-9deg);
+  }
+}
+
+.smoke {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -6%;
+  height: 26%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 60% at 20% 80%, hsl(var(--hue) 70% 75% / 0.3), transparent),
+    radial-gradient(35% 70% at 70% 90%, hsl(calc(var(--hue) + 80) 70% 75% / 0.25), transparent);
+  animation: drift calc(var(--beat) * 16) ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+/* Le public au premier plan : des silhouettes, bras levés quand ça chauffe. */
+.heads {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  z-index: 4;
+  pointer-events: none;
+}
+.head {
+  position: absolute;
+  bottom: -55%;
+  width: 9cqmin;
+  height: 9cqmin;
+  border-radius: 50% 50% 30% 30%;
+  background: #05020b;
+  animation: bob var(--beat) ease-in-out infinite;
+  animation-delay: calc(var(--beat) * var(--i) / -7);
+}
+.head::after {
+  content: '';
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  top: 80%;
+  height: 100%;
+  border-radius: 50% 50% 0 0;
+  background: inherit;
+}
+.head::before {
+  content: '';
+  position: absolute;
+  right: -30%;
+  bottom: 20%;
+  width: 22%;
+  height: 130%;
+  border-radius: 1rem;
+  background: inherit;
+  transform: rotate(18deg);
+  transform-origin: bottom;
+  opacity: 0;
+}
+.is-warm .head:nth-child(2n)::before,
+.is-party .head::before {
+  opacity: 1;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-22%);
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -4%;
+  width: 6px;
+  height: 10px;
+  background: hsl(calc(var(--i) * 47) 100% 62%);
+  animation: fall 1.4s ease-in forwards;
+  animation-delay: calc(var(--i) * -0.015s);
+}
+@keyframes fall {
+  to {
+    top: 92%;
+    transform: rotate(560deg) translateX(14px);
+    opacity: 0;
   }
 }
 </style>

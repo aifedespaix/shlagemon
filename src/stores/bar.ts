@@ -10,7 +10,7 @@ import { balkanusse } from '~/data/bar/regulars'
 import { pcMails } from '~/data/pc/mails'
 import { pcPosts, pcTrends, TOUITERE_TRENDS_SHOWN } from '~/data/pc/touitere'
 import { notifyAchievement } from '~/stores/achievements'
-import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, roundPrice as priceOfRound } from '~/utils/barRound'
+import { addDrink, drunkIntensity as drunkIntensityAt, drunkLevel as drunkLevelAt, pickGossip, clubDrinkPrice as priceOfClubDrink, roundPrice as priceOfRound } from '~/utils/barRound'
 import { RENAMED_IDS, renameLegacyKeys } from '~/utils/legacyKeys'
 import {
   asideMessages,
@@ -401,6 +401,9 @@ export const useBarStore = defineStore('bar', () => {
   /** Price of a round, growing with the player's progress. */
   const roundPrice = computed(() => priceOfRound(wildLevel.highestWildLevel))
   const canAffordRound = computed(() => game.shlagidolar >= roundPrice.value)
+  /** A glass at the night club costs far less than a round at the bar. */
+  const clubDrinkPrice = computed(() => priceOfClubDrink(wildLevel.highestWildLevel))
+  const canAffordClubDrink = computed(() => game.shlagidolar >= clubDrinkPrice.value)
 
   /** Drunk level, from sober (0) to drunk (3). */
   const drunkLevel = computed(() => drunkLevelAt(drunkUntil.value, now.value.getTime()))
@@ -416,9 +419,9 @@ export const useBarStore = defineStore('bar', () => {
    * @returns `false` quand le joueur ne peut pas payer.
    */
   function takeDrink(): boolean {
-    if (!canAffordRound.value)
+    if (!canAffordClubDrink.value)
       return false
-    game.addShlagidolar(-roundPrice.value, { source: 'nightclub' })
+    game.addShlagidolar(-clubDrinkPrice.value, { source: 'nightclub' })
     const at = Date.now()
     now.value = new Date(at)
     drunkUntil.value = addDrink(drunkUntil.value, at)
@@ -521,6 +524,8 @@ export const useBarStore = defineStore('bar', () => {
     unreadCount,
     roundPrice,
     canAffordRound,
+    clubDrinkPrice,
+    canAffordClubDrink,
     drunkLevel,
     drunkIntensity,
     drunkSecondsLeft,

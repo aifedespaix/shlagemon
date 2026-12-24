@@ -188,6 +188,7 @@ declare module 'vue' {
     HeaderMenu: typeof import('./components/header/Menu.vue')['default']
     HeaderStatIcon: typeof import('./components/header/StatIcon.vue')['default']
     HeaderWallet: typeof import('./components/header/Wallet.vue')['default']
+    HomeMusicPrompt: typeof import('./components/home/MusicPrompt.vue')['default']
     HomeNewGameModal: typeof import('./components/home/NewGameModal.vue')['default']
     HomeNewsModal: typeof import('./components/home/NewsModal.vue')['default']
     IconBonus: typeof import('./components/icon/Bonus.vue')['default']

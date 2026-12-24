@@ -1,0 +1,16 @@
+fr:
+  title: On remet la musique ?
+  muted: La musique est coupée. Le Shlagémon sans la musique, c'est une boum sans le tonton bourré.
+  low: La musique est presque au minimum, on ne l'entend pas.
+  volume: Volume de la musique
+  accept: Remettre la musique
+  later: Pas maintenant
+  never: Ne plus demander
+en:
+  title: Music back on?
+  muted: The music is off. Shlagémon without it is a party without the drunk uncle.
+  low: The music is almost at zero, you can hardly hear it.
+  volume: Music volume
+  accept: Turn the music on
+  later: Not now
+  never: Don't ask again

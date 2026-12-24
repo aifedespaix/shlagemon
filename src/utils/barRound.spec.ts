@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { addDrink, DRINK_DURATION_MS, drunkIntensity, drunkLevel, MAX_DRUNK_MS, pickGossip, roundPrice } from './barRound'
+import { addDrink, clubDrinkPrice, DRINK_DURATION_MS, drunkIntensity, drunkLevel, MAX_DRUNK_MS, pickGossip, roundPrice } from './barRound'
 
 describe('roundPrice', () => {
   it('costs about five wins of the highest wild zone', () => {
     expect(roundPrice(20)).toBe(80)
     expect(roundPrice(40)).toBe(1280)
     expect(roundPrice(0)).toBe(roundPrice(1))
+  })
+})
+
+describe('clubDrinkPrice', () => {
+  it('is twenty times cheaper than a round, never free', () => {
+    expect(clubDrinkPrice(20)).toBe(4)
+    expect(clubDrinkPrice(40)).toBe(64)
+    expect(clubDrinkPrice(1)).toBe(1)
   })
 })
 

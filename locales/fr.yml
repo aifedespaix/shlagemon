@@ -3538,6 +3538,14 @@ components:
     NewsModal:
       title: Nouveautés
       fix: Correctif
+    MusicPrompt:
+      title: On remet la musique ?
+      muted: La musique est coupée. Le Shlagémon sans la musique, c'est une boum sans le tonton bourré.
+      low: La musique est presque au minimum, on ne l'entend pas.
+      volume: Volume de la musique
+      accept: Remettre la musique
+      later: Pas maintenant
+      never: Ne plus demander
   pc:
     Chat:
       you: 'Toi :'
@@ -6557,6 +6565,7 @@ components:
       back: Changer de morceau
     Scene:
       sign: Schlagumba
+      dj: DJ Merdant
   appeau:
     CaseModal:
       title: Étui à appeaux

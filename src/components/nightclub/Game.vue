@@ -301,6 +301,8 @@ useRafFn(() => {
 })
 
 const sceneHype = computed(() => hud.hype)
+/** Tous les 25 coups enchaînés, la salle explose. */
+const cheer = computed(() => Math.floor(hud.combo / 25))
 const multiplier = computed(() => comboMultiplier(hud.combo))
 const drinkFeedback = ref(false)
 
@@ -320,7 +322,7 @@ onBeforeUnmount(() => keyboard.stop())
 
 <template>
   <div ref="root" class="club-game" :class="wide ? 'is-wide' : ''">
-    <NightclubScene class="stage" :bpm="track.bpm" :hue="track.hue" :hype="sceneHype" :paused="state !== 'playing'" :split="wide" />
+    <NightclubScene class="stage" :bpm="track.bpm" :hue="track.hue" :hype="sceneHype" :paused="state !== 'playing'" :split="wide" :cheer="cheer" />
 
     <div class="hud">
       <button type="button" class="hud-btn" :aria-label="t('components.nightclub.Game.pause')" @click="pause">
@@ -336,8 +338,8 @@ onBeforeUnmount(() => keyboard.stop())
         type="button"
         class="hud-btn drink"
         :class="{ 'is-drunk': drinkFeedback }"
-        :disabled="!bar.canAffordRound"
-        :aria-label="t('components.nightclub.Game.drink', { price: bar.roundPrice })"
+        :disabled="!bar.canAffordClubDrink"
+        :aria-label="t('components.nightclub.Game.drink', { price: bar.clubDrinkPrice })"
         @click="drink"
       >
         <span class="i-game-icons:beer-stein" aria-hidden="true" />
@@ -422,7 +424,7 @@ onBeforeUnmount(() => keyboard.stop())
   -webkit-touch-callout: none;
 }
 .stage {
-  flex: 0 0 34%;
+  flex: 0 0 40%;
   min-height: 7rem;
 }
 .is-wide .stage {
@@ -659,5 +661,12 @@ onBeforeUnmount(() => keyboard.stop())
   padding: 1rem;
   background: #000b;
   text-align: center;
+}
+</style>
+
+<style scoped>
+/* Pendant la danse, l'enseigne descend sous le bouton pause. */
+.club-game:not(.is-wide) .stage :deep(.neon) {
+  top: 27%;
 }
 </style>

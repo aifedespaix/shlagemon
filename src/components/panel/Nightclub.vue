@@ -11,6 +11,7 @@ const panel = useMainPanelStore()
 const club = useNightclubStore()
 const audio = useAudioStore()
 const bar = useBarStore()
+const { reshuffle } = useClubCrowd()
 const { t } = useI18n()
 
 const step = ref<'lobby' | 'dance' | 'results'>('lobby')
@@ -24,6 +25,7 @@ watch(() => bar.drunkLevel, (level) => {
 })
 
 function dance() {
+  reshuffle()
   drunkPeak = bar.drunkLevel
   step.value = 'dance'
 }
@@ -46,7 +48,10 @@ useVillageExitGuard(() => step.value === 'dance'
   : null)
 
 // La boîte a sa propre musique : celle du village se tait le temps de la visite.
-onMounted(() => audio.pauseMusic())
+onMounted(() => {
+  reshuffle()
+  audio.pauseMusic()
+})
 onBeforeUnmount(() => audio.resumeMusic())
 </script>
 

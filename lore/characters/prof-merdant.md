@@ -26,7 +26,7 @@ Vouvoie le joueur, ton universitaire, se rattrape après ses lapsus.
 
 ## 5. Dans le jeu
 
-Séries `rois`, `bureau`, `these` ; Cartable de Merdant à l'Établi.
+Séries `rois`, `bureau`, `these` ; Cartable de Merdant à l'Établi. La nuit, mixe au Schlagumba sous le nom de DJ Merdant (muet, casque sur les oreilles).
 
 ## 7. Répliques de référence
 

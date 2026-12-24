@@ -95,12 +95,12 @@ function choose(id: string) {
           tone="neutral"
           size="lg"
           native-type="button"
-          :class="{ 'opacity-50': !bar.canAffordRound }"
-          :aria-label="t('components.nightclub.Lobby.drink', { price: bar.roundPrice })"
+          :class="{ 'opacity-50': !bar.canAffordClubDrink }"
+          :aria-label="t('components.nightclub.Lobby.drink', { price: bar.clubDrinkPrice })"
           @click="bar.takeDrink()"
         >
           <span class="i-game-icons:beer-stein" aria-hidden="true" />
-          <span class="text-xs">{{ formatCompact(bar.roundPrice, locale) }}</span>
+          <span class="text-xs">{{ formatCompact(bar.clubDrinkPrice, locale) }}</span>
         </UiButton>
         <UiButton variant="plain" size="lg" class="min-h-12 flex-1" native-type="button" data-test="club-dance" @click="emit('dance')">
           <span class="i-carbon:music" aria-hidden="true" />
@@ -161,7 +161,7 @@ function choose(id: string) {
   gap: 0.4rem;
 }
 .stage {
-  flex: 0 1 26%;
+  flex: 0 1 30%;
   min-height: 5.5rem;
   border-radius: 0.75rem;
 }

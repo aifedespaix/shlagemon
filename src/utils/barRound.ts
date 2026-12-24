@@ -30,6 +30,16 @@ export function roundPrice(highestWildLevel: number): number {
 }
 
 /**
+ * Price of a glass at the night club: a quarter of a win, twenty times cheaper
+ * than a round at the bar, so dancing drunk is within anyone's reach.
+ *
+ * @param highestWildLevel - Level cap of the highest wild zone unlocked.
+ */
+export function clubDrinkPrice(highestWildLevel: number): number {
+  return Math.max(1, Math.ceil(roundPrice(highestWildLevel) / 20))
+}
+
+/**
  * Time at which the player sobers up after one more drink.
  *
  * @param drunkUntil - Current sober-up time (epoch ms), 0 when sober.

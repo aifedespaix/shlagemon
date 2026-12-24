@@ -15,6 +15,7 @@ declare global {
   const CAPTURE_INVITE_CHANCE: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_CHANCE
   const CAPTURE_INVITE_HP_RATIO: typeof import('./composables/useCaptureStatus').CAPTURE_INVITE_HP_RATIO
   const CENTER_CELLS: typeof import('./composables/useTicTacToe').CENTER_CELLS
+  const CLUB_REGULARS: typeof import('./composables/useClubCrowd').CLUB_REGULARS
   const COLS: typeof import('./composables/useConnectFour').COLS
   const DEFAULT_HEADER_FAVORITES: typeof import('./stores/headerStats').DEFAULT_HEADER_FAVORITES
   const DIPLOMA_FACTOR: typeof import('./stores/throwables').DIPLOMA_FACTOR
@@ -270,6 +271,7 @@ declare global {
   const useClipboard: typeof import('@vueuse/core').useClipboard
   const useClipboardItems: typeof import('@vueuse/core').useClipboardItems
   const useCloned: typeof import('@vueuse/core').useCloned
+  const useClubCrowd: typeof import('./composables/useClubCrowd').useClubCrowd
   const useClubPlayer: typeof import('./composables/useClubPlayer').useClubPlayer
   const useColorMode: typeof import('@vueuse/core').useColorMode
   const useCombosStore: typeof import('./stores/combos').useCombosStore
@@ -629,6 +631,9 @@ declare global {
   export type { BreedingEntry } from './composables/useBreedingEggs'
   import('./composables/useBreedingEggs')
   // @ts-ignore
+  export type { ClubDancer } from './composables/useClubCrowd'
+  import('./composables/useClubCrowd')
+  // @ts-ignore
   export type { Direction4, DirectionKeysOptions } from './composables/useDirectionKeys'
   import('./composables/useDirectionKeys')
   // @ts-ignore
@@ -849,6 +854,7 @@ declare module 'vue' {
     readonly CAPTURE_INVITE_CHANCE: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_CHANCE']>
     readonly CAPTURE_INVITE_HP_RATIO: UnwrapRef<typeof import('./composables/useCaptureStatus')['CAPTURE_INVITE_HP_RATIO']>
     readonly CENTER_CELLS: UnwrapRef<typeof import('./composables/useTicTacToe')['CENTER_CELLS']>
+    readonly CLUB_REGULARS: UnwrapRef<typeof import('./composables/useClubCrowd')['CLUB_REGULARS']>
     readonly COLS: UnwrapRef<typeof import('./composables/useConnectFour')['COLS']>
     readonly DEFAULT_HEADER_FAVORITES: UnwrapRef<typeof import('./stores/headerStats')['DEFAULT_HEADER_FAVORITES']>
     readonly DIPLOMA_FACTOR: UnwrapRef<typeof import('./stores/throwables')['DIPLOMA_FACTOR']>
@@ -1104,6 +1110,7 @@ declare module 'vue' {
     readonly useClipboard: UnwrapRef<typeof import('@vueuse/core')['useClipboard']>
     readonly useClipboardItems: UnwrapRef<typeof import('@vueuse/core')['useClipboardItems']>
     readonly useCloned: UnwrapRef<typeof import('@vueuse/core')['useCloned']>
+    readonly useClubCrowd: UnwrapRef<typeof import('./composables/useClubCrowd')['useClubCrowd']>
     readonly useClubPlayer: UnwrapRef<typeof import('./composables/useClubPlayer')['useClubPlayer']>
     readonly useColorMode: UnwrapRef<typeof import('@vueuse/core')['useColorMode']>
     readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>

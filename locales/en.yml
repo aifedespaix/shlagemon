@@ -3533,6 +3533,14 @@ components:
     NewsModal:
       title: What's new
       fix: Fix
+    MusicPrompt:
+      title: Music back on?
+      muted: The music is off. Shlagémon without it is a party without the drunk uncle.
+      low: The music is almost at zero, you can hardly hear it.
+      volume: Music volume
+      accept: Turn the music on
+      later: Not now
+      never: Don't ask again
   pc:
     Chat:
       you: 'You:'
@@ -6552,6 +6560,7 @@ components:
       back: Change track
     Scene:
       sign: Schlagumba
+      dj: DJ Merdant
   appeau:
     CaseModal:
       title: Decoy call case

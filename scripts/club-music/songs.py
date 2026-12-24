@@ -780,6 +780,223 @@ def mousse() -> Track:
     return t
 
 
+# ------------------------------------------------------- 13. jackin', syncopée
+def toilettes() -> Track:
+    t = Track(125, BARS, seed=101, swing=0.058)
+    A = [(0.5, 'A1', .25), (1.25, 'A1', .15), (1.75, 'C2', .15), (2.5, 'A1', .3), (3.25, 'G1', .15), (3.5, 'E1', .3)]
+    B = [(0.25, 'A1', .15), (0.75, 'A2', .15), (1.5, 'C2', .35, {'growl': .75}), (2.25, 'D2', .15), (2.5, 'D#2', .15),
+         (2.75, 'E2', .25), (3.5, 'G1', .4, {'growl': .7, 'glide': 'G2'})]
+    stab = ('A3', 'C4', 'E4', 'G4')
+
+    def bass(t, b, i, block, climax):
+        line(t, b, B if i % 4 == 3 or (climax and block == 2) else A, q=2.6, env=1900)
+
+    def hook(t, b, i, block, climax):
+        for p, _ in steps('..x. .x.. ..x. .x.x' if block % 2 == 0 else 'x.x. .... .x.x ....'):
+            t.chord(b + p, stab, 0.16, 0.19, cutoff=700 + 300 * (i % 4), env=2800, decay=0.045)
+        if climax and block >= 1:
+            for p, note in ((0, 'E5'), (0.75, 'D5'), (1.5, 'C5'), (2.5, 'A4'), (3.25, 'C5')):
+                t.marimba(b + p, note, 0.17, pan=0.3)
+
+    def vocal(t, b, i, block, climax):
+        if i % 2 == 0:
+            for k in range(2):
+                t.shout(b + 1.5 + k * 2, 'jack', 'A2', 0.28, pan=(-1) ** k * 0.3)
+        if (block >= 1 or climax) and i % 4 == 3:
+            t.shout(b + 3.0, 'go', 'E3', 0.3)
+
+    def breakdown(t, b, i):
+        t.pad(b, ('A2', 'E3', 'G3', 'C4'), 4, 0.2, cutoff=500 + 280 * i)
+        for k in range(8):
+            t.shout(b + k / 2, 'jack' if k % 2 == 0 else 'tch', 'A2' if k % 2 == 0 else 'E4', 0.08 + 0.02 * i, pan=(-1) ** k * 0.35)
+
+    build(t, hats=['skip', 'shuffle', 'gallop', 'full'],
+          percs={'intro': (6,), 'drop': [(6,), (6, 2), (1, 5)], 'climax': [(1,), (6, 5), (0, 2), (6, 1, 3)]},
+          bass=bass, hook=hook, vocal=vocal, breakdown=breakdown, intro_bass=A, riser='A3', word='jack', pitch='A2')
+    return t
+
+
+# ------------------------------------------------------- 14. funk filtré
+def tournee() -> Track:
+    t = Track(124, BARS, seed=113, swing=0.04)
+    prog = [(('C4', 'Eb4', 'G4', 'Bb4'), 'C2'), (('C4', 'Eb4', 'G4', 'Bb4'), 'C2'),
+            (('C4', 'F4', 'A4'), 'F1'), (('D4', 'F4', 'Bb4'), 'Bb1')]
+
+    def bass(t, b, i, block, climax):
+        r = prog[i % 4][1]
+        pattern = [(0.5, r, .2), (0.75, octave(r), .15), (1.5, octave(r), .2), (2.25, r, .2), (2.75, r, .15), (3.5, octave(r), .25)]
+        line(t, b, pattern, cutoff=300, env=2400, q=3.2, decay=.09)
+
+    def hook(t, b, i, block, climax):
+        chord = prog[i % 4][0]
+        # le filtre s'ouvre sur quatre mesures puis repart
+        cut = 500 + 900 * (i % 4) + (1500 if climax else 0)
+        for p, _ in steps('x.xx ..x. x.x. .xx.'):
+            t.chord(b + p, chord, 0.2, 0.19, cutoff=cut, env=1800, decay=0.06, detune=0.01)
+        if climax and i % 2 == 1:
+            for p, note in ((0, 'G5'), (0.75, 'Eb5'), (1.5, 'F5'), (2.25, 'G5'), (3.0, 'Bb5')):
+                t.lead(b + p, note, 0.45, 0.1, cutoff=4200, vib=0.012)
+
+    def vocal(t, b, i, block, climax):
+        if i % 4 == 1:
+            t.shout(b + 3.5, 'yeah', 'G3', 0.3)
+        if i % 4 == 3:
+            t.shout(b + 2.5, 'hey', 'C3', 0.28, pan=-0.3)
+            t.shout(b + 3.0, 'hey', 'Eb3', 0.28, pan=0.3)
+        if climax and i % 2 == 0:
+            t.shout(b + 1.5, 'ouh', 'G3', 0.24, dly=0.45)
+
+    def breakdown(t, b, i):
+        chord = prog[i % 4][0]
+        for p, _ in steps('x.x. x.x. x.x. x.x.'):
+            t.chord(b + p, chord, 0.3, 0.13, cutoff=220 * 2 ** (i * 0.6), env=700, decay=0.1)
+        t.pad(b, chord, 4, 0.16, cutoff=900 + 250 * i)
+        if i in (0, 2):
+            t.shout(b + 2, 'yeah', 'C3', 0.34, rev=0.65, dly=0.55)
+
+    build(t, hats=['shuffle', 'gallop', 'full', 'skip'],
+          percs={'intro': (3,), 'drop': [(1,), (1, 3), (2, 5)], 'climax': [(1,), (3, 5), (1, 6), (1, 3, 5)]},
+          bass=bass, hook=hook, vocal=vocal, breakdown=breakdown,
+          intro_bass=[(0.5, 'C2', .2), (1.5, 'C3', .2), (2.5, 'C2', .2), (3.5, 'C3', .25)], riser='C3', word='yeah', pitch='G3')
+    return t
+
+
+# ------------------------------------------------------- 15. mélodique et planante
+def gueule() -> Track:
+    t = Track(122, BARS, seed=127, swing=0.02)
+    prog = [(('B3', 'D4', 'F#4'), 'B1'), (('G3', 'B3', 'D4'), 'G1'), (('D4', 'F#4', 'A4'), 'D2'), (('A3', 'C#4', 'E4'), 'A1')]
+    tune = ['F#5', 'D5', 'B4', 'D5', 'E5', 'D5', 'A4', 'C#5']
+
+    def bass(t, b, i, block, climax):
+        r = prog[i % 4][1]
+        line(t, b, [(0.5, r, .45), (1.5, r, .45), (2.5, r, .45), (3.25, octave(r), .15), (3.5, r, .35)], cutoff=170, env=900, decay=.16, sub=1.2)
+
+    def hook(t, b, i, block, climax):
+        chord = prog[i % 4][0]
+        if block >= 1 or climax:
+            t.pad(b, chord, 4, 0.15, cutoff=1300 + 200 * block)
+        for k, (p, _) in enumerate(steps('x..x ..x. .x.. x.x.')):
+            t.pluck(b + p, tune[(k + i) % 8], 0.18 if climax else 0.13, pan=0.4 if k % 2 else -0.4,
+                    cutoff=900 + 300 * block, env=2600, decay=0.07, length=0.3, dly=0.55, role='lead')
+        if climax and block >= 2 and i % 2 == 0:
+            t.lead(b, tune[(i * 3) % 8], 3.0, 0.12, cutoff=3800, vib=0.014, dly=0.6)
+
+    def vocal(t, b, i, block, climax):
+        if i % 4 == 2:
+            t.shout(b + 3.0, 'oh', 'F#3', 0.28, rev=0.6, dly=0.6)
+        if climax and i % 4 == 0:
+            t.shout(b + 1.5, 'ouh', 'B3', 0.26, dly=0.5)
+
+    def breakdown(t, b, i):
+        chord = prog[i % 4][0]
+        t.pad(b, chord, 4, 0.25, cutoff=600 + 350 * i)
+        t.keys(b, chord, 2.0, 0.28, rev=0.75, dly=0.5)
+        for k in range(8):
+            t.pluck(b + k / 2, tune[(k + i) % 8], 0.07 + 0.012 * i, cutoff=300 * 2 ** (i * 0.55), env=1200, length=0.3, dly=0.6, role='lead' if k % 2 == 0 else 'none')
+        if i == 2:
+            t.shout(b + 2, 'oh', 'B2', 0.34, rev=0.75, dly=0.65)
+
+    build(t, hats=['shuffle', 'skip', 'full', 'gallop'],
+          percs={'intro': (0,), 'drop': [(0,), (0, 2), (6, 4)], 'climax': [(2,), (0, 3), (6, 4), (0, 2, 3)]},
+          bass=bass, hook=hook, vocal=vocal, breakdown=breakdown,
+          intro_bass=[(0.5, 'B1', .45), (2.5, 'B1', .45), (3.5, 'B1', .35)], riser='B3', word='oh', pitch='F#3')
+    return t
+
+
+# ------------------------------------------------------- 16. tribale
+def slip_mouille() -> Track:
+    t = Track(127, BARS, seed=131, swing=0.028)
+    A = [(0.5, 'E1', .3), (1.5, 'E1', .3), (2.25, 'E1', .15), (2.5, 'G1', .3), (3.5, 'D1', .2), (3.75, 'E1', .15)]
+    B = [(0.5, 'E1', .2), (0.75, 'E2', .15), (1.25, 'E1', .15), (1.75, 'B1', .25), (2.5, 'A1', .35, {'growl': .8}), (3.5, 'G1', .35, {'growl': .8})]
+    stab = ('E4', 'G4', 'B4')
+
+    def toms(t, b, i, gain):
+        for k, (p, _) in enumerate(steps('..x. .x.x ..x. x.xx')):
+            t.tom(b + p, (82, 98, 123, 165)[(k + i) % 4], gain, pan=(-1) ** k * 0.4)
+
+    def bass(t, b, i, block, climax):
+        line(t, b, B if climax and block % 2 == 1 else A, drive=2.6, cutoff=190, env=1600)
+
+    def hook(t, b, i, block, climax):
+        if block >= 1 or climax:
+            toms(t, b, i, 0.2 if climax else 0.15)
+        if i % 4 >= 2:
+            for p, _ in steps('...x ..x. .... .x..'):
+                t.organ(b + p, stab, 0.2, 0.22)
+        if climax and block >= 2 and i % 2 == 0:
+            t.lead(b + 0.5, 'B4', 3.0, 0.12, cutoff=4400, glide_from='E4', vib=0.012, dly=0.55)
+
+    def vocal(t, b, i, block, climax):
+        if i % 2 == 1:
+            for k in range(3):
+                t.shout(b + 2.5 + k * 0.5, 'go', ('E2', 'G2', 'B2')[k], 0.2 + 0.04 * k, pan=(k - 1) * 0.35)
+        if climax and i % 4 == 0:
+            t.shout(b + 1.5, 'hey', 'E3', 0.34, rev=0.45)
+
+    def breakdown(t, b, i):
+        t.pad(b, ('E2', 'B2', 'E3', 'G3'), 4, 0.22, cutoff=450 + 280 * i)
+        toms(t, b, i, 0.1 + 0.02 * i)
+        if i in (1, 3):
+            t.shout(b + 2, 'go', 'E2', 0.34, rev=0.6, dly=0.6)
+
+    build(t, hats=['gallop', 'full', 'shuffle', 'skip'],
+          percs={'intro': (1, 4), 'drop': [(1, 4), (1, 4, 2), (1, 5)], 'climax': [(1, 4), (1, 5), (1, 4, 3), (1, 4, 2, 5)]},
+          bass=bass, hook=hook, vocal=vocal, breakdown=breakdown, intro_bass=A, riser='E3', word='go', pitch='E2')
+    return t
+
+
+# ------------------------------------------------------- 17. le dernier avant la fermeture
+def fermeture() -> Track:
+    t = Track(128, BARS, seed=149, swing=0.026)
+    prog = [(('Eb4', 'G4', 'Bb4', 'D5'), 'Eb2'), (('F4', 'Ab4', 'C5'), 'F1'), (('G4', 'Bb4', 'D5'), 'G1'), (('F4', 'Bb4', 'D5'), 'Bb1')]
+
+    def bass(t, b, i, block, climax):
+        r = prog[i % 4][1]
+        pattern = [(0.5, r, .25), (1.25, r, .15), (1.5, r, .25), (2.5, r, .25), (3.25, octave(r), .15), (3.5, r, .25)]
+        if climax and block >= 2:
+            pattern = [(0.25, r, .15), (0.5, r, .15), (0.75, octave(r), .15), (1.5, r, .3, {'growl': .65}),
+                       (2.25, r, .15), (2.5, octave(r), .15), (3.5, r, .35, {'growl': .7})]
+        line(t, b, pattern, env=2100, drive=2.4)
+
+    def hook(t, b, i, block, climax):
+        chord = prog[i % 4][0]
+        for p, d in ((0, .5), (0.75, .5), (1.5, .5), (2.5, .35), (3.25, .35)):
+            if climax or block >= 1:
+                t.piano(b + p, chord, d, 0.3)
+            else:
+                t.chord(b + p, chord, 0.2, 0.18, cutoff=1400, env=3000, decay=0.07, dly=0.25)
+        if climax:
+            top = [(0, 'G5', .75), (0.75, 'Bb5', .75), (1.5, 'D6', 1.0), (2.5, 'C6', 1.25)] if i % 2 == 0 \
+                else [(0, 'Bb5', 1.0), (1.0, 'G5', .5), (1.75, 'F5', 2.0)]
+            for p, note, d in top:
+                t.lead(b + p, note, d * 0.9, 0.11 if block < 2 else 0.13, cutoff=5200)
+
+    def vocal(t, b, i, block, climax):
+        if i % 4 == 0:
+            t.shout(b + 2.0, 'hey', 'Eb3', 0.32)
+        if i % 4 == 2:
+            t.shout(b + 3.5, 'yeah', 'G3', 0.3, dly=0.45)
+        if climax and i % 2 == 1:
+            t.shout(b + 2.5, 'oh', 'Bb3', 0.26, pan=0.3)
+
+    def breakdown(t, b, i):
+        chord = prog[i % 4][0]
+        t.pad(b, chord, 4, 0.2, cutoff=700 + 350 * i)
+        t.piano(b, chord, 1.8, 0.3, rev=0.65, dly=0.35)
+        t.piano(b + 2.5, chord, 1.2, 0.24, rev=0.65, dly=0.4)
+        if i >= 2:
+            for k in range(8):
+                t.pluck(b + k / 2, chord[k % len(chord)], 0.06 + 0.012 * i, cutoff=400 * 2 ** ((i - 2) * 0.8), env=1500, dly=0.4)
+        if i in (0, 2):
+            t.shout(b + 2, 'oh', 'Eb3', 0.34, rev=0.7, dly=0.6)
+
+    build(t, hats=['shuffle', 'gallop', 'full', 'full'],
+          percs={'intro': (2,), 'drop': [(0,), (0, 6), (1, 3)], 'climax': [(1,), (1, 3), (4, 6), (1, 3, 5)]},
+          bass=bass, hook=hook, vocal=vocal, breakdown=breakdown,
+          intro_bass=[(0.5, 'Eb2', .25), (1.5, 'Eb2', .25), (2.5, 'Eb2', .25), (3.5, 'Eb2', .25)], riser='Eb3', word='hey', pitch='G3')
+    return t
+
+
 # id, titre, construction
 TRACKS = [
     ('caca-groove', 'Caca Groove', caca_groove),
@@ -794,6 +1011,11 @@ TRACKS = [
     ('sueur-comptoir', 'Sueur de comptoir', sueur),
     ('dernier-metro', 'Dernier métro', metro),
     ('mousse-party', 'Mousse party', mousse),
+    ('toilettes-bouchees', 'Toilettes bouchées', toilettes),
+    ('tournee-generale', 'Tournée générale', tournee),
+    ('gueule-de-bois', 'Gueule de bois', gueule),
+    ('slip-mouille', 'Slip mouillé', slip_mouille),
+    ('on-ferme', 'On ferme !', fermeture),
 ]
 
 __all__ = ['BARS', 'FORM', 'TRACKS']

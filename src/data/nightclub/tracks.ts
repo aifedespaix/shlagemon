@@ -94,6 +94,41 @@ const DEFS = [
     hue: 340,
     stars: 2,
   },
+  {
+    id: 'toilettes-bouchees',
+    title: 'Toilettes bouchées',
+    style: 'Jackin\' house',
+    hue: 95,
+    stars: 3,
+  },
+  {
+    id: 'tournee-generale',
+    title: 'Tournée générale',
+    style: 'Funky tech',
+    hue: 40,
+    stars: 2,
+  },
+  {
+    id: 'gueule-de-bois',
+    title: 'Gueule de bois',
+    style: 'Melodic house',
+    hue: 210,
+    stars: 1,
+  },
+  {
+    id: 'slip-mouille',
+    title: 'Slip mouillé',
+    style: 'Tribal tech',
+    hue: 160,
+    stars: 3,
+  },
+  {
+    id: 'on-ferme',
+    title: 'On ferme !',
+    style: 'Peak time',
+    hue: 5,
+    stars: 3,
+  },
 ] as const
 
 const data = charts as unknown as Record<string, TrackData>
