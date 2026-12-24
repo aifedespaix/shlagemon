@@ -18,23 +18,28 @@ const track = computed(() => getClubTrack(club.trackId))
 const rules = ref(false)
 const calibration = ref(false)
 
-/** Extrait en boucle du morceau choisi, à partir de son premier drop. */
-async function preview() {
+/**
+ * Extrait en boucle du morceau choisi, à partir de son premier drop.
+ *
+ * @param lead - Silence avant la reprise, le temps du scratch, en ms.
+ */
+async function preview(lead = 0) {
   const chosen = track.value
   try {
     await player.load(chosen.url)
     if (chosen.id !== club.trackId)
       return
     const drop = chosen.sections.find(s => s[0] === 'drop')?.[1] ?? 0
-    await player.play(chosen.url, drop, 0, true)
+    await player.play(chosen.url, drop, lead, true)
   }
   catch {
     // Pas d'extrait (réseau coupé, pas de son) : la danse le redira.
   }
 }
 
-watch(() => club.trackId, preview)
-onMounted(preview)
+// Changer de disque : un coup de scratch, puis le suivant tombe.
+watch(() => club.trackId, () => preview(player.scratch()))
+onMounted(() => preview())
 
 const visibility = useDocumentVisibility()
 watch(visibility, value => value === 'hidden'

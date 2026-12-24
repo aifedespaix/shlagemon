@@ -1,5 +1,6 @@
 import { Howler } from 'howler'
 import { onScopeDispose } from 'vue'
+import { SCRATCH_SECONDS, scratchSamples } from '~/utils/scratch'
 
 /**
  * Lecture d'un morceau de la boîte avec une horloge précise (Web Audio) : les
@@ -12,6 +13,7 @@ export function useClubPlayer() {
   let gain: GainNode | null = null
   let startedAt = 0
   let autoSuspend: boolean | null = null
+  let scratching: AudioBufferSourceNode | null = null
 
   function context(): AudioContext | null {
     if (!Howler.ctx)
@@ -66,6 +68,31 @@ export function useClubPlayer() {
     source = node
   }
 
+  /**
+   * Coup de scratch sur le morceau qui joue, qui s'arrête là.
+   *
+   * @returns Durée du geste en ms, 0 si rien ne jouait.
+   */
+  function scratch(): number {
+    const ctx = context()
+    const record = source?.buffer
+    if (!ctx || !record || ctx.state !== 'running' || !level.value)
+      return 0
+    const at = Math.max(0, ctx.currentTime - startedAt) % record.duration
+    const samples = scratchSamples(record.getChannelData(0), at, record.sampleRate)
+    stop()
+    const buffer = ctx.createBuffer(1, samples.length, record.sampleRate)
+    buffer.getChannelData(0).set(samples)
+    scratching?.stop()
+    scratching = ctx.createBufferSource()
+    scratching.buffer = buffer
+    const volume = ctx.createGain()
+    volume.gain.value = level.value
+    scratching.connect(volume).connect(Howler.masterGain ?? ctx.destination)
+    scratching.start()
+    return SCRATCH_SECONDS * 1000
+  }
+
   /** Instant du morceau (ms) entendu maintenant ; négatif pendant le décompte. */
   function position(): number {
     const ctx = context()
@@ -95,10 +122,11 @@ export function useClubPlayer() {
 
   onScopeDispose(() => {
     stop()
+    scratching?.stop()
     buffers.clear()
     if (autoSuspend !== null)
       Howler.autoSuspend = autoSuspend
   })
 
-  return { load, play, stop, position }
+  return { load, play, scratch, stop, position }
 }
