@@ -578,7 +578,7 @@ function performClickAttack(x: number, y: number) {
   })
   enemyClickHitKey.value++
   feedback.registerClick()
-  audio.playSynthSfx('click')
+  audio.playSynthSfx(big ? 'hitClickBig' : 'hitClick')
 }
 
 // Throttle manual click attacks to prevent UI freeze during rapid input.
