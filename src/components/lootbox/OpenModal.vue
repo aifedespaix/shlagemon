@@ -7,6 +7,7 @@ import { tierRank } from '~/data/lootbox/tiers'
  */
 const modal = useLootBoxModalStore()
 const loot = useLootBoxStore()
+const manager = useLootBoxManagerStore()
 const { t } = useI18n()
 
 /** Boîte en cours : retirée de la file dès le tirage, donc mémorisée ici. */
@@ -23,6 +24,13 @@ watch(() => modal.isVisible, (visible) => {
     return
   run.value++
   tier.value = current.value?.tier ?? loot.lastOpening?.tier ?? 'normal'
+})
+
+// Plus rien à ouvrir : le gestionnaire resté dessous serait une fenêtre vide
+// de plus à fermer. Un rejeu demandé depuis lui, lui, y revient.
+watch(() => modal.isVisible, (visible) => {
+  if (!visible && (modal.boxId || modal.batch) && !loot.count)
+    manager.close()
 })
 
 function roll() {

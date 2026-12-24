@@ -7,6 +7,8 @@ en:
     wall: Wall
     decor: Stuff
   need: '{have}/{n} achievements'
+  box: Loot box
+  fromBox: '{choice}: found in legendary boxes.'
   secret: Secret
   missing: '{choice}: {n} more achievements.'
   missingSecret: A well-hidden achievement unlocks this.
@@ -27,11 +29,13 @@ en:
     gold: Gold
     toxic: Toxic
     royal: Royal
+    neon: Neon
   walls:
     damp: Mould
     stripes: Stripes
     dots: Polka dots
     night: Starry night
+    lingots: Gold bars
   decors:
     pizza: Pizza slice
     plant: Cactus
@@ -39,6 +43,10 @@ en:
     disco: Disco mirror
     crown: Crown
     toilet: Throne
+    lavalamp: Lava lamp
+    slot: Slot machine
+    jacuzzi: Hot tub
+
 fr:
   open: Ma chambre
   title: Ma chambre
@@ -48,6 +56,8 @@ fr:
     wall: Mur
     decor: Objets
   need: '{have}/{n} succès'
+  box: Butin
+  fromBox: '{choice} : se trouve dans les boîtes légendaires.'
   secret: Secret
   missing: '{choice} : encore {n} succès.'
   missingSecret: Un succès bien caché ouvre ça.
@@ -68,11 +78,13 @@ fr:
     gold: Or
     toxic: Toxique
     royal: Royal
+    neon: Néon
   walls:
     damp: Moisi
     stripes: Rayures
     dots: Pois
     night: Nuit étoilée
+    lingots: Lingots
   decors:
     pizza: Part de pizza
     plant: Cactus
@@ -80,3 +92,6 @@ fr:
     disco: Miroir disco
     crown: Couronne
     toilet: Trône
+    lavalamp: Lampe à lave
+    slot: Bandit manchot
+    jacuzzi: Jacuzzi

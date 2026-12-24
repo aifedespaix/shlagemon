@@ -1,4 +1,6 @@
+import type { ItemId } from '~/data/items'
 import type { LootContext, LootEntry, LootGift, LootPity, LootRarity, LootTier } from '~/type/lootbox'
+import { EVOLUTION_ITEMS } from '~/data/lootbox/pools'
 import { LOOT_PITY } from '~/data/lootbox/tiers'
 import { freshLootContext } from '~/utils/lootEconomy'
 import { buildLootPool, isUniqueItem } from '~/utils/lootPools'
@@ -29,7 +31,7 @@ function intBetween([min, max]: readonly [number, number], rng: Rng): number {
 function pickEntry(rarity: LootRarity, rng: Rng, itemOnly: boolean, ctx: LootContext, taken: ReadonlySet<string>): LootEntry {
   const all = buildLootPool(rarity, ctx, taken)
   const pool = itemOnly
-    ? all.filter(e => e.kind === 'item')
+    ? all.filter(e => e.kind !== 'currency')
     : all
   const total = pool.reduce((sum, e) => sum + (e.weight ?? 1), 0)
   let r = rng() * total
@@ -59,12 +61,16 @@ function makeGift(rarity: LootRarity, rng: Rng, itemOnly: boolean, mul: number, 
     }
   }
   const id = entry.ids[Math.floor(rng() * entry.ids.length)]
+  if (entry.kind === 'cosmetic') {
+    taken.add(id)
+    return { kind: 'cosmetic', id, qty: 1, rarity }
+  }
   // Un objet unique n'est donné qu'une fois, même dans une boîte à plusieurs cadeaux.
-  if (isUniqueItem(id))
+  if (isUniqueItem(id) || EVOLUTION_ITEMS.has(id))
     taken.add(id)
   return {
     kind: 'item',
-    id,
+    id: id as ItemId,
     qty: scale(intBetween(entry.qty, rng), rarity, 'item', mul),
     rarity,
   }

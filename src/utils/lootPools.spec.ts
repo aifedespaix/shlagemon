@@ -109,19 +109,72 @@ describe('buildLootPool', () => {
   })
 })
 
-describe('master Shlagéballs en anomalie', () => {
-  const master = (r: 0 | 1 | 2 | 3, c: LootContext) =>
-    buildLootPool(r, c).filter(e => e.kind === 'item' && e.ids.includes('master-shlag' as never))
+describe('master Shlagéballs', () => {
+  const master = (r: 0 | 1 | 2 | 3, c: LootContext) => items(r, c).filter(id => id === 'master-shlag').length
 
-  it('n\'en ajoute pas hors anomalie, et en donne plus à chaque rareté ensuite', () => {
-    expect(master(1, ctx())).toHaveLength(0)
-    const qty = ([1, 2, 3] as const).map((r) => {
-      const entries = master(r, ctx({ anomaly: true }))
-      expect(entries).toHaveLength(1)
-      return (entries[0] as { qty: readonly [number, number] }).qty[1]
-    })
-    expect(qty[1]).toBeGreaterThan(qty[0])
-    expect(qty[2]).toBeGreaterThan(qty[1])
+  it('épiques au plus, jamais légendaires', () => {
+    const mid = ctx({ level: 60 })
+    expect([0, 1, 2, 3].map(r => master(r as 0 | 1 | 2 | 3, mid))).toEqual([0, 0, 1, 0])
+  })
+
+  it('deviennent courantes en anomalie, avec les soins forts', () => {
+    const late = ctx({ level: 100, anomaly: true })
+    expect([0, 1, 2, 3].map(r => master(r as 0 | 1 | 2 | 3, late))).toEqual([1, 1, 0, 0])
+    expect(items(1, late)).toContain('shlag-pure-potion')
+    expect(items(2, late)).not.toContain('shlag-pure-potion')
+  })
+})
+
+describe('ce que les boîtes hautes réservent', () => {
+  const late = ctx({
+    level: 100,
+    casino: true,
+    etronPerWin: 50,
+    cosmetics: new Set<string>(),
+  })
+
+  it('rien de ce qui s\'achète couramment n\'est légendaire', () => {
+    expect(items(3, late)).toEqual(['chromatic-potion'])
+  })
+
+  it('un objet d\'évolution ne sort que tant qu\'un Shlagémon en a besoin', () => {
+    expect(items(2, late)).not.toContain('ultra-steroide')
+    expect(items(2, ctx({
+      level: 100,
+      evolutions: new Set(['ultra-steroide']),
+    }))).toContain('ultra-steroide')
+  })
+
+  it('jetons et Étron Coins seulement si le casino et la bourse sont ouverts', () => {
+    const coins = (c: LootContext) => buildLootPool(3, c).flatMap(e => e.kind === 'currency'
+      ? [e.currency]
+      : [])
+    expect(coins(late)).toEqual(expect.arrayContaining(['chips', 'etron']))
+    expect(coins(freshLootContext)).not.toContain('chips')
+    expect(coins(freshLootContext)).not.toContain('etron')
+  })
+
+  it('un cosmétique déjà gagné ne ressort pas, et le dos anomalie attend l\'anomalie', () => {
+    const ids = (c: LootContext) => buildLootPool(3, c).flatMap(e => e.kind === 'cosmetic'
+      ? [...e.ids]
+      : [])
+    expect(ids(late)).toContain('back-or')
+    expect(ids(late)).not.toContain('back-anomalie')
+    expect(ids({ ...late, anomaly: true })).toContain('back-anomalie')
+    expect(ids({
+      ...late,
+      cosmetics: new Set(['back-or']),
+    })).not.toContain('back-or')
+  })
+
+  it('une boîte légendaire a toujours un cadeau légendaire', () => {
+    let seed = 11
+    const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    for (let i = 0; i < 200; i++) {
+      const { gifts } = rollBox(lootTiers.legendary, rng, { epic: 0, legendary: 0 }, late)
+      expect(gifts.at(-1)!.rarity).toBe(3)
+      expect(gifts.filter(g => g.kind === 'cosmetic').length).toBeLessThanOrEqual(1)
+    }
   })
 })
 

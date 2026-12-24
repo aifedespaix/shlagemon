@@ -13,6 +13,7 @@ const { t } = useI18n()
 const { translate } = useTranslate()
 const achievements = useAchievementsStore()
 const room = useRoomStore()
+const cosmetics = useCosmeticsStore()
 const audio = useAudioStore()
 
 const SHELF_SIZE = 12
@@ -50,11 +51,14 @@ const decorColor: Record<string, string> = {
   disco: '',
   crown: 'text-amber-600 dark:text-amber-400',
   toilet: 'text-sky-600 dark:text-sky-400',
+  lavalamp: 'text-fuchsia-600 dark:text-fuchsia-400',
+  slot: 'text-red-600 dark:text-red-400',
+  jacuzzi: 'text-cyan-600 dark:text-cyan-400',
 }
 
 const count = computed(() => achievements.unlockedList.length)
-const isOpen = (choice: RoomChoice) => isRoomChoiceOpen(choice, achievements.unlockedList)
-const isSecret = (choice: RoomChoice) => choice.need >= 9999
+const isOpen = (choice: RoomChoice) => isRoomChoiceOpen(choice, achievements.unlockedList, cosmetics.owned)
+const isSecret = (choice: RoomChoice) => choice.need >= 9999 && !choice.cosmetic
 
 function isActive(id: string) {
   if (tab.value === 'decor')
@@ -76,6 +80,12 @@ function label(id: string) {
 
 function pick(choice: RoomChoice) {
   if (!isOpen(choice)) {
+    if (choice.cosmetic) {
+      say(t('components.room.Modal.fromBox', {
+        choice: label(choice.id),
+      }))
+      return
+    }
     say(isSecret(choice)
       ? t('components.room.Modal.missingSecret')
       : t('components.room.Modal.missing', {
@@ -137,7 +147,8 @@ function pick(choice: RoomChoice) {
 
               <span v-if="!isOpen(choice)" class="lock">
                 <span class="i-carbon-locked shrink-0" aria-hidden="true" />
-                <template v-if="!isSecret(choice)">{{ t('components.room.Modal.need', { have: count, n: choice.need }) }}</template>
+                <template v-if="choice.cosmetic">{{ t('components.room.Modal.box') }}</template>
+                <template v-else-if="!isSecret(choice)">{{ t('components.room.Modal.need', { have: count, n: choice.need }) }}</template>
               </span>
               <span v-if="isActive(choice.id)" class="check i-carbon-checkmark-filled text-brand-600 dark:text-brand-400" aria-hidden="true" />
             </button>

@@ -20,6 +20,7 @@ export const PERSISTED_STORE_KEYS = [
   'breeding',
   'casino',
   'combos',
+  'cosmetics',
   'deckFilter',
   'dexFinished',
   'dexFilter',

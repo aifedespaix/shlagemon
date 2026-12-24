@@ -2,7 +2,7 @@
 
 Une **boîte** est un objet de récompense : un niveau (`normal`, `rare`, `epic`, `legendary`), une source, et une place dans la file « à ouvrir ». À l'ouverture, le jeu tire plusieurs **cadeaux** (chacun avec sa rareté), applique les gains tout de suite, puis joue l'animation à partir du résultat déjà enregistré. L'animation ne décide de rien : un rechargement en plein milieu ne fait ni perdre ni redonner de cadeaux.
 
-Pas de cosmétique. Rien qui change l'ordre de progression (badges, niveau de capture, multi-XP) ne sort d'une boîte.
+Des cosmétiques (dos de carte, chambre) tombent parfois en légendaire. Rien qui change l'ordre de progression (badges, niveau de capture, multi-XP) ne sort d'une boîte.
 
 ## Donner une boîte (une ligne)
 
@@ -31,7 +31,7 @@ Chaque cadeau d'une boîte a sa propre rareté, tirée selon les poids du niveau
 | Normale    | 2       | 85 %   | 15 % | 0 %    | 0 %        | -          | ×1                       | arène 20, rois 1 à 30, calendrier                 |
 | Rare       | 3       | 50 %   | 40 % | 10 %   | 0 %        | Rare       | ×1                       | arènes 40/60, Défi 1, rois 35 à 60, jours 5/15/25 |
 | Épique     | 4       | 10 %   | 35 % | 45 %   | 10 %       | Épique     | ×1,5                     | arène 80, Défi 2, rois 65 à 95, jours 10/20       |
-| Légendaire | 4       | 0 %    | 10 % | 55 %   | 35 %       | Épique     | ×2                       | Défi 3, roi 95, jour 30                           |
+| Légendaire | 4       | 0 %    | 10 % | 55 %   | 35 %       | Légendaire | ×2                       | Défi 3, roi 95, jour 30                           |
 
 Garanties (`src/utils/lootRoll.ts`) : le premier cadeau est un objet ; `minBest` (meilleur cadeau au moins de cette rareté) ; pitié (sauf boîte normale) : après 10 ouvertures sans épique, un cadeau est relevé à épique ; après 40 sans légendaire, à légendaire.
 
@@ -42,15 +42,22 @@ Le contenu n'est plus une liste figée. `src/data/lootbox/pools.ts` est un **cat
 **La rareté ne choisit jamais « potion / super / hyper ».** Ces paliers dépendent de la progression : si le joueur possède ou peut acheter des hyper potions, toutes les boîtes donnent des hyper potions ; sinon des super ; sinon des normales. La rareté du cadeau joue sur la quantité et sur la présence d'objets rares.
 
 1. **Objets courants** (potion, balls, potions de défense / attaque / vitalité / XP / capture) : palier = le plus haut connu par famille (inventaire + boutiques des villages accessibles, `lootFloor.ts`). Soin et balls toujours présents ; les autres familles dès qu'elles ont été vues. Quantité = base × rareté (×1, ×2, ×3) × palier (×1, ×0,7, ×0,5 : les objets forts en moins grand nombre).
-2. **Objets rares**, fixes, répartis par rareté (un même objet n'est que dans une rareté) :
+2. **Objets rares**, fixes, répartis par rareté, ouverts à partir d'un niveau de zone (`minLevel`) :
    - Rare : œufs (5 types), pierre foutre.
-   - Épique : stéroïdes, briquet, bouteille de pisse, défibrillateur, potion Shlag, anneaux d'attaque / défense / vitalité / XP.
-   - Légendaire : Master Shlag, potion chromatique, potion Shlag pure, ultra-stéroïde, anneaux avancés et amulettes.
+   - Épique : Master Shlag, potions Shlag, Shlag pure et fabuleuse, élixir d'odeur, anneaux d'attaque / défense / vitalité / XP, objets d'évolution.
+   - Légendaire : potion chromatique, et les cosmétiques.
+   - **Jamais légendaire** : ce qui s'achète régulièrement en boutique.
+   - **Objets d'évolution** (`EVOLUTION_ITEMS`) : seulement si un Shlagémon du joueur en a encore besoin, un seul par boîte.
+   - **Établi** (`craftedTreasures`) : seulement ce que le joueur a déjà fabriqué une fois. Anneaux avancés en épique ; chefs-d'œuvre, brevets et amulettes en légendaire.
+   - **Anomalie** (`anomalyCommons`) : Master Shlag, potion Shlag pure et fabuleuse passent en normal / rare.
    - Les objets uniques déjà possédés ou portés ne sortent plus, et jamais deux fois dans la même boîte.
 3. **Monnaies indexées sur l'économie du joueur** (`src/utils/lootEconomy.ts`) :
    - Shlagidollars = nombre de victoires de la zone sauvage la plus haute accessible (`2^(niveau max / 5)` par victoire, comme `zone.rewardMultiplier`) : normal 10-20 victoires, rare 40-80, épique 150-300 (planchers 20 / 100 / 400).
-   - Shlagédiamonds = multiple de la récompense du dernier roi vaincu (le niveau max de sa zone) : épique 40-80 %, légendaire 150-250 % (plancher 2 / 5).
-   - Shlagpurs = minutes de laboratoire à ~60 par minute (×3 sur l'appli mobile), seulement si le labo est débloqué : rare 2-4 min, épique 6-12, légendaire 20-30.
+   - Shlagédiamonds = multiple de la récompense du dernier roi vaincu (le niveau max de sa zone) : épique 40-80 %, légendaire 200-350 % (plancher 2 / 10).
+   - Jetons du casino (casino ouvert) : rare 80-150, épique 300-600, légendaire 2000-3000.
+   - Étron Coins (bourse ouverte) : l'équivalent de 50-100 victoires en épique, 300-500 en légendaire, au cours du moment.
+   - En légendaire : 400-700 victoires en dollars, 2 à 3,5 rois en diamants, 30-50 minutes de labo.
+   - Shlagpurs = minutes de laboratoire à ~60 par minute (×3 sur l'appli mobile), seulement si le labo est débloqué : rare 2-4 min, épique 6-12, légendaire 30-50.
    - La boîte multiplie ensuite les monnaies par sa quantité (×1, ×1,5, ×2).
 
 Poids dans une rareté : chaque ligne a un poids (`weight`). Objets courants 2 / 1,5 / 0,6 selon la rareté (ils s'effacent), objets rares 0,6 à 2,5, monnaies 1,5 à 3.

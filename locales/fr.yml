@@ -3102,6 +3102,15 @@ components:
       description: Description
       flip: Retourner la carte
       front: Revenir au recto
+      backs: Dos de la carte
+      locked: Ce dos se gagne dans les boîtes légendaires.
+      names:
+        meute: La meute
+        or: Or massif
+        fluo: Nuit de Cassos
+        carrelage: Carrelage des chiottes
+        tapis: Tapis de PMU
+        anomalie: Anomalie
     CardTrigger:
       open: Voir la carte de {name}
     CollectorCard:
@@ -4636,6 +4645,8 @@ components:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamants
         shlagpur: Shlagpurs
+        chips: Jetons de casino
+        etron: Étron Coins
     Button:
       some: '{n} loot box à ouvrir'
       none: Mes loot boxes
@@ -6437,11 +6448,13 @@ components:
         gold: Or
         toxic: Toxique
         royal: Royal
+        neon: Néon
       walls:
         damp: Moisi
         stripes: Rayures
         dots: Pois
         night: Nuit étoilée
+        lingots: Lingots
       decors:
         pizza: Part de pizza
         plant: Cactus
@@ -6449,6 +6462,9 @@ components:
         disco: Miroir disco
         crown: Couronne
         toilet: Trône
+        lavalamp: Lampe à lave
+        slot: Bandit manchot
+        jacuzzi: Jacuzzi
       titleGroup: Titre
       tabs:
         title: Titre
@@ -6457,6 +6473,8 @@ components:
         decor: Objets
       missing: '{choice} : encore {n} succès.'
       missingSecret: Un succès bien caché ouvre ça.
+      box: Butin
+      fromBox: '{choice} : se trouve dans les boîtes légendaires.'
     Scene:
       choose: Choisis ton nom
       nameLabel: Ton nom
@@ -12883,6 +12901,17 @@ data:
         '5': 20 victoires contre des rois ou des reines.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Zemmerde l'annonce tous les soirs depuis trente ans. Cette fois ça marche.
+  cosmetics:
+    back-or: 'Dos de carte : Or massif'
+    back-fluo: 'Dos de carte : Nuit de Cassos'
+    back-carrelage: 'Dos de carte : Carrelage des chiottes'
+    back-tapis: 'Dos de carte : Tapis de PMU'
+    back-anomalie: 'Dos de carte : Anomalie'
+    wall-lingots: 'Chambre : mur en lingots'
+    frame-neon: 'Chambre : cadre néon'
+    decor-lavalamp: 'Chambre : lampe à lave'
+    decor-slot: 'Chambre : bandit manchot'
+    decor-jacuzzi: 'Chambre : jacuzzi'
 layouts:
   NotFound:
     not-found: Page introuvable

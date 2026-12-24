@@ -17,6 +17,7 @@ const flipped = defineModel<boolean>('flipped', { default: false })
 const { t } = useI18n()
 const audio = useAudioStore()
 const reduced = useReducedMotion()
+const cosmetics = useCosmeticsStore()
 
 const card = ref<HTMLElement | null>(null)
 
@@ -146,7 +147,7 @@ watch(desc, el => el && nextTick(measure))
 
       <!-- Dos : la Shlagéball, la meute en filigrane et le logo -->
       <button type="button" class="face back" :inert="!flipped" :aria-label="t('components.shlagemon.CollectorCard.front')" @click="touch">
-        <span class="felt">
+        <span class="felt" :class="`felt-${cosmetics.cardBack}`">
           <span class="low" />
           <span class="pack" />
           <span class="band" />
@@ -460,6 +461,114 @@ watch(desc, el => el && nextTick(measure))
   width: 94%;
   transform: translateY(-50%) rotate(-8deg);
   filter: drop-shadow(0 1.6cqw 0 #17130f);
+}
+
+/* Dos gagnés dans les boîtes légendaires : mêmes formes, autres matières. */
+.felt-or {
+  background: linear-gradient(135deg, #8a6a12, #ffe489 28%, #b8891a 52%, #fff0ad 74%, #9a7414);
+}
+.felt-or .low {
+  background: #17130f;
+}
+.felt-or .pack {
+  opacity: 0.3;
+}
+.felt-or .knob {
+  background: #ffe489;
+  box-shadow:
+    inset 0 0 0 5cqw #8a6a12,
+    inset 0 0 0 7cqw #17130f;
+}
+.felt-fluo {
+  background: #2a1250;
+}
+.felt-fluo .low {
+  background: #111827;
+}
+.felt-fluo .pack {
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 7cqw,
+    #39ff14 7cqw 8cqw,
+    transparent 8cqw 15cqw,
+    #ff2fb3 15cqw 16cqw
+  );
+  opacity: 0.55;
+}
+.felt-fluo .band {
+  background: #39ff14;
+}
+.felt-fluo .knob {
+  background: #ff2fb3;
+  box-shadow:
+    inset 0 0 0 5cqw #2a1250,
+    inset 0 0 0 7cqw #39ff14;
+}
+.felt-carrelage {
+  background: #dbe7e4;
+}
+.felt-carrelage .low {
+  background: #9cc3bd;
+}
+.felt-carrelage .pack {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 14cqw, #2b231866 14cqw 15cqw),
+    repeating-linear-gradient(90deg, transparent 0 14cqw, #2b231866 14cqw 15cqw),
+    radial-gradient(circle at 22% 78%, #7a5a1e 0 3cqw, transparent 9cqw),
+    radial-gradient(circle at 80% 16%, #7a5a1e 0 2cqw, transparent 7cqw);
+  opacity: 0.6;
+}
+.felt-carrelage .knob {
+  background: #fff;
+}
+.felt-tapis {
+  background: #14683f;
+}
+.felt-tapis .low {
+  background: #0f5132;
+}
+.felt-tapis .pack {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 44cqw, #f1e7cd 44cqw 45cqw, transparent 45cqw),
+    repeating-conic-gradient(from 0deg at 50% 50%, #ffffff33 0 6deg, transparent 6deg 30deg);
+  opacity: 0.7;
+}
+.felt-tapis .band {
+  background: #b3261e;
+}
+.felt-tapis .knob {
+  background: #f1e7cd;
+  box-shadow:
+    inset 0 0 0 5cqw #b3261e,
+    inset 0 0 0 7cqw #17130f;
+}
+.felt-anomalie {
+  background: #3b0a1e;
+}
+.felt-anomalie .low {
+  background: #0b0b0f;
+}
+.felt-anomalie .pack {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3cqw,
+    #ff2f6d 3cqw 3.6cqw,
+    transparent 3.6cqw 11cqw,
+    #22d3ee 11cqw 11.4cqw
+  );
+  opacity: 0.45;
+}
+.felt-anomalie .band {
+  background: #ff2f6d;
+}
+.felt-anomalie .knob {
+  background: #0b0b0f;
+  box-shadow:
+    inset 0 0 0 5cqw #ff2f6d,
+    inset 0 0 0 7cqw #17130f;
+}
+.felt-anomalie .logo {
+  filter: drop-shadow(1.2cqw 0 0 #22d3ee) drop-shadow(-1.2cqw 0 0 #ff2f6d);
 }
 
 /* Petite carte : le nom, l'image et les PV, lisibles à 60 px de large. */

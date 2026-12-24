@@ -110,6 +110,8 @@ export const useWorkbenchStore = defineStore('workbench', () => {
     inventory.remove(from)
     inventory.remove(potion, UPGRADE_COST)
     inventory.add(to)
+    // Fabriqué une fois : il peut désormais tomber des boîtes.
+    made.value = { ...made.value, [to]: true }
     notifyAchievement({ type: 'tally', key: 'ringup' })
     return { kind: 'crafted', item: to }
   }

@@ -1,6 +1,7 @@
 import type { LootContext, LootEntry, LootRarity } from '~/type/lootbox'
+import { cosmetics } from '~/data/cosmetics'
 import { allItems } from '~/data/items'
-import { anomalyMasterBalls, consumableQtyByFloor, consumableQtyByRarity, consumableSlots, consumableWeightByRarity, craftedTreasures, currencies, treasures } from '~/data/lootbox/pools'
+import { anomalyCommons, consumableQtyByFloor, consumableQtyByRarity, consumableSlots, consumableWeightByRarity, COSMETIC_WEIGHT, craftedTreasures, currencies, EVOLUTION_ITEMS, treasures } from '~/data/lootbox/pools'
 import { scaledRange } from '~/utils/lootEconomy'
 import { lootFamilies } from '~/utils/lootFloor'
 
@@ -45,28 +46,35 @@ export function buildLootPool(rarity: LootRarity, ctx: LootContext, exclude: Rea
     }
   }
 
-  const masterSlot = ctx.anomaly
-    ? anomalyMasterBalls[rarity]
-    : null
-  if (masterSlot) {
-    pool.push({
-      kind: 'item',
-      ids: ['master-shlag'],
-      qty: masterSlot.qty,
-      weight: masterSlot.weight,
-    })
-  }
-
   const crafted = craftedTreasures[rarity].map(slot => ({
     ...slot,
     ids: slot.ids.filter(id => ctx.crafted?.has(id)),
   }))
-  for (const slot of [
+  // En anomalie, ce qui devient courant quitte sa rareté d'origine.
+  const commons = ctx.anomaly
+    ? anomalyCommons[rarity]
+    : []
+  const demoted = new Set<string>(ctx.anomaly
+    ? Object.values(anomalyCommons).flatMap(slots => slots.flatMap(s => s.ids))
+    : [])
+  const regular = [
     ...treasures[rarity],
     ...crafted,
+  ]
+    .filter(slot => (slot.minLevel ?? 1) <= (ctx.level ?? 1))
+    .map(slot => ({
+      ...slot,
+      ids: slot.ids.filter(id => !demoted.has(id)),
+    }))
+  for (const slot of [
+    ...regular,
+    ...commons,
   ]) {
-    // En anomalie, la Master a déjà son entrée (plus généreuse) ci-dessus.
-    const ids = slot.ids.filter(id => !(ctx.anomaly && id === 'master-shlag') && !(isUniqueItem(id) && (ctx.owned.has(id) || exclude.has(id))))
+    const ids = slot.ids.filter((id) => {
+      if (EVOLUTION_ITEMS.has(id))
+        return !!ctx.evolutions?.has(id) && !exclude.has(id)
+      return !(isUniqueItem(id) && (ctx.owned.has(id) || exclude.has(id)))
+    })
     if (ids.length) {
       pool.push({
         kind: 'item',
@@ -77,12 +85,24 @@ export function buildLootPool(rarity: LootRarity, ctx: LootContext, exclude: Rea
     }
   }
 
+  // Un seul cosmétique par boîte, et jamais un déjà gagné.
+  if (rarity === 3 && ctx.cosmetics && !cosmetics.some(c => exclude.has(c.id))) {
+    const ids = cosmetics
+      .filter(c => !ctx.cosmetics!.has(c.id) && (!c.anomaly || ctx.anomaly))
+      .map(c => c.id)
+    if (ids.length)
+      pool.push({ kind: 'cosmetic', ids, weight: COSMETIC_WEIGHT })
+  }
+
+  const units = {
+    wins: ctx.dollarsPerWin,
+    kings: ctx.diamondsPerKing,
+    minutes: ctx.shlagpurPerMinute,
+    chips: ctx.casino ? 1 : 0,
+    shares: ctx.etronPerWin ?? 0,
+  }
   for (const slot of currencies[rarity]) {
-    const unit = slot.unit === 'wins'
-      ? ctx.dollarsPerWin
-      : slot.unit === 'kings'
-        ? ctx.diamondsPerKing
-        : ctx.shlagpurPerMinute
+    const unit = units[slot.unit]
     if (unit <= 0)
       continue
     pool.push({

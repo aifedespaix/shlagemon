@@ -11,7 +11,9 @@ export function mergeGifts(openings: readonly LootOpening[]): LootGift[] {
     for (const g of gifts) {
       const key = g.kind === 'item'
         ? `i:${g.id}`
-        : `c:${g.currency}`
+        : g.kind === 'cosmetic'
+          ? `k:${g.id}`
+          : `c:${g.currency}`
       const prev = merged.get(key)
       merged.set(key, prev
         ? {

@@ -8,6 +8,8 @@ fr:
     shlagidolar: Shlagidollars
     shlagidiamond: Shlagidiamants
     shlagpur: Shlagpurs
+    chips: Jetons de casino
+    etron: Étron Coins
 en:
   rarity:
     '0': Normal
@@ -18,3 +20,5 @@ en:
     shlagidolar: Shlagidollars
     shlagidiamond: Shlagidiamonds
     shlagpur: Shlagpurs
+    chips: Casino chips
+    etron: Étron Coins

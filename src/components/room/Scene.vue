@@ -388,6 +388,45 @@ button.plate {
   }
 }
 
+.decor-lavalamp {
+  right: 3.75rem;
+  bottom: 0.75rem;
+  font-size: 2.25rem;
+  color: #c026d3;
+}
+.decor-slot {
+  bottom: 0.75rem;
+  left: 17%;
+  font-size: 2.5rem;
+  color: #dc2626;
+}
+.decor-jacuzzi {
+  bottom: 0.25rem;
+  left: 52%;
+  font-size: 3rem;
+  color: #0891b2;
+}
+@media (min-width: 640px) {
+  /* Grand écran : le mur sous les étagères est libre, la lampe a sa tablette. */
+  .decor-lavalamp {
+    right: 1.5rem;
+    bottom: 9rem;
+    border-bottom: 6px solid #6b3f22;
+    font-size: 4rem;
+  }
+  .decor-slot,
+  .decor-jacuzzi {
+    bottom: 1.5rem;
+    font-size: 5rem;
+  }
+  .decor-slot {
+    left: 22%;
+  }
+  .decor-jacuzzi {
+    left: 55%;
+  }
+}
+
 .drop-enter-active,
 .drop-leave-active {
   transition:

@@ -109,6 +109,19 @@ describe('cohérence des niveaux de boîte', () => {
   })
 })
 
+describe('cosmétiques', () => {
+  it('chaque choix de chambre gagné en boîte existe au catalogue', async () => {
+    const { cosmetics } = await import('~/data/cosmetics')
+    const { roomDecors, roomFrames, roomWalls } = await import('~/data/room')
+    const wanted = [
+      ...roomDecors,
+      ...roomFrames,
+      ...roomWalls,
+    ].flatMap(c => c.cosmetic ?? [])
+    expect(wanted.sort()).toEqual(cosmetics.filter(c => c.kind === 'room').map(c => c.id).sort())
+  })
+})
+
 describe('visuels des objets de loot box', () => {
   it('chaque objet des pools existe et a un visuel propre', async () => {
     const { allItems } = await import('~/data/items')

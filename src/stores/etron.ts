@@ -243,6 +243,15 @@ export const useEtronStore = defineStore('etron', () => {
     useStatsStore().recordInvest(paid)
   }
 
+  /** Shares offered (loot boxes): counted at today's price, nothing invested. */
+  function giftShares(count: number) {
+    if (count < 1)
+      return
+    sync()
+    average.value = averageAfter(shares.value, average.value, count, price.value)
+    shares.value += count
+  }
+
   /** Sell shares. @returns Shlagidolars received. */
   function sell(count: number): number {
     const sold = Math.min(count, shares.value)
@@ -391,6 +400,7 @@ export const useEtronStore = defineStore('etron', () => {
     sync,
     buy,
     grantShares,
+    giftShares,
     sell,
     inject,
     notify,

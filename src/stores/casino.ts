@@ -148,6 +148,12 @@ export const useCasinoStore = defineStore('casino', () => {
     return { chips: count, dollars }
   }
 
+  /** Jetons offerts (loot boxes). */
+  function addChips(count: number) {
+    if (count > 0)
+      chips.value += Math.floor(count)
+  }
+
   function boxLeft(tier: CasinoBoxTier): number {
     rollDay()
     return Math.max(0, Math.min(BOX_CAPS[tier] - boxesBought.value[tier], BOX_DAY_CAP - boxesToday.value))
@@ -372,6 +378,7 @@ export const useCasinoStore = defineStore('casino', () => {
 
   return {
     chips,
+    addChips,
     introSeen,
     day,
     chipsToDollarsUsed,

@@ -6,7 +6,8 @@ export type LootTierId = 'normal' | 'rare' | 'epic' | 'legendary'
 /** Rareté d'un cadeau : 0 normal, 1 rare, 2 épique, 3 légendaire. */
 export type LootRarity = 0 | 1 | 2 | 3
 
-export type LootCurrency = 'shlagidolar' | 'shlagidiamond' | 'shlagpur'
+/** `chips` : jetons du casino ; `etron` : parts d'Étron Coin de la bourse. */
+export type LootCurrency = 'shlagidolar' | 'shlagidiamond' | 'shlagpur' | 'chips' | 'etron'
 
 /** D'où vient une boîte. Une nouvelle fonctionnalité ajoute sa valeur ici. */
 export type LootSource = 'arena' | 'arena-challenge' | 'king' | 'bar' | 'login' | 'achievement' | 'event' | 'laboratory' | 'village' | 'casino' | 'slip-road' | 'quest' | 'nightclub' | 'debug'
@@ -33,6 +34,7 @@ export interface LootTier {
 export type LootEntry
   = | { readonly kind: 'item', readonly ids: readonly ItemId[], readonly qty: readonly [number, number], readonly weight?: number }
     | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: readonly [number, number], readonly weight?: number }
+    | { readonly kind: 'cosmetic', readonly ids: readonly string[], readonly weight?: number }
 
 /**
  * Ce que le jeu sait du joueur au moment d'ouvrir une boîte : ses paliers
@@ -51,14 +53,25 @@ export interface LootContext {
   readonly owned: ReadonlySet<string>
   /** Objets sortis au moins une fois de l'Établi : eux seuls peuvent retomber en boîte. */
   readonly crafted?: ReadonlySet<string>
-  /** Anomalie ouverte : les boîtes donnent davantage de Master Shlagéballs. */
+  /** Anomalie ouverte : Master Shlagéballs et potions de soin fortes deviennent courantes. */
   readonly anomaly?: boolean
+  /** Niveau max de la zone sauvage la plus haute accessible : ouvre les objets rares. */
+  readonly level?: number
+  /** Casino ouvert : les boîtes peuvent donner des jetons. */
+  readonly casino?: boolean
+  /** Parts d'Étron Coin que vaut une victoire ; 0 tant que la bourse est fermée. */
+  readonly etronPerWin?: number
+  /** Objets d'évolution dont un Shlagémon du joueur a encore besoin. */
+  readonly evolutions?: ReadonlySet<string>
+  /** Cosmétiques déjà gagnés : jamais redonnés. */
+  readonly cosmetics?: ReadonlySet<string>
 }
 
 /** Un cadeau tiré. */
 export type LootGift
   = | { readonly kind: 'item', readonly id: ItemId, readonly qty: number, readonly rarity: LootRarity }
     | { readonly kind: 'currency', readonly currency: LootCurrency, readonly qty: number, readonly rarity: LootRarity }
+    | { readonly kind: 'cosmetic', readonly id: string, readonly qty: 1, readonly rarity: LootRarity }
 
 /** Compteurs de pitié : ouvertures consécutives sans épique / sans légendaire. */
 export interface LootPity {

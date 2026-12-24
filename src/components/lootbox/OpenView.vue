@@ -75,6 +75,8 @@ const announcement = computed(() => phase.value === 'done'
   : '')
 
 function giftLabel(g: LootGift): string {
+  if (g.kind === 'cosmetic')
+    return t(`data.cosmetics.${g.id}`)
   return g.kind === 'currency'
     ? t(`components.lootbox.Gift.currency.${g.currency}`)
     : t(allItems.find(i => i.id === g.id)?.name ?? g.id)

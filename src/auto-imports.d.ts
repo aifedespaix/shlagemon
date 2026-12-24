@@ -282,6 +282,7 @@ declare global {
   const useCombosStore: typeof import('./stores/combos').useCombosStore
   const useConfirmDialog: typeof import('@vueuse/core').useConfirmDialog
   const useConnectFour: typeof import('./composables/useConnectFour').useConnectFour
+  const useCosmeticsStore: typeof import('./stores/cosmetics').useCosmeticsStore
   const useCouchStore: typeof import('./stores/couch').useCouchStore
   const useCountdown: typeof import('@vueuse/core').useCountdown
   const useCounter: typeof import('@vueuse/core').useCounter
@@ -1125,6 +1126,7 @@ declare module 'vue' {
     readonly useCombosStore: UnwrapRef<typeof import('./stores/combos')['useCombosStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
     readonly useConnectFour: UnwrapRef<typeof import('./composables/useConnectFour')['useConnectFour']>
+    readonly useCosmeticsStore: UnwrapRef<typeof import('./stores/cosmetics')['useCosmeticsStore']>
     readonly useCouchStore: UnwrapRef<typeof import('./stores/couch')['useCouchStore']>
     readonly useCountdown: UnwrapRef<typeof import('@vueuse/core')['useCountdown']>
     readonly useCounter: UnwrapRef<typeof import('@vueuse/core')['useCounter']>

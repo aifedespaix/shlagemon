@@ -32,7 +32,7 @@ export const lootTiers: Record<LootTierId, LootTier> = {
     id: 'legendary',
     gifts: 4,
     weights: [0, 10, 55, 35],
-    minBest: 2,
+    minBest: 3,
     qtyMul: 2,
   },
 }

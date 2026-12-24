@@ -3095,6 +3095,15 @@ components:
       description: Description
       flip: Flip the card
       front: Back to the front
+      backs: Card back
+      locked: This back drops from legendary boxes.
+      names:
+        meute: The pack
+        or: Solid gold
+        fluo: Cassos night
+        carrelage: Toilet tiles
+        tapis: Bookie felt
+        anomalie: Anomaly
     CardTrigger:
       open: View {name}'s card
     CollectorCard:
@@ -4629,6 +4638,8 @@ components:
         shlagidolar: Shlagidollars
         shlagidiamond: Shlagidiamonds
         shlagpur: Shlagpurs
+        chips: Casino chips
+        etron: Étron Coins
     Button:
       some: '{n} loot box to open'
       none: My loot boxes
@@ -6430,11 +6441,13 @@ components:
         gold: Gold
         toxic: Toxic
         royal: Royal
+        neon: Neon
       walls:
         damp: Mould
         stripes: Stripes
         dots: Polka dots
         night: Starry night
+        lingots: Gold bars
       decors:
         pizza: Pizza slice
         plant: Cactus
@@ -6442,6 +6455,9 @@ components:
         disco: Disco mirror
         crown: Crown
         toilet: Throne
+        lavalamp: Lava lamp
+        slot: Slot machine
+        jacuzzi: Hot tub
       titleGroup: Title
       tabs:
         title: Title
@@ -6450,6 +6466,8 @@ components:
         decor: Stuff
       missing: '{choice}: {n} more achievements.'
       missingSecret: A well-hidden achievement unlocks this.
+      box: Loot box
+      fromBox: '{choice}: found in legendary boxes.'
     Scene:
       choose: Pick your name
       nameLabel: Your name
@@ -12881,6 +12899,17 @@ data:
         '5': Beat kings or queens 20 times.
         '6': Beat Zemmerde in a card duel at the hide.
       lore: Zemmerde has announced it every night for thirty years. This time it works.
+  cosmetics:
+    back-or: 'Card back: Solid gold'
+    back-fluo: 'Card back: Cassos night'
+    back-carrelage: 'Card back: Toilet tiles'
+    back-tapis: 'Card back: Bookie felt'
+    back-anomalie: 'Card back: Anomaly'
+    wall-lingots: 'Bedroom: gold bar wall'
+    frame-neon: 'Bedroom: neon frame'
+    decor-lavalamp: 'Bedroom: lava lamp'
+    decor-slot: 'Bedroom: slot machine'
+    decor-jacuzzi: 'Bedroom: hot tub'
 layouts:
   NotFound:
     not-found: Page not found

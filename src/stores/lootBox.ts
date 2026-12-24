@@ -110,13 +110,21 @@ export const useLootBoxStore = defineStore('lootBox', () => {
       useInventoryStore().add(gift.id, gift.qty)
       return
     }
+    if (gift.kind === 'cosmetic') {
+      useCosmeticsStore().unlock(gift.id)
+      return
+    }
     const game = useGameStore()
     if (gift.currency === 'shlagidolar')
       game.addShlagidolar(gift.qty, { source: 'other' })
     else if (gift.currency === 'shlagidiamond')
       game.addShlagidiamond(gift.qty)
-    else
+    else if (gift.currency === 'shlagpur')
       game.addShlagpur(gift.qty)
+    else if (gift.currency === 'chips')
+      useCasinoStore().addChips(gift.qty)
+    else
+      useEtronStore().giftShares(gift.qty)
   }
 
   /**
@@ -139,6 +147,26 @@ export const useLootBoxStore = defineStore('lootBox', () => {
   }
 
   /**
+   * Objets d'évolution encore utiles : un Shlagémon du joueur évolue avec, sa
+   * forme suivante lui manque et il n'en a pas déjà un en stock.
+   */
+  function neededEvolutionItems(): Set<string> {
+    const mons = useShlagedexStore().shlagemons
+    const species = new Set(mons.map(m => m.base.id))
+    const stock = useInventoryStore().items
+    const needed = new Set<string>()
+    for (const mon of mons) {
+      for (const evo of mon.base.evolutions ?? (mon.base.evolution
+        ? [mon.base.evolution]
+        : [])) {
+        if (evo.condition.type === 'item' && !species.has(evo.base.id) && !stock[evo.condition.value.id])
+          needed.add(evo.condition.value.id)
+      }
+    }
+    return needed
+  }
+
+  /**
    * Ce que le jeu sait du joueur à cet instant : paliers d'objets, économie
    * (zone sauvage la plus haute accessible, dernier roi vaincu, laboratoire),
    * objets uniques déjà possédés ou portés.
@@ -149,6 +177,10 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     const lab = useLaboratoryStore()
     const { accessibleXpZones } = useZoneAccess(toRef(dex, 'highestLevel'))
     const reachable = accessibleXpZones.value.map(z => z.maxLevel)
+    const level = Math.max(1, ...reachable)
+    const { canAccess } = useZoneAccess(toRef(dex, 'highestLevel'))
+    const casino = villageZones.some(v => v.type === 'village' && canAccess(v)
+      && Object.values(v.pois).some(poi => poi.type === 'casino'))
     const beaten = savageZones.flatMap(z => z.type === 'sauvage' && progress.isKingDefeated(z.id)
       ? [z.maxLevel]
       : [])
@@ -159,7 +191,14 @@ export const useLootBoxStore = defineStore('lootBox', () => {
     })
     return {
       floors: floorIndexes(knownItemIds()),
-      dollarsPerWin: dollarsPerWin(Math.max(1, ...reachable)),
+      dollarsPerWin: dollarsPerWin(level),
+      level,
+      casino,
+      evolutions: neededEvolutionItems(),
+      etronPerWin: usePcAppsStore().isOpen('etron')
+        ? dollarsPerWin(level) / useEtronStore().price
+        : 0,
+      cosmetics: new Set(Object.keys(useCosmeticsStore().owned)),
       diamondsPerKing: diamondsPerKing(Math.max(1, ...beaten)),
       shlagpurPerMinute: lab.unlocked
         ? SHLAGPUR_PER_MINUTE * lab.shlagpurRewardPerAsteroid

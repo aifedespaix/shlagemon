@@ -1,8 +1,10 @@
 <script setup lang="ts">
+// @unocss-include
 import type { LootGift } from '~/type/lootbox'
 import IconShlagidiamond from '~/components/icon/Shlagidiamond.vue'
 import IconShlagidolar from '~/components/icon/Shlagidolar.vue'
 import IconShlagpur from '~/components/icon/Shlagpur.vue'
+import { cosmetics } from '~/data/cosmetics'
 import { allItems } from '~/data/items'
 import { formatCompact } from '~/utils/formatCompact'
 
@@ -21,16 +23,43 @@ const item = computed(() => props.gift.kind === 'item'
   ? allItems.find(i => i.id === (props.gift as Extract<LootGift, { kind: 'item' }>).id)
   : undefined)
 
-const name = computed(() => props.gift.kind === 'item'
-  ? (item.value
-      ? t(item.value.name)
-      : props.gift.id)
-  : t(`components.lootbox.Gift.currency.${props.gift.currency}`))
+const cosmetic = computed(() => props.gift.kind === 'cosmetic'
+  ? cosmetics.find(c => c.id === (props.gift as Extract<LootGift, { kind: 'cosmetic' }>).id)
+  : undefined)
+
+const name = computed(() => {
+  if (props.gift.kind === 'currency')
+    return t(`components.lootbox.Gift.currency.${props.gift.currency}`)
+  if (props.gift.kind === 'cosmetic')
+    return t(`data.cosmetics.${props.gift.id}`)
+  return item.value
+    ? t(item.value.name)
+    : props.gift.id
+})
 
 const currencyIcon = computed(() => {
   if (props.gift.kind !== 'currency')
     return null
-  return { shlagidolar: IconShlagidolar, shlagidiamond: IconShlagidiamond, shlagpur: IconShlagpur }[props.gift.currency]
+  return {
+    shlagidolar: IconShlagidolar,
+    shlagidiamond: IconShlagidiamond,
+    shlagpur: IconShlagpur,
+    chips: null,
+    etron: null,
+  }[props.gift.currency]
+})
+
+/** Jetons, Étron Coins et cosmétiques n'ont pas d'image : une icône. */
+const glyph = computed(() => {
+  if (props.gift.kind === 'cosmetic')
+    return `${cosmetic.value?.icon} text-fuchsia-600 dark:text-fuchsia-400`
+  if (props.gift.kind !== 'currency')
+    return null
+  if (props.gift.currency === 'chips')
+    return 'i-mdi:poker-chip text-red-600 dark:text-red-400'
+  if (props.gift.currency === 'etron')
+    return 'i-mdi:emoticon-poop text-amber-800 dark:text-amber-500'
+  return null
 })
 </script>
 
@@ -39,9 +68,10 @@ const currencyIcon = computed(() => {
     <span class="icon" aria-hidden="true">
       <component :is="currencyIcon" v-if="currencyIcon" class="size-full" />
       <ItemVisual v-else-if="item" :item="item" class="block size-full" />
+      <span v-else-if="glyph" class="block size-full" :class="glyph" />
     </span>
     <span class="name">{{ name }}</span>
-    <span class="qty">×{{ formatCompact(props.gift.qty, locale) }}</span>
+    <span v-if="props.gift.kind !== 'cosmetic'" class="qty">×{{ formatCompact(props.gift.qty, locale) }}</span>
     <span class="rarity">{{ t(`components.lootbox.Gift.rarity.${props.gift.rarity}`) }}</span>
   </li>
 </template>
