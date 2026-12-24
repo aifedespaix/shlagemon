@@ -35,6 +35,8 @@ const props = withDefaults(defineProps<{
   captureLock?: 'trainer'
   /** Ce que le combat laisse lancer depuis la carte du joueur (battle/ItemDock). */
   items?: 'wild' | 'trainer' | 'king' | 'boss' | 'forbidden'
+  /** Objet que le dresseur adverse garde en poche (un seul usage). */
+  foeItem?: 'grenade' | 'lid' | 'kebab' | null
   /** Dresseur adverse affiché dans la scène (combat de dresseur). */
   trainer?: Character
   /** Le dresseur est contaminé par l'anomalie (attaque surprise) : halo violet. */
@@ -53,6 +55,7 @@ const props = withDefaults(defineProps<{
   damageMultiplier: 1,
   captureLock: undefined,
   items: 'wild',
+  foeItem: null,
   trainer: undefined,
   lastEnemy: false,
   untracked: false,
@@ -61,6 +64,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{
   (e: 'end', result: 'win' | 'lose' | 'draw'): void
   (e: 'capture'): void
+  (e: 'foeItemUsed'): void
 }>()
 
 const { t } = useI18n()
@@ -240,6 +244,8 @@ const {
   stopBattle,
   attack,
   syncEnemyHp,
+  grenadeAmount,
+  foeGrenade,
 } = useBattleCore({
   createEnemy: () => props.enemy,
   tickDelay: () => props.tickDelay,
@@ -396,7 +402,28 @@ watch(enemyHeal, (heal) => {
 
 const enemyEffects = computed(() => enemyKitEffects(displayedEnemy.value))
 
+const grenadeBlast = computed(() => grenadeAmount(true))
 const enemyTags = computed(() => [
+  ...(throws.foeShield?.id === displayedEnemy.value.id
+    ? [
+        {
+          id: 'foe-lid',
+          icon: 'i-shlag:lid',
+          value: String(throws.foeShield.hits),
+          label: t('data.items.throwables.lid.name'),
+        },
+      ]
+    : []),
+  ...(throws.foeKebab === displayedEnemy.value.id
+    ? [
+        {
+          id: 'foe-kebab',
+          icon: 'i-shlag:kebab',
+          value: '1',
+          label: t('data.items.throwables.kebab.name'),
+        },
+      ]
+    : []),
   ...(throws.netted === displayedEnemy.value.id
     ? [
         {
@@ -447,7 +474,7 @@ function onThrowHit(amount: number) {
   const floor = battleStore.sparedId === target.id
     ? 1
     : 0
-  const damage = Math.min(amount, target.hpCurrent - floor)
+  const damage = Math.min(throws.foeAbsorb(target.id, amount, target.hpCurrent), target.hpCurrent - floor)
   if (damage <= 0 || !battleActive.value)
     return
   target.hpCurrent -= damage
@@ -991,11 +1018,23 @@ function onClick(e: MouseEvent) {
               :overlay-target="sceneEl"
               :enemy-area="enemyArea"
               :player-area="playerArea"
+              :blast="grenadeBlast"
               @hit="onThrowHit"
             />
           </template>
         </BattleInfoCard>
       </div>
+
+      <BattleFoeItem
+        v-if="props.trainer"
+        :kind="props.foeItem"
+        :name="props.trainer.name"
+        :enemy-id="displayedEnemy.id"
+        :ratio="enemyMaxHp ? enemyHp / enemyMaxHp : 0"
+        :active="battleActive && playerHp > 0 && enemyHp > 0"
+        :blast="foeGrenade"
+        @used="emit('foeItemUsed')"
+      />
 
       <div class="absolute bottom-1.5 left-1.5 z-20 flex flex-col items-start gap-1">
         <slot />

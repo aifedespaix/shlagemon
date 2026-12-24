@@ -7,8 +7,9 @@ import { cuckRing } from '~/data/items/wearables/cuckRing'
 import { fetishSock } from '~/data/items/wearables/fetishSock'
 import { preyAmulet } from '~/data/items/wearables/preyAmulet'
 import { walkieTalkie } from '~/data/items/wearables/walkieTalkie'
+import { GRENADE_HITS } from '~/stores/throwables'
 import { clickDamageRange, rollClickDamage } from '~/utils/clickDamage'
-import { computeDamage } from '~/utils/combat'
+import { computeDamage, getTypeMultiplier } from '~/utils/combat'
 import { isCuckDrunk, nextCuckCrit } from '~/utils/cuckRing'
 import { kitStatPercent } from '~/utils/enemyKit'
 import { fatigueOf } from '~/utils/fatigue'
@@ -202,15 +203,36 @@ export const useBattleStore = defineStore('battle', () => {
     if (isPlayerDefender && Math.random() * 100 < itemPerk(defender.heldItemId, 'dodge'))
       finalDamage = 0
 
-    // Couvercle et Kebab lancés sur son Shlagémon (stores/throwables).
+    // Couvercle et Kebab lancés par le joueur ou par le dresseur (stores/throwables).
     if (isPlayerDefender)
       finalDamage = useThrowStore().absorb(finalDamage, defender.hpCurrent)
+    if (isPlayerAttacker)
+      finalDamage = useThrowStore().foeAbsorb(defender.id, finalDamage, defender.hpCurrent)
 
     if (defender.id === sparedId.value)
       finalDamage = Math.max(0, Math.min(finalDamage, defender.hpCurrent - 1))
 
     defender.hpCurrent = Math.max(0, defender.hpCurrent - finalDamage)
     return { ...result, damage: finalDamage, assist }
+  }
+
+  /**
+   * Dégâts d'une grenade : `GRENADE_HITS` attaques de son lanceur, en type Feu,
+   * sans critique ni hasard (le chiffre est annoncé avant de lancer).
+   */
+  function grenadeDamage(attacker: DexShlagemon, defender: DexShlagemon, byPlayer: boolean, multiplier = 1): number {
+    const attack = byPlayer
+      ? dex.effectiveAttack(attacker) * (1 + dex.bonusPercent / 100)
+      : attacker.attack * (1 + kitStatPercent(attacker, 'attack') / 100)
+    const defense = byPlayer
+      ? defender.defense * (1 + kitStatPercent(defender, 'defense') / 100)
+      : dex.effectiveDefense(defender)
+    const guard = byPlayer
+      ? 1
+      : 1 + dex.bonusPercent / 100
+    const type = defender.base.types.reduce((acc, t) => acc * getTypeMultiplier('feu', t.id).multiplier, 1)
+    const hit = attack * type * 100 / (100 + defense) / guard
+    return Math.max(1, Math.round(hit * multiplier * GRENADE_HITS))
   }
 
   /**
@@ -236,7 +258,8 @@ export const useBattleStore = defineStore('battle', () => {
     const floor = defender.id === sparedId.value
       ? 1
       : 0
-    const damage = Math.max(0, Math.min(scaledDamage, defender.hpCurrent - floor))
+    const guarded = useThrowStore().foeAbsorb(defender.id, scaledDamage, defender.hpCurrent, false)
+    const damage = Math.max(0, Math.min(guarded, defender.hpCurrent - floor))
     defender.hpCurrent -= damage
 
     return {
@@ -249,6 +272,7 @@ export const useBattleStore = defineStore('battle', () => {
   return {
     attack,
     clickAttack,
+    grenadeDamage,
     startLoop,
     stopLoop,
     stopBattle,

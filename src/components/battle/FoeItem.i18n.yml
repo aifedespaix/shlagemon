@@ -1,0 +1,8 @@
+fr:
+  grenade: '{name} dégoupille une grenade ! −{n}'
+  lid: '{name} sort un Couvercle : les prochains coups sont amortis.'
+  kebab: '{name} planque un kebab de secours !'
+en:
+  grenade: '{name} pulls a grenade pin! −{n}'
+  lid: '{name} pulls out a Lid: the next hits are softened.'
+  kebab: '{name} stashes an emergency kebab!'

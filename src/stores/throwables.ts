@@ -2,12 +2,15 @@ import type { ThrowableItem } from '~/data/items/throwables'
 import { defineStore } from 'pinia'
 
 /** Recharge commune à tous les lancers, en secondes. */
-export const THROW_COOLDOWN = 12
-/** Part des PV max retirée par une grenade, et contre un roi ou un boss. */
-export const GRENADE_SHARE = 0.25
-export const GRENADE_BOSS_SHARE = 0.1
+export const THROW_COOLDOWN = 15
+/** Une grenade vaut ce nombre d'attaques de son lanceur, en type Feu. */
+export const GRENADE_HITS = 2
+/** Part des dégâts qui passe sous un Couvercle. */
+export const LID_FACTOR = 0.5
+/** Coups adverses que le Couvercle d'un dresseur amortit. */
+export const FOE_LID_HITS = 3
 export const NET_FACTOR = 1.2
-export const DIPLOMA_FACTOR = 3
+export const DIPLOMA_FACTOR = 2
 export const LID_HITS = 2
 
 /**
@@ -23,6 +26,10 @@ export const useThrowStore = defineStore('throwables', () => {
   /** Identifiants de l'ennemi pris au filet, et de celui couvert de diplômes. */
   const netted = ref<string | null>(null)
   const graded = ref<string | null>(null)
+
+  /** Couvercle et Kebab d'un dresseur, attachés à son Shlagémon du moment. */
+  const foeShield = ref<{ id: string, hits: number } | null>(null)
+  const foeKebab = ref<string | null>(null)
 
   let timer: ReturnType<typeof setInterval> | undefined
   function startCooldown() {
@@ -65,16 +72,36 @@ export const useThrowStore = defineStore('throwables', () => {
     return true
   }
 
-  /** Coup reçu par ton Shlagémon : le Couvercle l'arrête, le Kebab laisse 1 PV. */
+  /** Coup reçu par ton Shlagémon : le Couvercle l'amortit, le Kebab laisse 1 PV. */
   function absorb(damage: number, hp: number): number {
     if (damage <= 0)
       return damage
     if (shield.value > 0) {
       shield.value -= 1
-      return 0
+      damage = Math.round(damage * LID_FACTOR)
     }
     if (kebab.value && damage >= hp) {
       kebab.value = false
+      return Math.max(0, hp - 1)
+    }
+    return damage
+  }
+
+  /** Coup reçu par l'adversaire ; les tapes sont amorties sans user le Couvercle. */
+  function foeAbsorb(enemyId: string, damage: number, hp: number, consume = true): number {
+    if (damage <= 0)
+      return damage
+    const lid = foeShield.value
+    if (lid?.id === enemyId) {
+      damage = Math.round(damage * LID_FACTOR)
+      if (consume) {
+        foeShield.value = lid.hits > 1
+          ? { id: enemyId, hits: lid.hits - 1 }
+          : null
+      }
+    }
+    if (foeKebab.value === enemyId && damage >= hp) {
+      foeKebab.value = null
       return Math.max(0, hp - 1)
     }
     return damage
@@ -92,6 +119,8 @@ export const useThrowStore = defineStore('throwables', () => {
     kebab.value = false
     netted.value = null
     graded.value = null
+    foeShield.value = null
+    foeKebab.value = null
   }
 
   function reset() {
@@ -108,9 +137,12 @@ export const useThrowStore = defineStore('throwables', () => {
     kebab,
     netted,
     graded,
+    foeShield,
+    foeKebab,
     redundant,
     use,
     absorb,
+    foeAbsorb,
     captureFactor,
     xpFactor,
     clearEffects,

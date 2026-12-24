@@ -61,6 +61,7 @@ declare module 'vue' {
     BattleEffectChips: typeof import('./components/battle/EffectChips.vue')['default']
     BattleExhaustedBanner: typeof import('./components/battle/ExhaustedBanner.vue')['default']
     BattleFightKingButton: typeof import('./components/battle/FightKingButton.vue')['default']
+    BattleFoeItem: typeof import('./components/battle/FoeItem.vue')['default']
     BattleHeader: typeof import('./components/battle/Header.vue')['default']
     BattleInfoCard: typeof import('./components/battle/InfoCard.vue')['default']
     BattleItemDock: typeof import('./components/battle/ItemDock.vue')['default']

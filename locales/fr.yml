@@ -447,13 +447,13 @@ components:
       recipe: 'À l’Établi : 3 potions hyper'
       seconds: '{n} s'
       value:
-        grenade: −{n} %
+        grenade: −{n}
         net: +20 %
-        diploma: XP ×3
-        lid: 2 coups
+        diploma: XP ×2
+        lid: −50 %
         kebab: 1 PV
       effect:
-        grenade: Sur ses PV
+        grenade: Tir de feu
         net: Pour le capturer
         diploma: S’il tombe
         lid: Te protège
@@ -469,6 +469,10 @@ components:
         kingLocked: Contre un roi seulement
         enemy: Sur lui
         self: Sur toi
+    FoeItem:
+      grenade: '{name} dégoupille une grenade ! −{n}'
+      lid: '{name} sort un Couvercle : les prochains coups sont amortis.'
+      kebab: '{name} planque un kebab de secours !'
   deck:
     Detail:
       evolution: 'Évolution :'
@@ -7236,19 +7240,19 @@ data:
     throwables:
       grenade:
         name: Grenade
-        description: Retire 25 % des PV max de l’adversaire.
-        details: Dégoupille, compte jusqu’à pas longtemps et lance. 10 % seulement contre un roi.
+        description: Deux de tes attaques d’un coup, en type Feu.
+        details: Dégoupille, compte jusqu’à pas longtemps et lance. La défense et le type de l’adversaire comptent.
       net:
         name: Filet à cons
         description: L’adversaire devient 20 % plus facile à capturer.
         details: Maille large, conçu pour les gros spécimens. Vaut jusqu’à la fin de ce combat.
       diploma:
         name: Bombe à diplômes
-        description: S’il tombe, il rapporte trois fois plus d’XP.
+        description: S’il tombe, il rapporte deux fois plus d’XP.
         details: Il explose en attestations de formation. Ton Shlagémon les lit toutes.
       lid:
         name: Couvercle
-        description: Bloque les deux prochains coups reçus.
+        description: Les deux prochains coups reçus sont divisés par deux.
         details: Un couvercle de poubelle jetable, parce que rien ne dure.
       kebab:
         name: Kebab de secours

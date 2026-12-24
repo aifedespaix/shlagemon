@@ -22,10 +22,13 @@ declare global {
   const DIRECTIONS: typeof import('./composables/useDirectionKeys').DIRECTIONS
   const EffectScope: typeof import('vue').EffectScope
   const FIGHTS_BEFORE_KING: typeof import('./stores/zoneProgress').FIGHTS_BEFORE_KING
+  const FOE_LID_HITS: typeof import('./stores/throwables').FOE_LID_HITS
   const GRENADE_BOSS_SHARE: typeof import('./stores/throwables').GRENADE_BOSS_SHARE
+  const GRENADE_HITS: typeof import('./stores/throwables').GRENADE_HITS
   const GRENADE_SHARE: typeof import('./stores/throwables').GRENADE_SHARE
   const HEADER_STAT_IDS: typeof import('./stores/headerStats').HEADER_STAT_IDS
   const HIDDEN_COLS: typeof import('./composables/useConnectFour').HIDDEN_COLS
+  const LID_FACTOR: typeof import('./stores/throwables').LID_FACTOR
   const LID_HITS: typeof import('./stores/throwables').LID_HITS
   const LONG_PRESS_MS: typeof import('./composables/usePcContextMenu').LONG_PRESS_MS
   const MAX_COMBAT_HISTORY: typeof import('./stores/manualAttackStats').MAX_COMBAT_HISTORY
@@ -861,10 +864,11 @@ declare module 'vue' {
     readonly DIRECTIONS: UnwrapRef<typeof import('./composables/useDirectionKeys')['DIRECTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
     readonly FIGHTS_BEFORE_KING: UnwrapRef<typeof import('./stores/zoneProgress')['FIGHTS_BEFORE_KING']>
-    readonly GRENADE_BOSS_SHARE: UnwrapRef<typeof import('./stores/throwables')['GRENADE_BOSS_SHARE']>
-    readonly GRENADE_SHARE: UnwrapRef<typeof import('./stores/throwables')['GRENADE_SHARE']>
+    readonly FOE_LID_HITS: UnwrapRef<typeof import('./stores/throwables')['FOE_LID_HITS']>
+    readonly GRENADE_HITS: UnwrapRef<typeof import('./stores/throwables')['GRENADE_HITS']>
     readonly HEADER_STAT_IDS: UnwrapRef<typeof import('./stores/headerStats')['HEADER_STAT_IDS']>
     readonly HIDDEN_COLS: UnwrapRef<typeof import('./composables/useConnectFour')['HIDDEN_COLS']>
+    readonly LID_FACTOR: UnwrapRef<typeof import('./stores/throwables')['LID_FACTOR']>
     readonly LID_HITS: UnwrapRef<typeof import('./stores/throwables')['LID_HITS']>
     readonly LONG_PRESS_MS: UnwrapRef<typeof import('./composables/usePcContextMenu')['LONG_PRESS_MS']>
     readonly MAX_COMBAT_HISTORY: UnwrapRef<typeof import('./stores/manualAttackStats')['MAX_COMBAT_HISTORY']>

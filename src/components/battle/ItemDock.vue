@@ -2,7 +2,7 @@
 import type { ThrowableItem } from '~/data/items/throwables'
 import type { DexShlagemon } from '~/type/shlagemon'
 import { throwables } from '~/data/items/throwables'
-import { GRENADE_BOSS_SHARE, GRENADE_SHARE, THROW_COOLDOWN } from '~/stores/throwables'
+import { THROW_COOLDOWN } from '~/stores/throwables'
 import { HAPTIC, vibrate } from '~/utils/haptics'
 
 /**
@@ -19,6 +19,8 @@ const props = defineProps<{
   overlayTarget: HTMLElement | null
   enemyArea: HTMLElement | null
   playerArea: HTMLElement | null
+  /** Dégâts qu'une grenade ferait maintenant. */
+  blast: number
 }>()
 const emit = defineEmits<{ (e: 'hit', amount: number): void }>()
 
@@ -28,7 +30,6 @@ const HOLD_MS = 1000
 const { t } = useI18n()
 const { fmt } = useNumberFormat()
 const inventory = useInventoryStore()
-const dex = useShlagedexStore()
 const throws = useThrowStore()
 const king = useKingPotionStore()
 const audio = useAudioStore()
@@ -56,12 +57,9 @@ const item = computed(() => selected.value === KING
   : selected.value)
 const isKing = computed(() => selected.value === KING)
 
-const share = computed(() => props.mode === 'king' || props.mode === 'boss'
-  ? GRENADE_BOSS_SHARE
-  : GRENADE_SHARE)
 function valueOf(kind: ThrowableItem['kind']) {
   return t(`components.battle.ItemDock.value.${kind}`, {
-    n: Math.round(share.value * 100),
+    n: fmt(props.blast),
   })
 }
 
@@ -230,7 +228,7 @@ function launch() {
   audio.playSynthSfx('capThrow')
   const target = props.enemy
   const amount = thrown.kind === 'grenade'
-    ? Math.min(target.hpCurrent, Math.max(1, Math.round(dex.maxHp(target) * share.value)))
+    ? Math.min(target.hpCurrent, props.blast)
     : 0
   animate(thrown, amount
     ? `−${fmt(amount)}`

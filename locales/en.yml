@@ -443,13 +443,13 @@ components:
       recipe: 'At the Workbench: 3 hyper potions'
       seconds: '{n}s'
       value:
-        grenade: −{n}%
+        grenade: −{n}
         net: +20%
-        diploma: XP ×3
-        lid: 2 hits
+        diploma: XP ×2
+        lid: −50%
         kebab: 1 HP
       effect:
-        grenade: On its HP
+        grenade: Fire blast
         net: To catch it
         diploma: If it falls
         lid: Guards you
@@ -465,6 +465,10 @@ components:
         kingLocked: Kings only
         enemy: On it
         self: On you
+    FoeItem:
+      grenade: '{name} pulls a grenade pin! −{n}'
+      lid: '{name} pulls out a Lid: the next hits are softened.'
+      kebab: '{name} stashes an emergency kebab!'
   deck:
     Detail:
       evolution: 'Evolution:'
@@ -7231,19 +7235,19 @@ data:
     throwables:
       grenade:
         name: Grenade
-        description: Takes 25% of the opponent’s max HP.
-        details: Pull the pin, count to not very long and throw. Only 10% against a king.
+        description: Two of your attacks at once, Fire type.
+        details: Pull the pin, count to not very long and throw. The opponent’s defense and type count.
       net:
         name: Moron Net
         description: The opponent is 20% easier to capture.
         details: Wide mesh, built for large specimens. Lasts until this fight ends.
       diploma:
         name: Diploma Bomb
-        description: If it goes down, it gives three times more XP.
+        description: If it goes down, it gives twice the XP.
         details: It bursts into training certificates. Your Shlagémon reads every one.
       lid:
         name: Lid
-        description: Blocks the next two hits you take.
+        description: Halves the next two hits you take.
         details: A disposable bin lid, because nothing lasts.
       kebab:
         name: Emergency Kebab
