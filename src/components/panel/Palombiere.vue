@@ -24,7 +24,9 @@ const wrong = ref(false)
 
 const quest = computed(() => appeau.current)
 const goal = computed(() => appeau.goal)
-const target = computed(() => goal.value?.target)
+const target = computed(() => goal.value?.counter === 'kings'
+  ? quests.kingTarget()
+  : goal.value?.target)
 /** Le concours et le mot de passe se jouent ici : pas de « Y aller ». */
 const onSpot = computed(() => goal.value?.counter === 'contest')
 const isDuel = computed(() => goal.value?.counter === 'duel')
@@ -258,7 +260,7 @@ function createIntro(next: () => void): DialogNode[] {
               native-type="button"
               block
               :disabled="!!goBlocked"
-              @click="quests.go(target)"
+              @click="quests.go(target, target.kind === 'zone' && !!target.king)"
             >
               {{ t(`${k}.go`) }}
             </UiButton>

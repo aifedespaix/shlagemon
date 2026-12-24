@@ -234,8 +234,33 @@ export const useQuests = createSharedComposable(() => {
     return rest.find(p => isZoneReachable({ id: p.zone })) ?? rest[0]
   }
 
+  /** Le roi à aller voir : celui qui attend son premier combat, sinon une revanche. */
+  function kingTarget(): QuestTarget | undefined {
+    const open = savageQuestZones.filter(z => isZoneReachable(z) && progress.canFightKing(z.id))
+    const fresh = open.find(z => !progress.isKingDefeated(z.id))
+    if (fresh)
+      return { kind: 'zone', zone: fresh.id, king: true }
+    // La zone où l'on est, sinon la revanche la plus facile.
+    const beaten = savageQuestZones.filter(z => isZoneReachable(z) && progress.isKingDefeated(z.id))
+    const best = beaten.find(z => z.id === zone.currentId)
+      ?? beaten.toSorted((a, b) => progress.getRematches(a.id) - progress.getRematches(b.id))[0]
+    return best && {
+      kind: 'zone',
+      zone: best.id,
+      king: true,
+      rematch: true,
+    }
+  }
+
+  /** L'épreuve d'appeau en cours demande-t-elle cette étape, et un roi ? */
+  function isKingTrial(stat: string) {
+    return appeau.goal?.counter === 'kings' && stat === `appeau-${appeau.tier + 1}-${appeau.step + 1}`
+  }
+
   /** Destination de « Y aller » pour une étape de série : pour plusieurs lieux, le prochain à faire. */
   function targetOf(step: SeriesStep): QuestTarget | undefined {
+    if (isKingTrial(step.stat))
+      return kingTarget()
     const next = nextPlace(step.id)
     if (!next)
       return step.target
@@ -306,6 +331,7 @@ export const useQuests = createSharedComposable(() => {
           .map(m => m.types[0].id))),
       ],
       zones: wild.map(z => z.id),
+      beaten: wild.filter(z => progress.isKingDefeated(z.id)).map(z => z.id),
       anomaly: anomaly.active,
       arena: Object.values(player.arenaBadges).some(Boolean) && poiOpen('arena'),
       hatch: eggBox.unlocked && poiOpen('poulailler'),
@@ -345,6 +371,14 @@ export const useQuests = createSharedComposable(() => {
   function dailyTarget(key: string, param?: string): QuestTarget | undefined {
     if (key === 'zone')
       return { kind: 'zone', zone: param! }
+    if (key === 'rematch') {
+      return {
+        kind: 'zone',
+        zone: param!,
+        king: true,
+        rematch: true,
+      }
+    }
     if (key === 'type') {
       const zones = savageQuestZones.filter(z => isZoneReachable(z)
         && z.shlagemons?.some(m => m.types[0].id === param))
@@ -592,7 +626,7 @@ export const useQuests = createSharedComposable(() => {
     return !king
       || panel.current === 'trainerBattle'
       || !progress.canFightKing(target.zone as SavageZoneId)
-      || progress.isKingDefeated(target.zone as SavageZoneId)
+      || (progress.isKingDefeated(target.zone as SavageZoneId) && !target.rematch)
   }
 
   /** Duel en cours : partir ferait perdre quelque chose. */
@@ -687,7 +721,10 @@ export const useQuests = createSharedComposable(() => {
       openPlace(target.poi)
       return
     }
-    useKingShortcutStore().goTo(action.zoneId, { king })
+    useKingShortcutStore().goTo(action.zoneId, {
+      king,
+      rematch: target.kind === 'zone' && target.rematch,
+    })
   }
 
   function go(target: QuestTarget | undefined, king = false) {
@@ -894,6 +931,20 @@ export const useQuests = createSharedComposable(() => {
     return i18n.global.t(`data.questSeries.${id}.steps.${n}.${what}`)
   }
 
+  /** Indication d'une étape : pour un roi, la zone où le trouver. */
+  function seriesHint(id: string, n: number): string {
+    const hint = seriesText(id, n, 'hint')
+    const step = questSeries.find(s => s.id === id)?.steps[n - 1]
+    const target = step && (isKingTrial(step.stat) || step.stat === 'kings')
+      ? targetOf(step)
+      : undefined
+    return target?.kind === 'zone'
+      ? `${hint} ${i18n.global.t('components.quest.Progress.kingAt', {
+        zone: i18n.global.t(zoneName(target.zone) ?? ''),
+      })}`
+      : hint
+  }
+
   /** Découvertes et étapes de série qui se font dans ce village. */
   /**
    * Ce que la carte signale : le nombre de quêtes de chaque lieu ouvert (les
@@ -953,6 +1004,8 @@ export const useQuests = createSharedComposable(() => {
     seriesState,
     seriesList,
     seriesText,
+    seriesHint,
+    kingTarget,
     placeQuests,
     openDetail,
     blockedByLevel,

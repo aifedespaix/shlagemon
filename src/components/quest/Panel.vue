@@ -313,7 +313,7 @@ const step = computed(() => {
     return {
       id: s.id,
       label: quests.seriesText(id, n, 'title'),
-      hint: quests.seriesText(id, n, 'hint'),
+      hint: quests.seriesHint(id, n),
       target: quests.targetOf(s),
       king: quests.targetOf(s)?.kind === 'zone' && (quests.targetOf(s) as { king?: boolean }).king === true,
     }

@@ -2,8 +2,7 @@ fr:
   challenge: 'Défier {label}'
   zoneChallenge: 'Défier {label} de la zone'
   locked: 'Encore {n} ennemi à vaincre pour défier {label} | Encore {n} ennemis à vaincre pour défier {label}'
-  defeatedMale: Roi vaincu
-  defeatedFemale: Reine vaincue
+  rematch: 'Revanche contre {label}'
   male: le roi
   female: la reine
   debug:
@@ -12,8 +11,7 @@ en:
   challenge: 'Challenge {label}'
   zoneChallenge: 'Challenge the zone''s {label}'
   locked: '{n} more enemy to defeat to challenge {label} | {n} more enemies to defeat to challenge {label}'
-  defeatedMale: King defeated
-  defeatedFemale: Queen defeated
+  rematch: 'Rematch against {label}'
   male: the king
   female: the queen
   debug:

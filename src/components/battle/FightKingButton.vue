@@ -34,11 +34,8 @@ const state = computed<'locked' | 'ready' | 'defeated'>(() => defeated.value
   : ready.value ? 'ready' : 'locked')
 
 const label = computed(() => {
-  if (state.value === 'defeated') {
-    return currentKing.value?.character.gender === 'female'
-      ? t('components.battle.FightKingButton.defeatedFemale')
-      : t('components.battle.FightKingButton.defeatedMale')
-  }
+  if (state.value === 'defeated')
+    return t('components.battle.FightKingButton.rematch', { label: kingLabel.value })
   if (state.value === 'locked')
     return t('components.battle.FightKingButton.locked', { n: remaining.value, label: kingLabel.value }, remaining.value)
   return t('components.battle.FightKingButton.zoneChallenge', { label: kingLabel.value })
@@ -60,7 +57,7 @@ function showHint() {
 function onClick() {
   if (state.value === 'locked')
     showHint()
-  else if (state.value === 'ready')
+  else
     fightKing()
 }
 
@@ -105,29 +102,20 @@ function instantDefeatKing() {
     >
       <div class="i-carbon-flash-filled" />
     </UiButton>
-    <span
-      v-if="state === 'defeated'"
-      v-tooltip="tooltip"
-      role="img"
-      tabindex="0"
-      class="king-tab king-done"
-      :aria-label="label"
-    >
-      <span class="i-mdi:crown" aria-hidden="true" />
-    </span>
     <button
-      v-else
       :key="state"
       v-tooltip="tooltip"
       type="button"
       class="king-tab"
-      :class="state === 'ready' ? 'king-ready' : 'king-locked'"
+      :class="`king-${state === 'defeated' ? 'done' : state}`"
       :aria-label="label"
       :aria-disabled="state === 'locked' || undefined"
       @click="onClick"
       @contextmenu.prevent
     >
-      <span class="i-game-icons:crossed-swords king-icon" aria-hidden="true" />
+      <!-- Roi vaincu : la couronne reste touchable, les épées disent « revanche ». -->
+      <span v-if="state === 'defeated'" class="i-mdi:crown king-icon" aria-hidden="true" />
+      <span class="i-game-icons:crossed-swords" :class="state === 'defeated' ? 'king-again' : 'king-icon'" aria-hidden="true" />
       <template v-if="state === 'locked'">
         <span class="king-count">{{ done }}/{{ total }}</span>
         <span class="king-bar" aria-hidden="true"><i :style="{ width: `${percent}%` }" /></span>
@@ -209,7 +197,11 @@ function instantDefeatKing() {
 }
 .king-done {
   color: var(--sc-crown);
-  font-size: 20px;
+  cursor: pointer;
+}
+.king-again {
+  font-size: 14px;
+  color: var(--sc-fg);
 }
 @keyframes king-shine {
   0%,

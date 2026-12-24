@@ -17,6 +17,8 @@ fr:
   queen: reine
   king: roi
   zoneKingChallenge: 'Défi : {label} de la zone'
+  rematchChallenge: 'Revanche {n} : {label} de la zone'
+  rematchReward: 'Revanche au plus haut : pour l’honneur, de l’XP seulement.'
   reward: '+{amount} Shlagédiamonds'
   levelHeal: 'Niveau gagné : +{n} PV'
   lootWon: 'Tu gagnes une loot box : {boxes}. | Tu gagnes des loot boxes : {boxes}.'
@@ -40,6 +42,8 @@ en:
   queen: queen
   king: king
   zoneKingChallenge: 'Challenge: zone {label}'
+  rematchChallenge: 'Rematch {n}: zone {label}'
+  rematchReward: 'Top rematch: for honour, XP only.'
   reward: '+{amount} Shlagidiamonds'
   levelHeal: 'Level up: +{n} HP'
   lootWon: 'You win a loot box: {boxes}. | You win loot boxes: {boxes}.'

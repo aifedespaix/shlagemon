@@ -243,13 +243,15 @@ function openLaboratory() {
       :disabled="arena.inBattle"
       @click="fightKing"
     />
-    <div
+    <VillagePlaceCard
       v-else-if="hasKing && progress.isKingDefeated(zone.current.id)"
-      class="flex items-center justify-center gap-2 rounded-2xl bg-amber-100 p-2 text-sm text-amber-800 font-bold dark:bg-amber-900/40 dark:text-amber-200"
-    >
-      <span class="i-game-icons:crown h-5 w-5" aria-hidden="true" />
-      {{ t('components.village.ZoneActions.kingDefeated', { label: kingLabel.charAt(0).toUpperCase() + kingLabel.slice(1), suffix: kingLabel === 'reine' ? 'e' : '' }) }}
-    </div>
+      tone="amber"
+      icon="i-game-icons:crown"
+      :label="t('components.village.ZoneActions.rematch', { label: kingLabel })"
+      :hint="t('components.village.ZoneActions.rematchHint')"
+      :disabled="arena.inBattle"
+      @click="fightKing"
+    />
     <div class="grid gap-2" md="grid-cols-2 gap-3">
       <VillagePlaceCard
         v-if="shopPoi"

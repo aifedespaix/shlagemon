@@ -1,5 +1,6 @@
 import { Howler } from 'howler'
 import { onScopeDispose } from 'vue'
+import { tapClubAudio, untapClubAudio } from '~/utils/clubMeter'
 import { SCRATCH_SECONDS, scratchSamples } from '~/utils/scratch'
 
 /**
@@ -62,6 +63,7 @@ export function useClubPlayer() {
     gain = ctx.createGain()
     gain.gain.value = level.value
     node.connect(gain).connect(Howler.masterGain ?? ctx.destination)
+    tapClubAudio(ctx, node, position)
     const when = ctx.currentTime + 0.05 + leadMs / 1000
     node.start(when, from / 1000)
     startedAt = when - from / 1000
@@ -103,6 +105,7 @@ export function useClubPlayer() {
   }
 
   function stop() {
+    untapClubAudio(position)
     if (source) {
       try {
         source.stop()

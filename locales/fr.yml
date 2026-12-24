@@ -225,6 +225,7 @@ components:
       locked: Encore {n} ennemi à vaincre pour défier {label} | Encore {n} ennemis à vaincre pour défier {label}
       defeatedMale: Roi vaincu
       defeatedFemale: Reine vaincue
+      rematch: Revanche contre {label}
     Main:
       captureTooltip:
         all: Vous avez capturé tous les Shlagémon de la zone
@@ -280,6 +281,8 @@ components:
       trainerPur: +{n} Schlags purs
       tierceWon: 'Tiercé gagnant : {amount} Shlagidiamants !'
       tierceLost: 'Tiercé perdu : le dresseur garde tout.'
+      rematchChallenge: 'Revanche {n} : {label} de la zone'
+      rematchReward: 'Revanche au plus haut : pour l’honneur, de l’XP seulement.'
     damageTaken: Subit {amount} dégâts
     healedFor: Soigné de {amount} PV
     RewardPops:
@@ -3209,6 +3212,8 @@ components:
       nightclubHint: Danser en rythme, pourboire à la clé
       palombiere: La Palombière
       palombiereHint: Le poste de tri d’Éric Zemmerde
+      rematch: Revanche contre {label}
+      rematchHint: Une équipe plus forte à chaque fois
     Map:
       ariaLabel: Carte du village
     Progress:
@@ -6062,9 +6067,11 @@ components:
           blackjack: Jouer {n} mains de blackjack
           expedition: Envoyer une expédition
           purs: Gagner {n} Schlags purs
+          rematch: 'Revanche : battre le roi ou la reine ({zone})'
       secretFound: 'Quête secrète découverte : {title}'
     Progress:
       waitLevel: Compte dès que les zones de niveau {level} sont ouvertes.
+      kingAt: 'À aller voir : {zone}.'
   stats:
     Adventure:
       playtime: Temps de jeu
@@ -11668,7 +11675,7 @@ data:
         '4':
           title: Appeau à Morveux 4/6
           line: « Renverse un roi. Uniquement parce que ce n'est pas le bon. »
-          hint: Battre un roi ou une reine.
+          hint: Battre un roi ou une reine (les revanches comptent).
         '5':
           title: Appeau à Morveux 5/6
           line: « Démine. Ils en ont mis partout. Qui, « ils » ? Voilà bien une question suspecte. »
@@ -11824,7 +11831,7 @@ data:
         '43':
           title: Appeau à Cassos 1/6
           line: « Dix rois. Je ne suis contre la monarchie que tant qu'on ne me la propose pas. »
-          hint: 10 victoires contre des rois ou des reines.
+          hint: 10 victoires contre des rois ou des reines, revanches comprises.
         '44':
           title: Appeau à Cassos 2/6
           line: '« Un défi. Un vrai, pas un débat : dans les débats, je coupe le micro. »'
@@ -11888,7 +11895,7 @@ data:
         '59':
           title: Appeau à Fin du Monde 5/6
           line: « Vingt couronnes. Il en restera une pour moi. C'est un fait. »
-          hint: 20 victoires contre des rois ou des reines.
+          hint: 20 victoires contre des rois ou des reines, revanches comprises.
         '60':
           title: Appeau à Fin du Monde 6/6
           line: '« Dernière épreuve : un duel. Mes cartes contre les tiennes. J’ai déjà annoncé ma victoire. »'
@@ -12807,7 +12814,7 @@ data:
         '1': 3 morpions gagnés au Village Boule.
         '2': 'Chez Caillou, au Village Boule : une séance télé sur son canapé.'
         '3': 100 combats gagnés.
-        '4': Battre un roi ou une reine.
+        '4': Battre un roi ou une reine (les revanches comptent).
         '5': Un démineur gagné sur le PC de Veaux du Gland.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Il sonne comme un nez qui coule. Zemmerde y classe tous ceux qui sont nés après lui.
@@ -12874,7 +12881,7 @@ data:
     cassos:
       name: Appeau à Cassos
       steps:
-        '1': 10 victoires contre des rois ou des reines.
+        '1': 10 victoires contre des rois ou des reines, revanches comprises.
         '2': Un défi d'arène réussi.
         '3': 5 entraînements au dojo.
         '4': Un niveau de sokoban sur le PC de Cassos Land.
@@ -12898,7 +12905,7 @@ data:
         '2': 3 victoires d'arène pendant l'anomalie.
         '3': 20 vagues d'astéroïdes repoussées.
         '4': 500 combats gagnés.
-        '5': 20 victoires contre des rois ou des reines.
+        '5': 20 victoires contre des rois ou des reines, revanches comprises.
         '6': Battre Zemmerde en duel de cartes, à la Palombière.
       lore: Zemmerde l'annonce tous les soirs depuis trente ans. Cette fois ça marche.
   cosmetics:
